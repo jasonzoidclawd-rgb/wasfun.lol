@@ -16,6 +16,8 @@ type Service = ReturnType<typeof createServiceClient>;
 type DbError = { message: string; code?: string } | null;
 
 const OPEN_STATUSES = ["trialing", "active", "past_due", "incomplete"];
+/** Statuses Stripe never leaves: they also win a same-second tie. */
+const TERMINAL_STATUSES = new Set(["canceled", "unpaid", "incomplete_expired"]);
 
 /** Foreign-key violation on user_id: the account no longer exists. */
 function check<T>(result: { data: T; error: DbError }): T {
@@ -63,9 +65,10 @@ export function supabaseBillingStore(db: Service): ReturnType<BillingDeps["store
         last_event_at: r.eventAt,
         updated_at: new Date().toISOString(),
       };
-      // insert once, then update only from a newer event
+      // insert once, then update only from a newer event (a terminal status also from a same-second one)
       check(await db.from("billing_subscriptions").upsert(row, { onConflict: "stripe_subscription_id", ignoreDuplicates: true }));
-      check(await db.from("billing_subscriptions").update(row).eq("stripe_subscription_id", r.id).lt("last_event_at", r.eventAt));
+      const update = db.from("billing_subscriptions").update(row).eq("stripe_subscription_id", r.id);
+      check(await (TERMINAL_STATUSES.has(r.status) ? update.lte("last_event_at", r.eventAt) : update.lt("last_event_at", r.eventAt)));
     },
     async applyEntitlement(userId, subscriptionId, target: EntitlementTarget, eventAt) {
       if (target.action === "hold") return "applied";
@@ -97,7 +100,8 @@ export function supabaseBillingStore(db: Service): ReturnType<BillingDeps["store
             .lt("billing_event_at", eventAt)
             // never re-activate a row an admin revoked
             .or("revoked_by.is.null,revoked_by.eq.billing")
-            .select("id"),
+            // PostgREST applies `or` to the returned rows too: select the filtered column
+            .select("id,revoked_by"),
         ) as unknown[] | null;
         return updated?.length ? "applied" : "stale";
       }
@@ -109,11 +113,30 @@ export function supabaseBillingStore(db: Service): ReturnType<BillingDeps["store
           .eq("billing_subscription_id", subscriptionId)
           .lte("billing_event_at", eventAt)
           .or("revoked_by.is.null,revoked_by.eq.billing")
-          .select("id"),
+          .select("id,revoked_by"),
       ) as unknown[] | null;
       if (updated?.length) return "applied";
-      const exists = check(await db.from("entitlements").select("id").eq("billing_subscription_id", subscriptionId).limit(1)) as unknown[] | null;
-      return exists?.length ? "stale" : "applied";
+      // No row yet (the revocation arrived first): leave a revoked one, so an
+      // older grant delivered later finds it and is stale instead of creating access.
+      const inserted = check(
+        await db
+          .from("entitlements")
+          .upsert(
+            {
+              user_id: userId,
+              kind: "member",
+              status: "revoked",
+              expires_at: target.at,
+              billing_subscription_id: subscriptionId,
+              billing_event_at: eventAt,
+              revoked_by: "billing",
+              note: `stripe:${subscriptionId}`,
+            },
+            { onConflict: "billing_subscription_id", ignoreDuplicates: true },
+          )
+          .select("id"),
+      ) as unknown[] | null;
+      return inserted?.length ? "applied" : "stale";
     },
   };
 }

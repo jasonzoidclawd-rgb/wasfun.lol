@@ -73,7 +73,8 @@ Primitives:
    set (see `.env.local.example`).
    Go-live checklist: create the product and two prices in Stripe; set the
    env on Vercel; apply the migration; add the webhook endpoint
-   (`/api/billing/webhook`) for `checkout.session.completed` and
+   (`/api/billing/webhook`) for `checkout.session.completed`,
+   `invoice.paid` (paid time is granted only on payment) and
    `customer.subscription.*`; enable the customer portal (cancel at period
    end); run one test-mode purchase end to end.
 4. aramgg ingest and the twice-daily refresh. This also rewrites the long-form

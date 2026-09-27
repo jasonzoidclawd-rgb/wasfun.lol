@@ -4,8 +4,9 @@
 --   * Only the service role (the signed Stripe webhook and the checkout route)
 --     writes here and grants the linked entitlement.
 --   * A subscription maps to at most one entitlement row (unique
---     entitlements.billing_subscription_id, below): trialing/active extend it
---     to the paid-through date plus a short grace; past_due holds it;
+--     entitlements.billing_subscription_id, below): a trial, a paid invoice
+--     or a paid checkout extends it to the paid-through date plus a short
+--     grace; other active/past_due events hold it;
 --     canceled/unpaid/incomplete_expired/paused revoke it.
 
 create table public.billing_customers (

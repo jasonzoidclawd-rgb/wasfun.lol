@@ -23,7 +23,7 @@ const t = (iso: string) => Date.parse(iso) / 1000;
 
 function sub(over: Partial<SubscriptionSnapshot> = {}): SubscriptionSnapshot {
   return { id: "sub_1", customer: "cus_1", status: "active", priceId: "price_m", interval: "month", trialEnd: null,
-    currentPeriodEnd: t("2026-11-01T00:00:00Z"), cancelAtPeriodEnd: false, userId: "u1", ...over };
+    currentPeriodEnd: t("2026-11-01T00:00:00Z"), cancelAtPeriodEnd: false, userId: "u1", paid: true, ...over };
 }
 
 const tick = () => new Promise((r) => setTimeout(r, 0));
@@ -50,7 +50,8 @@ function memoryStore() {
     async recordSubscription(r) {
       await tick();
       const cur = s.subs.get(r.id);
-      if (!cur || cur.eventAt < r.eventAt) s.subs.set(r.id, { status: r.status, eventAt: r.eventAt });
+      const terminal = ["canceled", "unpaid", "incomplete_expired"].includes(r.status);
+      if (!cur || cur.eventAt < r.eventAt || (terminal && cur.eventAt === r.eventAt)) s.subs.set(r.id, { status: r.status, eventAt: r.eventAt });
     },
     async applyEntitlement(userId, subId, target, at) {
       if (target.action === "hold") return "applied";
@@ -62,7 +63,8 @@ function memoryStore() {
         if (cur.eventAt < at && cur.revokedBy !== "admin") { Object.assign(cur, { status: "active", expiresAt: target.expiresAt, eventAt: at, revokedBy: null }); return "applied"; }
         return "stale";
       }
-      if (!cur) return "applied";
+      // no row yet: leave a revoked one so an older grant arriving later is stale
+      if (!cur) { s.ents.set(subId, { status: "revoked", expiresAt: target.at, userId, eventAt: at, revokedBy: "billing" }); return "applied"; }
       if (cur.eventAt <= at && cur.revokedBy !== "admin") { Object.assign(cur, { status: "revoked", expiresAt: target.at, eventAt: at, revokedBy: "billing" }); return "applied"; }
       return "stale";
     },
@@ -98,6 +100,14 @@ describe("subscription → entitlement", () => {
     expect(entitlementFor(sub(), now)).toEqual({ action: "grant", expiresAt: "2026-11-03T00:00:00.000Z" });
   });
 
+  it("extends an active subscription only when the event proves payment", () => {
+    // renewal: Stripe sends `active` with the new period end before it charges the invoice
+    expect(entitlementFor(sub({ paid: false, currentPeriodEnd: t("2026-12-01T00:00:00Z") }), now)).toEqual({ action: "hold" });
+    expect(entitlementFor(sub({ paid: undefined }), now)).toEqual({ action: "hold" });
+    // a trial needs no payment
+    expect(entitlementFor(sub({ status: "trialing", paid: false, trialEnd: t("2026-10-08T00:00:00Z") }), now).action).toBe("grant");
+  });
+
   it("holds on past_due: never extends into the period that was not paid", () => {
     expect(entitlementFor(sub({ status: "past_due", currentPeriodEnd: t("2027-10-01T00:00:00Z") }), now)).toEqual({ action: "hold" });
     expect(entitlementFor(sub({ status: "incomplete" }), now)).toEqual({ action: "hold" });
@@ -127,6 +137,20 @@ describe("subscription → entitlement", () => {
     // an "active" event stamped in the same second as the cancel does not revive access
     expect(await syncSubscription(store, sub(), new Date("2026-10-20T00:00:00Z"), now)).toBe("stale");
     expect(s.ents.get("sub_1")?.status).toBe("revoked");
+  });
+
+  it("keeps a cancellation that arrives before the grant it follows", async () => {
+    const { s, store } = memoryStore();
+    expect(await syncSubscription(store, sub({ status: "canceled" }), new Date("2026-10-05T00:00:00Z"), now)).toBe("applied");
+    expect(await syncSubscription(store, sub(), new Date("2026-10-01T00:00:00Z"), now)).toBe("stale");
+    expect(s.ents.get("sub_1")?.status).toBe("revoked");
+  });
+
+  it("records a terminal status that ties with an earlier one in the same second", async () => {
+    const { s, store } = memoryStore();
+    await syncSubscription(store, sub({ status: "past_due" }), new Date("2026-10-05T00:00:00Z"), now);
+    await syncSubscription(store, sub({ status: "canceled" }), new Date("2026-10-05T00:00:00Z"), now);
+    expect(s.subs.get("sub_1")?.status).toBe("canceled");
   });
 
   it("never re-activates a row an admin revoked", async () => {
@@ -263,13 +287,44 @@ describe("webhook", () => {
     expect((await handleWebhook(signed(ev, stripe, "whsec_wrong"), d)).status).toBe(400);
   });
 
-  it("grants and then revokes membership from signed subscription events", async () => {
+  it("grants paid time on invoice.paid (not on the `active` update before it), then revokes", async () => {
     const { d, stripe, mem } = deps();
+    vi.spyOn(stripe.subscriptions, "retrieve").mockResolvedValue(stripeSub("active") as never);
     const ev = (status: string, at: string) => ({ id: `evt_${status}`, type: "customer.subscription.updated", created: t(at), data: { object: stripeSub(status) } });
-    expect(await (await handleWebhook(signed(ev("active", "2026-10-01T00:00:00Z"), stripe), d)).json()).toEqual({ received: true, result: "applied" });
-    expect([...mem.s.ents.values()][0]).toMatchObject({ status: "active", userId: "u1" });
+    await handleWebhook(signed(ev("active", "2026-10-01T00:00:00Z"), stripe), d);
+    expect(mem.s.ents.size).toBe(0);
+    const invoice = (parent: unknown, end: string) => ({
+      id: "evt_inv", type: "invoice.paid", created: t("2026-10-01T00:00:05Z"),
+      data: { object: { id: "in_1", object: "invoice", ...(parent as object), lines: { data: [{ period: { end: t(end) } }] } } },
+    });
+    const paid = invoice({ parent: { subscription_details: { subscription: "sub_1" } } }, "2026-11-01T00:00:00Z");
+    expect(await (await handleWebhook(signed(paid, stripe), d)).json()).toEqual({ received: true, result: "applied" });
+    expect(mem.s.ents.get("sub_1")).toMatchObject({ status: "active", userId: "u1", expiresAt: "2026-11-03T00:00:00.000Z" });
     await handleWebhook(signed({ ...ev("canceled", "2026-10-05T00:00:00Z"), type: "customer.subscription.deleted" }, stripe), d);
-    expect([...mem.s.ents.values()][0].status).toBe("revoked");
+    expect(mem.s.ents.get("sub_1")?.status).toBe("revoked");
+  });
+
+  it("extends only through the period the invoice paid for, and reads the legacy subscription field", async () => {
+    const { d, stripe, mem } = deps();
+    // the subscription has already moved on to a later period than this invoice covers
+    vi.spyOn(stripe.subscriptions, "retrieve").mockResolvedValue({ ...stripeSub("active"), items: { data: [{ price: { id: "price_m" }, current_period_end: t("2026-12-01T00:00:00Z") }] } } as never);
+    const legacy = { id: "evt_inv", type: "invoice.paid", created: t("2026-10-01T00:00:00Z"),
+      data: { object: { id: "in_1", object: "invoice", subscription: "sub_1", lines: { data: [{ period: { end: t("2026-11-01T00:00:00Z") } }] } } } };
+    await handleWebhook(signed(legacy, stripe), d);
+    expect(mem.s.ents.get("sub_1")?.expiresAt).toBe("2026-11-03T00:00:00.000Z");
+  });
+
+  it("grants on a paid checkout, and holds on an unpaid one", async () => {
+    const run = async (payment_status: string) => {
+      const { d, stripe, mem } = deps();
+      vi.spyOn(stripe.subscriptions, "retrieve").mockResolvedValue(stripeSub("active") as never);
+      const ev = { id: "evt_cs", type: "checkout.session.completed", created: t("2026-10-01T00:00:00Z"),
+        data: { object: { id: "cs_1", object: "checkout.session", mode: "subscription", subscription: "sub_1", client_reference_id: "u1", payment_status } } };
+      await handleWebhook(signed(ev, stripe), d);
+      return mem.s.ents.get("sub_1")?.status ?? null;
+    };
+    expect(await run("paid")).toBe("active");
+    expect(await run("unpaid")).toBeNull();
   });
 
   it("answers 500 when storage fails, so Stripe retries", async () => {

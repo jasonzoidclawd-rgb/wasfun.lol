@@ -78,10 +78,9 @@ export async function handleCheckout(request: Request, deps: BillingDeps): Promi
   if (member === "unknown") return json({ error: "lookup-failed" }, 503);
   if (member === "member") return json({ error: "already-member" }, 409);
 
-  const store = deps.store();
-  if (await store.hasOpenSubscription(user.id)) return json({ error: "already-subscribed" }, 409);
-
   try {
+    const store = deps.store();
+    if (await store.hasOpenSubscription(user.id)) return json({ error: "already-subscribed" }, 409);
     const stripe = deps.stripe();
     let customer = await store.customerFor(user.id);
     if (!customer) {
@@ -130,6 +129,19 @@ export async function handlePortal(request: Request, deps: BillingDeps): Promise
   }
 }
 
+/** Subscription id of an invoice: `parent.subscription_details` since API 2025-03-31, `subscription` before. */
+function invoiceSubscription(invoice: Stripe.Invoice): string | null {
+  const legacy = invoice as unknown as { subscription?: string | { id: string } | null };
+  const ref = invoice.parent?.subscription_details?.subscription ?? legacy.subscription ?? null;
+  return ref ? (typeof ref === "string" ? ref : ref.id) : null;
+}
+
+/** End of the period an invoice paid for (latest line), or null when it has no lines. */
+function invoicePaidThrough(invoice: Stripe.Invoice): number | null {
+  const ends = (invoice.lines?.data ?? []).map((l) => l.period?.end).filter((e): e is number => typeof e === "number");
+  return ends.length ? Math.max(...ends) : null;
+}
+
 const SUBSCRIPTION_EVENTS = new Set([
   "customer.subscription.created",
   "customer.subscription.updated",
@@ -140,7 +152,8 @@ const SUBSCRIPTION_EVENTS = new Set([
 
 /**
  * POST /api/billing/webhook. Only a correctly signed Stripe event moves an
- * entitlement. A store failure answers 500 so Stripe retries; everything
+ * entitlement. Subscription events grant trials and revoke; paid time is
+ * granted by `invoice.paid` and by a paid checkout (see entitlementFor). A store failure answers 500 so Stripe retries; everything
  * else answers 200 (including events we ignore, which are logged).
  */
 export async function handleWebhook(request: Request, deps: BillingDeps): Promise<Response> {
@@ -171,7 +184,18 @@ export async function handleWebhook(request: Request, deps: BillingDeps): Promis
       if (session.mode !== "subscription" || !session.subscription) return done("ignored");
       const subId = typeof session.subscription === "string" ? session.subscription : session.subscription.id;
       const snap = snapshotFrom(await stripe.subscriptions.retrieve(subId), cfg);
-      return done(await syncSubscription(deps.store(), { ...snap, userId: snap.userId ?? session.client_reference_id ?? null }, eventAt, deps.now()));
+      const paid = session.payment_status === "paid";
+      return done(await syncSubscription(deps.store(), { ...snap, paid, userId: snap.userId ?? session.client_reference_id ?? null }, eventAt, deps.now()));
+    }
+    if (event.type === "invoice.paid") {
+      const invoice = event.data.object as Stripe.Invoice;
+      const subId = invoiceSubscription(invoice);
+      if (!subId) return done("ignored");
+      const snap = snapshotFrom(await stripe.subscriptions.retrieve(subId), cfg);
+      // Extend only through the period this invoice paid for, never further.
+      const paidThrough = invoicePaidThrough(invoice);
+      const currentPeriodEnd = paidThrough != null && snap.currentPeriodEnd != null ? Math.min(paidThrough, snap.currentPeriodEnd) : (paidThrough ?? snap.currentPeriodEnd);
+      return done(await syncSubscription(deps.store(), { ...snap, paid: true, currentPeriodEnd }, eventAt, deps.now()));
     }
   } catch (e) {
     deps.log("billing webhook sync failed", { event: event.id, error: String(e) });

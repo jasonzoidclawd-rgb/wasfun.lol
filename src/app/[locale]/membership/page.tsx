@@ -101,7 +101,7 @@ export default async function MembershipPage({
     <div className="pb-[72px]">
       {returned === "success" && signedIn && (
         <div role="status" className="mx-auto mt-8 max-w-[1100px] border border-[oklch(0.74_0.19_295_/_0.55)] bg-[var(--color-bg-card)] px-6 py-5">
-          <div className="bc-kicker">{subStatus === "trialing" ? t("successKicker") : t("successKickerPaid")}</div>
+          <div className="bc-kicker">{subStatus === "trialing" ? t("successKicker") : subStatus === "active" ? t("successKickerPaid") : t("successKickerPending")}</div>
           <div className="mt-2 font-display text-[40px] font-extrabold uppercase leading-[.9] text-[var(--color-text-primary)]">{t("successTitle")}</div>
           <p className="mt-2 text-[15.5px] text-[var(--color-text-secondary)]">{viewer === "member" ? t("successBody") : t("successPending")}</p>
         </div>

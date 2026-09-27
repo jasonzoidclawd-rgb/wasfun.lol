@@ -10,6 +10,8 @@
  *   - every update carries its Stripe event time and applies only when newer
  *     than the row's `billing_event_at` (a revocation also wins a same-second
  *     tie), in one statement, so an older event never overwrites a newer one;
+ *   - a revocation for a subscription with no row yet leaves a revoked row
+ *     behind, so an older grant delivered after it cannot create access;
  *   - a row an admin revoked is never re-activated by billing.
  */
 import { GRACE_HOURS } from "./config";
@@ -26,6 +28,11 @@ export interface SubscriptionSnapshot {
   cancelAtPeriodEnd: boolean;
   /** user id from subscription metadata, when checkout set it */
   userId: string | null;
+  /**
+   * The event proves the current period is paid (invoice.paid, or a paid
+   * checkout session). Only then does an `active` subscription extend access.
+   */
+  paid?: boolean;
 }
 
 export type EntitlementTarget =
@@ -41,11 +48,14 @@ const iso = (s: number) => new Date(s * 1000).toISOString();
 /**
  * What the member's entitlement should become for this subscription state.
  *
- * `past_due` holds: by the time Stripe marks a subscription past due it has
- * already advanced `current_period_end` to the period that was NOT paid, so
- * extending to it would hand out an unpaid period. Access keeps the date the
- * last paid (or trial) period gave it, and Stripe's retries end in `active`
- * (paid: extend), or `unpaid` / `canceled` (revoke).
+ * `active` extends access only when the event proves payment. At renewal
+ * Stripe advances `current_period_end` and sends `customer.subscription.updated`
+ * (still `active`) about an hour BEFORE it charges the invoice; extending on
+ * that event would hand out the new period even if the charge then fails.
+ * So subscription events hold an `active` subscription, and `invoice.paid`
+ * (or a paid checkout) extends it. `past_due` holds for the same reason. A
+ * trial needs no payment and grants through its end. Stripe's retries end in
+ * `invoice.paid` (extend) or `unpaid` / `canceled` (revoke).
  */
 export function entitlementFor(sub: SubscriptionSnapshot, now: Date): EntitlementTarget {
   const grace = GRACE_HOURS * 3600;
@@ -55,6 +65,7 @@ export function entitlementFor(sub: SubscriptionSnapshot, now: Date): Entitlemen
       return end ? { action: "grant", expiresAt: iso(end + grace) } : { action: "hold" };
     }
     case "active":
+      if (!sub.paid) return { action: "hold" };
       return sub.currentPeriodEnd ? { action: "grant", expiresAt: iso(sub.currentPeriodEnd + grace) } : { action: "hold" };
     case "past_due":
     case "incomplete":

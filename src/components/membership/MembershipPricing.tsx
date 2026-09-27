@@ -105,7 +105,7 @@ export function MembershipPricing({
     const err = await goToStripe("checkout", { interval, locale });
     if (err) {
       setBusy(false);
-      setError(err === "already-member" ? t("errAlready") : t("errCheckout"));
+      setError(err === "already-member" ? t("errAlready") : err === "already-subscribed" ? t("errSubscribed") : t("errCheckout"));
     }
   };
 
