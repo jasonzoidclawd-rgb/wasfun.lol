@@ -17,9 +17,9 @@ const RARITY_EDGE: Record<string, { bg: string; fg: string; edge: string }> = {
 const KIT = new Set(["attack", "ability", "cc", "crit", "dot", "haste", "heal_shield", "movement", "on_hit", "tank", "mana"]);
 
 /**
- * A champion's plan. Opening it spends one of today's free plans (once per
- * champion per day). Out of free plans, the top pick in each rarity stays
- * open and the rest lock behind sign-in and membership.
+ * A champion's plan. Global WR/PR stay public for every offered augment.
+ * Opening a daily plan unlocks the fit rationale for the full ranked list;
+ * the top pick's rationale remains visible even when the meter is exhausted.
  */
 export function PlanView({ slug, champion, plan }: { slug: string; champion: string; plan: ChampionPlan }) {
   const t = useTranslations("planMeter");
@@ -42,7 +42,8 @@ export function PlanView({ slug, champion, plan }: { slug: string; champion: str
     setTimeout(() => setToast(null), 2800);
   }, [viewer, spend, leftNow, slug, t]);
 
-  // Until the meter has spoken, show what everyone may see: the top picks.
+  // The statistics table is always public. The meter controls only the
+  // explanatory rationale below each row.
   const open = m.has(slug);
   // Locked only once the meter knows the visitor and has nothing left to spend.
   const locked = !!m.viewer && !open && m.left === 0;
