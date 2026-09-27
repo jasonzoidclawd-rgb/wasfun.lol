@@ -58,10 +58,11 @@ These are not placeholders:
 ### Transport and authentication
 
 - `base_url`
-- `auth_header_name`
-- `auth_value_format`
+- `auth_location`: header or query;
+- `auth_name`: exact header/query parameter name;
+- `auth_value_format`.
 
-Example values such as `Authorization`, `X-API-Key`, or
+Example values such as `Authorization`, `X-API-Key`, `api_key`, or
 `Bearer {key}` are **examples only** and must not be committed as facts until
 confirmed.
 
@@ -109,7 +110,9 @@ Required exact definitions:
 - champion pick-rate denominator;
 - champion-specific augment win-rate denominator;
 - champion-specific augment pick/appearance denominator;
-- exact meaning of per-row `games`.
+- exact meaning of per-row `games`;
+- low-sample suppression / omission semantics for global augment rows;
+- low-sample suppression / omission semantics for champion augment rows.
 
 Do not replace any missing denominator with an estimate.
 
@@ -223,7 +226,7 @@ provider detail above is confirmed.
 In particular:
 
 1. no network ingest with an unknown endpoint;
-2. no network ingest with an unknown auth value format;
+2. no network ingest with unknown auth location/name/value format;
 3. no scheduled ingest with unknown request/credit limits;
 4. no rate normalization with unknown source percentage scale;
 5. no statistical field with an unknown denominator definition;
@@ -370,7 +373,7 @@ Until authenticated developer documentation is available, this contract makes
 no claim about:
 
 - actual endpoint paths;
-- HTTP auth header/scheme;
+- HTTP auth location/name/value format;
 - request limits or credits;
 - page/batch sizes;
 - raw JSON field names;
