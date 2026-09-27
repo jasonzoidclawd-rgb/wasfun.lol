@@ -234,6 +234,14 @@ In particular:
 7. no public WR/PR without confirmed public-display rights;
 8. no grades, deltas or synergy without confirmed derived-statistics rights.
 
+Items 6–8 are enforced together: until **all four** rights are explicitly
+`True`, no ingest runs at all, including internal-only storage. A narrower
+per-feature gate is a later product decision, not current behaviour.
+
+A value counts as unknown when it is `None`, a blank string, `NaN`, or a
+boolean standing in for a number or text; declaring a capability twice is also
+unknown.
+
 The validator distinguishes **unknown** from an explicit answer of "none".
 For example, burst/concurrency/pagination may be absent only when ARAMGG
 explicitly documents that absence.
@@ -246,9 +254,12 @@ These checks happen before identity resolution or feed promotion.
 
 Reject when:
 
-- patch is empty;
-- observation timestamp is not ISO-8601;
-- observation timestamp lacks a timezone.
+- provider is not `aramgg`;
+- patch is not a patch number like `26.19`;
+- observation timestamp is not ISO-8601, lacks a timezone, or is more than an
+  hour in the future;
+- the batch has no global augments or no champions, or a champion has no
+  augment rows.
 
 Once the developer contract defines patch/data-version relationships, add the
 corresponding cross-field checks here.
@@ -261,7 +272,9 @@ Every normalized percentage must:
 - be in `[0, 100]`.
 
 Provider fractions must be converted exactly once at the adapter boundary.
-Downstream feed builders never guess a scale.
+Downstream feed builders never guess a scale. Because a forgotten conversion
+still passes the `[0, 100]` range check, the batch is also rejected when every
+rate is `<= 1` or the median win rate is outside 30–70.
 
 ### Counts
 
@@ -274,7 +287,11 @@ Downstream feed builders never guess a scale.
 If `wins` exists:
 
 - `games` must also exist;
-- `wins <= games`.
+- `wins <= games`;
+- `wins / games` must match the stated win rate to within rounding.
+
+A rate over `games = 0` is rejected, and a champion augment row may not have
+more games than the champion.
 
 Do not derive `games` from a rounded win rate and wins, or vice versa.
 
@@ -299,7 +316,13 @@ A row may be marked `champion-specific` only when:
 3. the meaning of that denominator is confirmed in `AramggApiContract`.
 
 If any condition fails, the row must remain `unknown` or the documented
-`global-copy` / `mixed` state.
+`global-copy` / `mixed` state. A `global-copy` row may not carry `wins`, since
+wins over games would be the champion's own rate.
+
+The feed-level `semantics["augments[].winRate"].status` uses the same term,
+`champion-specific` (also used by the scraper, `validate_stats_feeds.py` and the
+site). The site's Synergy is an allow-list: it runs only on `champion-specific`
+and treats every other value, or a missing one, as unavailable.
 
 The adapter must never infer champion-specificity merely because a value is
 nested beneath a champion object.

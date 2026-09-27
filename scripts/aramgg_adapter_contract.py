@@ -15,9 +15,11 @@ on ARAMGG's raw JSON shape.
 
 from __future__ import annotations
 
+import math
+import re
 from dataclasses import dataclass, field
-from datetime import datetime
-from typing import Literal, Protocol, Sequence
+from datetime import datetime, timedelta, timezone
+from typing import Literal, Protocol, Sequence, get_args
 
 RateScale = Literal["fraction-0-1", "percent-0-100"]
 AugmentAvailability = Literal["live", "retired", "unknown"]
@@ -165,12 +167,27 @@ class NormalizedAramggBatch:
     champions: tuple[NormalizedChampion, ...]
 
 
+RARITIES: tuple[str, ...] = ("prismatic", "gold", "silver")
+
+
 class ContractError(ValueError):
     pass
 
 
 class BatchValidationError(ValueError):
     pass
+
+
+def _unconfirmed(value: object) -> bool:
+    """None, a blank string, NaN, or a bool standing in for a number or text all
+    count as unconfirmed: none of them is a documented answer."""
+    if value is None or isinstance(value, bool):
+        return True
+    if isinstance(value, str):
+        return not value.strip()
+    if isinstance(value, float):
+        return math.isnan(value)
+    return False
 
 
 def contract_missing_fields(contract: AramggApiContract) -> list[str]:
@@ -207,7 +224,7 @@ def contract_missing_fields(contract: AramggApiContract) -> list[str]:
         "patch_semantics": contract.patch_semantics,
         "data_version_semantics": contract.data_version_semantics,
     }
-    missing.extend(name for name, value in simple.items() if value is None)
+    missing.extend(name for name, value in simple.items() if _unconfirmed(value))
 
     required_capabilities = {
         "version",
@@ -215,24 +232,20 @@ def contract_missing_fields(contract: AramggApiContract) -> list[str]:
         "champion-index",
         "champion-detail",
     }
-    by_capability = {endpoint.capability: endpoint for endpoint in contract.endpoints}
+    by_capability: dict[str, AramggEndpointContract] = {}
+    for endpoint in contract.endpoints:
+        # two entries for one capability: which one is meant is not confirmed
+        if endpoint.capability in by_capability:
+            missing.append(f"endpoints[{endpoint.capability}] (declared twice)")
+        by_capability[endpoint.capability] = endpoint
     for capability in sorted(required_capabilities):
         endpoint = by_capability.get(capability)
         if endpoint is None:
             missing.append(f"endpoints[{capability}]")
             continue
-        if endpoint.path is None:
-            missing.append(f"endpoints[{capability}].path")
-        if endpoint.method is None:
-            missing.append(f"endpoints[{capability}].method")
-        if endpoint.credits_per_request is None:
-            missing.append(f"endpoints[{capability}].credits_per_request")
-        if endpoint.max_page_size is None:
-            missing.append(f"endpoints[{capability}].max_page_size")
-        if endpoint.pagination is None:
-            missing.append(f"endpoints[{capability}].pagination")
-        if endpoint.response_schema_reference is None:
-            missing.append(f"endpoints[{capability}].response_schema_reference")
+        for name in ("path", "method", "credits_per_request", "max_page_size", "pagination", "response_schema_reference"):
+            if _unconfirmed(getattr(endpoint, name)):
+                missing.append(f"endpoints[{capability}].{name}")
 
     rights = contract.rights
     rights_fields = {
@@ -244,8 +257,16 @@ def contract_missing_fields(contract: AramggApiContract) -> list[str]:
         "rights.prohibited_uses": rights.prohibited_uses,
         "rights.redistribution_terms_reference": rights.redistribution_terms_reference,
         "rights.cache_policy": rights.cache_policy,
+        "rights.cache_ttl_seconds": rights.cache_ttl_seconds,
     }
-    missing.extend(name for name, value in rights_fields.items() if value is None)
+    # the four permission flags must be real booleans, never a stand-in
+    for name in ("internal_persistent_storage_allowed", "public_display_of_raw_rates_allowed",
+                 "derived_statistics_allowed", "historical_snapshots_allowed"):
+        value = getattr(rights, name)
+        if value is not None and not isinstance(value, bool):
+            missing.append(f"rights.{name} (not a boolean)")
+    missing.extend(name for name, value in rights_fields.items()
+                   if value is None or (not isinstance(value, bool) and _unconfirmed(value)))
     return missing
 
 
@@ -257,20 +278,31 @@ def validate_contract_for_ingest(contract: AramggApiContract) -> None:
             + ", ".join(missing)
         )
 
-    if contract.rate_limit_requests is not None and contract.rate_limit_requests <= 0:
-        raise ContractError("rate_limit_requests must be positive")
-    if contract.rate_limit_window_seconds is not None and contract.rate_limit_window_seconds <= 0:
-        raise ContractError("rate_limit_window_seconds must be positive")
-    if isinstance(contract.burst_limit, int) and contract.burst_limit <= 0:
-        raise ContractError("burst_limit must be positive or explicitly 'none'")
-    if isinstance(contract.max_concurrency, int) and contract.max_concurrency <= 0:
-        raise ContractError("max_concurrency must be positive or explicitly 'none'")
+    def positive_int(name: str, value: object, allow_none_literal: bool = False) -> None:
+        if allow_none_literal and value == "none":
+            return
+        if isinstance(value, bool) or not isinstance(value, int) or value <= 0:
+            suffix = " or explicitly 'none'" if allow_none_literal else ""
+            raise ContractError(f"{name} must be a positive integer{suffix}")
+
+    positive_int("rate_limit_requests", contract.rate_limit_requests)
+    positive_int("rate_limit_window_seconds", contract.rate_limit_window_seconds)
+    positive_int("burst_limit", contract.burst_limit, allow_none_literal=True)
+    positive_int("max_concurrency", contract.max_concurrency, allow_none_literal=True)
+    if contract.source_rate_scale not in get_args(RateScale):
+        raise ContractError(f"source_rate_scale {contract.source_rate_scale!r} is not one of {get_args(RateScale)}")
+    if contract.auth_location not in ("header", "query"):
+        raise ContractError(f"auth_location {contract.auth_location!r} must be 'header' or 'query'")
 
     for endpoint in contract.endpoints:
-        if endpoint.credits_per_request is not None and endpoint.credits_per_request < 0:
-            raise ContractError(f"{endpoint.capability}: credits_per_request cannot be negative")
-        if endpoint.max_page_size is not None and endpoint.max_page_size < 0:
-            raise ContractError(f"{endpoint.capability}: max_page_size cannot be negative")
+        credits = endpoint.credits_per_request
+        if isinstance(credits, bool) or not isinstance(credits, (int, float)) or credits < 0:
+            raise ContractError(f"{endpoint.capability}: credits_per_request must be a non-negative number")
+        size = endpoint.max_page_size
+        if isinstance(size, bool) or not isinstance(size, int) or size < 0:
+            raise ContractError(f"{endpoint.capability}: max_page_size must be a non-negative integer")
+        if endpoint.method not in ("GET", "POST"):
+            raise ContractError(f"{endpoint.capability}: method {endpoint.method!r}")
 
     rights = contract.rights
     if rights.internal_persistent_storage_allowed is not True:
@@ -285,33 +317,65 @@ def validate_contract_for_ingest(contract: AramggApiContract) -> None:
         raise ContractError("grades/deltas/synergy require explicit derived-statistics permission")
 
 
-def _validate_pct(value: float, where: str) -> None:
-    if isinstance(value, bool) or not isinstance(value, (int, float)):
+def _validate_pct(value: object, where: str) -> None:
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or math.isnan(value):
         raise BatchValidationError(f"{where}: percentage is not numeric")
     if not 0 <= value <= 100:
         raise BatchValidationError(f"{where}: percentage {value!r} not in internal [0,100] units")
 
 
-def _validate_count(value: int | None, where: str) -> None:
+def _validate_count(value: object, where: str) -> None:
     if value is None:
         return
     if isinstance(value, bool) or not isinstance(value, int) or value < 0:
         raise BatchValidationError(f"{where}: count must be a non-negative integer or null")
 
 
-def _parse_observed_at(value: str) -> datetime:
+def _validate_enum(value: object, allowed: tuple[str, ...], where: str) -> None:
+    if value not in allowed:
+        raise BatchValidationError(f"{where}: {value!r} is not one of {allowed}")
+
+
+def _validate_id(value: object, where: str) -> None:
+    if not isinstance(value, str) or not value.strip():
+        raise BatchValidationError(f"{where}: empty or non-string source id")
+
+
+PATCH_RE = re.compile(r"^\d{1,2}\.\d{1,2}$")
+# a stamp this far ahead of the validator's clock cannot be an observation
+MAX_FUTURE_SKEW = timedelta(hours=1)
+# wins/games must agree with the stated rate to within rounding
+RATE_TOLERANCE_PCT = 0.51
+
+
+def _parse_observed_at(value: object, now: datetime) -> datetime:
+    if not isinstance(value, str):
+        raise BatchValidationError(f"observation.observed_at is not a string: {value!r}")
     try:
         parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
     except ValueError as exc:
         raise BatchValidationError(f"observation.observed_at is not ISO-8601: {value!r}") from exc
     if parsed.tzinfo is None:
         raise BatchValidationError("observation.observed_at must include a timezone")
+    if parsed > now + MAX_FUTURE_SKEW:
+        raise BatchValidationError(f"observation.observed_at {value!r} is in the future")
     return parsed
+
+
+def _all_rates(batch: NormalizedAramggBatch) -> list[float]:
+    rates: list[float] = []
+    for row in batch.global_augments:
+        rates += [row.win_rate_pct, row.pick_rate_pct]
+    for champion in batch.champions:
+        rates.append(champion.win_rate_pct)
+        rates += [r.win_rate_pct for r in champion.augments]
+    return rates
 
 
 def validate_normalized_batch(
     batch: NormalizedAramggBatch,
     contract: AramggApiContract,
+    now: datetime | None = None,
 ) -> None:
     """Validate normalized provider output before it can become internal feeds.
 
@@ -319,28 +383,41 @@ def validate_normalized_batch(
     """
 
     validate_contract_for_ingest(contract)
+    now = now or datetime.now(timezone.utc)
 
-    if not batch.observation.patch.strip():
-        raise BatchValidationError("observation.patch is empty")
-    _parse_observed_at(batch.observation.observed_at)
+    obs = batch.observation
+    if obs.provider != "aramgg":
+        raise BatchValidationError(f"observation.provider {obs.provider!r} is not 'aramgg'")
+    if not isinstance(obs.patch, str) or not PATCH_RE.match(obs.patch.strip()):
+        raise BatchValidationError(f"observation.patch {obs.patch!r} is not a patch like '26.19'")
+    _parse_observed_at(obs.observed_at, now)
+    if obs.data_version is not None and (not isinstance(obs.data_version, str) or not obs.data_version.strip()):
+        raise BatchValidationError("observation.data_version must be a non-empty string or null")
+
+    if not batch.global_augments or not batch.champions:
+        raise BatchValidationError("empty batch: no global augments or no champions")
 
     global_ids: set[str] = set()
+    global_wr: dict[str, float] = {}
     for row in batch.global_augments:
         where = f"global augment {row.source_id!r}"
-        if not row.source_id:
-            raise BatchValidationError(f"{where}: empty source id")
+        _validate_id(row.source_id, where)
         if row.source_id in global_ids:
             raise BatchValidationError(f"{where}: duplicate source id")
         global_ids.add(row.source_id)
+        _validate_enum(row.rarity, RARITIES, f"{where} rarity")
+        _validate_enum(row.availability, get_args(AugmentAvailability), f"{where} availability")
         _validate_pct(row.win_rate_pct, f"{where} win_rate_pct")
         _validate_pct(row.pick_rate_pct, f"{where} pick_rate_pct")
         _validate_count(row.games, f"{where} games")
+        if row.games == 0:
+            raise BatchValidationError(f"{where}: a rate over zero games")
+        global_wr[row.source_id] = row.win_rate_pct
 
     champion_ids: set[str] = set()
     for champion in batch.champions:
         where = f"champion {champion.source_champion_id!r}"
-        if not champion.source_champion_id:
-            raise BatchValidationError(f"{where}: empty source id")
+        _validate_id(champion.source_champion_id, where)
         if champion.source_champion_id in champion_ids:
             raise BatchValidationError(f"{where}: duplicate source id")
         champion_ids.add(champion.source_champion_id)
@@ -348,13 +425,18 @@ def validate_normalized_batch(
         if champion.pick_rate_pct is not None:
             _validate_pct(champion.pick_rate_pct, f"{where} pick_rate_pct")
         _validate_count(champion.games, f"{where} games")
+        if champion.games == 0:
+            raise BatchValidationError(f"{where}: a rate over zero games")
+        if not isinstance(champion.augments, tuple) or not champion.augments:
+            raise BatchValidationError(f"{where}: no augment rows")
 
         seen_augments: set[tuple[str, str]] = set()
         for row in champion.augments:
             key = (row.rarity, row.source_augment_id)
             row_where = f"{where} augment {key!r}"
-            if not row.source_augment_id:
-                raise BatchValidationError(f"{row_where}: empty augment id")
+            _validate_id(row.source_augment_id, row_where)
+            _validate_enum(row.rarity, RARITIES, f"{row_where} rarity")
+            _validate_enum(row.win_rate_semantics, get_args(AugmentWinRateSemantics), f"{row_where} win_rate_semantics")
             if key in seen_augments:
                 raise BatchValidationError(f"{row_where}: duplicate rarity/augment pair")
             seen_augments.add(key)
@@ -365,25 +447,37 @@ def validate_normalized_batch(
             _validate_count(row.games, f"{row_where} games")
             _validate_count(row.wins, f"{row_where} wins")
 
+            if row.games == 0:
+                raise BatchValidationError(f"{row_where}: a rate over zero games")
             if row.wins is not None and row.games is None:
                 raise BatchValidationError(f"{row_where}: wins requires games")
-            if row.wins is not None and row.games is not None and row.wins > row.games:
-                raise BatchValidationError(f"{row_where}: wins exceeds games")
+            if row.wins is not None and row.games is not None:
+                if row.wins > row.games:
+                    raise BatchValidationError(f"{row_where}: wins exceeds games")
+                if abs(100 * row.wins / row.games - row.win_rate_pct) > RATE_TOLERANCE_PCT:
+                    raise BatchValidationError(f"{row_where}: wins/games disagrees with win_rate_pct")
+            if row.games is not None and champion.games is not None and row.games > champion.games:
+                raise BatchValidationError(f"{row_where}: more games than the champion played")
 
             if row.win_rate_semantics == "champion-specific":
-                if row.games is None or row.games <= 0:
+                # validate_contract_for_ingest above guarantees the games semantics are confirmed
+                if row.games is None:
                     raise BatchValidationError(
                         f"{row_where}: champion-specific win rate requires a positive source games denominator"
                     )
-                if contract.champion_augment_games_semantics is None:
-                    raise BatchValidationError(
-                        f"{row_where}: champion-specific rate forbidden until games semantics are confirmed"
-                    )
+            elif row.win_rate_semantics == "global-copy" and row.wins is not None:
+                # wins/games would be the champion's own rate, contradicting "copied from global"
+                raise BatchValidationError(f"{row_where}: global-copy row carries wins")
 
-            # Missing denominator data is allowed, but it must remain missing.
-            # Downstream synergy must not infer games from percentages.
-            if row.games is None and row.win_rate_semantics == "unknown":
-                continue
+    # Rates are percentages: a batch whose every rate is <= 1 was not converted
+    # from a 0..1 source scale (it would pass the [0,100] range check).
+    rates = _all_rates(batch)
+    if rates and max(rates) <= 1.0:
+        raise BatchValidationError("every rate is <= 1: source fractions were not converted to percentages")
+    win_rates = sorted([c.win_rate_pct for c in batch.champions] + list(global_wr.values()))
+    median = win_rates[len(win_rates) // 2]
+    if not 30 <= median <= 70:
+        raise BatchValidationError(f"median win rate {median!r} is not a percentage near 50")
 
     # Coverage floors intentionally remain in validate_stats_feeds.py after
     # identity resolution. This boundary only rejects malformed/semantically

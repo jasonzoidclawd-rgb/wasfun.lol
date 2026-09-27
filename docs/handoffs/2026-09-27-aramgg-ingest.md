@@ -51,7 +51,7 @@ implementation constraints.
    - `data/internal/*`: augment rows with `augmentId`, `winRate`, `pickRate`,
      `availability`;
    - per-champion augment rows **with `games`**;
-   - `semantics["augments[].winRate"].status = "champion-own"` only when the
+   - `semantics["augments[].winRate"].status = "champion-specific"` only when the
      rates really are per-champion.
 
    Then `computeSynergy` (Bonferroni, one-sided 95%) and the Synergy panel
