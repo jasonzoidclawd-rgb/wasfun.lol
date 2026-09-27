@@ -232,41 +232,131 @@ Those are product correctness improvements and should not be simplified away dur
 ### Product naming delta — **intentional migration needed**
 Repository copy and metadata still use "Mayhem Oracle" broadly. The prototype and domain baseline are `wasfun.lol`. Do not do a blind string replacement: metadata, app manifest, structured data, overlay product names, store packaging, and auth/email surfaces need an explicit migration pass.
 
-## 5. Red-team operating style for prototype convergence
+## 5. PR review / red-team operating protocol
 
-The referenced Threads post could not be fetched reliably during this adoption pass because Threads returned rate limiting. Therefore this section records the adversarial review mode requested by the product owner without pretending to quote or reproduce inaccessible post text.
+This section is based on the product owner's supplied description of the open-source `claude-pr-review` workflow. This is the review model to emulate for non-trivial website and product changes.
 
-For every meaningful UI implementation, red-team it as if the reviewer is trying to prove the feature is misleading, fragile, inaccessible, inconsistent, or only works in the happy path.
+The core command model is conceptually:
 
-### Attack the product claim
-Ask:
-- What does this label imply that the underlying data does not actually prove?
-- Is a sample/demo number being mistaken for a real statistic?
-- Does a "best", "top", rank, grade, delta, freshness, or recommendation overstate confidence?
-- Does a provider-global statistic look champion-specific?
-- Does a stale snapshot look live?
+```text
+/pr-review <PR URL>
+```
 
-### Attack the interaction
-Try:
-- empty query;
-- typo;
-- no matches;
-- keyboard-only;
-- repeated Enter;
-- rapid taps;
+The goal is not "ask one model to review harder." The goal is to create **multiple independent review perspectives with deliberately different information access**, then cross-validate their findings before a human decides what to accept.
+
+### Reviewer axes
+
+Use up to five independent review perspectives when the change is large or risky. The exact available models/tools can change; preserve the **roles and independence**, not a hard dependency on a vendor.
+
+1. **Repository-context reviewer**
+   - May search the entire repository.
+   - Focuses on cross-file integration errors, forgotten call sites, stale contracts, hidden coupling, generated-data boundaries, i18n propagation, and behavior that the PR diff alone cannot reveal.
+   - This is the "cc subagent" role in the source workflow.
+
+2. **Diff-only reviewer**
+   - Receives the PR diff with minimal or no repository context.
+   - Reviews it like someone receiving a PR email cold.
+   - Useful specifically because it cannot rationalize a suspicious change using surrounding implementation context.
+   - This is the Codex diff-only role in the source workflow.
+
+3. **Adversarial / red-team reviewer**
+   - Actively tries to break the change rather than merely check style or correctness.
+   - Prioritize fail-open behavior, authorization/entitlement gaps, stale-state handling, date/patch boundaries, empty/missing data, malformed persisted state, feature-flag transitions, and claims that become stronger than the evidence.
+   - This is the Codex red-team role in the source workflow.
+
+4. **Independent low-cost reviewer**
+   - A separate model/perspective used to increase diversity cheaply.
+   - Do not dismiss findings because the reviewer is considered "weaker"; the source workflow explicitly reports cases where the only ultimately confirmed finding came from this axis.
+   - Gemini Flash filled this role in the source workflow.
+
+5. **Optional fifth reviewer**
+   - Add only when it contributes a genuinely different failure model or information boundary.
+   - Do not add a reviewer merely to reach five.
+   - The source workflow explicitly disabled Gemini Pro because it was not producing useful review value; model count is not the objective.
+
+### Independence rule: the finder may not verify itself
+
+A reviewer that discovers a finding **must not be the reviewer that decides whether that finding is valid**.
+
+Required cross-check pattern:
+- a finding discovered with full-repo context should be verified by a reviewer with a narrower/diff-only perspective when possible;
+- a finding discovered from the diff should be verified against repository context by a different reviewer;
+- a red-team finding should be verified by a non-red-team reviewer against actual code/contracts/tests;
+- when reviewer tooling permits, do not send the verifier the finder's conclusion as unquestioned truth; send the concrete claim and evidence to reproduce.
+
+This is borrowed from security-audit logic: discovery and validation are separate jobs.
+
+### Consensus does not waive verification
+
+If every reviewer independently flags the same issue, **verify it again anyway**.
+
+Reviewer agreement raises priority; it does not substitute for reproduction.
+
+A high-confidence finding should have:
+- the concrete behavior or invariant allegedly violated;
+- file/path/line or diff evidence;
+- a reproduction or reasoning chain;
+- independent verifier evidence;
+- expected impact;
+- proposed disposition: fix / accept risk / false positive / needs human decision.
+
+### Rejected findings stay in the report
+
+Do not silently delete a finding because another reviewer disputes it.
+
+For each rejected or unresolved finding, preserve:
+- the original claim;
+- evidence **for** the claim;
+- evidence **against** the claim;
+- verifier conclusion;
+- remaining uncertainty;
+- the human decision, if one has been made.
+
+The review report is an audit trail, not a cleaned-up list designed to make the PR look good.
+
+### Human remains the final decision-maker
+
+The multi-reviewer system produces evidence and disagreement; it does not replace product/engineering judgment.
+
+The final report should make it easy for a human to answer:
+- What definitely breaks?
+- What is probably wrong but not fully reproduced?
+- What was raised and disproved?
+- What disagreement remains?
+- Which issue is a product tradeoff rather than a code defect?
+
+### wasfun.lol attack checklist
+
+The following are high-value attack categories for this repository. They are **inputs to the reviewer roles above**, not a replacement for independent reviewers and cross-validation.
+
+#### Product/statistical claims
+Try to disprove:
+- whether a label implies more certainty than the data supports;
+- sample/demo numbers being rendered as production statistics;
+- "best", "top", rank, grade, delta, freshness, or recommendation claims without matching confidence;
+- provider-global statistics appearing champion-specific;
+- stale snapshots appearing live;
+- a missing-data state being converted into a confident fallback.
+
+#### Interaction/state
+Exercise:
+- empty query, typo, no matches;
+- keyboard-only use and repeated Enter;
+- rapid/repeated taps;
 - back/forward navigation;
-- browser refresh on a deep route;
-- losing network after initial render;
-- stale localStorage;
-- corrupted localStorage;
-- signed-out → signed-in transition;
-- member → expired member transition;
-- feature flag on/off without changing the client bundle assumption.
+- refresh on deep routes;
+- network loss after initial render;
+- stale/corrupt localStorage;
+- signed-out → signed-in;
+- member → expired member;
+- feature flag on/off transitions;
+- previous-patch data crossing into a new patch;
+- persisted game state for the wrong champion or patch.
 
-### Attack responsive behavior
+#### Responsive/accessibility
 Test at minimum:
 - 320 px portrait;
-- common 360/390 px phones;
+- 360/390 px phones;
 - phone landscape;
 - tablet portrait/landscape;
 - 1024-ish laptop;
@@ -275,70 +365,80 @@ Test at minimum:
 Look for:
 - bottom tabs covering controls;
 - search dropdown clipping;
-- sticky header collisions;
-- tables forcing sideways scroll;
-- 44 px targets being lost in compact modes;
-- CJK labels wrapping into unusable navigation;
-- safe-area failures on iOS.
+- sticky-header collisions;
+- accidental horizontal scrolling;
+- <44 px touch targets;
+- CJK navigation breakage;
+- iOS safe-area failures;
+- invisible keyboard focus;
+- unnamed icon controls;
+- broken modal focus;
+- state conveyed by color alone;
+- reduced-motion violations;
+- hidden content remaining tabbable.
 
-### Attack accessibility
-Check:
-- semantic heading order;
-- visible keyboard focus;
-- accessible names for icon-only controls;
-- input labels;
-- screen-reader announcement of expanded/collapsed content;
-- color is not the only state cue;
-- grade/rarity contrast;
-- reduced-motion;
-- touch target floor;
-- modal focus trap and return;
-- no hidden content that remains tabbable.
-
-### Attack localization
-For every changed surface:
-- all five locales present;
+#### Localization
+Verify:
+- all five locales;
 - long Japanese/Korean/Chinese strings;
-- no raw English field rendered when a localized resolver exists;
-- no locale embedded in canonical IDs/cache keys incorrectly;
-- dates/numbers format correctly;
-- search matches localized display names and useful canonical aliases;
-- language switching preserves route/context.
+- localized-name resolver use;
+- canonical IDs remain locale-neutral;
+- date/number formatting;
+- search against localized display names plus useful canonical aliases;
+- route/context preservation when switching language.
 
-### Attack data boundaries
-Inspect rendered HTML, RSC payloads, JSON, static assets, network responses, and client state:
-- no internal fields;
-- no member-only reconstruction path;
-- no entitlement enforced only by hidden UI;
-- kill switch actually removes augment statistics;
-- no source/provider metadata accidentally exposing pipeline internals;
-- ads/analytics honor consent and protected surfaces.
+#### Data/entitlement boundaries
+Inspect rendered HTML, RSC payloads, JSON, static assets, network responses, and client state for:
+- internal fields;
+- member-only reconstruction paths;
+- UI-only entitlement enforcement;
+- augment-statistics kill-switch leaks;
+- pipeline/provider internals;
+- consent failures;
+- protected-surface ad/analytics leaks.
 
-### Attack failure states
+#### Failure states
 Force:
-- absent icons/images;
+- missing icons/images;
 - missing augment statistics;
-- retired augment;
-- new augment not yet in source stats;
-- stale patch feed;
-- patch boundary before the first trustworthy new-patch observation;
+- retired augments;
+- new augments without source statistics;
+- stale feeds;
+- patch boundary before trustworthy new-patch observations;
 - unavailable score pack;
 - failed auth;
 - failed checkout;
-- feature-disabled plans/member surface.
+- disabled member/plan flags.
 
-The UI should become less specific when evidence weakens, not manufacture certainty.
+As evidence weakens, the UI should become less specific rather than manufacture certainty.
 
-### Attack continuity
+#### Cross-surface continuity
 Compare:
-- Home → champion → Plan;
-- global search → augment;
-- Augments → expanded detail → champion context;
+- Home → Champion → Plan;
+- global search → Augment;
+- Augments → detail → champion context;
 - Patch change → affected augment/champion;
-- desktop → mobile;
-- web → overlay where scoring is shared.
+- desktop ↔ mobile;
+- web ↔ overlay where scoring is shared.
 
-Terminology, grades, freshness, and access state must agree.
+Terminology, grades, freshness, access state, and statistical meaning must agree.
+
+### Minimum review report shape
+
+For a non-trivial PR, the final synthesized report should contain:
+
+| Field | Required content |
+| --- | --- |
+| Finding | concise concrete claim |
+| Finder | which independent reviewer axis found it |
+| Severity | impact if true, not reviewer confidence |
+| Evidence for | code/diff/runtime/test evidence supporting it |
+| Independent verifier | a different reviewer axis |
+| Evidence against | contradictory evidence or failed reproduction |
+| Status | confirmed / rejected / unresolved / product decision |
+| Human disposition | fix / defer / accept / investigate |
+
+Do not collapse "rejected" into "deleted." Do not collapse "everyone agrees" into "verified."
 
 ## 6. Acceptance criteria for new website work
 
