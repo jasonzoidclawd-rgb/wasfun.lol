@@ -62,7 +62,20 @@ Primitives:
      change.
    - 24H arrows need a snapshot of the previous day; `stats-snapshots/` holds
      one day today, so none show.
-3. Membership, paywall moments, and Stripe checkout with webhook → entitlements.
+3. **Done (phase 3 PR):** Membership page (yearly/monthly toggle, Free vs
+   Member, trial CTA, invite codes, FAQ), Account billing panel, and Stripe:
+   `POST /api/billing/checkout` (Checkout session, 7-day trial on a first
+   subscription only), `POST /api/billing/portal` (customer portal: change,
+   card, cancel), `POST /api/billing/webhook` (signed events → one `member`
+   entitlement per subscription, 48h grace, out-of-order events ignored).
+   Migration `20260927_stripe_billing.sql`. Off unless
+   `NEXT_PUBLIC_WASFUN_CHECKOUT=on` with keys, price ids and display prices
+   set (see `.env.local.example`).
+   Go-live checklist: create the product and two prices in Stripe; set the
+   env on Vercel; apply the migration; add the webhook endpoint
+   (`/api/billing/webhook`) for `checkout.session.completed` and
+   `customer.subscription.*`; enable the customer portal (cancel at period
+   end); run one test-mode purchase end to end.
 4. aramgg ingest and the twice-daily refresh. This also rewrites the long-form
    source copy on `/method` and `/about`, which still names arammayhem.com.
 
