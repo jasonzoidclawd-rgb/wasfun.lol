@@ -951,7 +951,7 @@ function App() {
         <div className="startup-tip">
           <img src="/icon.png" alt="" className="startup-icon" />
           <div className="startup-tip-text">
-            <div className="startup-title">Mayhem Oracle</div>
+            <div className="startup-title">wasfun.lol</div>
             <div className="startup-hint">⌘Q disabled — use menu bar icon to exit</div>
             <div className="startup-hint">Or ⌘⌥⎋ (Force Quit)</div>
           </div>

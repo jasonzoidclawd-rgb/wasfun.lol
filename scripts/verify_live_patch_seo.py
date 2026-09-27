@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PATCH_NOTES_PATH = ROOT / "public" / "data" / "patch-notes.json"
 SUPPORTED_LOCALES = ("en", "zh-TW", "zh-CN", "ja", "ko")
 DEFAULT_LOCALE = "en"
-USER_AGENT = "mayhem-oracle-live-seo-verifier/1.0"
+USER_AGENT = "wasfunlol-live-seo-verifier/1.0"
 
 
 @dataclass(frozen=True)

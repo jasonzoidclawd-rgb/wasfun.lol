@@ -14,7 +14,7 @@ from typing import Callable
 
 DEFAULT_BASE_URL = "https://wasfun.lol"
 EXPECTED_MATCHED_PATH = "/api/auth/signout"
-USER_AGENT = "mayhem-oracle-live-auth-redirect-verifier/1.0"
+USER_AGENT = "wasfunlol-live-auth-redirect-verifier/1.0"
 
 
 @dataclass(frozen=True)

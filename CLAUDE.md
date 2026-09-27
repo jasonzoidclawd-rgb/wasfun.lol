@@ -1,4 +1,4 @@
-# Mayhem Oracle — Project Context
+# wasfun.lol — Project Context
 
 ARAM Mayhem decision engine: Next.js 16 PWA (App Router, TypeScript, Tailwind
 v4, next-intl) + optional Tauri overlay in `overlay/`. $0 architecture: static

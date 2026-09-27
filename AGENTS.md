@@ -1,4 +1,4 @@
-# AGENTS.md — Mayhem Oracle
+# AGENTS.md — wasfun.lol
 
 Operating rules for AI agents in this repository. Project context, contracts,
 and the data pipeline live in `CLAUDE.md` — read it first; don't duplicate it.

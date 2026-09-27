@@ -1,5 +1,5 @@
 """
-Mayhem Oracle — Champion Base Stats Scraper
+wasfun.lol — Champion Base Stats Scraper
 ============================================
 Fetches champion base stats + per-level growth from Riot Data Dragon,
 then merges them into data/internal/champions.json.
@@ -19,7 +19,7 @@ from urllib.request import urlopen, Request
 from champion_slug_aliases import canonical_champion_slug
 from data_paths import INTERNAL_DATA_DIR
 
-HEADERS = {"User-Agent": "Mozilla/5.0 (Mayhem-Oracle-Scraper/1.0)"}
+HEADERS = {"User-Agent": "Mozilla/5.0 (wasfunlol-Scraper/1.0)"}
 OUT = INTERNAL_DATA_DIR / "champions.json"
 CDRAGON_ICON_TEMPLATE = (
     "https://raw.communitydragon.org/latest/plugins/"

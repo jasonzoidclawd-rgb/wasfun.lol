@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PUBLIC_DATA_DIR = ROOT / "public" / "data"
 DEFAULT_BASE_URL = "https://wasfun.lol"
 CHECK_LOCALES = ("en", "zh-TW")
-USER_AGENT = "mayhem-oracle-live-entity-routes/1.0"
+USER_AGENT = "wasfunlol-live-entity-routes/1.0"
 
 
 @dataclass(frozen=True)

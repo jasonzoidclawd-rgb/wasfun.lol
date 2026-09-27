@@ -1,5 +1,5 @@
 """
-Mayhem Oracle — arammayhem.com Scraper
+wasfun.lol — arammayhem.com Scraper
 =======================================
 Fetches champion tier list, augments, and combos from arammayhem.com.
 Outputs generated JSON to data/internal/ for decision runtime use.

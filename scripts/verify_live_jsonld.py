@@ -204,7 +204,7 @@ def pick_targets(repo_root: Path) -> dict[str, str]:
 
 
 def fetch(url: str, timeout: int = 30) -> str:
-    request = urllib.request.Request(url, headers={"User-Agent": "mayhem-oracle-jsonld-verifier"})
+    request = urllib.request.Request(url, headers={"User-Agent": "wasfunlol-jsonld-verifier"})
     with urllib.request.urlopen(request, timeout=timeout) as response:
         return response.read().decode("utf-8", errors="replace")
 

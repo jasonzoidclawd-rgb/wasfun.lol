@@ -1,4 +1,4 @@
-// ─── Core data types for Mayhem Oracle ───
+// ─── Core data types for wasfun.lol ───
 // These mirror the JSON cache structure from the data pipeline.
 
 export type ChampionRole =
@@ -109,7 +109,7 @@ export interface Combo {
   type: "synergy" | "trap" | "fun" | "bug";
 }
 
-// ─── Patch notes (official Riot article + deterministic Mayhem Oracle linking) ───
+// ─── Patch notes (official Riot article + deterministic wasfun.lol linking) ───
 
 export type ChangeKind =
   | "buffed"

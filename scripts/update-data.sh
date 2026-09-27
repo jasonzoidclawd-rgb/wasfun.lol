@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Mayhem Oracle — per-patch data refresh
+# wasfun.lol — per-patch data refresh
 #
 # Lane failure policy
 # -------------------

@@ -26,7 +26,7 @@ NEWS_PATH = "/en-us/news/game-updates/"
 SCRAPE_N_PATCHES = 6
 OUT_DIR = INTERNAL_DATA_DIR
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Mayhem-Oracle-Patch-Metadata/1.0)",
+    "User-Agent": "Mozilla/5.0 (wasfunlol-Patch-Metadata/1.0)",
     "Accept": "text/html,application/xhtml+xml",
     "Accept-Language": "en-US,en;q=0.9",
 }
