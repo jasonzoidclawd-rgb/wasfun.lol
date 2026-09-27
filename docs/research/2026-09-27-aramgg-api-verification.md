@@ -212,8 +212,9 @@ Consequences for wasfun.lol:
 
 ### Open items for the keyed session
 
-1. Probe (≈ 5 credits): `config.json`, `augments.json`, `champions.json`, one raw
-   per-champion file. Confirm the documented shapes against
+1. Probe with `python3 scripts/probe_aramgg.py` (≤ 3 credits): `config.json`,
+   `augments.json`, `champions.json`, one raw per-champion file, normalized by
+   the real mapping. Confirm the documented shapes against
    `scripts/test_aramgg_mapping.py`'s fixtures, that `key` equals our CDragon
    `augmentNameId`, the observed pick-rate sums, and the `stats.date` values.
 2. `python3 scripts/fetch_aramgg_stats.py` (≈ 175 credits) — the normalizer

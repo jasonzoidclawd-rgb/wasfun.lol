@@ -439,5 +439,25 @@ class LaneWithDocumentedPayloads(unittest.TestCase):
                 lane.check_patch_against_structural(stats, structural)
 
 
+class Probe(unittest.TestCase):
+    def test_probe_fetches_four_resources_and_normalizes_one_champion(self):
+        import probe_aramgg
+        payloads = Payloads(champions=ROSTER[:5], augments=CATALOG[:30])
+        client = FakeClient(payloads)
+        out = probe_aramgg.probe(client, AramggNormalizer(), IDENTITY)
+        self.assertEqual(client.calls, ["version", "global", "index", f"detail:{ROSTER[0]['id']}"])
+        self.assertEqual((out["patch"], out["sourcePatch"], out["dataVersion"]), ("26.19", "16.19", "16.19.1"))
+        self.assertEqual(out["observedAt"], "2026-09-26T00:00:00+00:00")
+        self.assertEqual(out["augments"]["listed"], 30)
+        self.assertEqual(out["augments"]["keyEqualsCdragonAugmentId"], out["augments"]["withKey"])
+        self.assertEqual(out["champions"], {"listed": 5, "ranked": 5, "pickRateSumPct": 29.0})
+        self.assertEqual(out["sampleChampion"]["winRateSemantics"], ["not-published"])
+        self.assertEqual(out["populations"]["champion"], "tencent/CN")
+
+    def test_probe_budget_is_three_credits(self):
+        import probe_aramgg
+        self.assertEqual(probe_aramgg.PROBE_CREDITS, 3)
+
+
 if __name__ == "__main__":
     unittest.main()

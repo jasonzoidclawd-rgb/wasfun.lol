@@ -198,6 +198,27 @@ class AramggNormalizer:
             raise BatchValidationError("champions.json: no champions")
         return rows
 
+    def index_summary(self, index_payload: object, global_payload: object) -> dict:
+        """Counts for a probe report: listed/ranked champions, listed augments and
+        the observed champion pick-rate sum (percent)."""
+        rows = self._champion_rows(index_payload, None)
+        ranked = [row["stats"] for row in rows.values() if isinstance(row.get("stats"), dict)]
+        pick = [to_pct(stats.get("pickRate"), SCALE, "champions.json pickRate") or 0.0 for stats in ranked]
+        listed = global_payload.get("data") if isinstance(global_payload, dict) else None
+        return {"championsListed": len(rows), "championsRanked": len(ranked),
+                "championPickRateSumPct": round(sum(pick), 1),
+                "augmentsListed": len(listed) if isinstance(listed, list) else None}
+
+    @staticmethod
+    def restrict_index(index_payload: object, champion_id: str) -> dict:
+        """champions.json cut to one champion (meta.total with it), for a probe
+        that normalizes a single champion through the unchanged mapping."""
+        if not isinstance(index_payload, dict) or not isinstance(index_payload.get("data"), list) \
+                or not isinstance(index_payload.get("meta"), dict):
+            raise BatchValidationError("champions.json: not an ApiEnvelope")
+        one = [row for row in index_payload["data"] if isinstance(row, dict) and str(row.get("id")) == champion_id]
+        return {**index_payload, "meta": {**index_payload["meta"], "total": len(one)}, "data": one}
+
     def champion_ids(self, index_payload: object) -> list[str]:
         """Champions to fetch per-champion rows for: every listed champion the
         ranking publishes statistics for (the docs: take ids from the list, never

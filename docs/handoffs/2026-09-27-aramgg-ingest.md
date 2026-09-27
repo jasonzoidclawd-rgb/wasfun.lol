@@ -109,9 +109,11 @@ Everything below runs today against fakes and real repo data; none of it needs t
 3. **Blocked:** the configured `ARAMGG_DATA_API_KEY` is rejected (HTTP 401
    `invalid_api_key` for both documented auth headers; not in the documented
    `hx_live_…` format). Put a valid key from the developer console into the
-   cloud environment and the Actions secret, start a new session, then run the
-   probe and `python3 scripts/fetch_aramgg_stats.py` (≈ 175 credits; a second run
-   on the same `dataVersion` spends 0 and only stamps `checkedAt`).
+   cloud environment and the Actions secret, start a new session, then run
+   `python3 scripts/probe_aramgg.py` (≤ 3 credits, writes nothing, prints only
+   non-secret facts) and, if it exits 0, `python3 scripts/fetch_aramgg_stats.py`
+   (≈ 175 credits; a second run on the same `dataVersion` spends 0 and only
+   stamps `checkedAt`).
 4. Decide how grades work without provider history (research doc, open item 3),
    then switch the champion catalog (Home/Champions win rates, from
    `public/data/champions.json`) and the source copy to ARAMGG. The provider gate
