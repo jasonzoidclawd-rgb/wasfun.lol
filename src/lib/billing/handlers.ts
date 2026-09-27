@@ -4,6 +4,7 @@
  * ones via createBillingDeps().
  */
 import type Stripe from "stripe";
+import { isSupportedLocale } from "@/i18n/routing";
 import { TRIAL_DAYS, intervalOf, type Interval, type StripeConfig } from "./config";
 import { syncSubscription, type BillingStore, type SubscriptionSnapshot } from "./sync";
 
@@ -12,6 +13,9 @@ export interface BillingUser {
   email?: string;
 }
 
+/** Whether the signed-in user already holds a paid membership; "unknown" when the lookup failed. */
+export type MemberCheck = "member" | "not-member" | "unknown";
+
 export interface BillingDeps {
   enabled: () => boolean;
   config: () => StripeConfig | null;
@@ -19,24 +23,25 @@ export interface BillingDeps {
   store: () => BillingStore & {
     customerFor(userId: string): Promise<string | null>;
     hasSubscriptionHistory(userId: string): Promise<boolean>;
+    /** a subscription that is live or still settling (trialing, active, past_due, incomplete) */
+    hasOpenSubscription(userId: string): Promise<boolean>;
   };
   currentUser: () => Promise<BillingUser | null>;
-  isMember: () => Promise<boolean>;
+  memberCheck: () => Promise<MemberCheck>;
   /** absolute URL of a locale-routed path */
   url: (path: string, locale: string) => string;
   now: () => Date;
+  log: (message: string, detail?: Record<string, unknown>) => void;
 }
 
 const json = (body: unknown, status = 200) =>
   Response.json(body, { status, headers: { "Cache-Control": "private, no-store" } });
 
-const STRIPE_LOCALES: Record<string, Stripe.Checkout.SessionCreateParams.Locale> = {
-  en: "en",
-  "zh-TW": "zh-TW",
-  "zh-CN": "zh",
-  ja: "ja",
-  ko: "ko",
-};
+/** Our locales are all Stripe Checkout locales, except Simplified Chinese, which Stripe calls "zh". */
+const stripeLocale = (locale: string): Stripe.Checkout.SessionCreateParams.Locale =>
+  (locale === "zh-CN" ? "zh" : locale) as Stripe.Checkout.SessionCreateParams.Locale;
+
+const localeOf = (value: unknown): string => (typeof value === "string" && isSupportedLocale(value) ? value : "en");
 
 /** Stripe's subscription shape → ours. Period end lives on the item since API 2025-03-31. */
 export function snapshotFrom(sub: Stripe.Subscription, cfg: StripeConfig): SubscriptionSnapshot {
@@ -60,50 +65,69 @@ export function snapshotFrom(sub: Stripe.Subscription, cfg: StripeConfig): Subsc
 export async function handleCheckout(request: Request, deps: BillingDeps): Promise<Response> {
   const cfg = deps.config();
   if (!deps.enabled() || !cfg) return json({ error: "checkout-disabled" }, 404);
-  const body = (await request.json().catch(() => ({}))) as { interval?: string; locale?: string };
+  const body = (await request.json().catch(() => ({}))) as { interval?: string; locale?: unknown };
   const interval: Interval | null = body.interval === "month" || body.interval === "year" ? body.interval : null;
-  if (!interval) return json({ error: "bad-interval" }, 400);
-  const locale = body.locale && body.locale in STRIPE_LOCALES ? body.locale : "en";
+  const price = interval ? cfg.prices[interval] : null;
+  if (!interval || !price) return json({ error: "bad-interval" }, 400);
+  const locale = localeOf(body.locale);
 
   const user = await deps.currentUser();
   if (!user) return json({ error: "unauthenticated" }, 401);
-  if (await deps.isMember()) return json({ error: "already-member" }, 409);
+  // Fail closed: a failed lookup must not let a paying member buy twice.
+  const member = await deps.memberCheck();
+  if (member === "unknown") return json({ error: "lookup-failed" }, 503);
+  if (member === "member") return json({ error: "already-member" }, 409);
 
-  const stripe = deps.stripe();
   const store = deps.store();
-  let customer = await store.customerFor(user.id);
-  if (!customer) {
-    customer = (await stripe.customers.create({ email: user.email, metadata: { user_id: user.id } })).id;
-    await store.linkCustomer(user.id, customer);
-  }
-  // One free trial per account: anyone who has ever subscribed pays from day one.
-  const trial = !(await store.hasSubscriptionHistory(user.id));
+  if (await store.hasOpenSubscription(user.id)) return json({ error: "already-subscribed" }, 409);
 
-  const session = await stripe.checkout.sessions.create({
-    mode: "subscription",
-    customer,
-    client_reference_id: user.id,
-    line_items: [{ price: cfg.prices[interval], quantity: 1 }],
-    subscription_data: { metadata: { user_id: user.id }, ...(trial ? { trial_period_days: TRIAL_DAYS } : {}) },
-    locale: STRIPE_LOCALES[locale],
-    success_url: `${deps.url("/membership", locale)}?checkout=success`,
-    cancel_url: `${deps.url("/membership", locale)}?checkout=cancel`,
-  });
-  if (!session.url) return json({ error: "no-session-url" }, 502);
-  return json({ url: session.url, trial });
+  try {
+    const stripe = deps.stripe();
+    let customer = await store.customerFor(user.id);
+    if (!customer) {
+      // Idempotent per user: two tabs opening checkout at once get one customer.
+      customer = (
+        await stripe.customers.create({ email: user.email, metadata: { user_id: user.id } }, { idempotencyKey: `customer:${user.id}` })
+      ).id;
+      await store.linkCustomer(user.id, customer);
+    }
+    // One free trial per account: anyone who has ever subscribed pays from day one.
+    const trial = !(await store.hasSubscriptionHistory(user.id));
+
+    const session = await stripe.checkout.sessions.create({
+      mode: "subscription",
+      customer,
+      client_reference_id: user.id,
+      line_items: [{ price, quantity: 1 }],
+      subscription_data: { metadata: { user_id: user.id }, ...(trial ? { trial_period_days: TRIAL_DAYS } : {}) },
+      locale: stripeLocale(locale),
+      success_url: `${deps.url("/membership", locale)}?checkout=success`,
+      cancel_url: `${deps.url("/membership", locale)}?checkout=cancel`,
+    });
+    if (!session.url) return json({ error: "no-session-url" }, 502);
+    return json({ url: session.url, trial });
+  } catch (e) {
+    deps.log("billing checkout failed", { error: String(e) });
+    return json({ error: "stripe-error" }, 502);
+  }
 }
 
 /** POST /api/billing/portal {locale} → {url} of the Stripe customer portal (manage, cancel). */
 export async function handlePortal(request: Request, deps: BillingDeps): Promise<Response> {
-  if (!deps.config()) return json({ error: "checkout-disabled" }, 404);
-  const body = (await request.json().catch(() => ({}))) as { locale?: string };
-  const locale = body.locale && body.locale in STRIPE_LOCALES ? body.locale : "en";
+  if (!deps.config()) return json({ error: "billing-disabled" }, 404);
+  const body = (await request.json().catch(() => ({}))) as { locale?: unknown };
+  const locale = localeOf(body.locale);
   const user = await deps.currentUser();
   if (!user) return json({ error: "unauthenticated" }, 401);
-  const customer = await deps.store().customerFor(user.id);
-  if (!customer) return json({ error: "no-customer" }, 404);
-  const session = await deps.stripe().billingPortal.sessions.create({ customer, return_url: deps.url("/account", locale) });
-  return json({ url: session.url });
+  try {
+    const customer = await deps.store().customerFor(user.id);
+    if (!customer) return json({ error: "no-customer" }, 404);
+    const session = await deps.stripe().billingPortal.sessions.create({ customer, return_url: deps.url("/account", locale) });
+    return json({ url: session.url });
+  } catch (e) {
+    deps.log("billing portal failed", { error: String(e) });
+    return json({ error: "stripe-error" }, 502);
+  }
 }
 
 const SUBSCRIPTION_EVENTS = new Set([
@@ -117,7 +141,7 @@ const SUBSCRIPTION_EVENTS = new Set([
 /**
  * POST /api/billing/webhook. Only a correctly signed Stripe event moves an
  * entitlement. A store failure answers 500 so Stripe retries; everything
- * else answers 200 (including events we ignore).
+ * else answers 200 (including events we ignore, which are logged).
  */
 export async function handleWebhook(request: Request, deps: BillingDeps): Promise<Response> {
   const cfg = deps.config();
@@ -134,27 +158,24 @@ export async function handleWebhook(request: Request, deps: BillingDeps): Promis
   }
 
   const eventAt = new Date(event.created * 1000);
+  const done = (result: string) => {
+    if (result === "no-user") deps.log("billing webhook: no user for subscription event", { event: event.id, type: event.type });
+    return json({ received: true, result });
+  };
   try {
     if (SUBSCRIPTION_EVENTS.has(event.type)) {
-      const result = await syncSubscription(deps.store(), snapshotFrom(event.data.object as Stripe.Subscription, cfg), eventAt, deps.now());
-      return json({ received: true, result });
+      return done(await syncSubscription(deps.store(), snapshotFrom(event.data.object as Stripe.Subscription, cfg), eventAt, deps.now()));
     }
     if (event.type === "checkout.session.completed") {
       const session = event.data.object as Stripe.Checkout.Session;
-      if (session.mode !== "subscription" || !session.subscription) return json({ received: true, result: "ignored" });
+      if (session.mode !== "subscription" || !session.subscription) return done("ignored");
       const subId = typeof session.subscription === "string" ? session.subscription : session.subscription.id;
-      const sub = await stripe.subscriptions.retrieve(subId);
-      const snap = snapshotFrom(sub, cfg);
-      const result = await syncSubscription(
-        deps.store(),
-        { ...snap, userId: snap.userId ?? session.client_reference_id ?? null },
-        eventAt,
-        deps.now(),
-      );
-      return json({ received: true, result });
+      const snap = snapshotFrom(await stripe.subscriptions.retrieve(subId), cfg);
+      return done(await syncSubscription(deps.store(), { ...snap, userId: snap.userId ?? session.client_reference_id ?? null }, eventAt, deps.now()));
     }
-  } catch {
+  } catch (e) {
+    deps.log("billing webhook sync failed", { event: event.id, error: String(e) });
     return json({ error: "sync-failed" }, 500);
   }
-  return json({ received: true, result: "ignored" });
+  return done("ignored");
 }

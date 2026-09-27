@@ -3,11 +3,13 @@ import path from "node:path";
 import Stripe from "stripe";
 import { describe, expect, it, vi } from "vitest";
 import { checkoutEnabled, displayPrices, stripeConfig, TRIAL_DAYS } from "@/lib/billing/config";
-import { entitlementFor, syncSubscription, type BillingStore, type SubscriptionSnapshot } from "@/lib/billing/sync";
+import { entitlementFor, MissingUserError, syncSubscription, type SubscriptionSnapshot } from "@/lib/billing/sync";
 import { handleCheckout, handlePortal, handleWebhook, type BillingDeps } from "@/lib/billing/handlers";
 
-const ENV = {
+const ENV: Record<string, string | undefined> = {
   NEXT_PUBLIC_WASFUN_CHECKOUT: "on",
+  NEXT_PUBLIC_SUPABASE_URL: "https://x.supabase.co",
+  SUPABASE_SERVICE_ROLE_KEY: "service",
   STRIPE_SECRET_KEY: "sk_test_x",
   STRIPE_WEBHOOK_SECRET: "whsec_test",
   STRIPE_PRICE_MEMBER_MONTHLY: "price_m",
@@ -24,21 +26,46 @@ function sub(over: Partial<SubscriptionSnapshot> = {}): SubscriptionSnapshot {
     currentPeriodEnd: t("2026-11-01T00:00:00Z"), cancelAtPeriodEnd: false, userId: "u1", ...over };
 }
 
+const tick = () => new Promise((r) => setTimeout(r, 0));
+
+/**
+ * In-memory store with the same guarantees the SQL gives (unique link per
+ * subscription, updates guarded by event time, admin revokes sticky), and an
+ * await between steps so concurrent calls genuinely interleave.
+ */
 function memoryStore() {
+  type Ent = { status: string; expiresAt: string | null; userId: string; eventAt: string; revokedBy: string | null };
   const s = {
     customers: new Map<string, string>(),
-    subs: new Map<string, { entitlementId: string | null; lastEventAt: string | null; status?: string }>(),
-    ents: new Map<string, { status: string; expiresAt: string | null; userId: string }>(),
+    subs: new Map<string, { status: string; eventAt: string }>(),
+    ents: new Map<string, Ent>(), // key: subscription id
+    users: new Set(["u1"]),
   };
-  const store: BillingStore & { customerFor(u: string): Promise<string | null>; hasSubscriptionHistory(u: string): Promise<boolean> } = {
-    async userForCustomer(c) { return [...s.customers].find(([, v]) => v === c)?.[0] ?? null; },
-    async customerFor(u) { return s.customers.get(u) ?? null; },
-    async linkCustomer(u, c) { s.customers.set(u, c); },
-    async hasSubscriptionHistory() { return s.subs.size > 0; },
-    async getSubscription(id) { return s.subs.get(id) ?? null; },
-    async upsertSubscription(r) { s.subs.set(r.id, { entitlementId: r.entitlementId, lastEventAt: r.lastEventAt, status: r.status }); },
-    async insertEntitlement(userId, target) { const id = `e${s.ents.size + 1}`; s.ents.set(id, { ...target, userId }); return id; },
-    async updateEntitlement(id, target) { s.ents.set(id, { ...s.ents.get(id)!, ...target }); },
+  const store: ReturnType<BillingDeps["store"]> = {
+    async userForCustomer(c) { await tick(); return [...s.customers].find(([, v]) => v === c)?.[0] ?? null; },
+    async customerFor(u) { await tick(); return s.customers.get(u) ?? null; },
+    async linkCustomer(u, c) { await tick(); if (!s.users.has(u)) throw new MissingUserError(u); s.customers.set(u, c); },
+    async hasSubscriptionHistory(u) { await tick(); return [...s.subs.values()].length > 0 && s.customers.has(u); },
+    async hasOpenSubscription() { await tick(); return [...s.subs.values()].some((x) => ["trialing", "active", "past_due", "incomplete"].includes(x.status)); },
+    async recordSubscription(r) {
+      await tick();
+      const cur = s.subs.get(r.id);
+      if (!cur || cur.eventAt < r.eventAt) s.subs.set(r.id, { status: r.status, eventAt: r.eventAt });
+    },
+    async applyEntitlement(userId, subId, target, at) {
+      if (target.action === "hold") return "applied";
+      await tick();
+      const cur = s.ents.get(subId);
+      if (target.action === "grant") {
+        if (!cur) { s.ents.set(subId, { status: "active", expiresAt: target.expiresAt, userId, eventAt: at, revokedBy: null }); return "applied"; }
+        await tick();
+        if (cur.eventAt < at && cur.revokedBy !== "admin") { Object.assign(cur, { status: "active", expiresAt: target.expiresAt, eventAt: at, revokedBy: null }); return "applied"; }
+        return "stale";
+      }
+      if (!cur) return "applied";
+      if (cur.eventAt <= at && cur.revokedBy !== "admin") { Object.assign(cur, { status: "revoked", expiresAt: target.at, eventAt: at, revokedBy: "billing" }); return "applied"; }
+      return "stale";
+    },
   };
   return { s, store };
 }
@@ -51,40 +78,73 @@ describe("configuration", () => {
     expect(checkoutEnabled({ ...ENV, STRIPE_PRICE_MEMBER_YEARLY: undefined })).toBe(false);
     expect(checkoutEnabled({ ...ENV, WASFUN_PRICE_MEMBER_YEARLY: undefined })).toBe(false);
     expect(checkoutEnabled({})).toBe(false);
+    // a purchase must be able to END in a membership: webhook secret and service key are required
+    expect(checkoutEnabled({ ...ENV, STRIPE_WEBHOOK_SECRET: undefined })).toBe(false);
+    expect(checkoutEnabled({ ...ENV, SUPABASE_SERVICE_ROLE_KEY: undefined })).toBe(false);
+  });
+
+  it("keeps the webhook and portal configured when checkout is switched off by removing a price", () => {
+    const cfg2 = stripeConfig({ ...ENV, STRIPE_PRICE_MEMBER_YEARLY: undefined });
+    expect(cfg2).not.toBeNull();
+    expect(cfg2!.webhookSecret).toBe("whsec_test");
+    expect(checkoutEnabled({ ...ENV, STRIPE_PRICE_MEMBER_YEARLY: undefined })).toBe(false);
     expect(displayPrices(ENV)).toEqual({ currency: "USD", month: 3, year: 20 });
   });
 });
 
 describe("subscription → entitlement", () => {
-  it("keeps access through the trial and the paid period, with grace", () => {
-    expect(entitlementFor(sub({ status: "trialing", trialEnd: t("2026-10-08T00:00:00Z") }), now)).toEqual({ status: "active", expiresAt: "2026-10-10T00:00:00.000Z" });
-    expect(entitlementFor(sub(), now)).toEqual({ status: "active", expiresAt: "2026-11-03T00:00:00.000Z" });
-    expect(entitlementFor(sub({ status: "past_due" }), now)?.status).toBe("active");
+  it("grants through the trial and the paid period, with grace", () => {
+    expect(entitlementFor(sub({ status: "trialing", trialEnd: t("2026-10-08T00:00:00Z") }), now)).toEqual({ action: "grant", expiresAt: "2026-10-10T00:00:00.000Z" });
+    expect(entitlementFor(sub(), now)).toEqual({ action: "grant", expiresAt: "2026-11-03T00:00:00.000Z" });
   });
 
-  it("revokes on cancel, unpaid and expired checkout; grants nothing before payment", () => {
-    for (const status of ["canceled", "unpaid", "incomplete_expired"]) expect(entitlementFor(sub({ status }), now)?.status).toBe("revoked");
-    expect(entitlementFor(sub({ status: "incomplete" }), now)).toBeNull();
+  it("holds on past_due: never extends into the period that was not paid", () => {
+    expect(entitlementFor(sub({ status: "past_due", currentPeriodEnd: t("2027-10-01T00:00:00Z") }), now)).toEqual({ action: "hold" });
+    expect(entitlementFor(sub({ status: "incomplete" }), now)).toEqual({ action: "hold" });
   });
 
-  it("creates one entitlement per subscription and moves it, ignoring out-of-order events", async () => {
+  it("revokes on cancel, unpaid, expired checkout and pause", () => {
+    for (const status of ["canceled", "unpaid", "incomplete_expired", "paused"]) expect(entitlementFor(sub({ status }), now).action).toBe("revoke");
+  });
+
+  it("creates at most one entitlement per subscription, even under concurrent webhooks", async () => {
     const { s, store } = memoryStore();
-    expect(await syncSubscription(store, sub({ status: "trialing", trialEnd: t("2026-10-08T00:00:00Z") }), new Date("2026-10-01T00:00:00Z"), now)).toBe("applied");
-    expect(await syncSubscription(store, sub(), new Date("2026-10-08T00:00:00Z"), now)).toBe("applied");
+    const trialing = sub({ status: "trialing", trialEnd: t("2026-10-08T00:00:00Z") });
+    await Promise.all([
+      syncSubscription(store, trialing, new Date("2026-10-01T00:00:00Z"), now),
+      syncSubscription(store, trialing, new Date("2026-10-01T00:00:01Z"), now),
+    ]);
     expect(s.ents.size).toBe(1);
-    expect(s.ents.get("e1")).toMatchObject({ status: "active", expiresAt: "2026-11-03T00:00:00.000Z", userId: "u1" });
-    // a late, older "trialing" event must not roll the member back
+    await syncSubscription(store, sub({ status: "canceled" }), new Date("2026-10-05T00:00:00Z"), now);
+    expect([...s.ents.values()].every((e) => e.status === "revoked")).toBe(true);
+  });
+
+  it("applies events in order: older events are stale, and a cancel wins a same-second tie", async () => {
+    const { s, store } = memoryStore();
+    expect(await syncSubscription(store, sub(), new Date("2026-10-08T00:00:00Z"), now)).toBe("applied");
     expect(await syncSubscription(store, sub({ status: "trialing" }), new Date("2026-10-02T00:00:00Z"), now)).toBe("stale");
     expect(await syncSubscription(store, sub({ status: "canceled" }), new Date("2026-10-20T00:00:00Z"), now)).toBe("applied");
-    expect(s.ents.get("e1")?.status).toBe("revoked");
-    expect(s.ents.size).toBe(1);
+    // an "active" event stamped in the same second as the cancel does not revive access
+    expect(await syncSubscription(store, sub(), new Date("2026-10-20T00:00:00Z"), now)).toBe("stale");
+    expect(s.ents.get("sub_1")?.status).toBe("revoked");
   });
 
-  it("finds the user through the customer when metadata is missing, and drops unknown customers", async () => {
-    const { store } = memoryStore();
+  it("never re-activates a row an admin revoked", async () => {
+    const { s, store } = memoryStore();
+    await syncSubscription(store, sub(), new Date("2026-10-01T00:00:00Z"), now);
+    s.ents.get("sub_1")!.revokedBy = "admin";
+    s.ents.get("sub_1")!.status = "revoked";
+    expect(await syncSubscription(store, sub(), new Date("2026-11-01T00:00:00Z"), now)).toBe("stale");
+    expect(s.ents.get("sub_1")?.status).toBe("revoked");
+  });
+
+  it("finds the user through the customer when metadata is missing, drops unknown customers, and acks deleted users", async () => {
+    const { s, store } = memoryStore();
     expect(await syncSubscription(store, sub({ userId: null }), now, now)).toBe("no-user");
     await store.linkCustomer("u1", "cus_1");
     expect(await syncSubscription(store, sub({ userId: null }), now, now)).toBe("applied");
+    s.users.delete("u1");
+    expect(await syncSubscription(store, sub(), new Date("2026-10-02T00:00:00Z"), now)).toBe("no-user");
   });
 });
 
@@ -103,9 +163,10 @@ function deps(over: Partial<BillingDeps> = {}, mem = memoryStore()) {
     stripe: () => stripe,
     store: () => mem.store,
     currentUser: async () => ({ id: "u1", email: "a@b.c" }),
-    isMember: async () => false,
+    memberCheck: async () => "not-member",
     url: (p, l) => `https://wasfun.lol${l === "en" ? "" : `/${l}`}${p}`,
     now: () => now,
+    log: () => {},
     ...over,
   };
   return { d, created, mem, stripe };
@@ -122,7 +183,9 @@ describe("checkout", () => {
   it("requires a signed-in non-member and a known interval", async () => {
     expect((await handleCheckout(post({ interval: "week" }), deps().d)).status).toBe(400);
     expect((await handleCheckout(post({ interval: "year" }), deps({ currentUser: async () => null }).d)).status).toBe(401);
-    expect((await handleCheckout(post({ interval: "year" }), deps({ isMember: async () => true }).d)).status).toBe(409);
+    expect((await handleCheckout(post({ interval: "year" }), deps({ memberCheck: async () => "member" }).d)).status).toBe(409);
+    // fail closed when the membership lookup fails
+    expect((await handleCheckout(post({ interval: "year" }), deps({ memberCheck: async () => "unknown" }).d)).status).toBe(503);
   });
 
   it("creates a subscription session with the configured price and a first-time trial", async () => {
@@ -143,10 +206,32 @@ describe("checkout", () => {
 
   it("gives no second trial to an account that has subscribed before", async () => {
     const mem = memoryStore();
+    await mem.store.linkCustomer("u1", "cus_1");
     await syncSubscription(mem.store, sub({ status: "canceled" }), now, now);
     const { d, created } = deps({}, mem);
     expect(await (await handleCheckout(post({ interval: "month" }), d)).json()).toMatchObject({ trial: false });
     expect((created[0].subscription_data as Record<string, unknown>).trial_period_days).toBeUndefined();
+  });
+
+  it("refuses a second subscription while one is open, and ignores unknown locales", async () => {
+    const mem = memoryStore();
+    await syncSubscription(mem.store, sub({ status: "trialing", trialEnd: t("2026-10-08T00:00:00Z") }), now, now);
+    expect(await (await handleCheckout(post({ interval: "month" }), deps({}, mem).d)).json()).toEqual({ error: "already-subscribed" });
+    const { d, created } = deps();
+    await handleCheckout(post({ interval: "month", locale: "constructor" }), d);
+    expect(created[0].locale).toBe("en");
+  });
+
+  it("uses an idempotency key per user when creating the Stripe customer", async () => {
+    const { d, stripe } = deps();
+    await handleCheckout(post({ interval: "month" }), d);
+    expect(vi.mocked(stripe.customers.create).mock.calls[0][1]).toEqual({ idempotencyKey: "customer:u1" });
+  });
+
+  it("answers 502 instead of crashing when Stripe fails", async () => {
+    const { d, stripe } = deps();
+    vi.mocked(stripe.checkout.sessions.create).mockRejectedValueOnce(new Error("stripe down"));
+    expect((await handleCheckout(post({ interval: "month" }), d)).status).toBe(502);
   });
 });
 
@@ -189,7 +274,7 @@ describe("webhook", () => {
 
   it("answers 500 when storage fails, so Stripe retries", async () => {
     const mem = memoryStore();
-    mem.store.upsertSubscription = async () => { throw new Error("db down"); };
+    mem.store.recordSubscription = async () => { throw new Error("db down"); };
     const { d, stripe } = deps({}, mem);
     const ev = { id: "evt", type: "customer.subscription.created", created: t("2026-10-01T00:00:00Z"), data: { object: stripeSub("trialing") } };
     expect((await handleWebhook(signed(ev, stripe), d)).status).toBe(500);

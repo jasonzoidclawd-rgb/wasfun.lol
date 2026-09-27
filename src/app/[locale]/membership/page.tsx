@@ -29,21 +29,35 @@ export async function generateMetadata({
   };
 }
 
-async function readViewer(): Promise<{ viewer: ViewerState; hasCustomer: boolean }> {
+type ViewerInfo = {
+  viewer: ViewerState;
+  hasCustomer: boolean;
+  trialEligible: boolean;
+  /** latest subscription status, for the checkout-return banner */
+  subStatus: string | null;
+};
+
+async function readViewer(): Promise<ViewerInfo> {
+  const none: ViewerInfo = { viewer: "anon", hasCustomer: false, trialEligible: true, subStatus: null };
   try {
     const supabase = await createClient();
     const {
       data: { user },
     } = await supabase.auth.getUser();
-    if (!user) return { viewer: "anon", hasCustomer: false };
-    const [{ data }, { data: customer }] = await Promise.all([
+    if (!user) return none;
+    const [ents, customer, subs] = await Promise.all([
       supabase.from("entitlements").select("kind,status,starts_at,expires_at").eq("user_id", user.id),
       supabase.from("billing_customers").select("user_id").eq("user_id", user.id).maybeSingle(),
+      supabase.from("billing_subscriptions").select("status").eq("user_id", user.id).order("updated_at", { ascending: false }).limit(1),
     ]);
-    const verdict = pickActiveMemberEntitlement((data as EntitlementRow[]) ?? [], new Date());
-    return { viewer: verdict.active ? "member" : "free", hasCustomer: !!customer };
+    // A failed lookup is unknown, never "free": a member must not be offered a second purchase.
+    if (ents.error) return { ...none, viewer: "unknown" };
+    const verdict = pickActiveMemberEntitlement((ents.data as EntitlementRow[]) ?? [], new Date());
+    const viewer: ViewerState = !verdict.active ? "free" : verdict.entitlement.kind === "member" ? "member" : "trial";
+    const latest = ((subs.data as { status: string }[] | null) ?? [])[0] ?? null;
+    return { viewer, hasCustomer: !!customer.data, trialEligible: !subs.error && !latest, subStatus: latest?.status ?? null };
   } catch {
-    return { viewer: "anon", hasCustomer: false };
+    return { ...none, viewer: "unknown" };
   }
 }
 
@@ -64,7 +78,8 @@ export default async function MembershipPage({
   const { checkout: returned } = await searchParams;
   const t = await getTranslations("memberPage");
   const tm = await getTranslations("membership");
-  const { viewer, hasCustomer } = await readViewer();
+  const { viewer, hasCustomer, trialEligible, subStatus } = await readViewer();
+  const signedIn = viewer !== "anon" && viewer !== "unknown";
   const checkout = checkoutEnabled();
   const prices = displayPrices();
   const signed = FREE_PLANS_ANON + SIGN_IN_BONUS;
@@ -84,9 +99,9 @@ export default async function MembershipPage({
 
   return (
     <div className="pb-[72px]">
-      {returned === "success" && (
+      {returned === "success" && signedIn && (
         <div role="status" className="mx-auto mt-8 max-w-[1100px] border border-[oklch(0.74_0.19_295_/_0.55)] bg-[var(--color-bg-card)] px-6 py-5">
-          <div className="bc-kicker">{t("successKicker")}</div>
+          <div className="bc-kicker">{subStatus === "trialing" ? t("successKicker") : t("successKickerPaid")}</div>
           <div className="mt-2 font-display text-[40px] font-extrabold uppercase leading-[.9] text-[var(--color-text-primary)]">{t("successTitle")}</div>
           <p className="mt-2 text-[15.5px] text-[var(--color-text-secondary)]">{viewer === "member" ? t("successBody") : t("successPending")}</p>
         </div>
@@ -110,6 +125,7 @@ export default async function MembershipPage({
         checkout={checkout}
         viewer={viewer}
         trialDays={TRIAL_DAYS}
+        trialEligible={trialEligible}
         freePlans={FREE_PLANS_ANON}
         signedInPlans={signed}
       />
@@ -122,7 +138,7 @@ export default async function MembershipPage({
           </div>
         )}
 
-        {viewer !== "member" && (
+        {(viewer === "free" || viewer === "anon") && (
           <div id="code" className="scroll-mt-24 border-b border-[var(--color-border-default)] py-4">
             <div className="bc-link text-[15px]">{t("codeTitle")}</div>
             <div className="mt-3.5 max-w-md">

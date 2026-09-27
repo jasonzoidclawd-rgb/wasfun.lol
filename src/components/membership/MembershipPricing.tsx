@@ -5,7 +5,12 @@ import { useLocale, useTranslations } from "next-intl";
 import { GoogleSignInButton } from "@/components/auth/GoogleSignInButton";
 import type { DisplayPrices, Interval } from "@/lib/billing/config";
 
-export type ViewerState = "anon" | "free" | "member";
+/**
+ * Who is looking: signed out, signed in without membership, holding a comped
+ * trial (may upgrade), a paid member, or unknown (the lookup failed — never
+ * shown a purchase, never downgraded to "free").
+ */
+export type ViewerState = "anon" | "free" | "trial" | "member" | "unknown";
 
 /** POST to a billing route and follow the Stripe URL it returns. */
 export async function goToStripe(route: "checkout" | "portal", body: Record<string, string>): Promise<string | null> {
@@ -65,6 +70,7 @@ export function MembershipPricing({
   checkout,
   viewer,
   trialDays,
+  trialEligible,
   freePlans,
   signedInPlans,
 }: {
@@ -72,6 +78,8 @@ export function MembershipPricing({
   checkout: boolean;
   viewer: ViewerState;
   trialDays: number;
+  /** false for anyone who has subscribed before: they pay from day one */
+  trialEligible: boolean;
   freePlans: number;
   signedInPlans: number;
 }) {
@@ -82,7 +90,11 @@ export function MembershipPricing({
   const [error, setError] = useState<string | null>(null);
 
   const money = (n: number) =>
-    new Intl.NumberFormat(locale, { style: "currency", currency: prices.currency, ...(n === 0 ? { maximumFractionDigits: 0 } : {}) }).format(n);
+    new Intl.NumberFormat(locale, {
+      style: "currency",
+      currency: prices.currency,
+      ...(n === 0 ? { minimumFractionDigits: 0, maximumFractionDigits: 0 } : {}),
+    }).format(n);
   const priced = checkout && prices.month !== null && prices.year !== null;
   const save = priced ? Math.round((1 - prices.year! / (12 * prices.month!)) * 100) : 0;
   const price = priced ? (interval === "year" ? prices.year! : prices.month!) : null;
@@ -136,7 +148,7 @@ export function MembershipPricing({
         <div className="flex flex-col border border-[var(--color-neon-primary)] bg-[var(--color-bg-card)] p-7">
           <div className="flex items-center justify-between">
             <span className="font-display text-[15px] font-bold uppercase leading-none tracking-[.12em] text-[var(--color-neon-primary)]">{t("memberTitle")}</span>
-            {priced && (
+            {priced && trialEligible && (
               <span className="font-display text-[13px] font-bold uppercase leading-none tracking-[.1em] text-[var(--color-text-secondary)]">
                 {t("trialChip", { days: trialDays })}
               </span>
@@ -163,7 +175,9 @@ export function MembershipPricing({
           <ul className="mt-6 flex flex-col gap-3 border-t border-[var(--color-border-hover)] pt-5 text-[15.5px] font-medium leading-[1.4] text-[var(--color-text-primary)]">
             <li>{t("memberPlans")}</li>
             <li>{t("memberAds")}</li>
-            <li>{t("memberSynergy")}</li>
+            <li>
+              {t("memberSynergy")} <span className="text-[var(--color-text-muted)]">{t("memberSynergySoon")}</span>
+            </li>
             <li>{t("memberAdvisor")}</li>
           </ul>
 
@@ -172,6 +186,8 @@ export function MembershipPricing({
               <div className="border border-[var(--color-border-hover)] p-3.5 text-center font-display text-base font-bold uppercase leading-none tracking-[.08em] text-[var(--color-text-primary)]">
                 {t("youreMember")}
               </div>
+            ) : viewer === "unknown" ? (
+              <p className="text-[14.5px] leading-normal text-[var(--color-text-secondary)]">{t("unknownViewer")}</p>
             ) : priced && viewer === "anon" ? (
               <div className="flex flex-col items-start gap-2">
                 <GoogleSignInButton next="/membership" label={t("signInToStart")} />
@@ -179,7 +195,7 @@ export function MembershipPricing({
               </div>
             ) : priced ? (
               <button type="button" disabled={busy} onClick={start} className="bc-btn bc-btn-primary h-[50px] w-full text-lg disabled:opacity-60">
-                {busy ? t("starting") : t("startTrial", { days: trialDays })}
+                {busy ? t("starting") : trialEligible ? t("startTrial", { days: trialDays }) : t("subscribe")}
               </button>
             ) : (
               <a href="#code" className="bc-btn bc-btn-ghost w-full">
@@ -188,7 +204,12 @@ export function MembershipPricing({
             )}
             {error && <p className="mt-2 text-sm text-[#ff8a94]">{error}</p>}
           </div>
-          {priced && viewer !== "member" && <p className="mt-3 text-[13px] leading-normal text-[var(--color-text-muted)]">{t("trialFine", { days: trialDays })}</p>}
+          {viewer === "trial" && priced && <p className="mt-3 text-[13px] leading-normal text-[var(--color-text-secondary)]">{t("trialHolder")}</p>}
+          {priced && viewer !== "member" && viewer !== "unknown" && (
+            <p className="mt-3 text-[13px] leading-normal text-[var(--color-text-muted)]">
+              {trialEligible ? t("trialFine", { days: trialDays }) : t("noTrialFine")}
+            </p>
+          )}
         </div>
       </section>
     </>

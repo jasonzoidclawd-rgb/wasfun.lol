@@ -27,7 +27,7 @@ async function savedGameNames(locale: string): Promise<Record<string, string>> {
   return names;
 }
 
-type BillingRow = { status: string; trial_end: string | null; current_period_end: string | null; cancel_at_period_end: boolean };
+type BillingRow = { status: string; trial_end: string | null; current_period_end: string | null; cancel_at_period_end: boolean; updated_at: string | null };
 
 interface SessionRow {
   id: string;
@@ -86,23 +86,32 @@ export default async function AccountPage({
       .limit(20),
     supabase
       .from("billing_subscriptions")
-      .select("status,trial_end,current_period_end,cancel_at_period_end")
+      .select("status,trial_end,current_period_end,cancel_at_period_end,updated_at")
       .eq("user_id", user.id)
       .order("updated_at", { ascending: false })
       .limit(1),
   ]);
   const tb = await getTranslations("memberPage");
   const billing = ((billingRows as BillingRow[] | null) ?? [])[0] ?? null;
-  const billingDate = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString(locale) : "");
+  const billingDate = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString(locale, { timeZone: "UTC" }) : "");
+  // One line per Stripe status; terminal statuses say what happened, never "renews".
   const billingLine = !billing
     ? null
     : billing.status === "trialing"
-      ? tb("billingTrial", { date: billingDate(billing.trial_end) })
-      : billing.cancel_at_period_end || billing.status === "canceled"
-        ? tb("billingEnds", { date: billingDate(billing.current_period_end) })
+      ? billing.cancel_at_period_end
+        ? tb("billingTrialEnds", { date: billingDate(billing.trial_end) })
+        : tb("billingTrial", { date: billingDate(billing.trial_end) })
+      : billing.status === "active"
+        ? billing.cancel_at_period_end
+          ? tb("billingEnds", { date: billingDate(billing.current_period_end) })
+          : tb("billingRenews", { date: billingDate(billing.current_period_end) })
         : billing.status === "past_due"
           ? tb("billingPastDue")
-          : tb("billingRenews", { date: billingDate(billing.current_period_end) });
+          : billing.status === "unpaid" || billing.status === "paused"
+            ? tb("billingUnpaid")
+            : billing.status === "incomplete"
+              ? tb("billingIncomplete")
+              : tb("billingEnded", { date: billingDate(billing.updated_at) });
 
   const rows = (entitlementRows as EntitlementRow[]) ?? [];
   const now = new Date();

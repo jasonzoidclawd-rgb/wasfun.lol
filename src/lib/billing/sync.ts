@@ -1,8 +1,16 @@
 /**
- * Stripe subscription → membership entitlement. One subscription owns one
- * `entitlements` row (kind "member"), linked through billing_subscriptions.
- * Pure mapping first, then an applier over injectable storage so the webhook
- * is tested without Stripe or Supabase.
+ * Stripe subscription → membership entitlement. One subscription owns at most
+ * one `entitlements` row (kind "member"), keyed by
+ * `entitlements.billing_subscription_id` (unique). The mapping is pure; the
+ * storage it drives makes every write safe under concurrent, out-of-order
+ * webhook delivery:
+ *
+ *   - the row is created with insert-or-ignore on the unique key, so two
+ *     concurrent events can never create two rows;
+ *   - every update carries its Stripe event time and applies only when newer
+ *     than the row's `billing_event_at` (a revocation also wins a same-second
+ *     tie), in one statement, so an older event never overwrites a newer one;
+ *   - a row an admin revoked is never re-activated by billing.
  */
 import { GRACE_HOURS } from "./config";
 
@@ -21,92 +29,100 @@ export interface SubscriptionSnapshot {
 }
 
 export type EntitlementTarget =
-  | { status: "active"; expiresAt: string }
-  | { status: "revoked"; expiresAt: string | null }
-  | null;
+  /** grant or extend access until expiresAt */
+  | { action: "grant"; expiresAt: string }
+  /** end access now */
+  | { action: "revoke"; at: string }
+  /** leave access exactly as it is (no extension) */
+  | { action: "hold" };
 
 const iso = (s: number) => new Date(s * 1000).toISOString();
 
 /**
- * What the member's entitlement should be for this subscription state.
- * `null` means "no entitlement yet" (checkout not completed).
+ * What the member's entitlement should become for this subscription state.
+ *
+ * `past_due` holds: by the time Stripe marks a subscription past due it has
+ * already advanced `current_period_end` to the period that was NOT paid, so
+ * extending to it would hand out an unpaid period. Access keeps the date the
+ * last paid (or trial) period gave it, and Stripe's retries end in `active`
+ * (paid: extend), or `unpaid` / `canceled` (revoke).
  */
 export function entitlementFor(sub: SubscriptionSnapshot, now: Date): EntitlementTarget {
   const grace = GRACE_HOURS * 3600;
   switch (sub.status) {
     case "trialing": {
       const end = sub.trialEnd ?? sub.currentPeriodEnd;
-      return end ? { status: "active", expiresAt: iso(end + grace) } : null;
+      return end ? { action: "grant", expiresAt: iso(end + grace) } : { action: "hold" };
     }
     case "active":
-    case "past_due": // Stripe is retrying the card: keep access through the paid period
-      return sub.currentPeriodEnd ? { status: "active", expiresAt: iso(sub.currentPeriodEnd + grace) } : null;
+      return sub.currentPeriodEnd ? { action: "grant", expiresAt: iso(sub.currentPeriodEnd + grace) } : { action: "hold" };
+    case "past_due":
+    case "incomplete":
+      return { action: "hold" };
     case "canceled":
     case "unpaid":
     case "incomplete_expired":
-      return { status: "revoked", expiresAt: now.toISOString() };
-    default: // incomplete, paused: nothing granted
-      return null;
+    case "paused": // trial ended without a payment method; `resumed` re-grants
+      return { action: "revoke", at: now.toISOString() };
+    default:
+      return { action: "hold" };
   }
+}
+
+/** Thrown by a store when the user no longer exists (account deleted). */
+export class MissingUserError extends Error {}
+
+export interface SubscriptionRecord {
+  id: string;
+  userId: string;
+  customerId: string;
+  status: string;
+  priceId: string | null;
+  interval: "month" | "year" | null;
+  trialEnd: string | null;
+  currentPeriodEnd: string | null;
+  cancelAtPeriodEnd: boolean;
+  eventAt: string;
 }
 
 export interface BillingStore {
   /** user for a Stripe customer id */
   userForCustomer(customerId: string): Promise<string | null>;
   linkCustomer(userId: string, customerId: string): Promise<void>;
-  /** stored row for the subscription */
-  getSubscription(id: string): Promise<{ entitlementId: string | null; lastEventAt: string | null } | null>;
-  upsertSubscription(row: {
-    id: string;
-    userId: string;
-    customerId: string;
-    status: string;
-    priceId: string | null;
-    interval: "month" | "year" | null;
-    trialEnd: string | null;
-    currentPeriodEnd: string | null;
-    cancelAtPeriodEnd: boolean;
-    entitlementId: string | null;
-    lastEventAt: string;
-  }): Promise<void>;
-  insertEntitlement(userId: string, target: { status: string; expiresAt: string | null }, note: string): Promise<string>;
-  updateEntitlement(id: string, target: { status: string; expiresAt: string | null }): Promise<void>;
+  /** Insert-or-update the subscription record, only if eventAt is newer than the stored one. */
+  recordSubscription(row: SubscriptionRecord): Promise<void>;
+  /**
+   * Apply a target to the subscription's entitlement atomically (see file
+   * comment). Returns "stale" when a newer event already applied.
+   */
+  applyEntitlement(userId: string, subscriptionId: string, target: EntitlementTarget, eventAt: string): Promise<"applied" | "stale">;
 }
 
 export type SyncResult = "applied" | "stale" | "no-user";
 
-/**
- * Apply one subscription state, idempotently and in order: an event older
- * than the last one applied to this subscription is ignored (Stripe does not
- * guarantee delivery order).
- */
 export async function syncSubscription(store: BillingStore, sub: SubscriptionSnapshot, eventAt: Date, now: Date): Promise<SyncResult> {
   const userId = sub.userId ?? (await store.userForCustomer(sub.customer));
   if (!userId) return "no-user";
-  if (sub.userId) await store.linkCustomer(sub.userId, sub.customer);
-
-  const existing = await store.getSubscription(sub.id);
-  if (existing?.lastEventAt && new Date(existing.lastEventAt) > eventAt) return "stale";
-
-  const target = entitlementFor(sub, now);
-  let entitlementId = existing?.entitlementId ?? null;
-  if (target) {
-    if (entitlementId) await store.updateEntitlement(entitlementId, target);
-    else if (target.status === "active") entitlementId = await store.insertEntitlement(userId, target, `stripe:${sub.id}`);
+  const at = eventAt.toISOString();
+  try {
+    if (sub.userId) await store.linkCustomer(sub.userId, sub.customer);
+    const result = await store.applyEntitlement(userId, sub.id, entitlementFor(sub, now), at);
+    await store.recordSubscription({
+      id: sub.id,
+      userId,
+      customerId: sub.customer,
+      status: sub.status,
+      priceId: sub.priceId,
+      interval: sub.interval,
+      trialEnd: sub.trialEnd ? iso(sub.trialEnd) : null,
+      currentPeriodEnd: sub.currentPeriodEnd ? iso(sub.currentPeriodEnd) : null,
+      cancelAtPeriodEnd: sub.cancelAtPeriodEnd,
+      eventAt: at,
+    });
+    return result;
+  } catch (e) {
+    // The account was deleted: nothing to grant, and retrying won't help.
+    if (e instanceof MissingUserError) return "no-user";
+    throw e;
   }
-
-  await store.upsertSubscription({
-    id: sub.id,
-    userId,
-    customerId: sub.customer,
-    status: sub.status,
-    priceId: sub.priceId,
-    interval: sub.interval,
-    trialEnd: sub.trialEnd ? iso(sub.trialEnd) : null,
-    currentPeriodEnd: sub.currentPeriodEnd ? iso(sub.currentPeriodEnd) : null,
-    cancelAtPeriodEnd: sub.cancelAtPeriodEnd,
-    entitlementId,
-    lastEventAt: eventAt.toISOString(),
-  });
-  return "applied";
 }

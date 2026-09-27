@@ -10,75 +10,110 @@ import { localizedUrl } from "@/lib/site";
 import type { Locale } from "@/i18n/routing";
 import { checkoutEnabled, stripeConfig } from "./config";
 import type { BillingDeps } from "./handlers";
+import { MissingUserError, type EntitlementTarget } from "./sync";
 
 type Service = ReturnType<typeof createServiceClient>;
+type DbError = { message: string; code?: string } | null;
 
-function must<T>(result: { data: T; error: { message: string } | null }): T {
-  if (result.error) throw new Error(result.error.message);
+const OPEN_STATUSES = ["trialing", "active", "past_due", "incomplete"];
+
+/** Foreign-key violation on user_id: the account no longer exists. */
+function check<T>(result: { data: T; error: DbError }): T {
+  if (result.error) {
+    if (result.error.code === "23503") throw new MissingUserError(result.error.message);
+    throw new Error(result.error.message);
+  }
   return result.data;
 }
 
 export function supabaseBillingStore(db: Service): ReturnType<BillingDeps["store"]> {
   return {
     async userForCustomer(customerId) {
-      const data = must(await db.from("billing_customers").select("user_id").eq("stripe_customer_id", customerId).maybeSingle());
+      const data = check(await db.from("billing_customers").select("user_id").eq("stripe_customer_id", customerId).maybeSingle());
       return (data as { user_id: string } | null)?.user_id ?? null;
     },
     async customerFor(userId) {
-      const data = must(await db.from("billing_customers").select("stripe_customer_id").eq("user_id", userId).maybeSingle());
+      const data = check(await db.from("billing_customers").select("stripe_customer_id").eq("user_id", userId).maybeSingle());
       return (data as { stripe_customer_id: string } | null)?.stripe_customer_id ?? null;
     },
     async linkCustomer(userId, customerId) {
-      must(await db.from("billing_customers").upsert({ user_id: userId, stripe_customer_id: customerId }, { onConflict: "user_id" }));
+      check(await db.from("billing_customers").upsert({ user_id: userId, stripe_customer_id: customerId }, { onConflict: "user_id" }));
     },
     async hasSubscriptionHistory(userId) {
-      const data = must(await db.from("billing_subscriptions").select("stripe_subscription_id").eq("user_id", userId).limit(1));
+      const data = check(await db.from("billing_subscriptions").select("stripe_subscription_id").eq("user_id", userId).limit(1));
       return ((data as unknown[] | null) ?? []).length > 0;
     },
-    async getSubscription(id) {
-      const data = must(
-        await db.from("billing_subscriptions").select("entitlement_id,last_event_at").eq("stripe_subscription_id", id).maybeSingle(),
-      ) as { entitlement_id: string | null; last_event_at: string | null } | null;
-      return data ? { entitlementId: data.entitlement_id, lastEventAt: data.last_event_at } : null;
-    },
-    async upsertSubscription(r) {
-      must(
-        await db.from("billing_subscriptions").upsert(
-          {
-            stripe_subscription_id: r.id,
-            user_id: r.userId,
-            stripe_customer_id: r.customerId,
-            status: r.status,
-            price_id: r.priceId,
-            billing_interval: r.interval,
-            trial_end: r.trialEnd,
-            current_period_end: r.currentPeriodEnd,
-            cancel_at_period_end: r.cancelAtPeriodEnd,
-            entitlement_id: r.entitlementId,
-            last_event_at: r.lastEventAt,
-            updated_at: new Date().toISOString(),
-          },
-          { onConflict: "stripe_subscription_id" },
-        ),
+    async hasOpenSubscription(userId) {
+      const data = check(
+        await db.from("billing_subscriptions").select("stripe_subscription_id").eq("user_id", userId).in("status", OPEN_STATUSES).limit(1),
       );
+      return ((data as unknown[] | null) ?? []).length > 0;
     },
-    async insertEntitlement(userId, target, note) {
-      const data = must(
+    async recordSubscription(r) {
+      const row = {
+        stripe_subscription_id: r.id,
+        user_id: r.userId,
+        stripe_customer_id: r.customerId,
+        status: r.status,
+        price_id: r.priceId,
+        billing_interval: r.interval,
+        trial_end: r.trialEnd,
+        current_period_end: r.currentPeriodEnd,
+        cancel_at_period_end: r.cancelAtPeriodEnd,
+        last_event_at: r.eventAt,
+        updated_at: new Date().toISOString(),
+      };
+      // insert once, then update only from a newer event
+      check(await db.from("billing_subscriptions").upsert(row, { onConflict: "stripe_subscription_id", ignoreDuplicates: true }));
+      check(await db.from("billing_subscriptions").update(row).eq("stripe_subscription_id", r.id).lt("last_event_at", r.eventAt));
+    },
+    async applyEntitlement(userId, subscriptionId, target: EntitlementTarget, eventAt) {
+      if (target.action === "hold") return "applied";
+      const now = new Date().toISOString();
+      if (target.action === "grant") {
+        const inserted = check(
+          await db
+            .from("entitlements")
+            .upsert(
+              {
+                user_id: userId,
+                kind: "member",
+                status: "active",
+                expires_at: target.expiresAt,
+                billing_subscription_id: subscriptionId,
+                billing_event_at: eventAt,
+                note: `stripe:${subscriptionId}`,
+              },
+              { onConflict: "billing_subscription_id", ignoreDuplicates: true },
+            )
+            .select("id"),
+        ) as unknown[] | null;
+        if (inserted?.length) return "applied";
+        const updated = check(
+          await db
+            .from("entitlements")
+            .update({ status: "active", expires_at: target.expiresAt, billing_event_at: eventAt, revoked_by: null, updated_at: now })
+            .eq("billing_subscription_id", subscriptionId)
+            .lt("billing_event_at", eventAt)
+            // never re-activate a row an admin revoked
+            .or("revoked_by.is.null,revoked_by.eq.billing")
+            .select("id"),
+        ) as unknown[] | null;
+        return updated?.length ? "applied" : "stale";
+      }
+      // revoke: a revocation also wins a same-second tie (lte)
+      const updated = check(
         await db
           .from("entitlements")
-          .insert({ user_id: userId, kind: "member", status: target.status, expires_at: target.expiresAt, note })
-          .select("id")
-          .single(),
-      ) as { id: string };
-      return data.id;
-    },
-    async updateEntitlement(id, target) {
-      must(
-        await db
-          .from("entitlements")
-          .update({ status: target.status, expires_at: target.expiresAt, updated_at: new Date().toISOString() })
-          .eq("id", id),
-      );
+          .update({ status: "revoked", expires_at: target.at, billing_event_at: eventAt, revoked_by: "billing", updated_at: now })
+          .eq("billing_subscription_id", subscriptionId)
+          .lte("billing_event_at", eventAt)
+          .or("revoked_by.is.null,revoked_by.eq.billing")
+          .select("id"),
+      ) as unknown[] | null;
+      if (updated?.length) return "applied";
+      const exists = check(await db.from("entitlements").select("id").eq("billing_subscription_id", subscriptionId).limit(1)) as unknown[] | null;
+      return exists?.length ? "stale" : "applied";
     },
   };
 }
@@ -101,14 +136,18 @@ export function createBillingDeps(): BillingDeps {
         return null;
       }
     },
-    isMember: async () => {
+    memberCheck: async () => {
       try {
-        return (await requireActiveEntitlement()).ok;
+        const r = await requireActiveEntitlement();
+        // Only a paid-kind membership blocks checkout; a comped trial may upgrade.
+        if (r.ok) return r.entitlement.kind === "member" ? "member" : "not-member";
+        return r.reason === "lookup-failed" ? "unknown" : "not-member";
       } catch {
-        return false;
+        return "unknown";
       }
     },
     url: (path, locale) => localizedUrl(path, locale as Locale),
     now: () => new Date(),
+    log: (message, detail) => console.error(`[billing] ${message}`, detail ?? {}),
   };
 }

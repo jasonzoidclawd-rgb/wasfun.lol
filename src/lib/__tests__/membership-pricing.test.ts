@@ -12,9 +12,10 @@ vi.mock("@/components/auth/GoogleSignInButton", () => ({
 
 import { MembershipPricing } from "@/components/membership/MembershipPricing";
 
-const render = (checkout: boolean, viewer: "anon" | "free" | "member", month: number | null = 3, year: number | null = 20) =>
+type Viewer = "anon" | "free" | "trial" | "member" | "unknown";
+const render = (checkout: boolean, viewer: Viewer, month: number | null = 3, year: number | null = 20, trialEligible = true) =>
   renderToStaticMarkup(
-    createElement(MembershipPricing, { prices: { currency: "USD", month, year }, checkout, viewer, trialDays: 7, freePlans: 3, signedInPlans: 5 }),
+    createElement(MembershipPricing, { prices: { currency: "USD", month, year }, checkout, viewer, trialDays: 7, trialEligible, freePlans: 3, signedInPlans: 5 }),
   );
 
 describe("membership pricing", () => {
@@ -31,6 +32,25 @@ describe("membership pricing", () => {
     expect(html).toContain("startTrial:7");
     expect(html).toContain("$20.00");
     expect(html).toContain("yearlySave:44");
+  });
+
+  test("returning subscribers are not promised a trial", () => {
+    const html = render(true, "free", 3, 20, false);
+    expect(html).toContain("subscribe");
+    expect(html).toContain("noTrialFine");
+    expect(html).not.toMatch(/startTrial|trialChip|trialFine:/);
+  });
+
+  test("an unknown membership state offers nothing to buy", () => {
+    const html = render(true, "unknown");
+    expect(html).toContain("unknownViewer");
+    expect(html).not.toMatch(/startTrial|subscribe|data-signin/);
+  });
+
+  test("a comped trial holder may upgrade", () => {
+    const html = render(true, "trial");
+    expect(html).toContain("startTrial:7");
+    expect(html).toContain("trialHolder");
   });
 
   test("members get no purchase button", () => {

@@ -32,23 +32,46 @@ export function displayPrices(env: Record<string, string | undefined> = process.
 export interface StripeConfig {
   secretKey: string;
   webhookSecret: string | null;
-  prices: Record<Interval, string>;
+  prices: Record<Interval, string | null>;
 }
 
-/** Server-side Stripe settings, or null when anything required is missing. */
+/**
+ * Server-side Stripe settings, or null without a secret key. Price ids are
+ * optional here on purpose: the webhook and the customer portal must keep
+ * working for existing members even if checkout is switched off by removing a
+ * price.
+ */
 export function stripeConfig(env: Record<string, string | undefined> = process.env): StripeConfig | null {
   const secretKey = env.STRIPE_SECRET_KEY?.trim();
-  const month = env.STRIPE_PRICE_MEMBER_MONTHLY?.trim();
-  const year = env.STRIPE_PRICE_MEMBER_YEARLY?.trim();
-  if (!secretKey || !month || !year) return null;
-  return { secretKey, webhookSecret: env.STRIPE_WEBHOOK_SECRET?.trim() || null, prices: { month, year } };
+  if (!secretKey) return null;
+  return {
+    secretKey,
+    webhookSecret: env.STRIPE_WEBHOOK_SECRET?.trim() || null,
+    prices: { month: env.STRIPE_PRICE_MEMBER_MONTHLY?.trim() || null, year: env.STRIPE_PRICE_MEMBER_YEARLY?.trim() || null },
+  };
 }
 
-/** Checkout is offered: the flag is on, Stripe is configured, and both display prices are set. */
+/**
+ * Checkout is offered only when everything a purchase needs to END in a
+ * membership is present: the flag, both Stripe prices and both display
+ * prices, the webhook secret (without it people would pay and never be
+ * granted), and the service-role key the webhook writes with.
+ */
 export function checkoutEnabled(env: Record<string, string | undefined> = process.env): boolean {
   const p = displayPrices(env);
-  return env.NEXT_PUBLIC_WASFUN_CHECKOUT === "on" && stripeConfig(env) !== null && p.month !== null && p.year !== null;
+  const cfg = stripeConfig(env);
+  return (
+    env.NEXT_PUBLIC_WASFUN_CHECKOUT === "on" &&
+    cfg !== null &&
+    cfg.prices.month !== null &&
+    cfg.prices.year !== null &&
+    cfg.webhookSecret !== null &&
+    !!env.SUPABASE_SERVICE_ROLE_KEY?.trim() &&
+    !!env.NEXT_PUBLIC_SUPABASE_URL?.trim() &&
+    p.month !== null &&
+    p.year !== null
+  );
 }
 
 export const intervalOf = (priceId: string | null | undefined, cfg: StripeConfig): Interval | null =>
-  priceId === cfg.prices.month ? "month" : priceId === cfg.prices.year ? "year" : null;
+  priceId && priceId === cfg.prices.month ? "month" : priceId && priceId === cfg.prices.year ? "year" : null;
