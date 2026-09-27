@@ -35,8 +35,11 @@ class AramggEndpointContract:
     path: str | None = None
     method: Literal["GET", "POST"] | None = None
     credits_per_request: float | None = None
+    # Use max_page_size=0 when the endpoint is explicitly non-paginated.
     max_page_size: int | None = None
+    # Exact mechanism or the literal "none".
     pagination: str | None = None
+    response_schema_reference: str | None = None
 
 
 @dataclass(frozen=True)
@@ -50,6 +53,8 @@ class AramggRightsContract:
     required_attribution: str | None = None
     cache_ttl_seconds: int | None = None
     prohibited_uses: tuple[str, ...] | None = None
+    redistribution_terms_reference: str | None = None
+    cache_policy: str | None = None
 
 
 @dataclass(frozen=True)
@@ -63,12 +68,21 @@ class AramggApiContract:
     # UNCONFIRMED: authenticated developer documentation must fill these.
     base_url: str | None = None
     auth_header_name: str | None = None
-    auth_scheme: str | None = None
+    # Exact value syntax, e.g. "Bearer {key}" or "{key}". Never infer it.
+    auth_value_format: str | None = None
+
     rate_limit_requests: int | None = None
     rate_limit_window_seconds: int | None = None
-    burst_limit: int | None = None
-    max_concurrency: int | None = None
+    rate_limit_scope: str | None = None
+    # Use the literal string "none" only if the developer contract explicitly
+    # says there is no separate burst/concurrency cap.
+    burst_limit: int | Literal["none"] | None = None
+    max_concurrency: int | Literal["none"] | None = None
+    # Header name or the literal "none" if ARAMGG documents no Retry-After.
     retry_after_header: str | None = None
+    rate_limit_429_behavior: str | None = None
+    credit_failure_charging_semantics: str | None = None
+
     source_rate_scale: RateScale | None = None
 
     global_augment_win_rate_denominator: str | None = None
@@ -163,8 +177,15 @@ def contract_missing_fields(contract: AramggApiContract) -> list[str]:
     simple = {
         "base_url": contract.base_url,
         "auth_header_name": contract.auth_header_name,
+        "auth_value_format": contract.auth_value_format,
         "rate_limit_requests": contract.rate_limit_requests,
         "rate_limit_window_seconds": contract.rate_limit_window_seconds,
+        "rate_limit_scope": contract.rate_limit_scope,
+        "burst_limit": contract.burst_limit,
+        "max_concurrency": contract.max_concurrency,
+        "retry_after_header": contract.retry_after_header,
+        "rate_limit_429_behavior": contract.rate_limit_429_behavior,
+        "credit_failure_charging_semantics": contract.credit_failure_charging_semantics,
         "source_rate_scale": contract.source_rate_scale,
         "global_augment_win_rate_denominator": contract.global_augment_win_rate_denominator,
         "global_augment_pick_rate_denominator": contract.global_augment_pick_rate_denominator,
@@ -199,6 +220,12 @@ def contract_missing_fields(contract: AramggApiContract) -> list[str]:
             missing.append(f"endpoints[{capability}].method")
         if endpoint.credits_per_request is None:
             missing.append(f"endpoints[{capability}].credits_per_request")
+        if endpoint.max_page_size is None:
+            missing.append(f"endpoints[{capability}].max_page_size")
+        if endpoint.pagination is None:
+            missing.append(f"endpoints[{capability}].pagination")
+        if endpoint.response_schema_reference is None:
+            missing.append(f"endpoints[{capability}].response_schema_reference")
 
     rights = contract.rights
     rights_fields = {
@@ -207,6 +234,9 @@ def contract_missing_fields(contract: AramggApiContract) -> list[str]:
         "rights.derived_statistics_allowed": rights.derived_statistics_allowed,
         "rights.historical_snapshots_allowed": rights.historical_snapshots_allowed,
         "rights.required_attribution": rights.required_attribution,
+        "rights.prohibited_uses": rights.prohibited_uses,
+        "rights.redistribution_terms_reference": rights.redistribution_terms_reference,
+        "rights.cache_policy": rights.cache_policy,
     }
     missing.extend(name for name, value in rights_fields.items() if value is None)
     return missing
@@ -224,6 +254,16 @@ def validate_contract_for_ingest(contract: AramggApiContract) -> None:
         raise ContractError("rate_limit_requests must be positive")
     if contract.rate_limit_window_seconds is not None and contract.rate_limit_window_seconds <= 0:
         raise ContractError("rate_limit_window_seconds must be positive")
+    if isinstance(contract.burst_limit, int) and contract.burst_limit <= 0:
+        raise ContractError("burst_limit must be positive or explicitly 'none'")
+    if isinstance(contract.max_concurrency, int) and contract.max_concurrency <= 0:
+        raise ContractError("max_concurrency must be positive or explicitly 'none'")
+
+    for endpoint in contract.endpoints:
+        if endpoint.credits_per_request is not None and endpoint.credits_per_request < 0:
+            raise ContractError(f"{endpoint.capability}: credits_per_request cannot be negative")
+        if endpoint.max_page_size is not None and endpoint.max_page_size < 0:
+            raise ContractError(f"{endpoint.capability}: max_page_size cannot be negative")
 
     rights = contract.rights
     if rights.internal_persistent_storage_allowed is not True:
