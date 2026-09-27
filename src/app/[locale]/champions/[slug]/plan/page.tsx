@@ -40,7 +40,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   };
 }
 
-/** Champion Plan tab (Broadcast): the six augments per rarity, metered daily for free visitors. */
+/** Champion Plan tab (Broadcast): every offered augment with public global WR/PR; the meter controls rationale depth. */
 export default async function ChampionPlanPage({ params }: { params: Promise<{ locale: string; slug: string }> }) {
   const { locale, slug } = await params;
   setRequestLocale(locale);
