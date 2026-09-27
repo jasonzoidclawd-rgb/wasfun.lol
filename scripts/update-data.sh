@@ -273,6 +273,12 @@ missing = sum(1 for a in data["augments"] if not a.get("kit_tags"))
 print(f"Restored {restored} augments. Unclassified or universal: {missing}")
 PY
 
+step "16b/19 augment reconciliation report  ←  augments.json availability"
+# The report is pinned by augment-authority-model.test.ts, a publish gate: it
+# must move with augments.json whenever upstream moves an augment between
+# availability statuses, or every refresh is blocked (2026-09-26 onward).
+python3 scripts/refresh_augment_reconciliation.py
+
 step "17/19 classify internal champions/augments  →  kit_tags"
 # --allow-partial: a handful of champions that fail deterministic derivation (and
 # can't reach the optional LLM in CI) must NOT abort the whole refresh — an
