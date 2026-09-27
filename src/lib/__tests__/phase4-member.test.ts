@@ -38,7 +38,7 @@ afterEach(() => {
 
 type Card = PickCard & { rarity: Rarity };
 function card(id: string, rarity: Rarity, m: number, v = 0.25): Card {
-  return { id, rarity, m, v, name: id, icon: null, letter: bandOf(m), outlined: false, order: 0, plan: true, winRate: 50, pick: null, gamble: id === PANDORAS_BOX };
+  return { id, slug: id, rarity, m, v, name: id, icon: null, letter: bandOf(m), outlined: false, order: 0, plan: true, winRate: 50, pick: null, gamble: id === PANDORAS_BOX };
 }
 function screen(ids: string[], rarity: Rarity = "gold"): PickState {
   return ids.reduce((s, id) => pickReducer(s, { type: "tapCard", id }), initialPickState(rarity));
