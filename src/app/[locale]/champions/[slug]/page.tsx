@@ -399,6 +399,53 @@ export default async function ChampionPage({
       missileSpeed: t("statMissileSpeed"),
     },
   };
+  const overviewStats: ChampionOverviewStat[] = champ.baseStats
+    ? [
+        { label: baseStatsCopy.rows.health, value: champ.baseStats.baseHP },
+        { label: baseStatsCopy.rows.attackDamage, value: champ.baseStats.baseAD },
+        { label: baseStatsCopy.rows.attackSpeed, value: champ.baseStats.baseAS },
+        { label: baseStatsCopy.rows.attackRange, value: champ.baseStats.attackRange },
+        { label: baseStatsCopy.rows.moveSpeed, value: champ.baseStats.moveSpeed },
+        { label: baseStatsCopy.rows.armor, value: champ.baseStats.baseArmor },
+        { label: baseStatsCopy.rows.magicResist, value: champ.baseStats.baseMR },
+      ]
+        .filter((row): row is { label: string; value: number } => typeof row.value === "number")
+        .map((row) => ({ label: row.label, value: String(row.value) }))
+    : [];
+
+  // The standalone prototype's "Synergy augments" are the public curated
+  // champion↔augment teaser. WR/PR below are still global augment statistics;
+  // champion-specific statistical synergy remains member-only.
+  const publicAugmentBySlug = new Map(publicData.augments.map((augment) => [augment.slug, augment]));
+  const overviewSeen = new Set<string>();
+  const overviewAugments: ChampionOverviewAugment[] = resolveChampionCombos(
+    slug,
+    publicData.combos,
+    publicData.augments,
+  )
+    .slice(0, 3)
+    .flatMap((combo) => {
+      if (overviewSeen.has(combo.augmentSlug)) return [];
+      const augment = publicAugmentBySlug.get(combo.augmentSlug);
+      if (!augment) return [];
+      overviewSeen.add(combo.augmentSlug);
+      const stat = augment.augmentId ? augmentStats?.byId.get(augment.augmentId) : undefined;
+      return [
+        {
+          slug: augment.slug,
+          name: localizedName(augment, locale),
+          icon: augment.icon,
+          rarity: augment.rarity,
+          type: augment.type && augment.type !== "standalone" ? augment.type : null,
+          kit: augment.kit_tags ?? [],
+          wr: stat?.wr ?? null,
+          pr: stat?.pr ?? null,
+          wrDay: stat?.wrDay ?? null,
+          prDay: stat?.prDay ?? null,
+        },
+      ];
+    });
+
   const mechanicLabels: MechanicLabels = {
     ABILITY_CRIT: t("mechanicAbilityCrit"),
     ON_HIT: t("mechanicOnHit"),
