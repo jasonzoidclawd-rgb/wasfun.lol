@@ -99,6 +99,20 @@ Everything below runs today against fakes and real repo data; none of it needs t
 | Both scheduled runs: `ARAMGG_DATA_API_KEY` from Actions secrets; ARAMGG first, the legacy scrape only while ARAMGG is unconfigured (exit 2), never after an ARAMGG failure | `update-data.sh`, `update-data.yml` | `test_stats_v3_lane.py` |
 | Gate: the feeds, the champion catalog and the source copy (5 locales) must name one provider | — | `stats-provenance.test.ts` |
 
+## Owner decisions (2026-09-27)
+
+- **Next step:** the owner fixes `ARAMGG_DATA_API_KEY` (a valid `hx_live_…` key
+  in the cloud environment and the Actions secret) and continues in a new
+  session on `claude/verify-environment-setup-gn7soq` (PR #77). The key was
+  still rejected at the end of the previous session (zero-credit `HEAD`: 401).
+- **Grades:** decided only after the probe, once real ARAMGG data has been
+  inspected (ARAMGG's own tiers vs history rebuilt from our snapshots). Do not
+  build either path before that.
+- **Rights:** the owner asks ARAMGG in writing (support@aramgg.com) to confirm
+  the documented-use reading. The lane stays off in production
+  (`WASFUN_ARAMGG_LANE` unset) until that answer arrives; manual
+  `--enable` runs on the branch are fine.
+
 ## What the API session must do
 
 1. ~~Read the docs; fill `CONFIRMED_CONTRACT`~~ — done (branch
