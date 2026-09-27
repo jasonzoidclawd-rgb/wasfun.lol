@@ -17,8 +17,6 @@ import type { CatalogAugment, ScorePack } from "./pack";
 
 export interface PickCard {
   id: string;
-  /** canonical public route slug for the augment detail page */
-  slug: string;
   name: string;
   /** local icon path, or null for the placeholder glyph */
   icon: string | null;
@@ -90,7 +88,6 @@ export function buildPickPayload(opts: {
         const pick = champ.listed[o.id] ?? null;
         return {
           id: o.id,
-          slug: cat.slug,
           name: localizedName(cat as unknown as LocalizedNameRecord, locale),
           icon: icons.augment(o.id),
           letter: o.letter,
