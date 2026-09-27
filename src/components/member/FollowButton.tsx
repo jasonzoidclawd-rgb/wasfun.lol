@@ -54,7 +54,7 @@ export function FollowButton({ slug, champion }: { slug: string; champion: strin
         toggleFollow(slug);
       }}
       aria-pressed={on}
-      className="mt-4 min-h-11 rounded-lg border border-[var(--color-border-hover)] px-4 text-sm font-semibold"
+      className="bc-btn bc-btn-ghost mt-4 min-h-11"
     >
       {on ? t("following", { champion }) : t("follow", { champion })}
     </button>
