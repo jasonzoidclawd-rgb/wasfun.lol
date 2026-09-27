@@ -158,9 +158,14 @@ def check_champion_builds(rep: Report, doc: dict) -> None:
             if row.get("rarity") not in RARITIES:
                 rep.err(f"{where}: augment rarity {row.get('rarity')!r}")
             _rate(rep, f"{where} {row.get('sourceSlug')}", row.get("appearanceRate"))
-            _rate(rep, f"{where} {row.get('sourceSlug')}", row.get("winRate"))
+            # null = the source publishes no champion win rate for the row (never 0);
+            # a global-copy feed always has the global rate to copy
+            if row.get("winRate") is not None or semantics_status == "global-copy":
+                _rate(rep, f"{where} {row.get('sourceSlug')}", row.get("winRate"))
+            elif row.get("games") is not None or row.get("wins") is not None:
+                rep.err(f"{where} {row.get('sourceSlug')}: games/wins without a win rate")
             _counts(rep, f"{where} {row.get('sourceSlug')}", row)
-            if semantics_status == "champion-specific" and not row.get("games"):
+            if semantics_status == "champion-specific" and row.get("winRate") is not None and not row.get("games"):
                 rep.err(f"{where} {row.get('sourceSlug')}: champion-specific win rate without a games denominator")
             key = (row.get("rarity"), row.get("sourceSlug"))
             if key in pairs:
@@ -180,10 +185,14 @@ def check_champion_builds(rep: Report, doc: dict) -> None:
                 if not row.get("items"):
                     rep.err(f"{where} items.{section}: row with no items")
     semantics = doc.get("semantics", {}).get("augments[].winRate", {})
-    if semantics.get("status") not in ("global-copy", "champion-specific", "mixed", "unknown"):
+    if semantics.get("status") not in ("global-copy", "champion-specific", "mixed", "unknown", "not-published"):
         rep.err(f"champion-build-feed: semantics of augments[].winRate is {semantics.get('status')!r}, not established")
     elif semantics["status"] == "unknown":
         rep.warn("champion-build-feed: champion augment win rates have unknown semantics; Synergy stays unavailable")
+    elif semantics["status"] == "not-published":
+        if any(r.get("winRate") is not None for c in champions.values() for r in c.get("augments", [])):
+            rep.err("champion-build-feed: semantics say not-published but rows carry win rates")
+        rep.warn("champion-build-feed: the provider publishes no champion augment win rates; Synergy stays unavailable")
     elif semantics["status"] != "global-copy":
         rep.warn(f"champion-build-feed: champion augment win rates are now {semantics['status']} "
                  f"({semantics.get('rowsEqualToGlobal')}/{semantics.get('rowsCompared')} equal to global); "

@@ -47,7 +47,8 @@ export interface ChampionAugmentRow {
   sourceSlug: string;
   augmentId: string | null;
   appearanceRate: number; // percent
-  winRate: number; // percent
+  /** percent; null when the provider publishes no champion win rate for the row */
+  winRate: number | null;
 }
 
 export interface ItemRow {
@@ -69,8 +70,8 @@ export interface ChampionRow {
 export interface Feeds {
   augmentRows: GlobalAugmentRow[];
   champions: Record<string, ChampionRow>;
-  /** semantics of the champion rows' augment win rates */
-  championWinRates: "global-copy" | "champion-specific" | "mixed" | "unknown";
+  /** semantics of the champion rows' augment win rates ("not-published": the provider gives none) */
+  championWinRates: "global-copy" | "champion-specific" | "mixed" | "unknown" | "not-published";
 }
 
 export interface EngineOptions {

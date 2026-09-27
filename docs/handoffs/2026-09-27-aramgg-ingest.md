@@ -97,9 +97,24 @@ Everything below runs today against fakes and real repo data; none of it needs t
 
 ## What the API session must do
 
-1. Read the authenticated docs; fill `CONFIRMED_CONTRACT` in `scripts/aramgg_adapter_contract.py` with verified facts only (the lane stays "skipped" until every field is confirmed).
-2. Write `AramggNormalizer.champion_ids` / `.normalize` against the documented response schema, using the `to_pct` / `to_count` / `source_id` helpers.
-3. Run `python3 scripts/fetch_aramgg_stats.py --credit-budget N` once for real.
-4. Switch the champion catalog (Home/Champions win rates, from `public/data/champions.json`) and the source copy to ARAMGG. The provider gate fails until both match.
+1. ~~Read the docs; fill `CONFIRMED_CONTRACT`~~ — done (branch
+   `claude/verify-environment-setup-gn7soq`): every field cites ARAMGG's
+   developer docs; see the research doc's "Developer contract" section.
+2. ~~Write `AramggNormalizer`~~ — done against the documented schemas
+   (`config.json`, `augments.json`, `champions.json`, raw
+   `data/champion-augments/{id}.json`); `scripts/test_aramgg_mapping.py` runs the
+   whole lane on documented shapes. Per-champion augment win rates are not
+   published on the free-plan path, so the feed says `not-published` and
+   Synergy stays off.
+3. **Blocked:** the configured `ARAMGG_DATA_API_KEY` is rejected (HTTP 401
+   `invalid_api_key` for both documented auth headers; not in the documented
+   `hx_live_…` format). Put a valid key from the developer console into the
+   cloud environment and the Actions secret, start a new session, then run the
+   probe and `python3 scripts/fetch_aramgg_stats.py` (≈ 175 credits; a second run
+   on the same `dataVersion` spends 0 and only stamps `checkedAt`).
+4. Decide how grades work without provider history (research doc, open item 3),
+   then switch the champion catalog (Home/Champions win rates, from
+   `public/data/champions.json`) and the source copy to ARAMGG. The provider gate
+   fails until both match.
 5. Only after the ARAMGG lane passes validation, build, screenshots, the kill-switch crawl and one real run: retire `scrape_arammayhem.py` / `scrape_mayhem_stats.py` as statistics writers.
 

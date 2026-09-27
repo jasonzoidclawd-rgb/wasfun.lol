@@ -99,6 +99,12 @@ export function resetScorePack(): void {
   cached = undefined;
 }
 
+/** The feed's own provider id as users know it: the numbers are never labelled with another provider. */
+export function providerLabel(provider: string | undefined): string {
+  if (provider === "aramgg") return "aramgg.com";
+  return provider ?? "unknown";
+}
+
 export function loadScorePack(): ScorePack | null {
   if (!augmentStatsEnabled()) return null;
   if (cached !== undefined) return cached;
@@ -113,6 +119,7 @@ function buildScorePack(): ScorePack | null {
     dataDate: string;
     champions: Record<string, ChampionRow>;
     semantics?: { "augments[].winRate"?: { status?: Feeds["championWinRates"] } };
+    provenance?: { provider?: string };
   }>("champion-build-feed.json");
   const feeds: Feeds = {
     augmentRows: statsFeed.rows,
@@ -197,7 +204,7 @@ function buildScorePack(): ScorePack | null {
     meta: {
       patch: buildFeed.patch,
       dataDate: buildFeed.dataDate,
-      provider: "arammayhem.com",
+      provider: providerLabel(buildFeed.provenance?.provider),
       volume: volume.games,
       ...(volume.note ? { volumeNote: volume.note } : {}),
       tau: TAU_ASSUMED,

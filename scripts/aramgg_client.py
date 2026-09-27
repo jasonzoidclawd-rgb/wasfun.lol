@@ -7,10 +7,18 @@ on an unconfirmed contract, so it cannot guess any of them.
 
 Failure policy (the lane promotes nothing when any request ultimately fails):
   401 / 403        AuthError at once; never retried.
-  429              wait the documented Retry-After (capped), bounded retries.
+  429              QuotaExhausted at once when the response says no credits
+                   remain (the quota resets at 00:00 UTC, so a retry cannot
+                   help); otherwise a rate limit: wait the documented
+                   Retry-After, or one full rate window when none is
+                   documented (capped), bounded retries.
   5xx, timeouts    bounded exponential backoff, then TransportError.
   other 4xx        HttpStatusError at once.
   non-JSON body    MalformedResponse at once (a retry returns the same body).
+
+ARAMGG reports credits on every data response (x-credits-cost,
+x-credits-used-today, x-credits-daily, x-credits-remaining); the client keeps
+the latest values so the lane can refuse a sync that cannot finish today.
 
 The key is read from the environment variable the contract names. It never
 appears in exceptions, reprs or URLs this module reports.
@@ -69,6 +77,32 @@ class CreditBudgetExceeded(AramggError):
     pass
 
 
+class QuotaExhausted(RateLimitedError):
+    """The provider's daily credits are used up; retrying before its reset cannot succeed."""
+
+
+CREDIT_HEADERS = {
+    "cost": "x-credits-cost",
+    "usedToday": "x-credits-used-today",
+    "daily": "x-credits-daily",
+    "remaining": "x-credits-remaining",
+}
+
+
+def _credit_headers(headers) -> dict[str, int]:
+    """The documented credit headers that parse as non-negative integers."""
+    out: dict[str, int] = {}
+    for name, header in CREDIT_HEADERS.items():
+        raw = headers.get(header) if headers is not None else None
+        try:
+            value = int(str(raw).strip())
+        except (TypeError, ValueError):
+            continue
+        if value >= 0:
+            out[name] = value
+    return out
+
+
 def _redacted(url: str) -> str:
     """The URL without its query string (a query-located key must never be reported)."""
     parts = urlsplit(url)
@@ -107,6 +141,8 @@ class AramggHttpClient:
         self._credit_budget = credit_budget
         self.credits_used = 0.0
         self.requests_made = 0
+        # the provider's own credit report from the latest response that carried one
+        self.provider_credits: dict[str, int] = {}
         # pacing: at most rate_limit_requests per rate_limit_window_seconds
         self._min_interval = contract.rate_limit_window_seconds / contract.rate_limit_requests
         self._last_request: float | None = None
@@ -171,12 +207,22 @@ class AramggHttpClient:
     def _retry_after(self, exc: HTTPError) -> float | None:
         header = self.contract.retry_after_header
         if not header or header == "none":
-            return None
+            # none documented: wait out one whole rate window before trying again
+            return float(self.contract.rate_limit_window_seconds or 0) or None
         raw = exc.headers.get(header) if exc.headers else None
         try:
             return float(raw) if raw is not None else None
         except ValueError:
             return None
+
+    @property
+    def credits_remaining(self) -> int | None:
+        """What the provider last said is left today (None before any data response)."""
+        return self.provider_credits.get("remaining")
+
+    def credit_cost(self, capability: str) -> float:
+        endpoint = self._endpoints.get(capability)
+        return float(endpoint.credits_per_request or 0) if endpoint else 0.0
 
     def _request(self, endpoint: AramggEndpointContract, path_params: dict[str, str]) -> object:
         url, headers = self._url_and_headers(endpoint, path_params)
@@ -189,10 +235,15 @@ class AramggHttpClient:
             try:
                 with self._opener(Request(url, headers=headers, method=endpoint.method), timeout=self._timeout) as resp:
                     body = resp.read()
+                    self.provider_credits.update(_credit_headers(resp.headers))
             except HTTPError as exc:
                 if exc.code in (401, 403):
                     raise AuthError(f"{where}: HTTP {exc.code}; the key was rejected (not retried)") from None
                 if exc.code == 429:
+                    self.provider_credits.update(_credit_headers(exc.headers))
+                    if _credit_headers(exc.headers).get("remaining") == 0:
+                        raise QuotaExhausted(
+                            f"{where}: HTTP 429 with no credits left today (resets 00:00 UTC; not retried)") from None
                     wait = self._retry_after(exc)
                     last = f"HTTP 429 (Retry-After {wait})"
                     if attempt == self._max_attempts:

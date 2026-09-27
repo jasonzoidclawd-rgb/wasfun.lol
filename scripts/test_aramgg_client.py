@@ -20,6 +20,7 @@ from aramgg_client import (
     HttpStatusError,
     MalformedResponse,
     MissingKeyError,
+    QuotaExhausted,
     RateLimitedError,
     TransportError,
 )
@@ -222,6 +223,44 @@ class Transport(unittest.TestCase):
         c.fetch_version_payload()
         c.fetch_version_payload()
         self.assertEqual(self.sleeps, [5.0])
+
+
+    # ── the documented ARAMGG behaviour ────────────────────────────────────
+    CREDITS = {"x-credits-cost": "1", "x-credits-used-today": "12", "x-credits-daily": "200", "x-credits-remaining": "188"}
+
+    def test_documented_credit_headers_are_kept(self):
+        self.server.script["/global-augment-stats"] = [(200, self.CREDITS, {"data": []})]
+        c = self.client()
+        self.assertIsNone(c.credits_remaining)
+        c.fetch_global_augment_payload()
+        self.assertEqual(c.provider_credits, {"cost": 1, "usedToday": 12, "daily": 200, "remaining": 188})
+        self.assertEqual(c.credits_remaining, 188)
+        self.assertEqual(c.credit_cost("champion-detail"), 1.0)
+
+    def test_429_with_no_credits_left_is_not_retried(self):
+        # the daily quota: it resets at 00:00 UTC, so a retry cannot succeed
+        self.server.script["/global-augment-stats"] = [(429, {**self.CREDITS, "x-credits-remaining": "0"}, {"error": "x"})]
+        with self.assertRaises(QuotaExhausted):
+            self.client().fetch_global_augment_payload()
+        self.assertEqual(len(self.server.seen), 1)
+        self.assertEqual(self.sleeps, [])
+
+    def test_429_without_retry_after_waits_one_rate_window(self):
+        # ARAMGG documents no Retry-After: wait out the 60-second window, then retry
+        self.server.script["/version"] = [(429, {}, {"error": "x"}), (200, {}, {"ok": 1})]
+        c = self.client(retry_after_header="none", rate_limit_requests=60, rate_limit_window_seconds=60)
+        self.assertEqual(c.fetch_version_payload(), {"ok": 1})
+        self.assertIn(60.0, self.sleeps)
+
+    def test_shipped_contract_sends_the_documented_bearer_header(self):
+        from aramgg_adapter_contract import CONFIRMED_CONTRACT
+        c = AramggHttpClient(replace(CONFIRMED_CONTRACT, base_url=self.server.url), KEY,
+                             sleep=self.sleeps.append, timeout=1.0)
+        c.fetch_champion_detail_payload("266")
+        seen = self.server.seen[0]
+        self.assertEqual(seen["path"], "/data/champion-augments/266.json")
+        self.assertEqual(seen["headers"]["authorization"], f"Bearer {KEY}")
+        self.assertEqual(seen["query"], {})  # the key never rides in the URL
 
 
 if __name__ == "__main__":

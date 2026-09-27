@@ -40,6 +40,7 @@ def confirmed_contract() -> AramggApiContract:
     fields = {name: TEXT for name in AramggApiContract.__dataclass_fields__
               if name.endswith(("_denominator", "_semantics")) or name.startswith("population_")}
     return AramggApiContract(
+        provider_source_claim=TEXT,
         base_url="https://example.invalid", auth_location="header", auth_name=TEXT, auth_value_format="{key}",
         rate_limit_requests=60, rate_limit_window_seconds=60, rate_limit_scope="key", burst_limit="none",
         max_concurrency=1, retry_after_header="Retry-After", rate_limit_429_behavior=TEXT,
@@ -155,6 +156,13 @@ class BatchValidation(unittest.TestCase):
     def test_case8_champion_without_augments_and_empty_batch(self):
         self.bad(batch(champ_augs=()))
         self.bad(NormalizedAramggBatch(batch().observation, (), ()))
+
+    def test_one_new_champion_without_rows_is_not_a_parse_failure(self):
+        # a champion the source lists before it has any augment rows; how many may be
+        # empty is validate_stats_feeds.py's coverage floor
+        full = batch()
+        empty = NormalizedChampion("newchamp", 50.0, 1.0, None, ())
+        self.ok(replace(full, champions=full.champions + (empty,)))
 
     def test_case9_duplicate_augments(self):
         self.bad(batch(champ_augs=(aug(), aug())))

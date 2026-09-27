@@ -4,6 +4,7 @@ feeds and their snapshots together; a failure at any stage promotes nothing."""
 
 import hashlib
 import json
+import os
 import shutil
 import tempfile
 import unittest
@@ -15,6 +16,7 @@ from unittest.mock import patch
 import cdragon_snapshot_diff
 import fetch_aramgg_stats as lane
 from aramgg_adapter_contract import (
+    DEFAULT_UNCONFIRMED_CONTRACT,
     NormalizedAramggBatch,
     NormalizedChampion,
     NormalizedChampionAugment,
@@ -202,13 +204,24 @@ class Lane(unittest.TestCase):
     def test_unconfirmed_contract_touches_nothing(self):
         before = digest(self.dir)
         with self.assertRaises(lane.RefreshFailed) as ctx:
-            lane.run_refresh(FakeClient(), FakeNormalizer(fixture_batch()), lane.CONFIRMED_CONTRACT, data_dir=self.dir,
-                             identity_ctx=IDENTITY, roster=ROSTER, now=lambda: NOW)
+            lane.run_refresh(FakeClient(), FakeNormalizer(fixture_batch()), DEFAULT_UNCONFIRMED_CONTRACT,
+                             data_dir=self.dir, identity_ctx=IDENTITY, roster=ROSTER, now=lambda: NOW)
         self.assertEqual(ctx.exception.stage, "contract")
         self.assertEqual(digest(self.dir), before)
 
     def test_main_skips_cleanly_while_the_contract_is_unconfirmed(self):
-        self.assertEqual(lane.main([]), 2)
+        with patch.object(lane, "CONFIRMED_CONTRACT", DEFAULT_UNCONFIRMED_CONTRACT):
+            self.assertEqual(lane.main([]), 2)
+
+    def test_main_skips_cleanly_without_a_key(self):
+        # the confirmed contract, no key: skipped before any request (never reaches the network)
+        env = {k: v for k, v in os.environ.items() if k != lane.CONFIRMED_CONTRACT.secret_env_var}
+        with patch.dict(os.environ, env, clear=True):
+            self.assertEqual(lane.main([]), 2)
+
+    def test_the_shipped_contract_is_confirmed(self):
+        from aramgg_adapter_contract import contract_missing_fields
+        self.assertEqual(contract_missing_fields(lane.CONFIRMED_CONTRACT), [])
 
 
 if __name__ == "__main__":
