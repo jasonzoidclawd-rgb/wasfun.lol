@@ -39,6 +39,15 @@ describe("augment stats", () => {
     expect(buildAugmentStats(later, before).byId.get("A")?.wrDay).toBeNull();
   });
 
+  it("draws no 24H change between two providers: their gap is not a day's move", () => {
+    const rows = (wr: number) => [{ augmentId: "A", winRate: wr, pickRate: 10, availability: "live" }];
+    const today = { patch: "26.19", dataDate: "2026-09-25", provenance: { provider: "aramgg" }, rows: rows(55) };
+    const prev = { patch: "26.19", dataDate: "2026-09-24", provenance: { provider: "arammayhem.com" }, rows: rows(50) };
+    expect(buildAugmentStats(today, prev, "2026-09-22T18:00:00Z").byId.get("A")).toMatchObject({ wrDay: null, prDay: null });
+    const samePrev = { ...prev, provenance: { provider: "aramgg" } };
+    expect(buildAugmentStats(today, samePrev, "2026-09-22T18:00:00Z").byId.get("A")?.wrDay).toBe(5);
+  });
+
   it("draws no 24H change across a patch boundary, and shows no rate for a row the source retired", () => {
     const today = { patch: "26.19", rows: [{ augmentId: "A", winRate: 55, pickRate: 10, availability: "live" }, { augmentId: "R", winRate: 60, pickRate: 5, availability: "retired" }, { augmentId: "U", winRate: 52, pickRate: 3 }] };
     const prev = { patch: "26.18", rows: [{ augmentId: "A", winRate: 50, pickRate: 20, availability: "live" }] };

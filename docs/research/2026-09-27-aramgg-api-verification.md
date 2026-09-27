@@ -174,6 +174,13 @@ one of these. Summary:
 | Champion augment PR | raw per-champion `pick_rate`, with official `rank` (1 = first) and `tier` (1 strongest … 5) | Tencent | **denominator not defined**; callers should keep the official order, not re-sort by pick rate |
 | Suppression | `augments.json` `statsAvailable: false` rows (announced, not yet in the snapshot) carry all-null stats | | |
 
+Observation dating: `stats.date` is a date without a time or zone, so the feed
+keeps `dataDate` = the EARLIEST row date (no row is older than the feed claims)
+and `observedAt` stays null. A date counts as "not in the future" once it has
+begun somewhere (UTC+14), because a China-local date is "tomorrow" in UTC for
+eight hours a day. The feed's `observationKey` is that date, so a redeploy of
+the same snapshot under a new `apiRelease` does not reset the repeat clock.
+
 Consequences for wasfun.lol:
 
 - The only champion-specific augment win rate ARAMGG offers is on the expanded
@@ -186,11 +193,15 @@ Consequences for wasfun.lol:
   check, not a definition.
 - No row carries a source game count, so `sampleSize` stays null.
 
-### Rights (docs + Terms), and the basis the lane uses
+### Rights (docs + Terms): what is quoted and what is a reading
+
+The flags in `CONFIRMED_CONTRACT.rights` are the one place the contract records
+a reading rather than a quote (`rights.basis` says which is which). The owner
+signs that reading off before the lane is switched on in production.
 
 - Storage/caching: explicitly recommended ("save progress, and cache results"). No TTL, no retention limit.
 - Display: the documented uses are leaderboards and display ("做海克斯胜率榜、登场率榜、强度榜"; "调用方应优先按 rank 升序展示；tier 和 pickRate 用于展示"), for third-party integrations.
-- Derived statistics: the documented uses themselves derive rankings/tier lists; nothing restricts derived statistics.
+- Derived statistics and snapshot history: **inferred**. The documented uses derive rankings/tier lists and recommend caching; no clause grants or restricts grades, 24H deltas or history.
 - Attribution: none required by the docs or the Terms (wasfun.lol credits ARAMGG anyway).
 - Redistribution: no clause in the docs. The Terms prohibit attacking/disrupting the service, abusive scraping, bypassing access controls, **reselling the service**, and infringing rights.
 - **Owner/legal item (not decided here):** wasfun.lol sells memberships. Member-only
@@ -209,6 +220,16 @@ Consequences for wasfun.lol:
   `hx_live_…` format. The fix is a valid key from the developer console in the
   cloud environment's settings (and the `ARAMGG_DATA_API_KEY` Actions secret);
   environment variables reach a new session, not a running one.
+
+### Production switch
+
+`fetch_aramgg_stats.py` runs only with `WASFUN_ARAMGG_LANE=on` (or `--enable`
+for a manual run). The update workflow does not set it, so production keeps the
+previous acquisition until the owner switches the lane on, and once ARAMGG
+feeds are promoted the legacy scrape can never replace them.
+
+The multi-axis review of this lane (four reviewers, two independent verifiers)
+and every finding's disposition: `docs/reviews/2026-09-27-pr77-aramgg-multi-axis-review.md`.
 
 ### Open items for the keyed session
 

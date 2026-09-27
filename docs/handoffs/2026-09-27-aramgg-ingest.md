@@ -28,17 +28,21 @@ verifiable:
   third-party APIs. Treat that as provenance copy, not proof of redistribution
   rights for every developer endpoint.
 
-Still blocked before production ingest:
+Status (branch `claude/verify-environment-setup-gn7soq`, PR #77):
 
-- **Developer key:** add `ARAMGG_DATA_API_KEY` to the development environment
-  and as a GitHub Actions secret. Do not put the value in source or chat.
-- **Exact developer contract:** the authenticated developer portal still needs
-  to be read with the project's own key/account to record endpoint paths,
-  auth header, credit cost/rate limits, response schemas, and redistribution
-  terms. Do not guess these from the official-client API.
-- **Legal/product check:** confirm that storing derived aggregates in
-  `data/internal` and publishing the bounded public fields selected in phase 2
-  is permitted by the developer terms.
+- **Developer contract:** done. ARAMGG's developer docs are public Markdown
+  linked from the console; `CONFIRMED_CONTRACT` cites them field by field
+  (research doc, "Developer contract").
+- **Developer key:** still blocked. The configured key is rejected (HTTP 401
+  `invalid_api_key`). Put a valid `hx_live_…` key in the environment and the
+  Actions secret. Do not put the value in source or chat.
+- **Legal/product check:** still open. The rights flags are a reading of the
+  documented uses (`CONFIRMED_CONTRACT.rights.basis`); the owner signs it off,
+  together with the paid-membership question, before switching the lane on.
+- **Production switch:** the lane runs only with `WASFUN_ARAMGG_LANE=on` (or
+  `--enable` for a manual run). The workflow does not set it, so production
+  keeps the previous acquisition until the owner switches it on, and once
+  ARAMGG feeds are promoted the legacy scrape can no longer replace them.
 
 See `docs/research/2026-09-27-aramgg-api-verification.md` for the evidence and
 implementation constraints.
@@ -117,6 +121,9 @@ Everything below runs today against fakes and real repo data; none of it needs t
 4. Decide how grades work without provider history (research doc, open item 3),
    then switch the champion catalog (Home/Champions win rates, from
    `public/data/champions.json`) and the source copy to ARAMGG. The provider gate
-   fails until both match.
+   fails until both match. Only then set `WASFUN_ARAMGG_LANE: on` in
+   `.github/workflows/update-data.yml` (with the owner's sign-off on the rights
+   basis), and update CLAUDE.md's "per-champion win rates are copies" line:
+   ARAMGG's are not published.
 5. Only after the ARAMGG lane passes validation, build, screenshots, the kill-switch crawl and one real run: retire `scrape_arammayhem.py` / `scrape_mayhem_stats.py` as statistics writers.
 

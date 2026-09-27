@@ -51,7 +51,7 @@ def probe(client, normalizer: AramggNormalizer, identity_ctx) -> dict:
     champion = batch.champions[0]
     out.update({
         "patch": obs.patch, "sourcePatch": obs.source_patch, "dataVersion": obs.data_version,
-        "observedAt": obs.observed_at, "publishedAt": obs.published_at,
+        "dataDate": obs.data_date, "observedAt": obs.observed_at, "publishedAt": obs.published_at,
         "sourceDates": normalizer.report.get("sourceDates"),
         "populations": {
             "augments": sorted({g.population or "unstated" for g in batch.global_augments}),
@@ -86,12 +86,17 @@ def main() -> int:
     try:
         result = probe(client, AramggNormalizer(), load_identity_context())
     except (AramggError, BatchValidationError) as exc:
-        print(json.dumps({"ok": False, "error": f"{type(exc).__name__}: {exc}", "requests": client.requests_made,
+        # these messages never carry the key (the client redacts URLs and refuses malformed keys)
+        error = f"{type(exc).__name__}: {exc}"
+    except Exception as exc:  # anything else: its message is not vetted, so only its type is shown
+        error = f"{type(exc).__name__} (details withheld)"
+    else:
+        print(json.dumps({"ok": True, **result, "requests": client.requests_made,
                           "providerCredits": client.provider_credits}, indent=2, ensure_ascii=False))
-        return 1
-    print(json.dumps({"ok": True, **result, "requests": client.requests_made,
+        return 0
+    print(json.dumps({"ok": False, "error": error, "requests": client.requests_made,
                       "providerCredits": client.provider_credits}, indent=2, ensure_ascii=False))
-    return 0
+    return 1
 
 
 if __name__ == "__main__":

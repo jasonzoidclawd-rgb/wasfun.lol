@@ -31,6 +31,8 @@ from data_paths import INTERNAL_DATA_DIR
 RARITIES = {"prismatic", "gold", "silver"}
 PROFILES = {"ad", "ap", "tank", "neutral"}
 MIN_CHAMPIONS = 150
+# a list this short is a truncated response or a broken parse, not the live pool
+MIN_LIVE_AUGMENTS = 150
 MIN_LIVE_RESOLVED_SHARE = 0.90
 MAX_NEW_UNMATCHED = 5
 PROVENANCE_KEYS = {"provider", "providerSourceClaim", "authorityLineage", "transport", "sampleSize"}
@@ -127,6 +129,8 @@ def check_augment_stats(rep: Report, doc: dict) -> None:
                      if r.get("availability") == "live" and isinstance(r.get("winRate"), (int, float)))
     if live_wr and not 30 <= live_wr[len(live_wr) // 2] <= 70:
         rep.err(f"augment-stats-feed: median live win rate {live_wr[len(live_wr) // 2]!r} is not a percentage near 50")
+    if live < MIN_LIVE_AUGMENTS:
+        rep.err(f"augment-stats-feed: {live} live augments < {MIN_LIVE_AUGMENTS} (truncated list?)")
     if live and resolved / live < MIN_LIVE_RESOLVED_SHARE:
         rep.err(f"augment-stats-feed: only {resolved}/{live} live augments resolved to a CDragon id")
     if new_unmatched > MAX_NEW_UNMATCHED:

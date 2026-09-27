@@ -19,6 +19,7 @@ from aramgg_client import (
     CreditBudgetExceeded,
     HttpStatusError,
     MalformedResponse,
+    PACING_MARGIN,
     MissingKeyError,
     QuotaExhausted,
     RateLimitedError,
@@ -57,6 +58,17 @@ class Server:
                 self.send_header("Content-Type", "application/json")
                 self.end_headers()
                 self.wfile.write(payload)
+
+            def do_HEAD(self):
+                parts = urlsplit(self.path)
+                outer.seen.append({"path": parts.path, "method": "HEAD", "query": parse_qs(parts.query),
+                                   "headers": {k.lower(): v for k, v in self.headers.items()}})
+                queue = outer.script.get(parts.path) or [(200, {}, {})]
+                status, headers, _ = queue.pop(0) if len(queue) > 1 else queue[0]
+                self.send_response(status)
+                for k, v in headers.items():
+                    self.send_header(k, v)
+                self.end_headers()
 
             def log_message(self, *args):
                 pass
@@ -222,7 +234,9 @@ class Transport(unittest.TestCase):
                              KEY, sleep=self.sleeps.append, monotonic=lambda: now[0])
         c.fetch_version_payload()
         c.fetch_version_payload()
-        self.assertEqual(self.sleeps, [5.0])
+        # just under the documented rate: 2 per 10 s, with the pacing margin
+        self.assertEqual(len(self.sleeps), 1)
+        self.assertAlmostEqual(self.sleeps[0], PACING_MARGIN * 5.0)
 
 
     # ── the documented ARAMGG behaviour ────────────────────────────────────
@@ -251,6 +265,30 @@ class Transport(unittest.TestCase):
         c = self.client(retry_after_header="none", rate_limit_requests=60, rate_limit_window_seconds=60)
         self.assertEqual(c.fetch_version_payload(), {"ok": 1})
         self.assertIn(60.0, self.sleeps)
+
+    def test_redirects_are_refused_and_the_key_is_not_replayed(self):
+        self.server.script["/version"] = [(302, {"Location": "/elsewhere"}, {})]
+        with self.assertRaises(HttpStatusError) as ctx:
+            self.client().fetch_version_payload()
+        self.assertEqual(ctx.exception.status, 302)
+        self.assertEqual([r["path"] for r in self.server.seen], ["/version"])
+
+    def test_a_key_with_whitespace_is_refused_without_echoing_it(self):
+        bad = "hx_live_FAKE\nsecond-line"
+        with self.assertRaises(MissingKeyError) as ctx:
+            AramggHttpClient(contract_for(self.server.url), bad)
+        self.assertNotIn("FAKE", str(ctx.exception))
+        self.assertEqual(self.server.seen, [])
+
+    def test_verify_key_is_a_free_head_request(self):
+        c = self.client()
+        c.verify_key()
+        self.assertEqual(self.server.seen[0]["method"], "HEAD")
+        self.assertEqual(self.server.seen[0]["path"], "/global-augment-stats")
+        self.assertEqual(c.credits_used, 0)
+        self.server.script["/global-augment-stats"] = [(401, {}, {})]
+        with self.assertRaises(AuthError):
+            self.client().verify_key()
 
     def test_shipped_contract_sends_the_documented_bearer_header(self):
         from aramgg_adapter_contract import CONFIRMED_CONTRACT

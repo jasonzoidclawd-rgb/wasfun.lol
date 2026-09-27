@@ -343,16 +343,23 @@ run_stats_v3() {
   for f in "${files[@]}"; do
     [ -f "$DATA_DIR/$f" ] && cp "$DATA_DIR/$f" "$backup/$f"
   done
-  # ARAMGG developer API first (its own atomic refresh). 0 = promoted, so the
-  # legacy scrape must not overwrite it; 2 = not configured (no confirmed
-  # contract or no ARAMGG_DATA_API_KEY), so the legacy scrape runs as before;
-  # anything else = failed: keep the previous feeds, never fall back to another
-  # provider's numbers under the same feeds.
+  # the ARAMGG lane promotes its snapshots with its feeds: they go back together
+  [ -d "$DATA_DIR/stats-snapshots" ] && cp -a "$DATA_DIR/stats-snapshots" "$backup/stats-snapshots"
+  # ARAMGG developer API first (its own atomic refresh). 0 = promoted (or the
+  # release is unchanged), so the legacy scrape must not overwrite it; 2 = not
+  # enabled or not configured (WASFUN_ARAMGG_LANE off, no confirmed contract or
+  # no ARAMGG_DATA_API_KEY), so the legacy scrape runs as before, unless the
+  # feeds are already ARAMGG's: another provider's numbers never replace them
+  # under the same files; anything else = failed: keep the previous feeds.
   local aramgg=0
   python3 scripts/fetch_aramgg_stats.py || aramgg=$?
   local acquire="python3 scripts/scrape_mayhem_stats.py"
   if [ "$aramgg" -eq 0 ]; then
     acquire=true
+  elif [ "$aramgg" -eq 2 ] && grep -Eq '"provider": *"aramgg"' "$DATA_DIR/augment-stats-feed.json" 2>/dev/null; then
+    rm -rf "$backup"
+    echo "✗ the feeds are ARAMGG's but the ARAMGG lane is not enabled/configured; not replacing them with another provider" >&2
+    return 1
   elif [ "$aramgg" -ne 2 ]; then
     rm -rf "$backup"
     echo "✗ ARAMGG statistics refresh failed (exit $aramgg); previous feeds kept" >&2
@@ -369,8 +376,10 @@ run_stats_v3() {
   for f in "${files[@]}"; do
     if [ -f "$backup/$f" ]; then cp "$backup/$f" "$DATA_DIR/$f"; else rm -f "$DATA_DIR/$f"; fi
   done
+  rm -rf "$DATA_DIR/stats-snapshots"
+  [ -d "$backup/stats-snapshots" ] && cp -a "$backup/stats-snapshots" "$DATA_DIR/stats-snapshots"
   rm -rf "$backup"
-  echo "✗ v3 statistics lane failed; restored the previous feeds" >&2
+  echo "✗ v3 statistics lane failed; restored the previous feeds and snapshots" >&2
   return 1
 }
 run_lane statistics-v3 optional run_stats_v3

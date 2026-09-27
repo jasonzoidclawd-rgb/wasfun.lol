@@ -38,7 +38,7 @@ PROVIDER = "aramgg"
 TRANSPORT = "developer-api"
 # Bump when the mapping or the feed shape changes: the lane's unchanged-release
 # shortcut refetches whenever the promoted feeds were built by another version.
-LANE_VERSION = 2
+LANE_VERSION = 3
 # Claimed champion-specific rows equal to the global rate at this share or more
 # are copies, whatever the label says.
 COPY_SHARE_LIMIT = 0.5
@@ -187,16 +187,22 @@ def build_feeds(
 ) -> tuple[dict, dict]:
     """Both feeds, or FeedBuildError. Pure: writes nothing."""
     obs = batch.observation
-    observed = datetime.fromisoformat(obs.observed_at.replace("Z", "+00:00")).astimezone(timezone.utc)
-    data_date = observed.date().isoformat()
+    if obs.data_date is not None:
+        data_date = obs.data_date
+    else:
+        data_date = datetime.fromisoformat(obs.observed_at.replace("Z", "+00:00")).astimezone(timezone.utc).date().isoformat()
     provenance = _provenance(contract, batch, dropped, normalizer_report)
     header = {
         "schemaVersion": SCHEMA_VERSION,
         "fetchedAt": fetched_at,
         "patch": obs.patch,
         "dataVersion": obs.data_version,
+        # null when the source gives a date only: no time of day is invented
         "observedAt": obs.observed_at,
         "dataDate": data_date,
+        # what makes two refreshes the same observation: the measurement, not the
+        # provider's deployment counter (a redeploy of the same snapshot keeps it)
+        "observationKey": f"observedAt:{obs.observed_at}" if obs.observed_at else f"dataDate:{data_date}",
         "provenance": provenance,
     }
 
@@ -218,6 +224,8 @@ def build_feeds(
             row["population"] = r.population
         if r.win_rate_population:
             row["winRatePopulation"] = r.win_rate_population
+        if r.win_rate_min_games is not None:
+            row["winRateMinimumGames"] = r.win_rate_min_games
         if r.games is not None:
             row["games"] = r.games
         if r.wins is not None:
@@ -236,6 +244,7 @@ def build_feeds(
             "rows[].availability": f"{endpoint('global-augment-stats')} enabled (true = live, false = retired)",
             "rows[].population": f"{endpoint('global-augment-stats')} stats.source/stats.region",
             "rows[].winRatePopulation": f"{endpoint('global-augment-stats')} stats.winRateSource/winRateRegion, when set",
+            "rows[].winRateMinimumGames": f"{endpoint('global-augment-stats')} stats.winRateMinimumGames, when set",
         },
         "units": _units(contract.source_rate_scale, "pickRate", contract.global_augment_pick_rate_denominator),
         "populations": {"rates": _populations(g.population for g in batch.global_augments),
@@ -289,9 +298,9 @@ def build_feeds(
         "feed": "champion-build-feed",
         "patchesSeen": {obs.patch: len(champions)},
         "fieldProvenance": {
-            "champions.*.winRate": f"{endpoint('champion-detail')}; denominator: {contract.champion_win_rate_denominator}",
-            "champions.*.pickRate": f"{endpoint('champion-detail')}; denominator: {contract.champion_pick_rate_denominator}",
-            "champions.*.games": f"{endpoint('champion-detail')}",
+            "champions.*.winRate": f"{endpoint('champion-index')}; denominator: {contract.champion_win_rate_denominator}",
+            "champions.*.pickRate": f"{endpoint('champion-index')}; denominator: {contract.champion_pick_rate_denominator}",
+            "champions.*.games": f"{endpoint('champion-index')} stats.games",
             "champions.*.augments[].winRate": f"{endpoint('champion-detail')}; denominator: {contract.champion_augment_win_rate_denominator}; see semantics",
             "champions.*.augments[].appearanceRate": f"{endpoint('champion-detail')}; denominator: {contract.champion_augment_pick_rate_denominator}",
             "champions.*.augments[].games": f"{endpoint('champion-detail')}; meaning: {contract.champion_augment_games_semantics}",

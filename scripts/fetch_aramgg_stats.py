@@ -2,11 +2,15 @@
 """The ARAMGG statistics lane: one atomic refresh.
 
     validate the API contract
-    → read the free release descriptor; when the promoted feeds already hold
-      that release (same data version, same lane version), stop: stamp
-      `checkedAt` on the feeds and spend no credits
-    → fetch every required payload to scratch (refusing up front a per-champion
-      sync the day's remaining credits cannot finish)
+    → read the free release descriptor and check its patch against Riot's
+      structural patch; when the promoted feeds already hold that release (same
+      data version, same lane version), prove the key with a free HEAD request,
+      stamp `checkedAt` on the feeds and stop: no credits spent
+    → fetch the two lists and check them (same release, complete) before any
+      per-champion request; refuse up front a per-champion sync the day's
+      remaining credits cannot finish; a champion file that answers 404 is
+      reported, not fatal; re-read the release descriptor afterwards (a
+      deployment during the loop would mix two releases)
     → normalize (provider JSON stops here)
     → drop zero-game rows → validate the normalized batch
     → resolve identities → build BOTH feeds in scratch
@@ -19,15 +23,21 @@ journal on the next run (recover_pending_transaction). Old observations are
 never restamped: `observationFirstSeenAt` carries forward while the provider
 serves the same observation.
 
+The lane runs only when switched on (`WASFUN_ARAMGG_LANE=on`, or --enable for
+a manual run): switching it on in production is the owner's decision, once
+the site can grade ARAMGG data and the champion catalog and source copy name
+ARAMGG too (docs/handoffs/2026-09-27-aramgg-ingest.md).
+
 Exit codes: 0 promoted, or the release is unchanged (feeds kept, `checkedAt`
-stamped) · 2 contract unconfirmed or key missing (lane skipped, nothing
-touched) · 3 refresh failed (nothing promoted).
+stamped) · 2 lane not enabled, contract unconfirmed or key missing (skipped,
+nothing touched) · 3 refresh failed (nothing promoted).
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import os
 import shutil
 import sys
 import tempfile
@@ -45,16 +55,21 @@ from aramgg_adapter_contract import (
     validate_contract_for_ingest,
     validate_normalized_batch,
 )
-from aramgg_client import CreditBudgetExceeded
+from aramgg_client import CreditBudgetExceeded, HttpStatusError
 from aramgg_feeds import LANE_VERSION, PROVIDER, build_feeds
 from cdragon_snapshot_diff import atomic_write_many, recover_pending_transaction
 from data_paths import INTERNAL_DATA_DIR
 from patch_version import parse_patch
 import stats_snapshots
+import stats_freshness
 from stats_freshness import carry_first_seen
 import validate_stats_feeds
 
 ROOT = Path(__file__).resolve().parent.parent
+# The production switch: off until the owner turns the lane on (see the module docstring).
+LANE_SWITCH = "WASFUN_ARAMGG_LANE"
+# nominal releases per year, for the distance between two patches across a year boundary
+RELEASES_PER_YEAR = 24
 ROSTER_PATH = ROOT / "public" / "data" / "champions.json"
 FEEDS = ("augment-stats-feed.json", "champion-build-feed.json")
 # validate_stats_feeds reads these alongside the two statistics feeds
@@ -77,16 +92,13 @@ class ReleaseMismatch(ValueError):
 def check_patch_against_structural(stats_patch: str, structural_patch: str | None) -> None:
     """The statistics patch must sit within two releases of Riot's structural
     patch: further apart means the provider's patch label was mapped wrongly
-    (or the lane is reading a stale release), not a normal statistics lag."""
+    (or the lane is reading a stale release), not a normal statistics lag.
+    Across a year boundary the distance counts ~24 releases a year (26.24 → 27.1 is 1)."""
     if not structural_patch:
         return
     (a_major, a_minor, _), (b_major, b_minor, _) = parse_patch(stats_patch), parse_patch(structural_patch)
-    if a_major == b_major:
-        close = abs(a_minor - b_minor) <= 2
-    else:  # across a year boundary: 26.24 next to 27.1
-        (lo_major, lo_minor), (hi_major, hi_minor) = sorted([(a_major, a_minor), (b_major, b_minor)])
-        close = hi_major - lo_major == 1 and lo_minor >= 20 and hi_minor <= 3
-    if not close:
+    distance = abs((a_major * RELEASES_PER_YEAR + a_minor) - (b_major * RELEASES_PER_YEAR + b_minor))
+    if distance > 2:
         raise ReleaseMismatch(f"statistics patch {stats_patch} is not within two releases of the structural patch {structural_patch}")
 
 
@@ -140,13 +152,24 @@ def run_refresh(
         stage = "fetch"
         raw: dict[str, object] = {"version": client.fetch_version_payload()}
         checkpoint("after-version")
+
+        stage = "release"
         release_identity = getattr(normalizer, "release_identity", None)
         identity = release_identity(raw["version"]) if release_identity else None
+        release_patch = getattr(normalizer, "release_patch", None)
+        if release_patch is not None:
+            check_patch_against_structural(release_patch(raw["version"]), structural_patch)
         current = None if force else _unchanged_release(data_dir, identity)
         if current is not None:
             # Nothing new to fetch. The rows, fetchedAt and observation clocks stay
             # as they are (an old observation keeps ageing); checkedAt records that
-            # the provider was reached and still serves this release.
+            # the provider was reached WITH A VALID KEY and still serves this
+            # release (the descriptor itself needs no key, so the key is proven
+            # with a free HEAD request first).
+            stage = "verify-key"
+            verify_key = getattr(client, "verify_key", None)
+            if verify_key is not None:
+                verify_key()
             stage = "promote"
             stamped = {name: {**doc, "checkedAt": fetched_at} for name, doc in current.items()}
             for name, doc in stamped.items():
@@ -159,13 +182,24 @@ def run_refresh(
                 raise ValueError(f"{len(report.errors)} feed errors: {report.errors[:5]}")
             atomic_write_many({data_dir / name: doc for name, doc in stamped.items()})
             return {"unchanged": True, "dataVersion": identity, "checkedAt": fetched_at,
-                    "observedAt": stamped[FEEDS[0]].get("observedAt"), "promoted": [], "warnings": report.warnings}
+                    "dataDate": stamped[FEEDS[0]].get("dataDate"), "structuralPatch": structural_patch,
+                    "freshness": stats_freshness.assess(stamped[FEEDS[0]], now()),
+                    "promoted": [], "warnings": report.warnings}
 
+        stage = "fetch"
         raw["global"] = client.fetch_global_augment_payload()
         checkpoint("after-global-fetch")
         raw["index"] = client.fetch_champion_index_payload()
         checkpoint("after-champion-index")
+
+        # everything the two lists can get wrong, before a credit goes on the per-champion files
+        stage = "release"
+        check_lists = getattr(normalizer, "check_lists", None)
+        if check_lists is not None:
+            check_lists(raw["version"], raw["global"], raw["index"])
         ids = normalizer.champion_ids(raw["index"])
+
+        stage = "fetch"
         # Refuse a per-champion sync today's credits cannot finish before spending any on it:
         # a half-finished sync is never promoted, so those credits would be wasted.
         remaining = getattr(client, "credits_remaining", None)
@@ -175,9 +209,22 @@ def run_refresh(
                 f"{len(ids)} champions need {cost * len(ids):g} credits; the provider reports {remaining} left today")
         details: dict[str, object] = {}
         for n, champion_id in enumerate(ids):
-            details[champion_id] = client.fetch_champion_detail_payload(champion_id)
+            try:
+                details[champion_id] = client.fetch_champion_detail_payload(champion_id)
+            except HttpStatusError as exc:
+                if exc.status != 404:
+                    raise
+                # the provider has no file for this champion: reported by the normalizer, bounded by
+                # validate_stats_feeds's empty-champion floor
+                details[champion_id] = None
             if n == len(ids) // 2:
                 checkpoint("mid-champion-fetch")
+        # a deployment during the loop would mix two releases in one feed
+        if release_identity is not None:
+            again = release_identity(client.fetch_version_payload())
+            if again != identity:
+                stage = "release"
+                raise ReleaseMismatch(f"the data release changed during the sync ({identity} → {again})")
         # raw payloads stay in scratch (debugging only; never promoted or committed)
         (scratch / "raw.json").write_text(json.dumps({**raw, "details": details}), encoding="utf-8")
 
@@ -185,7 +232,6 @@ def run_refresh(
         batch = normalizer.normalize(raw["version"], raw["global"], raw["index"], details)
         batch, dropped = drop_zero_game_rows(batch)
         validate_normalized_batch(batch, contract, now=now())
-        check_patch_against_structural(batch.observation.patch, structural_patch)
         checkpoint("after-normalization")
 
         stage = "build"
@@ -230,8 +276,10 @@ def run_refresh(
             "pruned": pruned,
             "warnings": report.warnings,
             "patch": batch.observation.patch,
+            "structuralPatch": structural_patch,
             "dataVersion": batch.observation.data_version,
-            "observedAt": batch.observation.observed_at,
+            "dataDate": build_feed["dataDate"],
+            "sourceDates": (getattr(normalizer, "report", None) or {}).get("sourceDates"),
             "champions": build_feed["counts"]["champions"],
             "augments": stats_feed["counts"]["rows"],
             "championAugmentRowsWithGames": build_feed["counts"]["augmentRowsWithGames"],
@@ -250,11 +298,19 @@ def structural_patch_now(data_dir: Path = INTERNAL_DATA_DIR) -> str | None:
     return patch if isinstance(patch, str) else None
 
 
+def lane_enabled(flag: bool = False) -> bool:
+    return flag or os.environ.get(LANE_SWITCH, "").strip().lower() == "on"
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--credit-budget", type=float, default=None, help="stop before spending more credits")
     parser.add_argument("--force", action="store_true", help="refetch even when the promoted feeds hold the current release")
+    parser.add_argument("--enable", action="store_true", help=f"run although {LANE_SWITCH} is not 'on' (a manual run)")
     args = parser.parse_args(argv)
+    if not lane_enabled(args.enable):
+        print(f"ARAMGG lane skipped: not enabled ({LANE_SWITCH}=on, or --enable for a manual run)")
+        return 2
     try:
         validate_contract_for_ingest(CONFIRMED_CONTRACT)
     except ContractError as exc:
@@ -267,9 +323,12 @@ def main(argv: list[str] | None = None) -> int:
     except MissingKeyError as exc:
         print(f"ARAMGG lane skipped: {exc}")
         return 2
+    structural = structural_patch_now()
+    if structural is None:
+        print("warning: no structural patch (patch-metadata.json): the patch cross-check is skipped", file=sys.stderr)
     try:
         summary = run_refresh(client, AramggNormalizer(), CONFIRMED_CONTRACT,
-                              structural_patch=structural_patch_now(), force=args.force)
+                              structural_patch=structural, force=args.force)
     except RefreshFailed as exc:
         print(f"ARAMGG refresh failed at {exc.stage}; nothing promoted, previous feeds kept: {exc}", file=sys.stderr)
         return 3

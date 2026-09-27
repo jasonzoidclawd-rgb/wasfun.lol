@@ -9,6 +9,8 @@ const read = (p: string) => JSON.parse(readFileSync(path.join(ROOT, p), "utf-8")
 const LOCALES = ["en", "ja", "ko", "zh-CN", "zh-TW"];
 /** how each provider id must appear in user-facing source copy */
 const COPY_TOKEN: Record<string, RegExp> = { "arammayhem.com": /arammayhem\.com/i, aramgg: /aramgg/i };
+/** the host each provider id publishes from (the catalog's meta.json names a URL, the feeds an id) */
+const PROVIDER_HOST: Record<string, string> = { "arammayhem.com": "arammayhem.com", aramgg: "aramgg.com" };
 const host = (source: string) => source.replace(/^https?:\/\//, "").replace(/\/.*$/, "");
 
 describe("one statistics provider, named consistently", () => {
@@ -23,7 +25,8 @@ describe("one statistics provider, named consistently", () => {
   it("the champion catalog (Home/Champions win rates) comes from that provider too", () => {
     // public/data comes from the legacy acquisition; when the feeds switch provider,
     // the champion numbers must switch with them, never sit under the other label
-    expect(host(read("public/data/meta.json").source)).toBe(provider);
+    expect(PROVIDER_HOST[provider], `no host for provider ${provider}`).toBeDefined();
+    expect(host(read("public/data/meta.json").source)).toBe(PROVIDER_HOST[provider]);
   });
 
   it("the source copy names that provider in every locale", () => {

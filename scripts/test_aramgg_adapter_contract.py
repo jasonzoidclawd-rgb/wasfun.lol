@@ -36,7 +36,8 @@ def confirmed_contract() -> AramggApiContract:
         for cap in ("version", "global-augment-stats", "champion-index", "champion-detail")
     )
     rights = AramggRightsContract(True, True, True, True, required_attribution=TEXT, cache_ttl_seconds=3600,
-                                  prohibited_uses=(), redistribution_terms_reference=TEXT, cache_policy=TEXT)
+                                  prohibited_uses=(), redistribution_terms_reference=TEXT, cache_policy=TEXT,
+                                  basis=TEXT)
     fields = {name: TEXT for name in AramggApiContract.__dataclass_fields__
               if name.endswith(("_denominator", "_semantics")) or name.startswith("population_")}
     return AramggApiContract(

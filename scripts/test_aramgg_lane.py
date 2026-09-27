@@ -3,6 +3,7 @@
 feeds and their snapshots together; a failure at any stage promotes nothing."""
 
 import hashlib
+import io
 import json
 import os
 import shutil
@@ -10,6 +11,7 @@ import tempfile
 import unittest
 from dataclasses import replace
 from datetime import datetime, timedelta, timezone
+from contextlib import redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
 
@@ -128,8 +130,14 @@ class Lane(unittest.TestCase):
         self.refresh(now=NOW + timedelta(hours=12))
         self.assertEqual(self.feed("augment-stats-feed.json")["observationFirstSeenAt"], NOW.isoformat())
         self.assertEqual(self.feed("augment-stats-feed.json")["fetchedAt"], (NOW + timedelta(hours=12)).isoformat())
+        # a new deployment of the same measurement is the same observation: the repeat clock keeps running
         self.refresh(batch=fixture_batch(version="dv-101"), now=NOW + timedelta(hours=13))
-        self.assertEqual(self.feed("augment-stats-feed.json")["observationFirstSeenAt"], (NOW + timedelta(hours=13)).isoformat())
+        self.assertEqual(self.feed("augment-stats-feed.json")["observationFirstSeenAt"], NOW.isoformat())
+        # a new measurement starts a new one
+        newer = replace(fixture_batch(version="dv-102"),
+                        observation=Observation("26.19", (NOW + timedelta(hours=10)).isoformat(), "dv-102"))
+        self.refresh(batch=newer, now=NOW + timedelta(hours=14))
+        self.assertEqual(self.feed("augment-stats-feed.json")["observationFirstSeenAt"], (NOW + timedelta(hours=14)).isoformat())
 
     def test_failure_at_every_stage_promotes_nothing(self):
         for stage in ("after-global-fetch", "after-champion-index", "mid-champion-fetch", "after-normalization",
@@ -209,15 +217,34 @@ class Lane(unittest.TestCase):
         self.assertEqual(ctx.exception.stage, "contract")
         self.assertEqual(digest(self.dir), before)
 
+    def main_output(self, argv, env):
+        out = io.StringIO()
+        with patch.dict(os.environ, env, clear=True), redirect_stdout(out):
+            code = lane.main(argv)
+        return code, out.getvalue()
+
+    def env_without_key(self, **extra):
+        env = {k: v for k, v in os.environ.items()
+               if k not in (lane.CONFIRMED_CONTRACT.secret_env_var, lane.LANE_SWITCH)}
+        return {**env, **extra}
+
+    def test_main_skips_until_the_lane_is_switched_on(self):
+        # production stays on the previous acquisition until the owner switches the lane on
+        code, out = self.main_output([], self.env_without_key(ARAMGG_DATA_API_KEY="hx_live_FAKE_for_tests"))
+        self.assertEqual(code, 2)
+        self.assertIn("not enabled", out)
+
     def test_main_skips_cleanly_while_the_contract_is_unconfirmed(self):
         with patch.object(lane, "CONFIRMED_CONTRACT", DEFAULT_UNCONFIRMED_CONTRACT):
-            self.assertEqual(lane.main([]), 2)
+            code, out = self.main_output(["--enable"], self.env_without_key())
+        self.assertEqual(code, 2)
+        self.assertIn("contract not confirmed", out)
 
     def test_main_skips_cleanly_without_a_key(self):
-        # the confirmed contract, no key: skipped before any request (never reaches the network)
-        env = {k: v for k, v in os.environ.items() if k != lane.CONFIRMED_CONTRACT.secret_env_var}
-        with patch.dict(os.environ, env, clear=True):
-            self.assertEqual(lane.main([]), 2)
+        # switched on, the confirmed contract, no key: skipped before any request (never reaches the network)
+        code, out = self.main_output([], self.env_without_key(WASFUN_ARAMGG_LANE="on"))
+        self.assertEqual(code, 2)
+        self.assertIn("is not set", out)
 
     def test_the_shipped_contract_is_confirmed(self):
         from aramgg_adapter_contract import contract_missing_fields

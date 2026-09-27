@@ -57,7 +57,13 @@ def observed_at(doc: dict) -> datetime | None:
 
 
 def observation_identity(doc: dict) -> str | None:
-    """What makes two refreshes 'the same observation'."""
+    """What makes two refreshes 'the same observation': the feed's own
+    `observationKey` when it declares one (a provider whose version counter moves
+    on redeploys of the same measurement), else the provider's data version,
+    else its observation time or date."""
+    key = doc.get("observationKey")
+    if isinstance(key, str) and key:
+        return key
     for key in ("dataVersion", "observedAt", "dataDate"):
         value = doc.get(key)
         if isinstance(value, str) and value:

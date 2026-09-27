@@ -22,7 +22,7 @@ from __future__ import annotations
 import json
 import math
 import re
-from datetime import datetime, timezone
+from datetime import datetime
 
 from aramgg_adapter_contract import (
     BatchValidationError,
@@ -37,14 +37,18 @@ from aramgg_adapter_contract import (
 
 def to_pct(value: object, scale: RateScale | None, where: str) -> float | None:
     """One source rate → 0..100. None stays None (not published). Anything that is
-    not a finite number in the documented scale's range is a BatchValidationError."""
+    not a finite number in the documented scale's range is a BatchValidationError.
+    A "%"-suffixed string is a percent, so it is refused where fractions are documented."""
     if value is None:
         return None
     if isinstance(value, bool):
         raise BatchValidationError(f"{where}: {value!r} is not a rate")
     if isinstance(value, str):
+        text = value.strip()
+        if text.endswith("%") and scale == "fraction-0-1":
+            raise BatchValidationError(f"{where}: {value!r} is a percent where 0..1 fractions are documented")
         try:
-            value = float(value.strip().rstrip("%"))
+            value = float(text.rstrip("%"))
         except ValueError:
             raise BatchValidationError(f"{where}: {value!r} is not a number") from None
     if not isinstance(value, (int, float)) or not math.isfinite(value):
@@ -86,12 +90,13 @@ def source_id(value: object, where: str) -> str:
 
 
 SERVICE = "aramgg-data-api"
+SCHEMA_VERSION = 1  # DataApiConfig / ApiEnvelope meta.schemaVersion
 SCALE: RateScale = "fraction-0-1"  # CONFIRMED_CONTRACT.source_rate_scale
 CLIENT_PATCH_RE = re.compile(r"^(\d{2})\.(\d{1,2})$")
-DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 RARITY_NAMES = ("silver", "gold", "prismatic")  # PublicAugment.rarity 0 | 1 | 2
-# Rows labelled with another game patch than the release are left out; more
-# than this share left out means the release is mid-rollover: nothing is promoted.
+# Rows labelled with another game patch than the release are left out; more than
+# this share of a resource (augments, or champions) left out means the release is
+# mid-rollover: nothing is promoted.
 MAX_OTHER_PATCH_SHARE = 0.05
 
 
@@ -115,10 +120,15 @@ def _positive_int(value: object, where: str) -> int | None:
 
 
 def _date(value: object, where: str) -> str | None:
+    """A real calendar date YYYY-MM-DD, or None."""
     if value is None:
         return None
-    if not isinstance(value, str) or not DATE_RE.match(value):
+    if not isinstance(value, str):
         raise BatchValidationError(f"{where}: date {value!r} is not YYYY-MM-DD")
+    try:
+        datetime.strptime(value, "%Y-%m-%d")
+    except ValueError:
+        raise BatchValidationError(f"{where}: date {value!r} is not a YYYY-MM-DD date") from None
     return value
 
 
@@ -128,14 +138,31 @@ def _population(source: object, region: object) -> str | None:
     return f"{source or 'unstated'}/{region or 'unstated'}"
 
 
+def _rarity(row: dict) -> str | None:
+    rarity = row.get("rarityName")
+    code = row.get("rarity")
+    # the numeric code only when the name is missing; a bool or float is not a documented code
+    if rarity is None and type(code) is int and 0 <= code < len(RARITY_NAMES):
+        rarity = RARITY_NAMES[code]
+    return rarity if rarity in RARITY_NAMES else None
+
+
+def _ranked(row: dict) -> bool:
+    """A champion the ranking publishes a win rate for (an all-null stats object is not ranked)."""
+    stats = row.get("stats")
+    return isinstance(stats, dict) and stats.get("winRate") is not None
+
+
 def _envelope(payload: object, resource: str, release: dict) -> list:
-    """An expanded endpoint's {meta, data}: same service and the same data release
-    as config.json (a deployment between two requests would mix releases)."""
+    """An expanded endpoint's {meta, data}: same service, schema and data release as
+    config.json (a deployment between two requests would mix releases)."""
     if not isinstance(payload, dict) or not isinstance(payload.get("meta"), dict):
         raise BatchValidationError(f"{resource}: not an ApiEnvelope (no meta)")
     meta = payload["meta"]
-    if meta.get("service") != SERVICE or meta.get("apiVersion") != "v1":
-        raise BatchValidationError(f"{resource}: meta names service {meta.get('service')!r} / api {meta.get('apiVersion')!r}")
+    if meta.get("service") != SERVICE or meta.get("apiVersion") != "v1" or meta.get("schemaVersion") != SCHEMA_VERSION:
+        raise BatchValidationError(
+            f"{resource}: meta names service {meta.get('service')!r} / api {meta.get('apiVersion')!r} "
+            f"/ schema {meta.get('schemaVersion')!r}")
     for key in ("gamePatch", "dataVersion"):
         if meta.get(key) != release[key]:
             raise BatchValidationError(
@@ -162,8 +189,11 @@ class AramggNormalizer:
     def _release(version: object) -> dict:
         if not isinstance(version, dict):
             raise BatchValidationError("config.json: not an object")
-        if version.get("service") != SERVICE or version.get("apiVersion") != "v1":
-            raise BatchValidationError(f"config.json: service {version.get('service')!r} / api {version.get('apiVersion')!r}")
+        if version.get("service") != SERVICE or version.get("apiVersion") != "v1" \
+                or version.get("schemaVersion") != SCHEMA_VERSION:
+            raise BatchValidationError(
+                f"config.json: service {version.get('service')!r} / api {version.get('apiVersion')!r} "
+                f"/ schema {version.get('schemaVersion')!r}")
         game_patch, data_version = version.get("gamePatch"), version.get("dataVersion")
         patch = patch_from_client_version(game_patch, "config.json gamePatch")
         if not isinstance(data_version, str) or not data_version.startswith(f"{game_patch}."):
@@ -177,6 +207,17 @@ class AramggNormalizer:
         """The data release config.json names (its dataVersion): the same identity
         means ARAMGG has deployed no new data since, so nothing needs refetching."""
         return self._release(version)["dataVersion"]
+
+    def release_patch(self, version: object) -> str:
+        """The year-based patch of the release (for checks made before any paid request)."""
+        return self._release(version)["patch"]
+
+    def check_lists(self, version: object, global_payload: object, index_payload: object) -> None:
+        """Everything about the two list responses that can fail, checked before the
+        per-champion requests spend any credits: same release, same schema, complete."""
+        release = self._release(version)
+        _envelope(global_payload, "augments.json", release)
+        self._champion_rows(index_payload, release)
 
     # ── champions.json ─────────────────────────────────────────────────────
     def _champion_rows(self, index_payload: object, release: dict | None) -> dict[str, dict]:
@@ -202,7 +243,7 @@ class AramggNormalizer:
         """Counts for a probe report: listed/ranked champions, listed augments and
         the observed champion pick-rate sum (percent)."""
         rows = self._champion_rows(index_payload, None)
-        ranked = [row["stats"] for row in rows.values() if isinstance(row.get("stats"), dict)]
+        ranked = [row["stats"] for row in rows.values() if _ranked(row)]
         pick = [to_pct(stats.get("pickRate"), SCALE, "champions.json pickRate") or 0.0 for stats in ranked]
         listed = global_payload.get("data") if isinstance(global_payload, dict) else None
         return {"championsListed": len(rows), "championsRanked": len(ranked),
@@ -221,10 +262,10 @@ class AramggNormalizer:
 
     def champion_ids(self, index_payload: object) -> list[str]:
         """Champions to fetch per-champion rows for: every listed champion the
-        ranking publishes statistics for (the docs: take ids from the list, never
-        a fixed enumeration). Unranked champions cost no credits."""
+        ranking publishes a win rate for (the docs: take ids from the list, never a
+        fixed enumeration). Unranked champions cost no credits."""
         rows = self._champion_rows(index_payload, None)
-        return [cid for cid, row in rows.items() if isinstance(row.get("stats"), dict)]
+        return [cid for cid, row in rows.items() if _ranked(row)]
 
     # ── augments.json ──────────────────────────────────────────────────────
     def _global_augments(self, payload: object, release: dict, dates: list[str], other_patch: list) -> tuple[
@@ -242,10 +283,8 @@ class AramggNormalizer:
             if aid in seen:
                 raise BatchValidationError(f"augments.json: augment {aid} listed twice")
             seen.add(aid)
-            rarity = row.get("rarityName")
-            if rarity is None and row.get("rarity") in (0, 1, 2):
-                rarity = RARITY_NAMES[row["rarity"]]
-            if rarity not in RARITY_NAMES:
+            rarity = _rarity(row)
+            if rarity is None:
                 no_rarity.append(aid)
                 continue
             rarity_of[aid] = rarity
@@ -268,8 +307,7 @@ class AramggNormalizer:
             if not isinstance(name, str) or not name.strip():
                 raise BatchValidationError(f"{where}: no name")
             enabled = row.get("enabled")
-            win_population = _population(stats.get("winRateSource"), stats.get("winRateRegion")) \
-                if stats.get("winRateSource") is not None else None
+            other_population = stats.get("winRateSource") is not None
             out.append(NormalizedGlobalAugment(
                 source_id=aid, source_name=name.strip(), rarity=rarity,  # type: ignore[arg-type]
                 availability="live" if enabled is True else "retired" if enabled is False else "unknown",
@@ -278,7 +316,10 @@ class AramggNormalizer:
                 wins=to_count(stats.get("wins"), f"{where} wins"),
                 source_key=row.get("key") if isinstance(row.get("key"), str) and row["key"].strip() else None,
                 population=_population(stats.get("source"), stats.get("region")),
-                win_rate_population=win_population,
+                win_rate_population=_population(stats.get("winRateSource"), stats.get("winRateRegion"))
+                if other_population else None,
+                win_rate_min_games=to_count(stats.get("winRateMinimumGames"), f"{where} winRateMinimumGames")
+                if other_population else None,
             ))
         self.report["globalAugmentsNotPublished"] = sorted(not_published, key=_id_order)
         self.report["augmentsWithoutRarity"] = sorted(no_rarity, key=_id_order)
@@ -310,8 +351,15 @@ class AramggNormalizer:
         return stats, version, date
 
     def _champion_augments(self, cid: str, payload: object, release: dict, rarity_of: dict[str, str],
-                           dates: list[str], other_patch: list, unknown_augments: list,
-                           anomalies: list) -> tuple[NormalizedChampionAugment, ...]:
+                           dates: list[str], other_patch: list, found: dict[str, list]) -> tuple[
+            NormalizedChampionAugment, ...]:
+        """The champion's rows from the raw per-champion file. ARAMGG documents this
+        file's win rate, wins and games as null (Tencent source), so every row is
+        'not-published'; a rate the file carries anyway is undocumented, is not
+        used, and is reported."""
+        if payload is None:  # the provider answered 404 for this champion's file
+            found["perChampionFileMissing"].append(cid)
+            return ()
         stats, version, date = self._raw_champion_tuple(payload, cid)
         # the tuple's version is the game patch the per-champion rows were measured on
         if version is not None and version.split(".")[:2] != release["gamePatch"].split("."):
@@ -319,7 +367,6 @@ class AramggNormalizer:
             return ()
         if date:
             dates.append(date)
-        source = stats.get("source")
         rows: list[NormalizedChampionAugment] = []
         for key, row in stats["augments"].items():
             where = f"champion-augments/{cid} augment {key}"
@@ -328,25 +375,18 @@ class AramggNormalizer:
                 raise BatchValidationError(f"{where}: not an object")
             rarity = rarity_of.get(aid)
             if rarity is None:
-                unknown_augments.append((cid, aid))
+                found["championAugmentsNotInAugmentList"].append([cid, aid])
                 continue
-            win = to_pct(row.get("win_rate"), SCALE, f"{where} win_rate")
-            games = to_count(row.get("num_games"), f"{where} num_games")
-            wins = to_count(row.get("num_win_games"), f"{where} num_win_games")
-            if win is None:
-                if games is not None or wins is not None:
-                    anomalies.append((cid, aid, "counts without a win rate: counts not used"))
-                semantics, games, wins = "not-published", None, None
-            elif games and games > 0 and source in ("iesdev", "aramgg-client-upload"):
-                # the documented per-champion file, with this champion's own denominator
-                semantics = "champion-specific"
-            else:
-                # a rate without a source denominator cannot be shown to be the champion's own
-                semantics, wins = "unknown", None
+            pick = to_pct(row.get("pick_rate"), SCALE, f"{where} pick_rate")
+            if pick is None:  # documented as always present: without it the row says nothing
+                found["championAugmentsWithoutPickRate"].append([cid, aid])
+                continue
+            published = [name for name in ("win_rate", "num_games", "num_win_games") if row.get(name) is not None]
+            if published:
+                found["undocumentedChampionAugmentValues"].append([cid, aid, published])
             rows.append(NormalizedChampionAugment(
                 source_augment_id=aid, rarity=rarity,  # type: ignore[arg-type]
-                win_rate_pct=win, pick_rate_pct=to_pct(row.get("pick_rate"), SCALE, f"{where} pick_rate"),
-                games=games, wins=wins, win_rate_semantics=semantics,  # type: ignore[arg-type]
+                win_rate_pct=None, pick_rate_pct=pick, games=None, wins=None, win_rate_semantics="not-published",
                 source_rank=_positive_int(row.get("rank"), f"{where} rank"),
                 source_tier=_positive_int(row.get("tier"), f"{where} tier"),
             ))
@@ -357,6 +397,8 @@ class AramggNormalizer:
     # ── the batch ──────────────────────────────────────────────────────────
     def normalize(self, version: object, global_augments: object, index: object,
                   details: dict[str, object]) -> NormalizedAramggBatch:
+        """`details` maps every ranked champion id to its per-champion payload, or
+        to None when the provider answered 404 for that file."""
         self.report = {}
         release = self._release(version)
         dates: list[str] = []
@@ -364,13 +406,13 @@ class AramggNormalizer:
         glob, rarity_of = self._global_augments(global_augments, release, dates, other_patch)
 
         champion_rows = self._champion_rows(index, release)
-        wanted = [cid for cid, row in champion_rows.items() if isinstance(row.get("stats"), dict)]
+        wanted = [cid for cid, row in champion_rows.items() if _ranked(row)]
         if sorted(details) != sorted(wanted):
             raise BatchValidationError(
                 f"per-champion payloads for {len(details)} champions, the ranking lists {len(wanted)}")
         champions: list[NormalizedChampion] = []
-        unknown_augments: list = []
-        anomalies: list = []
+        found: dict[str, list] = {"perChampionFileMissing": [], "championAugmentsNotInAugmentList": [],
+                                  "championAugmentsWithoutPickRate": [], "undocumentedChampionAugmentValues": []}
         for cid in wanted:
             row = champion_rows[cid]
             stats = row["stats"]
@@ -378,42 +420,44 @@ class AramggNormalizer:
             if stats.get("gamePatch") not in (None, release["gamePatch"]):
                 other_patch.append(("champion", cid, stats.get("gamePatch")))
                 continue
-            win = to_pct(stats.get("winRate"), SCALE, f"{where} winRate")
-            if win is None:
-                raise BatchValidationError(f"{where}: stats without a winRate")
             date = _date(stats.get("date"), f"{where} date")
             if date:
                 dates.append(date)
             name = row.get("name") if isinstance(row.get("name"), str) else None
             champions.append(NormalizedChampion(
-                source_champion_id=cid, win_rate_pct=win,
+                source_champion_id=cid,
+                win_rate_pct=to_pct(stats.get("winRate"), SCALE, f"{where} winRate"),  # type: ignore[arg-type]
                 pick_rate_pct=to_pct(stats.get("pickRate"), SCALE, f"{where} pickRate"),
                 games=to_count(stats.get("games"), f"{where} games"),
-                augments=self._champion_augments(cid, details[cid], release, rarity_of, dates, other_patch,
-                                                 unknown_augments, anomalies),
+                augments=self._champion_augments(cid, details[cid], release, rarity_of, dates, other_patch, found),
                 source_champion_name=(row.get("alias") if isinstance(row.get("alias"), str) else None) or name,
                 population=_population(stats.get("source"), stats.get("region")),
                 source_tier=_positive_int(stats.get("tier"), f"{where} tier"),
             ))
 
-        measured = len(glob) + len(wanted) + len(other_patch)
-        if other_patch and len(other_patch) > MAX_OTHER_PATCH_SHARE * measured:
-            raise BatchValidationError(
-                f"{len(other_patch)} rows are labelled with another game patch than release "
-                f"{release['gamePatch']}: the release is mid-rollover")
+        # mid-rollover: judged per resource, each champion counted once
+        other_augments = {x[1] for x in other_patch if x[0] == "augment"}
+        other_champions = {x[1] for x in other_patch if x[0] == "champion"}
+        for label, bad, total in (("augments", other_augments, len(glob) + len(other_augments)),
+                                  ("champions", other_champions, len(wanted))):
+            if bad and len(bad) > MAX_OTHER_PATCH_SHARE * total:
+                raise BatchValidationError(
+                    f"{len(bad)} of {total} {label} are labelled with another game patch than release "
+                    f"{release['gamePatch']}: the release is mid-rollover")
         if not dates:
-            raise BatchValidationError("no row carries a source date: the observation time is unknown")
-        latest = max(dates)
+            raise BatchValidationError("no row carries a source date: the observation date is unknown")
+        earliest, latest = min(dates), max(dates)
+        spread = (datetime.strptime(latest, "%Y-%m-%d") - datetime.strptime(earliest, "%Y-%m-%d")).days
         self.report.update({
             "championsNotRanked": sorted((cid for cid in champion_rows if cid not in wanted), key=_id_order),
             "otherPatchRows": [list(x) for x in other_patch],
-            "championAugmentsNotInAugmentList": [list(x) for x in unknown_augments],
-            "anomalies": [list(x) for x in anomalies],
-            "sourceDates": {"earliest": min(dates), "latest": latest},
+            **found,
+            "sourceDates": {"earliest": earliest, "latest": latest, "spreadDays": spread},
         })
-        observed = datetime.strptime(latest, "%Y-%m-%d").replace(tzinfo=timezone.utc).isoformat()
+        # Date-only source: the feed's date is the EARLIEST row date, so no row is
+        # older than the feed claims; no exact time is invented.
         return NormalizedAramggBatch(
-            observation=Observation(patch=release["patch"], observed_at=observed,
+            observation=Observation(patch=release["patch"], observed_at=None, data_date=earliest,
                                     data_version=release["dataVersion"], source_patch=release["gamePatch"],
                                     published_at=release["publishedAt"]),
             global_augments=tuple(glob),

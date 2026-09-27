@@ -269,9 +269,18 @@ class ValidatorTests(unittest.TestCase):
         check(rep, doc)
         return rep.errors
 
+    def _full_feed(self, live: int = V.MIN_LIVE_AUGMENTS) -> dict:
+        row = _feed("26.19")["rows"][0]
+        rows = [{**row, "sourceSlug": f"a{i}", "augmentId": f"X{i}", "winRate": 45.0 + i % 10} for i in range(live)]
+        return {**_feed("26.19"), "rows": rows}
+
     def test_a_clean_feed_passes(self):
         self.assertEqual(self._errors(V.check_champion_builds, self._build()), [])
-        self.assertEqual(self._errors(V.check_augment_stats, _feed("26.19")), [])
+        self.assertEqual(self._errors(V.check_augment_stats, self._full_feed()), [])
+
+    def test_a_truncated_augment_list_fails(self):
+        errors = self._errors(V.check_augment_stats, self._full_feed(V.MIN_LIVE_AUGMENTS - 1))
+        self.assertTrue(any("truncated" in e for e in errors), errors)
 
     def test_out_of_range_rates_fail(self):
         doc = self._build()

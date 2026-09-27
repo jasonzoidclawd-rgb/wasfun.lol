@@ -8,7 +8,10 @@ taken from ARAMGG's own documentation and cited there; the evidence is in
 docs/research/2026-09-27-aramgg-api-verification.md. A fact the documentation
 does not state stays unconfirmed (None), or is recorded as explicitly
 undocumented where the lane is safe without it, and validation refuses to run
-the lane while any required fact is unconfirmed.
+the lane while any required fact is unconfirmed. The rights flags are the one
+place a reading is recorded rather than a quote: `rights.basis` says which
+flag rests on which text, and the owner signs that reading off before the lane
+is enabled in production (fetch_aramgg_stats.LANE_SWITCH).
 
 Downstream code should depend on the normalized dataclasses in this file, not
 on ARAMGG's raw JSON shape.
@@ -67,6 +70,8 @@ class AramggRightsContract:
     prohibited_uses: tuple[str, ...] | None = None
     redistribution_terms_reference: str | None = None
     cache_policy: str | None = None
+    # which text each flag rests on, and what is the owner's reading rather than a grant
+    basis: str | None = None
 
 
 @dataclass(frozen=True)
@@ -137,13 +142,16 @@ class AramggRawClient(Protocol):
 @dataclass(frozen=True)
 class Observation:
     patch: str
-    observed_at: str
+    # an exact, timezone-aware measurement time, or None when the source gives only a date
+    observed_at: str | None
     data_version: str | None
     provider: str = "aramgg"
     # the provider's own patch label, verbatim (ARAMGG: the client version, e.g. "16.19")
     source_patch: str | None = None
     # when the provider published this data release (not when it measured it)
     published_at: str | None = None
+    # the measurement date (YYYY-MM-DD) when the source gives a date without a time
+    data_date: str | None = None
 
 
 @dataclass(frozen=True)
@@ -162,6 +170,8 @@ class NormalizedGlobalAugment:
     population: str | None = None
     # set when the provider took the win rate from another population than the row
     win_rate_population: str | None = None
+    # the provider's minimum games for that other population's win rate, when it states one
+    win_rate_min_games: int | None = None
 
 
 @dataclass(frozen=True)
@@ -325,6 +335,7 @@ def contract_missing_fields(contract: AramggApiContract) -> list[str]:
         "rights.prohibited_uses": rights.prohibited_uses,
         "rights.redistribution_terms_reference": rights.redistribution_terms_reference,
         "rights.cache_policy": rights.cache_policy,
+        "rights.basis": rights.basis,
         "rights.cache_ttl_seconds": rights.cache_ttl_seconds,
     }
     # the four permission flags must be real booleans, never a stand-in
@@ -416,6 +427,8 @@ def _validate_id(value: object, where: str) -> None:
 
 # a stamp this far ahead of the validator's clock cannot be an observation
 MAX_FUTURE_SKEW = timedelta(hours=1)
+# a date without a time or zone has begun somewhere once UTC+14 has reached it
+DATE_ONLY_FUTURE_SKEW = timedelta(hours=14)
 # an observation this old must not be promoted as a new refresh
 MAX_OBSERVATION_AGE = timedelta(days=7)
 # the scale heuristics need enough values to be meaningful
@@ -438,6 +451,21 @@ def _parse_observed_at(value: object, now: datetime) -> datetime:
     if parsed < now - MAX_OBSERVATION_AGE:
         raise BatchValidationError(f"observation.observed_at {value!r} is older than {MAX_OBSERVATION_AGE.days} days")
     return parsed
+
+
+def _check_data_date(value: object, now: datetime) -> None:
+    """A date-only observation (YYYY-MM-DD, zone unstated): a real date that has
+    begun somewhere on Earth and is not older than the observation age limit."""
+    if not isinstance(value, str):
+        raise BatchValidationError(f"observation.data_date is not a string: {value!r}")
+    try:
+        day = datetime.strptime(value, "%Y-%m-%d").date()
+    except ValueError:
+        raise BatchValidationError(f"observation.data_date {value!r} is not a YYYY-MM-DD date") from None
+    if day > (now + DATE_ONLY_FUTURE_SKEW).date():
+        raise BatchValidationError(f"observation.data_date {value!r} has not begun anywhere yet")
+    if day < (now - MAX_OBSERVATION_AGE).date():
+        raise BatchValidationError(f"observation.data_date {value!r} is older than {MAX_OBSERVATION_AGE.days} days")
 
 
 def _win_rate_families(batch: NormalizedAramggBatch) -> dict[str, list[float]]:
@@ -483,7 +511,12 @@ def validate_normalized_batch(
         raise BatchValidationError(f"observation.provider {obs.provider!r} is not 'aramgg'")
     if not is_patch(obs.patch):
         raise BatchValidationError(f"observation.patch {obs.patch!r} is not a patch like '26.19'")
-    _parse_observed_at(obs.observed_at, now)
+    if obs.observed_at is not None:
+        _parse_observed_at(obs.observed_at, now)
+    elif obs.data_date is None:
+        raise BatchValidationError("observation has neither a time nor a date")
+    if obs.data_date is not None:
+        _check_data_date(obs.data_date, now)
     if obs.data_version is not None and (not isinstance(obs.data_version, str) or not obs.data_version.strip()):
         raise BatchValidationError("observation.data_version must be a non-empty string or null")
 
@@ -596,7 +629,9 @@ DEFAULT_UNCONFIRMED_CONTRACT = AramggApiContract()
 #   ZH  https://data.dtodo.cn/api/v1/zh-CN/docs/cf-data-api.md (the fuller text)
 #   TOS https://aramgg.com/en/terms-of-service (Last Updated 2026-08-06)
 # Quotes and reasoning: docs/research/2026-09-27-aramgg-api-verification.md.
-# Where the docs are silent the value says so; it is never filled by guesswork.
+# Where the docs are silent the value says so. The rights flags are a reading of
+# the documented uses, not a licence grant: `rights.basis` spells out which, and
+# the owner signs it off before the lane is switched on in production.
 DOCS_EN = "https://data.dtodo.cn/api/v1/en/docs/cf-data-api.md"
 DOCS_ZH = "https://data.dtodo.cn/api/v1/zh-CN/docs/cf-data-api.md"
 TERMS = "https://aramgg.com/en/terms-of-service"
@@ -670,9 +705,10 @@ CONFIRMED_CONTRACT = AramggApiContract(
     population_region="per row: stats.region — 'CN' for the Tencent China public snapshot, 'WORLD' for iesdev and aramgg-client-upload rows",
     population_queue="ARAM: Mayhem (ARAMGG is an ARAM Mayhem statistics site; the docs name no queue id)",
     observation_timestamp_semantics=(
-        "stats.date (YYYY-MM-DD) is each row's source snapshot date; observedAt is the latest row date at "
-        "00:00 UTC (the docs give no time of day or zone), dataDate that date. meta.generatedAt/publishedAt "
-        "say when ARAMGG built/published the release (recorded as publishedAt), and fetchedAt when we fetched it"
+        "stats.date (YYYY-MM-DD) is each row's source snapshot date, with no time of day or zone; the feed's "
+        "dataDate is the EARLIEST row date (no row is older than it claims) and observedAt stays null. "
+        "meta.generatedAt/publishedAt say when ARAMGG built/published the release (recorded as publishedAt), "
+        "fetchedAt when we fetched it"
     ),
     patch_semantics=(
         "gamePatch is the League client version of the stats snapshot (e.g. 16.19); aramgg.com labels the "
@@ -704,10 +740,10 @@ CONFIRMED_CONTRACT = AramggApiContract(
         # ZH §海克斯强化统计/§英雄统计 用途: "做海克斯胜率榜、登场率榜、强度榜" / "做英雄胜率榜、登场率榜、强度榜";
         # §单英雄详情: "调用方应优先按 rank 升序展示；tier 和 pickRate 用于展示".
         public_display_of_raw_rates_allowed=True,
-        # The documented uses themselves derive rankings and tier lists from the rates; neither the
-        # docs nor the Terms restrict derived statistics.
+        # Inferred (see basis): the documented uses derive rankings and tier lists from the rates, and no
+        # clause restricts derived statistics.
         derived_statistics_allowed=True,
-        # Keeping earlier results is the recommended caching; no TTL or retention limit is stated.
+        # Inferred (see basis): keeping earlier results is the recommended caching, with no stated TTL.
         historical_snapshots_allowed=True,
         required_attribution="none stated in the developer docs or the Terms; wasfun.lol credits ARAMGG (aramgg.com) as its source",
         cache_ttl_seconds="none",
@@ -724,5 +760,13 @@ CONFIRMED_CONTRACT = AramggApiContract(
             f"no redistribution clause in {DOCS_EN} or {DOCS_ZH}; {TERMS} (2026-08-06) prohibits reselling the service"
         ),
         cache_policy="docs: save sync progress and cache results; read the free config.json dataVersion first and refetch only when it changes",
+        basis=(
+            "storage/caching: explicit ('save progress, and cache results'). Display of rates and rankings: the "
+            "documented use for third-party integrations ('用途：做海克斯胜率榜、登场率榜、强度榜'; 'tier 和 pickRate "
+            "用于展示'), not a licence clause. Derived statistics (grades, 24H deltas) and snapshot history: "
+            "inferred from those uses and the absence of any restriction; no clause grants them. No attribution "
+            "is required; the Terms forbid reselling the service. Owner/legal sign-off of this reading is "
+            "required before the lane is enabled in production."
+        ),
     ),
 )

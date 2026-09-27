@@ -23,7 +23,7 @@ from aramgg_adapter_contract import (
     drop_zero_game_rows,
     validate_normalized_batch,
 )
-from aramgg_client import CreditBudgetExceeded
+from aramgg_client import AuthError, CreditBudgetExceeded, HttpStatusError
 from aramgg_feeds import build_feeds
 from aramgg_normalize import AramggNormalizer, patch_from_client_version
 from augment_stats_identity import load_identity_context
@@ -112,16 +112,28 @@ class Payloads:
 class FakeClient:
     """The raw client over documented payloads; counts what was fetched."""
 
-    def __init__(self, payloads, credits_remaining=None):
+    def __init__(self, payloads, credits_remaining=None, key_ok=True, missing=(), redeploy_after=None):
         self.p = payloads
         self.calls = []
         self.credits_remaining = credits_remaining
+        self.key_ok = key_ok
+        self.missing = set(missing)
+        # after this many per-champion requests, config.json names another release
+        self.redeploy_after = redeploy_after
+
+    def verify_key(self):
+        self.calls.append("verify-key")
+        if not self.key_ok:
+            raise AuthError("global-augment-stats: HTTP 401; the key was rejected (not retried)")
 
     def credit_cost(self, capability):
         return {"version": 0, "global-augment-stats": 1, "champion-index": 1, "champion-detail": 1}[capability]
 
     def fetch_version_payload(self):
         self.calls.append("version")
+        details = sum(1 for c in self.calls if c.startswith("detail:"))
+        if self.redeploy_after is not None and details >= self.redeploy_after:
+            return config(data_version="16.19.2")
         return self.p.version
 
     def fetch_global_augment_payload(self):
@@ -134,6 +146,8 @@ class FakeClient:
 
     def fetch_champion_detail_payload(self, cid):
         self.calls.append(f"detail:{cid}")
+        if cid in self.missing:
+            raise HttpStatusError(f"champion-detail /data/champion-augments/{cid}.json: HTTP 404", 404)
         return self.p.details[cid]
 
 
@@ -163,7 +177,8 @@ class Mapping(unittest.TestCase):
         batch, n = normalize(self.p)
         obs = batch.observation
         self.assertEqual((obs.patch, obs.source_patch, obs.data_version), ("26.19", "16.19", "16.19.1"))
-        self.assertEqual(obs.observed_at, "2026-09-26T00:00:00+00:00")  # latest source date, 00:00 UTC
+        # the source gives dates only: the feed keeps the (earliest) date and invents no time
+        self.assertEqual((obs.data_date, obs.observed_at), ("2026-09-26", None))
         self.assertEqual(obs.published_at, "2026-09-27T11:53:47.580Z")
         g = batch.global_augments[0]
         self.assertEqual((g.source_id, g.source_key, g.rarity, g.availability), ("1000", CATALOG[0]["augmentId"],
@@ -224,23 +239,21 @@ class Mapping(unittest.TestCase):
         self.assertEqual([r.source_augment_id for r in batch.champions[0].augments], ["1000"])
         self.assertEqual(n.report["championAugmentsNotInAugmentList"], [[cid, "999999"]])
 
-    def test_champion_rates_with_their_own_denominator(self):
+    def test_a_rate_in_the_raw_per_champion_file_is_never_used(self):
+        # the docs say this file's win rate, wins and games are null; one that appears is undocumented:
+        # not used, never champion-specific (whatever its source or games), and reported
         cid = ROSTER[0]["id"]
         aid = str(self.p.augment_rows[0]["id"])
         own = {**tencent_row(1), "win_rate": "0.58", "num_games": "400", "num_win_games": "232"}
-        no_games = {**tencent_row(2), "win_rate": "0.51"}
-        self.p.details[cid] = raw_champion(cid, {aid: own}, source="iesdev")
-        batch, _ = normalize(self.p)
-        row = batch.champions[0].augments[0]
-        self.assertEqual((row.win_rate_semantics, row.win_rate_pct, row.games, row.wins), ("champion-specific", 58.0, 400, 232))
-        # the same rate without a source denominator cannot be shown to be the champion's own
-        self.p.details[cid] = raw_champion(cid, {aid: no_games}, source="iesdev")
-        batch, _ = normalize(self.p)
-        self.assertEqual(batch.champions[0].augments[0].win_rate_semantics, "unknown")
-        # a Tencent rate is never promoted to champion-specific, whatever it carries
-        self.p.details[cid] = raw_champion(cid, {aid: own}, source="tencent")
-        batch, _ = normalize(self.p)
-        self.assertEqual(batch.champions[0].augments[0].win_rate_semantics, "unknown")
+        for source in ("iesdev", "aramgg-client-upload", "tencent"):
+            with self.subTest(source=source):
+                self.p.details[cid] = raw_champion(cid, {aid: own}, source=source)
+                batch, n = normalize(self.p)
+                row = batch.champions[0].augments[0]
+                self.assertEqual((row.win_rate_semantics, row.win_rate_pct, row.games, row.wins),
+                                 ("not-published", None, None, None))
+                self.assertEqual(n.report["undocumentedChampionAugmentValues"],
+                                 [[cid, aid, ["win_rate", "num_games", "num_win_games"]]])
 
     def test_counts_without_a_rate_are_an_anomaly_not_data(self):
         cid = ROSTER[0]["id"]
@@ -248,7 +261,7 @@ class Mapping(unittest.TestCase):
         batch, n = normalize(self.p)
         row = batch.champions[0].augments[0]
         self.assertEqual((row.win_rate_semantics, row.games), ("not-published", None))
-        self.assertEqual(len(n.report["anomalies"]), 1)
+        self.assertEqual(len(n.report["undocumentedChampionAugmentValues"]), 1)
 
     def test_zero_game_global_row_is_dropped_before_validation(self):
         self.p.augment_rows[0] = public_augment(0, CATALOG[0], games=0, wins=0, source="iesdev", region="WORLD")
@@ -269,6 +282,79 @@ class Mapping(unittest.TestCase):
 
     def test_release_identity(self):
         self.assertEqual(AramggNormalizer().release_identity(config()), "16.19.1")
+        self.assertEqual(AramggNormalizer().release_patch(config()), "26.19")
+
+    def test_the_earliest_date_dates_the_feed(self):
+        # one fresh row must not make an old release look fresh
+        for row in self.p.augment_rows:
+            row["stats"]["date"] = "2026-09-10"
+        self.p.augment_rows[0]["stats"]["date"] = "2026-09-26"
+        self.p.global_ = envelope("augments", self.p.augment_rows)
+        batch, n = normalize(self.p)
+        self.assertEqual(batch.observation.data_date, "2026-09-10")
+        self.assertEqual(n.report["sourceDates"], {"earliest": "2026-09-10", "latest": "2026-09-26", "spreadDays": 16})
+        with self.assertRaises(BatchValidationError):
+            validate_normalized_batch(batch, CONFIRMED_CONTRACT, now=NOW)
+
+    def test_a_date_already_begun_somewhere_is_not_in_the_future(self):
+        # a China-local date is "tomorrow" in UTC for eight hours of every day (e.g. the 22:00 UTC run)
+        for row in self.p.augment_rows:
+            row["stats"]["date"] = "2026-09-28"
+        for row in self.p.index_rows:
+            row["stats"]["date"] = "2026-09-28"
+        for c in ROSTER[:3]:
+            self.p.details[c["id"]] = raw_champion(c["id"], {"1000": tencent_row(1)}, date="2026-09-28")
+        self.p.global_ = envelope("augments", self.p.augment_rows)
+        self.p.index = envelope("champions", self.p.index_rows)
+        batch, _ = normalize(self.p)
+        validate_normalized_batch(batch, CONFIRMED_CONTRACT, now=datetime(2026, 9, 27, 22, 0, tzinfo=timezone.utc))
+        with self.assertRaises(BatchValidationError):  # but not a date that has begun nowhere yet
+            validate_normalized_batch(batch, CONFIRMED_CONTRACT, now=datetime(2026, 9, 27, 9, 0, tzinfo=timezone.utc))
+
+    def test_a_champion_with_an_all_null_ranking_is_not_ranked(self):
+        self.p.index_rows[2]["stats"] = {k: None for k in self.p.index_rows[2]["stats"]}
+        self.p.index = envelope("champions", self.p.index_rows)
+        n = AramggNormalizer()
+        self.assertNotIn(ROSTER[2]["id"], n.champion_ids(self.p.index))
+        batch, n = normalize(self.p)
+        self.assertEqual(n.report["championsNotRanked"], [ROSTER[2]["id"]])
+
+    def test_a_row_without_its_documented_pick_rate_is_left_out_and_reported(self):
+        cid = ROSTER[0]["id"]
+        self.p.details[cid] = raw_champion(cid, {"1000": {**tencent_row(1), "pick_rate": None},
+                                                 "1001": tencent_row(2)})
+        batch, n = normalize(self.p)
+        self.assertEqual([r.source_augment_id for r in batch.champions[0].augments], ["1001"])
+        self.assertEqual(n.report["championAugmentsWithoutPickRate"], [[cid, "1000"]])
+
+    def test_a_champion_whose_file_is_missing_keeps_its_ranking_without_rows(self):
+        cid = ROSTER[0]["id"]
+        n = AramggNormalizer()
+        details = {c: self.p.details[c] for c in n.champion_ids(self.p.index)}
+        details[cid] = None
+        batch = n.normalize(self.p.version, self.p.global_, self.p.index, details)
+        self.assertEqual(batch.champions[0].augments, ())
+        self.assertEqual(batch.champions[0].win_rate_pct, 44.0)
+        self.assertEqual(n.report["perChampionFileMissing"], [cid])
+
+    def test_rarity_codes_must_be_documented_integers(self):
+        for code in (True, 1.0, 3, "1"):
+            with self.subTest(code=code):
+                self.p.augment_rows[0]["rarityName"] = None
+                self.p.augment_rows[0]["rarity"] = code
+                self.p.global_ = envelope("augments", self.p.augment_rows)
+                batch, n = normalize(self.p)
+                self.assertIn("1000", n.report["augmentsWithoutRarity"])
+
+    def test_the_other_population_threshold_is_kept(self):
+        self.p.augment_rows[0] = public_augment(0, CATALOG[0], games=2500, wins=1400,
+                                                winRateSource="aramgg-client-upload", winRateRegion="WORLD",
+                                                winRateMinimumGames=255)
+        self.p.global_ = envelope("augments", self.p.augment_rows)
+        batch, _ = normalize(self.p)
+        g = batch.global_augments[0]
+        self.assertEqual((g.population, g.win_rate_population, g.win_rate_min_games),
+                         ("tencent/CN", "aramgg-client-upload/WORLD", 255))
 
 
 class FailsClosed(unittest.TestCase):
@@ -307,6 +393,18 @@ class FailsClosed(unittest.TestCase):
         self.p.version = {**config(), "service": "something-else"}
         self.bad()
 
+    def test_other_schema_version(self):
+        self.p.version = {**config(), "schemaVersion": 2}
+        self.bad()
+        self.p = Payloads(champions=ROSTER[:3], augments=CATALOG[:14])
+        self.p.global_["meta"]["schemaVersion"] = 2
+        self.bad()
+
+    def test_impossible_dates(self):
+        self.p.augment_rows[0]["stats"]["date"] = "2026-02-31"
+        self.p.global_ = envelope("augments", self.p.augment_rows)
+        self.bad()
+
     def test_data_version_not_of_this_patch(self):
         self.p.version = config(data_version="16.18.3")
         self.bad()
@@ -337,6 +435,14 @@ class FailsClosed(unittest.TestCase):
         batch, n = normalize(p)
         self.assertEqual(batch.champions[0].augments, ())
         self.assertEqual(n.report["otherPatchRows"], [["champion", cid, "16.18"]])
+
+    def test_rollover_is_judged_per_resource(self):
+        # 3 of 40 champions (7.5%) on the old patch is a rollover, however many augments are fine
+        p = Payloads(champions=ROSTER[:40], augments=CATALOG[:200])
+        for c in ROSTER[:3]:
+            p.details[c["id"]] = raw_champion(c["id"], {"1000": tencent_row(1)}, version="16.18")
+        with self.assertRaises(BatchValidationError):
+            normalize(p)
 
     def test_no_source_dates(self):
         for row in self.p.augment_rows:
@@ -395,7 +501,7 @@ class LaneWithDocumentedPayloads(unittest.TestCase):
         client = FakeClient(self.payloads)
         summary = self.refresh(client=client, now=later)
         self.assertTrue(summary["unchanged"])
-        self.assertEqual(client.calls, ["version"])  # config.json only: 0 credits
+        self.assertEqual(client.calls, ["version", "verify-key"])  # config.json + a HEAD: 0 credits
         again = self.feed("augment-stats-feed.json")
         self.assertEqual(again["checkedAt"], later.isoformat())
         for key in ("fetchedAt", "observedAt", "observationFirstSeenAt", "rows"):
@@ -422,19 +528,71 @@ class LaneWithDocumentedPayloads(unittest.TestCase):
         self.assertFalse([c for c in client.calls if c.startswith("detail:")])
         self.assertEqual({n: (self.dir / n).read_bytes() for n in lane.FEEDS}, before)
 
-    def test_patch_far_from_the_structural_patch_is_refused(self):
+    def test_patch_far_from_the_structural_patch_is_refused_before_spending(self):
+        before = {n: (self.dir / n).read_bytes() for n in lane.FEEDS}
+        client = FakeClient(self.payloads)
+        with self.assertRaises(lane.RefreshFailed) as ctx:
+            self.refresh(client=client, structural_patch="26.14")
+        self.assertEqual(ctx.exception.stage, "release")
+        self.assertEqual(client.calls, ["version"])  # nothing paid for
+        self.assertEqual({n: (self.dir / n).read_bytes() for n in lane.FEEDS}, before)
+
+    def test_unchanged_release_with_a_rejected_key_is_a_failure_not_a_check(self):
+        self.refresh()
         before = {n: (self.dir / n).read_bytes() for n in lane.FEEDS}
         with self.assertRaises(lane.RefreshFailed) as ctx:
-            self.refresh(structural_patch="26.14")
-        self.assertEqual(ctx.exception.stage, "normalize")
+            self.refresh(client=FakeClient(self.payloads, key_ok=False),
+                         now=datetime(2026, 9, 27, 22, 0, tzinfo=timezone.utc))
+        self.assertEqual(ctx.exception.stage, "verify-key")
         self.assertEqual({n: (self.dir / n).read_bytes() for n in lane.FEEDS}, before)
+
+    def test_unchanged_release_far_from_the_structural_patch_is_refused(self):
+        self.refresh()
+        with self.assertRaises(lane.RefreshFailed) as ctx:
+            self.refresh(structural_patch="26.23", now=datetime(2026, 9, 27, 22, 0, tzinfo=timezone.utc))
+        self.assertEqual(ctx.exception.stage, "release")
+
+    def test_list_problems_are_found_before_any_per_champion_request(self):
+        self.payloads.global_["meta"]["dataVersion"] = "16.19.2"
+        client = FakeClient(self.payloads)
+        with self.assertRaises(lane.RefreshFailed) as ctx:
+            self.refresh(client=client)
+        self.assertEqual(ctx.exception.stage, "release")
+        self.assertFalse([c for c in client.calls if c.startswith("detail:")])
+
+    def test_a_deployment_during_the_loop_is_not_promoted(self):
+        before = {n: (self.dir / n).read_bytes() for n in lane.FEEDS}
+        with self.assertRaises(lane.RefreshFailed) as ctx:
+            self.refresh(client=FakeClient(self.payloads, redeploy_after=len(ROSTER) // 2))
+        self.assertEqual(ctx.exception.stage, "release")
+        self.assertEqual({n: (self.dir / n).read_bytes() for n in lane.FEEDS}, before)
+
+    def test_a_missing_champion_file_is_reported_not_fatal(self):
+        cid = ROSTER[5]["id"]
+        summary = self.refresh(client=FakeClient(self.payloads, missing=[cid]))
+        build = self.feed("champion-build-feed.json")
+        self.assertEqual(build["provenance"]["normalizerReport"]["perChampionFileMissing"], [cid])
+        self.assertEqual(summary["champions"], len(ROSTER))
+
+    def test_the_feed_is_dated_by_the_source_and_keyed_by_the_measurement(self):
+        self.refresh()
+        stats = self.feed("augment-stats-feed.json")
+        self.assertEqual((stats["dataDate"], stats["observedAt"], stats["observationKey"]),
+                         ("2026-09-26", None, "dataDate:2026-09-26"))
+        # a redeploy of the same snapshot under a new apiRelease keeps the repeat clock
+        first = stats["observationFirstSeenAt"]
+        self.payloads.version = config(data_version="16.19.2")
+        self.payloads.global_["meta"]["dataVersion"] = "16.19.2"
+        self.payloads.index["meta"]["dataVersion"] = "16.19.2"
+        self.refresh(now=datetime(2026, 9, 27, 22, 0, tzinfo=timezone.utc))
+        self.assertEqual(self.feed("augment-stats-feed.json")["observationFirstSeenAt"], first)
 
     def test_structural_cross_check(self):
         lane.check_patch_against_structural("26.19", "26.19")
         lane.check_patch_against_structural("26.17", "26.19")
         lane.check_patch_against_structural("26.24", "27.1")
         lane.check_patch_against_structural("26.19", None)
-        for stats, structural in (("26.16", "26.19"), ("36.19", "26.19"), ("26.19", "27.19")):
+        for stats, structural in (("26.16", "26.19"), ("36.19", "26.19"), ("26.19", "27.19"), ("26.20", "27.3")):
             with self.subTest(stats=stats), self.assertRaises(lane.ReleaseMismatch):
                 lane.check_patch_against_structural(stats, structural)
 
@@ -447,16 +605,26 @@ class Probe(unittest.TestCase):
         out = probe_aramgg.probe(client, AramggNormalizer(), IDENTITY)
         self.assertEqual(client.calls, ["version", "global", "index", f"detail:{ROSTER[0]['id']}"])
         self.assertEqual((out["patch"], out["sourcePatch"], out["dataVersion"]), ("26.19", "16.19", "16.19.1"))
-        self.assertEqual(out["observedAt"], "2026-09-26T00:00:00+00:00")
+        self.assertEqual((out["dataDate"], out["observedAt"]), ("2026-09-26", None))
         self.assertEqual(out["augments"]["listed"], 30)
         self.assertEqual(out["augments"]["keyEqualsCdragonAugmentId"], out["augments"]["withKey"])
         self.assertEqual(out["champions"], {"listed": 5, "ranked": 5, "pickRateSumPct": 29.0})
         self.assertEqual(out["sampleChampion"]["winRateSemantics"], ["not-published"])
         self.assertEqual(out["populations"]["champion"], "tencent/CN")
 
-    def test_probe_budget_is_three_credits(self):
+    def test_probe_runs_the_client_with_a_three_credit_budget(self):
         import probe_aramgg
-        self.assertEqual(probe_aramgg.PROBE_CREDITS, 3)
+        from unittest.mock import patch
+        seen = {}
+
+        class Capture:
+            def __init__(self, contract, **kwargs):
+                seen.update(kwargs)
+                raise CreditBudgetExceeded("stop here")
+
+        with patch("aramgg_client.AramggHttpClient", Capture), self.assertRaises(CreditBudgetExceeded):
+            probe_aramgg.main()
+        self.assertEqual(seen["credit_budget"], 3)
 
 
 if __name__ == "__main__":

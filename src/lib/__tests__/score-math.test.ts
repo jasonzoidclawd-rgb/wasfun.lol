@@ -279,7 +279,7 @@ describe("the synergy flag fires on under 1% of pairs when there is no real inte
       const se2 = 0.05 + rand() * 4;
       const own = { l: prior.m + Math.sqrt(se2) * gauss(), se2 }; // truth = prior mean: no interaction
       const post = pooledPairPosterior(prior, own);
-      if (synergy(post.m - prior.m, post.ownWeight, true)) fired++;
+      if (synergy(post.m - prior.m, post.ownWeight, true, "champion-specific")) fired++;
     }
     expect(fired / pairs).toBeLessThan(0.01);
   });
@@ -288,6 +288,8 @@ describe("the synergy flag fires on under 1% of pairs when there is no real inte
     expect(synergy(5, 1, false)).toBe(false);
     expect(synergy(5, 1, true, "global-copy")).toBe(false);
     expect(synergy(5, 1, true, "unknown")).toBe(false);
+    expect(synergy(5, 1, true, "not-published")).toBe(false);
+    expect(synergy(5, 1, true)).toBe(false); // no semantics given: no synergy
   });
 });
 

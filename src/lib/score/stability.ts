@@ -75,7 +75,8 @@ export function synergy(
   iotaShrunk: number,
   ownDataWeight: number,
   hasOwnData: boolean,
-  championWinRates: "global-copy" | "champion-specific" | "mixed" | "unknown" | "not-published" = "champion-specific",
+  // no default claim: a caller that does not know the feed's semantics gets no synergy
+  championWinRates: "global-copy" | "champion-specific" | "mixed" | "unknown" | "not-published" = "unknown",
 ): boolean {
   if (championWinRates !== "champion-specific") return false;
   return hasOwnData && ownDataWeight >= 0.5 && iotaShrunk >= 2.0;
