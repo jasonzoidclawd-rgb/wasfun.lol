@@ -1,5 +1,5 @@
 /**
- * A champion's plan (Broadcast): the six augments to look for in each rarity,
+ * A champion's plan (Broadcast): every offered augment in each rarity,
  * in the grading engine's order for that champion (the same graded sets the
  * Pick screen uses), with the augment's global WR + PR and their measured
  * 24H changes, the champion's source appearance rate when available, and a
@@ -10,8 +10,6 @@ import type { PickPayload } from "@/lib/score/pick-payload";
 import type { AugmentStats } from "@/lib/augments/broadcast-stats";
 
 export const PLAN_RARITIES = ["prismatic", "gold", "silver"] as const;
-export const PLAN_SIZE = 6;
-
 export type PlanWhy = { kind: "fits"; tags: string[] } | { kind: "any" } | { kind: "strong" };
 
 export type PlanRow = {
@@ -53,7 +51,6 @@ export function buildChampionPlan(opts: {
         const cat = byId.get(card.id);
         return cat ? [{ card, cat }] : [];
       })
-      .slice(0, PLAN_SIZE)
       .map(({ card, cat }, i): PlanRow => {
         const tags = cat.kit_tags ?? [];
         const hits = tags.filter((t) => kit.has(t));
