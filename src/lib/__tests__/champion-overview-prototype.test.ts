@@ -6,27 +6,58 @@ const ROOT = process.cwd();
 const read = (file: string) => readFileSync(path.join(ROOT, file), "utf8");
 
 describe("champion overview prototype convergence", () => {
-  const hub = read("src/components/pick/ChampionHub.tsx");
-  const payload = read("src/lib/score/pick-payload.ts");
   const page = read("src/app/[locale]/champions/[slug]/page.tsx");
+  const overview = read("src/components/champions/ChampionOverview.tsx");
+  const header = read("src/components/champions/ChampionHeader.tsx");
 
-  test("uses Broadcast surfaces and routes related augments directly", () => {
-    expect(hub).toContain('className="bc-card');
-    expect(hub).toContain("<AugmentIcon");
-    expect(hub).toContain('href={`/augments/${c.slug}`}');
-    expect(hub).toContain('href={`/champions/${payload.champion.slug}/plan`}');
-    expect(hub).not.toContain('className="glass-card');
-    expect(hub).not.toContain("rounded-xl");
+  test("the shared [slug] route applies the prototype to every generated champion", () => {
+    const champions = JSON.parse(read("public/data/champions.json")) as { champions: { slug: string }[] };
+
+    expect(champions.champions.length).toBeGreaterThan(150);
+    expect(page).toContain("champions.map((c) => ({ locale, slug: c.slug }))");
+    expect(page).toContain("<ChampionOverview");
+    expect(page).toContain("resolveChampionCombos(");
+    expect(page).toContain(".slice(0, 3)");
+    expect(page).not.toContain("<ChampionHub");
+    expect(page).not.toContain("twistedfate");
   });
 
-  test("the public pick payload carries the canonical augment route slug", () => {
-    expect(payload).toContain("slug: string;");
-    expect(payload).toContain("slug: cat.slug,");
+  test("matches the canonical standalone Champion Overview structure", () => {
+    expect(overview).toContain('flex-[1_1_520px]');
+    expect(overview).toContain('flex-[0_1_380px]');
+    expect(overview).toContain('t("overviewSynergyTitle")');
+    expect(overview).toContain('t("overviewSynergyLead")');
+    expect(overview).toContain('href={\`/augments/\${a.slug}\`}');
+    expect(overview).toContain('href={\`/champions/\${championSlug}/plan\`}');
+    expect(overview).toContain('tb("kit")');
+    expect(overview).toContain('t("baseStatsTitle")');
+    expect(overview).not.toContain("glass-card");
+
+    // Kit belongs in the right Overview column in the prototype, not duplicated
+    // under the hero header.
+    expect(header).not.toContain("(champ.kit_tags ?? []).map((tag)");
   });
 
-  test("the overview is not clamped to the legacy narrow v3 column", () => {
-    expect(page).toContain('<div className="py-7">');
-    expect(page).not.toContain('<div className="max-w-4xl py-6">');
-    expect(page).toContain('className="bc-card max-w-3xl p-5');
+  test("keeps public statistics behind the existing kill switch surface", () => {
+    expect(page).toContain("const augmentStats = loadAugmentStats()");
+    expect(page).toContain("statsOn={!!augmentStats}");
+    expect(overview).toContain("{statsOn && augments.length > 0 && (");
+    expect(overview).toContain("{statsOn && (");
+  });
+
+  test("ships the Overview copy in all five supported locales", () => {
+    for (const locale of ["en", "zh-TW", "zh-CN", "ja", "ko"]) {
+      const messages = JSON.parse(read(`messages/${locale}.json`)) as {
+        champion: Record<string, string>;
+      };
+      for (const key of [
+        "overviewSynergyTitle",
+        "overviewSynergyLead",
+        "overviewNoSynergy",
+        "overviewOpenPlan",
+      ]) {
+        expect(messages.champion[key], `${locale}.${key}`).toBeTruthy();
+      }
+    }
   });
 });
