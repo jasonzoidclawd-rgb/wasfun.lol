@@ -1,5 +1,5 @@
 """
-Mayhem Oracle — localized champion, ability & item names from Data Dragon
+wasfun.lol — localized champion, ability & item names from Data Dragon
 ========================================================================
 The augments pipeline carries localized names (name_zh_TW/…), so the augments
 page renders in every locale. Champions, abilities, and items only had English
@@ -32,7 +32,7 @@ from urllib.request import Request, urlopen
 from data_paths import INTERNAL_DATA_DIR
 
 DDRAGON = "https://ddragon.leagueoflegends.com"
-HEADERS = {"User-Agent": "MayhemOracle/1.0 (data pipeline)"}
+HEADERS = {"User-Agent": "wasfunlol/1.0 (data pipeline)"}
 
 # Our locale field suffix → Data Dragon locale code. en is the existing `name`.
 LOCALES = {"zh_TW": "name_zh_TW", "zh_CN": "name_zh_CN",

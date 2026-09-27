@@ -9,7 +9,7 @@ export const COLLECTOR_STATUS_EVENT = "collector-status";
 
 export const CONSENT_WINDOW_OPTIONS = {
   url: "/?window=consent",
-  title: "Mayhem Oracle Consent",
+  title: "wasfun.lol Consent",
   width: 460,
   height: 340,
   minWidth: 380,
@@ -28,7 +28,7 @@ export const CONSENT_WINDOW_OPTIONS = {
 
 export const COLLECTOR_CONTROLS_WINDOW_OPTIONS = {
   url: "/?window=collector-controls",
-  title: "Mayhem Oracle Collector",
+  title: "wasfun.lol Collector",
   width: 260,
   height: 172,
   minWidth: 240,

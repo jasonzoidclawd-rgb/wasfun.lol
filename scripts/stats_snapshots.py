@@ -25,10 +25,13 @@ from __future__ import annotations
 import argparse
 import gzip
 import json
+import os
 import shutil
+import zlib
 from pathlib import Path
 
 from data_paths import INTERNAL_DATA_DIR
+from patch_version import patch_key
 
 SNAPSHOT_DIR = INTERNAL_DATA_DIR / "stats-snapshots"
 FEEDS = ("augment-stats-feed", "champion-build-feed")
@@ -58,18 +61,38 @@ def read_snapshot(path: Path) -> dict:
     return json.loads(gzip.decompress(path.read_bytes()).decode("utf-8"))
 
 
-def patch_key(patch: str) -> tuple[int, ...]:
-    return tuple(int(p) for p in patch.split("."))
+def readable(path: Path) -> bool:
+    """False for a truncated or corrupt snapshot (e.g. a write cut short by a full disk)."""
+    try:
+        read_snapshot(path)
+        return True
+    except (gzip.BadGzipFile, zlib.error, EOFError, ValueError):
+        # corrupt content only: a transient read error (EIO, EMFILE) propagates
+        # rather than getting a good snapshot deleted by prune
+        return False
+
+
+
+
+
+def snapshot_bytes(feed: str, doc: dict, date: str) -> bytes:
+    """The gzip snapshot of one feed for one day, without writing it (for atomic promotion)."""
+    if not doc.get("patch"):
+        raise ValueError(f"{feed} has no patch; refusing to snapshot an unlabelled feed")
+    body = json.dumps({"snapshotDate": date, **slim(feed, doc)}, ensure_ascii=False, separators=(",", ":"))
+    return gzip.compress(body.encode("utf-8"), mtime=0)
 
 
 def take_snapshot(date: str, data_dir: Path = INTERNAL_DATA_DIR, snap_dir: Path = SNAPSHOT_DIR) -> list[str]:
-    """Copy each feed into today's folder unless it is already there. Returns what was written."""
+    """Copy each feed into today's folder unless a readable copy is already there.
+    Each file is written to a temporary name and renamed into place, so a failed
+    write never leaves a truncated snapshot behind. Returns what was written."""
     written = []
     day = snap_dir / date
     for feed in FEEDS:
         src = data_dir / f"{feed}.json"
         dst = day / f"{feed}.json.gz"
-        if not src.exists() or dst.exists():
+        if not src.exists() or (dst.exists() and readable(dst)):
             continue
         doc = json.loads(src.read_text(encoding="utf-8"))
         if not doc.get("patch"):
@@ -77,7 +100,12 @@ def take_snapshot(date: str, data_dir: Path = INTERNAL_DATA_DIR, snap_dir: Path 
         day.mkdir(parents=True, exist_ok=True)
         body = json.dumps({"snapshotDate": date, **slim(feed, doc)}, ensure_ascii=False, separators=(",", ":"))
         # mtime=0 keeps the bytes reproducible for the same input.
-        dst.write_bytes(gzip.compress(body.encode("utf-8"), mtime=0))
+        tmp = dst.with_name(dst.name + ".tmp")
+        try:
+            tmp.write_bytes(gzip.compress(body.encode("utf-8"), mtime=0))
+            os.replace(tmp, dst)
+        finally:
+            tmp.unlink(missing_ok=True)
         written.append(str(dst.relative_to(snap_dir)))
     return written
 
@@ -90,17 +118,27 @@ def index(snap_dir: Path = SNAPSHOT_DIR) -> dict[str, dict[str, str]]:
     for day in sorted(p for p in snap_dir.iterdir() if p.is_dir()):
         for feed in FEEDS:
             path = day / f"{feed}.json.gz"
-            if path.exists():
+            # an unreadable file is skipped here; take_snapshot rewrites it on the next run
+            if path.exists() and readable(path):
                 out.setdefault(day.name, {})[feed] = read_snapshot(path)["patch"]
     return out
 
 
 def prune(snap_dir: Path = SNAPSHOT_DIR, keep: int = KEEP_PATCHES) -> list[str]:
-    """Delete days whose snapshots all belong to patches older than the newest `keep`."""
+    """Delete days whose snapshots all belong to patches older than the newest `keep`.
+    Unreadable files are deleted too: take_snapshot has already rewritten today's,
+    so any left are from past days and can never be repaired."""
+    removed = []
+    if snap_dir.exists():
+        for path in sorted(snap_dir.glob("*/*.json.gz")):
+            if not readable(path):
+                path.unlink()
+                removed.append(str(path.relative_to(snap_dir)))
+        for day in [p for p in snap_dir.iterdir() if p.is_dir() and not any(p.iterdir())]:
+            day.rmdir()
     idx = index(snap_dir)
     patches = sorted({p for feeds in idx.values() for p in feeds.values()}, key=patch_key)
     kept = set(patches[-keep:])
-    removed = []
     for day, feeds in idx.items():
         if not set(feeds.values()) & kept:
             shutil.rmtree(snap_dir / day)

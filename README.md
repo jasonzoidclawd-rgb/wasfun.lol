@@ -1,4 +1,4 @@
-# ⚡ Mayhem Oracle
+# wasfun.lol
 
 **ARAM Mayhem decision engine** — Champion tier lists, augment scoring, combo synergies, and patch analysis.
 

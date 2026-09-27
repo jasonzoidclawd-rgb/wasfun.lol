@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 
 import json
+import subprocess
+import sys
 import unittest
 from datetime import datetime, timezone
 from io import StringIO
+from pathlib import Path
 from unittest.mock import patch
 
 from check_data_freshness import (
@@ -359,3 +362,52 @@ class StatisticsVersusLiveGameTests(unittest.TestCase):
             overall_status("fresh", "fresh", stats_patch_lag=0, stats_age_hours=1.0),
             "unknown",
         )
+
+
+class V3LaneTests(unittest.TestCase):
+    """The v3 lane is judged by the provider's observation, not by when we fetched it."""
+
+    def run_main(self, stats: dict, build: dict) -> dict:
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            Path(d, "augment-stats-feed.json").write_text(json.dumps(stats))
+            Path(d, "champion-build-feed.json").write_text(json.dumps(build))
+            out = subprocess.run(
+                [sys.executable, str(Path(__file__).with_name("check_data_freshness.py")),
+                 "--published-patch", "26.19", "--upstream-patch", "26.19",
+                 "--published-structural-patch", "26.19", "--upstream-structural-patch", "26.19",
+                 "--published-observed-at", "2026-09-10T22:00:00Z", "--internal-dir", d,
+                 "--now", "2026-09-11T00:00:00Z", "--json"],
+                capture_output=True, text=True,
+            )
+        return json.loads(out.stdout)
+
+    def feed(self, **over):
+        return {"fetchedAt": "2026-09-10T22:00:00+00:00", "dataDate": "2026-09-10",
+                "observationFirstSeenAt": "2026-09-10T22:00:00+00:00", **over}
+
+    def test_fresh_fetch_and_fresh_observation_is_healthy(self):
+        r = self.run_main(self.feed(), self.feed())
+        self.assertEqual(r["status"], "statistics_source_current")
+        self.assertEqual(r["statistics"]["v3_problems"], [])
+
+    def test_old_observation_fetched_today_is_stale(self):
+        r = self.run_main(self.feed(dataDate="2026-09-04"), self.feed())
+        self.assertEqual(r["status"], "statistics_stale")
+        self.assertEqual(r["statistics"]["v3_lane"]["augment-stats-feed"]["transport"], "healthy")
+        self.assertEqual(r["statistics"]["v3_lane"]["augment-stats-feed"]["source"], "stale")
+
+    def test_same_observation_served_too_long_is_repeating(self):
+        r = self.run_main(self.feed(dataVersion="v7", observedAt="2026-09-10T20:00:00+00:00",
+                                    observationFirstSeenAt="2026-09-08T10:00:00+00:00"), self.feed())
+        self.assertEqual(r["status"], "statistics_stale")
+        self.assertEqual(r["statistics"]["v3_lane"]["augment-stats-feed"]["source"], "repeating")
+
+    def test_transport_outage_with_recent_data_is_stale(self):
+        r = self.run_main(self.feed(fetchedAt="2026-09-05T00:00:00+00:00"), self.feed())
+        self.assertEqual(r["statistics"]["v3_lane"]["augment-stats-feed"]["transport"], "stale")
+        self.assertEqual(r["status"], "statistics_stale")
+
+    def test_missing_observation_date_is_not_healthy(self):
+        r = self.run_main({"fetchedAt": "2026-09-10T22:00:00+00:00"}, self.feed())
+        self.assertEqual(r["status"], "statistics_stale")

@@ -10,10 +10,10 @@ import { computeOracleScore } from "@/lib/scoring/oracle-score";
  * rate, tier and rank — and `champWr` became null, emptying the member Oracle
  * augment ranking on every champion.
  */
-const SOURCE = readFileSync(
-  path.join(process.cwd(), "src/app/[locale]/champions/[slug]/page.tsx"),
-  "utf8",
-);
+// The page computes the ranking; its Broadcast header renders the statistics.
+const SOURCE = ["src/app/[locale]/champions/[slug]/page.tsx", "src/components/champions/ChampionHeader.tsx"]
+  .map((f) => readFileSync(path.join(process.cwd(), f), "utf8"))
+  .join("\n");
 
 type Champ = { win_rate: number | null; pick_rate: number | null; tier?: string | null; rank?: number | null };
 const hasWinRate = (c: Champ) => typeof c.win_rate === "number";

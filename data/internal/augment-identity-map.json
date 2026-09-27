@@ -2,12 +2,12 @@
   "identity_key": "CDragon augmentNameId",
   "normalization": "lowercase, strip non-alphanumerics, strip leading Quest: prefix",
   "counts": {
-    "cdragon": 256,
-    "mapped_augmentIds": 256,
+    "cdragon": 258,
+    "mapped_augmentIds": 258,
     "aliases": 1,
     "source_matches": {
-      "internal_augments": 257,
-      "wiki": 203,
+      "internal_augments": 259,
+      "wiki": 205,
       "arammayhem_win_rate": 118
     }
   },
@@ -74,7 +74,7 @@
               "token": "adapt"
             },
             "slug": "adapt",
-            "win_rate": 56.04
+            "win_rate": 56.06
           }
         ]
       }
@@ -122,7 +122,7 @@
               "token": "allforyou"
             },
             "slug": "all-for-you",
-            "win_rate": 50.58
+            "win_rate": 50.66
           }
         ]
       }
@@ -170,7 +170,7 @@
               "token": "apexinventor"
             },
             "slug": "apex-inventor",
-            "win_rate": 49.78
+            "win_rate": 49.8
           }
         ]
       }
@@ -218,7 +218,7 @@
               "token": "archmage"
             },
             "slug": "archmage",
-            "win_rate": 52.63
+            "win_rate": 52.78
           }
         ]
       }
@@ -266,7 +266,7 @@
               "token": "backtobasics"
             },
             "slug": "back-to-basics",
-            "win_rate": 57.36
+            "win_rate": 57.41
           }
         ]
       }
@@ -314,7 +314,7 @@
               "token": "bigbrain"
             },
             "slug": "big-brain",
-            "win_rate": 52.69
+            "win_rate": 52.75
           }
         ]
       }
@@ -362,7 +362,7 @@
               "token": "bladewaltz"
             },
             "slug": "blade-waltz",
-            "win_rate": 49.96
+            "win_rate": 49.89
           }
         ]
       }
@@ -410,7 +410,7 @@
               "token": "bluntforce"
             },
             "slug": "blunt-force",
-            "win_rate": 58.55
+            "win_rate": 58.54
           }
         ]
       }
@@ -458,7 +458,7 @@
               "token": "breadandbutter"
             },
             "slug": "bread-and-butter",
-            "win_rate": 52.63
+            "win_rate": 52.61
           }
         ]
       }
@@ -554,7 +554,7 @@
               "token": "breadandjam"
             },
             "slug": "bread-and-jam",
-            "win_rate": 50.16
+            "win_rate": 50.1
           }
         ]
       }
@@ -629,7 +629,7 @@
               "token": "canttouchthis"
             },
             "slug": "cant-touch-this",
-            "win_rate": 48.57
+            "win_rate": 48.43
           }
         ]
       }
@@ -677,7 +677,7 @@
               "token": "celestialbody"
             },
             "slug": "celestial-body",
-            "win_rate": 54.49
+            "win_rate": 54.52
           }
         ]
       }
@@ -752,7 +752,7 @@
               "token": "circleofdeath"
             },
             "slug": "circle-of-death",
-            "win_rate": 52.81
+            "win_rate": 52.62
           }
         ]
       }
@@ -837,7 +837,7 @@
               "token": "courageofthecolossus"
             },
             "slug": "courage-of-the-colossus",
-            "win_rate": 49.98
+            "win_rate": 50.07
           }
         ]
       }
@@ -949,7 +949,7 @@
               "token": "cruelty"
             },
             "slug": "cruelty",
-            "win_rate": 50.37
+            "win_rate": 50.33
           }
         ]
       }
@@ -997,7 +997,7 @@
               "token": "dashing"
             },
             "slug": "dashing",
-            "win_rate": 50.04
+            "win_rate": 50.07
           }
         ]
       }
@@ -1045,7 +1045,7 @@
               "token": "dawnbringersresolve"
             },
             "slug": "dawnbringers-resolve",
-            "win_rate": 51.75
+            "win_rate": 51.8
           }
         ]
       }
@@ -1093,7 +1093,7 @@
               "token": "deft"
             },
             "slug": "deft",
-            "win_rate": 55.79
+            "win_rate": 55.89
           }
         ]
       }
@@ -1168,7 +1168,7 @@
               "token": "divebomber"
             },
             "slug": "dive-bomber",
-            "win_rate": 52.65
+            "win_rate": 52.6
           }
         ]
       }
@@ -1253,7 +1253,7 @@
               "token": "divineintervention"
             },
             "slug": "divine-intervention",
-            "win_rate": 49.16
+            "win_rate": 49.13
           }
         ]
       }
@@ -1301,7 +1301,7 @@
               "token": "dontblink"
             },
             "slug": "dont-blink",
-            "win_rate": 52.53
+            "win_rate": 52.35
           }
         ]
       }
@@ -1386,7 +1386,7 @@
               "token": "drawyoursword"
             },
             "slug": "draw-your-sword",
-            "win_rate": 60.63
+            "win_rate": 60.62
           }
         ]
       }
@@ -1434,7 +1434,7 @@
               "token": "dropbear"
             },
             "slug": "dropbear",
-            "win_rate": 56.24
+            "win_rate": 55.94
           }
         ]
       }
@@ -1482,7 +1482,7 @@
               "token": "dropkick"
             },
             "slug": "dropkick",
-            "win_rate": 56.08
+            "win_rate": 56.14
           }
         ]
       }
@@ -1615,7 +1615,7 @@
               "token": "empoweredbythefaithful"
             },
             "slug": "empowered-by-the-faithful",
-            "win_rate": 49.45
+            "win_rate": 49.49
           }
         ]
       }
@@ -1663,7 +1663,7 @@
               "token": "enpassant"
             },
             "slug": "en-passant",
-            "win_rate": 51.57
+            "win_rate": 51.5
           }
         ]
       }
@@ -1711,7 +1711,7 @@
               "token": "erosion"
             },
             "slug": "erosion",
-            "win_rate": 53.33
+            "win_rate": 53.24
           }
         ]
       }
@@ -1759,7 +1759,7 @@
               "token": "etherealweapon"
             },
             "slug": "ethereal-weapon",
-            "win_rate": 57.66
+            "win_rate": 57.63
           }
         ]
       }
@@ -1882,7 +1882,7 @@
               "token": "fanthehammer"
             },
             "slug": "fan-the-hammer",
-            "win_rate": 52.53
+            "win_rate": 52.67
           }
         ]
       }
@@ -1957,7 +1957,7 @@
               "token": "feymagic"
             },
             "slug": "fey-magic",
-            "win_rate": 49.04
+            "win_rate": 48.88
           }
         ]
       }
@@ -2005,7 +2005,7 @@
               "token": "firebrand"
             },
             "slug": "firebrand",
-            "win_rate": 50.83
+            "win_rate": 50.92
           }
         ]
       }
@@ -2053,7 +2053,7 @@
               "token": "firefox"
             },
             "slug": "firefox",
-            "win_rate": 50.41
+            "win_rate": 50.19
           }
         ]
       }
@@ -2149,7 +2149,7 @@
               "token": "flashbang"
             },
             "slug": "flashbang",
-            "win_rate": 47.64
+            "win_rate": 47.9
           }
         ]
       }
@@ -2234,7 +2234,7 @@
               "token": "frombeginningtoend"
             },
             "slug": "from-beginning-to-end",
-            "win_rate": 57.45
+            "win_rate": 57.43
           }
         ]
       }
@@ -2309,7 +2309,7 @@
               "token": "getexcited"
             },
             "slug": "get-excited",
-            "win_rate": 52.64
+            "win_rate": 52.68
           }
         ]
       }
@@ -2357,7 +2357,7 @@
               "token": "giantslayer"
             },
             "slug": "giant-slayer",
-            "win_rate": 56.35
+            "win_rate": 56.38
           }
         ]
       }
@@ -2405,7 +2405,7 @@
               "token": "goliath"
             },
             "slug": "goliath",
-            "win_rate": 57.25
+            "win_rate": 57.36
           }
         ]
       }
@@ -2453,7 +2453,7 @@
               "token": "goredrink"
             },
             "slug": "goredrink",
-            "win_rate": 55.87
+            "win_rate": 56.0
           }
         ]
       }
@@ -2538,7 +2538,7 @@
               "token": "heavyhitter"
             },
             "slug": "heavy-hitter",
-            "win_rate": 57.87
+            "win_rate": 58.01
           }
         ]
       }
@@ -2586,7 +2586,7 @@
               "token": "hellbent"
             },
             "slug": "hellbent",
-            "win_rate": 49.52
+            "win_rate": 49.57
           }
         ]
       }
@@ -2634,7 +2634,7 @@
               "token": "highroller"
             },
             "slug": "high-roller",
-            "win_rate": 64.74
+            "win_rate": 64.69
           }
         ]
       }
@@ -2709,7 +2709,7 @@
               "token": "homeguard"
             },
             "slug": "homeguard",
-            "win_rate": 55.73
+            "win_rate": 55.72
           }
         ]
       }
@@ -2757,7 +2757,7 @@
               "token": "icecold"
             },
             "slug": "ice-cold",
-            "win_rate": 52.94
+            "win_rate": 52.96
           }
         ]
       }
@@ -2805,7 +2805,7 @@
               "token": "titansresolve"
             },
             "slug": "titans-resolve",
-            "win_rate": 47.56
+            "win_rate": 47.57
           }
         ]
       }
@@ -2853,7 +2853,7 @@
               "token": "impassable"
             },
             "slug": "impassable",
-            "win_rate": 48.1
+            "win_rate": 48.13
           }
         ]
       }
@@ -2901,7 +2901,7 @@
               "token": "infernalconduit"
             },
             "slug": "infernal-conduit",
-            "win_rate": 56.79
+            "win_rate": 56.94
           }
         ]
       }
@@ -2997,7 +2997,7 @@
               "token": "triggeredinferno"
             },
             "slug": "triggered-inferno",
-            "win_rate": 48.59
+            "win_rate": 48.55
           }
         ]
       }
@@ -3082,7 +3082,7 @@
               "token": "itskillingtime"
             },
             "slug": "its-killing-time",
-            "win_rate": 50.11
+            "win_rate": 49.98
           }
         ]
       }
@@ -3167,7 +3167,7 @@
               "token": "juiced"
             },
             "slug": "juiced",
-            "win_rate": 46.92
+            "win_rate": 46.74
           }
         ]
       }
@@ -3242,7 +3242,7 @@
               "token": "legday"
             },
             "slug": "leg-day",
-            "win_rate": 53.35
+            "win_rate": 53.36
           }
         ]
       }
@@ -3290,7 +3290,7 @@
               "token": "lightemup"
             },
             "slug": "light-em-up",
-            "win_rate": 50.68
+            "win_rate": 50.88
           }
         ]
       }
@@ -3402,7 +3402,7 @@
               "token": "madscientist"
             },
             "slug": "mad-scientist",
-            "win_rate": 57.63
+            "win_rate": 57.71
           }
         ]
       }
@@ -3450,7 +3450,7 @@
               "token": "magicmissile"
             },
             "slug": "magic-missile",
-            "win_rate": 54.57
+            "win_rate": 54.56
           }
         ]
       }
@@ -3498,7 +3498,7 @@
               "token": "marksmage"
             },
             "slug": "marksmage",
-            "win_rate": 53.09
+            "win_rate": 53.03
           }
         ]
       }
@@ -3546,7 +3546,7 @@
               "token": "masterofduality"
             },
             "slug": "master-of-duality",
-            "win_rate": 50.32
+            "win_rate": 50.23
           }
         ]
       }
@@ -3594,7 +3594,7 @@
               "token": "mindtomatter"
             },
             "slug": "mind-to-matter",
-            "win_rate": 53.14
+            "win_rate": 53.04
           }
         ]
       }
@@ -3642,7 +3642,7 @@
               "token": "minionmancer"
             },
             "slug": "minionmancer",
-            "win_rate": 50.29
+            "win_rate": 50.36
           }
         ]
       }
@@ -3717,7 +3717,7 @@
               "token": "mountainsoul"
             },
             "slug": "mountainsoul",
-            "win_rate": 47.88
+            "win_rate": 47.72
           }
         ]
       }
@@ -3765,7 +3765,7 @@
               "token": "multishot"
             },
             "slug": "multishot",
-            "win_rate": 45.95
+            "win_rate": 46.16
           }
         ]
       }
@@ -3813,7 +3813,7 @@
               "token": "mysticpunch"
             },
             "slug": "mystic-punch",
-            "win_rate": 55.03
+            "win_rate": 54.97
           }
         ]
       }
@@ -3861,7 +3861,7 @@
               "token": "oceansoul"
             },
             "slug": "ocean-soul",
-            "win_rate": 53.5
+            "win_rate": 53.45
           }
         ]
       }
@@ -3909,7 +3909,7 @@
               "token": "okboomerang"
             },
             "slug": "ok-boomerang",
-            "win_rate": 51.07
+            "win_rate": 51.02
           }
         ]
       }
@@ -3957,7 +3957,7 @@
               "token": "omnisoul"
             },
             "slug": "omni-soul",
-            "win_rate": 53.01
+            "win_rate": 52.97
           }
         ]
       }
@@ -4032,7 +4032,7 @@
               "token": "outlawsgrit"
             },
             "slug": "outlaws-grit",
-            "win_rate": 53.7
+            "win_rate": 53.72
           }
         ]
       }
@@ -4080,7 +4080,7 @@
               "token": "overflow"
             },
             "slug": "overflow",
-            "win_rate": 51.99
+            "win_rate": 51.89
           }
         ]
       }
@@ -4128,7 +4128,7 @@
               "token": "pandorasbox"
             },
             "slug": "pandorasbox",
-            "win_rate": 49.9
+            "win_rate": 49.82
           }
         ]
       }
@@ -4213,7 +4213,7 @@
               "token": "phenomenalevil"
             },
             "slug": "phenomenal-evil",
-            "win_rate": 58.23
+            "win_rate": 58.16
           }
         ]
       }
@@ -4315,7 +4315,7 @@
               "token": "proteinshake"
             },
             "slug": "protein-shake",
-            "win_rate": 50.17
+            "win_rate": 50.22
           }
         ]
       }
@@ -4363,7 +4363,7 @@
               "token": "puristcaster"
             },
             "slug": "purist-caster",
-            "win_rate": 53.96
+            "win_rate": 54.09
           }
         ]
       }
@@ -4448,7 +4448,7 @@
               "token": "queststeelyourheart"
             },
             "slug": "quest-steel-your-heart",
-            "win_rate": 59.21
+            "win_rate": 59.38
           }
         ]
       }
@@ -4496,7 +4496,7 @@
               "token": "questurfschampion"
             },
             "slug": "quest-urfs-champion",
-            "win_rate": 53.07
+            "win_rate": 53.19
           }
         ]
       }
@@ -4581,7 +4581,7 @@
               "token": "questwoogletswitchcap"
             },
             "slug": "quest-wooglets-witchcap",
-            "win_rate": 54.7
+            "win_rate": 54.58
           }
         ]
       }
@@ -4629,7 +4629,7 @@
               "token": "quickstep"
             },
             "slug": "quickstep",
-            "win_rate": 47.74
+            "win_rate": 47.98
           }
         ]
       }
@@ -4762,7 +4762,7 @@
               "token": "recursion"
             },
             "slug": "recursion",
-            "win_rate": 60.79
+            "win_rate": 60.71
           }
         ]
       }
@@ -4864,7 +4864,7 @@
               "token": "scopedweapons"
             },
             "slug": "scoped-weapons",
-            "win_rate": 51.27
+            "win_rate": 51.29
           }
         ]
       }
@@ -4912,7 +4912,7 @@
               "token": "scopierweapons"
             },
             "slug": "scopier-weapons",
-            "win_rate": 55.68
+            "win_rate": 55.69
           }
         ]
       }
@@ -4960,7 +4960,7 @@
               "token": "scopiestweapons"
             },
             "slug": "scopiest-weapons",
-            "win_rate": 52.74
+            "win_rate": 52.88
           }
         ]
       }
@@ -5008,7 +5008,7 @@
               "token": "searingdawn"
             },
             "slug": "searing-dawn",
-            "win_rate": 49.16
+            "win_rate": 49.29
           }
         ]
       }
@@ -5083,7 +5083,7 @@
               "token": "shadowrunner"
             },
             "slug": "shadow-runner",
-            "win_rate": 55.29
+            "win_rate": 55.31
           }
         ]
       }
@@ -5131,7 +5131,7 @@
               "token": "shrinkray"
             },
             "slug": "shrink-ray",
-            "win_rate": 48.3
+            "win_rate": 48.42
           }
         ]
       }
@@ -5179,7 +5179,7 @@
               "token": "skilledsniper"
             },
             "slug": "skilled-sniper",
-            "win_rate": 53.0
+            "win_rate": 53.06
           }
         ]
       }
@@ -5227,7 +5227,7 @@
               "token": "slaparound"
             },
             "slug": "slap-around",
-            "win_rate": 52.03
+            "win_rate": 52.05
           }
         ]
       }
@@ -5329,7 +5329,7 @@
               "token": "snowday"
             },
             "slug": "snowday",
-            "win_rate": 47.69
+            "win_rate": 47.55
           }
         ]
       }
@@ -5377,7 +5377,7 @@
               "token": "sonicboom"
             },
             "slug": "sonic-boom",
-            "win_rate": 51.53
+            "win_rate": 51.64
           }
         ]
       }
@@ -5489,7 +5489,7 @@
               "token": "spintowin"
             },
             "slug": "spin-to-win",
-            "win_rate": 54.22
+            "win_rate": 54.25
           }
         ]
       }
@@ -5537,7 +5537,7 @@
               "token": "spiritbomb"
             },
             "slug": "spirit-bomb",
-            "win_rate": 53.66
+            "win_rate": 53.48
           }
         ]
       }
@@ -5585,7 +5585,7 @@
               "token": "spiritualpurification"
             },
             "slug": "spiritual-purification",
-            "win_rate": 48.35
+            "win_rate": 48.43
           }
         ]
       }
@@ -5633,7 +5633,7 @@
               "token": "stackosaurusrex"
             },
             "slug": "stackosaurusrex",
-            "win_rate": 56.15
+            "win_rate": 56.25
           }
         ]
       }
@@ -5681,7 +5681,7 @@
               "token": "stats"
             },
             "slug": "stats",
-            "win_rate": 49.84
+            "win_rate": 49.77
           }
         ]
       }
@@ -5729,7 +5729,7 @@
               "token": "statsonstats"
             },
             "slug": "stats-on-stats",
-            "win_rate": 54.15
+            "win_rate": 54.13
           }
         ]
       }
@@ -5777,7 +5777,7 @@
               "token": "statsonstatsonstats"
             },
             "slug": "stats-on-stats-on-stats",
-            "win_rate": 51.28
+            "win_rate": 51.21
           }
         ]
       }
@@ -5825,7 +5825,7 @@
               "token": "stuckinherewithme"
             },
             "slug": "stuck-in-here-with-me",
-            "win_rate": 47.9
+            "win_rate": 48.22
           }
         ]
       }
@@ -5873,7 +5873,7 @@
               "token": "symphonyofwar"
             },
             "slug": "symphony-of-war",
-            "win_rate": 51.06
+            "win_rate": 51.01
           }
         ]
       }
@@ -5921,7 +5921,7 @@
               "token": "tankengine"
             },
             "slug": "tank-engine",
-            "win_rate": 59.84
+            "win_rate": 60.1
           }
         ]
       }
@@ -6006,7 +6006,7 @@
               "token": "tapdancer"
             },
             "slug": "tap-dancer",
-            "win_rate": 52.39
+            "win_rate": 52.51
           }
         ]
       }
@@ -6054,7 +6054,7 @@
               "token": "terror"
             },
             "slug": "terror",
-            "win_rate": 46.84
+            "win_rate": 47.06
           }
         ]
       }
@@ -6129,7 +6129,7 @@
               "token": "threadtheneedle"
             },
             "slug": "thread-the-needle",
-            "win_rate": 52.04
+            "win_rate": 52.1
           }
         ]
       }
@@ -6204,7 +6204,7 @@
               "token": "transmutechaos"
             },
             "slug": "transmute-chaos",
-            "win_rate": 54.11
+            "win_rate": 54.15
           }
         ]
       }
@@ -6391,7 +6391,7 @@
               "token": "typhoon"
             },
             "slug": "typhoon",
-            "win_rate": 51.04
+            "win_rate": 51.12
           }
         ]
       }
@@ -6439,7 +6439,7 @@
               "token": "ultimaterevolution"
             },
             "slug": "ultimate-revolution",
-            "win_rate": 49.03
+            "win_rate": 49.04
           }
         ]
       }
@@ -6487,7 +6487,7 @@
               "token": "ultimateunstoppable"
             },
             "slug": "ultimate-unstoppable",
-            "win_rate": 48.51
+            "win_rate": 48.49
           }
         ]
       }
@@ -6535,7 +6535,7 @@
               "token": "upgradecollector"
             },
             "slug": "upgrade-collector",
-            "win_rate": 53.93
+            "win_rate": 54.03
           }
         ]
       }
@@ -6685,7 +6685,7 @@
               "token": "upgradeimmolate"
             },
             "slug": "upgrade-immolate",
-            "win_rate": 54.38
+            "win_rate": 54.41
           }
         ]
       }
@@ -6733,7 +6733,7 @@
               "token": "upgradesheen"
             },
             "slug": "upgrade-sheen",
-            "win_rate": 51.7
+            "win_rate": 51.72
           }
         ]
       }
@@ -6781,7 +6781,7 @@
               "token": "upgradezhonyas"
             },
             "slug": "upgrade-zhonyas",
-            "win_rate": 52.64
+            "win_rate": 52.7
           }
         ]
       }
@@ -6920,7 +6920,7 @@
               "token": "weewooweewoo"
             },
             "slug": "wee-woo-wee-woo",
-            "win_rate": 55.34
+            "win_rate": 55.2
           }
         ]
       }
@@ -6995,7 +6995,7 @@
               "token": "windspeakersblessing"
             },
             "slug": "windspeakers-blessing",
-            "win_rate": 54.03
+            "win_rate": 54.08
           }
         ]
       }
@@ -7043,7 +7043,7 @@
               "token": "witchfulthinking"
             },
             "slug": "witchful-thinking",
-            "win_rate": 52.76
+            "win_rate": 52.65
           }
         ]
       }
@@ -7224,7 +7224,7 @@
               "token": "escapade"
             },
             "slug": "escapade",
-            "win_rate": 53.77
+            "win_rate": 53.74
           }
         ]
       }
@@ -9061,6 +9061,43 @@
       }
     },
     {
+      "augmentId": "Overloaded",
+      "cdragon": {
+        "augmentNameId": "Overloaded",
+        "name": "Overloaded",
+        "slug": "overloaded",
+        "rarity": "prismatic"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "overloaded",
+            "name": "Overloaded",
+            "match": {
+              "method": "normalized",
+              "token": "overloaded"
+            },
+            "slug": "overloaded",
+            "rarity": "prismatic",
+            "lifecycle": "removed",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "Overloaded",
+            "name": "Overloaded",
+            "match": {
+              "method": "normalized",
+              "token": "overloaded"
+            },
+            "hasWikiDescription": true
+          }
+        ],
+        "arammayhem_win_rate": []
+      }
+    },
+    {
       "augmentId": "PinballSnowball",
       "cdragon": {
         "augmentNameId": "PinballSnowball",
@@ -9720,6 +9757,43 @@
           }
         ],
         "wiki": [],
+        "arammayhem_win_rate": []
+      }
+    },
+    {
+      "augmentId": "SurgeField",
+      "cdragon": {
+        "augmentNameId": "SurgeField",
+        "name": "Surge Field",
+        "slug": "surge-field",
+        "rarity": "prismatic"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "surge-field",
+            "name": "Surge Field",
+            "match": {
+              "method": "normalized",
+              "token": "surgefield"
+            },
+            "slug": "surge-field",
+            "rarity": "prismatic",
+            "lifecycle": "removed",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "Surge Field",
+            "name": "Surge Field",
+            "match": {
+              "method": "normalized",
+              "token": "surgefield"
+            },
+            "hasWikiDescription": true
+          }
+        ],
         "arammayhem_win_rate": []
       }
     },

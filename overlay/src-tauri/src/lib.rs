@@ -620,12 +620,12 @@ pub fn run() {
                 use tauri::menu::{Menu, MenuItem};
                 use tauri::tray::TrayIconBuilder;
 
-                let quit_item = MenuItem::with_id(app, "quit", "Exit Mayhem Oracle", true, None::<&str>)?;
+                let quit_item = MenuItem::with_id(app, "quit", "Exit wasfun.lol", true, None::<&str>)?;
                 let menu = Menu::with_items(app, &[&quit_item])?;
 
                 let mut tray_builder = TrayIconBuilder::new()
                     .menu(&menu)
-                    .tooltip("Mayhem Oracle\n⌘Q disabled — right-click to exit\nOr ⌘⌥⎋ → Force Quit")
+                    .tooltip("wasfun.lol\n⌘Q disabled — right-click to exit\nOr ⌘⌥⎋ → Force Quit")
                     .on_menu_event(|app, event| {
                         if event.id.as_ref() == "quit" {
                             app.exit(0);

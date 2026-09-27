@@ -26,6 +26,7 @@ Usage:
 """
 
 from __future__ import annotations
+from stats_freshness import carry_first_seen
 
 import argparse
 import collections
@@ -106,12 +107,21 @@ def fetch(path: str, retries: int = 2) -> str:
             with urlopen(Request(url, headers=HEADERS), timeout=30) as resp:
                 return resp.read().decode("utf-8", errors="replace")
         except HTTPError as exc:
-            if exc.code == 404:
+            # not found / not allowed: retrying the same request cannot help
+            if exc.code in (401, 403, 404):
                 raise
             last = exc
         except URLError as exc:
             last = exc
-        time.sleep(2 * (attempt + 1))
+        if attempt == retries:
+            break
+        wait = 2 * (attempt + 1)
+        if isinstance(last, HTTPError) and last.code == 429:
+            try:
+                wait = max(wait, min(int(last.headers.get("Retry-After", "")), 60))
+            except ValueError:
+                pass
+        time.sleep(wait)
     raise RuntimeError(f"fetch failed for {url}: {last}")
 
 
@@ -192,7 +202,7 @@ def parse_build_header(page: str) -> dict:
     text = re.sub(r"\s+", " ", html_module.unescape(re.sub(r"<[^>]+>", " ", head)))
     win = re.search(r"Win Rate " + _PCT, text)
     pick = re.search(r"Pick Rate " + _PCT, text)
-    patch = re.search(r"Patch: ([0-9]+\.[0-9]+)", text)
+    patch = re.search(r"Patch: ([0-9]+\.[0-9]+(?:\.[0-9]+)?)", text)
     date = re.search(r"Data date ([0-9]{4}-[0-9]{2}-[0-9]{2})", text)
     if not (win and patch and date):
         raise ParseError("build header is missing win rate, patch or data date")
@@ -339,6 +349,7 @@ def build_augment_stats_feed(rows: list[dict], ctx, *, patch: str | None, fetche
 CHAMPION_PICK_RATE_CONFIRMED = {
     "status": "confirmed",
     "meaning": "share of games the champion appears in",
+    "expectedSumPct": 1000,
     "confirmation": "champion pick rates sum to 1000% across all champions (10 players per game); "
                     "scripts/validate_stats_feeds.py re-checks the sum on every run",
 }
@@ -413,6 +424,13 @@ def atomic_write(path: Path, data: dict) -> None:
     os.replace(tmp, path)
 
 
+def _read_previous(path: Path) -> dict | None:
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=0, help="only fetch the first N champions")
@@ -454,6 +472,9 @@ def main(argv: list[str] | None = None) -> int:
     build_feed = build_champion_build_feed(pages, failures, ctx, fetched_at=fetched_at, global_rows=aug_rows)
     stats_feed = build_augment_stats_feed(aug_rows, ctx, patch=build_feed["patch"], fetched_at=fetched_at,
                                           data_date=build_feed["dataDate"])
+    # an unchanged provider observation keeps its original first-seen time
+    stats_feed = carry_first_seen(_read_previous(AUGMENT_STATS_PATH), stats_feed, fetched_at)
+    build_feed = carry_first_seen(_read_previous(CHAMPION_BUILD_PATH), build_feed, fetched_at)
     atomic_write(AUGMENT_STATS_PATH, stats_feed)
     atomic_write(CHAMPION_BUILD_PATH, build_feed)
     print(f"augment-stats-feed: {stats_feed['counts']}")

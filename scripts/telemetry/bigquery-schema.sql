@@ -1,4 +1,4 @@
--- Mayhem Oracle — long-term de-identified telemetry schema (BigQuery, M3B).
+-- wasfun.lol — long-term de-identified telemetry schema (BigQuery, M3B).
 -- FROZEN CONTRACT: derived 1:1 from SafeMatchExport
 -- (src/lib/contracts/telemetry.ts). Codex's M4 calibration scripts read these
 -- tables; do not reshape without a both-agent handoff note. Dataset:

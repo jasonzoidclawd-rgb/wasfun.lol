@@ -1,5 +1,5 @@
 """
-Mayhem Oracle — Wiki Augment Scraper
+wasfun.lol — Wiki Augment Scraper
 =====================================
 Fetches augment descriptions from wiki.leagueoflegends.com/en-us/ARAM:_Mayhem/Augments
 and enriches data/internal/augments.json with wiki-sourced descriptions.

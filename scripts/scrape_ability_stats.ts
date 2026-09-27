@@ -1,5 +1,5 @@
 /**
- * Mayhem Oracle — Ability Stats Scraper
+ * wasfun.lol — Ability Stats Scraper
  * ======================================
  * Fetches detailed ability data (ratios, cooldowns, costs, damage types, CC)
  * from CommunityDragon champion .bin.json files and enriches abilities.json.

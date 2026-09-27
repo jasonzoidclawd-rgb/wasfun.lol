@@ -1,5 +1,5 @@
 {
-  "scraped_at": "2026-09-22T23:56:24.254659+00:00",
+  "scraped_at": "2026-09-27T21:49:35.726164+00:00",
   "mayhemExclusive": [
     {
       "slug": "atmas-reckoning",
@@ -168,7 +168,6 @@
       "wikiNotes": [
         "Colossal Consumption deals proc damage and is tagged as basic damage, and thus will not trigger spell effects.",
         "The damage dealt by Colossal Consumption is not affected by on-hit damage modifiers.",
-        "The amount of health gained from Colossal Consumption is calculated based on its pre-mitigation damage, and is therefore not affected by armor, Plated Steelcaps, or other damage modifiers.",
         "Colossal Consumption is an auto-targeted effect.",
         "Colossal Consumption's stacks linger for 3 seconds after no longer being in range of the target.",
         "Colossal Consumption applies life steal.",
@@ -2866,7 +2865,6 @@
       "wikiNotes": [
         "Colossal Consumption deals proc damage and is tagged as basic damage, and thus will not trigger spell effects.",
         "The damage dealt by Colossal Consumption is not affected by on-hit damage modifiers.",
-        "The amount of health gained from Colossal Consumption is calculated based on its pre-mitigation damage, and is therefore not affected by armor, Plated Steelcaps, or other damage modifiers.",
         "Colossal Consumption is an auto-targeted effect.",
         "Colossal Consumption's stacks linger for 3 seconds after no longer being in range of the target.",
         "Colossal Consumption applies life steal.",
@@ -3105,7 +3103,7 @@
         "The bonus damage dealt by Shadow benefits from life steal.",
         "Juxtaposition's does not interact with Runaan's Hurricane's Wind's Fury, despite interacting with other effects applying on-hit.",
         "Juxtaposition's Light or Dark stacks are refreshed with the respective hit of basic attacks.",
-        "The user will still alternate between Light and Dark hits even if they are at maximum stacks of both bonuses."
+        "The user will continue to alternate between Light and Dark hits at maximum stacks of both bonuses."
       ],
       "recipe": [
         "Hearthbound Axe",
@@ -7524,7 +7522,7 @@
         "Active",
         "NonbootsMovement"
       ],
-      "description": "50 Armor 50 Magic Resist 5 Health Regen per 5 secondsPoint Runner: Grants +30% bonus Move Speed that builds up over 2 seconds when near turrets or void gates. Active  150sSpawns a gate at the target location for 150 seconds (Can't be placed near turrets). Every 4 seconds the gate spawns a volatile Voidspawn that travels down the nearest lane. After 4 seconds, a Voidspawn's health will rapidly decay to 0. The fourth Voidspawn and every Voidspawn thereafter will deal bonus damage equal to 50% of your resistances.",
+      "description": "50 Armor 50 Magic Resist 5 Health Regen per 5 secondsPoint Runner: Standing near turrets or Void Gates grants up to 30% Move Speed that builds up over 2 seconds. Active  150sSpawn a Void Gate at the target location for 150 seconds. Every 4 seconds the gate spawns a volatile Voidspawn that travels down the nearest lane.",
       "wikiPassives": [
         {
           "label": "Unique - Point Runner:",
@@ -8417,6 +8415,32 @@
       "name_ko": "구인수의 격노검"
     },
     {
+      "id": 773161,
+      "name": "Moonflair Spellblade",
+      "cost": 2600,
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3170_moonflair_spellblade.project_jade.png",
+      "categories": [
+        "SpellBlock",
+        "Armor",
+        "SpellDamage",
+        "Tenacity"
+      ],
+      "description": "50 Ability Power 50 Armor 50 Magic ResistTenacity: Reduces the duration of Stuns, Slows, Taunts, Fears, Silences, Blinds, and Immobilizes by 35%.",
+      "wikiPassives": [
+        {
+          "label": "Unique - Relentless:",
+          "text": "Casting an ability resets your basic attack timer and empowers your next two basic attacks with 90% bonus attack speed. Additionally, each basic attack on-attack reduces the cooldowns of all your abilities by 0.5 seconds."
+        }
+      ],
+      "wikiNotes": [],
+      "recipe": [],
+      "tier": null,
+      "name_zh_TW": "月光魔劍",
+      "name_zh_CN": "月华咒刃",
+      "name_ja": "ムーンフレア スペルブレード",
+      "name_ko": "달빛 마법검"
+    },
+    {
       "id": 773174,
       "name": "Shushei's Mana Jug",
       "cost": 2600,
@@ -8776,6 +8800,10 @@
         {
           "label": "Unique Passive - Feedback Loop:",
           "text": "Basic attacks on-hit deal 42 bonus magic damage and increase your magic resistance by 5 for 5 seconds, stacking up to 4 times for a maximum of 20. 2150 Wriggle's Lantern Recipe: Madred's Razors + Recurve Bow + 400.Stats: 30% attack speed, 25 armor, 15% life steal."
+        },
+        {
+          "label": "Unique Passive - Point Runner:",
+          "text": "Standing near turrets or Void Gates grants up to 30% bonus movement speed that build up over 2 seconds."
         }
       ],
       "wikiNotes": [],
@@ -12405,6 +12433,28 @@
       "name_zh_CN": "残暴之力",
       "name_ja": "ブルータライザー",
       "name_ko": "야수화"
+    },
+    {
+      "id": 773162,
+      "name": "Cloak and Dagger",
+      "cost": 1330,
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3172_cloak_and_dagger.project_jade.png",
+      "categories": [
+        "CriticalStrike",
+        "AttackSpeed"
+      ],
+      "description": "20% Attack Speed 20% Critical Strike ChanceTenacity: Reduces the duration of Stuns, Slows, Taunts, Fears, Silences, Blinds, and Immobilizes by 35%.",
+      "wikiPassives": [],
+      "wikiNotes": [],
+      "recipe": [
+        "Cloak of Agility",
+        "Dagger"
+      ],
+      "tier": null,
+      "name_zh_TW": "斗篷與匕首",
+      "name_zh_CN": "斗篷与短剑",
+      "name_ja": "クローク アンド ダガー",
+      "name_ko": "망토와 단검"
     },
     {
       "id": 1038,

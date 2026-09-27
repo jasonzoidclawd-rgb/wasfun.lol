@@ -2,9 +2,9 @@
   "identity_key": "CDragon augmentNameId",
   "counts": {
     "identity": 0,
-    "existence": 41,
+    "existence": 37,
     "rarity": 0,
-    "availability": 48
+    "availability": 50
   },
   "identity": [],
   "existence": [
@@ -83,14 +83,6 @@
     {
       "kind": "source_only",
       "source": "internal_augments",
-      "sourceKey": "overloaded",
-      "name": "Overloaded",
-      "rarity": "prismatic",
-      "status": "unmatched"
-    },
-    {
-      "kind": "source_only",
-      "source": "internal_augments",
       "sourceKey": "adaptive-ward",
       "name": "Adaptive Ward",
       "rarity": "silver",
@@ -109,14 +101,6 @@
       "source": "internal_augments",
       "sourceKey": "pin-cushion",
       "name": "Pin Cushion",
-      "rarity": "prismatic",
-      "status": "unmatched"
-    },
-    {
-      "kind": "source_only",
-      "source": "internal_augments",
-      "sourceKey": "surge-field",
-      "name": "Surge Field",
       "rarity": "prismatic",
       "status": "unmatched"
     },
@@ -251,14 +235,6 @@
     {
       "kind": "source_only",
       "source": "wiki",
-      "sourceKey": "Overloaded",
-      "name": "Overloaded",
-      "rarity": "",
-      "status": "unmatched"
-    },
-    {
-      "kind": "source_only",
-      "source": "wiki",
       "sourceKey": "Adaptive Ward",
       "name": "Adaptive Ward",
       "rarity": "",
@@ -277,14 +253,6 @@
       "source": "wiki",
       "sourceKey": "Pin Cushion",
       "name": "Pin Cushion",
-      "rarity": "",
-      "status": "unmatched"
-    },
-    {
-      "kind": "source_only",
-      "source": "wiki",
-      "sourceKey": "Surge Field",
-      "name": "Surge Field",
       "rarity": "",
       "status": "unmatched"
     },
@@ -339,6 +307,20 @@
   ],
   "rarity": [],
   "availability": [
+    {
+      "source": "internal_augments",
+      "augmentNameId": "Overloaded",
+      "name": "Overloaded",
+      "signal": "internal_removed_but_cdragon_registry_present",
+      "note": "Registry presence is definition only; this is reported, not resolved."
+    },
+    {
+      "source": "internal_augments",
+      "augmentNameId": "SurgeField",
+      "name": "Surge Field",
+      "signal": "internal_removed_but_cdragon_registry_present",
+      "note": "Registry presence is definition only; this is reported, not resolved."
+    },
     {
       "source": "internal_augments",
       "augmentNameId": "Adamant",

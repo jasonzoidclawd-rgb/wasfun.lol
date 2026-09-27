@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Mayhem Oracle — per-patch data refresh
+# wasfun.lol — per-patch data refresh
 #
 # Lane failure policy
 # -------------------
@@ -273,6 +273,12 @@ missing = sum(1 for a in data["augments"] if not a.get("kit_tags"))
 print(f"Restored {restored} augments. Unclassified or universal: {missing}")
 PY
 
+step "16b/19 augment reconciliation report  ←  augments.json availability"
+# The report is pinned by augment-authority-model.test.ts, a publish gate: it
+# must move with augments.json whenever upstream moves an augment between
+# availability statuses, or every refresh is blocked (2026-09-26 onward).
+python3 scripts/refresh_augment_reconciliation.py
+
 step "17/19 classify internal champions/augments  →  kit_tags"
 # --allow-partial: a handful of champions that fail deterministic derivation (and
 # can't reach the optional LLM in CI) must NOT abort the whole refresh — an
@@ -343,7 +349,22 @@ run_stats_v3() {
   for f in "${files[@]}"; do
     [ -f "$DATA_DIR/$f" ] && cp "$DATA_DIR/$f" "$backup/$f"
   done
-  if python3 scripts/scrape_mayhem_stats.py \
+  # ARAMGG developer API first (its own atomic refresh). 0 = promoted, so the
+  # legacy scrape must not overwrite it; 2 = not configured (no confirmed
+  # contract or no ARAMGG_DATA_API_KEY), so the legacy scrape runs as before;
+  # anything else = failed: keep the previous feeds, never fall back to another
+  # provider's numbers under the same feeds.
+  local aramgg=0
+  python3 scripts/fetch_aramgg_stats.py || aramgg=$?
+  local acquire="python3 scripts/scrape_mayhem_stats.py"
+  if [ "$aramgg" -eq 0 ]; then
+    acquire=true
+  elif [ "$aramgg" -ne 2 ]; then
+    rm -rf "$backup"
+    echo "✗ ARAMGG statistics refresh failed (exit $aramgg); previous feeds kept" >&2
+    return 1
+  fi
+  if $acquire \
       && python3 scripts/changed_augments.py \
       && python3 scripts/augment_kit_tags.py \
       && python3 scripts/validate_stats_feeds.py; then

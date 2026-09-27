@@ -1,5 +1,5 @@
 """
-Mayhem Oracle — arammayhem.com Scraper
+wasfun.lol — arammayhem.com Scraper
 =======================================
 Fetches champion tier list, augments, and combos from arammayhem.com.
 Outputs generated JSON to data/internal/ for decision runtime use.
@@ -31,6 +31,7 @@ from typing import NamedTuple
 from urllib.request import urlopen, Request
 from urllib.parse import urljoin
 
+from patch_version import is_patch, patch_key
 from augment_winrate_feed import (
     BASE_CATALOG_PATH,
     IDENTITY_MAP_PATH,
@@ -903,9 +904,8 @@ def extract_patch(*htmls: str) -> str | None:
     for html in htmls:
         for m in re.finditer(r'[Pp]atch\s+([\d.]+)', html):
             v = m.group(1).rstrip(".")
-            parts = v.split(".")
-            if len(parts) == 2 and all(p.isdigit() for p in parts):
-                versions.add((int(parts[0]), int(parts[1]), v))
+            if is_patch(v):
+                versions.add((*patch_key(v), v))
     if not versions:
         return None
     return max(versions)[2]

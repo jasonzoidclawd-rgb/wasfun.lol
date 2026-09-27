@@ -133,7 +133,7 @@ export function buildPatchNotesJsonLd(
       dateModified,
       isPartOf: {
         "@type": "WebSite",
-        name: "Mayhem Oracle",
+        name: "wasfun.lol",
       },
       about: [
         "League of Legends",
@@ -147,7 +147,7 @@ export function buildPatchNotesJsonLd(
         {
           "@type": "ListItem",
           position: 1,
-          name: "Mayhem Oracle",
+          name: "wasfun.lol",
           item: options.url.replace(/\/patch-notes$/, ""),
         },
         {
@@ -226,7 +226,7 @@ export function buildPatchDetailJsonLd(
           {
             "@type": "ListItem",
             position: 1,
-            name: "Mayhem Oracle",
+            name: "wasfun.lol",
             item: siteUrlFromPatchNotesUrl(options.patchNotesUrl),
           },
           {

@@ -28,6 +28,8 @@ export interface ChampionDetailChampion {
 
 export interface ChampionDetailAugment extends ScoredAugment {
   slug: string;
+  /** CDragon id: joins to the statistics feed */
+  augmentId?: string;
   name: string;
   rarity: "prismatic" | "gold" | "silver";
   win_rate: number | null;

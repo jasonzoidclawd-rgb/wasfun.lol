@@ -4,7 +4,7 @@
   "source": "lol_wiki",
   "sourceUrl": "https://wiki.leagueoflegends.com/en-us/ARAM:_Mayhem/Augments",
   "counts": {
-    "existence": 75,
+    "existence": 73,
     "rarity": 2,
     "availability": 14
   },
@@ -55,14 +55,6 @@
       "sourceKey": "It's Go Time",
       "name": "It's Go Time",
       "wikiRarity": "silver",
-      "status": "unmatched"
-    },
-    {
-      "kind": "wiki_only",
-      "source": "lol_wiki",
-      "sourceKey": "Overloaded",
-      "name": "Overloaded",
-      "wikiRarity": "prismatic",
       "status": "unmatched"
     },
     {
@@ -126,14 +118,6 @@
       "source": "lol_wiki",
       "sourceKey": "Squishy Slappy Grab",
       "name": "Squishy Slappy Grab",
-      "wikiRarity": "prismatic",
-      "status": "unmatched"
-    },
-    {
-      "kind": "wiki_only",
-      "source": "lol_wiki",
-      "sourceKey": "Surge Field",
-      "name": "Surge Field",
       "wikiRarity": "prismatic",
       "status": "unmatched"
     },

@@ -4,16 +4,19 @@
    stretching the 1-column phone-portrait layout sideways. */
 @custom-variant landscape-phone (@media (orientation: landscape) and (max-height: 500px) and (max-width: 1023px));
 
-/* ─── Mayhem Oracle Dark Gaming Theme ─── */
+/* ─── wasfun.lol Broadcast theme ───
+   Dense esports data: near-black violet base, square surfaces, one electric
+   violet accent, Barlow Condensed display type over Barlow body text. Token
+   names are kept from the previous theme so every page picks the palette up
+   without per-page changes. */
 @theme {
-  /* Core palette — inspired by arammayhem.com + blitz.gg */
-  --color-bg-primary: #0a0e17;
-  --color-bg-secondary: #111827;
-  --color-bg-card: #1a1f2e;
-  --color-bg-card-hover: #222839;
-  --color-bg-elevated: #252b3b;
+  --color-bg-primary: #0b0a10;
+  --color-bg-secondary: #0f0d16;
+  --color-bg-card: #13111b;
+  --color-bg-card-hover: #1b1824;
+  --color-bg-elevated: #221e2e;
 
-  /* Accent colors — tier system */
+  /* Accent colors — tier system (pre-v3 badges, kept) */
   --color-accent-god: #ff4655;      /* S+ red */
   --color-accent-strong: #ff8c00;   /* S orange */
   --color-accent-good: #3b82f6;     /* A blue */
@@ -25,41 +28,48 @@
   --color-rarity-gold: #ffd700;
   --color-rarity-silver: #94a3b8;
 
-  /* Neon accent for interactive elements */
-  --color-neon-primary: #00d4ff;
-  --color-neon-secondary: #7c3aed;
-  --color-neon-glow: rgba(0, 212, 255, 0.15);
+  /* The one accent. "neon" names are historical. */
+  --color-neon-primary: oklch(0.74 0.19 295);
+  --color-neon-secondary: oklch(0.62 0.2 295);
+  --color-neon-glow: oklch(0.74 0.19 295 / 0.15);
 
   /* Text */
-  --color-text-primary: #f1f5f9;
-  --color-text-secondary: #94a3b8;
-  --color-text-muted: #64748b;
+  --color-text-primary: #f4f2f7;
+  --color-text-secondary: #b9b3c6;
+  --color-text-muted: #857e93;
+  /* dim is decoration only (dividers, watermarks, empty glyphs): 2.8:1, below
+     text contrast. Text uses muted (5.1:1) or brighter. */
+  --color-text-dim: #5d566b;
 
   /* Borders */
-  --color-border-default: rgba(148, 163, 184, 0.12);
-  --color-border-hover: rgba(148, 163, 184, 0.25);
+  --color-border-default: #221e2e;
+  --color-border-hover: #2c2739;
+  --color-border-row: #1b1824;
 
-  /* Win rate spectrum */
+  /* Win rate spectrum; also the 24H / since-patch change arrows */
   --color-wr-high: #22c55e;
   --color-wr-mid: #eab308;
   --color-wr-low: #ef4444;
 
-  /* Spacing */
-  --radius-card: 14px;
+  --radius-card: 0px;
   --radius-badge: 6px;
+
+  --font-display: var(--font-barlow-condensed), "Barlow Condensed", var(--font-barlow), system-ui, sans-serif;
+  --font-body: var(--font-barlow), "Barlow", system-ui, -apple-system, "PingFang TC",
+    "PingFang SC", "Microsoft JhengHei", "Microsoft YaHei", "Hiragino Sans",
+    "Noto Sans CJK TC", "Noto Sans CJK SC", "Noto Sans CJK JP", "Noto Sans CJK KR", sans-serif;
+  --font-badge: var(--font-inter), "Inter", system-ui, sans-serif;
 }
 
 /* ─── Base styles ─── */
 body {
   background-color: var(--color-bg-primary);
   color: var(--color-text-primary);
-  font-family: var(--font-inter), system-ui, -apple-system, "PingFang TC",
-    "PingFang SC", "Microsoft JhengHei", "Microsoft YaHei", "Hiragino Sans",
-    "Noto Sans CJK TC", "Noto Sans CJK SC", "Noto Sans CJK JP", "Noto Sans CJK KR",
-    sans-serif;
+  font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
+@layer base { input::placeholder { color: #6f6880; } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -70,19 +80,74 @@ body {
   }
 }
 
+@layer components {
+/* ─── Broadcast type & controls ─── */
+.font-display { font-family: var(--font-display); }
+.font-badge { font-family: var(--font-badge); }
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* Page wrapper: 1400px column with the prototype's fluid gutter. */
+.bc-wrap { max-width: 1400px; margin-inline: auto; padding-inline: clamp(16px, 4vw, 28px); box-sizing: border-box; }
+.bc-wrap-narrow { max-width: 1100px; margin-inline: auto; padding-inline: clamp(16px, 4vw, 28px); box-sizing: border-box; }
+
+/* Violet uppercase kicker above page titles. */
+.bc-kicker { font: 700 14px/1 var(--font-display); letter-spacing: .16em; text-transform: uppercase; color: var(--color-neon-primary); }
+.bc-h1 { font: 800 clamp(52px, 8vw, 100px)/.88 var(--font-display); text-transform: uppercase; color: var(--color-text-primary); margin: 10px 0 0; }
+.bc-h1-hero { font: 800 clamp(58px, 9vw, 128px)/.84 var(--font-display); text-transform: uppercase; color: var(--color-text-primary); margin: 12px 0 0; }
+.bc-h2 { font: 800 clamp(28px, 3.4vw, 40px)/1 var(--font-display); text-transform: uppercase; color: var(--color-text-primary); margin: 0; }
+.bc-lead { font: 400 17px/1.5 var(--font-body); color: var(--color-text-secondary); }
+.bc-label { font: 700 12px/1 var(--font-display); letter-spacing: .12em; text-transform: uppercase; color: var(--color-text-muted); }
+.bc-link { font: 700 15px/1 var(--font-display); letter-spacing: .08em; text-transform: uppercase; color: var(--color-neon-primary); }
+.bc-link:hover { color: #fff; }
+.bc-name { font: 700 18px/1.1 var(--font-display); text-transform: uppercase; color: var(--color-text-primary); }
+
+.bc-btn { display: inline-flex; align-items: center; justify-content: center; height: 46px; padding: 0 20px; cursor: pointer;
+  font: 800 16px/1 var(--font-display); letter-spacing: .07em; text-transform: uppercase; transition: background .15s, border-color .15s, color .15s; }
+.bc-btn-primary { border: 0; background: var(--color-neon-primary); color: #0b0a10; }
+.bc-btn-primary:hover { background: #fff; color: #0b0a10; }
+.bc-btn-ghost { border: 1px solid var(--color-border-hover); background: transparent; color: var(--color-text-primary); font-weight: 700; }
+.bc-btn-ghost:hover { border-color: var(--color-neon-primary); }
+
+.bc-input { height: 42px; box-sizing: border-box; padding: 0 14px; border: 1px solid var(--color-border-hover); border-radius: 0;
+  background: var(--color-bg-card); color: var(--color-text-primary); font: 500 15px/1 var(--font-body); outline: none; }
+.bc-input:focus { border-color: var(--color-neon-primary); }
+
+/* Underlined tab strip (role filters, rarity tabs, champion page tabs). */
+.bc-tabs { display: flex; flex-wrap: wrap; column-gap: 24px; border-bottom: 1px solid var(--color-border-default); }
+.bc-tab { height: 44px; padding: 0; border: 0; background: transparent; cursor: pointer; box-shadow: inset 0 -3px 0 transparent;
+  font: 700 15px/1 var(--font-display); letter-spacing: .08em; text-transform: uppercase; color: var(--color-text-muted); }
+.bc-tab:hover { color: var(--color-text-primary); }
+.bc-tab[aria-selected="true"], .bc-tab[aria-pressed="true"], .bc-tab[aria-current="page"] { color: var(--color-text-primary); box-shadow: inset 0 -3px 0 var(--color-neon-primary); }
+
+/* Surfaces */
+.bc-card { background: var(--color-bg-card); border: 1px solid var(--color-border-default); }
+.bc-card-hover:hover { border-color: var(--color-neon-primary); }
+.bc-row { border-bottom: 1px solid var(--color-border-row); }
+.bc-row-hover:hover { background: var(--color-bg-card); }
+.bc-stats { display: flex; flex-wrap: wrap; gap: 1px; background: var(--color-border-default); border: 1px solid var(--color-border-default); }
+.bc-stats > * { background: var(--color-bg-card); }
+
+/* Change arrows: ▲ green, ▼ red, – flat. */
+.bc-delta { display: inline-flex; align-items: center; gap: 3px; font: 700 14px/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.bc-delta > .g { font-size: .65em; }
+.bc-delta.up { color: var(--color-wr-high); }
+.bc-delta.down { color: var(--color-wr-low); }
+.bc-delta.flat { color: var(--color-text-muted); }
+
+/* Ad frame: labelled, with a way out. */
+.bc-ad-label { display: flex; justify-content: space-between; font: 600 12px/1 var(--font-display); letter-spacing: .14em; text-transform: uppercase; color: var(--color-text-muted); }
+}
+
 /* ─── Glassmorphism card utility ─── */
 .glass-card {
-  background: rgba(26, 31, 46, 0.6);
-  backdrop-filter: blur(12px);
+  background: var(--color-bg-card);
   border: 1px solid var(--color-border-default);
   border-radius: var(--radius-card);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 1px 3px rgba(0, 0, 0, 0.15);
   transition: border-color 0.2s, background 0.2s, box-shadow 0.2s, transform 0.2s;
 }
 .glass-card:hover {
   border-color: var(--color-border-hover);
-  background: rgba(34, 40, 57, 0.75);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+  background: var(--color-bg-card-hover);
 }
 
 /* ─── Segmented pill control (aramgg-style filter tabs) ─── */
@@ -91,15 +156,18 @@ body {
   flex-wrap: wrap;
   gap: 3px;
   padding: 4px;
-  border-radius: 12px;
+  border-radius: 0;
   background: var(--color-bg-card);
   border: 1px solid var(--color-border-default);
 }
 .seg-item {
   padding: 6px 14px;
-  border-radius: 8px;
-  font-size: 0.8125rem;
-  font-weight: 500;
+  border-radius: 0;
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
   line-height: 1.2;
   color: var(--color-text-secondary);
   white-space: nowrap;
@@ -116,15 +184,17 @@ body {
 
 /* ─── Neon glow for interactive elements ─── */
 .neon-border {
-  border: 1px solid rgba(0, 212, 255, 0.3);
-  box-shadow: 0 0 8px rgba(0, 212, 255, 0.08);
+  border: 1px solid oklch(0.74 0.19 295 / 0.3);
 }
 .neon-border:hover {
-  border-color: rgba(0, 212, 255, 0.5);
-  box-shadow: 0 0 16px rgba(0, 212, 255, 0.15);
+  border-color: oklch(0.74 0.19 295 / 0.6);
 }
 
-/* ─── Tier badge colors ─── */
+/* ─── Tier badge colors (pre-v3 badges, kept) ───
+   Group label: Inter 700 12/16 uppercase .025em, 4px 12px, radius 6.
+   Mini badge:  Inter 600 11/16, 2px 6px, radius 4. */
+@layer components { .tier-label { display: inline-block; padding: 4px 12px; border-radius: 6px; font: 700 12px/16px var(--font-badge); letter-spacing: .025em; text-transform: uppercase; }
+.tier-mini { display: inline-block; padding: 2px 6px; border-radius: 4px; font: 600 11px/16px var(--font-badge); } }
 .tier-god    { background: rgba(255, 70, 85, 0.15); color: #ff4655; border: 1px solid rgba(255, 70, 85, 0.3); }
 .tier-strong { background: rgba(255, 140, 0, 0.15); color: #ff8c00; border: 1px solid rgba(255, 140, 0, 0.3); }
 .tier-good   { background: rgba(59, 130, 246, 0.15); color: #3b82f6; border: 1px solid rgba(59, 130, 246, 0.3); }
@@ -199,3 +269,45 @@ body {
 /* No ads on the Pick screen, even if an ad script survived a client-side navigation. */
 body:has([data-pick-screen]) ins.adsbygoogle,
 body:has([data-pick-screen]) .google-auto-placed { display: none !important; }
+
+@layer components {
+/* ─── Augment icons (Broadcast) ───
+   Riot's art always renders black and white; rarity shows only through our
+   data-driven border, so Riot's tier changes, hotfixes and retirements read
+   correctly: rotating prismatic / gold / silver rings with a light sheen, a
+   violet corner notch for augments changed this patch, and a hatched gray
+   border for retired ones. Motion stops under prefers-reduced-motion. */
+.aug-icon { position: relative; display: block; flex: none; border-radius: 8px; overflow: hidden; isolation: isolate; }
+.aug-icon > .ring { position: absolute; left: -50%; top: -50%; width: 200%; height: 200%; animation: aug-spin 12s linear infinite; }
+.aug-icon > .tile { position: absolute; border-radius: 6px; background: #000; object-fit: cover; filter: grayscale(1) contrast(1.1); }
+.aug-icon > .initials { display: flex; align-items: center; justify-content: center; filter: none; color: var(--color-text-primary); font-family: var(--font-display); font-weight: 800; line-height: 1; }
+.aug-icon > .sheen { position: absolute; top: 0; bottom: 0; left: 0; width: 60%; pointer-events: none; transform: translateX(-140%) skewX(-20deg);
+  background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.36), rgba(255,255,255,0)); animation: aug-sheen 4s ease-in-out infinite; }
+.aug-icon > .notch { position: absolute; top: 0; right: 0; width: 0; height: 0; border-left-color: transparent; border-left-style: solid; border-top-style: solid; border-top-color: var(--color-neon-primary); }
+.aug-icon.is-prismatic { box-shadow: 0 0 10px rgba(200,150,255,.6), 0 0 20px rgba(124,245,196,.22); }
+.aug-icon.is-prismatic > .ring { background: conic-gradient(from 0deg, #ff7ad9, #c896ff, #8b9dff, #7fdcff, #7cf5c4, #fff28a, #ffb86b, #ff7ad9); animation-duration: 4.8s; }
+.aug-icon.is-gold { box-shadow: 0 0 9px rgba(255,215,0,.45), 0 0 16px rgba(255,170,0,.15); }
+.aug-icon.is-gold > .ring { background: conic-gradient(from 0deg, #fff6c2, #ffd700, #a8740c, #ffe36b, #fffbe6, #c9971a, #fff6c2); animation-duration: 8s; }
+.aug-icon.is-silver { box-shadow: 0 0 7px rgba(203,213,225,.28); }
+.aug-icon.is-silver > .ring { background: conic-gradient(from 0deg, #ffffff, #cbd5e1, #5b6678, #e2e8f0, #ffffff, #8a97ab, #ffffff); }
+.aug-icon.is-silver > .sheen { background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.2), rgba(255,255,255,0)); animation-duration: 6.4s; }
+.aug-icon.is-retired > .ring { background: repeating-linear-gradient(45deg, #6b6479 0 3px, #26222f 3px 6px); animation: none; }
+.aug-icon.is-retired > .tile { opacity: .5; }
+.aug-icon.is-retired > .initials { color: var(--color-text-muted); }
+}
+@keyframes aug-spin { to { transform: rotate(1turn); } }
+@keyframes aug-sheen { 0%, 55% { transform: translateX(-140%) skewX(-20deg); } 82%, 100% { transform: translateX(180%) skewX(-20deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .aug-icon > .ring, .aug-icon > .sheen { animation: none !important; }
+  .aug-icon > .sheen { display: none; }
+}
+
+/* Locked synergy teaser: a slow violet shine over the blurred rows. */
+@layer components {
+  .syn-sheen { position: absolute; inset: 0; overflow: hidden; pointer-events: none; background: radial-gradient(70% 90% at 50% 50%, oklch(0.74 0.19 295 / 0.12), transparent 70%); }
+  .syn-sheen::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 38%; transform: translateX(-120%) skewX(-18deg);
+    background: linear-gradient(90deg, transparent, oklch(0.74 0.19 295 / 0.2), rgba(255,255,255,0.09), oklch(0.74 0.19 295 / 0.2), transparent);
+    animation: syn-sheen 3.8s ease-in-out infinite; }
+}
+@keyframes syn-sheen { 0%, 30% { transform: translateX(-120%) skewX(-18deg); } 85%, 100% { transform: translateX(280%) skewX(-18deg); } }
+@media (prefers-reduced-motion: reduce) { .syn-sheen::after { animation: none; display: none; } }

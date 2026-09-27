@@ -1,3 +1,4 @@
+import { parsePatch } from "@/lib/patch";
 /**
  * Real-data backtests (Build order, phase 1).
  *
@@ -23,7 +24,7 @@ export interface CarryOverResult {
 }
 
 function patchKey(p: string): number[] {
-  return p.split(".").map(Number);
+  return parsePatch(p) ?? [NaN, NaN, NaN];
 }
 
 /**

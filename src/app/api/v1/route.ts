@@ -28,7 +28,7 @@ export async function GET(): Promise<Response> {
         "champion tiers, augments, an S-tier combo teaser, items, and patch notes. " +
         "Member-only telemetry (win-rates, oracle scores, full combo set) is not exposed.",
       endpoints,
-      attributionExample: `Data by Mayhem Oracle (${SITE_URL})`,
+      attributionExample: `Data by wasfun.lol (${SITE_URL})`,
     },
     { headers: { ...CORS_HEADERS, ...CACHE_HEADERS } },
   );

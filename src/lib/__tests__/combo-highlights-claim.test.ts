@@ -95,16 +95,18 @@ describe("withdrawn augments never reach a suggestion surface", () => {
 
   test("the homepage suggests no augment: its only augment surface is the patch notes' change list", () => {
     // Combos are generated before the augment lifecycle is resolved, so the old
-    // Home re-checked availability before suggesting one. v3 Home suggests no
-    // augment; it lists augments the patch notes name, which is a fact about
-    // the patch, and links nothing from the combo snapshot.
+    // Home re-checked availability before suggesting one. Home suggests no
+    // augment; it lists the augments Riot's patch notes name as changed (the
+    // parsed change list), which is a fact about the patch, and links nothing
+    // from the combo snapshot.
     const source = readFileSync(
       path.join(process.cwd(), "src/app/[locale]/page.tsx"),
       "utf-8",
     );
 
-    expect(source).toContain('note.sections.filter((s) => s.id === "augments")');
-    expect(source).not.toMatch(/AugmentSpotlight|ComboHighlights|TierMiniGrid|HeroMover/);
+    expect(source).toContain('"changed-augments.json"');
+    expect(source).toContain("readChanged(patch)");
+    expect(source).not.toMatch(/AugmentSpotlight|ComboHighlights|TierMiniGrid|HeroMover|readCombosFile|combos\.json/);
   });
 
   test("a disabled augment is dropped from the highlight list", () => {

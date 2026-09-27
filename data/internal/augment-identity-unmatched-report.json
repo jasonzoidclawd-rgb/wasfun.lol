@@ -2,8 +2,8 @@
   "identity_key": "CDragon augmentNameId",
   "counts": {
     "cdragon": 0,
-    "internal_augments": 21,
-    "wiki": 20,
+    "internal_augments": 19,
+    "wiki": 18,
     "arammayhem_win_rate": 0
   },
   "sources": {
@@ -154,22 +154,6 @@
         "hasWikiDescription": true
       },
       {
-        "sourceKey": "overloaded",
-        "name": "Overloaded",
-        "status": "unmatched",
-        "tokens": [
-          {
-            "field": "name",
-            "value": "Overloaded",
-            "token": "overloaded"
-          }
-        ],
-        "slug": "overloaded",
-        "rarity": "prismatic",
-        "lifecycle": "removed",
-        "hasWikiDescription": true
-      },
-      {
         "sourceKey": "adaptive-ward",
         "name": "Adaptive Ward",
         "status": "unmatched",
@@ -213,22 +197,6 @@
           }
         ],
         "slug": "pin-cushion",
-        "rarity": "prismatic",
-        "lifecycle": "removed",
-        "hasWikiDescription": true
-      },
-      {
-        "sourceKey": "surge-field",
-        "name": "Surge Field",
-        "status": "unmatched",
-        "tokens": [
-          {
-            "field": "name",
-            "value": "Surge Field",
-            "token": "surgefield"
-          }
-        ],
-        "slug": "surge-field",
         "rarity": "prismatic",
         "lifecycle": "removed",
         "hasWikiDescription": true
@@ -465,19 +433,6 @@
         "hasWikiDescription": true
       },
       {
-        "sourceKey": "Overloaded",
-        "name": "Overloaded",
-        "status": "unmatched",
-        "tokens": [
-          {
-            "field": "name",
-            "value": "Overloaded",
-            "token": "overloaded"
-          }
-        ],
-        "hasWikiDescription": true
-      },
-      {
         "sourceKey": "Adaptive Ward",
         "name": "Adaptive Ward",
         "status": "unmatched",
@@ -512,19 +467,6 @@
             "field": "name",
             "value": "Pin Cushion",
             "token": "pincushion"
-          }
-        ],
-        "hasWikiDescription": true
-      },
-      {
-        "sourceKey": "Surge Field",
-        "name": "Surge Field",
-        "status": "unmatched",
-        "tokens": [
-          {
-            "field": "name",
-            "value": "Surge Field",
-            "token": "surgefield"
           }
         ],
         "hasWikiDescription": true

@@ -32,7 +32,7 @@ CDRAGON_SUMMARY_URL = (
     "https://raw.communitydragon.org/latest/plugins/"
     "rcp-be-lol-game-data/global/default/v1/champion-summary.json"
 )
-HEADERS = {"User-Agent": "MayhemOracle/1.0 (roster-coverage-gate)"}
+HEADERS = {"User-Agent": "wasfunlol/1.0 (roster-coverage-gate)"}
 # Identity is NEVER inferred from a presentation URL. The statistics provider
 # moved its icons to `/icons/<slug>/64.png`, where the trailing number is a
 # pixel size — the old generic pattern read "64" as a champion id for all 173

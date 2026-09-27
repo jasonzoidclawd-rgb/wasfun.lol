@@ -47,7 +47,7 @@ from scrape_mayhem_augments_cdragon import (
 )
 
 
-HEADERS = {"User-Agent": "MayhemOracle/1.0 (CDragon patch pipeline)"}
+HEADERS = {"User-Agent": "wasfunlol/1.0 (CDragon patch pipeline)"}
 LATEST_BASELINE_MAX_AGE_HOURS = 36
 FetchJson = Callable[[str], Union[dict[str, Any], list[Any]]]
 

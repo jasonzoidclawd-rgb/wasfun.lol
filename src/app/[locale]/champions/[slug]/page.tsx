@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ChampionHeader } from "@/components/champions/ChampionHeader";
 import { V3AdSlot } from "@/components/ads/V3AdSlot";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { requireActiveEntitlement } from "@/lib/entitlements/server";
@@ -13,7 +14,6 @@ import { getChampionAugmentPool } from "@/lib/scoring/pool-orchestrator";
 import { analyzeInteractions, type MechanicalInteraction, type AugmentMechanic } from "@/lib/scoring/augment-interactions";
 import { localizedDescription, localizedName } from "@/lib/i18n/localized-name";
 import { buildComboTierLookup } from "@/lib/data/combo-lookup";
-import { hasPickRateCoverage } from "@/lib/champions/pick-rate-coverage";
 import { readChampionsFile } from "@/lib/data/read-public-file";
 import { routing, type Locale } from "@/i18n/routing";
 import { ChampionMatrixClient } from "@/components/champions/ChampionMatrixClient";
@@ -34,12 +34,10 @@ import type { DecisionGrade } from "@/lib/contracts/decision";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ChampionHub } from "@/components/pick/ChampionHub";
 import { RememberChampion } from "@/components/home/RememberChampion";
-import { LetterChip } from "@/components/grades/LetterChip";
 import { loadIconIndex, loadItemNames } from "@/lib/score/assets";
-import { loadChampionHistory, loadChampionLetters, loadPatchState, loadScorePack } from "@/lib/score/pack";
-import { ChampionHistoryLine } from "@/components/member/ChampionHistoryLine";
+import { loadScorePack } from "@/lib/score/pack";
+import { loadAugmentStats } from "@/lib/augments/broadcast-stats";
 import { FollowButton } from "@/components/member/FollowButton";
-import { memberExtrasEnabled } from "@/lib/plans/flags";
 import { buildPickPayload } from "@/lib/score/pick-payload";
 import { languageAlternates, localizedUrl } from "@/lib/site";
 
@@ -80,6 +78,7 @@ type AbilityStatLabels = {
 // ─── Static params for all current-patch champions ───────────────────────────
 
 export const dynamicParams = false;
+
 
 export async function generateStaticParams() {
   const { champions } = await readChampionsFile<{ champions: ChampionData[] }>();
@@ -147,8 +146,6 @@ export default async function ChampionPage({
   // statistics kill switch is off, so no grade or augment number renders.
   const th = await getTranslations("hub");
   const scorePack = loadScorePack();
-  // the champion's own letter: from its win rate, so it stays on with the augment switch off
-  const championLetter = loadChampionLetters()?.get(slug) ?? null;
   const hubPayload = scorePack
     ? buildPickPayload({ pack: scorePack, slug, locale, championRecord: champ, icons: loadIconIndex(), items: loadItemNames() })
     : null;
@@ -183,20 +180,9 @@ export default async function ChampionPage({
     };
   };
 
-  // Statistical fields are independently available. They used to be ANDed into
-  // one `championStatisticsAvailable` gate, so when the source stopped
-  // publishing champion pick rate every page claimed to have no statistics at
-  // all — while still holding a win rate, tier and rank — and the Oracle
-  // ranking silently emptied. A field we do not have must never suppress a
-  // field we do.
+  // The Oracle ranking needs the win rate only; a missing pick rate must not
+  // empty it (the header shows each statistic independently).
   const hasWinRate = typeof activeChamp.win_rate === "number";
-  const hasPickRate = typeof activeChamp.pick_rate === "number";
-  // Naming a missing field only says something when the field exists for
-  // others. With zero coverage the source publishes no pick rate at all, so
-  // "unavailable for this champion" would appear on all 173 pages and describe
-  // the feed, not the champion. It returns the moment coverage is partial.
-  const pickRateTracked = hasPickRateCoverage(champions);
-  const hasAnyStatistic = hasWinRate || hasPickRate || champ.tier != null || champ.rank != null;
   const champWr = hasWinRate ? activeChamp.win_rate : null;
   const abilityProfile: AbilityProfile | undefined = abilities[slug];
 
@@ -378,6 +364,7 @@ export default async function ChampionPage({
   }
 
   // Top augments — show top 20 from filtered pool
+  const augmentStats = loadAugmentStats();
   const topAugments = scoredAugments.slice(0, 20);
 
   // Pre-compute translated pill labels
@@ -475,96 +462,11 @@ export default async function ChampionPage({
   });
 
   return (
-    <div className="py-4 sm:py-8 max-w-4xl">
+    <div>
       <JsonLd data={championJsonLd} />
-      {/* ─── Header ─── */}
-      <div className="flex items-center gap-3 sm:gap-5 mb-4 sm:mb-6">
-        <div className="relative w-14 h-14 sm:w-20 sm:h-20 rounded-full overflow-hidden border-2 border-[var(--color-neon-primary)]/40 shrink-0">
-          <Image
-            src={champ.icon}
-            alt={champName}
-            fill
-            className="object-cover"
-            sizes="(max-width: 640px) 56px, 80px"
-          />
-        </div>
-        <div className="flex-1 min-w-0">
-          <div className="flex items-center gap-2 sm:gap-3">
-            <h1 className="text-xl sm:text-3xl font-bold truncate">{champName}</h1>
-            {championLetter ? (
-              <LetterChip
-                kind="champion"
-                letter={championLetter.letter}
-                thin={championLetter.outlined}
-                size="lg"
-                label={th("championGrade", { champion: champName, letter: championLetter.letter })}
-              />
-            ) : (
-              <span className="text-xs font-semibold text-[var(--color-text-muted)]">
-                {t("statisticsUnavailableShort")}
-              </span>
-            )}
-          </div>
-          {memberExtrasEnabled() && (
-            <ChampionHistoryLine
-              history={loadChampionHistory()?.get(slug) ?? null}
-              total={loadChampionLetters()?.size ?? 0}
-              predates={loadPatchState().predates}
-            />
-          )}
-          <div className="flex items-center gap-3 mt-1 text-sm text-[var(--color-text-secondary)]">
-            {hasWinRate && (
-              <span className="font-bold text-[var(--color-wr-high)]">
-                {activeChamp.win_rate!.toFixed(1)}% {t("winRateAbbr")}
-              </span>
-            )}
-            {hasPickRate && (
-              <span className="text-xs">
-                {activeChamp.pick_rate!.toFixed(1)}% {t("pickRateAbbr")}
-              </span>
-            )}
-            {/* Name the one missing field, but only when something else is
-                known — otherwise the "no statistics" line below says it. */}
-            {!hasPickRate && pickRateTracked && hasAnyStatistic && (
-              <span className="text-xs text-[var(--color-text-muted)]">
-                {t("pickRateUnavailable")}
-              </span>
-            )}
-            {!hasAnyStatistic && (
-              <span className="font-medium text-amber-300">
-                {t("statisticsUnavailable")}
-              </span>
-            )}
-            <span className="text-[10px] text-[var(--color-text-muted)]">{t("patchLabel", { patch })}</span>
-          </div>
-          <div className="flex gap-1 mt-1.5 flex-wrap">
-            {(champ.classes ?? champ.tags).map((cl) => (
-              <span
-                key={cl}
-                className="px-1.5 py-0.5 text-[10px] font-medium rounded border border-[var(--color-border-default)] text-[var(--color-text-secondary)] capitalize"
-              >
-                {cl}
-              </span>
-            ))}
-          </div>
-          {(champ.kit_tags ?? []).length > 0 && (
-            <div className="flex gap-1 mt-1 flex-wrap">
-              {(champ.kit_tags ?? []).map((tag) => (
-                <span
-                  key={tag}
-                  className="px-1.5 py-0.5 text-[10px] rounded border border-[var(--color-neon-primary)]/30 bg-[var(--color-neon-primary)]/5 text-[var(--color-neon-primary)]/70"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-          )}
-        </div>
-      </div>
+      <ChampionHeader champ={champ} champions={champions} patch={patch} locale={locale} tab="overview" />
 
-      {/* Neon divider */}
-      <div className="h-0.5 mb-4 rounded-full bg-gradient-to-r from-[var(--color-neon-primary)] to-[var(--color-neon-secondary)]" />
-
+      <div className="max-w-4xl py-6">
       {/* ─── v3 decision hub: Plan card, graded augments, boots, build orders ─── */}
       <RememberChampion slug={slug} />
       {hubPayload ? (
@@ -810,6 +712,7 @@ export default async function ChampionPage({
                   key={aug.slug}
                   rank={i + 1}
                   aug={aug}
+                  winRate={aug.augmentId ? (augmentStats?.byId.get(aug.augmentId)?.wr ?? null) : null}
                   score={score}
                   breakdown={breakdown}
                   pillLabels={pillLabels}
@@ -825,6 +728,7 @@ export default async function ChampionPage({
         )}
       </section>
       </details>
+      </div>
     </div>
   );
 }
@@ -851,9 +755,12 @@ function AugmentRow({
   breakdown,
   pillLabels,
   locale,
+  winRate,
 }: {
   rank: number;
   aug: AugmentData;
+  /** all-champion win rate from the same feed as /augments; null with the kill switch off */
+  winRate: number | null;
   score: number;
   breakdown: ReturnType<typeof computeOracleScore>["breakdown"];
   pillLabels: PillLabels;
@@ -922,7 +829,7 @@ function AugmentRow({
 
         {/* Win rate — hidden on mobile */}
         <span className="hidden sm:inline text-xs text-[var(--color-text-muted)] shrink-0">
-          {aug.win_rate != null ? `${aug.win_rate.toFixed(1)}%` : "—"}
+          {winRate != null ? `${winRate.toFixed(1)}%` : "—"}
         </span>
 
         {/* Oracle Score */}

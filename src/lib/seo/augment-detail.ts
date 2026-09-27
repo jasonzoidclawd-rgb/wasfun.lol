@@ -62,7 +62,7 @@ export function buildAugmentDetailJsonLd(
           {
             "@type": "ListItem",
             position: 1,
-            name: "Mayhem Oracle",
+            name: "wasfun.lol",
             item: options.homeUrl,
           },
           {

@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { GoogleSignInButton } from "@/components/auth/GoogleSignInButton";
-import { Link } from "@/i18n/navigation";
 import { RedeemForm } from "@/components/membership/AccountClient";
+import { ManageBillingButton, MembershipPricing, type ViewerState } from "@/components/membership/MembershipPricing";
+import { checkoutEnabled, displayPrices, TRIAL_DAYS } from "@/lib/billing/config";
+import { FREE_PLANS_ANON, SIGN_IN_BONUS } from "@/lib/champion-plans/meter";
 import { pickActiveMemberEntitlement, type EntitlementRow } from "@/lib/entitlements/core";
 import { createClient } from "@/lib/supabase/server";
 import { CONTACT_EMAIL, languageAlternates, localizedUrl } from "@/lib/site";
 import type { Locale } from "@/i18n/routing";
+
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
   params,
@@ -14,10 +18,10 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "members" });
+  const t = await getTranslations({ locale, namespace: "memberPage" });
   return {
-    title: t("title"),
-    description: t("subtitle"),
+    title: t("metaTitle"),
+    description: t("metaDescription"),
     alternates: {
       canonical: localizedUrl("/membership", locale as Locale),
       languages: languageAlternates("/membership"),
@@ -25,204 +29,153 @@ export async function generateMetadata({
   };
 }
 
-async function readEntitlement() {
+type ViewerInfo = {
+  viewer: ViewerState;
+  hasCustomer: boolean;
+  trialEligible: boolean;
+  /** latest subscription status, for the checkout-return banner */
+  subStatus: string | null;
+};
+
+async function readViewer(): Promise<ViewerInfo> {
+  const none: ViewerInfo = { viewer: "anon", hasCustomer: false, trialEligible: true, subStatus: null };
   try {
     const supabase = await createClient();
     const {
       data: { user },
     } = await supabase.auth.getUser();
-    if (!user) return { signedIn: false, active: false };
-    const { data } = await supabase
-      .from("entitlements")
-      .select("kind,status,starts_at,expires_at")
-      .eq("user_id", user.id);
-    const verdict = pickActiveMemberEntitlement((data as EntitlementRow[]) ?? [], new Date());
-    return { signedIn: true, active: verdict.active };
+    if (!user) return none;
+    const [ents, customer, subs] = await Promise.all([
+      supabase.from("entitlements").select("kind,status,starts_at,expires_at").eq("user_id", user.id),
+      supabase.from("billing_customers").select("user_id").eq("user_id", user.id).maybeSingle(),
+      supabase.from("billing_subscriptions").select("status").eq("user_id", user.id).order("updated_at", { ascending: false }).limit(1),
+    ]);
+    // A failed lookup is unknown, never "free": a member must not be offered a second purchase.
+    if (ents.error) return { ...none, viewer: "unknown" };
+    const verdict = pickActiveMemberEntitlement((ents.data as EntitlementRow[]) ?? [], new Date());
+    const viewer: ViewerState = !verdict.active ? "free" : verdict.entitlement.kind === "member" ? "member" : "trial";
+    const latest = ((subs.data as { status: string }[] | null) ?? [])[0] ?? null;
+    return { viewer, hasCustomer: !!customer.data, trialEligible: !subs.error && !latest, subStatus: latest?.status ?? null };
   } catch {
-    return { signedIn: false, active: false };
+    return { ...none, viewer: "unknown" };
   }
 }
 
+/**
+ * Membership (Broadcast): unlimited plans and no ads. With checkout on, the
+ * Member card starts a Stripe Checkout trial; with it off, invite codes are
+ * the way in. Money only moves through the signed Stripe webhook.
+ */
 export default async function MembershipPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ locale: string }>;
+  searchParams: Promise<{ checkout?: string }>;
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const t = await getTranslations("members");
+  const { checkout: returned } = await searchParams;
+  const t = await getTranslations("memberPage");
   const tm = await getTranslations("membership");
-  const { signedIn, active } = await readEntitlement();
+  const { viewer, hasCustomer, trialEligible, subStatus } = await readViewer();
+  const signedIn = viewer !== "anon" && viewer !== "unknown";
+  const checkout = checkoutEnabled();
+  const prices = displayPrices();
+  const signed = FREE_PLANS_ANON + SIGN_IN_BONUS;
+  const inviteHref = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("wasfun.lol invite request")}`;
 
-  const freeFeatures = t.raw("freeFeatures") as string[];
-  const memberFeatures = t.raw("memberFeatures") as string[];
-  const steps = [1, 2, 3].map((n) => ({
-    title: t(`step${n}Title`),
-    body: t(`step${n}Body`),
-  }));
-  const faqs = [1, 2, 3, 4].map((n) => ({ q: t(`faq${n}Q`), a: t(`faq${n}A`) }));
-  const inviteHref = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
-    "Mayhem Oracle invite request",
-  )}`;
+  const faqs: [string, string][] = [
+    [t("faqPlanQ"), t("faqPlanA", { free: FREE_PLANS_ANON, signed })],
+    ...(checkout
+      ? ([
+          [t("faqTrialQ"), t("faqTrialA", { days: TRIAL_DAYS })],
+          [t("faqCancelQ"), t("faqCancelA")],
+        ] as [string, string][])
+      : ([[t("faqSoonQ"), t("faqSoonA")]] as [string, string][])),
+    [t("faqDataQ"), t("faqDataA")],
+    [t("faqRiotQ"), t("faqRiotA")],
+  ];
 
   return (
-    <div className="mx-auto flex max-w-4xl flex-col gap-14 py-10">
-      {/* ─── Hero ─── */}
-      <section className="text-center">
-        <span className="inline-block rounded-full border border-amber-400/40 bg-amber-400/10 px-3 py-1 text-xs font-medium uppercase tracking-widest text-amber-300">
-          {t("eyebrow")}
-        </span>
-        <h1 className="mt-4 text-4xl font-bold tracking-tight sm:text-5xl">{t("title")}</h1>
-        <p className="mx-auto mt-4 max-w-2xl text-lg text-[var(--color-text-secondary)]">
-          {t("subtitle")}
-        </p>
-        <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <a
-            href="#access"
-            className="rounded-lg bg-amber-400/90 px-6 py-3 font-semibold text-black transition hover:bg-amber-300"
-          >
-            {t("ctaStart")}
-          </a>
-          <a
-            href={inviteHref}
-            className="rounded-lg border border-white/15 px-6 py-3 font-medium text-[var(--color-text-primary)] transition hover:bg-white/5"
-          >
-            {t("ctaInvite")}
-          </a>
+    <div className="pb-[72px]">
+      {returned === "success" && signedIn && (
+        <div role="status" className="mx-auto mt-8 max-w-[1100px] border border-[oklch(0.74_0.19_295_/_0.55)] bg-[var(--color-bg-card)] px-6 py-5">
+          <div className="bc-kicker">{subStatus === "trialing" ? t("successKicker") : subStatus === "active" ? t("successKickerPaid") : t("successKickerPending")}</div>
+          <div className="mt-2 font-display text-[40px] font-extrabold uppercase leading-[.9] text-[var(--color-text-primary)]">{t("successTitle")}</div>
+          <p className="mt-2 text-[15.5px] text-[var(--color-text-secondary)]">{viewer === "member" ? t("successBody") : t("successPending")}</p>
         </div>
+      )}
+      {returned === "cancel" && (
+        <p role="status" className="mx-auto mt-8 max-w-[1100px] text-[15px] text-[var(--color-text-secondary)]">
+          {t("cancelNote")}
+        </p>
+      )}
+
+      <section className="mx-auto max-w-[1100px] pt-[clamp(36px,6vw,72px)] text-center">
+        <div className="bc-kicker">{t("kicker")}</div>
+        <h1 className="mt-3 font-display text-[clamp(56px,9vw,116px)] font-extrabold uppercase leading-[.86] text-[var(--color-text-primary)]">
+          {t("title")}
+        </h1>
+        <p className="bc-lead mx-auto mt-[18px] max-w-[600px]">{t("lead", { free: FREE_PLANS_ANON, signed })}</p>
       </section>
 
-      {/* ─── Comparison ─── */}
-      <section>
-        <h2 className="mb-6 text-center text-2xl font-bold">{t("compareTitle")}</h2>
-        <div className="grid gap-4 sm:grid-cols-2">
-          {/* Free */}
-          <div className="glass-card flex flex-col gap-4 p-6">
-            <div>
-              <h3 className="text-lg font-semibold">{t("freeTitle")}</h3>
-              <p className="text-sm text-[var(--color-text-muted)]">{t("freePrice")}</p>
-            </div>
-            <ul className="flex flex-col gap-2.5 text-sm text-[var(--color-text-secondary)]">
-              {freeFeatures.map((f) => (
-                <li key={f} className="flex items-start gap-2">
-                  <span className="mt-0.5 text-[var(--color-neon-primary)]">✓</span>
-                  <span>{f}</span>
-                </li>
-              ))}
-            </ul>
+      <MembershipPricing
+        prices={prices}
+        checkout={checkout}
+        viewer={viewer}
+        trialDays={TRIAL_DAYS}
+        trialEligible={trialEligible}
+        freePlans={FREE_PLANS_ANON}
+        signedInPlans={signed}
+      />
+
+      <section className="mx-auto max-w-[1100px] pt-[18px]">
+        {viewer === "member" && hasCustomer && (
+          <div className="flex flex-wrap items-center gap-4 border-b border-[var(--color-border-default)] py-4">
+            <ManageBillingButton label={t("manageBilling")} errorLabel={t("errPortal")} />
+            <span className="text-sm text-[var(--color-text-muted)]">{t("manageNote")}</span>
           </div>
-          {/* Members */}
-          <div className="relative flex flex-col gap-4 rounded-[var(--radius-card)] border border-amber-400/30 bg-amber-400/[0.04] p-6">
-            <span className="absolute right-4 top-4 rounded-full border border-amber-400/40 bg-amber-400/10 px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-widest text-amber-300">
-              {t("memberBadge")}
-            </span>
-            <div>
-              <h3 className="text-lg font-semibold text-amber-200">{t("memberTitle")}</h3>
-              <p className="text-sm text-[var(--color-text-muted)]">{t("memberPrice")}</p>
+        )}
+
+        {(viewer === "free" || viewer === "anon") && (
+          <div id="code" className="scroll-mt-24 border-b border-[var(--color-border-default)] py-4">
+            <div className="bc-link text-[15px]">{t("codeTitle")}</div>
+            <div className="mt-3.5 max-w-md">
+              {viewer === "free" ? (
+                <RedeemForm
+                  copy={{
+                    redeemTitle: tm("redeemTitle"),
+                    redeemPlaceholder: tm("redeemPlaceholder"),
+                    redeemButton: tm("redeemButton"),
+                    redeemSuccess: tm("redeemSuccess"),
+                    redeemError: tm("redeemError"),
+                    redeemInvalidExpired: tm("redeemInvalidExpired"),
+                  }}
+                />
+              ) : (
+                <div className="flex flex-col items-start gap-2.5">
+                  <p className="text-[15px] text-[var(--color-text-secondary)]">{t("codeSignIn")}</p>
+                  <GoogleSignInButton next="/membership" label={t("signIn")} />
+                </div>
+              )}
+              <a href={inviteHref} className="mt-3 inline-block text-sm text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)]">
+                {t("requestInvite")}
+              </a>
             </div>
-            <ul className="flex flex-col gap-2.5 text-sm text-[var(--color-text-secondary)]">
-              {memberFeatures.map((f) => (
-                <li key={f} className="flex items-start gap-2">
-                  <span className="mt-0.5 text-amber-300">★</span>
-                  <span>{f}</span>
-                </li>
-              ))}
-            </ul>
           </div>
-        </div>
-      </section>
+        )}
 
-      {/* ─── How access works ─── */}
-      <section>
-        <h2 className="text-center text-2xl font-bold">{t("howTitle")}</h2>
-        <p className="mt-2 text-center text-sm text-[var(--color-text-muted)]">
-          {t("howSubtitle")}
-        </p>
-        <div className="mt-6 grid gap-4 sm:grid-cols-3">
-          {steps.map((step, i) => (
-            <div key={step.title} className="glass-card flex flex-col gap-2 p-5">
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-amber-400/15 text-sm font-bold text-amber-300">
-                {i + 1}
-              </span>
-              <h3 className="font-semibold">{step.title}</h3>
-              <p className="text-sm text-[var(--color-text-secondary)]">{step.body}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* ─── Access / redeem ─── */}
-      <section id="access" className="scroll-mt-24">
-        <div className="glass-card mx-auto flex max-w-xl flex-col gap-5 p-6">
-          {active ? (
-            <div className="flex flex-col items-center gap-3 text-center">
-              <p className="font-medium text-emerald-300">{t("activeNote")}</p>
-              <Link
-                href="/advisor"
-                className="rounded-lg bg-amber-400/90 px-5 py-2.5 font-semibold text-black transition hover:bg-amber-300"
-              >
-                {tm("advTitle")} →
-              </Link>
-            </div>
-          ) : signedIn ? (
-            <>
-              <p className="text-center text-sm text-[var(--color-text-secondary)]">
-                {t("signedInNote")}
-              </p>
-              <RedeemForm
-                copy={{
-                  redeemTitle: tm("redeemTitle"),
-                  redeemPlaceholder: tm("redeemPlaceholder"),
-                  redeemButton: tm("redeemButton"),
-                  redeemSuccess: tm("redeemSuccess"),
-                  redeemError: tm("redeemError"),
-                  redeemInvalidExpired: tm("redeemInvalidExpired"),
-                }}
-              />
-            </>
-          ) : (
-            <div className="flex flex-col items-center gap-4 text-center">
-              <p className="text-sm text-[var(--color-text-secondary)]">{t("howSubtitle")}</p>
-              <GoogleSignInButton next="/membership" label={t("signInCta")} />
-            </div>
-          )}
-        </div>
-      </section>
-
-      {/* ─── Invite request ─── */}
-      <section className="rounded-[var(--radius-card)] border border-white/10 bg-white/[0.02] p-6 text-center">
-        <h2 className="text-lg font-semibold">{t("inviteTitle")}</h2>
-        <p className="mx-auto mt-2 max-w-md text-sm text-[var(--color-text-secondary)]">
-          {t("inviteBody")}
-        </p>
-        <a
-          href={inviteHref}
-          className="mt-4 inline-block rounded-lg border border-amber-400/40 px-5 py-2.5 text-sm font-medium text-amber-300 transition hover:bg-amber-400/10"
-        >
-          {t("inviteCta")}
-        </a>
-      </section>
-
-      {/* ─── FAQ ─── */}
-      <section>
-        <h2 className="mb-5 text-center text-2xl font-bold">{t("faqTitle")}</h2>
-        <div className="mx-auto flex max-w-2xl flex-col gap-3">
-          {faqs.map((faq) => (
-            <details
-              key={faq.q}
-              className="group rounded-[var(--radius-card)] border border-white/10 bg-white/[0.02] p-4"
-            >
-              <summary className="cursor-pointer list-none font-medium text-[var(--color-text-primary)] marker:hidden">
-                <span className="flex items-center justify-between gap-3">
-                  {faq.q}
-                  <span className="text-[var(--color-text-muted)] transition group-open:rotate-45">
-                    +
-                  </span>
-                </span>
+        <h2 className="mb-2 mt-11 font-display text-[34px] font-extrabold uppercase leading-none text-[var(--color-text-primary)]">{t("faqTitle")}</h2>
+        <div className="border-t border-[var(--color-border-default)]">
+          {faqs.map(([q, a]) => (
+            <details key={q} className="group border-b border-[var(--color-border-default)]">
+              <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between font-display text-[19px] font-bold uppercase leading-[1.2] text-[var(--color-text-primary)] marker:hidden">
+                {q}
+                <span className="text-[var(--color-text-muted)] group-open:hidden">+</span>
+                <span className="hidden text-[var(--color-text-muted)] group-open:inline">−</span>
               </summary>
-              <p className="mt-3 text-sm leading-relaxed text-[var(--color-text-secondary)]">
-                {faq.a}
-              </p>
+              <p className="pb-[18px] pt-1 text-[15.5px] leading-[1.55] text-[var(--color-text-secondary)]">{a}</p>
             </details>
           ))}
         </div>

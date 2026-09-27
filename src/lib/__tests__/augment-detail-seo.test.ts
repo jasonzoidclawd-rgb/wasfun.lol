@@ -44,7 +44,7 @@ describe("augment detail structured data", () => {
       inLanguage: "zh-TW",
     });
     expect((breadcrumb?.itemListElement as Record<string, unknown>[]).map((item) => item.name)).toEqual([
-      "Mayhem Oracle",
+      "wasfun.lol",
       "增幅",
       "坦克引擎",
     ]);

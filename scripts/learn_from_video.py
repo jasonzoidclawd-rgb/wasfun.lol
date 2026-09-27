@@ -1,5 +1,5 @@
 """
-Mayhem Oracle — Video Knowledge Pipeline
+wasfun.lol — Video Knowledge Pipeline
 =========================================
 Extracts game mechanics knowledge from YouTube video transcripts.
 No API keys required. Uses youtube-transcript-api (free, no auth).

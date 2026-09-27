@@ -1,13 +1,13 @@
 {
-  "patch": "26.18",
-  "scraped_at": "2026-09-22T23:55:51.915168+00:00",
+  "patch": "26.19",
+  "scraped_at": "2026-09-27T21:48:28.917646+00:00",
   "champions": [
     {
       "slug": "yasuo",
       "name": "Yasuo",
       "tier": "S+",
       "rank": 1,
-      "win_rate": 56.98,
+      "win_rate": 57.23,
       "pick_rate": null,
       "tags": [
         "fighter",
@@ -47,11 +47,52 @@
       "id": "157"
     },
     {
+      "slug": "aurelionsol",
+      "name": "Aurelion Sol",
+      "tier": "S+",
+      "rank": 2,
+      "win_rate": 54.67,
+      "pick_rate": null,
+      "tags": [
+        "mage"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/136.png",
+      "baseStats": {
+        "baseHP": 600,
+        "hpGrowth": 90,
+        "baseArmor": 22,
+        "armorGrowth": 4,
+        "baseMR": 30,
+        "mrGrowth": 1.3,
+        "baseAD": 58,
+        "adGrowth": 3.2,
+        "baseAS": 0.625,
+        "asGrowth": 1.5,
+        "attackRange": 550,
+        "moveSpeed": 340,
+        "baseMP": 530,
+        "mpGrowth": 40,
+        "baseHPRegen": 5.5,
+        "hpRegenGrowth": 0.55
+      },
+      "kit_tags": [
+        "ability",
+        "cc",
+        "haste",
+        "movement"
+      ],
+      "name_zh_TW": "翱銳龍獸",
+      "name_zh_CN": "铸星龙王",
+      "name_ja": "オレリオン・ソル",
+      "name_ko": "아우렐리온 솔",
+      "id": "136"
+    },
+    {
       "slug": "teemo",
       "name": "Teemo",
       "tier": "S+",
-      "rank": 2,
-      "win_rate": 53.49,
+      "rank": 3,
+      "win_rate": 53.68,
       "pick_rate": null,
       "tags": [
         "marksman",
@@ -93,8 +134,8 @@
       "slug": "tahmkench",
       "name": "Tahm Kench",
       "tier": "S+",
-      "rank": 3,
-      "win_rate": 52.47,
+      "rank": 4,
+      "win_rate": 52.5,
       "pick_rate": null,
       "tags": [
         "tank",
@@ -133,52 +174,11 @@
       "id": "223"
     },
     {
-      "slug": "aurelionsol",
-      "name": "Aurelion Sol",
-      "tier": "S+",
-      "rank": 4,
-      "win_rate": 54.34,
-      "pick_rate": null,
-      "tags": [
-        "mage"
-      ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/136.png",
-      "baseStats": {
-        "baseHP": 600,
-        "hpGrowth": 90,
-        "baseArmor": 22,
-        "armorGrowth": 4,
-        "baseMR": 30,
-        "mrGrowth": 1.3,
-        "baseAD": 58,
-        "adGrowth": 3.2,
-        "baseAS": 0.625,
-        "asGrowth": 1.5,
-        "attackRange": 550,
-        "moveSpeed": 340,
-        "baseMP": 530,
-        "mpGrowth": 40,
-        "baseHPRegen": 5.5,
-        "hpRegenGrowth": 0.55
-      },
-      "kit_tags": [
-        "ability",
-        "cc",
-        "haste",
-        "movement"
-      ],
-      "name_zh_TW": "翱銳龍獸",
-      "name_zh_CN": "铸星龙王",
-      "name_ja": "オレリオン・ソル",
-      "name_ko": "아우렐리온 솔",
-      "id": "136"
-    },
-    {
       "slug": "twistedfate",
       "name": "Twisted Fate",
       "tier": "S+",
       "rank": 5,
-      "win_rate": 56.24,
+      "win_rate": 56.01,
       "pick_rate": null,
       "tags": [
         "mage",
@@ -222,7 +222,7 @@
       "name": "Caitlyn",
       "tier": "S+",
       "rank": 6,
-      "win_rate": 52.79,
+      "win_rate": 52.94,
       "pick_rate": null,
       "tags": [
         "marksman"
@@ -264,7 +264,7 @@
       "name": "Morgana",
       "tier": "S+",
       "rank": 7,
-      "win_rate": 55.27,
+      "win_rate": 55.48,
       "pick_rate": null,
       "tags": [
         "support",
@@ -304,11 +304,97 @@
       "id": "25"
     },
     {
+      "slug": "lillia",
+      "name": "Lillia",
+      "tier": "S",
+      "rank": 8,
+      "win_rate": 56.48,
+      "pick_rate": null,
+      "tags": [
+        "fighter",
+        "mage"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/876.png",
+      "baseStats": {
+        "baseHP": 605,
+        "hpGrowth": 105,
+        "baseArmor": 24,
+        "armorGrowth": 4.5,
+        "baseMR": 32,
+        "mrGrowth": 1.55,
+        "baseAD": 61,
+        "adGrowth": 3.1,
+        "baseAS": 0.625,
+        "asGrowth": 2.7,
+        "attackRange": 325,
+        "moveSpeed": 330,
+        "baseMP": 410,
+        "mpGrowth": 50,
+        "baseHPRegen": 2.5,
+        "hpRegenGrowth": 0.55
+      },
+      "kit_tags": [
+        "ability",
+        "cc",
+        "dot",
+        "haste",
+        "movement"
+      ],
+      "name_zh_TW": "莉莉亞",
+      "name_zh_CN": "含羞蓓蕾",
+      "name_ja": "リリア",
+      "name_ko": "릴리아",
+      "id": "876"
+    },
+    {
+      "slug": "masteryi",
+      "name": "Master Yi",
+      "tier": "S",
+      "rank": 9,
+      "win_rate": 54.5,
+      "pick_rate": null,
+      "tags": [
+        "fighter",
+        "assassin"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/11.png",
+      "baseStats": {
+        "baseHP": 640,
+        "hpGrowth": 105,
+        "baseArmor": 33,
+        "armorGrowth": 5,
+        "baseMR": 32,
+        "mrGrowth": 2.05,
+        "baseAD": 65,
+        "adGrowth": 2.5,
+        "baseAS": 0.679,
+        "asGrowth": 2.5,
+        "attackRange": 175,
+        "moveSpeed": 355,
+        "baseMP": 251,
+        "mpGrowth": 42,
+        "baseHPRegen": 7.5,
+        "hpRegenGrowth": 0.65
+      },
+      "kit_tags": [
+        "attack",
+        "crit",
+        "dot",
+        "movement",
+        "on_hit"
+      ],
+      "name_zh_TW": "易大師",
+      "name_zh_CN": "无极剑圣",
+      "name_ja": "マスター・イー",
+      "name_ko": "마스터 이",
+      "id": "11"
+    },
+    {
       "slug": "hecarim",
       "name": "Hecarim",
       "tier": "S",
-      "rank": 8,
-      "win_rate": 55.99,
+      "rank": 10,
+      "win_rate": 55.89,
       "pick_rate": null,
       "tags": [
         "fighter",
@@ -348,137 +434,11 @@
       "id": "120"
     },
     {
-      "slug": "lillia",
-      "name": "Lillia",
-      "tier": "S",
-      "rank": 9,
-      "win_rate": 55.87,
-      "pick_rate": null,
-      "tags": [
-        "fighter",
-        "mage"
-      ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/876.png",
-      "baseStats": {
-        "baseHP": 605,
-        "hpGrowth": 105,
-        "baseArmor": 22,
-        "armorGrowth": 4.5,
-        "baseMR": 32,
-        "mrGrowth": 1.55,
-        "baseAD": 61,
-        "adGrowth": 3.1,
-        "baseAS": 0.625,
-        "asGrowth": 2.7,
-        "attackRange": 325,
-        "moveSpeed": 330,
-        "baseMP": 410,
-        "mpGrowth": 50,
-        "baseHPRegen": 2.5,
-        "hpRegenGrowth": 0.55
-      },
-      "kit_tags": [
-        "ability",
-        "cc",
-        "dot",
-        "haste",
-        "movement"
-      ],
-      "name_zh_TW": "莉莉亞",
-      "name_zh_CN": "含羞蓓蕾",
-      "name_ja": "リリア",
-      "name_ko": "릴리아",
-      "id": "876"
-    },
-    {
-      "slug": "brand",
-      "name": "Brand",
-      "tier": "S",
-      "rank": 10,
-      "win_rate": 51.82,
-      "pick_rate": null,
-      "tags": [
-        "mage",
-        "support"
-      ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/63.png",
-      "baseStats": {
-        "baseHP": 570,
-        "hpGrowth": 105,
-        "baseArmor": 24,
-        "armorGrowth": 4.2,
-        "baseMR": 30,
-        "mrGrowth": 1.3,
-        "baseAD": 57,
-        "adGrowth": 3,
-        "baseAS": 0.681,
-        "asGrowth": 2,
-        "attackRange": 550,
-        "moveSpeed": 340,
-        "baseMP": 469,
-        "mpGrowth": 21,
-        "baseHPRegen": 5.5,
-        "hpRegenGrowth": 0.55
-      },
-      "kit_tags": [
-        "ability",
-        "cc",
-        "dot",
-        "haste"
-      ],
-      "name_zh_TW": "布蘭德",
-      "name_zh_CN": "复仇焰魂",
-      "name_ja": "ブランド",
-      "name_ko": "브랜드",
-      "id": "63"
-    },
-    {
-      "slug": "kayn",
-      "name": "Kayn",
-      "tier": "S",
-      "rank": 11,
-      "win_rate": 54.59,
-      "pick_rate": null,
-      "tags": [
-        "fighter",
-        "assassin"
-      ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/141.png",
-      "baseStats": {
-        "baseHP": 655,
-        "hpGrowth": 103,
-        "baseArmor": 38,
-        "armorGrowth": 4.5,
-        "baseMR": 32,
-        "mrGrowth": 2.05,
-        "baseAD": 68,
-        "adGrowth": 3.3,
-        "baseAS": 0.669,
-        "asGrowth": 2.7,
-        "attackRange": 175,
-        "moveSpeed": 340,
-        "baseMP": 410,
-        "mpGrowth": 50,
-        "baseHPRegen": 8,
-        "hpRegenGrowth": 0.75
-      },
-      "kit_tags": [
-        "attack",
-        "heal_shield",
-        "movement"
-      ],
-      "name_zh_TW": "慨影",
-      "name_zh_CN": "影流之镰",
-      "name_ja": "ケイン",
-      "name_ko": "케인",
-      "id": "141"
-    },
-    {
       "slug": "yone",
       "name": "Yone",
       "tier": "S",
-      "rank": 12,
-      "win_rate": 55.7,
+      "rank": 11,
+      "win_rate": 55.96,
       "pick_rate": null,
       "tags": [
         "fighter",
@@ -518,54 +478,53 @@
       "id": "777"
     },
     {
-      "slug": "masteryi",
-      "name": "Master Yi",
+      "slug": "brand",
+      "name": "Brand",
       "tier": "S",
-      "rank": 13,
-      "win_rate": 53.25,
+      "rank": 12,
+      "win_rate": 51.95,
       "pick_rate": null,
       "tags": [
-        "fighter",
-        "assassin"
+        "mage",
+        "support"
       ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/11.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/63.png",
       "baseStats": {
-        "baseHP": 640,
+        "baseHP": 570,
         "hpGrowth": 105,
-        "baseArmor": 33,
-        "armorGrowth": 5,
-        "baseMR": 32,
-        "mrGrowth": 2.05,
-        "baseAD": 65,
-        "adGrowth": 2.5,
-        "baseAS": 0.679,
-        "asGrowth": 2.5,
-        "attackRange": 175,
-        "moveSpeed": 355,
-        "baseMP": 251,
-        "mpGrowth": 42,
-        "baseHPRegen": 7.5,
-        "hpRegenGrowth": 0.65
+        "baseArmor": 24,
+        "armorGrowth": 4.2,
+        "baseMR": 30,
+        "mrGrowth": 1.3,
+        "baseAD": 57,
+        "adGrowth": 3,
+        "baseAS": 0.681,
+        "asGrowth": 2,
+        "attackRange": 550,
+        "moveSpeed": 340,
+        "baseMP": 469,
+        "mpGrowth": 21,
+        "baseHPRegen": 5.5,
+        "hpRegenGrowth": 0.55
       },
       "kit_tags": [
-        "attack",
-        "crit",
+        "ability",
+        "cc",
         "dot",
-        "movement",
-        "on_hit"
+        "haste"
       ],
-      "name_zh_TW": "易大師",
-      "name_zh_CN": "无极剑圣",
-      "name_ja": "マスター・イー",
-      "name_ko": "마스터 이",
-      "id": "11"
+      "name_zh_TW": "布蘭德",
+      "name_zh_CN": "复仇焰魂",
+      "name_ja": "ブランド",
+      "name_ko": "브랜드",
+      "id": "63"
     },
     {
       "slug": "sett",
       "name": "Sett",
       "tier": "S",
-      "rank": 14,
-      "win_rate": 51.99,
+      "rank": 13,
+      "win_rate": 52.12,
       "pick_rate": null,
       "tags": [
         "fighter",
@@ -605,11 +564,52 @@
       "id": "875"
     },
     {
+      "slug": "kayn",
+      "name": "Kayn",
+      "tier": "S",
+      "rank": 14,
+      "win_rate": 54.91,
+      "pick_rate": null,
+      "tags": [
+        "fighter",
+        "assassin"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/141.png",
+      "baseStats": {
+        "baseHP": 655,
+        "hpGrowth": 103,
+        "baseArmor": 38,
+        "armorGrowth": 4.5,
+        "baseMR": 32,
+        "mrGrowth": 2.05,
+        "baseAD": 68,
+        "adGrowth": 3.3,
+        "baseAS": 0.669,
+        "asGrowth": 2.7,
+        "attackRange": 175,
+        "moveSpeed": 340,
+        "baseMP": 410,
+        "mpGrowth": 50,
+        "baseHPRegen": 8,
+        "hpRegenGrowth": 0.75
+      },
+      "kit_tags": [
+        "attack",
+        "heal_shield",
+        "movement"
+      ],
+      "name_zh_TW": "慨影",
+      "name_zh_CN": "影流之镰",
+      "name_ja": "ケイン",
+      "name_ko": "케인",
+      "id": "141"
+    },
+    {
       "slug": "graves",
       "name": "Graves",
       "tier": "S",
       "rank": 15,
-      "win_rate": 52.15,
+      "win_rate": 52.1,
       "pick_rate": null,
       "tags": [
         "marksman"
@@ -650,7 +650,7 @@
       "name": "Ryze",
       "tier": "S",
       "rank": 16,
-      "win_rate": 52.64,
+      "win_rate": 52.08,
       "pick_rate": null,
       "tags": [
         "mage"
@@ -660,7 +660,7 @@
         "baseHP": 620,
         "hpGrowth": 124,
         "baseArmor": 22,
-        "armorGrowth": 4.2,
+        "armorGrowth": 4.7,
         "baseMR": 32,
         "mrGrowth": 1.3,
         "baseAD": 55,
@@ -687,54 +687,11 @@
       "id": "13"
     },
     {
-      "slug": "vayne",
-      "name": "Vayne",
-      "tier": "S",
-      "rank": 17,
-      "win_rate": 51.95,
-      "pick_rate": null,
-      "tags": [
-        "marksman",
-        "assassin"
-      ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/67.png",
-      "baseStats": {
-        "baseHP": 580,
-        "hpGrowth": 98,
-        "baseArmor": 23,
-        "armorGrowth": 4.6,
-        "baseMR": 33,
-        "mrGrowth": 1.1,
-        "baseAD": 60,
-        "adGrowth": 2.35,
-        "baseAS": 0.658,
-        "asGrowth": 2.8,
-        "attackRange": 550,
-        "moveSpeed": 330,
-        "baseMP": 232,
-        "mpGrowth": 35,
-        "baseHPRegen": 4,
-        "hpRegenGrowth": 0.5
-      },
-      "kit_tags": [
-        "attack",
-        "cc",
-        "crit",
-        "movement",
-        "on_hit"
-      ],
-      "name_zh_TW": "汎",
-      "name_zh_CN": "暗夜猎手",
-      "name_ja": "ヴェイン",
-      "name_ko": "베인",
-      "id": "67"
-    },
-    {
       "slug": "missfortune",
       "name": "Miss Fortune",
       "tier": "S",
-      "rank": 18,
-      "win_rate": 50.8,
+      "rank": 17,
+      "win_rate": 50.91,
       "pick_rate": null,
       "tags": [
         "marksman",
@@ -774,11 +731,54 @@
       "id": "21"
     },
     {
+      "slug": "vayne",
+      "name": "Vayne",
+      "tier": "S",
+      "rank": 18,
+      "win_rate": 51.76,
+      "pick_rate": null,
+      "tags": [
+        "marksman",
+        "assassin"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/67.png",
+      "baseStats": {
+        "baseHP": 580,
+        "hpGrowth": 98,
+        "baseArmor": 23,
+        "armorGrowth": 4.6,
+        "baseMR": 33,
+        "mrGrowth": 1.1,
+        "baseAD": 60,
+        "adGrowth": 2.35,
+        "baseAS": 0.658,
+        "asGrowth": 2.8,
+        "attackRange": 550,
+        "moveSpeed": 330,
+        "baseMP": 232,
+        "mpGrowth": 35,
+        "baseHPRegen": 4,
+        "hpRegenGrowth": 0.5
+      },
+      "kit_tags": [
+        "attack",
+        "cc",
+        "crit",
+        "movement",
+        "on_hit"
+      ],
+      "name_zh_TW": "汎",
+      "name_zh_CN": "暗夜猎手",
+      "name_ja": "ヴェイン",
+      "name_ko": "베인",
+      "id": "67"
+    },
+    {
       "slug": "seraphine",
       "name": "Seraphine",
       "tier": "S",
       "rank": 19,
-      "win_rate": 53.8,
+      "win_rate": 53.78,
       "pick_rate": null,
       "tags": [
         "support",
@@ -816,53 +816,11 @@
       "id": "147"
     },
     {
-      "slug": "jinx",
-      "name": "Jinx",
-      "tier": "S",
-      "rank": 20,
-      "win_rate": 51.82,
-      "pick_rate": null,
-      "tags": [
-        "marksman"
-      ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/222.png",
-      "baseStats": {
-        "baseHP": 630,
-        "hpGrowth": 105,
-        "baseArmor": 26,
-        "armorGrowth": 4.2,
-        "baseMR": 33,
-        "mrGrowth": 1.1,
-        "baseAD": 59,
-        "adGrowth": 3.25,
-        "baseAS": 0.625,
-        "asGrowth": 1,
-        "attackRange": 525,
-        "moveSpeed": 325,
-        "baseMP": 260,
-        "mpGrowth": 50,
-        "baseHPRegen": 3.75,
-        "hpRegenGrowth": 0.5
-      },
-      "kit_tags": [
-        "attack",
-        "cc",
-        "crit",
-        "movement",
-        "on_hit"
-      ],
-      "name_zh_TW": "吉茵珂絲",
-      "name_zh_CN": "暴走萝莉",
-      "name_ja": "ジンクス",
-      "name_ko": "징크스",
-      "id": "222"
-    },
-    {
       "slug": "yunara",
       "name": "Yunara",
       "tier": "S",
-      "rank": 21,
-      "win_rate": 52.92,
+      "rank": 20,
+      "win_rate": 52.83,
       "pick_rate": null,
       "tags": [
         "marksman"
@@ -903,8 +861,8 @@
       "slug": "kayle",
       "name": "Kayle",
       "tier": "S",
-      "rank": 22,
-      "win_rate": 54.88,
+      "rank": 21,
+      "win_rate": 54.53,
       "pick_rate": null,
       "tags": [
         "marksman",
@@ -944,54 +902,97 @@
       "id": "10"
     },
     {
-      "slug": "smolder",
-      "name": "Smolder",
+      "slug": "jinx",
+      "name": "Jinx",
       "tier": "S",
-      "rank": 23,
-      "win_rate": 50.68,
+      "rank": 22,
+      "win_rate": 51.64,
       "pick_rate": null,
       "tags": [
-        "marksman",
-        "mage"
+        "marksman"
       ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/901.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/222.png",
       "baseStats": {
-        "baseHP": 575,
-        "hpGrowth": 100,
-        "baseArmor": 24,
-        "armorGrowth": 4,
+        "baseHP": 630,
+        "hpGrowth": 105,
+        "baseArmor": 26,
+        "armorGrowth": 4.2,
         "baseMR": 33,
         "mrGrowth": 1.1,
-        "baseAD": 58,
-        "adGrowth": 2.3,
-        "baseAS": 0.638,
-        "asGrowth": 4,
-        "attackRange": 550,
-        "moveSpeed": 330,
-        "baseMP": 300,
-        "mpGrowth": 40,
+        "baseAD": 59,
+        "adGrowth": 3.25,
+        "baseAS": 0.625,
+        "asGrowth": 1,
+        "attackRange": 525,
+        "moveSpeed": 325,
+        "baseMP": 260,
+        "mpGrowth": 50,
         "baseHPRegen": 3.75,
-        "hpRegenGrowth": 0.6
+        "hpRegenGrowth": 0.5
       },
       "kit_tags": [
-        "ability",
         "attack",
+        "cc",
         "crit",
-        "dot",
-        "haste"
+        "movement",
+        "on_hit"
       ],
-      "name_zh_TW": "史矛德",
-      "name_zh_CN": "炽炎雏龙",
-      "name_ja": "スモルダー",
-      "name_ko": "스몰더",
-      "id": "901"
+      "name_zh_TW": "吉茵珂絲",
+      "name_zh_CN": "暴走萝莉",
+      "name_ja": "ジンクス",
+      "name_ko": "징크스",
+      "id": "222"
+    },
+    {
+      "slug": "trundle",
+      "name": "Trundle",
+      "tier": "S",
+      "rank": 23,
+      "win_rate": 50.2,
+      "pick_rate": null,
+      "tags": [
+        "fighter",
+        "tank"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/48.png",
+      "baseStats": {
+        "baseHP": 650,
+        "hpGrowth": 110,
+        "baseArmor": 37,
+        "armorGrowth": 4.5,
+        "baseMR": 32,
+        "mrGrowth": 2.05,
+        "baseAD": 68,
+        "adGrowth": 4.5,
+        "baseAS": 0.67,
+        "asGrowth": 2.9,
+        "attackRange": 175,
+        "moveSpeed": 350,
+        "baseMP": 340,
+        "mpGrowth": 45,
+        "baseHPRegen": 6,
+        "hpRegenGrowth": 0.75
+      },
+      "kit_tags": [
+        "attack",
+        "cc",
+        "dot",
+        "heal_shield",
+        "on_hit",
+        "tank"
+      ],
+      "name_zh_TW": "特朗德",
+      "name_zh_CN": "巨魔之王",
+      "name_ja": "トランドル",
+      "name_ko": "트런들",
+      "id": "48"
     },
     {
       "slug": "xinzhao",
       "name": "Xin Zhao",
       "tier": "S",
       "rank": 24,
-      "win_rate": 53.07,
+      "win_rate": 52.98,
       "pick_rate": null,
       "tags": [
         "fighter",
@@ -1032,55 +1033,54 @@
       "id": "5"
     },
     {
-      "slug": "trundle",
-      "name": "Trundle",
+      "slug": "smolder",
+      "name": "Smolder",
       "tier": "S",
       "rank": 25,
-      "win_rate": 49.99,
+      "win_rate": 50.61,
       "pick_rate": null,
       "tags": [
-        "fighter",
-        "tank"
+        "marksman",
+        "mage"
       ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/48.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/901.png",
       "baseStats": {
-        "baseHP": 650,
-        "hpGrowth": 110,
-        "baseArmor": 37,
-        "armorGrowth": 4.5,
-        "baseMR": 32,
-        "mrGrowth": 2.05,
-        "baseAD": 68,
-        "adGrowth": 4.5,
-        "baseAS": 0.67,
-        "asGrowth": 2.9,
-        "attackRange": 175,
-        "moveSpeed": 350,
-        "baseMP": 340,
-        "mpGrowth": 45,
-        "baseHPRegen": 6,
-        "hpRegenGrowth": 0.75
+        "baseHP": 575,
+        "hpGrowth": 100,
+        "baseArmor": 24,
+        "armorGrowth": 4,
+        "baseMR": 33,
+        "mrGrowth": 1.1,
+        "baseAD": 58,
+        "adGrowth": 2.3,
+        "baseAS": 0.638,
+        "asGrowth": 4,
+        "attackRange": 550,
+        "moveSpeed": 330,
+        "baseMP": 300,
+        "mpGrowth": 40,
+        "baseHPRegen": 3.75,
+        "hpRegenGrowth": 0.6
       },
       "kit_tags": [
+        "ability",
         "attack",
-        "cc",
+        "crit",
         "dot",
-        "heal_shield",
-        "on_hit",
-        "tank"
+        "haste"
       ],
-      "name_zh_TW": "特朗德",
-      "name_zh_CN": "巨魔之王",
-      "name_ja": "トランドル",
-      "name_ko": "트런들",
-      "id": "48"
+      "name_zh_TW": "史矛德",
+      "name_zh_CN": "炽炎雏龙",
+      "name_ja": "スモルダー",
+      "name_ko": "스몰더",
+      "id": "901"
     },
     {
       "slug": "lucian",
       "name": "Lucian",
       "tier": "S",
       "rank": 26,
-      "win_rate": 49.73,
+      "win_rate": 49.81,
       "pick_rate": null,
       "tags": [
         "marksman",
@@ -1123,7 +1123,7 @@
       "name": "Singed",
       "tier": "A",
       "rank": 27,
-      "win_rate": 51.67,
+      "win_rate": 51.74,
       "pick_rate": null,
       "tags": [
         "tank",
@@ -1166,7 +1166,7 @@
       "name": "Ekko",
       "tier": "A",
       "rank": 28,
-      "win_rate": 53.82,
+      "win_rate": 53.74,
       "pick_rate": null,
       "tags": [
         "assassin",
@@ -1209,7 +1209,7 @@
       "name": "Gangplank",
       "tier": "A",
       "rank": 29,
-      "win_rate": 51.31,
+      "win_rate": 51.09,
       "pick_rate": null,
       "tags": [
         "fighter"
@@ -1246,51 +1246,11 @@
       "id": "41"
     },
     {
-      "slug": "hwei",
-      "name": "Hwei",
-      "tier": "A",
-      "rank": 30,
-      "win_rate": 54.37,
-      "pick_rate": null,
-      "tags": [
-        "mage",
-        "support"
-      ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/910.png",
-      "baseStats": {
-        "baseHP": 580,
-        "hpGrowth": 109,
-        "baseArmor": 21,
-        "armorGrowth": 4.7,
-        "baseMR": 30,
-        "mrGrowth": 1.3,
-        "baseAD": 54,
-        "adGrowth": 3.3,
-        "baseAS": 0.69,
-        "asGrowth": 2.5,
-        "attackRange": 550,
-        "moveSpeed": 330,
-        "baseMP": 480,
-        "mpGrowth": 30,
-        "baseHPRegen": 5.5,
-        "hpRegenGrowth": 0.55
-      },
-      "kit_tags": [
-        "ability",
-        "haste"
-      ],
-      "name_zh_TW": "赫威",
-      "name_zh_CN": "异画师",
-      "name_ja": "フェイ",
-      "name_ko": "흐웨이",
-      "id": "910"
-    },
-    {
       "slug": "aurora",
       "name": "Aurora",
       "tier": "A",
-      "rank": 31,
-      "win_rate": 51.68,
+      "rank": 30,
+      "win_rate": 51.98,
       "pick_rate": null,
       "tags": [
         "mage",
@@ -1329,51 +1289,51 @@
       "id": "893"
     },
     {
-      "slug": "zed",
-      "name": "Zed",
+      "slug": "hwei",
+      "name": "Hwei",
       "tier": "A",
-      "rank": 32,
-      "win_rate": 49.79,
+      "rank": 31,
+      "win_rate": 54.32,
       "pick_rate": null,
       "tags": [
-        "assassin"
+        "mage",
+        "support"
       ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/238.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/910.png",
       "baseStats": {
-        "baseHP": 654,
-        "hpGrowth": 99,
-        "baseArmor": 32,
+        "baseHP": 580,
+        "hpGrowth": 109,
+        "baseArmor": 21,
         "armorGrowth": 4.7,
-        "baseMR": 29,
-        "mrGrowth": 2.05,
-        "baseAD": 63,
-        "adGrowth": 3.4,
-        "baseAS": 0.651,
-        "asGrowth": 3.3,
-        "attackRange": 125,
-        "moveSpeed": 345,
-        "baseMP": 200,
-        "mpGrowth": 0,
-        "baseHPRegen": 7,
-        "hpRegenGrowth": 0.65
+        "baseMR": 30,
+        "mrGrowth": 1.3,
+        "baseAD": 54,
+        "adGrowth": 3.3,
+        "baseAS": 0.69,
+        "asGrowth": 2.5,
+        "attackRange": 550,
+        "moveSpeed": 330,
+        "baseMP": 480,
+        "mpGrowth": 30,
+        "baseHPRegen": 5.5,
+        "hpRegenGrowth": 0.55
       },
       "kit_tags": [
-        "attack",
-        "movement",
-        "on_hit"
+        "ability",
+        "haste"
       ],
-      "name_zh_TW": "劫",
-      "name_zh_CN": "影流之主",
-      "name_ja": "ゼド",
-      "name_ko": "제드",
-      "id": "238"
+      "name_zh_TW": "赫威",
+      "name_zh_CN": "异画师",
+      "name_ja": "フェイ",
+      "name_ko": "흐웨이",
+      "id": "910"
     },
     {
       "slug": "jhin",
       "name": "Jhin",
       "tier": "A",
-      "rank": 33,
-      "win_rate": 48.78,
+      "rank": 32,
+      "win_rate": 48.95,
       "pick_rate": null,
       "tags": [
         "marksman",
@@ -1412,52 +1372,51 @@
       "id": "202"
     },
     {
-      "slug": "sion",
-      "name": "Sion",
+      "slug": "malzahar",
+      "name": "Malzahar",
       "tier": "A",
-      "rank": 34,
-      "win_rate": 50.58,
+      "rank": 33,
+      "win_rate": 51.49,
       "pick_rate": null,
       "tags": [
-        "tank",
-        "fighter"
+        "mage"
       ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/14.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/90.png",
       "baseStats": {
-        "baseHP": 655,
-        "hpGrowth": 87,
-        "baseArmor": 36,
-        "armorGrowth": 4.2,
-        "baseMR": 32,
-        "mrGrowth": 2.05,
-        "baseAD": 68,
-        "adGrowth": 4,
-        "baseAS": 0.679,
-        "asGrowth": 1.3,
-        "attackRange": 175,
-        "moveSpeed": 345,
-        "baseMP": 400,
-        "mpGrowth": 52,
-        "baseHPRegen": 9,
-        "hpRegenGrowth": 0.8
+        "baseHP": 580,
+        "hpGrowth": 101,
+        "baseArmor": 18,
+        "armorGrowth": 4.7,
+        "baseMR": 30,
+        "mrGrowth": 1.3,
+        "baseAD": 55,
+        "adGrowth": 3,
+        "baseAS": 0.625,
+        "asGrowth": 1.5,
+        "attackRange": 500,
+        "moveSpeed": 335,
+        "baseMP": 375,
+        "mpGrowth": 28,
+        "baseHPRegen": 6,
+        "hpRegenGrowth": 0.6
       },
       "kit_tags": [
-        "attack",
+        "ability",
         "cc",
-        "heal_shield",
-        "tank"
+        "dot",
+        "haste"
       ],
-      "name_zh_TW": "賽恩",
-      "name_zh_CN": "亡灵战神",
-      "name_ja": "サイオン",
-      "name_ko": "사이온",
-      "id": "14"
+      "name_zh_TW": "馬爾札哈",
+      "name_zh_CN": "虚空先知",
+      "name_ja": "マルザハール",
+      "name_ko": "말자하",
+      "id": "90"
     },
     {
       "slug": "drmundo",
       "name": "Dr. Mundo",
       "tier": "A",
-      "rank": 35,
+      "rank": 34,
       "win_rate": 49.21,
       "pick_rate": null,
       "tags": [
@@ -1497,11 +1456,93 @@
       "id": "36"
     },
     {
+      "slug": "zed",
+      "name": "Zed",
+      "tier": "A",
+      "rank": 35,
+      "win_rate": 49.79,
+      "pick_rate": null,
+      "tags": [
+        "assassin"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/238.png",
+      "baseStats": {
+        "baseHP": 654,
+        "hpGrowth": 99,
+        "baseArmor": 32,
+        "armorGrowth": 4.7,
+        "baseMR": 29,
+        "mrGrowth": 2.05,
+        "baseAD": 63,
+        "adGrowth": 3.4,
+        "baseAS": 0.651,
+        "asGrowth": 3.3,
+        "attackRange": 125,
+        "moveSpeed": 345,
+        "baseMP": 200,
+        "mpGrowth": 0,
+        "baseHPRegen": 7,
+        "hpRegenGrowth": 0.65
+      },
+      "kit_tags": [
+        "attack",
+        "movement",
+        "on_hit"
+      ],
+      "name_zh_TW": "劫",
+      "name_zh_CN": "影流之主",
+      "name_ja": "ゼド",
+      "name_ko": "제드",
+      "id": "238"
+    },
+    {
+      "slug": "sion",
+      "name": "Sion",
+      "tier": "A",
+      "rank": 36,
+      "win_rate": 50.58,
+      "pick_rate": null,
+      "tags": [
+        "tank",
+        "fighter"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/14.png",
+      "baseStats": {
+        "baseHP": 655,
+        "hpGrowth": 87,
+        "baseArmor": 36,
+        "armorGrowth": 4.2,
+        "baseMR": 32,
+        "mrGrowth": 2.05,
+        "baseAD": 68,
+        "adGrowth": 4,
+        "baseAS": 0.679,
+        "asGrowth": 1.3,
+        "attackRange": 175,
+        "moveSpeed": 345,
+        "baseMP": 400,
+        "mpGrowth": 52,
+        "baseHPRegen": 9,
+        "hpRegenGrowth": 0.8
+      },
+      "kit_tags": [
+        "attack",
+        "cc",
+        "heal_shield",
+        "tank"
+      ],
+      "name_zh_TW": "賽恩",
+      "name_zh_CN": "亡灵战神",
+      "name_ja": "サイオン",
+      "name_ko": "사이온",
+      "id": "14"
+    },
+    {
       "slug": "karthus",
       "name": "Karthus",
       "tier": "A",
-      "rank": 36,
-      "win_rate": 48.91,
+      "rank": 37,
+      "win_rate": 48.71,
       "pick_rate": null,
       "tags": [
         "mage"
@@ -1536,11 +1577,54 @@
       "id": "30"
     },
     {
+      "slug": "alistar",
+      "name": "Alistar",
+      "tier": "A",
+      "rank": 38,
+      "win_rate": 51.77,
+      "pick_rate": null,
+      "tags": [
+        "tank",
+        "support"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/12.png",
+      "baseStats": {
+        "baseHP": 685,
+        "hpGrowth": 120,
+        "baseArmor": 40,
+        "armorGrowth": 4.7,
+        "baseMR": 32,
+        "mrGrowth": 2.05,
+        "baseAD": 62,
+        "adGrowth": 3.75,
+        "baseAS": 0.625,
+        "asGrowth": 2.125,
+        "attackRange": 125,
+        "moveSpeed": 335,
+        "baseMP": 350,
+        "mpGrowth": 40,
+        "baseHPRegen": 8.5,
+        "hpRegenGrowth": 0.85
+      },
+      "kit_tags": [
+        "ability",
+        "cc",
+        "heal_shield",
+        "on_hit",
+        "tank"
+      ],
+      "name_zh_TW": "亞歷斯塔",
+      "name_zh_CN": "牛头酋长",
+      "name_ja": "アリスター",
+      "name_ko": "알리스타",
+      "id": "12"
+    },
+    {
       "slug": "corki",
       "name": "Corki",
       "tier": "A",
-      "rank": 37,
-      "win_rate": 51.0,
+      "rank": 39,
+      "win_rate": 51.03,
       "pick_rate": null,
       "tags": [
         "marksman",
@@ -1583,8 +1667,8 @@
       "slug": "viktor",
       "name": "Viktor",
       "tier": "A",
-      "rank": 38,
-      "win_rate": 53.65,
+      "rank": 40,
+      "win_rate": 53.77,
       "pick_rate": null,
       "tags": [
         "mage"
@@ -1622,182 +1706,11 @@
       "id": "112"
     },
     {
-      "slug": "malzahar",
-      "name": "Malzahar",
-      "tier": "A",
-      "rank": 39,
-      "win_rate": 50.8,
-      "pick_rate": null,
-      "tags": [
-        "mage"
-      ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/90.png",
-      "baseStats": {
-        "baseHP": 580,
-        "hpGrowth": 101,
-        "baseArmor": 18,
-        "armorGrowth": 4.7,
-        "baseMR": 30,
-        "mrGrowth": 1.3,
-        "baseAD": 55,
-        "adGrowth": 3,
-        "baseAS": 0.625,
-        "asGrowth": 1.5,
-        "attackRange": 500,
-        "moveSpeed": 335,
-        "baseMP": 375,
-        "mpGrowth": 28,
-        "baseHPRegen": 6,
-        "hpRegenGrowth": 0.6
-      },
-      "kit_tags": [
-        "ability",
-        "cc",
-        "dot",
-        "haste"
-      ],
-      "name_zh_TW": "馬爾札哈",
-      "name_zh_CN": "虚空先知",
-      "name_ja": "マルザハール",
-      "name_ko": "말자하",
-      "id": "90"
-    },
-    {
-      "slug": "alistar",
-      "name": "Alistar",
-      "tier": "A",
-      "rank": 40,
-      "win_rate": 51.68,
-      "pick_rate": null,
-      "tags": [
-        "tank",
-        "support"
-      ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/12.png",
-      "baseStats": {
-        "baseHP": 685,
-        "hpGrowth": 120,
-        "baseArmor": 40,
-        "armorGrowth": 4.7,
-        "baseMR": 32,
-        "mrGrowth": 2.05,
-        "baseAD": 62,
-        "adGrowth": 3.75,
-        "baseAS": 0.625,
-        "asGrowth": 2.125,
-        "attackRange": 125,
-        "moveSpeed": 335,
-        "baseMP": 350,
-        "mpGrowth": 40,
-        "baseHPRegen": 8.5,
-        "hpRegenGrowth": 0.85
-      },
-      "kit_tags": [
-        "ability",
-        "cc",
-        "heal_shield",
-        "on_hit",
-        "tank"
-      ],
-      "name_zh_TW": "亞歷斯塔",
-      "name_zh_CN": "牛头酋长",
-      "name_ja": "アリスター",
-      "name_ko": "알리스타",
-      "id": "12"
-    },
-    {
-      "slug": "ahri",
-      "name": "Ahri",
-      "tier": "A",
-      "rank": 41,
-      "win_rate": 52.23,
-      "pick_rate": null,
-      "tags": [
-        "mage",
-        "assassin"
-      ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/103.png",
-      "baseStats": {
-        "baseHP": 590,
-        "hpGrowth": 104,
-        "baseArmor": 21,
-        "armorGrowth": 4.2,
-        "baseMR": 30,
-        "mrGrowth": 1.3,
-        "baseAD": 53,
-        "adGrowth": 3,
-        "baseAS": 0.668,
-        "asGrowth": 2.2,
-        "attackRange": 550,
-        "moveSpeed": 330,
-        "baseMP": 418,
-        "mpGrowth": 25,
-        "baseHPRegen": 2.5,
-        "hpRegenGrowth": 0.6
-      },
-      "kit_tags": [
-        "ability",
-        "cc",
-        "haste",
-        "heal_shield",
-        "movement"
-      ],
-      "name_zh_TW": "阿璃",
-      "name_zh_CN": "九尾妖狐",
-      "name_ja": "アーリ",
-      "name_ko": "아리",
-      "id": "103"
-    },
-    {
-      "slug": "fiora",
-      "name": "Fiora",
-      "tier": "A",
-      "rank": 42,
-      "win_rate": 53.54,
-      "pick_rate": null,
-      "tags": [
-        "fighter",
-        "assassin"
-      ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/114.png",
-      "baseStats": {
-        "baseHP": 620,
-        "hpGrowth": 99,
-        "baseArmor": 33,
-        "armorGrowth": 4.7,
-        "baseMR": 32,
-        "mrGrowth": 2.05,
-        "baseAD": 66,
-        "adGrowth": 3.3,
-        "baseAS": 0.69,
-        "asGrowth": 3.2,
-        "attackRange": 150,
-        "moveSpeed": 345,
-        "baseMP": 300,
-        "mpGrowth": 60,
-        "baseHPRegen": 8.5,
-        "hpRegenGrowth": 0.55
-      },
-      "kit_tags": [
-        "attack",
-        "cc",
-        "crit",
-        "heal_shield",
-        "movement",
-        "on_hit"
-      ],
-      "name_zh_TW": "菲歐拉",
-      "name_zh_CN": "无双剑姬",
-      "name_ja": "フィオラ",
-      "name_ko": "피오라",
-      "id": "114"
-    },
-    {
       "slug": "veigar",
       "name": "Veigar",
       "tier": "A",
-      "rank": 43,
-      "win_rate": 50.37,
+      "rank": 41,
+      "win_rate": 50.28,
       "pick_rate": null,
       "tags": [
         "mage"
@@ -1833,95 +1746,55 @@
       "id": "45"
     },
     {
-      "slug": "gwen",
-      "name": "Gwen",
+      "slug": "fiora",
+      "name": "Fiora",
       "tier": "A",
-      "rank": 44,
-      "win_rate": 56.42,
+      "rank": 42,
+      "win_rate": 54.35,
       "pick_rate": null,
       "tags": [
-        "fighter"
+        "fighter",
+        "assassin"
       ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/887.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/114.png",
       "baseStats": {
         "baseHP": 620,
-        "hpGrowth": 115,
-        "baseArmor": 39,
-        "armorGrowth": 4.9,
+        "hpGrowth": 105,
+        "baseArmor": 33,
+        "armorGrowth": 4.7,
         "baseMR": 32,
         "mrGrowth": 2.05,
-        "baseAD": 63,
-        "adGrowth": 3,
+        "baseAD": 66,
+        "adGrowth": 3.3,
         "baseAS": 0.69,
-        "asGrowth": 2.25,
+        "asGrowth": 3.2,
         "attackRange": 150,
-        "moveSpeed": 340,
-        "baseMP": 330,
-        "mpGrowth": 40,
-        "baseHPRegen": 9,
-        "hpRegenGrowth": 0.9
-      },
-      "kit_tags": [
-        "attack",
-        "heal_shield",
-        "movement",
-        "on_hit"
-      ],
-      "name_zh_TW": "關",
-      "name_zh_CN": "灵罗娃娃",
-      "name_ja": "グウェン",
-      "name_ko": "그웬",
-      "id": "887"
-    },
-    {
-      "slug": "fizz",
-      "name": "Fizz",
-      "tier": "A",
-      "rank": 45,
-      "win_rate": 49.67,
-      "pick_rate": null,
-      "tags": [
-        "assassin",
-        "fighter"
-      ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/105.png",
-      "baseStats": {
-        "baseHP": 640,
-        "hpGrowth": 106,
-        "baseArmor": 26,
-        "armorGrowth": 4.6,
-        "baseMR": 32,
-        "mrGrowth": 2.05,
-        "baseAD": 58,
-        "adGrowth": 3,
-        "baseAS": 0.658,
-        "asGrowth": 3.1,
-        "attackRange": 175,
-        "moveSpeed": 335,
-        "baseMP": 317,
-        "mpGrowth": 52,
-        "baseHPRegen": 8,
-        "hpRegenGrowth": 0.7
+        "moveSpeed": 345,
+        "baseMP": 300,
+        "mpGrowth": 60,
+        "baseHPRegen": 8.5,
+        "hpRegenGrowth": 0.55
       },
       "kit_tags": [
         "attack",
         "cc",
-        "dot",
+        "crit",
+        "heal_shield",
         "movement",
         "on_hit"
       ],
-      "name_zh_TW": "飛斯",
-      "name_zh_CN": "潮汐海灵",
-      "name_ja": "フィズ",
-      "name_ko": "피즈",
-      "id": "105"
+      "name_zh_TW": "菲歐拉",
+      "name_zh_CN": "无双剑姬",
+      "name_ja": "フィオラ",
+      "name_ko": "피오라",
+      "id": "114"
     },
     {
       "slug": "maokai",
       "name": "Maokai",
       "tier": "A",
-      "rank": 46,
-      "win_rate": 49.0,
+      "rank": 43,
+      "win_rate": 49.29,
       "pick_rate": null,
       "tags": [
         "tank",
@@ -1960,136 +1833,95 @@
       "id": "57"
     },
     {
-      "slug": "twitch",
-      "name": "Twitch",
+      "slug": "ahri",
+      "name": "Ahri",
       "tier": "A",
-      "rank": 47,
-      "win_rate": 49.3,
+      "rank": 44,
+      "win_rate": 52.21,
       "pick_rate": null,
       "tags": [
-        "marksman",
+        "mage",
         "assassin"
       ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/29.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/103.png",
       "baseStats": {
-        "baseHP": 630,
-        "hpGrowth": 98,
-        "baseArmor": 27,
-        "armorGrowth": 4,
-        "baseMR": 33,
-        "mrGrowth": 1.1,
-        "baseAD": 59,
-        "adGrowth": 3,
-        "baseAS": 0.679,
-        "asGrowth": 3,
-        "attackRange": 550,
-        "moveSpeed": 330,
-        "baseMP": 300,
-        "mpGrowth": 40,
-        "baseHPRegen": 3.75,
-        "hpRegenGrowth": 0.6
-      },
-      "kit_tags": [
-        "attack",
-        "dot",
-        "movement",
-        "on_hit"
-      ],
-      "name_zh_TW": "圖奇",
-      "name_zh_CN": "瘟疫之源",
-      "name_ja": "トゥイッチ",
-      "name_ko": "트위치",
-      "id": "29"
-    },
-    {
-      "slug": "syndra",
-      "name": "Syndra",
-      "tier": "A",
-      "rank": 48,
-      "win_rate": 51.36,
-      "pick_rate": null,
-      "tags": [
-        "mage"
-      ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/134.png",
-      "baseStats": {
-        "baseHP": 583,
-        "hpGrowth": 100,
-        "baseArmor": 25,
-        "armorGrowth": 4,
+        "baseHP": 590,
+        "hpGrowth": 104,
+        "baseArmor": 21,
+        "armorGrowth": 4.2,
         "baseMR": 30,
         "mrGrowth": 1.3,
-        "baseAD": 54,
-        "adGrowth": 2.9,
-        "baseAS": 0.658,
-        "asGrowth": 2,
+        "baseAD": 53,
+        "adGrowth": 3,
+        "baseAS": 0.668,
+        "asGrowth": 2.2,
         "attackRange": 550,
         "moveSpeed": 330,
-        "baseMP": 480,
-        "mpGrowth": 40,
-        "baseHPRegen": 6.5,
+        "baseMP": 418,
+        "mpGrowth": 25,
+        "baseHPRegen": 2.5,
         "hpRegenGrowth": 0.6
       },
       "kit_tags": [
         "ability",
         "cc",
-        "haste"
+        "haste",
+        "heal_shield",
+        "movement"
       ],
-      "name_zh_TW": "星朵拉",
-      "name_zh_CN": "暗黑元首",
-      "name_ja": "シンドラ",
-      "name_ko": "신드라",
-      "id": "134"
+      "name_zh_TW": "阿璃",
+      "name_zh_CN": "九尾妖狐",
+      "name_ja": "アーリ",
+      "name_ko": "아리",
+      "id": "103"
     },
     {
-      "slug": "ambessa",
-      "name": "Ambessa",
+      "slug": "gwen",
+      "name": "Gwen",
       "tier": "A",
-      "rank": 49,
-      "win_rate": 53.88,
+      "rank": 45,
+      "win_rate": 56.33,
       "pick_rate": null,
       "tags": [
-        "fighter",
-        "assassin"
+        "fighter"
       ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/799.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/887.png",
       "baseStats": {
-        "baseHP": 630,
-        "hpGrowth": 110,
-        "baseArmor": 35,
+        "baseHP": 620,
+        "hpGrowth": 115,
+        "baseArmor": 39,
         "armorGrowth": 4.9,
         "baseMR": 32,
         "mrGrowth": 2.05,
         "baseAD": 63,
         "adGrowth": 3,
-        "baseAS": 0.625,
-        "asGrowth": 2.5,
-        "attackRange": 125,
-        "moveSpeed": 335,
-        "baseMP": 200,
-        "mpGrowth": 0,
-        "baseHPRegen": 8.5,
-        "hpRegenGrowth": 0.75
+        "baseAS": 0.69,
+        "asGrowth": 2.25,
+        "attackRange": 150,
+        "moveSpeed": 340,
+        "baseMP": 330,
+        "mpGrowth": 40,
+        "baseHPRegen": 9,
+        "hpRegenGrowth": 0.9
       },
       "kit_tags": [
         "attack",
-        "cc",
         "heal_shield",
         "movement",
         "on_hit"
       ],
-      "name_zh_TW": "安比薩",
-      "name_zh_CN": "铁血狼母",
-      "name_ja": "アンベッサ",
-      "name_ko": "암베사",
-      "id": "799"
+      "name_zh_TW": "關",
+      "name_zh_CN": "灵罗娃娃",
+      "name_ja": "グウェン",
+      "name_ko": "그웬",
+      "id": "887"
     },
     {
       "slug": "galio",
       "name": "Galio",
       "tier": "A",
-      "rank": 50,
-      "win_rate": 50.27,
+      "rank": 46,
+      "win_rate": 50.19,
       "pick_rate": null,
       "tags": [
         "tank",
@@ -2132,53 +1964,54 @@
       "id": "3"
     },
     {
-      "slug": "zilean",
-      "name": "Zilean",
+      "slug": "fizz",
+      "name": "Fizz",
       "tier": "A",
-      "rank": 51,
-      "win_rate": 52.23,
+      "rank": 47,
+      "win_rate": 49.54,
       "pick_rate": null,
       "tags": [
-        "support",
-        "mage"
+        "assassin",
+        "fighter"
       ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/26.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/105.png",
       "baseStats": {
-        "baseHP": 574,
-        "hpGrowth": 96,
-        "baseArmor": 24,
-        "armorGrowth": 5,
-        "baseMR": 30,
-        "mrGrowth": 1.3,
-        "baseAD": 52,
+        "baseHP": 640,
+        "hpGrowth": 106,
+        "baseArmor": 26,
+        "armorGrowth": 4.6,
+        "baseMR": 32,
+        "mrGrowth": 2.05,
+        "baseAD": 58,
         "adGrowth": 3,
         "baseAS": 0.658,
-        "asGrowth": 2.13,
-        "attackRange": 550,
+        "asGrowth": 3.1,
+        "attackRange": 175,
         "moveSpeed": 335,
-        "baseMP": 452,
-        "mpGrowth": 50,
-        "baseHPRegen": 5.5,
-        "hpRegenGrowth": 0.5
+        "baseMP": 317,
+        "mpGrowth": 52,
+        "baseHPRegen": 8,
+        "hpRegenGrowth": 0.7
       },
       "kit_tags": [
-        "ability",
+        "attack",
         "cc",
-        "haste",
-        "movement"
+        "dot",
+        "movement",
+        "on_hit"
       ],
-      "name_zh_TW": "極靈",
-      "name_zh_CN": "时光守护者",
-      "name_ja": "ジリアン",
-      "name_ko": "질리언",
-      "id": "26"
+      "name_zh_TW": "飛斯",
+      "name_zh_CN": "潮汐海灵",
+      "name_ja": "フィズ",
+      "name_ko": "피즈",
+      "id": "105"
     },
     {
       "slug": "belveth",
       "name": "Bel'Veth",
       "tier": "A",
-      "rank": 52,
-      "win_rate": 55.65,
+      "rank": 48,
+      "win_rate": 55.7,
       "pick_rate": null,
       "tags": [
         "fighter"
@@ -2217,11 +2050,220 @@
       "id": "200"
     },
     {
+      "slug": "syndra",
+      "name": "Syndra",
+      "tier": "A",
+      "rank": 49,
+      "win_rate": 51.07,
+      "pick_rate": null,
+      "tags": [
+        "mage"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/134.png",
+      "baseStats": {
+        "baseHP": 583,
+        "hpGrowth": 100,
+        "baseArmor": 25,
+        "armorGrowth": 4,
+        "baseMR": 30,
+        "mrGrowth": 1.3,
+        "baseAD": 54,
+        "adGrowth": 2.9,
+        "baseAS": 0.658,
+        "asGrowth": 2,
+        "attackRange": 550,
+        "moveSpeed": 330,
+        "baseMP": 480,
+        "mpGrowth": 40,
+        "baseHPRegen": 6.5,
+        "hpRegenGrowth": 0.6
+      },
+      "kit_tags": [
+        "ability",
+        "cc",
+        "haste"
+      ],
+      "name_zh_TW": "星朵拉",
+      "name_zh_CN": "暗黑元首",
+      "name_ja": "シンドラ",
+      "name_ko": "신드라",
+      "id": "134"
+    },
+    {
+      "slug": "ambessa",
+      "name": "Ambessa",
+      "tier": "A",
+      "rank": 50,
+      "win_rate": 53.84,
+      "pick_rate": null,
+      "tags": [
+        "fighter",
+        "assassin"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/799.png",
+      "baseStats": {
+        "baseHP": 630,
+        "hpGrowth": 110,
+        "baseArmor": 35,
+        "armorGrowth": 4.9,
+        "baseMR": 32,
+        "mrGrowth": 2.05,
+        "baseAD": 63,
+        "adGrowth": 3,
+        "baseAS": 0.625,
+        "asGrowth": 2.5,
+        "attackRange": 125,
+        "moveSpeed": 335,
+        "baseMP": 200,
+        "mpGrowth": 0,
+        "baseHPRegen": 8.5,
+        "hpRegenGrowth": 0.75
+      },
+      "kit_tags": [
+        "attack",
+        "cc",
+        "heal_shield",
+        "movement",
+        "on_hit"
+      ],
+      "name_zh_TW": "安比薩",
+      "name_zh_CN": "铁血狼母",
+      "name_ja": "アンベッサ",
+      "name_ko": "암베사",
+      "id": "799"
+    },
+    {
+      "slug": "twitch",
+      "name": "Twitch",
+      "tier": "A",
+      "rank": 51,
+      "win_rate": 48.95,
+      "pick_rate": null,
+      "tags": [
+        "marksman",
+        "assassin"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/29.png",
+      "baseStats": {
+        "baseHP": 630,
+        "hpGrowth": 98,
+        "baseArmor": 27,
+        "armorGrowth": 4,
+        "baseMR": 33,
+        "mrGrowth": 1.1,
+        "baseAD": 59,
+        "adGrowth": 3,
+        "baseAS": 0.679,
+        "asGrowth": 3,
+        "attackRange": 550,
+        "moveSpeed": 330,
+        "baseMP": 300,
+        "mpGrowth": 40,
+        "baseHPRegen": 3.75,
+        "hpRegenGrowth": 0.6
+      },
+      "kit_tags": [
+        "attack",
+        "dot",
+        "movement",
+        "on_hit"
+      ],
+      "name_zh_TW": "圖奇",
+      "name_zh_CN": "瘟疫之源",
+      "name_ja": "トゥイッチ",
+      "name_ko": "트위치",
+      "id": "29"
+    },
+    {
+      "slug": "zilean",
+      "name": "Zilean",
+      "tier": "A",
+      "rank": 52,
+      "win_rate": 52.21,
+      "pick_rate": null,
+      "tags": [
+        "support",
+        "mage"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/26.png",
+      "baseStats": {
+        "baseHP": 574,
+        "hpGrowth": 96,
+        "baseArmor": 24,
+        "armorGrowth": 5,
+        "baseMR": 30,
+        "mrGrowth": 1.3,
+        "baseAD": 52,
+        "adGrowth": 3,
+        "baseAS": 0.658,
+        "asGrowth": 2.13,
+        "attackRange": 550,
+        "moveSpeed": 335,
+        "baseMP": 452,
+        "mpGrowth": 50,
+        "baseHPRegen": 5.5,
+        "hpRegenGrowth": 0.5
+      },
+      "kit_tags": [
+        "ability",
+        "cc",
+        "haste",
+        "movement"
+      ],
+      "name_zh_TW": "極靈",
+      "name_zh_CN": "时光守护者",
+      "name_ja": "ジリアン",
+      "name_ko": "질리언",
+      "id": "26"
+    },
+    {
+      "slug": "tristana",
+      "name": "Tristana",
+      "tier": "B",
+      "rank": 53,
+      "win_rate": 49.01,
+      "pick_rate": null,
+      "tags": [
+        "marksman",
+        "assassin"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/18.png",
+      "baseStats": {
+        "baseHP": 640,
+        "hpGrowth": 102,
+        "baseArmor": 30,
+        "armorGrowth": 4,
+        "baseMR": 33,
+        "mrGrowth": 1.1,
+        "baseAD": 60,
+        "adGrowth": 2.9,
+        "baseAS": 0.656,
+        "asGrowth": 1.5,
+        "attackRange": 550,
+        "moveSpeed": 325,
+        "baseMP": 300,
+        "mpGrowth": 32,
+        "baseHPRegen": 4,
+        "hpRegenGrowth": 0.5
+      },
+      "kit_tags": [
+        "attack",
+        "cc",
+        "crit",
+        "movement"
+      ],
+      "name_zh_TW": "崔絲塔娜",
+      "name_zh_CN": "麦林炮手",
+      "name_ja": "トリスターナ",
+      "name_ko": "트리스타나",
+      "id": "18"
+    },
+    {
       "slug": "rell",
       "name": "Rell",
       "tier": "B",
-      "rank": 53,
-      "win_rate": 51.9,
+      "rank": 54,
+      "win_rate": 51.97,
       "pick_rate": null,
       "tags": [
         "tank",
@@ -2260,52 +2302,11 @@
       "id": "526"
     },
     {
-      "slug": "jax",
-      "name": "Jax",
-      "tier": "B",
-      "rank": 54,
-      "win_rate": 50.86,
-      "pick_rate": null,
-      "tags": [
-        "fighter"
-      ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/24.png",
-      "baseStats": {
-        "baseHP": 650,
-        "hpGrowth": 103,
-        "baseArmor": 36,
-        "armorGrowth": 4.2,
-        "baseMR": 32,
-        "mrGrowth": 2.05,
-        "baseAD": 68,
-        "adGrowth": 4.25,
-        "baseAS": 0.638,
-        "asGrowth": 3.4,
-        "attackRange": 125,
-        "moveSpeed": 350,
-        "baseMP": 339,
-        "mpGrowth": 52,
-        "baseHPRegen": 8.5,
-        "hpRegenGrowth": 0.55
-      },
-      "kit_tags": [
-        "attack",
-        "cc",
-        "movement",
-        "on_hit"
-      ],
-      "name_zh_TW": "賈克斯",
-      "name_zh_CN": "武器大师",
-      "name_ja": "ジャックス",
-      "name_ko": "잭스",
-      "id": "24"
-    },
-    {
       "slug": "rumble",
       "name": "Rumble",
       "tier": "B",
       "rank": 55,
-      "win_rate": 50.46,
+      "win_rate": 50.26,
       "pick_rate": null,
       "tags": [
         "fighter",
@@ -2345,53 +2346,11 @@
       "id": "68"
     },
     {
-      "slug": "tristana",
-      "name": "Tristana",
-      "tier": "B",
-      "rank": 56,
-      "win_rate": 48.94,
-      "pick_rate": null,
-      "tags": [
-        "marksman",
-        "assassin"
-      ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/18.png",
-      "baseStats": {
-        "baseHP": 640,
-        "hpGrowth": 102,
-        "baseArmor": 30,
-        "armorGrowth": 4,
-        "baseMR": 33,
-        "mrGrowth": 1.1,
-        "baseAD": 60,
-        "adGrowth": 2.9,
-        "baseAS": 0.656,
-        "asGrowth": 1.5,
-        "attackRange": 550,
-        "moveSpeed": 325,
-        "baseMP": 300,
-        "mpGrowth": 32,
-        "baseHPRegen": 4,
-        "hpRegenGrowth": 0.5
-      },
-      "kit_tags": [
-        "attack",
-        "cc",
-        "crit",
-        "movement"
-      ],
-      "name_zh_TW": "崔絲塔娜",
-      "name_zh_CN": "麦林炮手",
-      "name_ja": "トリスターナ",
-      "name_ko": "트리스타나",
-      "id": "18"
-    },
-    {
       "slug": "swain",
       "name": "Swain",
       "tier": "B",
-      "rank": 57,
-      "win_rate": 48.68,
+      "rank": 56,
+      "win_rate": 48.61,
       "pick_rate": null,
       "tags": [
         "mage",
@@ -2430,11 +2389,52 @@
       "id": "50"
     },
     {
+      "slug": "jax",
+      "name": "Jax",
+      "tier": "B",
+      "rank": 57,
+      "win_rate": 50.96,
+      "pick_rate": null,
+      "tags": [
+        "fighter"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/24.png",
+      "baseStats": {
+        "baseHP": 650,
+        "hpGrowth": 103,
+        "baseArmor": 36,
+        "armorGrowth": 4.2,
+        "baseMR": 32,
+        "mrGrowth": 2.05,
+        "baseAD": 68,
+        "adGrowth": 4.25,
+        "baseAS": 0.638,
+        "asGrowth": 3.4,
+        "attackRange": 125,
+        "moveSpeed": 350,
+        "baseMP": 339,
+        "mpGrowth": 52,
+        "baseHPRegen": 8.5,
+        "hpRegenGrowth": 0.55
+      },
+      "kit_tags": [
+        "attack",
+        "cc",
+        "movement",
+        "on_hit"
+      ],
+      "name_zh_TW": "賈克斯",
+      "name_zh_CN": "武器大师",
+      "name_ja": "ジャックス",
+      "name_ko": "잭스",
+      "id": "24"
+    },
+    {
       "slug": "viego",
       "name": "Viego",
       "tier": "B",
       "rank": 58,
-      "win_rate": 50.68,
+      "win_rate": 50.81,
       "pick_rate": null,
       "tags": [
         "fighter",
@@ -2473,11 +2473,53 @@
       "id": "234"
     },
     {
+      "slug": "tryndamere",
+      "name": "Tryndamere",
+      "tier": "B",
+      "rank": 59,
+      "win_rate": 50.57,
+      "pick_rate": null,
+      "tags": [
+        "fighter",
+        "assassin"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/23.png",
+      "baseStats": {
+        "baseHP": 696,
+        "hpGrowth": 108,
+        "baseArmor": 33,
+        "armorGrowth": 4.8,
+        "baseMR": 32,
+        "mrGrowth": 2.05,
+        "baseAD": 66,
+        "adGrowth": 4.5,
+        "baseAS": 0.67,
+        "asGrowth": 3.4,
+        "attackRange": 175,
+        "moveSpeed": 345,
+        "baseMP": 100,
+        "mpGrowth": 0,
+        "baseHPRegen": 8.5,
+        "hpRegenGrowth": 0.9
+      },
+      "kit_tags": [
+        "attack",
+        "crit",
+        "heal_shield",
+        "movement"
+      ],
+      "name_zh_TW": "泰達米爾",
+      "name_zh_CN": "蛮族之王",
+      "name_ja": "トリンダメア",
+      "name_ko": "트린다미어",
+      "id": "23"
+    },
+    {
       "slug": "velkoz",
       "name": "Vel'Koz",
       "tier": "B",
-      "rank": 59,
-      "win_rate": 50.91,
+      "rank": 60,
+      "win_rate": 50.98,
       "pick_rate": null,
       "tags": [
         "mage",
@@ -2515,11 +2557,53 @@
       "id": "161"
     },
     {
+      "slug": "shen",
+      "name": "Shen",
+      "tier": "B",
+      "rank": 61,
+      "win_rate": 51.12,
+      "pick_rate": null,
+      "tags": [
+        "tank"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/98.png",
+      "baseStats": {
+        "baseHP": 610,
+        "hpGrowth": 99,
+        "baseArmor": 34,
+        "armorGrowth": 4.2,
+        "baseMR": 32,
+        "mrGrowth": 2.05,
+        "baseAD": 64,
+        "adGrowth": 3,
+        "baseAS": 0.751,
+        "asGrowth": 3,
+        "attackRange": 125,
+        "moveSpeed": 340,
+        "baseMP": 400,
+        "mpGrowth": 0,
+        "baseHPRegen": 8.5,
+        "hpRegenGrowth": 0.75
+      },
+      "kit_tags": [
+        "ability",
+        "cc",
+        "heal_shield",
+        "movement",
+        "tank"
+      ],
+      "name_zh_TW": "慎",
+      "name_zh_CN": "暮光之眼",
+      "name_ja": "シェン",
+      "name_ko": "쉔",
+      "id": "98"
+    },
+    {
       "slug": "katarina",
       "name": "Katarina",
       "tier": "B",
-      "rank": 60,
-      "win_rate": 49.25,
+      "rank": 62,
+      "win_rate": 49.13,
       "pick_rate": null,
       "tags": [
         "assassin",
@@ -2558,139 +2642,11 @@
       "id": "55"
     },
     {
-      "slug": "senna",
-      "name": "Senna",
-      "tier": "B",
-      "rank": 61,
-      "win_rate": 48.48,
-      "pick_rate": null,
-      "tags": [
-        "support",
-        "marksman"
-      ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/235.png",
-      "baseStats": {
-        "baseHP": 530,
-        "hpGrowth": 89,
-        "baseArmor": 25,
-        "armorGrowth": 4,
-        "baseMR": 33,
-        "mrGrowth": 1.1,
-        "baseAD": 50,
-        "adGrowth": 0,
-        "baseAS": 0.625,
-        "asGrowth": 2.6,
-        "attackRange": 600,
-        "moveSpeed": 330,
-        "baseMP": 350,
-        "mpGrowth": 45,
-        "baseHPRegen": 3.5,
-        "hpRegenGrowth": 0.55
-      },
-      "kit_tags": [
-        "attack",
-        "cc",
-        "crit",
-        "heal_shield",
-        "movement"
-      ],
-      "name_zh_TW": "姍娜",
-      "name_zh_CN": "涤魂圣枪",
-      "name_ja": "セナ",
-      "name_ko": "세나",
-      "id": "235"
-    },
-    {
-      "slug": "ezreal",
-      "name": "Ezreal",
-      "tier": "B",
-      "rank": 62,
-      "win_rate": 47.33,
-      "pick_rate": null,
-      "tags": [
-        "marksman",
-        "mage"
-      ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/81.png",
-      "baseStats": {
-        "baseHP": 600,
-        "hpGrowth": 102,
-        "baseArmor": 24,
-        "armorGrowth": 4.2,
-        "baseMR": 33,
-        "mrGrowth": 1.1,
-        "baseAD": 60,
-        "adGrowth": 3.75,
-        "baseAS": 0.625,
-        "asGrowth": 2.5,
-        "attackRange": 550,
-        "moveSpeed": 325,
-        "baseMP": 375,
-        "mpGrowth": 70,
-        "baseHPRegen": 4,
-        "hpRegenGrowth": 0.65
-      },
-      "kit_tags": [
-        "ability",
-        "attack",
-        "crit",
-        "haste",
-        "movement"
-      ],
-      "name_zh_TW": "伊澤瑞爾",
-      "name_zh_CN": "探险家",
-      "name_ja": "エズリアル",
-      "name_ko": "이즈리얼",
-      "id": "81"
-    },
-    {
-      "slug": "shen",
-      "name": "Shen",
-      "tier": "B",
-      "rank": 63,
-      "win_rate": 50.93,
-      "pick_rate": null,
-      "tags": [
-        "tank"
-      ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/98.png",
-      "baseStats": {
-        "baseHP": 610,
-        "hpGrowth": 99,
-        "baseArmor": 34,
-        "armorGrowth": 4.2,
-        "baseMR": 32,
-        "mrGrowth": 2.05,
-        "baseAD": 64,
-        "adGrowth": 3,
-        "baseAS": 0.751,
-        "asGrowth": 3,
-        "attackRange": 125,
-        "moveSpeed": 340,
-        "baseMP": 400,
-        "mpGrowth": 0,
-        "baseHPRegen": 8.5,
-        "hpRegenGrowth": 0.75
-      },
-      "kit_tags": [
-        "ability",
-        "cc",
-        "heal_shield",
-        "movement",
-        "tank"
-      ],
-      "name_zh_TW": "慎",
-      "name_zh_CN": "暮光之眼",
-      "name_ja": "シェン",
-      "name_ko": "쉔",
-      "id": "98"
-    },
-    {
       "slug": "shyvana",
       "name": "Shyvana",
       "tier": "B",
-      "rank": 64,
-      "win_rate": 51.65,
+      "rank": 63,
+      "win_rate": 51.67,
       "pick_rate": null,
       "tags": [
         "fighter",
@@ -2730,52 +2686,137 @@
       "id": "102"
     },
     {
-      "slug": "tryndamere",
-      "name": "Tryndamere",
+      "slug": "ezreal",
+      "name": "Ezreal",
       "tier": "B",
-      "rank": 65,
-      "win_rate": 50.52,
+      "rank": 64,
+      "win_rate": 47.29,
       "pick_rate": null,
       "tags": [
-        "fighter",
-        "assassin"
+        "marksman",
+        "mage"
       ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/23.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/81.png",
       "baseStats": {
-        "baseHP": 696,
-        "hpGrowth": 108,
-        "baseArmor": 33,
-        "armorGrowth": 4.8,
-        "baseMR": 32,
-        "mrGrowth": 2.05,
-        "baseAD": 66,
-        "adGrowth": 4.5,
-        "baseAS": 0.67,
-        "asGrowth": 3.4,
-        "attackRange": 175,
-        "moveSpeed": 345,
-        "baseMP": 100,
-        "mpGrowth": 0,
-        "baseHPRegen": 8.5,
-        "hpRegenGrowth": 0.9
+        "baseHP": 600,
+        "hpGrowth": 102,
+        "baseArmor": 24,
+        "armorGrowth": 4.2,
+        "baseMR": 33,
+        "mrGrowth": 1.1,
+        "baseAD": 60,
+        "adGrowth": 3.75,
+        "baseAS": 0.625,
+        "asGrowth": 2.5,
+        "attackRange": 550,
+        "moveSpeed": 325,
+        "baseMP": 375,
+        "mpGrowth": 70,
+        "baseHPRegen": 4,
+        "hpRegenGrowth": 0.65
+      },
+      "kit_tags": [
+        "ability",
+        "attack",
+        "crit",
+        "haste",
+        "movement"
+      ],
+      "name_zh_TW": "伊澤瑞爾",
+      "name_zh_CN": "探险家",
+      "name_ja": "エズリアル",
+      "name_ko": "이즈리얼",
+      "id": "81"
+    },
+    {
+      "slug": "senna",
+      "name": "Senna",
+      "tier": "B",
+      "rank": 65,
+      "win_rate": 48.12,
+      "pick_rate": null,
+      "tags": [
+        "support",
+        "marksman"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/235.png",
+      "baseStats": {
+        "baseHP": 530,
+        "hpGrowth": 89,
+        "baseArmor": 25,
+        "armorGrowth": 4,
+        "baseMR": 33,
+        "mrGrowth": 1.1,
+        "baseAD": 50,
+        "adGrowth": 0,
+        "baseAS": 0.625,
+        "asGrowth": 2.6,
+        "attackRange": 600,
+        "moveSpeed": 330,
+        "baseMP": 350,
+        "mpGrowth": 45,
+        "baseHPRegen": 3.5,
+        "hpRegenGrowth": 0.55
       },
       "kit_tags": [
         "attack",
+        "cc",
         "crit",
         "heal_shield",
         "movement"
       ],
-      "name_zh_TW": "泰達米爾",
-      "name_zh_CN": "蛮族之王",
-      "name_ja": "トリンダメア",
-      "name_ko": "트린다미어",
-      "id": "23"
+      "name_zh_TW": "姍娜",
+      "name_zh_CN": "涤魂圣枪",
+      "name_ja": "セナ",
+      "name_ko": "세나",
+      "id": "235"
+    },
+    {
+      "slug": "xerath",
+      "name": "Xerath",
+      "tier": "B",
+      "rank": 66,
+      "win_rate": 49.05,
+      "pick_rate": null,
+      "tags": [
+        "mage",
+        "support"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/101.png",
+      "baseStats": {
+        "baseHP": 575,
+        "hpGrowth": 106,
+        "baseArmor": 22,
+        "armorGrowth": 4.7,
+        "baseMR": 30,
+        "mrGrowth": 1.3,
+        "baseAD": 55,
+        "adGrowth": 3,
+        "baseAS": 0.658,
+        "asGrowth": 1.36,
+        "attackRange": 525,
+        "moveSpeed": 340,
+        "baseMP": 400,
+        "mpGrowth": 22,
+        "baseHPRegen": 5.5,
+        "hpRegenGrowth": 0.55
+      },
+      "kit_tags": [
+        "ability",
+        "cc",
+        "haste"
+      ],
+      "name_zh_TW": "齊勒斯",
+      "name_zh_CN": "远古巫灵",
+      "name_ja": "ゼラス",
+      "name_ko": "제라스",
+      "id": "101"
     },
     {
       "slug": "sylas",
       "name": "Sylas",
       "tier": "B",
-      "rank": 66,
+      "rank": 67,
       "win_rate": 48.69,
       "pick_rate": null,
       "tags": [
@@ -2816,10 +2857,93 @@
       "id": "517"
     },
     {
+      "slug": "aphelios",
+      "name": "Aphelios",
+      "tier": "B",
+      "rank": 68,
+      "win_rate": 51.47,
+      "pick_rate": null,
+      "tags": [
+        "marksman"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/523.png",
+      "baseStats": {
+        "baseHP": 600,
+        "hpGrowth": 102,
+        "baseArmor": 26,
+        "armorGrowth": 4.2,
+        "baseMR": 33,
+        "mrGrowth": 1.1,
+        "baseAD": 55,
+        "adGrowth": 2.3,
+        "baseAS": 0.665,
+        "asGrowth": 2.1,
+        "attackRange": 550,
+        "moveSpeed": 325,
+        "baseMP": 348,
+        "mpGrowth": 42,
+        "baseHPRegen": 3.25,
+        "hpRegenGrowth": 0.55
+      },
+      "kit_tags": [
+        "attack",
+        "cc",
+        "on_hit"
+      ],
+      "name_zh_TW": "亞菲利歐",
+      "name_zh_CN": "残月之肃",
+      "name_ja": "アフェリオス",
+      "name_ko": "아펠리오스",
+      "id": "523"
+    },
+    {
+      "slug": "zaahen",
+      "name": "Zaahen",
+      "tier": "B",
+      "rank": 69,
+      "win_rate": 52.4,
+      "pick_rate": null,
+      "tags": [
+        "fighter"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/904.png",
+      "baseStats": {
+        "baseHP": 640,
+        "hpGrowth": 114,
+        "baseArmor": 36,
+        "armorGrowth": 5,
+        "baseMR": 32,
+        "mrGrowth": 2.05,
+        "baseAD": 63,
+        "adGrowth": 4,
+        "baseAS": 0.625,
+        "asGrowth": 2.5,
+        "attackRange": 175,
+        "moveSpeed": 345,
+        "baseMP": 350,
+        "mpGrowth": 55,
+        "baseHPRegen": 7.5,
+        "hpRegenGrowth": 0.8
+      },
+      "kit_tags": [
+        "attack",
+        "cc",
+        "dot",
+        "heal_shield",
+        "movement",
+        "on_hit"
+      ],
+      "name_zh_TW": "薩亨",
+      "name_zh_CN": "不落魔锋",
+      "name_ja": "ザーヘン",
+      "name_ko": "자헨",
+      "id": "904"
+    },
+    {
       "slug": "malphite",
       "name": "Malphite",
-      "tier": "B",
-      "rank": 67,
+      "tier": "C",
+      "rank": 70,
       "win_rate": 47.36,
       "pick_rate": null,
       "tags": [
@@ -2859,220 +2983,53 @@
       "id": "54"
     },
     {
-      "slug": "xerath",
-      "name": "Xerath",
-      "tier": "B",
-      "rank": 68,
-      "win_rate": 49.0,
-      "pick_rate": null,
-      "tags": [
-        "mage",
-        "support"
-      ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/101.png",
-      "baseStats": {
-        "baseHP": 575,
-        "hpGrowth": 106,
-        "baseArmor": 22,
-        "armorGrowth": 4.7,
-        "baseMR": 30,
-        "mrGrowth": 1.3,
-        "baseAD": 55,
-        "adGrowth": 3,
-        "baseAS": 0.658,
-        "asGrowth": 1.36,
-        "attackRange": 525,
-        "moveSpeed": 340,
-        "baseMP": 400,
-        "mpGrowth": 22,
-        "baseHPRegen": 5.5,
-        "hpRegenGrowth": 0.55
-      },
-      "kit_tags": [
-        "ability",
-        "cc",
-        "haste"
-      ],
-      "name_zh_TW": "齊勒斯",
-      "name_zh_CN": "远古巫灵",
-      "name_ja": "ゼラス",
-      "name_ko": "제라스",
-      "id": "101"
-    },
-    {
-      "slug": "aphelios",
-      "name": "Aphelios",
-      "tier": "B",
-      "rank": 69,
-      "win_rate": 51.44,
+      "slug": "xayah",
+      "name": "Xayah",
+      "tier": "C",
+      "rank": 71,
+      "win_rate": 49.22,
       "pick_rate": null,
       "tags": [
         "marksman"
       ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/523.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/498.png",
       "baseStats": {
-        "baseHP": 600,
-        "hpGrowth": 102,
-        "baseArmor": 26,
-        "armorGrowth": 4.2,
-        "baseMR": 33,
-        "mrGrowth": 1.1,
-        "baseAD": 55,
-        "adGrowth": 2.3,
-        "baseAS": 0.665,
-        "asGrowth": 2.1,
-        "attackRange": 550,
-        "moveSpeed": 325,
-        "baseMP": 348,
-        "mpGrowth": 42,
-        "baseHPRegen": 3.25,
-        "hpRegenGrowth": 0.55
-      },
-      "kit_tags": [
-        "attack",
-        "cc",
-        "on_hit"
-      ],
-      "name_zh_TW": "亞菲利歐",
-      "name_zh_CN": "残月之肃",
-      "name_ja": "アフェリオス",
-      "name_ko": "아펠리오스",
-      "id": "523"
-    },
-    {
-      "slug": "nasus",
-      "name": "Nasus",
-      "tier": "C",
-      "rank": 70,
-      "win_rate": 49.37,
-      "pick_rate": null,
-      "tags": [
-        "fighter",
-        "tank"
-      ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/75.png",
-      "baseStats": {
-        "baseHP": 650,
-        "hpGrowth": 104,
-        "baseArmor": 34,
-        "armorGrowth": 4.7,
-        "baseMR": 32,
-        "mrGrowth": 2.05,
-        "baseAD": 67,
-        "adGrowth": 4,
-        "baseAS": 0.638,
-        "asGrowth": 3.48,
-        "attackRange": 125,
-        "moveSpeed": 350,
-        "baseMP": 326,
-        "mpGrowth": 62,
-        "baseHPRegen": 9,
-        "hpRegenGrowth": 0.9
-      },
-      "kit_tags": [
-        "attack",
-        "dot",
-        "on_hit",
-        "tank"
-      ],
-      "name_zh_TW": "納瑟斯",
-      "name_zh_CN": "沙漠死神",
-      "name_ja": "ナサス",
-      "name_ko": "나서스",
-      "id": "75"
-    },
-    {
-      "slug": "sona",
-      "name": "Sona",
-      "tier": "C",
-      "rank": 71,
-      "win_rate": 52.21,
-      "pick_rate": null,
-      "tags": [
-        "support",
-        "mage"
-      ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/37.png",
-      "baseStats": {
-        "baseHP": 550,
-        "hpGrowth": 91,
-        "baseArmor": 26,
-        "armorGrowth": 4.2,
-        "baseMR": 30,
-        "mrGrowth": 1.3,
-        "baseAD": 49,
-        "adGrowth": 3,
-        "baseAS": 0.644,
-        "asGrowth": 2.3,
-        "attackRange": 550,
-        "moveSpeed": 325,
-        "baseMP": 340,
-        "mpGrowth": 45,
-        "baseHPRegen": 5.5,
-        "hpRegenGrowth": 0.55
-      },
-      "kit_tags": [
-        "ability",
-        "cc",
-        "haste",
-        "heal_shield"
-      ],
-      "name_zh_TW": "索娜",
-      "name_zh_CN": "琴瑟仙女",
-      "name_ja": "ソナ",
-      "name_ko": "소나",
-      "id": "37"
-    },
-    {
-      "slug": "kaisa",
-      "name": "Kai'Sa",
-      "tier": "C",
-      "rank": 72,
-      "win_rate": 46.56,
-      "pick_rate": null,
-      "tags": [
-        "marksman",
-        "mage"
-      ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/145.png",
-      "baseStats": {
-        "baseHP": 640,
-        "hpGrowth": 102,
+        "baseHP": 630,
+        "hpGrowth": 107,
         "baseArmor": 25,
         "armorGrowth": 4.2,
         "baseMR": 33,
         "mrGrowth": 1.1,
-        "baseAD": 59,
-        "adGrowth": 2.6,
-        "baseAS": 0.644,
-        "asGrowth": 1.8,
+        "baseAD": 60,
+        "adGrowth": 3.5,
+        "baseAS": 0.658,
+        "asGrowth": 3.9,
         "attackRange": 525,
-        "moveSpeed": 335,
-        "baseMP": 345,
+        "moveSpeed": 330,
+        "baseMP": 340,
         "mpGrowth": 40,
-        "baseHPRegen": 4,
-        "hpRegenGrowth": 0.55
+        "baseHPRegen": 3.25,
+        "hpRegenGrowth": 0.75
       },
       "kit_tags": [
-        "ability",
         "attack",
+        "cc",
         "crit",
-        "haste",
-        "movement"
+        "on_hit"
       ],
-      "name_zh_TW": "凱莎",
-      "name_zh_CN": "虚空之女",
-      "name_ja": "カイ＝サ",
-      "name_ko": "카이사",
-      "id": "145"
+      "name_zh_TW": "剎雅",
+      "name_zh_CN": "逆羽",
+      "name_ja": "ザヤ",
+      "name_ko": "자야",
+      "id": "498"
     },
     {
       "id": "22",
       "slug": "ashe",
       "name": "Ashe",
       "tier": "C",
-      "rank": 73,
-      "win_rate": 46.14,
+      "rank": 72,
+      "win_rate": 45.74,
       "pick_rate": null,
       "tags": [
         "marksman",
@@ -3112,8 +3069,8 @@
       "slug": "jarvaniv",
       "name": "Jarvan IV",
       "tier": "C",
-      "rank": 74,
-      "win_rate": 47.28,
+      "rank": 73,
+      "win_rate": 47.23,
       "pick_rate": null,
       "tags": [
         "fighter",
@@ -3153,95 +3110,53 @@
       "id": "59"
     },
     {
-      "slug": "xayah",
-      "name": "Xayah",
+      "slug": "nasus",
+      "name": "Nasus",
       "tier": "C",
-      "rank": 75,
-      "win_rate": 49.44,
+      "rank": 74,
+      "win_rate": 48.95,
       "pick_rate": null,
       "tags": [
-        "marksman"
+        "fighter",
+        "tank"
       ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/498.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/75.png",
       "baseStats": {
-        "baseHP": 630,
-        "hpGrowth": 107,
-        "baseArmor": 25,
-        "armorGrowth": 4.2,
-        "baseMR": 33,
-        "mrGrowth": 1.1,
-        "baseAD": 60,
-        "adGrowth": 3.5,
-        "baseAS": 0.658,
-        "asGrowth": 3.9,
-        "attackRange": 525,
-        "moveSpeed": 330,
-        "baseMP": 340,
-        "mpGrowth": 40,
-        "baseHPRegen": 3.25,
-        "hpRegenGrowth": 0.75
-      },
-      "kit_tags": [
-        "attack",
-        "cc",
-        "crit",
-        "on_hit"
-      ],
-      "name_zh_TW": "剎雅",
-      "name_zh_CN": "逆羽",
-      "name_ja": "ザヤ",
-      "name_ko": "자야",
-      "id": "498"
-    },
-    {
-      "slug": "zaahen",
-      "name": "Zaahen",
-      "tier": "C",
-      "rank": 76,
-      "win_rate": 52.17,
-      "pick_rate": null,
-      "tags": [
-        "fighter"
-      ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/904.png",
-      "baseStats": {
-        "baseHP": 640,
-        "hpGrowth": 114,
-        "baseArmor": 36,
-        "armorGrowth": 5,
+        "baseHP": 650,
+        "hpGrowth": 104,
+        "baseArmor": 34,
+        "armorGrowth": 4.7,
         "baseMR": 32,
         "mrGrowth": 2.05,
-        "baseAD": 63,
+        "baseAD": 67,
         "adGrowth": 4,
-        "baseAS": 0.625,
-        "asGrowth": 2.5,
-        "attackRange": 175,
-        "moveSpeed": 345,
-        "baseMP": 350,
-        "mpGrowth": 55,
-        "baseHPRegen": 7.5,
-        "hpRegenGrowth": 0.8
+        "baseAS": 0.638,
+        "asGrowth": 3.48,
+        "attackRange": 125,
+        "moveSpeed": 350,
+        "baseMP": 326,
+        "mpGrowth": 62,
+        "baseHPRegen": 9,
+        "hpRegenGrowth": 0.9
       },
       "kit_tags": [
         "attack",
-        "cc",
         "dot",
-        "heal_shield",
-        "movement",
-        "on_hit"
+        "on_hit",
+        "tank"
       ],
-      "name_zh_TW": "薩亨",
-      "name_zh_CN": "不落魔锋",
-      "name_ja": "ザーヘン",
-      "name_ko": "자헨",
-      "id": "904"
+      "name_zh_TW": "納瑟斯",
+      "name_zh_CN": "沙漠死神",
+      "name_ja": "ナサス",
+      "name_ko": "나서스",
+      "id": "75"
     },
     {
       "slug": "pantheon",
       "name": "Pantheon",
       "tier": "C",
-      "rank": 77,
-      "win_rate": 49.55,
+      "rank": 75,
+      "win_rate": 49.43,
       "pick_rate": null,
       "tags": [
         "fighter",
@@ -3280,11 +3195,54 @@
       "id": "80"
     },
     {
+      "slug": "kaisa",
+      "name": "Kai'Sa",
+      "tier": "C",
+      "rank": 76,
+      "win_rate": 46.32,
+      "pick_rate": null,
+      "tags": [
+        "marksman",
+        "mage"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/145.png",
+      "baseStats": {
+        "baseHP": 640,
+        "hpGrowth": 102,
+        "baseArmor": 25,
+        "armorGrowth": 4.2,
+        "baseMR": 33,
+        "mrGrowth": 1.1,
+        "baseAD": 59,
+        "adGrowth": 2.6,
+        "baseAS": 0.644,
+        "asGrowth": 1.8,
+        "attackRange": 525,
+        "moveSpeed": 335,
+        "baseMP": 345,
+        "mpGrowth": 40,
+        "baseHPRegen": 4,
+        "hpRegenGrowth": 0.55
+      },
+      "kit_tags": [
+        "ability",
+        "attack",
+        "crit",
+        "haste",
+        "movement"
+      ],
+      "name_zh_TW": "凱莎",
+      "name_zh_CN": "虚空之女",
+      "name_ja": "カイ＝サ",
+      "name_ko": "카이사",
+      "id": "145"
+    },
+    {
       "slug": "lux",
       "name": "Lux",
       "tier": "C",
-      "rank": 78,
-      "win_rate": 48.63,
+      "rank": 77,
+      "win_rate": 48.72,
       "pick_rate": null,
       "tags": [
         "mage",
@@ -3321,53 +3279,53 @@
       "id": "99"
     },
     {
-      "slug": "udyr",
-      "name": "Udyr",
+      "slug": "sona",
+      "name": "Sona",
       "tier": "C",
-      "rank": 79,
-      "win_rate": 48.95,
+      "rank": 78,
+      "win_rate": 52.06,
       "pick_rate": null,
       "tags": [
-        "fighter",
-        "tank"
+        "support",
+        "mage"
       ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/77.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/37.png",
       "baseStats": {
-        "baseHP": 664,
-        "hpGrowth": 92,
-        "baseArmor": 31,
-        "armorGrowth": 4.7,
-        "baseMR": 32,
-        "mrGrowth": 2.05,
-        "baseAD": 62,
-        "adGrowth": 4,
-        "baseAS": 0.65,
-        "asGrowth": 3,
-        "attackRange": 125,
-        "moveSpeed": 350,
-        "baseMP": 271,
-        "mpGrowth": 50,
-        "baseHPRegen": 6,
-        "hpRegenGrowth": 0.75
+        "baseHP": 550,
+        "hpGrowth": 91,
+        "baseArmor": 26,
+        "armorGrowth": 4.2,
+        "baseMR": 30,
+        "mrGrowth": 1.3,
+        "baseAD": 49,
+        "adGrowth": 3,
+        "baseAS": 0.644,
+        "asGrowth": 2.3,
+        "attackRange": 550,
+        "moveSpeed": 325,
+        "baseMP": 340,
+        "mpGrowth": 45,
+        "baseHPRegen": 5.5,
+        "hpRegenGrowth": 0.55
       },
       "kit_tags": [
+        "ability",
         "cc",
-        "heal_shield",
-        "movement",
-        "tank"
+        "haste",
+        "heal_shield"
       ],
-      "name_zh_TW": "烏迪爾",
-      "name_zh_CN": "兽灵行者",
-      "name_ja": "ウディア",
-      "name_ko": "우디르",
-      "id": "77"
+      "name_zh_TW": "索娜",
+      "name_zh_CN": "琴瑟仙女",
+      "name_ja": "ソナ",
+      "name_ko": "소나",
+      "id": "37"
     },
     {
       "slug": "briar",
       "name": "Briar",
       "tier": "C",
-      "rank": 80,
-      "win_rate": 53.08,
+      "rank": 79,
+      "win_rate": 53.19,
       "pick_rate": null,
       "tags": [
         "fighter",
@@ -3408,54 +3366,94 @@
       "id": "233"
     },
     {
-      "slug": "mel",
-      "name": "Mel",
+      "slug": "draven",
+      "name": "Draven",
+      "tier": "C",
+      "rank": 80,
+      "win_rate": 49.95,
+      "pick_rate": null,
+      "tags": [
+        "marksman"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/119.png",
+      "baseStats": {
+        "baseHP": 675,
+        "hpGrowth": 104,
+        "baseArmor": 29,
+        "armorGrowth": 4.5,
+        "baseMR": 33,
+        "mrGrowth": 1.1,
+        "baseAD": 64,
+        "adGrowth": 3.4,
+        "baseAS": 0.679,
+        "asGrowth": 2.7,
+        "attackRange": 550,
+        "moveSpeed": 330,
+        "baseMP": 361,
+        "mpGrowth": 39,
+        "baseHPRegen": 3.75,
+        "hpRegenGrowth": 0.7
+      },
+      "kit_tags": [
+        "attack",
+        "cc",
+        "crit",
+        "movement",
+        "on_hit"
+      ],
+      "name_zh_TW": "達瑞文",
+      "name_zh_CN": "荣耀行刑官",
+      "name_ja": "ドレイヴン",
+      "name_ko": "드레이븐",
+      "id": "119"
+    },
+    {
+      "slug": "zyra",
+      "name": "Zyra",
       "tier": "C",
       "rank": 81,
-      "win_rate": 47.77,
+      "win_rate": 50.33,
       "pick_rate": null,
       "tags": [
         "mage",
         "support"
       ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/800.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/143.png",
       "baseStats": {
-        "baseHP": 630,
-        "hpGrowth": 99,
-        "baseArmor": 21,
-        "armorGrowth": 5.2,
+        "baseHP": 574,
+        "hpGrowth": 93,
+        "baseArmor": 29,
+        "armorGrowth": 4.2,
         "baseMR": 30,
         "mrGrowth": 1.3,
-        "baseAD": 54,
-        "adGrowth": 3.3,
-        "baseAS": 0.625,
-        "asGrowth": 2.5,
-        "attackRange": 550,
-        "moveSpeed": 330,
-        "baseMP": 480,
-        "mpGrowth": 28,
-        "baseHPRegen": 6,
-        "hpRegenGrowth": 0.55
+        "baseAD": 53,
+        "adGrowth": 3.2,
+        "baseAS": 0.681,
+        "asGrowth": 2.11,
+        "attackRange": 575,
+        "moveSpeed": 340,
+        "baseMP": 418,
+        "mpGrowth": 25,
+        "baseHPRegen": 5.5,
+        "hpRegenGrowth": 0.5
       },
       "kit_tags": [
         "ability",
         "cc",
-        "dot",
-        "haste",
-        "heal_shield"
+        "haste"
       ],
-      "name_zh_TW": "梅爾",
-      "name_zh_CN": "流光镜影",
-      "name_ja": "メル",
-      "name_ko": "멜",
-      "id": "800"
+      "name_zh_TW": "枷蘿",
+      "name_zh_CN": "荆棘之兴",
+      "name_ja": "ザイラ",
+      "name_ko": "자이라",
+      "id": "143"
     },
     {
       "slug": "chogath",
       "name": "Cho'Gath",
       "tier": "C",
       "rank": 82,
-      "win_rate": 47.3,
+      "win_rate": 47.32,
       "pick_rate": null,
       "tags": [
         "tank",
@@ -3493,53 +3491,11 @@
       "id": "31"
     },
     {
-      "slug": "vladimir",
-      "name": "Vladimir",
-      "tier": "C",
-      "rank": 83,
-      "win_rate": 47.91,
-      "pick_rate": null,
-      "tags": [
-        "mage",
-        "fighter"
-      ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/8.png",
-      "baseStats": {
-        "baseHP": 600,
-        "hpGrowth": 110,
-        "baseArmor": 24,
-        "armorGrowth": 4.5,
-        "baseMR": 30,
-        "mrGrowth": 1.3,
-        "baseAD": 55,
-        "adGrowth": 3,
-        "baseAS": 0.658,
-        "asGrowth": 2,
-        "attackRange": 450,
-        "moveSpeed": 330,
-        "baseMP": 2,
-        "mpGrowth": 0,
-        "baseHPRegen": 7,
-        "hpRegenGrowth": 0.6
-      },
-      "kit_tags": [
-        "ability",
-        "haste",
-        "heal_shield",
-        "on_hit"
-      ],
-      "name_zh_TW": "弗拉迪米爾",
-      "name_zh_CN": "猩红收割者",
-      "name_ja": "ブラッドミア",
-      "name_ko": "블라디미르",
-      "id": "8"
-    },
-    {
       "slug": "shaco",
       "name": "Shaco",
       "tier": "C",
-      "rank": 84,
-      "win_rate": 46.58,
+      "rank": 83,
+      "win_rate": 46.89,
       "pick_rate": null,
       "tags": [
         "assassin"
@@ -3578,11 +3534,98 @@
       "id": "35"
     },
     {
+      "slug": "mel",
+      "name": "Mel",
+      "tier": "C",
+      "rank": 84,
+      "win_rate": 47.6,
+      "pick_rate": null,
+      "tags": [
+        "mage",
+        "support"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/800.png",
+      "baseStats": {
+        "baseHP": 630,
+        "hpGrowth": 99,
+        "baseArmor": 21,
+        "armorGrowth": 5.2,
+        "baseMR": 30,
+        "mrGrowth": 1.3,
+        "baseAD": 54,
+        "adGrowth": 3.3,
+        "baseAS": 0.625,
+        "asGrowth": 2.5,
+        "attackRange": 550,
+        "moveSpeed": 330,
+        "baseMP": 480,
+        "mpGrowth": 28,
+        "baseHPRegen": 6,
+        "hpRegenGrowth": 0.55
+      },
+      "kit_tags": [
+        "ability",
+        "cc",
+        "dot",
+        "haste",
+        "heal_shield"
+      ],
+      "name_zh_TW": "梅爾",
+      "name_zh_CN": "流光镜影",
+      "name_ja": "メル",
+      "name_ko": "멜",
+      "id": "800"
+    },
+    {
+      "slug": "darius",
+      "name": "Darius",
+      "tier": "C",
+      "rank": 85,
+      "win_rate": 47.95,
+      "pick_rate": null,
+      "tags": [
+        "fighter",
+        "tank"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/122.png",
+      "baseStats": {
+        "baseHP": 652,
+        "hpGrowth": 114,
+        "baseArmor": 37,
+        "armorGrowth": 5.2,
+        "baseMR": 32,
+        "mrGrowth": 2.05,
+        "baseAD": 64,
+        "adGrowth": 5,
+        "baseAS": 0.625,
+        "asGrowth": 1,
+        "attackRange": 175,
+        "moveSpeed": 340,
+        "baseMP": 263,
+        "mpGrowth": 58,
+        "baseHPRegen": 10,
+        "hpRegenGrowth": 0.95
+      },
+      "kit_tags": [
+        "attack",
+        "cc",
+        "dot",
+        "heal_shield",
+        "on_hit",
+        "tank"
+      ],
+      "name_zh_TW": "達瑞斯",
+      "name_zh_CN": "诺克萨斯之手",
+      "name_ja": "ダリウス",
+      "name_ko": "다리우스",
+      "id": "122"
+    },
+    {
       "slug": "nautilus",
       "name": "Nautilus",
       "tier": "C",
-      "rank": 85,
-      "win_rate": 48.4,
+      "rank": 86,
+      "win_rate": 48.39,
       "pick_rate": null,
       "tags": [
         "tank",
@@ -3623,267 +3666,11 @@
       "id": "111"
     },
     {
-      "slug": "darius",
-      "name": "Darius",
-      "tier": "C",
-      "rank": 86,
-      "win_rate": 47.88,
-      "pick_rate": null,
-      "tags": [
-        "fighter",
-        "tank"
-      ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/122.png",
-      "baseStats": {
-        "baseHP": 652,
-        "hpGrowth": 114,
-        "baseArmor": 37,
-        "armorGrowth": 5.2,
-        "baseMR": 32,
-        "mrGrowth": 2.05,
-        "baseAD": 64,
-        "adGrowth": 5,
-        "baseAS": 0.625,
-        "asGrowth": 1,
-        "attackRange": 175,
-        "moveSpeed": 340,
-        "baseMP": 263,
-        "mpGrowth": 58,
-        "baseHPRegen": 10,
-        "hpRegenGrowth": 0.95
-      },
-      "kit_tags": [
-        "attack",
-        "cc",
-        "dot",
-        "heal_shield",
-        "on_hit",
-        "tank"
-      ],
-      "name_zh_TW": "達瑞斯",
-      "name_zh_CN": "诺克萨斯之手",
-      "name_ja": "ダリウス",
-      "name_ko": "다리우스",
-      "id": "122"
-    },
-    {
-      "slug": "draven",
-      "name": "Draven",
-      "tier": "C",
-      "rank": 87,
-      "win_rate": 49.75,
-      "pick_rate": null,
-      "tags": [
-        "marksman"
-      ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/119.png",
-      "baseStats": {
-        "baseHP": 675,
-        "hpGrowth": 104,
-        "baseArmor": 29,
-        "armorGrowth": 4.5,
-        "baseMR": 33,
-        "mrGrowth": 1.1,
-        "baseAD": 62,
-        "adGrowth": 3.4,
-        "baseAS": 0.679,
-        "asGrowth": 2.7,
-        "attackRange": 550,
-        "moveSpeed": 330,
-        "baseMP": 361,
-        "mpGrowth": 39,
-        "baseHPRegen": 3.75,
-        "hpRegenGrowth": 0.7
-      },
-      "kit_tags": [
-        "attack",
-        "cc",
-        "crit",
-        "movement",
-        "on_hit"
-      ],
-      "name_zh_TW": "達瑞文",
-      "name_zh_CN": "荣耀行刑官",
-      "name_ja": "ドレイヴン",
-      "name_ko": "드레이븐",
-      "id": "119"
-    },
-    {
-      "slug": "talon",
-      "name": "Talon",
-      "tier": "C",
-      "rank": 88,
-      "win_rate": 50.12,
-      "pick_rate": null,
-      "tags": [
-        "assassin"
-      ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/91.png",
-      "baseStats": {
-        "baseHP": 658,
-        "hpGrowth": 109,
-        "baseArmor": 30,
-        "armorGrowth": 4.7,
-        "baseMR": 36,
-        "mrGrowth": 2.05,
-        "baseAD": 68,
-        "adGrowth": 3.1,
-        "baseAS": 0.625,
-        "asGrowth": 2.9,
-        "attackRange": 125,
-        "moveSpeed": 335,
-        "baseMP": 400,
-        "mpGrowth": 37,
-        "baseHPRegen": 8.5,
-        "hpRegenGrowth": 0.75
-      },
-      "kit_tags": [
-        "attack",
-        "crit",
-        "dot",
-        "movement",
-        "on_hit"
-      ],
-      "name_zh_TW": "塔隆",
-      "name_zh_CN": "刀锋之影",
-      "name_ja": "タロン",
-      "name_ko": "탈론",
-      "id": "91"
-    },
-    {
-      "slug": "kassadin",
-      "name": "Kassadin",
-      "tier": "C",
-      "rank": 89,
-      "win_rate": 50.62,
-      "pick_rate": null,
-      "tags": [
-        "assassin",
-        "mage"
-      ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/38.png",
-      "baseStats": {
-        "baseHP": 646,
-        "hpGrowth": 113,
-        "baseArmor": 21,
-        "armorGrowth": 4,
-        "baseMR": 30,
-        "mrGrowth": 1.3,
-        "baseAD": 59,
-        "adGrowth": 3.9,
-        "baseAS": 0.64,
-        "asGrowth": 3.7,
-        "attackRange": 150,
-        "moveSpeed": 335,
-        "baseMP": 400,
-        "mpGrowth": 87,
-        "baseHPRegen": 6,
-        "hpRegenGrowth": 0.5
-      },
-      "kit_tags": [
-        "ability",
-        "haste",
-        "heal_shield",
-        "movement"
-      ],
-      "name_zh_TW": "卡薩丁",
-      "name_zh_CN": "虚空行者",
-      "name_ja": "カサディン",
-      "name_ko": "카사딘",
-      "id": "38"
-    },
-    {
-      "slug": "varus",
-      "name": "Varus",
-      "tier": "C",
-      "rank": 90,
-      "win_rate": 47.08,
-      "pick_rate": null,
-      "tags": [
-        "marksman",
-        "mage"
-      ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/110.png",
-      "baseStats": {
-        "baseHP": 600,
-        "hpGrowth": 105,
-        "baseArmor": 24,
-        "armorGrowth": 4,
-        "baseMR": 33,
-        "mrGrowth": 1.1,
-        "baseAD": 59,
-        "adGrowth": 3.4,
-        "baseAS": 0.658,
-        "asGrowth": 3.5,
-        "attackRange": 575,
-        "moveSpeed": 330,
-        "baseMP": 320,
-        "mpGrowth": 40,
-        "baseHPRegen": 3.5,
-        "hpRegenGrowth": 0.55
-      },
-      "kit_tags": [
-        "ability",
-        "attack",
-        "cc",
-        "crit",
-        "haste",
-        "heal_shield"
-      ],
-      "name_zh_TW": "法洛士",
-      "name_zh_CN": "惩戒之箭",
-      "name_ja": "ヴァルス",
-      "name_ko": "바루스",
-      "id": "110"
-    },
-    {
-      "slug": "ornn",
-      "name": "Ornn",
-      "tier": "C",
-      "rank": 91,
-      "win_rate": 48.14,
-      "pick_rate": null,
-      "tags": [
-        "tank"
-      ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/516.png",
-      "baseStats": {
-        "baseHP": 660,
-        "hpGrowth": 109,
-        "baseArmor": 33,
-        "armorGrowth": 5.2,
-        "baseMR": 32,
-        "mrGrowth": 2.05,
-        "baseAD": 69,
-        "adGrowth": 3.5,
-        "baseAS": 0.625,
-        "asGrowth": 2,
-        "attackRange": 175,
-        "moveSpeed": 335,
-        "baseMP": 341,
-        "mpGrowth": 65,
-        "baseHPRegen": 9,
-        "hpRegenGrowth": 0.9
-      },
-      "kit_tags": [
-        "attack",
-        "cc",
-        "dot",
-        "movement",
-        "tank"
-      ],
-      "name_zh_TW": "鄂爾",
-      "name_zh_CN": "山隐之焰",
-      "name_ja": "オーン",
-      "name_ko": "오른",
-      "id": "516"
-    },
-    {
       "slug": "heimerdinger",
       "name": "Heimerdinger",
       "tier": "C",
-      "rank": 92,
-      "win_rate": 50.34,
+      "rank": 87,
+      "win_rate": 50.86,
       "pick_rate": null,
       "tags": [
         "mage",
@@ -3921,178 +3708,53 @@
       "id": "74"
     },
     {
-      "slug": "yuumi",
-      "name": "Yuumi",
+      "slug": "talon",
+      "name": "Talon",
       "tier": "C",
-      "rank": 93,
-      "win_rate": 51.04,
+      "rank": 88,
+      "win_rate": 49.96,
       "pick_rate": null,
       "tags": [
-        "support",
-        "mage"
+        "assassin"
       ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/350.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/91.png",
       "baseStats": {
-        "baseHP": 500,
-        "hpGrowth": 69,
-        "baseArmor": 25,
-        "armorGrowth": 4.2,
-        "baseMR": 25,
-        "mrGrowth": 1.1,
-        "baseAD": 49,
-        "adGrowth": 3.1,
-        "baseAS": 0.625,
-        "asGrowth": 1,
-        "attackRange": 425,
-        "moveSpeed": 330,
-        "baseMP": 440,
-        "mpGrowth": 45,
-        "baseHPRegen": 5,
-        "hpRegenGrowth": 0.55
-      },
-      "kit_tags": [
-        "ability",
-        "dot",
-        "heal_shield",
-        "movement"
-      ],
-      "name_zh_TW": "悠咪",
-      "name_zh_CN": "魔法猫咪",
-      "name_ja": "ユーミ",
-      "name_ko": "유미",
-      "id": "350"
-    },
-    {
-      "slug": "ziggs",
-      "name": "Ziggs",
-      "tier": "C",
-      "rank": 94,
-      "win_rate": 48.55,
-      "pick_rate": null,
-      "tags": [
-        "mage"
-      ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/115.png",
-      "baseStats": {
-        "baseHP": 606,
-        "hpGrowth": 106,
-        "baseArmor": 21,
+        "baseHP": 658,
+        "hpGrowth": 109,
+        "baseArmor": 30,
         "armorGrowth": 4.7,
-        "baseMR": 30,
-        "mrGrowth": 1.3,
-        "baseAD": 55,
-        "adGrowth": 3.1,
-        "baseAS": 0.656,
-        "asGrowth": 2,
-        "attackRange": 550,
-        "moveSpeed": 325,
-        "baseMP": 480,
-        "mpGrowth": 23.5,
-        "baseHPRegen": 6.5,
-        "hpRegenGrowth": 0.6
-      },
-      "kit_tags": [
-        "ability",
-        "cc",
-        "haste",
-        "movement"
-      ],
-      "name_zh_TW": "希格斯",
-      "name_zh_CN": "爆破鬼才",
-      "name_ja": "ジグス",
-      "name_ko": "직스",
-      "id": "115"
-    },
-    {
-      "slug": "rengar",
-      "name": "Rengar",
-      "tier": "C",
-      "rank": 95,
-      "win_rate": 49.07,
-      "pick_rate": null,
-      "tags": [
-        "assassin",
-        "fighter"
-      ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/107.png",
-      "baseStats": {
-        "baseHP": 590,
-        "hpGrowth": 104,
-        "baseArmor": 34,
-        "armorGrowth": 4.2,
-        "baseMR": 32,
+        "baseMR": 36,
         "mrGrowth": 2.05,
         "baseAD": 68,
-        "adGrowth": 3,
-        "baseAS": 0.667,
-        "asGrowth": 3,
+        "adGrowth": 3.1,
+        "baseAS": 0.625,
+        "asGrowth": 2.9,
         "attackRange": 125,
-        "moveSpeed": 345,
-        "baseMP": 4,
-        "mpGrowth": 0,
-        "baseHPRegen": 6,
-        "hpRegenGrowth": 0.5
+        "moveSpeed": 335,
+        "baseMP": 400,
+        "mpGrowth": 37,
+        "baseHPRegen": 8.5,
+        "hpRegenGrowth": 0.75
       },
       "kit_tags": [
         "attack",
-        "cc",
-        "heal_shield",
+        "crit",
+        "dot",
         "movement",
         "on_hit"
       ],
-      "name_zh_TW": "雷葛爾",
-      "name_zh_CN": "傲之追猎者",
-      "name_ja": "レンガー",
-      "name_ko": "렝가",
-      "id": "107"
-    },
-    {
-      "slug": "zyra",
-      "name": "Zyra",
-      "tier": "C",
-      "rank": 96,
-      "win_rate": 49.64,
-      "pick_rate": null,
-      "tags": [
-        "mage",
-        "support"
-      ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/143.png",
-      "baseStats": {
-        "baseHP": 574,
-        "hpGrowth": 93,
-        "baseArmor": 29,
-        "armorGrowth": 4.2,
-        "baseMR": 30,
-        "mrGrowth": 1.3,
-        "baseAD": 53,
-        "adGrowth": 3.2,
-        "baseAS": 0.681,
-        "asGrowth": 2.11,
-        "attackRange": 575,
-        "moveSpeed": 340,
-        "baseMP": 418,
-        "mpGrowth": 25,
-        "baseHPRegen": 5.5,
-        "hpRegenGrowth": 0.5
-      },
-      "kit_tags": [
-        "ability",
-        "cc",
-        "haste"
-      ],
-      "name_zh_TW": "枷蘿",
-      "name_zh_CN": "荆棘之兴",
-      "name_ja": "ザイラ",
-      "name_ko": "자이라",
-      "id": "143"
+      "name_zh_TW": "塔隆",
+      "name_zh_CN": "刀锋之影",
+      "name_ja": "タロン",
+      "name_ko": "탈론",
+      "id": "91"
     },
     {
       "slug": "poppy",
       "name": "Poppy",
       "tier": "C",
-      "rank": 97,
-      "win_rate": 49.82,
+      "rank": 89,
+      "win_rate": 50.08,
       "pick_rate": null,
       "tags": [
         "tank",
@@ -4132,11 +3794,97 @@
       "id": "78"
     },
     {
+      "slug": "udyr",
+      "name": "Udyr",
+      "tier": "C",
+      "rank": 90,
+      "win_rate": 48.69,
+      "pick_rate": null,
+      "tags": [
+        "fighter",
+        "tank"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/77.png",
+      "baseStats": {
+        "baseHP": 664,
+        "hpGrowth": 92,
+        "baseArmor": 31,
+        "armorGrowth": 4.7,
+        "baseMR": 32,
+        "mrGrowth": 2.05,
+        "baseAD": 62,
+        "adGrowth": 4,
+        "baseAS": 0.65,
+        "asGrowth": 3,
+        "attackRange": 125,
+        "moveSpeed": 350,
+        "baseMP": 271,
+        "mpGrowth": 50,
+        "baseHPRegen": 6,
+        "hpRegenGrowth": 0.75
+      },
+      "kit_tags": [
+        "cc",
+        "heal_shield",
+        "movement",
+        "tank"
+      ],
+      "name_zh_TW": "烏迪爾",
+      "name_zh_CN": "兽灵行者",
+      "name_ja": "ウディア",
+      "name_ko": "우디르",
+      "id": "77"
+    },
+    {
+      "slug": "varus",
+      "name": "Varus",
+      "tier": "C",
+      "rank": 91,
+      "win_rate": 47.03,
+      "pick_rate": null,
+      "tags": [
+        "marksman",
+        "mage"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/110.png",
+      "baseStats": {
+        "baseHP": 600,
+        "hpGrowth": 105,
+        "baseArmor": 24,
+        "armorGrowth": 4,
+        "baseMR": 33,
+        "mrGrowth": 1.1,
+        "baseAD": 59,
+        "adGrowth": 3.4,
+        "baseAS": 0.658,
+        "asGrowth": 3.5,
+        "attackRange": 575,
+        "moveSpeed": 330,
+        "baseMP": 320,
+        "mpGrowth": 40,
+        "baseHPRegen": 3.5,
+        "hpRegenGrowth": 0.55
+      },
+      "kit_tags": [
+        "ability",
+        "attack",
+        "cc",
+        "crit",
+        "haste",
+        "heal_shield"
+      ],
+      "name_zh_TW": "法洛士",
+      "name_zh_CN": "惩戒之箭",
+      "name_ja": "ヴァルス",
+      "name_ko": "바루스",
+      "id": "110"
+    },
+    {
       "slug": "janna",
       "name": "Janna",
       "tier": "C",
-      "rank": 98,
-      "win_rate": 52.9,
+      "rank": 92,
+      "win_rate": 53.05,
       "pick_rate": null,
       "tags": [
         "support",
@@ -4174,11 +3922,264 @@
       "id": "40"
     },
     {
+      "slug": "yuumi",
+      "name": "Yuumi",
+      "tier": "C",
+      "rank": 93,
+      "win_rate": 51.11,
+      "pick_rate": null,
+      "tags": [
+        "support",
+        "mage"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/350.png",
+      "baseStats": {
+        "baseHP": 500,
+        "hpGrowth": 69,
+        "baseArmor": 25,
+        "armorGrowth": 4.2,
+        "baseMR": 25,
+        "mrGrowth": 1.1,
+        "baseAD": 49,
+        "adGrowth": 3.1,
+        "baseAS": 0.625,
+        "asGrowth": 1,
+        "attackRange": 425,
+        "moveSpeed": 330,
+        "baseMP": 440,
+        "mpGrowth": 45,
+        "baseHPRegen": 5,
+        "hpRegenGrowth": 0.55
+      },
+      "kit_tags": [
+        "ability",
+        "dot",
+        "heal_shield",
+        "movement"
+      ],
+      "name_zh_TW": "悠咪",
+      "name_zh_CN": "魔法猫咪",
+      "name_ja": "ユーミ",
+      "name_ko": "유미",
+      "id": "350"
+    },
+    {
+      "slug": "vladimir",
+      "name": "Vladimir",
+      "tier": "C",
+      "rank": 94,
+      "win_rate": 47.53,
+      "pick_rate": null,
+      "tags": [
+        "mage",
+        "fighter"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/8.png",
+      "baseStats": {
+        "baseHP": 600,
+        "hpGrowth": 110,
+        "baseArmor": 24,
+        "armorGrowth": 4.5,
+        "baseMR": 30,
+        "mrGrowth": 1.3,
+        "baseAD": 55,
+        "adGrowth": 3,
+        "baseAS": 0.658,
+        "asGrowth": 2,
+        "attackRange": 450,
+        "moveSpeed": 330,
+        "baseMP": 2,
+        "mpGrowth": 0,
+        "baseHPRegen": 7,
+        "hpRegenGrowth": 0.6
+      },
+      "kit_tags": [
+        "ability",
+        "haste",
+        "heal_shield",
+        "on_hit"
+      ],
+      "name_zh_TW": "弗拉迪米爾",
+      "name_zh_CN": "猩红收割者",
+      "name_ja": "ブラッドミア",
+      "name_ko": "블라디미르",
+      "id": "8"
+    },
+    {
+      "slug": "leona",
+      "name": "Leona",
+      "tier": "C",
+      "rank": 95,
+      "win_rate": 48.82,
+      "pick_rate": null,
+      "tags": [
+        "tank",
+        "support"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/89.png",
+      "baseStats": {
+        "baseHP": 646,
+        "hpGrowth": 101,
+        "baseArmor": 43,
+        "armorGrowth": 4.8,
+        "baseMR": 32,
+        "mrGrowth": 2.05,
+        "baseAD": 60,
+        "adGrowth": 3,
+        "baseAS": 0.625,
+        "asGrowth": 2.9,
+        "attackRange": 125,
+        "moveSpeed": 335,
+        "baseMP": 302,
+        "mpGrowth": 40,
+        "baseHPRegen": 8.5,
+        "hpRegenGrowth": 0.85
+      },
+      "kit_tags": [
+        "cc",
+        "heal_shield",
+        "on_hit",
+        "tank"
+      ],
+      "name_zh_TW": "雷歐娜",
+      "name_zh_CN": "曙光女神",
+      "name_ja": "レオナ",
+      "name_ko": "레오나",
+      "id": "89"
+    },
+    {
+      "slug": "ornn",
+      "name": "Ornn",
+      "tier": "C",
+      "rank": 96,
+      "win_rate": 48.11,
+      "pick_rate": null,
+      "tags": [
+        "tank"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/516.png",
+      "baseStats": {
+        "baseHP": 660,
+        "hpGrowth": 109,
+        "baseArmor": 33,
+        "armorGrowth": 5.2,
+        "baseMR": 32,
+        "mrGrowth": 2.05,
+        "baseAD": 69,
+        "adGrowth": 3.5,
+        "baseAS": 0.625,
+        "asGrowth": 2,
+        "attackRange": 175,
+        "moveSpeed": 335,
+        "baseMP": 341,
+        "mpGrowth": 65,
+        "baseHPRegen": 9,
+        "hpRegenGrowth": 0.9
+      },
+      "kit_tags": [
+        "attack",
+        "cc",
+        "dot",
+        "movement",
+        "tank"
+      ],
+      "name_zh_TW": "鄂爾",
+      "name_zh_CN": "山隐之焰",
+      "name_ja": "オーン",
+      "name_ko": "오른",
+      "id": "516"
+    },
+    {
+      "slug": "ziggs",
+      "name": "Ziggs",
+      "tier": "C",
+      "rank": 97,
+      "win_rate": 48.62,
+      "pick_rate": null,
+      "tags": [
+        "mage"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/115.png",
+      "baseStats": {
+        "baseHP": 606,
+        "hpGrowth": 106,
+        "baseArmor": 21,
+        "armorGrowth": 4.7,
+        "baseMR": 30,
+        "mrGrowth": 1.3,
+        "baseAD": 55,
+        "adGrowth": 3.1,
+        "baseAS": 0.656,
+        "asGrowth": 2,
+        "attackRange": 550,
+        "moveSpeed": 325,
+        "baseMP": 480,
+        "mpGrowth": 23.5,
+        "baseHPRegen": 6.5,
+        "hpRegenGrowth": 0.6
+      },
+      "kit_tags": [
+        "ability",
+        "cc",
+        "haste",
+        "movement"
+      ],
+      "name_zh_TW": "希格斯",
+      "name_zh_CN": "爆破鬼才",
+      "name_ja": "ジグス",
+      "name_ko": "직스",
+      "id": "115"
+    },
+    {
+      "slug": "volibear",
+      "name": "Volibear",
+      "tier": "C",
+      "rank": 98,
+      "win_rate": 49.17,
+      "pick_rate": null,
+      "tags": [
+        "fighter",
+        "tank"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/106.png",
+      "baseStats": {
+        "baseHP": 650,
+        "hpGrowth": 104,
+        "baseArmor": 35,
+        "armorGrowth": 5.2,
+        "baseMR": 32,
+        "mrGrowth": 2.05,
+        "baseAD": 65,
+        "adGrowth": 3.5,
+        "baseAS": 0.625,
+        "asGrowth": 2,
+        "attackRange": 150,
+        "moveSpeed": 340,
+        "baseMP": 350,
+        "mpGrowth": 70,
+        "baseHPRegen": 9,
+        "hpRegenGrowth": 0.75
+      },
+      "kit_tags": [
+        "attack",
+        "cc",
+        "heal_shield",
+        "movement",
+        "on_hit",
+        "tank"
+      ],
+      "name_zh_TW": "弗力貝爾",
+      "name_zh_CN": "不灭狂雷",
+      "name_ja": "ボリベア",
+      "name_ko": "볼리베어",
+      "id": "106"
+    },
+    {
       "slug": "jayce",
       "name": "Jayce",
       "tier": "C",
       "rank": 99,
-      "win_rate": 46.94,
+      "win_rate": 46.91,
       "pick_rate": null,
       "tags": [
         "fighter",
@@ -4217,53 +4218,11 @@
       "id": "126"
     },
     {
-      "slug": "leona",
-      "name": "Leona",
-      "tier": "C",
-      "rank": 100,
-      "win_rate": 48.67,
-      "pick_rate": null,
-      "tags": [
-        "tank",
-        "support"
-      ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/89.png",
-      "baseStats": {
-        "baseHP": 646,
-        "hpGrowth": 101,
-        "baseArmor": 43,
-        "armorGrowth": 4.8,
-        "baseMR": 32,
-        "mrGrowth": 2.05,
-        "baseAD": 60,
-        "adGrowth": 3,
-        "baseAS": 0.625,
-        "asGrowth": 2.9,
-        "attackRange": 125,
-        "moveSpeed": 335,
-        "baseMP": 302,
-        "mpGrowth": 40,
-        "baseHPRegen": 8.5,
-        "hpRegenGrowth": 0.85
-      },
-      "kit_tags": [
-        "cc",
-        "heal_shield",
-        "on_hit",
-        "tank"
-      ],
-      "name_zh_TW": "雷歐娜",
-      "name_zh_CN": "曙光女神",
-      "name_ja": "レオナ",
-      "name_ko": "레오나",
-      "id": "89"
-    },
-    {
       "slug": "soraka",
       "name": "Soraka",
       "tier": "C",
-      "rank": 101,
-      "win_rate": 49.52,
+      "rank": 100,
+      "win_rate": 49.56,
       "pick_rate": null,
       "tags": [
         "support",
@@ -4300,11 +4259,96 @@
       "id": "16"
     },
     {
+      "slug": "kassadin",
+      "name": "Kassadin",
+      "tier": "C",
+      "rank": 101,
+      "win_rate": 50.18,
+      "pick_rate": null,
+      "tags": [
+        "assassin",
+        "mage"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/38.png",
+      "baseStats": {
+        "baseHP": 646,
+        "hpGrowth": 113,
+        "baseArmor": 21,
+        "armorGrowth": 4,
+        "baseMR": 30,
+        "mrGrowth": 1.3,
+        "baseAD": 59,
+        "adGrowth": 3.9,
+        "baseAS": 0.64,
+        "asGrowth": 3.7,
+        "attackRange": 150,
+        "moveSpeed": 335,
+        "baseMP": 400,
+        "mpGrowth": 87,
+        "baseHPRegen": 6,
+        "hpRegenGrowth": 0.5
+      },
+      "kit_tags": [
+        "ability",
+        "haste",
+        "heal_shield",
+        "movement"
+      ],
+      "name_zh_TW": "卡薩丁",
+      "name_zh_CN": "虚空行者",
+      "name_ja": "カサディン",
+      "name_ko": "카사딘",
+      "id": "38"
+    },
+    {
+      "slug": "rengar",
+      "name": "Rengar",
+      "tier": "C",
+      "rank": 102,
+      "win_rate": 48.65,
+      "pick_rate": null,
+      "tags": [
+        "assassin",
+        "fighter"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/107.png",
+      "baseStats": {
+        "baseHP": 590,
+        "hpGrowth": 104,
+        "baseArmor": 34,
+        "armorGrowth": 4.2,
+        "baseMR": 32,
+        "mrGrowth": 2.05,
+        "baseAD": 68,
+        "adGrowth": 3,
+        "baseAS": 0.667,
+        "asGrowth": 3,
+        "attackRange": 125,
+        "moveSpeed": 345,
+        "baseMP": 4,
+        "mpGrowth": 0,
+        "baseHPRegen": 6,
+        "hpRegenGrowth": 0.5
+      },
+      "kit_tags": [
+        "attack",
+        "cc",
+        "heal_shield",
+        "movement",
+        "on_hit"
+      ],
+      "name_zh_TW": "雷葛爾",
+      "name_zh_CN": "傲之追猎者",
+      "name_ja": "レンガー",
+      "name_ko": "렝가",
+      "id": "107"
+    },
+    {
       "slug": "kogmaw",
       "name": "Kog'Maw",
       "tier": "C",
-      "rank": 102,
-      "win_rate": 49.44,
+      "rank": 103,
+      "win_rate": 49.31,
       "pick_rate": null,
       "tags": [
         "marksman",
@@ -4341,53 +4385,11 @@
       "id": "96"
     },
     {
-      "slug": "illaoi",
-      "name": "Illaoi",
-      "tier": "C",
-      "rank": 103,
-      "win_rate": 47.95,
-      "pick_rate": null,
-      "tags": [
-        "fighter",
-        "tank"
-      ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/420.png",
-      "baseStats": {
-        "baseHP": 656,
-        "hpGrowth": 115,
-        "baseArmor": 35,
-        "armorGrowth": 5,
-        "baseMR": 32,
-        "mrGrowth": 2.05,
-        "baseAD": 65,
-        "adGrowth": 5,
-        "baseAS": 0.625,
-        "asGrowth": 2.5,
-        "attackRange": 125,
-        "moveSpeed": 350,
-        "baseMP": 350,
-        "mpGrowth": 50,
-        "baseHPRegen": 9.5,
-        "hpRegenGrowth": 0.8
-      },
-      "kit_tags": [
-        "attack",
-        "heal_shield",
-        "on_hit",
-        "tank"
-      ],
-      "name_zh_TW": "伊羅旖",
-      "name_zh_CN": "海兽祭司",
-      "name_ja": "イラオイ",
-      "name_ko": "일라오이",
-      "id": "420"
-    },
-    {
       "slug": "monkeyking",
       "name": "Wukong",
       "tier": "C",
       "rank": 104,
-      "win_rate": 48.96,
+      "win_rate": 49.04,
       "pick_rate": null,
       "tags": [
         "fighter",
@@ -4432,7 +4434,7 @@
       "name": "Nidalee",
       "tier": "C",
       "rank": 105,
-      "win_rate": 47.5,
+      "win_rate": 47.49,
       "pick_rate": null,
       "tags": [
         "assassin",
@@ -4472,53 +4474,95 @@
       "id": "76"
     },
     {
-      "slug": "samira",
-      "name": "Samira",
+      "slug": "illaoi",
+      "name": "Illaoi",
       "tier": "C",
       "rank": 106,
-      "win_rate": 48.28,
+      "win_rate": 48.05,
       "pick_rate": null,
       "tags": [
-        "marksman",
-        "assassin"
+        "fighter",
+        "tank"
       ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/360.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/420.png",
       "baseStats": {
-        "baseHP": 630,
-        "hpGrowth": 108,
-        "baseArmor": 26,
-        "armorGrowth": 4.7,
-        "baseMR": 33,
-        "mrGrowth": 1.1,
-        "baseAD": 57,
-        "adGrowth": 3,
-        "baseAS": 0.658,
-        "asGrowth": 3.3,
-        "attackRange": 500,
-        "moveSpeed": 335,
-        "baseMP": 349,
-        "mpGrowth": 38,
-        "baseHPRegen": 3.25,
-        "hpRegenGrowth": 0.55
+        "baseHP": 656,
+        "hpGrowth": 115,
+        "baseArmor": 35,
+        "armorGrowth": 5,
+        "baseMR": 32,
+        "mrGrowth": 2.05,
+        "baseAD": 65,
+        "adGrowth": 5,
+        "baseAS": 0.625,
+        "asGrowth": 2.5,
+        "attackRange": 125,
+        "moveSpeed": 350,
+        "baseMP": 350,
+        "mpGrowth": 50,
+        "baseHPRegen": 9.5,
+        "hpRegenGrowth": 0.8
       },
       "kit_tags": [
         "attack",
-        "crit",
+        "heal_shield",
+        "on_hit",
+        "tank"
+      ],
+      "name_zh_TW": "伊羅旖",
+      "name_zh_CN": "海兽祭司",
+      "name_ja": "イラオイ",
+      "name_ko": "일라오이",
+      "id": "420"
+    },
+    {
+      "slug": "khazix",
+      "name": "Kha'Zix",
+      "tier": "C",
+      "rank": 107,
+      "win_rate": 47.83,
+      "pick_rate": null,
+      "tags": [
+        "assassin"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/121.png",
+      "baseStats": {
+        "baseHP": 643,
+        "hpGrowth": 99,
+        "baseArmor": 32,
+        "armorGrowth": 4.2,
+        "baseMR": 32,
+        "mrGrowth": 2.05,
+        "baseAD": 60,
+        "adGrowth": 3.1,
+        "baseAS": 0.668,
+        "asGrowth": 2.7,
+        "attackRange": 125,
+        "moveSpeed": 345,
+        "baseMP": 327,
+        "mpGrowth": 40,
+        "baseHPRegen": 7.5,
+        "hpRegenGrowth": 0.75
+      },
+      "kit_tags": [
+        "ability",
+        "attack",
+        "cc",
         "movement",
         "on_hit"
       ],
-      "name_zh_TW": "煞蜜拉",
-      "name_zh_CN": "沙漠玫瑰",
-      "name_ja": "サミーラ",
-      "name_ko": "사미라",
-      "id": "360"
+      "name_zh_TW": "卡力斯",
+      "name_zh_CN": "虚空掠夺者",
+      "name_ja": "カ＝ジックス",
+      "name_ko": "카직스",
+      "id": "121"
     },
     {
       "slug": "amumu",
       "name": "Amumu",
       "tier": "C",
-      "rank": 107,
-      "win_rate": 48.52,
+      "rank": 108,
+      "win_rate": 48.58,
       "pick_rate": null,
       "tags": [
         "tank",
@@ -4558,8 +4602,8 @@
       "slug": "mordekaiser",
       "name": "Mordekaiser",
       "tier": "C",
-      "rank": 108,
-      "win_rate": 46.62,
+      "rank": 109,
+      "win_rate": 46.53,
       "pick_rate": null,
       "tags": [
         "fighter",
@@ -4599,264 +4643,11 @@
       "id": "82"
     },
     {
-      "slug": "sivir",
-      "name": "Sivir",
-      "tier": "C",
-      "rank": 109,
-      "win_rate": 47.82,
-      "pick_rate": null,
-      "tags": [
-        "marksman"
-      ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/15.png",
-      "baseStats": {
-        "baseHP": 600,
-        "hpGrowth": 104,
-        "baseArmor": 30,
-        "armorGrowth": 4,
-        "baseMR": 33,
-        "mrGrowth": 1.1,
-        "baseAD": 60,
-        "adGrowth": 2.5,
-        "baseAS": 0.625,
-        "asGrowth": 1.6,
-        "attackRange": 500,
-        "moveSpeed": 335,
-        "baseMP": 340,
-        "mpGrowth": 45,
-        "baseHPRegen": 3.25,
-        "hpRegenGrowth": 0.55
-      },
-      "kit_tags": [
-        "attack",
-        "cc",
-        "heal_shield",
-        "on_hit"
-      ],
-      "name_zh_TW": "希維爾",
-      "name_zh_CN": "战争女神",
-      "name_ja": "シヴィア",
-      "name_ko": "시비르",
-      "id": "15"
-    },
-    {
-      "slug": "nocturne",
-      "name": "Nocturne",
-      "tier": "C",
-      "rank": 110,
-      "win_rate": 49.47,
-      "pick_rate": null,
-      "tags": [
-        "fighter",
-        "assassin"
-      ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/56.png",
-      "baseStats": {
-        "baseHP": 640,
-        "hpGrowth": 109,
-        "baseArmor": 36,
-        "armorGrowth": 4.2,
-        "baseMR": 32,
-        "mrGrowth": 1.55,
-        "baseAD": 62,
-        "adGrowth": 2.6,
-        "baseAS": 0.721,
-        "asGrowth": 2.7,
-        "attackRange": 125,
-        "moveSpeed": 345,
-        "baseMP": 275,
-        "mpGrowth": 35,
-        "baseHPRegen": 7,
-        "hpRegenGrowth": 0.75
-      },
-      "kit_tags": [
-        "ability",
-        "attack",
-        "cc",
-        "heal_shield",
-        "movement",
-        "on_hit"
-      ],
-      "name_zh_TW": "夜曲",
-      "name_zh_CN": "永恒梦魇",
-      "name_ja": "ノクターン",
-      "name_ko": "녹턴",
-      "id": "56"
-    },
-    {
-      "slug": "fiddlesticks",
-      "name": "Fiddlesticks",
-      "tier": "C",
-      "rank": 111,
-      "win_rate": 48.53,
-      "pick_rate": null,
-      "tags": [
-        "mage",
-        "support"
-      ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/9.png",
-      "baseStats": {
-        "baseHP": 650,
-        "hpGrowth": 106,
-        "baseArmor": 34,
-        "armorGrowth": 4.7,
-        "baseMR": 30,
-        "mrGrowth": 1.3,
-        "baseAD": 55,
-        "adGrowth": 2.65,
-        "baseAS": 0.625,
-        "asGrowth": 2.11,
-        "attackRange": 480,
-        "moveSpeed": 335,
-        "baseMP": 500,
-        "mpGrowth": 28,
-        "baseHPRegen": 5.5,
-        "hpRegenGrowth": 0.6
-      },
-      "kit_tags": [
-        "ability",
-        "cc",
-        "dot",
-        "haste",
-        "movement"
-      ],
-      "name_zh_TW": "費德提克",
-      "name_zh_CN": "远古恐惧",
-      "name_ja": "フィドルスティックス",
-      "name_ko": "피들스틱",
-      "id": "9"
-    },
-    {
-      "slug": "kalista",
-      "name": "Kalista",
-      "tier": "C",
-      "rank": 112,
-      "win_rate": 50.2,
-      "pick_rate": null,
-      "tags": [
-        "marksman"
-      ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/429.png",
-      "baseStats": {
-        "baseHP": 560,
-        "hpGrowth": 114,
-        "baseArmor": 24,
-        "armorGrowth": 5.2,
-        "baseMR": 33,
-        "mrGrowth": 1.1,
-        "baseAD": 57,
-        "adGrowth": 4.75,
-        "baseAS": 0.694,
-        "asGrowth": 4.5,
-        "attackRange": 525,
-        "moveSpeed": 330,
-        "baseMP": 300,
-        "mpGrowth": 45,
-        "baseHPRegen": 4,
-        "hpRegenGrowth": 0.75
-      },
-      "kit_tags": [
-        "attack",
-        "crit",
-        "movement",
-        "on_hit"
-      ],
-      "name_zh_TW": "克黎思妲",
-      "name_zh_CN": "复仇之矛",
-      "name_ja": "カリスタ",
-      "name_ko": "칼리스타",
-      "id": "429"
-    },
-    {
-      "slug": "milio",
-      "name": "Milio",
-      "tier": "C",
-      "rank": 113,
-      "win_rate": 51.32,
-      "pick_rate": null,
-      "tags": [
-        "support",
-        "mage"
-      ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/902.png",
-      "baseStats": {
-        "baseHP": 560,
-        "hpGrowth": 88,
-        "baseArmor": 26,
-        "armorGrowth": 4.6,
-        "baseMR": 30,
-        "mrGrowth": 1.3,
-        "baseAD": 48,
-        "adGrowth": 3.2,
-        "baseAS": 0.625,
-        "asGrowth": 3,
-        "attackRange": 525,
-        "moveSpeed": 330,
-        "baseMP": 365,
-        "mpGrowth": 43,
-        "baseHPRegen": 5,
-        "hpRegenGrowth": 0.5
-      },
-      "kit_tags": [
-        "ability",
-        "dot",
-        "heal_shield"
-      ],
-      "name_zh_TW": "米里歐",
-      "name_zh_CN": "明烛",
-      "name_ja": "ミリオ",
-      "name_ko": "밀리오",
-      "id": "902"
-    },
-    {
-      "slug": "renata",
-      "name": "Renata Glasc",
-      "tier": "C",
-      "rank": 114,
-      "win_rate": 50.3,
-      "pick_rate": null,
-      "tags": [
-        "support",
-        "mage"
-      ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/888.png",
-      "baseStats": {
-        "baseHP": 545,
-        "hpGrowth": 94,
-        "baseArmor": 27,
-        "armorGrowth": 4.7,
-        "baseMR": 30,
-        "mrGrowth": 1.3,
-        "baseAD": 49,
-        "adGrowth": 3,
-        "baseAS": 0.625,
-        "asGrowth": 2.11,
-        "attackRange": 550,
-        "moveSpeed": 330,
-        "baseMP": 350,
-        "mpGrowth": 50,
-        "baseHPRegen": 5.5,
-        "hpRegenGrowth": 0.55
-      },
-      "kit_tags": [
-        "ability",
-        "cc",
-        "dot",
-        "haste",
-        "heal_shield"
-      ],
-      "name_zh_TW": "睿娜妲‧格萊斯克",
-      "name_zh_CN": "炼金男爵",
-      "name_ja": "レナータ・グラスク",
-      "name_ko": "레나타 글라스크",
-      "id": "888"
-    },
-    {
       "slug": "gragas",
       "name": "Gragas",
       "tier": "C",
-      "rank": 115,
-      "win_rate": 48.75,
+      "rank": 110,
+      "win_rate": 48.78,
       "pick_rate": null,
       "tags": [
         "fighter",
@@ -4898,11 +4689,178 @@
       "id": "79"
     },
     {
+      "slug": "samira",
+      "name": "Samira",
+      "tier": "C",
+      "rank": 111,
+      "win_rate": 48.2,
+      "pick_rate": null,
+      "tags": [
+        "marksman",
+        "assassin"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/360.png",
+      "baseStats": {
+        "baseHP": 630,
+        "hpGrowth": 108,
+        "baseArmor": 26,
+        "armorGrowth": 4.7,
+        "baseMR": 33,
+        "mrGrowth": 1.1,
+        "baseAD": 57,
+        "adGrowth": 3,
+        "baseAS": 0.658,
+        "asGrowth": 3.3,
+        "attackRange": 500,
+        "moveSpeed": 335,
+        "baseMP": 349,
+        "mpGrowth": 38,
+        "baseHPRegen": 3.25,
+        "hpRegenGrowth": 0.55
+      },
+      "kit_tags": [
+        "attack",
+        "crit",
+        "movement",
+        "on_hit"
+      ],
+      "name_zh_TW": "煞蜜拉",
+      "name_zh_CN": "沙漠玫瑰",
+      "name_ja": "サミーラ",
+      "name_ko": "사미라",
+      "id": "360"
+    },
+    {
+      "slug": "sivir",
+      "name": "Sivir",
+      "tier": "C",
+      "rank": 112,
+      "win_rate": 47.54,
+      "pick_rate": null,
+      "tags": [
+        "marksman"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/15.png",
+      "baseStats": {
+        "baseHP": 600,
+        "hpGrowth": 104,
+        "baseArmor": 30,
+        "armorGrowth": 4,
+        "baseMR": 33,
+        "mrGrowth": 1.1,
+        "baseAD": 60,
+        "adGrowth": 2.5,
+        "baseAS": 0.625,
+        "asGrowth": 1.6,
+        "attackRange": 500,
+        "moveSpeed": 335,
+        "baseMP": 340,
+        "mpGrowth": 45,
+        "baseHPRegen": 3.25,
+        "hpRegenGrowth": 0.55
+      },
+      "kit_tags": [
+        "attack",
+        "cc",
+        "heal_shield",
+        "on_hit"
+      ],
+      "name_zh_TW": "希維爾",
+      "name_zh_CN": "战争女神",
+      "name_ja": "シヴィア",
+      "name_ko": "시비르",
+      "id": "15"
+    },
+    {
+      "slug": "milio",
+      "name": "Milio",
+      "tier": "C",
+      "rank": 113,
+      "win_rate": 51.45,
+      "pick_rate": null,
+      "tags": [
+        "support",
+        "mage"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/902.png",
+      "baseStats": {
+        "baseHP": 560,
+        "hpGrowth": 88,
+        "baseArmor": 26,
+        "armorGrowth": 4.6,
+        "baseMR": 30,
+        "mrGrowth": 1.3,
+        "baseAD": 48,
+        "adGrowth": 3.2,
+        "baseAS": 0.625,
+        "asGrowth": 3,
+        "attackRange": 525,
+        "moveSpeed": 330,
+        "baseMP": 365,
+        "mpGrowth": 43,
+        "baseHPRegen": 5,
+        "hpRegenGrowth": 0.5
+      },
+      "kit_tags": [
+        "ability",
+        "dot",
+        "heal_shield"
+      ],
+      "name_zh_TW": "米里歐",
+      "name_zh_CN": "明烛",
+      "name_ja": "ミリオ",
+      "name_ko": "밀리오",
+      "id": "902"
+    },
+    {
+      "slug": "garen",
+      "name": "Garen",
+      "tier": "C",
+      "rank": 114,
+      "win_rate": 45.52,
+      "pick_rate": null,
+      "tags": [
+        "fighter",
+        "tank"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/86.png",
+      "baseStats": {
+        "baseHP": 690,
+        "hpGrowth": 98,
+        "baseArmor": 38,
+        "armorGrowth": 4.2,
+        "baseMR": 32,
+        "mrGrowth": 1.55,
+        "baseAD": 69,
+        "adGrowth": 4.5,
+        "baseAS": 0.625,
+        "asGrowth": 3.65,
+        "attackRange": 175,
+        "moveSpeed": 340,
+        "baseMP": 0,
+        "mpGrowth": 0,
+        "baseHPRegen": 8,
+        "hpRegenGrowth": 0.5
+      },
+      "kit_tags": [
+        "attack",
+        "dot",
+        "heal_shield",
+        "on_hit",
+        "tank"
+      ],
+      "name_zh_TW": "蓋倫",
+      "name_zh_CN": "德玛西亚之力",
+      "name_ja": "ガレン",
+      "name_ko": "가렌",
+      "id": "86"
+    },
+    {
       "slug": "blitzcrank",
       "name": "Blitzcrank",
       "tier": "C",
-      "rank": 116,
-      "win_rate": 46.37,
+      "rank": 115,
+      "win_rate": 46.19,
       "pick_rate": null,
       "tags": [
         "tank",
@@ -4942,96 +4900,95 @@
       "id": "53"
     },
     {
-      "slug": "garen",
-      "name": "Garen",
+      "slug": "kalista",
+      "name": "Kalista",
       "tier": "C",
-      "rank": 117,
-      "win_rate": 45.59,
+      "rank": 116,
+      "win_rate": 49.92,
       "pick_rate": null,
       "tags": [
-        "fighter",
-        "tank"
+        "marksman"
       ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/86.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/429.png",
       "baseStats": {
-        "baseHP": 690,
-        "hpGrowth": 98,
-        "baseArmor": 38,
-        "armorGrowth": 4.2,
-        "baseMR": 32,
-        "mrGrowth": 1.55,
-        "baseAD": 69,
-        "adGrowth": 4.5,
-        "baseAS": 0.625,
-        "asGrowth": 3.65,
-        "attackRange": 175,
-        "moveSpeed": 340,
-        "baseMP": 0,
-        "mpGrowth": 0,
-        "baseHPRegen": 8,
-        "hpRegenGrowth": 0.5
-      },
-      "kit_tags": [
-        "attack",
-        "dot",
-        "heal_shield",
-        "on_hit",
-        "tank"
-      ],
-      "name_zh_TW": "蓋倫",
-      "name_zh_CN": "德玛西亚之力",
-      "name_ja": "ガレン",
-      "name_ko": "가렌",
-      "id": "86"
-    },
-    {
-      "slug": "khazix",
-      "name": "Kha'Zix",
-      "tier": "C",
-      "rank": 118,
-      "win_rate": 47.66,
-      "pick_rate": null,
-      "tags": [
-        "assassin"
-      ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/121.png",
-      "baseStats": {
-        "baseHP": 643,
-        "hpGrowth": 99,
-        "baseArmor": 32,
-        "armorGrowth": 4.2,
-        "baseMR": 32,
-        "mrGrowth": 2.05,
-        "baseAD": 60,
-        "adGrowth": 3.1,
-        "baseAS": 0.668,
-        "asGrowth": 2.7,
-        "attackRange": 125,
-        "moveSpeed": 345,
-        "baseMP": 327,
-        "mpGrowth": 40,
-        "baseHPRegen": 7.5,
+        "baseHP": 560,
+        "hpGrowth": 114,
+        "baseArmor": 24,
+        "armorGrowth": 5.2,
+        "baseMR": 33,
+        "mrGrowth": 1.1,
+        "baseAD": 57,
+        "adGrowth": 4.75,
+        "baseAS": 0.694,
+        "asGrowth": 4.5,
+        "attackRange": 525,
+        "moveSpeed": 330,
+        "baseMP": 300,
+        "mpGrowth": 45,
+        "baseHPRegen": 4,
         "hpRegenGrowth": 0.75
       },
       "kit_tags": [
-        "ability",
         "attack",
-        "cc",
+        "crit",
         "movement",
         "on_hit"
       ],
-      "name_zh_TW": "卡力斯",
-      "name_zh_CN": "虚空掠夺者",
-      "name_ja": "カ＝ジックス",
-      "name_ko": "카직스",
-      "id": "121"
+      "name_zh_TW": "克黎思妲",
+      "name_zh_CN": "复仇之矛",
+      "name_ja": "カリスタ",
+      "name_ko": "칼리스타",
+      "id": "429"
+    },
+    {
+      "slug": "renata",
+      "name": "Renata Glasc",
+      "tier": "C",
+      "rank": 117,
+      "win_rate": 50.2,
+      "pick_rate": null,
+      "tags": [
+        "support",
+        "mage"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/888.png",
+      "baseStats": {
+        "baseHP": 545,
+        "hpGrowth": 94,
+        "baseArmor": 27,
+        "armorGrowth": 4.7,
+        "baseMR": 30,
+        "mrGrowth": 1.3,
+        "baseAD": 49,
+        "adGrowth": 3,
+        "baseAS": 0.625,
+        "asGrowth": 2.11,
+        "attackRange": 550,
+        "moveSpeed": 330,
+        "baseMP": 350,
+        "mpGrowth": 50,
+        "baseHPRegen": 5.5,
+        "hpRegenGrowth": 0.55
+      },
+      "kit_tags": [
+        "ability",
+        "cc",
+        "dot",
+        "haste",
+        "heal_shield"
+      ],
+      "name_zh_TW": "睿娜妲‧格萊斯克",
+      "name_zh_CN": "炼金男爵",
+      "name_ja": "レナータ・グラスク",
+      "name_ko": "레나타 글라스크",
+      "id": "888"
     },
     {
       "slug": "sejuani",
       "name": "Sejuani",
       "tier": "C",
-      "rank": 119,
-      "win_rate": 47.93,
+      "rank": 118,
+      "win_rate": 48.06,
       "pick_rate": null,
       "tags": [
         "tank"
@@ -5069,34 +5026,120 @@
       "id": "113"
     },
     {
-      "slug": "volibear",
-      "name": "Volibear",
+      "slug": "fiddlesticks",
+      "name": "Fiddlesticks",
+      "tier": "C",
+      "rank": 119,
+      "win_rate": 48.34,
+      "pick_rate": null,
+      "tags": [
+        "mage",
+        "support"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/9.png",
+      "baseStats": {
+        "baseHP": 650,
+        "hpGrowth": 106,
+        "baseArmor": 34,
+        "armorGrowth": 4.7,
+        "baseMR": 30,
+        "mrGrowth": 1.3,
+        "baseAD": 55,
+        "adGrowth": 2.65,
+        "baseAS": 0.625,
+        "asGrowth": 2.11,
+        "attackRange": 480,
+        "moveSpeed": 335,
+        "baseMP": 500,
+        "mpGrowth": 28,
+        "baseHPRegen": 5.5,
+        "hpRegenGrowth": 0.6
+      },
+      "kit_tags": [
+        "ability",
+        "cc",
+        "dot",
+        "haste",
+        "movement"
+      ],
+      "name_zh_TW": "費德提克",
+      "name_zh_CN": "远古恐惧",
+      "name_ja": "フィドルスティックス",
+      "name_ko": "피들스틱",
+      "id": "9"
+    },
+    {
+      "slug": "nocturne",
+      "name": "Nocturne",
       "tier": "C",
       "rank": 120,
-      "win_rate": 48.36,
+      "win_rate": 48.75,
       "pick_rate": null,
       "tags": [
         "fighter",
-        "tank"
+        "assassin"
       ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/106.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/56.png",
+      "baseStats": {
+        "baseHP": 640,
+        "hpGrowth": 109,
+        "baseArmor": 36,
+        "armorGrowth": 4.2,
+        "baseMR": 32,
+        "mrGrowth": 1.55,
+        "baseAD": 62,
+        "adGrowth": 2.6,
+        "baseAS": 0.721,
+        "asGrowth": 2.7,
+        "attackRange": 125,
+        "moveSpeed": 345,
+        "baseMP": 275,
+        "mpGrowth": 35,
+        "baseHPRegen": 7,
+        "hpRegenGrowth": 0.75
+      },
+      "kit_tags": [
+        "ability",
+        "attack",
+        "cc",
+        "heal_shield",
+        "movement",
+        "on_hit"
+      ],
+      "name_zh_TW": "夜曲",
+      "name_zh_CN": "永恒梦魇",
+      "name_ja": "ノクターン",
+      "name_ko": "녹턴",
+      "id": "56"
+    },
+    {
+      "slug": "aatrox",
+      "name": "Aatrox",
+      "tier": "C",
+      "rank": 121,
+      "win_rate": 46.18,
+      "pick_rate": null,
+      "tags": [
+        "fighter"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/266.png",
       "baseStats": {
         "baseHP": 650,
-        "hpGrowth": 104,
-        "baseArmor": 35,
-        "armorGrowth": 5.2,
+        "hpGrowth": 114,
+        "baseArmor": 38,
+        "armorGrowth": 4.8,
         "baseMR": 32,
         "mrGrowth": 2.05,
-        "baseAD": 65,
-        "adGrowth": 3.5,
-        "baseAS": 0.625,
-        "asGrowth": 2,
-        "attackRange": 150,
-        "moveSpeed": 340,
-        "baseMP": 350,
-        "mpGrowth": 70,
-        "baseHPRegen": 9,
-        "hpRegenGrowth": 0.75
+        "baseAD": 60,
+        "adGrowth": 5,
+        "baseAS": 0.651,
+        "asGrowth": 2.5,
+        "attackRange": 175,
+        "moveSpeed": 345,
+        "baseMP": 0,
+        "mpGrowth": 0,
+        "baseHPRegen": 3,
+        "hpRegenGrowth": 0.5
       },
       "kit_tags": [
         "attack",
@@ -5106,18 +5149,18 @@
         "on_hit",
         "tank"
       ],
-      "name_zh_TW": "弗力貝爾",
-      "name_zh_CN": "不灭狂雷",
-      "name_ja": "ボリベア",
-      "name_ko": "볼리베어",
-      "id": "106"
+      "name_zh_TW": "厄薩斯",
+      "name_zh_CN": "暗裔剑魔",
+      "name_ja": "エイトロックス",
+      "name_ko": "아트록스",
+      "id": "266"
     },
     {
       "slug": "karma",
       "name": "Karma",
       "tier": "C",
-      "rank": 121,
-      "win_rate": 48.53,
+      "rank": 122,
+      "win_rate": 48.22,
       "pick_rate": null,
       "tags": [
         "mage",
@@ -5158,8 +5201,8 @@
       "slug": "pyke",
       "name": "Pyke",
       "tier": "C",
-      "rank": 122,
-      "win_rate": 47.31,
+      "rank": 123,
+      "win_rate": 47.12,
       "pick_rate": null,
       "tags": [
         "support",
@@ -5198,54 +5241,11 @@
       "id": "555"
     },
     {
-      "slug": "aatrox",
-      "name": "Aatrox",
-      "tier": "C",
-      "rank": 123,
-      "win_rate": 45.65,
-      "pick_rate": null,
-      "tags": [
-        "fighter"
-      ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/266.png",
-      "baseStats": {
-        "baseHP": 650,
-        "hpGrowth": 114,
-        "baseArmor": 38,
-        "armorGrowth": 4.8,
-        "baseMR": 32,
-        "mrGrowth": 2.05,
-        "baseAD": 60,
-        "adGrowth": 5,
-        "baseAS": 0.651,
-        "asGrowth": 2.5,
-        "attackRange": 175,
-        "moveSpeed": 345,
-        "baseMP": 0,
-        "mpGrowth": 0,
-        "baseHPRegen": 3,
-        "hpRegenGrowth": 0.5
-      },
-      "kit_tags": [
-        "attack",
-        "cc",
-        "heal_shield",
-        "movement",
-        "on_hit",
-        "tank"
-      ],
-      "name_zh_TW": "厄薩斯",
-      "name_zh_CN": "暗裔剑魔",
-      "name_ja": "エイトロックス",
-      "name_ko": "아트록스",
-      "id": "266"
-    },
-    {
       "slug": "vex",
       "name": "Vex",
       "tier": "C",
       "rank": 124,
-      "win_rate": 49.66,
+      "win_rate": 49.65,
       "pick_rate": null,
       "tags": [
         "mage"
@@ -5283,11 +5283,54 @@
       "id": "711"
     },
     {
+      "slug": "annie",
+      "name": "Annie",
+      "tier": "C",
+      "rank": 125,
+      "win_rate": 49.09,
+      "pick_rate": null,
+      "tags": [
+        "mage",
+        "support"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/1.png",
+      "baseStats": {
+        "baseHP": 560,
+        "hpGrowth": 96,
+        "baseArmor": 23,
+        "armorGrowth": 4,
+        "baseMR": 30,
+        "mrGrowth": 1.3,
+        "baseAD": 50,
+        "adGrowth": 2.65,
+        "baseAS": 0.61,
+        "asGrowth": 1.36,
+        "attackRange": 625,
+        "moveSpeed": 335,
+        "baseMP": 418,
+        "mpGrowth": 25,
+        "baseHPRegen": 5.5,
+        "hpRegenGrowth": 0.55
+      },
+      "kit_tags": [
+        "ability",
+        "cc",
+        "dot",
+        "haste",
+        "heal_shield"
+      ],
+      "name_zh_TW": "安妮",
+      "name_zh_CN": "黑暗之女",
+      "name_ja": "アニー",
+      "name_ko": "애니",
+      "id": "1"
+    },
+    {
       "slug": "nami",
       "name": "Nami",
       "tier": "C",
-      "rank": 125,
-      "win_rate": 49.88,
+      "rank": 126,
+      "win_rate": 49.79,
       "pick_rate": null,
       "tags": [
         "support",
@@ -5328,8 +5371,8 @@
       "slug": "nilah",
       "name": "Nilah",
       "tier": "C",
-      "rank": 126,
-      "win_rate": 50.13,
+      "rank": 127,
+      "win_rate": 50.0,
       "pick_rate": null,
       "tags": [
         "fighter",
@@ -5369,95 +5412,11 @@
       "id": "895"
     },
     {
-      "slug": "taric",
-      "name": "Taric",
-      "tier": "C",
-      "rank": 127,
-      "win_rate": 49.96,
-      "pick_rate": null,
-      "tags": [
-        "support",
-        "tank"
-      ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/44.png",
-      "baseStats": {
-        "baseHP": 645,
-        "hpGrowth": 99,
-        "baseArmor": 40,
-        "armorGrowth": 4.3,
-        "baseMR": 28,
-        "mrGrowth": 2.05,
-        "baseAD": 55,
-        "adGrowth": 3.5,
-        "baseAS": 0.625,
-        "asGrowth": 2,
-        "attackRange": 150,
-        "moveSpeed": 340,
-        "baseMP": 300,
-        "mpGrowth": 60,
-        "baseHPRegen": 6,
-        "hpRegenGrowth": 0.5
-      },
-      "kit_tags": [
-        "cc",
-        "heal_shield",
-        "on_hit",
-        "tank"
-      ],
-      "name_zh_TW": "塔里克",
-      "name_zh_CN": "瓦洛兰之盾",
-      "name_ja": "タリック",
-      "name_ko": "타릭",
-      "id": "44"
-    },
-    {
-      "slug": "kindred",
-      "name": "Kindred",
-      "tier": "C",
-      "rank": 128,
-      "win_rate": 47.59,
-      "pick_rate": null,
-      "tags": [
-        "marksman"
-      ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/203.png",
-      "baseStats": {
-        "baseHP": 595,
-        "hpGrowth": 104,
-        "baseArmor": 29,
-        "armorGrowth": 4.7,
-        "baseMR": 33,
-        "mrGrowth": 1.1,
-        "baseAD": 65,
-        "adGrowth": 3.25,
-        "baseAS": 0.625,
-        "asGrowth": 3.5,
-        "attackRange": 500,
-        "moveSpeed": 325,
-        "baseMP": 300,
-        "mpGrowth": 35,
-        "baseHPRegen": 7,
-        "hpRegenGrowth": 0.55
-      },
-      "kit_tags": [
-        "attack",
-        "crit",
-        "heal_shield",
-        "movement",
-        "on_hit"
-      ],
-      "name_zh_TW": "鏡爪",
-      "name_zh_CN": "永猎双子",
-      "name_ja": "キンドレッド",
-      "name_ko": "킨드레드",
-      "id": "203"
-    },
-    {
       "slug": "orianna",
       "name": "Orianna",
       "tier": "C",
-      "rank": 129,
-      "win_rate": 47.68,
+      "rank": 128,
+      "win_rate": 47.62,
       "pick_rate": null,
       "tags": [
         "mage",
@@ -5495,96 +5454,11 @@
       "id": "61"
     },
     {
-      "slug": "ivern",
-      "name": "Ivern",
-      "tier": "C",
-      "rank": 130,
-      "win_rate": 50.17,
-      "pick_rate": null,
-      "tags": [
-        "support",
-        "mage"
-      ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/427.png",
-      "baseStats": {
-        "baseHP": 630,
-        "hpGrowth": 99,
-        "baseArmor": 27,
-        "armorGrowth": 4.7,
-        "baseMR": 30,
-        "mrGrowth": 1.3,
-        "baseAD": 50,
-        "adGrowth": 3,
-        "baseAS": 0.644,
-        "asGrowth": 3.4,
-        "attackRange": 475,
-        "moveSpeed": 330,
-        "baseMP": 450,
-        "mpGrowth": 60,
-        "baseHPRegen": 7,
-        "hpRegenGrowth": 0.85
-      },
-      "kit_tags": [
-        "ability",
-        "cc",
-        "heal_shield",
-        "movement"
-      ],
-      "name_zh_TW": "埃爾文",
-      "name_zh_CN": "翠神",
-      "name_ja": "アイバーン",
-      "name_ko": "아이번",
-      "id": "427"
-    },
-    {
-      "slug": "annie",
-      "name": "Annie",
-      "tier": "C",
-      "rank": 131,
-      "win_rate": 48.94,
-      "pick_rate": null,
-      "tags": [
-        "mage",
-        "support"
-      ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/1.png",
-      "baseStats": {
-        "baseHP": 560,
-        "hpGrowth": 96,
-        "baseArmor": 23,
-        "armorGrowth": 4,
-        "baseMR": 30,
-        "mrGrowth": 1.3,
-        "baseAD": 50,
-        "adGrowth": 2.65,
-        "baseAS": 0.61,
-        "asGrowth": 1.36,
-        "attackRange": 625,
-        "moveSpeed": 335,
-        "baseMP": 418,
-        "mpGrowth": 25,
-        "baseHPRegen": 5.5,
-        "hpRegenGrowth": 0.55
-      },
-      "kit_tags": [
-        "ability",
-        "cc",
-        "dot",
-        "haste",
-        "heal_shield"
-      ],
-      "name_zh_TW": "安妮",
-      "name_zh_CN": "黑暗之女",
-      "name_ja": "アニー",
-      "name_ko": "애니",
-      "id": "1"
-    },
-    {
       "slug": "thresh",
       "name": "Thresh",
       "tier": "C",
-      "rank": 132,
-      "win_rate": 44.22,
+      "rank": 129,
+      "win_rate": 44.26,
       "pick_rate": null,
       "tags": [
         "support",
@@ -5622,11 +5496,95 @@
       "id": "412"
     },
     {
+      "slug": "ivern",
+      "name": "Ivern",
+      "tier": "C",
+      "rank": 130,
+      "win_rate": 50.0,
+      "pick_rate": null,
+      "tags": [
+        "support",
+        "mage"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/427.png",
+      "baseStats": {
+        "baseHP": 630,
+        "hpGrowth": 99,
+        "baseArmor": 27,
+        "armorGrowth": 4.7,
+        "baseMR": 30,
+        "mrGrowth": 1.3,
+        "baseAD": 50,
+        "adGrowth": 3,
+        "baseAS": 0.644,
+        "asGrowth": 3.4,
+        "attackRange": 475,
+        "moveSpeed": 330,
+        "baseMP": 450,
+        "mpGrowth": 60,
+        "baseHPRegen": 7,
+        "hpRegenGrowth": 0.85
+      },
+      "kit_tags": [
+        "ability",
+        "cc",
+        "heal_shield",
+        "movement"
+      ],
+      "name_zh_TW": "埃爾文",
+      "name_zh_CN": "翠神",
+      "name_ja": "アイバーン",
+      "name_ko": "아이번",
+      "id": "427"
+    },
+    {
+      "slug": "kindred",
+      "name": "Kindred",
+      "tier": "C",
+      "rank": 131,
+      "win_rate": 47.39,
+      "pick_rate": null,
+      "tags": [
+        "marksman"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/203.png",
+      "baseStats": {
+        "baseHP": 595,
+        "hpGrowth": 104,
+        "baseArmor": 29,
+        "armorGrowth": 4.7,
+        "baseMR": 33,
+        "mrGrowth": 1.1,
+        "baseAD": 65,
+        "adGrowth": 3.25,
+        "baseAS": 0.625,
+        "asGrowth": 3.5,
+        "attackRange": 500,
+        "moveSpeed": 325,
+        "baseMP": 300,
+        "mpGrowth": 35,
+        "baseHPRegen": 7,
+        "hpRegenGrowth": 0.55
+      },
+      "kit_tags": [
+        "attack",
+        "crit",
+        "heal_shield",
+        "movement",
+        "on_hit"
+      ],
+      "name_zh_TW": "鏡爪",
+      "name_zh_CN": "永猎双子",
+      "name_ja": "キンドレッド",
+      "name_ko": "킨드레드",
+      "id": "203"
+    },
+    {
       "slug": "leesin",
       "name": "Lee Sin",
       "tier": "C",
-      "rank": 133,
-      "win_rate": 42.2,
+      "rank": 132,
+      "win_rate": 42.07,
       "pick_rate": null,
       "tags": [
         "fighter",
@@ -5665,53 +5623,98 @@
       "id": "64"
     },
     {
-      "slug": "qiyana",
-      "name": "Qiyana",
+      "slug": "taric",
+      "name": "Taric",
       "tier": "C",
-      "rank": 134,
-      "win_rate": 47.19,
+      "rank": 133,
+      "win_rate": 49.47,
       "pick_rate": null,
       "tags": [
-        "assassin"
+        "support",
+        "tank"
       ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/246.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/44.png",
       "baseStats": {
-        "baseHP": 590,
-        "hpGrowth": 115,
-        "baseArmor": 31,
+        "baseHP": 645,
+        "hpGrowth": 99,
+        "baseArmor": 40,
+        "armorGrowth": 4.3,
+        "baseMR": 28,
+        "mrGrowth": 2.05,
+        "baseAD": 55,
+        "adGrowth": 3.5,
+        "baseAS": 0.625,
+        "asGrowth": 2,
+        "attackRange": 150,
+        "moveSpeed": 340,
+        "baseMP": 300,
+        "mpGrowth": 60,
+        "baseHPRegen": 6,
+        "hpRegenGrowth": 0.5
+      },
+      "kit_tags": [
+        "cc",
+        "heal_shield",
+        "on_hit",
+        "tank"
+      ],
+      "name_zh_TW": "塔里克",
+      "name_zh_CN": "瓦洛兰之盾",
+      "name_ja": "タリック",
+      "name_ko": "타릭",
+      "id": "44"
+    },
+    {
+      "slug": "reksai",
+      "name": "Rek'Sai",
+      "tier": "C",
+      "rank": 134,
+      "win_rate": 48.99,
+      "pick_rate": null,
+      "tags": [
+        "fighter",
+        "tank"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/421.png",
+      "baseStats": {
+        "baseHP": 600,
+        "hpGrowth": 99,
+        "baseArmor": 35,
         "armorGrowth": 4.5,
         "baseMR": 32,
         "mrGrowth": 2.05,
-        "baseAD": 64,
-        "adGrowth": 3.1,
-        "baseAS": 0.688,
-        "asGrowth": 2.1,
-        "attackRange": 150,
-        "moveSpeed": 335,
-        "baseMP": 375,
-        "mpGrowth": 60,
-        "baseHPRegen": 8,
-        "hpRegenGrowth": 0.9
+        "baseAD": 62,
+        "adGrowth": 3,
+        "baseAS": 0.667,
+        "asGrowth": 2,
+        "attackRange": 175,
+        "moveSpeed": 340,
+        "baseMP": 100,
+        "mpGrowth": 0,
+        "baseHPRegen": 2.5,
+        "hpRegenGrowth": 0.5
       },
       "kit_tags": [
         "attack",
         "cc",
         "dot",
+        "heal_shield",
         "movement",
-        "on_hit"
+        "on_hit",
+        "tank"
       ],
-      "name_zh_TW": "姬亞娜",
-      "name_zh_CN": "元素女皇",
-      "name_ja": "キヤナ",
-      "name_ko": "키아나",
-      "id": "246"
+      "name_zh_TW": "雷珂煞",
+      "name_zh_CN": "虚空遁地兽",
+      "name_ja": "レク＝サイ",
+      "name_ko": "렉사이",
+      "id": "421"
     },
     {
       "slug": "taliyah",
       "name": "Taliyah",
       "tier": "C",
       "rank": 135,
-      "win_rate": 48.68,
+      "win_rate": 48.47,
       "pick_rate": null,
       "tags": [
         "mage",
@@ -5753,7 +5756,7 @@
       "name": "Lulu",
       "tier": "C",
       "rank": 136,
-      "win_rate": 48.93,
+      "win_rate": 48.74,
       "pick_rate": null,
       "tags": [
         "support",
@@ -5792,11 +5795,53 @@
       "id": "117"
     },
     {
+      "slug": "qiyana",
+      "name": "Qiyana",
+      "tier": "C",
+      "rank": 137,
+      "win_rate": 46.82,
+      "pick_rate": null,
+      "tags": [
+        "assassin"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/246.png",
+      "baseStats": {
+        "baseHP": 590,
+        "hpGrowth": 115,
+        "baseArmor": 31,
+        "armorGrowth": 4.5,
+        "baseMR": 32,
+        "mrGrowth": 2.05,
+        "baseAD": 64,
+        "adGrowth": 3.1,
+        "baseAS": 0.688,
+        "asGrowth": 2.1,
+        "attackRange": 150,
+        "moveSpeed": 335,
+        "baseMP": 375,
+        "mpGrowth": 60,
+        "baseHPRegen": 8,
+        "hpRegenGrowth": 0.9
+      },
+      "kit_tags": [
+        "attack",
+        "cc",
+        "dot",
+        "movement",
+        "on_hit"
+      ],
+      "name_zh_TW": "姬亞娜",
+      "name_zh_CN": "元素女皇",
+      "name_ja": "キヤナ",
+      "name_ko": "키아나",
+      "id": "246"
+    },
+    {
       "slug": "azir",
       "name": "Azir",
       "tier": "C",
-      "rank": 137,
-      "win_rate": 48.08,
+      "rank": 138,
+      "win_rate": 48.05,
       "pick_rate": null,
       "tags": [
         "mage",
@@ -5836,11 +5881,54 @@
       "id": "268"
     },
     {
+      "slug": "quinn",
+      "name": "Quinn",
+      "tier": "C",
+      "rank": 139,
+      "win_rate": 47.63,
+      "pick_rate": null,
+      "tags": [
+        "marksman",
+        "assassin"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/133.png",
+      "baseStats": {
+        "baseHP": 565,
+        "hpGrowth": 107,
+        "baseArmor": 28,
+        "armorGrowth": 4.7,
+        "baseMR": 33,
+        "mrGrowth": 1.1,
+        "baseAD": 59,
+        "adGrowth": 3.2,
+        "baseAS": 0.668,
+        "asGrowth": 3.1,
+        "attackRange": 525,
+        "moveSpeed": 330,
+        "baseMP": 269,
+        "mpGrowth": 35,
+        "baseHPRegen": 5.5,
+        "hpRegenGrowth": 0.55
+      },
+      "kit_tags": [
+        "attack",
+        "cc",
+        "crit",
+        "movement",
+        "on_hit"
+      ],
+      "name_zh_TW": "葵恩",
+      "name_zh_CN": "德玛西亚之翼",
+      "name_ja": "クイン",
+      "name_ko": "퀸",
+      "id": "133"
+    },
+    {
       "slug": "skarner",
       "name": "Skarner",
       "tier": "C",
-      "rank": 138,
-      "win_rate": 48.01,
+      "rank": 140,
+      "win_rate": 48.09,
       "pick_rate": null,
       "tags": [
         "tank",
@@ -5884,8 +5972,8 @@
       "slug": "zeri",
       "name": "Zeri",
       "tier": "C",
-      "rank": 139,
-      "win_rate": 47.27,
+      "rank": 141,
+      "win_rate": 47.14,
       "pick_rate": null,
       "tags": [
         "marksman"
@@ -5925,8 +6013,8 @@
       "slug": "gnar",
       "name": "Gnar",
       "tier": "C",
-      "rank": 140,
-      "win_rate": 47.3,
+      "rank": 142,
+      "win_rate": 47.49,
       "pick_rate": null,
       "tags": [
         "fighter",
@@ -5966,96 +6054,11 @@
       "id": "150"
     },
     {
-      "slug": "quinn",
-      "name": "Quinn",
-      "tier": "C",
-      "rank": 141,
-      "win_rate": 47.69,
-      "pick_rate": null,
-      "tags": [
-        "marksman",
-        "assassin"
-      ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/133.png",
-      "baseStats": {
-        "baseHP": 565,
-        "hpGrowth": 107,
-        "baseArmor": 28,
-        "armorGrowth": 4.7,
-        "baseMR": 33,
-        "mrGrowth": 1.1,
-        "baseAD": 59,
-        "adGrowth": 3.2,
-        "baseAS": 0.668,
-        "asGrowth": 3.1,
-        "attackRange": 525,
-        "moveSpeed": 330,
-        "baseMP": 269,
-        "mpGrowth": 35,
-        "baseHPRegen": 5.5,
-        "hpRegenGrowth": 0.55
-      },
-      "kit_tags": [
-        "attack",
-        "cc",
-        "crit",
-        "movement",
-        "on_hit"
-      ],
-      "name_zh_TW": "葵恩",
-      "name_zh_CN": "德玛西亚之翼",
-      "name_ja": "クイン",
-      "name_ko": "퀸",
-      "id": "133"
-    },
-    {
-      "slug": "riven",
-      "name": "Riven",
-      "tier": "C",
-      "rank": 142,
-      "win_rate": 47.29,
-      "pick_rate": null,
-      "tags": [
-        "fighter",
-        "assassin"
-      ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/92.png",
-      "baseStats": {
-        "baseHP": 630,
-        "hpGrowth": 100,
-        "baseArmor": 33,
-        "armorGrowth": 4.4,
-        "baseMR": 32,
-        "mrGrowth": 2.05,
-        "baseAD": 64,
-        "adGrowth": 3,
-        "baseAS": 0.625,
-        "asGrowth": 3.5,
-        "attackRange": 125,
-        "moveSpeed": 340,
-        "baseMP": 0,
-        "mpGrowth": 0,
-        "baseHPRegen": 8.5,
-        "hpRegenGrowth": 0.5
-      },
-      "kit_tags": [
-        "attack",
-        "cc",
-        "movement",
-        "on_hit"
-      ],
-      "name_zh_TW": "雷玟",
-      "name_zh_CN": "放逐之刃",
-      "name_ja": "リヴェン",
-      "name_ko": "리븐",
-      "id": "92"
-    },
-    {
       "slug": "urgot",
       "name": "Urgot",
       "tier": "C",
       "rank": 143,
-      "win_rate": 46.3,
+      "win_rate": 46.2,
       "pick_rate": null,
       "tags": [
         "fighter",
@@ -6095,95 +6098,11 @@
       "id": "6"
     },
     {
-      "slug": "vi",
-      "name": "Vi",
-      "tier": "C",
-      "rank": 144,
-      "win_rate": 46.8,
-      "pick_rate": null,
-      "tags": [
-        "fighter",
-        "assassin"
-      ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/254.png",
-      "baseStats": {
-        "baseHP": 655,
-        "hpGrowth": 105,
-        "baseArmor": 30,
-        "armorGrowth": 4.7,
-        "baseMR": 32,
-        "mrGrowth": 2.05,
-        "baseAD": 63,
-        "adGrowth": 3.5,
-        "baseAS": 0.644,
-        "asGrowth": 2,
-        "attackRange": 125,
-        "moveSpeed": 340,
-        "baseMP": 295,
-        "mpGrowth": 65,
-        "baseHPRegen": 10,
-        "hpRegenGrowth": 1
-      },
-      "kit_tags": [
-        "attack",
-        "cc",
-        "heal_shield",
-        "movement",
-        "on_hit"
-      ],
-      "name_zh_TW": "菲艾",
-      "name_zh_CN": "皮城执法官",
-      "name_ja": "ヴァイ",
-      "name_ko": "바이",
-      "id": "254"
-    },
-    {
-      "slug": "akshan",
-      "name": "Akshan",
-      "tier": "C",
-      "rank": 145,
-      "win_rate": 46.56,
-      "pick_rate": null,
-      "tags": [
-        "marksman",
-        "assassin"
-      ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/166.png",
-      "baseStats": {
-        "baseHP": 610,
-        "hpGrowth": 107,
-        "baseArmor": 26,
-        "armorGrowth": 4.7,
-        "baseMR": 33,
-        "mrGrowth": 1.1,
-        "baseAD": 52,
-        "adGrowth": 3,
-        "baseAS": 0.638,
-        "asGrowth": 4,
-        "attackRange": 500,
-        "moveSpeed": 330,
-        "baseMP": 350,
-        "mpGrowth": 40,
-        "baseHPRegen": 3.75,
-        "hpRegenGrowth": 0.65
-      },
-      "kit_tags": [
-        "attack",
-        "heal_shield",
-        "movement"
-      ],
-      "name_zh_TW": "埃可尚",
-      "name_zh_CN": "影哨",
-      "name_ja": "アクシャン",
-      "name_ko": "아크샨",
-      "id": "166"
-    },
-    {
       "slug": "diana",
       "name": "Diana",
       "tier": "C",
-      "rank": 146,
-      "win_rate": 46.67,
+      "rank": 144,
+      "win_rate": 46.58,
       "pick_rate": null,
       "tags": [
         "fighter",
@@ -6220,56 +6139,94 @@
       "id": "131"
     },
     {
-      "slug": "reksai",
-      "name": "Rek'Sai",
+      "slug": "riven",
+      "name": "Riven",
       "tier": "C",
-      "rank": 147,
-      "win_rate": 48.44,
+      "rank": 145,
+      "win_rate": 47.04,
       "pick_rate": null,
       "tags": [
         "fighter",
-        "tank"
+        "assassin"
       ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/421.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/92.png",
       "baseStats": {
-        "baseHP": 600,
-        "hpGrowth": 99,
-        "baseArmor": 35,
-        "armorGrowth": 4.5,
+        "baseHP": 630,
+        "hpGrowth": 100,
+        "baseArmor": 33,
+        "armorGrowth": 4.4,
         "baseMR": 32,
         "mrGrowth": 2.05,
-        "baseAD": 62,
+        "baseAD": 64,
         "adGrowth": 3,
-        "baseAS": 0.667,
-        "asGrowth": 2,
-        "attackRange": 175,
+        "baseAS": 0.625,
+        "asGrowth": 3.5,
+        "attackRange": 125,
         "moveSpeed": 340,
-        "baseMP": 100,
+        "baseMP": 0,
         "mpGrowth": 0,
-        "baseHPRegen": 2.5,
+        "baseHPRegen": 8.5,
         "hpRegenGrowth": 0.5
       },
       "kit_tags": [
         "attack",
         "cc",
-        "dot",
-        "heal_shield",
         "movement",
-        "on_hit",
-        "tank"
+        "on_hit"
       ],
-      "name_zh_TW": "雷珂煞",
-      "name_zh_CN": "虚空遁地兽",
-      "name_ja": "レク＝サイ",
-      "name_ko": "렉사이",
-      "id": "421"
+      "name_zh_TW": "雷玟",
+      "name_zh_CN": "放逐之刃",
+      "name_ja": "リヴェン",
+      "name_ko": "리븐",
+      "id": "92"
+    },
+    {
+      "slug": "akshan",
+      "name": "Akshan",
+      "tier": "C",
+      "rank": 146,
+      "win_rate": 46.51,
+      "pick_rate": null,
+      "tags": [
+        "marksman",
+        "assassin"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/166.png",
+      "baseStats": {
+        "baseHP": 610,
+        "hpGrowth": 107,
+        "baseArmor": 26,
+        "armorGrowth": 4.7,
+        "baseMR": 33,
+        "mrGrowth": 1.1,
+        "baseAD": 52,
+        "adGrowth": 3,
+        "baseAS": 0.638,
+        "asGrowth": 4,
+        "attackRange": 500,
+        "moveSpeed": 330,
+        "baseMP": 350,
+        "mpGrowth": 40,
+        "baseHPRegen": 3.75,
+        "hpRegenGrowth": 0.65
+      },
+      "kit_tags": [
+        "attack",
+        "heal_shield",
+        "movement"
+      ],
+      "name_zh_TW": "埃可尚",
+      "name_zh_CN": "影哨",
+      "name_ja": "アクシャン",
+      "name_ko": "아크샨",
+      "id": "166"
     },
     {
       "slug": "kled",
       "name": "Kled",
       "tier": "C",
-      "rank": 148,
-      "win_rate": 48.47,
+      "rank": 147,
+      "win_rate": 48.37,
       "pick_rate": null,
       "tags": [
         "fighter"
@@ -6307,11 +6264,54 @@
       "id": "240"
     },
     {
+      "slug": "vi",
+      "name": "Vi",
+      "tier": "C",
+      "rank": 148,
+      "win_rate": 46.25,
+      "pick_rate": null,
+      "tags": [
+        "fighter",
+        "assassin"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/254.png",
+      "baseStats": {
+        "baseHP": 655,
+        "hpGrowth": 105,
+        "baseArmor": 30,
+        "armorGrowth": 4.7,
+        "baseMR": 32,
+        "mrGrowth": 2.05,
+        "baseAD": 61,
+        "adGrowth": 3.5,
+        "baseAS": 0.644,
+        "asGrowth": 2,
+        "attackRange": 125,
+        "moveSpeed": 340,
+        "baseMP": 295,
+        "mpGrowth": 65,
+        "baseHPRegen": 10,
+        "hpRegenGrowth": 1
+      },
+      "kit_tags": [
+        "attack",
+        "cc",
+        "heal_shield",
+        "movement",
+        "on_hit"
+      ],
+      "name_zh_TW": "菲艾",
+      "name_zh_CN": "皮城执法官",
+      "name_ja": "ヴァイ",
+      "name_ko": "바이",
+      "id": "254"
+    },
+    {
       "slug": "zoe",
       "name": "Zoe",
       "tier": "C",
       "rank": 149,
-      "win_rate": 46.77,
+      "win_rate": 46.94,
       "pick_rate": null,
       "tags": [
         "mage"
@@ -6352,7 +6352,7 @@
       "name": "Anivia",
       "tier": "C",
       "rank": 150,
-      "win_rate": 45.32,
+      "win_rate": 45.13,
       "pick_rate": null,
       "tags": [
         "mage"
@@ -6393,7 +6393,7 @@
       "name": "Lissandra",
       "tier": "C",
       "rank": 151,
-      "win_rate": 45.36,
+      "win_rate": 45.15,
       "pick_rate": null,
       "tags": [
         "mage"
@@ -6435,7 +6435,7 @@
       "name": "Naafiri",
       "tier": "C",
       "rank": 152,
-      "win_rate": 44.99,
+      "win_rate": 45.47,
       "pick_rate": null,
       "tags": [
         "assassin",
@@ -6473,11 +6473,142 @@
       "id": "950"
     },
     {
+      "slug": "warwick",
+      "name": "Warwick",
+      "tier": "C",
+      "rank": 153,
+      "win_rate": 46.52,
+      "pick_rate": null,
+      "tags": [
+        "fighter",
+        "tank"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/19.png",
+      "baseStats": {
+        "baseHP": 620,
+        "hpGrowth": 99,
+        "baseArmor": 33,
+        "armorGrowth": 4.4,
+        "baseMR": 32,
+        "mrGrowth": 2.05,
+        "baseAD": 65,
+        "adGrowth": 2.5,
+        "baseAS": 0.638,
+        "asGrowth": 2,
+        "attackRange": 125,
+        "moveSpeed": 335,
+        "baseMP": 280,
+        "mpGrowth": 35,
+        "baseHPRegen": 4,
+        "hpRegenGrowth": 0.75
+      },
+      "kit_tags": [
+        "attack",
+        "cc",
+        "heal_shield",
+        "movement",
+        "on_hit",
+        "tank"
+      ],
+      "name_zh_TW": "沃維克",
+      "name_zh_CN": "祖安怒兽",
+      "name_ja": "ワーウィック",
+      "name_ko": "워윅",
+      "id": "19"
+    },
+    {
+      "slug": "elise",
+      "name": "Elise",
+      "tier": "C",
+      "rank": 154,
+      "win_rate": 47.59,
+      "pick_rate": null,
+      "tags": [
+        "assassin",
+        "mage"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60.png",
+      "baseStats": {
+        "baseHP": 620,
+        "hpGrowth": 109,
+        "baseArmor": 30,
+        "armorGrowth": 4.5,
+        "baseMR": 30,
+        "mrGrowth": 1.3,
+        "baseAD": 55,
+        "adGrowth": 3,
+        "baseAS": 0.625,
+        "asGrowth": 1.75,
+        "attackRange": 550,
+        "moveSpeed": 330,
+        "baseMP": 324,
+        "mpGrowth": 50,
+        "baseHPRegen": 5.5,
+        "hpRegenGrowth": 0.6
+      },
+      "kit_tags": [
+        "ability",
+        "cc",
+        "haste",
+        "heal_shield",
+        "movement"
+      ],
+      "name_zh_TW": "伊莉絲",
+      "name_zh_CN": "蜘蛛女皇",
+      "name_ja": "エリス",
+      "name_ko": "엘리스",
+      "id": "60"
+    },
+    {
+      "slug": "nunu",
+      "name": "Nunu & Willump",
+      "tier": "C",
+      "rank": 155,
+      "win_rate": 45.46,
+      "pick_rate": null,
+      "tags": [
+        "tank",
+        "mage"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/20.png",
+      "baseStats": {
+        "baseHP": 610,
+        "hpGrowth": 90,
+        "baseArmor": 29,
+        "armorGrowth": 4.2,
+        "baseMR": 32,
+        "mrGrowth": 2.05,
+        "baseAD": 61,
+        "adGrowth": 3,
+        "baseAS": 0.625,
+        "asGrowth": 2.25,
+        "attackRange": 125,
+        "moveSpeed": 345,
+        "baseMP": 280,
+        "mpGrowth": 42,
+        "baseHPRegen": 5,
+        "hpRegenGrowth": 0.8
+      },
+      "kit_tags": [
+        "ability",
+        "cc",
+        "haste",
+        "heal_shield",
+        "on_hit",
+        "tank"
+      ],
+      "name_zh_TW": "努努和威朗普",
+      "name_zh_CN": "雪原双子",
+      "name_ja": "ヌヌ＆ウィルンプ",
+      "name_ko": "누누와 윌럼프",
+      "id": "20"
+    },
+    {
       "slug": "cassiopeia",
       "name": "Cassiopeia",
       "tier": "C",
-      "rank": 153,
-      "win_rate": 46.57,
+      "rank": 156,
+      "win_rate": 46.58,
       "pick_rate": null,
       "tags": [
         "mage"
@@ -6518,8 +6649,8 @@
       "slug": "leblanc",
       "name": "LeBlanc",
       "tier": "C",
-      "rank": 154,
-      "win_rate": 43.93,
+      "rank": 157,
+      "win_rate": 43.87,
       "pick_rate": null,
       "tags": [
         "assassin",
@@ -6557,99 +6688,11 @@
       "id": "7"
     },
     {
-      "slug": "nunu",
-      "name": "Nunu & Willump",
-      "tier": "C",
-      "rank": 155,
-      "win_rate": 45.55,
-      "pick_rate": null,
-      "tags": [
-        "tank",
-        "mage"
-      ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/20.png",
-      "baseStats": {
-        "baseHP": 610,
-        "hpGrowth": 90,
-        "baseArmor": 29,
-        "armorGrowth": 4.2,
-        "baseMR": 32,
-        "mrGrowth": 2.05,
-        "baseAD": 61,
-        "adGrowth": 3,
-        "baseAS": 0.625,
-        "asGrowth": 2.25,
-        "attackRange": 125,
-        "moveSpeed": 345,
-        "baseMP": 280,
-        "mpGrowth": 42,
-        "baseHPRegen": 5,
-        "hpRegenGrowth": 0.8
-      },
-      "kit_tags": [
-        "ability",
-        "cc",
-        "haste",
-        "heal_shield",
-        "on_hit",
-        "tank"
-      ],
-      "name_zh_TW": "努努和威朗普",
-      "name_zh_CN": "雪原双子",
-      "name_ja": "ヌヌ＆ウィルンプ",
-      "name_ko": "누누와 윌럼프",
-      "id": "20"
-    },
-    {
-      "slug": "warwick",
-      "name": "Warwick",
-      "tier": "C",
-      "rank": 156,
-      "win_rate": 46.43,
-      "pick_rate": null,
-      "tags": [
-        "fighter",
-        "tank"
-      ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/19.png",
-      "baseStats": {
-        "baseHP": 620,
-        "hpGrowth": 99,
-        "baseArmor": 33,
-        "armorGrowth": 4.4,
-        "baseMR": 32,
-        "mrGrowth": 2.05,
-        "baseAD": 65,
-        "adGrowth": 2.5,
-        "baseAS": 0.638,
-        "asGrowth": 2,
-        "attackRange": 125,
-        "moveSpeed": 335,
-        "baseMP": 280,
-        "mpGrowth": 35,
-        "baseHPRegen": 4,
-        "hpRegenGrowth": 0.75
-      },
-      "kit_tags": [
-        "attack",
-        "cc",
-        "heal_shield",
-        "movement",
-        "on_hit",
-        "tank"
-      ],
-      "name_zh_TW": "沃維克",
-      "name_zh_CN": "祖安怒兽",
-      "name_ja": "ワーウィック",
-      "name_ko": "워윅",
-      "id": "19"
-    },
-    {
       "slug": "irelia",
       "name": "Irelia",
       "tier": "C",
-      "rank": 157,
-      "win_rate": 46.88,
+      "rank": 158,
+      "win_rate": 46.93,
       "pick_rate": null,
       "tags": [
         "fighter",
@@ -6692,8 +6735,8 @@
       "slug": "renekton",
       "name": "Renekton",
       "tier": "C",
-      "rank": 158,
-      "win_rate": 44.48,
+      "rank": 159,
+      "win_rate": 44.44,
       "pick_rate": null,
       "tags": [
         "fighter",
@@ -6737,8 +6780,8 @@
       "slug": "kennen",
       "name": "Kennen",
       "tier": "C",
-      "rank": 159,
-      "win_rate": 45.19,
+      "rank": 160,
+      "win_rate": 45.17,
       "pick_rate": null,
       "tags": [
         "mage"
@@ -6779,8 +6822,8 @@
       "slug": "neeko",
       "name": "Neeko",
       "tier": "C",
-      "rank": 160,
-      "win_rate": 45.8,
+      "rank": 161,
+      "win_rate": 45.76,
       "pick_rate": null,
       "tags": [
         "mage",
@@ -6817,11 +6860,54 @@
       "id": "518"
     },
     {
+      "slug": "camille",
+      "name": "Camille",
+      "tier": "C",
+      "rank": 162,
+      "win_rate": 46.6,
+      "pick_rate": null,
+      "tags": [
+        "fighter",
+        "assassin"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/164.png",
+      "baseStats": {
+        "baseHP": 650,
+        "hpGrowth": 99,
+        "baseArmor": 35,
+        "armorGrowth": 4.5,
+        "baseMR": 32,
+        "mrGrowth": 2.05,
+        "baseAD": 68,
+        "adGrowth": 3.8,
+        "baseAS": 0.644,
+        "asGrowth": 2.5,
+        "attackRange": 125,
+        "moveSpeed": 340,
+        "baseMP": 375,
+        "mpGrowth": 52,
+        "baseHPRegen": 8.5,
+        "hpRegenGrowth": 0.8
+      },
+      "kit_tags": [
+        "attack",
+        "cc",
+        "heal_shield",
+        "movement",
+        "on_hit"
+      ],
+      "name_zh_TW": "卡蜜兒",
+      "name_zh_CN": "青钢影",
+      "name_ja": "カミール",
+      "name_ko": "카밀",
+      "id": "164"
+    },
+    {
       "slug": "locke",
       "name": "Locke",
       "tier": "C",
-      "rank": 161,
-      "win_rate": 43.73,
+      "rank": 163,
+      "win_rate": 43.94,
       "pick_rate": null,
       "tags": [
         "assassin",
@@ -6862,8 +6948,8 @@
       "slug": "evelynn",
       "name": "Evelynn",
       "tier": "C",
-      "rank": 162,
-      "win_rate": 47.18,
+      "rank": 164,
+      "win_rate": 47.09,
       "pick_rate": null,
       "tags": [
         "assassin",
@@ -6902,52 +6988,10 @@
       "id": "28"
     },
     {
-      "slug": "akali",
-      "name": "Akali",
-      "tier": "C",
-      "rank": 163,
-      "win_rate": 43.49,
-      "pick_rate": null,
-      "tags": [
-        "assassin"
-      ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/84.png",
-      "baseStats": {
-        "baseHP": 600,
-        "hpGrowth": 119,
-        "baseArmor": 23,
-        "armorGrowth": 4.7,
-        "baseMR": 37,
-        "mrGrowth": 2.05,
-        "baseAD": 62,
-        "adGrowth": 3.3,
-        "baseAS": 0.625,
-        "asGrowth": 3.2,
-        "attackRange": 125,
-        "moveSpeed": 345,
-        "baseMP": 200,
-        "mpGrowth": 0,
-        "baseHPRegen": 9,
-        "hpRegenGrowth": 0.9
-      },
-      "kit_tags": [
-        "ability",
-        "attack",
-        "haste",
-        "movement",
-        "on_hit"
-      ],
-      "name_zh_TW": "阿卡莉",
-      "name_zh_CN": "离群之刺",
-      "name_ja": "アカリ",
-      "name_ko": "아칼리",
-      "id": "84"
-    },
-    {
       "slug": "olaf",
       "name": "Olaf",
       "tier": "C",
-      "rank": 164,
+      "rank": 165,
       "win_rate": 46.38,
       "pick_rate": null,
       "tags": [
@@ -6987,11 +7031,53 @@
       "id": "2"
     },
     {
+      "slug": "akali",
+      "name": "Akali",
+      "tier": "C",
+      "rank": 166,
+      "win_rate": 43.5,
+      "pick_rate": null,
+      "tags": [
+        "assassin"
+      ],
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/84.png",
+      "baseStats": {
+        "baseHP": 600,
+        "hpGrowth": 119,
+        "baseArmor": 23,
+        "armorGrowth": 4.7,
+        "baseMR": 37,
+        "mrGrowth": 2.05,
+        "baseAD": 62,
+        "adGrowth": 3.3,
+        "baseAS": 0.625,
+        "asGrowth": 3.2,
+        "attackRange": 125,
+        "moveSpeed": 345,
+        "baseMP": 200,
+        "mpGrowth": 0,
+        "baseHPRegen": 9,
+        "hpRegenGrowth": 0.9
+      },
+      "kit_tags": [
+        "ability",
+        "attack",
+        "haste",
+        "movement",
+        "on_hit"
+      ],
+      "name_zh_TW": "阿卡莉",
+      "name_zh_CN": "离群之刺",
+      "name_ja": "アカリ",
+      "name_ko": "아칼리",
+      "id": "84"
+    },
+    {
       "slug": "braum",
       "name": "Braum",
       "tier": "C",
-      "rank": 165,
-      "win_rate": 45.99,
+      "rank": 167,
+      "win_rate": 45.85,
       "pick_rate": null,
       "tags": [
         "tank",
@@ -7029,95 +7115,11 @@
       "id": "201"
     },
     {
-      "slug": "camille",
-      "name": "Camille",
-      "tier": "C",
-      "rank": 166,
-      "win_rate": 46.42,
-      "pick_rate": null,
-      "tags": [
-        "fighter",
-        "assassin"
-      ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/164.png",
-      "baseStats": {
-        "baseHP": 650,
-        "hpGrowth": 99,
-        "baseArmor": 35,
-        "armorGrowth": 4.5,
-        "baseMR": 32,
-        "mrGrowth": 2.05,
-        "baseAD": 68,
-        "adGrowth": 3.8,
-        "baseAS": 0.644,
-        "asGrowth": 2.5,
-        "attackRange": 125,
-        "moveSpeed": 340,
-        "baseMP": 375,
-        "mpGrowth": 52,
-        "baseHPRegen": 8.5,
-        "hpRegenGrowth": 0.8
-      },
-      "kit_tags": [
-        "attack",
-        "cc",
-        "heal_shield",
-        "movement",
-        "on_hit"
-      ],
-      "name_zh_TW": "卡蜜兒",
-      "name_zh_CN": "青钢影",
-      "name_ja": "カミール",
-      "name_ko": "카밀",
-      "id": "164"
-    },
-    {
-      "slug": "rammus",
-      "name": "Rammus",
-      "tier": "C",
-      "rank": 167,
-      "win_rate": 44.89,
-      "pick_rate": null,
-      "tags": [
-        "tank"
-      ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/33.png",
-      "baseStats": {
-        "baseHP": 645,
-        "hpGrowth": 100,
-        "baseArmor": 35,
-        "armorGrowth": 4.5,
-        "baseMR": 32,
-        "mrGrowth": 2.05,
-        "baseAD": 65,
-        "adGrowth": 2.75,
-        "baseAS": 0.7,
-        "asGrowth": 2.215,
-        "attackRange": 125,
-        "moveSpeed": 335,
-        "baseMP": 310,
-        "mpGrowth": 33,
-        "baseHPRegen": 8,
-        "hpRegenGrowth": 0.55
-      },
-      "kit_tags": [
-        "ability",
-        "cc",
-        "movement",
-        "tank"
-      ],
-      "name_zh_TW": "拉姆斯",
-      "name_zh_CN": "披甲龙龟",
-      "name_ja": "ラムス",
-      "name_ko": "람머스",
-      "id": "33"
-    },
-    {
       "slug": "zac",
       "name": "Zac",
       "tier": "C",
       "rank": 168,
-      "win_rate": 45.13,
+      "win_rate": 45.33,
       "pick_rate": null,
       "tags": [
         "tank",
@@ -7156,54 +7158,52 @@
       "id": "154"
     },
     {
-      "slug": "elise",
-      "name": "Elise",
+      "slug": "rammus",
+      "name": "Rammus",
       "tier": "C",
       "rank": 169,
-      "win_rate": 46.56,
+      "win_rate": 44.82,
       "pick_rate": null,
       "tags": [
-        "assassin",
-        "mage"
+        "tank"
       ],
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/33.png",
       "baseStats": {
-        "baseHP": 620,
-        "hpGrowth": 109,
-        "baseArmor": 30,
+        "baseHP": 645,
+        "hpGrowth": 100,
+        "baseArmor": 35,
         "armorGrowth": 4.5,
-        "baseMR": 30,
-        "mrGrowth": 1.3,
-        "baseAD": 55,
-        "adGrowth": 3,
-        "baseAS": 0.625,
-        "asGrowth": 1.75,
-        "attackRange": 550,
-        "moveSpeed": 330,
-        "baseMP": 324,
-        "mpGrowth": 50,
-        "baseHPRegen": 5.5,
-        "hpRegenGrowth": 0.6
+        "baseMR": 32,
+        "mrGrowth": 2.05,
+        "baseAD": 65,
+        "adGrowth": 2.75,
+        "baseAS": 0.7,
+        "asGrowth": 2.215,
+        "attackRange": 125,
+        "moveSpeed": 335,
+        "baseMP": 310,
+        "mpGrowth": 33,
+        "baseHPRegen": 8,
+        "hpRegenGrowth": 0.55
       },
       "kit_tags": [
         "ability",
         "cc",
-        "haste",
-        "heal_shield",
-        "movement"
+        "movement",
+        "tank"
       ],
-      "name_zh_TW": "伊莉絲",
-      "name_zh_CN": "蜘蛛女皇",
-      "name_ja": "エリス",
-      "name_ko": "엘리스",
-      "id": "60"
+      "name_zh_TW": "拉姆斯",
+      "name_zh_CN": "披甲龙龟",
+      "name_ja": "ラムス",
+      "name_ko": "람머스",
+      "id": "33"
     },
     {
       "slug": "rakan",
       "name": "Rakan",
       "tier": "C",
       "rank": 170,
-      "win_rate": 45.82,
+      "win_rate": 45.89,
       "pick_rate": null,
       "tags": [
         "support"
@@ -7245,7 +7245,7 @@
       "name": "K'Sante",
       "tier": "C",
       "rank": 171,
-      "win_rate": 41.07,
+      "win_rate": 41.11,
       "pick_rate": null,
       "tags": [
         "tank",
@@ -7288,7 +7288,7 @@
       "name": "Yorick",
       "tier": "C",
       "rank": 172,
-      "win_rate": 44.85,
+      "win_rate": 45.13,
       "pick_rate": null,
       "tags": [
         "fighter",
@@ -7331,7 +7331,7 @@
       "name": "Bard",
       "tier": "C",
       "rank": 173,
-      "win_rate": 40.63,
+      "win_rate": 40.52,
       "pick_rate": null,
       "tags": [
         "support",
