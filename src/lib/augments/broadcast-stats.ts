@@ -1,0 +1,211 @@
+/**
+ * Augment statistics for the Broadcast pages (Augments list, Home, Plan).
+ *
+ * Server-only: reads data/internal. Public-ladder decision (owner, 2026-09-27):
+ * an augment's win and pick rate across all champions are shown on public
+ * pages. Nothing here writes to public/data; pages render the numbers, and the
+ * `WASFUN_AUGMENT_STATS=off` kill switch removes every one of them (this
+ * module returns null and the pages render no stat column).
+ *
+ * Measured values only:
+ *   - `wrDay` / `prDay` compare the current feed with the snapshot of the day
+ *     before its data date (data/internal/stats-snapshots). No snapshot, no
+ *     arrow.
+ *   - synergy (champions with a significantly higher WR on an augment) needs a
+ *     champion's OWN win rate on the augment. While the provider's champion
+ *     rows copy the global rate (`semantics["augments[].winRate"].status` is
+ *     "global-copy") there is no such number, and synergy is unavailable
+ *     rather than computed from copies.
+ */
+import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
+import { gunzipSync } from "node:zlib";
+import { augmentStatsEnabled } from "@/lib/stats/kill-switch";
+
+const DATA = path.join(process.cwd(), "data", "internal");
+
+type StatsRow = { augmentId?: string; sourceSlug?: string; name?: string; winRate: number | null; pickRate: number | null; availability?: string };
+type StatsFeed = { dataDate?: string; patch?: string; rows: StatsRow[] };
+
+export type AugmentStat = {
+  /** win rate across all champions, percent */
+  wr: number | null;
+  /** pick rate across all champions, percent */
+  pr: number | null;
+  /** change since the previous day's snapshot, points; null when unmeasured */
+  wrDay: number | null;
+  prDay: number | null;
+};
+
+export type AugmentStats = {
+  patch: string | null;
+  dataDate: string | null;
+  byId: Map<string, AugmentStat>;
+};
+
+const round1 = (x: number) => Math.round(x * 10) / 10;
+
+function readJson<T>(file: string): T | null {
+  try {
+    return JSON.parse(readFileSync(path.join(DATA, file), "utf-8")) as T;
+  } catch {
+    return null;
+  }
+}
+
+function readSnapshot(day: string): StatsFeed | null {
+  const file = path.join(DATA, "stats-snapshots", day, "augment-stats-feed.json.gz");
+  if (!existsSync(file)) return null;
+  try {
+    return JSON.parse(gunzipSync(readFileSync(file)).toString("utf-8")) as StatsFeed;
+  } catch {
+    return null;
+  }
+}
+
+const dayBefore = (day: string) => new Date(Date.parse(`${day}T00:00:00Z`) - 864e5).toISOString().slice(0, 10);
+
+/** Pure: join a feed with an optional previous-day feed. */
+export function buildAugmentStats(feed: StatsFeed, previous: StatsFeed | null): AugmentStats {
+  const prev = new Map((previous?.rows ?? []).filter((r) => r.augmentId).map((r) => [r.augmentId as string, r]));
+  const byId = new Map<string, AugmentStat>();
+  for (const r of feed.rows) {
+    if (!r.augmentId || byId.has(r.augmentId)) continue;
+    const p = prev.get(r.augmentId);
+    const diff = (a: number | null, b: number | null | undefined) => (a != null && b != null ? round1(a - b) : null);
+    byId.set(r.augmentId, { wr: r.winRate, pr: r.pickRate, wrDay: diff(r.winRate, p?.winRate), prDay: diff(r.pickRate, p?.pickRate) });
+  }
+  return { patch: feed.patch ?? null, dataDate: feed.dataDate ?? null, byId };
+}
+
+let cached: AugmentStats | null | undefined;
+
+/** For tests: drop the memoized stats (for example after changing the kill switch). */
+export function resetAugmentStats(): void {
+  cached = undefined;
+}
+
+/** Null while the kill switch is off or the feed is missing. */
+export function loadAugmentStats(): AugmentStats | null {
+  if (!augmentStatsEnabled()) return null;
+  if (cached !== undefined) return cached;
+  const feed = readJson<StatsFeed>("augment-stats-feed.json");
+  cached = feed ? buildAugmentStats(feed, feed.dataDate ? readSnapshot(dayBefore(feed.dataDate)) : null) : null;
+  return cached;
+}
+
+// ── Synergy ────────────────────────────────────────────────────────────────
+
+export type SynergyRow = { slug: string; wr: number; lift: number; games: number };
+export type Synergy =
+  | { available: false; reason: "kill-switch" | "no-champion-rates" | "no-stats" }
+  | { available: true; rows: SynergyRow[] };
+
+type ChampionAugmentRow = { augmentId?: string; winRate?: number | null; games?: number | null };
+type BuildFeed = {
+  semantics?: { "augments[].winRate"?: { status?: string } };
+  champions: Record<string, { augments?: ChampionAugmentRow[] }>;
+};
+
+/**
+ * Champions whose own WR on the augment beats its all-champion WR by at least
+ * 2 points at 95% confidence (one-sided z ≥ 1.96 on the champion's games).
+ * Pure, so it is tested without the feeds.
+ */
+export function computeSynergy(feed: BuildFeed, augmentId: string, globalWr: number | null): Synergy {
+  if (feed.semantics?.["augments[].winRate"]?.status === "global-copy") return { available: false, reason: "no-champion-rates" };
+  if (globalWr == null) return { available: false, reason: "no-stats" };
+  const p = globalWr / 100;
+  const rows: SynergyRow[] = [];
+  for (const [slug, c] of Object.entries(feed.champions)) {
+    const r = c.augments?.find((a) => a.augmentId === augmentId);
+    if (!r || r.winRate == null || !r.games) continue;
+    const lift = r.winRate - globalWr;
+    const z = lift / 100 / Math.sqrt((p * (1 - p)) / r.games);
+    if (lift >= 2 && z >= 1.96) rows.push({ slug, wr: r.winRate, lift: round1(lift), games: r.games });
+  }
+  // No champion row carries a game count yet: without one nothing can be tested.
+  const anyGames = Object.values(feed.champions).some((c) => c.augments?.some((a) => a.games));
+  if (!anyGames) return { available: false, reason: "no-champion-rates" };
+  return { available: true, rows: rows.sort((a, b) => b.lift - a.lift).slice(0, 5) };
+}
+
+export function loadSynergy(augmentId: string): Synergy {
+  const stats = loadAugmentStats();
+  if (!stats) return { available: false, reason: augmentStatsEnabled() ? "no-stats" : "kill-switch" };
+  const feed = readJson<BuildFeed>("champion-build-feed.json");
+  if (!feed) return { available: false, reason: "no-stats" };
+  return computeSynergy(feed, augmentId, stats.byId.get(augmentId)?.wr ?? null);
+}
+
+// ── Patch changes ──────────────────────────────────────────────────────────
+
+export type ChangeKind = "balance" | "bugfix" | "hotfix" | "update";
+export type AugmentChange = {
+  patch: string;
+  kind: ChangeKind;
+  date: string | null;
+  url: string | null;
+  /** before → after lines, when the notes give them */
+  lines: { before: string | null; after: string | null }[];
+};
+
+type ChangedFile = {
+  patches: Record<
+    string,
+    { status?: string; sources?: { patchNotes?: string; patchNotesPublishedAt?: string }; changed: { augmentId: string; evidence: string[] }[] }
+  >;
+};
+
+const KIND_ORDER: ChangeKind[] = ["hotfix", "balance", "bugfix"];
+
+export function changeKind(evidence: string[]): ChangeKind {
+  const tags = evidence.map((e) => e.split(":")[1]);
+  return KIND_ORDER.find((k) => tags.includes(k)) ?? "update";
+}
+
+/** "Damage per Nail: 20 - 30 ⇒ 20 - 60" → before/after with the field kept on both sides. */
+export function splitChangeLine(text: string): { before: string | null; after: string | null } {
+  const [lhs, rhs] = text.split("⇒").map((s) => s.trim());
+  if (rhs === undefined) return { before: null, after: lhs };
+  const colon = lhs.indexOf(":");
+  const field = colon >= 0 ? lhs.slice(0, colon + 1) : "";
+  return { before: lhs, after: field ? `${field} ${rhs}` : rhs };
+}
+
+/**
+ * Per-augment change history: this patch's change kind from Riot's notes
+ * (changed-augments.json) plus any before/after lines the catalog carries
+ * (`recentChanges`). Keyed by augmentId.
+ */
+export function buildChanges(
+  changed: ChangedFile | null,
+  catalog: { augmentId?: string; recentChanges?: { patch: string; changes: string[] } }[],
+): Map<string, AugmentChange[]> {
+  const out = new Map<string, AugmentChange[]>();
+  const push = (id: string, c: AugmentChange) => out.set(id, [...(out.get(id) ?? []), c]);
+  for (const [patch, entry] of Object.entries(changed?.patches ?? {})) {
+    for (const c of entry.changed) {
+      push(c.augmentId, {
+        patch,
+        kind: changeKind(c.evidence),
+        date: entry.sources?.patchNotesPublishedAt?.slice(0, 10) ?? null,
+        url: entry.sources?.patchNotes ?? null,
+        lines: [],
+      });
+    }
+  }
+  for (const a of catalog) {
+    if (!a.augmentId || !a.recentChanges?.changes?.length) continue;
+    const lines = a.recentChanges.changes.map(splitChangeLine);
+    const same = out.get(a.augmentId)?.find((c) => c.patch === a.recentChanges!.patch);
+    if (same) same.lines = lines;
+    else push(a.augmentId, { patch: a.recentChanges.patch, kind: "balance", date: null, url: null, lines });
+  }
+  for (const list of out.values()) list.sort((a, b) => b.patch.localeCompare(a.patch, undefined, { numeric: true }));
+  return out;
+}
+
+export function loadChanges(catalog: Parameters<typeof buildChanges>[1]): Map<string, AugmentChange[]> {
+  return buildChanges(readJson<ChangedFile>("changed-augments.json"), catalog);
+}

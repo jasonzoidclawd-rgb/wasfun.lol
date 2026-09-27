@@ -46,15 +46,27 @@ Primitives:
 1. **This PR.** Design system, header (inline ⌘K search, language menu),
    footer, phone tab bar and More sheet, Home, Champion tiers, the champion
    page header, and `/tools`.
-2. Augments list (WR/PR/24H columns, rarity and retired tabs, patch diff
-   cards, member synergy with a blurred teaser), the Plan tab and picker, the
-   daily free-plan meter (3 anonymous, +2 signed in; counted on the server
-   when signed in), and the public-ladder change with boundary-test updates.
+2. **Done (phase 2 PR):** Augments list (WR/PR/24H columns, rarity and
+   Retired tabs, patch change cards, member synergy panel via
+   `/api/augments/synergy`), the champion Plan tab (`/champions/[slug]/plan`,
+   ranked by the grading engine) and the `/plan` picker, the daily free-plan
+   meter (3 anonymous, +2 signed in, members unlimited), the header counter,
+   and the public-ladder change with a boundary-test update.
+   - The meter is **soft** (it lives in the browser): the same graded sets are
+     public on the Pick screen, so a server count protects nothing until the
+     owner moves them behind the server.
+   - Synergy is **unavailable** on today's data: the provider's per-champion
+     augment win rates copy the global rate (`global-copy`), and no rows carry
+     game counts. The panel says so. The aramgg ingest should bring
+     per-champion rates and games; `computeSynergy` then lights up with no UI
+     change.
+   - 24H arrows need a snapshot of the previous day; `stats-snapshots/` holds
+     one day today, so none show.
 3. Membership, paywall moments, and Stripe checkout with webhook → entitlements.
 4. aramgg ingest and the twice-daily refresh. This also rewrites the long-form
    source copy on `/method` and `/about`, which still names arammayhem.com.
 
-Now unused after phase 1, and kept because tests reference them:
+`AugmentsClient` was removed in phase 2. Now unused after phase 1, and kept because tests reference them:
 `ChampionsIndex`, `SwapCheck`, `HomeSearch`, `MovedSinceLastPatch`,
 `MoversCarousel`, `PatchPulseBanner`, `DashboardIslands`, `RotateHint`,
 `TierListClient`.

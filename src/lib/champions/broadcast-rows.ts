@@ -30,16 +30,18 @@ export type ChampionChange = {
 
 const round1 = (x: number) => Math.round(x * 10) / 10;
 
-function readJson<T>(...segments: string[]): T | null {
+const DATA = path.join(process.cwd(), "data", "internal");
+
+function readJson<T>(file: string): T | null {
   try {
-    return JSON.parse(readFileSync(path.join(process.cwd(), ...segments), "utf-8")) as T;
+    return JSON.parse(readFileSync(path.join(DATA, file), "utf-8")) as T;
   } catch {
     return null;
   }
 }
 
 function patchStart(patch: string): string | undefined {
-  const meta = readJson<{ patches?: { version: string; publishedAt?: string }[] }>("data", "internal", "patch-metadata.json");
+  const meta = readJson<{ patches?: { version: string; publishedAt?: string }[] }>("patch-metadata.json");
   return meta?.patches?.find((p) => p.version === patch)?.publishedAt;
 }
 
@@ -64,7 +66,7 @@ export function changeFor(c: FeedChampion | undefined, feed: Pick<BuildFeed, "pa
 
 /** slug → measured changes. Empty when the internal feed is absent. */
 export function loadChampionChanges(): Map<string, ChampionChange> {
-  const feed = readJson<BuildFeed>("data", "internal", "champion-build-feed.json");
+  const feed = readJson<BuildFeed>("champion-build-feed.json");
   if (!feed) return new Map();
   const { predates } = patchDataState(feed.dataDate, patchStart(feed.patch));
   return new Map(Object.entries(feed.champions).map(([slug, c]) => [slug, changeFor(c, feed, predates)]));

@@ -36,7 +36,7 @@ export function PodiumCard({ c, openPlan, deltaTitle }: { c: PodiumChampion; ope
         )}
       </Link>
       <Link
-        href={`/pick/${c.slug}`}
+        href={`/champions/${c.slug}/plan`}
         className="flex h-[38px] items-center justify-center border-t border-[var(--color-border-default)] font-display text-sm font-bold uppercase leading-none tracking-[.1em] text-[var(--color-neon-primary)] hover:bg-[var(--color-bg-card-hover)] hover:text-white"
       >
         {openPlan}

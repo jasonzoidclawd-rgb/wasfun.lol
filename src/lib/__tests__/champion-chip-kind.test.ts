@@ -41,9 +41,10 @@ describe("champion-kind letter chips", () => {
   test("Broadcast champion surfaces show the source's own tier, never an augment-derived grade", () => {
     // The redesign returns to the pre-v3 tier badges: the tier comes from the
     // public champion catalog, so it stays on with augment statistics off.
-    const header = readFileSync(path.join(process.cwd(), "src/app/[locale]/champions/[slug]/page.tsx"), "utf-8");
+    const header = readFileSync(path.join(process.cwd(), "src/components/champions/ChampionHeader.tsx"), "utf-8");
     expect(header).toContain("<TierLabel tier={champ.tier}>");
     expect(header).not.toContain("LetterChip");
+    expect(readFileSync(path.join(process.cwd(), "src/app/[locale]/champions/[slug]/page.tsx"), "utf-8")).not.toContain("LetterChip");
     for (const page of ["src/app/[locale]/champions/(list)/page.tsx", "src/components/champions/BroadcastTierList.tsx"]) {
       const source = readFileSync(path.join(process.cwd(), page), "utf-8");
       expect(source, page).not.toMatch(/loadScorePack|augment-stats-feed|LetterChip/);

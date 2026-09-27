@@ -1,15 +1,27 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { AugmentsClient } from "@/components/augments/AugmentsClient";
-import { DataProvenance } from "@/components/ui/DataProvenance";
-import { DataFreshness } from "@/components/ui/DataFreshness";
+import { BroadcastAugmentList, type AugmentListRow } from "@/components/augments/BroadcastAugmentList";
+import { V3AdSlot } from "@/components/ads/V3AdSlot";
+import { FreshLine } from "@/components/ui/broadcast";
 import { readPatchClocks } from "@/lib/data/clocks";
-import { normalizeAugmentSet } from "@/lib/data/augment-set";
-import { readFile } from "fs/promises";
-import path from "path";
-import type { ScoredAugment } from "@/lib/scoring/oracle-score";
+import { readAugmentsFile } from "@/lib/data/read-public-file";
+import { isConfirmedLive, isDisabled } from "@/lib/augments/availability";
+import { loadAugmentStats, loadChanges } from "@/lib/augments/broadcast-stats";
+import { localizedDescription, localizedName, type LocalizedDescriptionRecord, type LocalizedNameRecord } from "@/lib/i18n/localized-name";
 import type { Locale } from "@/i18n/routing";
 import { languageAlternates, localizedUrl } from "@/lib/site";
+
+type CatalogAugment = LocalizedNameRecord &
+  LocalizedDescriptionRecord & {
+    augmentId?: string;
+    slug: string;
+    icon: string;
+    rarity: string;
+    type?: string;
+    kit_tags?: string[];
+    availability?: { status?: string };
+    recentChanges?: { patch: string; changes: string[] };
+  };
 
 export async function generateMetadata({
   params,
@@ -35,6 +47,13 @@ export async function generateMetadata({
   };
 }
 
+/**
+ * Augments (Broadcast): every live augment with its win and pick rate across
+ * all champions and 24H change, rarity tabs plus a Retired tab, sorting, and
+ * an expandable row with the effect, this patch's change cards and the
+ * members' synergy panel. Statistics come from the internal feed at render
+ * time and vanish with the kill switch; synergy is fetched from a gated API.
+ */
 export default async function AugmentsPage({
   params,
 }: {
@@ -42,57 +61,65 @@ export default async function AugmentsPage({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const t = await getTranslations("augments");
+  const t = await getTranslations("augList");
 
-  const dataDir = path.join(process.cwd(), "public", "data");
-  const augRaw = await readFile(path.join(dataDir, "augments.json"), "utf-8");
+  const [{ augments }, clocks] = await Promise.all([
+    readAugmentsFile<{ augments: CatalogAugment[] }>(),
+    readPatchClocks(),
+  ]);
+  const stats = loadAugmentStats();
+  const changes = loadChanges(augments);
+  const patch = clocks.structuralPatch;
 
-  const { augments } = JSON.parse(augRaw);
-  const normalizedAugments = (augments as Array<ScoredAugment & { wikiSet?: string | null }>).map((augment) => ({
-    ...augment,
-    win_rate: augment.win_rate ?? null,
-    set: normalizeAugmentSet(augment.set, augment.wikiSet),
-  }));
+  // Retired = withdrawn from Mayhem (removed) or switched off this patch
+  // (disabled); both read from availability.status, never written down.
+  const rows: AugmentListRow[] = augments
+    .filter((a) => isConfirmedLive(a) || isDisabled(a) || a.availability?.status === "removed")
+    .map((a) => {
+      const s = a.augmentId ? stats?.byId.get(a.augmentId) : undefined;
+      const status = isConfirmedLive(a) ? "live" : isDisabled(a) ? "disabled" : "retired";
+      return {
+        slug: a.slug,
+        augmentId: a.augmentId ?? null,
+        name: localizedName(a, locale),
+        en: a.name,
+        icon: a.icon,
+        rarity: a.rarity,
+        type: a.type && a.type !== "standalone" ? a.type : null,
+        kit: a.kit_tags ?? [],
+        desc: localizedDescription(a, locale),
+        status,
+        wr: status === "live" ? (s?.wr ?? null) : null,
+        pr: status === "live" ? (s?.pr ?? null) : null,
+        wrDay: status === "live" ? (s?.wrDay ?? null) : null,
+        prDay: status === "live" ? (s?.prDay ?? null) : null,
+        changes: (a.augmentId && changes.get(a.augmentId)) || [],
+      };
+    });
 
-  // Every count on this page names the population it counts. The old page
-  // printed the live count and the homepage printed the array length, both
-  // labelled "Augments" — two different numbers under one noun.
-  const byStatus = (status: string) =>
-    normalizedAugments.filter((augment) => augment.availability?.status === status).length;
-  const liveCount = byStatus("confirmed_live");
-  const disabledCount = byStatus("disabled");
-  const removedCount = byStatus("removed");
-  const unverifiedCount = byStatus("unverified_legacy");
-  const candidateCount = byStatus("candidate_registry_present");
-
-  // The catalog describes the CURRENT game, so it is stamped with the
-  // structural patch — never with whatever patch the statistics lag on.
-  const clocks = await readPatchClocks();
+  const liveCount = rows.filter((r) => r.status === "live").length;
+  const statsDate = stats?.dataDate
+    ? new Date(`${stats.dataDate}T12:00:00Z`).toLocaleDateString(locale, { month: "short", day: "numeric", timeZone: "UTC" })
+    : null;
 
   return (
-    <div className="py-8">
-      <header className="mb-8">
-        <h1 className="text-3xl font-bold mb-1">{t("title")}</h1>
-        <p className="text-[var(--color-text-secondary)]">
-          {clocks.structuralPatch
-            ? t("subtitle", { count: liveCount, patch: clocks.structuralPatch })
-            : t("subtitleNoPatch", { count: liveCount })}
-        </p>
-        <p className="text-xs text-[var(--color-text-muted)] mt-1">
-          {/* Each number names its own resolved status. "Historical" bundled
-              unverified and candidate entities, neither of which is historical. */}
-          {t("population", {
-            live: liveCount,
-            disabled: disabledCount,
-            removed: removedCount,
-            unverified: unverifiedCount,
-            candidate: candidateCount,
-          })}
-        </p>
-        <DataFreshness />
-        <DataProvenance locale={locale} />
-      </header>
-      <AugmentsClient augments={normalizedAugments} locale={locale} />
-    </div>
+    <BroadcastAugmentList
+      rows={rows}
+      patch={patch}
+      statsOn={!!stats}
+      header={
+        <>
+          <div className="bc-kicker">
+            {t("kicker", { count: liveCount, patch: clocks.statisticsPatch ?? patch ?? "" })}
+          </div>
+          <h1 className="bc-h1">{t("title")}</h1>
+          <p className="mt-3.5 max-w-[560px] text-[15.5px] leading-normal text-[var(--color-text-secondary)]">
+            {stats ? t("lead") : t("leadNoStats")}
+          </p>
+        </>
+      }
+      fresh={statsDate ? <FreshLine>{t("statsDate", { date: statsDate })}</FreshLine> : null}
+      ad={<V3AdSlot slot="v3-augments" />}
+    />
   );
 }

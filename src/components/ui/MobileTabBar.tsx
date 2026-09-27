@@ -3,12 +3,12 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { usePathname, Link } from "@/i18n/navigation";
-import { isNavActive } from "@/components/ui/nav-config";
+import { PLAN_TAB, isNavActive } from "@/components/ui/nav-config";
 
 const TABS = [
   { href: "/", key: "home", match: [] as string[] },
   { href: "/champions", key: "champions", match: ["/champions", "/tier-list"] },
-  { href: "/pick", key: "plan", match: ["/pick", "/plans"] },
+  { href: "/plan", key: "plan", match: ["/plan", "/pick", "/plans", PLAN_TAB] },
   { href: "/augments", key: "augments", match: ["/augments"] },
 ] as const;
 
@@ -27,7 +27,7 @@ export function MobileTabBar() {
   const pathname = usePathname();
   const [moreOpen, setMoreOpen] = useState(false);
 
-  const isActive = (href: string, match: readonly string[]) =>
+  const isActive = (href: string, match: readonly (string | RegExp)[]) =>
     href === "/" ? pathname === "/" : isNavActive(pathname, match);
   const tabClass = (on: boolean) =>
     `flex flex-col items-center justify-center gap-[7px] font-display text-[13px] font-bold uppercase leading-none tracking-[.08em] ${

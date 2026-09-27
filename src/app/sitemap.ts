@@ -27,6 +27,7 @@ const STATIC_PATHS = [
   "/pick",
   "/damage-sim",
   "/tools",
+  "/plan",
   "/membership",
   "/about",
   "/privacy",

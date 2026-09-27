@@ -5,6 +5,7 @@ import { useTranslations, useLocale } from "next-intl";
 import { useRouter, usePathname, Link } from "@/i18n/navigation";
 import { routing, type Locale } from "@/i18n/routing";
 import { CmdKSearch } from "@/components/dashboard/CmdKSearch";
+import { PlanCounter } from "@/components/champion-plans/PlanCounter";
 import { LOCALE_LABELS, Logo, NAV_ITEMS, isNavActive } from "@/components/ui/nav-config";
 
 export function Navbar() {
@@ -40,6 +41,7 @@ export function Navbar() {
       <CmdKSearch />
 
       <div className="flex h-[60px] items-center gap-2.5 md:ml-auto md:gap-4">
+        <PlanCounter />
         <LanguageMenu />
         <Link
           href="/account"

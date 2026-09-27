@@ -129,7 +129,7 @@ export function BroadcastTierList({
                 </span>
                 <TierMini tier={c.tier} />
                 <Link
-                  href={`/pick/${c.slug}`}
+                  href={`/champions/${c.slug}/plan`}
                   className="relative z-[1] flex h-8 items-center border border-[var(--color-border-hover)] px-2.5 font-display text-[13px] font-bold uppercase leading-none tracking-[.08em] text-[var(--color-neon-primary)] hover:border-[var(--color-neon-primary)] hover:text-white"
                 >
                   {tb("plan")}

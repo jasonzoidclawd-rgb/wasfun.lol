@@ -60,6 +60,7 @@ STATS_APIS = (
     ("POST", "/api/decision/evaluate"),
     ("POST", "/api/decision/champion-matrix"),
     ("GET", "/api/overlay/bootstrap"),
+    ("GET", "/api/augments/synergy?id=ARAM_TankEngine"),
 )
 
 

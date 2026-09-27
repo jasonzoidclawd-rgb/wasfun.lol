@@ -15,6 +15,8 @@ import { loadChampionChanges } from "@/lib/champions/broadcast-rows";
 import { HomeHeroActions } from "@/components/home/HomeHeroActions";
 import { PodiumCard } from "@/components/champions/PodiumCard";
 import { AugmentIcon } from "@/components/augments/AugmentIcon";
+import { StatCell } from "@/components/augments/BroadcastAugmentList";
+import { loadAugmentStats } from "@/lib/augments/broadcast-stats";
 import { TierLabel } from "@/components/ui/broadcast";
 import { isConfirmedLive } from "@/lib/augments/availability";
 import { championMovers, patchDataState, type Mover } from "@/lib/score/movers";
@@ -131,6 +133,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const live = augmentsFile.augments.filter(isConfirmedLive);
   const byId = new Map(augmentsFile.augments.filter((a) => a.augmentId).map((a) => [a.augmentId as string, a]));
   const changeList = readChanged(patch);
+  const augStats = loadAugmentStats();
   const changed = changeList.changed
     .map((c) => ({ a: byId.get(c.augmentId), kind: changeKind(c.evidence) }))
     .filter((x): x is { a: AugmentRecord; kind: ReturnType<typeof changeKind> } => !!x.a);
@@ -214,6 +217,16 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               {t("patchNotesLink")}
             </Link>
           </div>
+          {augStats && changed.length > 0 && (
+            <div className="grid grid-cols-[36px_minmax(0,1fr)_96px] gap-x-3.5 border-b border-[var(--color-border-hover)] pb-2 pt-1.5 md:grid-cols-[36px_minmax(0,1fr)_120px]">
+              <span />
+              <span />
+              <span className="bc-label grid grid-cols-[minmax(0,1fr)_38px] gap-x-2 md:grid-cols-[minmax(0,1fr)_48px]">
+                <span className="text-right text-[var(--color-text-primary)]">{tb("wr")}</span>
+                <span>{tb("day")}</span>
+              </span>
+            </div>
+          )}
           {changed.length === 0 ? (
             <p className="mt-3 text-[15px] text-[var(--color-text-secondary)]">{t("changedNone", { patch: patch ?? "" })}</p>
           ) : (
@@ -224,7 +237,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 <Link
                   key={a.slug}
                   href={`/augments/${a.slug}`}
-                  className="bc-row bc-row-hover grid min-h-[58px] grid-cols-[36px_minmax(0,1fr)] items-center gap-x-3.5 py-2"
+                  className={`bc-row bc-row-hover grid min-h-[58px] items-center gap-x-3.5 py-2 ${augStats ? "grid-cols-[36px_minmax(0,1fr)_96px] md:grid-cols-[36px_minmax(0,1fr)_120px]" : "grid-cols-[36px_minmax(0,1fr)]"}`}
                 >
                   <AugmentIcon
                     src={a.icon}
@@ -238,9 +251,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                     <span className="bc-name block">{name}</span>
                     <span className="mt-[3px] block text-[13px] font-medium leading-[1.2] text-[var(--color-text-muted)]">{kindLabel}</span>
                   </span>
+                  {augStats && <StatCell value={augStats.byId.get(a.augmentId ?? "")?.wr ?? null} day={augStats.byId.get(a.augmentId ?? "")?.wrDay ?? null} />}
                 </Link>
               );
             })
+          )}
+          {augStats && changed.length > 0 && (
+            <p className="mt-3 text-[13px] font-medium leading-normal text-[var(--color-text-muted)]">{tb("acrossAll")}</p>
           )}
           {changeList.status === "provisional" && (
             <p className="mt-3 text-[13px] font-medium leading-normal text-[var(--color-text-muted)]">{t("changedProvisional")}</p>
@@ -255,7 +272,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             <p className="mt-3.5 text-base leading-normal text-[var(--color-text-secondary)]">{t("plansBody")}</p>
           </div>
           <div className="flex flex-wrap gap-2.5">
-            <Link href="/pick" className="bc-btn bc-btn-primary">
+            <Link href="/plan" className="bc-btn bc-btn-primary">
               {t("openAPlan")}
             </Link>
             <Link href="/membership" className="bc-btn bc-btn-ghost">

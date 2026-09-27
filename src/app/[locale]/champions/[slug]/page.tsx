@@ -1,8 +1,5 @@
 import type { Metadata } from "next";
-import { loadChampionChanges } from "@/lib/champions/broadcast-rows";
-import { readPatchClocks } from "@/lib/data/clocks";
-import { Delta, FreshLine, TierLabel } from "@/components/ui/broadcast";
-import { Link } from "@/i18n/navigation";
+import { ChampionHeader } from "@/components/champions/ChampionHeader";
 import { V3AdSlot } from "@/components/ads/V3AdSlot";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { requireActiveEntitlement } from "@/lib/entitlements/server";
@@ -17,7 +14,6 @@ import { getChampionAugmentPool } from "@/lib/scoring/pool-orchestrator";
 import { analyzeInteractions, type MechanicalInteraction, type AugmentMechanic } from "@/lib/scoring/augment-interactions";
 import { localizedDescription, localizedName } from "@/lib/i18n/localized-name";
 import { buildComboTierLookup } from "@/lib/data/combo-lookup";
-import { hasPickRateCoverage } from "@/lib/champions/pick-rate-coverage";
 import { readChampionsFile } from "@/lib/data/read-public-file";
 import { routing, type Locale } from "@/i18n/routing";
 import { ChampionMatrixClient } from "@/components/champions/ChampionMatrixClient";
@@ -39,10 +35,8 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { ChampionHub } from "@/components/pick/ChampionHub";
 import { RememberChampion } from "@/components/home/RememberChampion";
 import { loadIconIndex, loadItemNames } from "@/lib/score/assets";
-import { loadChampionHistory, loadChampionLetters, loadPatchState, loadScorePack } from "@/lib/score/pack";
-import { ChampionHistoryLine } from "@/components/member/ChampionHistoryLine";
+import { loadScorePack } from "@/lib/score/pack";
 import { FollowButton } from "@/components/member/FollowButton";
-import { memberExtrasEnabled } from "@/lib/plans/flags";
 import { buildPickPayload } from "@/lib/score/pick-payload";
 import { languageAlternates, localizedUrl } from "@/lib/site";
 
@@ -84,8 +78,6 @@ type AbilityStatLabels = {
 
 export const dynamicParams = false;
 
-const ROLES = new Set(["assassin", "fighter", "mage", "marksman", "support", "tank"]);
-const KIT_TAGS = new Set(["attack", "ability", "cc", "crit", "dot", "haste", "heal_shield", "movement", "on_hit", "tank", "mana"]);
 
 export async function generateStaticParams() {
   const { champions } = await readChampionsFile<{ champions: ChampionData[] }>();
@@ -152,9 +144,6 @@ export default async function ChampionPage({
   // v3 hub: the same payload the Pick screen uses. Null while the augment
   // statistics kill switch is off, so no grade or augment number renders.
   const th = await getTranslations("hub");
-  const tb = await getTranslations("bc");
-  const tt = await getTranslations("tierList.tiers");
-  const tf = await getTranslations("tierList.filters");
   const scorePack = loadScorePack();
   const hubPayload = scorePack
     ? buildPickPayload({ pack: scorePack, slug, locale, championRecord: champ, icons: loadIconIndex(), items: loadItemNames() })
@@ -190,20 +179,9 @@ export default async function ChampionPage({
     };
   };
 
-  // Statistical fields are independently available. They used to be ANDed into
-  // one `championStatisticsAvailable` gate, so when the source stopped
-  // publishing champion pick rate every page claimed to have no statistics at
-  // all — while still holding a win rate, tier and rank — and the Oracle
-  // ranking silently emptied. A field we do not have must never suppress a
-  // field we do.
+  // The Oracle ranking needs the win rate only; a missing pick rate must not
+  // empty it (the header shows each statistic independently).
   const hasWinRate = typeof activeChamp.win_rate === "number";
-  const hasPickRate = typeof activeChamp.pick_rate === "number";
-  // Naming a missing field only says something when the field exists for
-  // others. With zero coverage the source publishes no pick rate at all, so
-  // "unavailable for this champion" would appear on all 173 pages and describe
-  // the feed, not the champion. It returns the moment coverage is partial.
-  const pickRateTracked = hasPickRateCoverage(champions);
-  const hasAnyStatistic = hasWinRate || hasPickRate || champ.tier != null || champ.rank != null;
   const champWr = hasWinRate ? activeChamp.win_rate : null;
   const abilityProfile: AbilityProfile | undefined = abilities[slug];
 
@@ -481,124 +459,10 @@ export default async function ChampionPage({
     kitTagLabels: champ.kit_tags,
   });
 
-  const changes = loadChampionChanges().get(slug) ?? null;
-  const tierKey: Record<string, string> = { "S+": "god", S: "strong", A: "good", B: "average", C: "weak" };
-  const kitLabel = (k: string) => (KIT_TAGS.has(k) ? tb(`kitTag.${k}`) : k);
-  const roleLabel = (r: string) => (ROLES.has(r) ? tf(r) : r);
-  const clocks = await readPatchClocks();
-  const statsDate = clocks.statisticsObservedAt
-    ? new Date(clocks.statisticsObservedAt).toLocaleDateString(locale, { month: "short", day: "numeric", timeZone: "UTC" })
-    : null;
-
   return (
     <div>
       <JsonLd data={championJsonLd} />
-      {/* ─── Header (Broadcast) ─── */}
-      <section className="pt-6">
-        <Link href="/champions" className="font-display text-sm font-bold uppercase leading-none tracking-[.1em] text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)]">
-          {tb("backToTiers")}
-        </Link>
-        <div className="mt-[22px] flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
-          <div className="flex flex-wrap items-end gap-[22px]">
-            <Image
-              src={champ.icon}
-              alt={champName}
-              width={104}
-              height={104}
-              priority
-              className="h-[104px] w-[104px] border border-[var(--color-border-hover)] bg-[#1f1b2a]"
-            />
-            <div>
-              {champ.tier && tierKey[champ.tier] && <TierLabel tier={champ.tier}>{tt(tierKey[champ.tier])}</TierLabel>}
-              <h1 className="mt-3 font-display text-[clamp(52px,7vw,92px)] font-extrabold uppercase leading-[.86] text-[var(--color-text-primary)]">
-                {champName}
-              </h1>
-              <div className="mt-2 text-[15px] font-medium leading-[1.3] text-[var(--color-text-secondary)]">
-                {(champ.tags ?? []).map(roleLabel).join(" · ")}
-              </div>
-              {memberExtrasEnabled() && (
-                <ChampionHistoryLine
-                  history={loadChampionHistory()?.get(slug) ?? null}
-                  total={loadChampionLetters()?.size ?? 0}
-                  predates={loadPatchState().predates}
-                />
-              )}
-            </div>
-          </div>
-          <div className="flex flex-col items-start gap-2.5">
-            {hasAnyStatistic ? (
-              <div className="bc-stats">
-                {hasWinRate && (
-                  <div className="px-5 pb-3.5 pt-3">
-                    <div className="flex items-baseline gap-2">
-                      <span className="font-display text-[44px] font-extrabold leading-none text-[var(--color-text-primary)]">
-                        {activeChamp.win_rate!.toFixed(1)}
-                        <span className="text-[22px] text-[var(--color-text-muted)]">%</span>
-                      </span>
-                      <span className="font-display text-sm font-bold leading-none tracking-[.1em] text-[var(--color-text-muted)]">{tb("wr")}</span>
-                    </div>
-                    <div className="mt-3 flex flex-col gap-[7px] font-display text-[13px] font-bold uppercase leading-none tracking-[.06em]">
-                      {changes?.day != null && (
-                        <span className="flex items-center gap-2">
-                          <span className="min-w-[84px] text-[var(--color-text-muted)]">{tb("day")}</span>
-                          <Delta value={changes.day} className="text-[13px]" />
-                        </span>
-                      )}
-                      {changes?.sincePatch != null && changes.fromPatch && (
-                        <span className="flex items-center gap-2">
-                          <span className="min-w-[84px] text-[var(--color-text-muted)]">{tb("sincePatch", { patch: changes.fromPatch })}</span>
-                          <Delta value={changes.sincePatch} className="text-[13px]" />
-                        </span>
-                      )}
-                      {hasPickRate && (
-                        <span className="flex items-center gap-2">
-                          <span className="min-w-[84px] text-[var(--color-text-muted)]">{tb("pr")}</span>
-                          <span className="text-[var(--color-text-secondary)]">{activeChamp.pick_rate!.toFixed(1)}%</span>
-                        </span>
-                      )}
-                      {!hasPickRate && pickRateTracked && hasAnyStatistic && (
-                        <span className="normal-case tracking-normal text-[var(--color-text-muted)]">{t("pickRateUnavailable")}</span>
-                      )}
-                    </div>
-                  </div>
-                )}
-                {champ.rank != null && (
-                  <div className="px-5 pb-3.5 pt-3">
-                    <div className="font-display text-[44px] font-extrabold leading-none text-[var(--color-text-primary)]">#{champ.rank}</div>
-                    <div className="mt-1.5 font-display text-[13px] font-semibold uppercase leading-none tracking-[.1em] text-[var(--color-text-muted)]">
-                      {tb("ofCount", { count: champions.length })}
-                    </div>
-                  </div>
-                )}
-              </div>
-            ) : (
-              <span className="font-medium text-amber-300">{t("statisticsUnavailable")}</span>
-            )}
-            <FreshLine>
-              {t("patchLabel", { patch })}
-              {statsDate && <> · {tb("statsUpdated", { date: statsDate })}</>}
-            </FreshLine>
-          </div>
-        </div>
-        <nav className="mt-7 flex gap-x-7 border-b border-[var(--color-border-default)]" aria-label={champName}>
-          <Link href={`/champions/${champ.slug}`} aria-current="page" className="bc-tab flex items-center text-lg">
-            {tb("overview")}
-          </Link>
-          <Link href={`/pick/${champ.slug}`} className="bc-tab flex items-center text-lg">
-            {tb("plan")}
-          </Link>
-        </nav>
-        {(champ.kit_tags ?? []).length > 0 && (
-          <div className="mt-5 flex flex-wrap items-center gap-1.5">
-            <span className="mr-2 font-display text-[13px] font-bold uppercase tracking-[.1em] text-[var(--color-text-muted)]">{tb("kit")}</span>
-            {(champ.kit_tags ?? []).map((tag) => (
-              <span key={tag} className="border border-[var(--color-border-hover)] px-2.5 py-1.5 text-[13px] font-semibold leading-none text-[var(--color-text-secondary)]">
-                {kitLabel(tag)}
-              </span>
-            ))}
-          </div>
-        )}
-      </section>
+      <ChampionHeader champ={champ} champions={champions} patch={patch} locale={locale} tab="overview" />
 
       <div className="max-w-4xl py-6">
       {/* ─── v3 decision hub: Plan card, graded augments, boots, build orders ─── */}

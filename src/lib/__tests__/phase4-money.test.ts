@@ -133,16 +133,16 @@ describe("the visitor's plan", () => {
     const guard = vi.mocked(requireActiveEntitlement);
     guard.mockResolvedValueOnce({ ok: true, user: { id: "u" }, entitlement: { kind: "member" } });
     const res = await planApi();
-    expect(await res.json()).toEqual({ plan: "member" });
+    expect(await res.json()).toEqual({ plan: "member", signedIn: true });
     expect(res.headers.get("Cache-Control")).toBe("private, no-store");
     guard.mockResolvedValueOnce({ ok: false, status: 401, reason: "unauthenticated" });
-    expect(await (await planApi()).json()).toEqual({ plan: "free" });
+    expect(await (await planApi()).json()).toEqual({ plan: "free", signedIn: false });
     guard.mockResolvedValueOnce({ ok: false, status: 403, reason: "none" });
-    expect(await (await planApi()).json()).toEqual({ plan: "free" });
+    expect(await (await planApi()).json()).toEqual({ plan: "free", signedIn: true });
     // a failed lookup must not read as free: a member would then see ads
     guard.mockResolvedValueOnce({ ok: false, status: 403, reason: "lookup-failed" });
-    expect(await (await planApi()).json()).toEqual({ plan: null });
+    expect(await (await planApi()).json()).toEqual({ plan: null, signedIn: true });
     guard.mockRejectedValueOnce(new Error("no supabase"));
-    expect(await (await planApi()).json()).toEqual({ plan: null });
+    expect(await (await planApi()).json()).toEqual({ plan: null, signedIn: false });
   });
 });

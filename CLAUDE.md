@@ -44,6 +44,9 @@ Maintained by `scripts/update-state.sh` (post-commit hook via
   via `requireActiveEntitlement`) < internal (`data/internal/`, calibration/
   model/telemetry). Enforced by `export_public_catalog.py` +
   `public-data-boundary.test.ts`; see AGENTS.md "Data Ladder & Anti-Scraping".
+  Augment win/pick rates across all champions render on public pages
+  (owner decision 2026-09-27) via `src/lib/augments/broadcast-stats.ts`,
+  never in `public/data/`; synergy stays member-gated.
 - Localization is data architecture: language-agnostic slugs/ids, per-locale
   display fields resolved through `src/lib/i18n/localized-name.ts`. Raw
   `.name`/`.description` renders and hardcoded `en_US` in shared paths are

@@ -301,3 +301,13 @@ body:has([data-pick-screen]) .google-auto-placed { display: none !important; }
   .aug-icon > .ring, .aug-icon > .sheen { animation: none !important; }
   .aug-icon > .sheen { display: none; }
 }
+
+/* Locked synergy teaser: a slow violet shine over the blurred rows. */
+@layer components {
+  .syn-sheen { position: absolute; inset: 0; overflow: hidden; pointer-events: none; background: radial-gradient(70% 90% at 50% 50%, oklch(0.74 0.19 295 / 0.12), transparent 70%); }
+  .syn-sheen::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 38%; transform: translateX(-120%) skewX(-18deg);
+    background: linear-gradient(90deg, transparent, oklch(0.74 0.19 295 / 0.2), rgba(255,255,255,0.09), oklch(0.74 0.19 295 / 0.2), transparent);
+    animation: syn-sheen 3.8s ease-in-out infinite; }
+}
+@keyframes syn-sheen { 0%, 30% { transform: translateX(-120%) skewX(-18deg); } 85%, 100% { transform: translateX(280%) skewX(-18deg); } }
+@media (prefers-reduced-motion: reduce) { .syn-sheen::after { animation: none; display: none; } }

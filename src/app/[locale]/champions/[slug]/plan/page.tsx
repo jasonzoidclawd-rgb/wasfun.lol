@@ -1,0 +1,76 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { routing, type Locale } from "@/i18n/routing";
+import { ChampionHeader, type HeaderChampion } from "@/components/champions/ChampionHeader";
+import { PlanView } from "@/components/champion-plans/PlanView";
+import { RememberChampion } from "@/components/home/RememberChampion";
+import { readAugmentsFile, readChampionsFile } from "@/lib/data/read-public-file";
+import { localizedName } from "@/lib/i18n/localized-name";
+import { loadAugmentStats } from "@/lib/augments/broadcast-stats";
+import { buildChampionPlan } from "@/lib/champion-plans/build";
+import { loadIconIndex, loadItemNames } from "@/lib/score/assets";
+import { loadScorePack } from "@/lib/score/pack";
+import { buildPickPayload } from "@/lib/score/pick-payload";
+import { languageAlternates, localizedUrl } from "@/lib/site";
+
+export const dynamicParams = false;
+
+export async function generateStaticParams() {
+  const { champions } = await readChampionsFile<{ champions: { slug: string }[] }>();
+  return routing.locales.flatMap((locale) => champions.map((c) => ({ locale, slug: c.slug })));
+}
+
+async function champion(slug: string) {
+  const { champions, patch } = await readChampionsFile<{ patch: string; champions: HeaderChampion[] }>();
+  return { champ: champions.find((c) => c.slug === slug), champions, patch };
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string; slug: string }> }): Promise<Metadata> {
+  const { locale, slug } = await params;
+  const { champ } = await champion(slug);
+  if (!champ) return {};
+  const t = await getTranslations({ locale, namespace: "planMeter" });
+  const name = localizedName(champ, locale);
+  const route = `/champions/${slug}/plan`;
+  return {
+    title: t("metaTitle", { champion: name }),
+    description: t("metaDescription", { champion: name }),
+    alternates: { canonical: localizedUrl(route, locale as Locale), languages: languageAlternates(route) },
+  };
+}
+
+/** Champion Plan tab (Broadcast): the six augments per rarity, metered daily for free visitors. */
+export default async function ChampionPlanPage({ params }: { params: Promise<{ locale: string; slug: string }> }) {
+  const { locale, slug } = await params;
+  setRequestLocale(locale);
+  const { champ, champions, patch } = await champion(slug);
+  if (!champ) notFound();
+  const t = await getTranslations("planMeter");
+  const name = localizedName(champ, locale);
+
+  const { augments } = await readAugmentsFile<{
+    augments: { augmentId?: string; slug: string; icon: string; rarity: string; kit_tags?: string[] }[];
+  }>();
+  const pack = loadScorePack();
+  const payload = pack
+    ? buildPickPayload({ pack, slug, locale, championRecord: champ, icons: loadIconIndex(), items: loadItemNames() })
+    : null;
+  // Labelled with the statistics patch the header shows, not the feed's own label.
+  const plan = payload
+    ? { ...buildChampionPlan({ payload, championKit: champ.kit_tags ?? [], catalog: augments, stats: loadAugmentStats() }), patch }
+    : null;
+
+  return (
+    <div>
+      <RememberChampion slug={slug} />
+      <ChampionHeader champ={champ} champions={champions} patch={patch} locale={locale} tab="plan" />
+      {plan ? (
+        <PlanView slug={slug} champion={name} plan={plan} />
+      ) : (
+        // Kill switch off (or no data): no grade and no augment number is rendered.
+        <p className="py-10 text-[var(--color-text-secondary)]">{t("unavailable")}</p>
+      )}
+    </div>
+  );
+}
