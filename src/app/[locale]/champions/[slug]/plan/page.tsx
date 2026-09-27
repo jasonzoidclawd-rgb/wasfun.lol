@@ -69,7 +69,10 @@ export default async function ChampionPlanPage({ params }: { params: Promise<{ l
         <PlanView slug={slug} champion={name} plan={plan} />
       ) : (
         // Kill switch off (or no data): no grade and no augment number is rendered.
-        <p className="py-10 text-[var(--color-text-secondary)]">{t("unavailable")}</p>
+        <section className="py-10">
+          <h1 className="bc-h2">{t("planFor", { champion: name, patch })}</h1>
+          <p className="mt-3 text-[var(--color-text-secondary)]">{t("unavailable")}</p>
+        </section>
       )}
     </div>
   );

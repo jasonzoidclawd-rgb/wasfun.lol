@@ -39,8 +39,8 @@ function load(): void {
       listeners.forEach((l) => l());
     })
     .catch(() => {
-      // offline or failed: the plan stays unknown (or the cached paid plan)
-      signedIn = false;
+      // offline or failed: the plan stays unknown (or the cached paid plan), and so does sign-in
+      signedIn = null;
       listeners.forEach((l) => l());
     });
 }

@@ -62,6 +62,18 @@ function readChanged(patch: string | null): { status: string | null; changed: { 
   }
 }
 
+/** When Riot published a patch (patch-metadata.json), or undefined. */
+function patchStartOf(patch: string): string | undefined {
+  try {
+    const meta = JSON.parse(readFileSync(path.join(process.cwd(), "data", "internal", "patch-metadata.json"), "utf-8")) as {
+      patches?: { version: string; publishedAt?: string }[];
+    };
+    return meta.patches?.find((p) => p.version === patch)?.publishedAt;
+  } catch {
+    return undefined;
+  }
+}
+
 /** Champion movers beyond noise since the previous patch (Following card input). */
 function readMovers(): { movers: Mover[]; predates: boolean } {
   const read = <T,>(f: string) => JSON.parse(readFileSync(path.join(process.cwd(), "data", "internal", f), "utf-8")) as T;
@@ -134,6 +146,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const byId = new Map(augmentsFile.augments.filter((a) => a.augmentId).map((a) => [a.augmentId as string, a]));
   const changeList = readChanged(patch);
   const augStats = loadAugmentStats();
+  // Stats observed before the patch went live can't describe the changed augments yet.
+  const statsPredatePatch = !!augStats?.dataDate && !!patch && patchDataState(augStats.dataDate, patchStartOf(patch)).predates;
   const changed = changeList.changed
     .map((c) => ({ a: byId.get(c.augmentId), kind: changeKind(c.evidence) }))
     .filter((x): x is { a: AugmentRecord; kind: ReturnType<typeof changeKind> } => !!x.a);
@@ -257,7 +271,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             })
           )}
           {augStats && changed.length > 0 && (
-            <p className="mt-3 text-[13px] font-medium leading-normal text-[var(--color-text-muted)]">{tb("acrossAll")}</p>
+            <p className="mt-3 text-[13px] font-medium leading-normal text-[var(--color-text-muted)]">
+              {tb("acrossAll")}
+              {statsPredatePatch && <> {t("changedPredates", { patch: patch ?? "", date: augStats.dataDate ?? "" })}</>}
+            </p>
           )}
           {changeList.status === "provisional" && (
             <p className="mt-3 text-[13px] font-medium leading-normal text-[var(--color-text-muted)]">{t("changedProvisional")}</p>

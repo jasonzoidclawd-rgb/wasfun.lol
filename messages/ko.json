@@ -79,7 +79,8 @@
     "plansBody": "각 챔피언의 플랜은 등급별로 노릴 증강을 챔피언 키트에 맞춰 정렬합니다.",
     "openAPlan": "플랜 열기",
     "membershipCta": "멤버십",
-    "changedProvisional": "출시 후 3일 동안은 잠정 목록입니다. 그전까지는 모든 증강이 변경되었을 수 있습니다."
+    "changedProvisional": "출시 후 3일 동안은 잠정 목록입니다. 그전까지는 모든 증강이 변경되었을 수 있습니다.",
+    "changedPredates": "이 수치는 {patch} 패치 적용 전인 {date}에 측정되어 아직 변경의 영향을 반영하지 않습니다."
   },
   "dashboard": {
     "patchLive": "패치 {patch} 라이브",
@@ -1349,12 +1350,13 @@
     "synLoading": "불러오는 중…",
     "synNoChampionRates": "시너지는 챔피언별 자체 승률이 필요합니다. 현재 출처는 모든 챔피언 합산만 공개하므로 아직 비교할 수 없습니다.",
     "synNone": "{name}에서 모든 챔피언 합산 {wr}%보다 유의하게 높은 챔피언이 없습니다.",
-    "synNote": "{name} 사용 시 승률을 모든 챔피언 합산 {wr}%와 비교. 차이가 2%p 이상이고 95% 신뢰수준에서 유의할 때 표시.",
+    "synNote": "{name} 사용 시 승률을 모든 챔피언 합산 {wr}%와 비교. 차이가 2%p 이상이고, 모든 챔피언을 검정한 점을 보정한 뒤에도 95% 신뢰수준에서 유의할 때 표시.",
     "synLockText": "명의 챔피언이 {name}로 유의하게 더 이깁니다. 누가 얼마나 높은지 확인하세요.",
     "synUnlock": "시너지 잠금 해제",
     "synChampion": "챔피언",
     "synVsAll": "전체 대비",
-    "synGames": "게임"
+    "synGames": "게임",
+    "synError": "시너지를 불러올 수 없습니다. 이 증강을 닫았다가 다시 열어 주세요."
   },
   "planMeter": {
     "tabOpen": "열림",

@@ -142,7 +142,8 @@
     "plansBody": "Every champion's plan lists the augments to look for in each rarity, ranked for that champion's kit.",
     "openAPlan": "Open a plan",
     "membershipCta": "Membership",
-    "changedProvisional": "Provisional until three days after release. Until then, treat every augment as possibly changed."
+    "changedProvisional": "Provisional until three days after release. Until then, treat every augment as possibly changed.",
+    "changedPredates": "These rates were measured {date}, before patch {patch} went live, so they don’t show the effect of these changes yet."
   },
   "dashboard": {
     "patchLive": "Patch {patch} is live",
@@ -1349,12 +1350,13 @@
     "synLoading": "Loading…",
     "synNoChampionRates": "Synergy needs each champion’s own win rate with this augment. The current source only publishes the rate across all champions, so there is nothing to compare yet.",
     "synNone": "No champion wins significantly more with {name} than its {wr}% WR across all champions.",
-    "synNote": "WR with {name} against its {wr}% WR across all champions. Listed when the gap is at least 2 points and significant at 95% confidence.",
+    "synNote": "WR with {name} against its {wr}% WR across all champions. Listed when the gap is at least 2 points and significant at 95% confidence after correcting for testing every champion.",
     "synLockText": "{count, plural, one {champion wins} other {champions win}} significantly more with {name}. See who, and by how much.",
     "synUnlock": "Unlock synergy",
     "synChampion": "Champion",
     "synVsAll": "vs all",
-    "synGames": "Games"
+    "synGames": "Games",
+    "synError": "Synergy couldn’t load. Close and reopen this augment to try again."
   },
   "planMeter": {
     "tabOpen": "Open",

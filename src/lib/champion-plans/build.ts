@@ -3,11 +3,11 @@
  * in the grading engine's order for that champion (the same graded sets the
  * Pick screen uses), with the augment's win rate across all champions, the
  * champion's OWN pick rate where the provider lists the pair, the 24H change,
- * and a one-line reason. Server-only; null while the kill switch is off.
+ * and a one-line reason. Grade letters are not shipped: the plan shows the
+ * order, not the grades. Server-only; null while the kill switch is off.
  */
 import type { PickPayload } from "@/lib/score/pick-payload";
 import type { AugmentStats } from "@/lib/augments/broadcast-stats";
-import type { Letter } from "@/lib/score/grade";
 
 export const PLAN_RARITIES = ["prismatic", "gold", "silver"] as const;
 export const PLAN_SIZE = 6;
@@ -21,8 +21,6 @@ export type PlanRow = {
   name: string;
   icon: string;
   rarity: string;
-  letter: Letter;
-  outlined: boolean;
   wr: number;
   wrDay: number | null;
   /** this champion's own pick rate, when listed */
@@ -62,8 +60,6 @@ export function buildChampionPlan(opts: {
           name: card.name,
           icon: cat.icon,
           rarity: cat.rarity,
-          letter: card.letter,
-          outlined: card.outlined,
           wr: card.winRate,
           wrDay: stats?.byId.get(card.id)?.wrDay ?? null,
           pr: card.pick,

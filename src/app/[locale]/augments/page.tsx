@@ -51,8 +51,9 @@ export async function generateMetadata({
  * Augments (Broadcast): every live augment with its win and pick rate across
  * all champions and 24H change, rarity tabs plus a Retired tab, sorting, and
  * an expandable row with the effect, this patch's change cards and the
- * members' synergy panel. Statistics come from the internal feed at render
- * time and vanish with the kill switch; synergy is fetched from a gated API.
+ * members' synergy panel. Statistics come from the internal feed when the
+ * page is built and vanish from the next build/deploy with the kill switch;
+ * synergy is fetched from a gated API that checks the switch per request.
  */
 export default async function AugmentsPage({
   params,

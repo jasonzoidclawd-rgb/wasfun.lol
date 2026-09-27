@@ -26,20 +26,22 @@ const k = (n: number) => (n >= 1000 ? `${(n / 1000).toFixed(n >= 10000 ? 0 : 1)}
 export function SynergyPanel({ augmentId, name, wr }: { augmentId: string; name: string; wr: number | null }) {
   const t = useTranslations("augList");
   const locale = useLocale();
-  const [data, setData] = useState<SynergyResponse | "off" | null>(null);
+  const [data, setData] = useState<SynergyResponse | "off" | "error" | null>(null);
 
   useEffect(() => {
     let live = true;
     fetch(`/api/augments/synergy?id=${encodeURIComponent(augmentId)}&locale=${encodeURIComponent(locale)}`, { credentials: "same-origin" })
-      .then((r) => (r.status === 503 ? "off" : r.ok ? r.json() : null))
+      .then((r) => (r.status === 503 ? "off" : r.ok ? r.json() : "error"))
       .then((d) => live && setData(d))
-      .catch(() => live && setData(null));
+      .catch(() => live && setData("error"));
     return () => {
       live = false;
     };
   }, [augmentId, locale]);
 
   if (data === "off") return null;
+  if (data === "error")
+    return <p className="text-[14.5px] leading-normal text-[var(--color-text-secondary)]">{t("synError")}</p>;
   const wrText = wr != null ? wr.toFixed(1) : "—";
   const locked = !!data && data.available && !data.member;
 

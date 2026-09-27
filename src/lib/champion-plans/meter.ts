@@ -22,10 +22,23 @@ export function limitFor(viewer: Viewer): number {
   return viewer === "anon" ? FREE_PLANS_ANON : FREE_PLANS_ANON + SIGN_IN_BONUS;
 }
 
-/** Today's state: yesterday's opens don't count. */
-export function today(state: MeterState | null, now: Date): MeterState {
+const SLUG = /^[a-z0-9-]{1,40}$/;
+
+/** Today's state: yesterday's opens don't count, and anything malformed is dropped. */
+export function today(state: unknown, now: Date): MeterState {
   const day = dayKey(now);
-  return state && state.day === day && Array.isArray(state.opened) ? state : { day, opened: [] };
+  const s = state as Partial<MeterState> | null;
+  if (!s || typeof s !== "object" || s.day !== day || !Array.isArray(s.opened)) return { day, opened: [] };
+  return { day, opened: [...new Set(s.opened.filter((x): x is string => typeof x === "string" && SLUG.test(x)))] };
+}
+
+/** JSON.parse that never throws (storage can hold anything). */
+export function parseState(raw: string | null): unknown {
+  try {
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
 }
 
 /**

@@ -131,6 +131,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...STATIC_PATHS,
     ...slugs.map((slug) => `/champions/${slug}`),
     ...slugs.map((slug) => `/pick/${slug}`),
+    ...slugs.map((slug) => `/champions/${slug}/plan`),
     ...augmentIds.map((slug) => `/augments/${slug}`),
     ...itemIds.map((identifier) => `/items/${identifier}`),
     ...patchRoutes,

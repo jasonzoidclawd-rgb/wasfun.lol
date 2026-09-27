@@ -79,7 +79,8 @@
     "plansBody": "每位英雄的攻略列出各稀有度值得尋找的強化，依英雄技能特性排序。",
     "openAPlan": "開啟攻略",
     "membershipCta": "會員",
-    "changedProvisional": "發布後三天內為暫定。在此之前，任何強化都可能已變更。"
+    "changedProvisional": "發布後三天內為暫定。在此之前，任何強化都可能已變更。",
+    "changedPredates": "這些比率測量於 {date}，早於 {patch} 版本上線，因此尚未反映這些變更的影響。"
   },
   "dashboard": {
     "patchLive": "版本 {patch} 已上線",
@@ -1349,12 +1350,13 @@
     "synLoading": "載入中…",
     "synNoChampionRates": "協同需要每位英雄使用此強化的自身勝率。目前來源只公布所有英雄合計的數據，因此暫時無從比較。",
     "synNone": "沒有英雄使用 {name} 的勝率顯著高於其所有英雄合計的 {wr}%。",
-    "synNote": "使用 {name} 的勝率對比其所有英雄合計的 {wr}%。差距至少 2 個百分點且在 95% 信賴水準下顯著時才列出。",
+    "synNote": "使用 {name} 的勝率對比其所有英雄合計的 {wr}%。差距至少 2 個百分點，且在校正「對每位英雄都做檢定」後於 95% 信賴水準下顯著時才列出。",
     "synLockText": "位英雄使用 {name} 時勝率顯著較高。看看是誰、高多少。",
     "synUnlock": "解鎖協同",
     "synChampion": "英雄",
     "synVsAll": "對比整體",
-    "synGames": "場數"
+    "synGames": "場數",
+    "synError": "協同資料無法載入，請收合後重新展開此強化再試一次。"
   },
   "planMeter": {
     "tabOpen": "已開啟",

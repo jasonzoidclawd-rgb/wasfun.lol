@@ -2,14 +2,14 @@
 
 import { useCallback, useSyncExternalStore } from "react";
 import { usePlan, useSignedIn } from "@/lib/plans/usePlan";
-import { METER_KEY, left, limitFor, openPlan, today, type MeterState, type Viewer } from "./meter";
+import { METER_KEY, left, limitFor, openPlan, parseState, today, type MeterState, type Viewer } from "./meter";
 
 const listeners = new Set<() => void>();
 let snapshot = "";
 
-function read(): MeterState | null {
+function read(): unknown {
   try {
-    return JSON.parse(localStorage.getItem(METER_KEY) ?? "null") as MeterState | null;
+    return parseState(localStorage.getItem(METER_KEY));
   } catch {
     return null;
   }
@@ -54,9 +54,11 @@ export function useChampionPlanMeter() {
   const plan = usePlan();
   const signedIn = useSignedIn();
   const raw = useSyncExternalStore(subscribe, getSnapshot, () => "");
-  const state = raw ? today(JSON.parse(raw) as MeterState, new Date()) : null;
+  const state = raw ? today(parseState(raw), new Date()) : null;
+  // Unknown (lookup failed or not answered yet) meters nothing and spends nothing:
+  // a member must never lose a count to a failed lookup.
   const viewer: Viewer | null =
-    plan === "member" || plan === "vip" ? "member" : signedIn === null ? null : signedIn ? "free" : "anon";
+    plan === "member" || plan === "vip" ? "member" : signedIn === null ? null : signedIn ? (plan === null ? null : "free") : "anon";
 
   const open = useCallback(
     (slug: string): { access: boolean; spent: boolean } | null => {

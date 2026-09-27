@@ -79,7 +79,8 @@
     "plansBody": "每位英雄的攻略列出各稀有度值得寻找的强化，按英雄技能特性排序。",
     "openAPlan": "打开攻略",
     "membershipCta": "会员",
-    "changedProvisional": "发布后三天内为暂定。在此之前，任何强化都可能已改动。"
+    "changedProvisional": "发布后三天内为暂定。在此之前，任何强化都可能已改动。",
+    "changedPredates": "这些比率测量于 {date}，早于 {patch} 版本上线，因此尚未反映这些改动的影响。"
   },
   "dashboard": {
     "patchLive": "版本 {patch} 已上线",
@@ -1349,12 +1350,13 @@
     "synLoading": "加载中…",
     "synNoChampionRates": "协同需要每位英雄使用该强化的自身胜率。当前来源只公布所有英雄合计的数据，因此暂时无法比较。",
     "synNone": "没有英雄使用 {name} 的胜率显著高于其所有英雄合计的 {wr}%。",
-    "synNote": "使用 {name} 的胜率对比其所有英雄合计的 {wr}%。差距至少 2 个百分点且在 95% 置信水平下显著时才列出。",
+    "synNote": "使用 {name} 的胜率对比其所有英雄合计的 {wr}%。差距至少 2 个百分点，且在校正“对每位英雄都做检验”后于 95% 置信水平下显著时才列出。",
     "synLockText": "位英雄使用 {name} 时胜率显著更高。看看是谁、高多少。",
     "synUnlock": "解锁协同",
     "synChampion": "英雄",
     "synVsAll": "对比整体",
-    "synGames": "场数"
+    "synGames": "场数",
+    "synError": "协同数据无法加载，请收起后重新展开此强化重试。"
   },
   "planMeter": {
     "tabOpen": "已打开",

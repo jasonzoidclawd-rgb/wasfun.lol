@@ -18,12 +18,20 @@ afterEach(() => {
 
 describe("augment stats", () => {
   it("joins today's feed with the previous day's snapshot, and only then draws a 24H change", () => {
-    const today = { rows: [{ augmentId: "A", winRate: 55.2, pickRate: 10 }, { augmentId: "B", winRate: 50, pickRate: 5 }] };
-    const prev = { rows: [{ augmentId: "A", winRate: 54.0, pickRate: 10.4 }] };
+    const today = { patch: "26.19", rows: [{ augmentId: "A", winRate: 55.2, pickRate: 10 }, { augmentId: "B", winRate: 50, pickRate: 5 }] };
+    const prev = { patch: "26.19", rows: [{ augmentId: "A", winRate: 54.0, pickRate: 10.4 }] };
     const s = buildAugmentStats(today, prev);
     expect(s.byId.get("A")).toEqual({ wr: 55.2, pr: 10, wrDay: 1.2, prDay: -0.4 });
     expect(s.byId.get("B")).toEqual({ wr: 50, pr: 5, wrDay: null, prDay: null });
     expect(buildAugmentStats(today, null).byId.get("A")?.wrDay).toBeNull();
+  });
+
+  it("draws no 24H change across a patch boundary, and shows no rate for a row the source retired", () => {
+    const today = { patch: "26.19", rows: [{ augmentId: "A", winRate: 55, pickRate: 10 }, { augmentId: "R", winRate: 60, pickRate: 5, availability: "retired" }] };
+    const prev = { patch: "26.18", rows: [{ augmentId: "A", winRate: 50, pickRate: 20 }] };
+    const s = buildAugmentStats(today, prev);
+    expect(s.byId.get("A")).toMatchObject({ wrDay: null, prDay: null });
+    expect(s.byId.has("R")).toBe(false);
   });
 
   it("is gone entirely with the kill switch off", () => {
@@ -56,7 +64,7 @@ describe("synergy", () => {
     expect(computeSynergy(feed("champion-own", null), "A", 50)).toEqual({ available: false, reason: "no-champion-rates" });
   });
 
-  it("lists champions at least 2 points above and significant at 95%", () => {
+  it("lists champions at least 2 points above and significant after correcting for every champion tested", () => {
     const r = computeSynergy(feed("champion-own", 5000), "A", 50);
     expect(r).toEqual({ available: true, rows: [{ slug: "yasuo", wr: 60, lift: 10, games: 5000 }] });
     // too few games: a 10-point gap on 20 games is noise
@@ -68,6 +76,21 @@ describe("synergy", () => {
   });
 });
 
+describe("synergy statistics", () => {
+  it("does not turn noise into synergy when many champions are tested", () => {
+    // 170 champions whose true WR equals the global rate, each 1500 games, with sampling noise ≈ ±1.3pp
+    let seed = 7;
+    const rand = () => ((seed = (seed * 1103515245 + 12345) % 2 ** 31) / 2 ** 31);
+    const champions: Record<string, { augments: { augmentId: string; winRate: number; games: number }[] }> = {};
+    for (let i = 0; i < 170; i++) {
+      const noise = (rand() + rand() + rand() - 1.5) * 2.6;
+      champions[`c${i}`] = { augments: [{ augmentId: "A", winRate: 50 + noise, games: 1500 }] };
+    }
+    const r = computeSynergy({ semantics: { "augments[].winRate": { status: "champion-own" } }, champions }, "A", 50);
+    expect(r).toEqual({ available: true, rows: [] });
+  });
+});
+
 describe("synergy API", () => {
   const champions = ["yasuo", "teemo", "ahri", "lux"].map((slug) => ({ slug, name: slug, icon: `/${slug}.png` }));
   const deps = (member: boolean, over: Partial<SynergyDeps> = {}): SynergyDeps => ({
@@ -76,6 +99,7 @@ describe("synergy API", () => {
     globalWr: () => 50,
     isMember: async () => member,
     champions: () => champions,
+    salt: () => "fixed",
     ...over,
   });
   const get = (d: SynergyDeps, id = "ARAM_X") => handleSynergy(new Request(`http://x/api/augments/synergy?id=${id}`), d);
@@ -90,7 +114,7 @@ describe("synergy API", () => {
 
   it("gives members the champions", async () => {
     const body = await (await get(deps(true))).json();
-    expect(body).toMatchObject({ available: true, member: true, rows: [{ slug: "yasuo", lift: 10 }] });
+    expect(body).toMatchObject({ available: true, member: true, count: 1, rows: [{ slug: "yasuo", lift: 10 }] });
   });
 
   it("gives everyone else only the count and a teaser that names no qualifying champion", async () => {
@@ -104,6 +128,24 @@ describe("synergy API", () => {
     expect(body.teaser[0].name).not.toBe("yasuo");
     expect(JSON.stringify(body)).not.toContain("yasuo");
   });
+
+  it("reports the full count even when more champions qualify than are shown", async () => {
+    const many = Array.from({ length: 8 }, (_, i) => ({ slug: `c${i}`, wr: 60, lift: 10 - i, games: 5000 }));
+    const champs = many.map((r) => ({ slug: r.slug, name: r.slug, icon: "" })).concat(champions);
+    const d = deps(true, { synergy: () => ({ available: true, rows: many }), champions: () => champs });
+    const body = await (await get(d)).json();
+    expect(body.count).toBe(8);
+    expect(body.rows).toHaveLength(5);
+  });
+
+  it("varies the teaser order between requests (no stable order to infer qualifiers from)", async () => {
+    const pool = Array.from({ length: 40 }, (_, i) => ({ slug: `p${i}`, name: `p${i}`, icon: "" }));
+    const d = (salt: string) => deps(false, { champions: () => pool, salt: () => salt });
+    const a = (await (await get(d("a"))).json()).teaser[0].name;
+    const names = new Set([a]);
+    for (const s of ["b", "c", "d", "e", "f"]) names.add((await (await get(d(s))).json()).teaser[0].name);
+    expect(names.size).toBeGreaterThan(1);
+  });
 });
 
 describe("patch changes", () => {
@@ -116,6 +158,11 @@ describe("patch changes", () => {
   it("splits before ⇒ after lines and keeps the field on both sides", () => {
     expect(splitChangeLine("Damage per Nail: 20 - 30 ⇒ 20 - 60")).toEqual({ before: "Damage per Nail: 20 - 30", after: "Damage per Nail: 20 - 60" });
     expect(splitChangeLine("Added restrictions.")).toEqual({ before: null, after: "Added restrictions." });
+  });
+
+  it("says 'update', not 'balance', when Riot's notes give no kind", () => {
+    const out = buildChanges({ patches: {} }, [{ augmentId: "B", recentChanges: { patch: "26.13", changes: ["Added restrictions."] } }]);
+    expect(out.get("B")?.[0].kind).toBe("update");
   });
 
   it("merges this patch's kind with the catalog's before/after lines", () => {
