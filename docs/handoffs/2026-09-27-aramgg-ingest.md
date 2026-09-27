@@ -7,15 +7,41 @@ Branch `redesign/broadcast-phase4`, stacked on `brand/wasfun-migration` (#74) â†
 governs the UI, and the repo contracts govern data, entitlements, i18n, the
 kill switch and a11y.
 
-## Blocked on (owner)
+## Verified API state (2026-09-27)
 
-- **Network:** allow `data.dtodo.cn` (aramgg's developer API) and `aramgg.com`
-  in the Claude environment's network policy. They are not reachable from the
-  session that wrote this.
-- **Key:** `ARAMGG_API_KEY` in two places: the session environment (for
-  development) **and** the GitHub Actions secrets (the cron runs in Actions).
-- Still unread: the API documentation, rate limits, credits, and the terms
-  for redistributing derived numbers. Read these first and record them here.
+The previous handoff overstated the blocker. Public documentation is now
+verifiable:
+
+- ARAMGG's official open-source client points third-party integrations to
+  `https://data.dtodo.cn/developer.html`.
+- The official client example names the developer secret
+  **`ARAMGG_DATA_API_KEY`**, not `ARAMGG_API_KEY`.
+- ARAMGG documents two intentionally separate surfaces:
+  - `/api/v1/zh-CN/*`: third-party/developer API, API key + credits;
+  - `/api/client/v1/*`: official-client distribution API, no long-lived key,
+    separately rate-limited and explicitly not the commercial/bulk API.
+- Public `/api/client/v1/config` and versioned client files are not a license
+  to bypass the developer API. The official client architecture says
+  third-party commercial integrations belong on the keyed developer surface.
+- ARAMGG's current About page says champion and augment rankings are based on
+  Tencent China public-statistics snapshots, while builds use public
+  third-party APIs. Treat that as provenance copy, not proof of redistribution
+  rights for every developer endpoint.
+
+Still blocked before production ingest:
+
+- **Developer key:** add `ARAMGG_DATA_API_KEY` to the development environment
+  and as a GitHub Actions secret. Do not put the value in source or chat.
+- **Exact developer contract:** the authenticated developer portal still needs
+  to be read with the project's own key/account to record endpoint paths,
+  auth header, credit cost/rate limits, response schemas, and redistribution
+  terms. Do not guess these from the official-client API.
+- **Legal/product check:** confirm that storing derived aggregates in
+  `data/internal` and publishing the bounded public fields selected in phase 2
+  is permitted by the developer terms.
+
+See `docs/research/2026-09-27-aramgg-api-verification.md` for the evidence and
+implementation constraints.
 
 ## Scope
 
