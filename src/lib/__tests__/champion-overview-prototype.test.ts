@@ -12,8 +12,16 @@ describe("champion overview prototype convergence", () => {
 
   test("the shared [slug] route applies the prototype to every generated champion", () => {
     const champions = JSON.parse(read("public/data/champions.json")) as { champions: { slug: string }[] };
+    const combos = JSON.parse(read("public/data/combos.json")) as { combos: { champion: string }[] };
+    const championSlugs = new Set(champions.champions.map((champion) => champion.slug));
+    const comboCounts = new Map<string, number>();
+    for (const combo of combos.combos) {
+      expect(championSlugs.has(combo.champion), combo.champion).toBe(true);
+      comboCounts.set(combo.champion, (comboCounts.get(combo.champion) ?? 0) + 1);
+    }
 
     expect(champions.champions.length).toBeGreaterThan(150);
+    expect(Math.max(...comboCounts.values())).toBeLessThanOrEqual(3);
     expect(page).toContain("champions.map((c) => ({ locale, slug: c.slug }))");
     expect(page).toContain("<ChampionOverview");
     expect(page).toContain("resolveChampionCombos(");
