@@ -32,6 +32,8 @@ export function CmdKSearch() {
   const [open, setOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [corpus, setCorpus] = useState<Corpus | null>(null);
+  // index of the highlighted option in the flat result list, -1 for none
+  const [active, setActive] = useState(-1);
   // a failed load retries the next time the field is focused
   const [failed, setFailed] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -67,10 +69,14 @@ export function CmdKSearch() {
         setTimeout(() => inputRef.current?.focus(), 0);
       } else if (e.key === "Escape") {
         setOpen(false);
+        setActive(-1);
       }
     };
     const onDown = (e: MouseEvent) => {
-      if (boxRef.current && !boxRef.current.contains(e.target as Node)) setOpen(false);
+      if (boxRef.current && !boxRef.current.contains(e.target as Node)) {
+        setOpen(false);
+        setActive(-1);
+      }
     };
     document.addEventListener("keydown", onKeyDown);
     document.addEventListener("mousedown", onDown);
@@ -112,7 +118,6 @@ export function CmdKSearch() {
         ...results.notes.map((n) => n.href ?? ""),
       ]
     : [];
-  const [active, setActive] = useState(-1);
   const optionId = (i: number) => `header-search-opt-${i}`;
   const onKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
@@ -121,7 +126,8 @@ export function CmdKSearch() {
       setOpen(true);
       setActive((i) => (e.key === "ArrowDown" ? (i + 1) % hrefs.length : (i <= 0 ? hrefs.length : i) - 1));
     } else if (e.key === "Enter") {
-      // Enter opens the highlighted option, else the first result.
+      // Enter opens the highlighted option, else the first result; with the list closed it just reopens it.
+      if (!open) return setOpen(true);
       const href = hrefs[active >= 0 ? active : 0];
       if (href) go(href);
     }
@@ -175,7 +181,7 @@ export function CmdKSearch() {
           aria-autocomplete="list"
           aria-expanded={!!(open && results)}
           aria-controls="header-search-results"
-          aria-activedescendant={active >= 0 ? optionId(active) : undefined}
+          aria-activedescendant={open && active >= 0 && active < hrefs.length ? optionId(active) : undefined}
           autoComplete="off"
           className="bc-input h-[38px] w-full pr-12"
         />
@@ -190,7 +196,7 @@ export function CmdKSearch() {
           <div id="header-search-results" role="listbox" aria-label={t("searchTriggerLabel")} className="absolute inset-x-0 top-[44px] z-40 border border-[var(--color-border-hover)] bg-[var(--color-bg-card)] py-1.5 shadow-[0_18px_44px_rgba(0,0,0,0.55)]">
             {results && results.champs.length > 0 && (
               <>
-                <div className="bc-label px-3.5 pb-1.5 pt-2">{tNav("champions")}</div>
+                <div role="presentation" className="bc-label px-3.5 pb-1.5 pt-2">{tNav("champions")}</div>
                 {results.champs.map((c, i) => (
                   <div
                     key={c.slug}
@@ -205,7 +211,7 @@ export function CmdKSearch() {
                     <img src={c.icon} alt="" width={30} height={30} className="h-[30px] w-[30px] bg-[#1f1b2a]" loading="lazy" />
                     <span className="bc-name flex-1 text-[17px]">{localizedName(c, locale)}</span>
                     {c.win_rate != null && (
-                      <span className="text-[13px] font-medium text-[var(--color-text-muted)]">{c.win_rate.toFixed(1)}% WR</span>
+                      <span className="text-[13px] font-medium text-[var(--color-text-secondary)]">{c.win_rate.toFixed(1)}% WR</span>
                     )}
                     {c.tier && <span className={`tier-mini ${tierBadgeClass(c.tier)}`}>{c.tier}</span>}
                   </div>
@@ -214,7 +220,7 @@ export function CmdKSearch() {
             )}
             {results && results.augs.length > 0 && (
               <>
-                <div className="bc-label px-3.5 pb-1.5 pt-2.5">{tNav("augments")}</div>
+                <div role="presentation" className="bc-label px-3.5 pb-1.5 pt-2.5">{tNav("augments")}</div>
                 {results.augs.map((a, j) => (
                   <div
                     key={a.slug}
@@ -234,7 +240,7 @@ export function CmdKSearch() {
             )}
             {results && results.notes.length > 0 && (
               <>
-                <div className="bc-label px-3.5 pb-1.5 pt-2.5">{t("searchKindPatchNote")}</div>
+                <div role="presentation" className="bc-label px-3.5 pb-1.5 pt-2.5">{t("searchKindPatchNote")}</div>
                 {results.notes.map((n, k) => {
                   const i = results.champs.length + results.augs.length + k;
                   return (

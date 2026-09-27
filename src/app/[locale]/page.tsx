@@ -110,6 +110,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       .map((c) => c!.fromPatch),
   );
   const fromPatch = podiumPatches.size === 1 ? [...podiumPatches][0] : null;
+  // The member Following card compares against the previous patch in general, not the podium's.
+  const previousPatch = [...changes.values()].find((c) => c.fromPatch)?.fromPatch ?? null;
   const roles = (tags: string[]) => tags.map((r) => (ROLES.has(r) ? tf(r) : r)).join(" · ");
 
   const champions = championsFile.champions;
@@ -202,7 +204,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <V3AdSlot slot="v3-home" />
       </div>
 
-      {following && <div className="pt-8"><FollowingCard champions={following} fromPatch={fromPatch} /></div>}
+      {following && <div className="pt-8"><FollowingCard champions={following} fromPatch={previousPatch} /></div>}
 
       <section className="flex flex-wrap gap-6 pb-[72px] pt-14">
         <div className="min-w-0 flex-[1_1_520px]">
