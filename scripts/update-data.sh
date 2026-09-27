@@ -343,7 +343,22 @@ run_stats_v3() {
   for f in "${files[@]}"; do
     [ -f "$DATA_DIR/$f" ] && cp "$DATA_DIR/$f" "$backup/$f"
   done
-  if python3 scripts/scrape_mayhem_stats.py \
+  # ARAMGG developer API first (its own atomic refresh). 0 = promoted, so the
+  # legacy scrape must not overwrite it; 2 = not configured (no confirmed
+  # contract or no ARAMGG_DATA_API_KEY), so the legacy scrape runs as before;
+  # anything else = failed: keep the previous feeds, never fall back to another
+  # provider's numbers under the same feeds.
+  local aramgg=0
+  python3 scripts/fetch_aramgg_stats.py || aramgg=$?
+  local acquire="python3 scripts/scrape_mayhem_stats.py"
+  if [ "$aramgg" -eq 0 ]; then
+    acquire=true
+  elif [ "$aramgg" -ne 2 ]; then
+    rm -rf "$backup"
+    echo "✗ ARAMGG statistics refresh failed (exit $aramgg); previous feeds kept" >&2
+    return 1
+  fi
+  if $acquire \
       && python3 scripts/changed_augments.py \
       && python3 scripts/augment_kit_tags.py \
       && python3 scripts/validate_stats_feeds.py; then

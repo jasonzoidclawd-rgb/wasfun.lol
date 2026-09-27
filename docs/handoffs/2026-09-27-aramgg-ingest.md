@@ -78,3 +78,28 @@ Multi-axis review plus a separate fix verification were posted as comments on
 #71, #72 and #73. The items still open for the owner are listed in the #73
 comment: C2 residual, C6 deletion runbook, C31, C33, C36, C38, and legal
 review of the terms and provenance copy.
+
+## Built and tested without the API (2026-09-27)
+
+Everything below runs today against fakes and real repo data; none of it needs the provider's field names.
+
+| Piece | File | Tests |
+|---|---|---|
+| Authenticated transport, configured only from the contract: auth in header or query with the documented name/format, 401/403 fail at once, 429 honours the documented Retry-After (capped, bounded), 5xx and timeouts back off (bounded), malformed JSON fails, undocumented pagination fails closed, credit budget, rate-limit pacing, key never in errors, reprs or URLs | `scripts/aramgg_client.py` | `test_aramgg_client.py` (real local HTTP server) |
+| Units converted once from the documented scale; count and id parsing | `scripts/aramgg_normalize.py` helpers | `test_aramgg_normalize.py` |
+| Zero-game rows dropped before validation and reported in provenance | `drop_zero_game_rows` in the contract | same, plus the lane tests |
+| Normalized batch → both feed shapes: CDragon identities, roster join, per-field endpoint and denominator provenance, champion-specific gate that rejects copies of the global rate | `scripts/aramgg_feeds.py` | `test_aramgg_lane.py` |
+| Atomic lane: fetch to scratch → normalize → validate → build both → validate feeds → snapshots → one journaled promotion; failure injected at seven stages leaves the data dir byte-identical; a kill mid-promotion is rolled back next run | `scripts/fetch_aramgg_stats.py` | `test_aramgg_lane.py` |
+| Two clocks: transport (`fetchedAt`) vs source (`observedAt`/`dataDate`, plus `observationFirstSeenAt` carried while the same observation repeats) | `scripts/stats_freshness.py`, `check_data_freshness.py` | `test_aramgg_normalize.py`, `test_check_data_freshness.py` |
+| One patch grammar (`26.19`, hotfix `26.19.1`) for Python and TS | `scripts/patch_version.py`, `src/lib/patch.ts` | `test_patch_version.py` (compares both), `stats-provenance.test.ts` |
+| Both scheduled runs: `ARAMGG_DATA_API_KEY` from Actions secrets; ARAMGG first, the legacy scrape only while ARAMGG is unconfigured (exit 2), never after an ARAMGG failure | `update-data.sh`, `update-data.yml` | `test_stats_v3_lane.py` |
+| Gate: the feeds, the champion catalog and the source copy (5 locales) must name one provider | — | `stats-provenance.test.ts` |
+
+## What the API session must do
+
+1. Read the authenticated docs; fill `CONFIRMED_CONTRACT` in `scripts/aramgg_adapter_contract.py` with verified facts only (the lane stays "skipped" until every field is confirmed).
+2. Write `AramggNormalizer.champion_ids` / `.normalize` against the documented response schema, using the `to_pct` / `to_count` / `source_id` helpers.
+3. Run `python3 scripts/fetch_aramgg_stats.py --credit-budget N` once for real.
+4. Switch the champion catalog (Home/Champions win rates, from `public/data/champions.json`) and the source copy to ARAMGG. The provider gate fails until both match.
+5. Only after the ARAMGG lane passes validation, build, screenshots, the kill-switch crawl and one real run: retire `scrape_arammayhem.py` / `scrape_mayhem_stats.py` as statistics writers.
+

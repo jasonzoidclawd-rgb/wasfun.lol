@@ -24,6 +24,7 @@ import path from "node:path";
 import { gunzipSync } from "node:zlib";
 import { augmentStatsEnabled } from "@/lib/stats/kill-switch";
 import { criticalZ, patchDataState } from "@/lib/score/movers";
+import { sameRelease } from "@/lib/patch";
 
 const DATA = path.join(process.cwd(), "data", "internal");
 
@@ -84,7 +85,7 @@ export function buildAugmentStats(feed: StatsFeed, previous: StatsFeed | null, p
   const sameSide =
     !!previous?.dataDate && !!feed.dataDate && !!patchStart &&
     patchDataState(previous.dataDate, patchStart).predates === patchDataState(feed.dataDate, patchStart).predates;
-  const samePatch = !!previous && !!feed.patch && previous.patch === feed.patch && sameSide;
+  const samePatch = !!previous && sameRelease(previous.patch, feed.patch) && sameSide;
   const prev = new Map((samePatch ? previous!.rows : []).filter((r) => r.augmentId).map((r) => [r.augmentId as string, r]));
   const byId = new Map<string, AugmentStat>();
   for (const r of feed.rows) {

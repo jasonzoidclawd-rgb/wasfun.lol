@@ -13,9 +13,16 @@ FUNCTION = re.search(r"run_stats_v3\(\) \{.*?\n\}\n", SCRIPT, re.S).group(0)
 FILES = ("augment-stats-feed.json", "champion-build-feed.json", "changed-augments.json", "augment-kit-tags.json")
 
 
-def run_lane(data: Path, fail_at: str) -> subprocess.CompletedProcess:
-    """Stub python3: every step 'writes' its outputs; the step named fail_at exits 1."""
+def run_lane(data: Path, fail_at: str, aramgg_exit: int = 2) -> subprocess.CompletedProcess:
+    """Stub python3: every step 'writes' its outputs; the step named fail_at exits 1.
+    The ARAMGG step exits `aramgg_exit` (2 = not configured) and writes only on 0.
+    Every invocation is logged to $DATA_DIR/../calls."""
     stub = f"""#!/usr/bin/env bash
+echo "$1" >> "$DATA_DIR/../calls"
+case "$1" in *fetch_aramgg_stats*)
+  [ {aramgg_exit} -eq 0 ] && for f in augment-stats-feed.json champion-build-feed.json; do echo aramgg > "$DATA_DIR/$f"; done
+  exit {aramgg_exit};;
+esac
 for f in {' '.join(FILES)}; do echo new > "$DATA_DIR/$f"; done
 case "$1" in *{fail_at}*) exit 1;; esac
 exit 0
@@ -53,3 +60,35 @@ class StatsLaneRollbackTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class AramggRoutingTests(unittest.TestCase):
+    """ARAMGG first; the legacy scrape only while ARAMGG isn't configured; never both."""
+
+    def lane(self, aramgg_exit: int):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        data = Path(tmp.name) / "data"
+        data.mkdir()
+        for f in FILES:
+            (data / f).write_text("old")
+        result = run_lane(data, "nothing-fails", aramgg_exit)
+        calls = (Path(tmp.name) / "calls").read_text().split()
+        return result, calls, {f: (data / f).read_text().strip() for f in FILES}
+
+    def test_promoted_aramgg_skips_the_legacy_scrape(self):
+        result, calls, files = self.lane(0)
+        self.assertEqual(result.returncode, 0)
+        self.assertNotIn("scripts/scrape_mayhem_stats.py", calls)
+        self.assertIn("scripts/fetch_aramgg_stats.py", calls)
+
+    def test_unconfigured_aramgg_falls_back_to_the_legacy_scrape(self):
+        result, calls, _ = self.lane(2)
+        self.assertEqual(result.returncode, 0)
+        self.assertIn("scripts/scrape_mayhem_stats.py", calls)
+
+    def test_failed_aramgg_keeps_previous_feeds_and_runs_nothing_else(self):
+        result, calls, files = self.lane(3)
+        self.assertEqual(result.returncode, 1)
+        self.assertEqual(calls, ["scripts/fetch_aramgg_stats.py"])
+        self.assertTrue(all(v == "old" for v in files.values()))

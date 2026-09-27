@@ -295,17 +295,25 @@ class ValidatorTests(unittest.TestCase):
 
     def test_the_confirmed_pick_rate_unit_is_rechecked_every_run(self):
         doc = self._build()
-        doc["units"] = {"pickRate": {"status": "confirmed", "confirmation": "sums to 1000%"}}
+        doc["units"] = {"pickRate": {"status": "confirmed", "confirmation": "sums to 1000%", "expectedSumPct": 1000}}
         for champ in doc["champions"].values():
             champ["pickRate"] = 1000.0 / len(doc["champions"])
         self.assertEqual(self._errors(V.check_champion_builds, doc), [])
         doc["champions"]["c0"]["pickRate"] += 50
         self.assertTrue(self._errors(V.check_champion_builds, doc))
 
-    def test_unknown_semantics_fail(self):
+    def test_unknown_semantics_warn_and_keep_synergy_off(self):
+        # an undocumented field must not block the lane; Synergy's allow-list keeps it unavailable
         doc = self._build()
         doc["semantics"] = {"augments[].winRate": {"status": "unknown"}}
-        self.assertTrue(self._errors(V.check_champion_builds, doc))
+        self.assertEqual(self._errors(V.check_champion_builds, doc), [])
+        rep = V.Report()
+        V.check_champion_builds(rep, doc)
+        self.assertTrue(any("unknown semantics" in w for w in rep.warnings))
+        # the total parse loss "unknown" used to signal is caught by the empty-champion check
+        for champ in doc["champions"].values():
+            champ["augments"] = []
+        self.assertTrue(any("no augment rows" in e for e in self._errors(V.check_champion_builds, doc)))
 
     def test_too_few_champions_fail(self):
         doc = self._build()

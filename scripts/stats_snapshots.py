@@ -31,6 +31,7 @@ import zlib
 from pathlib import Path
 
 from data_paths import INTERNAL_DATA_DIR
+from patch_version import patch_key
 
 SNAPSHOT_DIR = INTERNAL_DATA_DIR / "stats-snapshots"
 FEEDS = ("augment-stats-feed", "champion-build-feed")
@@ -71,8 +72,15 @@ def readable(path: Path) -> bool:
         return False
 
 
-def patch_key(patch: str) -> tuple[int, ...]:
-    return tuple(int(p) for p in patch.split("."))
+
+
+
+def snapshot_bytes(feed: str, doc: dict, date: str) -> bytes:
+    """The gzip snapshot of one feed for one day, without writing it (for atomic promotion)."""
+    if not doc.get("patch"):
+        raise ValueError(f"{feed} has no patch; refusing to snapshot an unlabelled feed")
+    body = json.dumps({"snapshotDate": date, **slim(feed, doc)}, ensure_ascii=False, separators=(",", ":"))
+    return gzip.compress(body.encode("utf-8"), mtime=0)
 
 
 def take_snapshot(date: str, data_dir: Path = INTERNAL_DATA_DIR, snap_dir: Path = SNAPSHOT_DIR) -> list[str]:

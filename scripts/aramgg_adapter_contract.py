@@ -17,9 +17,11 @@ from __future__ import annotations
 
 import math
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import datetime, timedelta, timezone
 from typing import Literal, Protocol, Sequence, get_args
+
+from patch_version import is_patch
 
 RateScale = Literal["fraction-0-1", "percent-0-100"]
 AugmentAvailability = Literal["live", "retired", "unknown"]
@@ -159,6 +161,8 @@ class NormalizedChampion:
     pick_rate_pct: float | None
     games: int | None
     augments: tuple[NormalizedChampionAugment, ...]
+    # the provider's display name, when it gives one (used only to join to our roster)
+    source_champion_name: str | None = None
 
 
 @dataclass(frozen=True)
@@ -169,6 +173,40 @@ class NormalizedAramggBatch:
 
 
 RARITIES: tuple[str, ...] = ("prismatic", "gold", "silver")
+
+
+@dataclass(frozen=True)
+class DroppedRows:
+    """What drop_zero_game_rows removed, for the feed's provenance."""
+    global_augments: tuple[str, ...] = ()
+    champions: tuple[str, ...] = ()
+    champion_augments: tuple[tuple[str, str], ...] = ()
+
+    @property
+    def total(self) -> int:
+        return len(self.global_augments) + len(self.champions) + len(self.champion_augments)
+
+
+def drop_zero_game_rows(batch: "NormalizedAramggBatch") -> tuple["NormalizedAramggBatch", DroppedRows]:
+    """A rate over zero games is not an observation. Normalizers call this before
+    validation: such rows are removed (and reported), never promoted. A champion
+    with zero games goes with all its rows. `games=None` (not published) is kept;
+    validation decides what a missing denominator allows."""
+    globals_kept = tuple(r for r in batch.global_augments if r.games != 0)
+    champions_kept = []
+    dropped_aug: list[tuple[str, str]] = []
+    for champion in batch.champions:
+        if champion.games == 0:
+            continue
+        rows = tuple(r for r in champion.augments if r.games != 0)
+        dropped_aug += [(champion.source_champion_id, r.source_augment_id) for r in champion.augments if r.games == 0]
+        champions_kept.append(replace(champion, augments=rows))
+    dropped = DroppedRows(
+        global_augments=tuple(r.source_id for r in batch.global_augments if r.games == 0),
+        champions=tuple(c.source_champion_id for c in batch.champions if c.games == 0),
+        champion_augments=tuple(dropped_aug),
+    )
+    return replace(batch, global_augments=globals_kept, champions=tuple(champions_kept)), dropped
 
 
 class ContractError(ValueError):
@@ -345,7 +383,6 @@ def _validate_id(value: object, where: str) -> None:
         raise BatchValidationError(f"{where}: empty or non-string source id")
 
 
-PATCH_RE = re.compile(r"^\d{1,2}\.\d{1,2}(\.\d{1,3})?$")
 # a stamp this far ahead of the validator's clock cannot be an observation
 MAX_FUTURE_SKEW = timedelta(hours=1)
 # an observation this old must not be promoted as a new refresh
@@ -399,7 +436,7 @@ def validate_normalized_batch(
     obs = batch.observation
     if obs.provider != "aramgg":
         raise BatchValidationError(f"observation.provider {obs.provider!r} is not 'aramgg'")
-    if not isinstance(obs.patch, str) or not PATCH_RE.match(obs.patch):
+    if not is_patch(obs.patch):
         raise BatchValidationError(f"observation.patch {obs.patch!r} is not a patch like '26.19'")
     _parse_observed_at(obs.observed_at, now)
     if obs.data_version is not None and (not isinstance(obs.data_version, str) or not obs.data_version.strip()):
@@ -497,3 +534,9 @@ def validate_normalized_batch(
 
 
 DEFAULT_UNCONFIRMED_CONTRACT = AramggApiContract()
+
+# The contract the lane runs with. Fill it ONLY from the authenticated ARAMGG
+# developer documentation (see docs/research/2026-09-27-aramgg-api-verification.md);
+# while any field is unconfirmed, validate_contract_for_ingest refuses and the
+# lane exits "skipped" without touching the feeds.
+CONFIRMED_CONTRACT = DEFAULT_UNCONFIRMED_CONTRACT

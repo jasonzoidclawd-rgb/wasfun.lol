@@ -25,11 +25,9 @@ export interface Mover {
   z: number;
 }
 
-export function comparePatch(a: string, b: string): number {
-  const [a1, a2] = a.split(".").map(Number);
-  const [b1, b2] = b.split(".").map(Number);
-  return a1 - b1 || a2 - b2;
-}
+import { comparePatch } from "@/lib/patch";
+
+export { comparePatch };
 
 /** The two-sided z a test must clear when `tests` are run together (Bonferroni). */
 export function criticalZ(tests: number, familyAlpha = MOVE_FAMILY_ALPHA): number {

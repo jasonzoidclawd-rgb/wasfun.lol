@@ -24,11 +24,13 @@ from typing import Any
 
 from scrape_arammayhem import extract_patch, fetch
 import scrape_patch_notes
+from patch_version import compare_patches, patch_key
+import stats_freshness
 
 
 ROOT = Path(__file__).resolve().parent.parent
 PUBLIC_META_PATH = ROOT / "public" / "data" / "meta.json"
-V3_FEEDS = (ROOT / "data" / "internal" / "augment-stats-feed.json", ROOT / "data" / "internal" / "champion-build-feed.json")
+INTERNAL_DIR = ROOT / "data" / "internal"
 
 # ── Bounded statistics-staleness policy ──────────────────────────────────────
 # "Statistics may lag" is a tolerance, not a permission to be stale forever.
@@ -64,19 +66,6 @@ STATISTICS_MAX_CLOCK_SKEW_HOURS = 1
 HEALTHY_STATUSES = frozenset(
     {"statistics_source_current", "statistics_recently_behind"}
 )
-
-
-def patch_key(patch: str) -> tuple[int, int]:
-    parts = patch.split(".")
-    if len(parts) != 2 or not all(part.isdigit() for part in parts):
-        raise ValueError(f"Unsupported patch format: {patch!r}")
-    return int(parts[0]), int(parts[1])
-
-
-def compare_patches(left: str, right: str) -> int:
-    left_key = patch_key(left)
-    right_key = patch_key(right)
-    return (left_key > right_key) - (left_key < right_key)
 
 
 def resolve_upstream_patch(search_index: dict[str, Any] | None, page_htmls: list[str]) -> str | None:
@@ -213,27 +202,15 @@ def load_published_observed_at(meta_path: Path) -> str | None:
     return value if isinstance(value, str) and value else None
 
 
-def load_v3_fetched_at(paths: tuple[Path, ...] = V3_FEEDS) -> str | None:
-    """Oldest fetchedAt of the v3 statistics feeds (the ones /augments and plans
-    render). A failed v3 run restores the previous files, so their fetchedAt stops
-    moving; None when any feed or stamp is missing."""
-    stamps = []
-    for path in paths:
+def load_v3_feeds(internal_dir: Path) -> dict[str, dict | None]:
+    """The v3 statistics feeds (what /augments and plans render), or None per missing/unreadable file."""
+    out: dict[str, dict | None] = {}
+    for name in ("augment-stats-feed", "champion-build-feed"):
         try:
-            value = json.loads(path.read_text(encoding="utf-8")).get("fetchedAt")
+            out[name] = json.loads((internal_dir / f"{name}.json").read_text(encoding="utf-8"))
         except (OSError, ValueError):
-            return None
-        if not isinstance(value, str) or not value:
-            return None
-        stamps.append(value)
-    return min(stamps, key=lambda v: observation_sort_key(v)) if stamps else None
-
-
-def observation_sort_key(value: str) -> float:
-    try:
-        return datetime.fromisoformat(value.replace("Z", "+00:00")).timestamp()
-    except ValueError:
-        return float("-inf")
+            out[name] = None
+    return out
 
 
 def load_published_patch(meta_path: Path) -> str | None:
@@ -257,8 +234,8 @@ def main() -> None:
     parser.add_argument("--upstream-patch")
     parser.add_argument("--published-structural-patch")
     parser.add_argument("--upstream-structural-patch")
-    parser.add_argument("--published-observed-at", help="overrides both statistics lanes unless --v3-fetched-at is given")
-    parser.add_argument("--v3-fetched-at", help="fetchedAt of the v3 statistics feeds (default: read from data/internal)")
+    parser.add_argument("--published-observed-at")
+    parser.add_argument("--internal-dir", type=Path, default=INTERNAL_DIR, help="where the v3 statistics feeds live")
     parser.add_argument("--now", help="ISO timestamp used as 'now' (testing)")
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args()
@@ -303,11 +280,11 @@ def main() -> None:
             now = datetime.fromisoformat(args.now.replace("Z", "+00:00"))
         except ValueError:
             errors["now_error"] = f"unparseable --now: {args.now}"
-    legacy_age = observation_age_hours(observed_at, now)
-    v3_fetched_at = args.v3_fetched_at or args.published_observed_at or load_v3_fetched_at()
-    v3_age = observation_age_hours(v3_fetched_at, now)
-    # Both statistics lanes feed pages: the clock is only as fresh as the older one.
-    age_hours = None if legacy_age is None or v3_age is None else max(legacy_age, v3_age)
+    age_hours = observation_age_hours(observed_at, now)
+    # v3 lane: transport (fetchedAt) and source (the provider's observation) are
+    # judged separately; a fetch that succeeds but returns old data is not fresh.
+    v3 = {name: stats_freshness.assess(doc, now or datetime.now(timezone.utc))
+          for name, doc in load_v3_feeds(args.internal_dir).items()}
     lag = patch_lag(published_statistics, upstream_statistics)
     # Statistics vs structural truth: the one number both gates and reports.
     cross_lane_delta = patch_lag(published_statistics, published_structural)
@@ -321,6 +298,15 @@ def main() -> None:
         stats_age_hours=age_hours,
         stats_structural_lag=cross_lane_delta,
     )
+
+    v3_problems = [
+        f"{name}: {verdict['transport']} transport, {verdict['source']} source"
+        for name, verdict in v3.items()
+        if verdict["transport"] == "stale" or verdict["source"] in ("stale", "repeating")
+        or (verdict["source"] == "unknown" and verdict["observedAt"] is None)
+    ]
+    if v3_problems and status in HEALTHY_STATUSES:
+        status = "statistics_stale"
 
     # Both relationships, named so neither can be mistaken for the other.
     cross_lane_aligned = bool(
@@ -363,8 +349,8 @@ def main() -> None:
             "patch_lag": None if lag is None else min(lag, 999),
             "observed_at": observed_at,
             "observation_age_hours": None if age_hours is None else round(age_hours, 2),
-            "v3_fetched_at": v3_fetched_at,
-            "v3_age_hours": None if v3_age is None else round(v3_age, 2),
+            "v3_lane": v3,
+            "v3_problems": v3_problems,
         },
         # Back-compat keys for existing consumers/log scrapers.
         "published_patch": published_statistics,

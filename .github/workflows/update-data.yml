@@ -3,7 +3,7 @@ name: Update Data
 on:
   schedule:
     - cron: '0 22 * * *'   # 22:00 UTC = 06:00 Taipei
-    - cron: '0 10 * * *'   # redundant guard against dropped schedule events
+    - cron: '0 10 * * *'   # second daily refresh (also guards against a dropped schedule event)
   workflow_dispatch:
 
 concurrency:
@@ -35,6 +35,9 @@ jobs:
       - name: Regenerate internal data and export public catalogs
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          # ARAMGG developer API (statistics lane). Unset or with an unconfirmed
+          # contract, the lane skips and the previous acquisition runs.
+          ARAMGG_DATA_API_KEY: ${{ secrets.ARAMGG_DATA_API_KEY }}
         run: ./scripts/update-data.sh
 
       - name: Verify active champion roster coverage

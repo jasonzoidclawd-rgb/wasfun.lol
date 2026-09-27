@@ -1,0 +1,221 @@
+"""Authenticated HTTP transport for the ARAMGG developer API.
+
+Everything provider-specific comes from a confirmed `AramggApiContract`: base
+URL, endpoint paths and methods, where and how the key goes, the Retry-After
+header, credit cost, rate limits and pagination. The transport refuses to run
+on an unconfirmed contract, so it cannot guess any of them.
+
+Failure policy (the lane promotes nothing when any request ultimately fails):
+  401 / 403        AuthError at once; never retried.
+  429              wait the documented Retry-After (capped), bounded retries.
+  5xx, timeouts    bounded exponential backoff, then TransportError.
+  other 4xx        HttpStatusError at once.
+  non-JSON body    MalformedResponse at once (a retry returns the same body).
+
+The key is read from the environment variable the contract names. It never
+appears in exceptions, reprs or URLs this module reports.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import socket
+import time
+from typing import Callable
+from urllib.error import HTTPError, URLError
+from urllib.parse import urlencode, urlsplit, urlunsplit
+from urllib.request import Request, urlopen
+
+from aramgg_adapter_contract import (
+    AramggApiContract,
+    AramggEndpointContract,
+    ContractError,
+    validate_contract_for_ingest,
+)
+
+USER_AGENT = "wasfun.lol statistics lane (+https://wasfun.lol)"
+
+
+class AramggError(Exception):
+    """Base class: every transport failure aborts the whole refresh."""
+
+
+class MissingKeyError(AramggError):
+    pass
+
+
+class AuthError(AramggError):
+    pass
+
+
+class RateLimitedError(AramggError):
+    pass
+
+
+class HttpStatusError(AramggError):
+    pass
+
+
+class TransportError(AramggError):
+    pass
+
+
+class MalformedResponse(AramggError):
+    pass
+
+
+class CreditBudgetExceeded(AramggError):
+    pass
+
+
+def _redacted(url: str) -> str:
+    """The URL without its query string (a query-located key must never be reported)."""
+    parts = urlsplit(url)
+    return urlunsplit((parts.scheme, parts.netloc, parts.path, "", ""))
+
+
+class AramggHttpClient:
+    """`AramggRawClient` over the developer API. Returns parsed JSON, untouched."""
+
+    def __init__(
+        self,
+        contract: AramggApiContract,
+        api_key: str | None = None,
+        *,
+        opener: Callable = urlopen,
+        sleep: Callable[[float], None] = time.sleep,
+        monotonic: Callable[[], float] = time.monotonic,
+        timeout: float = 30.0,
+        max_attempts: int = 4,
+        max_retry_after: float = 120.0,
+        credit_budget: float | None = None,
+    ) -> None:
+        validate_contract_for_ingest(contract)
+        key = api_key if api_key is not None else os.environ.get(contract.secret_env_var, "")
+        if not key or not key.strip():
+            raise MissingKeyError(f"{contract.secret_env_var} is not set")
+        self._key = key.strip()
+        self.contract = contract
+        self._endpoints: dict[str, AramggEndpointContract] = {e.capability: e for e in contract.endpoints}
+        self._opener = opener
+        self._sleep = sleep
+        self._monotonic = monotonic
+        self._timeout = timeout
+        self._max_attempts = max_attempts
+        self._max_retry_after = max_retry_after
+        self._credit_budget = credit_budget
+        self.credits_used = 0.0
+        self.requests_made = 0
+        # pacing: at most rate_limit_requests per rate_limit_window_seconds
+        self._min_interval = contract.rate_limit_window_seconds / contract.rate_limit_requests
+        self._last_request: float | None = None
+
+    def __repr__(self) -> str:  # never show the key
+        return f"AramggHttpClient(base_url={self.contract.base_url!r}, key=<redacted>)"
+
+    # ── the four capabilities (AramggRawClient) ────────────────────────────
+    def fetch_version_payload(self) -> object:
+        return self._fetch("version")
+
+    def fetch_global_augment_payload(self) -> object:
+        return self._fetch("global-augment-stats")
+
+    def fetch_champion_index_payload(self) -> object:
+        return self._fetch("champion-index")
+
+    def fetch_champion_detail_payload(self, source_champion_id: str) -> object:
+        return self._fetch("champion-detail", {"source_champion_id": source_champion_id})
+
+    # ── transport ──────────────────────────────────────────────────────────
+    def _fetch(self, capability: str, path_params: dict[str, str] | None = None) -> object:
+        endpoint = self._endpoints.get(capability)
+        if endpoint is None:
+            raise ContractError(f"no endpoint for {capability}")
+        if endpoint.pagination != "none":
+            # Only documented pagination may be implemented; until then, fail closed.
+            raise ContractError(f"{capability}: pagination {endpoint.pagination!r} is not implemented")
+        return self._request(endpoint, path_params or {})
+
+    def _url_and_headers(self, endpoint: AramggEndpointContract, path_params: dict[str, str]) -> tuple[str, dict[str, str]]:
+        try:
+            path = endpoint.path.format(**path_params)  # type: ignore[union-attr]
+        except KeyError as exc:
+            raise ContractError(f"{endpoint.capability}: path {endpoint.path!r} lacks placeholder {exc}") from None
+        if path_params and path == endpoint.path:
+            raise ContractError(f"{endpoint.capability}: path {endpoint.path!r} has no placeholder for {sorted(path_params)}")
+        url = self.contract.base_url.rstrip("/") + "/" + path.lstrip("/")  # type: ignore[union-attr]
+        value = self.contract.auth_value_format.replace("{key}", self._key)  # type: ignore[union-attr]
+        headers = {"Accept": "application/json", "User-Agent": USER_AGENT}
+        if self.contract.auth_location == "header":
+            headers[self.contract.auth_name] = value  # type: ignore[index]
+        else:
+            url += ("&" if "?" in url else "?") + urlencode({self.contract.auth_name: value})
+        return url, headers
+
+    def _pace(self) -> None:
+        if self._last_request is not None:
+            wait = self._min_interval - (self._monotonic() - self._last_request)
+            if wait > 0:
+                self._sleep(wait)
+        self._last_request = self._monotonic()
+
+    def _charge(self, endpoint: AramggEndpointContract) -> None:
+        cost = float(endpoint.credits_per_request or 0)
+        if self._credit_budget is not None and self.credits_used + cost > self._credit_budget:
+            raise CreditBudgetExceeded(
+                f"{endpoint.capability}: {self.credits_used + cost:g} credits would exceed the budget of {self._credit_budget:g}"
+            )
+        self.credits_used += cost
+
+    def _retry_after(self, exc: HTTPError) -> float | None:
+        header = self.contract.retry_after_header
+        if not header or header == "none":
+            return None
+        raw = exc.headers.get(header) if exc.headers else None
+        try:
+            return float(raw) if raw is not None else None
+        except ValueError:
+            return None
+
+    def _request(self, endpoint: AramggEndpointContract, path_params: dict[str, str]) -> object:
+        url, headers = self._url_and_headers(endpoint, path_params)
+        where = f"{endpoint.capability} {_redacted(url)}"
+        last: str = ""
+        for attempt in range(1, self._max_attempts + 1):
+            self._charge(endpoint)
+            self._pace()
+            self.requests_made += 1
+            try:
+                with self._opener(Request(url, headers=headers, method=endpoint.method), timeout=self._timeout) as resp:
+                    body = resp.read()
+            except HTTPError as exc:
+                if exc.code in (401, 403):
+                    raise AuthError(f"{where}: HTTP {exc.code}; the key was rejected (not retried)") from None
+                if exc.code == 429:
+                    wait = self._retry_after(exc)
+                    last = f"HTTP 429 (Retry-After {wait})"
+                    if attempt == self._max_attempts:
+                        raise RateLimitedError(f"{where}: still rate-limited after {attempt} attempts") from None
+                    if wait is not None and wait > self._max_retry_after:
+                        raise RateLimitedError(f"{where}: Retry-After {wait:g}s exceeds the {self._max_retry_after:g}s cap") from None
+                    self._sleep(wait if wait is not None else 2 ** attempt)
+                    continue
+                if 500 <= exc.code < 600:
+                    last = f"HTTP {exc.code}"
+                    if attempt == self._max_attempts:
+                        break
+                    self._sleep(2 ** attempt)
+                    continue
+                raise HttpStatusError(f"{where}: HTTP {exc.code}") from None
+            except (URLError, socket.timeout, TimeoutError, ConnectionError) as exc:
+                last = type(exc).__name__
+                if attempt == self._max_attempts:
+                    break
+                self._sleep(2 ** attempt)
+                continue
+            try:
+                return json.loads(body.decode("utf-8"))
+            except (UnicodeDecodeError, ValueError):
+                raise MalformedResponse(f"{where}: response is not JSON") from None
+        raise TransportError(f"{where}: failed after {self._max_attempts} attempts ({last})")
