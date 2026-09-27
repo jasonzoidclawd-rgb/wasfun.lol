@@ -45,7 +45,7 @@ function patchStart(patch: string): string | undefined {
   return meta?.patches?.find((p) => p.version === patch)?.publishedAt;
 }
 
-export function changeFor(c: FeedChampion | undefined, feed: Pick<BuildFeed, "patch" | "dataDate">, predates: boolean): ChampionChange {
+export function changeFor(c: FeedChampion | undefined, feed: Pick<BuildFeed, "patch" | "dataDate">, predates: boolean, start?: string): ChampionChange {
   const history = [...(c?.history ?? [])].sort((a, b) => b.snapshot.localeCompare(a.snapshot));
   const now = c?.winRate ?? history[0]?.winRate ?? null;
   if (now == null) return { sincePatch: null, fromPatch: null, day: null };
@@ -59,7 +59,9 @@ export function changeFor(c: FeedChampion | undefined, feed: Pick<BuildFeed, "pa
   const dayRow = history.find((h) => h.date === yesterday && h.winRate != null);
   // compare two snapshots a day apart: the latest row and the one before it
   const latest = history[0]?.winRate ?? null;
-  const day = dayRow && latest != null ? round1(latest - (dayRow.winRate as number)) : null;
+  // never across a patch release: both snapshots must sit on the same side of it
+  const sameSide = !start || patchDataState(latestDate, start).predates === patchDataState(yesterday, start).predates;
+  const day = dayRow && latest != null && sameSide ? round1(latest - (dayRow.winRate as number)) : null;
 
   return { sincePatch, fromPatch: previous?.patch ?? null, day };
 }
@@ -68,6 +70,7 @@ export function changeFor(c: FeedChampion | undefined, feed: Pick<BuildFeed, "pa
 export function loadChampionChanges(): Map<string, ChampionChange> {
   const feed = readJson<BuildFeed>("champion-build-feed.json");
   if (!feed) return new Map();
-  const { predates } = patchDataState(feed.dataDate, patchStart(feed.patch));
-  return new Map(Object.entries(feed.champions).map(([slug, c]) => [slug, changeFor(c, feed, predates)]));
+  const start = patchStart(feed.patch);
+  const { predates } = patchDataState(feed.dataDate, start);
+  return new Map(Object.entries(feed.champions).map(([slug, c]) => [slug, changeFor(c, feed, predates, start)]));
 }

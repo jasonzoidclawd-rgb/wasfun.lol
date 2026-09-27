@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { BroadcastAugmentList, type AugmentListRow } from "@/components/augments/BroadcastAugmentList";
 import { V3AdSlot } from "@/components/ads/V3AdSlot";
-import { FreshLine } from "@/components/ui/broadcast";
+import { StatsFreshLine } from "@/components/ui/StatsFreshLine";
 import { readPatchClocks } from "@/lib/data/clocks";
 import { readAugmentsFile } from "@/lib/data/read-public-file";
 import { isConfirmedLive, isDisabled } from "@/lib/augments/availability";
 import { loadAugmentStats, loadChanges } from "@/lib/augments/broadcast-stats";
+import { loadPatchState } from "@/lib/score/pack";
 import { localizedDescription, localizedName, type LocalizedDescriptionRecord, type LocalizedNameRecord } from "@/lib/i18n/localized-name";
 import type { Locale } from "@/i18n/routing";
 import { languageAlternates, localizedUrl } from "@/lib/site";
@@ -99,6 +100,8 @@ export default async function AugmentsPage({
     });
 
   const liveCount = rows.filter((r) => r.status === "live").length;
+  const tHome = await getTranslations("home");
+  const predates = stats ? loadPatchState().predates : false;
   const statsDate = stats?.dataDate
     ? new Date(`${stats.dataDate}T12:00:00Z`).toLocaleDateString(locale, { month: "short", day: "numeric", timeZone: "UTC" })
     : null;
@@ -117,9 +120,15 @@ export default async function AugmentsPage({
           <p className="mt-3.5 max-w-[560px] text-[15.5px] leading-normal text-[var(--color-text-secondary)]">
             {stats ? t("lead") : t("leadNoStats")}
           </p>
+          {/* the patch-change badges below are this patch's; say when the rates were measured before it */}
+          {predates && stats?.dataDate && patch && (
+            <p className="mt-2 max-w-[560px] text-[13.5px] leading-normal text-[var(--color-text-muted)]">
+              {tHome("changedPredates", { date: stats.dataDate, patch })}
+            </p>
+          )}
         </>
       }
-      fresh={statsDate ? <FreshLine>{t("statsDate", { date: statsDate })}</FreshLine> : null}
+      fresh={statsDate ? <StatsFreshLine measuredOn={stats?.dataDate ?? null}>{t("statsDate", { date: statsDate })}</StatsFreshLine> : null}
       ad={<V3AdSlot slot="v3-augments" />}
     />
   );

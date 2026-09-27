@@ -36,6 +36,7 @@ import { ChampionHub } from "@/components/pick/ChampionHub";
 import { RememberChampion } from "@/components/home/RememberChampion";
 import { loadIconIndex, loadItemNames } from "@/lib/score/assets";
 import { loadScorePack } from "@/lib/score/pack";
+import { loadAugmentStats } from "@/lib/augments/broadcast-stats";
 import { FollowButton } from "@/components/member/FollowButton";
 import { buildPickPayload } from "@/lib/score/pick-payload";
 import { languageAlternates, localizedUrl } from "@/lib/site";
@@ -363,6 +364,7 @@ export default async function ChampionPage({
   }
 
   // Top augments — show top 20 from filtered pool
+  const augmentStats = loadAugmentStats();
   const topAugments = scoredAugments.slice(0, 20);
 
   // Pre-compute translated pill labels
@@ -710,6 +712,7 @@ export default async function ChampionPage({
                   key={aug.slug}
                   rank={i + 1}
                   aug={aug}
+                  winRate={aug.augmentId ? (augmentStats?.byId.get(aug.augmentId)?.wr ?? null) : null}
                   score={score}
                   breakdown={breakdown}
                   pillLabels={pillLabels}
@@ -752,9 +755,12 @@ function AugmentRow({
   breakdown,
   pillLabels,
   locale,
+  winRate,
 }: {
   rank: number;
   aug: AugmentData;
+  /** all-champion win rate from the same feed as /augments; null with the kill switch off */
+  winRate: number | null;
   score: number;
   breakdown: ReturnType<typeof computeOracleScore>["breakdown"];
   pillLabels: PillLabels;
@@ -823,7 +829,7 @@ function AugmentRow({
 
         {/* Win rate — hidden on mobile */}
         <span className="hidden sm:inline text-xs text-[var(--color-text-muted)] shrink-0">
-          {aug.win_rate != null ? `${aug.win_rate.toFixed(1)}%` : "—"}
+          {winRate != null ? `${winRate.toFixed(1)}%` : "—"}
         </span>
 
         {/* Oracle Score */}

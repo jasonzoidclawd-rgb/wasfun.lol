@@ -1,7 +1,9 @@
 import Image from "next/image";
+import { readStatsMeasuredOn } from "@/lib/data/stats-measured";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { Delta, FreshLine, TierLabel } from "@/components/ui/broadcast";
+import { Delta, TierLabel } from "@/components/ui/broadcast";
+import { StatsFreshLine } from "@/components/ui/StatsFreshLine";
 import { ChampionHistoryLine } from "@/components/member/ChampionHistoryLine";
 import { PlanTabMeta } from "@/components/champion-plans/PlanTabMeta";
 import { loadChampionChanges } from "@/lib/champions/broadcast-rows";
@@ -63,9 +65,8 @@ export async function ChampionHeader({
   const kitLabel = (k: string) => (KIT_TAGS.has(k) ? tb(`kitTag.${k}`) : k);
   const roleLabel = (r: string) => (ROLES.has(r) ? tf(r) : r);
   const clocks = await readPatchClocks();
-  const statsDate = clocks.statisticsObservedAt
-    ? new Date(clocks.statisticsObservedAt).toLocaleDateString(locale, { month: "short", day: "numeric", timeZone: "UTC" })
-    : null;
+  const measuredOn = readStatsMeasuredOn();
+  const statsDate = measuredOn ? new Date(`${measuredOn}T12:00:00Z`).toLocaleDateString(locale, { month: "short", day: "numeric", timeZone: "UTC" }) : null;
 
   return (
     <section className="pt-6">
@@ -154,10 +155,10 @@ export async function ChampionHeader({
           ) : (
             <span className="font-medium text-amber-300">{t("statisticsUnavailable")}</span>
           )}
-          <FreshLine>
+          <StatsFreshLine measuredOn={measuredOn}>
             {t("patchLabel", { patch })}
             {statsDate && <> · {tb("statsUpdated", { date: statsDate })}</>}
-          </FreshLine>
+          </StatsFreshLine>
         </div>
       </div>
       <nav className="mt-7 flex gap-x-7 border-b border-[var(--color-border-default)]" aria-label={champName}>

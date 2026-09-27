@@ -249,7 +249,7 @@ describe("checkout", () => {
   it("uses an idempotency key per user when creating the Stripe customer", async () => {
     const { d, stripe } = deps();
     await handleCheckout(post({ interval: "month" }), d);
-    expect(vi.mocked(stripe.customers.create).mock.calls[0][1]).toEqual({ idempotencyKey: "customer:u1" });
+    expect((vi.mocked(stripe.customers.create).mock.calls[0] as unknown[])[1]).toEqual({ idempotencyKey: "customer:u1" });
   });
 
   it("answers 502 instead of crashing when Stripe fails", async () => {

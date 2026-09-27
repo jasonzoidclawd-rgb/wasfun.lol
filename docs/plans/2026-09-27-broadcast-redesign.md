@@ -15,6 +15,11 @@ builds on this look and on aramgg.com as the stats source.
   twice-daily (10:00 / 22:00 UTC) cron come in a follow-up PR. Until then, no
   page claims "updated twice daily": freshness shows `meta.json`'s
   observed date.
+  **Superseded 2026-09-27 (phase 4 review):** every rendered number traces to
+  the arammayhem.com scrape and none to an ARAMGG observation. Under the
+  owner's rule "if you cannot prove a number, remove or relabel it", the UI
+  names arammayhem.com (source unstated, region unverified) until the ARAMGG
+  developer ingest ships.
 - **Money:** integrate Stripe (7-day trial, $2.99/mo or $19.99/yr) wired to
   Supabase entitlements; invite codes stay.
 - **Brand:** wasfun.lol (`SITE_NAME`), replacing "Mayhem Oracle" in the UI, metadata and JSON-LD.

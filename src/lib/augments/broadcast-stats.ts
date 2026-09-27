@@ -23,7 +23,7 @@ import { existsSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { gunzipSync } from "node:zlib";
 import { augmentStatsEnabled } from "@/lib/stats/kill-switch";
-import { criticalZ } from "@/lib/score/movers";
+import { criticalZ, patchDataState } from "@/lib/score/movers";
 
 const DATA = path.join(process.cwd(), "data", "internal");
 
@@ -75,9 +75,15 @@ const dayBefore = (day: string) => new Date(Date.parse(`${day}T00:00:00Z`) - 864
  * Pure: join a feed with an optional previous-day feed. Only rows the source
  * lists as live carry numbers (a row it marks retired is not shown as a live
  * rate), and a 24H change is drawn only against a snapshot of the same patch.
+ * The provider labels by snapshot time, so games measured before a patch went
+ * live can carry the new patch's label: with the patch's release time, both
+ * measurements must also fall on the same side of it.
  */
-export function buildAugmentStats(feed: StatsFeed, previous: StatsFeed | null): AugmentStats {
-  const samePatch = !!previous && !!feed.patch && previous.patch === feed.patch;
+export function buildAugmentStats(feed: StatsFeed, previous: StatsFeed | null, patchStart?: string): AugmentStats {
+  const sameSide =
+    !previous?.dataDate || !feed.dataDate || !patchStart ||
+    patchDataState(previous.dataDate, patchStart).predates === patchDataState(feed.dataDate, patchStart).predates;
+  const samePatch = !!previous && !!feed.patch && previous.patch === feed.patch && sameSide;
   const prev = new Map((samePatch ? previous!.rows : []).filter((r) => r.augmentId).map((r) => [r.augmentId as string, r]));
   const byId = new Map<string, AugmentStat>();
   for (const r of feed.rows) {
@@ -111,7 +117,10 @@ export function loadAugmentStats(): AugmentStats | null {
   const mtime = feedMtime();
   if (cached && cached.mtime === mtime) return cached.stats;
   const feed = readJson<StatsFeed>("augment-stats-feed.json");
-  const stats = feed ? buildAugmentStats(feed, feed.dataDate ? readSnapshot(dayBefore(feed.dataDate)) : null) : null;
+  const start = feed?.patch
+    ? readJson<{ patches?: { version: string; publishedAt?: string }[] }>("patch-metadata.json")?.patches?.find((p) => p.version === feed.patch)?.publishedAt
+    : undefined;
+  const stats = feed ? buildAugmentStats(feed, feed.dataDate ? readSnapshot(dayBefore(feed.dataDate)) : null, start) : null;
   cached = { mtime, stats };
   return stats;
 }
@@ -137,7 +146,9 @@ type BuildFeed = {
  * into "synergy"). Pure, so it is tested without the feeds.
  */
 export function computeSynergy(feed: BuildFeed, augmentId: string, globalWr: number | null): Synergy {
-  if (feed.semantics?.["augments[].winRate"]?.status === "global-copy") return { available: false, reason: "no-champion-rates" };
+  // Allow-list: only rates the feed establishes as the champion's own. "global-copy",
+  // "mixed", "unknown" or a missing status all mean there is nothing to test.
+  if (feed.semantics?.["augments[].winRate"]?.status !== "champion-specific") return { available: false, reason: "no-champion-rates" };
   if (globalWr == null) return { available: false, reason: "no-stats" };
   const p = globalWr / 100;
   const tested = Object.entries(feed.champions)

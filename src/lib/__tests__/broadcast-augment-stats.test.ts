@@ -26,6 +26,17 @@ describe("augment stats", () => {
     expect(buildAugmentStats(today, null).byId.get("A")?.wrDay).toBeNull();
   });
 
+  it("draws no 24H change across a patch release even when the provider labels both days with the new patch", () => {
+    // the provider labels pre-release data with the new patch; the release was 09-22 18:00Z
+    const today = { patch: "26.19", dataDate: "2026-09-23", rows: [{ augmentId: "A", winRate: 55, pickRate: 10, availability: "live" }] };
+    const prev = { patch: "26.19", dataDate: "2026-09-22", rows: [{ augmentId: "A", winRate: 61, pickRate: 10, availability: "live" }] };
+    expect(buildAugmentStats(today, prev, "2026-09-22T18:00:00Z").byId.get("A")).toMatchObject({ wrDay: null, prDay: null });
+    // both after the release: drawn
+    const later = { ...today, dataDate: "2026-09-25" };
+    const before = { ...prev, dataDate: "2026-09-24" };
+    expect(buildAugmentStats(later, before, "2026-09-22T18:00:00Z").byId.get("A")?.wrDay).toBe(-6);
+  });
+
   it("draws no 24H change across a patch boundary, and shows no rate for a row the source retired", () => {
     const today = { patch: "26.19", rows: [{ augmentId: "A", winRate: 55, pickRate: 10, availability: "live" }, { augmentId: "R", winRate: 60, pickRate: 5, availability: "retired" }, { augmentId: "U", winRate: 52, pickRate: 3 }] };
     const prev = { patch: "26.18", rows: [{ augmentId: "A", winRate: 50, pickRate: 20, availability: "live" }] };
@@ -62,15 +73,21 @@ describe("synergy", () => {
     expect(computeSynergy(feed("global-copy", 5000), "A", 50)).toEqual({ available: false, reason: "no-champion-rates" });
   });
 
+  it("is unavailable unless the feed establishes champion-specific rates (mixed, unknown, missing)", () => {
+    for (const status of ["mixed", "unknown", "champion-own", undefined]) {
+      expect(computeSynergy(feed(status, 5000), "A", 50)).toEqual({ available: false, reason: "no-champion-rates" });
+    }
+  });
+
   it("is unavailable without game counts: nothing can be tested", () => {
-    expect(computeSynergy(feed("champion-own", null), "A", 50)).toEqual({ available: false, reason: "no-champion-rates" });
+    expect(computeSynergy(feed("champion-specific", null), "A", 50)).toEqual({ available: false, reason: "no-champion-rates" });
   });
 
   it("lists champions at least 2 points above and significant after correcting for every champion tested", () => {
-    const r = computeSynergy(feed("champion-own", 5000), "A", 50);
+    const r = computeSynergy(feed("champion-specific", 5000), "A", 50);
     expect(r).toEqual({ available: true, rows: [{ slug: "yasuo", wr: 60, lift: 10, games: 5000 }] });
     // too few games: a 10-point gap on 20 games is noise
-    expect(computeSynergy(feed("champion-own", 20), "A", 50)).toEqual({ available: true, rows: [] });
+    expect(computeSynergy(feed("champion-specific", 20), "A", 50)).toEqual({ available: true, rows: [] });
   });
 
   it("says so for the live feed today (the provider's champion rows are global copies)", () => {
@@ -88,7 +105,7 @@ describe("synergy statistics", () => {
       const noise = (rand() + rand() + rand() - 1.5) * 2.6;
       champions[`c${i}`] = { augments: [{ augmentId: "A", winRate: 50 + noise, games: 1500 }] };
     }
-    const r = computeSynergy({ semantics: { "augments[].winRate": { status: "champion-own" } }, champions }, "A", 50);
+    const r = computeSynergy({ semantics: { "augments[].winRate": { status: "champion-specific" } }, champions }, "A", 50);
     expect(r).toEqual({ available: true, rows: [] });
   });
 });

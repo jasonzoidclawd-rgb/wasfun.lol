@@ -41,7 +41,7 @@ export async function Footer() {
           <Logo size={22} />
           <p className="mt-3.5 text-[13px] leading-[1.55] text-[var(--color-text-muted)]">{t("riotDisclaimer")}</p>
           <p className="mt-2.5 text-[13px] leading-[1.55] text-[var(--color-text-muted)]">
-            <a href="https://aramgg.com" target="_blank" rel="noopener noreferrer" className="hover:text-[var(--color-text-primary)]">
+            <a href="https://arammayhem.com" target="_blank" rel="noopener noreferrer" className="hover:text-[var(--color-text-primary)]">
               {tc("dataSource")}
             </a>
             {patch && <> · {tc("patchLabel", { patch })}</>}

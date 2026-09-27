@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { readStatsMeasuredOn } from "@/lib/data/stats-measured";
+import { StatsFreshLine } from "@/components/ui/StatsFreshLine";
 import { V3AdSlot } from "@/components/ads/V3AdSlot";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { readFile } from "fs/promises";
@@ -99,9 +101,10 @@ export default async function ChampionsIndexPage({
   const t = await getTranslations("tierList");
   const tb = await getTranslations("bc");
 
-  // Broadcast: the source's own tiers (aramgg via the public catalog) with the
+  // Broadcast: the source's own tiers (arammayhem.com via the public catalog) with the
   // pre-v3 badges, and change arrows only where a snapshot measures one.
   const [{ champions: raw }, clocks] = await Promise.all([readChampions(), readPatchClocks()]);
+  const measuredOn = readStatsMeasuredOn();
   const changes = loadChampionChanges();
   // the legend names a patch only when some arrow is actually drawn
   const fromPatch = [...changes.values()].find((c) => c.sincePatch != null && c.fromPatch)?.fromPatch ?? null;
@@ -129,10 +132,12 @@ export default async function ChampionsIndexPage({
           <p className="mt-3.5 max-w-[560px] text-[15.5px] leading-normal text-[var(--color-text-secondary)]">
             {t("lead")}
             {fromPatch && <> {t("changeNote", { patch: fromPatch })}</>}
-            {clocks.statisticsObservedAt && (
-              <> {tb("statsUpdated", { date: new Date(clocks.statisticsObservedAt).toLocaleDateString(locale, { month: "short", day: "numeric", timeZone: "UTC" }) })}</>
-            )}
           </p>
+          {measuredOn && (
+            <div className="mt-3">
+              <StatsFreshLine measuredOn={measuredOn}>{tb("statsUpdated", { date: new Date(`${measuredOn}T12:00:00Z`).toLocaleDateString(locale, { month: "short", day: "numeric", timeZone: "UTC" }) })}</StatsFreshLine>
+            </div>
+          )}
         </>
       }
       ad={<V3AdSlot slot="v3-champions" />}
