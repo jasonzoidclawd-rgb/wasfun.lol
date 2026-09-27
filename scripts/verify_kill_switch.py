@@ -60,6 +60,7 @@ STATS_APIS = (
     ("POST", "/api/decision/evaluate"),
     ("POST", "/api/decision/champion-matrix"),
     ("GET", "/api/overlay/bootstrap"),
+    ("GET", "/api/augments/synergy?id=ARAM_TankEngine"),
 )
 
 
@@ -77,19 +78,25 @@ def fetch(url: str, method: str = "GET") -> tuple[int, str, str]:
 
 
 def load_fingerprints() -> list[tuple[str, list[str]]]:
-    """(lower-cased token, [win-rate strings]) per live augment: its display name
-    in every locale the catalog carries, its CDragon id and its slugs."""
+    """(lower-cased token, [rate strings]) per augment the feed lists (live or
+    not: a page must not show a retired row's rate either): its display name in
+    every locale the catalog carries, its CDragon id and its slugs. Both its win
+    rate and its pick rate are fingerprinted."""
     feed = json.loads(STATS_FEED.read_text(encoding="utf-8"))
     catalog = {a.get("augmentId"): a for a in json.loads(CATALOG.read_text(encoding="utf-8"))["augments"]}
     out = []
     for row in feed["rows"]:
-        if row["availability"] != "live":
+        values_set: set[str] = set()
+        for rate in (row.get("winRate"), row.get("pickRate")):
+            if rate is None:
+                continue
+            # Both roundings of a half: Python's format rounds 56.25 to "56.2",
+            # JavaScript's toFixed(1) to "56.3".
+            half_up = str(Decimal(str(rate)).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP))
+            values_set |= {f"{rate:.2f}", f"{rate:.1f}", half_up}
+        if not values_set:
             continue
-        wr = row["winRate"]
-        # Both roundings of a half: Python's format rounds 56.25 to "56.2",
-        # JavaScript's toFixed(1) to "56.3".
-        half_up = str(Decimal(str(wr)).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP))
-        values = sorted({f"{wr:.2f}", f"{wr:.1f}", half_up})
+        values = sorted(values_set)
         aug = catalog.get(row.get("augmentId")) or {}
         # Display names as written (in every locale). Slugs and ids only when
         # distinctive: a bare word like "stats" (the slug of "Stats!") appears in

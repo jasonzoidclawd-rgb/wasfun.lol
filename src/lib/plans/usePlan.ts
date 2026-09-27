@@ -5,6 +5,7 @@ import type { PlanId } from "./config";
 
 const KEY = "wasfun:plan";
 let current: PlanId | null = null;
+let signedIn: boolean | null = null;
 let started = false;
 const listeners = new Set<() => void>();
 
@@ -24,8 +25,10 @@ function load(): void {
     // storage blocked: ask the server
   }
   fetch("/api/me/plan", { credentials: "same-origin" })
-    .then((r) => (r.ok ? r.json() : { plan: null }))
-    .then((body: { plan?: string | null }) => {
+    .then((r) => (r.ok ? r.json() : { plan: null, signedIn: null }))
+    .then((body: { plan?: string | null; signedIn?: boolean | null }) => {
+      // null (a failed answer) stays unknown: a member is never metered as signed out
+      signedIn = typeof body.signedIn === "boolean" ? body.signedIn : null;
       // an unknown plan (failed lookup) stays null: no ads, nothing unlocked
       const plan = trustedCachedPlan(body.plan ?? null) ?? (body.plan === "free" ? "free" : null);
       current = plan ?? current;
@@ -37,7 +40,8 @@ function load(): void {
       listeners.forEach((l) => l());
     })
     .catch(() => {
-      // offline or failed: the plan stays unknown (or the cached paid plan)
+      // offline or failed: the plan stays unknown (or the cached paid plan), and so does sign-in
+      signedIn = null;
       listeners.forEach((l) => l());
     });
 }
@@ -54,4 +58,9 @@ const idle = () => () => {};
 /** The visitor's plan; null until known (server render and first paint), and always null when `active` is false. */
 export function usePlan(active = true): PlanId | null {
   return useSyncExternalStore(active ? subscribe : idle, () => (active ? current : null), () => null);
+}
+
+/** Whether the visitor is signed in; null until the server answers. */
+export function useSignedIn(): boolean | null {
+  return useSyncExternalStore(subscribe, () => signedIn, () => null);
 }

@@ -23,11 +23,11 @@ function readCatalog(): CatalogAugment[] {
   return augments;
 }
 
+// The Augments page (server) derives each row's status; the list renders it.
 function readAugmentsClient(): string {
-  return readFileSync(
-    path.join(process.cwd(), "src/components/augments/AugmentsClient.tsx"),
-    "utf-8",
-  );
+  return ["src/app/[locale]/augments/page.tsx", "src/components/augments/BroadcastAugmentList.tsx"]
+    .map((f) => readFileSync(path.join(process.cwd(), f), "utf-8"))
+    .join("\n");
 }
 
 describe("augment availability is derived, never written down", () => {
@@ -52,12 +52,11 @@ describe("augment availability is derived, never written down", () => {
     }
   });
 
-  test("the grid and the not-offered table both partition on availability.status", () => {
+  test("the live list and the Retired tab both derive from availability.status", () => {
     const source = readAugmentsClient();
 
-    expect(source).toContain("partitionByAvailability(augments).current");
-    expect(source).toContain("partitionByAvailability(augments).notOffered");
-    expect(source).toContain("isDisabled(augment)");
+    expect(source).toContain("isConfirmedLive(a) || isDisabled(a) || a.availability?.status === \"removed\"");
+    expect(source).toContain('const status = isConfirmedLive(a) ? "live" : isDisabled(a) ? "disabled" : "retired";');
   });
 });
 

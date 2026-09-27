@@ -19,10 +19,10 @@ export const PUBLIC_RESOURCES: Record<string, string> = {
 };
 
 export const ATTRIBUTION = {
-  source: "Mayhem Oracle",
+  source: "wasfun.lol",
   url: SITE_URL,
   license:
-    "Free to use with attribution to Mayhem Oracle. Data derived from public " +
+    "Free to use with attribution to wasfun.lol. Data derived from public " +
     "League of Legends sources; not endorsed by or affiliated with Riot Games.",
 } as const;
 

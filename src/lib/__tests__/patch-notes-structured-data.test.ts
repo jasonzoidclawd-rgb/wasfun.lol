@@ -84,7 +84,7 @@ describe("patch-notes structured data", () => {
     const jsonLd = buildPatchNotesJsonLd(fixture, "zh-TW", {
       url: "https://wasfun.lol/zh-TW/patch-notes",
       title: "版本更新",
-      description: "Riot 官方更新公告，連結 Mayhem Oracle 公開資料。",
+      description: "Riot 官方更新公告，連結 wasfun.lol 公開資料。",
       breadcrumbLabel: "版本更新",
       patchLabel: (patch) => `版本 ${patch}`,
     });
@@ -140,7 +140,7 @@ describe("patch-notes structured data", () => {
     const items = breadcrumb?.itemListElement as Record<string, unknown>[];
     expect(items).toHaveLength(3);
     expect(items.map((item) => item.name)).toEqual([
-      "Mayhem Oracle",
+      "wasfun.lol",
       "版本更新",
       "版本 26.12",
     ]);
@@ -163,7 +163,7 @@ describe("patch-notes structured data", () => {
     });
     const currentZhTw = buildPatchDetailMetadataText(fixture.patches[0], {
       pageTitle: "版本更新",
-      subtitle: "Riot 官方更新公告，連結 Mayhem Oracle 公開資料。",
+      subtitle: "Riot 官方更新公告，連結 wasfun.lol 公開資料。",
       patchLabel: (patch) => `版本 ${patch}`,
     });
 

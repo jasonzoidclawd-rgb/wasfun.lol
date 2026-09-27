@@ -98,7 +98,7 @@ class VerifyLivePatchSeoTests(unittest.TestCase):
                 {
                     "@type": "BreadcrumbList",
                     "itemListElement": [
-                        {"position": 1, "name": "Mayhem Oracle"},
+                        {"position": 1, "name": "wasfun.lol"},
                         {"position": 2, "name": "Patch Notes"},
                         {"position": 3, "name": "Patch 26.13"},
                     ],

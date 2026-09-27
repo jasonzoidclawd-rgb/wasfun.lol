@@ -1,13 +1,16 @@
 {
-  "name": "Mayhem Oracle — ARAM Mayhem Companion",
-  "short_name": "Mayhem Oracle",
-  "description": "Champion tier lists, augment scoring, and patch analysis for LoL ARAM Mayhem.",
+  "name": "wasfun.lol — ARAM Mayhem Companion",
+  "short_name": "wasfun.lol",
+  "description": "Champion tiers, augment win and pick rates, and champion plans for LoL ARAM Mayhem.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0a0e17",
-  "theme_color": "#0a0e17",
+  "background_color": "#0b0a10",
+  "theme_color": "#0b0a10",
   "orientation": "any",
-  "categories": ["games", "utilities"],
+  "categories": [
+    "games",
+    "utilities"
+  ],
   "lang": "en",
   "dir": "ltr",
   "icons": [

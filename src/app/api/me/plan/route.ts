@@ -9,12 +9,15 @@ import { planFromEntitlement } from "@/lib/plans/plan";
  */
 export async function GET(): Promise<Response> {
   let plan: "free" | "member" | "vip" | null;
+  // Signed in at all (member or not): signing in raises the free daily plans.
+  let signedIn = false;
   try {
     const result = await requireActiveEntitlement();
     if (result.ok) plan = planFromEntitlement(result.entitlement.kind);
     else plan = result.reason === "lookup-failed" ? null : "free";
+    signedIn = result.ok || result.reason !== "unauthenticated";
   } catch {
     plan = null;
   }
-  return Response.json({ plan }, { headers: { "Cache-Control": "private, no-store" } });
+  return Response.json({ plan, signedIn }, { headers: { "Cache-Control": "private, no-store" } });
 }

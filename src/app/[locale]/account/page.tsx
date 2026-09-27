@@ -1,4 +1,5 @@
 import { LinkDeviceForm, RedeemForm } from "@/components/membership/AccountClient";
+import { ManageBillingButton } from "@/components/membership/MembershipPricing";
 import { AuthErrorBanner } from "@/components/auth/AuthErrorBanner";
 import { GoogleSignInButton } from "@/components/auth/GoogleSignInButton";
 import { Link } from "@/i18n/navigation";
@@ -25,6 +26,8 @@ async function savedGameNames(locale: string): Promise<Record<string, string>> {
   for (const c of champions) names[c.slug] = localizedName(c, locale);
   return names;
 }
+
+type BillingRow = { status: string; trial_end: string | null; current_period_end: string | null; cancel_at_period_end: boolean; updated_at: string | null };
 
 interface SessionRow {
   id: string;
@@ -73,7 +76,7 @@ export default async function AccountPage({
     );
   }
 
-  const [{ data: entitlementRows }, { data: sessionRows }] = await Promise.all([
+  const [{ data: entitlementRows }, { data: sessionRows }, { data: billingRows }] = await Promise.all([
     supabase.from("entitlements").select("kind,status,starts_at,expires_at").eq("user_id", user.id),
     supabase
       .from("decision_sessions")
@@ -81,7 +84,34 @@ export default async function AccountPage({
       .eq("user_id", user.id)
       .order("created_at", { ascending: false })
       .limit(20),
+    supabase
+      .from("billing_subscriptions")
+      .select("status,trial_end,current_period_end,cancel_at_period_end,updated_at")
+      .eq("user_id", user.id)
+      .order("updated_at", { ascending: false })
+      .limit(1),
   ]);
+  const tb = await getTranslations("memberPage");
+  const billing = ((billingRows as BillingRow[] | null) ?? [])[0] ?? null;
+  const billingDate = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString(locale, { timeZone: "UTC" }) : "");
+  // One line per Stripe status; terminal statuses say what happened, never "renews".
+  const billingLine = !billing
+    ? null
+    : billing.status === "trialing"
+      ? billing.cancel_at_period_end
+        ? tb("billingTrialEnds", { date: billingDate(billing.trial_end) })
+        : tb("billingTrial", { date: billingDate(billing.trial_end) })
+      : billing.status === "active"
+        ? billing.cancel_at_period_end
+          ? tb("billingEnds", { date: billingDate(billing.current_period_end) })
+          : tb("billingRenews", { date: billingDate(billing.current_period_end) })
+        : billing.status === "past_due"
+          ? tb("billingPastDue")
+          : billing.status === "unpaid" || billing.status === "paused"
+            ? tb("billingUnpaid")
+            : billing.status === "incomplete"
+              ? tb("billingIncomplete")
+              : tb("billingEnded", { date: billingDate(billing.updated_at) });
 
   const rows = (entitlementRows as EntitlementRow[]) ?? [];
   const now = new Date();
@@ -137,6 +167,16 @@ export default async function AccountPage({
           </p>
         ) : null}
       </section>
+
+      {billingLine && (
+        <section className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+          <h2 className="text-sm uppercase tracking-widest text-white/50">{tb("billingTitle")}</h2>
+          <p className="mt-2 text-base">{billingLine}</p>
+          <div className="mt-4">
+            <ManageBillingButton label={tb("manageBilling")} errorLabel={tb("errPortal")} />
+          </div>
+        </section>
+      )}
 
       <section className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
         <RedeemForm

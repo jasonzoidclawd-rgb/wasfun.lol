@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import { readStatsMeasuredOn } from "@/lib/data/stats-measured";
+import { StatsFreshLine } from "@/components/ui/StatsFreshLine";
 import { V3AdSlot } from "@/components/ads/V3AdSlot";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { readFile } from "fs/promises";
 import path from "path";
-import { loadChampionLetters } from "@/lib/score/pack";
-import { SwapCheck, type SwapChampion } from "@/components/champions/SwapCheck";
 import { localizedName } from "@/lib/i18n/localized-name";
-import { ChampionsIndex } from "@/components/champions/ChampionsIndex";
+import { BroadcastTierList, type TierRow } from "@/components/champions/BroadcastTierList";
+import { loadChampionChanges } from "@/lib/champions/broadcast-rows";
+import { readPatchClocks } from "@/lib/data/clocks";
 import type { Locale } from "@/i18n/routing";
 import { pickRateCoverageLevel } from "@/lib/champions/pick-rate-coverage";
 import { languageAlternates, localizedUrl } from "@/lib/site";
@@ -96,36 +98,49 @@ export default async function ChampionsIndexPage({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const t = await getTranslations("champion");
+  const t = await getTranslations("tierList");
+  const tb = await getTranslations("bc");
 
-  const { champions: raw } = await readChampions();
-  // v3: letters against the field replace the upstream's tiers.
-  const letters = loadChampionLetters();
-  const champions = raw.map((c) => {
-    const l = letters?.get(c.slug);
-    return l ? { ...c, tier: l.letter, rank: l.order + 1, letterOutlined: l.outlined } : { ...c, tier: "", rank: 999 };
-  });
+  // Broadcast: the source's own tiers (arammayhem.com via the public catalog) with the
+  // pre-v3 badges, and change arrows only where a snapshot measures one.
+  const [{ champions: raw }, clocks] = await Promise.all([readChampions(), readPatchClocks()]);
+  const measuredOn = readStatsMeasuredOn();
+  const changes = loadChampionChanges();
+  // the legend names a patch only when some arrow is actually drawn
+  const fromPatch = [...changes.values()].find((c) => c.sincePatch != null && c.fromPatch)?.fromPatch ?? null;
+  const statsPatch = clocks.statisticsPatch;
+  const rows: TierRow[] = raw.map((c) => ({
+    slug: c.slug,
+    name: localizedName(c, locale),
+    en: c.name,
+    icon: c.icon,
+    tier: c.tier,
+    rank: c.rank,
+    winRate: c.win_rate,
+    tags: c.tags,
+    delta: changes.get(c.slug)?.sincePatch ?? null,
+  }));
 
   return (
-    <div className="py-8">
-      <header className="mb-8">
-        <h1 className="text-3xl font-bold mb-1">{t("indexTitle")}</h1>
-        <p className="text-[var(--color-text-secondary)]">
-          {t("indexSubtitle", { count: champions.length })}
-        </p>
-      </header>
-      {letters && (
-        <SwapCheck
-          champions={raw
-            .map((c): SwapChampion | null => {
-              const l = letters.get(c.slug);
-              return l ? { slug: c.slug, name: localizedName(c, locale), grade: l.letter, outlined: l.outlined, m: l.m, v: l.v } : null;
-            })
-            .filter((c): c is SwapChampion => c !== null)}
-        />
-      )}
-      <ChampionsIndex champions={champions} />
-      <V3AdSlot slot="v3-champions" />
-    </div>
+    <BroadcastTierList
+      rows={rows}
+      fromPatch={fromPatch}
+      header={
+        <>
+          {statsPatch && <div className="bc-kicker">{t("kicker", { patch: statsPatch })}</div>}
+          <h1 className="bc-h1">{t("pageTitle")}</h1>
+          <p className="mt-3.5 max-w-[560px] text-[15.5px] leading-normal text-[var(--color-text-secondary)]">
+            {t("lead")}
+            {fromPatch && <> {t("changeNote", { patch: fromPatch })}</>}
+          </p>
+          {measuredOn && (
+            <div className="mt-3">
+              <StatsFreshLine measuredOn={measuredOn}>{tb("statsUpdated", { date: new Date(`${measuredOn}T12:00:00Z`).toLocaleDateString(locale, { month: "short", day: "numeric", timeZone: "UTC" }) })}</StatsFreshLine>
+            </div>
+          )}
+        </>
+      }
+      ad={<V3AdSlot slot="v3-champions" />}
+    />
   );
 }

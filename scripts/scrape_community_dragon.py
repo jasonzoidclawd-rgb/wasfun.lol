@@ -1,5 +1,5 @@
 """
-Mayhem Oracle — CommunityDragon Scraper
+wasfun.lol — CommunityDragon Scraper
 ========================================
 Fetches champion ability profiles and item catalog from CommunityDragon.
 
@@ -26,7 +26,7 @@ CDN_BASE = (
     "https://raw.communitydragon.org/latest/plugins/"
     "rcp-be-lol-game-data/global/default/"
 )
-HEADERS = {"User-Agent": "Mozilla/5.0 (Mayhem-Oracle-Scraper/1.0)"}
+HEADERS = {"User-Agent": "Mozilla/5.0 (wasfunlol-Scraper/1.0)"}
 OUT_DIR = INTERNAL_DATA_DIR
 
 

@@ -91,7 +91,8 @@ export async function POST(request: Request): Promise<Response> {
       }
       const { error } = await service
         .from("entitlements")
-        .update({ status: "revoked", updated_at: new Date().toISOString() })
+        // revoked_by "admin": billing webhooks never re-activate this row
+        .update({ status: "revoked", revoked_by: "admin", updated_at: new Date().toISOString() })
         .eq("id", payload.entitlementId);
       if (error) return Response.json({ error: error.message }, { status: 400 });
       return Response.json({ revoked: true });

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a signed, public-data-free Mayhem Oracle model package."""
+"""Build a signed, public-data-free wasfun.lol model package."""
 
 from __future__ import annotations
 

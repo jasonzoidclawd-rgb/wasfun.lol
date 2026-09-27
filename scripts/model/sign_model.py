@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sign and verify Mayhem Oracle model manifests with Ed25519."""
+"""Sign and verify wasfun.lol model manifests with Ed25519."""
 
 from __future__ import annotations
 

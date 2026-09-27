@@ -134,7 +134,7 @@ export function CollectorConsentPrompt({
 }: CollectorConsentPromptProps) {
   return (
     <section className="collector-consent" role="dialog" aria-modal="true">
-      <strong>Help improve Mayhem Oracle?</strong>
+      <strong>Help improve wasfun.lol?</strong>
       <p>
         The collector uploads only de-identified Mayhem match fields. Riot IDs,
         PUUIDs, names, chat, and screenshots never leave this device.

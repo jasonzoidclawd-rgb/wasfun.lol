@@ -1,0 +1,105 @@
+# Handoff: aramgg ingest (Broadcast phase 4)
+
+Branch `redesign/broadcast-phase4`, stacked on `brand/wasfun-migration` (#74) →
+#73 → #72 → #71. Owner decisions are in
+`docs/plans/2026-09-27-broadcast-redesign.md`. The contracts in
+`docs/design/2026-09-27-prototype-baseline-red-team.md` apply: the prototype
+governs the UI, and the repo contracts govern data, entitlements, i18n, the
+kill switch and a11y.
+
+## Verified API state (2026-09-27)
+
+The previous handoff overstated the blocker. Public documentation is now
+verifiable:
+
+- ARAMGG's official open-source client points third-party integrations to
+  `https://data.dtodo.cn/developer.html`.
+- The official client example names the developer secret
+  **`ARAMGG_DATA_API_KEY`**, not `ARAMGG_API_KEY`.
+- ARAMGG documents two intentionally separate surfaces:
+  - `/api/v1/zh-CN/*`: third-party/developer API, API key + credits;
+  - `/api/client/v1/*`: official-client distribution API, no long-lived key,
+    separately rate-limited and explicitly not the commercial/bulk API.
+- Public `/api/client/v1/config` and versioned client files are not a license
+  to bypass the developer API. The official client architecture says
+  third-party commercial integrations belong on the keyed developer surface.
+- ARAMGG's current About page says champion and augment rankings are based on
+  Tencent China public-statistics snapshots, while builds use public
+  third-party APIs. Treat that as provenance copy, not proof of redistribution
+  rights for every developer endpoint.
+
+Still blocked before production ingest:
+
+- **Developer key:** add `ARAMGG_DATA_API_KEY` to the development environment
+  and as a GitHub Actions secret. Do not put the value in source or chat.
+- **Exact developer contract:** the authenticated developer portal still needs
+  to be read with the project's own key/account to record endpoint paths,
+  auth header, credit cost/rate limits, response schemas, and redistribution
+  terms. Do not guess these from the official-client API.
+- **Legal/product check:** confirm that storing derived aggregates in
+  `data/internal` and publishing the bounded public fields selected in phase 2
+  is permitted by the developer terms.
+
+See `docs/research/2026-09-27-aramgg-api-verification.md` for the evidence and
+implementation constraints.
+
+## Scope
+
+1. A fetcher next to the current `scripts/scrape_mayhem_stats.py` /
+   `scrape_arammayhem.py` that writes the **same internal shapes** the site
+   reads today:
+   - `data/internal/*`: augment rows with `augmentId`, `winRate`, `pickRate`,
+     `availability`;
+   - per-champion augment rows **with `games`**;
+   - `semantics["augments[].winRate"].status = "champion-specific"` only when the
+     rates really are per-champion.
+
+   Then `computeSynergy` (Bonferroni, one-sided 95%) and the Synergy panel
+   light up with no UI change. Keep `stats-snapshots/` daily, so 24H arrows
+   appear on the second day.
+2. Never hand-edit `public/data`. The export step derives it, and
+   `src/lib/__tests__/public-data-boundary.test.ts` must keep passing:
+   augment WR/PR stay out of static catalogs, and synergy stays member-gated.
+3. **Refresh:** `.github/workflows/update-data.yml` already runs at 22:00 and
+   10:00 UTC. The 10:00 run is labelled a "redundant guard", so make both runs
+   real refreshes, and only then let copy say "updated twice daily". Until
+   then, freshness shows `meta.json`'s observed date.
+4. **Provenance copy:** rewrite `/method` and `/about` (all 5 locales), which
+   still name arammayhem.com, and the C29 wording "collected via
+   arammayhem.com until our direct feed is live". Do **not** reintroduce
+   "Tencent public statistics" unless the API documentation states it.
+5. **Kill switch:** after the ingest, run
+   `python3 scripts/verify_kill_switch.py --base <build with WASFUN_AUGMENT_STATS=off> --expect off`.
+   Its fingerprints come from the feed, so re-run it on the new data.
+
+## Review state of the stack (2026-09-27)
+
+Multi-axis review plus a separate fix verification were posted as comments on
+#71, #72 and #73. The items still open for the owner are listed in the #73
+comment: C2 residual, C6 deletion runbook, C31, C33, C36, C38, and legal
+review of the terms and provenance copy.
+
+## Built and tested without the API (2026-09-27)
+
+Everything below runs today against fakes and real repo data; none of it needs the provider's field names.
+
+| Piece | File | Tests |
+|---|---|---|
+| Authenticated transport, configured only from the contract: auth in header or query with the documented name/format, 401/403 fail at once, 429 honours the documented Retry-After (capped, bounded), 5xx and timeouts back off (bounded), malformed JSON fails, undocumented pagination fails closed, credit budget, rate-limit pacing, key never in errors, reprs or URLs | `scripts/aramgg_client.py` | `test_aramgg_client.py` (real local HTTP server) |
+| Units converted once from the documented scale; count and id parsing | `scripts/aramgg_normalize.py` helpers | `test_aramgg_normalize.py` |
+| Zero-game rows dropped before validation and reported in provenance | `drop_zero_game_rows` in the contract | same, plus the lane tests |
+| Normalized batch → both feed shapes: CDragon identities, roster join, per-field endpoint and denominator provenance, champion-specific gate that rejects copies of the global rate | `scripts/aramgg_feeds.py` | `test_aramgg_lane.py` |
+| Atomic lane: fetch to scratch → normalize → validate → build both → validate feeds → snapshots → one journaled promotion; failure injected at seven stages leaves the data dir byte-identical; a kill mid-promotion is rolled back next run | `scripts/fetch_aramgg_stats.py` | `test_aramgg_lane.py` |
+| Two clocks: transport (`fetchedAt`) vs source (`observedAt`/`dataDate`, plus `observationFirstSeenAt` carried while the same observation repeats) | `scripts/stats_freshness.py`, `check_data_freshness.py` | `test_aramgg_normalize.py`, `test_check_data_freshness.py` |
+| One patch grammar (`26.19`, hotfix `26.19.1`) for Python and TS | `scripts/patch_version.py`, `src/lib/patch.ts` | `test_patch_version.py` (compares both), `stats-provenance.test.ts` |
+| Both scheduled runs: `ARAMGG_DATA_API_KEY` from Actions secrets; ARAMGG first, the legacy scrape only while ARAMGG is unconfigured (exit 2), never after an ARAMGG failure | `update-data.sh`, `update-data.yml` | `test_stats_v3_lane.py` |
+| Gate: the feeds, the champion catalog and the source copy (5 locales) must name one provider | — | `stats-provenance.test.ts` |
+
+## What the API session must do
+
+1. Read the authenticated docs; fill `CONFIRMED_CONTRACT` in `scripts/aramgg_adapter_contract.py` with verified facts only (the lane stays "skipped" until every field is confirmed).
+2. Write `AramggNormalizer.champion_ids` / `.normalize` against the documented response schema, using the `to_pct` / `to_count` / `source_id` helpers.
+3. Run `python3 scripts/fetch_aramgg_stats.py --credit-budget N` once for real.
+4. Switch the champion catalog (Home/Champions win rates, from `public/data/champions.json`) and the source copy to ARAMGG. The provider gate fails until both match.
+5. Only after the ARAMGG lane passes validation, build, screenshots, the kill-switch crawl and one real run: retire `scrape_arammayhem.py` / `scrape_mayhem_stats.py` as statistics writers.
+

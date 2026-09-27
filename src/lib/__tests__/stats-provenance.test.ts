@@ -1,0 +1,66 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import { comparePatch, parsePatch, sameRelease } from "@/lib/patch";
+import { buildAugmentStats } from "@/lib/augments/broadcast-stats";
+
+const ROOT = process.cwd();
+const read = (p: string) => JSON.parse(readFileSync(path.join(ROOT, p), "utf-8"));
+const LOCALES = ["en", "ja", "ko", "zh-CN", "zh-TW"];
+/** how each provider id must appear in user-facing source copy */
+const COPY_TOKEN: Record<string, RegExp> = { "arammayhem.com": /arammayhem\.com/i, aramgg: /aramgg/i };
+const host = (source: string) => source.replace(/^https?:\/\//, "").replace(/\/.*$/, "");
+
+describe("one statistics provider, named consistently", () => {
+  const stats = read("data/internal/augment-stats-feed.json");
+  const build = read("data/internal/champion-build-feed.json");
+  const provider: string = stats.provenance.provider;
+
+  it("both v3 feeds come from the same provider", () => {
+    expect(build.provenance.provider).toBe(provider);
+  });
+
+  it("the champion catalog (Home/Champions win rates) comes from that provider too", () => {
+    // public/data comes from the legacy acquisition; when the feeds switch provider,
+    // the champion numbers must switch with them, never sit under the other label
+    expect(host(read("public/data/meta.json").source)).toBe(provider);
+  });
+
+  it("the source copy names that provider in every locale", () => {
+    const token = COPY_TOKEN[provider];
+    expect(token, `no copy token for provider ${provider}`).toBeDefined();
+    for (const locale of LOCALES) {
+      const m = read(`messages/${locale}.json`);
+      for (const [ns, key] of [["common", "dataSource"], ["home", "lead"], ["tierList", "lead"], ["augList", "lead"]]) {
+        expect(m[ns][key], `${locale} ${ns}.${key}`).toMatch(token);
+        for (const [other, re] of Object.entries(COPY_TOKEN)) {
+          if (other !== provider) expect(m[ns][key], `${locale} ${ns}.${key} names ${other}`).not.toMatch(re);
+        }
+      }
+    }
+  });
+});
+
+describe("patch grammar (twin of scripts/patch_version.py)", () => {
+  it("parses releases and hotfixes and rejects anything else", () => {
+    expect(parsePatch("26.19")).toEqual([26, 19, 0]);
+    expect(parsePatch("26.19.1")).toEqual([26, 19, 1]);
+    for (const bad of ["26.19.", "26.19.1.2", " 26.19", "26.x", "", "2026.1", null]) expect(parsePatch(bad)).toBeNull();
+  });
+
+  it("orders hotfixes after their release and before the next", () => {
+    expect(comparePatch("26.19", "26.19.1")).toBeLessThan(0);
+    expect(comparePatch("26.19.9", "26.20")).toBeLessThan(0);
+    expect(comparePatch("26.24", "27.1")).toBeLessThan(0);
+    expect(sameRelease("26.19", "26.19.1")).toBe(true);
+    expect(sameRelease("26.19", "26.20")).toBe(false);
+  });
+
+  it("draws 24H across a hotfix of the same release, not across releases", () => {
+    const row = (wr: number) => [{ augmentId: "A", winRate: wr, pickRate: 10, availability: "live" }];
+    const start = "2026-09-22T18:00:00Z";
+    const today = { patch: "26.19.1", dataDate: "2026-09-26", rows: row(55) };
+    expect(buildAugmentStats(today, { patch: "26.19", dataDate: "2026-09-25", rows: row(54) }, start).byId.get("A")?.wrDay).toBe(1);
+    expect(buildAugmentStats(today, { patch: "26.18", dataDate: "2026-09-25", rows: row(54) }, start).byId.get("A")?.wrDay).toBeNull();
+  });
+});

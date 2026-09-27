@@ -16,7 +16,6 @@ function files(dir: string): string[] {
 }
 
 const ALLOWED = [
-  "src/app/[locale]/champions/[slug]/page.tsx",
   "src/components/champions/ChampionsIndex.tsx",
   "src/components/champions/SwapCheck.tsx",
   "src/components/home/HomeSearch.tsx",
@@ -35,11 +34,21 @@ describe("champion-kind letter chips", () => {
   });
 
   test("the pages feeding those chips take letters from loadChampionLetters, not the augment pack", () => {
-    for (const page of ["src/app/[locale]/page.tsx", "src/app/[locale]/champions/(list)/page.tsx", "src/app/[locale]/champions/[slug]/page.tsx"]) {
-      expect(readFileSync(path.join(process.cwd(), page), "utf-8"), page).toContain("loadChampionLetters()");
+    // Home's member Following card is the one page-level letter surface left.
+    expect(readFileSync(path.join(process.cwd(), "src/app/[locale]/page.tsx"), "utf-8")).toContain("loadChampionLetters()");
+  });
+
+  test("Broadcast champion surfaces show the source's own tier, never an augment-derived grade", () => {
+    // The redesign returns to the pre-v3 tier badges: the tier comes from the
+    // public champion catalog, so it stays on with augment statistics off.
+    const header = readFileSync(path.join(process.cwd(), "src/components/champions/ChampionHeader.tsx"), "utf-8");
+    expect(header).toContain("<TierLabel tier={champ.tier}>");
+    expect(header).not.toContain("LetterChip");
+    expect(readFileSync(path.join(process.cwd(), "src/app/[locale]/champions/[slug]/page.tsx"), "utf-8")).not.toContain("LetterChip");
+    for (const page of ["src/app/[locale]/champions/(list)/page.tsx", "src/components/champions/BroadcastTierList.tsx"]) {
+      const source = readFileSync(path.join(process.cwd(), page), "utf-8");
+      expect(source, page).not.toMatch(/loadScorePack|augment-stats-feed|LetterChip/);
     }
-    const header = readFileSync(path.join(process.cwd(), "src/app/[locale]/champions/[slug]/page.tsx"), "utf-8");
-    expect(header).toMatch(/kind="champion"\s+letter=\{championLetter\.letter\}/);
   });
 
   test("members' champion history grades champions' own win rates, never the augment pack", () => {

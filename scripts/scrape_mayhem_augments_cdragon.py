@@ -1,5 +1,5 @@
 """
-Mayhem Oracle — CommunityDragon Mayhem augment base-catalog source
+wasfun.lol — CommunityDragon Mayhem augment base-catalog source
 ===============================================================
 The source-versioned hotfix detector now lives in
 `cdragon_patch_pipeline.py`, shared by augments, champions, and items across
@@ -44,7 +44,7 @@ STRINGTABLE_URL = f"{CDRAGON}/game/en_us/data/menu/en_us/lol.stringtable.json"
 ARENA_URL_TEMPLATE = f"{CDRAGON}/cdragon/arena/{{locale}}.json"
 STRINGTABLE_URL_TEMPLATE = f"{CDRAGON}/game/{{locale}}/data/menu/en_us/lol.stringtable.json"
 
-HEADERS = {"User-Agent": "MayhemOracle/1.0 (data pipeline)"}
+HEADERS = {"User-Agent": "wasfunlol/1.0 (data pipeline)"}
 
 RARITY_MAP = {"kSilver": "silver", "kGold": "gold", "kPrismatic": "prismatic"}
 ARENA_RARITY_MAP = {0: "silver", 1: "gold", 2: "prismatic"}

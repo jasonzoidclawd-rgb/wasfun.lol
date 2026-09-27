@@ -450,6 +450,9 @@ def build_public_preview_projection(archive: dict[str, Any] | None) -> dict[str,
 
 def _write_json(path: Path, value: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
+    if isinstance(value, bytes):  # pre-encoded payloads (e.g. gzip snapshots) promote as-is
+        path.write_bytes(value)
+        return
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 

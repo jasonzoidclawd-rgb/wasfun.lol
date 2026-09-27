@@ -180,7 +180,8 @@ describe("pick-rate surfaces are coverage-gated", () => {
   });
 
   test("the per-champion 'unavailable' note only appears under partial coverage", () => {
-    const source = readSource("src/app/[locale]/champions/[slug]/page.tsx");
+    // The champion header (shared by the Overview and Plan tabs) renders the statistics.
+    const source = readSource("src/components/champions/ChampionHeader.tsx");
 
     expect(source).toContain("const pickRateTracked = hasPickRateCoverage(champions)");
     expect(source).toContain("{!hasPickRate && pickRateTracked && hasAnyStatistic && (");

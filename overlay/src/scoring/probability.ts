@@ -1,5 +1,5 @@
 /**
- * Probability Engine — the mathematical backbone of Mayhem Oracle
+ * Probability Engine — the mathematical backbone of wasfun.lol
  *
  * Builds each champion's tailored augment pool, computes hypergeometric odds
  * of seeing specific augments per round, and annotates picks with expected
