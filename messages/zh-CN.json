@@ -1356,7 +1356,9 @@
     "synChampion": "英雄",
     "synVsAll": "对比整体",
     "synGames": "场数",
-    "synError": "协同数据无法加载，请收起后重新展开此强化重试。"
+    "synError": "协同数据无法加载，请收起后重新展开此强化重试。",
+    "kickerDate": "{count} 个现行 · 数据测量于 {date}",
+    "kickerNoStats": "{count} 个现行"
   },
   "planMeter": {
     "tabOpen": "已打开",

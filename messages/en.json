@@ -1356,7 +1356,9 @@
     "synChampion": "Champion",
     "synVsAll": "vs all",
     "synGames": "Games",
-    "synError": "Synergy couldn’t load. Close and reopen this augment to try again."
+    "synError": "Synergy couldn’t load. Close and reopen this augment to try again.",
+    "kickerDate": "{count} live · stats measured {date}",
+    "kickerNoStats": "{count} live"
   },
   "planMeter": {
     "tabOpen": "Open",

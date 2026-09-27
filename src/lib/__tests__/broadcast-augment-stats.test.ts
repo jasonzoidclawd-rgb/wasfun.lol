@@ -18,8 +18,8 @@ afterEach(() => {
 
 describe("augment stats", () => {
   it("joins today's feed with the previous day's snapshot, and only then draws a 24H change", () => {
-    const today = { patch: "26.19", rows: [{ augmentId: "A", winRate: 55.2, pickRate: 10 }, { augmentId: "B", winRate: 50, pickRate: 5 }] };
-    const prev = { patch: "26.19", rows: [{ augmentId: "A", winRate: 54.0, pickRate: 10.4 }] };
+    const today = { patch: "26.19", rows: [{ augmentId: "A", winRate: 55.2, pickRate: 10, availability: "live" }, { augmentId: "B", winRate: 50, pickRate: 5, availability: "live" }] };
+    const prev = { patch: "26.19", rows: [{ augmentId: "A", winRate: 54.0, pickRate: 10.4, availability: "live" }] };
     const s = buildAugmentStats(today, prev);
     expect(s.byId.get("A")).toEqual({ wr: 55.2, pr: 10, wrDay: 1.2, prDay: -0.4 });
     expect(s.byId.get("B")).toEqual({ wr: 50, pr: 5, wrDay: null, prDay: null });
@@ -27,11 +27,13 @@ describe("augment stats", () => {
   });
 
   it("draws no 24H change across a patch boundary, and shows no rate for a row the source retired", () => {
-    const today = { patch: "26.19", rows: [{ augmentId: "A", winRate: 55, pickRate: 10 }, { augmentId: "R", winRate: 60, pickRate: 5, availability: "retired" }] };
-    const prev = { patch: "26.18", rows: [{ augmentId: "A", winRate: 50, pickRate: 20 }] };
+    const today = { patch: "26.19", rows: [{ augmentId: "A", winRate: 55, pickRate: 10, availability: "live" }, { augmentId: "R", winRate: 60, pickRate: 5, availability: "retired" }, { augmentId: "U", winRate: 52, pickRate: 3 }] };
+    const prev = { patch: "26.18", rows: [{ augmentId: "A", winRate: 50, pickRate: 20, availability: "live" }] };
     const s = buildAugmentStats(today, prev);
     expect(s.byId.get("A")).toMatchObject({ wrDay: null, prDay: null });
     expect(s.byId.has("R")).toBe(false);
+    // no availability verdict: not shown either
+    expect(s.byId.has("U")).toBe(false);
   });
 
   it("is gone entirely with the kill switch off", () => {
@@ -125,8 +127,9 @@ describe("synergy API", () => {
     expect(body.count).toBe(1);
     expect(body.rows).toBeUndefined();
     expect(body.teaser).toHaveLength(1);
-    expect(body.teaser[0].name).not.toBe("yasuo");
-    expect(JSON.stringify(body)).not.toContain("yasuo");
+    // placeholder rows: numbers only, no champion names or icons at all
+    expect(Object.keys(body.teaser[0]).sort()).toEqual(["games", "lift", "wr"]);
+    expect(JSON.stringify(body)).not.toMatch(/yasuo|teemo|ahri|lux|\.png/);
   });
 
   it("reports the full count even when more champions qualify than are shown", async () => {
@@ -138,13 +141,11 @@ describe("synergy API", () => {
     expect(body.rows).toHaveLength(5);
   });
 
-  it("varies the teaser order between requests (no stable order to infer qualifiers from)", async () => {
-    const pool = Array.from({ length: 40 }, (_, i) => ({ slug: `p${i}`, name: `p${i}`, icon: "" }));
-    const d = (salt: string) => deps(false, { champions: () => pool, salt: () => salt });
-    const a = (await (await get(d("a"))).json()).teaser[0].name;
-    const names = new Set([a]);
-    for (const s of ["b", "c", "d", "e", "f"]) names.add((await (await get(d(s))).json()).teaser[0].name);
-    expect(names.size).toBeGreaterThan(1);
+  it("varies the teaser numbers between requests, so they carry no signal", async () => {
+    const d = (salt: string) => deps(false, { salt: () => salt });
+    const lifts = new Set<number>();
+    for (const s of ["a", "b", "c", "d", "e", "f"]) lifts.add((await (await get(d(s))).json()).teaser[0].lift);
+    expect(lifts.size).toBeGreaterThan(1);
   });
 });
 

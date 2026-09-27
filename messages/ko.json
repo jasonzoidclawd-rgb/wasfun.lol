@@ -1356,7 +1356,9 @@
     "synChampion": "챔피언",
     "synVsAll": "전체 대비",
     "synGames": "게임",
-    "synError": "시너지를 불러올 수 없습니다. 이 증강을 닫았다가 다시 열어 주세요."
+    "synError": "시너지를 불러올 수 없습니다. 이 증강을 닫았다가 다시 열어 주세요.",
+    "kickerDate": "현재 {count}개 · 통계 측정일 {date}",
+    "kickerNoStats": "현재 {count}개"
   },
   "planMeter": {
     "tabOpen": "열림",

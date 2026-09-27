@@ -119,7 +119,7 @@ export function PlanView({ slug, champion, plan }: { slug: string; champion: str
                   href={`/augments/${a.slug}`}
                   className="grid grid-cols-[22px_40px_minmax(0,1fr)_118px] items-center gap-x-3 border-b border-[var(--color-border-row)] py-3 hover:bg-[var(--color-bg-card)]"
                 >
-                  <span className="font-display text-xl font-extrabold leading-none text-[var(--color-text-dim)]">{a.n}</span>
+                  <span className="font-display text-xl font-extrabold leading-none text-[var(--color-text-muted)]">{a.n}</span>
                   <AugmentIcon src={a.icon} name={a.name} rarity={a.rarity} label={tb(`rarity.${col.rarity}`)} size={40} />
                   <span className="min-w-0">
                     <span className="bc-name block">{a.name}</span>

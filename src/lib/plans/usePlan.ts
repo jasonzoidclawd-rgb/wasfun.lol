@@ -25,9 +25,10 @@ function load(): void {
     // storage blocked: ask the server
   }
   fetch("/api/me/plan", { credentials: "same-origin" })
-    .then((r) => (r.ok ? r.json() : { plan: null }))
-    .then((body: { plan?: string | null; signedIn?: boolean }) => {
-      signedIn = body.signedIn === true;
+    .then((r) => (r.ok ? r.json() : { plan: null, signedIn: null }))
+    .then((body: { plan?: string | null; signedIn?: boolean | null }) => {
+      // null (a failed answer) stays unknown: a member is never metered as signed out
+      signedIn = typeof body.signedIn === "boolean" ? body.signedIn : null;
       // an unknown plan (failed lookup) stays null: no ads, nothing unlocked
       const plan = trustedCachedPlan(body.plan ?? null) ?? (body.plan === "free" ? "free" : null);
       current = plan ?? current;

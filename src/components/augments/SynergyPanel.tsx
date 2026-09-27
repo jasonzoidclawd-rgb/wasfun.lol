@@ -102,9 +102,8 @@ export function SynergyPanel({ augmentId, name, wr }: { augmentId: string; name:
                 {data.teaser.map((c, i) => (
                   <div key={i} className={`${COLS} min-h-11 items-center border-b border-[var(--color-border-row)] py-1`}>
                     <span className="flex min-w-0 items-center gap-2.5">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={c.icon} alt="" width={28} height={28} className="h-7 w-7 flex-none bg-[#1f1b2a]" />
-                      <span className="truncate font-display text-[15px] font-bold uppercase text-[var(--color-text-primary)]">{c.name}</span>
+                      <span className="h-7 w-7 flex-none bg-[#2a2537]" />
+                      <span className="h-3 flex-1 bg-[#3a3448]" style={{ maxWidth: `${60 + ((i * 17) % 35)}%` }} />
                     </span>
                     <span className="text-right font-display text-[19px] font-extrabold">{c.wr.toFixed(1)}%</span>
                     <span className="font-display text-sm font-bold text-[var(--color-wr-high)]">▲ {c.lift.toFixed(1)}</span>

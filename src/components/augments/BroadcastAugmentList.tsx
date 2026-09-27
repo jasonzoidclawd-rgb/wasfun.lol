@@ -45,7 +45,7 @@ export function StatCell({ value, day, big = true }: { value: number | null; day
             <span className="text-[13px] text-[var(--color-text-muted)]">%</span>
           </>
         ) : (
-          <span className="text-[var(--color-text-dim)]">—</span>
+          <span className="text-[var(--color-text-muted)]" aria-label="—">—</span>
         )}
       </span>
       <span>
@@ -125,13 +125,12 @@ export function BroadcastAugmentList({
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-b border-[var(--color-border-default)]">
-        <div className="flex flex-wrap gap-x-6" role="tablist">
+        <div className="flex flex-wrap gap-x-6" role="group" aria-label={t("tabAll")}>
           {TABS.map((k) => (
             <button
               key={k}
               type="button"
-              role="tab"
-              aria-selected={tab === k}
+              aria-pressed={tab === k}
               onClick={() => {
                 setTab(k);
                 setOpen(null);

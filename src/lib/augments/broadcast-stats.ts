@@ -82,7 +82,7 @@ export function buildAugmentStats(feed: StatsFeed, previous: StatsFeed | null): 
   const byId = new Map<string, AugmentStat>();
   for (const r of feed.rows) {
     if (!r.augmentId || byId.has(r.augmentId)) continue;
-    if (r.availability && r.availability !== "live") continue;
+    if (r.availability !== "live") continue;
     const p = prev.get(r.augmentId);
     const diff = (a: number | null, b: number | null | undefined) => (a != null && b != null ? round1(a - b) : null);
     byId.set(r.augmentId, { wr: r.winRate, pr: r.pickRate, wrDay: diff(r.winRate, p?.winRate), prDay: diff(r.pickRate, p?.pickRate) });
@@ -143,7 +143,8 @@ export function computeSynergy(feed: BuildFeed, augmentId: string, globalWr: num
   const tested = Object.entries(feed.champions)
     .map(([slug, c]) => [slug, c.augments?.find((a) => a.augmentId === augmentId)] as const)
     .filter((x): x is readonly [string, ChampionAugmentRow & { winRate: number; games: number }] => !!x[1] && x[1].winRate != null && !!x[1].games);
-  const zCrit = criticalZ(tested.length, 0.05);
+  // One-sided test at a 5% family-wise error: criticalZ is two-sided, so pass 2 × 5%.
+  const zCrit = criticalZ(tested.length, 0.1);
   const rows: SynergyRow[] = [];
   for (const [slug, r] of tested) {
     const lift = r.winRate - globalWr;

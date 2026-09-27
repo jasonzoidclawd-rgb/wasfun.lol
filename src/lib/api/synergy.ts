@@ -10,7 +10,8 @@ type Champ = LocalizedNameRecord & { slug: string; icon: string };
 export type SynergyResponse =
   | { available: false; reason: string }
   | { available: true; member: true; count: number; rows: { slug: string; name: string; icon: string; wr: number; lift: number; games: number }[] }
-  | { available: true; member: false; count: number; teaser: { name: string; icon: string; wr: number; lift: number; games: number }[] };
+  /** teaser rows are placeholders: no champion names or icons, so no number of requests reveals who qualifies */
+  | { available: true; member: false; count: number; teaser: { wr: number; lift: number; games: number }[] };
 
 export interface SynergyDeps {
   statsEnabled: () => boolean;
@@ -42,9 +43,9 @@ export function unit(s: string): number {
 
 /**
  * Synergy for one augment. Members get the qualifying champions; everyone
- * else gets only how many there are, plus blurred teaser rows built from
- * champions that do NOT qualify, picked in a fresh random order per request,
- * with made-up numbers — so unblurring or comparing teasers reveals nothing.
+ * else gets only how many there are, plus blurred placeholder rows with
+ * made-up numbers and no champion names or icons — so unblurring, or
+ * collecting teasers over many requests, reveals nothing.
  * The member gate runs on the server; the static Augments page never carries
  * synergy.
  */
@@ -69,19 +70,12 @@ export async function handleSynergy(request: Request, deps: SynergyDeps): Promis
     return Response.json({ available: true, member: true, count: syn.rows.length, rows } satisfies SynergyResponse, { headers });
   }
 
-  const real = new Set(syn.rows.map((r) => r.slug));
   const base = deps.globalWr(id) ?? 50;
   const salt = deps.salt();
-  const teaser = champs
-    .filter((c) => !real.has(c.slug))
-    .map((c) => [c, unit(`${salt}|${c.slug}|${id}`)] as const)
-    .sort((a, b) => a[1] - b[1])
-    .slice(0, Math.min(syn.rows.length, SYNERGY_SHOWN))
-    .map(([c], i) => {
-      const lift = Math.round((2.2 + unit(`${salt}|${i}|lift`) * 5.6) * 10) / 10;
-      return { name: localizedName(c, locale), icon: c.icon, wr: Math.round((base + lift) * 10) / 10, lift, games: Math.round(900 + unit(`${salt}|${i}|games`) * 11000) };
-    })
-    .sort((a, b) => b.lift - a.lift);
+  const teaser = Array.from({ length: Math.min(syn.rows.length, SYNERGY_SHOWN) }, (_, i) => {
+    const lift = Math.round((2.2 + unit(`${salt}|${i}|lift`) * 5.6) * 10) / 10;
+    return { wr: Math.round((base + lift) * 10) / 10, lift, games: Math.round(900 + unit(`${salt}|${i}|games`) * 11000) };
+  }).sort((a, b) => b.lift - a.lift);
   return Response.json({ available: true, member: false, count: syn.rows.length, teaser } satisfies SynergyResponse, { headers });
 }
 

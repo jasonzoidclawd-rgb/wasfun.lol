@@ -1356,7 +1356,9 @@
     "synChampion": "英雄",
     "synVsAll": "對比整體",
     "synGames": "場數",
-    "synError": "協同資料無法載入，請收合後重新展開此強化再試一次。"
+    "synError": "協同資料無法載入，請收合後重新展開此強化再試一次。",
+    "kickerDate": "{count} 個現行 · 數據測量於 {date}",
+    "kickerNoStats": "{count} 個現行"
   },
   "planMeter": {
     "tabOpen": "已開啟",

@@ -111,7 +111,7 @@ export default async function AugmentsPage({
       header={
         <>
           <div className="bc-kicker">
-            {t("kicker", { count: liveCount, patch: clocks.statisticsPatch ?? patch ?? "" })}
+            {statsDate ? t("kickerDate", { count: liveCount, date: statsDate }) : t("kickerNoStats", { count: liveCount })}
           </div>
           <h1 className="bc-h1">{t("title")}</h1>
           <p className="mt-3.5 max-w-[560px] text-[15.5px] leading-normal text-[var(--color-text-secondary)]">

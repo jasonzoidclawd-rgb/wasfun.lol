@@ -1356,7 +1356,9 @@
     "synChampion": "チャンピオン",
     "synVsAll": "全体比",
     "synGames": "試合数",
-    "synError": "シナジーを読み込めませんでした。このオーグメントを閉じて再度開いてください。"
+    "synError": "シナジーを読み込めませんでした。このオーグメントを閉じて再度開いてください。",
+    "kickerDate": "実装中 {count} · 統計 {date} 時点",
+    "kickerNoStats": "実装中 {count}"
   },
   "planMeter": {
     "tabOpen": "開放済み",
