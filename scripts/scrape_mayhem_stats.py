@@ -106,12 +106,21 @@ def fetch(path: str, retries: int = 2) -> str:
             with urlopen(Request(url, headers=HEADERS), timeout=30) as resp:
                 return resp.read().decode("utf-8", errors="replace")
         except HTTPError as exc:
-            if exc.code == 404:
+            # not found / not allowed: retrying the same request cannot help
+            if exc.code in (401, 403, 404):
                 raise
             last = exc
         except URLError as exc:
             last = exc
-        time.sleep(2 * (attempt + 1))
+        if attempt == retries:
+            break
+        wait = 2 * (attempt + 1)
+        if isinstance(last, HTTPError) and last.code == 429:
+            try:
+                wait = max(wait, min(int(last.headers.get("Retry-After", "")), 60))
+            except ValueError:
+                pass
+        time.sleep(wait)
     raise RuntimeError(f"fetch failed for {url}: {last}")
 
 

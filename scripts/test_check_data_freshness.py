@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 
 import json
+import subprocess
+import sys
 import unittest
 from datetime import datetime, timezone
 from io import StringIO
+from pathlib import Path
 from unittest.mock import patch
 
 from check_data_freshness import (
@@ -359,3 +362,26 @@ class StatisticsVersusLiveGameTests(unittest.TestCase):
             overall_status("fresh", "fresh", stats_patch_lag=0, stats_age_hours=1.0),
             "unknown",
         )
+
+
+class V3LaneAgeTests(unittest.TestCase):
+    """A frozen v3 lane (its failed runs restore the old feeds) makes statistics stale."""
+
+    def run_main(self, v3: str) -> dict:
+        out = subprocess.run(
+            [sys.executable, str(Path(__file__).with_name("check_data_freshness.py")),
+             "--published-patch", "26.19", "--upstream-patch", "26.19",
+             "--published-structural-patch", "26.19", "--upstream-structural-patch", "26.19",
+             "--published-observed-at", "2026-09-10T22:00:00Z", "--v3-fetched-at", v3,
+             "--now", "2026-09-11T00:00:00Z", "--json"],
+            capture_output=True, text=True,
+        )
+        return json.loads(out.stdout)
+
+    def test_v3_lane_frozen_for_days_is_stale(self):
+        result = self.run_main("2026-09-05T22:00:00Z")
+        self.assertEqual(result["status"], "statistics_stale")
+        self.assertGreater(result["statistics"]["v3_age_hours"], 72)
+
+    def test_both_lanes_recent_is_healthy(self):
+        self.assertEqual(self.run_main("2026-09-10T21:00:00Z")["status"], "statistics_source_current")

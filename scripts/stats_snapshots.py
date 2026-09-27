@@ -25,6 +25,7 @@ from __future__ import annotations
 import argparse
 import gzip
 import json
+import os
 import shutil
 from pathlib import Path
 
@@ -58,18 +59,29 @@ def read_snapshot(path: Path) -> dict:
     return json.loads(gzip.decompress(path.read_bytes()).decode("utf-8"))
 
 
+def readable(path: Path) -> bool:
+    """False for a truncated or corrupt snapshot (e.g. a write cut short by a full disk)."""
+    try:
+        read_snapshot(path)
+        return True
+    except (OSError, EOFError, ValueError):
+        return False
+
+
 def patch_key(patch: str) -> tuple[int, ...]:
     return tuple(int(p) for p in patch.split("."))
 
 
 def take_snapshot(date: str, data_dir: Path = INTERNAL_DATA_DIR, snap_dir: Path = SNAPSHOT_DIR) -> list[str]:
-    """Copy each feed into today's folder unless it is already there. Returns what was written."""
+    """Copy each feed into today's folder unless a readable copy is already there.
+    Each file is written to a temporary name and renamed into place, so a failed
+    write never leaves a truncated snapshot behind. Returns what was written."""
     written = []
     day = snap_dir / date
     for feed in FEEDS:
         src = data_dir / f"{feed}.json"
         dst = day / f"{feed}.json.gz"
-        if not src.exists() or dst.exists():
+        if not src.exists() or (dst.exists() and readable(dst)):
             continue
         doc = json.loads(src.read_text(encoding="utf-8"))
         if not doc.get("patch"):
@@ -77,7 +89,12 @@ def take_snapshot(date: str, data_dir: Path = INTERNAL_DATA_DIR, snap_dir: Path 
         day.mkdir(parents=True, exist_ok=True)
         body = json.dumps({"snapshotDate": date, **slim(feed, doc)}, ensure_ascii=False, separators=(",", ":"))
         # mtime=0 keeps the bytes reproducible for the same input.
-        dst.write_bytes(gzip.compress(body.encode("utf-8"), mtime=0))
+        tmp = dst.with_name(dst.name + ".tmp")
+        try:
+            tmp.write_bytes(gzip.compress(body.encode("utf-8"), mtime=0))
+            os.replace(tmp, dst)
+        finally:
+            tmp.unlink(missing_ok=True)
         written.append(str(dst.relative_to(snap_dir)))
     return written
 
@@ -90,7 +107,8 @@ def index(snap_dir: Path = SNAPSHOT_DIR) -> dict[str, dict[str, str]]:
     for day in sorted(p for p in snap_dir.iterdir() if p.is_dir()):
         for feed in FEEDS:
             path = day / f"{feed}.json.gz"
-            if path.exists():
+            # an unreadable file is skipped here; take_snapshot rewrites it on the next run
+            if path.exists() and readable(path):
                 out.setdefault(day.name, {})[feed] = read_snapshot(path)["patch"]
     return out
 

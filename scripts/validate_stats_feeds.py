@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import gzip
 import json
+from datetime import datetime
 import sys
 from pathlib import Path
 
@@ -64,11 +65,18 @@ def _common(rep: Report, name: str, doc: dict) -> None:
     for field, unit in doc.get("units", {}).items():
         if unit.get("status") == "confirmed" and not unit.get("confirmation"):
             rep.err(f"{name}: units.{field} marked confirmed without a recorded confirmation")
+    fetched = doc.get("fetchedAt")
+    try:
+        if datetime.fromisoformat(str(fetched).replace("Z", "+00:00")).tzinfo is None:
+            rep.err(f"{name}: fetchedAt {fetched!r} has no timezone")
+    except ValueError:
+        rep.err(f"{name}: fetchedAt {fetched!r} is not an ISO-8601 time")
 
 
 def check_augment_stats(rep: Report, doc: dict) -> None:
     _common(rep, "augment-stats-feed", doc)
     seen = set()
+    live_ids: set[str] = set()
     live = resolved = new_unmatched = 0
     for i, row in enumerate(doc.get("rows", [])):
         where = f"augment-stats-feed rows[{i}] {row.get('sourceSlug')}"
@@ -82,11 +90,22 @@ def check_augment_stats(rep: Report, doc: dict) -> None:
         if row.get("sourceSlug") in seen:
             rep.err(f"{where}: duplicate sourceSlug")
         seen.add(row.get("sourceSlug"))
+        # two source rows resolving to one augment would make the site pick one silently
+        if row.get("availability") == "live" and row.get("augmentId"):
+            if row["augmentId"] in live_ids:
+                rep.err(f"{where}: second live row for {row['augmentId']}")
+            live_ids.add(row["augmentId"])
         if row.get("availability") == "live":
             live += 1
             resolved += bool(row.get("augmentId"))
             identity = str(row.get("identity", ""))
             new_unmatched += identity == "unmatched" or identity.startswith(("ambiguous", "slug-candidate", "alias:rarity"))
+    # Rates are percentages. A median win rate far from 50 means a scale error
+    # (e.g. 0..1 fractions), not a real meta.
+    live_wr = sorted(r["winRate"] for r in doc.get("rows", [])
+                     if r.get("availability") == "live" and isinstance(r.get("winRate"), (int, float)))
+    if live_wr and not 30 <= live_wr[len(live_wr) // 2] <= 70:
+        rep.err(f"augment-stats-feed: median live win rate {live_wr[len(live_wr) // 2]!r} is not a percentage near 50")
     if live and resolved / live < MIN_LIVE_RESOLVED_SHARE:
         rep.err(f"augment-stats-feed: only {resolved}/{live} live augments resolved to a CDragon id")
     if new_unmatched > MAX_NEW_UNMATCHED:
@@ -108,6 +127,8 @@ def check_champion_builds(rep: Report, doc: dict) -> None:
         _rate(rep, where, champ.get("winRate"))
         if champ.get("pickRate") is not None:
             _rate(rep, where, champ["pickRate"])
+        if not champ.get("augments"):
+            rep.err(f"{where}: no augment rows (empty or unparsed augment section)")
         pairs = set()
         for row in champ.get("augments", []):
             if row.get("rarity") not in RARITIES:
@@ -142,6 +163,12 @@ def check_champion_builds(rep: Report, doc: dict) -> None:
         rep.err(f"champion-build-feed: champion pick rates sum to {pick_sum:.1f}%, not 1000%; the confirmed unit no longer holds")
     if not doc.get("dataDate"):
         rep.err("champion-build-feed: missing the provider's dataDate")
+    seen_patches = doc.get("patchesSeen", {})
+    if len(seen_patches) > 1:
+        rep.warn(f"champion-build-feed: champion pages disagree on the patch: {seen_patches}")
+    champ_wr = sorted(c["winRate"] for c in champions.values() if isinstance(c.get("winRate"), (int, float)))
+    if champ_wr and not 30 <= champ_wr[len(champ_wr) // 2] <= 70:
+        rep.err(f"champion-build-feed: median champion win rate {champ_wr[len(champ_wr) // 2]!r} is not a percentage near 50")
     failures = doc.get("failures", [])
     if failures:
         rep.warn(f"champion-build-feed: {len(failures)} build pages failed: {[f['slug'] for f in failures][:10]}")
@@ -175,13 +202,20 @@ def check_snapshots(rep: Report, snap_dir: Path) -> None:
     if not snap_dir.exists():
         return
     for path in sorted(snap_dir.glob("*/*.json.gz")):
-        doc = json.loads(gzip.decompress(path.read_bytes()).decode("utf-8"))
+        try:
+            doc = json.loads(gzip.decompress(path.read_bytes()).decode("utf-8"))
+        except (OSError, EOFError, ValueError):
+            # Not an error: this run's snapshot step rewrites it. Failing here
+            # would stop the lane before it can repair the file.
+            rep.warn(f"snapshot {path.parent.name}/{path.name}: unreadable, will be rewritten")
+            continue
         if doc.get("snapshotDate") != path.parent.name or not doc.get("patch"):
             rep.err(f"snapshot {path.parent.name}/{path.name}: bad snapshotDate or patch")
 
 
 def validate(data_dir: Path = INTERNAL_DATA_DIR) -> Report:
     rep = Report()
+    docs: dict[str, dict] = {}
     checks = (
         ("augment-stats-feed.json", check_augment_stats),
         ("champion-build-feed.json", check_champion_builds),
@@ -193,7 +227,11 @@ def validate(data_dir: Path = INTERNAL_DATA_DIR) -> Report:
         if not path.exists():
             rep.err(f"{filename}: missing")
             continue
-        check(rep, json.loads(path.read_text(encoding="utf-8")))
+        docs[filename] = json.loads(path.read_text(encoding="utf-8"))
+        check(rep, docs[filename])
+    stats, builds = docs.get("augment-stats-feed.json"), docs.get("champion-build-feed.json")
+    if stats and builds and stats.get("patch") != builds.get("patch"):
+        rep.err(f"augment-stats-feed patch {stats.get('patch')!r} != champion-build-feed patch {builds.get('patch')!r}")
     check_snapshots(rep, data_dir / "stats-snapshots")
     return rep
 

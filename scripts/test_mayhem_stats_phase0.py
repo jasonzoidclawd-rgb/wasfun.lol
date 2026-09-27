@@ -195,7 +195,7 @@ class ChangedAugmentTests(unittest.TestCase):
 
 def _feed(patch: str) -> dict:
     return {
-        "schemaVersion": 1, "feed": "augment-stats-feed", "fetchedAt": "t", "patch": patch,
+        "schemaVersion": 1, "feed": "augment-stats-feed", "fetchedAt": "2026-09-23T20:00:00+00:00", "patch": patch,
         "provenance": {k: None for k in V.PROVENANCE_KEYS}, "fieldProvenance": {}, "units": {},
         "rows": [{"sourceSlug": "a", "name": "A", "augmentId": "X", "rarity": "gold", "availability": "live",
                   "winRate": 55.0, "pickRate": 20.0, "identity": "name"}],
@@ -258,7 +258,7 @@ class ValidatorTests(unittest.TestCase):
         champ = {"winRate": 56.0, "pickRate": 10.0, "patch": "26.19", "dataDate": "2026-09-21",
                  "augments": [{"rarity": "gold", "sourceSlug": "a", "appearanceRate": 10.0, "winRate": 55.0}],
                  "items": {"boots": [{"items": [{"sourceSlug": "b"}], "pickRate": 50.0, "winRate": 55.0}]}}
-        return {"schemaVersion": 1, "feed": "champion-build-feed", "fetchedAt": "t", "patch": "26.19",
+        return {"schemaVersion": 1, "feed": "champion-build-feed", "fetchedAt": "2026-09-23T20:00:00+00:00", "patch": "26.19",
                 "dataDate": "2026-09-21",
                 "provenance": {k: None for k in V.PROVENANCE_KEYS}, "fieldProvenance": {}, "units": {},
                 "semantics": {"augments[].winRate": {"status": "global-copy"}},
@@ -318,7 +318,7 @@ class ValidatorTests(unittest.TestCase):
         glob = [{"sourceSlug": r["sourceSlug"], "winRate": r["winRate"]} for r in page["augments"]]
         ctx = build_context(CATALOG, {})
         feed = build_champion_build_feed({f"c{i}": page for i in range(V.MIN_CHAMPIONS)}, [], ctx,
-                                         fetched_at="t", global_rows=glob)
+                                         fetched_at="2026-09-23T20:00:00+00:00", global_rows=glob)
         self.assertEqual(feed["semantics"]["augments[].winRate"]["status"], "global-copy")
         self.assertEqual(self._errors(V.check_champion_builds, feed), [])
 
