@@ -21,7 +21,9 @@
     "tools": "Tools",
     "membership": "Membership",
     "more": "More",
-    "closeMore": "Close menu"
+    "closeMore": "Close menu",
+    "mainNav": "Main",
+    "sectionsNav": "Sections"
   },
   "footer": {
     "tagline": "Your ARAM Mayhem decision engine.",
@@ -197,7 +199,8 @@
     "metaPatchStructural": "Game patch",
     "metaPatchStatistics": "Statistics patch",
     "metaPatchUnknown": "Not confirmed",
-    "tabPick": "Pick"
+    "tabPick": "Pick",
+    "searchFailed": "Search couldn’t load. Click the field to try again."
   },
   "tierList": {
     "title": "ARAM Mayhem Tier List",

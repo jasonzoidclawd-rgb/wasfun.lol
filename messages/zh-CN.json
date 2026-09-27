@@ -21,7 +21,9 @@
     "tools": "工具",
     "membership": "会员",
     "more": "更多",
-    "closeMore": "关闭菜单"
+    "closeMore": "关闭菜单",
+    "mainNav": "主导航",
+    "sectionsNav": "分区"
   },
   "home": {
     "hero": "大乱斗神谕",
@@ -134,7 +136,8 @@
     "metaPatchStructural": "游戏版本",
     "metaPatchStatistics": "统计版本",
     "metaPatchUnknown": "未确认",
-    "tabPick": "选择"
+    "tabPick": "选择",
+    "searchFailed": "搜索无法加载，点击搜索框重试。"
   },
   "tierList": {
     "title": "ARAM 大乱斗强度排名",

@@ -23,6 +23,14 @@ describe("changeFor", () => {
     expect(changeFor(c, feed, true).sincePatch).toBeNull();
   });
 
+  it("measures 24H between two snapshots a day apart, even when the feed value is newer", () => {
+    const lagging = {
+      winRate: 52,
+      history: [row("20260918_0", "2026-09-18", "26.19", 50), row("20260917_0", "2026-09-17", "26.19", 49)],
+    };
+    expect(changeFor(lagging, feed, false).day).toBe(1);
+  });
+
   it("never invents a change without a comparable snapshot", () => {
     expect(changeFor({ winRate: 50, history: [row("20260922_0", "2026-09-22", "26.19", 50)] }, feed, false)).toEqual({
       sincePatch: null,

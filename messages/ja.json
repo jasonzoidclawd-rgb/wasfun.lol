@@ -21,7 +21,9 @@
     "tools": "ツール",
     "membership": "メンバーシップ",
     "more": "その他",
-    "closeMore": "メニューを閉じる"
+    "closeMore": "メニューを閉じる",
+    "mainNav": "メイン",
+    "sectionsNav": "セクション"
   },
   "home": {
     "hero": "メイヘムオラクル",
@@ -134,7 +136,8 @@
     "metaPatchStructural": "ゲームパッチ",
     "metaPatchStatistics": "統計パッチ",
     "metaPatchUnknown": "未確認",
-    "tabPick": "ピック"
+    "tabPick": "ピック",
+    "searchFailed": "検索を読み込めませんでした。入力欄をクリックして再試行してください。"
   },
   "tierList": {
     "title": "ARAMメイヘム ティアリスト",

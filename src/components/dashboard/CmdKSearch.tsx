@@ -10,6 +10,7 @@ import {
 } from "@/lib/patch-notes/search";
 import type { PatchNotesData } from "@/lib/types";
 import { tierBadgeClass } from "@/components/dashboard/tier-style";
+import { isConfirmedLive } from "@/lib/augments/availability";
 
 type Champ = LocalizedNameRecord & { slug: string; icon?: string; tier?: string; win_rate?: number | null; rank?: number };
 type Aug = LocalizedNameRecord & { slug: string; icon?: string };
@@ -31,12 +32,14 @@ export function CmdKSearch() {
   const [open, setOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [corpus, setCorpus] = useState<Corpus | null>(null);
+  // a failed load retries the next time the field is focused
+  const [failed, setFailed] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const boxRef = useRef<HTMLDivElement>(null);
 
   // Lazy-load the search corpus the first time the field is used.
   useEffect(() => {
-    if (!open || corpus) return;
+    if (!open || corpus || failed) return;
     Promise.all([
       fetch("/data/champions.json").then((r) => r.json()),
       fetch("/data/augments.json").then((r) => r.json()),
@@ -46,15 +49,13 @@ export function CmdKSearch() {
     ]).then(([champData, augData, patchData]) => {
       setCorpus({
         champs: champData.champions as Champ[],
-        augs: (augData.augments as (Aug & { availability?: { status?: string } })[]).filter(
-          (a) => !a.availability?.status || a.availability.status === "confirmed_live",
-        ),
+        augs: (augData.augments as (Aug & { availability?: { status?: string } })[]).filter(isConfirmedLive),
         notes: buildPatchNoteSearchItems(patchData as PatchNotesData | null, locale, {
           patchLabel: (patch) => tPatch("patchLabel", { patch }),
         }),
       });
-    });
-  }, [open, corpus, locale, tPatch]);
+    }).catch(() => setFailed(true));
+  }, [open, corpus, failed, locale, tPatch]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -103,12 +104,32 @@ export function CmdKSearch() {
     router.push(href);
   };
 
-  const onEnter = () => {
-    if (!results) return;
-    if (results.champs[0]) go(`/champions/${results.champs[0].slug}`);
-    else if (results.augs[0]) go(`/augments/${results.augs[0].slug}`);
-    else if (results.notes[0]?.href) go(results.notes[0].href);
+  // Flat option list in display order, for arrow-key navigation.
+  const hrefs = results
+    ? [
+        ...results.champs.map((c) => `/champions/${c.slug}`),
+        ...results.augs.map((a) => `/augments/${a.slug}`),
+        ...results.notes.map((n) => n.href ?? ""),
+      ]
+    : [];
+  const [active, setActive] = useState(-1);
+  const optionId = (i: number) => `header-search-opt-${i}`;
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      if (!hrefs.length) return;
+      e.preventDefault();
+      setOpen(true);
+      setActive((i) => (e.key === "ArrowDown" ? (i + 1) % hrefs.length : (i <= 0 ? hrefs.length : i) - 1));
+    } else if (e.key === "Enter") {
+      // Enter opens the highlighted option, else the first result.
+      const href = hrefs[active >= 0 ? active : 0];
+      if (href) go(href);
+    }
   };
+  const optionClass = (i: number, extra = "") =>
+    `${extra} w-full cursor-pointer px-3.5 py-[7px] text-left hover:bg-[var(--color-bg-card-hover)] ${
+      i === active ? "bg-[var(--color-bg-card-hover)] outline outline-1 -outline-offset-1 outline-[var(--color-neon-primary)]" : ""
+    }`;
 
   const empty = results && !results.champs.length && !results.augs.length && !results.notes.length;
 
@@ -140,14 +161,21 @@ export function CmdKSearch() {
           value={query}
           onChange={(e) => {
             setQuery(e.target.value);
+            setActive(-1);
             setOpen(true);
           }}
-          onFocus={() => setOpen(true)}
-          onKeyDown={(e) => {
-            if (e.key === "Enter") onEnter();
+          onFocus={() => {
+            setFailed(false);
+            setOpen(true);
           }}
+          onKeyDown={onKeyDown}
           placeholder={t("searchPlaceholder")}
           aria-label={t("searchTriggerLabel")}
+          role="combobox"
+          aria-autocomplete="list"
+          aria-expanded={!!(open && results)}
+          aria-controls="header-search-results"
+          aria-activedescendant={active >= 0 ? optionId(active) : undefined}
           autoComplete="off"
           className="bc-input h-[38px] w-full pr-12"
         />
@@ -158,17 +186,20 @@ export function CmdKSearch() {
           ⌘K
         </span>
 
-        {open && results && (
-          <div className="absolute inset-x-0 top-[44px] z-40 border border-[var(--color-border-hover)] bg-[var(--color-bg-card)] py-1.5 shadow-[0_18px_44px_rgba(0,0,0,0.55)]">
-            {results.champs.length > 0 && (
+        {open && (results || failed) && (
+          <div id="header-search-results" role="listbox" aria-label={t("searchTriggerLabel")} className="absolute inset-x-0 top-[44px] z-40 border border-[var(--color-border-hover)] bg-[var(--color-bg-card)] py-1.5 shadow-[0_18px_44px_rgba(0,0,0,0.55)]">
+            {results && results.champs.length > 0 && (
               <>
                 <div className="bc-label px-3.5 pb-1.5 pt-2">{tNav("champions")}</div>
-                {results.champs.map((c) => (
-                  <button
+                {results.champs.map((c, i) => (
+                  <div
                     key={c.slug}
-                    type="button"
+                    id={optionId(i)}
+                    role="option"
+                    aria-selected={i === active}
+                    onMouseDown={(e) => e.preventDefault()}
                     onClick={() => go(`/champions/${c.slug}`)}
-                    className="flex w-full items-center gap-3 px-3.5 py-[7px] text-left hover:bg-[var(--color-bg-card-hover)]"
+                    className={optionClass(i, "flex items-center gap-3")}
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={c.icon} alt="" width={30} height={30} className="h-[30px] w-[30px] bg-[#1f1b2a]" loading="lazy" />
@@ -177,44 +208,54 @@ export function CmdKSearch() {
                       <span className="text-[13px] font-medium text-[var(--color-text-muted)]">{c.win_rate.toFixed(1)}% WR</span>
                     )}
                     {c.tier && <span className={`tier-mini ${tierBadgeClass(c.tier)}`}>{c.tier}</span>}
-                  </button>
+                  </div>
                 ))}
               </>
             )}
-            {results.augs.length > 0 && (
+            {results && results.augs.length > 0 && (
               <>
                 <div className="bc-label px-3.5 pb-1.5 pt-2.5">{tNav("augments")}</div>
-                {results.augs.map((a) => (
-                  <button
+                {results.augs.map((a, j) => (
+                  <div
                     key={a.slug}
-                    type="button"
+                    id={optionId(results.champs.length + j)}
+                    role="option"
+                    aria-selected={results.champs.length + j === active}
+                    onMouseDown={(e) => e.preventDefault()}
                     onClick={() => go(`/augments/${a.slug}`)}
-                    className="flex w-full items-center gap-3 px-3.5 py-[7px] text-left hover:bg-[var(--color-bg-card-hover)]"
+                    className={optionClass(results.champs.length + j, "flex items-center gap-3")}
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={a.icon} alt="" width={28} height={28} className="h-7 w-7 rounded-md bg-black object-cover grayscale" loading="lazy" />
                     <span className="flex-1 text-[15px] font-semibold text-[var(--color-text-primary)]">{localizedName(a, locale)}</span>
-                  </button>
+                  </div>
                 ))}
               </>
             )}
-            {results.notes.length > 0 && (
+            {results && results.notes.length > 0 && (
               <>
                 <div className="bc-label px-3.5 pb-1.5 pt-2.5">{t("searchKindPatchNote")}</div>
-                {results.notes.map((n, i) => (
-                  <button
-                    key={`${n.href}-${i}`}
-                    type="button"
+                {results.notes.map((n, k) => {
+                  const i = results.champs.length + results.augs.length + k;
+                  return (
+                  <div
+                    key={`${n.href}-${k}`}
+                    id={optionId(i)}
+                    role="option"
+                    aria-selected={i === active}
+                    onMouseDown={(e) => e.preventDefault()}
                     onClick={() => n.href && go(n.href)}
-                    className="block w-full px-3.5 py-[7px] text-left hover:bg-[var(--color-bg-card-hover)]"
+                    className={optionClass(i, "block")}
                   >
                     <span className="block truncate text-[15px] font-semibold text-[var(--color-text-primary)]">{localizedName(n, locale)}</span>
                     {n.snippet && <span className="mt-0.5 block truncate text-xs text-[var(--color-text-muted)]">{n.snippet}</span>}
-                  </button>
-                ))}
+                  </div>
+                  );
+                })}
               </>
             )}
-            {empty && (
+            {failed && <div className="px-3.5 py-3 text-[14.5px] text-[var(--color-text-muted)]">{t("searchFailed")}</div>}
+            {empty && !failed && (
               <div className="px-3.5 py-3 text-[14.5px] text-[var(--color-text-muted)]">{t("searchNoResults", { query })}</div>
             )}
           </div>

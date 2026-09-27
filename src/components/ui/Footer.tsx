@@ -46,13 +46,13 @@ export async function Footer() {
             </a>
             {patch && <> · {tc("patchLabel", { patch })}</>}
           </p>
-          <p className="mt-2.5 text-[13px] text-[var(--color-text-dim)]">{t("copyright", { year })}</p>
+          <p className="mt-2.5 text-[13px] text-[var(--color-text-muted)]">{t("copyright", { year })}</p>
         </div>
 
         <div className="flex flex-wrap gap-10">
           {columns.map((col) => (
             <nav key={col.title} aria-label={col.title} className="flex flex-col gap-2.5">
-              <h2 className="font-display text-[13px] font-bold uppercase leading-none tracking-[.12em] text-[var(--color-text-dim)]">
+              <h2 className="font-display text-[13px] font-bold uppercase leading-none tracking-[.12em] text-[var(--color-text-muted)]">
                 {col.title}
               </h2>
               {col.links.map((link) => (

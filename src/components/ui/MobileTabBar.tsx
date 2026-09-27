@@ -67,7 +67,7 @@ export function MobileTabBar() {
       )}
 
       <nav
-        aria-label={t("toggleMenu")}
+        aria-label={t("sectionsNav")}
         className="fixed inset-x-0 bottom-0 z-[52] grid grid-cols-5 border-t border-[var(--color-border-default)] bg-[var(--color-bg-primary)] md:hidden"
         style={{ height: "calc(64px + env(safe-area-inset-bottom))", paddingBottom: "env(safe-area-inset-bottom)" }}
       >

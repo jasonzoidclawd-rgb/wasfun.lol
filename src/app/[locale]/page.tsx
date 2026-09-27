@@ -16,6 +16,7 @@ import { HomeHeroActions } from "@/components/home/HomeHeroActions";
 import { PodiumCard } from "@/components/champions/PodiumCard";
 import { AugmentIcon } from "@/components/augments/AugmentIcon";
 import { TierLabel } from "@/components/ui/broadcast";
+import { isConfirmedLive } from "@/lib/augments/availability";
 import { championMovers, patchDataState, type Mover } from "@/lib/score/movers";
 import { estimateVolume } from "@/lib/score/volume";
 import type { ChampionRow } from "@/lib/score/engine";
@@ -100,8 +101,15 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const patch = clocks.structuralPatch;
   const statsPatch = clocks.statisticsPatch ?? championsFile.patch ?? null;
   const changes = loadChampionChanges();
-  // the legend names a patch only when some arrow is actually drawn
-  const fromPatch = [...changes.values()].find((c) => c.sincePatch != null && c.fromPatch)?.fromPatch ?? null;
+  // The legend names a baseline patch only when every drawn podium arrow shares it.
+  const podiumPatches = new Set(
+    championsFile.champions
+      .filter((c) => c.tier === "S+")
+      .map((c) => changes.get(c.slug))
+      .filter((c) => c?.sincePatch != null)
+      .map((c) => c!.fromPatch),
+  );
+  const fromPatch = podiumPatches.size === 1 ? [...podiumPatches][0] : null;
   const roles = (tags: string[]) => tags.map((r) => (ROLES.has(r) ? tf(r) : r)).join(" · ");
 
   const champions = championsFile.champions;
@@ -118,7 +126,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       delta: changes.get(c.slug)?.sincePatch ?? null,
     }));
 
-  const live = augmentsFile.augments.filter((a) => !a.availability?.status || a.availability.status === "confirmed_live");
+  const live = augmentsFile.augments.filter(isConfirmedLive);
   const byId = new Map(augmentsFile.augments.filter((a) => a.augmentId).map((a) => [a.augmentId as string, a]));
   const changeList = readChanged(patch);
   const changed = changeList.changed

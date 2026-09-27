@@ -72,9 +72,9 @@ export function BroadcastTierList({
           className="bc-input w-[260px] max-w-full"
         />
       </div>
-      <div className="bc-tabs" role="tablist">
+      <div className="bc-tabs" role="group" aria-label={t("filters.all")}>
         {ROLES.map((r) => (
-          <button key={r} type="button" role="tab" aria-selected={role === r} onClick={() => setRole(r)} className="bc-tab">
+          <button key={r} type="button" aria-pressed={role === r} onClick={() => setRole(r)} className="bc-tab">
             {t(`filters.${r}`)}
           </button>
         ))}
@@ -111,7 +111,7 @@ export function BroadcastTierList({
           <div className="grid gap-x-10 [grid-template-columns:repeat(auto-fill,minmax(min(440px,100%),1fr))]">
             {g.rows.map((c) => (
               <div key={c.slug} className="bc-row bc-row-hover relative grid min-h-[58px] grid-cols-[36px_36px_minmax(0,1fr)_auto_auto_auto] items-center gap-x-3">
-                <span className="text-right font-display text-lg font-bold leading-none text-[var(--color-text-dim)]">{c.rank}</span>
+                <span className="text-right font-display text-lg font-bold leading-none text-[var(--color-text-muted)]">{c.rank}</span>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={c.icon} alt="" width={36} height={36} loading="lazy" className="h-9 w-9 bg-[#1f1b2a]" />
                 <Link href={`/champions/${c.slug}`} className="min-w-0 after:absolute after:inset-0">

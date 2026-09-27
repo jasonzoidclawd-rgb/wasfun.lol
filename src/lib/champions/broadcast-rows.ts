@@ -55,7 +55,9 @@ export function changeFor(c: FeedChampion | undefined, feed: Pick<BuildFeed, "pa
   const latestDate = history[0]?.date ?? feed.dataDate;
   const yesterday = new Date(Date.parse(`${latestDate}T00:00:00Z`) - 864e5).toISOString().slice(0, 10);
   const dayRow = history.find((h) => h.date === yesterday && h.winRate != null);
-  const day = dayRow ? round1(now - (dayRow.winRate as number)) : null;
+  // compare two snapshots a day apart: the latest row and the one before it
+  const latest = history[0]?.winRate ?? null;
+  const day = dayRow && latest != null ? round1(latest - (dayRow.winRate as number)) : null;
 
   return { sincePatch, fromPatch: previous?.patch ?? null, day };
 }

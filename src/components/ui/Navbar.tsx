@@ -17,7 +17,7 @@ export function Navbar() {
         <Logo />
       </Link>
 
-      <nav aria-label={t("toggleMenu")} className="hidden gap-[22px] self-stretch md:flex">
+      <nav aria-label={t("mainNav")} className="hidden gap-[22px] self-stretch md:flex">
         {NAV_ITEMS.map((item) => {
           const active = isNavActive(pathname, item.match);
           return (
@@ -82,8 +82,8 @@ function LanguageMenu() {
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        aria-haspopup="menu"
         aria-expanded={open}
+        aria-controls="language-list"
         aria-label={t("language")}
         className={`flex h-9 items-center gap-[7px] border bg-transparent px-2.5 font-display text-sm font-bold leading-none tracking-[.06em] text-[var(--color-text-primary)] hover:border-[var(--color-neon-primary)] ${
           open ? "border-[var(--color-neon-primary)]" : "border-[var(--color-border-hover)]"
@@ -93,14 +93,13 @@ function LanguageMenu() {
         <span aria-hidden="true" className="h-0 w-0 border-x-4 border-t-[5px] border-x-transparent border-t-[var(--color-text-muted)]" />
       </button>
       {open && (
-        <div role="menu" className="absolute right-0 top-11 z-[45] w-[230px] border border-[var(--color-border-hover)] bg-[var(--color-bg-card)] py-1.5 shadow-[0_18px_44px_rgba(0,0,0,0.55)]">
+        <div id="language-list" className="absolute right-0 top-11 z-[45] w-[230px] border border-[var(--color-border-hover)] bg-[var(--color-bg-card)] py-1.5 shadow-[0_18px_44px_rgba(0,0,0,0.55)]">
           <div className="bc-label px-3.5 py-2">{t("language")}</div>
           {routing.locales.map((loc) => (
             <button
               key={loc}
               type="button"
-              role="menuitemradio"
-              aria-checked={loc === locale}
+              aria-current={loc === locale ? "true" : undefined}
               lang={loc}
               onClick={() => {
                 setOpen(false);

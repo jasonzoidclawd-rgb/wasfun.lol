@@ -37,6 +37,8 @@
   --color-text-primary: #f4f2f7;
   --color-text-secondary: #b9b3c6;
   --color-text-muted: #857e93;
+  /* dim is decoration only (dividers, watermarks, empty glyphs): 2.8:1, below
+     text contrast. Text uses muted (5.1:1) or brighter. */
   --color-text-dim: #5d566b;
 
   /* Borders */
