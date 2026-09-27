@@ -15,13 +15,6 @@ const RARITY_EDGE: Record<string, { bg: string; fg: string; edge: string }> = {
   silver: { bg: "rgba(148,163,184,0.15)", fg: "#94a3b8", edge: "rgba(148,163,184,0.4)" },
 };
 const KIT = new Set(["attack", "ability", "cc", "crit", "dot", "haste", "heal_shield", "movement", "on_hit", "tank", "mana"]);
-const SKELETON = [
-  ["62%", "40%"],
-  ["48%", "34%"],
-  ["70%", "44%"],
-  ["55%", "30%"],
-  ["66%", "38%"],
-];
 
 /**
  * A champion's plan. Opening it spends one of today's free plans (once per
@@ -67,7 +60,7 @@ export function PlanView({ slug, champion, plan }: { slug: string; champion: str
       ? t("statusMember")
       : open && m.left !== null
         ? t("statusOpened", { left: m.left, limit: m.limit ?? 0 })
-        : t("statusTop");
+        : t("statusStats");
 
   return (
     <section className="pb-[72px] pt-7">
@@ -102,7 +95,7 @@ export function PlanView({ slug, champion, plan }: { slug: string; champion: str
       <div className="grid gap-x-8 gap-y-5 [grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr))]">
         {plan.columns.map((col) => {
           const r = RARITY_EDGE[col.rarity];
-          const rows = open ? col.rows : col.rows.slice(0, 1);
+          const rows = col.rows;
           return (
             <div key={col.rarity} className="min-w-0">
               <div className="flex items-center justify-between pb-2.5" style={{ borderBottom: `2px solid ${r.edge}` }}>
@@ -113,55 +106,48 @@ export function PlanView({ slug, champion, plan }: { slug: string; champion: str
                   {t("colHead")}
                 </span>
               </div>
-              {rows.map((a) => (
-                <Link
-                  key={a.augmentId}
-                  href={`/augments/${a.slug}`}
-                  className="grid grid-cols-[22px_40px_minmax(0,1fr)_118px] items-center gap-x-3 border-b border-[var(--color-border-row)] py-3 hover:bg-[var(--color-bg-card)]"
-                >
-                  <span className="font-display text-xl font-extrabold leading-none text-[var(--color-text-muted)]">{a.n}</span>
-                  <AugmentIcon src={a.icon} name={a.name} rarity={a.rarity} label={tb(`rarity.${col.rarity}`)} size={40} />
-                  <span className="min-w-0">
-                    <span className="bc-name block">{a.name}</span>
-                    <span className="mt-1 block text-[13px] font-medium leading-[1.3] text-[var(--color-text-secondary)]">{why(a)}</span>
-                  </span>
-                  <span className="grid grid-cols-[minmax(0,1fr)_40px] items-baseline gap-1.5">
-                    <span className="text-right font-display text-[22px] font-extrabold leading-none tabular text-[var(--color-text-primary)]">
-                      {a.wr.toFixed(1)}
-                      <span className="text-[13px] text-[var(--color-text-muted)]">%</span>
+              {rows.map((a) => {
+                const showWhy = open || a.n === 1;
+                return (
+                  <Link
+                    key={a.augmentId}
+                    href={`/augments/${a.slug}`}
+                    className="grid grid-cols-[22px_40px_minmax(0,1fr)_148px] items-center gap-x-3 border-b border-[var(--color-border-row)] py-3 hover:bg-[var(--color-bg-card)]"
+                  >
+                    <span className="font-display text-xl font-extrabold leading-none text-[var(--color-text-muted)]">{a.n}</span>
+                    <AugmentIcon src={a.icon} name={a.name} rarity={a.rarity} label={tb(`rarity.${col.rarity}`)} size={40} />
+                    <span className="min-w-0">
+                      <span className="bc-name block">{a.name}</span>
+                      <span className="mt-1 block text-[13px] font-medium leading-[1.3] text-[var(--color-text-secondary)]">
+                        {showWhy ? why(a) : t("whyLockedStats")}
+                        {a.seen != null && (
+                          <span className="text-[var(--color-text-muted)]"> · {t("seenShort", { seen: a.seen.toFixed(1) })}</span>
+                        )}
+                      </span>
                     </span>
-                    <span>
+                    <span className="grid grid-cols-[26px_minmax(0,1fr)_40px] items-baseline gap-x-1.5 gap-y-1.5">
+                      <span className="font-display text-[11px] font-bold uppercase tracking-[.08em] text-[var(--color-text-muted)]">{tb("wr")}</span>
+                      <span className="text-right font-display text-[22px] font-extrabold leading-none tabular text-[var(--color-text-primary)]">
+                        {a.wr.toFixed(1)}
+                        <span className="text-[13px] text-[var(--color-text-muted)]">%</span>
+                      </span>
                       <Delta value={a.wrDay} className="text-[13px]" />
-                    </span>
-                    <span className="col-span-2 text-right font-display text-[13px] font-semibold leading-none tracking-[.04em] tabular text-[var(--color-text-muted)]">
-                      {a.pr != null ? t("prShort", { pr: a.pr.toFixed(1) }) : t("prUnlisted")}
-                    </span>
-                  </span>
-                </Link>
-              ))}
-              {!open && (
-                <div className="relative">
-                  {SKELETON.slice(0, Math.max(0, col.rows.length - 1)).map(([w1, w2], i) => (
-                    <div key={i} className="grid grid-cols-[22px_40px_minmax(0,1fr)_44px] items-center gap-x-3 border-b border-[var(--color-border-row)] py-3">
-                      <span className="h-4 bg-[var(--color-border-row)]" />
-                      <span className="h-10 w-10 bg-[var(--color-border-row)]" />
-                      <span className="flex flex-col gap-[7px]">
-                        <span className="h-3 bg-[var(--color-border-default)]" style={{ width: w1 }} />
-                        <span className="h-2.5 bg-[var(--color-border-row)]" style={{ width: w2 }} />
+                      <span className="font-display text-[11px] font-bold uppercase tracking-[.08em] text-[var(--color-text-muted)]">{tb("pr")}</span>
+                      <span className="text-right font-display text-[18px] font-bold leading-none tabular text-[var(--color-text-secondary)]">
+                        {a.pr != null ? (
+                          <>
+                            {a.pr.toFixed(1)}
+                            <span className="text-[12px] text-[var(--color-text-muted)]">%</span>
+                          </>
+                        ) : (
+                          <span className="text-[var(--color-text-muted)]">—</span>
+                        )}
                       </span>
-                      <span className="h-5 bg-[var(--color-border-row)]" />
-                    </div>
-                  ))}
-                  {locked && (
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      <span className="flex items-center gap-2 border border-[var(--color-border-hover)] bg-[var(--color-bg-primary)] px-3.5 py-[9px] font-display text-[13px] font-bold uppercase leading-none tracking-[.1em] text-[var(--color-text-secondary)]">
-                        <span aria-hidden="true" className="h-2 w-2 bg-[var(--color-neon-primary)]" />
-                        {t("moreLocked", { count: col.rows.length - 1 })}
-                      </span>
-                    </div>
-                  )}
-                </div>
-              )}
+                      <Delta value={a.prDay} className="text-[12px]" />
+                    </span>
+                  </Link>
+                );
+              })}
             </div>
           );
         })}
