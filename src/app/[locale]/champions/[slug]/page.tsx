@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ChampionHeader } from "@/components/champions/ChampionHeader";
+import { ChampionOverview, type ChampionOverviewAugment, type ChampionOverviewStat } from "@/components/champions/ChampionOverview";
 import { V3AdSlot } from "@/components/ads/V3AdSlot";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { requireActiveEntitlement } from "@/lib/entitlements/server";
@@ -13,7 +14,7 @@ import { buildPoolProfile } from "@/lib/scoring/augment-tailoring";
 import { getChampionAugmentPool } from "@/lib/scoring/pool-orchestrator";
 import { analyzeInteractions, type MechanicalInteraction, type AugmentMechanic } from "@/lib/scoring/augment-interactions";
 import { localizedDescription, localizedName } from "@/lib/i18n/localized-name";
-import { buildComboTierLookup } from "@/lib/data/combo-lookup";
+import { buildComboTierLookup, resolveChampionCombos } from "@/lib/data/combo-lookup";
 import { readChampionsFile } from "@/lib/data/read-public-file";
 import { routing, type Locale } from "@/i18n/routing";
 import { ChampionMatrixClient } from "@/components/champions/ChampionMatrixClient";
@@ -32,13 +33,9 @@ import {
 } from "@/components/champions/PoolConstructionSection";
 import type { DecisionGrade } from "@/lib/contracts/decision";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { ChampionHub } from "@/components/pick/ChampionHub";
 import { RememberChampion } from "@/components/home/RememberChampion";
-import { loadIconIndex, loadItemNames } from "@/lib/score/assets";
-import { loadScorePack } from "@/lib/score/pack";
 import { loadAugmentStats } from "@/lib/augments/broadcast-stats";
 import { FollowButton } from "@/components/member/FollowButton";
-import { buildPickPayload } from "@/lib/score/pick-payload";
 import { languageAlternates, localizedUrl } from "@/lib/site";
 
 type ChampionData = ChampionDetailChampion;
@@ -142,13 +139,7 @@ export default async function ChampionPage({
   const champ = champions.find((c) => c.slug === slug);
   if (!champ) notFound();
 
-  // v3 hub: the same payload the Pick screen uses. Null while the augment
-  // statistics kill switch is off, so no grade or augment number renders.
   const th = await getTranslations("hub");
-  const scorePack = loadScorePack();
-  const hubPayload = scorePack
-    ? buildPickPayload({ pack: scorePack, slug, locale, championRecord: champ, icons: loadIconIndex(), items: loadItemNames() })
-    : null;
 
   // Member decision content (pool construction, scored rankings) is gated on an
   // active entitlement — not merely being signed in. A logged-in non-member
