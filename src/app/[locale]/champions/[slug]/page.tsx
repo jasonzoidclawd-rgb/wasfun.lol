@@ -504,19 +504,21 @@ export default async function ChampionPage({
       <JsonLd data={championJsonLd} />
       <ChampionHeader champ={champ} champions={champions} patch={patch} locale={locale} tab="overview" />
 
-      <div className="py-7">
-      {/* ─── v3 decision hub: Plan card, graded augments, boots, build orders ─── */}
+      <div>
       <RememberChampion slug={slug} />
-      {hubPayload ? (
-        <ChampionHub payload={hubPayload} />
-      ) : (
-        <p className="bc-card max-w-3xl p-5 text-[var(--color-text-secondary)]">{th("unavailable")}</p>
-      )}
+      <ChampionOverview
+        championName={champName}
+        championSlug={slug}
+        kit={champ.kit_tags ?? []}
+        stats={overviewStats}
+        augments={overviewAugments}
+        statsOn={!!augmentStats}
+      />
 
       <FollowButton slug={slug} champion={champName} />
       <V3AdSlot slot="v3-champion" />
 
-      {/* ─── Reference: everything the page showed before v3, collapsed ─── */}
+      {/* Legacy/member reference content stays available below the canonical prototype surface. */}
       <details className="mt-6 max-w-4xl">
         <summary className="min-h-11 cursor-pointer py-2 font-semibold">{th("reference")}</summary>
 
