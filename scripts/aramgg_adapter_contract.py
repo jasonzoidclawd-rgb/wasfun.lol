@@ -67,7 +67,9 @@ class AramggApiContract:
 
     # UNCONFIRMED: authenticated developer documentation must fill these.
     base_url: str | None = None
-    auth_header_name: str | None = None
+    # Authentication may be a header or query parameter; do not assume either.
+    auth_location: Literal["header", "query"] | None = None
+    auth_name: str | None = None
     # Exact value syntax, e.g. "Bearer {key}" or "{key}". Never infer it.
     auth_value_format: str | None = None
 
@@ -92,6 +94,8 @@ class AramggApiContract:
     champion_augment_win_rate_denominator: str | None = None
     champion_augment_pick_rate_denominator: str | None = None
     champion_augment_games_semantics: str | None = None
+    global_augment_suppression_semantics: str | None = None
+    champion_augment_suppression_semantics: str | None = None
 
     population_region: str | None = None
     population_queue: str | None = None
@@ -176,7 +180,8 @@ def contract_missing_fields(contract: AramggApiContract) -> list[str]:
 
     simple = {
         "base_url": contract.base_url,
-        "auth_header_name": contract.auth_header_name,
+        "auth_location": contract.auth_location,
+        "auth_name": contract.auth_name,
         "auth_value_format": contract.auth_value_format,
         "rate_limit_requests": contract.rate_limit_requests,
         "rate_limit_window_seconds": contract.rate_limit_window_seconds,
@@ -194,6 +199,8 @@ def contract_missing_fields(contract: AramggApiContract) -> list[str]:
         "champion_augment_win_rate_denominator": contract.champion_augment_win_rate_denominator,
         "champion_augment_pick_rate_denominator": contract.champion_augment_pick_rate_denominator,
         "champion_augment_games_semantics": contract.champion_augment_games_semantics,
+        "global_augment_suppression_semantics": contract.global_augment_suppression_semantics,
+        "champion_augment_suppression_semantics": contract.champion_augment_suppression_semantics,
         "population_region": contract.population_region,
         "population_queue": contract.population_queue,
         "observation_timestamp_semantics": contract.observation_timestamp_semantics,
@@ -364,9 +371,9 @@ def validate_normalized_batch(
                 raise BatchValidationError(f"{row_where}: wins exceeds games")
 
             if row.win_rate_semantics == "champion-specific":
-                if row.games is None:
+                if row.games is None or row.games <= 0:
                     raise BatchValidationError(
-                        f"{row_where}: champion-specific win rate requires source games denominator"
+                        f"{row_where}: champion-specific win rate requires a positive source games denominator"
                     )
                 if contract.champion_augment_games_semantics is None:
                     raise BatchValidationError(
