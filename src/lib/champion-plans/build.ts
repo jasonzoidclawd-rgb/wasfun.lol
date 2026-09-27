@@ -1,9 +1,9 @@
 /**
  * A champion's plan (Broadcast): the six augments to look for in each rarity,
  * in the grading engine's order for that champion (the same graded sets the
- * Pick screen uses), with the augment's win rate across all champions, the
- * champion's OWN pick rate where the provider lists the pair, the 24H change,
- * and a one-line reason. Grade letters are not shipped: the plan shows the
+ * Pick screen uses), with the augment's global WR + PR and their measured
+ * 24H changes, the champion's source appearance rate when available, and a
+ * one-line reason. Grade letters are not shipped: the plan shows the
  * order, not the grades. Server-only; null while the kill switch is off.
  */
 import type { PickPayload } from "@/lib/score/pick-payload";
@@ -21,10 +21,14 @@ export type PlanRow = {
   name: string;
   icon: string;
   rarity: string;
+  /** win rate across all champions */
   wr: number;
   wrDay: number | null;
-  /** this champion's own pick rate, when listed */
+  /** pick rate across all champions */
   pr: number | null;
+  prDay: number | null;
+  /** provider appearance rate for this champion+augment pair; not a pick rate */
+  seen: number | null;
   why: PlanWhy;
 };
 
@@ -53,6 +57,7 @@ export function buildChampionPlan(opts: {
       .map(({ card, cat }, i): PlanRow => {
         const tags = cat.kit_tags ?? [];
         const hits = tags.filter((t) => kit.has(t));
+        const global = stats?.byId.get(card.id);
         return {
           n: i + 1,
           augmentId: card.id,
@@ -60,9 +65,11 @@ export function buildChampionPlan(opts: {
           name: card.name,
           icon: cat.icon,
           rarity: cat.rarity,
-          wr: card.winRate,
-          wrDay: stats?.byId.get(card.id)?.wrDay ?? null,
-          pr: card.pick,
+          wr: global?.wr ?? card.winRate,
+          wrDay: global?.wrDay ?? null,
+          pr: global?.pr ?? null,
+          prDay: global?.prDay ?? null,
+          seen: card.pick,
           why: hits.length ? { kind: "fits", tags: hits } : tags.length ? { kind: "strong" } : { kind: "any" },
         };
       }),
