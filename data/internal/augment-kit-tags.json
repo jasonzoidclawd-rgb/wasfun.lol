@@ -105,8 +105,14 @@
   "ARAM_ClownCollege": {
    "profile": "neutral",
    "derived": "neutral",
-   "reviewed": true,
-   "textHash": "346f2ce733ad"
+   "reviewed": false,
+   "textHash": "2df8bc07b96d",
+   "staleReview": {
+    "profile": "neutral",
+    "derived": "neutral",
+    "reviewed": true,
+    "textHash": "346f2ce733ad"
+   }
   },
   "ARAM_CourageoftheColossus": {
    "profile": "neutral",
@@ -352,8 +358,14 @@
   "ARAM_ImTheJuggernaut": {
    "profile": "neutral",
    "derived": "neutral",
-   "reviewed": true,
-   "textHash": "47482b312855"
+   "reviewed": false,
+   "textHash": "35ad07576c75",
+   "staleReview": {
+    "profile": "neutral",
+    "derived": "neutral",
+    "reviewed": true,
+    "textHash": "47482b312855"
+   }
   },
   "ARAM_Impassable": {
    "profile": "neutral",
@@ -1149,6 +1161,12 @@
    "reviewed": true,
    "textHash": "ac30885b8247"
   },
+  "Overloaded": {
+   "profile": "neutral",
+   "derived": "neutral",
+   "reviewed": false,
+   "textHash": "adc83b19e793"
+  },
   "PinballSnowball": {
    "profile": "neutral",
    "derived": "neutral",
@@ -1241,6 +1259,12 @@
    "derived": "neutral",
    "reviewed": true,
    "textHash": "ebb97a5ef37f"
+  },
+  "SurgeField": {
+   "profile": "neutral",
+   "derived": "neutral",
+   "reviewed": false,
+   "textHash": "adc83b19e793"
   },
   "SwiftAndSafe": {
    "profile": "neutral",

@@ -3,7 +3,7 @@
   "branch": "latest",
   "lane": "live",
   "current_open_cycle": "26.19",
-  "observed_at": "2026-09-23T00:04:33.402238Z",
+  "observed_at": "2026-09-27T21:58:53.977746Z",
   "status": "fresh",
   "comparisons": [
     {
@@ -39,7 +39,31 @@
       "target_version": "16.18.8175716+branch.releases-16-18.content.release"
     },
     {
+      "entity_type": "augment",
+      "source_patch_label": "26.19",
+      "base_branch": "latest",
+      "base_version": "16.18.8175716+branch.releases-16-18.content.release",
+      "target_branch": "latest",
+      "target_version": "16.19.8217343+branch.releases-16-19.content.release"
+    },
+    {
       "entity_type": "champion",
+      "source_patch_label": "26.19",
+      "base_branch": "latest",
+      "base_version": "16.18.8175716+branch.releases-16-18.content.release",
+      "target_branch": "latest",
+      "target_version": "16.18.8175716+branch.releases-16-18.content.release"
+    },
+    {
+      "entity_type": "champion",
+      "source_patch_label": "26.19",
+      "base_branch": "latest",
+      "base_version": "16.18.8175716+branch.releases-16-18.content.release",
+      "target_branch": "latest",
+      "target_version": "16.19.8217343+branch.releases-16-19.content.release"
+    },
+    {
+      "entity_type": "item",
       "source_patch_label": "26.19",
       "base_branch": "latest",
       "base_version": "16.18.8175716+branch.releases-16-18.content.release",
@@ -52,7 +76,7 @@
       "base_branch": "latest",
       "base_version": "16.18.8175716+branch.releases-16-18.content.release",
       "target_branch": "latest",
-      "target_version": "16.18.8175716+branch.releases-16-18.content.release"
+      "target_version": "16.19.8217343+branch.releases-16-19.content.release"
     }
   ],
   "events": [
@@ -9745,6 +9769,632 @@
         "base_version": "16.13.7915903+branch.releases-16-13.content.release",
         "target_branch": "latest",
         "target_version": "16.18.8159717+branch.releases-16-18.content.release"
+      }
+    },
+    {
+      "entity_type": "augment",
+      "canonical_id": "ARAM_ClownCollege",
+      "slug": "clown-college",
+      "names": {
+        "en": "Clown College",
+        "ja": "ピエロ大学",
+        "ko": "광대 대학",
+        "zh-CN": "小丑学院",
+        "zh-TW": "小丑學院"
+      },
+      "branch": "latest",
+      "lane": "live",
+      "change_kind": "text",
+      "fields_changed": [
+        "tooltip"
+      ],
+      "before": {
+        "tooltip": "Gain <spellName>Deceive</spellName> Summoner Spell.<br>Gain <spellName>Backstab</spellName> Passive.<br><br>When you die, spawn an exploding box that deals a large amount of <trueDamage>true damage</trueDamage> and <status>Fear</status> nearby enemies."
+      },
+      "after": {
+        "tooltip": "Gain <spellName>Deceive</spellName> Summoner Spell.<br>Gain <spellName>Backstab</spellName> Passive.<br><br>When you die, deal a large amount of <trueDamage>true damage</trueDamage> and <status>Fear</status> nearby enemies."
+      },
+      "detected_at": "2026-09-27T21:58:53.977746Z",
+      "source_patch_label": "26.19",
+      "landed": false,
+      "is_hotfix": true,
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.18.8175716+branch.releases-16-18.content.release",
+        "target_branch": "latest",
+        "target_version": "16.19.8217343+branch.releases-16-19.content.release"
+      }
+    },
+    {
+      "entity_type": "augment",
+      "canonical_id": "ARAM_ImTheJuggernaut",
+      "slug": "im-the-juggernaut",
+      "names": {
+        "en": "Titan's Resolve"
+      },
+      "branch": "latest",
+      "lane": "live",
+      "change_kind": "text",
+      "fields_changed": [
+        "tooltip"
+      ],
+      "before": {
+        "tooltip": "Dealing and receiving champion damage grants you a stack of <keyword>Juggernauting</keyword> for @Stack_Duration@ seconds. For every @Stacks_Max@ stacks of <keyword>Juggernauting</keyword> you gain <attention>@Calc_AF@ Adaptive Force</attention>, <scaleArmor>@Calc_Defenses@ Armor</scaleArmor>, <scaleMR>@Calc_Defenses@ Magic Resist</scaleMR>, <attention>@Calc_Size@ Size</attention>, and <status>@Calc_Tenacity@ Tenacity</status>.<br><br><rules>Stacks fall off faster the more you have.<br>Maximum Juggernauting Level: @f1.0@</rules>"
+      },
+      "after": {
+        "tooltip": "Dealing and receiving champion damage grants you @StacksPerHit@ stack of <keyword>Juggernauting</keyword> for @Stack_Duration@ seconds. For every @Stacks_Max@ stacks of <keyword>Juggernauting</keyword> you gain <attention>@Calc_AF@ Adaptive Force</attention>, <scaleArmor>@Calc_Defenses@ Armor</scaleArmor>, <scaleMR>@Calc_Defenses@ Magic Resist</scaleMR>, <attention>@Calc_Size@ Size</attention>, and <status>@Calc_Tenacity@ Tenacity</status>.<br><br><rules>Stacks fall off faster the more you have.<br>Maximum Juggernauting Level: @f1.0@</rules>"
+      },
+      "detected_at": "2026-09-27T21:58:53.977746Z",
+      "source_patch_label": "26.19",
+      "landed": false,
+      "is_hotfix": true,
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.18.8175716+branch.releases-16-18.content.release",
+        "target_branch": "latest",
+        "target_version": "16.19.8217343+branch.releases-16-19.content.release"
+      }
+    },
+    {
+      "entity_type": "augment",
+      "canonical_id": "Overloaded",
+      "slug": "overloaded",
+      "names": {
+        "en": "Overloaded",
+        "ja": "オーバーロード",
+        "ko": "과충전",
+        "zh-CN": "超负荷",
+        "zh-TW": "輸出超負荷"
+      },
+      "branch": "latest",
+      "lane": "live",
+      "change_kind": "added",
+      "fields_changed": [],
+      "before": {},
+      "after": {
+        "name": "Overloaded",
+        "rarity": "prismatic",
+        "tooltip": ""
+      },
+      "detected_at": "2026-09-27T21:58:53.977746Z",
+      "source_patch_label": "26.19",
+      "landed": false,
+      "is_hotfix": false,
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.18.8175716+branch.releases-16-18.content.release",
+        "target_branch": "latest",
+        "target_version": "16.19.8217343+branch.releases-16-19.content.release"
+      }
+    },
+    {
+      "entity_type": "augment",
+      "canonical_id": "SurgeField",
+      "slug": "surge-field",
+      "names": {
+        "en": "Surge Field",
+        "ja": "サージフィールド",
+        "ko": "방출 역장",
+        "zh-CN": "电涌力场",
+        "zh-TW": "高能量場域"
+      },
+      "branch": "latest",
+      "lane": "live",
+      "change_kind": "added",
+      "fields_changed": [],
+      "before": {},
+      "after": {
+        "name": "Surge Field",
+        "rarity": "prismatic",
+        "tooltip": ""
+      },
+      "detected_at": "2026-09-27T21:58:53.977746Z",
+      "source_patch_label": "26.19",
+      "landed": false,
+      "is_hotfix": false,
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.18.8175716+branch.releases-16-18.content.release",
+        "target_branch": "latest",
+        "target_version": "16.19.8217343+branch.releases-16-19.content.release"
+      }
+    },
+    {
+      "entity_type": "champion",
+      "canonical_id": "266",
+      "slug": "aatrox",
+      "names": {
+        "en": "Aatrox"
+      },
+      "branch": "latest",
+      "lane": "live",
+      "change_kind": "numeric",
+      "fields_changed": [
+        "abilities.W.cooldown_coefficients"
+      ],
+      "before": {
+        "abilities.W.cooldown_coefficients": [
+          20.0,
+          18.0,
+          16.0,
+          14.0,
+          12.0,
+          12.0
+        ]
+      },
+      "after": {
+        "abilities.W.cooldown_coefficients": [
+          18.0,
+          16.5,
+          15.0,
+          13.5,
+          12.0,
+          12.0
+        ]
+      },
+      "detected_at": "2026-09-27T21:58:53.977746Z",
+      "source_patch_label": "26.19",
+      "landed": false,
+      "is_hotfix": true,
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.18.8175716+branch.releases-16-18.content.release",
+        "target_branch": "latest",
+        "target_version": "16.19.8217343+branch.releases-16-19.content.release"
+      }
+    },
+    {
+      "entity_type": "champion",
+      "canonical_id": "119",
+      "slug": "draven",
+      "names": {
+        "en": "Draven"
+      },
+      "branch": "latest",
+      "lane": "live",
+      "change_kind": "numeric",
+      "fields_changed": [
+        "base_stats.attackDamage"
+      ],
+      "before": {
+        "base_stats.attackDamage": 62.0
+      },
+      "after": {
+        "base_stats.attackDamage": 64.0
+      },
+      "detected_at": "2026-09-27T21:58:53.977746Z",
+      "source_patch_label": "26.19",
+      "landed": false,
+      "is_hotfix": true,
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.18.8175716+branch.releases-16-18.content.release",
+        "target_branch": "latest",
+        "target_version": "16.19.8217343+branch.releases-16-19.content.release"
+      }
+    },
+    {
+      "entity_type": "champion",
+      "canonical_id": "60",
+      "slug": "elise",
+      "names": {
+        "en": "Elise"
+      },
+      "branch": "latest",
+      "lane": "live",
+      "change_kind": "numeric",
+      "fields_changed": [
+        "abilities.R.effect_amounts.Effect2Amount"
+      ],
+      "before": {
+        "abilities.R.effect_amounts.Effect2Amount": [
+          0.0,
+          12.0,
+          22.0,
+          32.0,
+          42.0,
+          0.0,
+          0.0
+        ]
+      },
+      "after": {
+        "abilities.R.effect_amounts.Effect2Amount": [
+          0.0,
+          14.0,
+          24.0,
+          34.0,
+          44.0,
+          0.0,
+          0.0
+        ]
+      },
+      "detected_at": "2026-09-27T21:58:53.977746Z",
+      "source_patch_label": "26.19",
+      "landed": false,
+      "is_hotfix": true,
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.18.8175716+branch.releases-16-18.content.release",
+        "target_branch": "latest",
+        "target_version": "16.19.8217343+branch.releases-16-19.content.release"
+      }
+    },
+    {
+      "entity_type": "champion",
+      "canonical_id": "114",
+      "slug": "fiora",
+      "names": {
+        "en": "Fiora"
+      },
+      "branch": "latest",
+      "lane": "live",
+      "change_kind": "numeric",
+      "fields_changed": [
+        "abilities.R.coefficients.coefficient1",
+        "base_stats.healthPerLevel"
+      ],
+      "before": {
+        "abilities.R.coefficients.coefficient1": 0.6,
+        "base_stats.healthPerLevel": 99.0
+      },
+      "after": {
+        "abilities.R.coefficients.coefficient1": 0.7,
+        "base_stats.healthPerLevel": 105.0
+      },
+      "detected_at": "2026-09-27T21:58:53.977746Z",
+      "source_patch_label": "26.19",
+      "landed": false,
+      "is_hotfix": true,
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.18.8175716+branch.releases-16-18.content.release",
+        "target_branch": "latest",
+        "target_version": "16.19.8217343+branch.releases-16-19.content.release"
+      }
+    },
+    {
+      "entity_type": "champion",
+      "canonical_id": "121",
+      "slug": "khazix",
+      "names": {
+        "en": "Kha'Zix"
+      },
+      "branch": "latest",
+      "lane": "live",
+      "change_kind": "numeric",
+      "fields_changed": [
+        "abilities.W.effect_amounts.Effect4Amount",
+        "abilities.W.effect_amounts.Effect6Amount"
+      ],
+      "before": {
+        "abilities.W.effect_amounts.Effect4Amount": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "abilities.W.effect_amounts.Effect6Amount": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ]
+      },
+      "after": {
+        "abilities.W.effect_amounts.Effect4Amount": [
+          2.25,
+          2.25,
+          2.25,
+          2.25,
+          2.25,
+          2.25,
+          2.25
+        ],
+        "abilities.W.effect_amounts.Effect6Amount": [
+          2.25,
+          2.25,
+          2.25,
+          2.25,
+          2.25,
+          2.25,
+          2.25
+        ]
+      },
+      "detected_at": "2026-09-27T21:58:53.977746Z",
+      "source_patch_label": "26.19",
+      "landed": false,
+      "is_hotfix": true,
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.18.8175716+branch.releases-16-18.content.release",
+        "target_branch": "latest",
+        "target_version": "16.19.8217343+branch.releases-16-19.content.release"
+      }
+    },
+    {
+      "entity_type": "champion",
+      "canonical_id": "876",
+      "slug": "lillia",
+      "names": {
+        "en": "Lillia"
+      },
+      "branch": "latest",
+      "lane": "live",
+      "change_kind": "numeric",
+      "fields_changed": [
+        "base_stats.armor"
+      ],
+      "before": {
+        "base_stats.armor": 22.0
+      },
+      "after": {
+        "base_stats.armor": 24.0
+      },
+      "detected_at": "2026-09-27T21:58:53.977746Z",
+      "source_patch_label": "26.19",
+      "landed": false,
+      "is_hotfix": true,
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.18.8175716+branch.releases-16-18.content.release",
+        "target_branch": "latest",
+        "target_version": "16.19.8217343+branch.releases-16-19.content.release"
+      }
+    },
+    {
+      "entity_type": "champion",
+      "canonical_id": "56",
+      "slug": "nocturne",
+      "names": {
+        "en": "Nocturne"
+      },
+      "branch": "latest",
+      "lane": "live",
+      "change_kind": "numeric",
+      "fields_changed": [
+        "abilities.R.cooldown_coefficients"
+      ],
+      "before": {
+        "abilities.R.cooldown_coefficients": [
+          140.0,
+          115.0,
+          90.0,
+          90.0,
+          90.0,
+          90.0
+        ]
+      },
+      "after": {
+        "abilities.R.cooldown_coefficients": [
+          160.0,
+          130.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "detected_at": "2026-09-27T21:58:53.977746Z",
+      "source_patch_label": "26.19",
+      "landed": false,
+      "is_hotfix": true,
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.18.8175716+branch.releases-16-18.content.release",
+        "target_branch": "latest",
+        "target_version": "16.19.8217343+branch.releases-16-19.content.release"
+      }
+    },
+    {
+      "entity_type": "champion",
+      "canonical_id": "13",
+      "slug": "ryze",
+      "names": {
+        "en": "Ryze"
+      },
+      "branch": "latest",
+      "lane": "live",
+      "change_kind": "numeric",
+      "fields_changed": [
+        "abilities.E.cost_coefficients",
+        "base_stats.armorPerLevel"
+      ],
+      "before": {
+        "abilities.E.cost_coefficients": [
+          35.0,
+          45.0,
+          55.0,
+          65.0,
+          75.0,
+          85.0
+        ],
+        "base_stats.armorPerLevel": 4.199999809265137
+      },
+      "after": {
+        "abilities.E.cost_coefficients": [
+          40.0,
+          50.0,
+          60.0,
+          70.0,
+          80.0,
+          90.0
+        ],
+        "base_stats.armorPerLevel": 4.699999809265137
+      },
+      "detected_at": "2026-09-27T21:58:53.977746Z",
+      "source_patch_label": "26.19",
+      "landed": false,
+      "is_hotfix": true,
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.18.8175716+branch.releases-16-18.content.release",
+        "target_branch": "latest",
+        "target_version": "16.19.8217343+branch.releases-16-19.content.release"
+      }
+    },
+    {
+      "entity_type": "champion",
+      "canonical_id": "254",
+      "slug": "vi",
+      "names": {
+        "en": "Vi"
+      },
+      "branch": "latest",
+      "lane": "live",
+      "change_kind": "numeric",
+      "fields_changed": [
+        "base_stats.attackDamage",
+        "base_stats.attackDamagePerLevel"
+      ],
+      "before": {
+        "base_stats.attackDamage": 63.0,
+        "base_stats.attackDamagePerLevel": 3.5
+      },
+      "after": {
+        "base_stats.attackDamage": 61.0,
+        "base_stats.attackDamagePerLevel": 3.9000000953674316
+      },
+      "detected_at": "2026-09-27T21:58:53.977746Z",
+      "source_patch_label": "26.19",
+      "landed": false,
+      "is_hotfix": true,
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.18.8175716+branch.releases-16-18.content.release",
+        "target_branch": "latest",
+        "target_version": "16.19.8217343+branch.releases-16-19.content.release"
+      }
+    },
+    {
+      "entity_type": "item",
+      "canonical_id": "773162",
+      "slug": "cloak-and-dagger",
+      "names": {
+        "en": "Cloak and Dagger"
+      },
+      "branch": "latest",
+      "lane": "live",
+      "change_kind": "added",
+      "fields_changed": [],
+      "before": {},
+      "after": {
+        "active_effects": false,
+        "categories": [
+          "CriticalStrike",
+          "AttackSpeed"
+        ],
+        "cost": 1330,
+        "description": "<mainText><stats><attention> 20%</attention> Attack Speed<br><attention> 20%</attention> Critical Strike Chance</stats><br><br><jadeUnique>Tenacity:</jadeUnique> Reduces the duration of <status>Stuns, Slows, Taunts, Fears, Silences, Blinds,</status> and <status>Immobilizes</status> by <attention>35%</attention>.</mainText>"
+      },
+      "detected_at": "2026-09-27T21:58:53.977746Z",
+      "source_patch_label": "26.19",
+      "landed": false,
+      "is_hotfix": false,
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.18.8175716+branch.releases-16-18.content.release",
+        "target_branch": "latest",
+        "target_version": "16.19.8217343+branch.releases-16-19.content.release"
+      }
+    },
+    {
+      "entity_type": "item",
+      "canonical_id": "773161",
+      "slug": "moonflair-spellblade",
+      "names": {
+        "en": "Moonflair Spellblade"
+      },
+      "branch": "latest",
+      "lane": "live",
+      "change_kind": "added",
+      "fields_changed": [],
+      "before": {},
+      "after": {
+        "active_effects": false,
+        "categories": [
+          "SpellBlock",
+          "Armor",
+          "SpellDamage",
+          "Tenacity"
+        ],
+        "cost": 2600,
+        "description": "<mainText><stats><attention> 50</attention> Ability Power<br><attention> 50</attention> Armor<br><attention> 50</attention> Magic Resist</stats><br><br><jadeUnique>Tenacity:</jadeUnique> Reduces the duration of <status>Stuns, Slows, Taunts, Fears, Silences, Blinds,</status> and <status>Immobilizes</status> by <attention>35%</attention>.</mainText>"
+      },
+      "detected_at": "2026-09-27T21:58:53.977746Z",
+      "source_patch_label": "26.19",
+      "landed": false,
+      "is_hotfix": false,
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.18.8175716+branch.releases-16-18.content.release",
+        "target_branch": "latest",
+        "target_version": "16.19.8217343+branch.releases-16-19.content.release"
+      }
+    },
+    {
+      "entity_type": "item",
+      "canonical_id": "3866",
+      "slug": "runic-compass",
+      "names": {
+        "en": "Runic Compass"
+      },
+      "branch": "latest",
+      "lane": "live",
+      "change_kind": "text",
+      "fields_changed": [
+        "description"
+      ],
+      "before": {
+        "description": "<mainText><stats><attention> 100</attention> Health<br><attention> 50%</attention> Base Health Regen<br><attention> 50%</attention> Base Mana Regen<br><attention> 5</attention> Gold Per 10 Seconds</stats><br><br><passive>Support Quest</passive><br>Earn <keywordMajor>0</keywordMajor> gold from this item to transform it into <rarityGeneric>Bounty of Worlds</rarityGeneric>. <br><br><passive>Shared Riches</passive>  (0s, max 0 charges)<br>While near an ally champion, damage enemy champions or kill minions to gain gold. <active>Active</active> (3 charges)<br>Places an <keyword>Invisible</keyword> Stealth Ward that grants vision.</mainText>"
+      },
+      "after": {
+        "description": "<mainText><stats><attention> 60</attention> Health<br><attention> 75%</attention> Base Health Regen<br><attention> 50%</attention> Base Mana Regen<br><attention> 5</attention> Gold Per 10 Seconds</stats><br><br><passive>Support Quest</passive><br>Earn <keywordMajor>0</keywordMajor> gold from this item to transform it into <rarityGeneric>Bounty of Worlds</rarityGeneric>. <br><br><passive>Shared Riches</passive>  (0s, max 0 charges)<br>While near an ally champion, damage enemy champions or kill minions to gain gold. <active>Active</active> (3 charges)<br>Places an <keyword>Invisible</keyword> Stealth Ward that grants vision.</mainText>"
+      },
+      "detected_at": "2026-09-27T21:58:53.977746Z",
+      "source_patch_label": "26.19",
+      "landed": false,
+      "is_hotfix": true,
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.18.8175716+branch.releases-16-18.content.release",
+        "target_branch": "latest",
+        "target_version": "16.19.8217343+branch.releases-16-19.content.release"
+      }
+    },
+    {
+      "entity_type": "item",
+      "canonical_id": "773512",
+      "slug": "zz-rot-portal",
+      "names": {
+        "en": "Zz'Rot Portal"
+      },
+      "branch": "latest",
+      "lane": "live",
+      "change_kind": "text",
+      "fields_changed": [
+        "description"
+      ],
+      "before": {
+        "description": "<mainText><stats><attention> 50</attention> Armor<br><attention> 50</attention> Magic Resist<br><attention> 5</attention> Health Regen per 5 seconds</stats><br><br><jadeUnique>Point Runner:</jadeUnique> Grants <speed>+30% bonus Move Speed</speed> that builds up over 2 seconds when near turrets or void gates. <jadeUnique>Active</jadeUnique>  150s<br>Spawns a gate at the target location for 150 seconds (Can't be placed near turrets). Every 4 seconds the gate spawns a volatile <keywordMajor>Voidspawn</keywordMajor> that travels down the nearest lane. <br><br>After 4 seconds, a <keywordMajor>Voidspawn's</keywordMajor> health will rapidly decay to 0. The fourth <keywordMajor>Voidspawn</keywordMajor> and every <keywordMajor>Voidspawn</keywordMajor> thereafter will deal bonus damage equal to 50% of your resistances.</mainText>"
+      },
+      "after": {
+        "description": "<mainText><stats><attention> 50</attention> Armor<br><attention> 50</attention> Magic Resist<br><attention> 5</attention> Health Regen per 5 seconds</stats><br><br><jadeUnique>Point Runner:</jadeUnique> Standing near turrets or <keywordMajor>Void Gates</keywordMajor> grants up to <speed>30% Move Speed</speed> that builds up over 2 seconds. <jadeUnique>Active</jadeUnique>  150s<br>Spawn a <keywordMajor>Void Gate</keywordMajor> at the target location for 150 seconds. Every 4 seconds the gate spawns a volatile <keywordMajor>Voidspawn</keywordMajor> that travels down the nearest lane.</mainText>"
+      },
+      "detected_at": "2026-09-27T21:58:53.977746Z",
+      "source_patch_label": "26.19",
+      "landed": false,
+      "is_hotfix": true,
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.18.8175716+branch.releases-16-18.content.release",
+        "target_branch": "latest",
+        "target_version": "16.19.8217343+branch.releases-16-19.content.release"
       }
     }
   ]

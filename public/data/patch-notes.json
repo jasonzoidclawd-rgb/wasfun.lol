@@ -5,7 +5,7 @@
   "sourceKind": "cdragon-structured-diff-v1",
   "status": "fresh",
   "sourceUrl": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-19-notes",
-  "scraped_at": "2026-09-23T00:04:33.402238Z",
+  "scraped_at": "2026-09-27T21:58:53.977746Z",
   "patches": [
     {
       "version": "26.19",
@@ -19,8 +19,830 @@
         "sternest"
       ],
       "intro": "We're soon coming up on the Worlds patch (which is the patch after this one), so our first round of pro-focused Summoner's Rift changes are coming up here. We've identified some potential fringe picks for the tournament that could also provide some normal play variety without becoming disruptive with a nudge up in power, and knocking some individual meta outliers as well (and also Nasus). Systemically, the top lane role quest has been quite successful at freeing up top laners to skip Teleport, so we think increasing their map influence through that spell (both if you take it from the start of game or just through the quest) is a fair place to give the role some power. Looking for more information on all things League of Legends? Check out our community-run wiki here ! Wrong patch notes? You can find the TFT patch notes here !",
-      "structuredDiff": "unavailable",
-      "sections": []
+      "structuredDiff": "available",
+      "sections": [
+        {
+          "id": "augments",
+          "title": "Augments",
+          "changes": [
+            {
+              "subject": {
+                "en": "Clown College",
+                "zh-tw": "小丑學院",
+                "zh-cn": "小丑学院",
+                "ja-jp": "ピエロ大学",
+                "ko-kr": "광대 대학"
+              },
+              "text": {
+                "en": "tooltip: Gain Deceive Summoner Spell. Gain Backstab Passive. When you die, spawn an exploding box that deals a large amount of true damage and Fear nearby enemies. → Gain Deceive Summoner Spell. Gain Backstab Passive. When you die, deal a large amount of true damage and Fear nearby enemies."
+              },
+              "kind": "changed",
+              "detectedAt": "2026-09-27T21:58:53.977746Z",
+              "isHotfix": true,
+              "landedFromPbe": true,
+              "targets": [
+                {
+                  "type": "augment",
+                  "slug": "clown-college",
+                  "name": "Clown College",
+                  "known": true,
+                  "names": {
+                    "zh-tw": "小丑學院",
+                    "zh-cn": "小丑学院",
+                    "ja-jp": "ピエロ大学",
+                    "ko-kr": "광대 대학"
+                  },
+                  "href": "/augments/clown-college"
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [
+                {
+                  "label": "tooltip",
+                  "before": "Gain Deceive Summoner Spell. Gain Backstab Passive. When you die, spawn an exploding box that deals a large amount of true damage and Fear nearby enemies.",
+                  "after": "Gain Deceive Summoner Spell. Gain Backstab Passive. When you die, deal a large amount of true damage and Fear nearby enemies."
+                }
+              ],
+              "labels": [
+                "tooltip"
+              ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            },
+            {
+              "subject": {
+                "en": "Titan's Resolve",
+                "zh-tw": "Titan's Resolve",
+                "zh-cn": "Titan's Resolve",
+                "ja-jp": "Titan's Resolve",
+                "ko-kr": "Titan's Resolve"
+              },
+              "text": {
+                "en": "tooltip: Dealing and receiving champion damage grants you a stack of Juggernauting for seconds. For every stacks of Juggernauting you gain Adaptive Force , Armor , Magic Resist , Size , and Tenacity . Stacks fall off faster the more you have. Maximum Juggernauting Level: → Dealing and receiving champion damage grants you stack of Juggernauting for seconds. For every stacks of Juggernauting you gain Adaptive Force , Armor , Magic Resist , Size , and Tenacity . Stacks fall off faster the more you have. Maximum Juggernauting Level:"
+              },
+              "kind": "changed",
+              "detectedAt": "2026-09-27T21:58:53.977746Z",
+              "isHotfix": true,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "augment",
+                  "slug": "im-the-juggernaut",
+                  "name": "Titan's Resolve",
+                  "known": false,
+                  "names": {
+                    "zh-tw": "Titan's Resolve",
+                    "zh-cn": "Titan's Resolve",
+                    "ja-jp": "Titan's Resolve",
+                    "ko-kr": "Titan's Resolve"
+                  }
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [
+                {
+                  "label": "tooltip",
+                  "before": "Dealing and receiving champion damage grants you a stack of Juggernauting for seconds. For every stacks of Juggernauting you gain Adaptive Force , Armor , Magic Resist , Size , and Tenacity . Stacks fall off faster the more you have. Maximum Juggernauting Level:",
+                  "after": "Dealing and receiving champion damage grants you stack of Juggernauting for seconds. For every stacks of Juggernauting you gain Adaptive Force , Armor , Magic Resist , Size , and Tenacity . Stacks fall off faster the more you have. Maximum Juggernauting Level:"
+                }
+              ],
+              "labels": [
+                "tooltip"
+              ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            },
+            {
+              "subject": {
+                "en": "Overloaded",
+                "zh-tw": "輸出超負荷",
+                "zh-cn": "超负荷",
+                "ja-jp": "オーバーロード",
+                "ko-kr": "과충전"
+              },
+              "text": {
+                "en": "Added in the CommunityDragon snapshot."
+              },
+              "kind": "added",
+              "detectedAt": "2026-09-27T21:58:53.977746Z",
+              "isHotfix": false,
+              "landedFromPbe": true,
+              "targets": [
+                {
+                  "type": "augment",
+                  "slug": "overloaded",
+                  "name": "Overloaded",
+                  "known": true,
+                  "names": {
+                    "zh-tw": "輸出超負荷",
+                    "zh-cn": "超负荷",
+                    "ja-jp": "オーバーロード",
+                    "ko-kr": "과충전"
+                  },
+                  "href": "/augments/overloaded"
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [],
+              "labels": [],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            },
+            {
+              "subject": {
+                "en": "Surge Field",
+                "zh-tw": "高能量場域",
+                "zh-cn": "电涌力场",
+                "ja-jp": "サージフィールド",
+                "ko-kr": "방출 역장"
+              },
+              "text": {
+                "en": "Added in the CommunityDragon snapshot."
+              },
+              "kind": "added",
+              "detectedAt": "2026-09-27T21:58:53.977746Z",
+              "isHotfix": false,
+              "landedFromPbe": true,
+              "targets": [
+                {
+                  "type": "augment",
+                  "slug": "surge-field",
+                  "name": "Surge Field",
+                  "known": true,
+                  "names": {
+                    "zh-tw": "高能量場域",
+                    "zh-cn": "电涌力场",
+                    "ja-jp": "サージフィールド",
+                    "ko-kr": "방출 역장"
+                  },
+                  "href": "/augments/surge-field"
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [],
+              "labels": [],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "champions",
+          "title": "Champions",
+          "changes": [
+            {
+              "subject": {
+                "en": "Aatrox",
+                "zh-tw": "Aatrox",
+                "zh-cn": "Aatrox",
+                "ja-jp": "Aatrox",
+                "ko-kr": "Aatrox"
+              },
+              "text": {
+                "en": "abilities.W.cooldown_coefficients: [20.0, 18.0, 16.0, 14.0, 12.0, 12.0] → [18.0, 16.5, 15.0, 13.5, 12.0, 12.0]"
+              },
+              "kind": "changed",
+              "detectedAt": "2026-09-27T21:58:53.977746Z",
+              "isHotfix": true,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "champion",
+                  "slug": "aatrox",
+                  "name": "Aatrox",
+                  "known": true,
+                  "names": {
+                    "zh-tw": "Aatrox",
+                    "zh-cn": "Aatrox",
+                    "ja-jp": "Aatrox",
+                    "ko-kr": "Aatrox"
+                  },
+                  "href": "/champions/aatrox"
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [
+                {
+                  "label": "abilities.W.cooldown_coefficients",
+                  "before": "[20.0, 18.0, 16.0, 14.0, 12.0, 12.0]",
+                  "after": "[18.0, 16.5, 15.0, 13.5, 12.0, 12.0]"
+                }
+              ],
+              "labels": [
+                "abilities.W.cooldown_coefficients"
+              ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            },
+            {
+              "subject": {
+                "en": "Draven",
+                "zh-tw": "Draven",
+                "zh-cn": "Draven",
+                "ja-jp": "Draven",
+                "ko-kr": "Draven"
+              },
+              "text": {
+                "en": "base_stats.attackDamage: 62.0 → 64.0"
+              },
+              "kind": "changed",
+              "detectedAt": "2026-09-27T21:58:53.977746Z",
+              "isHotfix": true,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "champion",
+                  "slug": "draven",
+                  "name": "Draven",
+                  "known": true,
+                  "names": {
+                    "zh-tw": "Draven",
+                    "zh-cn": "Draven",
+                    "ja-jp": "Draven",
+                    "ko-kr": "Draven"
+                  },
+                  "href": "/champions/draven"
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [
+                {
+                  "label": "base_stats.attackDamage",
+                  "before": "62.0",
+                  "after": "64.0"
+                }
+              ],
+              "labels": [
+                "base_stats.attackDamage"
+              ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            },
+            {
+              "subject": {
+                "en": "Elise",
+                "zh-tw": "Elise",
+                "zh-cn": "Elise",
+                "ja-jp": "Elise",
+                "ko-kr": "Elise"
+              },
+              "text": {
+                "en": "abilities.R.effect_amounts.Effect2Amount: [0.0, 12.0, 22.0, 32.0, 42.0, 0.0, 0.0] → [0.0, 14.0, 24.0, 34.0, 44.0, 0.0, 0.0]"
+              },
+              "kind": "changed",
+              "detectedAt": "2026-09-27T21:58:53.977746Z",
+              "isHotfix": true,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "champion",
+                  "slug": "elise",
+                  "name": "Elise",
+                  "known": true,
+                  "names": {
+                    "zh-tw": "Elise",
+                    "zh-cn": "Elise",
+                    "ja-jp": "Elise",
+                    "ko-kr": "Elise"
+                  },
+                  "href": "/champions/elise"
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [
+                {
+                  "label": "abilities.R.effect_amounts.Effect2Amount",
+                  "before": "[0.0, 12.0, 22.0, 32.0, 42.0, 0.0, 0.0]",
+                  "after": "[0.0, 14.0, 24.0, 34.0, 44.0, 0.0, 0.0]"
+                }
+              ],
+              "labels": [
+                "abilities.R.effect_amounts.Effect2Amount"
+              ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            },
+            {
+              "subject": {
+                "en": "Fiora",
+                "zh-tw": "Fiora",
+                "zh-cn": "Fiora",
+                "ja-jp": "Fiora",
+                "ko-kr": "Fiora"
+              },
+              "text": {
+                "en": "abilities.R.coefficients.coefficient1: 0.6 → 0.7; base_stats.healthPerLevel: 99.0 → 105.0"
+              },
+              "kind": "changed",
+              "detectedAt": "2026-09-27T21:58:53.977746Z",
+              "isHotfix": true,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "champion",
+                  "slug": "fiora",
+                  "name": "Fiora",
+                  "known": true,
+                  "names": {
+                    "zh-tw": "Fiora",
+                    "zh-cn": "Fiora",
+                    "ja-jp": "Fiora",
+                    "ko-kr": "Fiora"
+                  },
+                  "href": "/champions/fiora"
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [
+                {
+                  "label": "abilities.R.coefficients.coefficient1",
+                  "before": "0.6",
+                  "after": "0.7"
+                },
+                {
+                  "label": "base_stats.healthPerLevel",
+                  "before": "99.0",
+                  "after": "105.0"
+                }
+              ],
+              "labels": [
+                "abilities.R.coefficients.coefficient1",
+                "base_stats.healthPerLevel"
+              ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            },
+            {
+              "subject": {
+                "en": "Kha'Zix",
+                "zh-tw": "Kha'Zix",
+                "zh-cn": "Kha'Zix",
+                "ja-jp": "Kha'Zix",
+                "ko-kr": "Kha'Zix"
+              },
+              "text": {
+                "en": "abilities.W.effect_amounts.Effect4Amount: [2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0] → [2.25, 2.25, 2.25, 2.25, 2.25, 2.25, 2.25]; abilities.W.effect_amounts.Effect6Amount: [2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0] → [2.25, 2.25, 2.25, 2.25, 2.25, 2.25, 2.25]"
+              },
+              "kind": "changed",
+              "detectedAt": "2026-09-27T21:58:53.977746Z",
+              "isHotfix": true,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "champion",
+                  "slug": "khazix",
+                  "name": "Kha'Zix",
+                  "known": true,
+                  "names": {
+                    "zh-tw": "Kha'Zix",
+                    "zh-cn": "Kha'Zix",
+                    "ja-jp": "Kha'Zix",
+                    "ko-kr": "Kha'Zix"
+                  },
+                  "href": "/champions/khazix"
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [
+                {
+                  "label": "abilities.W.effect_amounts.Effect4Amount",
+                  "before": "[2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0]",
+                  "after": "[2.25, 2.25, 2.25, 2.25, 2.25, 2.25, 2.25]"
+                },
+                {
+                  "label": "abilities.W.effect_amounts.Effect6Amount",
+                  "before": "[2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0]",
+                  "after": "[2.25, 2.25, 2.25, 2.25, 2.25, 2.25, 2.25]"
+                }
+              ],
+              "labels": [
+                "abilities.W.effect_amounts.Effect4Amount",
+                "abilities.W.effect_amounts.Effect6Amount"
+              ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            },
+            {
+              "subject": {
+                "en": "Lillia",
+                "zh-tw": "Lillia",
+                "zh-cn": "Lillia",
+                "ja-jp": "Lillia",
+                "ko-kr": "Lillia"
+              },
+              "text": {
+                "en": "base_stats.armor: 22.0 → 24.0"
+              },
+              "kind": "changed",
+              "detectedAt": "2026-09-27T21:58:53.977746Z",
+              "isHotfix": true,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "champion",
+                  "slug": "lillia",
+                  "name": "Lillia",
+                  "known": true,
+                  "names": {
+                    "zh-tw": "Lillia",
+                    "zh-cn": "Lillia",
+                    "ja-jp": "Lillia",
+                    "ko-kr": "Lillia"
+                  },
+                  "href": "/champions/lillia"
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [
+                {
+                  "label": "base_stats.armor",
+                  "before": "22.0",
+                  "after": "24.0"
+                }
+              ],
+              "labels": [
+                "base_stats.armor"
+              ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            },
+            {
+              "subject": {
+                "en": "Nocturne",
+                "zh-tw": "Nocturne",
+                "zh-cn": "Nocturne",
+                "ja-jp": "Nocturne",
+                "ko-kr": "Nocturne"
+              },
+              "text": {
+                "en": "abilities.R.cooldown_coefficients: [140.0, 115.0, 90.0, 90.0, 90.0, 90.0] → [160.0, 130.0, 100.0, 100.0, 100.0, 100.0]"
+              },
+              "kind": "changed",
+              "detectedAt": "2026-09-27T21:58:53.977746Z",
+              "isHotfix": true,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "champion",
+                  "slug": "nocturne",
+                  "name": "Nocturne",
+                  "known": true,
+                  "names": {
+                    "zh-tw": "Nocturne",
+                    "zh-cn": "Nocturne",
+                    "ja-jp": "Nocturne",
+                    "ko-kr": "Nocturne"
+                  },
+                  "href": "/champions/nocturne"
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [
+                {
+                  "label": "abilities.R.cooldown_coefficients",
+                  "before": "[140.0, 115.0, 90.0, 90.0, 90.0, 90.0]",
+                  "after": "[160.0, 130.0, 100.0, 100.0, 100.0, 100.0]"
+                }
+              ],
+              "labels": [
+                "abilities.R.cooldown_coefficients"
+              ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            },
+            {
+              "subject": {
+                "en": "Ryze",
+                "zh-tw": "Ryze",
+                "zh-cn": "Ryze",
+                "ja-jp": "Ryze",
+                "ko-kr": "Ryze"
+              },
+              "text": {
+                "en": "abilities.E.cost_coefficients: [35.0, 45.0, 55.0, 65.0, 75.0, 85.0] → [40.0, 50.0, 60.0, 70.0, 80.0, 90.0]; base_stats.armorPerLevel: 4.199999809265137 → 4.699999809265137"
+              },
+              "kind": "changed",
+              "detectedAt": "2026-09-27T21:58:53.977746Z",
+              "isHotfix": true,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "champion",
+                  "slug": "ryze",
+                  "name": "Ryze",
+                  "known": true,
+                  "names": {
+                    "zh-tw": "Ryze",
+                    "zh-cn": "Ryze",
+                    "ja-jp": "Ryze",
+                    "ko-kr": "Ryze"
+                  },
+                  "href": "/champions/ryze"
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [
+                {
+                  "label": "abilities.E.cost_coefficients",
+                  "before": "[35.0, 45.0, 55.0, 65.0, 75.0, 85.0]",
+                  "after": "[40.0, 50.0, 60.0, 70.0, 80.0, 90.0]"
+                },
+                {
+                  "label": "base_stats.armorPerLevel",
+                  "before": "4.199999809265137",
+                  "after": "4.699999809265137"
+                }
+              ],
+              "labels": [
+                "abilities.E.cost_coefficients",
+                "base_stats.armorPerLevel"
+              ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            },
+            {
+              "subject": {
+                "en": "Vi",
+                "zh-tw": "Vi",
+                "zh-cn": "Vi",
+                "ja-jp": "Vi",
+                "ko-kr": "Vi"
+              },
+              "text": {
+                "en": "base_stats.attackDamage: 63.0 → 61.0; base_stats.attackDamagePerLevel: 3.5 → 3.9000000953674316"
+              },
+              "kind": "changed",
+              "detectedAt": "2026-09-27T21:58:53.977746Z",
+              "isHotfix": true,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "champion",
+                  "slug": "vi",
+                  "name": "Vi",
+                  "known": true,
+                  "names": {
+                    "zh-tw": "Vi",
+                    "zh-cn": "Vi",
+                    "ja-jp": "Vi",
+                    "ko-kr": "Vi"
+                  },
+                  "href": "/champions/vi"
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [
+                {
+                  "label": "base_stats.attackDamage",
+                  "before": "63.0",
+                  "after": "61.0"
+                },
+                {
+                  "label": "base_stats.attackDamagePerLevel",
+                  "before": "3.5",
+                  "after": "3.9000000953674316"
+                }
+              ],
+              "labels": [
+                "base_stats.attackDamage",
+                "base_stats.attackDamagePerLevel"
+              ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "new_items",
+          "title": "New Items",
+          "changes": [
+            {
+              "subject": {
+                "en": "Cloak and Dagger",
+                "zh-tw": "Cloak and Dagger",
+                "zh-cn": "Cloak and Dagger",
+                "ja-jp": "Cloak and Dagger",
+                "ko-kr": "Cloak and Dagger"
+              },
+              "text": {
+                "en": "Added in the CommunityDragon snapshot."
+              },
+              "kind": "added",
+              "detectedAt": "2026-09-27T21:58:53.977746Z",
+              "isHotfix": false,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "item",
+                  "slug": "cloak-and-dagger",
+                  "name": "Cloak and Dagger",
+                  "known": true,
+                  "names": {
+                    "zh-tw": "Cloak and Dagger",
+                    "zh-cn": "Cloak and Dagger",
+                    "ja-jp": "Cloak and Dagger",
+                    "ko-kr": "Cloak and Dagger"
+                  },
+                  "href": "/items/773162"
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [],
+              "labels": [],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            },
+            {
+              "subject": {
+                "en": "Moonflair Spellblade",
+                "zh-tw": "Moonflair Spellblade",
+                "zh-cn": "Moonflair Spellblade",
+                "ja-jp": "Moonflair Spellblade",
+                "ko-kr": "Moonflair Spellblade"
+              },
+              "text": {
+                "en": "Added in the CommunityDragon snapshot."
+              },
+              "kind": "added",
+              "detectedAt": "2026-09-27T21:58:53.977746Z",
+              "isHotfix": false,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "item",
+                  "slug": "moonflair-spellblade",
+                  "name": "Moonflair Spellblade",
+                  "known": true,
+                  "names": {
+                    "zh-tw": "Moonflair Spellblade",
+                    "zh-cn": "Moonflair Spellblade",
+                    "ja-jp": "Moonflair Spellblade",
+                    "ko-kr": "Moonflair Spellblade"
+                  },
+                  "href": "/items/773161"
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [],
+              "labels": [],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            },
+            {
+              "subject": {
+                "en": "Runic Compass",
+                "zh-tw": "Runic Compass",
+                "zh-cn": "Runic Compass",
+                "ja-jp": "Runic Compass",
+                "ko-kr": "Runic Compass"
+              },
+              "text": {
+                "en": "description: 100 Health 50 Base Mana Regen 5 Gold Per 10 Seconds Support Quest Earn 0 gold from this item to transform it into Bounty of Worlds . Shared Riches (0s, max 0 charges) While near an ally champion, damage enemy champions or kill minions to gain gold. Active (3 charges) Places an Invisible Stealth Ward that grants vision. → 60 Health 75 Base Mana Regen 5 Gold Per 10 Seconds Support Quest Earn 0 gold from this item to transform it into Bounty of Worlds . Shared Riches (0s, max 0 charges) While near an ally champion, damage enemy champions or kill minions to gain gold. Active (3 charges) Places an Invisible Stealth Ward that grants vision."
+              },
+              "kind": "changed",
+              "detectedAt": "2026-09-27T21:58:53.977746Z",
+              "isHotfix": true,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "item",
+                  "slug": "runic-compass",
+                  "name": "Runic Compass",
+                  "known": false,
+                  "names": {
+                    "zh-tw": "Runic Compass",
+                    "zh-cn": "Runic Compass",
+                    "ja-jp": "Runic Compass",
+                    "ko-kr": "Runic Compass"
+                  }
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [
+                {
+                  "label": "description",
+                  "before": "100 Health 50 Base Mana Regen 5 Gold Per 10 Seconds Support Quest Earn 0 gold from this item to transform it into Bounty of Worlds . Shared Riches (0s, max 0 charges) While near an ally champion, damage enemy champions or kill minions to gain gold. Active (3 charges) Places an Invisible Stealth Ward that grants vision.",
+                  "after": "60 Health 75 Base Mana Regen 5 Gold Per 10 Seconds Support Quest Earn 0 gold from this item to transform it into Bounty of Worlds . Shared Riches (0s, max 0 charges) While near an ally champion, damage enemy champions or kill minions to gain gold. Active (3 charges) Places an Invisible Stealth Ward that grants vision."
+                }
+              ],
+              "labels": [
+                "description"
+              ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            },
+            {
+              "subject": {
+                "en": "Zz'Rot Portal",
+                "zh-tw": "Zz'Rot Portal",
+                "zh-cn": "Zz'Rot Portal",
+                "ja-jp": "Zz'Rot Portal",
+                "ko-kr": "Zz'Rot Portal"
+              },
+              "text": {
+                "en": "description: 50 Armor 50 Magic Resist 5 Health Regen per 5 seconds Point Runner: Grants +30 of your resistances. → 50 Armor 50 Magic Resist 5 Health Regen per 5 seconds Point Runner: Standing near turrets or Void Gates grants up to 30% Move Speed that builds up over 2 seconds. Active 150s Spawn a Void Gate at the target location for 150 seconds. Every 4 seconds the gate spawns a volatile Voidspawn that travels down the nearest lane."
+              },
+              "kind": "changed",
+              "detectedAt": "2026-09-27T21:58:53.977746Z",
+              "isHotfix": true,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "item",
+                  "slug": "zz-rot-portal",
+                  "name": "Zz'Rot Portal",
+                  "known": true,
+                  "names": {
+                    "zh-tw": "Zz'Rot Portal",
+                    "zh-cn": "Zz'Rot Portal",
+                    "ja-jp": "Zz'Rot Portal",
+                    "ko-kr": "Zz'Rot Portal"
+                  },
+                  "href": "/items/773512"
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [
+                {
+                  "label": "description",
+                  "before": "50 Armor 50 Magic Resist 5 Health Regen per 5 seconds Point Runner: Grants +30 of your resistances.",
+                  "after": "50 Armor 50 Magic Resist 5 Health Regen per 5 seconds Point Runner: Standing near turrets or Void Gates grants up to 30% Move Speed that builds up over 2 seconds. Active 150s Spawn a Void Gate at the target location for 150 seconds. Every 4 seconds the gate spawns a volatile Voidspawn that travels down the nearest lane."
+                }
+              ],
+              "labels": [
+                "description"
+              ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "totalChanges": 17,
+        "byKind": {
+          "changed": 13,
+          "added": 4
+        },
+        "byEntityType": {
+          "augment": 4,
+          "champion": 9,
+          "item": 4
+        },
+        "byLabel": {},
+        "damageRelevant": 0
+      }
     },
     {
       "version": "26.18",

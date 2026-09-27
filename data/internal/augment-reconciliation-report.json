@@ -44,11 +44,11 @@
       "conflict"
     ],
     "byStatus": {
-      "confirmed_live": 209,
+      "confirmed_live": 211,
       "candidate_registry_present": 1,
       "disabled": 10,
       "removed": 42,
-      "unverified_legacy": 16,
+      "unverified_legacy": 14,
       "conflict": 0
     },
     "conflicts": [],
@@ -1799,7 +1799,7 @@
     }
   ],
   "unverifiedLegacy": {
-    "count": 16,
+    "count": 14,
     "augments": [
       {
         "slug": "adaptive-ward",
@@ -2078,52 +2078,6 @@
         }
       },
       {
-        "slug": "overloaded",
-        "augmentId": null,
-        "name": "Overloaded",
-        "signals": {
-          "cdragon_registry": {
-            "present": false,
-            "augmentId": null,
-            "definitionPlaceholder": false
-          },
-          "kiwi": {
-            "present": false,
-            "keys": [],
-            "tokens": []
-          },
-          "wiki": {
-            "present": false,
-            "status": "absent",
-            "availabilityNotes": [],
-            "hasDescription": false,
-            "hasNotes": false,
-            "wikiFetchedAt": null
-          },
-          "tencent": {
-            "status": null
-          },
-          "telemetry": {
-            "status": null
-          },
-          "cdragon_diff": {
-            "removed": false
-          },
-          "tombstone": {
-            "removed": false
-          },
-          "existing_catalog": {
-            "slug": "overloaded",
-            "lifecycle": "removed"
-          },
-          "resolution": {
-            "liveSources": [],
-            "disabledSources": [],
-            "removedSources": []
-          }
-        }
-      },
-      {
         "slug": "pin-cushion",
         "augmentId": null,
         "name": "Pin Cushion",
@@ -2344,52 +2298,6 @@
           },
           "existing_catalog": {
             "slug": "squishy-slappy-grab",
-            "lifecycle": "removed"
-          },
-          "resolution": {
-            "liveSources": [],
-            "disabledSources": [],
-            "removedSources": []
-          }
-        }
-      },
-      {
-        "slug": "surge-field",
-        "augmentId": null,
-        "name": "Surge Field",
-        "signals": {
-          "cdragon_registry": {
-            "present": false,
-            "augmentId": null,
-            "definitionPlaceholder": false
-          },
-          "kiwi": {
-            "present": false,
-            "keys": [],
-            "tokens": []
-          },
-          "wiki": {
-            "present": false,
-            "status": "absent",
-            "availabilityNotes": [],
-            "hasDescription": false,
-            "hasNotes": false,
-            "wikiFetchedAt": null
-          },
-          "tencent": {
-            "status": null
-          },
-          "telemetry": {
-            "status": null
-          },
-          "cdragon_diff": {
-            "removed": false
-          },
-          "tombstone": {
-            "removed": false
-          },
-          "existing_catalog": {
-            "slug": "surge-field",
             "lifecycle": "removed"
           },
           "resolution": {
