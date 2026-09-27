@@ -131,9 +131,16 @@ class BatchValidation(unittest.TestCase):
         # every rate left as a fraction
         self.bad(batch(champ_augs=(aug(win_rate_pct=0.55, games=None, wins=None, win_rate_semantics="unknown"),),
                        champ_wr=0.52, glob=glob(0.52, 0.2)))
-        # only the pick rates left as fractions: caught per field
-        self.bad(batch(glob=glob(52.0, 0.2)))
+        # only the win rates left as fractions: caught per field
+        self.bad(batch(glob=glob(0.52, 20.0)))
         self.ok(batch(glob=glob(52.0, 20.0)))
+
+    def test_small_pick_shares_are_legitimate(self):
+        # 170 champions sharing 100% of picks: every share is under 1%, and that is fine
+        champs = tuple(NormalizedChampion(f"c{i}", 50.0 + (i % 7), 100 / 170, None, (aug(games=None, wins=None, win_rate_semantics="unknown"),))
+                       for i in range(170))
+        glob = tuple(NormalizedGlobalAugment(f"a{i}", f"A{i}", "gold", "live", 50.0, 0.5) for i in range(1, 201))
+        validate_normalized_batch(NormalizedAramggBatch(batch().observation, glob, champs), confirmed_contract(), now=NOW)
 
     def test_small_batches_skip_the_scale_heuristics(self):
         glob = (NormalizedGlobalAugment("a1", "A1", "gold", "live", 72.0, 20.0),)
@@ -178,6 +185,7 @@ class BatchValidation(unittest.TestCase):
     def test_case16_bad_patch_or_provider(self):
         self.bad(batch(obs=Observation("banana", "2026-09-27T10:00:00Z", "v1")))
         self.bad(batch(obs=Observation("26.19", "2026-09-27T10:00:00Z", "v1", provider="other")))
+        self.bad(batch(obs=Observation(" 26.19 ", "2026-09-27T10:00:00Z", "v1")))
 
     def test_enums_and_types_raise_batch_errors(self):
         self.bad(batch(champ_augs=(aug(rarity="bronze"),)))

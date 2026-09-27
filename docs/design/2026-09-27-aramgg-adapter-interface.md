@@ -273,8 +273,11 @@ Every normalized percentage must:
 
 Provider fractions must be converted exactly once at the adapter boundary.
 Downstream feed builders never guess a scale. Because a forgotten conversion
-still passes the `[0, 100]` range check, the batch is also rejected when every
-rate is `<= 1` or the median win rate is outside 30–70.
+still passes the `[0, 100]` range check, a batch of 20+ rows is also rejected
+when every value of one win-rate field is `<= 1`, or the median win rate is
+outside 30–70. Pick/appearance shares are not checked this way: 170 champions
+sharing 100% legitimately all sit under 1%, so their scale must come from the
+confirmed denominator definitions.
 
 ### Counts
 

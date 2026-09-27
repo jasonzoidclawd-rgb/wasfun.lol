@@ -27,6 +27,7 @@ import gzip
 import json
 import os
 import shutil
+import zlib
 from pathlib import Path
 
 from data_paths import INTERNAL_DATA_DIR
@@ -64,7 +65,9 @@ def readable(path: Path) -> bool:
     try:
         read_snapshot(path)
         return True
-    except (OSError, EOFError, ValueError):
+    except (gzip.BadGzipFile, zlib.error, EOFError, ValueError):
+        # corrupt content only: a transient read error (EIO, EMFILE) propagates
+        # rather than getting a good snapshot deleted by prune
         return False
 
 

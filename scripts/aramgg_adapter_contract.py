@@ -372,18 +372,15 @@ def _parse_observed_at(value: object, now: datetime) -> datetime:
     return parsed
 
 
-def _rate_families(batch: NormalizedAramggBatch) -> dict[str, list[float]]:
-    """Each rate field separately: a conversion forgotten for one field only must still show."""
-    aug_rows = [r for c in batch.champions for r in c.augments]
-    families = {
+def _win_rate_families(batch: NormalizedAramggBatch) -> dict[str, list[float]]:
+    """Each win-rate field separately, so a conversion forgotten for one field
+    still shows. Win rates only: pick/appearance shares can legitimately all be
+    under 1% (170 champions sharing 100%), so their scale can't be inferred."""
+    return {
         "global augment win rate": [r.win_rate_pct for r in batch.global_augments],
-        "global augment pick rate": [r.pick_rate_pct for r in batch.global_augments],
         "champion win rate": [c.win_rate_pct for c in batch.champions],
-        "champion pick rate": [c.pick_rate_pct for c in batch.champions if c.pick_rate_pct is not None],
-        "champion augment win rate": [r.win_rate_pct for r in aug_rows],
-        "champion augment pick rate": [r.pick_rate_pct for r in aug_rows if r.pick_rate_pct is not None],
+        "champion augment win rate": [r.win_rate_pct for c in batch.champions for r in c.augments],
     }
-    return families
 
 
 def validate_normalized_batch(
@@ -402,7 +399,7 @@ def validate_normalized_batch(
     obs = batch.observation
     if obs.provider != "aramgg":
         raise BatchValidationError(f"observation.provider {obs.provider!r} is not 'aramgg'")
-    if not isinstance(obs.patch, str) or not PATCH_RE.match(obs.patch.strip()):
+    if not isinstance(obs.patch, str) or not PATCH_RE.match(obs.patch):
         raise BatchValidationError(f"observation.patch {obs.patch!r} is not a patch like '26.19'")
     _parse_observed_at(obs.observed_at, now)
     if obs.data_version is not None and (not isinstance(obs.data_version, str) or not obs.data_version.strip()):
@@ -485,7 +482,7 @@ def validate_normalized_batch(
 
     # Rates are percentages: a batch whose every rate is <= 1 was not converted
     # from a 0..1 source scale (it would pass the [0,100] range check).
-    for name, values in _rate_families(batch).items():
+    for name, values in _win_rate_families(batch).items():
         if len(values) >= MIN_ROWS_FOR_SCALE_CHECK and max(values) <= 1.0:
             raise BatchValidationError(f"every {name} is <= 1: source fractions were not converted to percentages")
     win_rates = sorted([c.win_rate_pct for c in batch.champions] + list(global_wr.values()))
