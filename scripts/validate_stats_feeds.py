@@ -102,6 +102,10 @@ def check_augment_stats(rep: Report, doc: dict) -> None:
             new_unmatched += identity == "unmatched" or identity.startswith(("ambiguous", "slug-candidate", "alias:rarity"))
     # Rates are percentages. A median win rate far from 50 means a scale error
     # (e.g. 0..1 fractions), not a real meta.
+    live_pr = [r["pickRate"] for r in doc.get("rows", [])
+               if r.get("availability") == "live" and isinstance(r.get("pickRate"), (int, float))]
+    if len(live_pr) >= 20 and max(live_pr) <= 1.0:
+        rep.err("augment-stats-feed: every live pickRate is <= 1: a 0..1 scale, not percentages")
     live_wr = sorted(r["winRate"] for r in doc.get("rows", [])
                      if r.get("availability") == "live" and isinstance(r.get("winRate"), (int, float)))
     if live_wr and not 30 <= live_wr[len(live_wr) // 2] <= 70:
@@ -117,6 +121,7 @@ def check_augment_stats(rep: Report, doc: dict) -> None:
 def check_champion_builds(rep: Report, doc: dict) -> None:
     _common(rep, "champion-build-feed", doc)
     champions = doc.get("champions", {})
+    empty: list[str] = []
     if len(champions) < MIN_CHAMPIONS:
         rep.err(f"champion-build-feed: {len(champions)} champions < {MIN_CHAMPIONS}")
     for slug, champ in champions.items():
@@ -128,8 +133,9 @@ def check_champion_builds(rep: Report, doc: dict) -> None:
         if champ.get("pickRate") is not None:
             _rate(rep, where, champ["pickRate"])
         if not champ.get("augments"):
-            rep.err(f"{where}: no augment rows (empty or unparsed augment section)")
+            empty.append(slug)
         pairs = set()
+        ids = set()
         for row in champ.get("augments", []):
             if row.get("rarity") not in RARITIES:
                 rep.err(f"{where}: augment rarity {row.get('rarity')!r}")
@@ -139,6 +145,10 @@ def check_champion_builds(rep: Report, doc: dict) -> None:
             if key in pairs:
                 rep.err(f"{where}: duplicate augment row {key}")
             pairs.add(key)
+            if row.get("augmentId"):
+                if row["augmentId"] in ids:
+                    rep.err(f"{where}: two augment rows resolve to {row['augmentId']}")
+                ids.add(row["augmentId"])
         for row in champ.get("history", []):
             _rate(rep, f"{where} history {row.get('snapshot')}", row.get("winRate"))
             _rate(rep, f"{where} history {row.get('snapshot')}", row.get("pickRate"))
@@ -163,6 +173,16 @@ def check_champion_builds(rep: Report, doc: dict) -> None:
         rep.err(f"champion-build-feed: champion pick rates sum to {pick_sum:.1f}%, not 1000%; the confirmed unit no longer holds")
     if not doc.get("dataDate"):
         rep.err("champion-build-feed: missing the provider's dataDate")
+    # A new champion can have no listed augments yet; many empty pages mean the parse broke.
+    if len(empty) > max(2, len(champions) // 20):
+        rep.err(f"champion-build-feed: {len(empty)} champions with no augment rows (parse failure?): {empty[:10]}")
+    elif empty:
+        rep.warn(f"champion-build-feed: no augment rows for {empty}")
+    aug_rows = [r for c in champions.values() for r in c.get("augments", [])]
+    for field in ("appearanceRate", "winRate"):
+        values = [r[field] for r in aug_rows if isinstance(r.get(field), (int, float))]
+        if len(values) >= 20 and max(values) <= 1.0:
+            rep.err(f"champion-build-feed: every augments[].{field} is <= 1: a 0..1 scale, not percentages")
     seen_patches = doc.get("patchesSeen", {})
     if len(seen_patches) > 1:
         rep.warn(f"champion-build-feed: champion pages disagree on the patch: {seen_patches}")
@@ -207,7 +227,7 @@ def check_snapshots(rep: Report, snap_dir: Path) -> None:
         except (OSError, EOFError, ValueError):
             # Not an error: this run's snapshot step rewrites it. Failing here
             # would stop the lane before it can repair the file.
-            rep.warn(f"snapshot {path.parent.name}/{path.name}: unreadable, will be rewritten")
+            rep.warn(f"snapshot {path.parent.name}/{path.name}: unreadable; the snapshot step rewrites today's, prune deletes older ones")
             continue
         if doc.get("snapshotDate") != path.parent.name or not doc.get("patch"):
             rep.err(f"snapshot {path.parent.name}/{path.name}: bad snapshotDate or patch")

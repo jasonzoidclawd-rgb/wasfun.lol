@@ -18,9 +18,9 @@ afterEach(() => {
 
 describe("augment stats", () => {
   it("joins today's feed with the previous day's snapshot, and only then draws a 24H change", () => {
-    const today = { patch: "26.19", rows: [{ augmentId: "A", winRate: 55.2, pickRate: 10, availability: "live" }, { augmentId: "B", winRate: 50, pickRate: 5, availability: "live" }] };
-    const prev = { patch: "26.19", rows: [{ augmentId: "A", winRate: 54.0, pickRate: 10.4, availability: "live" }] };
-    const s = buildAugmentStats(today, prev);
+    const today = { patch: "26.19", dataDate: "2026-09-25", rows: [{ augmentId: "A", winRate: 55.2, pickRate: 10, availability: "live" }, { augmentId: "B", winRate: 50, pickRate: 5, availability: "live" }] };
+    const prev = { patch: "26.19", dataDate: "2026-09-24", rows: [{ augmentId: "A", winRate: 54.0, pickRate: 10.4, availability: "live" }] };
+    const s = buildAugmentStats(today, prev, "2026-09-22T18:00:00Z");
     expect(s.byId.get("A")).toEqual({ wr: 55.2, pr: 10, wrDay: 1.2, prDay: -0.4 });
     expect(s.byId.get("B")).toEqual({ wr: 50, pr: 5, wrDay: null, prDay: null });
     expect(buildAugmentStats(today, null).byId.get("A")?.wrDay).toBeNull();
@@ -35,6 +35,8 @@ describe("augment stats", () => {
     const later = { ...today, dataDate: "2026-09-25" };
     const before = { ...prev, dataDate: "2026-09-24" };
     expect(buildAugmentStats(later, before, "2026-09-22T18:00:00Z").byId.get("A")?.wrDay).toBe(-6);
+    // no release date on record: whether the days straddle it is unknown, so none is drawn
+    expect(buildAugmentStats(later, before).byId.get("A")?.wrDay).toBeNull();
   });
 
   it("draws no 24H change across a patch boundary, and shows no rate for a row the source retired", () => {

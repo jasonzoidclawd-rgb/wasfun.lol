@@ -60,7 +60,7 @@ export function changeFor(c: FeedChampion | undefined, feed: Pick<BuildFeed, "pa
   // compare two snapshots a day apart: the latest row and the one before it
   const latest = history[0]?.winRate ?? null;
   // never across a patch release: both snapshots must sit on the same side of it
-  const sameSide = !start || patchDataState(latestDate, start).predates === patchDataState(yesterday, start).predates;
+  const sameSide = !!start && patchDataState(latestDate, start).predates === patchDataState(yesterday, start).predates;
   const day = dayRow && latest != null && sameSide ? round1(latest - (dayRow.winRate as number)) : null;
 
   return { sincePatch, fromPatch: previous?.patch ?? null, day };

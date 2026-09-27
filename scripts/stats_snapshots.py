@@ -114,11 +114,20 @@ def index(snap_dir: Path = SNAPSHOT_DIR) -> dict[str, dict[str, str]]:
 
 
 def prune(snap_dir: Path = SNAPSHOT_DIR, keep: int = KEEP_PATCHES) -> list[str]:
-    """Delete days whose snapshots all belong to patches older than the newest `keep`."""
+    """Delete days whose snapshots all belong to patches older than the newest `keep`.
+    Unreadable files are deleted too: take_snapshot has already rewritten today's,
+    so any left are from past days and can never be repaired."""
+    removed = []
+    if snap_dir.exists():
+        for path in sorted(snap_dir.glob("*/*.json.gz")):
+            if not readable(path):
+                path.unlink()
+                removed.append(str(path.relative_to(snap_dir)))
+        for day in [p for p in snap_dir.iterdir() if p.is_dir() and not any(p.iterdir())]:
+            day.rmdir()
     idx = index(snap_dir)
     patches = sorted({p for feeds in idx.values() for p in feeds.values()}, key=patch_key)
     kept = set(patches[-keep:])
-    removed = []
     for day, feeds in idx.items():
         if not set(feeds.values()) & kept:
             shutil.rmtree(snap_dir / day)

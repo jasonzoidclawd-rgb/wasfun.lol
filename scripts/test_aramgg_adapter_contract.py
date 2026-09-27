@@ -95,6 +95,19 @@ class ContractReadiness(unittest.TestCase):
         c = replace(c, endpoints=c.endpoints + (AramggEndpointContract("version"),))
         self.assertIn("endpoints[version] (declared twice)", contract_missing_fields(c))
 
+    def test_cache_ttl_none_or_non_negative(self):
+        ok = replace(confirmed_contract().rights, cache_ttl_seconds="none")
+        validate_contract_for_ingest(replace(confirmed_contract(), rights=ok))
+        for bad in (-5, math.inf):
+            with self.subTest(ttl=bad), self.assertRaises(ContractError):
+                validate_contract_for_ingest(replace(confirmed_contract(), rights=replace(ok, cache_ttl_seconds=bad)))
+
+    def test_infinite_credits_rejected(self):
+        c = confirmed_contract()
+        bad = replace(c.endpoints[0], credits_per_request=math.inf)
+        with self.assertRaises(ContractError):
+            validate_contract_for_ingest(replace(c, endpoints=(bad,) + c.endpoints[1:]))
+
     def test_missing_right_blocks_all_ingest(self):
         rights = replace(confirmed_contract().rights, historical_snapshots_allowed=False)
         with self.assertRaises(ContractError):
@@ -113,10 +126,24 @@ class BatchValidation(unittest.TestCase):
         self.ok(batch())
 
     def test_case7_unconverted_fractions_rejected(self):
-        glob = (NormalizedGlobalAugment("a1", "A1", "gold", "live", 0.52, 0.2),
-                NormalizedGlobalAugment("a2", "A2", "silver", "live", 0.49, 0.3))
+        def glob(wr, pr):
+            return tuple(NormalizedGlobalAugment(f"a{i}", f"A{i}", "gold", "live", wr, pr) for i in range(1, 26))
+        # every rate left as a fraction
         self.bad(batch(champ_augs=(aug(win_rate_pct=0.55, games=None, wins=None, win_rate_semantics="unknown"),),
-                       champ_wr=0.52, glob=glob))
+                       champ_wr=0.52, glob=glob(0.52, 0.2)))
+        # only the pick rates left as fractions: caught per field
+        self.bad(batch(glob=glob(52.0, 0.2)))
+        self.ok(batch(glob=glob(52.0, 20.0)))
+
+    def test_small_batches_skip_the_scale_heuristics(self):
+        glob = (NormalizedGlobalAugment("a1", "A1", "gold", "live", 72.0, 20.0),)
+        self.ok(batch(champ_wr=74.0, champ_augs=(aug(win_rate_pct=73.0, wins=730),), glob=glob))
+
+    def test_stale_observation_rejected(self):
+        self.bad(batch(obs=Observation("26.19", "2026-09-01T10:00:00Z", "v1")))
+
+    def test_hotfix_patch_numbers_accepted(self):
+        self.ok(batch(obs=Observation("26.19.1", "2026-09-27T10:00:00Z", "v1")))
 
     def test_case8_champion_without_augments_and_empty_batch(self):
         self.bad(batch(champ_augs=()))

@@ -49,11 +49,21 @@ class Snapshots(Lane):
         rep = validate_stats_feeds.validate(self.dir)
         self.assertEqual(rep.errors, [])
         self.assertTrue(any("unreadable" in w for w in rep.warnings))
-        self.assertEqual(stats_snapshots.prune(snaps), [])
+        # the lane's order: snapshot (rewrites today's torn file), then prune
         written = stats_snapshots.take_snapshot("2026-09-21", data_dir=self.dir, snap_dir=snaps)
         self.assertIn("2026-09-21/augment-stats-feed.json.gz", written)
+        self.assertEqual(stats_snapshots.prune(snaps), [])
         self.assertEqual(stats_snapshots.read_snapshot(day / "augment-stats-feed.json.gz")["patch"], self.doc(FEEDS[0])["patch"])
         self.assertEqual(list(day.glob("*.tmp")), [])
+
+    def test_prune_deletes_unrepairable_past_day_files(self):
+        snaps = self.dir / "stats-snapshots"
+        old = snaps / "2026-09-01"
+        old.mkdir(parents=True)
+        (old / "augment-stats-feed.json.gz").write_bytes(b"\x1f\x8b broken")
+        removed = stats_snapshots.prune(snaps)
+        self.assertIn("2026-09-01/augment-stats-feed.json.gz", removed)
+        self.assertFalse(old.exists())
 
     def test_failed_write_leaves_no_file(self):
         snaps = self.dir / "stats-snapshots"
@@ -89,11 +99,40 @@ class FeedChecks(Lane):
         self.write("augment-stats-feed.json", doc)
         self.assertTrue(any("second live row" in e for e in self.errors()))
 
-    def test_champion_with_no_augment_rows(self):
+    def test_champions_with_no_augment_rows(self):
         doc = self.doc("champion-build-feed.json")
         doc["champions"]["yasuo"]["augments"] = []
         self.write("champion-build-feed.json", doc)
-        self.assertTrue(any("yasuo" in e and "no augment rows" in e for e in self.errors()))
+        # one (a brand-new champion, say) is a warning, not a lane freeze
+        rep = validate_stats_feeds.validate(self.dir)
+        self.assertEqual(rep.errors, [])
+        self.assertTrue(any("yasuo" in w for w in rep.warnings))
+        for slug in list(doc["champions"])[:20]:
+            doc["champions"][slug]["augments"] = []
+        self.write("champion-build-feed.json", doc)
+        self.assertTrue(any("no augment rows" in e for e in self.errors()))
+
+    def test_two_champion_rows_for_one_augment(self):
+        doc = self.doc("champion-build-feed.json")
+        rows = doc["champions"]["yasuo"]["augments"]
+        rows.append({**copy.deepcopy(rows[0]), "sourceSlug": rows[0]["sourceSlug"] + "-2", "rarity": "silver"})
+        self.write("champion-build-feed.json", doc)
+        self.assertTrue(any("two augment rows resolve" in e for e in self.errors()))
+
+    def test_appearance_rates_in_the_wrong_scale(self):
+        doc = self.doc("champion-build-feed.json")
+        for champ in doc["champions"].values():
+            for r in champ["augments"]:
+                r["appearanceRate"] = round(r["appearanceRate"] / 100, 4)
+        self.write("champion-build-feed.json", doc)
+        self.assertTrue(any("appearanceRate is <= 1" in e for e in self.errors()))
+
+    def test_pick_rates_in_the_wrong_scale(self):
+        doc = self.doc("augment-stats-feed.json")
+        for r in doc["rows"]:
+            r["pickRate"] = round(r["pickRate"] / 100, 4)
+        self.write("augment-stats-feed.json", doc)
+        self.assertTrue(any("pickRate is <= 1" in e for e in self.errors()))
 
     def test_rates_in_the_wrong_scale(self):
         doc = self.doc("augment-stats-feed.json")

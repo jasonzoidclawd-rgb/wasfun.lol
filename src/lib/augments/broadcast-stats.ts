@@ -80,8 +80,9 @@ const dayBefore = (day: string) => new Date(Date.parse(`${day}T00:00:00Z`) - 864
  * measurements must also fall on the same side of it.
  */
 export function buildAugmentStats(feed: StatsFeed, previous: StatsFeed | null, patchStart?: string): AugmentStats {
+  // No release date or no measurement dates: whether the two days straddle the release is unknown, so no 24H.
   const sameSide =
-    !previous?.dataDate || !feed.dataDate || !patchStart ||
+    !!previous?.dataDate && !!feed.dataDate && !!patchStart &&
     patchDataState(previous.dataDate, patchStart).predates === patchDataState(feed.dataDate, patchStart).predates;
   const samePatch = !!previous && !!feed.patch && previous.patch === feed.patch && sameSide;
   const prev = new Map((samePatch ? previous!.rows : []).filter((r) => r.augmentId).map((r) => [r.augmentId as string, r]));

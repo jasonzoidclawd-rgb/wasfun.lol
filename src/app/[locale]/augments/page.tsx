@@ -7,7 +7,8 @@ import { readPatchClocks } from "@/lib/data/clocks";
 import { readAugmentsFile } from "@/lib/data/read-public-file";
 import { isConfirmedLive, isDisabled } from "@/lib/augments/availability";
 import { loadAugmentStats, loadChanges } from "@/lib/augments/broadcast-stats";
-import { loadPatchState } from "@/lib/score/pack";
+import { patchDataState } from "@/lib/score/movers";
+import { patchStartOf } from "@/lib/data/patch-start";
 import { localizedDescription, localizedName, type LocalizedDescriptionRecord, type LocalizedNameRecord } from "@/lib/i18n/localized-name";
 import type { Locale } from "@/i18n/routing";
 import { languageAlternates, localizedUrl } from "@/lib/site";
@@ -101,7 +102,8 @@ export default async function AugmentsPage({
 
   const liveCount = rows.filter((r) => r.status === "live").length;
   const tHome = await getTranslations("home");
-  const predates = stats ? loadPatchState().predates : false;
+  // Same rule as Home: were these rates measured before the live patch (whose changes the badges show)?
+  const predates = !!stats?.dataDate && !!patch && patchDataState(stats.dataDate, patchStartOf(patch)).predates;
   const statsDate = stats?.dataDate
     ? new Date(`${stats.dataDate}T12:00:00Z`).toLocaleDateString(locale, { month: "short", day: "numeric", timeZone: "UTC" })
     : null;

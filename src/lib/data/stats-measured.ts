@@ -14,3 +14,8 @@ export function readStatsMeasuredOn(): string | null {
     return null;
   }
 }
+
+/** The server's clock when a page is rendered (at build time for prerendered pages). */
+export function serverRenderTime(): number {
+  return Date.now();
+}

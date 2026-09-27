@@ -8,7 +8,6 @@ import { ChampionHistoryLine } from "@/components/member/ChampionHistoryLine";
 import { PlanTabMeta } from "@/components/champion-plans/PlanTabMeta";
 import { loadChampionChanges } from "@/lib/champions/broadcast-rows";
 import { hasPickRateCoverage } from "@/lib/champions/pick-rate-coverage";
-import { readPatchClocks } from "@/lib/data/clocks";
 import { localizedName, type LocalizedNameRecord } from "@/lib/i18n/localized-name";
 import { memberExtrasEnabled } from "@/lib/plans/flags";
 import { loadChampionHistory, loadChampionLetters, loadPatchState } from "@/lib/score/pack";
@@ -64,7 +63,6 @@ export async function ChampionHeader({
   const changes = loadChampionChanges().get(slug) ?? null;
   const kitLabel = (k: string) => (KIT_TAGS.has(k) ? tb(`kitTag.${k}`) : k);
   const roleLabel = (r: string) => (ROLES.has(r) ? tf(r) : r);
-  const clocks = await readPatchClocks();
   const measuredOn = readStatsMeasuredOn();
   const statsDate = measuredOn ? new Date(`${measuredOn}T12:00:00Z`).toLocaleDateString(locale, { month: "short", day: "numeric", timeZone: "UTC" }) : null;
 

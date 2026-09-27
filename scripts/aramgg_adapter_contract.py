@@ -53,7 +53,8 @@ class AramggRightsContract:
     derived_statistics_allowed: bool | None = None
     historical_snapshots_allowed: bool | None = None
     required_attribution: str | None = None
-    cache_ttl_seconds: int | None = None
+    # seconds, or the literal "none" when the terms set no TTL
+    cache_ttl_seconds: int | Literal["none"] | None = None
     prohibited_uses: tuple[str, ...] | None = None
     redistribution_terms_reference: str | None = None
     cache_policy: str | None = None
@@ -296,7 +297,7 @@ def validate_contract_for_ingest(contract: AramggApiContract) -> None:
 
     for endpoint in contract.endpoints:
         credits = endpoint.credits_per_request
-        if isinstance(credits, bool) or not isinstance(credits, (int, float)) or credits < 0:
+        if isinstance(credits, bool) or not isinstance(credits, (int, float)) or not math.isfinite(credits) or credits < 0:
             raise ContractError(f"{endpoint.capability}: credits_per_request must be a non-negative number")
         size = endpoint.max_page_size
         if isinstance(size, bool) or not isinstance(size, int) or size < 0:
@@ -305,6 +306,9 @@ def validate_contract_for_ingest(contract: AramggApiContract) -> None:
             raise ContractError(f"{endpoint.capability}: method {endpoint.method!r}")
 
     rights = contract.rights
+    ttl = rights.cache_ttl_seconds
+    if ttl != "none" and (isinstance(ttl, bool) or not isinstance(ttl, int) or ttl < 0):
+        raise ContractError("rights.cache_ttl_seconds must be a non-negative integer or explicitly 'none'")
     if rights.internal_persistent_storage_allowed is not True:
         raise ContractError("production ingest requires permission for internal persistent storage")
     if rights.historical_snapshots_allowed is not True:
@@ -341,9 +345,13 @@ def _validate_id(value: object, where: str) -> None:
         raise BatchValidationError(f"{where}: empty or non-string source id")
 
 
-PATCH_RE = re.compile(r"^\d{1,2}\.\d{1,2}$")
+PATCH_RE = re.compile(r"^\d{1,2}\.\d{1,2}(\.\d{1,3})?$")
 # a stamp this far ahead of the validator's clock cannot be an observation
 MAX_FUTURE_SKEW = timedelta(hours=1)
+# an observation this old must not be promoted as a new refresh
+MAX_OBSERVATION_AGE = timedelta(days=7)
+# the scale heuristics need enough values to be meaningful
+MIN_ROWS_FOR_SCALE_CHECK = 20
 # wins/games must agree with the stated rate to within rounding
 RATE_TOLERANCE_PCT = 0.51
 
@@ -359,17 +367,23 @@ def _parse_observed_at(value: object, now: datetime) -> datetime:
         raise BatchValidationError("observation.observed_at must include a timezone")
     if parsed > now + MAX_FUTURE_SKEW:
         raise BatchValidationError(f"observation.observed_at {value!r} is in the future")
+    if parsed < now - MAX_OBSERVATION_AGE:
+        raise BatchValidationError(f"observation.observed_at {value!r} is older than {MAX_OBSERVATION_AGE.days} days")
     return parsed
 
 
-def _all_rates(batch: NormalizedAramggBatch) -> list[float]:
-    rates: list[float] = []
-    for row in batch.global_augments:
-        rates += [row.win_rate_pct, row.pick_rate_pct]
-    for champion in batch.champions:
-        rates.append(champion.win_rate_pct)
-        rates += [r.win_rate_pct for r in champion.augments]
-    return rates
+def _rate_families(batch: NormalizedAramggBatch) -> dict[str, list[float]]:
+    """Each rate field separately: a conversion forgotten for one field only must still show."""
+    aug_rows = [r for c in batch.champions for r in c.augments]
+    families = {
+        "global augment win rate": [r.win_rate_pct for r in batch.global_augments],
+        "global augment pick rate": [r.pick_rate_pct for r in batch.global_augments],
+        "champion win rate": [c.win_rate_pct for c in batch.champions],
+        "champion pick rate": [c.pick_rate_pct for c in batch.champions if c.pick_rate_pct is not None],
+        "champion augment win rate": [r.win_rate_pct for r in aug_rows],
+        "champion augment pick rate": [r.pick_rate_pct for r in aug_rows if r.pick_rate_pct is not None],
+    }
+    return families
 
 
 def validate_normalized_batch(
@@ -471,13 +485,14 @@ def validate_normalized_batch(
 
     # Rates are percentages: a batch whose every rate is <= 1 was not converted
     # from a 0..1 source scale (it would pass the [0,100] range check).
-    rates = _all_rates(batch)
-    if rates and max(rates) <= 1.0:
-        raise BatchValidationError("every rate is <= 1: source fractions were not converted to percentages")
+    for name, values in _rate_families(batch).items():
+        if len(values) >= MIN_ROWS_FOR_SCALE_CHECK and max(values) <= 1.0:
+            raise BatchValidationError(f"every {name} is <= 1: source fractions were not converted to percentages")
     win_rates = sorted([c.win_rate_pct for c in batch.champions] + list(global_wr.values()))
-    median = win_rates[len(win_rates) // 2]
-    if not 30 <= median <= 70:
-        raise BatchValidationError(f"median win rate {median!r} is not a percentage near 50")
+    if len(win_rates) >= MIN_ROWS_FOR_SCALE_CHECK:
+        median = win_rates[len(win_rates) // 2]
+        if not 30 <= median <= 70:
+            raise BatchValidationError(f"median win rate {median!r} is not a percentage near 50")
 
     # Coverage floors intentionally remain in validate_stats_feeds.py after
     # identity resolution. This boundary only rejects malformed/semantically

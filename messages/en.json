@@ -1098,7 +1098,7 @@
     "cardLine": "win {win}% across all champions · seen {pick}% on {champion}",
     "gamble": "gamble",
     "legendThin": "Outlined: thin data, or a letter that depends on an unconfirmed unit in the source's data",
-    "legendSource": "Letters and win rates are across all champions: the data source publishes augment results for all champions together, not per champion. Pick rates are {champion}'s own, where the source lists them; it lists only a few augments per champion, so the rest are marked not published.",
+    "legendSource": "Letters and win rates are across all champions: the data source publishes augment results for all champions together, not per champion. “Seen” is the source’s appearance rate on {champion}, where it lists one (it doesn’t define it, so it isn’t a pick rate); it lists only a few augments per champion, so the rest are marked not listed.",
     "items": "Items",
     "bootsLine": "win {win}% · pick {pick}%",
     "buildOrderHeading": "Build order · highest win rate first",
