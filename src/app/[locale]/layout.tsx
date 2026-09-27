@@ -5,7 +5,7 @@ import { getMessages, getTranslations } from "next-intl/server";
 import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing, isSupportedLocale } from "@/i18n/routing";
-import { SITE_URL, localizedUrl, languageAlternates } from "@/lib/site";
+import { SITE_NAME, SITE_URL, localizedUrl, languageAlternates } from "@/lib/site";
 import { Navbar } from "@/components/ui/Navbar";
 import { MobileTabBar } from "@/components/ui/MobileTabBar";
 import { NavigationProgress } from "@/components/ui/NavigationProgress";
@@ -15,12 +15,34 @@ import { AnalyticsRuntime } from "@/components/analytics/AnalyticsRuntime";
 import { Footer } from "@/components/ui/Footer";
 import "@/styles/globals.css";
 
-// Latin UI font. CJK locales fall through to the platform CJK stack defined in
-// globals.css (PingFang / JhengHei / Noto Sans CJK), so we don't ship CJK webfonts.
+// Latin UI fonts (Broadcast): Barlow Condensed for display type, Barlow for
+// body text, Inter only for the pre-v3 tier badges. CJK locales fall through to
+// the platform CJK stack defined in globals.css (PingFang / JhengHei / Noto
+// Sans CJK), so we don't ship CJK webfonts.
 const inter = localFont({
   src: "../../../public/fonts/inter-latin.woff2",
   display: "swap",
   variable: "--font-inter",
+});
+const barlow = localFont({
+  src: [
+    { path: "../../../public/fonts/barlow-400.woff2", weight: "400" },
+    { path: "../../../public/fonts/barlow-500.woff2", weight: "500" },
+    { path: "../../../public/fonts/barlow-600.woff2", weight: "600" },
+    { path: "../../../public/fonts/barlow-700.woff2", weight: "700" },
+  ],
+  display: "swap",
+  variable: "--font-barlow",
+});
+const barlowCondensed = localFont({
+  src: [
+    { path: "../../../public/fonts/barlow-condensed-500.woff2", weight: "500" },
+    { path: "../../../public/fonts/barlow-condensed-600.woff2", weight: "600" },
+    { path: "../../../public/fonts/barlow-condensed-700.woff2", weight: "700" },
+    { path: "../../../public/fonts/barlow-condensed-800.woff2", weight: "800" },
+  ],
+  display: "swap",
+  variable: "--font-barlow-condensed",
 });
 
 export const dynamicParams = false;
@@ -64,12 +86,12 @@ export async function generateMetadata({
     },
     openGraph: {
       type: "website",
-      siteName: "Mayhem Oracle",
+      siteName: SITE_NAME,
       title,
       description,
       url: localizedUrl("/", locale),
       locale,
-      images: [{ url: "/og.png", width: 1200, height: 630, alt: "Mayhem Oracle" }],
+      images: [{ url: "/og.png", width: 1200, height: 630, alt: SITE_NAME }],
     },
     twitter: {
       card: "summary_large_image",
@@ -85,7 +107,7 @@ export async function generateMetadata({
     appleWebApp: {
       capable: true,
       statusBarStyle: "black-translucent",
-      title: "Mayhem Oracle",
+      title: SITE_NAME,
     },
   };
 }
@@ -94,7 +116,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#0a0e17",
+  themeColor: "#0b0a10",
 };
 
 export default async function LocaleLayout({
@@ -118,19 +140,19 @@ export default async function LocaleLayout({
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "Mayhem Oracle",
+    name: SITE_NAME,
     url: SITE_URL,
     description: tmeta("description"),
     inLanguage: routing.locales,
     publisher: {
       "@type": "Organization",
-      name: "Mayhem Oracle",
+      name: SITE_NAME,
       url: SITE_URL,
     },
   };
 
   return (
-    <html lang={locale} className={`dark ${inter.variable}`}>
+    <html lang={locale} className={`dark ${inter.variable} ${barlow.variable} ${barlowCondensed.variable}`}>
       <body className="min-h-screen bg-[var(--color-bg-primary)] text-[var(--color-text-primary)]">
         <script
           type="application/ld+json"
@@ -140,7 +162,7 @@ export default async function LocaleLayout({
           <NavigationProgress />
           <RegisterServiceWorker />
           <Navbar />
-          <main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-20 pb-[calc(76px+env(safe-area-inset-bottom))] lg:pb-12">
+          <main className="mx-auto max-w-[1400px] px-[clamp(16px,4vw,28px)] pb-[calc(84px+env(safe-area-inset-bottom))] md:pb-0">
             {children}
           </main>
           <Footer />

@@ -73,7 +73,9 @@ describe("moved since last patch", () => {
     expect(patchDataState("2026-09-23", undefined)).toEqual({ predates: true, days: null });
     const home = readFileSync(path.join(process.cwd(), "src/app/[locale]/page.tsx"), "utf-8");
     expect(home).toContain("volume && !state.predates ? championMovers(");
-    expect(home).toContain("state.days !== null && state.days <= PATCH_WEEK_DAYS");
+    // the podium's since-patch arrows follow the same rule
+    const rows = readFileSync(path.join(process.cwd(), "src/lib/champions/broadcast-rows.ts"), "utf-8");
+    expect(rows).toContain("!predates && previous ?");
   });
 
   test("the empty and predates states never say nothing changed, in every locale", () => {

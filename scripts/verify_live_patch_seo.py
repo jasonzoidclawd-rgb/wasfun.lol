@@ -443,8 +443,8 @@ def check_breadcrumb_json_ld(
         return
 
     names = [item.get("name") if isinstance(item, dict) else None for item in items]
-    if names[0] != "Mayhem Oracle":
-        failures.append("breadcrumb level 1 must be Mayhem Oracle")
+    if names[0] != "wasfun.lol":
+        failures.append("breadcrumb level 1 must be wasfun.lol")
     if locale == DEFAULT_LOCALE and names[1] != "Patch Notes":
         failures.append("breadcrumb level 2 must be Patch Notes")
     if not isinstance(names[1], str) or not names[1]:

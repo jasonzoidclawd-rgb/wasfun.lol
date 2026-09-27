@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "title": "Mayhem Oracle — ARAM Mayhem Companion",
+    "title": "wasfun.lol — ARAM Mayhem Companion",
     "description": "Real-time tier lists, augment recommendations, and patch analysis for League of Legends ARAM Mayhem mode."
   },
   "nav": {
@@ -15,7 +15,13 @@
     "language": "Language",
     "toggleMenu": "Toggle menu",
     "account": "Account",
-    "pick": "Pick"
+    "pick": "Pick",
+    "plan": "Plan",
+    "patch": "Patch",
+    "tools": "Tools",
+    "membership": "Membership",
+    "more": "More",
+    "closeMore": "Close menu"
   },
   "footer": {
     "tagline": "Your ARAM Mayhem decision engine.",
@@ -28,8 +34,8 @@
     "privacy": "Privacy",
     "terms": "Terms",
     "contact": "Contact",
-    "copyright": "© {year} Mayhem Oracle",
-    "riotDisclaimer": "Mayhem Oracle isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing League of Legends. League of Legends and Riot Games are trademarks or registered trademarks of Riot Games, Inc."
+    "copyright": "© {year} wasfun.lol",
+    "riotDisclaimer": "wasfun.lol isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing League of Legends. League of Legends and Riot Games are trademarks or registered trademarks of Riot Games, Inc."
   },
   "members": {
     "eyebrow": "Membership",
@@ -57,7 +63,7 @@
       "Saved decision history"
     ],
     "howTitle": "How access works",
-    "howSubtitle": "Mayhem Oracle is invite-only while we're in early access.",
+    "howSubtitle": "wasfun.lol is invite-only while we're in early access.",
     "step1Title": "Sign in",
     "step1Body": "Sign in with Google — no password to manage.",
     "step2Title": "Redeem a code",
@@ -76,12 +82,12 @@
     "faq2Q": "How is this different from the free tools?",
     "faq2A": "The free tools show the overall meta. The Advisor scores the specific augments you're offered — for your champion, your round, and your rerolls — which is the decision you actually face in game.",
     "faq3Q": "Is this allowed by Riot?",
-    "faq3A": "Mayhem Oracle uses public data and your own manual inputs. It doesn't automate gameplay or access hidden information, and it isn't affiliated with Riot Games.",
+    "faq3A": "wasfun.lol uses public data and your own manual inputs. It doesn't automate gameplay or access hidden information, and it isn't affiliated with Riot Games.",
     "faq4Q": "Can I cancel?",
     "faq4A": "Trial and invite access simply expire — there's nothing to cancel. You can request deletion of your account data anytime from the Contact page."
   },
   "home": {
-    "hero": "Mayhem Oracle",
+    "hero": "wasfun.lol",
     "subtitle": "Your ARAM Mayhem decision engine",
     "description": "Champion tier lists, augment scoring, combo synergies, and patch analysis — all in one place.",
     "ctaTierList": "View Tier List",
@@ -115,7 +121,26 @@
     "movedLine": "{from}% → {to}% ({delta})",
     "patchWeek": "Patch {patch}: letters from {days, plural, one {# day} other {# days}} of data, updating daily.",
     "movedPredates": "Not known yet: the source's {patch} numbers are dated before the patch began, so they can't show what changed.",
-    "noResults": "No champion matches."
+    "noResults": "No champion matches.",
+    "kicker": "ARAM Mayhem · Patch {patch}",
+    "title": "Find your champion",
+    "lead": "Tiers, win rates and a plan for every champion. Stats from aramgg.com.",
+    "searchChamps": "Search {count} champions",
+    "browseTiers": "Browse tiers",
+    "statChampions": "Champions",
+    "statAugments": "Augments",
+    "statStatsPatch": "Stats patch",
+    "topOfPatch": "Top of the patch",
+    "allTiers": "All tiers →",
+    "changedIn": "Changed in {patch}",
+    "patchNotesLink": "Patch notes →",
+    "changedNone": "No Mayhem augment changes are listed for {patch} yet.",
+    "plansKicker": "Champion plans",
+    "plansTitle": "Know what to take before the game starts",
+    "plansBody": "Every champion's plan lists the augments to look for in each rarity, ranked for that champion's kit.",
+    "openAPlan": "Open a plan",
+    "membershipCta": "Membership",
+    "changedProvisional": "Provisional until three days after release. Until then, treat every augment as possibly changed."
   },
   "dashboard": {
     "patchLive": "Patch {patch} is live",
@@ -197,7 +222,11 @@
     },
     "winRate": "Win Rate",
     "pickRate": "Pick Rate",
-    "rank": "Rank"
+    "rank": "Rank",
+    "kicker": "ARAM Mayhem · Stats patch {patch}",
+    "lead": "Tiers and win rates from aramgg.com.",
+    "changeNote": "▲▼ show the change since patch {patch}.",
+    "pageTitle": "Champion tiers"
   },
   "champion": {
     "indexTitle": "Champions",
@@ -491,7 +520,7 @@
   },
   "patchNotes": {
     "title": "Patch Notes",
-    "subtitle": "Official Riot patch notes, linked to Mayhem Oracle champions, items, abilities, and augments",
+    "subtitle": "Official Riot patch notes, linked to wasfun.lol champions, items, abilities, and augments",
     "patchLabel": "Patch {patch}",
     "currentBadge": "Current",
     "previewBadge": "Preview",
@@ -594,7 +623,7 @@
     "loading": "Loading...",
     "error": "Something went wrong",
     "retry": "Retry",
-    "dataSource": "Data sourced from arammayhem.com",
+    "dataSource": "Stats from aramgg.com (Tencent public statistics). Game data from Riot's CommunityDragon and Data Dragon.",
     "notAffiliated": "Not affiliated with Riot Games",
     "patchLabel": "Patch {patch}",
     "lastUpdated": "Updated {date}",
@@ -845,7 +874,7 @@
     "redeemTestCode": "Redeem test code",
     "redeemInvalidExpired": "Invalid or expired code.",
     "linkDeviceTitle": "Link a desktop device",
-    "linkDeviceHelp": "Enter the code shown in the Mayhem Oracle desktop app to link it to your account.",
+    "linkDeviceHelp": "Enter the code shown in the wasfun.lol desktop app to link it to your account.",
     "linkDevicePlaceholder": "XXXX-XXXX",
     "linkDeviceButton": "Link device",
     "linkDeviceSuccess": "Device linked.",
@@ -955,21 +984,21 @@
   "terms": {
     "title": "Terms of Service",
     "lastUpdated": "Last updated {date}",
-    "intro": "By using Mayhem Oracle (the \"Service\"), you agree to these terms. If you don't agree, please don't use the Service.",
+    "intro": "By using wasfun.lol (the \"Service\"), you agree to these terms. If you don't agree, please don't use the Service.",
     "s1Title": "Who can use it",
     "s1Body": "You must be old enough to use online services where you live. The Service is intended for personal use by League of Legends players.",
     "s2Title": "The Service",
-    "s2Body": "Mayhem Oracle provides informational ARAM Mayhem analytics — tier lists, augment scoring, and a decision Advisor. We may add, change, or remove features at any time.",
+    "s2Body": "wasfun.lol provides informational ARAM Mayhem analytics — tier lists, augment scoring, and a decision Advisor. We may add, change, or remove features at any time.",
     "s3Title": "Accounts and membership",
     "s3Body": "Some features require signing in with Google and an active membership. Membership access is granted through invite or trial codes. We may suspend or revoke access for abuse or violation of these terms.",
     "s4Title": "Acceptable use",
     "s4Body": "Don't scrape, overload, reverse-engineer, resell, or republish the Service or its data, and don't use automated tools to access it except as we explicitly allow.",
     "s5Title": "Game data and trademarks",
-    "s5Body": "League of Legends content is the property of Riot Games. Mayhem Oracle is an independent fan project and is not affiliated with, endorsed, or sponsored by Riot Games.",
+    "s5Body": "League of Legends content is the property of Riot Games. wasfun.lol is an independent fan project and is not affiliated with, endorsed, or sponsored by Riot Games.",
     "s6Title": "No warranty",
     "s6Body": "Rankings and recommendations are informational and provided \"as is,\" without any guarantee of accuracy, availability, or in-game results.",
     "s7Title": "Limitation of liability",
-    "s7Body": "To the maximum extent permitted by law, Mayhem Oracle is not liable for any indirect or consequential damages arising from your use of the Service.",
+    "s7Body": "To the maximum extent permitted by law, wasfun.lol is not liable for any indirect or consequential damages arising from your use of the Service.",
     "s8Title": "Changes to these terms",
     "s8Body": "We may update these terms from time to time. Continued use of the Service after changes take effect means you accept the revised terms.",
     "s9Title": "Contact",
@@ -977,8 +1006,8 @@
   },
   "contact": {
     "title": "Contact & About",
-    "aboutTitle": "About Mayhem Oracle",
-    "aboutBody": "Mayhem Oracle turns ARAM Mayhem data into fast, practical decisions — champion tiers, augment scoring, and a draft Advisor. It's built by players, for players, and isn't affiliated with Riot Games.",
+    "aboutTitle": "About wasfun.lol",
+    "aboutBody": "wasfun.lol turns ARAM Mayhem data into fast, practical decisions — champion tiers, augment scoring, and a draft Advisor. It's built by players, for players, and isn't affiliated with Riot Games.",
     "contactTitle": "Get in touch",
     "contactBody": "Questions, feedback, a bug, or a membership request? Email us and we'll get back to you.",
     "emailLabel": "Email",
@@ -989,7 +1018,7 @@
   "privacy": {
     "title": "Privacy & data use",
     "lastUpdated": "Last updated {date}",
-    "intro": "This policy explains what Mayhem Oracle collects, why, and the choices you have. We collect as little as possible.",
+    "intro": "This policy explains what wasfun.lol collects, why, and the choices you have. We collect as little as possible.",
     "s1Title": "What we collect",
     "s1Body": "If you sign in, we store your account email (via Google sign-in) and your saved decision history. We collect basic, aggregated usage analytics to improve the Service.",
     "s2Title": "Optional desktop collector",
@@ -1008,9 +1037,9 @@
     "s8Body": "Privacy questions? Reach us at {email}."
   },
   "about": {
-    "title": "About Mayhem Oracle",
-    "intro": "Mayhem Oracle is an independent companion for making faster, better-informed decisions in League of Legends ARAM Mayhem.",
-    "whatTitle": "What Mayhem Oracle does",
+    "title": "About wasfun.lol",
+    "intro": "wasfun.lol is an independent companion for making faster, better-informed decisions in League of Legends ARAM Mayhem.",
+    "whatTitle": "What wasfun.lol does",
     "whatBody": "We turn current-patch game data into champion tiers, augment context, item information, patch notes, and practical tools for exploring a Mayhem draft.",
     "dataTitle": "Data sources and updates",
     "dataBody": "Our public data pipeline combines arammayhem, Riot's CommunityDragon and Data Dragon feeds, and the League of Legends wiki. It runs daily and refreshes the public catalog as the current patch and source data change.",
@@ -1226,5 +1255,60 @@
     "savedGame": "{champion} · patch {patch}",
     "currentGame": "{champion} · this game",
     "savedPick": "Level {level}: {augment}"
+  },
+  "tools": {
+    "metaTitle": "Tools",
+    "title": "Tools",
+    "itemsTitle": "Items",
+    "itemsBody": "Every item's stats and build paths in Mayhem.",
+    "simTitle": "Damage simulator",
+    "simBody": "Compare builds against a target at any level.",
+    "advisorTitle": "Advisor",
+    "advisorBody": "Score the three augments you are offered, for your champion and round. Members only.",
+    "open": "Open →"
+  },
+  "bc": {
+    "rarity": {
+      "prismatic": "Prismatic",
+      "gold": "Gold",
+      "silver": "Silver"
+    },
+    "kind": {
+      "balance": "Balance",
+      "bugfix": "Bug fix",
+      "hotfix": "Hotfix",
+      "update": "Update"
+    },
+    "changedNote": "{kind} in {patch}",
+    "retired": "Retired",
+    "wr": "WR",
+    "pr": "PR",
+    "day": "24H",
+    "sincePatch": "Since {patch}",
+    "changeLegend": "change since {patch}",
+    "openPlan": "Open plan →",
+    "plan": "Plan",
+    "ofCount": "Of {count}",
+    "championsCount": "{count} champions",
+    "statsUpdated": "Stats updated {date}",
+    "noMatch": "No champion matches that filter.",
+    "filterName": "Filter by name",
+    "overview": "Overview",
+    "kit": "Kit",
+    "baseStats": "Base stats",
+    "backToTiers": "← Champion tiers",
+    "kitTag": {
+      "attack": "Attacks",
+      "ability": "Abilities",
+      "cc": "CC",
+      "crit": "Crit",
+      "dot": "DoT",
+      "haste": "Haste",
+      "heal_shield": "Heal/Shield",
+      "movement": "Mobility",
+      "on_hit": "On-hit",
+      "tank": "Tank",
+      "mana": "Mana"
+    }
   }
 }

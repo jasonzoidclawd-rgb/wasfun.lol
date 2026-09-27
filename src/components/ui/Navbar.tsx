@@ -1,100 +1,121 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import { useRouter, usePathname, Link } from "@/i18n/navigation";
 import { routing, type Locale } from "@/i18n/routing";
 import { CmdKSearch } from "@/components/dashboard/CmdKSearch";
-
-const LOCALE_LABELS: Record<Locale, string> = {
-  en: "English",
-  "zh-TW": "繁體中文",
-  "zh-CN": "简体中文",
-  ja: "日本語",
-  ko: "한국어",
-};
-
-const NAV_ITEMS = [
-  { href: "/advisor", key: "advisor" },
-  { href: "/champions", key: "champions" },
-  { href: "/pick", key: "pick" },
-  { href: "/augments", key: "augments" },
-  { href: "/items", key: "items" },
-  { href: "/damage-sim", key: "damageSim" },
-  { href: "/patch-notes", key: "patchNotes" },
-] as const;
+import { LOCALE_LABELS, Logo, NAV_ITEMS, isNavActive } from "@/components/ui/nav-config";
 
 export function Navbar() {
   const t = useTranslations("nav");
-  const locale = useLocale();
-  const router = useRouter();
   const pathname = usePathname();
 
-  const switchLocale = (newLocale: string) => {
-    router.replace(pathname, { locale: newLocale as Locale });
-  };
+  return (
+    <header className="sticky top-0 z-30 flex min-h-[60px] flex-wrap items-center gap-x-6 border-b border-[var(--color-border-default)] bg-[rgba(11,10,16,0.96)] px-[clamp(16px,3vw,28px)] backdrop-blur-[10px]">
+      <Link href="/" aria-label="wasfun.lol" className="flex h-[60px] items-center">
+        <Logo />
+      </Link>
+
+      <nav aria-label={t("toggleMenu")} className="hidden gap-[22px] self-stretch md:flex">
+        {NAV_ITEMS.map((item) => {
+          const active = isNavActive(pathname, item.match);
+          return (
+            <Link
+              key={item.key}
+              href={item.href}
+              aria-current={active ? "page" : undefined}
+              className={`flex items-center font-display text-base font-bold uppercase leading-none tracking-[.07em] transition-colors ${
+                active
+                  ? "text-[var(--color-text-primary)] shadow-[inset_0_-3px_0_var(--color-neon-primary)]"
+                  : "text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)]"
+              }`}
+            >
+              {t(item.key)}
+            </Link>
+          );
+        })}
+      </nav>
+
+      <CmdKSearch />
+
+      <div className="flex h-[60px] items-center gap-2.5 md:ml-auto md:gap-4">
+        <LanguageMenu />
+        <Link
+          href="/account"
+          className="hidden font-display text-[15px] font-bold uppercase leading-none tracking-[.07em] text-[var(--color-text-primary)] hover:text-[var(--color-neon-primary)] md:flex"
+        >
+          {t("account")}
+        </Link>
+        <Link href="/membership" className="bc-btn bc-btn-primary hidden h-9 px-4 text-[15px] md:inline-flex">
+          {t("membership")}
+        </Link>
+      </div>
+    </header>
+  );
+}
+
+function LanguageMenu() {
+  const t = useTranslations("nav");
+  const locale = useLocale() as Locale;
+  const router = useRouter();
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: MouseEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
 
   return (
-    <nav className="fixed top-0 inset-x-0 z-50 border-b border-[var(--color-border-default)] bg-[var(--color-bg-primary)]/80 backdrop-blur-lg">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex items-center justify-between h-14">
-        {/* Logo */}
-        <Link href="/" className="flex items-center gap-2 font-bold text-lg">
-          <span className="text-[var(--color-neon-primary)]">⚡</span>
-          <span className="hidden sm:inline">Mayhem Oracle</span>
-          <span className="sm:hidden">MO</span>
-        </Link>
-
-        {/* Desktop nav links — below lg, MobileTabBar owns route navigation */}
-        <div className="hidden lg:flex items-center gap-6 h-full">
-          {NAV_ITEMS.map((item) => {
-            const isActive =
-              pathname === item.href || pathname.startsWith(item.href + "/");
-            return (
-              <Link
-                key={item.key}
-                href={item.href}
-                aria-current={isActive ? "page" : undefined}
-                className={`relative text-sm transition-colors h-full flex items-center
-                  ${isActive
-                    ? "text-[var(--color-neon-primary)] after:absolute after:bottom-0 after:inset-x-0 after:h-0.5 after:bg-[var(--color-neon-primary)]"
-                    : "text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"}`}
-              >
-                {t(item.key)}
-              </Link>
-            );
-          })}
+    <div ref={ref} className="relative flex">
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-label={t("language")}
+        className={`flex h-9 items-center gap-[7px] border bg-transparent px-2.5 font-display text-sm font-bold leading-none tracking-[.06em] text-[var(--color-text-primary)] hover:border-[var(--color-neon-primary)] ${
+          open ? "border-[var(--color-neon-primary)]" : "border-[var(--color-border-hover)]"
+        }`}
+      >
+        {LOCALE_LABELS[locale].short}
+        <span aria-hidden="true" className="h-0 w-0 border-x-4 border-t-[5px] border-x-transparent border-t-[var(--color-text-muted)]" />
+      </button>
+      {open && (
+        <div role="menu" className="absolute right-0 top-11 z-[45] w-[230px] border border-[var(--color-border-hover)] bg-[var(--color-bg-card)] py-1.5 shadow-[0_18px_44px_rgba(0,0,0,0.55)]">
+          <div className="bc-label px-3.5 py-2">{t("language")}</div>
+          {routing.locales.map((loc) => (
+            <button
+              key={loc}
+              type="button"
+              role="menuitemradio"
+              aria-checked={loc === locale}
+              lang={loc}
+              onClick={() => {
+                setOpen(false);
+                router.replace(pathname, { locale: loc });
+              }}
+              className={`flex h-10 w-full items-center justify-between gap-4 px-3.5 text-left text-[15px] font-semibold text-[var(--color-text-primary)] hover:bg-[var(--color-bg-card-hover)] ${
+                loc === locale ? "bg-[var(--color-bg-card-hover)]" : ""
+              }`}
+            >
+              <span>{LOCALE_LABELS[loc].label}</span>
+              <span className="text-[13px] font-bold text-[var(--color-neon-primary)]">{loc === locale ? "✓" : ""}</span>
+            </button>
+          ))}
         </div>
-
-        {/* Search + account + language switcher */}
-        <div className="flex items-center gap-3">
-          <CmdKSearch />
-          <Link
-            href="/account"
-            aria-label={t("account")}
-            title={t("account")}
-            className={`hidden h-8 w-8 items-center justify-center rounded-full border transition-colors lg:flex
-              ${pathname.startsWith("/account") || pathname.startsWith("/membership")
-                ? "border-[var(--color-neon-primary)] text-[var(--color-neon-primary)]"
-                : "border-[var(--color-border-default)] text-[var(--color-text-secondary)] hover:border-[var(--color-border-hover)] hover:text-[var(--color-text-primary)]"}`}
-          >
-            <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-              <path d="M10 10a3.5 3.5 0 100-7 3.5 3.5 0 000 7zm0 1.5c-3 0-6 1.6-6 4.2 0 .5.4.8.9.8h10.2c.5 0 .9-.3.9-.8 0-2.6-3-4.2-6-4.2z" />
-            </svg>
-          </Link>
-          <select
-            value={locale}
-            onChange={(e) => switchLocale(e.target.value)}
-            className="text-xs bg-[var(--color-bg-card)] text-[var(--color-text-secondary)]
-                       border border-[var(--color-border-default)] rounded-md px-2 py-1.5
-                       hover:border-[var(--color-border-hover)] transition-colors cursor-pointer"
-          >
-            {routing.locales.map((loc) => (
-              <option key={loc} value={loc}>
-                {LOCALE_LABELS[loc]}
-              </option>
-            ))}
-          </select>
-        </div>
-      </div>
-    </nav>
+      )}
+    </div>
   );
 }

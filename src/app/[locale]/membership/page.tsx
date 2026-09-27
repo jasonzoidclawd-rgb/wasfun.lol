@@ -62,7 +62,7 @@ export default async function MembershipPage({
   }));
   const faqs = [1, 2, 3, 4].map((n) => ({ q: t(`faq${n}Q`), a: t(`faq${n}A`) }));
   const inviteHref = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
-    "Mayhem Oracle invite request",
+    "wasfun.lol invite request",
   )}`;
 
   return (

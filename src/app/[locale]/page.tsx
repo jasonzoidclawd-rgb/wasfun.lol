@@ -1,127 +1,260 @@
 import { readFileSync } from "node:fs";
+import path from "node:path";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
 import { PlanLine } from "@/components/plans/PlanLine";
 import { memberExtrasEnabled, plansEnabled } from "@/lib/plans/flags";
 import { FollowingCard } from "@/components/member/FollowingCard";
-import { loadChampionHistory } from "@/lib/score/pack";
+import { loadChampionHistory, loadChampionLetters } from "@/lib/score/pack";
 import { followedChampions } from "@/lib/member/following";
 import { V3AdSlot } from "@/components/ads/V3AdSlot";
-import path from "node:path";
-import { getTranslations, setRequestLocale } from "next-intl/server";
-import { readAugmentsFile, readChampionsFile, readPatchNotesFile } from "@/lib/data/read-public-file";
+import { readAugmentsFile, readChampionsFile } from "@/lib/data/read-public-file";
+import { readPatchClocks } from "@/lib/data/clocks";
 import { localizedName, type LocalizedNameRecord } from "@/lib/i18n/localized-name";
-import { DashboardIslands } from "@/components/dashboard/DashboardIslands";
-import { PatchPulseBanner } from "@/components/dashboard/PatchPulseBanner";
-import { MoversCarousel, type ChangedAugment } from "@/components/dashboard/MoversCarousel";
-import { HomeSearch, type HomeChampion } from "@/components/home/HomeSearch";
-import { MovedSinceLastPatch } from "@/components/home/MovedSinceLastPatch";
-import { RotateHint } from "@/components/ui/RotateHint";
-import { patchChangeState } from "@/lib/patch-notes/digest";
-import { loadChampionLetters } from "@/lib/score/pack";
-import { championMovers, comparePatch, patchDataState } from "@/lib/score/movers";
+import { loadChampionChanges } from "@/lib/champions/broadcast-rows";
+import { HomeHeroActions } from "@/components/home/HomeHeroActions";
+import { PodiumCard } from "@/components/champions/PodiumCard";
+import { AugmentIcon } from "@/components/augments/AugmentIcon";
+import { TierLabel } from "@/components/ui/broadcast";
+import { championMovers, patchDataState, type Mover } from "@/lib/score/movers";
 import { estimateVolume } from "@/lib/score/volume";
 import type { ChampionRow } from "@/lib/score/engine";
-import type { PatchNote } from "@/lib/types";
 
-type ChampionRecord = LocalizedNameRecord & { slug: string };
-type AugmentRecord = LocalizedNameRecord & ChangedAugment;
-type PatchNoteSection = { id: string; changes: { text: { en: string } }[] };
-type HomePatchNote = Pick<PatchNote, "version" | "structuredDiff" | "summary"> & { sections: PatchNoteSection[] };
+type ChampionRecord = LocalizedNameRecord & {
+  slug: string;
+  icon: string;
+  tier: string;
+  rank: number;
+  win_rate: number | null;
+  tags: string[];
+};
+type AugmentRecord = LocalizedNameRecord & {
+  augmentId?: string;
+  slug: string;
+  icon: string;
+  rarity: string;
+  availability?: { status?: string };
+};
+type ChangedFile = { patches: Record<string, { status?: string; changed: { augmentId: string; evidence: string[] }[] }> };
 
-const PATCH_WEEK_DAYS = 7;
+const KINDS = ["hotfix", "balance", "bugfix"] as const;
+const ROLES = new Set(["assassin", "fighter", "mage", "marksman", "support", "tank"]);
+const RARITIES = new Set(["prismatic", "gold", "silver"]);
 
-function readBuildFeed(): { patch: string; dataDate: string; champions: Record<string, ChampionRow> } {
-  return JSON.parse(readFileSync(path.join(process.cwd(), "data", "internal", "champion-build-feed.json"), "utf-8"));
+/** Change kind named by the patch-notes evidence ("patch-notes:bugfix" → bugfix). */
+function changeKind(evidence: string[]): "balance" | "bugfix" | "hotfix" | "update" {
+  const tags = evidence.map((e) => e.split(":")[1]);
+  return KINDS.find((k) => tags.includes(k)) ?? "update";
 }
 
-function patchStarts(): Record<string, string> {
-  const meta = JSON.parse(readFileSync(path.join(process.cwd(), "data", "internal", "patch-metadata.json"), "utf-8")) as {
-    patches?: { version: string; publishedAt?: string }[];
+/** The augments Riot's patch notes name as changed, parsed per patch. */
+function readChanged(patch: string | null): { status: string | null; changed: { augmentId: string; evidence: string[] }[] } {
+  if (!patch) return { status: null, changed: [] };
+  try {
+    const file = JSON.parse(readFileSync(path.join(process.cwd(), "data", "internal", "changed-augments.json"), "utf-8")) as ChangedFile;
+    const entry = file.patches[patch];
+    return { status: entry?.status ?? null, changed: entry?.changed ?? [] };
+  } catch {
+    return { status: null, changed: [] };
+  }
+}
+
+/** Champion movers beyond noise since the previous patch (Following card input). */
+function readMovers(): { movers: Mover[]; predates: boolean } {
+  const read = <T,>(f: string) => JSON.parse(readFileSync(path.join(process.cwd(), "data", "internal", f), "utf-8")) as T;
+  const feed = read<{ patch: string; dataDate: string; champions: Record<string, ChampionRow> }>("champion-build-feed.json");
+  const meta = read<{ patches?: { version: string; publishedAt?: string }[] }>("patch-metadata.json");
+  const starts = Object.fromEntries(meta.patches?.filter((p) => p.publishedAt).map((p) => [p.version, p.publishedAt as string]) ?? []);
+  const histories = Object.values(feed.champions).map((c) => c.history ?? []);
+  const volume = estimateVolume(histories, starts, { patch: feed.patch, dataDate: feed.dataDate });
+  const state = patchDataState(feed.dataDate, starts[feed.patch]);
+  const previous = (patch: string): number | null => {
+    const last = histories.flat().filter((h) => h.patch === patch).map((h) => h.snapshot).sort().at(-1);
+    if (!last) return null;
+    const dataDate = `${last.slice(0, 4)}-${last.slice(4, 6)}-${last.slice(6, 8)}`;
+    return estimateVolume(histories, starts, { patch, dataDate })?.games ?? null;
   };
-  return Object.fromEntries(meta.patches?.filter((p) => p.publishedAt).map((p) => [p.version, p.publishedAt as string]) ?? []);
+  const movers = volume && !state.predates ? championMovers(feed.champions, feed.patch, { current: volume.games, previous }) : [];
+  return { movers, predates: state.predates };
 }
 
 /**
- * Home (v3): where's my champion, and what changed? Champion search with the
- * visitor's recent champions, a patch-week line, and champions whose win rate
- * moved beyond noise since the previous patch. Champion letters and win rates
- * are the champions' own, so none of this depends on augment statistics.
+ * Home (Broadcast): find your champion, the top of the patch with change
+ * arrows, the augments Riot changed this patch, and the way into plans.
+ * Champion tiers and win rates are the source's; augment changes are facts
+ * from Riot's patch notes.
  */
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("home");
+  const tb = await getTranslations("bc");
+  const tf = await getTranslations("tierList.filters");
+  const tt = await getTranslations("tierList.tiers");
 
-  const [championsFile, augmentsFile, patchNotesFile] = await Promise.all([
-    readChampionsFile<{ champions: ChampionRecord[] }>(),
+  const [championsFile, augmentsFile, clocks] = await Promise.all([
+    readChampionsFile<{ patch?: string; champions: ChampionRecord[] }>(),
     readAugmentsFile<{ augments: AugmentRecord[] }>(),
-    readPatchNotesFile<{ patches: HomePatchNote[] }>(),
+    readPatchClocks(),
   ]);
+  const patch = clocks.structuralPatch;
+  const statsPatch = clocks.statisticsPatch ?? championsFile.patch ?? null;
+  const changes = loadChampionChanges();
+  // the legend names a patch only when some arrow is actually drawn
+  const fromPatch = [...changes.values()].find((c) => c.sincePatch != null && c.fromPatch)?.fromPatch ?? null;
+  const roles = (tags: string[]) => tags.map((r) => (ROLES.has(r) ? tf(r) : r)).join(" · ");
 
-  const letters = loadChampionLetters();
-  const champions: HomeChampion[] = championsFile.champions
-    .map((c) => {
-      const l = letters?.get(c.slug);
-      return { slug: c.slug, name: localizedName(c, locale), grade: l?.letter ?? null, outlined: l?.outlined ?? false };
-    })
-    .sort((a, b) => a.name.localeCompare(b.name, locale));
-  const bySlug = new Map(champions.map((c) => [c.slug, c]));
+  const champions = championsFile.champions;
+  const podium = champions
+    .filter((c) => c.tier === "S+")
+    .sort((a, b) => a.rank - b.rank)
+    .map((c) => ({
+      slug: c.slug,
+      name: localizedName(c, locale),
+      icon: c.icon,
+      rank: c.rank,
+      roles: roles(c.tags),
+      winRate: c.win_rate,
+      delta: changes.get(c.slug)?.sincePatch ?? null,
+    }));
 
-  const feed = readBuildFeed();
-  const starts = patchStarts();
-  const histories = Object.values(feed.champions).map((c) => c.history ?? []);
-  const volume = estimateVolume(histories, starts, { patch: feed.patch, dataDate: feed.dataDate });
-  const fromPatch =
-    histories
-      .flat()
-      .map((h) => h.patch)
-      .filter((p) => comparePatch(p, feed.patch) < 0)
-      .sort((a, b) => comparePatch(b, a))[0] ?? null;
-  // Rows dated before the patch began are the last patch's totals under a new
-  // label: nothing of the new patch to show yet (undetermined, not "no change").
-  const state = patchDataState(feed.dataDate, starts[feed.patch]);
-  // each side of the comparison uses its own patch's game count
-  const previousVolume = (patch: string): number | null => {
-    const last = histories
-      .flat()
-      .filter((h) => h.patch === patch)
-      .map((h) => h.snapshot)
-      .sort()
-      .at(-1);
-    if (!last) return null;
-    const dataDate = `${last.slice(0, 4)}-${last.slice(4, 6)}-${last.slice(6, 8)}`;
-    return estimateVolume(histories, starts, { patch, dataDate })?.games ?? null;
-  };
-  const movers = volume && !state.predates ? championMovers(feed.champions, feed.patch, { current: volume.games, previous: previousVolume }) : [];
+  const live = augmentsFile.augments.filter((a) => !a.availability?.status || a.availability.status === "confirmed_live");
+  const byId = new Map(augmentsFile.augments.filter((a) => a.augmentId).map((a) => [a.augmentId as string, a]));
+  const changeList = readChanged(patch);
+  const changed = changeList.changed
+    .map((c) => ({ a: byId.get(c.augmentId), kind: changeKind(c.evidence) }))
+    .filter((x): x is { a: AugmentRecord; kind: ReturnType<typeof changeKind> } => !!x.a);
 
-  // Augment changes named in the patch notes: facts from the notes, no statistics.
-  const augByName = new Map(augmentsFile.augments.map((a) => [a.name, a]));
-  const note = patchNotesFile.patches[0];
-  const measured = patchChangeState(note) !== "unavailable";
-  const changed = new Map<string, AugmentRecord>();
-  for (const change of note.sections.filter((s) => s.id === "augments").flatMap((s) => s.changes)) {
-    const a = augByName.get(change.text.en);
-    if (a && !changed.has(a.slug)) changed.set(a.slug, a);
-  }
+  // Legacy member extras (flag-gated) still read the letters pack.
+  const letters = memberExtrasEnabled() ? loadChampionLetters() : null;
+  const moved = letters ? readMovers() : null;
+  const following = letters && moved
+    ? followedChampions(
+        champions.map((c) => ({ slug: c.slug, name: localizedName(c, locale), grade: letters.get(c.slug)?.letter ?? null, outlined: letters.get(c.slug)?.outlined ?? false })),
+        loadChampionHistory(),
+        moved.movers,
+        moved.predates,
+      )
+    : null;
 
   return (
     <>
-      <DashboardIslands />
-      <div className="grid grid-cols-1 gap-3 md:grid-cols-6 md:gap-3.5 lg:grid-cols-12 lg:gap-4">
-        <PatchPulseBanner changesMeasured={measured} />
-        <RotateHint />
-        <HomeSearch champions={champions} />
-        {state.days !== null && state.days <= PATCH_WEEK_DAYS && (
-          <p className="col-span-full text-sm text-[var(--color-text-secondary)]">{t("patchWeek", { patch: feed.patch, days: state.days })}</p>
-        )}
-        <MovedSinceLastPatch movers={movers} champions={bySlug} patch={feed.patch} fromPatch={fromPatch} predates={state.predates} />
-        {memberExtrasEnabled() && <FollowingCard champions={followedChampions(champions, loadChampionHistory(), movers, state.predates)} fromPatch={fromPatch} />}
-        <div className="col-span-full">
-          <V3AdSlot slot="v3-home" />
+      <section className="flex flex-wrap items-end justify-between gap-x-12 gap-y-8 pt-[clamp(36px,6vw,76px)]">
+        <div className="min-w-0 flex-[1_1_560px]">
+          {patch && <div className="bc-kicker">{t("kicker", { patch })}</div>}
+          <h1 className="bc-h1-hero">{t("title")}</h1>
+          <p className="bc-lead mt-[18px] max-w-[560px]">{t("lead")}</p>
+          <HomeHeroActions
+            champions={champions.map((c) => ({ slug: c.slug, name: localizedName(c, locale), icon: c.icon }))}
+            labels={{ search: t("searchChamps", { count: champions.length }), browse: t("browseTiers"), recent: t("recent") }}
+          />
         </div>
-        {plansEnabled() && <PlanLine />}
-        <MoversCarousel augments={[...changed.values()]} />
+        <div className="bc-stats">
+          {[
+            [String(champions.length), t("statChampions")],
+            [String(live.length), t("statAugments")],
+            ...(statsPatch ? [[statsPatch, t("statStatsPatch")]] : []),
+          ].map(([v, k]) => (
+            <div key={k} className="px-[22px] pb-4 pt-3.5">
+              <div className="font-display text-[50px] font-extrabold leading-none text-[var(--color-text-primary)]">{v}</div>
+              <div className="mt-1.5 font-display text-[13px] font-semibold uppercase leading-none tracking-[.1em] text-[var(--color-text-muted)]">{k}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {podium.length > 0 && (
+        <section className="pt-14">
+          <div className="mb-[18px] flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-3.5">
+              <TierLabel tier="S+">{tt("god")}</TierLabel>
+              <h2 className="bc-h2">{t("topOfPatch")}</h2>
+            </div>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+              {fromPatch && (
+                <span className="text-[13px] font-medium leading-[1.4] text-[var(--color-text-muted)]">
+                  <span className="text-[var(--color-wr-high)]">▲</span>
+                  <span className="text-[var(--color-wr-low)]">▼</span> {tb("changeLegend", { patch: fromPatch })}
+                </span>
+              )}
+              <Link href="/champions" className="bc-link">
+                {t("allTiers")}
+              </Link>
+            </div>
+          </div>
+          <div className="grid gap-3 [grid-template-columns:repeat(auto-fill,minmax(164px,1fr))]">
+            {podium.map((c) => (
+              <PodiumCard key={c.slug} c={c} openPlan={tb("openPlan")} deltaTitle={fromPatch ? tb("sincePatch", { patch: fromPatch }) : undefined} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      <div className="mx-auto max-w-[970px] pt-12">
+        <V3AdSlot slot="v3-home" />
       </div>
+
+      {following && <div className="pt-8"><FollowingCard champions={following} fromPatch={fromPatch} /></div>}
+
+      <section className="flex flex-wrap gap-6 pb-[72px] pt-14">
+        <div className="min-w-0 flex-[1_1_520px]">
+          <div className="mb-2 flex items-baseline justify-between gap-3">
+            <h2 className="bc-h2">{t("changedIn", { patch: patch ?? "" })}</h2>
+            <Link href="/patch-notes" className="bc-link">
+              {t("patchNotesLink")}
+            </Link>
+          </div>
+          {changed.length === 0 ? (
+            <p className="mt-3 text-[15px] text-[var(--color-text-secondary)]">{t("changedNone", { patch: patch ?? "" })}</p>
+          ) : (
+            changed.map(({ a, kind }) => {
+              const name = localizedName(a, locale);
+              const kindLabel = tb(`kind.${kind}`);
+              return (
+                <Link
+                  key={a.slug}
+                  href={`/augments/${a.slug}`}
+                  className="bc-row bc-row-hover grid min-h-[58px] grid-cols-[36px_minmax(0,1fr)] items-center gap-x-3.5 py-2"
+                >
+                  <AugmentIcon
+                    src={a.icon}
+                    name={name}
+                    rarity={a.rarity}
+                    label={RARITIES.has(a.rarity) ? tb(`rarity.${a.rarity}`) : a.rarity}
+                    note={tb("changedNote", { kind: kindLabel, patch: patch ?? "" })}
+                    size={36}
+                  />
+                  <span className="min-w-0">
+                    <span className="bc-name block">{name}</span>
+                    <span className="mt-[3px] block text-[13px] font-medium leading-[1.2] text-[var(--color-text-muted)]">{kindLabel}</span>
+                  </span>
+                </Link>
+              );
+            })
+          )}
+          {changeList.status === "provisional" && (
+            <p className="mt-3 text-[13px] font-medium leading-normal text-[var(--color-text-muted)]">{t("changedProvisional")}</p>
+          )}
+        </div>
+        <div className="flex max-w-[560px] flex-[1_1_340px] flex-col justify-between gap-6 border border-[var(--color-border-hover)] bg-[var(--color-bg-card)] p-7">
+          <div>
+            <div className="bc-kicker">{t("plansKicker")}</div>
+            <h3 className="mt-3 font-display text-[clamp(34px,4vw,48px)] font-extrabold uppercase leading-[.92] text-[var(--color-text-primary)]">
+              {t("plansTitle")}
+            </h3>
+            <p className="mt-3.5 text-base leading-normal text-[var(--color-text-secondary)]">{t("plansBody")}</p>
+          </div>
+          <div className="flex flex-wrap gap-2.5">
+            <Link href="/pick" className="bc-btn bc-btn-primary">
+              {t("openAPlan")}
+            </Link>
+            <Link href="/membership" className="bc-btn bc-btn-ghost">
+              {t("membershipCta")}
+            </Link>
+          </div>
+          {plansEnabled() && <PlanLine />}
+        </div>
+      </section>
     </>
   );
 }
-

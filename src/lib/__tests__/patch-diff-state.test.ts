@@ -237,28 +237,29 @@ describe("patch diff state: render paths", () => {
   });
 
   test("the homepage shows no changed-augment count, so an unmeasured diff can't read as zero", () => {
-    // The old Home printed a count (unknown when unmeasured). v3 Home drops the
-    // count; the patch notes' own page states which of the two empties it is.
+    // The old Home printed a count (unknown when unmeasured). Home lists the
+    // augments the patch notes name, never a count, and an empty list says
+    // "not listed yet" rather than "no changes".
     const home = readFileSync(
       path.join(process.cwd(), "src/app/[locale]/page.tsx"),
       "utf8",
     );
 
-    expect(home).toContain('const measured = patchChangeState(note) !== "unavailable";');
-    expect(home).not.toMatch(/MetaAtAGlance|changedAugmentCount/);
+    expect(home).not.toMatch(/MetaAtAGlance|changedAugmentCount|changed\.length\}/);
+    expect(home).toContain('t("changedNone"');
+    for (const locale of ["en", "zh-TW", "zh-CN", "ja", "ko"]) {
+      const m = JSON.parse(readFileSync(path.join(process.cwd(), "messages", `${locale}.json`), "utf8"));
+      expect(m.home.changedNone, locale).toBeTruthy();
+    }
+    expect(JSON.parse(readFileSync(path.join(process.cwd(), "messages/en.json"), "utf8")).home.changedNone).toMatch(/yet/);
   });
 
-  test("the homepage banner stops promising a change list it does not have", () => {
+  test("the homepage marks a provisional change list as provisional", () => {
     const home = readFileSync(
       path.join(process.cwd(), "src/app/[locale]/page.tsx"),
       "utf8",
     );
-    const banner = readFileSync(
-      path.join(process.cwd(), "src/components/dashboard/PatchPulseBanner.tsx"),
-      "utf8",
-    );
-
-    expect(home).toContain("<PatchPulseBanner changesMeasured={measured} />");
-    expect(banner).toContain('changesMeasured ? t("seeWhatChanged") : tNav("patchNotes")');
+    expect(home).toContain('status === "provisional"');
+    expect(home).toContain('t("changedProvisional")');
   });
 });

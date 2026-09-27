@@ -1,4 +1,8 @@
 import type { Metadata } from "next";
+import { loadChampionChanges } from "@/lib/champions/broadcast-rows";
+import { readPatchClocks } from "@/lib/data/clocks";
+import { Delta, FreshLine, TierLabel } from "@/components/ui/broadcast";
+import { Link } from "@/i18n/navigation";
 import { V3AdSlot } from "@/components/ads/V3AdSlot";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { requireActiveEntitlement } from "@/lib/entitlements/server";
@@ -34,7 +38,6 @@ import type { DecisionGrade } from "@/lib/contracts/decision";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ChampionHub } from "@/components/pick/ChampionHub";
 import { RememberChampion } from "@/components/home/RememberChampion";
-import { LetterChip } from "@/components/grades/LetterChip";
 import { loadIconIndex, loadItemNames } from "@/lib/score/assets";
 import { loadChampionHistory, loadChampionLetters, loadPatchState, loadScorePack } from "@/lib/score/pack";
 import { ChampionHistoryLine } from "@/components/member/ChampionHistoryLine";
@@ -80,6 +83,9 @@ type AbilityStatLabels = {
 // ─── Static params for all current-patch champions ───────────────────────────
 
 export const dynamicParams = false;
+
+const ROLES = new Set(["assassin", "fighter", "mage", "marksman", "support", "tank"]);
+const KIT_TAGS = new Set(["attack", "ability", "cc", "crit", "dot", "haste", "heal_shield", "movement", "on_hit", "tank", "mana"]);
 
 export async function generateStaticParams() {
   const { champions } = await readChampionsFile<{ champions: ChampionData[] }>();
@@ -146,9 +152,10 @@ export default async function ChampionPage({
   // v3 hub: the same payload the Pick screen uses. Null while the augment
   // statistics kill switch is off, so no grade or augment number renders.
   const th = await getTranslations("hub");
+  const tb = await getTranslations("bc");
+  const tt = await getTranslations("tierList.tiers");
+  const tf = await getTranslations("tierList.filters");
   const scorePack = loadScorePack();
-  // the champion's own letter: from its win rate, so it stays on with the augment switch off
-  const championLetter = loadChampionLetters()?.get(slug) ?? null;
   const hubPayload = scorePack
     ? buildPickPayload({ pack: scorePack, slug, locale, championRecord: champ, icons: loadIconIndex(), items: loadItemNames() })
     : null;
@@ -474,97 +481,126 @@ export default async function ChampionPage({
     kitTagLabels: champ.kit_tags,
   });
 
+  const changes = loadChampionChanges().get(slug) ?? null;
+  const tierKey: Record<string, string> = { "S+": "god", S: "strong", A: "good", B: "average", C: "weak" };
+  const kitLabel = (k: string) => (KIT_TAGS.has(k) ? tb(`kitTag.${k}`) : k);
+  const roleLabel = (r: string) => (ROLES.has(r) ? tf(r) : r);
+  const clocks = await readPatchClocks();
+  const statsDate = clocks.statisticsObservedAt
+    ? new Date(clocks.statisticsObservedAt).toLocaleDateString(locale, { month: "short", day: "numeric", timeZone: "UTC" })
+    : null;
+
   return (
-    <div className="py-4 sm:py-8 max-w-4xl">
+    <div>
       <JsonLd data={championJsonLd} />
-      {/* ─── Header ─── */}
-      <div className="flex items-center gap-3 sm:gap-5 mb-4 sm:mb-6">
-        <div className="relative w-14 h-14 sm:w-20 sm:h-20 rounded-full overflow-hidden border-2 border-[var(--color-neon-primary)]/40 shrink-0">
-          <Image
-            src={champ.icon}
-            alt={champName}
-            fill
-            className="object-cover"
-            sizes="(max-width: 640px) 56px, 80px"
-          />
-        </div>
-        <div className="flex-1 min-w-0">
-          <div className="flex items-center gap-2 sm:gap-3">
-            <h1 className="text-xl sm:text-3xl font-bold truncate">{champName}</h1>
-            {championLetter ? (
-              <LetterChip
-                kind="champion"
-                letter={championLetter.letter}
-                thin={championLetter.outlined}
-                size="lg"
-                label={th("championGrade", { champion: champName, letter: championLetter.letter })}
-              />
-            ) : (
-              <span className="text-xs font-semibold text-[var(--color-text-muted)]">
-                {t("statisticsUnavailableShort")}
-              </span>
-            )}
-          </div>
-          {memberExtrasEnabled() && (
-            <ChampionHistoryLine
-              history={loadChampionHistory()?.get(slug) ?? null}
-              total={loadChampionLetters()?.size ?? 0}
-              predates={loadPatchState().predates}
+      {/* ─── Header (Broadcast) ─── */}
+      <section className="pt-6">
+        <Link href="/champions" className="font-display text-sm font-bold uppercase leading-none tracking-[.1em] text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)]">
+          {tb("backToTiers")}
+        </Link>
+        <div className="mt-[22px] flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
+          <div className="flex flex-wrap items-end gap-[22px]">
+            <Image
+              src={champ.icon}
+              alt={champName}
+              width={104}
+              height={104}
+              priority
+              className="h-[104px] w-[104px] border border-[var(--color-border-hover)] bg-[#1f1b2a]"
             />
-          )}
-          <div className="flex items-center gap-3 mt-1 text-sm text-[var(--color-text-secondary)]">
-            {hasWinRate && (
-              <span className="font-bold text-[var(--color-wr-high)]">
-                {activeChamp.win_rate!.toFixed(1)}% {t("winRateAbbr")}
-              </span>
-            )}
-            {hasPickRate && (
-              <span className="text-xs">
-                {activeChamp.pick_rate!.toFixed(1)}% {t("pickRateAbbr")}
-              </span>
-            )}
-            {/* Name the one missing field, but only when something else is
-                known — otherwise the "no statistics" line below says it. */}
-            {!hasPickRate && pickRateTracked && hasAnyStatistic && (
-              <span className="text-xs text-[var(--color-text-muted)]">
-                {t("pickRateUnavailable")}
-              </span>
-            )}
-            {!hasAnyStatistic && (
-              <span className="font-medium text-amber-300">
-                {t("statisticsUnavailable")}
-              </span>
-            )}
-            <span className="text-[10px] text-[var(--color-text-muted)]">{t("patchLabel", { patch })}</span>
+            <div>
+              {champ.tier && tierKey[champ.tier] && <TierLabel tier={champ.tier}>{tt(tierKey[champ.tier])}</TierLabel>}
+              <h1 className="mt-3 font-display text-[clamp(52px,7vw,92px)] font-extrabold uppercase leading-[.86] text-[var(--color-text-primary)]">
+                {champName}
+              </h1>
+              <div className="mt-2 text-[15px] font-medium leading-[1.3] text-[var(--color-text-secondary)]">
+                {(champ.tags ?? []).map(roleLabel).join(" · ")}
+              </div>
+              {memberExtrasEnabled() && (
+                <ChampionHistoryLine
+                  history={loadChampionHistory()?.get(slug) ?? null}
+                  total={loadChampionLetters()?.size ?? 0}
+                  predates={loadPatchState().predates}
+                />
+              )}
+            </div>
           </div>
-          <div className="flex gap-1 mt-1.5 flex-wrap">
-            {(champ.classes ?? champ.tags).map((cl) => (
-              <span
-                key={cl}
-                className="px-1.5 py-0.5 text-[10px] font-medium rounded border border-[var(--color-border-default)] text-[var(--color-text-secondary)] capitalize"
-              >
-                {cl}
+          <div className="flex flex-col items-start gap-2.5">
+            {hasAnyStatistic ? (
+              <div className="bc-stats">
+                {hasWinRate && (
+                  <div className="px-5 pb-3.5 pt-3">
+                    <div className="flex items-baseline gap-2">
+                      <span className="font-display text-[44px] font-extrabold leading-none text-[var(--color-text-primary)]">
+                        {activeChamp.win_rate!.toFixed(1)}
+                        <span className="text-[22px] text-[var(--color-text-muted)]">%</span>
+                      </span>
+                      <span className="font-display text-sm font-bold leading-none tracking-[.1em] text-[var(--color-text-muted)]">{tb("wr")}</span>
+                    </div>
+                    <div className="mt-3 flex flex-col gap-[7px] font-display text-[13px] font-bold uppercase leading-none tracking-[.06em]">
+                      {changes?.day != null && (
+                        <span className="flex items-center gap-2">
+                          <span className="min-w-[84px] text-[var(--color-text-muted)]">{tb("day")}</span>
+                          <Delta value={changes.day} className="text-[13px]" />
+                        </span>
+                      )}
+                      {changes?.sincePatch != null && changes.fromPatch && (
+                        <span className="flex items-center gap-2">
+                          <span className="min-w-[84px] text-[var(--color-text-muted)]">{tb("sincePatch", { patch: changes.fromPatch })}</span>
+                          <Delta value={changes.sincePatch} className="text-[13px]" />
+                        </span>
+                      )}
+                      {hasPickRate && (
+                        <span className="flex items-center gap-2">
+                          <span className="min-w-[84px] text-[var(--color-text-muted)]">{tb("pr")}</span>
+                          <span className="text-[var(--color-text-secondary)]">{activeChamp.pick_rate!.toFixed(1)}%</span>
+                        </span>
+                      )}
+                      {!hasPickRate && pickRateTracked && hasAnyStatistic && (
+                        <span className="normal-case tracking-normal text-[var(--color-text-muted)]">{t("pickRateUnavailable")}</span>
+                      )}
+                    </div>
+                  </div>
+                )}
+                {champ.rank != null && (
+                  <div className="px-5 pb-3.5 pt-3">
+                    <div className="font-display text-[44px] font-extrabold leading-none text-[var(--color-text-primary)]">#{champ.rank}</div>
+                    <div className="mt-1.5 font-display text-[13px] font-semibold uppercase leading-none tracking-[.1em] text-[var(--color-text-muted)]">
+                      {tb("ofCount", { count: champions.length })}
+                    </div>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <span className="font-medium text-amber-300">{t("statisticsUnavailable")}</span>
+            )}
+            <FreshLine>
+              {t("patchLabel", { patch })}
+              {statsDate && <> · {tb("statsUpdated", { date: statsDate })}</>}
+            </FreshLine>
+          </div>
+        </div>
+        <nav className="mt-7 flex gap-x-7 border-b border-[var(--color-border-default)]" aria-label={champName}>
+          <Link href={`/champions/${champ.slug}`} aria-current="page" className="bc-tab flex items-center text-lg">
+            {tb("overview")}
+          </Link>
+          <Link href={`/pick/${champ.slug}`} className="bc-tab flex items-center text-lg">
+            {tb("plan")}
+          </Link>
+        </nav>
+        {(champ.kit_tags ?? []).length > 0 && (
+          <div className="mt-5 flex flex-wrap items-center gap-1.5">
+            <span className="mr-2 font-display text-[13px] font-bold uppercase tracking-[.1em] text-[var(--color-text-muted)]">{tb("kit")}</span>
+            {(champ.kit_tags ?? []).map((tag) => (
+              <span key={tag} className="border border-[var(--color-border-hover)] px-2.5 py-1.5 text-[13px] font-semibold leading-none text-[var(--color-text-secondary)]">
+                {kitLabel(tag)}
               </span>
             ))}
           </div>
-          {(champ.kit_tags ?? []).length > 0 && (
-            <div className="flex gap-1 mt-1 flex-wrap">
-              {(champ.kit_tags ?? []).map((tag) => (
-                <span
-                  key={tag}
-                  className="px-1.5 py-0.5 text-[10px] rounded border border-[var(--color-neon-primary)]/30 bg-[var(--color-neon-primary)]/5 text-[var(--color-neon-primary)]/70"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-          )}
-        </div>
-      </div>
+        )}
+      </section>
 
-      {/* Neon divider */}
-      <div className="h-0.5 mb-4 rounded-full bg-gradient-to-r from-[var(--color-neon-primary)] to-[var(--color-neon-secondary)]" />
-
+      <div className="max-w-4xl py-6">
       {/* ─── v3 decision hub: Plan card, graded augments, boots, build orders ─── */}
       <RememberChampion slug={slug} />
       {hubPayload ? (
@@ -825,6 +861,7 @@ export default async function ChampionPage({
         )}
       </section>
       </details>
+      </div>
     </div>
   );
 }

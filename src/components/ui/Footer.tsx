@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { readPatchClocks } from "@/lib/data/clocks";
+import { Logo, NAV_ITEMS } from "@/components/ui/nav-config";
 
 export async function Footer() {
   const t = await getTranslations("footer");
@@ -13,14 +14,7 @@ export async function Footer() {
   const year = new Date().getFullYear();
 
   const columns: Array<{ title: string; links: Array<{ href: string; label: string }> }> = [
-    {
-      title: t("exploreTitle"),
-      links: [
-        { href: "/champions", label: tn("champions") },
-        { href: "/augments", label: tn("augments") },
-        { href: "/patch-notes", label: tn("patchNotes") },
-      ],
-    },
+    { title: t("exploreTitle"), links: NAV_ITEMS.map((n) => ({ href: n.href, label: tn(n.key) })) },
     {
       title: t("accountTitle"),
       links: [
@@ -41,58 +35,37 @@ export async function Footer() {
   ];
 
   return (
-    <footer className="mt-12 border-t border-[var(--color-border-default)]">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
-        <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
-          {/* Brand */}
-          <div className="col-span-2 sm:col-span-1">
-            <div className="flex items-center gap-2 font-bold text-base text-[var(--color-text-primary)]">
-              <span className="text-[var(--color-neon-primary)]">⚡</span>
-              <span>Mayhem Oracle</span>
-            </div>
-            <p className="mt-2 text-sm text-[var(--color-text-muted)]">{t("tagline")}</p>
-            {patch && (
-              <span className="mt-3 inline-block rounded-md border border-[var(--color-border-default)] bg-[var(--color-bg-card)] px-2 py-0.5 text-xs text-[var(--color-text-secondary)]">
-                {tc("patchLabel", { patch })}
-              </span>
-            )}
-          </div>
+    <footer className="mt-0 border-t border-[var(--color-border-default)] bg-[#09080d] px-[clamp(16px,4vw,28px)] pb-[calc(96px+env(safe-area-inset-bottom))] pt-10 md:pb-10">
+      <div className="mx-auto flex max-w-[1400px] flex-wrap justify-between gap-8">
+        <div className="max-w-[420px] flex-[1_1_280px]">
+          <Logo size={22} />
+          <p className="mt-3.5 text-[13px] leading-[1.55] text-[var(--color-text-muted)]">{t("riotDisclaimer")}</p>
+          <p className="mt-2.5 text-[13px] leading-[1.55] text-[var(--color-text-muted)]">
+            <a href="https://aramgg.com" target="_blank" rel="noopener noreferrer" className="hover:text-[var(--color-text-primary)]">
+              {tc("dataSource")}
+            </a>
+            {patch && <> · {tc("patchLabel", { patch })}</>}
+          </p>
+          <p className="mt-2.5 text-[13px] text-[var(--color-text-dim)]">{t("copyright", { year })}</p>
+        </div>
 
-          {/* Link columns */}
+        <div className="flex flex-wrap gap-10">
           {columns.map((col) => (
-            <nav key={col.title} aria-label={col.title} className="flex flex-col gap-2">
-              <h2 className="text-xs font-semibold uppercase tracking-widest text-[var(--color-text-muted)]">
+            <nav key={col.title} aria-label={col.title} className="flex flex-col gap-2.5">
+              <h2 className="font-display text-[13px] font-bold uppercase leading-none tracking-[.12em] text-[var(--color-text-dim)]">
                 {col.title}
               </h2>
               {col.links.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="text-sm text-[var(--color-text-secondary)] transition-colors hover:text-[var(--color-neon-primary)]"
+                  className="text-[14.5px] font-medium leading-[1.2] text-[var(--color-text-secondary)] transition-colors hover:text-[var(--color-text-primary)]"
                 >
                   {link.label}
                 </Link>
               ))}
             </nav>
           ))}
-        </div>
-
-        {/* Disclaimer row */}
-        <div className="mt-10 border-t border-[var(--color-border-default)] pt-6 text-xs text-[var(--color-text-muted)]">
-          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-            <span>{t("copyright", { year })}</span>
-            <a
-              href="https://arammayhem.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="transition-colors hover:text-[var(--color-neon-primary)]"
-            >
-              {tc("dataSource")}
-            </a>
-          </div>
-          <p className="mt-3 leading-relaxed text-[var(--color-text-muted)]/80">
-            {t("riotDisclaimer")}
-          </p>
         </div>
       </div>
     </footer>

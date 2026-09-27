@@ -7,6 +7,9 @@ export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://wasfun.lol"
 ).replace(/\/$/, "");
 
+/** Brand name shown in metadata, JSON-LD and the site chrome. */
+export const SITE_NAME = "wasfun.lol";
+
 /**
  * Operator contact address, surfaced on the Contact page and in legal copy.
  * Placeholder — set NEXT_PUBLIC_CONTACT_EMAIL in prod to a monitored inbox.

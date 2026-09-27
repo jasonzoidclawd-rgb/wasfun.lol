@@ -3,121 +3,86 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { usePathname, Link } from "@/i18n/navigation";
+import { isNavActive } from "@/components/ui/nav-config";
 
-const PRIMARY_TABS = [
-  { href: "/", glyph: "⌂", key: "tabHome" },
-  { href: "/champions", glyph: "▤", key: "tabTiers" },
+const TABS = [
+  { href: "/", key: "home", match: [] as string[] },
+  { href: "/champions", key: "champions", match: ["/champions", "/tier-list"] },
+  { href: "/pick", key: "plan", match: ["/pick", "/plans"] },
+  { href: "/augments", key: "augments", match: ["/augments"] },
 ] as const;
 
-const SECONDARY_TAB = { href: "/augments", glyph: "◆", key: "tabAugments" } as const;
-
 // Routes that don't fit the five-slot tab bar; reachable via the More sheet.
-// account is here too since Navbar's account icon is lg:flex-only below lg.
 const MORE_LINKS = [
-  { href: "/advisor", key: "advisor" },
-  { href: "/items", key: "items" },
-  { href: "/damage-sim", key: "damageSim" },
   { href: "/patch-notes", key: "patchNotes" },
+  { href: "/tools", key: "tools" },
+  { href: "/advisor", key: "advisor" },
+  { href: "/membership", key: "membership" },
   { href: "/account", key: "account" },
 ] as const;
 
+/** Phone bottom bar (Broadcast): four sections plus a More sheet, below md. */
 export function MobileTabBar() {
-  const t = useTranslations("dashboard");
-  const tNav = useTranslations("nav");
+  const t = useTranslations("nav");
   const pathname = usePathname();
   const [moreOpen, setMoreOpen] = useState(false);
 
-  const isActive = (href: string) =>
-    href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(href + "/");
-  const moreActive = MORE_LINKS.some((item) => isActive(item.href));
+  const isActive = (href: string, match: readonly string[]) =>
+    href === "/" ? pathname === "/" : isNavActive(pathname, match);
+  const tabClass = (on: boolean) =>
+    `flex flex-col items-center justify-center gap-[7px] font-display text-[13px] font-bold uppercase leading-none tracking-[.08em] ${
+      on ? "text-[var(--color-text-primary)] shadow-[inset_0_3px_0_var(--color-neon-primary)]" : "text-[var(--color-text-muted)]"
+    }`;
+  const dot = (on: boolean) => (
+    <span aria-hidden="true" className={`h-1.5 w-1.5 ${on ? "bg-[var(--color-neon-primary)]" : "bg-[#3a3448]"}`} />
+  );
 
   return (
     <>
       {moreOpen && (
-        <button
-          type="button"
-          aria-label={t("dismiss")}
-          onClick={() => setMoreOpen(false)}
-          className="fixed inset-0 z-40 bg-black/60 lg:hidden"
-        />
-      )}
-
-      {moreOpen && (
-        <div
-          role="dialog"
-          aria-label={t("moreSheetTitle")}
-          className="fixed inset-x-0 bottom-[calc(58px+env(safe-area-inset-bottom))] z-40
-                     rounded-t-2xl border-t border-[var(--color-border-default)]
-                     bg-[var(--color-bg-card)] p-2 pb-[max(8px,env(safe-area-inset-bottom))] lg:hidden"
-        >
-          <div className="px-3 py-2 text-xs font-semibold uppercase tracking-wide text-[var(--color-text-secondary)]">
-            {t("moreSheetTitle")}
+        <>
+          <button
+            type="button"
+            aria-label={t("closeMore")}
+            onClick={() => setMoreOpen(false)}
+            className="fixed inset-0 z-50 bg-[rgba(5,4,9,0.6)] md:hidden"
+          />
+          <div
+            role="dialog"
+            aria-label={t("more")}
+            className="fixed inset-x-0 bottom-[calc(64px+env(safe-area-inset-bottom))] z-[51] border-t border-[var(--color-border-hover)] bg-[var(--color-bg-card)] px-4 pb-3 pt-1.5 md:hidden"
+          >
+            {MORE_LINKS.map((item) => (
+              <Link
+                key={item.key}
+                href={item.href}
+                onClick={() => setMoreOpen(false)}
+                className="flex h-[54px] items-center justify-between border-b border-[var(--color-border-default)] font-display text-[19px] font-bold uppercase leading-none tracking-[.06em] text-[var(--color-text-primary)]"
+              >
+                {t(item.key)}
+              </Link>
+            ))}
           </div>
-          {MORE_LINKS.map((item) => (
-            <Link
-              key={item.key}
-              href={item.href}
-              onClick={() => setMoreOpen(false)}
-              className="flex min-h-11 items-center rounded-lg px-3 text-sm text-[var(--color-text-primary)] hover:bg-[var(--color-bg-card-hover)]"
-            >
-              {tNav(item.key)}
-            </Link>
-          ))}
-        </div>
+        </>
       )}
 
       <nav
-        className="fixed inset-x-0 bottom-0 z-50 grid grid-cols-5 border-t border-[var(--color-border-default)]
-                   bg-[var(--color-bg-primary)]/92 backdrop-blur-lg lg:hidden"
-        style={{
-          height: "calc(58px + env(safe-area-inset-bottom))",
-          paddingBottom: "env(safe-area-inset-bottom)",
-        }}
+        aria-label={t("toggleMenu")}
+        className="fixed inset-x-0 bottom-0 z-[52] grid grid-cols-5 border-t border-[var(--color-border-default)] bg-[var(--color-bg-primary)] md:hidden"
+        style={{ height: "calc(64px + env(safe-area-inset-bottom))", paddingBottom: "env(safe-area-inset-bottom)" }}
       >
-        {PRIMARY_TABS.map((tab) => (
-          <Link
-            key={tab.key}
-            href={tab.href}
-            aria-current={isActive(tab.href) ? "page" : undefined}
-            className={`grid min-h-11 place-items-center gap-0.5 text-[10.5px]
-              ${isActive(tab.href) ? "text-[var(--color-neon-primary)]" : "text-[var(--color-text-secondary)]"}`}
-          >
-            <span className="text-lg leading-none" aria-hidden="true">{tab.glyph}</span>
-            {t(tab.key)}
-          </Link>
-        ))}
-
-        <Link
-          href="/pick"
-          aria-label={t("tabPick")}
-          aria-current={isActive("/pick") ? "page" : undefined}
-          className="grid h-14 w-14 -translate-y-3 place-items-center self-center rounded-full text-2xl text-[#06121a]
-                     bg-[linear-gradient(135deg,var(--color-neon-secondary),var(--color-neon-primary))]
-                     shadow-[0_8px_24px_-6px_rgba(0,212,255,0.55)]"
-        >
-          ⚡
-        </Link>
-
-        <Link
-          href={SECONDARY_TAB.href}
-          aria-current={isActive(SECONDARY_TAB.href) ? "page" : undefined}
-          className={`grid min-h-11 place-items-center gap-0.5 text-[10.5px]
-            ${isActive(SECONDARY_TAB.href) ? "text-[var(--color-neon-primary)]" : "text-[var(--color-text-secondary)]"}`}
-        >
-          <span className="text-lg leading-none" aria-hidden="true">{SECONDARY_TAB.glyph}</span>
-          {t(SECONDARY_TAB.key)}
-        </Link>
-
-        <button
-          type="button"
-          aria-expanded={moreOpen}
-          aria-current={!moreOpen && moreActive ? "page" : undefined}
-          onClick={() => setMoreOpen((v) => !v)}
-          className={`grid min-h-11 place-items-center gap-0.5 text-[10.5px]
-            ${moreActive ? "text-[var(--color-neon-primary)]" : "text-[var(--color-text-secondary)]"}`}
-        >
-          <span className="text-lg leading-none" aria-hidden="true">☰</span>
-          {t("tabMore")}
+        {TABS.map((tab) => {
+          const on = !moreOpen && isActive(tab.href, tab.match);
+          return (
+            <Link key={tab.key} href={tab.href} aria-current={on ? "page" : undefined} className={tabClass(on)}>
+              {dot(on)}
+              {t(tab.key)}
+            </Link>
+          );
+        })}
+        <button type="button" aria-expanded={moreOpen} onClick={() => setMoreOpen((v) => !v)} className={tabClass(moreOpen)}>
+          {dot(moreOpen)}
+          {t("more")}
         </button>
       </nav>
     </>

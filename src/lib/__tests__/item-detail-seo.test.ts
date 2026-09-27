@@ -85,7 +85,7 @@ describe("item detail structured data", () => {
     const items = breadcrumbs?.itemListElement as Array<Record<string, unknown>>;
     expect(items).toHaveLength(3);
     expect(items.map((item) => item.name)).toEqual([
-      "Mayhem Oracle",
+      "wasfun.lol",
       "Items",
       "Atma's Reckoning",
     ]);
