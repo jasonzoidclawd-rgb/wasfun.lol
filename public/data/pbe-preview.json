@@ -3,8 +3,8 @@
   "branch": "pbe",
   "lane": "preview",
   "status": "fresh",
-  "source_patch_label": "pbe-cycle-16.20.8224341+branch.main.content.beta",
-  "observed_at": "2026-09-28T18:02:51.490541Z",
+  "source_patch_label": "pbe-cycle-16.20.8228977+branch.main.content.beta",
+  "observed_at": "2026-09-28T22:49:45.601532Z",
   "events": [
     {
       "entity_type": "item",
@@ -33,8 +33,8 @@
           "HealthRegen"
         ]
       },
-      "detected_at": "2026-09-28T18:02:51.490541Z",
-      "source_patch_label": "pbe-cycle-16.20.8224341+branch.main.content.beta",
+      "detected_at": "2026-09-28T22:49:45.601532Z",
+      "source_patch_label": "pbe-cycle-16.20.8228977+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -59,8 +59,8 @@
       "after": {
         "description": "<mainText><stats><attention> 76</attention> Magic Resist<br><attention> 8%</attention> Move Speed<br><attention> 40</attention> Health Regen per 5 seconds</stats><br><br><jadeUnique>Steadfast</jadeUnique>: Regenerate an additional <scaleHealth> health</scaleHealth> per 5 seconds.</mainText>"
       },
-      "detected_at": "2026-09-28T18:02:51.490541Z",
-      "source_patch_label": "pbe-cycle-16.20.8224341+branch.main.content.beta",
+      "detected_at": "2026-09-28T22:49:45.601532Z",
+      "source_patch_label": "pbe-cycle-16.20.8228977+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -85,8 +85,8 @@
       "after": {
         "description": "<mainText><stats><attention> 400</attention> Health<br><attention> 55</attention> Magic Resist<br><attention> 20</attention> Health Regen per 5 seconds<br><attention> 20%</attention> Cooldown Reduction</stats><br><br><jadeUnique>Lifeforce:</jadeUnique> Increases <healing>self-healing</healing>, <healing>Health Regen</healing>, <lifeSteal>Lifesteal</lifeSteal>, and <lifeSteal>Spell Vamp</lifeSteal> effects by 20%.</mainText>"
       },
-      "detected_at": "2026-09-28T18:02:51.490541Z",
-      "source_patch_label": "pbe-cycle-16.20.8224341+branch.main.content.beta",
+      "detected_at": "2026-09-28T22:49:45.601532Z",
+      "source_patch_label": "pbe-cycle-16.20.8228977+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -111,8 +111,8 @@
       "after": {
         "description": "<mainText><stats><attention> 25</attention> Attack Damage</stats><br><br><jadeUnique>Onslaught:</jadeUnique> -0% Cooldown Reduction<br><jadeUnique>Crushing Blow:</jadeUnique> <armorPen>10 Lethality</armorPen></mainText>"
       },
-      "detected_at": "2026-09-28T18:02:51.490541Z",
-      "source_patch_label": "pbe-cycle-16.20.8224341+branch.main.content.beta",
+      "detected_at": "2026-09-28T22:49:45.601532Z",
+      "source_patch_label": "pbe-cycle-16.20.8228977+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -137,8 +137,8 @@
       "after": {
         "description": "<mainText><stats></stats><br><br>Takedown champions, minions, towers, plates, and epic monsters to complete your quest. Earn points much faster in top lane!<br><br><font color = '#00FF00'>Rewards</font><br>• Enhance your Teleport with a large max-health shield on use and reduced cooldown<br>• Flat bonus experience, more experience from all sources, and increased level cap</mainText>"
       },
-      "detected_at": "2026-09-28T18:02:51.490541Z",
-      "source_patch_label": "pbe-cycle-16.20.8224341+branch.main.content.beta",
+      "detected_at": "2026-09-28T22:49:45.601532Z",
+      "source_patch_label": "pbe-cycle-16.20.8228977+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": false
@@ -162,8 +162,8 @@
       "after": {
         "description": "<mainText><stats></stats><br><br><font color = '#00FF00'>Rewards</font><br>• Enhance your Teleport with a  shield for 10s on use and 30s reduced cooldown<br>• Flat bonus experience, more experience from all sources, and an increased level cap</mainText>"
       },
-      "detected_at": "2026-09-28T18:02:51.490541Z",
-      "source_patch_label": "pbe-cycle-16.20.8224341+branch.main.content.beta",
+      "detected_at": "2026-09-28T22:49:45.601532Z",
+      "source_patch_label": "pbe-cycle-16.20.8228977+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": false
@@ -187,8 +187,8 @@
       "after": {
         "description": "<mainText><stats><attention> 920</attention> Health<br><attention> 30</attention> Health Regen per 5 seconds</stats><br><br><jadeUnique>Passive:</jadeUnique> Permanently gain <scaleHealth>3.5 Health</scaleHealth> and <healing>0.1 Health Regen</healing> per 5 sec. per stack. 1 stack is gained per minion or monster kill and 10 stacks are gained per Takedown. Maximum bonuses: <scaleHealth> Health</scaleHealth> and <healing> Health Regen</healing> per 5 seconds.</mainText>"
       },
-      "detected_at": "2026-09-28T18:02:51.490541Z",
-      "source_patch_label": "pbe-cycle-16.20.8224341+branch.main.content.beta",
+      "detected_at": "2026-09-28T22:49:45.601532Z",
+      "source_patch_label": "pbe-cycle-16.20.8228977+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": true,
