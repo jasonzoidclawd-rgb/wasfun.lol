@@ -56,7 +56,7 @@ from aramgg_adapter_contract import (
     validate_normalized_batch,
 )
 from aramgg_client import CreditBudgetExceeded, HttpStatusError
-from aramgg_feeds import LANE_VERSION, PROVIDER, build_feeds
+from aramgg_feeds import LANE_VERSION, PROVIDER, build_feeds, resolve_global_augment
 from cdragon_snapshot_diff import atomic_write_many, recover_pending_transaction
 from data_paths import INTERNAL_DATA_DIR
 from patch_version import parse_patch
@@ -198,6 +198,33 @@ def run_refresh(
         if check_lists is not None:
             check_lists(raw["version"], raw["global"], raw["index"])
         ids = normalizer.champion_ids(raw["index"])
+
+        # New identity failures are visible from the cheap global list. Reject
+        # them before the one-request-per-champion loop. Reviewed
+        # alias:unresolved rows are deliberately allowed through: the provider
+        # measurement is preserved, but it cannot impersonate a CDragon card.
+        preview_global = getattr(normalizer, "global_rows", None)
+        if preview_global is not None:
+            stage = "identity"
+            if identity_ctx is None:
+                from augment_stats_identity import load_identity_context
+                identity_ctx = load_identity_context()
+            unreviewed = []
+            for row in preview_global(raw["version"], raw["global"]):
+                augment_id, method = resolve_global_augment(row, identity_ctx)
+                if row.availability == "live" and augment_id is None and (
+                    method == "unmatched"
+                    or method.startswith(("ambiguous", "slug-candidate", "alias:rarity"))
+                ):
+                    unreviewed.append((row.source_id, row.source_name, method))
+            if unreviewed:
+                sample = ", ".join(
+                    f"{sid}:{name} ({method})" for sid, name, method in unreviewed[:8]
+                )
+                raise ValueError(
+                    f"{len(unreviewed)} live ARAMGG augments need identity review "
+                    f"before paid champion fetch: {sample}"
+                )
 
         stage = "fetch"
         # Refuse a per-champion sync today's credits cannot finish before spending any on it:
