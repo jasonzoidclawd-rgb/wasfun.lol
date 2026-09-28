@@ -1,17 +1,13 @@
 name: ARAMGG Full Ingest
 
 on:
-  workflow_dispatch: {}
-  push:
-    branches:
-      - "claude/verify-environment-setup-gn7soq"
+  workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
   ingest:
-    if: ${{ github.event_name == 'workflow_dispatch' || startsWith(github.event.head_commit.message, 'chore(aramgg): run full ingest') }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
