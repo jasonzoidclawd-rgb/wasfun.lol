@@ -1,6 +1,6 @@
 {
   "patch": "26.19",
-  "scraped_at": "2026-09-28T00:09:33.803830+00:00",
+  "scraped_at": "2026-09-28T17:53:27.925175+00:00",
   "schemaVersion": "augment-truth-step5",
   "sources": {
     "definition": "data/internal/augment-base-catalog.json",
@@ -12,8 +12,8 @@
     "availability": {
       "confirmed_live": 211,
       "candidate_registry_present": 1,
-      "disabled": 10,
-      "removed": 42,
+      "disabled": 8,
+      "removed": 44,
       "unverified_legacy": 14,
       "conflict": 0
     },
@@ -7213,14 +7213,12 @@
       },
       "type": "standalone",
       "availability": {
-        "status": "disabled"
+        "status": "removed"
       },
       "name_zh_CN": "卡皮巴拉空投",
       "name_zh_TW": "空降水豚",
       "name_ja": "ドロッピバラ",
       "name_ko": "카피바라 폭격",
-      "wikiDescription": "Replace a summoner spell with Droppybara. Droppybara: Call upon a massive capybara to land down at the target location after 2.5 seconds, dealing true damage equal to the 30% of the target's maximum health to enemies within a 650 radius. Deals 70% damage to minions.",
-      "wikiRarity": "prismatic",
       "description_zh_TW": "獲得召喚師技能「空降水豚」。 在短暫延遲後，召喚出水豚，造成@DamagetoChampions*100@%最大生命的真實傷害。",
       "description_zh_CN": "获得卡皮巴拉空投作为一个召唤师技能。 在一阵延迟后，召唤一个卡皮巴拉落下，造成@DamagetoChampions*100@%最大生命值的真实伤害。",
       "description_ja": "サモナースペルとしてドロッピバラを獲得する。 発動から少し遅れて、カピバラが降り注ぎ、最大体力の@DamagetoChampions*100@%にあたる確定ダメージを与える。",
@@ -7319,14 +7317,12 @@
       },
       "type": "standalone",
       "availability": {
-        "status": "disabled"
+        "status": "removed"
       },
       "name_zh_CN": "最终都市列车",
       "name_zh_TW": "終城快車",
       "name_ja": "ファイナルシティ交通",
       "name_ko": "최후의 도시 대중교통",
-      "wikiDescription": "Upon death, you summon a train over 1 second that launches towards your killer at full speed, travelling in their direction at a global distance and dealing 150 – 750 (based on level) (+ 65% bonus AD) (+ 50% AP) (+ 15% maximum health) physical damage to enemies it passes through. The train is summoned a slight distance away from the front of your killer, based on their facing direction at the time of your death, and launches towards the position they were located at the time of your death.",
-      "wikiRarity": "gold",
       "description_zh_TW": "死亡時，朝擊殺者發出一列火車，對命中的敵軍造成@Damage@物理傷害。列車沿途不停靠喔。",
       "description_zh_CN": "在你阵亡时，朝击杀你的敌人发动一辆列车，对它命中的每个敌人造成@Damage@物理伤害。这个列车不会停下。",
       "description_ja": "デス時に、自身を倒した敵に向かって列車を発車させ、命中した敵に@Damage@の物理ダメージを与える。この列車は止まらない。",

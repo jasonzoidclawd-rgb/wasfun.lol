@@ -1,6 +1,6 @@
 {
   "patch": "26.19",
-  "scraped_at": "2026-09-28T00:19:36.703426Z",
+  "scraped_at": "2026-09-28T18:02:40.716583Z",
   "availability": {
     "offerable": {
       "adapt": "confirmed_live",
@@ -226,10 +226,10 @@
       "demons-dance": "removed",
       "devil-on-your-shoulder": "disabled",
       "dont-change-the-channel": "unverified_legacy",
-      "droppybara": "disabled",
+      "droppybara": "removed",
       "executioner": "removed",
       "feel-the-burn": "removed",
-      "final-city-transit": "disabled",
+      "final-city-transit": "removed",
       "forged-by-the-master": "unverified_legacy",
       "from-downtown": "unverified_legacy",
       "frost-wraith": "removed",
@@ -291,8 +291,6 @@
   "disabled": [
     "adamant",
     "devil-on-your-shoulder",
-    "droppybara",
-    "final-city-transit",
     "perseverance",
     "quantum-computing",
     "sneakerhead",

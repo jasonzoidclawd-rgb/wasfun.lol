@@ -46,8 +46,8 @@
     "byStatus": {
       "confirmed_live": 211,
       "candidate_registry_present": 1,
-      "disabled": 10,
-      "removed": 42,
+      "disabled": 8,
+      "removed": 44,
       "unverified_legacy": 14,
       "conflict": 0
     },
@@ -2507,7 +2507,7 @@
     ]
   },
   "disabled": {
-    "count": 10,
+    "count": 8,
     "augments": [
       {
         "slug": "adamant",
@@ -2620,121 +2620,6 @@
               "wiki"
             ],
             "removedSources": []
-          }
-        }
-      },
-      {
-        "slug": "droppybara",
-        "augmentId": "Dropybara_Active",
-        "name": "Droppybara",
-        "signals": {
-          "cdragon_registry": {
-            "present": true,
-            "augmentId": "Dropybara_Active",
-            "definitionPlaceholder": false
-          },
-          "kiwi": {
-            "present": true,
-            "keys": [
-              "kiwi_dropybara_active_name"
-            ],
-            "tokens": [
-              "dropybaraactive"
-            ]
-          },
-          "wiki": {
-            "present": true,
-            "status": "disabled",
-            "availabilityNotes": [
-              "This augment is only offered to up to 1 player on each team for a given game.",
-              "This augment is currently disabled."
-            ],
-            "hasDescription": true,
-            "hasNotes": false,
-            "wikiFetchedAt": "2026-09-10T09:00:15+00:00"
-          },
-          "tencent": {
-            "status": null
-          },
-          "telemetry": {
-            "status": null
-          },
-          "cdragon_diff": {
-            "removed": false
-          },
-          "tombstone": {
-            "removed": true
-          },
-          "existing_catalog": {
-            "slug": "droppybara",
-            "lifecycle": "removed"
-          },
-          "resolution": {
-            "liveSources": [],
-            "disabledSources": [
-              "wiki"
-            ],
-            "removedSources": [
-              "tombstone"
-            ]
-          }
-        }
-      },
-      {
-        "slug": "final-city-transit",
-        "augmentId": "TrainOfTheDead",
-        "name": "Final City Transit",
-        "signals": {
-          "cdragon_registry": {
-            "present": true,
-            "augmentId": "TrainOfTheDead",
-            "definitionPlaceholder": false
-          },
-          "kiwi": {
-            "present": true,
-            "keys": [
-              "kiwi_trainofthedead_name",
-              "kiwi_trainofthedead_summary",
-              "kiwi_trainofthedead_tooltip"
-            ],
-            "tokens": [
-              "trainofthedead"
-            ]
-          },
-          "wiki": {
-            "present": true,
-            "status": "disabled",
-            "availabilityNotes": [
-              "This augment is currently disabled."
-            ],
-            "hasDescription": true,
-            "hasNotes": false,
-            "wikiFetchedAt": "2026-09-10T09:00:15+00:00"
-          },
-          "tencent": {
-            "status": null
-          },
-          "telemetry": {
-            "status": null
-          },
-          "cdragon_diff": {
-            "removed": false
-          },
-          "tombstone": {
-            "removed": true
-          },
-          "existing_catalog": {
-            "slug": "final-city-transit",
-            "lifecycle": "removed"
-          },
-          "resolution": {
-            "liveSources": [],
-            "disabledSources": [
-              "wiki"
-            ],
-            "removedSources": [
-              "tombstone"
-            ]
           }
         }
       },
@@ -3086,7 +2971,7 @@
     ]
   },
   "removed": {
-    "count": 42,
+    "count": 44,
     "augments": [
       {
         "slug": "bounce-of-the-poro-king",
@@ -3412,6 +3297,58 @@
         }
       },
       {
+        "slug": "droppybara",
+        "augmentId": "Dropybara_Active",
+        "name": "Droppybara",
+        "signals": {
+          "cdragon_registry": {
+            "present": true,
+            "augmentId": "Dropybara_Active",
+            "definitionPlaceholder": false
+          },
+          "kiwi": {
+            "present": true,
+            "keys": [
+              "kiwi_dropybara_active_name"
+            ],
+            "tokens": [
+              "dropybaraactive"
+            ]
+          },
+          "wiki": {
+            "present": false,
+            "status": "absent",
+            "availabilityNotes": [],
+            "hasDescription": false,
+            "hasNotes": false,
+            "wikiFetchedAt": null
+          },
+          "tencent": {
+            "status": null
+          },
+          "telemetry": {
+            "status": null
+          },
+          "cdragon_diff": {
+            "removed": false
+          },
+          "tombstone": {
+            "removed": true
+          },
+          "existing_catalog": {
+            "slug": "droppybara",
+            "lifecycle": "removed"
+          },
+          "resolution": {
+            "liveSources": [],
+            "disabledSources": [],
+            "removedSources": [
+              "tombstone"
+            ]
+          }
+        }
+      },
+      {
         "slug": "executioner",
         "augmentId": "ARAM_Executioner",
         "name": "Executioner",
@@ -3514,6 +3451,60 @@
             "disabledSources": [],
             "removedSources": [
               "tencent",
+              "tombstone"
+            ]
+          }
+        }
+      },
+      {
+        "slug": "final-city-transit",
+        "augmentId": "TrainOfTheDead",
+        "name": "Final City Transit",
+        "signals": {
+          "cdragon_registry": {
+            "present": true,
+            "augmentId": "TrainOfTheDead",
+            "definitionPlaceholder": false
+          },
+          "kiwi": {
+            "present": true,
+            "keys": [
+              "kiwi_trainofthedead_name",
+              "kiwi_trainofthedead_summary",
+              "kiwi_trainofthedead_tooltip"
+            ],
+            "tokens": [
+              "trainofthedead"
+            ]
+          },
+          "wiki": {
+            "present": false,
+            "status": "absent",
+            "availabilityNotes": [],
+            "hasDescription": false,
+            "hasNotes": false,
+            "wikiFetchedAt": null
+          },
+          "tencent": {
+            "status": null
+          },
+          "telemetry": {
+            "status": null
+          },
+          "cdragon_diff": {
+            "removed": false
+          },
+          "tombstone": {
+            "removed": true
+          },
+          "existing_catalog": {
+            "slug": "final-city-transit",
+            "lifecycle": "removed"
+          },
+          "resolution": {
+            "liveSources": [],
+            "disabledSources": [],
+            "removedSources": [
               "tombstone"
             ]
           }

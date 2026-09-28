@@ -3,8 +3,8 @@
   "source": "https://lol.qq.com/gicp/news/410/37088140.html",
   "note": "Section-aware corroboration: Mayhem added/adjusted => live; removed/disabled sections => non-current; unrelated prose is ignored.",
   "counts": {
-    "keys": 279,
-    "live": 60,
+    "keys": 277,
+    "live": 58,
     "no_signal": 183,
     "removed": 36
   },
@@ -1880,17 +1880,6 @@
         ]
       }
     },
-    "overloaded": {
-      "tencent_status": "live",
-      "matchedNames": [
-        "超负荷"
-      ],
-      "matchedSections": {
-        "live": [
-          "超负荷"
-        ]
-      }
-    },
     "adaptive-ward": {
       "tencent_status": "live",
       "matchedNames": [
@@ -1921,17 +1910,6 @@
       "matchedSections": {
         "live": [
           "针插垫"
-        ]
-      }
-    },
-    "surge-field": {
-      "tencent_status": "live",
-      "matchedNames": [
-        "电涌力场"
-      ],
-      "matchedSections": {
-        "live": [
-          "电涌力场"
         ]
       }
     },

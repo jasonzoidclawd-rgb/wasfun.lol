@@ -4,9 +4,9 @@
   "source": "lol_wiki",
   "sourceUrl": "https://wiki.leagueoflegends.com/en-us/ARAM:_Mayhem/Augments",
   "counts": {
-    "existence": 73,
+    "existence": 75,
     "rarity": 2,
-    "availability": 14
+    "availability": 12
   },
   "existence": [
     {
@@ -411,6 +411,13 @@
     {
       "kind": "cdragon_only",
       "source": "cdragon",
+      "augmentId": "Dropybara_Active",
+      "name": "Droppybara",
+      "rarity": "prismatic"
+    },
+    {
+      "kind": "cdragon_only",
+      "source": "cdragon",
       "augmentId": "DustToDiamonds",
       "name": "Dust To Diamonds",
       "rarity": "silver"
@@ -491,6 +498,13 @@
       "augmentId": "StabbyStabby",
       "name": "Stabby Stabby",
       "rarity": "silver"
+    },
+    {
+      "kind": "cdragon_only",
+      "source": "cdragon",
+      "augmentId": "TrainOfTheDead",
+      "name": "Final City Transit",
+      "rarity": "gold"
     },
     {
       "kind": "cdragon_only",
@@ -594,32 +608,11 @@
     },
     {
       "source": "lol_wiki",
-      "augmentId": "Dropybara_Active",
-      "name": "Droppybara",
-      "signal": "wiki_availability_note_with_cdragon_registry_presence",
-      "wikiAvailabilityNotes": [
-        "This augment is only offered to up to 1 player on each team for a given game.",
-        "This augment is currently disabled."
-      ],
-      "note": "Registry presence is definition only; Step 4 records wiki evidence and does not resolve availability."
-    },
-    {
-      "source": "lol_wiki",
       "augmentId": "ARAM_Earthwake",
       "name": "Earthwake",
       "signal": "wiki_availability_note_with_cdragon_registry_presence",
       "wikiAvailabilityNotes": [
         "This augment is only offered to up to 2 players on each team for a given game."
-      ],
-      "note": "Registry presence is definition only; Step 4 records wiki evidence and does not resolve availability."
-    },
-    {
-      "source": "lol_wiki",
-      "augmentId": "TrainOfTheDead",
-      "name": "Final City Transit",
-      "signal": "wiki_availability_note_with_cdragon_registry_presence",
-      "wikiAvailabilityNotes": [
-        "This augment is currently disabled."
       ],
       "note": "Registry presence is definition only; Step 4 records wiki evidence and does not resolve availability."
     },
