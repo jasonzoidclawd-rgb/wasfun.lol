@@ -96,6 +96,7 @@ describe("champion plan full public WR/PR", () => {
     expect(view).not.toContain("col.rows.slice(0, 1)");
     expect(view).toContain("a.pr.toFixed(1)");
     expect(view).toContain("a.wr.toFixed(1)");
+    expect(view).not.toContain('t("whyLockedStats")');
     expect(build).not.toContain("PLAN_SIZE");
     expect(build).not.toContain(".slice(0,");
     expect(page).toContain("champions.map((c) => ({ locale, slug: c.slug }))");
