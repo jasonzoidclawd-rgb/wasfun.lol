@@ -1321,7 +1321,8 @@
     },
     "acrossAll": "Augment win rates are measured across all champions.",
     "seen": "Seen",
-    "seenScope": "Our source's appearance rate for this pair. It publishes no denominator, so this is not a pick rate."
+    "seenScope": "Our source's appearance rate for this pair. It publishes no denominator, so this is not a pick rate.",
+    "scopeAll": "Across all champions"
   },
   "augList": {
     "kicker": "{count} live · stats patch {patch}",
