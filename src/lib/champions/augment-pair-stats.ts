@@ -22,8 +22,10 @@ const RATE_TOLERANCE_PCT = 0.06;
 type PairRow = {
   sourceSlug: string;
   augmentId?: string | null;
+  sourceKey?: string | null;
   name?: string;
   rarity?: string;
+  population?: string | null;
   appearanceRate?: number | null;
   winRate?: number | null;
   games?: number | null;
@@ -33,8 +35,10 @@ type PairRow = {
 export type ChampionAugmentPairStat = {
   sourceSlug: string;
   augmentId: string | null;
+  sourceKey: string | null;
   name: string | null;
   rarity: string | null;
+  population: string | null;
   /** True champion+augment WR, percent. Null unless denominator-backed. */
   winRate: number | null;
   wins: number | null;
@@ -104,8 +108,10 @@ export function buildChampionAugmentPairStats(
   const rows = (champion.augments ?? []).map((row): ChampionAugmentPairStat => ({
     sourceSlug: row.sourceSlug,
     augmentId: typeof row.augmentId === "string" ? row.augmentId : null,
+    sourceKey: typeof row.sourceKey === "string" ? row.sourceKey : null,
     name: typeof row.name === "string" ? row.name : null,
     rarity: typeof row.rarity === "string" ? row.rarity : null,
+    population: typeof row.population === "string" ? row.population : null,
     ...measuredOutcome(row, semantics),
     appearanceRate:
       typeof row.appearanceRate === "number" && Number.isFinite(row.appearanceRate)
