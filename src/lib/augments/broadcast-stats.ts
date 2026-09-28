@@ -13,10 +13,9 @@
  *     before its data date (data/internal/stats-snapshots). No snapshot, no
  *     arrow.
  *   - synergy (champions with a significantly higher WR on an augment) needs a
- *     champion's OWN win rate on the augment. While the provider's champion
- *     rows copy the global rate (`semantics["augments[].winRate"].status` is
- *     "global-copy") there is no such number, and synergy is unavailable
- *     rather than computed from copies.
+ *     champion's OWN denominator-backed win rate on the augment. The feed
+ *     semantics are the gate: only "champion-specific" rows with games can be
+ *     tested; global-copy, mixed, unknown and unpublished rows stay unavailable.
  */
 import { randomBytes } from "node:crypto";
 import { existsSync, readFileSync, statSync } from "node:fs";
@@ -166,7 +165,7 @@ export function computeSynergy(feed: BuildFeed, augmentId: string, globalWr: num
     const z = lift / 100 / Math.sqrt((p * (1 - p)) / r.games);
     if (lift >= 2 && z >= zCrit) rows.push({ slug, wr: r.winRate, lift: round1(lift), games: r.games });
   }
-  // No champion row carries a game count yet: without one nothing can be tested.
+  // If no published pair row carries a game count, nothing can be tested.
   const anyGames = Object.values(feed.champions).some((c) => c.augments?.some((a) => a.games));
   if (!anyGames) return { available: false, reason: "no-champion-rates" };
   return { available: true, rows: rows.sort((a, b) => b.lift - a.lift) };
