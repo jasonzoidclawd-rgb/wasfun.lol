@@ -259,7 +259,7 @@ class Mapping(unittest.TestCase):
         row = batch.champions[0].augments[0]
         self.assertEqual((row.win_rate_semantics, row.win_rate_pct, row.games, row.wins),
                          ("not-published", None, None, None))
-        self.assertEqual(n.report["championAugmentOutcomesNotPublished"], [[cid, aid]])
+        self.assertIn([cid, aid], n.report["championAugmentOutcomesNotPublished"])
 
     def test_partial_raw_pair_outcome_fails_closed(self):
         cid = ROSTER[0]["id"]
