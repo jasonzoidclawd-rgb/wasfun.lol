@@ -369,6 +369,7 @@ class AramggNormalizer:
             return ()
         if date:
             dates.append(date)
+        pair_population = _population(stats.get("source"), stats.get("region"))
         rows: list[NormalizedChampionAugment] = []
         for key, row in stats["augments"].items():
             where = f"champion-augments/{cid} augment {key}"
@@ -407,6 +408,7 @@ class AramggNormalizer:
                 win_rate_pct=win, pick_rate_pct=pick, games=games, wins=wins, win_rate_semantics=semantics,
                 source_rank=_positive_int(row.get("rank"), f"{where} rank"),
                 source_tier=_positive_int(row.get("tier"), f"{where} tier"),
+                population=pair_population,
             ))
         # the official recommendation order first (docs: sort ascending by rank)
         rows.sort(key=lambda r: (r.source_rank is None, r.source_rank or 0, _id_order(r.source_augment_id)))
