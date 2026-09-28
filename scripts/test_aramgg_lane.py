@@ -153,6 +153,32 @@ class Lane(unittest.TestCase):
                     self.refresh(checkpoint=boom)
                 self.assertEqual(digest(self.dir), before)
 
+    def test_identity_preflight_rejects_new_live_rows_before_champion_credits(self):
+        class PreflightNormalizer(FakeNormalizer):
+            def global_rows(self, version, glob):
+                return (
+                    NormalizedGlobalAugment(
+                        "provider-new-9999", "Brand New Provider Augment", "gold",
+                        "live", 51.0, 2.0, 1000,
+                    ),
+                )
+
+        client = FakeClient()
+        before = digest(self.dir)
+        with self.assertRaises(lane.RefreshFailed) as ctx:
+            lane.run_refresh(
+                client,
+                PreflightNormalizer(fixture_batch()),
+                self.contract,
+                data_dir=self.dir,
+                identity_ctx=IDENTITY,
+                roster=ROSTER,
+                now=lambda: NOW,
+            )
+        self.assertEqual(ctx.exception.stage, "identity")
+        self.assertEqual(client.detail_calls, 0)
+        self.assertEqual(digest(self.dir), before)
+
     def test_auth_failure_mid_champions_promotes_nothing(self):
         before = digest(self.dir)
         with self.assertRaises(lane.RefreshFailed) as ctx:
