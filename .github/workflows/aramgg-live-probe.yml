@@ -1,0 +1,29 @@
+name: ARAMGG Live Probe
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run bounded ARAMGG probe
+        env:
+          ARAMGG_DATA_API_KEY: ${{ secrets.ARAMGG_DATA_API_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "${ARAMGG_DATA_API_KEY:-}" ]; then
+            echo "ARAMGG_DATA_API_KEY is not configured"
+            exit 2
+          fi
+          python3 scripts/probe_aramgg.py
