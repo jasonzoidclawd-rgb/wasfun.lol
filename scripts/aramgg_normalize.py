@@ -353,10 +353,12 @@ class AramggNormalizer:
     def _champion_augments(self, cid: str, payload: object, release: dict, rarity_of: dict[str, str],
                            dates: list[str], other_patch: list, found: dict[str, list]) -> tuple[
             NormalizedChampionAugment, ...]:
-        """The champion's rows from the raw per-champion file. ARAMGG documents this
-        file's win rate, wins and games as null (Tencent source), so every row is
-        'not-published'; a rate the file carries anyway is undocumented, is not
-        used, and is reported."""
+        """Champion+augment rows from the 1-credit raw endpoint.
+
+        The fields are nullable. A complete outcome triplet (win_rate, num_games,
+        num_win_games) is a measured champion-specific outcome: the batch validator
+        checks wins/games against win_rate. All three null means not published.
+        Partial triplets fail closed instead of inferring a denominator."""
         if payload is None:  # the provider answered 404 for this champion's file
             found["perChampionFileMissing"].append(cid)
             return ()
@@ -378,15 +380,31 @@ class AramggNormalizer:
                 found["championAugmentsNotInAugmentList"].append([cid, aid])
                 continue
             pick = to_pct(row.get("pick_rate"), SCALE, f"{where} pick_rate")
-            if pick is None:  # documented as always present: without it the row says nothing
+            if pick is None:
                 found["championAugmentsWithoutPickRate"].append([cid, aid])
                 continue
-            published = [name for name in ("win_rate", "num_games", "num_win_games") if row.get(name) is not None]
-            if published:
-                found["undocumentedChampionAugmentValues"].append([cid, aid, published])
+
+            outcome_names = ("win_rate", "num_games", "num_win_games")
+            present = [name for name in outcome_names if row.get(name) is not None]
+            if not present:
+                win = games = wins = None
+                semantics = "not-published"
+                found["championAugmentOutcomesNotPublished"].append([cid, aid])
+            elif len(present) == len(outcome_names):
+                win = to_pct(row.get("win_rate"), SCALE, f"{where} win_rate")
+                games = to_count(row.get("num_games"), f"{where} num_games")
+                wins = to_count(row.get("num_win_games"), f"{where} num_win_games")
+                semantics = "champion-specific"
+                found["championAugmentOutcomesPublished"].append([cid, aid])
+            else:
+                raise BatchValidationError(
+                    f"{where}: win_rate, num_games and num_win_games must be all published or all null; "
+                    f"published: {present}"
+                )
+
             rows.append(NormalizedChampionAugment(
                 source_augment_id=aid, rarity=rarity,  # type: ignore[arg-type]
-                win_rate_pct=None, pick_rate_pct=pick, games=None, wins=None, win_rate_semantics="not-published",
+                win_rate_pct=win, pick_rate_pct=pick, games=games, wins=wins, win_rate_semantics=semantics,
                 source_rank=_positive_int(row.get("rank"), f"{where} rank"),
                 source_tier=_positive_int(row.get("tier"), f"{where} tier"),
             ))
@@ -412,7 +430,8 @@ class AramggNormalizer:
                 f"per-champion payloads for {len(details)} champions, the ranking lists {len(wanted)}")
         champions: list[NormalizedChampion] = []
         found: dict[str, list] = {"perChampionFileMissing": [], "championAugmentsNotInAugmentList": [],
-                                  "championAugmentsWithoutPickRate": [], "undocumentedChampionAugmentValues": []}
+                                  "championAugmentsWithoutPickRate": [], "championAugmentOutcomesPublished": [],
+                                  "championAugmentOutcomesNotPublished": []}
         for cid in wanted:
             row = champion_rows[cid]
             stats = row["stats"]
