@@ -142,12 +142,13 @@ export default async function ChampionPage({
   // Member decision content (pool construction, scored rankings) is gated on an
   // active entitlement — not merely being signed in. A logged-in non-member
   // must not receive server-rendered scores or breakdowns.
-  const { isMember } = await (async () => {
+  const { isAuthenticated, isMember } = await (async () => {
     if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
-      return { isMember: false };
+      return { isAuthenticated: false, isMember: false };
     }
     const gate = await requireActiveEntitlement();
-    return { isMember: gate.ok };
+    if (gate.ok) return { isAuthenticated: true, isMember: true };
+    return { isAuthenticated: gate.reason !== "unauthenticated", isMember: false };
   })();
 
   const memberData = isMember ? await loadChampionDetailData("member") : null;
@@ -515,29 +516,6 @@ export default async function ChampionPage({
       <FollowButton slug={slug} champion={champName} />
       <V3AdSlot slot="v3-champion" />
 
-      {!isMember && (
-        <section className="mb-6 max-w-4xl border border-[var(--color-border-hover)] bg-[var(--color-bg-card)] px-5 py-5 sm:px-6">
-          <p className="font-display text-xs font-bold uppercase tracking-[.12em] text-[var(--color-neon-primary)]">
-            {tm("lockedTitle")}
-          </p>
-          <h2 className="mt-2 font-display text-2xl font-extrabold uppercase leading-tight text-[var(--color-text-primary)]">
-            {t("poolGateTitle")}
-          </h2>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--color-text-secondary)]">
-            {t("poolGateDescription")}
-          </p>
-          <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm font-semibold text-[var(--color-text-secondary)]">
-            <span>{t("mechanicalAnalysis")}</span>
-            <span>{t("poolConstruction")}</span>
-            <span>{tm("matrixTitle")}</span>
-            <span>{t("augments")} — {t("oracleRanked")}</span>
-          </div>
-          <Link href="/membership" className="bc-btn bc-btn-primary mt-4">
-            {tm("lockedCta")}
-          </Link>
-        </section>
-      )}
-
       {/* ─── Base Stats ─── */}
       {champ.baseStats && (
         <BaseStatsTable stats={champ.baseStats} copy={baseStatsCopy} />
@@ -668,27 +646,36 @@ export default async function ChampionPage({
         </section>
       )}
 
-      {isMember && (
-        <PoolConstructionSection
-          title={t("poolConstruction")}
-          subtitle={t("poolConstructionSubtitle", {
-            name: champName,
-            kept: pool?.total ?? augments.length,
-            total: augments.length,
-          })}
-          rarityTitle={t("poolRarityMix")}
-          filterTitle={t("poolFilterStack")}
-          highlightsTitle={t("poolTopTailored")}
-          keptLabel={(count: number) => t("poolKept", { count })}
-          removedLabel={(count: number) => t("poolRemoved", { count })}
-          profileChips={poolProfileChips}
-          raritySummary={poolRaritySummary}
-          layers={poolLayers}
-          highlights={tailoredHighlights}
-          totalAugments={augments.length}
-          gated={false}
-        />
-      )}
+      <PoolConstructionSection
+        title={t("poolConstruction")}
+        subtitle={t("poolConstructionSubtitle", {
+          name: champName,
+          kept: pool?.total ?? augments.length,
+          total: augments.length,
+        })}
+        rarityTitle={t("poolRarityMix")}
+        filterTitle={t("poolFilterStack")}
+        highlightsTitle={t("poolTopTailored")}
+        keptLabel={(count: number) => t("poolKept", { count })}
+        removedLabel={(count: number) => t("poolRemoved", { count })}
+        profileChips={poolProfileChips}
+        raritySummary={poolRaritySummary}
+        layers={poolLayers}
+        highlights={tailoredHighlights}
+        totalAugments={augments.length}
+        gated={!isMember}
+        signInUrl="/account"
+        signInNextPath={!isAuthenticated ? `/champions/${slug}` : undefined}
+        gateCopy={!isMember ? (isAuthenticated ? {
+          title: t("poolGateMemberTitle"),
+          description: t("poolGateMemberDescription"),
+          signIn: t("poolGateMemberCta"),
+        } : {
+          title: t("poolGateTitle"),
+          description: t("poolGateDescription"),
+          signIn: t("poolGateSignIn"),
+        }) : undefined}
+      />
 
       {isMember && (
         <section className="glass-card p-4">
