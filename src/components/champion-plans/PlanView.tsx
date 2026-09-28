@@ -119,12 +119,15 @@ export function PlanView({ slug, champion, plan }: { slug: string; champion: str
                     <AugmentIcon src={a.icon} name={a.name} rarity={a.rarity} label={tb(`rarity.${col.rarity}`)} size={40} />
                     <span className="min-w-0">
                       <span className="bc-name block">{a.name}</span>
-                      <span className="mt-1 block text-[13px] font-medium leading-[1.3] text-[var(--color-text-secondary)]">
-                        {showWhy ? why(a) : t("whyLockedStats")}
-                        {a.seen != null && (
-                          <span className="text-[var(--color-text-muted)]"> · {t("seenShort", { seen: a.seen.toFixed(1) })}</span>
-                        )}
-                      </span>
+                      {(showWhy || a.seen != null) && (
+                        <span className="mt-1 block text-[13px] font-medium leading-[1.3] text-[var(--color-text-secondary)]">
+                          {showWhy && why(a)}
+                          {showWhy && a.seen != null && <span className="text-[var(--color-text-muted)]"> · </span>}
+                          {a.seen != null && (
+                            <span className="text-[var(--color-text-muted)]">{t("seenShort", { seen: a.seen.toFixed(1) })}</span>
+                          )}
+                        </span>
+                      )}
                     </span>
                     <span className="grid grid-cols-[26px_minmax(0,1fr)_40px] items-baseline gap-x-1.5 gap-y-1.5">
                       <span className="font-display text-[11px] font-bold uppercase tracking-[.08em] text-[var(--color-text-muted)]">{tb("wr")}</span>
