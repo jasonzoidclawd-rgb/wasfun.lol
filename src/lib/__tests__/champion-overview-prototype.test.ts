@@ -30,7 +30,8 @@ describe("champion overview prototype convergence", () => {
     expect(page).not.toContain("<details");
     expect(page).not.toContain("<summary");
     expect(page).not.toContain("MembershipGate");
-    expect(page).toContain('href="/membership"');
+    expect(page).toContain("gated={!isMember}");
+    expect(page).toContain('signInNextPath={!isAuthenticated ? `/champions/${slug}` : undefined}');
     expect(page).not.toContain("twistedfate");
   });
 
