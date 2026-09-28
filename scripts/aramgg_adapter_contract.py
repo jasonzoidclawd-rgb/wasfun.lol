@@ -187,6 +187,8 @@ class NormalizedChampionAugment:
     # the provider's recommendation order for this champion (1 = first) and its tier (1 = strongest)
     source_rank: int | None = None
     source_tier: int | None = None
+    # population of the raw champion+augment outcome snapshot (for example tencent/CN)
+    population: str | None = None
 
 
 @dataclass(frozen=True)
