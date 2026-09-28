@@ -27,6 +27,10 @@ describe("champion overview prototype convergence", () => {
     expect(page).toContain("resolveChampionCombos(");
     expect(page).toContain(".slice(0, 3)");
     expect(page).not.toContain("<ChampionHub");
+    expect(page).not.toContain("<details");
+    expect(page).not.toContain("<summary");
+    expect(page).not.toContain("MembershipGate");
+    expect(page).toContain('href="/membership"');
     expect(page).not.toContain("twistedfate");
   });
 
