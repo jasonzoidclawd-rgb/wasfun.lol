@@ -38,7 +38,7 @@ PROVIDER = "aramgg"
 TRANSPORT = "developer-api"
 # Bump when the mapping or the feed shape changes: the lane's unchanged-release
 # shortcut refetches whenever the promoted feeds were built by another version.
-LANE_VERSION = 3
+LANE_VERSION = 4
 # Claimed champion-specific rows equal to the global rate at this share or more
 # are copies, whatever the label says.
 COPY_SHARE_LIMIT = 0.5
