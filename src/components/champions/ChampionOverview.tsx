@@ -37,20 +37,34 @@ export type ChampionOverviewStat = {
   value: string;
 };
 
+/**
+ * One statistic. Phones carry their own label because the column header is a
+ * desktop-only affordance there; from `md:` up the header names the column and
+ * the cell falls back into the shared numeric grid.
+ */
 function StatCell({
   value,
   day,
+  label,
+  dayLabel,
   secondary = false,
 }: {
   value: number | null;
   day: number | null;
+  label: string;
+  dayLabel: string;
   secondary?: boolean;
 }) {
   return (
-    <span className="grid grid-cols-[minmax(0,1fr)_38px] items-baseline gap-x-2 md:grid-cols-[minmax(0,1fr)_46px]">
+    <span className="flex items-baseline gap-x-1.5 md:grid md:grid-cols-[minmax(0,1fr)_46px] md:gap-x-2">
+      <span className="font-display text-[11px] font-bold uppercase leading-none tracking-[.08em] text-[var(--color-text-muted)] md:hidden">
+        {label}
+      </span>
       <span
         className={`text-right font-display font-extrabold leading-none tabular-nums ${
-          secondary ? "text-[19px] text-[#dcd8e4]" : "text-[22px] text-[var(--color-text-primary)]"
+          secondary
+            ? "text-[17px] text-[#dcd8e4] md:text-[19px]"
+            : "text-[19px] text-[var(--color-text-primary)] md:text-[22px]"
         }`}
       >
         {value != null ? (
@@ -64,7 +78,7 @@ function StatCell({
           </span>
         )}
       </span>
-      <Delta value={day} className="text-sm" />
+      <Delta value={day} className="text-sm" title={dayLabel} />
     </span>
   );
 }
@@ -75,6 +89,10 @@ function StatCell({
  * single route into the dedicated Plan surface. Global augment WR/PR stays
  * public only while its kill switch is on; champion-specific synergy remains
  * outside this component and member-gated.
+ *
+ * WR and PR here are each augment's rates across all champions, never this
+ * champion's own, so the scope is named next to the numbers as well as in the
+ * lead copy.
  */
 export async function ChampionOverview({
   championName,
@@ -105,9 +123,12 @@ export async function ChampionOverview({
       .filter(Boolean)
       .join(" · ");
 
+  // Phones get one icon column plus one content column in every state: the
+  // fixed numeric columns only earn their width once there is room for them,
+  // so the statistics drop into the content flow below `md:`.
   const rowGrid = statsOn
-    ? "grid-cols-[30px_minmax(0,1fr)_92px_84px] gap-x-[10px] md:grid-cols-[44px_minmax(0,1fr)_130px_120px] md:gap-x-[14px]"
-    : "grid-cols-[30px_minmax(0,1fr)] gap-x-[10px] md:grid-cols-[44px_minmax(0,1fr)] md:gap-x-[14px]";
+    ? "grid-cols-[40px_minmax(0,1fr)] gap-x-[10px] md:grid-cols-[40px_minmax(0,1fr)_264px] md:gap-x-[14px]"
+    : "grid-cols-[40px_minmax(0,1fr)] gap-x-[10px] md:gap-x-[14px]";
 
   return (
     <section className="flex flex-wrap gap-x-12 gap-y-8 pb-[72px] pt-8">
@@ -120,17 +141,28 @@ export async function ChampionOverview({
         </p>
 
         {statsOn && augments.length > 0 && (
-          <div className={`grid items-end border-b border-[var(--color-border-hover)] pb-2 pt-1.5 font-display text-xs font-bold uppercase leading-none tracking-[.12em] text-[var(--color-text-muted)] ${rowGrid}`}>
-            <span />
-            <span />
-            <span className="grid grid-cols-[minmax(0,1fr)_38px] gap-x-2 md:grid-cols-[minmax(0,1fr)_46px]">
-              <span className="text-right text-[var(--color-text-primary)]">{tb("wr")}</span>
-              <span>{tb("day")}</span>
-            </span>
-            <span className="grid grid-cols-[minmax(0,1fr)_38px] gap-x-2 md:grid-cols-[minmax(0,1fr)_46px]">
-              <span className="text-right text-[var(--color-text-primary)]">{tb("pr")}</span>
-              <span>{tb("day")}</span>
-            </span>
+          <div>
+            {/* The scope of both numbers, stated where the numbers are: over the
+                numeric columns on desktop, over the list on phones. */}
+            <p className="font-display text-[11px] font-bold uppercase leading-none tracking-[.12em] text-[var(--color-text-muted)] md:text-right">
+              {tb("scopeAll")}
+            </p>
+            <div
+              className={`mt-2 hidden items-end border-b border-[var(--color-border-hover)] pb-2 pt-1.5 font-display text-xs font-bold uppercase leading-none tracking-[.12em] text-[var(--color-text-muted)] md:grid ${rowGrid}`}
+            >
+              <span />
+              <span />
+              <span className="grid grid-cols-[130px_120px] gap-x-[14px]">
+                <span className="grid grid-cols-[minmax(0,1fr)_46px] gap-x-2">
+                  <span className="text-right text-[var(--color-text-primary)]">{tb("wr")}</span>
+                  <span>{tb("day")}</span>
+                </span>
+                <span className="grid grid-cols-[minmax(0,1fr)_46px] gap-x-2">
+                  <span className="text-right text-[var(--color-text-primary)]">{tb("pr")}</span>
+                  <span>{tb("day")}</span>
+                </span>
+              </span>
+            </div>
           </div>
         )}
 
@@ -142,12 +174,10 @@ export async function ChampionOverview({
                   href={`/augments/${a.slug}`}
                   className={`grid min-h-16 w-full items-center py-2 text-left hover:bg-[var(--color-bg-card)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-neon-primary)] ${rowGrid}`}
                 >
-                  <span className="md:hidden">
-                    <AugmentIcon src={a.icon} name={a.name} rarity={a.rarity} label={rarityLabel(a.rarity)} size={30} />
-                  </span>
-                  <span className="hidden md:block">
-                    <AugmentIcon src={a.icon} name={a.name} rarity={a.rarity} label={rarityLabel(a.rarity)} size={44} />
-                  </span>
+                  {/* One icon node at one size: AugmentIcon bakes `size` into
+                      inline width/height, so a breakpoint-aware size would need
+                      a change inside that component. */}
+                  <AugmentIcon src={a.icon} name={a.name} rarity={a.rarity} label={rarityLabel(a.rarity)} size={40} />
                   <span className="min-w-0">
                     <span className="block truncate font-display text-[19px] font-bold uppercase leading-[1.1] text-[var(--color-text-primary)]">
                       {a.name}
@@ -157,10 +187,13 @@ export async function ChampionOverview({
                     </span>
                   </span>
                   {statsOn && (
-                    <>
-                      <StatCell value={a.wr} day={a.wrDay} />
-                      <StatCell value={a.pr} day={a.prDay} secondary />
-                    </>
+                    <span
+                      title={tb("scopeAll")}
+                      className="col-start-2 mt-1.5 flex flex-wrap items-baseline gap-x-3 gap-y-1 md:col-start-3 md:mt-0 md:grid md:grid-cols-[130px_120px] md:items-center md:gap-x-[14px]"
+                    >
+                      <StatCell value={a.wr} day={a.wrDay} label={tb("wr")} dayLabel={tb("day")} />
+                      <StatCell value={a.pr} day={a.prDay} label={tb("pr")} dayLabel={tb("day")} secondary />
+                    </span>
                   )}
                 </Link>
               </li>
