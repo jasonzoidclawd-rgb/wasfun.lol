@@ -255,8 +255,8 @@
     "statisticsUnavailable": "이 패치의 통계가 아직 없습니다",
     "statisticsUnavailableShort": "통계 없음",
     "overviewSynergyTitle": "시너지 증강",
-    "overviewSynergyLead": "이 챔피언의 스킬 구성과의 시너지를 기준으로 선정했습니다. 승률은 전체 챔피언 기준입니다.",
-    "overviewNoSynergy": "아직 {champion}의 시너지 후보가 없습니다. 플랜에서는 스킬 구성 적합도와 승률로 모든 증강을 정렬합니다.",
+    "overviewSynergyLead": "이 챔피언의 스킬 구성과 맞물리는 방식으로 선정했습니다. 승률과 픽률은 모두 해당 증강의 전체 챔피언 기준 수치이며, 이 챔피언만의 수치가 아닙니다.",
+    "overviewNoSynergy": "{champion}의 선별된 시너지 추천은 아직 없습니다. 플랜에는 {champion}이(가) 받을 수 있는 모든 증강과 전체 챔피언 기준 승률이 계속 표시됩니다.",
     "overviewOpenPlan": "{champion} 플랜 열기",
     "mechanicalAnalysis": "메커니즘 분석",
     "mechanicalCounts": "시너지 {synergies}개 · 함정 {traps}개",
@@ -1319,7 +1319,9 @@
       "tank": "탱커",
       "mana": "마나"
     },
-    "acrossAll": "증강 승률은 모든 챔피언 합산입니다."
+    "acrossAll": "증강 승률은 모든 챔피언 합산입니다.",
+    "seen": "등장",
+    "seenScope": "이 조합에 대한 출처의 등장 비율입니다. 분모가 공개되지 않아 픽률이 아닙니다."
   },
   "augList": {
     "kicker": "현재 {count}개 · 통계 패치 {patch}",
@@ -1400,7 +1402,9 @@
     "pickerTitle": "챔피언 플랜",
     "pickerLead": "챔피언을 고르세요. 각 플랜은 이용 가능한 모든 증강과 WR/PR을 표시하며, 플랜을 열면 전체 궁합 설명을 볼 수 있습니다.",
     "openedToday": "오늘 연 플랜",
-    "filterChamps": "챔피언 필터"
+    "filterChamps": "챔피언 필터",
+    "offered": "{count}개 제공",
+    "poolUnavailable": "이 챔피언의 증강 제공 데이터를 현재 불러올 수 없습니다."
   },
   "memberPage": {
     "metaTitle": "멤버십: 플랜 무제한, 광고 없음",
