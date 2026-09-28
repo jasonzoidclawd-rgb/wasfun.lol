@@ -99,12 +99,18 @@ export function PlanView({ slug, champion, plan }: { slug: string; champion: str
           const rows = col.rows;
           return (
             <div key={col.rarity} className="min-w-0">
-              <div className="flex items-center justify-between pb-2.5" style={{ borderBottom: `2px solid ${r.edge}` }}>
+              {/* A column runs to dozens of rows, so its rarity and size stay
+                  on screen. Offset by the sticky navbar, below it in z-order. */}
+              <div
+                className="sticky top-[60px] z-[5] flex flex-wrap items-center justify-between gap-x-3 gap-y-1 bg-[var(--color-bg-primary)] pb-2.5 pt-3"
+                style={{ borderBottom: `2px solid ${r.edge}` }}
+              >
                 <span className="tier-label" style={{ background: r.bg, color: r.fg, border: `1px solid ${r.edge}` }}>
                   {tb(`rarity.${col.rarity}`)}
                 </span>
-                <span className="font-display text-xs font-semibold uppercase leading-none tracking-[.1em] text-[var(--color-text-muted)]">
-                  {t("colHead")}
+                <span className="flex flex-wrap items-baseline gap-x-2.5 font-display text-xs font-semibold uppercase leading-none tracking-[.1em] text-[var(--color-text-muted)]">
+                  <span>{t("offered", { count: rows.length })}</span>
+                  <span className="hidden md:inline">{t("colHead")}</span>
                 </span>
               </div>
               {rows.map((a) => {
@@ -113,30 +119,55 @@ export function PlanView({ slug, champion, plan }: { slug: string; champion: str
                   <Link
                     key={a.augmentId}
                     href={`/augments/${a.slug}`}
-                    className="grid grid-cols-[22px_40px_minmax(0,1fr)_148px] items-center gap-x-3 border-b border-[var(--color-border-row)] py-3 hover:bg-[var(--color-bg-card)]"
+                    className="grid grid-cols-[22px_40px_minmax(0,1fr)] items-center gap-x-3 border-b border-[var(--color-border-row)] py-3 hover:bg-[var(--color-bg-card)] md:grid-cols-[22px_40px_minmax(0,1fr)_148px]"
                   >
                     <span className="font-display text-xl font-extrabold leading-none text-[var(--color-text-muted)]">{a.n}</span>
                     <AugmentIcon src={a.icon} name={a.name} rarity={a.rarity} label={tb(`rarity.${col.rarity}`)} size={40} />
                     <span className="min-w-0">
                       <span className="bc-name block">{a.name}</span>
-                      {(showWhy || a.seen != null) && (
+                      {/* A metered row simply has no rationale. The one locked
+                          banner above is the only upgrade prompt on the page. */}
+                      {showWhy && (
                         <span className="mt-1 block text-[13px] font-medium leading-[1.3] text-[var(--color-text-secondary)]">
-                          {showWhy && why(a)}
-                          {showWhy && a.seen != null && <span className="text-[var(--color-text-muted)]"> · </span>}
-                          {a.seen != null && (
-                            <span className="text-[var(--color-text-muted)]">{t("seenShort", { seen: a.seen.toFixed(1) })}</span>
-                          )}
+                          {why(a)}
+                        </span>
+                      )}
+                      {/* "Seen" is the source's appearance value for this
+                          champion+augment pair with no published denominator:
+                          its own labelled quantity, never relabelled as PR. */}
+                      {a.seen != null && (
+                        <span
+                          title={tb("seenScope")}
+                          className="mt-1.5 inline-flex items-baseline gap-x-1.5 border border-[var(--color-border-hover)] px-1.5 py-0.5 leading-none"
+                        >
+                          <span className="font-display text-[10px] font-bold uppercase tracking-[.08em] text-[var(--color-text-muted)]">
+                            {tb("seen")}
+                          </span>
+                          <span className="font-display text-[12px] font-bold tabular-nums text-[var(--color-text-secondary)]">
+                            {a.seen.toFixed(1)}
+                            <span className="text-[10px] text-[var(--color-text-muted)]">%</span>
+                          </span>
                         </span>
                       )}
                     </span>
-                    <span className="grid grid-cols-[26px_minmax(0,1fr)_40px] items-baseline gap-x-1.5 gap-y-1.5">
+                    <span className="col-start-3 mt-2 flex flex-wrap items-baseline gap-x-2.5 gap-y-1 md:col-start-4 md:mt-0 md:grid md:grid-cols-[26px_minmax(0,1fr)_40px] md:gap-x-1.5 md:gap-y-1.5">
                       <span className="font-display text-[11px] font-bold uppercase tracking-[.08em] text-[var(--color-text-muted)]">{tb("wr")}</span>
                       <span className="text-right font-display text-[22px] font-extrabold leading-none tabular text-[var(--color-text-primary)]">
-                        {a.wr.toFixed(1)}
-                        <span className="text-[13px] text-[var(--color-text-muted)]">%</span>
+                        {a.wr != null ? (
+                          <>
+                            {a.wr.toFixed(1)}
+                            <span className="text-[13px] text-[var(--color-text-muted)]">%</span>
+                          </>
+                        ) : (
+                          // An unmeasured augment keeps its row: the pool is the
+                          // product, the statistic is an attribute of it.
+                          <span className="text-[var(--color-text-muted)]" aria-label="—">
+                            —
+                          </span>
+                        )}
                       </span>
                       <Delta value={a.wrDay} className="text-[13px]" />
-                      <span className="font-display text-[11px] font-bold uppercase tracking-[.08em] text-[var(--color-text-muted)]">{tb("pr")}</span>
+                      <span className="ml-1.5 font-display text-[11px] font-bold uppercase tracking-[.08em] text-[var(--color-text-muted)] md:ml-0">{tb("pr")}</span>
                       <span className="text-right font-display text-[18px] font-bold leading-none tabular text-[var(--color-text-secondary)]">
                         {a.pr != null ? (
                           <>
