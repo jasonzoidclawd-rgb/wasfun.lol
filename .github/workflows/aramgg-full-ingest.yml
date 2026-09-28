@@ -1,0 +1,89 @@
+name: ARAMGG Full Ingest
+
+on:
+  push:
+    branches:
+      - claude/verify-environment-setup-gn7soq
+    paths:
+      - .github/workflows/aramgg-full-ingest.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: claude/verify-environment-setup-gn7soq
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run full ARAMGG ingest
+        env:
+          ARAMGG_DATA_API_KEY: ${{ secrets.ARAMGG_DATA_API_KEY }}
+        run: |
+          set -euo pipefail
+          python3 scripts/fetch_aramgg_stats.py --enable --force
+
+      - name: Validate generated feeds
+        run: |
+          set -euo pipefail
+          python3 scripts/validate_stats_feeds.py
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          data = Path("data/internal")
+          stats = json.loads((data / "augment-stats-feed.json").read_text())
+          builds = json.loads((data / "champion-build-feed.json").read_text())
+
+          sem = builds.get("semantics", {}).get("augments[].winRate", {})
+          counts = builds.get("counts", {})
+          assert stats.get("provenance", {}).get("provider") == "aramgg", stats.get("provenance")
+          assert builds.get("provenance", {}).get("provider") == "aramgg", builds.get("provenance")
+          assert sem.get("status") == "champion-specific", sem
+          assert counts.get("champions", 0) >= 170, counts
+          assert counts.get("augmentRowsWithRate", 0) > 1000, counts
+          assert counts.get("augmentRowsWithGames", 0) > 1000, counts
+
+          missing = []
+          for slug, champ in builds.get("champions", {}).items():
+              rows = champ.get("augments", [])
+              if not rows:
+                  missing.append(slug)
+              for row in rows:
+                  if row.get("winRate") is not None:
+                      assert row.get("games", 0) > 0, (slug, row)
+                      assert row.get("wins") is not None, (slug, row)
+
+          print(json.dumps({
+              "patch": builds.get("patch"),
+              "dataVersion": builds.get("dataVersion"),
+              "dataDate": builds.get("dataDate"),
+              "statsRows": stats.get("counts"),
+              "buildCounts": counts,
+              "semantics": sem,
+              "emptyChampions": missing,
+              "appearanceUnit": builds.get("units", {}).get("appearanceRate"),
+          }, indent=2, ensure_ascii=False))
+          PY
+
+      - name: Commit ARAMGG feeds
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/internal/augment-stats-feed.json                   data/internal/champion-build-feed.json                   data/internal/stats-snapshots
+          if git diff --cached --quiet; then
+            echo "No ARAMGG feed changes"
+            exit 0
+          fi
+          git commit -m "data: ingest ARAMGG champion pair outcomes"
+          git push origin HEAD:claude/verify-environment-setup-gn7soq
