@@ -255,7 +255,7 @@
     "statisticsUnavailable": "此版本尚无统计数据",
     "statisticsUnavailableShort": "统计数据不可用",
     "overviewSynergyTitle": "协同强化",
-    "overviewSynergyLead": "根据与该英雄机制的搭配筛选。胜率为所有英雄的整体数据。",
+    "overviewSynergyLead": "依照与此英雄机制的搭配挑选。胜率与选用率均为该强化在所有英雄的整体数据，并非此英雄自身的数据。",
     "overviewNoSynergy": "目前尚未列出 {champion} 的协同强化。攻略仍会按机制契合度和胜率对所有强化排序。",
     "overviewOpenPlan": "打开 {champion} 的攻略",
     "mechanicalAnalysis": "机制分析",
@@ -315,7 +315,19 @@
     "abilityStatSpeed": "速度",
     "abilityStatCast": "施放",
     "poolKnownTotal": "/ {total} 个已知条目",
-    "pickRateUnavailable": "当前来源未提供选用率"
+    "pickRateUnavailable": "当前来源未提供选用率",
+    "memberTitle": "深入了解 {champion}",
+    "memberLead": "本页所有胜率与选用率均保持免费。会员资格另外提供依 {champion} 自身技能组构建的专属分析。",
+    "memberItemMatrix": "英雄矩阵的逐回合强化选择",
+    "memberItemMechanics": "依 {champion} 技能判读的机制搭配与陷阱",
+    "memberItemRankings": "为 {champion} 评分并排序的每个可选强化",
+    "memberItemPool": "逐层筛选呈现 {champion} 的强化池如何构建",
+    "memberItemCombos": "完整的组合分级表，不只此处的三条",
+    "memberItemUnlimited": "无限攻略，没有每日上限",
+    "memberItemFollow": "关注英雄，随时回来查看",
+    "memberCta": "查看会员资格",
+    "memberCtaSignedIn": "兑换代码",
+    "memberSynergyTruth": "数据来源对每个强化仅公布一个跨所有英雄的胜率，因此我们的数据中没有各英雄专属的强化胜率。我们不会推估这些数值。"
   },
   "augments": {
     "title": "强化",
@@ -1319,7 +1331,10 @@
       "tank": "坦克",
       "mana": "法力"
     },
-    "acrossAll": "强化胜率为所有英雄合计。"
+    "acrossAll": "强化胜率为所有英雄合计。",
+    "scopeAll": "所有英雄整体数据",
+    "seen": "出现",
+    "seenScope": "数据来源对此组合的出现率。来源未公布分母，因此并非选用率。"
   },
   "augList": {
     "kicker": "{count} 个现行 · 数据版本 {patch}",
@@ -1400,7 +1415,8 @@
     "pickerTitle": "英雄攻略",
     "pickerLead": "选一位英雄。每份攻略列出所有可用强化与 WR/PR；打开攻略可解锁完整搭配理由。",
     "openedToday": "今日已打开",
-    "filterChamps": "筛选英雄"
+    "filterChamps": "筛选英雄",
+    "offered": "{count} 个可选"
   },
   "memberPage": {
     "metaTitle": "会员：攻略无限制、零广告",

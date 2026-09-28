@@ -255,7 +255,7 @@
     "statisticsUnavailable": "이 패치의 통계가 아직 없습니다",
     "statisticsUnavailableShort": "통계 없음",
     "overviewSynergyTitle": "시너지 증강",
-    "overviewSynergyLead": "이 챔피언의 스킬 구성과의 시너지를 기준으로 선정했습니다. 승률은 전체 챔피언 기준입니다.",
+    "overviewSynergyLead": "이 챔피언의 스킬 구성과 맞물리는 방식으로 선정했습니다. 승률과 픽률은 모두 해당 증강의 전체 챔피언 기준 수치이며, 이 챔피언만의 수치가 아닙니다.",
     "overviewNoSynergy": "아직 {champion}의 시너지 후보가 없습니다. 플랜에서는 스킬 구성 적합도와 승률로 모든 증강을 정렬합니다.",
     "overviewOpenPlan": "{champion} 플랜 열기",
     "mechanicalAnalysis": "메커니즘 분석",
@@ -315,7 +315,19 @@
     "abilityStatSpeed": "속도",
     "abilityStatCast": "시전",
     "poolKnownTotal": "/ 알려진 {total}개",
-    "pickRateUnavailable": "현재 출처에서 픽률을 제공하지 않습니다"
+    "pickRateUnavailable": "현재 출처에서 픽률을 제공하지 않습니다",
+    "memberTitle": "{champion} 더 깊이 보기",
+    "memberLead": "이 페이지의 승률과 픽률은 모두 무료로 유지됩니다. 멤버십은 {champion}의 스킬 구성에 기반한 분석을 더합니다.",
+    "memberItemMatrix": "챔피언 매트릭스의 라운드별 증강 선택",
+    "memberItemMechanics": "{champion}의 스킬에서 읽어낸 메커니즘 시너지와 함정",
+    "memberItemRankings": "{champion} 기준으로 점수화하고 정렬한 모든 제공 증강",
+    "memberItemPool": "{champion}의 증강 풀이 만들어지는 과정을 단계별로",
+    "memberItemCombos": "여기 표시된 3개에 그치지 않는 전체 조합 등급표",
+    "memberItemUnlimited": "하루 제한 없는 무제한 플랜",
+    "memberItemFollow": "챔피언을 팔로우해 바로 다시 보기",
+    "memberCta": "멤버십 보기",
+    "memberCtaSignedIn": "코드 등록",
+    "memberSynergyTruth": "출처는 각 증강에 대해 전체 챔피언 기준 승률 하나만 공개하므로, 챔피언별 증강 승률은 저희 데이터에 존재하지 않습니다. 저희는 이를 추정하지 않습니다."
   },
   "augments": {
     "title": "증강",
@@ -1319,7 +1331,10 @@
       "tank": "탱커",
       "mana": "마나"
     },
-    "acrossAll": "증강 승률은 모든 챔피언 합산입니다."
+    "acrossAll": "증강 승률은 모든 챔피언 합산입니다.",
+    "scopeAll": "전체 챔피언 기준",
+    "seen": "등장",
+    "seenScope": "이 조합에 대한 출처의 등장 비율입니다. 분모가 공개되지 않아 픽률이 아닙니다."
   },
   "augList": {
     "kicker": "현재 {count}개 · 통계 패치 {patch}",
@@ -1400,7 +1415,8 @@
     "pickerTitle": "챔피언 플랜",
     "pickerLead": "챔피언을 고르세요. 각 플랜은 이용 가능한 모든 증강과 WR/PR을 표시하며, 플랜을 열면 전체 궁합 설명을 볼 수 있습니다.",
     "openedToday": "오늘 연 플랜",
-    "filterChamps": "챔피언 필터"
+    "filterChamps": "챔피언 필터",
+    "offered": "{count}개 제공"
   },
   "memberPage": {
     "metaTitle": "멤버십: 플랜 무제한, 광고 없음",

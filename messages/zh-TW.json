@@ -255,7 +255,7 @@
     "statisticsUnavailable": "此版本尚無統計資料",
     "statisticsUnavailableShort": "統計資料不可用",
     "overviewSynergyTitle": "協同強化",
-    "overviewSynergyLead": "依照與此英雄機制的搭配挑選。勝率為所有英雄的整體數據。",
+    "overviewSynergyLead": "依照與此英雄機制的搭配挑選。勝率與選用率皆為該增強在所有英雄的整體數據，並非此英雄自身的數據。",
     "overviewNoSynergy": "目前尚未列出 {champion} 的協同強化。攻略仍會依照機制契合度與勝率排序所有強化。",
     "overviewOpenPlan": "開啟 {champion} 的攻略",
     "mechanicalAnalysis": "機制分析",
@@ -315,7 +315,19 @@
     "abilityStatSpeed": "速度",
     "abilityStatCast": "施放",
     "poolKnownTotal": "/ {total} 個已知項目",
-    "pickRateUnavailable": "目前來源未提供選用率"
+    "pickRateUnavailable": "目前來源未提供選用率",
+    "memberTitle": "深入了解 {champion}",
+    "memberLead": "本頁所有勝率與選用率皆維持免費。會員資格另外提供依 {champion} 自身技能組建立的專屬分析。",
+    "memberItemMatrix": "英雄矩陣的逐回合增強選擇",
+    "memberItemMechanics": "依 {champion} 技能判讀的機制搭配與陷阱",
+    "memberItemRankings": "為 {champion} 評分並排序的每個可選增強",
+    "memberItemPool": "逐層篩選呈現 {champion} 的增強池如何建立",
+    "memberItemCombos": "完整的組合分級表，不只此處的三筆",
+    "memberItemUnlimited": "無限攻略，沒有每日上限",
+    "memberItemFollow": "追蹤英雄，隨時回來查看",
+    "memberCta": "查看會員資格",
+    "memberCtaSignedIn": "兌換代碼",
+    "memberSynergyTruth": "資料來源對每個增強僅公布一個跨所有英雄的勝率，因此我們的資料中沒有各英雄專屬的增強勝率。我們不會推估這些數值。"
   },
   "augments": {
     "title": "增強",
@@ -1319,7 +1331,10 @@
       "tank": "坦克",
       "mana": "魔力"
     },
-    "acrossAll": "強化勝率為所有英雄合計。"
+    "acrossAll": "強化勝率為所有英雄合計。",
+    "scopeAll": "所有英雄整體數據",
+    "seen": "出現",
+    "seenScope": "資料來源對此組合的出現率。來源未公布分母，因此並非選用率。"
   },
   "augList": {
     "kicker": "{count} 個現行 · 數據版本 {patch}",
@@ -1400,7 +1415,8 @@
     "pickerTitle": "英雄攻略",
     "pickerLead": "選一位英雄。每份攻略列出所有可用強化與 WR/PR；開啟攻略可解鎖完整搭配理由。",
     "openedToday": "今日已開啟",
-    "filterChamps": "篩選英雄"
+    "filterChamps": "篩選英雄",
+    "offered": "{count} 個可選"
   },
   "memberPage": {
     "metaTitle": "會員：攻略無限制、零廣告",

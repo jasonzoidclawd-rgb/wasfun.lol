@@ -255,7 +255,7 @@
     "statisticsUnavailable": "このパッチの統計データはまだありません",
     "statisticsUnavailableShort": "統計データなし",
     "overviewSynergyTitle": "シナジーオーグメント",
-    "overviewSynergyLead": "このチャンピオンのキットとの相性で選出。勝率は全チャンピオンを対象とした値です。",
+    "overviewSynergyLead": "このキットとの噛み合いで選んでいます。勝率とピック率はいずれも全チャンピオン合計の数値で、このチャンピオン固有のものではありません。",
     "overviewNoSynergy": "現在 {champion} のシナジー候補はありません。プランではキット適合度と勝率で全オーグメントを順位付けします。",
     "overviewOpenPlan": "{champion} のプランを開く",
     "mechanicalAnalysis": "メカニクス分析",
@@ -315,7 +315,19 @@
     "abilityStatSpeed": "速度",
     "abilityStatCast": "詠唱",
     "poolKnownTotal": "/ 既知 {total} 件",
-    "pickRateUnavailable": "現在のソースはピック率を提供していません"
+    "pickRateUnavailable": "現在のソースはピック率を提供していません",
+    "memberTitle": "{champion} をさらに深く",
+    "memberLead": "このページの勝率とピック率はすべて無料のままです。メンバーシップでは {champion} のキットに基づく分析が加わります。",
+    "memberItemMatrix": "チャンピオンマトリクスによるラウンドごとのオーグメント選択",
+    "memberItemMechanics": "{champion} のスキルから読み取った機構上のシナジーと罠",
+    "memberItemRankings": "{champion} 向けに採点し順位付けした全オーグメント",
+    "memberItemPool": "{champion} のオーグメントプールが作られる過程をフィルターごとに",
+    "memberItemCombos": "ここに表示された3件にとどまらない完全なコンボ階層表",
+    "memberItemUnlimited": "1日の上限なしで無制限のプラン",
+    "memberItemFollow": "チャンピオンをフォローしてすぐ戻れます",
+    "memberCta": "メンバーシップを見る",
+    "memberCtaSignedIn": "コードを利用する",
+    "memberSynergyTruth": "ソースは各オーグメントについて全チャンピオン合計の勝率を1つだけ公開しているため、チャンピオン別のオーグメント勝率は当サイトのデータには存在しません。推定も行いません。"
   },
   "augments": {
     "title": "オーグメント",
@@ -1319,7 +1331,10 @@
       "tank": "タンク",
       "mana": "マナ"
     },
-    "acrossAll": "オーグメント勝率は全チャンピオン合計です。"
+    "acrossAll": "オーグメント勝率は全チャンピオン合計です。",
+    "scopeAll": "全チャンピオン合計",
+    "seen": "出現",
+    "seenScope": "この組み合わせに対するソースの出現率です。分母が公開されていないため、ピック率ではありません。"
   },
   "augList": {
     "kicker": "実装中 {count} · 統計パッチ {patch}",
@@ -1400,7 +1415,8 @@
     "pickerTitle": "チャンピオンプラン",
     "pickerLead": "チャンピオンを選んでください。各プランは利用可能な全オーグメントと WR/PR を表示し、プランを開くと全行の相性理由を確認できます。",
     "openedToday": "本日開いた",
-    "filterChamps": "チャンピオンを絞り込み"
+    "filterChamps": "チャンピオンを絞り込み",
+    "offered": "{count} 件"
   },
   "memberPage": {
     "metaTitle": "メンバーシップ：プラン無制限・広告なし",
