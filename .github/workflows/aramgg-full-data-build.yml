@@ -1,0 +1,84 @@
+name: ARAMGG Full Data Build
+
+on:
+  push:
+    branches:
+      - test/aramgg-live-probe-20260928
+    paths:
+      - .github/workflows/aramgg-full-data-build.yml
+
+permissions:
+  contents: write
+
+jobs:
+  build-data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: claude/verify-environment-setup-gn7soq
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Build ARAMGG internal data
+        env:
+          ARAMGG_DATA_API_KEY: ${{ secrets.ARAMGG_DATA_API_KEY }}
+        run: |
+          set -euo pipefail
+          python3 scripts/fetch_aramgg_stats.py --enable --force --credit-budget 180
+
+      - name: Validate ARAMGG internal data
+        run: |
+          set -euo pipefail
+          python3 scripts/validate_stats_feeds.py
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path("data/internal")
+          stats = json.loads((p / "augment-stats-feed.json").read_text())
+          builds = json.loads((p / "champion-build-feed.json").read_text())
+          sem = builds["semantics"]["augments[].winRate"]
+          counts = builds["counts"]
+          assert stats["provenance"]["provider"] == "aramgg"
+          assert builds["provenance"]["provider"] == "aramgg"
+          assert sem["status"] == "champion-specific", sem
+          assert counts["champions"] >= 170, counts
+          assert counts["augmentRowsWithRate"] > 1000, counts
+          assert counts["augmentRowsWithGames"] > 1000, counts
+          bad = []
+          for slug, champ in builds["champions"].items():
+              for row in champ["augments"]:
+                  if row.get("winRate") is not None:
+                      games = row.get("games")
+                      wins = row.get("wins")
+                      if not isinstance(games, int) or games <= 0 or not isinstance(wins, int):
+                          bad.append((slug, row.get("augmentId"), games, wins))
+          assert not bad, bad[:10]
+          print(json.dumps({
+              "patch": builds["patch"],
+              "dataVersion": builds["dataVersion"],
+              "dataDate": builds["dataDate"],
+              "statsCounts": stats["counts"],
+              "buildCounts": counts,
+              "semantics": sem,
+              "appearanceRateUnit": builds["units"].get("appearanceRate"),
+              "populations": builds.get("populations"),
+          }, indent=2, ensure_ascii=False))
+          PY
+
+      - name: Commit generated internal feeds
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/internal/augment-stats-feed.json data/internal/champion-build-feed.json data/internal/stats-snapshots
+          if git diff --cached --quiet; then
+            echo "No generated feed changes"
+            exit 0
+          fi
+          git commit -m "data: build internal layer from ARAMGG live feed"
+          git push origin HEAD:claude/verify-environment-setup-gn7soq
