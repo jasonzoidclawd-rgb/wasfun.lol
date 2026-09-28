@@ -90,7 +90,7 @@ def raw_champion(cid, augments, *, version=GAME_PATCH, date="2026-09-26", source
 
 
 def tencent_row(rank, pick="0.1234", tier="2", total="30"):
-    # docs: Tencent source — rank/tier/pick_rate; win_rate, num_win_games, num_games null
+    # Outcome fields are nullable; this helper defaults to a suppressed/not-published pair row.
     return {"tier": tier, "rank": str(rank), "total": total, "num_win_games": None, "win_rate": None,
             "num_games": None, "pick_rate": pick}
 
@@ -239,29 +239,50 @@ class Mapping(unittest.TestCase):
         self.assertEqual([r.source_augment_id for r in batch.champions[0].augments], ["1000"])
         self.assertEqual(n.report["championAugmentsNotInAugmentList"], [[cid, "999999"]])
 
-    def test_a_rate_in_the_raw_per_champion_file_is_never_used(self):
-        # the docs say this file's win rate, wins and games are null; one that appears is undocumented:
-        # not used, never champion-specific (whatever its source or games), and reported
+    def test_complete_raw_pair_outcome_is_champion_specific(self):
         cid = ROSTER[0]["id"]
         aid = str(self.p.augment_rows[0]["id"])
         own = {**tencent_row(1), "win_rate": "0.58", "num_games": "400", "num_win_games": "232"}
-        for source in ("iesdev", "aramgg-client-upload", "tencent"):
-            with self.subTest(source=source):
-                self.p.details[cid] = raw_champion(cid, {aid: own}, source=source)
-                batch, n = normalize(self.p)
-                row = batch.champions[0].augments[0]
-                self.assertEqual((row.win_rate_semantics, row.win_rate_pct, row.games, row.wins),
-                                 ("not-published", None, None, None))
-                self.assertEqual(n.report["undocumentedChampionAugmentValues"],
-                                 [[cid, aid, ["win_rate", "num_games", "num_win_games"]]])
-
-    def test_counts_without_a_rate_are_an_anomaly_not_data(self):
-        cid = ROSTER[0]["id"]
-        self.p.details[cid] = raw_champion(cid, {str(self.p.augment_rows[0]["id"]): {**tencent_row(1), "num_games": "300"}})
+        self.p.details[cid] = raw_champion(cid, {aid: own})
         batch, n = normalize(self.p)
         row = batch.champions[0].augments[0]
-        self.assertEqual((row.win_rate_semantics, row.games), ("not-published", None))
-        self.assertEqual(len(n.report["undocumentedChampionAugmentValues"]), 1)
+        self.assertEqual((row.win_rate_semantics, row.win_rate_pct, row.games, row.wins),
+                         ("champion-specific", 58.0, 400, 232))
+        self.assertEqual(n.report["championAugmentOutcomesPublished"], [[cid, aid]])
+        validate_normalized_batch(batch, CONFIRMED_CONTRACT, now=NOW)
+
+    def test_all_null_raw_pair_outcome_stays_not_published(self):
+        cid = ROSTER[0]["id"]
+        aid = str(self.p.augment_rows[0]["id"])
+        self.p.details[cid] = raw_champion(cid, {aid: tencent_row(1)})
+        batch, n = normalize(self.p)
+        row = batch.champions[0].augments[0]
+        self.assertEqual((row.win_rate_semantics, row.win_rate_pct, row.games, row.wins),
+                         ("not-published", None, None, None))
+        self.assertEqual(n.report["championAugmentOutcomesNotPublished"], [[cid, aid]])
+
+    def test_partial_raw_pair_outcome_fails_closed(self):
+        cid = ROSTER[0]["id"]
+        aid = str(self.p.augment_rows[0]["id"])
+        for partial in (
+            {"win_rate": "0.58"},
+            {"num_games": "400"},
+            {"num_win_games": "232"},
+            {"win_rate": "0.58", "num_games": "400"},
+        ):
+            with self.subTest(partial=partial):
+                self.p.details[cid] = raw_champion(cid, {aid: {**tencent_row(1), **partial}})
+                with self.assertRaises(BatchValidationError):
+                    normalize(self.p)
+
+    def test_pair_outcome_ratio_is_validated(self):
+        cid = ROSTER[0]["id"]
+        aid = str(self.p.augment_rows[0]["id"])
+        own = {**tencent_row(1), "win_rate": "0.58", "num_games": "400", "num_win_games": "200"}
+        self.p.details[cid] = raw_champion(cid, {aid: own})
+        batch, _ = normalize(self.p)
+        with self.assertRaises(BatchValidationError):
+            validate_normalized_batch(batch, CONFIRMED_CONTRACT, now=NOW)
 
     def test_zero_game_global_row_is_dropped_before_validation(self):
         self.p.augment_rows[0] = public_augment(0, CATALOG[0], games=0, wins=0, source="iesdev", region="WORLD")
