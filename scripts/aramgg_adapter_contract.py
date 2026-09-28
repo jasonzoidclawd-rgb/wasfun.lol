@@ -681,26 +681,31 @@ CONFIRMED_CONTRACT = AramggApiContract(
         "published (null; 'must not be converted to 0')"
     ),
     champion_pick_rate_denominator=f"champions.json stats.pickRate, the champion's 0-1 登场率 in the same snapshot; {NOT_DEFINED}",
-    # ZH §单英雄海克斯统计: "当前腾讯源以官方 rank、tier 和 pick_rate 生成推荐海克斯，不提供单英雄海克斯
-    # 胜率、胜局或总场次，这些字段为 null，不得转换为 0。"
+    # Live contract probe 2026-09-28 (dataVersion 16.19.1) established that the 1-credit raw
+    # per-champion endpoint now publishes pair outcome counts on almost every row. The docs still describe
+    # these fields as nullable, so null remains a valid "not published" state. When all three values are
+    # present, num_win_games / num_games reproduces win_rate to the provider's published precision.
     champion_augment_win_rate_denominator=(
-        "not published: the per-champion file (data/champion-augments) carries win_rate, num_win_games and "
-        "num_games as null from the Tencent source. (The 2-credit expanded champions/{id}.json fills WORLD "
-        "client-upload wins/games for rows with >= 255 games; a full sync that way costs 348 credits a day "
-        "against a 200-credit plan, so the lane does not use it.)"
+        "data/champion-augments stats_json.augments[id].num_win_games / num_games for the champion+augment "
+        "pair. Live API probe 2026-09-28 on dataVersion 16.19.1 verified the ratio against win_rate; rows "
+        "where win_rate, num_win_games and num_games are all null remain not-published."
     ),
     champion_augment_pick_rate_denominator=(
-        f"per-champion stats_json.augments[id].pick_rate: Tencent's 0-1 pick rate of the augment on this "
-        f"champion, published with its official rank and tier; {NOT_DEFINED}"
+        f"per-champion stats_json.augments[id].pick_rate: Tencent's 0-1 pick/appearance rate of the augment "
+        f"on this champion, published with its official rank and tier; {NOT_DEFINED}"
     ),
-    champion_augment_games_semantics="not published: num_games is null for every per-champion augment row (Tencent source)",
+    champion_augment_games_semantics=(
+        "num_games is the champion+augment pair outcome denominator when published together with "
+        "num_win_games and win_rate; verified against the live 1-credit raw endpoint on 2026-09-28"
+    ),
     global_augment_suppression_semantics=(
         "augments.json rows with statsAvailable=false (announced, not yet in the stats snapshot) carry "
         "all-null stats; null counts are 'not published', never 0"
     ),
     champion_augment_suppression_semantics=(
-        "per-champion win rate, wins and games are always null (not published) on the file the lane reads; "
-        "on the unused expanded endpoint, rows under 255 client-upload games stay null"
+        "the raw per-champion endpoint may suppress pair outcomes by returning win_rate, num_win_games and "
+        "num_games all null; the lane treats that row as not-published. A partial outcome triplet is rejected "
+        "rather than guessed."
     ),
     population_region="per row: stats.region — 'CN' for the Tencent China public snapshot, 'WORLD' for iesdev and aramgg-client-upload rows",
     population_queue="ARAM: Mayhem (ARAMGG is an ARAM Mayhem statistics site; the docs name no queue id)",
