@@ -4,7 +4,6 @@ import { ChampionOverview, type ChampionOverviewAugment, type ChampionOverviewSt
 import { V3AdSlot } from "@/components/ads/V3AdSlot";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { requireActiveEntitlement } from "@/lib/entitlements/server";
-import { MembershipGate } from "@/components/membership/MembershipGate";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { computeOracleScore, type ComboTier } from "@/lib/scoring/oracle-score";
@@ -37,6 +36,7 @@ import { RememberChampion } from "@/components/home/RememberChampion";
 import { loadAugmentStats } from "@/lib/augments/broadcast-stats";
 import { FollowButton } from "@/components/member/FollowButton";
 import { languageAlternates, localizedUrl } from "@/lib/site";
+import { Link } from "@/i18n/navigation";
 
 type ChampionData = ChampionDetailChampion;
 type AugmentData = ChampionDetailAugment;
@@ -139,18 +139,15 @@ export default async function ChampionPage({
   const champ = champions.find((c) => c.slug === slug);
   if (!champ) notFound();
 
-  const th = await getTranslations("hub");
-
   // Member decision content (pool construction, scored rankings) is gated on an
   // active entitlement — not merely being signed in. A logged-in non-member
   // must not receive server-rendered scores or breakdowns.
-  const { isAuthenticated, isMember } = await (async () => {
+  const { isMember } = await (async () => {
     if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
-      return { isAuthenticated: false, isMember: false };
+      return { isMember: false };
     }
     const gate = await requireActiveEntitlement();
-    if (gate.ok) return { isAuthenticated: true, isMember: true };
-    return { isAuthenticated: gate.reason !== "unauthenticated", isMember: false };
+    return { isMember: gate.ok };
   })();
 
   const memberData = isMember ? await loadChampionDetailData("member") : null;
@@ -518,9 +515,28 @@ export default async function ChampionPage({
       <FollowButton slug={slug} champion={champName} />
       <V3AdSlot slot="v3-champion" />
 
-      {/* Legacy/member reference content stays available below the canonical prototype surface. */}
-      <details className="mt-6 max-w-4xl">
-        <summary className="min-h-11 cursor-pointer py-2 font-semibold">{th("reference")}</summary>
+      {!isMember && (
+        <section className="mb-6 max-w-4xl border border-[var(--color-border-hover)] bg-[var(--color-bg-card)] px-5 py-5 sm:px-6">
+          <p className="font-display text-xs font-bold uppercase tracking-[.12em] text-[var(--color-neon-primary)]">
+            {tm("lockedTitle")}
+          </p>
+          <h2 className="mt-2 font-display text-2xl font-extrabold uppercase leading-tight text-[var(--color-text-primary)]">
+            {t("poolGateTitle")}
+          </h2>
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--color-text-secondary)]">
+            {t("poolGateDescription")}
+          </p>
+          <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm font-semibold text-[var(--color-text-secondary)]">
+            <span>{t("mechanicalAnalysis")}</span>
+            <span>{t("poolConstruction")}</span>
+            <span>{tm("matrixTitle")}</span>
+            <span>{t("augments")} — {t("oracleRanked")}</span>
+          </div>
+          <Link href="/membership" className="bc-btn bc-btn-primary mt-4">
+            {tm("lockedCta")}
+          </Link>
+        </section>
+      )}
 
       {/* ─── Base Stats ─── */}
       {champ.baseStats && (
@@ -652,43 +668,30 @@ export default async function ChampionPage({
         </section>
       )}
 
-      <PoolConstructionSection
-        title={t("poolConstruction")}
-        subtitle={t("poolConstructionSubtitle", {
-          name: champName,
-          kept: pool?.total ?? augments.length,
-          total: augments.length,
-        })}
-        rarityTitle={t("poolRarityMix")}
-        filterTitle={t("poolFilterStack")}
-        highlightsTitle={t("poolTopTailored")}
-        keptLabel={(count: number) => t("poolKept", { count })}
-        removedLabel={(count: number) => t("poolRemoved", { count })}
-        profileChips={poolProfileChips}
-        raritySummary={poolRaritySummary}
-        layers={poolLayers}
-        highlights={tailoredHighlights}
-        totalAugments={augments.length}
-        gated={!isMember}
-        signInUrl="/account"
-        signInNextPath={!isAuthenticated ? `/champions/${slug}` : undefined}
-        // The server gate is requireActiveEntitlement(), so signing in is a
-        // step toward access, never access itself. Each state says exactly
-        // what stands between the reader and the pool: a signed-in non-member
-        // needs an active membership, not another sign-in.
-        gateCopy={!isMember ? (isAuthenticated ? {
-          title: t("poolGateMemberTitle"),
-          description: t("poolGateMemberDescription"),
-          signIn: t("poolGateMemberCta"),
-        } : {
-          title: t("poolGateTitle"),
-          description: t("poolGateDescription"),
-          signIn: t("poolGateSignIn"),
-        }) : undefined}
-      />
+      {isMember && (
+        <PoolConstructionSection
+          title={t("poolConstruction")}
+          subtitle={t("poolConstructionSubtitle", {
+            name: champName,
+            kept: pool?.total ?? augments.length,
+            total: augments.length,
+          })}
+          rarityTitle={t("poolRarityMix")}
+          filterTitle={t("poolFilterStack")}
+          highlightsTitle={t("poolTopTailored")}
+          keptLabel={(count: number) => t("poolKept", { count })}
+          removedLabel={(count: number) => t("poolRemoved", { count })}
+          profileChips={poolProfileChips}
+          raritySummary={poolRaritySummary}
+          layers={poolLayers}
+          highlights={tailoredHighlights}
+          totalAugments={augments.length}
+          gated={false}
+        />
+      )}
 
-      <section className="glass-card p-4">
-        {isMember ? (
+      {isMember && (
+        <section className="glass-card p-4">
           <ChampionMatrixClient
             championSlug={champ.slug}
             augmentNames={Object.fromEntries(augments.map((a) => [a.slug, localizedName(a, locale)]))}
@@ -716,58 +719,51 @@ export default async function ChampionPage({
               lockedCta: tm("lockedCta"),
             }}
           />
-        ) : (
-          <MembershipGate title={tm("lockedTitle")} body={tm("lockedBody")} cta={tm("lockedCta")} />
-        )}
-      </section>
+        </section>
+      )}
 
       {/* ─── Augment Rankings (member-gated: scores + breakdowns) ─── */}
-      <section className="glass-card p-4">
-        <h2 className="text-sm font-bold mb-1 border-l-2 border-[var(--color-neon-primary)] pl-2">
-          {t("augments")} — {t("oracleRanked")}
-        </h2>
-        {isMember ? (
+      {isMember && (
+        <section className="glass-card p-4">
+          <h2 className="text-sm font-bold mb-1 border-l-2 border-[var(--color-neon-primary)] pl-2">
+            {t("augments")} — {t("oracleRanked")}
+          </h2>
           <>
-            <p className="text-[10px] text-[var(--color-text-muted)] mb-3 pl-3">
-              <span className="font-medium text-[var(--color-text-primary)]">N={pool?.total ?? 0}</span>
-              <span> {t("poolKnownTotal", { total: augments.length })}</span>
-              {poolProfile.resource !== "mana" && (
-                <span>
-                  {" · "}
-                  {poolProfile.resource === "none"
-                    ? t("resourceNone")
-                    : poolProfile.resource === "energy"
-                      ? t("resourceEnergy")
-                      : t("resourceMana")}
-                </span>
-              )}
-              {abilityProfile && (
-                <span> · {attackTypeLabel[abilityProfile.attackType] ?? abilityProfile.attackType}</span>
-              )}
-            </p>
+              <p className="text-[10px] text-[var(--color-text-muted)] mb-3 pl-3">
+                <span className="font-medium text-[var(--color-text-primary)]">N={pool?.total ?? 0}</span>
+                <span> {t("poolKnownTotal", { total: augments.length })}</span>
+                {poolProfile.resource !== "mana" && (
+                  <span>
+                    {" · "}
+                    {poolProfile.resource === "none"
+                      ? t("resourceNone")
+                      : poolProfile.resource === "energy"
+                        ? t("resourceEnergy")
+                        : t("resourceMana")}
+                  </span>
+                )}
+                {abilityProfile && (
+                  <span> · {attackTypeLabel[abilityProfile.attackType] ?? abilityProfile.attackType}</span>
+                )}
+              </p>
 
-            <div className="space-y-1.5">
-              {topAugments.map(({ aug, score, breakdown }, i) => (
-                <AugmentRow
-                  key={aug.slug}
-                  rank={i + 1}
-                  aug={aug}
-                  winRate={aug.augmentId ? (augmentStats?.byId.get(aug.augmentId)?.wr ?? null) : null}
-                  score={score}
-                  breakdown={breakdown}
-                  pillLabels={pillLabels}
-                  locale={locale}
-                />
-              ))}
-            </div>
-          </>
-        ) : (
-          <div className="mt-3">
-            <MembershipGate title={tm("lockedTitle")} body={tm("lockedBody")} cta={tm("lockedCta")} />
-          </div>
-        )}
-      </section>
-      </details>
+              <div className="space-y-1.5">
+                {topAugments.map(({ aug, score, breakdown }, i) => (
+                  <AugmentRow
+                    key={aug.slug}
+                    rank={i + 1}
+                    aug={aug}
+                    winRate={aug.augmentId ? (augmentStats?.byId.get(aug.augmentId)?.wr ?? null) : null}
+                    score={score}
+                    breakdown={breakdown}
+                    pillLabels={pillLabels}
+                    locale={locale}
+                  />
+                ))}
+              </div>
+            </>
+        </section>
+      )}
       </div>
     </div>
   );
