@@ -256,7 +256,7 @@
     "statisticsUnavailableShort": "통계 없음",
     "overviewSynergyTitle": "시너지 증강",
     "overviewSynergyLead": "이 챔피언의 스킬 구성과 맞물리는 방식으로 선정했습니다. 승률과 픽률은 모두 해당 증강의 전체 챔피언 기준 수치이며, 이 챔피언만의 수치가 아닙니다.",
-    "overviewNoSynergy": "아직 {champion}의 시너지 후보가 없습니다. 플랜에서는 스킬 구성 적합도와 승률로 모든 증강을 정렬합니다.",
+    "overviewNoSynergy": "{champion}의 선별된 시너지 추천은 아직 없습니다. 플랜에는 {champion}이(가) 받을 수 있는 모든 증강과 전체 챔피언 기준 승률이 계속 표시됩니다.",
     "overviewOpenPlan": "{champion} 플랜 열기",
     "mechanicalAnalysis": "메커니즘 분석",
     "mechanicalCounts": "시너지 {synergies}개 · 함정 {traps}개",

@@ -256,7 +256,7 @@
     "statisticsUnavailableShort": "統計データなし",
     "overviewSynergyTitle": "シナジーオーグメント",
     "overviewSynergyLead": "このキットとの噛み合いで選んでいます。勝率とピック率はいずれも全チャンピオン合計の数値で、このチャンピオン固有のものではありません。",
-    "overviewNoSynergy": "現在 {champion} のシナジー候補はありません。プランではキット適合度と勝率で全オーグメントを順位付けします。",
+    "overviewNoSynergy": "{champion} の厳選シナジーはまだありません。プランには {champion} が獲得しうる全オーグメントと、その全チャンピオン合計の勝率が引き続き並びます。",
     "overviewOpenPlan": "{champion} のプランを開く",
     "mechanicalAnalysis": "メカニクス分析",
     "mechanicalCounts": "シナジー {synergies} 件 · トラップ {traps} 件",
