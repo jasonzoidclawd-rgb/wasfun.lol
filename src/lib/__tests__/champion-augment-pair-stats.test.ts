@@ -22,8 +22,10 @@ function feed(status = "champion-specific"): ChampionPairFeed {
           {
             sourceSlug: "1002",
             augmentId: "ApexInventor",
+            sourceKey: "ApexInventor",
             name: "Apex Inventor",
             rarity: "gold",
+            population: "tencent/CN",
             appearanceRate: 0.85,
             winRate: 50.33,
             games: 2110,
@@ -54,6 +56,8 @@ describe("champion augment pair stats truth boundary", () => {
     expect(stats?.rows[0]).toMatchObject({
       sourceSlug: "1002",
       augmentId: "ApexInventor",
+      sourceKey: "ApexInventor",
+      population: "tencent/CN",
       winRate: 50.33,
       wins: 1062,
       games: 2110,
