@@ -1,11 +1,6 @@
 name: ARAMGG Full Ingest
 
 on:
-  push:
-    branches:
-      - claude/verify-environment-setup-gn7soq
-    paths:
-      - .github/workflows/aramgg-full-ingest.yml
   workflow_dispatch:
 
 permissions:
