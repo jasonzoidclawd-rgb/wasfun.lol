@@ -34,6 +34,7 @@ import {
 import type { DecisionGrade } from "@/lib/contracts/decision";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { RememberChampion } from "@/components/home/RememberChampion";
+import { MemberValueSection } from "@/components/champions/MemberValueSection";
 import { loadAugmentStats } from "@/lib/augments/broadcast-stats";
 import { FollowButton } from "@/components/member/FollowButton";
 import { languageAlternates, localizedUrl } from "@/lib/site";
@@ -138,8 +139,6 @@ export default async function ChampionPage({
 
   const champ = champions.find((c) => c.slug === slug);
   if (!champ) notFound();
-
-  const th = await getTranslations("hub");
 
   // Member decision content (pool construction, scored rankings) is gated on an
   // active entitlement — not merely being signed in. A logged-in non-member
@@ -518,55 +517,10 @@ export default async function ChampionPage({
       <FollowButton slug={slug} champion={champName} />
       <V3AdSlot slot="v3-champion" />
 
-      {/* Legacy/member reference content stays available below the canonical prototype surface. */}
-      <details className="mt-6 max-w-4xl">
-        <summary className="min-h-11 cursor-pointer py-2 font-semibold">{th("reference")}</summary>
-
-      {/* ─── Base Stats ─── */}
-      {champ.baseStats && (
-        <BaseStatsTable stats={champ.baseStats} copy={baseStatsCopy} />
-      )}
-
-      {/* ─── Mechanical Interactions ─── */}
-      {(mechanicalSynergies.length > 0 || mechanicalTraps.length > 0) && (
-        <section className="glass-card p-4 mb-3 sm:mb-6">
-          <h2 className="text-sm font-bold mb-1 border-l-2 border-[var(--color-neon-primary)] pl-2">
-            {t("mechanicalAnalysis")}
-          </h2>
-          <p className="text-[10px] text-[var(--color-text-muted)] mb-3 pl-3">
-            {t("mechanicalCounts", {
-              synergies: mechanicalSynergies.length,
-              traps: mechanicalTraps.length,
-            })}
-          </p>
-
-          {mechanicalSynergies.length > 0 && (
-            <div className="mb-3">
-              <h3 className="text-xs font-semibold text-green-400 mb-1.5 border-l-2 border-green-400/50 pl-2">
-                {t("mechanicalSynergies")}
-              </h3>
-              <div className="space-y-1">
-                {mechanicalSynergies.map((ix, i) => (
-                  <InteractionRow key={`syn-${i}`} ix={ix} augments={augments} locale={locale} mechanicLabels={mechanicLabels} />
-                ))}
-              </div>
-            </div>
-          )}
-
-          {mechanicalTraps.length > 0 && (
-            <div>
-              <h3 className="text-xs font-semibold text-red-400 mb-1.5 border-l-2 border-red-400/50 pl-2">
-                {t("mechanicalTraps")}
-              </h3>
-              <div className="space-y-1">
-                {mechanicalTraps.map((ix, i) => (
-                  <InteractionRow key={`trap-${i}`} ix={ix} augments={augments} locale={locale} mechanicLabels={mechanicLabels} />
-                ))}
-              </div>
-            </div>
-          )}
-        </section>
-      )}
+      {/* Named reference sections, free factual content first. The member
+          capabilities below keep their own structural gates: non-members are
+          never sent member data, only the gate that replaces it. */}
+      <div className="mt-6 max-w-4xl">
 
       {/* ─── Abilities ─── */}
       {abilityProfile && (
@@ -652,6 +606,18 @@ export default async function ChampionPage({
         </section>
       )}
 
+      {/* ─── Base Stats ─── */}
+      {champ.baseStats && (
+        <BaseStatsTable stats={champ.baseStats} copy={baseStatsCopy} />
+      )}
+
+      {/* ─── What membership adds (one section, placed after the free content) ─── */}
+      <MemberValueSection
+        championName={champName}
+        isAuthenticated={isAuthenticated}
+        isMember={isMember}
+      />
+
       <PoolConstructionSection
         title={t("poolConstruction")}
         subtitle={t("poolConstructionSubtitle", {
@@ -687,42 +653,49 @@ export default async function ChampionPage({
         }) : undefined}
       />
 
-      <section className="glass-card p-4">
-        {isMember ? (
-          <ChampionMatrixClient
-            championSlug={champ.slug}
-            augmentNames={Object.fromEntries(augments.map((a) => [a.slug, localizedName(a, locale)]))}
-            copy={{
-              title: tm("matrixTitle"),
-              subtitle: tm("matrixSubtitle"),
-              loading: tm("matrixLoading"),
-              error: tm("matrixError"),
-              round: tm("matrixRoundN"),
-              topPick: tm("matrixTopPick"),
-              modeCompetitive: tm("advModeCompetitive"),
-              modeExploration: tm("advModeExploration"),
-              raritySilver: tm("advRaritySilver"),
-              rarityGold: tm("advRarityGold"),
-              rarityPrismatic: tm("advRarityPrismatic"),
-              gradeLabels: {
-                hot: tg("hot"),
-                strong: tg("strong"),
-                steady: tg("steady"),
-                average: tg("average"),
-                weak: tg("weak"),
-              } as Record<DecisionGrade, string>,
-              lockedTitle: tm("lockedTitle"),
-              lockedBody: tm("lockedBody"),
-              lockedCta: tm("lockedCta"),
-            }}
-          />
-        ) : (
-          <MembershipGate title={tm("lockedTitle")} body={tm("lockedBody")} cta={tm("lockedCta")} />
-        )}
-      </section>
+      {/* ─── Mechanical Interactions ─── */}
+      {(mechanicalSynergies.length > 0 || mechanicalTraps.length > 0) && (
+        <section className="glass-card p-4 mb-3 sm:mb-6">
+          <h2 className="text-sm font-bold mb-1 border-l-2 border-[var(--color-neon-primary)] pl-2">
+            {t("mechanicalAnalysis")}
+          </h2>
+          <p className="text-[10px] text-[var(--color-text-muted)] mb-3 pl-3">
+            {t("mechanicalCounts", {
+              synergies: mechanicalSynergies.length,
+              traps: mechanicalTraps.length,
+            })}
+          </p>
+
+          {mechanicalSynergies.length > 0 && (
+            <div className="mb-3">
+              <h3 className="text-xs font-semibold text-green-400 mb-1.5 border-l-2 border-green-400/50 pl-2">
+                {t("mechanicalSynergies")}
+              </h3>
+              <div className="space-y-1">
+                {mechanicalSynergies.map((ix, i) => (
+                  <InteractionRow key={`syn-${i}`} ix={ix} augments={augments} locale={locale} mechanicLabels={mechanicLabels} />
+                ))}
+              </div>
+            </div>
+          )}
+
+          {mechanicalTraps.length > 0 && (
+            <div>
+              <h3 className="text-xs font-semibold text-red-400 mb-1.5 border-l-2 border-red-400/50 pl-2">
+                {t("mechanicalTraps")}
+              </h3>
+              <div className="space-y-1">
+                {mechanicalTraps.map((ix, i) => (
+                  <InteractionRow key={`trap-${i}`} ix={ix} augments={augments} locale={locale} mechanicLabels={mechanicLabels} />
+                ))}
+              </div>
+            </div>
+          )}
+        </section>
+      )}
 
       {/* ─── Augment Rankings (member-gated: scores + breakdowns) ─── */}
-      <section className="glass-card p-4">
+      <section className="glass-card p-4 mb-3 sm:mb-6">
         <h2 className="text-sm font-bold mb-1 border-l-2 border-[var(--color-neon-primary)] pl-2">
           {t("augments")} — {t("oracleRanked")}
         </h2>
@@ -767,7 +740,48 @@ export default async function ChampionPage({
           </div>
         )}
       </section>
-      </details>
+
+      <section className="glass-card p-4">
+        {isMember ? (
+          <ChampionMatrixClient
+            championSlug={champ.slug}
+            augmentNames={Object.fromEntries(augments.map((a) => [a.slug, localizedName(a, locale)]))}
+            copy={{
+              title: tm("matrixTitle"),
+              subtitle: tm("matrixSubtitle"),
+              loading: tm("matrixLoading"),
+              error: tm("matrixError"),
+              round: tm("matrixRoundN"),
+              topPick: tm("matrixTopPick"),
+              modeCompetitive: tm("advModeCompetitive"),
+              modeExploration: tm("advModeExploration"),
+              raritySilver: tm("advRaritySilver"),
+              rarityGold: tm("advRarityGold"),
+              rarityPrismatic: tm("advRarityPrismatic"),
+              gradeLabels: {
+                hot: tg("hot"),
+                strong: tg("strong"),
+                steady: tg("steady"),
+                average: tg("average"),
+                weak: tg("weak"),
+              } as Record<DecisionGrade, string>,
+              lockedTitle: tm("lockedTitle"),
+              lockedBody: tm("lockedBody"),
+              lockedCta: tm("lockedCta"),
+            }}
+          />
+        ) : (
+          <>
+            {/* The client component carries its own title for members; the
+                gated view needs one so the section is still named. */}
+            <h2 className="text-sm font-bold mb-3 border-l-2 border-[var(--color-neon-primary)] pl-2">
+              {tm("matrixTitle")}
+            </h2>
+            <MembershipGate title={tm("lockedTitle")} body={tm("lockedBody")} cta={tm("lockedCta")} />
+          </>
+        )}
+      </section>
+      </div>
       </div>
     </div>
   );
@@ -1195,12 +1209,17 @@ function BaseStatsTable({
     return val != null && val !== 0;
   });
 
+  // The Overview already carries the seven headline base stats, so the full
+  // per-level table opens on demand instead of dominating the page. It is
+  // public data either way — nothing in this section is member-gated.
   return (
-    <section className="glass-card p-4 mb-3 sm:mb-6">
-      <h2 className="text-sm font-bold mb-3 border-l-2 border-[var(--color-neon-primary)] pl-2">
-        {copy.title}
-      </h2>
-      <div className="overflow-x-auto rounded-lg">
+    <details className="glass-card p-4 mb-3 sm:mb-6">
+      <summary className="min-h-11 cursor-pointer list-none marker:content-none">
+        <h2 className="inline-block text-sm font-bold border-l-2 border-[var(--color-neon-primary)] pl-2">
+          {copy.title}
+        </h2>
+      </summary>
+      <div className="mt-3 overflow-x-auto rounded-lg">
         <table className="w-full text-xs sm:text-sm">
           <thead>
             <tr className="border-b border-[var(--color-border-default)]">
@@ -1242,6 +1261,6 @@ function BaseStatsTable({
           </tbody>
         </table>
       </div>
-    </section>
+    </details>
   );
 }
