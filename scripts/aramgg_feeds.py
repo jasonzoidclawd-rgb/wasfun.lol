@@ -256,7 +256,10 @@ def build_feeds(
 
     # ── champions ──────────────────────────────────────────────────────────
     resolve_champion = champion_resolver(roster)
-    ids_by_source = {r["sourceSlug"]: (r["augmentId"], r["identity"]) for r in stats_rows}
+    ids_by_source = {
+        r["sourceSlug"]: (r["augmentId"], r["identity"], r.get("sourceKey"))
+        for r in stats_rows
+    }
     champions: dict[str, dict] = {}
     failures: list[dict] = []
     for champ in batch.champions:
@@ -268,10 +271,16 @@ def build_feeds(
             raise FeedBuildError(f"two source champions resolve to {slug}")
         rows = []
         for position, r in enumerate(champ.augments, start=1):
-            augment_id, identity = ids_by_source.get(r.source_augment_id, (None, "not-in-global-list"))
+            augment_id, identity, source_key = ids_by_source.get(
+                r.source_augment_id, (None, "not-in-global-list", None)
+            )
             row = {"rarity": r.rarity, "sourceSlug": r.source_augment_id, "name": names.get(r.source_augment_id, r.source_augment_id),
                    "listPosition": position, "appearanceRate": r.pick_rate_pct, "winRate": r.win_rate_pct,
                    "augmentId": augment_id, "identity": identity}
+            if source_key:
+                row["sourceKey"] = source_key
+            if r.population:
+                row["population"] = r.population
             if r.source_rank is not None:
                 row["sourceRank"] = r.source_rank
             if r.source_tier is not None:
@@ -304,6 +313,8 @@ def build_feeds(
             "champions.*.augments[].winRate": f"{endpoint('champion-detail')}; denominator: {contract.champion_augment_win_rate_denominator}; see semantics",
             "champions.*.augments[].appearanceRate": f"{endpoint('champion-detail')}; denominator: {contract.champion_augment_pick_rate_denominator}",
             "champions.*.augments[].games": f"{endpoint('champion-detail')}; meaning: {contract.champion_augment_games_semantics}",
+            "champions.*.augments[].population": f"{endpoint('champion-detail')} stats.source/stats.region",
+            "champions.*.augments[].sourceKey": f"{endpoint('global-augment-stats')} key, joined by provider augment id",
             "champions.*.augments[].augmentId": "CDragon augmentNameId via the global list's identity resolution",
             "champions.*.augments[].sourceRank": f"{endpoint('champion-detail')} rank: the provider's recommendation order (1 = first)",
             "champions.*.augments[].sourceTier": f"{endpoint('champion-detail')} tier (1 = strongest, 5 = weakest)",
@@ -313,7 +324,12 @@ def build_feeds(
         },
         "units": {**_units(contract.source_rate_scale, "appearanceRate", contract.champion_augment_pick_rate_denominator),
                   **_units(contract.source_rate_scale, "pickRate", contract.champion_pick_rate_denominator)},
-        "populations": {"champions": _populations(c.population for c in batch.champions)},
+        "populations": {
+            "champions": _populations(c.population for c in batch.champions),
+            "championAugments": _populations(
+                r.population for c in batch.champions for r in c.augments
+            ),
+        },
         # an empirical check of the undefined denominator, not a definition: ~1000% would fit
         # a share of games (10 players), ~100% a share of champion picks
         "observedPickRateSumPct": round(sum(c["pickRate"] or 0 for c in champions.values()), 1),
