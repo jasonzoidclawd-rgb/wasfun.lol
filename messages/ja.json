@@ -1416,7 +1416,8 @@
     "pickerLead": "チャンピオンを選んでください。各プランは利用可能な全オーグメントと WR/PR を表示し、プランを開くと全行の相性理由を確認できます。",
     "openedToday": "本日開いた",
     "filterChamps": "チャンピオンを絞り込み",
-    "offered": "{count} 件"
+    "offered": "{count} 件",
+    "poolUnavailable": "このチャンピオンのオーグメント提供データを現在取得できません。"
   },
   "memberPage": {
     "metaTitle": "メンバーシップ：プラン無制限・広告なし",

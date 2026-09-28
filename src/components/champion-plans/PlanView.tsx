@@ -153,8 +153,18 @@ export function PlanView({ slug, champion, plan }: { slug: string; champion: str
                     <span className="col-start-3 mt-2 flex flex-wrap items-baseline gap-x-2.5 gap-y-1 md:col-start-4 md:mt-0 md:grid md:grid-cols-[26px_minmax(0,1fr)_40px] md:gap-x-1.5 md:gap-y-1.5">
                       <span className="font-display text-[11px] font-bold uppercase tracking-[.08em] text-[var(--color-text-muted)]">{tb("wr")}</span>
                       <span className="text-right font-display text-[22px] font-extrabold leading-none tabular text-[var(--color-text-primary)]">
-                        {a.wr.toFixed(1)}
-                        <span className="text-[13px] text-[var(--color-text-muted)]">%</span>
+                        {a.wr != null ? (
+                          <>
+                            {a.wr.toFixed(1)}
+                            <span className="text-[13px] text-[var(--color-text-muted)]">%</span>
+                          </>
+                        ) : (
+                          // An unmeasured augment keeps its row: the pool is the
+                          // product, the statistic is an attribute of it.
+                          <span className="text-[var(--color-text-muted)]" aria-label="—">
+                            —
+                          </span>
+                        )}
                       </span>
                       <Delta value={a.wrDay} className="text-[13px]" />
                       <span className="ml-1.5 font-display text-[11px] font-bold uppercase tracking-[.08em] text-[var(--color-text-muted)] md:ml-0">{tb("pr")}</span>

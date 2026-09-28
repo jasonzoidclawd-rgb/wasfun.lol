@@ -62,7 +62,14 @@ describe("champion plan full public WR/PR", () => {
     const rows = plan.columns.find((column) => column.rarity === "prismatic")!.rows;
 
     expect(rows).toHaveLength(8);
-    expect(rows.at(-1)).toMatchObject({ n: 8, wr: 62, pr: 27, wrDay: 0.1, prDay: -0.1 });
+
+    // Ordering is global WR descending, so the fixture's highest-WR augment
+    // leads and its lowest trails. It is deliberately NOT the payload's graded
+    // `order`, which is a private grading value: sorting the public table by it
+    // would publish a member signal as row position.
+    expect(rows.at(0)).toMatchObject({ n: 1, wr: 62, pr: 27, wrDay: 0.1, prDay: -0.1 });
+    expect(rows.at(-1)).toMatchObject({ n: 8, wr: 55, pr: 20, wrDay: 0.1, prDay: -0.1 });
+    expect(rows.map((row) => row.wr)).toEqual([62, 61, 60, 59, 58, 57, 56, 55]);
   });
 
   test("uses global PR for the public statistic and keeps champion appearance separate", () => {

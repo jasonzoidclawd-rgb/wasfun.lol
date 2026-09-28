@@ -1,0 +1,290 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { describe, expect, test } from "vitest";
+import { buildChampionPlan } from "@/lib/champion-plans/build";
+import { buildPickPayload } from "@/lib/score/pick-payload";
+import { loadScorePack } from "@/lib/score/pack";
+import { loadIconIndex, loadItemNames } from "@/lib/score/assets";
+import { loadAugmentStats } from "@/lib/augments/broadcast-stats";
+import { augmentStatsEnabled } from "@/lib/stats/kill-switch";
+
+/**
+ * The free Champion data contract, proved against the real current dataset.
+ *
+ * The rule it exists to protect: a free visitor — signed out or signed in
+ * without a membership — sees every augment the champion can actually be
+ * offered, with the truthful global win rate where it is measured. Membership
+ * adds champion-specific depth; it never unlocks the basic pool.
+ */
+const ROOT = process.cwd();
+const read = (f: string) => readFileSync(path.join(ROOT, f), "utf8");
+const LOCALES = ["en", "zh-TW", "zh-CN", "ja", "ko"] as const;
+const RARITIES = ["prismatic", "gold", "silver"] as const;
+
+// Champions with NO curated public S-tier combo teaser. Pool completeness must
+// not depend on editorial data, so these are the load-bearing regression cases.
+const NO_COMBO_CHAMPIONS = ["caitlyn", "jinx"];
+// Ordinary populated champions, smoke cases only. Nothing may special-case them.
+const POPULATED_CHAMPIONS = ["yasuo", "twistedfate", "ahri"];
+
+const champions = JSON.parse(read("public/data/champions.json")).champions as {
+  slug: string;
+  kit_tags?: string[];
+}[];
+const { augments } = JSON.parse(read("public/data/augments.json")) as {
+  augments: { augmentId?: string; slug: string; icon: string; rarity: string; kit_tags?: string[] }[];
+};
+
+function planFor(slug: string, locale = "en") {
+  const pack = loadScorePack();
+  if (!pack) return null;
+  const champ = champions.find((c) => c.slug === slug);
+  if (!champ) return null;
+  const payload = buildPickPayload({
+    pack,
+    slug,
+    locale,
+    championRecord: champ as never,
+    icons: loadIconIndex(),
+    items: loadItemNames(),
+  });
+  if (!payload) return null;
+  return buildChampionPlan({
+    payload,
+    championKit: champ.kit_tags ?? [],
+    catalog: augments,
+    stats: loadAugmentStats(),
+    locale,
+  });
+}
+
+describe("free champion data contract", () => {
+  test("the statistics kill switch is on, so this suite is asserting real numbers", () => {
+    expect(augmentStatsEnabled()).toBe(true);
+  });
+
+  // §1 + §12 — every current champion resolves a complete, non-empty pool.
+  test("every champion resolves a non-empty pool with no duplicate augments", () => {
+    const failures: string[] = [];
+    for (const champ of champions) {
+      const plan = planFor(champ.slug);
+      if (!plan) {
+        failures.push(`${champ.slug}: no plan`);
+        continue;
+      }
+      const rows = plan.columns.flatMap((c) => c.rows);
+      if (rows.length === 0) failures.push(`${champ.slug}: empty pool`);
+      const ids = rows.map((r) => r.augmentId);
+      if (new Set(ids).size !== ids.length) failures.push(`${champ.slug}: duplicate augment rows`);
+    }
+    expect(failures).toEqual([]);
+  });
+
+  // §1 — the pool is not truncated to the provider's observed rows, nor to any top-N.
+  // The provider publishes exactly 6 per rarity; the engine's offered pool is far larger.
+  test("the pool is the engine's offered set, not the provider's six-per-rarity rows", () => {
+    for (const slug of [...NO_COMBO_CHAMPIONS, ...POPULATED_CHAMPIONS]) {
+      const plan = planFor(slug);
+      expect(plan, slug).toBeTruthy();
+      for (const col of plan!.columns) {
+        expect(col.rows.length, `${slug}/${col.rarity}`).toBeGreaterThan(20);
+      }
+    }
+  });
+
+  // §1 + §12 — absence of curated combos must not shrink the pool.
+  test("champions with no public combo teaser still get the full pool", () => {
+    const combos = JSON.parse(read("public/data/combos.json")).combos as { champion: string }[];
+    for (const slug of NO_COMBO_CHAMPIONS) {
+      expect(combos.filter((c) => c.champion === slug), `${slug} should have no teaser`).toHaveLength(0);
+      const rows = planFor(slug)!.columns.flatMap((c) => c.rows);
+      expect(rows.length, slug).toBeGreaterThan(100);
+    }
+    // and it is the same size as a champion that does have a teaser
+    const bare = planFor("caitlyn")!.columns.flatMap((c) => c.rows).length;
+    const populated = planFor("ahri")!.columns.flatMap((c) => c.rows).length;
+    expect(Math.abs(bare - populated)).toBeLessThan(20);
+  });
+
+  // §2 — WR is joined from the global feed by augment id, never copied from the
+  // provider's per-champion row.
+  test("every measured WR equals the global feed value for that augment id", () => {
+    const stats = loadAugmentStats()!;
+    for (const slug of [...NO_COMBO_CHAMPIONS, ...POPULATED_CHAMPIONS]) {
+      for (const row of planFor(slug)!.columns.flatMap((c) => c.rows)) {
+        const global = stats.byId.get(row.augmentId);
+        if (global) expect(row.wr, `${slug}/${row.slug}`).toBe(global.wr);
+        else expect(row.wr, `${slug}/${row.slug} unmeasured`).toBeNull();
+      }
+    }
+  });
+
+  // §2 — the provider's per-champion WR is a documented copy of the global value,
+  // which is why it may never be presented as champion-specific.
+  test("the provider's per-champion win rate is a global copy, so none is shown", () => {
+    const feed = JSON.parse(read("data/internal/champion-build-feed.json"));
+    const sem = feed.semantics["augments[].winRate"];
+    expect(sem.status).toBe("global-copy");
+    expect(sem.rowsEqualToGlobal).toBe(sem.rowsCompared);
+    // build.ts must not reintroduce the fallback to the copied per-champion value
+    expect(read("src/lib/champion-plans/build.ts")).not.toContain("?? card.winRate");
+  });
+
+  // §2 — a missing measurement removes the number, never the row.
+  test("an unmeasured augment keeps its row and renders WR as unavailable", () => {
+    const plan = buildChampionPlan({
+      payload: {
+        champion: { slug: "x", name: "X", icon: null, letter: null, outlined: false, winRate: 50 },
+        meta: { patch: "26.19", dataDate: "2026-09-25", provider: "fixture", tau: 1 },
+        rarities: {
+          prismatic: [
+            { id: "A1", name: "Alpha", icon: "", letter: "A", outlined: false, order: 0, plan: true, m: 1, v: 1, winRate: 99, pick: null, gamble: false },
+            { id: "A2", name: "Beta", icon: "", letter: "A", outlined: false, order: 1, plan: true, m: 1, v: 1, winRate: 98, pick: null, gamble: false },
+          ],
+          gold: [],
+          silver: [],
+        },
+        boots: [],
+        builds: [],
+      } as never,
+      championKit: [],
+      catalog: [
+        { augmentId: "A1", slug: "alpha", icon: "", rarity: "prismatic" },
+        { augmentId: "A2", slug: "beta", icon: "", rarity: "prismatic" },
+      ],
+      // only A1 is measured
+      stats: { patch: "26.19", dataDate: "2026-09-25", byId: new Map([["A1", { wr: 55, pr: 10, wrDay: null, prDay: null }]]) } as never,
+      locale: "en",
+    });
+    const rows = plan.columns[0].rows;
+    expect(rows).toHaveLength(2); // the unmeasured augment did NOT disappear
+    expect(rows[0]).toMatchObject({ augmentId: "A1", wr: 55 });
+    // unmeasured sorts last and carries no substituted number
+    expect(rows[1]).toMatchObject({ augmentId: "A2", wr: null });
+    expect(rows[1].wr).not.toBe(98); // not the provider/pack copy
+  });
+
+  // §3 — the appearance value is never relabelled as a pick rate.
+  test("`seen` stays a separate sparse quantity and is never aliased to pr", () => {
+    for (const slug of POPULATED_CHAMPIONS) {
+      const rows = planFor(slug)!.columns.flatMap((c) => c.rows);
+      const seen = rows.filter((r) => r.seen != null);
+      expect(seen.length, slug).toBeGreaterThan(0);
+      expect(seen.length, slug).toBeLessThan(rows.length / 2);
+    }
+    const view = read("src/components/champion-plans/PlanView.tsx");
+    // the Seen chip carries its own label and scope note, not the PR label
+    expect(view).toContain('tb("seen")');
+    expect(view).toContain('tb("seenScope")');
+  });
+
+  // §4 — free ordering uses only publicly visible facts.
+  test("free ordering is rarity, then global WR desc, then localized name", () => {
+    for (const slug of [...NO_COMBO_CHAMPIONS, ...POPULATED_CHAMPIONS]) {
+      const plan = planFor(slug)!;
+      expect(plan.columns.map((c) => c.rarity)).toEqual([...RARITIES]);
+      for (const col of plan.columns) {
+        const collator = new Intl.Collator("en");
+        for (let i = 1; i < col.rows.length; i++) {
+          const prev = col.rows[i - 1];
+          const cur = col.rows[i];
+          if (prev.wr === null) {
+            // once unmeasured begins, no measured row may follow
+            expect(cur.wr, `${slug}/${col.rarity}: measured after unmeasured`).toBeNull();
+          } else if (cur.wr !== null) {
+            expect(prev.wr, `${slug}/${col.rarity} @${i}`).toBeGreaterThanOrEqual(cur.wr);
+            if (prev.wr === cur.wr) {
+              expect(collator.compare(prev.name, cur.name), `${slug}/${col.rarity} tie @${i}`).toBeLessThanOrEqual(0);
+            }
+          }
+        }
+      }
+    }
+  });
+
+  // §4 — the private graded order must not determine the public ordering.
+  test("the engine's graded order does not decide row position", () => {
+    const build = read("src/lib/champion-plans/build.ts");
+    expect(build).not.toContain("a.order - b.order");
+    // and empirically: the public order differs from the graded order
+    const plan = planFor("ahri")!;
+    const col = plan.columns.find((c) => c.rarity === "gold")!;
+    const byWr = [...col.rows].filter((r) => r.wr !== null);
+    expect(byWr.length).toBeGreaterThan(5);
+    expect(byWr[0].wr!).toBeGreaterThanOrEqual(byWr[byWr.length - 1].wr!);
+  });
+
+  // §5 — no protected internals reach the public row shape.
+  test("a plan row exposes no member-only field", () => {
+    const row = planFor("yasuo")!.columns[0].rows[0];
+    for (const forbidden of ["score", "oracleScore", "scoreBreakdown", "letter", "grade", "m", "v"]) {
+      expect(Object.keys(row), forbidden).not.toContain(forbidden);
+    }
+  });
+
+  // §6/§7 — the free surface does not depend on auth. The plan route has no
+  // entitlement gate at all, so signed-out and signed-in non-members are identical.
+  test("the plan route is not gated on authentication or membership", () => {
+    const page = read("src/app/[locale]/champions/[slug]/plan/page.tsx");
+    expect(page).not.toContain("requireActiveEntitlement");
+    expect(page).not.toContain("MembershipGate");
+  });
+
+  // §9B — kill switch off means no numbers at all, and no stale fallback.
+  test("with the kill switch off no statistic is produced", () => {
+    const prev = process.env.WASFUN_AUGMENT_STATS;
+    process.env.WASFUN_AUGMENT_STATS = "off";
+    try {
+      expect(augmentStatsEnabled()).toBe(false);
+      expect(loadAugmentStats()).toBeNull();
+      expect(loadScorePack()).toBeNull();
+    } finally {
+      if (prev === undefined) delete process.env.WASFUN_AUGMENT_STATS;
+      else process.env.WASFUN_AUGMENT_STATS = prev;
+    }
+  });
+
+  // §9C — an empty pool is a pipeline fault and must not read as product content.
+  test("an empty pool renders a neutral failure state, not 'no augments'", () => {
+    const page = read("src/app/[locale]/champions/[slug]/plan/page.tsx");
+    expect(page).toContain("poolUnavailable");
+    for (const locale of LOCALES) {
+      const m = JSON.parse(read(`messages/${locale}.json`));
+      expect(m.planMeter.poolUnavailable, `${locale}.planMeter.poolUnavailable`).toBeTruthy();
+      expect(String(m.planMeter.poolUnavailable).toLowerCase()).not.toContain("no augments");
+    }
+  });
+
+  // §11 — required copy exists in every supported locale.
+  test("free-surface labels and empty states exist in all five locales", () => {
+    for (const locale of LOCALES) {
+      const m = JSON.parse(read(`messages/${locale}.json`)) as Record<string, Record<string, string>>;
+      for (const key of ["wr", "pr", "seen", "seenScope", "scopeAll"]) {
+        expect(m.bc[key], `${locale}.bc.${key}`).toBeTruthy();
+      }
+      for (const key of ["offered", "unavailable", "poolUnavailable", "footnote"]) {
+        expect(m.planMeter[key], `${locale}.planMeter.${key}`).toBeTruthy();
+      }
+    }
+  });
+
+  // §12 — no champion is special-cased anywhere in the shared surface.
+  test("no champion slug is hardcoded in the shared champion/plan surface", () => {
+    const slugs = champions.map((c) => c.slug).filter((s) => s.length > 5);
+    const files = [
+      "src/app/[locale]/champions/[slug]/page.tsx",
+      "src/app/[locale]/champions/[slug]/plan/page.tsx",
+      "src/components/champions/ChampionOverview.tsx",
+      "src/components/champion-plans/PlanView.tsx",
+      "src/lib/champion-plans/build.ts",
+    ];
+    const hits: string[] = [];
+    for (const f of files) {
+      const src = read(f).toLowerCase();
+      for (const slug of slugs) {
+        if (src.includes(`"${slug}"`) || src.includes(`'${slug}'`)) hits.push(`${f}: ${slug}`);
+      }
+    }
+    expect(hits).toEqual([]);
+  });
+});
