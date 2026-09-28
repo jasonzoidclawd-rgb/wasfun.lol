@@ -109,6 +109,114 @@
    "augmentId": "DoubleDefense",
    "reason": "CDragon codename DoubleDefense matches the provider's 'Double Defense'; CDragon's current display name is Bolstered (same effect: stronger shields from an ability).",
    "reviewedAt": "2026-09-24"
+  },
+  {
+   "sourceSlug": "2115",
+   "augmentId": null,
+   "reason": "ARAMGG live row 2115 (Squishy Slappy Grab, prismatic; sourceKey SquishySlappyGrab) was reviewed after the 2026-09-28 live API ingest. No independently verified augmentId exists in the current site catalog for this provider identity. Preserve the provider row for baselines/provenance but leave augmentId unresolved rather than guessing.",
+   "reviewedAt": "2026-09-28"
+  },
+  {
+   "sourceSlug": "2116",
+   "augmentId": null,
+   "reason": "ARAMGG live row 2116 (Pursuit of Power, gold; sourceKey SpecializedEmpowerment) was reviewed after the 2026-09-28 live API ingest. No independently verified augmentId exists in the current site catalog for this provider identity. Preserve the provider row for baselines/provenance but leave augmentId unresolved rather than guessing.",
+   "reviewedAt": "2026-09-28"
+  },
+  {
+   "sourceSlug": "2123",
+   "augmentId": null,
+   "reason": "ARAMGG live row 2123 (Overloaded, prismatic) has sourceKey Overloaded, which is present in the latest Riot/CDragon registry, but the current site augment catalog does not yet expose that augmentId. Reviewed 2026-09-28; keep unresolved until the catalog promotion lands so statistics cannot create a stats-only card ahead of the product catalog.",
+   "reviewedAt": "2026-09-28"
+  },
+  {
+   "sourceSlug": "2125",
+   "augmentId": null,
+   "reason": "ARAMGG live row 2125 (It's Go Time, silver; sourceKey ItsGoTime) was reviewed after the 2026-09-28 live API ingest. No independently verified augmentId exists in the current site catalog for this provider identity. Preserve the provider row for baselines/provenance but leave augmentId unresolved rather than guessing.",
+   "reviewedAt": "2026-09-28"
+  },
+  {
+   "sourceSlug": "2127",
+   "augmentId": null,
+   "reason": "ARAMGG live row 2127 (Forged By The Master, silver; sourceKey ForgedByTheMaster) was reviewed after the 2026-09-28 live API ingest. No independently verified augmentId exists in the current site catalog for this provider identity. Preserve the provider row for baselines/provenance but leave augmentId unresolved rather than guessing.",
+   "reviewedAt": "2026-09-28"
+  },
+  {
+   "sourceSlug": "2129",
+   "augmentId": null,
+   "reason": "ARAMGG live row 2129 (Terrain'd, gold; sourceKey Terraind) was reviewed after the 2026-09-28 live API ingest. No independently verified augmentId exists in the current site catalog for this provider identity. Preserve the provider row for baselines/provenance but leave augmentId unresolved rather than guessing.",
+   "reviewedAt": "2026-09-28"
+  },
+  {
+   "sourceSlug": "2131",
+   "augmentId": null,
+   "reason": "ARAMGG live row 2131 (Don't Change the Channel, silver; sourceKey DontChangeTheChannel) was reviewed after the 2026-09-28 live API ingest. No independently verified augmentId exists in the current site catalog for this provider identity. Preserve the provider row for baselines/provenance but leave augmentId unresolved rather than guessing.",
+   "reviewedAt": "2026-09-28"
+  },
+  {
+   "sourceSlug": "2132",
+   "augmentId": null,
+   "reason": "ARAMGG live row 2132 (Warlock Juicebox, gold; sourceKey WarlockJuicebox) was reviewed after the 2026-09-28 live API ingest. No independently verified augmentId exists in the current site catalog for this provider identity. Preserve the provider row for baselines/provenance but leave augmentId unresolved rather than guessing.",
+   "reviewedAt": "2026-09-28"
+  },
+  {
+   "sourceSlug": "2134",
+   "augmentId": null,
+   "reason": "ARAMGG live row 2134 (Surge Field, prismatic) has sourceKey SurgeField, which is present in the latest Riot/CDragon registry, but the current site augment catalog does not yet expose that augmentId. Reviewed 2026-09-28; keep unresolved until the catalog promotion lands so statistics cannot create a stats-only card ahead of the product catalog.",
+   "reviewedAt": "2026-09-28"
+  },
+  {
+   "sourceSlug": "2135",
+   "augmentId": null,
+   "reason": "ARAMGG live row 2135 (Pin Cushion, prismatic; sourceKey Overkill) was reviewed after the 2026-09-28 live API ingest. No independently verified augmentId exists in the current site catalog for this provider identity. Preserve the provider row for baselines/provenance but leave augmentId unresolved rather than guessing.",
+   "reviewedAt": "2026-09-28"
+  },
+  {
+   "sourceSlug": "2136",
+   "augmentId": null,
+   "reason": "ARAMGG live row 2136 (Trusty Weapon, silver; sourceKey TrustyWeapon) was reviewed after the 2026-09-28 live API ingest. No independently verified augmentId exists in the current site catalog for this provider identity. Preserve the provider row for baselines/provenance but leave augmentId unresolved rather than guessing.",
+   "reviewedAt": "2026-09-28"
+  },
+  {
+   "sourceSlug": "2137",
+   "augmentId": null,
+   "reason": "ARAMGG live row 2137 (Pat On The Back, gold; sourceKey PatOnTheBack) was reviewed after the 2026-09-28 live API ingest. No independently verified augmentId exists in the current site catalog for this provider identity. Preserve the provider row for baselines/provenance but leave augmentId unresolved rather than guessing.",
+   "reviewedAt": "2026-09-28"
+  },
+  {
+   "sourceSlug": "2138",
+   "augmentId": null,
+   "reason": "ARAMGG live row 2138 (Adaptive Ward, silver; sourceKey WardingWeapon) was reviewed after the 2026-09-28 live API ingest. No independently verified augmentId exists in the current site catalog for this provider identity. Preserve the provider row for baselines/provenance but leave augmentId unresolved rather than guessing.",
+   "reviewedAt": "2026-09-28"
+  },
+  {
+   "sourceSlug": "2139",
+   "augmentId": null,
+   "reason": "ARAMGG live row 2139 (Porcupine, gold; sourceKey PinCushion) was reviewed after the 2026-09-28 live API ingest. No independently verified augmentId exists in the current site catalog for this provider identity. Preserve the provider row for baselines/provenance but leave augmentId unresolved rather than guessing.",
+   "reviewedAt": "2026-09-28"
+  },
+  {
+   "sourceSlug": "2140",
+   "augmentId": null,
+   "reason": "ARAMGG live row 2140 (Upgrade Ravenous Hydra, gold; sourceKey Upgrade_Ravenous) was reviewed after the 2026-09-28 live API ingest. No independently verified augmentId exists in the current site catalog for this provider identity. Preserve the provider row for baselines/provenance but leave augmentId unresolved rather than guessing.",
+   "reviewedAt": "2026-09-28"
+  },
+  {
+   "sourceSlug": "2141",
+   "augmentId": null,
+   "reason": "ARAMGG live row 2141 (Ultra Hydra, prismatic; sourceKey Quest_UltraHydra) was reviewed after the 2026-09-28 live API ingest. No independently verified augmentId exists in the current site catalog for this provider identity. Preserve the provider row for baselines/provenance but leave augmentId unresolved rather than guessing.",
+   "reviewedAt": "2026-09-28"
+  },
+  {
+   "sourceSlug": "2143",
+   "augmentId": null,
+   "reason": "ARAMGG live row 2143 (Upgrade Sundered Sky, gold; sourceKey Upgrade_SunderedSky) was reviewed after the 2026-09-28 live API ingest. No independently verified augmentId exists in the current site catalog for this provider identity. Preserve the provider row for baselines/provenance but leave augmentId unresolved rather than guessing.",
+   "reviewedAt": "2026-09-28"
+  },
+  {
+   "sourceSlug": "2157",
+   "augmentId": null,
+   "reason": "ARAMGG live row 2157 (Upgrade Death's Dance, silver; sourceKey Upgrade_DeathDance) was reviewed after the 2026-09-28 live API ingest. No independently verified augmentId exists in the current site catalog for this provider identity. Preserve the provider row for baselines/provenance but leave augmentId unresolved rather than guessing.",
+   "reviewedAt": "2026-09-28"
   }
  ]
 }
