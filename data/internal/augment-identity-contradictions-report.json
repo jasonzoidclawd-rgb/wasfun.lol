@@ -4,7 +4,7 @@
     "identity": 0,
     "existence": 37,
     "rarity": 0,
-    "availability": 50
+    "availability": 48
   },
   "identity": [],
   "existence": [
@@ -307,20 +307,6 @@
   ],
   "rarity": [],
   "availability": [
-    {
-      "source": "internal_augments",
-      "augmentNameId": "Overloaded",
-      "name": "Overloaded",
-      "signal": "internal_removed_but_cdragon_registry_present",
-      "note": "Registry presence is definition only; this is reported, not resolved."
-    },
-    {
-      "source": "internal_augments",
-      "augmentNameId": "SurgeField",
-      "name": "Surge Field",
-      "signal": "internal_removed_but_cdragon_registry_present",
-      "note": "Registry presence is definition only; this is reported, not resolved."
-    },
     {
       "source": "internal_augments",
       "augmentNameId": "Adamant",
