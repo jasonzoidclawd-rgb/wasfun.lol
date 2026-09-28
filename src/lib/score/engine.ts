@@ -4,22 +4,17 @@
  * What the provider's data supports decides what this computes (see
  * docs/research/2026-09-24-statistics-feeds-phase0-results.md):
  *
- * - Augment outcomes exist only as ONE global row per augment. The champion
- *   rows copy it (semantics "global-copy"), so there is no champion-specific
- *   outcome to pool: the kit slope β and the interaction ι stay at their prior
- *   (β = 0, no synergy flags) and every champion's augment values are the
- *   global posterior. If the feed ever reports champion-specific rows, the
- *   pooled path (pooledPairPosterior) applies instead.
- * - The global lift is takers-adjusted (section 2, gₐ), from the champions'
- *   own appearance rates (real, not copies); the adjustment's spread between
- *   plausible unlisted shares enters each augment's variance.
- * - The kit covariate is never fitted: the champion rows' win rates are
- *   copies, so a slope fitted on them would learn champion baselines, not kit
- *   fit. It stays off until real per-champion outcomes exist.
+ * - The global augment rows drive the public cross-champion tier list.
+ * - The data layer can also establish champion+augment WR as "champion-specific"
+ *   when the source publishes a wins/games denominator. That truth is preserved
+ *   in the feed, but the current championSet path still selects from the global
+ *   posterior; wiring pair outcomes into grading is a separate model change.
+ *   pooledPairPosterior is the tested primitive for that future path.
+ * - Champion appearance rates remain useful only where their denominator is
+ *   established. An unconfirmed appearance-rate unit is never promoted to PR.
  * - Noise uses the set's baseline rate and a LOWER BOUND on the provider's
  *   volume, fitted from its own snapshot history (volume.ts).
  * - Grading uses the lifts' pairwise covariance (section 1) on every surface.
- * - The unlisted-pair subtraction is off: its units are unconfirmed (unit guard).
  */
 import { carriedPrior, combineOnce, type Normal } from "./carryover";
 import { TAKERS_ADJUSTMENT, UNLISTED_ENVELOPE } from "./config";
@@ -334,9 +329,10 @@ export function tierList(feeds: Feeds, rarity: Rarity, opts: EngineOptions): Gra
 }
 
 /**
- * One champion's decision set for a rarity: the augments in its pool. With
- * global-copy rows every value is the global posterior; the letters can still
- * differ from the tier list because the set being graded is the champion's own.
+ * One champion's decision set for a rarity: the augments in its pool.
+ * Today this selects from the global posterior even when the data layer also
+ * carries champion-specific pair outcomes. Pair-aware grading is intentionally
+ * a separate model change.
  */
 export function championSet(global: AugmentPosterior[], poolIds: Iterable<string>): GradedOption[] {
   const pool = new Set(poolIds);
@@ -344,9 +340,9 @@ export function championSet(global: AugmentPosterior[], poolIds: Iterable<string
 }
 
 /**
- * The pooled path for champion-specific rows (not used while rows are global
- * copies): prior gₐ + βk with variance τ² + var(gₐ), shrunk toward the
- * champion's own lift by its precision. Unlisted pairs get the prior alone.
+ * Primitive for a future pair-aware grading path: prior gₐ + βk with variance
+ * τ² + var(gₐ), shrunk toward the champion's own lift by its precision.
+ * It is tested but not yet wired into championSet.
  */
 export function pooledPairPosterior(prior: Normal, own: { l: number; se2: number } | null): Normal & { ownWeight: number } {
   if (!own) return { ...prior, ownWeight: 0 };
