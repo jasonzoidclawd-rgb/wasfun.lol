@@ -64,7 +64,7 @@ export interface ScorePackMeta {
   volumeNote?: string;
   tau: number;
   carryOver: boolean;
-  /** the provider's champion augment rows copy the global rows */
+  /** established semantics of the provider's champion+augment WR rows */
   championWinRates: Feeds["championWinRates"];
   buildCaveat: string;
 }
