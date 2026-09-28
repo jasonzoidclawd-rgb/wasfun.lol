@@ -414,6 +414,16 @@ class AramggNormalizer:
         rows.sort(key=lambda r: (r.source_rank is None, r.source_rank or 0, _id_order(r.source_augment_id)))
         return tuple(rows)
 
+    def global_rows(self, version: object, global_augments: object) -> tuple[NormalizedGlobalAugment, ...]:
+        """Parse just the global augment list for the cheap identity preflight.
+
+        This is the same mapping used by normalize(); it lets the lane reject
+        new unreviewed live identities before spending one credit per champion.
+        """
+        release = self._release(version)
+        rows, _ = self._global_augments(global_augments, release, [], [])
+        return tuple(rows)
+
     # ── the batch ──────────────────────────────────────────────────────────
     def normalize(self, version: object, global_augments: object, index: object,
                   details: dict[str, object]) -> NormalizedAramggBatch:
