@@ -1,6 +1,13 @@
 name: ARAMGG Live Probe
 
 on:
+  push:
+    branches:
+      - test/aramgg-live-probe-20260928
+    paths:
+      - .github/workflows/aramgg-live-probe.yml
+      - scripts/probe_aramgg.py
+      - scripts/aramgg_*.py
   workflow_dispatch:
 
 permissions:
