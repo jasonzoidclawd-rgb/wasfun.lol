@@ -1,0 +1,52 @@
+name: ARAMGG Expanded Champion Probe
+
+on:
+  push:
+    branches:
+      - test/aramgg-live-probe-20260928
+    paths:
+      - .github/workflows/aramgg-expanded-probe.yml
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Probe expanded champion endpoint
+        env:
+          ARAMGG_DATA_API_KEY: ${{ secrets.ARAMGG_DATA_API_KEY }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, urllib.request
+          key = os.environ["ARAMGG_DATA_API_KEY"]
+          url = "https://data.dtodo.cn/api/v1/zh-TW/champions/266.json"
+          req = urllib.request.Request(url, headers={"Authorization": f"Bearer {key}"})
+          with urllib.request.urlopen(req, timeout=30) as r:
+              doc = json.load(r)
+              headers = {
+                  k.lower(): v for k, v in r.headers.items()
+                  if k.lower().startswith("x-credits-")
+              }
+
+          data = doc.get("data", doc)
+          augments = data.get("augments", []) if isinstance(data, dict) else []
+          print(json.dumps({
+              "ok": True,
+              "topLevelKeys": sorted(doc.keys()) if isinstance(doc, dict) else [],
+              "dataKeys": sorted(data.keys()) if isinstance(data, dict) else [],
+              "augmentRows": len(augments),
+              "creditHeaders": headers,
+              "firstAugmentKeys": sorted(augments[0].keys()) if augments and isinstance(augments[0], dict) else [],
+              "firstThreeAugments": augments[:3],
+          }, ensure_ascii=False, indent=2))
+          PY
