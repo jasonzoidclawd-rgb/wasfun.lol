@@ -165,8 +165,10 @@ export default async function LocaleLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
         />
         {/* Champion icons are preloaded from this origin on several pages; without a hint
-            the first request pays a full DNS+TLS round trip before it can start. */}
-        <link rel="preconnect" href="https://raw.communitydragon.org" crossOrigin="" />
+            the first request pays a full DNS+TLS round trip before it can start. No
+            crossOrigin: the icons are plain no-CORS <img>/preload requests, and a CORS-mode
+            preconnect opens a separate anonymous connection they never reuse. */}
+        <link rel="preconnect" href="https://raw.communitydragon.org" />
         <NextIntlClientProvider messages={messages}>
           <NavigationProgress />
           <RegisterServiceWorker />
