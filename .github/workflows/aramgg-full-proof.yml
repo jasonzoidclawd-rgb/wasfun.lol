@@ -1,0 +1,108 @@
+name: ARAMGG Full Proof
+
+on:
+  push:
+    branches:
+      - test/aramgg-full-proof-20260929
+    paths:
+      - .aramgg-full-proof-trigger
+
+permissions:
+  contents: write
+
+concurrency:
+  group: aramgg-credits
+  cancel-in-progress: false
+
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Full ARAMGG staging ingest
+        env:
+          ARAMGG_DATA_API_KEY: ${{ secrets.ARAMGG_DATA_API_KEY }}
+        run: |
+          set -euo pipefail
+          python3 scripts/fetch_aramgg_stats.py --enable | tee /tmp/aramgg-live.json
+
+      - name: Validate staging feeds
+        run: |
+          set -euo pipefail
+          python3 scripts/validate_stats_feeds.py
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          live = json.loads(Path("/tmp/aramgg-live.json").read_text())
+          stats = json.loads(Path("data/internal/augment-stats-feed.json").read_text())
+          builds = json.loads(Path("data/internal/champion-build-feed.json").read_text())
+
+          sem = builds.get("semantics", {}).get("augments[].winRate", {})
+          counts = builds.get("counts", {})
+
+          assert stats.get("provenance", {}).get("provider") == "aramgg", stats.get("provenance")
+          assert builds.get("provenance", {}).get("provider") == "aramgg", builds.get("provenance")
+          assert sem.get("status") == "champion-specific", sem
+          assert counts.get("champions", 0) >= 170, counts
+          assert counts.get("augmentRowsWithRate", 0) > 1000, counts
+          assert counts.get("augmentRowsWithGames", 0) > 1000, counts
+
+          for slug, champ in builds.get("champions", {}).items():
+              rows = champ.get("augments", [])
+              assert rows, f"empty augment rows for {slug}"
+              for row in rows:
+                  if row.get("winRate") is not None:
+                      assert row.get("games", 0) > 0, (slug, row)
+                      assert row.get("wins") is not None, (slug, row)
+
+          print(json.dumps({
+              "live": live,
+              "patch": builds.get("patch"),
+              "dataVersion": builds.get("dataVersion"),
+              "dataDate": builds.get("dataDate"),
+              "statsCounts": stats.get("counts"),
+              "buildCounts": counts,
+              "semantics": sem,
+              "appearanceUnit": builds.get("units", {}).get("appearanceRate"),
+          }, indent=2, ensure_ascii=False))
+          PY
+
+      - name: Replay from raw archive with zero provider requests
+        env:
+          ARAMGG_DATA_API_KEY: ${{ secrets.ARAMGG_DATA_API_KEY }}
+        run: |
+          set -euo pipefail
+          python3 scripts/fetch_aramgg_stats.py --enable --replay | tee /tmp/aramgg-replay.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          replay = json.loads(Path("/tmp/aramgg-replay.json").read_text())
+          assert replay.get("requests") == 0, replay
+          assert replay.get("credits") in (0, 0.0), replay
+          print(json.dumps({"replay": replay}, indent=2, ensure_ascii=False))
+          PY
+          python3 scripts/validate_stats_feeds.py
+
+      - name: Commit proof feeds to staging branch
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/internal/augment-stats-feed.json \
+                  data/internal/champion-build-feed.json \
+                  data/internal/stats-snapshots
+          if git diff --cached --quiet; then
+            echo "No feed changes to commit"
+            exit 0
+          fi
+          git commit -m "data: prove ARAMGG full staging ingest"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
