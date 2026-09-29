@@ -1,6 +1,6 @@
 {
-  "patch": "26.18",
-  "scraped_at": "2026-09-22T23:55:45.347555+00:00",
+  "patch": "26.19",
+  "scraped_at": "2026-09-28T17:53:27.925175+00:00",
   "schemaVersion": "augment-truth-step5",
   "sources": {
     "definition": "data/internal/augment-base-catalog.json",
@@ -10,11 +10,11 @@
   "counts": {
     "augments": 278,
     "availability": {
-      "confirmed_live": 209,
+      "confirmed_live": 211,
       "candidate_registry_present": 1,
-      "disabled": 10,
-      "removed": 42,
-      "unverified_legacy": 16,
+      "disabled": 8,
+      "removed": 44,
+      "unverified_legacy": 14,
       "conflict": 0
     },
     "winRateCoverage": 118
@@ -88,9 +88,9 @@
       "wikiDescription": "Quest: Obtain Heartsteel and accumulate over 300 bonus health from Colossal Consumption. Reward: Upon completing your Quest, increase the bonus health gained from Heartsteel's Colossal Consumption by 200%.",
       "wikiRarity": "gold",
       "description_zh_TW": "任務：擁有@StackThreshold@層以上的雄心之鋼。 獎勵：雄心之鋼堆層乘以@StackMultiplication@倍。",
-      "description_zh_CN": "任务：持有【心之钢】且层数在@StackThreshold@层或以上。 奖励：将你的【心之钢】层数乘以@StackMultiplication@。",
+      "description_zh_CN": "任务：需求：持有【心之钢】且层数在@StackThreshold@层或以上。 奖励：将你的心之钢层数乘以@StackMultiplication@。",
       "description_ja": "クエスト: @StackThreshold@スタック以上の「心の鋼」を所有する。 報酬: 「心の鋼」のスタックが@StackMultiplication@倍になる。",
-      "description_ko": "퀘스트: 효과가 @StackThreshold@중첩 이상 적용된 강철심장을 보유해야 합니다. 보상: 강철심장 중첩이 @StackMultiplication@배가 됩니다."
+      "description_ko": "퀘스트: @StackThreshold@중첩 이상 적용된 강철심장을 보유해야 합니다. 보상: 강철심장 중첩이 @StackMultiplication@배가 됩니다."
     },
     {
       "augmentId": "ARAM_HeavyHitter",
@@ -346,7 +346,7 @@
       "names": {
         "en": "Pressure Cooker",
         "zh_cn": "高压锅",
-        "zh_tw": "壓力火鍋",
+        "zh_tw": "壓力鍋",
         "ja": "圧力鍋",
         "ko": "압력솥"
       },
@@ -363,13 +363,13 @@
         "status": "confirmed_live"
       },
       "name_zh_CN": "高压锅",
-      "name_zh_TW": "壓力火鍋",
+      "name_zh_TW": "壓力鍋",
       "name_ja": "圧力鍋",
       "name_ko": "압력솥",
       "wikiDescription": "Surrounds you in flames, causing you to apply a Burn every second to enemy champions within 300 units for 3 seconds that deals magic damage equal to「 0.5% of your maximum health per second. 」「 1.5% of your maximum health over the duration. 」This Burn stacks infinitely and refreshes with each application. Additionally, you are assigned with quests that require you to deal a certain amount of damage with the Burn effect against enemy champions. There are three quest tiers, and each completed tier grants you a reward that improves Pressure Cooker's effect.",
       "wikiRarity": "gold",
       "description_zh_TW": "每秒對鄰近敵方英雄附加一層燃燒，傷害隨你的最大生命成長。 任務：對敵方英雄造成燃燒傷害。 獎勵：任務每升一級，提升體型和傷害。",
-      "description_zh_CN": "每一秒，对附近的敌方英雄们施加一层可叠加的灼烧，这个效果受益于你的最大生命值。 任务：对敌方英雄造成灼烧伤害 奖励：提升【高压锅】的规模和伤害，基于任务等级。",
+      "description_zh_CN": "每一秒，对附近的敌方英雄们施加一层可叠加的灼烧，这个效果受益于你的最大生命值。 任务：对敌方英雄造成灼烧伤害。 奖励：每任务等级都会提升体型和伤害。",
       "description_ja": "1秒ごとに、周囲の敵チャンピオンに炎上のスタックを付与し、自身の最大体力に応じたダメージを与える。 クエスト: 敵チャンピオンに炎上ダメージを与える。 報酬: クエストレベルに応じてサイズとダメージが増加する。",
       "description_ko": "매초 최대 체력에 비례해 주변 적 챔피언에게 중첩되는 화상 효과를 적용합니다. 퀘스트: 적 챔피언에게 화상 피해를 입혀야 합니다. 보상: 퀘스트 레벨당 크기와 피해량이 증가합니다."
     },
@@ -407,7 +407,7 @@
       "wikiRarity": "prismatic",
       "description_zh_TW": "立即獲得一個巴米灰燼。 任務：持有日炎聖盾和虛偽光彩。 獎勵：這些道具能合成虛空獻祭。",
       "description_zh_CN": "即刻：获得1个【斑比的熔渣】。 任务：持有日炎圣盾和璀璨回响。 奖励：将这些装备合成为虚空献祭。",
-      "description_ja": "即時: 「バミ シンダー」を1個獲得する。 クエスト: 「サンファイア イージス」と「ホロウ レディアンス」を所持する。 報酬: これらのアイテムが組み合わさって「ヴォイドの猛火」になる。",
+      "description_ja": "即時: 「バミ シンダー」を1個獲得する。 クエスト: サンファイア イージスとホロウ レディアンスを所持する。 報酬: これらのアイテムが組み合わさってヴォイドの猛火になる。",
       "description_ko": "즉시: 바미의 불씨를 획득합니다. 퀘스트: 태양불꽃 방패와 공허한 광휘를 보유해야 합니다. 보상: 두 아이템이 공허의 불길로 합쳐집니다."
     },
     {
@@ -515,7 +515,7 @@
       "wikiDescription": "Dealing damage to an enemy champion with an ability fires 3 missiles at them that each deal true damage equal to 0.33% of the target's maximum health, increased to up to 1% based on distance travelled (maximum damage reached at 1000 units). This effect can only trigger once every 6 seconds from the same cast.",
       "wikiRarity": "gold",
       "description_zh_TW": "造成技能傷害會對目標發射@NumberOfMissiles@枚飛彈，每一枚飛彈會根據飛行距離造成百分比最大生命的真實傷害。",
-      "description_zh_CN": "造成技能伤害会对其发射@NumberOfMissiles@个飞弹，每个造成基于飞行距离的百分比最大生命值的真实伤害。",
+      "description_zh_CN": "造成技能伤害会发射@NumberOfMissiles@个飞弹，每个造成基于飞行距离的百分比最大生命值的真实伤害。",
       "description_ja": "スキルでダメージを与えると、@NumberOfMissiles@発のミサイルが発射され、それぞれが飛行距離に応じて最大体力の一定割合の確定ダメージを与える。",
       "description_ko": "스킬 피해를 입히면 투사체 @NumberOfMissiles@개를 발사해 이동한 거리에 따라 각각 최대 체력 비례 고정 피해를 입힙니다."
     },
@@ -949,10 +949,10 @@
       "name_ko": "상급 조준경 부착",
       "wikiDescription": "Gain ( 200 / 100) bonus attack range.",
       "wikiRarity": "gold",
-      "description_zh_TW": "增加@RangeIncrease@攻擊距離。",
-      "description_zh_CN": "获得@RangeIncrease@攻击距离。",
-      "description_ja": "射程距離が@RangeIncrease@増加する。",
-      "description_ko": "공격 사거리가 @RangeIncrease@ 증가합니다."
+      "description_zh_TW": "增加@MeleeRangeIncrease@攻擊距離，遠程英雄則減至@RangedRangeIncrease@。",
+      "description_zh_CN": "获得@MeleeRangeIncrease@攻击距离，如果你是远程英雄则降低至@RangedRangeIncrease@攻击距离。",
+      "description_ja": "射程距離が@MeleeRangeIncrease@(遠隔攻撃チャンピオンの場合は@RangedRangeIncrease@)増加する。",
+      "description_ko": "공격 사거리가 @MeleeRangeIncrease@ 증가합니다. (원거리 챔피언은 @RangedRangeIncrease@만 증가)"
     },
     {
       "augmentId": "ARAM_StackosaurusRex",
@@ -1220,7 +1220,7 @@
       "names": {
         "en": "High Roller",
         "zh_cn": "掷骰狂人",
-        "zh_tw": "豪氣賭客",
+        "zh_tw": "土豪賭客",
         "ja": "ギャンブラー",
         "ko": "도박꾼"
       },
@@ -1234,10 +1234,10 @@
         "status": "confirmed_live"
       },
       "name_zh_CN": "掷骰狂人",
-      "name_zh_TW": "豪氣賭客",
+      "name_zh_TW": "土豪賭客",
       "name_ja": "ギャンブラー",
       "name_ko": "도박꾼",
-      "wikiDescription": "Nearby enemies that die have a 1.5% chance to drop a Stat Anvil at the location of their death. You can pick up dropped anvils by moving over them. The obtained Stat Anvils will be consumed once the shop is enabled again (after your death).",
+      "wikiDescription": "Nearby enemies that die have a 0.5% chance to drop a Stat Anvil at the location of their death, reduced to a 0.25% chance for non-champions. You can pick up dropped anvils by moving over them. The obtained Stat Anvils will be consumed once the shop is enabled again (after your death).",
       "wikiRarity": "prismatic",
       "description_zh_TW": "鄰近敵軍在死亡時有機會掉落能力值鐵砧。",
       "description_zh_CN": "附近敌人在阵亡时有几率掉落【属性锻造器】。",
@@ -1636,7 +1636,7 @@
       "description_zh_TW": "以非大絕技能狙擊敵軍時，可縮短冷卻時間@ReducedCooldownPercent*100@%(持續性技能為@PeriodicReductionAmount*100@%)。",
       "description_zh_CN": "用一个非终极技能狙击一个敌人时，返还该技能@ReducedCooldownPercent*100@%冷却时间(周期性技能返还@PeriodicReductionAmount*100@%)。",
       "description_ja": "アルティメット以外のスキルで敵をスナイプすると、そのスキルのクールダウンが@ReducedCooldownPercent*100@%短縮される(継続的に効果を与えるスキルは@PeriodicReductionAmount*100@%)。",
-      "description_ko": "기본 스킬로 적을 저격하면 해당 스킬의 재사용 대기시간이 @ReducedCooldownPercent*100@% 반환됩니다. (지속 스킬의 경우 @PeriodicReductionAmount*100@%)"
+      "description_ko": "기본 스킬로 적을 저격하면 해당 스킬 재사용 대기시간의 @ReducedCooldownPercent*100@%를 돌려받습니다. (지속 스킬의 경우 @PeriodicReductionAmount*100@%)"
     },
     {
       "slug": "forged-by-the-master",
@@ -1692,7 +1692,7 @@
       "wikiDescription": "Your next basic attack against an enemy champion in each cardinal direction within 750 range additionally on-attack fires 5 missiles at the target that each deal 8 – 51 (based on level) (+ 14% bonus AD) physical damage, for a total of 40 – 255 (based on level) (+ 70% bonus AD) physical damage (5 second cooldown per direction). Missiles' damage is increased by 0% – 50% (based on distance travelled). Each missile can critically strike for (200% + 30%) damage and applies on-hit effects at 20% effectiveness.",
       "wikiRarity": "prismatic",
       "description_zh_TW": "對敵方英雄普攻時，發射@AdditionalBolts@枚飛彈，傷害量隨飛行距離增加。每個方向的冷卻時間各不相同。",
-      "description_zh_CN": "对敌方英雄的攻击会发射@AdditionalBolts@个额外飞弹，造成随距离提升的额外伤害。每个方向的冷却时间独立计算。",
+      "description_zh_CN": "对敌方英雄的攻击会发射@AdditionalBolts@个飞弹，造成随距离提升的额外伤害。每个方向的冷却时间独立计算。",
       "description_ja": "敵チャンピオンに対する通常攻撃で@AdditionalBolts@発のミサイルが発射され、距離に応じてより多くのダメージを与える。各方向に個別のクールダウンがある。",
       "description_ko": "적 챔피언 공격 시 이동한 거리에 비례해 피해량이 증가하는 투사체 @AdditionalBolts@개를 발사합니다. 방향마다 재사용 대기시간이 따로 적용됩니다."
     },
@@ -1989,7 +1989,7 @@
       "name_zh_TW": "瘋狂科學家",
       "name_ja": "狂気の化学者",
       "name_ko": "미친 과학자",
-      "wikiDescription": "Upon acquiring this augment and each time you respawn, gain either 30% adaptive force, 20% bonus health, and 40% increased size or 70 ability haste, 40% bonus movement speed, and 40% reduced size. The 30% adaptive force gained will always grant 30% ability power and 24% bonus attack damage.(unexpected)",
+      "wikiDescription": "Upon acquiring this augment and each time you respawn, gain either 30% adaptive force, 20% bonus health, and 40% increased size or 70 ability haste, 40% bonus movement speed, and 40% reduced size.",
       "wikiRarity": "prismatic",
       "description_zh_TW": "每次復活時，體型變大(增加適性之力及生命)或變小(增加技能加速及跑速)。",
       "description_zh_CN": "每次重生时，你的体型要么变大(获得适应之力和生命值)，要么变小(获得技能急速和移动速度)。",
@@ -2102,7 +2102,7 @@
       "name_ko": "작은 도움",
       "wikiDescription": "Upgrades one of your champion's abilities that has an effect which empowers your basic attacks for a duration, further enhancing the attacks by granting you ( 150 / 100) bonus attack range and ( 75% / 40%) bonus attack speed while the effect is active.",
       "wikiRarity": "gold",
-      "description_zh_TW": "在{{SpellName}}持續期間增加@RangeIncrease@攻擊距離和@ExtraAttackSpeed@攻速。",
+      "description_zh_TW": "在「{{SpellName}}」持續期間增加@RangeIncrease@攻擊距離和@ExtraAttackSpeed@攻速。",
       "description_zh_CN": "在你的【{{SpellName}}】技能持续期间获得@RangeIncrease@攻击距离和@ExtraAttackSpeed@攻击速度。",
       "description_ja": "{{SpellName}}の効果時間中は、通常攻撃の射程が@RangeIncrease@、攻撃速度が@ExtraAttackSpeed@増加する。",
       "description_ko": "{{SpellName}} 지속시간 동안 공격 사거리가 @RangeIncrease@, 공격 속도가 @ExtraAttackSpeed@ 증가합니다."
@@ -2315,10 +2315,10 @@
       "name_ko": "조준경 부착",
       "wikiDescription": "Gain ( 75 / 50) bonus attack range.",
       "wikiRarity": "silver",
-      "description_zh_TW": "增加@RangeIncrease@攻擊距離。",
-      "description_zh_CN": "获得@RangeIncrease@攻击距离。",
-      "description_ja": "射程距離が@RangeIncrease@増加する。",
-      "description_ko": "공격 사거리가 @RangeIncrease@ 증가합니다."
+      "description_zh_TW": "增加@MeleeRangeIncrease@攻擊距離，遠攻英雄則減至只增加@RangedRangeIncrease@攻擊距離。",
+      "description_zh_CN": "获得@MeleeRangeIncrease@攻击距离，如果你是远程英雄则降低至@RangedRangeIncrease@攻击距离。",
+      "description_ja": "射程距離が@MeleeRangeIncrease@(遠隔攻撃チャンピオンの場合は@RangedRangeIncrease@)増加する。",
+      "description_ko": "공격 사거리가 @MeleeRangeIncrease@ 증가합니다. (원거리 챔피언은 @RangedRangeIncrease@만 증가)"
     },
     {
       "augmentId": "SwiftAndSafe",
@@ -2862,7 +2862,7 @@
       "names": {
         "en": "BONK!",
         "zh_cn": "邦！",
-        "zh_tw": "一棒入魂！",
+        "zh_tw": "當頭棒喝！",
         "ja": "ボカッ！",
         "ko": "꽁!"
       },
@@ -2879,12 +2879,12 @@
         "status": "confirmed_live"
       },
       "name_zh_CN": "邦！",
-      "name_zh_TW": "一棒入魂！",
+      "name_zh_TW": "當頭棒喝！",
       "name_ja": "ボカッ！",
       "name_ko": "꽁!",
       "wikiDescription": "Upgrades one of your champion's abilities that has an empowered basic attack effect, further enhancing the attack to deal 30% increased damage to the target and 30% of its damage to nearby enemies.",
       "wikiRarity": "silver",
-      "description_zh_TW": "以{{SpellName}}強化的普攻與技能，會對目標與鄰近敵軍造成額外傷害。",
+      "description_zh_TW": "以「{{SpellName}}」強化的普攻與技能，會對目標與鄰近敵軍造成額外傷害。",
       "description_zh_CN": "被【{{SpellName}}】技能强化的攻击或技能会对目标和附近的敌人们造成额外伤害。",
       "description_ja": "{{SpellName}}によって強化された通常攻撃とスキルが、対象と周囲の敵に追加ダメージを与える。",
       "description_ko": "{{SpellName}} 효과로 강화된 기본 공격과 스킬이 대상 및 주변 적에게 추가로 피해를 입힙니다."
@@ -2996,7 +2996,7 @@
       "name_ko": "확고한 의지로",
       "wikiDescription": "Upgrades one of your champion's abilities, empowering the ability to grant you 1 / 2 / 3 (based on level) bonus armor or bonus magic resistance permanently when it damages an enemy champion, stacking infinitely (5 second cooldown per target per cast instance). The resistance type granted is based on the target's adaptive type: bonus armor for physical and bonus magic resistance for magic. If this is not your first augment, gain 20 bonus armor and bonus magic resistance.",
       "wikiRarity": "silver",
-      "description_zh_TW": "{{Spellname}}對敵方英雄造成傷害時，增加@ARMR_Inc@物防和魔防。",
+      "description_zh_TW": "「{{SpellName}}」對敵方英雄造成傷害時，增加@ARMR_Inc@物防和魔防。",
       "description_zh_CN": "当【{{SpellName}}】技能对敌方英雄造成伤害时，获得@ARMR_Inc@护甲和魔法抗性。",
       "description_ja": "{{Spellname}}で敵チャンピオンにダメージを与えると、物理防御と魔法防御が@ARMR_Inc@増加する。",
       "description_ko": "{{Spellname}} 스킬로 적 챔피언에게 피해를 입히면 방어력 및 마법 저항력이 @ARMR_Inc@ 증가합니다."
@@ -3212,7 +3212,7 @@
       "name_zh_TW": "自始至終",
       "name_ja": "徹頭徹尾",
       "name_ko": "시작부터 끝까지",
-      "wikiDescription": "Gain the Dark Harvest and First Strike keystone runes. Dark Harvest Base damage changed to 50 – 100 (based on level). Damage per soul changed to 20. Bonus AD ratio changed to 35% bonus AD. AP ratio changed to 25% AP. Gain 8 bonus souls for selecting this augment as not your first augment. First Strike Base gold increased to 20 from 15 (ARAM override value). Bonus damage increased to 10% from 7%.",
+      "wikiDescription": "Gain the Dark Harvest and First Strike keystone runes. Dark Harvest Base damage changed to 50 – 100 (based on level). Damage per soul changed to 20. Bonus AD ratio changed to 35% bonus AD. AP ratio changed to 25% AP. Gain 8 Souls if this is not your first augment. First Strike Base gold increased to 20 from 15 (ARAM override value). Bonus damage increased to 10% from 7%.",
       "wikiRarity": "gold",
       "description_zh_TW": "獲得先發制人及靈魂收割關鍵符文。",
       "description_zh_CN": "获得先攻和黑暗收割基石符文。",
@@ -3560,7 +3560,7 @@
       "wikiDescription": "Your launch with the Cannon Launcher is now empowered, increasing the launch range by 12,000 units and the impact damage by 50%, as well as the travel speed by a significant amount. Additionally, your Recall is now functional and is upgraded to Empowered Recall. Total launch range is 18,500 units, reduced to 16,500 after your team's Outer turret is destroyed. Increased impact damage is 180 – 690 (based on level) magic damage.",
       "wikiRarity": "gold",
       "description_zh_TW": "回城進入你的砲擊發射器。它的射程、砲彈速度和傷害都大幅提升。",
-      "description_zh_CN": "回城并进入到你的加农炮发射器。它的距离、飞行速度和伤害已经得到显著提升。",
+      "description_zh_CN": "回城并进入到你的加农炮发射器。它的范围、飞行速度和伤害已经得到显著提升。",
       "description_ja": "リコールで「キャノンランチャー」に入る。射程、移動速度、ダメージが大幅に増加する。",
       "description_ko": "귀환하여 대포 발사기에 탑승하세요. 발사기의 사거리, 이동 속도, 피해량이 대폭 증가했습니다."
     },
@@ -3789,8 +3789,8 @@
       "wikiDescription": "You can now identify the Vitals of enemy champions within 2000 units, marked as an arc around them and pointing towards a specific direction. Dealing damage to a target with a basic attack or ability while you are facing in the direction of their exposed Vital will consume it, dealing bonus true damage equal to 6% (+ 1.5% per En Passant stack) of the target's maximum health, healing you for 50 – 200 (based on level) (+ 5% missing health), and granting you 50% (+ 5% per En Passant stack) bonus movement speed that decays over 2 seconds. Consuming a target's Vital also grants you an En Passant stack for 8 seconds, refreshing on subsequent Vital triggers and stacking up a number of times. Each En Passant stack increases the consumed Vital damage and bonus movement speed. Vitals on targets become exposed instantly once you are within range and remain exposed until you die. Once a target's Vital is consumed, you identify a new Vital on them pointing in a different direction from the previous after 4 seconds.",
       "wikiRarity": "prismatic",
       "description_zh_TW": "定期找出敵方英雄的破綻。用普攻或技能擊中破綻時，造成最大生命的真實傷害、回復自身生命並增加跑速。這些效果可累加。",
-      "description_zh_CN": "周期性地识别出敌方英雄身上的破绽。 用攻击或技能命中它们时，会造成最大生命值真实伤害、回复生命值并提供移动速度。这些效果可以叠加。",
-      "description_ja": "時々、敵チャンピオンの「急所」が明らかになる。通常攻撃かスキルが「急所」に命中すると、対象の最大体力に応じた確定ダメージを与え、自身の体力を回復し、移動速度が増加する。この効果はスタックする。",
+      "description_zh_CN": "周期性地识别出敌方英雄身上的破绽。用攻击或技能命中破绽时，会造成最大生命值真实伤害、回复生命值并提供移动速度。这些效果可以叠加。",
+      "description_ja": "時々、敵チャンピオンの急所が明らかになる。通常攻撃かスキルが「急所」に命中すると、対象の最大体力に応じた確定ダメージを与え、自身の体力を回復し、移動速度が増加する。この効果はスタックする。",
       "description_ko": "주기적으로 적 챔피언의 급소를 파악합니다. 급소를 기본 공격 또는 스킬로 타격하면 최대 체력 비례 고정 피해를 입히고, 체력을 회복하며, 이동 속도가 증가합니다. 이 효과는 중첩될 수 있습니다."
     },
     {
@@ -3825,10 +3825,10 @@
       "name_ko": "빵과 치즈",
       "wikiDescription": "Your champion's third basic ability (E) gains 100 ability haste.",
       "wikiRarity": "gold",
-      "description_zh_TW": "你的{{SpellName}}獲得@EAbilityHaste@技能加速。",
+      "description_zh_TW": "你的「{{SpellName}}」獲得@EAbilityHaste@技能加速。",
       "description_zh_CN": "你的【{{SpellName}}】技能获得@EAbilityHaste@技能急速。",
       "description_ja": "{{SpellName}}のスキルヘイストが@EAbilityHaste@増加する。",
-      "description_ko": "{{SpellName}} 스킬 가속이 @EAbilityHaste@ 증가합니다."
+      "description_ko": "{{SpellName}} 스킬 가속을 @EAbilityHaste@ 얻습니다."
     },
     {
       "augmentId": "Goldrend",
@@ -3936,7 +3936,7 @@
       "wikiDescription": "Quest: Score 18 champion takedowns. Reward: Upon completing your Quest, you receive The Golden Spatula. If your inventory is full at the time of quest completion, the item will be granted as soon as a slot in the inventory is available. The Golden Spatula Attack damage changed to 90. Ability power changed to 110. Attack speed changed to 40%. Armor changed to 20. Magic resistance changed to 20. Movement speed changed to 10%. Critical strike chance changed to 15%. Health changed to 200. Base health regeneration changed to 50%. Mana changed to 200. Base mana regeneration changed to 100%. Life steal changed to 10%. Unique Passive - Doing Something: Burn radius changed to 400 units. Increased mana regeneration changed to 10%. Increased energy regeneration changed to 20%. Removed: No longer reduces the remaining cooldowns of your abilities by 0.2 seconds every 0.25 seconds.",
       "wikiRarity": "prismatic",
       "description_zh_TW": "任務：參與擊殺@QuestRequirement@次。 獎勵：黃金鍋鏟。",
-      "description_zh_CN": "任务：参与击杀@QuestRequirement@次。 奖励：金铲铲",
+      "description_zh_CN": "任务：需求：参与击杀@QuestRequirement@次。 奖励：【金铲铲】",
       "description_ja": "クエスト: キルまたはアシストを@QuestRequirement@回獲得する。 報酬: 「金のへら」を獲得する。",
       "description_ko": "퀘스트: 처치 관여를 @QuestRequirement@회 달성해야 합니다. 보상: 황금 뒤집개"
     },
@@ -4271,27 +4271,40 @@
       "description_ko": "궁극기 가속이 @AH@ 증가합니다. 궁극기 사용 시 기본 스킬이 초기화되고 @BuffDuration@초 동안 기본 스킬 가속이 @AdditionalHaste@ 증가합니다. (재사용 대기시간 @Cooldown@초)"
     },
     {
+      "augmentId": "Overloaded",
       "slug": "overloaded",
       "name": "Overloaded",
+      "displayName": "Overloaded",
       "rarity": "prismatic",
-      "icon": "https://arammayhem.com/augments/Overloaded_mayhem_augment.webp",
-      "name_zh_CN": "超负荷",
-      "name_zh_TW": "輸出超負荷",
-      "name_ja": "オーバーロード",
-      "name_ko": "과충전",
-      "type": "ability",
-      "flags": {
-        "system_breaker": false,
-        "lifecycle": "removed"
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/genericabilityaugmenticon_prismatic.png",
+      "names": {
+        "en": "Overloaded",
+        "zh_cn": "超负荷",
+        "zh_tw": "輸出超負荷",
+        "ja": "オーバーロード",
+        "ko": "과충전"
       },
       "kit_tags": [
         "ability",
         "haste"
       ],
-      "wikiDescription": "Using another Ability resets the cooldown of your chosen ability.",
+      "flags": {
+        "system_breaker": false,
+        "lifecycle": "active",
+        "lifecycle_patch": "26.19",
+        "lifecycle_event": "added",
+        "lifecycle_provenance": "snapshot_diff"
+      },
+      "type": "ability",
       "availability": {
-        "status": "unverified_legacy"
-      }
+        "status": "confirmed_live"
+      },
+      "name_zh_CN": "超负荷",
+      "name_zh_TW": "輸出超負荷",
+      "name_ja": "オーバーロード",
+      "name_ko": "과충전",
+      "wikiDescription": "Upgrades one of your champion's abilities, empowering the ability to have its cooldown reset whenever you cast a different ability.",
+      "wikiRarity": "prismatic"
     },
     {
       "slug": "adaptive-ward",
@@ -4491,7 +4504,7 @@
       "name_ko": "보강",
       "wikiDescription": "Upgrades one of your champion's abilities that has a shield effect, increasing the strength of the ability's shield by 0% – 60% (based on target's missing health).",
       "wikiRarity": "silver",
-      "description_zh_TW": "{{SpellName}}賦予的護盾量增強，且會隨目標的已損失生命而提升。",
+      "description_zh_TW": "「{{SpellName}}」賦予的護盾量增強，且會隨目標的已損失生命而提升。",
       "description_zh_CN": "来自【{{SpellName}}】技能的护盾变得更强并且受益于目标的已损失生命值。",
       "description_ja": "{{SpellName}}から付与されるシールドが強化され、対象の減少体力に応じて効果が増加する。",
       "description_ko": "{{SpellName}} 스킬로 부여되는 보호막이 더 강력해지며, 효과가 대상 잃은 체력에 비례합니다."
@@ -4673,10 +4686,10 @@
       "name_ko": "빵과 잼",
       "wikiDescription": "Your champion's second basic ability (W) gains 100 ability haste.",
       "wikiRarity": "gold",
-      "description_zh_TW": "你的{{SpellName}}獲得@WAbilityHaste@技能加速。",
+      "description_zh_TW": "你的「{{SpellName}}」獲得@WAbilityHaste@技能加速。",
       "description_zh_CN": "你的【{{SpellName}}】技能获得@WAbilityHaste@技能急速。",
       "description_ja": "{{SpellName}}のスキルヘイストが@WAbilityHaste@増加する。",
-      "description_ko": "{{SpellName}} 스킬 가속이 @WAbilityHaste@ 증가합니다."
+      "description_ko": "{{SpellName}} 스킬 가속을 @WAbilityHaste@ 얻습니다."
     },
     {
       "augmentId": "ARAM_ThreadtheNeedle",
@@ -5376,7 +5389,7 @@
       "name_ko": "3연발",
       "wikiDescription": "Upgrades one of your champion's abilities that is unit-targeted and fires a missile, empowering the ability to fire its missiles at two additional enemies near the primary target. Subsequent hits from the same cast against the same enemy deal 30% damage.",
       "wikiRarity": "prismatic",
-      "description_zh_TW": "你的{{SpellName}}會額外鎖定你前方的2名敵軍。",
+      "description_zh_TW": "你的「{{SpellName}}」會額外鎖定你前方的2名敵軍。",
       "description_zh_CN": "你的【{{SpellName}}】技能会瞄准你前方2个额外的敌人。",
       "description_ja": "{{SpellName}}が自身の前方にいる敵を追加で2体対象にする。",
       "description_ko": "{{SpellName}} 스킬이 전방에 있는 적 2명을 추가로 대상 지정합니다."
@@ -5451,8 +5464,8 @@
       "name_ko": "열의",
       "wikiDescription": "Generate a stack of Revivemaxxing for each enemy champion you hit with basic attacks or abilities, lasting for 6 seconds, refreshing on subsequent hits, and stacking up to 10 times. At maximum stacks, you become Hellbent. Hellbent: Upon taking lethal damage, you enter resurrection for 4 seconds, during which you are invulnerable, untargetable, and unable to act. Afterwards, you revive with 35% – 75% (based on level) of your maximum health (90 second cooldown). Additionally, you become empowered for the next 15 seconds, granting you 15 – 120 (based on level) bonus Attack Damage or 25 – 200 (based on level) Ability Power (Adaptive), 20% – 40% (based on level) bonus movement speed while facing toward nearby enemy champions, and 15% – 30% (based on level) omnivamp for the duration.",
       "wikiRarity": "prismatic",
-      "description_zh_TW": "透過普攻或技能傷害敵方英雄會賦予層數。滿層後，死亡時會復活並獲得強化。",
-      "description_zh_CN": "用攻击或技能伤害敌方英雄时会提供层数。在满层时，你在阵亡时会进行强化复活。",
+      "description_zh_TW": "透過普攻或技能傷害敵方英雄會賦予層數。滿層後，死亡時會重生並獲得強化。",
+      "description_zh_CN": "用攻击或技能伤害敌方英雄时会提供层数。在满层时，你会在阵亡时进行复活强化。",
       "description_ja": "敵チャンピオンに通常攻撃またはスキルでダメージを与えると、スタックを獲得する。最大スタック時に倒されると強化されて復活する。",
       "description_ko": "적 챔피언에게 기본 공격 또는 스킬로 피해를 입히면 중첩을 얻습니다. 중첩이 최대치에 도달하면 사망 시 강화된 상태로 부활합니다."
     },
@@ -5675,7 +5688,7 @@
       "names": {
         "en": "Spell Split",
         "zh_cn": "咒语裂变",
-        "zh_tw": "法術迸裂",
+        "zh_tw": "法術逬裂",
         "ja": "スペルスプリット",
         "ko": "주문 분산"
       },
@@ -5691,12 +5704,12 @@
         "status": "confirmed_live"
       },
       "name_zh_CN": "咒语裂变",
-      "name_zh_TW": "法術迸裂",
+      "name_zh_TW": "法術逬裂",
       "name_ja": "スペルスプリット",
       "name_ko": "주문 분산",
       "wikiDescription": "Upgrades one of your champion's abilities that has a missile, empowering the ability's missile to split in two over 0.25 seconds upon reaching maximum range, or when recast. Each of the split missiles fire perpendicularly in opposite directions and apply the same effects to enemies they hit. Subsequent missile hits from the same cast against the same enemy deal 30% damage. Recast can be used after 0.15 seconds of the initial cast.",
       "wikiRarity": "prismatic",
-      "description_zh_TW": "你的{{SpellName}}飛彈在命中、達到最遠距離或重施技能時會分裂成兩發。",
+      "description_zh_TW": "你的「{{SpellName}}」飛彈在命中、達到最遠距離或重施技能時會分裂成兩發。",
       "description_zh_CN": "在命中时、最大距离时或再次施放时，你的【{{SpellName}}】技能的飞弹会分裂为两部分。",
       "description_ja": "自身の{{SpellName}}のミサイルが、命中時、最大射程到達時、再発動時に2つに分裂する。",
       "description_ko": "{{SpellName}} 투사체가 적중하거나 최대 사거리에 도달하거나 재사용 시 두 개로 나뉩니다."
@@ -6346,7 +6359,7 @@
       "description_zh_TW": "重施雪球會造成更高的傷害，擊飛目標，並擊退鄰近敵軍。",
       "description_zh_CN": "再次施放雪球会造成提升伤害、击飞该目标、并击退附近的敌人们。",
       "description_ja": "雪玉を再発動するとダメージが増加し、対象をノックアップして、周囲の敵をノックバックする。",
-      "description_ko": "눈덩이를 다시 사용하면 증가한 피해를 입히고 대상을 공중에 띄우며, 주변 적들을 뒤로 밀어냅니다."
+      "description_ko": "눈덩이를 다시 사용하면 증가한 피해를 입히고, 대상을 공중에 띄우며, 주변 적들을 뒤로 밀어냅니다."
     },
     {
       "augmentId": "YouSpinMeRightRound",
@@ -6382,28 +6395,41 @@
       "wikiRarity": "silver"
     },
     {
+      "augmentId": "SurgeField",
       "slug": "surge-field",
       "name": "Surge Field",
+      "displayName": "Surge Field",
       "rarity": "prismatic",
-      "icon": "https://arammayhem.com/augments/Surge_Field_mayhem_augment.webp",
-      "name_zh_CN": "电涌力场",
-      "name_zh_TW": "高能量場域",
-      "name_ja": "サージフィールド",
-      "name_ko": "방출 역장",
-      "type": "standalone",
-      "flags": {
-        "system_breaker": false,
-        "lifecycle": "removed"
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/surgefield_small.png",
+      "names": {
+        "en": "Surge Field",
+        "zh_cn": "电涌力场",
+        "zh_tw": "高能量場域",
+        "ja": "サージフィールド",
+        "ko": "방출 역장"
       },
       "kit_tags": [
         "ability",
         "haste",
         "movement"
       ],
-      "wikiDescription": "On Ultimate cast, spawn a Zone that grants Ability Haste and Movement Speed. While inside, it fires missiles that deal the required number of% of your damage.",
+      "flags": {
+        "system_breaker": false,
+        "lifecycle": "active",
+        "lifecycle_patch": "26.19",
+        "lifecycle_event": "added",
+        "lifecycle_provenance": "snapshot_diff"
+      },
+      "type": "standalone",
       "availability": {
-        "status": "unverified_legacy"
-      }
+        "status": "confirmed_live"
+      },
+      "name_zh_CN": "电涌力场",
+      "name_zh_TW": "高能量場域",
+      "name_ja": "サージフィールド",
+      "name_ko": "방출 역장",
+      "wikiDescription": "Upon casting your ultimate ability, you spawn a surge zone beneath you that has a 300 radius. While you are within the zone, you gain 50 ability haste and 40% bonus movement speed, and your damage dealt to enemy champions fires missiles at them that deal 20% of the triggering damage instance pre-mitigation as bonus magic damage. The missile effect cannot trigger from itself. The zone lasts indefinitely as long as you stay within its radius. If you leave the zone's radius for the first time, it moves to your current location. Exiting the zone a second time causes it to disappear if you do not re-enter the area within 1.25 seconds.",
+      "wikiRarity": "prismatic"
     },
     {
       "augmentId": "GoldenSnowball",
@@ -6474,7 +6500,7 @@
       "name_ko": "날쌘걸음",
       "wikiDescription": "Upgrades one of your champion's abilities, empowering the ability's cast to cause you to dash up to 350 units towards your cursor.",
       "wikiRarity": "gold",
-      "description_zh_TW": "使用{{SpellName}}時，朝著游標衝刺。",
+      "description_zh_TW": "使用「{{SpellName}}」時，朝著游標衝刺。",
       "description_zh_CN": "当你使用【{{SpellName}}】技能时，朝你的鼠标指针进行冲刺。",
       "description_ja": "{{SpellName}}を使用すると、カーソルの方向にダッシュする。",
       "description_ko": "{{SpellName}} 사용 시 커서 방향으로 돌진합니다."
@@ -6548,7 +6574,7 @@
       "name_ko": "연쇄 반응",
       "wikiDescription": "Upgrades one of your champion's abilities that has a knock back effect, empowering the ability to trigger a chain reaction effect when displaced champions hit other champions or terrain within 200 units. If a knocked back champion collides with another enemy champion during their displacement, the champions they collided with are dealt 100 – 400 (based on level) magic damage and knocked up for 0.5 seconds. If they collide with terrain during their displacement, they will rebound to take 150 – 800 (based on level) magic damage and become knocked up for 0.75 seconds and stunned for 0.5 seconds. The knock up duration is increased to up to 1.1 seconds based on how long the ability's cooldown is. If the upgraded ability is an ultimate, this effect deals 250% damage, increasing the champion collision damage to 250 – 1000 (based on level) and the terrain collision damage to 375 – 2000 (based on level).",
       "wikiRarity": "gold",
-      "description_zh_TW": "如果目標被{{SpellName}}擊退時撞到另一位英雄，該英雄會被擊飛並受到傷害。如果撞擊地形，則延長擊飛時間並造成額外傷害。",
+      "description_zh_TW": "如果目標被「{{SpellName}}」擊退時撞到另一位英雄，該英雄會被擊飛並受到傷害。如果撞擊地形，則延長擊飛時間並造成額外傷害。",
       "description_zh_CN": "如果一个被【{{SpellName}}】技能击退的目标命中了另一个英雄，则二者都会被击飞并受到伤害。在与地形产生碰撞时，该击飞时长会延长并且他们会受到额外伤害。",
       "description_ja": "{{SpellName}}によってノックバックされた対象が別のチャンピオンに当たると、両方がノックアップ状態になり、ダメージを受ける。地形に衝突すると、ノックアップの効果時間が延長され、追加ダメージを受ける。",
       "description_ko": "{{SpellName}} 스킬로 뒤로 밀어낸 대상이 다른 챔피언과 부딪히면 둘 다 공중에 뜨고 피해를 입습니다. 지형에 충돌하면 공중에 뜨는 시간이 길어지고 추가 피해를 입습니다."
@@ -6587,7 +6613,7 @@
       "wikiRarity": "prismatic",
       "description_zh_TW": "獲得召喚師技能「黑暗時刻」。創造一個區域，將其中所有人傳送到另一個次元。",
       "description_zh_CN": "获得当黑暗到来召唤师技能。生成一个地带来将它其中的所有人传送到另一个位面。",
-      "description_ja": "サモナースペルの「闇の訪れ」を獲得する。ゾーンを生成し、範囲内にいる全員を別次元に転送する。",
+      "description_ja": "サモナースペルの闇の訪れを獲得する。ゾーンを生成し、範囲内にいる全員を別次元に転送する。",
       "description_ko": "어둠이 드리우면 소환사 주문을 얻습니다. 내부의 모든 대상을 다른 차원으로 이동시키는 영역을 생성합니다."
     },
     {
@@ -6861,9 +6887,9 @@
       "name_ko": "광대 대학",
       "wikiDescription": "Gain Shaco's Backstab, Deceive and Hallucinate's explosion. Replace a summoner spell with Deceive. Passive - Backstab: Your basic attacks deal 20 – 35 (based on level) (+ 50% bonus AD) (+ 35% AP) bonus physical damage on-hit when hitting an enemy from behind. Active - Deceive: Become invisible for up to 3 seconds and blink to the target location within 400 units after a 0.125-second delay. Your next basic attack while in stealth deals 100 (+ 150% bonus AD) (+ 55% AP) bonus physical damage, increased to「 155 (+ 232.5% bonus AD) (+ 85.25% AP) bonus physical damage 」「 155% damage 」if Backstab was applied (45 second cooldown). Passive - Hallucinate Death: Upon your death, release an explosion in a 350 radius of your death location, dealing true damage equal to 25% of target's maximum health to enemies within the area. Additionally, you deploy a box at the location of your death that instantly fears nearby enemies for 1 second. This box does not attack but lasts for 3 seconds.",
       "wikiRarity": "prismatic",
-      "description_zh_TW": "獲得召喚師技能「欺詐魔術」。 欺詐魔術：傳送並進入隱形狀態。隱形期間，下一次普攻造成額外物理傷害。 死亡時生成一個會爆炸的盒子，對鄰近敵軍造成大量魔法傷害及恐懼效果。",
-      "description_zh_CN": "获得召唤师技能欺诈魔术。 欺诈魔术：你传送并变为隐形。你在隐形状态下的下一次攻击造成额外物理伤害。在你阵亡时，生成一个爆炸盒子来对附近的敌人们造成大量魔法伤害和恐惧。",
-      "description_ja": "サモナースペル「幻惑」を獲得する。 「幻惑」: 瞬間移動してインビジブル状態になる。インビジブル状態中の次の通常攻撃が物理ダメージを追加で与える。 倒されると爆発する箱を出現させ、周囲の敵に大量の魔法ダメージとフィアー効果を与える。",
+      "description_zh_TW": "獲得召喚師技能欺詐魔術。 欺詐魔術：傳送並進入隱形狀態。隱形期間，下一次普攻造成額外物理傷害。 死亡時生成一個會爆炸的盒子，對鄰近敵軍造成大量魔法傷害及恐懼效果。",
+      "description_zh_CN": "获得召唤师技能欺诈魔术。 欺诈魔术：你传送并变为隐形。你在隐形状态下的下一次攻击造成额外物理伤害。 在你阵亡时，生成一个爆炸盒子来对附近的敌人们造成大量魔法伤害和恐惧。",
+      "description_ja": "サモナースペル「幻惑」を獲得する。 幻惑: 瞬間移動してインビジブル状態になる。インビジブル状態中の次の通常攻撃が物理ダメージを追加で与える。 倒されると爆発する箱を出現させ、周囲の敵に大量の魔法ダメージとフィアー効果を与える。",
       "description_ko": "속임수 소환사 주문을 얻습니다. 속임수: 근처로 순간이동해 투명 상태가 됩니다. 투명 상태에서 다음 기본 공격 시 물리 피해를 추가로 입힙니다. 사망 시, 폭발하는 상자를 생성하여 엄청난 마법 피해를 입히고 주변 적을 공포에 빠뜨립니다."
     },
     {
@@ -7187,14 +7213,12 @@
       },
       "type": "standalone",
       "availability": {
-        "status": "disabled"
+        "status": "removed"
       },
       "name_zh_CN": "卡皮巴拉空投",
       "name_zh_TW": "空降水豚",
       "name_ja": "ドロッピバラ",
       "name_ko": "카피바라 폭격",
-      "wikiDescription": "Replace a summoner spell with Droppybara. Droppybara: Call upon a massive capybara to land down at the target location after 2.5 seconds, dealing true damage equal to the 30% of the target's maximum health to enemies within a 650 radius. Deals 70% damage to minions.",
-      "wikiRarity": "prismatic",
       "description_zh_TW": "獲得召喚師技能「空降水豚」。 在短暫延遲後，召喚出水豚，造成@DamagetoChampions*100@%最大生命的真實傷害。",
       "description_zh_CN": "获得卡皮巴拉空投作为一个召唤师技能。 在一阵延迟后，召唤一个卡皮巴拉落下，造成@DamagetoChampions*100@%最大生命值的真实伤害。",
       "description_ja": "サモナースペルとしてドロッピバラを獲得する。 発動から少し遅れて、カピバラが降り注ぎ、最大体力の@DamagetoChampions*100@%にあたる確定ダメージを与える。",
@@ -7293,14 +7317,12 @@
       },
       "type": "standalone",
       "availability": {
-        "status": "disabled"
+        "status": "removed"
       },
       "name_zh_CN": "最终都市列车",
       "name_zh_TW": "終城快車",
       "name_ja": "ファイナルシティ交通",
       "name_ko": "최후의 도시 대중교통",
-      "wikiDescription": "Upon death, you summon a train over 1 second that launches towards your killer at full speed, travelling in their direction at a global distance and dealing 150 – 750 (based on level) (+ 65% bonus AD) (+ 50% AP) (+ 15% maximum health) physical damage to enemies it passes through. The train is summoned a slight distance away from the front of your killer, based on their facing direction at the time of your death, and launches towards the position they were located at the time of your death.",
-      "wikiRarity": "gold",
       "description_zh_TW": "死亡時，朝擊殺者發出一列火車，對命中的敵軍造成@Damage@物理傷害。列車沿途不停靠喔。",
       "description_zh_CN": "在你阵亡时，朝击杀你的敌人发动一辆列车，对它命中的每个敌人造成@Damage@物理伤害。这个列车不会停下。",
       "description_ja": "デス時に、自身を倒した敵に向かって列車を発車させ、命中した敵に@Damage@の物理ダメージを与える。この列車は止まらない。",
@@ -8085,10 +8107,10 @@
       "name_ko": "원기 회복",
       "wikiDescription": "Upgrades one of your champion's abilities, empowering the ability's cast to heal you for 30 – 100 (based on level) (+ 25% bonus AD) (+ 15% AP) (+ 5% bonus health). This is increased by up to 50% based on how long the ability's cooldown is, for a maximum heal of 45 – 150 (based on level) (+ 37.5% bonus AD) (+ 22.5% AP) (+ 7.5% bonus health).",
       "wikiRarity": "gold",
-      "description_zh_TW": "使用{{SpellName}}可回復生命。",
+      "description_zh_TW": "使用「{{SpellName}}」可回復生命。",
       "description_zh_CN": "使用【{{SpellName}}】技能时回复生命值。",
       "description_ja": "{{SpellName}}を使用すると体力が回復する。",
-      "description_ko": "{{SpellName}} 사용 시 체력을 회복합니다."
+      "description_ko": "{{SpellName}} 스킬 사용 시 체력을 회복합니다."
     },
     {
       "augmentId": "ARAM_Repulsor",
@@ -8825,7 +8847,7 @@
       "name_ko": "공허 돌진",
       "wikiDescription": "Upgrades one of your champion's abilities that has a dash, empowering the ability to spawn a void zone (250 radius) at the dash's destination after a 0.3-second delay. Enemy champions within the zone are dealt 80 – 400 (based on level) (+ 100% ability haste) magic damage and are slowed by 35% for 1 second.",
       "wikiRarity": "gold",
-      "description_zh_TW": "使用{{Spellname}}衝刺時會生成一個虛空區域，緩速敵方英雄並造成魔法傷害。",
+      "description_zh_TW": "使用「{{SpellName}}」衝刺時會生成一個虛空區域，緩速敵方英雄並造成魔法傷害。",
       "description_zh_CN": "用【{{SpellName}}】技能冲刺时会产生一片【虚空地带】来对敌方英雄们造成减速和魔法伤害。",
       "description_ja": "{{Spellname}}でダッシュすると「ヴォイドゾーン」を発生させる。このゾーンは敵チャンピオンにスロウ効果と魔法ダメージを与える。",
       "description_ko": "{{Spellname}} 스킬로 돌진 시 적 챔피언을 둔화시키고 마법 피해를 입히는 공허 지대를 생성합니다."
@@ -9268,7 +9290,7 @@
       "name_ja": "エネルギー再充填",
       "name_ko": "재충전",
       "description_zh_TW": "獲得一次充能普攻，造成@TargetCurrentHealthRatio*100@%目標現有生命的傷害。若該目標並非上次的目標，則使用次數會完全返還。",
-      "description_zh_CN": "获得一次盈能攻击，它造成@TargetCurrentHealthRatio*100@%目标当前生命值的伤害。你的盈能攻击充能数会得到全额返还，如果目标与你前一次攻击的目标不是同一个。",
+      "description_zh_CN": "获得一次盈能攻击，能够造成相当于@TargetCurrentHealthRatio*100@%目标当前生命值的伤害。你的盈能攻击充能数会得到全额返还，如果目标与你前一次攻击的目标不是同一个。",
       "description_ja": "エネルギー充填状態の通常攻撃を1チャージ獲得し、対象の現在体力の@TargetCurrentHealthRatio*100@%にあたるダメージを与える。対象が前回とは異なる場合、チャージが全回復する。",
       "description_ko": "충전 상태 공격을 얻어 대상 현재 체력의 @TargetCurrentHealthRatio*100@%에 해당하는 피해를 입힙니다. 대상이 이전 대상과 다르면 충전을 모두 돌려받습니다."
     },
@@ -9331,7 +9353,7 @@
       "name_ko": "원상복구",
       "wikiDescription": "Upgrades one of your champion's abilities, empowering the ability with a recast. Using the recast causes you to blink back to your original casting position of the ability and explode to deal 100 – 300 (based on level) (+ 20% AD) (+ 20% AP) magic damage to nearby enemies.",
       "wikiRarity": "gold",
-      "description_zh_TW": "重施技能{{SpellName}}會引爆並返回你原本的位置。",
+      "description_zh_TW": "重施技能「{{SpellName}}」會引爆並返回你原本的位置。",
       "description_zh_CN": "再次施放【{{SpellName}}】技能时会产生爆炸，并回到你的原本位置。",
       "description_ja": "{{SpellName}}を再発動すると爆発し、元の位置に戻る。",
       "description_ko": "{{SpellName}} 재사용 시 폭발하며 원래 위치로 돌아갑니다."

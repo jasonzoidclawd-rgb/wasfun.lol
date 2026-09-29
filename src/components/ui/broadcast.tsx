@@ -15,7 +15,8 @@ export function Delta({ value, className = "", title }: { value: number | null |
       <span className="g" aria-hidden="true">
         {glyph}
       </span>
-      <span className="sr-only">{dir === "up" ? "+" : dir === "down" ? "−" : "±"}</span>
+      {/* flat reads as a bare 0.0: the rendered-HTML lint forbids "±" in page text */}
+      {dir !== "flat" && <span className="sr-only">{dir === "up" ? "+" : "−"}</span>}
       {Math.abs(r).toFixed(1)}
     </span>
   );

@@ -2,8 +2,197 @@
   "schema_version": 1,
   "branch": "pbe",
   "lane": "preview",
-  "status": "not_yet_confirmed",
-  "source_patch_label": "pbe-cycle-16.20.8224341+branch.main.content.beta",
-  "observed_at": "2026-09-27T11:08:33.117898Z",
-  "events": []
+  "status": "fresh",
+  "source_patch_label": "pbe-cycle-16.20.8228977+branch.main.content.beta",
+  "observed_at": "2026-09-28T22:49:45.601532Z",
+  "events": [
+    {
+      "entity_type": "item",
+      "canonical_id": "773102",
+      "slug": "banshee-s-veil",
+      "names": {
+        "en": "Banshee's Veil"
+      },
+      "branch": "pbe",
+      "lane": "preview",
+      "change_kind": "text",
+      "fields_changed": [
+        "categories"
+      ],
+      "before": {
+        "categories": [
+          "SpellBlock",
+          "HealthRegen",
+          "SpellDamage"
+        ]
+      },
+      "after": {
+        "categories": [
+          "Health",
+          "SpellBlock",
+          "HealthRegen"
+        ]
+      },
+      "detected_at": "2026-09-28T22:49:45.601532Z",
+      "source_patch_label": "pbe-cycle-16.20.8228977+branch.main.content.beta",
+      "landed": false,
+      "is_hotfix": false,
+      "known": true,
+      "href": "/items/773102"
+    },
+    {
+      "entity_type": "item",
+      "canonical_id": "773064",
+      "slug": "force-of-nature",
+      "names": {
+        "en": "Force of Nature"
+      },
+      "branch": "pbe",
+      "lane": "preview",
+      "change_kind": "text",
+      "fields_changed": [
+        "description"
+      ],
+      "before": {
+        "description": "<mainText><stats><attention> 76</attention> Magic Resist<br><attention> 8%</attention> Move Speed<br><attention> 20</attention> Health Regen per 5 seconds</stats><br><br><jadeUnique>Steadfast</jadeUnique>: Regenerate an additional <scaleHealth> health</scaleHealth> per 5 seconds.</mainText>"
+      },
+      "after": {
+        "description": "<mainText><stats><attention> 76</attention> Magic Resist<br><attention> 8%</attention> Move Speed<br><attention> 40</attention> Health Regen per 5 seconds</stats><br><br><jadeUnique>Steadfast</jadeUnique>: Regenerate an additional <scaleHealth> health</scaleHealth> per 5 seconds.</mainText>"
+      },
+      "detected_at": "2026-09-28T22:49:45.601532Z",
+      "source_patch_label": "pbe-cycle-16.20.8228977+branch.main.content.beta",
+      "landed": false,
+      "is_hotfix": false,
+      "known": true,
+      "href": "/items/773064"
+    },
+    {
+      "entity_type": "item",
+      "canonical_id": "773065",
+      "slug": "spirit-visage",
+      "names": {
+        "en": "Spirit Visage"
+      },
+      "branch": "pbe",
+      "lane": "preview",
+      "change_kind": "text",
+      "fields_changed": [
+        "description"
+      ],
+      "before": {
+        "description": "<mainText><stats><attention> 400</attention> Health<br><attention> 55</attention> Magic Resist<br><attention> 4</attention> Health Regen per 5 seconds<br><attention> 20%</attention> Cooldown Reduction</stats><br><br><jadeUnique>Lifeforce:</jadeUnique> Increases <healing>self-healing</healing>, <healing>Health Regen</healing>, <lifeSteal>Lifesteal</lifeSteal>, and <lifeSteal>Spell Vamp</lifeSteal> effects by 20%.</mainText>"
+      },
+      "after": {
+        "description": "<mainText><stats><attention> 400</attention> Health<br><attention> 55</attention> Magic Resist<br><attention> 20</attention> Health Regen per 5 seconds<br><attention> 20%</attention> Cooldown Reduction</stats><br><br><jadeUnique>Lifeforce:</jadeUnique> Increases <healing>self-healing</healing>, <healing>Health Regen</healing>, <lifeSteal>Lifesteal</lifeSteal>, and <lifeSteal>Spell Vamp</lifeSteal> effects by 20%.</mainText>"
+      },
+      "detected_at": "2026-09-28T22:49:45.601532Z",
+      "source_patch_label": "pbe-cycle-16.20.8228977+branch.main.content.beta",
+      "landed": false,
+      "is_hotfix": false,
+      "known": true,
+      "href": "/items/773065"
+    },
+    {
+      "entity_type": "item",
+      "canonical_id": "773134",
+      "slug": "the-brutalizer",
+      "names": {
+        "en": "The Brutalizer"
+      },
+      "branch": "pbe",
+      "lane": "preview",
+      "change_kind": "text",
+      "fields_changed": [
+        "description"
+      ],
+      "before": {
+        "description": "<mainText><stats><attention> 25</attention> Attack Damage</stats><br><br><jadeUnique>Onslaught:</jadeUnique> 10% Cooldown Reduction<br><jadeUnique>Crushing Blow:</jadeUnique> <armorPen>10 Lethality</armorPen></mainText>"
+      },
+      "after": {
+        "description": "<mainText><stats><attention> 25</attention> Attack Damage</stats><br><br><jadeUnique>Onslaught:</jadeUnique> -0% Cooldown Reduction<br><jadeUnique>Crushing Blow:</jadeUnique> <armorPen>10 Lethality</armorPen></mainText>"
+      },
+      "detected_at": "2026-09-28T22:49:45.601532Z",
+      "source_patch_label": "pbe-cycle-16.20.8228977+branch.main.content.beta",
+      "landed": false,
+      "is_hotfix": false,
+      "known": true,
+      "href": "/items/773134"
+    },
+    {
+      "entity_type": "item",
+      "canonical_id": "1222",
+      "slug": "top-lane-quest",
+      "names": {
+        "en": "Top Lane Quest"
+      },
+      "branch": "pbe",
+      "lane": "preview",
+      "change_kind": "text",
+      "fields_changed": [
+        "description"
+      ],
+      "before": {
+        "description": "<mainText><stats></stats><br><br>Takedown champions, minions, towers, plates, and epic monsters to complete your quest. Earn points much faster in top lane!<br><br><font color = '#00FF00'>Rewards</font><br>• Enhance your Teleport with a large max-health shield on use<br>• Flat bonus experience, more experience from all sources, and increased level cap</mainText>"
+      },
+      "after": {
+        "description": "<mainText><stats></stats><br><br>Takedown champions, minions, towers, plates, and epic monsters to complete your quest. Earn points much faster in top lane!<br><br><font color = '#00FF00'>Rewards</font><br>• Enhance your Teleport with a large max-health shield on use and reduced cooldown<br>• Flat bonus experience, more experience from all sources, and increased level cap</mainText>"
+      },
+      "detected_at": "2026-09-28T22:49:45.601532Z",
+      "source_patch_label": "pbe-cycle-16.20.8228977+branch.main.content.beta",
+      "landed": false,
+      "is_hotfix": false,
+      "known": false
+    },
+    {
+      "entity_type": "item",
+      "canonical_id": "1221",
+      "slug": "top-lane-quest-reward",
+      "names": {
+        "en": "Top Lane Quest Reward"
+      },
+      "branch": "pbe",
+      "lane": "preview",
+      "change_kind": "text",
+      "fields_changed": [
+        "description"
+      ],
+      "before": {
+        "description": "<mainText><stats></stats><br><br><font color = '#00FF00'>Rewards</font><br>• Enhance your Teleport with a large max-health shield on use<br>• Flat bonus experience, more experience from all sources, and an increased level cap</mainText>"
+      },
+      "after": {
+        "description": "<mainText><stats></stats><br><br><font color = '#00FF00'>Rewards</font><br>• Enhance your Teleport with a  shield for 10s on use and 30s reduced cooldown<br>• Flat bonus experience, more experience from all sources, and an increased level cap</mainText>"
+      },
+      "detected_at": "2026-09-28T22:49:45.601532Z",
+      "source_patch_label": "pbe-cycle-16.20.8228977+branch.main.content.beta",
+      "landed": false,
+      "is_hotfix": false,
+      "known": false
+    },
+    {
+      "entity_type": "item",
+      "canonical_id": "773083",
+      "slug": "warmog-s-armor",
+      "names": {
+        "en": "Warmog's Armor"
+      },
+      "branch": "pbe",
+      "lane": "preview",
+      "change_kind": "text",
+      "fields_changed": [
+        "description"
+      ],
+      "before": {
+        "description": "<mainText><stats><attention> 920</attention> Health<br><attention> 10</attention> Health Regen per 5 seconds</stats><br><br><jadeUnique>Passive:</jadeUnique> Permanently gain <scaleHealth>3.5 Health</scaleHealth> and <healing>0.1 Health Regen</healing> per 5 sec. per stack. 1 stack is gained per minion or monster kill and 10 stacks are gained per Takedown. Maximum bonuses: <scaleHealth> Health</scaleHealth> and <healing> Health Regen</healing> per 5 seconds.</mainText>"
+      },
+      "after": {
+        "description": "<mainText><stats><attention> 920</attention> Health<br><attention> 30</attention> Health Regen per 5 seconds</stats><br><br><jadeUnique>Passive:</jadeUnique> Permanently gain <scaleHealth>3.5 Health</scaleHealth> and <healing>0.1 Health Regen</healing> per 5 sec. per stack. 1 stack is gained per minion or monster kill and 10 stacks are gained per Takedown. Maximum bonuses: <scaleHealth> Health</scaleHealth> and <healing> Health Regen</healing> per 5 seconds.</mainText>"
+      },
+      "detected_at": "2026-09-28T22:49:45.601532Z",
+      "source_patch_label": "pbe-cycle-16.20.8228977+branch.main.content.beta",
+      "landed": false,
+      "is_hotfix": false,
+      "known": true,
+      "href": "/items/773083"
+    }
+  ]
 }

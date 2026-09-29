@@ -74,6 +74,7 @@ mayhem-oracle/
 
 - `CLAUDE.md` and `AGENTS.md` contain the short standing contracts for agents.
 - `docs/handoffs/current-github-context.md` records recent PR/merge state.
+- `docs/design/2026-09-27-prototype-baseline-red-team.md` is the canonical website UI/interaction baseline and adversarial review contract.
 - `docs/handoffs/overlay-current-state.md` records the overlay consent,
   collector, member-coach, and auth findings.
 - `docs/plans/riot-api-bigquery-discovery.md` records the Riot API and

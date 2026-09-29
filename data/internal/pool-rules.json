@@ -1,6 +1,6 @@
 {
   "patch": "26.19",
-  "scraped_at": "2026-09-23T00:04:33.402238Z",
+  "scraped_at": "2026-09-28T18:02:40.716583Z",
   "availability": {
     "offerable": {
       "adapt": "confirmed_live",
@@ -122,6 +122,7 @@
       "outlaws-grit": "confirmed_live",
       "overextender": "confirmed_live",
       "overflow": "confirmed_live",
+      "overloaded": "confirmed_live",
       "pandorasbox": "confirmed_live",
       "phenomenal-evil": "confirmed_live",
       "pinball": "confirmed_live",
@@ -172,6 +173,7 @@
       "stats-on-stats-on-stats": "confirmed_live",
       "stay-resolute": "confirmed_live",
       "stuck-in-here-with-me": "confirmed_live",
+      "surge-field": "confirmed_live",
       "swift-and-safe": "confirmed_live",
       "symphony-of-war": "confirmed_live",
       "tank-engine": "confirmed_live",
@@ -224,10 +226,10 @@
       "demons-dance": "removed",
       "devil-on-your-shoulder": "disabled",
       "dont-change-the-channel": "unverified_legacy",
-      "droppybara": "disabled",
+      "droppybara": "removed",
       "executioner": "removed",
       "feel-the-burn": "removed",
-      "final-city-transit": "disabled",
+      "final-city-transit": "removed",
       "forged-by-the-master": "unverified_legacy",
       "from-downtown": "unverified_legacy",
       "frost-wraith": "removed",
@@ -244,7 +246,6 @@
       "missing-ping-augment": "candidate_registry_present",
       "mystery-augment": "removed",
       "one-trick-pony": "unverified_legacy",
-      "overloaded": "unverified_legacy",
       "pat-on-the-back": "removed",
       "perseverance": "disabled",
       "pin-cushion": "unverified_legacy",
@@ -265,7 +266,6 @@
       "speed-demon": "removed",
       "squishy-slappy-grab": "unverified_legacy",
       "support-main": "removed",
-      "surge-field": "unverified_legacy",
       "terraind": "unverified_legacy",
       "the-brutalizer": "removed",
       "tormentor": "removed",
@@ -291,8 +291,6 @@
   "disabled": [
     "adamant",
     "devil-on-your-shoulder",
-    "droppybara",
-    "final-city-transit",
     "perseverance",
     "quantum-computing",
     "sneakerhead",
@@ -301,7 +299,10 @@
     "void-dash"
   ],
   "lifecycle": {
-    "added": {},
+    "added": {
+      "overloaded": "26.19",
+      "surge-field": "26.19"
+    },
     "removed": {},
     "first_observed_across_gap": {
       "do-or-die": "added",

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "identity_key": "CDragon augmentNameId",
-  "generated_at": "2026-09-22T23:55:45.347555+00:00",
+  "generated_at": "2026-09-28T17:53:27.925175+00:00",
   "source": "https://raw.communitydragon.org/latest",
   "sources": {
     "roster": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/cherry-augments.json",
@@ -26,25 +26,25 @@
     "Rows without an arenaApiName are registry/stringtable definitions with no rich arena dataValues/calculations in the fetched endpoint."
   ],
   "counts": {
-    "augments": 256,
+    "augments": 258,
     "richEndpointMatches": 118,
     "definitionPlaceholders": 1,
     "withIconLarge": 118,
-    "withIconSmall": 256,
-    "withRosterSmallIcon": 256,
+    "withIconSmall": 258,
+    "withRosterSmallIcon": 258,
     "withDataValues": 118,
     "withCalculations": 44,
     "withTooltip": 253,
-    "withAllLocaleNames": 256,
-    "kiwiDefinitionTokens": 271,
+    "withAllLocaleNames": 258,
+    "kiwiDefinitionTokens": 273,
     "kiwiUnmatchedTokens": 15,
     "kiwiAmbiguousTokens": 0,
     "kiwiAliasedTokens": 10
   },
   "reports": {
     "kiwiDefinitions": {
-      "definitionTokens": 271,
-      "matchedRegistryRows": 256,
+      "definitionTokens": 273,
+      "matchedRegistryRows": 258,
       "unmatchedTokens": [
         {
           "token": "burn",
@@ -2653,7 +2653,7 @@
         },
         "zh_tw": {
           "desc": "你的@spell1KeyBind@獲得@QAbilityHaste@技能加速。",
-          "tooltip": "你的{{SpellName}}獲得@QAbilityHaste@技能加速。"
+          "tooltip": "你的「{{SpellName}}」獲得@QAbilityHaste@技能加速。"
         },
         "ja": {
           "desc": "@spell1KeyBind@のスキルヘイストが@QAbilityHaste@増加する。",
@@ -2661,7 +2661,7 @@
         },
         "ko": {
           "desc": "@spell1KeyBind@ 스킬 가속을 @QAbilityHaste@ 얻습니다.",
-          "tooltip": "{{SpellName}} 스킬 가속이 @QAbilityHaste@ 증가합니다."
+          "tooltip": "{{SpellName}} 스킬 가속을 @QAbilityHaste@ 얻습니다."
         }
       },
       "dataValues": {
@@ -2804,7 +2804,7 @@
           "tooltip": "你的E获得@EAbilityHaste@技能急速。"
         },
         "zh_tw": {
-          "desc": "你的{{SpellName}}獲得@EAbilityHaste@技能加速。",
+          "desc": "你的「{{SpellName}}」獲得@EAbilityHaste@技能加速。",
           "tooltip": "你的E獲得@EAbilityHaste@技能加速。"
         },
         "ja": {
@@ -2812,7 +2812,7 @@
           "tooltip": "Eのスキルヘイストが@EAbilityHaste@増加する。"
         },
         "ko": {
-          "desc": "{{SpellName}} 스킬 가속이 @EAbilityHaste@ 증가합니다.",
+          "desc": "{{SpellName}} 스킬 가속을 @EAbilityHaste@ 얻습니다.",
           "tooltip": "E 스킬 가속을 @EAbilityHaste@ 얻습니다."
         }
       },
@@ -2956,7 +2956,7 @@
           "tooltip": "你的W获得@WAbilityHaste@技能急速。"
         },
         "zh_tw": {
-          "desc": "你的{{SpellName}}獲得@WAbilityHaste@技能加速。",
+          "desc": "你的「{{SpellName}}」獲得@WAbilityHaste@技能加速。",
           "tooltip": "你的W獲得@WAbilityHaste@技能加速。"
         },
         "ja": {
@@ -2964,7 +2964,7 @@
           "tooltip": "Wのスキルヘイストが@WAbilityHaste@増加する。"
         },
         "ko": {
-          "desc": "{{SpellName}} 스킬 가속이 @WAbilityHaste@ 증가합니다.",
+          "desc": "{{SpellName}} 스킬 가속을 @WAbilityHaste@ 얻습니다.",
           "tooltip": "W 스킬 가속을 @WAbilityHaste@ 얻습니다."
         }
       },
@@ -3899,10 +3899,12 @@
             "clowncollege"
           ],
           "keys": [
-            "kiwi_aram_clowncollege_name"
+            "kiwi_aram_clowncollege_name",
+            "kiwi_clowncollege_tooltip"
           ],
           "kinds": [
-            "name"
+            "name",
+            "tooltip"
           ]
         }
       },
@@ -3922,28 +3924,28 @@
       },
       "effectText": {
         "desc": "Gain <spellName>Deceive</spellName> Summoner Spell.<br><br><spellName>Deceive</spellName>: You teleport and become <keywordStealth>Invisible</keywordStealth>. Your next Attack while <keywordStealth>Invisible</keywordStealth> deals an additional <physicalDamage>physical damage</physicalDamage>. <br><br>When you die, spawn an exploding box that deals a large amount of <magicDamage>magic damage</magicDamage> and <status>Fear</status> nearby enemies.",
-        "tooltip": "Gain <spellName>Deceive</spellName> Summoner Spell.<br>Gain <spellName>Backstab</spellName> Passive.<br><br>When you die, spawn an exploding box that deals a large amount of <trueDamage>true damage</trueDamage> and <status>Fear</status> nearby enemies."
+        "tooltip": "Gain <spellName>Deceive</spellName> Summoner Spell.<br>Gain <spellName>Backstab</spellName> Passive.<br><br>When you die, deal a large amount of <trueDamage>true damage</trueDamage> and <status>Fear</status> nearby enemies."
       },
       "effectTextByLocale": {
         "en": {
           "desc": "Gain <spellName>Deceive</spellName> Summoner Spell.<br><br><spellName>Deceive</spellName>: You teleport and become <keywordStealth>Invisible</keywordStealth>. Your next Attack while <keywordStealth>Invisible</keywordStealth> deals an additional <physicalDamage>physical damage</physicalDamage>. <br><br>When you die, spawn an exploding box that deals a large amount of <magicDamage>magic damage</magicDamage> and <status>Fear</status> nearby enemies.",
-          "tooltip": "Gain <spellName>Deceive</spellName> Summoner Spell.<br>Gain <spellName>Backstab</spellName> Passive.<br><br>When you die, spawn an exploding box that deals a large amount of <trueDamage>true damage</trueDamage> and <status>Fear</status> nearby enemies."
+          "tooltip": "Gain <spellName>Deceive</spellName> Summoner Spell.<br>Gain <spellName>Backstab</spellName> Passive.<br><br>When you die, deal a large amount of <trueDamage>true damage</trueDamage> and <status>Fear</status> nearby enemies."
         },
         "zh_cn": {
-          "desc": "获得召唤师技能<spellName>欺诈魔术</spellName>。<br><br><spellName>欺诈魔术</spellName>：你传送并变为<keywordStealth>隐形</keywordStealth>。你在<keywordStealth>隐形</keywordStealth>状态下的下一次攻击造成额外<physicalDamage>物理伤害</physicalDamage>。在你阵亡时，生成一个爆炸盒子来对附近的敌人们造成大量<magicDamage>魔法伤害</magicDamage>和<status>恐惧</status>。",
-          "tooltip": "获得召唤师技能<spellName>欺诈魔术</spellName>。<br>获得<spellName>背刺</spellName>被动。<br>在你阵亡时，生成一个爆炸盒子来对附近的敌人们造成大量<trueDamage>真实伤害</trueDamage>和<status>恐惧</status>。"
+          "desc": "获得召唤师技能<spellName>欺诈魔术</spellName>。<br><br><spellName>欺诈魔术</spellName>：你传送并变为<keywordStealth>隐形</keywordStealth>。你在<keywordStealth>隐形</keywordStealth>状态下的下一次攻击造成额外<physicalDamage>物理伤害</physicalDamage>。<br><br>在你阵亡时，生成一个爆炸盒子来对附近的敌人们造成大量<magicDamage>魔法伤害</magicDamage>和<status>恐惧</status>。",
+          "tooltip": "获得召唤师技能<spellName>欺诈魔术</spellName>。<br>获得<spellName>背刺</spellName>被动。<br><br>在你阵亡时，对附近的敌人们造成大量<trueDamage>真实伤害</trueDamage>和<status>恐惧</status>。"
         },
         "zh_tw": {
-          "desc": "獲得召喚師技能「<spellName>欺詐魔術</spellName>」。<br><br><spellName>欺詐魔術</spellName>：傳送並進入<keywordStealth>隱形</keywordStealth>狀態。<keywordStealth>隱形</keywordStealth>期間，下一次普攻造成額外<physicalDamage>物理傷害</physicalDamage>。<br><br>死亡時生成一個會爆炸的盒子，對鄰近敵軍造成大量<magicDamage>魔法傷害</magicDamage>及<status>恐懼效果</status>。",
-          "tooltip": "獲得「<spellName>欺詐魔術</spellName>」召喚師技能。<br>獲得「<spellName>背刺</spellName>」被動技能。<br><br>死亡時生成一個會爆炸的盒子，對鄰近敵軍造成大量<trueDamage>真實傷害</trueDamage>和<status>恐懼效果</status>。"
+          "desc": "獲得召喚師技能<spellName>欺詐魔術</spellName>。<br><br><spellName>欺詐魔術</spellName>：傳送並進入<keywordStealth>隱形</keywordStealth>狀態。<keywordStealth>隱形</keywordStealth>期間，下一次普攻造成額外<physicalDamage>物理傷害</physicalDamage>。<br><br>死亡時生成一個會爆炸的盒子，對鄰近敵軍造成大量<magicDamage>魔法傷害</magicDamage>及<status>恐懼效果</status>。",
+          "tooltip": "獲得召喚師技能<spellName>欺詐魔術</spellName>。<br>獲得被動技能<spellName>背刺</spellName>。<br><br>陣亡時，對鄰近敵軍造成大量<trueDamage>真實傷害</trueDamage>及<status>恐懼</status>效果。"
         },
         "ja": {
-          "desc": "サモナースペル<spellName>「幻惑」</spellName>を獲得する。<br><br><spellName>「幻惑」</spellName>: 瞬間移動して<keywordStealth>インビジブル</keywordStealth>状態になる。<keywordStealth>インビジブル</keywordStealth>状態中の次の通常攻撃が<physicalDamage>物理ダメージ</physicalDamage>を追加で与える。<br><br>倒されると爆発する箱を出現させ、周囲の敵に大量の<magicDamage>魔法ダメージ</magicDamage>と<status>フィアー効果</status>を与える。",
-          "tooltip": "サモナースペル<spellName>「幻惑」</spellName>を獲得する。<br>固有スキル<spellName>「バックスタブ」</spellName>を獲得する。<br><br>倒されると爆発する箱を出現させ、周囲の敵に大量の<trueDamage>確定ダメージ</trueDamage>と<status>フィアー効果</status>を与える。"
+          "desc": "サモナースペル<spellName>「幻惑」</spellName>を獲得する。<br><br><spellName>幻惑</spellName>: 瞬間移動して<keywordStealth>インビジブル</keywordStealth>状態になる。<keywordStealth>インビジブル</keywordStealth>状態中の次の通常攻撃が<physicalDamage>物理ダメージ</physicalDamage>を追加で与える。<br><br>倒されると爆発する箱を出現させ、周囲の敵に大量の<magicDamage>魔法ダメージ</magicDamage>と<status>フィアー効果</status>を与える。",
+          "tooltip": "サモナースペルの<spellName>幻惑</spellName>を獲得する。<br>固有スキルの<spellName>バックスタブ</spellName>を獲得する。<br><br>倒されると、周囲の敵に大量の<trueDamage>確定ダメージ</trueDamage>と<status>フィアー効果</status>を与える。"
         },
         "ko": {
           "desc": "<spellName>속임수</spellName> 소환사 주문을 얻습니다.<br><br><spellName>속임수</spellName>: 근처로 순간이동해 <keywordStealth>투명</keywordStealth> 상태가 됩니다. <keywordStealth>투명</keywordStealth> 상태에서 다음 기본 공격 시 <physicalDamage>물리 피해</physicalDamage>를 추가로 입힙니다. <br><br>사망 시, 폭발하는 상자를 생성하여 엄청난 <magicDamage>마법 피해</magicDamage>를 입히고 주변 적을 <status>공포</status>에 빠뜨립니다.",
-          "tooltip": "<spellName>속임수</spellName> 소환사 주문을 얻습니다.<br><spellName>암습</spellName> 지속 효과를 얻습니다.<br><br>사망 시, 폭발하는 상자를 생성하여 엄청난 <trueDamage>고정 피해</trueDamage>를 입히고 주변 적을 <status>공포</status>에 빠뜨립니다."
+          "tooltip": "<spellName>속임수</spellName> 소환사 주문을 얻습니다.<br><spellName>암습</spellName> 기본 지속 효과를 얻습니다.<br><br>사망 시, 엄청난 <trueDamage>고정 피해</trueDamage>를 입히고 주변 적을 <status>공포</status>에 빠뜨립니다."
         }
       },
       "dataValues": {
@@ -4112,28 +4114,28 @@
         },
         "effectText": {
           "desc": "cdragon:arena:en_us.desc",
-          "tooltip": "cdragon:stringtable:cherry_clowncollege_tooltip"
+          "tooltip": "cdragon:stringtable:kiwi_clowncollege_tooltip"
         },
         "effectTextByLocale": {
           "en": {
             "desc": "cdragon:stringtable:cherry_clowncollege_summary",
-            "tooltip": "cdragon:stringtable:cherry_clowncollege_tooltip"
+            "tooltip": "cdragon:stringtable:kiwi_clowncollege_tooltip"
           },
           "zh_cn": {
             "desc": "cdragon:stringtable:cherry_clowncollege_summary",
-            "tooltip": "cdragon:stringtable:cherry_clowncollege_tooltip"
+            "tooltip": "cdragon:stringtable:kiwi_clowncollege_tooltip"
           },
           "zh_tw": {
             "desc": "cdragon:stringtable:cherry_clowncollege_summary",
-            "tooltip": "cdragon:stringtable:cherry_clowncollege_tooltip"
+            "tooltip": "cdragon:stringtable:kiwi_clowncollege_tooltip"
           },
           "ja": {
             "desc": "cdragon:stringtable:cherry_clowncollege_summary",
-            "tooltip": "cdragon:stringtable:cherry_clowncollege_tooltip"
+            "tooltip": "cdragon:stringtable:kiwi_clowncollege_tooltip"
           },
           "ko": {
             "desc": "cdragon:stringtable:cherry_clowncollege_summary",
-            "tooltip": "cdragon:stringtable:cherry_clowncollege_tooltip"
+            "tooltip": "cdragon:stringtable:kiwi_clowncollege_tooltip"
           }
         },
         "dataValues": "cdragon:arena:en_us.dataValues",
@@ -5664,7 +5666,7 @@
         },
         "zh_cn": {
           "desc": "参与击杀敌方英雄后会留下其精华。攻击该精华会提供<speed>移动速度</speed>并重置基础技能冷却时间。",
-          "tooltip": "参与击杀你在过去@Kill_Track_Duration@秒内造成过伤害的敌方英雄，会使其留下其<keywordMajor>精华</keywordMajor>，持续@Soul_Duration@秒。攻击一个<keywordMajor>精华</keywordMajor>会消耗它。<br><br>消耗一个<keywordMajor>精华</keywordMajor>会使你闪烁至它的位置、让你变为<attention>不可被选取</attention>和<attention>不可阻挡</attention>、提供在@Move_Speed_Duration@秒里持续衰减的<speed>@Calc_Move_Speed@移动速度</speed>、<healing>治疗你@Calc_Heal_Min@到@Calc_Heal_Max@生命值(基于已损失生命值)</healing>、并重置你的基础技能冷却时间。<br><br><rules>治疗：@f1.0@<br>已返还的冷却时间：@f3.0@<br><flavorText>今天，你们将一睹飞升之威能！——沙漠皇帝 阿兹尔</flavorText></rules>"
+          "tooltip": "参与击杀你在过去@Kill_Track_Duration@秒内造成过伤害的英雄，会使其留下其<keywordMajor>精华</keywordMajor>，持续@Soul_Duration@秒。攻击一个<keywordMajor>精华</keywordMajor>会消耗它。<br><br>消耗一个<keywordMajor>精华</keywordMajor>会使你闪烁至它的位置、让你变为<attention>不可被选取</attention>和<attention>不可阻挡</attention>、提供在@Move_Speed_Duration@秒里持续衰减的<speed>@Calc_Move_Speed@移动速度</speed>、<healing>治疗你@Calc_Heal_Min@到@Calc_Heal_Max@生命值(基于已损失生命值)</healing>、并重置你的基础技能冷却时间。<br><br><rules>治疗：@f1.0@<br>已返还的冷却时间：@f3.0@<br><flavorText>今天，你们将一睹飞升之威能！——沙漠皇帝 阿兹尔</flavorText></rules>"
         },
         "zh_tw": {
           "desc": "參與擊殺時，敵方英雄會留下精華。攻擊精華會獲得<speed>跑速</speed>，並重置基礎技能冷卻時間。",
@@ -6439,7 +6441,7 @@
         },
         "ko": {
           "desc": "사망 시, 플레이어의 증강을 모두 지닌 거대 티버가 하늘에서 떨어져 주변 적에게 피해를 입힙니다.",
-          "tooltip": "사망 시 티버를 소환하여 주변 모든 적에게 <magicDamage>@AOEDamage@의 마법 피해</magicDamage>를 입히고 <attention>@StunDuration@</attention>초 동안 <status>기절</status> 시킵니다. 이후 티버가 처치자를 추격합니다.<br><br><font color=\"#cb42f5\">티버는 플레이어의 모든 증강을 보유합니다.</font>"
+          "tooltip": "사망 시 티버를 소환하여 주변 모든 적에게 <magicDamage>@AOEDamage@의 마법 피해</magicDamage>를 입히고 <attention>@StunDuration@</attention>초 동안 <status>기절</status>시킵니다. 이후 티버가 처치자를 추격합니다.<br><br><font color=\"#cb42f5\">티버는 플레이어의 모든 증강을 보유합니다.</font>"
         }
       },
       "dataValues": {},
@@ -7161,16 +7163,16 @@
           "tooltip": "Periodically identify <keywordMajor>Vitals</keywordMajor> on enemy champions. Hitting <keywordMajor>Vitals</keywordMajor> with Attacks or Abilities deals an additional <trueDamage>@BaseVitalDamage*100@% + @StackDamage*100@% per stack max Health true damage</trueDamage>, restores <healing>@VitalHeal@ + @MissingHealthHeal*100@% Missing Health</healing>, and grants<speed> @MovementSpeed@ + 5% per stack Bonus Movement Speed,</speed> decaying over @MSDuration@ seconds.<br><br>Most Vitals hit in a row: @f1@"
         },
         "zh_cn": {
-          "desc": "周期性地识别出敌方英雄身上的<keywordMajor>破绽</keywordMajor>。 用攻击或技能命中它们时，会造成<trueDamage>最大生命值真实伤害</trueDamage>、<healing>回复生命值</healing>并提供<speed>移动速度</speed>。这些效果可以叠加。",
-          "tooltip": "周期性地识别出敌方英雄身上的<keywordMajor>破绽</keywordMajor>。 用攻击或技能命中<keywordMajor>破绽</keywordMajor>时，会造成额外的<trueDamage>@BaseVitalDamage*100@% + 每层@StackDamage*100@%最大生命值真实伤害</trueDamage>、回复<healing>@VitalHeal@ + @MissingHealthHeal*100@%已损失生命值</healing>，并提供在@MSDuration@秒里持续衰减的<speed>@MovementSpeed@+每层5%额外移动速度</speed>。<br><br>接连命中的最大破绽数：@f1@"
+          "desc": "周期性地识别出敌方英雄身上的<keywordMajor>破绽</keywordMajor>。用攻击或技能命中破绽时，会造成<trueDamage>最大生命值真实伤害</trueDamage>、<healing>回复生命值</healing>并提供<speed>移动速度</speed>。这些效果可以叠加。",
+          "tooltip": "周期性地识别出敌方英雄身上的<keywordMajor>破绽</keywordMajor>。 用攻击或技能命中<keywordMajor>破绽</keywordMajor>时，会造成额外的<trueDamage>@BaseVitalDamage*100@% + 每层@StackDamage*100@%最大生命值真实伤害</trueDamage>、回复<healing>@VitalHeal@ + @MissingHealthHeal*100@%已损失生命值</healing>，并提供在@MSDuration@秒里持续衰减的<speed>@MovementSpeed@+每层5%额外移动速度</speed>。<br><br>连着命中的最大破绽数：@f1@"
         },
         "zh_tw": {
           "desc": "定期找出敵方英雄的<keywordMajor>破綻</keywordMajor>。用普攻或技能擊中破綻時，造成<trueDamage>最大生命的真實傷害</trueDamage>、<healing>回復自身生命</healing>並增加<speed>跑速</speed>。這些效果可累加。",
           "tooltip": "定期找出敵方英雄的<keywordMajor>破綻</keywordMajor>。用普攻或技能擊中<keywordMajor>破綻</keywordMajor>時，造成額外<trueDamage>@BaseVitalDamage*100@% + 每層@StackDamage*100@%最大生命的真實傷害</trueDamage>，回復<healing>@VitalHeal@ + @MissingHealthHeal*100@%已損失生命</healing>，並獲得<speed>@MovementSpeed@ + 每層5%的額外跑速</speed>，效果會在@MSDuration@秒內逐漸衰減。<br><br>連續命中破綻最高次數：@f1@"
         },
         "ja": {
-          "desc": "時々、敵チャンピオンの<keywordMajor>「急所」</keywordMajor>が明らかになる。通常攻撃かスキルが「急所」に命中すると、対象の<trueDamage>最大体力に応じた確定ダメージ</trueDamage>を与え、自身の<healing>体力を回復</healing>し、<speed>移動速度</speed>が増加する。この効果はスタックする。",
-          "tooltip": "時々、敵チャンピオンの<keywordMajor>「急所」</keywordMajor>が明らかになる。通常攻撃かスキルが<keywordMajor>「急所」</keywordMajor>に命中すると、<trueDamage>@BaseVitalDamage*100@% + スタックごとに@StackDamage*100@%の最大体力に応じた追加確定ダメージ</trueDamage>を与え、<healing>@VitalHeal@ + 自身の減少体力の@MissingHealthHeal*100@%</healing>を回復し、<speed>移動速度が@MovementSpeed@ + スタックごとに5%</speed>増加する。この移動速度は@MSDuration@秒かけて元に戻る。<br><br>「急所」の最多連続命中数: @f1@"
+          "desc": "時々、敵チャンピオンの<keywordMajor>急所</keywordMajor>が明らかになる。通常攻撃かスキルが「急所」に命中すると、対象の<trueDamage>最大体力に応じた確定ダメージ</trueDamage>を与え、自身の<healing>体力を回復</healing>し、<speed>移動速度</speed>が増加する。この効果はスタックする。",
+          "tooltip": "時々、敵チャンピオンの<keywordMajor>急所</keywordMajor>が明らかになる。通常攻撃かスキルが<keywordMajor>急所</keywordMajor>に命中すると、<trueDamage>@BaseVitalDamage*100@% + スタックごとに@StackDamage*100@%の最大体力に応じた追加確定ダメージ</trueDamage>を与え、<healing>@VitalHeal@ + 自身の減少体力の@MissingHealthHeal*100@%</healing>を回復し、<speed>移動速度が@MovementSpeed@ + スタックごとに5%</speed>増加する。この移動速度は@MSDuration@秒かけて元に戻る。<br><br>「急所」の最多連続命中数: @f1@"
         },
         "ko": {
           "desc": "주기적으로 적 챔피언의 <keywordMajor>급소</keywordMajor>를 파악합니다. 급소를 기본 공격 또는 스킬로 타격하면 <trueDamage>최대 체력 비례 고정 피해</trueDamage>를 입히고, <healing>체력을 회복</healing>하며, <speed>이동 속도</speed>가 증가합니다. 이 효과는 중첩될 수 있습니다.",
@@ -7885,12 +7887,12 @@
           "tooltip": "When you Attack enemy champions, fire @AdditionalBolts@ missiles that each deal <physicalDamage>@DamagePerBolt@ physical damage</physicalDamage>, increased up to @MaxDamageAmp*100@% with distance traveled. Each cardinal direction has a @Cooldown@ second Cooldown.<br><br>Each bolt can Critically Strike and applies On-Hits at @OnHitRatio*100@% effectiveness.<br><br>Damage Dealt: @f2@"
         },
         "zh_cn": {
-          "desc": "对敌方英雄的攻击会发射@AdditionalBolts@个额外飞弹，造成随距离提升的额外伤害。每个方向的冷却时间独立计算。",
-          "tooltip": "在你攻击敌方英雄时，发射@AdditionalBolts@个额外飞弹，每个造成<physicalDamage>@DamagePerBolt@物理伤害</physicalDamage>，基于移动的距离至多提升至@MaxDamageAmp*100@%。每个方向都有单独的@Cooldown@秒冷却时间。<br><br>每个弹体都能暴击并且施加@OnHitRatio*100@%效能的附带攻击特效。<br><br>已造成的伤害：@f2@"
+          "desc": "对敌方英雄的攻击会发射@AdditionalBolts@个飞弹，造成随距离提升的额外伤害。每个方向的冷却时间独立计算。",
+          "tooltip": "在你攻击敌方英雄时，发射@AdditionalBolts@个飞弹，每个造成<physicalDamage>@DamagePerBolt@物理伤害</physicalDamage>，基于移动的距离至多提升至@MaxDamageAmp*100@%。每个基本方向都有单独的@Cooldown@秒冷却时间。<br><br>每个弩箭都能暴击并且附带@OnHitRatio*100@%效能的攻击特效。<br><br>已造成的伤害：@f2@"
         },
         "zh_tw": {
           "desc": "對敵方英雄普攻時，發射@AdditionalBolts@枚飛彈，傷害量隨飛行距離增加。每個方向的冷卻時間各不相同。",
-          "tooltip": "對敵方英雄普攻時，發射@AdditionalBolts@枚飛彈，每一枚飛彈造成<physicalDamage>@DamagePerBolt@物理傷害</physicalDamage>，傷害隨飛行距離增加，最多@MaxDamageAmp*100@%。每個方向有@Cooldown@秒冷卻時間。<br><br>每一枚都可暴擊，並造成@OnHitRatio*100@%的命中效果。<br><br>傷害量：@f2@"
+          "tooltip": "對敵方英雄普攻時，發射@AdditionalBolts@枚飛彈，每一枚飛彈造成<physicalDamage>@DamagePerBolt@物理傷害</physicalDamage>，傷害隨飛行距離增加，最多@MaxDamageAmp*100@%。每個方向有@Cooldown@秒冷卻時間。<br><br>每一枚都可暴擊，並造成@OnHitRatio*100@%的命中效果。<br><br>造成傷害：@f2@"
         },
         "ja": {
           "desc": "敵チャンピオンに対する通常攻撃で@AdditionalBolts@発のミサイルが発射され、距離に応じてより多くのダメージを与える。各方向に個別のクールダウンがある。",
@@ -7898,7 +7900,7 @@
         },
         "ko": {
           "desc": "적 챔피언 공격 시 이동한 거리에 비례해 피해량이 증가하는 투사체 @AdditionalBolts@개를 발사합니다. 방향마다 재사용 대기시간이 따로 적용됩니다.",
-          "tooltip": "적 챔피언 공격 시 투사체를 @AdditionalBolts@개 발사해 각각 <physicalDamage>@DamagePerBolt@의 물리 피해</physicalDamage>를 입힙니다. 피해량은 이동한 거리에 비례해 @MaxDamageAmp*100@%까지 증가합니다. 방향마다 @Cooldown@초의 재사용 대기시간이 적용됩니다.<br><br>각 탄환은 치명타를 입힐 수 있고 적중 시 효과가 @OnHitRatio*100@%로 적용됩니다.<br><br>입힌 피해량: @f2@"
+          "tooltip": "적 챔피언 공격 시 투사체를 @AdditionalBolts@개 발사해 각각 <physicalDamage>@DamagePerBolt@의 물리 피해</physicalDamage>를 입힙니다. 피해량은 투사체가 이동한 거리에 비례해 @MaxDamageAmp*100@%까지 증가합니다. 방향마다 @Cooldown@초의 재사용 대기시간이 적용됩니다.<br><br>각 탄환은 치명타를 입힐 수 있고 적중 시 효과가 @OnHitRatio*100@%로 적용됩니다.<br><br>입힌 피해량: @f2@"
         }
       },
       "dataValues": {
@@ -9940,13 +9942,13 @@
       },
       "dataValues": {
         "LargeBonusDamage": [
+          0.15000000596046448,
           0.20000000298023224,
           0.25,
           0.30000001192092896,
           0.3499999940395355,
           0.4000000059604645,
-          0.44999998807907104,
-          0.5
+          0.44999998807907104
         ],
         "MaxLevel": [
           3.0,
@@ -9958,13 +9960,13 @@
           3.0
         ],
         "MedBonusDamage": [
+          0.05000000074505806,
           0.10000000149011612,
           0.15000000596046448,
           0.20000000298023224,
           0.25,
           0.30000001192092896,
-          0.3499999940395355,
-          0.4000000059604645
+          0.3499999940395355
         ],
         "MovespeedMod": [
           0.25,
@@ -9985,22 +9987,22 @@
           0.30000001192092896
         ],
         "SmallBonusDamage": [
+          0.0,
           0.05000000074505806,
           0.10000000149011612,
           0.15000000596046448,
           0.20000000298023224,
           0.25,
-          0.30000001192092896,
-          0.3499999940395355
+          0.30000001192092896
         ],
         "XLargeBonusDamage": [
+          0.20000000298023224,
           0.25,
           0.30000001192092896,
           0.3499999940395355,
           0.4000000059604645,
           0.44999998807907104,
-          0.5,
-          0.550000011920929
+          0.5
         ]
       },
       "calculations": {},
@@ -10679,7 +10681,7 @@
             "hellbent"
           ],
           "keys": [
-            "kiwi_augment_hellbent_name",
+            "kiwi_aram_hellbent_name",
             "kiwi_augment_hellbent_summary",
             "kiwi_augment_hellbent_tooltip"
           ],
@@ -10714,11 +10716,11 @@
           "tooltip": "Striking enemy champions with Attacks or Abilities grants you a stack of <attention>Revivemaxxing</attention> for @Stacks_Duration@ seconds (max: @Stacks_Max@). At max stacks become <danger>Hellbent</danger>.<br><br><danger>Hellbent</danger>: Upon dying, <attention>revive</attention> over the course of @Revive_Duration@ seconds at <scaleHealth>@Calc_Revive_Max_Health@ max Health</scaleHealth>. Afterwards, you gain <attention>@Calc_AdaptiveForce@ Adaptive Force</attention>, <speed>@Calc_MoveSpeed@ Move Speed towards enemy champions</speed>, and <lifeSteal>@Calc_Omnivamp@ Omnivamp</lifeSteal> for @Buff_Duration@ seconds.<br><br>This has a @Cooldown@ second cooldown."
         },
         "zh_cn": {
-          "desc": "用攻击或技能伤害敌方英雄时会提供层数。在满层时，你在阵亡时<attention>会进行强化复活</attention>。",
-          "tooltip": "用攻击或技能打击敌方英雄时会提供给你一层持续@Stacks_Duration@秒的<attention>复活限度</attention>(最大层数：@Stacks_Max@)。在满层时变为<danger>濒死悟道</danger>。<br><br><danger>濒死悟道</danger>：在濒临死亡时，在@Revive_Duration@秒里<attention>复活</attention>至<scaleHealth>@Calc_Revive_Max_Health@最大生命值</scaleHealth>。在此之后，你获得<attention>@Calc_AdaptiveForce@适应之力</attention>、<speed>朝着敌方英雄时的@Calc_MoveSpeed@移动速度</speed>、以及<lifeSteal>@Calc_Omnivamp@全能吸血</lifeSteal>，持续@Buff_Duration@秒。<br><br>这个效果有@Cooldown@秒冷却时间。"
+          "desc": "用攻击或技能伤害敌方英雄时会提供层数。在满层时，你会在阵亡时进行<attention>复活强化</attention>。",
+          "tooltip": "用攻击或技能打击敌方英雄时会提供给你一层持续@Stacks_Duration@秒的<attention>复活限度</attention>(最大层数：@Stacks_Max@)。在满层时变为<danger>濒死悟道</danger>。<br><br><danger>濒死悟道</danger>：在濒临死亡时，在@Revive_Duration@秒里<attention>复活</attention>至<scaleHealth>@Calc_Revive_Max_Health@最大生命值</scaleHealth>。在此之后，你获<attention>@Calc_AdaptiveForce@适应之力</attention>、<speed>朝着敌方英雄时的@Calc_MoveSpeed@移动速度</speed>、以及<lifeSteal>@Calc_Omnivamp@全能吸血</lifeSteal>，持续@Buff_Duration@秒。<br><br>这个效果有@Cooldown@秒冷却时间。"
         },
         "zh_tw": {
-          "desc": "透過普攻或技能傷害敵方英雄會賦予層數。滿層後，死亡時會<attention>復活並獲得強化</attention>。",
+          "desc": "透過普攻或技能傷害敵方英雄會賦予層數。滿層後，死亡時會<attention>重生並獲得強化</attention>。",
           "tooltip": "用普攻或技能命中敵方英雄時，會獲得一層<attention>死纏爛打</attention>，持續@Stacks_Duration@秒(最多@Stacks_Max@層)。滿層時會進入<danger>陰魂不散</danger>狀態。<br><br><danger>陰魂不散</danger>：死亡時，會在@Revive_Duration@秒內<attention>復活</attention>，並擁有<scaleHealth>@Calc_Revive_Max_Health@最大生命</scaleHealth>。之後，你會獲得<attention>@Calc_AdaptiveForce@適性之力</attention>、<speed>@Calc_MoveSpeed@朝敵方英雄移動時的跑速</speed>，以及<lifeSteal>@Calc_Omnivamp@全能吸血</lifeSteal>，持續@Buff_Duration@秒。<br><br>此效果有@Cooldown@秒冷卻時間。"
         },
         "ja": {
@@ -10736,13 +10738,13 @@
       "provenance": {
         "definition": "cdragon",
         "augmentId": "cdragon:cherry-augments.augmentNameId",
-        "name": "cdragon:stringtable:kiwi_augment_hellbent_name",
+        "name": "cdragon:stringtable:kiwi_aram_hellbent_name",
         "names": {
-          "en": "cdragon:stringtable:kiwi_augment_hellbent_name",
-          "zh_cn": "cdragon:stringtable:kiwi_augment_hellbent_name",
-          "zh_tw": "cdragon:stringtable:kiwi_augment_hellbent_name",
-          "ja": "cdragon:stringtable:kiwi_augment_hellbent_name",
-          "ko": "cdragon:stringtable:kiwi_augment_hellbent_name"
+          "en": "cdragon:stringtable:kiwi_aram_hellbent_name",
+          "zh_cn": "cdragon:stringtable:kiwi_aram_hellbent_name",
+          "zh_tw": "cdragon:stringtable:kiwi_aram_hellbent_name",
+          "ja": "cdragon:stringtable:kiwi_aram_hellbent_name",
+          "ko": "cdragon:stringtable:kiwi_aram_hellbent_name"
         },
         "rarity": "cdragon:cherry-augments.rarity",
         "icon": {
@@ -10811,7 +10813,7 @@
       "names": {
         "en": "High Roller",
         "zh_cn": "掷骰狂人",
-        "zh_tw": "豪氣賭客",
+        "zh_tw": "土豪賭客",
         "ja": "ギャンブラー",
         "ko": "도박꾼"
       },
@@ -11405,28 +11407,28 @@
       },
       "effectText": {
         "desc": "Gain stacks when taking or dealing damage. For every @Stacks_Max@ stacks, gain <scaleAF>Adaptive Force</scaleAF>, <scaleArmor>Armor</scaleArmor>, <scaleMR>Magic Resist</scaleMR>, <attention>Size</attention>, and <status>Tenacity</status>.",
-        "tooltip": "Dealing and receiving champion damage grants you a stack of <keyword>Juggernauting</keyword> for @Stack_Duration@ seconds. For every @Stacks_Max@ stacks of <keyword>Juggernauting</keyword> you gain <attention>@Calc_AF@ Adaptive Force</attention>, <scaleArmor>@Calc_Defenses@ Armor</scaleArmor>, <scaleMR>@Calc_Defenses@ Magic Resist</scaleMR>, <attention>@Calc_Size@ Size</attention>, and <status>@Calc_Tenacity@ Tenacity</status>.<br><br><rules>Stacks fall off faster the more you have.<br>Maximum Juggernauting Level: @f1.0@</rules>"
+        "tooltip": "Dealing and receiving champion damage grants you @StacksPerHit@ stack of <keyword>Juggernauting</keyword> for @Stack_Duration@ seconds. For every @Stacks_Max@ stacks of <keyword>Juggernauting</keyword> you gain <attention>@Calc_AF@ Adaptive Force</attention>, <scaleArmor>@Calc_Defenses@ Armor</scaleArmor>, <scaleMR>@Calc_Defenses@ Magic Resist</scaleMR>, <attention>@Calc_Size@ Size</attention>, and <status>@Calc_Tenacity@ Tenacity</status>.<br><br><rules>Stacks fall off faster the more you have.<br>Maximum Juggernauting Level: @f1.0@</rules>"
       },
       "effectTextByLocale": {
         "en": {
           "desc": "Gain stacks when taking or dealing damage. For every @Stacks_Max@ stacks, gain <scaleAF>Adaptive Force</scaleAF>, <scaleArmor>Armor</scaleArmor>, <scaleMR>Magic Resist</scaleMR>, <attention>Size</attention>, and <status>Tenacity</status>.",
-          "tooltip": "Dealing and receiving champion damage grants you a stack of <keyword>Juggernauting</keyword> for @Stack_Duration@ seconds. For every @Stacks_Max@ stacks of <keyword>Juggernauting</keyword> you gain <attention>@Calc_AF@ Adaptive Force</attention>, <scaleArmor>@Calc_Defenses@ Armor</scaleArmor>, <scaleMR>@Calc_Defenses@ Magic Resist</scaleMR>, <attention>@Calc_Size@ Size</attention>, and <status>@Calc_Tenacity@ Tenacity</status>.<br><br><rules>Stacks fall off faster the more you have.<br>Maximum Juggernauting Level: @f1.0@</rules>"
+          "tooltip": "Dealing and receiving champion damage grants you @StacksPerHit@ stack of <keyword>Juggernauting</keyword> for @Stack_Duration@ seconds. For every @Stacks_Max@ stacks of <keyword>Juggernauting</keyword> you gain <attention>@Calc_AF@ Adaptive Force</attention>, <scaleArmor>@Calc_Defenses@ Armor</scaleArmor>, <scaleMR>@Calc_Defenses@ Magic Resist</scaleMR>, <attention>@Calc_Size@ Size</attention>, and <status>@Calc_Tenacity@ Tenacity</status>.<br><br><rules>Stacks fall off faster the more you have.<br>Maximum Juggernauting Level: @f1.0@</rules>"
         },
         "zh_cn": {
           "desc": "在承受或造成伤害时获得层数。每@Stacks_Max@层，获得<scaleAF>适应之力</scaleAF>、<scaleArmor>护甲</scaleArmor>、<scaleMR>魔法抗性</scaleMR>、<attention>体型</attention>和<status>韧性</status>。",
-          "tooltip": "在造成或承受伤害时为你提供一层持续@Stack_Duration@秒的<keyword>战神附体</keyword>。每@Stacks_Max@层<keyword>战神附体</keyword>，你获得<attention>@Calc_AF@适应之力</attention>、<scaleArmor>@Calc_Defenses@护甲</scaleArmor>、<scaleMR>@Calc_Defenses@魔法抗性</scaleMR>、<attention>@Calc_Size@体型</attention>和<status>@Calc_Tenacity@韧性</status>。<br><br><rules>你拥有的层数越多，层数就衰减得越快。<br>最大战神附体等级：@f1.0@</rules>"
+          "tooltip": "在造成或承受英雄伤害时为你提供@StacksPerHit@层持续@Stack_Duration@秒的<keyword>战神附体</keyword>。每@Stacks_Max@层<keyword>战神附体</keyword>，你获得<attention>@Calc_AF@适应之力</attention>、<scaleArmor>@Calc_Defenses@护甲</scaleArmor>、<scaleMR>@Calc_Defenses@魔法抗性</scaleMR>、<attention>@Calc_Size@体型</attention>和<status>@Calc_Tenacity@韧性</status>。<br><br><rules>你拥有的层数越多，层数就衰减得越快。<br>最大战神附体等级：@f1.0@</rules>"
         },
         "zh_tw": {
           "desc": "受到或造成傷害時獲得層數。每累積@Stacks_Max@層，便獲得<scaleAF>適性之力</scaleAF>、<scaleArmor>物防</scaleArmor>、<scaleMR>魔防</scaleMR>、<attention>體型</attention>和<status>韌性</status>。",
-          "tooltip": "對敵方英雄造成傷害或自敵方英雄承受傷害時，會獲得一層<keyword>重型武裝</keyword>，持續@Stack_Duration@秒。每獲得@Stacks_Max@層<keyword>重型武裝</keyword>，你便會獲得<attention>@Calc_AF@適性之力</attention>、<scaleArmor>@Calc_Defenses@物防</scaleArmor>、<scaleMR>@Calc_Defenses@魔防</scaleMR>、<attention>@Calc_Size@體型</attention>和<status>@Calc_Tenacity@韌性</status>。<br><br><rules>層數越多，消散得越快。<br>重型武裝等級上限：@f1.0@</rules>"
+          "tooltip": "對敵方英雄造成傷害或自敵方英雄承受傷害時，會獲得@StacksPerHit@層<keyword>重型武裝</keyword>，持續@Stack_Duration@秒。每獲得@Stacks_Max@層<keyword>重型武裝</keyword>，你便會獲得<attention>@Calc_AF@適性之力</attention>、<scaleArmor>@Calc_Defenses@物防</scaleArmor>、<scaleMR>@Calc_Defenses@魔防</scaleMR>、<attention>@Calc_Size@體型</attention>和<status>@Calc_Tenacity@韌性</status>。<br><br><rules>層數越多，消散得越快。<br>重型武裝等級上限：@f1.0@</rules>"
         },
         "ja": {
           "desc": "ダメージを受けるかダメージを与えるとスタックを獲得する。@Stacks_Max@スタックごとに、<scaleAF>アダプティブフォース</scaleAF>、<scaleArmor>物理防御</scaleArmor>、<scaleMR>魔法防御</scaleMR>、<attention>サイズ</attention>、<status>行動妨害耐性</status>が増加する。",
-          "tooltip": "チャンピオンにダメージを与えるか、チャンピオンからダメージを受けると、@Stack_Duration@秒間、<keyword>ジャガーノート</keyword>のスタックを1獲得する。<keyword>ジャガーノート</keyword>のスタックが@Stacks_Max@たまるごとに、<attention>アダプティブフォースが@Calc_AF@</attention>、<scaleArmor>物理防御が@Calc_Defenses@</scaleArmor>、<scaleMR>魔法防御が@Calc_Defenses@</scaleMR>、<attention>サイズが@Calc_Size@</attention>、<status>行動妨害耐性が@Calc_Tenacity@</status>増加する。<br><br><rules>スタック数が多いほど、スタックの減少が早くなる。<br>最大ジャガーノートレベル: @f1.0@</rules>"
+          "tooltip": "チャンピオンにダメージを与えるか、チャンピオンからダメージを受けると、@Stack_Duration@秒間、<keyword>ジャガーノート</keyword>のスタックを@StacksPerHit@獲得する。<keyword>ジャガーノート</keyword>のスタックが@Stacks_Max@たまるごとに、<attention>アダプティブフォースが@Calc_AF@</attention>、<scaleArmor>物理防御が@Calc_Defenses@</scaleArmor>、<scaleMR>魔法防御が@Calc_Defenses@</scaleMR>、<attention>サイズが@Calc_Size@</attention>、<status>行動妨害耐性が@Calc_Tenacity@</status>増加する。<br><br><rules>スタック数が多いほど、スタックの減少が早くなる。<br>最大ジャガーノートレベル: @f1.0@</rules>"
         },
         "ko": {
           "desc": "피해를 받거나 입히면 중첩을 얻습니다. @Stacks_Max@중첩마다 <scaleAF>적응형 능력치</scaleAF>, <scaleArmor>방어력</scaleArmor>, <scaleMR>마법 저항력</scaleMR>, <attention>크기</attention>, <status>강인함</status>을 얻습니다.",
-          "tooltip": "챔피언에게 피해를 입히거나 받으면 @Stack_Duration@초 동안 <keyword>전쟁기계 출동</keyword> 중첩을 얻습니다. <keyword>전쟁기계 출동</keyword> @Stacks_Max@중첩마다 <attention>적응형 능력치를 @Calc_AF@</attention>, <scaleArmor>방어력을 @Calc_Defenses@</scaleArmor>, <scaleMR>마법 저항력을 @Calc_Defenses@</scaleMR>, <attention>크기를 @Calc_Size@</attention>, <status>강인함을 @Calc_Tenacity@</status> 얻습니다.<br><br><rules>중첩 수가 많을수록 중첩이 빠르게 사라집니다.<br>최대 전쟁기계 출동 레벨: @f1.0@</rules>"
+          "tooltip": "챔피언에게 피해를 입히거나 받으면 @Stack_Duration@초 동안 <keyword>전쟁기계 출동</keyword> @StacksPerHit@중첩을 얻습니다. <keyword>전쟁기계 출동</keyword> @Stacks_Max@중첩마다 <attention>적응형 능력치를 @Calc_AF@</attention>, <scaleArmor>방어력을 @Calc_Defenses@</scaleArmor>, <scaleMR>마법 저항력을 @Calc_Defenses@</scaleMR>, <attention>크기를 @Calc_Size@</attention>, <status>강인함을 @Calc_Tenacity@</status> 얻습니다.<br><br><rules>중첩 수가 많을수록 중첩이 빠르게 사라집니다.<br>최대 전쟁기계 출동 레벨: @f1.0@</rules>"
         }
       },
       "dataValues": {},
@@ -13329,7 +13331,7 @@
         },
         "zh_tw": {
           "desc": "每第4次普攻發射4枚飛彈，造成<magicDamage>魔法傷害</magicDamage>。{{ Item_Keyword_OnHit }}",
-          "tooltip": "每第4次普攻發射4枚飛彈，造成<magicDamage>@TOOLTIPONLYDamage@魔法傷害</magicDamage>。<br><br>傷害量：@f2@"
+          "tooltip": "每第4次普攻發射4枚飛彈，造成<magicDamage>@TOOLTIPONLYDamage@魔法傷害</magicDamage>。<br><br>造成傷害：@f2@"
         },
         "ja": {
           "desc": "通常攻撃4回ごとに、ミサイルを4発発射し、<magicDamage>魔法ダメージ</magicDamage>{{ Item_Keyword_OnHit }}を与える。",
@@ -13976,12 +13978,12 @@
           "tooltip": "Dealing Ability damage fires @NumberOfMissiles@ missiles at each enemy hit, each dealing up to <trueDamage>@MaxHealthDamageTooltip@% max Health true damage</trueDamage> based on distance traveled.<br><br>Damage Dealt: @f2@"
         },
         "zh_cn": {
-          "desc": "造成技能伤害会对其发射@NumberOfMissiles@个飞弹，每个造成基于飞行距离的<trueDamage>百分比最大生命值的真实伤害</trueDamage>。",
+          "desc": "造成技能伤害会发射@NumberOfMissiles@个飞弹，每个造成基于飞行距离的<trueDamage>百分比最大生命值的真实伤害</trueDamage>。",
           "tooltip": "造成技能伤害会对命中的每个敌人发射@NumberOfMissiles@个飞弹，每个造成基于飞行距离的<trueDamage>@MaxHealthDamageTooltip@%最大生命值的真实伤害</trueDamage>。<br><br>已造成的伤害：@f2@"
         },
         "zh_tw": {
           "desc": "造成技能傷害會對目標發射@NumberOfMissiles@枚飛彈，每一枚飛彈會根據飛行距離造成<trueDamage>百分比最大生命的真實傷害</trueDamage>。",
-          "tooltip": "造成技能傷害會對命中的敵軍發射@NumberOfMissiles@枚飛彈，每一枚飛彈會根據飛行距離造成最高<trueDamage>@MaxHealthDamageTooltip@%最大生命的真實傷害</trueDamage>。<br><br>傷害量：@f2@"
+          "tooltip": "造成技能傷害會對命中的敵軍發射@NumberOfMissiles@枚飛彈，每一枚飛彈會根據飛行距離造成最高<trueDamage>@MaxHealthDamageTooltip@%最大生命的真實傷害</trueDamage>。<br><br>造成傷害：@f2@"
         },
         "ja": {
           "desc": "スキルでダメージを与えると、@NumberOfMissiles@発のミサイルが発射され、それぞれが飛行距離に応じて<trueDamage>最大体力の一定割合の確定ダメージ</trueDamage>を与える。",
@@ -17581,8 +17583,8 @@
           "tooltip": "<font color='#F0C200'>QUEST:</font> Possess Heartsteel with @StackThreshold@+ stacks.<br><br>REWARD: Multiply your Heartsteel stacks by @StackMultiplication@."
         },
         "zh_cn": {
-          "desc": "<font color='#F0C200'>任务：</font>持有【心之钢】且层数在@StackThreshold@层或以上。<br><br>奖励：将你的【心之钢】层数乘以@StackMultiplication@。",
-          "tooltip": "<font color='#F0C200'>任务：</font>持有【心之钢】且层数在@StackThreshold@层或以上。<br><br>奖励：将你的【心之钢】层数乘以@StackMultiplication@。"
+          "desc": "<font color='#F0C200'>任务：</font>需求：持有【心之钢】且层数在@StackThreshold@层或以上。<br><br>奖励：将你的心之钢层数乘以@StackMultiplication@。",
+          "tooltip": "<font color='#F0C200'>任务：</font>需求：持有【心之钢】且层数在@StackThreshold@层或以上。<br><br>奖励：将你的心之钢层数乘以@StackMultiplication@。"
         },
         "zh_tw": {
           "desc": "<font color='#F0C200'>任務：</font>擁有@StackThreshold@層以上的雄心之鋼。<br><br>獎勵：雄心之鋼堆層乘以@StackMultiplication@倍。",
@@ -17593,8 +17595,8 @@
           "tooltip": "<font color='#F0C200'>クエスト:</font> @StackThreshold@スタック以上の「心の鋼」を所有する。<br><br>報酬: 「心の鋼」のスタックが@StackMultiplication@倍になる。"
         },
         "ko": {
-          "desc": "<font color='#F0C200'>퀘스트:</font> 효과가 @StackThreshold@중첩 이상 적용된 강철심장을 보유해야 합니다.<br><br>보상: 강철심장 중첩이 @StackMultiplication@배가 됩니다.",
-          "tooltip": "<font color='#F0C200'>퀘스트:</font> 효과가 @StackThreshold@중첩 이상 적용된 강철심장을 보유해야 합니다.<br><br>보상: 강철심장 중첩이 @StackMultiplication@배가 됩니다."
+          "desc": "<font color='#F0C200'>퀘스트:</font> @StackThreshold@중첩 이상 적용된 강철심장을 보유해야 합니다.<br><br>보상: 강철심장 중첩이 @StackMultiplication@배가 됩니다.",
+          "tooltip": "<font color='#F0C200'>퀘스트:</font> @StackThreshold@중첩 이상 적용된 강철심장을 보유해야 합니다.<br><br>보상: 강철심장 중첩이 @StackMultiplication@배가 됩니다."
         }
       },
       "dataValues": {
@@ -17736,7 +17738,7 @@
           "tooltip": "{{Kiwi_Quest_UrfsChampion_Summary}}<br><br>Takedowns: @f1@"
         },
         "zh_cn": {
-          "desc": "<font color='#F0C200'>任务：</font>参与击杀@QuestRequirement@次。<br><br>奖励：金铲铲",
+          "desc": "<font color='#F0C200'>任务：</font>需求：参与击杀@QuestRequirement@次。<br><br>奖励：【金铲铲】",
           "tooltip": "{{Kiwi_Quest_UrfsChampion_Summary}}<br><br>参与击杀：@f1@"
         },
         "zh_tw": {
@@ -17890,7 +17892,7 @@
           "tooltip": "立即獲得一個巴米灰燼。<br><br>條件：持有<keywordMajor>日炎聖盾</keywordMajor>和<keywordMajor>虛偽光彩</keywordMajor>。<br><br>獎勵：將<keywordMajor>日炎聖盾</keywordMajor>和<keywordMajor>虛偽光彩</keywordMajor>合成為<keywordMajor>虛空獻祭</keywordMajor>。"
         },
         "ja": {
-          "desc": "即時: 「バミ シンダー」を1個獲得する。<br><br><font color='#F0C200'>クエスト:</font> <keywordMajor>「サンファイア イージス」</keywordMajor>と<keywordMajor>「ホロウ レディアンス」</keywordMajor>を所持する。<br><br><font color='#F0C200'>報酬:</font> これらのアイテムが組み合わさって<keywordMajor>「ヴォイドの猛火」</keywordMajor>になる。",
+          "desc": "即時: 「バミ シンダー」を1個獲得する。<br><br><font color='#F0C200'>クエスト:</font> <keywordMajor>サンファイア イージス</keywordMajor>と<keywordMajor>ホロウ レディアンス</keywordMajor>を所持する。<br><br><font color='#F0C200'>報酬:</font> これらのアイテムが組み合わさって<keywordMajor>ヴォイドの猛火</keywordMajor>になる。",
           "tooltip": "即時: 「バミ シンダー」を1個獲得する。<br><br>条件: <keywordMajor>「サンファイア イージス」</keywordMajor>と<keywordMajor>「ホロウ レディアンス」</keywordMajor>を所持する。<br><br>報酬: <keywordMajor>「サンファイア イージス」</keywordMajor>と<keywordMajor>「ホロウ レディアンス」</keywordMajor>が組み合わさって<keywordMajor>「ヴォイドの猛火」</keywordMajor>になる。"
         },
         "ko": {
@@ -18128,7 +18130,7 @@
           "tooltip": "{{Kiwi_Augment_Vanguard_Desc}}"
         },
         "zh_tw": {
-          "desc": "使用{{SpellName}}時，朝著游標衝刺。",
+          "desc": "使用「{{SpellName}}」時，朝著游標衝刺。",
           "tooltip": "{{Kiwi_Augment_Vanguard_Desc}}"
         },
         "ja": {
@@ -18243,10 +18245,10 @@
         },
         "zh_cn": {
           "desc": "使用【{{SpellName}}】技能时回复<healing>生命值</healing>。",
-          "tooltip": "使用【{{SpellName}}】技能时回复<healing>@f1@生命值</healing><br><br>已获得的总治疗量：@f2@<br><rules>治疗量等同于@HealAmount@，对于冷却时间较长的技能，该数值还会提升至多至@BonusPercentMax*100@%。</rules>"
+          "tooltip": "使用【{{SpellName}}】技能时回复<healing>@f1@生命值</healing><br><br>已获得的总治疗量：@f2@<br><rules>治疗量等同于@HealAmount@，对于冷却时间较长的技能，该数值还会提升至@BonusPercentMax*100@%。</rules>"
         },
         "zh_tw": {
-          "desc": "使用{{SpellName}}可回復<healing>生命</healing>。",
+          "desc": "使用「{{SpellName}}」可回復<healing>生命</healing>。",
           "tooltip": "使用{{SpellName}}可回復<healing>@f1@生命</healing><br><br>總治療量：@f2@<br><rules>治療量等同於@HealAmount@，冷卻時間較長的技能最多可提升@BonusPercentMax*100@%。</rules>"
         },
         "ja": {
@@ -18254,7 +18256,7 @@
           "tooltip": "{{SpellName}}を使用すると<healing>体力が@f1@</healing>回復する。<br><br>回復した体力の合計: @f2@<br><rules>回復量は@HealAmount@と同等で、クールダウンの長いスキルは効果が最大@BonusPercentMax*100@%増加する。</rules>"
         },
         "ko": {
-          "desc": "{{SpellName}} 사용 시 <healing>체력</healing>을 회복합니다.",
+          "desc": "{{SpellName}} 스킬 사용 시 <healing>체력</healing>을 회복합니다.",
           "tooltip": "{{SpellName}} 사용 시 <healing>@f1@의 체력</healing>을 회복합니다.<br><br>체력 회복량: 총 @f2@<br><rules>@HealAmount@만큼 체력을 회복하며 스킬 재사용 대기시간이 길수록 @BonusPercentMax*100@%까지 증가합니다.</rules>"
         }
       },
@@ -18947,20 +18949,20 @@
           "tooltip": "Gain @RangeIncrease@ Attack Range."
         },
         "zh_cn": {
-          "desc": "获得@RangeIncrease@攻击距离。",
-          "tooltip": "获得@RangeIncrease@攻击距离。"
+          "desc": "获得@MeleeRangeIncrease@攻击距离，如果你是远程英雄则降低至@RangedRangeIncrease@攻击距离。",
+          "tooltip": "获得@MeleeRangeIncrease@攻击距离，如果你是远程英雄则降低至@RangedRangeIncrease@攻击距离。"
         },
         "zh_tw": {
-          "desc": "增加@RangeIncrease@攻擊距離。",
-          "tooltip": "增加@RangeIncrease@攻擊距離。"
+          "desc": "增加@MeleeRangeIncrease@攻擊距離，遠攻英雄則減至只增加@RangedRangeIncrease@攻擊距離。",
+          "tooltip": "增加@MeleeRangeIncrease@攻擊距離，遠攻英雄則減至只增加@RangedRangeIncrease@攻擊距離。"
         },
         "ja": {
-          "desc": "射程距離が@RangeIncrease@増加する。",
-          "tooltip": "射程距離が@RangeIncrease@増加する。"
+          "desc": "射程距離が@MeleeRangeIncrease@(遠隔攻撃チャンピオンの場合は@RangedRangeIncrease@)増加する。",
+          "tooltip": "射程距離が@MeleeRangeIncrease@(遠隔攻撃チャンピオンの場合は@RangedRangeIncrease@)増加する。"
         },
         "ko": {
-          "desc": "공격 사거리가 @RangeIncrease@ 증가합니다.",
-          "tooltip": "공격 사거리가 @RangeIncrease@ 증가합니다."
+          "desc": "공격 사거리가 @MeleeRangeIncrease@ 증가합니다. (원거리 챔피언은 @RangedRangeIncrease@만 증가)",
+          "tooltip": "공격 사거리가 @MeleeRangeIncrease@ 증가합니다. (원거리 챔피언은 @RangedRangeIncrease@만 증가)"
         }
       },
       "dataValues": {},
@@ -19060,20 +19062,20 @@
           "tooltip": "Gain @RangeIncrease@ Attack Range."
         },
         "zh_cn": {
-          "desc": "获得@RangeIncrease@攻击距离。",
-          "tooltip": "获得@RangeIncrease@攻击距离。"
+          "desc": "获得@MeleeRangeIncrease@攻击距离，如果你是远程英雄则降低至@RangedRangeIncrease@攻击距离。",
+          "tooltip": "获得@MeleeRangeIncrease@攻击距离，如果你是远程英雄则降低至@RangedRangeIncrease@攻击距离。"
         },
         "zh_tw": {
-          "desc": "增加@RangeIncrease@攻擊距離。",
-          "tooltip": "增加@RangeIncrease@攻擊距離。"
+          "desc": "增加@MeleeRangeIncrease@攻擊距離，遠程英雄則減至@RangedRangeIncrease@。",
+          "tooltip": "增加@MeleeRangeIncrease@攻擊距離，遠程英雄則減至@RangedRangeIncrease@。"
         },
         "ja": {
-          "desc": "射程距離が@RangeIncrease@増加する。",
-          "tooltip": "射程距離が@RangeIncrease@増加する。"
+          "desc": "射程距離が@MeleeRangeIncrease@(遠隔攻撃チャンピオンの場合は@RangedRangeIncrease@)増加する。",
+          "tooltip": "射程距離が@MeleeRangeIncrease@(遠隔攻撃チャンピオンの場合は@RangedRangeIncrease@)増加する。"
         },
         "ko": {
-          "desc": "공격 사거리가 @RangeIncrease@ 증가합니다.",
-          "tooltip": "공격 사거리가 @RangeIncrease@ 증가합니다."
+          "desc": "공격 사거리가 @MeleeRangeIncrease@ 증가합니다. (원거리 챔피언은 @RangedRangeIncrease@만 증가)",
+          "tooltip": "공격 사거리가 @MeleeRangeIncrease@ 증가합니다. (원거리 챔피언은 @RangedRangeIncrease@만 증가)"
         }
       },
       "dataValues": {},
@@ -19987,8 +19989,8 @@
           "tooltip": "アルティメット以外のスキルで敵を<keywordMajor>スナイプ</keywordMajor>すると、そのスキルのクールダウンが@ReducedCooldownPercent*100@%短縮される(継続的に効果を与えるスキルは@PeriodicReductionAmount*100@%)。<br><br><rules><keywordMajor>スナイプ</keywordMajor> - @SnipeDistance@以上離れた距離から敵にダメージを与える</rules><br><br>"
         },
         "ko": {
-          "desc": "기본 스킬로 적을 <keywordMajor>저격</keywordMajor>하면 해당 스킬의 재사용 대기시간이 @ReducedCooldownPercent*100@% 반환됩니다. (지속 스킬의 경우 @PeriodicReductionAmount*100@%)",
-          "tooltip": "기본 스킬로 적을 <keywordMajor>저격</keywordMajor>하면 해당 스킬의 재사용 대기시간이 @ReducedCooldownPercent*100@% 반환됩니다. (지속 스킬의 경우 @PeriodicReductionAmount*100@%)<br><br><rules><keywordMajor>저격</keywordMajor> - @SnipeDistance@ 거리 이상 떨어진 적에게 피해 입히기</rules><br><br>"
+          "desc": "기본 스킬로 적을 <keywordMajor>저격</keywordMajor>하면 해당 스킬 재사용 대기시간의 @ReducedCooldownPercent*100@%를 돌려받습니다. (지속 스킬의 경우 @PeriodicReductionAmount*100@%)",
+          "tooltip": "기본 스킬로 적을 <keywordMajor>저격</keywordMajor>하면 해당 스킬 재사용 대기시간의 @ReducedCooldownPercent*100@%를 돌려받습니다. (지속 스킬의 경우 @PeriodicReductionAmount*100@%)<br><br><rules><keywordMajor>저격</keywordMajor> - @SnipeDistance@ 거리 이상 떨어진 적에게 피해 입히기</rules><br><br>"
         }
       },
       "dataValues": {
@@ -21217,7 +21219,7 @@
             "spiritbomb"
           ],
           "keys": [
-            "kiwi_augment_spiritbomb_name",
+            "kiwi_aram_spiritbomb_name",
             "kiwi_augment_spiritbomb_summary",
             "kiwi_augment_spiritbomb_tooltip"
           ],
@@ -21253,11 +21255,11 @@
         },
         "zh_cn": {
           "desc": "为友方英雄提供<healing>治疗</healing>和<shield>护盾</shield>时会为你积攒一颗【灵魄炸弹】。在满层时，投掷该炸弹至<scaleHealth>生命值最低的那个友军</scaleHealth>，从而对其和附近友军们提供<healing>治疗</healing>和<shield>护盾</shield>。",
-          "tooltip": "提供<healing>治疗</healing>和<shield>护盾</shield>时会为你积攒一颗<keywordMajor>灵魄炸弹</keywordMajor>。在满层时，投掷<keywordMajor>灵魄炸弹</keywordMajor>至你<scaleHealth>生命值最低的那个友军</scaleHealth>。在它抵达目标之后，它会<healing>治疗附近友军们各自的@Calc_Heal@已损失生命值</healing>并为他们提供持续@Shield_Duration@秒的<shield>@Calc_Shield@当前生命值的护盾值</shield>。<br><br><rules>已投掷的灵魄炸弹数量：@f1.0@<br>治疗：@f2.0@<br>护盾：@f3.0@</rules>"
+          "tooltip": "提供<healing>治疗</healing>和<shield>护盾</shield>时会为你积攒一颗<keywordMajor>灵魄炸弹</keywordMajor>。在满层时，投掷该<keywordMajor>灵魄炸弹</keywordMajor>至你<scaleHealth>生命值最低的那个友军</scaleHealth>。在接触到该目标后，它会<healing>治疗附近友军们各自的@Calc_Heal@已损失生命值</healing>并为他们提供持续@Shield_Duration@秒的<shield>@Calc_Shield@当前生命值的护盾值</shield>。<br><br><rules>已投掷的灵魄炸弹数量：@f1.0@<br>治疗：@f2.0@<br>护盾：@f3.0@</rules>"
         },
         "zh_tw": {
           "desc": "對友方英雄進行<healing>治療</healing>和<shield>護盾</shield>會累積靈魂炸彈。滿層時，將該炸彈丟到<scaleHealth>生命最低的友軍</scaleHealth>身上，為其及附近友軍提供<healing>治療</healing>並<shield>護盾</shield>。",
-          "tooltip": "<healing>治療</healing>和<shield>護盾</shield>會累積<keywordMajor>活力炸彈</keywordMajor>。滿層時，將<keywordMajor>活力炸彈</keywordMajor>拋向<scaleHealth>生命最低的友軍</scaleHealth>。接觸目標後，<healing>為附近的友軍恢復其已損失生命的@Calc_Heal@</healing>，並賦予其一道<shield>當前生命值@Calc_Shield@的護盾</shield>，持續@Shield_Duration@秒。<br><br><rules>已投擲的活力炸彈：@f1.0@<br>治療量：@f2.0@<br>護盾量：@f3.0@</rules>"
+          "tooltip": "<healing>治療</healing>和<shield>護盾</shield>會累積<keywordMajor>靈魂炸彈</keywordMajor>。滿層時，將<keywordMajor>靈魂炸彈</keywordMajor>拋向<scaleHealth>生命最低的友軍</scaleHealth>。接觸目標後，<healing>為附近的友軍恢復其已損失生命的@Calc_Heal@</healing>，並賦予其一道<shield>相當於@Calc_Shield@目前生命的護盾</shield>，持續@Shield_Duration@秒。<br><br><rules>已投擲的靈魂炸彈：@f1.0@<br>治療量：@f2.0@<br>護盾量：@f3.0@</rules>"
         },
         "ja": {
           "desc": "味方チャンピオンに<healing>体力回復効果</healing>や<shield>シールド</shield>を付与すると、スピリットボムがチャージされる。最大スタック時、<scaleHealth>体力が最も低い味方</scaleHealth>にボムを投げて、その味方と周囲の味方の体力を<healing>回復</healing>して<shield>シールド</shield>を付与する。",
@@ -21265,7 +21267,7 @@
         },
         "ko": {
           "desc": "아군 챔피언의 <healing>체력을 회복</healing>시키거나 <shield>보호막을 씌우면</shield> 영혼 폭탄이 중첩됩니다. 최대 중첩 시 <scaleHealth>체력이 가장 낮은 아군</scaleHealth>에게 폭탄을 던져, 해당 아군 및 주변 아군의 <healing>체력을 회복</healing>시키고 <shield>보호막</shield>을 부여합니다.",
-          "tooltip": "<healing>체력을 회복</healing>시키거나 <shield>보호막을 씌우면</shield> <keywordMajor>영혼 폭탄</keywordMajor>이 중첩됩니다. 최대 중첩 시 <scaleHealth>체력이 가장 낮은 아군</scaleHealth>에게 <keywordMajor>영혼 폭탄</keywordMajor>을 던집니다. 폭탄에 대상에게 도달하면 <healing>주변 아군 체력을 잃은 체력의 @Calc_Heal@만큼 회복</healing>시키고 @Shield_Duration@초 동안 <shield>현재 체력의 @Calc_Shield@에 해당하는 보호막</shield>을 부여합니다.<br><br><rules>던진 영혼 폭탄: @f1.0@<br>체력 회복량: @f2.0@<br>보호막 흡수량: @f3.0@</rules>"
+          "tooltip": "<healing>체력을 회복</healing>시키거나 <shield>보호막을 씌우면</shield> <keywordMajor>영혼 폭탄</keywordMajor>이 중첩됩니다. 최대 중첩 시 <scaleHealth>체력이 가장 낮은 아군</scaleHealth>에게 <keywordMajor>영혼 폭탄</keywordMajor>을 던집니다. 폭탄이 대상에게 도달하면 <healing>주변 아군 체력을 잃은 체력의 @Calc_Heal@만큼 회복</healing>시키고 @Shield_Duration@초 동안 <shield>현재 체력의 @Calc_Shield@에 해당하는 보호막</shield>을 부여합니다.<br><br><rules>던진 영혼 폭탄: @f1.0@<br>체력 회복량: @f2.0@<br>보호막 흡수량: @f3.0@</rules>"
         }
       },
       "dataValues": {},
@@ -21274,13 +21276,13 @@
       "provenance": {
         "definition": "cdragon",
         "augmentId": "cdragon:cherry-augments.augmentNameId",
-        "name": "cdragon:stringtable:kiwi_augment_spiritbomb_name",
+        "name": "cdragon:stringtable:kiwi_aram_spiritbomb_name",
         "names": {
-          "en": "cdragon:stringtable:kiwi_augment_spiritbomb_name",
-          "zh_cn": "cdragon:stringtable:kiwi_augment_spiritbomb_name",
-          "zh_tw": "cdragon:stringtable:kiwi_augment_spiritbomb_name",
-          "ja": "cdragon:stringtable:kiwi_augment_spiritbomb_name",
-          "ko": "cdragon:stringtable:kiwi_augment_spiritbomb_name"
+          "en": "cdragon:stringtable:kiwi_aram_spiritbomb_name",
+          "zh_cn": "cdragon:stringtable:kiwi_aram_spiritbomb_name",
+          "zh_tw": "cdragon:stringtable:kiwi_aram_spiritbomb_name",
+          "ja": "cdragon:stringtable:kiwi_aram_spiritbomb_name",
+          "ko": "cdragon:stringtable:kiwi_aram_spiritbomb_name"
         },
         "rarity": "cdragon:cherry-augments.rarity",
         "icon": {
@@ -25889,7 +25891,7 @@
         },
         "zh_tw": {
           "desc": "當你朝<scaleHealing>生命較低</scaleHealing>的友軍移動時，會獲得<speed>跑速</speed>。目標生命越低，你的<healing>治療</healing>和<shield>護盾</shield>效果越強。",
-          "tooltip": "根據附近友軍<scaleHealth>損失的生命</scaleHealth>，獲得最多<speed>@Calc_Move_Speed_Max@跑速</speed>加成。你的<healing>治療</healing>和<shield>護盾</shield>效果也會根據<scaleHealth>目標失去的生命</scaleHealth>提升，最高可達@Calc_HS_Amp_Max@。<br><br><rules>額外治療量：@f1.0@<br>額外護盾量：@f2.0@</rules>"
+          "tooltip": "根據附近友軍<scaleHealth>已損失生命</scaleHealth>，獲得最多<speed>@Calc_Move_Speed_Max@跑速</speed>加成。你的<healing>治療</healing>和<shield>護盾</shield>效果也會根據<scaleHealth>目標已損失生命</scaleHealth>提升，最高可達@Calc_HS_Amp_Max@。<br><br><rules>額外治療量：@f1.0@<br>額外護盾量：@f2.0@</rules>"
         },
         "ja": {
           "desc": "<scaleHealing>体力が低下している</scaleHealing>味方に向かって移動する際、<speed>移動速度</speed>が増加する。対象の体力が低いほど、<healing>回復</healing>効果と<shield>シールド</shield>効果が大きくなる。",
@@ -26508,7 +26510,7 @@
         },
         "zh_cn": {
           "desc": "在参与击杀敌方英雄后，该英雄会在附近掉落多枚硬币，你和友军可以收集它们。每枚硬币价值<gold>@GoldPerCoin@金币</gold>。",
-          "tooltip": "在参与击杀敌方英雄后，该英雄会在附近掉落@Calc_Max_Coins_To_Drop@枚硬币，你和友军可以收集它们。每枚硬币价值<gold>@GoldPerCoin@金币</gold>。<br><br><rules>@f6@位好心人们“自愿”捐出了总共@f5@枚硬币，你的队伍已经获得了@f3@金币，其中@f4@金币由你自己拾取。 </rules>"
+          "tooltip": "在参与击杀敌方英雄后，该英雄会在附近掉落@Calc_Max_Coins_To_Drop@枚硬币，你和友军可以收集它们。每枚硬币价值<gold>@GoldPerCoin@金币</gold>。<br><br><rules>@f6@位好心人们“自愿”捐出了总共@f5@枚硬币，你的队伍已经获得了@f3@金币，其中@f4@金币由你自己拾取。</rules>"
         },
         "zh_tw": {
           "desc": "參與擊殺敵方英雄時，敵方英雄會在附近掉落金幣，供你和隊友撿取。每枚金幣值<gold>@GoldPerCoin@金錢</gold>。",
@@ -26916,7 +26918,7 @@
         },
         "ko": {
           "desc": "{{SpellName}} 스킬을 사용하면 마우스 커서 위치로 분신을 보내고 스킬을 재사용합니다.",
-          "tooltip": "{{SpellName}} 스킬을 사용하면 마우스 커서 위치로 보냅니다. 분신은 @DelayTime@초 후 스킬을 다시 사용합니다."
+          "tooltip": "{{SpellName}} 스킬을 사용하면 마우스 커서 위치로 스킬의 분신을 보내고, @DelayTime@초 후 스킬을 다시 사용합니다."
         }
       },
       "dataValues": {},
@@ -27467,7 +27469,7 @@
       "names": {
         "en": "BONK!",
         "zh_cn": "邦！",
-        "zh_tw": "一棒入魂！",
+        "zh_tw": "當頭棒喝！",
         "ja": "ボカッ！",
         "ko": "꽁!"
       },
@@ -27491,8 +27493,8 @@
           "tooltip": "被【{{SpellName}}】技能强化的攻击或技能会对目标和附近的敌人们造成额外的@DamageMultiplier*100@%伤害。<br><br>被“邦”的额外英雄数量：@f1@"
         },
         "zh_tw": {
-          "desc": "以{{SpellName}}強化的普攻與技能，會對目標與鄰近敵軍造成額外傷害。",
-          "tooltip": "以{{SpellName}}強化的普攻和技能，會對目標及鄰近敵軍造成額外@DamageMultiplier*100@%傷害。<br><br>遭「當頭棒喝」的額外英雄數：@f1@"
+          "desc": "以「{{SpellName}}」強化的普攻與技能，會對目標與鄰近敵軍造成額外傷害。",
+          "tooltip": "以「{{SpellName}}」強化的普攻和技能，會對目標及鄰近敵軍造成額外@DamageMultiplier*100@%傷害。<br><br>遭「當頭棒喝」的額外英雄數：@f1@"
         },
         "ja": {
           "desc": "{{SpellName}}によって強化された通常攻撃とスキルが、対象と周囲の敵に追加ダメージを与える。",
@@ -27606,7 +27608,7 @@
         },
         "zh_cn": {
           "desc": "在进入<keyword>草丛</keyword>后，多造成<attention>@DamageAmplification*100@%</attention>伤害，持续<attention>@BuffDuration@</attention>秒。留在<keyword>草丛</keyword>中会刷新这个效果。",
-          "tooltip": "进入<keyword>草丛</keyword>会提供持续@BuffDuration@秒的<spellName>草丛能量</spellName>。在<spellName>草丛能量</spellName>处于激活状态时，你多造成@DamageAmplification*100@%伤害。<br><br>已造成的伤害：<attention>@f1@</attention><br><br><rules>待在草丛中会刷新【草丛能量】。</rules>"
+          "tooltip": "进入<keyword>草丛</keyword>时提供持续@BuffDuration@秒的<spellName>草丛能量</spellName>。在<spellName>草丛能量</spellName>处于激活状态时，你多造成@DamageAmplification*100@%伤害。<br><br>已造成的伤害：<attention>@f1@</attention><br><br><rules>待在草丛中会刷新【草丛能量】。</rules>"
         },
         "zh_tw": {
           "desc": "進入<keyword>草叢</keyword>後，可造成額外<attention>@DamageAmplification*100@%</attention>傷害，持續<attention>@BuffDuration@</attention>秒。待在<keyword>草叢</keyword>中可重置效果。",
@@ -27614,7 +27616,7 @@
         },
         "ja": {
           "desc": "<keyword>茂み</keyword>に入ると<attention>@BuffDuration@</attention>秒間、与えるダメージが<attention>@DamageAmplification*100@%</attention>増加する。<keyword>茂み</keyword>に留まっていると効果がリフレッシュされる。",
-          "tooltip": "<keyword>茂み</keyword>に入ると@BuffDuration@秒間、<spellName>「茂みの力」</spellName>を獲得する。<spellName>「茂みの力」</spellName>が発動中は、与えるダメージが@DamageAmplification*100@%増加する。<br><br>与えたダメージ量: <attention>@f1@</attention><br><br><rules>茂みの中にいると「茂みの力」がリフレッシュされる。</rules>"
+          "tooltip": "<keyword>茂み</keyword>に入ると@BuffDuration@秒間、<spellName>「茂みの力」</spellName>を獲得する。<spellName>茂みの力</spellName>が発動中は、与えるダメージが@DamageAmplification*100@%増加する。<br><br>与えたダメージ量: <attention>@f1@</attention><br><br><rules>茂みの中にいると「茂みの力」がリフレッシュされる。</rules>"
         },
         "ko": {
           "desc": "<keyword>수풀</keyword>에 들어간 후 <attention>@BuffDuration@</attention>초 동안 피해량이 <attention>@DamageAmplification*100@%</attention> 증가합니다. <keyword>수풀</keyword>에 머무르면 효과가 초기화됩니다.",
@@ -27732,7 +27734,7 @@
         },
         "ja": {
           "desc": "敵にバーストダメージを与えると<keyword>歯</keyword>がドロップする。<keyword>歯</keyword>を拾うと、恒久的に<scaleLethality>脅威</scaleLethality>と<magicPen>魔法防御貫通</magicPen>を獲得する。",
-          "tooltip": "<attention>@BurstDurationCheck@</attention>秒以内に敵チャンピオンの体力の<attention>@BurstRequirement@</attention>を超えるダメージを与えると、その敵は<keyword>歯</keyword>を1本落とす。<br><br><attention>@f1@</attention>本の<keyword>歯</keyword>のコレクションが、現在<scaleLethality>@LethalityPerTooth@の脅威</scaleLethality>と<magicPen>@MPenPerTooth@の魔法防御貫通</magicPen>を付与している。<br><br><rules>対象ごとにクールダウン@PerTargetCooldown@秒</rules>\\n"
+          "tooltip": "<attention>@BurstDurationCheck@</attention>秒以内に敵チャンピオンの体力の<attention>@BurstRequirement@</attention>を超えるダメージを与えると、その敵は<keyword>歯</keyword>を1本落とす。<br><br><attention>@f1@</attention>本の<keyword>歯</keyword>のコレクションが、現在<scaleLethality>@LethalityPerTooth@の脅威</scaleLethality>と<magicPen>@MPenPerTooth@の魔法防御貫通</magicPen>を付与している。<br><br><rules>対象ごとにクールダウン@PerTargetCooldown@秒</rules>"
         },
         "ko": {
           "desc": "적에게 폭발적 피해를 입히면 <keyword>이빨</keyword>을 떨어뜨립니다. <keyword>이빨</keyword>을 주우면 영구적으로 <scaleLethality>물리 관통력</scaleLethality>과 <magicPen>마법 관통력</magicPen>을 얻습니다.",
@@ -27844,7 +27846,7 @@
           "tooltip": "如果你用【{{SpellName}}】技能<status>击退</status>的一个英雄命中了另一个英雄，二者都会被<status>击飞</status>@ChampCollideKnockupDuration@秒并且受到<magicDamage>@EnemyHitDamage@魔法伤害</magicDamage>。如果敌方英雄们与地形产生碰撞，则会被<status>击飞</status>@MinKnockUpDuration@秒并受到额外<magicDamage>@WallCollisionDamage@伤害</magicDamage>。<br><br>被击飞的敌人数：@f1@<br>墙体命中次数：@f2@<br><br><rules>击飞时长和高度受益于你的技能的冷却时间。<br><rules>对于终极技能，该伤害值提升至@Ult_DamageAmp@。</rules></rules>"
         },
         "zh_tw": {
-          "desc": "如果目標被{{SpellName}}<status>擊退</status>時撞到另一位英雄，該英雄會被<status>擊飛</status>並受到<magicDamage>傷害</magicDamage>。如果撞擊地形，則延長<status>擊飛</status>時間並造成<magicDamage>額外傷害</magicDamage>。",
+          "desc": "如果目標被「{{SpellName}}」<status>擊退</status>時撞到另一位英雄，該英雄會被<status>擊飛</status>並受到<magicDamage>傷害</magicDamage>。如果撞擊地形，則延長<status>擊飛</status>時間並造成<magicDamage>額外傷害</magicDamage>。",
           "tooltip": "如果以{{SpellName}}<status>擊退</status>英雄時撞到另一名英雄，則兩人都會被<status>擊飛</status>@ChampCollideKnockupDuration@秒，並受到<magicDamage>@EnemyHitDamage@魔法傷害</magicDamage>。敵方英雄如果撞上地形，會被<status>擊飛</status>@MinKnockUpDuration@秒，並額外受到<magicDamage>@WallCollisionDamage@魔法傷害</magicDamage>。<br><br>擊飛敵軍數：@f1@<br>撞牆次數：@f2@<br><br><rules>擊飛時間與高度會隨著你的召喚師技能冷卻時間而提升。<br><rules>大絕傷害提升至@Ult_DamageAmp@。</rules></rules>"
         },
         "ja": {
@@ -28428,15 +28430,15 @@
         },
         "zh_cn": {
           "desc": "获得<spellName>当黑暗到来</spellName>召唤师技能。生成一个地带来将它其中的所有人传送到另一个位面。",
-          "tooltip": "获得召唤师技能<spellName>当黑暗到来</spellName>。<br><br><spellName>当黑暗到来</spellName>：发射一道灿烂之光到一个位置。它着陆时，区域内的所有活着的单位都将在接下来的<attention>@DimensionDuration@</attention>秒期间被送到一个不同的领域。<br><br>在你处于这个领域时，你获得：<br>%i:scaleHealth% <scaleHealth>@HealthIncrease@生命值</scaleHealth><br>%i:scaleAP% <scaleAP>@APIncrease@法术强度</scaleAP><br>%i:scaleAD% <scaleAD>@ADIncrease@攻击力</scaleAD><br>%i:scaleSize% <scaleSize>@SelfScaleIncrease@体型</scaleSize><br><br><rules>所有单位在该领域中都能自由地移动和行动，但不能以战略点(诸如防御塔或召唤水晶)为目标。<br><br><flavorText>“跟随你的光明……”——一个迷失的灵魂</flavorText></rules>"
+          "tooltip": "获得召唤师技能<spellName>当黑暗到来</spellName>。<br><br><spellName>当黑暗到来</spellName>：发射一道灿烂之光到一个位置。当它着陆时，区域内的所有活着的单位都将在接下来的<attention>@DimensionDuration@</attention>秒期间被送到一个不同的领域。<br><br>在你处于这个领域时，你获得：<br>%i:scaleHealth% <scaleHealth>@HealthIncrease@生命值</scaleHealth><br>%i:scaleAP% <scaleAP>@APIncrease@法术强度</scaleAP><br>%i:scaleAD% <scaleAD>@ADIncrease@攻击力</scaleAD><br>%i:scaleSize% <scaleSize>@SelfScaleIncrease@体型</scaleSize><br><br><rules>所有单位在该领域中都能自由地移动和行动，但不能以战略点(诸如防御塔或召唤水晶)为目标。<br><br><flavorText>“跟随你的光明……”——一个迷失的灵魂</flavorText></rules>"
         },
         "zh_tw": {
           "desc": "獲得召喚師技能「<spellName>黑暗時刻</spellName>」。創造一個區域，將其中所有人傳送到另一個次元。",
           "tooltip": "獲得召喚師技能「<spellName>黑暗時刻</spellName>」。<br><br>「<spellName>黑暗時刻</spellName>」：向指定位置發射一道璀璨光芒。光芒生效時，將範圍內所有存活單位傳送到另一個領域，持續<attention>@DimensionDuration@</attention>秒。<br><br>自身處於此領域時，獲得以下能力值：<br>%i:scaleHealth% <scaleHealth>@HealthIncrease@生命</scaleHealth><br>%i:scaleAP% <scaleAP>@APIncrease@魔攻</scaleAP><br>%i:scaleAD% <scaleAD>@ADIncrease@物攻</scaleAD><br>%i:scaleSize% <scaleSize>@SelfScaleIncrease@體型</scaleSize><br><br><rules>所有單位都能在該領域內自由移動和行動，但無法選取防禦塔或水晶兵營等目標。</rules><br><br><flavorText>「跟隨你內心的光芒……」——迷失靈魂</flavorText>"
         },
         "ja": {
-          "desc": "サモナースペルの<spellName>「闇の訪れ」</spellName>を獲得する。ゾーンを生成し、範囲内にいる全員を別次元に転送する。",
-          "tooltip": "サモナースペルの<spellName>「闇の訪れ」</spellName>を獲得する。<br><br><spellName>闇の訪れ</spellName>: 指定地点に輝く光を放つ。光が地面に届くと、<attention>@DimensionDuration@</attention>秒間、範囲内のすべての生存ユニットが異次元に転送される。<br><br>領域内にいる間、自身は以下のステータスが増加する:<br>%i:scaleHealth% <scaleHealth>体力+@HealthIncrease@</scaleHealth><br>%i:scaleAP% <scaleAP>魔力+@APIncrease@</scaleAP><br>%i:scaleAD% <scaleAD>攻撃力+@ADIncrease@</scaleAD><br>%i:scaleSize% <scaleSize>サイズ+@SelfScaleIncrease@</scaleSize><br><br><rules>領域内ではすべてのユニットが自由に動けるが、タワーやインヒビターなどのオブジェクトを対象指定できない。</rules><br><br><flavorText>「己が光を追え…」──迷える魂</flavorText>"
+          "desc": "サモナースペルの<spellName>闇の訪れ</spellName>を獲得する。ゾーンを生成し、範囲内にいる全員を別次元に転送する。",
+          "tooltip": "サモナースペルの<spellName>闇の訪れ</spellName>を獲得する。<br><br><spellName>闇の訪れ</spellName>: 指定地点に輝く光を放つ。光が地面に届くと、<attention>@DimensionDuration@</attention>秒間、範囲内のすべての生存ユニットが異次元に転送される。<br><br>領域内にいる間、自身は以下のステータスが増加する:<br>%i:scaleHealth% <scaleHealth>体力+@HealthIncrease@</scaleHealth><br>%i:scaleAP% <scaleAP>魔力+@APIncrease@</scaleAP><br>%i:scaleAD% <scaleAD>攻撃力+@ADIncrease@</scaleAD><br>%i:scaleSize% <scaleSize>サイズ+@SelfScaleIncrease@</scaleSize><br><br><rules>領域内ではすべてのユニットが自由に動けるが、タワーやインヒビターなどのオブジェクトを対象指定できない。</rules><br><br><flavorText>「己が光を追え…」──迷える魂</flavorText>"
         },
         "ko": {
           "desc": "<spellName>어둠이 드리우면</spellName> 소환사 주문을 얻습니다. 내부의 모든 대상을 다른 차원으로 이동시키는 영역을 생성합니다.",
@@ -29011,8 +29013,8 @@
           "tooltip": "来自【{{SpellName}}】技能的护盾变强至多@BonusRatioMax*100@%，受益于目标的已损失生命值。<br><br>额外护盾：@f1@<br><rules>在@MinHealthThreshold*100@%最大生命值时达到最大效能。</rules>"
         },
         "zh_tw": {
-          "desc": "{{SpellName}}賦予的護盾量增強，且會隨目標的已損失生命而提升。",
-          "tooltip": "{{SpellName}}的護盾量隨目標失去的生命而增強，最多可提升@BonusRatioMax*100@%。<br><br>額外護盾：@f1@<br><rules>在@MinHealthThreshold*100@%最大生命時獲得最大效益</rules>。"
+          "desc": "「{{SpellName}}」賦予的護盾量增強，且會隨目標的已損失生命而提升。",
+          "tooltip": "「{{SpellName}}」的護盾量隨目標已損失生命而增強，最多可提升@BonusRatioMax*100@%。<br><br>額外護盾：@f1@<br><rules>在@MinHealthThreshold*100@%最大生命時獲得最大效益</rules>。"
         },
         "ja": {
           "desc": "{{SpellName}}から付与されるシールドが強化され、対象の減少体力に応じて効果が増加する。",
@@ -29020,7 +29022,7 @@
         },
         "ko": {
           "desc": "{{SpellName}} 스킬로 부여되는 보호막이 더 강력해지며, 효과가 대상 잃은 체력에 비례합니다.",
-          "tooltip": "{{SpellName}} 스킬로 부여되는 보호막 효과가 대상 잃은 체력에 비례해 최대 @BonusRatioMax*100@% 더 강력해집니다.<br><br>추가 보호막: @f1@<br><rules>최대 체력의 @MinHealthThreshold*100@%일 때 가장 효과적입니다.</rules>"
+          "tooltip": "{{SpellName}} 스킬로 부여되는 보호막 효과가 대상 잃은 체력에 비례해 최대 @BonusRatioMax*100@% 더 강력해집니다.<br><br>추가 보호막: @f1@<br><rules>최대 체력의 @MinHealthThreshold*100@%일 때 가장 효과적입니다</rules>."
         }
       },
       "dataValues": {},
@@ -29584,7 +29586,7 @@
         },
         "zh_cn": {
           "desc": "在战斗状态下，<keywordMajor>自动施放</keywordMajor>一次环形斧头挥舞从而造成<physicalDamage>物理伤害</physicalDamage>。被斧刃命中的敌人们受到额外伤害并<healing>治疗</healing>你。",
-          "tooltip": "在战斗中每@Cooldown@秒<keywordMajor>自动施放</keywordMajor>一次环形斧头挥舞来造成<physicalDamage>物理伤害</physicalDamage>。对被斧刃命中的敌人们造成提升伤害(@FullDamage@)并<healing>治疗你@BaseHealPercent*100@%已损失生命值</healing>。被斧刃命中的每个敌人，都会将这个技能的冷却时间缩短10%，最小值为3秒。"
+          "tooltip": "在战斗中每@Cooldown@秒<keywordMajor>自动施放</keywordMajor>一次环形斧头挥舞来造成<physicalDamage>物理伤害</physicalDamage>。被斧刃命中的敌人们受到额外伤害(@FullDamage@)并<healing>治疗你@BaseHealPercent*100@%已损失生命值</healing>。用斧刃命中的每个敌人，都会将这个技能的冷却时间缩短10%，最小值为3秒。"
         },
         "zh_tw": {
           "desc": "戰鬥時，<keywordMajor>自動施放</keywordMajor>圓形斧擊，造成<physicalDamage>物理傷害</physicalDamage>。外圈的敵軍會受到額外傷害，並讓你<healing>回復生命</healing>。",
@@ -30058,7 +30060,7 @@
         },
         "zh_tw": {
           "desc": "死亡後幾秒內，鯊魚會撕咬所有鄰近敵軍。你在死亡後可以透過移動瞄準鯊魚攻擊。",
-          "tooltip": "死亡時變成<keyword>鯊魚誘餌</keyword>。只能移動，並<status>使鄰近敵軍減速@Slow*100@%</status>。幾秒後，一隻<keyword>鯊魚</keyword>現身，<status>擊飛</status>並撕咬所有鄰近敵軍，造成<magicDamage>@BaseDamageToApply@+@MissingHealthPercentDamage@已損失生命的魔法傷害</magicDamage>。<br><br>鯊魚吞噬敵方英雄次數：<attention>@f2.0@</attention>"
+          "tooltip": "死亡時變成<keyword>鯊魚誘餌</keyword>。只能移動，並<status>使鄰近敵軍緩速@Slow*100@%</status>。幾秒後，一隻<keyword>鯊魚</keyword>現身，<status>擊飛</status>並撕咬所有鄰近敵軍，造成<magicDamage>@BaseDamageToApply@+@MissingHealthPercentDamage@已損失生命的魔法傷害</magicDamage>。<br><br>鯊魚吞噬敵方英雄次數：<attention>@f2.0@</attention>"
         },
         "ja": {
           "desc": "デスしてから数秒後に、サメが周囲のすべての敵に噛みつく。デス後も移動してサメの攻撃の狙いを定めることができる。",
@@ -32151,8 +32153,8 @@
           "tooltip": "在你的【{{SpellName}}】技能持续期间获得@RangeIncrease@攻击距离和@ExtraAttackSpeed@<attackSpeed>攻击速度</attackSpeed>。"
         },
         "zh_tw": {
-          "desc": "在{{SpellName}}持續期間增加@RangeIncrease@攻擊距離和@ExtraAttackSpeed@<attackSpeed>攻速</attackSpeed>。",
-          "tooltip": "在{{SpellName}}持續期間增加@RangeIncrease@攻擊距離和@ExtraAttackSpeed@<attackSpeed>攻速</attackSpeed>。"
+          "desc": "在「{{SpellName}}」持續期間增加@RangeIncrease@攻擊距離和@ExtraAttackSpeed@<attackSpeed>攻速</attackSpeed>。",
+          "tooltip": "在「{{SpellName}}」持續期間增加@RangeIncrease@攻擊距離和@ExtraAttackSpeed@<attackSpeed>攻速</attackSpeed>。"
         },
         "ja": {
           "desc": "{{SpellName}}の効果時間中は、通常攻撃の射程が@RangeIncrease@、<attackSpeed>攻撃速度</attackSpeed>が@ExtraAttackSpeed@増加する。",
@@ -32477,7 +32479,7 @@
       "names": {
         "en": "Spell Split",
         "zh_cn": "咒语裂变",
-        "zh_tw": "法術迸裂",
+        "zh_tw": "法術逬裂",
         "ja": "スペルスプリット",
         "ko": "주문 분산"
       },
@@ -32501,8 +32503,8 @@
           "tooltip": "{{Kiwi_Missile_Split_Summary}} <br><br>额外命中的目标：@f1@<br><rules>敌人被同一技能命中时，承受伤害会减少。</rules>"
         },
         "zh_tw": {
-          "desc": "你的{{SpellName}}飛彈在命中、達到最遠距離或<recast>重施技能</recast>時會分裂成兩發。",
-          "tooltip": "{{Kiwi_Missile_Split_Summary}} <br><br>目標額外被命中：@f1@<br><rules>敵軍若被同一個技能命中多次，受到的傷害會降低。</rules>"
+          "desc": "你的「{{SpellName}}」飛彈在命中、達到最遠距離或<recast>重施技能</recast>時會分裂成兩發。",
+          "tooltip": "{{Kiwi_Missile_Split_Summary}}<br><br>目標額外被命中：@f1@<br><rules>敵軍若被同一個技能命中多次，受到的傷害會降低。</rules>"
         },
         "ja": {
           "desc": "自身の{{SpellName}}のミサイルが、命中時、最大射程到達時、<recast>再発動</recast>時に2つに分裂する。",
@@ -32963,8 +32965,8 @@
           "tooltip": "Your Cannon Launcher has significantly increased range, travel speed, and damage. Recall to enter your Cannon Launcher. <br><br>Units Travelled: @f1@"
         },
         "zh_cn": {
-          "desc": "回城并进入到你的加农炮发射器。它的距离、飞行速度和伤害已经得到显著提升。",
-          "tooltip": "你的加农炮发射器的距离、飞行速度和伤害已经得到显著提升。回城并进入到你的加农炮发射器。<br><br>飞跃的距离数：@f1@"
+          "desc": "回城并进入到你的加农炮发射器。它的范围、飞行速度和伤害已经得到显著提升。",
+          "tooltip": "你的加农炮发射器的距离、飞行速度和伤害已经得到显著提升。回城并进入到你的加农炮发射器。<br><br>旅途经过的单位数：@f1@"
         },
         "zh_tw": {
           "desc": "回城進入你的砲擊發射器。它的射程、砲彈速度和傷害都大幅提升。",
@@ -33023,6 +33025,119 @@
           "ko": {
             "desc": "cdragon:stringtable:kiwi_overextender_summary",
             "tooltip": "cdragon:stringtable:kiwi_overextender_tooltip"
+          }
+        },
+        "dataValues": "",
+        "calculations": ""
+      }
+    },
+    {
+      "augmentId": "Overloaded",
+      "slug": "overloaded",
+      "cdragon": {
+        "rosterId": 2123,
+        "augmentNameId": "Overloaded",
+        "arenaApiName": null,
+        "stringtableTokens": [
+          "overloaded"
+        ],
+        "kiwi": {
+          "present": true,
+          "tokens": [
+            "overloaded"
+          ],
+          "keys": [
+            "kiwi_overloaded_name"
+          ],
+          "kinds": [
+            "name"
+          ]
+        }
+      },
+      "name": "Overloaded",
+      "names": {
+        "en": "Overloaded",
+        "zh_cn": "超负荷",
+        "zh_tw": "輸出超負荷",
+        "ja": "オーバーロード",
+        "ko": "과충전"
+      },
+      "rarity": "prismatic",
+      "icon": {
+        "large": "",
+        "small": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GenericAbilityAugmentIcon_Prismatic.png",
+        "rosterSmall": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GenericAbilityAugmentIcon_Prismatic.png"
+      },
+      "effectText": {
+        "desc": "",
+        "tooltip": ""
+      },
+      "effectTextByLocale": {
+        "en": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "zh_cn": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "zh_tw": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "ja": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "ko": {
+          "desc": "",
+          "tooltip": ""
+        }
+      },
+      "dataValues": {},
+      "calculations": {},
+      "definitionPlaceholder": false,
+      "provenance": {
+        "definition": "cdragon",
+        "augmentId": "cdragon:cherry-augments.augmentNameId",
+        "name": "cdragon:stringtable:kiwi_overloaded_name",
+        "names": {
+          "en": "cdragon:stringtable:kiwi_overloaded_name",
+          "zh_cn": "cdragon:stringtable:kiwi_overloaded_name",
+          "zh_tw": "cdragon:stringtable:kiwi_overloaded_name",
+          "ja": "cdragon:stringtable:kiwi_overloaded_name",
+          "ko": "cdragon:stringtable:kiwi_overloaded_name"
+        },
+        "rarity": "cdragon:cherry-augments.rarity",
+        "icon": {
+          "large": "",
+          "small": "cdragon:cherry-augments.augmentSmallIconPath",
+          "rosterSmall": "cdragon:cherry-augments.augmentSmallIconPath"
+        },
+        "effectText": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "effectTextByLocale": {
+          "en": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "zh_cn": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "zh_tw": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "ja": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "ko": {
+            "desc": "",
+            "tooltip": ""
           }
         },
         "dataValues": "",
@@ -33316,15 +33431,15 @@
         },
         "zh_cn": {
           "desc": "<font color='#F0C200'>任务：</font>收集【魄罗佳肴】并投喂@QuestRequirement@只魄罗<br><br><font color='#F0C200'>奖励：</font>获得【魄罗冲锋】召唤师技能，可让魄罗们对敌方队伍发动几波攻势。每任务等级都会解锁额外的波次。<br><br><flavorText>“噢吼！它们可真萌啊！”——魄罗驯养人</flavorText>",
-          "tooltip": "【魄罗佳肴】会每<attention>@TimeBetweenSnax@</attention>秒出现在你周围。投喂<keyword>魄罗</keyword>会给你<spellName>魄罗之爱</spellName>层数。在<attention>@WaveRequirement1@</attention>层时，解锁<spellName>魄罗冲锋</spellName>召唤师技能。投喂更多<keyword>魄罗</keyword>会提升你发动攻势的波次。<br><br><spellName>魄罗冲锋</spellName>：发动若干波次的<keyword>魄罗</keyword>攻势，对敌方英雄们造成<physicalDamage>@Damage@物理伤害</physicalDamage>。<br><br>你当前可发动<attention>@f1@</attention>波<keyword>魄罗</keyword>攻势。<br><br><rules>魄罗们仅能命中单个敌人，并且仅有第一波攻势会击飞敌人们。<br><br><flavorText>“噢吼！它们可真萌啊！”——魄罗驯养人</flavorText></rules>"
+          "tooltip": "【魄罗佳肴】会每<attention>@TimeBetweenSnax@</attention>秒出现在你周围。投喂<keyword>魄罗</keyword>会给你<spellName>魄罗之爱</spellName>层数。在<attention>@WaveRequirement1@</attention>层时，解锁<spellName>魄罗冲锋</spellName>召唤师技能。投喂更多<keyword>魄罗</keyword>会提升你发动攻势的波次。<br><br><spellName>魄罗冲锋</spellName>：发动若干波次的<keyword>魄罗</keyword>攻势，可对敌方英雄们造成<physicalDamage>@Damage@物理伤害</physicalDamage>。<br><br>你当前可发动<attention>@f1@</attention>波<keyword>魄罗</keyword>攻势。<br><br><rules>魄罗们仅能命中单个敌方英雄，并且仅第一波攻势会击飞敌人们。</rules><br><br><flavorText>“噢吼！它们可真萌啊！”——魄罗驯养人</flavorText>"
         },
         "zh_tw": {
           "desc": "<font color='#F0C200'>任務：</font>收集普羅點心並餵食@QuestRequirement@普羅。<br><br><font color='#F0C200'>獎勵：</font>召喚師技能「普羅衝鋒」——向敵方隊伍發射一波波超可愛又超危險的普羅。任務每升一級，就能發射更多次普羅。<br><br><flavorText>「喔呵！你看看他們多可愛啊！」——普羅牧人</flavorText>",
-          "tooltip": "普羅點心每隔<attention>@TimeBetweenSnax@</attention>秒會出現在你身邊。餵食<keyword>普羅</keyword>會讓你獲得「<spellName>普羅的愛</spellName>」層數。達<attention>@WaveRequirement1@</attention>層時，解鎖召喚師技能「<spellName>普羅衝鋒</spellName>」。餵食越多<keyword>普羅</keyword>可以發射越多波普羅。<br><br><spellName>普羅衝鋒</spellName>：發射一波波<keyword>普羅</keyword>，對敵方英雄造成<physicalDamage>@Damage@物理傷害</physicalDamage>。<br><br>目前可發射<attention>@f1@</attention>波<keyword>普羅</keyword>。<br><br><rules>普羅只能擊中一名敵軍，且只有第一波會造成擊飛。</rules><br><br><flavorText>「喔呵！你看看他們多可愛啊！」——普羅牧人</flavorText>"
+          "tooltip": "普羅點心每隔<attention>@TimeBetweenSnax@</attention>秒會出現在你身邊。餵食<keyword>普羅</keyword>會讓你獲得<spellName>普羅的愛</spellName>層數。達<attention>@WaveRequirement1@</attention>層時，解鎖召喚師技能<spellName>普羅衝鋒</spellName>。餵食越多<keyword>普羅</keyword>可以發射越多波普羅。<br><br><spellName>普羅衝鋒</spellName>：發射一波波<keyword>普羅</keyword>，對敵方英雄造成<physicalDamage>@Damage@物理傷害</physicalDamage>。<br><br>目前可發射<attention>@f1@</attention>波<keyword>普羅</keyword>。<br><br><rules>普羅只能擊中一名敵軍，且只有第一波會造成擊飛。</rules><br><br><flavorText>「喔呵！你看看他們多可愛啊！」——普羅牧人</flavorText>"
         },
         "ja": {
           "desc": "<font color='#F0C200'>クエスト:</font> 「ポロのおやつ」を集めて@QuestRequirement@体のポロにあげる。<br><br><font color='#F0C200'>報酬:</font> サモナースペル「ポロチャージ」を獲得する。発動すると、敵チームに向かってポロの波を放つ。クエストレベルに応じて波の数が増加する。<br><br><flavorText>「おや？なんて愛らしいんでしょう！」──ポロの世話係</flavorText>",
-          "tooltip": "<attention>@TimeBetweenSnax@</attention>秒ごとに周囲に「ポロのおやつ」が出現する。<keyword>ポロ</keyword>におやつをあげると、<spellName>「ポロラブ」</spellName>のスタックを獲得する。<attention>@WaveRequirement1@</attention>スタックで、サモナースペルの<spellName>「ポロチャージ」</spellName>が解除される。おやつをあげた<keyword>ポロ</keyword>の数に応じてウェーブ数が増加する。<br><br><spellName>ポロチャージ</spellName>: <keyword>ポロ</keyword>のウェーブを放ち、敵チャンピオンに<physicalDamage>@Damage@の物理ダメージ</physicalDamage>を与える。<br><br>現在の<keyword>ポロ</keyword>のウェーブ数: <attention>@f1@</attention>発。<br><br><rules>ポロが命中するのは敵1体のみで、最初のウェーブは敵をノックアップさせる。</rules><br><br><flavorText>「おや？なんて愛らしいんでしょう！」──ポロの世話係</flavorText>"
+          "tooltip": "<attention>@TimeBetweenSnax@</attention>秒ごとに周囲に「ポロのおやつ」が出現する。<keyword>ポロ</keyword>におやつをあげると、<spellName>「ポロラブ」</spellName>のスタックを獲得する。<attention>@WaveRequirement1@</attention>スタックで、サモナースペルの<spellName>「ポロチャージ」</spellName>が解除される。おやつをあげた<keyword>ポロ</keyword>の数に応じてウェーブ数が増加する。<br><br><spellName>ポロチャージ</spellName>: <keyword>ポロ</keyword>のウェーブを放ち、敵チャンピオンに<physicalDamage>@Damage@の物理ダメージ</physicalDamage>を与える。<br><br>現在の<keyword>ポロ</keyword>のウェーブ数: <attention>@f1@</attention>回。<br><br><rules>ポロが命中するのは敵1体のみで、最初のウェーブは敵をノックアップさせる。</rules><br><br><flavorText>「おや？なんて愛らしいんでしょう！」──ポロの世話係</flavorText>"
         },
         "ko": {
           "desc": "<font color='#F0C200'>퀘스트:</font> 포로 간식을 모아 포로 @QuestRequirement@마리에게 줘야 합니다.<br><br><font color='#F0C200'>보상:</font> 적 팀에게 포로 무리를 날리는 포로 돌격 소환사 주문을 얻습니다. 퀘스트 레벨당 추가 무리를 얻습니다.<br><br><flavorText>\"아! 어찌나 사랑스러운지!\" - 포로치기</flavorText>",
@@ -33413,7 +33528,7 @@
       "names": {
         "en": "Pressure Cooker",
         "zh_cn": "高压锅",
-        "zh_tw": "壓力火鍋",
+        "zh_tw": "壓力鍋",
         "ja": "圧力鍋",
         "ko": "압력솥"
       },
@@ -33433,7 +33548,7 @@
           "tooltip": "{{Kiwi_PressureCooker_Tooltip@f4@}}"
         },
         "zh_cn": {
-          "desc": "每一秒，对附近的敌方英雄们施加一层可叠加的<keywordMajor>灼烧</keywordMajor>，这个效果受益于你的<scaleHealth>最大生命值</scaleHealth>。<br><br><font color='#F0C200'>任务：</font>对敌方英雄造成<keywordMajor>灼烧</keywordMajor>伤害<br><br><font color='#F0C200'>奖励</font>：提升【高压锅】的规模和伤害，基于任务等级。",
+          "desc": "每一秒，对附近的敌方英雄们施加一层可叠加的<keywordMajor>灼烧</keywordMajor>，这个效果受益于你的<scaleHealth>最大生命值</scaleHealth>。<br><br><font color='#F0C200'>任务：</font>对敌方英雄造成<keywordMajor>灼烧</keywordMajor>伤害。<br><br><font color='#F0C200'>奖励</font>：每任务等级都会提升体型和伤害。",
           "tooltip": "{{Kiwi_PressureCooker_Tooltip@f4@}}"
         },
         "zh_tw": {
@@ -33783,8 +33898,8 @@
           "tooltip": "Gain an <keyword>Energized Attack</keyword> that deals <magicDamage>@TargetCurrentHealthRatio*100@% target current Health</magicDamage>. Charges are fully refunded if the target is not the same as your previous.<br><br>Charges Refunded: @f1@"
         },
         "zh_cn": {
-          "desc": "获得一次<keyword>盈能攻击</keyword>，它造成<magicDamage>@TargetCurrentHealthRatio*100@%目标当前生命值</magicDamage>的伤害。你的盈能攻击充能数会得到全额返还，如果目标与你前一次攻击的目标不是同一个。",
-          "tooltip": "获得一次<keyword>盈能攻击</keyword>，它造成<magicDamage>@TargetCurrentHealthRatio*100@%目标当前生命值</magicDamage>的伤害。你的盈能攻击充能数会得到全额返还，如果目标与你前一次攻击的目标不是同一个。<br><br>已返还的充能数：@f1@"
+          "desc": "获得一次<keyword>盈能攻击</keyword>，能够造成相当于<magicDamage>@TargetCurrentHealthRatio*100@%目标当前生命值的伤害</magicDamage>。你的盈能攻击充能数会得到全额返还，如果目标与你前一次攻击的目标不是同一个。",
+          "tooltip": "获得一次<keyword>盈能攻击</keyword>，能够造成相当于<magicDamage>@TargetCurrentHealthRatio*100@%目标当前生命值的伤害</magicDamage>。你的盈能攻击充能数会得到全额返还，如果目标与你前一次攻击的目标不是同一个。<br><br>已返还的充能数：@f1@"
         },
         "zh_tw": {
           "desc": "獲得一次<keyword>充能普攻</keyword>，造成<magicDamage>@TargetCurrentHealthRatio*100@%目標現有生命</magicDamage>的傷害。若該目標並非上次的目標，則使用次數會完全返還。",
@@ -34018,7 +34133,7 @@
         },
         "zh_cn": {
           "desc": "鲨鱼们环绕着你的【雪球】，对附近的敌人们造成伤害和<status>减速</status>。当你的【雪球】命中一个英雄时，其会陷入一阵鲨鱼风暴之中！",
-          "tooltip": "<keyword>鲨鱼们</keyword>环绕着你的【雪球】，对它们途经的敌人们造成<status>减速</status>和<magicDamage>@BaseDamageTotal@魔法伤害</magicDamage>。如果你的【雪球】命中了一个英雄，鲨鱼们会吸附至其身上并生成一阵<keyword>鲨鱼暴风</keyword>，从而对所有附近的敌人们造成每秒<magicDamage>@AttachedDamagePerSecond@魔法伤害</magicDamage>和<status>持续@AttachedSlowDuration@秒的@SlowStrengthTT*100@%减速</status>。"
+          "tooltip": "<keyword>鲨鱼们</keyword>环绕着你的【雪球】，对它们途经的敌人们造成<status>减速</status>和<magicDamage>@BaseDamageTotal@魔法伤害</magicDamage>。如果你的【雪球】命中了一个英雄，鲨鱼们会吸附至其身上并生成一阵<keyword>鲨鱼暴风</keyword>，从而对附近的敌人们造成每秒<magicDamage>@AttachedDamagePerSecond@魔法伤害</magicDamage>和<status>持续@AttachedSlowDuration@秒的@SlowStrengthTT*100@%减速</status>。"
         },
         "zh_tw": {
           "desc": "鯊魚會圍繞你的雪球盤旋，<status>緩速</status>並傷害鄰近敵軍。當你的雪球命中英雄時，對方會被困在鯊魚風暴中！",
@@ -34371,8 +34486,8 @@
           "tooltip": "再次施放【{{SpellName}}】技能时会产生爆炸，造成@SnapDamage@魔法伤害，并回到你的原本位置。"
         },
         "zh_tw": {
-          "desc": "重施技能{{SpellName}}會引爆並返回你原本的位置。",
-          "tooltip": "重施技能{{SpellName}}會引爆造成@SnapDamage@魔法傷害，並返回你原本的位置。"
+          "desc": "重施技能「{{SpellName}}」會引爆並返回你原本的位置。",
+          "tooltip": "重施技能「{{SpellName}}」會引爆造成@SnapDamage@魔法傷害，並返回你原本的位置。"
         },
         "ja": {
           "desc": "{{SpellName}}を再発動すると爆発し、元の位置に戻る。",
@@ -34728,7 +34843,7 @@
           "tooltip": "<spellName>「雪玉」</spellName>のスキルヘイストが@AbilityHaste@増加する。スキルの再発動で与える<magicDamage>ダメージ</magicDamage>が@DamageAmp@増加し、対象を<status>ノックアップ</status>して、周囲の敵をノックバックする。<br><br>ノックバックしたユニット数: @f1@"
         },
         "ko": {
-          "desc": "<spellName>눈덩이</spellName>를 다시 사용하면 증가한 피해를 입히고 대상을 <status>공중에 띄우며</status>, 주변 적들을 <status>뒤로 밀어냅니다</status>.",
+          "desc": "<spellName>눈덩이</spellName>를 다시 사용하면 증가한 피해를 입히고, 대상을 <status>공중에 띄우며</status>, 주변 적들을 <status>뒤로 밀어냅니다</status>.",
           "tooltip": "<spellName>눈덩이</spellName> 스킬 가속이 @AbilityHaste@ 증가합니다. 스킬을 다시 사용하면 @DamageAmp@ 증가한 <magicDamage>피해</magicDamage>를 입히고 대상을 <status>공중에 띄우며</status>, 주변 적들을 뒤로 밀어냅니다.<br><br>뒤로 밀려난 유닛: @f1@"
         }
       },
@@ -35070,7 +35185,7 @@
           "tooltip": "{{Kiwi_SpellVolley_Summary}}<br><br>额外命中的目标数：@f1@<br><rules>单位从同一技能中承受伤害会减少。</rules>"
         },
         "zh_tw": {
-          "desc": "你的{{SpellName}}會額外鎖定你前方的2名敵軍。",
+          "desc": "你的「{{SpellName}}」會額外鎖定你前方的2名敵軍。",
           "tooltip": "{{Kiwi_SpellVolley_Summary}}<br><br>額外命中目標：@f1@<br><rules>單位被同一個召喚師技能命中時，受到的傷害會降低。</rules>"
         },
         "ja": {
@@ -35079,7 +35194,7 @@
         },
         "ko": {
           "desc": "{{SpellName}} 스킬이 전방에 있는 적 2명을 추가로 대상 지정합니다.",
-          "tooltip": "{{Kiwi_SpellVolley_Summary}}<br><br>추가 대상 타격: @f1@<br><rules>같은 스킬에 여러 번 적중 시 유닛이 받는 피해가 감소합니다.</rules>"
+          "tooltip": "{{Kiwi_SpellVolley_Summary}}<br><br>추가 대상 적중: @f1@<br><rules>같은 스킬에 여러 번 적중 시 유닛이 받는 피해가 감소합니다.</rules>"
         }
       },
       "dataValues": {},
@@ -35241,6 +35356,119 @@
           "ko": {
             "desc": "",
             "tooltip": "cdragon:stringtable:kiwi_stabbystabby_tooltip"
+          }
+        },
+        "dataValues": "",
+        "calculations": ""
+      }
+    },
+    {
+      "augmentId": "SurgeField",
+      "slug": "surge-field",
+      "cdragon": {
+        "rosterId": 2134,
+        "augmentNameId": "SurgeField",
+        "arenaApiName": null,
+        "stringtableTokens": [
+          "surgefield"
+        ],
+        "kiwi": {
+          "present": true,
+          "tokens": [
+            "surgefield"
+          ],
+          "keys": [
+            "kiwi_surgefield_name"
+          ],
+          "kinds": [
+            "name"
+          ]
+        }
+      },
+      "name": "Surge Field",
+      "names": {
+        "en": "Surge Field",
+        "zh_cn": "电涌力场",
+        "zh_tw": "高能量場域",
+        "ja": "サージフィールド",
+        "ko": "방출 역장"
+      },
+      "rarity": "prismatic",
+      "icon": {
+        "large": "",
+        "small": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/SurgeField_small.png",
+        "rosterSmall": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/SurgeField_small.png"
+      },
+      "effectText": {
+        "desc": "",
+        "tooltip": ""
+      },
+      "effectTextByLocale": {
+        "en": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "zh_cn": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "zh_tw": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "ja": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "ko": {
+          "desc": "",
+          "tooltip": ""
+        }
+      },
+      "dataValues": {},
+      "calculations": {},
+      "definitionPlaceholder": false,
+      "provenance": {
+        "definition": "cdragon",
+        "augmentId": "cdragon:cherry-augments.augmentNameId",
+        "name": "cdragon:stringtable:kiwi_surgefield_name",
+        "names": {
+          "en": "cdragon:stringtable:kiwi_surgefield_name",
+          "zh_cn": "cdragon:stringtable:kiwi_surgefield_name",
+          "zh_tw": "cdragon:stringtable:kiwi_surgefield_name",
+          "ja": "cdragon:stringtable:kiwi_surgefield_name",
+          "ko": "cdragon:stringtable:kiwi_surgefield_name"
+        },
+        "rarity": "cdragon:cherry-augments.rarity",
+        "icon": {
+          "large": "",
+          "small": "cdragon:cherry-augments.augmentSmallIconPath",
+          "rosterSmall": "cdragon:cherry-augments.augmentSmallIconPath"
+        },
+        "effectText": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "effectTextByLocale": {
+          "en": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "zh_cn": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "zh_tw": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "ja": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "ko": {
+            "desc": "",
+            "tooltip": ""
           }
         },
         "dataValues": "",
@@ -35418,7 +35646,7 @@
           "tooltip": "用【{{SpellName}}】技能对敌方英雄造成伤害会基于其%i:miniAdaptiveForce%伤害类型为你提供@ARMR_Inc@<scaleArmor>护甲</scaleArmor>或<scaleMR>魔抗</scaleMR>。<br><br>额外<scaleArmor>护甲</scaleArmor>：@f1@<br>额外<scaleMR>魔抗</scaleMR>：@f2@<br><br><br><rules>如果这不是你的第一个强化符文，获得@AdditionalARMR@<scaleArmor>护甲</scaleArmor>和<scaleMR>魔抗</scaleMR>。</rules>"
         },
         "zh_tw": {
-          "desc": "{{Spellname}}對敵方英雄造成傷害時，增加@ARMR_Inc@<scaleArmor>物防</scaleArmor>和<scaleMR>魔防</scaleMR>。",
+          "desc": "「{{SpellName}}」對敵方英雄造成傷害時，增加@ARMR_Inc@<scaleArmor>物防</scaleArmor>和<scaleMR>魔防</scaleMR>。",
           "tooltip": "以{{SpellName}}對敵方英雄造成傷害時，根據其%i:miniAdaptiveForce%傷害類型，獲得@ARMR_Inc@<scaleArmor>物防</scaleArmor>或<scaleMR>魔防</scaleMR>。<br><br>額外<scaleArmor>物防</scaleArmor>：@f1@<br>額外<scaleMR>魔防</scaleMR>：@f2@<br><br><br><rules>如果這不是你第一件增幅裝置，獲得@AdditionalARMR@<scaleArmor>物防</scaleArmor>和<scaleMR>魔防</scaleMR>。</rules>"
         },
         "ja": {
@@ -36925,8 +37153,8 @@
           "tooltip": "【{{SpellName}}】技能会在目标终点产生一片【虚空地带】。它会对敌方英雄们造成持续@SlowDuration@秒的@SlowAmount*100@%<status>减速</status>以及<magicDamage>@TotalDamage@魔法伤害</magicDamage>。 <br><br>已减速的英雄数：@f1@"
         },
         "zh_tw": {
-          "desc": "使用{{Spellname}}衝刺時會生成一個虛空區域，<status>緩速</status>敵方英雄並造成魔法傷害。",
-          "tooltip": "{{SpellName}}在指定位置生成一個虛空區域。虛空區域會使敵方英雄<status>緩速</status>@SlowAmount*100@%，持續@SlowDuration@秒，並造成<magicDamage>@TotalDamage@魔法傷害</magicDamage>。<br><br>緩速英雄數：@f1@"
+          "desc": "使用「{{SpellName}}」衝刺時會生成一個虛空區域，<status>緩速</status>敵方英雄並造成魔法傷害。",
+          "tooltip": "「{{SpellName}}」在指定位置生成一個虛空區域。虛空區域會使敵方英雄<status>緩速</status>@SlowAmount*100@%，持續@SlowDuration@秒，並造成<magicDamage>@TotalDamage@魔法傷害</magicDamage>。<br><br>緩速英雄數：@f1@"
         },
         "ja": {
           "desc": "{{Spellname}}でダッシュすると「ヴォイドゾーン」を発生させる。このゾーンは敵チャンピオンに<status>スロウ効果</status>と魔法ダメージを与える。",

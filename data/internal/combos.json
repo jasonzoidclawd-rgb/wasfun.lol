@@ -1,6 +1,6 @@
 {
-  "patch": "26.18",
-  "scraped_at": "2026-09-22T23:55:51.915168+00:00",
+  "patch": "26.19",
+  "scraped_at": "2026-09-28T17:53:36.341482+00:00",
   "generated_from": "internal-pool-mechanics",
   "combos": [
     {
@@ -705,6 +705,13 @@
     },
     {
       "champion": "ahri",
+      "augment": "Surge Field",
+      "augmentSlug": "surge-field",
+      "tier": "A",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "ahri",
       "augment": "Swift and Safe",
       "augmentSlug": "swift-and-safe",
       "tier": "A",
@@ -779,6 +786,13 @@
       "augmentSlug": "overflow",
       "tier": "B",
       "ref": "mechanical:mana_scaling"
+    },
+    {
+      "champion": "ahri",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
     },
     {
       "champion": "ahri",
@@ -1169,6 +1183,13 @@
       "champion": "akali",
       "augment": "Lil' Extra Help",
       "augmentSlug": "lil-extra-help",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "akali",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
     },
@@ -1671,6 +1692,13 @@
     },
     {
       "champion": "alistar",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E"
+    },
+    {
+      "champion": "alistar",
       "augment": "Stay Resolute",
       "augmentSlug": "stay-resolute",
       "tier": "B",
@@ -2560,6 +2588,13 @@
     },
     {
       "champion": "anivia",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "anivia",
       "augment": "Soul Eater",
       "augmentSlug": "soul-eater",
       "tier": "B",
@@ -2763,6 +2798,13 @@
     },
     {
       "champion": "annie",
+      "augment": "Surge Field",
+      "augmentSlug": "surge-field",
+      "tier": "S",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "annie",
       "augment": "Twin Fire",
       "augmentSlug": "twin-fire",
       "tier": "S",
@@ -2870,6 +2912,13 @@
       "champion": "annie",
       "augment": "Echo Cast",
       "augmentSlug": "echo-cast",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "annie",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
     },
@@ -3540,6 +3589,13 @@
     },
     {
       "champion": "aurelionsol",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/E/R"
+    },
+    {
+      "champion": "aurelionsol",
       "augment": "Quickstep",
       "augmentSlug": "quickstep",
       "tier": "B",
@@ -3656,6 +3712,13 @@
       "augmentSlug": "echo-cast",
       "tier": "B",
       "ref": "ability-fit:E/R"
+    },
+    {
+      "champion": "aurora",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/E/R"
     },
     {
       "champion": "aurora",
@@ -4163,6 +4226,13 @@
     },
     {
       "champion": "azir",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "azir",
       "augment": "Slap Around",
       "augmentSlug": "slap-around",
       "tier": "B",
@@ -4412,6 +4482,13 @@
       "augmentSlug": "ominous-pact",
       "tier": "B",
       "ref": "mechanical:lifesteal"
+    },
+    {
+      "champion": "bard",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E"
     },
     {
       "champion": "bard",
@@ -4972,6 +5049,13 @@
       "augmentSlug": "overflow",
       "tier": "B",
       "ref": "mechanical:mana_scaling"
+    },
+    {
+      "champion": "belveth",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/R"
     },
     {
       "champion": "belveth",
@@ -5262,6 +5346,13 @@
     },
     {
       "champion": "blitzcrank",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/E/R"
+    },
+    {
+      "champion": "blitzcrank",
       "augment": "Stay Resolute",
       "augmentSlug": "stay-resolute",
       "tier": "B",
@@ -5441,6 +5532,13 @@
       "augmentSlug": "guilty-pleasure",
       "tier": "B",
       "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "brand",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
     },
     {
       "champion": "brand",
@@ -6127,6 +6225,13 @@
       "augmentSlug": "hellbent",
       "tier": "B",
       "ref": "mechanical:lifesteal"
+    },
+    {
+      "champion": "briar",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
     },
     {
       "champion": "briar",
@@ -7068,6 +7173,13 @@
     },
     {
       "champion": "cassiopeia",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/R"
+    },
+    {
+      "champion": "cassiopeia",
       "augment": "Soul Eater",
       "augmentSlug": "soul-eater",
       "tier": "B",
@@ -7446,6 +7558,13 @@
     },
     {
       "champion": "chogath",
+      "augment": "Surge Field",
+      "augmentSlug": "surge-field",
+      "tier": "A",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "chogath",
       "augment": "Tank It Or Leave It",
       "augmentSlug": "tank-it-or-leave-it",
       "tier": "A",
@@ -7513,6 +7632,13 @@
       "augmentSlug": "guilty-pleasure",
       "tier": "B",
       "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "chogath",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
     },
     {
       "champion": "chogath",
@@ -8052,6 +8178,13 @@
       "augmentSlug": "overflow",
       "tier": "B",
       "ref": "mechanical:mana_scaling"
+    },
+    {
+      "champion": "corki",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
     },
     {
       "champion": "corki",
@@ -8661,6 +8794,13 @@
       "augmentSlug": "overflow",
       "tier": "B",
       "ref": "mechanical:mana_scaling"
+    },
+    {
+      "champion": "diana",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
     },
     {
       "champion": "diana",
@@ -9525,6 +9665,13 @@
     },
     {
       "champion": "ekko",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "ekko",
       "augment": "Quickstep",
       "augmentSlug": "quickstep",
       "tier": "B",
@@ -9903,6 +10050,13 @@
     },
     {
       "champion": "elise",
+      "augment": "Surge Field",
+      "augmentSlug": "surge-field",
+      "tier": "A",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "elise",
       "augment": "Twin Fire",
       "augmentSlug": "twin-fire",
       "tier": "A",
@@ -9998,6 +10152,13 @@
       "augmentSlug": "overflow",
       "tier": "B",
       "ref": "mechanical:mana_scaling"
+    },
+    {
+      "champion": "elise",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
     },
     {
       "champion": "elise",
@@ -10379,6 +10540,13 @@
     },
     {
       "champion": "evelynn",
+      "augment": "Surge Field",
+      "augmentSlug": "surge-field",
+      "tier": "A",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "evelynn",
       "augment": "Ult Bot",
       "augmentSlug": "ult-bot",
       "tier": "A",
@@ -10467,6 +10635,13 @@
       "augmentSlug": "overflow",
       "tier": "B",
       "ref": "mechanical:mana_scaling"
+    },
+    {
+      "champion": "evelynn",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
     },
     {
       "champion": "evelynn",
@@ -10932,6 +11107,13 @@
     },
     {
       "champion": "ezreal",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "ezreal",
       "augment": "Quickstep",
       "augmentSlug": "quickstep",
       "tier": "B",
@@ -11160,6 +11342,13 @@
       "augmentSlug": "guilty-pleasure",
       "tier": "B",
       "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "fiddlesticks",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:W/E/R"
     },
     {
       "champion": "fiddlesticks",
@@ -12070,6 +12259,13 @@
       "augmentSlug": "ominous-pact",
       "tier": "B",
       "ref": "mechanical:lifesteal"
+    },
+    {
+      "champion": "galio",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
     },
     {
       "champion": "galio",
@@ -13053,6 +13249,13 @@
     },
     {
       "champion": "gnar",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "gnar",
       "augment": "Quickstep",
       "augmentSlug": "quickstep",
       "tier": "B",
@@ -13347,6 +13550,13 @@
     },
     {
       "champion": "gragas",
+      "augment": "Surge Field",
+      "augmentSlug": "surge-field",
+      "tier": "A",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "gragas",
       "augment": "Tank It Or Leave It",
       "augmentSlug": "tank-it-or-leave-it",
       "tier": "A",
@@ -13428,6 +13638,13 @@
       "augmentSlug": "ominous-pact",
       "tier": "B",
       "ref": "mechanical:lifesteal"
+    },
+    {
+      "champion": "gragas",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
     },
     {
       "champion": "gragas",
@@ -14677,6 +14894,13 @@
     },
     {
       "champion": "heimerdinger",
+      "augment": "Surge Field",
+      "augmentSlug": "surge-field",
+      "tier": "A",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "heimerdinger",
       "augment": "Ult Bot",
       "augmentSlug": "ult-bot",
       "tier": "A",
@@ -14730,6 +14954,13 @@
       "augmentSlug": "guilty-pleasure",
       "tier": "B",
       "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "heimerdinger",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
     },
     {
       "champion": "heimerdinger",
@@ -15008,6 +15239,13 @@
       "champion": "hwei",
       "augment": "Echo Cast",
       "augmentSlug": "echo-cast",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "hwei",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
     },
@@ -15867,6 +16105,13 @@
     },
     {
       "champion": "irelia",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "irelia",
       "augment": "Slap Around",
       "augmentSlug": "slap-around",
       "tier": "B",
@@ -16170,6 +16415,13 @@
       "champion": "ivern",
       "augment": "Echo Cast",
       "augmentSlug": "echo-cast",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "ivern",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
     },
@@ -16543,6 +16795,13 @@
       "augmentSlug": "ominous-pact",
       "tier": "B",
       "ref": "mechanical:lifesteal"
+    },
+    {
+      "champion": "janna",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:W/E/R"
     },
     {
       "champion": "janna",
@@ -17540,6 +17799,13 @@
     },
     {
       "champion": "jhin",
+      "augment": "Surge Field",
+      "augmentSlug": "surge-field",
+      "tier": "S",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "jhin",
       "augment": "Tank It Or Leave It",
       "augmentSlug": "tank-it-or-leave-it",
       "tier": "S",
@@ -17824,6 +18090,13 @@
       "augmentSlug": "overflow",
       "tier": "B",
       "ref": "mechanical:mana_scaling"
+    },
+    {
+      "champion": "jhin",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
     },
     {
       "champion": "jhin",
@@ -18597,6 +18870,13 @@
     },
     {
       "champion": "kaisa",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "kaisa",
       "augment": "Stay Resolute",
       "augmentSlug": "stay-resolute",
       "tier": "B",
@@ -19094,6 +19374,13 @@
     },
     {
       "champion": "karma",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/R"
+    },
+    {
+      "champion": "karma",
       "augment": "Slap Around",
       "augmentSlug": "slap-around",
       "tier": "B",
@@ -19231,6 +19518,13 @@
       "augmentSlug": "overflow",
       "tier": "B",
       "ref": "mechanical:mana_scaling"
+    },
+    {
+      "champion": "karthus",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
     },
     {
       "champion": "karthus",
@@ -19546,6 +19840,13 @@
       "augmentSlug": "overflow",
       "tier": "B",
       "ref": "mechanical:mana_scaling"
+    },
+    {
+      "champion": "kassadin",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
     },
     {
       "champion": "kassadin",
@@ -19836,6 +20137,13 @@
     },
     {
       "champion": "katarina",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "katarina",
       "augment": "Quickstep",
       "augmentSlug": "quickstep",
       "tier": "B",
@@ -20036,6 +20344,13 @@
       "augmentSlug": "overflow",
       "tier": "B",
       "ref": "mechanical:mana_scaling"
+    },
+    {
+      "champion": "kayle",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
     },
     {
       "champion": "kayle",
@@ -20641,6 +20956,13 @@
     },
     {
       "champion": "kennen",
+      "augment": "Surge Field",
+      "augmentSlug": "surge-field",
+      "tier": "A",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "kennen",
       "augment": "Twin Fire",
       "augmentSlug": "twin-fire",
       "tier": "A",
@@ -20685,6 +21007,13 @@
       "champion": "kennen",
       "augment": "Echo Cast",
       "augmentSlug": "echo-cast",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "kennen",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
     },
@@ -21282,6 +21611,13 @@
       "augmentSlug": "overflow",
       "tier": "B",
       "ref": "mechanical:mana_scaling"
+    },
+    {
+      "champion": "khazix",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E"
     },
     {
       "champion": "khazix",
@@ -22164,6 +22500,13 @@
       "augmentSlug": "overflow",
       "tier": "B",
       "ref": "mechanical:mana_scaling"
+    },
+    {
+      "champion": "kogmaw",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
     },
     {
       "champion": "kogmaw",
@@ -22776,6 +23119,13 @@
     },
     {
       "champion": "leblanc",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "leblanc",
       "augment": "Stay Resolute",
       "augmentSlug": "stay-resolute",
       "tier": "B",
@@ -23686,6 +24036,13 @@
     },
     {
       "champion": "lillia",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "lillia",
       "augment": "Quickstep",
       "augmentSlug": "quickstep",
       "tier": "B",
@@ -24071,6 +24428,13 @@
     },
     {
       "champion": "lissandra",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "lissandra",
       "augment": "Quickstep",
       "augmentSlug": "quickstep",
       "tier": "B",
@@ -24383,6 +24747,13 @@
       "augmentSlug": "ominous-pact",
       "tier": "B",
       "ref": "mechanical:lifesteal"
+    },
+    {
+      "champion": "locke",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
     },
     {
       "champion": "locke",
@@ -24960,6 +25331,13 @@
     },
     {
       "champion": "lulu",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "lulu",
       "augment": "Stay Resolute",
       "augmentSlug": "stay-resolute",
       "tier": "B",
@@ -25300,6 +25678,13 @@
       "augmentSlug": "ominous-pact",
       "tier": "B",
       "ref": "mechanical:lifesteal"
+    },
+    {
+      "champion": "lux",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
     },
     {
       "champion": "lux",
@@ -25660,6 +26045,13 @@
     },
     {
       "champion": "malphite",
+      "augment": "Surge Field",
+      "augmentSlug": "surge-field",
+      "tier": "A",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "malphite",
       "augment": "Tank It Or Leave It",
       "augmentSlug": "tank-it-or-leave-it",
       "tier": "A",
@@ -25734,6 +26126,13 @@
       "augmentSlug": "guilty-pleasure",
       "tier": "B",
       "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "malphite",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
     },
     {
       "champion": "malphite",
@@ -26115,6 +26514,13 @@
     },
     {
       "champion": "malzahar",
+      "augment": "Surge Field",
+      "augmentSlug": "surge-field",
+      "tier": "A",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "malzahar",
       "augment": "Twin Fire",
       "augmentSlug": "twin-fire",
       "tier": "A",
@@ -26175,6 +26581,13 @@
       "augmentSlug": "guilty-pleasure",
       "tier": "B",
       "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "malzahar",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
     },
     {
       "champion": "malzahar",
@@ -27102,6 +27515,13 @@
     },
     {
       "champion": "mel",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "mel",
       "augment": "Soul Eater",
       "augmentSlug": "soul-eater",
       "tier": "B",
@@ -27344,6 +27764,13 @@
       "augmentSlug": "ominous-pact",
       "tier": "B",
       "ref": "mechanical:lifesteal"
+    },
+    {
+      "champion": "milio",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/E/R"
     },
     {
       "champion": "milio",
@@ -27792,6 +28219,13 @@
       "augmentSlug": "ominous-pact",
       "tier": "B",
       "ref": "mechanical:lifesteal"
+    },
+    {
+      "champion": "missfortune",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/E/R"
     },
     {
       "champion": "missfortune",
@@ -28271,6 +28705,13 @@
     },
     {
       "champion": "monkeyking",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/E/R"
+    },
+    {
+      "champion": "monkeyking",
       "augment": "Soul Eater",
       "augmentSlug": "soul-eater",
       "tier": "B",
@@ -28448,6 +28889,13 @@
       "champion": "mordekaiser",
       "augment": "Lil' Extra Help",
       "augmentSlug": "lil-extra-help",
+      "tier": "B",
+      "ref": "ability-fit:Q/E"
+    },
+    {
+      "champion": "mordekaiser",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
       "tier": "B",
       "ref": "ability-fit:Q/E"
     },
@@ -28693,6 +29141,13 @@
       "champion": "morgana",
       "augment": "Echo Cast",
       "augmentSlug": "echo-cast",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "morgana",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
     },
@@ -29503,6 +29958,13 @@
     },
     {
       "champion": "nami",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "nami",
       "augment": "Quickstep",
       "augmentSlug": "quickstep",
       "tier": "B",
@@ -30170,6 +30632,13 @@
       "champion": "nautilus",
       "augment": "Echo Cast",
       "augmentSlug": "echo-cast",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "nautilus",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
     },
@@ -30595,6 +31064,13 @@
     },
     {
       "champion": "neeko",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "neeko",
       "augment": "Stay Resolute",
       "augmentSlug": "stay-resolute",
       "tier": "B",
@@ -30977,6 +31453,13 @@
       "augmentSlug": "overflow",
       "tier": "B",
       "ref": "mechanical:mana_scaling"
+    },
+    {
+      "champion": "nidalee",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
     },
     {
       "champion": "nidalee",
@@ -31806,6 +32289,13 @@
     },
     {
       "champion": "nocturne",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "nocturne",
       "augment": "Quickstep",
       "augmentSlug": "quickstep",
       "tier": "B",
@@ -32076,6 +32566,13 @@
       "augmentSlug": "ominous-pact",
       "tier": "B",
       "ref": "mechanical:lifesteal"
+    },
+    {
+      "champion": "nunu",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
     },
     {
       "champion": "nunu",
@@ -32856,6 +33353,13 @@
     },
     {
       "champion": "orianna",
+      "augment": "Surge Field",
+      "augmentSlug": "surge-field",
+      "tier": "A",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "orianna",
       "augment": "Twin Fire",
       "augmentSlug": "twin-fire",
       "tier": "A",
@@ -32916,6 +33420,13 @@
       "augmentSlug": "guilty-pleasure",
       "tier": "B",
       "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "orianna",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
     },
     {
       "champion": "orianna",
@@ -33728,6 +34239,13 @@
       "augmentSlug": "ominous-pact",
       "tier": "B",
       "ref": "mechanical:lifesteal"
+    },
+    {
+      "champion": "pantheon",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
     },
     {
       "champion": "pantheon",
@@ -34634,6 +35152,13 @@
     },
     {
       "champion": "pyke",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "pyke",
       "augment": "Shrink Ray",
       "augmentSlug": "shrink-ray",
       "tier": "B",
@@ -35782,6 +36307,13 @@
     },
     {
       "champion": "rakan",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "rakan",
       "augment": "Stay Resolute",
       "augmentSlug": "stay-resolute",
       "tier": "B",
@@ -36078,6 +36610,13 @@
       "champion": "rammus",
       "augment": "Echo Cast",
       "augmentSlug": "echo-cast",
+      "tier": "B",
+      "ref": "ability-fit:Q/E/R"
+    },
+    {
+      "champion": "rammus",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
       "tier": "B",
       "ref": "ability-fit:Q/E/R"
     },
@@ -36479,6 +37018,13 @@
       "augmentSlug": "spin-me-right-round",
       "tier": "S",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "reksai",
+      "augment": "Surge Field",
+      "augmentSlug": "surge-field",
+      "tier": "S",
+      "ref": "mechanical:ability_haste"
     },
     {
       "champion": "reksai",
@@ -37105,6 +37651,13 @@
     },
     {
       "champion": "renata",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E"
+    },
+    {
+      "champion": "renata",
       "augment": "Stay Resolute",
       "augmentSlug": "stay-resolute",
       "tier": "B",
@@ -38547,6 +39100,13 @@
     },
     {
       "champion": "rumble",
+      "augment": "Surge Field",
+      "augmentSlug": "surge-field",
+      "tier": "A",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "rumble",
       "augment": "Twin Fire",
       "augmentSlug": "twin-fire",
       "tier": "A",
@@ -38600,6 +39160,13 @@
       "augmentSlug": "goredrink",
       "tier": "B",
       "ref": "mechanical:lifesteal"
+    },
+    {
+      "champion": "rumble",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
     },
     {
       "champion": "rumble",
@@ -38918,6 +39485,13 @@
     },
     {
       "champion": "ryze",
+      "augment": "Surge Field",
+      "augmentSlug": "surge-field",
+      "tier": "S",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "ryze",
       "augment": "Tripleshot",
       "augmentSlug": "tripleshot",
       "tier": "S",
@@ -38999,6 +39573,13 @@
       "augmentSlug": "overflow",
       "tier": "B",
       "ref": "mechanical:mana_scaling"
+    },
+    {
+      "champion": "ryze",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
     },
     {
       "champion": "ryze",
@@ -39800,6 +40381,13 @@
     },
     {
       "champion": "sejuani",
+      "augment": "Surge Field",
+      "augmentSlug": "surge-field",
+      "tier": "A",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "sejuani",
       "augment": "Ult Bot",
       "augmentSlug": "ult-bot",
       "tier": "A",
@@ -39867,6 +40455,13 @@
       "augmentSlug": "overflow",
       "tier": "B",
       "ref": "mechanical:mana_scaling"
+    },
+    {
+      "champion": "sejuani",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
     },
     {
       "champion": "sejuani",
@@ -40546,6 +41141,13 @@
       "augmentSlug": "jeweled-gauntlet",
       "tier": "B",
       "ref": "mechanical:ability_crit"
+    },
+    {
+      "champion": "seraphine",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
     },
     {
       "champion": "seraphine",
@@ -41494,6 +42096,13 @@
     },
     {
       "champion": "shen",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "shen",
       "augment": "Soul Eater",
       "augmentSlug": "soul-eater",
       "tier": "B",
@@ -41825,6 +42434,13 @@
       "champion": "shyvana",
       "augment": "Lil' Extra Help",
       "augmentSlug": "lil-extra-help",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "shyvana",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
     },
@@ -42152,6 +42768,13 @@
     },
     {
       "champion": "singed",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/E"
+    },
+    {
+      "champion": "singed",
       "augment": "Quickstep",
       "augmentSlug": "quickstep",
       "tier": "B",
@@ -43475,6 +44098,13 @@
     },
     {
       "champion": "smolder",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "smolder",
       "augment": "Shrink Ray",
       "augmentSlug": "shrink-ray",
       "tier": "B",
@@ -43692,6 +44322,13 @@
     },
     {
       "champion": "sona",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/R"
+    },
+    {
+      "champion": "sona",
       "augment": "Slap Around",
       "augmentSlug": "slap-around",
       "tier": "B",
@@ -43857,6 +44494,13 @@
       "augmentSlug": "guilty-pleasure",
       "tier": "B",
       "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "soraka",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
     },
     {
       "champion": "soraka",
@@ -44252,6 +44896,13 @@
     },
     {
       "champion": "swain",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/R"
+    },
+    {
+      "champion": "swain",
       "augment": "Soul Eater",
       "augmentSlug": "soul-eater",
       "tier": "B",
@@ -44571,6 +45222,13 @@
       "augmentSlug": "overflow",
       "tier": "B",
       "ref": "mechanical:mana_scaling"
+    },
+    {
+      "champion": "sylas",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E"
     },
     {
       "champion": "sylas",
@@ -44868,6 +45526,13 @@
     },
     {
       "champion": "syndra",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "syndra",
       "augment": "Soul Eater",
       "augmentSlug": "soul-eater",
       "tier": "B",
@@ -45257,6 +45922,13 @@
       "augmentSlug": "overflow",
       "tier": "B",
       "ref": "mechanical:mana_scaling"
+    },
+    {
+      "champion": "tahmkench",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/R"
     },
     {
       "champion": "tahmkench",
@@ -45677,6 +46349,13 @@
       "augmentSlug": "jeweled-gauntlet",
       "tier": "B",
       "ref": "mechanical:ability_crit"
+    },
+    {
+      "champion": "taliyah",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
     },
     {
       "champion": "taliyah",
@@ -46359,6 +47038,13 @@
     },
     {
       "champion": "teemo",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/E/R"
+    },
+    {
+      "champion": "teemo",
       "augment": "Quickstep",
       "augmentSlug": "quickstep",
       "tier": "B",
@@ -46650,6 +47336,13 @@
       "augmentSlug": "echo-cast",
       "tier": "B",
       "ref": "ability-fit:W/E/R"
+    },
+    {
+      "champion": "thresh",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
     },
     {
       "champion": "thresh",
@@ -47948,6 +48641,13 @@
     },
     {
       "champion": "twistedfate",
+      "augment": "Surge Field",
+      "augmentSlug": "surge-field",
+      "tier": "S",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "twistedfate",
       "augment": "Tripleshot",
       "augmentSlug": "tripleshot",
       "tier": "S",
@@ -48260,6 +48960,13 @@
       "augmentSlug": "overflow",
       "tier": "B",
       "ref": "mechanical:mana_scaling"
+    },
+    {
+      "champion": "twistedfate",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
     },
     {
       "champion": "twistedfate",
@@ -49628,6 +50335,13 @@
     },
     {
       "champion": "varus",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "varus",
       "augment": "Slap Around",
       "augmentSlug": "slap-around",
       "tier": "B",
@@ -50164,6 +50878,13 @@
       "augmentSlug": "guilty-pleasure",
       "tier": "B",
       "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "veigar",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
     },
     {
       "champion": "veigar",
@@ -50538,6 +51259,13 @@
     },
     {
       "champion": "velkoz",
+      "augment": "Surge Field",
+      "augmentSlug": "surge-field",
+      "tier": "S",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "velkoz",
       "augment": "Tripleshot",
       "augmentSlug": "tripleshot",
       "tier": "S",
@@ -50703,6 +51431,13 @@
       "augmentSlug": "overflow",
       "tier": "B",
       "ref": "mechanical:mana_scaling"
+    },
+    {
+      "champion": "velkoz",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
     },
     {
       "champion": "velkoz",
@@ -51053,6 +51788,13 @@
       "augmentSlug": "echo-cast",
       "tier": "B",
       "ref": "ability-fit:Q/W/E"
+    },
+    {
+      "champion": "vex",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
     },
     {
       "champion": "vex",
@@ -51315,6 +52057,13 @@
     },
     {
       "champion": "vi",
+      "augment": "Surge Field",
+      "augmentSlug": "surge-field",
+      "tier": "S",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "vi",
       "augment": "Twin Fire",
       "augmentSlug": "twin-fire",
       "tier": "S",
@@ -51931,6 +52680,13 @@
     },
     {
       "champion": "viego",
+      "augment": "Surge Field",
+      "augmentSlug": "surge-field",
+      "tier": "A",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "viego",
       "augment": "Symphony of War",
       "augmentSlug": "symphony-of-war",
       "tier": "A",
@@ -52260,6 +53016,13 @@
     },
     {
       "champion": "viktor",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/E/R"
+    },
+    {
+      "champion": "viktor",
       "augment": "Soul Eater",
       "augmentSlug": "soul-eater",
       "tier": "B",
@@ -52453,6 +53216,13 @@
       "augmentSlug": "overflow",
       "tier": "B",
       "ref": "mechanical:mana_scaling"
+    },
+    {
+      "champion": "vladimir",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
     },
     {
       "champion": "vladimir",
@@ -53706,6 +54476,13 @@
       "augmentSlug": "ominous-pact",
       "tier": "B",
       "ref": "mechanical:lifesteal"
+    },
+    {
+      "champion": "xerath",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
     },
     {
       "champion": "xerath",
@@ -54164,6 +54941,13 @@
     },
     {
       "champion": "xinzhao",
+      "augment": "Surge Field",
+      "augmentSlug": "surge-field",
+      "tier": "A",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "xinzhao",
       "augment": "Symphony of War",
       "augmentSlug": "symphony-of-war",
       "tier": "A",
@@ -54364,6 +55148,13 @@
       "augmentSlug": "overflow",
       "tier": "B",
       "ref": "mechanical:mana_scaling"
+    },
+    {
+      "champion": "xinzhao",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
     },
     {
       "champion": "xinzhao",
@@ -55739,6 +56530,13 @@
     },
     {
       "champion": "yunara",
+      "augment": "Surge Field",
+      "augmentSlug": "surge-field",
+      "tier": "A",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "yunara",
       "augment": "Swift and Safe",
       "augmentSlug": "swift-and-safe",
       "tier": "A",
@@ -56026,6 +56824,13 @@
     },
     {
       "champion": "yuumi",
+      "augment": "Surge Field",
+      "augmentSlug": "surge-field",
+      "tier": "S",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "yuumi",
       "augment": "Tripleshot",
       "augmentSlug": "tripleshot",
       "tier": "S",
@@ -56247,6 +57052,13 @@
       "augmentSlug": "overflow",
       "tier": "B",
       "ref": "mechanical:mana_scaling"
+    },
+    {
+      "champion": "yuumi",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/E/R"
     },
     {
       "champion": "yuumi",
@@ -57790,6 +58602,13 @@
     },
     {
       "champion": "ziggs",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "ziggs",
       "augment": "Quickstep",
       "augmentSlug": "quickstep",
       "tier": "B",
@@ -58102,6 +58921,13 @@
       "augmentSlug": "guilty-pleasure",
       "tier": "B",
       "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "zilean",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
     },
     {
       "champion": "zilean",
@@ -58564,6 +59390,13 @@
       "augmentSlug": "overflow",
       "tier": "B",
       "ref": "mechanical:mana_scaling"
+    },
+    {
+      "champion": "zoe",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
     },
     {
       "champion": "zoe",
@@ -58931,6 +59764,13 @@
     },
     {
       "champion": "zyra",
+      "augment": "Surge Field",
+      "augmentSlug": "surge-field",
+      "tier": "A",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "zyra",
       "augment": "Tooth Fairy",
       "augmentSlug": "tooth-fairy",
       "tier": "A",
@@ -58984,6 +59824,13 @@
       "augmentSlug": "overflow",
       "tier": "B",
       "ref": "mechanical:mana_scaling"
+    },
+    {
+      "champion": "zyra",
+      "augment": "Overloaded",
+      "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
     },
     {
       "champion": "zyra",
