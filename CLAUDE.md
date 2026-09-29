@@ -10,11 +10,11 @@ Maintained by `scripts/update-state.sh` (post-commit hook via
 `scripts/install-hooks.sh`); do not hand-edit this block.
 
 <!-- STATE:START -->
-- Game patch (structural): `26.18`
-- Statistics patch: `26.17`
-- Live augments: `209`
+- Game patch (structural): `26.19`
+- Statistics patch: `26.19`
+- Live augments: `211`
 - Known augment entities: `278`
-- Tests passing: `471`
+- Tests passing: `756`
 - Cross-parity budget: `0` divergent champions
 - Last tag: `model-decision-v1`
 <!-- STATE:END -->
