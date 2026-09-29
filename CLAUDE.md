@@ -6,18 +6,14 @@ JSON in `public/data/`, daily GitHub Actions scrape, Vercel deploy-on-push.
 
 ## Live State
 
-Maintained by `scripts/update-state.sh` (post-commit hook via
-`scripts/install-hooks.sh`); do not hand-edit this block.
+Read it from the source, never from a copy here: data commits come from CI,
+so a checked-in snapshot only drifts.
 
-<!-- STATE:START -->
-- Game patch (structural): `26.18`
-- Statistics patch: `26.17`
-- Live augments: `209`
-- Known augment entities: `278`
-- Tests passing: `471`
-- Cross-parity budget: `0` divergent champions
-- Last tag: `model-decision-v1`
-<!-- STATE:END -->
+- Game / statistics patch: `public/data/pipeline-status.json`
+  (`structural.patch`, `statistics.patch`)
+- Live / known augments: `public/data/augments.json` (live =
+  `availability.status == "confirmed_live"`; known = every row)
+- Test count: `npm test` · latest tag: `git describe --tags --abbrev=0`
 
 ## Operating Principles
 
