@@ -52,16 +52,76 @@ jobs:
       - name: Build before publishing data
         run: npm run build
 
+      # A GITHUB_TOKEN push starts no workflows, so ci.yml and
+      # windows-overlay.yml never see the commit below, yet Vercel deploys it
+      # to production. Their checks therefore run here, before the push, copied
+      # verbatim (update-workflow-ordering.test.ts enforces the parity). They
+      # run only when there is something to publish, to save Actions minutes;
+      # the push shares their condition, so it cannot run without them.
+      - name: Stage data changes
+        id: stage
+        run: |
+          git add data/internal public/data
+          if git diff --cached --quiet; then
+            echo "No data changes"
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install overlay dependencies
+        if: steps.stage.outputs.publish == 'true'
+        working-directory: overlay
+        run: npm ci
+
+      - name: Run lint
+        if: steps.stage.outputs.publish == 'true'
+        run: npm run lint
+
+      - name: Verify built public disclosure boundary
+        if: steps.stage.outputs.publish == 'true'
+        run: python3 scripts/verify_public_bundle_boundary.py
+
+      - name: Rendered-HTML lint (no over-precise or over-certain statistics text)
+        if: steps.stage.outputs.publish == 'true'
+        run: python3 scripts/lint_rendered_html.py
+
+      - name: Run overlay tests
+        if: steps.stage.outputs.publish == 'true'
+        working-directory: overlay
+        run: npm test
+
+      - name: Build overlay
+        if: steps.stage.outputs.publish == 'true'
+        working-directory: overlay
+        run: npm run build
+
+      - name: Audit renderer artifacts
+        if: steps.stage.outputs.publish == 'true'
+        working-directory: overlay
+        run: npm run audit:windows-artifact
+
+      - name: Install Python test dependencies
+        if: steps.stage.outputs.publish == 'true'
+        run: python3 -m pip install pytest numpy
+
+      - name: Run script unit tests
+        if: steps.stage.outputs.publish == 'true'
+        run: cd scripts && python3 -m unittest discover -p "test_*.py"
+
+      - name: Run model tests
+        if: steps.stage.outputs.publish == 'true'
+        run: python3 -m pytest scripts/model/tests -q
+
       # Publish FIRST. The freshness gate used to run before this step and
       # exit non-zero on drift, which meant a run that acquired good data but
       # still trailed upstream committed nothing — a stale-data detector that
       # blocked its own fix.
       - name: Commit and push
+        if: steps.stage.outputs.publish == 'true'
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/internal public/data
-          git diff --cached --quiet && echo "No data changes" && exit 0
           git commit -m "data: auto-update $(date -u +%Y-%m-%d)"
           git push
 
