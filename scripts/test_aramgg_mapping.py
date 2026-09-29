@@ -485,6 +485,17 @@ class LaneWithDocumentedPayloads(unittest.TestCase):
         self.dir = Path(tempfile.mkdtemp())
         for name in lane.FEEDS + lane.COMPANIONS:
             shutil.copy(REAL / name, self.dir / name)
+        # Tests must not inherit the checked-in provider release. Once a real
+        # ARAMGG snapshot is committed, copying it verbatim would make
+        # run_refresh() take the unchanged-release shortcut before these fake
+        # clients exercise identity, credit, rollover and archive behavior.
+        # Give the temporary baseline a distinct observation identity instead.
+        for name in lane.FEEDS:
+            path = self.dir / name
+            doc = json.loads(path.read_text(encoding="utf-8"))
+            doc["dataVersion"] = "fixture-baseline"
+            doc["observationKey"] = "fixture-baseline"
+            path.write_text(json.dumps(doc), encoding="utf-8")
         self.payloads = Payloads()
         # a resumable archive is opt-in per test: passed explicitly as archive_dir=self.archive
         self.archive = Path(tempfile.mkdtemp())
