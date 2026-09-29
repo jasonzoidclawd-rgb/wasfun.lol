@@ -114,10 +114,37 @@ def resolve_global_augment(row, identity_ctx) -> tuple[str | None, str]:
     augmentNameIds of the same rarity (independent evidence: Riot's own id),
     else the display-name / alias-table resolver."""
     key = getattr(row, "source_key", None)
-    if key and key in identity_ctx.known_ids and identity_ctx.rarity_of.get(key) == row.rarity \
-            and row.source_id not in identity_ctx.aliases:
-        return key, "key"
+    if key and key in identity_ctx.known_ids and identity_ctx.rarity_of.get(key) == row.rarity:
+        alias = identity_ctx.aliases.get(row.source_id)
+        if alias is None:
+            return key, "key"
+        if alias.get("augmentId") is None:
+            # reviewed as "no catalog card" before the catalog had this key: the review is out of date
+            return None, "alias:stale"
     return resolve_augment(row.source_id, row.source_name, row.rarity, identity_ctx)
+
+
+def global_stats_rows(global_augments, identity_ctx) -> list[dict]:
+    """The augment-stats-feed rows: one per provider global row, identity resolved."""
+    rows = []
+    for r in global_augments:
+        augment_id, method = resolve_global_augment(r, identity_ctx)
+        row = {"sourceSlug": r.source_id, "name": r.source_name, "rarity": r.rarity, "availability": r.availability,
+               "winRate": r.win_rate_pct, "pickRate": r.pick_rate_pct, "augmentId": augment_id, "identity": method}
+        if r.source_key:
+            row["sourceKey"] = r.source_key
+        if r.population:
+            row["population"] = r.population
+        if r.win_rate_population:
+            row["winRatePopulation"] = r.win_rate_population
+        if r.win_rate_min_games is not None:
+            row["winRateMinimumGames"] = r.win_rate_min_games
+        if r.games is not None:
+            row["games"] = r.games
+        if r.wins is not None:
+            row["wins"] = r.wins
+        rows.append(row)
+    return rows
 
 
 def _populations(values) -> dict[str, int]:
@@ -211,27 +238,9 @@ def build_feeds(
         return f"{e.method} {e.path}"
 
     # ── global augments ────────────────────────────────────────────────────
-    stats_rows = []
-    names = {}
-    for r in batch.global_augments:
-        augment_id, method = resolve_global_augment(r, identity_ctx)
-        names[r.source_id] = r.source_name
-        row = {"sourceSlug": r.source_id, "name": r.source_name, "rarity": r.rarity, "availability": r.availability,
-               "winRate": r.win_rate_pct, "pickRate": r.pick_rate_pct, "augmentId": augment_id, "identity": method}
-        if r.source_key:
-            row["sourceKey"] = r.source_key
-        if r.population:
-            row["population"] = r.population
-        if r.win_rate_population:
-            row["winRatePopulation"] = r.win_rate_population
-        if r.win_rate_min_games is not None:
-            row["winRateMinimumGames"] = r.win_rate_min_games
-        if r.games is not None:
-            row["games"] = r.games
-        if r.wins is not None:
-            row["wins"] = r.wins
-        stats_rows.append(row)
-    live = [r for r in stats_rows if r["availability"] == "live"]
+    stats_rows = global_stats_rows(batch.global_augments, identity_ctx)
+    names = {r["sourceSlug"]: r["name"] for r in stats_rows}
+    live =[r for r in stats_rows if r["availability"] == "live"]
     stats_feed = {
         **header,
         "provenance": {**provenance, "sampleSize": "per-row games" if any("games" in r for r in stats_rows) else None},

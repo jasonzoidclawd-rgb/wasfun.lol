@@ -6,7 +6,9 @@
       structural patch; when the promoted feeds already hold that release (same
       data version, same lane version), prove the key with a free HEAD request,
       stamp `checkedAt` on the feeds and stop: no credits spent
-    → fetch the two lists and check them (same release, complete) before any
+    → fetch augments.json (1 credit) and run the identity check and every
+      augment-stats-feed row check on it before champions.json is fetched
+    → fetch the champion list and check both lists (same release, complete) before any
       per-champion request; refuse up front a per-champion sync the day's
       remaining credits cannot finish; a champion file that answers 404 is
       reported, not fatal; re-read the release descriptor afterwards (a
@@ -56,7 +58,8 @@ from aramgg_adapter_contract import (
     validate_normalized_batch,
 )
 from aramgg_client import CreditBudgetExceeded, HttpStatusError
-from aramgg_feeds import LANE_VERSION, PROVIDER, build_feeds, resolve_global_augment
+from aramgg_feeds import LANE_VERSION, PROVIDER, build_feeds, global_stats_rows
+from augment_stats_identity import needs_review
 from cdragon_snapshot_diff import atomic_write_many, recover_pending_transaction
 from data_paths import INTERNAL_DATA_DIR
 from patch_version import parse_patch
@@ -189,6 +192,37 @@ def run_refresh(
         stage = "fetch"
         raw["global"] = client.fetch_global_augment_payload()
         checkpoint("after-global-fetch")
+
+        # augments.json alone decides the augment-stats-feed rows: check them
+        # all (identities, then every row check the feed validator makes) before
+        # the champion list or any per-champion file is paid for. Reviewed
+        # alias:unresolved rows are deliberately allowed through the identity
+        # check: the provider measurement is preserved, but it cannot
+        # impersonate a CDragon card; they still count against the resolved share.
+        preview_global = getattr(normalizer, "global_rows", None)
+        if preview_global is not None:
+            stage = "release"
+            # the rows drop_zero_game_rows keeps
+            preview = [r for r in preview_global(raw["version"], raw["global"]) if r.games != 0]
+            stage = "identity"
+            if identity_ctx is None:
+                from augment_stats_identity import load_identity_context
+                identity_ctx = load_identity_context()
+            rows = global_stats_rows(preview, identity_ctx)
+            unreviewed = [r for r in rows if r["availability"] == "live" and needs_review(r["identity"])]
+            if unreviewed:
+                sample = ", ".join(f"{r['sourceSlug']}:{r['name']} ({r['identity']})" for r in unreviewed[:8])
+                raise ValueError(
+                    f"{len(unreviewed)} live ARAMGG augments need identity review "
+                    f"before paid champion fetch: {sample}"
+                )
+            stage = "preflight"
+            report = validate_stats_feeds.Report()
+            validate_stats_feeds.check_augment_rows(report, rows)
+            if report.errors:
+                raise ValueError(f"augments.json fails {len(report.errors)} feed checks: {report.errors[:5]}")
+
+        stage = "fetch"
         raw["index"] = client.fetch_champion_index_payload()
         checkpoint("after-champion-index")
 
@@ -198,33 +232,6 @@ def run_refresh(
         if check_lists is not None:
             check_lists(raw["version"], raw["global"], raw["index"])
         ids = normalizer.champion_ids(raw["index"])
-
-        # New identity failures are visible from the cheap global list. Reject
-        # them before the one-request-per-champion loop. Reviewed
-        # alias:unresolved rows are deliberately allowed through: the provider
-        # measurement is preserved, but it cannot impersonate a CDragon card.
-        preview_global = getattr(normalizer, "global_rows", None)
-        if preview_global is not None:
-            stage = "identity"
-            if identity_ctx is None:
-                from augment_stats_identity import load_identity_context
-                identity_ctx = load_identity_context()
-            unreviewed = []
-            for row in preview_global(raw["version"], raw["global"]):
-                augment_id, method = resolve_global_augment(row, identity_ctx)
-                if row.availability == "live" and augment_id is None and (
-                    method == "unmatched"
-                    or method.startswith(("ambiguous", "slug-candidate", "alias:rarity"))
-                ):
-                    unreviewed.append((row.source_id, row.source_name, method))
-            if unreviewed:
-                sample = ", ".join(
-                    f"{sid}:{name} ({method})" for sid, name, method in unreviewed[:8]
-                )
-                raise ValueError(
-                    f"{len(unreviewed)} live ARAMGG augments need identity review "
-                    f"before paid champion fetch: {sample}"
-                )
 
         stage = "fetch"
         # Refuse a per-champion sync today's credits cannot finish before spending any on it:

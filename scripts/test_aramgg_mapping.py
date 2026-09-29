@@ -13,6 +13,7 @@ import json
 import shutil
 import tempfile
 import unittest
+from dataclasses import replace
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -488,9 +489,59 @@ class LaneWithDocumentedPayloads(unittest.TestCase):
     def tearDown(self):
         shutil.rmtree(self.dir)
 
-    def refresh(self, client=None, now=NOW, **kw):
+    def refresh(self, client=None, now=NOW, identity_ctx=IDENTITY, **kw):
         return lane.run_refresh(client or FakeClient(self.payloads), AramggNormalizer(), CONFIRMED_CONTRACT,
-                                data_dir=self.dir, identity_ctx=IDENTITY, roster=ROSTER, now=lambda: now, **kw)
+                                data_dir=self.dir, identity_ctx=identity_ctx, roster=ROSTER, now=lambda: now, **kw)
+
+    def with_null_aliases(self, source_ids):
+        """IDENTITY plus reviewed "no catalog card" decisions for these provider rows."""
+        extra = {sid: {"sourceSlug": sid, "augmentId": None, "reason": "test", "reviewedAt": "2026-09-29"}
+                 for sid in source_ids}
+        return replace(IDENTITY, aliases={**IDENTITY.aliases, **extra})
+
+    def assert_failed_on_the_augment_list(self, stage, **kw):
+        """Refused after augments.json (1 credit): no champion list, no per-champion file, nothing promoted."""
+        before = {n: (self.dir / n).read_bytes() for n in lane.FEEDS}
+        client = FakeClient(self.payloads)
+        with self.assertRaises(lane.RefreshFailed) as ctx:
+            self.refresh(client=client, **kw)
+        self.assertEqual(ctx.exception.stage, stage, ctx.exception)
+        self.assertEqual(client.calls, ["version", "global"])
+        self.assertEqual({n: (self.dir / n).read_bytes() for n in lane.FEEDS}, before)
+        return ctx.exception
+
+    def test_a_new_live_augment_costs_only_the_augment_list(self):
+        self.payloads.augment_rows[0].update(name="Brand New Augment", key="BrandNewAugment")
+        self.assert_failed_on_the_augment_list("identity")
+
+    def test_the_augment_feed_checks_run_before_the_champion_list(self):
+        with self.subTest("reviewed provider-only rows push the resolved share under the floor"):
+            self.payloads = Payloads()
+            rows = self.payloads.augment_rows[:len(self.payloads.augment_rows) // 8]
+            for i, r in enumerate(rows):
+                r.update(name=f"Provider Only {i}", key=f"ProviderOnly{i}")
+            error = self.assert_failed_on_the_augment_list(
+                "preflight", identity_ctx=self.with_null_aliases(str(r["id"]) for r in rows))
+            self.assertIn("resolved to a CDragon id", str(error))
+        with self.subTest("win rates off the percent scale"):
+            self.payloads = Payloads()
+            for r in self.payloads.augment_rows:
+                r["stats"]["winRate"] = 0.004
+            error = self.assert_failed_on_the_augment_list("preflight")
+            self.assertIn("median live win rate", str(error))
+        with self.subTest("too few live augments"):
+            self.payloads = Payloads()
+            for r in self.payloads.augment_rows[100:]:
+                r["enabled"] = False
+            error = self.assert_failed_on_the_augment_list("preflight")
+            self.assertIn("live augments <", str(error))
+
+    def test_a_stale_no_match_review_blocks_before_the_champion_list(self):
+        # reviewed as "no catalog card", but the catalog now has the provider's key at this rarity
+        row = self.payloads.augment_rows[0]
+        self.assertIn(row["key"], IDENTITY.known_ids)
+        error = self.assert_failed_on_the_augment_list("identity", identity_ctx=self.with_null_aliases([str(row["id"])]))
+        self.assertIn("alias:stale", str(error))
 
     def feed(self, name):
         return json.loads((self.dir / name).read_text(encoding="utf-8"))

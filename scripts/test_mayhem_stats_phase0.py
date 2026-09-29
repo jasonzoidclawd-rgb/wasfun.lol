@@ -278,6 +278,13 @@ class ValidatorTests(unittest.TestCase):
         self.assertEqual(self._errors(V.check_champion_builds, self._build()), [])
         self.assertEqual(self._errors(V.check_augment_stats, self._full_feed()), [])
 
+    def test_a_stale_no_match_review_counts_as_undecided(self):
+        doc = self._full_feed()
+        for row in doc["rows"][:V.MAX_NEW_UNMATCHED + 1]:
+            row.update(augmentId=None, identity="alias:stale")
+        errors = self._errors(V.check_augment_stats, doc)
+        self.assertTrue(any("neither matched nor reviewed" in e for e in errors), errors)
+
     def test_a_truncated_augment_list_fails(self):
         errors = self._errors(V.check_augment_stats, self._full_feed(V.MIN_LIVE_AUGMENTS - 1))
         self.assertTrue(any("truncated" in e for e in errors), errors)

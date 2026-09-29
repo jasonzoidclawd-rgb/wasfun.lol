@@ -26,6 +26,7 @@ from datetime import datetime
 import sys
 from pathlib import Path
 
+from augment_stats_identity import needs_review
 from data_paths import INTERNAL_DATA_DIR
 
 RARITIES = {"prismatic", "gold", "silver"}
@@ -93,10 +94,16 @@ def _common(rep: Report, name: str, doc: dict) -> None:
 
 def check_augment_stats(rep: Report, doc: dict) -> None:
     _common(rep, "augment-stats-feed", doc)
+    check_augment_rows(rep, doc.get("rows", []))
+
+
+def check_augment_rows(rep: Report, rows: list[dict]) -> None:
+    """Every check on the rows themselves. The ARAMGG lane also runs this on the
+    rows built from augments.json alone, before any per-champion credit."""
     seen = set()
     live_ids: set[str] = set()
     live = resolved = new_unmatched = 0
-    for i, row in enumerate(doc.get("rows", [])):
+    for i, row in enumerate(rows):
         where = f"augment-stats-feed rows[{i}] {row.get('sourceSlug')}"
         for key in ("sourceSlug", "name", "rarity", "availability", "winRate", "pickRate", "augmentId", "identity"):
             if key not in row:
@@ -117,15 +124,14 @@ def check_augment_stats(rep: Report, doc: dict) -> None:
         if row.get("availability") == "live":
             live += 1
             resolved += bool(row.get("augmentId"))
-            identity = str(row.get("identity", ""))
-            new_unmatched += identity == "unmatched" or identity.startswith(("ambiguous", "slug-candidate", "alias:rarity"))
+            new_unmatched += needs_review(str(row.get("identity", "")))
     # Rates are percentages. A median win rate far from 50 means a scale error
     # (e.g. 0..1 fractions), not a real meta.
-    live_pr = [r["pickRate"] for r in doc.get("rows", [])
+    live_pr = [r["pickRate"] for r in rows
                if r.get("availability") == "live" and isinstance(r.get("pickRate"), (int, float))]
     if len(live_pr) >= 20 and max(live_pr) <= 1.0:
         rep.err("augment-stats-feed: every live pickRate is <= 1: a 0..1 scale, not percentages")
-    live_wr = sorted(r["winRate"] for r in doc.get("rows", [])
+    live_wr = sorted(r["winRate"] for r in rows
                      if r.get("availability") == "live" and isinstance(r.get("winRate"), (int, float)))
     if live_wr and not 30 <= live_wr[len(live_wr) // 2] <= 70:
         rep.err(f"augment-stats-feed: median live win rate {live_wr[len(live_wr) // 2]!r} is not a percentage near 50")
