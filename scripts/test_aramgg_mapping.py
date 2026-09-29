@@ -27,6 +27,7 @@ from aramgg_adapter_contract import (
 from aramgg_client import AuthError, CreditBudgetExceeded, HttpStatusError
 from aramgg_feeds import build_feeds
 from aramgg_normalize import AramggNormalizer, patch_from_client_version
+from aramgg_raw_archive import RawArchive
 from augment_stats_identity import load_identity_context
 import validate_stats_feeds
 
@@ -485,9 +486,12 @@ class LaneWithDocumentedPayloads(unittest.TestCase):
         for name in lane.FEEDS + lane.COMPANIONS:
             shutil.copy(REAL / name, self.dir / name)
         self.payloads = Payloads()
+        # a resumable archive is opt-in per test: passed explicitly as archive_dir=self.archive
+        self.archive = Path(tempfile.mkdtemp())
 
     def tearDown(self):
         shutil.rmtree(self.dir)
+        shutil.rmtree(self.archive)
 
     def refresh(self, client=None, now=NOW, identity_ctx=IDENTITY, **kw):
         return lane.run_refresh(client or FakeClient(self.payloads), AramggNormalizer(), CONFIRMED_CONTRACT,
@@ -667,6 +671,119 @@ class LaneWithDocumentedPayloads(unittest.TestCase):
         for stats, structural in (("26.16", "26.19"), ("36.19", "26.19"), ("26.19", "27.19"), ("26.20", "27.3")):
             with self.subTest(stats=stats), self.assertRaises(lane.ReleaseMismatch):
                 lane.check_patch_against_structural(stats, structural)
+
+    # ── raw archive: archive / resume / replay ──────────────────────────────
+    @staticmethod
+    def _boom_at(name):
+        return lambda s: (_ for _ in ()).throw(OSError("stop")) if s == name else None
+
+    def test_archive_captures_every_payload_as_it_arrives(self):
+        summary = self.refresh(archive_dir=self.archive)
+        archive = RawArchive(self.archive)
+        self.assertIsNotNone(archive.version_payload())
+        self.assertIsNotNone(archive.global_payload())
+        self.assertIsNotNone(archive.index_payload())
+        self.assertEqual(set(archive.load_details()), {str(c["id"]) for c in ROSTER})
+        self.assertEqual(archive.data_version(), summary["dataVersion"])
+
+    def test_resume_after_a_mid_loop_crash_only_fetches_the_missing_champions(self):
+        first_client = FakeClient(self.payloads)
+        with self.assertRaises(lane.RefreshFailed) as ctx:
+            self.refresh(client=first_client, archive_dir=self.archive, checkpoint=self._boom_at("mid-champion-fetch"))
+        self.assertEqual(ctx.exception.stage, "fetch")
+        already = len(RawArchive(self.archive).load_details())
+        self.assertTrue(0 < already < len(ROSTER), already)
+        self.assertEqual(sum(1 for c in first_client.calls if c.startswith("detail:")), already)
+
+        second_client = FakeClient(self.payloads)
+        summary = self.refresh(client=second_client, archive_dir=self.archive, resume=True)
+        self.assertEqual(summary["champions"], len(ROSTER))
+        self.assertEqual(sum(1 for c in second_client.calls if c.startswith("detail:")), len(ROSTER) - already)
+        self.assertEqual(len(RawArchive(self.archive).load_details()), len(ROSTER))
+
+        # fully archived now: a further resume needs zero more per-champion credits
+        third_client = FakeClient(self.payloads, credits_remaining=0)
+        self.refresh(client=third_client, archive_dir=self.archive, resume=True,
+                     now=datetime(2026, 9, 27, 22, 0, tzinfo=timezone.utc))
+        self.assertEqual(sum(1 for c in third_client.calls if c.startswith("detail:")), 0)
+
+    def test_resume_budget_check_counts_only_what_is_missing(self):
+        with self.assertRaises(lane.RefreshFailed):
+            self.refresh(archive_dir=self.archive, checkpoint=self._boom_at("mid-champion-fetch"))
+        already = len(RawArchive(self.archive).load_details())
+        missing = len(ROSTER) - already
+        # exactly enough for what's missing, nowhere near enough for a from-scratch fetch
+        client = FakeClient(self.payloads, credits_remaining=missing)
+        summary = self.refresh(client=client, archive_dir=self.archive, resume=True,
+                               now=datetime(2026, 9, 27, 22, 0, tzinfo=timezone.utc))
+        self.assertEqual(summary["champions"], len(ROSTER))
+
+    def test_replay_makes_no_requests_and_recovers_a_post_fetch_failure(self):
+        before = {n: (self.dir / n).read_bytes() for n in lane.FEEDS}
+        with self.assertRaises(lane.RefreshFailed) as ctx:
+            self.refresh(archive_dir=self.archive, checkpoint=self._boom_at("after-normalization"))
+        self.assertEqual(ctx.exception.stage, "normalize")
+        self.assertEqual({n: (self.dir / n).read_bytes() for n in lane.FEEDS}, before)
+        self.assertEqual(len(RawArchive(self.archive).load_details()), len(ROSTER))
+
+        # client=None: the replay path structurally cannot touch the client
+        summary = lane.run_refresh(None, AramggNormalizer(), CONFIRMED_CONTRACT, data_dir=self.dir,
+                                   identity_ctx=IDENTITY, roster=ROSTER, now=lambda: NOW,
+                                   archive_dir=self.archive, replay=True)
+        self.assertEqual(summary["champions"], len(ROSTER))
+        self.assertEqual(validate_stats_feeds.validate(self.dir).errors, [])
+
+    def test_replay_fails_closed_on_an_incomplete_archive(self):
+        def replay():
+            return lane.run_refresh(None, AramggNormalizer(), CONFIRMED_CONTRACT, data_dir=self.dir,
+                                    identity_ctx=IDENTITY, roster=ROSTER, now=lambda: NOW,
+                                    archive_dir=self.archive, replay=True)
+
+        with self.subTest("no archive at all"):
+            with self.assertRaises(lane.RefreshFailed) as ctx:
+                replay()
+            self.assertEqual(ctx.exception.stage, "replay")
+
+        with self.subTest("missing some champion payloads"):
+            archive = RawArchive(self.archive)
+            identity = AramggNormalizer().release_identity(self.payloads.version)
+            archive.ensure_version(identity, self.payloads.version)
+            archive.set_global(self.payloads.global_)
+            archive.set_index(self.payloads.index)
+            only = str(ROSTER[0]["id"])
+            archive.set_detail(only, self.payloads.details[only])
+            with self.assertRaises(lane.RefreshFailed) as ctx:
+                replay()
+            self.assertEqual(ctx.exception.stage, "replay")
+            self.assertIn("missing", str(ctx.exception))
+
+    def test_a_new_data_version_invalidates_the_old_archive(self):
+        with self.assertRaises(lane.RefreshFailed):
+            self.refresh(archive_dir=self.archive, checkpoint=self._boom_at("mid-champion-fetch"))
+        already = len(RawArchive(self.archive).load_details())
+        self.assertTrue(0 < already < len(ROSTER), already)
+
+        self.payloads.version = config(data_version="16.19.2")
+        self.payloads.global_["meta"]["dataVersion"] = "16.19.2"
+        self.payloads.index["meta"]["dataVersion"] = "16.19.2"
+        client = FakeClient(self.payloads)
+        summary = self.refresh(client=client, archive_dir=self.archive, resume=True,
+                               now=datetime(2026, 9, 27, 22, 0, tzinfo=timezone.utc))
+        self.assertNotIn("unchanged", summary)
+        # a new release must never reuse the old release's archived payloads
+        self.assertEqual(sum(1 for c in client.calls if c.startswith("detail:")), len(ROSTER))
+        self.assertEqual(RawArchive(self.archive).data_version(), "16.19.2")
+
+    def test_resume_and_replay_are_mutually_exclusive(self):
+        # a precondition on the call itself, checked before any work starts —
+        # not a failed refresh attempt, so it's a bare ValueError, not RefreshFailed
+        with self.assertRaises(ValueError):
+            self.refresh(archive_dir=self.archive, resume=True, replay=True)
+
+    def test_replay_needs_an_archive_dir(self):
+        with self.assertRaises(ValueError):
+            lane.run_refresh(None, AramggNormalizer(), CONFIRMED_CONTRACT, data_dir=self.dir,
+                             identity_ctx=IDENTITY, roster=ROSTER, now=lambda: NOW, replay=True)
 
 
 class Probe(unittest.TestCase):
