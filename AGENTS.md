@@ -44,7 +44,8 @@ timestamp (see CLAUDE.md). Verification evidence: use `/usr/bin/diff`,
 - Never hand-edit `public/data/` (generated; curated fields are pipeline-owned).
 - New user-facing copy goes through all five `messages/*.json` in one commit.
 - Tag before risky overlay work; the overlay's working state is sacred.
-- The daily data cron commits to `main` at 22:00 UTC — rebase before pushing;
+- Data workflows commit to `main` (`update-data.yml` 10:00 + 22:00 UTC,
+  `update-pbe-preview.yml` every 6 h) — rebase before pushing;
   resolve data-file conflicts by regenerating, never by hand-merging JSON.
 
 ## Data Ladder & Anti-Scraping
@@ -105,6 +106,18 @@ locale-degraded data breaks the product even when app tests are green.
   page. Promotion is the git commit — never commit partial regeneration
   output; recover local failures via git, and curated fields flow only through
   the snapshot/restore steps.
+- A workflow's `GITHUB_TOKEN` push starts no workflows, yet Vercel deploys
+  every `main` push to production. So every workflow that can push runs all
+  of `ci.yml` plus the data-relevant `windows-overlay.yml` checks itself,
+  before the push and in the pushing job; a new publisher (e.g. an ARAMGG
+  ingest) adopts the same steps. `update-workflow-ordering.test.ts` enforces it.
+- `main` has no branch protection: on this private repo's plan, protection and
+  rulesets are unavailable (the API returns 403). Nothing server-side stops a
+  direct, unreviewed, failing, or force push, and each one ships to production.
+  Change `main` only by merging a PR with green CI; publishers push
+  fast-forward only; keep the repository's default workflow token read-only
+  (the gate test assumes only `contents: write` workflows can push). Enabling
+  protection is an owner decision (paid plan or public repo).
 - Locale enrichment (step 10b) is part of the refresh, not optional; a refresh
   that drops localized fields is a regression even if English pages look fine.
 - Hardcoded patch numbers in workflows/scripts are bugs — read the patch from
