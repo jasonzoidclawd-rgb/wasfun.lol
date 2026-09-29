@@ -123,12 +123,6 @@
    "reviewedAt": "2026-09-28"
   },
   {
-   "sourceSlug": "2123",
-   "augmentId": null,
-   "reason": "ARAMGG live row 2123 (Overloaded, prismatic) has sourceKey Overloaded, which is present in the latest Riot/CDragon registry, but the current site augment catalog does not yet expose that augmentId. Reviewed 2026-09-28; keep unresolved until the catalog promotion lands so statistics cannot create a stats-only card ahead of the product catalog.",
-   "reviewedAt": "2026-09-28"
-  },
-  {
    "sourceSlug": "2125",
    "augmentId": null,
    "reason": "ARAMGG live row 2125 (It's Go Time, silver; sourceKey ItsGoTime) was reviewed after the 2026-09-28 live API ingest. No independently verified augmentId exists in the current site catalog for this provider identity. Preserve the provider row for baselines/provenance but leave augmentId unresolved rather than guessing.",
@@ -156,12 +150,6 @@
    "sourceSlug": "2132",
    "augmentId": null,
    "reason": "ARAMGG live row 2132 (Warlock Juicebox, gold; sourceKey WarlockJuicebox) was reviewed after the 2026-09-28 live API ingest. No independently verified augmentId exists in the current site catalog for this provider identity. Preserve the provider row for baselines/provenance but leave augmentId unresolved rather than guessing.",
-   "reviewedAt": "2026-09-28"
-  },
-  {
-   "sourceSlug": "2134",
-   "augmentId": null,
-   "reason": "ARAMGG live row 2134 (Surge Field, prismatic) has sourceKey SurgeField, which is present in the latest Riot/CDragon registry, but the current site augment catalog does not yet expose that augmentId. Reviewed 2026-09-28; keep unresolved until the catalog promotion lands so statistics cannot create a stats-only card ahead of the product catalog.",
    "reviewedAt": "2026-09-28"
   },
   {
