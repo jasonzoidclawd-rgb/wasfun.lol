@@ -240,7 +240,7 @@ def build_feeds(
     # ── global augments ────────────────────────────────────────────────────
     stats_rows = global_stats_rows(batch.global_augments, identity_ctx)
     names = {r["sourceSlug"]: r["name"] for r in stats_rows}
-    live =[r for r in stats_rows if r["availability"] == "live"]
+    live = [r for r in stats_rows if r["availability"] == "live"]
     stats_feed = {
         **header,
         "provenance": {**provenance, "sampleSize": "per-row games" if any("games" in r for r in stats_rows) else None},
