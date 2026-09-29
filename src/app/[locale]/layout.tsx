@@ -19,10 +19,16 @@ import "@/styles/globals.css";
 // body text, Inter only for the pre-v3 tier badges. CJK locales fall through to
 // the platform CJK stack defined in globals.css (PingFang / JhengHei / Noto
 // Sans CJK), so we don't ship CJK webfonts.
+// inter-latin.woff2 is an unsubsetted 352KB file (vs ~22KB per Barlow weight)
+// for a font used only on small tier-rank badges — not worth its own eager
+// preload on every page; `swap` still shows text immediately from the
+// fallback while it loads. TODO: re-subset to the two weights .tier-label/
+// .tier-mini actually use (600, 700).
 const inter = localFont({
   src: "../../../public/fonts/inter-latin.woff2",
   display: "swap",
   variable: "--font-inter",
+  preload: false,
 });
 const barlow = localFont({
   src: [
@@ -158,6 +164,9 @@ export default async function LocaleLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
         />
+        {/* Champion icons are preloaded from this origin on several pages; without a hint
+            the first request pays a full DNS+TLS round trip before it can start. */}
+        <link rel="preconnect" href="https://raw.communitydragon.org" crossOrigin="" />
         <NextIntlClientProvider messages={messages}>
           <NavigationProgress />
           <RegisterServiceWorker />
