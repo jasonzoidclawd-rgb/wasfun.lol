@@ -6,14 +6,20 @@ on:
 permissions:
   contents: write
 
+# One keyed ARAMGG run at a time: the daily credit pool belongs to the key, not to a branch.
+concurrency:
+  group: aramgg-credits
+  cancel-in-progress: false
+
 jobs:
   ingest:
+    # Commits feeds to the branch it runs on, so never main: the lane stays off in production.
+    if: startsWith(github.ref, 'refs/heads/') && github.ref != 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: claude/verify-environment-setup-gn7soq
           fetch-depth: 0
 
       - uses: actions/setup-python@v5
@@ -25,7 +31,7 @@ jobs:
           ARAMGG_DATA_API_KEY: ${{ secrets.ARAMGG_DATA_API_KEY }}
         run: |
           set -euo pipefail
-          python3 scripts/fetch_aramgg_stats.py --enable --force
+          python3 scripts/fetch_aramgg_stats.py --enable
 
       - name: Validate generated feeds
         run: |
@@ -81,4 +87,4 @@ jobs:
             exit 0
           fi
           git commit -m "data: ingest ARAMGG champion pair outcomes"
-          git push origin HEAD:claude/verify-environment-setup-gn7soq
+          git push origin "HEAD:${GITHUB_REF_NAME}"

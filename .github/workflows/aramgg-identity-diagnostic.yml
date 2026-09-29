@@ -1,15 +1,15 @@
 name: ARAMGG Identity Diagnostic
 
 on:
-  push:
-    branches:
-      - claude/verify-environment-setup-gn7soq
-    paths:
-      - .github/workflows/aramgg-identity-diagnostic.yml
   workflow_dispatch:
 
 permissions:
   contents: read
+
+# One keyed ARAMGG run at a time: the daily credit pool belongs to the key, not to a branch.
+concurrency:
+  group: aramgg-credits
+  cancel-in-progress: false
 
 jobs:
   diagnose:
@@ -17,8 +17,6 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: claude/verify-environment-setup-gn7soq
 
       - uses: actions/setup-python@v5
         with:
@@ -42,8 +40,7 @@ jobs:
           version = client.fetch_version_payload()
           payload = client.fetch_global_augment_payload()
           normalizer = AramggNormalizer()
-          release = normalizer._release(version)
-          rows, _ = normalizer._global_augments(payload, release, [], [])
+          rows = normalizer.global_rows(version, payload)
           identity = load_identity_context()
           unresolved = []
           for r in rows:
