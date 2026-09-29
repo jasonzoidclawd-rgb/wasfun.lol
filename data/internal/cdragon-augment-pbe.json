@@ -3,9 +3,9 @@
   "entity_type": "augment",
   "branch": "pbe",
   "lane": "preview",
-  "source_version": "16.20.8228977+branch.main.content.beta",
-  "source_patch_label": "pbe-cycle-16.20.8228977+branch.main.content.beta",
-  "observed_at": "2026-09-29T17:25:20.996915Z",
+  "source_version": "16.20.8232780+branch.main.content.beta",
+  "source_patch_label": "pbe-cycle-16.20.8232780+branch.main.content.beta",
+  "observed_at": "2026-09-29T21:43:40.987406Z",
   "source_url": "",
   "entities": [
     {
@@ -1116,7 +1116,7 @@
       "fields": {
         "name": "Juiced",
         "rarity": "silver",
-        "tooltip": "<OnHit> %i:OnHit% On-Hit</OnHit> consume <scaleMana>@Calc_Mana_Cost@ Mana</scaleMana> to deal <magicDamage>@Calc_Damage@ magic damage</magicDamage>, this damage can <crit>Critically Strike</crit>.<br><br><rules>Damage Dealt: @f1.0@<br>Mana Consumed: @f2.0@</rules>"
+        "tooltip": "<OnHit> %i:OnHit% On-Hit</OnHit> deal <magicDamage>@Calc_Damage@ magic damage</magicDamage>, this damage can <crit>Critically Strike</crit>.<br><br><rules>Damage Dealt: @f1.0@</rules>"
       },
       "id": "ARAM_Juiced",
       "names": {
