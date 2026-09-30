@@ -73,9 +73,12 @@ def observation_identity(doc: dict) -> str | None:
 
 def carry_first_seen(previous: dict | None, new: dict, fetched_at: str) -> dict:
     """Stamp `observationFirstSeenAt` on a new feed: the previous feed's value
-    when both carry the same observation identity, else this fetch's time."""
+    when both come from the same provider and carry the same observation
+    identity, else this fetch's time."""
     same = (
         previous is not None
+        # two providers dated the same day share a "dataDate:…" key, never an observation
+        and (previous.get("provenance") or {}).get("provider") == (new.get("provenance") or {}).get("provider")
         and observation_identity(previous) is not None
         and observation_identity(previous) == observation_identity(new)
         and parse_time(previous.get("observationFirstSeenAt")) is not None

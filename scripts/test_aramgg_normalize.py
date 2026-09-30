@@ -112,6 +112,15 @@ class Freshness(unittest.TestCase):
         self.assertEqual(carry_first_seen(prev, {"dataVersion": "v8"}, NOW.isoformat())["observationFirstSeenAt"], NOW.isoformat())
         self.assertEqual(carry_first_seen(None, {"dataVersion": "v8"}, NOW.isoformat())["observationFirstSeenAt"], NOW.isoformat())
 
+    def test_first_seen_never_carries_across_providers(self):
+        # two providers dated the same day share the key "dataDate:…" but not the observation
+        prev = {"dataDate": "2026-09-29", "provenance": {"provider": "arammayhem.com"},
+                "observationFirstSeenAt": "2026-09-30T16:21:40+00:00"}
+        new = {"dataDate": "2026-09-29", "observationKey": "dataDate:2026-09-29", "provenance": {"provider": "aramgg"}}
+        self.assertEqual(carry_first_seen(prev, new, NOW.isoformat())["observationFirstSeenAt"], NOW.isoformat())
+        same = {**prev, "provenance": {"provider": "aramgg"}}
+        self.assertEqual(carry_first_seen(same, new, NOW.isoformat())["observationFirstSeenAt"], "2026-09-30T16:21:40+00:00")
+
     def test_identity_uses_version_then_time_then_date(self):
         self.assertEqual(observation_identity({"dataVersion": "v1", "dataDate": "2026-09-26"}), "dataVersion:v1")
         self.assertEqual(observation_identity({"dataDate": "2026-09-26"}), "dataDate:2026-09-26")
