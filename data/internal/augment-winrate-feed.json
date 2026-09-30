@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "identity_key": "CDragon augmentNameId",
   "source": "arammayhem",
-  "generated_at": "2026-09-30T00:55:28.774830+00:00",
+  "generated_at": "2026-09-30T16:10:49.972331+00:00",
   "counts": {
     "sourceRows": 201,
     "matchedAugmentIds": 118,
@@ -12,124 +12,124 @@
     "sourceRowsWithoutWinRate": 0
   },
   "win_rates": {
-    "ARAM_ADAPt": 55.92,
-    "ARAM_AllForYou": 50.34,
-    "ARAM_ApexInventor": 49.71,
-    "ARAM_Archmage": 52.89,
-    "ARAM_BacktoBasics": 57.77,
-    "ARAM_BigBrain": 52.65,
-    "ARAM_BladeWaltz": 50.18,
-    "ARAM_BluntForce": 58.6,
-    "ARAM_BreadAndButter": 52.78,
-    "ARAM_BreadAndCheese": 51.91,
-    "ARAM_BreadAndJam": 50.1,
+    "ARAM_ADAPt": 55.76,
+    "ARAM_AllForYou": 50.29,
+    "ARAM_ApexInventor": 49.94,
+    "ARAM_Archmage": 52.82,
+    "ARAM_BacktoBasics": 57.86,
+    "ARAM_BigBrain": 52.47,
+    "ARAM_BladeWaltz": 50.05,
+    "ARAM_BluntForce": 58.58,
+    "ARAM_BreadAndButter": 52.74,
+    "ARAM_BreadAndCheese": 51.93,
+    "ARAM_BreadAndJam": 50.16,
     "ARAM_CantTouchThis": 48.53,
-    "ARAM_CelestialBody": 54.44,
-    "ARAM_CircleofDeath": 53.08,
-    "ARAM_CourageoftheColossus": 49.91,
-    "ARAM_Cruelty": 50.37,
-    "ARAM_Dashing": 50.65,
-    "ARAM_DawnbringersResolve": 51.72,
-    "ARAM_Deft": 55.82,
-    "ARAM_DiveBomber": 52.75,
-    "ARAM_DivineIntervention": 48.98,
-    "ARAM_DontBlink": 52.33,
-    "ARAM_DrawYourSword": 60.93,
-    "ARAM_DropBear": 56.22,
+    "ARAM_CelestialBody": 54.49,
+    "ARAM_CircleofDeath": 52.84,
+    "ARAM_CourageoftheColossus": 50.07,
+    "ARAM_Cruelty": 50.45,
+    "ARAM_Dashing": 50.66,
+    "ARAM_DawnbringersResolve": 51.85,
+    "ARAM_Deft": 56.03,
+    "ARAM_DiveBomber": 52.83,
+    "ARAM_DivineIntervention": 49.04,
+    "ARAM_DontBlink": 52.6,
+    "ARAM_DrawYourSword": 60.94,
+    "ARAM_DropBear": 56.38,
     "ARAM_Dropkick": 56.28,
-    "ARAM_DualWield": 56.74,
-    "ARAM_EmpoweredByTheFaithful": 49.47,
-    "ARAM_EndlessHunt": 51.57,
-    "ARAM_Erosion": 53.27,
-    "ARAM_EtherealWeapon": 57.75,
-    "ARAM_Eureka": 58.45,
-    "ARAM_FanTheHammer": 52.76,
-    "ARAM_FeyMagic": 48.66,
-    "ARAM_Firebrand": 50.86,
-    "ARAM_Firefox": 50.28,
-    "ARAM_FirstAidKit": 51.54,
-    "ARAM_Flashbang": 47.52,
-    "ARAM_FromBeginningToEnd": 57.42,
-    "ARAM_GetExcited": 52.58,
-    "ARAM_GiantSlayer": 56.71,
+    "ARAM_DualWield": 56.63,
+    "ARAM_EmpoweredByTheFaithful": 49.44,
+    "ARAM_EndlessHunt": 51.67,
+    "ARAM_Erosion": 53.33,
+    "ARAM_EtherealWeapon": 57.72,
+    "ARAM_Eureka": 58.39,
+    "ARAM_FanTheHammer": 52.72,
+    "ARAM_FeyMagic": 48.97,
+    "ARAM_Firebrand": 50.8,
+    "ARAM_Firefox": 50.36,
+    "ARAM_FirstAidKit": 51.51,
+    "ARAM_Flashbang": 47.6,
+    "ARAM_FromBeginningToEnd": 57.49,
+    "ARAM_GetExcited": 52.57,
+    "ARAM_GiantSlayer": 56.64,
     "ARAM_Goliath": 57.45,
-    "ARAM_Goredrink": 55.99,
-    "ARAM_HeavyHitter": 57.96,
-    "ARAM_Hellbent": 50.16,
-    "ARAM_HighRoller": 52.72,
-    "ARAM_Homeguard": 55.79,
-    "ARAM_IceCold": 53.06,
-    "ARAM_ImTheJuggernaut": 47.61,
-    "ARAM_Impassable": 47.83,
-    "ARAM_InfernalConduit": 57.29,
-    "ARAM_InfernalSoul": 50.17,
-    "ARAM_InfernoTriggered": 48.53,
-    "ARAM_ItsKillingTime": 49.88,
-    "ARAM_Juiced": 46.88,
-    "ARAM_LegDay": 53.42,
-    "ARAM_LightemUp": 50.47,
-    "ARAM_MadScientist": 57.7,
-    "ARAM_MagicMissile": 54.59,
-    "ARAM_Marksmage": 53.08,
-    "ARAM_MasterofDuality": 50.25,
-    "ARAM_MindtoMatter": 53.0,
-    "ARAM_Minionmancer": 50.54,
-    "ARAM_MountainSoul": 47.83,
-    "ARAM_Multishot": 46.12,
-    "ARAM_MysticPunch": 55.39,
-    "ARAM_OceanSoul": 53.4,
-    "ARAM_OkBoomerang": 50.96,
-    "ARAM_OmniSoul": 53.09,
-    "ARAM_OutlawsGrit": 53.76,
-    "ARAM_Overflow": 51.68,
-    "ARAM_PandorasBox": 49.91,
-    "ARAM_PhenomenalEvil": 58.21,
-    "ARAM_ProteinShake": 50.01,
-    "ARAM_Purist_Caster": 54.15,
-    "ARAM_Quest_SteelYourHeart": 59.31,
-    "ARAM_Quest_UrfsChampion": 53.41,
-    "ARAM_Quest_WoogletsWitchcap": 55.09,
-    "ARAM_Quickstep": 47.96,
-    "ARAM_Recursion": 60.99,
-    "ARAM_ScopedWeapons": 51.42,
+    "ARAM_Goredrink": 55.96,
+    "ARAM_HeavyHitter": 58.0,
+    "ARAM_Hellbent": 49.85,
+    "ARAM_HighRoller": 52.71,
+    "ARAM_Homeguard": 55.88,
+    "ARAM_IceCold": 53.05,
+    "ARAM_ImTheJuggernaut": 47.64,
+    "ARAM_Impassable": 47.79,
+    "ARAM_InfernalConduit": 57.31,
+    "ARAM_InfernalSoul": 50.18,
+    "ARAM_InfernoTriggered": 48.65,
+    "ARAM_ItsKillingTime": 49.94,
+    "ARAM_Juiced": 46.8,
+    "ARAM_LegDay": 53.38,
+    "ARAM_LightemUp": 50.85,
+    "ARAM_MadScientist": 57.67,
+    "ARAM_MagicMissile": 54.53,
+    "ARAM_Marksmage": 52.9,
+    "ARAM_MasterofDuality": 50.33,
+    "ARAM_MindtoMatter": 52.9,
+    "ARAM_Minionmancer": 50.62,
+    "ARAM_MountainSoul": 47.81,
+    "ARAM_Multishot": 46.11,
+    "ARAM_MysticPunch": 55.33,
+    "ARAM_OceanSoul": 53.42,
+    "ARAM_OkBoomerang": 51.06,
+    "ARAM_OmniSoul": 53.05,
+    "ARAM_OutlawsGrit": 53.71,
+    "ARAM_Overflow": 51.77,
+    "ARAM_PandorasBox": 49.94,
+    "ARAM_PhenomenalEvil": 58.27,
+    "ARAM_ProteinShake": 50.17,
+    "ARAM_Purist_Caster": 54.11,
+    "ARAM_Quest_SteelYourHeart": 59.26,
+    "ARAM_Quest_UrfsChampion": 53.39,
+    "ARAM_Quest_WoogletsWitchcap": 55.1,
+    "ARAM_Quickstep": 48.05,
+    "ARAM_Recursion": 61.0,
+    "ARAM_ScopedWeapons": 51.4,
     "ARAM_ScopierWeapons": 55.63,
-    "ARAM_ScopiestWeapons": 53.0,
-    "ARAM_SearingDawn": 49.11,
-    "ARAM_ShadowRunner": 55.42,
-    "ARAM_ShrinkRay": 48.19,
-    "ARAM_SkilledSniper": 53.12,
-    "ARAM_SlapAround": 52.07,
-    "ARAM_Snowday": 47.64,
-    "ARAM_SonicBoom": 51.52,
-    "ARAM_SpinToWin": 54.69,
-    "ARAM_SpiritBomb": 53.43,
-    "ARAM_SpiritualPurification": 48.2,
-    "ARAM_StackosaurusRex": 56.32,
-    "ARAM_Stats": 49.36,
-    "ARAM_StatsOnStats": 53.58,
-    "ARAM_StatsOnStatsOnStats": 50.97,
-    "ARAM_StuckInHereWithMe": 47.98,
-    "ARAM_SymphonyofWar": 51.35,
-    "ARAM_TankEngine": 60.0,
-    "ARAM_TapDancer": 52.48,
-    "ARAM_Terror": 46.55,
-    "ARAM_ThreadtheNeedle": 52.02,
-    "ARAM_TransmuteChaos": 54.15,
+    "ARAM_ScopiestWeapons": 53.01,
+    "ARAM_SearingDawn": 48.92,
+    "ARAM_ShadowRunner": 55.45,
+    "ARAM_ShrinkRay": 48.18,
+    "ARAM_SkilledSniper": 53.04,
+    "ARAM_SlapAround": 52.09,
+    "ARAM_Snowday": 47.56,
+    "ARAM_SonicBoom": 51.49,
+    "ARAM_SpinToWin": 54.78,
+    "ARAM_SpiritBomb": 53.44,
+    "ARAM_SpiritualPurification": 48.41,
+    "ARAM_StackosaurusRex": 56.27,
+    "ARAM_Stats": 49.43,
+    "ARAM_StatsOnStats": 53.6,
+    "ARAM_StatsOnStatsOnStats": 50.9,
+    "ARAM_StuckInHereWithMe": 47.96,
+    "ARAM_SymphonyofWar": 51.24,
+    "ARAM_TankEngine": 60.03,
+    "ARAM_TapDancer": 52.54,
+    "ARAM_Terror": 46.64,
+    "ARAM_ThreadtheNeedle": 52.06,
+    "ARAM_TransmuteChaos": 54.28,
     "ARAM_TransmutePrismatic": 65.39,
-    "ARAM_Typhoon": 51.02,
-    "ARAM_UltimateRevolution": 49.09,
-    "ARAM_UltimateUnstoppable": 48.38,
-    "ARAM_Upgrade_Collector": 53.98,
-    "ARAM_Upgrade_IE": 57.18,
-    "ARAM_Upgrade_Immolate": 54.37,
-    "ARAM_Upgrade_Sheen": 51.67,
-    "ARAM_Upgrade_ZH": 52.72,
-    "ARAM_WeeWooWeeWoo": 55.12,
-    "ARAM_WindspeakersBlessing": 53.52,
-    "ARAM_WitchfulThinking": 52.62,
-    "ARAM_WithHaste": 52.68,
-    "ARAM_YowchMyCoins": 50.33,
-    "ARAM_escAPADe": 53.53
+    "ARAM_Typhoon": 50.99,
+    "ARAM_UltimateRevolution": 49.08,
+    "ARAM_UltimateUnstoppable": 48.47,
+    "ARAM_Upgrade_Collector": 53.78,
+    "ARAM_Upgrade_IE": 57.2,
+    "ARAM_Upgrade_Immolate": 54.35,
+    "ARAM_Upgrade_Sheen": 51.61,
+    "ARAM_Upgrade_ZH": 52.64,
+    "ARAM_WeeWooWeeWoo": 55.25,
+    "ARAM_WindspeakersBlessing": 53.68,
+    "ARAM_WitchfulThinking": 52.68,
+    "ARAM_WithHaste": 52.77,
+    "ARAM_YowchMyCoins": 50.41,
+    "ARAM_escAPADe": 53.59
   },
   "missingAugmentIds": [
     "ARAM_BuffBuddies",
@@ -276,47 +276,47 @@
   "unmatched": [
     {
       "sourceKey": "shrink-engine",
-      "win_rate": 61.5,
+      "win_rate": 61.55,
       "reason": "no Step 1 arammayhem_win_rate mapping"
     },
     {
       "sourceKey": "combusting-interest",
-      "win_rate": 60.26,
+      "win_rate": 60.32,
       "reason": "no Step 1 arammayhem_win_rate mapping"
     },
     {
       "sourceKey": "infinite-recursion",
-      "win_rate": 59.8,
+      "win_rate": 59.88,
       "reason": "no Step 1 arammayhem_win_rate mapping"
     },
     {
       "sourceKey": "warlock-juicebox",
-      "win_rate": 59.62,
+      "win_rate": 59.61,
       "reason": "no Step 1 arammayhem_win_rate mapping"
     },
     {
       "sourceKey": "critical-missile",
-      "win_rate": 59.19,
+      "win_rate": 59.18,
       "reason": "no Step 1 arammayhem_win_rate mapping"
     },
     {
       "sourceKey": "tooth-fairy",
-      "win_rate": 58.8,
+      "win_rate": 58.71,
       "reason": "no Step 1 arammayhem_win_rate mapping"
     },
     {
       "sourceKey": "soul-siphon",
-      "win_rate": 58.73,
+      "win_rate": 58.69,
       "reason": "no Step 1 arammayhem_win_rate mapping"
     },
     {
       "sourceKey": "vulnerability",
-      "win_rate": 57.82,
+      "win_rate": 57.8,
       "reason": "no Step 1 arammayhem_win_rate mapping"
     },
     {
       "sourceKey": "jeweled-gauntlet",
-      "win_rate": 57.49,
+      "win_rate": 57.53,
       "reason": "no Step 1 arammayhem_win_rate mapping"
     },
     {
@@ -326,22 +326,22 @@
     },
     {
       "sourceKey": "donation",
-      "win_rate": 56.24,
+      "win_rate": 56.16,
       "reason": "no Step 1 arammayhem_win_rate mapping"
     },
     {
       "sourceKey": "clown-college",
-      "win_rate": 55.89,
-      "reason": "no Step 1 arammayhem_win_rate mapping"
-    },
-    {
-      "sourceKey": "void-immolation",
-      "win_rate": 55.49,
+      "win_rate": 55.86,
       "reason": "no Step 1 arammayhem_win_rate mapping"
     },
     {
       "sourceKey": "forged-by-the-master",
-      "win_rate": 55.46,
+      "win_rate": 55.42,
+      "reason": "no Step 1 arammayhem_win_rate mapping"
+    },
+    {
+      "sourceKey": "void-immolation",
+      "win_rate": 55.41,
       "reason": "no Step 1 arammayhem_win_rate mapping"
     },
     {
@@ -351,27 +351,27 @@
     },
     {
       "sourceKey": "zealot",
-      "win_rate": 55.09,
+      "win_rate": 55.07,
       "reason": "no Step 1 arammayhem_win_rate mapping"
     },
     {
       "sourceKey": "twin-fire",
-      "win_rate": 54.37,
+      "win_rate": 54.34,
       "reason": "no Step 1 arammayhem_win_rate mapping"
     },
     {
       "sourceKey": "critical-rhythm",
-      "win_rate": 54.33,
+      "win_rate": 54.23,
       "reason": "no Step 1 arammayhem_win_rate mapping"
     },
     {
       "sourceKey": "hand-of-baron",
-      "win_rate": 54.05,
+      "win_rate": 54.22,
       "reason": "no Step 1 arammayhem_win_rate mapping"
     },
     {
       "sourceKey": "sonata",
-      "win_rate": 53.81,
+      "win_rate": 53.95,
       "reason": "no Step 1 arammayhem_win_rate mapping"
     },
     {
@@ -381,82 +381,82 @@
     },
     {
       "sourceKey": "final-form",
-      "win_rate": 53.54,
+      "win_rate": 53.45,
       "reason": "no Step 1 arammayhem_win_rate mapping"
     },
     {
       "sourceKey": "swift-and-safe",
-      "win_rate": 53.26,
+      "win_rate": 53.34,
       "reason": "no Step 1 arammayhem_win_rate mapping"
     },
     {
       "sourceKey": "dont-change-the-channel",
-      "win_rate": 53.11,
-      "reason": "no Step 1 arammayhem_win_rate mapping"
-    },
-    {
-      "sourceKey": "endless-decimation",
-      "win_rate": 53.09,
+      "win_rate": 53.27,
       "reason": "no Step 1 arammayhem_win_rate mapping"
     },
     {
       "sourceKey": "stay-resolute",
+      "win_rate": 53.19,
+      "reason": "no Step 1 arammayhem_win_rate mapping"
+    },
+    {
+      "sourceKey": "endless-decimation",
       "win_rate": 53.08,
       "reason": "no Step 1 arammayhem_win_rate mapping"
     },
     {
-      "sourceKey": "pursuit-of-haste",
-      "win_rate": 52.47,
+      "sourceKey": "terraind",
+      "win_rate": 52.52,
       "reason": "no Step 1 arammayhem_win_rate mapping"
     },
     {
       "sourceKey": "growth-spurt",
-      "win_rate": 52.45,
+      "win_rate": 52.51,
       "reason": "no Step 1 arammayhem_win_rate mapping"
     },
     {
-      "sourceKey": "terraind",
-      "win_rate": 52.4,
-      "reason": "no Step 1 arammayhem_win_rate mapping"
-    },
-    {
-      "sourceKey": "its-critical",
-      "win_rate": 52.27,
-      "reason": "no Step 1 arammayhem_win_rate mapping"
-    },
-    {
-      "sourceKey": "king-me",
-      "win_rate": 52.24,
-      "reason": "no Step 1 arammayhem_win_rate mapping"
-    },
-    {
-      "sourceKey": "biggest-snowball-ever",
-      "win_rate": 52.19,
+      "sourceKey": "pursuit-of-haste",
+      "win_rate": 52.41,
       "reason": "no Step 1 arammayhem_win_rate mapping"
     },
     {
       "sourceKey": "echo-cast",
-      "win_rate": 52.09,
+      "win_rate": 52.25,
+      "reason": "no Step 1 arammayhem_win_rate mapping"
+    },
+    {
+      "sourceKey": "king-me",
+      "win_rate": 52.25,
+      "reason": "no Step 1 arammayhem_win_rate mapping"
+    },
+    {
+      "sourceKey": "biggest-snowball-ever",
+      "win_rate": 52.22,
+      "reason": "no Step 1 arammayhem_win_rate mapping"
+    },
+    {
+      "sourceKey": "its-critical",
+      "win_rate": 52.17,
       "reason": "no Step 1 arammayhem_win_rate mapping"
     },
     {
       "sourceKey": "bonk",
-      "win_rate": 51.94,
-      "reason": "no Step 1 arammayhem_win_rate mapping"
-    },
-    {
-      "sourceKey": "ravenous-bind",
-      "win_rate": 51.9,
-      "reason": "no Step 1 arammayhem_win_rate mapping"
-    },
-    {
-      "sourceKey": "lil-extra-help",
-      "win_rate": 51.79,
+      "win_rate": 52.1,
       "reason": "no Step 1 arammayhem_win_rate mapping"
     },
     {
       "sourceKey": "goldrend",
-      "win_rate": 51.74,
+      "win_rate": 51.95,
+      "reason": "no Step 1 arammayhem_win_rate mapping"
+    },
+    {
+      "sourceKey": "ravenous-bind",
+      "win_rate": 51.85,
+      "reason": "no Step 1 arammayhem_win_rate mapping"
+    },
+    {
+      "sourceKey": "lil-extra-help",
+      "win_rate": 51.82,
       "reason": "no Step 1 arammayhem_win_rate mapping"
     },
     {
@@ -465,33 +465,33 @@
       "reason": "no Step 1 arammayhem_win_rate mapping"
     },
     {
-      "sourceKey": "overextender",
-      "win_rate": 51.49,
+      "sourceKey": "ultimate-awakening",
+      "win_rate": 51.38,
       "reason": "no Step 1 arammayhem_win_rate mapping"
     },
     {
-      "sourceKey": "ultimate-awakening",
-      "win_rate": 51.36,
+      "sourceKey": "overextender",
+      "win_rate": 51.33,
       "reason": "no Step 1 arammayhem_win_rate mapping"
     },
     {
       "sourceKey": "siphon",
-      "win_rate": 51.18,
+      "win_rate": 51.15,
       "reason": "no Step 1 arammayhem_win_rate mapping"
     },
     {
       "sourceKey": "pressure-cooker",
-      "win_rate": 50.9,
+      "win_rate": 50.89,
       "reason": "no Step 1 arammayhem_win_rate mapping"
     },
     {
       "sourceKey": "soul-eater",
-      "win_rate": 50.71,
+      "win_rate": 50.64,
       "reason": "no Step 1 arammayhem_win_rate mapping"
     },
     {
       "sourceKey": "ominous-pact",
-      "win_rate": 50.54,
+      "win_rate": 50.44,
       "reason": "no Step 1 arammayhem_win_rate mapping"
     },
     {
@@ -501,7 +501,7 @@
     },
     {
       "sourceKey": "hextech-soul",
-      "win_rate": 50.19,
+      "win_rate": 50.16,
       "reason": "no Step 1 arammayhem_win_rate mapping"
     },
     {
@@ -511,27 +511,22 @@
     },
     {
       "sourceKey": "nightstalking",
-      "win_rate": 49.9,
-      "reason": "no Step 1 arammayhem_win_rate mapping"
-    },
-    {
-      "sourceKey": "tripleshot",
-      "win_rate": 49.75,
+      "win_rate": 49.91,
       "reason": "no Step 1 arammayhem_win_rate mapping"
     },
     {
       "sourceKey": "critical-healing",
-      "win_rate": 49.73,
-      "reason": "no Step 1 arammayhem_win_rate mapping"
-    },
-    {
-      "sourceKey": "its-go-time",
-      "win_rate": 49.56,
+      "win_rate": 49.85,
       "reason": "no Step 1 arammayhem_win_rate mapping"
     },
     {
       "sourceKey": "kill-secured",
-      "win_rate": 49.53,
+      "win_rate": 49.71,
+      "reason": "no Step 1 arammayhem_win_rate mapping"
+    },
+    {
+      "sourceKey": "tripleshot",
+      "win_rate": 49.57,
       "reason": "no Step 1 arammayhem_win_rate mapping"
     },
     {
@@ -540,153 +535,158 @@
       "reason": "no Step 1 arammayhem_win_rate mapping"
     },
     {
-      "sourceKey": "adaptive-ward",
-      "win_rate": 49.35,
-      "reason": "no Step 1 arammayhem_win_rate mapping"
-    },
-    {
-      "sourceKey": "shark-bait",
-      "win_rate": 49.22,
+      "sourceKey": "its-go-time",
+      "win_rate": 49.23,
       "reason": "no Step 1 arammayhem_win_rate mapping"
     },
     {
       "sourceKey": "trusty-weapon",
-      "win_rate": 49.18,
+      "win_rate": 49.2,
+      "reason": "no Step 1 arammayhem_win_rate mapping"
+    },
+    {
+      "sourceKey": "adaptive-ward",
+      "win_rate": 49.19,
+      "reason": "no Step 1 arammayhem_win_rate mapping"
+    },
+    {
+      "sourceKey": "shark-bait",
+      "win_rate": 49.17,
       "reason": "no Step 1 arammayhem_win_rate mapping"
     },
     {
       "sourceKey": "double-defense",
-      "win_rate": 49.12,
-      "reason": "no Step 1 arammayhem_win_rate mapping"
-    },
-    {
-      "sourceKey": "mercys-strike",
-      "win_rate": 48.92,
+      "win_rate": 49.06,
       "reason": "no Step 1 arammayhem_win_rate mapping"
     },
     {
       "sourceKey": "mighty-shield",
-      "win_rate": 48.89,
-      "reason": "no Step 1 arammayhem_win_rate mapping"
-    },
-    {
-      "sourceKey": "spell-split",
-      "win_rate": 48.68,
+      "win_rate": 48.85,
       "reason": "no Step 1 arammayhem_win_rate mapping"
     },
     {
       "sourceKey": "crit-n-cast",
-      "win_rate": 48.53,
+      "win_rate": 48.67,
+      "reason": "no Step 1 arammayhem_win_rate mapping"
+    },
+    {
+      "sourceKey": "spell-split",
+      "win_rate": 48.67,
+      "reason": "no Step 1 arammayhem_win_rate mapping"
+    },
+    {
+      "sourceKey": "mercys-strike",
+      "win_rate": 48.52,
       "reason": "no Step 1 arammayhem_win_rate mapping"
     },
     {
       "sourceKey": "nature-is-healing",
-      "win_rate": 48.32,
+      "win_rate": 48.41,
       "reason": "no Step 1 arammayhem_win_rate mapping"
     },
     {
       "sourceKey": "rabble-rousing",
-      "win_rate": 48.12,
+      "win_rate": 48.15,
       "reason": "no Step 1 arammayhem_win_rate mapping"
     },
     {
       "sourceKey": "pinball",
-      "win_rate": 47.93,
+      "win_rate": 47.96,
       "reason": "no Step 1 arammayhem_win_rate mapping"
     },
     {
       "sourceKey": "porcupine",
-      "win_rate": 47.93,
-      "reason": "no Step 1 arammayhem_win_rate mapping"
-    },
-    {
-      "sourceKey": "shark-tempest",
-      "win_rate": 47.73,
+      "win_rate": 47.86,
       "reason": "no Step 1 arammayhem_win_rate mapping"
     },
     {
       "sourceKey": "pat-on-the-back",
-      "win_rate": 47.72,
+      "win_rate": 47.7,
       "reason": "no Step 1 arammayhem_win_rate mapping"
     },
     {
-      "sourceKey": "hide-on-bush",
-      "win_rate": 47.41,
-      "reason": "no Step 1 arammayhem_win_rate mapping"
-    },
-    {
-      "sourceKey": "rite-of-ascension",
-      "win_rate": 47.25,
-      "reason": "no Step 1 arammayhem_win_rate mapping"
-    },
-    {
-      "sourceKey": "squishy-slappy-grab",
-      "win_rate": 47.14,
-      "reason": "no Step 1 arammayhem_win_rate mapping"
-    },
-    {
-      "sourceKey": "prom-queen",
-      "win_rate": 47.06,
+      "sourceKey": "shark-tempest",
+      "win_rate": 47.59,
       "reason": "no Step 1 arammayhem_win_rate mapping"
     },
     {
       "sourceKey": "poltergeist",
-      "win_rate": 47.01,
+      "win_rate": 47.41,
+      "reason": "no Step 1 arammayhem_win_rate mapping"
+    },
+    {
+      "sourceKey": "prom-queen",
+      "win_rate": 47.36,
+      "reason": "no Step 1 arammayhem_win_rate mapping"
+    },
+    {
+      "sourceKey": "squishy-slappy-grab",
+      "win_rate": 47.3,
+      "reason": "no Step 1 arammayhem_win_rate mapping"
+    },
+    {
+      "sourceKey": "rite-of-ascension",
+      "win_rate": 47.09,
+      "reason": "no Step 1 arammayhem_win_rate mapping"
+    },
+    {
+      "sourceKey": "hide-on-bush",
+      "win_rate": 46.96,
       "reason": "no Step 1 arammayhem_win_rate mapping"
     },
     {
       "sourceKey": "surge-field",
-      "win_rate": 46.8,
+      "win_rate": 46.89,
       "reason": "no Step 1 arammayhem_win_rate mapping"
     },
     {
       "sourceKey": "chain-reaction",
-      "win_rate": 46.75,
-      "reason": "no Step 1 arammayhem_win_rate mapping"
-    },
-    {
-      "sourceKey": "flash-2",
-      "win_rate": 46.74,
+      "win_rate": 46.8,
       "reason": "no Step 1 arammayhem_win_rate mapping"
     },
     {
       "sourceKey": "our-healing",
-      "win_rate": 46.61,
-      "reason": "no Step 1 arammayhem_win_rate mapping"
-    },
-    {
-      "sourceKey": "holy-snowball",
-      "win_rate": 46.6,
+      "win_rate": 46.79,
       "reason": "no Step 1 arammayhem_win_rate mapping"
     },
     {
       "sourceKey": "pin-cushion",
-      "win_rate": 46.45,
+      "win_rate": 46.59,
+      "reason": "no Step 1 arammayhem_win_rate mapping"
+    },
+    {
+      "sourceKey": "holy-snowball",
+      "win_rate": 46.53,
+      "reason": "no Step 1 arammayhem_win_rate mapping"
+    },
+    {
+      "sourceKey": "flash-2",
+      "win_rate": 46.23,
       "reason": "no Step 1 arammayhem_win_rate mapping"
     },
     {
       "sourceKey": "snowblast",
-      "win_rate": 45.93,
+      "win_rate": 45.79,
       "reason": "no Step 1 arammayhem_win_rate mapping"
     },
     {
       "sourceKey": "glass-cannon",
-      "win_rate": 44.77,
+      "win_rate": 44.66,
       "reason": "no Step 1 arammayhem_win_rate mapping"
     },
     {
       "sourceKey": "spin-me-right-round",
-      "win_rate": 44.64,
+      "win_rate": 44.31,
       "reason": "no Step 1 arammayhem_win_rate mapping"
     },
     {
       "sourceKey": "dimension-shift",
-      "win_rate": 43.15,
+      "win_rate": 43.21,
       "reason": "no Step 1 arammayhem_win_rate mapping"
     },
     {
       "sourceKey": "poro-stampede",
-      "win_rate": 42.85,
+      "win_rate": 43.06,
       "reason": "no Step 1 arammayhem_win_rate mapping"
     }
   ],
