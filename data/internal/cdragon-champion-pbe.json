@@ -3,9 +3,9 @@
   "entity_type": "champion",
   "branch": "pbe",
   "lane": "preview",
-  "source_version": "16.20.8228977+branch.main.content.beta",
-  "source_patch_label": "pbe-cycle-16.20.8228977+branch.main.content.beta",
-  "observed_at": "2026-09-28T22:49:45.601532Z",
+  "source_version": "16.20.8232780+branch.main.content.beta",
+  "source_patch_label": "pbe-cycle-16.20.8232780+branch.main.content.beta",
+  "observed_at": "2026-09-30T01:04:23.974205Z",
   "source_url": "",
   "entities": [
     {
@@ -68369,11 +68369,11 @@
             },
             "cooldown": "@Cooldown@s %i:cooldown%",
             "cooldown_coefficients": [
+              26.0,
               24.0,
               22.0,
               20.0,
               18.0,
-              16.0,
               14.0
             ],
             "cost": "@Cost@ @AbilityResourceName@",
@@ -77659,9 +77659,9 @@
             },
             "cooldown": "@Cooldown@s %i:cooldown%",
             "cooldown_coefficients": [
-              140.0,
-              120.0,
-              100.0,
+              130.0,
+              110.0,
+              90.0,
               90.0,
               80.0,
               8.0
@@ -84067,12 +84067,12 @@
             ],
             "cost": "@Cost@ @AbilityResourceName@",
             "cost_coefficients": [
-              40.0,
-              45.0,
               50.0,
               55.0,
               60.0,
-              65.0
+              65.0,
+              70.0,
+              75.0
             ],
             "effect_amounts": {
               "Effect10Amount": [

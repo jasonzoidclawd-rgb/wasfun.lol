@@ -44,10 +44,15 @@ jobs:
           npm run build
           python3 scripts/verify_public_bundle_boundary.py
 
-      - name: Commit and push PBE preview when it changed
+      # A GITHUB_TOKEN push starts no workflows, so ci.yml and
+      # windows-overlay.yml never see the commit below, yet Vercel deploys it
+      # to production. Their checks therefore run here, before the push, copied
+      # verbatim (update-workflow-ordering.test.ts enforces the parity). They
+      # run only when there is something to publish, to save Actions minutes;
+      # the push shares their condition, so it cannot run without them.
+      - name: Stage PBE preview changes
+        id: stage
         run: |
-          git config user.name  "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
           git add \
             data/internal/cdragon-augment-pbe.json \
             data/internal/cdragon-champion-pbe.json \
@@ -55,6 +60,61 @@ jobs:
             data/internal/pbe-preview.json \
             public/data/pbe-preview.json \
             public/data/patch-notes.json
-          git diff --cached --quiet && echo "No PBE preview changes" && exit 0
+          if git diff --cached --quiet; then
+            echo "No PBE preview changes"
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install overlay dependencies
+        if: steps.stage.outputs.publish == 'true'
+        working-directory: overlay
+        run: npm ci
+
+      - name: Run tests
+        if: steps.stage.outputs.publish == 'true'
+        run: npm test
+
+      - name: Run lint
+        if: steps.stage.outputs.publish == 'true'
+        run: npm run lint
+
+      - name: Rendered-HTML lint (no over-precise or over-certain statistics text)
+        if: steps.stage.outputs.publish == 'true'
+        run: python3 scripts/lint_rendered_html.py
+
+      - name: Run overlay tests
+        if: steps.stage.outputs.publish == 'true'
+        working-directory: overlay
+        run: npm test
+
+      - name: Build overlay
+        if: steps.stage.outputs.publish == 'true'
+        working-directory: overlay
+        run: npm run build
+
+      - name: Audit renderer artifacts
+        if: steps.stage.outputs.publish == 'true'
+        working-directory: overlay
+        run: npm run audit:windows-artifact
+
+      - name: Install Python test dependencies
+        if: steps.stage.outputs.publish == 'true'
+        run: python3 -m pip install pytest numpy
+
+      - name: Run script unit tests
+        if: steps.stage.outputs.publish == 'true'
+        run: cd scripts && python3 -m unittest discover -p "test_*.py"
+
+      - name: Run model tests
+        if: steps.stage.outputs.publish == 'true'
+        run: python3 -m pytest scripts/model/tests -q
+
+      - name: Commit and push PBE preview when it changed
+        if: steps.stage.outputs.publish == 'true'
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
           git commit -m "data: update PBE preview $(date -u +%Y-%m-%dT%H:%MZ)"
           git push

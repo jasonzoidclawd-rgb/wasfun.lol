@@ -1,5 +1,5 @@
 {
-  "scraped_at": "2026-09-28T17:54:13.886092+00:00",
+  "scraped_at": "2026-09-30T00:55:53.894615+00:00",
   "mayhemExclusive": [
     {
       "slug": "atmas-reckoning",
@@ -3228,7 +3228,7 @@
       "wikiPassives": [
         {
           "label": "Unique - Bring It Down:",
-          "text": "Basic attacks on-hit grant a stack for 4 seconds, up to 2 stacks. At 2 stacks, the next basic attack consumes all stacks to deal ( 150 – 210 / 120 – 168) (based on level) bonus physical damage on-hit, increased by 0% – 75% (based on target's missing health), for up to ( 262.5 – 367.5 / 210 – 294) (based on level) bonus physical damage."
+          "text": "Basic attacks ( on-hit / on-attack) grant a stack for 4 seconds, up to 2 stacks. At 2 stacks, the next basic attack consumes all stacks to deal ( 150 – 210 / 120 – 168) (based on level) bonus physical damage on-hit, increased by 0% – 75% (based on target's missing health), for up to ( 262.5 – 367.5 / 210 – 294) (based on level) bonus physical damage.Abilities that do not trigger on-attack effects, will always grant stacks on-hit."
         }
       ],
       "wikiNotes": [

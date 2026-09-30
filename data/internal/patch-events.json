@@ -3,7 +3,7 @@
   "branch": "latest",
   "lane": "live",
   "current_open_cycle": "26.19",
-  "observed_at": "2026-09-28T18:02:40.716583Z",
+  "observed_at": "2026-09-30T01:04:13.557106Z",
   "status": "fresh",
   "comparisons": [
     {
@@ -55,6 +55,22 @@
       "target_version": "16.19.8217343+branch.releases-16-19.content.release"
     },
     {
+      "entity_type": "augment",
+      "source_patch_label": "26.19",
+      "base_branch": "latest",
+      "base_version": "16.19.8217343+branch.releases-16-19.content.release",
+      "target_branch": "latest",
+      "target_version": "16.19.8230722+branch.releases-16-19.content.release"
+    },
+    {
+      "entity_type": "augment",
+      "source_patch_label": "26.19",
+      "base_branch": "latest",
+      "base_version": "16.19.8230722+branch.releases-16-19.content.release",
+      "target_branch": "latest",
+      "target_version": "16.19.8230722+branch.releases-16-19.content.release"
+    },
+    {
       "entity_type": "champion",
       "source_patch_label": "26.19",
       "base_branch": "latest",
@@ -79,6 +95,22 @@
       "target_version": "16.19.8217343+branch.releases-16-19.content.release"
     },
     {
+      "entity_type": "champion",
+      "source_patch_label": "26.19",
+      "base_branch": "latest",
+      "base_version": "16.19.8217343+branch.releases-16-19.content.release",
+      "target_branch": "latest",
+      "target_version": "16.19.8230722+branch.releases-16-19.content.release"
+    },
+    {
+      "entity_type": "champion",
+      "source_patch_label": "26.19",
+      "base_branch": "latest",
+      "base_version": "16.19.8230722+branch.releases-16-19.content.release",
+      "target_branch": "latest",
+      "target_version": "16.19.8230722+branch.releases-16-19.content.release"
+    },
+    {
       "entity_type": "item",
       "source_patch_label": "26.19",
       "base_branch": "latest",
@@ -101,6 +133,22 @@
       "base_version": "16.19.8217343+branch.releases-16-19.content.release",
       "target_branch": "latest",
       "target_version": "16.19.8217343+branch.releases-16-19.content.release"
+    },
+    {
+      "entity_type": "item",
+      "source_patch_label": "26.19",
+      "base_branch": "latest",
+      "base_version": "16.19.8217343+branch.releases-16-19.content.release",
+      "target_branch": "latest",
+      "target_version": "16.19.8230722+branch.releases-16-19.content.release"
+    },
+    {
+      "entity_type": "item",
+      "source_patch_label": "26.19",
+      "base_branch": "latest",
+      "base_version": "16.19.8230722+branch.releases-16-19.content.release",
+      "target_branch": "latest",
+      "target_version": "16.19.8230722+branch.releases-16-19.content.release"
     }
   ],
   "events": [

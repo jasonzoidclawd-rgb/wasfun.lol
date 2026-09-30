@@ -7,7 +7,7 @@
     "aliases": 1,
     "source_matches": {
       "internal_augments": 259,
-      "wiki": 205,
+      "wiki": 203,
       "arammayhem_win_rate": 118
     }
   },
@@ -7939,20 +7939,10 @@
             "slug": "droppybara",
             "rarity": "prismatic",
             "lifecycle": "removed",
-            "hasWikiDescription": true
+            "hasWikiDescription": false
           }
         ],
-        "wiki": [
-          {
-            "sourceKey": "Droppybara",
-            "name": "Droppybara",
-            "match": {
-              "method": "normalized",
-              "token": "droppybara"
-            },
-            "hasWikiDescription": true
-          }
-        ],
+        "wiki": [],
         "arammayhem_win_rate": []
       }
     },
@@ -9891,20 +9881,10 @@
             "slug": "final-city-transit",
             "rarity": "gold",
             "lifecycle": "removed",
-            "hasWikiDescription": true
+            "hasWikiDescription": false
           }
         ],
-        "wiki": [
-          {
-            "sourceKey": "Final City Transit",
-            "name": "Final City Transit",
-            "match": {
-              "method": "normalized",
-              "token": "finalcitytransit"
-            },
-            "hasWikiDescription": true
-          }
-        ],
+        "wiki": [],
         "arammayhem_win_rate": []
       }
     },
