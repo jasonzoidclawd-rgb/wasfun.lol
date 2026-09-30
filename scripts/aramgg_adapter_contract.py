@@ -187,8 +187,16 @@ class NormalizedChampionAugment:
     # the provider's recommendation order for this champion (1 = first) and its tier (1 = strongest)
     source_rank: int | None = None
     source_tier: int | None = None
-    # population of the raw champion+augment outcome snapshot (for example tencent/CN)
+    # population of the snapshot the row's pick_rate, rank and tier come from (for example tencent/CN)
     population: str | None = None
+    # The published outcome triplet has its own provenance per row: ARAMGG's client-upload
+    # aggregate (for example aramgg-client-upload/WORLD), measured on its own game patch and
+    # date, published above its own games floor. None where the row does not state it.
+    win_rate_population: str | None = None
+    win_rate_patch: str | None = None
+    win_rate_date: str | None = None
+    win_rate_generated_at: str | None = None
+    win_rate_min_games: int | None = None
 
 
 @dataclass(frozen=True)

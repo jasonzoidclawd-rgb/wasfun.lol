@@ -38,7 +38,7 @@ PROVIDER = "aramgg"
 TRANSPORT = "developer-api"
 # Bump when the mapping or the feed shape changes: the lane's unchanged-release
 # shortcut refetches whenever the promoted feeds were built by another version.
-LANE_VERSION = 4
+LANE_VERSION = 5
 # Claimed champion-specific rows equal to the global rate at this share or more
 # are copies, whatever the label says.
 COPY_SHARE_LIMIT = 0.5
@@ -298,6 +298,17 @@ def build_feeds(
                 row["games"] = r.games
             if r.wins is not None:
                 row["wins"] = r.wins
+            # the outcome's own provenance; absent = not stated by the row (never the release's)
+            if r.win_rate_population:
+                row["winRatePopulation"] = r.win_rate_population
+            if r.win_rate_patch:
+                row["winRatePatch"] = r.win_rate_patch
+            if r.win_rate_date:
+                row["winRateDate"] = r.win_rate_date
+            if r.win_rate_generated_at:
+                row["winRateGeneratedAt"] = r.win_rate_generated_at
+            if r.win_rate_min_games is not None:
+                row["winRateMinimumGames"] = r.win_rate_min_games
             rows.append(row)
         champions[slug] = {"sourceSlug": champ.source_champion_id, "identity": method, "winRate": champ.win_rate_pct,
                            "pickRate": champ.pick_rate_pct, "games": champ.games, "patch": obs.patch,
@@ -310,19 +321,29 @@ def build_feeds(
         raise FeedBuildError(f"{len(failures)} source champions not in the roster: {[f['sourceSlug'] for f in failures][:10]}")
 
     all_rows = [r for c in champions.values() for r in c["augments"]]
+    measured = [r for r in all_rows if r["winRate"] is not None]
+    win_dates = sorted(r["winRateDate"] for r in measured if r.get("winRateDate"))
     build_feed = {
         **header,
         "provenance": {**provenance, "sampleSize": "per-row games" if any("games" in r for r in all_rows) else None},
         "feed": "champion-build-feed",
         "patchesSeen": {obs.patch: len(champions)},
+        # the measured pair outcomes are dated by their own rows, not by the release above
+        "winRatePatchesSeen": _populations(r.get("winRatePatch") for r in measured),
+        "winRateDates": {"earliest": win_dates[0], "latest": win_dates[-1]} if win_dates else None,
         "fieldProvenance": {
             "champions.*.winRate": f"{endpoint('champion-index')}; denominator: {contract.champion_win_rate_denominator}",
             "champions.*.pickRate": f"{endpoint('champion-index')}; denominator: {contract.champion_pick_rate_denominator}",
             "champions.*.games": f"{endpoint('champion-index')} stats.games",
-            "champions.*.augments[].winRate": f"{endpoint('champion-detail')}; denominator: {contract.champion_augment_win_rate_denominator}; see semantics",
+            "champions.*.augments[].winRate": f"{endpoint('champion-detail')}; denominator: {contract.champion_augment_win_rate_denominator}; see semantics; population, patch and date: the row's winRate* fields, not the feed's",
             "champions.*.augments[].appearanceRate": f"{endpoint('champion-detail')}; denominator: {contract.champion_augment_pick_rate_denominator}",
             "champions.*.augments[].games": f"{endpoint('champion-detail')}; meaning: {contract.champion_augment_games_semantics}",
-            "champions.*.augments[].population": f"{endpoint('champion-detail')} stats.source/stats.region",
+            "champions.*.augments[].population": f"{endpoint('champion-detail')} stats.source/stats.region: the population of appearanceRate, sourceRank and sourceTier, not of winRate",
+            "champions.*.augments[].winRatePopulation": f"{endpoint('champion-detail')} augments[id].win_rate_source/win_rate_region: the population of winRate, games and wins",
+            "champions.*.augments[].winRatePatch": f"{endpoint('champion-detail')} augments[id].win_rate_game_patch (client version + 10 major); absent when the row states none",
+            "champions.*.augments[].winRateDate": f"{endpoint('champion-detail')} augments[id].win_rate_date (YYYY-MM-DD); absent when the row states none",
+            "champions.*.augments[].winRateGeneratedAt": f"{endpoint('champion-detail')} augments[id].win_rate_generated_at",
+            "champions.*.augments[].winRateMinimumGames": f"{endpoint('champion-detail')} augments[id].win_rate_minimum_games: the games floor below which the source publishes no outcome",
             "champions.*.augments[].sourceKey": f"{endpoint('global-augment-stats')} key, joined by provider augment id",
             "champions.*.augments[].augmentId": "CDragon augmentNameId via the global list's identity resolution",
             "champions.*.augments[].sourceRank": f"{endpoint('champion-detail')} rank: the provider's recommendation order (1 = first)",
@@ -338,6 +359,7 @@ def build_feeds(
             "championAugments": _populations(
                 r.population for c in batch.champions for r in c.augments
             ),
+            "championAugmentWinRates": _populations(r.get("winRatePopulation") for r in measured),
         },
         # an empirical check of the undefined denominator, not a definition: ~1000% would fit
         # a share of games (10 players), ~100% a share of champion picks

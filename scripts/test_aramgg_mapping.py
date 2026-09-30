@@ -97,6 +97,22 @@ def tencent_row(rank, pick="0.1234", tier="2", total="30"):
             "num_games": None, "pick_rate": pick}
 
 
+def client_upload_outcome(win_rate="0.438", games="5094", wins="2231", *, game_patch="16.18", date="2026-09-21",
+                          generated_at="2026-09-21T09:08:31.933Z", minimum_games=255):
+    # The published pair triplet as the raw endpoint serves it (probe 2026-09-30): ARAMGG's own
+    # client-upload aggregate with its own population, patch and date, next to Tencent's pick_rate.
+    row = {"win_rate": win_rate, "num_games": games, "num_win_games": wins,
+           "win_rate_source": "aramgg-client-upload", "win_rate_region": "WORLD",
+           "win_rate_minimum_games": minimum_games}
+    if game_patch is not None:
+        row["win_rate_game_patch"] = game_patch
+    if date is not None:
+        row["win_rate_date"] = date
+    if generated_at is not None:
+        row["win_rate_generated_at"] = generated_at
+    return row
+
+
 class Payloads:
     """One whole documented sync for the real roster and catalog."""
 
@@ -252,6 +268,44 @@ class Mapping(unittest.TestCase):
                          ("champion-specific", 58.0, 400, 232))
         self.assertEqual(n.report["championAugmentOutcomesPublished"], [[cid, aid]])
         validate_normalized_batch(batch, CONFIRMED_CONTRACT, now=NOW)
+
+    def test_pair_win_rate_keeps_its_own_provenance(self):
+        # G18: the triplet is ARAMGG's WORLD client-upload aggregate of an earlier patch, not the
+        # Tencent CN snapshot that ranks the row and publishes its pick_rate
+        cid = ROSTER[0]["id"]
+        aid = str(self.p.augment_rows[0]["id"])
+        self.p.details[cid] = raw_champion(cid, {aid: {**tencent_row(1), **client_upload_outcome()}})
+        batch, _ = normalize(self.p)
+        row = batch.champions[0].augments[0]
+        self.assertEqual((row.win_rate_pct, row.games, row.wins), (43.8, 5094, 2231))
+        self.assertEqual(row.population, "tencent/CN")
+        self.assertEqual((row.win_rate_population, row.win_rate_patch, row.win_rate_date, row.win_rate_generated_at,
+                          row.win_rate_min_games),
+                         ("aramgg-client-upload/WORLD", "26.18", "2026-09-21", "2026-09-21T09:08:31.933Z", 255))
+        # the release is still dated by its own snapshot, not by the older pair outcomes
+        self.assertEqual(batch.observation.data_date, "2026-09-26")
+        validate_normalized_batch(batch, CONFIRMED_CONTRACT, now=NOW)
+
+    def test_a_pair_win_rate_without_a_patch_or_date_reads_unknown(self):
+        cid = ROSTER[0]["id"]
+        aid = str(self.p.augment_rows[0]["id"])
+        outcome = client_upload_outcome(game_patch=None, date=None, generated_at=None)
+        self.p.details[cid] = raw_champion(cid, {aid: {**tencent_row(1), **outcome}})
+        batch, _ = normalize(self.p)
+        row = batch.champions[0].augments[0]
+        self.assertEqual((row.win_rate_population, row.win_rate_patch, row.win_rate_date, row.win_rate_generated_at),
+                         ("aramgg-client-upload/WORLD", None, None, None))
+
+    def test_malformed_pair_win_rate_provenance_fails_closed(self):
+        cid = ROSTER[0]["id"]
+        aid = str(self.p.augment_rows[0]["id"])
+        for bad in ({"win_rate_game_patch": "16.18.1"}, {"win_rate_game_patch": 16.18},
+                    {"win_rate_date": "2026-02-31"}, {"win_rate_generated_at": "yesterday"},
+                    {"win_rate_minimum_games": -1}):
+            with self.subTest(bad=bad):
+                self.p.details[cid] = raw_champion(cid, {aid: {**tencent_row(1), **client_upload_outcome(), **bad}})
+                with self.assertRaises(BatchValidationError):
+                    normalize(self.p)
 
     def test_all_null_raw_pair_outcome_stays_not_published(self):
         cid = ROSTER[0]["id"]
@@ -579,6 +633,37 @@ class LaneWithDocumentedPayloads(unittest.TestCase):
         self.assertTrue(rows and all(r["winRate"] is None and "games" not in r for r in rows))
         self.assertEqual(build["semantics"]["augments[].winRate"]["rowsNotPublished"], len(rows))
         self.assertEqual(rows[0]["sourceRank"], 1)
+        self.assertEqual(validate_stats_feeds.validate(self.dir).errors, [])
+
+    def test_pair_outcomes_keep_their_own_provenance_in_the_feed(self):
+        # G18: ARAMGG's client-upload outcomes must not be relabelled as the Tencent CN snapshot
+        first = str(ROSTER[0]["id"])
+        for cid, payload in self.payloads.details.items():
+            stats = json.loads(payload[0][1])
+            for n, row in enumerate(stats["augments"].values()):
+                unknown = cid == first and n == 0
+                row.update(client_upload_outcome("0.58", "400", "232", game_patch=None if unknown else "16.18",
+                                                 date=None if unknown else "2026-09-21"))
+            payload[0][1] = json.dumps(stats)
+        self.refresh()
+        build = self.feed("champion-build-feed.json")
+        self.assertEqual(build["provenance"]["laneVersion"], 5)
+        self.assertEqual(build["semantics"]["augments[].winRate"]["status"], "champion-specific")
+        # the release keeps the snapshot's own labels; each outcome carries its own
+        self.assertEqual((build["patch"], build["dataDate"]), ("26.19", "2026-09-26"))
+        rows = [r for c in build["champions"].values() for r in c["augments"]]
+        self.assertTrue(all(r["population"] == "tencent/CN" and r["winRatePopulation"] == "aramgg-client-upload/WORLD"
+                            and r["winRateMinimumGames"] == 255 for r in rows))
+        unknown = [r for r in rows if "winRatePatch" not in r]
+        self.assertEqual(len(unknown), 1)
+        self.assertNotIn("winRateDate", unknown[0])
+        self.assertTrue(all((r["winRatePatch"], r["winRateDate"], r["winRateGeneratedAt"])
+                            == ("26.18", "2026-09-21", "2026-09-21T09:08:31.933Z") for r in rows if r is not unknown[0]))
+        self.assertEqual(build["populations"]["championAugmentWinRates"], {"aramgg-client-upload/WORLD": len(rows)})
+        self.assertEqual(build["winRatePatchesSeen"], {"26.18": len(rows) - 1, "unstated": 1})
+        self.assertEqual(build["winRateDates"], {"earliest": "2026-09-21", "latest": "2026-09-21"})
+        for field in ("winRatePopulation", "winRatePatch", "winRateDate", "winRateGeneratedAt", "winRateMinimumGames"):
+            self.assertIn(f"champions.*.augments[].{field}", build["fieldProvenance"])
         self.assertEqual(validate_stats_feeds.validate(self.dir).errors, [])
 
     def test_unchanged_release_spends_nothing_and_keeps_the_clocks(self):

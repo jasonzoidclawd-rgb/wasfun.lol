@@ -132,6 +132,21 @@ def _date(value: object, where: str) -> str | None:
     return value
 
 
+def _timestamp(value: object, where: str) -> str | None:
+    """An ISO-8601 time with a zone, kept as the source wrote it, or None."""
+    if value is None:
+        return None
+    if not isinstance(value, str):
+        raise BatchValidationError(f"{where}: {value!r} is not an ISO-8601 time")
+    try:
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        raise BatchValidationError(f"{where}: {value!r} is not an ISO-8601 time") from None
+    if parsed.tzinfo is None:
+        raise BatchValidationError(f"{where}: {value!r} has no zone")
+    return value
+
+
 def _population(source: object, region: object) -> str | None:
     if source is None and region is None:
         return None
@@ -403,12 +418,20 @@ class AramggNormalizer:
                     f"published: {present}"
                 )
 
+            # the triplet's own provenance, per row: never the snapshot's population, patch or date
+            win_patch = row.get("win_rate_game_patch")
             rows.append(NormalizedChampionAugment(
                 source_augment_id=aid, rarity=rarity,  # type: ignore[arg-type]
                 win_rate_pct=win, pick_rate_pct=pick, games=games, wins=wins, win_rate_semantics=semantics,
                 source_rank=_positive_int(row.get("rank"), f"{where} rank"),
                 source_tier=_positive_int(row.get("tier"), f"{where} tier"),
                 population=pair_population,
+                win_rate_population=_population(row.get("win_rate_source"), row.get("win_rate_region")),
+                win_rate_patch=None if win_patch is None else
+                patch_from_client_version(win_patch, f"{where} win_rate_game_patch"),
+                win_rate_date=_date(row.get("win_rate_date"), f"{where} win_rate_date"),
+                win_rate_generated_at=_timestamp(row.get("win_rate_generated_at"), f"{where} win_rate_generated_at"),
+                win_rate_min_games=to_count(row.get("win_rate_minimum_games"), f"{where} win_rate_minimum_games"),
             ))
         # the official recommendation order first (docs: sort ascending by rank)
         rows.sort(key=lambda r: (r.source_rank is None, r.source_rank or 0, _id_order(r.source_augment_id)))
