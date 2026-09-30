@@ -941,6 +941,31 @@ class LaneWithDocumentedPayloads(unittest.TestCase):
         self.assertEqual(json.loads((candidate / "champion-build-feed.json").read_text())["provenance"]["provider"],
                          "aramgg")
 
+    def test_another_providers_snapshot_of_the_same_day_is_replaced(self):
+        # the site's 24H change reads the snapshot of the day before, and only from the same provider:
+        # a day this lane's feeds are dated by must not keep another provider's numbers
+        from stats_snapshots import read_snapshot, snapshot_bytes
+        day = self.dir / "stats-snapshots" / "2026-09-26"
+        day.mkdir(parents=True)
+        for feed in ("augment-stats-feed", "champion-build-feed"):
+            doc = json.loads((REAL / f"{feed}.json").read_text(encoding="utf-8"))
+            (day / f"{feed}.json.gz").write_bytes(snapshot_bytes(feed, {**doc, "provenance": {
+                **doc["provenance"], "provider": "arammayhem.com"}}, "2026-09-26"))
+        candidate = self.tmp()
+        summary = self.refresh(candidate_dir=candidate)
+        self.assertIn("stats-snapshots/2026-09-26/champion-build-feed.json.gz", summary["candidate"])
+        self.refresh()
+        for feed in ("augment-stats-feed", "champion-build-feed"):
+            snap = read_snapshot(day / f"{feed}.json.gz")
+            self.assertEqual((snap["provenance"]["provider"], snap["dataVersion"]), ("aramgg", "16.19.1"))
+        # this provider's own snapshot of the day stays write-once
+        first = (day / "champion-build-feed.json.gz").read_bytes()
+        self.payloads.version = config(data_version="16.19.2")
+        self.payloads.global_["meta"]["dataVersion"] = "16.19.2"
+        self.payloads.index["meta"]["dataVersion"] = "16.19.2"
+        self.refresh(now=datetime(2026, 9, 27, 22, 0, tzinfo=timezone.utc))
+        self.assertEqual((day / "champion-build-feed.json.gz").read_bytes(), first)
+
     def test_candidate_mode_never_takes_the_unchanged_release_shortcut(self):
         self.refresh()
         before = self.files(self.dir)

@@ -474,7 +474,10 @@ def run_refresh(
         outputs: dict[Path, object] = {data_dir / FEEDS[0]: stats_feed, data_dir / FEEDS[1]: build_feed}
         for feed, doc in (("augment-stats-feed", stats_feed), ("champion-build-feed", build_feed)):
             target = snap_dir / date / f"{feed}.json.gz"
-            if not (target.exists() and stats_snapshots.readable(target)):
+            # write-once for this lane's own history; another provider's snapshot of the day is
+            # replaced, so the feeds and the snapshots of their date never name two providers
+            if not (target.exists() and stats_snapshots.readable(target)) or \
+                    (stats_snapshots.read_snapshot(target).get("provenance") or {}).get("provider") != PROVIDER:
                 outputs[target] = stats_snapshots.snapshot_bytes(feed, doc, date)
         checkpoint("during-snapshot")
 
