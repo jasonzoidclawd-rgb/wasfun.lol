@@ -6,16 +6,19 @@ name: ARAMGG Full Ingest
 # artifact, and promotion is a separate, approved, local step
 # (fetch_aramgg_stats.py --promote-candidate). `rehearsal` spends no credits:
 # it proves the key with a free HEAD, runs the self-tests and round-trips the
-# artifact. `paid` spends one full sync (~183 credits of the 200-per-UTC-day pool).
+# artifact. `preflight` spends 2 credits (augments.json, champions.json): the
+# identity gate, the list checks and the roster gate run, and the run stops at
+# the first per-champion credit. `paid` spends one full sync (~175-185 credits of
+# the 200-per-UTC-day pool).
 on:
   workflow_dispatch:
     inputs:
       mode:
-        description: rehearsal (no credits) or paid (one full sync)
+        description: rehearsal (no credits), preflight (2 credits, gates only) or paid (one full sync)
         required: true
         default: rehearsal
         type: choice
-        options: [rehearsal, paid]
+        options: [rehearsal, preflight, paid]
   # workflow_dispatch needs this file on main; the production proof starts from its branch instead
   push:
     branches: ["claude/aramgg-production-proof"]
@@ -52,7 +55,7 @@ jobs:
           if [ -z "$mode" ]; then
             mode=$(python3 -c "import json; print(json.load(open('.github/aramgg-proof/trigger.json'))['mode'])")
           fi
-          case "$mode" in rehearsal|paid) ;; *) echo "unknown mode: $mode"; exit 1 ;; esac
+          case "$mode" in rehearsal|preflight|paid) ;; *) echo "unknown mode: $mode"; exit 1 ;; esac
           echo "mode=$mode" >> "$GITHUB_OUTPUT"
           mkdir -p run
 
@@ -87,6 +90,20 @@ jobs:
           python3 scripts/fetch_aramgg_stats.py --enable --credits > run/credits-before.json
           cat run/credits-before.json
 
+      - name: Preflight (2 credits; stops before the per-champion loop)
+        if: steps.mode.outputs.mode == 'preflight'
+        env:
+          ARAMGG_DATA_API_KEY: ${{ secrets.ARAMGG_DATA_API_KEY }}
+        run: |
+          set -uo pipefail
+          python3 scripts/fetch_aramgg_stats.py --enable --force --credit-budget 2 --expect-champions 173 \
+            --archive-dir run/archive --candidate-dir run/candidate > run/preflight.log 2>&1
+          code=$?
+          cat run/preflight.log
+          # the gates passed only if the run stopped at the first per-champion credit, never before it
+          grep -q "roster gate: expected=173 mapped=173 missing=0 duplicates=0" run/preflight.log \
+            && grep -q "refresh failed at fetch; .*CreditBudgetExceeded" run/preflight.log && [ "$code" = 3 ]
+
       - name: Paid candidate ingest
         id: ingest
         if: steps.mode.outputs.mode == 'paid'
@@ -98,7 +115,7 @@ jobs:
             --archive-dir run/archive --candidate-dir run/candidate 2>&1 | tee run/fetch.log
 
       - name: Credits after (free HEAD)
-        if: always() && steps.mode.outputs.mode == 'paid'
+        if: always() && steps.mode.outputs.mode != 'rehearsal'
         env:
           ARAMGG_DATA_API_KEY: ${{ secrets.ARAMGG_DATA_API_KEY }}
         run: |
