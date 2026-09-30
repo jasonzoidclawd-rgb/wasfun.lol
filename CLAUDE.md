@@ -121,3 +121,7 @@ with `scripts/verify_kill_switch.py --expect off` against a build.
   win-rate provenance the feed mislabels (client uploads, not Tencent CN), and the
   15 tests that go red when the feeds are promoted. Run prompt:
   `docs/plans/2026-09-30-aramgg-pr77-production-proof-run-prompt.md`.
+- `docs/research/2026-09-30-aramgg-tiers-and-own-data-report.md` — owner chose
+  ARAMGG's tiers as the grade path (2026-09-30): what a tier is (a rank bucket,
+  T1 ≠ S), what it is worth in points, and how to build our own data from the
+  counts underneath it (phased plan, guardrails, ladder). Not yet implemented.

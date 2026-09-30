@@ -1,10 +1,14 @@
 # ARAMGG PR #77 production-proof run — Claude Code prompt
 
 Refined 2026-09-30 from a WebGPT draft, then corrected against `main` @ `69ee5ae`,
-PR #77 head @ `b5884a6` and the **real data** of the 2026-09-29 staging proof.
+PR #77 head @ `b5884a6` and the **real data** of the 2026-09-29 staging proof, and
+updated the same day with the 19-credit tier probe (run 36678491702) and the owner's
+grade-path answer (ARAMGG's tiers).
 **Read `docs/research/2026-09-30-aramgg-real-data-findings.md` first**: every real
-number below comes from it. Where the draft and the repo or the data disagreed, this
-version follows them and says why. Edit the Defaults, then give Claude Code this whole
+number below comes from it. What to do with the tiers and the counts afterwards is in
+`docs/research/2026-09-30-aramgg-tiers-and-own-data-report.md`; this run does not do it.
+Where the draft and the repo or the data disagreed, this version follows them and says
+why. Edit the Defaults, then give Claude Code this whole
 file (paste it, or say "Execute `docs/plans/2026-09-30-aramgg-pr77-production-proof-run-prompt.md`")
 at the repo root, on branch `claude/aramgg-pr77-verification-rq21zz`.
 
@@ -18,7 +22,9 @@ at the repo root, on branch `claude/aramgg-pr77-verification-rq21zz`.
 | Win-rate arithmetic | ≤ 0.0051 pp per row (real max 0.00500) | — |
 | Copy of global | ≤ 1 % of rows within 0.005 pp of the global rate (real 5 of 20,082) | — |
 | Credit cap | `--credit-budget 195` (real: 183 counted by the client, 181 charged; pool 200) | — |
-| Suite after promotion | The **15 red tests** measured in Phase 1 are the allowlist (score pack null, provider gate, one legacy-semantics test); nothing else may be red | the owner decides the grade path first |
+| Suite after promotion | The **15 red tests** measured in Phase 1 are the allowlist (score pack null, provider gate, one legacy-semantics test); nothing else may be red | the grade implementation (below) ships first |
+| Grade path | The owner chose **ARAMGG's tiers** (2026-09-30). Implementing it (tier chips, tier prior, our own posterior) is a separate, later change, designed in the tiers report; **this run still does not touch grading** | — |
+| Artifacts | A cloud session **cannot download Actions artifacts**: `productionresultssa12.blob.core.windows.net:443` answers 403 to CONNECT under the environment's network policy (2026-09-30). Phase 1's round-trip cannot pass until the owner allows `productionresultssa*.blob.core.windows.net` (or broadens Network access) | the host is allowed |
 
 ---
 
@@ -61,7 +67,10 @@ Update Pipeline); `scripts/fetch_aramgg_stats.py`, `aramgg_adapter_contract.py`
 `validate_stats_feeds.py`; `src/lib/champions/augment-pair-stats.ts`,
 `src/lib/score/pack.ts`, `stability.ts`;
 `docs/design/2026-09-27-prototype-baseline-red-team.md` §5;
-`docs/reviews/2026-09-27-pr77-aramgg-multi-axis-review.md` (on the PR head).
+`docs/reviews/2026-09-27-pr77-aramgg-multi-axis-review.md` (on the PR head);
+`docs/research/2026-09-30-aramgg-tiers-and-own-data-report.md` (what the tiers mean and
+what happens to them after this run; the fields it needs from the raw archive are listed
+in its section 9).
 
 ## Ground truth (verified 2026-09-30 — claims to re-test)
 
@@ -80,11 +89,12 @@ and how to reproduce them are in the findings note.
 | 8 | The daily validator is deliberately loose (≥ 150 champions, up to 8 empty or off-roster, ≤ 5 unreviewed, copy gate at 50 %, tolerance 0.51 pp) and the champion join falls back Riot id → slug → name. The real data is far cleaner: 173 by Riot id, max deviation 0.005 pp, 5 equal rows. The proof gates are stricter than production and live in the hook. | findings §4 and §7 |
 | 9 | Three tolerances disagree: ingest 0.51 pp, site boundary 0.06 pp (`augment-pair-stats.ts` nulls a pair beyond it), real data 0.005 pp. | those files |
 | 10 | `loadChampionAugmentPairStats` has **no importer but its test** at the PR head; champion pages still say WR is "across all champions" and name arammayhem.com. | `grep -rn augment-pair-stats src` |
-| 11 | **Grading disappears with ARAMGG feeds.** ARAMGG champion rows carry no `history`, so `loadScorePack()` returns null ("grade nothing rather than assume a scale"). Promoting the real feeds turns **15 tests red** (2 provider gate, 12 pack-related, 1 legacy "rows are global copies"); the grade path is the owner's open decision. `championSet` would grade from global posteriors and `synergy()` would switch on for a champion-specific feed, but neither can run on a null pack. | findings §6 |
+| 11 | **Grading disappears with ARAMGG feeds.** ARAMGG champion rows carry no `history`, so `loadScorePack()` returns null ("grade nothing rather than assume a scale"). Promoting the real feeds turns **15 tests red** (2 provider gate, 12 pack-related, 1 legacy "rows are global copies"); the owner chose ARAMGG's tiers on 2026-09-30, and the implementation is not part of this run. `championSet` would grade from global posteriors and `synergy()` would switch on for a champion-specific feed, but neither can run on a null pack. | findings §6; tiers report §9 |
 | 12 | `aramgg-full-ingest.yml` (manual, non-main): fetch → `validate_stats_feeds` → **commit and push feeds and snapshots**. No verifier, no reviewer gate, no archive upload; `contents: write` + `git push` make it a publisher under `update-workflow-ordering.test.ts`. The 09-29 staging run used a separate one-shot workflow on a `test/` branch with the same shape. | the workflow |
 | 13 | `docs/handoffs/2026-09-27-aramgg-ingest.md` is stale (key "rejected", per-champion WR "not-published"). Code and data win. | `CONFIRMED_CONTRACT` |
 | 14 | History: the 2026-09-28 fetch (run 36426107308) spent the day's credits and failed at the identity gate after the loop; the gate now runs before it. The 2026-09-29 staging run passed. | findings §1 |
-| 15 | **Pair win-rate provenance is mislabeled.** ARAMGG's docs say a champion+augment `winRate` / `wins` / `games` are client uploads across all servers (`aramgg-client-upload`, `WORLD`), floor 255 games. The expanded probe (Aatrox) puts them on `winRateGamePatch 16.18`, `winRateDate 2026-09-21`, and the staged feed's rows for Aatrox equal those numbers. The feed labels every pair row `tencent/CN`, patch 26.19, date 2026-09-26 (true only of `appearanceRate`, `rank`, `tier`). The row fields the lane reads carry no per-row source, patch or date (the probes printed selected keys only, so log a raw row's full key set first). A candidate built by today's lane fails the brief's "truthful source / patch / observation date". | findings §4; `curl …/docs/cf-data-api.md` |
+| 15 | **Pair win-rate provenance is mislabeled, and the raw rows say so themselves.** ARAMGG's docs say a champion+augment `winRate` / `wins` / `games` are client uploads across all servers (`aramgg-client-upload`, `WORLD`), floor 255 games. The 2026-09-30 probe shows every raw row carries `win_rate_source`, `win_rate_region`, `win_rate_game_patch`, `win_rate_date`, `win_rate_generated_at`, `win_rate_minimum_games` (122 to 123 of Aatrox's 126 rows; the not-published rows carry none), and the expanded endpoint agrees on 1,000 rows of 8 champions. Of 900 measured rows, 881 are patch 16.18 dated 2026-09-21, 13 patch 16.17 dated 2026-09-07, 6 have no patch or date. The feed labels every pair row `tencent/CN`, patch 26.19, date 2026-09-26 (true only of `appearanceRate`, `rank`, `tier`); the lane reads none of the `win_rate_*` keys. A candidate built by today's lane fails the brief's "truthful source / patch / observation date"; the fix is a mapping change and needs no further credits. | findings §4 and §4b; `curl …/docs/cf-data-api.md` |
+| 16 | **Artifact download is blocked from a session.** The probe's artifact uploaded (id 11080019332); `curl` through the session proxy gets `CONNECT tunnel failed, response 403` for `productionresultssa12.blob.core.windows.net:443`. | findings item 8 |
 
 ## Operating rules
 
@@ -95,7 +105,9 @@ and how to reproduce them are in the findings note.
 2. **No artifact, no paid run.** The archive lives on the runner and dies with it.
    The workflow must upload it (and the candidate and bundle) with `if: always()`,
    and Phase 1 must prove the session can download an artifact before anything is
-   spent. Never commit raw payloads.
+   spent. Never commit raw payloads. **Today that proof fails** (row 16): stop and tell
+   the owner which host to allow; do not route around it by committing raw bytes or by
+   spending credits and trusting a log.
 3. **Key hygiene.** Never echo the key or put it on a command line, in a log, bundle
    or commit. Before freezing the bundle, `grep -R hx_live_ <run dir>` must be empty.
 4. **Verdict integrity.** Only Sol 6.1 produces the reviewer verdicts. A different
@@ -179,14 +191,17 @@ Implement (names are suggestions: `scripts/aramgg_verify.py`,
 8. **Strict profile.** The gates below live in the hook. Do not edit the daily
    validator's floors.
 9. **Truthful pair win-rate provenance (G18).** Change the lane so the feed no longer
-   says `tencent/CN`, patch 26.19, date 2026-09-26 for `winRate` / `wins` / `games`:
-   record their population as `aramgg-client-upload` / `WORLD`, the 255-game floor,
-   and the patch and date as far as the source states them (the fields the lane reads
-   state none; log a raw row's full key set in the archive manifest; the expanded
-   endpoint gives 16.18 / 2026-09-21 for Aatrox). Keep
-   `appearanceRate`, `rank`, `tier` as Tencent CN 16.19. Bump `LANE_VERSION`, update
-   `fieldProvenance` / `units` / `provenance`, and add tests. Do it before the paid
-   run: a candidate labeled the old way is a confirmed blocker.
+   says `tencent/CN`, patch 26.19, date 2026-09-26 for `winRate` / `wins` / `games`. The
+   raw rows carry the truth per row (row 15): map `win_rate_source`,
+   `win_rate_region`, `win_rate_game_patch`, `win_rate_date`,
+   `win_rate_generated_at` and `win_rate_minimum_games` into the feed, per row or as a
+   per-row reference into a small feed-level table of the distinct value sets, with a
+   null patch or date stored as unknown rather than filled. Keep `appearanceRate`,
+   `rank`, `tier` as Tencent CN 16.19. Log the full key set of a raw row in the archive
+   manifest. Bump `LANE_VERSION`, update `fieldProvenance` / `units` / `provenance`, add
+   tests (a fixture with a 16.17 row and a null-patch row), and update the
+   `augment-pair-stats.ts` consumer only if it must read the new fields. Do it before the
+   paid run: a candidate labeled the old way is a confirmed blocker.
 10. **Tests.** One failing fixture per gate (a 173-champion fixture from the real
     roster ids on the shapes in `test_aramgg_mapping.py`) proving `FAIL`; a clean
     fixture proving `PASS`; a monkeypatched exception ⇒ `FAIL`; a tampered candidate ⇒
@@ -205,7 +220,8 @@ Implement (names are suggestions: `scripts/aramgg_verify.py`,
     allowlist.
 12. **Artifact round-trip.** Dispatch the candidate-only workflow in a no-spend
     mode (no key step) that uploads a tiny artifact, and download it from the
-    session. If the session cannot, stop and ask the owner: no paid run.
+    session. On 2026-09-30 this failed (row 16: the blob host is denied). If it still
+    fails, stop and ask the owner to allow the host: no paid run.
 
 **Exit gate:** new tests green; rehearsal matches the golden values; the allowlist
 and the round-trip recorded.
@@ -214,12 +230,9 @@ and the round-trip recorded.
 
 Stop on any failure:
 
-- **Probe day (≈ 16–20 credits, a UTC day other than the proof day).** Sample the
-  expanded endpoint (2 credits per champion) for ≥ 8 champions (extremes and the
-  five archetypes) through the same Actions path, archive the payloads, and record
-  `winRateSource`, `winRateRegion`, `winRateGamePatch`, `winRateDate` per row plus
-  whether each raw triplet equals its expanded one. The proof leaves only ~19
-  credits, so this cannot share its day. Feed the result into G18.
+- **No probe day.** The expanded-endpoint sample the old plan called for is done
+  (2026-09-30, run 36678491702, 19 credits; findings §4b). Do not spend probe credits
+  again; G18 is settled by the raw keys.
 - Free `config.json`: the release (`dataVersion`, `gamePatch`), the ARAMGG patch
   against the structural cross-check (`data/internal/patch-metadata.json`). For
   `16.19.1` today must be on or before 2026-10-03 UTC; a newer release changes the
@@ -228,8 +241,8 @@ Stop on any failure:
   when the secret is rejected.
 - Credits are never estimated: the run's pre-loop check (after `augments.json` and
   `champions.json`, 2 credits) refuses a loop it cannot finish. Record **credits
-  before** as `x-credits-remaining` plus cost from the first paid response, and
-  **credits spent** from `usedToday`.
+  before** from the free keyed `HEAD` (`x-credits-remaining`; it read 200 on 2026-09-30
+  before any spend), and **credits spent** from `usedToday`.
 - Archive directory empty (a stale archive is contamination).
 - After `augments.json`: zero unreviewed live identities (already enforced before
   `champions.json`).
@@ -318,7 +331,7 @@ value measured on `16.19.1`.
 | G15 | Pass A `PASS` and pass B `PASS`, each bound to the frozen bundle sha256; reconciliation: 0 confirmed blockers. |
 | G16 | Promotion is journaled and atomic; the promoted files re-validate with invariants identical to the candidate. |
 | G17 | Golden comparison: for `dataVersion 16.19.1` the candidate's canonical digests equal the staged feeds' (findings §4), except for the fields G18 deliberately changes (list them in the diff report). Any other difference ⇒ `NEEDS_REVIEW`: either the provider changed data inside a release or the lane's feed shape changed. |
-| G18 | Pair win-rate provenance is truthful: the candidate states that `winRate` / `wins` / `games` are `aramgg-client-upload` / `WORLD` with the 255-game floor, gives their patch and date as the probe day established them (or says the raw endpoint does not expose them), and never labels them `tencent/CN`, patch 26.19 or the Tencent data date; `appearanceRate`, `rank`, `tier` keep their Tencent CN 16.19 label. Each field's population and patch is stated where the field is; a row never carries one label for two populations. |
+| G18 | Pair win-rate provenance is truthful and per row: every measured row's `winRate` / `wins` / `games` carry `aramgg-client-upload` / `WORLD`, the 255-game floor, and the patch and date the raw row states in `win_rate_game_patch` / `win_rate_date` (`unknown` where the raw value is null; never filled, never the feed's patch), recomputed from the archive by the hook's own extractor; the candidate's distinct provenance sets equal the raw ones (real, 8 champions: 16.18 / 2026-09-21 on 97.9 %, 16.17 / 2026-09-07 on 1.4 %, none on 0.7 %); no field of these rows says `tencent/CN`, patch 26.19 or the Tencent data date; `appearanceRate`, `rank`, `tier` keep their Tencent CN 16.19 label. A row never carries one label for two populations. |
 
 Also stop on: insufficient credits, auth failure, a release change mid-run, a release
 older than the ingest age limit, an unresolvable reviewer disagreement, or any
@@ -367,7 +380,7 @@ than two models, so pass B gets the extra hunts below and a different brief orde
   the allowlist measured in Phase 1 (findings §6: 15 tests), each shown failing for
   its stated cause and nothing else. `unittest` stays green (543 OK on the real
   feeds). "Full repo validation" in the definition of done means exactly this until
-  the owner decides the grade path.
+  the grade implementation (tiers report, phases 4 and 5) ships.
 - **Build against the promoted feeds.** Every check below runs on a build of the
   promoted (still uncommitted) `data/internal/` feeds. Record whether the build
   passes and its page count. On the staged feeds it passes (7,281 pages), the
@@ -393,10 +406,11 @@ than two models, so pass B gets the extra hunts below and a different brief orde
   champion-specific feed (e.g. the champion augment footnote saying the source's
   per-champion win rates copy the global one) as a switch prerequisite, not a fix.
 - **Grading.** State it explicitly: with ARAMGG feeds the score pack is null and
-  nothing is graded; the grade path (ARAMGG's own `sourceTier` / `sourceRank` versus
-  history rebuilt from our snapshots) is the owner's decision, so `synergy()` cannot
-  be quantified. Do not rebuild history, wire pair-aware grading or "fix" the null
-  pack; if anyone proposes it, stop and split it out.
+  nothing is graded. The owner chose ARAMGG's tiers on 2026-09-30, and the design
+  (labelled tier chips, a tier prior, our own posterior from the counts) is in the
+  tiers report; implementing it is a separate change, so `synergy()` still cannot be
+  quantified here. Do not rebuild history, wire pair-aware grading, add tier chips or
+  "fix" the null pack in this run; if anyone proposes it, stop and split it out.
 - **Full suite**, every command with its result: `npm test`;
   `npx eslint src scripts` (CI runs `npm run lint`); `npm run build`;
   `python3 scripts/validate_stats_feeds.py`;
@@ -429,8 +443,9 @@ normalized → candidate feed row → `loadChampionAugmentPairStats` output → 
 ## The switch stays a separate approval
 
 Do not merge #77 or set `WASFUN_ARAMGG_LANE=on`. Return the packet and stop. The
-owner's approval also covers what this run deliberately did not touch: the grade path
-(without it the site has no letters), the champion catalog and source copy in five
+owner's approval also covers what this run deliberately did not touch: the grade
+implementation (without it the site has no letters; the path is chosen, the work is
+not done, tiers report sections 6 and 9), the champion catalog and source copy in five
 locales (`stats-provenance.test.ts`), the rights sign-off (ARAMGG's written answer),
 the UI provenance labels, wiring pair WR into pages, the freshness stance (the source
 reads stale until ARAMGG publishes a newer release) and CLAUDE.md's "per-champion win
