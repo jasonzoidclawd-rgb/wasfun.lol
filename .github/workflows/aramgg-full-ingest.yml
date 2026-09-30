@@ -96,9 +96,10 @@ jobs:
           ARAMGG_DATA_API_KEY: ${{ secrets.ARAMGG_DATA_API_KEY }}
         run: |
           set -uo pipefail
+          # the lane is expected to exit 3 here; Actions runs bash -e, so capture the code instead of aborting
+          code=0
           python3 scripts/fetch_aramgg_stats.py --enable --force --credit-budget 2 --expect-champions 173 \
-            --archive-dir run/archive --candidate-dir run/candidate > run/preflight.log 2>&1
-          code=$?
+            --archive-dir run/archive --candidate-dir run/candidate > run/preflight.log 2>&1 || code=$?
           cat run/preflight.log
           # the gates passed only if the run stopped at the first per-champion credit, never before it
           grep -q "roster gate: expected=173 mapped=173 missing=0 duplicates=0" run/preflight.log \
