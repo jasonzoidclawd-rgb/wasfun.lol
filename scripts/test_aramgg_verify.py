@@ -100,6 +100,9 @@ class Verifier(unittest.TestCase):
         evidence = json.loads((out / "evidence.json").read_text(encoding="utf-8"))["checks"]
         self.assertEqual(evidence["roster"]["mapped"], len(ROSTER))
         self.assertEqual(evidence["semantics"]["rowsEqualToGlobal"], 0)
+        # the check's own status is never overwritten by its evidence
+        self.assertEqual((evidence["semantics"]["status"], evidence["semantics"]["semanticsStatus"]),
+                         ("PASS", "champion-specific"))
         self.assertEqual(evidence["run-identity"]["creditsSpent"], 186)
         archive = json.loads((out / "archive-manifest.json").read_text(encoding="utf-8"))
         self.assertEqual(len([k for k in archive if k.startswith("details/")]), len(ROSTER))

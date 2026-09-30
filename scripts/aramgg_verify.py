@@ -650,7 +650,7 @@ class Verifier:
         measured_by_aug = Counter(aid for (cid, aid), r in self.cand_pairs.items() if r.get("winRate") is not None)
         one_value = sorted(aid for aid, values in per_augment.items() if measured_by_aug[aid] >= 3 and len(values) == 1)
         share = Decimal(equal) / Decimal(compared) if compared else Decimal(0)
-        evidence = {"status": sem.get("status"), "labelsFromProvider": sem.get("labelsFromProvider"),
+        evidence = {"semanticsStatus": sem.get("status"), "labelsFromProvider": sem.get("labelsFromProvider"),
                     "rowsCompared": compared, "rowsEqualToGlobal": equal, "rowsDifferent": compared - equal,
                     "percentEqual": float(share * 100), "equalRows": equal_rows,
                     "equalRowsAreDenominatorBacked": all(isinstance(r["games"], int) and r["games"] > 0 for r in equal_rows),
@@ -1009,7 +1009,7 @@ class Verifier:
         (out / "verdict.json").write_text(json.dumps(
             {"verdict": verdict, "checks": checks, "counts": dict(counts),
              "candidateFiles": getattr(self, "candidate_files", {})}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-        evidence = {"verdict": verdict, "checks": {c.id: {"status": c.status, "detail": c.detail, **c.evidence}
+        evidence = {"verdict": verdict, "checks": {c.id: {**c.evidence, "status": c.status, "detail": c.detail}
                                                    for c in self.checks}}
         (out / "evidence.json").write_text(json.dumps(evidence, indent=2, ensure_ascii=False, default=str) + "\n",
                                            encoding="utf-8")
