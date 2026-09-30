@@ -10,6 +10,7 @@ what confirms the real responses match these shapes.
 """
 
 import json
+import os
 import shutil
 import tempfile
 import unittest
@@ -880,6 +881,186 @@ class LaneWithDocumentedPayloads(unittest.TestCase):
         with self.assertRaises(ValueError):
             lane.run_refresh(None, AramggNormalizer(), CONFIRMED_CONTRACT, data_dir=self.dir,
                              identity_ctx=IDENTITY, roster=ROSTER, now=lambda: NOW, replay=True)
+
+    # ── the production proof: roster gate, candidate, run record, replay, promotion ──
+    def tmp(self):
+        path = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, path, True)
+        return path
+
+    @staticmethod
+    def files(root):
+        return {p.relative_to(root).as_posix(): p.read_bytes() for p in sorted(root.rglob("*")) if p.is_file()}
+
+    def test_the_roster_gate_reports_before_any_per_champion_request(self):
+        client = FakeClient(self.payloads)
+        seen = []
+        self.refresh(client=client, expected_champions=len(ROSTER),
+                     log=lambda message: seen.append((message, list(client.calls))))
+        gate = [(message, calls) for message, calls in seen if message.startswith("roster gate:")]
+        self.assertEqual(len(gate), 1)
+        message, calls = gate[0]
+        self.assertEqual(message, f"roster gate: expected={len(ROSTER)} mapped={len(ROSTER)} missing=0 "
+                                  f"duplicates=0 extra=0")
+        self.assertEqual(calls, ["version", "global", "index"])
+
+    def test_the_roster_gate_refuses_before_spending(self):
+        dropped = str(ROSTER[7]["id"])
+        cases = {
+            "a production champion the provider does not rank": dict(drop=dropped),
+            "a roster of another size than expected": dict(expected=len(ROSTER) + 1),
+            "two roster rows with one Riot id": dict(roster=ROSTER + [{**ROSTER[3], "slug": "copy"}]),
+        }
+        for label, case in cases.items():
+            with self.subTest(label):
+                self.payloads = Payloads()
+                if "drop" in case:
+                    self.payloads.index_rows = [r for r in self.payloads.index_rows if str(r["id"]) != case["drop"]]
+                    self.payloads.index = envelope("champions", self.payloads.index_rows)
+                client = FakeClient(self.payloads)
+                before = {n: (self.dir / n).read_bytes() for n in lane.FEEDS}
+                with self.assertRaises(lane.RefreshFailed) as ctx:
+                    lane.run_refresh(client, AramggNormalizer(), CONFIRMED_CONTRACT, data_dir=self.dir,
+                                     identity_ctx=IDENTITY, roster=case.get("roster", ROSTER), now=lambda: NOW,
+                                     expected_champions=case.get("expected", len(ROSTER)))
+                self.assertEqual(ctx.exception.stage, "roster")
+                self.assertFalse([c for c in client.calls if c.startswith("detail:")])
+                self.assertEqual({n: (self.dir / n).read_bytes() for n in lane.FEEDS}, before)
+
+    def test_candidate_mode_builds_everything_and_promotes_nothing(self):
+        before = self.files(self.dir)
+        candidate = self.tmp()
+        summary = self.refresh(candidate_dir=candidate)
+        self.assertEqual(self.files(self.dir), before)
+        expected = ["augment-stats-feed.json", "champion-build-feed.json",
+                    "stats-snapshots/2026-09-26/augment-stats-feed.json.gz",
+                    "stats-snapshots/2026-09-26/champion-build-feed.json.gz"]
+        self.assertEqual(summary["candidate"], expected)
+        self.assertEqual(summary["promoted"], [])
+        self.assertEqual(sorted(self.files(candidate)), expected)
+        self.assertEqual(json.loads((candidate / "champion-build-feed.json").read_text())["provenance"]["provider"],
+                         "aramgg")
+
+    def test_candidate_mode_never_takes_the_unchanged_release_shortcut(self):
+        self.refresh()
+        before = self.files(self.dir)
+        candidate = self.tmp()
+        summary = self.refresh(candidate_dir=candidate, now=datetime(2026, 9, 27, 22, 0, tzinfo=timezone.utc))
+        self.assertNotIn("unchanged", summary)
+        self.assertEqual(self.files(self.dir), before)
+        self.assertIn("champion-build-feed.json", self.files(candidate))
+
+    def test_a_candidate_dir_must_start_empty(self):
+        candidate = self.tmp()
+        (candidate / "left-over.json").write_text("{}", encoding="utf-8")
+        client = FakeClient(self.payloads)
+        with self.assertRaises(ValueError):
+            self.refresh(client=client, candidate_dir=candidate)
+        self.assertEqual(client.calls, [])
+
+    def test_the_archive_keeps_the_release_after_the_loop_and_a_run_record(self):
+        self.refresh(archive_dir=self.archive, expected_champions=len(ROSTER))
+        archive = RawArchive(self.archive)
+        self.assertEqual(archive.version_end_payload(), self.payloads.version)
+        run = archive.run_record()
+        self.assertEqual((run["dataVersion"], run["fetchStartedAt"], run["fetchCompletedAt"]),
+                         ("16.19.1", NOW.isoformat(), NOW.isoformat()))
+        self.assertEqual(run["rosterGate"], {"expected": len(ROSTER), "roster": len(ROSTER), "mapped": len(ROSTER),
+                                             "missing": [], "duplicates": [], "extra": []})
+        self.assertEqual(len(run["fetchedThisRun"]), len(ROSTER))
+        self.assertEqual(run["resumedFromArchive"], [])
+
+    def test_a_deployment_during_the_loop_is_archived_and_refused(self):
+        with self.assertRaises(lane.RefreshFailed) as ctx:
+            self.refresh(client=FakeClient(self.payloads, redeploy_after=len(ROSTER) // 2), archive_dir=self.archive)
+        self.assertEqual(ctx.exception.stage, "release")
+        self.assertEqual(RawArchive(self.archive).version_end_payload()["dataVersion"], "16.19.2")
+
+    def test_replay_reproduces_the_candidate_byte_for_byte_without_a_client(self):
+        first, second = self.tmp(), self.tmp()
+        self.refresh(archive_dir=self.archive, candidate_dir=first)
+        lane.run_refresh(None, AramggNormalizer(), CONFIRMED_CONTRACT, data_dir=self.dir, identity_ctx=IDENTITY,
+                         roster=ROSTER, now=lambda: NOW, archive_dir=self.archive, replay=True, candidate_dir=second)
+        self.assertEqual(self.files(first), self.files(second))
+
+    def test_main_replays_a_candidate_without_a_key(self):
+        from contextlib import redirect_stdout
+        from io import StringIO
+        from unittest.mock import patch
+        self.refresh(archive_dir=self.archive)
+        candidate = self.tmp()
+        env = {k: v for k, v in os.environ.items() if k not in (CONFIRMED_CONTRACT.secret_env_var, lane.LANE_SWITCH)}
+        with patch.dict(os.environ, env, clear=True), redirect_stdout(StringIO()):
+            code = lane.main(["--enable", "--replay", "--archive-dir", str(self.archive),
+                              "--candidate-dir", str(candidate), "--as-of", NOW.isoformat()])
+        self.assertEqual(code, 0)
+        self.assertIn("champion-build-feed.json", self.files(candidate))
+
+    def approval(self, candidate, **changes):
+        from hashlib import sha256
+        record = {"verdicts": {name: "PASS" for name in lane.REQUIRED_VERDICTS}, "confirmedBlockers": 0,
+                  "validatorErrors": 0,
+                  "files": {name: sha256(data).hexdigest() for name, data in self.files(candidate).items()}}
+        record.update(changes)
+        return record
+
+    def test_an_approved_candidate_is_promoted_exactly(self):
+        candidate = self.tmp()
+        self.refresh(candidate_dir=candidate)
+        summary = lane.promote_candidate(candidate, self.dir, self.approval(candidate))
+        promoted = self.files(self.dir)
+        for name, data in self.files(candidate).items():
+            self.assertEqual(promoted[name], data, name)
+        self.assertEqual(summary["promoted"], sorted(self.files(candidate)))
+        self.assertEqual(validate_stats_feeds.validate(self.dir).errors, [])
+
+    def test_promotion_needs_every_pass(self):
+        candidate = self.tmp()
+        self.refresh(candidate_dir=candidate)
+        before = self.files(self.dir)
+        for name in lane.REQUIRED_VERDICTS:
+            for verdict in ("FAIL", "NEEDS_REVIEW", None):
+                with self.subTest(name=name, verdict=verdict), self.assertRaises(lane.PromotionRefused):
+                    approval = self.approval(candidate)
+                    approval["verdicts"][name] = verdict
+                    lane.promote_candidate(candidate, self.dir, approval)
+        for changes in ({"confirmedBlockers": 1}, {"validatorErrors": 2}, {"confirmedBlockers": None}):
+            with self.subTest(changes=changes), self.assertRaises(lane.PromotionRefused):
+                lane.promote_candidate(candidate, self.dir, self.approval(candidate, **changes))
+        self.assertEqual(self.files(self.dir), before)
+
+    def test_a_candidate_changed_after_approval_is_refused(self):
+        before = self.files(self.dir)
+        for change in ("edit", "add", "remove"):
+            with self.subTest(change):
+                candidate = self.tmp()
+                self.refresh(candidate_dir=candidate)
+                approval = self.approval(candidate)
+                feed = candidate / "champion-build-feed.json"
+                if change == "edit":
+                    feed.write_text(feed.read_text(encoding="utf-8").replace('"winRate"', '"winRate" ', 1),
+                                    encoding="utf-8")
+                elif change == "add":
+                    (candidate / "extra.json").write_text("{}", encoding="utf-8")
+                else:
+                    feed.unlink()
+                with self.assertRaises(lane.PromotionRefused):
+                    lane.promote_candidate(candidate, self.dir, approval)
+                self.assertEqual(self.files(self.dir), before)
+
+    def test_a_failure_after_the_write_rolls_the_promotion_back(self):
+        candidate = self.tmp()
+        self.refresh(candidate_dir=candidate)
+        before = self.files(self.dir)
+
+        def boom(stage):
+            if stage == "after-promotion":
+                raise OSError("stop")
+
+        with self.assertRaises(OSError):
+            lane.promote_candidate(candidate, self.dir, self.approval(candidate), checkpoint=boom)
+        self.assertEqual(self.files(self.dir), before)
+        self.assertFalse((self.dir / "stats-snapshots").exists() and any((self.dir / "stats-snapshots").rglob("*.gz")))
 
 
 class Probe(unittest.TestCase):

@@ -62,8 +62,23 @@ class RawArchive:
         # payload is None for a confirmed 404, wrapped so that's distinct from "not archived"
         _atomic_write(self.root / "details" / f"{champion_id}.json", {"fetched": True, "payload": payload})
 
+    def set_version_end(self, payload: object) -> None:
+        """The release descriptor re-read after the last per-champion file (same-release evidence)."""
+        _atomic_write(self.root / "version-end.json", payload)
+
+    def set_run_record(self, record: dict) -> None:
+        """When the fetch ran, what it fetched and what the provider reported (evidence, not input)."""
+        _atomic_write(self.root / "run.json", record)
+
     def version_payload(self) -> object | None:
         return _read_json(self.root / "version.json")
+
+    def version_end_payload(self) -> object | None:
+        return _read_json(self.root / "version-end.json")
+
+    def run_record(self) -> dict | None:
+        record = _read_json(self.root / "run.json")
+        return record if isinstance(record, dict) else None
 
     def global_payload(self) -> object | None:
         return _read_json(self.root / "global.json")
