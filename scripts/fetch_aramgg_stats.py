@@ -624,6 +624,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--promote-candidate", type=Path, default=None,
                         help="promote this approved candidate directory into data/internal (no requests); needs --approval")
     parser.add_argument("--approval", type=Path, default=None, help="the approval record for --promote-candidate")
+    parser.add_argument("--credits", action="store_true",
+                        help="prove the key with a free HEAD request and print the provider's credit report; spends nothing")
     args = parser.parse_args(argv)
     if args.resume and args.replay:
         parser.error("--resume and --replay are mutually exclusive")
@@ -655,6 +657,15 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     from aramgg_client import AramggHttpClient, MissingKeyError
     from aramgg_normalize import AramggNormalizer
+    if args.credits:
+        try:
+            client = AramggHttpClient(CONFIRMED_CONTRACT, credit_budget=0)
+            client.verify_key()
+        except Exception as exc:  # the key or the provider: either way no credit report
+            print(f"ARAMGG credits unavailable: {type(exc).__name__}: {exc}", file=sys.stderr)
+            return 3
+        print(json.dumps({"checkedAt": datetime.now(timezone.utc).isoformat(), **client.provider_credits}))
+        return 0
     client = None
     if not args.replay:  # a replay makes no requests, so it needs no key
         try:

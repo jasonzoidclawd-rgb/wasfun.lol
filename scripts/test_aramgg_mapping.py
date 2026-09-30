@@ -1021,6 +1021,31 @@ class LaneWithDocumentedPayloads(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertIn("champion-build-feed.json", self.files(candidate))
 
+    def test_credits_prove_the_key_with_a_free_head_only(self):
+        from contextlib import redirect_stdout
+        from io import StringIO
+        from unittest.mock import patch
+        import aramgg_client
+
+        class Head:
+            calls = []
+
+            def __init__(self, contract, **kwargs):
+                self.provider_credits = {"daily": 200, "remaining": 187}
+                Head.calls.append(("init", kwargs.get("credit_budget")))
+
+            def verify_key(self):
+                Head.calls.append("HEAD")
+
+            def __getattr__(self, name):  # any data request would be a spend
+                raise AssertionError(f"{name} called")
+
+        with patch.object(aramgg_client, "AramggHttpClient", Head), redirect_stdout(StringIO()) as out:
+            self.assertEqual(lane.main(["--enable", "--credits"]), 0)
+        self.assertEqual(Head.calls, [("init", 0), "HEAD"])
+        report = json.loads(out.getvalue())
+        self.assertEqual((report["daily"], report["remaining"]), (200, 187))
+
     def approval(self, candidate, **changes):
         from hashlib import sha256
         record = {"verdicts": {name: "PASS" for name in lane.REQUIRED_VERDICTS}, "confirmedBlockers": 0,

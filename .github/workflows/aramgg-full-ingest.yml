@@ -1,10 +1,28 @@
 name: ARAMGG Full Ingest
 
+# A candidate-only ARAMGG ingest: fetch → archive → build the candidate →
+# verifier hook → replay without requests. Nothing is committed or pushed. The
+# raw archive, the candidate and the verifier bundle leave the runner as one
+# artifact, and promotion is a separate, approved, local step
+# (fetch_aramgg_stats.py --promote-candidate). `rehearsal` spends no credits:
+# it proves the key with a free HEAD, runs the self-tests and round-trips the
+# artifact. `paid` spends one full sync (~183 credits of the 200-per-UTC-day pool).
 on:
   workflow_dispatch:
+    inputs:
+      mode:
+        description: rehearsal (no credits) or paid (one full sync)
+        required: true
+        default: rehearsal
+        type: choice
+        options: [rehearsal, paid]
+  # workflow_dispatch needs this file on main; the production proof starts from its branch instead
+  push:
+    branches: ["claude/aramgg-production-proof"]
+    paths: [".github/aramgg-proof/trigger.json"]
 
 permissions:
-  contents: write
+  contents: read
 
 # One keyed ARAMGG run at a time: the daily credit pool belongs to the key, not to a branch.
 concurrency:
@@ -13,10 +31,8 @@ concurrency:
 
 jobs:
   ingest:
-    # Commits feeds to the branch it runs on, so never main: the lane stays off in production.
-    if: startsWith(github.ref, 'refs/heads/') && github.ref != 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
         with:
@@ -26,65 +42,112 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Run full ARAMGG ingest
+      - name: Mode
+        id: mode
+        env:
+          INPUT_MODE: ${{ inputs.mode }}
+        run: |
+          set -euo pipefail
+          mode="${INPUT_MODE:-}"
+          if [ -z "$mode" ]; then
+            mode=$(python3 -c "import json; print(json.load(open('.github/aramgg-proof/trigger.json'))['mode'])")
+          fi
+          case "$mode" in rehearsal|paid) ;; *) echo "unknown mode: $mode"; exit 1 ;; esac
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+          mkdir -p run
+
+      - name: Proof self-tests (no key)
+        run: cd scripts && python3 -m unittest test_aramgg_verify test_aramgg_mapping test_aramgg_lane test_aramgg_normalize
+
+      - name: Run identity
+        env:
+          MODE: ${{ steps.mode.outputs.mode }}
+        run: |
+          set -euo pipefail
+          git fetch --quiet origin main
+          pr77=$(git ls-remote origin refs/heads/claude/verify-environment-setup-gn7soq | cut -f1)
+          python3 - "$pr77" <<'PY'
+          import json, os, subprocess, sys
+          sha = lambda ref: subprocess.run(["git", "rev-parse", ref], capture_output=True, text=True, check=True).stdout.strip()
+          patch = json.load(open("data/internal/patch-metadata.json")).get("patch")
+          meta = {"runId": os.environ["GITHUB_RUN_ID"], "runAttempt": os.environ["GITHUB_RUN_ATTEMPT"],
+                  "event": os.environ["GITHUB_EVENT_NAME"], "ref": os.environ["GITHUB_REF"],
+                  "mode": os.environ["MODE"], "gitSha": os.environ["GITHUB_SHA"], "mainSha": sha("origin/main"),
+                  "pr77HeadSha": sys.argv[1] or None, "structuralPatch": patch}
+          json.dump(meta, open("run/run-meta.json", "w"), indent=2)
+          print(json.dumps(meta, indent=2))
+          PY
+
+      - name: Release and credits before (free config.json and HEAD)
         env:
           ARAMGG_DATA_API_KEY: ${{ secrets.ARAMGG_DATA_API_KEY }}
         run: |
           set -euo pipefail
-          python3 scripts/fetch_aramgg_stats.py --enable
+          curl -sSf --max-time 30 https://data.dtodo.cn/api/v1/en/config.json -o run/config-before.json
+          python3 scripts/fetch_aramgg_stats.py --enable --credits > run/credits-before.json
+          cat run/credits-before.json
 
-      - name: Validate generated feeds
+      - name: Paid candidate ingest
+        id: ingest
+        if: steps.mode.outputs.mode == 'paid'
+        env:
+          ARAMGG_DATA_API_KEY: ${{ secrets.ARAMGG_DATA_API_KEY }}
         run: |
           set -euo pipefail
-          python3 scripts/validate_stats_feeds.py
+          python3 scripts/fetch_aramgg_stats.py --enable --force --credit-budget 195 --expect-champions 173 \
+            --archive-dir run/archive --candidate-dir run/candidate 2>&1 | tee run/fetch.log
+
+      - name: Credits after (free HEAD)
+        if: always() && steps.mode.outputs.mode == 'paid'
+        env:
+          ARAMGG_DATA_API_KEY: ${{ secrets.ARAMGG_DATA_API_KEY }}
+        run: |
+          set -euo pipefail
+          python3 scripts/fetch_aramgg_stats.py --enable --credits > run/credits-after.json
+          cat run/credits-after.json
           python3 - <<'PY'
           import json
-          from pathlib import Path
-
-          data = Path("data/internal")
-          stats = json.loads((data / "augment-stats-feed.json").read_text())
-          builds = json.loads((data / "champion-build-feed.json").read_text())
-
-          sem = builds.get("semantics", {}).get("augments[].winRate", {})
-          counts = builds.get("counts", {})
-          assert stats.get("provenance", {}).get("provider") == "aramgg", stats.get("provenance")
-          assert builds.get("provenance", {}).get("provider") == "aramgg", builds.get("provenance")
-          assert sem.get("status") == "champion-specific", sem
-          assert counts.get("champions", 0) >= 170, counts
-          assert counts.get("augmentRowsWithRate", 0) > 1000, counts
-          assert counts.get("augmentRowsWithGames", 0) > 1000, counts
-
-          missing = []
-          for slug, champ in builds.get("champions", {}).items():
-              rows = champ.get("augments", [])
-              if not rows:
-                  missing.append(slug)
-              for row in rows:
-                  if row.get("winRate") is not None:
-                      assert row.get("games", 0) > 0, (slug, row)
-                      assert row.get("wins") is not None, (slug, row)
-
-          print(json.dumps({
-              "patch": builds.get("patch"),
-              "dataVersion": builds.get("dataVersion"),
-              "dataDate": builds.get("dataDate"),
-              "statsRows": stats.get("counts"),
-              "buildCounts": counts,
-              "semantics": sem,
-              "emptyChampions": missing,
-              "appearanceUnit": builds.get("units", {}).get("appearanceRate"),
-          }, indent=2, ensure_ascii=False))
+          meta = json.load(open("run/run-meta.json"))
+          meta["creditsBefore"] = json.load(open("run/credits-before.json"))
+          meta["creditsAfter"] = json.load(open("run/credits-after.json"))
+          json.dump(meta, open("run/run-meta.json", "w"), indent=2)
           PY
 
-      - name: Commit ARAMGG feeds
+      - name: Verifier hook
+        if: always() && steps.ingest.outcome == 'success'
         run: |
           set -euo pipefail
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/internal/augment-stats-feed.json                   data/internal/champion-build-feed.json                   data/internal/stats-snapshots
-          if git diff --cached --quiet; then
-            echo "No ARAMGG feed changes"
-            exit 0
+          python3 scripts/aramgg_verify.py --archive run/archive --candidate run/candidate --out run/bundle \
+            --run-meta run/run-meta.json --expect-champions 173 2>&1 | tee run/verify.log
+
+      - name: Replay without requests
+        if: always() && steps.ingest.outcome == 'success'
+        run: |
+          set -euo pipefail
+          as_of=$(python3 -c "import json; print(json.load(open('run/archive/run.json'))['fetchStartedAt'])")
+          env -u ARAMGG_DATA_API_KEY python3 scripts/fetch_aramgg_stats.py --enable --replay --expect-champions 173 \
+            --archive-dir run/archive --candidate-dir run/replay --as-of "$as_of" 2>&1 | tee run/replay.log
+          diff -r run/candidate run/replay
+          echo "replay reproduces the candidate byte for byte" | tee -a run/replay.log
+
+      - name: Key hygiene
+        id: hygiene
+        if: always()
+        env:
+          ARAMGG_DATA_API_KEY: ${{ secrets.ARAMGG_DATA_API_KEY }}
+        run: |
+          set -uo pipefail
+          if { [ -n "$ARAMGG_DATA_API_KEY" ] && grep -rqF -- "$ARAMGG_DATA_API_KEY" run/; } || grep -rq "hx_live_" run/; then
+            echo "key material found in run/: nothing is uploaded"
+            rm -rf run
+            exit 1
           fi
-          git commit -m "data: ingest ARAMGG champion pair outcomes"
-          git push origin "HEAD:${GITHUB_REF_NAME}"
+          echo "no key material in run/"
+
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.hygiene.outcome == 'success'
+        with:
+          name: aramgg-${{ steps.mode.outputs.mode }}-${{ github.run_id }}
+          path: run/
+          retention-days: 14
+          if-no-files-found: error
