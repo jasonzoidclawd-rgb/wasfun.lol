@@ -114,3 +114,10 @@ with `scripts/verify_kill_switch.py --expect off` against a build.
   stamp, English-persistence root causes) and product-owner questions.
 - 26.12 rebuild ledger: phase tags `26.12-phase<N>-complete`, prompt at
   `docs/plans/patch-26.12-scoring-engine-rebuild-plan-prompt.md`
+- `docs/research/2026-09-30-aramgg-real-data-findings.md` — read before any
+  ARAMGG work: the real full ingest (release 16.19.1, staged on
+  `test/aramgg-full-proof-20260929`), why paid runs go through Actions (the
+  cloud-environment key is rejected), credit and freshness deadlines, the pair
+  win-rate provenance the feed mislabels (client uploads, not Tencent CN), and the
+  15 tests that go red when the feeds are promoted. Run prompt:
+  `docs/plans/2026-09-30-aramgg-pr77-production-proof-run-prompt.md`.
