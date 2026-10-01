@@ -1,5 +1,5 @@
 {
-  "mode": "preflight",
-  "requestedAt": "2026-09-30T18:50:00Z",
-  "note": "2 credits: augments.json + champions.json; identity gate, list checks and roster gate for release 16.19.2, stopping at the first per-champion credit"
+  "mode": "paid",
+  "requestedAt": "2026-10-01T00:45:00Z",
+  "note": "the one paid attempt: a full sync of release 16.19.2 (~175 credits of the 200 reset at 00:00 UTC) into run/candidate only; the verifier hook and a request-free replay run on the runner; nothing is committed, pushed or promoted"
 }
