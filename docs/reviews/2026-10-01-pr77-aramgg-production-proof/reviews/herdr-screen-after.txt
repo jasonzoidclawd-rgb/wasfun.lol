@@ -1,0 +1,44 @@
+› Read the review brief at /private/tmp/claude-501/-Users-jason/f9e367e6-467a-4a28-bb58-eca53b41b20a/scratchpad/paid/36798238905/prompt-2.md and carry …
+    "rejectedConcerns": [{"refs":["Q1","Q2","Q3","Q4","Q20","H1","H7"],"concern":"173 fetched masks incorrect or incomplete champion mapping.","why":"All
+  173 production Riot IDs and slugs were independently joined to raw tuple IDs and candidate rows; each raw augment list was checked, not merely
+  counted."},{"refs":["Q5","Q6","Q7","Q8","Q12","H8","H9"],"concern":"Pair outcomes are global copies, inferred denominators or suppressed
+  zeros.","why":"20,082 measured triplets reproduce raw counts; 1,562 unpublished triplets remain null; zero raw/candidate numeric mismatches."},{"refs":
+  ["Q13"],"concern":"Pair appearance is promoted to PR.","why":"Candidate pair field is appearanceRate with unconfirmed denominator; there is no pair
+  pickRate field."},{"refs":["Q15","Q16","H3","H6"],"concern":"Legacy leakage, stale archive reuse or identity collisions.","why":"Raw comparisons,
+  freeze hashes, reviewed identity joins and the same-provider 24H guard reject these concerns for this candidate."}],
+    "residualRisks": [{"refs":["Q10"],"risk":"16 reviewed unresolved live identities, covering 1,193 pairs, cannot join catalog cards; preserve null IDs
+  and disclose reduced visible coverage."},{"refs":["Q14","H4","Q11"],"risk":"4,628 measured outcomes are from older game patches and 72 lack patch/date.
+  Raw detail tuples name only game patch, so release consistency relies partly on before/after config and the recorded loop; no per-detail apiRelease
+  token exists."},{"refs":["Q17"],"risk":"Journal recovery protects final file sets, not concurrent readers across sequential renames. Publish through
+  one completed validated git commit/deployment; promotion was not executed in this review."},{"refs":["Q14"],"risk":"stats_snapshots.slim drops pair
+  wins/games and per-row outcome provenance. Historical snapshots must not be reused as denominator-backed pair measurements; frozen raw archive remains
+  the audit source."},{"refs":["Q13"],"risk":"score/engine.ts:133-168 still uses a documented hypothesis about global appearance mass divided by 10 and
+  inferred unlisted shares. These are model assumptions, not established provider denominators."}],
+    "evidenceChecked": ["proof/freeze.json: 197/197 SHA-256 values match; digest equals SHA-256 of json.dumps(files, sort_keys=True).","All 173 proof/
+  archive/details/*.json payload tuples and all 21,644 candidate pair rows; raw IDs, ranks, totals, WR, appearance, counts and outcome
+  provenance.","proof/archive/{version.json,version-end.json,index.json,global.json,meta.json,run.json}; production roster, catalog and reviewed
+  aliases.","Both candidate feeds and gzip snapshots; decompressed snapshots exactly equal {snapshotDate:2026-09-26, **stats_snapshots.slim(feed,
+  candidate)}.","Python 3.11 independent validator calls using candidate feeds plus repository changed-augments.json and augment-kit-tags.json: 0 errors,
+  2 warnings. Candidate-only validate() lacks these required companions and is not a promotion-context verdict.","repo/scripts/
+  {aramgg_normalize.py,aramgg_client.py,fetch_aramgg_stats.py,validate_stats_feeds.py,stats_snapshots.py,cdragon_snapshot_diff.py,augment_stats_identity.
+  py}.","repo/src/lib/{augments/broadcast-stats.ts,champions/detail-data.ts,champions/augment-pair-stats.ts,champions/broadcast-rows.ts,score/
+  pack.ts,score/engine.ts,api/synergy.ts}; champion and home pages; messages/en.json; CLAUDE.md and AGENTS.md.","Bundle verdict, fetch/verify logs, run
+  metadata and second-machine-checks inspected as corroboration only. No live API calls, replay writes, promotion, npm build or browser execution
+  performed."],
+    "acceptanceConditions": ["Resolve B1: champion-context WR must use a validated pair outcome, with unavailable outcomes shown as unavailable; any
+  intentionally retained global WR must be explicitly labeled global and not substituted for pair WR.","Resolve B2: disable significance/synergy for
+  incompatible or unknown populations and outcome patches, or supply a justified comparable baseline and statistical method; test the frozen WORLD-pair/
+  CN-global example and null global counts.","Re-run deterministic verification and all required production gates after consumer fixes, review the
+  champion-specific model warning, and obtain every required PASS verdict. Do not waive either blocker.","Preserve all 173 exact Riot-ID joins, raw row
+  accounting, null suppression, reviewed unresolved identities, per-row provenance, appearance denominator uncertainty, same-provider deltas and
+  disclosure gates.","Promote only the approved hashed four-file candidate through a complete validated commit/deployment; re-read feeds/snapshots and
+  confirm matching provider/dataVersion. Re-freeze and re-review any changed candidate."]
+  }
+
+  Worked for 18m 2s • 9:30 AM
+                                                                                                      ⚠ 5h limit: 48% left · resets at 2:01 PM · /status
+
+› Ask Codex to do anything
+
+  GPT-6.1-Sol default · ~ · Read brief and write review
+  ← for agents · ? for shortcuts                                                                                                ⚠ 1 warning · f2 to view

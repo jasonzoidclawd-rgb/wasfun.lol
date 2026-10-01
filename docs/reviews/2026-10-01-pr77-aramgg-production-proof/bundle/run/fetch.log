@@ -1,0 +1,37 @@
+roster gate: expected=173 mapped=173 missing=0 duplicates=0 extra=0
+{
+  "candidate": [
+    "augment-stats-feed.json",
+    "champion-build-feed.json",
+    "stats-snapshots/2026-09-26/augment-stats-feed.json.gz",
+    "stats-snapshots/2026-09-26/champion-build-feed.json.gz"
+  ],
+  "promoted": [],
+  "pruned": [],
+  "warnings": [
+    "champion-build-feed: champion augment win rates are now champion-specific (7/20082 equal to global); re-run scripts/model/interaction_spread.py and revisit the pooling fallback",
+    "augment-kit-tags: 4 unreviewed (count as neutral): ['ARAM_ClownCollege', 'ARAM_ImTheJuggernaut', 'Overloaded', 'SurgeField']"
+  ],
+  "patch": "26.19",
+  "structuralPatch": "26.19",
+  "dataVersion": "16.19.2",
+  "dataDate": "2026-09-26",
+  "sourceDates": {
+    "earliest": "2026-09-26",
+    "latest": "2026-09-26",
+    "spreadDays": 0
+  },
+  "champions": 173,
+  "augments": 211,
+  "championAugmentRowsWithGames": 20082,
+  "semantics": "champion-specific",
+  "droppedZeroGameRows": 0,
+  "requests": 177,
+  "credits": 175.0,
+  "providerCredits": {
+    "cost": 1,
+    "usedToday": 175,
+    "daily": 200,
+    "remaining": 25
+  }
+}

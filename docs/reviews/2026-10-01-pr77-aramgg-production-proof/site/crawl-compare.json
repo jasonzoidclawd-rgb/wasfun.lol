@@ -1,0 +1,81 @@
+{
+ "baseline": {
+  "verdict": "pass",
+  "pages": 7235,
+  "pagesWithDetections": 3545,
+  "byFamily": {
+   "augments/*": 920,
+   "champion page": 865,
+   "champions/*/plan": 865,
+   "pick/*": 865,
+   "tier-list/*": 15,
+   "home": 5,
+   "augments": 5,
+   "tier-list": 5
+  },
+  "hitKinds (first 5 per page)": {
+   "augment WR fingerprint": 11540,
+   "grade letter": 3535
+  },
+  "serverErrors": 0,
+  "notFound": 0,
+  "championPages": {
+   "yasuo": [
+    "grade letter chip",
+    "fingerprint 'transmute: prismatic' 65.4",
+    "fingerprint 'transmute: prismatic' 65.4",
+    "fingerprint 'shrink engine' 61.6",
+    "fingerprint 'shrink engine' 61.6"
+   ],
+   "jinx": [
+    "grade letter chip",
+    "fingerprint 'transmute: prismatic' 65.4",
+    "fingerprint 'transmute: prismatic' 65.4",
+    "fingerprint 'shrink engine' 61.6",
+    "fingerprint 'shrink engine' 61.6"
+   ],
+   "lux": [
+    "grade letter chip",
+    "fingerprint 'transmute: prismatic' 65.4",
+    "fingerprint 'transmute: prismatic' 65.4",
+    "fingerprint 'shrink engine' 61.6",
+    "fingerprint 'shrink engine' 61.6"
+   ],
+   "leona": [
+    "grade letter chip",
+    "fingerprint 'transmute: prismatic' 65.4",
+    "fingerprint 'transmute: prismatic' 65.4",
+    "fingerprint 'shrink engine' 61.6",
+    "fingerprint 'shrink engine' 61.6"
+   ],
+   "yuumi": [
+    "grade letter chip",
+    "fingerprint 'transmute: prismatic' 65.4",
+    "fingerprint 'transmute: prismatic' 65.4",
+    "fingerprint 'shrink engine' 61.6",
+    "fingerprint 'shrink engine' 61.6"
+   ]
+  }
+ },
+ "candidate": {
+  "verdict": "pass",
+  "pages": 7235,
+  "pagesWithDetections": 10,
+  "byFamily": {
+   "home": 5,
+   "augments": 5
+  },
+  "hitKinds (first 5 per page)": {
+   "augment WR fingerprint": 50
+  },
+  "serverErrors": 0,
+  "notFound": 0,
+  "championPages": {
+   "yasuo": null,
+   "jinx": null,
+   "lux": null,
+   "leona": null,
+   "yuumi": null
+  }
+ }
+}

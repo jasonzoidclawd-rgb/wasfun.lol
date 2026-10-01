@@ -1,0 +1,32 @@
+{
+  "machine": "macOS (Darwin), Python 3.11 venv; the runner is ubuntu-latest, Python 3.11",
+  "commit": "6e6b4a6de65b607797a8098288a69878518c44d9",
+  "verifier": "aramgg_verify.py re-run on the runner's archive and candidate: every output file byte-identical to bundle/",
+  "replay": "fetch_aramgg_stats.py --replay (key unset) from a copy of the archive: augment-stats-feed.json and champion-build-feed.json byte-identical; each .gz snapshot identical except the gzip header OS byte (offset 9), decompressed content identical; the archive unchanged",
+  "gzipSnapshots": {
+    "stats-snapshots/2026-09-26/augment-stats-feed.json.gz": {
+      "sameLength": true,
+      "differingOffsets": [
+        9
+      ],
+      "osByte": {
+        "runner": 3,
+        "local": 19
+      },
+      "decompressedIdentical": true,
+      "decompressedSha256": "bc655ce9d0f2c6cd305c39260c242bd29cf10c5c1e87cd588ffd3eee9ef68216"
+    },
+    "stats-snapshots/2026-09-26/champion-build-feed.json.gz": {
+      "sameLength": true,
+      "differingOffsets": [
+        9
+      ],
+      "osByte": {
+        "runner": 3,
+        "local": 19
+      },
+      "decompressedIdentical": true,
+      "decompressedSha256": "695214fb2194cda75d724f96de2bcce4da316f43c4732c516f4e19237dc39278"
+    }
+  }
+}

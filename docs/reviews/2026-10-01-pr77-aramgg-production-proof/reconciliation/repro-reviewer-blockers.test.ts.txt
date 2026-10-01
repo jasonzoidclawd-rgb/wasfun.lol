@@ -1,0 +1,105 @@
+/**
+ * Reconciliation reproductions (not committed): runs the site's own functions over the FROZEN candidate
+ * (read by absolute path from PROOF, never from data/internal) for the blockers only one reviewer raised.
+ * Writes REPRO_OUT. Every number in the reconciliation's reproductions comes from this report.
+ */
+import { createHash } from "node:crypto";
+import { readFileSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import { buildAugmentStats, computeSynergy } from "@/lib/augments/broadcast-stats";
+import { buildChampionAugmentPairStats } from "@/lib/champions/augment-pair-stats";
+import { criticalZ } from "@/lib/score/movers";
+
+const PROOF = process.env.PROOF ?? "";
+const OUT = process.env.REPRO_OUT ?? "";
+const FREEZE = process.env.FREEZE ?? "";
+
+type Row = {
+  augmentId?: string | null; sourceSlug: string; winRate: number | null; wins?: number | null; games?: number | null;
+  population?: string | null; winRatePopulation?: string | null; winRatePatch?: string | null; winRateDate?: string | null;
+};
+type Build = { patch: string; dataDate: string; semantics: Record<string, { status?: string }>; provenance?: Record<string, unknown>;
+  champions: Record<string, { augments: Row[] }> };
+type Glob = { patch: string; provenance?: Record<string, unknown>; rows: { augmentId?: string | null; winRate: number | null; pickRate: number | null; availability?: string; population?: string | null }[] };
+
+describe.skipIf(!PROOF || !OUT || !FREEZE)("reviewer-only blockers over the frozen candidate", () => {
+  it("reproduces", () => {
+    const file = (rel: string) => path.join(PROOF, rel);
+    // the files read are the frozen ones: their sha256 must equal freeze.json
+    const frozen = JSON.parse(readFileSync(FREEZE, "utf-8")).files as Record<string, string>;
+    for (const rel of ["candidate/champion-build-feed.json", "candidate/augment-stats-feed.json"]) {
+      const h = createHash("sha256").update(readFileSync(file(rel))).digest("hex");
+      expect(h).toBe(frozen[rel]);
+    }
+    const build = JSON.parse(readFileSync(file("candidate/champion-build-feed.json"), "utf-8")) as Build;
+    const glob = JSON.parse(readFileSync(file("candidate/augment-stats-feed.json"), "utf-8")) as Glob;
+    // what loadAugmentStats() gives the pages (byId.wr does not depend on the previous snapshot)
+    const stats = buildAugmentStats(glob as never, null);
+    const globalPop = new Map(glob.rows.filter((r) => r.augmentId).map((r) => [r.augmentId as string, r.population ?? null]));
+
+    // ---- A1 / B2: the repo's computeSynergy, every live augment ----
+    const qualifying: Record<string, unknown>[] = [];
+    let tested = 0;
+    for (const [id, s] of stats.byId) {
+      const syn = computeSynergy(build as never, id, s.wr);
+      if (!syn.available) continue;
+      tested++;
+      for (const r of syn.rows) {
+        const pair = build.champions[r.slug].augments.find((a) => a.augmentId === id)!;
+        qualifying.push({ augmentId: id, slug: r.slug, wr: r.wr, lift: r.lift, games: r.games, wins: pair.wins,
+          pairPopulation: pair.winRatePopulation ?? null, pairPatch: pair.winRatePatch ?? null, pairDate: pair.winRateDate ?? null,
+          globalWr: s.wr, globalPopulation: globalPop.get(id) ?? null });
+      }
+    }
+    const count = (k: string) => qualifying.reduce<Record<string, number>>((m, q) => {
+      const v = String(q[k]); m[v] = (m[v] ?? 0) + 1; return m; }, {});
+    const example = (slug: string, id: string) => {
+      const pair = build.champions[slug].augments.find((a) => a.augmentId === id)!;
+      const g = stats.byId.get(id)!.wr!;
+      // the same filter computeSynergy applies before testing
+      const n = Object.values(build.champions).filter((c) => c.augments.some((a) => a.augmentId === id && a.winRate != null && a.games)).length;
+      const p = g / 100;
+      const z = (pair.winRate! - g) / 100 / Math.sqrt((p * (1 - p)) / pair.games!);
+      const syn = computeSynergy(build as never, id, g);
+      return { slug, augmentId: id, wins: pair.wins, games: pair.games, pairWr: pair.winRate,
+        pairPopulation: pair.winRatePopulation, pairPatch: pair.winRatePatch, pairDate: pair.winRateDate,
+        globalWr: g, globalPopulation: globalPop.get(id) ?? null, testedChampions: n, z, criticalZ: criticalZ(n, 0.1),
+        qualifies: syn.available && syn.rows.some((r) => r.slug === slug) };
+    };
+
+    // ---- A1: the pair accessor's output fields ----
+    const annie = buildChampionAugmentPairStats(build as never, "annie")!;
+    const annieRow = annie.rows.find((r) => r.sourceSlug === "1002")!;
+    const annieFeedRow = build.champions.annie.augments.find((a) => a.sourceSlug === "1002")!;
+
+    // ---- B1: the value the champion page passes to AugmentRow (page.tsx: augmentStats.byId.get(id).wr) ----
+    const champs = ["yasuo", "jinx", "lux", "leona", "yuumi"];
+    const shared = [...stats.byId.keys()].filter((id) =>
+      champs.every((c) => build.champions[c].augments.some((a) => a.augmentId === id && a.winRate != null)));
+    const b1 = shared.map((id) => {
+      const shown = stats.byId.get(id)!.wr;
+      const pairs = champs.map((c) => build.champions[c].augments.find((a) => a.augmentId === id)!.winRate);
+      return { augmentId: id, shownOnEveryPage: shown, pairWr: Object.fromEntries(champs.map((c, i) => [c, pairs[i]])),
+        pairsDiffer: new Set(pairs).size > 1, shownEqualsAnyPair: pairs.includes(shown) };
+    });
+
+    const report = {
+      synergy: { augmentsWithSynergyAvailable: tested, qualifyingRows: qualifying.length,
+        byPairPopulation: count("pairPopulation"), byPairPatch: count("pairPatch"), byGlobalPopulation: count("globalPopulation"),
+        // the two rows the reviewers cite: Zilean + ARAM_MountainSoul (astraHigh A1), Twisted Fate + sourceSlug 2062 (herdr B2)
+        examples: [example("zilean", "ARAM_MountainSoul"),
+          example("twistedfate", build.champions.twistedfate.augments.find((a) => a.sourceSlug === "2062")!.augmentId as string)] },
+      pairAccessor: { feedRow: annieFeedRow, accessorRow: annieRow, accessorKeys: Object.keys(annieRow).sort(),
+        accessorPatch: annie.patch, accessorDataDate: annie.dataDate },
+      championPage: { champions: champs, sharedLiveAugmentsMeasuredOnAllFive: shared.length,
+        augmentsWherePairsDiffer: b1.filter((x) => x.pairsDiffer).length,
+        augmentsWhereShownValueEqualsAPairWr: b1.filter((x) => x.shownEqualsAnyPair).length, rows: b1 },
+      populations: { pairWinRatePopulations: [...new Set(Object.values(build.champions).flatMap((c) => c.augments.map((a) => a.winRatePopulation ?? null)))],
+        globalPopulations: [...new Set(glob.rows.map((r) => r.population ?? null))],
+        globalProvider: glob.provenance?.provider ?? null, globalProvenancePopulation: glob.provenance?.population ?? null },
+    };
+    writeFileSync(OUT, JSON.stringify(report, null, 1) + "\n");
+    expect(qualifying.length).toBeGreaterThan(0);
+  });
+});

@@ -1,0 +1,7 @@
+snapshot sha256 matches freeze.json: True
+snapshot measured rows: 20082
+snapshot measured rows without wins or games: 20082
+snapshot measured rows without winRatePopulation/winRatePatch/winRateDate: 20082
+snapshot row keys: ['appearanceRate', 'augmentId', 'listPosition', 'rarity', 'sourceSlug', 'winRate']
+snapshot semantics: "champion-specific" sampleSize: "per-row games"
+main feed measured rows: 20082 with integer wins and games > 0: 20082
