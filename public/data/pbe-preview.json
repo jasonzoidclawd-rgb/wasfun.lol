@@ -4,7 +4,7 @@
   "lane": "preview",
   "status": "fresh",
   "source_patch_label": "pbe-cycle-16.20.8237719+branch.main.content.beta",
-  "observed_at": "2026-09-30T21:44:25.375518Z",
+  "observed_at": "2026-10-01T01:05:20.210988Z",
   "events": [
     {
       "entity_type": "augment",
@@ -29,7 +29,7 @@
       "after": {
         "tooltip": "<OnHit> %i:OnHit% On-Hit</OnHit> deal <magicDamage>@Calc_Damage@ magic damage</magicDamage>, this damage can <crit>Critically Strike</crit>.<br><br><rules>Damage Dealt: @f1.0@</rules>"
       },
-      "detected_at": "2026-09-30T21:44:25.375518Z",
+      "detected_at": "2026-10-01T01:05:20.210988Z",
       "source_patch_label": "pbe-cycle-16.20.8237719+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
@@ -55,7 +55,7 @@
       "after": {
         "base_stats.attackDamagePerLevel": 3.0
       },
-      "detected_at": "2026-09-30T21:44:25.375518Z",
+      "detected_at": "2026-10-01T01:05:20.210988Z",
       "source_patch_label": "pbe-cycle-16.20.8237719+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
@@ -98,7 +98,7 @@
         ],
         "base_stats.health": 610.0
       },
-      "detected_at": "2026-09-30T21:44:25.375518Z",
+      "detected_at": "2026-10-01T01:05:20.210988Z",
       "source_patch_label": "pbe-cycle-16.20.8237719+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
@@ -138,7 +138,7 @@
           70.0
         ]
       },
-      "detected_at": "2026-09-30T21:44:25.375518Z",
+      "detected_at": "2026-10-01T01:05:20.210988Z",
       "source_patch_label": "pbe-cycle-16.20.8237719+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
@@ -164,7 +164,7 @@
       "after": {
         "base_stats.attackDamagePerLevel": 2.9000000953674316
       },
-      "detected_at": "2026-09-30T21:44:25.375518Z",
+      "detected_at": "2026-10-01T01:05:20.210988Z",
       "source_patch_label": "pbe-cycle-16.20.8237719+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
@@ -204,7 +204,7 @@
           100.0
         ]
       },
-      "detected_at": "2026-09-30T21:44:25.375518Z",
+      "detected_at": "2026-10-01T01:05:20.210988Z",
       "source_patch_label": "pbe-cycle-16.20.8237719+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
@@ -267,7 +267,7 @@
         "base_stats.armor": 23.0,
         "base_stats.magicResistance": 34.0
       },
-      "detected_at": "2026-09-30T21:44:25.375518Z",
+      "detected_at": "2026-10-01T01:05:20.210988Z",
       "source_patch_label": "pbe-cycle-16.20.8237719+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
@@ -313,7 +313,7 @@
         "base_stats.healthRegen": 1.100000023841858,
         "base_stats.healthRegenPerLevel": 0.07999999821186066
       },
-      "detected_at": "2026-09-30T21:44:25.375518Z",
+      "detected_at": "2026-10-01T01:05:20.210988Z",
       "source_patch_label": "pbe-cycle-16.20.8237719+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
@@ -347,7 +347,7 @@
           "HealthRegen"
         ]
       },
-      "detected_at": "2026-09-30T21:44:25.375518Z",
+      "detected_at": "2026-10-01T01:05:20.210988Z",
       "source_patch_label": "pbe-cycle-16.20.8237719+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
@@ -373,7 +373,7 @@
       "after": {
         "description": "<mainText><stats><attention> 76</attention> Magic Resist<br><attention> 8%</attention> Move Speed<br><attention> 40</attention> Health Regen per 5 seconds</stats><br><br><jadeUnique>Steadfast</jadeUnique>: Regenerate an additional <scaleHealth> health</scaleHealth> per 5 seconds.</mainText>"
       },
-      "detected_at": "2026-09-30T21:44:25.375518Z",
+      "detected_at": "2026-10-01T01:05:20.210988Z",
       "source_patch_label": "pbe-cycle-16.20.8237719+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
@@ -399,7 +399,7 @@
       "after": {
         "description": "<mainText><stats><attention> 95</attention> Ability Power<br><attention> 400</attention> Health<br><attention> 10</attention> Ability Haste</stats><br><br> <active>Active -</active> <active>Supersonic:</active> Dash in target direction, unleashing an arc of magic missiles that deal damage.</mainText>"
       },
-      "detected_at": "2026-09-30T21:44:25.375518Z",
+      "detected_at": "2026-10-01T01:05:20.210988Z",
       "source_patch_label": "pbe-cycle-16.20.8237719+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
@@ -425,7 +425,7 @@
       "after": {
         "description": "<mainText><stats><attention> 400</attention> Health<br><attention> 55</attention> Magic Resist<br><attention> 20</attention> Health Regen per 5 seconds<br><attention> 20%</attention> Cooldown Reduction</stats><br><br><jadeUnique>Lifeforce:</jadeUnique> Increases <healing>self-healing</healing>, <healing>Health Regen</healing>, <lifeSteal>Lifesteal</lifeSteal>, and <lifeSteal>Spell Vamp</lifeSteal> effects by 20%.</mainText>"
       },
-      "detected_at": "2026-09-30T21:44:25.375518Z",
+      "detected_at": "2026-10-01T01:05:20.210988Z",
       "source_patch_label": "pbe-cycle-16.20.8237719+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
@@ -451,7 +451,7 @@
       "after": {
         "description": "<mainText><stats></stats><br><br>Takedown champions, minions, towers, plates, and epic monsters to complete your quest. Earn points much faster in top lane!<br><br><font color = '#00FF00'>Rewards</font><br>• Enhance your Teleport with a large max-health shield on use and reduced cooldown<br>• Flat bonus experience, more experience from all sources, and increased level cap</mainText>"
       },
-      "detected_at": "2026-09-30T21:44:25.375518Z",
+      "detected_at": "2026-10-01T01:05:20.210988Z",
       "source_patch_label": "pbe-cycle-16.20.8237719+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
@@ -476,7 +476,7 @@
       "after": {
         "description": "<mainText><stats></stats><br><br><font color = '#00FF00'>Rewards</font><br>• Enhance your Teleport with a  shield for 10s on use and 30s reduced cooldown<br>• Flat bonus experience, more experience from all sources, and an increased level cap</mainText>"
       },
-      "detected_at": "2026-09-30T21:44:25.375518Z",
+      "detected_at": "2026-10-01T01:05:20.210988Z",
       "source_patch_label": "pbe-cycle-16.20.8237719+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
@@ -501,7 +501,7 @@
       "after": {
         "description": "<mainText><stats><attention> 920</attention> Health<br><attention> 30</attention> Health Regen per 5 seconds</stats><br><br><jadeUnique>Passive:</jadeUnique> Permanently gain <scaleHealth>3.5 Health</scaleHealth> and <healing>0.1 Health Regen</healing> per 5 sec. per stack. 1 stack is gained per minion or monster kill and 10 stacks are gained per Takedown. Maximum bonuses: <scaleHealth> Health</scaleHealth> and <healing> Health Regen</healing> per 5 seconds.</mainText>"
       },
-      "detected_at": "2026-09-30T21:44:25.375518Z",
+      "detected_at": "2026-10-01T01:05:20.210988Z",
       "source_patch_label": "pbe-cycle-16.20.8237719+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
