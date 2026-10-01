@@ -70,7 +70,7 @@ REQUIRED_CHECKS = (
     "inputs", "same-release", "roster", "archive-coverage", "provider-lists-complete", "global-rows",
     "identities", "champion-rows", "pair-accounting", "pair-values", "triplets", "zero-games",
     "semantics", "appearance", "win-rate-provenance", "provenance", "legacy-leakage", "snapshots",
-    "feed-validator", "counts", "run-record", "run-identity", "examples", "candidate-files",
+    "snapshot-completeness", "feed-validator", "counts", "run-record", "run-identity", "examples", "candidate-files",
 )
 
 
@@ -832,6 +832,37 @@ class Verifier:
                     if prior and prior["provider"] != PROVIDER else "same provider" if prior else "no snapshot"}
         return (FAIL if problems else PASS), "; ".join(problems) or \
             f"both snapshots of {date} are the candidate feeds' own", evidence
+
+    def check_snapshot_completeness(self):
+        """A snapshot that keeps a measured outcome keeps the evidence behind it: judged against the feed, not slim()."""
+        import stats_snapshots
+        date = self.build.get("dataDate")
+        problems, evidence = [], {}
+        for feed, doc in (("augment-stats-feed", self.stats), ("champion-build-feed", self.build)):
+            rel = f"stats-snapshots/{date}/{feed}.json.gz"
+            if rel not in self.candidate_files:
+                problems.append(f"{rel} is not in the candidate")
+                continue
+            snap = json.loads(gzip.decompress((self.candidate_dir / rel).read_bytes()).decode("utf-8"))
+            problems += stats_snapshots.validate_snapshot_outcomes(feed, snap, doc)
+            rows, fed = ((snap.get("rows") or [], doc["rows"]) if feed == "augment-stats-feed" else
+                         ([r for c in snap.get("champions", {}).values() for r in c.get("augments", [])],
+                          [r for c in doc["champions"].values() for r in c["augments"]]))
+            measured = [r for r in rows if r.get("winRate") is not None]
+            backed = [r for r in measured if type(r.get("wins")) is int and type(r.get("games")) is int
+                      and 0 < r["games"] and 0 <= r["wins"] <= r["games"]]
+            evidence[feed] = {"rows": len(rows), "measured": len(measured), "denominatorBacked": len(backed),
+                              "feedDenominatorBacked": sum(1 for r in fed if r.get("winRate") is not None
+                                                           and r.get("games")),
+                              **{f"with {k}": sum(1 for r in rows if k in r) for k in stats_snapshots.OUTCOME_EVIDENCE},
+                              **{f"feed with {k}": sum(1 for r in fed if k in r) for k in stats_snapshots.OUTCOME_EVIDENCE}}
+            if len(backed) != evidence[feed]["feedDenominatorBacked"]:
+                problems.append(f"{rel}: {len(backed)} denominator-backed win rates, the feed has "
+                                f"{evidence[feed]['feedDenominatorBacked']}")
+        pairs = evidence.get("champion-build-feed", {})
+        return (FAIL if problems else PASS), "; ".join(problems[:5]) or \
+            f"{pairs.get('denominatorBacked')} pair win rates reach the snapshot with their wins, games and provenance", \
+            evidence
 
     def check_feed_validator(self):
         import validate_stats_feeds

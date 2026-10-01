@@ -64,7 +64,11 @@ export function SynergyPanel({ augmentId, name, wr }: { augmentId: string; name:
 
       {data && !data.available && (
         <p className="text-[14.5px] leading-normal text-[var(--color-text-secondary)]">
-          {data.reason === "no-champion-rates" ? t("synNoChampionRates") : t("synNoStats")}
+          {data.reason === "no-champion-rates"
+            ? t("synNoChampionRates")
+            : data.reason === "no-stats" || data.reason === "kill-switch"
+              ? t("synNoStats")
+              : t("synNotComparable")}
         </p>
       )}
 

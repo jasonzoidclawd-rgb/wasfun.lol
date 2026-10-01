@@ -38,18 +38,30 @@ FEEDS = ("augment-stats-feed", "champion-build-feed")
 KEEP_PATCHES = 2
 
 
+# The evidence behind a measured outcome, kept on any row that carries it: the counts, and what population,
+# patch and date the win rate measured (and when the provider generated it). A pair row's `population` is the
+# provider's ranking/appearance one and `winRatePopulation` the win rate's own; they can differ and stay apart.
+# Absent fields stay absent.
+OUTCOME_EVIDENCE = ("wins", "games", "population", "winRatePopulation", "winRatePatch", "winRateDate",
+                    "winRateGeneratedAt", "winRateMinimumGames")
+
+
+def _keep(row: dict, keys: tuple[str, ...]) -> dict:
+    return {**{k: row[k] for k in keys}, **{k: row[k] for k in OUTCOME_EVIDENCE if k in row}}
+
+
 def slim(feed: str, doc: dict) -> dict:
-    """Drop display names; keep every id and number the model reads."""
+    """Drop display names; keep every id and number the model reads, and every outcome's evidence."""
     if feed == "augment-stats-feed":
-        rows = [{k: r[k] for k in ("sourceSlug", "augmentId", "rarity", "availability", "winRate", "pickRate")}
+        rows = [_keep(r, ("sourceSlug", "augmentId", "rarity", "availability", "winRate", "pickRate"))
                 for r in doc["rows"]]
         return {**{k: v for k, v in doc.items() if k != "rows"}, "rows": rows}
     champions = {}
     for slug, champ in doc["champions"].items():
         champions[slug] = {
             **{k: v for k, v in champ.items() if k not in ("augments", "items")},
-            "augments": [{k: r[k] for k in ("rarity", "sourceSlug", "augmentId", "listPosition",
-                                             "appearanceRate", "winRate")} for r in champ["augments"]],
+            "augments": [_keep(r, ("rarity", "sourceSlug", "augmentId", "listPosition", "appearanceRate", "winRate"))
+                         for r in champ["augments"]],
             "items": {section: [{"items": [i["sourceSlug"] for i in row["items"]],
                                  "pickRate": row["pickRate"], "winRate": row["winRate"]} for row in rows]
                       for section, rows in champ["items"].items()},
@@ -72,7 +84,57 @@ def readable(path: Path) -> bool:
         return False
 
 
+def _counts_back(row: dict) -> bool:
+    """Whole wins and positive games that can back a rate: 0 <= wins <= games."""
+    wins, games = row.get("wins"), row.get("games")
+    return (type(wins) is int and type(games) is int and games > 0 and 0 <= wins <= games)
 
+
+def _counts_possible(row: dict) -> bool:
+    """The counts a row states are possible (a provider may state games without wins)."""
+    wins, games = row.get("wins"), row.get("games")
+    if games is not None and not (type(games) is int and games > 0):
+        return False
+    return wins is None or (type(wins) is int and 0 <= wins and (games is None or wins <= games))
+
+
+def _outcome_rows(feed: str, doc: dict) -> dict[tuple[str, str], dict]:
+    if feed == "augment-stats-feed":
+        return {("", str(r.get("sourceSlug"))): r for r in doc.get("rows") or []}
+    return {(slug, str(r.get("sourceSlug"))): r
+            for slug, champ in (doc.get("champions") or {}).items() for r in champ.get("augments") or []}
+
+
+def validate_snapshot_outcomes(feed: str, snapshot: dict, source: dict | None = None) -> list[str]:
+    """Problems with the measured outcomes a snapshot keeps, judged on their own terms and never against slim().
+
+    Under champion-specific semantics every pair win rate needs whole wins and positive games that can back it;
+    on any row, the counts it states must be possible. Given the feed the snapshot was taken from, every source
+    row must be there, keeping its win rate and every outcome-evidence field it carries, unchanged.
+    """
+    problems: list[str] = []
+    rows = _outcome_rows(feed, snapshot)
+    status = ((snapshot.get("semantics") or {}).get("augments[].winRate") or {}).get("status")
+    must_count = feed == "champion-build-feed" and status == "champion-specific"
+    bad = [list(k) for k, r in rows.items()
+           if (must_count and r.get("winRate") is not None and not _counts_back(r)) or not _counts_possible(r)]
+    if bad:
+        problems.append(f"{feed}: {len(bad)} rows whose wins/games cannot back their rate, e.g. {bad[:3]}")
+    if source is not None:
+        want = _outcome_rows(feed, source)
+        missing = [list(k) for k in want if k not in rows]
+        if missing:
+            problems.append(f"{feed}: {len(missing)} source rows missing from the snapshot, e.g. {missing[:3]}")
+        lost = [[*k, f] for k, src in want.items() if k in rows for f in ("winRate", *OUTCOME_EVIDENCE)
+                if f in src and (f not in rows[k] or rows[k][f] != src[f])]
+        if lost:
+            problems.append(f"{feed}: {len(lost)} outcome fields dropped or changed, e.g. {lost[:3]}")
+    return problems
+
+
+# zlib writes its build's OS code into the gzip header (3 on Linux, 19 on macOS). It is fixed to 3 (Unix),
+# what the Linux CI has always written, and mtime to 0, so one feed gives the same bytes on every machine.
+GZIP_OS = 3
 
 
 def snapshot_bytes(feed: str, doc: dict, date: str) -> bytes:
@@ -80,7 +142,9 @@ def snapshot_bytes(feed: str, doc: dict, date: str) -> bytes:
     if not doc.get("patch"):
         raise ValueError(f"{feed} has no patch; refusing to snapshot an unlabelled feed")
     body = json.dumps({"snapshotDate": date, **slim(feed, doc)}, ensure_ascii=False, separators=(",", ":"))
-    return gzip.compress(body.encode("utf-8"), mtime=0)
+    data = bytearray(gzip.compress(body.encode("utf-8"), mtime=0))
+    data[9] = GZIP_OS
+    return bytes(data)
 
 
 def take_snapshot(date: str, data_dir: Path = INTERNAL_DATA_DIR, snap_dir: Path = SNAPSHOT_DIR) -> list[str]:
@@ -94,15 +158,11 @@ def take_snapshot(date: str, data_dir: Path = INTERNAL_DATA_DIR, snap_dir: Path 
         dst = day / f"{feed}.json.gz"
         if not src.exists() or (dst.exists() and readable(dst)):
             continue
-        doc = json.loads(src.read_text(encoding="utf-8"))
-        if not doc.get("patch"):
-            raise ValueError(f"{feed} has no patch; refusing to snapshot an unlabelled feed")
+        data = snapshot_bytes(feed, json.loads(src.read_text(encoding="utf-8")), date)
         day.mkdir(parents=True, exist_ok=True)
-        body = json.dumps({"snapshotDate": date, **slim(feed, doc)}, ensure_ascii=False, separators=(",", ":"))
-        # mtime=0 keeps the bytes reproducible for the same input.
         tmp = dst.with_name(dst.name + ".tmp")
         try:
-            tmp.write_bytes(gzip.compress(body.encode("utf-8"), mtime=0))
+            tmp.write_bytes(data)
             os.replace(tmp, dst)
         finally:
             tmp.unlink(missing_ok=True)

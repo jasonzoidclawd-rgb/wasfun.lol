@@ -135,7 +135,7 @@ describe.skipIf(!CANDIDATE)("over the frozen 16.19.2 candidate", () => {
     // the two rows the reviewers cited
     for (const [slug, id] of [["zilean", "ARAM_MountainSoul"], ["twistedfate", build.champions.twistedfate.augments.find((a) => a.sourceSlug === "2062")!.augmentId!]]) {
       const syn = computeSynergy(build as never, id, stats.byId.get(id)!);
-      expect(syn).toEqual({ available: false, reason: "population-mismatch" });
+      expect(syn, `${slug} + ${id}`).toEqual({ available: false, reason: "population-mismatch" });
     }
   });
 });

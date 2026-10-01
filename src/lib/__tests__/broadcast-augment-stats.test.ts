@@ -21,8 +21,9 @@ describe("augment stats", () => {
     const today = { patch: "26.19", dataDate: "2026-09-25", rows: [{ augmentId: "A", winRate: 55.2, pickRate: 10, availability: "live" }, { augmentId: "B", winRate: 50, pickRate: 5, availability: "live" }] };
     const prev = { patch: "26.19", dataDate: "2026-09-24", rows: [{ augmentId: "A", winRate: 54.0, pickRate: 10.4, availability: "live" }] };
     const s = buildAugmentStats(today, prev, "2026-09-22T18:00:00Z");
-    expect(s.byId.get("A")).toEqual({ wr: 55.2, pr: 10, wrDay: 1.2, prDay: -0.4 });
-    expect(s.byId.get("B")).toEqual({ wr: 50, pr: 5, wrDay: null, prDay: null });
+    const wrOutcome = { population: null, patch: "26.19", date: "2026-09-25", games: null };
+    expect(s.byId.get("A")).toEqual({ wr: 55.2, wrOutcome, pr: 10, wrDay: 1.2, prDay: -0.4 });
+    expect(s.byId.get("B")).toEqual({ wr: 50, wrOutcome, pr: 5, wrDay: null, prDay: null });
     expect(buildAugmentStats(today, null).byId.get("A")?.wrDay).toBeNull();
   });
 
@@ -71,34 +72,43 @@ describe("augment stats", () => {
   });
 });
 
+// pair and all-champion WRs measured on one population and patch, the latter with its own game count
+// (aramgg-synergy-provenance.test.ts covers the rows that are not comparable)
+const MEASURED_ON = { winRatePopulation: "aramgg-client-upload/WORLD", winRatePatch: "26.19" };
+const BASE = { wr: 50, wrOutcome: { population: "aramgg-client-upload/WORLD", patch: "26.19", date: "2026-09-30", games: 400_000 } };
+
 describe("synergy", () => {
   const feed = (status: string | undefined, games: number | null) => ({
     semantics: status ? { "augments[].winRate": { status } } : undefined,
     champions: {
-      yasuo: { augments: [{ augmentId: "A", winRate: 60, games }] },
-      teemo: { augments: [{ augmentId: "A", winRate: 51, games }] },
+      yasuo: { augments: [{ augmentId: "A", winRate: 60, wins: games && Math.round(games * 0.6), games, ...MEASURED_ON }] },
+      teemo: { augments: [{ augmentId: "A", winRate: 51, wins: games && Math.round(games * 0.51), games, ...MEASURED_ON }] },
     },
   });
 
   it("is unavailable while champion rows copy the global rate", () => {
-    expect(computeSynergy(feed("global-copy", 5000), "A", 50)).toEqual({ available: false, reason: "no-champion-rates" });
+    expect(computeSynergy(feed("global-copy", 5000), "A", BASE)).toEqual({ available: false, reason: "no-champion-rates" });
   });
 
   it("is unavailable unless the feed establishes champion-specific rates (mixed, unknown, missing)", () => {
     for (const status of ["mixed", "unknown", "champion-own", undefined]) {
-      expect(computeSynergy(feed(status, 5000), "A", 50)).toEqual({ available: false, reason: "no-champion-rates" });
+      expect(computeSynergy(feed(status, 5000), "A", BASE)).toEqual({ available: false, reason: "no-champion-rates" });
     }
   });
 
   it("is unavailable without game counts: nothing can be tested", () => {
-    expect(computeSynergy(feed("champion-specific", null), "A", 50)).toEqual({ available: false, reason: "no-champion-rates" });
+    expect(computeSynergy(feed("champion-specific", null), "A", BASE)).toEqual({ available: false, reason: "no-champion-rates" });
+  });
+
+  it("is unavailable when no champion has a measured WR on the augment: no claim from no test", () => {
+    expect(computeSynergy(feed("champion-specific", 5000), "B", BASE)).toEqual({ available: false, reason: "no-champion-rates" });
   });
 
   it("lists champions at least 2 points above and significant after correcting for every champion tested", () => {
-    const r = computeSynergy(feed("champion-specific", 5000), "A", 50);
+    const r = computeSynergy(feed("champion-specific", 5000), "A", BASE);
     expect(r).toEqual({ available: true, rows: [{ slug: "yasuo", wr: 60, lift: 10, games: 5000 }] });
     // too few games: a 10-point gap on 20 games is noise
-    expect(computeSynergy(feed("champion-specific", 20), "A", 50)).toEqual({ available: true, rows: [] });
+    expect(computeSynergy(feed("champion-specific", 20), "A", BASE)).toEqual({ available: true, rows: [] });
   });
 
   it("says so for the live feed today (the provider's champion rows are global copies)", () => {
@@ -111,12 +121,13 @@ describe("synergy statistics", () => {
     // 170 champions whose true WR equals the global rate, each 1500 games, with sampling noise ≈ ±1.3pp
     let seed = 7;
     const rand = () => ((seed = (seed * 1103515245 + 12345) % 2 ** 31) / 2 ** 31);
-    const champions: Record<string, { augments: { augmentId: string; winRate: number; games: number }[] }> = {};
+    const champions: Record<string, { augments: { augmentId: string; winRate: number; wins: number; games: number }[] }> = {};
     for (let i = 0; i < 170; i++) {
       const noise = (rand() + rand() + rand() - 1.5) * 2.6;
-      champions[`c${i}`] = { augments: [{ augmentId: "A", winRate: 50 + noise, games: 1500 }] };
+      const wins = Math.round(15 * (50 + noise));
+      champions[`c${i}`] = { augments: [{ augmentId: "A", winRate: wins / 15, wins, games: 1500, ...MEASURED_ON }] };
     }
-    const r = computeSynergy({ semantics: { "augments[].winRate": { status: "champion-specific" } }, champions }, "A", 50);
+    const r = computeSynergy({ semantics: { "augments[].winRate": { status: "champion-specific" } }, champions }, "A", BASE);
     expect(r).toEqual({ available: true, rows: [] });
   });
 });

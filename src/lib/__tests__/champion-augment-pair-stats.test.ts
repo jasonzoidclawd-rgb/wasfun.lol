@@ -57,7 +57,7 @@ describe("champion augment pair stats truth boundary", () => {
       sourceSlug: "1002",
       augmentId: "ApexInventor",
       sourceKey: "ApexInventor",
-      population: "tencent/CN",
+      appearancePopulation: "tencent/CN",
       winRate: 50.33,
       wins: 1062,
       games: 2110,

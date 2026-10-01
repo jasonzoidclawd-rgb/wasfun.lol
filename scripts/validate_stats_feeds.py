@@ -28,6 +28,7 @@ from pathlib import Path
 
 from augment_stats_identity import needs_review
 from data_paths import INTERNAL_DATA_DIR
+import stats_snapshots
 
 RARITIES = {"prismatic", "gold", "silver"}
 PROFILES = {"ad", "ap", "tank", "neutral"}
@@ -263,7 +264,8 @@ def check_kit_tags(rep: Report, doc: dict) -> None:
         rep.warn(f"augment-kit-tags: {len(unreviewed)} unreviewed (count as neutral): {unreviewed[:8]}")
 
 
-def check_snapshots(rep: Report, snap_dir: Path) -> None:
+def check_snapshots(rep: Report, snap_dir: Path, sources: dict[str, dict] | None = None) -> None:
+    """`sources`: the current feeds by name, each the source of the snapshot of its own data date."""
     if not snap_dir.exists():
         return
     for path in sorted(snap_dir.glob("*/*.json.gz")):
@@ -276,6 +278,11 @@ def check_snapshots(rep: Report, snap_dir: Path) -> None:
             continue
         if doc.get("snapshotDate") != path.parent.name or not doc.get("patch"):
             rep.err(f"snapshot {path.parent.name}/{path.name}: bad snapshotDate or patch")
+        feed = path.name.removesuffix(".json.gz")
+        source = (sources or {}).get(feed)
+        for problem in stats_snapshots.validate_snapshot_outcomes(
+                feed, doc, source if source and source.get("dataDate") == path.parent.name else None):
+            rep.err(f"snapshot {path.parent.name}/{path.name}: {problem}")
 
 
 def validate(data_dir: Path = INTERNAL_DATA_DIR) -> Report:
@@ -297,7 +304,8 @@ def validate(data_dir: Path = INTERNAL_DATA_DIR) -> Report:
     stats, builds = docs.get("augment-stats-feed.json"), docs.get("champion-build-feed.json")
     if stats and builds and stats.get("patch") != builds.get("patch"):
         rep.err(f"augment-stats-feed patch {stats.get('patch')!r} != champion-build-feed patch {builds.get('patch')!r}")
-    check_snapshots(rep, data_dir / "stats-snapshots")
+    check_snapshots(rep, data_dir / "stats-snapshots",
+                    {name.removesuffix(".json"): doc for name, doc in docs.items()})
     return rep
 
 

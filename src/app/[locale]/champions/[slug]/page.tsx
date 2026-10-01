@@ -37,6 +37,7 @@ import { RememberChampion } from "@/components/home/RememberChampion";
 import { loadIconIndex, loadItemNames } from "@/lib/score/assets";
 import { loadScorePack } from "@/lib/score/pack";
 import { loadAugmentStats } from "@/lib/augments/broadcast-stats";
+import { loadChampionAugmentWinRates, type DisplayWinRate } from "@/lib/champions/augment-pair-stats";
 import { FollowButton } from "@/components/member/FollowButton";
 import { buildPickPayload } from "@/lib/score/pick-payload";
 import { languageAlternates, localizedUrl } from "@/lib/site";
@@ -363,9 +364,16 @@ export default async function ChampionPage({
     mechanicalTraps = pickTop(trapAll, 8);
   }
 
-  // Top augments — show top 20 from filtered pool
+  // Top augments — show top 20 from filtered pool, each with the champion's own
+  // WR when the feed has one. A WR across all champions is printed only under
+  // the caption that says so, never as this champion's.
   const augmentStats = loadAugmentStats();
-  const topAugments = scoredAugments.slice(0, 20);
+  const ownWinRate = isMember ? loadChampionAugmentWinRates(slug) : null;
+  const winRateOf = (augmentId: string | undefined): DisplayWinRate =>
+    ownWinRate && augmentId ? ownWinRate(augmentId, augmentStats?.byId.get(augmentId)?.wr ?? null) : { scope: "unavailable" };
+  const topAugments = scoredAugments.slice(0, 20).map((s) => ({ ...s, winRate: winRateOf(s.aug.augmentId) }));
+  const showsGlobalWr = topAugments.some((s) => s.winRate.scope === "global");
+  const tbc = await getTranslations("bc");
 
   // Pre-compute translated pill labels
   const pillLabels: PillLabels = {
@@ -707,12 +715,12 @@ export default async function ChampionPage({
             </p>
 
             <div className="space-y-1.5">
-              {topAugments.map(({ aug, score, breakdown }, i) => (
+              {topAugments.map(({ aug, score, breakdown, winRate }, i) => (
                 <AugmentRow
                   key={aug.slug}
                   rank={i + 1}
                   aug={aug}
-                  winRate={aug.augmentId ? (augmentStats?.byId.get(aug.augmentId)?.wr ?? null) : null}
+                  winRate={winRate}
                   score={score}
                   breakdown={breakdown}
                   pillLabels={pillLabels}
@@ -720,6 +728,9 @@ export default async function ChampionPage({
                 />
               ))}
             </div>
+            {showsGlobalWr && (
+              <p className="text-[10px] text-[var(--color-text-muted)] mt-2 pl-3">{tbc("acrossAll")}</p>
+            )}
           </>
         ) : (
           <div className="mt-3">
@@ -759,8 +770,8 @@ function AugmentRow({
 }: {
   rank: number;
   aug: AugmentData;
-  /** all-champion win rate from the same feed as /augments; null with the kill switch off */
-  winRate: number | null;
+  /** this champion's own WR, or the WR across all champions under the list's caption; none with the kill switch off */
+  winRate: DisplayWinRate;
   score: number;
   breakdown: ReturnType<typeof computeOracleScore>["breakdown"];
   pillLabels: PillLabels;
@@ -828,8 +839,8 @@ function AugmentRow({
         </div>
 
         {/* Win rate — hidden on mobile */}
-        <span className="hidden sm:inline text-xs text-[var(--color-text-muted)] shrink-0">
-          {winRate != null ? `${winRate.toFixed(1)}%` : "—"}
+        <span data-wr-scope={winRate.scope} className="hidden sm:inline text-xs text-[var(--color-text-muted)] shrink-0">
+          {winRate.scope === "unavailable" ? "—" : `${winRate.value.toFixed(1)}%`}
         </span>
 
         {/* Oracle Score */}

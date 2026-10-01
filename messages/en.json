@@ -1350,6 +1350,7 @@
     "synSub": "Champions with a significantly higher WR on {name}.",
     "synLoading": "Loading…",
     "synNoChampionRates": "Synergy needs each champion’s own win rate with this augment. The current source only publishes the rate across all champions, so there is nothing to compare yet.",
+    "synNotComparable": "Synergy needs each champion’s own win rate and the rate across all champions to come from the same source and patch, each with its game count. The current data doesn’t, so there is nothing to compare yet.",
     "synNone": "No champion wins significantly more with {name} than its {wr}% WR across all champions.",
     "synNote": "WR with {name} against its {wr}% WR across all champions. Listed when the gap is at least 2 points and significant at 95% confidence after correcting for testing every champion.",
     "synLockText": "{count, plural, one {champion wins} other {champions win}} significantly more with {name}. See who, and by how much.",

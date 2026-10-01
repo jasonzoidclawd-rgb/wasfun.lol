@@ -14,8 +14,11 @@
  *     arrow.
  *   - synergy (champions with a significantly higher WR on an augment) needs a
  *     champion's OWN denominator-backed win rate on the augment. The feed
- *     semantics are the gate: only "champion-specific" rows with games can be
- *     tested; global-copy, mixed, unknown and unpublished rows stay unavailable.
+ *     semantics are the gate: only "champion-specific" rows whose wins and
+ *     games reproduce their rate can be tested; global-copy, mixed, unknown and
+ *     unpublished rows stay unavailable. A pair WR is compared with the
+ *     all-champion WR only when both state the same population and patch and
+ *     the latter carries its own game count: unknown is never taken for equal.
  */
 import { randomBytes } from "node:crypto";
 import { existsSync, readFileSync, statSync } from "node:fs";
@@ -24,15 +27,32 @@ import { gunzipSync } from "node:zlib";
 import { augmentStatsEnabled } from "@/lib/stats/kill-switch";
 import { criticalZ, patchDataState } from "@/lib/score/movers";
 import { sameRelease } from "@/lib/patch";
+import { measuredOutcome, type PairOutcome } from "@/lib/champions/augment-pair-stats";
 
 const DATA = path.join(process.cwd(), "data", "internal");
 
-type StatsRow = { augmentId?: string; sourceSlug?: string; name?: string; winRate: number | null; pickRate: number | null; availability?: string };
+type StatsRow = {
+  augmentId?: string;
+  sourceSlug?: string;
+  name?: string;
+  winRate: number | null;
+  pickRate: number | null;
+  availability?: string;
+  population?: string;
+  /** written only when the WR comes from another population than the row's */
+  winRatePopulation?: string;
+  games?: number | null;
+};
 type StatsFeed = { dataDate?: string; patch?: string; provenance?: { provider?: string }; rows: StatsRow[] };
+
+/** What a win rate measured; null where the feed does not say. */
+export type WinRateOutcome = { population: string | null; patch: string | null; date: string | null; games: number | null };
 
 export type AugmentStat = {
   /** win rate across all champions, percent */
   wr: number | null;
+  /** the population, patch and date (every row is on the feed's) and game count behind `wr` */
+  wrOutcome: WinRateOutcome;
   /** pick rate across all champions, percent */
   pr: number | null;
   /** change since the previous day's snapshot, points; null when unmeasured */
@@ -94,7 +114,13 @@ export function buildAugmentStats(feed: StatsFeed, previous: StatsFeed | null, p
     if (r.availability !== "live") continue;
     const p = prev.get(r.augmentId);
     const diff = (a: number | null, b: number | null | undefined) => (a != null && b != null ? round1(a - b) : null);
-    byId.set(r.augmentId, { wr: r.winRate, pr: r.pickRate, wrDay: diff(r.winRate, p?.winRate), prDay: diff(r.pickRate, p?.pickRate) });
+    byId.set(r.augmentId, {
+      wr: r.winRate,
+      wrOutcome: { population: r.winRatePopulation ?? r.population ?? null, patch: feed.patch ?? null, date: feed.dataDate ?? null, games: r.games ?? null },
+      pr: r.pickRate,
+      wrDay: diff(r.winRate, p?.winRate),
+      prDay: diff(r.pickRate, p?.pickRate),
+    });
   }
   return { patch: feed.patch ?? null, dataDate: feed.dataDate ?? null, byId };
 }
@@ -131,32 +157,72 @@ export function loadAugmentStats(): AugmentStats | null {
 // ── Synergy ────────────────────────────────────────────────────────────────
 
 export type SynergyRow = { slug: string; wr: number; lift: number; games: number };
+/** Why a measured pair WR is not compared with the all-champion WR, in the order the checks run. */
+const NOT_COMPARABLE = ["missing-outcome-provenance", "population-mismatch", "patch-mismatch", "baseline-without-denominator"] as const;
+type NotComparable = (typeof NOT_COMPARABLE)[number];
 export type Synergy =
-  | { available: false; reason: "kill-switch" | "no-champion-rates" | "no-stats" }
+  | { available: false; reason: "kill-switch" | "no-champion-rates" | "no-stats" | NotComparable }
   /** rows: every qualifying champion, strongest first (callers cap what they show) */
   | { available: true; rows: SynergyRow[] };
 
-type ChampionAugmentRow = { augmentId?: string; winRate?: number | null; games?: number | null };
+type ChampionAugmentRow = {
+  augmentId?: string;
+  winRate?: number | null;
+  wins?: number | null;
+  games?: number | null;
+  /** the provider's ranking/appearance population: not the win rate's */
+  population?: string;
+  /** what the win rate measured; absent when the row states none */
+  winRatePopulation?: string;
+  winRatePatch?: string;
+  winRateDate?: string;
+};
 type BuildFeed = {
   semantics?: { "augments[].winRate"?: { status?: string } };
   champions: Record<string, { augments?: ChampionAugmentRow[] }>;
 };
+type Measured = PairOutcome & { winRate: number; games: number };
+
+/** Null when the pair WR and the all-champion WR measured the same population and patch, with a baseline denominator. */
+function notComparable(pair: Measured, base: WinRateOutcome): NotComparable | null {
+  if (!pair.winRatePopulation || !base.population) return "missing-outcome-provenance";
+  if (pair.winRatePopulation !== base.population) return "population-mismatch";
+  if (!pair.winRatePatch || !base.patch) return "missing-outcome-provenance";
+  if (pair.winRatePatch !== base.patch) return "patch-mismatch";
+  if (base.games == null || !(base.games > 0)) return "baseline-without-denominator";
+  return null;
+}
 
 /**
  * Champions whose own WR on the augment beats its all-champion WR by at least
  * 2 points, significant at 95% confidence after a Bonferroni correction for
- * testing every champion that has the augment (so ~170 tests don't turn noise
- * into "synergy"). Pure, so it is tested without the feeds.
+ * testing every champion compared (so ~170 tests don't turn noise into
+ * "synergy"). Only like is compared with like (see notComparable); with
+ * nothing to compare there is no claim either way, and the reason says why.
+ * Pure, so it is tested without the feeds.
  */
-export function computeSynergy(feed: BuildFeed, augmentId: string, globalWr: number | null): Synergy {
+export function computeSynergy(feed: BuildFeed, augmentId: string, global: Pick<AugmentStat, "wr" | "wrOutcome"> | null): Synergy {
   // Allow-list: only rates the feed establishes as the champion's own. "global-copy",
   // "mixed", "unknown" or a missing status all mean there is nothing to test.
-  if (feed.semantics?.["augments[].winRate"]?.status !== "champion-specific") return { available: false, reason: "no-champion-rates" };
-  if (globalWr == null) return { available: false, reason: "no-stats" };
+  const status = feed.semantics?.["augments[].winRate"]?.status;
+  if (status !== "champion-specific") return { available: false, reason: "no-champion-rates" };
+  if (global?.wr == null) return { available: false, reason: "no-stats" };
+  const globalWr = global.wr;
   const p = globalWr / 100;
-  const tested = Object.entries(feed.champions)
-    .map(([slug, c]) => [slug, c.augments?.find((a) => a.augmentId === augmentId)] as const)
-    .filter((x): x is readonly [string, ChampionAugmentRow & { winRate: number; games: number }] => !!x[1] && x[1].winRate != null && !!x[1].games);
+  const excluded = new Set<NotComparable>();
+  const tested: [string, Measured][] = [];
+  for (const [slug, c] of Object.entries(feed.champions)) {
+    const listed = c.augments?.filter((a) => a.augmentId === augmentId) ?? [];
+    // two rows for one augment: which is the champion's is unknown, so neither is tested
+    if (listed.length !== 1) continue;
+    const own = measuredOutcome(listed[0], status);
+    if (own.winRate == null || own.games == null) continue;
+    const why = notComparable(own as Measured, global.wrOutcome);
+    if (why) excluded.add(why);
+    else tested.push([slug, own as Measured]);
+  }
+  // Nothing tested: no claim that any champion does, or does not, win more.
+  if (!tested.length) return { available: false, reason: NOT_COMPARABLE.find((x) => excluded.has(x)) ?? "no-champion-rates" };
   // One-sided test at a 5% family-wise error: criticalZ is two-sided, so pass 2 × 5%.
   const zCrit = criticalZ(tested.length, 0.1);
   const rows: SynergyRow[] = [];
@@ -165,9 +231,6 @@ export function computeSynergy(feed: BuildFeed, augmentId: string, globalWr: num
     const z = lift / 100 / Math.sqrt((p * (1 - p)) / r.games);
     if (lift >= 2 && z >= zCrit) rows.push({ slug, wr: r.winRate, lift: round1(lift), games: r.games });
   }
-  // If no published pair row carries a game count, nothing can be tested.
-  const anyGames = Object.values(feed.champions).some((c) => c.augments?.some((a) => a.games));
-  if (!anyGames) return { available: false, reason: "no-champion-rates" };
   return { available: true, rows: rows.sort((a, b) => b.lift - a.lift) };
 }
 
@@ -176,7 +239,7 @@ export function loadSynergy(augmentId: string): Synergy {
   if (!stats) return { available: false, reason: augmentStatsEnabled() ? "no-stats" : "kill-switch" };
   const feed = readJson<BuildFeed>("champion-build-feed.json");
   if (!feed) return { available: false, reason: "no-stats" };
-  return computeSynergy(feed, augmentId, stats.byId.get(augmentId)?.wr ?? null);
+  return computeSynergy(feed, augmentId, stats.byId.get(augmentId) ?? null);
 }
 
 // ── Patch changes ──────────────────────────────────────────────────────────
