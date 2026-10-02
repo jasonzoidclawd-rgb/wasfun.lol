@@ -28,7 +28,7 @@ import path from "node:path";
 import { gunzipSync } from "node:zlib";
 import { augmentStatsEnabled } from "@/lib/stats/kill-switch";
 import { criticalZ, patchDataState } from "@/lib/score/movers";
-import { sameRelease } from "@/lib/patch";
+import { parsePatch, sameRelease } from "@/lib/patch";
 import { measuredOutcome, type PairOutcome } from "@/lib/champions/augment-pair-stats";
 
 const DATA = path.join(process.cwd(), "data", "internal");
@@ -201,13 +201,17 @@ const known = (population: string | null | undefined): boolean => {
   return parts.length === 2 && parts.every((part) => part.trim() !== "" && part.trim().toLowerCase() !== "unstated");
 };
 
-/** Null when the pair WR and the all-champion WR measured the same population and patch, with a baseline denominator. */
+/**
+ * Null when the pair WR and the all-champion WR measured the same population and patch, with a baseline denominator.
+ * A patch is known only as a patch (parsePatch): a blank, a sentinel or a malformed one is unknown, even when both
+ * sides state the same one. The denominator is a whole number of games, more than none.
+ */
 function notComparable(pair: Measured, base: WinRateOutcome): NotComparable | null {
   if (!known(pair.winRatePopulation) || !known(base.population)) return "missing-outcome-provenance";
   if (pair.winRatePopulation !== base.population) return "population-mismatch";
-  if (!pair.winRatePatch || !base.patch) return "missing-outcome-provenance";
+  if (!parsePatch(pair.winRatePatch) || !parsePatch(base.patch)) return "missing-outcome-provenance";
   if (pair.winRatePatch !== base.patch) return "patch-mismatch";
-  if (base.games == null || !(base.games > 0)) return "baseline-without-denominator";
+  if (base.games == null || !Number.isInteger(base.games) || base.games <= 0) return "baseline-without-denominator";
   return null;
 }
 
