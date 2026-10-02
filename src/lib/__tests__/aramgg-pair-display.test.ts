@@ -5,6 +5,8 @@
  *
  * Under champion-specific semantics the value is the champion's own denominator-backed pair WR or nothing;
  * otherwise it is the all-champion WR, scoped "global" for the caller to label. Appearance stays "Seen".
+ * Frozen replay r1 (Q11, Q16): a WR its counts reproduce only to 0.06 points was shown (60.059 printed 60.1% where
+ * 3000 / 5000 is 60.0%), and the accessor dropped when the provider generated the WR and its minimum games.
  *
  * The frozen-candidate block runs when ARAMGG_CANDIDATE names a replayed candidate directory.
  */
@@ -24,8 +26,10 @@ const CN = "tencent/CN";
 const row = (id: string, wins: number, games: number, over: Record<string, unknown> = {}) => ({
   sourceSlug: `s-${id}`, augmentId: id, rarity: "gold", population: CN, appearanceRate: 3.2,
   winRate: Math.round((10000 * wins) / games) / 100, wins, games,
-  winRatePopulation: WORLD, winRatePatch: "26.19", winRateDate: "2026-09-30", ...over,
+  winRatePopulation: WORLD, winRatePatch: "26.19", winRateDate: "2026-09-30",
+  winRateGeneratedAt: "2026-09-30T16:48:05.608Z", winRateMinimumGames: 255, ...over,
 });
+const MEASURED = { population: WORLD, patch: "26.19", date: "2026-09-30", generatedAt: "2026-09-30T16:48:05.608Z", minimumGames: 255 };
 
 // null: a feed that states no semantics (undefined would take the default)
 function feed(status: string | null = "champion-specific"): ChampionPairFeed {
@@ -49,8 +53,8 @@ describe("a champion's augment WR is its own or none", () => {
   it("shows Yasuo and Lux their own pair WRs, never the all-champion WR", () => {
     const yasuo = championAugmentWinRates(feed(), "yasuo")("X", GLOBAL_X);
     const lux = championAugmentWinRates(feed(), "lux")("X", GLOBAL_X);
-    expect(yasuo).toEqual({ scope: "champion", value: 55, wins: 550, games: 1000, population: WORLD, patch: "26.19", date: "2026-09-30" });
-    expect(lux).toEqual({ scope: "champion", value: 47, wins: 470, games: 1000, population: WORLD, patch: "26.19", date: "2026-09-30" });
+    expect(yasuo).toEqual({ scope: "champion", value: 55, wins: 550, games: 1000, ...MEASURED });
+    expect(lux).toEqual({ scope: "champion", value: 47, wins: 470, games: 1000, ...MEASURED });
   });
 
   it("shows nothing, not the all-champion WR, when a champion-specific feed has no measured pair", () => {
@@ -75,6 +79,21 @@ describe("a champion's augment WR is its own or none", () => {
     expect(championAugmentWinRates(copies, "yasuo")("X", GLOBAL_X)).toEqual({ scope: "global", value: GLOBAL_X });
   });
 
+  it("shows nothing when the counts reproduce the WR only roughly: a rate is exact to half a unit in the last place published", () => {
+    const f = feed();
+    f.champions!.yasuo.augments = [
+      row("X", 3000, 5000, { winRate: 60.059 }), // 3000 / 5000 is 60.0%: the page would print 60.1%
+      row("Y", 3000, 5000, { winRate: 60.01 }),
+      row("W", 3000, 5000, { winRate: 60.004 }), // published to three places: exact to 0.0005
+      row("Z", 391, 736, { winRate: 53.13 }), // 53.125%: the frozen candidate's largest gap (teemo, Goldrend)
+    ];
+    const wr = championAugmentWinRates(f, "yasuo");
+    expect(wr("X", GLOBAL_X)).toEqual({ scope: "unavailable" });
+    expect(wr("Y", GLOBAL_X)).toEqual({ scope: "unavailable" });
+    expect(wr("W", GLOBAL_X)).toEqual({ scope: "unavailable" });
+    expect(wr("Z", GLOBAL_X)).toEqual({ scope: "champion", value: 53.13, wins: 391, games: 736, ...MEASURED });
+  });
+
   it("shows nothing when one champion lists an augment twice: which row is its own is unknown", () => {
     const twice = feed();
     twice.champions!.yasuo.augments!.push(row("X", 600, 1000, { sourceSlug: "s-X2" }));
@@ -83,9 +102,12 @@ describe("a champion's augment WR is its own or none", () => {
 });
 
 describe("the pair accessor keeps what the WR measured", () => {
-  it("keeps wins, games and the outcome's population, patch and date apart from the appearance population", () => {
+  it("keeps wins, games and the outcome's population, patch, date, generation time and minimum games apart from the appearance population", () => {
     const r = buildChampionAugmentPairStats(feed(), "yasuo")!.rows[0];
-    expect(r).toMatchObject({ augmentId: "X", winRate: 55, wins: 550, games: 1000, winRatePopulation: WORLD, winRatePatch: "26.19", winRateDate: "2026-09-30" });
+    expect(r).toMatchObject({
+      augmentId: "X", winRate: 55, wins: 550, games: 1000, winRatePopulation: WORLD, winRatePatch: "26.19", winRateDate: "2026-09-30",
+      winRateGeneratedAt: "2026-09-30T16:48:05.608Z", winRateMinimumGames: 255,
+    });
     // the provider's ranking/appearance population is a different one, kept under its own name
     expect(r.appearancePopulation).toBe(CN);
     expect(r).not.toHaveProperty("population");
@@ -93,7 +115,10 @@ describe("the pair accessor keeps what the WR measured", () => {
 
   it("drops the outcome's provenance with the outcome when the WR is not the champion's own", () => {
     const r = buildChampionAugmentPairStats(feed("global-copy"), "yasuo")!.rows[0];
-    expect(r).toMatchObject({ winRate: null, wins: null, games: null, winRatePopulation: null, winRatePatch: null, winRateDate: null });
+    expect(r).toMatchObject({
+      winRate: null, wins: null, games: null, winRatePopulation: null, winRatePatch: null, winRateDate: null,
+      winRateGeneratedAt: null, winRateMinimumGames: null,
+    });
   });
 
   it("keeps appearance as Seen: never a pick rate", () => {
@@ -120,12 +145,16 @@ describe.skipIf(!CANDIDATE)("over the frozen 16.19.2 candidate", () => {
     for (const c of champs) {
       const wr = championAugmentWinRates(build, c);
       for (const id of shared) {
-        const own = pairRow(c, id)! as { winRate: number; wins: number; games: number; winRatePopulation?: string; winRatePatch?: string; winRateDate?: string };
+        const own = pairRow(c, id)! as {
+          winRate: number; wins: number; games: number; winRatePopulation?: string; winRatePatch?: string; winRateDate?: string;
+          winRateGeneratedAt?: string; winRateMinimumGames?: number;
+        };
         const global = stats.byId.get(id)!.wr;
         const shown = wr(id, global);
         expect(shown).toEqual({
           scope: "champion", value: own.winRate, wins: own.wins, games: own.games,
           population: own.winRatePopulation ?? null, patch: own.winRatePatch ?? null, date: own.winRateDate ?? null,
+          generatedAt: own.winRateGeneratedAt ?? null, minimumGames: own.winRateMinimumGames ?? null,
         });
         if (own.winRate !== global) {
           differs++;

@@ -9,7 +9,9 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
  * augment's WR across all champions as a bare percentage). The page is rendered as a member over whatever
  * data/internal holds. Under champion-specific semantics each row prints the champion's own pair WR or "—" and
  * no all-champion WR at all; under any other semantics it prints the all-champion WR under a caption that says
- * so. With the kill switch off it prints no WR.
+ * so. With the kill switch off it prints no WR, and no oracle score or score breakdown either: the switch removes
+ * "anything graded from" augment statistics (src/lib/stats/kill-switch.ts). Frozen replay r1 (Q18): with it off the
+ * list still printed 20 scored rows with their breakdowns, and the pool section 6 scored highlights.
  */
 
 const ROOT = process.cwd();
@@ -27,21 +29,26 @@ vi.mock("@/i18n/navigation", () => ({
 }));
 
 type El = ReactElement<Record<string, unknown>>;
-function collect(node: ReactNode, rows: El[], text: string[]): void {
-  if (Array.isArray(node)) return node.forEach((n) => collect(n, rows, text));
+function collect(node: ReactNode, rows: El[], text: string[], scored: unknown[]): void {
+  if (Array.isArray(node)) return node.forEach((n) => collect(n, rows, text, scored));
   if (typeof node === "string") return void text.push(node);
   if (!isValidElement(node)) return;
   const el = node as El;
   if (typeof el.type === "function" && el.type.name === "AugmentRow") rows.push(el);
-  collect(el.props.children as ReactNode, rows, text);
+  // every oracle score the page hands a component: a row's own, and the pool section's highlights
+  if (typeof el.props.score === "number") scored.push(el.props.score);
+  for (const h of (el.props.highlights as { score?: unknown }[] | undefined) ?? []) scored.push(h.score);
+  collect(el.props.children as ReactNode, rows, text, scored);
 }
 
 async function rankedList(slug: string) {
   const { default: ChampionPage } = await import("@/app/[locale]/champions/[slug]/page");
   const rows: El[] = [];
   const text: string[] = [];
-  collect(await ChampionPage({ params: Promise.resolve({ locale: "en", slug }) }), rows, text);
+  const scored: unknown[] = [];
+  collect(await ChampionPage({ params: Promise.resolve({ locale: "en", slug }) }), rows, text, scored);
   return {
+    scored,
     caption: text.includes("acrossAll"),
     rows: rows.map((el) => {
       const cell = /data-wr-scope="(\w+)"[^>]*>([^<]*)</.exec(renderToStaticMarkup(el));
@@ -68,8 +75,10 @@ describe("the members' ranked list prints whose WR it is", () => {
   afterEach(() => vi.unstubAllEnvs());
 
   test.each(["yasuo", "jinx", "lux", "leona", "yuumi"])("%s", async (slug) => {
-    const { caption, rows } = await rankedList(slug);
+    const { caption, rows, scored } = await rankedList(slug);
     expect(rows.length).toBeGreaterThan(0);
+    // with the switch on, members get the scored ranking (the switch-off test below is not vacuous)
+    expect(scored.length).toBeGreaterThan(rows.length);
     for (const r of rows) {
       const own = build.champions[slug]?.augments.find((a) => a.augmentId === r.augmentId && a.winRate != null && a.wins != null && a.games);
       const global = statsRows.find((g) => g.augmentId === r.augmentId && g.availability === "live")?.winRate ?? null;
@@ -85,11 +94,12 @@ describe("the members' ranked list prints whose WR it is", () => {
     if (championSpecific) expect(caption).toBe(false);
   });
 
-  test("prints no WR with the kill switch off", async () => {
+  test("prints no WR, no oracle score and no score breakdown with the kill switch off", async () => {
     vi.stubEnv("WASFUN_AUGMENT_STATS", "off");
-    const { caption, rows } = await rankedList("yasuo");
-    expect(rows.length).toBeGreaterThan(0);
-    expect(rows.every((r) => r.scope === "unavailable" && r.printed === "—")).toBe(true);
+    const { caption, rows, scored } = await rankedList("yasuo");
+    // no ranked row (each carries a score and its breakdown), and no score anywhere else on the page
+    expect(rows).toEqual([]);
+    expect(scored).toEqual([]);
     expect(caption).toBe(false);
   });
 });

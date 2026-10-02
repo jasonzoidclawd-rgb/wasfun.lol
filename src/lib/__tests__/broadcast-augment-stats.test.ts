@@ -106,7 +106,10 @@ describe("synergy", () => {
 
   it("lists champions at least 2 points above and significant after correcting for every champion tested", () => {
     const r = computeSynergy(feed("champion-specific", 5000), "A", BASE);
-    expect(r).toEqual({ available: true, rows: [{ slug: "yasuo", wr: 60, lift: 10, games: 5000 }] });
+    expect(r).toEqual({ available: true, rows: [{
+      slug: "yasuo", wr: 60, lift: 10, wins: 3000, games: 5000, population: "aramgg-client-upload/WORLD", patch: "26.19",
+      date: null, generatedAt: null, minimumGames: null,
+    }] });
     // too few games: a 10-point gap on 20 games is noise
     expect(computeSynergy(feed("champion-specific", 20), "A", BASE)).toEqual({ available: true, rows: [] });
   });
@@ -134,9 +137,13 @@ describe("synergy statistics", () => {
 
 describe("synergy API", () => {
   const champions = ["yasuo", "teemo", "ahri", "lux"].map((slug) => ({ slug, name: slug, icon: `/${slug}.png` }));
+  const ROW = {
+    slug: "yasuo", wr: 60, lift: 10, wins: 3000, games: 5000, population: "aramgg-client-upload/WORLD", patch: "26.19",
+    date: "2026-09-30", generatedAt: "2026-09-30T16:48:05.608Z", minimumGames: 255,
+  };
   const deps = (member: boolean, over: Partial<SynergyDeps> = {}): SynergyDeps => ({
     statsEnabled: () => true,
-    synergy: () => ({ available: true, rows: [{ slug: "yasuo", wr: 60, lift: 10, games: 5000 }] }),
+    synergy: () => ({ available: true, rows: [ROW] }),
     globalWr: () => 50,
     isMember: async () => member,
     champions: () => champions,
@@ -158,6 +165,11 @@ describe("synergy API", () => {
     expect(body).toMatchObject({ available: true, member: true, count: 1, rows: [{ slug: "yasuo", lift: 10 }] });
   });
 
+  it("gives members each WR with the evidence behind it (frozen replay r1, Q16)", async () => {
+    const body = await (await get(deps(true))).json();
+    expect(body.rows).toEqual([{ ...ROW, name: "yasuo", icon: "/yasuo.png" }]);
+  });
+
   it("gives everyone else only the count and a teaser that names no qualifying champion", async () => {
     const res = await get(deps(false));
     expect(res.headers.get("Cache-Control")).toBe("private, no-store");
@@ -172,7 +184,7 @@ describe("synergy API", () => {
   });
 
   it("reports the full count even when more champions qualify than are shown", async () => {
-    const many = Array.from({ length: 8 }, (_, i) => ({ slug: `c${i}`, wr: 60, lift: 10 - i, games: 5000 }));
+    const many = Array.from({ length: 8 }, (_, i) => ({ ...ROW, slug: `c${i}`, lift: 10 - i }));
     const champs = many.map((r) => ({ slug: r.slug, name: r.slug, icon: "" })).concat(champions);
     const d = deps(true, { synergy: () => ({ available: true, rows: many }), champions: () => champs });
     const body = await (await get(d)).json();

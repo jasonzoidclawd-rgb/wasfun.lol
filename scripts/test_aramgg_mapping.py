@@ -1008,6 +1008,58 @@ class LaneWithDocumentedPayloads(unittest.TestCase):
                          roster=ROSTER, now=lambda: NOW, archive_dir=self.archive, replay=True, candidate_dir=second)
         self.assertEqual(self.files(first), self.files(second))
 
+    def install(self, candidate, *, feeds=True, snapshots=True):
+        """Put a candidate's files into the checkout, where promotion would put them."""
+        for name, data in self.files(candidate).items():
+            if (feeds if name in lane.FEEDS else snapshots):
+                (self.dir / name).parent.mkdir(parents=True, exist_ok=True)
+                (self.dir / name).write_bytes(data)
+
+    def test_a_candidate_is_the_same_whatever_the_checkout_already_holds(self):
+        # frozen replay r1 (Q19): a checkout already holding this lane's snapshots of the day got a candidate of
+        # the two feeds only, and a checkout already serving the observation passed on its first-seen time
+        clean = self.tmp()
+        self.refresh(candidate_dir=clean)
+        self.assertEqual(len(self.files(clean)), 4)
+        self.install(clean)
+        holding_it = self.tmp()
+        self.refresh(candidate_dir=holding_it)
+        self.assertEqual(self.files(holding_it), self.files(clean))
+        for name in lane.FEEDS:  # the same observation, first seen earlier
+            doc = json.loads((self.dir / name).read_text(encoding="utf-8"))
+            doc["observationFirstSeenAt"] = "2026-09-20T00:00:00+00:00"
+            (self.dir / name).write_text(json.dumps(doc), encoding="utf-8")
+        seen_earlier = self.tmp()
+        self.refresh(candidate_dir=seen_earlier)
+        self.assertEqual(self.files(seen_earlier), self.files(clean))
+
+    def test_promotion_never_replaces_this_lanes_snapshot_of_a_day(self):
+        candidate, earlier = self.tmp(), self.tmp()
+        self.refresh(candidate_dir=candidate)
+        # this lane already wrote a different snapshot of that day (an earlier run dated the same)
+        self.refresh(candidate_dir=earlier, now=datetime(2026, 9, 27, 6, 0, tzinfo=timezone.utc))
+        self.install(earlier, feeds=False)
+        before = self.files(self.dir)
+        with self.assertRaises(lane.PromotionRefused):
+            lane.promote_candidate(candidate, self.dir, self.approval(candidate))
+        self.assertEqual(self.files(self.dir), before)
+        # the same bytes replace nothing: promoted
+        self.install(candidate, feeds=False)
+        lane.promote_candidate(candidate, self.dir, self.approval(candidate))
+        for name, data in self.files(candidate).items():
+            self.assertEqual((self.dir / name).read_bytes(), data, name)
+
+    def test_promotion_never_restamps_an_observation_the_checkout_serves(self):
+        earlier = self.tmp()
+        self.refresh(candidate_dir=earlier, now=datetime(2026, 9, 27, 6, 0, tzinfo=timezone.utc))
+        self.install(earlier, snapshots=False)  # this lane's feeds of the same observation, first seen at 06:00
+        candidate = self.tmp()
+        self.refresh(candidate_dir=candidate)
+        before = self.files(self.dir)
+        with self.assertRaises(lane.PromotionRefused):
+            lane.promote_candidate(candidate, self.dir, self.approval(candidate))
+        self.assertEqual(self.files(self.dir), before)
+
     def test_main_replays_a_candidate_without_a_key(self):
         from contextlib import redirect_stdout
         from io import StringIO
