@@ -8,6 +8,8 @@
  * with an unstated part passed as known, and a WR its counts reproduce only to 0.06 points was tested.
  * Frozen replay r2, before its freeze: a population with one part, an extra one, a blank one or "unstated" in
  * another case still passed as known.
+ * Frozen replay r2 (astraHigh A1, Q7): two equal patch strings that are not patches (" ", "unstated") passed as one
+ * patch, through the consumer and the member API; with it Astra named a baseline game count that is not a whole number.
  *
  * The frozen-candidate block runs when ARAMGG_CANDIDATE names a replayed candidate directory.
  */
@@ -15,6 +17,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { buildAugmentStats, computeSynergy } from "@/lib/augments/broadcast-stats";
+import { handleSynergy } from "@/lib/api/synergy";
 
 const WORLD = "aramgg-client-upload/WORLD";
 const CN = "tencent/CN";
@@ -81,9 +84,33 @@ describe("synergy compares like with like or not at all", () => {
     }
   });
 
+  it("knows a patch only as a patch: a blank, a sentinel or a malformed one is unknown, even when both sides state the same one", () => {
+    for (const patch of ["", " ", "   ", "unstated", "UNSTATED", "n/a", "26", "26.19 ", " 26.19", "v26.19"]) {
+      for (const [own, base] of [[patch, patch], [patch, "26.19"], ["26.19", patch]]) {
+        expect(computeSynergy(feed({ yasuo: pair({ winRatePatch: own }) }) as never, "A", baseline({ patch: base }) as never), `${own} / ${base}`)
+          .toEqual({ available: false, reason: "missing-outcome-provenance" });
+      }
+    }
+    // controls: one release, one hotfix, and two known patches that differ
+    expect(computeSynergy(feed({ yasuo: pair() }) as never, "A", baseline() as never)).toEqual({ available: true, rows: [YASUO] });
+    expect(computeSynergy(feed({ yasuo: pair({ winRatePatch: "26.19.1" }) }) as never, "A", baseline({ patch: "26.19.1" }) as never))
+      .toEqual({ available: true, rows: [{ ...YASUO, patch: "26.19.1" }] });
+    expect(computeSynergy(feed({ yasuo: pair({ winRatePatch: "26.18" }) }) as never, "A", baseline() as never))
+      .toEqual({ available: false, reason: "patch-mismatch" });
+  });
+
   it("makes no claim against a baseline without its own game count", () => {
     expect(computeSynergy(feed({ yasuo: pair() }) as never, "A", baseline({ games: null }) as never))
       .toEqual({ available: false, reason: "baseline-without-denominator" });
+  });
+
+  it("takes only a whole number of games, more than none, as the baseline's game count", () => {
+    for (const games of [0, -400_000, 0.5, 400_000.5, Number.NaN, Number.POSITIVE_INFINITY]) {
+      expect(computeSynergy(feed({ yasuo: pair() }) as never, "A", baseline({ games }) as never), `${games}`)
+        .toEqual({ available: false, reason: "baseline-without-denominator" });
+    }
+    expect(computeSynergy(feed({ yasuo: pair() }) as never, "A", baseline({ games: 400_000 }) as never))
+      .toEqual({ available: true, rows: [YASUO] });
   });
 
   it("tests a comparable pair, and only comparable pairs, with the existing method", () => {
@@ -126,6 +153,33 @@ describe("synergy compares like with like or not at all", () => {
       expect(computeSynergy(feed({ yasuo: pair({ winRate }) }) as never, "A", baseline() as never))
         .toEqual({ available: false, reason: "no-champion-rates" });
     }
+  });
+});
+
+describe("the member synergy API makes no claim the consumer refuses", () => {
+  const champions = [{ slug: "yasuo", name: "Yasuo", icon: "/yasuo.png" }];
+  // the production path without the files: the all-champion feed's patch is the baseline's, as loadAugmentStats builds it
+  const ask = async (pairPatch: string, feedPatch: string) => {
+    const stats = buildAugmentStats({
+      patch: feedPatch, dataDate: "2026-09-30",
+      rows: [{ augmentId: "A", winRate: 50, pickRate: 9, availability: "live", population: CN, winRatePopulation: WORLD, games: 400_000, wins: 200_000 }],
+    } as never, null);
+    const res = await handleSynergy(new Request("http://x/api/augments/synergy?id=A"), {
+      statsEnabled: () => true, synergy: (id) => computeSynergy(feed({ yasuo: pair({ winRatePatch: pairPatch }) }) as never, id, stats.byId.get(id) ?? null),
+      globalWr: () => 50, isMember: async () => true, champions: () => champions, salt: () => "fixed",
+    });
+    return res.json();
+  };
+
+  it("answers members that there is nothing to compare when both outcome patches are the same non-patch", async () => {
+    for (const patch of [" ", "unstated", "v26.19"]) {
+      expect(await ask(patch, patch), patch).toEqual({ available: false, reason: "missing-outcome-provenance" });
+    }
+  });
+
+  it("lists a comparable pair and refuses another patch's (controls)", async () => {
+    expect(await ask("26.19", "26.19")).toEqual({ available: true, member: true, count: 1, rows: [{ ...YASUO, name: "Yasuo", icon: "/yasuo.png" }] });
+    expect(await ask("26.18", "26.19")).toEqual({ available: false, reason: "patch-mismatch" });
   });
 });
 
