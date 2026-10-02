@@ -192,9 +192,14 @@ type BuildFeed = {
 type Measured = PairOutcome & { winRate: number; wins: number; games: number };
 type Comparable = Measured & { winRatePopulation: string; winRatePatch: string };
 
-/** Both parts stated: the lane writes "unstated" for a missing source or region (aramgg_normalize._population). */
-const known = (population: string | null | undefined): boolean =>
-  !!population && population.split("/").every((part) => part !== "" && part !== "unstated");
+/**
+ * "<source>/<region>" with both stated, as the lane writes it (aramgg_normalize._population, "unstated" for a missing
+ * part). A missing, blank, extra or "unstated" part, in any case, is unknown.
+ */
+const known = (population: string | null | undefined): boolean => {
+  const parts = population?.split("/") ?? [];
+  return parts.length === 2 && parts.every((part) => part.trim() !== "" && part.trim().toLowerCase() !== "unstated");
+};
 
 /** Null when the pair WR and the all-champion WR measured the same population and patch, with a baseline denominator. */
 function notComparable(pair: Measured, base: WinRateOutcome): NotComparable | null {
