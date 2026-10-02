@@ -1,0 +1,37 @@
+# A write outside reviews/herdr/ by an approved command, found after Herdr's session (before unsealing), and removed.
+# The audit's two 'commandsWithoutLogEntry' are a separate matter: both were inside the code-mode call at 20:47:13Z
+# (session record line 52) whose first command was denied by hand at 20:47:33Z; Codex aborted that call ('aborted by
+# user after 17.5s', turn_aborted) and the session record has no CommandExecution item for either, so neither ran.
+
+Found: <user temp>/aramgg-verify-a8rh54_4 (<user temp> = the macOS per-user temp directory, TMPDIR of Herdr's pane).
+  drwx------ born 2026-10-03T04:47:53 local  <user temp>/aramgg-verify-a8rh54_4
+  5cb63789d9ba45ba8b2215e90aea4073d9dce4d52488b108b2f28118b1922105  <user temp>/aramgg-verify-a8rh54_4/stats-snapshots/2026-09-26/champion-build-feed.json.gz
+  29ead775fee0b92536b0097cfdd6fed4d249f619b8b637838ffe52127180234c  <user temp>/aramgg-verify-a8rh54_4/stats-snapshots/2026-09-26/augment-stats-feed.json.gz
+The frozen candidate's snapshots (proof/candidate/stats-snapshots/2026-09-26/):
+  5cb63789d9ba45ba8b2215e90aea4073d9dce4d52488b108b2f28118b1922105  champion-build-feed.json.gz
+  29ead775fee0b92536b0097cfdd6fed4d249f619b8b637838ffe52127180234c  augment-stats-feed.json.gz
+  champion-build-feed.json.gz: identical to the frozen candidate's
+  augment-stats-feed.json.gz: identical to the frozen candidate's
+
+Made by: the 20:47:52Z command, approved by supervise.py (allowed programs, no denied pattern, every path inside the
+  run directory): scripts/aramgg_verify.py --out <run>/reviews/herdr/work/verifier, run without TMPDIR. Its
+  CommandExecution item reads 20:47:53.577Z, exit 2; the directory was born 04:47:53 local (20:47:53Z).
+Why it stayed: check_feed_validator copies the candidate's stats-snapshots into tempfile.mkdtemp(prefix='aramgg-verify-')
+  with shutil.copytree, which keeps the frozen copy's read-only modes (dr-xr-xr-x directories, r--r--r-- files);
+  shutil.rmtree(scratch, ignore_errors=True) then cannot empty the read-only directories and stays silent. The
+  round's own verifier run (fixed/verify.log) read .frozen-fixed-r3, the replay's writable output; no other
+  aramgg-verify-* directory exists in <user temp>.
+Why the supervisor approved it: round 3's temp-file rule reads the command text (heredoc bodies included) and the
+  scripts a command runs by path from reviews/herdr/, not the code of repository scripts it runs. The other seven
+  commands supervise.py approved on its own only read (cat, sed -n, rg, head, ls). Herdr's later verifier, replay
+  and test runs set TMPDIR inside reviews/herdr/work/tmp (approved by hand).
+Other entries in <user temp> born in Herdr's window (04:43-05:09 local): .tmpQVNc9y, an empty directory born
+  04:43:05 local, the second Herdr's Codex session record was created (rollout-2026-10-03T04-43-05-...), before any
+  command ran (the first ran 20:45:07Z); by that time and its name (the .tmpXXXXXX pattern of Rust's tempfile crate;
+  Codex is a Rust program) Codex's own, not a review command. Left in place. The rest are macOS's own
+  (com.apple.ap.promotedcontentd, TemporaryItems, BlobRegistryFiles-*).
+  No mayhem-cdragon-pipeline-*.lock in <user temp> was made in that window.
+
+Removed (the directory and its two copied files: copies of frozen candidate files, not review evidence):
+  removed 2026-10-02T21:10:37Z
+  ls: <user temp>/aramgg-verify-a8rh54_4: No such file or directory

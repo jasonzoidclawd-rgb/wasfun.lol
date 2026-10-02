@@ -1,0 +1,18 @@
+# disposable site worktree at 50f3575b413287a4cb51667ff79920ccbb0907bf, the round-2 candidate in data/internal (r2/site/candidate/write-candidate.log)
+# cmd: cp r2/repro/r1-cleared.test.ts.txt <site>/src/lib/__tests__/zz-r1-cleared.test.ts && SHA256SUMS=r2/fixed/sha256.txt REPRO_OUT=r2/repro/r1-cleared-report.json npx vitest run src/lib/__tests__/zz-r1-cleared.test.ts --reporter=verbose (copy removed after the run)
+
+ RUN  v4.1.5 ~/Desktop/mayhem-oracle-worktrees/wasfun-aramgg-frozen-fix-site
+
+ ✓ src/lib/__tests__/zz-r1-cleared.test.ts > round 1's confirmed blockers, round-2 code > data/internal holds the round-2 candidate 9ms
+ ✓ src/lib/__tests__/zz-r1-cleared.test.ts > round 1's confirmed blockers, round-2 code > astraHigh:A2 — a WR its counts do not reproduce at the provider's precision 0ms
+ ✓ src/lib/__tests__/zz-r1-cleared.test.ts > round 1's confirmed blockers, round-2 code > astraHigh:A3 — equal but partly unstated populations 0ms
+ ✓ src/lib/__tests__/zz-r1-cleared.test.ts > round 1's confirmed blockers, round-2 code > herdr:B1 = astraHigh:A1 (Q3/Q4/Q16) — what a qualifying synergy row, the member API and the accessor keep 15ms
+ ✓ src/lib/__tests__/zz-r1-cleared.test.ts > round 1's confirmed blockers, round-2 code > the round-2 candidate: every measured pair keeps its evidence through the accessor and the page value 95ms
+ ✓ src/lib/__tests__/zz-r1-cleared.test.ts > round 1's confirmed blockers, round-2 code > astraHigh:A5 — the member champion page, WASFUN_AUGMENT_STATS off, then unset (control) 277ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  22:40:10
+   Duration  556ms (transform 138ms, setup 0ms, import 70ms, tests 398ms, environment 0ms)
+
+exit 0

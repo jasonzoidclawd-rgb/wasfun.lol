@@ -1,0 +1,248 @@
+
+> mayhem-oracle@0.1.0 test
+> vitest run
+
+
+ RUN  v4.1.5 ~/Desktop/mayhem-oracle-worktrees/wasfun-aramgg-frozen-fix-site
+
+ ❯ src/lib/__tests__/stats-provenance.test.ts (6 tests | 2 failed) 6ms
+     × the champion catalog (Home/Champions win rates) comes from that provider too 3ms
+     × the source copy names that provider in every locale 1ms
+ ❯ src/lib/__tests__/swap-check.test.ts (3 tests | 2 failed) 141ms
+     × names the best of a clear pair, calls a near-tie close 138ms
+     × champion letters stay on with the augment switch off 1ms
+ ❯ src/lib/__tests__/pick-screen.test.ts (4 tests | 4 failed) 138ms
+     × every card on the grid carries a letter, as text 137ms
+     × no ads and no ad scripts in the DOM 0ms
+     × tap targets are at least 44 px 0ms
+     × win rates read as all-champion rates; nothing reads as the champion's own win rate 0ms
+ ❯ src/lib/__tests__/broadcast-augment-stats.test.ts (24 tests | 1 failed) 162ms
+     × says so for the live feed today (the provider's champion rows are global copies) 142ms
+ ❯ src/lib/__tests__/phase4-member.test.ts (20 tests | 2 failed) 301ms
+     × on real data every champion's range contains its graded position 109ms
+     × This game shows for members with the flag on, and for nobody else 82ms
+ ❯ src/lib/__tests__/score-pack.test.ts (5 tests | 4 failed) 541ms
+     × builds for every champion with a letter on every card of its pool 98ms
+     × every augment the provider lists for a champion is on that champion's grid 230ms
+     × full pool: every graded augment of a rarity is on every champion's grid, unless the game can't offer it to that champion 151ms
+     × a card's letter is the tier list's letter: graded across all champions, not within the pool 60ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 15 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/__tests__/broadcast-augment-stats.test.ts > synergy > says so for the live feed today (the provider's champion rows are global copies)
+AssertionError: expected { available: false, …(1) } to deeply equal { available: false, …(1) }
+
+- Expected
++ Received
+
+  {
+    "available": false,
+-   "reason": "no-champion-rates",
++   "reason": "population-mismatch",
+  }
+
+ ❯ src/lib/__tests__/broadcast-augment-stats.test.ts:118:44
+    116|
+    117|   it("says so for the live feed today (the provider's champion rows ar…
+    118|     expect(loadSynergy("ARAM_TankEngine")).toEqual({ available: false,…
+       |                                            ^
+    119|   });
+    120| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/15]⎯
+
+ FAIL  src/lib/__tests__/phase4-member.test.ts > rank ranges > on real data every champion's range contains its graded position
+TypeError: Cannot read properties of null (reading 'size')
+ ❯ src/lib/__tests__/phase4-member.test.ts:156:20
+    154|   test("on real data every champion's range contains its graded positi…
+    155|     const history = loadChampionHistory()!;
+    156|     expect(history.size).toBeGreaterThan(150);
+       |                    ^
+    157|     for (const h of history.values()) {
+    158|       expect(h.rank).not.toBeNull();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/15]⎯
+
+ FAIL  src/lib/__tests__/phase4-member.test.ts > members only, flags off by default, no prompt on Pick > This game shows for members with the flag on, and for nobody else
+TypeError: Cannot read properties of null (reading 'pack')
+ ❯ Module.buildPickPayload src/lib/score/pick-payload.ts:80:22
+     78| }): PickPayload | null {
+     79|   const { pack, slug, locale, icons, items } = opts;
+     80|   const champ = pack.pack(slug);
+       |                      ^
+     81|   if (!champ) return null;
+     82|   const compare = collator(locale);
+ ❯ pickHtml src/lib/__tests__/phase4-member.test.ts:204:21
+ ❯ src/lib/__tests__/phase4-member.test.ts:216:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/15]⎯
+
+ FAIL  src/lib/__tests__/pick-screen.test.ts > the Pick screen as rendered > every card on the grid carries a letter, as text
+TypeError: Cannot read properties of null (reading 'pack')
+ ❯ Module.buildPickPayload src/lib/score/pick-payload.ts:80:22
+     78| }): PickPayload | null {
+     79|   const { pack, slug, locale, icons, items } = opts;
+     80|   const champ = pack.pack(slug);
+       |                      ^
+     81|   if (!champ) return null;
+     82|   const compare = collator(locale);
+ ❯ render src/lib/__tests__/pick-screen.test.ts:23:19
+ ❯ src/lib/__tests__/pick-screen.test.ts:36:31
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/15]⎯
+
+ FAIL  src/lib/__tests__/pick-screen.test.ts > the Pick screen as rendered > no ads and no ad scripts in the DOM
+TypeError: Cannot read properties of null (reading 'pack')
+ ❯ Module.buildPickPayload src/lib/score/pick-payload.ts:80:22
+     78| }): PickPayload | null {
+     79|   const { pack, slug, locale, icons, items } = opts;
+     80|   const champ = pack.pack(slug);
+       |                      ^
+     81|   if (!champ) return null;
+     82|   const compare = collator(locale);
+ ❯ render src/lib/__tests__/pick-screen.test.ts:23:19
+ ❯ src/lib/__tests__/pick-screen.test.ts:47:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/15]⎯
+
+ FAIL  src/lib/__tests__/pick-screen.test.ts > the Pick screen as rendered > tap targets are at least 44 px
+TypeError: Cannot read properties of null (reading 'pack')
+ ❯ Module.buildPickPayload src/lib/score/pick-payload.ts:80:22
+     78| }): PickPayload | null {
+     79|   const { pack, slug, locale, icons, items } = opts;
+     80|   const champ = pack.pack(slug);
+       |                      ^
+     81|   if (!champ) return null;
+     82|   const compare = collator(locale);
+ ❯ render src/lib/__tests__/pick-screen.test.ts:23:19
+ ❯ src/lib/__tests__/pick-screen.test.ts:52:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/15]⎯
+
+ FAIL  src/lib/__tests__/pick-screen.test.ts > the Pick screen as rendered > win rates read as all-champion rates; nothing reads as the champion's own win rate
+TypeError: Cannot read properties of null (reading 'pack')
+ ❯ Module.buildPickPayload src/lib/score/pick-payload.ts:80:22
+     78| }): PickPayload | null {
+     79|   const { pack, slug, locale, icons, items } = opts;
+     80|   const champ = pack.pack(slug);
+       |                      ^
+     81|   if (!champ) return null;
+     82|   const compare = collator(locale);
+ ❯ render src/lib/__tests__/pick-screen.test.ts:23:19
+ ❯ src/lib/__tests__/pick-screen.test.ts:59:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/15]⎯
+
+ FAIL  src/lib/__tests__/score-pack.test.ts > score pack over the current feeds > builds for every champion with a letter on every card of its pool
+AssertionError: expected null not to be null
+ ❯ src/lib/__tests__/score-pack.test.ts:18:22
+     16|     const t0 = Date.now();
+     17|     const pack = loadScorePack();
+     18|     expect(pack).not.toBeNull();
+       |                      ^
+     19|     // a lower bound on the provider's volume, never a guessed count
+     20|     expect(pack!.meta.volume).toBeGreaterThan(1e4);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/15]⎯
+
+ FAIL  src/lib/__tests__/score-pack.test.ts > score pack over the current feeds > every augment the provider lists for a champion is on that champion's grid
+TypeError: Cannot read properties of null (reading 'tierLists')
+ ❯ src/lib/__tests__/score-pack.test.ts:41:47
+     39|     const pack = loadScorePack()!;
+     40|     const feed = JSON.parse(readFileSync(path.join(process.cwd(), "dat…
+     41|     const graded = new Set(Object.values(pack.tierLists).flatMap((set)…
+       |                                               ^
+     42|     let checked = 0;
+     43|     for (const champ of pack.champions) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/15]⎯
+
+ FAIL  src/lib/__tests__/score-pack.test.ts > score pack over the current feeds > full pool: every graded augment of a rarity is on every champion's grid, unless the game can't offer it to that champion
+TypeError: Cannot read properties of null (reading 'champions')
+ ❯ src/lib/__tests__/score-pack.test.ts:68:30
+     66|     const reasons: Record<string, number> = {};
+     67|     let missingTotal = 0;
+     68|     for (const champ of pack.champions) {
+       |                              ^
+     69|       const { excluded } = offerPool({ championSlug: champ.id, augment…
+     70|       const rule = new Map(excluded.map((e) => [e.slug, e.reason]));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/15]⎯
+
+ FAIL  src/lib/__tests__/score-pack.test.ts > score pack over the current feeds > a card's letter is the tier list's letter: graded across all champions, not within the pool
+TypeError: Cannot read properties of null (reading 'tierLists')
+ ❯ src/lib/__tests__/score-pack.test.ts:92:45
+     90|   test("a card's letter is the tier list's letter: graded across all c…
+     91|     const pack = loadScorePack()!;
+     92|     const tier = new Map(Object.values(pack.tierLists).flatMap((set) =…
+       |                                             ^
+     93|     for (const slug of ["yasuo", "aatrox", "lux"]) {
+     94|       for (const set of Object.values(pack.pack(slug)!.sets)) for (con…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/15]⎯
+
+ FAIL  src/lib/__tests__/stats-provenance.test.ts > one statistics provider, named consistently > the champion catalog (Home/Champions win rates) comes from that provider too
+AssertionError: expected 'arammayhem.com' to be 'aramgg.com' // Object.is equality
+
+Expected: "aramgg.com"
+Received: "arammayhem.com"
+
+ ❯ src/lib/__tests__/stats-provenance.test.ts:29:56
+     27|     // the champion numbers must switch with them, never sit under the…
+     28|     expect(PROVIDER_HOST[provider], `no host for provider ${provider}`…
+     29|     expect(host(read("public/data/meta.json").source)).toBe(PROVIDER_H…
+       |                                                        ^
+     30|   });
+     31|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/15]⎯
+
+ FAIL  src/lib/__tests__/stats-provenance.test.ts > one statistics provider, named consistently > the source copy names that provider in every locale
+AssertionError: en common.dataSource: expected 'Stats from arammayhem.com, which does…' to match /aramgg/i
+
+- Expected:
+/aramgg/i
+
++ Received:
+"Stats from arammayhem.com, which doesn’t name its data source or publish game counts; they appear to cover the Chinese servers (unverified). Game data from Riot's CommunityDragon and Data Dragon."
+
+ ❯ src/lib/__tests__/stats-provenance.test.ts:38:54
+     36|       const m = read(`messages/${locale}.json`);
+     37|       for (const [ns, key] of [["common", "dataSource"], ["home", "lea…
+     38|         expect(m[ns][key], `${locale} ${ns}.${key}`).toMatch(token);
+       |                                                      ^
+     39|         for (const [other, re] of Object.entries(COPY_TOKEN)) {
+     40|           if (other !== provider) expect(m[ns][key], `${locale} ${ns}.…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/15]⎯
+
+ FAIL  src/lib/__tests__/swap-check.test.ts > Swap check over the current feeds > names the best of a clear pair, calls a near-tie close
+AssertionError: expected null not to be null
+ ❯ src/lib/__tests__/swap-check.test.ts:17:25
+     15|   test("names the best of a clear pair, calls a near-tie close", () =>…
+     16|     const letters = loadChampionLetters();
+     17|     expect(letters).not.toBeNull();
+       |                         ^
+     18|     const ranked = [...letters!.entries()].sort((a, b) => a[1].order -…
+     19|     const best = ranked[0];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/15]⎯
+
+ FAIL  src/lib/__tests__/swap-check.test.ts > Swap check over the current feeds > champion letters stay on with the augment switch off
+TypeError: actual value must be number or bigint, received "undefined"
+ ❯ src/lib/__tests__/swap-check.test.ts:43:41
+     41|   test("champion letters stay on with the augment switch off", () => {
+     42|     vi.stubEnv(AUGMENT_STATS_ENV, "off");
+     43|     expect(loadChampionLetters()?.size).toBeGreaterThan(150);
+       |                                         ^
+     44|   });
+     45|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/15]⎯
+
+
+ Test Files  6 failed | 90 passed (96)
+      Tests  15 failed | 776 passed | 3 skipped (794)
+   Start at  00:30:55
+   Duration  21.63s (transform 6.70s, setup 0ms, import 9.58s, tests 34.45s, environment 8ms)
+

@@ -1,0 +1,40 @@
+        "refs": [
+          "H4",
+          "Q5"
+        ],
+        "risk": "The pre-existing statistical methods are not a general inference certification: champion history movers lack explicit outcome
+  population, and synergy treats the baseline probability as fixed despite requiring a baseline count. Neither produces candidate pair significance."
+      }
+    ],
+    "evidenceChecked": [
+      "proof/freeze.json: all 510 listed file hashes verified twice, unchanged",
+      "Independent raw audit: 173 Riot-id joins, 21644 pair rows, 211 global rows, 20082 count-backed rates, 1562 unpublished outcomes",
+      "work/independent-data.json: 196695 snapshot-field comparisons and 100 member-render rows",
+      "work/verifier/verdict.json: independently rerun verifier, all 25 required checks PASS using proof/bundle/run/run-meta.json",
+      "node work/consumer-check.mjs from repo/: original TypeScript function bodies executed after stripping types; 20082 measured rows, 195 unavailable
+  baselines, 36 invalid patch cases, 6 invalid denominator cases and controls",
+      "Independent snapshot unittest suite: 18 tests OK; work/mapping-tests.log: 85 tests OK with review-only writable fixture copies",
+      "work/replay-check.json: four independent checkout-data states and CLI replay, all four files identical",
+      "Read current accessor, display page, broadcast/synergy, API, panel, kill switch, score-pack/mover, snapshot, lane, validator and verifier paths;
+  read all three round diffs and reproduction evidence",
+      "Frozen full-site gates inspected: candidate npm has 15 unchanged failures; build/lint/boundary/crawls pass in supplied evidence; no fresh npm/
+  build/browser run because this read-only unpack has no node_modules"
+    ],
+    "acceptanceConditions": [
+      "This PASS applies only to the frozen consumer-fix replay at 96fe62ccf853a4fa7da4bf8a0a5d3ba4e3ae684a and digest
+  cf877bd307ecd1a0d76bc09f00c80deb0e27a86bc87886a415a7fc6fe9ebb2fb.",
+      "Preserve exact provider feed bytes, denominator/provenance fields, fail-closed compatibility checks, truthful display scopes, member gates, kill
+  switch, deterministic replay and promotion refusals.",
+      "Do not promote on this review: resolve the independently named production/migration decisions and satisfy every required production gate,
+  including the currently failing candidate npm gate.",
+      "Any substantive change requires a new freeze and independent verification; no failed deterministic check may be waived."
+    ]
+  }
+
+  Worked for 20m 26s • 5:08 AM
+                                                                                                      ⚠ 5h limit: 37% left · resets at 9:21 AM · /status
+
+› Ask Codex to do anything
+
+  GPT-6.1-Sol low · ~ · Conduct review from brief
+  ? for shortcuts

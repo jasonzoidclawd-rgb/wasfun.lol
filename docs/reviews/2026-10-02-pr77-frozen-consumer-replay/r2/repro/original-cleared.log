@@ -1,0 +1,12 @@
+# HEAD 50f3575b413287a4cb51667ff79920ccbb0907bf: round-2 code over the round-2 replay; the round-1 tool unchanged
+# cmd: cp repro/repro-cleared.test.ts.txt src/lib/__tests__/zz-repro-cleared.test.ts && CANDIDATE=$W/.frozen-fixed-r2 SHA256SUMS=r2/fixed/sha256.txt REPRO_OUT=r2/repro/original-cleared-report.json npx vitest run src/lib/__tests__/zz-repro-cleared.test.ts (copy removed after the run)
+
+ RUN  v4.1.5 ~/Desktop/mayhem-oracle-worktrees/wasfun-aramgg-frozen-fix
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  17:11:27
+   Duration  298ms (transform 25ms, setup 0ms, import 37ms, tests 183ms, environment 0ms)
+
+exit 0

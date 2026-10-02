@@ -1,0 +1,6 @@
+# HEAD a6f8abcdebd9addf1eeb4b7a4e6bc01b0ac4eb90: python3 repro/check_cleared.py $W/.frozen-fixed fixed/sha256.txt repro/cleared-report.json repro/cleared.json
+astraHigh:A1: cleared
+astraHigh:A2: cleared
+herdr:B1: cleared
+herdr:B2: cleared
+exit 0

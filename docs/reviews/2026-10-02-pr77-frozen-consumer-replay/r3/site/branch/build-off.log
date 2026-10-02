@@ -1,0 +1,309 @@
+
+> mayhem-oracle@0.1.0 prebuild
+> node scripts/fetch-icons.mjs
+
+icons: 935/1052 available (augments 144, champions 173, items 366)
+
+> mayhem-oracle@0.1.0 build
+> next build
+
+▲ Next.js 16.2.6 (Turbopack)
+
+  Creating an optimized production build ...
+Found 14 warnings while optimizing generated CSS:
+
+Issue #1:
+[2m│   }[22m
+[2m│   .bg-\[var\(--color-bg-elevated\"\]\)\<\/script\>\<script\>self\.__next_f\.push\(\[1\,\"\)\] {[22m
+[2m│[22m     background-color: var(--color-bg-elevated"])</script><script>self.__next_f.push([1,");
+[2m┆[22m                                              [33m[2m^--[22m Unexpected token String("])</script><script>self.__next_f.push([1,")[39m
+[2m┆[22m
+[2m│   }[22m
+[2m│   .bg-\[var\(--color-bg-elevated\)\] {[22m
+
+Issue #2:
+[2m│   }[22m
+[2m│   .text-\[var\(-\"\]\)\<\/script\>\<script\>self\.__next_f\.push\(\[1\,\"-color-text-secondary\)\] {[22m
+[2m│[22m     color: var(-"])</script><script>self.__next_f.push([1,"-color-text-secondary);
+[2m┆[22m                [33m[2m^--[22m Unexpected token Delim('-')[39m
+[2m┆[22m
+[2m│   }[22m
+[2m│   .text-\[var\(--c\"\]\)\<\/script\>\<script\>self\.__next_f\.push\(\[1\,\"olor-text-muted\)\] {[22m
+
+Issue #3:
+[2m│   }[22m
+[2m│   .text-\[var\(--c\"\]\)\<\/script\>\<script\>self\.__next_f\.push\(\[1\,\"olor-text-muted\)\] {[22m
+[2m│[22m     color: var(--c"])</script><script>self.__next_f.push([1,"olor-text-muted);
+[2m┆[22m                   [33m[2m^--[22m Unexpected token String("])</script><script>self.__next_f.push([1,")[39m
+[2m┆[22m
+[2m│   }[22m
+[2m│   .text-\[var\(--c\"\]\)\<\/script\>\<script\>self\.__next_f\.push\(\[1\,\"olor-text-secondary\)\] {[22m
+
+Issue #4:
+[2m│   }[22m
+[2m│   .text-\[var\(--c\"\]\)\<\/script\>\<script\>self\.__next_f\.push\(\[1\,\"olor-text-secondary\)\] {[22m
+[2m│[22m     color: var(--c"])</script><script>self.__next_f.push([1,"olor-text-secondary);
+[2m┆[22m                   [33m[2m^--[22m Unexpected token String("])</script><script>self.__next_f.push([1,")[39m
+[2m┆[22m
+[2m│   }[22m
+[2m│   .text-\[var\(--col\"\]\)\<\/script\>\<script\>self\.__next_f\.push\(\[1\,\"or-text-muted\)\] {[22m
+
+Issue #5:
+[2m│   }[22m
+[2m│   .text-\[var\(--col\"\]\)\<\/script\>\<script\>self\.__next_f\.push\(\[1\,\"or-text-muted\)\] {[22m
+[2m│[22m     color: var(--col"])</script><script>self.__next_f.push([1,"or-text-muted);
+[2m┆[22m                     [33m[2m^--[22m Unexpected token String("])</script><script>self.__next_f.push([1,")[39m
+[2m┆[22m
+[2m│   }[22m
+[2m│   .text-\[var\(--colo\"\]\)\<\/script\>\<script\>self\.__next_f\.push\(\[1\,\"r-text-muted\)\] {[22m
+
+Issue #6:
+[2m│   }[22m
+[2m│   .text-\[var\(--colo\"\]\)\<\/script\>\<script\>self\.__next_f\.push\(\[1\,\"r-text-muted\)\] {[22m
+[2m│[22m     color: var(--colo"])</script><script>self.__next_f.push([1,"r-text-muted);
+[2m┆[22m                      [33m[2m^--[22m Unexpected token String("])</script><script>self.__next_f.push([1,")[39m
+[2m┆[22m
+[2m│   }[22m
+[2m│   .text-\[var\(--color\"\]\)\<\/script\>\<script\>self\.__next_f\.push\(\[1\,\"-text-secondary\)\] {[22m
+
+Issue #7:
+[2m│   }[22m
+[2m│   .text-\[var\(--color\"\]\)\<\/script\>\<script\>self\.__next_f\.push\(\[1\,\"-text-secondary\)\] {[22m
+[2m│[22m     color: var(--color"])</script><script>self.__next_f.push([1,"-text-secondary);
+[2m┆[22m                       [33m[2m^--[22m Unexpected token String("])</script><script>self.__next_f.push([1,")[39m
+[2m┆[22m
+[2m│   }[22m
+[2m│   .text-\[var\(--color-accent\)\] {[22m
+
+Issue #8:
+[2m│   }[22m
+[2m│   .text-\[var\(--color-n\"\]\)\<\/script\>\<script\>self\.__next_f\.push\(\[1\,\"eon-primary\)\] {[22m
+[2m│[22m     color: var(--color-n"])</script><script>self.__next_f.push([1,"eon-primary);
+[2m┆[22m                         [33m[2m^--[22m Unexpected token String("])</script><script>self.__next_f.push([1,")[39m
+[2m┆[22m
+[2m│   }[22m
+[2m│   .text-\[var\(--color-neo\"\]\)\<\/script\>\<script\>self\.__next_f\.push\(\[1\,\"n-primary\)\] {[22m
+
+Issue #9:
+[2m│   }[22m
+[2m│   .text-\[var\(--color-neo\"\]\)\<\/script\>\<script\>self\.__next_f\.push\(\[1\,\"n-primary\)\] {[22m
+[2m│[22m     color: var(--color-neo"])</script><script>self.__next_f.push([1,"n-primary);
+[2m┆[22m                           [33m[2m^--[22m Unexpected token String("])</script><script>self.__next_f.push([1,")[39m
+[2m┆[22m
+[2m│   }[22m
+[2m│   .text-\[var\(--color-neon\"\]\)\<\/script\>\<script\>self\.__next_f\.push\(\[1\,\"-primary\)\] {[22m
+
+Issue #10:
+[2m│   }[22m
+[2m│   .text-\[var\(--color-neon\"\]\)\<\/script\>\<script\>self\.__next_f\.push\(\[1\,\"-primary\)\] {[22m
+[2m│[22m     color: var(--color-neon"])</script><script>self.__next_f.push([1,"-primary);
+[2m┆[22m                            [33m[2m^--[22m Unexpected token String("])</script><script>self.__next_f.push([1,")[39m
+[2m┆[22m
+[2m│   }[22m
+[2m│   .text-\[var\(--color-neon-primary\)\] {[22m
+
+Issue #11:
+[2m│   }[22m
+[2m│   .text-\[var\(--color-text-mut\"\]\)\<\/script\>\<script\>self\.__next_f\.push\(\[1\,\"ed\)\] {[22m
+[2m│[22m     color: var(--color-text-mut"])</script><script>self.__next_f.push([1,"ed);
+[2m┆[22m                                [33m[2m^--[22m Unexpected token String("])</script><script>self.__next_f.push([1,")[39m
+[2m┆[22m
+[2m│   }[22m
+[2m│   .text-\[var\(--color-text-muted\)\] {[22m
+
+Issue #12:
+[2m│   }[22m
+[2m│   .text-\[var\(--color-text-sec\"\]\)\<\/script\>\<script\>self\.__next_f\.push\(\[1\,\"ondary\)\] {[22m
+[2m│[22m     color: var(--color-text-sec"])</script><script>self.__next_f.push([1,"ondary);
+[2m┆[22m                                [33m[2m^--[22m Unexpected token String("])</script><script>self.__next_f.push([1,")[39m
+[2m┆[22m
+[2m│   }[22m
+[2m│   .text-\[var\(--color-text-seco\"\]\)\<\/script\>\<script\>self\.__next_f\.push\(\[1\,\"ndary\)\] {[22m
+
+Issue #13:
+[2m│   }[22m
+[2m│   .text-\[var\(--color-text-seco\"\]\)\<\/script\>\<script\>self\.__next_f\.push\(\[1\,\"ndary\)\] {[22m
+[2m│[22m     color: var(--color-text-seco"])</script><script>self.__next_f.push([1,"ndary);
+[2m┆[22m                                 [33m[2m^--[22m Unexpected token String("])</script><script>self.__next_f.push([1,")[39m
+[2m┆[22m
+[2m│   }[22m
+[2m│   .text-\[var\(--color-text-seconda\"\]\)\<\/script\>\<script\>self\.__next_f\.push\(\[1\,\"ry\)\] {[22m
+
+Issue #14:
+[2m│   }[22m
+[2m│   .text-\[var\(--color-text-seconda\"\]\)\<\/script\>\<script\>self\.__next_f\.push\(\[1\,\"ry\)\] {[22m
+[2m│[22m     color: var(--color-text-seconda"])</script><script>self.__next_f.push([1,"ry);
+[2m┆[22m                                    [33m[2m^--[22m Unexpected token String("])</script><script>self.__next_f.push([1,")[39m
+[2m┆[22m
+[2m│   }[22m
+[2m│   .text-\[var\(--color-text-secondary\)\"\]\)\<\/script\>\<script\>self\.__next_f\.push\(\[1\,\"\] {[22m
+
+✓ Compiled successfully in 2.2s
+  Running TypeScript ...
+  Finished TypeScript in 7.0s ...
+  Collecting page data using 9 workers ...
+  Generating static pages using 9 workers (0/7281) ...
+  Generating static pages using 9 workers (1820/7281) 
+  Generating static pages using 9 workers (3640/7281) 
+  Generating static pages using 9 workers (5460/7281) 
+✓ Generating static pages using 9 workers (7281/7281) in 30.3s
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /_not-found
+├ ● /[locale]
+│ ├ /en
+│ ├ /zh-TW
+│ ├ /zh-CN
+│ └ [+2 more paths]
+├ ● /[locale]/about
+│ ├ /en/about
+│ ├ /zh-TW/about
+│ ├ /zh-CN/about
+│ └ [+2 more paths]
+├ ƒ /[locale]/account
+├ ƒ /[locale]/admin
+├ ƒ /[locale]/advisor
+├ ● /[locale]/augments
+│ ├ /en/augments
+│ ├ /zh-TW/augments
+│ ├ /zh-CN/augments
+│ └ [+2 more paths]
+├ ● /[locale]/augments/[slug]
+│ ├ /en/augments/tank-engine
+│ ├ /en/augments/quest-steel-your-heart
+│ ├ /en/augments/heavy-hitter
+│ └ [+1387 more paths]
+├ ● /[locale]/champions
+│ ├ /en/champions
+│ ├ /zh-TW/champions
+│ ├ /zh-CN/champions
+│ └ [+2 more paths]
+├ ● /[locale]/champions/[slug]
+│ ├ /en/champions/aurelionsol
+│ ├ /en/champions/yasuo
+│ ├ /en/champions/teemo
+│ └ [+862 more paths]
+├ ● /[locale]/champions/[slug]/plan
+│ ├ /en/champions/aurelionsol/plan
+│ ├ /en/champions/yasuo/plan
+│ ├ /en/champions/teemo/plan
+│ └ [+862 more paths]
+├ ● /[locale]/companion
+│ ├ /en/companion
+│ ├ /zh-TW/companion
+│ ├ /zh-CN/companion
+│ └ [+2 more paths]
+├ ● /[locale]/contact
+│ ├ /en/contact
+│ ├ /zh-TW/contact
+│ ├ /zh-CN/contact
+│ └ [+2 more paths]
+├ ● /[locale]/damage-sim
+│ ├ /en/damage-sim
+│ ├ /zh-TW/damage-sim
+│ ├ /zh-CN/damage-sim
+│ └ [+2 more paths]
+├ ● /[locale]/items
+│ ├ /en/items
+│ ├ /zh-TW/items
+│ ├ /zh-CN/items
+│ └ [+2 more paths]
+├ ● /[locale]/items/[identifier]
+│ ├ /en/items/atmas-reckoning
+│ ├ /en/items/rite-of-ruin
+│ ├ /en/items/sword-of-blossoming-dawn
+│ └ [+3122 more paths]
+├ ƒ /[locale]/membership
+├ ● /[locale]/method
+│ ├ /en/method
+│ ├ /zh-TW/method
+│ ├ /zh-CN/method
+│ └ [+2 more paths]
+├ ● /[locale]/overlay
+│ ├ /en/overlay
+│ ├ /zh-TW/overlay
+│ ├ /zh-CN/overlay
+│ └ [+2 more paths]
+├ ● /[locale]/patch-notes
+│ ├ /en/patch-notes
+│ ├ /zh-TW/patch-notes
+│ ├ /zh-CN/patch-notes
+│ └ [+2 more paths]
+├ ● /[locale]/patch-notes/[patch]
+│ ├ /en/patch-notes/26.19
+│ ├ /en/patch-notes/26.18
+│ ├ /en/patch-notes/26.17
+│ └ [+22 more paths]
+├ ● /[locale]/pick
+│ ├ /en/pick
+│ ├ /zh-TW/pick
+│ ├ /zh-CN/pick
+│ └ [+2 more paths]
+├ ● /[locale]/pick/[slug]
+│ ├ /en/pick/aurelionsol
+│ ├ /en/pick/yasuo
+│ ├ /en/pick/teemo
+│ └ [+862 more paths]
+├ ● /[locale]/plan
+│ ├ /en/plan
+│ ├ /zh-TW/plan
+│ ├ /zh-CN/plan
+│ └ [+2 more paths]
+├ ƒ /[locale]/plans
+├ ● /[locale]/privacy
+│ ├ /en/privacy
+│ ├ /zh-TW/privacy
+│ ├ /zh-CN/privacy
+│ └ [+2 more paths]
+├ ● /[locale]/terms
+│ ├ /en/terms
+│ ├ /zh-TW/terms
+│ ├ /zh-CN/terms
+│ └ [+2 more paths]
+├ ● /[locale]/tier-list
+│ ├ /en/tier-list
+│ ├ /zh-TW/tier-list
+│ ├ /zh-CN/tier-list
+│ └ [+2 more paths]
+├ ● /[locale]/tier-list/[rarity]
+│ ├ /en/tier-list/prismatic
+│ ├ /en/tier-list/gold
+│ ├ /en/tier-list/silver
+│ └ [+12 more paths]
+├ ● /[locale]/tools
+│ ├ /en/tools
+│ ├ /zh-TW/tools
+│ ├ /zh-CN/tools
+│ └ [+2 more paths]
+├ ƒ /api/admin/entitlements
+├ ƒ /api/augments/synergy
+├ ƒ /api/auth/signin
+├ ƒ /api/auth/signout
+├ ƒ /api/billing/checkout
+├ ƒ /api/billing/portal
+├ ƒ /api/billing/webhook
+├ ƒ /api/decision/champion-matrix
+├ ƒ /api/decision/evaluate
+├ ƒ /api/device/code
+├ ƒ /api/device/link
+├ ƒ /api/device/token
+├ ƒ /api/downloads/overlay
+├ ƒ /api/invites/redeem
+├ ƒ /api/me/plan
+├ ƒ /api/overlay/bootstrap
+├ ƒ /api/overlay/game-session
+├ ƒ /api/telemetry/upload
+├ ƒ /api/v1
+├ ƒ /api/v1/[resource]
+├ ƒ /auth/callback
+├ ○ /robots.txt
+└ ○ /sitemap.xml
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand
+

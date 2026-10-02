@@ -1,0 +1,12 @@
+worktree HEAD a6f8abcdebd9addf1eeb4b7a4e6bc01b0ac4eb90; env: (none)
+80804590b1eec68b9f52b0bd64a0ce198953086cf5bbdc1b7cb591b3ffa3bc81  data/internal/augment-stats-feed.json
+e3c152d3528324f7d44462ae140ec75a4c0f4cda78e6761a29087143539e7a16  data/internal/champion-build-feed.json
+build exit=0
+GET /champions/yasuo 200
+GET /champions/jinx 200
+GET /champions/lux 200
+GET /champions/leona 200
+GET /champions/yuumi 200
+{"available":false,"reason":"population-mismatch"}  <- GET /api/augments/synergy?id=ARAM_MountainSoul 200
+{"available":false,"reason":"population-mismatch"}  <- GET /api/augments/synergy?id=Ability_SelfAOE_DoubleCast 200
+done 2026-10-01T18:13:23Z

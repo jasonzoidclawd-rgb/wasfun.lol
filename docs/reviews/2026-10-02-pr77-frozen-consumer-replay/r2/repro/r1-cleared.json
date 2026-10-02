@@ -1,0 +1,303 @@
+{
+ "round1Verdict": "FAIL",
+ "confirmedBlockers": 8,
+ "candidateInDataInternalMatchesSums": true,
+ "blockers": {
+  "Q3": {
+   "result": "cleared",
+   "claim": {
+    "astraHigh": [
+     "Retained-WR projections still discard outcome evidence.",
+     "The measurement guard accepts a WR inconsistent with its counts at the provider's precision, allowing an incorrect displayed percentage."
+    ],
+    "herdr": [
+     "Successful synergy results and member API drop wins and outcome provenance while retaining pair WR."
+    ]
+   },
+   "evidence": {
+    "sameChecksAs": "herdr:B1",
+    "evidenceKept": true,
+    "toleranceAsAstraHighA2": true
+   }
+  },
+  "Q4": {
+   "result": "cleared",
+   "claim": {
+    "astraHigh": [
+     "Retained-WR projections still discard outcome evidence."
+    ],
+    "herdr": [
+     "Successful synergy results and member API drop wins and outcome provenance while retaining pair WR."
+    ]
+   },
+   "evidence": {
+    "sameChecksAs": "herdr:B1",
+    "evidenceKept": true
+   }
+  },
+  "Q16": {
+   "result": "cleared",
+   "claim": {
+    "astraHigh": [
+     "Retained-WR projections still discard outcome evidence."
+    ],
+    "herdr": [
+     "Successful synergy results and member API drop wins and outcome provenance while retaining pair WR."
+    ]
+   },
+   "evidence": {
+    "sameChecksAs": "herdr:B1",
+    "evidenceKept": true
+   }
+  },
+  "Q19": {
+   "result": "cleared",
+   "claim": {
+    "astraHigh": [
+     "Replay omits candidate snapshots when matching-provider snapshots exist in the checkout."
+    ],
+    "herdr": [
+     "Candidate replay is not independent of checkout state: existing readable ARAMGG snapshots remove both snapshots from its output set."
+    ]
+   },
+   "evidence": {
+    "round2Replays": {
+     "clean": true,
+     "holds-this-candidate": true,
+     "holds-the-paid-runs-candidate": true,
+     "same-observation-seen-earlier": true
+    },
+    "checkoutUnchangedByTheReplay": "4/4",
+    "sameMatrixAtRound1Code": {
+     "clean": "identical file set and sha256",
+     "holds-this-candidate": "DIFFERS",
+     "holds-the-paid-runs-candidate": "DIFFERS",
+     "same-observation-seen-earlier": "DIFFERS"
+    },
+    "unitTests": {
+     "test_a_candidate_is_the_same_whatever_the_checkout_already_holds": {
+      "round2": "ok",
+      "beforeTheFix": "FAIL"
+     },
+     "test_promotion_never_replaces_this_lanes_snapshot_of_a_day": {
+      "round2": "ok",
+      "beforeTheFix": "FAIL"
+     },
+     "test_promotion_never_restamps_an_observation_the_checkout_serves": {
+      "round2": "ok",
+      "beforeTheFix": "FAIL"
+     }
+    }
+   }
+  },
+  "astraHigh:A2": {
+   "result": "cleared",
+   "claim": "The measurement guard accepts a WR inconsistent with its counts at the provider's precision, allowing an incorrect displayed percentage.",
+   "evidence": {
+    "reproduced": {
+     "winRate": 60.059,
+     "display": {
+      "scope": "unavailable"
+     },
+     "pagePrints": "—",
+     "synergy": {
+      "available": false,
+      "reason": "no-champion-rates"
+     }
+    },
+    "smallerError": {
+     "winRate": 60.004,
+     "display": {
+      "scope": "unavailable"
+     },
+     "pagePrints": "—",
+     "synergy": {
+      "available": false,
+      "reason": "no-champion-rates"
+     }
+    },
+    "control": {
+     "winRate": 60,
+     "display": {
+      "scope": "champion",
+      "value": 60,
+      "wins": 3000,
+      "games": 5000,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-26",
+      "generatedAt": null,
+      "minimumGames": null
+     },
+     "pagePrints": "60.0%",
+     "synergy": {
+      "available": true
+     }
+    }
+   }
+  },
+  "astraHigh:A3": {
+   "result": "cleared",
+   "claim": "Matching partially unstated populations are accepted as known comparable populations.",
+   "evidence": {
+    "reproduced": [
+     {
+      "population": "unstated/WORLD",
+      "synergy": {
+       "available": false,
+       "reason": "missing-outcome-provenance"
+      }
+     },
+     {
+      "population": "aramgg-client-upload/unstated",
+      "synergy": {
+       "available": false,
+       "reason": "missing-outcome-provenance"
+      }
+     },
+     {
+      "population": "unstated/unstated",
+      "synergy": {
+       "available": false,
+       "reason": "missing-outcome-provenance"
+      }
+     }
+    ],
+    "beyond": [
+     {
+      "population": "WORLD",
+      "synergy": {
+       "available": false,
+       "reason": "missing-outcome-provenance"
+      }
+     },
+     {
+      "population": "aramgg-client-upload",
+      "synergy": {
+       "available": false,
+       "reason": "missing-outcome-provenance"
+      }
+     },
+     {
+      "population": "aramgg-client-upload/WORLD/extra",
+      "synergy": {
+       "available": false,
+       "reason": "missing-outcome-provenance"
+      }
+     },
+     {
+      "population": " /WORLD",
+      "synergy": {
+       "available": false,
+       "reason": "missing-outcome-provenance"
+      }
+     },
+     {
+      "population": "aramgg-client-upload/ ",
+      "synergy": {
+       "available": false,
+       "reason": "missing-outcome-provenance"
+      }
+     },
+     {
+      "population": "UNSTATED/WORLD",
+      "synergy": {
+       "available": false,
+       "reason": "missing-outcome-provenance"
+      }
+     },
+     {
+      "population": "aramgg-client-upload/Unstated",
+      "synergy": {
+       "available": false,
+       "reason": "missing-outcome-provenance"
+      }
+     }
+    ],
+    "control": {
+     "population": "aramgg-client-upload/WORLD",
+     "available": true
+    }
+   }
+  },
+  "astraHigh:A5": {
+   "result": "cleared",
+   "claim": "The touched member ranking surface still renders augment oracle scores and numeric breakdowns with WASFUN_AUGMENT_STATS=off.",
+   "evidence": {
+    "off": {
+     "switch": "off",
+     "rankedRows": 0,
+     "rowScores": [],
+     "poolSections": 1,
+     "poolHighlights": [],
+     "poolMarkupPrintsAScore": false
+    },
+    "control": {
+     "switch": null,
+     "rankedRows": 20,
+     "poolSections": 1,
+     "poolMarkupPrintsAScore": true,
+     "poolHighlights": 6
+    }
+   }
+  },
+  "herdr:B1": {
+   "result": "cleared",
+   "claim": "Successful synergy results and member API drop wins and outcome provenance while retaining pair WR.",
+   "evidence": {
+    "fieldsEqualToTheInput": {
+     "synergyRow": {
+      "wr": true,
+      "wins": true,
+      "games": true,
+      "population": true,
+      "patch": true,
+      "date": true,
+      "generatedAt": true,
+      "minimumGames": true
+     },
+     "memberApiRow": {
+      "wr": true,
+      "wins": true,
+      "games": true,
+      "population": true,
+      "patch": true,
+      "date": true,
+      "generatedAt": true,
+      "minimumGames": true
+     },
+     "accessorRow": {
+      "winRate": true,
+      "wins": true,
+      "games": true,
+      "winRatePopulation": true,
+      "winRatePatch": true,
+      "winRateDate": true,
+      "winRateGeneratedAt": true,
+      "winRateMinimumGames": true
+     },
+     "pageValue": {
+      "wr": true,
+      "wins": true,
+      "games": true,
+      "population": true,
+      "patch": true,
+      "date": true,
+      "generatedAt": true,
+      "minimumGames": true
+     }
+    },
+    "memberApiStatus": 200,
+    "overTheCandidate": {
+     "semantics": "champion-specific",
+     "feedMeasured": 20082,
+     "accessorMeasured": 20082,
+     "accessorKeepsAll": 20082,
+     "pageChampionScope": 18942,
+     "pageKeepsAll": 18942,
+     "mismatches": []
+    }
+   }
+  }
+ }
+}

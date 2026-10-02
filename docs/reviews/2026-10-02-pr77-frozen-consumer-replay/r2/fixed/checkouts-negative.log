@@ -1,0 +1,62 @@
+# code a6f8abcdebd9addf1eeb4b7a4e6bc01b0ac4eb90 (round 1, before this round's fix); each checkout is a fresh 'git archive a6f8abcdebd9addf1eeb4b7a4e6bc01b0ac4eb90' in <scratch>/r2-replays-negative/<state>/repo; each replay writes
+# <scratch>/r2-replays-negative/<state>/candidate; same archive and --as-of; the result must equal .frozen-fixed-r2 file for file
+
+## clean
+# data/internal before: the feeds and the snapshots of 2026-09-26 (sha256, provider, data version, first seen)
+df901d12e709daf8 augment-stats-feed.json arammayhem.com None 2026-09-30T16:21:40.526932+00:00
+a1b543551335032e champion-build-feed.json arammayhem.com None 2026-09-30T16:21:40.526932+00:00
+roster gate: expected=173 mapped=173 missing=0 duplicates=0 extra=0
+exit 0
+# data/internal unchanged by the replay: yes
+# candidate files: ./augment-stats-feed.json ./champion-build-feed.json ./stats-snapshots/2026-09-26/augment-stats-feed.json.gz ./stats-snapshots/2026-09-26/champion-build-feed.json.gz 
+identical  augment-stats-feed.json
+identical  champion-build-feed.json
+identical  stats-snapshots/2026-09-26/augment-stats-feed.json.gz
+identical  stats-snapshots/2026-09-26/champion-build-feed.json.gz
+RESULT clean: identical file set and sha256
+
+## holds-this-candidate
+# data/internal before: the feeds and the snapshots of 2026-09-26 (sha256, provider, data version, first seen)
+80804590b1eec68b augment-stats-feed.json aramgg 16.19.2 2026-10-01T00:51:59.150601+00:00
+e3c152d3528324f7 champion-build-feed.json aramgg 16.19.2 2026-10-01T00:51:59.150601+00:00
+29ead775fee0b925 stats-snapshots/2026-09-26/augment-stats-feed.json.gz aramgg 16.19.2 2026-10-01T00:51:59.150601+00:00
+5cb63789d9ba45ba stats-snapshots/2026-09-26/champion-build-feed.json.gz aramgg 16.19.2 2026-10-01T00:51:59.150601+00:00
+roster gate: expected=173 mapped=173 missing=0 duplicates=0 extra=0
+exit 0
+# data/internal unchanged by the replay: yes
+# candidate files: ./augment-stats-feed.json ./champion-build-feed.json 
+identical  augment-stats-feed.json
+identical  champion-build-feed.json
+cmp: <scratch>/r2-replays-negative/holds-this-candidate/candidate/stats-snapshots/2026-09-26/augment-stats-feed.json.gz: No such file or directory
+cmp: <scratch>/r2-replays-negative/holds-this-candidate/candidate/stats-snapshots/2026-09-26/champion-build-feed.json.gz: No such file or directory
+RESULT holds-this-candidate: DIFFERS
+
+## holds-the-paid-runs-candidate
+# data/internal before: the feeds and the snapshots of 2026-09-26 (sha256, provider, data version, first seen)
+80804590b1eec68b augment-stats-feed.json aramgg 16.19.2 2026-10-01T00:51:59.150601+00:00
+e3c152d3528324f7 champion-build-feed.json aramgg 16.19.2 2026-10-01T00:51:59.150601+00:00
+98e1244311559f33 stats-snapshots/2026-09-26/augment-stats-feed.json.gz aramgg 16.19.2 2026-10-01T00:51:59.150601+00:00
+8f31faf14b134cb0 stats-snapshots/2026-09-26/champion-build-feed.json.gz aramgg 16.19.2 2026-10-01T00:51:59.150601+00:00
+roster gate: expected=173 mapped=173 missing=0 duplicates=0 extra=0
+exit 0
+# data/internal unchanged by the replay: yes
+# candidate files: ./augment-stats-feed.json ./champion-build-feed.json 
+identical  augment-stats-feed.json
+identical  champion-build-feed.json
+cmp: <scratch>/r2-replays-negative/holds-the-paid-runs-candidate/candidate/stats-snapshots/2026-09-26/augment-stats-feed.json.gz: No such file or directory
+cmp: <scratch>/r2-replays-negative/holds-the-paid-runs-candidate/candidate/stats-snapshots/2026-09-26/champion-build-feed.json.gz: No such file or directory
+RESULT holds-the-paid-runs-candidate: DIFFERS
+
+## same-observation-seen-earlier
+# data/internal before: the feeds and the snapshots of 2026-09-26 (sha256, provider, data version, first seen)
+2f188ce0f3835928 augment-stats-feed.json aramgg 16.19.2 2026-09-24T00:00:00+00:00
+40fd8083468c685a champion-build-feed.json aramgg 16.19.2 2026-09-24T00:00:00+00:00
+roster gate: expected=173 mapped=173 missing=0 duplicates=0 extra=0
+exit 0
+# data/internal unchanged by the replay: yes
+# candidate files: ./augment-stats-feed.json ./champion-build-feed.json ./stats-snapshots/2026-09-26/augment-stats-feed.json.gz ./stats-snapshots/2026-09-26/champion-build-feed.json.gz 
+~/Desktop/mayhem-oracle-worktrees/wasfun-aramgg-frozen-fix/.frozen-fixed-r2/augment-stats-feed.json <scratch>/r2-replays-negative/same-observation-seen-earlier/candidate/augment-stats-feed.json differ: char 1250065, line 89225
+~/Desktop/mayhem-oracle-worktrees/wasfun-aramgg-frozen-fix/.frozen-fixed-r2/champion-build-feed.json <scratch>/r2-replays-negative/same-observation-seen-earlier/candidate/champion-build-feed.json differ: char 15875688, line 532538
+~/Desktop/mayhem-oracle-worktrees/wasfun-aramgg-frozen-fix/.frozen-fixed-r2/stats-snapshots/2026-09-26/augment-stats-feed.json.gz <scratch>/r2-replays-negative/same-observation-seen-earlier/candidate/stats-snapshots/2026-09-26/augment-stats-feed.json.gz differ: char 46316, line 178
+~/Desktop/mayhem-oracle-worktrees/wasfun-aramgg-frozen-fix/.frozen-fixed-r2/stats-snapshots/2026-09-26/champion-build-feed.json.gz <scratch>/r2-replays-negative/same-observation-seen-earlier/candidate/stats-snapshots/2026-09-26/champion-build-feed.json.gz differ: char 46393, line 180
+RESULT same-observation-seen-earlier: DIFFERS

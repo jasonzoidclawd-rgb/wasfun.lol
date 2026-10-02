@@ -1,0 +1,22 @@
+ messages/en.json                                      |   1 +
+ messages/ja.json                                      |   1 +
+ messages/ko.json                                      |   1 +
+ messages/zh-CN.json                                   |   1 +
+ messages/zh-TW.json                                   |   1 +
+ scripts/aramgg_verify.py                              |  33 +++++++-
+ scripts/fetch_aramgg_stats.py                         |  52 +++++++++---
+ scripts/stats_snapshots.py                            |  82 ++++++++++++++++---
+ scripts/test_aramgg_mapping.py                        |  52 ++++++++++++
+ scripts/test_stats_snapshots.py                       | 239 +++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ scripts/validate_stats_feeds.py                       |  12 ++-
+ src/app/[locale]/champions/[slug]/page.tsx            |  34 +++++---
+ src/components/augments/SynergyPanel.tsx              |   6 +-
+ src/lib/__tests__/aramgg-pair-display.test.ts         | 186 +++++++++++++++++++++++++++++++++++++++++++
+ src/lib/__tests__/aramgg-synergy-provenance.test.ts   | 248 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ src/lib/__tests__/broadcast-augment-stats.test.ts     |  53 +++++++++----
+ src/lib/__tests__/champion-augment-pair-stats.test.ts |   2 +-
+ src/lib/__tests__/champion-page-ranked-wr.test.ts     | 105 +++++++++++++++++++++++++
+ src/lib/api/synergy.ts                                |   5 +-
+ src/lib/augments/broadcast-stats.ts                   | 132 ++++++++++++++++++++++++++-----
+ src/lib/champions/augment-pair-stats.ts               | 131 +++++++++++++++++++++++++++----
+ 21 files changed, 1285 insertions(+), 92 deletions(-)

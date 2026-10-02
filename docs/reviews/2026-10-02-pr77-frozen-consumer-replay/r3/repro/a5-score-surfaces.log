@@ -1,0 +1,27 @@
+# HEAD 96fe62ccf853a4fa7da4bf8a0a5d3ba4e3ae684a: where oracle scores are computed outside tests (context for astraHigh:A5)
+$ grep -rn 'computeOracleScore\|baselineOracleScore' src --include='*.ts' --include='*.tsx' | grep -v __tests__
+src/app/[locale]/champions/[slug]/page.tsx:9:import { computeOracleScore, type ComboTier } from "@/lib/scoring/oracle-score";
+src/app/[locale]/champions/[slug]/page.tsx:209:  // Oracle scoring consumes champion WIN RATE only (`computeOracleScore` has no
+src/app/[locale]/champions/[slug]/page.tsx:217:        const result = computeOracleScore({
+src/app/[locale]/champions/[slug]/page.tsx:779:  breakdown: ReturnType<typeof computeOracleScore>["breakdown"];
+src/lib/scoring/oracle-score.ts:116:export function computeOracleScore(input: OracleScoreInput): OracleScoreResult {
+src/lib/scoring/oracle-score.ts:267:export function baselineOracleScore(augment: ScoredAugment): number {
+src/lib/scoring/oracle-score.ts:268:  const result = computeOracleScore({
+src/lib/scoring/offered-ranking.ts:6:  computeOracleScore,
+src/lib/scoring/offered-ranking.ts:263:// These mechanics are already represented by computeOracleScore's broad
+src/lib/scoring/offered-ranking.ts:384:    const oracle = computeOracleScore({
+src/lib/scoring/offered-ranking.ts:409:      // Treat explicit breakdowns as reason metadata only — computeOracleScore already
+src/lib/decision/evaluate.ts:9:  computeOracleScore,
+src/lib/decision/evaluate.ts:179:  const oracle = computeOracleScore({
+$ grep -rln 'scoring/offered-ranking\|decision/evaluate' src --include='*.ts' --include='*.tsx' | grep -v __tests__
+src/app/[locale]/advisor/page.tsx
+src/lib/api/decision.ts
+src/lib/data/internal-loader.ts
+src/lib/membership/decision-client.ts
+$ grep -n 'augmentStatsEnabled' src/app/api/decision/*/route.ts src/lib/api/decision.ts
+src/lib/api/decision.ts:2:import { augmentStatsDisabledResponse, augmentStatsEnabled } from "@/lib/stats/kill-switch";
+src/lib/api/decision.ts:50:  if (!augmentStatsEnabled()) return augmentStatsDisabledResponse();
+src/lib/api/decision.ts:111:  if (!augmentStatsEnabled()) return augmentStatsDisabledResponse();
+$ grep -n '/api/decision/evaluate' 'src/app/[locale]/advisor/page.tsx' src/lib/membership/decision-client.ts
+src/app/[locale]/advisor/page.tsx:64:// the entitlement-gated /api/decision/evaluate endpoint, never the client.
+src/lib/membership/decision-client.ts:48:    response = await doFetch("/api/decision/evaluate", {

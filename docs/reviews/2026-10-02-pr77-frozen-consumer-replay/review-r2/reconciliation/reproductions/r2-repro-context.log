@@ -1,0 +1,37 @@
+# r2 reproduction context: where the reproduced behaviour comes from (read-only git show + grep; 2026-10-02T16:16:51Z)
+
+## A1: the patch guard at the code under review, 50f3575 (src/lib/augments/broadcast-stats.ts)
+205:function notComparable(pair: Measured, base: WinRateOutcome): NotComparable | null {
+206-  if (!known(pair.winRatePopulation) || !known(base.population)) return "missing-outcome-provenance";
+207-  if (pair.winRatePopulation !== base.population) return "population-mismatch";
+208-  if (!pair.winRatePatch || !base.patch) return "missing-outcome-provenance";
+209-  if (pair.winRatePatch !== base.patch) return "patch-mismatch";
+210-  if (base.games == null || !(base.games > 0)) return "baseline-without-denominator";
+211-  return null;
+212-}
+213-
+
+## the project's patch grammar (src/lib/patch.ts at 50f3575; scripts/patch_version.py is its Python twin)
+7:const PATCH_RE = /^(\d{1,2})\.(\d{1,2})(?:\.(\d{1,3}))?$/;
+8-
+--
+10:export function parsePatch(patch: unknown): [number, number, number] | null {
+11-  if (typeof patch !== "string") return null;
+
+## how the lane writes an outcome patch (scripts/aramgg_normalize.py at 50f3575): through patch_from_client_version
+421-            # the triplet's own provenance, per row: never the snapshot's population, patch or date
+422:            win_patch = row.get("win_rate_game_patch")
+423-            rows.append(NormalizedChampionAugment(
+424-                source_augment_id=aid, rarity=rarity,  # type: ignore[arg-type]
+425-                win_rate_pct=win, pick_rate_pct=pick, games=games, wins=wins, win_rate_semantics=semantics,
+426-                source_rank=_positive_int(row.get("rank"), f"{where} rank"),
+427-                source_tier=_positive_int(row.get("tier"), f"{where} tier"),
+428-                population=pair_population,
+429-                win_rate_population=_population(row.get("win_rate_source"), row.get("win_rate_region")),
+430-                win_rate_patch=None if win_patch is None else
+431-                patch_from_client_version(win_patch, f"{where} win_rate_game_patch"),
+432-                win_rate_date=_date(row.get("win_rate_date"), f"{where} win_rate_date"),
+
+## the frozen candidate's outcome patches (proof/candidate, measured pair rows; the baseline is the feed patch)
+pair winRatePatch: {'26.19': 15382, '26.18': 4142, '26.17': 486, None: 72}
+baseline (augment-stats-feed patch): 26.19 ; rows with their own winRatePatch: 0

@@ -1,0 +1,41 @@
+# disposable worktree at a6f8abcdebd9addf1eeb4b7a4e6bc01b0ac4eb90, data/internal = the fixed candidate (site/candidate/write-candidate.log)
+# cmd: npx vitest run --reporter=verbose src/lib/__tests__/champion-page-ranked-wr.test.ts src/lib/__tests__/aramgg-pair-display.test.ts src/lib/__tests__/aramgg-synergy-provenance.test.ts src/lib/__tests__/champion-augment-pair-stats.test.ts
+
+ RUN  v4.1.5 ~/Desktop/mayhem-oracle-worktrees/wasfun-aramgg-frozen-fix-site
+
+ ✓ src/lib/__tests__/champion-augment-pair-stats.test.ts > champion augment pair stats truth boundary > exposes denominator-backed champion-specific WR and keeps appearance separate 2ms
+ ✓ src/lib/__tests__/champion-augment-pair-stats.test.ts > champion augment pair stats truth boundary > keeps unresolved provider rows without inventing an augment id 0ms
+ ✓ src/lib/__tests__/champion-augment-pair-stats.test.ts > champion augment pair stats truth boundary > does not expose a pair WR when feed semantics are not champion-specific 0ms
+ ✓ src/lib/__tests__/champion-augment-pair-stats.test.ts > champion augment pair stats truth boundary > fails closed when wins/games do not reproduce the provider WR 0ms
+ ✓ src/lib/__tests__/champion-augment-pair-stats.test.ts > champion augment pair stats truth boundary > requires a known champion and feed observation 0ms
+ ✓ src/lib/__tests__/aramgg-synergy-provenance.test.ts > synergy compares like with like or not at all > makes no claim from a WORLD pair WR against a Tencent CN all-champion WR (the frozen blocker) 1ms
+ ✓ src/lib/__tests__/aramgg-synergy-provenance.test.ts > synergy compares like with like or not at all > makes no claim from another patch's pair WR 0ms
+ ✓ src/lib/__tests__/aramgg-synergy-provenance.test.ts > synergy compares like with like or not at all > never treats unknown provenance as equal 0ms
+ ✓ src/lib/__tests__/aramgg-synergy-provenance.test.ts > synergy compares like with like or not at all > makes no claim against a baseline without its own game count 0ms
+ ✓ src/lib/__tests__/aramgg-synergy-provenance.test.ts > synergy compares like with like or not at all > tests a comparable pair, and only comparable pairs, with the existing method 0ms
+ ✓ src/lib/__tests__/aramgg-synergy-provenance.test.ts > synergy compares like with like or not at all > tests no pair whose counts do not reproduce its WR 0ms
+ ✓ src/lib/__tests__/aramgg-synergy-provenance.test.ts > the all-champion stat says what its WR measured > keeps the row's WR population, the feed's patch and date, and the row's own game count 0ms
+ ↓ src/lib/__tests__/aramgg-synergy-provenance.test.ts > over the frozen 16.19.2 candidate > lists no unsupported synergy: every measured pair is WORLD, every baseline Tencent CN
+ ✓ src/lib/__tests__/aramgg-pair-display.test.ts > a champion's augment WR is its own or none > shows Yasuo and Lux their own pair WRs, never the all-champion WR 1ms
+ ✓ src/lib/__tests__/aramgg-pair-display.test.ts > a champion's augment WR is its own or none > shows nothing, not the all-champion WR, when a champion-specific feed has no measured pair 0ms
+ ✓ src/lib/__tests__/aramgg-pair-display.test.ts > a champion's augment WR is its own or none > gives the all-champion WR, scoped global, while the feed's champion rows are not champion-specific 0ms
+ ✓ src/lib/__tests__/aramgg-pair-display.test.ts > a champion's augment WR is its own or none > decides on the feed's semantics, not on its provider 0ms
+ ✓ src/lib/__tests__/aramgg-pair-display.test.ts > a champion's augment WR is its own or none > shows nothing when one champion lists an augment twice: which row is its own is unknown 0ms
+ ✓ src/lib/__tests__/aramgg-pair-display.test.ts > the pair accessor keeps what the WR measured > keeps wins, games and the outcome's population, patch and date apart from the appearance population 0ms
+ ✓ src/lib/__tests__/aramgg-pair-display.test.ts > the pair accessor keeps what the WR measured > drops the outcome's provenance with the outcome when the WR is not the champion's own 0ms
+ ✓ src/lib/__tests__/aramgg-pair-display.test.ts > the pair accessor keeps what the WR measured > keeps appearance as Seen: never a pick rate 0ms
+ ↓ src/lib/__tests__/aramgg-pair-display.test.ts > over the frozen 16.19.2 candidate > gives Yasuo, Jinx, Lux, Leona and Yuumi their own pair WR on every augment measured on all five
+ ↓ src/lib/__tests__/aramgg-pair-display.test.ts > over the frozen 16.19.2 candidate > never gives an all-champion WR on any champion page
+ ✓ src/lib/__tests__/champion-page-ranked-wr.test.ts > the members' ranked list prints whose WR it is > yasuo 243ms
+ ✓ src/lib/__tests__/champion-page-ranked-wr.test.ts > the members' ranked list prints whose WR it is > jinx 33ms
+ ✓ src/lib/__tests__/champion-page-ranked-wr.test.ts > the members' ranked list prints whose WR it is > lux 29ms
+ ✓ src/lib/__tests__/champion-page-ranked-wr.test.ts > the members' ranked list prints whose WR it is > leona 31ms
+ ✓ src/lib/__tests__/champion-page-ranked-wr.test.ts > the members' ranked list prints whose WR it is > yuumi 29ms
+ ✓ src/lib/__tests__/champion-page-ranked-wr.test.ts > the members' ranked list prints whose WR it is > prints no WR with the kill switch off 29ms
+
+ Test Files  4 passed (4)
+      Tests  26 passed | 3 skipped (29)
+   Start at  01:05:38
+   Duration  654ms (transform 252ms, setup 0ms, import 264ms, tests 402ms, environment 0ms)
+
+exit 0

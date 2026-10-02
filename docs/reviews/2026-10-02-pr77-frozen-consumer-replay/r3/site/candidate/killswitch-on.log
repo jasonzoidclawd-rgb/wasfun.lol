@@ -1,0 +1,41 @@
+{
+ "fetched": {
+  "pages": 7235,
+  "apiAndData": 17,
+  "scripts": 27
+ },
+ "statsApis": [
+  {
+   "api": "POST /api/decision/evaluate",
+   "status": 500,
+   "body": ""
+  },
+  {
+   "api": "POST /api/decision/champion-matrix",
+   "status": 500,
+   "body": ""
+  },
+  {
+   "api": "GET /api/overlay/bootstrap",
+   "status": 500,
+   "body": ""
+  },
+  {
+   "api": "GET /api/augments/synergy?id=ARAM_TankEngine",
+   "status": 200,
+   "body": "{\"available\":false,\"reason\":\"population-mismatch\"}"
+  }
+ ],
+ "oldPathsChecked": 0,
+ "verdict": "pass"
+}
+  hit: http://localhost:3102/ ['fingerprint "titan\'s resolve" 47.7', "fingerprint 'mad scientist' 57.7", "fingerprint 'skilled sniper' 53.0"]
+  hit: http://localhost:3102/augments ['fingerprint "titan\'s resolve" 14.8', "fingerprint 'apex inventor' 14.3", "fingerprint 'back to basics' 27.7"]
+  hit: http://localhost:3102/ja ["fingerprint '巨人の誓い' 47.7", "fingerprint '狂気の化学者' 57.7", "fingerprint '腕利きスナイパー' 53.0"]
+  hit: http://localhost:3102/ja/augments ["fingerprint '巨人の誓い' 14.8", "fingerprint '至高の発明家' 14.3", "fingerprint '初志貫徹' 27.7"]
+  hit: http://localhost:3102/ko ["fingerprint '거인의 결의' 47.7", "fingerprint '미친 과학자' 57.7", "fingerprint '노련한 저격수' 53.0"]
+  hit: http://localhost:3102/ko/augments ["fingerprint '거인의 결의' 14.8", "fingerprint '최첨단 발명가' 14.3", "fingerprint '기본으로 돌아가기' 27.7"]
+  hit: http://localhost:3102/zh-CN ["fingerprint '泰坦的坚决' 47.7", "fingerprint '科学狂人' 57.7", "fingerprint '老练狙神' 53.0"]
+  hit: http://localhost:3102/zh-CN/augments ["fingerprint '泰坦的坚决' 14.8", "fingerprint '尖端发明家' 14.3", "fingerprint '回归基本功' 27.7"]
+  hit: http://localhost:3102/zh-TW ["fingerprint '泰坦的決意' 47.7", "fingerprint '瘋狂科學家' 57.7", "fingerprint '老練狙擊手' 53.0"]
+  hit: http://localhost:3102/zh-TW/augments ["fingerprint '泰坦的決意' 14.8", "fingerprint '頂尖發明家' 14.3", "fingerprint '基本功夫' 27.7"]

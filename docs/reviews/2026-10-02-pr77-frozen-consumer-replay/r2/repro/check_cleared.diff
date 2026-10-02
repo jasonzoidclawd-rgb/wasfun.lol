@@ -1,0 +1,76 @@
+--- repro/check_cleared.py	2026-10-02 00:59:40
++++ r2/repro/check_cleared.py	2026-10-02 16:45:21
+@@ -1,11 +1,15 @@
+ #!/usr/bin/env python3
+-"""Section 23 gate: are the proof run's four confirmed blockers cleared over the fixed replay?
++"""Section 23 gate, round 2: are the proof run's four confirmed blockers cleared over the round-2 replay?
+ 
+-Reads the fixed candidate (json + gzip only) and repro/cleared-report.json (the fixed site functions' output,
+-written by repro-cleared.test.ts.txt), decides each blocker the way reconciliation/reproductions.json of the
+-2026-10-01 proof packet confirmed it, writes repro/cleared.json, and exits 1 unless all four are cleared.
++Round 1's repro/check_cleared.py with three changes, each stricter (diff: r2/repro/check_cleared.diff):
++- herdr:B1 compares each value the page receives with every outcome field of the champion's own feed row,
++  generatedAt and minimumGames included (round 2 added those two to the value; round 1's exact comparison did not
++  expect them, so the unchanged tool calls B1 open on shape alone: r2/repro/original-cleared-r1tool.log);
++- astraHigh:A1 also requires the accessor's winRateGeneratedAt and winRateMinimumGames to equal the feed row's;
++- astraHigh:A2 requires wins/games to reproduce each snapshot WR within half a unit in its last published place
++  (round 2's tolerance), not 0.06 points.
+ 
+-    python3 check_cleared.py <fixed candidate> <fixed/sha256.txt> <repro/cleared-report.json> <out.json>
++    python3 check_cleared.py <candidate> <sha256.txt> <cleared-report.json> <out.json>
+ """
+ 
+ import gzip
+@@ -14,6 +18,14 @@
+ import sys
+ from pathlib import Path
+ 
++
++def tolerance(win_rate: float) -> float:
++    """Half a unit in the last place of the WR's shortest form, at two places at least, plus float slack."""
++    digits, _, exponent = repr(float(win_rate)).partition("e")
++    places = max(0, len(digits.partition(".")[2]) - int(exponent or 0))
++    return 0.5 * 10 ** -max(2, places) + 1e-9
++
++
+ EVIDENCE = ("wins", "games", "population", "winRatePopulation", "winRatePatch", "winRateDate",
+             "winRateGeneratedAt", "winRateMinimumGames")
+ PROVENANCE = ("winRatePopulation", "winRatePatch", "winRateDate")
+@@ -38,7 +50,7 @@
+     "accessorKeys": acc["accessorKeys"],
+ }
+ a1_ok = (syn["listedRows"] == 0 and cited["zilean"]["synergy"] == {"available": False, "reason": "population-mismatch"}
+-         and all(row.get(k) == feed_row.get(k) for k in ("winRate", "wins", "games", *PROVENANCE))
++         and all(row.get(k) == feed_row.get(k) for k in ("winRate", "wins", "games", *PROVENANCE, "winRateGeneratedAt", "winRateMinimumGames"))
+          and row.get("appearancePopulation") == feed_row.get("population") and "population" not in acc["accessorKeys"])
+ 
+ # B2: no significance claim at all, while the pre-fix method still lists its 355 rows from the same feeds
+@@ -49,7 +61,12 @@
+ 
+ # B1: every value the champion page receives is that champion's own pair WR or nothing, never the global one
+ page = report["championPage"]
+-own = [r for r in page["rows"] if all(r["shown"][c] == {"scope": "champion", "value": r["pairWr"][c], **{k: r["shown"][c][k] for k in ("wins", "games", "population", "patch", "date")}} for c in page["champions"])]
++feed = json.loads((cand / "champion-build-feed.json").read_text(encoding="utf-8"))
++pair = lambda c, aid: next(a for a in feed["champions"][c]["augments"] if a.get("augmentId") == aid)
++expected = lambda p: {"scope": "champion", "value": p["winRate"], "wins": p.get("wins"), "games": p.get("games"),
++                      "population": p.get("winRatePopulation"), "patch": p.get("winRatePatch"), "date": p.get("winRateDate"),
++                      "generatedAt": p.get("winRateGeneratedAt"), "minimumGames": p.get("winRateMinimumGames")}
++own = [r for r in page["rows"] if all(r["shown"][c] == expected(pair(c, r["augmentId"])) for c in page["champions"])]
+ global_shown = sum(1 for r in page["rows"] for c in page["champions"] if r["shown"][c].get("value") == r["global"] and r["pairWr"][c] != r["global"])
+ b1 = {"sharedLiveAugments": page["sharedLiveAugmentsMeasuredOnAllFive"], "shownAsEachChampionsOwn": len(own),
+       "shownEqualToGlobalWhereThePairDiffers": global_shown, "scopesOverEveryChampionAndLiveAugment": page["everyChampionEveryLiveAugmentScopes"]}
+@@ -57,13 +74,12 @@
+          and "global" not in page["everyChampionEveryLiveAugmentScopes"])
+ 
+ # A2: the champion snapshot keeps every measured WR's wins/games and every outcome field its source row has
+-feed = json.loads((cand / "champion-build-feed.json").read_text(encoding="utf-8"))
+ snap = json.loads(gzip.decompress((cand / "stats-snapshots" / feed["dataDate"] / "champion-build-feed.json.gz").read_bytes()))
+ src = {(s, r["sourceSlug"]): r for s, c in feed["champions"].items() for r in c["augments"]}
+ rows = {(s, r["sourceSlug"]): r for s, c in snap["champions"].items() for r in c["augments"]}
+ measured = {k: r for k, r in rows.items() if r.get("winRate") is not None}
+ backed = [r for r in measured.values() if type(r.get("wins")) is int and type(r.get("games")) is int and r["games"] > 0
+-          and 0 <= r["wins"] <= r["games"] and abs(100 * r["wins"] / r["games"] - r["winRate"]) <= 0.06]
++          and 0 <= r["wins"] <= r["games"] and abs(100 * r["wins"] / r["games"] - r["winRate"]) <= tolerance(r["winRate"])]
+ lost = {f: sum(1 for k, r in src.items() if f in r and rows.get(k, {}).get(f, object()) != r[f]) for f in ("winRate", *EVIDENCE)}
+ no_prov = lambda rs: sum(1 for r in rs if r.get("winRate") is not None and not set(PROVENANCE) <= r.keys())
+ stats = json.loads((cand / "augment-stats-feed.json").read_text(encoding="utf-8"))

@@ -1,0 +1,199 @@
+{
+  "verdict": "FAIL",
+  "reasons": [
+    "5 confirmed blockers",
+    "astraHigh is FAIL",
+    "herdr is FAIL"
+  ],
+  "freezeDigest": "885b3dc2d3bf32d7e99564e0c80119fad199ebccf5e2f3a2d697f9fe9216b468",
+  "verdicts": {
+    "verifier": "PASS",
+    "astraHigh": "FAIL",
+    "herdr": "FAIL",
+    "reconciliation": "FAIL"
+  },
+  "reviews": {
+    "astraHigh": "b7fbd9eda3bc864de660f6ec4bfd82885f2d7a841b4b44de53f691398c7d6290",
+    "herdr": "21f2efa52a3997dd8370951907ff57bab93ab19bd8639f13f00c0ec37380dfb2"
+  },
+  "herdrBlind": true,
+  "invalidReviews": [],
+  "agreed": {
+    "Q1": "ok",
+    "Q2": "ok",
+    "Q3": "ok",
+    "Q4": "ok",
+    "Q6": "ok",
+    "Q7": "ok",
+    "Q8": "ok",
+    "Q9": "ok",
+    "Q10": "risk",
+    "Q12": "ok",
+    "Q15": "ok",
+    "Q16": "ok",
+    "Q17": "risk",
+    "Q18": "blocker",
+    "Q19": "ok",
+    "Q20": "ok"
+  },
+  "astraOnly": [
+    {
+      "ref": "Q5",
+      "status": "blocker",
+      "other": "ok",
+      "disposition": "confirmed"
+    },
+    {
+      "ref": "Q11",
+      "status": "risk",
+      "other": "ok",
+      "disposition": "residual"
+    },
+    {
+      "ref": "Q13",
+      "status": "risk",
+      "other": "ok",
+      "disposition": "residual"
+    },
+    {
+      "ref": "Q14",
+      "status": "blocker",
+      "other": "risk",
+      "disposition": "confirmed"
+    }
+  ],
+  "herdrOnly": [
+    {
+      "ref": "Q14",
+      "status": "risk",
+      "other": "blocker",
+      "disposition": "residual"
+    },
+    {
+      "ref": "H2",
+      "status": "blocker",
+      "other": null,
+      "disposition": "confirmed"
+    },
+    {
+      "ref": "H4",
+      "status": "risk",
+      "other": null,
+      "disposition": "residual"
+    },
+    {
+      "ref": "H5",
+      "status": "blocker",
+      "other": null,
+      "disposition": "confirmed"
+    },
+    {
+      "ref": "H10",
+      "status": "blocker",
+      "other": null,
+      "disposition": "confirmed"
+    }
+  ],
+  "contradictions": [
+    {
+      "ref": "Q5",
+      "astraHigh": "blocker",
+      "herdr": "ok"
+    }
+  ],
+  "confirmedBlockers": [
+    {
+      "how": "both reviewers",
+      "refs": [
+        "Q18"
+      ],
+      "claims": {
+        "astraHigh": [
+          "Production consumers discard outcome provenance and assert significant synergy across incompatible populations and outcome periods."
+        ],
+        "herdr": [
+          "Promotion enables statistically unsupported cross-population synergy significance."
+        ]
+      }
+    },
+    {
+      "reviewer": "astraHigh",
+      "id": "A1",
+      "refs": [
+        "Q14",
+        "Q18"
+      ],
+      "claim": "Production consumers discard outcome provenance and assert significant synergy across incompatible populations and outcome periods.",
+      "reproduction": {
+        "command": "cp repro-reviewer-blockers.test.ts <worktree at 6e6b4a6>/src/lib/__tests__/ && PROOF=<run>/proof FREEZE=<run>/freeze.json REPRO_OUT=repro-report.json npx vitest run src/lib/__tests__/repro-reviewer-blockers.test.ts",
+        "result": "confirmed",
+        "evidence": "The repo's computeSynergy over the frozen candidate (both feeds' sha256 checked against freeze.json first): 195 augments testable, 355 champion rows listed as synergy. Every one compares a pair WR from ['aramgg-client-upload/WORLD'] with an all-champion WR from ['tencent/CN']; pair game patches {'26.19': 335, '26.18': 20}. broadcast-stats.ts computeSynergy gates on semantics and games only (no population or outcome-patch check); messages/en.json bc.synNote: 'Listed when the gap is at least 2 points and significant at 95% confidence'. Zilean + ARAM_MountainSoul: 236/416 = 56.73 (aramgg-client-upload/WORLD, game patch 26.18, 2026-09-21) against 47.92 (tencent/CN): z 3.5969 >= criticalZ 3.3438 over 121 tested champions, listed: True. buildChampionAugmentPairStats(annie), sourceSlug 1002 (ARAM_ApexInventor): output keys ['appearanceRate', 'augmentId', 'games', 'name', 'population', 'rarity', 'sourceKey', 'sourceSlug', 'winRate', 'wins'], no winRatePopulation/winRatePatch/winRateDate; it reports population tencent/CN under patch 26.19 for a WR measured in aramgg-client-upload/WORLD, game patch 26.18, 2026-09-21."
+      },
+      "how": "mechanical reproduction"
+    },
+    {
+      "reviewer": "astraHigh",
+      "id": "A2",
+      "refs": [
+        "Q5",
+        "Q14"
+      ],
+      "claim": "The frozen champion snapshot retains measured WR while deleting every row's wins, games, and outcome provenance.",
+      "reproduction": {
+        "command": "python3: sha256 of proof/candidate/stats-snapshots/2026-09-26/champion-build-feed.json.gz == freeze.json; gunzip; count measured rows (winRate not null) without wins/games and without winRatePopulation/winRatePatch/winRateDate; compare the main feed; sed -n '47,53p' scripts/stats_snapshots.py",
+        "result": "confirmed",
+        "evidence": "snapshot sha256 matches freeze.json: True; snapshot measured rows: 20082; snapshot measured rows without wins or games: 20082; snapshot measured rows without winRatePopulation/winRatePatch/winRateDate: 20082; snapshot row keys: ['appearanceRate', 'augmentId', 'listPosition', 'rarity', 'sourceSlug', 'winRate']; snapshot semantics: \"champion-specific\" sampleSize: \"per-row games\"; main feed measured rows: 20082 with integer wins and games > 0: 20082. Cause: stats_snapshots.slim() keeps only rarity, sourceSlug, augmentId, listPosition, appearanceRate, winRate per pair (unchanged from main c6e62fc). The snapshot is one of the four files §13 promotes, so it carries 20,082 measured champion+augment WRs without their wins and games (§5: reject partial triplets). The verifier checked only that each snapshot equals slim(feed). No page reads the champion snapshot today (broadcast-stats.ts reads only the augment snapshot)."
+      },
+      "how": "mechanical reproduction"
+    },
+    {
+      "reviewer": "herdr",
+      "id": "B1",
+      "refs": [
+        "H10"
+      ],
+      "claim": "Champion-specific rankings retain an unlabeled global WR percentage.",
+      "reproduction": {
+        "command": "cp repro-reviewer-blockers.test.ts <worktree at 6e6b4a6>/src/lib/__tests__/ && PROOF=<run>/proof FREEZE=<run>/freeze.json REPRO_OUT=repro-report.json npx vitest run src/lib/__tests__/repro-reviewer-blockers.test.ts ; rg -n 'byId.get\\(aug.augmentId\\)|all-champion win rate|winRate.toFixed' 'src/app/[locale]/champions/[slug]/page.tsx'",
+        "result": "confirmed",
+        "evidence": "page.tsx:715 passes augmentStats.byId.get(aug.augmentId).wr to AugmentRow (its prop is documented 'all-champion win rate', :762); :830-832 print it as a bare percentage under the heading 'Augments — Ranked for this champion' (en oracleRanked). Over the frozen candidate, for the 29 live augments measured on all of yasuo, jinx, lux, leona, yuumi: pair WRs differ on 29, and the value the page receives equals none of the five pair WRs on 29 of 29 (e.g. ARAM_ApexInventor: 49.74 on every page; pairs 49.83, 46.88, 43.4, 48.21, 47.35). The section is member-gated and needs Supabase to render, so this is the server value the page receives, not a member screenshot."
+      },
+      "how": "mechanical reproduction"
+    },
+    {
+      "reviewer": "herdr",
+      "id": "B2",
+      "refs": [
+        "Q18",
+        "H2",
+        "H5"
+      ],
+      "claim": "Promotion enables statistically unsupported cross-population synergy significance.",
+      "reproduction": {
+        "command": "cp repro-reviewer-blockers.test.ts <worktree at 6e6b4a6>/src/lib/__tests__/ && PROOF=<run>/proof FREEZE=<run>/freeze.json REPRO_OUT=repro-report.json npx vitest run src/lib/__tests__/repro-reviewer-blockers.test.ts",
+        "result": "confirmed",
+        "evidence": "The repo's computeSynergy over the frozen candidate (both feeds' sha256 checked against freeze.json first): 195 augments testable, 355 champion rows listed as synergy. Every one compares a pair WR from ['aramgg-client-upload/WORLD'] with an all-champion WR from ['tencent/CN']; pair game patches {'26.19': 335, '26.18': 20}. broadcast-stats.ts computeSynergy gates on semantics and games only (no population or outcome-patch check); messages/en.json bc.synNote: 'Listed when the gap is at least 2 points and significant at 95% confidence'. Twisted Fate + Echo Cast (Ability_SelfAOE_DoubleCast, sourceSlug 2062): 8504/12105 = 70.25 (aramgg-client-upload/WORLD, game patch 26.19, 2026-09-30) against 51.98 (tencent/CN, no published counts): lift +18.27, z 40.23 >= criticalZ 3.045 over 43 tested champions, listed: True."
+      },
+      "how": "mechanical reproduction"
+    }
+  ],
+  "rejected": [],
+  "unresolved": [],
+  "finalGate": {
+    "verifier PASS": true,
+    "173 production champions": true,
+    "173 mapped": true,
+    "0 missing": true,
+    "0 duplicate champion ids": true,
+    "0 duplicate pairs": true,
+    "0 unreviewed identities": true,
+    "0 partial triplets": true,
+    "0 measured zero-game rows": true,
+    "0 arithmetic mismatches": true,
+    "0 validator errors": true,
+    "semantics champion-specific": true,
+    "one release": true,
+    "one provider": true
+  },
+  "validatorErrors": 0
+}

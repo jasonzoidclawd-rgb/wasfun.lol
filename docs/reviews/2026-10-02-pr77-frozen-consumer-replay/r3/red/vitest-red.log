@@ -1,0 +1,147 @@
+HEAD 40dd28a1b19cf367b1c2c04212bb69edd4cdddfe (test 40dd28a over code 50f3575)
+cmd: ARAMGG_CANDIDATE=$W/.frozen-fixed-r2 npx vitest run src/lib/__tests__/aramgg-synergy-provenance.test.ts --reporter=verbose
+
+
+ RUN  v4.1.5 ~/Desktop/mayhem-oracle-worktrees/wasfun-aramgg-frozen-fix
+
+ ✓ src/lib/__tests__/aramgg-synergy-provenance.test.ts > synergy compares like with like or not at all > makes no claim from a WORLD pair WR against a Tencent CN all-champion WR (the frozen blocker) 1ms
+ ✓ src/lib/__tests__/aramgg-synergy-provenance.test.ts > synergy compares like with like or not at all > makes no claim from another patch's pair WR 0ms
+ ✓ src/lib/__tests__/aramgg-synergy-provenance.test.ts > synergy compares like with like or not at all > never treats unknown provenance as equal 0ms
+ ✓ src/lib/__tests__/aramgg-synergy-provenance.test.ts > synergy compares like with like or not at all > never treats a population with an unstated part as known, even when both sides state the same one 0ms
+ ✓ src/lib/__tests__/aramgg-synergy-provenance.test.ts > synergy compares like with like or not at all > knows a population only as a stated source and a stated region: a missing, blank, extra or 'unstated' part is unknown 0ms
+ × src/lib/__tests__/aramgg-synergy-provenance.test.ts > synergy compares like with like or not at all > knows a patch only as a patch: a blank, a sentinel or a malformed one is unknown, even when both sides state the same one 3ms
+   →   /  : expected { Object (available, rows) } to deeply equal { available: false, …(1) }
+ ✓ src/lib/__tests__/aramgg-synergy-provenance.test.ts > synergy compares like with like or not at all > makes no claim against a baseline without its own game count 0ms
+ × src/lib/__tests__/aramgg-synergy-provenance.test.ts > synergy compares like with like or not at all > takes only a whole number of games, more than none, as the baseline's game count 1ms
+   → 0.5: expected { Object (available, rows) } to deeply equal { available: false, …(1) }
+ ✓ src/lib/__tests__/aramgg-synergy-provenance.test.ts > synergy compares like with like or not at all > tests a comparable pair, and only comparable pairs, with the existing method 0ms
+ ✓ src/lib/__tests__/aramgg-synergy-provenance.test.ts > synergy compares like with like or not at all > keeps the evidence behind every WR it lists: counts that reproduce it, and what it measured 0ms
+ ✓ src/lib/__tests__/aramgg-synergy-provenance.test.ts > synergy compares like with like or not at all > tests no pair whose counts do not reproduce its WR 0ms
+ ✓ src/lib/__tests__/aramgg-synergy-provenance.test.ts > synergy compares like with like or not at all > tests no pair whose counts reproduce its WR only roughly: a rate is exact to half a unit in the last place published 0ms
+ × src/lib/__tests__/aramgg-synergy-provenance.test.ts > the member synergy API makes no claim the consumer refuses > answers members that there is nothing to compare when both outcome patches are the same non-patch 2ms
+   →  : expected { available: true, member: true, …(2) } to deeply equal { available: false, …(1) }
+ ✓ src/lib/__tests__/aramgg-synergy-provenance.test.ts > the member synergy API makes no claim the consumer refuses > lists a comparable pair and refuses another patch's (controls) 0ms
+ ✓ src/lib/__tests__/aramgg-synergy-provenance.test.ts > the all-champion stat says what its WR measured > keeps the row's WR population, the feed's patch and date, and the row's own game count 0ms
+ ✓ src/lib/__tests__/aramgg-synergy-provenance.test.ts > over the frozen 16.19.2 candidate > lists no unsupported synergy: every measured pair is WORLD, every baseline Tencent CN 132ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/__tests__/aramgg-synergy-provenance.test.ts > synergy compares like with like or not at all > knows a patch only as a patch: a blank, a sentinel or a malformed one is unknown, even when both sides state the same one
+AssertionError:   /  : expected { Object (available, rows) } to deeply equal { available: false, …(1) }
+
+- Expected
++ Received
+
+  {
+-   "available": false,
+-   "reason": "missing-outcome-provenance",
++   "available": true,
++   "rows": [
++     {
++       "date": "2026-09-30",
++       "games": 5000,
++       "generatedAt": "2026-09-30T16:48:05.608Z",
++       "lift": 10,
++       "minimumGames": 255,
++       "patch": " ",
++       "population": "aramgg-client-upload/WORLD",
++       "slug": "yasuo",
++       "wins": 3000,
++       "wr": 60,
++     },
++   ],
+  }
+
+ ❯ src/lib/__tests__/aramgg-synergy-provenance.test.ts:91:12
+     89|       for (const [own, base] of [[patch, patch], [patch, "26.19"], ["2…
+     90|         expect(computeSynergy(feed({ yasuo: pair({ winRatePatch: own }…
+     91|           .toEqual({ available: false, reason: "missing-outcome-proven…
+       |            ^
+     92|       }
+     93|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/lib/__tests__/aramgg-synergy-provenance.test.ts > synergy compares like with like or not at all > takes only a whole number of games, more than none, as the baseline's game count
+AssertionError: 0.5: expected { Object (available, rows) } to deeply equal { available: false, …(1) }
+
+- Expected
++ Received
+
+  {
+-   "available": false,
+-   "reason": "baseline-without-denominator",
++   "available": true,
++   "rows": [
++     {
++       "date": "2026-09-30",
++       "games": 5000,
++       "generatedAt": "2026-09-30T16:48:05.608Z",
++       "lift": 10,
++       "minimumGames": 255,
++       "patch": "26.19",
++       "population": "aramgg-client-upload/WORLD",
++       "slug": "yasuo",
++       "wins": 3000,
++       "wr": 60,
++     },
++   ],
+  }
+
+ ❯ src/lib/__tests__/aramgg-synergy-provenance.test.ts:110:10
+    108|     for (const games of [0, -400_000, 0.5, 400_000.5, Number.NaN, Numb…
+    109|       expect(computeSynergy(feed({ yasuo: pair() }) as never, "A", bas…
+    110|         .toEqual({ available: false, reason: "baseline-without-denomin…
+       |          ^
+    111|     }
+    112|     expect(computeSynergy(feed({ yasuo: pair() }) as never, "A", basel…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/lib/__tests__/aramgg-synergy-provenance.test.ts > the member synergy API makes no claim the consumer refuses > answers members that there is nothing to compare when both outcome patches are the same non-patch
+AssertionError:  : expected { available: true, member: true, …(2) } to deeply equal { available: false, …(1) }
+
+- Expected
++ Received
+
+  {
+-   "available": false,
+-   "reason": "missing-outcome-provenance",
++   "available": true,
++   "count": 1,
++   "member": true,
++   "rows": [
++     {
++       "date": "2026-09-30",
++       "games": 5000,
++       "generatedAt": "2026-09-30T16:48:05.608Z",
++       "icon": "/yasuo.png",
++       "lift": 10,
++       "minimumGames": 255,
++       "name": "Yasuo",
++       "patch": " ",
++       "population": "aramgg-client-upload/WORLD",
++       "slug": "yasuo",
++       "wins": 3000,
++       "wr": 60,
++     },
++   ],
+  }
+
+ ❯ src/lib/__tests__/aramgg-synergy-provenance.test.ts:176:46
+    174|   it("answers members that there is nothing to compare when both outco…
+    175|     for (const patch of [" ", "unstated", "v26.19"]) {
+    176|       expect(await ask(patch, patch), patch).toEqual({ available: fals…
+       |                                              ^
+    177|     }
+    178|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 13 passed (16)
+   Start at  00:22:56
+   Duration  319ms (transform 37ms, setup 0ms, import 96ms, tests 141ms, environment 0ms)
+
+exit 1

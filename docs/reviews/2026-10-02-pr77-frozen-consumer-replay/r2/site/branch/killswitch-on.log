@@ -1,0 +1,51 @@
+{
+ "fetched": {
+  "pages": 7235,
+  "apiAndData": 17,
+  "scripts": 27
+ },
+ "statsApis": [
+  {
+   "api": "POST /api/decision/evaluate",
+   "status": 500,
+   "body": ""
+  },
+  {
+   "api": "POST /api/decision/champion-matrix",
+   "status": 500,
+   "body": ""
+  },
+  {
+   "api": "GET /api/overlay/bootstrap",
+   "status": 500,
+   "body": ""
+  },
+  {
+   "api": "GET /api/augments/synergy?id=ARAM_TankEngine",
+   "status": 200,
+   "body": "{\"available\":false,\"reason\":\"no-champion-rates\"}"
+  }
+ ],
+ "oldPathsChecked": 0,
+ "verdict": "pass"
+}
+  hit: http://localhost:4312/ ["fingerprint 'tooth fairy' 58.7", "fingerprint 'mad scientist' 57.7", "fingerprint 'skilled sniper' 53.0"]
+  hit: http://localhost:4312/augments ["fingerprint 'transmute: prismatic' 64.5", "fingerprint 'shrink engine' 56.9", "fingerprint 'recursion' 60.3"]
+  hit: http://localhost:4312/augments/adapt ['grade letter chip', "fingerprint 'adapt' 44.1"]
+  hit: http://localhost:4312/augments/all-for-you ['grade letter chip', "fingerprint 'all for you' 3.6"]
+  hit: http://localhost:4312/augments/apex-inventor ['grade letter chip', "fingerprint 'apex inventor' 14.3"]
+  hit: http://localhost:4312/augments/archmage ['grade letter chip', "fingerprint 'archmage' 33.9", "fingerprint 'archmage' 33.9"]
+  hit: http://localhost:4312/augments/back-to-basics ['grade letter chip', "fingerprint 'back to basics' 28.2"]
+  hit: http://localhost:4312/augments/big-brain ['grade letter chip', "fingerprint 'big brain' 10.9"]
+  hit: http://localhost:4312/augments/biggest-snowball-ever ['grade letter chip', "fingerprint 'biggest snowball ever' 23.2"]
+  hit: http://localhost:4312/augments/blade-waltz ['grade letter chip', "fingerprint 'blade waltz' 10.1"]
+  hit: http://localhost:4312/augments/blunt-force ['grade letter chip', "fingerprint 'blunt force' 47.1"]
+  hit: http://localhost:4312/augments/bonk ['grade letter chip', "fingerprint 'bonk!' 10.2"]
+  hit: http://localhost:4312/augments/bread-and-butter ['grade letter chip', "fingerprint 'bread and butter' 29.6"]
+  hit: http://localhost:4312/augments/bread-and-cheese ['grade letter chip', "fingerprint 'bread and cheese' 23.6"]
+  hit: http://localhost:4312/augments/bread-and-jam ['grade letter chip', "fingerprint 'bread and jam' 20.2"]
+  hit: http://localhost:4312/augments/cant-touch-this ['grade letter chip', 'fingerprint "can\'t touch this" 11.7']
+  hit: http://localhost:4312/augments/celestial-body ['grade letter chip', "fingerprint 'celestial body' 27.5"]
+  hit: http://localhost:4312/augments/chain-reaction ['grade letter chip', "fingerprint 'chain reaction' 46.8"]
+  hit: http://localhost:4312/augments/circle-of-death ['grade letter chip', "fingerprint 'circle of death' 52.8"]
+  hit: http://localhost:4312/augments/courage-of-the-colossus ['grade letter chip', "fingerprint 'courage of the colossus' 50.1"]

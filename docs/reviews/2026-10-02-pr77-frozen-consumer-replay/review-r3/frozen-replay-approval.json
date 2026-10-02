@@ -1,0 +1,101 @@
+{
+ "artifact": "frozen-replay-approval",
+ "meaning": "the three frozen consumer defects passed the full verifier/reviewer gate",
+ "doesNotMean": [
+  "production rollout approved",
+  "this candidate may be promoted",
+  "the remaining production and model decisions are resolved"
+ ],
+ "productionRolloutApproved": false,
+ "promotable": false,
+ "promotionNote": "not an approval record for fetch_aramgg_stats.py --promote-candidate: no `verdicts`, no `files`; promotion refuses it at its first check. Do not feed it into production promotion.",
+ "release": "16.19.2",
+ "paidRun": "36798238905",
+ "implementation": {
+  "branch": "fix/aramgg-frozen-consumers",
+  "sha": "96fe62ccf853a4fa7da4bf8a0a5d3ba4e3ae684a"
+ },
+ "round": 3,
+ "round1": {
+  "freezeDigest": "152323ed82a3a42f4e0bb700c5ea4d187c0fffb086d0ca0c719b684bd65a0c04",
+  "reconciliation": "FAIL",
+  "confirmedBlockers": 8
+ },
+ "round2": {
+  "freezeDigest": "4fe4dbf89d4c8a122ef8a71c7bb38d97f0afc2a7af703407f0e087b7c79296e1",
+  "reconciliation": "FAIL",
+  "confirmedBlockers": 1
+ },
+ "freezeDigest": "cf877bd307ecd1a0d76bc09f00c80deb0e27a86bc87886a415a7fc6fe9ebb2fb",
+ "reviewHashes": {
+  "astraHigh": "3683bc2c55b604d662718cb6482eb734b0633105e6dbf31e636c6a987062963c",
+  "herdr": "062e2ee609ce360a1141641d29c90d9e413276dc922bfd20eaf054e8f9cc271e"
+ },
+ "reviewedCandidateSha256": {
+  "augment-stats-feed.json": "80804590b1eec68b9f52b0bd64a0ce198953086cf5bbdc1b7cb591b3ffa3bc81",
+  "champion-build-feed.json": "e3c152d3528324f7d44462ae140ec75a4c0f4cda78e6761a29087143539e7a16",
+  "stats-snapshots/2026-09-26/augment-stats-feed.json.gz": "29ead775fee0b92536b0097cfdd6fed4d249f619b8b637838ffe52127180234c",
+  "stats-snapshots/2026-09-26/champion-build-feed.json.gz": "5cb63789d9ba45ba8b2215e90aea4073d9dce4d52488b108b2f28118b1922105"
+ },
+ "gate": {
+  "deterministicVerifier": "PASS",
+  "originalBlockers": {
+   "astraHigh:A1": "cleared",
+   "herdr:B2": "cleared",
+   "herdr:B1": "cleared",
+   "astraHigh:A2": "cleared"
+  },
+  "round1Blockers": {
+   "Q3": "cleared",
+   "Q4": "cleared",
+   "Q16": "cleared",
+   "Q19": "cleared",
+   "astraHigh:A2": "cleared",
+   "astraHigh:A3": "cleared",
+   "astraHigh:A5": "cleared",
+   "herdr:B1": "cleared"
+  },
+  "round2Blockers": {
+   "astraHigh:A1": "cleared"
+  },
+  "astraHigh": "PASS",
+  "herdr": "PASS",
+  "reconciliation": "PASS",
+  "confirmedBlockers": 0,
+  "unresolvedContradictions": 0,
+  "herdrBlind": true,
+  "finalGate": {
+   "bundle unchanged since the freeze": true,
+   "verifier reran: exit 0, verdict PASS": true,
+   "rerun output identical to the frozen bundle's": true,
+   "every required check PASS": true,
+   "173 expected": true,
+   "173 mapped": true,
+   "0 missing": true,
+   "0 duplicate champion IDs": true,
+   "0 duplicate champion+augment pairs": true,
+   "0 partial WR triplets": true,
+   "0 arithmetic mismatches": true,
+   "0 measured zero-game rows": true,
+   "0 unreviewed identities": true,
+   "champion-specific semantics intact": true,
+   "provider release = 16.19.2": true,
+   "pair measurements unchanged": true,
+   "snapshot completeness PASS": true
+  }
+ },
+ "defects": {
+  "synergy provenance": "CLEARED",
+  "champion pair WR display": "CLEARED",
+  "snapshot denominator/provenance": "CLEARED"
+ },
+ "thisRound": {
+  "aramggRequests": 0,
+  "creditsSpent": 0,
+  "productionChanges": 0,
+  "pr77Merged": false,
+  "aramggLane": "off",
+  "how": "replays and verifier runs read the frozen archive only, with ARAMGG_DATA_API_KEY and WASFUN_ARAMGG_LANE unset and network denied by sandbox-exec (r3/fixed/sandbox-control.log); no file under data/ or public/data/ changed on the branch (r3/diff/whole.stat)"
+ },
+ "generatedAt": "2026-10-02T21:16:09Z"
+}

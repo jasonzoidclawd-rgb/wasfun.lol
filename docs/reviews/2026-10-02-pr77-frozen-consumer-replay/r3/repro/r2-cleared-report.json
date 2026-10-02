@@ -1,0 +1,111 @@
+{
+ "unknownEqual": [
+  {
+   "patch": " ",
+   "parsePatch": null,
+   "synergy": {
+    "available": false,
+    "reason": "missing-outcome-provenance"
+   }
+  },
+  {
+   "patch": "unstated",
+   "parsePatch": null,
+   "synergy": {
+    "available": false,
+    "reason": "missing-outcome-provenance"
+   }
+  },
+  {
+   "patch": "UNSTATED",
+   "parsePatch": null,
+   "synergy": {
+    "available": false,
+    "reason": "missing-outcome-provenance"
+   }
+  },
+  {
+   "patch": "   ",
+   "parsePatch": null,
+   "synergy": {
+    "available": false,
+    "reason": "missing-outcome-provenance"
+   }
+  },
+  {
+   "patch": "n/a",
+   "parsePatch": null,
+   "synergy": {
+    "available": false,
+    "reason": "missing-outcome-provenance"
+   }
+  },
+  {
+   "patch": "26",
+   "parsePatch": null,
+   "synergy": {
+    "available": false,
+    "reason": "missing-outcome-provenance"
+   }
+  },
+  {
+   "patch": "26.19 ",
+   "parsePatch": null,
+   "synergy": {
+    "available": false,
+    "reason": "missing-outcome-provenance"
+   }
+  },
+  {
+   "patch": "v26.19",
+   "parsePatch": null,
+   "synergy": {
+    "available": false,
+    "reason": "missing-outcome-provenance"
+   }
+  }
+ ],
+ "unknownEqualAvailable": [],
+ "memberApiForUnstated": {
+  "status": 200,
+  "body": {
+   "available": false,
+   "reason": "missing-outcome-provenance"
+  }
+ },
+ "controls": {
+  "known": {
+   "available": true,
+   "rows": [
+    {
+     "slug": "yasuo",
+     "wr": 60,
+     "lift": 10,
+     "wins": 3000,
+     "games": 5000,
+     "population": "aramgg-client-upload/WORLD",
+     "patch": "26.19",
+     "date": "2026-09-30",
+     "generatedAt": null,
+     "minimumGames": null
+    }
+   ]
+  },
+  "empty": {
+   "available": false,
+   "reason": "missing-outcome-provenance"
+  },
+  "absent": {
+   "available": false,
+   "reason": "missing-outcome-provenance"
+  },
+  "mismatch": {
+   "available": false,
+   "reason": "patch-mismatch"
+  },
+  "oneUnknown": {
+   "available": false,
+   "reason": "missing-outcome-provenance"
+  }
+ }
+}

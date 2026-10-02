@@ -1,0 +1,637 @@
+{
+ "candidate": {
+  "augment-stats-feed.json": {
+   "expected": "80804590b1eec68b9f52b0bd64a0ce198953086cf5bbdc1b7cb591b3ffa3bc81",
+   "actual": "80804590b1eec68b9f52b0bd64a0ce198953086cf5bbdc1b7cb591b3ffa3bc81"
+  },
+  "champion-build-feed.json": {
+   "expected": "e3c152d3528324f7d44462ae140ec75a4c0f4cda78e6761a29087143539e7a16",
+   "actual": "e3c152d3528324f7d44462ae140ec75a4c0f4cda78e6761a29087143539e7a16"
+  },
+  "stats-snapshots/2026-09-26/augment-stats-feed.json.gz": {
+   "expected": "29ead775fee0b92536b0097cfdd6fed4d249f619b8b637838ffe52127180234c",
+   "actual": "29ead775fee0b92536b0097cfdd6fed4d249f619b8b637838ffe52127180234c"
+  },
+  "stats-snapshots/2026-09-26/champion-build-feed.json.gz": {
+   "expected": "5cb63789d9ba45ba8b2215e90aea4073d9dce4d52488b108b2f28118b1922105",
+   "actual": "5cb63789d9ba45ba8b2215e90aea4073d9dce4d52488b108b2f28118b1922105"
+  }
+ },
+ "A2": {
+  "reproduced": {
+   "winRate": 60.059,
+   "wins": 3000,
+   "games": 5000,
+   "countsGive": 60,
+   "display": {
+    "scope": "champion",
+    "value": 60.059,
+    "wins": 3000,
+    "games": 5000,
+    "population": "aramgg-client-upload/WORLD",
+    "patch": "26.19",
+    "date": "2026-09-26"
+   },
+   "pagePrints": "60.1%",
+   "synergy": {
+    "available": true,
+    "rows": [
+     {
+      "slug": "yasuo",
+      "wr": 60.059,
+      "lift": 10.1,
+      "games": 5000
+     }
+    ]
+   }
+  },
+  "smallerError": {
+   "winRate": 60.004,
+   "wins": 3000,
+   "games": 5000,
+   "countsGive": 60,
+   "display": {
+    "scope": "champion",
+    "value": 60.004,
+    "wins": 3000,
+    "games": 5000,
+    "population": "aramgg-client-upload/WORLD",
+    "patch": "26.19",
+    "date": "2026-09-26"
+   },
+   "pagePrints": "60.0%",
+   "synergy": {
+    "available": true,
+    "rows": [
+     {
+      "slug": "yasuo",
+      "wr": 60.004,
+      "lift": 10,
+      "games": 5000
+     }
+    ]
+   }
+  },
+  "control": {
+   "winRate": 60,
+   "wins": 3000,
+   "games": 5000,
+   "countsGive": 60,
+   "display": {
+    "scope": "champion",
+    "value": 60,
+    "wins": 3000,
+    "games": 5000,
+    "population": "aramgg-client-upload/WORLD",
+    "patch": "26.19",
+    "date": "2026-09-26"
+   },
+   "pagePrints": "60.0%",
+   "synergy": {
+    "available": true,
+    "rows": [
+     {
+      "slug": "yasuo",
+      "wr": 60,
+      "lift": 10,
+      "games": 5000
+     }
+    ]
+   }
+  }
+ },
+ "A3": {
+  "reproduced": [
+   {
+    "population": "unstated/WORLD",
+    "synergy": {
+     "available": true,
+     "rows": [
+      {
+       "slug": "yasuo",
+       "wr": 60,
+       "lift": 10,
+       "games": 5000
+      }
+     ]
+    }
+   },
+   {
+    "population": "aramgg-client-upload/unstated",
+    "synergy": {
+     "available": true,
+     "rows": [
+      {
+       "slug": "yasuo",
+       "wr": 60,
+       "lift": 10,
+       "games": 5000
+      }
+     ]
+    }
+   },
+   {
+    "population": "unstated/unstated",
+    "synergy": {
+     "available": true,
+     "rows": [
+      {
+       "slug": "yasuo",
+       "wr": 60,
+       "lift": 10,
+       "games": 5000
+      }
+     ]
+    }
+   }
+  ],
+  "beyond": [
+   {
+    "population": "WORLD",
+    "synergy": {
+     "available": true,
+     "rows": [
+      {
+       "slug": "yasuo",
+       "wr": 60,
+       "lift": 10,
+       "games": 5000
+      }
+     ]
+    }
+   },
+   {
+    "population": "aramgg-client-upload",
+    "synergy": {
+     "available": true,
+     "rows": [
+      {
+       "slug": "yasuo",
+       "wr": 60,
+       "lift": 10,
+       "games": 5000
+      }
+     ]
+    }
+   },
+   {
+    "population": "aramgg-client-upload/WORLD/extra",
+    "synergy": {
+     "available": true,
+     "rows": [
+      {
+       "slug": "yasuo",
+       "wr": 60,
+       "lift": 10,
+       "games": 5000
+      }
+     ]
+    }
+   },
+   {
+    "population": " /WORLD",
+    "synergy": {
+     "available": true,
+     "rows": [
+      {
+       "slug": "yasuo",
+       "wr": 60,
+       "lift": 10,
+       "games": 5000
+      }
+     ]
+    }
+   },
+   {
+    "population": "aramgg-client-upload/ ",
+    "synergy": {
+     "available": true,
+     "rows": [
+      {
+       "slug": "yasuo",
+       "wr": 60,
+       "lift": 10,
+       "games": 5000
+      }
+     ]
+    }
+   },
+   {
+    "population": "UNSTATED/WORLD",
+    "synergy": {
+     "available": true,
+     "rows": [
+      {
+       "slug": "yasuo",
+       "wr": 60,
+       "lift": 10,
+       "games": 5000
+      }
+     ]
+    }
+   },
+   {
+    "population": "aramgg-client-upload/Unstated",
+    "synergy": {
+     "available": true,
+     "rows": [
+      {
+       "slug": "yasuo",
+       "wr": 60,
+       "lift": 10,
+       "games": 5000
+      }
+     ]
+    }
+   }
+  ],
+  "control": {
+   "population": "aramgg-client-upload/WORLD",
+   "synergy": {
+    "available": true,
+    "rows": [
+     {
+      "slug": "yasuo",
+      "wr": 60,
+      "lift": 10,
+      "games": 5000
+     }
+    ]
+   }
+  }
+ },
+ "B1": {
+  "input": {
+   "winRate": 60,
+   "wins": 3000,
+   "games": 5000,
+   "winRatePopulation": "aramgg-client-upload/WORLD",
+   "winRatePatch": "26.19",
+   "winRateDate": "2026-09-30",
+   "winRateGeneratedAt": "2026-09-30T16:48:05.608Z",
+   "winRateMinimumGames": 255
+  },
+  "synergy": {
+   "available": true,
+   "rows": [
+    {
+     "slug": "yasuo",
+     "wr": 60,
+     "lift": 10,
+     "games": 5000
+    }
+   ]
+  },
+  "memberApi": {
+   "status": 200,
+   "body": {
+    "available": true,
+    "member": true,
+    "count": 1,
+    "rows": [
+     {
+      "slug": "yasuo",
+      "wr": 60,
+      "lift": 10,
+      "games": 5000,
+      "name": "Yasuo",
+      "icon": "yasuo.png"
+     }
+    ]
+   }
+  },
+  "accessorRow": {
+   "sourceSlug": "A",
+   "augmentId": "A",
+   "sourceKey": null,
+   "name": null,
+   "rarity": null,
+   "appearancePopulation": null,
+   "winRate": 60,
+   "wins": 3000,
+   "games": 5000,
+   "winRatePopulation": "aramgg-client-upload/WORLD",
+   "winRatePatch": "26.19",
+   "winRateDate": "2026-09-30",
+   "appearanceRate": null
+  },
+  "display": {
+   "scope": "champion",
+   "value": 60,
+   "wins": 3000,
+   "games": 5000,
+   "population": "aramgg-client-upload/WORLD",
+   "patch": "26.19",
+   "date": "2026-09-30"
+  }
+ },
+ "candidatePairs": {
+  "semantics": "champion-specific",
+  "feedMeasured": 20082,
+  "accessorMeasured": 20082,
+  "accessorKeepsAll": 0,
+  "pageChampionScope": 18942,
+  "pageKeepsAll": 0,
+  "mismatches": [
+   {
+    "slug": "aurelionsol",
+    "accessor": {
+     "sourceSlug": "2128",
+     "augmentId": "BloodMoneyBurn",
+     "sourceKey": "BloodMoneyBurn",
+     "name": "Combusting Interest",
+     "rarity": "gold",
+     "appearancePopulation": "tencent/CN",
+     "winRate": 57.37,
+     "wins": 17571,
+     "games": 30626,
+     "winRatePopulation": "aramgg-client-upload/WORLD",
+     "winRatePatch": "26.19",
+     "winRateDate": "2026-09-30",
+     "appearanceRate": 32.55
+    },
+    "feed": {
+     "rarity": "gold",
+     "sourceSlug": "2128",
+     "name": "Combusting Interest",
+     "listPosition": 1,
+     "appearanceRate": 32.55,
+     "winRate": 57.37,
+     "augmentId": "BloodMoneyBurn",
+     "identity": "key",
+     "sourceKey": "BloodMoneyBurn",
+     "population": "tencent/CN",
+     "sourceRank": 1,
+     "sourceTier": 1,
+     "games": 30626,
+     "wins": 17571,
+     "winRatePopulation": "aramgg-client-upload/WORLD",
+     "winRatePatch": "26.19",
+     "winRateDate": "2026-09-30",
+     "winRateGeneratedAt": "2026-09-30T16:48:05.608Z",
+     "winRateMinimumGames": 255
+    }
+   },
+   {
+    "slug": "aurelionsol",
+    "page": {
+     "scope": "champion",
+     "value": 57.37,
+     "wins": 17571,
+     "games": 30626,
+     "population": "aramgg-client-upload/WORLD",
+     "patch": "26.19",
+     "date": "2026-09-30"
+    },
+    "feed": {
+     "rarity": "gold",
+     "sourceSlug": "2128",
+     "name": "Combusting Interest",
+     "listPosition": 1,
+     "appearanceRate": 32.55,
+     "winRate": 57.37,
+     "augmentId": "BloodMoneyBurn",
+     "identity": "key",
+     "sourceKey": "BloodMoneyBurn",
+     "population": "tencent/CN",
+     "sourceRank": 1,
+     "sourceTier": 1,
+     "games": 30626,
+     "wins": 17571,
+     "winRatePopulation": "aramgg-client-upload/WORLD",
+     "winRatePatch": "26.19",
+     "winRateDate": "2026-09-30",
+     "winRateGeneratedAt": "2026-09-30T16:48:05.608Z",
+     "winRateMinimumGames": 255
+    }
+   },
+   {
+    "slug": "aurelionsol",
+    "accessor": {
+     "sourceSlug": "2132",
+     "augmentId": null,
+     "sourceKey": "WarlockJuicebox",
+     "name": "Warlock Juicebox",
+     "rarity": "gold",
+     "appearancePopulation": "tencent/CN",
+     "winRate": 54.99,
+     "wins": 10991,
+     "games": 19988,
+     "winRatePopulation": "aramgg-client-upload/WORLD",
+     "winRatePatch": "26.19",
+     "winRateDate": "2026-09-30",
+     "appearanceRate": 21.38
+    },
+    "feed": {
+     "rarity": "gold",
+     "sourceSlug": "2132",
+     "name": "Warlock Juicebox",
+     "listPosition": 2,
+     "appearanceRate": 21.38,
+     "winRate": 54.99,
+     "augmentId": null,
+     "identity": "alias:unresolved",
+     "sourceKey": "WarlockJuicebox",
+     "population": "tencent/CN",
+     "sourceRank": 2,
+     "sourceTier": 1,
+     "games": 19988,
+     "wins": 10991,
+     "winRatePopulation": "aramgg-client-upload/WORLD",
+     "winRatePatch": "26.19",
+     "winRateDate": "2026-09-30",
+     "winRateGeneratedAt": "2026-09-30T16:48:05.608Z",
+     "winRateMinimumGames": 255
+    }
+   },
+   {
+    "slug": "aurelionsol",
+    "accessor": {
+     "sourceSlug": "2131",
+     "augmentId": null,
+     "sourceKey": "DontChangeTheChannel",
+     "name": "Don't Change the Channel",
+     "rarity": "silver",
+     "appearancePopulation": "tencent/CN",
+     "winRate": 57.64,
+     "wins": 9831,
+     "games": 17057,
+     "winRatePopulation": "aramgg-client-upload/WORLD",
+     "winRatePatch": "26.19",
+     "winRateDate": "2026-09-30",
+     "appearanceRate": 17.9
+    },
+    "feed": {
+     "rarity": "silver",
+     "sourceSlug": "2131",
+     "name": "Don't Change the Channel",
+     "listPosition": 3,
+     "appearanceRate": 17.9,
+     "winRate": 57.64,
+     "augmentId": null,
+     "identity": "alias:unresolved",
+     "sourceKey": "DontChangeTheChannel",
+     "population": "tencent/CN",
+     "sourceRank": 3,
+     "sourceTier": 1,
+     "games": 17057,
+     "wins": 9831,
+     "winRatePopulation": "aramgg-client-upload/WORLD",
+     "winRatePatch": "26.19",
+     "winRateDate": "2026-09-30",
+     "winRateGeneratedAt": "2026-09-30T16:48:05.608Z",
+     "winRateMinimumGames": 255
+    }
+   },
+   {
+    "slug": "aurelionsol",
+    "accessor": {
+     "sourceSlug": "1044",
+     "augmentId": "ARAM_IceCold",
+     "sourceKey": "ARAM_IceCold",
+     "name": "Ice Cold",
+     "rarity": "silver",
+     "appearancePopulation": "tencent/CN",
+     "winRate": 53.84,
+     "wins": 8948,
+     "games": 16620,
+     "winRatePopulation": "aramgg-client-upload/WORLD",
+     "winRatePatch": "26.19",
+     "winRateDate": "2026-09-30",
+     "appearanceRate": 17.15
+    },
+    "feed": {
+     "rarity": "silver",
+     "sourceSlug": "1044",
+     "name": "Ice Cold",
+     "listPosition": 4,
+     "appearanceRate": 17.15,
+     "winRate": 53.84,
+     "augmentId": "ARAM_IceCold",
+     "identity": "key",
+     "sourceKey": "ARAM_IceCold",
+     "population": "tencent/CN",
+     "sourceRank": 4,
+     "sourceTier": 1,
+     "games": 16620,
+     "wins": 8948,
+     "winRatePopulation": "aramgg-client-upload/WORLD",
+     "winRatePatch": "26.19",
+     "winRateDate": "2026-09-30",
+     "winRateGeneratedAt": "2026-09-30T16:48:05.608Z",
+     "winRateMinimumGames": 255
+    }
+   }
+  ]
+ },
+ "A5": {
+  "off": {
+   "switch": "off",
+   "rankedRows": 20,
+   "rowScores": [
+    {
+     "augmentId": "ARAM_MasterofDuality",
+     "score": 105.73599999999999
+    },
+    {
+     "augmentId": "ARAM_MysticPunch",
+     "score": 93.73599999999999
+    },
+    {
+     "augmentId": "ARAM_TapDancer",
+     "score": 93.73599999999999
+    },
+    {
+     "augmentId": "ARAM_Marksmage",
+     "score": 87.73599999999999
+    },
+    {
+     "augmentId": "ARAM_Vulnerability",
+     "score": 81.73599999999999
+    }
+   ],
+   "poolSections": 1,
+   "poolHighlights": [
+    {
+     "slug": "master-of-duality",
+     "score": 105.73599999999999
+    },
+    {
+     "slug": "mystic-punch",
+     "score": 93.73599999999999
+    },
+    {
+     "slug": "tap-dancer",
+     "score": 93.73599999999999
+    },
+    {
+     "slug": "marksmage",
+     "score": 87.73599999999999
+    },
+    {
+     "slug": "vulnerability",
+     "score": 81.73599999999999
+    },
+    {
+     "slug": "jeweled-gauntlet",
+     "score": 79.73599999999999
+    }
+   ],
+   "poolMarkupPrintsAScore": true
+  },
+  "control": {
+   "switch": null,
+   "rankedRows": 20,
+   "rowScores": [
+    {
+     "augmentId": "ARAM_MasterofDuality",
+     "score": 106.066
+    },
+    {
+     "augmentId": "ARAM_MysticPunch",
+     "score": 99.066
+    },
+    {
+     "augmentId": "ARAM_TapDancer",
+     "score": 96.276
+    },
+    {
+     "augmentId": "ARAM_Marksmage",
+     "score": 90.636
+    },
+    {
+     "augmentId": "ARAM_Vulnerability",
+     "score": 81.73599999999999
+    }
+   ],
+   "poolSections": 1,
+   "poolHighlights": [
+    {
+     "slug": "master-of-duality",
+     "score": 106.066
+    },
+    {
+     "slug": "mystic-punch",
+     "score": 99.066
+    },
+    {
+     "slug": "tap-dancer",
+     "score": 96.276
+    },
+    {
+     "slug": "marksmage",
+     "score": 90.636
+    },
+    {
+     "slug": "vulnerability",
+     "score": 81.73599999999999
+    },
+    {
+     "slug": "dual-wield",
+     "score": 80.366
+    }
+   ],
+   "poolMarkupPrintsAScore": true
+  }
+ }
+}

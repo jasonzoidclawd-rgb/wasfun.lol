@@ -1,0 +1,61 @@
+--- r2/repro/check_r1_cleared.py	2026-10-02 17:11:10
++++ r3/repro/check_r1_cleared.py	2026-10-03 00:29:53
+@@ -1,11 +1,17 @@
+ #!/usr/bin/env python3
+-"""Section 23, round 2: is each blocker round 1's reconciliation confirmed cleared?
++"""Section 23, round 3: is each blocker round 1's reconciliation confirmed still cleared?
+ 
++Round 2's r2/repro/check_r1_cleared.py, deciding every blocker the same way, with one change of inputs and two
++output labels renamed (diff: r3/repro/check_r1_cleared.diff): the replay and green unittest logs are this round's
++(<round dir>); the red unittest log, from before round 2 fixed Q19, is round 2's (r2/red/unittest-red.log), passed
++on its own; "round2" and "round2Replays" read "thisRound" and "thisRoundsReplays".
++
+ Enumerates the confirmed blockers from round 1's reconciliation.json (so none is skipped: a blocker without a
+-decision below fails the gate), decides each from r1-cleared-report.json (the round-2 code's answers to round 1's
++decision below fails the gate), decides each from r1-cleared-report.json (this round's code's answers to round 1's
+ reproduction inputs, beside controls) and from the replay logs, writes out.json, and exits 1 unless all are cleared.
+ 
+-    python3 check_r1_cleared.py <r2/previous/reconciliation.json> <r2/repro/r1-cleared-report.json> <r2 dir> <out.json>
++    python3 check_r1_cleared.py <r2/previous/reconciliation.json> <r3/repro/r1-cleared-report.json> <r3 dir>
++        <r2/red/unittest-red.log> <out.json>
+ """
+ 
+ import json
+@@ -13,7 +19,7 @@
+ import sys
+ from pathlib import Path
+ 
+-recon, report_path, r2, out_path = (Path(a) for a in sys.argv[1:5])
++recon, report_path, rdir, red_log, out_path = (Path(a) for a in sys.argv[1:6])
+ blockers = json.loads(recon.read_text())["confirmedBlockers"]
+ rep = json.loads(report_path.read_text())
+ WORLD = "aramgg-client-upload/WORLD"
+@@ -82,7 +88,7 @@
+ 
+ def q19():
+     """A candidate is the same whatever the checkout holds; promotion keeps the checkout's rules."""
+-    logs = {name: (r2 / "fixed" / name).read_text() for name in ("checkouts.log", "checkouts-negative.log")}
++    logs = {name: (rdir / "fixed" / name).read_text() for name in ("checkouts.log", "checkouts-negative.log")}
+     states = ("clean", "holds-this-candidate", "holds-the-paid-runs-candidate", "same-observation-seen-earlier")
+     fixed = {s: f"RESULT {s}: identical file set and sha256" in logs["checkouts.log"] for s in states}
+     unchanged = logs["checkouts.log"].count("# data/internal unchanged by the replay: yes")
+@@ -90,14 +96,14 @@
+     tests = ("test_a_candidate_is_the_same_whatever_the_checkout_already_holds",
+              "test_promotion_never_replaces_this_lanes_snapshot_of_a_day",
+              "test_promotion_never_restamps_an_observation_the_checkout_serves")
+-    green = (r2 / "green" / "unittest-green.log").read_text()
+-    red = (r2 / "red" / "unittest-red.log").read_text()
+-    unit = {t: {"round2": "ok" if re.search(rf"^{t} .*\.\.\. ok$", green, re.M) else "not ok",
++    green = (rdir / "green" / "unittest-green.log").read_text()
++    red = red_log.read_text()
++    unit = {t: {"thisRound": "ok" if re.search(rf"^{t} .*\.\.\. ok$", green, re.M) else "not ok",
+                 "beforeTheFix": "FAIL" if re.search(rf"^{t} .*\.\.\. FAIL$", red, re.M) else "not FAIL"} for t in tests}
+     ok = (all(fixed.values()) and unchanged == 4 and "\nOK\n" in green
+           and sum(v == "DIFFERS" for v in negative.values()) >= 1
+-          and all(u == {"round2": "ok", "beforeTheFix": "FAIL"} for u in unit.values()))
+-    return ok, {"round2Replays": fixed, "checkoutUnchangedByTheReplay": f"{unchanged}/4",
++          and all(u == {"thisRound": "ok", "beforeTheFix": "FAIL"} for u in unit.values()))
++    return ok, {"thisRoundsReplays": fixed, "checkoutUnchangedByTheReplay": f"{unchanged}/4",
+                 "sameMatrixAtRound1Code": negative, "unitTests": unit}
+ 
+ 

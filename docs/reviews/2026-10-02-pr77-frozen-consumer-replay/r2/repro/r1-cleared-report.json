@@ -1,0 +1,335 @@
+{
+ "candidate": {
+  "augment-stats-feed.json": {
+   "expected": "80804590b1eec68b9f52b0bd64a0ce198953086cf5bbdc1b7cb591b3ffa3bc81",
+   "actual": "80804590b1eec68b9f52b0bd64a0ce198953086cf5bbdc1b7cb591b3ffa3bc81"
+  },
+  "champion-build-feed.json": {
+   "expected": "e3c152d3528324f7d44462ae140ec75a4c0f4cda78e6761a29087143539e7a16",
+   "actual": "e3c152d3528324f7d44462ae140ec75a4c0f4cda78e6761a29087143539e7a16"
+  },
+  "stats-snapshots/2026-09-26/augment-stats-feed.json.gz": {
+   "expected": "29ead775fee0b92536b0097cfdd6fed4d249f619b8b637838ffe52127180234c",
+   "actual": "29ead775fee0b92536b0097cfdd6fed4d249f619b8b637838ffe52127180234c"
+  },
+  "stats-snapshots/2026-09-26/champion-build-feed.json.gz": {
+   "expected": "5cb63789d9ba45ba8b2215e90aea4073d9dce4d52488b108b2f28118b1922105",
+   "actual": "5cb63789d9ba45ba8b2215e90aea4073d9dce4d52488b108b2f28118b1922105"
+  }
+ },
+ "A2": {
+  "reproduced": {
+   "winRate": 60.059,
+   "wins": 3000,
+   "games": 5000,
+   "countsGive": 60,
+   "display": {
+    "scope": "unavailable"
+   },
+   "pagePrints": "—",
+   "synergy": {
+    "available": false,
+    "reason": "no-champion-rates"
+   }
+  },
+  "smallerError": {
+   "winRate": 60.004,
+   "wins": 3000,
+   "games": 5000,
+   "countsGive": 60,
+   "display": {
+    "scope": "unavailable"
+   },
+   "pagePrints": "—",
+   "synergy": {
+    "available": false,
+    "reason": "no-champion-rates"
+   }
+  },
+  "control": {
+   "winRate": 60,
+   "wins": 3000,
+   "games": 5000,
+   "countsGive": 60,
+   "display": {
+    "scope": "champion",
+    "value": 60,
+    "wins": 3000,
+    "games": 5000,
+    "population": "aramgg-client-upload/WORLD",
+    "patch": "26.19",
+    "date": "2026-09-26",
+    "generatedAt": null,
+    "minimumGames": null
+   },
+   "pagePrints": "60.0%",
+   "synergy": {
+    "available": true,
+    "rows": [
+     {
+      "slug": "yasuo",
+      "wr": 60,
+      "lift": 10,
+      "wins": 3000,
+      "games": 5000,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-26",
+      "generatedAt": null,
+      "minimumGames": null
+     }
+    ]
+   }
+  }
+ },
+ "A3": {
+  "reproduced": [
+   {
+    "population": "unstated/WORLD",
+    "synergy": {
+     "available": false,
+     "reason": "missing-outcome-provenance"
+    }
+   },
+   {
+    "population": "aramgg-client-upload/unstated",
+    "synergy": {
+     "available": false,
+     "reason": "missing-outcome-provenance"
+    }
+   },
+   {
+    "population": "unstated/unstated",
+    "synergy": {
+     "available": false,
+     "reason": "missing-outcome-provenance"
+    }
+   }
+  ],
+  "beyond": [
+   {
+    "population": "WORLD",
+    "synergy": {
+     "available": false,
+     "reason": "missing-outcome-provenance"
+    }
+   },
+   {
+    "population": "aramgg-client-upload",
+    "synergy": {
+     "available": false,
+     "reason": "missing-outcome-provenance"
+    }
+   },
+   {
+    "population": "aramgg-client-upload/WORLD/extra",
+    "synergy": {
+     "available": false,
+     "reason": "missing-outcome-provenance"
+    }
+   },
+   {
+    "population": " /WORLD",
+    "synergy": {
+     "available": false,
+     "reason": "missing-outcome-provenance"
+    }
+   },
+   {
+    "population": "aramgg-client-upload/ ",
+    "synergy": {
+     "available": false,
+     "reason": "missing-outcome-provenance"
+    }
+   },
+   {
+    "population": "UNSTATED/WORLD",
+    "synergy": {
+     "available": false,
+     "reason": "missing-outcome-provenance"
+    }
+   },
+   {
+    "population": "aramgg-client-upload/Unstated",
+    "synergy": {
+     "available": false,
+     "reason": "missing-outcome-provenance"
+    }
+   }
+  ],
+  "control": {
+   "population": "aramgg-client-upload/WORLD",
+   "synergy": {
+    "available": true,
+    "rows": [
+     {
+      "slug": "yasuo",
+      "wr": 60,
+      "lift": 10,
+      "wins": 3000,
+      "games": 5000,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": null,
+      "generatedAt": null,
+      "minimumGames": null
+     }
+    ]
+   }
+  }
+ },
+ "B1": {
+  "input": {
+   "winRate": 60,
+   "wins": 3000,
+   "games": 5000,
+   "winRatePopulation": "aramgg-client-upload/WORLD",
+   "winRatePatch": "26.19",
+   "winRateDate": "2026-09-30",
+   "winRateGeneratedAt": "2026-09-30T16:48:05.608Z",
+   "winRateMinimumGames": 255
+  },
+  "synergy": {
+   "available": true,
+   "rows": [
+    {
+     "slug": "yasuo",
+     "wr": 60,
+     "lift": 10,
+     "wins": 3000,
+     "games": 5000,
+     "population": "aramgg-client-upload/WORLD",
+     "patch": "26.19",
+     "date": "2026-09-30",
+     "generatedAt": "2026-09-30T16:48:05.608Z",
+     "minimumGames": 255
+    }
+   ]
+  },
+  "memberApi": {
+   "status": 200,
+   "body": {
+    "available": true,
+    "member": true,
+    "count": 1,
+    "rows": [
+     {
+      "slug": "yasuo",
+      "wr": 60,
+      "lift": 10,
+      "wins": 3000,
+      "games": 5000,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30",
+      "generatedAt": "2026-09-30T16:48:05.608Z",
+      "minimumGames": 255,
+      "name": "Yasuo",
+      "icon": "yasuo.png"
+     }
+    ]
+   }
+  },
+  "accessorRow": {
+   "sourceSlug": "A",
+   "augmentId": "A",
+   "sourceKey": null,
+   "name": null,
+   "rarity": null,
+   "appearancePopulation": null,
+   "winRate": 60,
+   "wins": 3000,
+   "games": 5000,
+   "winRatePopulation": "aramgg-client-upload/WORLD",
+   "winRatePatch": "26.19",
+   "winRateDate": "2026-09-30",
+   "winRateGeneratedAt": "2026-09-30T16:48:05.608Z",
+   "winRateMinimumGames": 255,
+   "appearanceRate": null
+  },
+  "display": {
+   "scope": "champion",
+   "value": 60,
+   "wins": 3000,
+   "games": 5000,
+   "population": "aramgg-client-upload/WORLD",
+   "patch": "26.19",
+   "date": "2026-09-30",
+   "generatedAt": "2026-09-30T16:48:05.608Z",
+   "minimumGames": 255
+  }
+ },
+ "candidatePairs": {
+  "semantics": "champion-specific",
+  "feedMeasured": 20082,
+  "accessorMeasured": 20082,
+  "accessorKeepsAll": 20082,
+  "pageChampionScope": 18942,
+  "pageKeepsAll": 18942,
+  "mismatches": []
+ },
+ "A5": {
+  "off": {
+   "switch": "off",
+   "rankedRows": 0,
+   "rowScores": [],
+   "poolSections": 1,
+   "poolHighlights": [],
+   "poolMarkupPrintsAScore": false
+  },
+  "control": {
+   "switch": null,
+   "rankedRows": 20,
+   "rowScores": [
+    {
+     "augmentId": "ARAM_MasterofDuality",
+     "score": 106.066
+    },
+    {
+     "augmentId": "ARAM_MysticPunch",
+     "score": 99.066
+    },
+    {
+     "augmentId": "ARAM_TapDancer",
+     "score": 96.276
+    },
+    {
+     "augmentId": "ARAM_Marksmage",
+     "score": 90.636
+    },
+    {
+     "augmentId": "ARAM_Vulnerability",
+     "score": 81.73599999999999
+    }
+   ],
+   "poolSections": 1,
+   "poolHighlights": [
+    {
+     "slug": "master-of-duality",
+     "score": 106.066
+    },
+    {
+     "slug": "mystic-punch",
+     "score": 99.066
+    },
+    {
+     "slug": "tap-dancer",
+     "score": 96.276
+    },
+    {
+     "slug": "marksmage",
+     "score": 90.636
+    },
+    {
+     "slug": "vulnerability",
+     "score": 81.73599999999999
+    },
+    {
+     "slug": "dual-wield",
+     "score": 80.366
+    }
+   ],
+   "poolMarkupPrintsAScore": true
+  }
+ }
+}

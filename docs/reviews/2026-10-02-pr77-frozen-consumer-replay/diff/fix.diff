@@ -1,0 +1,1473 @@
+diff --git a/messages/en.json b/messages/en.json
+index b7208fa..d7c9b32 100644
+--- a/messages/en.json
++++ b/messages/en.json
+@@ -1350,6 +1350,7 @@
+     "synSub": "Champions with a significantly higher WR on {name}.",
+     "synLoading": "Loading…",
+     "synNoChampionRates": "Synergy needs each champion’s own win rate with this augment. The current source only publishes the rate across all champions, so there is nothing to compare yet.",
++    "synNotComparable": "Synergy needs each champion’s own win rate and the rate across all champions to come from the same source and patch, each with its game count. The current data doesn’t, so there is nothing to compare yet.",
+     "synNone": "No champion wins significantly more with {name} than its {wr}% WR across all champions.",
+     "synNote": "WR with {name} against its {wr}% WR across all champions. Listed when the gap is at least 2 points and significant at 95% confidence after correcting for testing every champion.",
+     "synLockText": "{count, plural, one {champion wins} other {champions win}} significantly more with {name}. See who, and by how much.",
+diff --git a/messages/ja.json b/messages/ja.json
+index 2c4525c..e1594bf 100644
+--- a/messages/ja.json
++++ b/messages/ja.json
+@@ -1350,6 +1350,7 @@
+     "synSub": "{name} で勝率が有意に高いチャンピオン。",
+     "synLoading": "読み込み中…",
+     "synNoChampionRates": "シナジーには各チャンピオン自身の勝率が必要です。現在のソースは全チャンピオン合計のみ公開しているため、まだ比較できません。",
++    "synNotComparable": "シナジーには、各チャンピオン自身の勝率と全チャンピオン合計の勝率が同じソース・同じパッチのもので、それぞれ試合数付きである必要があります。現在のデータはそうなっていないため、まだ比較できません。",
+     "synNone": "{name} で全チャンピオン合計の {wr}% を有意に上回るチャンピオンはいません。",
+     "synNote": "{name} 使用時の勝率を全チャンピオン合計の {wr}% と比較。差が2ポイント以上で、全チャンピオンを検定したことを補正したうえで95%信頼度で有意な場合に表示。",
+     "synLockText": "体のチャンピオンが {name} で有意に勝っています。誰がどれだけか確認しましょう。",
+diff --git a/messages/ko.json b/messages/ko.json
+index 564e166..c9f7911 100644
+--- a/messages/ko.json
++++ b/messages/ko.json
+@@ -1350,6 +1350,7 @@
+     "synSub": "{name} 사용 시 승률이 유의하게 높은 챔피언.",
+     "synLoading": "불러오는 중…",
+     "synNoChampionRates": "시너지는 챔피언별 자체 승률이 필요합니다. 현재 출처는 모든 챔피언 합산만 공개하므로 아직 비교할 수 없습니다.",
++    "synNotComparable": "시너지는 챔피언별 자체 승률과 모든 챔피언 합산 승률이 같은 출처와 같은 패치에서 나오고 각각 경기 수가 있어야 합니다. 현재 데이터는 그렇지 않으므로 아직 비교할 수 없습니다.",
+     "synNone": "{name}에서 모든 챔피언 합산 {wr}%보다 유의하게 높은 챔피언이 없습니다.",
+     "synNote": "{name} 사용 시 승률을 모든 챔피언 합산 {wr}%와 비교. 차이가 2%p 이상이고, 모든 챔피언을 검정한 점을 보정한 뒤에도 95% 신뢰수준에서 유의할 때 표시.",
+     "synLockText": "명의 챔피언이 {name}로 유의하게 더 이깁니다. 누가 얼마나 높은지 확인하세요.",
+diff --git a/messages/zh-CN.json b/messages/zh-CN.json
+index 8740293..573b280 100644
+--- a/messages/zh-CN.json
++++ b/messages/zh-CN.json
+@@ -1350,6 +1350,7 @@
+     "synSub": "使用 {name} 时胜率显著更高的英雄。",
+     "synLoading": "加载中…",
+     "synNoChampionRates": "协同需要每位英雄使用该强化的自身胜率。当前来源只公布所有英雄合计的数据，因此暂时无法比较。",
++    "synNotComparable": "协同需要每位英雄的自身胜率与所有英雄合计的胜率来自同一来源与同一版本，并各自附有场数。当前的数据并非如此，因此暂时无法比较。",
+     "synNone": "没有英雄使用 {name} 的胜率显著高于其所有英雄合计的 {wr}%。",
+     "synNote": "使用 {name} 的胜率对比其所有英雄合计的 {wr}%。差距至少 2 个百分点，且在校正“对每位英雄都做检验”后于 95% 置信水平下显著时才列出。",
+     "synLockText": "位英雄使用 {name} 时胜率显著更高。看看是谁、高多少。",
+diff --git a/messages/zh-TW.json b/messages/zh-TW.json
+index 252b1e1..df33ba7 100644
+--- a/messages/zh-TW.json
++++ b/messages/zh-TW.json
+@@ -1350,6 +1350,7 @@
+     "synSub": "使用 {name} 時勝率顯著較高的英雄。",
+     "synLoading": "載入中…",
+     "synNoChampionRates": "協同需要每位英雄使用此強化的自身勝率。目前來源只公布所有英雄合計的數據，因此暫時無從比較。",
++    "synNotComparable": "協同需要每位英雄的自身勝率與所有英雄合計的勝率來自同一來源與同一版本，並各自附有場數。目前的數據並非如此，因此暫時無從比較。",
+     "synNone": "沒有英雄使用 {name} 的勝率顯著高於其所有英雄合計的 {wr}%。",
+     "synNote": "使用 {name} 的勝率對比其所有英雄合計的 {wr}%。差距至少 2 個百分點，且在校正「對每位英雄都做檢定」後於 95% 信賴水準下顯著時才列出。",
+     "synLockText": "位英雄使用 {name} 時勝率顯著較高。看看是誰、高多少。",
+diff --git a/scripts/aramgg_verify.py b/scripts/aramgg_verify.py
+index dc085ac..77c2ddc 100644
+--- a/scripts/aramgg_verify.py
++++ b/scripts/aramgg_verify.py
+@@ -70,7 +70,7 @@ REQUIRED_CHECKS = (
+     "inputs", "same-release", "roster", "archive-coverage", "provider-lists-complete", "global-rows",
+     "identities", "champion-rows", "pair-accounting", "pair-values", "triplets", "zero-games",
+     "semantics", "appearance", "win-rate-provenance", "provenance", "legacy-leakage", "snapshots",
+-    "feed-validator", "counts", "run-record", "run-identity", "examples", "candidate-files",
++    "snapshot-completeness", "feed-validator", "counts", "run-record", "run-identity", "examples", "candidate-files",
+ )
+ 
+ 
+@@ -833,6 +833,37 @@ class Verifier:
+         return (FAIL if problems else PASS), "; ".join(problems) or \
+             f"both snapshots of {date} are the candidate feeds' own", evidence
+ 
++    def check_snapshot_completeness(self):
++        """A snapshot that keeps a measured outcome keeps the evidence behind it: judged against the feed, not slim()."""
++        import stats_snapshots
++        date = self.build.get("dataDate")
++        problems, evidence = [], {}
++        for feed, doc in (("augment-stats-feed", self.stats), ("champion-build-feed", self.build)):
++            rel = f"stats-snapshots/{date}/{feed}.json.gz"
++            if rel not in self.candidate_files:
++                problems.append(f"{rel} is not in the candidate")
++                continue
++            snap = json.loads(gzip.decompress((self.candidate_dir / rel).read_bytes()).decode("utf-8"))
++            problems += stats_snapshots.validate_snapshot_outcomes(feed, snap, doc)
++            rows, fed = ((snap.get("rows") or [], doc["rows"]) if feed == "augment-stats-feed" else
++                         ([r for c in snap.get("champions", {}).values() for r in c.get("augments", [])],
++                          [r for c in doc["champions"].values() for r in c["augments"]]))
++            measured = [r for r in rows if r.get("winRate") is not None]
++            backed = [r for r in measured if type(r.get("wins")) is int and type(r.get("games")) is int
++                      and 0 < r["games"] and 0 <= r["wins"] <= r["games"]]
++            evidence[feed] = {"rows": len(rows), "measured": len(measured), "denominatorBacked": len(backed),
++                              "feedDenominatorBacked": sum(1 for r in fed if r.get("winRate") is not None
++                                                           and r.get("games")),
++                              **{f"with {k}": sum(1 for r in rows if k in r) for k in stats_snapshots.OUTCOME_EVIDENCE},
++                              **{f"feed with {k}": sum(1 for r in fed if k in r) for k in stats_snapshots.OUTCOME_EVIDENCE}}
++            if len(backed) != evidence[feed]["feedDenominatorBacked"]:
++                problems.append(f"{rel}: {len(backed)} denominator-backed win rates, the feed has "
++                                f"{evidence[feed]['feedDenominatorBacked']}")
++        pairs = evidence.get("champion-build-feed", {})
++        return (FAIL if problems else PASS), "; ".join(problems[:5]) or \
++            f"{pairs.get('denominatorBacked')} pair win rates reach the snapshot with their wins, games and provenance", \
++            evidence
++
+     def check_feed_validator(self):
+         import validate_stats_feeds
+         scratch = Path(tempfile.mkdtemp(prefix="aramgg-verify-"))
+diff --git a/scripts/stats_snapshots.py b/scripts/stats_snapshots.py
+index cbbc6d5..6cfe889 100644
+--- a/scripts/stats_snapshots.py
++++ b/scripts/stats_snapshots.py
+@@ -38,18 +38,30 @@ FEEDS = ("augment-stats-feed", "champion-build-feed")
+ KEEP_PATCHES = 2
+ 
+ 
++# The evidence behind a measured outcome, kept on any row that carries it: the counts, and what population,
++# patch and date the win rate measured (and when the provider generated it). A pair row's `population` is the
++# provider's ranking/appearance one and `winRatePopulation` the win rate's own; they can differ and stay apart.
++# Absent fields stay absent.
++OUTCOME_EVIDENCE = ("wins", "games", "population", "winRatePopulation", "winRatePatch", "winRateDate",
++                    "winRateGeneratedAt", "winRateMinimumGames")
++
++
++def _keep(row: dict, keys: tuple[str, ...]) -> dict:
++    return {**{k: row[k] for k in keys}, **{k: row[k] for k in OUTCOME_EVIDENCE if k in row}}
++
++
+ def slim(feed: str, doc: dict) -> dict:
+-    """Drop display names; keep every id and number the model reads."""
++    """Drop display names; keep every id and number the model reads, and every outcome's evidence."""
+     if feed == "augment-stats-feed":
+-        rows = [{k: r[k] for k in ("sourceSlug", "augmentId", "rarity", "availability", "winRate", "pickRate")}
++        rows = [_keep(r, ("sourceSlug", "augmentId", "rarity", "availability", "winRate", "pickRate"))
+                 for r in doc["rows"]]
+         return {**{k: v for k, v in doc.items() if k != "rows"}, "rows": rows}
+     champions = {}
+     for slug, champ in doc["champions"].items():
+         champions[slug] = {
+             **{k: v for k, v in champ.items() if k not in ("augments", "items")},
+-            "augments": [{k: r[k] for k in ("rarity", "sourceSlug", "augmentId", "listPosition",
+-                                             "appearanceRate", "winRate")} for r in champ["augments"]],
++            "augments": [_keep(r, ("rarity", "sourceSlug", "augmentId", "listPosition", "appearanceRate", "winRate"))
++                         for r in champ["augments"]],
+             "items": {section: [{"items": [i["sourceSlug"] for i in row["items"]],
+                                  "pickRate": row["pickRate"], "winRate": row["winRate"]} for row in rows]
+                       for section, rows in champ["items"].items()},
+@@ -72,7 +84,57 @@ def readable(path: Path) -> bool:
+         return False
+ 
+ 
++def _counts_back(row: dict) -> bool:
++    """Whole wins and positive games that can back a rate: 0 <= wins <= games."""
++    wins, games = row.get("wins"), row.get("games")
++    return (type(wins) is int and type(games) is int and games > 0 and 0 <= wins <= games)
++
+ 
++def _counts_possible(row: dict) -> bool:
++    """The counts a row states are possible (a provider may state games without wins)."""
++    wins, games = row.get("wins"), row.get("games")
++    if games is not None and not (type(games) is int and games > 0):
++        return False
++    return wins is None or (type(wins) is int and 0 <= wins and (games is None or wins <= games))
++
++
++def _outcome_rows(feed: str, doc: dict) -> dict[tuple[str, str], dict]:
++    if feed == "augment-stats-feed":
++        return {("", str(r.get("sourceSlug"))): r for r in doc.get("rows") or []}
++    return {(slug, str(r.get("sourceSlug"))): r
++            for slug, champ in (doc.get("champions") or {}).items() for r in champ.get("augments") or []}
++
++
++def validate_snapshot_outcomes(feed: str, snapshot: dict, source: dict | None = None) -> list[str]:
++    """Problems with the measured outcomes a snapshot keeps, judged on their own terms and never against slim().
++
++    Under champion-specific semantics every pair win rate needs whole wins and positive games that can back it;
++    on any row, the counts it states must be possible. Given the feed the snapshot was taken from, every source
++    row must be there, keeping its win rate and every outcome-evidence field it carries, unchanged.
++    """
++    problems: list[str] = []
++    rows = _outcome_rows(feed, snapshot)
++    status = ((snapshot.get("semantics") or {}).get("augments[].winRate") or {}).get("status")
++    must_count = feed == "champion-build-feed" and status == "champion-specific"
++    bad = [list(k) for k, r in rows.items()
++           if (must_count and r.get("winRate") is not None and not _counts_back(r)) or not _counts_possible(r)]
++    if bad:
++        problems.append(f"{feed}: {len(bad)} rows whose wins/games cannot back their rate, e.g. {bad[:3]}")
++    if source is not None:
++        want = _outcome_rows(feed, source)
++        missing = [list(k) for k in want if k not in rows]
++        if missing:
++            problems.append(f"{feed}: {len(missing)} source rows missing from the snapshot, e.g. {missing[:3]}")
++        lost = [[*k, f] for k, src in want.items() if k in rows for f in ("winRate", *OUTCOME_EVIDENCE)
++                if f in src and (f not in rows[k] or rows[k][f] != src[f])]
++        if lost:
++            problems.append(f"{feed}: {len(lost)} outcome fields dropped or changed, e.g. {lost[:3]}")
++    return problems
++
++
++# zlib writes its build's OS code into the gzip header (3 on Linux, 19 on macOS). It is fixed to 3 (Unix),
++# what the Linux CI has always written, and mtime to 0, so one feed gives the same bytes on every machine.
++GZIP_OS = 3
+ 
+ 
+ def snapshot_bytes(feed: str, doc: dict, date: str) -> bytes:
+@@ -80,7 +142,9 @@ def snapshot_bytes(feed: str, doc: dict, date: str) -> bytes:
+     if not doc.get("patch"):
+         raise ValueError(f"{feed} has no patch; refusing to snapshot an unlabelled feed")
+     body = json.dumps({"snapshotDate": date, **slim(feed, doc)}, ensure_ascii=False, separators=(",", ":"))
+-    return gzip.compress(body.encode("utf-8"), mtime=0)
++    data = bytearray(gzip.compress(body.encode("utf-8"), mtime=0))
++    data[9] = GZIP_OS
++    return bytes(data)
+ 
+ 
+ def take_snapshot(date: str, data_dir: Path = INTERNAL_DATA_DIR, snap_dir: Path = SNAPSHOT_DIR) -> list[str]:
+@@ -94,15 +158,11 @@ def take_snapshot(date: str, data_dir: Path = INTERNAL_DATA_DIR, snap_dir: Path
+         dst = day / f"{feed}.json.gz"
+         if not src.exists() or (dst.exists() and readable(dst)):
+             continue
+-        doc = json.loads(src.read_text(encoding="utf-8"))
+-        if not doc.get("patch"):
+-            raise ValueError(f"{feed} has no patch; refusing to snapshot an unlabelled feed")
++        data = snapshot_bytes(feed, json.loads(src.read_text(encoding="utf-8")), date)
+         day.mkdir(parents=True, exist_ok=True)
+-        body = json.dumps({"snapshotDate": date, **slim(feed, doc)}, ensure_ascii=False, separators=(",", ":"))
+-        # mtime=0 keeps the bytes reproducible for the same input.
+         tmp = dst.with_name(dst.name + ".tmp")
+         try:
+-            tmp.write_bytes(gzip.compress(body.encode("utf-8"), mtime=0))
++            tmp.write_bytes(data)
+             os.replace(tmp, dst)
+         finally:
+             tmp.unlink(missing_ok=True)
+diff --git a/scripts/test_stats_snapshots.py b/scripts/test_stats_snapshots.py
+new file mode 100644
+index 0000000..3dd2f70
+--- /dev/null
++++ b/scripts/test_stats_snapshots.py
+@@ -0,0 +1,239 @@
++#!/usr/bin/env python3
++"""A snapshot that keeps a measured outcome keeps the evidence that interprets it.
++
++Proof run 36798238905 (astraHigh A2): the champion snapshot kept 20,082 pair win
++rates and dropped every wins, games and outcome-provenance field, and the
++verifier missed it because it only checked snapshot == slim(feed).
++
++    cd scripts && python3 -m unittest test_stats_snapshots
++
++With ARAMGG_CANDIDATE (a candidate replayed by this code) and
++ARAMGG_ORIGINAL_CANDIDATE (the proof run's own candidate) set, the frozen
++16.19.2 snapshots are checked too: the replayed ones must pass, the proof
++run's must fail.
++"""
++
++import copy
++import gzip
++import json
++import os
++import shutil
++import tempfile
++import unittest
++from pathlib import Path
++
++import stats_snapshots
++
++BUILD, STATS = "champion-build-feed", "augment-stats-feed"
++OUTCOME_FIELDS = ("wins", "games", "population", "winRatePopulation", "winRatePatch", "winRateDate",
++                  "winRateGeneratedAt", "winRateMinimumGames")
++# the champion snapshot row before the fix: these six keys only
++OLD_PAIR_KEYS = ("rarity", "sourceSlug", "augmentId", "listPosition", "appearanceRate", "winRate")
++
++MEASURED = {
++    "rarity": "gold", "sourceSlug": "2128", "name": "Combusting Interest", "listPosition": 1,
++    "appearanceRate": 32.55, "winRate": 56.7, "augmentId": "BloodMoneyBurn", "identity": "key",
++    "sourceKey": "BloodMoneyBurn", "population": "tencent/CN", "sourceRank": 1, "sourceTier": 1,
++    "wins": 567, "games": 1000, "winRatePopulation": "aramgg-client-upload/WORLD", "winRatePatch": "26.19",
++    "winRateDate": "2026-09-26", "winRateGeneratedAt": "2026-09-26T16:48:05.608Z", "winRateMinimumGames": 255,
++}
++UNPUBLISHED = {
++    "rarity": "silver", "sourceSlug": "1044", "name": "Escapade", "listPosition": 2, "appearanceRate": 4.1,
++    "winRate": None, "augmentId": "Escapade", "identity": "key", "sourceKey": "Escapade",
++    "population": "tencent/CN", "sourceRank": 2, "sourceTier": 2,
++}
++LEGACY_PAIR = {"rarity": "prismatic", "sourceSlug": "dropkick", "name": "Dropkick", "listPosition": 1,
++               "appearanceRate": 9.81, "winRate": 56.28, "augmentId": "ARAM_Dropkick", "identity": "name"}
++
++
++def build_feed(rows: list[dict], status: str = "champion-specific", provider: str = "aramgg") -> dict:
++    return {"schemaVersion": 1, "feed": BUILD, "patch": "26.19", "dataDate": "2026-09-26",
++            "provenance": {"provider": provider}, "semantics": {"augments[].winRate": {"status": status}},
++            "champions": {"yasuo": {"sourceSlug": "157", "winRate": 51.2, "pickRate": 4.1, "patch": "26.19",
++                                    "dataDate": "2026-09-26", "augments": rows, "items": {}}}}
++
++
++def stats_feed(rows: list[dict]) -> dict:
++    return {"schemaVersion": 1, "feed": STATS, "patch": "26.19", "dataDate": "2026-09-26",
++            "provenance": {"provider": "aramgg"}, "rows": rows}
++
++
++def global_row(**over) -> dict:
++    return {"sourceSlug": "1001", "name": "Titan's Resolve", "rarity": "prismatic", "availability": "live",
++            "winRate": 47.68, "pickRate": 14.77, "augmentId": "ARAM_ImTheJuggernaut", "identity": "key",
++            "sourceKey": "ARAM_ImTheJuggernaut", "population": "tencent/CN", **over}
++
++
++def snapshot(feed: str, doc: dict) -> dict:
++    """What a reader gets back: gzip, then JSON."""
++    return json.loads(gzip.decompress(stats_snapshots.snapshot_bytes(feed, doc, doc["dataDate"])).decode("utf-8"))
++
++
++def pair(snap: dict, index: int = 0) -> dict:
++    return snap["champions"]["yasuo"]["augments"][index]
++
++
++class SlimKeepsOutcomeEvidence(unittest.TestCase):
++    def test_a_measured_pair_keeps_its_counts_and_outcome_provenance(self):
++        row = pair(stats_snapshots.slim(BUILD, build_feed([MEASURED])))
++        for key in ("winRate", "appearanceRate", *OUTCOME_FIELDS):
++            self.assertEqual(row.get(key), MEASURED[key], key)
++        # two populations, never merged: the provider's ranking/appearance one and the win rate's own
++        self.assertEqual((row["population"], row["winRatePopulation"]), ("tencent/CN", "aramgg-client-upload/WORLD"))
++
++    def test_an_unpublished_outcome_invents_nothing(self):
++        row = pair(stats_snapshots.slim(BUILD, build_feed([UNPUBLISHED])))
++        self.assertIsNone(row["winRate"])
++        for key in ("wins", "games", "winRatePopulation", "winRatePatch", "winRateDate", "winRateGeneratedAt",
++                    "winRateMinimumGames"):
++            self.assertNotIn(key, row)
++
++    def test_a_legacy_global_copy_feed_snapshots_as_before(self):
++        # the provider never published denominators: nothing is fabricated, and the row is what it always was
++        row = pair(stats_snapshots.slim(BUILD, build_feed([LEGACY_PAIR], "global-copy", "arammayhem.com")))
++        self.assertEqual(row, {k: LEGACY_PAIR[k] for k in OLD_PAIR_KEYS})
++        legacy_global = {k: v for k, v in global_row().items() if k not in ("population", "sourceKey")}
++        self.assertEqual(stats_snapshots.slim(STATS, stats_feed([legacy_global]))["rows"][0],
++                         {k: legacy_global[k] for k in ("sourceSlug", "augmentId", "rarity", "availability",
++                                                        "winRate", "pickRate")})
++
++    def test_a_global_row_keeps_its_outcome_evidence_when_published(self):
++        uploads = global_row(winRate=52.1, games=40210, wins=20949, winRatePopulation="aramgg-client-upload/WORLD",
++                             winRateMinimumGames=255)
++        tencent = global_row(sourceSlug="1002", augmentId="ARAM_ApexInventor")
++        rows = stats_snapshots.slim(STATS, stats_feed([uploads, tencent]))["rows"]
++        for key in ("games", "wins", "population", "winRatePopulation", "winRateMinimumGames"):
++            self.assertEqual(rows[0][key], uploads[key], key)
++        # a Tencent row publishes no counts: none are invented
++        self.assertEqual(rows[1]["population"], "tencent/CN")
++        self.assertNotIn("games", rows[1])
++        self.assertNotIn("wins", rows[1])
++
++
++class SnapshotOutcomeValidation(unittest.TestCase):
++    """validate_snapshot_outcomes is independent of slim(): it checks the snapshot against the rules and the source."""
++
++    def problems(self, feed: str, snap: dict, source: dict | None = None) -> list[str]:
++        return stats_snapshots.validate_snapshot_outcomes(feed, snap, source)
++
++    def test_it_fails_the_snapshot_the_old_slim_wrote(self):
++        old = {"snapshotDate": "2026-09-26", **build_feed([{k: MEASURED[k] for k in OLD_PAIR_KEYS}])}
++        self.assertTrue(self.problems(BUILD, old))
++        self.assertTrue(self.problems(BUILD, old, build_feed([MEASURED])))
++
++    def test_it_fails_a_champion_specific_rate_without_counts(self):
++        for cut in (("wins",), ("games",), ("wins", "games")):
++            row = {k: v for k, v in MEASURED.items() if k not in cut}
++            self.assertTrue(self.problems(BUILD, {"snapshotDate": "2026-09-26", **build_feed([row])}), cut)
++
++    def test_it_fails_a_dropped_provenance_field(self):
++        snap = snapshot(BUILD, build_feed([MEASURED]))
++        for key in ("winRatePopulation", "winRatePatch", "winRateDate", "winRateGeneratedAt", "winRateMinimumGames",
++                    "population"):
++            cut = copy.deepcopy(snap)
++            del pair(cut)[key]
++            self.assertTrue(self.problems(BUILD, cut, build_feed([MEASURED])), key)
++
++    def test_it_fails_counts_that_cannot_back_the_rate(self):
++        for over in ({"wins": 1001}, {"games": 0}, {"wins": 56.7}, {"wins": -1}, {"wins": True}):
++            snap = snapshot(BUILD, build_feed([MEASURED]))
++            pair(snap).update(over)
++            self.assertTrue(self.problems(BUILD, snap), over)
++
++    def test_it_fails_a_row_the_snapshot_lost(self):
++        snap = snapshot(BUILD, build_feed([MEASURED]))
++        self.assertTrue(self.problems(BUILD, snap, build_feed([MEASURED, UNPUBLISHED])))
++
++    def test_it_fails_a_global_row_that_lost_its_counts(self):
++        uploads = global_row(games=40210, wins=20949, winRatePopulation="aramgg-client-upload/WORLD")
++        snap = snapshot(STATS, stats_feed([uploads]))
++        del snap["rows"][0]["games"]
++        self.assertTrue(self.problems(STATS, snap, stats_feed([uploads])))
++
++    def test_it_passes_a_global_row_that_states_games_without_wins(self):
++        # the adapter contract lets a provider state a sample size and no wins count; what it states must be possible
++        stats = stats_feed([global_row(games=50_000)])
++        self.assertEqual(self.problems(STATS, snapshot(STATS, stats), stats), [])
++        bad = snapshot(STATS, stats)
++        bad["rows"][0]["games"] = 0
++        self.assertTrue(self.problems(STATS, bad))
++
++    def test_it_passes_the_fixed_snapshots(self):
++        build = build_feed([MEASURED, UNPUBLISHED])
++        self.assertEqual(self.problems(BUILD, snapshot(BUILD, build), build), [])
++        stats = stats_feed([global_row(), global_row(sourceSlug="1002", games=40210, wins=20949,
++                                                    winRatePopulation="aramgg-client-upload/WORLD")])
++        self.assertEqual(self.problems(STATS, snapshot(STATS, stats), stats), [])
++
++    def test_it_passes_a_legacy_global_copy_snapshot(self):
++        legacy = build_feed([LEGACY_PAIR], "global-copy", "arammayhem.com")
++        self.assertEqual(self.problems(BUILD, snapshot(BUILD, legacy)), [])
++        self.assertEqual(self.problems(BUILD, snapshot(BUILD, legacy), legacy), [])
++
++
++class SnapshotBytes(unittest.TestCase):
++    def test_the_gzip_round_trip_keeps_every_pair_field(self):
++        snap = snapshot(BUILD, build_feed([MEASURED, UNPUBLISHED]))
++        row = pair(snap)
++        for key in ("rarity", "sourceSlug", "augmentId", "listPosition", "appearanceRate", "winRate", *OUTCOME_FIELDS):
++            self.assertEqual(row[key], MEASURED[key], key)
++        self.assertEqual(pair(snap, 1), {k: UNPUBLISHED[k] for k in (*OLD_PAIR_KEYS, "population")})
++
++    def test_the_gzip_header_is_the_same_on_every_platform(self):
++        # zlib writes its build's OS code (3 on Linux, 19 on macOS): the snapshot fixes it, and mtime stays 0
++        data = stats_snapshots.snapshot_bytes(BUILD, build_feed([MEASURED]), "2026-09-26")
++        self.assertEqual(data[:4], b"\x1f\x8b\x08\x00")
++        self.assertEqual(data[4:8], b"\x00\x00\x00\x00")
++        self.assertEqual(data[9], 3)
++
++    def test_take_snapshot_writes_the_bytes_snapshot_bytes_gives(self):
++        tmp = Path(tempfile.mkdtemp())
++        try:
++            docs = {BUILD: build_feed([MEASURED, UNPUBLISHED]), STATS: stats_feed([global_row()])}
++            for feed, doc in docs.items():
++                (tmp / f"{feed}.json").write_text(json.dumps(doc), encoding="utf-8")
++            stats_snapshots.take_snapshot("2026-09-26", data_dir=tmp, snap_dir=tmp / "snaps")
++            for feed, doc in docs.items():
++                self.assertEqual((tmp / "snaps" / "2026-09-26" / f"{feed}.json.gz").read_bytes(),
++                                 stats_snapshots.snapshot_bytes(feed, doc, "2026-09-26"), feed)
++        finally:
++            shutil.rmtree(tmp)
++
++
++def _candidate(var: str) -> tuple[dict, dict] | None:
++    """{feed: source feed}, {feed: its snapshot of the data date} from the candidate directory `var` names."""
++    root = os.environ.get(var)
++    if not root:
++        return None
++    feeds = {f: json.loads((Path(root) / f"{f}.json").read_text(encoding="utf-8"))
++             for f in stats_snapshots.FEEDS}
++    date = feeds[BUILD]["dataDate"]
++    snaps = {f: json.loads(gzip.decompress((Path(root) / "stats-snapshots" / date / f"{f}.json.gz").read_bytes()))
++             for f in stats_snapshots.FEEDS}
++    return feeds, snaps
++
++
++class FrozenCandidateSnapshots(unittest.TestCase):
++    """The frozen 16.19.2 snapshots, judged by the same rules: no slim() in sight."""
++
++    @unittest.skipUnless(os.environ.get("ARAMGG_ORIGINAL_CANDIDATE"), "ARAMGG_ORIGINAL_CANDIDATE not set")
++    def test_the_proof_runs_champion_snapshot_fails(self):
++        feeds, snaps = _candidate("ARAMGG_ORIGINAL_CANDIDATE")
++        problems = stats_snapshots.validate_snapshot_outcomes(BUILD, snaps[BUILD], feeds[BUILD])
++        self.assertTrue(problems)
++        # on its own terms too, without the feed: champion-specific rates with no counts
++        self.assertTrue(stats_snapshots.validate_snapshot_outcomes(BUILD, snaps[BUILD]))
++
++    @unittest.skipUnless(os.environ.get("ARAMGG_CANDIDATE"), "ARAMGG_CANDIDATE not set")
++    def test_the_replayed_snapshots_keep_every_outcome(self):
++        feeds, snaps = _candidate("ARAMGG_CANDIDATE")
++        for feed in stats_snapshots.FEEDS:
++            self.assertEqual(stats_snapshots.validate_snapshot_outcomes(feed, snaps[feed], feeds[feed]), [], feed)
++        measured = [r for c in snaps[BUILD]["champions"].values() for r in c["augments"] if r.get("winRate") is not None]
++        self.assertEqual(len(measured), 20082)
++        self.assertTrue(all(type(r["wins"]) is int and type(r["games"]) is int and 0 <= r["wins"] <= r["games"]
++                            and r["games"] > 0 and r.get("winRatePopulation") for r in measured))
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff --git a/scripts/validate_stats_feeds.py b/scripts/validate_stats_feeds.py
+index e2a1552..c9d1c68 100644
+--- a/scripts/validate_stats_feeds.py
++++ b/scripts/validate_stats_feeds.py
+@@ -28,6 +28,7 @@ from pathlib import Path
+ 
+ from augment_stats_identity import needs_review
+ from data_paths import INTERNAL_DATA_DIR
++import stats_snapshots
+ 
+ RARITIES = {"prismatic", "gold", "silver"}
+ PROFILES = {"ad", "ap", "tank", "neutral"}
+@@ -263,7 +264,8 @@ def check_kit_tags(rep: Report, doc: dict) -> None:
+         rep.warn(f"augment-kit-tags: {len(unreviewed)} unreviewed (count as neutral): {unreviewed[:8]}")
+ 
+ 
+-def check_snapshots(rep: Report, snap_dir: Path) -> None:
++def check_snapshots(rep: Report, snap_dir: Path, sources: dict[str, dict] | None = None) -> None:
++    """`sources`: the current feeds by name, each the source of the snapshot of its own data date."""
+     if not snap_dir.exists():
+         return
+     for path in sorted(snap_dir.glob("*/*.json.gz")):
+@@ -276,6 +278,11 @@ def check_snapshots(rep: Report, snap_dir: Path) -> None:
+             continue
+         if doc.get("snapshotDate") != path.parent.name or not doc.get("patch"):
+             rep.err(f"snapshot {path.parent.name}/{path.name}: bad snapshotDate or patch")
++        feed = path.name.removesuffix(".json.gz")
++        source = (sources or {}).get(feed)
++        for problem in stats_snapshots.validate_snapshot_outcomes(
++                feed, doc, source if source and source.get("dataDate") == path.parent.name else None):
++            rep.err(f"snapshot {path.parent.name}/{path.name}: {problem}")
+ 
+ 
+ def validate(data_dir: Path = INTERNAL_DATA_DIR) -> Report:
+@@ -297,7 +304,8 @@ def validate(data_dir: Path = INTERNAL_DATA_DIR) -> Report:
+     stats, builds = docs.get("augment-stats-feed.json"), docs.get("champion-build-feed.json")
+     if stats and builds and stats.get("patch") != builds.get("patch"):
+         rep.err(f"augment-stats-feed patch {stats.get('patch')!r} != champion-build-feed patch {builds.get('patch')!r}")
+-    check_snapshots(rep, data_dir / "stats-snapshots")
++    check_snapshots(rep, data_dir / "stats-snapshots",
++                    {name.removesuffix(".json"): doc for name, doc in docs.items()})
+     return rep
+ 
+ 
+diff --git a/src/app/[locale]/champions/[slug]/page.tsx b/src/app/[locale]/champions/[slug]/page.tsx
+index 5e03900..ecb4f0b 100644
+--- a/src/app/[locale]/champions/[slug]/page.tsx
++++ b/src/app/[locale]/champions/[slug]/page.tsx
+@@ -37,6 +37,7 @@ import { RememberChampion } from "@/components/home/RememberChampion";
+ import { loadIconIndex, loadItemNames } from "@/lib/score/assets";
+ import { loadScorePack } from "@/lib/score/pack";
+ import { loadAugmentStats } from "@/lib/augments/broadcast-stats";
++import { loadChampionAugmentWinRates, type DisplayWinRate } from "@/lib/champions/augment-pair-stats";
+ import { FollowButton } from "@/components/member/FollowButton";
+ import { buildPickPayload } from "@/lib/score/pick-payload";
+ import { languageAlternates, localizedUrl } from "@/lib/site";
+@@ -363,9 +364,16 @@ export default async function ChampionPage({
+     mechanicalTraps = pickTop(trapAll, 8);
+   }
+ 
+-  // Top augments — show top 20 from filtered pool
++  // Top augments — show top 20 from filtered pool, each with the champion's own
++  // WR when the feed has one. A WR across all champions is printed only under
++  // the caption that says so, never as this champion's.
+   const augmentStats = loadAugmentStats();
+-  const topAugments = scoredAugments.slice(0, 20);
++  const ownWinRate = isMember ? loadChampionAugmentWinRates(slug) : null;
++  const winRateOf = (augmentId: string | undefined): DisplayWinRate =>
++    ownWinRate && augmentId ? ownWinRate(augmentId, augmentStats?.byId.get(augmentId)?.wr ?? null) : { scope: "unavailable" };
++  const topAugments = scoredAugments.slice(0, 20).map((s) => ({ ...s, winRate: winRateOf(s.aug.augmentId) }));
++  const showsGlobalWr = topAugments.some((s) => s.winRate.scope === "global");
++  const tbc = await getTranslations("bc");
+ 
+   // Pre-compute translated pill labels
+   const pillLabels: PillLabels = {
+@@ -707,12 +715,12 @@ export default async function ChampionPage({
+             </p>
+ 
+             <div className="space-y-1.5">
+-              {topAugments.map(({ aug, score, breakdown }, i) => (
++              {topAugments.map(({ aug, score, breakdown, winRate }, i) => (
+                 <AugmentRow
+                   key={aug.slug}
+                   rank={i + 1}
+                   aug={aug}
+-                  winRate={aug.augmentId ? (augmentStats?.byId.get(aug.augmentId)?.wr ?? null) : null}
++                  winRate={winRate}
+                   score={score}
+                   breakdown={breakdown}
+                   pillLabels={pillLabels}
+@@ -720,6 +728,9 @@ export default async function ChampionPage({
+                 />
+               ))}
+             </div>
++            {showsGlobalWr && (
++              <p className="text-[10px] text-[var(--color-text-muted)] mt-2 pl-3">{tbc("acrossAll")}</p>
++            )}
+           </>
+         ) : (
+           <div className="mt-3">
+@@ -759,8 +770,8 @@ function AugmentRow({
+ }: {
+   rank: number;
+   aug: AugmentData;
+-  /** all-champion win rate from the same feed as /augments; null with the kill switch off */
+-  winRate: number | null;
++  /** this champion's own WR, or the WR across all champions under the list's caption; none with the kill switch off */
++  winRate: DisplayWinRate;
+   score: number;
+   breakdown: ReturnType<typeof computeOracleScore>["breakdown"];
+   pillLabels: PillLabels;
+@@ -828,8 +839,8 @@ function AugmentRow({
+         </div>
+ 
+         {/* Win rate — hidden on mobile */}
+-        <span className="hidden sm:inline text-xs text-[var(--color-text-muted)] shrink-0">
+-          {winRate != null ? `${winRate.toFixed(1)}%` : "—"}
++        <span data-wr-scope={winRate.scope} className="hidden sm:inline text-xs text-[var(--color-text-muted)] shrink-0">
++          {winRate.scope === "unavailable" ? "—" : `${winRate.value.toFixed(1)}%`}
+         </span>
+ 
+         {/* Oracle Score */}
+diff --git a/src/components/augments/SynergyPanel.tsx b/src/components/augments/SynergyPanel.tsx
+index 9682d09..70cfc7a 100644
+--- a/src/components/augments/SynergyPanel.tsx
++++ b/src/components/augments/SynergyPanel.tsx
+@@ -64,7 +64,11 @@ export function SynergyPanel({ augmentId, name, wr }: { augmentId: string; name:
+ 
+       {data && !data.available && (
+         <p className="text-[14.5px] leading-normal text-[var(--color-text-secondary)]">
+-          {data.reason === "no-champion-rates" ? t("synNoChampionRates") : t("synNoStats")}
++          {data.reason === "no-champion-rates"
++            ? t("synNoChampionRates")
++            : data.reason === "no-stats" || data.reason === "kill-switch"
++              ? t("synNoStats")
++              : t("synNotComparable")}
+         </p>
+       )}
+ 
+diff --git a/src/lib/__tests__/aramgg-pair-display.test.ts b/src/lib/__tests__/aramgg-pair-display.test.ts
+new file mode 100644
+index 0000000..7e67fa8
+--- /dev/null
++++ b/src/lib/__tests__/aramgg-pair-display.test.ts
+@@ -0,0 +1,157 @@
++/**
++ * The WR a champion surface prints next to an augment says whose games it measured. Proof run 36798238905
++ * (herdr B1): the members' "Ranked for this champion" list printed the augment's WR across all champions as a
++ * bare percentage, one number on every champion page, while the feed held each champion's own pair WR.
++ *
++ * Under champion-specific semantics the value is the champion's own denominator-backed pair WR or nothing;
++ * otherwise it is the all-champion WR, scoped "global" for the caller to label. Appearance stays "Seen".
++ *
++ * The frozen-candidate block runs when ARAMGG_CANDIDATE names a replayed candidate directory.
++ */
++import { readFileSync } from "node:fs";
++import path from "node:path";
++import { describe, expect, it } from "vitest";
++import { buildAugmentStats } from "@/lib/augments/broadcast-stats";
++import {
++  buildChampionAugmentPairStats,
++  championAugmentWinRates,
++  type ChampionPairFeed,
++} from "@/lib/champions/augment-pair-stats";
++
++const WORLD = "aramgg-client-upload/WORLD";
++const CN = "tencent/CN";
++
++const row = (id: string, wins: number, games: number, over: Record<string, unknown> = {}) => ({
++  sourceSlug: `s-${id}`, augmentId: id, rarity: "gold", population: CN, appearanceRate: 3.2,
++  winRate: Math.round((10000 * wins) / games) / 100, wins, games,
++  winRatePopulation: WORLD, winRatePatch: "26.19", winRateDate: "2026-09-30", ...over,
++});
++
++// null: a feed that states no semantics (undefined would take the default)
++function feed(status: string | null = "champion-specific"): ChampionPairFeed {
++  return {
++    patch: "26.19",
++    dataDate: "2026-09-26",
++    provenance: { provider: "aramgg" },
++    semantics: status ? { "augments[].winRate": { status } } : undefined,
++    units: { appearanceRate: { status: "unconfirmed", meaning: "pair appearance; denominator not defined" } },
++    champions: {
++      yasuo: { augments: [row("X", 550, 1000), row("Y", 300, 600)] },
++      lux: { augments: [row("X", 470, 1000), row("Y", 0, 0, { winRate: null, wins: null, games: null, winRatePopulation: undefined })] },
++      teemo: { augments: [row("X", 900, 1000, { winRate: 55 })] }, // counts do not reproduce the rate
++    },
++  } as ChampionPairFeed;
++}
++
++const GLOBAL_X = 52;
++
++describe("a champion's augment WR is its own or none", () => {
++  it("shows Yasuo and Lux their own pair WRs, never the all-champion WR", () => {
++    const yasuo = championAugmentWinRates(feed(), "yasuo")("X", GLOBAL_X);
++    const lux = championAugmentWinRates(feed(), "lux")("X", GLOBAL_X);
++    expect(yasuo).toEqual({ scope: "champion", value: 55, wins: 550, games: 1000, population: WORLD, patch: "26.19", date: "2026-09-30" });
++    expect(lux).toEqual({ scope: "champion", value: 47, wins: 470, games: 1000, population: WORLD, patch: "26.19", date: "2026-09-30" });
++  });
++
++  it("shows nothing, not the all-champion WR, when a champion-specific feed has no measured pair", () => {
++    expect(championAugmentWinRates(feed(), "lux")("Y", 49)).toEqual({ scope: "unavailable" }); // not published
++    expect(championAugmentWinRates(feed(), "lux")("Z", 49)).toEqual({ scope: "unavailable" }); // not listed
++    expect(championAugmentWinRates(feed(), "teemo")("X", GLOBAL_X)).toEqual({ scope: "unavailable" }); // counts disagree
++    expect(championAugmentWinRates(feed(), "zed")("X", GLOBAL_X)).toEqual({ scope: "unavailable" }); // champion absent
++  });
++
++  it("gives the all-champion WR, scoped global, while the feed's champion rows are not champion-specific", () => {
++    for (const status of ["global-copy", "mixed", "unknown", null]) {
++      expect(championAugmentWinRates(feed(status), "yasuo")("X", GLOBAL_X)).toEqual({ scope: "global", value: GLOBAL_X });
++    }
++    expect(championAugmentWinRates(null, "yasuo")("X", GLOBAL_X)).toEqual({ scope: "global", value: GLOBAL_X });
++    expect(championAugmentWinRates(feed("global-copy"), "yasuo")("X", null)).toEqual({ scope: "unavailable" });
++  });
++
++  it("decides on the feed's semantics, not on its provider", () => {
++    const relabelled = { ...feed(), provenance: { provider: "arammayhem.com" } };
++    expect(championAugmentWinRates(relabelled, "yasuo")("X", GLOBAL_X)).toMatchObject({ scope: "champion", value: 55 });
++    const copies = { ...feed("global-copy"), provenance: { provider: "aramgg" } };
++    expect(championAugmentWinRates(copies, "yasuo")("X", GLOBAL_X)).toEqual({ scope: "global", value: GLOBAL_X });
++  });
++
++  it("shows nothing when one champion lists an augment twice: which row is its own is unknown", () => {
++    const twice = feed();
++    twice.champions!.yasuo.augments!.push(row("X", 600, 1000, { sourceSlug: "s-X2" }));
++    expect(championAugmentWinRates(twice, "yasuo")("X", GLOBAL_X)).toEqual({ scope: "unavailable" });
++  });
++});
++
++describe("the pair accessor keeps what the WR measured", () => {
++  it("keeps wins, games and the outcome's population, patch and date apart from the appearance population", () => {
++    const r = buildChampionAugmentPairStats(feed(), "yasuo")!.rows[0];
++    expect(r).toMatchObject({ augmentId: "X", winRate: 55, wins: 550, games: 1000, winRatePopulation: WORLD, winRatePatch: "26.19", winRateDate: "2026-09-30" });
++    // the provider's ranking/appearance population is a different one, kept under its own name
++    expect(r.appearancePopulation).toBe(CN);
++    expect(r).not.toHaveProperty("population");
++  });
++
++  it("drops the outcome's provenance with the outcome when the WR is not the champion's own", () => {
++    const r = buildChampionAugmentPairStats(feed("global-copy"), "yasuo")!.rows[0];
++    expect(r).toMatchObject({ winRate: null, wins: null, games: null, winRatePopulation: null, winRatePatch: null, winRateDate: null });
++  });
++
++  it("keeps appearance as Seen: never a pick rate", () => {
++    const r = buildChampionAugmentPairStats(feed(), "yasuo")!.rows[0];
++    expect(r.appearanceRate).toBe(3.2);
++    expect(r).not.toHaveProperty("pickRate");
++    expect(r).not.toHaveProperty("pr");
++    expect(championAugmentWinRates(feed(), "yasuo")("X", GLOBAL_X)).not.toHaveProperty("appearanceRate");
++  });
++});
++
++const CANDIDATE = process.env.ARAMGG_CANDIDATE ?? "";
++
++describe.skipIf(!CANDIDATE)("over the frozen 16.19.2 candidate", () => {
++  it("gives Yasuo, Jinx, Lux, Leona and Yuumi their own pair WR on every augment measured on all five", () => {
++    const read = (f: string) => JSON.parse(readFileSync(path.join(CANDIDATE, f), "utf-8"));
++    const build = read("champion-build-feed.json") as ChampionPairFeed;
++    const stats = buildAugmentStats(read("augment-stats-feed.json"), null);
++    const champs = ["yasuo", "jinx", "lux", "leona", "yuumi"];
++    const pairRow = (c: string, id: string) => build.champions![c].augments!.find((a) => a.augmentId === id && a.winRate != null);
++    const shared = [...stats.byId.keys()].filter((id) => champs.every((c) => pairRow(c, id)));
++    expect(shared.length).toBeGreaterThanOrEqual(10);
++    let differs = 0;
++    for (const c of champs) {
++      const wr = championAugmentWinRates(build, c);
++      for (const id of shared) {
++        const own = pairRow(c, id)! as { winRate: number; wins: number; games: number; winRatePopulation?: string; winRatePatch?: string; winRateDate?: string };
++        const global = stats.byId.get(id)!.wr;
++        const shown = wr(id, global);
++        expect(shown).toEqual({
++          scope: "champion", value: own.winRate, wins: own.wins, games: own.games,
++          population: own.winRatePopulation ?? null, patch: own.winRatePatch ?? null, date: own.winRateDate ?? null,
++        });
++        if (own.winRate !== global) {
++          differs++;
++          expect(shown.scope === "champion" && shown.value).not.toBe(global);
++        }
++      }
++    }
++    expect(differs).toBeGreaterThan(0);
++  });
++
++  it("never gives an all-champion WR on any champion page", () => {
++    const read = (f: string) => JSON.parse(readFileSync(path.join(CANDIDATE, f), "utf-8"));
++    const build = read("champion-build-feed.json") as ChampionPairFeed;
++    const stats = buildAugmentStats(read("augment-stats-feed.json"), null);
++    const scopes: Record<string, number> = {};
++    let measured = 0;
++    for (const [slug, champ] of Object.entries(build.champions!)) {
++      const wr = championAugmentWinRates(build, slug);
++      for (const [id, s] of stats.byId) {
++        const shown = wr(id, s.wr);
++        scopes[shown.scope] = (scopes[shown.scope] ?? 0) + 1;
++      }
++      measured += champ.augments!.filter((a) => a.augmentId && stats.byId.has(a.augmentId) && a.winRate != null && a.wins != null && a.games).length;
++    }
++    expect(scopes.global).toBeUndefined();
++    // every measured pair of a live augment, and nothing else, is shown as the champion's own
++    expect(scopes.champion).toBe(measured);
++  });
++});
+diff --git a/src/lib/__tests__/aramgg-synergy-provenance.test.ts b/src/lib/__tests__/aramgg-synergy-provenance.test.ts
+new file mode 100644
+index 0000000..602ec98
+--- /dev/null
++++ b/src/lib/__tests__/aramgg-synergy-provenance.test.ts
+@@ -0,0 +1,141 @@
++/**
++ * Synergy compares a champion's own WR on an augment with the augment's WR across all champions. That is a
++ * like-for-like test only when both were measured on the same population and patch, and the all-champion
++ * baseline carries its own game count. Proof run 36798238905 (astraHigh A1, herdr B2, Q18): synergy listed 355
++ * champion rows by comparing ARAMGG client-upload WORLD pair WRs (20 of them from 26.18) with Tencent CN
++ * all-champion WRs. Unknown provenance is never treated as a match.
++ *
++ * The frozen-candidate block runs when ARAMGG_CANDIDATE names a replayed candidate directory.
++ */
++import { readFileSync } from "node:fs";
++import path from "node:path";
++import { describe, expect, it } from "vitest";
++import { buildAugmentStats, computeSynergy } from "@/lib/augments/broadcast-stats";
++
++const WORLD = "aramgg-client-upload/WORLD";
++const CN = "tencent/CN";
++
++type Pair = Record<string, unknown>;
++const pair = (over: Pair = {}): Pair => ({
++  augmentId: "A", winRate: 60, wins: 3000, games: 5000, population: CN,
++  winRatePopulation: WORLD, winRatePatch: "26.19", winRateDate: "2026-09-30", ...over,
++});
++const feed = (rows: Record<string, Pair>) => ({
++  semantics: { "augments[].winRate": { status: "champion-specific" } },
++  champions: Object.fromEntries(Object.entries(rows).map(([slug, r]) => [slug, { augments: [r] }])),
++});
++type Outcome = { population: string | null; patch: string | null; date: string | null; games: number | null };
++const baseline = (over: Partial<Outcome> = {}, wr = 50) => ({
++  wr, wrOutcome: { population: WORLD, patch: "26.19", date: "2026-09-30", games: 400_000, ...over },
++});
++
++describe("synergy compares like with like or not at all", () => {
++  it("makes no claim from a WORLD pair WR against a Tencent CN all-champion WR (the frozen blocker)", () => {
++    expect(computeSynergy(feed({ yasuo: pair() }) as never, "A", baseline({ population: CN }) as never))
++      .toEqual({ available: false, reason: "population-mismatch" });
++  });
++
++  it("makes no claim from another patch's pair WR", () => {
++    expect(computeSynergy(feed({ yasuo: pair({ winRatePatch: "26.18" }) }) as never, "A", baseline() as never))
++      .toEqual({ available: false, reason: "patch-mismatch" });
++  });
++
++  it("never treats unknown provenance as equal", () => {
++    const cases: [Pair, Partial<Outcome>][] = [
++      [{ winRatePopulation: undefined }, {}],
++      [{}, { population: null }],
++      [{ winRatePatch: undefined }, {}],
++      [{}, { patch: null }],
++      // the appearance population is not the win rate's: it never stands in for it
++      [{ winRatePopulation: undefined, population: WORLD }, {}],
++    ];
++    for (const [over, base] of cases) {
++      expect(computeSynergy(feed({ yasuo: pair(over) }) as never, "A", baseline(base) as never))
++        .toEqual({ available: false, reason: "missing-outcome-provenance" });
++    }
++  });
++
++  it("makes no claim against a baseline without its own game count", () => {
++    expect(computeSynergy(feed({ yasuo: pair() }) as never, "A", baseline({ games: null }) as never))
++      .toEqual({ available: false, reason: "baseline-without-denominator" });
++  });
++
++  it("tests a comparable pair, and only comparable pairs, with the existing method", () => {
++    expect(computeSynergy(feed({ yasuo: pair() }) as never, "A", baseline() as never))
++      .toEqual({ available: true, rows: [{ slug: "yasuo", wr: 60, lift: 10, games: 5000 }] });
++    // teemo's 26.18 row would qualify on its numbers; it is another patch, so it is not tested
++    const mixed = feed({ yasuo: pair(), teemo: pair({ winRate: 70, wins: 3500, winRatePatch: "26.18" }) });
++    expect(computeSynergy(mixed as never, "A", baseline() as never))
++      .toEqual({ available: true, rows: [{ slug: "yasuo", wr: 60, lift: 10, games: 5000 }] });
++  });
++
++  it("tests no pair whose counts do not reproduce its WR", () => {
++    // 3000 / 5000 is 60%, not 70%: the row is not a measured outcome, so there is nothing to test
++    expect(computeSynergy(feed({ yasuo: pair({ winRate: 70 }) }) as never, "A", baseline() as never))
++      .toEqual({ available: false, reason: "no-champion-rates" });
++  });
++});
++
++describe("the all-champion stat says what its WR measured", () => {
++  it("keeps the row's WR population, the feed's patch and date, and the row's own game count", () => {
++    const s = buildAugmentStats({
++      patch: "26.19", dataDate: "2026-09-26",
++      rows: [
++        { augmentId: "T", winRate: 47.68, pickRate: 14.77, availability: "live", population: CN },
++        { augmentId: "U", winRate: 52.1, pickRate: 3, availability: "live", population: CN, winRatePopulation: WORLD, games: 40210, wins: 20949 },
++        { augmentId: "L", winRate: 55, pickRate: 9, availability: "live" },
++      ],
++    } as never, null);
++    expect(s.byId.get("T")?.wrOutcome).toEqual({ population: CN, patch: "26.19", date: "2026-09-26", games: null });
++    expect(s.byId.get("U")?.wrOutcome).toEqual({ population: WORLD, patch: "26.19", date: "2026-09-26", games: 40210 });
++    expect(s.byId.get("L")?.wrOutcome).toEqual({ population: null, patch: "26.19", date: "2026-09-26", games: null });
++  });
++});
++
++const CANDIDATE = process.env.ARAMGG_CANDIDATE ?? "";
++
++describe.skipIf(!CANDIDATE)("over the frozen 16.19.2 candidate", () => {
++  type Row = { augmentId?: string | null; sourceSlug: string; winRate: number | null; wins?: number; games?: number; winRatePopulation?: string; winRatePatch?: string };
++  const read = (f: string) => JSON.parse(readFileSync(path.join(CANDIDATE, f), "utf-8"));
++
++  it("lists no unsupported synergy: every measured pair is WORLD, every baseline Tencent CN", () => {
++    const build = read("champion-build-feed.json") as { champions: Record<string, { augments: Row[] }> };
++    const glob = read("augment-stats-feed.json") as { patch: string; rows: { augmentId?: string; population?: string; winRatePopulation?: string; games?: number }[] };
++    const stats = buildAugmentStats(glob as never, null);
++    const measuredOn = (id: string) =>
++      Object.values(build.champions).some((c) => c.augments.some((a) => a.augmentId === id && a.winRate != null && a.games));
++    const reasons: Record<string, number> = {};
++    const testedAnyway: string[] = [];
++    const unsupported: string[] = [];
++    let listed = 0;
++    for (const [id, s] of stats.byId) {
++      const syn = computeSynergy(build as never, id, s);
++      if (!syn.available) {
++        reasons[syn.reason] = (reasons[syn.reason] ?? 0) + 1;
++        continue;
++      }
++      listed += syn.rows.length;
++      if (measuredOn(id)) testedAnyway.push(id);
++      // a listed row is supported only when its own WR and the baseline measured one population and patch
++      const base = glob.rows.find((g) => g.augmentId === id)!;
++      for (const r of syn.rows) {
++        const own = build.champions[r.slug].augments.find((a) => a.augmentId === id)!;
++        const basePopulation = base.winRatePopulation ?? base.population;
++        if (!own.winRatePopulation || own.winRatePopulation !== basePopulation || own.winRatePatch !== glob.patch || !base.games) {
++          unsupported.push(`${r.slug}/${id}`);
++        }
++      }
++    }
++    // the proof run listed 355 such rows
++    expect(unsupported).toEqual([]);
++    expect(listed).toBe(0);
++    // every augment with a measured pair is refused, and refused for its population
++    expect(testedAnyway).toEqual([]);
++    expect(reasons).toEqual({ "population-mismatch": [...stats.byId.keys()].filter(measuredOn).length });
++    // the two rows the reviewers cited
++    for (const [slug, id] of [["zilean", "ARAM_MountainSoul"], ["twistedfate", build.champions.twistedfate.augments.find((a) => a.sourceSlug === "2062")!.augmentId!]]) {
++      const syn = computeSynergy(build as never, id, stats.byId.get(id)!);
++      expect(syn, `${slug} + ${id}`).toEqual({ available: false, reason: "population-mismatch" });
++    }
++  });
++});
+diff --git a/src/lib/__tests__/broadcast-augment-stats.test.ts b/src/lib/__tests__/broadcast-augment-stats.test.ts
+index 60cdb5c..d6eec7b 100644
+--- a/src/lib/__tests__/broadcast-augment-stats.test.ts
++++ b/src/lib/__tests__/broadcast-augment-stats.test.ts
+@@ -21,8 +21,9 @@ describe("augment stats", () => {
+     const today = { patch: "26.19", dataDate: "2026-09-25", rows: [{ augmentId: "A", winRate: 55.2, pickRate: 10, availability: "live" }, { augmentId: "B", winRate: 50, pickRate: 5, availability: "live" }] };
+     const prev = { patch: "26.19", dataDate: "2026-09-24", rows: [{ augmentId: "A", winRate: 54.0, pickRate: 10.4, availability: "live" }] };
+     const s = buildAugmentStats(today, prev, "2026-09-22T18:00:00Z");
+-    expect(s.byId.get("A")).toEqual({ wr: 55.2, pr: 10, wrDay: 1.2, prDay: -0.4 });
+-    expect(s.byId.get("B")).toEqual({ wr: 50, pr: 5, wrDay: null, prDay: null });
++    const wrOutcome = { population: null, patch: "26.19", date: "2026-09-25", games: null };
++    expect(s.byId.get("A")).toEqual({ wr: 55.2, wrOutcome, pr: 10, wrDay: 1.2, prDay: -0.4 });
++    expect(s.byId.get("B")).toEqual({ wr: 50, wrOutcome, pr: 5, wrDay: null, prDay: null });
+     expect(buildAugmentStats(today, null).byId.get("A")?.wrDay).toBeNull();
+   });
+ 
+@@ -71,34 +72,43 @@ describe("augment stats", () => {
+   });
+ });
+ 
++// pair and all-champion WRs measured on one population and patch, the latter with its own game count
++// (aramgg-synergy-provenance.test.ts covers the rows that are not comparable)
++const MEASURED_ON = { winRatePopulation: "aramgg-client-upload/WORLD", winRatePatch: "26.19" };
++const BASE = { wr: 50, wrOutcome: { population: "aramgg-client-upload/WORLD", patch: "26.19", date: "2026-09-30", games: 400_000 } };
++
+ describe("synergy", () => {
+   const feed = (status: string | undefined, games: number | null) => ({
+     semantics: status ? { "augments[].winRate": { status } } : undefined,
+     champions: {
+-      yasuo: { augments: [{ augmentId: "A", winRate: 60, games }] },
+-      teemo: { augments: [{ augmentId: "A", winRate: 51, games }] },
++      yasuo: { augments: [{ augmentId: "A", winRate: 60, wins: games && Math.round(games * 0.6), games, ...MEASURED_ON }] },
++      teemo: { augments: [{ augmentId: "A", winRate: 51, wins: games && Math.round(games * 0.51), games, ...MEASURED_ON }] },
+     },
+   });
+ 
+   it("is unavailable while champion rows copy the global rate", () => {
+-    expect(computeSynergy(feed("global-copy", 5000), "A", 50)).toEqual({ available: false, reason: "no-champion-rates" });
++    expect(computeSynergy(feed("global-copy", 5000), "A", BASE)).toEqual({ available: false, reason: "no-champion-rates" });
+   });
+ 
+   it("is unavailable unless the feed establishes champion-specific rates (mixed, unknown, missing)", () => {
+     for (const status of ["mixed", "unknown", "champion-own", undefined]) {
+-      expect(computeSynergy(feed(status, 5000), "A", 50)).toEqual({ available: false, reason: "no-champion-rates" });
++      expect(computeSynergy(feed(status, 5000), "A", BASE)).toEqual({ available: false, reason: "no-champion-rates" });
+     }
+   });
+ 
+   it("is unavailable without game counts: nothing can be tested", () => {
+-    expect(computeSynergy(feed("champion-specific", null), "A", 50)).toEqual({ available: false, reason: "no-champion-rates" });
++    expect(computeSynergy(feed("champion-specific", null), "A", BASE)).toEqual({ available: false, reason: "no-champion-rates" });
++  });
++
++  it("is unavailable when no champion has a measured WR on the augment: no claim from no test", () => {
++    expect(computeSynergy(feed("champion-specific", 5000), "B", BASE)).toEqual({ available: false, reason: "no-champion-rates" });
+   });
+ 
+   it("lists champions at least 2 points above and significant after correcting for every champion tested", () => {
+-    const r = computeSynergy(feed("champion-specific", 5000), "A", 50);
++    const r = computeSynergy(feed("champion-specific", 5000), "A", BASE);
+     expect(r).toEqual({ available: true, rows: [{ slug: "yasuo", wr: 60, lift: 10, games: 5000 }] });
+     // too few games: a 10-point gap on 20 games is noise
+-    expect(computeSynergy(feed("champion-specific", 20), "A", 50)).toEqual({ available: true, rows: [] });
++    expect(computeSynergy(feed("champion-specific", 20), "A", BASE)).toEqual({ available: true, rows: [] });
+   });
+ 
+   it("says so for the live feed today (the provider's champion rows are global copies)", () => {
+@@ -111,12 +121,13 @@ describe("synergy statistics", () => {
+     // 170 champions whose true WR equals the global rate, each 1500 games, with sampling noise ≈ ±1.3pp
+     let seed = 7;
+     const rand = () => ((seed = (seed * 1103515245 + 12345) % 2 ** 31) / 2 ** 31);
+-    const champions: Record<string, { augments: { augmentId: string; winRate: number; games: number }[] }> = {};
++    const champions: Record<string, { augments: { augmentId: string; winRate: number; wins: number; games: number }[] }> = {};
+     for (let i = 0; i < 170; i++) {
+       const noise = (rand() + rand() + rand() - 1.5) * 2.6;
+-      champions[`c${i}`] = { augments: [{ augmentId: "A", winRate: 50 + noise, games: 1500 }] };
++      const wins = Math.round(15 * (50 + noise));
++      champions[`c${i}`] = { augments: [{ augmentId: "A", winRate: wins / 15, wins, games: 1500, ...MEASURED_ON }] };
+     }
+-    const r = computeSynergy({ semantics: { "augments[].winRate": { status: "champion-specific" } }, champions }, "A", 50);
++    const r = computeSynergy({ semantics: { "augments[].winRate": { status: "champion-specific" } }, champions }, "A", BASE);
+     expect(r).toEqual({ available: true, rows: [] });
+   });
+ });
+diff --git a/src/lib/__tests__/champion-augment-pair-stats.test.ts b/src/lib/__tests__/champion-augment-pair-stats.test.ts
+index 1e64610..953af1b 100644
+--- a/src/lib/__tests__/champion-augment-pair-stats.test.ts
++++ b/src/lib/__tests__/champion-augment-pair-stats.test.ts
+@@ -57,7 +57,7 @@ describe("champion augment pair stats truth boundary", () => {
+       sourceSlug: "1002",
+       augmentId: "ApexInventor",
+       sourceKey: "ApexInventor",
+-      population: "tencent/CN",
++      appearancePopulation: "tencent/CN",
+       winRate: 50.33,
+       wins: 1062,
+       games: 2110,
+diff --git a/src/lib/__tests__/champion-page-ranked-wr.test.ts b/src/lib/__tests__/champion-page-ranked-wr.test.ts
+new file mode 100644
+index 0000000..27b886a
+--- /dev/null
++++ b/src/lib/__tests__/champion-page-ranked-wr.test.ts
+@@ -0,0 +1,95 @@
++import { readFileSync } from "node:fs";
++import path from "node:path";
++import { isValidElement, type ReactElement, type ReactNode } from "react";
++import { renderToStaticMarkup } from "react-dom/server";
++import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
++
++/**
++ * Rendered: the members' "Ranked for this champion" list (proof run 36798238905, herdr B1: it printed the
++ * augment's WR across all champions as a bare percentage). The page is rendered as a member over whatever
++ * data/internal holds. Under champion-specific semantics each row prints the champion's own pair WR or "—" and
++ * no all-champion WR at all; under any other semantics it prints the all-champion WR under a caption that says
++ * so. With the kill switch off it prints no WR.
++ */
++
++const ROOT = process.cwd();
++const read = (rel: string) => JSON.parse(readFileSync(path.join(ROOT, rel), "utf-8"));
++
++vi.mock("@/lib/score/pack", () => ({ loadScorePack: () => null, loadChampionLetters: () => null }));
++vi.mock("@/lib/entitlements/server", () => ({ requireActiveEntitlement: async () => ({ ok: true as const }) }));
++vi.mock("next-intl/server", () => ({ setRequestLocale: () => {}, getTranslations: async () => (key: string) => key }));
++vi.mock("@/i18n/navigation", () => ({
++  Link: "a",
++  redirect: () => {},
++  usePathname: () => "/",
++  useRouter: () => ({ push: () => {}, replace: () => {} }),
++  getPathname: () => "/",
++}));
++
++type El = ReactElement<Record<string, unknown>>;
++function collect(node: ReactNode, rows: El[], text: string[]): void {
++  if (Array.isArray(node)) return node.forEach((n) => collect(n, rows, text));
++  if (typeof node === "string") return void text.push(node);
++  if (!isValidElement(node)) return;
++  const el = node as El;
++  if (typeof el.type === "function" && el.type.name === "AugmentRow") rows.push(el);
++  collect(el.props.children as ReactNode, rows, text);
++}
++
++async function rankedList(slug: string) {
++  const { default: ChampionPage } = await import("@/app/[locale]/champions/[slug]/page");
++  const rows: El[] = [];
++  const text: string[] = [];
++  collect(await ChampionPage({ params: Promise.resolve({ locale: "en", slug }) }), rows, text);
++  return {
++    caption: text.includes("acrossAll"),
++    rows: rows.map((el) => {
++      const cell = /data-wr-scope="(\w+)"[^>]*>([^<]*)</.exec(renderToStaticMarkup(el));
++      return { augmentId: (el.props.aug as { augmentId?: string }).augmentId ?? null, scope: cell?.[1], printed: cell?.[2] };
++    }),
++  };
++}
++
++type PairRow = { augmentId?: string | null; winRate: number | null; wins?: number; games?: number };
++const build = read("data/internal/champion-build-feed.json") as {
++  semantics?: Record<string, { status?: string }>;
++  champions: Record<string, { augments: PairRow[] }>;
++};
++const statsRows = (read("data/internal/augment-stats-feed.json") as { rows: { augmentId?: string; winRate: number | null; availability?: string }[] }).rows;
++const championSpecific = build.semantics?.["augments[].winRate"]?.status === "champion-specific";
++const pct = (x: number) => `${x.toFixed(1)}%`;
++
++describe("the members' ranked list prints whose WR it is", () => {
++  beforeEach(() => {
++    // the page reads the entitlement only when Supabase is configured
++    vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "https://project.supabase.co");
++    vi.stubEnv("NEXT_PUBLIC_SUPABASE_ANON_KEY", "anon-key");
++  });
++  afterEach(() => vi.unstubAllEnvs());
++
++  test.each(["yasuo", "jinx", "lux", "leona", "yuumi"])("%s", async (slug) => {
++    const { caption, rows } = await rankedList(slug);
++    expect(rows.length).toBeGreaterThan(0);
++    for (const r of rows) {
++      const own = build.champions[slug]?.augments.find((a) => a.augmentId === r.augmentId && a.winRate != null && a.wins != null && a.games);
++      const global = statsRows.find((g) => g.augmentId === r.augmentId && g.availability === "live")?.winRate ?? null;
++      if (championSpecific) {
++        // the champion's own WR or nothing: never the all-champion WR in its place
++        expect(r).toEqual(own ? { augmentId: r.augmentId, scope: "champion", printed: pct(own.winRate!) } : { augmentId: r.augmentId, scope: "unavailable", printed: "—" });
++      } else {
++        expect(r).toEqual(global != null ? { augmentId: r.augmentId, scope: "global", printed: pct(global) } : { augmentId: r.augmentId, scope: "unavailable", printed: "—" });
++      }
++    }
++    // an all-champion WR is printed only under the caption that says so
++    expect(caption).toBe(rows.some((r) => r.scope === "global"));
++    if (championSpecific) expect(caption).toBe(false);
++  });
++
++  test("prints no WR with the kill switch off", async () => {
++    vi.stubEnv("WASFUN_AUGMENT_STATS", "off");
++    const { caption, rows } = await rankedList("yasuo");
++    expect(rows.length).toBeGreaterThan(0);
++    expect(rows.every((r) => r.scope === "unavailable" && r.printed === "—")).toBe(true);
++    expect(caption).toBe(false);
++  });
++});
+diff --git a/src/lib/augments/broadcast-stats.ts b/src/lib/augments/broadcast-stats.ts
+index 7923d36..6817342 100644
+--- a/src/lib/augments/broadcast-stats.ts
++++ b/src/lib/augments/broadcast-stats.ts
+@@ -14,8 +14,11 @@
+  *     arrow.
+  *   - synergy (champions with a significantly higher WR on an augment) needs a
+  *     champion's OWN denominator-backed win rate on the augment. The feed
+- *     semantics are the gate: only "champion-specific" rows with games can be
+- *     tested; global-copy, mixed, unknown and unpublished rows stay unavailable.
++ *     semantics are the gate: only "champion-specific" rows whose wins and
++ *     games reproduce their rate can be tested; global-copy, mixed, unknown and
++ *     unpublished rows stay unavailable. A pair WR is compared with the
++ *     all-champion WR only when both state the same population and patch and
++ *     the latter carries its own game count: unknown is never taken for equal.
+  */
+ import { randomBytes } from "node:crypto";
+ import { existsSync, readFileSync, statSync } from "node:fs";
+@@ -24,15 +27,32 @@ import { gunzipSync } from "node:zlib";
+ import { augmentStatsEnabled } from "@/lib/stats/kill-switch";
+ import { criticalZ, patchDataState } from "@/lib/score/movers";
+ import { sameRelease } from "@/lib/patch";
++import { measuredOutcome, type PairOutcome } from "@/lib/champions/augment-pair-stats";
+ 
+ const DATA = path.join(process.cwd(), "data", "internal");
+ 
+-type StatsRow = { augmentId?: string; sourceSlug?: string; name?: string; winRate: number | null; pickRate: number | null; availability?: string };
++type StatsRow = {
++  augmentId?: string;
++  sourceSlug?: string;
++  name?: string;
++  winRate: number | null;
++  pickRate: number | null;
++  availability?: string;
++  population?: string;
++  /** written only when the WR comes from another population than the row's */
++  winRatePopulation?: string;
++  games?: number | null;
++};
+ type StatsFeed = { dataDate?: string; patch?: string; provenance?: { provider?: string }; rows: StatsRow[] };
+ 
++/** What a win rate measured; null where the feed does not say. */
++export type WinRateOutcome = { population: string | null; patch: string | null; date: string | null; games: number | null };
++
+ export type AugmentStat = {
+   /** win rate across all champions, percent */
+   wr: number | null;
++  /** the population, patch and date (every row is on the feed's) and game count behind `wr` */
++  wrOutcome: WinRateOutcome;
+   /** pick rate across all champions, percent */
+   pr: number | null;
+   /** change since the previous day's snapshot, points; null when unmeasured */
+@@ -94,7 +114,13 @@ export function buildAugmentStats(feed: StatsFeed, previous: StatsFeed | null, p
+     if (r.availability !== "live") continue;
+     const p = prev.get(r.augmentId);
+     const diff = (a: number | null, b: number | null | undefined) => (a != null && b != null ? round1(a - b) : null);
+-    byId.set(r.augmentId, { wr: r.winRate, pr: r.pickRate, wrDay: diff(r.winRate, p?.winRate), prDay: diff(r.pickRate, p?.pickRate) });
++    byId.set(r.augmentId, {
++      wr: r.winRate,
++      wrOutcome: { population: r.winRatePopulation ?? r.population ?? null, patch: feed.patch ?? null, date: feed.dataDate ?? null, games: r.games ?? null },
++      pr: r.pickRate,
++      wrDay: diff(r.winRate, p?.winRate),
++      prDay: diff(r.pickRate, p?.pickRate),
++    });
+   }
+   return { patch: feed.patch ?? null, dataDate: feed.dataDate ?? null, byId };
+ }
+@@ -131,32 +157,72 @@ export function loadAugmentStats(): AugmentStats | null {
+ // ── Synergy ────────────────────────────────────────────────────────────────
+ 
+ export type SynergyRow = { slug: string; wr: number; lift: number; games: number };
++/** Why a measured pair WR is not compared with the all-champion WR, in the order the checks run. */
++const NOT_COMPARABLE = ["missing-outcome-provenance", "population-mismatch", "patch-mismatch", "baseline-without-denominator"] as const;
++type NotComparable = (typeof NOT_COMPARABLE)[number];
+ export type Synergy =
+-  | { available: false; reason: "kill-switch" | "no-champion-rates" | "no-stats" }
++  | { available: false; reason: "kill-switch" | "no-champion-rates" | "no-stats" | NotComparable }
+   /** rows: every qualifying champion, strongest first (callers cap what they show) */
+   | { available: true; rows: SynergyRow[] };
+ 
+-type ChampionAugmentRow = { augmentId?: string; winRate?: number | null; games?: number | null };
++type ChampionAugmentRow = {
++  augmentId?: string;
++  winRate?: number | null;
++  wins?: number | null;
++  games?: number | null;
++  /** the provider's ranking/appearance population: not the win rate's */
++  population?: string;
++  /** what the win rate measured; absent when the row states none */
++  winRatePopulation?: string;
++  winRatePatch?: string;
++  winRateDate?: string;
++};
+ type BuildFeed = {
+   semantics?: { "augments[].winRate"?: { status?: string } };
+   champions: Record<string, { augments?: ChampionAugmentRow[] }>;
+ };
++type Measured = PairOutcome & { winRate: number; games: number };
++
++/** Null when the pair WR and the all-champion WR measured the same population and patch, with a baseline denominator. */
++function notComparable(pair: Measured, base: WinRateOutcome): NotComparable | null {
++  if (!pair.winRatePopulation || !base.population) return "missing-outcome-provenance";
++  if (pair.winRatePopulation !== base.population) return "population-mismatch";
++  if (!pair.winRatePatch || !base.patch) return "missing-outcome-provenance";
++  if (pair.winRatePatch !== base.patch) return "patch-mismatch";
++  if (base.games == null || !(base.games > 0)) return "baseline-without-denominator";
++  return null;
++}
+ 
+ /**
+  * Champions whose own WR on the augment beats its all-champion WR by at least
+  * 2 points, significant at 95% confidence after a Bonferroni correction for
+- * testing every champion that has the augment (so ~170 tests don't turn noise
+- * into "synergy"). Pure, so it is tested without the feeds.
++ * testing every champion compared (so ~170 tests don't turn noise into
++ * "synergy"). Only like is compared with like (see notComparable); with
++ * nothing to compare there is no claim either way, and the reason says why.
++ * Pure, so it is tested without the feeds.
+  */
+-export function computeSynergy(feed: BuildFeed, augmentId: string, globalWr: number | null): Synergy {
++export function computeSynergy(feed: BuildFeed, augmentId: string, global: Pick<AugmentStat, "wr" | "wrOutcome"> | null): Synergy {
+   // Allow-list: only rates the feed establishes as the champion's own. "global-copy",
+   // "mixed", "unknown" or a missing status all mean there is nothing to test.
+-  if (feed.semantics?.["augments[].winRate"]?.status !== "champion-specific") return { available: false, reason: "no-champion-rates" };
+-  if (globalWr == null) return { available: false, reason: "no-stats" };
++  const status = feed.semantics?.["augments[].winRate"]?.status;
++  if (status !== "champion-specific") return { available: false, reason: "no-champion-rates" };
++  if (global?.wr == null) return { available: false, reason: "no-stats" };
++  const globalWr = global.wr;
+   const p = globalWr / 100;
+-  const tested = Object.entries(feed.champions)
+-    .map(([slug, c]) => [slug, c.augments?.find((a) => a.augmentId === augmentId)] as const)
+-    .filter((x): x is readonly [string, ChampionAugmentRow & { winRate: number; games: number }] => !!x[1] && x[1].winRate != null && !!x[1].games);
++  const excluded = new Set<NotComparable>();
++  const tested: [string, Measured][] = [];
++  for (const [slug, c] of Object.entries(feed.champions)) {
++    const listed = c.augments?.filter((a) => a.augmentId === augmentId) ?? [];
++    // two rows for one augment: which is the champion's is unknown, so neither is tested
++    if (listed.length !== 1) continue;
++    const own = measuredOutcome(listed[0], status);
++    if (own.winRate == null || own.games == null) continue;
++    const why = notComparable(own as Measured, global.wrOutcome);
++    if (why) excluded.add(why);
++    else tested.push([slug, own as Measured]);
++  }
++  // Nothing tested: no claim that any champion does, or does not, win more.
++  if (!tested.length) return { available: false, reason: NOT_COMPARABLE.find((x) => excluded.has(x)) ?? "no-champion-rates" };
+   // One-sided test at a 5% family-wise error: criticalZ is two-sided, so pass 2 × 5%.
+   const zCrit = criticalZ(tested.length, 0.1);
+   const rows: SynergyRow[] = [];
+@@ -165,9 +231,6 @@ export function computeSynergy(feed: BuildFeed, augmentId: string, globalWr: num
+     const z = lift / 100 / Math.sqrt((p * (1 - p)) / r.games);
+     if (lift >= 2 && z >= zCrit) rows.push({ slug, wr: r.winRate, lift: round1(lift), games: r.games });
+   }
+-  // If no published pair row carries a game count, nothing can be tested.
+-  const anyGames = Object.values(feed.champions).some((c) => c.augments?.some((a) => a.games));
+-  if (!anyGames) return { available: false, reason: "no-champion-rates" };
+   return { available: true, rows: rows.sort((a, b) => b.lift - a.lift) };
+ }
+ 
+@@ -176,7 +239,7 @@ export function loadSynergy(augmentId: string): Synergy {
+   if (!stats) return { available: false, reason: augmentStatsEnabled() ? "no-stats" : "kill-switch" };
+   const feed = readJson<BuildFeed>("champion-build-feed.json");
+   if (!feed) return { available: false, reason: "no-stats" };
+-  return computeSynergy(feed, augmentId, stats.byId.get(augmentId)?.wr ?? null);
++  return computeSynergy(feed, augmentId, stats.byId.get(augmentId) ?? null);
+ }
+ 
+ // ── Patch changes ──────────────────────────────────────────────────────────
+diff --git a/src/lib/champions/augment-pair-stats.ts b/src/lib/champions/augment-pair-stats.ts
+index b8c0462..5734b77 100644
+--- a/src/lib/champions/augment-pair-stats.ts
++++ b/src/lib/champions/augment-pair-stats.ts
+@@ -5,14 +5,17 @@
+  * truth boundary between provider rows and product surfaces:
+  *
+  * - winRate is exposed only when the feed establishes champion-specific
+- *   semantics and the row carries a self-consistent wins/games denominator;
++ *   semantics and the row carries a self-consistent wins/games denominator,
++ *   together with the population, patch and date it measured;
++ * - a champion surface prints the champion's own WR or none, and the WR across
++ *   all champions only under its own label (championAugmentWinRates);
+  * - appearanceRate stays a separately named measurement. It is never called
+  *   pick rate while its denominator is unconfirmed;
+  * - unresolved provider identities remain in rows for provenance/coverage,
+  *   but have augmentId = null and therefore cannot masquerade as another card;
+  * - the augment-statistics kill switch removes the whole surface.
+  */
+-import { readFileSync } from "node:fs";
++import { readFileSync, statSync } from "node:fs";
+ import path from "node:path";
+ import { augmentStatsEnabled } from "@/lib/stats/kill-switch";
+ 
+@@ -30,6 +33,9 @@ type PairRow = {
+   winRate?: number | null;
+   games?: number | null;
+   wins?: number | null;
++  winRatePopulation?: string | null;
++  winRatePatch?: string | null;
++  winRateDate?: string | null;
+ };
+ 
+ export type ChampionAugmentPairStat = {
+@@ -38,11 +44,16 @@ export type ChampionAugmentPairStat = {
+   sourceKey: string | null;
+   name: string | null;
+   rarity: string | null;
+-  population: string | null;
++  /** The provider's ranking/appearance population: not the win rate's (winRatePopulation). */
++  appearancePopulation: string | null;
+   /** True champion+augment WR, percent. Null unless denominator-backed. */
+   winRate: number | null;
+   wins: number | null;
+   games: number | null;
++  /** What winRate measured. Null with it, or when the row states none. */
++  winRatePopulation: string | null;
++  winRatePatch: string | null;
++  winRateDate: string | null;
+   /**
+    * Provider pair appearance measurement, percent.
+    * This is deliberately not named pickRate: its denominator is not confirmed.
+@@ -69,11 +80,16 @@ export type ChampionPairFeed = {
+   champions?: Record<string, { augments?: PairRow[] }>;
+ };
+ 
+-function measuredOutcome(
+-  row: PairRow,
+-  semantics: string,
+-): Pick<ChampionAugmentPairStat, "winRate" | "wins" | "games"> {
+-  if (semantics !== "champion-specific") return { winRate: null, wins: null, games: null };
++export type PairOutcome = Pick<ChampionAugmentPairStat, "winRate" | "wins" | "games" | "winRatePopulation" | "winRatePatch" | "winRateDate">;
++const NO_OUTCOME: PairOutcome = { winRate: null, wins: null, games: null, winRatePopulation: null, winRatePatch: null, winRateDate: null };
++const text = (x: unknown): string | null => (typeof x === "string" ? x : null);
++
++/** The row's measured outcome, or none: the one test of "measured" every champion surface and synergy share. */
++export function measuredOutcome(
++  row: Pick<PairRow, "winRate" | "wins" | "games" | "winRatePopulation" | "winRatePatch" | "winRateDate">,
++  semantics: string | undefined,
++): PairOutcome {
++  if (semantics !== "champion-specific") return NO_OUTCOME;
+   const { winRate, wins, games } = row;
+   if (
+     typeof winRate !== "number" ||
+@@ -86,13 +102,20 @@ function measuredOutcome(
+     wins < 0 ||
+     wins > games
+   ) {
+-    return { winRate: null, wins: null, games: null };
++    return NO_OUTCOME;
+   }
+   const fromCounts = (100 * wins) / games;
+   if (Math.abs(fromCounts - winRate) > RATE_TOLERANCE_PCT) {
+-    return { winRate: null, wins: null, games: null };
++    return NO_OUTCOME;
+   }
+-  return { winRate, wins, games };
++  return {
++    winRate,
++    wins,
++    games,
++    winRatePopulation: text(row.winRatePopulation),
++    winRatePatch: text(row.winRatePatch),
++    winRateDate: text(row.winRateDate),
++  };
+ }
+ 
+ /** Pure constructor, kept exported so the truth boundary can be regression-tested. */
+@@ -111,7 +134,7 @@ export function buildChampionAugmentPairStats(
+     sourceKey: typeof row.sourceKey === "string" ? row.sourceKey : null,
+     name: typeof row.name === "string" ? row.name : null,
+     rarity: typeof row.rarity === "string" ? row.rarity : null,
+-    population: typeof row.population === "string" ? row.population : null,
++    appearancePopulation: text(row.population),
+     ...measuredOutcome(row, semantics),
+     appearanceRate:
+       typeof row.appearanceRate === "number" && Number.isFinite(row.appearanceRate)
+@@ -130,11 +153,52 @@ export function buildChampionAugmentPairStats(
+   };
+ }
+ 
++/** The WR a champion surface prints beside an augment, and whose games it measured. */
++export type DisplayWinRate =
++  | { scope: "champion"; value: number; wins: number; games: number; population: string | null; patch: string | null; date: string | null }
++  /** across all champions: the caller labels it so */
++  | { scope: "global"; value: number }
++  | { scope: "unavailable" };
++
++const UNAVAILABLE: DisplayWinRate = { scope: "unavailable" };
++
++/**
++ * Pure. Under champion-specific semantics, the champion's own denominator-backed
++ * pair WR or nothing: never the WR across all champions in its place. Otherwise
++ * (no feed, or champion rows that are not the champion's own) the WR across all
++ * champions, scoped "global" so the caller labels it as such. The feed's stated
++ * semantics decide, never its provider.
++ */
++export function championAugmentWinRates(
++  feed: ChampionPairFeed | null,
++  championSlug: string,
++): (augmentId: string, globalWr: number | null) => DisplayWinRate {
++  if (feed?.semantics?.["augments[].winRate"]?.status !== "champion-specific") {
++    return (_, globalWr) => (globalWr != null ? { scope: "global", value: globalWr } : UNAVAILABLE);
++  }
++  const own = new Map<string, DisplayWinRate>();
++  for (const r of buildChampionAugmentPairStats(feed, championSlug)?.rows ?? []) {
++    if (!r.augmentId) continue;
++    // two rows for one augment: which is the champion's is unknown, so neither is shown
++    own.set(
++      r.augmentId,
++      own.has(r.augmentId) || r.winRate == null || r.wins == null || r.games == null
++        ? UNAVAILABLE
++        : { scope: "champion", value: r.winRate, wins: r.wins, games: r.games, population: r.winRatePopulation, patch: r.winRatePatch, date: r.winRateDate },
++    );
++  }
++  return (augmentId) => own.get(augmentId) ?? UNAVAILABLE;
++}
++
++let cached: { mtime: number; feed: ChampionPairFeed | null } | undefined;
++
++/** Re-read when the feed file changes: it is large, and a member page reads it per request. */
+ function readFeed(): ChampionPairFeed | null {
++  const file = path.join(DATA, "champion-build-feed.json");
+   try {
+-    return JSON.parse(
+-      readFileSync(path.join(DATA, "champion-build-feed.json"), "utf-8"),
+-    ) as ChampionPairFeed;
++    const mtime = statSync(file).mtimeMs;
++    if (cached?.mtime !== mtime) cached = { mtime, feed: JSON.parse(readFileSync(file, "utf-8")) as ChampionPairFeed };
++    return cached.feed;
+   } catch {
+     return null;
+   }
+@@ -148,3 +212,11 @@ export function loadChampionAugmentPairStats(
+   const feed = readFeed();
+   return feed ? buildChampionAugmentPairStats(feed, championSlug) : null;
+ }
++
++/** Server-side: the WR lookup for a champion page. With the kill switch off there is none to show. */
++export function loadChampionAugmentWinRates(
++  championSlug: string,
++): (augmentId: string, globalWr: number | null) => DisplayWinRate {
++  if (!augmentStatsEnabled()) return () => UNAVAILABLE;
++  return championAugmentWinRates(readFeed(), championSlug);
++}

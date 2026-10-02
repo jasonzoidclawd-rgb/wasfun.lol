@@ -1,0 +1,92 @@
+/**
+ * r1 reconciliation (§28): mechanical reproductions of the reviewer-only blockers astraHigh:A2, A3, A5 and herdr:B1,
+ * run against the fixed code a6f8abc over the frozen candidate (the disposable site worktree, candidate in data/internal).
+ * Not committed as a test: copied in, run, removed.
+ *
+ *   cp r1-repro.test.ts.txt <site worktree>/src/lib/__tests__/zz-r1-repro.test.ts
+ *   REPRO_OUT=<file> npx vitest run src/lib/__tests__/zz-r1-repro.test.ts
+ */
+import { writeFileSync } from "node:fs";
+import { isValidElement, type ReactElement, type ReactNode } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, test, vi } from "vitest";
+import { computeSynergy } from "@/lib/augments/broadcast-stats";
+import { championAugmentWinRates } from "@/lib/champions/augment-pair-stats";
+import { handleSynergy } from "@/lib/api/synergy";
+
+vi.mock("@/lib/score/pack", () => ({ loadScorePack: () => null, loadChampionLetters: () => null }));
+vi.mock("@/lib/entitlements/server", () => ({ requireActiveEntitlement: async () => ({ ok: true as const }) }));
+vi.mock("next-intl/server", () => ({ setRequestLocale: () => {}, getTranslations: async () => (key: string) => key }));
+vi.mock("@/i18n/navigation", () => ({
+  Link: "a", redirect: () => {}, usePathname: () => "/", useRouter: () => ({ push: () => {}, replace: () => {} }), getPathname: () => "/",
+}));
+
+const OUT = process.env.REPRO_OUT ?? "";
+const out: Record<string, unknown> = {};
+const SPECIFIC = { "augments[].winRate": { status: "champion-specific" } };
+const feedWith = (row: Record<string, unknown>) => ({ semantics: SPECIFIC, champions: { yasuo: { augments: [{ augmentId: "A", ...row }] } } });
+
+type El = ReactElement<Record<string, unknown>>;
+function collect(node: ReactNode, found: { rows: El[]; pools: El[] }): void {
+  if (Array.isArray(node)) return node.forEach((n) => collect(n, found));
+  if (!isValidElement(node)) return;
+  const el = node as El;
+  if (typeof el.type === "function" && el.type.name === "AugmentRow") found.rows.push(el);
+  if (typeof el.type === "function" && el.type.name === "PoolConstructionSection") found.pools.push(el);
+  collect(el.props.children as ReactNode, found);
+}
+
+describe.skipIf(!OUT)("r1 reviewer-only blockers", () => {
+  test("astraHigh:A2 — a WR its counts do not reproduce at the provider's precision", () => {
+    const row = { sourceSlug: "A", augmentId: "A", winRate: 60.059, wins: 3000, games: 5000, winRatePopulation: "aramgg-client-upload/WORLD", winRatePatch: "26.19", winRateDate: "2026-09-26" };
+    const shown = championAugmentWinRates({ patch: "26.19", dataDate: "2026-09-26", semantics: SPECIFIC, champions: { yasuo: { augments: [row] } } }, "yasuo")("A", 50);
+    const syn = computeSynergy(feedWith(row), "A", { wr: 50, wrOutcome: { population: "aramgg-client-upload/WORLD", patch: "26.19", date: "2026-09-26", games: 400000 } });
+    out.A2 = { input: row, display: shown, pagePrints: shown.scope === "champion" ? `${shown.value.toFixed(1)}%` : "—",
+      countsGive: `${((100 * 3000) / 5000).toFixed(1)}%`, errorPct: Math.abs(60.059 - 60), synergy: syn };
+  });
+
+  test("astraHigh:A3 — equal but partly unstated populations", () => {
+    out.A3 = ["unstated/WORLD", "aramgg-client-upload/unstated", "unstated/unstated"].map((population) => {
+      const row = { winRate: 60, wins: 3000, games: 5000, winRatePopulation: population, winRatePatch: "26.19" };
+      return { population, synergy: computeSynergy(feedWith(row), "A", { wr: 50, wrOutcome: { population, patch: "26.19", date: null, games: 400000 } }) };
+    });
+  });
+
+  test("herdr:B1 (= astraHigh:A1 on Q3/Q4/Q16) — what a qualifying synergy row and the member API keep", async () => {
+    const row = { winRate: 60, wins: 3000, games: 5000, winRatePopulation: "aramgg-client-upload/WORLD", winRatePatch: "26.19", winRateDate: "2026-09-30" };
+    const syn = computeSynergy(feedWith(row), "A", { wr: 50, wrOutcome: { population: row.winRatePopulation, patch: "26.19", date: "2026-09-30", games: 400000 } });
+    const res = await handleSynergy(new Request("http://test.local/api/synergy?id=A&locale=en"), {
+      statsEnabled: () => true, synergy: () => syn, globalWr: () => 50, isMember: async () => true,
+      champions: () => [{ slug: "yasuo", name: "Yasuo", icon: "yasuo.png" } as never], salt: () => "s",
+    });
+    const body = (await res.json()) as { rows?: Record<string, unknown>[] };
+    const kept = (r: Record<string, unknown> | undefined) => Object.keys(r ?? {}).sort();
+    const need = ["wins", "games", "winRatePopulation", "winRatePatch", "winRateDate"];
+    out.B1 = { input: row, synergy: syn, synergyRowKeys: kept(syn.available ? syn.rows[0] : undefined),
+      memberApiRowKeys: kept(body.rows?.[0]),
+      missingFromSynergyRow: need.filter((k) => !(syn.available && syn.rows[0] && k in syn.rows[0])),
+      missingFromMemberApiRow: need.filter((k) => !(body.rows?.[0] && k in body.rows[0])) };
+  });
+
+  test("astraHigh:A5 — the member champion page with WASFUN_AUGMENT_STATS=off", async () => {
+    vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "https://project.supabase.co");
+    vi.stubEnv("NEXT_PUBLIC_SUPABASE_ANON_KEY", "anon-key");
+    vi.stubEnv("WASFUN_AUGMENT_STATS", "off");
+    const { default: ChampionPage } = await import("@/app/[locale]/champions/[slug]/page");
+    const found = { rows: [] as El[], pools: [] as El[] };
+    collect(await ChampionPage({ params: Promise.resolve({ locale: "en", slug: "yasuo" }) }), found);
+    const rows = found.rows.map((el) => {
+      const html = renderToStaticMarkup(el);
+      const text = html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+      return { augmentId: (el.props.aug as { augmentId?: string }).augmentId ?? null, score: el.props.score,
+        printedScore: Math.round(el.props.score as number), breakdown: el.props.breakdown,
+        wrCell: /data-wr-scope="(\w+)"[^>]*>([^<]*)</.exec(html)?.slice(1) ?? null, text };
+    });
+    const highlights = (found.pools[0]?.props.highlights as { aug: { slug: string }; score: number }[] | undefined) ?? [];
+    out.A5 = { switch: process.env.WASFUN_AUGMENT_STATS, rankedRows: rows.length, rows: rows.slice(0, 5),
+      poolHighlights: highlights.map((h) => ({ slug: h.aug.slug, score: h.score, printedScore: Math.round(h.score) })),
+      poolHighlightsMarkupHasScore: found.pools[0] ? renderToStaticMarkup(found.pools[0]).includes(`>${Math.round(highlights[0]?.score ?? NaN)}<`) : null };
+    vi.unstubAllEnvs();
+    writeFileSync(OUT, JSON.stringify(out, null, 1) + "\n");
+  });
+});

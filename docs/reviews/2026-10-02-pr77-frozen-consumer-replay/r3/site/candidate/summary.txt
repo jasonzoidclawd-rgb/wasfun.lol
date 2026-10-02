@@ -1,0 +1,33 @@
+worktree HEAD 96fe62ccf853a4fa7da4bf8a0a5d3ba4e3ae684a
+data/internal feeds:
+80804590b1eec68b9f52b0bd64a0ce198953086cf5bbdc1b7cb591b3ffa3bc81  data/internal/augment-stats-feed.json
+e3c152d3528324f7d44462ae140ec75a4c0f4cda78e6761a29087143539e7a16  data/internal/champion-build-feed.json
+34b1abb4327ac6dd3465b0bd45aa1d17bc6e94a2a5d7b4b88298a6faafb04e91  data/internal/stats-snapshots/2026-09-21/augment-stats-feed.json.gz
+4e8be32b83a0e04050a15be1f87e806054db8fe867b2d17af27e50c95a67002b  data/internal/stats-snapshots/2026-09-25/augment-stats-feed.json.gz
+29ead775fee0b92536b0097cfdd6fed4d249f619b8b637838ffe52127180234c  data/internal/stats-snapshots/2026-09-26/augment-stats-feed.json.gz
+689478bd9d8d3cc13b1b6d0f828dd17e5cecfabe8c31dae83945ec524254a1af  data/internal/stats-snapshots/2026-09-28/augment-stats-feed.json.gz
+1843d6f1c3aa34103124adc374bcce5525c18ef2951901a3878e8e65884d9b53  data/internal/stats-snapshots/2026-09-29/augment-stats-feed.json.gz
+6c2be2ff5c4e19b2cacafefc31d2b9fb1d4e50f64e993bddf18ef81fd39ffa08  data/internal/stats-snapshots/2026-09-21/champion-build-feed.json.gz
+a246ce2aabff5df1c0d08f6792ed4384588decc8bcdaaef148280bea6b4a0d6a  data/internal/stats-snapshots/2026-09-25/champion-build-feed.json.gz
+5cb63789d9ba45ba8b2215e90aea4073d9dce4d52488b108b2f28118b1922105  data/internal/stats-snapshots/2026-09-26/champion-build-feed.json.gz
+bd7a8eb2d0e7e66292e23f4e8674754d380050517da91c4a3c435c46171e8d4a  data/internal/stats-snapshots/2026-09-28/champion-build-feed.json.gz
+4f564cc15f4a69af367e1903004fbb96b3d3324237699be6a810ffad1f1f194c  data/internal/stats-snapshots/2026-09-29/champion-build-feed.json.gz
+npm-test exit=1 secs=22
+lint exit=0 secs=6
+validate-feeds exit=0 secs=0
+build exit=0 secs=149
+boundary exit=0 secs=0
+rendered-lint exit=0 secs=10
+killswitch-on exit=0 secs=771
+build-off exit=0 secs=106
+killswitch-off exit=0 secs=780
+overlay-test exit=0 secs=1
+overlay-build exit=0 secs=1
+overlay-audit exit=0 secs=0
+py-unittest exit=0 secs=42
+py-model exit=0 secs=3
+git status --short after the suite:
+ M data/internal/augment-stats-feed.json
+ M data/internal/champion-build-feed.json
+?? data/internal/stats-snapshots/2026-09-26/
+done 2026-10-02T17:02:28Z

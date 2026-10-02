@@ -1,0 +1,11 @@
+# disposable site worktree at 50f3575b413287a4cb51667ff79920ccbb0907bf, data/internal = the round-2 candidate (r2/site/candidate/write-candidate.log); cmd: cp site/member-render-dump.test.ts.txt src/lib/__tests__/zz-member-render-dump.test.ts && RENDER_OUT=r2/site/candidate/member-render-rows.json npx vitest run src/lib/__tests__/zz-member-render-dump.test.ts (round 1's file, unchanged; copy removed after)
+
+ RUN  v4.1.5 ~/Desktop/mayhem-oracle-worktrees/wasfun-aramgg-frozen-fix-site
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  22:40:41
+   Duration  511ms (transform 118ms, setup 0ms, import 29ms, tests 401ms, environment 0ms)
+
+exit 0

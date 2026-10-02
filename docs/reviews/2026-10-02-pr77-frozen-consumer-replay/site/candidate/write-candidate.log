@@ -1,0 +1,26 @@
+# disposable worktree ~/Desktop/mayhem-oracle-worktrees/wasfun-aramgg-frozen-fix-site at a6f8abcdebd9addf1eeb4b7a4e6bc01b0ac4eb90; candidate $W/.frozen-fixed (hashes = fixed/sha256.txt); no network
+{
+ "candidate": "~/Desktop/mayhem-oracle-worktrees/wasfun-aramgg-frozen-fix/.frozen-fixed",
+ "worktree": "~/Desktop/mayhem-oracle-worktrees/wasfun-aramgg-frozen-fix-site",
+ "written": {
+  "data/internal/augment-stats-feed.json": "80804590b1eec68b9f52b0bd64a0ce198953086cf5bbdc1b7cb591b3ffa3bc81",
+  "data/internal/champion-build-feed.json": "e3c152d3528324f7d44462ae140ec75a4c0f4cda78e6761a29087143539e7a16",
+  "data/internal/stats-snapshots/2026-09-26/augment-stats-feed.json.gz": "29ead775fee0b92536b0097cfdd6fed4d249f619b8b637838ffe52127180234c",
+  "data/internal/stats-snapshots/2026-09-26/champion-build-feed.json.gz": "5cb63789d9ba45ba8b2215e90aea4073d9dce4d52488b108b2f28118b1922105"
+ },
+ "rereadIdentical": {
+  "data/internal/augment-stats-feed.json": true,
+  "data/internal/champion-build-feed.json": true,
+  "data/internal/stats-snapshots/2026-09-26/augment-stats-feed.json.gz": true,
+  "data/internal/stats-snapshots/2026-09-26/champion-build-feed.json.gz": true
+ },
+ "pruned": [],
+ "validator": {
+  "errors": [],
+  "warnings": [
+   "champion-build-feed: champion augment win rates are now champion-specific (7/20082 equal to global); re-run scripts/model/interaction_spread.py and revisit the pooling fallback",
+   "augment-kit-tags: 4 unreviewed (count as neutral): ['ARAM_ClownCollege', 'ARAM_ImTheJuggernaut', 'Overloaded', 'SurgeField']"
+  ]
+ }
+}
+exit 0

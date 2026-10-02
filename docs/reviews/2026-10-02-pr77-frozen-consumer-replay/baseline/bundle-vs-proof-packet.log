@@ -1,0 +1,18 @@
+archive-manifest.json: identical
+evidence.json: DIFFERS
+951,952c951,952
+<                 "stats-snapshots/2026-09-26/augment-stats-feed.json.gz": "98e1244311559f33b7d386ad221a41c54590d11698c9686a41f2fa7cfd6191b0",
+<                 "stats-snapshots/2026-09-26/champion-build-feed.json.gz": "8f31faf14b134cb0a6da14f6ef6dd052611f1d7996cf975a8264aef9fd57fd6f"
+---
+>                 "stats-snapshots/2026-09-26/augment-stats-feed.json.gz": "154b2044b4067e540319c8a3a18ea44d8bfeb002e67a59f19571af33791adf6e",
+>                 "stats-snapshots/2026-09-26/champion-build-feed.json.gz": "d2a3e71d18aec3f7e8203f2a3b77c972a2d30f6f2ff7dbed052c50ae5883d819"
+examples.json: identical
+manifest-173.csv: identical
+manifest-173.json: identical
+verdict.json: DIFFERS
+131,132c131,132
+<         "stats-snapshots/2026-09-26/augment-stats-feed.json.gz": "98e1244311559f33b7d386ad221a41c54590d11698c9686a41f2fa7cfd6191b0",
+<         "stats-snapshots/2026-09-26/champion-build-feed.json.gz": "8f31faf14b134cb0a6da14f6ef6dd052611f1d7996cf975a8264aef9fd57fd6f"
+---
+>         "stats-snapshots/2026-09-26/augment-stats-feed.json.gz": "154b2044b4067e540319c8a3a18ea44d8bfeb002e67a59f19571af33791adf6e",
+>         "stats-snapshots/2026-09-26/champion-build-feed.json.gz": "d2a3e71d18aec3f7e8203f2a3b77c972a2d30f6f2ff7dbed052c50ae5883d819"

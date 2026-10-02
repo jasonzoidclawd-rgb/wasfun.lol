@@ -1,0 +1,33 @@
+worktree HEAD a6f8abcdebd9addf1eeb4b7a4e6bc01b0ac4eb90
+data/internal feeds:
+df901d12e709daf856c051a66e8a1fbbecc1057e3658d6ec01ff32884b6a1224  data/internal/augment-stats-feed.json
+a1b543551335032e575ab406b46c9dc0666aefdb124e1d2a4e09cd46313e06a7  data/internal/champion-build-feed.json
+34b1abb4327ac6dd3465b0bd45aa1d17bc6e94a2a5d7b4b88298a6faafb04e91  data/internal/stats-snapshots/2026-09-21/augment-stats-feed.json.gz
+4e8be32b83a0e04050a15be1f87e806054db8fe867b2d17af27e50c95a67002b  data/internal/stats-snapshots/2026-09-25/augment-stats-feed.json.gz
+689478bd9d8d3cc13b1b6d0f828dd17e5cecfabe8c31dae83945ec524254a1af  data/internal/stats-snapshots/2026-09-28/augment-stats-feed.json.gz
+1843d6f1c3aa34103124adc374bcce5525c18ef2951901a3878e8e65884d9b53  data/internal/stats-snapshots/2026-09-29/augment-stats-feed.json.gz
+6c2be2ff5c4e19b2cacafefc31d2b9fb1d4e50f64e993bddf18ef81fd39ffa08  data/internal/stats-snapshots/2026-09-21/champion-build-feed.json.gz
+a246ce2aabff5df1c0d08f6792ed4384588decc8bcdaaef148280bea6b4a0d6a  data/internal/stats-snapshots/2026-09-25/champion-build-feed.json.gz
+bd7a8eb2d0e7e66292e23f4e8674754d380050517da91c4a3c435c46171e8d4a  data/internal/stats-snapshots/2026-09-28/champion-build-feed.json.gz
+4f564cc15f4a69af367e1903004fbb96b3d3324237699be6a810ffad1f1f194c  data/internal/stats-snapshots/2026-09-29/champion-build-feed.json.gz
+npm-test exit=0 secs=21
+lint exit=0 secs=5
+validate-feeds exit=0 secs=0
+build exit=0 secs=62
+boundary exit=0 secs=0
+rendered-lint exit=0 secs=20
+killswitch-on exit=0 secs=1214
+build-off exit=0 secs=52
+killswitch-off exit=0 secs=711
+overlay-test exit=0 secs=1
+overlay-build exit=0 secs=1
+overlay-audit exit=0 secs=1
+py-unittest exit=0 secs=29
+py-model exit=0 secs=3
+git status --short after the suite:
+?? .frozen-baseline-verifier/
+?? .frozen-baseline/
+?? .frozen-fixed-verifier/
+?? .frozen-fixed/
+?? docs/reviews/2026-10-02-pr77-frozen-consumer-replay/
+done 2026-10-01T18:11:27Z

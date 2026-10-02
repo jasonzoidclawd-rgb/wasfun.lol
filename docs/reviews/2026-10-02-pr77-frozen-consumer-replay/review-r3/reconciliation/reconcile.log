@@ -1,0 +1,27 @@
+herdr/review-2.md: OK
+herdr-prompt-full.md: OK
+herdr-message.txt: OK
+herdr-startup.txt: OK
+herdr-scrollback.txt: OK
+herdr-approvals.jsonl: OK
+herdr-commands.json: OK
+herdr-audit.log: OK
+herdr-run.json: OK
+herdr-screen-before.txt: OK
+herdr-screen-after.txt: OK
+herdr-agent-before.json: OK
+herdr-agent-after.json: OK
+herdr-wait.json: OK
+herdr-start.txt: OK
+sealed-before.txt: OK
+sealed-after.txt: OK
+supervisor/hand.py: OK
+supervisor/herdr_audit.py: OK
+supervisor/supervise.py: OK
+herdr-work-manifest.txt: OK
+prompt-1.md: OK
+review-1.md: OK
+astra.log: OK
+astra-run.json: OK
+VERDICT: PASS
+reconcile exit 0

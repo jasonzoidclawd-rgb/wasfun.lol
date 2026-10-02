@@ -1,0 +1,21 @@
+{
+ "start": "2026-10-02T07:40:27Z",
+ "end": "2026-10-02T08:07:36Z",
+ "endSource": "supervisor 'settled' event (agent idle, review-2.md present)",
+ "pane": "w8:p1",
+ "codexThread": "01a0fb8a-32eb-7c70-9117-861a86236689",
+ "approvalsLogged": 29,
+ "approvedBySupervisor": 13,
+ "escalatedBySupervisor": 8,
+ "approvedByHand": 7,
+ "deniedByHand": 1,
+ "messagesSent": 2,
+ "notes": 1,
+ "supervisorRevisions": [
+  "924d43dd38a16f0e0b13975c8db53785bfbab7238ff70fa281ddcd9f5c611736"
+ ],
+ "commandsInSessionRecord": 21,
+ "commandsWithoutLogEntry": 0,
+ "otherTools": 0,
+ "sealedMentions": 0
+}

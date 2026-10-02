@@ -1,0 +1,1850 @@
+{
+ "candidate": {
+  "sha256": {
+   "augment-stats-feed.json": "80804590b1eec68b9f52b0bd64a0ce198953086cf5bbdc1b7cb591b3ffa3bc81",
+   "champion-build-feed.json": "e3c152d3528324f7d44462ae140ec75a4c0f4cda78e6761a29087143539e7a16",
+   "stats-snapshots/2026-09-26/augment-stats-feed.json.gz": "29ead775fee0b92536b0097cfdd6fed4d249f619b8b637838ffe52127180234c",
+   "stats-snapshots/2026-09-26/champion-build-feed.json.gz": "5cb63789d9ba45ba8b2215e90aea4073d9dce4d52488b108b2f28118b1922105"
+  }
+ },
+ "synergy": {
+  "liveAugments": 195,
+  "listedRows": 0,
+  "listed": [],
+  "unavailableByReason": {
+   "population-mismatch": 195
+  },
+  "preFixMethodWouldList": 355,
+  "cited": [
+   {
+    "slug": "zilean",
+    "augmentId": "ARAM_MountainSoul",
+    "pair": {
+     "winRate": 56.73,
+     "wins": 236,
+     "games": 416,
+     "winRatePopulation": "aramgg-client-upload/WORLD",
+     "winRatePatch": "26.18",
+     "winRateDate": "2026-09-21"
+    },
+    "baseline": {
+     "wr": 47.92,
+     "population": "tencent/CN",
+     "patch": "26.19",
+     "date": "2026-09-26",
+     "games": null
+    },
+    "synergy": {
+     "available": false,
+     "reason": "population-mismatch"
+    }
+   },
+   {
+    "slug": "twistedfate",
+    "augmentId": "Ability_SelfAOE_DoubleCast",
+    "pair": {
+     "winRate": 70.25,
+     "wins": 8504,
+     "games": 12105,
+     "winRatePopulation": "aramgg-client-upload/WORLD",
+     "winRatePatch": "26.19",
+     "winRateDate": "2026-09-30"
+    },
+    "baseline": {
+     "wr": 51.98,
+     "population": "tencent/CN",
+     "patch": "26.19",
+     "date": "2026-09-26",
+     "games": null
+    },
+    "synergy": {
+     "available": false,
+     "reason": "population-mismatch"
+    }
+   }
+  ]
+ },
+ "pairAccessor": {
+  "feedRow": {
+   "rarity": "gold",
+   "sourceSlug": "1002",
+   "name": "Apex Inventor",
+   "listPosition": 80,
+   "appearanceRate": 1.13,
+   "winRate": 44.85,
+   "augmentId": "ARAM_ApexInventor",
+   "identity": "key",
+   "sourceKey": "ARAM_ApexInventor",
+   "population": "tencent/CN",
+   "sourceRank": 80,
+   "sourceTier": 3,
+   "games": 651,
+   "wins": 292,
+   "winRatePopulation": "aramgg-client-upload/WORLD",
+   "winRatePatch": "26.18",
+   "winRateDate": "2026-09-21",
+   "winRateGeneratedAt": "2026-09-21T09:08:31.933Z",
+   "winRateMinimumGames": 255
+  },
+  "accessorRow": {
+   "sourceSlug": "1002",
+   "augmentId": "ARAM_ApexInventor",
+   "sourceKey": "ARAM_ApexInventor",
+   "name": "Apex Inventor",
+   "rarity": "gold",
+   "appearancePopulation": "tencent/CN",
+   "winRate": 44.85,
+   "wins": 292,
+   "games": 651,
+   "winRatePopulation": "aramgg-client-upload/WORLD",
+   "winRatePatch": "26.18",
+   "winRateDate": "2026-09-21",
+   "appearanceRate": 1.13
+  },
+  "accessorKeys": [
+   "appearancePopulation",
+   "appearanceRate",
+   "augmentId",
+   "games",
+   "name",
+   "rarity",
+   "sourceKey",
+   "sourceSlug",
+   "winRate",
+   "winRateDate",
+   "winRatePatch",
+   "winRatePopulation",
+   "wins"
+  ],
+  "accessorPatch": "26.19",
+  "accessorDataDate": "2026-09-26"
+ },
+ "championPage": {
+  "champions": [
+   "yasuo",
+   "jinx",
+   "lux",
+   "leona",
+   "yuumi"
+  ],
+  "sharedLiveAugmentsMeasuredOnAllFive": 29,
+  "augmentsShownAsEachChampionsOwn": 29,
+  "rows": [
+   {
+    "augmentId": "ARAM_ApexInventor",
+    "global": 49.74,
+    "shown": {
+     "yasuo": {
+      "scope": "champion",
+      "value": 49.83,
+      "wins": 445,
+      "games": 893,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "jinx": {
+      "scope": "champion",
+      "value": 46.88,
+      "wins": 301,
+      "games": 642,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.18",
+      "date": "2026-09-21"
+     },
+     "lux": {
+      "scope": "champion",
+      "value": 43.4,
+      "wins": 227,
+      "games": 523,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "leona": {
+      "scope": "champion",
+      "value": 48.21,
+      "wins": 728,
+      "games": 1510,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "yuumi": {
+      "scope": "champion",
+      "value": 47.35,
+      "wins": 268,
+      "games": 566,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     }
+    },
+    "pairWr": {
+     "yasuo": 49.83,
+     "jinx": 46.88,
+     "lux": 43.4,
+     "leona": 48.21,
+     "yuumi": 47.35
+    },
+    "shownIsEachChampionsOwn": true
+   },
+   {
+    "augmentId": "ARAM_BacktoBasics",
+    "global": 57.78,
+    "shown": {
+     "yasuo": {
+      "scope": "champion",
+      "value": 55.37,
+      "wins": 722,
+      "games": 1304,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "jinx": {
+      "scope": "champion",
+      "value": 45.44,
+      "wins": 543,
+      "games": 1195,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "lux": {
+      "scope": "champion",
+      "value": 50.93,
+      "wins": 220,
+      "games": 432,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "leona": {
+      "scope": "champion",
+      "value": 47.8,
+      "wins": 141,
+      "games": 295,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "yuumi": {
+      "scope": "champion",
+      "value": 49.31,
+      "wins": 284,
+      "games": 576,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     }
+    },
+    "pairWr": {
+     "yasuo": 55.37,
+     "jinx": 45.44,
+     "lux": 50.93,
+     "leona": 47.8,
+     "yuumi": 49.31
+    },
+    "shownIsEachChampionsOwn": true
+   },
+   {
+    "augmentId": "ARAM_InfernalSoul",
+    "global": 50.17,
+    "shown": {
+     "yasuo": {
+      "scope": "champion",
+      "value": 57.68,
+      "wins": 154,
+      "games": 267,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "jinx": {
+      "scope": "champion",
+      "value": 46.36,
+      "wins": 242,
+      "games": 522,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "lux": {
+      "scope": "champion",
+      "value": 46.95,
+      "wins": 547,
+      "games": 1165,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "leona": {
+      "scope": "champion",
+      "value": 46.65,
+      "wins": 237,
+      "games": 508,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.18",
+      "date": "2026-09-21"
+     },
+     "yuumi": {
+      "scope": "champion",
+      "value": 45.54,
+      "wins": 276,
+      "games": 606,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.18",
+      "date": "2026-09-21"
+     }
+    },
+    "pairWr": {
+     "yasuo": 57.68,
+     "jinx": 46.36,
+     "lux": 46.95,
+     "leona": 46.65,
+     "yuumi": 45.54
+    },
+    "shownIsEachChampionsOwn": true
+   },
+   {
+    "augmentId": "ARAM_JeweledGauntlet",
+    "global": 57.56,
+    "shown": {
+     "yasuo": {
+      "scope": "champion",
+      "value": 53.08,
+      "wins": 1311,
+      "games": 2470,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "jinx": {
+      "scope": "champion",
+      "value": 49.71,
+      "wins": 1044,
+      "games": 2100,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "lux": {
+      "scope": "champion",
+      "value": 48.3,
+      "wins": 2539,
+      "games": 5257,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "leona": {
+      "scope": "champion",
+      "value": 40.51,
+      "wins": 126,
+      "games": 311,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.18",
+      "date": "2026-09-21"
+     },
+     "yuumi": {
+      "scope": "champion",
+      "value": 43.84,
+      "wins": 146,
+      "games": 333,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     }
+    },
+    "pairWr": {
+     "yasuo": 53.08,
+     "jinx": 49.71,
+     "lux": 48.3,
+     "leona": 40.51,
+     "yuumi": 43.84
+    },
+    "shownIsEachChampionsOwn": true
+   },
+   {
+    "augmentId": "ARAM_MadScientist",
+    "global": 57.67,
+    "shown": {
+     "yasuo": {
+      "scope": "champion",
+      "value": 59.51,
+      "wins": 1255,
+      "games": 2109,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "jinx": {
+      "scope": "champion",
+      "value": 53.43,
+      "wins": 725,
+      "games": 1357,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "lux": {
+      "scope": "champion",
+      "value": 52.05,
+      "wins": 814,
+      "games": 1564,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "leona": {
+      "scope": "champion",
+      "value": 52.22,
+      "wins": 648,
+      "games": 1241,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "yuumi": {
+      "scope": "champion",
+      "value": 53.12,
+      "wins": 179,
+      "games": 337,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     }
+    },
+    "pairWr": {
+     "yasuo": 59.51,
+     "jinx": 53.43,
+     "lux": 52.05,
+     "leona": 52.22,
+     "yuumi": 53.12
+    },
+    "shownIsEachChampionsOwn": true
+   },
+   {
+    "augmentId": "ARAM_OceanSoul",
+    "global": 53.47,
+    "shown": {
+     "yasuo": {
+      "scope": "champion",
+      "value": 57.82,
+      "wins": 233,
+      "games": 403,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "jinx": {
+      "scope": "champion",
+      "value": 51.51,
+      "wins": 307,
+      "games": 596,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "lux": {
+      "scope": "champion",
+      "value": 48.34,
+      "wins": 669,
+      "games": 1384,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "leona": {
+      "scope": "champion",
+      "value": 50.39,
+      "wins": 387,
+      "games": 768,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "yuumi": {
+      "scope": "champion",
+      "value": 49.21,
+      "wins": 217,
+      "games": 441,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     }
+    },
+    "pairWr": {
+     "yasuo": 57.82,
+     "jinx": 51.51,
+     "lux": 48.34,
+     "leona": 50.39,
+     "yuumi": 49.21
+    },
+    "shownIsEachChampionsOwn": true
+   },
+   {
+    "augmentId": "ARAM_OmniSoul",
+    "global": 53.01,
+    "shown": {
+     "yasuo": {
+      "scope": "champion",
+      "value": 58.96,
+      "wins": 441,
+      "games": 748,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "jinx": {
+      "scope": "champion",
+      "value": 52.45,
+      "wins": 343,
+      "games": 654,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "lux": {
+      "scope": "champion",
+      "value": 49.47,
+      "wins": 327,
+      "games": 661,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "leona": {
+      "scope": "champion",
+      "value": 50.79,
+      "wins": 160,
+      "games": 315,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "yuumi": {
+      "scope": "champion",
+      "value": 48.67,
+      "wins": 220,
+      "games": 452,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.18",
+      "date": "2026-09-21"
+     }
+    },
+    "pairWr": {
+     "yasuo": 58.96,
+     "jinx": 52.45,
+     "lux": 49.47,
+     "leona": 50.79,
+     "yuumi": 48.67
+    },
+    "shownIsEachChampionsOwn": true
+   },
+   {
+    "augmentId": "ARAM_UltimateRevolution",
+    "global": 49.06,
+    "shown": {
+     "yasuo": {
+      "scope": "champion",
+      "value": 46.44,
+      "wins": 209,
+      "games": 450,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "jinx": {
+      "scope": "champion",
+      "value": 43.27,
+      "wins": 193,
+      "games": 446,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "lux": {
+      "scope": "champion",
+      "value": 46.9,
+      "wins": 960,
+      "games": 2047,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "leona": {
+      "scope": "champion",
+      "value": 42.7,
+      "wins": 158,
+      "games": 370,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "yuumi": {
+      "scope": "champion",
+      "value": 50.21,
+      "wins": 237,
+      "games": 472,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     }
+    },
+    "pairWr": {
+     "yasuo": 46.44,
+     "jinx": 43.27,
+     "lux": 46.9,
+     "leona": 42.7,
+     "yuumi": 50.21
+    },
+    "shownIsEachChampionsOwn": true
+   },
+   {
+    "augmentId": "ARAM_Quest_UrfsChampion",
+    "global": 53.59,
+    "shown": {
+     "yasuo": {
+      "scope": "champion",
+      "value": 57.29,
+      "wins": 1045,
+      "games": 1824,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "jinx": {
+      "scope": "champion",
+      "value": 56.83,
+      "wins": 815,
+      "games": 1434,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "lux": {
+      "scope": "champion",
+      "value": 48.25,
+      "wins": 303,
+      "games": 628,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "leona": {
+      "scope": "champion",
+      "value": 47.83,
+      "wins": 474,
+      "games": 991,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.18",
+      "date": "2026-09-21"
+     },
+     "yuumi": {
+      "scope": "champion",
+      "value": 47.18,
+      "wins": 276,
+      "games": 585,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.18",
+      "date": "2026-09-21"
+     }
+    },
+    "pairWr": {
+     "yasuo": 57.29,
+     "jinx": 56.83,
+     "lux": 48.25,
+     "leona": 47.83,
+     "yuumi": 47.18
+    },
+    "shownIsEachChampionsOwn": true
+   },
+   {
+    "augmentId": "ARAM_PandorasBox",
+    "global": 49.91,
+    "shown": {
+     "yasuo": {
+      "scope": "champion",
+      "value": 52.37,
+      "wins": 1026,
+      "games": 1959,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "jinx": {
+      "scope": "champion",
+      "value": 47.81,
+      "wins": 599,
+      "games": 1253,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "lux": {
+      "scope": "champion",
+      "value": 47.26,
+      "wins": 475,
+      "games": 1005,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "leona": {
+      "scope": "champion",
+      "value": 42.29,
+      "wins": 277,
+      "games": 655,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "yuumi": {
+      "scope": "champion",
+      "value": 43.41,
+      "wins": 181,
+      "games": 417,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     }
+    },
+    "pairWr": {
+     "yasuo": 52.37,
+     "jinx": 47.81,
+     "lux": 47.26,
+     "leona": 42.29,
+     "yuumi": 43.41
+    },
+    "shownIsEachChampionsOwn": true
+   },
+   {
+    "augmentId": "ARAM_TransmuteGold",
+    "global": 57.29,
+    "shown": {
+     "yasuo": {
+      "scope": "champion",
+      "value": 56.99,
+      "wins": 1505,
+      "games": 2641,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "jinx": {
+      "scope": "champion",
+      "value": 49.83,
+      "wins": 1635,
+      "games": 3281,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "lux": {
+      "scope": "champion",
+      "value": 46,
+      "wins": 1265,
+      "games": 2750,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "leona": {
+      "scope": "champion",
+      "value": 48.43,
+      "wins": 1017,
+      "games": 2100,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "yuumi": {
+      "scope": "champion",
+      "value": 49.39,
+      "wins": 647,
+      "games": 1310,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     }
+    },
+    "pairWr": {
+     "yasuo": 56.99,
+     "jinx": 49.83,
+     "lux": 46,
+     "leona": 48.43,
+     "yuumi": 49.39
+    },
+    "shownIsEachChampionsOwn": true
+   },
+   {
+    "augmentId": "ARAM_TransmutePrismatic",
+    "global": 65.41,
+    "shown": {
+     "yasuo": {
+      "scope": "champion",
+      "value": 58.53,
+      "wins": 5832,
+      "games": 9964,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "jinx": {
+      "scope": "champion",
+      "value": 51.81,
+      "wins": 3433,
+      "games": 6626,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "lux": {
+      "scope": "champion",
+      "value": 47.34,
+      "wins": 2398,
+      "games": 5065,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "leona": {
+      "scope": "champion",
+      "value": 48.95,
+      "wins": 1639,
+      "games": 3348,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "yuumi": {
+      "scope": "champion",
+      "value": 52.89,
+      "wins": 1471,
+      "games": 2781,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     }
+    },
+    "pairWr": {
+     "yasuo": 58.53,
+     "jinx": 51.81,
+     "lux": 47.34,
+     "leona": 48.95,
+     "yuumi": 52.89
+    },
+    "shownIsEachChampionsOwn": true
+   },
+   {
+    "augmentId": "ARAM_TransmuteChaos",
+    "global": 54.29,
+    "shown": {
+     "yasuo": {
+      "scope": "champion",
+      "value": 58.7,
+      "wins": 1700,
+      "games": 2896,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "jinx": {
+      "scope": "champion",
+      "value": 50.72,
+      "wins": 1127,
+      "games": 2222,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "lux": {
+      "scope": "champion",
+      "value": 47.58,
+      "wins": 748,
+      "games": 1572,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "leona": {
+      "scope": "champion",
+      "value": 48.17,
+      "wins": 540,
+      "games": 1121,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "yuumi": {
+      "scope": "champion",
+      "value": 48.03,
+      "wins": 317,
+      "games": 660,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     }
+    },
+    "pairWr": {
+     "yasuo": 58.7,
+     "jinx": 50.72,
+     "lux": 47.58,
+     "leona": 48.17,
+     "yuumi": 48.03
+    },
+    "shownIsEachChampionsOwn": true
+   },
+   {
+    "augmentId": "ARAM_Firefox",
+    "global": 50.18,
+    "shown": {
+     "yasuo": {
+      "scope": "champion",
+      "value": 56.41,
+      "wins": 330,
+      "games": 585,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.18",
+      "date": "2026-09-21"
+     },
+     "jinx": {
+      "scope": "champion",
+      "value": 46.36,
+      "wins": 255,
+      "games": 550,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.18",
+      "date": "2026-09-21"
+     },
+     "lux": {
+      "scope": "champion",
+      "value": 45.82,
+      "wins": 384,
+      "games": 838,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "leona": {
+      "scope": "champion",
+      "value": 47.87,
+      "wins": 259,
+      "games": 541,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.18",
+      "date": "2026-09-21"
+     },
+     "yuumi": {
+      "scope": "champion",
+      "value": 50.76,
+      "wins": 266,
+      "games": 524,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     }
+    },
+    "pairWr": {
+     "yasuo": 56.41,
+     "jinx": 46.36,
+     "lux": 45.82,
+     "leona": 47.87,
+     "yuumi": 50.76
+    },
+    "shownIsEachChampionsOwn": true
+   },
+   {
+    "augmentId": "BiggestSnowballEver",
+    "global": 52.14,
+    "shown": {
+     "yasuo": {
+      "scope": "champion",
+      "value": 55.79,
+      "wins": 2333,
+      "games": 4182,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "jinx": {
+      "scope": "champion",
+      "value": 50.39,
+      "wins": 194,
+      "games": 385,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "lux": {
+      "scope": "champion",
+      "value": 46,
+      "wins": 380,
+      "games": 826,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "leona": {
+      "scope": "champion",
+      "value": 44.43,
+      "wins": 690,
+      "games": 1553,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "yuumi": {
+      "scope": "champion",
+      "value": 46.61,
+      "wins": 158,
+      "games": 339,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     }
+    },
+    "pairWr": {
+     "yasuo": 55.79,
+     "jinx": 50.39,
+     "lux": 46,
+     "leona": 44.43,
+     "yuumi": 46.61
+    },
+    "shownIsEachChampionsOwn": true
+   },
+   {
+    "augmentId": "Goldrend",
+    "global": 51.79,
+    "shown": {
+     "yasuo": {
+      "scope": "champion",
+      "value": 56.91,
+      "wins": 206,
+      "games": 362,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "jinx": {
+      "scope": "champion",
+      "value": 49.39,
+      "wins": 202,
+      "games": 409,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "lux": {
+      "scope": "champion",
+      "value": 44.7,
+      "wins": 215,
+      "games": 481,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "leona": {
+      "scope": "champion",
+      "value": 44.01,
+      "wins": 158,
+      "games": 359,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.18",
+      "date": "2026-09-21"
+     },
+     "yuumi": {
+      "scope": "champion",
+      "value": 42.38,
+      "wins": 128,
+      "games": 302,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.18",
+      "date": "2026-09-21"
+     }
+    },
+    "pairWr": {
+     "yasuo": 56.91,
+     "jinx": 49.39,
+     "lux": 44.7,
+     "leona": 44.01,
+     "yuumi": 42.38
+    },
+    "shownIsEachChampionsOwn": true
+   },
+   {
+    "augmentId": "KingMe",
+    "global": 52.27,
+    "shown": {
+     "yasuo": {
+      "scope": "champion",
+      "value": 59.27,
+      "wins": 390,
+      "games": 658,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "jinx": {
+      "scope": "champion",
+      "value": 54.93,
+      "wins": 167,
+      "games": 304,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "lux": {
+      "scope": "champion",
+      "value": 51.94,
+      "wins": 134,
+      "games": 258,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "leona": {
+      "scope": "champion",
+      "value": 51.54,
+      "wins": 436,
+      "games": 846,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.18",
+      "date": "2026-09-21"
+     },
+     "yuumi": {
+      "scope": "champion",
+      "value": 48.53,
+      "wins": 132,
+      "games": 272,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.18",
+      "date": "2026-09-21"
+     }
+    },
+    "pairWr": {
+     "yasuo": 59.27,
+     "jinx": 54.93,
+     "lux": 51.94,
+     "leona": 51.54,
+     "yuumi": 48.53
+    },
+    "shownIsEachChampionsOwn": true
+   },
+   {
+    "augmentId": "UltimateAwakening",
+    "global": 51.36,
+    "shown": {
+     "yasuo": {
+      "scope": "champion",
+      "value": 47.2,
+      "wins": 278,
+      "games": 589,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "jinx": {
+      "scope": "champion",
+      "value": 43.63,
+      "wins": 462,
+      "games": 1059,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.18",
+      "date": "2026-09-21"
+     },
+     "lux": {
+      "scope": "champion",
+      "value": 47.75,
+      "wins": 998,
+      "games": 2090,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "leona": {
+      "scope": "champion",
+      "value": 49.31,
+      "wins": 215,
+      "games": 436,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "yuumi": {
+      "scope": "champion",
+      "value": 51.67,
+      "wins": 247,
+      "games": 478,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     }
+    },
+    "pairWr": {
+     "yasuo": 47.2,
+     "jinx": 43.63,
+     "lux": 47.75,
+     "leona": 49.31,
+     "yuumi": 51.67
+    },
+    "shownIsEachChampionsOwn": true
+   },
+   {
+    "augmentId": "ShrinkEngine",
+    "global": 61.46,
+    "shown": {
+     "yasuo": {
+      "scope": "champion",
+      "value": 54,
+      "wins": 817,
+      "games": 1513,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "jinx": {
+      "scope": "champion",
+      "value": 49.22,
+      "wins": 1705,
+      "games": 3464,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "lux": {
+      "scope": "champion",
+      "value": 49.89,
+      "wins": 3678,
+      "games": 7372,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "leona": {
+      "scope": "champion",
+      "value": 48.45,
+      "wins": 250,
+      "games": 516,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "yuumi": {
+      "scope": "champion",
+      "value": 55.85,
+      "wins": 2369,
+      "games": 4242,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     }
+    },
+    "pairWr": {
+     "yasuo": 54,
+     "jinx": 49.22,
+     "lux": 49.89,
+     "leona": 48.45,
+     "yuumi": 55.85
+    },
+    "shownIsEachChampionsOwn": true
+   },
+   {
+    "augmentId": "Donation",
+    "global": 56.25,
+    "shown": {
+     "yasuo": {
+      "scope": "champion",
+      "value": 61.88,
+      "wins": 2258,
+      "games": 3649,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "jinx": {
+      "scope": "champion",
+      "value": 53.86,
+      "wins": 1068,
+      "games": 1983,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "lux": {
+      "scope": "champion",
+      "value": 48.61,
+      "wins": 666,
+      "games": 1370,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "leona": {
+      "scope": "champion",
+      "value": 47.83,
+      "wins": 397,
+      "games": 830,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "yuumi": {
+      "scope": "champion",
+      "value": 52.87,
+      "wins": 350,
+      "games": 662,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     }
+    },
+    "pairWr": {
+     "yasuo": 61.88,
+     "jinx": 53.86,
+     "lux": 48.61,
+     "leona": 47.83,
+     "yuumi": 52.87
+    },
+    "shownIsEachChampionsOwn": true
+   },
+   {
+    "augmentId": "InfiniteRecursion",
+    "global": 59.76,
+    "shown": {
+     "yasuo": {
+      "scope": "champion",
+      "value": 50.15,
+      "wins": 165,
+      "games": 329,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "jinx": {
+      "scope": "champion",
+      "value": 43.09,
+      "wins": 212,
+      "games": 492,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "lux": {
+      "scope": "champion",
+      "value": 51.99,
+      "wins": 1701,
+      "games": 3272,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "leona": {
+      "scope": "champion",
+      "value": 50.55,
+      "wins": 412,
+      "games": 815,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "yuumi": {
+      "scope": "champion",
+      "value": 57.29,
+      "wins": 621,
+      "games": 1084,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     }
+    },
+    "pairWr": {
+     "yasuo": 50.15,
+     "jinx": 43.09,
+     "lux": 51.99,
+     "leona": 50.55,
+     "yuumi": 57.29
+    },
+    "shownIsEachChampionsOwn": true
+   },
+   {
+    "augmentId": "ARAM_StatsOnStatsOnStats",
+    "global": 50.96,
+    "shown": {
+     "yasuo": {
+      "scope": "champion",
+      "value": 57.58,
+      "wins": 399,
+      "games": 693,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "jinx": {
+      "scope": "champion",
+      "value": 49.46,
+      "wins": 273,
+      "games": 552,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "lux": {
+      "scope": "champion",
+      "value": 48.64,
+      "wins": 214,
+      "games": 440,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "leona": {
+      "scope": "champion",
+      "value": 44.48,
+      "wins": 447,
+      "games": 1005,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.18",
+      "date": "2026-09-21"
+     },
+     "yuumi": {
+      "scope": "champion",
+      "value": 50.5,
+      "wins": 204,
+      "games": 404,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.18",
+      "date": "2026-09-21"
+     }
+    },
+    "pairWr": {
+     "yasuo": 57.58,
+     "jinx": 49.46,
+     "lux": 48.64,
+     "leona": 44.48,
+     "yuumi": 50.5
+    },
+    "shownIsEachChampionsOwn": true
+   },
+   {
+    "augmentId": "ARAM_StatsOnStats",
+    "global": 53.68,
+    "shown": {
+     "yasuo": {
+      "scope": "champion",
+      "value": 57.14,
+      "wins": 1124,
+      "games": 1967,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "jinx": {
+      "scope": "champion",
+      "value": 50.18,
+      "wins": 558,
+      "games": 1112,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "lux": {
+      "scope": "champion",
+      "value": 46.02,
+      "wins": 410,
+      "games": 891,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "leona": {
+      "scope": "champion",
+      "value": 47.12,
+      "wins": 221,
+      "games": 469,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "yuumi": {
+      "scope": "champion",
+      "value": 48.68,
+      "wins": 148,
+      "games": 304,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     }
+    },
+    "pairWr": {
+     "yasuo": 57.14,
+     "jinx": 50.18,
+     "lux": 46.02,
+     "leona": 47.12,
+     "yuumi": 48.68
+    },
+    "shownIsEachChampionsOwn": true
+   },
+   {
+    "augmentId": "ARAM_Stats",
+    "global": 49.17,
+    "shown": {
+     "yasuo": {
+      "scope": "champion",
+      "value": 56.81,
+      "wins": 171,
+      "games": 301,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "jinx": {
+      "scope": "champion",
+      "value": 46.35,
+      "wins": 146,
+      "games": 315,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "lux": {
+      "scope": "champion",
+      "value": 46.1,
+      "wins": 183,
+      "games": 397,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "leona": {
+      "scope": "champion",
+      "value": 40.58,
+      "wins": 125,
+      "games": 308,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "yuumi": {
+      "scope": "champion",
+      "value": 50.38,
+      "wins": 329,
+      "games": 653,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.18",
+      "date": "2026-09-21"
+     }
+    },
+    "pairWr": {
+     "yasuo": 56.81,
+     "jinx": 46.35,
+     "lux": 46.1,
+     "leona": 40.58,
+     "yuumi": 50.38
+    },
+    "shownIsEachChampionsOwn": true
+   },
+   {
+    "augmentId": "SharkTempest",
+    "global": 47.75,
+    "shown": {
+     "yasuo": {
+      "scope": "champion",
+      "value": 55.94,
+      "wins": 292,
+      "games": 522,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "jinx": {
+      "scope": "champion",
+      "value": 41.83,
+      "wins": 128,
+      "games": 306,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.17",
+      "date": "2026-09-07"
+     },
+     "lux": {
+      "scope": "champion",
+      "value": 43.08,
+      "wins": 221,
+      "games": 513,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.18",
+      "date": "2026-09-21"
+     },
+     "leona": {
+      "scope": "champion",
+      "value": 49.38,
+      "wins": 200,
+      "games": 405,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "yuumi": {
+      "scope": "champion",
+      "value": 49.41,
+      "wins": 208,
+      "games": 421,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.18",
+      "date": "2026-09-21"
+     }
+    },
+    "pairWr": {
+     "yasuo": 55.94,
+     "jinx": 41.83,
+     "lux": 43.08,
+     "leona": 49.38,
+     "yuumi": 49.41
+    },
+    "shownIsEachChampionsOwn": true
+   },
+   {
+    "augmentId": "PoroCharge_Active",
+    "global": 42.75,
+    "shown": {
+     "yasuo": {
+      "scope": "champion",
+      "value": 45.67,
+      "wins": 153,
+      "games": 335,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.18",
+      "date": "2026-09-21"
+     },
+     "jinx": {
+      "scope": "champion",
+      "value": 44.95,
+      "wins": 129,
+      "games": 287,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.17",
+      "date": "2026-09-07"
+     },
+     "lux": {
+      "scope": "champion",
+      "value": 40.59,
+      "wins": 151,
+      "games": 372,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.18",
+      "date": "2026-09-21"
+     },
+     "leona": {
+      "scope": "champion",
+      "value": 39.6,
+      "wins": 158,
+      "games": 399,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.17",
+      "date": "2026-09-07"
+     },
+     "yuumi": {
+      "scope": "champion",
+      "value": 42.42,
+      "wins": 140,
+      "games": 330,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.17",
+      "date": "2026-09-07"
+     }
+    },
+    "pairWr": {
+     "yasuo": 45.67,
+     "jinx": 44.95,
+     "lux": 40.59,
+     "leona": 39.6,
+     "yuumi": 42.42
+    },
+    "shownIsEachChampionsOwn": true
+   },
+   {
+    "augmentId": "ARAM_YowchMyCoins",
+    "global": 50.47,
+    "shown": {
+     "yasuo": {
+      "scope": "champion",
+      "value": 54.08,
+      "wins": 411,
+      "games": 760,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "jinx": {
+      "scope": "champion",
+      "value": 47.47,
+      "wins": 235,
+      "games": 495,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "lux": {
+      "scope": "champion",
+      "value": 50.76,
+      "wins": 334,
+      "games": 658,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "leona": {
+      "scope": "champion",
+      "value": 46.42,
+      "wins": 136,
+      "games": 293,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "yuumi": {
+      "scope": "champion",
+      "value": 53.89,
+      "wins": 464,
+      "games": 861,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     }
+    },
+    "pairWr": {
+     "yasuo": 54.08,
+     "jinx": 47.47,
+     "lux": 50.76,
+     "leona": 46.42,
+     "yuumi": 53.89
+    },
+    "shownIsEachChampionsOwn": true
+   },
+   {
+    "augmentId": "ARAM_HighRoller",
+    "global": 52.77,
+    "shown": {
+     "yasuo": {
+      "scope": "champion",
+      "value": 62.17,
+      "wins": 1001,
+      "games": 1610,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "jinx": {
+      "scope": "champion",
+      "value": 56.53,
+      "wins": 1403,
+      "games": 2482,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "lux": {
+      "scope": "champion",
+      "value": 48.36,
+      "wins": 281,
+      "games": 581,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "leona": {
+      "scope": "champion",
+      "value": 52.08,
+      "wins": 238,
+      "games": 457,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "yuumi": {
+      "scope": "champion",
+      "value": 51.47,
+      "wins": 560,
+      "games": 1088,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.18",
+      "date": "2026-09-21"
+     }
+    },
+    "pairWr": {
+     "yasuo": 62.17,
+     "jinx": 56.53,
+     "lux": 48.36,
+     "leona": 52.08,
+     "yuumi": 51.47
+    },
+    "shownIsEachChampionsOwn": true
+   },
+   {
+    "augmentId": "SkipTheBasics",
+    "global": 47.05,
+    "shown": {
+     "yasuo": {
+      "scope": "champion",
+      "value": 45.77,
+      "wins": 119,
+      "games": 260,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "jinx": {
+      "scope": "champion",
+      "value": 45.52,
+      "wins": 183,
+      "games": 402,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "lux": {
+      "scope": "champion",
+      "value": 40.64,
+      "wins": 764,
+      "games": 1880,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     },
+     "leona": {
+      "scope": "champion",
+      "value": 42.76,
+      "wins": 254,
+      "games": 594,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.18",
+      "date": "2026-09-21"
+     },
+     "yuumi": {
+      "scope": "champion",
+      "value": 43.69,
+      "wins": 128,
+      "games": 293,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19",
+      "date": "2026-09-30"
+     }
+    },
+    "pairWr": {
+     "yasuo": 45.77,
+     "jinx": 45.52,
+     "lux": 40.64,
+     "leona": 42.76,
+     "yuumi": 43.69
+    },
+    "shownIsEachChampionsOwn": true
+   }
+  ],
+  "everyChampionEveryLiveAugmentScopes": {
+   "unavailable": 14793,
+   "champion": 18942
+  }
+ }
+}

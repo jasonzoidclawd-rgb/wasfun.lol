@@ -1,0 +1,12 @@
+# recon/approval.json: the approval record the repository's reconcile tool (scripts/aramgg_reconcile.py) writes on PASS,
+# in the format fetch_aramgg_stats.py --promote-candidate accepts (verdicts, confirmedBlockers, validatorErrors, files).
+# Section 31: the run's approval artifact must not be fed into production promotion, and no promotion occurs in this run,
+# so this promotion-capable record is not kept or committed: its hash and listed file hashes are recorded, then it is deleted.
+ec3553bcd3f0f1b35cbc9ff0d69888c06e0f1c2ddcac9e202f9aa16561514a3c  recon/approval.json
+verdicts {"verifier": "PASS", "astraHigh": "PASS", "herdr": "PASS", "reconciliation": "PASS"}
+confirmedBlockers 0 validatorErrors 0
+files augment-stats-feed.json 80804590b1eec68b9f52b0bd64a0ce198953086cf5bbdc1b7cb591b3ffa3bc81
+files champion-build-feed.json e3c152d3528324f7d44462ae140ec75a4c0f4cda78e6761a29087143539e7a16
+files stats-snapshots/2026-09-26/augment-stats-feed.json.gz 29ead775fee0b92536b0097cfdd6fed4d249f619b8b637838ffe52127180234c
+files stats-snapshots/2026-09-26/champion-build-feed.json.gz 5cb63789d9ba45ba8b2215e90aea4073d9dce4d52488b108b2f28118b1922105
+deleted 2026-10-02T21:16:21Z: gone

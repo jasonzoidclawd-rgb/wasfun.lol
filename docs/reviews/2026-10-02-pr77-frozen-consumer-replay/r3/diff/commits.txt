@@ -1,0 +1,38 @@
+96fe62ccf853a4fa7da4bf8a0a5d3ba4e3ae684a
+jasonzoidclawd-rgb <jasonzoidclawd@gmail.com>
+2026-10-03T00:23:47+08:00
+fix(aramgg): know an outcome patch only as a patch
+
+Synergy took as one patch, and so compared, two equal outcome patches that
+are not patches (" ", "unstated", "v26.19"). A patch is now known only when
+it parses as one (parsePatch, the one patch grammar); a blank, a sentinel
+or a malformed patch is unknown, on either side or both, and synergy fails
+closed on it (Q7, astraHigh A1). Equal known patches still compare by their
+string, so 26.19 against 26.19.1 is still a patch mismatch. The baseline's
+denominator is a whole number of games, more than none, as a pair's
+already is (the residual risk Astra named with A1). Over the frozen
+candidate nothing changes: every pair outcome is aramgg-client-upload/WORLD
+and every baseline tencent/CN (population-mismatch, as before).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_015mwJNSzz5DS9pxPzWGBp4e
+
+-----
+40dd28a1b19cf367b1c2c04212bb69edd4cdddfe
+jasonzoidclawd-rgb <jasonzoidclawd@gmail.com>
+2026-10-03T00:22:55+08:00
+test(aramgg): red test for patches synergy still takes as known
+
+Frozen replay round 2's confirmed blocker (astraHigh A1, Q7): synergy
+checks that both outcome patches are stated and equal, not that they are
+patches, so two equal strings that are not patches (" ", "unstated",
+"v26.19") pass as one patch and a pair WR is tested, through the consumer
+and the members' synergy API. With it Astra named a residual risk in the
+same guard: a baseline game count that is not a whole number passes as
+its denominator. Controls: one release, one hotfix, two known patches that
+differ. The test fails over 50f3575 (Q7).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_015mwJNSzz5DS9pxPzWGBp4e
+
+-----

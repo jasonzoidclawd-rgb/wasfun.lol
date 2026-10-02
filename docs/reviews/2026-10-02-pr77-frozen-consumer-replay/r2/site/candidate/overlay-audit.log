@@ -1,0 +1,5 @@
+
+> mayhem-oracle-overlay@0.1.0 audit:windows-artifact
+> node ./scripts/audit-windows-artifact.mjs
+
+Windows artifact audit passed: public/data, dist, src-tauri/capabilities

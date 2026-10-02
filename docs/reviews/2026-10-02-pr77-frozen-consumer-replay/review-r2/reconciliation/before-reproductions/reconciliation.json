@@ -1,0 +1,118 @@
+{
+  "verdict": "NEEDS_REVIEW",
+  "reasons": [
+    "astraHigh:A1 is not mechanically resolved",
+    "astraHigh is FAIL"
+  ],
+  "freezeDigest": "4fe4dbf89d4c8a122ef8a71c7bb38d97f0afc2a7af703407f0e087b7c79296e1",
+  "verdicts": {
+    "verifier": "PASS",
+    "astraHigh": "FAIL",
+    "herdr": "PASS",
+    "reconciliation": "NEEDS_REVIEW"
+  },
+  "reviews": {
+    "astraHigh": "88f8b7137e8ca901187b8b615364983601248d30f8730b9f14e57563145d3a48",
+    "herdr": "7b7dacca13748dec53f0f70def9ef9d5055420d395d161ff98372af1d4f4820b"
+  },
+  "herdrBlind": true,
+  "invalidReviews": [],
+  "agreed": {
+    "Q1": "ok",
+    "Q2": "ok",
+    "Q3": "ok",
+    "Q4": "ok",
+    "Q5": "ok",
+    "Q6": "ok",
+    "Q8": "ok",
+    "Q9": "ok",
+    "Q10": "ok",
+    "Q11": "ok",
+    "Q12": "ok",
+    "Q13": "ok",
+    "Q14": "ok",
+    "Q15": "ok",
+    "Q16": "ok",
+    "Q17": "risk",
+    "Q18": "ok",
+    "Q19": "ok",
+    "Q20": "ok"
+  },
+  "astraOnly": [
+    {
+      "ref": "Q7",
+      "status": "blocker",
+      "other": "ok",
+      "disposition": "unresolved"
+    }
+  ],
+  "herdrOnly": [
+    {
+      "ref": "H1",
+      "status": "risk",
+      "other": null,
+      "disposition": "residual"
+    },
+    {
+      "ref": "H4",
+      "status": "risk",
+      "other": null,
+      "disposition": "residual"
+    },
+    {
+      "ref": "H5",
+      "status": "risk",
+      "other": null,
+      "disposition": "residual"
+    },
+    {
+      "ref": "H8",
+      "status": "risk",
+      "other": null,
+      "disposition": "residual"
+    },
+    {
+      "ref": "H10",
+      "status": "risk",
+      "other": null,
+      "disposition": "residual"
+    }
+  ],
+  "contradictions": [
+    {
+      "ref": "Q7",
+      "astraHigh": "blocker",
+      "herdr": "ok"
+    }
+  ],
+  "confirmedBlockers": [],
+  "rejected": [],
+  "unresolved": [
+    {
+      "reviewer": "astraHigh",
+      "id": "A1",
+      "refs": [
+        "Q7"
+      ],
+      "claim": "Matching invalid patch strings are treated as known compatible patches, allowing unsupported significance claims.",
+      "reproduction": null
+    }
+  ],
+  "finalGate": {
+    "verifier PASS": true,
+    "173 production champions": true,
+    "173 mapped": true,
+    "0 missing": true,
+    "0 duplicate champion ids": true,
+    "0 duplicate pairs": true,
+    "0 unreviewed identities": true,
+    "0 partial triplets": true,
+    "0 measured zero-game rows": true,
+    "0 arithmetic mismatches": true,
+    "0 validator errors": true,
+    "semantics champion-specific": true,
+    "one release": true,
+    "one provider": true
+  },
+  "validatorErrors": 0
+}

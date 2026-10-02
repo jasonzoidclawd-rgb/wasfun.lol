@@ -1,0 +1,11 @@
+# worktree $W at 96fe62ccf853a4fa7da4bf8a0a5d3ba4e3ae684a, data/internal = the branch's own feeds (this round changes nothing under data/; sha256 in r3/site/branch/summary.txt); cmd: cp site/member-render-dump.test.ts.txt src/lib/__tests__/zz-member-render-dump.test.ts && RENDER_OUT=r3/site/branch/member-render-rows.json npx vitest run src/lib/__tests__/zz-member-render-dump.test.ts (round 1's file, unchanged; copy removed after)
+
+ RUN  v4.1.5 ~/Desktop/mayhem-oracle-worktrees/wasfun-aramgg-frozen-fix
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  01:08:43
+   Duration  539ms (transform 153ms, setup 0ms, import 45ms, tests 405ms, environment 0ms)
+
+exit 0

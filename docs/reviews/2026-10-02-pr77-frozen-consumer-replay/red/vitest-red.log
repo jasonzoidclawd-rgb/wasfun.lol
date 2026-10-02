@@ -1,0 +1,691 @@
+HEAD c644e05a5da7786e194a968af281b41b27017495 (tests c644e05 over code 29747f3)
+cmd: ARAMGG_CANDIDATE=$W/.frozen-baseline npx vitest run src/lib/__tests__/aramgg-synergy-provenance.test.ts src/lib/__tests__/aramgg-pair-display.test.ts src/lib/__tests__/champion-page-ranked-wr.test.ts
+
+
+ RUN  v4.1.5 ~/Desktop/mayhem-oracle-worktrees/wasfun-aramgg-frozen-fix
+
+ × src/lib/__tests__/aramgg-pair-display.test.ts > a champion's augment WR is its own or none > shows Yasuo and Lux their own pair WRs, never the all-champion WR 2ms
+   → championAugmentWinRates is not a function
+ × src/lib/__tests__/aramgg-pair-display.test.ts > a champion's augment WR is its own or none > shows nothing, not the all-champion WR, when a champion-specific feed has no measured pair 0ms
+   → championAugmentWinRates is not a function
+ × src/lib/__tests__/aramgg-pair-display.test.ts > a champion's augment WR is its own or none > gives the all-champion WR, scoped global, while the feed's champion rows are not champion-specific 0ms
+   → championAugmentWinRates is not a function
+ × src/lib/__tests__/aramgg-pair-display.test.ts > a champion's augment WR is its own or none > decides on the feed's semantics, not on its provider 0ms
+   → championAugmentWinRates is not a function
+ × src/lib/__tests__/aramgg-pair-display.test.ts > a champion's augment WR is its own or none > shows nothing when one champion lists an augment twice: which row is its own is unknown 0ms
+   → championAugmentWinRates is not a function
+ × src/lib/__tests__/aramgg-pair-display.test.ts > the pair accessor keeps what the WR measured > keeps wins, games and the outcome's population, patch and date apart from the appearance population 3ms
+   → expected { sourceSlug: 's-X', …(9) } to match object { augmentId: 'X', winRate: 55, …(5) }
+(6 matching properties omitted from actual)
+ × src/lib/__tests__/aramgg-pair-display.test.ts > the pair accessor keeps what the WR measured > drops the outcome's provenance with the outcome when the WR is not the champion's own 0ms
+   → expected { sourceSlug: 's-X', …(9) } to match object { winRate: null, wins: null, …(4) }
+(7 matching properties omitted from actual)
+ × src/lib/__tests__/aramgg-pair-display.test.ts > the pair accessor keeps what the WR measured > keeps appearance as Seen: never a pick rate 0ms
+   → championAugmentWinRates is not a function
+ × src/lib/__tests__/aramgg-pair-display.test.ts > over the frozen 16.19.2 candidate > gives Yasuo, Jinx, Lux, Leona and Yuumi their own pair WR on every augment measured on all five 56ms
+   → championAugmentWinRates is not a function
+ × src/lib/__tests__/aramgg-pair-display.test.ts > over the frozen 16.19.2 candidate > never gives an all-champion WR on any champion page 47ms
+   → championAugmentWinRates is not a function
+ × src/lib/__tests__/aramgg-synergy-provenance.test.ts > synergy compares like with like or not at all > makes no claim from a WORLD pair WR against a Tencent CN all-champion WR (the frozen blocker) 4ms
+   → expected { available: true, rows: [] } to deeply equal { available: false, …(1) }
+ × src/lib/__tests__/aramgg-synergy-provenance.test.ts > synergy compares like with like or not at all > makes no claim from another patch's pair WR 0ms
+   → expected { available: true, rows: [] } to deeply equal { available: false, …(1) }
+ × src/lib/__tests__/aramgg-synergy-provenance.test.ts > synergy compares like with like or not at all > never treats unknown provenance as equal 0ms
+   → expected { available: true, rows: [] } to deeply equal { available: false, …(1) }
+ × src/lib/__tests__/aramgg-synergy-provenance.test.ts > synergy compares like with like or not at all > makes no claim against a baseline without its own game count 0ms
+   → expected { available: true, rows: [] } to deeply equal { available: false, …(1) }
+ × src/lib/__tests__/aramgg-synergy-provenance.test.ts > synergy compares like with like or not at all > tests a comparable pair, and only comparable pairs, with the existing method 0ms
+   → expected { available: true, rows: [] } to deeply equal { available: true, rows: [ { …(4) } ] }
+ × src/lib/__tests__/aramgg-synergy-provenance.test.ts > synergy compares like with like or not at all > tests no pair whose counts do not reproduce its WR 0ms
+   → expected { available: true, rows: [] } to deeply equal { available: false, …(1) }
+ × src/lib/__tests__/aramgg-synergy-provenance.test.ts > the all-champion stat says what its WR measured > keeps the row's WR population, the feed's patch and date, and the row's own game count 0ms
+   → expected undefined to deeply equal { population: 'tencent/CN', …(3) }
+ × src/lib/__tests__/aramgg-synergy-provenance.test.ts > over the frozen 16.19.2 candidate > lists no unsupported synergy: every measured pair is WORLD, every baseline Tencent CN 116ms
+   → expected [ 'ARAM_ImTheJuggernaut', …(194) ] to deeply equal []
+ × src/lib/__tests__/champion-page-ranked-wr.test.ts > the members' ranked list prints whose WR it is > yasuo 256ms
+   → expected { …(3) } to deeply equal { …(3) }
+ × src/lib/__tests__/champion-page-ranked-wr.test.ts > the members' ranked list prints whose WR it is > jinx 29ms
+   → expected { …(3) } to deeply equal { …(3) }
+ × src/lib/__tests__/champion-page-ranked-wr.test.ts > the members' ranked list prints whose WR it is > lux 29ms
+   → expected { …(3) } to deeply equal { …(3) }
+ × src/lib/__tests__/champion-page-ranked-wr.test.ts > the members' ranked list prints whose WR it is > leona 28ms
+   → expected { …(3) } to deeply equal { …(3) }
+ × src/lib/__tests__/champion-page-ranked-wr.test.ts > the members' ranked list prints whose WR it is > yuumi 28ms
+   → expected { …(3) } to deeply equal { …(3) }
+ × src/lib/__tests__/champion-page-ranked-wr.test.ts > the members' ranked list prints whose WR it is > prints no WR with the kill switch off 28ms
+   → expected false to be true // Object.is equality
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 24 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/__tests__/aramgg-pair-display.test.ts > a champion's augment WR is its own or none > shows Yasuo and Lux their own pair WRs, never the all-champion WR
+TypeError: championAugmentWinRates is not a function
+ ❯ src/lib/__tests__/aramgg-pair-display.test.ts:50:19
+     48| describe("a champion's augment WR is its own or none", () => {
+     49|   it("shows Yasuo and Lux their own pair WRs, never the all-champion W…
+     50|     const yasuo = championAugmentWinRates(feed(), "yasuo")("X", GLOBAL…
+       |                   ^
+     51|     const lux = championAugmentWinRates(feed(), "lux")("X", GLOBAL_X);
+     52|     expect(yasuo).toEqual({ scope: "champion", value: 55, wins: 550, g…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/24]⎯
+
+ FAIL  src/lib/__tests__/aramgg-pair-display.test.ts > a champion's augment WR is its own or none > shows nothing, not the all-champion WR, when a champion-specific feed has no measured pair
+TypeError: championAugmentWinRates is not a function
+ ❯ src/lib/__tests__/aramgg-pair-display.test.ts:57:12
+     55|
+     56|   it("shows nothing, not the all-champion WR, when a champion-specific…
+     57|     expect(championAugmentWinRates(feed(), "lux")("Y", 49)).toEqual({ …
+       |            ^
+     58|     expect(championAugmentWinRates(feed(), "lux")("Z", 49)).toEqual({ …
+     59|     expect(championAugmentWinRates(feed(), "teemo")("X", GLOBAL_X)).to…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/24]⎯
+
+ FAIL  src/lib/__tests__/aramgg-pair-display.test.ts > a champion's augment WR is its own or none > gives the all-champion WR, scoped global, while the feed's champion rows are not champion-specific
+TypeError: championAugmentWinRates is not a function
+ ❯ src/lib/__tests__/aramgg-pair-display.test.ts:65:14
+     63|   it("gives the all-champion WR, scoped global, while the feed's champ…
+     64|     for (const status of ["global-copy", "mixed", "unknown", null]) {
+     65|       expect(championAugmentWinRates(feed(status), "yasuo")("X", GLOBA…
+       |              ^
+     66|     }
+     67|     expect(championAugmentWinRates(null, "yasuo")("X", GLOBAL_X)).toEq…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/24]⎯
+
+ FAIL  src/lib/__tests__/aramgg-pair-display.test.ts > a champion's augment WR is its own or none > decides on the feed's semantics, not on its provider
+TypeError: championAugmentWinRates is not a function
+ ❯ src/lib/__tests__/aramgg-pair-display.test.ts:73:12
+     71|   it("decides on the feed's semantics, not on its provider", () => {
+     72|     const relabelled = { ...feed(), provenance: { provider: "arammayhe…
+     73|     expect(championAugmentWinRates(relabelled, "yasuo")("X", GLOBAL_X)…
+       |            ^
+     74|     const copies = { ...feed("global-copy"), provenance: { provider: "…
+     75|     expect(championAugmentWinRates(copies, "yasuo")("X", GLOBAL_X)).to…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/24]⎯
+
+ FAIL  src/lib/__tests__/aramgg-pair-display.test.ts > a champion's augment WR is its own or none > shows nothing when one champion lists an augment twice: which row is its own is unknown
+TypeError: championAugmentWinRates is not a function
+ ❯ src/lib/__tests__/aramgg-pair-display.test.ts:81:12
+     79|     const twice = feed();
+     80|     twice.champions!.yasuo.augments!.push(row("X", 600, 1000, { source…
+     81|     expect(championAugmentWinRates(twice, "yasuo")("X", GLOBAL_X)).toE…
+       |            ^
+     82|   });
+     83| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/24]⎯
+
+ FAIL  src/lib/__tests__/aramgg-pair-display.test.ts > the pair accessor keeps what the WR measured > keeps wins, games and the outcome's population, patch and date apart from the appearance population
+AssertionError: expected { sourceSlug: 's-X', …(9) } to match object { augmentId: 'X', winRate: 55, …(5) }
+(6 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "augmentId": "X",
+    "games": 1000,
+    "winRate": 55,
+-   "winRateDate": "2026-09-30",
+-   "winRatePatch": "26.19",
+-   "winRatePopulation": "aramgg-client-upload/WORLD",
+    "wins": 550,
+  }
+
+ ❯ src/lib/__tests__/aramgg-pair-display.test.ts:88:15
+     86|   it("keeps wins, games and the outcome's population, patch and date a…
+     87|     const r = buildChampionAugmentPairStats(feed(), "yasuo")!.rows[0];
+     88|     expect(r).toMatchObject({ augmentId: "X", winRate: 55, wins: 550, …
+       |               ^
+     89|     // the provider's ranking/appearance population is a different one…
+     90|     expect(r.appearancePopulation).toBe(CN);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/24]⎯
+
+ FAIL  src/lib/__tests__/aramgg-pair-display.test.ts > the pair accessor keeps what the WR measured > drops the outcome's provenance with the outcome when the WR is not the champion's own
+AssertionError: expected { sourceSlug: 's-X', …(9) } to match object { winRate: null, wins: null, …(4) }
+(7 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "games": null,
+    "winRate": null,
+-   "winRateDate": null,
+-   "winRatePatch": null,
+-   "winRatePopulation": null,
+    "wins": null,
+  }
+
+ ❯ src/lib/__tests__/aramgg-pair-display.test.ts:96:15
+     94|   it("drops the outcome's provenance with the outcome when the WR is n…
+     95|     const r = buildChampionAugmentPairStats(feed("global-copy"), "yasu…
+     96|     expect(r).toMatchObject({ winRate: null, wins: null, games: null, …
+       |               ^
+     97|   });
+     98|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/24]⎯
+
+ FAIL  src/lib/__tests__/aramgg-pair-display.test.ts > the pair accessor keeps what the WR measured > keeps appearance as Seen: never a pick rate
+TypeError: championAugmentWinRates is not a function
+ ❯ src/lib/__tests__/aramgg-pair-display.test.ts:104:12
+    102|     expect(r).not.toHaveProperty("pickRate");
+    103|     expect(r).not.toHaveProperty("pr");
+    104|     expect(championAugmentWinRates(feed(), "yasuo")("X", GLOBAL_X)).no…
+       |            ^
+    105|   });
+    106| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/24]⎯
+
+ FAIL  src/lib/__tests__/aramgg-pair-display.test.ts > over the frozen 16.19.2 candidate > gives Yasuo, Jinx, Lux, Leona and Yuumi their own pair WR on every augment measured on all five
+TypeError: championAugmentWinRates is not a function
+ ❯ src/lib/__tests__/aramgg-pair-display.test.ts:121:18
+    119|     let differs = 0;
+    120|     for (const c of champs) {
+    121|       const wr = championAugmentWinRates(build, c);
+       |                  ^
+    122|       for (const id of shared) {
+    123|         const own = pairRow(c, id)! as { winRate: number; wins: number…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/24]⎯
+
+ FAIL  src/lib/__tests__/aramgg-pair-display.test.ts > over the frozen 16.19.2 candidate > never gives an all-champion WR on any champion page
+TypeError: championAugmentWinRates is not a function
+ ❯ src/lib/__tests__/aramgg-pair-display.test.ts:146:18
+    144|     let measured = 0;
+    145|     for (const [slug, champ] of Object.entries(build.champions!)) {
+    146|       const wr = championAugmentWinRates(build, slug);
+       |                  ^
+    147|       for (const [id, s] of stats.byId) {
+    148|         const shown = wr(id, s.wr);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/24]⎯
+
+ FAIL  src/lib/__tests__/aramgg-synergy-provenance.test.ts > synergy compares like with like or not at all > makes no claim from a WORLD pair WR against a Tencent CN all-champion WR (the frozen blocker)
+AssertionError: expected { available: true, rows: [] } to deeply equal { available: false, …(1) }
+
+- Expected
++ Received
+
+  {
+-   "available": false,
+-   "reason": "population-mismatch",
++   "available": true,
++   "rows": [],
+  }
+
+ ❯ src/lib/__tests__/aramgg-synergy-provenance.test.ts:35:8
+     33|   it("makes no claim from a WORLD pair WR against a Tencent CN all-cha…
+     34|     expect(computeSynergy(feed({ yasuo: pair() }) as never, "A", basel…
+     35|       .toEqual({ available: false, reason: "population-mismatch" });
+       |        ^
+     36|   });
+     37|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/24]⎯
+
+ FAIL  src/lib/__tests__/aramgg-synergy-provenance.test.ts > synergy compares like with like or not at all > makes no claim from another patch's pair WR
+AssertionError: expected { available: true, rows: [] } to deeply equal { available: false, …(1) }
+
+- Expected
++ Received
+
+  {
+-   "available": false,
+-   "reason": "patch-mismatch",
++   "available": true,
++   "rows": [],
+  }
+
+ ❯ src/lib/__tests__/aramgg-synergy-provenance.test.ts:40:8
+     38|   it("makes no claim from another patch's pair WR", () => {
+     39|     expect(computeSynergy(feed({ yasuo: pair({ winRatePatch: "26.18" }…
+     40|       .toEqual({ available: false, reason: "patch-mismatch" });
+       |        ^
+     41|   });
+     42|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/24]⎯
+
+ FAIL  src/lib/__tests__/aramgg-synergy-provenance.test.ts > synergy compares like with like or not at all > never treats unknown provenance as equal
+AssertionError: expected { available: true, rows: [] } to deeply equal { available: false, …(1) }
+
+- Expected
++ Received
+
+  {
+-   "available": false,
+-   "reason": "missing-outcome-provenance",
++   "available": true,
++   "rows": [],
+  }
+
+ ❯ src/lib/__tests__/aramgg-synergy-provenance.test.ts:54:10
+     52|     for (const [over, base] of cases) {
+     53|       expect(computeSynergy(feed({ yasuo: pair(over) }) as never, "A",…
+     54|         .toEqual({ available: false, reason: "missing-outcome-provenan…
+       |          ^
+     55|     }
+     56|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/24]⎯
+
+ FAIL  src/lib/__tests__/aramgg-synergy-provenance.test.ts > synergy compares like with like or not at all > makes no claim against a baseline without its own game count
+AssertionError: expected { available: true, rows: [] } to deeply equal { available: false, …(1) }
+
+- Expected
++ Received
+
+  {
+-   "available": false,
+-   "reason": "baseline-without-denominator",
++   "available": true,
++   "rows": [],
+  }
+
+ ❯ src/lib/__tests__/aramgg-synergy-provenance.test.ts:60:8
+     58|   it("makes no claim against a baseline without its own game count", (…
+     59|     expect(computeSynergy(feed({ yasuo: pair() }) as never, "A", basel…
+     60|       .toEqual({ available: false, reason: "baseline-without-denominat…
+       |        ^
+     61|   });
+     62|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/24]⎯
+
+ FAIL  src/lib/__tests__/aramgg-synergy-provenance.test.ts > synergy compares like with like or not at all > tests a comparable pair, and only comparable pairs, with the existing method
+AssertionError: expected { available: true, rows: [] } to deeply equal { available: true, rows: [ { …(4) } ] }
+
+- Expected
++ Received
+
+  {
+    "available": true,
+-   "rows": [
+-     {
+-       "games": 5000,
+-       "lift": 10,
+-       "slug": "yasuo",
+-       "wr": 60,
+-     },
+-   ],
++   "rows": [],
+  }
+
+ ❯ src/lib/__tests__/aramgg-synergy-provenance.test.ts:65:8
+     63|   it("tests a comparable pair, and only comparable pairs, with the exi…
+     64|     expect(computeSynergy(feed({ yasuo: pair() }) as never, "A", basel…
+     65|       .toEqual({ available: true, rows: [{ slug: "yasuo", wr: 60, lift…
+       |        ^
+     66|     // teemo's 26.18 row would qualify on its numbers; it is another p…
+     67|     const mixed = feed({ yasuo: pair(), teemo: pair({ winRate: 70, win…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/24]⎯
+
+ FAIL  src/lib/__tests__/aramgg-synergy-provenance.test.ts > synergy compares like with like or not at all > tests no pair whose counts do not reproduce its WR
+AssertionError: expected { available: true, rows: [] } to deeply equal { available: false, …(1) }
+
+- Expected
++ Received
+
+  {
+-   "available": false,
+-   "reason": "no-champion-rates",
++   "available": true,
++   "rows": [],
+  }
+
+ ❯ src/lib/__tests__/aramgg-synergy-provenance.test.ts:75:8
+     73|     // 3000 / 5000 is 60%, not 70%: the row is not a measured outcome,…
+     74|     expect(computeSynergy(feed({ yasuo: pair({ winRate: 70 }) }) as ne…
+     75|       .toEqual({ available: false, reason: "no-champion-rates" });
+       |        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/24]⎯
+
+ FAIL  src/lib/__tests__/aramgg-synergy-provenance.test.ts > the all-champion stat says what its WR measured > keeps the row's WR population, the feed's patch and date, and the row's own game count
+AssertionError: expected undefined to deeply equal { population: 'tencent/CN', …(3) }
+
+- Expected:
+{
+  "date": "2026-09-26",
+  "games": null,
+  "patch": "26.19",
+  "population": "tencent/CN",
+}
+
++ Received:
+undefined
+
+ ❯ src/lib/__tests__/aramgg-synergy-provenance.test.ts:89:40
+     87|       ],
+     88|     } as never, null);
+     89|     expect(s.byId.get("T")?.wrOutcome).toEqual({ population: CN, patch…
+       |                                        ^
+     90|     expect(s.byId.get("U")?.wrOutcome).toEqual({ population: WORLD, pa…
+     91|     expect(s.byId.get("L")?.wrOutcome).toEqual({ population: null, pat…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/24]⎯
+
+ FAIL  src/lib/__tests__/aramgg-synergy-provenance.test.ts > over the frozen 16.19.2 candidate > lists no unsupported synergy: every measured pair is WORLD, every baseline Tencent CN
+AssertionError: expected [ 'ARAM_ImTheJuggernaut', …(194) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "ARAM_ImTheJuggernaut",
++   "ARAM_ApexInventor",
++   "ARAM_BacktoBasics",
++   "ARAM_WeeWooWeeWoo",
++   "ARAM_BladeWaltz",
++   "ARAM_BluntForce",
++   "ARAM_CantTouchThis",
++   "ARAM_CelestialBody",
++   "ARAM_CircleofDeath",
++   "ARAM_CourageoftheColossus",
++   "ARAM_Dashing",
++   "ARAM_DawnbringersResolve",
++   "ARAM_Deft",
++   "ARAM_DiveBomber",
++   "ARAM_DontBlink",
++   "ARAM_Earthwake",
++   "ARAM_Erosion",
++   "ARAM_EtherealWeapon",
++   "ARAM_Eureka",
++   "VeilOfWarding",
++   "ARAM_Firebrand",
++   "ARAM_FirstAidKit",
++   "ARAM_FromBeginningToEnd",
++   "ARAM_Goliath",
++   "ARAM_IceCold",
++   "ARAM_InfernalConduit",
++   "ARAM_InfernalSoul",
++   "ARAM_ItsCritical",
++   "ARAM_JeweledGauntlet",
++   "ARAM_LightemUp",
++   "ARAM_MadScientist",
++   "ARAM_MasterofDuality",
++   "ARAM_MindtoMatter",
++   "ARAM_MountainSoul",
++   "ARAM_MysticPunch",
++   "ARAM_OceanSoul",
++   "ARAM_OkBoomerang",
++   "ARAM_OmniSoul",
++   "ARAM_OutlawsGrit",
++   "ARAM_RabbleRousing",
++   "ARAM_Recursion",
++   "ARAM_ScopierWeapons",
++   "ARAM_SearingDawn",
++   "ARAM_ShadowRunner",
++   "ARAM_ShrinkRay",
++   "ARAM_SonicBoom",
++   "ARAM_SoulSiphon",
++   "ARAM_SymphonyofWar",
++   "ARAM_TankItOrLeaveIt",
++   "ARAM_TapDancer",
++   "ARAM_ThreadtheNeedle",
++   "ARAM_Typhoon",
++   "ARAM_UltimateRevolution",
++   "ARAM_Vulnerability",
++   "ARAM_WindspeakersBlessing",
++   "ARAM_WitchfulThinking",
++   "ARAM_WithHaste",
++   "ARAM_BreadAndButter",
++   "ARAM_Minionmancer",
++   "ARAM_Homeguard",
++   "ARAM_UltimateUnstoppable",
++   "ARAM_SkilledSniper",
++   "ARAM_ScopiestWeapons",
++   "ARAM_Flashy",
++   "ARAM_CriticalHealing",
++   "ARAM_Marksmage",
++   "ARAM_MagicMissile",
++   "ARAM_DrawYourSword",
++   "ARAM_SlapAround",
++   "ARAM_Goredrink",
++   "ARAM_AllForYou",
++   "ARAM_Impassable",
++   "ARAM_BreadAndJam",
++   "ARAM_BreadAndCheese",
++   "ARAM_Quest_SteelYourHeart",
++   "ARAM_Quest_UrfsChampion",
++   "ARAM_Quest_WoogletsWitchcap",
++   "ARAM_ScopedWeapons",
++   "ARAM_BigBrain",
++   "ARAM_HeavyHitter",
++   "ARAM_Flashbang",
++   "ARAM_FeyMagic",
++   "ARAM_GiantSlayer",
++   "ARAM_StackosaurusRex",
++   "ARAM_ADAPt",
++   "ARAM_escAPADe",
++   "ARAM_ItsKillingTime",
++   "ARAM_SpinToWin",
++   "ARAM_FanTheHammer",
++   "ARAM_DualWield",
++   "ARAM_PandorasBox",
++   "ARAM_TransmuteGold",
++   "ARAM_TransmutePrismatic",
++   "ARAM_TransmuteChaos",
++   "ARAM_DivineIntervention",
++   "ARAM_LegDay",
++   "ARAM_Firefox",
++   "ARAM_ClownCollege",
++   "ARAM_Overflow",
++   "MightyShield",
++   "SwiftAndSafe",
++   "ARAM_Upgrade_ZH",
++   "ARAM_Upgrade_Immolate",
++   "ARAM_Upgrade_Collector",
++   "ARAM_GetExcited",
++   "ARAM_Cruelty",
++   "ARAM_ProteinShake",
++   "GlassCannon",
++   "Nightstalking",
++   "CriticalRhythm",
++   "BiggestSnowballEver",
++   "EmpyreanPromise",
++   "OminousPact",
++   "EscapePlan",
++   "Goldrend",
++   "ARAM_Upgrade_IE",
++   "KingMe",
++   "FinalForm",
++   "ARAM_SpiritualPurification",
++   "Poltergeist",
++   "Flash2",
++   "UltimateAwakening",
++   "ARAM_TankEngine",
++   "CriticalMissile",
++   "PinballSnowball",
++   "ARAM_Quest_VoidImmolation",
++   "ShrinkEngine",
++   "SoulEater",
++   "Upgrade_SwordOfBlossom",
++   "Donation",
++   "YouSpinMeRightRound",
++   "InfiniteRecursion",
++   "HandOfBaron",
++   "ARAM_PhenomenalEvil",
++   "GoldenSnowball",
++   "GrowthSpurt",
++   "ARAM_StatsOnStatsOnStats",
++   "ARAM_StatsOnStats",
++   "ARAM_Stats",
++   "ARAM_StuckInHereWithMe",
++   "Twinfire",
++   "HextechSoul",
++   "Sonata",
++   "PromQueen",
++   "ARAM_Upgrade_Sheen",
++   "ARAM_EmpoweredByTheFaithful",
++   "ARAM_InfernoTriggered",
++   "ARAM_Dropkick",
++   "ARAM_Zealot",
++   "ARAM_DoubleTap",
++   "ARAM_Juiced",
++   "ARAM_Purist_Caster",
++   "CritNCast",
++   "KillSecured",
++   "ARAM_DropBear",
++   "FishBait",
++   "SharkTempest",
++   "BrushPower",
++   "NatureIsHealing",
++   "PoroCharge_Active",
++   "SpellVolley",
++   "ARAM_Multishot",
++   "Ability_SelfAOE_DoubleCast",
++   "DimensionShift_Active",
++   "ARAM_Quickstep",
++   "ARAM_Terror",
++   "Missile_Split",
++   "ARAM_SustainingStrike",
++   "TitansPulse",
++   "DarkWind",
++   "ChainReaction",
++   "Snowbomb",
++   "Equilibrium",
++   "BurstingTeeth",
++   "ARAM_Archmage",
++   "ARAM_Snowday",
++   "ARAM_YowchMyCoins",
++   "EndlessDecimation",
++   "ARAM_HighRoller",
++   "LittleExtraHelp",
++   "ARAM_EndlessHunt",
++   "ARAM_DivineDomain",
++   "ARAM_SpecializedRecursion",
++   "PressureCooker",
++   "ARAM_BangBang",
++   "ARAM_SpiritBomb",
++   "ARAM_Hellbent",
++   "Bonk",
++   "SkipTheBasics",
++   "Overextender",
++   "Overloaded",
++   "BloodMoneyBurn",
++   "MercysStrike",
++   "SurgeField",
++   "DoubleDefense",
++ ]
+
+ ❯ src/lib/__tests__/aramgg-synergy-provenance.test.ts:133:26
+    131|     expect(listed).toBe(0);
+    132|     // every augment with a measured pair is refused, and refused for …
+    133|     expect(testedAnyway).toEqual([]);
+       |                          ^
+    134|     expect(reasons).toEqual({ "population-mismatch": [...stats.byId.ke…
+    135|     // the two rows the reviewers cited
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/24]⎯
+
+ FAIL  src/lib/__tests__/champion-page-ranked-wr.test.ts > the members' ranked list prints whose WR it is > yasuo
+ FAIL  src/lib/__tests__/champion-page-ranked-wr.test.ts > the members' ranked list prints whose WR it is > leona
+AssertionError: expected { …(3) } to deeply equal { …(3) }
+
+- Expected
++ Received
+
+  {
+    "augmentId": "ARAM_MasterofDuality",
+-   "printed": "50.3%",
+-   "scope": "global",
++   "printed": undefined,
++   "scope": undefined,
+  }
+
+ ❯ src/lib/__tests__/champion-page-ranked-wr.test.ts:80:19
+     78|         expect(r).toEqual(own ? { augmentId: r.augmentId, scope: "cham…
+     79|       } else {
+     80|         expect(r).toEqual(global != null ? { augmentId: r.augmentId, s…
+       |                   ^
+     81|       }
+     82|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/24]⎯
+
+ FAIL  src/lib/__tests__/champion-page-ranked-wr.test.ts > the members' ranked list prints whose WR it is > jinx
+AssertionError: expected { …(3) } to deeply equal { …(3) }
+
+- Expected
++ Received
+
+  {
+    "augmentId": "ARAM_DrawYourSword",
+-   "printed": "60.9%",
+-   "scope": "global",
++   "printed": undefined,
++   "scope": undefined,
+  }
+
+ ❯ src/lib/__tests__/champion-page-ranked-wr.test.ts:80:19
+     78|         expect(r).toEqual(own ? { augmentId: r.augmentId, scope: "cham…
+     79|       } else {
+     80|         expect(r).toEqual(global != null ? { augmentId: r.augmentId, s…
+       |                   ^
+     81|       }
+     82|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/24]⎯
+
+ FAIL  src/lib/__tests__/champion-page-ranked-wr.test.ts > the members' ranked list prints whose WR it is > lux
+ FAIL  src/lib/__tests__/champion-page-ranked-wr.test.ts > the members' ranked list prints whose WR it is > yuumi
+AssertionError: expected { …(3) } to deeply equal { …(3) }
+
+- Expected
++ Received
+
+  {
+    "augmentId": "ARAM_JeweledGauntlet",
+-   "printed": "57.5%",
+-   "scope": "global",
++   "printed": undefined,
++   "scope": undefined,
+  }
+
+ ❯ src/lib/__tests__/champion-page-ranked-wr.test.ts:80:19
+     78|         expect(r).toEqual(own ? { augmentId: r.augmentId, scope: "cham…
+     79|       } else {
+     80|         expect(r).toEqual(global != null ? { augmentId: r.augmentId, s…
+       |                   ^
+     81|       }
+     82|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/24]⎯
+
+ FAIL  src/lib/__tests__/champion-page-ranked-wr.test.ts > the members' ranked list prints whose WR it is > prints no WR with the kill switch off
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/lib/__tests__/champion-page-ranked-wr.test.ts:92:79
+     90|     const { caption, rows } = await rankedList("yasuo");
+     91|     expect(rows.length).toBeGreaterThan(0);
+     92|     expect(rows.every((r) => r.scope === "unavailable" && r.printed ==…
+       |                                                                               ^
+     93|     expect(caption).toBe(false);
+     94|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/24]⎯
+
+
+ Test Files  3 failed (3)
+      Tests  24 failed (24)
+   Start at  00:49:09
+   Duration  770ms (transform 245ms, setup 0ms, import 157ms, tests 633ms, environment 0ms)
+
+exit 1

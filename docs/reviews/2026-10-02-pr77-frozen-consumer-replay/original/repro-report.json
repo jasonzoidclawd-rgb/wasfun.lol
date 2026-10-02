@@ -1,0 +1,504 @@
+{
+ "synergy": {
+  "augmentsWithSynergyAvailable": 195,
+  "qualifyingRows": 355,
+  "byPairPopulation": {
+   "aramgg-client-upload/WORLD": 355
+  },
+  "byPairPatch": {
+   "26.19": 335,
+   "26.18": 20
+  },
+  "byGlobalPopulation": {
+   "tencent/CN": 355
+  },
+  "examples": [
+   {
+    "slug": "zilean",
+    "augmentId": "ARAM_MountainSoul",
+    "wins": 236,
+    "games": 416,
+    "pairWr": 56.73,
+    "pairPopulation": "aramgg-client-upload/WORLD",
+    "pairPatch": "26.18",
+    "pairDate": "2026-09-21",
+    "globalWr": 47.92,
+    "globalPopulation": "tencent/CN",
+    "testedChampions": 121,
+    "z": 3.5969026287707377,
+    "criticalZ": 3.3438193509521543,
+    "qualifies": true
+   },
+   {
+    "slug": "twistedfate",
+    "augmentId": "Ability_SelfAOE_DoubleCast",
+    "wins": 8504,
+    "games": 12105,
+    "pairWr": 70.25,
+    "pairPopulation": "aramgg-client-upload/WORLD",
+    "pairPatch": "26.19",
+    "pairDate": "2026-09-30",
+    "globalWr": 51.98,
+    "globalPopulation": "tencent/CN",
+    "testedChampions": 43,
+    "z": 40.233862631959404,
+    "criticalZ": 3.045175825150319,
+    "qualifies": true
+   }
+  ]
+ },
+ "pairAccessor": {
+  "feedRow": {
+   "rarity": "gold",
+   "sourceSlug": "1002",
+   "name": "Apex Inventor",
+   "listPosition": 80,
+   "appearanceRate": 1.13,
+   "winRate": 44.85,
+   "augmentId": "ARAM_ApexInventor",
+   "identity": "key",
+   "sourceKey": "ARAM_ApexInventor",
+   "population": "tencent/CN",
+   "sourceRank": 80,
+   "sourceTier": 3,
+   "games": 651,
+   "wins": 292,
+   "winRatePopulation": "aramgg-client-upload/WORLD",
+   "winRatePatch": "26.18",
+   "winRateDate": "2026-09-21",
+   "winRateGeneratedAt": "2026-09-21T09:08:31.933Z",
+   "winRateMinimumGames": 255
+  },
+  "accessorRow": {
+   "sourceSlug": "1002",
+   "augmentId": "ARAM_ApexInventor",
+   "sourceKey": "ARAM_ApexInventor",
+   "name": "Apex Inventor",
+   "rarity": "gold",
+   "population": "tencent/CN",
+   "winRate": 44.85,
+   "wins": 292,
+   "games": 651,
+   "appearanceRate": 1.13
+  },
+  "accessorKeys": [
+   "appearanceRate",
+   "augmentId",
+   "games",
+   "name",
+   "population",
+   "rarity",
+   "sourceKey",
+   "sourceSlug",
+   "winRate",
+   "wins"
+  ],
+  "accessorPatch": "26.19",
+  "accessorDataDate": "2026-09-26"
+ },
+ "championPage": {
+  "champions": [
+   "yasuo",
+   "jinx",
+   "lux",
+   "leona",
+   "yuumi"
+  ],
+  "sharedLiveAugmentsMeasuredOnAllFive": 29,
+  "augmentsWherePairsDiffer": 29,
+  "augmentsWhereShownValueEqualsAPairWr": 0,
+  "rows": [
+   {
+    "augmentId": "ARAM_ApexInventor",
+    "shownOnEveryPage": 49.74,
+    "pairWr": {
+     "yasuo": 49.83,
+     "jinx": 46.88,
+     "lux": 43.4,
+     "leona": 48.21,
+     "yuumi": 47.35
+    },
+    "pairsDiffer": true,
+    "shownEqualsAnyPair": false
+   },
+   {
+    "augmentId": "ARAM_BacktoBasics",
+    "shownOnEveryPage": 57.78,
+    "pairWr": {
+     "yasuo": 55.37,
+     "jinx": 45.44,
+     "lux": 50.93,
+     "leona": 47.8,
+     "yuumi": 49.31
+    },
+    "pairsDiffer": true,
+    "shownEqualsAnyPair": false
+   },
+   {
+    "augmentId": "ARAM_InfernalSoul",
+    "shownOnEveryPage": 50.17,
+    "pairWr": {
+     "yasuo": 57.68,
+     "jinx": 46.36,
+     "lux": 46.95,
+     "leona": 46.65,
+     "yuumi": 45.54
+    },
+    "pairsDiffer": true,
+    "shownEqualsAnyPair": false
+   },
+   {
+    "augmentId": "ARAM_JeweledGauntlet",
+    "shownOnEveryPage": 57.56,
+    "pairWr": {
+     "yasuo": 53.08,
+     "jinx": 49.71,
+     "lux": 48.3,
+     "leona": 40.51,
+     "yuumi": 43.84
+    },
+    "pairsDiffer": true,
+    "shownEqualsAnyPair": false
+   },
+   {
+    "augmentId": "ARAM_MadScientist",
+    "shownOnEveryPage": 57.67,
+    "pairWr": {
+     "yasuo": 59.51,
+     "jinx": 53.43,
+     "lux": 52.05,
+     "leona": 52.22,
+     "yuumi": 53.12
+    },
+    "pairsDiffer": true,
+    "shownEqualsAnyPair": false
+   },
+   {
+    "augmentId": "ARAM_OceanSoul",
+    "shownOnEveryPage": 53.47,
+    "pairWr": {
+     "yasuo": 57.82,
+     "jinx": 51.51,
+     "lux": 48.34,
+     "leona": 50.39,
+     "yuumi": 49.21
+    },
+    "pairsDiffer": true,
+    "shownEqualsAnyPair": false
+   },
+   {
+    "augmentId": "ARAM_OmniSoul",
+    "shownOnEveryPage": 53.01,
+    "pairWr": {
+     "yasuo": 58.96,
+     "jinx": 52.45,
+     "lux": 49.47,
+     "leona": 50.79,
+     "yuumi": 48.67
+    },
+    "pairsDiffer": true,
+    "shownEqualsAnyPair": false
+   },
+   {
+    "augmentId": "ARAM_UltimateRevolution",
+    "shownOnEveryPage": 49.06,
+    "pairWr": {
+     "yasuo": 46.44,
+     "jinx": 43.27,
+     "lux": 46.9,
+     "leona": 42.7,
+     "yuumi": 50.21
+    },
+    "pairsDiffer": true,
+    "shownEqualsAnyPair": false
+   },
+   {
+    "augmentId": "ARAM_Quest_UrfsChampion",
+    "shownOnEveryPage": 53.59,
+    "pairWr": {
+     "yasuo": 57.29,
+     "jinx": 56.83,
+     "lux": 48.25,
+     "leona": 47.83,
+     "yuumi": 47.18
+    },
+    "pairsDiffer": true,
+    "shownEqualsAnyPair": false
+   },
+   {
+    "augmentId": "ARAM_PandorasBox",
+    "shownOnEveryPage": 49.91,
+    "pairWr": {
+     "yasuo": 52.37,
+     "jinx": 47.81,
+     "lux": 47.26,
+     "leona": 42.29,
+     "yuumi": 43.41
+    },
+    "pairsDiffer": true,
+    "shownEqualsAnyPair": false
+   },
+   {
+    "augmentId": "ARAM_TransmuteGold",
+    "shownOnEveryPage": 57.29,
+    "pairWr": {
+     "yasuo": 56.99,
+     "jinx": 49.83,
+     "lux": 46,
+     "leona": 48.43,
+     "yuumi": 49.39
+    },
+    "pairsDiffer": true,
+    "shownEqualsAnyPair": false
+   },
+   {
+    "augmentId": "ARAM_TransmutePrismatic",
+    "shownOnEveryPage": 65.41,
+    "pairWr": {
+     "yasuo": 58.53,
+     "jinx": 51.81,
+     "lux": 47.34,
+     "leona": 48.95,
+     "yuumi": 52.89
+    },
+    "pairsDiffer": true,
+    "shownEqualsAnyPair": false
+   },
+   {
+    "augmentId": "ARAM_TransmuteChaos",
+    "shownOnEveryPage": 54.29,
+    "pairWr": {
+     "yasuo": 58.7,
+     "jinx": 50.72,
+     "lux": 47.58,
+     "leona": 48.17,
+     "yuumi": 48.03
+    },
+    "pairsDiffer": true,
+    "shownEqualsAnyPair": false
+   },
+   {
+    "augmentId": "ARAM_Firefox",
+    "shownOnEveryPage": 50.18,
+    "pairWr": {
+     "yasuo": 56.41,
+     "jinx": 46.36,
+     "lux": 45.82,
+     "leona": 47.87,
+     "yuumi": 50.76
+    },
+    "pairsDiffer": true,
+    "shownEqualsAnyPair": false
+   },
+   {
+    "augmentId": "BiggestSnowballEver",
+    "shownOnEveryPage": 52.14,
+    "pairWr": {
+     "yasuo": 55.79,
+     "jinx": 50.39,
+     "lux": 46,
+     "leona": 44.43,
+     "yuumi": 46.61
+    },
+    "pairsDiffer": true,
+    "shownEqualsAnyPair": false
+   },
+   {
+    "augmentId": "Goldrend",
+    "shownOnEveryPage": 51.79,
+    "pairWr": {
+     "yasuo": 56.91,
+     "jinx": 49.39,
+     "lux": 44.7,
+     "leona": 44.01,
+     "yuumi": 42.38
+    },
+    "pairsDiffer": true,
+    "shownEqualsAnyPair": false
+   },
+   {
+    "augmentId": "KingMe",
+    "shownOnEveryPage": 52.27,
+    "pairWr": {
+     "yasuo": 59.27,
+     "jinx": 54.93,
+     "lux": 51.94,
+     "leona": 51.54,
+     "yuumi": 48.53
+    },
+    "pairsDiffer": true,
+    "shownEqualsAnyPair": false
+   },
+   {
+    "augmentId": "UltimateAwakening",
+    "shownOnEveryPage": 51.36,
+    "pairWr": {
+     "yasuo": 47.2,
+     "jinx": 43.63,
+     "lux": 47.75,
+     "leona": 49.31,
+     "yuumi": 51.67
+    },
+    "pairsDiffer": true,
+    "shownEqualsAnyPair": false
+   },
+   {
+    "augmentId": "ShrinkEngine",
+    "shownOnEveryPage": 61.46,
+    "pairWr": {
+     "yasuo": 54,
+     "jinx": 49.22,
+     "lux": 49.89,
+     "leona": 48.45,
+     "yuumi": 55.85
+    },
+    "pairsDiffer": true,
+    "shownEqualsAnyPair": false
+   },
+   {
+    "augmentId": "Donation",
+    "shownOnEveryPage": 56.25,
+    "pairWr": {
+     "yasuo": 61.88,
+     "jinx": 53.86,
+     "lux": 48.61,
+     "leona": 47.83,
+     "yuumi": 52.87
+    },
+    "pairsDiffer": true,
+    "shownEqualsAnyPair": false
+   },
+   {
+    "augmentId": "InfiniteRecursion",
+    "shownOnEveryPage": 59.76,
+    "pairWr": {
+     "yasuo": 50.15,
+     "jinx": 43.09,
+     "lux": 51.99,
+     "leona": 50.55,
+     "yuumi": 57.29
+    },
+    "pairsDiffer": true,
+    "shownEqualsAnyPair": false
+   },
+   {
+    "augmentId": "ARAM_StatsOnStatsOnStats",
+    "shownOnEveryPage": 50.96,
+    "pairWr": {
+     "yasuo": 57.58,
+     "jinx": 49.46,
+     "lux": 48.64,
+     "leona": 44.48,
+     "yuumi": 50.5
+    },
+    "pairsDiffer": true,
+    "shownEqualsAnyPair": false
+   },
+   {
+    "augmentId": "ARAM_StatsOnStats",
+    "shownOnEveryPage": 53.68,
+    "pairWr": {
+     "yasuo": 57.14,
+     "jinx": 50.18,
+     "lux": 46.02,
+     "leona": 47.12,
+     "yuumi": 48.68
+    },
+    "pairsDiffer": true,
+    "shownEqualsAnyPair": false
+   },
+   {
+    "augmentId": "ARAM_Stats",
+    "shownOnEveryPage": 49.17,
+    "pairWr": {
+     "yasuo": 56.81,
+     "jinx": 46.35,
+     "lux": 46.1,
+     "leona": 40.58,
+     "yuumi": 50.38
+    },
+    "pairsDiffer": true,
+    "shownEqualsAnyPair": false
+   },
+   {
+    "augmentId": "SharkTempest",
+    "shownOnEveryPage": 47.75,
+    "pairWr": {
+     "yasuo": 55.94,
+     "jinx": 41.83,
+     "lux": 43.08,
+     "leona": 49.38,
+     "yuumi": 49.41
+    },
+    "pairsDiffer": true,
+    "shownEqualsAnyPair": false
+   },
+   {
+    "augmentId": "PoroCharge_Active",
+    "shownOnEveryPage": 42.75,
+    "pairWr": {
+     "yasuo": 45.67,
+     "jinx": 44.95,
+     "lux": 40.59,
+     "leona": 39.6,
+     "yuumi": 42.42
+    },
+    "pairsDiffer": true,
+    "shownEqualsAnyPair": false
+   },
+   {
+    "augmentId": "ARAM_YowchMyCoins",
+    "shownOnEveryPage": 50.47,
+    "pairWr": {
+     "yasuo": 54.08,
+     "jinx": 47.47,
+     "lux": 50.76,
+     "leona": 46.42,
+     "yuumi": 53.89
+    },
+    "pairsDiffer": true,
+    "shownEqualsAnyPair": false
+   },
+   {
+    "augmentId": "ARAM_HighRoller",
+    "shownOnEveryPage": 52.77,
+    "pairWr": {
+     "yasuo": 62.17,
+     "jinx": 56.53,
+     "lux": 48.36,
+     "leona": 52.08,
+     "yuumi": 51.47
+    },
+    "pairsDiffer": true,
+    "shownEqualsAnyPair": false
+   },
+   {
+    "augmentId": "SkipTheBasics",
+    "shownOnEveryPage": 47.05,
+    "pairWr": {
+     "yasuo": 45.77,
+     "jinx": 45.52,
+     "lux": 40.64,
+     "leona": 42.76,
+     "yuumi": 43.69
+    },
+    "pairsDiffer": true,
+    "shownEqualsAnyPair": false
+   }
+  ]
+ },
+ "populations": {
+  "pairWinRatePopulations": [
+   "aramgg-client-upload/WORLD",
+   null
+  ],
+  "globalPopulations": [
+   "tencent/CN"
+  ],
+  "globalProvider": "aramgg",
+  "globalProvenancePopulation": {
+   "region": "per row: stats.region — 'CN' for the Tencent China public snapshot, 'WORLD' for iesdev and aramgg-client-upload rows",
+   "queue": "ARAM: Mayhem (ARAMGG is an ARAM Mayhem statistics site; the docs name no queue id)"
+  }
+ }
+}

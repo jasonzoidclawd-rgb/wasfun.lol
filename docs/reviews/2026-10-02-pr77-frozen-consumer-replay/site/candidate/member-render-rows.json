@@ -1,0 +1,1656 @@
+{
+ "semantics": "champion-specific",
+ "yasuo": {
+  "acrossAllCaption": false,
+  "rows": [
+   {
+    "augmentId": "ARAM_MasterofDuality",
+    "scope": "unavailable",
+    "printed": "—",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 50.32,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_MysticPunch",
+    "scope": "champion",
+    "printed": "64.6%",
+    "pair": {
+     "winRate": 64.58,
+     "wins": 8588,
+     "games": 13298,
+     "population": "aramgg-client-upload/WORLD",
+     "patch": "26.19",
+     "date": "2026-09-30",
+     "seen": 15.66
+    },
+    "acrossAllChampions": {
+     "winRate": 55.35,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_TapDancer",
+    "scope": "champion",
+    "printed": "55.1%",
+    "pair": {
+     "winRate": 55.11,
+     "wins": 836,
+     "games": 1517,
+     "population": "aramgg-client-upload/WORLD",
+     "patch": "26.19",
+     "date": "2026-09-30",
+     "seen": 1.93
+    },
+    "acrossAllChampions": {
+     "winRate": 52.39,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_Marksmage",
+    "scope": "unavailable",
+    "printed": "—",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 52.88,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_Vulnerability",
+    "scope": "champion",
+    "printed": "58.4%",
+    "pair": {
+     "winRate": 58.38,
+     "wins": 6373,
+     "games": 10916,
+     "population": "aramgg-client-upload/WORLD",
+     "patch": "26.19",
+     "date": "2026-09-30",
+     "seen": 13.38
+    },
+    "acrossAllChampions": {
+     "winRate": 57.75,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_DualWield",
+    "scope": "champion",
+    "printed": "54.2%",
+    "pair": {
+     "winRate": 54.19,
+     "wins": 2580,
+     "games": 4761,
+     "population": "aramgg-client-upload/WORLD",
+     "patch": "26.19",
+     "date": "2026-09-30",
+     "seen": 5.83
+    },
+    "acrossAllChampions": {
+     "winRate": 56.63,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_Dropkick",
+    "scope": "champion",
+    "printed": "50.8%",
+    "pair": {
+     "winRate": 50.78,
+     "wins": 1561,
+     "games": 3074,
+     "population": "aramgg-client-upload/WORLD",
+     "patch": "26.19",
+     "date": "2026-09-30",
+     "seen": 4.16
+    },
+    "acrossAllChampions": {
+     "winRate": 56.23,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_JeweledGauntlet",
+    "scope": "champion",
+    "printed": "53.1%",
+    "pair": {
+     "winRate": 53.08,
+     "wins": 1311,
+     "games": 2470,
+     "population": "aramgg-client-upload/WORLD",
+     "patch": "26.19",
+     "date": "2026-09-30",
+     "seen": 3.42
+    },
+    "acrossAllChampions": {
+     "winRate": 57.56,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_TransmutePrismatic",
+    "scope": "champion",
+    "printed": "58.5%",
+    "pair": {
+     "winRate": 58.53,
+     "wins": 5832,
+     "games": 9964,
+     "population": "aramgg-client-upload/WORLD",
+     "patch": "26.19",
+     "date": "2026-09-30",
+     "seen": 12.34
+    },
+    "acrossAllChampions": {
+     "winRate": 65.41,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_Quest_UrfsChampion",
+    "scope": "champion",
+    "printed": "57.3%",
+    "pair": {
+     "winRate": 57.29,
+     "wins": 1045,
+     "games": 1824,
+     "population": "aramgg-client-upload/WORLD",
+     "patch": "26.19",
+     "date": "2026-09-30",
+     "seen": 2.12
+    },
+    "acrossAllChampions": {
+     "winRate": 53.59,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_FanTheHammer",
+    "scope": "champion",
+    "printed": "56.9%",
+    "pair": {
+     "winRate": 56.94,
+     "wins": 935,
+     "games": 1642,
+     "population": "aramgg-client-upload/WORLD",
+     "patch": "26.19",
+     "date": "2026-09-30",
+     "seen": 2.06
+    },
+    "acrossAllChampions": {
+     "winRate": 52.71,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_BacktoBasics",
+    "scope": "champion",
+    "printed": "55.4%",
+    "pair": {
+     "winRate": 55.37,
+     "wins": 722,
+     "games": 1304,
+     "population": "aramgg-client-upload/WORLD",
+     "patch": "26.19",
+     "date": "2026-09-30",
+     "seen": 1.51
+    },
+    "acrossAllChampions": {
+     "winRate": 57.78,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_EtherealWeapon",
+    "scope": "unavailable",
+    "printed": "—",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 57.71,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_MadScientist",
+    "scope": "champion",
+    "printed": "59.5%",
+    "pair": {
+     "winRate": 59.51,
+     "wins": 1255,
+     "games": 2109,
+     "population": "aramgg-client-upload/WORLD",
+     "patch": "26.19",
+     "date": "2026-09-30",
+     "seen": 2.52
+    },
+    "acrossAllChampions": {
+     "winRate": 57.67,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_FromBeginningToEnd",
+    "scope": "champion",
+    "printed": "58.3%",
+    "pair": {
+     "winRate": 58.25,
+     "wins": 1031,
+     "games": 1770,
+     "population": "aramgg-client-upload/WORLD",
+     "patch": "26.19",
+     "date": "2026-09-30",
+     "seen": 2
+    },
+    "acrossAllChampions": {
+     "winRate": 57.52,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_SymphonyofWar",
+    "scope": "champion",
+    "printed": "54.9%",
+    "pair": {
+     "winRate": 54.89,
+     "wins": 2561,
+     "games": 4666,
+     "population": "aramgg-client-upload/WORLD",
+     "patch": "26.19",
+     "date": "2026-09-30",
+     "seen": 5.32
+    },
+    "acrossAllChampions": {
+     "winRate": 51.16,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "Twinfire",
+    "scope": "unavailable",
+    "printed": "—",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 54.44,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_Dashing",
+    "scope": "champion",
+    "printed": "47.3%",
+    "pair": {
+     "winRate": 47.3,
+     "wins": 420,
+     "games": 888,
+     "population": "aramgg-client-upload/WORLD",
+     "patch": "26.19",
+     "date": "2026-09-30",
+     "seen": 1.45
+    },
+    "acrossAllChampions": {
+     "winRate": 50.74,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_GiantSlayer",
+    "scope": "champion",
+    "printed": "57.3%",
+    "pair": {
+     "winRate": 57.33,
+     "wins": 1114,
+     "games": 1943,
+     "population": "aramgg-client-upload/WORLD",
+     "patch": "26.19",
+     "date": "2026-09-30",
+     "seen": 2.3
+    },
+    "acrossAllChampions": {
+     "winRate": 56.73,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_BladeWaltz",
+    "scope": "champion",
+    "printed": "52.7%",
+    "pair": {
+     "winRate": 52.73,
+     "wins": 916,
+     "games": 1737,
+     "population": "aramgg-client-upload/WORLD",
+     "patch": "26.19",
+     "date": "2026-09-30",
+     "seen": 2.08
+    },
+    "acrossAllChampions": {
+     "winRate": 50.16,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   }
+  ]
+ },
+ "jinx": {
+  "acrossAllCaption": false,
+  "rows": [
+   {
+    "augmentId": "ARAM_DrawYourSword",
+    "scope": "champion",
+    "printed": "50.6%",
+    "pair": {
+     "winRate": 50.62,
+     "wins": 1065,
+     "games": 2104,
+     "population": "aramgg-client-upload/WORLD",
+     "patch": "26.19",
+     "date": "2026-09-30",
+     "seen": 2.73
+    },
+    "acrossAllChampions": {
+     "winRate": 61.01,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_MysticPunch",
+    "scope": "champion",
+    "printed": "44.7%",
+    "pair": {
+     "winRate": 44.7,
+     "wins": 329,
+     "games": 736,
+     "population": "aramgg-client-upload/WORLD",
+     "patch": "26.19",
+     "date": "2026-09-30",
+     "seen": 1.26
+    },
+    "acrossAllChampions": {
+     "winRate": 55.35,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_TapDancer",
+    "scope": "champion",
+    "printed": "53.4%",
+    "pair": {
+     "winRate": 53.39,
+     "wins": 4392,
+     "games": 8226,
+     "population": "aramgg-client-upload/WORLD",
+     "patch": "26.19",
+     "date": "2026-09-30",
+     "seen": 11.44
+    },
+    "acrossAllChampions": {
+     "winRate": 52.39,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_MasterofDuality",
+    "scope": "unavailable",
+    "printed": "—",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 50.32,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_Marksmage",
+    "scope": "unavailable",
+    "printed": "—",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 52.88,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_Vulnerability",
+    "scope": "champion",
+    "printed": "50.7%",
+    "pair": {
+     "winRate": 50.69,
+     "wins": 6579,
+     "games": 12980,
+     "population": "aramgg-client-upload/WORLD",
+     "patch": "26.19",
+     "date": "2026-09-30",
+     "seen": 19.27
+    },
+    "acrossAllChampions": {
+     "winRate": 57.75,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_DualWield",
+    "scope": "champion",
+    "printed": "54.0%",
+    "pair": {
+     "winRate": 54,
+     "wins": 6466,
+     "games": 11973,
+     "population": "aramgg-client-upload/WORLD",
+     "patch": "26.19",
+     "date": "2026-09-30",
+     "seen": 17.02
+    },
+    "acrossAllChampions": {
+     "winRate": 56.63,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_Dropkick",
+    "scope": "unavailable",
+    "printed": "—",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 56.23,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_JeweledGauntlet",
+    "scope": "champion",
+    "printed": "49.7%",
+    "pair": {
+     "winRate": 49.71,
+     "wins": 1044,
+     "games": 2100,
+     "population": "aramgg-client-upload/WORLD",
+     "patch": "26.19",
+     "date": "2026-09-30",
+     "seen": 3.14
+    },
+    "acrossAllChampions": {
+     "winRate": 57.56,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_TransmutePrismatic",
+    "scope": "champion",
+    "printed": "51.8%",
+    "pair": {
+     "winRate": 51.81,
+     "wins": 3433,
+     "games": 6626,
+     "population": "aramgg-client-upload/WORLD",
+     "patch": "26.19",
+     "date": "2026-09-30",
+     "seen": 9.51
+    },
+    "acrossAllChampions": {
+     "winRate": 65.41,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_Quest_UrfsChampion",
+    "scope": "champion",
+    "printed": "56.8%",
+    "pair": {
+     "winRate": 56.83,
+     "wins": 815,
+     "games": 1434,
+     "population": "aramgg-client-upload/WORLD",
+     "patch": "26.19",
+     "date": "2026-09-30",
+     "seen": 1.97
+    },
+    "acrossAllChampions": {
+     "winRate": 53.59,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_FanTheHammer",
+    "scope": "champion",
+    "printed": "49.5%",
+    "pair": {
+     "winRate": 49.48,
+     "wins": 3931,
+     "games": 7944,
+     "population": "aramgg-client-upload/WORLD",
+     "patch": "26.19",
+     "date": "2026-09-30",
+     "seen": 11.86
+    },
+    "acrossAllChampions": {
+     "winRate": 52.71,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_EtherealWeapon",
+    "scope": "unavailable",
+    "printed": "—",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 57.71,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_MadScientist",
+    "scope": "champion",
+    "printed": "53.4%",
+    "pair": {
+     "winRate": 53.43,
+     "wins": 725,
+     "games": 1357,
+     "population": "aramgg-client-upload/WORLD",
+     "patch": "26.19",
+     "date": "2026-09-30",
+     "seen": 1.73
+    },
+    "acrossAllChampions": {
+     "winRate": 57.67,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_FromBeginningToEnd",
+    "scope": "champion",
+    "printed": "50.8%",
+    "pair": {
+     "winRate": 50.76,
+     "wins": 704,
+     "games": 1387,
+     "population": "aramgg-client-upload/WORLD",
+     "patch": "26.19",
+     "date": "2026-09-30",
+     "seen": 1.86
+    },
+    "acrossAllChampions": {
+     "winRate": 57.52,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_SymphonyofWar",
+    "scope": "champion",
+    "printed": "49.5%",
+    "pair": {
+     "winRate": 49.49,
+     "wins": 2185,
+     "games": 4415,
+     "population": "aramgg-client-upload/WORLD",
+     "patch": "26.19",
+     "date": "2026-09-30",
+     "seen": 5.86
+    },
+    "acrossAllChampions": {
+     "winRate": 51.16,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_GiantSlayer",
+    "scope": "champion",
+    "printed": "54.0%",
+    "pair": {
+     "winRate": 54,
+     "wins": 1632,
+     "games": 3022,
+     "population": "aramgg-client-upload/WORLD",
+     "patch": "26.19",
+     "date": "2026-09-30",
+     "seen": 4.24
+    },
+    "acrossAllChampions": {
+     "winRate": 56.73,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_BladeWaltz",
+    "scope": "champion",
+    "printed": "45.3%",
+    "pair": {
+     "winRate": 45.29,
+     "wins": 298,
+     "games": 658,
+     "population": "aramgg-client-upload/WORLD",
+     "patch": "26.18",
+     "date": "2026-09-21",
+     "seen": 0.24
+    },
+    "acrossAllChampions": {
+     "winRate": 50.16,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "BiggestSnowballEver",
+    "scope": "champion",
+    "printed": "50.4%",
+    "pair": {
+     "winRate": 50.39,
+     "wins": 194,
+     "games": 385,
+     "population": "aramgg-client-upload/WORLD",
+     "patch": "26.19",
+     "date": "2026-09-30",
+     "seen": 0.5
+    },
+    "acrossAllChampions": {
+     "winRate": 52.14,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "Goldrend",
+    "scope": "champion",
+    "printed": "49.4%",
+    "pair": {
+     "winRate": 49.39,
+     "wins": 202,
+     "games": 409,
+     "population": "aramgg-client-upload/WORLD",
+     "patch": "26.19",
+     "date": "2026-09-30",
+     "seen": 0.57
+    },
+    "acrossAllChampions": {
+     "winRate": 51.79,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   }
+  ]
+ },
+ "lux": {
+  "acrossAllCaption": false,
+  "rows": [
+   {
+    "augmentId": "ARAM_JeweledGauntlet",
+    "scope": "champion",
+    "printed": "48.3%",
+    "pair": {
+     "winRate": 48.3,
+     "wins": 2539,
+     "games": 5257,
+     "population": "aramgg-client-upload/WORLD",
+     "patch": "26.19",
+     "date": "2026-09-30",
+     "seen": 11.22
+    },
+    "acrossAllChampions": {
+     "winRate": 57.56,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_MasterofDuality",
+    "scope": "champion",
+    "printed": "39.5%",
+    "pair": {
+     "winRate": 39.51,
+     "wins": 160,
+     "games": 405,
+     "population": "aramgg-client-upload/WORLD",
+     "patch": "26.19",
+     "date": "2026-09-30",
+     "seen": 1.16
+    },
+    "acrossAllChampions": {
+     "winRate": 50.32,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_MysticPunch",
+    "scope": "unavailable",
+    "printed": "—",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 55.35,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_Eureka",
+    "scope": "champion",
+    "printed": "50.0%",
+    "pair": {
+     "winRate": 49.98,
+     "wins": 3512,
+     "games": 7027,
+     "population": "aramgg-client-upload/WORLD",
+     "patch": "26.19",
+     "date": "2026-09-30",
+     "seen": 15.61
+    },
+    "acrossAllChampions": {
+     "winRate": 58.37,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_InfernalConduit",
+    "scope": "unavailable",
+    "printed": "—",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 57.28,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_Dropkick",
+    "scope": "unavailable",
+    "printed": "—",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 56.23,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "DarkWind",
+    "scope": "champion",
+    "printed": "47.9%",
+    "pair": {
+     "winRate": 47.87,
+     "wins": 1588,
+     "games": 3317,
+     "population": "aramgg-client-upload/WORLD",
+     "patch": "26.19",
+     "date": "2026-09-30",
+     "seen": 7.84
+    },
+    "acrossAllChampions": {
+     "winRate": 51.82,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "MercysStrike",
+    "scope": "unavailable",
+    "printed": "—",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 48.77,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_RabbleRousing",
+    "scope": "unavailable",
+    "printed": "—",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 48.25,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "SpellVolley",
+    "scope": "unavailable",
+    "printed": "—",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 49.39,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "Missile_Split",
+    "scope": "unavailable",
+    "printed": "—",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 48.62,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_Quest_UrfsChampion",
+    "scope": "champion",
+    "printed": "48.3%",
+    "pair": {
+     "winRate": 48.25,
+     "wins": 303,
+     "games": 628,
+     "population": "aramgg-client-upload/WORLD",
+     "patch": "26.19",
+     "date": "2026-09-30",
+     "seen": 1.41
+    },
+    "acrossAllChampions": {
+     "winRate": 53.59,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_TransmutePrismatic",
+    "scope": "champion",
+    "printed": "47.3%",
+    "pair": {
+     "winRate": 47.34,
+     "wins": 2398,
+     "games": 5065,
+     "population": "aramgg-client-upload/WORLD",
+     "patch": "26.19",
+     "date": "2026-09-30",
+     "seen": 10.6
+    },
+    "acrossAllChampions": {
+     "winRate": 65.41,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_PhenomenalEvil",
+    "scope": "champion",
+    "printed": "48.4%",
+    "pair": {
+     "winRate": 48.4,
+     "wins": 2481,
+     "games": 5126,
+     "population": "aramgg-client-upload/WORLD",
+     "patch": "26.19",
+     "date": "2026-09-30",
+     "seen": 11.3
+    },
+    "acrossAllChampions": {
+     "winRate": 58.36,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_Multishot",
+    "scope": "champion",
+    "printed": "46.5%",
+    "pair": {
+     "winRate": 46.51,
+     "wins": 1121,
+     "games": 2410,
+     "population": "aramgg-client-upload/WORLD",
+     "patch": "26.19",
+     "date": "2026-09-30",
+     "seen": 4.74
+    },
+    "acrossAllChampions": {
+     "winRate": 46.09,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_Marksmage",
+    "scope": "champion",
+    "printed": "48.4%",
+    "pair": {
+     "winRate": 48.38,
+     "wins": 539,
+     "games": 1114,
+     "population": "aramgg-client-upload/WORLD",
+     "patch": "26.19",
+     "date": "2026-09-30",
+     "seen": 2.83
+    },
+    "acrossAllChampions": {
+     "winRate": 52.88,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_BacktoBasics",
+    "scope": "champion",
+    "printed": "50.9%",
+    "pair": {
+     "winRate": 50.93,
+     "wins": 220,
+     "games": 432,
+     "population": "aramgg-client-upload/WORLD",
+     "patch": "26.19",
+     "date": "2026-09-30",
+     "seen": 0.81
+    },
+    "acrossAllChampions": {
+     "winRate": 57.78,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_MadScientist",
+    "scope": "champion",
+    "printed": "52.0%",
+    "pair": {
+     "winRate": 52.05,
+     "wins": 814,
+     "games": 1564,
+     "population": "aramgg-client-upload/WORLD",
+     "patch": "26.19",
+     "date": "2026-09-30",
+     "seen": 3.12
+    },
+    "acrossAllChampions": {
+     "winRate": 57.67,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_Cruelty",
+    "scope": "champion",
+    "printed": "45.2%",
+    "pair": {
+     "winRate": 45.24,
+     "wins": 546,
+     "games": 1207,
+     "population": "aramgg-client-upload/WORLD",
+     "patch": "26.19",
+     "date": "2026-09-30",
+     "seen": 2.55
+    },
+    "acrossAllChampions": {
+     "winRate": 50.48,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "BiggestSnowballEver",
+    "scope": "champion",
+    "printed": "46.0%",
+    "pair": {
+     "winRate": 46,
+     "wins": 380,
+     "games": 826,
+     "population": "aramgg-client-upload/WORLD",
+     "patch": "26.19",
+     "date": "2026-09-30",
+     "seen": 1.42
+    },
+    "acrossAllChampions": {
+     "winRate": 52.14,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   }
+  ]
+ },
+ "leona": {
+  "acrossAllCaption": false,
+  "rows": [
+   {
+    "augmentId": "ARAM_MasterofDuality",
+    "scope": "unavailable",
+    "printed": "—",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 50.32,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_Cruelty",
+    "scope": "champion",
+    "printed": "49.8%",
+    "pair": {
+     "winRate": 49.77,
+     "wins": 1100,
+     "games": 2210,
+     "population": "aramgg-client-upload/WORLD",
+     "patch": "26.19",
+     "date": "2026-09-30",
+     "seen": 5.6
+    },
+    "acrossAllChampions": {
+     "winRate": 50.48,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_CourageoftheColossus",
+    "scope": "champion",
+    "printed": "51.0%",
+    "pair": {
+     "winRate": 50.98,
+     "wins": 1968,
+     "games": 3860,
+     "population": "aramgg-client-upload/WORLD",
+     "patch": "26.19",
+     "date": "2026-09-30",
+     "seen": 10.01
+    },
+    "acrossAllChampions": {
+     "winRate": 50.07,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "DarkWind",
+    "scope": "champion",
+    "printed": "50.6%",
+    "pair": {
+     "winRate": 50.56,
+     "wins": 1684,
+     "games": 3331,
+     "population": "aramgg-client-upload/WORLD",
+     "patch": "26.19",
+     "date": "2026-09-30",
+     "seen": 8.81
+    },
+    "acrossAllChampions": {
+     "winRate": 51.82,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_TapDancer",
+    "scope": "unavailable",
+    "printed": "—",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 52.39,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_SlapAround",
+    "scope": "champion",
+    "printed": "46.5%",
+    "pair": {
+     "winRate": 46.55,
+     "wins": 1412,
+     "games": 3033,
+     "population": "aramgg-client-upload/WORLD",
+     "patch": "26.19",
+     "date": "2026-09-30",
+     "seen": 9.02
+    },
+    "acrossAllChampions": {
+     "winRate": 51.96,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_Dropkick",
+    "scope": "champion",
+    "printed": "46.5%",
+    "pair": {
+     "winRate": 46.55,
+     "wins": 3006,
+     "games": 6458,
+     "population": "aramgg-client-upload/WORLD",
+     "patch": "26.19",
+     "date": "2026-09-30",
+     "seen": 17.97
+    },
+    "acrossAllChampions": {
+     "winRate": 56.23,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_RabbleRousing",
+    "scope": "unavailable",
+    "printed": "—",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 48.25,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "SoulEater",
+    "scope": "champion",
+    "printed": "50.9%",
+    "pair": {
+     "winRate": 50.91,
+     "wins": 1708,
+     "games": 3355,
+     "population": "aramgg-client-upload/WORLD",
+     "patch": "26.19",
+     "date": "2026-09-30",
+     "seen": 9.09
+    },
+    "acrossAllChampions": {
+     "winRate": 50.82,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "BiggestSnowballEver",
+    "scope": "champion",
+    "printed": "44.4%",
+    "pair": {
+     "winRate": 44.43,
+     "wins": 690,
+     "games": 1553,
+     "population": "aramgg-client-upload/WORLD",
+     "patch": "26.19",
+     "date": "2026-09-30",
+     "seen": 3.9
+    },
+    "acrossAllChampions": {
+     "winRate": 52.14,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_SpiritBomb",
+    "scope": "unavailable",
+    "printed": "—",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 53.5,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_TransmutePrismatic",
+    "scope": "champion",
+    "printed": "49.0%",
+    "pair": {
+     "winRate": 48.95,
+     "wins": 1639,
+     "games": 3348,
+     "population": "aramgg-client-upload/WORLD",
+     "patch": "26.19",
+     "date": "2026-09-30",
+     "seen": 9.34
+    },
+    "acrossAllChampions": {
+     "winRate": 65.41,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_Quest_UrfsChampion",
+    "scope": "champion",
+    "printed": "47.8%",
+    "pair": {
+     "winRate": 47.83,
+     "wins": 474,
+     "games": 991,
+     "population": "aramgg-client-upload/WORLD",
+     "patch": "26.18",
+     "date": "2026-09-21",
+     "seen": 0.7
+    },
+    "acrossAllChampions": {
+     "winRate": 53.59,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_CircleofDeath",
+    "scope": "unavailable",
+    "printed": "—",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 52.98,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_BacktoBasics",
+    "scope": "champion",
+    "printed": "47.8%",
+    "pair": {
+     "winRate": 47.8,
+     "wins": 141,
+     "games": 295,
+     "population": "aramgg-client-upload/WORLD",
+     "patch": "26.19",
+     "date": "2026-09-30",
+     "seen": 0.9
+    },
+    "acrossAllChampions": {
+     "winRate": 57.78,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_MadScientist",
+    "scope": "champion",
+    "printed": "52.2%",
+    "pair": {
+     "winRate": 52.22,
+     "wins": 648,
+     "games": 1241,
+     "population": "aramgg-client-upload/WORLD",
+     "patch": "26.19",
+     "date": "2026-09-30",
+     "seen": 3.6
+    },
+    "acrossAllChampions": {
+     "winRate": 57.67,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_Goliath",
+    "scope": "champion",
+    "printed": "49.8%",
+    "pair": {
+     "winRate": 49.81,
+     "wins": 2284,
+     "games": 4585,
+     "population": "aramgg-client-upload/WORLD",
+     "patch": "26.19",
+     "date": "2026-09-30",
+     "seen": 13.67
+    },
+    "acrossAllChampions": {
+     "winRate": 57.45,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_SymphonyofWar",
+    "scope": "unavailable",
+    "printed": "—",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 51.16,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_BladeWaltz",
+    "scope": "unavailable",
+    "printed": "—",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 50.16,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "Goldrend",
+    "scope": "champion",
+    "printed": "44.0%",
+    "pair": {
+     "winRate": 44.01,
+     "wins": 158,
+     "games": 359,
+     "population": "aramgg-client-upload/WORLD",
+     "patch": "26.18",
+     "date": "2026-09-21",
+     "seen": 0.29
+    },
+    "acrossAllChampions": {
+     "winRate": 51.79,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   }
+  ]
+ },
+ "yuumi": {
+  "acrossAllCaption": false,
+  "rows": [
+   {
+    "augmentId": "ARAM_JeweledGauntlet",
+    "scope": "champion",
+    "printed": "43.8%",
+    "pair": {
+     "winRate": 43.84,
+     "wins": 146,
+     "games": 333,
+     "population": "aramgg-client-upload/WORLD",
+     "patch": "26.19",
+     "date": "2026-09-30",
+     "seen": 1.18
+    },
+    "acrossAllChampions": {
+     "winRate": 57.56,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_DrawYourSword",
+    "scope": "unavailable",
+    "printed": "—",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 61.01,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_Eureka",
+    "scope": "champion",
+    "printed": "49.9%",
+    "pair": {
+     "winRate": 49.88,
+     "wins": 421,
+     "games": 844,
+     "population": "aramgg-client-upload/WORLD",
+     "patch": "26.19",
+     "date": "2026-09-30",
+     "seen": 3.5
+    },
+    "acrossAllChampions": {
+     "winRate": 58.37,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_MasterofDuality",
+    "scope": "unavailable",
+    "printed": "—",
+    "pair": {
+     "winRate": null,
+     "wins": null,
+     "games": null,
+     "population": null,
+     "patch": null,
+     "date": null,
+     "seen": 0.23
+    },
+    "acrossAllChampions": {
+     "winRate": 50.32,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_Vulnerability",
+    "scope": "unavailable",
+    "printed": "—",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 57.75,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_InfernalConduit",
+    "scope": "unavailable",
+    "printed": "—",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 57.28,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_Marksmage",
+    "scope": "unavailable",
+    "printed": "—",
+    "pair": {
+     "winRate": null,
+     "wins": null,
+     "games": null,
+     "population": null,
+     "patch": null,
+     "date": null,
+     "seen": 0.35
+    },
+    "acrossAllChampions": {
+     "winRate": 52.88,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_Quest_UrfsChampion",
+    "scope": "champion",
+    "printed": "47.2%",
+    "pair": {
+     "winRate": 47.18,
+     "wins": 276,
+     "games": 585,
+     "population": "aramgg-client-upload/WORLD",
+     "patch": "26.18",
+     "date": "2026-09-21",
+     "seen": 0.69
+    },
+    "acrossAllChampions": {
+     "winRate": 53.59,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_BacktoBasics",
+    "scope": "champion",
+    "printed": "49.3%",
+    "pair": {
+     "winRate": 49.31,
+     "wins": 284,
+     "games": 576,
+     "population": "aramgg-client-upload/WORLD",
+     "patch": "26.19",
+     "date": "2026-09-30",
+     "seen": 2.4
+    },
+    "acrossAllChampions": {
+     "winRate": 57.78,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_MadScientist",
+    "scope": "champion",
+    "printed": "53.1%",
+    "pair": {
+     "winRate": 53.12,
+     "wins": 179,
+     "games": 337,
+     "population": "aramgg-client-upload/WORLD",
+     "patch": "26.19",
+     "date": "2026-09-30",
+     "seen": 1.31
+    },
+    "acrossAllChampions": {
+     "winRate": 57.67,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "BiggestSnowballEver",
+    "scope": "champion",
+    "printed": "46.6%",
+    "pair": {
+     "winRate": 46.61,
+     "wins": 158,
+     "games": 339,
+     "population": "aramgg-client-upload/WORLD",
+     "patch": "26.19",
+     "date": "2026-09-30",
+     "seen": 1.15
+    },
+    "acrossAllChampions": {
+     "winRate": 52.14,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "SurgeField",
+    "scope": "unavailable",
+    "printed": "—",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 46.72,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_TapDancer",
+    "scope": "unavailable",
+    "printed": "—",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 52.39,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_Firebrand",
+    "scope": "unavailable",
+    "printed": "—",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 50.79,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_DropBear",
+    "scope": "unavailable",
+    "printed": "—",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 56.32,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_Dropkick",
+    "scope": "unavailable",
+    "printed": "—",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 56.23,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "PressureCooker",
+    "scope": "unavailable",
+    "printed": "—",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 50.9,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "DarkWind",
+    "scope": "unavailable",
+    "printed": "—",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 51.82,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "MercysStrike",
+    "scope": "unavailable",
+    "printed": "—",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 48.77,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_RabbleRousing",
+    "scope": "unavailable",
+    "printed": "—",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 48.25,
+     "population": "tencent/CN"
+    },
+    "printsPickRate": false
+   }
+  ]
+ }
+}

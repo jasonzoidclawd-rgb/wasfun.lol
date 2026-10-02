@@ -1,0 +1,23 @@
+# negative control: the same test in the disposable site worktree checked out at a6f8abcdebd9addf1eeb4b7a4e6bc01b0ac4eb90 (round 1's code), the round-2 candidate (same bytes) in data/internal
+# cmd: cp r2/repro/r1-cleared.test.ts.txt <site>/src/lib/__tests__/zz-r1-cleared.test.ts && SHA256SUMS=r2/fixed/sha256.txt REPRO_OUT=r2/repro/r1-cleared-negative-report.json npx vitest run src/lib/__tests__/zz-r1-cleared.test.ts --reporter=verbose (copy removed after the run); then python3 r2/repro/check_r1_cleared.py r2/previous/reconciliation.json r2/repro/r1-cleared-negative-report.json r2 r2/repro/r1-cleared-negative.json
+ ✓ src/lib/__tests__/zz-r1-cleared.test.ts > round 1's confirmed blockers, round-2 code > data/internal holds the round-2 candidate 8ms
+ × src/lib/__tests__/zz-r1-cleared.test.ts > round 1's confirmed blockers, round-2 code > astraHigh:A2 — a WR its counts do not reproduce at the provider's precision 3ms
+   → expected 'champion' to be 'unavailable' // Object.is equality
+ ✓ src/lib/__tests__/zz-r1-cleared.test.ts > round 1's confirmed blockers, round-2 code > astraHigh:A3 — equal but partly unstated populations 0ms
+ ✓ src/lib/__tests__/zz-r1-cleared.test.ts > round 1's confirmed blockers, round-2 code > herdr:B1 = astraHigh:A1 (Q3/Q4/Q16) — what a qualifying synergy row, the member API and the accessor keep 15ms
+ ✓ src/lib/__tests__/zz-r1-cleared.test.ts > round 1's confirmed blockers, round-2 code > the round-2 candidate: every measured pair keeps its evidence through the accessor and the page value 79ms
+ ✓ src/lib/__tests__/zz-r1-cleared.test.ts > round 1's confirmed blockers, round-2 code > astraHigh:A5 — the member champion page, WASFUN_AUGMENT_STATS off, then unset (control) 229ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/lib/__tests__/zz-r1-cleared.test.ts > round 1's confirmed blockers, round-2 code > astraHigh:A2 — a WR its counts do not reproduce at the provider's precision
+AssertionError: expected 'champion' to be 'unavailable' // Object.is equality
+      Tests  1 failed | 5 passed (6)
+vitest exit 1
+Q3: open
+Q4: open
+Q16: open
+Q19: cleared
+astraHigh:A2: open
+astraHigh:A3: open
+astraHigh:A5: open
+herdr:B1: open
+check exit 1

@@ -1,0 +1,29 @@
+# HEAD a6f8abcdebd9addf1eeb4b7a4e6bc01b0ac4eb90: the fixed verifier over the baseline candidate (negative control: its snapshots are the old slim's)
+# cmd: sandbox-exec (deny network) python3 scripts/aramgg_verify.py --archive $FROZEN/archive --candidate <baseline> --out <scratch> --run-meta $FROZEN/run-meta.json --expect-champions 173
+PASS         inputs                   archive holds 179 files, the candidate 4
+PASS         same-release             one release 16.19.2 everywhere
+PASS         roster                   expected = 173 / mapped = 173 / missing = 0 / duplicates = 0
+PASS         archive-coverage         173 of 173 ranked champions archived with a payload
+PASS         provider-lists-complete  every champion lists exactly its declared total, ranked 1..total
+PASS         global-rows              211 global rows equal augments.json
+PASS         identities               211 live identities decided ({'key': 195, 'alias:unresolved': 16}); pair rows inherit them
+PASS         champion-rows            173 champion rows equal champions.json
+PASS         pair-accounting          21644 raw rows = 21644 candidate rows + 0 dropped zero-game rows
+PASS         pair-values              all 21644 pair rows equal their raw rows field by field
+PASS         triplets                 20082 measured rows: wins/games reproduces win_rate (max 0.0050 pp)
+PASS         zero-games               no measured row has zero games; 0 zero-game pair rows dropped and recorded
+PASS         semantics                champion-specific: 7/20082 rows equal the global rate (0.035%), each with its own wins/games
+PASS         appearance               21644 appearance values, unit unconfirmed (Seen), 0 equal to the global pick rate
+PASS         win-rate-provenance      per-row outcome provenance kept: {'aramgg-client-upload/WORLD': 20082}, patches {'26.19': 15382, '26.18': 4142, '26.17': 486, 'unstated': 72}
+PASS         provenance               one provider, one release, dated by its earliest source row (2026-09-26)
+PASS         legacy-leakage           no candidate file names the legacy provider; no champion carries legacy history
+FAIL         snapshots                stats-snapshots/2026-09-26/augment-stats-feed.json.gz is not the candidate feed's snapshot; stats-snapshots/2026-09-26/champion-build-feed.json.gz is not the candidate feed's snapshot
+FAIL         snapshot-completeness    augment-stats-feed: 211 outcome fields dropped or changed, e.g. [['', '1001', 'population'], ['', '1002', 'population'], ['', '1004', 'population']]; champion-build-feed: 20082 rows whose wins/games c
+FAIL         feed-validator           3 errors, 2 warnings (each listed for review)
+PASS         counts                   the feeds' counts equal a recount
+PASS         run-record               the run fetched 173 champions under the roster gate
+PASS         run-identity             run 36798238905 at 6e6b4a6de65b
+PASS         examples                 12 augments measured on 3+ champions, each example recomputed
+PASS         candidate-files          4 candidate files, hashed
+VERDICT: FAIL
+exit 1

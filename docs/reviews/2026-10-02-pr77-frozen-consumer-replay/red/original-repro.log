@@ -1,0 +1,13 @@
+HEAD c644e05a5da7786e194a968af281b41b27017495 (code 29747f3): the proof packet's own reproduction, unchanged, over the frozen candidate
+cmd: PROOF=$FROZEN REPRO_OUT=red/original-repro-report.json FREEZE=docs/reviews/2026-10-01-pr77-aramgg-production-proof/freeze.json npx vitest run src/lib/__tests__/zz-original-repro.test.ts (a temporary copy of docs/reviews/2026-10-01-pr77-aramgg-production-proof/reconciliation/repro-reviewer-blockers.test.ts.txt, removed after the run)
+
+
+ RUN  v4.1.5 ~/Desktop/mayhem-oracle-worktrees/wasfun-aramgg-frozen-fix
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  00:49:48
+   Duration  237ms (transform 25ms, setup 0ms, import 37ms, tests 112ms, environment 0ms)
+
+exit 0

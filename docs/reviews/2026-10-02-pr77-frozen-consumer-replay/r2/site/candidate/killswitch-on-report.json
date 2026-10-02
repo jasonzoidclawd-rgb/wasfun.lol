@@ -1,0 +1,137 @@
+{
+ "base": "http://localhost:4311",
+ "expect": "on",
+ "fetched": {
+  "pages": 7235,
+  "apiAndData": 17,
+  "scripts": 27
+ },
+ "detections": [
+  {
+   "url": "http://localhost:4311/",
+   "hits": [
+    "fingerprint \"titan's resolve\" 47.7",
+    "fingerprint 'mad scientist' 57.7",
+    "fingerprint 'skilled sniper' 53.0",
+    "fingerprint 'clown college' 55.8",
+    "fingerprint 'king me' 52.3"
+   ]
+  },
+  {
+   "url": "http://localhost:4311/augments",
+   "hits": [
+    "fingerprint \"titan's resolve\" 14.8",
+    "fingerprint 'apex inventor' 14.3",
+    "fingerprint 'back to basics' 27.7",
+    "fingerprint 'wee woo wee woo' 2.9",
+    "fingerprint 'blade waltz' 10.0"
+   ]
+  },
+  {
+   "url": "http://localhost:4311/ja",
+   "hits": [
+    "fingerprint '\u5de8\u4eba\u306e\u8a93\u3044' 47.7",
+    "fingerprint '\u72c2\u6c17\u306e\u5316\u5b66\u8005' 57.7",
+    "fingerprint '\u8155\u5229\u304d\u30b9\u30ca\u30a4\u30d1\u30fc' 53.0",
+    "fingerprint '\u30d4\u30a8\u30ed\u5927\u5b66' 55.8",
+    "fingerprint '\u7a76\u6975\u306e\u76ee\u899a\u3081' 51.4"
+   ]
+  },
+  {
+   "url": "http://localhost:4311/ja/augments",
+   "hits": [
+    "fingerprint '\u5de8\u4eba\u306e\u8a93\u3044' 14.8",
+    "fingerprint '\u81f3\u9ad8\u306e\u767a\u660e\u5bb6' 14.3",
+    "fingerprint '\u521d\u5fd7\u8cab\u5fb9' 27.7",
+    "fingerprint '\u3046\u3043\uff5e\uff01\u304a\u308a\u3083\u3063\uff01' 2.9",
+    "fingerprint '\u30d6\u30ec\u30fc\u30c9\u30ef\u30eb\u30c4' 10.0"
+   ]
+  },
+  {
+   "url": "http://localhost:4311/ko",
+   "hits": [
+    "fingerprint '\uac70\uc778\uc758 \uacb0\uc758' 47.7",
+    "fingerprint '\ubbf8\uce5c \uacfc\ud559\uc790' 57.7",
+    "fingerprint '\ub178\ub828\ud55c \uc800\uaca9\uc218' 53.0",
+    "fingerprint '\uad11\ub300 \ub300\ud559' 55.8",
+    "fingerprint '\ub098\ub294 \uc655\uc774\ub2e4' 52.3"
+   ]
+  },
+  {
+   "url": "http://localhost:4311/ko/augments",
+   "hits": [
+    "fingerprint '\uac70\uc778\uc758 \uacb0\uc758' 14.8",
+    "fingerprint '\ucd5c\ucca8\ub2e8 \ubc1c\uba85\uac00' 14.3",
+    "fingerprint '\uae30\ubcf8\uc73c\ub85c \ub3cc\uc544\uac00\uae30' 27.7",
+    "fingerprint '\uc090\ubf40\uc090\ubf40' 2.9",
+    "fingerprint '\uc721\uc911\ud55c \ud798' 47.1"
+   ]
+  },
+  {
+   "url": "http://localhost:4311/zh-CN",
+   "hits": [
+    "fingerprint '\u6cf0\u5766\u7684\u575a\u51b3' 47.7",
+    "fingerprint '\u79d1\u5b66\u72c2\u4eba' 57.7",
+    "fingerprint '\u8001\u7ec3\u72d9\u795e' 53.0",
+    "fingerprint '\u5c0f\u4e11\u5b66\u9662' 55.8",
+    "fingerprint '\u5c0a\u6211\u4e3a\u738b' 52.3"
+   ]
+  },
+  {
+   "url": "http://localhost:4311/zh-CN/augments",
+   "hits": [
+    "fingerprint '\u6cf0\u5766\u7684\u575a\u51b3' 14.8",
+    "fingerprint '\u5c16\u7aef\u53d1\u660e\u5bb6' 14.3",
+    "fingerprint '\u56de\u5f52\u57fa\u672c\u529f' 27.7",
+    "fingerprint '\u5582\u545c\u5582\u545c' 2.9",
+    "fingerprint '\u5229\u5203\u534e\u5c14\u5179' 10.0"
+   ]
+  },
+  {
+   "url": "http://localhost:4311/zh-TW",
+   "hits": [
+    "fingerprint '\u6cf0\u5766\u7684\u6c7a\u610f' 47.7",
+    "fingerprint '\u760b\u72c2\u79d1\u5b78\u5bb6' 57.7",
+    "fingerprint '\u8001\u7df4\u72d9\u64ca\u624b' 53.0",
+    "fingerprint '\u5c0f\u4e11\u5b78\u9662' 55.8",
+    "fingerprint '\u5c01\u6211\u70ba\u738b' 52.3"
+   ]
+  },
+  {
+   "url": "http://localhost:4311/zh-TW/augments",
+   "hits": [
+    "fingerprint '\u6cf0\u5766\u7684\u6c7a\u610f' 14.8",
+    "fingerprint '\u9802\u5c16\u767c\u660e\u5bb6' 14.3",
+    "fingerprint '\u57fa\u672c\u529f\u592b' 27.7",
+    "fingerprint '\u55da\u54bf\u55da\u54bf' 2.9",
+    "fingerprint '\u528d\u821e\u4e4b\u5fc3' 10.0"
+   ]
+  }
+ ],
+ "statsApis": [
+  {
+   "api": "POST /api/decision/evaluate",
+   "status": 500,
+   "body": ""
+  },
+  {
+   "api": "POST /api/decision/champion-matrix",
+   "status": 500,
+   "body": ""
+  },
+  {
+   "api": "GET /api/overlay/bootstrap",
+   "status": 500,
+   "body": ""
+  },
+  {
+   "api": "GET /api/augments/synergy?id=ARAM_TankEngine",
+   "status": 200,
+   "body": "{\"available\":false,\"reason\":\"population-mismatch\"}"
+  }
+ ],
+ "serverErrors": [],
+ "oldPathsChecked": 0,
+ "notFound": [],
+ "verdict": "pass"
+}

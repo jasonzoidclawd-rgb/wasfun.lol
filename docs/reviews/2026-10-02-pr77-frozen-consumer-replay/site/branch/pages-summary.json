@@ -1,0 +1,136 @@
+{
+ "pages-off": {
+  "jinx": {
+   "bytes": 178769,
+   "sha256": "7bc5d91684f2b3fd549d3d5bad0491fc4ded732c004acc7fb7f15113585a8932",
+   "markupChars": 41777,
+   "wrScopeCells": {},
+   "augmentStatMarkers": 0,
+   "augmentGradeChips": 0,
+   "championGradeChips": 0,
+   "acrossAllChampions": 0,
+   "seen": 0,
+   "pickRateLabel": 0,
+   "gradesUnavailable": true
+  },
+  "leona": {
+   "bytes": 178946,
+   "sha256": "f9bfe27488c395911f190cf0d8f4b9f8ebb1043c77d631f3c6af46e10ff49156",
+   "markupChars": 41790,
+   "wrScopeCells": {},
+   "augmentStatMarkers": 0,
+   "augmentGradeChips": 0,
+   "championGradeChips": 0,
+   "acrossAllChampions": 0,
+   "seen": 0,
+   "pickRateLabel": 0,
+   "gradesUnavailable": true
+  },
+  "lux": {
+   "bytes": 178314,
+   "sha256": "2df48a1f7d9d73cf21b4329fa16bdbc0a4cdf61f922be2d35d0e86dd6bb486d2",
+   "markupChars": 41552,
+   "wrScopeCells": {},
+   "augmentStatMarkers": 0,
+   "augmentGradeChips": 0,
+   "championGradeChips": 0,
+   "acrossAllChampions": 0,
+   "seen": 0,
+   "pickRateLabel": 0,
+   "gradesUnavailable": true
+  },
+  "yasuo": {
+   "bytes": 179507,
+   "sha256": "f96311a3f7235961df6daca056b2903696b20f051ec35ba591d56a786e51b4c8",
+   "markupChars": 42079,
+   "wrScopeCells": {},
+   "augmentStatMarkers": 0,
+   "augmentGradeChips": 0,
+   "championGradeChips": 0,
+   "acrossAllChampions": 0,
+   "seen": 0,
+   "pickRateLabel": 0,
+   "gradesUnavailable": true
+  },
+  "yuumi": {
+   "bytes": 177015,
+   "sha256": "22d10f592ed65c90d529562c98397fad98c78b33bc30d1cf544eea009a295278",
+   "markupChars": 41098,
+   "wrScopeCells": {},
+   "augmentStatMarkers": 0,
+   "augmentGradeChips": 0,
+   "championGradeChips": 0,
+   "acrossAllChampions": 0,
+   "seen": 0,
+   "pickRateLabel": 0,
+   "gradesUnavailable": true
+  }
+ },
+ "pages-on": {
+  "jinx": {
+   "bytes": 533941,
+   "sha256": "a50041db59b486e43ccb0f6c9959f052891caa073e57c9c1745172b306b44b54",
+   "markupChars": 181611,
+   "wrScopeCells": {},
+   "augmentStatMarkers": 0,
+   "augmentGradeChips": 188,
+   "championGradeChips": 0,
+   "acrossAllChampions": 369,
+   "seen": 0,
+   "pickRateLabel": 0,
+   "gradesUnavailable": false
+  },
+  "leona": {
+   "bytes": 531655,
+   "sha256": "429907dbc6da6146bb2898e70e05d091b6d33988adfc14dce618958d1f46dff6",
+   "markupChars": 180695,
+   "wrScopeCells": {},
+   "augmentStatMarkers": 0,
+   "augmentGradeChips": 187,
+   "championGradeChips": 0,
+   "acrossAllChampions": 367,
+   "seen": 0,
+   "pickRateLabel": 0,
+   "gradesUnavailable": false
+  },
+  "lux": {
+   "bytes": 537385,
+   "sha256": "36637e6efdca3d9b4953e36ae6b497be475a20901c884f3da6f89833068519b7",
+   "markupChars": 182925,
+   "wrScopeCells": {},
+   "augmentStatMarkers": 0,
+   "augmentGradeChips": 191,
+   "championGradeChips": 0,
+   "acrossAllChampions": 375,
+   "seen": 0,
+   "pickRateLabel": 0,
+   "gradesUnavailable": false
+  },
+  "yasuo": {
+   "bytes": 520283,
+   "sha256": "8e114dd0071707fab67b8afb3b30e0a650a01b287664761755e9b98f4e575c19",
+   "markupChars": 176245,
+   "wrScopeCells": {},
+   "augmentStatMarkers": 0,
+   "augmentGradeChips": 180,
+   "championGradeChips": 0,
+   "acrossAllChampions": 353,
+   "seen": 0,
+   "pickRateLabel": 0,
+   "gradesUnavailable": false
+  },
+  "yuumi": {
+   "bytes": 536971,
+   "sha256": "cbe6a1c73e4d1177fbff8d0fa198dbee2bab6990945b6636c6b9b8e46a4f59d8",
+   "markupChars": 182879,
+   "wrScopeCells": {},
+   "augmentStatMarkers": 0,
+   "augmentGradeChips": 190,
+   "championGradeChips": 0,
+   "acrossAllChampions": 375,
+   "seen": 0,
+   "pickRateLabel": 0,
+   "gradesUnavailable": false
+  }
+ }
+}

@@ -1,0 +1,7 @@
+GET /champions/yasuo 200
+GET /champions/jinx 200
+GET /champions/lux 200
+GET /champions/leona 200
+GET /champions/yuumi 200
+{"available":false,"reason":"population-mismatch"}  <- GET /api/augments/synergy?id=ARAM_MountainSoul 200
+{"available":false,"reason":"population-mismatch"}  <- GET /api/augments/synergy?id=Ability_SelfAOE_DoubleCast 200

@@ -1,0 +1,21 @@
+
+> mayhem-oracle-overlay@0.1.0 prebuild
+> npm run sync-data
+
+
+> mayhem-oracle-overlay@0.1.0 sync-data
+> node ./scripts/sync-data.mjs
+
+
+> mayhem-oracle-overlay@0.1.0 build
+> tsc && vite build
+
+vite v7.3.2 building client environment for production...
+transforming...
+✓ 59 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.47 kB │ gzip:  0.30 kB
+dist/assets/index-BRjdVNBl.css    6.42 kB │ gzip:  1.89 kB
+dist/assets/index-DCiquN60.js   253.23 kB │ gzip: 79.12 kB
+✓ built in 386ms

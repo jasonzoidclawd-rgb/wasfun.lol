@@ -1,0 +1,6 @@
+# final gate (section 30) temp: run with TMPDIR=<scratch>/tmp-final-r3, a disposable directory made for this run
+# what the rerun verifier's feed-validator copy left behind (copytree keeps the frozen files' read-only modes, so its
+# rmtree(ignore_errors=True) cannot remove them), each file's sha256, and whether it equals the frozen candidate file
+29ead775fee0b92536b0097cfdd6fed4d249f619b8b637838ffe52127180234c  ./aramgg-verify-h69e8abf/stats-snapshots/2026-09-26/augment-stats-feed.json.gz  equals proof/candidate/stats-snapshots/2026-09-26/augment-stats-feed.json.gz: yes
+5cb63789d9ba45ba8b2215e90aea4073d9dce4d52488b108b2f28118b1922105  ./aramgg-verify-h69e8abf/stats-snapshots/2026-09-26/champion-build-feed.json.gz  equals proof/candidate/stats-snapshots/2026-09-26/champion-build-feed.json.gz: yes
+removed 2026-10-02T21:15:30Z: gone

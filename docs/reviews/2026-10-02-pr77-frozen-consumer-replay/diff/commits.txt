@@ -1,0 +1,51 @@
+a6f8abcdebd9addf1eeb4b7a4e6bc01b0ac4eb90
+jasonzoidclawd-rgb <jasonzoidclawd@gmail.com>
+2026-10-02T00:53:53+08:00
+fix(aramgg): keep outcome provenance through the frozen 16.19.2 consumers
+
+Synergy (A1/B2): a pair WR is compared with the all-champion WR only when
+both state the same population and patch and the baseline carries its own
+game count; otherwise it fails closed with population-mismatch,
+patch-mismatch, missing-outcome-provenance or baseline-without-denominator.
+"Measured" is the pair-stat boundary's single test (wins/games reproduce the
+rate), and a champion listing an augment twice is not tested.
+
+Champion page (B1): the members' ranked list prints DisplayWinRate: the
+champion's own pair WR under champion-specific semantics, "—" when the pair is
+missing, and the all-champion WR only under the "across all champions"
+caption otherwise. The semantics decide, never the provider. The pair stat
+names its appearance population apart from the WR's population/patch/date.
+
+Snapshots (A2): slim() keeps wins, games, population, winRatePopulation,
+winRatePatch, winRateDate, winRateGeneratedAt and winRateMinimumGames where
+the row carries them; validate_snapshot_outcomes judges a snapshot on its own
+terms and against its source feed (never against slim()), wired into
+validate_stats_feeds and the verifier's new snapshot-completeness check.
+The gzip OS byte is fixed to 3 so the bytes match on every platform.
+
+Existing tests adapted to the new signatures (computeSynergy takes the
+AugmentStat; pair rows name appearancePopulation); no expected outcome changed.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_015mwJNSzz5DS9pxPzWGBp4e
+
+c644e05a5da7786e194a968af281b41b27017495
+jasonzoidclawd-rgb <jasonzoidclawd@gmail.com>
+2026-10-02T00:48:48+08:00
+test(aramgg): red tests for the three frozen 16.19.2 consumer defects
+
+Written before any fix and run against 29747f3 (logs under
+docs/reviews/2026-10-02-pr77-frozen-consumer-replay/red/):
+
+- aramgg-synergy-provenance: synergy compares a pair WR with the
+  all-champion WR only on one population and patch, with a baseline
+  denominator (A1/B2: 355 WORLD-vs-Tencent-CN rows).
+- aramgg-pair-display + champion-page-ranked-wr: a champion surface
+  prints the champion's own pair WR or nothing under champion-specific
+  semantics; the all-champion WR only under its own label (B1).
+- test_stats_snapshots: a snapshot keeps every measured outcome's wins,
+  games and provenance, judged by an invariant independent of slim() (A2).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_015mwJNSzz5DS9pxPzWGBp4e
+

@@ -1,0 +1,7 @@
+# section 31: frozen-replay-approval.json handed to the frozen repository's own promote_candidate
+# cmd: sandbox-exec -p '(version 1)(allow default)(deny network*)' python3 not_promotable.py <review> <review>/frozen-replay-approval.json <scratch>/np-r3 (key and lane unset)
+2026-10-02T21:16:15Z
+promote_candidate(<scratch copy of the candidate>, <empty scratch data dir>, frozen-replay-approval.json): refused: not every verdict is PASS: {'verifier': None, 'astraHigh': None, 'herdr': None, 'reconciliation': None}
+files written to the scratch data dir: []
+exit 0
+scratch dir afterwards: removed

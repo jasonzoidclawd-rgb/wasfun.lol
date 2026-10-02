@@ -1,0 +1,11 @@
+ scripts/fetch_aramgg_stats.py                       | 52 +++++++++++++++++++++++++++++++++++++++++-----------
+ scripts/test_aramgg_mapping.py                      | 52 ++++++++++++++++++++++++++++++++++++++++++++++++++++
+ src/app/[locale]/champions/[slug]/page.tsx          |  7 +++++--
+ src/lib/__tests__/aramgg-pair-display.test.ts       | 43 ++++++++++++++++++++++++++++++++++++-------
+ src/lib/__tests__/aramgg-synergy-provenance.test.ts | 59 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++---
+ src/lib/__tests__/broadcast-augment-stats.test.ts   | 18 +++++++++++++++---
+ src/lib/__tests__/champion-page-ranked-wr.test.ts   | 30 ++++++++++++++++++++----------
+ src/lib/api/synergy.ts                              |  5 +++--
+ src/lib/augments/broadcast-stats.ts                 | 37 ++++++++++++++++++++++++++++++-------
+ src/lib/champions/augment-pair-stats.ts             | 45 +++++++++++++++++++++++++++++++++++----------
+ 10 files changed, 293 insertions(+), 55 deletions(-)

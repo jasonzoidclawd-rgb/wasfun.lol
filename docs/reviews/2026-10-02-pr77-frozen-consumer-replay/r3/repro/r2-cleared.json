@@ -1,0 +1,84 @@
+{
+ "round2Verdict": "FAIL",
+ "confirmedBlockers": 1,
+ "blockers": {
+  "astraHigh:A1": {
+   "result": "cleared",
+   "claim": "Matching invalid patch strings are treated as known compatible patches, allowing unsupported significance claims.",
+   "evidence": {
+    "checks": {
+     "claimFormsAsked": true,
+     "noUnknownFormIsAPatch": true,
+     "everyUnknownFormRefused": true,
+     "memberApiRefusesUnstated": true,
+     "knownPatchStillTested": true,
+     "knownPatchesThatDifferRefused": true,
+     "emptyAbsentOrOneUnknownRefused": true
+    },
+    "unknownForms": {
+     " ": {
+      "available": false,
+      "reason": "missing-outcome-provenance"
+     },
+     "unstated": {
+      "available": false,
+      "reason": "missing-outcome-provenance"
+     },
+     "UNSTATED": {
+      "available": false,
+      "reason": "missing-outcome-provenance"
+     },
+     "   ": {
+      "available": false,
+      "reason": "missing-outcome-provenance"
+     },
+     "n/a": {
+      "available": false,
+      "reason": "missing-outcome-provenance"
+     },
+     "26": {
+      "available": false,
+      "reason": "missing-outcome-provenance"
+     },
+     "26.19 ": {
+      "available": false,
+      "reason": "missing-outcome-provenance"
+     },
+     "v26.19": {
+      "available": false,
+      "reason": "missing-outcome-provenance"
+     }
+    },
+    "memberApi": {
+     "status": 200,
+     "body": {
+      "available": false,
+      "reason": "missing-outcome-provenance"
+     }
+    },
+    "controls": {
+     "known": {
+      "available": true,
+      "rows": 1
+     },
+     "empty": {
+      "available": false,
+      "reason": "missing-outcome-provenance"
+     },
+     "absent": {
+      "available": false,
+      "reason": "missing-outcome-provenance"
+     },
+     "mismatch": {
+      "available": false,
+      "reason": "patch-mismatch"
+     },
+     "oneUnknown": {
+      "available": false,
+      "reason": "missing-outcome-provenance"
+     }
+    }
+   }
+  }
+ }
+}

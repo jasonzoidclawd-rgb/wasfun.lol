@@ -1,0 +1,241 @@
+{
+ "unknownEqual": [
+  {
+   "patch": " ",
+   "parsePatch": null,
+   "synergy": {
+    "available": true,
+    "rows": [
+     {
+      "slug": "yasuo",
+      "wr": 60,
+      "lift": 10,
+      "wins": 3000,
+      "games": 5000,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": " ",
+      "date": "2026-09-30",
+      "generatedAt": null,
+      "minimumGames": null
+     }
+    ]
+   }
+  },
+  {
+   "patch": "unstated",
+   "parsePatch": null,
+   "synergy": {
+    "available": true,
+    "rows": [
+     {
+      "slug": "yasuo",
+      "wr": 60,
+      "lift": 10,
+      "wins": 3000,
+      "games": 5000,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "unstated",
+      "date": "2026-09-30",
+      "generatedAt": null,
+      "minimumGames": null
+     }
+    ]
+   }
+  },
+  {
+   "patch": "UNSTATED",
+   "parsePatch": null,
+   "synergy": {
+    "available": true,
+    "rows": [
+     {
+      "slug": "yasuo",
+      "wr": 60,
+      "lift": 10,
+      "wins": 3000,
+      "games": 5000,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "UNSTATED",
+      "date": "2026-09-30",
+      "generatedAt": null,
+      "minimumGames": null
+     }
+    ]
+   }
+  },
+  {
+   "patch": "   ",
+   "parsePatch": null,
+   "synergy": {
+    "available": true,
+    "rows": [
+     {
+      "slug": "yasuo",
+      "wr": 60,
+      "lift": 10,
+      "wins": 3000,
+      "games": 5000,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "   ",
+      "date": "2026-09-30",
+      "generatedAt": null,
+      "minimumGames": null
+     }
+    ]
+   }
+  },
+  {
+   "patch": "n/a",
+   "parsePatch": null,
+   "synergy": {
+    "available": true,
+    "rows": [
+     {
+      "slug": "yasuo",
+      "wr": 60,
+      "lift": 10,
+      "wins": 3000,
+      "games": 5000,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "n/a",
+      "date": "2026-09-30",
+      "generatedAt": null,
+      "minimumGames": null
+     }
+    ]
+   }
+  },
+  {
+   "patch": "26",
+   "parsePatch": null,
+   "synergy": {
+    "available": true,
+    "rows": [
+     {
+      "slug": "yasuo",
+      "wr": 60,
+      "lift": 10,
+      "wins": 3000,
+      "games": 5000,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26",
+      "date": "2026-09-30",
+      "generatedAt": null,
+      "minimumGames": null
+     }
+    ]
+   }
+  },
+  {
+   "patch": "26.19 ",
+   "parsePatch": null,
+   "synergy": {
+    "available": true,
+    "rows": [
+     {
+      "slug": "yasuo",
+      "wr": 60,
+      "lift": 10,
+      "wins": 3000,
+      "games": 5000,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "26.19 ",
+      "date": "2026-09-30",
+      "generatedAt": null,
+      "minimumGames": null
+     }
+    ]
+   }
+  },
+  {
+   "patch": "v26.19",
+   "parsePatch": null,
+   "synergy": {
+    "available": true,
+    "rows": [
+     {
+      "slug": "yasuo",
+      "wr": 60,
+      "lift": 10,
+      "wins": 3000,
+      "games": 5000,
+      "population": "aramgg-client-upload/WORLD",
+      "patch": "v26.19",
+      "date": "2026-09-30",
+      "generatedAt": null,
+      "minimumGames": null
+     }
+    ]
+   }
+  }
+ ],
+ "unknownEqualAvailable": [
+  " ",
+  "unstated",
+  "UNSTATED",
+  "   ",
+  "n/a",
+  "26",
+  "26.19 ",
+  "v26.19"
+ ],
+ "memberApiForUnstated": {
+  "status": 200,
+  "body": {
+   "available": true,
+   "member": true,
+   "count": 1,
+   "rows": [
+    {
+     "slug": "yasuo",
+     "wr": 60,
+     "lift": 10,
+     "wins": 3000,
+     "games": 5000,
+     "population": "aramgg-client-upload/WORLD",
+     "patch": "unstated",
+     "date": "2026-09-30",
+     "generatedAt": null,
+     "minimumGames": null,
+     "name": "Yasuo",
+     "icon": "yasuo.png"
+    }
+   ]
+  }
+ },
+ "controls": {
+  "known": {
+   "available": true,
+   "rows": [
+    {
+     "slug": "yasuo",
+     "wr": 60,
+     "lift": 10,
+     "wins": 3000,
+     "games": 5000,
+     "population": "aramgg-client-upload/WORLD",
+     "patch": "26.19",
+     "date": "2026-09-30",
+     "generatedAt": null,
+     "minimumGames": null
+    }
+   ]
+  },
+  "empty": {
+   "available": false,
+   "reason": "missing-outcome-provenance"
+  },
+  "absent": {
+   "available": false,
+   "reason": "missing-outcome-provenance"
+  },
+  "mismatch": {
+   "available": false,
+   "reason": "patch-mismatch"
+  },
+  "oneUnknown": {
+   "available": false,
+   "reason": "patch-mismatch"
+  }
+ }
+}

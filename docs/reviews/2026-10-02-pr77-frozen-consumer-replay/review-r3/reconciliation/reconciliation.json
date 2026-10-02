@@ -1,0 +1,92 @@
+{
+  "verdict": "PASS",
+  "reasons": [],
+  "freezeDigest": "cf877bd307ecd1a0d76bc09f00c80deb0e27a86bc87886a415a7fc6fe9ebb2fb",
+  "verdicts": {
+    "verifier": "PASS",
+    "astraHigh": "PASS",
+    "herdr": "PASS",
+    "reconciliation": "PASS"
+  },
+  "reviews": {
+    "astraHigh": "3683bc2c55b604d662718cb6482eb734b0633105e6dbf31e636c6a987062963c",
+    "herdr": "062e2ee609ce360a1141641d29c90d9e413276dc922bfd20eaf054e8f9cc271e"
+  },
+  "herdrBlind": true,
+  "invalidReviews": [],
+  "agreed": {
+    "Q1": "ok",
+    "Q2": "ok",
+    "Q3": "ok",
+    "Q4": "ok",
+    "Q5": "ok",
+    "Q6": "ok",
+    "Q7": "ok",
+    "Q8": "ok",
+    "Q9": "ok",
+    "Q11": "ok",
+    "Q12": "ok",
+    "Q14": "ok",
+    "Q15": "ok",
+    "Q16": "ok",
+    "Q17": "risk",
+    "Q18": "ok",
+    "Q19": "ok",
+    "Q20": "risk"
+  },
+  "astraOnly": [
+    {
+      "ref": "Q10",
+      "status": "risk",
+      "other": "ok",
+      "disposition": "residual"
+    },
+    {
+      "ref": "Q13",
+      "status": "risk",
+      "other": "ok",
+      "disposition": "residual"
+    }
+  ],
+  "herdrOnly": [
+    {
+      "ref": "H4",
+      "status": "risk",
+      "other": null,
+      "disposition": "residual"
+    },
+    {
+      "ref": "H8",
+      "status": "risk",
+      "other": null,
+      "disposition": "residual"
+    },
+    {
+      "ref": "H10",
+      "status": "risk",
+      "other": null,
+      "disposition": "residual"
+    }
+  ],
+  "contradictions": [],
+  "confirmedBlockers": [],
+  "rejected": [],
+  "unresolved": [],
+  "finalGate": {
+    "verifier PASS": true,
+    "173 production champions": true,
+    "173 mapped": true,
+    "0 missing": true,
+    "0 duplicate champion ids": true,
+    "0 duplicate pairs": true,
+    "0 unreviewed identities": true,
+    "0 partial triplets": true,
+    "0 measured zero-game rows": true,
+    "0 arithmetic mismatches": true,
+    "0 validator errors": true,
+    "semantics champion-specific": true,
+    "one release": true,
+    "one provider": true
+  },
+  "validatorErrors": 0
+}

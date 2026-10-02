@@ -1,0 +1,123 @@
+{
+  "verdict": "FAIL",
+  "reasons": [
+    "1 confirmed blockers",
+    "astraHigh is FAIL"
+  ],
+  "freezeDigest": "4fe4dbf89d4c8a122ef8a71c7bb38d97f0afc2a7af703407f0e087b7c79296e1",
+  "verdicts": {
+    "verifier": "PASS",
+    "astraHigh": "FAIL",
+    "herdr": "PASS",
+    "reconciliation": "FAIL"
+  },
+  "reviews": {
+    "astraHigh": "88f8b7137e8ca901187b8b615364983601248d30f8730b9f14e57563145d3a48",
+    "herdr": "7b7dacca13748dec53f0f70def9ef9d5055420d395d161ff98372af1d4f4820b"
+  },
+  "herdrBlind": true,
+  "invalidReviews": [],
+  "agreed": {
+    "Q1": "ok",
+    "Q2": "ok",
+    "Q3": "ok",
+    "Q4": "ok",
+    "Q5": "ok",
+    "Q6": "ok",
+    "Q8": "ok",
+    "Q9": "ok",
+    "Q10": "ok",
+    "Q11": "ok",
+    "Q12": "ok",
+    "Q13": "ok",
+    "Q14": "ok",
+    "Q15": "ok",
+    "Q16": "ok",
+    "Q17": "risk",
+    "Q18": "ok",
+    "Q19": "ok",
+    "Q20": "ok"
+  },
+  "astraOnly": [
+    {
+      "ref": "Q7",
+      "status": "blocker",
+      "other": "ok",
+      "disposition": "confirmed"
+    }
+  ],
+  "herdrOnly": [
+    {
+      "ref": "H1",
+      "status": "risk",
+      "other": null,
+      "disposition": "residual"
+    },
+    {
+      "ref": "H4",
+      "status": "risk",
+      "other": null,
+      "disposition": "residual"
+    },
+    {
+      "ref": "H5",
+      "status": "risk",
+      "other": null,
+      "disposition": "residual"
+    },
+    {
+      "ref": "H8",
+      "status": "risk",
+      "other": null,
+      "disposition": "residual"
+    },
+    {
+      "ref": "H10",
+      "status": "risk",
+      "other": null,
+      "disposition": "residual"
+    }
+  ],
+  "contradictions": [
+    {
+      "ref": "Q7",
+      "astraHigh": "blocker",
+      "herdr": "ok"
+    }
+  ],
+  "confirmedBlockers": [
+    {
+      "reviewer": "astraHigh",
+      "id": "A1",
+      "refs": [
+        "Q7"
+      ],
+      "claim": "Matching invalid patch strings are treated as known compatible patches, allowing unsupported significance claims.",
+      "reproduction": {
+        "command": "cp reproductions/r2-repro.test.ts.txt into the disposable worktree at 50f3575 (frozen candidate written to data/internal) as src/lib/__tests__/zz-r2-repro.test.ts; REPRO_OUT=reproductions/r2-repro.json npx vitest run src/lib/__tests__/zz-r2-repro.test.ts; test removed after (log reproductions/r2-repro.log; context reproductions/r2-repro-context.log)",
+        "result": "confirmed",
+        "evidence": "computeSynergy over a comparable pair (wins 3000, games 5000, aramgg-client-upload/WORLD, against a 50% baseline of the same population with 400,000 games) with the same unknown outcome patch on both sides returns available=true and a qualifying row (wr 60, lift 10) for every form tried: ' ' and 'unstated' (the claim's), 'UNSTATED', '   ', 'n/a', '26', '26.19 ' and 'v26.19', none of which the project's patch grammar parses (parsePatch, src/lib/patch.ts: null for each). The member API serves the 'unstated' row (200, available, patch 'unstated'). Controls: '26.19' on both sides available; '' and null missing-outcome-provenance; 26.18 against 26.19 and 'unstated' against 26.19 patch-mismatch. notComparable (src/lib/augments/broadcast-stats.ts:208 at 50f3575) tests the two patches only for presence and equality. Q7 asks that a test run only when both patches are known and equal, unknown failing closed, on every path: the guard does not, so the blocker stands. The frozen candidate is unaffected (every measured pair patch is 26.19, 26.18, 26.17 or absent, the baseline's is 26.19, and the lane writes a patch only through patch_from_client_version, which refuses a malformed one; every live augment fails earlier on population-mismatch): a defect of the guard, not of the data."
+      },
+      "how": "mechanical reproduction"
+    }
+  ],
+  "rejected": [],
+  "unresolved": [],
+  "finalGate": {
+    "verifier PASS": true,
+    "173 production champions": true,
+    "173 mapped": true,
+    "0 missing": true,
+    "0 duplicate champion ids": true,
+    "0 duplicate pairs": true,
+    "0 unreviewed identities": true,
+    "0 partial triplets": true,
+    "0 measured zero-game rows": true,
+    "0 arithmetic mismatches": true,
+    "0 validator errors": true,
+    "semantics champion-specific": true,
+    "one release": true,
+    "one provider": true
+  },
+  "validatorErrors": 0
+}

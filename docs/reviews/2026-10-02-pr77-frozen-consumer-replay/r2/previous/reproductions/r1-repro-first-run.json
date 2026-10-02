@@ -1,0 +1,280 @@
+{
+ "A2": {
+  "input": {
+   "sourceSlug": "A",
+   "winRate": 60.059,
+   "wins": 3000,
+   "games": 5000,
+   "winRatePopulation": "aramgg-client-upload/WORLD",
+   "winRatePatch": "26.19",
+   "winRateDate": "2026-09-26"
+  },
+  "display": {
+   "scope": "unavailable"
+  },
+  "pagePrints": "—",
+  "countsGive": "60.0%",
+  "errorPct": 0.0589999999999975,
+  "synergy": {
+   "available": true,
+   "rows": [
+    {
+     "slug": "yasuo",
+     "wr": 60.059,
+     "lift": 10.1,
+     "games": 5000
+    }
+   ]
+  }
+ },
+ "A3": [
+  {
+   "population": "unstated/WORLD",
+   "synergy": {
+    "available": true,
+    "rows": [
+     {
+      "slug": "yasuo",
+      "wr": 60,
+      "lift": 10,
+      "games": 5000
+     }
+    ]
+   }
+  },
+  {
+   "population": "aramgg-client-upload/unstated",
+   "synergy": {
+    "available": true,
+    "rows": [
+     {
+      "slug": "yasuo",
+      "wr": 60,
+      "lift": 10,
+      "games": 5000
+     }
+    ]
+   }
+  },
+  {
+   "population": "unstated/unstated",
+   "synergy": {
+    "available": true,
+    "rows": [
+     {
+      "slug": "yasuo",
+      "wr": 60,
+      "lift": 10,
+      "games": 5000
+     }
+    ]
+   }
+  }
+ ],
+ "B1": {
+  "input": {
+   "winRate": 60,
+   "wins": 3000,
+   "games": 5000,
+   "winRatePopulation": "aramgg-client-upload/WORLD",
+   "winRatePatch": "26.19",
+   "winRateDate": "2026-09-30"
+  },
+  "synergy": {
+   "available": true,
+   "rows": [
+    {
+     "slug": "yasuo",
+     "wr": 60,
+     "lift": 10,
+     "games": 5000
+    }
+   ]
+  },
+  "synergyRowKeys": [
+   "games",
+   "lift",
+   "slug",
+   "wr"
+  ],
+  "memberApiRowKeys": [
+   "games",
+   "icon",
+   "lift",
+   "name",
+   "slug",
+   "wr"
+  ],
+  "missingFromSynergyRow": [
+   "wins",
+   "winRatePopulation",
+   "winRatePatch",
+   "winRateDate"
+  ],
+  "missingFromMemberApiRow": [
+   "wins",
+   "winRatePopulation",
+   "winRatePatch",
+   "winRateDate"
+  ]
+ },
+ "A5": {
+  "switch": "off",
+  "rankedRows": 20,
+  "rows": [
+   {
+    "augmentId": "ARAM_MasterofDuality",
+    "score": 105.73599999999999,
+    "printedScore": 106,
+    "breakdown": {
+     "championWr": 50.736,
+     "tierBonus": 14,
+     "comboBonus": 12,
+     "trapPenalty": 0,
+     "rarityBonus": 3,
+     "systemBreakerBonus": 20,
+     "abilityTypeSynergy": 6,
+     "attackTypeSynergy": 0,
+     "ccSynergy": 0,
+     "tagMismatch": 0,
+     "mechanicalInteraction": 0,
+     "abilityAugmentFit": 0
+    },
+    "wrCell": [
+     "unavailable",
+     "—"
+    ],
+    "text": "1 Master of Duality pillTier:+14 pillCombo:+12 pillRarity:+3 pillDmgType:+6 — 106"
+   },
+   {
+    "augmentId": "ARAM_MysticPunch",
+    "score": 93.73599999999999,
+    "printedScore": 94,
+    "breakdown": {
+     "championWr": 50.736,
+     "tierBonus": 14,
+     "comboBonus": 0,
+     "trapPenalty": 0,
+     "rarityBonus": 3,
+     "systemBreakerBonus": 20,
+     "abilityTypeSynergy": 6,
+     "attackTypeSynergy": 0,
+     "ccSynergy": 0,
+     "tagMismatch": 0,
+     "mechanicalInteraction": 0,
+     "abilityAugmentFit": 0
+    },
+    "wrCell": [
+     "unavailable",
+     "—"
+    ],
+    "text": "2 Mystic Punch pillTier:+14 pillRarity:+3 pillDmgType:+6 — 94"
+   },
+   {
+    "augmentId": "ARAM_TapDancer",
+    "score": 93.73599999999999,
+    "printedScore": 94,
+    "breakdown": {
+     "championWr": 50.736,
+     "tierBonus": 14,
+     "comboBonus": 0,
+     "trapPenalty": 0,
+     "rarityBonus": 3,
+     "systemBreakerBonus": 20,
+     "abilityTypeSynergy": 6,
+     "attackTypeSynergy": 0,
+     "ccSynergy": 0,
+     "tagMismatch": 0,
+     "mechanicalInteraction": 0,
+     "abilityAugmentFit": 0
+    },
+    "wrCell": [
+     "unavailable",
+     "—"
+    ],
+    "text": "3 Tap Dancer pillTier:+14 pillRarity:+3 pillDmgType:+6 — 94"
+   },
+   {
+    "augmentId": "ARAM_Marksmage",
+    "score": 87.73599999999999,
+    "printedScore": 88,
+    "breakdown": {
+     "championWr": 50.736,
+     "tierBonus": 10,
+     "comboBonus": 0,
+     "trapPenalty": 0,
+     "rarityBonus": 1,
+     "systemBreakerBonus": 20,
+     "abilityTypeSynergy": 6,
+     "attackTypeSynergy": 0,
+     "ccSynergy": 0,
+     "tagMismatch": 0,
+     "mechanicalInteraction": 0,
+     "abilityAugmentFit": 0
+    },
+    "wrCell": [
+     "unavailable",
+     "—"
+    ],
+    "text": "4 Marksmage pillTier:+10 pillRarity:+1 pillDmgType:+6 — 88"
+   },
+   {
+    "augmentId": "ARAM_Vulnerability",
+    "score": 81.73599999999999,
+    "printedScore": 82,
+    "breakdown": {
+     "championWr": 50.736,
+     "tierBonus": 10,
+     "comboBonus": 0,
+     "trapPenalty": 0,
+     "rarityBonus": 1,
+     "systemBreakerBonus": 20,
+     "abilityTypeSynergy": 0,
+     "attackTypeSynergy": 0,
+     "ccSynergy": 0,
+     "tagMismatch": 0,
+     "mechanicalInteraction": 0,
+     "abilityAugmentFit": 0
+    },
+    "wrCell": [
+     "unavailable",
+     "—"
+    ],
+    "text": "5 Vulnerability pillTier:+10 pillRarity:+1 — 82"
+   }
+  ],
+  "poolHighlights": [
+   {
+    "slug": "master-of-duality",
+    "score": 105.73599999999999,
+    "printedScore": 106
+   },
+   {
+    "slug": "mystic-punch",
+    "score": 93.73599999999999,
+    "printedScore": 94
+   },
+   {
+    "slug": "tap-dancer",
+    "score": 93.73599999999999,
+    "printedScore": 94
+   },
+   {
+    "slug": "marksmage",
+    "score": 87.73599999999999,
+    "printedScore": 88
+   },
+   {
+    "slug": "vulnerability",
+    "score": 81.73599999999999,
+    "printedScore": 82
+   },
+   {
+    "slug": "jeweled-gauntlet",
+    "score": 79.73599999999999,
+    "printedScore": 80
+   }
+  ],
+  "poolHighlightsMarkupHasScore": true
+ }
+}

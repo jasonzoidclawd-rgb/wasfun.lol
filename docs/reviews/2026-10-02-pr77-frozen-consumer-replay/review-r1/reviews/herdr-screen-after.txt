@@ -1,0 +1,40 @@
+      {"refs":["Q1","Q2"],"concern":"Roster or provider measurements were changed.","why":"All 173 Riot IDs map correctly; feeds match paid-run bytes and
+  independent per-row raw comparisons have zero mismatches."},
+      {"refs":["Q6","Q7","Q8","Q9"],"concern":"The frozen candidate still generates incompatible synergy claims.","why":"All 195 measurable live IDs are
+  population-incompatible; code gates, API unavailable responses and panel branch agree."},
+      {"refs":["Q10","Q11","Q12","Q14","Q15"],"concern":"Champion display and frozen snapshots retain the original substitutions/losses.","why":"Display
+  selects validated own rows or unavailable; current snapshot fields exactly match feeds and old snapshots are rejected."},
+      {"refs":["Q13","H7","H9"],"concern":"Pair appearance becomes PR or suppression becomes zero.","why":"Appearance stays separately named and
+  unpublished outcomes remain null/unavailable."}
+    ],
+    "residualRisks": [
+      {"refs":["Q20","H1","H10"],"risk":"Candidate npm test still fails 15 tests; grades/history and source/catalog copy remain explicitly deferred. No
+  production approval or failed-gate waiver."},
+      {"refs":["Q4","Q10"],"risk":"Older and unstated pair patches are retained in the display model but not printed beside values; population labeling
+  remains deferred."},
+      {"refs":["H4","H5"],"risk":"Legacy mover significance has no outcome-population checks and compares historical patches; candidate history is
+  absent, so no candidate claim is made."},
+      {"refs":["H8"],"risk":"The positive synergy test expects an evidence-dropping result; its unchanged z formula ignores baseline sampling
+  uncertainty."},
+      {"refs":["Q18"],"risk":"No local TypeScript execution or fresh crawl was possible without dependencies; inspected member-render evidence mocks
+  entitlement and score-pack dependencies."}
+    ],
+    "evidenceChecked": ["freeze.json: 306 hashes, zero mismatches","independent roster/raw checks: 173 mappings,216440 pair fields,211 globals,zero
+  mismatches","independent triplets: 20082 measured; patches 15382/4142/486/72","both snapshots: exact evidence presence/values and gzip bytes","in-
+  memory offline replay: all four bytes match with supplied checkout inputs","15 read-only Python tests: passed,none skipped; snapshot validator positive
+  and original negative controls","nine in-memory verifier checks: PASS","changed source/tests/diff and original/red/green/fixed/repro
+  evidence","candidate member render comparison: zero pair value/count mismatches","site candidate logs: build/lint/boundary/kill-switch pass;npm test
+  fails known 15"],
+    "acceptanceConditions": ["Carry wins and outcome population/patch/date through positive synergy output and member API; add semantic retention
+  assertions.","Candidate replay must emit the complete four-file set regardless of existing same-provider snapshots; compare all bytes across clean and
+  populated checkout states.","Re-freeze and rerun independent per-row checks, snapshot negative controls, original reproductions and required round
+  gates; preserve and disclose out-of-scope failures without production approval."]
+  }
+
+  Worked for 21m 0s • 4:07 PM
+                                                                                                      ⚠ 5h limit: 34% left · resets at 8:15 PM · /status
+
+› Ask Codex to do anything
+
+  GPT-6.1-Sol low · ~ · Complete specified review
+  ? for shortcuts

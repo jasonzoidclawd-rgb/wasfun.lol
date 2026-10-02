@@ -1,0 +1,22 @@
+{
+ "astraHigh:A2": {
+  "command": "cp reproductions/r1-repro.test.ts.txt into the disposable worktree at a6f8abc (frozen candidate written to data/internal) as src/lib/__tests__/zz-r1-repro.test.ts; REPRO_OUT=reproductions/r1-repro.json npx vitest run src/lib/__tests__/zz-r1-repro.test.ts; test removed after (log reproductions/r1-repro.log; where each behaviour comes from: reproductions/r1-repro-context.log) — test 'astraHigh:A2'",
+  "result": "confirmed",
+  "evidence": "championAugmentWinRates over a champion-specific row {winRate: 60.059, wins: 3000, games: 5000} returns scope=champion, value=60.059: the page's toFixed(1) prints 60.1% where the counts give 60.0%, and computeSynergy tests the same row (available, wr 60.059, lift 10.1). The guard's tolerance is 0.06 pp (RATE_TOLERANCE_PCT, unchanged since 29747f3); the provider publishes at least 4 places, half a unit of which is 0.005 pp, the verifier's own tolerance (rate_tolerance). No candidate row is affected (both reviewers: largest counts-vs-WR error 0.005 pp)."
+ },
+ "astraHigh:A3": {
+  "command": "cp reproductions/r1-repro.test.ts.txt into the disposable worktree at a6f8abc (frozen candidate written to data/internal) as src/lib/__tests__/zz-r1-repro.test.ts; REPRO_OUT=reproductions/r1-repro.json npx vitest run src/lib/__tests__/zz-r1-repro.test.ts; test removed after (log reproductions/r1-repro.log; where each behaviour comes from: reproductions/r1-repro-context.log) — test 'astraHigh:A3'",
+  "result": "confirmed",
+  "evidence": "computeSynergy with the pair outcome and the baseline both 'unstated/WORLD', both 'aramgg-client-upload/unstated' or both 'unstated/unstated' returns available=true with a qualifying row. The lane writes 'unstated' for a missing population component (aramgg_normalize._population), so equal strings with an unstated part do not establish a known population. No candidate row carries one (pair outcomes aramgg-client-upload/WORLD, baselines tencent/CN)."
+ },
+ "astraHigh:A5": {
+  "command": "cp reproductions/r1-repro.test.ts.txt into the disposable worktree at a6f8abc (frozen candidate written to data/internal) as src/lib/__tests__/zz-r1-repro.test.ts; REPRO_OUT=reproductions/r1-repro.json npx vitest run src/lib/__tests__/zz-r1-repro.test.ts; test removed after (log reproductions/r1-repro.log; where each behaviour comes from: reproductions/r1-repro-context.log) — test 'astraHigh:A5'",
+  "result": "confirmed",
+  "evidence": "Rendered as a member with WASFUN_AUGMENT_STATS=off over the frozen candidate, yasuo's 'Ranked for this champion' list has 20 rows printing oracle scores and breakdown pills (first: Master of Duality, score 105.736 printed 106, pills +14 +12 +3 +6) and the pool section's 6 highlights print scores (106, 94, 94, 88, 82, 80), while every WR cell is '—'. The kill switch's contract (src/lib/stats/kill-switch.ts) removes 'anything graded from them (letters, verdicts, oracle scores)' and nulls score/oracleScore; the decision APIs answer 503. Pre-existing: page.tsx and PoolConstructionSection.tsx print scores without consulting the switch at 29747f3 and origin/main too. Outside the three defects, on the surface this round changed."
+ },
+ "herdr:B1": {
+  "command": "cp reproductions/r1-repro.test.ts.txt into the disposable worktree at a6f8abc (frozen candidate written to data/internal) as src/lib/__tests__/zz-r1-repro.test.ts; REPRO_OUT=reproductions/r1-repro.json npx vitest run src/lib/__tests__/zz-r1-repro.test.ts; test removed after (log reproductions/r1-repro.log; where each behaviour comes from: reproductions/r1-repro-context.log) — test 'herdr:B1'",
+  "result": "confirmed",
+  "evidence": "computeSynergy over a comparable pair (wins 3000, games 5000, aramgg-client-upload/WORLD, 26.19, 2026-09-30) returns rows keyed games/lift/slug/wr, and handleSynergy's member rows add only name/icon: both lack wins, winRatePopulation, winRatePatch and winRateDate. The defect both reviewers raised on Q3/Q4/Q16 (astraHigh:A1)."
+ }
+}

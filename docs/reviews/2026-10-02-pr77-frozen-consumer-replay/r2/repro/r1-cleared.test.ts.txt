@@ -1,0 +1,148 @@
+/**
+ * Section 23, round 2 (not committed as a test): round 1's confirmed blockers, asked again of the round-2 code.
+ * The same inputs as round 1's reproductions (r2/previous/reproductions/r1-repro.test.ts.txt), each beside a
+ * control that must still pass, and the same member render, run in the disposable site worktree with the round-2
+ * candidate written to data/internal (its sha256 checked against SHA256SUMS first). Writes REPRO_OUT; the verdicts
+ * are r2/repro/check_r1_cleared.py's.
+ *
+ *   cp r1-cleared.test.ts.txt <site worktree>/src/lib/__tests__/zz-r1-cleared.test.ts
+ *   SHA256SUMS=<r2/fixed/sha256.txt> REPRO_OUT=<file> npx vitest run src/lib/__tests__/zz-r1-cleared.test.ts
+ */
+import { createHash } from "node:crypto";
+import { readFileSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { isValidElement, type ReactElement, type ReactNode } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { afterAll, describe, expect, test, vi } from "vitest";
+import { computeSynergy } from "@/lib/augments/broadcast-stats";
+import { buildChampionAugmentPairStats, championAugmentWinRates } from "@/lib/champions/augment-pair-stats";
+import { handleSynergy } from "@/lib/api/synergy";
+
+vi.mock("@/lib/score/pack", () => ({ loadScorePack: () => null, loadChampionLetters: () => null }));
+vi.mock("@/lib/entitlements/server", () => ({ requireActiveEntitlement: async () => ({ ok: true as const }) }));
+vi.mock("next-intl/server", () => ({ setRequestLocale: () => {}, getTranslations: async () => (key: string) => key }));
+vi.mock("@/i18n/navigation", () => ({
+  Link: "a", redirect: () => {}, usePathname: () => "/", useRouter: () => ({ push: () => {}, replace: () => {} }), getPathname: () => "/",
+}));
+
+const OUT = process.env.REPRO_OUT ?? "";
+const SUMS = process.env.SHA256SUMS ?? "";
+const out: Record<string, unknown> = {};
+const SPECIFIC = { "augments[].winRate": { status: "champion-specific" } };
+const feedWith = (row: Record<string, unknown>) => ({ semantics: SPECIFIC, champions: { yasuo: { augments: [{ augmentId: "A", ...row }] } } });
+const WORLD = "aramgg-client-upload/WORLD";
+
+type El = ReactElement<Record<string, unknown>>;
+function collect(node: ReactNode, found: { rows: El[]; pools: El[] }): void {
+  if (Array.isArray(node)) return node.forEach((n) => collect(n, found));
+  if (!isValidElement(node)) return;
+  const el = node as El;
+  if (typeof el.type === "function" && el.type.name === "AugmentRow") found.rows.push(el);
+  if (typeof el.type === "function" && el.type.name === "PoolConstructionSection") found.pools.push(el);
+  collect(el.props.children as ReactNode, found);
+}
+
+describe.skipIf(!OUT || !SUMS)("round 1's confirmed blockers, round-2 code", () => {
+  afterAll(() => writeFileSync(OUT, JSON.stringify(out, null, 1) + "\n"));
+
+  test("data/internal holds the round-2 candidate", () => {
+    const sums = Object.fromEntries(readFileSync(SUMS, "utf-8").trim().split("\n").map((l) => l.split(/\s+/).reverse()));
+    out.candidate = Object.fromEntries(Object.keys(sums).map((rel) => {
+      const actual = createHash("sha256").update(readFileSync(path.join(process.cwd(), "data", "internal", rel))).digest("hex");
+      return [rel, { expected: sums[rel], actual }];
+    }));
+    for (const v of Object.values(out.candidate as Record<string, { expected: string; actual: string }>)) expect(v.actual).toBe(v.expected);
+  });
+
+  test("astraHigh:A2 — a WR its counts do not reproduce at the provider's precision", () => {
+    const at = (winRate: number) => {
+      const row = { sourceSlug: "A", augmentId: "A", winRate, wins: 3000, games: 5000, winRatePopulation: WORLD, winRatePatch: "26.19", winRateDate: "2026-09-26" };
+      const shown = championAugmentWinRates({ patch: "26.19", dataDate: "2026-09-26", semantics: SPECIFIC, champions: { yasuo: { augments: [row] } } }, "yasuo")("A", 50);
+      const syn = computeSynergy(feedWith(row), "A", { wr: 50, wrOutcome: { population: WORLD, patch: "26.19", date: "2026-09-26", games: 400000 } });
+      return { winRate, wins: 3000, games: 5000, countsGive: (100 * 3000) / 5000, display: shown,
+        pagePrints: shown.scope === "champion" ? `${shown.value.toFixed(1)}%` : "—", synergy: syn };
+    };
+    // round 1's input, a smaller error at four places, and the control the counts reproduce exactly
+    out.A2 = { reproduced: at(60.059), smallerError: at(60.004), control: at(60) };
+    expect((out.A2 as { reproduced: { display: { scope: string } } }).reproduced.display.scope).toBe("unavailable");
+  });
+
+  test("astraHigh:A3 — equal but partly unstated populations", () => {
+    const at = (population: string) => {
+      const row = { winRate: 60, wins: 3000, games: 5000, winRatePopulation: population, winRatePatch: "26.19" };
+      return { population, synergy: computeSynergy(feedWith(row), "A", { wr: 50, wrOutcome: { population, patch: "26.19", date: null, games: 400000 } }) };
+    };
+    // round 1's three inputs; then the forms this round's own check found still taken as known before 50f3575
+    out.A3 = { reproduced: ["unstated/WORLD", "aramgg-client-upload/unstated", "unstated/unstated"].map(at),
+      beyond: ["WORLD", "aramgg-client-upload", "aramgg-client-upload/WORLD/extra", " /WORLD", "aramgg-client-upload/ ",
+        "UNSTATED/WORLD", "aramgg-client-upload/Unstated"].map(at), control: at(WORLD) };
+  });
+
+  test("herdr:B1 = astraHigh:A1 (Q3/Q4/Q16) — what a qualifying synergy row, the member API and the accessor keep", async () => {
+    const row = { winRate: 60, wins: 3000, games: 5000, winRatePopulation: WORLD, winRatePatch: "26.19", winRateDate: "2026-09-30",
+      winRateGeneratedAt: "2026-09-30T16:48:05.608Z", winRateMinimumGames: 255 };
+    const syn = computeSynergy(feedWith(row), "A", { wr: 50, wrOutcome: { population: WORLD, patch: "26.19", date: "2026-09-30", games: 400000 } });
+    const res = await handleSynergy(new Request("http://test.local/api/synergy?id=A&locale=en"), {
+      statsEnabled: () => true, synergy: () => syn, globalWr: () => 50, isMember: async () => true,
+      champions: () => [{ slug: "yasuo", name: "Yasuo", icon: "yasuo.png" } as never], salt: () => "s",
+    });
+    const body = (await res.json()) as { rows?: Record<string, unknown>[] };
+    const accessor = buildChampionAugmentPairStats({ patch: "26.19", dataDate: "2026-09-30", semantics: SPECIFIC,
+      champions: { yasuo: { augments: [{ sourceSlug: "A", ...row, augmentId: "A" }] } } } as never, "yasuo")?.rows[0] ?? null;
+    const shown = championAugmentWinRates({ patch: "26.19", dataDate: "2026-09-30", semantics: SPECIFIC,
+      champions: { yasuo: { augments: [{ sourceSlug: "A", augmentId: "A", ...row }] } } }, "yasuo")("A", 50);
+    out.B1 = { input: row, synergy: syn, memberApi: { status: res.status, body }, accessorRow: accessor, display: shown };
+  });
+
+  test("the round-2 candidate: every measured pair keeps its evidence through the accessor and the page value", () => {
+    const build = JSON.parse(readFileSync(path.join(process.cwd(), "data", "internal", "champion-build-feed.json"), "utf-8")) as {
+      semantics: Record<string, { status?: string }>; champions: Record<string, { augments: Record<string, unknown>[] }> };
+    const fields = { wins: "wins", games: "games", population: "winRatePopulation", patch: "winRatePatch", date: "winRateDate",
+      generatedAt: "winRateGeneratedAt", minimumGames: "winRateMinimumGames" } as const;
+    let feedMeasured = 0, accessorMeasured = 0, accessorKeepsAll = 0, pageChampion = 0, pageKeepsAll = 0;
+    const mismatches: unknown[] = [];
+    for (const [slug, c] of Object.entries(build.champions)) {
+      feedMeasured += c.augments.filter((a) => a.winRate != null).length;
+      const acc = buildChampionAugmentPairStats(build as never, slug)!;
+      const shown = championAugmentWinRates(build as never, slug);
+      for (const r of acc.rows) {
+        const f = c.augments.find((a) => a.sourceSlug === r.sourceSlug)!;
+        if (r.winRate == null) continue;
+        accessorMeasured += 1;
+        const same = r.winRate === f.winRate && Object.values(fields).every((k) => (r as Record<string, unknown>)[k] === (f[k] ?? null));
+        if (same) accessorKeepsAll += 1; else if (mismatches.length < 5) mismatches.push({ slug, accessor: r, feed: f });
+        if (!r.augmentId) continue;
+        const v = shown(r.augmentId, null);
+        if (v.scope !== "champion") continue;
+        pageChampion += 1;
+        const keeps = v.value === f.winRate && Object.entries(fields).every(([k, fk]) => (v as Record<string, unknown>)[k] === (f[fk] ?? null));
+        if (keeps) pageKeepsAll += 1; else if (mismatches.length < 5) mismatches.push({ slug, page: v, feed: f });
+      }
+    }
+    out.candidatePairs = { semantics: build.semantics["augments[].winRate"]?.status, feedMeasured, accessorMeasured, accessorKeepsAll,
+      pageChampionScope: pageChampion, pageKeepsAll, mismatches };
+  });
+
+  test("astraHigh:A5 — the member champion page, WASFUN_AUGMENT_STATS off, then unset (control)", async () => {
+    vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "https://project.supabase.co");
+    vi.stubEnv("NEXT_PUBLIC_SUPABASE_ANON_KEY", "anon-key");
+    const { default: ChampionPage } = await import("@/app/[locale]/champions/[slug]/page");
+    const render = async () => {
+      const found = { rows: [] as El[], pools: [] as El[] };
+      collect(await ChampionPage({ params: Promise.resolve({ locale: "en", slug: "yasuo" }) }), found);
+      const highlights = (found.pools[0]?.props.highlights as { aug: { slug: string }; score: number }[] | undefined) ?? [];
+      const poolHtml = found.pools[0] ? renderToStaticMarkup(found.pools[0]) : "";
+      return { switch: process.env.WASFUN_AUGMENT_STATS ?? null, rankedRows: found.rows.length,
+        rowScores: found.rows.slice(0, 5).map((el) => ({ augmentId: (el.props.aug as { augmentId?: string }).augmentId ?? null, score: el.props.score })),
+        poolSections: found.pools.length, poolHighlights: highlights.map((h) => ({ slug: h.aug.slug, score: h.score })),
+        poolMarkupPrintsAScore: highlights.some((h) => poolHtml.includes(`>${Math.round(h.score)}<`)) };
+    };
+    vi.stubEnv("WASFUN_AUGMENT_STATS", "off");
+    const off = await render();
+    vi.stubEnv("WASFUN_AUGMENT_STATS", undefined as unknown as string);
+    delete process.env.WASFUN_AUGMENT_STATS;
+    const on = await render();
+    vi.unstubAllEnvs();
+    out.A5 = { off, control: on };
+  });
+});

@@ -1,0 +1,6 @@
+# HEAD 50f3575b413287a4cb51667ff79920ccbb0907bf: the round-1 tool unchanged: python3 repro/check_cleared.py $W/.frozen-fixed-r2 r2/fixed/sha256.txt r2/repro/original-cleared-report.json r2/repro/original-cleared-r1tool.json
+astraHigh:A1: cleared
+astraHigh:A2: cleared
+herdr:B1: open
+herdr:B2: cleared
+exit 1

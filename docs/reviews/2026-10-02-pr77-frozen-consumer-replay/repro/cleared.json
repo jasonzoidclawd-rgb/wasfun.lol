@@ -1,0 +1,98 @@
+{
+ "candidateMatchesRecordedSums": true,
+ "reportReadTheseFeeds": true,
+ "astraHigh:A1": {
+  "result": "cleared",
+  "evidence": {
+   "listedSynergyRows": 0,
+   "zileanMountainSoul": {
+    "available": false,
+    "reason": "population-mismatch"
+   },
+   "annie1002": {
+    "winRate": 44.85,
+    "wins": 292,
+    "games": 651,
+    "appearancePopulation": "tencent/CN",
+    "winRatePopulation": "aramgg-client-upload/WORLD",
+    "winRatePatch": "26.18",
+    "winRateDate": "2026-09-21"
+   },
+   "accessorKeys": [
+    "appearancePopulation",
+    "appearanceRate",
+    "augmentId",
+    "games",
+    "name",
+    "rarity",
+    "sourceKey",
+    "sourceSlug",
+    "winRate",
+    "winRateDate",
+    "winRatePatch",
+    "winRatePopulation",
+    "wins"
+   ]
+  }
+ },
+ "herdr:B2": {
+  "result": "cleared",
+  "evidence": {
+   "listedSynergyRows": 0,
+   "unavailableByReason": {
+    "population-mismatch": 195
+   },
+   "preFixMethodWouldList": 355,
+   "twistedFateEchoCast": {
+    "available": false,
+    "reason": "population-mismatch"
+   }
+  }
+ },
+ "herdr:B1": {
+  "result": "cleared",
+  "evidence": {
+   "sharedLiveAugments": 29,
+   "shownAsEachChampionsOwn": 29,
+   "shownEqualToGlobalWhereThePairDiffers": 0,
+   "scopesOverEveryChampionAndLiveAugment": {
+    "unavailable": 14793,
+    "champion": 18942
+   }
+  }
+ },
+ "astraHigh:A2": {
+  "result": "cleared",
+  "evidence": {
+   "semantics": "champion-specific",
+   "measuredRows": 20082,
+   "measuredRowsWhoseOwnWinsGamesReproduceTheWr": 20082,
+   "feedFieldsDroppedOrChangedInTheSnapshot": {
+    "winRate": 0,
+    "wins": 0,
+    "games": 0,
+    "population": 0,
+    "winRatePopulation": 0,
+    "winRatePatch": 0,
+    "winRateDate": 0,
+    "winRateGeneratedAt": 0,
+    "winRateMinimumGames": 0
+   },
+   "measuredRowsWithoutPopulationPatchDate": {
+    "snapshot": 72,
+    "feed": 72
+   },
+   "globalFeedFieldsDroppedOrChangedInTheSnapshot": {
+    "winRate": 0,
+    "wins": 0,
+    "games": 0,
+    "population": 0,
+    "winRatePopulation": 0,
+    "winRatePatch": 0,
+    "winRateDate": 0,
+    "winRateGeneratedAt": 0,
+    "winRateMinimumGames": 0
+   }
+  }
+ }
+}

@@ -1,0 +1,64 @@
+# r1 reproduction context: where each reproduced behaviour comes from (read-only git show + grep; 2026-10-02T08:18:59Z)
+
+## A2: the pair guard's tolerance at the base 29747f3, origin/main and the fix a6f8abc; the verifier's tolerance
+-- 29747f3:
+20:const RATE_TOLERANCE_PCT = 0.06;
+92:  if (Math.abs(fromCounts - winRate) > RATE_TOLERANCE_PCT) {
+-- origin/main:
+1:fatal: path 'src/lib/champions/augment-pair-stats.ts' exists on disk, but not in 'origin/main'
+-- a6f8abc:
+23:const RATE_TOLERANCE_PCT = 0.06;
+108:  if (Math.abs(fromCounts - winRate) > RATE_TOLERANCE_PCT) {
+-- a6f8abc scripts/aramgg_verify.py:
+127:def rate_tolerance(raw_rate: object) -> Fraction:
+128-    """Half a unit in the last place the provider published (4 places at least: '0.5234' means 52.34%)."""
+129-    return Fraction(1, 2 * 10 ** max(4, places(raw_rate)))
+
+## A3: how the lane writes a population with a missing component (scripts/aramgg_normalize.py at a6f8abc)
+150:def _population(source: object, region: object) -> str | None:
+151-    if source is None and region is None:
+152-        return None
+153-    return f"{source or 'unstated'}/{region or 'unstated'}"
+
+## A5: the kill switch's contract (src/lib/stats/kill-switch.ts at a6f8abc)
+/**
+ * Augment-statistics kill switch.
+ *
+ * One flag removes every augment statistic — win, pick and appearance rates,
+ * lifts, and anything graded from them (letters, verdicts, oracle scores) —
+ * from pages, static payloads and API responses. Set on the deployment:
+ *
+ *   WASFUN_AUGMENT_STATS=off   → removed everywhere after the next deploy
+ *
+ * Fail-safe parsing: only an unset variable or "on" / "1" / "true" leaves the
+ * statistics on. Any other value — including an empty one or a typo — turns
+ * them off, so a mistyped kill still kills.
+ *
+ * Every server surface that returns augment statistics must check this, and
+ * `scripts/verify_kill_switch.py` crawls a build with the flag off to prove it.
+ */
+-- the keys it nulls:
+51:  "score",
+52:  "oracleScore",
+-- the champion page computes and prints oracle scores without consulting the switch, at each commit:
+-- 29747f3: page.tsx
+209:  const scoredAugments = champWr !== null
+837:          {Math.round(score)}
+-- 29747f3: PoolConstructionSection.tsx
+287:                    {Math.round(score)}
+-- origin/main: page.tsx
+209:  const scoredAugments = champWr !== null
+837:          {Math.round(score)}
+-- origin/main: PoolConstructionSection.tsx
+287:                    {Math.round(score)}
+-- a6f8abc: page.tsx
+210:  const scoredAugments = champWr !== null
+848:          {Math.round(score)}
+-- a6f8abc: PoolConstructionSection.tsx
+287:                    {Math.round(score)}
+
+## B1: the synergy row type and the member API row type at a6f8abc
+159:export type SynergyRow = { slug: string; wr: number; lift: number; games: number };
+232:    if (lift >= 2 && z >= zCrit) rows.push({ slug, wr: r.winRate, lift: round1(lift), games: r.games });
+12:  | { available: true; member: true; count: number; rows: { slug: string; name: string; icon: string; wr: number; lift: number; games: number }[] }
+68:      return c ? [{ ...r, name: localizedName(c, locale), icon: c.icon }] : [];

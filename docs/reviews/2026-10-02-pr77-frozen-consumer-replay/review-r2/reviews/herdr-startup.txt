@@ -1,0 +1,19 @@
+# Herdr's Codex session as started, before the brief (herdr workspace w9 "herdr-r2", pane w9:p1)
+2026-10-02T15:40Z  herdr agent start herdr-r2 --kind codex --pane w9:p1 --timeout 120000 -- -c features.memories=false
+  The pane's environment was checked first: ARAMGG_DATA_API_KEY and WASFUN_ARAMGG_LANE unset; cwd the home directory.
+  A new Codex session: round 1's Herdr session (agent "herdr", workspace w8) is a different session and nothing
+  from it is carried into this one.
+  Codex first offered an update (0.159.2 -> 0.160.0); it was skipped (esc), so this session runs 0.159.2, as round 1's
+  did. The folder prompt was answered "Open restricted" (untrusted: a command outside Codex's own read-only set waits
+  for approval; supervise.py answers each and logs it in herdr-approvals.jsonl).
+Model and effort: the screen reads "GPT-6.1-Sol low"; /status reads "GPT-6.1-Sol (reasoning low, summaries auto)",
+  permissions "Workspace (untrusted)", Agents.md none, session 01a0fd46-686d-7d11-a88c-310a993494bf. The same model and
+  effort as round 1's Herdr (its herdr-startup.txt).
+Memories: -c features.memories=false, as in round 1.
+Startup warnings (f2), as shown:
+  1 of 1, Startup: "Running without the shared background server: command-line configuration overrides (-c, --enable,
+    --disable, or --search) requires embedded mode."
+  /status before the brief: "5h limit: 53% left (resets 4:20 AM on 3 Oct)", i.e. 2026-10-02T20:20Z; "Weekly limit:
+    68% left (resets 7:31 PM on 5 Oct)".
+The supervisor: supervisor/supervise.py, copied at the start; identical to round 1's last revision
+  (supervise-v2.py, sha256 924d43dd38a16f0e0b13975c8db53785bfbab7238ff70fa281ddcd9f5c611736).

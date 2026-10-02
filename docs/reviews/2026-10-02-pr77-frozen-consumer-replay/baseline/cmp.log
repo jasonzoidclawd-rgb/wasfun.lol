@@ -1,0 +1,15 @@
+# cmp frozen candidate vs baseline replay (no output = identical)
+$ cmp $FROZEN/candidate/augment-stats-feed.json .frozen-baseline/augment-stats-feed.json
+exit 0
+$ cmp $FROZEN/candidate/champion-build-feed.json .frozen-baseline/champion-build-feed.json
+exit 0
+$ cmp $FROZEN/candidate/stats-snapshots/2026-09-26/augment-stats-feed.json.gz .frozen-baseline/stats-snapshots/2026-09-26/augment-stats-feed.json.gz
+~/wasfun-preservation/aramgg-paid-36798238905/extracted/candidate/stats-snapshots/2026-09-26/augment-stats-feed.json.gz .frozen-baseline/stats-snapshots/2026-09-26/augment-stats-feed.json.gz differ: char 10, line 1
+exit 1
+$ cmp <(gunzip -c frozen) <(gunzip -c baseline)
+exit 0
+$ cmp $FROZEN/candidate/stats-snapshots/2026-09-26/champion-build-feed.json.gz .frozen-baseline/stats-snapshots/2026-09-26/champion-build-feed.json.gz
+~/wasfun-preservation/aramgg-paid-36798238905/extracted/candidate/stats-snapshots/2026-09-26/champion-build-feed.json.gz .frozen-baseline/stats-snapshots/2026-09-26/champion-build-feed.json.gz differ: char 10, line 1
+exit 1
+$ cmp <(gunzip -c frozen) <(gunzip -c baseline)
+exit 0

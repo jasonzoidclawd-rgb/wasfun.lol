@@ -1,0 +1,243 @@
+{
+  "verdict": "FAIL",
+  "reasons": [
+    "4 confirmed blockers",
+    "astraHigh:A2 is not mechanically resolved",
+    "astraHigh:A3 is not mechanically resolved",
+    "astraHigh:A5 is not mechanically resolved",
+    "herdr:B1 is not mechanically resolved",
+    "astraHigh is FAIL",
+    "herdr is FAIL"
+  ],
+  "freezeDigest": "152323ed82a3a42f4e0bb700c5ea4d187c0fffb086d0ca0c719b684bd65a0c04",
+  "verdicts": {
+    "verifier": "PASS",
+    "astraHigh": "FAIL",
+    "herdr": "FAIL",
+    "reconciliation": "FAIL"
+  },
+  "reviews": {
+    "astraHigh": "bd02ace3acebe4c50f54ef2fd6be7741016d3d7785d2071d8afd66e122009a6e",
+    "herdr": "4ebb6a5593ce7821cb8caa09f497ef0ec8c79264d05042a11dd0fc00435bf5e0"
+  },
+  "herdrBlind": true,
+  "invalidReviews": [],
+  "agreed": {
+    "Q1": "ok",
+    "Q2": "ok",
+    "Q3": "blocker",
+    "Q4": "blocker",
+    "Q5": "ok",
+    "Q7": "ok",
+    "Q8": "ok",
+    "Q9": "ok",
+    "Q10": "ok",
+    "Q12": "ok",
+    "Q13": "ok",
+    "Q14": "ok",
+    "Q15": "ok",
+    "Q16": "blocker",
+    "Q19": "blocker",
+    "Q20": "ok"
+  },
+  "astraOnly": [
+    {
+      "ref": "Q6",
+      "status": "blocker",
+      "other": "ok",
+      "disposition": "unresolved"
+    },
+    {
+      "ref": "Q11",
+      "status": "blocker",
+      "other": "ok",
+      "disposition": "unresolved"
+    },
+    {
+      "ref": "Q17",
+      "status": "risk",
+      "other": "ok",
+      "disposition": "residual"
+    },
+    {
+      "ref": "Q18",
+      "status": "blocker",
+      "other": "ok",
+      "disposition": "unresolved"
+    }
+  ],
+  "herdrOnly": [
+    {
+      "ref": "H1",
+      "status": "risk",
+      "other": null,
+      "disposition": "residual"
+    },
+    {
+      "ref": "H2",
+      "status": "blocker",
+      "other": null,
+      "disposition": "unresolved"
+    },
+    {
+      "ref": "H4",
+      "status": "risk",
+      "other": null,
+      "disposition": "residual"
+    },
+    {
+      "ref": "H5",
+      "status": "risk",
+      "other": null,
+      "disposition": "residual"
+    },
+    {
+      "ref": "H8",
+      "status": "risk",
+      "other": null,
+      "disposition": "residual"
+    },
+    {
+      "ref": "H10",
+      "status": "risk",
+      "other": null,
+      "disposition": "residual"
+    }
+  ],
+  "contradictions": [
+    {
+      "ref": "Q6",
+      "astraHigh": "blocker",
+      "herdr": "ok"
+    },
+    {
+      "ref": "Q11",
+      "astraHigh": "blocker",
+      "herdr": "ok"
+    },
+    {
+      "ref": "Q18",
+      "astraHigh": "blocker",
+      "herdr": "ok"
+    }
+  ],
+  "confirmedBlockers": [
+    {
+      "how": "both reviewers",
+      "refs": [
+        "Q3"
+      ],
+      "claims": {
+        "astraHigh": [
+          "Retained-WR projections still discard outcome evidence.",
+          "The measurement guard accepts a WR inconsistent with its counts at the provider's precision, allowing an incorrect displayed percentage."
+        ],
+        "herdr": [
+          "Successful synergy results and member API drop wins and outcome provenance while retaining pair WR."
+        ]
+      }
+    },
+    {
+      "how": "both reviewers",
+      "refs": [
+        "Q4"
+      ],
+      "claims": {
+        "astraHigh": [
+          "Retained-WR projections still discard outcome evidence."
+        ],
+        "herdr": [
+          "Successful synergy results and member API drop wins and outcome provenance while retaining pair WR."
+        ]
+      }
+    },
+    {
+      "how": "both reviewers",
+      "refs": [
+        "Q16"
+      ],
+      "claims": {
+        "astraHigh": [
+          "Retained-WR projections still discard outcome evidence."
+        ],
+        "herdr": [
+          "Successful synergy results and member API drop wins and outcome provenance while retaining pair WR."
+        ]
+      }
+    },
+    {
+      "how": "both reviewers",
+      "refs": [
+        "Q19"
+      ],
+      "claims": {
+        "astraHigh": [
+          "Replay omits candidate snapshots when matching-provider snapshots exist in the checkout."
+        ],
+        "herdr": [
+          "Candidate replay is not independent of checkout state: existing readable ARAMGG snapshots remove both snapshots from its output set."
+        ]
+      }
+    }
+  ],
+  "rejected": [],
+  "unresolved": [
+    {
+      "reviewer": "astraHigh",
+      "id": "A2",
+      "refs": [
+        "Q3",
+        "Q11"
+      ],
+      "claim": "The measurement guard accepts a WR inconsistent with its counts at the provider's precision, allowing an incorrect displayed percentage.",
+      "reproduction": null
+    },
+    {
+      "reviewer": "astraHigh",
+      "id": "A3",
+      "refs": [
+        "Q6"
+      ],
+      "claim": "Matching partially unstated populations are accepted as known comparable populations.",
+      "reproduction": null
+    },
+    {
+      "reviewer": "astraHigh",
+      "id": "A5",
+      "refs": [
+        "Q18"
+      ],
+      "claim": "The touched member ranking surface still renders augment oracle scores and numeric breakdowns with WASFUN_AUGMENT_STATS=off.",
+      "reproduction": null
+    },
+    {
+      "reviewer": "herdr",
+      "id": "B1",
+      "refs": [
+        "Q3",
+        "Q4",
+        "Q16",
+        "H2"
+      ],
+      "claim": "Successful synergy results and member API drop wins and outcome provenance while retaining pair WR.",
+      "reproduction": null
+    }
+  ],
+  "finalGate": {
+    "verifier PASS": true,
+    "173 production champions": true,
+    "173 mapped": true,
+    "0 missing": true,
+    "0 duplicate champion ids": true,
+    "0 duplicate pairs": true,
+    "0 unreviewed identities": true,
+    "0 partial triplets": true,
+    "0 measured zero-game rows": true,
+    "0 arithmetic mismatches": true,
+    "0 validator errors": true,
+    "semantics champion-specific": true,
+    "one release": true,
+    "one provider": true
+  },
+  "validatorErrors": 0
+}

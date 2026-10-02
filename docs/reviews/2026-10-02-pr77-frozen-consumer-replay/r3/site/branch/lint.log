@@ -1,0 +1,11 @@
+
+> mayhem-oracle@0.1.0 lint
+> eslint .
+
+
+~/Desktop/mayhem-oracle-worktrees/wasfun-aramgg-frozen-fix/src/lib/__tests__/patch-notes-structured-data.test.ts
+  62:26  warning  '_p' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  62:40  warning  '_r' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+✖ 2 problems (0 errors, 2 warnings)
+

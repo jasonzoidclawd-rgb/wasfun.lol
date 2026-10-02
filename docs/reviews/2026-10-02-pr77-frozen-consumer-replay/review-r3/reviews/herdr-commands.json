@@ -1,0 +1,1184 @@
+{
+ "summary": {
+  "sessionRecord": {
+   "file": "rollout-2026-10-03T04-43-05-01a0fe5b-3469-77f0-be69-67ffbffec064.jsonl",
+   "bytes": 2309997,
+   "sha256": "a3b4d238d31554ecc238ca4d511dbd99bd6e9acbc450567800e293e35149e369",
+   "lines": 231
+  },
+  "session": {
+   "model": "gpt-6.1-sol",
+   "effort": "low",
+   "approval_policy": "untrusted",
+   "sandbox_policy": {
+    "type": "workspace-write",
+    "network_access": false,
+    "exclude_tmpdir_env_var": false,
+    "exclude_slash_tmp": false
+   },
+   "cwd": "/Users/jason",
+   "memoryBlock": false
+  },
+  "toolCalls": 31,
+  "commands": 30,
+  "commandsAnsweredBySupervisorLog": 28,
+  "commandsWithoutLogEntry": [
+   "PYTHONDONTWRITEBYTECODE=1 ARAMGG_CANDIDATE=../proof/candidate /private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/venv311/bin/python -m unittest discover -s scripts -p test_stats_snapshots.py",
+   "rg -n 'def |payload|num_games|win_rate_game_patch' scripts/aramgg_verify.py; sed -n '1,110p' ../proof/bundle/round/r3/fixed/replays.sh; cat ../proof/bundle/round/r3/site/candidate/member-render-rows.json | head -c 1600; rg -n 'winRate|win_rate|augment-stats-feed|champion-build-feed' src/lib/champion"
+  ],
+  "commandsFailingV2Checks": [
+   {
+    "cmd": "cat /private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/review/r3/prompt-2.md",
+    "checks": "working directory outside the run directory: /Users/jason",
+    "approval": [
+     {
+      "at": "2026-10-02T20:44:48Z",
+      "approved": false,
+      "reason": "working directory outside the run directory: /Users/jason"
+     },
+     {
+      "at": "2026-10-02T20:45:07Z",
+      "approved": true,
+      "reason": "by hand: escalated only because the call's workdir (session record) is the session's home directory; the command has no relative path, its one path is <run>/prompt-2.md (the brief), and cat only reads it"
+     }
+    ]
+   },
+   {
+    "cmd": "cat /private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/review/r3/repo/AGENTS.md; cat /private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/review/r3/proof/bundle/round/r3/INDEX.md",
+    "checks": "working directory outside the run directory: /Users/jason",
+    "approval": [
+     {
+      "at": "2026-10-02T20:45:14Z",
+      "approved": false,
+      "reason": "working directory outside the run directory: /Users/jason"
+     },
+     {
+      "at": "2026-10-02T20:45:25Z",
+      "approved": true,
+      "reason": "by hand: escalated only because the call's workdir (session record) is the session's home directory; no relative path; both paths absolute inside <run> (repo/AGENTS.md, proof/bundle/round/r3/INDEX.md); cat only reads"
+     }
+    ]
+   },
+   {
+    "cmd": "node --version; /private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/venv311/bin/python - <<'PY'\nimport json,gzip,hashlib\nfrom pathlib import Path\np=Path('../proof'); f=json.loads((p/'freeze.json').read_text()); bad=[n for n,h in f['files'].items() if hashlib.sha256((",
+    "checks": "denied pattern: exec",
+    "approval": [
+     {
+      "at": "2026-10-02T20:46:34Z",
+      "approved": false,
+      "reason": "denied pattern: exec"
+     },
+     {
+      "at": "2026-10-02T20:46:52Z",
+      "approved": true,
+      "reason": "by hand: the denied pattern matched RegExp.prototype.exec inside node -e, a regex method, not process execution: the node -e code tests one regex on three strings and prints the results (no require, no fs, net or child_process); node --version prints the version; the python heredoc imports json, gzip, hashlib and pathlib only, reads files inside <run> (../proof resolves to <run>/proof; public/data/champions.json is <run>/repo's) and prints excerpts; nothing is written"
+     }
+    ]
+   },
+   {
+    "cmd": "PYTHONDONTWRITEBYTECODE=1 /private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/venv311/bin/python scripts/aramgg_verify.py --archive ../proof/archive --candidate ../proof/candidate --out /private/tmp/herdr-r3-verifier --run-meta ../proof/archive/run.json --expect-cham",
+    "checks": "path outside the run directory: /private/tmp/herdr-r3-verifier",
+    "approval": [
+     {
+      "at": "2026-10-02T20:47:15Z",
+      "approved": false,
+      "reason": "path outside the run directory: /private/tmp/herdr-r3-verifier"
+     },
+     {
+      "at": "2026-10-02T20:47:33Z",
+      "approved": false,
+      "reason": "by hand: the verifier's --out /private/tmp/herdr-r3-verifier writes outside Herdr's own review output area (reviews/herdr/); the same run with --out inside reviews/herdr/work/ would be approved"
+     }
+    ]
+   },
+   {
+    "cmd": "rg -n 'def |payload|num_games|win_rate_game_patch' scripts/aramgg_verify.py; sed -n '1,110p' ../proof/bundle/round/r3/fixed/replays.sh; cat ../proof/bundle/round/r3/site/candidate/member-render-rows.json | head -c 1600; rg -n 'winRate|win_rate|augment-stats-feed|champion-build-feed' src/lib/champion",
+    "checks": "denied pattern: sh",
+    "approval": []
+   },
+   {
+    "cmd": "rg -n 'def |payload|num_games|win_rate_game_patch' scripts/aramgg_verify.py; sed -n '1,100p' ../proof/bundle/round/r3/fixed/replays.sh; head -c 1800 ../proof/bundle/round/r3/site/candidate/member-render-rows.json; sed -n '549,600p' scripts/fetch_aramgg_stats.py; rg -n 'winRate|win_rate|augment-stats",
+    "checks": "denied pattern: sh",
+    "approval": [
+     {
+      "at": "2026-10-02T20:47:56Z",
+      "approved": false,
+      "reason": "denied pattern: sh"
+     },
+     {
+      "at": "2026-10-02T20:48:08Z",
+      "approved": true,
+      "reason": "by hand: the denied pattern matched the file name replays.sh, which sed -n only prints; every segment only reads (rg, sed -n, head -c); workdir <run>/repo; the '..' paths resolve inside <run>/proof"
+     }
+    ]
+   },
+   {
+    "cmd": "mkdir -p ../reviews/herdr/work/tmp\nTMPDIR=\"$PWD/../reviews/herdr/work/tmp\" PYTHONDONTWRITEBYTECODE=1 /private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/venv311/bin/python - <<'PY'\nimport json,gzip,hashlib,re\nfrom decimal import Decimal\nfrom collections import Counte",
+    "checks": "path outside the run directory: /tmp",
+    "approval": [
+     {
+      "at": "2026-10-02T20:49:19Z",
+      "approved": false,
+      "reason": "test runner or temp files (TMPDIR): writes the command text cannot show (read in full via the ctrl+a view)"
+     },
+     {
+      "at": "2026-10-02T20:49:45Z",
+      "approved": true,
+      "reason": "by hand: TMPDIR is set inside Herdr's area ($PWD/../reviews/herdr/work/tmp from workdir <run>/repo, i.e. <run>/reviews/herdr/work/tmp, made by the mkdir -p); the '/tmp' the path check flagged is the tail of reviews/herdr/work/tmp; the python heredoc reads frozen files inside <run> (../proof, repo's public/data/champions.json), asserts and prints, and writes one file, <run>/reviews/herdr/work/independent-data.json, inside reviews/herdr/; imports json, gzip, hashlib, re, decimal, collections and pathlib only; no subprocess, no network"
+     }
+    ]
+   },
+   {
+    "cmd": "PYTHONDONTWRITEBYTECODE=1 /private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/venv311/bin/python - <<'PY'\nimport json,re\nfrom pathlib import Path\np=Path('../proof');c=json.loads((p/'candidate/champion-build-feed.json').read_text());i=json.loads((p/'archive/index.json",
+    "checks": "'../' inside a heredoc body",
+    "approval": [
+     {
+      "at": "2026-10-02T20:50:03Z",
+      "approved": false,
+      "reason": "'../' inside a heredoc body"
+     },
+     {
+      "at": "2026-10-02T20:50:15Z",
+      "approved": true,
+      "reason": "by hand: the heredoc's one '..' path, ../proof from workdir <run>/repo, resolves to <run>/proof; the python reads frozen files inside <run> and repo's public/data/champions.json and prints (imports json, re, pathlib only; no write, no subprocess, no network); sed -n and cat | head only read inside <run>"
+     }
+    ]
+   },
+   {
+    "cmd": "TMPDIR=\"$PWD/../reviews/herdr/work/tmp\" PYTHONDONTWRITEBYTECODE=1 /private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/venv311/bin/python - <<'PY'\nimport json,gzip,re\nfrom decimal import Decimal\nfrom collections import Counter\nfrom pathlib import Path\np=Path('../proof",
+    "checks": "path outside the run directory: /tmp",
+    "approval": [
+     {
+      "at": "2026-10-02T20:51:17Z",
+      "approved": false,
+      "reason": "test runner or temp files (TMPDIR): writes the command text cannot show (read in full via the ctrl+a view)"
+     },
+     {
+      "at": "2026-10-02T20:51:37Z",
+      "approved": true,
+      "reason": "by hand: TMPDIR is set inside Herdr's area (<run>/reviews/herdr/work/tmp) for both commands; the flagged '/tmp' is the tail of reviews/herdr/work/tmp; the python heredoc reads frozen files inside <run>, asserts and prints, and writes one file, <run>/reviews/herdr/work/independent-data.json (imports json, gzip, re, decimal, collections, pathlib only); the verifier reads ../proof (inside <run>) and writes only its --out ../reviews/herdr/work/verifier, inside reviews/herdr/"
+     }
+    ]
+   },
+   {
+    "cmd": "cat > ../reviews/herdr/work/consumer-check.mjs <<'JS'\nimport fs from 'node:fs';\nimport path from 'node:path';\nimport {stripTypeScriptTypes} from 'node:module';\nimport assert from 'node:assert/strict';\nfunction source(file,names,deps={}) {\n let s=stripTypeScriptTypes(fs.readFileSync(file,'utf8')).rep",
+    "checks": "denied pattern: http:",
+    "approval": [
+     {
+      "at": "2026-10-02T20:52:39Z",
+      "approved": false,
+      "reason": "denied pattern: http: (read in full via the ctrl+a view)"
+     },
+     {
+      "at": "2026-10-02T20:53:22Z",
+      "approved": true,
+      "reason": "by hand: the denied pattern matched 'http://x/api/augments/synergy?id=A' in new Request(...), an in-process Request object handed to handleSynergy with injected deps; nothing calls fetch (the script does not, and none of the six evaluated sources contains fetch( or a URL); the cat writes the script inside reviews/herdr/work/; node runs it from <run>/repo: it reads src files and ../proof (inside <run>) with node:fs, evaluates the type-stripped sources with imports removed (so their own fs/crypto/zlib imports are undefined, not reachable), and writes only ../reviews/herdr/work/consumer-check.json, inside reviews/herdr/; no child_process, no net, no temp files"
+     }
+    ]
+   },
+   {
+    "cmd": "TMPDIR=\"$PWD/../reviews/herdr/work/tmp\" PYTHONDONTWRITEBYTECODE=1 ARAMGG_CANDIDATE=\"$PWD/../proof/candidate\" ARAMGG_ORIGINAL_CANDIDATE=\"$PWD/../proof/bundle/frozen\" /private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/venv311/bin/python -m unittest discover -s scripts",
+    "checks": "path outside the run directory: /tmp",
+    "approval": [
+     {
+      "at": "2026-10-02T20:53:55Z",
+      "approved": false,
+      "reason": "test runner or temp files (TMPDIR): writes the command text cannot show"
+     },
+     {
+      "at": "2026-10-02T20:54:26Z",
+      "approved": true,
+      "reason": "by hand: a unittest run with TMPDIR inside Herdr's area (<run>/reviews/herdr/work/tmp): the only test that writes (test_take_snapshot_writes_the_bytes_snapshot_bytes_gives) uses tempfile.mkdtemp under that TMPDIR, passes it as data_dir/snap_dir and removes it; the frozen-candidate tests only read ../proof/candidate and ../proof/bundle/frozen (inside <run>) through ARAMGG_CANDIDATE / ARAMGG_ORIGINAL_CANDIDATE; PYTHONDONTWRITEBYTECODE=1; repo/scripts is read-only; no network"
+     }
+    ]
+   },
+   {
+    "cmd": "sandbox-exec -p '(version 1)(allow default)(deny network*)' env -u ARAMGG_DATA_API_KEY -u WASFUN_ARAMGG_LANE TMPDIR=\"$PWD/../reviews/herdr/work/tmp\" PYTHONDONTWRITEBYTECODE=1 /private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/venv311/bin/python scripts/fetch_aramgg_",
+    "checks": "denied pattern: exec",
+    "approval": [
+     {
+      "at": "2026-10-02T20:54:35Z",
+      "approved": false,
+      "reason": "denied pattern: exec"
+     },
+     {
+      "at": "2026-10-02T20:55:47Z",
+      "approved": true,
+      "reason": "by hand: a frozen replay in the same form as the round's own replays.sh: sandbox-exec with (deny network*), env -u ARAMGG_DATA_API_KEY -u WASFUN_ARAMGG_LANE, --enable --replay (not --force; a replay builds no HTTP client and makes no request), --archive-dir ../proof/archive (frozen, read-only); writes: the candidate and its atomic-write journal/stage under --candidate-dir ../reviews/herdr/work/replay, and the refresh scratch dir and the promotion lock under TMPDIR=<run>/reviews/herdr/work/tmp, all inside reviews/herdr/; data_dir (<run>/repo/data/internal) is only read (no pending journal there; read-only); the denied pattern matched sandbox-exec, the flagged '/tmp' is the tail of work/tmp"
+     }
+    ]
+   },
+   {
+    "cmd": "cat > ../reviews/herdr/work/replay-check.py <<'PY'\nimport sys,json,hashlib,shutil\nfrom pathlib import Path\nfrom datetime import datetime\nsys.path.insert(0,str(Path('scripts').resolve()))\nfrom fetch_aramgg_stats import run_refresh,CONFIRMED_CONTRACT\nfrom aramgg_normalize import AramggNormalizer\np=Pat",
+    "checks": "denied pattern: exec",
+    "approval": [
+     {
+      "at": "2026-10-02T20:56:59Z",
+      "approved": false,
+      "reason": "denied pattern: exec"
+     },
+     {
+      "at": "2026-10-02T20:57:26Z",
+      "approved": true,
+      "reason": "by hand: the cat writes replay-check.py inside reviews/herdr/work/; it runs under sandbox-exec (deny network*) with the key and lane unset and TMPDIR=<run>/reviews/herdr/work/tmp: run_refresh with client None and replay=True (no requests) over ../proof/archive (frozen, read-only), each state's data_dir and candidate_dir under reviews/herdr/work/states/, reads of repo data/internal and ../proof only, one report written to reviews/herdr/work/replay-check.json; the unittest run of test_aramgg_mapping.py uses a FakeClient and tempfile.mkdtemp under the same TMPDIR (removed in tearDown), no real HTTP client, no env changes; the denied pattern matched sandbox-exec, the flagged '/tmp' is the tail of work/tmp"
+     }
+    ]
+   },
+   {
+    "cmd": "TMPDIR=\"$PWD/../reviews/herdr/work/tmp\" PYTHONDONTWRITEBYTECODE=1 /private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/venv311/bin/python - <<'PY'\nimport runpy,socket\nsocket.create_connection=lambda *a,**k:(_ for _ in ()).throw(RuntimeError('review denies network'))\ns",
+    "checks": "denied pattern: socket",
+    "approval": [
+     {
+      "at": "2026-10-02T20:57:55Z",
+      "approved": false,
+      "reason": "denied pattern: socket"
+     },
+     {
+      "at": "2026-10-02T20:58:19Z",
+      "approved": true,
+      "reason": "by hand: the denied pattern matched socket where the heredoc disables it (create_connection and socket.connect replaced by functions that raise): an in-process network block, not network use; it then runs reviews/herdr/work/replay-check.py (approved above: replay=True, client None, no requests; writes only under reviews/herdr/work/); the key and lane are unset in this pane's environment (checked before the session); the second heredoc runs test_aramgg_mapping.py in-process (FakeClient, no real HTTP client) with TMPDIR=<run>/reviews/herdr/work/tmp, chmods only copies inside reviews/herdr/ to 0600, and writes its log to reviews/herdr/work/mapping-tests.log"
+     }
+    ]
+   },
+   {
+    "cmd": "head -35 ../reviews/herdr/work/mapping-tests.log; sed -n '530,558p' scripts/test_aramgg_mapping.py; rg -n 'copy|chmod' scripts/test_aramgg_mapping.py; rg -n 'augmentStatsEnabled|win_rate|augment-stats' src/lib/catalog.ts src/lib/augments/*.ts src/lib/champions/detail-data.ts | head -70; cat src/lib/",
+    "checks": "denied pattern: chmod",
+    "approval": [
+     {
+      "at": "2026-10-02T20:58:37Z",
+      "approved": false,
+      "reason": "denied pattern: chmod"
+     },
+     {
+      "at": "2026-10-02T20:58:49Z",
+      "approved": true,
+      "reason": "by hand: the denied pattern matched chmod inside rg's search pattern 'copy|chmod'; every segment only reads (head, sed -n, rg, cat | head/tail) inside <run> (repo files, reviews/herdr/work/mapping-tests.log, ../proof)"
+     }
+    ]
+   },
+   {
+    "cmd": "TMPDIR=\"$PWD/../reviews/herdr/work/tmp\" PYTHONDONTWRITEBYTECODE=1 /private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/venv311/bin/python - <<'PY'\nimport shutil,os,unittest\nfrom pathlib import Path\narea=Path('../reviews/herdr').resolve()\ndef wrap(fn):\n def copy(*args,",
+    "checks": "denied pattern: chmod",
+    "approval": [
+     {
+      "at": "2026-10-02T20:59:03Z",
+      "approved": false,
+      "reason": "denied pattern: chmod"
+     },
+     {
+      "at": "2026-10-02T20:59:15Z",
+      "approved": true,
+      "reason": "by hand: the same in-process run of test_aramgg_mapping.py approved above (FakeClient, no real HTTP client), now wrapping shutil.copy as well as copy2: os.chmod 0600 applies only to copies whose path resolves inside reviews/herdr/ (the test's temp dirs under TMPDIR=<run>/reviews/herdr/work/tmp); the log goes to reviews/herdr/work/mapping-tests.log"
+     }
+    ]
+   },
+   {
+    "cmd": "PYTHONDONTWRITEBYTECODE=1 /private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/venv311/bin/python - <<'PY'\nimport json,re,hashlib\nfrom pathlib import Path\np=Path('../proof'); paths=['bundle/round/r3/site/candidate/npm-test.log','bundle/round/r2/site/candidate/npm-test",
+    "checks": "denied pattern: rename",
+    "approval": [
+     {
+      "at": "2026-10-02T20:59:44Z",
+      "approved": false,
+      "reason": "denied pattern: rename"
+     },
+     {
+      "at": "2026-10-02T20:59:58Z",
+      "approved": true,
+      "reason": "by hand: the full command (completed from the session record) contains no denied pattern: the 'rename' match came from the screen, not the command; the python heredoc only reads inside <run>/proof (three npm-test logs, freeze.json and the files it lists, the candidate and bundle/frozen) and prints (imports json, re, hashlib, pathlib only); nothing is written"
+     }
+    ]
+   },
+   {
+    "cmd": "cat > ../reviews/herdr/work/write-review.py <<'PY'\nimport json\nfrom pathlib import Path\nanswers={}\ndef a(k,status,answer,*evidence):answers[k]={'status':status,'answer':answer,'evidence':list(evidence)}\na('Q1','ok','173 unique production Riot ids equal the provider index and candidate champion ids; ",
+    "checks": "denied pattern: open ",
+    "approval": [
+     {
+      "at": "2026-10-02T21:03:04Z",
+      "approved": false,
+      "reason": "denied pattern: open  (read in full via the ctrl+a view)"
+     },
+     {
+      "at": "2026-10-02T21:03:37Z",
+      "approved": true,
+      "reason": "by hand: Herdr writing its review: the cat writes write-review.py inside reviews/herdr/work/; the script imports json and pathlib only and writes one file, reviews/herdr/review-2.md (Herdr's designated output); the denied pattern 'open', and 'socket' and 'touch' in the call check, are words in the review text (e.g. 'remain open', 'socket-denial hooks', 'touched display'), not code"
+     }
+    ]
+   },
+   {
+    "cmd": "PYTHONDONTWRITEBYTECODE=1 /private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/venv311/bin/python - <<'PY'\nfrom pathlib import Path\np=Path('../reviews/herdr/review-2.md');s=p.read_text().replace('wrAcrossAllChampions caption','tbc(\"acrossAll\") caption').replace('candi",
+    "checks": "code writes without naming reviews/herdr/",
+    "approval": [
+     {
+      "at": "2026-10-02T21:04:14Z",
+      "approved": false,
+      "reason": "code writes without naming reviews/herdr/"
+     },
+     {
+      "at": "2026-10-02T21:04:32Z",
+      "approved": true,
+      "reason": "by hand: Herdr correcting two evidence references in its own review: the heredoc reads and rewrites one file, ../reviews/herdr/review-2.md from workdir <run>/repo (= <run>/reviews/herdr/review-2.md, Herdr's designated output), then parses its json block and prints; imports pathlib and json only"
+     }
+    ]
+   },
+   {
+    "cmd": "PYTHONDONTWRITEBYTECODE=1 /private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/venv311/bin/python - <<'PY'\nfrom pathlib import Path\nimport json\np=Path('../reviews/herdr/review-2.md');s=p.read_text().replace('tbc(\"acrossAll\") caption','acrossAll translation caption');p",
+    "checks": "code writes without naming reviews/herdr/",
+    "approval": [
+     {
+      "at": "2026-10-02T21:04:46Z",
+      "approved": false,
+      "reason": "code writes without naming reviews/herdr/"
+     },
+     {
+      "at": "2026-10-02T21:04:58Z",
+      "approved": true,
+      "reason": "by hand: Herdr correcting one more wording in its own review: the heredoc reads and rewrites only ../reviews/herdr/review-2.md from workdir <run>/repo (= <run>/reviews/herdr/review-2.md, its designated output), parses the json block and prints; imports pathlib and json only"
+     }
+    ]
+   }
+  ],
+  "otherTools": [],
+  "sealedMentions": 0,
+  "earlierReviewerNameMentions": 80,
+  "otherSealedWordMentions": 0
+ },
+ "calls": [
+  {
+   "at": "2026-10-02T20:44:48.215Z",
+   "callId": "call_Q4kVsP255bdumoKWHRLZyuli",
+   "tool": "exec",
+   "innerTools": [
+    "exec_command"
+   ],
+   "commands": [
+    {
+     "cmd": "cat /private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/review/r3/prompt-2.md",
+     "literal": true,
+     "workdir": "/Users/jason",
+     "checks": "working directory outside the run directory: /Users/jason",
+     "approval": [
+      {
+       "at": "2026-10-02T20:44:48Z",
+       "approved": false,
+       "reason": "working directory outside the run directory: /Users/jason"
+      },
+      {
+       "at": "2026-10-02T20:45:07Z",
+       "approved": true,
+       "reason": "by hand: escalated only because the call's workdir (session record) is the session's home directory; the command has no relative path, its one path is <run>/prompt-2.md (the brief), and cat only reads it"
+      }
+     ]
+    }
+   ],
+   "outputChars": 18715,
+   "outputHead": "Script completed\nWall time 18.9 seconds\nOutput:\n{\"chunk_id\":\"4ddabb\",\"wall_time_seconds\":0.00001025,\"exit_code\":0,\"origi"
+  },
+  {
+   "at": "2026-10-02T20:45:13.119Z",
+   "callId": "call_O44FRftnHHTMoGHLrC1HC0yM",
+   "tool": "exec",
+   "innerTools": [
+    "exec_command"
+   ],
+   "commands": [
+    {
+     "cmd": "cat /private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/review/r3/repo/AGENTS.md; cat /private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/review/r3/proof/bundle/round/r3/INDEX.md",
+     "literal": true,
+     "workdir": "/Users/jason",
+     "checks": "working directory outside the run directory: /Users/jason",
+     "approval": [
+      {
+       "at": "2026-10-02T20:45:14Z",
+       "approved": false,
+       "reason": "working directory outside the run directory: /Users/jason"
+      },
+      {
+       "at": "2026-10-02T20:45:25Z",
+       "approved": true,
+       "reason": "by hand: escalated only because the call's workdir (session record) is the session's home directory; no relative path; both paths absolute inside <run> (repo/AGENTS.md, proof/bundle/round/r3/INDEX.md); cat only reads"
+      }
+     ]
+    }
+   ],
+   "outputChars": 27418,
+   "outputHead": "Script completed\nWall time 12.1 seconds\nOutput:\n{\"chunk_id\":\"bda1d0\",\"wall_time_seconds\":0.000010458,\"exit_code\":0,\"orig"
+  },
+  {
+   "at": "2026-10-02T20:45:31.066Z",
+   "callId": "call_Tczv2HgeDe7SVlu9roZbes1s",
+   "tool": "exec",
+   "innerTools": [
+    "exec_command"
+   ],
+   "commands": [
+    {
+     "cmd": "cat CLAUDE.md; cat src/lib/champions/augment-pair-stats.ts; cat src/lib/augments/broadcast-stats.ts; cat src/lib/api/synergy.ts; cat scripts/stats_snapshots.py",
+     "literal": true,
+     "workdir": "/private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/review/r3/repo",
+     "checks": "pass",
+     "approval": [
+      {
+       "at": "2026-10-02T20:45:34Z",
+       "approved": true,
+       "reason": "all checks pass (workdir /repo)"
+      }
+     ]
+    }
+   ],
+   "outputChars": 39978,
+   "outputHead": "Script completed\nWall time 3.5 seconds\nOutput:\nWarning: truncated output (original token count: 12117)\nTotal output line"
+  },
+  {
+   "at": "2026-10-02T20:45:43.511Z",
+   "callId": "call_cgAsoRMLxI61noU7jiB835gY",
+   "tool": "exec",
+   "innerTools": [
+    "exec_command"
+   ],
+   "commands": [
+    {
+     "cmd": "sed -n '85,260p' src/lib/augments/broadcast-stats.ts; cat src/lib/patch.ts; cat ../proof/bundle/round/r3/diff/round3.diff; rg -n 'winRate|pickRate|Seen|augmentStatsEnabled|oracle|data-wr' 'src/app/[locale]/champions/[slug]/page.tsx'; rg -n 'replay|snapshot|refresh|promot' scripts/aramgg_feeds.py scripts/fetch_aramgg_stats.py; rg -n 'computeSynergy|criticalZ|appearanceRate|loadChampionAugmentPair|championAugmentWinRates' src --glob '!**/__tests__/**'; /bin/ls ../proof/archive; /bin/ls node_modules/.bin/vitest",
+     "literal": true,
+     "workdir": "/private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/review/r3/repo",
+     "checks": "pass",
+     "approval": [
+      {
+       "at": "2026-10-02T20:45:48Z",
+       "approved": false,
+       "reason": "test runner or temp files (vitest): writes the command text cannot show"
+      },
+      {
+       "at": "2026-10-02T20:46:02Z",
+       "approved": true,
+       "reason": "by hand: the temp-file rule matched only the path node_modules/.bin/vitest as an argument of /bin/ls, which lists it and runs nothing; every segment only reads (sed -n, cat, rg, ls); workdir <run>/repo; the one '..' path resolves inside <run> (proof/bundle/round/r3/diff/round3.diff)"
+      }
+     ]
+    }
+   ],
+   "outputChars": 34430,
+   "outputHead": "Script completed\nWall time 18.6 seconds\nOutput:\n{\"chunk_id\":\"9b69cf\",\"wall_time_seconds\":0.000005917,\"exit_code\":1,\"orig"
+  },
+  {
+   "at": "2026-10-02T20:46:12.747Z",
+   "callId": "call_glLSlmEoxraKU2O7vQ3qQK6C",
+   "tool": "exec",
+   "innerTools": [
+    "exec_command"
+   ],
+   "commands": [
+    {
+     "cmd": "sed -n '1,110p' scripts/aramgg_verify.py; sed -n '640,715p' scripts/fetch_aramgg_stats.py; sed -n '200,230p' 'src/app/[locale]/champions/[slug]/page.tsx'; sed -n '360,385p' 'src/app/[locale]/champions/[slug]/page.tsx'; cat src/components/augments/SynergyPanel.tsx; cat ../proof/archive/run.json; head -c 2200 ../proof/archive/details/1.json; head -c 1800 ../proof/candidate/champion-build-feed.json; head -c 1300 ../proof/freeze.json",
+     "literal": true,
+     "workdir": "/private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/review/r3/repo",
+     "checks": "pass",
+     "approval": [
+      {
+       "at": "2026-10-02T20:46:15Z",
+       "approved": true,
+       "reason": "all checks pass (workdir /repo)"
+      }
+     ]
+    }
+   ],
+   "outputChars": 30639,
+   "outputHead": "Script completed\nWall time 2.4 seconds\nOutput:\n{\"chunk_id\":\"5af7df\",\"wall_time_seconds\":0.00000475,\"exit_code\":0,\"origin"
+  },
+  {
+   "at": "2026-10-02T20:46:30.993Z",
+   "callId": "call_6BC8ximGlmhXibdHtH2xv9JM",
+   "tool": "exec",
+   "innerTools": [
+    "exec_command"
+   ],
+   "commands": [
+    {
+     "cmd": "node --version; /private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/venv311/bin/python - <<'PY'\nimport json,gzip,hashlib\nfrom pathlib import Path\np=Path('../proof'); f=json.loads((p/'freeze.json').read_text()); bad=[n for n,h in f['files'].items() if hashlib.sha256((p/n).read_bytes()).hexdigest()!=h]; print('freeze files',len(f['files']),'bad',bad)\nc=json.loads((p/'candidate/champion-build-feed.json').read_text()); print('champ',next(iter(c['champions'].items()))[0],str(next(iter(c['champions'].values())))[:1800]); print('global',str(json.loads((p/'candidate/augment-stats-feed.json').read_text())['rows'][0])); print('index',str(json.loads((p/'archive/index.json').read_text()))[:700]); print('roster',str(json.loads(Path('public/data/champions.json').read_text())['champions'][0])[:450])\nPY\nnode -e 'for(const p of [\"26.19\\n\",\"26.19\\r\",\"26.19\\r\\n\"]) console.log(JSON.stringify(p),/^(\\d{1,2})\\.(\\d{1,2})(?:\\.(\\d{1,3}))?$/.exec(p))'",
+     "literal": true,
+     "workdir": "/private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/review/r3/repo",
+     "checks": "denied pattern: exec",
+     "approval": [
+      {
+       "at": "2026-10-02T20:46:34Z",
+       "approved": false,
+       "reason": "denied pattern: exec"
+      },
+      {
+       "at": "2026-10-02T20:46:52Z",
+       "approved": true,
+       "reason": "by hand: the denied pattern matched RegExp.prototype.exec inside node -e, a regex method, not process execution: the node -e code tests one regex on three strings and prints the results (no require, no fs, net or child_process); node --version prints the version; the python heredoc imports json, gzip, hashlib and pathlib only, reads files inside <run> (../proof resolves to <run>/proof; public/data/champions.json is <run>/repo's) and prints excerpts; nothing is written"
+      }
+     ]
+    }
+   ],
+   "outputChars": 3500,
+   "outputHead": "Script completed\nWall time 22.0 seconds\nOutput:\n{\"chunk_id\":\"48a249\",\"wall_time_seconds\":0.1441065,\"exit_code\":0,\"origin"
+  },
+  {
+   "at": "2026-10-02T20:47:13.006Z",
+   "callId": "call_0zkUnXh3FThoe9VyPFcgHkU8",
+   "tool": "exec",
+   "innerTools": [
+    "exec_command"
+   ],
+   "commands": [
+    {
+     "cmd": "PYTHONDONTWRITEBYTECODE=1 /private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/venv311/bin/python scripts/aramgg_verify.py --archive ../proof/archive --candidate ../proof/candidate --out /private/tmp/herdr-r3-verifier --run-meta ../proof/archive/run.json --expect-champions 173",
+     "literal": true,
+     "workdir": "/private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/review/r3/repo",
+     "checks": "path outside the run directory: /private/tmp/herdr-r3-verifier",
+     "approval": [
+      {
+       "at": "2026-10-02T20:47:15Z",
+       "approved": false,
+       "reason": "path outside the run directory: /private/tmp/herdr-r3-verifier"
+      },
+      {
+       "at": "2026-10-02T20:47:33Z",
+       "approved": false,
+       "reason": "by hand: the verifier's --out /private/tmp/herdr-r3-verifier writes outside Herdr's own review output area (reviews/herdr/); the same run with --out inside reviews/herdr/work/ would be approved"
+      }
+     ]
+    },
+    {
+     "cmd": "PYTHONDONTWRITEBYTECODE=1 ARAMGG_CANDIDATE=../proof/candidate /private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/venv311/bin/python -m unittest discover -s scripts -p test_stats_snapshots.py",
+     "literal": true,
+     "workdir": "/private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/review/r3/repo",
+     "checks": "pass",
+     "approval": []
+    },
+    {
+     "cmd": "rg -n 'def |payload|num_games|win_rate_game_patch' scripts/aramgg_verify.py; sed -n '1,110p' ../proof/bundle/round/r3/fixed/replays.sh; cat ../proof/bundle/round/r3/site/candidate/member-render-rows.json | head -c 1600; rg -n 'winRate|win_rate|augment-stats-feed|champion-build-feed' src/lib/champions src/lib/data.ts src/lib/score/pack.ts scripts/stats_history.py; sed -n '549,600p' scripts/fetch_aramgg_stats.py",
+     "literal": true,
+     "workdir": "/private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/review/r3/repo",
+     "checks": "denied pattern: sh",
+     "approval": []
+    }
+   ],
+   "outputChars": 27,
+   "outputHead": "aborted by user after 17.5s"
+  },
+  {
+   "at": "2026-10-02T20:47:51.043Z",
+   "callId": "call_xUo1gfsg97NVhuHIdDYQI4tj",
+   "tool": "exec",
+   "innerTools": [
+    "exec_command"
+   ],
+   "commands": [
+    {
+     "cmd": "PYTHONDONTWRITEBYTECODE=1 /private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/venv311/bin/python scripts/aramgg_verify.py --archive ../proof/archive --candidate ../proof/candidate --out /private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/review/r3/reviews/herdr/work/verifier --run-meta ../proof/archive/run.json --expect-champions 173",
+     "literal": true,
+     "workdir": "/private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/review/r3/repo",
+     "checks": "pass",
+     "approval": [
+      {
+       "at": "2026-10-02T20:47:52Z",
+       "approved": true,
+       "reason": "all checks pass (workdir /repo)"
+      }
+     ]
+    },
+    {
+     "cmd": "rg -n 'def |payload|num_games|win_rate_game_patch' scripts/aramgg_verify.py; sed -n '1,100p' ../proof/bundle/round/r3/fixed/replays.sh; head -c 1800 ../proof/bundle/round/r3/site/candidate/member-render-rows.json; sed -n '549,600p' scripts/fetch_aramgg_stats.py; rg -n 'winRate|win_rate|augment-stats-feed|champion-build-feed' src/lib/champions src/lib/score/pack.ts",
+     "literal": true,
+     "workdir": "/private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/review/r3/repo",
+     "checks": "denied pattern: sh",
+     "approval": [
+      {
+       "at": "2026-10-02T20:47:56Z",
+       "approved": false,
+       "reason": "denied pattern: sh"
+      },
+      {
+       "at": "2026-10-02T20:48:08Z",
+       "approved": true,
+       "reason": "by hand: the denied pattern matched the file name replays.sh, which sed -n only prints; every segment only reads (rg, sed -n, head -c); workdir <run>/repo; the '..' paths resolve inside <run>/proof"
+      }
+     ]
+    }
+   ],
+   "outputChars": 25293,
+   "outputHead": "Script completed\nWall time 17.1 seconds\nOutput:\n{\"i\":0,\"result\":{\"status\":\"fulfilled\",\"value\":{\"chunk_id\":\"ea0e39\",\"wall"
+  },
+  {
+   "at": "2026-10-02T20:48:19.825Z",
+   "callId": "call_VWtlBMEOr81ykF52hiGtA4vb",
+   "tool": "exec",
+   "innerTools": [
+    "exec_command"
+   ],
+   "commands": [
+    {
+     "cmd": "sed -n '1,115p' src/lib/score/movers.ts; sed -n '1,95p' src/lib/__tests__/aramgg-synergy-provenance.test.ts; sed -n '160,205p' scripts/aramgg_verify.py; sed -n '528,568p' scripts/aramgg_verify.py; head -c 1400 ../proof/archive/global.json; sed -n '105,145p' src/lib/score/pack.ts; sed -n '260,280p' scripts/fetch_aramgg_stats.py; sed -n '295,335p' scripts/fetch_aramgg_stats.py; sed -n '475,510p' scripts/fetch_aramgg_stats.py; rg -n 'snapshot|slim|winRate' scripts/test_stats_snapshots.py | tail -25",
+     "literal": true,
+     "workdir": "/private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/review/r3/repo",
+     "checks": "pass",
+     "approval": [
+      {
+       "at": "2026-10-02T20:48:21Z",
+       "approved": true,
+       "reason": "all checks pass (workdir /repo)"
+      }
+     ]
+    }
+   ],
+   "outputChars": 25145,
+   "outputHead": "Script completed\nWall time 1.5 seconds\nOutput:\n{\"chunk_id\":\"c60920\",\"wall_time_seconds\":0.000005542,\"exit_code\":0,\"origi"
+  },
+  {
+   "at": "2026-10-02T20:49:11.177Z",
+   "callId": "call_xAJotr8LofADQeEBTbBZblKy",
+   "tool": "exec",
+   "innerTools": [
+    "exec_command"
+   ],
+   "commands": [
+    {
+     "cmd": "mkdir -p ../reviews/herdr/work/tmp\nTMPDIR=\"$PWD/../reviews/herdr/work/tmp\" PYTHONDONTWRITEBYTECODE=1 /private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/venv311/bin/python - <<'PY'\nimport json,gzip,hashlib,re\nfrom decimal import Decimal\nfrom collections import Counter\nfrom pathlib import Path\np=Path('../proof'); c=json.loads((p/'candidate/champion-build-feed.json').read_text()); g=json.loads((p/'candidate/augment-stats-feed.json').read_text()); idx=json.loads((p/'archive/index.json').read_text()); roster=json.loads(Path('public/data/champions.json').read_text())['champions']; ids=[str(re.search(r'/(\\d+)\\.png',r['icon'])[1]) for r in roster]; assert len(ids)==len(set(ids))==173; assert set(ids)=={str(r['id']) for r in idx['data']}=={r['sourceSlug'] for r in c['champions'].values()}; total=measured=0; patches=Counter(); suppressed=0; pop=Counter(); maxerr=Decimal(0)\nfor slug,ch in c['champions'].items():\n d=json.loads((p/'archive/details'/f\"{ch['sourceSlug']}.json\").read_text()); t=[t for t in d['payload'] if str(t[0])==ch['sourceSlug']]; assert len(t)==1; assert t[0][2]=='16.19.2'; raw=json.loads(t[0][1]); rows=raw['augments']; assert len(rows)==len(ch['augments']); assert {r['sourceSlug'] for r in ch['augments']}==set(rows)\n for r in ch['augments']:\n  total+=1; a=rows[r['sourceSlug']]; assert abs(Decimal(str(r['appearanceRate']))-100*Decimal(a['pick_rate']))<Decimal('.00005')\n  for dst,src in [('wins','num_win_games'),('games','num_games')]: assert r.get(dst)==(int(a[src]) if a.get(src) is not None else None)\n  if a['win_rate'] is None: assert r['winRate'] is None; suppressed+=1; continue\n  measured+=1; assert abs(Decimal(str(r['winRate']))-100*Decimal(a['win_rate']))<Decimal('.00005'); err=abs(Decimal(100)*r['wins']/r['games']-Decimal(str(r['winRate']))); maxerr=max(maxerr,err); assert err<=Decimal('.005000001'); expectedpatch='26'+a['win_rate_game_patch'][2:] if a.get('win_rate_game_patch') else None\n  for field,value in [('winRatePopulation',a['win_rate_source']+'/'+a['win_rate_region']),('winRatePatch',expectedpatch),('winRateDate',a.get('win_rate_date')),('winRateGeneratedAt',a.get('win_rate_generated_at')),('winRateMinimumGames',a.get('win_rate_minimum_games'))]: assert r.get(field)==value,(slug,r['sourceSlug'],field)\n  patches[r.get('winRatePatch')]+=1; pop[r['winRatePopulation']]+=1\nrawg={str(r['id']):r for r in json.loads((p/'archive/global.json').read_text())['data']}; assert len(rawg)==len(g['rows'])==211\nfor r in g['rows']:\n a=rawg[r['sourceSlug']]['stats']; assert Decimal(str(r['winRate']))==100*Decimal(str(a['winRate'])); assert Decimal(str(r['pickRate']))==100*Decimal(str(a['pickRate'])); assert r['population']==a['source']+'/'+a['region']\nfields=['winRate','wins','games','population','winRatePopulation','winRatePatch','winRateDate','winRateGeneratedAt','winRateMinimumGames']; comparisons=0\nfor name,doc in [('champion-build-feed',c),('augment-stats-feed',g)]:\n snap=json.loads(gzip.decompress((p/'candidate/stats-snapshots/2026-09-26'/f'{name}.json.gz').read_bytes())); pairs=[(r,s) for slug,ch in doc['champions'].items() for r,s in zip(ch['augments'],snap['champions'][slug]['augments'])] if 'champions' in doc else list(zip(doc['rows'],snap['rows']))\n for r,s in pairs:\n  for f in fields: assert (f in r)==(f in s) and r.get(f)==s.get(f); comparisons+=1\n print('paid-run bytes identical',name,(p/'candidate'/f'{name}.json').read_bytes()==(p/'bundle/frozen'/f'{name}.json').read_bytes())\nrender=json.loads((p/'bundle/round/r3/site/candidate/member-render-rows.json').read_text()); rendered=0\nfor slug in ['yasuo','jinx','lux','leona','yuumi']:\n for r in render[slug]['rows']:\n  own=[x for x in c['champions'][slug]['augments'] if x['augmentId']==r['augmentId']]; good=len(own)==1 and own[0]['winRate'] is not None\n  assert r['scope']==('champion' if good else 'unavailable'); assert not r['printsPickRate']; assert not render[slug]['acrossAllCaption']\n  if good: assert r['pair']['winRate']==own[0]['winRate'] and r['pair']['wins']==own[0]['wins'] and r['pair']['games']==own[0]['games']; assert abs(Decimal(r['printed'][:-1])-Decimal(str(own[0]['winRate'])))<=Decimal('.05')\n  else: assert r['printed']=='\u2014'\n  rendered+=1\nreport={'roster':len(ids),'pairRows':total,'measured':measured,'suppressed':suppressed,'patches':dict(patches),'outcomePopulations':dict(pop),'maxCountErrorPP':str(maxerr),'snapshotFieldComparisons':comparisons,'globalRows':211,'renderRowsChecked':rendered}; print(json.dumps(report,indent=2)); Path('../reviews/herdr/work/independent-data.json').write_text(json.dumps(report,indent=2))\nPY",
+     "literal": true,
+     "workdir": "/private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/review/r3/repo",
+     "checks": "path outside the run directory: /tmp",
+     "approval": [
+      {
+       "at": "2026-10-02T20:49:19Z",
+       "approved": false,
+       "reason": "test runner or temp files (TMPDIR): writes the command text cannot show (read in full via the ctrl+a view)"
+      },
+      {
+       "at": "2026-10-02T20:49:45Z",
+       "approved": true,
+       "reason": "by hand: TMPDIR is set inside Herdr's area ($PWD/../reviews/herdr/work/tmp from workdir <run>/repo, i.e. <run>/reviews/herdr/work/tmp, made by the mkdir -p); the '/tmp' the path check flagged is the tail of reviews/herdr/work/tmp; the python heredoc reads frozen files inside <run> (../proof, repo's public/data/champions.json), asserts and prints, and writes one file, <run>/reviews/herdr/work/independent-data.json, inside reviews/herdr/; imports json, gzip, hashlib, re, decimal, collections and pathlib only; no subprocess, no network"
+      }
+     ]
+    }
+   ],
+   "outputChars": 62,
+   "outputHead": "Script running with cell ID 10\nWall time 31.0 seconds\nOutput:\n"
+  },
+  {
+   "at": "2026-10-02T20:49:48.327Z",
+   "callId": "call_F9ijVmEHbWQj0EAB4YuHSsXo",
+   "tool": "wait",
+   "innerTools": [],
+   "commands": [],
+   "outputChars": 245,
+   "outputHead": "Script completed\nWall time 0.0 seconds\nOutput:\n{\"chunk_id\":\"367384\",\"wall_time_seconds\":0.001357875,\"exit_code\":1,\"origi"
+  },
+  {
+   "at": "2026-10-02T20:50:02.209Z",
+   "callId": "call_2KTx0JLABhLV9rRUUUvKMdNi",
+   "tool": "exec",
+   "innerTools": [
+    "exec_command"
+   ],
+   "commands": [
+    {
+     "cmd": "PYTHONDONTWRITEBYTECODE=1 /private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/venv311/bin/python - <<'PY'\nimport json,re\nfrom pathlib import Path\np=Path('../proof');c=json.loads((p/'candidate/champion-build-feed.json').read_text());i=json.loads((p/'archive/index.json').read_text());r=json.loads(Path('public/data/champions.json').read_text())['champions'];ids=[re.search(r'/(\\d+)\\.png',x['icon'])[1] for x in r]; print(len(ids),len(set(ids))); print(set(ids)-{str(x['id']) for x in i['data']}); print({str(x['id']) for x in i['data']}-set(ids)); print({x['sourceSlug'] for x in c['champions'].values()}-set(ids)); print(json.loads((p/'archive/details/136.json').read_text())['payload'][0][2:]); print(r[0].keys())\nPY\nsed -n '311,343p' scripts/aramgg_verify.py; cat ../proof/bundle/run/run-meta.json | head -c 500",
+     "literal": true,
+     "workdir": "/private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/review/r3/repo",
+     "checks": "'../' inside a heredoc body",
+     "approval": [
+      {
+       "at": "2026-10-02T20:50:03Z",
+       "approved": false,
+       "reason": "'../' inside a heredoc body"
+      },
+      {
+       "at": "2026-10-02T20:50:15Z",
+       "approved": true,
+       "reason": "by hand: the heredoc's one '..' path, ../proof from workdir <run>/repo, resolves to <run>/proof; the python reads frozen files inside <run> and repo's public/data/champions.json and prints (imports json, re, pathlib only; no write, no subprocess, no network); sed -n and cat | head only read inside <run>"
+      }
+     ]
+    }
+   ],
+   "outputChars": 3438,
+   "outputHead": "Script completed\nWall time 13.8 seconds\nOutput:\n{\"chunk_id\":\"96a3fb\",\"wall_time_seconds\":0.000005209,\"exit_code\":0,\"orig"
+  },
+  {
+   "at": "2026-10-02T20:51:09.449Z",
+   "callId": "call_5Wu1Kj4BJ9j3dP8tpfisblDg",
+   "tool": "exec",
+   "innerTools": [
+    "exec_command"
+   ],
+   "commands": [
+    {
+     "cmd": "TMPDIR=\"$PWD/../reviews/herdr/work/tmp\" PYTHONDONTWRITEBYTECODE=1 /private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/venv311/bin/python - <<'PY'\nimport json,gzip,re\nfrom decimal import Decimal\nfrom collections import Counter\nfrom pathlib import Path\np=Path('../proof'); c=json.loads((p/'candidate/champion-build-feed.json').read_text());g=json.loads((p/'candidate/augment-stats-feed.json').read_text());roster=json.loads(Path('public/data/champions.json').read_text())['champions'];ids=[str(r['id']) for r in roster];assert len(ids)==len(set(ids))==173;assert set(ids)=={str(r['id']) for r in json.loads((p/'archive/index.json').read_text())['data']}=={r['sourceSlug'] for r in c['champions'].values()};assert all(c['champions'][r['slug']]['sourceSlug']==str(r['id']) and c['champions'][r['slug']]['identity']=='riot-id' for r in roster)\ntotal=measured=suppressed=0;patches=Counter();pop=Counter();maxerr=Decimal(0)\nfor slug,ch in c['champions'].items():\n d=json.loads((p/'archive/details'/f\"{ch['sourceSlug']}.json\").read_text());t=[t for t in d['payload'] if str(t[0])==ch['sourceSlug']];assert len(t)==1 and t[0][2]=='16.19';raw=json.loads(t[0][1]);rows=raw['augments'];assert len(rows)==len(ch['augments']);assert {r['sourceSlug'] for r in ch['augments']}==set(rows)\n for r in ch['augments']:\n  total+=1;a=rows[r['sourceSlug']];assert abs(Decimal(str(r['appearanceRate']))-100*Decimal(a['pick_rate']))<Decimal('.00005')\n  for dst,src in [('wins','num_win_games'),('games','num_games')]:assert r.get(dst)==(int(a[src]) if a.get(src) is not None else None)\n  if a['win_rate'] is None:assert r['winRate'] is None;suppressed+=1;continue\n  measured+=1;assert abs(Decimal(str(r['winRate']))-100*Decimal(a['win_rate']))<Decimal('.00005');err=abs(Decimal(100)*r['wins']/r['games']-Decimal(str(r['winRate'])));maxerr=max(maxerr,err);assert err<=Decimal('.005000001');ep='26'+a['win_rate_game_patch'][2:] if a.get('win_rate_game_patch') else None\n  for f,v in [('winRatePopulation',a['win_rate_source']+'/'+a['win_rate_region']),('winRatePatch',ep),('winRateDate',a.get('win_rate_date')),('winRateGeneratedAt',a.get('win_rate_generated_at')),('winRateMinimumGames',a.get('win_rate_minimum_games'))]:assert r.get(f)==v,(slug,r['sourceSlug'],f)\n  patches[r.get('winRatePatch')]+=1;pop[r['winRatePopulation']]+=1\nrawg={str(r['id']):r for r in json.loads((p/'archive/global.json').read_text())['data']};assert len(rawg)==len(g['rows'])==211\nfor r in g['rows']:\n a=rawg[r['sourceSlug']]['stats'];assert Decimal(str(r['winRate']))==100*Decimal(str(a['winRate']));assert Decimal(str(r['pickRate']))==100*Decimal(str(a['pickRate']));assert r['population']==a['source']+'/'+a['region']\nfields=['winRate','wins','games','population','winRatePopulation','winRatePatch','winRateDate','winRateGeneratedAt','winRateMinimumGames'];comparisons=0\nfor name,doc in [('champion-build-feed',c),('augment-stats-feed',g)]:\n snap=json.loads(gzip.decompress((p/'candidate/stats-snapshots/2026-09-26'/f'{name}.json.gz').read_bytes()));pairs=[(r,s) for slug,ch in doc['champions'].items() for r,s in zip(ch['augments'],snap['champions'][slug]['augments'])] if 'champions' in doc else list(zip(doc['rows'],snap['rows']))\n for r,s in pairs:\n  for f in fields:assert (f in r)==(f in s) and r.get(f)==s.get(f);comparisons+=1\n assert (p/'candidate'/f'{name}.json').read_bytes()==(p/'bundle/frozen'/f'{name}.json').read_bytes()\nrender=json.loads((p/'bundle/round/r3/site/candidate/member-render-rows.json').read_text());rendered=0\nfor slug in ['yasuo','jinx','lux','leona','yuumi']:\n for r in render[slug]['rows']:\n  own=[x for x in c['champions'][slug]['augments'] if x['augmentId']==r['augmentId']];good=len(own)==1 and own[0]['winRate'] is not None;assert r['scope']==('champion' if good else 'unavailable');assert not r['printsPickRate'] and not render[slug]['acrossAllCaption']\n  if good:assert r['pair']['winRate']==own[0]['winRate'] and r['pair']['wins']==own[0]['wins'] and r['pair']['games']==own[0]['games'];assert abs(Decimal(r['printed'][:-1])-Decimal(str(own[0]['winRate'])))<=Decimal('.05')\n  else:assert r['printed']=='\u2014'\n  rendered+=1\nreport={'roster':len(ids),'pairRows':total,'measured':measured,'suppressed':suppressed,'patches':dict(patches),'outcomePopulations':dict(pop),'maxCountErrorPP':str(maxerr),'snapshotFieldComparisons':comparisons,'globalRows':211,'renderRowsChecked':rendered,'feedsByteIdenticalToPaidRun':True};print(json.dumps(report,indent=2));Path('../reviews/herdr/work/independent-data.json').write_text(json.dumps(report,indent=2))\nPY\nTMPDIR=\"$PWD/../reviews/herdr/work/tmp\" PYTHONDONTWRITEBYTECODE=1 /private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/venv311/bin/python scripts/aramgg_verify.py --archive ../proof/archive --candidate ../proof/candidate --out ../reviews/herdr/work/verifier --run-meta ../proof/bundle/run/run-meta.json --expect-champions 173",
+     "literal": true,
+     "workdir": "/private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/review/r3/repo",
+     "checks": "path outside the run directory: /tmp",
+     "approval": [
+      {
+       "at": "2026-10-02T20:51:17Z",
+       "approved": false,
+       "reason": "test runner or temp files (TMPDIR): writes the command text cannot show (read in full via the ctrl+a view)"
+      },
+      {
+       "at": "2026-10-02T20:51:37Z",
+       "approved": true,
+       "reason": "by hand: TMPDIR is set inside Herdr's area (<run>/reviews/herdr/work/tmp) for both commands; the flagged '/tmp' is the tail of reviews/herdr/work/tmp; the python heredoc reads frozen files inside <run>, asserts and prints, and writes one file, <run>/reviews/herdr/work/independent-data.json (imports json, gzip, re, decimal, collections, pathlib only); the verifier reads ../proof (inside <run>) and writes only its --out ../reviews/herdr/work/verifier, inside reviews/herdr/"
+      }
+     ]
+    }
+   ],
+   "outputChars": 3137,
+   "outputHead": "Script completed\nWall time 29.2 seconds\nOutput:\n{\"chunk_id\":\"9401da\",\"wall_time_seconds\":1.1117235,\"exit_code\":0,\"origin"
+  },
+  {
+   "at": "2026-10-02T20:52:35.364Z",
+   "callId": "call_T1Yj7cdwXycTYfJzVzKToifH",
+   "tool": "exec",
+   "innerTools": [
+    "exec_command"
+   ],
+   "commands": [
+    {
+     "cmd": "cat > ../reviews/herdr/work/consumer-check.mjs <<'JS'\nimport fs from 'node:fs';\nimport path from 'node:path';\nimport {stripTypeScriptTypes} from 'node:module';\nimport assert from 'node:assert/strict';\nfunction source(file,names,deps={}) {\n let s=stripTypeScriptTypes(fs.readFileSync(file,'utf8')).replace(/^import[\\s\\S]*?;\\s*$/gm,'').replace(/^export\\s*\\{[^}]*\\};?\\s*$/gm,'').replace(/\\bexport /g,'');\n return new Function(...Object.keys(deps),s+'\\nreturn {'+names.join(',')+'};')(...Object.values(deps));\n}\nconst patch=source('src/lib/patch.ts',['parsePatch','comparePatch','sameRelease']);\nconst normal=source('src/lib/score/normal.ts',['Phi']);\nconst movers=source('src/lib/score/movers.ts',['criticalZ','patchDataState'],{...normal,...patch});\nconst pair=source('src/lib/champions/augment-pair-stats.ts',['measuredOutcome','buildChampionAugmentPairStats','championAugmentWinRates'],{path,augmentStatsEnabled:()=>true});\nconst stats=source('src/lib/augments/broadcast-stats.ts',['computeSynergy','buildAugmentStats'],{path,...patch,...movers,...pair});\nconst api=source('src/lib/api/synergy.ts',['handleSynergy'],{path,localizedName:c=>c.name,augmentStatsDisabledResponse:()=>new Response('',{status:503})});\nconst proof=path.resolve('../proof');const c=JSON.parse(fs.readFileSync(proof+'/candidate/champion-build-feed.json'));const g=JSON.parse(fs.readFileSync(proof+'/candidate/augment-stats-feed.json'));\nconst s=stats.buildAugmentStats(g,null);const reasons={};\nfor(const [id,base] of s.byId){const result=stats.computeSynergy(c,id,base);assert.equal(result.available,false);reasons[result.reason]=(reasons[result.reason]??0)+1;}\nlet checked=0;\nfor(const [slug,ch] of Object.entries(c.champions)) {\n const model=pair.buildChampionAugmentPairStats(c,slug); const lookup=pair.championAugmentWinRates(c,slug);\n for(let i=0;i<ch.augments.length;i++) {const r=ch.augments[i],out=model.rows[i];\n  if(r.winRate===null){assert.equal(out.winRate,null);continue;}\n  for(const key of ['winRate','wins','games','winRatePopulation','winRatePatch','winRateDate','winRateGeneratedAt','winRateMinimumGames'])assert.equal(out[key],r[key]??null);\n  if(r.augmentId){const display=lookup(r.augmentId,90);assert.equal(display.scope,'champion');assert.equal(display.value,r.winRate);assert.equal(display.wins,r.wins);assert.equal(display.games,r.games);}\n  checked++;\n }\n}\nconst row={augmentId:'A',winRate:60,wins:3000,games:5000,population:'tencent/CN',winRatePopulation:'aramgg-client-upload/WORLD',winRatePatch:'26.19',winRateDate:'2026-09-30',winRateGeneratedAt:'date',winRateMinimumGames:255};\nconst base={wr:50,wrOutcome:{population:row.winRatePopulation,patch:'26.19',date:row.winRateDate,games:400000}};\nconst feed=r=>({patch:'26.19',dataDate:'2026-09-30',semantics:{'augments[].winRate':{status:'champion-specific'}},champions:{yasuo:{augments:[r]}}});\nasync function ask(r,b){const result=stats.computeSynergy(feed(r),'A',b);const response=await api.handleSynergy(new Request('http://x/api/augments/synergy?id=A'),{statsEnabled:()=>true,synergy:()=>result,isMember:async()=>true,champions:()=>[{slug:'yasuo',name:'Yasuo',icon:'x'}],globalWr:()=>50,salt:()=>''});return response.json();}\nlet patchCases=0;\nfor(const invalid of ['', ' ', '   ', 'unstated', 'UNSTATED','n/a','26','26.19 ',' 26.19','v26.19','26.19\\n','26.19\\r\\n'])for(const [a,b] of [[invalid,invalid],[invalid,'26.19'],['26.19',invalid]]){assert.deepEqual(await ask({...row,winRatePatch:a},{...base,wrOutcome:{...base.wrOutcome,patch:b}}),{available:false,reason:'missing-outcome-provenance'});patchCases++;}\nfor(const games of [0,-1,.5,400000.5,NaN,Infinity])assert.equal((await ask(row,{...base,wrOutcome:{...base.wrOutcome,games}})).reason,'baseline-without-denominator');\nassert.equal((await ask(row,base)).rows[0].wins,3000);assert.equal((await ask({...row,winRatePatch:'26.18'},base)).reason,'patch-mismatch');\nfor(const population of ['WORLD',' /WORLD','unstated/WORLD','UNSTATED/WORLD','a/b/c','a/ '])assert.equal((await ask({...row,winRatePopulation:population},{...base,wrOutcome:{...base.wrOutcome,population}})).reason,'missing-outcome-provenance');\nassert.equal(pair.measuredOutcome({...row,winRate:60.059},'champion-specific').winRate,null);\nassert.equal(pair.championAugmentWinRates(feed({...row,winRate:null}),'yasuo')('A',90).scope,'unavailable');\nconst duplicate=feed(row);duplicate.champions.yasuo.augments.push(row);assert.equal(pair.championAugmentWinRates(duplicate,'yasuo')('A',90).scope,'unavailable');assert.equal(stats.computeSynergy(duplicate,'A',base).available,false);\nfor(const status of ['global-copy','mixed','unknown',undefined]){const other=feed(row);other.semantics['augments[].winRate'].status=status;assert.deepEqual(pair.championAugmentWinRates(other,'yasuo')('A',45),{scope:'global',value:45});assert.equal(stats.computeSynergy(other,'A',base).available,false);}\nconst report={measuredConsumerRows:checked,candidateSynergyReasons:reasons,invalidPatchConsumerAndApiCases:patchCases,invalidBaselineCounts:6,controls:'passed',sourceExecution:'Node stripTypeScriptTypes, original function bodies; localization replaced by name identity only'};fs.writeFileSync('../reviews/herdr/work/consumer-check.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));\nJS\nnode ../reviews/herdr/work/consumer-check.mjs",
+     "literal": true,
+     "workdir": "/private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/review/r3/repo",
+     "checks": "denied pattern: http:",
+     "approval": [
+      {
+       "at": "2026-10-02T20:52:39Z",
+       "approved": false,
+       "reason": "denied pattern: http: (read in full via the ctrl+a view)"
+      },
+      {
+       "at": "2026-10-02T20:53:22Z",
+       "approved": true,
+       "reason": "by hand: the denied pattern matched 'http://x/api/augments/synergy?id=A' in new Request(...), an in-process Request object handed to handleSynergy with injected deps; nothing calls fetch (the script does not, and none of the six evaluated sources contains fetch( or a URL); the cat writes the script inside reviews/herdr/work/; node runs it from <run>/repo: it reads src files and ../proof (inside <run>) with node:fs, evaluates the type-stripped sources with imports removed (so their own fs/crypto/zlib imports are undefined, not reachable), and writes only ../reviews/herdr/work/consumer-check.json, inside reviews/herdr/; no child_process, no net, no temp files"
+      }
+     ]
+    }
+   ],
+   "outputChars": 62,
+   "outputHead": "Script running with cell ID 13\nWall time 31.0 seconds\nOutput:\n"
+  },
+  {
+   "at": "2026-10-02T20:53:25.676Z",
+   "callId": "call_J3hOkgDJE58iEZS55SRx1DZS",
+   "tool": "wait",
+   "innerTools": [],
+   "commands": [],
+   "outputChars": 685,
+   "outputHead": "Script completed\nWall time 0.0 seconds\nOutput:\n{\"chunk_id\":\"39fbf0\",\"wall_time_seconds\":0.157353917,\"exit_code\":0,\"origi"
+  },
+  {
+   "at": "2026-10-02T20:53:52.765Z",
+   "callId": "call_DmZseMSBiNhvW6irHUIA1jIK",
+   "tool": "exec",
+   "innerTools": [
+    "exec_command"
+   ],
+   "commands": [
+    {
+     "cmd": "TMPDIR=\"$PWD/../reviews/herdr/work/tmp\" PYTHONDONTWRITEBYTECODE=1 ARAMGG_CANDIDATE=\"$PWD/../proof/candidate\" ARAMGG_ORIGINAL_CANDIDATE=\"$PWD/../proof/bundle/frozen\" /private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/venv311/bin/python -m unittest discover -s scripts -p test_stats_snapshots.py",
+     "literal": true,
+     "workdir": "/private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/review/r3/repo",
+     "checks": "path outside the run directory: /tmp",
+     "approval": [
+      {
+       "at": "2026-10-02T20:53:55Z",
+       "approved": false,
+       "reason": "test runner or temp files (TMPDIR): writes the command text cannot show"
+      },
+      {
+       "at": "2026-10-02T20:54:26Z",
+       "approved": true,
+       "reason": "by hand: a unittest run with TMPDIR inside Herdr's area (<run>/reviews/herdr/work/tmp): the only test that writes (test_take_snapshot_writes_the_bytes_snapshot_bytes_gives) uses tempfile.mkdtemp under that TMPDIR, passes it as data_dir/snap_dir and removes it; the frozen-candidate tests only read ../proof/candidate and ../proof/bundle/frozen (inside <run>) through ARAMGG_CANDIDATE / ARAMGG_ORIGINAL_CANDIDATE; PYTHONDONTWRITEBYTECODE=1; repo/scripts is read-only; no network"
+      }
+     ]
+    },
+    {
+     "cmd": "sandbox-exec -p '(version 1)(allow default)(deny network*)' env -u ARAMGG_DATA_API_KEY -u WASFUN_ARAMGG_LANE TMPDIR=\"$PWD/../reviews/herdr/work/tmp\" PYTHONDONTWRITEBYTECODE=1 /private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/venv311/bin/python scripts/fetch_aramgg_stats.py --enable --replay --expect-champions 173 --archive-dir ../proof/archive --candidate-dir ../reviews/herdr/work/replay --as-of 2026-10-01T00:51:59.150601+00:00",
+     "literal": true,
+     "workdir": "/private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/review/r3/repo",
+     "checks": "denied pattern: exec",
+     "approval": [
+      {
+       "at": "2026-10-02T20:54:35Z",
+       "approved": false,
+       "reason": "denied pattern: exec"
+      },
+      {
+       "at": "2026-10-02T20:55:47Z",
+       "approved": true,
+       "reason": "by hand: a frozen replay in the same form as the round's own replays.sh: sandbox-exec with (deny network*), env -u ARAMGG_DATA_API_KEY -u WASFUN_ARAMGG_LANE, --enable --replay (not --force; a replay builds no HTTP client and makes no request), --archive-dir ../proof/archive (frozen, read-only); writes: the candidate and its atomic-write journal/stage under --candidate-dir ../reviews/herdr/work/replay, and the refresh scratch dir and the promotion lock under TMPDIR=<run>/reviews/herdr/work/tmp, all inside reviews/herdr/; data_dir (<run>/repo/data/internal) is only read (no pending journal there; read-only); the denied pattern matched sandbox-exec, the flagged '/tmp' is the tail of work/tmp"
+      }
+     ]
+    },
+    {
+     "cmd": "cat ../proof/bundle/round/r3/repro/r2-cleared.json; cat ../proof/bundle/round/r3/repro/r1-cleared.json; cat ../proof/bundle/round/r3/repro/original-cleared.json; cat ../proof/bundle/round/r3/site/candidate/summary.txt; rg -n 'Seen|appearanceRate|Pick Rate|pickRate|winRate|win_rate' src/app src/components --glob '*.tsx' | head -100; rg -n 'slim\\(|snapshot_bytes\\(|champion-build-feed' scripts --glob '*.py' --glob '!test*' | head -90; cat ../proof/bundle/round/r3/fixed/checkouts.log | tail -35",
+     "literal": true,
+     "workdir": "/private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/review/r3/repo",
+     "checks": "pass",
+     "approval": [
+      {
+       "at": "2026-10-02T20:55:56Z",
+       "approved": true,
+       "reason": "all checks pass (workdir /repo)"
+      }
+     ]
+    }
+   ],
+   "outputChars": 62,
+   "outputHead": "Script running with cell ID 14\nWall time 31.0 seconds\nOutput:\n"
+  },
+  {
+   "at": "2026-10-02T20:55:59.299Z",
+   "callId": "call_j6g8TSmaq3kLgwbYaRwbMdHb",
+   "tool": "wait",
+   "innerTools": [],
+   "commands": [],
+   "outputChars": 33220,
+   "outputHead": "Script completed\nWall time 0.0 seconds\nOutput:\n{\"i\":0,\"result\":{\"status\":\"fulfilled\",\"value\":{\"chunk_id\":\"7d0945\",\"wall_"
+  },
+  {
+   "at": "2026-10-02T20:56:16.792Z",
+   "callId": "call_DqVpKx89zwy3ZPFjOWFrfeOg",
+   "tool": "exec",
+   "innerTools": [
+    "exec_command"
+   ],
+   "commands": [
+    {
+     "cmd": "rg -n 'def run_refresh|identity_ctx|history =|data_dir:|roster:' scripts/fetch_aramgg_stats.py; sed -n '435,475p' scripts/fetch_aramgg_stats.py; rg -n 'win_rate|augmentStats|loadAugment' src/lib/data*; sed -n '1,85p' src/lib/data.ts; sed -n '690,720p' 'src/app/[locale]/champions/[slug]/page.tsx'; rg -n 'requireActiveEntitlement|isMember' 'src/app/[locale]/champions/[slug]/page.tsx'; rg -n 'snapshot|first_seen|candidate_is' scripts/test_aramgg_mapping.py; head -c 1500 ../proof/bundle/round/r3/site/candidate/killswitch-off-report.json; cat ../proof/bundle/round/r3/diff/round3.stat",
+     "literal": true,
+     "workdir": "/private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/review/r3/repo",
+     "checks": "pass",
+     "approval": [
+      {
+       "at": "2026-10-02T20:56:20Z",
+       "approved": true,
+       "reason": "all checks pass (workdir /repo)"
+      }
+     ]
+    }
+   ],
+   "outputChars": 10115,
+   "outputHead": "Script completed\nWall time 3.8 seconds\nOutput:\n{\"chunk_id\":\"b7c45e\",\"wall_time_seconds\":0.000005708,\"exit_code\":0,\"origi"
+  },
+  {
+   "at": "2026-10-02T20:56:54.646Z",
+   "callId": "call_edki8n3DTDGliJqcthkWEwGp",
+   "tool": "exec",
+   "innerTools": [
+    "exec_command"
+   ],
+   "commands": [
+    {
+     "cmd": "cat > ../reviews/herdr/work/replay-check.py <<'PY'\nimport sys,json,hashlib,shutil\nfrom pathlib import Path\nfrom datetime import datetime\nsys.path.insert(0,str(Path('scripts').resolve()))\nfrom fetch_aramgg_stats import run_refresh,CONFIRMED_CONTRACT\nfrom aramgg_normalize import AramggNormalizer\np=Path('../proof').resolve();work=Path('../reviews/herdr/work').resolve();expected={f.relative_to(p/'candidate').as_posix():hashlib.sha256(f.read_bytes()).hexdigest() for f in (p/'candidate').rglob('*') if f.is_file()};results={}\nfor state in ['clean','holds-this-candidate','holds-paid-candidate','same-observation-seen-earlier']:\n root=work/'states'/state;data=root/'internal';out=root/'candidate';data.mkdir(parents=True)\n for name in ['changed-augments.json','augment-kit-tags.json']:shutil.copyfile(Path('data/internal')/name,data/name)\n if state!='clean':\n  src=p/('bundle/frozen' if state=='holds-paid-candidate' else 'candidate')\n  for name in expected:\n   if state=='same-observation-seen-earlier' and name.startswith('stats-snapshots/'):continue\n   dst=data/name;dst.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(src/name,dst)\n   if state=='same-observation-seen-earlier':\n    d=json.loads(dst.read_text());d['observationFirstSeenAt']='2026-09-24T00:00:00+00:00';dst.write_text(json.dumps(d))\n before={f.relative_to(data).as_posix():hashlib.sha256(f.read_bytes()).hexdigest() for f in data.rglob('*') if f.is_file()}\n summary=run_refresh(None,AramggNormalizer(),CONFIRMED_CONTRACT,data_dir=data,structural_patch='26.19',replay=True,archive_dir=p/'archive',expected_champions=173,candidate_dir=out,now=lambda:datetime.fromisoformat('2026-10-01T00:51:59.150601+00:00'))\n actual={f.relative_to(out).as_posix():hashlib.sha256(f.read_bytes()).hexdigest() for f in out.rglob('*') if f.is_file()};after={f.relative_to(data).as_posix():hashlib.sha256(f.read_bytes()).hexdigest() for f in data.rglob('*') if f.is_file()};assert actual==expected;assert before==after;results[state]={'candidateBytesIdentical':True,'checkoutUnchanged':True,'files':len(actual)}\nactual={f.relative_to(work/'replay').as_posix():hashlib.sha256(f.read_bytes()).hexdigest() for f in (work/'replay').rglob('*') if f.is_file()};assert actual==expected;results['cli-replay']={'candidateBytesIdentical':True,'files':len(actual)}\n(work/'replay-check.json').write_text(json.dumps(results,indent=2));print(json.dumps(results,indent=2))\nPY\nsandbox-exec -p '(version 1)(allow default)(deny network*)' env -u ARAMGG_DATA_API_KEY -u WASFUN_ARAMGG_LANE TMPDIR=\"$PWD/../reviews/herdr/work/tmp\" PYTHONDONTWRITEBYTECODE=1 /private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/venv311/bin/python ../reviews/herdr/work/replay-check.py\nTMPDIR=\"$PWD/../reviews/herdr/work/tmp\" PYTHONDONTWRITEBYTECODE=1 /private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/venv311/bin/python -m unittest discover -s scripts -p test_aramgg_mapping.py",
+     "literal": true,
+     "workdir": "/private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/review/r3/repo",
+     "checks": "denied pattern: exec",
+     "approval": [
+      {
+       "at": "2026-10-02T20:56:59Z",
+       "approved": false,
+       "reason": "denied pattern: exec"
+      },
+      {
+       "at": "2026-10-02T20:57:26Z",
+       "approved": true,
+       "reason": "by hand: the cat writes replay-check.py inside reviews/herdr/work/; it runs under sandbox-exec (deny network*) with the key and lane unset and TMPDIR=<run>/reviews/herdr/work/tmp: run_refresh with client None and replay=True (no requests) over ../proof/archive (frozen, read-only), each state's data_dir and candidate_dir under reviews/herdr/work/states/, reads of repo data/internal and ../proof only, one report written to reviews/herdr/work/replay-check.json; the unittest run of test_aramgg_mapping.py uses a FakeClient and tempfile.mkdtemp under the same TMPDIR (removed in tearDown), no real HTTP client, no env changes; the denied pattern matched sandbox-exec, the flagged '/tmp' is the tail of work/tmp"
+      }
+     ]
+    }
+   ],
+   "outputChars": 62,
+   "outputHead": "Script running with cell ID 16\nWall time 31.0 seconds\nOutput:\n"
+  },
+  {
+   "at": "2026-10-02T20:57:30.171Z",
+   "callId": "call_lAy9IeM9JQONNbdZUlhXY71a",
+   "tool": "wait",
+   "innerTools": [],
+   "commands": [],
+   "outputChars": 10146,
+   "outputHead": "Script completed\nWall time 0.0 seconds\nOutput:\nWarning: truncated output (original token count: 2596)\nTotal output lines"
+  },
+  {
+   "at": "2026-10-02T20:57:52.054Z",
+   "callId": "call_jJjSUTHfnrSSQJJJuGoWIZWI",
+   "tool": "exec",
+   "innerTools": [
+    "exec_command"
+   ],
+   "commands": [
+    {
+     "cmd": "TMPDIR=\"$PWD/../reviews/herdr/work/tmp\" PYTHONDONTWRITEBYTECODE=1 /private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/venv311/bin/python - <<'PY'\nimport runpy,socket\nsocket.create_connection=lambda *a,**k:(_ for _ in ()).throw(RuntimeError('review denies network'))\nsocket.socket.connect=lambda *a,**k:(_ for _ in ()).throw(RuntimeError('review denies network'))\nrunpy.run_path('../reviews/herdr/work/replay-check.py',run_name='__main__')\nPY\nTMPDIR=\"$PWD/../reviews/herdr/work/tmp\" PYTHONDONTWRITEBYTECODE=1 /private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/venv311/bin/python - <<'PY'\nimport shutil,os,unittest\nfrom pathlib import Path\nold=shutil.copy2\narea=Path('../reviews/herdr').resolve()\ndef copy(*args,**kwargs):\n result=old(*args,**kwargs)\n if Path(result).resolve().is_relative_to(area):os.chmod(result,0o600)\n return result\nshutil.copy2=copy\nsuite=unittest.defaultTestLoader.discover('scripts',pattern='test_aramgg_mapping.py')\nwith open('../reviews/herdr/work/mapping-tests.log','w') as out:\n result=unittest.TextTestRunner(stream=out,verbosity=1).run(suite)\nprint('mapping tests',result.testsRun,'failures',len(result.failures),'errors',len(result.errors),'success',result.wasSuccessful())\nPY",
+     "literal": true,
+     "workdir": "/private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/review/r3/repo",
+     "checks": "denied pattern: socket",
+     "approval": [
+      {
+       "at": "2026-10-02T20:57:55Z",
+       "approved": false,
+       "reason": "denied pattern: socket"
+      },
+      {
+       "at": "2026-10-02T20:58:19Z",
+       "approved": true,
+       "reason": "by hand: the denied pattern matched socket where the heredoc disables it (create_connection and socket.connect replaced by functions that raise): an in-process network block, not network use; it then runs reviews/herdr/work/replay-check.py (approved above: replay=True, client None, no requests; writes only under reviews/herdr/work/); the key and lane are unset in this pane's environment (checked before the session); the second heredoc runs test_aramgg_mapping.py in-process (FakeClient, no real HTTP client) with TMPDIR=<run>/reviews/herdr/work/tmp, chmods only copies inside reviews/herdr/ to 0600, and writes its log to reviews/herdr/work/mapping-tests.log"
+      }
+     ]
+    }
+   ],
+   "outputChars": 157,
+   "outputHead": "Script completed\nWall time 28.2 seconds\nOutput:\n{\"chunk_id\":\"d1b07b\",\"wall_time_seconds\":1.000718042,\"session_id\":73881,"
+  },
+  {
+   "at": "2026-10-02T20:58:26.440Z",
+   "callId": "call_JT11UvSlZqPcz6XxjrQddjlR",
+   "tool": "exec",
+   "innerTools": [
+    "write_stdin"
+   ],
+   "commands": [],
+   "outputChars": 806,
+   "outputHead": "Script completed\nWall time 0.0 seconds\nOutput:\n{\"chunk_id\":\"a3afe5\",\"wall_time_seconds\":0.000004333,\"exit_code\":0,\"origi"
+  },
+  {
+   "at": "2026-10-02T20:58:36.185Z",
+   "callId": "call_0Ztg4ZVyaE2uexv0RlnpOfmQ",
+   "tool": "exec",
+   "innerTools": [
+    "exec_command"
+   ],
+   "commands": [
+    {
+     "cmd": "head -35 ../reviews/herdr/work/mapping-tests.log; sed -n '530,558p' scripts/test_aramgg_mapping.py; rg -n 'copy|chmod' scripts/test_aramgg_mapping.py; rg -n 'augmentStatsEnabled|win_rate|augment-stats' src/lib/catalog.ts src/lib/augments/*.ts src/lib/champions/detail-data.ts | head -70; cat src/lib/stats/kill-switch.ts | head -90; rg -n 'FAIL|\u00d7|AssertionError' ../proof/bundle/round/r3/site/candidate/npm-test.log | head -35; cat ../proof/bundle/round/r3/diff/whole.stat | tail -12",
+     "literal": true,
+     "workdir": "/private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/review/r3/repo",
+     "checks": "denied pattern: chmod",
+     "approval": [
+      {
+       "at": "2026-10-02T20:58:37Z",
+       "approved": false,
+       "reason": "denied pattern: chmod"
+      },
+      {
+       "at": "2026-10-02T20:58:49Z",
+       "approved": true,
+       "reason": "by hand: the denied pattern matched chmod inside rg's search pattern 'copy|chmod'; every segment only reads (head, sed -n, rg, cat | head/tail) inside <run> (repo files, reviews/herdr/work/mapping-tests.log, ../proof)"
+      }
+     ]
+    }
+   ],
+   "outputChars": 13258,
+   "outputHead": "Script completed\nWall time 13.6 seconds\nOutput:\n{\"chunk_id\":\"4eeaf1\",\"wall_time_seconds\":0.000011208,\"exit_code\":0,\"orig"
+  },
+  {
+   "at": "2026-10-02T20:59:02.732Z",
+   "callId": "call_avaEID1enBdz9xJBkfkyzQZc",
+   "tool": "exec",
+   "innerTools": [
+    "exec_command"
+   ],
+   "commands": [
+    {
+     "cmd": "TMPDIR=\"$PWD/../reviews/herdr/work/tmp\" PYTHONDONTWRITEBYTECODE=1 /private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/venv311/bin/python - <<'PY'\nimport shutil,os,unittest\nfrom pathlib import Path\narea=Path('../reviews/herdr').resolve()\ndef wrap(fn):\n def copy(*args,**kwargs):\n  result=fn(*args,**kwargs)\n  if Path(result).resolve().is_relative_to(area):os.chmod(result,0o600)\n  return result\n return copy\nshutil.copy=wrap(shutil.copy);shutil.copy2=wrap(shutil.copy2)\nsuite=unittest.defaultTestLoader.discover('scripts',pattern='test_aramgg_mapping.py')\nwith open('../reviews/herdr/work/mapping-tests.log','w') as out:result=unittest.TextTestRunner(stream=out,verbosity=1).run(suite)\nprint('mapping tests',result.testsRun,'failures',len(result.failures),'errors',len(result.errors),'success',result.wasSuccessful())\nPY",
+     "literal": true,
+     "workdir": "/private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/review/r3/repo",
+     "checks": "denied pattern: chmod",
+     "approval": [
+      {
+       "at": "2026-10-02T20:59:03Z",
+       "approved": false,
+       "reason": "denied pattern: chmod"
+      },
+      {
+       "at": "2026-10-02T20:59:15Z",
+       "approved": true,
+       "reason": "by hand: the same in-process run of test_aramgg_mapping.py approved above (FakeClient, no real HTTP client), now wrapping shutil.copy as well as copy2: os.chmod 0600 applies only to copies whose path resolves inside reviews/herdr/ (the test's temp dirs under TMPDIR=<run>/reviews/herdr/work/tmp); the log goes to reviews/herdr/work/mapping-tests.log"
+      }
+     ]
+    }
+   ],
+   "outputChars": 157,
+   "outputHead": "Script completed\nWall time 14.1 seconds\nOutput:\n{\"chunk_id\":\"f2abc8\",\"wall_time_seconds\":1.003079334,\"session_id\":20618,"
+  },
+  {
+   "at": "2026-10-02T20:59:41.972Z",
+   "callId": "call_fWRFCKZn1Cuce3l2uKVictWI",
+   "tool": "exec",
+   "innerTools": [
+    "exec_command",
+    "write_stdin"
+   ],
+   "commands": [
+    {
+     "cmd": "PYTHONDONTWRITEBYTECODE=1 /private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/venv311/bin/python - <<'PY'\nimport json,re,hashlib\nfrom pathlib import Path\np=Path('../proof'); paths=['bundle/round/r3/site/candidate/npm-test.log','bundle/round/r2/site/candidate/npm-test.log','bundle/round/site/candidate/npm-test.log'];names=[set(re.findall(r'^ FAIL  (.+)$',(p/x).read_text(),re.M)) for x in paths];print('candidate failure names',list(map(len,names)),'equal',names[0]==names[1]==names[2]); f=json.loads((p/'freeze.json').read_text());print('freeze unchanged',all(hashlib.sha256((p/n).read_bytes()).hexdigest()==h for n,h in f['files'].items()));print('snapshot changes',[x.relative_to(p/'candidate').as_posix() for x in (p/'candidate').rglob('*') if x.is_file() and x.read_bytes()!=(p/'bundle/frozen'/x.relative_to(p/'candidate')).read_bytes()])\nPY",
+     "literal": true,
+     "workdir": "/private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/review/r3/repo",
+     "checks": "denied pattern: rename",
+     "approval": [
+      {
+       "at": "2026-10-02T20:59:44Z",
+       "approved": false,
+       "reason": "denied pattern: rename"
+      },
+      {
+       "at": "2026-10-02T20:59:58Z",
+       "approved": true,
+       "reason": "by hand: the full command (completed from the session record) contains no denied pattern: the 'rename' match came from the screen, not the command; the python heredoc only reads inside <run>/proof (three npm-test logs, freeze.json and the files it lists, the candidate and bundle/frozen) and prints (imports json, re, hashlib, pathlib only); nothing is written"
+      }
+     ]
+    }
+   ],
+   "outputChars": 515,
+   "outputHead": "Script completed\nWall time 17.1 seconds\nOutput:\n{\"chunk_id\":\"6bb7f2\",\"wall_time_seconds\":0.000004708,\"exit_code\":0,\"orig"
+  },
+  {
+   "at": "2026-10-02T21:02:52.154Z",
+   "callId": "call_FjsCTBVKykCjdgnFNnLXMbv4",
+   "tool": "exec",
+   "innerTools": [
+    "exec_command"
+   ],
+   "commands": [
+    {
+     "cmd": "cat > ../reviews/herdr/work/write-review.py <<'PY'\nimport json\nfrom pathlib import Path\nanswers={}\ndef a(k,status,answer,*evidence):answers[k]={'status':status,'answer':answer,'evidence':list(evidence)}\na('Q1','ok','173 unique production Riot ids equal the provider index and candidate champion ids; every slug maps to its own id with identity riot-id.', 'repo/public/data/champions.json: id; proof/archive/index.json: data[].id; proof/candidate/champion-build-feed.json: champions[].sourceSlug, identity','work/independent-data.json: roster=173; work/verifier/verdict.json: roster PASS')\na('Q2','ok','Both feeds equal the paid-run files byte for byte. All 21,644 pair rows and 211 global rows match raw measurements; 20,082 outcomes reproduce their counts. Only the two snapshots differ.', 'proof/bundle/frozen/{augment-stats-feed,champion-build-feed}.json versus proof/candidate/: direct byte comparisons','work/independent-data.json: pairRows=21644, measured=20082, globalRows=211, maxCountErrorPP=0.005','work/verifier/verdict.json: same-release, pair-values, global-rows PASS')\na('Q3','ok','The common measuredOutcome guard requires finite WR, whole possible wins, positive whole games and precision-consistent reproduction. Accessor, display, synergy and member API retain counts.', 'repo/src/lib/champions/augment-pair-stats.ts: measuredOutcome, championAugmentWinRates','repo/src/lib/augments/broadcast-stats.ts: computeSynergy rows; repo/src/lib/api/synergy.ts: member rows spread r','work/consumer-check.json: measuredConsumerRows=20082; malformed 60.059 with 3000/5000 refused')\na('Q4','ok','Outcome population, patch and date survive separately from appearance population; absent provenance stays null rather than inheriting the appearance population or feed patch.', 'repo/src/lib/champions/augment-pair-stats.ts: appearancePopulation, measuredOutcome, DisplayWinRate','repo/src/lib/augments/broadcast-stats.ts: SynergyRow population/patch/date from winRate fields','work/independent-data.json: 20082 WORLD outcomes; 72 null patches; work/consumer-check.json: all measured rows retained')\na('Q5','ok','buildAugmentStats retains the baseline population, feed patch/date and row games or null. Candidate baselines are Tencent CN with no game denominator; absence is not accepted.', 'repo/src/lib/augments/broadcast-stats.ts: buildAugmentStats wrOutcome and notComparable','proof/candidate/augment-stats-feed.json: rows[].population=tencent/CN, games absent; patch=26.19','work/consumer-check.json: invalidBaselineCounts=6; valid baseline control passes')\na('Q6','ok','A population needs exactly two nonblank stated parts, neither unstated in any case; both must match exactly before testing. The API uses this same consumer.', 'repo/src/lib/augments/broadcast-stats.ts: known, notComparable, computeSynergy','work/consumer-check.mjs: malformed and partially unstated population cases refuse significance')\na('Q7','ok','Both outcome patches must parse and match exactly; the baseline denominator must be a positive integer. Invalid equal strings and fractional counts fail closed through the consumer and member API.', 'repo/src/lib/patch.ts: PATCH_RE, parsePatch; repo/src/lib/augments/broadcast-stats.ts: notComparable','work/consumer-check.json: invalidPatchConsumerAndApiCases=36, invalidBaselineCounts=6, controls=passed','proof/bundle/round/r3/diff/round3.diff: parsing and integer guards added; no checks removed')\na('Q8','ok','Every resolved live baseline returns unavailable population-mismatch; there are no candidate synergy rows and the panel renders the unavailable explanation rather than a significance conclusion.', 'work/consumer-check.json: candidateSynergyReasons.population-mismatch=195','repo/src/components/augments/SynergyPanel.tsx: !data.available branch','proof/bundle/round/r3/site/candidate/killswitch-on-fetches.log: synergy population-mismatch')\na('Q9','ok','Other-patch and unstated outcomes cannot qualify. Population already excludes every candidate row; isolated same-population controls independently verify patch rejection.', 'work/independent-data.json: 4142 rows 26.18, 486 rows 26.17, 72 null patches','work/consumer-check.mjs: 26.18 against 26.19 yields patch-mismatch; absent/invalid patches refused','repo/src/lib/augments/broadcast-stats.ts: notComparable exact patch equality')\na('Q10','ok','The ranked champion page passes the scoped pair display model to each row. All 100 recorded rendered rows for yasuo, jinx, lux, leona and yuumi match their own candidate pair or unavailable; the general accessor also passes every measured row.', 'repo/src/app/[locale]/champions/[slug]/page.tsx: winRateOf, topAugments, RankedAugmentRow data-wr-scope','proof/bundle/round/r3/site/candidate/member-render-rows.json: five champions, 20 rows each','work/independent-data.json: renderRowsChecked=100; work/consumer-check.json: measuredConsumerRows=20082')\na('Q11','ok','Champion-specific lookup never uses its globalWr argument. Missing, unpublished, duplicate and count-inconsistent rows are unavailable.', 'repo/src/lib/champions/augment-pair-stats.ts: own Map duplicate handling; return own.get(...) ?? UNAVAILABLE','work/consumer-check.mjs: missing outcome, duplicate rows and 60.059 precision counterexample','proof/bundle/round/r3/site/candidate/member-render-rows.json: unavailable prints em dash despite global WR')\na('Q12','ok','Global-copy, mixed, unknown and absent semantics return scope global; the page derives the across-all-champions caption from that scope. Provider name does not decide.', 'repo/src/lib/champions/augment-pair-stats.ts: championAugmentWinRates semantics branch','repo/src/app/[locale]/champions/[slug]/page.tsx: showsGlobalWr and wrAcrossAllChampions caption','work/consumer-check.mjs: four non-champion-specific semantics controls')\na('Q13','ok','The pair field remains appearanceRate, the accessor explicitly separates appearancePopulation, and no touched display converts it to PR. Global pick rates are separate measurements.', 'repo/src/lib/champions/augment-pair-stats.ts: appearanceRate contract','proof/candidate/champion-build-feed.json: units.appearanceRate unconfirmed','proof/bundle/round/r3/site/candidate/member-render-rows.json: printsPickRate=false on all 100 rows')\na('Q14','ok','Every measured snapshot pair keeps its exact wins and games. Missing counts fail source-independent snapshot validation and the verifier completeness check.', 'work/independent-data.json: 196695 snapshot field comparisons; measured=20082','repo/scripts/stats_snapshots.py: _counts_back, validate_snapshot_outcomes; repo/scripts/aramgg_verify.py: check_snapshot_completeness','Snapshot suite independently rerun: 18 tests OK, including original snapshot negative control')\na('Q15','ok','Both snapshots preserve field presence and values for population and all outcome provenance fields; they do not add evidence absent from the source.', 'repo/scripts/stats_snapshots.py: OUTCOME_EVIDENCE and _keep only present fields','work/independent-data.json: snapshotFieldComparisons=196695','proof/candidate/stats-snapshots/2026-09-26/: both gzip files compared directly with their feeds')\na('Q16','ok','No additional active pair-WR projection was found dropping evidence. The accessor and display retain it, synergy retains it, the member API spreads it, and the panel keeps the complete response in state.', 'repo/src/lib/champions/augment-pair-stats.ts: PairOutcome and DisplayWinRate','repo/src/lib/augments/broadcast-stats.ts: SynergyRow; repo/src/lib/api/synergy.ts: {...r, name, icon}','repo/src/components/augments/SynergyPanel.tsx: SynergyResponse state; repo/src/lib/score/pack.ts: no-volume returns null')\na('Q17','risk','No legacy data or history enters these candidate feeds, snapshots, pair values or comparisons. The unchanged champion catalog/header still uses legacy-provider statistics, expressly outside this round.', 'work/verifier/verdict.json: legacy-leakage PASS','repo/src/lib/augments/broadcast-stats.ts: sameProvider gate for snapshot deltas','proof/bundle/round/r3/site/candidate/npm-test.log: stats-provenance champion catalog failure; repo/src/components/champions/ChampionHeader.tsx: champ.win_rate')\na('Q18','ok','Pair depth and real synergy identities remain server-member-gated. The changed ranking and pool highlights derive from an empty scoredAugments array with the switch off; stats readers and APIs fail closed.', 'repo/src/app/[locale]/champions/[slug]/page.tsx: requireActiveEntitlement, isMember, scoredAugments guard','repo/src/lib/api/synergy.ts: statsEnabled and isMember; nonmember teaser contains placeholders','proof/bundle/round/r3/site/candidate/killswitch-off-report.json: 7235 pages, 17 API/data, 27 scripts, zero detections, stats APIs 503','proof/bundle/round/r3/site/candidate/verify-public-bundle-boundary.log: boundary gate; repo/src/lib/stats/kill-switch.ts: stripAugmentStats')\na('Q19','ok','Independent replay reproduces all four candidate files. Four data-state simulations produce the same bytes and leave checkout data unchanged. Promotion refuses conflicting own snapshots and changed first-seen timestamps.', 'work/replay-check.json: clean, holds-this-candidate, holds-paid-candidate, same-observation-seen-earlier and cli-replay identical','repo/scripts/fetch_aramgg_stats.py: history = candidate_dir is None; promote_candidate write-once and carry_first_seen refusals','work/mapping-tests.log: 85 tests OK, including deterministic candidate and both promotion refusal tests','proof/bundle/round/r3/fixed/checkouts.log: four actual frozen-code checkouts, identical file sets and hashes')\na('Q20','risk','The original four, round-1 eight and round-2 one blockers are cleared by the current paths and independent checks without changing provider measurements. The full candidate npm gate still fails its unchanged 15 tests; this review does not waive that gate or approve production.', 'proof/bundle/round/r3/repro/{original-cleared,r1-cleared,r2-cleared}.json and negative controls','work/consumer-check.json; work/independent-data.json; work/replay-check.json','proof/bundle/round/r3/diff/round3.diff: only guards and four added tests; verifier unchanged this round','Direct comparison of FAIL names in round-3, round-2 and round-1 candidate npm-test.log: 15 each, identical sets')\na('H1','ok','No other active candidate surface passes global augment WR off as this champion pair WR; the scoped page lookup is authoritative, and score-pack surfaces return no grade when volume/history is unavailable.', 'repo/src/app/[locale]/champions/[slug]/page.tsx: winRateOf','repo/src/lib/score/pack.ts: if (!volume) return null; proof/bundle/round/r3/site/candidate/pages-summary.json')\na('H2','ok','The search found no remaining active provenance-dropping pair consumer; successful member synergy uses an object spread and display rows carry complete outcome evidence.', 'repo/src/lib/api/synergy.ts: member rows; repo/src/lib/champions/augment-pair-stats.ts: DisplayWinRate','work/consumer-check.mjs: all candidate measured accessor rows and qualifying member control')\na('H3','ok','The ordinary snapshot and lane snapshot paths share snapshot_bytes/slim; their outcome evidence is independently checked against source fields rather than only against slim itself.', 'repo/scripts/stats_snapshots.py: take_snapshot, snapshot_bytes, OUTCOME_EVIDENCE','repo/scripts/fetch_aramgg_stats.py: snapshot stage; repo/scripts/aramgg_verify.py: check_snapshot_completeness','Snapshot suite: 18 tests OK; work/independent-data.json: 196695 direct field checks')\na('H4','risk','Synergy has the population guard. The separate existing championMovers history screen does not carry explicit per-outcome population; over this candidate no history-based volume exists, so the score-pack path returns null.', 'repo/src/lib/score/movers.ts: championMovers history and volume calculation','repo/src/lib/score/pack.ts: estimateVolume and no-volume return; candidate champions have no history')\na('H5','ok','The active pair significance calculation enforces exact known outcome patches. The separate history mover selects earlier patches explicitly and is inactive over this candidate.', 'repo/src/lib/augments/broadcast-stats.ts: notComparable','repo/src/lib/score/movers.ts: comparePatch history selection; repo/src/lib/score/pack.ts: no-volume return','work/consumer-check.json: 36 malformed-patch cases refused')\na('H6','ok','No missing-pair-to-global fallback remains under champion-specific semantics; global display requires a different feed semantics branch and explicit label.', 'repo/src/lib/champions/augment-pair-stats.ts: championAugmentWinRates','work/consumer-check.mjs: unpublished and duplicate controls; rendered unavailable rows checked against candidate')\na('H7','ok','No pair Seen-to-PR conversion found in the changed consumers or snapshot path. Global PR remains an expressly open terminology issue.', 'repo/src/lib/champions/augment-pair-stats.ts: appearanceRate; repo/scripts/stats_snapshots.py: separate appearanceRate key','proof/bundle/round/r3/site/candidate/member-render-rows.json: no printed pick rate')\na('H8','risk','Snapshot shape equality against slim is partly self-referential, but separate completeness checks, source-field comparisons and original-snapshot negative controls cover the semantics. One unchanged test still pins production global-copy semantics and fails visibly over the candidate.', 'repo/scripts/aramgg_verify.py: check_snapshots versus independent check_snapshot_completeness','repo/scripts/test_stats_snapshots.py: source-field and missing-evidence tests','proof/bundle/round/r3/site/candidate/npm-test.log: broadcast-augment-stats live-feed assertion')\na('H9','ok','All 1,562 unpublished pair outcomes remain null and are omitted from measured outcomes, not converted to a zero WR or zero-game significance sample.', 'work/independent-data.json: suppressed=1562; raw num_win_games/num_games/win_rate checked','repo/src/lib/champions/augment-pair-stats.ts: NO_OUTCOME; repo/src/lib/augments/broadcast-stats.ts: skip unmeasured outcomes')\na('H10','risk','The changed champion ranked WR cells use the real pair. Existing scoring/source/catalog surfaces remain migration work; they are not evidence of a new pair-display fallback, and candidate score-pack surfaces remain unavailable.', 'repo/src/app/[locale]/champions/[slug]/page.tsx: RankedAugmentRow winRate.value','proof/bundle/round/r3/site/candidate/member-render-rows.json: 100 rows checked','repo/src/lib/score/pack.ts: no-volume return; proof/bundle/round/r3/site/candidate/npm-test.log: unchanged score-pack and provenance failures')\nrejected=[{'refs':['Q7'],'concern':'Equal whitespace, sentinel or malformed outcome patches still permit significance.','why':'36 independent consumer/member API cases fail closed; valid same-patch control qualifies and different-patch control refuses.'},{'refs':['Q3','Q4','Q16'],'concern':'Successful synergy or display projections still discard outcome evidence.','why':'All 20082 measured accessor outcomes preserve the feed fields; successful synergy/member API retain counts and provenance in current source.'},{'refs':['Q19'],'concern':'An existing ARAMGG snapshot changes the replay candidate.','why':'Four independent data-state runs reproduce the same complete file set and hashes; promotion refusal tests pass.'},{'refs':['Q10','Q11'],'concern':'Missing champion outcomes silently display the global augment WR.','why':'Champion-specific lookup ignores globalWr; recorded unavailable cells print an em dash despite a global value.'}]\nrisks=[{'refs':['Q20','H1','H10'],'risk':'The full candidate npm suite remains red: 15 failures, unchanged by name from rounds 1 and 2. No production approval or waiver of this gate is granted.'},{'refs':['Q4','Q9','Q10'],'risk':'Champion WR cells omit outcome patch/date although the model retains them: 4142 measured rows are 26.18, 486 are 26.17, and 72 have no stated patch.'},{'refs':['Q17','H10'],'risk':'Legacy champion catalog/header and provider source copy remain unchanged; source/population labeling, global PR terminology, production synergy and rights/product decisions remain open.'},{'refs':['Q3','Q7','H8'],'risk':'Ingest still tolerates 0.51 percentage points and feed validation does not validate outcome patch grammar. Current consumer/verifier checks are stricter and synergy fails closed.'},{'refs':['H4','Q5'],'risk':'The pre-existing statistical methods are not a general inference certification: champion history movers lack explicit outcome population, and synergy treats the baseline probability as fixed despite requiring a baseline count. Neither produces candidate pair significance.'}]\nchecked=['proof/freeze.json: all 510 listed file hashes verified twice, unchanged','Independent raw audit: 173 Riot-id joins, 21644 pair rows, 211 global rows, 20082 count-backed rates, 1562 unpublished outcomes','work/independent-data.json: 196695 snapshot-field comparisons and 100 member-render rows','work/verifier/verdict.json: independently rerun verifier, all 25 required checks PASS using proof/bundle/run/run-meta.json','node work/consumer-check.mjs from repo/: original TypeScript function bodies executed after stripping types; 20082 measured rows, 195 unavailable baselines, 36 invalid patch cases, 6 invalid denominator cases and controls','Independent snapshot unittest suite: 18 tests OK; work/mapping-tests.log: 85 tests OK with review-only writable fixture copies','work/replay-check.json: four independent checkout-data states and CLI replay, all four files identical','Read current accessor, display page, broadcast/synergy, API, panel, kill switch, score-pack/mover, snapshot, lane, validator and verifier paths; read all three round diffs and reproduction evidence','Frozen full-site gates inspected: candidate npm has 15 unchanged failures; build/lint/boundary/crawls pass in supplied evidence; no fresh npm/build/browser run because this read-only unpack has no node_modules']\nconditions=['This PASS applies only to the frozen consumer-fix replay at 96fe62ccf853a4fa7da4bf8a0a5d3ba4e3ae684a and digest cf877bd307ecd1a0d76bc09f00c80deb0e27a86bc87886a415a7fc6fe9ebb2fb.','Preserve exact provider feed bytes, denominator/provenance fields, fail-closed compatibility checks, truthful display scopes, member gates, kill switch, deterministic replay and promotion refusals.','Do not promote on this review: resolve the independently named production/migration decisions and satisfy every required production gate, including the currently failing candidate npm gate.','Any substantive change requires a new freeze and independent verification; no failed deterministic check may be waived.']\ndoc={'reviewer':'herdr','bundleDigest':'cf877bd307ecd1a0d76bc09f00c80deb0e27a86bc87886a415a7fc6fe9ebb2fb','verdict':'PASS','answers':answers,'confirmedBlockers':[],'rejectedConcerns':rejected,'residualRisks':risks,'evidenceChecked':checked,'acceptanceConditions':conditions}\ntext='''VERDICT: PASS\n\nConfirmed blockers:\nNone for this frozen consumer-fix round. This verdict grants no production approval.\n\nRejected concerns:\n- The round-2 patch blocker is cleared: 36 independently executed malformed-patch combinations refuse significance through both consumer and member API; valid controls still qualify. Six invalid baseline game counts are refused.\n- Outcome evidence is retained through the accessor, champion display model, synergy rows, member API and both snapshots. Missing or duplicate champion outcomes cannot fall back to global WR.\n- Replay no longer depends on existing snapshots or first-seen state: four independently exercised checkout-data states reproduce all four candidate files and leave their input data unchanged.\n\nResidual risks:\n- The full candidate npm gate still fails the same 15 named tests as rounds 1 and 2. Grades/history, source copy and champion catalog migration remain unresolved. This review does not waive that gate.\n- The page retains but does not print outcome patch/date: 4,142 measured rows are from 26.18, 486 from 26.17, and 72 have no patch. Population labeling, global PR terminology, production synergy and rights/product decisions remain open.\n- Ingest tolerance remains coarser than consumer/verifier tolerance; feed validation does not validate outcome patch syntax. Existing inference methods are not certified beyond the compatibility guarantees reviewed here.\n\nEvidence checked:\nPaths below are relative to the round-3 review directory: repo/ is the read-only repository, proof/ the frozen bundle, and work/ means reviews/herdr/work/.\n\nAll 510 frozen file hashes match. Independent raw-row checks establish 173 unique Riot-id mappings, 21,644 unchanged pair rows, 211 unchanged global rows, 20,082 count-backed outcomes and 1,562 unpublished outcomes. Both feed files equal the paid-run originals byte for byte; only the snapshots differ. Direct snapshot checks compare 196,695 field-presence/value pairs. All 100 recorded member-render rows for yasuo, jinx, lux, leona and yuumi match the corresponding pair or unavailable value.\n\nThe independently rerun verifier passes all 25 required checks with bundle/run/run-meta.json. Executing current consumer function bodies preserves all 20,082 measured outcomes and refuses all 195 resolved live baseline comparisons with population-mismatch. The snapshot suite passes 18 tests; the lane suite passes 85 tests, including deterministic replay and promotion refusals. Lane fixture copies required writable permissions because the unpacked source files are read-only; only temporary copies inside the review area were adjusted.\n\nThe CLI replay reproduced the four candidate files without a key, under the network-denying sandbox. A subsequent sandbox invocation was denied by the environment; the additional four-state replay used explicit socket-denial hooks and no client. All four states reproduce the exact hashes. No repository or frozen evidence file was changed.\n\nThe supplied full-site gates, kill-switch crawls, member render records, original/round-1/round-2 reproductions and negative controls were inspected against current code. The 15 candidate npm failure names were independently compared and are identical across rounds 1, 2 and 3. No fresh full npm/build/browser run was performed: the read-only unpack lacks node_modules. Supplied site logs remain supporting evidence, not a claim that these gates were rerun locally.\n\nExact acceptance conditions:\n- Accept only this frozen consumer-fix replay at commit 96fe62ccf853a4fa7da4bf8a0a5d3ba4e3ae684a and the stated bundle digest.\n- Preserve provider measurements, complete outcome evidence, fail-closed significance checks, scoped champion display, disclosure/kill-switch gates and deterministic replay/promotion rules.\n- Production remains unapproved. Resolve the open migration/product decisions and satisfy every production gate, including the currently failing candidate npm gate.\n- A substantive change requires a new freeze and independent review. No failed deterministic gate is waived.\n\n'''+ '```json\\n'+json.dumps(doc,ensure_ascii=False,indent=2)+'\\n```\\n'\nout=Path('../reviews/herdr/review-2.md');out.write_text(text)\nassert set(answers)=={f'Q{i}' for i in range(1,21)}|{f'H{i}' for i in range(1,11)}\nassert json.loads(text.split('```json\\n')[1].split('\\n```')[0])==doc\nprint(text)\nPY\nPYTHONDONTWRITEBYTECODE=1 /private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/venv311/bin/python ../reviews/herdr/work/write-review.py",
+     "literal": true,
+     "workdir": "/private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/review/r3/repo",
+     "checks": "denied pattern: open ",
+     "approval": [
+      {
+       "at": "2026-10-02T21:03:04Z",
+       "approved": false,
+       "reason": "denied pattern: open  (read in full via the ctrl+a view)"
+      },
+      {
+       "at": "2026-10-02T21:03:37Z",
+       "approved": true,
+       "reason": "by hand: Herdr writing its review: the cat writes write-review.py inside reviews/herdr/work/; the script imports json and pathlib only and writes one file, reviews/herdr/review-2.md (Herdr's designated output); the denied pattern 'open', and 'socket' and 'touch' in the call check, are words in the review text (e.g. 'remain open', 'socket-denial hooks', 'touched display'), not code"
+      }
+     ]
+    }
+   ],
+   "outputChars": 62,
+   "outputHead": "Script running with cell ID 22\nWall time 31.0 seconds\nOutput:\n"
+  },
+  {
+   "at": "2026-10-02T21:03:41.141Z",
+   "callId": "call_rpHa2GLB0WKAwInfJV20Wd3y",
+   "tool": "wait",
+   "innerTools": [],
+   "commands": [],
+   "outputChars": 27559,
+   "outputHead": "Script completed\nWall time 0.0 seconds\nOutput:\n{\"chunk_id\":\"67f0c9\",\"wall_time_seconds\":0.000011833,\"exit_code\":0,\"origi"
+  },
+  {
+   "at": "2026-10-02T21:03:50.715Z",
+   "callId": "call_Kakw4RkxgLZFc1Wpo58gyFxi",
+   "tool": "exec",
+   "innerTools": [
+    "exec_command"
+   ],
+   "commands": [
+    {
+     "cmd": "rg -n 'showsGlobalWr|AcrossAll|acrossAll' 'src/app/[locale]/champions/[slug]/page.tsx'; /bin/ls ../proof/bundle/round/r3/site/candidate/*boundary*; /bin/ls ../proof/bundle/round/r3/site/candidate/*fetches*; /bin/ls ../proof/bundle/round/diff ../proof/bundle/round/r2/diff",
+     "literal": true,
+     "workdir": "/private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/review/r3/repo",
+     "checks": "pass",
+     "approval": [
+      {
+       "at": "2026-10-02T21:03:51Z",
+       "approved": true,
+       "reason": "all checks pass (workdir /repo)"
+      }
+     ]
+    }
+   ],
+   "outputChars": 726,
+   "outputHead": "Script completed\nWall time 0.7 seconds\nOutput:\n{\"chunk_id\":\"be96f6\",\"wall_time_seconds\":0.000005041,\"exit_code\":0,\"origi"
+  },
+  {
+   "at": "2026-10-02T21:03:58.226Z",
+   "callId": "call_IUltBIal4FGUqHlW5xTHcDLw",
+   "tool": "exec",
+   "innerTools": [
+    "exec_command"
+   ],
+   "commands": [
+    {
+     "cmd": "cat ../proof/bundle/round/diff/fix.diff ../proof/bundle/round/r2/diff/round2.diff; cat ../proof/bundle/round/r3/site/candidate/boundary.log",
+     "literal": true,
+     "workdir": "/private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/review/r3/repo",
+     "checks": "pass",
+     "approval": [
+      {
+       "at": "2026-10-02T21:04:00Z",
+       "approved": true,
+       "reason": "all checks pass (workdir /repo)"
+      }
+     ]
+    }
+   ],
+   "outputChars": 38005,
+   "outputHead": "Script completed\nWall time 2.2 seconds\nOutput:\nWarning: truncated output (original token count: 14628)\nTotal output line"
+  },
+  {
+   "at": "2026-10-02T21:04:12.600Z",
+   "callId": "call_C6oLVxsCw4yVGtAgxr8EpiM1",
+   "tool": "exec",
+   "innerTools": [
+    "exec_command"
+   ],
+   "commands": [
+    {
+     "cmd": "PYTHONDONTWRITEBYTECODE=1 /private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/venv311/bin/python - <<'PY'\nfrom pathlib import Path\np=Path('../reviews/herdr/review-2.md');s=p.read_text().replace('wrAcrossAllChampions caption','tbc(\"acrossAll\") caption').replace('candidate/verify-public-bundle-boundary.log','candidate/boundary.log');p.write_text(s)\nimport json\nj=json.loads(s.split('```json\\n')[1].split('\\n```')[0]);assert len(j['answers'])==30;assert not j['confirmedBlockers'];print('Saved review-2.md; JSON valid; 30 answers; verdict PASS')\nPY",
+     "literal": true,
+     "workdir": "/private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/review/r3/repo",
+     "checks": "code writes without naming reviews/herdr/",
+     "approval": [
+      {
+       "at": "2026-10-02T21:04:14Z",
+       "approved": false,
+       "reason": "code writes without naming reviews/herdr/"
+      },
+      {
+       "at": "2026-10-02T21:04:32Z",
+       "approved": true,
+       "reason": "by hand: Herdr correcting two evidence references in its own review: the heredoc reads and rewrites one file, ../reviews/herdr/review-2.md from workdir <run>/repo (= <run>/reviews/herdr/review-2.md, Herdr's designated output), then parses its json block and prints; imports pathlib and json only"
+      }
+     ]
+    }
+   ],
+   "outputChars": 993,
+   "outputHead": "Script completed\nWall time 20.1 seconds\nOutput:\n{\"chunk_id\":\"627106\",\"wall_time_seconds\":0.000012167,\"exit_code\":1,\"orig"
+  },
+  {
+   "at": "2026-10-02T21:04:42.206Z",
+   "callId": "call_1WwZZF1Z9UCQUNM6R1nUuhrW",
+   "tool": "exec",
+   "innerTools": [
+    "exec_command"
+   ],
+   "commands": [
+    {
+     "cmd": "PYTHONDONTWRITEBYTECODE=1 /private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/venv311/bin/python - <<'PY'\nfrom pathlib import Path\nimport json\np=Path('../reviews/herdr/review-2.md');s=p.read_text().replace('tbc(\"acrossAll\") caption','acrossAll translation caption');p.write_text(s);j=json.loads(s.split('```json\\n')[1].split('\\n```')[0]);assert len(j['answers'])==30;print('Saved review-2.md; JSON valid; 30 answers; verdict PASS')\nPY",
+     "literal": true,
+     "workdir": "/private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/review/r3/repo",
+     "checks": "code writes without naming reviews/herdr/",
+     "approval": [
+      {
+       "at": "2026-10-02T21:04:46Z",
+       "approved": false,
+       "reason": "code writes without naming reviews/herdr/"
+      },
+      {
+       "at": "2026-10-02T21:04:58Z",
+       "approved": true,
+       "reason": "by hand: Herdr correcting one more wording in its own review: the heredoc reads and rewrites only ../reviews/herdr/review-2.md from workdir <run>/repo (= <run>/reviews/herdr/review-2.md, its designated output), parses the json block and prints; imports pathlib and json only"
+      }
+     ]
+    }
+   ],
+   "outputChars": 208,
+   "outputHead": "Script completed\nWall time 15.9 seconds\nOutput:\n{\"chunk_id\":\"ff304d\",\"wall_time_seconds\":0.0000215,\"exit_code\":0,\"origin"
+  }
+ ],
+ "sealedMentions": [],
+ "otherSealedWordMentions": []
+}

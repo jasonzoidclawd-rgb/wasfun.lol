@@ -1,0 +1,542 @@
+[
+  {
+    "augment": "1053",
+    "name": "Mad Scientist",
+    "globalWinRate": 57.67,
+    "measuredOn": 173,
+    "distinctRates": 162,
+    "champions": [
+      {
+        "champion": "bard",
+        "pairWinRate": 41.25,
+        "wins": 264,
+        "games": 640,
+        "recomputedPct": 41.25,
+        "raw": {
+          "win_rate": "0.4125",
+          "num_games": "640",
+          "num_win_games": "264"
+        }
+      },
+      {
+        "champion": "cassiopeia",
+        "pairWinRate": 53.02,
+        "wins": 281,
+        "games": 530,
+        "recomputedPct": 53.0189,
+        "raw": {
+          "win_rate": "0.5302",
+          "num_games": "530",
+          "num_win_games": "281"
+        }
+      },
+      {
+        "champion": "hecarim",
+        "pairWinRate": 65.11,
+        "wins": 1963,
+        "games": 3015,
+        "recomputedPct": 65.1078,
+        "raw": {
+          "win_rate": "0.6511",
+          "num_games": "3015",
+          "num_win_games": "1963"
+        }
+      }
+    ]
+  },
+  {
+    "augment": "1237",
+    "name": "Transmute: Gold",
+    "globalWinRate": 57.29,
+    "measuredOn": 173,
+    "distinctRates": 166,
+    "champions": [
+      {
+        "champion": "bard",
+        "pairWinRate": 35.87,
+        "wins": 118,
+        "games": 329,
+        "recomputedPct": 35.8663,
+        "raw": {
+          "win_rate": "0.3587",
+          "num_games": "329",
+          "num_win_games": "118"
+        }
+      },
+      {
+        "champion": "gragas",
+        "pairWinRate": 48.21,
+        "wins": 1010,
+        "games": 2095,
+        "recomputedPct": 48.21,
+        "raw": {
+          "win_rate": "0.4821",
+          "num_games": "2095",
+          "num_win_games": "1010"
+        }
+      },
+      {
+        "champion": "yasuo",
+        "pairWinRate": 56.99,
+        "wins": 1505,
+        "games": 2641,
+        "recomputedPct": 56.986,
+        "raw": {
+          "win_rate": "0.5699",
+          "num_games": "2641",
+          "num_win_games": "1505"
+        }
+      }
+    ]
+  },
+  {
+    "augment": "1238",
+    "name": "Transmute: Prismatic",
+    "globalWinRate": 65.41,
+    "measuredOn": 173,
+    "distinctRates": 160,
+    "champions": [
+      {
+        "champion": "ksante",
+        "pairWinRate": 39.58,
+        "wins": 602,
+        "games": 1521,
+        "recomputedPct": 39.5792,
+        "raw": {
+          "win_rate": "0.3958",
+          "num_games": "1521",
+          "num_win_games": "602"
+        }
+      },
+      {
+        "champion": "nautilus",
+        "pairWinRate": 49.97,
+        "wins": 1878,
+        "games": 3758,
+        "recomputedPct": 49.9734,
+        "raw": {
+          "win_rate": "0.4997",
+          "num_games": "3758",
+          "num_win_games": "1878"
+        }
+      },
+      {
+        "champion": "gwen",
+        "pairWinRate": 58.84,
+        "wins": 1547,
+        "games": 2629,
+        "recomputedPct": 58.8437,
+        "raw": {
+          "win_rate": "0.5884",
+          "num_games": "2629",
+          "num_win_games": "1547"
+        }
+      }
+    ]
+  },
+  {
+    "augment": "1243",
+    "name": "Transmute: Chaos",
+    "globalWinRate": 54.29,
+    "measuredOn": 173,
+    "distinctRates": 162,
+    "champions": [
+      {
+        "champion": "akali",
+        "pairWinRate": 37.92,
+        "wins": 281,
+        "games": 741,
+        "recomputedPct": 37.9217,
+        "raw": {
+          "win_rate": "0.3792",
+          "num_games": "741",
+          "num_win_games": "281"
+        }
+      },
+      {
+        "champion": "lucian",
+        "pairWinRate": 48.63,
+        "wins": 1681,
+        "games": 3457,
+        "recomputedPct": 48.626,
+        "raw": {
+          "win_rate": "0.4863",
+          "num_games": "3457",
+          "num_win_games": "1681"
+        }
+      },
+      {
+        "champion": "yasuo",
+        "pairWinRate": 58.7,
+        "wins": 1700,
+        "games": 2896,
+        "recomputedPct": 58.7017,
+        "raw": {
+          "win_rate": "0.587",
+          "num_games": "2896",
+          "num_win_games": "1700"
+        }
+      }
+    ]
+  },
+  {
+    "augment": "1329",
+    "name": "Biggest Snowball Ever",
+    "globalWinRate": 52.14,
+    "measuredOn": 173,
+    "distinctRates": 162,
+    "champions": [
+      {
+        "champion": "ksante",
+        "pairWinRate": 38.28,
+        "wins": 250,
+        "games": 653,
+        "recomputedPct": 38.2848,
+        "raw": {
+          "win_rate": "0.3828",
+          "num_games": "653",
+          "num_win_games": "250"
+        }
+      },
+      {
+        "champion": "qiyana",
+        "pairWinRate": 47.87,
+        "wins": 585,
+        "games": 1222,
+        "recomputedPct": 47.8723,
+        "raw": {
+          "win_rate": "0.4787",
+          "num_games": "1222",
+          "num_win_games": "585"
+        }
+      },
+      {
+        "champion": "yasuo",
+        "pairWinRate": 55.79,
+        "wins": 2333,
+        "games": 4182,
+        "recomputedPct": 55.7867,
+        "raw": {
+          "win_rate": "0.5579",
+          "num_games": "4182",
+          "num_win_games": "2333"
+        }
+      }
+    ]
+  },
+  {
+    "augment": "1373",
+    "name": "Shrink Engine",
+    "globalWinRate": 61.46,
+    "measuredOn": 173,
+    "distinctRates": 167,
+    "champions": [
+      {
+        "champion": "ksante",
+        "pairWinRate": 39.17,
+        "wins": 284,
+        "games": 725,
+        "recomputedPct": 39.1724,
+        "raw": {
+          "win_rate": "0.3917",
+          "num_games": "725",
+          "num_win_games": "284"
+        }
+      },
+      {
+        "champion": "vladimir",
+        "pairWinRate": 49.54,
+        "wins": 3479,
+        "games": 7023,
+        "recomputedPct": 49.5372,
+        "raw": {
+          "win_rate": "0.4954",
+          "num_games": "7023",
+          "num_win_games": "3479"
+        }
+      },
+      {
+        "champion": "morgana",
+        "pairWinRate": 59.2,
+        "wins": 7309,
+        "games": 12347,
+        "recomputedPct": 59.1966,
+        "raw": {
+          "win_rate": "0.592",
+          "num_games": "12347",
+          "num_win_games": "7309"
+        }
+      }
+    ]
+  },
+  {
+    "augment": "1384",
+    "name": "Donation",
+    "globalWinRate": 56.25,
+    "measuredOn": 173,
+    "distinctRates": 163,
+    "champions": [
+      {
+        "champion": "ksante",
+        "pairWinRate": 41.06,
+        "wins": 186,
+        "games": 453,
+        "recomputedPct": 41.0596,
+        "raw": {
+          "win_rate": "0.4106",
+          "num_games": "453",
+          "num_win_games": "186"
+        }
+      },
+      {
+        "champion": "samira",
+        "pairWinRate": 50.24,
+        "wins": 744,
+        "games": 1481,
+        "recomputedPct": 50.2363,
+        "raw": {
+          "win_rate": "0.5024",
+          "num_games": "1481",
+          "num_win_games": "744"
+        }
+      },
+      {
+        "champion": "yasuo",
+        "pairWinRate": 61.88,
+        "wins": 2258,
+        "games": 3649,
+        "recomputedPct": 61.88,
+        "raw": {
+          "win_rate": "0.6188",
+          "num_games": "3649",
+          "num_win_games": "2258"
+        }
+      }
+    ]
+  },
+  {
+    "augment": "1403",
+    "name": "Stats on Stats!",
+    "globalWinRate": 53.68,
+    "measuredOn": 173,
+    "distinctRates": 158,
+    "champions": [
+      {
+        "champion": "ksante",
+        "pairWinRate": 39.68,
+        "wins": 125,
+        "games": 315,
+        "recomputedPct": 39.6825,
+        "raw": {
+          "win_rate": "0.3968",
+          "num_games": "315",
+          "num_win_games": "125"
+        }
+      },
+      {
+        "champion": "taric",
+        "pairWinRate": 49.42,
+        "wins": 127,
+        "games": 257,
+        "recomputedPct": 49.4163,
+        "raw": {
+          "win_rate": "0.4942",
+          "num_games": "257",
+          "num_win_games": "127"
+        }
+      },
+      {
+        "champion": "fiora",
+        "pairWinRate": 60.78,
+        "wins": 499,
+        "games": 821,
+        "recomputedPct": 60.7795,
+        "raw": {
+          "win_rate": "0.6078",
+          "num_games": "821",
+          "num_win_games": "499"
+        }
+      }
+    ]
+  },
+  {
+    "augment": "2095",
+    "name": "High Roller",
+    "globalWinRate": 52.77,
+    "measuredOn": 173,
+    "distinctRates": 161,
+    "champions": [
+      {
+        "champion": "zoe",
+        "pairWinRate": 39.21,
+        "wins": 129,
+        "games": 329,
+        "recomputedPct": 39.2097,
+        "raw": {
+          "win_rate": "0.3921",
+          "num_games": "329",
+          "num_win_games": "129"
+        }
+      },
+      {
+        "champion": "tahmkench",
+        "pairWinRate": 52.22,
+        "wins": 1504,
+        "games": 2880,
+        "recomputedPct": 52.2222,
+        "raw": {
+          "win_rate": "0.5222",
+          "num_games": "2880",
+          "num_win_games": "1504"
+        }
+      },
+      {
+        "champion": "nilah",
+        "pairWinRate": 64.82,
+        "wins": 374,
+        "games": 577,
+        "recomputedPct": 64.818,
+        "raw": {
+          "win_rate": "0.6482",
+          "num_games": "577",
+          "num_win_games": "374"
+        }
+      }
+    ]
+  },
+  {
+    "augment": "2127",
+    "name": "Forged By The Master",
+    "globalWinRate": 55.29,
+    "measuredOn": 173,
+    "distinctRates": 159,
+    "champions": [
+      {
+        "champion": "yorick",
+        "pairWinRate": 39.19,
+        "wins": 116,
+        "games": 296,
+        "recomputedPct": 39.1892,
+        "raw": {
+          "win_rate": "0.3919",
+          "num_games": "296",
+          "num_win_games": "116"
+        }
+      },
+      {
+        "champion": "corki",
+        "pairWinRate": 49.18,
+        "wins": 603,
+        "games": 1226,
+        "recomputedPct": 49.1843,
+        "raw": {
+          "win_rate": "0.4918",
+          "num_games": "1226",
+          "num_win_games": "603"
+        }
+      },
+      {
+        "champion": "kindred",
+        "pairWinRate": 57.81,
+        "wins": 248,
+        "games": 429,
+        "recomputedPct": 57.8089,
+        "raw": {
+          "win_rate": "0.5781",
+          "num_games": "429",
+          "num_win_games": "248"
+        }
+      }
+    ]
+  },
+  {
+    "augment": "12317",
+    "name": "Pandora's Box",
+    "globalWinRate": 49.91,
+    "measuredOn": 173,
+    "distinctRates": 168,
+    "champions": [
+      {
+        "champion": "leblanc",
+        "pairWinRate": 37.74,
+        "wins": 234,
+        "games": 620,
+        "recomputedPct": 37.7419,
+        "raw": {
+          "win_rate": "0.3774",
+          "num_games": "620",
+          "num_win_games": "234"
+        }
+      },
+      {
+        "champion": "janna",
+        "pairWinRate": 45.86,
+        "wins": 155,
+        "games": 338,
+        "recomputedPct": 45.858,
+        "raw": {
+          "win_rate": "0.4586",
+          "num_games": "338",
+          "num_win_games": "155"
+        }
+      },
+      {
+        "champion": "fiora",
+        "pairWinRate": 56.71,
+        "wins": 452,
+        "games": 797,
+        "recomputedPct": 56.7127,
+        "raw": {
+          "win_rate": "0.5671",
+          "num_games": "797",
+          "num_win_games": "452"
+        }
+      }
+    ]
+  },
+  {
+    "augment": "1154",
+    "name": "Urf's Champion",
+    "globalWinRate": 53.59,
+    "measuredOn": 172,
+    "distinctRates": 164,
+    "champions": [
+      {
+        "champion": "ksante",
+        "pairWinRate": 36.24,
+        "wins": 212,
+        "games": 585,
+        "recomputedPct": 36.2393,
+        "raw": {
+          "win_rate": "0.3624",
+          "num_games": "585",
+          "num_win_games": "212"
+        }
+      },
+      {
+        "champion": "soraka",
+        "pairWinRate": 49.21,
+        "wins": 466,
+        "games": 947,
+        "recomputedPct": 49.208,
+        "raw": {
+          "win_rate": "0.4921",
+          "num_games": "947",
+          "num_win_games": "466"
+        }
+      },
+      {
+        "champion": "xinzhao",
+        "pairWinRate": 58.76,
+        "wins": 711,
+        "games": 1210,
+        "recomputedPct": 58.7603,
+        "raw": {
+          "win_rate": "0.5876",
+          "num_games": "1210",
+          "num_win_games": "711"
+        }
+      }
+    ]
+  }
+]

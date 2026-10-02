@@ -1,0 +1,36 @@
+{
+ "base": "http://localhost:4312",
+ "expect": "off",
+ "fetched": {
+  "pages": 7235,
+  "apiAndData": 17,
+  "scripts": 27
+ },
+ "detections": [],
+ "statsApis": [
+  {
+   "api": "POST /api/decision/evaluate",
+   "status": 503,
+   "body": "{\"error\":\"augment-stats-unavailable\"}"
+  },
+  {
+   "api": "POST /api/decision/champion-matrix",
+   "status": 503,
+   "body": "{\"error\":\"augment-stats-unavailable\"}"
+  },
+  {
+   "api": "GET /api/overlay/bootstrap",
+   "status": 503,
+   "body": "{\"error\":\"augment-stats-unavailable\"}"
+  },
+  {
+   "api": "GET /api/augments/synergy?id=ARAM_TankEngine",
+   "status": 503,
+   "body": "{\"error\":\"augment-stats-unavailable\"}"
+  }
+ ],
+ "serverErrors": [],
+ "oldPathsChecked": 0,
+ "notFound": [],
+ "verdict": "pass"
+}

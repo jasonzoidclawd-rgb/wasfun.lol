@@ -1,0 +1,40 @@
+        ],
+        "risk": "The ingest adapter still accepts a 0.51-point rate tolerance, and standalone snapshot validation checks possible counts rather than
+  reproducing WR numerically. Consumers and the verifier enforce the stricter precision; no candidate row fails it."
+      }
+    ],
+    "evidenceChecked": [
+      "Read repo/CLAUDE.md disclosure ladder and repo/AGENTS.md; inspected round-two diff and original/round-one blocker inputs.",
+      "Rehashed all 407 files named in proof/freeze.json: zero mismatches.",
+      "Independent Python raw-payload/Decimal checks and gzip comparisons: 173 roster IDs, 21,644 pairs, 211 globals; zero value/outcome-field
+  differences.",
+      "Direct Node v25 TypeScript execution using an in-memory alias resolver: 20,082 accessor outcomes, 18,942 champion display outcomes, zero
+  differences; 195 unavailable synergy results; bad-rate and unknown-population controls.",
+      "Independent replay and four-state run_refresh matrix under reviews/herdr/work/, with socket creation forbidden for the matrix; promotion negative
+  controls.",
+      "Independent aramgg_verify.py --archive ../proof/archive --candidate ../proof/candidate --out ../reviews/herdr/work/verifier-complete --run-
+  meta ../proof/bundle/run/run-meta.json: 25 checks PASS. Initial invocation with archive/run.json alone reported incomplete run identity; corrected by
+  supplying the specified complete run record.",
+      "Inspected recorded red/green suites, checkouts positive/negative logs, member renders, full site gates, public bundle boundary and switch-off
+  crawls.",
+      "Attempted Python suite rerun could not execute filesystem-copy tests against read-only frozen files; initial relative candidate paths were also
+  incorrect. The TMPDIR=/private/tmp retry was denied, not treated as a code failure or successful test. Did not rerun npm test/lint/build in the read-
+  only packet; recorded gates remain attributed to their recorded runs."
+    ],
+    "acceptanceConditions": [
+      "This PASS applies only to the frozen consumer-fix round at 50f3575b413287a4cb51667ff79920ccbb0907bf and digest
+  4fe4dbf89d4c8a122ef8a71c7bb38d97f0afc2a7af703407f0e087b7c79296e1.",
+      "Preserve the paid-run feed bytes, complete pair evidence, fail-closed significance guards, member/switch gates and four-file deterministic replay;
+  any substantive change requires a new freeze and review.",
+      "Production remains unapproved: resolve or explicitly decide the separately open product/data issues and satisfy the required production gates,
+  including the failing candidate test suite; do not waive a failed gate."
+    ]
+  }
+
+  Worked for 22m 32s • 12:12 AM
+                                                                                                      ⚠ 5h limit: 46% left · resets at 4:20 AM · /status
+
+› Ask Codex to do anything
+
+  GPT-6.1-Sol low · ~ · Complete review brief
+  ? for shortcuts                                                                                                               ⚠ 1 warning · f2 to view

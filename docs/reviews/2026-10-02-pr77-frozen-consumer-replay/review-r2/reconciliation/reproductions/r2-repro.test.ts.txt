@@ -1,0 +1,46 @@
+/**
+ * r2 reconciliation (§28): mechanical reproduction of the reviewer-only blocker astraHigh:A1 (Q7), run against the code
+ * under review, 50f3575, over the frozen candidate (the disposable site worktree, candidate in data/internal).
+ * Not committed as a test: copied in, run, removed.
+ *
+ *   cp r2-repro.test.ts.txt <site worktree>/src/lib/__tests__/zz-r2-repro.test.ts
+ *   REPRO_OUT=<file> npx vitest run src/lib/__tests__/zz-r2-repro.test.ts
+ */
+import { writeFileSync } from "node:fs";
+import { describe, test } from "vitest";
+import { computeSynergy } from "@/lib/augments/broadcast-stats";
+import { handleSynergy } from "@/lib/api/synergy";
+import { parsePatch } from "@/lib/patch";
+
+const OUT = process.env.REPRO_OUT ?? "";
+const SPECIFIC = { "augments[].winRate": { status: "champion-specific" } };
+const POPULATION = "aramgg-client-upload/WORLD";
+const synergy = (pairPatch: unknown, basePatch: unknown) => {
+  const row = { augmentId: "A", winRate: 60, wins: 3000, games: 5000, winRatePopulation: POPULATION,
+    winRatePatch: pairPatch, winRateDate: "2026-09-30" };
+  return computeSynergy({ semantics: SPECIFIC, champions: { yasuo: { augments: [row as never] } } }, "A",
+    { wr: 50, wrOutcome: { population: POPULATION, patch: basePatch as string, date: "2026-09-30", games: 400000 } });
+};
+
+describe.skipIf(!OUT)("r2 reviewer-only blocker", () => {
+  test("astraHigh:A1 — equal outcome patches that are not patches", async () => {
+    // the claim's two forms (" ", "unstated"), then other unknown forms; each the same on both sides
+    const unknown = [" ", "unstated", "UNSTATED", "   ", "n/a", "26", "26.19 ", "v26.19"].map((patch) => ({
+      patch, parsePatch: parsePatch(patch), synergy: synergy(patch, patch) }));
+    const syn = synergy("unstated", "unstated");
+    const res = await handleSynergy(new Request("http://test.local/api/synergy?id=A&locale=en"), {
+      statsEnabled: () => true, synergy: () => syn, globalWr: () => 50, isMember: async () => true,
+      champions: () => [{ slug: "yasuo", name: "Yasuo", icon: "yasuo.png" } as never], salt: () => "s",
+    });
+    const out = {
+      unknownEqual: unknown,
+      unknownEqualAvailable: unknown.filter((u) => u.synergy.available).map((u) => u.patch),
+      memberApiForUnstated: { status: res.status, body: await res.json() },
+      controls: {
+        known: synergy("26.19", "26.19"), empty: synergy("", ""), absent: synergy(null, null),
+        mismatch: synergy("26.18", "26.19"), oneUnknown: synergy("unstated", "26.19"),
+      },
+    };
+    writeFileSync(OUT, JSON.stringify(out, null, 1) + "\n");
+  });
+});

@@ -1,0 +1,205 @@
+{
+ "round2Verdict": "FAIL",
+ "confirmedBlockers": 1,
+ "blockers": {
+  "astraHigh:A1": {
+   "result": "open",
+   "claim": "Matching invalid patch strings are treated as known compatible patches, allowing unsupported significance claims.",
+   "evidence": {
+    "checks": {
+     "claimFormsAsked": true,
+     "noUnknownFormIsAPatch": true,
+     "everyUnknownFormRefused": false,
+     "memberApiRefusesUnstated": false,
+     "knownPatchStillTested": true,
+     "knownPatchesThatDifferRefused": true,
+     "emptyAbsentOrOneUnknownRefused": false
+    },
+    "unknownForms": {
+     " ": {
+      "available": true,
+      "rows": [
+       {
+        "slug": "yasuo",
+        "wr": 60,
+        "lift": 10,
+        "wins": 3000,
+        "games": 5000,
+        "population": "aramgg-client-upload/WORLD",
+        "patch": " ",
+        "date": "2026-09-30",
+        "generatedAt": null,
+        "minimumGames": null
+       }
+      ]
+     },
+     "unstated": {
+      "available": true,
+      "rows": [
+       {
+        "slug": "yasuo",
+        "wr": 60,
+        "lift": 10,
+        "wins": 3000,
+        "games": 5000,
+        "population": "aramgg-client-upload/WORLD",
+        "patch": "unstated",
+        "date": "2026-09-30",
+        "generatedAt": null,
+        "minimumGames": null
+       }
+      ]
+     },
+     "UNSTATED": {
+      "available": true,
+      "rows": [
+       {
+        "slug": "yasuo",
+        "wr": 60,
+        "lift": 10,
+        "wins": 3000,
+        "games": 5000,
+        "population": "aramgg-client-upload/WORLD",
+        "patch": "UNSTATED",
+        "date": "2026-09-30",
+        "generatedAt": null,
+        "minimumGames": null
+       }
+      ]
+     },
+     "   ": {
+      "available": true,
+      "rows": [
+       {
+        "slug": "yasuo",
+        "wr": 60,
+        "lift": 10,
+        "wins": 3000,
+        "games": 5000,
+        "population": "aramgg-client-upload/WORLD",
+        "patch": "   ",
+        "date": "2026-09-30",
+        "generatedAt": null,
+        "minimumGames": null
+       }
+      ]
+     },
+     "n/a": {
+      "available": true,
+      "rows": [
+       {
+        "slug": "yasuo",
+        "wr": 60,
+        "lift": 10,
+        "wins": 3000,
+        "games": 5000,
+        "population": "aramgg-client-upload/WORLD",
+        "patch": "n/a",
+        "date": "2026-09-30",
+        "generatedAt": null,
+        "minimumGames": null
+       }
+      ]
+     },
+     "26": {
+      "available": true,
+      "rows": [
+       {
+        "slug": "yasuo",
+        "wr": 60,
+        "lift": 10,
+        "wins": 3000,
+        "games": 5000,
+        "population": "aramgg-client-upload/WORLD",
+        "patch": "26",
+        "date": "2026-09-30",
+        "generatedAt": null,
+        "minimumGames": null
+       }
+      ]
+     },
+     "26.19 ": {
+      "available": true,
+      "rows": [
+       {
+        "slug": "yasuo",
+        "wr": 60,
+        "lift": 10,
+        "wins": 3000,
+        "games": 5000,
+        "population": "aramgg-client-upload/WORLD",
+        "patch": "26.19 ",
+        "date": "2026-09-30",
+        "generatedAt": null,
+        "minimumGames": null
+       }
+      ]
+     },
+     "v26.19": {
+      "available": true,
+      "rows": [
+       {
+        "slug": "yasuo",
+        "wr": 60,
+        "lift": 10,
+        "wins": 3000,
+        "games": 5000,
+        "population": "aramgg-client-upload/WORLD",
+        "patch": "v26.19",
+        "date": "2026-09-30",
+        "generatedAt": null,
+        "minimumGames": null
+       }
+      ]
+     }
+    },
+    "memberApi": {
+     "status": 200,
+     "body": {
+      "available": true,
+      "member": true,
+      "count": 1,
+      "rows": [
+       {
+        "slug": "yasuo",
+        "wr": 60,
+        "lift": 10,
+        "wins": 3000,
+        "games": 5000,
+        "population": "aramgg-client-upload/WORLD",
+        "patch": "unstated",
+        "date": "2026-09-30",
+        "generatedAt": null,
+        "minimumGames": null,
+        "name": "Yasuo",
+        "icon": "yasuo.png"
+       }
+      ]
+     }
+    },
+    "controls": {
+     "known": {
+      "available": true,
+      "rows": 1
+     },
+     "empty": {
+      "available": false,
+      "reason": "missing-outcome-provenance"
+     },
+     "absent": {
+      "available": false,
+      "reason": "missing-outcome-provenance"
+     },
+     "mismatch": {
+      "available": false,
+      "reason": "patch-mismatch"
+     },
+     "oneUnknown": {
+      "available": false,
+      "reason": "patch-mismatch"
+     }
+    }
+   }
+  }
+ }
+}

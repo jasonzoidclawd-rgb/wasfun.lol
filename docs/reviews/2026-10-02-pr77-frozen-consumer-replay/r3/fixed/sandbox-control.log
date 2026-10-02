@@ -1,0 +1,2 @@
+# positive control: the same sandbox profile refuses an outbound connection
+refused: PermissionError: [Errno 1] Operation not permitted

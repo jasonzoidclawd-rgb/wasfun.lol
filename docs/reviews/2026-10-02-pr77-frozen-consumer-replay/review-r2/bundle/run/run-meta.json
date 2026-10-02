@@ -1,0 +1,25 @@
+{
+  "runId": "36798238905",
+  "runAttempt": "1",
+  "event": "push",
+  "ref": "refs/heads/claude/aramgg-production-proof",
+  "mode": "paid",
+  "gitSha": "6e6b4a6de65b607797a8098288a69878518c44d9",
+  "mainSha": "c6e62fc364e96334ccc05b6496e1d4428e127b2e",
+  "pr77HeadSha": "b5884a6535ce81ee72b75e1e1f2db79a3d69e0a7",
+  "structuralPatch": "26.19",
+  "creditsBefore": {
+    "checkedAt": "2026-10-01T00:51:59.030981+00:00",
+    "cost": 0,
+    "usedToday": 0,
+    "daily": 200,
+    "remaining": 200
+  },
+  "creditsAfter": {
+    "checkedAt": "2026-10-01T00:59:20.767553+00:00",
+    "cost": 0,
+    "usedToday": 175,
+    "daily": 200,
+    "remaining": 25
+  }
+}

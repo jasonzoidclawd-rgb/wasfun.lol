@@ -1,0 +1,18 @@
+# Herdr's Codex session as started, before the brief (herdr workspace w8 "herdr-r1", pane w8:p1)
+2026-10-02T07:35Z  herdr agent start herdr --kind codex --pane w8:p1 --timeout 120000 -- -c features.memories=false
+  The pane's environment was checked first: ARAMGG_DATA_API_KEY and WASFUN_ARAMGG_LANE unset; cwd the home directory.
+  Codex's folder prompt was answered "Open restricted" (untrusted: a command outside Codex's own read-only set waits
+  for approval; supervise.py answers each and logs it in herdr-approvals.jsonl).
+Model and effort: the screen reads "GPT-6.1-Sol low"; the original proof run's Herdr screen read "GPT-6.1-Sol default"
+  (its herdr-screen-before.txt). Codex's model catalog (models_cache.json, fetched 2026-10-02) gives gpt-6.1-sol
+  default_reasoning_level "low", and the user's Codex config sets model_reasoning_effort = "low": the same effort,
+  shown by name instead of as the default. The original session's thread record in Codex's state database: model
+  gpt-6.1-sol, reasoning effort unset (the model's default), approval mode untrusted.
+Memories: -c features.memories=false, so that nothing from earlier Codex sessions is carried into this one (the
+  original session ran with memories enabled).
+Startup warnings (f2), as shown:
+  1 of 2, Startup: "Running without the shared background server: command-line configuration overrides (-c, --enable,
+    --disable, or --search) requires embedded mode."
+  2 of 2, Warning: "Heads up, you have less than 50% of your 5h limit left. Run /status for a breakdown."
+    (status line: "5h limit: 42% left · resets at 8:14 PM", i.e. 12:14Z)
+  Also shown: "Update available! 0.159.2 -> 0.160.0". Not updated: the original session ran 0.159.2, as does this one.

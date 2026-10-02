@@ -1,0 +1,94 @@
+# Astra r3: codex exec exited 1 (astra-run.json). Before Herdr's session, a structural check of the sealed output: the
+# directory is opened for traversal only (mode 100: no listing), files are stat'ed and parsed by a script that prints
+# no review content (sizes, hash check, JSON structure, error-marker counts), then the directory is sealed again (000).
+2026-10-02T17:22:42Z
+stat: <scratch>/sealed/r3/astra/review-1.md: stat: No such file or directory
+-r--r--r-- 1138923 bytes <scratch>/sealed/r3/astra/astra.log
+-r--r--r-- 76 bytes <scratch>/sealed/r3/astra/astra-run.json
+-r--r--r-- 17575 bytes <scratch>/sealed/r3/astra/prompt-1.md
+-r--r--r-- 282 bytes <scratch>/sealed/r3/astra/SHA256SUMS
+prompt-1.md: OK
+astra.log: OK
+astra-run.json: OK
+shasum: WARNING: 1 line is improperly formatted
+Traceback (most recent call last):
+  File "<stdin>", line 4, in <module>
+  File "~/.local/share/uv/python/cpython-3.11.15-macos-aarch64-none/lib/python3.11/pathlib.py", line 1058, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.11.15-macos-aarch64-none/lib/python3.11/pathlib.py", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<scratch>/sealed/r3/astra/review-1.md'
+2026-10-02T17:22:43Z
+d--------- jason <scratch>/sealed/r3/astra
+ls: <scratch>/sealed/r3/astra: Permission denied
+# second pass: no review-1.md exists (codex exec wrote no final message). Error markers in astra.log, counted; lines
+# shown only when they are error or limit messages (first 200 characters)
+2026-10-02T17:22:53Z
+astra.log lines: 8170
+lines matching 'usage limit': 2
+lines matching 'rate limit': 0
+lines matching '\\b429\\b': 3
+lines matching 'stream (?:error|disconnected)': 0
+lines matching '^ERROR': 5
+lines matching '^error': 5
+lines matching 'Reconnecting': 0
+lines matching 'turn aborted': 0
+lines matching 'context window': 0
+lines matching 'tokens used': 1
+lines matching 'hit your': 2
+error/limit lines (last 6):
+   ERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at 4:20 AM.
+   ERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at 4:20 AM.
+2026-10-02T17:22:53Z
+d--------- jason <scratch>/sealed/r3/astra
+# third: the failed attempt is kept, sealed, as attempt-1/ (its own SHA256SUMS; prompt-1.md copied beside it), so a rerun
+# with the same prompt-1.md cannot overwrite it; attempt-1/ stays mode 000 until reconciliation
+2026-10-02T17:23:51Z
+prompt-1.md: OK
+astra.log: OK
+astra-run.json: OK
+shasum: WARNING: 1 line is improperly formatted
+drwx------ jason <scratch>/sealed/r3/astra
+d--------- jason <scratch>/sealed/r3/astra/attempt-1
+-r--r--r-- jason <scratch>/sealed/r3/astra/prompt-1.md
+total 40
+drwx------  4 jason  wheel    128 10  3 01:23 .
+drwxr-xr-x  3 jason  wheel     96 10  3 01:10 ..
+d---------  6 jason  wheel    192 10  3 01:23 attempt-1
+-r--r--r--  1 jason  wheel  17575 10  3 01:10 prompt-1.md
+d--------- jason <scratch>/sealed/r3/astra
+# fourth: Codex limits read in a throwaway session (herdr workspace 'codex-status', closed after; no prompt sent but /status)
+2026-10-02T17:24:52Z
+  Model:               GPT-6.1-Sol (reasoning low, summaries auto)
+  Account:             Plus
+  5h limit:            [░░░░░░░░░░░░░░░░░░░░] 0% left (resets 4:20 AM)
+  Weekly limit:        [████████████░░░░░░░░] 59% left (resets 7:31 PM on 5 Oct)
+# fifth: the rerun after the limit's reset (04:20 local): the sealed directory opened (755) for astra.sh, attempt-1/
+# left as it was (000); the same prompt-1.md
+2026-10-02T20:21:27Z
+astra done: exit 0, 2026-10-02T20:21:27Z -> 2026-10-02T20:38:25Z (sealed; not read)
+# attempt-1/ put back to 000 (astra.sh's final chmod 444 "$S"/* had made it 444); the directory sealed again (000)
+2026-10-02T20:38:25Z
+d--------- jason <scratch>/sealed/r3/astra
+# sixth: the rerun's structural check, before Herdr's session. The directory is opened for traversal only (mode 100:
+# no listing); the files are stat'ed and hash-checked; review-1.md is parsed by aramgg_reconcile.py's own parse_review and
+# review_problems (as reconcile will) in a script that prints only whether it is readable and how many structural problems
+# it has: no verdict, no findings, no content. Then the directory is sealed again (000), attempt-1/ still 000.
+2026-10-02T20:39:35Z
+-r--r--r-- 26083 bytes <scratch>/sealed/r3/astra/review-1.md
+-r--r--r-- 596723 bytes <scratch>/sealed/r3/astra/astra.log
+-r--r--r-- 76 bytes <scratch>/sealed/r3/astra/astra-run.json
+-r--r--r-- 17575 bytes <scratch>/sealed/r3/astra/prompt-1.md
+-r--r--r-- 313 bytes <scratch>/sealed/r3/astra/SHA256SUMS
+d--------- 192 bytes <scratch>/sealed/r3/astra/attempt-1
+prompt-1.md: OK
+review-1.md: OK
+astra.log: OK
+astra-run.json: OK
+review-1.md readable by parse_review: True; structural problems (review_problems): 0
+2026-10-02T20:39:35Z
+d--------- jason <scratch>/sealed/r3/astra
+ls: <scratch>/sealed/r3/astra: Permission denied
+stat: <scratch>/sealed/r3/astra/attempt-1: stat: Permission denied

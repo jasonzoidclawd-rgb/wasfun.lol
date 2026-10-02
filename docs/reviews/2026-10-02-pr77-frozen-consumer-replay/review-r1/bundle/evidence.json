@@ -1,0 +1,1006 @@
+{
+  "verdict": "PASS",
+  "checks": {
+    "inputs": {
+      "archiveFiles": 179,
+      "candidateFiles": 4,
+      "status": "PASS",
+      "detail": "archive holds 179 files, the candidate 4"
+    },
+    "same-release": {
+      "dataVersion": "16.19.2",
+      "gamePatch": "16.19",
+      "seen": {
+        "config.json": [
+          "16.19.2",
+          "16.19"
+        ],
+        "config.json after the loop": [
+          "16.19.2",
+          "16.19"
+        ],
+        "augments.json meta": [
+          "16.19.2",
+          "16.19"
+        ],
+        "champions.json meta": [
+          "16.19.2",
+          "16.19"
+        ],
+        "run.json": [
+          "16.19.2",
+          "16.19"
+        ],
+        "augment-stats-feed": [
+          "16.19.2",
+          "16.19"
+        ],
+        "champion-build-feed": [
+          "16.19.2",
+          "16.19"
+        ]
+      },
+      "tupleVersions": {
+        "16.19": 173
+      },
+      "status": "PASS",
+      "detail": "one release 16.19.2 everywhere"
+    },
+    "roster": {
+      "expected": 173,
+      "roster": 173,
+      "mapped": 173,
+      "missing": [],
+      "duplicates": [],
+      "extra": [],
+      "providerChampionIds": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "29",
+        "30",
+        "31",
+        "32",
+        "33",
+        "34",
+        "35",
+        "36",
+        "37",
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "43",
+        "44",
+        "45",
+        "48",
+        "50",
+        "51",
+        "53",
+        "54",
+        "55",
+        "56",
+        "57",
+        "58",
+        "59",
+        "60",
+        "61",
+        "62",
+        "63",
+        "64",
+        "67",
+        "68",
+        "69",
+        "72",
+        "74",
+        "75",
+        "76",
+        "77",
+        "78",
+        "79",
+        "80",
+        "81",
+        "82",
+        "83",
+        "84",
+        "85",
+        "86",
+        "89",
+        "90",
+        "91",
+        "92",
+        "96",
+        "98",
+        "99",
+        "101",
+        "102",
+        "103",
+        "104",
+        "105",
+        "106",
+        "107",
+        "110",
+        "111",
+        "112",
+        "113",
+        "114",
+        "115",
+        "117",
+        "119",
+        "120",
+        "121",
+        "122",
+        "126",
+        "127",
+        "131",
+        "133",
+        "134",
+        "136",
+        "141",
+        "142",
+        "143",
+        "145",
+        "147",
+        "150",
+        "154",
+        "157",
+        "161",
+        "163",
+        "164",
+        "166",
+        "200",
+        "201",
+        "202",
+        "203",
+        "221",
+        "222",
+        "223",
+        "233",
+        "234",
+        "235",
+        "236",
+        "238",
+        "240",
+        "245",
+        "246",
+        "254",
+        "266",
+        "267",
+        "268",
+        "350",
+        "360",
+        "412",
+        "420",
+        "421",
+        "427",
+        "429",
+        "432",
+        "497",
+        "498",
+        "516",
+        "517",
+        "518",
+        "523",
+        "526",
+        "555",
+        "711",
+        "777",
+        "799",
+        "800",
+        "804",
+        "805",
+        "875",
+        "876",
+        "887",
+        "888",
+        "893",
+        "895",
+        "897",
+        "901",
+        "902",
+        "904",
+        "910",
+        "950"
+      ],
+      "rankedProviderIds": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "29",
+        "30",
+        "31",
+        "32",
+        "33",
+        "34",
+        "35",
+        "36",
+        "37",
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "43",
+        "44",
+        "45",
+        "48",
+        "50",
+        "51",
+        "53",
+        "54",
+        "55",
+        "56",
+        "57",
+        "58",
+        "59",
+        "60",
+        "61",
+        "62",
+        "63",
+        "64",
+        "67",
+        "68",
+        "69",
+        "72",
+        "74",
+        "75",
+        "76",
+        "77",
+        "78",
+        "79",
+        "80",
+        "81",
+        "82",
+        "83",
+        "84",
+        "85",
+        "86",
+        "89",
+        "90",
+        "91",
+        "92",
+        "96",
+        "98",
+        "99",
+        "101",
+        "102",
+        "103",
+        "104",
+        "105",
+        "106",
+        "107",
+        "110",
+        "111",
+        "112",
+        "113",
+        "114",
+        "115",
+        "117",
+        "119",
+        "120",
+        "121",
+        "122",
+        "126",
+        "127",
+        "131",
+        "133",
+        "134",
+        "136",
+        "141",
+        "142",
+        "143",
+        "145",
+        "147",
+        "150",
+        "154",
+        "157",
+        "161",
+        "163",
+        "164",
+        "166",
+        "200",
+        "201",
+        "202",
+        "203",
+        "221",
+        "222",
+        "223",
+        "233",
+        "234",
+        "235",
+        "236",
+        "238",
+        "240",
+        "245",
+        "246",
+        "254",
+        "266",
+        "267",
+        "268",
+        "350",
+        "360",
+        "412",
+        "420",
+        "421",
+        "427",
+        "429",
+        "432",
+        "497",
+        "498",
+        "516",
+        "517",
+        "518",
+        "523",
+        "526",
+        "555",
+        "711",
+        "777",
+        "799",
+        "800",
+        "804",
+        "805",
+        "875",
+        "876",
+        "887",
+        "888",
+        "893",
+        "895",
+        "897",
+        "901",
+        "902",
+        "904",
+        "910",
+        "950"
+      ],
+      "candidateChampions": 173,
+      "candidateNotRiotId": [],
+      "rosterNotInCandidate": [],
+      "candidateNotInRoster": [],
+      "buildFailures": [],
+      "status": "PASS",
+      "detail": "expected = 173 / mapped = 173 / missing = 0 / duplicates = 0"
+    },
+    "archive-coverage": {
+      "payloadStatus": {
+        "ok": 173
+      },
+      "notOk": {},
+      "archivedButNotRanked": [],
+      "status": "PASS",
+      "detail": "173 of 173 ranked champions archived with a payload"
+    },
+    "provider-lists-complete": {
+      "championsShort": [],
+      "championsInconsistent": [],
+      "championsWithoutTotal": [],
+      "status": "PASS",
+      "detail": "every champion lists exactly its declared total, ranked 1..total"
+    },
+    "global-rows": {
+      "listed": 211,
+      "published": 211,
+      "notPublished": [],
+      "live": 211,
+      "status": "PASS",
+      "detail": "211 global rows equal augments.json"
+    },
+    "identities": {
+      "globalLive": 211,
+      "resolved": 195,
+      "byMethod": {
+        "key": 195,
+        "alias:unresolved": 16
+      },
+      "pairRowsByMethod": {
+        "key": 20451,
+        "alias:unresolved": 1193
+      },
+      "reviewedProviderOnly": [
+        {
+          "sourceSlug": "2115",
+          "name": "Squishy Slappy Grab",
+          "rarity": "prismatic",
+          "reviewedAt": "2026-09-28",
+          "reason": "ARAMGG live row 2115 (Squishy Slappy Grab, prismatic; sourceKey SquishySlappyGrab) was reviewed after the 2026-09-28 live API ingest. No independently verified augmentId exists in the current site catalog for this provider identity. Preserve the provider row for baselines/provenance but leave augmentId unresolved rather than guessing."
+        },
+        {
+          "sourceSlug": "2116",
+          "name": "Pursuit of Power",
+          "rarity": "gold",
+          "reviewedAt": "2026-09-28",
+          "reason": "ARAMGG live row 2116 (Pursuit of Power, gold; sourceKey SpecializedEmpowerment) was reviewed after the 2026-09-28 live API ingest. No independently verified augmentId exists in the current site catalog for this provider identity. Preserve the provider row for baselines/provenance but leave augmentId unresolved rather than guessing."
+        },
+        {
+          "sourceSlug": "2125",
+          "name": "It's Go Time",
+          "rarity": "silver",
+          "reviewedAt": "2026-09-28",
+          "reason": "ARAMGG live row 2125 (It's Go Time, silver; sourceKey ItsGoTime) was reviewed after the 2026-09-28 live API ingest. No independently verified augmentId exists in the current site catalog for this provider identity. Preserve the provider row for baselines/provenance but leave augmentId unresolved rather than guessing."
+        },
+        {
+          "sourceSlug": "2127",
+          "name": "Forged By The Master",
+          "rarity": "silver",
+          "reviewedAt": "2026-09-28",
+          "reason": "ARAMGG live row 2127 (Forged By The Master, silver; sourceKey ForgedByTheMaster) was reviewed after the 2026-09-28 live API ingest. No independently verified augmentId exists in the current site catalog for this provider identity. Preserve the provider row for baselines/provenance but leave augmentId unresolved rather than guessing."
+        },
+        {
+          "sourceSlug": "2129",
+          "name": "Terrain'd",
+          "rarity": "gold",
+          "reviewedAt": "2026-09-28",
+          "reason": "ARAMGG live row 2129 (Terrain'd, gold; sourceKey Terraind) was reviewed after the 2026-09-28 live API ingest. No independently verified augmentId exists in the current site catalog for this provider identity. Preserve the provider row for baselines/provenance but leave augmentId unresolved rather than guessing."
+        },
+        {
+          "sourceSlug": "2131",
+          "name": "Don't Change the Channel",
+          "rarity": "silver",
+          "reviewedAt": "2026-09-28",
+          "reason": "ARAMGG live row 2131 (Don't Change the Channel, silver; sourceKey DontChangeTheChannel) was reviewed after the 2026-09-28 live API ingest. No independently verified augmentId exists in the current site catalog for this provider identity. Preserve the provider row for baselines/provenance but leave augmentId unresolved rather than guessing."
+        },
+        {
+          "sourceSlug": "2132",
+          "name": "Warlock Juicebox",
+          "rarity": "gold",
+          "reviewedAt": "2026-09-28",
+          "reason": "ARAMGG live row 2132 (Warlock Juicebox, gold; sourceKey WarlockJuicebox) was reviewed after the 2026-09-28 live API ingest. No independently verified augmentId exists in the current site catalog for this provider identity. Preserve the provider row for baselines/provenance but leave augmentId unresolved rather than guessing."
+        },
+        {
+          "sourceSlug": "2135",
+          "name": "Pin Cushion",
+          "rarity": "prismatic",
+          "reviewedAt": "2026-09-28",
+          "reason": "ARAMGG live row 2135 (Pin Cushion, prismatic; sourceKey Overkill) was reviewed after the 2026-09-28 live API ingest. No independently verified augmentId exists in the current site catalog for this provider identity. Preserve the provider row for baselines/provenance but leave augmentId unresolved rather than guessing."
+        },
+        {
+          "sourceSlug": "2136",
+          "name": "Trusty Weapon",
+          "rarity": "silver",
+          "reviewedAt": "2026-09-28",
+          "reason": "ARAMGG live row 2136 (Trusty Weapon, silver; sourceKey TrustyWeapon) was reviewed after the 2026-09-28 live API ingest. No independently verified augmentId exists in the current site catalog for this provider identity. Preserve the provider row for baselines/provenance but leave augmentId unresolved rather than guessing."
+        },
+        {
+          "sourceSlug": "2137",
+          "name": "Pat On The Back",
+          "rarity": "gold",
+          "reviewedAt": "2026-09-28",
+          "reason": "ARAMGG live row 2137 (Pat On The Back, gold; sourceKey PatOnTheBack) was reviewed after the 2026-09-28 live API ingest. No independently verified augmentId exists in the current site catalog for this provider identity. Preserve the provider row for baselines/provenance but leave augmentId unresolved rather than guessing."
+        },
+        {
+          "sourceSlug": "2138",
+          "name": "Adaptive Ward",
+          "rarity": "silver",
+          "reviewedAt": "2026-09-28",
+          "reason": "ARAMGG live row 2138 (Adaptive Ward, silver; sourceKey WardingWeapon) was reviewed after the 2026-09-28 live API ingest. No independently verified augmentId exists in the current site catalog for this provider identity. Preserve the provider row for baselines/provenance but leave augmentId unresolved rather than guessing."
+        },
+        {
+          "sourceSlug": "2139",
+          "name": "Porcupine",
+          "rarity": "gold",
+          "reviewedAt": "2026-09-28",
+          "reason": "ARAMGG live row 2139 (Porcupine, gold; sourceKey PinCushion) was reviewed after the 2026-09-28 live API ingest. No independently verified augmentId exists in the current site catalog for this provider identity. Preserve the provider row for baselines/provenance but leave augmentId unresolved rather than guessing."
+        },
+        {
+          "sourceSlug": "2140",
+          "name": "Upgrade Ravenous Hydra",
+          "rarity": "gold",
+          "reviewedAt": "2026-09-28",
+          "reason": "ARAMGG live row 2140 (Upgrade Ravenous Hydra, gold; sourceKey Upgrade_Ravenous) was reviewed after the 2026-09-28 live API ingest. No independently verified augmentId exists in the current site catalog for this provider identity. Preserve the provider row for baselines/provenance but leave augmentId unresolved rather than guessing."
+        },
+        {
+          "sourceSlug": "2141",
+          "name": "Ultra Hydra",
+          "rarity": "prismatic",
+          "reviewedAt": "2026-09-28",
+          "reason": "ARAMGG live row 2141 (Ultra Hydra, prismatic; sourceKey Quest_UltraHydra) was reviewed after the 2026-09-28 live API ingest. No independently verified augmentId exists in the current site catalog for this provider identity. Preserve the provider row for baselines/provenance but leave augmentId unresolved rather than guessing."
+        },
+        {
+          "sourceSlug": "2143",
+          "name": "Upgrade Sundered Sky",
+          "rarity": "gold",
+          "reviewedAt": "2026-09-28",
+          "reason": "ARAMGG live row 2143 (Upgrade Sundered Sky, gold; sourceKey Upgrade_SunderedSky) was reviewed after the 2026-09-28 live API ingest. No independently verified augmentId exists in the current site catalog for this provider identity. Preserve the provider row for baselines/provenance but leave augmentId unresolved rather than guessing."
+        },
+        {
+          "sourceSlug": "2157",
+          "name": "Upgrade Death's Dance",
+          "rarity": "silver",
+          "reviewedAt": "2026-09-28",
+          "reason": "ARAMGG live row 2157 (Upgrade Death's Dance, silver; sourceKey Upgrade_DeathDance) was reviewed after the 2026-09-28 live API ingest. No independently verified augmentId exists in the current site catalog for this provider identity. Preserve the provider row for baselines/provenance but leave augmentId unresolved rather than guessing."
+        }
+      ],
+      "unreviewed": [],
+      "unjustified": [],
+      "duplicateIdentities": [],
+      "pairIdentityProblems": [],
+      "pairIdentityProblemCount": 0,
+      "status": "PASS",
+      "detail": "211 live identities decided ({'key': 195, 'alias:unresolved': 16}); pair rows inherit them"
+    },
+    "champion-rows": {
+      "problems": [],
+      "status": "PASS",
+      "detail": "173 champion rows equal champions.json"
+    },
+    "pair-accounting": {
+      "rawRows": 21644,
+      "candidateRows": 21644,
+      "droppedZeroGame": [],
+      "fabricated": [],
+      "unaccounted": [],
+      "droppedButPresent": [],
+      "dropRecordMismatch": [],
+      "duplicatePairs": [],
+      "normalizerReport": {
+        "globalAugmentsNotPublished": 0,
+        "augmentsWithoutRarity": 0,
+        "championsNotRanked": 0,
+        "otherPatchRows": 0,
+        "perChampionFileMissing": 0,
+        "championAugmentsNotInAugmentList": 0,
+        "championAugmentsWithoutPickRate": 0,
+        "championAugmentOutcomesPublished": 20082,
+        "championAugmentOutcomesNotPublished": 1562,
+        "sourceDates": {
+          "earliest": "2026-09-26",
+          "latest": "2026-09-26",
+          "spreadDays": 0
+        }
+      },
+      "status": "PASS",
+      "detail": "21644 raw rows = 21644 candidate rows + 0 dropped zero-game rows"
+    },
+    "pair-values": {
+      "rowsCompared": 21644,
+      "valueMismatches": [],
+      "valueMismatchCount": 0,
+      "unexpectedKeys": {},
+      "listOrderProblems": [],
+      "status": "PASS",
+      "detail": "all 21644 pair rows equal their raw rows field by field"
+    },
+    "triplets": {
+      "measuredRows": 20082,
+      "notPublishedRows": 1562,
+      "partialTriplets": [],
+      "countsOutOfRange": [],
+      "arithmeticMismatches": [],
+      "arithmeticMismatchCount": 0,
+      "candidateMismatches": [],
+      "maxAbsErrorPct": 0.005,
+      "tolerance": "half a unit in the last published place of win_rate (at least 4 places: 0.005 pp)",
+      "status": "PASS",
+      "detail": "20082 measured rows: wins/games reproduces win_rate (max 0.0050 pp)"
+    },
+    "zero-games": {
+      "zeroGameRowsInCandidate": [],
+      "zeroGameGlobalRows": [],
+      "dropped": {
+        "globalAugments": 0,
+        "champions": 0,
+        "championAugments": 0
+      },
+      "status": "PASS",
+      "detail": "no measured row has zero games; 0 zero-game pair rows dropped and recorded"
+    },
+    "semantics": {
+      "semanticsStatus": "champion-specific",
+      "labelsFromProvider": [
+        "champion-specific",
+        "not-published"
+      ],
+      "rowsCompared": 20082,
+      "rowsEqualToGlobal": 7,
+      "rowsDifferent": 20075,
+      "percentEqual": 0.03485708594761478,
+      "equalRows": [
+        {
+          "champion": "sett",
+          "augment": "2077",
+          "pairWinRate": 51.82,
+          "globalWinRate": 51.82,
+          "wins": 1578,
+          "games": 3045
+        },
+        {
+          "champion": "shyvana",
+          "augment": "1326",
+          "pairWinRate": 49.8,
+          "globalWinRate": 49.8,
+          "wins": 369,
+          "games": 741
+        },
+        {
+          "champion": "xayah",
+          "augment": "2024",
+          "pairWinRate": 48.46,
+          "globalWinRate": 48.46,
+          "wins": 551,
+          "games": 1137
+        },
+        {
+          "champion": "yuumi",
+          "augment": "1358",
+          "pairWinRate": 47.92,
+          "globalWinRate": 47.92,
+          "wins": 230,
+          "games": 480
+        },
+        {
+          "champion": "ziggs",
+          "augment": "1337",
+          "pairWinRate": 52.27,
+          "globalWinRate": 52.27,
+          "wins": 288,
+          "games": 551
+        },
+        {
+          "champion": "renata",
+          "augment": "1136",
+          "pairWinRate": 51.96,
+          "globalWinRate": 51.96,
+          "wins": 516,
+          "games": 993
+        },
+        {
+          "champion": "olaf",
+          "augment": "2005",
+          "pairWinRate": 48.68,
+          "globalWinRate": 48.68,
+          "wins": 166,
+          "games": 341
+        }
+      ],
+      "equalRowsAreDenominatorBacked": true,
+      "augmentsWithOneValueAcrossChampions": [],
+      "feedReports": {
+        "rowsEqualToGlobal": 7,
+        "rowsCompared": 20082,
+        "rowsWithRate": 20082,
+        "rowsNotPublished": 1562
+      },
+      "comparisonNote": "pair outcomes are ARAMGG client uploads (per row winRatePopulation); the global rate is the release's own population: a difference also reflects that",
+      "status": "PASS",
+      "detail": "champion-specific: 7/20082 rows equal the global rate (0.035%), each with its own wins/games"
+    },
+    "appearance": {
+      "unitStatus": "unconfirmed",
+      "unitMeaning": "per-champion stats_json.augments[id].pick_rate: Tencent's 0-1 pick/appearance rate of the augment on this champion, published with its official rank and tier; denominator not defined by ARAMGG",
+      "rowsWithAppearance": 21644,
+      "rowsWithoutAppearance": 0,
+      "championsWithAppearance": 173,
+      "rowsEqualToGlobalPickRate": 0,
+      "outOfRange": [],
+      "rowsCarryingPickRate": [],
+      "perChampionSumPct": {
+        "min": 358.77,
+        "median": 370.38,
+        "max": 379.62
+      },
+      "uiSemantic": "Seen/appearance: denominator not defined by ARAMGG, never a champion pick rate",
+      "status": "PASS",
+      "detail": "21644 appearance values, unit unconfirmed (Seen), 0 equal to the global pick rate"
+    },
+    "win-rate-provenance": {
+      "populations": {
+        "aramgg-client-upload/WORLD": 20082
+      },
+      "patches": {
+        "26.19": 15382,
+        "26.18": 4142,
+        "26.17": 486,
+        "unstated": 72
+      },
+      "dates": {
+        "2026-09-30": 15382,
+        "2026-09-21": 4142,
+        "2026-09-07": 486,
+        "unstated": 72
+      },
+      "minimumGames": {
+        "255": 20082
+      },
+      "belowStatedFloor": [],
+      "feedWinRatePatchesSeen": {
+        "26.17": 486,
+        "26.18": 4142,
+        "26.19": 15382,
+        "unstated": 72
+      },
+      "feedWinRateDates": {
+        "earliest": "2026-09-07",
+        "latest": "2026-09-30"
+      },
+      "status": "PASS",
+      "detail": "per-row outcome provenance kept: {'aramgg-client-upload/WORLD': 20082}, patches {'26.19': 15382, '26.18': 4142, '26.17': 486, 'unstated': 72}"
+    },
+    "provenance": {
+      "dataDate": "2026-09-26",
+      "latestRawDate": "2026-09-26",
+      "laneVersion": 5,
+      "populations": {
+        "champions": {
+          "tencent/CN": 173
+        },
+        "championAugments": {
+          "tencent/CN": 21644
+        },
+        "championAugmentWinRates": {
+          "aramgg-client-upload/WORLD": 20082
+        }
+      },
+      "statsPopulations": {
+        "rates": {
+          "tencent/CN": 211
+        },
+        "winRate": {
+          "tencent/CN": 211
+        }
+      },
+      "fetchedAt": "2026-10-01T00:51:59.150601+00:00",
+      "publishedAt": "2026-09-30T17:18:30.492Z",
+      "status": "PASS",
+      "detail": "one provider, one release, dated by its earliest source row (2026-09-26)"
+    },
+    "legacy-leakage": {
+      "filesNamingArammayhem": [],
+      "championsWithHistory": [],
+      "status": "PASS",
+      "detail": "no candidate file names the legacy provider; no champion carries legacy history"
+    },
+    "snapshots": {
+      "candidateDate": "2026-09-26",
+      "existing": {
+        "2026-09-21/augment-stats-feed.json.gz": {
+          "provider": "arammayhem.com",
+          "dataVersion": null,
+          "patch": "26.19"
+        },
+        "2026-09-21/champion-build-feed.json.gz": {
+          "provider": "arammayhem.com",
+          "dataVersion": null,
+          "patch": "26.19"
+        },
+        "2026-09-25/augment-stats-feed.json.gz": {
+          "provider": "arammayhem.com",
+          "dataVersion": null,
+          "patch": "26.19"
+        },
+        "2026-09-25/champion-build-feed.json.gz": {
+          "provider": "arammayhem.com",
+          "dataVersion": null,
+          "patch": "26.19"
+        },
+        "2026-09-28/augment-stats-feed.json.gz": {
+          "provider": "arammayhem.com",
+          "dataVersion": null,
+          "patch": "26.19"
+        },
+        "2026-09-28/champion-build-feed.json.gz": {
+          "provider": "arammayhem.com",
+          "dataVersion": null,
+          "patch": "26.19"
+        },
+        "2026-09-29/augment-stats-feed.json.gz": {
+          "provider": "arammayhem.com",
+          "dataVersion": null,
+          "patch": "26.19"
+        },
+        "2026-09-29/champion-build-feed.json.gz": {
+          "provider": "arammayhem.com",
+          "dataVersion": null,
+          "patch": "26.19"
+        }
+      },
+      "dayBefore": "2026-09-25",
+      "dayBeforeSnapshot": {
+        "provider": "arammayhem.com",
+        "dataVersion": null,
+        "patch": "26.19"
+      },
+      "24hComparison": "none: the day before is another provider's (broadcast-stats compares one provider only)",
+      "status": "PASS",
+      "detail": "both snapshots of 2026-09-26 are the candidate feeds' own"
+    },
+    "snapshot-completeness": {
+      "augment-stats-feed": {
+        "rows": 211,
+        "measured": 211,
+        "denominatorBacked": 0,
+        "feedDenominatorBacked": 0,
+        "with wins": 0,
+        "with games": 0,
+        "with population": 211,
+        "with winRatePopulation": 0,
+        "with winRatePatch": 0,
+        "with winRateDate": 0,
+        "with winRateGeneratedAt": 0,
+        "with winRateMinimumGames": 0,
+        "feed with wins": 0,
+        "feed with games": 0,
+        "feed with population": 211,
+        "feed with winRatePopulation": 0,
+        "feed with winRatePatch": 0,
+        "feed with winRateDate": 0,
+        "feed with winRateGeneratedAt": 0,
+        "feed with winRateMinimumGames": 0
+      },
+      "champion-build-feed": {
+        "rows": 21644,
+        "measured": 20082,
+        "denominatorBacked": 20082,
+        "feedDenominatorBacked": 20082,
+        "with wins": 20082,
+        "with games": 20082,
+        "with population": 21644,
+        "with winRatePopulation": 20082,
+        "with winRatePatch": 20010,
+        "with winRateDate": 20010,
+        "with winRateGeneratedAt": 20010,
+        "with winRateMinimumGames": 20082,
+        "feed with wins": 20082,
+        "feed with games": 20082,
+        "feed with population": 21644,
+        "feed with winRatePopulation": 20082,
+        "feed with winRatePatch": 20010,
+        "feed with winRateDate": 20010,
+        "feed with winRateGeneratedAt": 20010,
+        "feed with winRateMinimumGames": 20082
+      },
+      "status": "PASS",
+      "detail": "20082 pair win rates reach the snapshot with their wins, games and provenance"
+    },
+    "feed-validator": {
+      "errors": [],
+      "warnings": [
+        "champion-build-feed: champion augment win rates are now champion-specific (7/20082 equal to global); re-run scripts/model/interaction_spread.py and revisit the pooling fallback",
+        "augment-kit-tags: 4 unreviewed (count as neutral): ['ARAM_ClownCollege', 'ARAM_ImTheJuggernaut', 'Overloaded', 'SurgeField']"
+      ],
+      "status": "PASS",
+      "detail": "0 errors, 2 warnings (each listed for review)"
+    },
+    "counts": {
+      "build": {
+        "champions": 173,
+        "failures": 0,
+        "augmentRows": 21644,
+        "augmentRowsResolved": 20451,
+        "augmentRowsWithRate": 20082,
+        "augmentRowsWithGames": 20082
+      },
+      "stats": {
+        "rows": 211,
+        "live": 211,
+        "liveResolved": 195,
+        "resolvedByKey": 195
+      },
+      "status": "PASS",
+      "detail": "the feeds' counts equal a recount"
+    },
+    "run-record": {
+      "dataVersion": "16.19.2",
+      "fetchStartedAt": "2026-10-01T00:51:59.150601+00:00",
+      "fetchCompletedAt": "2026-10-01T00:59:15.435993+00:00",
+      "creditsRemainingBeforeLoop": 198,
+      "requests": 177,
+      "creditsCharged": 175.0,
+      "providerCredits": {
+        "cost": 1,
+        "usedToday": 175,
+        "daily": 200,
+        "remaining": 25
+      },
+      "fetchedThisRun": 173,
+      "resumedFromArchive": 0,
+      "rosterGate": {
+        "expected": 173,
+        "roster": 173,
+        "mapped": 173,
+        "missing": [],
+        "duplicates": [],
+        "extra": []
+      },
+      "status": "PASS",
+      "detail": "the run fetched 173 champions under the roster gate"
+    },
+    "run-identity": {
+      "runId": "36798238905",
+      "runAttempt": "1",
+      "event": "push",
+      "ref": "refs/heads/claude/aramgg-production-proof",
+      "mode": "paid",
+      "gitSha": "6e6b4a6de65b607797a8098288a69878518c44d9",
+      "mainSha": "c6e62fc364e96334ccc05b6496e1d4428e127b2e",
+      "pr77HeadSha": "b5884a6535ce81ee72b75e1e1f2db79a3d69e0a7",
+      "structuralPatch": "26.19",
+      "creditsBefore": {
+        "checkedAt": "2026-10-01T00:51:59.030981+00:00",
+        "cost": 0,
+        "usedToday": 0,
+        "daily": 200,
+        "remaining": 200
+      },
+      "creditsAfter": {
+        "checkedAt": "2026-10-01T00:59:20.767553+00:00",
+        "cost": 0,
+        "usedToday": 175,
+        "daily": 200,
+        "remaining": 25
+      },
+      "dataVersion": "16.19.2",
+      "patch": "26.19",
+      "fetchStartedAt": "2026-10-01T00:51:59.150601+00:00",
+      "fetchCompletedAt": "2026-10-01T00:59:15.435993+00:00",
+      "creditsSpent": 175,
+      "creditsRemaining": 25,
+      "status": "PASS",
+      "detail": "run 36798238905 at 6e6b4a6de65b"
+    },
+    "examples": {
+      "examples": 12,
+      "status": "PASS",
+      "detail": "12 augments measured on 3+ champions, each example recomputed"
+    },
+    "candidate-files": {
+      "files": {
+        "augment-stats-feed.json": "80804590b1eec68b9f52b0bd64a0ce198953086cf5bbdc1b7cb591b3ffa3bc81",
+        "champion-build-feed.json": "e3c152d3528324f7d44462ae140ec75a4c0f4cda78e6761a29087143539e7a16",
+        "stats-snapshots/2026-09-26/augment-stats-feed.json.gz": "29ead775fee0b92536b0097cfdd6fed4d249f619b8b637838ffe52127180234c",
+        "stats-snapshots/2026-09-26/champion-build-feed.json.gz": "5cb63789d9ba45ba8b2215e90aea4073d9dce4d52488b108b2f28118b1922105"
+      },
+      "status": "PASS",
+      "detail": "4 candidate files, hashed"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+# disposable site worktree at 96fe62ccf853a4fa7da4bf8a0a5d3ba4e3ae684a, the round-3 candidate in data/internal (the test reads none of it)
+# cmd: cp r3/previous/reproductions/r2-repro.test.ts.txt <site>/src/lib/__tests__/zz-r2-repro.test.ts && REPRO_OUT=r3/repro/r2-cleared-report.json npx vitest run src/lib/__tests__/zz-r2-repro.test.ts --reporter=verbose (round 2's reproduction, unchanged; copy removed after the run)
+
+ RUN  v4.1.5 ~/Desktop/mayhem-oracle-worktrees/wasfun-aramgg-frozen-fix-site
+
+ ✓ src/lib/__tests__/zz-r2-repro.test.ts > r2 reviewer-only blocker > astraHigh:A1 — equal outcome patches that are not patches 3ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  00:28:21
+   Duration  162ms (transform 32ms, setup 0ms, import 78ms, tests 3ms, environment 0ms)
+
+exit 0

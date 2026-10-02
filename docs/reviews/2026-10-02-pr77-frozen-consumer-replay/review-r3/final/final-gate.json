@@ -1,0 +1,110 @@
+{
+ "verdict": "PASS",
+ "items": {
+  "bundle unchanged since the freeze": {
+   "pass": true,
+   "evidence": "proof/SHA256SUMS 511 files; digest cf877bd307ecd1a0d76bc09f00c80deb0e27a86bc87886a415a7fc6fe9ebb2fb"
+  },
+  "verifier reran: exit 0, verdict PASS": {
+   "pass": true,
+   "evidence": "exit 0, verdict PASS"
+  },
+  "rerun output identical to the frozen bundle's": {
+   "pass": true,
+   "evidence": {
+    "archive-manifest.json": true,
+    "evidence.json": true,
+    "examples.json": true,
+    "manifest-173.csv": true,
+    "manifest-173.json": true,
+    "verdict.json": true
+   }
+  },
+  "every required check PASS": {
+   "pass": true,
+   "evidence": {
+    "inputs": "PASS",
+    "same-release": "PASS",
+    "roster": "PASS",
+    "archive-coverage": "PASS",
+    "provider-lists-complete": "PASS",
+    "global-rows": "PASS",
+    "identities": "PASS",
+    "champion-rows": "PASS",
+    "pair-accounting": "PASS",
+    "pair-values": "PASS",
+    "triplets": "PASS",
+    "zero-games": "PASS",
+    "semantics": "PASS",
+    "appearance": "PASS",
+    "win-rate-provenance": "PASS",
+    "provenance": "PASS",
+    "legacy-leakage": "PASS",
+    "snapshots": "PASS",
+    "snapshot-completeness": "PASS",
+    "feed-validator": "PASS",
+    "counts": "PASS",
+    "run-record": "PASS",
+    "run-identity": "PASS",
+    "examples": "PASS",
+    "candidate-files": "PASS"
+   }
+  },
+  "173 expected": {
+   "pass": true,
+   "evidence": "roster.expected/roster"
+  },
+  "173 mapped": {
+   "pass": true,
+   "evidence": "roster.mapped = 173"
+  },
+  "0 missing": {
+   "pass": true,
+   "evidence": "roster.missing"
+  },
+  "0 duplicate champion IDs": {
+   "pass": true,
+   "evidence": "roster.duplicates"
+  },
+  "0 duplicate champion+augment pairs": {
+   "pass": true,
+   "evidence": "pair-accounting.duplicatePairs"
+  },
+  "0 partial WR triplets": {
+   "pass": true,
+   "evidence": "triplets.partialTriplets"
+  },
+  "0 arithmetic mismatches": {
+   "pass": true,
+   "evidence": "triplets: 20082 measured, max error 0.005 pp"
+  },
+  "0 measured zero-game rows": {
+   "pass": true,
+   "evidence": "zero-games"
+  },
+  "0 unreviewed identities": {
+   "pass": true,
+   "evidence": "identities"
+  },
+  "champion-specific semantics intact": {
+   "pass": true,
+   "evidence": "semantics: 20075 of 20082 differ from global"
+  },
+  "provider release = 16.19.2": {
+   "pass": true,
+   "evidence": "one release 16.19.2 everywhere"
+  },
+  "pair measurements unchanged": {
+   "pass": true,
+   "evidence": {
+    "feedsEqualPaidRun": true,
+    "pairValues": "all 21644 pair rows equal their raw rows field by field",
+    "pairAccounting": "21644 raw rows = 21644 candidate rows + 0 dropped zero-game rows"
+   }
+  },
+  "snapshot completeness PASS": {
+   "pass": true,
+   "evidence": "20082 pair win rates reach the snapshot with their wins, games and provenance"
+  }
+ }
+}

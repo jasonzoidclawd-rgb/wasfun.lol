@@ -1,0 +1,12 @@
+# environment: ARAMGG_DATA_API_KEY set: no; WASFUN_ARAMGG_LANE set: no
+# cmp frozen candidate vs fixed replay (no output = identical)
+$ cmp $FROZEN/candidate/augment-stats-feed.json .frozen-fixed/augment-stats-feed.json
+exit 0
+$ cmp $FROZEN/candidate/champion-build-feed.json .frozen-fixed/champion-build-feed.json
+exit 0
+$ cmp $FROZEN/candidate/stats-snapshots/2026-09-26/augment-stats-feed.json.gz .frozen-fixed/stats-snapshots/2026-09-26/augment-stats-feed.json.gz   (expected to differ: the fix)
+$FROZEN/candidate/stats-snapshots/2026-09-26/augment-stats-feed.json.gz .frozen-fixed/stats-snapshots/2026-09-26/augment-stats-feed.json.gz differ: char 46314, line 178
+exit 1
+$ cmp $FROZEN/candidate/stats-snapshots/2026-09-26/champion-build-feed.json.gz .frozen-fixed/stats-snapshots/2026-09-26/champion-build-feed.json.gz   (expected to differ: the fix)
+$FROZEN/candidate/stats-snapshots/2026-09-26/champion-build-feed.json.gz .frozen-fixed/stats-snapshots/2026-09-26/champion-build-feed.json.gz differ: char 46318, line 180
+exit 1

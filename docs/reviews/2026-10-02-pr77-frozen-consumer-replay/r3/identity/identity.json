@@ -1,0 +1,139 @@
+{
+ "round": "frozen 16.19.2 consumer fix, round 3: zero-credit replay of paid run 36798238905 (runbook of 2026-10-02, section 22: round 2's reconciliation failed, so new fix, new freeze, new reviews, new reconciliation)",
+ "frozenAt": "2026-10-02T17:09:57Z",
+ "implementation": {
+  "branch": "fix/aramgg-frozen-consumers",
+  "sha": "96fe62ccf853a4fa7da4bf8a0a5d3ba4e3ae684a",
+  "base": "29747f372e135f22658f0589fb787c2ef47ec564",
+  "commits": [
+   "96fe62ccf853a4fa7da4bf8a0a5d3ba4e3ae684a fix(aramgg): know an outcome patch only as a patch",
+   "40dd28a1b19cf367b1c2c04212bb69edd4cdddfe test(aramgg): red test for patches synergy still takes as known",
+   "50f3575b413287a4cb51667ff79920ccbb0907bf fix(aramgg): know a population only as a stated source and region",
+   "cfc00e11000c71b0e5720a8a757460aff0882842 test(aramgg): red test for populations synergy still takes as known",
+   "449cd83126716b97ab1fbae152baceb40133cd42 fix(aramgg): clear the frozen replay's round-1 blockers",
+   "bdaf68b84c5677436d45e26b3022bf277da23d7a test(aramgg): red tests for the frozen replay's round-1 blockers",
+   "a6f8abcdebd9addf1eeb4b7a4e6bc01b0ac4eb90 fix(aramgg): keep outcome provenance through the frozen 16.19.2 consumers",
+   "c644e05a5da7786e194a968af281b41b27017495 test(aramgg): red tests for the three frozen 16.19.2 consumer defects"
+  ],
+  "round1Sha": "a6f8abcdebd9addf1eeb4b7a4e6bc01b0ac4eb90",
+  "round2Sha": "50f3575b413287a4cb51667ff79920ccbb0907bf",
+  "thisRoundCommits": [
+   "96fe62ccf853a4fa7da4bf8a0a5d3ba4e3ae684a fix(aramgg): know an outcome patch only as a patch",
+   "40dd28a1b19cf367b1c2c04212bb69edd4cdddfe test(aramgg): red test for patches synergy still takes as known"
+  ]
+ },
+ "round1": {
+  "freezeDigest": "152323ed82a3a42f4e0bb700c5ea4d187c0fffb086d0ca0c719b684bd65a0c04",
+  "reconciliation": "FAIL",
+  "reasons": [
+   "8 confirmed blockers",
+   "astraHigh is FAIL",
+   "herdr is FAIL"
+  ],
+  "confirmedBlockers": 8,
+  "frozenEvidenceUnchanged": "111 files outside r2/ and r3/ equal round 1's proof/SHA256SUMS bundle/round/ entries",
+  "previousRecords": {
+   "reconciliation.json": "9595e50e0fcb13243998290cea0b7507392e8caf5e6d1ec335d1cfaa2740b256",
+   "reproductions/r1-repro-context.log": "beaf86e25dfe2dec2eb744b98bc59b8f0008182bf71b835e626df42cc22059f4",
+   "reproductions/r1-repro-first-run.json": "86d4f1a510b44abe71f57e5212e39aa1eb5bd8ef73fa3cc884dc2858fb87ba17",
+   "reproductions/r1-repro-first-run.log": "9316a5923139d8c7be0e167d3827b912cff3db4267986ca4df8fd9c4b8c04fc3",
+   "reproductions/r1-repro.json": "103f2b947e15d24e286d13e79a129c86ce43ec5ed51244d508479ee1b3335f58",
+   "reproductions/r1-repro.log": "61d12878c17989f66ca6fc6749ac30e08195a8a756023c4580a41297d3d97195",
+   "reproductions/r1-repro.test.ts.txt": "7564ad514d5b77848fc1fef48ee0019415fc98134d86b70777dda34557ee4243",
+   "reproductions.json": "871b42fac78c3b846b71049b9d66eb4f95d89f1cf82a53a84a5dcdc7e5c321ef"
+  }
+ },
+ "round2": {
+  "freezeDigest": "4fe4dbf89d4c8a122ef8a71c7bb38d97f0afc2a7af703407f0e087b7c79296e1",
+  "reconciliation": "FAIL",
+  "reasons": [
+   "1 confirmed blockers",
+   "astraHigh is FAIL"
+  ],
+  "confirmedBlockers": 1,
+  "frozenEvidenceUnchanged": "212 files outside r3/ equal round 2's proof/SHA256SUMS bundle/round/ entries",
+  "previousRecords": {
+   "reconciliation.json": "3801f700ca2cc2f2b6722d589f0e43b673250fe6319a2d010c7fd24fd8dc2e20",
+   "reproductions/r2-repro-context.log": "f44e1309602c2c6facb97506853e415911c78802d578a589fa9b08b47e0ba866",
+   "reproductions/r2-repro.json": "8833c40afd1a873b8f146fa05ad9b0515a4719b15169e004fffdc878bf132f5b",
+   "reproductions/r2-repro.log": "4c65f2c32a1f447e3020c595f840306588057b3d2ca23e43848e3aaa7ceab54f",
+   "reproductions/r2-repro.test.ts.txt": "8269ac7d19dfa7e2e0579aa98c170592140266e7567f9aefaf414128823576dc",
+   "reproductions.json": "a6fff0da521412a255873482b32ceb34c93d44c760aed631f00e5581262f00e7"
+  }
+ },
+ "proofPacket": {
+  "branch": "claude/aramgg-production-proof",
+  "sha": "29747f372e135f22658f0589fb787c2ef47ec564"
+ },
+ "main": {
+  "sha": "e43e147cbf4425c7e026e9bd7570cb97a9385cb5",
+  "mergeBaseWithImplementation": "c6e62fc364e96334ccc05b6496e1d4428e127b2e",
+  "note": "origin/main as fetched just before the freeze (git fetch origin main)"
+ },
+ "pr77": {
+  "headRefName": "claude/verify-environment-setup-gn7soq",
+  "headRefOid": "b5884a6535ce81ee72b75e1e1f2db79a3d69e0a7",
+  "mergedAt": null,
+  "number": 77,
+  "state": "OPEN",
+  "merged": false
+ },
+ "paidRun": {
+  "runId": "36798238905",
+  "gitSha": "6e6b4a6de65b607797a8098288a69878518c44d9",
+  "artifact": "aramgg-paid-36798238905",
+  "artifactId": "11134512951",
+  "zipSha256": "7be8cd1d45f86b2be004695030e19b4e0071c338da4f8e2ad7d9db8c57d654ab",
+  "release": "16.19.2",
+  "fetchStartedAt": "2026-10-01T00:51:59.150601+00:00"
+ },
+ "archive": {
+  "files": 179,
+  "treeSha256": "6e4f638227116acba2474e14d65b4a9d7f1c0e46e02ae4e383603f4e08dc976a"
+ },
+ "candidate": {
+  "sha256": {
+   "augment-stats-feed.json": "80804590b1eec68b9f52b0bd64a0ce198953086cf5bbdc1b7cb591b3ffa3bc81",
+   "champion-build-feed.json": "e3c152d3528324f7d44462ae140ec75a4c0f4cda78e6761a29087143539e7a16",
+   "stats-snapshots/2026-09-26/augment-stats-feed.json.gz": "29ead775fee0b92536b0097cfdd6fed4d249f619b8b637838ffe52127180234c",
+   "stats-snapshots/2026-09-26/champion-build-feed.json.gz": "5cb63789d9ba45ba8b2215e90aea4073d9dce4d52488b108b2f28118b1922105"
+  },
+  "paidRunCandidateSha256": {
+   "augment-stats-feed.json": "80804590b1eec68b9f52b0bd64a0ce198953086cf5bbdc1b7cb591b3ffa3bc81",
+   "champion-build-feed.json": "e3c152d3528324f7d44462ae140ec75a4c0f4cda78e6761a29087143539e7a16",
+   "stats-snapshots/2026-09-26/augment-stats-feed.json.gz": "98e1244311559f33b7d386ad221a41c54590d11698c9686a41f2fa7cfd6191b0",
+   "stats-snapshots/2026-09-26/champion-build-feed.json.gz": "8f31faf14b134cb0a6da14f6ef6dd052611f1d7996cf975a8264aef9fd57fd6f"
+  },
+  "identicalToPaidRun": [
+   "augment-stats-feed.json",
+   "champion-build-feed.json"
+  ],
+  "differFromPaidRun": [
+   "stats-snapshots/2026-09-26/augment-stats-feed.json.gz",
+   "stats-snapshots/2026-09-26/champion-build-feed.json.gz"
+  ],
+  "identicalToRound1Candidate": true,
+  "identicalToRound2Candidate": true
+ },
+ "verifier": {
+  "verdict": "PASS",
+  "checks": 25,
+  "failed": []
+ },
+ "counts": {
+  "roster": 173,
+  "mapped": 173,
+  "pairRows": 21644,
+  "measuredPairWinRates": 20082,
+  "unpublishedPairRows": 1562,
+  "globalRows": 211
+ },
+ "thisRound": {
+  "aramggRequests": 0,
+  "creditsSpent": 0,
+  "productionChanges": 0,
+  "pr77Merged": false,
+  "aramggLane": "off",
+  "how": "replays and verifier runs read the frozen archive only, with ARAMGG_DATA_API_KEY and WASFUN_ARAMGG_LANE unset and network denied by sandbox-exec (r3/fixed/sandbox-control.log); no file under data/ or public/data/ changed on the branch (r3/diff/whole.stat)"
+ }
+}

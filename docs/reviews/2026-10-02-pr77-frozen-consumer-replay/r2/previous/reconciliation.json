@@ -1,0 +1,258 @@
+{
+  "verdict": "FAIL",
+  "reasons": [
+    "8 confirmed blockers",
+    "astraHigh is FAIL",
+    "herdr is FAIL"
+  ],
+  "freezeDigest": "152323ed82a3a42f4e0bb700c5ea4d187c0fffb086d0ca0c719b684bd65a0c04",
+  "verdicts": {
+    "verifier": "PASS",
+    "astraHigh": "FAIL",
+    "herdr": "FAIL",
+    "reconciliation": "FAIL"
+  },
+  "reviews": {
+    "astraHigh": "bd02ace3acebe4c50f54ef2fd6be7741016d3d7785d2071d8afd66e122009a6e",
+    "herdr": "4ebb6a5593ce7821cb8caa09f497ef0ec8c79264d05042a11dd0fc00435bf5e0"
+  },
+  "herdrBlind": true,
+  "invalidReviews": [],
+  "agreed": {
+    "Q1": "ok",
+    "Q2": "ok",
+    "Q3": "blocker",
+    "Q4": "blocker",
+    "Q5": "ok",
+    "Q7": "ok",
+    "Q8": "ok",
+    "Q9": "ok",
+    "Q10": "ok",
+    "Q12": "ok",
+    "Q13": "ok",
+    "Q14": "ok",
+    "Q15": "ok",
+    "Q16": "blocker",
+    "Q19": "blocker",
+    "Q20": "ok"
+  },
+  "astraOnly": [
+    {
+      "ref": "Q6",
+      "status": "blocker",
+      "other": "ok",
+      "disposition": "confirmed"
+    },
+    {
+      "ref": "Q11",
+      "status": "blocker",
+      "other": "ok",
+      "disposition": "confirmed"
+    },
+    {
+      "ref": "Q17",
+      "status": "risk",
+      "other": "ok",
+      "disposition": "residual"
+    },
+    {
+      "ref": "Q18",
+      "status": "blocker",
+      "other": "ok",
+      "disposition": "confirmed"
+    }
+  ],
+  "herdrOnly": [
+    {
+      "ref": "H1",
+      "status": "risk",
+      "other": null,
+      "disposition": "residual"
+    },
+    {
+      "ref": "H2",
+      "status": "blocker",
+      "other": null,
+      "disposition": "confirmed"
+    },
+    {
+      "ref": "H4",
+      "status": "risk",
+      "other": null,
+      "disposition": "residual"
+    },
+    {
+      "ref": "H5",
+      "status": "risk",
+      "other": null,
+      "disposition": "residual"
+    },
+    {
+      "ref": "H8",
+      "status": "risk",
+      "other": null,
+      "disposition": "residual"
+    },
+    {
+      "ref": "H10",
+      "status": "risk",
+      "other": null,
+      "disposition": "residual"
+    }
+  ],
+  "contradictions": [
+    {
+      "ref": "Q6",
+      "astraHigh": "blocker",
+      "herdr": "ok"
+    },
+    {
+      "ref": "Q11",
+      "astraHigh": "blocker",
+      "herdr": "ok"
+    },
+    {
+      "ref": "Q18",
+      "astraHigh": "blocker",
+      "herdr": "ok"
+    }
+  ],
+  "confirmedBlockers": [
+    {
+      "how": "both reviewers",
+      "refs": [
+        "Q3"
+      ],
+      "claims": {
+        "astraHigh": [
+          "Retained-WR projections still discard outcome evidence.",
+          "The measurement guard accepts a WR inconsistent with its counts at the provider's precision, allowing an incorrect displayed percentage."
+        ],
+        "herdr": [
+          "Successful synergy results and member API drop wins and outcome provenance while retaining pair WR."
+        ]
+      }
+    },
+    {
+      "how": "both reviewers",
+      "refs": [
+        "Q4"
+      ],
+      "claims": {
+        "astraHigh": [
+          "Retained-WR projections still discard outcome evidence."
+        ],
+        "herdr": [
+          "Successful synergy results and member API drop wins and outcome provenance while retaining pair WR."
+        ]
+      }
+    },
+    {
+      "how": "both reviewers",
+      "refs": [
+        "Q16"
+      ],
+      "claims": {
+        "astraHigh": [
+          "Retained-WR projections still discard outcome evidence."
+        ],
+        "herdr": [
+          "Successful synergy results and member API drop wins and outcome provenance while retaining pair WR."
+        ]
+      }
+    },
+    {
+      "how": "both reviewers",
+      "refs": [
+        "Q19"
+      ],
+      "claims": {
+        "astraHigh": [
+          "Replay omits candidate snapshots when matching-provider snapshots exist in the checkout."
+        ],
+        "herdr": [
+          "Candidate replay is not independent of checkout state: existing readable ARAMGG snapshots remove both snapshots from its output set."
+        ]
+      }
+    },
+    {
+      "reviewer": "astraHigh",
+      "id": "A2",
+      "refs": [
+        "Q3",
+        "Q11"
+      ],
+      "claim": "The measurement guard accepts a WR inconsistent with its counts at the provider's precision, allowing an incorrect displayed percentage.",
+      "reproduction": {
+        "command": "cp reproductions/r1-repro.test.ts.txt into the disposable worktree at a6f8abc (frozen candidate written to data/internal) as src/lib/__tests__/zz-r1-repro.test.ts; REPRO_OUT=reproductions/r1-repro.json npx vitest run src/lib/__tests__/zz-r1-repro.test.ts; test removed after (log reproductions/r1-repro.log; where each behaviour comes from: reproductions/r1-repro-context.log) — test 'astraHigh:A2'",
+        "result": "confirmed",
+        "evidence": "championAugmentWinRates over a champion-specific row {winRate: 60.059, wins: 3000, games: 5000} returns scope=champion, value=60.059: the page's toFixed(1) prints 60.1% where the counts give 60.0%, and computeSynergy tests the same row (available, wr 60.059, lift 10.1). The guard's tolerance is 0.06 pp (RATE_TOLERANCE_PCT, unchanged since 29747f3); the provider publishes at least 4 places, half a unit of which is 0.005 pp, the verifier's own tolerance (rate_tolerance). No candidate row is affected (both reviewers: largest counts-vs-WR error 0.005 pp)."
+      },
+      "how": "mechanical reproduction"
+    },
+    {
+      "reviewer": "astraHigh",
+      "id": "A3",
+      "refs": [
+        "Q6"
+      ],
+      "claim": "Matching partially unstated populations are accepted as known comparable populations.",
+      "reproduction": {
+        "command": "cp reproductions/r1-repro.test.ts.txt into the disposable worktree at a6f8abc (frozen candidate written to data/internal) as src/lib/__tests__/zz-r1-repro.test.ts; REPRO_OUT=reproductions/r1-repro.json npx vitest run src/lib/__tests__/zz-r1-repro.test.ts; test removed after (log reproductions/r1-repro.log; where each behaviour comes from: reproductions/r1-repro-context.log) — test 'astraHigh:A3'",
+        "result": "confirmed",
+        "evidence": "computeSynergy with the pair outcome and the baseline both 'unstated/WORLD', both 'aramgg-client-upload/unstated' or both 'unstated/unstated' returns available=true with a qualifying row. The lane writes 'unstated' for a missing population component (aramgg_normalize._population), so equal strings with an unstated part do not establish a known population. No candidate row carries one (pair outcomes aramgg-client-upload/WORLD, baselines tencent/CN)."
+      },
+      "how": "mechanical reproduction"
+    },
+    {
+      "reviewer": "astraHigh",
+      "id": "A5",
+      "refs": [
+        "Q18"
+      ],
+      "claim": "The touched member ranking surface still renders augment oracle scores and numeric breakdowns with WASFUN_AUGMENT_STATS=off.",
+      "reproduction": {
+        "command": "cp reproductions/r1-repro.test.ts.txt into the disposable worktree at a6f8abc (frozen candidate written to data/internal) as src/lib/__tests__/zz-r1-repro.test.ts; REPRO_OUT=reproductions/r1-repro.json npx vitest run src/lib/__tests__/zz-r1-repro.test.ts; test removed after (log reproductions/r1-repro.log; where each behaviour comes from: reproductions/r1-repro-context.log) — test 'astraHigh:A5'",
+        "result": "confirmed",
+        "evidence": "Rendered as a member with WASFUN_AUGMENT_STATS=off over the frozen candidate, yasuo's 'Ranked for this champion' list has 20 rows printing oracle scores and breakdown pills (first: Master of Duality, score 105.736 printed 106, pills +14 +12 +3 +6) and the pool section's 6 highlights print scores (106, 94, 94, 88, 82, 80), while every WR cell is '—'. The kill switch's contract (src/lib/stats/kill-switch.ts) removes 'anything graded from them (letters, verdicts, oracle scores)' and nulls score/oracleScore; the decision APIs answer 503. Pre-existing: page.tsx and PoolConstructionSection.tsx print scores without consulting the switch at 29747f3 and origin/main too. Outside the three defects, on the surface this round changed."
+      },
+      "how": "mechanical reproduction"
+    },
+    {
+      "reviewer": "herdr",
+      "id": "B1",
+      "refs": [
+        "Q3",
+        "Q4",
+        "Q16",
+        "H2"
+      ],
+      "claim": "Successful synergy results and member API drop wins and outcome provenance while retaining pair WR.",
+      "reproduction": {
+        "command": "cp reproductions/r1-repro.test.ts.txt into the disposable worktree at a6f8abc (frozen candidate written to data/internal) as src/lib/__tests__/zz-r1-repro.test.ts; REPRO_OUT=reproductions/r1-repro.json npx vitest run src/lib/__tests__/zz-r1-repro.test.ts; test removed after (log reproductions/r1-repro.log; where each behaviour comes from: reproductions/r1-repro-context.log) — test 'herdr:B1'",
+        "result": "confirmed",
+        "evidence": "computeSynergy over a comparable pair (wins 3000, games 5000, aramgg-client-upload/WORLD, 26.19, 2026-09-30) returns rows keyed games/lift/slug/wr, and handleSynergy's member rows add only name/icon: both lack wins, winRatePopulation, winRatePatch and winRateDate. The defect both reviewers raised on Q3/Q4/Q16 (astraHigh:A1)."
+      },
+      "how": "mechanical reproduction"
+    }
+  ],
+  "rejected": [],
+  "unresolved": [],
+  "finalGate": {
+    "verifier PASS": true,
+    "173 production champions": true,
+    "173 mapped": true,
+    "0 missing": true,
+    "0 duplicate champion ids": true,
+    "0 duplicate pairs": true,
+    "0 unreviewed identities": true,
+    "0 partial triplets": true,
+    "0 measured zero-game rows": true,
+    "0 arithmetic mismatches": true,
+    "0 validator errors": true,
+    "semantics champion-specific": true,
+    "one release": true,
+    "one provider": true
+  },
+  "validatorErrors": 0
+}

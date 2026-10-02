@@ -1,0 +1,1303 @@
+{
+ "semantics": "global-copy",
+ "yasuo": {
+  "acrossAllCaption": true,
+  "rows": [
+   {
+    "augmentId": "ARAM_MasterofDuality",
+    "scope": "global",
+    "printed": "50.3%",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 50.33,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_MysticPunch",
+    "scope": "global",
+    "printed": "55.3%",
+    "pair": {
+     "winRate": 55.33,
+     "wins": null,
+     "games": null,
+     "population": null,
+     "patch": null,
+     "date": null,
+     "seen": 15.75
+    },
+    "acrossAllChampions": {
+     "winRate": 55.33,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_TapDancer",
+    "scope": "global",
+    "printed": "52.5%",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 52.54,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_Marksmage",
+    "scope": "global",
+    "printed": "52.9%",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 52.9,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_Vulnerability",
+    "scope": "global",
+    "printed": "57.8%",
+    "pair": {
+     "winRate": 57.8,
+     "wins": null,
+     "games": null,
+     "population": null,
+     "patch": null,
+     "date": null,
+     "seen": 13.52
+    },
+    "acrossAllChampions": {
+     "winRate": 57.8,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_DualWield",
+    "scope": "global",
+    "printed": "56.6%",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 56.63,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_Dropkick",
+    "scope": "global",
+    "printed": "56.3%",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 56.28,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_JeweledGauntlet",
+    "scope": "global",
+    "printed": "57.5%",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 57.53,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_TransmutePrismatic",
+    "scope": "global",
+    "printed": "65.4%",
+    "pair": {
+     "winRate": 65.39,
+     "wins": null,
+     "games": null,
+     "population": null,
+     "patch": null,
+     "date": null,
+     "seen": 12.24
+    },
+    "acrossAllChampions": {
+     "winRate": 65.39,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_Quest_UrfsChampion",
+    "scope": "global",
+    "printed": "53.4%",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 53.39,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_FanTheHammer",
+    "scope": "global",
+    "printed": "52.7%",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 52.72,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_BacktoBasics",
+    "scope": "global",
+    "printed": "57.9%",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 57.86,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_EtherealWeapon",
+    "scope": "global",
+    "printed": "57.7%",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 57.72,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_MadScientist",
+    "scope": "global",
+    "printed": "57.7%",
+    "pair": {
+     "winRate": 57.67,
+     "wins": null,
+     "games": null,
+     "population": null,
+     "patch": null,
+     "date": null,
+     "seen": 2.49
+    },
+    "acrossAllChampions": {
+     "winRate": 57.67,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_FromBeginningToEnd",
+    "scope": "global",
+    "printed": "57.5%",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 57.49,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_SymphonyofWar",
+    "scope": "global",
+    "printed": "51.2%",
+    "pair": {
+     "winRate": 51.24,
+     "wins": null,
+     "games": null,
+     "population": null,
+     "patch": null,
+     "date": null,
+     "seen": 5.16
+    },
+    "acrossAllChampions": {
+     "winRate": 51.24,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "Twinfire",
+    "scope": "global",
+    "printed": "54.3%",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 54.34,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_Dashing",
+    "scope": "global",
+    "printed": "50.7%",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 50.66,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_GiantSlayer",
+    "scope": "global",
+    "printed": "56.6%",
+    "pair": {
+     "winRate": 56.64,
+     "wins": null,
+     "games": null,
+     "population": null,
+     "patch": null,
+     "date": null,
+     "seen": 2.3
+    },
+    "acrossAllChampions": {
+     "winRate": 56.64,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_BladeWaltz",
+    "scope": "global",
+    "printed": "50.0%",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 50.05,
+     "population": null
+    },
+    "printsPickRate": false
+   }
+  ]
+ },
+ "jinx": {
+  "acrossAllCaption": true,
+  "rows": [
+   {
+    "augmentId": "ARAM_DrawYourSword",
+    "scope": "global",
+    "printed": "60.9%",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 60.94,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_MysticPunch",
+    "scope": "global",
+    "printed": "55.3%",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 55.33,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_TapDancer",
+    "scope": "global",
+    "printed": "52.5%",
+    "pair": {
+     "winRate": 52.54,
+     "wins": null,
+     "games": null,
+     "population": null,
+     "patch": null,
+     "date": null,
+     "seen": 11.4
+    },
+    "acrossAllChampions": {
+     "winRate": 52.54,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_MasterofDuality",
+    "scope": "global",
+    "printed": "50.3%",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 50.33,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_Marksmage",
+    "scope": "global",
+    "printed": "52.9%",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 52.9,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_Vulnerability",
+    "scope": "global",
+    "printed": "57.8%",
+    "pair": {
+     "winRate": 57.8,
+     "wins": null,
+     "games": null,
+     "population": null,
+     "patch": null,
+     "date": null,
+     "seen": 19.69
+    },
+    "acrossAllChampions": {
+     "winRate": 57.8,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_DualWield",
+    "scope": "global",
+    "printed": "56.6%",
+    "pair": {
+     "winRate": 56.63,
+     "wins": null,
+     "games": null,
+     "population": null,
+     "patch": null,
+     "date": null,
+     "seen": 17.05
+    },
+    "acrossAllChampions": {
+     "winRate": 56.63,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_Dropkick",
+    "scope": "global",
+    "printed": "56.3%",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 56.28,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_JeweledGauntlet",
+    "scope": "global",
+    "printed": "57.5%",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 57.53,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_TransmutePrismatic",
+    "scope": "global",
+    "printed": "65.4%",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 65.39,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_Quest_UrfsChampion",
+    "scope": "global",
+    "printed": "53.4%",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 53.39,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_FanTheHammer",
+    "scope": "global",
+    "printed": "52.7%",
+    "pair": {
+     "winRate": 52.72,
+     "wins": null,
+     "games": null,
+     "population": null,
+     "patch": null,
+     "date": null,
+     "seen": 11.84
+    },
+    "acrossAllChampions": {
+     "winRate": 52.72,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_EtherealWeapon",
+    "scope": "global",
+    "printed": "57.7%",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 57.72,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_MadScientist",
+    "scope": "global",
+    "printed": "57.7%",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 57.67,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_FromBeginningToEnd",
+    "scope": "global",
+    "printed": "57.5%",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 57.49,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_SymphonyofWar",
+    "scope": "global",
+    "printed": "51.2%",
+    "pair": {
+     "winRate": 51.24,
+     "wins": null,
+     "games": null,
+     "population": null,
+     "patch": null,
+     "date": null,
+     "seen": 5.72
+    },
+    "acrossAllChampions": {
+     "winRate": 51.24,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_GiantSlayer",
+    "scope": "global",
+    "printed": "56.6%",
+    "pair": {
+     "winRate": 56.64,
+     "wins": null,
+     "games": null,
+     "population": null,
+     "patch": null,
+     "date": null,
+     "seen": 4.18
+    },
+    "acrossAllChampions": {
+     "winRate": 56.64,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_BladeWaltz",
+    "scope": "global",
+    "printed": "50.0%",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 50.05,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "BiggestSnowballEver",
+    "scope": "global",
+    "printed": "52.2%",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 52.22,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "Goldrend",
+    "scope": "global",
+    "printed": "52.0%",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 51.95,
+     "population": null
+    },
+    "printsPickRate": false
+   }
+  ]
+ },
+ "lux": {
+  "acrossAllCaption": true,
+  "rows": [
+   {
+    "augmentId": "ARAM_JeweledGauntlet",
+    "scope": "global",
+    "printed": "57.5%",
+    "pair": {
+     "winRate": 57.53,
+     "wins": null,
+     "games": null,
+     "population": null,
+     "patch": null,
+     "date": null,
+     "seen": 11.2
+    },
+    "acrossAllChampions": {
+     "winRate": 57.53,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_MasterofDuality",
+    "scope": "global",
+    "printed": "50.3%",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 50.33,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_MysticPunch",
+    "scope": "global",
+    "printed": "55.3%",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 55.33,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_Eureka",
+    "scope": "global",
+    "printed": "58.4%",
+    "pair": {
+     "winRate": 58.39,
+     "wins": null,
+     "games": null,
+     "population": null,
+     "patch": null,
+     "date": null,
+     "seen": 15.69
+    },
+    "acrossAllChampions": {
+     "winRate": 58.39,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_InfernalConduit",
+    "scope": "global",
+    "printed": "57.3%",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 57.31,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_Dropkick",
+    "scope": "global",
+    "printed": "56.3%",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 56.28,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "DarkWind",
+    "scope": "global",
+    "printed": "51.9%",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 51.85,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "MercysStrike",
+    "scope": "global",
+    "printed": "48.5%",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 48.52,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_RabbleRousing",
+    "scope": "unavailable",
+    "printed": "—",
+    "pair": null,
+    "acrossAllChampions": null,
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "SpellVolley",
+    "scope": "global",
+    "printed": "49.6%",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 49.57,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "Missile_Split",
+    "scope": "global",
+    "printed": "48.7%",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 48.67,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_Quest_UrfsChampion",
+    "scope": "global",
+    "printed": "53.4%",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 53.39,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_TransmutePrismatic",
+    "scope": "global",
+    "printed": "65.4%",
+    "pair": {
+     "winRate": 65.39,
+     "wins": null,
+     "games": null,
+     "population": null,
+     "patch": null,
+     "date": null,
+     "seen": 10.6
+    },
+    "acrossAllChampions": {
+     "winRate": 65.39,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_PhenomenalEvil",
+    "scope": "global",
+    "printed": "58.3%",
+    "pair": {
+     "winRate": 58.27,
+     "wins": null,
+     "games": null,
+     "population": null,
+     "patch": null,
+     "date": null,
+     "seen": 11.37
+    },
+    "acrossAllChampions": {
+     "winRate": 58.27,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_Multishot",
+    "scope": "global",
+    "printed": "46.1%",
+    "pair": {
+     "winRate": 46.11,
+     "wins": null,
+     "games": null,
+     "population": null,
+     "patch": null,
+     "date": null,
+     "seen": 4.77
+    },
+    "acrossAllChampions": {
+     "winRate": 46.11,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_Marksmage",
+    "scope": "global",
+    "printed": "52.9%",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 52.9,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_BacktoBasics",
+    "scope": "global",
+    "printed": "57.9%",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 57.86,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_MadScientist",
+    "scope": "global",
+    "printed": "57.7%",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 57.67,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_Cruelty",
+    "scope": "global",
+    "printed": "50.5%",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 50.45,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "BiggestSnowballEver",
+    "scope": "global",
+    "printed": "52.2%",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 52.22,
+     "population": null
+    },
+    "printsPickRate": false
+   }
+  ]
+ },
+ "leona": {
+  "acrossAllCaption": true,
+  "rows": [
+   {
+    "augmentId": "ARAM_MasterofDuality",
+    "scope": "global",
+    "printed": "50.3%",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 50.33,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_Cruelty",
+    "scope": "global",
+    "printed": "50.5%",
+    "pair": {
+     "winRate": 50.45,
+     "wins": null,
+     "games": null,
+     "population": null,
+     "patch": null,
+     "date": null,
+     "seen": 5.56
+    },
+    "acrossAllChampions": {
+     "winRate": 50.45,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_CourageoftheColossus",
+    "scope": "global",
+    "printed": "50.1%",
+    "pair": {
+     "winRate": 50.07,
+     "wins": null,
+     "games": null,
+     "population": null,
+     "patch": null,
+     "date": null,
+     "seen": 9.94
+    },
+    "acrossAllChampions": {
+     "winRate": 50.07,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "DarkWind",
+    "scope": "global",
+    "printed": "51.9%",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 51.85,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_TapDancer",
+    "scope": "global",
+    "printed": "52.5%",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 52.54,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_SlapAround",
+    "scope": "global",
+    "printed": "52.1%",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 52.09,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_Dropkick",
+    "scope": "global",
+    "printed": "56.3%",
+    "pair": {
+     "winRate": 56.28,
+     "wins": null,
+     "games": null,
+     "population": null,
+     "patch": null,
+     "date": null,
+     "seen": 18.03
+    },
+    "acrossAllChampions": {
+     "winRate": 56.28,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_RabbleRousing",
+    "scope": "unavailable",
+    "printed": "—",
+    "pair": null,
+    "acrossAllChampions": null,
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "SoulEater",
+    "scope": "global",
+    "printed": "50.6%",
+    "pair": {
+     "winRate": 50.64,
+     "wins": null,
+     "games": null,
+     "population": null,
+     "patch": null,
+     "date": null,
+     "seen": 8.94
+    },
+    "acrossAllChampions": {
+     "winRate": 50.64,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "BiggestSnowballEver",
+    "scope": "global",
+    "printed": "52.2%",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 52.22,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_SpiritBomb",
+    "scope": "global",
+    "printed": "53.4%",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 53.44,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_TransmutePrismatic",
+    "scope": "global",
+    "printed": "65.4%",
+    "pair": {
+     "winRate": 65.39,
+     "wins": null,
+     "games": null,
+     "population": null,
+     "patch": null,
+     "date": null,
+     "seen": 9.37
+    },
+    "acrossAllChampions": {
+     "winRate": 65.39,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_Quest_UrfsChampion",
+    "scope": "global",
+    "printed": "53.4%",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 53.39,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_CircleofDeath",
+    "scope": "global",
+    "printed": "52.8%",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 52.84,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_BacktoBasics",
+    "scope": "global",
+    "printed": "57.9%",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 57.86,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_MadScientist",
+    "scope": "global",
+    "printed": "57.7%",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 57.67,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_Goliath",
+    "scope": "global",
+    "printed": "57.5%",
+    "pair": {
+     "winRate": 57.45,
+     "wins": null,
+     "games": null,
+     "population": null,
+     "patch": null,
+     "date": null,
+     "seen": 13.79
+    },
+    "acrossAllChampions": {
+     "winRate": 57.45,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_SymphonyofWar",
+    "scope": "global",
+    "printed": "51.2%",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 51.24,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_BladeWaltz",
+    "scope": "global",
+    "printed": "50.0%",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 50.05,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "Goldrend",
+    "scope": "global",
+    "printed": "52.0%",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 51.95,
+     "population": null
+    },
+    "printsPickRate": false
+   }
+  ]
+ },
+ "yuumi": {
+  "acrossAllCaption": true,
+  "rows": [
+   {
+    "augmentId": "ARAM_JeweledGauntlet",
+    "scope": "global",
+    "printed": "57.5%",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 57.53,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_DrawYourSword",
+    "scope": "global",
+    "printed": "60.9%",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 60.94,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_Eureka",
+    "scope": "global",
+    "printed": "58.4%",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 58.39,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_MasterofDuality",
+    "scope": "global",
+    "printed": "50.3%",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 50.33,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_Vulnerability",
+    "scope": "global",
+    "printed": "57.8%",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 57.8,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_InfernalConduit",
+    "scope": "global",
+    "printed": "57.3%",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 57.31,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_Marksmage",
+    "scope": "global",
+    "printed": "52.9%",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 52.9,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_Quest_UrfsChampion",
+    "scope": "global",
+    "printed": "53.4%",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 53.39,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_BacktoBasics",
+    "scope": "global",
+    "printed": "57.9%",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 57.86,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_MadScientist",
+    "scope": "global",
+    "printed": "57.7%",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 57.67,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "BiggestSnowballEver",
+    "scope": "global",
+    "printed": "52.2%",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 52.22,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "SurgeField",
+    "scope": "global",
+    "printed": "46.9%",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 46.89,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_TapDancer",
+    "scope": "global",
+    "printed": "52.5%",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 52.54,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_Firebrand",
+    "scope": "global",
+    "printed": "50.8%",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 50.8,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_DropBear",
+    "scope": "global",
+    "printed": "56.4%",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 56.38,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_Dropkick",
+    "scope": "global",
+    "printed": "56.3%",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 56.28,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "PressureCooker",
+    "scope": "global",
+    "printed": "50.9%",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 50.89,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "DarkWind",
+    "scope": "global",
+    "printed": "51.9%",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 51.85,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "MercysStrike",
+    "scope": "global",
+    "printed": "48.5%",
+    "pair": null,
+    "acrossAllChampions": {
+     "winRate": 48.52,
+     "population": null
+    },
+    "printsPickRate": false
+   },
+   {
+    "augmentId": "ARAM_RabbleRousing",
+    "scope": "unavailable",
+    "printed": "—",
+    "pair": null,
+    "acrossAllChampions": null,
+    "printsPickRate": false
+   }
+  ]
+ }
+}

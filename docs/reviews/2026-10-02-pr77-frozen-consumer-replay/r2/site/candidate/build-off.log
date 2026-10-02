@@ -1,0 +1,182 @@
+
+> mayhem-oracle@0.1.0 prebuild
+> node scripts/fetch-icons.mjs
+
+icons: 935/1052 available (augments 144, champions 173, items 366)
+
+> mayhem-oracle@0.1.0 build
+> next build
+
+▲ Next.js 16.2.6 (Turbopack)
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 2.2s
+  Running TypeScript ...
+  Finished TypeScript in 7.1s ...
+  Collecting page data using 9 workers ...
+  Generating static pages using 9 workers (0/7281) ...
+  Generating static pages using 9 workers (1820/7281) 
+  Generating static pages using 9 workers (3640/7281) 
+  Generating static pages using 9 workers (5460/7281) 
+  Generating static pages using 9 workers (7201/7281) 
+✓ Generating static pages using 9 workers (7281/7281) in 82s
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /_not-found
+├ ● /[locale]
+│ ├ /en
+│ ├ /zh-TW
+│ ├ /zh-CN
+│ └ [+2 more paths]
+├ ● /[locale]/about
+│ ├ /en/about
+│ ├ /zh-TW/about
+│ ├ /zh-CN/about
+│ └ [+2 more paths]
+├ ƒ /[locale]/account
+├ ƒ /[locale]/admin
+├ ƒ /[locale]/advisor
+├ ● /[locale]/augments
+│ ├ /en/augments
+│ ├ /zh-TW/augments
+│ ├ /zh-CN/augments
+│ └ [+2 more paths]
+├ ● /[locale]/augments/[slug]
+│ ├ /en/augments/tank-engine
+│ ├ /en/augments/quest-steel-your-heart
+│ ├ /en/augments/heavy-hitter
+│ └ [+1387 more paths]
+├ ● /[locale]/champions
+│ ├ /en/champions
+│ ├ /zh-TW/champions
+│ ├ /zh-CN/champions
+│ └ [+2 more paths]
+├ ● /[locale]/champions/[slug]
+│ ├ /en/champions/aurelionsol
+│ ├ /en/champions/yasuo
+│ ├ /en/champions/teemo
+│ └ [+862 more paths]
+├ ● /[locale]/champions/[slug]/plan
+│ ├ /en/champions/aurelionsol/plan
+│ ├ /en/champions/yasuo/plan
+│ ├ /en/champions/teemo/plan
+│ └ [+862 more paths]
+├ ● /[locale]/companion
+│ ├ /en/companion
+│ ├ /zh-TW/companion
+│ ├ /zh-CN/companion
+│ └ [+2 more paths]
+├ ● /[locale]/contact
+│ ├ /en/contact
+│ ├ /zh-TW/contact
+│ ├ /zh-CN/contact
+│ └ [+2 more paths]
+├ ● /[locale]/damage-sim
+│ ├ /en/damage-sim
+│ ├ /zh-TW/damage-sim
+│ ├ /zh-CN/damage-sim
+│ └ [+2 more paths]
+├ ● /[locale]/items
+│ ├ /en/items
+│ ├ /zh-TW/items
+│ ├ /zh-CN/items
+│ └ [+2 more paths]
+├ ● /[locale]/items/[identifier]
+│ ├ /en/items/atmas-reckoning
+│ ├ /en/items/rite-of-ruin
+│ ├ /en/items/sword-of-blossoming-dawn
+│ └ [+3122 more paths]
+├ ƒ /[locale]/membership
+├ ● /[locale]/method
+│ ├ /en/method
+│ ├ /zh-TW/method
+│ ├ /zh-CN/method
+│ └ [+2 more paths]
+├ ● /[locale]/overlay
+│ ├ /en/overlay
+│ ├ /zh-TW/overlay
+│ ├ /zh-CN/overlay
+│ └ [+2 more paths]
+├ ● /[locale]/patch-notes
+│ ├ /en/patch-notes
+│ ├ /zh-TW/patch-notes
+│ ├ /zh-CN/patch-notes
+│ └ [+2 more paths]
+├ ● /[locale]/patch-notes/[patch]
+│ ├ /en/patch-notes/26.19
+│ ├ /en/patch-notes/26.18
+│ ├ /en/patch-notes/26.17
+│ └ [+22 more paths]
+├ ● /[locale]/pick
+│ ├ /en/pick
+│ ├ /zh-TW/pick
+│ ├ /zh-CN/pick
+│ └ [+2 more paths]
+├ ● /[locale]/pick/[slug]
+│ ├ /en/pick/aurelionsol
+│ ├ /en/pick/yasuo
+│ ├ /en/pick/teemo
+│ └ [+862 more paths]
+├ ● /[locale]/plan
+│ ├ /en/plan
+│ ├ /zh-TW/plan
+│ ├ /zh-CN/plan
+│ └ [+2 more paths]
+├ ƒ /[locale]/plans
+├ ● /[locale]/privacy
+│ ├ /en/privacy
+│ ├ /zh-TW/privacy
+│ ├ /zh-CN/privacy
+│ └ [+2 more paths]
+├ ● /[locale]/terms
+│ ├ /en/terms
+│ ├ /zh-TW/terms
+│ ├ /zh-CN/terms
+│ └ [+2 more paths]
+├ ● /[locale]/tier-list
+│ ├ /en/tier-list
+│ ├ /zh-TW/tier-list
+│ ├ /zh-CN/tier-list
+│ └ [+2 more paths]
+├ ● /[locale]/tier-list/[rarity]
+│ ├ /en/tier-list/prismatic
+│ ├ /en/tier-list/gold
+│ ├ /en/tier-list/silver
+│ └ [+12 more paths]
+├ ● /[locale]/tools
+│ ├ /en/tools
+│ ├ /zh-TW/tools
+│ ├ /zh-CN/tools
+│ └ [+2 more paths]
+├ ƒ /api/admin/entitlements
+├ ƒ /api/augments/synergy
+├ ƒ /api/auth/signin
+├ ƒ /api/auth/signout
+├ ƒ /api/billing/checkout
+├ ƒ /api/billing/portal
+├ ƒ /api/billing/webhook
+├ ƒ /api/decision/champion-matrix
+├ ƒ /api/decision/evaluate
+├ ƒ /api/device/code
+├ ƒ /api/device/link
+├ ƒ /api/device/token
+├ ƒ /api/downloads/overlay
+├ ƒ /api/invites/redeem
+├ ƒ /api/me/plan
+├ ƒ /api/overlay/bootstrap
+├ ƒ /api/overlay/game-session
+├ ƒ /api/telemetry/upload
+├ ƒ /api/v1
+├ ƒ /api/v1/[resource]
+├ ƒ /auth/callback
+├ ○ /robots.txt
+└ ○ /sitemap.xml
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand
+

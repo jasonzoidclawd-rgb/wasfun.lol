@@ -1,0 +1,139 @@
+{
+  "verdict": "PASS",
+  "checks": [
+    {
+      "id": "inputs",
+      "status": "PASS",
+      "detail": "archive holds 179 files, the candidate 4"
+    },
+    {
+      "id": "same-release",
+      "status": "PASS",
+      "detail": "one release 16.19.2 everywhere"
+    },
+    {
+      "id": "roster",
+      "status": "PASS",
+      "detail": "expected = 173 / mapped = 173 / missing = 0 / duplicates = 0"
+    },
+    {
+      "id": "archive-coverage",
+      "status": "PASS",
+      "detail": "173 of 173 ranked champions archived with a payload"
+    },
+    {
+      "id": "provider-lists-complete",
+      "status": "PASS",
+      "detail": "every champion lists exactly its declared total, ranked 1..total"
+    },
+    {
+      "id": "global-rows",
+      "status": "PASS",
+      "detail": "211 global rows equal augments.json"
+    },
+    {
+      "id": "identities",
+      "status": "PASS",
+      "detail": "211 live identities decided ({'key': 195, 'alias:unresolved': 16}); pair rows inherit them"
+    },
+    {
+      "id": "champion-rows",
+      "status": "PASS",
+      "detail": "173 champion rows equal champions.json"
+    },
+    {
+      "id": "pair-accounting",
+      "status": "PASS",
+      "detail": "21644 raw rows = 21644 candidate rows + 0 dropped zero-game rows"
+    },
+    {
+      "id": "pair-values",
+      "status": "PASS",
+      "detail": "all 21644 pair rows equal their raw rows field by field"
+    },
+    {
+      "id": "triplets",
+      "status": "PASS",
+      "detail": "20082 measured rows: wins/games reproduces win_rate (max 0.0050 pp)"
+    },
+    {
+      "id": "zero-games",
+      "status": "PASS",
+      "detail": "no measured row has zero games; 0 zero-game pair rows dropped and recorded"
+    },
+    {
+      "id": "semantics",
+      "status": "PASS",
+      "detail": "champion-specific: 7/20082 rows equal the global rate (0.035%), each with its own wins/games"
+    },
+    {
+      "id": "appearance",
+      "status": "PASS",
+      "detail": "21644 appearance values, unit unconfirmed (Seen), 0 equal to the global pick rate"
+    },
+    {
+      "id": "win-rate-provenance",
+      "status": "PASS",
+      "detail": "per-row outcome provenance kept: {'aramgg-client-upload/WORLD': 20082}, patches {'26.19': 15382, '26.18': 4142, '26.17': 486, 'unstated': 72}"
+    },
+    {
+      "id": "provenance",
+      "status": "PASS",
+      "detail": "one provider, one release, dated by its earliest source row (2026-09-26)"
+    },
+    {
+      "id": "legacy-leakage",
+      "status": "PASS",
+      "detail": "no candidate file names the legacy provider; no champion carries legacy history"
+    },
+    {
+      "id": "snapshots",
+      "status": "PASS",
+      "detail": "both snapshots of 2026-09-26 are the candidate feeds' own"
+    },
+    {
+      "id": "snapshot-completeness",
+      "status": "PASS",
+      "detail": "20082 pair win rates reach the snapshot with their wins, games and provenance"
+    },
+    {
+      "id": "feed-validator",
+      "status": "PASS",
+      "detail": "0 errors, 2 warnings (each listed for review)"
+    },
+    {
+      "id": "counts",
+      "status": "PASS",
+      "detail": "the feeds' counts equal a recount"
+    },
+    {
+      "id": "run-record",
+      "status": "PASS",
+      "detail": "the run fetched 173 champions under the roster gate"
+    },
+    {
+      "id": "run-identity",
+      "status": "PASS",
+      "detail": "run 36798238905 at 6e6b4a6de65b"
+    },
+    {
+      "id": "examples",
+      "status": "PASS",
+      "detail": "12 augments measured on 3+ champions, each example recomputed"
+    },
+    {
+      "id": "candidate-files",
+      "status": "PASS",
+      "detail": "4 candidate files, hashed"
+    }
+  ],
+  "counts": {
+    "PASS": 25
+  },
+  "candidateFiles": {
+    "augment-stats-feed.json": "80804590b1eec68b9f52b0bd64a0ce198953086cf5bbdc1b7cb591b3ffa3bc81",
+    "champion-build-feed.json": "e3c152d3528324f7d44462ae140ec75a4c0f4cda78e6761a29087143539e7a16",
+    "stats-snapshots/2026-09-26/augment-stats-feed.json.gz": "29ead775fee0b92536b0097cfdd6fed4d249f619b8b637838ffe52127180234c",
+    "stats-snapshots/2026-09-26/champion-build-feed.json.gz": "5cb63789d9ba45ba8b2215e90aea4073d9dce4d52488b108b2f28118b1922105"
+  }
+}

@@ -1,0 +1,30 @@
+# HEAD a6f8abcdebd9addf1eeb4b7a4e6bc01b0ac4eb90: python3 repro/a2_snapshot_check.py $W/.frozen-fixed
+snapshot: stats-snapshots/2026-09-26/champion-build-feed.json.gz sha256 5cb63789d9ba45ba8b2215e90aea4073d9dce4d52488b108b2f28118b1922105 gzip OS byte 3
+snapshot measured rows: 20082
+snapshot measured rows without wins or games: 0
+snapshot measured rows whose wins/games cannot back the rate: 0
+snapshot measured rows without winRatePopulation/winRatePatch/winRateDate: 72
+snapshot row keys: ['appearanceRate', 'augmentId', 'games', 'listPosition', 'population', 'rarity', 'sourceSlug', 'winRate', 'winRateDate', 'winRateGeneratedAt', 'winRateMinimumGames', 'winRatePatch', 'winRatePopulation', 'wins']
+snapshot semantics: "champion-specific"
+main feed measured rows: 20082 with integer wins and games > 0: 20082
+source rows missing from the snapshot: 0
+  winRate: feed rows with it 21644, dropped or changed in the snapshot 0
+  wins: feed rows with it 20082, dropped or changed in the snapshot 0
+  games: feed rows with it 20082, dropped or changed in the snapshot 0
+  population: feed rows with it 21644, dropped or changed in the snapshot 0
+  winRatePopulation: feed rows with it 20082, dropped or changed in the snapshot 0
+  winRatePatch: feed rows with it 20010, dropped or changed in the snapshot 0
+  winRateDate: feed rows with it 20010, dropped or changed in the snapshot 0
+  winRateGeneratedAt: feed rows with it 20010, dropped or changed in the snapshot 0
+  winRateMinimumGames: feed rows with it 20082, dropped or changed in the snapshot 0
+augment-stats snapshot sha256 29ead775fee0b92536b0097cfdd6fed4d249f619b8b637838ffe52127180234c: rows 211 of 211
+  winRate: feed rows with it 211, dropped or changed in the snapshot 0
+  wins: feed rows with it 0, dropped or changed in the snapshot 0
+  games: feed rows with it 0, dropped or changed in the snapshot 0
+  population: feed rows with it 211, dropped or changed in the snapshot 0
+  winRatePopulation: feed rows with it 0, dropped or changed in the snapshot 0
+  winRatePatch: feed rows with it 0, dropped or changed in the snapshot 0
+  winRateDate: feed rows with it 0, dropped or changed in the snapshot 0
+  winRateGeneratedAt: feed rows with it 0, dropped or changed in the snapshot 0
+  winRateMinimumGames: feed rows with it 0, dropped or changed in the snapshot 0
+exit 0

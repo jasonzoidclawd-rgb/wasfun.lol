@@ -1,0 +1,22 @@
+# cmp: the paid run's own candidate, round 1's fixed replay (a6f8abc), this replay (no output = identical)
+$ cmp $FROZEN/candidate/augment-stats-feed.json .frozen-fixed-r2/augment-stats-feed.json
+exit 0
+$ cmp $FROZEN/candidate/champion-build-feed.json .frozen-fixed-r2/champion-build-feed.json
+exit 0
+$ cmp $FROZEN/candidate/stats-snapshots/2026-09-26/augment-stats-feed.json.gz .frozen-fixed-r2/stats-snapshots/2026-09-26/augment-stats-feed.json.gz
+~/wasfun-preservation/aramgg-paid-36798238905/extracted/candidate/stats-snapshots/2026-09-26/augment-stats-feed.json.gz ~/Desktop/mayhem-oracle-worktrees/wasfun-aramgg-frozen-fix/.frozen-fixed-r2/stats-snapshots/2026-09-26/augment-stats-feed.json.gz differ: char 46314, line 178
+exit 1
+$ cmp $FROZEN/candidate/stats-snapshots/2026-09-26/champion-build-feed.json.gz .frozen-fixed-r2/stats-snapshots/2026-09-26/champion-build-feed.json.gz
+~/wasfun-preservation/aramgg-paid-36798238905/extracted/candidate/stats-snapshots/2026-09-26/champion-build-feed.json.gz ~/Desktop/mayhem-oracle-worktrees/wasfun-aramgg-frozen-fix/.frozen-fixed-r2/stats-snapshots/2026-09-26/champion-build-feed.json.gz differ: char 46318, line 180
+exit 1
+$ cmp .frozen-fixed/augment-stats-feed.json .frozen-fixed-r2/augment-stats-feed.json
+exit 0
+$ cmp .frozen-fixed/champion-build-feed.json .frozen-fixed-r2/champion-build-feed.json
+exit 0
+$ cmp .frozen-fixed/stats-snapshots/2026-09-26/augment-stats-feed.json.gz .frozen-fixed-r2/stats-snapshots/2026-09-26/augment-stats-feed.json.gz
+exit 0
+$ cmp .frozen-fixed/stats-snapshots/2026-09-26/champion-build-feed.json.gz .frozen-fixed-r2/stats-snapshots/2026-09-26/champion-build-feed.json.gz
+exit 0
+# file sets
+paid run: ./augment-stats-feed.json ./champion-build-feed.json ./stats-snapshots/2026-09-26/augment-stats-feed.json.gz ./stats-snapshots/2026-09-26/champion-build-feed.json.gz 
+this replay: ./augment-stats-feed.json ./champion-build-feed.json ./stats-snapshots/2026-09-26/augment-stats-feed.json.gz ./stats-snapshots/2026-09-26/champion-build-feed.json.gz 

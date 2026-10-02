@@ -1,0 +1,99 @@
+/**
+ * Section 23 reproduction (not committed as a test): the proof packet's reviewer blockers, re-run with the FIXED
+ * site functions over a replayed candidate (read by absolute path from CANDIDATE, never from data/internal).
+ * Mirrors reconciliation/repro-reviewer-blockers.test.ts.txt of the 2026-10-01 proof packet; writes REPRO_OUT.
+ *
+ *   cp repro-cleared.test.ts.txt <repo>/src/lib/__tests__/zz-repro-cleared.test.ts
+ *   CANDIDATE=<replayed candidate> SHA256SUMS=<its sha256.txt> REPRO_OUT=cleared-report.json \
+ *     npx vitest run src/lib/__tests__/zz-repro-cleared.test.ts
+ */
+import { createHash } from "node:crypto";
+import { readFileSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import { buildAugmentStats, computeSynergy } from "@/lib/augments/broadcast-stats";
+import { buildChampionAugmentPairStats, championAugmentWinRates } from "@/lib/champions/augment-pair-stats";
+import { criticalZ } from "@/lib/score/movers";
+
+const CANDIDATE = process.env.CANDIDATE ?? "";
+const SUMS = process.env.SHA256SUMS ?? "";
+const OUT = process.env.REPRO_OUT ?? "";
+
+type Row = {
+  augmentId?: string | null; sourceSlug: string; winRate: number | null; wins?: number | null; games?: number | null;
+  population?: string | null; winRatePopulation?: string | null; winRatePatch?: string | null; winRateDate?: string | null;
+};
+type Build = { patch: string; dataDate: string; semantics: Record<string, { status?: string }>; champions: Record<string, { augments: Row[] }> };
+type Glob = { patch: string; rows: { augmentId?: string | null; winRate: number | null; availability?: string; population?: string | null }[] };
+
+describe.skipIf(!CANDIDATE || !SUMS || !OUT)("reviewer blockers over the replayed candidate, fixed code", () => {
+  it("reproduces", () => {
+    // the files read are the replayed ones: their sha256 must equal the recorded sums
+    const sums = Object.fromEntries(readFileSync(SUMS, "utf-8").trim().split("\n").map((l) => l.split(/\s+/).reverse()));
+    for (const rel of ["champion-build-feed.json", "augment-stats-feed.json"]) {
+      expect(createHash("sha256").update(readFileSync(path.join(CANDIDATE, rel))).digest("hex")).toBe(sums[rel]);
+    }
+    const build = JSON.parse(readFileSync(path.join(CANDIDATE, "champion-build-feed.json"), "utf-8")) as Build;
+    const glob = JSON.parse(readFileSync(path.join(CANDIDATE, "augment-stats-feed.json"), "utf-8")) as Glob;
+    const stats = buildAugmentStats(glob as never, null);
+
+    // ---- A1 / B2: the repo's computeSynergy, every live augment ----
+    const reasons: Record<string, number> = {};
+    const listed: Record<string, unknown>[] = [];
+    // what the pre-fix method (29747f3: semantics + games only, one global WR number) would list over these rows
+    let preFixQualifying = 0;
+    for (const [id, s] of stats.byId) {
+      const syn = computeSynergy(build as never, id, s);
+      if (!syn.available) reasons[syn.reason] = (reasons[syn.reason] ?? 0) + 1;
+      else for (const r of syn.rows) listed.push({ augmentId: id, ...r });
+      if (s.wr == null) continue;
+      const rows = Object.values(build.champions).map((c) => c.augments.find((a) => a.augmentId === id)).filter((a) => a && a.winRate != null && a.games) as Row[];
+      const p = s.wr / 100;
+      const z = criticalZ(rows.length, 0.1);
+      preFixQualifying += rows.filter((a) => a.winRate! - s.wr! >= 2 && (a.winRate! - s.wr!) / 100 / Math.sqrt((p * (1 - p)) / a.games!) >= z).length;
+    }
+    const cited = (slug: string, id: string) => {
+      const pair = build.champions[slug].augments.find((a) => a.augmentId === id)!;
+      const s = stats.byId.get(id)!;
+      return { slug, augmentId: id, pair: { winRate: pair.winRate, wins: pair.wins, games: pair.games, winRatePopulation: pair.winRatePopulation, winRatePatch: pair.winRatePatch, winRateDate: pair.winRateDate },
+        baseline: { wr: s.wr, ...s.wrOutcome }, synergy: computeSynergy(build as never, id, s) };
+    };
+
+    // ---- A1: the pair accessor's output fields ----
+    const annie = buildChampionAugmentPairStats(build as never, "annie")!;
+    const annieRow = annie.rows.find((r) => r.sourceSlug === "1002")!;
+    const annieFeedRow = build.champions.annie.augments.find((a) => a.sourceSlug === "1002")!;
+
+    // ---- B1: the value a champion page prints beside each augment ----
+    const champs = ["yasuo", "jinx", "lux", "leona", "yuumi"];
+    const shared = [...stats.byId.keys()].filter((id) =>
+      champs.every((c) => build.champions[c].augments.some((a) => a.augmentId === id && a.winRate != null)));
+    const b1 = shared.map((id) => {
+      const global = stats.byId.get(id)!.wr;
+      const shown = Object.fromEntries(champs.map((c) => [c, championAugmentWinRates(build as never, c)(id, global)]));
+      const pairs = Object.fromEntries(champs.map((c) => [c, build.champions[c].augments.find((a) => a.augmentId === id)!.winRate]));
+      return { augmentId: id, global, shown, pairWr: pairs,
+        shownIsEachChampionsOwn: champs.every((c) => shown[c].scope === "champion" && shown[c].value === pairs[c]) };
+    });
+    const scopes: Record<string, number> = {};
+    for (const slug of Object.keys(build.champions)) {
+      const wr = championAugmentWinRates(build as never, slug);
+      for (const [id, s] of stats.byId) { const k = wr(id, s.wr).scope; scopes[k] = (scopes[k] ?? 0) + 1; }
+    }
+
+    const report = {
+      candidate: { sha256: sums },
+      synergy: { liveAugments: stats.byId.size, listedRows: listed.length, listed, unavailableByReason: reasons, preFixMethodWouldList: preFixQualifying,
+        // the two rows the reviewers cited: Zilean + ARAM_MountainSoul (astraHigh A1), Twisted Fate + sourceSlug 2062 (herdr B2)
+        cited: [cited("zilean", "ARAM_MountainSoul"), cited("twistedfate", build.champions.twistedfate.augments.find((a) => a.sourceSlug === "2062")!.augmentId as string)] },
+      pairAccessor: { feedRow: annieFeedRow, accessorRow: annieRow, accessorKeys: Object.keys(annieRow).sort(), accessorPatch: annie.patch, accessorDataDate: annie.dataDate },
+      championPage: { champions: champs, sharedLiveAugmentsMeasuredOnAllFive: shared.length,
+        augmentsShownAsEachChampionsOwn: b1.filter((x) => x.shownIsEachChampionsOwn).length, rows: b1,
+        everyChampionEveryLiveAugmentScopes: scopes },
+    };
+    writeFileSync(OUT, JSON.stringify(report, null, 1) + "\n");
+    expect(listed).toEqual([]);
+    expect(b1.every((x) => x.shownIsEachChampionsOwn)).toBe(true);
+    expect(scopes.global).toBeUndefined();
+  });
+});

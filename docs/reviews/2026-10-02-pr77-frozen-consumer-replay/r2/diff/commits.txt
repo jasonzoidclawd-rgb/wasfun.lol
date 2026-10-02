@@ -1,0 +1,85 @@
+50f3575b413287a4cb51667ff79920ccbb0907bf
+jasonzoidclawd-rgb <jasonzoidclawd@gmail.com>
+2026-10-02T17:08:54+08:00
+fix(aramgg): know a population only as a stated source and region
+
+Synergy took as known, and so compared, a population with one part, an
+extra part, a blank part or "unstated" in another case. A population is
+now known only as "<source>/<region>" with both parts stated, the form the
+lane writes; anything else is unknown and synergy fails closed on it (Q6).
+Over the frozen candidate nothing changes: every pair outcome is
+aramgg-client-upload/WORLD and every baseline tencent/CN
+(population-mismatch, as before).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_015mwJNSzz5DS9pxPzWGBp4e
+
+-----
+cfc00e11000c71b0e5720a8a757460aff0882842
+jasonzoidclawd-rgb <jasonzoidclawd@gmail.com>
+2026-10-02T17:07:35+08:00
+test(aramgg): red test for populations synergy still takes as known
+
+Round 2's own check before its freeze: a population is known only as a
+stated source and a stated region ("<source>/<region>", as the lane writes
+it), but synergy still takes as known, and so compares, a population with
+one part ("WORLD"), an extra part, a blank part or "unstated" in another
+case. The test fails over 449cd83 (Q6).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_015mwJNSzz5DS9pxPzWGBp4e
+
+-----
+449cd83126716b97ab1fbae152baceb40133cd42
+jasonzoidclawd-rgb <jasonzoidclawd@gmail.com>
+2026-10-02T16:37:55+08:00
+fix(aramgg): clear the frozen replay's round-1 blockers
+
+- Synergy rows keep the wins and games behind each WR and what it measured
+  (population, patch, date, generation time, minimum games), so the
+  members' synergy API does too; the pair accessor and the champion display
+  model keep the generation time and minimum games (Q3, Q4, Q16).
+- "Measured" needs wins/games to reproduce the WR to half a unit in the last
+  place it is published to, at two places at least: the verifier's
+  tolerance, in place of 0.06 points (Q3, Q11). Every one of the frozen
+  candidate's 20,082 measured pair WRs still passes.
+- A population with an unstated source or region is unknown, so synergy
+  fails closed on it (Q6).
+- A candidate never reads the checkout's history: it always holds both
+  snapshots, and its observation is first seen at its own clock, so one
+  archive and clock give the same bytes in any checkout. Promotion refuses
+  to replace this lane's snapshot of a day with other bytes (write-once) or
+  to restamp an observation the checkout already serves; a direct refresh
+  is unchanged (Q19).
+- The members' champion page computes no oracle score with the augment
+  statistics kill switch off: no ranked rows, breakdowns or scored
+  highlights (Q18).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_015mwJNSzz5DS9pxPzWGBp4e
+
+-----
+bdaf68b84c5677436d45e26b3022bf277da23d7a
+jasonzoidclawd-rgb <jasonzoidclawd@gmail.com>
+2026-10-02T16:34:57+08:00
+test(aramgg): red tests for the frozen replay's round-1 blockers
+
+Round 1 of the frozen 16.19.2 consumer-fix review failed (both reviewers
+FAIL; reconciliation: 8 confirmed blockers). These tests pin each blocker
+and fail over a6f8abc:
+- synergy rows, and so the members' synergy API, drop the wins, population,
+  patch and date behind each WR; the pair accessor drops the WR's
+  generation time and minimum games (Q3, Q4, Q16)
+- a WR its counts reproduce only to 0.06 points is shown and tested (Q3, Q11)
+- a population with an unstated part passes as known (Q6)
+- a candidate depends on the checkout: this lane's own snapshots of the day
+  are left out when the checkout has them, and the observation's first-seen
+  time is carried from the checkout (Q19); promotion must then keep the
+  write-once and first-seen rules itself
+- the members' champion page keeps oracle scores and breakdowns with the
+  augment-statistics kill switch off (Q18)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_015mwJNSzz5DS9pxPzWGBp4e
+
+-----

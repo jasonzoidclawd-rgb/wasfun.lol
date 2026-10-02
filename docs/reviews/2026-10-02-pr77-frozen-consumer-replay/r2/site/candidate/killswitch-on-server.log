@@ -1,0 +1,34 @@
+▲ Next.js 16.2.6
+- Local:         http://localhost:4311
+- Network:       http://192.168.0.129:4311
+✓ Ready in 107ms
+⨯ Error: Your project's URL and Key are required to create a Supabase client!
+
+Check your Supabase project's API settings to find these values
+
+https://supabase.com/dashboard/project/_/settings/api
+    at <unknown> (https://supabase.com/dashboard/project/_/settings/api)
+    at <unknown> (.next/server/chunks/_0p.uumx._.js:55:25)
+    at rz (.next/server/chunks/_0p.uumx._.js:59:5183)
+    at async d (.next/server/chunks/[root-of-the-server]__07lxu7h._.js:1:2082)
+    at async J (.next/server/chunks/src_lib_api_decision_ts_0hecy~5._.js:1:15722)
+⨯ Error: Your project's URL and Key are required to create a Supabase client!
+
+Check your Supabase project's API settings to find these values
+
+https://supabase.com/dashboard/project/_/settings/api
+    at <unknown> (https://supabase.com/dashboard/project/_/settings/api)
+    at <unknown> (.next/server/chunks/_0p.uumx._.js:55:25)
+    at rz (.next/server/chunks/_0p.uumx._.js:59:5183)
+    at async d (.next/server/chunks/[root-of-the-server]__07lxu7h._.js:1:2082)
+    at async K (.next/server/chunks/src_lib_api_decision_ts_0hecy~5._.js:1:18074)
+⨯ Error: Your project's URL and Key are required to create a Supabase client!
+
+Check your Supabase project's API settings to find these values
+
+https://supabase.com/dashboard/project/_/settings/api
+    at <unknown> (https://supabase.com/dashboard/project/_/settings/api)
+    at <unknown> (.next/server/chunks/_0p.uumx._.js:55:25)
+    at rz (.next/server/chunks/_0p.uumx._.js:59:5183)
+    at async d (.next/server/chunks/[root-of-the-server]__07lxu7h._.js:1:2082)
+    at async m (.next/server/chunks/[root-of-the-server]__0jckpdv._.js:1:5426)

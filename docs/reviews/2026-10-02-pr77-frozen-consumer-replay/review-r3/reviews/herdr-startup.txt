@@ -1,0 +1,35 @@
+# Herdr's Codex session as started, before the brief (herdr workspace wB "herdr-r3", pane wB:p1)
+2026-10-02T20:40Z  The pane's environment was checked first: ARAMGG_DATA_API_KEY and WASFUN_ARAMGG_LANE unset; cwd the home
+  directory. A new Codex session: round 1's and round 2's Herdr sessions (agents "herdr" in w8, "herdr-r2" in w9) are
+  different sessions and nothing from them is carried into this one.
+2026-10-02T20:41:10Z  herdr agent start herdr-r3 --kind codex --pane wB:p1 --timeout 120000 -- -c features.memories=false
+  (round 2's command). The update offer (0.159.2 -> 0.160.0) was skipped (esc). The screen then read "GPT-5.6-Sol high":
+  the user's Codex config (~/.codex/config.toml, modified 2026-10-03 01:48 local, i.e. 2026-10-02T17:48Z, after round 2's
+  Herdr session) now sets model = "gpt-5.6-sol" and model_reasoning_effort = "high"; rounds 1 and 2 ran with that config's
+  earlier default, GPT-6.1-Sol low, as did the original proof's Herdr ("GPT-6.1-Sol default"; the model's default effort
+  is low). That session (01a0fe59-ab48-7f63-a9b6-5edefb31b683) was given no brief and no message: a typed "/status" did not
+  register, and "/quit" ended it. No session record exists for it in ~/.codex/sessions.
+2026-10-02T20:42:48Z  herdr agent start herdr-r3 --kind codex --pane wB:p1 --timeout 120000 -- -m gpt-6.1-sol
+  -c model_reasoning_effort=low -c features.memories=false
+  The model and effort are now given on the command line (as astra.sh gives Astra's), so this round runs the same model
+  and effort as rounds 1 and 2 whatever the config says. The user's config was not changed. The update offer was skipped
+  (esc), so this session runs 0.159.2, as rounds 1 and 2 did. The folder prompt was answered "Open restricted"
+  (untrusted: a command outside Codex's own read-only set waits for approval; supervise.py answers each and logs it in
+  herdr-approvals.jsonl).
+Model and effort: the screen reads "GPT-6.1-Sol low"; /status reads "GPT-6.1-Sol (reasoning low, summaries auto)",
+  permissions "Workspace (untrusted)", Agents.md none, session 01a0fe5b-3469-77f0-be69-67ffbffec064. The same model and
+  effort as rounds 1 and 2 (their herdr-startup.txt).
+Memories: -c features.memories=false, as in rounds 1 and 2.
+Startup warnings (f2), as shown:
+  1 of 2, Startup: "Running without the shared background server: command-line configuration overrides (-c, --enable,
+    --disable, or --search) requires embedded mode."
+  2 of 2, Warning: "Heads up, you have less than 50% of your 5h limit left. Run /status for a breakdown."
+  /status before the brief: "5h limit: 45% left (resets 9:21 AM)", i.e. 2026-10-03T01:21Z; "Weekly limit: 51% left
+    (resets 7:31 PM on 5 Oct)".
+The supervisor: supervisor/supervise.py, copied at the start (sha256 5bdffcf6a10d2d101abf39eceb3d109ec751dadb6b64b8ebd9db0b50113072bf):
+  round 2's supervisor (identical to round 1's supervise-v2.py, 924d43dd38a16f0e0b13975c8db53785bfbab7238ff70fa281ddcd9f5c611736)
+  plus one rule. A test runner or temp-file code (unittest, pytest, vitest, tempfile, mkdtemp, TemporaryDirectory,
+  TMPDIR), in a command or in a script it runs, is no longer approved by the supervisor: it writes to the system temp
+  directory, which the command text cannot show (round 2's 15:47:30Z unittest run left 42 directories there). Such a
+  command is decided by hand: approved only when it sets TMPDIR inside reviews/herdr/, otherwise denied with a message
+  saying so.
