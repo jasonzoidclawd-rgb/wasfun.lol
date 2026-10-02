@@ -6,6 +6,8 @@
  * all-champion WRs. Unknown provenance is never treated as a match.
  * Frozen replay r1 (Q3, Q4, Q6, Q11, Q16): a listed row dropped the wins and provenance behind its WR, a population
  * with an unstated part passed as known, and a WR its counts reproduce only to 0.06 points was tested.
+ * Frozen replay r2, before its freeze: a population with one part, an extra one, a blank one or "unstated" in
+ * another case still passed as known.
  *
  * The frozen-candidate block runs when ARAMGG_CANDIDATE names a replayed candidate directory.
  */
@@ -66,6 +68,14 @@ describe("synergy compares like with like or not at all", () => {
   it("never treats a population with an unstated part as known, even when both sides state the same one", () => {
     // the lane writes "unstated" for a missing source or region (aramgg_normalize._population)
     for (const population of ["unstated/WORLD", "aramgg-client-upload/unstated", "unstated/unstated"]) {
+      expect(computeSynergy(feed({ yasuo: pair({ winRatePopulation: population }) }) as never, "A", baseline({ population }) as never))
+        .toEqual({ available: false, reason: "missing-outcome-provenance" });
+    }
+  });
+
+  it("knows a population only as a stated source and a stated region: a missing, blank, extra or 'unstated' part is unknown", () => {
+    for (const population of ["WORLD", "aramgg-client-upload", "aramgg-client-upload/WORLD/extra", " /WORLD",
+      "aramgg-client-upload/ ", "UNSTATED/WORLD", "aramgg-client-upload/Unstated"]) {
       expect(computeSynergy(feed({ yasuo: pair({ winRatePopulation: population }) }) as never, "A", baseline({ population }) as never))
         .toEqual({ available: false, reason: "missing-outcome-provenance" });
     }
