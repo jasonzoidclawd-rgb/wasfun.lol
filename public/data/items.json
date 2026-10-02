@@ -1,5 +1,5 @@
 {
-  "scraped_at": "2026-10-01T16:48:29.082958+00:00",
+  "scraped_at": "2026-10-02T01:14:05.249147+00:00",
   "mayhemExclusive": [
     {
       "slug": "atmas-reckoning",
@@ -2794,9 +2794,10 @@
         "Carve stacks will transfer to clones.",
         "Carve by itself is not blocked by spell shield.",
         "Carve triggers on most cases of physical damage being dealt, including pets and effects that apply multiple instances of the damage type.",
-        "The first instance of physical damage dealt does not benefit from Carve's armor reduction.",
+        "If a Carve stack is applied through an instance of basic damage, that instance will not benefit from the armor reduction of its Carve stack.",
         "The damage dealt is calculated first, and then the armor reduction debuff is applied afterwards.",
-        "This means that every instance of physical damage dealt benefits only from the armor reduction of the previous stacks."
+        "This means that every instance of basic damage dealt benefits only from the armor reduction of the previous stacks.",
+        "However, if a Carve stack is applied through a non- basic damage instance, that instance will benefit from the armor reduction of its own Carve stack.(unexpected)"
       ],
       "recipe": [
         "Phage",
@@ -3438,9 +3439,10 @@
         "Carve stacks will transfer to clones.",
         "Carve by itself is not blocked by spell shield.",
         "Carve triggers on most cases of physical damage being dealt, including pets and effects that apply multiple instances of the damage type.",
-        "The first instance of physical damage dealt does not benefit from Carve's armor reduction.",
+        "If a Carve stack is applied through an instance of basic damage, that instance will not benefit from the armor reduction of its Carve stack.",
         "The damage dealt is calculated first, and then the armor reduction debuff is applied afterwards.",
-        "This means that every instance of physical damage dealt benefits only from the armor reduction of the previous stacks."
+        "This means that every instance of basic damage dealt benefits only from the armor reduction of the previous stacks.",
+        "However, if a Carve stack is applied through a non- basic damage instance, that instance will benefit from the armor reduction of its own Carve stack.(unexpected)"
       ],
       "recipe": [
         "Phage",
