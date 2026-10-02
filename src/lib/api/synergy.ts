@@ -2,14 +2,15 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { localizedName, type LocalizedNameRecord } from "@/lib/i18n/localized-name";
 import { augmentStatsDisabledResponse, augmentStatsEnabled } from "@/lib/stats/kill-switch";
-import { loadAugmentStats, loadSynergy, requestSalt, type Synergy } from "@/lib/augments/broadcast-stats";
+import { loadAugmentStats, loadSynergy, requestSalt, type Synergy, type SynergyRow } from "@/lib/augments/broadcast-stats";
 import { requireActiveEntitlement } from "@/lib/entitlements/server";
 
 type Champ = LocalizedNameRecord & { slug: string; icon: string };
 
 export type SynergyResponse =
   | { available: false; reason: string }
-  | { available: true; member: true; count: number; rows: { slug: string; name: string; icon: string; wr: number; lift: number; games: number }[] }
+  /** each row keeps the wins and games behind its WR and what it measured (SynergyRow) */
+  | { available: true; member: true; count: number; rows: (SynergyRow & { name: string; icon: string })[] }
   /** teaser rows are placeholders: no champion names or icons, so no number of requests reveals who qualifies */
   | { available: true; member: false; count: number; teaser: { wr: number; lift: number; games: number }[] };
 

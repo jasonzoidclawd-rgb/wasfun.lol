@@ -20,7 +20,18 @@ import path from "node:path";
 import { augmentStatsEnabled } from "@/lib/stats/kill-switch";
 
 const DATA = path.join(process.cwd(), "data", "internal");
-const RATE_TOLERANCE_PCT = 0.06;
+
+/** Places after the point in x's shortest form, the form the feed's JSON holds. */
+function places(x: number): number {
+  const [digits, exponent = "0"] = String(x).split("e");
+  return Math.max(0, (digits.split(".")[1]?.length ?? 0) - Number(exponent));
+}
+
+/**
+ * How far wins/games may sit from a published WR: half a unit in the last place it is published to, at two places
+ * at least (52.34 is exact to 0.005 points), plus float slack. The verifier's tolerance (scripts/aramgg_verify.py).
+ */
+const rateTolerance = (winRate: number): number => 0.5 * 10 ** -Math.max(2, places(winRate)) + 1e-9;
 
 type PairRow = {
   sourceSlug: string;
@@ -36,6 +47,8 @@ type PairRow = {
   winRatePopulation?: string | null;
   winRatePatch?: string | null;
   winRateDate?: string | null;
+  winRateGeneratedAt?: string | null;
+  winRateMinimumGames?: number | null;
 };
 
 export type ChampionAugmentPairStat = {
@@ -54,6 +67,9 @@ export type ChampionAugmentPairStat = {
   winRatePopulation: string | null;
   winRatePatch: string | null;
   winRateDate: string | null;
+  /** When the provider generated winRate, and the fewest games it publishes a pair WR for. */
+  winRateGeneratedAt: string | null;
+  winRateMinimumGames: number | null;
   /**
    * Provider pair appearance measurement, percent.
    * This is deliberately not named pickRate: its denominator is not confirmed.
@@ -80,15 +96,16 @@ export type ChampionPairFeed = {
   champions?: Record<string, { augments?: PairRow[] }>;
 };
 
-export type PairOutcome = Pick<ChampionAugmentPairStat, "winRate" | "wins" | "games" | "winRatePopulation" | "winRatePatch" | "winRateDate">;
-const NO_OUTCOME: PairOutcome = { winRate: null, wins: null, games: null, winRatePopulation: null, winRatePatch: null, winRateDate: null };
+type OutcomeField = "winRate" | "wins" | "games" | "winRatePopulation" | "winRatePatch" | "winRateDate" | "winRateGeneratedAt" | "winRateMinimumGames";
+export type PairOutcome = Pick<ChampionAugmentPairStat, OutcomeField>;
+const NO_OUTCOME: PairOutcome = {
+  winRate: null, wins: null, games: null, winRatePopulation: null, winRatePatch: null, winRateDate: null,
+  winRateGeneratedAt: null, winRateMinimumGames: null,
+};
 const text = (x: unknown): string | null => (typeof x === "string" ? x : null);
 
 /** The row's measured outcome, or none: the one test of "measured" every champion surface and synergy share. */
-export function measuredOutcome(
-  row: Pick<PairRow, "winRate" | "wins" | "games" | "winRatePopulation" | "winRatePatch" | "winRateDate">,
-  semantics: string | undefined,
-): PairOutcome {
+export function measuredOutcome(row: Pick<PairRow, OutcomeField>, semantics: string | undefined): PairOutcome {
   if (semantics !== "champion-specific") return NO_OUTCOME;
   const { winRate, wins, games } = row;
   if (
@@ -105,7 +122,7 @@ export function measuredOutcome(
     return NO_OUTCOME;
   }
   const fromCounts = (100 * wins) / games;
-  if (Math.abs(fromCounts - winRate) > RATE_TOLERANCE_PCT) {
+  if (Math.abs(fromCounts - winRate) > rateTolerance(winRate)) {
     return NO_OUTCOME;
   }
   return {
@@ -115,6 +132,8 @@ export function measuredOutcome(
     winRatePopulation: text(row.winRatePopulation),
     winRatePatch: text(row.winRatePatch),
     winRateDate: text(row.winRateDate),
+    winRateGeneratedAt: text(row.winRateGeneratedAt),
+    winRateMinimumGames: Number.isInteger(row.winRateMinimumGames) ? (row.winRateMinimumGames as number) : null,
   };
 }
 
@@ -155,7 +174,10 @@ export function buildChampionAugmentPairStats(
 
 /** The WR a champion surface prints beside an augment, and whose games it measured. */
 export type DisplayWinRate =
-  | { scope: "champion"; value: number; wins: number; games: number; population: string | null; patch: string | null; date: string | null }
+  | {
+      scope: "champion"; value: number; wins: number; games: number;
+      population: string | null; patch: string | null; date: string | null; generatedAt: string | null; minimumGames: number | null;
+    }
   /** across all champions: the caller labels it so */
   | { scope: "global"; value: number }
   | { scope: "unavailable" };
@@ -184,7 +206,10 @@ export function championAugmentWinRates(
       r.augmentId,
       own.has(r.augmentId) || r.winRate == null || r.wins == null || r.games == null
         ? UNAVAILABLE
-        : { scope: "champion", value: r.winRate, wins: r.wins, games: r.games, population: r.winRatePopulation, patch: r.winRatePatch, date: r.winRateDate },
+        : {
+            scope: "champion", value: r.winRate, wins: r.wins, games: r.games, population: r.winRatePopulation,
+            patch: r.winRatePatch, date: r.winRateDate, generatedAt: r.winRateGeneratedAt, minimumGames: r.winRateMinimumGames,
+          },
     );
   }
   return (augmentId) => own.get(augmentId) ?? UNAVAILABLE;

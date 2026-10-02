@@ -18,7 +18,9 @@
  *     games reproduce their rate can be tested; global-copy, mixed, unknown and
  *     unpublished rows stay unavailable. A pair WR is compared with the
  *     all-champion WR only when both state the same population and patch and
- *     the latter carries its own game count: unknown is never taken for equal.
+ *     the latter carries its own game count: unknown is never taken for equal,
+ *     and a population with an unstated source or region is unknown. A listed
+ *     champion keeps the wins and games behind its WR and what it measured.
  */
 import { randomBytes } from "node:crypto";
 import { existsSync, readFileSync, statSync } from "node:fs";
@@ -156,7 +158,11 @@ export function loadAugmentStats(): AugmentStats | null {
 
 // ── Synergy ────────────────────────────────────────────────────────────────
 
-export type SynergyRow = { slug: string; wr: number; lift: number; games: number };
+/** A listed champion: its WR on the augment, the wins and games behind it and what it measured, and its lift. */
+export type SynergyRow = {
+  slug: string; wr: number; lift: number; wins: number; games: number;
+  population: string; patch: string; date: string | null; generatedAt: string | null; minimumGames: number | null;
+};
 /** Why a measured pair WR is not compared with the all-champion WR, in the order the checks run. */
 const NOT_COMPARABLE = ["missing-outcome-provenance", "population-mismatch", "patch-mismatch", "baseline-without-denominator"] as const;
 type NotComparable = (typeof NOT_COMPARABLE)[number];
@@ -176,16 +182,23 @@ type ChampionAugmentRow = {
   winRatePopulation?: string;
   winRatePatch?: string;
   winRateDate?: string;
+  winRateGeneratedAt?: string;
+  winRateMinimumGames?: number;
 };
 type BuildFeed = {
   semantics?: { "augments[].winRate"?: { status?: string } };
   champions: Record<string, { augments?: ChampionAugmentRow[] }>;
 };
-type Measured = PairOutcome & { winRate: number; games: number };
+type Measured = PairOutcome & { winRate: number; wins: number; games: number };
+type Comparable = Measured & { winRatePopulation: string; winRatePatch: string };
+
+/** Both parts stated: the lane writes "unstated" for a missing source or region (aramgg_normalize._population). */
+const known = (population: string | null | undefined): boolean =>
+  !!population && population.split("/").every((part) => part !== "" && part !== "unstated");
 
 /** Null when the pair WR and the all-champion WR measured the same population and patch, with a baseline denominator. */
 function notComparable(pair: Measured, base: WinRateOutcome): NotComparable | null {
-  if (!pair.winRatePopulation || !base.population) return "missing-outcome-provenance";
+  if (!known(pair.winRatePopulation) || !known(base.population)) return "missing-outcome-provenance";
   if (pair.winRatePopulation !== base.population) return "population-mismatch";
   if (!pair.winRatePatch || !base.patch) return "missing-outcome-provenance";
   if (pair.winRatePatch !== base.patch) return "patch-mismatch";
@@ -210,7 +223,7 @@ export function computeSynergy(feed: BuildFeed, augmentId: string, global: Pick<
   const globalWr = global.wr;
   const p = globalWr / 100;
   const excluded = new Set<NotComparable>();
-  const tested: [string, Measured][] = [];
+  const tested: [string, Comparable][] = [];
   for (const [slug, c] of Object.entries(feed.champions)) {
     const listed = c.augments?.filter((a) => a.augmentId === augmentId) ?? [];
     // two rows for one augment: which is the champion's is unknown, so neither is tested
@@ -219,7 +232,7 @@ export function computeSynergy(feed: BuildFeed, augmentId: string, global: Pick<
     if (own.winRate == null || own.games == null) continue;
     const why = notComparable(own as Measured, global.wrOutcome);
     if (why) excluded.add(why);
-    else tested.push([slug, own as Measured]);
+    else tested.push([slug, own as Comparable]);
   }
   // Nothing tested: no claim that any champion does, or does not, win more.
   if (!tested.length) return { available: false, reason: NOT_COMPARABLE.find((x) => excluded.has(x)) ?? "no-champion-rates" };
@@ -229,7 +242,12 @@ export function computeSynergy(feed: BuildFeed, augmentId: string, global: Pick<
   for (const [slug, r] of tested) {
     const lift = r.winRate - globalWr;
     const z = lift / 100 / Math.sqrt((p * (1 - p)) / r.games);
-    if (lift >= 2 && z >= zCrit) rows.push({ slug, wr: r.winRate, lift: round1(lift), games: r.games });
+    if (lift >= 2 && z >= zCrit) {
+      rows.push({
+        slug, wr: r.winRate, lift: round1(lift), wins: r.wins, games: r.games, population: r.winRatePopulation,
+        patch: r.winRatePatch, date: r.winRateDate, generatedAt: r.winRateGeneratedAt, minimumGames: r.winRateMinimumGames,
+      });
+    }
   }
   return { available: true, rows: rows.sort((a, b) => b.lift - a.lift) };
 }

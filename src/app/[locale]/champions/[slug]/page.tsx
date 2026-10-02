@@ -37,6 +37,7 @@ import { RememberChampion } from "@/components/home/RememberChampion";
 import { loadIconIndex, loadItemNames } from "@/lib/score/assets";
 import { loadScorePack } from "@/lib/score/pack";
 import { loadAugmentStats } from "@/lib/augments/broadcast-stats";
+import { augmentStatsEnabled } from "@/lib/stats/kill-switch";
 import { loadChampionAugmentWinRates, type DisplayWinRate } from "@/lib/champions/augment-pair-stats";
 import { FollowButton } from "@/components/member/FollowButton";
 import { buildPickPayload } from "@/lib/score/pick-payload";
@@ -206,8 +207,10 @@ export default async function ChampionPage({
   const poolAugments = pool ? [...pool.silver, ...pool.gold, ...pool.prismatic] : [];
 
   // Oracle scoring consumes champion WIN RATE only (`computeOracleScore` has no
-  // pick-rate input), so a missing pick rate must not empty the ranking.
-  const scoredAugments = champWr !== null
+  // pick-rate input), so a missing pick rate must not empty the ranking. Scores
+  // are graded from augment win rates: the kill switch removes them, with their
+  // breakdowns and the ranking they order.
+  const scoredAugments = champWr !== null && augmentStatsEnabled()
     ? poolAugments
       .map((aug) => {
         const comboTier = comboBySlug.get(aug.slug);

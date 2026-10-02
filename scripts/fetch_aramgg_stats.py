@@ -37,9 +37,14 @@ run record (run.json): same-release and credit evidence.
 
 The production proof splits building from promoting: --candidate-dir writes
 the feeds and snapshots, exactly as they would be promoted, into an empty
-directory and promotes nothing; --promote-candidate promotes such a candidate
-only with an approval record whose verdicts are all PASS and whose file
-hashes match the candidate byte for byte. --expect-champions adds the roster
+directory and promotes nothing. A candidate never reads the checkout's
+history, so one archive and clock give the same bytes in any checkout: it
+holds both snapshots and stamps its observation as first seen at its own
+clock. --promote-candidate promotes such a candidate only with an approval
+record whose verdicts are all PASS and whose file hashes match the candidate
+byte for byte, and only when it neither replaces this lane's snapshot of a
+day nor restamps an observation the checkout already serves (the rules a
+refresh applies itself). --expect-champions adds the roster
 gate: exactly that many production champions mapped to ranked provider
 champions by Riot id, checked before the first per-champion credit.
 
@@ -186,6 +191,12 @@ def _read(path: Path) -> dict | None:
         return None
 
 
+def _own_snapshot(path: Path) -> bool:
+    """This lane's snapshot is there: write-once. Another provider's, or an unreadable one, is replaced."""
+    return path.exists() and stats_snapshots.readable(path) and \
+        (stats_snapshots.read_snapshot(path).get("provenance") or {}).get("provider") == PROVIDER
+
+
 def _global_preview_rows(raw: dict, normalizer: Normalizer, identity_ctx):
     """augments.json's rows, resolved (identity, no per-row semantic checks yet).
     Raises BatchValidationError for a malformed/mismatched-release envelope —
@@ -257,7 +268,10 @@ def run_refresh(
     the champion list and the first per-champion request. `candidate_dir` (it
     must start empty) receives the feeds and snapshots exactly as they would be
     promoted, and nothing is promoted: promote_candidate does that once the
-    candidate is approved.
+    candidate is approved. A candidate never reads data_dir's history: it holds
+    both snapshots and its observation is first seen at `now`, so the same
+    archive and clock give the same bytes in any checkout; promote_candidate
+    applies the write-once and first-seen rules to the checkout it promotes into.
 
     When `archive_dir` is set, every per-champion payload is archived there as
     it arrives (one dataVersion at a time: a new one wipes the last one's
@@ -455,8 +469,9 @@ def run_refresh(
                                              roster=roster, dropped=dropped,
                                              normalizer_report=getattr(normalizer, "report", None))
         checkpoint("after-first-feed")
-        stats_feed = carry_first_seen(_read(data_dir / FEEDS[0]), stats_feed, fetched_at)
-        build_feed = carry_first_seen(_read(data_dir / FEEDS[1]), build_feed, fetched_at)
+        history = candidate_dir is None  # a candidate is the same whatever the checkout holds
+        stats_feed = carry_first_seen(_read(data_dir / FEEDS[0]) if history else None, stats_feed, fetched_at)
+        build_feed = carry_first_seen(_read(data_dir / FEEDS[1]) if history else None, build_feed, fetched_at)
 
         stage = "validate"
         for name, doc in zip(FEEDS, (stats_feed, build_feed)):
@@ -475,9 +490,9 @@ def run_refresh(
         for feed, doc in (("augment-stats-feed", stats_feed), ("champion-build-feed", build_feed)):
             target = snap_dir / date / f"{feed}.json.gz"
             # write-once for this lane's own history; another provider's snapshot of the day is
-            # replaced, so the feeds and the snapshots of their date never name two providers
-            if not (target.exists() and stats_snapshots.readable(target)) or \
-                    (stats_snapshots.read_snapshot(target).get("provenance") or {}).get("provider") != PROVIDER:
+            # replaced, so the feeds and the snapshots of their date never name two providers.
+            # A candidate holds both: promote_candidate keeps the write-once rule
+            if not history or not _own_snapshot(target):
                 outputs[target] = stats_snapshots.snapshot_bytes(feed, doc, date)
         checkpoint("during-snapshot")
 
@@ -538,8 +553,12 @@ def promote_candidate(candidate_dir: Path, data_dir: Path, approval: dict,
     Refused (nothing written) unless every required verdict is PASS with no
     confirmed blocker and no validator error, and the candidate's files are
     byte for byte the approved ones: nothing added, removed or edited after
-    the reviews. After the write every target is re-read and the feeds are
-    re-validated in place; any difference rolls the whole promotion back."""
+    the reviews; refused too when a snapshot would replace this lane's own
+    snapshot of that day with other bytes (write-once), or when the checkout
+    already serves the candidate's observation under another first-seen time
+    (promoting would restamp it). After the write every target is re-read and
+    the feeds are re-validated in place; any difference rolls the whole
+    promotion back."""
     verdicts = approval.get("verdicts") or {}
     not_passed = {name: verdicts.get(name) for name in REQUIRED_VERDICTS if verdicts.get(name) != "PASS"}
     if not_passed:
@@ -554,6 +573,17 @@ def promote_candidate(candidate_dir: Path, data_dir: Path, approval: dict,
         raise PromotionRefused(f"the candidate is not the approved one: {changed[:8]}")
     if not set(FEEDS) <= set(files) or any(n not in FEEDS and not n.startswith("stats-snapshots/") for n in files):
         raise PromotionRefused(f"a candidate holds both feeds and snapshots only: {sorted(files)}")
+    # the rules a refresh applies to its checkout, which a candidate never reads
+    for name in files:
+        target = data_dir / name
+        if name not in FEEDS and _own_snapshot(target) and target.read_bytes() != (candidate_dir / name).read_bytes():
+            raise PromotionRefused(f"{name}: this lane's snapshot of that day is already written (write-once)")
+    for name in FEEDS:
+        new = json.loads((candidate_dir / name).read_text(encoding="utf-8"))
+        kept = carry_first_seen(_read(data_dir / name), new, new.get("observationFirstSeenAt"))["observationFirstSeenAt"]
+        if kept != new.get("observationFirstSeenAt"):
+            raise PromotionRefused(f"{name}: the checkout already serves this observation, first seen at {kept}; "
+                                   f"promoting would restamp it as first seen at {new.get('observationFirstSeenAt')}")
 
     scratch = Path(tempfile.mkdtemp(prefix="aramgg-promote-"))
     try:
