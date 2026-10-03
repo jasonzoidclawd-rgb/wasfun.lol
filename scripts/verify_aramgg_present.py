@@ -637,12 +637,12 @@ class Verifier:
         if appearance.get("label") != "Seen" or "not defined" not in appearance.get("denominator", ""):
             problems.append(f"appearance statement {appearance}")
         unit = ((self.feed.get("units") or {}).get("appearanceRate") or {}).get("status")
-        keys = Counter()
+        keys = set()
         rows = 0
         for slug, c in self.private_by.items():
             for aid, x in c["rows"].items():
                 rows += 1
-                keys.update(x)
+                keys |= set(x)
                 src = self.source_rows.get((slug, aid), [])
                 why = None
                 if set(x) != EVIDENCE_KEYS:
@@ -670,7 +670,7 @@ class Verifier:
         text = self.art[EVIDENCE].decode()
         if re.search(r'"(pickRate|pick_rate|PR|pr)"\s*:', text):
             problems.append("a pick-rate key in the member artifact")
-        evidence = {"rows": rows, "fields": dict(keys), "feedAppearanceUnit": unit,
+        evidence = {"rows": rows, "fields": sorted(keys), "feedAppearanceUnit": unit,
                     "label": "Seen: the feed states the appearance denominator is not defined by the provider, so it is never called PR"}
         return (FAIL if problems else PASS), ("; ".join(problems[:5]) or f"{rows} member rows: whole wins/games that reproduce winRate, each equal to its one source row on the feed's patch and a stated population; appearance labelled Seen, never PR"), evidence
 
