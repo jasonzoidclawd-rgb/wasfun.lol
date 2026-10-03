@@ -495,9 +495,17 @@ class Verifier:
         problems += [f"{v} was not absent in the gates environment" for v in FORBIDDEN_ENV if gates_env.get(v) != "absent"]
         problems += [f"gate {g.get('id')} ran without proof the key and lane were absent"
                      for g in self.gates.get("gates", []) if g.get("envAbsent") is not True]
+        problems += [f"gate {g.get('id')} ran outside the sandbox" for g in self.gates.get("gates", []) if g.get("networkDenied") is not True]
+        try:  # the gates' sandbox allows loopback only: its control must have been refused an outside connect and a lookup
+            control = self.gate("sandbox-control")
+            if control["exit"] != 0 or not all(s in control["text"] for s in (
+                    "outside connect 192.0.2.1:9 denied: [Errno 1] Operation not permitted", "name lookup example.com denied: [Errno")):
+                problems.append("the gates' sandbox control did not show the network denied")
+        except (KeyError, ValueError, OSError) as e:
+            problems.append(str(e))
         evidence = {"verifier": {v: ("set" if s else "absent") for v, s in here.items()}, "compileEnvironment": sorted(MIN_ENV) + ["PYTHONHASHSEED"],
-                    "gates": gates_env, "compilerReadsEnvironment": False}
-        return (FAIL if problems else PASS), ("; ".join(problems) or "absent here, in every gate and in each compile's environment; the compiler names no environment API"), evidence
+                    "gates": gates_env, "gatesSandbox": self.gates.get("sandbox"), "compilerReadsEnvironment": False}
+        return (FAIL if problems else PASS), ("; ".join(problems) or "absent here, in every gate and in each compile's environment; every gate ran in a sandbox that refused its control an outside connect and a name lookup; the compiler names no environment API"), evidence
 
     def check_every_active_champion(self):
         roster = sorted(self.roster, key=utf16)
