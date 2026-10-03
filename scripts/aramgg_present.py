@@ -15,7 +15,8 @@ Writes to --out:
   model value: nothing an anonymous visitor could recover the evidence from.
 - champion-augment-evidence.json: members only, server-side. The same rows with the evidence behind each grade:
   the champion's winRate, wins and games on the patch and population they measured, and the source's appearance
-  rate labelled "Seen" (the provider does not define its denominator, so it is never called a pick rate).
+  rate labelled "Seen" (the provider does not define its denominator, so it is never called a pick rate), shown only
+  when its population is known (below) for the rows (populations.championAugments) and it is a percentage.
 - presentation-report.json: input hashes, coverage, grade distribution, and every source row not graded, by reason.
 
 Per champion and rarity (the reference's rules; each excluded row gets the first reason that applies):
@@ -23,8 +24,9 @@ Per champion and rarity (the reference's rules; each excluded row gets the first
    graded only if its augmentId is listed once for the champion and once in the catalog, the catalog entry is
    confirmed_live with the row's rarity, wins/games are whole numbers that reproduce the published winRate (half a
    unit in its last published place, two places at least, plus 1e-9), its winRatePatch is the feed's patch, and its
-   winRatePopulation is a stated source and region. A column measured in more than one population, or with fewer
-   than two rows, grades nothing.
+   winRatePopulation is known: exactly one of the provider's documented populations (PROVIDER_POPULATIONS) and
+   declared by the feed for win rates (populations.championAugmentWinRates). A column measured in more than one
+   population, or with fewer than two rows, grades nothing.
 2. Lifts: leave-one-out lift of each row's WR against the column's other rows, weighted by games.
 3. Prior: the column's normal prior location and scale as closeNpmle fits them with one pick weight for every row
    (six rounds of a weighted mean, then a grid search on the scale), and each lift's posterior mean
@@ -32,12 +34,13 @@ Per champion and rarity (the reference's rules; each excluded row gets the first
 4. Grades: posterior order, best first (ties by augmentId), at Blom plotting positions (k − 3/8)/(n + 1/4) in the
    decision engine's percentile bands: S+ < 0.10 ≤ S < 0.30 ≤ A < 0.60 ≤ B < 0.85 ≤ C.
 
-A roster champion the feed does not hold, or whose feed identity is another champion's, gets three empty rarity
-groups (status unavailable): no grade is borrowed from another champion, another patch or the global rates.
+A roster champion the feed does not hold, whose feed identity (sourceSlug) is missing or is not the roster's id, or
+with no row that passes gets three empty rarity groups (status unavailable): no grade is borrowed from another
+champion, another patch or the global rates.
 
 Refused (exit 2, nothing written): an input that is not JSON or lists a key twice, a feed patch that is not a patch,
-winRate semantics other than champion-specific, a champion whose rows are not a list of objects, a malformed
-catalog or roster.
+winRate semantics other than champion-specific, a feed that declares no row or win-rate populations, a champion whose
+rows are not a list of objects, a malformed catalog or roster.
 """
 
 from __future__ import annotations
@@ -58,6 +61,10 @@ GRADES = ("S+", "S", "A", "B", "C")
 BAND_UPPER = (0.1, 0.3, 0.6, 0.85)  # src/lib/decision/grade.ts GRADE_BANDS: hot, strong, steady, average; weak above
 PATCH_RE = re.compile(r"(\d{1,2})\.(\d{1,2})(?:\.(\d{1,3}))?", re.ASCII)  # src/lib/patch.ts, matched whole
 SEEN = "Seen"
+# The provider's documented populations, exactly: each row names its source (tencent | iesdev | aramgg-client-upload)
+# and region, CN for the Tencent China snapshot and WORLD for iesdev and aramgg-client-upload (the feed's
+# provenance.providerSourceClaim and provenance.population.region). Any other source, region or spelling is unknown.
+PROVIDER_POPULATIONS = frozenset({"tencent/CN", "iesdev/WORLD", "aramgg-client-upload/WORLD"})
 
 # Why a source row is not graded, tested in this order, and the report category it counts under.
 ROW_REASONS = {
@@ -191,10 +198,11 @@ def is_patch(value: object) -> bool:
     return isinstance(value, str) and PATCH_RE.fullmatch(value) is not None
 
 
-def known_population(value: object) -> bool:
-    """src/lib/augments/broadcast-stats.ts knownPopulation: "<source>/<region>", both stated."""
-    parts = value.split("/") if isinstance(value, str) else []
-    return len(parts) == 2 and all(p.strip() != "" and p.strip().lower() != "unstated" for p in parts)
+def known_population(value: object, declared: frozenset) -> bool:
+    """A population the provider documents and the feed declares for the field, compared exactly: no other source or
+    region, no padding, case change or control character. (src/lib/augments/broadcast-stats.ts knownPopulation accepts
+    any stated "<source>/<region>"; this is stricter.)"""
+    return isinstance(value, str) and value in PROVIDER_POPULATIONS and value in declared
 
 
 def places(x: float) -> int:
@@ -333,7 +341,7 @@ def roster(doc: object) -> dict:
     return out
 
 
-def classify(row: dict, listed: dict, entries: dict, conflicts: set, patch: str) -> str | None:
+def classify(row: dict, listed: dict, entries: dict, conflicts: set, patch: str, populations: frozenset) -> str | None:
     """The first reason the row is not graded, or None."""
     aid = row.get("augmentId")
     if not isinstance(aid, str) or not aid:
@@ -356,7 +364,7 @@ def classify(row: dict, listed: dict, entries: dict, conflicts: set, patch: str)
         return "invalid-patch"
     if row["winRatePatch"] != patch:
         return "off-patch"
-    if not known_population(row.get("winRatePopulation")):
+    if not known_population(row.get("winRatePopulation"), populations):
         return "invalid-population"
     return None
 
@@ -371,6 +379,12 @@ def compile_presentation(feed: object, augments: object, champions: object) -> t
     semantics = ((feed.get("semantics") or {}).get("augments[].winRate") or {}).get("status")
     if semantics != "champion-specific":
         raise Refused(f"feed: augments[].winRate semantics are {semantics!r}, not champion-specific")
+    declared = {}
+    for field in ("championAugmentWinRates", "championAugments"):
+        counts = feed["populations"].get(field) if isinstance(feed.get("populations"), dict) else None
+        if not isinstance(counts, dict):
+            raise Refused(f"feed: populations.{field} is not declared")
+        declared[field] = frozenset(counts)
     feed_champions = feed.get("champions")
     if not isinstance(feed_champions, dict):
         raise Refused("feed: champions is not an object")
@@ -398,7 +412,7 @@ def compile_presentation(feed: object, augments: object, champions: object) -> t
         why_unavailable = None
         if rows is None:
             why_unavailable = "no-champion"
-        elif "sourceSlug" in entry and "id" in active[slug] and entry["sourceSlug"] != active[slug]["id"]:
+        elif not (isinstance(entry.get("sourceSlug"), str) and entry["sourceSlug"] and entry["sourceSlug"] == active[slug].get("id")):
             why_unavailable = "identity-mismatch"
             excluded["champion-identity-mismatch"] += len(rows)
         if why_unavailable:
@@ -414,7 +428,7 @@ def compile_presentation(feed: object, augments: object, champions: object) -> t
                 listed[r["augmentId"]] = listed.get(r["augmentId"], 0) + 1
         columns: dict = {rarity: [] for rarity in RARITIES}
         for r in rows:
-            why = classify(r, listed, entries, conflicts, patch)
+            why = classify(r, listed, entries, conflicts, patch, declared["championAugmentWinRates"])
             if why:
                 excluded[why] += 1
             else:
@@ -433,16 +447,22 @@ def compile_presentation(feed: object, augments: object, champions: object) -> t
                 grades[rarity][letter] += 1
                 r = by_id[aid]
                 groups[rarity].append({"augmentId": aid, "slug": entries[aid]["slug"], "grade": letter, "order": k})
-                seen = r.get("appearanceRate")
+                seen, where = r.get("appearanceRate"), r.get("population")
+                stated = known_population(where, declared["championAugments"])
                 evidence[aid] = {
                     "rarity": rarity, "grade": letter, "order": k,
                     "winRate": number(r["winRate"]), "wins": int(r["wins"]), "games": int(r["games"]),
                     "patch": r["winRatePatch"], "population": r["winRatePopulation"],
-                    "appearanceRate": number(seen) if isinstance(seen, float) and math.isfinite(seen) else None,
+                    "appearanceRate": number(seen) if stated and isinstance(seen, float) and math.isfinite(seen) and 0 <= seen <= 100 else None,
                     "appearanceLabel": SEEN,
-                    "appearancePopulation": r["population"] if isinstance(r.get("population"), str) else None,
+                    "appearancePopulation": where if stated else None,
                 }
-        free.append({"champion": slug, "patch": patch, "status": "graded", "rarities": groups})
+        if any(groups.values()):
+            free.append({"champion": slug, "patch": patch, "status": "graded", "rarities": groups})
+        else:  # every row excluded: its columns are already counted empty by their own reasons
+            unavailable[slug] = "no-graded-rows"
+            free.append({"champion": slug, "patch": patch, "status": "unavailable", "reason": "no-graded-rows",
+                         "rarities": groups})
         private.append({"champion": slug, "rows": evidence})
     for c in feed_champions.values():
         source_rows += len(c.get("augments") or [])

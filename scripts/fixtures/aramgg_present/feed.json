@@ -7,6 +7,19 @@
    "status": "champion-specific"
   }
  },
+ "populations": {
+  "championAugments": {
+   "tencent/CN": 68
+  },
+  "championAugmentWinRates": {
+   " /WORLD": 1,
+   "a/b/c": 1,
+   "aramgg-client-upload": 1,
+   "aramgg-client-upload/WORLD": 62,
+   "aramgg-client-upload/unstated": 1,
+   "tencent/CN": 1
+  }
+ },
  "champions": {
   "alpha": {
    "sourceSlug": "1",

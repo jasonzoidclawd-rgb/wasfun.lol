@@ -81,6 +81,9 @@ FREE_KEYS = {"top": {"schemaVersion", "patch", "champions"}, "graded": {"champio
 EVIDENCE_KEYS = {"rarity", "grade", "order", "winRate", "wins", "games", "patch", "population", "appearanceRate",
                  "appearanceLabel", "appearancePopulation"}
 EVIDENCE_NUMBER = re.compile(r'"(winRate|wins|games|appearanceRate|pickRate)"\s*:\s*-?[0-9]')
+# The provider's documented populations (the feed's provenance.providerSourceClaim): tencent rows are CN, iesdev and
+# aramgg-client-upload rows WORLD. A population is known only if it is one of these, exactly, and the feed declares it.
+PROVIDER_POPULATIONS = {"tencent/CN", "iesdev/WORLD", "aramgg-client-upload/WORLD"}
 PASS, FAIL, NEEDS_REVIEW = "PASS", "FAIL", "NEEDS_REVIEW"
 EXIT = {PASS: 0, FAIL: 1, NEEDS_REVIEW: 2}
 
@@ -167,9 +170,8 @@ def reproduces(wr: float, wins: float, games: float) -> tuple[bool, bool]:
     return exact, floating
 
 
-def population_known(value: object) -> bool:
-    parts = value.split("/") if isinstance(value, str) else []
-    return len(parts) == 2 and all(p.strip() != "" and p.strip().lower() != "unstated" for p in parts)
+def population_known(value: object, declared: set) -> bool:
+    return isinstance(value, str) and value in PROVIDER_POPULATIONS and value in declared
 
 
 def bits(x: float) -> str:
@@ -216,6 +218,7 @@ class Verifier:
         self.catalog = strict_json(self.catalog_raw, js=True)["augments"]
         self.roster = {c["slug"]: c for c in strict_json(self.roster_raw, js=True)["champions"]}
         self.patch = self.feed["patch"]
+        self.declared = {f: set(self.feed["populations"][f]) for f in ("championAugmentWinRates", "championAugments")}
         self.art = {name: (a.artifacts / name).read_bytes() for name in (FREE, EVIDENCE, REPORT)}
         self.free, self.private = strict_json(self.art[FREE]), strict_json(self.art[EVIDENCE])
         self.report = strict_json(self.art[REPORT])
@@ -253,7 +256,7 @@ class Verifier:
             if slug not in self.roster:
                 reasons["champion-not-in-roster"] += len(rows)
                 continue
-            if "sourceSlug" in champ and "id" in self.roster[slug] and champ["sourceSlug"] != self.roster[slug]["id"]:
+            if not (isinstance(champ.get("sourceSlug"), str) and champ["sourceSlug"] and champ["sourceSlug"] == self.roster[slug].get("id")):
                 reasons["champion-identity-mismatch"] += len(rows)
                 continue
             listed = Counter(r.get("augmentId") for r in rows if isinstance(r.get("augmentId"), str))
@@ -304,7 +307,7 @@ class Verifier:
             return "invalid-patch"
         if patch != self.patch:
             return "off-patch"
-        if not population_known(row.get("winRatePopulation")):
+        if not population_known(row.get("winRatePopulation"), self.declared["championAugmentWinRates"]):
             return "invalid-population"
         return None
 
@@ -324,8 +327,9 @@ class Verifier:
         log = [json.loads(line) for line in events.read_text().splitlines()] if events.exists() else []
         return Run(name, exe, d, out, proc, log)
 
-    def mutant(self, name: str, slugs: list, mutate=None, roster_extra: tuple = (), raw=None) -> Run:
-        """The compiler over a feed of only these champions, changed by mutate(feed); or over raw feed text."""
+    def mutant(self, name: str, slugs: list, mutate=None, roster_extra: tuple = (), raw=None, roster_mutate=None) -> Run:
+        """The compiler over a feed of only these champions, changed by mutate(feed) (and their roster entries by
+        roster_mutate(roster)); or over raw feed text."""
         d = self.work / "inputs" / name
         d.mkdir(parents=True)
         feed = copy.deepcopy({k: v for k, v in self.feed.items() if k != "champions"})
@@ -333,7 +337,9 @@ class Verifier:
         if mutate:
             mutate(feed)
         (d / "feed.json").write_text(raw(feed) if raw else json.dumps(feed))
-        roster = [self.roster[s] for s in slugs if s in self.roster] + list(roster_extra)
+        roster = copy.deepcopy([self.roster[s] for s in slugs if s in self.roster]) + list(roster_extra)
+        if roster_mutate:
+            roster_mutate(roster)
         (d / "champions.json").write_text(json.dumps({"champions": roster}))
         return self.compile(name, d / "feed.json", self.args.augments, d / "champions.json")
 
@@ -387,6 +393,8 @@ class Verifier:
         problems = []
         if sum(len(v) for v in free[slug]["rarities"].values()) or private[slug]["rows"]:
             problems.append(f"{run.name}: {slug} still graded")
+        elif free[slug].get("status") != "unavailable":
+            problems.append(f"{run.name}: {slug} has no grade but status {free[slug].get('status')!r}")
         if self.y in free and (free[self.y] != self.free_by[self.y] or private[self.y] != self.private_by[self.y]):
             problems.append(f"{run.name}: control {self.y} changed")
         return problems
@@ -518,10 +526,16 @@ class Verifier:
                     self.flag(4, s, f"in one of roster / {name} only")
         if self.report["roster"]["active"] != len(roster):
             problems.append("report roster.active differs")
+        for s in roster:
+            c = self.free_by.get(s) or {}
+            has = any((c.get("rarities") or {}).get(r) for r in RARITIES)
+            if (c.get("status") == "graded") != has:
+                problems.append(f"{s}: status {c.get('status')!r} with {'some' if has else 'no'} graded rows")
+                self.flag(4, s, "status does not say whether it has grades")
         unavailable = sorted(s for s in roster if (self.free_by.get(s) or {}).get("status") != "graded")
         evidence = {"active": len(roster), "graded": len(roster) - len(unavailable), "unavailable": unavailable,
                     "rosterSha256": sha256(self.roster_raw)}
-        return (FAIL if problems else PASS), ("; ".join(problems) or f"{len(roster)} of {len(roster)} roster champions have free and member output, in roster order"), evidence
+        return (FAIL if problems else PASS), ("; ".join(problems) or f"{len(roster)} of {len(roster)} roster champions have free and member output, in roster order; a champion is graded exactly when it has a graded row"), evidence
 
     def check_future_champion(self):
         problems = []
@@ -615,7 +629,7 @@ class Verifier:
             slug = c.get("champion")
             kind = c.get("status")
             keys = FREE_KEYS.get(kind if kind in ("graded", "unavailable") else "", set())
-            if set(c) != keys or c.get("patch") != self.patch or (kind == "unavailable" and c.get("reason") not in ("no-champion", "identity-mismatch")):
+            if set(c) != keys or c.get("patch") != self.patch or (kind == "unavailable" and c.get("reason") not in ("no-champion", "identity-mismatch", "no-graded-rows")):
                 problems.append(f"{slug}: keys {sorted(c)}")
                 self.flag(9, slug, "champion keys")
             for rarity, row in self.free_rows(slug):
@@ -655,14 +669,15 @@ class Verifier:
                     why = "wins/games do not reproduce winRate"
                 else:
                     s = src[0]
-                    seen = s.get("appearanceRate")
+                    seen, where = s.get("appearanceRate"), s.get("population")
+                    stated = population_known(where, self.declared["championAugments"])
+                    want = seen if stated and isinstance(seen, float) and math.isfinite(seen) and 0 <= seen <= 100 else None
                     if (x["winRate"], x["wins"], x["games"], x["patch"], x["population"]) != (
                             s["winRate"], s["wins"], s["games"], s["winRatePatch"], s["winRatePopulation"]):
                         why = "evidence differs from its source row"
-                    elif x["appearanceLabel"] != "Seen" or x["appearanceRate"] != (seen if isinstance(seen, float) and math.isfinite(seen) else None) \
-                            or x["appearancePopulation"] != s.get("population"):
-                        why = "appearance differs from its source row or is not labelled Seen"
-                    elif x["patch"] != self.patch or not population_known(x["population"]):
+                    elif x["appearanceLabel"] != "Seen" or x["appearanceRate"] != want or x["appearancePopulation"] != (where if stated else None):
+                        why = "appearance is not its source row's (shown only on a known, declared population, as a percentage) or not labelled Seen"
+                    elif x["patch"] != self.patch or not population_known(x["population"], self.declared["championAugmentWinRates"]):
                         why = "patch or population"
                 if why:
                     problems.append(f"{slug}/{aid}: {why}")
@@ -670,9 +685,20 @@ class Verifier:
         text = self.art[EVIDENCE].decode()
         if re.search(r'"(pickRate|pick_rate|PR|pr)"\s*:', text):
             problems.append("a pick-rate key in the member artifact")
-        evidence = {"rows": rows, "fields": sorted(keys), "feedAppearanceUnit": unit,
+        run = self.mutant("appearance-population-unknown", [self.x, self.y],
+                          lambda feed: [r.update(population="unknown/unknown") for r in self.rows_of(feed, self.x)])
+        if run.code != 0:
+            problems.append(f"appearance-population-unknown exit {run.code}")
+        else:
+            free, private = run.entries()
+            if free[self.x] != self.free_by[self.x] or set(private[self.x]["rows"]) != set(self.private_by[self.x]["rows"]):
+                problems.append("an appearance population changed the grades")
+            if any(x["appearanceRate"] is not None or x["appearancePopulation"] is not None for x in private[self.x]["rows"].values()):
+                problems.append("a Seen value on an unknown population was shown")
+        evidence = {"rows": rows, "fields": sorted(keys), "feedAppearanceUnit": unit, "appearancePopulationsDeclared": sorted(self.declared["championAugments"]),
+                    "mutation": f"{self.x}'s rows on an unknown appearance population: same grades, Seen withheld",
                     "label": "Seen: the feed states the appearance denominator is not defined by the provider, so it is never called PR"}
-        return (FAIL if problems else PASS), ("; ".join(problems[:5]) or f"{rows} member rows: whole wins/games that reproduce winRate, each equal to its one source row on the feed's patch and a stated population; appearance labelled Seen, never PR"), evidence
+        return (FAIL if problems else PASS), ("; ".join(problems[:5]) or f"{rows} member rows: whole wins/games that reproduce winRate, each equal to its one source row on the feed's patch and a known, declared population; appearance labelled Seen, never PR, and withheld unless its population is known and declared"), evidence
 
     def check_member_maps_to_free(self):
         problems = []
@@ -717,7 +743,7 @@ class Verifier:
         own = self.feed.get("populations", {}).get("championAugmentWinRates", {})
         for slug, c in self.private_by.items():
             champ = self.feed["champions"].get(slug) or {}
-            if c["rows"] and champ.get("sourceSlug") != self.roster[slug].get("id"):
+            if c["rows"] and not (isinstance(champ.get("sourceSlug"), str) and champ["sourceSlug"] and champ["sourceSlug"] == self.roster[slug].get("id")):
                 problems.append(f"{slug}: feed identity {champ.get('sourceSlug')} is not roster {self.roster[slug].get('id')}")
                 self.flag(13, slug, "identity")
             for aid, x in c["rows"].items():
@@ -728,19 +754,23 @@ class Verifier:
             run = self.mutant(f"semantics-{status}", [self.x, self.y],
                               lambda feed, s=status: feed["semantics"]["augments[].winRate"].update(status=s))
             problems += self.refused(run)
-        run = self.mutant("identity-mismatch", [self.x, self.y],
-                          lambda feed: feed["champions"][self.x].update(sourceSlug=self.roster[self.y]["id"]))
-        if run.code != 0:
-            problems.append(f"identity-mismatch exit {run.code}")
-        else:
+        for name, mutate, roster_mutate in (
+                ("identity-mismatch", lambda feed: feed["champions"][self.x].update(sourceSlug=self.roster[self.y]["id"]), None),
+                ("identity-missing-in-feed", lambda feed: feed["champions"][self.x].pop("sourceSlug"), None),
+                ("identity-missing-in-roster", None, lambda roster: next(c for c in roster if c["slug"] == self.x).pop("id"))):
+            run = self.mutant(name, [self.x, self.y], mutate, roster_mutate=roster_mutate)
+            if run.code != 0:
+                problems.append(f"{name} exit {run.code}")
+                continue
             free, private = run.entries()
             if free[self.x].get("status") != "unavailable" or free[self.x].get("reason") != "identity-mismatch" or private[self.x]["rows"]:
-                problems.append(f"{self.x} with {self.y}'s feed identity was not made unavailable")
+                problems.append(f"{name}: {self.x} was not made unavailable")
             if free[self.y] != self.free_by[self.y]:
-                problems.append("control changed")
+                problems.append(f"{name}: control changed")
         evidence = {"semantics": semantics, "championPairPopulations": own,
-                    "mutations": {"semantics global-copy / mixed": "refused", f"{self.x} carrying {self.y}'s identity": "unavailable"}}
-        return (FAIL if problems else PASS), ("; ".join(problems[:5]) or "semantics are champion-specific; every member row is exactly one row of its own champion, whose feed identity is the roster's; global-copy or mixed semantics are refused; a champion carrying another's identity gets nothing"), evidence
+                    "mutations": {"semantics global-copy / mixed": "refused", f"{self.x} carrying {self.y}'s identity": "unavailable",
+                                  f"{self.x} without a feed sourceSlug": "unavailable", f"{self.x} without a roster id": "unavailable"}}
+        return (FAIL if problems else PASS), ("; ".join(problems[:5]) or "semantics are champion-specific; every member row is exactly one row of its own champion, whose feed identity is present and is the roster's; global-copy or mixed semantics are refused; a champion carrying another's identity, or missing it in the feed or the roster, gets nothing"), evidence
 
     def check_no_global_copy(self):
         problems = []
@@ -791,30 +821,47 @@ class Verifier:
 
     def check_no_unknown_population(self):
         problems = []
-        declared = set(self.feed["populations"]["championAugmentWinRates"])
+        declared = self.declared["championAugmentWinRates"]
         for (slug, rarity), col in self.columns.items():
             pops = {r["winRatePopulation"] for r in col}
-            if len(pops) != 1 or not pops <= declared or not all(population_known(p) for p in pops):
+            if len(pops) != 1 or not all(population_known(p, declared) for p in pops):
                 problems.append(f"{slug}/{rarity}: {pops}")
                 self.flag(16, slug, f"{rarity} populations {pops}")
         for slug, c in self.private_by.items():
-            if any(x["population"] not in declared for x in c["rows"].values()):
+            if any(not population_known(x["population"], declared) for x in c["rows"].values()):
                 self.flag(16, slug, "member population undeclared")
                 problems.append(slug)
         mutations = {"unstated-region": "aramgg-client-upload/unstated", "no-region": "aramgg-client-upload",
-                     "blank-source": " /WORLD", "three-parts": "aramgg/client/WORLD", "not-a-string": 5.0}
+                     "blank-source": " /WORLD", "three-parts": "aramgg/client/WORLD", "not-a-string": 5.0,
+                     "undeclared-provider": "tencent/CN", "invented-source": "invented-source/MARS", "unknown": "unknown/unknown",
+                     "unverified-source": "unverified-source/WORLD", "control-character": "aramgg-client-upload/WO\nRLD",
+                     "trailing-newline": "aramgg-client-upload/WORLD\n", "padded": " aramgg-client-upload/WORLD",
+                     "lowercase-region": "aramgg-client-upload/world", "fullwidth-letter": "aramgg-client-upload/\uff37ORLD"}
         for name, value in mutations.items():
             problems += self.zero(self.mutant(f"population-{name}", [self.x, self.y], lambda feed, v=value: [r.update(winRatePopulation=v) for r in self.rows_of(feed, self.x)]), self.x)
         problems += self.zero(self.mutant("population-missing", [self.x, self.y], lambda feed: [r.pop("winRatePopulation", None) for r in self.rows_of(feed, self.x)]), self.x)
 
-        def mix(feed):  # one graded row of each column measured in another stated population
+        def declare_invented(feed):  # declared by the feed but not the provider's: declaring it does not make it known
+            feed["populations"]["championAugmentWinRates"]["invented-source/MARS"] = float(len(self.rows_of(feed, self.x)))
+            for r in self.rows_of(feed, self.x):
+                r["winRatePopulation"] = "invented-source/MARS"
+        problems += self.zero(self.mutant("population-declared-invented", [self.x, self.y], declare_invented), self.x)
+        for field in ("championAugmentWinRates", "championAugments"):
+            problems += self.refused(self.mutant(f"population-declaration-missing-{field}", [self.x, self.y],
+                                                 lambda feed, f=field: feed["populations"].pop(f)))
+
+        def mix(feed):  # one graded row of each column measured in another known population the feed declares
+            feed["populations"]["championAugmentWinRates"]["tencent/CN"] = 3.0
             first = {self.free_by[self.x]["rarities"][rarity][0]["augmentId"] for rarity in RARITIES}
             for r in self.rows_of(feed, self.x):
                 if r.get("augmentId") in first:
                     r["winRatePopulation"] = "tencent/CN"
         problems += self.zero(self.mutant("population-mixed", [self.x, self.y], mix), self.x)
-        evidence = {"declared": sorted(declared), "mutations": sorted(mutations) + ["missing", "mixed"], "invalidPopulationExcluded": self.reasons["invalid-population"]}
-        return (FAIL if problems else PASS), ("; ".join(problems[:5]) or f"every graded column is measured in one stated population the feed declares ({sorted(declared)}); unstated, partial, blank, malformed, missing or mixed populations grade nothing"), evidence
+        evidence = {"declared": sorted(declared), "providerPopulations": sorted(PROVIDER_POPULATIONS),
+                    "mutations": sorted(mutations) + ["declared-invented", "missing", "mixed"],
+                    "refused": ["no championAugmentWinRates declaration", "no championAugments declaration"],
+                    "invalidPopulationExcluded": self.reasons["invalid-population"]}
+        return (FAIL if problems else PASS), ("; ".join(problems[:5]) or f"every graded column and member row is measured in one population the provider documents and the feed declares ({sorted(declared)}), compared exactly; a whole champion on an undeclared, invented, unknown, unstated, partial, blank, padded, case-changed, control-character, look-alike, non-string or missing population, or a declared population the provider does not document, grades nothing and is unavailable; a mixed column grades nothing; a feed without its population declarations is refused"), evidence
 
     def check_no_malformed_patch(self):
         problems = []
@@ -1030,13 +1077,15 @@ class Verifier:
             problems.append(str(e))
         scanned = []
         if self.args.bundle:
+            if not any(p.is_file() for p in Path(self.args.bundle).rglob("*")):
+                problems.append("the bundle holds no file")
             for f in sorted(p for p in Path(self.args.bundle).rglob("*") if p.is_file()):
                 scanned.append(str(f.relative_to(self.args.bundle)))
                 if EVIDENCE_NUMBER.search(f.read_text(errors="replace")):
                     problems.append(f"member evidence in the bundle: {f.name}")
         evidence = {"memberArtifactTracked": tracked, "artifactsDir": "outside the repository" if not art.startswith(str(ROOT)) else art,
-                    "bundleFilesScanned": len(scanned)}
-        return (FAIL if problems else PASS), ("; ".join(problems) or "member evidence is untracked and outside public paths; the free artifact is identity and rank only; the public-bundle boundary script and public-data-boundary test pass" + (f"; {len(scanned)} bundle files carry no evidence value" if scanned else "")), evidence
+                    "bundleGiven": bool(self.args.bundle), "bundleFilesScanned": len(scanned)}
+        return (FAIL if problems else PASS), ("; ".join(problems) or "member evidence is untracked and outside public paths; the free artifact is identity and rank only; the public-bundle boundary script and public-data-boundary test pass" + (f"; {len(scanned)} bundle files scanned, none carries an evidence value" if self.args.bundle else "; no --bundle given, so no committed file was scanned (the run after the reviews scans the committed bundle)")), evidence
 
     def check_frozen_consumer_suite(self):
         problems, evidence = [], {}
@@ -1088,8 +1137,21 @@ class Verifier:
             problems.append(f"unittest {h['unittest']['tests']} at head, base {b['unittest']['tests']} + {new[0]['tests']} expected")
         if set(tsc["head"]) - set(tsc["base"]):
             problems.append(f"new typecheck errors: {sorted(set(tsc['head']) - set(tsc['base']))[:5]}")
-        evidence.update(newPresentTests=new[0]["tests"], gatesHead=self.gates["head"], verifiedHead=head, changedSinceGates=since)
-        return (FAIL if problems else PASS), ("; ".join(problems) or f"every gate green at head; vitest {h['vitest']['passed']} passed / {h['vitest']['skipped']} skipped, the same as base; unittest {h['unittest']['tests']} = base {b['unittest']['tests']} + {new[0]['tests']} new; typecheck errors {h['tscErrors']}, none new (base {b['tscErrors']}); lint, build, public boundary, rendered-HTML lint, model pytest pass"), evidence
+        # Every gate must exit 0 except the typecheck, which the brief holds to "No new typecheck errors": its errors
+        # are pre-existing (fixing them is out of scope, "unrelated TS refactors"), so a red typecheck is accepted only
+        # when it fails on exactly the base's errors.
+        nonzero = sorted(g["id"] for g in self.gates.get("gates", []) if g.get("exit") != 0)
+        if set(nonzero) - {"base:tsc", "head:tsc"}:
+            problems.append(f"gates not green: {sorted(set(nonzero) - {'base:tsc', 'head:tsc'})}")
+        tsc_exit = {side: self.gate(f"{side}:tsc")["exit"] for side in ("base", "head")}
+        if tsc_exit["head"] != 0 and not tsc["head"]:
+            problems.append("the head typecheck failed without a TS diagnostic")
+        evidence.update(newPresentTests=new[0]["tests"], gatesHead=self.gates["head"], verifiedHead=head, changedSinceGates=since,
+                        nonzeroExits=nonzero, tscExit=tsc_exit,
+                        acceptedNonzero={g: "pre-existing typecheck errors, identical at base and head; the brief requires 'No new typecheck errors'" for g in nonzero if g.endswith(":tsc")})
+        typecheck = (f"the typecheck is not green: tsc exits {tsc_exit['head']} at head and {tsc_exit['base']} at base on the same {h['tscErrors']} pre-existing errors, none new, which the brief's 'No new typecheck errors' accepts"
+                     if tsc_exit["head"] else f"typecheck clean ({b['tscErrors']} errors at base)")
+        return (FAIL if problems else PASS), ("; ".join(problems) or f"every gate exits 0 except the typecheck; {typecheck}; vitest {h['vitest']['passed']} passed / {h['vitest']['skipped']} skipped, the same as base; unittest {h['unittest']['tests']} = base {b['unittest']['tests']} + {new[0]['tests']} new; lint, build, public boundary, rendered-HTML lint, model pytest pass"), evidence
 
     def check_source_counts(self):
         identity = json.loads((REPLAY / "identity" / "identity.json").read_text())

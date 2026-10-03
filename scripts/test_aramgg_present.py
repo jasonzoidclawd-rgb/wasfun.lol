@@ -98,10 +98,37 @@ class Rules(unittest.TestCase):
         for bad in ("26.19\n", "２６.19", "26.019", "26", "26.19.", " 26.19", "26.19.1234", 26.19, None, "unstated"):
             self.assertFalse(present.is_patch(bad), repr(bad))
 
-    def test_population_is_a_stated_source_and_region(self):
-        self.assertTrue(present.known_population("aramgg-client-upload/WORLD"))
-        for bad in ("aramgg-client-upload", "a/b/c", " /WORLD", "x/UNSTATED", "unstated/CN", "", None, 3.0):
-            self.assertFalse(present.known_population(bad), repr(bad))
+    def test_a_population_is_known_only_when_the_provider_documents_it_and_the_feed_declares_it(self):
+        declared = frozenset({"aramgg-client-upload/WORLD"})
+        self.assertTrue(present.known_population("aramgg-client-upload/WORLD", declared))
+        self.assertFalse(present.known_population("tencent/CN", declared))  # documented, not declared for the field
+        for bad in ("invented-source/MARS", "unknown/unknown", "unverified-source/WORLD", "aramgg-client-upload/WO\nRLD",
+                    "aramgg-client-upload/WORLD\n", " aramgg-client-upload/WORLD", "aramgg-client-upload/world",
+                    "aramgg-client-upload/\uff37ORLD", "aramgg-client-upload", "a/b/c", " /WORLD", "x/UNSTATED", "unstated/CN", ""):
+            self.assertFalse(present.known_population(bad, declared | {bad}), repr(bad))  # declaring it is not enough
+        for bad in (None, 3.0):
+            self.assertFalse(present.known_population(bad, declared), repr(bad))
+
+    def test_a_champion_measured_in_an_unknown_or_undeclared_population_grades_nothing(self):
+        _, before, _ = compiled()
+        alpha = next(c for c in before["champions"] if c["champion"] == "alpha")
+        for value, declare in (("tencent/CN", False), ("invented-source/MARS", True), ("unknown/unknown", True),
+                               ("aramgg-client-upload/WO\nRLD", True), ("aramgg-client-upload/WORLD\n", True),
+                               ("aramgg-client-upload/world", True)):
+            feed = fixture("feed.json")
+            declared = feed["populations"]["championAugmentWinRates"]
+            declared.pop(value, None)
+            if declare:
+                declared[value] = len(feed["champions"]["gamma"]["augments"])
+            for r in feed["champions"]["gamma"]["augments"]:
+                r["winRatePopulation"] = value
+            free, private, report = compiled(feed=feed)
+            gamma = next(c for c in free["champions"] if c["champion"] == "gamma")
+            self.assertEqual(gamma, {"champion": "gamma", "patch": "26.19", "status": "unavailable", "reason": "no-graded-rows",
+                                     "rarities": {"prismatic": [], "gold": [], "silver": []}}, repr(value))
+            self.assertEqual(next(c for c in private["champions"] if c["champion"] == "gamma")["rows"], {})
+            self.assertEqual(report["roster"]["unavailable"]["gamma"], "no-graded-rows")
+            self.assertEqual(next(c for c in private["champions"] if c["champion"] == "alpha"), alpha)  # the control
 
     def test_wins_and_games_reproduce_the_published_rate_to_its_last_place(self):
         row = lambda wr, wins, games: {"winRate": wr, "wins": wins, "games": games}
@@ -157,6 +184,18 @@ class Roster(unittest.TestCase):
         self.assertEqual(len(free["champions"]), 5)
         self.assertEqual(len(private["champions"]), 5)
 
+    def test_a_feed_champion_or_a_roster_entry_without_an_identity_is_unavailable(self):
+        feed, champions = fixture("feed.json"), fixture("champions.json")
+        del feed["champions"]["alpha"]["sourceSlug"]
+        del next(c for c in champions["champions"] if c["slug"] == "gamma")["id"]
+        free, private, report = compiled(feed=feed, champions=champions)
+        for slug in ("alpha", "gamma"):
+            c = next(c for c in free["champions"] if c["champion"] == slug)
+            self.assertEqual((c["status"], c["reason"]), ("unavailable", "identity-mismatch"), slug)
+            self.assertEqual(next(c for c in private["champions"] if c["champion"] == slug)["rows"], {})
+        self.assertEqual(report["rows"]["excluded"]["champion-identity-mismatch"],
+                         len(feed["champions"]["alpha"]["augments"]) + len(feed["champions"]["gamma"]["augments"]))
+
     def test_a_feed_champion_that_is_another_champions_identity_is_unavailable(self):
         feed = fixture("feed.json")
         feed["champions"]["alpha"]["sourceSlug"] = "2"
@@ -184,6 +223,13 @@ class Refusals(unittest.TestCase):
             feed = fixture("feed.json")
             feed["patch"] = patch
             self.refused(feed=feed)
+        for field in ("championAugmentWinRates", "championAugments"):
+            feed = fixture("feed.json")
+            del feed["populations"][field]
+            self.refused(feed=feed)
+        feed = fixture("feed.json")
+        del feed["populations"]
+        self.refused(feed=feed)
         feed = fixture("feed.json")
         feed["champions"]["alpha"]["augments"] = {"0": {}}
         self.refused(feed=feed)
@@ -263,6 +309,7 @@ class Outputs(unittest.TestCase):
 
     def test_member_evidence_is_the_free_rows_with_the_evidence_behind_them(self):
         free, private, _ = compiled()
+        declared = frozenset(fixture("feed.json")["populations"]["championAugmentWinRates"])
         for f, p in zip(free["champions"], private["champions"]):
             self.assertEqual(f["champion"], p["champion"])
             grades = {e["augmentId"]: (r, e["grade"], e["order"]) for r, es in f["rarities"].items() for e in es}
@@ -271,10 +318,29 @@ class Outputs(unittest.TestCase):
                 self.assertEqual((row["rarity"], row["grade"], row["order"]), grades[aid])
                 self.assertEqual(row["appearanceLabel"], "Seen")
                 self.assertEqual(row["patch"], "26.19")
-                self.assertTrue(present.known_population(row["population"]))
+                self.assertTrue(present.known_population(row["population"], declared))
                 self.assertIsInstance(row["wins"], int)
                 self.assertIsInstance(row["games"], int)
                 self.assertLessEqual(abs(100 * row["wins"] / row["games"] - row["winRate"]), 0.005 + 1e-9)
+
+    def test_seen_is_withheld_unless_its_population_is_known_and_declared_and_it_is_a_percentage(self):
+        free_before, before, _ = compiled()
+        rows_before = next(c for c in before["champions"] if c["champion"] == "gamma")["rows"]
+        a, b, c = sorted(aid for aid, x in rows_before.items() if x["appearanceRate"] is not None)[:3]
+        feed = fixture("feed.json")
+        by_id = {r["augmentId"]: r for r in feed["champions"]["gamma"]["augments"]}
+        by_id[a]["population"] = "tencent/C\nN"
+        by_id[b]["population"] = "unknown/unknown"
+        feed["populations"]["championAugments"]["unknown/unknown"] = 1
+        by_id[c]["appearanceRate"] = 140.0
+        free_after, after, _ = compiled(feed=feed)
+        rows_after = next(x for x in after["champions"] if x["champion"] == "gamma")["rows"]
+        self.assertEqual(free_after, free_before)  # Seen never grades
+        for aid in (a, b):
+            self.assertEqual((rows_after[aid]["appearanceRate"], rows_after[aid]["appearancePopulation"]), (None, None), aid)
+        self.assertEqual((rows_after[c]["appearanceRate"], rows_after[c]["appearancePopulation"]), (None, "tencent/CN"))
+        self.assertEqual({k: v for k, v in rows_after.items() if k not in (a, b, c)},
+                         {k: v for k, v in rows_before.items() if k not in (a, b, c)})
 
 
 if __name__ == "__main__":
