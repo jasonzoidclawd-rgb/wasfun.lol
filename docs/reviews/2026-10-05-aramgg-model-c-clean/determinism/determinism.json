@@ -1,0 +1,86 @@
+{
+ "compiles": [
+  {
+   "compile": "1",
+   "python": "3.11.15",
+   "PYTHONHASHSEED": "1",
+   "inputs": "original",
+   "inputSha256": {
+    "feed": "e3c152d3528324f7d44462ae140ec75a4c0f4cda78e6761a29087143539e7a16",
+    "augments": "220789a6ebfa4c6e825f680bdcd01681283fe7120dd14b75d7c2ae3ed3e52f6a",
+    "champions": "3b59d1be5d671666e05e2cfb20df395bc5588332a114ab227a4af67f2965d237"
+   },
+   "outDir": "/private/tmp/claude-501/-Users-jason/9fb71d50-8663-4734-a087-03370e5361bd/scratchpad/dtmp-C1/det1.ctlvzw97/o",
+   "exit": 0,
+   "stdout": "173/173 champions graded, 519/519 columns, 20161 of 21644 rows (14212 measured)",
+   "sha256": {
+    "champion-augment-grades.json": "88f1ece31a9f1b3bb4628c599472837fbb706a91fd78ca8693c0aa5a00df51b9",
+    "champion-augment-evidence.json": "55266180ddb6caeef404d8b7423a300ce2f26b4b4b0ea375a78564e7b4301e51",
+    "presentation-report.json": "1319961af61825d0819160d076879bf364a4bc37e511885d03a35831474bfffe"
+   }
+  },
+  {
+   "compile": "2",
+   "python": "3.9.6",
+   "PYTHONHASHSEED": "2",
+   "inputs": "reversed",
+   "inputSha256": {
+    "feed": "f95c3f01fd15fa7891d398af0fd0eeca4f71a6bcecd4a30124027abebb4f3eab",
+    "augments": "4d99ee93cb817707570659cdd30b2acb140731134a771b046a8c143c751c72c4",
+    "champions": "76c139c66b23123e342f196d3dc83c4571fc28e688acaf50ef1c48e673ddad6d"
+   },
+   "outDir": "/private/tmp/claude-501/-Users-jason/9fb71d50-8663-4734-a087-03370e5361bd/scratchpad/dtmp-C1/det2.x6dczn2t/o",
+   "exit": 0,
+   "stdout": "173/173 champions graded, 519/519 columns, 20161 of 21644 rows (14212 measured)",
+   "sha256": {
+    "champion-augment-grades.json": "88f1ece31a9f1b3bb4628c599472837fbb706a91fd78ca8693c0aa5a00df51b9",
+    "champion-augment-evidence.json": "55266180ddb6caeef404d8b7423a300ce2f26b4b4b0ea375a78564e7b4301e51",
+    "presentation-report.json": "94598894199ca51598db8e097bf138b5e3a6b3372a3ba2ad72dc0fa2031d6d0b"
+   }
+  },
+  {
+   "compile": "3",
+   "python": "3.9.6",
+   "PYTHONHASHSEED": "3",
+   "inputs": "original",
+   "inputSha256": {
+    "feed": "e3c152d3528324f7d44462ae140ec75a4c0f4cda78e6761a29087143539e7a16",
+    "augments": "220789a6ebfa4c6e825f680bdcd01681283fe7120dd14b75d7c2ae3ed3e52f6a",
+    "champions": "3b59d1be5d671666e05e2cfb20df395bc5588332a114ab227a4af67f2965d237"
+   },
+   "outDir": "/private/tmp/claude-501/-Users-jason/9fb71d50-8663-4734-a087-03370e5361bd/scratchpad/det-scratch-C1/det3.00csndm4/o",
+   "exit": 0,
+   "stdout": "173/173 champions graded, 519/519 columns, 20161 of 21644 rows (14212 measured)",
+   "sha256": {
+    "champion-augment-grades.json": "88f1ece31a9f1b3bb4628c599472837fbb706a91fd78ca8693c0aa5a00df51b9",
+    "champion-augment-evidence.json": "55266180ddb6caeef404d8b7423a300ce2f26b4b4b0ea375a78564e7b4301e51",
+    "presentation-report.json": "1319961af61825d0819160d076879bf364a4bc37e511885d03a35831474bfffe"
+   }
+  },
+  {
+   "compile": "4",
+   "python": "3.11.15",
+   "PYTHONHASHSEED": "random",
+   "inputs": "reversed",
+   "inputSha256": {
+    "feed": "f95c3f01fd15fa7891d398af0fd0eeca4f71a6bcecd4a30124027abebb4f3eab",
+    "augments": "4d99ee93cb817707570659cdd30b2acb140731134a771b046a8c143c751c72c4",
+    "champions": "76c139c66b23123e342f196d3dc83c4571fc28e688acaf50ef1c48e673ddad6d"
+   },
+   "outDir": "/private/tmp/claude-501/-Users-jason/9fb71d50-8663-4734-a087-03370e5361bd/scratchpad/det-scratch-C1/det4.sann7w1o/o",
+   "exit": 0,
+   "stdout": "173/173 champions graded, 519/519 columns, 20161 of 21644 rows (14212 measured)",
+   "sha256": {
+    "champion-augment-grades.json": "88f1ece31a9f1b3bb4628c599472837fbb706a91fd78ca8693c0aa5a00df51b9",
+    "champion-augment-evidence.json": "55266180ddb6caeef404d8b7423a300ce2f26b4b4b0ea375a78564e7b4301e51",
+    "presentation-report.json": "94598894199ca51598db8e097bf138b5e3a6b3372a3ba2ad72dc0fa2031d6d0b"
+   }
+  }
+ ],
+ "freeIdentical": true,
+ "memberIdentical": true,
+ "reportIdenticalSameInputs": true,
+ "reportIdenticalExceptInputHashes": true,
+ "allExitZero": true,
+ "pass": true
+}

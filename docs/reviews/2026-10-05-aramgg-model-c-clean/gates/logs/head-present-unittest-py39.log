@@ -1,0 +1,92 @@
+gate: head:present-unittest-py39
+rev: ebcea0c3c27b9d7a615f1b74f0b3eeee7cfc99f2
+dir: /Users/jason/Desktop/mayhem-oracle-worktrees/wasfun-aramgg-model-c
+cmd: cd scripts && /Library/Developer/CommandLineTools/usr/bin/python3 -B /Users/jason/Desktop/mayhem-oracle-worktrees/wasfun-aramgg-model-c/docs/reviews/2026-10-05-aramgg-model-c-clean/gates/unittest_ids.py test_aramgg_present
+sandbox: (version 1)(allow default)(deny network*)(allow network-bind (local ip "localhost:*"))(allow network-inbound (local ip "localhost:*"))(allow network-outbound (remote ip "localhost:*"))
+started: 2026-10-05 04:54:09 +0800 Asia/Taipei
+env ARAMGG_DATA_API_KEY: absent
+env WASFUN_ARAMGG_LANE: absent
+---
+test_a_censored_row_never_takes_a_global_win_rate (test_aramgg_present.ListedBoard) ... ok
+test_a_censored_row_never_takes_another_champions_win_rate (test_aramgg_present.ListedBoard) ... ok
+test_a_champion_is_graded_from_its_own_data_alone (test_aramgg_present.ListedBoard) ... ok
+test_a_listed_augment_without_a_published_win_rate_is_on_the_free_board (test_aramgg_present.ListedBoard) ... ok
+test_a_selective_augment_appears_only_on_the_champions_that_list_it (test_aramgg_present.ListedBoard) ... ok
+test_a_win_rate_published_later_enriches_the_same_row (test_aramgg_present.ListedBoard) ... ok
+test_an_augment_not_listed_for_a_champion_stays_absent (test_aramgg_present.ListedBoard) ... ok
+test_completeness_is_counted_over_the_listed_eligible_rows (test_aramgg_present.ListedBoard) ... ok
+test_every_roster_champion_has_its_three_rarity_groups (test_aramgg_present.ListedBoard) ... ok
+test_free_and_member_rows_are_the_same_ids_order_and_grades (test_aramgg_present.ListedBoard) ... ok
+test_it_holds_the_providers_place_and_the_grade_of_that_place (test_aramgg_present.ListedBoard) ... ok
+test_members_get_no_invented_win_rate (test_aramgg_present.ListedBoard) ... ok
+test_no_row_has_a_null_or_missing_state (test_aramgg_present.ListedBoard) ... ok
+test_the_free_file_holds_no_member_evidence (test_aramgg_present.ListedBoard) ... ok
+test_there_is_no_d_grade (test_aramgg_present.ListedBoard) ... ok
+test_exp_and_log_are_v8s (test_aramgg_present.MatchesTheReference) ... ok
+test_posteriors_are_the_references_bit_for_bit (test_aramgg_present.MatchesTheReference) ... ok
+test_the_measured_rows_of_each_tier_stand_in_the_reference_order (test_aramgg_present.MatchesTheReference) ... ok
+test_with_the_catalog_conflict_resolved_they_stand_in_the_reference_order_as_given (test_aramgg_present.MatchesTheReference) ... ok
+test_member_evidence_is_the_free_rows_with_the_evidence_behind_them (test_aramgg_present.Outputs) ... ok
+test_seen_never_orders_and_is_shown_only_as_a_percentage_of_a_known_listing (test_aramgg_present.Outputs) ... ok
+test_the_free_grades_hold_identity_rarity_order_and_grade_only (test_aramgg_present.Outputs) ... ok
+test_the_same_inputs_give_the_same_bytes_whatever_their_order (test_aramgg_present.Outputs) ... ok
+test_a_malformed_catalog_or_roster (test_aramgg_present.Refusals) ... ok
+test_feeds_it_cannot_grade (test_aramgg_present.Refusals) ... ok
+test_json_with_a_key_twice_or_a_non_json_number_writes_nothing (test_aramgg_present.Refusals) ... ok
+test_a_column_listed_in_two_populations_has_no_board (test_aramgg_present.Roster) ... ok
+test_a_feed_champion_or_a_roster_entry_without_an_identity_is_unavailable (test_aramgg_present.Roster) ... ok
+test_a_feed_champion_that_is_another_champions_identity_is_unavailable (test_aramgg_present.Roster) ... ok
+test_a_future_champion_has_three_empty_groups_and_no_evidence (test_aramgg_present.Roster) ... ok
+test_a_new_champion_in_roster_and_feed_is_graded_without_a_code_change (test_aramgg_present.Roster) ... ok
+test_a_population_is_known_only_when_the_provider_documents_it_and_the_feed_declares_it (test_aramgg_present.Rules) ... ok
+test_a_win_rate_in_an_unknown_or_undeclared_population_is_withheld_and_the_listing_still_boards (test_aramgg_present.Rules) ... ok
+test_an_exact_tie_is_ordered_by_augment_id (test_aramgg_present.Rules) ... ok
+test_every_source_row_is_on_a_board_or_excluded_once_by_its_first_reason (test_aramgg_present.Rules) ... ok
+test_grades_at_blom_positions (test_aramgg_present.Rules) ... ok
+test_patch_is_the_typescript_rule (test_aramgg_present.Rules) ... ok
+test_wins_and_games_reproduce_the_published_rate_to_its_last_place (test_aramgg_present.Rules) ... ok
+
+----------------------------------------------------------------------
+Ran 38 tests in 1.500s
+
+OK
+TEST-ID ok test_aramgg_present.ListedBoard.test_a_censored_row_never_takes_a_global_win_rate
+TEST-ID ok test_aramgg_present.ListedBoard.test_a_censored_row_never_takes_another_champions_win_rate
+TEST-ID ok test_aramgg_present.ListedBoard.test_a_champion_is_graded_from_its_own_data_alone
+TEST-ID ok test_aramgg_present.ListedBoard.test_a_listed_augment_without_a_published_win_rate_is_on_the_free_board
+TEST-ID ok test_aramgg_present.ListedBoard.test_a_selective_augment_appears_only_on_the_champions_that_list_it
+TEST-ID ok test_aramgg_present.ListedBoard.test_a_win_rate_published_later_enriches_the_same_row
+TEST-ID ok test_aramgg_present.ListedBoard.test_an_augment_not_listed_for_a_champion_stays_absent
+TEST-ID ok test_aramgg_present.ListedBoard.test_completeness_is_counted_over_the_listed_eligible_rows
+TEST-ID ok test_aramgg_present.ListedBoard.test_every_roster_champion_has_its_three_rarity_groups
+TEST-ID ok test_aramgg_present.ListedBoard.test_free_and_member_rows_are_the_same_ids_order_and_grades
+TEST-ID ok test_aramgg_present.ListedBoard.test_it_holds_the_providers_place_and_the_grade_of_that_place
+TEST-ID ok test_aramgg_present.ListedBoard.test_members_get_no_invented_win_rate
+TEST-ID ok test_aramgg_present.ListedBoard.test_no_row_has_a_null_or_missing_state
+TEST-ID ok test_aramgg_present.ListedBoard.test_the_free_file_holds_no_member_evidence
+TEST-ID ok test_aramgg_present.ListedBoard.test_there_is_no_d_grade
+TEST-ID ok test_aramgg_present.MatchesTheReference.test_exp_and_log_are_v8s
+TEST-ID ok test_aramgg_present.MatchesTheReference.test_posteriors_are_the_references_bit_for_bit
+TEST-ID ok test_aramgg_present.MatchesTheReference.test_the_measured_rows_of_each_tier_stand_in_the_reference_order
+TEST-ID ok test_aramgg_present.MatchesTheReference.test_with_the_catalog_conflict_resolved_they_stand_in_the_reference_order_as_given
+TEST-ID ok test_aramgg_present.Outputs.test_member_evidence_is_the_free_rows_with_the_evidence_behind_them
+TEST-ID ok test_aramgg_present.Outputs.test_seen_never_orders_and_is_shown_only_as_a_percentage_of_a_known_listing
+TEST-ID ok test_aramgg_present.Outputs.test_the_free_grades_hold_identity_rarity_order_and_grade_only
+TEST-ID ok test_aramgg_present.Outputs.test_the_same_inputs_give_the_same_bytes_whatever_their_order
+TEST-ID ok test_aramgg_present.Refusals.test_a_malformed_catalog_or_roster
+TEST-ID ok test_aramgg_present.Refusals.test_feeds_it_cannot_grade
+TEST-ID ok test_aramgg_present.Refusals.test_json_with_a_key_twice_or_a_non_json_number_writes_nothing
+TEST-ID ok test_aramgg_present.Roster.test_a_column_listed_in_two_populations_has_no_board
+TEST-ID ok test_aramgg_present.Roster.test_a_feed_champion_or_a_roster_entry_without_an_identity_is_unavailable
+TEST-ID ok test_aramgg_present.Roster.test_a_feed_champion_that_is_another_champions_identity_is_unavailable
+TEST-ID ok test_aramgg_present.Roster.test_a_future_champion_has_three_empty_groups_and_no_evidence
+TEST-ID ok test_aramgg_present.Roster.test_a_new_champion_in_roster_and_feed_is_graded_without_a_code_change
+TEST-ID ok test_aramgg_present.Rules.test_a_population_is_known_only_when_the_provider_documents_it_and_the_feed_declares_it
+TEST-ID ok test_aramgg_present.Rules.test_a_win_rate_in_an_unknown_or_undeclared_population_is_withheld_and_the_listing_still_boards
+TEST-ID ok test_aramgg_present.Rules.test_an_exact_tie_is_ordered_by_augment_id
+TEST-ID ok test_aramgg_present.Rules.test_every_source_row_is_on_a_board_or_excluded_once_by_its_first_reason
+TEST-ID ok test_aramgg_present.Rules.test_grades_at_blom_positions
+TEST-ID ok test_aramgg_present.Rules.test_patch_is_the_typescript_rule
+TEST-ID ok test_aramgg_present.Rules.test_wins_and_games_reproduce_the_published_rate_to_its_last_place
+---
+exit 0

@@ -1,0 +1,118 @@
+gate: head:patch-parity
+rev: ebcea0c3c27b9d7a615f1b74f0b3eeee7cfc99f2
+dir: /Users/jason/Desktop/mayhem-oracle-worktrees/wasfun-aramgg-model-c
+cmd: bash /Users/jason/Desktop/mayhem-oracle-worktrees/wasfun-aramgg-model-c/docs/reviews/2026-10-05-aramgg-model-c-clean/gates/patch-parity.sh /Users/jason/Desktop/mayhem-oracle-worktrees/wasfun-aramgg-model-c /private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/venv311/bin/python /Users/jason/Desktop/mayhem-oracle-worktrees/wasfun-aramgg-model-c/docs/reviews/2026-10-05-aramgg-model-c-clean/gates 7d14de3e54fd75a42af5b2ed5f6f71c6d97eac93
+sandbox: (version 1)(allow default)(deny network*)(allow network-bind (local ip "localhost:*"))(allow network-inbound (local ip "localhost:*"))(allow network-outbound (remote ip "localhost:*"))
+started: 2026-10-05 04:56:04 +0800 Asia/Taipei
+env ARAMGG_DATA_API_KEY: absent
+env WASFUN_ARAMGG_LANE: absent
+---
+@@ section head-python
+test_grammar (test_patch_version.PatchVersion.test_grammar) ... ok
+test_order_and_release_line (test_patch_version.PatchVersion.test_order_and_release_line) ... ok
+test_shared_fixture (test_patch_version.PatchVersion.test_shared_fixture) ... ok
+test_subsystems_share_it (test_patch_version.PatchVersion.test_subsystems_share_it) ... ok
+test_typescript_twin_agrees (test_patch_version.PatchVersion.test_typescript_twin_agrees) ... skipped 'tsx unavailable: npm error npx canceled due to missing packages and no YES option: ["tsx@4.23.15"]\nnpm error A complete log of this run can be found in: /Users/jason/.npm/_logs/2026-10-04T20_56_04_213Z-debug-0.log\n'
+
+----------------------------------------------------------------------
+Ran 5 tests in 70.638s
+
+OK (skipped=1)
+TEST-ID ok test_patch_version.PatchVersion.test_grammar
+TEST-ID ok test_patch_version.PatchVersion.test_order_and_release_line
+TEST-ID ok test_patch_version.PatchVersion.test_shared_fixture
+TEST-ID ok test_patch_version.PatchVersion.test_subsystems_share_it
+TEST-ID skip test_patch_version.PatchVersion.test_typescript_twin_agrees
+PATCH-PARITY head-python exit 0
+@@ section head-vitest
+
+ RUN  v4.1.5 /Users/jason/Desktop/mayhem-oracle-worktrees/wasfun-aramgg-model-c
+
+ ✓ src/lib/__tests__/stats-provenance.test.ts > one statistics provider, named consistently > both v3 feeds come from the same provider 1ms
+ ✓ src/lib/__tests__/stats-provenance.test.ts > one statistics provider, named consistently > the champion catalog (Home/Champions win rates) comes from that provider too 0ms
+ ✓ src/lib/__tests__/stats-provenance.test.ts > one statistics provider, named consistently > the source copy names that provider in every locale 6ms
+ ✓ src/lib/__tests__/stats-provenance.test.ts > patch grammar (twin of scripts/patch_version.py) > parses releases and hotfixes and rejects anything else 0ms
+ ✓ src/lib/__tests__/stats-provenance.test.ts > patch grammar (twin of scripts/patch_version.py) > agrees with the Python twin on every shared case (scripts/fixtures/patch_grammar.json) 1ms
+ ✓ src/lib/__tests__/stats-provenance.test.ts > patch grammar (twin of scripts/patch_version.py) > orders hotfixes after their release and before the next 0ms
+ ✓ src/lib/__tests__/stats-provenance.test.ts > patch grammar (twin of scripts/patch_version.py) > draws 24H across a hotfix of the same release, not across releases 0ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  04:57:15
+   Duration  206ms (transform 25ms, setup 0ms, import 42ms, tests 9ms, environment 0ms)
+
+JSON report written to /var/folders/1r/t0fvbc354033xqcj2lk9cwx40000gn/T/tmp.hyHAZCGQ4b
+TEST-ID passed src/lib/__tests__/stats-provenance.test.ts > one statistics provider, named consistently > both v3 feeds come from the same provider
+TEST-ID passed src/lib/__tests__/stats-provenance.test.ts > one statistics provider, named consistently > the champion catalog (Home/Champions win rates) comes from that provider too
+TEST-ID passed src/lib/__tests__/stats-provenance.test.ts > one statistics provider, named consistently > the source copy names that provider in every locale
+TEST-ID passed src/lib/__tests__/stats-provenance.test.ts > patch grammar (twin of scripts/patch_version.py) > agrees with the Python twin on every shared case (scripts/fixtures/patch_grammar.json)
+TEST-ID passed src/lib/__tests__/stats-provenance.test.ts > patch grammar (twin of scripts/patch_version.py) > draws 24H across a hotfix of the same release, not across releases
+TEST-ID passed src/lib/__tests__/stats-provenance.test.ts > patch grammar (twin of scripts/patch_version.py) > orders hotfixes after their release and before the next
+TEST-ID passed src/lib/__tests__/stats-provenance.test.ts > patch grammar (twin of scripts/patch_version.py) > parses releases and hotfixes and rejects anything else
+TEST-COUNTS total 7 passed 7 failed 0 pending 0 todo 0 files 1
+PATCH-PARITY head-vitest exit 0
+@@ section base-grammar-red
+test_shared_fixture (test_patch_version.PatchVersion.test_shared_fixture) ... 
+  test_shared_fixture (test_patch_version.PatchVersion.test_shared_fixture) (patch='26.19\n') ... FAIL
+  test_shared_fixture (test_patch_version.PatchVersion.test_shared_fixture) (patch='26.19.1\n') ... FAIL
+  test_shared_fixture (test_patch_version.PatchVersion.test_shared_fixture) (patch='２６.１９') ... FAIL
+  test_shared_fixture (test_patch_version.PatchVersion.test_shared_fixture) (patch='٢٦.١٩') ... FAIL
+  test_shared_fixture (test_patch_version.PatchVersion.test_shared_fixture) (patch='26.1٩') ... FAIL
+  test_shared_fixture (test_patch_version.PatchVersion.test_shared_fixture) (patch='26.19.１') ... FAIL
+
+======================================================================
+FAIL: test_shared_fixture (test_patch_version.PatchVersion.test_shared_fixture) (patch='26.19\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/1r/t0fvbc354033xqcj2lk9cwx40000gn/T/tmp.WdqYCcudKM/scripts/test_patch_version.py", line 40, in test_shared_fixture
+    self.assertFalse(is_patch(patch))
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_shared_fixture (test_patch_version.PatchVersion.test_shared_fixture) (patch='26.19.1\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/1r/t0fvbc354033xqcj2lk9cwx40000gn/T/tmp.WdqYCcudKM/scripts/test_patch_version.py", line 40, in test_shared_fixture
+    self.assertFalse(is_patch(patch))
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_shared_fixture (test_patch_version.PatchVersion.test_shared_fixture) (patch='２６.１９')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/1r/t0fvbc354033xqcj2lk9cwx40000gn/T/tmp.WdqYCcudKM/scripts/test_patch_version.py", line 40, in test_shared_fixture
+    self.assertFalse(is_patch(patch))
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_shared_fixture (test_patch_version.PatchVersion.test_shared_fixture) (patch='٢٦.١٩')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/1r/t0fvbc354033xqcj2lk9cwx40000gn/T/tmp.WdqYCcudKM/scripts/test_patch_version.py", line 40, in test_shared_fixture
+    self.assertFalse(is_patch(patch))
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_shared_fixture (test_patch_version.PatchVersion.test_shared_fixture) (patch='26.1٩')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/1r/t0fvbc354033xqcj2lk9cwx40000gn/T/tmp.WdqYCcudKM/scripts/test_patch_version.py", line 40, in test_shared_fixture
+    self.assertFalse(is_patch(patch))
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_shared_fixture (test_patch_version.PatchVersion.test_shared_fixture) (patch='26.19.１')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/1r/t0fvbc354033xqcj2lk9cwx40000gn/T/tmp.WdqYCcudKM/scripts/test_patch_version.py", line 40, in test_shared_fixture
+    self.assertFalse(is_patch(patch))
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=6)
+TEST-ID fail test_patch_version.PatchVersion.test_shared_fixture
+PATCH-PARITY base-grammar-red exit 1
+---
+exit 0

@@ -1,0 +1,17 @@
+gate: head:lane-fail-closed
+rev: ebcea0c3c27b9d7a615f1b74f0b3eeee7cfc99f2
+dir: /Users/jason/Desktop/mayhem-oracle-worktrees/wasfun-aramgg-model-c
+cmd: env -i PATH=/usr/bin:/bin LC_ALL=C ARAMGG_DATA_API_KEY=placeholder-not-an-aramgg-key /private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/venv311/bin/python -B /Users/jason/Desktop/mayhem-oracle-worktrees/wasfun-aramgg-model-c/docs/reviews/2026-10-05-aramgg-model-c-clean/gates/lane_fail_closed.py /Users/jason/Desktop/mayhem-oracle-worktrees/wasfun-aramgg-model-c
+sandbox: (version 1)(allow default)(deny network*)(allow network-bind (local ip "localhost:*"))(allow network-inbound (local ip "localhost:*"))(allow network-outbound (remote ip "localhost:*"))
+started: 2026-10-05 05:01:00 +0800 Asia/Taipei
+env ARAMGG_DATA_API_KEY: absent
+env WASFUN_ARAMGG_LANE: absent
+---
+lane env ARAMGG_DATA_API_KEY: placeholder-not-an-aramgg-key
+lane env WASFUN_ARAMGG_LANE: absent
+lane command: python3 scripts/fetch_aramgg_stats.py (cwd: /Users/jason/Desktop/mayhem-oracle-worktrees/wasfun-aramgg-model-c)
+ARAMGG lane skipped: developer contract not confirmed (ARAMGG developer contract is not implementation-ready; unconfirmed: base_url, auth_location, auth_name, auth_value_format, rate_limit_requests, rate_limit_window_seconds, rate_limit_scope, burst_limit, max_concurrency, retry_after_header, rate_limit_429_behavior, credit_failure_charging_semantics, s)
+LANE-AUDIT {"clientModulesImported": [], "command": "python3 scripts/fetch_aramgg_stats.py", "cwd": "repository root", "dataUnchanged": true, "exit": 2, "key": "placeholder", "lane": "absent", "modules": ["aramgg_adapter_contract", "aramgg_feeds", "augment_stats_identity", "cdragon_snapshot_diff", "champion_slug_aliases", "data_paths", "patch_version", "stats_freshness", "stats_snapshots", "validate_stats_feeds"], "networkModulesLoaded": [], "processes": [], "skipped": true, "sockets": [], "writes": []}
+LANE-FAIL-CLOSED PASS
+---
+exit 0
