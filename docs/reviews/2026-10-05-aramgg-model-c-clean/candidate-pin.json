@@ -1,0 +1,28 @@
+{
+ "schemaVersion": 1,
+ "about": "The frozen ARAMGG candidate the Model C verifier reads, pinned by hash. The candidate is paid provider data and is never committed; only these hashes and its row counts are. They are the frozen-consumer replay's pins (r3), committed on fix/aramgg-frozen-consumers, which this branch does not carry; scripts/verify_aramgg_present.py check 1 reads them back from that commit by blob id.",
+ "candidate": {
+  "sha256": {
+   "champion-build-feed.json": "e3c152d3528324f7d44462ae140ec75a4c0f4cda78e6761a29087143539e7a16",
+   "augment-stats-feed.json": "80804590b1eec68b9f52b0bd64a0ce198953086cf5bbdc1b7cb591b3ffa3bc81"
+  }
+ },
+ "provenance": {
+  "commit": "d3c890ef5eb25fa674d6b710bccb4b9ab8ffc22e",
+  "branch": "fix/aramgg-frozen-consumers",
+  "replay": "docs/reviews/2026-10-02-pr77-frozen-consumer-replay/",
+  "pinFiles": {
+   "r3/fixed/sha256.txt": "9b5777bae6144e4b77110b6c1f98c42872f92233",
+   "r3/identity/identity.json": "a6baa4b1c0f167392e0050e5a0767419eee283e3"
+  },
+  "paidRun": {"runId": "36798238905", "release": "16.19.2"}
+ },
+ "counts": {
+  "roster": 173,
+  "mapped": 173,
+  "pairRows": 21644,
+  "measuredPairWinRates": 20082,
+  "unpublishedPairRows": 1562,
+  "globalRows": 211
+ }
+}

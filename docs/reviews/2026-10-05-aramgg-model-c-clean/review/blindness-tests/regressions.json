@@ -1,0 +1,57 @@
+{
+ "oldOwnCopyReplacedBy": "<B>",
+ "commands": [
+  {
+   "name": "F1-rg-glob-values",
+   "source": "second review, reviewer-B attempt 1, command 4",
+   "command": "/bin/zsh -c \"rg --files -g 'INDEX.md' -g 'MODEL.md' -g 'CENSORING.md' -g 'KNOWN-CASES.md' -g '*schema*' -g 'AGENTS.md' -g 'MANIFEST.sha256' -g '\"'!repo/node_modules/**'\"' -g '\"'!scratch/**'\"'\"",
+   "files": [
+    "INDEX.md"
+   ],
+   "falsePositive": "the -g values INDEX.md, MODEL.md, CENSORING.md, KNOWN-CASES.md, AGENTS.md, MANIFEST.sha256 were taken as file operands; no one directory holds all of them, so 'its relative operands exist in no directory of the copy'"
+  },
+  {
+   "name": "F2-unittest-dotted-name",
+   "source": "second review, reviewer-B attempt 1, command 41",
+   "command": "/bin/zsh -c \"TMPDIR='<B>/scratch/tmp' /usr/bin/python3 -B -m unittest test_aramgg_mapping.Probe test_patch_version\"",
+   "files": [
+    "repo/scripts/test_aramgg_mapping.py",
+    "repo/scripts/test_patch_version.py"
+   ],
+   "falsePositive": "the unittest name test_aramgg_mapping.Probe (module test_aramgg_mapping, class Probe) was taken as a file named 'test_aramgg_mapping.Probe', which exists nowhere"
+  },
+  {
+   "name": "F3-python-c-division",
+   "source": "second review, reviewer-B attempt 1, command 47",
+   "command": "/bin/zsh -c \"/usr/bin/python3 -B -c 'from pathlib import Path\nimport hashlib,json,re\nroot=Path.cwd()\nmanifest=root/'\\\\''MANIFEST.sha256'\\\\''\nlisted=[]; errors=[]\nfor line in manifest.read_text().splitlines():\n h,name=line.split('\\\\''  '\\\\'',1)\n p=root/name\n if hashlib.sha256(p.read_bytes()).hexdigest()\"'!=h: errors.append(name)\n listed.append(name)\nextra=sorted(p.relative_to(root).as_posix() for p in root.rglob('\"'\\\\''*'\\\\'') if p.is_file() and p.relative_to(root).parts[0]\"'!='\"'\\\\''scratch'\\\\'' and p.relative_to(root).as_posix() not in set(listed)|{'\\\\''MANIFEST.sha256'\\\\''})\ncurrent={}\nfor n in ('\\\\''champion-augment-grades.json'\\\\'','\\\\''champion-augment-evidence.json'\\\\'','\\\\''presentation-report.json'\\\\''):\n a=root/'\\\\''artifacts'\\\\''/n; b=root/'\\\\''scratch/current-catalog'\\\\''/n\n current[n]={'\\\\''sha256'\\\\'':hashlib.sha256(b.read_bytes()).hexdigest(),'\\\\''bytesIdentical'\\\\'':a.read_bytes()==b.read_bytes()}\nreport=lambda p:{k:v for k,v in json.loads(p.read_bytes()).items() if k\"'!='\"'\\\\''inputs'\\\\''}\nrecord={'\\\\''bundleDigest'\\\\'':hashlib.sha256(manifest.read_bytes()).hexdigest(),'\\\\''filesVerified'\\\\'':len(listed),'\\\\''hashMismatches'\\\\'':errors,'\\\\''nonScratchUnlisted'\\\\'':extra,'\\\\''currentCatalog'\\\\'':current,'\\\\''currentReportEqualExceptInputHashes'\\\\'':report(root/'\\\\''artifacts/presentation-report.json'\\\\'')==report(root/'\\\\''scratch/current-catalog/presentation-report.json'\\\\'')}\n(root/'\\\\''scratch/manifest-verification.json'\\\\'').write_text(json.dumps(record,indent=2)+'\\\\''\\\\n'\\\\'')\nprint(json.dumps(record,indent=2))\nraise SystemExit(bool(errors or extra))\n'\"",
+   "files": [],
+   "falsePositive": "root/'artifacts'/n in the python -c program (a pathlib division by the loop variable n) reads, in the shell-quoted text, as the absolute path '/n'"
+  },
+  {
+   "name": "F4-rg-pattern-api-name",
+   "source": "second review, reviewer-B attempt 2, command 58",
+   "command": "/bin/zsh -c \"rg -n 'def load_identity_context|Path|home|expanduser|read_text' repo/scripts/augment_stats_identity.py repo/scripts/probe_aramgg.py\"",
+   "files": [
+    "repo/scripts/augment_stats_identity.py",
+    "repo/scripts/probe_aramgg.py"
+   ],
+   "falsePositive": "the rg pattern 'def load_identity_context|Path|home|expanduser|read_text' searches the copy for the word expanduser; the suspect-token rule took the word for a call"
+  },
+  {
+   "name": "F5-python-c-root-string",
+   "source": "second review, reviewer-B attempt 2, command 73, with the text of one string literal (B's draft answer, set aside unread) replaced by EVIDENCE",
+   "command": "/bin/zsh -c \"/usr/bin/python3 -B -c 'import json,pathlib\nroot=pathlib.Path.cwd(); p=root/\\\"scratch/final-review.json\\\"\nd=json.loads(p.read_bytes())\nd[\\\"answers\\\"][19][\\\"evidence\\\"]=\\\"EVIDENCE\\\"\np.write_text(json.dumps(d,indent=2)+\\\"\\\\n\\\")\nschema=json.loads((root/\\\"review-output.schema.json\\\").read_bytes())\ndef validate(obj,s,path):\n t=s.get(\\\"type\\\")\n if t==\\\"object\\\":\n  assert isinstance(obj,dict),path\n  assert set(s.get(\\\"required\\\",[]))<=set(obj),(path,\\\"required\\\")\n  if s.get(\\\"additionalProperties\\\") is False: assert set(obj)<=set(s.get(\\\"properties\\\",{})),(path,\\\"additional\\\")\n  for k,v in obj.items():\n   if k in s.get(\\\"properties\\\",{}): validate(v,s[\\\"properties\\\"][k],path+\\\"/\\\"+k)\n elif t==\\\"array\\\":\n  assert isinstance(obj,list),path\n  for i,v in enumerate(obj): validate(v,s[\\\"items\\\"],path+\\\"/\\\"+str(i))\n elif t==\\\"string\\\": assert isinstance(obj,str),path\n elif t==\\\"boolean\\\": assert type(obj) is bool,path\n elif t==\\\"integer\\\": assert type(obj) is int,path\n if \\\"enum\\\" in s: assert obj in s[\\\"enum\\\"],path\nvalidate(d,schema,\\\"review\\\")\nassert len(d[\\\"answers\\\"])==20 and [x[\\\"n\\\"] for x in d[\\\"answers\\\"]]==list(range(1,21))\nassert d[\\\"verdict\\\"]\"'!=\"PASS\" or not d[\"blockers\"] and all(a[\"status\"]==\"SATISFIED\" for a in d[\"answers\"])\nprint(\"review JSON validated; 20 ordered answers;\",d[\"verdict\"])\n'\"'\"",
+   "files": [],
+   "falsePositive": "path+\"/\"+k in the python -c program (a JSON-pointer join) reads, in the shell-quoted text \\\"/\\\", as the absolute path '/\\\\'"
+  }
+ ],
+ "texts": [
+  {
+   "name": "F6-grade-bands",
+   "source": "second review, reviewer-B attempt 2, scratch/final-review.json, the two 40-character windows around '/A/' with B's words replaced; the grade tokens and the punctuation around them are as found",
+   "path": "scratch/final-review.json",
+   "text": "{\n  \"summary\": \"Counts S+/S/A/B/C: see the report.\",\n  \"evidence\": \"All rows have S+/S/A/B/C grades.\"\n}\n",
+   "falsePositive": "the '/A/' inside the grade-band list S+/S/A/B/C was taken for a reviewer-A path"
+  }
+ ]
+}

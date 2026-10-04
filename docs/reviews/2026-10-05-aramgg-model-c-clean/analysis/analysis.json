@@ -1,0 +1,438 @@
+{
+ "inputs": {
+  "candidate": "frozen r3 (paid run 36798238905, release 16.19.2, patch 26.19), off the repository",
+  "catalogAndRoster": "public/data at this branch's base (main)",
+  "modelA": "88cfb95's compiler over the same inputs",
+  "modelC": "this branch's compiler over the same inputs"
+ },
+ "champions": {
+  "roster": 173,
+  "graded": 173,
+  "columns": 519,
+  "nonEmptyColumns": 519
+ },
+ "replica": {
+  "columns": 519,
+  "equalIdsOrderGrade": 519,
+  "unequal": 0,
+  "measuredSetsEqualReference": 519,
+  "evidenceEqual": 519,
+  "rows": 20161
+ },
+ "censoring": {
+  "sourceRows": 21644,
+  "providerSemantics": {
+   "champions": 173,
+   "sourceRankIsPermutation1toN": 173,
+   "tierNonDecreasingDownRank": 173,
+   "seenNonIncreasingDownRankWithinTier": 173,
+   "adjacentPairsDownRank": {
+    "seenDecreasing": 19717,
+    "seenTied": 1235,
+    "tierStep": 519
+   },
+   "tiersPresent": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  "sourceRowsCarrying": {
+   "sourceRank": 21644,
+   "sourceTier": 21644,
+   "seen": 21644
+  },
+  "boardRows": 20161,
+  "boardEvidence": {
+   "invalid-patch": 63,
+   "measured": 14212,
+   "not-published": 1499,
+   "off-patch": 4387
+  },
+  "excluded": {
+   "catalog-conflict": 13,
+   "not-live": 277,
+   "unresolved-augment": 1193
+  },
+  "bySourceTier": {
+   "boardRows": {
+    "1": {
+     "rows": 4235,
+     "publishedPct": 100.0,
+     "measured": 4189,
+     "measuredPct": 98.9,
+     "censored": 46,
+     "censoredPct": 1.1
+    },
+    "2": {
+     "rows": 6321,
+     "publishedPct": 98.1,
+     "measured": 5413,
+     "measuredPct": 85.6,
+     "censored": 908,
+     "censoredPct": 14.4
+    },
+    "3": {
+     "rows": 5758,
+     "publishedPct": 94.5,
+     "measured": 3773,
+     "measuredPct": 65.5,
+     "censored": 1985,
+     "censoredPct": 34.5
+    },
+    "4": {
+     "rows": 3847,
+     "publishedPct": 72.4,
+     "measured": 837,
+     "measuredPct": 21.8,
+     "censored": 3010,
+     "censoredPct": 78.2
+    }
+   },
+   "allSourceRows": {
+    "1": {
+     "rows": 4558,
+     "publishedPct": 100.0,
+     "measured": 4189,
+     "measuredPct": 91.9,
+     "censored": 369,
+     "censoredPct": 8.1
+    },
+    "2": {
+     "rows": 6831,
+     "publishedPct": 98.3,
+     "measured": 5413,
+     "measuredPct": 79.2,
+     "censored": 1418,
+     "censoredPct": 20.8
+    },
+    "3": {
+     "rows": 6180,
+     "publishedPct": 94.4,
+     "measured": 3773,
+     "measuredPct": 61.1,
+     "censored": 2407,
+     "censoredPct": 38.9
+    },
+    "4": {
+     "rows": 4075,
+     "publishedPct": 73.1,
+     "measured": 837,
+     "measuredPct": 20.5,
+     "censored": 3238,
+     "censoredPct": 79.5
+    }
+   }
+  },
+  "byNormalizedSourceRankDecile": {
+   "definition": "decile of (sourceRank - 1) / rows the provider lists for the champion; 1 = the provider's top tenth",
+   "boardRows": {
+    "1": {
+     "rows": 2085,
+     "publishedPct": 100.0,
+     "measured": 2085,
+     "measuredPct": 100.0,
+     "censored": 0,
+     "censoredPct": 0.0
+    },
+    "2": {
+     "rows": 2002,
+     "publishedPct": 100.0,
+     "measured": 1971,
+     "measuredPct": 98.5,
+     "censored": 31,
+     "censoredPct": 1.5
+    },
+    "3": {
+     "rows": 1883,
+     "publishedPct": 100.0,
+     "measured": 1851,
+     "measuredPct": 98.3,
+     "censored": 32,
+     "censoredPct": 1.7
+    },
+    "4": {
+     "rows": 2003,
+     "publishedPct": 100.0,
+     "measured": 1895,
+     "measuredPct": 94.6,
+     "censored": 108,
+     "censoredPct": 5.4
+    },
+    "5": {
+     "rows": 2049,
+     "publishedPct": 99.0,
+     "measured": 1635,
+     "measuredPct": 79.8,
+     "censored": 414,
+     "censoredPct": 20.2
+    },
+    "6": {
+     "rows": 2008,
+     "publishedPct": 95.2,
+     "measured": 1550,
+     "measuredPct": 77.2,
+     "censored": 458,
+     "censoredPct": 22.8
+    },
+    "7": {
+     "rows": 2067,
+     "publishedPct": 99.4,
+     "measured": 1640,
+     "measuredPct": 79.3,
+     "censored": 427,
+     "censoredPct": 20.7
+    },
+    "8": {
+     "rows": 2039,
+     "publishedPct": 91.6,
+     "measured": 811,
+     "measuredPct": 39.8,
+     "censored": 1228,
+     "censoredPct": 60.2
+    },
+    "9": {
+     "rows": 2059,
+     "publishedPct": 87.0,
+     "measured": 697,
+     "measuredPct": 33.9,
+     "censored": 1362,
+     "censoredPct": 66.1
+    },
+    "10": {
+     "rows": 1966,
+     "publishedPct": 52.7,
+     "measured": 77,
+     "measuredPct": 3.9,
+     "censored": 1889,
+     "censoredPct": 96.1
+    }
+   }
+  }
+ },
+ "models": {
+  "A": {
+   "boardRows": 14212,
+   "eligibleRowsOmitted": 5949,
+   "omittedBySourceTier": {
+    "1": 46,
+    "2": 908,
+    "3": 1985,
+    "4": 3010
+   },
+   "emptyColumns": 0,
+   "posteriorDiscordantWithinTierPct": 0.0,
+   "posteriorDiscordantCrossTierPct": 0.0,
+   "tierInversionPct": 18.5,
+   "sourceRankDiscordantPct": 31.9
+  },
+  "B": {
+   "boardRows": 20161,
+   "eligibleRowsOmitted": 0,
+   "omittedBySourceTier": {},
+   "emptyColumns": 0,
+   "posteriorDiscordantWithinTierPct": 62.2,
+   "posteriorDiscordantCrossTierPct": 18.5,
+   "tierInversionPct": 0.0,
+   "sourceRankDiscordantPct": 0.0
+  },
+  "C": {
+   "boardRows": 20161,
+   "eligibleRowsOmitted": 0,
+   "omittedBySourceTier": {},
+   "emptyColumns": 0,
+   "posteriorDiscordantWithinTierPct": 0.0,
+   "posteriorDiscordantCrossTierPct": 18.5,
+   "tierInversionPct": 0.0,
+   "sourceRankDiscordantPct": 10.0
+  },
+  "definitions": {
+   "A": "88cfb95: published current-patch WR only, posterior order; a censored listing is omitted",
+   "B": "provider only: every listed eligible row in sourceRank order, Blom grades; WR unused",
+   "C": "this branch: every listed eligible row; sourceRank order; each tier's measured rows re-sorted by posterior among the places that tier's measured rows hold; censored rows keep their place",
+   "posteriorDiscordantWithinTierPct": "share of same-tier pairs of measured rows (both with a reference posterior) the model orders against the posterior",
+   "posteriorDiscordantCrossTierPct": "the same over pairs in different tiers",
+   "tierInversionPct": "share of pairs of rows in different sourceTiers the model puts the weaker tier above",
+   "sourceRankDiscordantPct": "share of pairs of rows the model orders against the provider's sourceRank"
+  }
+ },
+ "modelAVsModelC": {
+  "modelABoardRows": 14212,
+  "modelCBoardRows": 20161,
+  "recovered": 5949,
+  "dropped": 0,
+  "common": 14212,
+  "recoveredByEvidence": {
+   "invalid-patch": 63,
+   "not-published": 1499,
+   "off-patch": 4387
+  },
+  "recoveredGradesByEvidence": {
+   "invalid-patch": {
+    "S+": 0,
+    "S": 0,
+    "A": 5,
+    "B": 16,
+    "C": 42
+   },
+   "not-published": {
+    "S+": 0,
+    "S": 0,
+    "A": 117,
+    "B": 361,
+    "C": 1021
+   },
+   "off-patch": {
+    "S+": 3,
+    "S": 86,
+    "A": 875,
+    "B": 1953,
+    "C": 1470
+   }
+  },
+  "recoveredBySourceTier": {
+   "1": 46,
+   "2": 908,
+   "3": 1985,
+   "4": 3010
+  },
+  "commonGradeChanged": 7576,
+  "commonGradeUp": 6443,
+  "commonGradeDown": 1133,
+  "columns": 519,
+  "columnsGrown": 515,
+  "championsWithARecoveredRow": 173
+ },
+ "knownCases": {
+  "augments": [
+   {
+    "augmentId": "ARAM_StackosaurusRex",
+    "name": "Stackosaurus Rex",
+    "rarity": "silver",
+    "live": true,
+    "listedBy": 11,
+    "notListedBy": 162,
+    "onModelABoards": 11,
+    "onModelCBoards": 11,
+    "onModelCBoardsNotListed": 0,
+    "modelCEvidence": {
+     "measured": 11
+    },
+    "modelCGrades": {
+     "S+": 8,
+     "S": 0,
+     "A": 3,
+     "B": 0,
+     "C": 0
+    }
+   },
+   {
+    "augmentId": "PoroCharge_Active",
+    "name": "Poro Stampede",
+    "rarity": "prismatic",
+    "live": true,
+    "listedBy": 172,
+    "notListedBy": 1,
+    "onModelABoards": 0,
+    "onModelCBoards": 172,
+    "onModelCBoardsNotListed": 0,
+    "modelCEvidence": {
+     "not-published": 92,
+     "off-patch": 80
+    },
+    "modelCGrades": {
+     "S+": 0,
+     "S": 0,
+     "A": 1,
+     "B": 16,
+     "C": 155
+    }
+   },
+   {
+    "augmentId": "ARAM_Flashbang",
+    "name": "Flashbang",
+    "rarity": "silver",
+    "live": true,
+    "listedBy": 104,
+    "notListedBy": 69,
+    "onModelABoards": 0,
+    "onModelCBoards": 104,
+    "onModelCBoardsNotListed": 0,
+    "modelCEvidence": {
+     "not-published": 91,
+     "off-patch": 13
+    },
+    "modelCGrades": {
+     "S+": 0,
+     "S": 0,
+     "A": 11,
+     "B": 41,
+     "C": 52
+    }
+   },
+   {
+    "augmentId": "ARAM_Terror",
+    "name": "Terror",
+    "rarity": "gold",
+    "live": true,
+    "listedBy": 11,
+    "notListedBy": 162,
+    "onModelABoards": 11,
+    "onModelCBoards": 11,
+    "onModelCBoardsNotListed": 0,
+    "modelCEvidence": {
+     "measured": 11
+    },
+    "modelCGrades": {
+     "S+": 0,
+     "S": 2,
+     "A": 5,
+     "B": 4,
+     "C": 0
+    }
+   },
+   {
+    "augmentId": "MercysStrike",
+    "name": "Mercy's Strike",
+    "rarity": "gold",
+    "live": true,
+    "listedBy": 11,
+    "notListedBy": 162,
+    "onModelABoards": 11,
+    "onModelCBoards": 11,
+    "onModelCBoardsNotListed": 0,
+    "modelCEvidence": {
+     "measured": 11
+    },
+    "modelCGrades": {
+     "S+": 1,
+     "S": 4,
+     "A": 6,
+     "B": 0,
+     "C": 0
+    }
+   }
+  ],
+  "liveListedAugmentsOnNoModelABoard": [
+   {
+    "augmentId": "ARAM_Flashbang",
+    "name": "Flashbang",
+    "listedBy": 104,
+    "modelCEvidence": {
+     "not-published": 91,
+     "off-patch": 13
+    }
+   },
+   {
+    "augmentId": "PoroCharge_Active",
+    "name": "Poro Stampede",
+    "listedBy": 172,
+    "modelCEvidence": {
+     "not-published": 92,
+     "off-patch": 80
+    }
+   }
+  ]
+ }
+}
