@@ -1,0 +1,24 @@
+{
+ "detail": "two fresh runs (3.11.15, seed 1; 3.9.6, seed 2) wrote identical bytes; reversed feed, rows, catalog and roster too",
+ "digests": {
+  "first": {
+   "champion-augment-evidence.json": "7177988e53ec82e4b6d0f8e9c57ab1d5af93a207b27949b0093cbc45a0b755ea",
+   "champion-augment-grades.json": "c130f6acb40b15d4fe55d4b61f675f7349268cf0f7fadd7fcea3a5ffe0e15ade",
+   "presentation-report.json": "a92988a42786d3303240772f02a0e66e7a99de1748f205b1102b462cec85cb65"
+  },
+  "second": {
+   "champion-augment-evidence.json": "7177988e53ec82e4b6d0f8e9c57ab1d5af93a207b27949b0093cbc45a0b755ea",
+   "champion-augment-grades.json": "c130f6acb40b15d4fe55d4b61f675f7349268cf0f7fadd7fcea3a5ffe0e15ade",
+   "presentation-report.json": "a92988a42786d3303240772f02a0e66e7a99de1748f205b1102b462cec85cb65"
+  }
+ },
+ "interpreters": [
+  "3.11.15",
+  "3.9.6"
+ ],
+ "hashSeeds": [
+  "1",
+  "2"
+ ],
+ "shuffledInputsSameOutput": true
+}

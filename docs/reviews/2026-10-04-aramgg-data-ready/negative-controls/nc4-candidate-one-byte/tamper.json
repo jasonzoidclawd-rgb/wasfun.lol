@@ -1,0 +1,17 @@
+{
+ "tamper": "champion-build-feed.json: one space byte appended (the same JSON, another sha256)",
+ "verdict": "FAIL",
+ "exit": 1,
+ "failedChecks": [
+  1,
+  23,
+  25
+ ],
+ "expectedAtLeast": [
+  1,
+  23,
+  25
+ ],
+ "caught": true,
+ "verdictSha256": "437d9adadf6d080d0dd65b9862dcb22c378996042c68423569c57572f31ba5be"
+}

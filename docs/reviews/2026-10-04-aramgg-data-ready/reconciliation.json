@@ -1,0 +1,50 @@
+{
+ "verdict": "PASS",
+ "deterministic": "PASS",
+ "deterministicChecks": "29/29",
+ "bundleDigest": "7df6d4808695144c1a59c0241c46a3d35bb3aa54a6c7af09ab925df9e0a16620",
+ "promptSha256": "e8a89f26abd4360db802d8cde4d21a3ba72f473424f8e06d52cb4906b42fa94e",
+ "artifacts": {
+  "free": "c130f6acb40b15d4fe55d4b61f675f7349268cf0f7fadd7fcea3a5ffe0e15ade",
+  "member": "7177988e53ec82e4b6d0f8e9c57ab1d5af93a207b27949b0093cbc45a0b755ea",
+  "report": "a92988a42786d3303240772f02a0e66e7a99de1748f205b1102b462cec85cb65"
+ },
+ "reviewers": {
+  "A": {
+   "verdict": "PASS",
+   "blockers": 0,
+   "risks": 2,
+   "questions": 0,
+   "bundleDigest": "7df6d4808695144c1a59c0241c46a3d35bb3aa54a6c7af09ab925df9e0a16620",
+   "allSatisfied": true,
+   "reproducedIdentical": true,
+   "exit": 0,
+   "started": "2026-10-04 07:53:24 +0800",
+   "ended": "2026-10-04 08:12:13 +0800",
+   "bundleIntactAfter": true
+  },
+  "B": {
+   "verdict": "PASS",
+   "blockers": 0,
+   "risks": 3,
+   "questions": 0,
+   "bundleDigest": "7df6d4808695144c1a59c0241c46a3d35bb3aa54a6c7af09ab925df9e0a16620",
+   "allSatisfied": true,
+   "reproducedIdentical": true,
+   "exit": 0,
+   "started": "2026-10-04 08:12:35 +0800",
+   "ended": "2026-10-04 08:29:29 +0800",
+   "bundleIntactAfter": true
+  }
+ },
+ "blindnessB": {
+  "blind": true,
+  "findings": 0
+ },
+ "earlierRoundsSealed": {
+  "review": true
+ },
+ "blockers": [],
+ "contradictions": [],
+ "problems": []
+}

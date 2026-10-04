@@ -1,0 +1,75 @@
+{
+ "verdict": "FAIL",
+ "deterministic": "PASS",
+ "deterministicChecks": "29/29",
+ "bundleDigest": "1d526905e3e00014bdf06b95ba9f745e5e8fc8c92f92476973d45bd3c385cb03",
+ "promptSha256": "a73d9c03070f54e17c5abb91ad30c71e3fa4a19990936d7bb7b8e74fcc0a1522",
+ "artifacts": {
+  "free": "c130f6acb40b15d4fe55d4b61f675f7349268cf0f7fadd7fcea3a5ffe0e15ade",
+  "member": "7177988e53ec82e4b6d0f8e9c57ab1d5af93a207b27949b0093cbc45a0b755ea",
+  "report": "f0f6181eeb7f410f158694dccac2529f1ce421f4ae0d456db5453e1e08235674"
+ },
+ "reviewers": {
+  "A": {
+   "verdict": "FAIL",
+   "blockers": 2,
+   "risks": 2,
+   "questions": 0,
+   "bundleDigest": "1d526905e3e00014bdf06b95ba9f745e5e8fc8c92f92476973d45bd3c385cb03",
+   "allSatisfied": false,
+   "reproducedIdentical": true,
+   "exit": 0,
+   "started": "2026-10-04 06:45:40 +0800",
+   "ended": "2026-10-04 06:59:33 +0800",
+   "bundleIntactAfter": true
+  },
+  "B": {
+   "verdict": "FAIL",
+   "blockers": 1,
+   "risks": 2,
+   "questions": 0,
+   "bundleDigest": "1d526905e3e00014bdf06b95ba9f745e5e8fc8c92f92476973d45bd3c385cb03",
+   "allSatisfied": false,
+   "reproducedIdentical": true,
+   "exit": 0,
+   "started": "2026-10-04 06:59:51 +0800",
+   "ended": "2026-10-04 07:16:08 +0800",
+   "bundleIntactAfter": true
+  }
+ },
+ "blindnessB": {
+  "blind": true,
+  "findings": 0
+ },
+ "earlierRoundsSealed": {},
+ "blockers": [
+  {
+   "reviewer": "A",
+   "title": "Population validation does not fail closed",
+   "detail": "The compiler accepts arbitrary or malformed source/region strings without establishing that they identify a known outcome population. Uniform invalid populations evade the mixed-population guard. Add population validation and matching negative controls; parity with the reference's shared weak predicate does not satisfy this contract.",
+   "evidence": "repo/scripts/aramgg_present.py:194 and :359; scratch/probes.py; scratch/probe-results.json. invented-source/MARS, unknown/unknown, tencent/CN and aramgg-client-upload/WO\\nRLD each produced 96 grades and member rows while the unchanged feed declares only aramgg-client-upload/WORLD. Verifier mutation gap: repo/scripts/verify_aramgg_present.py:804."
+  },
+  {
+   "reviewer": "A",
+   "title": "The recorded gates do not meet the green-gates requirement",
+   "detail": "Head typecheck exited 1 with 11 errors. They are identical to base, so this is not a regression, but the gates are not all green. Verifier check 26 ignores typecheck exit status and incorrectly reports every gate green. Repair the failing gate or establish an explicit acceptance exception, and make the verifier report the actual condition.",
+   "evidence": "gates/logs/head-tsc.log and base-tsc.log both end exit 1. scratch/gate-audit-results.json verifies all 18 log hashes and identical diagnostics. repo/scripts/verify_aramgg_present.py:1068 reads diagnostics without enforcing tsc exit; :1092 reports green."
+  },
+  {
+   "reviewer": "B",
+   "title": "Population validation fails open",
+   "detail": "The compiler treats any two nonblank slash-separated parts other than 'unstated' as known, without enforcing declared or validated populations or rejecting malformed tokens. Concrete probes publish 96 member rows under unknown, undeclared and newline-containing populations while leaving the free board unchanged. This violates requirements 4 and 17 even though the frozen artifacts currently contain valid populations. Require validated population membership and token syntax, and add these counterexamples to compiler and verifier tests before integration.",
+   "evidence": "repo/scripts/aramgg_present.py:194, :359; repo/scripts/verify_aramgg_present.py:792; scratch/adversarial_probes.py; scratch/adversarial-probes.json; scratch/probes/unknown-source/out/ and scratch/probes/malformed-token/out/."
+  }
+ ],
+ "contradictions": [
+  "A Q4 VIOLATED while the deterministic verdict is PASS",
+  "A Q17 VIOLATED while the deterministic verdict is PASS",
+  "B Q4 VIOLATED while the deterministic verdict is PASS",
+  "B Q17 VIOLATED while the deterministic verdict is PASS"
+ ],
+ "problems": [
+  "A: verdict FAIL",
+  "B: verdict FAIL"
+ ]
+}

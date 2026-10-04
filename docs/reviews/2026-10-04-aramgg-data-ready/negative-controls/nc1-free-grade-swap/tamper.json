@@ -1,0 +1,21 @@
+{
+ "tamper": "aatrox prismatic: grades of ARAM_Goliath (order 4) and ARAM_HighRoller (order 5) swapped",
+ "verdict": "FAIL",
+ "exit": 1,
+ "failedChecks": [
+  5,
+  10,
+  12,
+  20,
+  21,
+  23
+ ],
+ "expectedAtLeast": [
+  12,
+  20,
+  21,
+  23
+ ],
+ "caught": true,
+ "verdictSha256": "d1eb17b63c922e08bc76dcf32edcb6b98db1e2e8c6cae7d73f27cc53f1f3adf7"
+}

@@ -1,0 +1,70 @@
+{
+ "source": 21644,
+ "graded": 14212,
+ "excluded": 7432,
+ "byReason": {
+  "champion-not-in-roster": 0,
+  "champion-identity-mismatch": 0,
+  "unresolved-augment": 1193,
+  "duplicate-in-champion": 0,
+  "catalog-conflict": 13,
+  "not-in-catalog": 0,
+  "not-live": 277,
+  "rarity-mismatch": 0,
+  "no-outcome": 1499,
+  "invalid-outcome": 0,
+  "rate-not-reproduced": 0,
+  "invalid-patch": 63,
+  "off-patch": 4387,
+  "invalid-population": 0,
+  "mixed-population": 0,
+  "too-few-rows": 0
+ },
+ "byCategory": {
+  "off patch": 4387,
+  "missing wins/games": 1499,
+  "unresolved augment": 1193,
+  "non-live": 277,
+  "duplicate": 13,
+  "invalid population": 0,
+  "invalid patch": 63,
+  "other": 0
+ },
+ "reconciliation": {
+  "source": 21644,
+  "graded": 14212,
+  "excluded": 7432,
+  "byReason": {
+   "champion-not-in-roster": 0,
+   "champion-identity-mismatch": 0,
+   "unresolved-augment": 1193,
+   "duplicate-in-champion": 0,
+   "catalog-conflict": 13,
+   "not-in-catalog": 0,
+   "not-live": 277,
+   "rarity-mismatch": 0,
+   "no-outcome": 1499,
+   "invalid-outcome": 0,
+   "rate-not-reproduced": 0,
+   "invalid-patch": 63,
+   "off-patch": 4387,
+   "invalid-population": 0,
+   "mixed-population": 0,
+   "too-few-rows": 0
+  },
+  "byCategory": {
+   "off patch": 4387,
+   "missing wins/games": 1499,
+   "unresolved augment": 1193,
+   "non-live": 277,
+   "duplicate": 13,
+   "invalid population": 0,
+   "invalid patch": 63,
+   "other": 0
+  },
+  "rateToleranceUndecidable": 0
+ },
+ "catalogConflicts": [
+  "ARAM_RabbleRousing"
+ ]
+}

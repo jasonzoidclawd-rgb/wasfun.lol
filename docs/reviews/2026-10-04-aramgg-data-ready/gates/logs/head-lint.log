@@ -1,0 +1,22 @@
+gate: head:lint
+rev: fd2060e8b75468daa70d0c8b541f65191a436dc7
+dir: /Users/jason/Desktop/mayhem-oracle-worktrees/wasfun-aramgg-frozen-fix
+cmd: npm run lint
+sandbox: (version 1)(allow default)(deny network*)(allow network-bind (local ip "localhost:*"))(allow network-inbound (local ip "localhost:*"))(allow network-outbound (remote ip "localhost:*"))
+started: 2026-10-04 07:39:04 +0800 Asia/Taipei
+env ARAMGG_DATA_API_KEY: absent
+env WASFUN_ARAMGG_LANE: absent
+---
+
+> mayhem-oracle@0.1.0 lint
+> eslint .
+
+
+/Users/jason/Desktop/mayhem-oracle-worktrees/wasfun-aramgg-frozen-fix/src/lib/__tests__/patch-notes-structured-data.test.ts
+  62:26  warning  '_p' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  62:40  warning  '_r' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+✖ 2 problems (0 errors, 2 warnings)
+
+---
+exit 0

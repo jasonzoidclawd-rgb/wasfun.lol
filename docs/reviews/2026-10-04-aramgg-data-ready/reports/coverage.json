@@ -1,0 +1,62 @@
+{
+ "roster": {
+  "active": 173,
+  "graded": 173,
+  "unavailable": {},
+  "feedChampions": 173,
+  "feedChampionsNotInRoster": []
+ },
+ "columns": {
+  "total": 519,
+  "graded": 519,
+  "empty": {}
+ },
+ "futureChampion": {
+  "unknownChampion": {
+   "slug": "zz-future-champion",
+   "id": "future-174",
+   "name": "Future Champion"
+  },
+  "gradedNewChampion": {
+   "slug": "zz-future-graded",
+   "id": "future-175",
+   "name": "Future Graded",
+   "rowsFrom": "aatrox"
+  },
+  "compilerChange": "none: the roster file is the only input changed"
+ },
+ "everyActiveChampion": {
+  "active": 173,
+  "graded": 173,
+  "unavailable": [],
+  "rosterSha256": "3485f4e5fed918109f6ca2af16bac7a7a7d0bd8564080b4d6c38e06dec308e9b"
+ },
+ "threeRarityGroups": {
+  "columns": {
+   "gold:graded": 173,
+   "prismatic:graded": 173,
+   "silver:graded": 173
+  }
+ },
+ "everyChampionPasses": {
+  "champions": 173,
+  "fullyGraded": 173,
+  "failing": {},
+  "perChampionChecks": [
+   4,
+   5,
+   6,
+   7,
+   9,
+   10,
+   11,
+   12,
+   13,
+   15,
+   16,
+   17,
+   18,
+   20
+  ]
+ }
+}

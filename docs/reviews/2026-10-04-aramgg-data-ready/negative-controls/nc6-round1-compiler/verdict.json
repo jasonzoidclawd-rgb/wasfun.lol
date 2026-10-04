@@ -1,0 +1,853 @@
+{
+ "verdict": "FAIL",
+ "checks": [
+  {
+   "n": 1,
+   "id": "source-hash",
+   "status": "FAIL",
+   "detail": "differs: [\"report inputs {'feed': 'e3c152d3528324f7d44462ae140ec75a4c0f4cda78e6761a29087143539e7a16', 'augments': '17e675362dd5469ca24c253c3579d59279bd21bedf85a8679f5d59df1a2e3389', 'champions': '3485f4e5fed918109f6ca2af16bac7a7a7d0bd8564080b4d6c38e06dec308e9b', 'compiler': 'd02e2c525c97b2ae29e94d789180abec7e930c7005e2af504735168e0b996ad0'} are not the inputs given {'feed': 'e3c152d3528324f7d44462ae140ec75a4c0f4cda78e6761a29087143539e7a16', 'augments': '17e675362dd5469ca24c253c3579d59279bd21bedf85a8679f5d59df1a2e3389', 'champions': '3485f4e5fed918109f6ca2af16bac7a7a7d0bd8564080b4d6c38e06dec308e9b', 'compiler': '52efa950e4c3082959c45f129af3a8d3bdfe9b261f43034bfe6f78532605b60c'}\"]",
+   "evidence": {
+    "candidate": {
+     "champion-build-feed.json": "e3c152d3528324f7d44462ae140ec75a4c0f4cda78e6761a29087143539e7a16",
+     "augment-stats-feed.json": "80804590b1eec68b9f52b0bd64a0ce198953086cf5bbdc1b7cb591b3ffa3bc81"
+    },
+    "pinnedBy": [
+     "r3/fixed/sha256.txt",
+     "r3/identity/identity.json candidate.sha256"
+    ],
+    "inputs": {
+     "feed": "e3c152d3528324f7d44462ae140ec75a4c0f4cda78e6761a29087143539e7a16",
+     "augments": "17e675362dd5469ca24c253c3579d59279bd21bedf85a8679f5d59df1a2e3389",
+     "champions": "3485f4e5fed918109f6ca2af16bac7a7a7d0bd8564080b4d6c38e06dec308e9b",
+     "compiler": "52efa950e4c3082959c45f129af3a8d3bdfe9b261f43034bfe6f78532605b60c"
+    }
+   }
+  },
+  {
+   "n": 2,
+   "id": "no-network",
+   "status": "PASS",
+   "detail": "both compiles ran network-denied (the control connect got EPERM); they opened only their three inputs, the compiler and --out, imported no network module, made no socket or process",
+   "evidence": {
+    "compilerImports": [
+     "__future__",
+     "argparse",
+     "hashlib",
+     "json",
+     "math",
+     "pathlib",
+     "re",
+     "struct",
+     "sys"
+    ],
+    "sandbox": "(version 1)(allow default)(deny network*)",
+    "sandboxControl": {
+     "exit": 1,
+     "error": "PermissionError: [Errno 1] Operation not permitted"
+    },
+    "audit": {
+     "run1": {
+      "read": [
+       "aramgg_present.py",
+       "augments.json",
+       "champion-build-feed.json",
+       "champions.json"
+      ],
+      "wrote": [
+       "champion-augment-evidence.json",
+       "champion-augment-grades.json",
+       "presentation-report.json"
+      ],
+      "foreign": [],
+      "processOrNetwork": [],
+      "networkModules": [],
+      "modules": 33
+     },
+     "run2": {
+      "read": [
+       "aramgg_present.py",
+       "augments.json",
+       "champion-build-feed.json",
+       "champions.json"
+      ],
+      "wrote": [
+       "champion-augment-evidence.json",
+       "champion-augment-grades.json",
+       "presentation-report.json"
+      ],
+      "foreign": [],
+      "processOrNetwork": [],
+      "networkModules": [],
+      "modules": 28
+     }
+    },
+    "verifierSocketEvents": 0
+   }
+  },
+  {
+   "n": 3,
+   "id": "no-key-or-lane",
+   "status": "PASS",
+   "detail": "absent here, in every gate and in each compile's environment; every gate ran in a sandbox that refused its control an outside connect and a name lookup; the compiler names no environment API",
+   "evidence": {
+    "verifier": {
+     "ARAMGG_DATA_API_KEY": "absent",
+     "WASFUN_ARAMGG_LANE": "absent"
+    },
+    "compileEnvironment": [
+     "LC_ALL",
+     "PATH",
+     "PYTHONHASHSEED"
+    ],
+    "gates": {
+     "ARAMGG_DATA_API_KEY": "absent",
+     "WASFUN_ARAMGG_LANE": "absent"
+    },
+    "gatesSandbox": "(version 1)(allow default)(deny network*)(allow network-bind (local ip \"localhost:*\"))(allow network-inbound (local ip \"localhost:*\"))(allow network-outbound (remote ip \"localhost:*\"))",
+    "compilerReadsEnvironment": false
+   }
+  },
+  {
+   "n": 4,
+   "id": "every-active-champion",
+   "status": "PASS",
+   "detail": "173 of 173 roster champions have free and member output, in roster order; a champion is graded exactly when it has a graded row",
+   "evidence": {
+    "active": 173,
+    "graded": 173,
+    "unavailable": [],
+    "rosterSha256": "3485f4e5fed918109f6ca2af16bac7a7a7d0bd8564080b4d6c38e06dec308e9b"
+   }
+  },
+  {
+   "n": 5,
+   "id": "future-champion",
+   "status": "PASS",
+   "detail": "a 174th roster champion absent from the feed gets three empty groups and no evidence, nothing else moves; one present in the feed is graded with no code change",
+   "evidence": {
+    "unknownChampion": {
+     "slug": "zz-future-champion",
+     "id": "future-174",
+     "name": "Future Champion"
+    },
+    "gradedNewChampion": {
+     "slug": "zz-future-graded",
+     "id": "future-175",
+     "name": "Future Graded",
+     "rowsFrom": "aatrox"
+    },
+    "compilerChange": "none: the roster file is the only input changed"
+   }
+  },
+  {
+   "n": 6,
+   "id": "three-rarity-groups",
+   "status": "PASS",
+   "detail": "every champion has prismatic, gold and silver groups, orders 1..n, each augment of its group's catalog rarity",
+   "evidence": {
+    "columns": {
+     "gold:graded": 173,
+     "prismatic:graded": 173,
+     "silver:graded": 173
+    }
+   }
+  },
+  {
+   "n": 7,
+   "id": "grade-vocabulary",
+   "status": "PASS",
+   "detail": "every grade is S+, S, A, B or C",
+   "evidence": {
+    "free": {
+     "S+": 1339,
+     "S": 2896,
+     "A": 4276,
+     "B": 3609,
+     "C": 2092
+    },
+    "byRarity": {
+     "prismatic": {
+      "S+": 494,
+      "S": 1047,
+      "A": 1562,
+      "B": 1316,
+      "C": 760
+     },
+     "gold": {
+      "S+": 523,
+      "S": 1138,
+      "A": 1656,
+      "B": 1410,
+      "C": 817
+     },
+     "silver": {
+      "S+": 322,
+      "S": 711,
+      "A": 1058,
+      "B": 883,
+      "C": 515
+     }
+    }
+   }
+  },
+  {
+   "n": 8,
+   "id": "no-d-grade",
+   "status": "PASS",
+   "detail": "no D in either artifact, and the compiler's grade() gives only S+..C for every k <= n <= 400",
+   "evidence": {
+    "gradesProduced": [
+     "A",
+     "B",
+     "C",
+     "S",
+     "S+"
+    ]
+   }
+  },
+  {
+   "n": 9,
+   "id": "free-has-no-evidence",
+   "status": "PASS",
+   "detail": "the free artifact holds identity, rarity, grade and order only: no rate, Seen, wins, games, population, confidence or model value",
+   "evidence": {
+    "keys": {
+     "top": [
+      "champions",
+      "patch",
+      "schemaVersion"
+     ],
+     "graded": [
+      "champion",
+      "patch",
+      "rarities",
+      "status"
+     ],
+     "unavailable": [
+      "champion",
+      "patch",
+      "rarities",
+      "reason",
+      "status"
+     ],
+     "row": [
+      "augmentId",
+      "grade",
+      "order",
+      "slug"
+     ]
+    },
+    "numbersPublished": {
+     "order": 14212
+    },
+    "valueSources": "augmentId and slug from the catalog, grade from the five letters, order an integer rank; nothing else",
+    "recoverable": "per row only the rank of the posterior mean within its column: no rate, count, population or model value"
+   }
+  },
+  {
+   "n": 10,
+   "id": "member-evidence-denominator",
+   "status": "FAIL",
+   "detail": "a Seen value on an unknown population was shown",
+   "evidence": {
+    "rows": 14212,
+    "fields": [
+     "appearanceLabel",
+     "appearancePopulation",
+     "appearanceRate",
+     "games",
+     "grade",
+     "order",
+     "patch",
+     "population",
+     "rarity",
+     "winRate",
+     "wins"
+    ],
+    "feedAppearanceUnit": "unconfirmed",
+    "appearancePopulationsDeclared": [
+     "tencent/CN"
+    ],
+    "mutation": "aatrox's rows on an unknown appearance population: same grades, Seen withheld",
+    "label": "Seen: the feed states the appearance denominator is not defined by the provider, so it is never called PR"
+   }
+  },
+  {
+   "n": 11,
+   "id": "member-maps-to-free",
+   "status": "PASS",
+   "detail": "every one of 14212 member rows is a free row of the same champion and rarity, and every free row has one",
+   "evidence": {
+    "memberRows": 14212,
+    "freeRows": 14212
+   }
+  },
+  {
+   "n": 12,
+   "id": "grade-order-identical",
+   "status": "PASS",
+   "detail": "member grade and order equal the free row's; every grade is the exact Blom band of its order; the compiler's float grade() equals exact arithmetic for every k <= n <= 400",
+   "evidence": {
+    "exactCheckUpTo": 400
+   }
+  },
+  {
+   "n": 13,
+   "id": "champion-specific-only",
+   "status": "FAIL",
+   "detail": "identity-missing-in-feed: aatrox was not made unavailable; identity-missing-in-roster: aatrox was not made unavailable",
+   "evidence": {
+    "semantics": {
+     "status": "champion-specific",
+     "rowsEqualToGlobal": 7.0,
+     "rowsCompared": 20082.0,
+     "rowsWithRate": 20082.0,
+     "rowsNotPublished": 1562.0,
+     "labelsFromProvider": [
+      "champion-specific",
+      "not-published"
+     ]
+    },
+    "championPairPopulations": {
+     "aramgg-client-upload/WORLD": 20082.0
+    },
+    "mutations": {
+     "semantics global-copy / mixed": "refused",
+     "aatrox carrying ahri's identity": "unavailable",
+     "aatrox without a feed sourceSlug": "unavailable",
+     "aatrox without a roster id": "unavailable"
+    }
+   }
+  },
+  {
+   "n": 14,
+   "id": "no-global-copy",
+   "status": "FAIL",
+   "detail": "outcome-withheld: aatrox has no grade but status 'graded'",
+   "evidence": {
+    "graded rows equal to the global rate": 4,
+    "feedDeclaresEqual": 7,
+    "equalRows": [
+     [
+      "olaf",
+      "ARAM_InfernoTriggered"
+     ],
+     [
+      "renata",
+      "ARAM_SlapAround"
+     ],
+     [
+      "sett",
+      "DarkWind"
+     ],
+     [
+      "xayah",
+      "CritNCast"
+     ]
+    ],
+    "globalPopulations": [
+     "tencent/CN"
+    ],
+    "globalRowsWithCounts": 0,
+    "augmentsGradedForThreeOrMoreChampions": 186,
+    "constantAcrossChampions": 0
+   }
+  },
+  {
+   "n": 15,
+   "id": "no-cross-patch",
+   "status": "FAIL",
+   "detail": "older-patch: aatrox has no grade but status 'graded'; newer-patch: aatrox has no grade but status 'graded'",
+   "evidence": {
+    "feedPatch": "26.19",
+    "otherPatchesInSource": {
+     "26.17": 486,
+     "26.18": 4142
+    },
+    "offPatchExcluded": 4387
+   }
+  },
+  {
+   "n": 16,
+   "id": "no-unknown-population",
+   "status": "FAIL",
+   "detail": "population-unstated-region: aatrox has no grade but status 'graded'; population-no-region: aatrox has no grade but status 'graded'; population-blank-source: aatrox has no grade but status 'graded'; population-three-parts: aatrox has no grade but status 'graded'; population-not-a-string: aatrox has no grade but status 'graded'",
+   "evidence": {
+    "declared": [
+     "aramgg-client-upload/WORLD"
+    ],
+    "providerPopulations": [
+     "aramgg-client-upload/WORLD",
+     "iesdev/WORLD",
+     "tencent/CN"
+    ],
+    "mutations": [
+     "blank-source",
+     "control-character",
+     "fullwidth-letter",
+     "invented-source",
+     "lowercase-region",
+     "no-region",
+     "not-a-string",
+     "padded",
+     "three-parts",
+     "trailing-newline",
+     "undeclared-provider",
+     "unknown",
+     "unstated-region",
+     "unverified-source",
+     "declared-invented",
+     "missing",
+     "mixed"
+    ],
+    "refused": [
+     "no championAugmentWinRates declaration",
+     "no championAugments declaration"
+    ],
+    "invalidPopulationExcluded": 0
+   }
+  },
+  {
+   "n": 17,
+   "id": "no-malformed-patch",
+   "status": "FAIL",
+   "detail": "row-patch-newline: aatrox has no grade but status 'graded'; row-patch-trailing-space: aatrox has no grade but status 'graded'; row-patch-leading-space: aatrox has no grade but status 'graded'; row-patch-fullwidth: aatrox has no grade but status 'graded'; row-patch-trailing-dot: aatrox has no grade but status 'graded'",
+   "evidence": {
+    "rowPatchMutations": [
+     "empty",
+     "fullwidth",
+     "leading-space",
+     "newline",
+     "number",
+     "prefixed",
+     "trailing-dot",
+     "trailing-space",
+     "missing"
+    ],
+    "feedPatchMutations": "refused",
+    "invalidPatchExcluded": 63
+   }
+  },
+  {
+   "n": 18,
+   "id": "no-duplicate-identity",
+   "status": "PASS",
+   "detail": "no augment twice in a champion; the catalog's conflicting ids ['ARAM_RabbleRousing'] and every source duplicate are graded nowhere; a duplicated row is excluded",
+   "evidence": {
+    "catalogConflicts": [
+     "ARAM_RabbleRousing"
+    ],
+    "sourceDuplicates": 0,
+    "duplicateExcluded": 13
+   }
+  },
+  {
+   "n": 19,
+   "id": "determinism",
+   "status": "PASS",
+   "detail": "two fresh runs (3.11.15, seed 1; 3.9.6, seed 2) wrote identical bytes; reversed feed, rows, catalog and roster too",
+   "evidence": {
+    "digests": {
+     "first": {
+      "champion-augment-evidence.json": "7177988e53ec82e4b6d0f8e9c57ab1d5af93a207b27949b0093cbc45a0b755ea",
+      "champion-augment-grades.json": "c130f6acb40b15d4fe55d4b61f675f7349268cf0f7fadd7fcea3a5ffe0e15ade",
+      "presentation-report.json": "f0f6181eeb7f410f158694dccac2529f1ce421f4ae0d456db5453e1e08235674"
+     },
+     "second": {
+      "champion-augment-evidence.json": "7177988e53ec82e4b6d0f8e9c57ab1d5af93a207b27949b0093cbc45a0b755ea",
+      "champion-augment-grades.json": "c130f6acb40b15d4fe55d4b61f675f7349268cf0f7fadd7fcea3a5ffe0e15ade",
+      "presentation-report.json": "f0f6181eeb7f410f158694dccac2529f1ce421f4ae0d456db5453e1e08235674"
+     }
+    },
+    "interpreters": [
+     "3.11.15",
+     "3.9.6"
+    ],
+    "hashSeeds": [
+     "1",
+     "2"
+    ],
+    "shuffledInputsSameOutput": true
+   }
+  },
+  {
+   "n": 20,
+   "id": "reference-parity",
+   "status": "PASS",
+   "detail": "519/519 champion x rarity columns: exact order and grade match the reference with the catalog's conflicting ids removed; 14212/14212 posteriors bit-identical; against the catalog as given only the 13 columns holding ['ARAM_RabbleRousing'] differ",
+   "evidence": {
+    "reference": "buildChampionAugmentGrades at 98319211084f29d787480b4f9ea1e0f477f36082",
+    "referenceSha256": {
+     "dump": "57834ed7152dfc59cbbf9ffdc038599cf50c77e88c713795af252afc322c2f97",
+     "posteriors": "1fb1428d462b89d682db2085a54389889b1e7129e26838464406e61d4e3bdebb"
+    },
+    "columnsExact": 519,
+    "columns": 519,
+    "posteriorsBitIdentical": 14212,
+    "posteriors": 14212,
+    "againstCatalogAsGiven": {
+     "columnsDiffering": 13,
+     "allHoldAConflictId": true,
+     "conflictIds": [
+      "ARAM_RabbleRousing"
+     ]
+    },
+    "exactTies": [
+     "pyke/prismatic"
+    ],
+    "smallestPosteriorGap": 3.029499444013803e-06,
+    "smallestGapColumn": "rammus/silver"
+   }
+  },
+  {
+   "n": 21,
+   "id": "every-champion-passes",
+   "status": "FAIL",
+   "detail": "0 champions fail; per-champion checks not passing: [10, 13, 15, 16, 17]",
+   "evidence": {
+    "champions": 173,
+    "fullyGraded": 173,
+    "failing": {},
+    "perChampionChecks": [
+     4,
+     5,
+     6,
+     7,
+     9,
+     10,
+     11,
+     12,
+     13,
+     15,
+     16,
+     17,
+     18,
+     20
+    ]
+   }
+  },
+  {
+   "n": 22,
+   "id": "exclusions-reconcile",
+   "status": "PASS",
+   "detail": "21644 source rows = 14212 graded + 7432 excluded; every reason count and the graded set equal this verifier's own classification",
+   "evidence": {
+    "source": 21644,
+    "graded": 14212,
+    "excluded": 7432,
+    "byReason": {
+     "champion-not-in-roster": 0,
+     "champion-identity-mismatch": 0,
+     "unresolved-augment": 1193,
+     "duplicate-in-champion": 0,
+     "catalog-conflict": 13,
+     "not-in-catalog": 0,
+     "not-live": 277,
+     "rarity-mismatch": 0,
+     "no-outcome": 1499,
+     "invalid-outcome": 0,
+     "rate-not-reproduced": 0,
+     "invalid-patch": 63,
+     "off-patch": 4387,
+     "invalid-population": 0,
+     "mixed-population": 0,
+     "too-few-rows": 0
+    },
+    "byCategory": {
+     "off patch": 4387,
+     "missing wins/games": 1499,
+     "unresolved augment": 1193,
+     "non-live": 277,
+     "duplicate": 13,
+     "invalid population": 0,
+     "invalid patch": 63,
+     "other": 0
+    },
+    "rateToleranceUndecidable": 0
+   }
+  },
+  {
+   "n": 23,
+   "id": "no-hand-edit",
+   "status": "FAIL",
+   "detail": "presentation-report.json is not the compiler's output; tracked files modified: ['M', 'scripts/verify_aramgg_present.py']; /private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/dr/r2/neg/nc6-round1-compiler/wt/scripts/verify_aramgg_present.py is not HEAD's scripts/verify_aramgg_present.py",
+   "evidence": {
+    "head": "079302869ad2bcd1f13f26124131948c18f6f360",
+    "base": "d3c890ef5eb25fa674d6b710bccb4b9ab8ffc22e",
+    "added": [
+     "scripts/aramgg_present.py",
+     "scripts/fixtures/aramgg_present/augments.json",
+     "scripts/fixtures/aramgg_present/champions.json",
+     "scripts/fixtures/aramgg_present/fdlibm-vectors.json",
+     "scripts/fixtures/aramgg_present/feed.json",
+     "scripts/fixtures/aramgg_present/reference.json",
+     "scripts/test_aramgg_present.py",
+     "scripts/verify_aramgg_present.py"
+    ],
+    "artifactsEqualFreshCompile": false
+   }
+  },
+  {
+   "n": 24,
+   "id": "public-internal-boundary",
+   "status": "PASS",
+   "detail": "member evidence is untracked and outside public paths; the free artifact is identity and rank only; the public-bundle boundary script and public-data-boundary test pass; no --bundle given, so no committed file was scanned (the run after the reviews scans the committed bundle)",
+   "evidence": {
+    "memberArtifactTracked": [],
+    "artifactsDir": "outside the repository",
+    "bundleGiven": false,
+    "bundleFilesScanned": 0
+   }
+  },
+  {
+   "n": 25,
+   "id": "frozen-consumer-suite",
+   "status": "PASS",
+   "detail": "the frozen-consumer suite is green on this candidate at head (62 vitest, 103 unittest, none skipped), the same as base d3c890e",
+   "evidence": {
+    "base": {
+     "vitest": {
+      "files": 5,
+      "filesFailed": 0,
+      "tests": 62,
+      "passed": 62,
+      "failed": 0,
+      "skipped": 0,
+      "todo": 0,
+      "green": true
+     },
+     "python": {
+      "tests": 103,
+      "ok": true,
+      "notes": null
+     },
+     "rev": "d3c890ef5eb25fa674d6b710bccb4b9ab8ffc22e",
+     "exits": [
+      0,
+      0
+     ]
+    },
+    "head": {
+     "vitest": {
+      "files": 5,
+      "filesFailed": 0,
+      "tests": 62,
+      "passed": 62,
+      "failed": 0,
+      "skipped": 0,
+      "todo": 0,
+      "green": true
+     },
+     "python": {
+      "tests": 103,
+      "ok": true,
+      "notes": null
+     },
+     "rev": "fd2060e8b75468daa70d0c8b541f65191a436dc7",
+     "exits": [
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "n": 26,
+   "id": "repo-gates",
+   "status": "FAIL",
+   "detail": "code changed after the gates ran: ['scripts/aramgg_present.py', 'scripts/fixtures/aramgg_present/feed.json', 'scripts/test_aramgg_present.py', 'scripts/verify_aramgg_present.py']",
+   "evidence": {
+    "base": {
+     "rev": "d3c890ef5eb25fa674d6b710bccb4b9ab8ffc22e",
+     "vitest": {
+      "files": 96,
+      "filesFailed": 0,
+      "tests": 794,
+      "passed": 791,
+      "failed": 0,
+      "skipped": 3,
+      "todo": 0,
+      "green": true
+     },
+     "unittest": {
+      "tests": 615,
+      "ok": true,
+      "notes": "skipped=3"
+     },
+     "tscErrors": 11,
+     "exits": {
+      "vitest": 0,
+      "unittest": 0
+     }
+    },
+    "head": {
+     "rev": "fd2060e8b75468daa70d0c8b541f65191a436dc7",
+     "vitest": {
+      "files": 96,
+      "filesFailed": 0,
+      "tests": 794,
+      "passed": 791,
+      "failed": 0,
+      "skipped": 3,
+      "todo": 0,
+      "green": true
+     },
+     "unittest": {
+      "tests": 637,
+      "ok": true,
+      "notes": "skipped=3"
+     },
+     "tscErrors": 11,
+     "exits": {
+      "vitest": 0,
+      "unittest": 0
+     }
+    },
+    "head:lint": 0,
+    "head:build": 0,
+    "head:public-boundary": 0,
+    "head:rendered-html-lint": 0,
+    "head:model-pytest": 0,
+    "head:present-unittest-py311": 0,
+    "head:present-unittest-py39": 0,
+    "newPresentTests": 22,
+    "gatesHead": "fd2060e8b75468daa70d0c8b541f65191a436dc7",
+    "verifiedHead": "079302869ad2bcd1f13f26124131948c18f6f360",
+    "changedSinceGates": [
+     "scripts/aramgg_present.py",
+     "scripts/fixtures/aramgg_present/feed.json",
+     "scripts/test_aramgg_present.py",
+     "scripts/verify_aramgg_present.py"
+    ],
+    "nonzeroExits": [
+     "base:tsc",
+     "head:tsc"
+    ],
+    "tscExit": {
+     "base": 1,
+     "head": 1
+    },
+    "acceptedNonzero": {
+     "base:tsc": "pre-existing typecheck errors, identical at base and head; the brief requires 'No new typecheck errors'",
+     "head:tsc": "pre-existing typecheck errors, identical at base and head; the brief requires 'No new typecheck errors'"
+    }
+   }
+  },
+  {
+   "n": 27,
+   "id": "source-counts",
+   "status": "PASS",
+   "detail": "173 mapped champions, 21644 rows, 20082 measured win rates (all with wins/games that reproduce them), 1562 not published; patches and populations recount to the feed's declarations; release 16.19.2",
+   "evidence": {
+    "champions": 173,
+    "rows": 21644,
+    "measured": 20082,
+    "notPublished": 1562,
+    "withGames": 20082,
+    "measuredReproduced": 20082,
+    "globalRows": 211,
+    "patch": "26.19",
+    "dataVersion": "16.19.2",
+    "dataDate": "2026-09-26",
+    "fetchedAt": "2026-10-01T00:51:59.150601+00:00",
+    "winRatePatches": {
+     "26.19": 15382,
+     "26.18": 4142,
+     "26.17": 486,
+     "unstated": 72
+    },
+    "populations": {
+     "champions": {
+      "tencent/CN": 173.0
+     },
+     "championAugments": {
+      "tencent/CN": 21644.0
+     },
+     "championAugmentWinRates": {
+      "aramgg-client-upload/WORLD": 20082.0
+     }
+    },
+    "paidRun": "36798238905"
+   }
+  },
+  {
+   "n": 28,
+   "id": "refusals",
+   "status": "PASS",
+   "detail": "refused with exit 2 and nothing written: missing or null semantics, rows not a list, a row not an object, a key twice, NaN, a live catalog augment without a slug, a duplicate or empty roster",
+   "evidence": {}
+  },
+  {
+   "n": 29,
+   "id": "current-catalog",
+   "status": "PASS",
+   "detail": "production's current catalog and roster give byte-identical free and member artifacts",
+   "evidence": {
+    "augments": "c02bb3ff8dc777ce02eaa40bbfd5b541a073f1a0d10c9d916d1b616e7e106900",
+    "champions": "d9c68c1a4f6f7d02e1d5ec2c056302c1a47fa36f972bc2ea829924a2e13cf008"
+   }
+  }
+ ],
+ "blockers": [
+  {
+   "n": 1,
+   "id": "source-hash",
+   "status": "FAIL",
+   "detail": "differs: [\"report inputs {'feed': 'e3c152d3528324f7d44462ae140ec75a4c0f4cda78e6761a29087143539e7a16', 'augments': '17e675362dd5469ca24c253c3579d59279bd21bedf85a8679f5d59df1a2e3389', 'champions': '3485f4e5fed918109f6ca2af16bac7a7a7d0bd8564080b4d6c38e06dec308e9b', 'compiler': 'd02e2c525c97b2ae29e94d789180abec7e930c7005e2af504735168e0b996ad0'} are not the inputs given {'feed': 'e3c152d3528324f7d44462ae140ec75a4c0f4cda78e6761a29087143539e7a16', 'augments': '17e675362dd5469ca24c253c3579d59279bd21bedf85a8679f5d59df1a2e3389', 'champions': '3485f4e5fed918109f6ca2af16bac7a7a7d0bd8564080b4d6c38e06dec308e9b', 'compiler': '52efa950e4c3082959c45f129af3a8d3bdfe9b261f43034bfe6f78532605b60c'}\"]"
+  },
+  {
+   "n": 10,
+   "id": "member-evidence-denominator",
+   "status": "FAIL",
+   "detail": "a Seen value on an unknown population was shown"
+  },
+  {
+   "n": 13,
+   "id": "champion-specific-only",
+   "status": "FAIL",
+   "detail": "identity-missing-in-feed: aatrox was not made unavailable; identity-missing-in-roster: aatrox was not made unavailable"
+  },
+  {
+   "n": 14,
+   "id": "no-global-copy",
+   "status": "FAIL",
+   "detail": "outcome-withheld: aatrox has no grade but status 'graded'"
+  },
+  {
+   "n": 15,
+   "id": "no-cross-patch",
+   "status": "FAIL",
+   "detail": "older-patch: aatrox has no grade but status 'graded'; newer-patch: aatrox has no grade but status 'graded'"
+  },
+  {
+   "n": 16,
+   "id": "no-unknown-population",
+   "status": "FAIL",
+   "detail": "population-unstated-region: aatrox has no grade but status 'graded'; population-no-region: aatrox has no grade but status 'graded'; population-blank-source: aatrox has no grade but status 'graded'; population-three-parts: aatrox has no grade but status 'graded'; population-not-a-string: aatrox has no grade but status 'graded'"
+  },
+  {
+   "n": 17,
+   "id": "no-malformed-patch",
+   "status": "FAIL",
+   "detail": "row-patch-newline: aatrox has no grade but status 'graded'; row-patch-trailing-space: aatrox has no grade but status 'graded'; row-patch-leading-space: aatrox has no grade but status 'graded'; row-patch-fullwidth: aatrox has no grade but status 'graded'; row-patch-trailing-dot: aatrox has no grade but status 'graded'"
+  },
+  {
+   "n": 21,
+   "id": "every-champion-passes",
+   "status": "FAIL",
+   "detail": "0 champions fail; per-champion checks not passing: [10, 13, 15, 16, 17]"
+  },
+  {
+   "n": 23,
+   "id": "no-hand-edit",
+   "status": "FAIL",
+   "detail": "presentation-report.json is not the compiler's output; tracked files modified: ['M', 'scripts/verify_aramgg_present.py']; /private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/dr/r2/neg/nc6-round1-compiler/wt/scripts/verify_aramgg_present.py is not HEAD's scripts/verify_aramgg_present.py"
+  },
+  {
+   "n": 26,
+   "id": "repo-gates",
+   "status": "FAIL",
+   "detail": "code changed after the gates ran: ['scripts/aramgg_present.py', 'scripts/fixtures/aramgg_present/feed.json', 'scripts/test_aramgg_present.py', 'scripts/verify_aramgg_present.py']"
+  }
+ ]
+}

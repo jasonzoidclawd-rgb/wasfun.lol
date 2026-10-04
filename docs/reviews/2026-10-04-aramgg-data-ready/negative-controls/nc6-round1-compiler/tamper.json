@@ -1,0 +1,260 @@
+{
+ "tamper": "the verifier at fd2060e run in a checkout of 0793028, the compiler round 1 reviewed (population and identity rules that fail open); the artifacts are the frozen ones, which that compiler also produces",
+ "verdict": "FAIL",
+ "exit": 1,
+ "failedChecks": [
+  1,
+  10,
+  13,
+  14,
+  15,
+  16,
+  17,
+  21,
+  23,
+  26
+ ],
+ "expectedAtLeast": [
+  10,
+  13,
+  16
+ ],
+ "caught": true,
+ "verdictSha256": "6e31b03d7478799b759b0de0a60ccee27d4662a2bbf6190739179687a1054502",
+ "sideBySide": {
+  "champion": "aatrox",
+  "control": "ahri",
+  "cases": {
+   "population as-given": {
+    "old": {
+     "status": "graded",
+     "freeRows": 96,
+     "memberRows": 96
+    },
+    "new": {
+     "status": "graded",
+     "freeRows": 96,
+     "memberRows": 96
+    }
+   },
+   "population unstated-region": {
+    "old": {
+     "status": "graded",
+     "freeRows": 0,
+     "memberRows": 0
+    },
+    "new": {
+     "status": "unavailable",
+     "freeRows": 0,
+     "memberRows": 0
+    }
+   },
+   "population no-region": {
+    "old": {
+     "status": "graded",
+     "freeRows": 0,
+     "memberRows": 0
+    },
+    "new": {
+     "status": "unavailable",
+     "freeRows": 0,
+     "memberRows": 0
+    }
+   },
+   "population blank-source": {
+    "old": {
+     "status": "graded",
+     "freeRows": 0,
+     "memberRows": 0
+    },
+    "new": {
+     "status": "unavailable",
+     "freeRows": 0,
+     "memberRows": 0
+    }
+   },
+   "population three-parts": {
+    "old": {
+     "status": "graded",
+     "freeRows": 0,
+     "memberRows": 0
+    },
+    "new": {
+     "status": "unavailable",
+     "freeRows": 0,
+     "memberRows": 0
+    }
+   },
+   "population not-a-string": {
+    "old": {
+     "status": "graded",
+     "freeRows": 0,
+     "memberRows": 0
+    },
+    "new": {
+     "status": "unavailable",
+     "freeRows": 0,
+     "memberRows": 0
+    }
+   },
+   "population undeclared-provider": {
+    "old": {
+     "status": "graded",
+     "freeRows": 96,
+     "memberRows": 96
+    },
+    "new": {
+     "status": "unavailable",
+     "freeRows": 0,
+     "memberRows": 0
+    }
+   },
+   "population invented-source": {
+    "old": {
+     "status": "graded",
+     "freeRows": 96,
+     "memberRows": 96
+    },
+    "new": {
+     "status": "unavailable",
+     "freeRows": 0,
+     "memberRows": 0
+    }
+   },
+   "population unknown": {
+    "old": {
+     "status": "graded",
+     "freeRows": 96,
+     "memberRows": 96
+    },
+    "new": {
+     "status": "unavailable",
+     "freeRows": 0,
+     "memberRows": 0
+    }
+   },
+   "population unverified-source": {
+    "old": {
+     "status": "graded",
+     "freeRows": 96,
+     "memberRows": 96
+    },
+    "new": {
+     "status": "unavailable",
+     "freeRows": 0,
+     "memberRows": 0
+    }
+   },
+   "population control-character": {
+    "old": {
+     "status": "graded",
+     "freeRows": 96,
+     "memberRows": 96
+    },
+    "new": {
+     "status": "unavailable",
+     "freeRows": 0,
+     "memberRows": 0
+    }
+   },
+   "population trailing-newline": {
+    "old": {
+     "status": "graded",
+     "freeRows": 96,
+     "memberRows": 96
+    },
+    "new": {
+     "status": "unavailable",
+     "freeRows": 0,
+     "memberRows": 0
+    }
+   },
+   "population padded": {
+    "old": {
+     "status": "graded",
+     "freeRows": 96,
+     "memberRows": 96
+    },
+    "new": {
+     "status": "unavailable",
+     "freeRows": 0,
+     "memberRows": 0
+    }
+   },
+   "population lowercase-region": {
+    "old": {
+     "status": "graded",
+     "freeRows": 96,
+     "memberRows": 96
+    },
+    "new": {
+     "status": "unavailable",
+     "freeRows": 0,
+     "memberRows": 0
+    }
+   },
+   "population fullwidth-letter": {
+    "old": {
+     "status": "graded",
+     "freeRows": 96,
+     "memberRows": 96
+    },
+    "new": {
+     "status": "unavailable",
+     "freeRows": 0,
+     "memberRows": 0
+    }
+   },
+   "population declared-invented": {
+    "old": {
+     "status": "graded",
+     "freeRows": 96,
+     "memberRows": 96
+    },
+    "new": {
+     "status": "unavailable",
+     "freeRows": 0,
+     "memberRows": 0
+    }
+   },
+   "identity missing in feed": {
+    "old": {
+     "status": "graded",
+     "freeRows": 96,
+     "memberRows": 96
+    },
+    "new": {
+     "status": "unavailable",
+     "freeRows": 0,
+     "memberRows": 0
+    }
+   },
+   "identity missing in roster": {
+    "old": {
+     "status": "graded",
+     "freeRows": 96,
+     "memberRows": 96
+    },
+    "new": {
+     "status": "unavailable",
+     "freeRows": 0,
+     "memberRows": 0
+    }
+   }
+  },
+  "oldGradesWhatNewExcludes": [
+   "identity missing in feed",
+   "identity missing in roster",
+   "population control-character",
+   "population declared-invented",
+   "population fullwidth-letter",
+   "population invented-source",
+   "population lowercase-region",
+   "population padded",
+   "population trailing-newline",
+   "population undeclared-provider",
+   "population unknown",
+   "population unverified-source"
+  ]
+ }
+}

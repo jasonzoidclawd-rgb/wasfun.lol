@@ -1,0 +1,18 @@
+{
+ "tamper": "aatrox ARAM_ApexInventor: member wins + 1",
+ "verdict": "FAIL",
+ "exit": 1,
+ "failedChecks": [
+  5,
+  10,
+  21,
+  23
+ ],
+ "expectedAtLeast": [
+  10,
+  21,
+  23
+ ],
+ "caught": true,
+ "verdictSha256": "4783a4bdc44414e56d70253150741aa3b46d56f4b563d868c6a14382bb155ffb"
+}

@@ -1,0 +1,82 @@
+gate: head:frozen-consumer-vitest
+rev: fd2060e8b75468daa70d0c8b541f65191a436dc7
+dir: /Users/jason/Desktop/mayhem-oracle-worktrees/wasfun-aramgg-frozen-fix
+cmd: ARAMGG_CANDIDATE=/Users/jason/Desktop/mayhem-oracle-worktrees/wasfun-aramgg-frozen-fix/.frozen-fixed-r3 ./node_modules/.bin/vitest run src/lib/__tests__/aramgg-synergy-provenance.test.ts src/lib/__tests__/aramgg-pair-display.test.ts src/lib/__tests__/champion-page-ranked-wr.test.ts src/lib/__tests__/broadcast-augment-stats.test.ts src/lib/__tests__/champion-augment-pair-stats.test.ts --reporter=verbose
+sandbox: (version 1)(allow default)(deny network*)(allow network-bind (local ip "localhost:*"))(allow network-inbound (local ip "localhost:*"))(allow network-outbound (remote ip "localhost:*"))
+started: 2026-10-04 07:36:52 +0800 Asia/Taipei
+env ARAMGG_DATA_API_KEY: absent
+env WASFUN_ARAMGG_LANE: absent
+---
+
+ RUN  v4.1.5 /Users/jason/Desktop/mayhem-oracle-worktrees/wasfun-aramgg-frozen-fix
+
+ ✓ src/lib/__tests__/champion-augment-pair-stats.test.ts > champion augment pair stats truth boundary > exposes denominator-backed champion-specific WR and keeps appearance separate 2ms
+ ✓ src/lib/__tests__/champion-augment-pair-stats.test.ts > champion augment pair stats truth boundary > keeps unresolved provider rows without inventing an augment id 0ms
+ ✓ src/lib/__tests__/champion-augment-pair-stats.test.ts > champion augment pair stats truth boundary > does not expose a pair WR when feed semantics are not champion-specific 0ms
+ ✓ src/lib/__tests__/champion-augment-pair-stats.test.ts > champion augment pair stats truth boundary > fails closed when wins/games do not reproduce the provider WR 0ms
+ ✓ src/lib/__tests__/champion-augment-pair-stats.test.ts > champion augment pair stats truth boundary > requires a known champion and feed observation 0ms
+ ✓ src/lib/__tests__/broadcast-augment-stats.test.ts > augment stats > joins today's feed with the previous day's snapshot, and only then draws a 24H change 1ms
+ ✓ src/lib/__tests__/broadcast-augment-stats.test.ts > augment stats > draws no 24H change across a patch release even when the provider labels both days with the new patch 0ms
+ ✓ src/lib/__tests__/broadcast-augment-stats.test.ts > augment stats > draws no 24H change between two providers: their gap is not a day's move 0ms
+ ✓ src/lib/__tests__/broadcast-augment-stats.test.ts > augment stats > draws no 24H change across a patch boundary, and shows no rate for a row the source retired 0ms
+ ✓ src/lib/__tests__/broadcast-augment-stats.test.ts > augment stats > is gone entirely with the kill switch off 0ms
+ ✓ src/lib/__tests__/broadcast-augment-stats.test.ts > augment stats > reads the real feed with the switch on 2ms
+ ✓ src/lib/__tests__/broadcast-augment-stats.test.ts > synergy > is unavailable while champion rows copy the global rate 0ms
+ ✓ src/lib/__tests__/broadcast-augment-stats.test.ts > synergy > is unavailable unless the feed establishes champion-specific rates (mixed, unknown, missing) 0ms
+ ✓ src/lib/__tests__/broadcast-augment-stats.test.ts > synergy > is unavailable without game counts: nothing can be tested 0ms
+ ✓ src/lib/__tests__/broadcast-augment-stats.test.ts > synergy > is unavailable when no champion has a measured WR on the augment: no claim from no test 0ms
+ ✓ src/lib/__tests__/broadcast-augment-stats.test.ts > synergy > lists champions at least 2 points above and significant after correcting for every champion tested 0ms
+ ✓ src/lib/__tests__/broadcast-augment-stats.test.ts > synergy > says so for the live feed today (the provider's champion rows are global copies) 5ms
+ ✓ src/lib/__tests__/broadcast-augment-stats.test.ts > synergy statistics > does not turn noise into synergy when many champions are tested 1ms
+ ✓ src/lib/__tests__/broadcast-augment-stats.test.ts > synergy API > answers 503 with the kill switch off 2ms
+ ✓ src/lib/__tests__/broadcast-augment-stats.test.ts > synergy API > rejects malformed ids 0ms
+ ✓ src/lib/__tests__/broadcast-augment-stats.test.ts > synergy API > gives members the champions 1ms
+ ✓ src/lib/__tests__/broadcast-augment-stats.test.ts > synergy API > gives members each WR with the evidence behind it (frozen replay r1, Q16) 0ms
+ ✓ src/lib/__tests__/broadcast-augment-stats.test.ts > synergy API > gives everyone else only the count and a teaser that names no qualifying champion 1ms
+ ✓ src/lib/__tests__/broadcast-augment-stats.test.ts > synergy API > reports the full count even when more champions qualify than are shown 0ms
+ ✓ src/lib/__tests__/broadcast-augment-stats.test.ts > synergy API > varies the teaser numbers between requests, so they carry no signal 1ms
+ ✓ src/lib/__tests__/broadcast-augment-stats.test.ts > patch changes > names the kind from the notes' evidence 0ms
+ ✓ src/lib/__tests__/broadcast-augment-stats.test.ts > patch changes > splits before ⇒ after lines and keeps the field on both sides 0ms
+ ✓ src/lib/__tests__/broadcast-augment-stats.test.ts > patch changes > says 'update', not 'balance', when Riot's notes give no kind 0ms
+ ✓ src/lib/__tests__/broadcast-augment-stats.test.ts > patch changes > merges this patch's kind with the catalog's before/after lines 1ms
+ ✓ src/lib/__tests__/aramgg-pair-display.test.ts > a champion's augment WR is its own or none > shows Yasuo and Lux their own pair WRs, never the all-champion WR 1ms
+ ✓ src/lib/__tests__/aramgg-pair-display.test.ts > a champion's augment WR is its own or none > shows nothing, not the all-champion WR, when a champion-specific feed has no measured pair 0ms
+ ✓ src/lib/__tests__/aramgg-pair-display.test.ts > a champion's augment WR is its own or none > gives the all-champion WR, scoped global, while the feed's champion rows are not champion-specific 0ms
+ ✓ src/lib/__tests__/aramgg-pair-display.test.ts > a champion's augment WR is its own or none > decides on the feed's semantics, not on its provider 0ms
+ ✓ src/lib/__tests__/aramgg-pair-display.test.ts > a champion's augment WR is its own or none > shows nothing when the counts reproduce the WR only roughly: a rate is exact to half a unit in the last place published 0ms
+ ✓ src/lib/__tests__/aramgg-pair-display.test.ts > a champion's augment WR is its own or none > shows nothing when one champion lists an augment twice: which row is its own is unknown 0ms
+ ✓ src/lib/__tests__/aramgg-pair-display.test.ts > the pair accessor keeps what the WR measured > keeps wins, games and the outcome's population, patch, date, generation time and minimum games apart from the appearance population 0ms
+ ✓ src/lib/__tests__/aramgg-pair-display.test.ts > the pair accessor keeps what the WR measured > drops the outcome's provenance with the outcome when the WR is not the champion's own 0ms
+ ✓ src/lib/__tests__/aramgg-pair-display.test.ts > the pair accessor keeps what the WR measured > keeps appearance as Seen: never a pick rate 0ms
+ ✓ src/lib/__tests__/aramgg-pair-display.test.ts > over the frozen 16.19.2 candidate > gives Yasuo, Jinx, Lux, Leona and Yuumi their own pair WR on every augment measured on all five 58ms
+ ✓ src/lib/__tests__/aramgg-pair-display.test.ts > over the frozen 16.19.2 candidate > never gives an all-champion WR on any champion page 70ms
+ ✓ src/lib/__tests__/aramgg-synergy-provenance.test.ts > synergy compares like with like or not at all > makes no claim from a WORLD pair WR against a Tencent CN all-champion WR (the frozen blocker) 1ms
+ ✓ src/lib/__tests__/aramgg-synergy-provenance.test.ts > synergy compares like with like or not at all > makes no claim from another patch's pair WR 0ms
+ ✓ src/lib/__tests__/aramgg-synergy-provenance.test.ts > synergy compares like with like or not at all > never treats unknown provenance as equal 0ms
+ ✓ src/lib/__tests__/aramgg-synergy-provenance.test.ts > synergy compares like with like or not at all > never treats a population with an unstated part as known, even when both sides state the same one 0ms
+ ✓ src/lib/__tests__/aramgg-synergy-provenance.test.ts > synergy compares like with like or not at all > knows a population only as a stated source and a stated region: a missing, blank, extra or 'unstated' part is unknown 0ms
+ ✓ src/lib/__tests__/aramgg-synergy-provenance.test.ts > synergy compares like with like or not at all > knows a patch only as a patch: a blank, a sentinel or a malformed one is unknown, even when both sides state the same one 1ms
+ ✓ src/lib/__tests__/aramgg-synergy-provenance.test.ts > synergy compares like with like or not at all > makes no claim against a baseline without its own game count 0ms
+ ✓ src/lib/__tests__/aramgg-synergy-provenance.test.ts > synergy compares like with like or not at all > takes only a whole number of games, more than none, as the baseline's game count 0ms
+ ✓ src/lib/__tests__/aramgg-synergy-provenance.test.ts > synergy compares like with like or not at all > tests a comparable pair, and only comparable pairs, with the existing method 0ms
+ ✓ src/lib/__tests__/aramgg-synergy-provenance.test.ts > synergy compares like with like or not at all > keeps the evidence behind every WR it lists: counts that reproduce it, and what it measured 0ms
+ ✓ src/lib/__tests__/aramgg-synergy-provenance.test.ts > synergy compares like with like or not at all > tests no pair whose counts do not reproduce its WR 0ms
+ ✓ src/lib/__tests__/aramgg-synergy-provenance.test.ts > synergy compares like with like or not at all > tests no pair whose counts reproduce its WR only roughly: a rate is exact to half a unit in the last place published 0ms
+ ✓ src/lib/__tests__/aramgg-synergy-provenance.test.ts > the member synergy API makes no claim the consumer refuses > answers members that there is nothing to compare when both outcome patches are the same non-patch 2ms
+ ✓ src/lib/__tests__/aramgg-synergy-provenance.test.ts > the member synergy API makes no claim the consumer refuses > lists a comparable pair and refuses another patch's (controls) 0ms
+ ✓ src/lib/__tests__/aramgg-synergy-provenance.test.ts > the all-champion stat says what its WR measured > keeps the row's WR population, the feed's patch and date, and the row's own game count 0ms
+ ✓ src/lib/__tests__/aramgg-synergy-provenance.test.ts > over the frozen 16.19.2 candidate > lists no unsupported synergy: every measured pair is WORLD, every baseline Tencent CN 134ms
+ ✓ src/lib/__tests__/champion-page-ranked-wr.test.ts > the members' ranked list prints whose WR it is > yasuo 276ms
+ ✓ src/lib/__tests__/champion-page-ranked-wr.test.ts > the members' ranked list prints whose WR it is > jinx 31ms
+ ✓ src/lib/__tests__/champion-page-ranked-wr.test.ts > the members' ranked list prints whose WR it is > lux 33ms
+ ✓ src/lib/__tests__/champion-page-ranked-wr.test.ts > the members' ranked list prints whose WR it is > leona 30ms
+ ✓ src/lib/__tests__/champion-page-ranked-wr.test.ts > the members' ranked list prints whose WR it is > yuumi 31ms
+ ✓ src/lib/__tests__/champion-page-ranked-wr.test.ts > the members' ranked list prints whose WR it is > prints no WR, no oracle score and no score breakdown with the kill switch off 24ms
+
+ Test Files  5 passed (5)
+      Tests  62 passed (62)
+   Start at  07:36:52
+   Duration  596ms (transform 370ms, setup 0ms, import 408ms, tests 718ms, environment 0ms)
+
+---
+exit 0

@@ -1,0 +1,77 @@
+{
+ "nc1-free-grade-swap": {
+  "tamper": "aatrox prismatic: grades of ARAM_Goliath (order 4) and ARAM_HighRoller (order 5) swapped",
+  "verdict": "FAIL",
+  "exit": 1,
+  "failedChecks": [
+   5,
+   12,
+   20,
+   21,
+   23
+  ],
+  "expectedAtLeast": [
+   12,
+   20,
+   21,
+   23
+  ],
+  "caught": true,
+  "verdictSha256": "ac8551687d95d38ee7723ba495f034c77c7ed37cbb7c7df7cffe276daa6d2946"
+ },
+ "nc2-free-rate-injected": {
+  "tamper": "aatrox gold BurstingTeeth: winRate 55.5 added to the free row",
+  "verdict": "FAIL",
+  "exit": 1,
+  "failedChecks": [
+   5,
+   9,
+   21,
+   23,
+   24
+  ],
+  "expectedAtLeast": [
+   9,
+   21,
+   23,
+   24
+  ],
+  "caught": true,
+  "verdictSha256": "1bacebf3e03bfc06913bbac594d5f2ee2b9cdfaa40fa11b28d6373e7f87f7033"
+ },
+ "nc3-member-wins-plus-one": {
+  "tamper": "aatrox ARAM_ApexInventor: member wins + 1",
+  "verdict": "FAIL",
+  "exit": 1,
+  "failedChecks": [
+   5,
+   10,
+   21,
+   23
+  ],
+  "expectedAtLeast": [
+   10,
+   21,
+   23
+  ],
+  "caught": true,
+  "verdictSha256": "755c950a07059e417f6271169f1d561dab7e28ae67f71ec26dcd541b88acc082"
+ },
+ "nc4-candidate-one-byte": {
+  "tamper": "champion-build-feed.json: one space byte appended (the same JSON, another sha256)",
+  "verdict": "FAIL",
+  "exit": 1,
+  "failedChecks": [
+   1,
+   23,
+   25
+  ],
+  "expectedAtLeast": [
+   1,
+   23,
+   25
+  ],
+  "caught": true,
+  "verdictSha256": "b643f86296d03c8768b4a30796b9aef1d249d089e7f760494d50fab7e666a7b3"
+ }
+}

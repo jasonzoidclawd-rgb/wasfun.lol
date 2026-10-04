@@ -1,0 +1,89 @@
+{
+ "schemaVersion": 1,
+ "patch": "26.19",
+ "roster": {
+  "active": 173,
+  "graded": 173,
+  "unavailable": {},
+  "feedChampions": 173,
+  "feedChampionsNotInRoster": []
+ },
+ "columns": {
+  "total": 519,
+  "graded": 519,
+  "empty": {}
+ },
+ "rows": {
+  "source": 21644,
+  "graded": 14212,
+  "excluded": {
+   "champion-not-in-roster": 0,
+   "champion-identity-mismatch": 0,
+   "unresolved-augment": 1193,
+   "duplicate-in-champion": 0,
+   "catalog-conflict": 13,
+   "not-in-catalog": 0,
+   "not-live": 277,
+   "rarity-mismatch": 0,
+   "no-outcome": 1499,
+   "invalid-outcome": 0,
+   "rate-not-reproduced": 0,
+   "invalid-patch": 63,
+   "off-patch": 4387,
+   "invalid-population": 0,
+   "mixed-population": 0,
+   "too-few-rows": 0
+  },
+  "excludedByCategory": {
+   "off patch": 4387,
+   "missing wins/games": 1499,
+   "unresolved augment": 1193,
+   "non-live": 277,
+   "duplicate": 13,
+   "invalid population": 0,
+   "invalid patch": 63,
+   "other": 0
+  }
+ },
+ "grades": {
+  "all": {
+   "S+": 1339,
+   "S": 2896,
+   "A": 4276,
+   "B": 3609,
+   "C": 2092
+  },
+  "byRarity": {
+   "prismatic": {
+    "S+": 494,
+    "S": 1047,
+    "A": 1562,
+    "B": 1316,
+    "C": 760
+   },
+   "gold": {
+    "S+": 523,
+    "S": 1138,
+    "A": 1656,
+    "B": 1410,
+    "C": 817
+   },
+   "silver": {
+    "S+": 322,
+    "S": 711,
+    "A": 1058,
+    "B": 883,
+    "C": 515
+   }
+  }
+ },
+ "catalogConflicts": [
+  "ARAM_RabbleRousing"
+ ],
+ "inputs": {
+  "feed": "e3c152d3528324f7d44462ae140ec75a4c0f4cda78e6761a29087143539e7a16",
+  "augments": "17e675362dd5469ca24c253c3579d59279bd21bedf85a8679f5d59df1a2e3389",
+  "champions": "3485f4e5fed918109f6ca2af16bac7a7a7d0bd8564080b4d6c38e06dec308e9b",
+  "compiler": "d02e2c525c97b2ae29e94d789180abec7e930c7005e2af504735168e0b996ad0"
+ }
+}

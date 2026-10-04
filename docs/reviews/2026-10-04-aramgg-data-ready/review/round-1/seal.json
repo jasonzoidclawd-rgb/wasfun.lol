@@ -1,0 +1,47 @@
+{
+ "sealedAt": "2026-10-04 06:59:44 +0800",
+ "reviewer": "A",
+ "aExit": 0,
+ "aBundleIntactAfter": true,
+ "aBundleDigest": "1d526905e3e00014bdf06b95ba9f745e5e8fc8c92f92476973d45bd3c385cb03",
+ "files": {
+  "events.jsonl": {
+   "sha256": "b08daaebeb60449bd0451f030f7ed2060be69bb5d29ae97a32c8e2b5d678f7d0",
+   "bytes": 418397
+  },
+  "exit": {
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+   "bytes": 2
+  },
+  "launch.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "bytes": 0
+  },
+  "output.json": {
+   "sha256": "75a66328febd804b6fd8b86ceffc07a12398eb64156367fe8b2a6a7e6f922834",
+   "bytes": 11799
+  },
+  "run.json": {
+   "sha256": "78626ac07aaa4941a06e26f5998884d2cd72f0029573dbfbb63a2c930f13ff1c",
+   "bytes": 430
+  },
+  "stderr.txt": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "bytes": 0
+  }
+ },
+ "codexSessionFiles": {
+  "beforeA": 319,
+  "afterA": 319
+ },
+ "tmpFilesCreatedDuringA": [
+  "/private/tmp",
+  "/private/tmp/claude_usage.json"
+ ],
+ "mode": "0o0",
+ "listingAfterSeal": {
+  "exit": 1,
+  "stderr": "ls: /private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/dr/review/A: Permission denied"
+ },
+ "sealed": true
+}

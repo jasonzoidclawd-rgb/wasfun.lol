@@ -1,0 +1,1097 @@
+{
+ "file": "champion-augment-grades.json",
+ "sha256": "c130f6acb40b15d4fe55d4b61f675f7349268cf0f7fadd7fcea3a5ffe0e15ade",
+ "bytes": 1128661,
+ "preservedAt": "/Users/jason/wasfun-preservation/aramgg-data-ready-2026-10-04/artifacts/champion-augment-grades.json",
+ "schemaVersion": 1,
+ "patch": "26.19",
+ "schema": "{schemaVersion, patch, champions: [{champion, patch, status: graded|unavailable, rarities: {prismatic|gold|silver: [{augmentId, slug, grade, order}]}} (unavailable adds reason)]}",
+ "allowedFields": [
+  "champion",
+  "patch",
+  "status",
+  "reason",
+  "rarities",
+  "augmentId",
+  "slug",
+  "grade",
+  "order"
+ ],
+ "champions": 173,
+ "rows": 14212,
+ "statuses": {
+  "graded": 173
+ },
+ "grades": {
+  "all": {
+   "S+": 1339,
+   "S": 2896,
+   "A": 4276,
+   "B": 3609,
+   "C": 2092
+  },
+  "byRarity": {
+   "prismatic": {
+    "S+": 494,
+    "S": 1047,
+    "A": 1562,
+    "B": 1316,
+    "C": 760
+   },
+   "gold": {
+    "S+": 523,
+    "S": 1138,
+    "A": 1656,
+    "B": 1410,
+    "C": 817
+   },
+   "silver": {
+    "S+": 322,
+    "S": 711,
+    "A": 1058,
+    "B": 883,
+    "C": 515
+   }
+  }
+ },
+ "perChampion": {
+  "aatrox": {
+   "status": "graded",
+   "prismatic": 38,
+   "gold": 39,
+   "silver": 19
+  },
+  "ahri": {
+   "status": "graded",
+   "prismatic": 32,
+   "gold": 34,
+   "silver": 25
+  },
+  "akali": {
+   "status": "graded",
+   "prismatic": 28,
+   "gold": 29,
+   "silver": 17
+  },
+  "akshan": {
+   "status": "graded",
+   "prismatic": 18,
+   "gold": 21,
+   "silver": 18
+  },
+  "alistar": {
+   "status": "graded",
+   "prismatic": 37,
+   "gold": 40,
+   "silver": 28
+  },
+  "ambessa": {
+   "status": "graded",
+   "prismatic": 29,
+   "gold": 34,
+   "silver": 13
+  },
+  "amumu": {
+   "status": "graded",
+   "prismatic": 29,
+   "gold": 39,
+   "silver": 26
+  },
+  "anivia": {
+   "status": "graded",
+   "prismatic": 25,
+   "gold": 26,
+   "silver": 16
+  },
+  "annie": {
+   "status": "graded",
+   "prismatic": 20,
+   "gold": 26,
+   "silver": 18
+  },
+  "aphelios": {
+   "status": "graded",
+   "prismatic": 22,
+   "gold": 24,
+   "silver": 22
+  },
+  "ashe": {
+   "status": "graded",
+   "prismatic": 40,
+   "gold": 37,
+   "silver": 34
+  },
+  "aurelionsol": {
+   "status": "graded",
+   "prismatic": 35,
+   "gold": 25,
+   "silver": 16
+  },
+  "aurora": {
+   "status": "graded",
+   "prismatic": 35,
+   "gold": 34,
+   "silver": 25
+  },
+  "azir": {
+   "status": "graded",
+   "prismatic": 24,
+   "gold": 27,
+   "silver": 19
+  },
+  "bard": {
+   "status": "graded",
+   "prismatic": 9,
+   "gold": 16,
+   "silver": 11
+  },
+  "belveth": {
+   "status": "graded",
+   "prismatic": 29,
+   "gold": 41,
+   "silver": 19
+  },
+  "blitzcrank": {
+   "status": "graded",
+   "prismatic": 38,
+   "gold": 44,
+   "silver": 29
+  },
+  "brand": {
+   "status": "graded",
+   "prismatic": 39,
+   "gold": 32,
+   "silver": 25
+  },
+  "braum": {
+   "status": "graded",
+   "prismatic": 17,
+   "gold": 23,
+   "silver": 12
+  },
+  "briar": {
+   "status": "graded",
+   "prismatic": 29,
+   "gold": 37,
+   "silver": 18
+  },
+  "caitlyn": {
+   "status": "graded",
+   "prismatic": 32,
+   "gold": 30,
+   "silver": 24
+  },
+  "camille": {
+   "status": "graded",
+   "prismatic": 22,
+   "gold": 29,
+   "silver": 11
+  },
+  "cassiopeia": {
+   "status": "graded",
+   "prismatic": 18,
+   "gold": 23,
+   "silver": 15
+  },
+  "chogath": {
+   "status": "graded",
+   "prismatic": 42,
+   "gold": 43,
+   "silver": 29
+  },
+  "corki": {
+   "status": "graded",
+   "prismatic": 32,
+   "gold": 32,
+   "silver": 26
+  },
+  "darius": {
+   "status": "graded",
+   "prismatic": 40,
+   "gold": 43,
+   "silver": 25
+  },
+  "diana": {
+   "status": "graded",
+   "prismatic": 35,
+   "gold": 37,
+   "silver": 24
+  },
+  "draven": {
+   "status": "graded",
+   "prismatic": 28,
+   "gold": 25,
+   "silver": 19
+  },
+  "drmundo": {
+   "status": "graded",
+   "prismatic": 39,
+   "gold": 36,
+   "silver": 19
+  },
+  "ekko": {
+   "status": "graded",
+   "prismatic": 35,
+   "gold": 31,
+   "silver": 25
+  },
+  "elise": {
+   "status": "graded",
+   "prismatic": 14,
+   "gold": 16,
+   "silver": 10
+  },
+  "evelynn": {
+   "status": "graded",
+   "prismatic": 9,
+   "gold": 15,
+   "silver": 7
+  },
+  "ezreal": {
+   "status": "graded",
+   "prismatic": 40,
+   "gold": 36,
+   "silver": 28
+  },
+  "fiddlesticks": {
+   "status": "graded",
+   "prismatic": 31,
+   "gold": 44,
+   "silver": 24
+  },
+  "fiora": {
+   "status": "graded",
+   "prismatic": 34,
+   "gold": 39,
+   "silver": 21
+  },
+  "fizz": {
+   "status": "graded",
+   "prismatic": 35,
+   "gold": 37,
+   "silver": 22
+  },
+  "galio": {
+   "status": "graded",
+   "prismatic": 41,
+   "gold": 39,
+   "silver": 25
+  },
+  "gangplank": {
+   "status": "graded",
+   "prismatic": 31,
+   "gold": 30,
+   "silver": 20
+  },
+  "garen": {
+   "status": "graded",
+   "prismatic": 41,
+   "gold": 45,
+   "silver": 25
+  },
+  "gnar": {
+   "status": "graded",
+   "prismatic": 26,
+   "gold": 34,
+   "silver": 15
+  },
+  "gragas": {
+   "status": "graded",
+   "prismatic": 35,
+   "gold": 42,
+   "silver": 24
+  },
+  "graves": {
+   "status": "graded",
+   "prismatic": 42,
+   "gold": 33,
+   "silver": 25
+  },
+  "gwen": {
+   "status": "graded",
+   "prismatic": 34,
+   "gold": 34,
+   "silver": 16
+  },
+  "hecarim": {
+   "status": "graded",
+   "prismatic": 38,
+   "gold": 39,
+   "silver": 22
+  },
+  "heimerdinger": {
+   "status": "graded",
+   "prismatic": 27,
+   "gold": 26,
+   "silver": 14
+  },
+  "hwei": {
+   "status": "graded",
+   "prismatic": 28,
+   "gold": 27,
+   "silver": 15
+  },
+  "illaoi": {
+   "status": "graded",
+   "prismatic": 35,
+   "gold": 34,
+   "silver": 15
+  },
+  "irelia": {
+   "status": "graded",
+   "prismatic": 24,
+   "gold": 24,
+   "silver": 13
+  },
+  "ivern": {
+   "status": "graded",
+   "prismatic": 9,
+   "gold": 12,
+   "silver": 6
+  },
+  "janna": {
+   "status": "graded",
+   "prismatic": 22,
+   "gold": 23,
+   "silver": 14
+  },
+  "jarvaniv": {
+   "status": "graded",
+   "prismatic": 44,
+   "gold": 46,
+   "silver": 28
+  },
+  "jax": {
+   "status": "graded",
+   "prismatic": 37,
+   "gold": 42,
+   "silver": 24
+  },
+  "jayce": {
+   "status": "graded",
+   "prismatic": 30,
+   "gold": 33,
+   "silver": 22
+  },
+  "jhin": {
+   "status": "graded",
+   "prismatic": 31,
+   "gold": 29,
+   "silver": 23
+  },
+  "jinx": {
+   "status": "graded",
+   "prismatic": 30,
+   "gold": 28,
+   "silver": 20
+  },
+  "kaisa": {
+   "status": "graded",
+   "prismatic": 40,
+   "gold": 37,
+   "silver": 33
+  },
+  "kalista": {
+   "status": "graded",
+   "prismatic": 18,
+   "gold": 20,
+   "silver": 17
+  },
+  "karma": {
+   "status": "graded",
+   "prismatic": 29,
+   "gold": 33,
+   "silver": 20
+  },
+  "karthus": {
+   "status": "graded",
+   "prismatic": 31,
+   "gold": 31,
+   "silver": 22
+  },
+  "kassadin": {
+   "status": "graded",
+   "prismatic": 27,
+   "gold": 33,
+   "silver": 18
+  },
+  "katarina": {
+   "status": "graded",
+   "prismatic": 42,
+   "gold": 35,
+   "silver": 23
+  },
+  "kayle": {
+   "status": "graded",
+   "prismatic": 28,
+   "gold": 28,
+   "silver": 20
+  },
+  "kayn": {
+   "status": "graded",
+   "prismatic": 33,
+   "gold": 33,
+   "silver": 19
+  },
+  "kennen": {
+   "status": "graded",
+   "prismatic": 24,
+   "gold": 32,
+   "silver": 20
+  },
+  "khazix": {
+   "status": "graded",
+   "prismatic": 31,
+   "gold": 32,
+   "silver": 20
+  },
+  "kindred": {
+   "status": "graded",
+   "prismatic": 20,
+   "gold": 24,
+   "silver": 20
+  },
+  "kled": {
+   "status": "graded",
+   "prismatic": 9,
+   "gold": 15,
+   "silver": 7
+  },
+  "kogmaw": {
+   "status": "graded",
+   "prismatic": 33,
+   "gold": 30,
+   "silver": 25
+  },
+  "ksante": {
+   "status": "graded",
+   "prismatic": 20,
+   "gold": 26,
+   "silver": 13
+  },
+  "leblanc": {
+   "status": "graded",
+   "prismatic": 26,
+   "gold": 27,
+   "silver": 17
+  },
+  "leesin": {
+   "status": "graded",
+   "prismatic": 36,
+   "gold": 38,
+   "silver": 22
+  },
+  "leona": {
+   "status": "graded",
+   "prismatic": 25,
+   "gold": 32,
+   "silver": 16
+  },
+  "lillia": {
+   "status": "graded",
+   "prismatic": 39,
+   "gold": 34,
+   "silver": 23
+  },
+  "lissandra": {
+   "status": "graded",
+   "prismatic": 28,
+   "gold": 39,
+   "silver": 22
+  },
+  "locke": {
+   "status": "graded",
+   "prismatic": 27,
+   "gold": 26,
+   "silver": 19
+  },
+  "lucian": {
+   "status": "graded",
+   "prismatic": 42,
+   "gold": 35,
+   "silver": 31
+  },
+  "lulu": {
+   "status": "graded",
+   "prismatic": 15,
+   "gold": 22,
+   "silver": 13
+  },
+  "lux": {
+   "status": "graded",
+   "prismatic": 33,
+   "gold": 28,
+   "silver": 23
+  },
+  "malphite": {
+   "status": "graded",
+   "prismatic": 44,
+   "gold": 45,
+   "silver": 30
+  },
+  "malzahar": {
+   "status": "graded",
+   "prismatic": 29,
+   "gold": 26,
+   "silver": 17
+  },
+  "maokai": {
+   "status": "graded",
+   "prismatic": 42,
+   "gold": 42,
+   "silver": 27
+  },
+  "masteryi": {
+   "status": "graded",
+   "prismatic": 37,
+   "gold": 43,
+   "silver": 29
+  },
+  "mel": {
+   "status": "graded",
+   "prismatic": 33,
+   "gold": 29,
+   "silver": 19
+  },
+  "milio": {
+   "status": "graded",
+   "prismatic": 20,
+   "gold": 23,
+   "silver": 14
+  },
+  "missfortune": {
+   "status": "graded",
+   "prismatic": 41,
+   "gold": 39,
+   "silver": 33
+  },
+  "monkeyking": {
+   "status": "graded",
+   "prismatic": 36,
+   "gold": 39,
+   "silver": 22
+  },
+  "mordekaiser": {
+   "status": "graded",
+   "prismatic": 45,
+   "gold": 44,
+   "silver": 26
+  },
+  "morgana": {
+   "status": "graded",
+   "prismatic": 38,
+   "gold": 36,
+   "silver": 21
+  },
+  "naafiri": {
+   "status": "graded",
+   "prismatic": 24,
+   "gold": 25,
+   "silver": 17
+  },
+  "nami": {
+   "status": "graded",
+   "prismatic": 22,
+   "gold": 23,
+   "silver": 16
+  },
+  "nasus": {
+   "status": "graded",
+   "prismatic": 41,
+   "gold": 46,
+   "silver": 29
+  },
+  "nautilus": {
+   "status": "graded",
+   "prismatic": 40,
+   "gold": 38,
+   "silver": 24
+  },
+  "neeko": {
+   "status": "graded",
+   "prismatic": 24,
+   "gold": 29,
+   "silver": 19
+  },
+  "nidalee": {
+   "status": "graded",
+   "prismatic": 35,
+   "gold": 39,
+   "silver": 22
+  },
+  "nilah": {
+   "status": "graded",
+   "prismatic": 10,
+   "gold": 14,
+   "silver": 9
+  },
+  "nocturne": {
+   "status": "graded",
+   "prismatic": 29,
+   "gold": 40,
+   "silver": 20
+  },
+  "nunu": {
+   "status": "graded",
+   "prismatic": 28,
+   "gold": 39,
+   "silver": 20
+  },
+  "olaf": {
+   "status": "graded",
+   "prismatic": 21,
+   "gold": 25,
+   "silver": 11
+  },
+  "orianna": {
+   "status": "graded",
+   "prismatic": 30,
+   "gold": 29,
+   "silver": 20
+  },
+  "ornn": {
+   "status": "graded",
+   "prismatic": 30,
+   "gold": 34,
+   "silver": 21
+  },
+  "pantheon": {
+   "status": "graded",
+   "prismatic": 34,
+   "gold": 43,
+   "silver": 24
+  },
+  "poppy": {
+   "status": "graded",
+   "prismatic": 27,
+   "gold": 35,
+   "silver": 18
+  },
+  "pyke": {
+   "status": "graded",
+   "prismatic": 33,
+   "gold": 37,
+   "silver": 21
+  },
+  "qiyana": {
+   "status": "graded",
+   "prismatic": 24,
+   "gold": 27,
+   "silver": 18
+  },
+  "quinn": {
+   "status": "graded",
+   "prismatic": 20,
+   "gold": 23,
+   "silver": 17
+  },
+  "rakan": {
+   "status": "graded",
+   "prismatic": 15,
+   "gold": 23,
+   "silver": 14
+  },
+  "rammus": {
+   "status": "graded",
+   "prismatic": 14,
+   "gold": 25,
+   "silver": 12
+  },
+  "reksai": {
+   "status": "graded",
+   "prismatic": 6,
+   "gold": 13,
+   "silver": 7
+  },
+  "rell": {
+   "status": "graded",
+   "prismatic": 28,
+   "gold": 30,
+   "silver": 19
+  },
+  "renata": {
+   "status": "graded",
+   "prismatic": 23,
+   "gold": 32,
+   "silver": 18
+  },
+  "renekton": {
+   "status": "graded",
+   "prismatic": 26,
+   "gold": 35,
+   "silver": 15
+  },
+  "rengar": {
+   "status": "graded",
+   "prismatic": 35,
+   "gold": 40,
+   "silver": 20
+  },
+  "riven": {
+   "status": "graded",
+   "prismatic": 28,
+   "gold": 32,
+   "silver": 16
+  },
+  "rumble": {
+   "status": "graded",
+   "prismatic": 33,
+   "gold": 36,
+   "silver": 22
+  },
+  "ryze": {
+   "status": "graded",
+   "prismatic": 30,
+   "gold": 33,
+   "silver": 17
+  },
+  "samira": {
+   "status": "graded",
+   "prismatic": 25,
+   "gold": 31,
+   "silver": 20
+  },
+  "sejuani": {
+   "status": "graded",
+   "prismatic": 29,
+   "gold": 30,
+   "silver": 18
+  },
+  "senna": {
+   "status": "graded",
+   "prismatic": 38,
+   "gold": 39,
+   "silver": 22
+  },
+  "seraphine": {
+   "status": "graded",
+   "prismatic": 38,
+   "gold": 34,
+   "silver": 22
+  },
+  "sett": {
+   "status": "graded",
+   "prismatic": 42,
+   "gold": 44,
+   "silver": 25
+  },
+  "shaco": {
+   "status": "graded",
+   "prismatic": 40,
+   "gold": 41,
+   "silver": 28
+  },
+  "shen": {
+   "status": "graded",
+   "prismatic": 35,
+   "gold": 40,
+   "silver": 20
+  },
+  "shyvana": {
+   "status": "graded",
+   "prismatic": 35,
+   "gold": 44,
+   "silver": 28
+  },
+  "singed": {
+   "status": "graded",
+   "prismatic": 42,
+   "gold": 40,
+   "silver": 25
+  },
+  "sion": {
+   "status": "graded",
+   "prismatic": 38,
+   "gold": 37,
+   "silver": 25
+  },
+  "sivir": {
+   "status": "graded",
+   "prismatic": 25,
+   "gold": 29,
+   "silver": 18
+  },
+  "skarner": {
+   "status": "graded",
+   "prismatic": 21,
+   "gold": 27,
+   "silver": 17
+  },
+  "smolder": {
+   "status": "graded",
+   "prismatic": 35,
+   "gold": 32,
+   "silver": 22
+  },
+  "sona": {
+   "status": "graded",
+   "prismatic": 22,
+   "gold": 27,
+   "silver": 14
+  },
+  "soraka": {
+   "status": "graded",
+   "prismatic": 23,
+   "gold": 28,
+   "silver": 15
+  },
+  "swain": {
+   "status": "graded",
+   "prismatic": 43,
+   "gold": 41,
+   "silver": 26
+  },
+  "sylas": {
+   "status": "graded",
+   "prismatic": 37,
+   "gold": 44,
+   "silver": 28
+  },
+  "syndra": {
+   "status": "graded",
+   "prismatic": 28,
+   "gold": 27,
+   "silver": 19
+  },
+  "tahmkench": {
+   "status": "graded",
+   "prismatic": 40,
+   "gold": 39,
+   "silver": 28
+  },
+  "taliyah": {
+   "status": "graded",
+   "prismatic": 18,
+   "gold": 23,
+   "silver": 16
+  },
+  "talon": {
+   "status": "graded",
+   "prismatic": 28,
+   "gold": 27,
+   "silver": 16
+  },
+  "taric": {
+   "status": "graded",
+   "prismatic": 10,
+   "gold": 19,
+   "silver": 9
+  },
+  "teemo": {
+   "status": "graded",
+   "prismatic": 40,
+   "gold": 34,
+   "silver": 25
+  },
+  "thresh": {
+   "status": "graded",
+   "prismatic": 32,
+   "gold": 36,
+   "silver": 28
+  },
+  "tristana": {
+   "status": "graded",
+   "prismatic": 25,
+   "gold": 29,
+   "silver": 20
+  },
+  "trundle": {
+   "status": "graded",
+   "prismatic": 50,
+   "gold": 43,
+   "silver": 31
+  },
+  "tryndamere": {
+   "status": "graded",
+   "prismatic": 36,
+   "gold": 39,
+   "silver": 21
+  },
+  "twistedfate": {
+   "status": "graded",
+   "prismatic": 34,
+   "gold": 37,
+   "silver": 26
+  },
+  "twitch": {
+   "status": "graded",
+   "prismatic": 36,
+   "gold": 30,
+   "silver": 25
+  },
+  "udyr": {
+   "status": "graded",
+   "prismatic": 41,
+   "gold": 48,
+   "silver": 32
+  },
+  "urgot": {
+   "status": "graded",
+   "prismatic": 26,
+   "gold": 34,
+   "silver": 15
+  },
+  "varus": {
+   "status": "graded",
+   "prismatic": 34,
+   "gold": 34,
+   "silver": 25
+  },
+  "vayne": {
+   "status": "graded",
+   "prismatic": 29,
+   "gold": 30,
+   "silver": 24
+  },
+  "veigar": {
+   "status": "graded",
+   "prismatic": 30,
+   "gold": 26,
+   "silver": 18
+  },
+  "velkoz": {
+   "status": "graded",
+   "prismatic": 26,
+   "gold": 26,
+   "silver": 18
+  },
+  "vex": {
+   "status": "graded",
+   "prismatic": 17,
+   "gold": 24,
+   "silver": 18
+  },
+  "vi": {
+   "status": "graded",
+   "prismatic": 31,
+   "gold": 40,
+   "silver": 20
+  },
+  "viego": {
+   "status": "graded",
+   "prismatic": 34,
+   "gold": 34,
+   "silver": 22
+  },
+  "viktor": {
+   "status": "graded",
+   "prismatic": 27,
+   "gold": 26,
+   "silver": 17
+  },
+  "vladimir": {
+   "status": "graded",
+   "prismatic": 37,
+   "gold": 36,
+   "silver": 25
+  },
+  "volibear": {
+   "status": "graded",
+   "prismatic": 37,
+   "gold": 41,
+   "silver": 24
+  },
+  "warwick": {
+   "status": "graded",
+   "prismatic": 23,
+   "gold": 30,
+   "silver": 14
+  },
+  "xayah": {
+   "status": "graded",
+   "prismatic": 26,
+   "gold": 29,
+   "silver": 21
+  },
+  "xerath": {
+   "status": "graded",
+   "prismatic": 24,
+   "gold": 25,
+   "silver": 17
+  },
+  "xinzhao": {
+   "status": "graded",
+   "prismatic": 44,
+   "gold": 47,
+   "silver": 28
+  },
+  "yasuo": {
+   "status": "graded",
+   "prismatic": 43,
+   "gold": 33,
+   "silver": 25
+  },
+  "yone": {
+   "status": "graded",
+   "prismatic": 42,
+   "gold": 34,
+   "silver": 22
+  },
+  "yorick": {
+   "status": "graded",
+   "prismatic": 5,
+   "gold": 14,
+   "silver": 4
+  },
+  "yunara": {
+   "status": "graded",
+   "prismatic": 27,
+   "gold": 25,
+   "silver": 21
+  },
+  "yuumi": {
+   "status": "graded",
+   "prismatic": 21,
+   "gold": 22,
+   "silver": 14
+  },
+  "zaahen": {
+   "status": "graded",
+   "prismatic": 34,
+   "gold": 42,
+   "silver": 17
+  },
+  "zac": {
+   "status": "graded",
+   "prismatic": 22,
+   "gold": 27,
+   "silver": 12
+  },
+  "zed": {
+   "status": "graded",
+   "prismatic": 37,
+   "gold": 30,
+   "silver": 21
+  },
+  "zeri": {
+   "status": "graded",
+   "prismatic": 22,
+   "gold": 25,
+   "silver": 21
+  },
+  "ziggs": {
+   "status": "graded",
+   "prismatic": 26,
+   "gold": 27,
+   "silver": 16
+  },
+  "zilean": {
+   "status": "graded",
+   "prismatic": 25,
+   "gold": 25,
+   "silver": 15
+  },
+  "zoe": {
+   "status": "graded",
+   "prismatic": 22,
+   "gold": 26,
+   "silver": 18
+  },
+  "zyra": {
+   "status": "graded",
+   "prismatic": 27,
+   "gold": 28,
+   "silver": 16
+  }
+ }
+}

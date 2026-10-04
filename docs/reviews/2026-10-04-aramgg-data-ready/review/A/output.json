@@ -1,0 +1,149 @@
+{
+  "verdict": "PASS",
+  "bundleDigest": "7df6d4808695144c1a59c0241c46a3d35bb3aa54a6c7af09ab925df9e0a16620",
+  "manifestVerified": true,
+  "reproduced": {
+    "ran": true,
+    "freeSha256": "c130f6acb40b15d4fe55d4b61f675f7349268cf0f7fadd7fcea3a5ffe0e15ade",
+    "memberSha256": "7177988e53ec82e4b6d0f8e9c57ab1d5af93a207b27949b0093cbc45a0b755ea",
+    "reportSha256": "a92988a42786d3303240772f02a0e66e7a99de1748f205b1102b462cec85cb65",
+    "identical": true
+  },
+  "answers": [
+    {
+      "n": 1,
+      "status": "SATISFIED",
+      "answer": "Every graded and member row matches exactly one measured row belonging to that champion, whose source identity matches the canonical roster.",
+      "evidence": "Ran /usr/bin/python3 -B scratch/independent_audit.py: verified all 14,212 published rows, their source evidence and champion identities. Compiler: repo/scripts/aramgg_present.py:415 and :444."
+    },
+    {
+      "n": 2,
+      "status": "SATISFIED",
+      "answer": "Within the pinned-input workflow, global-copy data cannot substitute for champion measurements. Global-copy and mixed semantics are refused; the compiler never reads the global feed or falls back to its rates.",
+      "evidence": "Compiler :379-381; verifier checks 13–14; passing compiler refusal tests. Independent audit found seven rounded-rate coincidences in raw measurements, four graded, each backed by its own champion wins/games; global rows have no counts."
+    },
+    {
+      "n": 3,
+      "status": "SATISFIED",
+      "answer": "All published win rates reproduce from positive whole games and whole wins satisfying 0 ≤ wins ≤ games, within the specified rounding tolerance.",
+      "evidence": "scratch/independent-audit.json: exact rational arithmetic verified all 20,082 measured source rows, including every one of the 14,212 member rows."
+    },
+    {
+      "n": 4,
+      "status": "SATISFIED",
+      "answer": "Published outcomes all carry patch 26.19 and the documented, declared population aramgg-client-upload/WORLD. Unprovable patch or population rows are excluded; mixed-population columns grade nothing.",
+      "evidence": "Independent source classification matched every report exclusion and published row. Compiler :363-368 and :438-443; verifier checks 15–17 exercise malformed, unknown, undeclared and mixed provenance."
+    },
+    {
+      "n": 5,
+      "status": "SATISFIED",
+      "answer": "No historical data or fabricated observations are used. The normal prior is fitted from each eligible current-patch column and is never published as measured evidence.",
+      "evidence": "Compiler :231-276 and :452-459. The only data inputs are the frozen candidate, catalog and roster; all member measurements independently match candidate fields."
+    },
+    {
+      "n": 6,
+      "status": "SATISFIED",
+      "answer": "All three artifacts reproduce byte-for-byte from the frozen candidate with the committed compiler.",
+      "evidence": "Ran /usr/bin/python3 -B repo/scripts/aramgg_present.py --feed candidate/champion-build-feed.json --augments repo/public/data/augments.json --champions repo/public/data/champions.json --out scratch/reproduced. All three hashes equal artifacts/."
+    },
+    {
+      "n": 7,
+      "status": "SATISFIED",
+      "answer": "All 519 columns exactly match the reference order and grades after applying the required catalog-conflict exclusion. The unfiltered reference has 14,225 rows; excluding 13 ambiguous rows produces 14,212 and affects exactly their 13 columns.",
+      "evidence": "Read reference sources and both harnesses. Independent audit compared all 519 columns and recomputed normal-posterior ranking; maximum posterior difference was 1.7763568394002505e-15. Verifier check 20 records 14,212/14,212 bit-identical posteriors. The sole conflict is ARAM_RabbleRousing."
+    },
+    {
+      "n": 8,
+      "status": "SATISFIED",
+      "answer": "Published bytes are deterministic across tested interpreters, hash seeds and input order. Reordered input bytes change only the report's raw-input hashes, as expected.",
+      "evidence": "Verifier check 19 records identical three-file hashes on Python 3.11.15/3.9.6 with seeds 1/2. Independently compiled shuffled inputs with seed 917: free/member bytes unchanged and report equal except input hashes; scratch/variant-comparison.json. All 22 compiler unit tests passed locally."
+    },
+    {
+      "n": 9,
+      "status": "SATISFIED",
+      "answer": "The compiler enumerates the canonical roster dynamically; 173 is not hardcoded into output generation.",
+      "evidence": "Compiler roster() :333-341 and enumeration :395-407. Independent audit verified exactly the roster's 173 unique champions in both artifacts."
+    },
+    {
+      "n": 10,
+      "status": "SATISFIED",
+      "answer": "A future champion works without code changes, including honest empty output when measurements are absent.",
+      "evidence": "Independently compiled the full roster plus champion #174: 174 free/member entries, three empty rarity groups, status unavailable, empty member rows, and all original champions unchanged. scratch/variant-comparison.json; passing unit test also covers a new champion with measured synthetic rows."
+    },
+    {
+      "n": 11,
+      "status": "SATISFIED",
+      "answer": "The free artifact contains only public identity, patch, rarity, grade, integer order and schema/availability metadata.",
+      "evidence": "Independent audit enforced exact key allowlists and canonical identity values across every free row. No rates, counts, populations, confidence values, model floats or member evidence occur."
+    },
+    {
+      "n": 12,
+      "status": "SATISFIED",
+      "answer": "The free artifact supplies no channel for recovering member measurements beyond the permitted ranking information. Letters add only a deterministic band of rank and column length.",
+      "evidence": "Compiler grade() :286-289 and free-row construction :449. Independent schema/value audit verified that all numeric row values are integer ranks and identities come from the canonical catalog."
+    },
+    {
+      "n": 13,
+      "status": "SATISFIED",
+      "answer": "Member evidence joins exactly to the free champion, augment, rarity, grade and order, with no missing or extra rows.",
+      "evidence": "scratch/independent_audit.py verified identical augment sets and matching rarity/grade/order for all 14,212 free/member rows; verifier checks 11–12 agree."
+    },
+    {
+      "n": 14,
+      "status": "SATISFIED",
+      "answer": "Every appearance figure is labelled Seen. The member metadata explicitly says its denominator is undefined and it is not a pick rate; appearance population remains separate from outcome population.",
+      "evidence": "Independent audit checked all 14,212 appearance labels, values and populations. artifacts/champion-augment-evidence.json appearance metadata; compiler :450-458 and :490-492; verifier check 10."
+    },
+    {
+      "n": 15,
+      "status": "SATISFIED",
+      "answer": "Every source row is accounted for exactly once: 21,644 = 14,212 graded + 7,432 excluded.",
+      "evidence": "Independent classification matches presentation-report.json: unresolved augment 1,193; catalog conflict 13; non-live 277; missing outcome 1,499; invalid patch 63; off-patch 4,387. Per-row reasons are recorded in scratch/independent-exclusions.jsonl."
+    },
+    {
+      "n": 16,
+      "status": "SATISFIED",
+      "answer": "All older and other off-patch rows are excluded.",
+      "evidence": "Independent audit verified exclusion of all 4,628 raw older-patch rows: 4,142 on 26.18 and 486 on 26.17. Of these, 4,387 receive off-patch as their first reason; 241 fail earlier checks. Verifier check 15 also tests older and newer patches."
+    },
+    {
+      "n": 17,
+      "status": "SATISFIED",
+      "answer": "Malformed, unknown or undeclared outcome populations cannot reach graded data. Feed declaration alone cannot legitimize an invented population.",
+      "evidence": "Compiler known_population() :201-205 requires exact membership in both documented and declared sets. Verifier check 16 tests invented, padded, case-changed, control-character and other invalid populations; nc6 rejects the earlier permissive compiler. Local population unit tests pass."
+    },
+    {
+      "n": 18,
+      "status": "SATISFIED",
+      "answer": "Malformed patches cannot reach graded data. Feed and row patches require a complete ASCII-format match, and row patch must equal feed patch.",
+      "evidence": "Compiler is_patch() :197-198 and classify() :363-366. Independent audit found no malformed published patch; 63 rows receive invalid-patch exclusion. Verifier check 17 and passing unit tests cover malformed forms."
+    },
+    {
+      "n": 19,
+      "status": "SATISFIED",
+      "answer": "Candidate, compiler, catalog, roster and artifact hashes are frozen and reproducible.",
+      "evidence": "MANIFEST.sha256 verified before execution and again afterward: all 1,375 files unchanged. Candidate SHA-256 e3c152d3528324f7d44462ae140ec75a4c0f4cda78e6761a29087143539e7a16 matches both r3 pins. Compiler SHA-256 d02e2c525c97b2ae29e94d789180abec7e930c7005e2af504735168e0b996ad0 matches the report; artifact hashes appear in reproduced."
+    },
+    {
+      "n": 20,
+      "status": "SATISFIED",
+      "answer": "The champion surface can consume the frozen JSON artifacts without another paid request.",
+      "evidence": "Compiler has only local-file inputs and no network or environment access. Current-catalog recompilation independently produced identical free/member bytes. scratch/gate-audit.json verifies all 18 gate logs: key/lane absent and external network denied. Required gates pass; the 11 TypeScript errors are identical at base/head, and existing test names/counts are preserved. All six recorded negative controls fail as expected."
+    }
+  ],
+  "blockers": [],
+  "risks": [
+    {
+      "title": "Existing typecheck debt",
+      "detail": "The standalone typecheck remains red on 11 identical pre-existing errors. This meets the brief's no-new-errors rule; correcting them is outside this review's scope.",
+      "severity": "low"
+    },
+    {
+      "title": "Posterior-dump coverage guard",
+      "detail": "Verifier check 20 trusts the posterior dump's declared column count rather than explicitly checking its complete column-key set. The independent audit confirmed actual coverage of all 519 columns in this frozen dump, so this does not block these artifacts.",
+      "severity": "low"
+    }
+  ],
+  "questions": [],
+  "summary": "All 20 requirements are satisfied. The artifacts are frozen, byte-reproducible and ready to integrate: 173 champions, 519 exact reference columns, 14,212 graded rows and 7,432 reconciled exclusions. Required gates meet the brief. The verifier was reviewed from its code and frozen outputs rather than rerun in this sandbox; independent audits confirmed the material data claims."
+}

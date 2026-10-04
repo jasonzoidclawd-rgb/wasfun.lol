@@ -1,0 +1,24 @@
+{
+ "detail": "519/519 champion x rarity columns: exact order and grade match the reference with the catalog's conflicting ids removed; 14212/14212 posteriors bit-identical; against the catalog as given only the 13 columns holding ['ARAM_RabbleRousing'] differ",
+ "reference": "buildChampionAugmentGrades at 98319211084f29d787480b4f9ea1e0f477f36082",
+ "referenceSha256": {
+  "dump": "57834ed7152dfc59cbbf9ffdc038599cf50c77e88c713795af252afc322c2f97",
+  "posteriors": "1fb1428d462b89d682db2085a54389889b1e7129e26838464406e61d4e3bdebb"
+ },
+ "columnsExact": 519,
+ "columns": 519,
+ "posteriorsBitIdentical": 14212,
+ "posteriors": 14212,
+ "againstCatalogAsGiven": {
+  "columnsDiffering": 13,
+  "allHoldAConflictId": true,
+  "conflictIds": [
+   "ARAM_RabbleRousing"
+  ]
+ },
+ "exactTies": [
+  "pyke/prismatic"
+ ],
+ "smallestPosteriorGap": 3.029499444013803e-06,
+ "smallestGapColumn": "rammus/silver"
+}

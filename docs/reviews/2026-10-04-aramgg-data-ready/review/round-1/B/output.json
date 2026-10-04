@@ -1,0 +1,155 @@
+{
+  "verdict": "FAIL",
+  "bundleDigest": "1d526905e3e00014bdf06b95ba9f745e5e8fc8c92f92476973d45bd3c385cb03",
+  "manifestVerified": true,
+  "reproduced": {
+    "ran": true,
+    "freeSha256": "c130f6acb40b15d4fe55d4b61f675f7349268cf0f7fadd7fcea3a5ffe0e15ade",
+    "memberSha256": "7177988e53ec82e4b6d0f8e9c57ab1d5af93a207b27949b0093cbc45a0b755ea",
+    "reportSha256": "f0f6181eeb7f410f158694dccac2529f1ce421f4ae0d456db5453e1e08235674",
+    "identical": true
+  },
+  "answers": [
+    {
+      "n": 1,
+      "status": "SATISFIED",
+      "answer": "All 14,212 frozen graded/member rows match one measured row under their own champion. All 173 feed champion identities agree with the canonical roster.",
+      "evidence": "Ran /Library/Developer/CommandLineTools/usr/bin/python3 -B scratch/independent_audit.py. scratch/independent-audit.json records exact source, identity and member joins."
+    },
+    {
+      "n": 2,
+      "status": "SATISFIED",
+      "answer": "The frozen output uses champion outcomes with their own counts, without a global fallback. Four published rates numerically equal global rates, but retain independently matching champion counts and provenance.",
+      "evidence": "scratch/independent-audit.json lists the four coincidences. Compiler reads no global feed. scratch/probes/global-copy-semantics/run.json records refusal with exit 2; verifier checks 13–14 also test withheld outcomes."
+    },
+    {
+      "n": 3,
+      "status": "SATISFIED",
+      "answer": "All 20,082 measured source rows and all 14,212 member rows have whole, consistent wins/games reproducing win rate within published rounding precision.",
+      "evidence": "scratch/independent_audit.py uses exact rational arithmetic. scratch/source-statistics.json records maximum rounding error 0.005 percentage points and games ranging from 255 to 32,591."
+    },
+    {
+      "n": 4,
+      "status": "VIOLATED",
+      "answer": "Current frozen rows have valid provenance, but the compiler does not fail closed for unknown or malformed populations. Undeclared populations can produce unchanged grades.",
+      "evidence": "repo/scripts/aramgg_present.py:194 and :359 check only slash-separated nonblank parts excluding 'unstated'. Ran scratch/adversarial_probes.py: unknown/WORLD, unverified-source/WORLD and aramgg-client-upload/\\nWORLD each retain 96 Aatrox graded rows despite being outside the feed declaration."
+    },
+    {
+      "n": 5,
+      "status": "SATISFIED",
+      "answer": "Grades use the current eligible candidate rows only. The normal prior is computed from each column and is not presented as observed history.",
+      "evidence": "Read repo/scripts/aramgg_present.py posteriors(), rank() and compile_presentation(), plus the reference lift and prior implementations. Independent joins show every published evidence value comes from the frozen candidate."
+    },
+    {
+      "n": 6,
+      "status": "SATISFIED",
+      "answer": "The committed compiler reproduces all three artifacts byte for byte.",
+      "evidence": "Ran Python 3.9.6 with -B on repo/scripts/aramgg_present.py --feed candidate/champion-build-feed.json --augments repo/public/data/augments.json --champions repo/public/data/champions.json --out scratch/reproduced, with key and lane unset. All three hashes equal artifacts/."
+    },
+    {
+      "n": 7,
+      "status": "SATISFIED",
+      "answer": "All 519 columns have exact reference order and grade matches after removing conflicting catalog identities. All 14,212 posterior values match the supplied TypeScript bits. The 13 differences against the catalog as given are mechanically explained.",
+      "evidence": "scratch/independent-audit.json; reference/harness/ref-dump.test.ts and ref-posterior.test.ts. ARAM_RabbleRousing conflicts account for all 13 affected columns and the reference row-count change from 14,225 to 14,212; column count remains 519."
+    },
+    {
+      "n": 8,
+      "status": "SATISFIED",
+      "answer": "Identical inputs reproduce identical bytes across the evidenced interpreters and hash seeds. Reordering inputs preserves free/member bytes and report content apart from the hashes of the changed input bytes.",
+      "evidence": "verifier/verdict.json check 19 records Python 3.11.15 versus 3.9.6, seeds 1 and 2. Ran scratch/determinism_audit.py: seed 314159 reproduces all hashes; recursive input reversal preserves free/member bytes and normalized report. The 19 compiler unit tests also passed locally."
+    },
+    {
+      "n": 9,
+      "status": "SATISFIED",
+      "answer": "Champions are enumerated dynamically from the supplied canonical roster. Both artifacts cover all 173 champions with all three rarity groups.",
+      "evidence": "repo/scripts/aramgg_present.py roster() and sorted(active) iteration derive counts from roster length. scratch/independent-audit.json confirms coverage; current-catalog compilation preserves free/member bytes."
+    },
+    {
+      "n": 10,
+      "status": "SATISFIED",
+      "answer": "A synthetic champion #174 receives honest unavailable output without code changes, and the tests establish that a new champion with measured rows can be graded.",
+      "evidence": "scratch/probes/future-174/ contains the full-roster run: 174 outputs, three empty groups and zero member rows for the future champion, existing boards unchanged. repo/scripts/test_aramgg_present.py tests the measured future-champion case; all 19 tests passed."
+    },
+    {
+      "n": 11,
+      "status": "SATISFIED",
+      "answer": "The free artifact contains identity, patch, rarity, integer order and grade, plus structural schema/status metadata. It contains no member evidence or model floats.",
+      "evidence": "scratch/independent_audit.py checks exact field sets for every free row, canonical identity values, grade vocabulary and integer sequential order. verifier check 9 independently enforces the free schema."
+    },
+    {
+      "n": 12,
+      "status": "SATISFIED",
+      "answer": "The free artifact exposes no numeric outcomes, appearance figures, counts, populations or posterior values from which member evidence could be recovered beyond the disclosed ordering.",
+      "evidence": "Independent exact-schema audit of artifacts/champion-augment-grades.json. Grades are mechanically determined from order and column size; identities match the canonical catalog, providing no additional encoded evidence."
+    },
+    {
+      "n": 13,
+      "status": "SATISFIED",
+      "answer": "Every member row joins to exactly one free row of the same champion, augment and rarity, with identical grade and order. Neither artifact has unmatched rows.",
+      "evidence": "scratch/independent-audit.json records 14,212 exact joins. Independent assertions compare complete identifier sets and every rarity/grade/order tuple; verifier checks 11–12 agree."
+    },
+    {
+      "n": 14,
+      "status": "SATISFIED",
+      "answer": "Every appearance figure is labelled Seen. The member artifact explicitly states that the denominator is undefined and the figure is not a pick rate.",
+      "evidence": "artifacts/champion-augment-evidence.json appearance metadata and 14,212 appearanceLabel values; candidate units.appearanceRate; independent exact member-field checks and verifier check 10."
+    },
+    {
+      "n": 15,
+      "status": "SATISFIED",
+      "answer": "All rows reconcile: 21,644 = 14,212 graded + 7,432 excluded. Each exclusion has one independently reconstructed reason.",
+      "evidence": "scratch/exclusion-trace.json identifies every excluded source row. Counts: unresolved 1,193; catalog conflict 13; non-live 277; missing outcome 1,499; invalid patch 63; off-patch 4,387. All remaining reason counts are zero and match presentation-report.json."
+    },
+    {
+      "n": 16,
+      "status": "SATISFIED",
+      "answer": "All 4,628 measured older-patch rows are excluded. The report assigns 4,387 an off-patch reason; the others encounter earlier exclusion reasons.",
+      "evidence": "Independent raw counts: 4,142 rows on 26.18 and 486 on 26.17; every member patch is 26.19. scratch/probes/older-row-patch/run.json produces zero graded rows; verifier check 15 also tests a newer patch."
+    },
+    {
+      "n": 17,
+      "status": "VIOLATED",
+      "answer": "Unknown and malformed populations can reach graded data when consistent across a column. The supplied verifier omits these counterexamples.",
+      "evidence": "scratch/adversarial-probes.json records 96 graded rows for unknown/WORLD, unverified-source/WORLD and a newline-containing region, with unchanged free boards. repo/scripts/verify_aramgg_present.py:792 checks current declaration membership, but its mutations test missing, blank, unstated, multipart and mixed populations rather than these accepted cases."
+    },
+    {
+      "n": 18,
+      "status": "SATISFIED",
+      "answer": "Malformed row patches cannot reach grades, and malformed feed patches are refused. Matching the feed patch is additionally required.",
+      "evidence": "Compiler PATCH_RE uses ASCII digits and fullmatch. scratch/probes/malformed-row-patch/run.json records zero graded rows for a trailing newline. Read verifier check 17 and the passing unit tests covering malformed feed and row patches."
+    },
+    {
+      "n": 19,
+      "status": "SATISFIED",
+      "answer": "The frozen candidate pins, compiler hash and artifact hashes are verified and reproducible. No frozen bundle file changed during review.",
+      "evidence": "All 1,369 manifest entries passed initial and final checks. Candidate sha256 e3c152d3528324f7d44462ae140ec75a4c0f4cda78e6761a29087143539e7a16 matches both r3 pins. Compiler sha256 52efa950e4c3082959c45f129af3a8d3bdfe9b261f43034bfe6f78532605b60c matches the reproduced report. See scratch/manifest-final-check.json."
+    },
+    {
+      "n": 20,
+      "status": "SATISFIED",
+      "answer": "These frozen artifacts can supply champion presentation through local file reads without another paid ARAMGG request.",
+      "evidence": "Compiler reproduction ran with key and lane unset and uses only three local inputs. Read verifier audit and gate runner; scratch/evidence-audit.json verifies all 18 gate-log hashes, absent key/lane records and denied external network controls. Frozen-consumer suites pass unchanged at base and head."
+    }
+  ],
+  "blockers": [
+    {
+      "title": "Population validation fails open",
+      "detail": "The compiler treats any two nonblank slash-separated parts other than 'unstated' as known, without enforcing declared or validated populations or rejecting malformed tokens. Concrete probes publish 96 member rows under unknown, undeclared and newline-containing populations while leaving the free board unchanged. This violates requirements 4 and 17 even though the frozen artifacts currently contain valid populations. Require validated population membership and token syntax, and add these counterexamples to compiler and verifier tests before integration.",
+      "evidence": "repo/scripts/aramgg_present.py:194, :359; repo/scripts/verify_aramgg_present.py:792; scratch/adversarial_probes.py; scratch/adversarial-probes.json; scratch/probes/unknown-source/out/ and scratch/probes/malformed-token/out/."
+    }
+  ],
+  "risks": [
+    {
+      "title": "Typecheck baseline remains red",
+      "detail": "Both base and head tsc gates exit 1 with the same 11 errors. Other gates pass, test coverage is unchanged or expanded, and 779 historically pinned repository files match exactly. Verifier check 26 accepts the unchanged baseline but inaccurately calls every gate green.",
+      "severity": "medium"
+    },
+    {
+      "title": "Missing identity metadata bypasses the identity guard",
+      "detail": "Removing either feed sourceSlug or roster id leaves 96 Aatrox rows graded because the comparison runs only when both fields exist. The frozen candidate has matching identities everywhere, so this does not invalidate its current joins, but weakens validation of later inputs.",
+      "severity": "medium"
+    }
+  ],
+  "questions": [],
+  "summary": "The frozen artifacts reproduce exactly and pass independent arithmetic, provenance, disclosure, roster, join and reference-parity audits. Integration is blocked because the committed compiler accepts unknown and malformed populations, and the verifier's recorded 29/29 PASS does not test those cases. Requirements 4 and 17 are violated."
+}

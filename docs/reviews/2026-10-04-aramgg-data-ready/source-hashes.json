@@ -1,0 +1,54 @@
+{
+ "reviewedCommit": "fd2060e8b75468daa70d0c8b541f65191a436dc7",
+ "baseCheckpoint": "d3c890ef5eb25fa674d6b710bccb4b9ab8ffc22e",
+ "patch": "26.19",
+ "release": "16.19.2",
+ "candidate": {
+  "dir": ".frozen-fixed-r3 (untracked; copy preserved off-repo)",
+  "files": {
+   "champion-build-feed.json": {
+    "sha256": "e3c152d3528324f7d44462ae140ec75a4c0f4cda78e6761a29087143539e7a16",
+    "bytes": 15875718
+   },
+   "augment-stats-feed.json": {
+    "sha256": "80804590b1eec68b9f52b0bd64a0ce198953086cf5bbdc1b7cb591b3ffa3bc81",
+    "bytes": 1250095
+   }
+  },
+  "pinnedBy": [
+   "docs/reviews/2026-10-02-pr77-frozen-consumer-replay/r3/fixed/sha256.txt",
+   "docs/reviews/2026-10-02-pr77-frozen-consumer-replay/r3/identity/identity.json"
+  ]
+ },
+ "catalog": {
+  "public/data/augments.json": "17e675362dd5469ca24c253c3579d59279bd21bedf85a8679f5d59df1a2e3389",
+  "public/data/champions.json": "3485f4e5fed918109f6ca2af16bac7a7a7d0bd8564080b4d6c38e06dec308e9b",
+  "origin/main 545133a augments.json": "c02bb3ff8dc777ce02eaa40bbfd5b541a073f1a0d10c9d916d1b616e7e106900",
+  "origin/main 545133a champions.json": "d9c68c1a4f6f7d02e1d5ec2c056302c1a47fa36f972bc2ea829924a2e13cf008"
+ },
+ "compiler": {
+  "path": "scripts/aramgg_present.py",
+  "sha256": "d02e2c525c97b2ae29e94d789180abec7e930c7005e2af504735168e0b996ad0",
+  "language": "Python 3 standard library (3.9+), no third-party imports",
+  "command": "python3 scripts/aramgg_present.py --feed .frozen-fixed-r3/champion-build-feed.json --augments public/data/augments.json --champions public/data/champions.json --out <dir>"
+ },
+ "verifier": {
+  "path": "scripts/verify_aramgg_present.py",
+  "sha256": "5131fed331ba4693b77d724e9fd0849f60f120611b1c1dea7a08bad50c580fb6"
+ },
+ "tests": {
+  "scripts/test_aramgg_present.py": "bfbb49aa6b5919b352cb9d356c23a8cb9cb8019546b13683479348659f13e571"
+ },
+ "reference": {
+  "model": "buildChampionAugmentGrades, src/lib/champions/augment-grades.ts at 9831921 (feature/free-champion-augment-grades)",
+  "reference-dump.json": "57834ed7152dfc59cbbf9ffdc038599cf50c77e88c713795af252afc322c2f97",
+  "reference-posteriors.json": "1fb1428d462b89d682db2085a54389889b1e7129e26838464406e61d4e3bdebb"
+ },
+ "reportInputs": {
+  "feed": "e3c152d3528324f7d44462ae140ec75a4c0f4cda78e6761a29087143539e7a16",
+  "augments": "17e675362dd5469ca24c253c3579d59279bd21bedf85a8679f5d59df1a2e3389",
+  "champions": "3485f4e5fed918109f6ca2af16bac7a7a7d0bd8564080b4d6c38e06dec308e9b",
+  "compiler": "d02e2c525c97b2ae29e94d789180abec7e930c7005e2af504735168e0b996ad0"
+ },
+ "paidRequestsThisRun": 0
+}

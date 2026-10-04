@@ -1,0 +1,107 @@
+{
+ "free-has-no-evidence": {
+  "status": "PASS",
+  "detail": "the free artifact holds identity, rarity, grade and order only: no rate, Seen, wins, games, population, confidence or model value",
+  "evidence": {
+   "keys": {
+    "top": [
+     "champions",
+     "patch",
+     "schemaVersion"
+    ],
+    "graded": [
+     "champion",
+     "patch",
+     "rarities",
+     "status"
+    ],
+    "unavailable": [
+     "champion",
+     "patch",
+     "rarities",
+     "reason",
+     "status"
+    ],
+    "row": [
+     "augmentId",
+     "grade",
+     "order",
+     "slug"
+    ]
+   },
+   "numbersPublished": {
+    "order": 14212
+   },
+   "valueSources": "augmentId and slug from the catalog, grade from the five letters, order an integer rank; nothing else",
+   "recoverable": "per row only the rank of the posterior mean within its column: no rate, count, population or model value"
+  }
+ },
+ "member-evidence-denominator": {
+  "status": "PASS",
+  "detail": "14212 member rows: whole wins/games that reproduce winRate, each equal to its one source row on the feed's patch and a known, declared population; appearance labelled Seen, never PR, and withheld unless its population is known and declared",
+  "evidence": {
+   "rows": 14212,
+   "fields": [
+    "appearanceLabel",
+    "appearancePopulation",
+    "appearanceRate",
+    "games",
+    "grade",
+    "order",
+    "patch",
+    "population",
+    "rarity",
+    "winRate",
+    "wins"
+   ],
+   "feedAppearanceUnit": "unconfirmed",
+   "appearancePopulationsDeclared": [
+    "tencent/CN"
+   ],
+   "mutation": "aatrox's rows on an unknown appearance population: same grades, Seen withheld",
+   "label": "Seen: the feed states the appearance denominator is not defined by the provider, so it is never called PR"
+  }
+ },
+ "no-global-copy": {
+  "status": "PASS",
+  "detail": "no member row is on the global population (global rows carry no counts); 4 rates equal the global one by coincidence (the feed declares 7), each with its own wins/games; no augment has one rate for every champion; a champion whose outcomes are withheld gets nothing; the compiler never opens the global feed",
+  "evidence": {
+   "graded rows equal to the global rate": 4,
+   "feedDeclaresEqual": 7,
+   "equalRows": [
+    [
+     "olaf",
+     "ARAM_InfernoTriggered"
+    ],
+    [
+     "renata",
+     "ARAM_SlapAround"
+    ],
+    [
+     "sett",
+     "DarkWind"
+    ],
+    [
+     "xayah",
+     "CritNCast"
+    ]
+   ],
+   "globalPopulations": [
+    "tencent/CN"
+   ],
+   "globalRowsWithCounts": 0,
+   "augmentsGradedForThreeOrMoreChampions": 186,
+   "constantAcrossChampions": 0
+  }
+ },
+ "public-internal-boundary": {
+  "status": "PASS",
+  "detail": "member evidence is untracked and outside public paths; the free artifact is identity and rank only; the public-bundle boundary script and public-data-boundary test pass; no --bundle given, so no committed file was scanned (the run after the reviews scans the committed bundle)",
+  "evidence": {
+   "memberArtifactTracked": [],
+   "artifactsDir": "outside the repository",
+   "bundleGiven": false,
+   "bundleFilesScanned": 0
+  }
+ }
+}

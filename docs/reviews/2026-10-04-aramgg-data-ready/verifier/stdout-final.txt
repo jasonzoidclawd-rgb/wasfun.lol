@@ -1,0 +1,30 @@
+ 1 PASS         source-hash                  candidate feeds equal the r3 pins; the report names these inputs
+ 2 PASS         no-network                   both compiles ran network-denied (the control connect got EPERM); they opened only their three inputs, the compiler and --out, imported no network module, made no socket or process
+ 3 PASS         no-key-or-lane               absent here, in every gate and in each compile's environment; every gate ran in a sandbox that refused its control an outside connect and a name lookup; the compiler names no environment API
+ 4 PASS         every-active-champion        173 of 173 roster champions have free and member output, in roster order; a champion is graded exactly when it has a graded row
+ 5 PASS         future-champion              a 174th roster champion absent from the feed gets three empty groups and no evidence, nothing else moves; one present in the feed is graded with no code change
+ 6 PASS         three-rarity-groups          every champion has prismatic, gold and silver groups, orders 1..n, each augment of its group's catalog rarity
+ 7 PASS         grade-vocabulary             every grade is S+, S, A, B or C
+ 8 PASS         no-d-grade                   no D in either artifact, and the compiler's grade() gives only S+..C for every k <= n <= 400
+ 9 PASS         free-has-no-evidence         the free artifact holds identity, rarity, grade and order only: no rate, Seen, wins, games, population, confidence or model value
+10 PASS         member-evidence-denominator  14212 member rows: whole wins/games that reproduce winRate, each equal to its one source row on the feed's patch and a known, declared population; appearance labelled Seen, never PR, and withheld unless its population is
+11 PASS         member-maps-to-free          every one of 14212 member rows is a free row of the same champion and rarity, and every free row has one
+12 PASS         grade-order-identical        member grade and order equal the free row's; every grade is the exact Blom band of its order; the compiler's float grade() equals exact arithmetic for every k <= n <= 400
+13 PASS         champion-specific-only       semantics are champion-specific; every member row is exactly one row of its own champion, whose feed identity is present and is the roster's; global-copy or mixed semantics are refused; a champion carrying another's iden
+14 PASS         no-global-copy               no member row is on the global population (global rows carry no counts); 4 rates equal the global one by coincidence (the feed declares 7), each with its own wins/games; no augment has one rate for every champion; a cham
+15 PASS         no-cross-patch               every member row is on 26.19; rows on ['26.17', '26.18'] are excluded (4387 counted off-patch); a champion moved to an older or newer patch gets nothing
+16 PASS         no-unknown-population        every graded column and member row is measured in one population the provider documents and the feed declares (['aramgg-client-upload/WORLD']), compared exactly; a whole champion on an undeclared, invented, unknown, unst
+17 PASS         no-malformed-patch           every member patch is a well-formed patch; a row patch with a newline, space, full-width digit, extra dot, prefix, empty, numeric or missing grades nothing; a malformed feed patch is refused
+18 PASS         no-duplicate-identity        no augment twice in a champion; the catalog's conflicting ids ['ARAM_RabbleRousing'] and every source duplicate are graded nowhere; a duplicated row is excluded
+19 PASS         determinism                  two fresh runs (3.11.15, seed 1; 3.9.6, seed 2) wrote identical bytes; reversed feed, rows, catalog and roster too
+20 PASS         reference-parity             519/519 champion x rarity columns: exact order and grade match the reference with the catalog's conflicting ids removed; 14212/14212 posteriors bit-identical; against the catalog as given only the 13 columns holding ['AR
+21 PASS         every-champion-passes        173 of 173 active champions pass every per-champion check with all three rarities graded
+22 PASS         exclusions-reconcile         21644 source rows = 14212 graded + 7432 excluded; every reason count and the graded set equal this verifier's own classification
+23 PASS         no-hand-edit                 the artifacts are byte-for-byte a fresh compile; since d3c890e only new files were added (8); compiler, verifier, catalog and roster are HEAD's
+24 PASS         public-internal-boundary     member evidence is untracked and outside public paths; the free artifact is identity and rank only; the public-bundle boundary script and public-data-boundary test pass; 96 bundle files scanned, none carries an evidence 
+25 PASS         frozen-consumer-suite        the frozen-consumer suite is green on this candidate at head (62 vitest, 103 unittest, none skipped), the same as base d3c890e
+26 PASS         repo-gates                   every gate exits 0 except the typecheck; the typecheck is not green: tsc exits 1 at head and 1 at base on the same 11 pre-existing errors, none new, which the brief's 'No new typecheck errors' accepts; vitest 791 passed 
+27 PASS         source-counts                173 mapped champions, 21644 rows, 20082 measured win rates (all with wins/games that reproduce them), 1562 not published; patches and populations recount to the feed's declarations; release 16.19.2
+28 PASS         refusals                     refused with exit 2 and nothing written: missing or null semantics, rows not a list, a row not an object, a key twice, NaN, a live catalog augment without a slug, a duplicate or empty roster
+29 PASS         current-catalog              production's current catalog and roster give byte-identical free and member artifacts
+VERDICT: PASS (29/29 checks pass)

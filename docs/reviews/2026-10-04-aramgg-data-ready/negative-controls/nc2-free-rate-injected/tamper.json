@@ -1,0 +1,21 @@
+{
+ "tamper": "aatrox gold BurstingTeeth: winRate 55.5 added to the free row",
+ "verdict": "FAIL",
+ "exit": 1,
+ "failedChecks": [
+  5,
+  9,
+  10,
+  21,
+  23,
+  24
+ ],
+ "expectedAtLeast": [
+  9,
+  21,
+  23,
+  24
+ ],
+ "caught": true,
+ "verdictSha256": "eed4b25522061927264c34694548511fd18837a3858c40ca7c5e78be30468de5"
+}

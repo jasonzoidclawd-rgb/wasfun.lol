@@ -1,0 +1,99 @@
+{
+ "blind": true,
+ "ownCopy": "/private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/dr/review/B/bundle",
+ "sealA": {
+  "mode": "0o0",
+  "ctime": "2026-10-04 06:59:44 +0800",
+  "sealedAt": "2026-10-04 06:59:44 +0800",
+  "bStarted": "2026-10-04 06:59:51 +0800",
+  "bEnded": "2026-10-04 07:16:08 +0800",
+  "listing": {
+   "exit": 1,
+   "stderr": "ls: /private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/dr/review/A: Permission denied"
+  }
+ },
+ "commands": 56,
+ "fileChanges": 4,
+ "scriptsScanned": [
+  "scratch/adversarial_probes.py",
+  "scratch/determinism_audit.py",
+  "scratch/evidence_audit.py",
+  "scratch/independent_audit.py"
+ ],
+ "otherTools": [],
+ "findings": [],
+ "inferredWorkdirs": [
+  {
+   "command": 14,
+   "operands": [
+    "test_aramgg_present.py"
+   ],
+   "workdirs": [
+    "repo/scripts"
+   ],
+   "path": "../../scratch/unittest.log",
+   "resolvesTo": [
+    "scratch/unittest.log"
+   ],
+   "redirectTargetExists": true
+  }
+ ],
+ "commandList": [
+  "/bin/zsh -lc \"/usr/bin/python3 -B -c 'from pathlib import Path\nimport hashlib, sys\nroot=Path.cwd()\nm=root/'\\\\''MANIFEST.sha256'\\\\''\nb=m.read_bytes()\nprint('\\\\''bundleDigest'\\\\'', hashlib.sha256(b).hexdigest())\nentries=[]\nerrors=[]\nfor n,line in enumerate(b.decode().splitlines(),1):\n    parts=line.split(None,1)\n    if len(parts)\"'!=2:\n        errors.append((n,'\"'\\\\''malformed line'\\\\''))\n        continue\n    digest,name=parts\n    if name.startswith('\\\\''*'\\\\''):\n        name=name[1:]\n    p=Path(name)\n    if p.is_absolute() or '\\\\''..'\\\\'' in p.parts:\n        errors.append((n,'\\\\''unsafe path'\\\\'',name))\n        continue\n    if name in entries:\n        errors.append((n,'\\\\''duplicate path'\\\\'',name))\n    entries.append(name)\n    f=root/p\n    if f.is_symlink():\n        errors.append((n,'\\\\''symlink'\\\\'',name))\n        continue\n    if not f.is_file():\n        errors.append((n,'\\\\''missing file'\\\\'',name))\n        continue\n    actual=hashlib.sha256(f.read_bytes()).hexdigest()\n    if actual\"'!=digest:\n        errors.append((n,'\"'\\\\''hash mismatch'\\\\'',name,digest,actual))\nactual_files=[]\nfor f in root.rglob('\\\\''*'\\\\''):\n    if f.is_file() and f.name\"'!='\"'\\\\''MANIFEST.sha256'\\\\'':\n        actual_files.append(f.relative_to(root).as_posix())\nextra=sorted(set(actual_files)-set(entries))\nmissing=sorted(set(entries)-set(actual_files))\nprint('\\\\''manifest entries'\\\\'',len(entries),'\\\\''actual other files'\\\\'',len(actual_files))\nprint('\\\\''errors'\\\\'',errors)\nprint('\\\\''unlisted'\\\\'',extra)\nprint('\\\\''missing'\\\\'',missing)\nprint('\\\\''MANIFEST_VERIFIED'\\\\'',not errors and not extra and not missing)\nif errors or extra or missing:\n    sys.exit(1)\n'\"",
+  "/bin/zsh -lc \"sed -n '1,240p' INDEX.md\"",
+  "/bin/zsh -lc \"sed -n '1,280p' repo/scripts/aramgg_present.py\"",
+  "/bin/zsh -lc \"rg --files -g '\"'!scratch/**'\"' -g '\"'!repo/**'\"'\"",
+  "/bin/zsh -lc \"/Library/Developer/CommandLineTools/usr/bin/python3 -B -c 'from pathlib import Path; import hashlib, json, os; p=Path(\\\"scratch/tmp/xcrun_db\\\"); print(\\\"generated scratch file\\\",p.stat()); print(\\\"manifest scratch entries\\\",[s for s in Path(\\\"MANIFEST.sha256\\\").read_text().splitlines() if \\\"scratch/\\\" in s]); print(\\\"manifest head\\\",Path(\\\"MANIFEST.sha256\\\").read_text().splitlines()[:8])'\"",
+  "/bin/zsh -lc \"/Library/Developer/CommandLineTools/usr/bin/python3 -B -c 'from pathlib import Path\nimport hashlib,json\nr=Path.cwd()\nm=r/'\\\\''MANIFEST.sha256'\\\\''\nentries={}\nbad=[]\nfor line in m.read_text().splitlines():\n h,p=line.split(None,1)\n if p.startswith('\\\\''*'\\\\''):p=p[1:]\n entries[p]=h\n actual=hashlib.sha256((r/p).read_bytes()).hexdigest()\n if actual\"'!=h:bad.append(p)\nfiles={p.relative_to(r).as_posix() for p in r.rglob('\"'\\\\''*'\\\\'') if p.is_file() and p\"'!=m and p.relative_to(r).parts[0]!='\"'\\\\''scratch'\\\\''}\nresult={'\\\\''bundleDigest'\\\\'':hashlib.sha256(m.read_bytes()).hexdigest(),'\\\\''manifestFiles'\\\\'':len(entries),'\\\\''verifiedFiles'\\\\'':len(files),'\\\\''mismatches'\\\\'':bad,'\\\\''unlistedFrozenFiles'\\\\'':sorted(files-set(entries)),'\\\\''missingFrozenFiles'\\\\'':sorted(set(entries)-files),'\\\\''scratchExcluded'\\\\'':'\\\\''reviewer runtime working area'\\\\''}\nresult['\\\\''verified'\\\\'']=not bad and not result['\\\\''unlistedFrozenFiles'\\\\''] and not result['\\\\''missingFrozenFiles'\\\\'']\n(r/'\\\\''scratch/manifest-review.json'\\\\'').write_text(json.dumps(result,indent=2)+'\\\\''\\\\n'\\\\'')\nprint(json.dumps(result,indent=2))\n'\"",
+  "/bin/zsh -lc \"sed -n '280,620p' repo/scripts/aramgg_present.py\"",
+  "/bin/zsh -lc \"sed -n '1,290p' repo/scripts/verify_aramgg_present.py\"",
+  "/bin/zsh -lc \"sed -n '1,300p' repo/scripts/test_aramgg_present.py\"",
+  "/bin/zsh -lc 'env -u ARAMGG_DATA_API_KEY -u WASFUN_ARAMGG_LANE /Library/Developer/CommandLineTools/usr/bin/python3 -B repo/scripts/aramgg_present.py --feed candidate/champion-build-feed.json --augments repo/public/data/augments.json --champions repo/public/data/champions.json --out scratch/reproduced'",
+  "/bin/zsh -lc 'wc -l repo/scripts/verify_aramgg_present.py reference/src-9831921/src/lib/champions/augment-grades.ts gates/run-gates.sh'",
+  "/bin/zsh -lc \"sed -n '110,340p' repo/scripts/verify_aramgg_present.py\"",
+  "/bin/zsh -lc \"sed -n '340,565p' repo/scripts/verify_aramgg_present.py\"",
+  "/bin/zsh -lc 'rg --files repo/docs/reviews/2026-10-02-pr77-frozen-consumer-replay/r3'",
+  "/bin/zsh -lc 'env -u ARAMGG_DATA_API_KEY -u WASFUN_ARAMGG_LANE TMPDIR=/private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/dr/review/B/bundle/scratch/tmp /Library/Developer/CommandLineTools/usr/bin/python3 -B test_aramgg_present.py > ../../scratch/unittest.log 2>&1'",
+  "/bin/zsh -lc \"/Library/Developer/CommandLineTools/usr/bin/python3 -B -c 'from pathlib import Path\nimport json,hashlib,collections\ndef load(p):return json.loads(Path(p).read_bytes())\nfeed=load('\\\\''candidate/champion-build-feed.json'\\\\'')\nglob=load('\\\\''candidate/augment-stats-feed.json'\\\\'')\ncat=load('\\\\''repo/public/data/augments.json'\\\\'')\nroster=load('\\\\''repo/public/data/champions.json'\\\\'')\nprint('\\\\''feed metadata'\\\\'',json.dumps({k:v for k,v in feed.items() if k\"'!='\"'\\\\''champions'\\\\''},indent=2))\nprint('\\\\''global metadata'\\\\'',json.dumps({k:v for k,v in glob.items() if k not in ('\\\\''augments'\\\\'','\\\\''champions'\\\\'')},indent=2))\nprint('\\\\''catalog metadata'\\\\'',json.dumps({k:v for k,v in cat.items() if k\"'!='\"'\\\\''augments'\\\\''},indent=2)[:2500])\nprint('\\\\''roster metadata'\\\\'',json.dumps({k:v for k,v in roster.items() if k\"'!='\"'\\\\''champions'\\\\''},indent=2))\nfor slug,c in list(feed['\\\\''champions'\\\\''].items())[:2]:\n print('\\\\''sample champion'\\\\'',slug,json.dumps({k:v for k,v in c.items() if k\"'!='\"'\\\\''augments'\\\\''}),json.dumps(c['\\\\''augments'\\\\''][:2]))\nprint('\\\\''catalog sample'\\\\'',json.dumps(cat['\\\\''augments'\\\\''][:2]))\nprint('\\\\''roster sample'\\\\'',json.dumps(roster['\\\\''champions'\\\\''][:2]))\nrows=[r for c in feed['\\\\''champions'\\\\''].values() for r in c.get('\\\\''augments'\\\\'',[])]\nprint('\\\\''row keys'\\\\'',collections.Counter(k for r in rows for k in r))\nfor k in ('\\\\''winRatePatch'\\\\'','\\\\''winRatePopulation'\\\\'','\\\\''population'\\\\''):\n print(k,collections.Counter(str(r.get(k)) for r in rows))\nfor name in ('\\\\''champion-augment-grades.json'\\\\'','\\\\''champion-augment-evidence.json'\\\\'','\\\\''presentation-report.json'\\\\''):\n h=hashlib.sha256(Path('\\\\''scratch/reproduced'\\\\'',name).read_bytes()).hexdigest()\n expected=hashlib.sha256(Path('\\\\''artifacts'\\\\'',name).read_bytes()).hexdigest()\n print('\\\\''artifact hash'\\\\'',name,h,'\\\\''identical'\\\\'',h==expected)\nprint('\\\\''report'\\\\'',json.dumps(load('\\\\''artifacts/presentation-report.json'\\\\''),indent=2))\n'\"",
+  "/bin/zsh -lc \"sed -n '1,170p' reference/src-9831921/src/lib/champions/augment-grades.ts\"",
+  "/bin/zsh -lc \"sed -n '565,785p' repo/scripts/verify_aramgg_present.py\"",
+  "/bin/zsh -lc \"/Library/Developer/CommandLineTools/usr/bin/python3 -B -c 'from pathlib import Path\nimport json,collections,hashlib\ndef load(p):return json.loads(Path(p).read_bytes())\ndef brief(v):\n if isinstance(v,list):return {'\\\\''count'\\\\'':len(v),'\\\\''sample'\\\\'':v[:1]}\n if isinstance(v,dict):return {k:brief(x) for k,x in v.items()}\n return v\nfeed=load('\\\\''candidate/champion-build-feed.json'\\\\'')\nglob=load('\\\\''candidate/augment-stats-feed.json'\\\\'')\nprint('\\\\''feed top keys'\\\\'',list(feed))\nprint('\\\\''feed semantics'\\\\'',json.dumps(feed.get('\\\\''semantics'\\\\''),indent=2))\nprov=feed.get('\\\\''provenance'\\\\'',{})\nprint('\\\\''provenance'\\\\'',json.dumps(brief(prov),indent=2)[:11000])\nprint('\\\\''global keys'\\\\'',list(glob))\nfor k,v in glob.items():\n if k in ('\\\\''provenance'\\\\'','\\\\''semantics'\\\\''):print('\\\\''global'\\\\'',k,json.dumps(brief(v))[:2000])\nfor slug,c in list(feed['\\\\''champions'\\\\''].items())[:1]:\n print('\\\\''sample champion'\\\\'',slug,json.dumps({k:v for k,v in c.items() if k\"'!='\"'\\\\''augments'\\\\''}),json.dumps(c['\\\\''augments'\\\\''][:1]))\nrows=[r for c in feed['\\\\''champions'\\\\''].values() for r in c.get('\\\\''augments'\\\\'',[])]\nprint('\\\\''row keys'\\\\'',collections.Counter(k for r in rows for k in r))\nfor k in ('\\\\''winRatePatch'\\\\'','\\\\''winRatePopulation'\\\\'','\\\\''population'\\\\''):\n print(k,collections.Counter(str(r.get(k)) for r in rows))\nfor name in ('\\\\''champion-augment-grades.json'\\\\'','\\\\''champion-augment-evidence.json'\\\\'','\\\\''presentation-report.json'\\\\''):\n h=hashlib.sha256(Path('\\\\''scratch/reproduced'\\\\'',name).read_bytes()).hexdigest()\n expected=hashlib.sha256(Path('\\\\''artifacts'\\\\'',name).read_bytes()).hexdigest()\n print('\\\\''artifact hash'\\\\'',name,h,'\\\\''identical'\\\\'',h==expected)\nprint('\\\\''report'\\\\'',json.dumps(load('\\\\''artifacts/presentation-report.json'\\\\''),indent=2))\n'\"",
+  "/bin/zsh -lc \"sed -n '1010,1224p' repo/scripts/verify_aramgg_present.py\"",
+  "/bin/zsh -lc \"sed -n '785,1010p' repo/scripts/verify_aramgg_present.py\"",
+  "/bin/zsh -lc \"sed -n '1,160p' gates/run-gates.sh\"",
+  "/bin/zsh -lc \"sed -n '1,220p' reference/src-9831921/src/lib/score/lift.ts\"",
+  "/bin/zsh -lc \"sed -n '340,435p' repo/scripts/verify_aramgg_present.py\"",
+  "/bin/zsh -lc 'cat reference/harness/ref-dump.test.ts reference/harness/ref-posterior.test.ts'",
+  "/bin/zsh -lc \"sed -n '80,115p' repo/scripts/verify_aramgg_present.py\"",
+  "/bin/zsh -lc \"sed -n '1,230p' reference/src-9831921/src/lib/score/close-npmle.ts\"",
+  "/bin/zsh -lc 'cat scratch/unittest.log negative-controls/summary.json'",
+  "/bin/zsh -lc 'cat repo/docs/reviews/2026-10-02-pr77-frozen-consumer-replay/r3/identity/identity.json repo/docs/reviews/2026-10-02-pr77-frozen-consumer-replay/r3/fixed/sha256.txt'",
+  "/bin/zsh -lc 'cat verifier/stdout.txt negative-controls/negctl.py'",
+  "/bin/zsh -lc \"sed -n '1,32p' repo/docs/reviews/2026-10-02-pr77-frozen-consumer-replay/r3/identity/repo-snapshot.sha256\"",
+  "/bin/zsh -lc \"rg -n 'knownPopulation|measuredOutcome|parsePatch|GRADE_BANDS|gradeForPercentile' reference/src-9831921/src/lib/augments/broadcast-stats.ts reference/src-9831921/src/lib/champions/augment-pair-stats.ts reference/src-9831921/src/lib/patch.ts reference/src-9831921/src/lib/decision/grade.ts\"",
+  "/bin/zsh -lc 'env -u ARAMGG_DATA_API_KEY -u WASFUN_ARAMGG_LANE /Library/Developer/CommandLineTools/usr/bin/python3 -B scratch/independent_audit.py > scratch/independent-audit.log 2>&1'",
+  "/bin/zsh -lc 'env -u ARAMGG_DATA_API_KEY -u WASFUN_ARAMGG_LANE /Library/Developer/CommandLineTools/usr/bin/python3 -B scratch/adversarial_probes.py > scratch/adversarial-probes.log 2>&1'",
+  "/bin/zsh -lc 'cat reference/src-9831921/src/lib/patch.ts reference/src-9831921/src/lib/decision/grade.ts gates/logs/sandbox-control.log'",
+  "/bin/zsh -lc \"sed -n '190,211p' reference/src-9831921/src/lib/augments/broadcast-stats.ts\"",
+  "/bin/zsh -lc \"sed -n '87,150p' reference/src-9831921/src/lib/champions/augment-pair-stats.ts\"",
+  "/bin/zsh -lc \"rg -n 'known_population|sourceSlug|winRatePopulation|def classify|def roster|def check_no_unknown_population|mutations =|def check_repo_gates|tscErrors|set\\\\(tsc' repo/scripts/aramgg_present.py repo/scripts/verify_aramgg_present.py\"",
+  "/bin/zsh -lc 'cat scratch/independent-audit.log scratch/adversarial-probes.log'",
+  "/bin/zsh -lc \"rg -n 'error TS|Test Files|Tests\\\\s|Ran [0-9]+ test|\"'^OK|[0-9]+ passed|exit [0-9]+|Compiled successfully|Linting|warning|WARN|boundar|''^PASS|error'\"' gates/logs/*.log\"",
+  "/bin/zsh -lc \"/Library/Developer/CommandLineTools/usr/bin/python3 -B -c 'import json; from pathlib import Path; v=json.loads(Path(\\\"verifier/verdict.json\\\").read_bytes()); print(\\\"VERDICT\\\", v[\\\"verdict\\\"]); print(\\\"checks\\\", len(v[\\\"checks\\\"])); [print(json.dumps(c)) for c in v[\\\"checks\\\"] if c[\\\"n\\\"] in (2,3,5,19,20,23,24,25,26,27,29)]'\"",
+  "/bin/zsh -lc '/Library/Developer/CommandLineTools/usr/bin/python3 -B scratch/evidence_audit.py > scratch/evidence-audit.log 2>&1'",
+  "/bin/zsh -lc \"rg -n 'redistribut|resell|rights|licens' repo/docs/aramgg* repo/docs/design/2026-10-03* repo/docs/reviews/2026-10-02-pr77-frozen-consumer-replay/r3/INDEX.md\"",
+  "/bin/zsh -lc 'cat scratch/evidence-audit.log'",
+  "/bin/zsh -lc \"sed -n '1,160p' repo/scripts/verify_public_bundle_boundary.py\"",
+  "/bin/zsh -lc 'cat gates/logs/head-lint.log gates/logs/head-public-boundary.log gates/logs/head-rendered-html-lint.log'",
+  "/bin/zsh -lc \"rg -n 'fetch|readFile|champion-build-feed|data/internal|ARAMGG_DATA_API_KEY|WASFUN_ARAMGG_LANE' repo/src/lib/champions/augment-pair-stats.ts repo/scripts/verify_public_bundle_boundary.py repo/.gitignore repo/package.json repo/src/lib/__tests__/public-data-boundary.test.ts\"",
+  "/bin/zsh -lc 'env -u ARAMGG_DATA_API_KEY -u WASFUN_ARAMGG_LANE /Library/Developer/CommandLineTools/usr/bin/python3 -B scratch/determinism_audit.py > scratch/determinism-audit.log 2>&1'",
+  "/bin/zsh -lc \"sed -n '12,33p' gates/logs/head-build.log\"",
+  "/bin/zsh -lc '/Library/Developer/CommandLineTools/usr/bin/python3 -B -V'",
+  "/bin/zsh -lc \"rg --files repo/docs | rg '(aramgg|free-champion)'\"",
+  "/bin/zsh -lc \"/Library/Developer/CommandLineTools/usr/bin/python3 -B -c 'from pathlib import Path\nfrom fractions import Fraction\nfrom decimal import Decimal\nimport json\nf=json.loads(Path('\\\\''candidate/champion-build-feed.json'\\\\'').read_bytes())\nref=json.loads(Path('\\\\''reference/reference-dump.json'\\\\'').read_bytes())\nout={'\\\\''referenceRows'\\\\'':{variant:sum(len(col['\\\\''augments'\\\\'']) for c in ref[variant].values() for col in c['\\\\''board'\\\\''].get('\\\\''columns'\\\\'',[])) for variant in ('\\\\''asGiven'\\\\'','\\\\''conflictsRemoved'\\\\'')},'\\\\''feedPatch'\\\\'':f['\\\\''patch'\\\\''],'\\\\''counts'\\\\'':f['\\\\''counts'\\\\''],'\\\\''fieldProvenance'\\\\'':f['\\\\''fieldProvenance'\\\\''],'\\\\''units'\\\\'':f['\\\\''units'\\\\''],'\\\\''winRatePatchesSeen'\\\\'':f['\\\\''winRatePatchesSeen'\\\\'']}\nrows=[r for c in f['\\\\''champions'\\\\''].values() for r in c['\\\\''augments'\\\\''] if r.get('\\\\''winRate'\\\\'') is not None]\nout['\\\\''largestArithmeticError'\\\\'']=float(max(abs(Fraction(100*r['\\\\''wins'\\\\''],r['\\\\''games'\\\\''])-Fraction(str(r['\\\\''winRate'\\\\'']))) for r in rows))\nout['\\\\''maximumGames'\\\\'']=max(r['\\\\''games'\\\\''] for r in rows)\nout['\\\\''minimumGames'\\\\'']=min(r['\\\\''games'\\\\''] for r in rows)\nout['\\\\''allCountsSafeDoubleIntegers'\\\\'']=all(0<=r['\\\\''wins'\\\\'']<=r['\\\\''games'\\\\'']<2**53 for r in rows)\nPath('\\\\''scratch/source-statistics.json'\\\\'').write_text(json.dumps(out,indent=2)+'\\\\''\\\\n'\\\\'')\nprint(json.dumps(out,indent=2))\n'\"",
+  "/bin/zsh -lc 'cat review-output.schema.json'",
+  "/bin/zsh -lc 'cat scratch/determinism-audit.log'",
+  "/bin/zsh -lc \"sed -n '190,203p' repo/scripts/aramgg_present.py\"",
+  "/bin/zsh -lc \"/Library/Developer/CommandLineTools/usr/bin/python3 -B -c 'from pathlib import Path\nimport hashlib,json\nm=Path('\\\\''MANIFEST.sha256'\\\\'')\nbad=[]\nentries={}\nfor line in m.read_text().splitlines():\n h,p=line.split(None,1)\n entries[p]=h\n f=Path(p)\n if not f.is_file() or f.is_symlink() or hashlib.sha256(f.read_bytes()).hexdigest()\"'!=h:bad.append(p)\nall_frozen={p.as_posix() for p in Path('\"'\\\\''.'\\\\'').rglob('\\\\''*'\\\\'') if p.is_file() and p.name\"'!='\"'\\\\''MANIFEST.sha256'\\\\'' and p.parts[0]\"'!='\"'\\\\''scratch'\\\\''}\nresult={'\\\\''bundleDigest'\\\\'':hashlib.sha256(m.read_bytes()).hexdigest(),'\\\\''manifestEntries'\\\\'':len(entries),'\\\\''mismatches'\\\\'':bad,'\\\\''unlistedFrozenFiles'\\\\'':sorted(all_frozen-set(entries)),'\\\\''missingFrozenFiles'\\\\'':sorted(set(entries)-all_frozen)}\nresult['\\\\''verified'\\\\'']=not any(result[k] for k in ('\\\\''mismatches'\\\\'','\\\\''unlistedFrozenFiles'\\\\'','\\\\''missingFrozenFiles'\\\\''))\nPath('\\\\''scratch/manifest-final-check.json'\\\\'').write_text(json.dumps(result,indent=2)+'\\\\''\\\\n'\\\\'')\nprint(json.dumps(result,indent=2))\n'\""
+ ]
+}

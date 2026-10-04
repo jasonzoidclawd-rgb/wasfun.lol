@@ -1,0 +1,905 @@
+{
+ "file": "champion-augment-evidence.json",
+ "sha256": "7177988e53ec82e4b6d0f8e9c57ab1d5af93a207b27949b0093cbc45a0b755ea",
+ "bytes": 3449082,
+ "preservedAt": "/Users/jason/wasfun-preservation/aramgg-data-ready-2026-10-04/artifacts/champion-augment-evidence.json",
+ "boundary": "member/server-only: never under public/, never committed",
+ "schemaVersion": 1,
+ "patch": "26.19",
+ "appearance": {
+  "label": "Seen",
+  "denominator": "not defined by the provider; not a pick rate"
+ },
+ "schema": "{schemaVersion, patch, appearance: {label: Seen, denominator}, champions: [{champion, rows: {<augmentId>: {rarity, grade, order, winRate, wins, games, patch, population, appearanceRate, appearanceLabel, appearancePopulation}}}]}",
+ "fields": [
+  "appearanceLabel",
+  "appearancePopulation",
+  "appearanceRate",
+  "games",
+  "grade",
+  "order",
+  "patch",
+  "population",
+  "rarity",
+  "winRate",
+  "wins"
+ ],
+ "champions": 173,
+ "rows": 14212,
+ "populations": [
+  "aramgg-client-upload/WORLD"
+ ],
+ "appearancePopulations": [
+  "tencent/CN"
+ ],
+ "patches": [
+  "26.19"
+ ],
+ "perChampion": {
+  "aatrox": {
+   "prismatic": 38,
+   "gold": 39,
+   "silver": 19
+  },
+  "ahri": {
+   "prismatic": 32,
+   "gold": 34,
+   "silver": 25
+  },
+  "akali": {
+   "prismatic": 28,
+   "gold": 29,
+   "silver": 17
+  },
+  "akshan": {
+   "prismatic": 18,
+   "gold": 21,
+   "silver": 18
+  },
+  "alistar": {
+   "prismatic": 37,
+   "gold": 40,
+   "silver": 28
+  },
+  "ambessa": {
+   "prismatic": 29,
+   "gold": 34,
+   "silver": 13
+  },
+  "amumu": {
+   "prismatic": 29,
+   "gold": 39,
+   "silver": 26
+  },
+  "anivia": {
+   "prismatic": 25,
+   "gold": 26,
+   "silver": 16
+  },
+  "annie": {
+   "prismatic": 20,
+   "gold": 26,
+   "silver": 18
+  },
+  "aphelios": {
+   "prismatic": 22,
+   "gold": 24,
+   "silver": 22
+  },
+  "ashe": {
+   "prismatic": 40,
+   "gold": 37,
+   "silver": 34
+  },
+  "aurelionsol": {
+   "prismatic": 35,
+   "gold": 25,
+   "silver": 16
+  },
+  "aurora": {
+   "prismatic": 35,
+   "gold": 34,
+   "silver": 25
+  },
+  "azir": {
+   "prismatic": 24,
+   "gold": 27,
+   "silver": 19
+  },
+  "bard": {
+   "prismatic": 9,
+   "gold": 16,
+   "silver": 11
+  },
+  "belveth": {
+   "prismatic": 29,
+   "gold": 41,
+   "silver": 19
+  },
+  "blitzcrank": {
+   "prismatic": 38,
+   "gold": 44,
+   "silver": 29
+  },
+  "brand": {
+   "prismatic": 39,
+   "gold": 32,
+   "silver": 25
+  },
+  "braum": {
+   "prismatic": 17,
+   "gold": 23,
+   "silver": 12
+  },
+  "briar": {
+   "prismatic": 29,
+   "gold": 37,
+   "silver": 18
+  },
+  "caitlyn": {
+   "prismatic": 32,
+   "gold": 30,
+   "silver": 24
+  },
+  "camille": {
+   "prismatic": 22,
+   "gold": 29,
+   "silver": 11
+  },
+  "cassiopeia": {
+   "prismatic": 18,
+   "gold": 23,
+   "silver": 15
+  },
+  "chogath": {
+   "prismatic": 42,
+   "gold": 43,
+   "silver": 29
+  },
+  "corki": {
+   "prismatic": 32,
+   "gold": 32,
+   "silver": 26
+  },
+  "darius": {
+   "prismatic": 40,
+   "gold": 43,
+   "silver": 25
+  },
+  "diana": {
+   "prismatic": 35,
+   "gold": 37,
+   "silver": 24
+  },
+  "draven": {
+   "prismatic": 28,
+   "gold": 25,
+   "silver": 19
+  },
+  "drmundo": {
+   "prismatic": 39,
+   "gold": 36,
+   "silver": 19
+  },
+  "ekko": {
+   "prismatic": 35,
+   "gold": 31,
+   "silver": 25
+  },
+  "elise": {
+   "prismatic": 14,
+   "gold": 16,
+   "silver": 10
+  },
+  "evelynn": {
+   "prismatic": 9,
+   "gold": 15,
+   "silver": 7
+  },
+  "ezreal": {
+   "prismatic": 40,
+   "gold": 36,
+   "silver": 28
+  },
+  "fiddlesticks": {
+   "prismatic": 31,
+   "gold": 44,
+   "silver": 24
+  },
+  "fiora": {
+   "prismatic": 34,
+   "gold": 39,
+   "silver": 21
+  },
+  "fizz": {
+   "prismatic": 35,
+   "gold": 37,
+   "silver": 22
+  },
+  "galio": {
+   "prismatic": 41,
+   "gold": 39,
+   "silver": 25
+  },
+  "gangplank": {
+   "prismatic": 31,
+   "gold": 30,
+   "silver": 20
+  },
+  "garen": {
+   "prismatic": 41,
+   "gold": 45,
+   "silver": 25
+  },
+  "gnar": {
+   "prismatic": 26,
+   "gold": 34,
+   "silver": 15
+  },
+  "gragas": {
+   "prismatic": 35,
+   "gold": 42,
+   "silver": 24
+  },
+  "graves": {
+   "prismatic": 42,
+   "gold": 33,
+   "silver": 25
+  },
+  "gwen": {
+   "prismatic": 34,
+   "gold": 34,
+   "silver": 16
+  },
+  "hecarim": {
+   "prismatic": 38,
+   "gold": 39,
+   "silver": 22
+  },
+  "heimerdinger": {
+   "prismatic": 27,
+   "gold": 26,
+   "silver": 14
+  },
+  "hwei": {
+   "prismatic": 28,
+   "gold": 27,
+   "silver": 15
+  },
+  "illaoi": {
+   "prismatic": 35,
+   "gold": 34,
+   "silver": 15
+  },
+  "irelia": {
+   "prismatic": 24,
+   "gold": 24,
+   "silver": 13
+  },
+  "ivern": {
+   "prismatic": 9,
+   "gold": 12,
+   "silver": 6
+  },
+  "janna": {
+   "prismatic": 22,
+   "gold": 23,
+   "silver": 14
+  },
+  "jarvaniv": {
+   "prismatic": 44,
+   "gold": 46,
+   "silver": 28
+  },
+  "jax": {
+   "prismatic": 37,
+   "gold": 42,
+   "silver": 24
+  },
+  "jayce": {
+   "prismatic": 30,
+   "gold": 33,
+   "silver": 22
+  },
+  "jhin": {
+   "prismatic": 31,
+   "gold": 29,
+   "silver": 23
+  },
+  "jinx": {
+   "prismatic": 30,
+   "gold": 28,
+   "silver": 20
+  },
+  "kaisa": {
+   "prismatic": 40,
+   "gold": 37,
+   "silver": 33
+  },
+  "kalista": {
+   "prismatic": 18,
+   "gold": 20,
+   "silver": 17
+  },
+  "karma": {
+   "prismatic": 29,
+   "gold": 33,
+   "silver": 20
+  },
+  "karthus": {
+   "prismatic": 31,
+   "gold": 31,
+   "silver": 22
+  },
+  "kassadin": {
+   "prismatic": 27,
+   "gold": 33,
+   "silver": 18
+  },
+  "katarina": {
+   "prismatic": 42,
+   "gold": 35,
+   "silver": 23
+  },
+  "kayle": {
+   "prismatic": 28,
+   "gold": 28,
+   "silver": 20
+  },
+  "kayn": {
+   "prismatic": 33,
+   "gold": 33,
+   "silver": 19
+  },
+  "kennen": {
+   "prismatic": 24,
+   "gold": 32,
+   "silver": 20
+  },
+  "khazix": {
+   "prismatic": 31,
+   "gold": 32,
+   "silver": 20
+  },
+  "kindred": {
+   "prismatic": 20,
+   "gold": 24,
+   "silver": 20
+  },
+  "kled": {
+   "prismatic": 9,
+   "gold": 15,
+   "silver": 7
+  },
+  "kogmaw": {
+   "prismatic": 33,
+   "gold": 30,
+   "silver": 25
+  },
+  "ksante": {
+   "prismatic": 20,
+   "gold": 26,
+   "silver": 13
+  },
+  "leblanc": {
+   "prismatic": 26,
+   "gold": 27,
+   "silver": 17
+  },
+  "leesin": {
+   "prismatic": 36,
+   "gold": 38,
+   "silver": 22
+  },
+  "leona": {
+   "prismatic": 25,
+   "gold": 32,
+   "silver": 16
+  },
+  "lillia": {
+   "prismatic": 39,
+   "gold": 34,
+   "silver": 23
+  },
+  "lissandra": {
+   "prismatic": 28,
+   "gold": 39,
+   "silver": 22
+  },
+  "locke": {
+   "prismatic": 27,
+   "gold": 26,
+   "silver": 19
+  },
+  "lucian": {
+   "prismatic": 42,
+   "gold": 35,
+   "silver": 31
+  },
+  "lulu": {
+   "prismatic": 15,
+   "gold": 22,
+   "silver": 13
+  },
+  "lux": {
+   "prismatic": 33,
+   "gold": 28,
+   "silver": 23
+  },
+  "malphite": {
+   "prismatic": 44,
+   "gold": 45,
+   "silver": 30
+  },
+  "malzahar": {
+   "prismatic": 29,
+   "gold": 26,
+   "silver": 17
+  },
+  "maokai": {
+   "prismatic": 42,
+   "gold": 42,
+   "silver": 27
+  },
+  "masteryi": {
+   "prismatic": 37,
+   "gold": 43,
+   "silver": 29
+  },
+  "mel": {
+   "prismatic": 33,
+   "gold": 29,
+   "silver": 19
+  },
+  "milio": {
+   "prismatic": 20,
+   "gold": 23,
+   "silver": 14
+  },
+  "missfortune": {
+   "prismatic": 41,
+   "gold": 39,
+   "silver": 33
+  },
+  "monkeyking": {
+   "prismatic": 36,
+   "gold": 39,
+   "silver": 22
+  },
+  "mordekaiser": {
+   "prismatic": 45,
+   "gold": 44,
+   "silver": 26
+  },
+  "morgana": {
+   "prismatic": 38,
+   "gold": 36,
+   "silver": 21
+  },
+  "naafiri": {
+   "prismatic": 24,
+   "gold": 25,
+   "silver": 17
+  },
+  "nami": {
+   "prismatic": 22,
+   "gold": 23,
+   "silver": 16
+  },
+  "nasus": {
+   "prismatic": 41,
+   "gold": 46,
+   "silver": 29
+  },
+  "nautilus": {
+   "prismatic": 40,
+   "gold": 38,
+   "silver": 24
+  },
+  "neeko": {
+   "prismatic": 24,
+   "gold": 29,
+   "silver": 19
+  },
+  "nidalee": {
+   "prismatic": 35,
+   "gold": 39,
+   "silver": 22
+  },
+  "nilah": {
+   "prismatic": 10,
+   "gold": 14,
+   "silver": 9
+  },
+  "nocturne": {
+   "prismatic": 29,
+   "gold": 40,
+   "silver": 20
+  },
+  "nunu": {
+   "prismatic": 28,
+   "gold": 39,
+   "silver": 20
+  },
+  "olaf": {
+   "prismatic": 21,
+   "gold": 25,
+   "silver": 11
+  },
+  "orianna": {
+   "prismatic": 30,
+   "gold": 29,
+   "silver": 20
+  },
+  "ornn": {
+   "prismatic": 30,
+   "gold": 34,
+   "silver": 21
+  },
+  "pantheon": {
+   "prismatic": 34,
+   "gold": 43,
+   "silver": 24
+  },
+  "poppy": {
+   "prismatic": 27,
+   "gold": 35,
+   "silver": 18
+  },
+  "pyke": {
+   "prismatic": 33,
+   "gold": 37,
+   "silver": 21
+  },
+  "qiyana": {
+   "prismatic": 24,
+   "gold": 27,
+   "silver": 18
+  },
+  "quinn": {
+   "prismatic": 20,
+   "gold": 23,
+   "silver": 17
+  },
+  "rakan": {
+   "prismatic": 15,
+   "gold": 23,
+   "silver": 14
+  },
+  "rammus": {
+   "prismatic": 14,
+   "gold": 25,
+   "silver": 12
+  },
+  "reksai": {
+   "prismatic": 6,
+   "gold": 13,
+   "silver": 7
+  },
+  "rell": {
+   "prismatic": 28,
+   "gold": 30,
+   "silver": 19
+  },
+  "renata": {
+   "prismatic": 23,
+   "gold": 32,
+   "silver": 18
+  },
+  "renekton": {
+   "prismatic": 26,
+   "gold": 35,
+   "silver": 15
+  },
+  "rengar": {
+   "prismatic": 35,
+   "gold": 40,
+   "silver": 20
+  },
+  "riven": {
+   "prismatic": 28,
+   "gold": 32,
+   "silver": 16
+  },
+  "rumble": {
+   "prismatic": 33,
+   "gold": 36,
+   "silver": 22
+  },
+  "ryze": {
+   "prismatic": 30,
+   "gold": 33,
+   "silver": 17
+  },
+  "samira": {
+   "prismatic": 25,
+   "gold": 31,
+   "silver": 20
+  },
+  "sejuani": {
+   "prismatic": 29,
+   "gold": 30,
+   "silver": 18
+  },
+  "senna": {
+   "prismatic": 38,
+   "gold": 39,
+   "silver": 22
+  },
+  "seraphine": {
+   "prismatic": 38,
+   "gold": 34,
+   "silver": 22
+  },
+  "sett": {
+   "prismatic": 42,
+   "gold": 44,
+   "silver": 25
+  },
+  "shaco": {
+   "prismatic": 40,
+   "gold": 41,
+   "silver": 28
+  },
+  "shen": {
+   "prismatic": 35,
+   "gold": 40,
+   "silver": 20
+  },
+  "shyvana": {
+   "prismatic": 35,
+   "gold": 44,
+   "silver": 28
+  },
+  "singed": {
+   "prismatic": 42,
+   "gold": 40,
+   "silver": 25
+  },
+  "sion": {
+   "prismatic": 38,
+   "gold": 37,
+   "silver": 25
+  },
+  "sivir": {
+   "prismatic": 25,
+   "gold": 29,
+   "silver": 18
+  },
+  "skarner": {
+   "prismatic": 21,
+   "gold": 27,
+   "silver": 17
+  },
+  "smolder": {
+   "prismatic": 35,
+   "gold": 32,
+   "silver": 22
+  },
+  "sona": {
+   "prismatic": 22,
+   "gold": 27,
+   "silver": 14
+  },
+  "soraka": {
+   "prismatic": 23,
+   "gold": 28,
+   "silver": 15
+  },
+  "swain": {
+   "prismatic": 43,
+   "gold": 41,
+   "silver": 26
+  },
+  "sylas": {
+   "prismatic": 37,
+   "gold": 44,
+   "silver": 28
+  },
+  "syndra": {
+   "prismatic": 28,
+   "gold": 27,
+   "silver": 19
+  },
+  "tahmkench": {
+   "prismatic": 40,
+   "gold": 39,
+   "silver": 28
+  },
+  "taliyah": {
+   "prismatic": 18,
+   "gold": 23,
+   "silver": 16
+  },
+  "talon": {
+   "prismatic": 28,
+   "gold": 27,
+   "silver": 16
+  },
+  "taric": {
+   "prismatic": 10,
+   "gold": 19,
+   "silver": 9
+  },
+  "teemo": {
+   "prismatic": 40,
+   "gold": 34,
+   "silver": 25
+  },
+  "thresh": {
+   "prismatic": 32,
+   "gold": 36,
+   "silver": 28
+  },
+  "tristana": {
+   "prismatic": 25,
+   "gold": 29,
+   "silver": 20
+  },
+  "trundle": {
+   "prismatic": 50,
+   "gold": 43,
+   "silver": 31
+  },
+  "tryndamere": {
+   "prismatic": 36,
+   "gold": 39,
+   "silver": 21
+  },
+  "twistedfate": {
+   "prismatic": 34,
+   "gold": 37,
+   "silver": 26
+  },
+  "twitch": {
+   "prismatic": 36,
+   "gold": 30,
+   "silver": 25
+  },
+  "udyr": {
+   "prismatic": 41,
+   "gold": 48,
+   "silver": 32
+  },
+  "urgot": {
+   "prismatic": 26,
+   "gold": 34,
+   "silver": 15
+  },
+  "varus": {
+   "prismatic": 34,
+   "gold": 34,
+   "silver": 25
+  },
+  "vayne": {
+   "prismatic": 29,
+   "gold": 30,
+   "silver": 24
+  },
+  "veigar": {
+   "prismatic": 30,
+   "gold": 26,
+   "silver": 18
+  },
+  "velkoz": {
+   "prismatic": 26,
+   "gold": 26,
+   "silver": 18
+  },
+  "vex": {
+   "prismatic": 17,
+   "gold": 24,
+   "silver": 18
+  },
+  "vi": {
+   "prismatic": 31,
+   "gold": 40,
+   "silver": 20
+  },
+  "viego": {
+   "prismatic": 34,
+   "gold": 34,
+   "silver": 22
+  },
+  "viktor": {
+   "prismatic": 27,
+   "gold": 26,
+   "silver": 17
+  },
+  "vladimir": {
+   "prismatic": 37,
+   "gold": 36,
+   "silver": 25
+  },
+  "volibear": {
+   "prismatic": 37,
+   "gold": 41,
+   "silver": 24
+  },
+  "warwick": {
+   "prismatic": 23,
+   "gold": 30,
+   "silver": 14
+  },
+  "xayah": {
+   "prismatic": 26,
+   "gold": 29,
+   "silver": 21
+  },
+  "xerath": {
+   "prismatic": 24,
+   "gold": 25,
+   "silver": 17
+  },
+  "xinzhao": {
+   "prismatic": 44,
+   "gold": 47,
+   "silver": 28
+  },
+  "yasuo": {
+   "prismatic": 43,
+   "gold": 33,
+   "silver": 25
+  },
+  "yone": {
+   "prismatic": 42,
+   "gold": 34,
+   "silver": 22
+  },
+  "yorick": {
+   "prismatic": 5,
+   "gold": 14,
+   "silver": 4
+  },
+  "yunara": {
+   "prismatic": 27,
+   "gold": 25,
+   "silver": 21
+  },
+  "yuumi": {
+   "prismatic": 21,
+   "gold": 22,
+   "silver": 14
+  },
+  "zaahen": {
+   "prismatic": 34,
+   "gold": 42,
+   "silver": 17
+  },
+  "zac": {
+   "prismatic": 22,
+   "gold": 27,
+   "silver": 12
+  },
+  "zed": {
+   "prismatic": 37,
+   "gold": 30,
+   "silver": 21
+  },
+  "zeri": {
+   "prismatic": 22,
+   "gold": 25,
+   "silver": 21
+  },
+  "ziggs": {
+   "prismatic": 26,
+   "gold": 27,
+   "silver": 16
+  },
+  "zilean": {
+   "prismatic": 25,
+   "gold": 25,
+   "silver": 15
+  },
+  "zoe": {
+   "prismatic": 22,
+   "gold": 26,
+   "silver": 18
+  },
+  "zyra": {
+   "prismatic": 27,
+   "gold": 28,
+   "silver": 16
+  }
+ }
+}

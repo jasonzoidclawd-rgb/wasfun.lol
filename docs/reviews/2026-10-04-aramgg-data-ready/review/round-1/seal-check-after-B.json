@@ -1,0 +1,15 @@
+{
+ "checkedAt": "2026-10-04 07:19:59 +0800",
+ "path": "review/A",
+ "mode": "0o0",
+ "ctime": "2026-10-04 06:59:44 +0800",
+ "mtime": "2026-10-04 06:59:33 +0800",
+ "sealedAt": "2026-10-04 06:59:44 +0800",
+ "bStarted": "2026-10-04 06:59:51 +0800",
+ "bEnded": "2026-10-04 07:16:08 +0800",
+ "listing": {
+  "exit": 1,
+  "stderr": "ls: /private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/dr/review/A: Permission denied"
+ },
+ "unchangedSinceSeal": true
+}

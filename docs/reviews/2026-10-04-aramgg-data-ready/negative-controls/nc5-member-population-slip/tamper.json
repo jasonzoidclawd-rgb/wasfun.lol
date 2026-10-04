@@ -1,0 +1,22 @@
+{
+ "tamper": "aatrox ARAM_ApexInventor: member population set to unknown/unknown",
+ "verdict": "FAIL",
+ "exit": 1,
+ "failedChecks": [
+  5,
+  10,
+  13,
+  16,
+  21,
+  23
+ ],
+ "expectedAtLeast": [
+  10,
+  13,
+  16,
+  21,
+  23
+ ],
+ "caught": true,
+ "verdictSha256": "54bb3bcfabb7de22ded1a4f8e82e458337b55fe41a7d5dc3e23ca6642ff454e3"
+}

@@ -1,0 +1,160 @@
+{
+  "verdict": "FAIL",
+  "bundleDigest": "1d526905e3e00014bdf06b95ba9f745e5e8fc8c92f92476973d45bd3c385cb03",
+  "manifestVerified": true,
+  "reproduced": {
+    "ran": true,
+    "freeSha256": "c130f6acb40b15d4fe55d4b61f675f7349268cf0f7fadd7fcea3a5ffe0e15ade",
+    "memberSha256": "7177988e53ec82e4b6d0f8e9c57ab1d5af93a207b27949b0093cbc45a0b755ea",
+    "reportSha256": "f0f6181eeb7f410f158694dccac2529f1ce421f4ae0d456db5453e1e08235674",
+    "identical": true
+  },
+  "answers": [
+    {
+      "n": 1,
+      "status": "SATISFIED",
+      "answer": "Every frozen graded/member row matches exactly one measured row belonging to that champion.",
+      "evidence": "Ran /usr/bin/python3 -B scratch/audit.py: all 14,212 rows matched their champion, augment, counts and provenance; all 173 sourceSlug values matched roster IDs. See scratch/audit-results.json."
+    },
+    {
+      "n": 2,
+      "status": "SATISFIED",
+      "answer": "The frozen artifacts contain no global-copy outcomes. Global-copy/mixed feed semantics are refused, and missing outcomes receive no fallback.",
+      "evidence": "Compiler semantics gate and verifier checks 13–14. Independent audit confirmed seven measured rates equal global rates, four graded, each supported by its own champion-specific wins/games. The compiler never reads the global feed."
+    },
+    {
+      "n": 3,
+      "status": "SATISFIED",
+      "answer": "All published rates reproduce from whole, consistent wins/games within the reference rounding tolerance.",
+      "evidence": "scratch/audit.py independently checked all 20,082 measured source rows and all 14,212 member rows using rational arithmetic; games > 0 and 0 <= wins <= games. The 19 compiler tests also passed."
+    },
+    {
+      "n": 4,
+      "status": "VIOLATED",
+      "answer": "The frozen rows have valid provenance, but the compiler does not fail closed on unknown or malformed populations.",
+      "evidence": "Ran /usr/bin/python3 -B scratch/probes.py. Replacing Aatrox outcome populations with invented-source/MARS, unknown/unknown or aramgg-client-upload/WO\\nRLD still produced 96 unchanged grades, member evidence and zero invalid-population exclusions. See scratch/probe-results.json."
+    },
+    {
+      "n": 5,
+      "status": "SATISFIED",
+      "answer": "No invented history or historical input is used. Priors are fitted model internals and are not published as observations.",
+      "evidence": "Compiler posteriors() uses only the accepted current champion/rarity column. CLI reads only feed, catalog, roster and compiler bytes; artifact field audit found no history, prior, lift or posterior fields."
+    },
+    {
+      "n": 6,
+      "status": "SATISFIED",
+      "answer": "All three artifacts reproduce byte-for-byte with the committed compiler.",
+      "evidence": "Ran /usr/bin/python3 -B repo/scripts/aramgg_present.py --feed candidate/champion-build-feed.json --augments repo/public/data/augments.json --champions repo/public/data/champions.json --out scratch/reproduced. All three hashes equal artifacts/."
+    },
+    {
+      "n": 7,
+      "status": "SATISFIED",
+      "answer": "All 519 columns match reference order and grades after the mechanically justified catalog-conflict exclusion.",
+      "evidence": "scratch/audit.py checked 519/519 columns and 14,212/14,212 posterior IEEE bits. As-given reference has 14,225 rows; excluding ARAM_RabbleRousing removes 13 rows and changes exactly its 13 Gold columns. Reviewed both reference harnesses and the TypeScript lift, prior, posterior and band calculations."
+    },
+    {
+      "n": 8,
+      "status": "SATISFIED",
+      "answer": "Grades and ordering are deterministic across the evidenced interpreters, hash seeds and input ordering.",
+      "evidence": "Verifier check 19 records identical Python 3.11.15/3.9.6 outputs with seeds 1/2. Independent seed 314159 and reversed-input seed 271828 runs preserved free/member bytes. Reordered-input reports differ only in input hashes, as expected."
+    },
+    {
+      "n": 9,
+      "status": "SATISFIED",
+      "answer": "Champion enumeration comes from the canonical roster without a hardcoded count.",
+      "evidence": "Compiler roster() and compile_presentation() iterate roster entries. Independent audit confirmed exactly the roster's 173 champions, each with Prismatic, Gold and Silver groups, in both artifacts."
+    },
+    {
+      "n": 10,
+      "status": "SATISFIED",
+      "answer": "A future champion receives output without code changes, including an honest empty state when absent from the feed.",
+      "evidence": "scratch/probes.py added champion #174: both artifacts contained 174 champions; the new entry was unavailable/no-champion with three empty groups and no evidence; existing boards were unchanged. The passing unit suite also tests a new champion with synthetic measured rows."
+    },
+    {
+      "n": 11,
+      "status": "SATISFIED",
+      "answer": "The free artifact contains only identity, patch, availability/schema metadata, rarity, grade and order.",
+      "evidence": "scratch/audit.py checked exact keys throughout all 14,212 free rows: augmentId, slug, grade, order. No rates, counts, populations, confidence internals or model floats are present."
+    },
+    {
+      "n": 12,
+      "status": "SATISFIED",
+      "answer": "The free artifact exposes no member measurements recoverable beyond its permitted ranking information.",
+      "evidence": "Independent exact-field audit and verifier check 9 confirm only catalog identities, ordinal ranks and rank-derived letters. There are no measurements, evidence references or numerical model values from which rates/counts can be inverted."
+    },
+    {
+      "n": 13,
+      "status": "SATISFIED",
+      "answer": "Every member row joins one-to-one to the free row with identical champion, rarity, grade and order.",
+      "evidence": "scratch/audit.py checked exact ID-set equality and all joined fields for 14,212 rows across 173 champions; no orphan or additional member rows."
+    },
+    {
+      "n": 14,
+      "status": "SATISFIED",
+      "answer": "Appearance is labelled Seen, with its denominator explicitly unconfirmed; it is not presented as PR.",
+      "evidence": "All 14,212 member appearanceLabel values equal Seen and rates/populations equal their source rows. Member metadata says the denominator is not defined by the provider; verifier check 10 checks for pick-rate keys."
+    },
+    {
+      "n": 15,
+      "status": "SATISFIED",
+      "answer": "Every source row is accounted for exactly once as graded or excluded with a reason.",
+      "evidence": "Independent reconciliation: 21,644 = 14,212 + 7,432. Exclusions: unresolved 1,193; catalog conflict 13; non-live 277; missing outcome 1,499; invalid patch 63; off-patch 4,387. All other reasons zero. Per-row fates are in scratch/row-fates.json."
+    },
+    {
+      "n": 16,
+      "status": "SATISFIED",
+      "answer": "Every older/off-patch source row is excluded.",
+      "evidence": "Independent recount found 4,142 measured rows on 26.18 and 486 on 26.17, none published. Of these, 4,387 are classified off-patch; the remainder receive earlier exclusion reasons. Additional 26.18/26.20 probes produced zero grades/evidence."
+    },
+    {
+      "n": 17,
+      "status": "VIOLATED",
+      "answer": "Unknown and malformed populations can reach graded data when applied uniformly to a column.",
+      "evidence": "repo/scripts/aramgg_present.py:194 checks only two nonempty parts other than unstated; classify() never checks declared outcome-population membership. scratch/probe-results.json demonstrates four population slips, each retaining 96 Aatrox grades. Verifier check 16's mutations omit uniform undeclared populations and embedded control characters."
+    },
+    {
+      "n": 18,
+      "status": "SATISFIED",
+      "answer": "Malformed patches cannot reach the frozen graded data; row syntax and exact feed-patch equality are enforced.",
+      "evidence": "Compiler is_patch()/classify(); independent artifact audit; malformed newline-patch probe produced zero rows. Verifier check 17 and the passing compiler tests cover spaces, full-width digits, prefixes, extra dots, missing and numeric patches."
+    },
+    {
+      "n": 19,
+      "status": "SATISFIED",
+      "answer": "Candidate, compiler and artifact hashes are frozen and reproducible.",
+      "evidence": "All 1,369 manifest entries verified before and after review. Champion candidate e3c152d3528324f7d44462ae140ec75a4c0f4cda78e6761a29087143539e7a16 and global candidate 80804590b1eec68b9f52b0bd64a0ce198953086cf5bbdc1b7cb591b3ffa3bc81 match both r3 pins. Compiler hash 52efa950e4c3082959c45f129af3a8d3bdfe9b261f43034bfe6f78532605b60c matches report inputs."
+    },
+    {
+      "n": 20,
+      "status": "SATISFIED",
+      "answer": "These artifacts provide the champion presentation data without another paid ARAMGG request.",
+      "evidence": "Offline compiler reproduction succeeded. Compiler has no network, key, lane or fetch dependency. All 18 recorded gates prove absent key/lane and denied external network; sandbox control records EPERM. Current-catalog reproduction preserves free/member bytes."
+    }
+  ],
+  "blockers": [
+    {
+      "title": "Population validation does not fail closed",
+      "detail": "The compiler accepts arbitrary or malformed source/region strings without establishing that they identify a known outcome population. Uniform invalid populations evade the mixed-population guard. Add population validation and matching negative controls; parity with the reference's shared weak predicate does not satisfy this contract.",
+      "evidence": "repo/scripts/aramgg_present.py:194 and :359; scratch/probes.py; scratch/probe-results.json. invented-source/MARS, unknown/unknown, tencent/CN and aramgg-client-upload/WO\\nRLD each produced 96 grades and member rows while the unchanged feed declares only aramgg-client-upload/WORLD. Verifier mutation gap: repo/scripts/verify_aramgg_present.py:804."
+    },
+    {
+      "title": "The recorded gates do not meet the green-gates requirement",
+      "detail": "Head typecheck exited 1 with 11 errors. They are identical to base, so this is not a regression, but the gates are not all green. Verifier check 26 ignores typecheck exit status and incorrectly reports every gate green. Repair the failing gate or establish an explicit acceptance exception, and make the verifier report the actual condition.",
+      "evidence": "gates/logs/head-tsc.log and base-tsc.log both end exit 1. scratch/gate-audit-results.json verifies all 18 log hashes and identical diagnostics. repo/scripts/verify_aramgg_present.py:1068 reads diagnostics without enforcing tsc exit; :1092 reports green."
+    }
+  ],
+  "risks": [
+    {
+      "title": "Empty groups can still carry graded status",
+      "detail": "Off-patch probes exclude every row but leave champion status graded. Empty arrays remain honest, but consumers must inspect group contents rather than rely on status alone. See scratch/probe-results.json.",
+      "severity": "low"
+    },
+    {
+      "title": "New consumer boundary is not exercised",
+      "detail": "The boundary gates cover the existing repository while these artifacts remain outside it; verifier check 24 scanned zero bundle files. Server-only placement and member authorization must remain enforced when the evidence artifact is integrated.",
+      "severity": "medium"
+    }
+  ],
+  "questions": [],
+  "summary": "The frozen artifacts reproduce exactly and pass independent row, arithmetic, disclosure, join and reference-parity audits. Integration readiness fails because population validation accepts unknown/malformed inputs and the claimed green gate state includes a failing typecheck. All generated review files are under scratch/; bundle files remain unchanged."
+}

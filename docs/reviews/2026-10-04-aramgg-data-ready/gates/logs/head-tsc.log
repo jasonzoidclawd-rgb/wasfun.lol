@@ -1,0 +1,48 @@
+gate: head:tsc
+rev: fd2060e8b75468daa70d0c8b541f65191a436dc7
+dir: /Users/jason/Desktop/mayhem-oracle-worktrees/wasfun-aramgg-frozen-fix
+cmd: ./node_modules/.bin/tsc --noEmit -p tsconfig.json
+sandbox: (version 1)(allow default)(deny network*)(allow network-bind (local ip "localhost:*"))(allow network-inbound (local ip "localhost:*"))(allow network-outbound (remote ip "localhost:*"))
+started: 2026-10-04 07:38:59 +0800 Asia/Taipei
+env ARAMGG_DATA_API_KEY: absent
+env WASFUN_ARAMGG_LANE: absent
+---
+src/__tests__/augment-authority-model.test.ts(91,19): error TS2352: Conversion of type '{ patch: string; scraped_at: string; schemaVersion: string; sources: { definition: string; display: string; win_rate: string; preserved: string; }; counts: { augments: number; availability: { confirmed_live: number; ... 4 more ...; conflict: number; }; winRateCoverage: number; }; augments: ({ ...; } | ... 121 more ....' to type '{ augments: Augment[]; }' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.
+  Types of property 'augments' are incompatible.
+    Type '({ augmentId: string; slug: string; name: string; displayName: string; rarity: string; cdragonRarity: string; icon: string; cdragonIcon: { large: string; small: string; rosterSmall: string; }; names: { ...; }; ... 23 more ...; recentChanges?: undefined; } | ... 121 more ... | { ...; })[]' is not comparable to type 'Augment[]'.
+      Type '{ augmentId: string; slug: string; name: string; displayName: string; rarity: string; cdragonRarity: string; icon: string; cdragonIcon: { large: string; small: string; rosterSmall: string; }; names: { ...; }; ... 23 more ...; recentChanges?: undefined; } | ... 121 more ... | { ...; }' is not comparable to type 'Augment'.
+        Type '{ augmentId: string; slug: string; name: string; displayName: string; rarity: string; cdragonRarity: string; icon: string; cdragonIcon: { large: string; small: string; rosterSmall: string; }; names: { ...; }; ... 23 more ...; recentChanges?: undefined; }' is not comparable to type 'Augment'.
+          Types of property 'provenance' are incompatible.
+            Type '{ definition: string; augmentId: string; name: string; names: { en: string; zh_cn: string; zh_tw: string; ja: string; ko: string; }; rarity: string; icon: { large: string; small: string; rosterSmall: string; }; ... 13 more ...; cdragon_registry?: undefined; }' is not comparable to type 'JsonValue | undefined'.
+              Type '{ definition: string; augmentId: string; name: string; names: { en: string; zh_cn: string; zh_tw: string; ja: string; ko: string; }; rarity: string; icon: { large: string; small: string; rosterSmall: string; }; ... 13 more ...; cdragon_registry?: undefined; }' is not comparable to type '{ [key: string]: JsonValue; }'.
+                Property '"cdragon_registry"' is incompatible with index signature.
+                  Type 'undefined' is not comparable to type 'JsonValue'.
+src/lib/__tests__/data-integrity.test.ts(72,45): error TS2345: Argument of type '{}' is not assignable to parameter of type 'string'.
+src/lib/__tests__/overlay-decision-parity.test.ts(90,37): error TS18048: 'fixture.context.offeredAugmentSlugs' is possibly 'undefined'.
+src/lib/__tests__/patch-notes-detail-route.test.ts(44,49): error TS2345: Argument of type '{ schema_version: number; patch: string; source: string; sourceKind: string; status: string; sourceUrl: string; scraped_at: string; patches: ({ version: string; title: string; released: string; sourceUrl: string; ... 5 more ...; summary: { ...; }; } | { ...; })[]; }' is not assignable to parameter of type 'PatchNotesData'.
+  Types of property 'status' are incompatible.
+    Type 'string' is not assignable to type 'PatchSourceStatus | undefined'.
+src/lib/__tests__/sitemap.test.ts(58,37): error TS2345: Argument of type '{ schema_version: number; patch: string; source: string; sourceKind: string; status: string; sourceUrl: string; scraped_at: string; patches: ({ version: string; title: string; released: string; sourceUrl: string; ... 5 more ...; summary: { ...; }; } | { ...; })[]; }' is not assignable to parameter of type 'PatchNotesData'.
+  Types of property 'status' are incompatible.
+    Type 'string' is not assignable to type 'PatchSourceStatus | undefined'.
+src/lib/__tests__/sitemap.test.ts(68,29): error TS2363: The right-hand side of an arithmetic operation must be of type 'any', 'number', 'bigint' or an enum type.
+src/lib/__tests__/sitemap.test.ts(76,7): error TS2345: Argument of type '{ schema_version: number; patch: string; source: string; sourceKind: string; status: string; sourceUrl: string; scraped_at: string; patches: ({ version: string; title: string; released: string; sourceUrl: string; ... 5 more ...; summary: { ...; }; } | { ...; })[]; }' is not assignable to parameter of type 'PatchNotesData'.
+  Types of property 'status' are incompatible.
+    Type 'string' is not assignable to type 'PatchSourceStatus | undefined'.
+src/lib/__tests__/sitemap.test.ts(122,48): error TS2339: Property 'id' does not exist on type '{ slug: string; name: string; cost: number; recipe: string[]; stats: string; categories: string[]; description: string; mayhemTag: string; icon: string; tier: string; wikiPassives: { label: string; text: string; }[]; wikiNotes: string[]; }'.
+src/lib/bigquery/calibration-schema-cli.test.ts(78,19): error TS2339: Property 'validation' does not exist on type 'SchemaCliSummary'.
+  Property 'validation' does not exist on type 'CreateMissingSummary'.
+src/lib/bigquery/calibration-schema-cli.test.ts(101,7): error TS2322: Type 'Mock<() => { projectId: string; dataset: string; datasetExists(): Promise<boolean>; getTableSchema(table: string): Promise<{ exists: boolean; fields?: undefined; } | { exists: boolean; fields: BigQueryTableField[] | undefined; }>; createTable(table: string): Promise<...>; }>' is not assignable to type '(() => BigQuerySchemaClientWithTarget) | undefined'.
+  Type 'Mock<() => { projectId: string; dataset: string; datasetExists(): Promise<boolean>; getTableSchema(table: string): Promise<{ exists: boolean; fields?: undefined; } | { exists: boolean; fields: BigQueryTableField[] | undefined; }>; createTable(table: string): Promise<...>; }>' is not assignable to type '() => BigQuerySchemaClientWithTarget'.
+    Call signature return types '{ projectId: string; dataset: string; datasetExists(): Promise<boolean>; getTableSchema(table: string): Promise<{ exists: boolean; fields?: undefined; } | { exists: boolean; fields: BigQueryTableField[] | undefined; }>; createTable(table: string): Promise<...>; }' and 'BigQuerySchemaClientWithTarget' are incompatible.
+      The types returned by 'getTableSchema(...)' are incompatible between these types.
+        Type 'Promise<{ exists: boolean; fields?: undefined; } | { exists: boolean; fields: BigQueryTableField[] | undefined; }>' is not assignable to type 'Promise<{ exists: true; fields: BigQueryTableField[]; } | { exists: false; }>'.
+          Type '{ exists: boolean; fields?: undefined; } | { exists: boolean; fields: BigQueryTableField[] | undefined; }' is not assignable to type '{ exists: true; fields: BigQueryTableField[]; } | { exists: false; }'.
+            Type '{ exists: boolean; fields?: undefined; }' is not assignable to type '{ exists: true; fields: BigQueryTableField[]; } | { exists: false; }'.
+              Type '{ exists: boolean; fields?: undefined; }' is not assignable to type '{ exists: true; fields: BigQueryTableField[]; }'.
+                Types of property 'exists' are incompatible.
+                  Type 'boolean' is not assignable to type 'true'.
+src/lib/bigquery/calibration-schema-cli.test.ts(107,19): error TS2339: Property 'provisioning' does not exist on type 'SchemaCliSummary'.
+  Property 'provisioning' does not exist on type 'ValidateSummary'.
+---
+exit 1

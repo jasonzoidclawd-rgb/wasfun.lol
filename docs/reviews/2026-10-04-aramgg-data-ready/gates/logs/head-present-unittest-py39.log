@@ -1,0 +1,38 @@
+gate: head:present-unittest-py39
+rev: fd2060e8b75468daa70d0c8b541f65191a436dc7
+dir: /Users/jason/Desktop/mayhem-oracle-worktrees/wasfun-aramgg-frozen-fix
+cmd: cd scripts && /Library/Developer/CommandLineTools/usr/bin/python3 -B -m unittest -v test_aramgg_present
+sandbox: (version 1)(allow default)(deny network*)(allow network-bind (local ip "localhost:*"))(allow network-inbound (local ip "localhost:*"))(allow network-outbound (remote ip "localhost:*"))
+started: 2026-10-04 07:39:00 +0800 Asia/Taipei
+env ARAMGG_DATA_API_KEY: absent
+env WASFUN_ARAMGG_LANE: absent
+---
+test_every_board_is_the_reference_board_with_the_catalog_conflict_removed (test_aramgg_present.MatchesTheReference) ... ok
+test_exp_and_log_are_v8s (test_aramgg_present.MatchesTheReference) ... ok
+test_posteriors_are_the_references_bit_for_bit (test_aramgg_present.MatchesTheReference) ... ok
+test_the_catalog_conflict_is_the_only_difference_from_the_reference_as_given (test_aramgg_present.MatchesTheReference) ... ok
+test_member_evidence_is_the_free_rows_with_the_evidence_behind_them (test_aramgg_present.Outputs) ... ok
+test_seen_is_withheld_unless_its_population_is_known_and_declared_and_it_is_a_percentage (test_aramgg_present.Outputs) ... ok
+test_the_free_grades_hold_identity_rarity_order_and_grade_only (test_aramgg_present.Outputs) ... ok
+test_the_same_inputs_give_the_same_bytes_whatever_their_order (test_aramgg_present.Outputs) ... ok
+test_a_malformed_catalog_or_roster (test_aramgg_present.Refusals) ... ok
+test_feeds_it_cannot_grade (test_aramgg_present.Refusals) ... ok
+test_json_with_a_key_twice_or_a_non_json_number_writes_nothing (test_aramgg_present.Refusals) ... ok
+test_a_feed_champion_or_a_roster_entry_without_an_identity_is_unavailable (test_aramgg_present.Roster) ... ok
+test_a_feed_champion_that_is_another_champions_identity_is_unavailable (test_aramgg_present.Roster) ... ok
+test_a_future_champion_has_three_empty_groups_and_no_evidence (test_aramgg_present.Roster) ... ok
+test_a_new_champion_in_roster_and_feed_is_graded_without_a_code_change (test_aramgg_present.Roster) ... ok
+test_a_champion_measured_in_an_unknown_or_undeclared_population_grades_nothing (test_aramgg_present.Rules) ... ok
+test_a_population_is_known_only_when_the_provider_documents_it_and_the_feed_declares_it (test_aramgg_present.Rules) ... ok
+test_an_exact_tie_is_ordered_by_augment_id (test_aramgg_present.Rules) ... ok
+test_every_source_row_is_graded_or_excluded_once_by_its_first_reason (test_aramgg_present.Rules) ... ok
+test_grades_at_blom_positions (test_aramgg_present.Rules) ... ok
+test_patch_is_the_typescript_rule (test_aramgg_present.Rules) ... ok
+test_wins_and_games_reproduce_the_published_rate_to_its_last_place (test_aramgg_present.Rules) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.720s
+
+OK
+---
+exit 0

@@ -1,0 +1,29 @@
+{
+ "checkedAt": "2026-10-04 08:29:38 +0800",
+ "path": "review-r2/A",
+ "mode": "0o0",
+ "ctime": "2026-10-04 08:12:29 +0800",
+ "mtime": "2026-10-04 08:12:14 +0800",
+ "listing": {
+  "exit": 1,
+  "stderr": "ls: /private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/dr/review-r2/A: Permission denied"
+ },
+ "sealedAt": "2026-10-04 08:12:29 +0800",
+ "bStarted": "2026-10-04 08:12:35 +0800",
+ "bEnded": "2026-10-04 08:29:29 +0800",
+ "unchangedSinceSeal": true,
+ "earlierRounds": [
+  {
+   "path": "review",
+   "mode": "0o0",
+   "ctime": "2026-10-04 07:53:22 +0800",
+   "mtime": "2026-10-04 07:38:30 +0800",
+   "listing": {
+    "exit": 1,
+    "stderr": "ls: /private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/dr/review: Permission denied"
+   },
+   "aStarted": "2026-10-04 07:53:24 +0800",
+   "sealedThroughout": true
+  }
+ ]
+}
