@@ -155,4 +155,4 @@ for p in sorted(out.rglob("*"), reverse=True):
         os.chmod(p, 0o555)
 os.chmod(out, 0o555)
 print(json.dumps({"bundle": str(out), "files": len(files), "bytes": sum(p.stat().st_size for p in files),
-                  "digest": digest, "head": head, "main": main, "verifierHead": verdict["head"]}, indent=1))
+                  "digest": digest, "head": head, "main": main, "verifierHead": vrun["head"]}, indent=1))
