@@ -50,6 +50,10 @@ so a checked-in snapshot only drifts.
 - The update pipeline is product infrastructure: stale/partial/broken publishes
   are product outages, and freshness claims must trace to `meta.json`
   (AGENTS.md "Update Pipeline Is Product Infrastructure").
+- Website presentation/IA follows the canonical prototype contract in
+  `docs/design/2026-09-27-prototype-baseline-red-team.md`; production UI is
+  not a substitute source of truth. Champion Overview drift is additionally
+  pinned by `src/lib/__tests__/champion-overview-prototype.test.ts`.
 - Overlay work is compliance-sensitive: no game automation, hidden-information
   access, or client injection without explicit review.
 
