@@ -111,7 +111,8 @@ ctime unchanged) for B's whole run, by `seal-check-after-B.json`. The cases are 
   directory. So `aState` is empty, and `seal.py` proves it: no file under `~/.codex`, and none under `/private/tmp`
   outside `/private/tmp/claude-501`, that changed while A ran names A's thread, by path or by content.
 - `earlierRounds`: the earlier rounds' five review directories and the three CLI state directories of their reviewer A
-  (Claude CLI state, which lives outside the reviewer's directory). All were sealed before this round began.
+  (Claude CLI state, which lives outside the reviewer's directory), and the review directory of every earlier round of
+  this review. All were sealed before this round began.
 - `setAsideB`: any reviewer-B attempt of this round that was set aside.
 
 ## Self-tests

@@ -12,6 +12,7 @@ not merged, rebased, squashed or cherry-picked wholesale. This directory is the 
 | `394df9e` | `fix(aramgg)`: `scripts/patch_version.py` parses patches with the TypeScript twin's grammar, pinned for both by `scripts/fixtures/patch_grammar.json`. |
 | `5214d35` | `feat(aramgg)`: `scripts/aramgg_present.py`, the Model C compiler, with its tests and synthetic fixtures. |
 | `c98b019` | `test(aramgg)`: `scripts/verify_aramgg_present.py`, the deterministic verifier of the compiled artifacts against the frozen source. |
+| `ce6d448` | `fix(aramgg)`: the compiler orders each column by `sourceTier` first, whatever the ranks, then by `sourceRank`; the verifier's check 31 compiles the candidate with ranks that contradict the tiers and requires every board to keep its tiers in order. |
 
 The clean branch changes no production ARAMGG acquisition, promotion, UI, or lane-enablement behavior. Its
 intentional production semantic change outside the offline Model C tooling is stricter Python patch parsing to match

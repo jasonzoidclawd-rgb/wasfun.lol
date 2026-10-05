@@ -314,7 +314,7 @@ CONTROLS = {  # name: (kind, target, change, the checks it must fail at least)
     "nc15-off-patch-rate-accepted": ("artifacts", None, accept_withheld("off-patch"), {10, 21, 23}),
     "nc16-posterior-crosses-tier": ("artifacts", None, cross_tier, {20, 21, 23, 31}),
     "nc17-provider-rank-swapped": ("artifacts", None, rank_swap, {20, 21, 23}),
-    "nc18-candidate-source-tier": ("candidate", "champion-build-feed.json", tier_tamper, {1, 23}),
+    "nc18-candidate-source-tier": ("candidate", "champion-build-feed.json", tier_tamper, {1, 20, 23, 31}),
     "nc19-catalog-rarity": ("catalog", None, rarity_tamper, {21, 22, 23}),
     "nc20-rank-only-compiler": ("compiler", PRE_TIER, None, {31}),
 }
