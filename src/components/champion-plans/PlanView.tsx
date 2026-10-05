@@ -15,18 +15,11 @@ const RARITY_EDGE: Record<string, { bg: string; fg: string; edge: string }> = {
   silver: { bg: "rgba(148,163,184,0.15)", fg: "#94a3b8", edge: "rgba(148,163,184,0.4)" },
 };
 const KIT = new Set(["attack", "ability", "cc", "crit", "dot", "haste", "heal_shield", "movement", "on_hit", "tank", "mana"]);
-const SKELETON = [
-  ["62%", "40%"],
-  ["48%", "34%"],
-  ["70%", "44%"],
-  ["55%", "30%"],
-  ["66%", "38%"],
-];
 
 /**
- * A champion's plan. Opening it spends one of today's free plans (once per
- * champion per day). Out of free plans, the top pick in each rarity stays
- * open and the rest lock behind sign-in and membership.
+ * A champion's plan. Global WR/PR stay public for every offered augment.
+ * Opening a daily plan unlocks the fit rationale for the full ranked list;
+ * the top pick's rationale remains visible even when the meter is exhausted.
  */
 export function PlanView({ slug, champion, plan }: { slug: string; champion: string; plan: ChampionPlan }) {
   const t = useTranslations("planMeter");
@@ -49,7 +42,8 @@ export function PlanView({ slug, champion, plan }: { slug: string; champion: str
     setTimeout(() => setToast(null), 2800);
   }, [viewer, spend, leftNow, slug, t]);
 
-  // Until the meter has spoken, show what everyone may see: the top picks.
+  // The statistics table is always public. The meter controls only the
+  // explanatory rationale below each row.
   const open = m.has(slug);
   // Locked only once the meter knows the visitor and has nothing left to spend.
   const locked = !!m.viewer && !open && m.left === 0;
@@ -67,7 +61,7 @@ export function PlanView({ slug, champion, plan }: { slug: string; champion: str
       ? t("statusMember")
       : open && m.left !== null
         ? t("statusOpened", { left: m.left, limit: m.limit ?? 0 })
-        : t("statusTop");
+        : t("statusStats");
 
   return (
     <section className="pb-[72px] pt-7">
@@ -102,66 +96,93 @@ export function PlanView({ slug, champion, plan }: { slug: string; champion: str
       <div className="grid gap-x-8 gap-y-5 [grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr))]">
         {plan.columns.map((col) => {
           const r = RARITY_EDGE[col.rarity];
-          const rows = open ? col.rows : col.rows.slice(0, 1);
+          const rows = col.rows;
           return (
             <div key={col.rarity} className="min-w-0">
-              <div className="flex items-center justify-between pb-2.5" style={{ borderBottom: `2px solid ${r.edge}` }}>
+              {/* A column runs to dozens of rows, so its rarity and size stay
+                  on screen. Offset by the sticky navbar, below it in z-order. */}
+              <div
+                className="sticky top-[60px] z-[5] flex flex-wrap items-center justify-between gap-x-3 gap-y-1 bg-[var(--color-bg-primary)] pb-2.5 pt-3"
+                style={{ borderBottom: `2px solid ${r.edge}` }}
+              >
                 <span className="tier-label" style={{ background: r.bg, color: r.fg, border: `1px solid ${r.edge}` }}>
                   {tb(`rarity.${col.rarity}`)}
                 </span>
-                <span className="font-display text-xs font-semibold uppercase leading-none tracking-[.1em] text-[var(--color-text-muted)]">
-                  {t("colHead")}
+                <span className="flex flex-wrap items-baseline gap-x-2.5 font-display text-xs font-semibold uppercase leading-none tracking-[.1em] text-[var(--color-text-muted)]">
+                  <span>{t("offered", { count: rows.length })}</span>
+                  <span className="hidden md:inline">{t("colHead")}</span>
                 </span>
               </div>
-              {rows.map((a) => (
-                <Link
-                  key={a.augmentId}
-                  href={`/augments/${a.slug}`}
-                  className="grid grid-cols-[22px_40px_minmax(0,1fr)_118px] items-center gap-x-3 border-b border-[var(--color-border-row)] py-3 hover:bg-[var(--color-bg-card)]"
-                >
-                  <span className="font-display text-xl font-extrabold leading-none text-[var(--color-text-muted)]">{a.n}</span>
-                  <AugmentIcon src={a.icon} name={a.name} rarity={a.rarity} label={tb(`rarity.${col.rarity}`)} size={40} />
-                  <span className="min-w-0">
-                    <span className="bc-name block">{a.name}</span>
-                    <span className="mt-1 block text-[13px] font-medium leading-[1.3] text-[var(--color-text-secondary)]">{why(a)}</span>
-                  </span>
-                  <span className="grid grid-cols-[minmax(0,1fr)_40px] items-baseline gap-1.5">
-                    <span className="text-right font-display text-[22px] font-extrabold leading-none tabular text-[var(--color-text-primary)]">
-                      {a.wr.toFixed(1)}
-                      <span className="text-[13px] text-[var(--color-text-muted)]">%</span>
+              {rows.map((a) => {
+                const showWhy = open || a.n === 1;
+                return (
+                  <Link
+                    key={a.augmentId}
+                    href={`/augments/${a.slug}`}
+                    className="grid grid-cols-[22px_40px_minmax(0,1fr)] items-center gap-x-3 border-b border-[var(--color-border-row)] py-3 hover:bg-[var(--color-bg-card)] md:grid-cols-[22px_40px_minmax(0,1fr)_148px]"
+                  >
+                    <span className="font-display text-xl font-extrabold leading-none text-[var(--color-text-muted)]">{a.n}</span>
+                    <AugmentIcon src={a.icon} name={a.name} rarity={a.rarity} label={tb(`rarity.${col.rarity}`)} size={40} />
+                    <span className="min-w-0">
+                      <span className="bc-name block">{a.name}</span>
+                      {/* A metered row simply has no rationale. The one locked
+                          banner above is the only upgrade prompt on the page. */}
+                      {showWhy && (
+                        <span className="mt-1 block text-[13px] font-medium leading-[1.3] text-[var(--color-text-secondary)]">
+                          {why(a)}
+                        </span>
+                      )}
+                      {/* "Seen" is the source's appearance value for this
+                          champion+augment pair with no published denominator:
+                          its own labelled quantity, never relabelled as PR. */}
+                      {a.seen != null && (
+                        <span
+                          title={tb("seenScope")}
+                          className="mt-1.5 inline-flex items-baseline gap-x-1.5 border border-[var(--color-border-hover)] px-1.5 py-0.5 leading-none"
+                        >
+                          <span className="font-display text-[10px] font-bold uppercase tracking-[.08em] text-[var(--color-text-muted)]">
+                            {tb("seen")}
+                          </span>
+                          <span className="font-display text-[12px] font-bold tabular-nums text-[var(--color-text-secondary)]">
+                            {a.seen.toFixed(1)}
+                            <span className="text-[10px] text-[var(--color-text-muted)]">%</span>
+                          </span>
+                        </span>
+                      )}
                     </span>
-                    <span>
+                    <span className="col-start-3 mt-2 flex flex-wrap items-baseline gap-x-2.5 gap-y-1 md:col-start-4 md:mt-0 md:grid md:grid-cols-[26px_minmax(0,1fr)_40px] md:gap-x-1.5 md:gap-y-1.5">
+                      <span className="font-display text-[11px] font-bold uppercase tracking-[.08em] text-[var(--color-text-muted)]">{tb("wr")}</span>
+                      <span className="text-right font-display text-[22px] font-extrabold leading-none tabular text-[var(--color-text-primary)]">
+                        {a.wr != null ? (
+                          <>
+                            {a.wr.toFixed(1)}
+                            <span className="text-[13px] text-[var(--color-text-muted)]">%</span>
+                          </>
+                        ) : (
+                          // An unmeasured augment keeps its row: the pool is the
+                          // product, the statistic is an attribute of it.
+                          <span className="text-[var(--color-text-muted)]" aria-label="—">
+                            —
+                          </span>
+                        )}
+                      </span>
                       <Delta value={a.wrDay} className="text-[13px]" />
-                    </span>
-                    <span className="col-span-2 text-right font-display text-[13px] font-semibold leading-none tracking-[.04em] tabular text-[var(--color-text-muted)]">
-                      {a.pr != null ? t("prShort", { pr: a.pr.toFixed(1) }) : t("prUnlisted")}
-                    </span>
-                  </span>
-                </Link>
-              ))}
-              {!open && (
-                <div className="relative">
-                  {SKELETON.slice(0, Math.max(0, col.rows.length - 1)).map(([w1, w2], i) => (
-                    <div key={i} className="grid grid-cols-[22px_40px_minmax(0,1fr)_44px] items-center gap-x-3 border-b border-[var(--color-border-row)] py-3">
-                      <span className="h-4 bg-[var(--color-border-row)]" />
-                      <span className="h-10 w-10 bg-[var(--color-border-row)]" />
-                      <span className="flex flex-col gap-[7px]">
-                        <span className="h-3 bg-[var(--color-border-default)]" style={{ width: w1 }} />
-                        <span className="h-2.5 bg-[var(--color-border-row)]" style={{ width: w2 }} />
+                      <span className="ml-1.5 font-display text-[11px] font-bold uppercase tracking-[.08em] text-[var(--color-text-muted)] md:ml-0">{tb("pr")}</span>
+                      <span className="text-right font-display text-[18px] font-bold leading-none tabular text-[var(--color-text-secondary)]">
+                        {a.pr != null ? (
+                          <>
+                            {a.pr.toFixed(1)}
+                            <span className="text-[12px] text-[var(--color-text-muted)]">%</span>
+                          </>
+                        ) : (
+                          <span className="text-[var(--color-text-muted)]">—</span>
+                        )}
                       </span>
-                      <span className="h-5 bg-[var(--color-border-row)]" />
-                    </div>
-                  ))}
-                  {locked && (
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      <span className="flex items-center gap-2 border border-[var(--color-border-hover)] bg-[var(--color-bg-primary)] px-3.5 py-[9px] font-display text-[13px] font-bold uppercase leading-none tracking-[.1em] text-[var(--color-text-secondary)]">
-                        <span aria-hidden="true" className="h-2 w-2 bg-[var(--color-neon-primary)]" />
-                        {t("moreLocked", { count: col.rows.length - 1 })}
-                      </span>
-                    </div>
-                  )}
-                </div>
-              )}
+                      <Delta value={a.prDay} className="text-[12px]" />
+                    </span>
+                  </Link>
+                );
+              })}
             </div>
           );
         })}
