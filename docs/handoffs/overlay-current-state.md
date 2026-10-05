@@ -62,6 +62,7 @@ Overlay work is compliance-sensitive: no game automation, hidden-information acc
 ## Next steps (future, not started)
 
 1. Overlay device-code client: request a code, show it, poll `/api/device/token`.
+   Prior art: unmerged remote branch `feat/overlay-device-auth-live` (last commit 2026-08-28, far behind `main`, no open PR) has `2c1e497 feat(overlay): device-link authorization for the member path`; evaluate it before re-implementing.
 2. Secure device-token storage in the desktop app (replacing hand-set `MAYHEM_DEVICE_TOKEN`).
 3. Send `Authorization: Bearer <deviceToken>` on bootstrap, game-session and telemetry upload; retire the env-var path.
 4. Signing + release pipeline (signed installers, release workflow, updater decision) and any macOS CI. Related drafts: #65, #46, #37, #35 (see `docs/handoffs/current-github-context.md`).
