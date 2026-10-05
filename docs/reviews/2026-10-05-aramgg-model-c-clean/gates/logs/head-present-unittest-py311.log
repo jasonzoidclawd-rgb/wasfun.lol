@@ -1,9 +1,9 @@
 gate: head:present-unittest-py311
-rev: ebcea0c3c27b9d7a615f1b74f0b3eeee7cfc99f2
+rev: ce6d4487371eec10dd2045d3ed7a819d1e58e093
 dir: /Users/jason/Desktop/mayhem-oracle-worktrees/wasfun-aramgg-model-c
 cmd: cd scripts && /private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/venv311/bin/python -B /Users/jason/Desktop/mayhem-oracle-worktrees/wasfun-aramgg-model-c/docs/reviews/2026-10-05-aramgg-model-c-clean/gates/unittest_ids.py test_aramgg_present
 sandbox: (version 1)(allow default)(deny network*)(allow network-bind (local ip "localhost:*"))(allow network-inbound (local ip "localhost:*"))(allow network-outbound (remote ip "localhost:*"))
-started: 2026-10-05 04:54:08 +0800 Asia/Taipei
+started: 2026-10-05 09:22:56 +0800 Asia/Taipei
 env ARAMGG_DATA_API_KEY: absent
 env WASFUN_ARAMGG_LANE: absent
 ---
@@ -39,6 +39,8 @@ test_a_feed_champion_that_is_another_champions_identity_is_unavailable (test_ara
 test_a_future_champion_has_three_empty_groups_and_no_evidence (test_aramgg_present.Roster.test_a_future_champion_has_three_empty_groups_and_no_evidence) ... ok
 test_a_new_champion_in_roster_and_feed_is_graded_without_a_code_change (test_aramgg_present.Roster.test_a_new_champion_in_roster_and_feed_is_graded_without_a_code_change) ... ok
 test_a_population_is_known_only_when_the_provider_documents_it_and_the_feed_declares_it (test_aramgg_present.Rules.test_a_population_is_known_only_when_the_provider_documents_it_and_the_feed_declares_it) ... ok
+test_a_weaker_tier_never_stands_above_a_stronger_one_whatever_the_ranks (test_aramgg_present.Rules.test_a_weaker_tier_never_stands_above_a_stronger_one_whatever_the_ranks)
+Ranks that contradict the tiers (a stronger-tier row and a weaker-tier row of one column exchange ranks) move ... ok
 test_a_win_rate_in_an_unknown_or_undeclared_population_is_withheld_and_the_listing_still_boards (test_aramgg_present.Rules.test_a_win_rate_in_an_unknown_or_undeclared_population_is_withheld_and_the_listing_still_boards) ... ok
 test_an_exact_tie_is_ordered_by_augment_id (test_aramgg_present.Rules.test_an_exact_tie_is_ordered_by_augment_id) ... ok
 test_every_source_row_is_on_a_board_or_excluded_once_by_its_first_reason (test_aramgg_present.Rules.test_every_source_row_is_on_a_board_or_excluded_once_by_its_first_reason) ... ok
@@ -47,7 +49,7 @@ test_patch_is_the_typescript_rule (test_aramgg_present.Rules.test_patch_is_the_t
 test_wins_and_games_reproduce_the_published_rate_to_its_last_place (test_aramgg_present.Rules.test_wins_and_games_reproduce_the_published_rate_to_its_last_place) ... ok
 
 ----------------------------------------------------------------------
-Ran 38 tests in 0.852s
+Ran 39 tests in 0.887s
 
 OK
 TEST-ID ok test_aramgg_present.ListedBoard.test_a_censored_row_never_takes_a_global_win_rate
@@ -82,6 +84,7 @@ TEST-ID ok test_aramgg_present.Roster.test_a_feed_champion_that_is_another_champ
 TEST-ID ok test_aramgg_present.Roster.test_a_future_champion_has_three_empty_groups_and_no_evidence
 TEST-ID ok test_aramgg_present.Roster.test_a_new_champion_in_roster_and_feed_is_graded_without_a_code_change
 TEST-ID ok test_aramgg_present.Rules.test_a_population_is_known_only_when_the_provider_documents_it_and_the_feed_declares_it
+TEST-ID ok test_aramgg_present.Rules.test_a_weaker_tier_never_stands_above_a_stronger_one_whatever_the_ranks
 TEST-ID ok test_aramgg_present.Rules.test_a_win_rate_in_an_unknown_or_undeclared_population_is_withheld_and_the_listing_still_boards
 TEST-ID ok test_aramgg_present.Rules.test_an_exact_tie_is_ordered_by_augment_id
 TEST-ID ok test_aramgg_present.Rules.test_every_source_row_is_on_a_board_or_excluded_once_by_its_first_reason

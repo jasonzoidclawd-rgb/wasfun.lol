@@ -1,9 +1,9 @@
 gate: head:lane-fail-closed
-rev: ebcea0c3c27b9d7a615f1b74f0b3eeee7cfc99f2
+rev: ce6d4487371eec10dd2045d3ed7a819d1e58e093
 dir: /Users/jason/Desktop/mayhem-oracle-worktrees/wasfun-aramgg-model-c
 cmd: env -i PATH=/usr/bin:/bin LC_ALL=C ARAMGG_DATA_API_KEY=placeholder-not-an-aramgg-key /private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/venv311/bin/python -B /Users/jason/Desktop/mayhem-oracle-worktrees/wasfun-aramgg-model-c/docs/reviews/2026-10-05-aramgg-model-c-clean/gates/lane_fail_closed.py /Users/jason/Desktop/mayhem-oracle-worktrees/wasfun-aramgg-model-c
 sandbox: (version 1)(allow default)(deny network*)(allow network-bind (local ip "localhost:*"))(allow network-inbound (local ip "localhost:*"))(allow network-outbound (remote ip "localhost:*"))
-started: 2026-10-05 05:01:00 +0800 Asia/Taipei
+started: 2026-10-05 09:29:44 +0800 Asia/Taipei
 env ARAMGG_DATA_API_KEY: absent
 env WASFUN_ARAMGG_LANE: absent
 ---

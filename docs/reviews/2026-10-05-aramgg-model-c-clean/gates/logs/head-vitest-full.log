@@ -1,9 +1,9 @@
 gate: head:vitest-full
-rev: ebcea0c3c27b9d7a615f1b74f0b3eeee7cfc99f2
+rev: ce6d4487371eec10dd2045d3ed7a819d1e58e093
 dir: /Users/jason/Desktop/mayhem-oracle-worktrees/wasfun-aramgg-model-c
-cmd: ./node_modules/.bin/vitest run  --reporter=verbose --reporter=json --outputFile.json=/var/folders/1r/t0fvbc354033xqcj2lk9cwx40000gn/T/tmp.yWVfv691QF/head-full.json; c=$?; /private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/venv311/bin/python -B /Users/jason/Desktop/mayhem-oracle-worktrees/wasfun-aramgg-model-c/docs/reviews/2026-10-05-aramgg-model-c-clean/gates/vitest_ids.py /var/folders/1r/t0fvbc354033xqcj2lk9cwx40000gn/T/tmp.yWVfv691QF/head-full.json; exit $c
+cmd: ./node_modules/.bin/vitest run  --reporter=verbose --reporter=json --outputFile.json=/var/folders/1r/t0fvbc354033xqcj2lk9cwx40000gn/T/tmp.DCEz00Ybks/head-full.json; c=$?; /private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/venv311/bin/python -B /Users/jason/Desktop/mayhem-oracle-worktrees/wasfun-aramgg-model-c/docs/reviews/2026-10-05-aramgg-model-c-clean/gates/vitest_ids.py /var/folders/1r/t0fvbc354033xqcj2lk9cwx40000gn/T/tmp.DCEz00Ybks/head-full.json; exit $c
 sandbox: (version 1)(allow default)(deny network*)(allow network-bind (local ip "localhost:*"))(allow network-inbound (local ip "localhost:*"))(allow network-outbound (remote ip "localhost:*"))
-started: 2026-10-05 04:52:13 +0800 Asia/Taipei
+started: 2026-10-05 09:21:07 +0800 Asia/Taipei
 env ARAMGG_DATA_API_KEY: absent
 env WASFUN_ARAMGG_LANE: absent
 ---
@@ -11,73 +11,138 @@ env WASFUN_ARAMGG_LANE: absent
  RUN  v4.1.5 /Users/jason/Desktop/mayhem-oracle-worktrees/wasfun-aramgg-model-c
 
  ✓ src/lib/__tests__/score-real-data.test.ts > noise scale from the provider's own snapshot history: a lower bound > day-pairs disagree too much to report one rate, so the smallest is used 1ms
- ✓ src/lib/__tests__/score-real-data.test.ts > backtest, carry-over: day-early grades vs end-of-patch rows > the switch follows the backtest: carry-over ships only if it beats the raw early snapshot 3ms
- ✓ src/lib/__tests__/score-real-data.test.ts > backtest, pooling: not runnable on provider data > champion rows copy the global rows, so there is nothing to hold out 1ms
- ✓ src/lib/__tests__/score-real-data.test.ts > backtest, pooling: not runnable on provider data > so a champion's values are exactly the global posteriors (no pooled path, no synergy) 548ms
- ✓ src/lib/__tests__/decision-api.test.ts > handleEvaluate > unauthenticated requests get 401 and no engine output 3ms
+ ✓ src/lib/__tests__/score-real-data.test.ts > backtest, carry-over: day-early grades vs end-of-patch rows > the switch follows the backtest: carry-over ships only if it beats the raw early snapshot 2ms
+ ✓ src/lib/__tests__/score-real-data.test.ts > backtest, pooling: not runnable on provider data > champion rows copy the global rows, so there is nothing to hold out 0ms
+ ✓ src/lib/__tests__/score-real-data.test.ts > backtest, pooling: not runnable on provider data > so a champion's values are exactly the global posteriors (no pooled path, no synergy) 446ms
+ ✓ src/lib/__tests__/decision-api.test.ts > handleEvaluate > unauthenticated requests get 401 and no engine output 8ms
  ✓ src/lib/__tests__/decision-api.test.ts > handleEvaluate > free users get 403 with the entitlement reason 1ms
  ✓ src/lib/__tests__/decision-api.test.ts > handleEvaluate > invalid contexts are rejected with 400 1ms
- ✓ src/lib/__tests__/decision-api.test.ts > handleEvaluate > malformed JSON is a 400, not a crash 1ms
+ ✓ src/lib/__tests__/decision-api.test.ts > handleEvaluate > malformed JSON is a 400, not a crash 0ms
  ✓ src/lib/__tests__/decision-api.test.ts > handleEvaluate > unknown champions are a 404 33ms
- ✓ src/lib/__tests__/decision-api.test.ts > handleEvaluate > members receive a full DecisionResult and the session is recorded 50ms
- ✓ src/lib/__tests__/data-integrity.test.ts > data integrity > public meta.json and augments.json agree on the current patch 1ms
- ✓ src/lib/__tests__/data-integrity.test.ts > data integrity > champion and augment slugs are unique 0ms
+ ✓ src/lib/__tests__/decision-api.test.ts > handleEvaluate > members receive a full DecisionResult and the session is recorded 40ms
+ ✓ src/lib/__tests__/decision-api.test.ts > handleEvaluate > history failures never block the decision 25ms
+ ✓ src/lib/__tests__/data-integrity.test.ts > data integrity > public meta.json and augments.json agree on the current patch 2ms
+ ✓ src/lib/__tests__/data-integrity.test.ts > data integrity > champion and augment slugs are unique 1ms
  ✓ src/lib/__tests__/data-integrity.test.ts > data integrity > localized champion names are unique in the public index locales 0ms
- ✓ src/lib/__tests__/data-integrity.test.ts > data integrity > combo tiers stay within the supported set 64ms
+ ✓ src/lib/__tests__/data-integrity.test.ts > data integrity > combo tiers stay within the supported set 48ms
  ✓ src/lib/__tests__/data-integrity.test.ts > data integrity > combo rows are unique per champion and augment 1ms
- ✓ src/lib/__tests__/data-integrity.test.ts > data integrity > combo rows only reference currently offerable augments 99ms
- ✓ src/lib/__tests__/decision-api.test.ts > handleEvaluate > history failures never block the decision 50ms
- ✓ src/lib/__tests__/champion-detail-hard-404.test.ts > champion detail resolves existence before request-scoped work > an unknown slug triggers notFound() without any entitlement read 1176ms
- ✓ src/lib/__tests__/champion-detail-hard-404.test.ts > champion detail resolves existence before request-scoped work > a known slug still renders and still consults the entitlement gate 43ms
- ✓ src/lib/__tests__/champion-detail-hard-404.test.ts > no streaming boundary sits above the champion detail route > src/app declares no loading file 0ms
- ✓ src/lib/__tests__/champion-detail-hard-404.test.ts > no streaming boundary sits above the champion detail route > src/app/[locale] declares no loading file 0ms
- ✓ src/lib/__tests__/champion-detail-hard-404.test.ts > no streaming boundary sits above the champion detail route > the only loading file under champions is the list group's 1ms
- ✓ src/lib/__tests__/champion-detail-hard-404.test.ts > no streaming boundary sits above the champion detail route > the champions list keeps its page beside that skeleton 2ms
+ ✓ src/lib/__tests__/data-integrity.test.ts > data integrity > combo rows only reference currently offerable augments 107ms
  ✓ src/lib/__tests__/data-integrity.test.ts > data integrity > wiki set labels are known augment set names 0ms
- ✓ src/lib/__tests__/data-integrity.test.ts > data integrity > all augments expose the fields rendered by the augments page 14ms
+ ✓ src/lib/__tests__/data-integrity.test.ts > data integrity > all augments expose the fields rendered by the augments page 19ms
  ✓ src/lib/__tests__/data-integrity.test.ts > data integrity > known system breaker augments are flagged in generated data 0ms
- ✓ src/lib/__tests__/data-integrity.test.ts > data integrity > 26.12 breaker re-verification follows resolved availability truth 0ms
+ ✓ src/lib/__tests__/data-integrity.test.ts > data integrity > 26.12 breaker re-verification follows resolved availability truth 2ms
  ✓ src/lib/__tests__/data-integrity.test.ts > data integrity > Jeweled Gauntlet is live directly and has no downstream observed-live override 0ms
  ✓ src/lib/__tests__/data-integrity.test.ts > data integrity > legacy-only rows are unverified legacy and non-offerable 0ms
  ✓ src/lib/__tests__/data-integrity.test.ts > data integrity > One Trick Pony stays unverified and out of champion pools 0ms
- ✓ src/lib/__tests__/data-integrity.test.ts > data integrity > CommunityDragon latest rarity snapshot reaches engine augment data 1ms
- ✓ src/lib/__tests__/data-integrity.test.ts > data integrity > Upgrade Sword of Blossoming Dawn stays disabled and out of computed pools 52ms
- ✓ src/lib/__tests__/data-integrity.test.ts > data integrity > normalized combo resolution covers most curated combos 146ms
- ✓ src/lib/__tests__/data-integrity.test.ts > data integrity > all champions have at least one kit_tag 2ms
- ✓ src/lib/__tests__/data-integrity.test.ts > data integrity > all augments have kit_tags array defined (null means unclassified) 3ms
- ✓ src/lib/__tests__/data-integrity.test.ts > data integrity > no champion has mana or manaless kit_tags (resource gating lives in Layer 2) 12ms
+ ✓ src/lib/__tests__/data-integrity.test.ts > data integrity > CommunityDragon latest rarity snapshot reaches engine augment data 3ms
+ ✓ src/lib/__tests__/data-integrity.test.ts > data integrity > Upgrade Sword of Blossoming Dawn stays disabled and out of computed pools 78ms
+ ✓ src/lib/__tests__/champion-detail-hard-404.test.ts > champion detail resolves existence before request-scoped work > an unknown slug triggers notFound() without any entitlement read 890ms
+ ✓ src/lib/__tests__/champion-detail-hard-404.test.ts > champion detail resolves existence before request-scoped work > a known slug still renders and still consults the entitlement gate 22ms
+ ✓ src/lib/__tests__/champion-detail-hard-404.test.ts > no streaming boundary sits above the champion detail route > src/app declares no loading file 0ms
+ ✓ src/lib/__tests__/champion-detail-hard-404.test.ts > no streaming boundary sits above the champion detail route > src/app/[locale] declares no loading file 0ms
+ ✓ src/lib/__tests__/champion-detail-hard-404.test.ts > no streaming boundary sits above the champion detail route > the only loading file under champions is the list group's 0ms
+ ✓ src/lib/__tests__/champion-detail-hard-404.test.ts > no streaming boundary sits above the champion detail route > the champions list keeps its page beside that skeleton 0ms
+ ✓ src/lib/__tests__/data-integrity.test.ts > data integrity > normalized combo resolution covers most curated combos 205ms
+ ✓ src/lib/__tests__/data-integrity.test.ts > data integrity > all champions have at least one kit_tag 1ms
+ ✓ src/lib/__tests__/data-integrity.test.ts > data integrity > all augments have kit_tags array defined (null means unclassified) 1ms
+ ✓ src/lib/__tests__/data-integrity.test.ts > data integrity > no champion has mana or manaless kit_tags (resource gating lives in Layer 2) 3ms
  ✓ src/lib/__tests__/data-integrity.test.ts > data integrity > champion exemplar tags match observed classifier output 0ms
- ✓ src/lib/__tests__/data-integrity.test.ts > data integrity > every augment has a 26.12 type 6ms
- ✓ src/lib/__tests__/data-integrity.test.ts > data integrity > lifecycle values are the supported enum 17ms
+ ✓ src/lib/__tests__/data-integrity.test.ts > data integrity > every augment has a 26.12 type 3ms
+ ✓ src/lib/__tests__/data-integrity.test.ts > data integrity > lifecycle values are the supported enum 5ms
  ✓ src/lib/__tests__/data-integrity.test.ts > data integrity > removed augments are retained, flagged, and excluded from pools 0ms
- ✓ src/lib/__tests__/data-integrity.test.ts > data integrity > live augments carry valid kit_tags and added coverage is >= 80% 6ms
+ ✓ src/lib/__tests__/data-integrity.test.ts > data integrity > live augments carry valid kit_tags and added coverage is >= 80% 4ms
  ✓ src/lib/__tests__/data-integrity.test.ts > data integrity > augment exemplar tags and flags match observed classifier output 0ms
- ✓ src/lib/__tests__/phase4-member.test.ts > This game: the log > logs four screens at levels 3, 7, 11 and 15, each with every card offered, rerolled ones included 4ms
+ ✓ src/lib/__tests__/cross-parity.test.ts > web ↔ overlay cross-parity (identical inputs) > divergedChampions is within PARITY_BUDGET (0) 600ms
+ ✓ src/lib/__tests__/overlay-packaged-data.test.ts > packaged overlay decision data > keeps website public data sanitized but packages member decision fields for overlay 17ms
+ ✓ src/lib/__tests__/overlay-packaged-data.test.ts > packaged overlay decision data > matches internal/server inference when using packaged overlay data for competitive-brand 64ms
+ ✓ src/lib/__tests__/phase4-member.test.ts > This game: the log > logs four screens at levels 3, 7, 11 and 15, each with every card offered, rerolled ones included 5ms
  ✓ src/lib/__tests__/phase4-member.test.ts > This game: the log > only a live game's log applies: same champion and patch, a screen to come, not idle 1ms
  ✓ src/lib/__tests__/phase4-member.test.ts > This game: the log > refuses a card that is not on screen, or one already held 0ms
  ✓ src/lib/__tests__/phase4-member.test.ts > This game changes the reroll pool (The math, section 7) > cards offered on earlier screens or held never count as a possible reroll 1ms
  ✓ src/lib/__tests__/phase4-member.test.ts > Pandora's Box graded for your game (The math, section 11) > an S held turns it down; only C and D held turn it up; nothing held leaves its own row 0ms
  ✓ src/lib/__tests__/phase4-member.test.ts > Pandora's Box graded for your game (The math, section 11) > the verdict follows the game's value 0ms
- ✓ src/lib/__tests__/phase4-member.test.ts > rank ranges > well-separated options get tight ranges; overlapping ones share a wide range; seeded, so stable 10ms
- ✓ src/lib/__tests__/phase4-member.test.ts > rank ranges > a covariance that can't be factored shows no ranges, and never breaks the page 0ms
- ✓ src/lib/__tests__/phase4-member.test.ts > rank ranges > draws are joint: negative covariance (shared baselines) widens the ranges, never narrows them 4ms
- ✓ src/lib/__tests__/cross-parity.test.ts > web ↔ overlay cross-parity (identical inputs) > divergedChampions is within PARITY_BUDGET (0) 624ms
- ✓ src/lib/__tests__/overlay-packaged-data.test.ts > packaged overlay decision data > keeps website public data sanitized but packages member decision fields for overlay 20ms
- ✓ src/lib/__tests__/overlay-packaged-data.test.ts > packaged overlay decision data > matches internal/server inference when using packaged overlay data for competitive-brand 57ms
- ✓ src/lib/__tests__/overlay-packaged-data.test.ts > packaged overlay decision data > matches internal/server inference when using packaged overlay data for exploration-brand 54ms
- ✓ src/lib/__tests__/pick-offline.test.ts > the Pick screen works offline > a Pick page and its assets visited once are served with no network 30ms
+ ✓ src/lib/__tests__/phase4-member.test.ts > rank ranges > well-separated options get tight ranges; overlapping ones share a wide range; seeded, so stable 13ms
+ ✓ src/lib/__tests__/phase4-member.test.ts > rank ranges > a covariance that can't be factored shows no ranges, and never breaks the page 1ms
+ ✓ src/lib/__tests__/phase4-member.test.ts > rank ranges > draws are joint: negative covariance (shared baselines) widens the ranges, never narrows them 3ms
+ ✓ src/lib/__tests__/overlay-packaged-data.test.ts > packaged overlay decision data > matches internal/server inference when using packaged overlay data for exploration-brand 39ms
+ ✓ src/lib/__tests__/overlay-packaged-data.test.ts > packaged overlay decision data > matches internal/server inference when using packaged overlay data for all-weak-brand 47ms
+ ✓ src/lib/__tests__/overlay-packaged-data.test.ts > packaged overlay decision data > matches internal/server inference when using packaged overlay data for hard-trap-garen 50ms
+ ✓ src/lib/__tests__/swap-check.test.ts > Swap check over the current feeds > names the best of a clear pair, calls a near-tie close 209ms
+ ✓ src/lib/__tests__/swap-check.test.ts > Swap check over the current feeds > champion letters stay on with the augment switch off 0ms
+ ✓ src/lib/__tests__/swap-check.test.ts > Swap check over the current feeds > keep or swap is decided against your champion, not between two bench champions 0ms
+ ✓ src/lib/__tests__/pick-offline.test.ts > the Pick screen works offline > a Pick page and its assets visited once are served with no network 29ms
  ✓ src/lib/__tests__/pick-offline.test.ts > the Pick screen works offline > online, Pick pages are fetched fresh (network first); other pages are left alone 1ms
  ✓ src/lib/__tests__/pick-offline.test.ts > the Pick screen works offline > router prefetches and RSC requests are not cached as pages 0ms
  ✓ src/lib/__tests__/pick-offline.test.ts > the Pick screen works offline > a champion reached by client-side navigation is cached once the screen asks for its page 1ms
  ✓ src/lib/__tests__/pick-offline.test.ts > the Pick screen works offline > on a slow network the last copy is served after the timeout 2ms
  ✓ src/lib/__tests__/pick-offline.test.ts > the Pick screen works offline > activation deletes caches from older versions 3ms
- ✓ src/lib/__tests__/pick-offline.test.ts > the Pick screen works offline > build assets are trimmed to the newest 193ms
- ✓ src/lib/__tests__/overlay-packaged-data.test.ts > packaged overlay decision data > matches internal/server inference when using packaged overlay data for all-weak-brand 61ms
- ✓ src/lib/__tests__/overlay-packaged-data.test.ts > packaged overlay decision data > matches internal/server inference when using packaged overlay data for hard-trap-garen 55ms
- ✓ src/lib/__tests__/swap-check.test.ts > Swap check over the current feeds > names the best of a clear pair, calls a near-tie close 260ms
- ✓ src/lib/__tests__/swap-check.test.ts > Swap check over the current feeds > champion letters stay on with the augment switch off 0ms
- ✓ src/lib/__tests__/swap-check.test.ts > Swap check over the current feeds > keep or swap is decided against your champion, not between two bench champions 1ms
- ✓ src/lib/__tests__/decision-api.test.ts > handleEvaluate > rate limiting returns 429 with Retry-After 1101ms
+ ✓ src/lib/__tests__/pick-offline.test.ts > the Pick screen works offline > build assets are trimmed to the newest 185ms
+ ✓ src/lib/__tests__/decision-api.test.ts > handleEvaluate > rate limiting returns 429 with Retry-After 1039ms
+ ✓ src/lib/__tests__/decision-api.test.ts > handleChampionMatrix > returns four rounds, each with three rarity cells 42ms
+ ✓ src/lib/__tests__/decision-api.test.ts > handleChampionMatrix > rejects invalid modes 0ms
+ ✓ src/lib/__tests__/decision-api.test.ts > handleChampionMatrix > entitlement gate applies before any engine work 0ms
+ ✓ src/lib/__tests__/decision-api.test.ts > handleRedeemInvite > requires authentication 0ms
+ ✓ src/lib/__tests__/decision-api.test.ts > handleRedeemInvite > hashes the code before redeeming — plaintext never reaches the deps 0ms
+ ✓ src/lib/__tests__/decision-api.test.ts > handleRedeemInvite > maps known redemption failures to 400 with the reason 0ms
+ ✓ src/lib/__tests__/decision-api.test.ts > handleRedeemInvite > expired invite codes are rejected with a localized-safe reason 0ms
+ ✓ src/lib/__tests__/decision-api.test.ts > handleRedeemInvite > double redemption is a 409 0ms
+ ✓ src/lib/__tests__/decision-api.test.ts > handleRedeemInvite > successful member redemption returns kind and expiry 0ms
+ ✓ src/lib/__tests__/decision-api.test.ts > handleRedeemInvite > successful overlay tester redemption returns kind and three-day expiry 0ms
+ ✓ src/lib/__tests__/decision-api.test.ts > requireAdmin and invite generation > unauthenticated admins are 401, non-admins 403 0ms
+ ✓ src/lib/__tests__/decision-api.test.ts > requireAdmin and invite generation > app_metadata.role admin passes 0ms
+ ✓ src/lib/__tests__/decision-api.test.ts > requireAdmin and invite generation > generated invite codes are well-formed and hash-consistent 1ms
+ ✓ src/lib/__tests__/decision-api.test.ts > overlay bootstrap and game sessions > bootstrap requires sign-in 0ms
+ ✓ src/lib/__tests__/decision-api.test.ts > overlay bootstrap and game sessions > free users without a lease cannot bootstrap 0ms
+ ✓ src/lib/__tests__/decision-api.test.ts > overlay bootstrap and game sessions > trial users with an active game lease can bootstrap 0ms
+ ✓ src/lib/__tests__/decision-api.test.ts > overlay bootstrap and game sessions > members without an active model release get 404 0ms
+ ✓ src/lib/__tests__/decision-api.test.ts > overlay bootstrap and game sessions > members receive the signed manifest 0ms
+ ✓ src/lib/__tests__/decision-api.test.ts > overlay bootstrap and game sessions > members get a game lease without consuming credits 3ms
+ ✓ src/lib/__tests__/decision-api.test.ts > overlay bootstrap and game sessions > trial users reserve a credit for the game 1ms
+ ✓ src/lib/__tests__/decision-api.test.ts > overlay bootstrap and game sessions > trial users without credits are refused 0ms
+ ✓ src/lib/__tests__/decision-api.test.ts > overlay bootstrap and game sessions > game sessions validate the gameHash 0ms
+ ✓ src/lib/__tests__/decision-api.test.ts > overlay bootstrap and game sessions > bootstrap authenticates a desktop request via Authorization: Bearer, no cookies 0ms
+ ✓ src/lib/__tests__/decision-api.test.ts > overlay bootstrap and game sessions > an invalid or revoked bearer token surfaces device-token-invalid, not a bare 401 0ms
+ ✓ src/lib/__tests__/decision-api.test.ts > overlay bootstrap and game sessions > game session rejects an invalid bearer token before ever parsing the body 0ms
+ ✓ src/lib/__tests__/decision-api.test.ts > overlay bootstrap and game sessions > a bearer-authenticated trial user still reserves a credit via getUserId(bearerToken) 1ms
+ ✓ src/lib/__tests__/billing.test.ts > configuration > is off unless the flag is exactly on and Stripe and prices are all set 3ms
+ ✓ src/lib/__tests__/billing.test.ts > configuration > keeps the webhook and portal configured when checkout is switched off by removing a price 1ms
+ ✓ src/lib/__tests__/billing.test.ts > subscription → entitlement > grants through the trial and the paid period, with grace 0ms
+ ✓ src/lib/__tests__/billing.test.ts > subscription → entitlement > extends an active subscription only when the event proves payment 0ms
+ ✓ src/lib/__tests__/billing.test.ts > subscription → entitlement > holds on past_due: never extends into the period that was not paid 0ms
+ ✓ src/lib/__tests__/billing.test.ts > subscription → entitlement > revokes on cancel, unpaid, expired checkout and pause 0ms
+ ✓ src/lib/__tests__/billing.test.ts > subscription → entitlement > creates at most one entitlement per subscription, even under concurrent webhooks 10ms
+ ✓ src/lib/__tests__/billing.test.ts > subscription → entitlement > applies events in order: older events are stale, and a cancel wins a same-second tie 17ms
+ ✓ src/lib/__tests__/billing.test.ts > subscription → entitlement > keeps a cancellation that arrives before the grant it follows 17ms
+ ✓ src/lib/__tests__/billing.test.ts > subscription → entitlement > records a terminal status that ties with an earlier one in the same second 7ms
+ ✓ src/lib/__tests__/billing.test.ts > subscription → entitlement > never re-activates a row an admin revoked 14ms
+ ✓ src/lib/__tests__/billing.test.ts > subscription → entitlement > finds the user through the customer when metadata is missing, drops unknown customers, and acks deleted users 9ms
+ ✓ src/lib/__tests__/billing.test.ts > checkout > 404s while checkout is off 8ms
+ ✓ src/lib/__tests__/billing.test.ts > checkout > requires a signed-in non-member and a known interval 4ms
+ ✓ src/lib/__tests__/auth-routes.test.ts > auth routes > legacy sign-in route does not start a Supabase Google OAuth redirect 27ms
+ ✓ src/lib/__tests__/auth-routes.test.ts > auth routes > exchanges callback codes and returns to the canonical site URL 31ms
+ ✓ src/lib/__tests__/auth-routes.test.ts > auth routes > sanitizes external callback next values before redirecting 1ms
+ ✓ src/lib/__tests__/auth-routes.test.ts > auth routes > rejects auth, API, and framework next destinations 2ms
+ ✓ src/lib/__tests__/auth-routes.test.ts > auth routes > callback preserves localized account destinations after successful exchange 1ms
+ ✓ src/lib/__tests__/auth-routes.test.ts > auth routes > signout clears the Supabase session and returns to a canonical public URL 7ms
+ ✓ src/lib/__tests__/auth-routes.test.ts > auth routes > account page gates private account data and renders the signout action 1ms
+ ✓ src/lib/__tests__/billing.test.ts > checkout > creates a subscription session with the configured price and a first-time trial 10ms
+ ✓ src/lib/__tests__/billing.test.ts > checkout > gives no second trial to an account that has subscribed before 10ms
+ ✓ src/lib/__tests__/billing.test.ts > checkout > refuses a second subscription while one is open, and ignores unknown locales 13ms
+ ✓ src/lib/__tests__/billing.test.ts > checkout > uses an idempotency key per user when creating the Stripe customer 6ms
+ ✓ src/lib/__tests__/billing.test.ts > checkout > answers 502 instead of crashing when Stripe fails 7ms
+ ✓ src/lib/__tests__/billing.test.ts > portal > opens the customer portal for a known customer only 7ms
+ ✓ src/lib/__tests__/billing.test.ts > webhook > rejects unsigned and wrongly signed events 2ms
+ ✓ src/lib/__tests__/billing.test.ts > webhook > grants paid time on invoice.paid (not on the `active` update before it), then revokes 12ms
+ ✓ src/lib/__tests__/billing.test.ts > webhook > extends only through the period the invoice paid for, and reads the legacy subscription field 5ms
+ ✓ src/lib/__tests__/billing.test.ts > webhook > grants on a paid checkout, and holds on an unpaid one 9ms
+ ✓ src/lib/__tests__/billing.test.ts > webhook > answers 500 when storage fails, so Stripe retries 4ms
+ ✓ src/lib/__tests__/billing.test.ts > webhook > is off without a webhook secret 1ms
+ ✓ src/lib/__tests__/billing.test.ts > schema > keeps billing tables user-read-only under RLS 1ms
+ ✓ src/lib/__tests__/score-real-data.test.ts > the engine on real rows > every resolved live augment with a pick rate gets a letter, in every rarity 1361ms
+ ✓ src/lib/__tests__/auth-routes.test.ts > auth routes > rescues root auth codes to the callback route 109ms
+ ✓ src/lib/__tests__/auth-routes.test.ts > auth routes > canonicalizes www auth code landings directly to the bare callback route 0ms
+ ✓ src/lib/__tests__/auth-routes.test.ts > auth routes > canonicalizes www requests to the bare production host 0ms
+ ✓ src/lib/__tests__/auth-routes.test.ts > auth routes > lets the auth callback route handle Supabase code exchange 4ms
 stderr | src/lib/__tests__/pick-screen.test.ts > the Pick screen as rendered > every card on the grid carries a letter, as text
 IntlError: ENVIRONMENT_FALLBACK: There is no `timeZone` configured, this can lead to markup mismatches caused by environment differences. Consider adding a global default: https://next-intl.dev/docs/configuration#time-zone
     at useTranslationsImpl (file:///Users/jason/Desktop/mayhem-oracle-worktrees/wasfun-aramgg-model-c/node_modules/use-intl/dist/esm/development/react.js:86:13)
@@ -94,99 +159,135 @@ IntlError: ENVIRONMENT_FALLBACK: There is no `timeZone` configured, this can lea
   originalMessage: 'There is no `timeZone` configured, this can lead to markup mismatches caused by environment differences. Consider adding a global default: https://next-intl.dev/docs/configuration#time-zone'
 }
 
- ✓ src/lib/__tests__/pick-screen.test.ts > the Pick screen as rendered > every card on the grid carries a letter, as text 1663ms
- ✓ src/lib/__tests__/decision-api.test.ts > handleChampionMatrix > returns four rounds, each with three rarity cells 42ms
- ✓ src/lib/__tests__/decision-api.test.ts > handleChampionMatrix > rejects invalid modes 0ms
- ✓ src/lib/__tests__/decision-api.test.ts > handleChampionMatrix > entitlement gate applies before any engine work 0ms
- ✓ src/lib/__tests__/decision-api.test.ts > handleRedeemInvite > requires authentication 0ms
- ✓ src/lib/__tests__/decision-api.test.ts > handleRedeemInvite > hashes the code before redeeming — plaintext never reaches the deps 0ms
- ✓ src/lib/__tests__/decision-api.test.ts > handleRedeemInvite > maps known redemption failures to 400 with the reason 0ms
- ✓ src/lib/__tests__/decision-api.test.ts > handleRedeemInvite > expired invite codes are rejected with a localized-safe reason 0ms
- ✓ src/lib/__tests__/decision-api.test.ts > handleRedeemInvite > double redemption is a 409 0ms
- ✓ src/lib/__tests__/decision-api.test.ts > handleRedeemInvite > successful member redemption returns kind and expiry 0ms
- ✓ src/lib/__tests__/decision-api.test.ts > handleRedeemInvite > successful overlay tester redemption returns kind and three-day expiry 0ms
- ✓ src/lib/__tests__/decision-api.test.ts > requireAdmin and invite generation > unauthenticated admins are 401, non-admins 403 2ms
- ✓ src/lib/__tests__/decision-api.test.ts > requireAdmin and invite generation > app_metadata.role admin passes 1ms
- ✓ src/lib/__tests__/decision-api.test.ts > requireAdmin and invite generation > generated invite codes are well-formed and hash-consistent 1ms
- ✓ src/lib/__tests__/decision-api.test.ts > overlay bootstrap and game sessions > bootstrap requires sign-in 0ms
- ✓ src/lib/__tests__/decision-api.test.ts > overlay bootstrap and game sessions > free users without a lease cannot bootstrap 0ms
- ✓ src/lib/__tests__/decision-api.test.ts > overlay bootstrap and game sessions > trial users with an active game lease can bootstrap 0ms
- ✓ src/lib/__tests__/decision-api.test.ts > overlay bootstrap and game sessions > members without an active model release get 404 0ms
- ✓ src/lib/__tests__/decision-api.test.ts > overlay bootstrap and game sessions > members receive the signed manifest 0ms
- ✓ src/lib/__tests__/decision-api.test.ts > overlay bootstrap and game sessions > members get a game lease without consuming credits 5ms
- ✓ src/lib/__tests__/decision-api.test.ts > overlay bootstrap and game sessions > trial users reserve a credit for the game 1ms
- ✓ src/lib/__tests__/decision-api.test.ts > overlay bootstrap and game sessions > trial users without credits are refused 5ms
- ✓ src/lib/__tests__/decision-api.test.ts > overlay bootstrap and game sessions > game sessions validate the gameHash 0ms
- ✓ src/lib/__tests__/decision-api.test.ts > overlay bootstrap and game sessions > bootstrap authenticates a desktop request via Authorization: Bearer, no cookies 2ms
- ✓ src/lib/__tests__/decision-api.test.ts > overlay bootstrap and game sessions > an invalid or revoked bearer token surfaces device-token-invalid, not a bare 401 1ms
- ✓ src/lib/__tests__/decision-api.test.ts > overlay bootstrap and game sessions > game session rejects an invalid bearer token before ever parsing the body 0ms
- ✓ src/lib/__tests__/decision-api.test.ts > overlay bootstrap and game sessions > a bearer-authenticated trial user still reserves a credit via getUserId(bearerToken) 1ms
- ✓ src/lib/__tests__/auth-routes.test.ts > auth routes > legacy sign-in route does not start a Supabase Google OAuth redirect 17ms
- ✓ src/lib/__tests__/auth-routes.test.ts > auth routes > exchanges callback codes and returns to the canonical site URL 13ms
- ✓ src/lib/__tests__/auth-routes.test.ts > auth routes > sanitizes external callback next values before redirecting 1ms
- ✓ src/lib/__tests__/auth-routes.test.ts > auth routes > rejects auth, API, and framework next destinations 1ms
- ✓ src/lib/__tests__/auth-routes.test.ts > auth routes > callback preserves localized account destinations after successful exchange 0ms
- ✓ src/lib/__tests__/auth-routes.test.ts > auth routes > signout clears the Supabase session and returns to a canonical public URL 11ms
- ✓ src/lib/__tests__/auth-routes.test.ts > auth routes > account page gates private account data and renders the signout action 0ms
- ✓ src/lib/__tests__/auth-routes.test.ts > auth routes > rescues root auth codes to the callback route 29ms
- ✓ src/lib/__tests__/auth-routes.test.ts > auth routes > canonicalizes www auth code landings directly to the bare callback route 4ms
- ✓ src/lib/__tests__/auth-routes.test.ts > auth routes > canonicalizes www requests to the bare production host 1ms
- ✓ src/lib/__tests__/auth-routes.test.ts > auth routes > lets the auth callback route handle Supabase code exchange 1ms
- ✓ src/lib/__tests__/pick-screen.test.ts > the Pick screen as rendered > no ads and no ad scripts in the DOM 48ms
- ✓ src/lib/__tests__/pick-screen.test.ts > the Pick screen as rendered > tap targets are at least 44 px 37ms
- ✓ src/lib/__tests__/pick-screen.test.ts > the Pick screen as rendered > win rates read as all-champion rates; nothing reads as the champion's own win rate 14ms
- ✓ src/lib/__tests__/score-real-data.test.ts > the engine on real rows > every resolved live augment with a pick rate gets a letter, in every rarity 1290ms
- ✓ src/lib/__tests__/billing.test.ts > configuration > is off unless the flag is exactly on and Stripe and prices are all set 2ms
- ✓ src/lib/__tests__/billing.test.ts > configuration > keeps the webhook and portal configured when checkout is switched off by removing a price 1ms
- ✓ src/lib/__tests__/billing.test.ts > subscription → entitlement > grants through the trial and the paid period, with grace 1ms
- ✓ src/lib/__tests__/billing.test.ts > subscription → entitlement > extends an active subscription only when the event proves payment 0ms
- ✓ src/lib/__tests__/billing.test.ts > subscription → entitlement > holds on past_due: never extends into the period that was not paid 0ms
- ✓ src/lib/__tests__/billing.test.ts > subscription → entitlement > revokes on cancel, unpaid, expired checkout and pause 0ms
- ✓ src/lib/__tests__/billing.test.ts > subscription → entitlement > creates at most one entitlement per subscription, even under concurrent webhooks 11ms
- ✓ src/lib/__tests__/billing.test.ts > subscription → entitlement > applies events in order: older events are stale, and a cancel wins a same-second tie 33ms
- ✓ src/lib/__tests__/billing.test.ts > subscription → entitlement > keeps a cancellation that arrives before the grant it follows 15ms
- ✓ src/lib/__tests__/billing.test.ts > subscription → entitlement > records a terminal status that ties with an earlier one in the same second 24ms
+ ✓ src/lib/__tests__/pick-screen.test.ts > the Pick screen as rendered > every card on the grid carries a letter, as text 1637ms
+ ✓ src/lib/__tests__/sitemap.test.ts > sitemap freshness > contains localized patch-note list and detail routes from public data 53ms
+ ✓ src/lib/__tests__/sitemap.test.ts > sitemap freshness > uses stable public patch-note timestamps for localized patch-note routes 12ms
+ ✓ src/lib/__tests__/sitemap.test.ts > sitemap freshness > advertised patch detail URLs correspond to generated routes and default proxy coverage 61ms
  ✓ src/lib/__tests__/augment-stats-kill-switch.test.ts > augmentStatsEnabled > statistics are on when the flag is unset or explicitly on 2ms
  ✓ src/lib/__tests__/augment-stats-kill-switch.test.ts > augmentStatsEnabled > any other value turns them off, so a mistyped kill still kills 0ms
- ✓ src/lib/__tests__/augment-stats-kill-switch.test.ts > stripAugmentStats > nulls every statistic and keeps identity and text 1ms
- ✓ src/lib/__tests__/augment-stats-kill-switch.test.ts > with WASFUN_AUGMENT_STATS=off > the decision APIs answer 503 before touching entitlement or data 35ms
- ✓ src/lib/__tests__/augment-stats-kill-switch.test.ts > with WASFUN_AUGMENT_STATS=off > the overlay model manifest is withheld 1ms
- ✓ src/lib/__tests__/augment-stats-kill-switch.test.ts > with WASFUN_AUGMENT_STATS=off > member champion data carries no augment win rates 111ms
- ✓ src/lib/__tests__/billing.test.ts > subscription → entitlement > never re-activates a row an admin revoked 25ms
- ✓ src/lib/__tests__/billing.test.ts > subscription → entitlement > finds the user through the customer when metadata is missing, drops unknown customers, and acks deleted users 12ms
- ✓ src/lib/__tests__/billing.test.ts > checkout > 404s while checkout is off 6ms
- ✓ src/lib/__tests__/billing.test.ts > checkout > requires a signed-in non-member and a known interval 2ms
- ✓ src/lib/__tests__/billing.test.ts > checkout > creates a subscription session with the configured price and a first-time trial 6ms
- ✓ src/lib/__tests__/billing.test.ts > checkout > gives no second trial to an account that has subscribed before 11ms
- ✓ src/lib/__tests__/billing.test.ts > checkout > refuses a second subscription while one is open, and ignores unknown locales 17ms
- ✓ src/lib/__tests__/billing.test.ts > checkout > uses an idempotency key per user when creating the Stripe customer 8ms
- ✓ src/lib/__tests__/billing.test.ts > checkout > answers 502 instead of crashing when Stripe fails 8ms
- ✓ src/lib/__tests__/billing.test.ts > portal > opens the customer portal for a known customer only 8ms
- ✓ src/lib/__tests__/billing.test.ts > webhook > rejects unsigned and wrongly signed events 2ms
- ✓ src/lib/__tests__/billing.test.ts > webhook > grants paid time on invoice.paid (not on the `active` update before it), then revokes 11ms
- ✓ src/lib/__tests__/billing.test.ts > webhook > extends only through the period the invoice paid for, and reads the legacy subscription field 5ms
- ✓ src/lib/__tests__/billing.test.ts > webhook > grants on a paid checkout, and holds on an unpaid one 8ms
- ✓ src/lib/__tests__/billing.test.ts > webhook > answers 500 when storage fails, so Stripe retries 4ms
- ✓ src/lib/__tests__/billing.test.ts > webhook > is off without a webhook secret 1ms
- ✓ src/lib/__tests__/billing.test.ts > schema > keeps billing tables user-read-only under RLS 1ms
- ✓ src/lib/__tests__/public-data-boundary.test.ts > public data boundary > keeps full decision telemetry internal and strips it from public catalogs 16ms
- ✓ src/lib/__tests__/public-data-boundary.test.ts > public data boundary > does not publish decision-only combos, rules, weights, pools, or item telemetry 25ms
+ ✓ src/lib/__tests__/augment-stats-kill-switch.test.ts > stripAugmentStats > nulls every statistic and keeps identity and text 0ms
+ ✓ src/lib/__tests__/augment-stats-kill-switch.test.ts > with WASFUN_AUGMENT_STATS=off > the decision APIs answer 503 before touching entitlement or data 34ms
+ ✓ src/lib/__tests__/augment-stats-kill-switch.test.ts > with WASFUN_AUGMENT_STATS=off > the overlay model manifest is withheld 0ms
+ ✓ src/lib/__tests__/sitemap.test.ts > sitemap freshness > preserves champion, augment, and item sitemap entries 14ms
+ ✓ src/lib/__tests__/augment-stats-kill-switch.test.ts > with WASFUN_AUGMENT_STATS=off > member champion data carries no augment win rates 71ms
+ ✓ src/lib/__tests__/pick-screen.test.ts > the Pick screen as rendered > no ads and no ad scripts in the DOM 56ms
+ ✓ src/lib/__tests__/pick-screen.test.ts > the Pick screen as rendered > tap targets are at least 44 px 28ms
+ ✓ src/lib/__tests__/pick-screen.test.ts > the Pick screen as rendered > win rates read as all-champion rates; nothing reads as the champion's own win rate 13ms
+ ✓ src/lib/__tests__/public-data-boundary.test.ts > public data boundary > keeps full decision telemetry internal and strips it from public catalogs 14ms
+ ✓ src/lib/__tests__/public-data-boundary.test.ts > public data boundary > does not publish decision-only combos, rules, weights, pools, or item telemetry 19ms
  ✓ src/lib/__tests__/public-data-boundary.test.ts > public data boundary > publishes bounded availability status without the raw signal tree 7ms
- ✓ src/lib/__tests__/public-data-boundary.test.ts > public data boundary > keeps champion rank, win rate, and pick rate public 6ms
+ ✓ src/lib/__tests__/public-data-boundary.test.ts > public data boundary > keeps champion rank, win rate, and pick rate public 7ms
  ✓ src/lib/__tests__/public-data-boundary.test.ts > public data boundary > augment win and pick rates are public on pages only, never in static catalogs 4ms
- ✓ src/lib/__tests__/public-data-boundary.test.ts > public data boundary > member overlay sync is a separate package and does not loosen website public catalogs 6ms
- ✓ src/lib/__tests__/public-data-boundary.test.ts > public data boundary > publishes only sanitized localized augment descriptions 20ms
+ ✓ src/lib/__tests__/public-data-boundary.test.ts > public data boundary > member overlay sync is a separate package and does not loosen website public catalogs 2ms
+ ✓ src/lib/__tests__/public-data-boundary.test.ts > public data boundary > publishes only sanitized localized augment descriptions 17ms
  ✓ src/lib/__tests__/public-data-boundary.test.ts > public data boundary > bounds the PBE preview to active public events without raw lineage or history 2ms
- ✓ src/lib/__tests__/champion-detail-data.test.ts > champion detail data boundary > keeps public champion detail data sanitized but loads member scoring data internally 69ms
- ✓ src/lib/__tests__/patch-notes-renderer.test.ts > patch-notes digest > uses explicit added and removed counts when summary carries them 3ms
+ ✓ src/lib/__tests__/phase4-money.test.ts > flags: off unless exactly "on" > every money flag is off when unset, and only "on" turns it on 2ms
+ ✓ src/lib/__tests__/phase4-money.test.ts > prices are configuration > no catalog without both paid tiers priced; yearly prices are optional 0ms
+ ✓ src/lib/__tests__/phase4-money.test.ts > prices are configuration > no price is written into the source 27ms
+ ✓ src/lib/__tests__/phase4-money.test.ts > ads > members see no ad slot at all; free visitors keep the reserved space 4ms
+ ✓ src/lib/__tests__/phase4-money.test.ts > ads > v3 placements render nothing while their flag is off, and never on the Pick screen 0ms
+ ✓ src/lib/__tests__/phase4-money.test.ts > ads > nothing on the Pick route or in the Pick components imports an ad or a plan prompt 0ms
+ ✓ src/lib/__tests__/phase4-money.test.ts > pages behind flags > /plans is a 404 while off, and while the paid tiers are unpriced 17ms
+ ✓ src/lib/__tests__/phase4-money.test.ts > pages behind flags > /overlay has no download link while its flag is off 1ms
+ ✓ src/lib/__tests__/phase4-money.test.ts > the visitor's plan > active membership entitlements map to Member; nothing maps to VIP yet 0ms
+ ✓ src/lib/__tests__/phase4-money.test.ts > the visitor's plan > /api/me/plan: free when signed out or not a member, unknown when the lookup fails, never cached 27ms
+ ✓ src/lib/__tests__/champion-detail-data.test.ts > champion detail data boundary > keeps public champion detail data sanitized but loads member scoring data internally 58ms
+ ✓ src/lib/__tests__/overlay-decision-parity.test.ts > member overlay decision parity > matches the frozen web result for competitive-brand 20ms
+ ✓ src/lib/__tests__/overlay-decision-parity.test.ts > member overlay decision parity > matches the frozen web result for exploration-brand 7ms
+ ✓ src/lib/__tests__/overlay-decision-parity.test.ts > member overlay decision parity > matches the frozen web result for all-weak-brand 10ms
+ ✓ src/lib/__tests__/overlay-decision-parity.test.ts > member overlay decision parity > matches the frozen web result for hard-trap-garen 9ms
+ ✓ src/lib/__tests__/overlay-decision-parity.test.ts > member overlay decision parity > keeps golden-master fixtures independent from daily data refreshes 12ms
+ ✓ src/lib/__tests__/overlay-decision-parity.test.ts > member overlay decision parity > uses the frozen web grade colors and warns only on weak 1ms
+ ✓ src/lib/__tests__/overlay-decision-parity.test.ts > member overlay decision parity > hides recommendations unless collector consent and entitlement are active 1ms
+ ✓ src/lib/__tests__/overlay-decision-parity.test.ts > member overlay decision parity > requires online verification for each new game hash 0ms
+ ✓ src/lib/__tests__/overlay-decision-parity.test.ts > member overlay decision parity > localizes grades and adds only explicit confirmed picks 0ms
+ ✓ src/lib/__tests__/membership-ui.test.ts > grade tokens > cover all five grades in descending strength 2ms
+ ✓ src/lib/__tests__/membership-ui.test.ts > grade tokens > only weak is a hard-avoid warning color 0ms
+ ✓ src/lib/__tests__/membership-ui.test.ts > grade tokens > intensity decreases monotonically from hot to weak 0ms
+ ✓ src/lib/__tests__/membership-ui.test.ts > grade tokens > every token carries a chip class and a hex accent 1ms
+ ✓ src/lib/__tests__/membership-ui.test.ts > redeemFailureMessage > maps invalid expired exhausted and duplicate codes to localized copy 0ms
+ ✓ src/lib/__tests__/membership-ui.test.ts > redeemFailureMessage > falls back to generic localized copy for unknown failures 0ms
+ ✓ src/lib/__tests__/membership-ui.test.ts > requestDecision > posts the context to the protected endpoint and returns the result 32ms
+ ✓ src/lib/__tests__/membership-ui.test.ts > requestDecision > surfaces 401 as a typed error 0ms
+ ✓ src/lib/__tests__/membership-ui.test.ts > requestDecision > 403 entitlement denial is reported with its reason 0ms
+ ✓ src/lib/__tests__/membership-ui.test.ts > requestDecision > 429 carries retryAfterSeconds from the header 0ms
+ ✓ src/lib/__tests__/membership-ui.test.ts > requestDecision > network failures fail soft with status 0 0ms
+ ✓ src/lib/__tests__/membership-ui.test.ts > requestChampionMatrix > returns the matrix on success 0ms
+ ✓ src/lib/__tests__/membership-ui.test.ts > requestChampionMatrix > propagates entitlement denial 0ms
+ ✓ src/lib/__tests__/telemetry.test.ts > parseBatch (server-side allowlist re-validation) > accepts a clean batch and returns typed matches 3ms
+ ✓ src/lib/__tests__/telemetry.test.ts > parseBatch (server-side allowlist re-validation) > rejects a PUUID anywhere in the graph 1ms
+ ✓ src/lib/__tests__/telemetry.test.ts > parseBatch (server-side allowlist re-validation) > rejects Riot ID / summoner name / chat keys 1ms
+ ✓ src/lib/__tests__/telemetry.test.ts > parseBatch (server-side allowlist re-validation) > rejects non-2400 queues 1ms
+ ✓ src/lib/__tests__/telemetry.test.ts > parseBatch (server-side allowlist re-validation) > rejects the wrong schema version 0ms
+ ✓ src/lib/__tests__/telemetry.test.ts > parseBatch (server-side allowlist re-validation) > rejects malformed participants 0ms
+ ✓ src/lib/__tests__/telemetry.test.ts > parseBatch (server-side allowlist re-validation) > strips unknown non-identity fields by rebuilding from the allowlist 0ms
+ ✓ src/lib/__tests__/telemetry.test.ts > parseBatch (server-side allowlist re-validation) > accepts contributor rounds and drops ambiguous selections 0ms
+ ✓ src/lib/__tests__/telemetry.test.ts > parseBatch (server-side allowlist re-validation) > rejects empty and oversized batches 0ms
+ ✓ src/lib/__tests__/telemetry.test.ts > telemetry upload handler > rejects uploads without a valid device token (401) 23ms
+ ✓ src/lib/__tests__/telemetry.test.ts > telemetry upload handler > accepts a clean batch from a linked device and stores it 1ms
+ ✓ src/lib/__tests__/telemetry.test.ts > telemetry upload handler > rejects an identity-leaking batch with 422 0ms
+ ✓ src/lib/__tests__/telemetry.test.ts > telemetry upload handler > deduplicates already-seen game hashes idempotently 0ms
+ ✓ src/lib/__tests__/telemetry.test.ts > telemetry upload handler > rejects an oversized body (413) 2ms
+ ✓ src/lib/__tests__/telemetry.test.ts > telemetry upload handler > streams uploads through the byte cap instead of using unbounded request.text() 0ms
+ ✓ src/lib/__tests__/telemetry.test.ts > device code + link handlers > device/code issues a short-lived code without auth 0ms
+ ✓ src/lib/__tests__/telemetry.test.ts > device code + link handlers > device/link requires a signed-in user 0ms
+ ✓ src/lib/__tests__/telemetry.test.ts > device code + link handlers > device/link approves a valid code without ever returning the device token 0ms
+ ✓ src/lib/__tests__/telemetry.test.ts > device code + link handlers > device/link rejects an unknown code 0ms
+ ✓ src/lib/__tests__/telemetry.test.ts > device code + link handlers > device/token requires no auth and reports pending before approval 0ms
+ ✓ src/lib/__tests__/telemetry.test.ts > device code + link handlers > device/token returns the token exactly once the code is approved 0ms
+ ✓ src/lib/__tests__/telemetry.test.ts > device code + link handlers > device/token rejects an unknown or expired code 0ms
+ ✓ src/lib/__tests__/telemetry.test.ts > telemetry dependency wiring > device code claims are conditional and clean up lost races 0ms
+ ✓ src/lib/__tests__/telemetry.test.ts > telemetry dependency wiring > device token exchange claims the pending token exactly once 0ms
+ ✓ src/lib/__tests__/telemetry.test.ts > telemetry dependency wiring > device code claim re-checks expiry inside the UPDATE predicate, not just at read time 0ms
+ ✓ src/lib/__tests__/telemetry.test.ts > telemetry dependency wiring > device token exchange re-checks expiry inside the DELETE predicate, not just at read time 0ms
+ ✓ src/lib/__tests__/patch-notes-renderer.test.ts > patch-notes digest > uses explicit added and removed counts when summary carries them 1ms
  ✓ src/lib/__tests__/patch-notes-renderer.test.ts > patch-notes digest > reports this patch's dated removal count 0ms
  ✓ src/lib/__tests__/patch-notes-renderer.test.ts > patch-notes digest > a patch with no dated removals reports zero, never the not-live archive 0ms
- ✓ src/lib/__tests__/patch-notes-renderer.test.ts > patch-notes digest > the patch summary cards are not fed the not-live augment archive 3ms
- ✓ src/lib/__tests__/patch-notes-renderer.test.ts > patch-notes localized renderer labels > every supported change kind has a non-empty label in every locale 9ms
+ ✓ src/lib/__tests__/patch-notes-renderer.test.ts > patch-notes digest > the patch summary cards are not fed the not-live augment archive 0ms
+ ✓ src/lib/__tests__/patch-notes-renderer.test.ts > patch-notes localized renderer labels > every supported change kind has a non-empty label in every locale 6ms
  ✓ src/lib/__tests__/patch-notes-renderer.test.ts > patch-notes localized renderer labels > unknown change kinds normalize to changed without throwing 2ms
  ✓ src/lib/__tests__/patch-notes-renderer.test.ts > patch-notes localized renderer labels > entity type prefixes resolve for every locale with unknown fallback 2ms
  ✓ src/lib/__tests__/patch-notes-renderer.test.ts > patch-notes localized hero chrome > zh-TW hero uses localized heading and moves English intro into details 0ms
- ✓ src/lib/__tests__/patch-notes-renderer.test.ts > patch-notes localized hero chrome > date formatting uses locale-aware medium dates and preserves raw invalid text 14ms
+ ✓ src/lib/__tests__/patch-notes-renderer.test.ts > patch-notes localized hero chrome > date formatting uses locale-aware medium dates and preserves raw invalid text 17ms
+ ✓ src/lib/__tests__/overlay-downloads.test.ts > handleOverlayDownload > unauthenticated users cannot access the download route 26ms
+ ✓ src/lib/__tests__/overlay-downloads.test.ts > handleOverlayDownload > signed-in users without active download entitlement cannot access downloads 1ms
+ ✓ src/lib/__tests__/overlay-downloads.test.ts > handleOverlayDownload > expired tester access cannot access downloads 0ms
+ ✓ src/lib/__tests__/overlay-downloads.test.ts > handleOverlayDownload > active tester access redirects to the configured Windows artifact 0ms
+ ✓ src/lib/__tests__/overlay-downloads.test.ts > handleOverlayDownload > active tester access redirects to the configured Mac artifact 0ms
+ ✓ src/lib/__tests__/overlay-downloads.test.ts > handleOverlayDownload > unauthorized responses do not expose configured artifact URLs 0ms
+ ✓ src/lib/__tests__/overlay-downloads.test.ts > handleOverlayDownload > authorized users get a safe error when an artifact URL is not configured 0ms
+ ✓ src/lib/__tests__/overlay-downloads.test.ts > handleOverlayDownload > invalid platforms are rejected 0ms
+ ✓ src/lib/__tests__/overlay-downloads.test.ts > account page overlay download wiring > renders download buttons only behind active overlay download entitlement 0ms
+ ✓ src/lib/__tests__/overlay-downloads.test.ts > account page overlay download wiring > does not render direct artifact environment variables in account HTML 0ms
+ ✓ src/lib/bigquery/private-calibration.test.ts > private BigQuery calibration transforms > sanitizes a collector offer event into the augment offers table shape 4ms
+ ✓ src/lib/bigquery/private-calibration.test.ts > private BigQuery calibration transforms > sanitizes a collector round event without retaining raw LCU or identity fields 1ms
+ ✓ src/lib/bigquery/private-calibration.test.ts > private BigQuery calibration transforms > rejects forbidden identifier, raw payload, screenshot, API key, and credential fields 2ms
+ ✓ src/lib/bigquery/private-calibration.test.ts > private BigQuery calibration transforms > distinguishes Riot selected field paths from nonzero selected values and offered values 12ms
+ ✓ src/lib/bigquery/private-calibration.test.ts > private BigQuery calibration transforms > builds local NDJSON export files without forbidden fields 1ms
+ ✓ src/lib/bigquery/private-calibration.test.ts > private BigQuery calibration transforms > fails closed for future BigQuery upload when credentials are missing 2ms
+ ✓ src/lib/__tests__/offered-ranking.test.ts > rankOfferedAugments > ranks exactly three offered augments for a champion 4ms
+ ✓ src/lib/__tests__/offered-ranking.test.ts > rankOfferedAugments > returns incomplete-offers with no rankings when fewer than three offers are provided 0ms
+ ✓ src/lib/__tests__/offered-ranking.test.ts > rankOfferedAugments > handles duplicate offered augments deterministically 6ms
+ ✓ src/lib/__tests__/offered-ranking.test.ts > rankOfferedAugments > breaks exact score ties deterministically by slug ascending 0ms
+ ✓ src/lib/__tests__/offered-ranking.test.ts > rankOfferedAugments > historical set metadata contributes no reason and no score effect (26.12: sets removed) 0ms
+ ✓ src/lib/__tests__/offered-ranking.test.ts > rankOfferedAugments > qualitative reroll EV distinguishes same-tier normal reroll from Golden Reroll upgrade opportunity 0ms
+ ✓ src/lib/__tests__/offered-ranking.test.ts > rankOfferedAugments > Golden Reroll is not labeled as an upgrade opportunity on Prismatic screens 0ms
+ ✓ src/lib/__tests__/offered-ranking.test.ts > rankOfferedAugments > reroll EV can be low confidence with incomplete pool data while citing concrete factors 0ms
+ ✓ src/lib/__tests__/offered-ranking.test.ts > rankOfferedAugments > shop availability status appears in output and changes manual timing copy without client automation 2ms
+ ✓ src/lib/__tests__/offered-ranking.test.ts > rankOfferedAugments > system breaker flags flow into offered ranking score 0ms
+ ✓ src/lib/__tests__/offered-ranking.test.ts > rankOfferedAugments > champion-specific mode overrides can affect score and reasons when concrete metadata supports them 0ms
+ ✓ src/lib/__tests__/offered-ranking.test.ts > rankOfferedAugments > curated mode-rule signals and inferred text-derived signals are both supported with lower confidence for inference 0ms
+ ✓ src/lib/__tests__/offered-ranking.test.ts > rankOfferedAugments > combo provenance is preserved in data-backed reasons 0ms
+ ✓ src/lib/__tests__/offered-ranking.test.ts > rankOfferedAugments > trap and synergy metadata produces explanations only when score breakdown or concrete metadata supports it 0ms
+ ✓ src/lib/__tests__/offered-ranking.test.ts > rankOfferedAugments > reasons are data-backed with stable code/source/confidence and no generic invented explanation text 0ms
+ ✓ src/lib/__tests__/offered-ranking.test.ts > rankOfferedAugments > structured mechanical interactions affect both ranking score and explanation provenance 4ms
+ ✓ src/lib/__tests__/offered-ranking.test.ts > rankOfferedAugments > does not double-count mechanical signals already represented by Oracle profile scoring 1ms
+ ✓ src/lib/bigquery/local-collector-calibration-export.test.ts > local collector calibration export surface > requires explicit local export opt-in 4ms
+ ✓ src/lib/bigquery/local-collector-calibration-export.test.ts > local collector calibration export surface > writes five sanitized NDJSON files when local export is enabled 26ms
+ ✓ src/lib/bigquery/local-collector-calibration-export.test.ts > local collector calibration export surface > skips incomplete OCR offers 3ms
+ ✓ src/lib/bigquery/local-collector-calibration-export.test.ts > local collector calibration export surface > skips all collector events when live capture is not allowed 6ms
+ ✓ src/lib/bigquery/local-collector-calibration-export.test.ts > local collector calibration export surface > rejects forbidden raw, identity, API key, and credential fields 7ms
+ ✓ src/lib/bigquery/local-collector-calibration-export.test.ts > local collector calibration export surface > does not contact BigQuery or network during local export 6ms
 stderr | src/lib/__tests__/phase4-member.test.ts > members only, flags off by default, no prompt on Pick > This game shows for members with the flag on, and for nobody else
 IntlError: ENVIRONMENT_FALLBACK: There is no `timeZone` configured, this can lead to markup mismatches caused by environment differences. Consider adding a global default: https://next-intl.dev/docs/configuration#time-zone
     at useTranslationsImpl (file:///Users/jason/Desktop/mayhem-oracle-worktrees/wasfun-aramgg-model-c/node_modules/use-intl/dist/esm/development/react.js:86:13)
@@ -203,128 +304,50 @@ IntlError: ENVIRONMENT_FALLBACK: There is no `timeZone` configured, this can lea
   originalMessage: 'There is no `timeZone` configured, this can lead to markup mismatches caused by environment differences. Consider adding a global default: https://next-intl.dev/docs/configuration#time-zone'
 }
 
- ✓ src/lib/__tests__/phase4-member.test.ts > rank ranges > on real data every champion's range contains its graded position 839ms
+ ✓ src/lib/__tests__/phase4-member.test.ts > rank ranges > on real data every champion's range contains its graded position 853ms
  ✓ src/lib/__tests__/phase4-member.test.ts > Following: a patch alert needs a letter change AND a move past the noise test > a letter change alone does not alert 0ms
  ✓ src/lib/__tests__/phase4-member.test.ts > Following: a patch alert needs a letter change AND a move past the noise test > champion letters reach the Home payload as `grade`, never `letter` (the kill-switch crawl counts a `letter` prop as a leak) 0ms
  ✓ src/lib/__tests__/phase4-member.test.ts > Following: a patch alert needs a letter change AND a move past the noise test > the letter and the win rate must move the same way 0ms
  ✓ src/lib/__tests__/phase4-member.test.ts > Following: a patch alert needs a letter change AND a move past the noise test > while this patch's rows predate the patch there is no last-patch letter and no alert 0ms
- ✓ src/lib/__tests__/phase4-member.test.ts > members only, flags off by default, no prompt on Pick > This game shows for members with the flag on, and for nobody else 1365ms
- ✓ src/lib/__tests__/phase4-member.test.ts > members only, flags off by default, no prompt on Pick > MemberOnly renders nothing for free visitors, or while the flag is off 4ms
- ✓ src/lib/__tests__/phase4-member.test.ts > members only, flags off by default, no prompt on Pick > Follow: a toggle for members; for free visitors one quiet line, only while Plans is on 9ms
- ✓ src/lib/__tests__/phase4-member.test.ts > members only, flags off by default, no prompt on Pick > following a champion caches its Pick page, in any locale 1ms
- ✓ src/lib/__tests__/phase4-member.test.ts > members only, flags off by default, no prompt on Pick > a cached "free" plan never lets an ad load before the server answers 15ms
+ ✓ src/lib/__tests__/phase4-member.test.ts > members only, flags off by default, no prompt on Pick > This game shows for members with the flag on, and for nobody else 1373ms
+ ✓ src/lib/__tests__/phase4-member.test.ts > members only, flags off by default, no prompt on Pick > MemberOnly renders nothing for free visitors, or while the flag is off 1ms
+ ✓ src/lib/__tests__/phase4-member.test.ts > members only, flags off by default, no prompt on Pick > Follow: a toggle for members; for free visitors one quiet line, only while Plans is on 2ms
+ ✓ src/lib/__tests__/phase4-member.test.ts > members only, flags off by default, no prompt on Pick > following a champion caches its Pick page, in any locale 0ms
+ ✓ src/lib/__tests__/phase4-member.test.ts > members only, flags off by default, no prompt on Pick > a cached "free" plan never lets an ad load before the server answers 16ms
  ✓ src/lib/__tests__/phase4-member.test.ts > members only, flags off by default, no prompt on Pick > overlay testers are not members: a download permission is not a plan 0ms
- ✓ src/lib/__tests__/phase4-money.test.ts > flags: off unless exactly "on" > every money flag is off when unset, and only "on" turns it on 2ms
- ✓ src/lib/__tests__/phase4-money.test.ts > prices are configuration > no catalog without both paid tiers priced; yearly prices are optional 0ms
- ✓ src/lib/__tests__/phase4-money.test.ts > prices are configuration > no price is written into the source 29ms
- ✓ src/lib/__tests__/phase4-money.test.ts > ads > members see no ad slot at all; free visitors keep the reserved space 4ms
- ✓ src/lib/__tests__/phase4-money.test.ts > ads > v3 placements render nothing while their flag is off, and never on the Pick screen 0ms
- ✓ src/lib/__tests__/phase4-money.test.ts > ads > nothing on the Pick route or in the Pick components imports an ad or a plan prompt 0ms
- ✓ src/lib/__tests__/phase4-money.test.ts > pages behind flags > /plans is a 404 while off, and while the paid tiers are unpriced 16ms
- ✓ src/lib/__tests__/phase4-money.test.ts > pages behind flags > /overlay has no download link while its flag is off 1ms
- ✓ src/lib/__tests__/phase4-money.test.ts > the visitor's plan > active membership entitlements map to Member; nothing maps to VIP yet 0ms
- ✓ src/lib/__tests__/phase4-money.test.ts > the visitor's plan > /api/me/plan: free when signed out or not a member, unknown when the lookup fails, never cached 33ms
- ✓ src/lib/__tests__/telemetry.test.ts > parseBatch (server-side allowlist re-validation) > accepts a clean batch and returns typed matches 4ms
- ✓ src/lib/__tests__/telemetry.test.ts > parseBatch (server-side allowlist re-validation) > rejects a PUUID anywhere in the graph 1ms
- ✓ src/lib/__tests__/telemetry.test.ts > parseBatch (server-side allowlist re-validation) > rejects Riot ID / summoner name / chat keys 0ms
- ✓ src/lib/__tests__/telemetry.test.ts > parseBatch (server-side allowlist re-validation) > rejects non-2400 queues 1ms
- ✓ src/lib/__tests__/telemetry.test.ts > parseBatch (server-side allowlist re-validation) > rejects the wrong schema version 0ms
- ✓ src/lib/__tests__/telemetry.test.ts > parseBatch (server-side allowlist re-validation) > rejects malformed participants 0ms
- ✓ src/lib/__tests__/telemetry.test.ts > parseBatch (server-side allowlist re-validation) > strips unknown non-identity fields by rebuilding from the allowlist 0ms
- ✓ src/lib/__tests__/telemetry.test.ts > parseBatch (server-side allowlist re-validation) > accepts contributor rounds and drops ambiguous selections 0ms
- ✓ src/lib/__tests__/telemetry.test.ts > parseBatch (server-side allowlist re-validation) > rejects empty and oversized batches 0ms
- ✓ src/lib/__tests__/telemetry.test.ts > telemetry upload handler > rejects uploads without a valid device token (401) 35ms
- ✓ src/lib/__tests__/telemetry.test.ts > telemetry upload handler > accepts a clean batch from a linked device and stores it 4ms
- ✓ src/lib/__tests__/telemetry.test.ts > telemetry upload handler > rejects an identity-leaking batch with 422 0ms
- ✓ src/lib/__tests__/telemetry.test.ts > telemetry upload handler > deduplicates already-seen game hashes idempotently 0ms
- ✓ src/lib/__tests__/telemetry.test.ts > telemetry upload handler > rejects an oversized body (413) 3ms
- ✓ src/lib/__tests__/telemetry.test.ts > telemetry upload handler > streams uploads through the byte cap instead of using unbounded request.text() 0ms
- ✓ src/lib/__tests__/telemetry.test.ts > device code + link handlers > device/code issues a short-lived code without auth 1ms
- ✓ src/lib/__tests__/telemetry.test.ts > device code + link handlers > device/link requires a signed-in user 1ms
- ✓ src/lib/__tests__/telemetry.test.ts > device code + link handlers > device/link approves a valid code without ever returning the device token 1ms
- ✓ src/lib/__tests__/telemetry.test.ts > device code + link handlers > device/link rejects an unknown code 0ms
- ✓ src/lib/__tests__/telemetry.test.ts > device code + link handlers > device/token requires no auth and reports pending before approval 0ms
- ✓ src/lib/__tests__/telemetry.test.ts > device code + link handlers > device/token returns the token exactly once the code is approved 1ms
- ✓ src/lib/__tests__/telemetry.test.ts > device code + link handlers > device/token rejects an unknown or expired code 0ms
- ✓ src/lib/__tests__/telemetry.test.ts > telemetry dependency wiring > device code claims are conditional and clean up lost races 0ms
- ✓ src/lib/__tests__/telemetry.test.ts > telemetry dependency wiring > device token exchange claims the pending token exactly once 0ms
- ✓ src/lib/__tests__/telemetry.test.ts > telemetry dependency wiring > device code claim re-checks expiry inside the UPDATE predicate, not just at read time 0ms
- ✓ src/lib/__tests__/telemetry.test.ts > telemetry dependency wiring > device token exchange re-checks expiry inside the DELETE predicate, not just at read time 0ms
- ✓ src/lib/__tests__/sitemap.test.ts > sitemap freshness > contains localized patch-note list and detail routes from public data 37ms
- ✓ src/lib/__tests__/sitemap.test.ts > sitemap freshness > uses stable public patch-note timestamps for localized patch-note routes 18ms
- ✓ src/lib/__tests__/sitemap.test.ts > sitemap freshness > advertised patch detail URLs correspond to generated routes and default proxy coverage 48ms
- ✓ src/lib/__tests__/sitemap.test.ts > sitemap freshness > preserves champion, augment, and item sitemap entries 10ms
- ✓ src/lib/__tests__/overlay-decision-parity.test.ts > member overlay decision parity > matches the frozen web result for competitive-brand 14ms
- ✓ src/lib/__tests__/overlay-decision-parity.test.ts > member overlay decision parity > matches the frozen web result for exploration-brand 5ms
- ✓ src/lib/__tests__/overlay-decision-parity.test.ts > member overlay decision parity > matches the frozen web result for all-weak-brand 7ms
- ✓ src/lib/__tests__/overlay-decision-parity.test.ts > member overlay decision parity > matches the frozen web result for hard-trap-garen 6ms
- ✓ src/lib/__tests__/overlay-decision-parity.test.ts > member overlay decision parity > keeps golden-master fixtures independent from daily data refreshes 15ms
- ✓ src/lib/__tests__/overlay-decision-parity.test.ts > member overlay decision parity > uses the frozen web grade colors and warns only on weak 0ms
- ✓ src/lib/__tests__/overlay-decision-parity.test.ts > member overlay decision parity > hides recommendations unless collector consent and entitlement are active 0ms
- ✓ src/lib/__tests__/overlay-decision-parity.test.ts > member overlay decision parity > requires online verification for each new game hash 0ms
- ✓ src/lib/__tests__/overlay-decision-parity.test.ts > member overlay decision parity > localizes grades and adds only explicit confirmed picks 0ms
- ✓ src/lib/__tests__/google-identity-auth.test.ts > Google Identity Services auth > reads NEXT_PUBLIC_GOOGLE_CLIENT_ID for GIS initialization 2ms
- ✓ src/lib/__tests__/google-identity-auth.test.ts > Google Identity Services auth > missing Google client ID prevents GIS initialization 0ms
- ✓ src/lib/__tests__/google-identity-auth.test.ts > Google Identity Services auth > credential callback signs in with Supabase Google ID token 3ms
- ✓ src/lib/__tests__/google-identity-auth.test.ts > Google Identity Services auth > missing credential reports an error before calling Supabase 1ms
- ✓ src/lib/__tests__/google-identity-auth.test.ts > Google Identity Services auth > Google auth button uses GIS and the public client ID 2ms
- ✓ src/lib/__tests__/google-identity-auth.test.ts > Google Identity Services auth > Google auth button copy is localized and never renders raw provider errors 1ms
- ✓ src/lib/__tests__/google-identity-auth.test.ts > Google Identity Services auth > Google sign-in copy exists in every locale message file 7ms
- ✓ src/lib/__tests__/google-identity-auth.test.ts > Google Identity Services auth > user-facing Google login path no longer starts Supabase OAuth 4ms
- ✓ src/lib/__tests__/google-identity-auth.test.ts > Google Identity Services auth > Google sign-in call sites use unprefixed internal next paths 2ms
- ✓ src/lib/__tests__/google-identity-auth.test.ts > Google Identity Services auth > non-default locale account redirects do not duplicate the locale prefix 1ms
- ✓ src/lib/__tests__/google-identity-auth.test.ts > Google Identity Services auth > strips every routing locale prefix so adding locales cannot break sign-in redirects 1ms
- ✓ src/lib/__tests__/google-identity-auth.test.ts > Google Identity Services auth > locale prefix stripping has no hardcoded locale list 4ms
- ✓ src/lib/__tests__/membership-ui.test.ts > grade tokens > cover all five grades in descending strength 1ms
- ✓ src/lib/__tests__/membership-ui.test.ts > grade tokens > only weak is a hard-avoid warning color 0ms
- ✓ src/lib/__tests__/membership-ui.test.ts > grade tokens > intensity decreases monotonically from hot to weak 1ms
- ✓ src/lib/__tests__/membership-ui.test.ts > grade tokens > every token carries a chip class and a hex accent 0ms
- ✓ src/lib/__tests__/membership-ui.test.ts > redeemFailureMessage > maps invalid expired exhausted and duplicate codes to localized copy 0ms
- ✓ src/lib/__tests__/membership-ui.test.ts > redeemFailureMessage > falls back to generic localized copy for unknown failures 0ms
- ✓ src/lib/__tests__/membership-ui.test.ts > requestDecision > posts the context to the protected endpoint and returns the result 43ms
- ✓ src/lib/__tests__/membership-ui.test.ts > requestDecision > surfaces 401 as a typed error 1ms
- ✓ src/lib/__tests__/membership-ui.test.ts > requestDecision > 403 entitlement denial is reported with its reason 1ms
- ✓ src/lib/__tests__/membership-ui.test.ts > requestDecision > 429 carries retryAfterSeconds from the header 0ms
- ✓ src/lib/__tests__/membership-ui.test.ts > requestDecision > network failures fail soft with status 0 1ms
- ✓ src/lib/__tests__/membership-ui.test.ts > requestChampionMatrix > returns the matrix on success 0ms
- ✓ src/lib/__tests__/membership-ui.test.ts > requestChampionMatrix > propagates entitlement denial 0ms
- ✓ src/lib/__tests__/overlay-downloads.test.ts > handleOverlayDownload > unauthenticated users cannot access the download route 32ms
- ✓ src/lib/__tests__/overlay-downloads.test.ts > handleOverlayDownload > signed-in users without active download entitlement cannot access downloads 1ms
- ✓ src/lib/__tests__/overlay-downloads.test.ts > handleOverlayDownload > expired tester access cannot access downloads 1ms
- ✓ src/lib/__tests__/overlay-downloads.test.ts > handleOverlayDownload > active tester access redirects to the configured Windows artifact 1ms
- ✓ src/lib/__tests__/overlay-downloads.test.ts > handleOverlayDownload > active tester access redirects to the configured Mac artifact 0ms
- ✓ src/lib/__tests__/overlay-downloads.test.ts > handleOverlayDownload > unauthorized responses do not expose configured artifact URLs 0ms
- ✓ src/lib/__tests__/overlay-downloads.test.ts > handleOverlayDownload > authorized users get a safe error when an artifact URL is not configured 0ms
- ✓ src/lib/__tests__/overlay-downloads.test.ts > handleOverlayDownload > invalid platforms are rejected 0ms
- ✓ src/lib/__tests__/overlay-downloads.test.ts > account page overlay download wiring > renders download buttons only behind active overlay download entitlement 0ms
- ✓ src/lib/__tests__/overlay-downloads.test.ts > account page overlay download wiring > does not render direct artifact environment variables in account HTML 0ms
- ✓ src/lib/__tests__/membership-pricing.test.ts > membership pricing > with checkout off nothing can be bought: no price, no trial, codes instead 20ms
- ✓ src/lib/__tests__/membership-pricing.test.ts > membership pricing > with checkout on, anonymous visitors sign in first and signed-in visitors start the trial 4ms
- ✓ src/lib/__tests__/membership-pricing.test.ts > membership pricing > returning subscribers are not promised a trial 1ms
- ✓ src/lib/__tests__/membership-pricing.test.ts > membership pricing > an unknown membership state offers nothing to buy 1ms
- ✓ src/lib/__tests__/membership-pricing.test.ts > membership pricing > a comped trial holder may upgrade 1ms
+ ✓ src/lib/bigquery/export-private-calibration-cli.test.ts > private calibration export CLI > keeps default mode local-only and does not construct a BigQuery uploader 39ms
+ ✓ src/lib/bigquery/export-private-calibration-cli.test.ts > private calibration export CLI > requires explicit upload flag and fails closed when upload env is missing 13ms
+ ✓ src/lib/bigquery/export-private-calibration-cli.test.ts > private calibration export CLI > routes sanitized rows to BigQuery only when --upload is present 3ms
+ ✓ src/lib/__tests__/broadcast-rows.test.ts > changeFor > measures against the last snapshot of the previous patch and the day before 11ms
+ ✓ src/lib/__tests__/broadcast-rows.test.ts > changeFor > leaves the patch change undetermined while rows predate the patch 0ms
+ ✓ src/lib/__tests__/broadcast-rows.test.ts > changeFor > measures 24H between two snapshots a day apart, even when the feed value is newer 0ms
+ ✓ src/lib/__tests__/broadcast-rows.test.ts > changeFor > draws no 24H across a patch release, or when the release date is unknown 0ms
+ ✓ src/lib/__tests__/broadcast-rows.test.ts > changeFor > never invents a change without a comparable snapshot 0ms
+ ✓ src/lib/bigquery/calibration-schema-cli.test.ts > BigQuery calibration schema CLI > requires an explicit safe mode and does not construct a BigQuery client by default 10ms
+ ✓ src/lib/bigquery/calibration-schema-cli.test.ts > BigQuery calibration schema CLI > fails closed for BigQuery-backed validation when env vars are missing 1ms
+ ✓ src/lib/bigquery/calibration-schema-cli.test.ts > BigQuery calibration schema CLI > runs validation with a mocked BigQuery client 1ms
+ ✓ src/lib/bigquery/calibration-schema-cli.test.ts > BigQuery calibration schema CLI > creates only missing tables in create-missing mode with a mocked client 1ms
+ ✓ src/lib/__tests__/i18n-messages.test.ts > i18n messages > all supported locales expose the same message keys 11ms
+ ✓ src/lib/__tests__/i18n-messages.test.ts > i18n messages > all page/tab UI namespaces have required localized labels 13ms
+ ✓ src/lib/__tests__/i18n-messages.test.ts > i18n messages > damage amplification stacking formula is not the section label 4ms
+ ✓ src/lib/__tests__/membership-pricing.test.ts > membership pricing > with checkout off nothing can be bought: no price, no trial, codes instead 16ms
+ ✓ src/lib/__tests__/membership-pricing.test.ts > membership pricing > with checkout on, anonymous visitors sign in first and signed-in visitors start the trial 1ms
+ ✓ src/lib/__tests__/membership-pricing.test.ts > membership pricing > returning subscribers are not promised a trial 0ms
+ ✓ src/lib/__tests__/membership-pricing.test.ts > membership pricing > an unknown membership state offers nothing to buy 0ms
+ ✓ src/lib/__tests__/membership-pricing.test.ts > membership pricing > a comped trial holder may upgrade 0ms
  ✓ src/lib/__tests__/membership-pricing.test.ts > membership pricing > members get no purchase button 1ms
- ✓ src/lib/__tests__/membership-pricing.test.ts > membership pricing > an unpriced environment never shows checkout, even with the flag on 1ms
- ✓ src/lib/bigquery/local-collector-calibration-export.test.ts > local collector calibration export surface > requires explicit local export opt-in 5ms
- ✓ src/lib/bigquery/local-collector-calibration-export.test.ts > local collector calibration export surface > writes five sanitized NDJSON files when local export is enabled 11ms
- ✓ src/lib/bigquery/local-collector-calibration-export.test.ts > local collector calibration export surface > skips incomplete OCR offers 4ms
- ✓ src/lib/bigquery/local-collector-calibration-export.test.ts > local collector calibration export surface > skips all collector events when live capture is not allowed 4ms
- ✓ src/lib/bigquery/local-collector-calibration-export.test.ts > local collector calibration export surface > rejects forbidden raw, identity, API key, and credential fields 2ms
- ✓ src/lib/bigquery/local-collector-calibration-export.test.ts > local collector calibration export surface > does not contact BigQuery or network during local export 4ms
- ✓ src/lib/bigquery/export-private-calibration-cli.test.ts > private calibration export CLI > keeps default mode local-only and does not construct a BigQuery uploader 19ms
- ✓ src/lib/bigquery/export-private-calibration-cli.test.ts > private calibration export CLI > requires explicit upload flag and fails closed when upload env is missing 3ms
- ✓ src/lib/bigquery/export-private-calibration-cli.test.ts > private calibration export CLI > routes sanitized rows to BigQuery only when --upload is present 2ms
- ✓ src/lib/__tests__/broadcast-augment-stats.test.ts > augment stats > joins today's feed with the previous day's snapshot, and only then draws a 24H change 2ms
+ ✓ src/lib/__tests__/membership-pricing.test.ts > membership pricing > an unpriced environment never shows checkout, even with the flag on 0ms
+ ✓ src/lib/__tests__/broadcast-augment-stats.test.ts > augment stats > joins today's feed with the previous day's snapshot, and only then draws a 24H change 1ms
  ✓ src/lib/__tests__/broadcast-augment-stats.test.ts > augment stats > draws no 24H change across a patch release even when the provider labels both days with the new patch 0ms
  ✓ src/lib/__tests__/broadcast-augment-stats.test.ts > augment stats > draws no 24H change across a patch boundary, and shows no rate for a row the source retired 0ms
  ✓ src/lib/__tests__/broadcast-augment-stats.test.ts > augment stats > is gone entirely with the kill switch off 0ms
- ✓ src/lib/__tests__/broadcast-augment-stats.test.ts > augment stats > reads the real feed with the switch on 3ms
+ ✓ src/lib/__tests__/broadcast-augment-stats.test.ts > augment stats > reads the real feed with the switch on 4ms
  ✓ src/lib/__tests__/broadcast-augment-stats.test.ts > synergy > is unavailable while champion rows copy the global rate 0ms
  ✓ src/lib/__tests__/broadcast-augment-stats.test.ts > synergy > is unavailable unless the feed establishes champion-specific rates (mixed, unknown, missing) 0ms
  ✓ src/lib/__tests__/broadcast-augment-stats.test.ts > synergy > is unavailable without game counts: nothing can be tested 0ms
  ✓ src/lib/__tests__/broadcast-augment-stats.test.ts > synergy > lists champions at least 2 points above and significant after correcting for every champion tested 0ms
- ✓ src/lib/__tests__/broadcast-augment-stats.test.ts > synergy > says so for the live feed today (the provider's champion rows are global copies) 12ms
- ✓ src/lib/__tests__/broadcast-augment-stats.test.ts > synergy statistics > does not turn noise into synergy when many champions are tested 5ms
+ ✓ src/lib/__tests__/broadcast-augment-stats.test.ts > synergy > says so for the live feed today (the provider's champion rows are global copies) 14ms
+ ✓ src/lib/__tests__/broadcast-augment-stats.test.ts > synergy statistics > does not turn noise into synergy when many champions are tested 1ms
  ✓ src/lib/__tests__/broadcast-augment-stats.test.ts > synergy API > answers 503 with the kill switch off 2ms
  ✓ src/lib/__tests__/broadcast-augment-stats.test.ts > synergy API > rejects malformed ids 0ms
  ✓ src/lib/__tests__/broadcast-augment-stats.test.ts > synergy API > gives members the champions 1ms
@@ -335,45 +358,9 @@ IntlError: ENVIRONMENT_FALLBACK: There is no `timeZone` configured, this can lea
  ✓ src/lib/__tests__/broadcast-augment-stats.test.ts > patch changes > splits before ⇒ after lines and keeps the field on both sides 0ms
  ✓ src/lib/__tests__/broadcast-augment-stats.test.ts > patch changes > says 'update', not 'balance', when Riot's notes give no kind 0ms
  ✓ src/lib/__tests__/broadcast-augment-stats.test.ts > patch changes > merges this patch's kind with the catalog's before/after lines 0ms
- ✓ src/lib/bigquery/private-calibration.test.ts > private BigQuery calibration transforms > sanitizes a collector offer event into the augment offers table shape 5ms
- ✓ src/lib/bigquery/private-calibration.test.ts > private BigQuery calibration transforms > sanitizes a collector round event without retaining raw LCU or identity fields 0ms
- ✓ src/lib/bigquery/private-calibration.test.ts > private BigQuery calibration transforms > rejects forbidden identifier, raw payload, screenshot, API key, and credential fields 1ms
- ✓ src/lib/bigquery/private-calibration.test.ts > private BigQuery calibration transforms > distinguishes Riot selected field paths from nonzero selected values and offered values 8ms
- ✓ src/lib/bigquery/private-calibration.test.ts > private BigQuery calibration transforms > builds local NDJSON export files without forbidden fields 0ms
- ✓ src/lib/bigquery/private-calibration.test.ts > private BigQuery calibration transforms > fails closed for future BigQuery upload when credentials are missing 0ms
- ✓ src/lib/__tests__/i18n-messages.test.ts > i18n messages > all supported locales expose the same message keys 18ms
- ✓ src/lib/__tests__/i18n-messages.test.ts > i18n messages > all page/tab UI namespaces have required localized labels 7ms
- ✓ src/lib/__tests__/i18n-messages.test.ts > i18n messages > damage amplification stacking formula is not the section label 3ms
- ✓ src/lib/__tests__/champion-chip-kind.test.ts > champion-kind letter chips > only the champion surfaces use kind="champion" 8ms
- ✓ src/lib/__tests__/champion-chip-kind.test.ts > champion-kind letter chips > the pages feeding those chips take letters from loadChampionLetters, not the augment pack 0ms
- ✓ src/lib/__tests__/champion-chip-kind.test.ts > champion-kind letter chips > Broadcast champion surfaces show the source's own tier, never an augment-derived grade 1ms
- ✓ src/lib/__tests__/champion-chip-kind.test.ts > champion-kind letter chips > members' champion history grades champions' own win rates, never the augment pack 0ms
- ✓ src/lib/__tests__/offered-ranking.test.ts > rankOfferedAugments > ranks exactly three offered augments for a champion 6ms
- ✓ src/lib/__tests__/offered-ranking.test.ts > rankOfferedAugments > returns incomplete-offers with no rankings when fewer than three offers are provided 0ms
- ✓ src/lib/__tests__/offered-ranking.test.ts > rankOfferedAugments > handles duplicate offered augments deterministically 10ms
- ✓ src/lib/__tests__/offered-ranking.test.ts > rankOfferedAugments > breaks exact score ties deterministically by slug ascending 0ms
- ✓ src/lib/__tests__/offered-ranking.test.ts > rankOfferedAugments > historical set metadata contributes no reason and no score effect (26.12: sets removed) 0ms
- ✓ src/lib/__tests__/offered-ranking.test.ts > rankOfferedAugments > qualitative reroll EV distinguishes same-tier normal reroll from Golden Reroll upgrade opportunity 1ms
- ✓ src/lib/__tests__/offered-ranking.test.ts > rankOfferedAugments > Golden Reroll is not labeled as an upgrade opportunity on Prismatic screens 0ms
- ✓ src/lib/__tests__/offered-ranking.test.ts > rankOfferedAugments > reroll EV can be low confidence with incomplete pool data while citing concrete factors 0ms
- ✓ src/lib/__tests__/offered-ranking.test.ts > rankOfferedAugments > shop availability status appears in output and changes manual timing copy without client automation 0ms
- ✓ src/lib/__tests__/offered-ranking.test.ts > rankOfferedAugments > system breaker flags flow into offered ranking score 0ms
- ✓ src/lib/__tests__/offered-ranking.test.ts > rankOfferedAugments > champion-specific mode overrides can affect score and reasons when concrete metadata supports them 0ms
- ✓ src/lib/__tests__/offered-ranking.test.ts > rankOfferedAugments > curated mode-rule signals and inferred text-derived signals are both supported with lower confidence for inference 0ms
- ✓ src/lib/__tests__/offered-ranking.test.ts > rankOfferedAugments > combo provenance is preserved in data-backed reasons 0ms
- ✓ src/lib/__tests__/offered-ranking.test.ts > rankOfferedAugments > trap and synergy metadata produces explanations only when score breakdown or concrete metadata supports it 0ms
- ✓ src/lib/__tests__/offered-ranking.test.ts > rankOfferedAugments > reasons are data-backed with stable code/source/confidence and no generic invented explanation text 0ms
- ✓ src/lib/__tests__/offered-ranking.test.ts > rankOfferedAugments > structured mechanical interactions affect both ranking score and explanation provenance 2ms
- ✓ src/lib/__tests__/offered-ranking.test.ts > rankOfferedAugments > does not double-count mechanical signals already represented by Oracle profile scoring 0ms
  ✓ src/lib/__tests__/locale-coverage.test.ts > locale coverage > public catalogs keep localized name and augment description coverage above fallback thresholds 3ms
  ✓ src/lib/__tests__/locale-coverage.test.ts > locale coverage > localizedName uses English only when the exact localized field is absent 0ms
- ✓ src/lib/__tests__/locale-coverage.test.ts > locale coverage > zh-TW champion-page data resolves known champion names and augment descriptions away from English 21ms
- ✓ src/lib/bigquery/collector-calibration.test.ts > collector private calibration event adapter > maps a complete three-card OCR offer to a sanitized augment_offers row 6ms
- ✓ src/lib/bigquery/collector-calibration.test.ts > collector private calibration event adapter > skips incomplete OCR offers instead of exporting partial rows 0ms
- ✓ src/lib/bigquery/collector-calibration.test.ts > collector private calibration event adapter > does not export collector calibration rows when live capture is not allowed 0ms
- ✓ src/lib/bigquery/collector-calibration.test.ts > collector private calibration event adapter > rejects raw OCR, LCU, screenshot, identity, API key, and credential fields 1ms
- ✓ src/lib/bigquery/collector-calibration.test.ts > collector private calibration event adapter > exports local NDJSON files with only sanitized collector calibration rows 1ms
- ✓ src/lib/bigquery/collector-calibration.test.ts > collector private calibration event adapter > builds private calibration input from a local collector event batch 0ms
+ ✓ src/lib/__tests__/locale-coverage.test.ts > locale coverage > zh-TW champion-page data resolves known champion names and augment descriptions away from English 17ms
  ✓ src/lib/__tests__/patch-diff-state.test.ts > patch diff state: unknown is not zero > the three states are distinct 1ms
  ✓ src/lib/__tests__/patch-diff-state.test.ts > patch diff state: unknown is not zero > a verified zero is NOT the same state as an unmeasured patch 0ms
  ✓ src/lib/__tests__/patch-diff-state.test.ts > patch diff state: unknown is not zero > an unmeasured patch yields no digest, so no zero can be rendered 0ms
@@ -392,61 +379,34 @@ IntlError: ENVIRONMENT_FALLBACK: There is no `timeZone` configured, this can lea
  ✓ src/lib/__tests__/patch-diff-state.test.ts > patch diff state: render paths > the current patch is explained once, not twice 0ms
  ✓ src/lib/__tests__/patch-diff-state.test.ts > patch diff state: render paths > the homepage shows no changed-augment count, so an unmeasured diff can't read as zero 2ms
  ✓ src/lib/__tests__/patch-diff-state.test.ts > patch diff state: render paths > the homepage marks a provisional change list as provisional 0ms
- ✓ src/lib/bigquery/calibration-schema-cli.test.ts > BigQuery calibration schema CLI > requires an explicit safe mode and does not construct a BigQuery client by default 12ms
- ✓ src/lib/bigquery/calibration-schema-cli.test.ts > BigQuery calibration schema CLI > fails closed for BigQuery-backed validation when env vars are missing 1ms
- ✓ src/lib/bigquery/calibration-schema-cli.test.ts > BigQuery calibration schema CLI > runs validation with a mocked BigQuery client 3ms
- ✓ src/lib/bigquery/calibration-schema-cli.test.ts > BigQuery calibration schema CLI > creates only missing tables in create-missing mode with a mocked client 1ms
- ✓ src/lib/__tests__/stats-provenance.test.ts > one statistics provider, named consistently > both v3 feeds come from the same provider 1ms
- ✓ src/lib/__tests__/stats-provenance.test.ts > one statistics provider, named consistently > the champion catalog (Home/Champions win rates) comes from that provider too 0ms
- ✓ src/lib/__tests__/stats-provenance.test.ts > one statistics provider, named consistently > the source copy names that provider in every locale 3ms
- ✓ src/lib/__tests__/stats-provenance.test.ts > patch grammar (twin of scripts/patch_version.py) > parses releases and hotfixes and rejects anything else 0ms
- ✓ src/lib/__tests__/stats-provenance.test.ts > patch grammar (twin of scripts/patch_version.py) > agrees with the Python twin on every shared case (scripts/fixtures/patch_grammar.json) 1ms
- ✓ src/lib/__tests__/stats-provenance.test.ts > patch grammar (twin of scripts/patch_version.py) > orders hotfixes after their release and before the next 0ms
- ✓ src/lib/__tests__/stats-provenance.test.ts > patch grammar (twin of scripts/patch_version.py) > draws 24H across a hotfix of the same release, not across releases 0ms
- ✓ src/lib/__tests__/membership-copy-truth.test.ts > the entitlement gate is unchanged > a signed-in user with no entitlement row is not a member 1ms
- ✓ src/lib/__tests__/membership-copy-truth.test.ts > the entitlement gate is unchanged > an expired entitlement is not a member 0ms
- ✓ src/lib/__tests__/membership-copy-truth.test.ts > the entitlement gate is unchanged > an active entitlement is a member 0ms
- ✓ src/lib/__tests__/membership-copy-truth.test.ts > the entitlement gate is unchanged > the champion pool is still gated on an active entitlement, not on sign-in 0ms
- ✓ src/lib/__tests__/membership-copy-truth.test.ts > pool gate copy matches the gate > no locale promises that a free account unlocks the pool 2ms
- ✓ src/lib/__tests__/membership-copy-truth.test.ts > pool gate copy matches the gate > every locale has distinct copy for the signed-out and signed-in-non-member states 10ms
- ✓ src/lib/__tests__/membership-copy-truth.test.ts > pool gate copy matches the gate > the signed-out state names membership, not just an account 2ms
- ✓ src/lib/__tests__/membership-copy-truth.test.ts > pool gate copy matches the gate > the signed-in non-member state points at activating membership 0ms
- ✓ src/lib/__tests__/membership-copy-truth.test.ts > pool gate copy matches the gate > signed-out copy does not tell a returning member to redeem a code 2ms
- ✓ src/lib/__tests__/membership-copy-truth.test.ts > pool gate copy matches the gate > the signed-in non-member state stays focused on activation 2ms
- ✓ src/lib/__tests__/membership-copy-truth.test.ts > pool gate copy matches the gate > each of the three reader states renders its own copy 0ms
- ✓ src/lib/__tests__/membership-copy-truth.test.ts > membership page copy is consistent with the gate > the free tier never lists member-gated pool depth 0ms
- ✓ src/lib/__tests__/membership-copy-truth.test.ts > membership page copy is consistent with the gate > the membership page tells a signed-in non-member to redeem a code 0ms
- ✓ src/lib/__tests__/riot-transform.test.ts > Riot Match-V5 transform > summarizes match context without identity-bearing fields 4ms
- ✓ src/lib/__tests__/riot-transform.test.ts > Riot Match-V5 transform > finds candidate augment and mode-specific field paths 1ms
- ✓ src/lib/__tests__/riot-transform.test.ts > Riot Match-V5 transform > summarizes selected augment candidates separately from normal perks 12ms
- ✓ src/lib/__tests__/score-real-data.test.ts > the engine on real rows > letters follow the posterior order and never overstate a well-measured row 1378ms
- ✓ src/lib/__tests__/home-movers.test.ts > moved since last patch > a change inside the noise is not shown; one well beyond it is 3ms
- ✓ src/lib/__tests__/home-movers.test.ts > moved since last patch > the bar rises with the number of champions tested (Bonferroni over the 3σ rate) 2ms
- ✓ src/lib/__tests__/home-movers.test.ts > moved since last patch > each side uses its own patch's game count; an unknown count means not tested 1ms
- ✓ src/lib/__tests__/home-movers.test.ts > moved since last patch > no previous patch in the history: nothing to compare, nothing shown 0ms
- ✓ src/lib/__tests__/home-movers.test.ts > moved since last patch > rows dated before the patch began predate it: no patch-week line, no comparison 1ms
- ✓ src/lib/__tests__/home-movers.test.ts > moved since last patch > the empty and predates states never say nothing changed, in every locale 3ms
- ✓ src/lib/__tests__/broadcast-rows.test.ts > changeFor > measures against the last snapshot of the previous patch and the day before 10ms
- ✓ src/lib/__tests__/broadcast-rows.test.ts > changeFor > leaves the patch change undetermined while rows predate the patch 0ms
- ✓ src/lib/__tests__/broadcast-rows.test.ts > changeFor > measures 24H between two snapshots a day apart, even when the feed value is newer 0ms
- ✓ src/lib/__tests__/broadcast-rows.test.ts > changeFor > draws no 24H across a patch release, or when the release date is unknown 0ms
- ✓ src/lib/__tests__/broadcast-rows.test.ts > changeFor > never invents a change without a comparable snapshot 0ms
- ✓ src/lib/__tests__/broadcast-delta.test.ts > Delta > a flat change reads as a bare 0.0, with no plus-minus sign 8ms
- ✓ src/lib/__tests__/broadcast-delta.test.ts > Delta > up and down keep their screen-reader sign 1ms
- ✓ src/lib/__tests__/broadcast-delta.test.ts > Delta > no measured change draws nothing 0ms
- ✓ src/lib/__tests__/score-real-data.test.ts > the engine on real rows > the Swap check grades every champion with a pick rate 113ms
- ✓ src/lib/__tests__/decision-engine.test.ts > decision grade contract > uses the frozen descending same-pool percentile bands 4ms
- ✓ src/lib/__tests__/decision-engine.test.ts > evaluateDecision contract > confirmed-live system breaker augments are ranked without an observed-live override 4ms
- ✓ src/lib/__tests__/decision-engine.test.ts > evaluateDecision contract > only same-rarity eligible augments form the comparison pool 0ms
- ✓ src/lib/__tests__/decision-engine.test.ts > evaluateDecision contract > three visible offers can all be average or weak 0ms
- ✓ src/lib/__tests__/decision-engine.test.ts > evaluateDecision contract > hard-incompatible offered augments are always weak and carry warnings 0ms
- ✓ src/lib/__tests__/decision-engine.test.ts > evaluateDecision contract > competitive and exploration modes can rank the same eligible augments differently 0ms
- ✓ src/lib/__tests__/decision-engine.test.ts > evaluateDecision contract > Patch 26.12 decisions contain no Trait or Set bonus 0ms
- ✓ src/lib/__tests__/decision-engine.test.ts > evaluateDecision contract > clamps the rarity prior without clamping the observed win rate 13ms
- ✓ src/lib/__tests__/decision-engine.test.ts > evaluateDecision contract > excludes owned, mutually-exclusive, and already-seen augments from the residual pool 0ms
- ✓ src/lib/__tests__/decision-engine.test.ts > evaluateDecision contract > returns bounded residual-pool probabilities without exposing augment win rate 0ms
- ✓ src/lib/__tests__/decision-engine.test.ts > evaluateDecision contract > treats Golden Reroll as a separate stance, not extra normal draws 0ms
- ✓ src/lib/__tests__/pick-rate-coverage.test.ts > pick-rate coverage measurement > coverage is measured from the roster, not assumed 1ms
+ ✓ src/lib/__tests__/patch-summary-lifecycle.test.ts > patch summary lifecycle truth > a disabled augment is never described as removed 1ms
+ ✓ src/lib/__tests__/patch-summary-lifecycle.test.ts > patch summary lifecycle truth > no lifecycle date means no dated claim at all 0ms
+ ✓ src/lib/__tests__/patch-summary-lifecycle.test.ts > patch summary lifecycle truth > a snapshot-derived date renders OBSERVATION wording, not causal 0ms
+ ✓ src/lib/__tests__/patch-summary-lifecycle.test.ts > patch summary lifecycle truth > causal wording is reserved for an authoritative Riot record 0ms
+ ✓ src/lib/__tests__/patch-summary-lifecycle.test.ts > patch summary lifecycle truth > unknown provenance falls back to the WEAKER claim 0ms
+ ✓ src/lib/__tests__/patch-summary-lifecycle.test.ts > patch summary lifecycle truth > a lifecycle patch without an event kind is not rendered 0ms
+ ✓ src/lib/__tests__/patch-summary-lifecycle.test.ts > patch summary lifecycle truth > each availability status gets distinct copy 0ms
+ ✓ src/lib/__tests__/patch-summary-lifecycle.test.ts > patch summary lifecycle truth > entities without availability copy (items) still render the body 0ms
+ ✓ src/lib/__tests__/patch-summary-lifecycle.test.ts > published lifecycle dates are event-derived > no augment carries a lifecycle patch without an event kind 3ms
+ ✓ src/lib/__tests__/overlay-scoring-parity.test.ts > overlay oracle scoring parity > matches web scoring for description-only profile text 4ms
+ ✓ src/lib/__tests__/overlay-scoring-parity.test.ts > overlay oracle scoring parity > matches web scoring for malformed generated-data values 0ms
+ ✓ src/lib/__tests__/overlay-scoring-parity.test.ts > overlay unified decision parity > matches eligible pool, scores, grades, probabilities, warnings, and reasons 11ms
+ ✓ src/lib/__tests__/overlay-scoring-parity.test.ts > overlay unified decision parity > matches residual exclusions and hard-incompatible offered warnings 0ms
+ ✓ src/lib/__tests__/overlay-scoring-parity.test.ts > overlay unified decision parity > matches Golden Reroll stance without adding normal draws 0ms
+ ✓ src/lib/__tests__/google-identity-auth.test.ts > Google Identity Services auth > reads NEXT_PUBLIC_GOOGLE_CLIENT_ID for GIS initialization 1ms
+ ✓ src/lib/__tests__/google-identity-auth.test.ts > Google Identity Services auth > missing Google client ID prevents GIS initialization 0ms
+ ✓ src/lib/__tests__/google-identity-auth.test.ts > Google Identity Services auth > credential callback signs in with Supabase Google ID token 1ms
+ ✓ src/lib/__tests__/google-identity-auth.test.ts > Google Identity Services auth > missing credential reports an error before calling Supabase 0ms
+ ✓ src/lib/__tests__/google-identity-auth.test.ts > Google Identity Services auth > Google auth button uses GIS and the public client ID 1ms
+ ✓ src/lib/__tests__/google-identity-auth.test.ts > Google Identity Services auth > Google auth button copy is localized and never renders raw provider errors 1ms
+ ✓ src/lib/__tests__/google-identity-auth.test.ts > Google Identity Services auth > Google sign-in copy exists in every locale message file 5ms
+ ✓ src/lib/__tests__/google-identity-auth.test.ts > Google Identity Services auth > user-facing Google login path no longer starts Supabase OAuth 1ms
+ ✓ src/lib/__tests__/google-identity-auth.test.ts > Google Identity Services auth > Google sign-in call sites use unprefixed internal next paths 1ms
+ ✓ src/lib/__tests__/google-identity-auth.test.ts > Google Identity Services auth > non-default locale account redirects do not duplicate the locale prefix 0ms
+ ✓ src/lib/__tests__/google-identity-auth.test.ts > Google Identity Services auth > strips every routing locale prefix so adding locales cannot break sign-in redirects 0ms
+ ✓ src/lib/__tests__/google-identity-auth.test.ts > Google Identity Services auth > locale prefix stripping has no hardcoded locale list 0ms
+ ✓ src/lib/__tests__/score-real-data.test.ts > the engine on real rows > letters follow the posterior order and never overstate a well-measured row 1200ms
+ ✓ src/lib/__tests__/pick-rate-coverage.test.ts > pick-rate coverage measurement > coverage is measured from the roster, not assumed 2ms
  ✓ src/lib/__tests__/pick-rate-coverage.test.ts > pick-rate coverage measurement > surfaces toggle on any coverage at all, not on full coverage 0ms
  ✓ src/lib/__tests__/pick-rate-coverage.test.ts > pick-rate coverage measurement > an empty roster is zero coverage, never a division by zero 0ms
  ✓ src/lib/__tests__/pick-rate-coverage.test.ts > pick-rate coverage measurement > a zero pick rate is a value, not a missing one 0ms
@@ -455,12 +415,139 @@ IntlError: ENVIRONMENT_FALLBACK: There is no `timeZone` configured, this can lea
  ✓ src/lib/__tests__/pick-rate-coverage.test.ts > pick-rate coverage measurement > the live roster's coverage decides what the site currently shows 2ms
  ✓ src/lib/__tests__/pick-rate-coverage.test.ts > pick-rate surfaces are coverage-gated > the champions table hides the column when nothing is covered 1ms
  ✓ src/lib/__tests__/pick-rate-coverage.test.ts > pick-rate surfaces are coverage-gated > the homepage drops the pick stat instead of labelling an em-dash 0ms
- ✓ src/lib/__tests__/pick-rate-coverage.test.ts > pick-rate surfaces are coverage-gated > the champions index meta description is chosen by coverage level 0ms
- ✓ src/lib/__tests__/pick-rate-coverage.test.ts > pick-rate surfaces are coverage-gated > each coverage level gets a truthful meta description in every locale 8ms
+ ✓ src/lib/__tests__/pick-rate-coverage.test.ts > pick-rate surfaces are coverage-gated > the champions index meta description is chosen by coverage level 1ms
+ ✓ src/lib/__tests__/pick-rate-coverage.test.ts > pick-rate surfaces are coverage-gated > each coverage level gets a truthful meta description in every locale 4ms
  ✓ src/lib/__tests__/pick-rate-coverage.test.ts > pick-rate surfaces are coverage-gated > the per-champion 'unavailable' note only appears under partial coverage 0ms
- ✓ src/lib/__tests__/pick-rate-coverage.test.ts > pick-rate structured data follows the value > no pick-rate property is emitted without a pick rate 1ms
+ ✓ src/lib/__tests__/pick-rate-coverage.test.ts > pick-rate structured data follows the value > no pick-rate property is emitted without a pick rate 0ms
  ✓ src/lib/__tests__/pick-rate-coverage.test.ts > pick-rate structured data follows the value > the property returns on its own when the value does 0ms
  ✓ src/lib/__tests__/pick-rate-coverage.test.ts > pick-rate structured data follows the value > the live roster emits no pick-rate property while coverage is zero 1ms
+ ✓ src/lib/__tests__/membership-copy-truth.test.ts > the entitlement gate is unchanged > a signed-in user with no entitlement row is not a member 2ms
+ ✓ src/lib/__tests__/membership-copy-truth.test.ts > the entitlement gate is unchanged > an expired entitlement is not a member 0ms
+ ✓ src/lib/__tests__/membership-copy-truth.test.ts > the entitlement gate is unchanged > an active entitlement is a member 0ms
+ ✓ src/lib/__tests__/membership-copy-truth.test.ts > the entitlement gate is unchanged > the champion pool is still gated on an active entitlement, not on sign-in 1ms
+ ✓ src/lib/__tests__/membership-copy-truth.test.ts > pool gate copy matches the gate > no locale promises that a free account unlocks the pool 4ms
+ ✓ src/lib/__tests__/membership-copy-truth.test.ts > pool gate copy matches the gate > every locale has distinct copy for the signed-out and signed-in-non-member states 2ms
+ ✓ src/lib/__tests__/membership-copy-truth.test.ts > pool gate copy matches the gate > the signed-out state names membership, not just an account 0ms
+ ✓ src/lib/__tests__/membership-copy-truth.test.ts > pool gate copy matches the gate > the signed-in non-member state points at activating membership 0ms
+ ✓ src/lib/__tests__/membership-copy-truth.test.ts > pool gate copy matches the gate > signed-out copy does not tell a returning member to redeem a code 2ms
+ ✓ src/lib/__tests__/membership-copy-truth.test.ts > pool gate copy matches the gate > the signed-in non-member state stays focused on activation 2ms
+ ✓ src/lib/__tests__/membership-copy-truth.test.ts > pool gate copy matches the gate > each of the three reader states renders its own copy 0ms
+ ✓ src/lib/__tests__/membership-copy-truth.test.ts > membership page copy is consistent with the gate > the free tier never lists member-gated pool depth 0ms
+ ✓ src/lib/__tests__/membership-copy-truth.test.ts > membership page copy is consistent with the gate > the membership page tells a signed-in non-member to redeem a code 0ms
+ ✓ src/lib/bigquery/collector-calibration.test.ts > collector private calibration event adapter > maps a complete three-card OCR offer to a sanitized augment_offers row 5ms
+ ✓ src/lib/bigquery/collector-calibration.test.ts > collector private calibration event adapter > skips incomplete OCR offers instead of exporting partial rows 0ms
+ ✓ src/lib/bigquery/collector-calibration.test.ts > collector private calibration event adapter > does not export collector calibration rows when live capture is not allowed 0ms
+ ✓ src/lib/bigquery/collector-calibration.test.ts > collector private calibration event adapter > rejects raw OCR, LCU, screenshot, identity, API key, and credential fields 1ms
+ ✓ src/lib/bigquery/collector-calibration.test.ts > collector private calibration event adapter > exports local NDJSON files with only sanitized collector calibration rows 0ms
+ ✓ src/lib/bigquery/collector-calibration.test.ts > collector private calibration event adapter > builds private calibration input from a local collector event batch 0ms
+ ✓ src/lib/__tests__/decision-engine.test.ts > decision grade contract > uses the frozen descending same-pool percentile bands 2ms
+ ✓ src/lib/__tests__/decision-engine.test.ts > evaluateDecision contract > confirmed-live system breaker augments are ranked without an observed-live override 6ms
+ ✓ src/lib/__tests__/decision-engine.test.ts > evaluateDecision contract > only same-rarity eligible augments form the comparison pool 1ms
+ ✓ src/lib/__tests__/decision-engine.test.ts > evaluateDecision contract > three visible offers can all be average or weak 1ms
+ ✓ src/lib/__tests__/decision-engine.test.ts > evaluateDecision contract > hard-incompatible offered augments are always weak and carry warnings 6ms
+ ✓ src/lib/__tests__/decision-engine.test.ts > evaluateDecision contract > competitive and exploration modes can rank the same eligible augments differently 0ms
+ ✓ src/lib/__tests__/decision-engine.test.ts > evaluateDecision contract > Patch 26.12 decisions contain no Trait or Set bonus 0ms
+ ✓ src/lib/__tests__/decision-engine.test.ts > evaluateDecision contract > clamps the rarity prior without clamping the observed win rate 11ms
+ ✓ src/lib/__tests__/decision-engine.test.ts > evaluateDecision contract > excludes owned, mutually-exclusive, and already-seen augments from the residual pool 0ms
+ ✓ src/lib/__tests__/decision-engine.test.ts > evaluateDecision contract > returns bounded residual-pool probabilities without exposing augment win rate 0ms
+ ✓ src/lib/__tests__/decision-engine.test.ts > evaluateDecision contract > treats Golden Reroll as a separate stance, not extra normal draws 0ms
+ ✓ src/lib/__tests__/pool-orchestrator.test.ts > pool orchestrator — Layer 3 resource-tag asymmetry > a `["mana"]`-only augment is NOT excluded from a champion lacking mana tag 3ms
+ ✓ src/lib/__tests__/pool-orchestrator.test.ts > pool orchestrator — Layer 3 resource-tag asymmetry > after stripping resource tags, a non-overlapping augment is still excluded by Layer 3 0ms
+ ✓ src/lib/__tests__/pool-orchestrator.test.ts > pool orchestrator — Layer 3 resource-tag asymmetry > a `["manaless"]`-only augment is NOT excluded from a manaless champion 1ms
+ ✓ src/lib/__tests__/pool-orchestrator.test.ts > pool orchestrator — Layer 3 resource-tag asymmetry > an augment with no kit_tags is universal and passes Layer 3 1ms
+ ✓ src/lib/__tests__/pool-orchestrator.test.ts > pool orchestrator — Layer 3 resource-tag asymmetry > an augment with overlapping non-resource tag passes Layer 3 0ms
+ ✓ src/lib/__tests__/pool-orchestrator.test.ts > pool orchestrator — real-data behavior > manaless champion (garen) excludes MANA_REQUIRED augments via Layer 2 1ms
+ ✓ src/lib/__tests__/pool-orchestrator.test.ts > pool orchestrator — real-data behavior > manaless champion (yasuo) excludes MANA_REQUIRED augments via Layer 2 1ms
+ ✓ src/lib/__tests__/pool-orchestrator.test.ts > pool orchestrator — real-data behavior > mana champion (brand) sees overflow (mana-required, ability-tagged, passes both layers) 0ms
+ ✓ src/lib/__tests__/pool-orchestrator.test.ts > pool orchestrator — real-data behavior > Layer 3 narrows Brand's pool (brand sees fewer augments than total) 0ms
+ ✓ src/lib/__tests__/pool-orchestrator.test.ts > pool orchestrator — real-data behavior > Brand's pool and Yasuo's pool are non-identical (Smart Tailoring is champion-specific) 1ms
+ ✓ src/lib/__tests__/pool-orchestrator.test.ts > pool orchestrator — 26.12 availability wiring > non-offerable augments are excluded with their resolved availability reason 1ms
+ ✓ src/lib/__tests__/pool-orchestrator.test.ts > pool orchestrator — 26.12 availability wiring > confirmed-live Jeweled Gauntlet is offerable without an observed-live override 0ms
+ ✓ src/lib/__tests__/combo-highlights-claim.test.ts > the public combo payload carries no ranking evidence > every published combo is the same tier, so tier cannot order them 3ms
+ ✓ src/lib/__tests__/combo-highlights-claim.test.ts > the public combo payload carries no ranking evidence > no champion is published more than the teaser cap 0ms
+ ✓ src/lib/__tests__/combo-highlights-claim.test.ts > the homepage combo claim matches what it can prove > the heading claims champion ranking, not combo ranking, in every locale 3ms
+ ✓ src/lib/__tests__/combo-highlights-claim.test.ts > the homepage combo claim matches what it can prove > the v3 Home carries no combo list, so it makes no combo ordering claim at all 0ms
+ ✓ src/lib/__tests__/combo-highlights-claim.test.ts > the homepage combo claim matches what it can prove > champion rank is a complete, deterministic ordering key 0ms
+ ✓ src/lib/__tests__/combo-highlights-claim.test.ts > withdrawn augments never reach a suggestion surface > no published combo references an augment that is not offerable 0ms
+ ✓ src/lib/__tests__/combo-highlights-claim.test.ts > withdrawn augments never reach a suggestion surface > the homepage suggests no augment: its only augment surface is the patch notes' change list 0ms
+ ✓ src/lib/__tests__/combo-highlights-claim.test.ts > withdrawn augments never reach a suggestion surface > a disabled augment is dropped from the highlight list 0ms
+ ✓ src/lib/__tests__/score-real-data.test.ts > the engine on real rows > the Swap check grades every champion with a pick rate 173ms
+ ✓ src/lib/__tests__/riot-transform.test.ts > Riot Match-V5 transform > summarizes match context without identity-bearing fields 3ms
+ ✓ src/lib/__tests__/riot-transform.test.ts > Riot Match-V5 transform > finds candidate augment and mode-specific field paths 1ms
+ ✓ src/lib/__tests__/riot-transform.test.ts > Riot Match-V5 transform > summarizes selected augment candidates separately from normal perks 7ms
+ ✓ src/lib/__tests__/champion-chip-kind.test.ts > champion-kind letter chips > only the champion surfaces use kind="champion" 9ms
+ ✓ src/lib/__tests__/champion-chip-kind.test.ts > champion-kind letter chips > the pages feeding those chips take letters from loadChampionLetters, not the augment pack 0ms
+ ✓ src/lib/__tests__/champion-chip-kind.test.ts > champion-kind letter chips > Broadcast champion surfaces show the source's own tier, never an augment-derived grade 0ms
+ ✓ src/lib/__tests__/champion-chip-kind.test.ts > champion-kind letter chips > members' champion history grades champions' own win rates, never the augment pack 0ms
+ ✓ src/lib/__tests__/overlay-trial-lease.test.ts > overlay trial credit leases > reserveTrialCredit delegates to the atomic trial reservation RPC 4ms
+ ✓ src/lib/__tests__/overlay-trial-lease.test.ts > overlay trial credit leases > reserveTrialCredit returns null when the RPC reports exhausted trial credits 0ms
+ ✓ src/lib/__tests__/overlay-trial-lease.test.ts > overlay trial credit leases > getActiveRelease reads the gated model manifest with the service client 0ms
+ ✓ src/lib/__tests__/patch-summary.test.ts > public patch summary > builds a bounded current-patch summary from the public patch value 2ms
+ ✓ src/lib/__tests__/patch-summary.test.ts > public patch summary > returns null without a public patch value so no unsourced freshness claim renders 0ms
+ ✓ src/lib/__tests__/patch-summary.test.ts > public patch summary > includes lifecycle wording only when an availability status is passed 1ms
+ ✓ src/lib/__tests__/patch-summary.test.ts > public patch summary > does not render wording for statuses outside the public allowlist 0ms
+ ✓ src/lib/__tests__/patch-summary.test.ts > public patch summary > each allowlisted status gets its own distinct sentence 0ms
+ ✓ src/lib/__tests__/patch-summary.test.ts > public patch summary > skips the lifecycle line when no availability copy is provided 0ms
+ ✓ src/lib/__tests__/patch-summary.test.ts > public patch summary > NEVER falls back to the page patch when the lifecycle date is missing 0ms
+ ✓ src/lib/__tests__/patch-summary.test.ts > public patch summary > does not invent changes when no public changes are provided 0ms
+ ✓ src/lib/__tests__/patch-summary.test.ts > public patch summary > keeps private scoring, prompts, and session terms out of summary output 0ms
+ ✓ src/lib/__tests__/patch-summary.test.ts > public patch summary > augment detail page renders a localized patch summary section 0ms
+ ✓ src/lib/__tests__/patch-summary.test.ts > public patch summary > item detail page renders a localized patch summary section from the structural clock 0ms
+ ✓ src/lib/__tests__/patch-summary.test.ts > public patch summary > patch summary copy exists in every locale message file 3ms
+ ✓ src/lib/__tests__/stats-provenance.test.ts > one statistics provider, named consistently > both v3 feeds come from the same provider 1ms
+ ✓ src/lib/__tests__/stats-provenance.test.ts > one statistics provider, named consistently > the champion catalog (Home/Champions win rates) comes from that provider too 0ms
+ ✓ src/lib/__tests__/stats-provenance.test.ts > one statistics provider, named consistently > the source copy names that provider in every locale 3ms
+ ✓ src/lib/__tests__/stats-provenance.test.ts > patch grammar (twin of scripts/patch_version.py) > parses releases and hotfixes and rejects anything else 2ms
+ ✓ src/lib/__tests__/stats-provenance.test.ts > patch grammar (twin of scripts/patch_version.py) > agrees with the Python twin on every shared case (scripts/fixtures/patch_grammar.json) 1ms
+ ✓ src/lib/__tests__/stats-provenance.test.ts > patch grammar (twin of scripts/patch_version.py) > orders hotfixes after their release and before the next 0ms
+ ✓ src/lib/__tests__/stats-provenance.test.ts > patch grammar (twin of scripts/patch_version.py) > draws 24H across a hotfix of the same release, not across releases 0ms
+ ✓ src/lib/__tests__/google-identity-nonce.test.ts > Google sign-in nonce hardening > sha256Hex matches a known vector 8ms
+ ✓ src/lib/__tests__/google-identity-nonce.test.ts > Google sign-in nonce hardening > generateGoogleNonce yields a base64url nonce and its SHA-256 pair 1ms
+ ✓ src/lib/__tests__/google-identity-nonce.test.ts > Google sign-in nonce hardening > consecutive nonces are unique 1ms
+ ✓ src/lib/__tests__/google-identity-nonce.test.ts > Google sign-in nonce hardening > signInWithIdToken receives the raw nonce when provided 2ms
+ ✓ src/lib/__tests__/google-identity-nonce.test.ts > Google sign-in nonce hardening > signInWithIdToken stays nonce-less when no nonce is supplied 0ms
+ ✓ src/lib/__tests__/pick-state.test.ts > three taps give a verdict > no verdict before three cards, a named pick after the third tap 3ms
+ ✓ src/lib/__tests__/pick-state.test.ts > three taps give a verdict > a fourth tap is ignored; tapping an entered card takes it back (a correction, not a reroll) 1ms
+ ✓ src/lib/__tests__/pick-state.test.ts > rerolls > tap ↻ on the old card, then the new card: it takes the slot with no reroll left 0ms
+ ✓ src/lib/__tests__/pick-state.test.ts > rerolls > a card rerolled away cannot come back, and the reroll pool leaves out everything seen 0ms
+ ✓ src/lib/__tests__/pick-state.test.ts > rerolls > rarities can mix after a Golden Reroll, and then no pick is named across them 1ms
+ ✓ src/lib/__tests__/pick-state.test.ts > rerolls > hints: every card except the best is suggested for a reroll 0ms
+ ✓ src/lib/__tests__/item-detail-seo.test.ts > item detail structured data > emits localized WebPage, BreadcrumbList, and Thing JSON-LD from public item fields 5ms
+ ✓ src/lib/__tests__/item-detail-seo.test.ts > item detail structured data > does not include private scoring or prompt-related fields in item JSON-LD 0ms
+ ✓ src/lib/__tests__/item-detail-seo.test.ts > item detail structured data > item detail page wires JsonLd and buildItemDetailJsonLd into the route 0ms
+ ✓ src/lib/__tests__/item-detail-seo.test.ts > item detail structured data > item detail page localizes tier labels and the standard-mode passive note 0ms
+ ✓ src/lib/__tests__/item-detail-seo.test.ts > item detail structured data > item tier and passive-note copy exists in every locale message file 4ms
+ ✓ src/lib/__tests__/patch-notes-structured-data.test.ts > patch-notes structured data > falls back to scrape time only when no publication date exists 4ms
+ ✓ src/lib/__tests__/patch-notes-structured-data.test.ts > patch-notes structured data > uses the patch publication date as lastmod, not the scrape time 0ms
+ ✓ src/lib/__tests__/patch-notes-structured-data.test.ts > patch-notes structured data > builds JSON-LD from public patch-note metadata 2ms
+ ✓ src/lib/__tests__/patch-notes-structured-data.test.ts > patch-notes structured data > builds detail JSON-LD with patch-specific dates and breadcrumbs 1ms
+ ✓ src/lib/__tests__/patch-notes-structured-data.test.ts > patch-notes structured data > builds unique detail metadata across patch versions and locales 0ms
+ ✓ src/lib/__tests__/grade-chip-contrast.test.ts > letter chip contrast > dark: every solid chip's ink on its fill, and the open chips' ink on the card, ≥ 4.5:1 1ms
+ ✓ src/lib/__tests__/grade-chip-contrast.test.ts > letter chip contrast > light: every solid chip's ink on its fill, and the open chips' ink on the card, ≥ 4.5:1 0ms
+ ✓ src/lib/__tests__/grade-chip-contrast.test.ts > letter chip contrast > the chip carries its letter as text and its meaning as a label 3ms
+ ✓ src/lib/__tests__/broadcast-delta.test.ts > Delta > a flat change reads as a bare 0.0, with no plus-minus sign 6ms
+ ✓ src/lib/__tests__/broadcast-delta.test.ts > Delta > up and down keep their screen-reader sign 0ms
+ ✓ src/lib/__tests__/broadcast-delta.test.ts > Delta > no measured change draws nothing 0ms
+ ✓ src/lib/__tests__/damage-context.test.ts > parseAugmentStatDelta > returns empty object for non-stat description 1ms
+ ✓ src/lib/__tests__/damage-context.test.ts > parseAugmentStatDelta > parses attack speed 0ms
+ ✓ src/lib/__tests__/damage-context.test.ts > parseAugmentStatDelta > parses high attack speed without capping 0ms
+ ✓ src/lib/__tests__/damage-context.test.ts > parseAugmentStatDelta > parses flat AD 0ms
+ ✓ src/lib/__tests__/damage-context.test.ts > parseAugmentStatDelta > parses crit chance 0ms
+ ✓ src/lib/__tests__/damage-context.test.ts > parseAugmentStatDelta > parses crit damage 0ms
+ ✓ src/lib/__tests__/damage-context.test.ts > parseAugmentStatDelta > parses lethality 0ms
+ ✓ src/lib/__tests__/damage-context.test.ts > parseAugmentStatDelta > parses armor penetration % 0ms
+ ✓ src/lib/__tests__/damage-context.test.ts > parseAugmentStatDelta > parses multiple stats in one description 0ms
+ ✓ src/lib/__tests__/damage-context.test.ts > parseAugmentStatDelta > does not parse champion-specific attack speed clause 0ms
+ ✓ src/lib/__tests__/damage-context.test.ts > parseAugmentStatDelta > does not parse bonus-critical-damage formula as crit damage grant 0ms
+ ✓ src/lib/__tests__/damage-context.test.ts > parseAugmentStatDelta > does not parse spaced decimal fragment as crit chance 0ms
+ ✓ src/lib/__tests__/damage-context.test.ts > parseAugmentStatDelta > still parses valid crit damage grant 0ms
+ ✓ src/lib/__tests__/damage-context.test.ts > computeChampionBaseline > returns positive dps for a physical champion 0ms
+ ✓ src/lib/__tests__/damage-context.test.ts > computeChampionBaseline > damageType reflects abilityProfile 0ms
+ ✓ src/lib/__tests__/damage-context.test.ts > computeAugmentDamageContext > hasParsableStats is false for non-stat augment 0ms
+ ✓ src/lib/__tests__/damage-context.test.ts > computeAugmentDamageContext > AD augment increases dps for physical champion 0ms
+ ✓ src/lib/__tests__/damage-context.test.ts > computeAugmentDamageContext > attack speed augment increases dps 0ms
+ ✓ src/lib/__tests__/damage-context.test.ts > computeAugmentDamageContext > damageType passes through from abilityProfile 0ms
+ ✓ src/lib/__tests__/damage-context.test.ts > computeAugmentDamageContext > parsedStats contains the parsed fields 0ms
  ✓ src/lib/__tests__/entitlements.test.ts > membership migration structure > creates all nine membership tables 2ms
  ✓ src/lib/__tests__/entitlements.test.ts > membership migration structure > row level security is enabled on every table 0ms
  ✓ src/lib/__tests__/entitlements.test.ts > membership migration structure > invite codes are stored hashed, never plaintext 0ms
@@ -469,7 +556,7 @@ IntlError: ENVIRONMENT_FALLBACK: There is no `timeZone` configured, this can lea
  ✓ src/lib/__tests__/entitlements.test.ts > membership migration structure > MAYHEM-TEST-69420 invite is seeded as a single-use three-day overlay tester code 0ms
  ✓ src/lib/__tests__/entitlements.test.ts > membership migration structure > users cannot write entitlements: only select policies exist 0ms
  ✓ src/lib/__tests__/entitlements.test.ts > membership migration structure > users cannot write invite_codes or model_releases 0ms
- ✓ src/lib/__tests__/entitlements.test.ts > membership migration structure > own-row read policies are keyed to auth.uid() 0ms
+ ✓ src/lib/__tests__/entitlements.test.ts > membership migration structure > own-row read policies are keyed to auth.uid() 1ms
  ✓ src/lib/__tests__/entitlements.test.ts > membership migration structure > trial grants are unique per account + device 0ms
  ✓ src/lib/__tests__/entitlements.test.ts > membership migration structure > decision sessions bound mode and round to the engine contract 0ms
  ✓ src/lib/__tests__/entitlements.test.ts > membership migration structure > redemption is a security-definer function, not client-side writes 0ms
@@ -495,105 +582,23 @@ IntlError: ENVIRONMENT_FALLBACK: There is no `timeZone` configured, this can lea
  ✓ src/lib/__tests__/entitlements.test.ts > requireActiveEntitlement > active members pass with user and entitlement attached 0ms
  ✓ src/lib/__tests__/entitlements.test.ts > requireActiveEntitlement > overlay tester access does not unlock member decision APIs 0ms
  ✓ src/lib/__tests__/entitlements.test.ts > requireActiveEntitlement > lookup failures fail closed with 403 0ms
- ✓ src/lib/__tests__/entitlements.test.ts > requireActiveEntitlement > an unresolvable bearer token is device-token-invalid, distinct from unauthenticated 2ms
+ ✓ src/lib/__tests__/entitlements.test.ts > requireActiveEntitlement > an unresolvable bearer token is device-token-invalid, distinct from unauthenticated 0ms
  ✓ src/lib/__tests__/entitlements.test.ts > requireActiveEntitlement > a resolvable bearer token authenticates without any cookie session 0ms
  ✓ src/lib/__tests__/entitlements.test.ts > requireActiveEntitlement > a valid bearer token with no active entitlement is 403, not device-token-invalid 0ms
- ✓ src/lib/__tests__/patch-summary-lifecycle.test.ts > patch summary lifecycle truth > a disabled augment is never described as removed 1ms
- ✓ src/lib/__tests__/patch-summary-lifecycle.test.ts > patch summary lifecycle truth > no lifecycle date means no dated claim at all 0ms
- ✓ src/lib/__tests__/patch-summary-lifecycle.test.ts > patch summary lifecycle truth > a snapshot-derived date renders OBSERVATION wording, not causal 0ms
- ✓ src/lib/__tests__/patch-summary-lifecycle.test.ts > patch summary lifecycle truth > causal wording is reserved for an authoritative Riot record 0ms
- ✓ src/lib/__tests__/patch-summary-lifecycle.test.ts > patch summary lifecycle truth > unknown provenance falls back to the WEAKER claim 0ms
- ✓ src/lib/__tests__/patch-summary-lifecycle.test.ts > patch summary lifecycle truth > a lifecycle patch without an event kind is not rendered 0ms
- ✓ src/lib/__tests__/patch-summary-lifecycle.test.ts > patch summary lifecycle truth > each availability status gets distinct copy 0ms
- ✓ src/lib/__tests__/patch-summary-lifecycle.test.ts > patch summary lifecycle truth > entities without availability copy (items) still render the body 0ms
- ✓ src/lib/__tests__/patch-summary-lifecycle.test.ts > published lifecycle dates are event-derived > no augment carries a lifecycle patch without an event kind 3ms
- ✓ src/lib/__tests__/overlay-scoring-parity.test.ts > overlay oracle scoring parity > matches web scoring for description-only profile text 4ms
- ✓ src/lib/__tests__/overlay-scoring-parity.test.ts > overlay oracle scoring parity > matches web scoring for malformed generated-data values 0ms
- ✓ src/lib/__tests__/overlay-scoring-parity.test.ts > overlay unified decision parity > matches eligible pool, scores, grades, probabilities, warnings, and reasons 10ms
- ✓ src/lib/__tests__/overlay-scoring-parity.test.ts > overlay unified decision parity > matches residual exclusions and hard-incompatible offered warnings 0ms
- ✓ src/lib/__tests__/overlay-scoring-parity.test.ts > overlay unified decision parity > matches Golden Reroll stance without adding normal draws 0ms
- ✓ src/lib/__tests__/item-detail-seo.test.ts > item detail structured data > emits localized WebPage, BreadcrumbList, and Thing JSON-LD from public item fields 2ms
- ✓ src/lib/__tests__/item-detail-seo.test.ts > item detail structured data > does not include private scoring or prompt-related fields in item JSON-LD 0ms
- ✓ src/lib/__tests__/item-detail-seo.test.ts > item detail structured data > item detail page wires JsonLd and buildItemDetailJsonLd into the route 0ms
- ✓ src/lib/__tests__/item-detail-seo.test.ts > item detail structured data > item detail page localizes tier labels and the standard-mode passive note 0ms
- ✓ src/lib/__tests__/item-detail-seo.test.ts > item detail structured data > item tier and passive-note copy exists in every locale message file 2ms
- ✓ src/lib/__tests__/grade-chip-contrast.test.ts > letter chip contrast > dark: every solid chip's ink on its fill, and the open chips' ink on the card, ≥ 4.5:1 2ms
- ✓ src/lib/__tests__/grade-chip-contrast.test.ts > letter chip contrast > light: every solid chip's ink on its fill, and the open chips' ink on the card, ≥ 4.5:1 1ms
- ✓ src/lib/__tests__/grade-chip-contrast.test.ts > letter chip contrast > the chip carries its letter as text and its meaning as a label 6ms
- ✓ src/lib/__tests__/pool-orchestrator.test.ts > pool orchestrator — Layer 3 resource-tag asymmetry > a `["mana"]`-only augment is NOT excluded from a champion lacking mana tag 1ms
- ✓ src/lib/__tests__/pool-orchestrator.test.ts > pool orchestrator — Layer 3 resource-tag asymmetry > after stripping resource tags, a non-overlapping augment is still excluded by Layer 3 0ms
- ✓ src/lib/__tests__/pool-orchestrator.test.ts > pool orchestrator — Layer 3 resource-tag asymmetry > a `["manaless"]`-only augment is NOT excluded from a manaless champion 0ms
- ✓ src/lib/__tests__/pool-orchestrator.test.ts > pool orchestrator — Layer 3 resource-tag asymmetry > an augment with no kit_tags is universal and passes Layer 3 0ms
- ✓ src/lib/__tests__/pool-orchestrator.test.ts > pool orchestrator — Layer 3 resource-tag asymmetry > an augment with overlapping non-resource tag passes Layer 3 0ms
- ✓ src/lib/__tests__/pool-orchestrator.test.ts > pool orchestrator — real-data behavior > manaless champion (garen) excludes MANA_REQUIRED augments via Layer 2 3ms
- ✓ src/lib/__tests__/pool-orchestrator.test.ts > pool orchestrator — real-data behavior > manaless champion (yasuo) excludes MANA_REQUIRED augments via Layer 2 2ms
- ✓ src/lib/__tests__/pool-orchestrator.test.ts > pool orchestrator — real-data behavior > mana champion (brand) sees overflow (mana-required, ability-tagged, passes both layers) 1ms
- ✓ src/lib/__tests__/pool-orchestrator.test.ts > pool orchestrator — real-data behavior > Layer 3 narrows Brand's pool (brand sees fewer augments than total) 1ms
- ✓ src/lib/__tests__/pool-orchestrator.test.ts > pool orchestrator — real-data behavior > Brand's pool and Yasuo's pool are non-identical (Smart Tailoring is champion-specific) 1ms
- ✓ src/lib/__tests__/pool-orchestrator.test.ts > pool orchestrator — 26.12 availability wiring > non-offerable augments are excluded with their resolved availability reason 0ms
- ✓ src/lib/__tests__/pool-orchestrator.test.ts > pool orchestrator — 26.12 availability wiring > confirmed-live Jeweled Gauntlet is offerable without an observed-live override 0ms
- ✓ src/lib/__tests__/google-identity-nonce.test.ts > Google sign-in nonce hardening > sha256Hex matches a known vector 6ms
- ✓ src/lib/__tests__/google-identity-nonce.test.ts > Google sign-in nonce hardening > generateGoogleNonce yields a base64url nonce and its SHA-256 pair 0ms
- ✓ src/lib/__tests__/google-identity-nonce.test.ts > Google sign-in nonce hardening > consecutive nonces are unique 1ms
- ✓ src/lib/__tests__/google-identity-nonce.test.ts > Google sign-in nonce hardening > signInWithIdToken receives the raw nonce when provided 1ms
- ✓ src/lib/__tests__/google-identity-nonce.test.ts > Google sign-in nonce hardening > signInWithIdToken stays nonce-less when no nonce is supplied 0ms
- ✓ src/lib/__tests__/augment-interactions.test.ts > detectAugmentMechanics > detects dash mechanics without treating snowball text as a champion dash 3ms
- ✓ src/lib/__tests__/augment-interactions.test.ts > analyzeInteractions > keeps the stronger trap when an augment has both synergy and trap signals 3ms
+ ✓ src/__tests__/augment-authority-model.test.ts > augment authority model guards > keeps arammayhem provenance isolated to win_rate 8ms
+ ✓ src/__tests__/augment-authority-model.test.ts > augment authority model guards > requires CDragon identity and rarity for current registry-backed statuses 0ms
+ ✓ src/__tests__/augment-authority-model.test.ts > augment authority model guards > confirmed live requires first-party live evidence or corroboration, and never placeholders 0ms
+ ✓ src/__tests__/augment-authority-model.test.ts > augment authority model guards > uses only valid availability statuses and keeps non-live rows out of live lifecycles 0ms
+ ✓ src/__tests__/augment-authority-model.test.ts > augment authority model guards > keeps win_rate isolated to the arammayhem feed and allows nulls 4ms
+ ✓ src/__tests__/augment-authority-model.test.ts > augment authority model guards > keeps the reconciliation report aligned with committed artifacts 0ms
+ ✓ src/lib/__tests__/augment-interactions.test.ts > detectAugmentMechanics > detects dash mechanics without treating snowball text as a champion dash 4ms
+ ✓ src/lib/__tests__/augment-interactions.test.ts > analyzeInteractions > keeps the stronger trap when an augment has both synergy and trap signals 2ms
  ✓ src/lib/__tests__/augment-interactions.test.ts > analyzeInteractions > flags attack-speed augments as traps for pure casters and synergies for physical attackers 1ms
- ✓ src/lib/__tests__/combo-highlights-claim.test.ts > the public combo payload carries no ranking evidence > every published combo is the same tier, so tier cannot order them 1ms
- ✓ src/lib/__tests__/combo-highlights-claim.test.ts > the public combo payload carries no ranking evidence > no champion is published more than the teaser cap 0ms
- ✓ src/lib/__tests__/combo-highlights-claim.test.ts > the homepage combo claim matches what it can prove > the heading claims champion ranking, not combo ranking, in every locale 5ms
- ✓ src/lib/__tests__/combo-highlights-claim.test.ts > the homepage combo claim matches what it can prove > the v3 Home carries no combo list, so it makes no combo ordering claim at all 0ms
- ✓ src/lib/__tests__/combo-highlights-claim.test.ts > the homepage combo claim matches what it can prove > champion rank is a complete, deterministic ordering key 0ms
- ✓ src/lib/__tests__/combo-highlights-claim.test.ts > withdrawn augments never reach a suggestion surface > no published combo references an augment that is not offerable 0ms
- ✓ src/lib/__tests__/combo-highlights-claim.test.ts > withdrawn augments never reach a suggestion surface > the homepage suggests no augment: its only augment surface is the patch notes' change list 0ms
- ✓ src/lib/__tests__/combo-highlights-claim.test.ts > withdrawn augments never reach a suggestion surface > a disabled augment is dropped from the highlight list 0ms
- ✓ src/lib/__tests__/patch-summary.test.ts > public patch summary > builds a bounded current-patch summary from the public patch value 3ms
- ✓ src/lib/__tests__/patch-summary.test.ts > public patch summary > returns null without a public patch value so no unsourced freshness claim renders 0ms
- ✓ src/lib/__tests__/patch-summary.test.ts > public patch summary > includes lifecycle wording only when an availability status is passed 1ms
- ✓ src/lib/__tests__/patch-summary.test.ts > public patch summary > does not render wording for statuses outside the public allowlist 0ms
- ✓ src/lib/__tests__/patch-summary.test.ts > public patch summary > each allowlisted status gets its own distinct sentence 0ms
- ✓ src/lib/__tests__/patch-summary.test.ts > public patch summary > skips the lifecycle line when no availability copy is provided 0ms
- ✓ src/lib/__tests__/patch-summary.test.ts > public patch summary > NEVER falls back to the page patch when the lifecycle date is missing 0ms
- ✓ src/lib/__tests__/patch-summary.test.ts > public patch summary > does not invent changes when no public changes are provided 0ms
- ✓ src/lib/__tests__/patch-summary.test.ts > public patch summary > keeps private scoring, prompts, and session terms out of summary output 0ms
- ✓ src/lib/__tests__/patch-summary.test.ts > public patch summary > augment detail page renders a localized patch summary section 0ms
- ✓ src/lib/__tests__/patch-summary.test.ts > public patch summary > item detail page renders a localized patch summary section from the structural clock 0ms
- ✓ src/lib/__tests__/patch-summary.test.ts > public patch summary > patch summary copy exists in every locale message file 10ms
- ✓ src/lib/__tests__/combo-lookup.test.ts > normalizeLookupKey > normalizes punctuation, spaces, and ampersands 2ms
- ✓ src/lib/__tests__/combo-lookup.test.ts > buildComboTierLookup > resolves generated combos through their stored augment slug 1ms
- ✓ src/lib/__tests__/combo-lookup.test.ts > buildComboTierLookup > keeps the legacy champion and augment name normalization fallback 1ms
- ✓ src/lib/__tests__/combo-lookup.test.ts > buildComboTierLookup > resolves current generated data for champion detail consumers 2ms
- ✓ src/lib/__tests__/combo-lookup.test.ts > resolveAugmentChampions > lists champions for an augment, de-duplicated, S/A/B/C only 1ms
- ✓ src/lib/__tests__/augment-availability-derivation.test.ts > augment availability is derived, never written down > the UI names no augment's lifecycle in prose 2ms
- ✓ src/lib/__tests__/augment-availability-derivation.test.ts > augment availability is derived, never written down > no augment in the catalog is named in a hard-coded disabled claim 1ms
- ✓ src/lib/__tests__/augment-availability-derivation.test.ts > augment availability is derived, never written down > the live list and the Retired tab both derive from availability.status 0ms
- ✓ src/lib/__tests__/augment-availability-derivation.test.ts > partitionByAvailability against the live catalog > the disabled set the UI shows is exactly the catalog's disabled set 1ms
- ✓ src/lib/__tests__/augment-availability-derivation.test.ts > partitionByAvailability against the live catalog > no confirmed-live augment can be presented as not offered 0ms
- ✓ src/lib/__tests__/augment-availability-derivation.test.ts > partitionByAvailability against the live catalog > every catalog augment with a status lands in exactly one partition 0ms
- ✓ src/lib/__tests__/augment-availability-derivation.test.ts > partitionByAvailability against the live catalog > lifecycle flags never override the availability verdict 0ms
- ✓ src/lib/__tests__/augment-availability-derivation.test.ts > partitionByAvailability against the live catalog > disabled entries sort ahead of historical ones 0ms
- ✓ src/lib/__tests__/augment-availability-derivation.test.ts > partitionByAvailability against the live catalog > an augment with no resolved status is claimed neither live nor withdrawn 0ms
- ✓ src/lib/__tests__/patch-notes-structured-data.test.ts > patch-notes structured data > falls back to scrape time only when no publication date exists 3ms
- ✓ src/lib/__tests__/patch-notes-structured-data.test.ts > patch-notes structured data > uses the patch publication date as lastmod, not the scrape time 0ms
- ✓ src/lib/__tests__/patch-notes-structured-data.test.ts > patch-notes structured data > builds JSON-LD from public patch-note metadata 1ms
- ✓ src/lib/__tests__/patch-notes-structured-data.test.ts > patch-notes structured data > builds detail JSON-LD with patch-specific dates and breadcrumbs 1ms
- ✓ src/lib/__tests__/patch-notes-structured-data.test.ts > patch-notes structured data > builds unique detail metadata across patch versions and locales 0ms
- ✓ src/lib/bigquery/bigquery-upload.test.ts > private calibration BigQuery upload > fails closed before constructing a REST uploader when env vars are missing 3ms
- ✓ src/lib/bigquery/bigquery-upload.test.ts > private calibration BigQuery upload > routes sanitized private calibration rows to the five approved tables 4ms
- ✓ src/lib/bigquery/bigquery-upload.test.ts > private calibration BigQuery upload > skips empty tables without contacting the uploader 0ms
- ✓ src/lib/bigquery/bigquery-upload.test.ts > private calibration BigQuery upload > rejects forbidden collector fields before upload 1ms
- ✓ src/lib/__tests__/seo-helper-boundary.test.ts > public SEO helper boundary > covers the SEO helper directory 2ms
- ✓ src/lib/__tests__/seo-helper-boundary.test.ts > public SEO helper boundary > augment-detail.ts stays a pure transform over public inputs 1ms
- ✓ src/lib/__tests__/seo-helper-boundary.test.ts > public SEO helper boundary > champion-detail.ts stays a pure transform over public inputs 1ms
- ✓ src/lib/__tests__/seo-helper-boundary.test.ts > public SEO helper boundary > item-detail.ts stays a pure transform over public inputs 1ms
- ✓ src/lib/__tests__/seo-helper-boundary.test.ts > public SEO helper boundary > patch-summary.ts stays a pure transform over public inputs 1ms
- ✓ src/lib/__tests__/update-workflow-ordering.test.ts > update-data workflow ordering > publishes before it evaluates freshness 2ms
- ✓ src/lib/__tests__/update-workflow-ordering.test.ts > update-data workflow ordering > freshness reporting cannot be skipped by an earlier failure 0ms
- ✓ src/lib/__tests__/update-workflow-ordering.test.ts > update-data workflow ordering > the tracking issue closes only on a bounded-healthy state 0ms
- ✓ src/lib/__tests__/update-workflow-ordering.test.ts > data publishers run normal CI before they push > finds the normal-CI checks and the publishers 1ms
- ✓ src/lib/__tests__/update-workflow-ordering.test.ts > data publishers run normal CI before they push > update-data.yml runs every normal-CI check before it pushes 1ms
- ✓ src/lib/__tests__/update-workflow-ordering.test.ts > data publishers run normal CI before they push > update-pbe-preview.yml runs every normal-CI check before it pushes 1ms
+ ✓ overlay/src/calibration.test.ts > overlay calibration > uses monitor bounds for a 1920x1080 borderless League window 2ms
+ ✓ overlay/src/calibration.test.ts > overlay calibration > supports 2560x1080 ultrawide borderless without clipping card regions 1ms
+ ✓ overlay/src/calibration.test.ts > overlay calibration > converts physical calibration bounds to logical CSS pixels using scale factor 0ms
+ ✓ overlay/src/calibration.test.ts > overlay calibration > falls back to the monitor when the League window is unavailable 0ms
+ ✓ overlay/src/calibration.test.ts > overlay calibration > positions rendered badges in logical CSS pixels from normalized anchors 0ms
  ✓ src/lib/__tests__/champion-partial-statistics.test.ts > champion statistical fields are independently available > WR present / PR present: each field stands alone 2ms
  ✓ src/lib/__tests__/champion-partial-statistics.test.ts > champion statistical fields are independently available > WR present / PR missing: each field stands alone 0ms
  ✓ src/lib/__tests__/champion-partial-statistics.test.ts > champion statistical fields are independently available > WR missing / PR present: each field stands alone 0ms
@@ -604,53 +609,34 @@ IntlError: ENVIRONMENT_FALLBACK: There is no `timeZone` configured, this can lea
  ✓ src/lib/__tests__/champion-partial-statistics.test.ts > champion statistical fields are independently available > Oracle scoring needs only the win rate 1ms
  ✓ src/lib/__tests__/champion-partial-statistics.test.ts > champion statistical fields are independently available > the page no longer gates on both rates together 0ms
  ✓ src/lib/__tests__/champion-partial-statistics.test.ts > champion statistical fields are independently available > live data: win rate survives the pick-rate outage 1ms
+ ✓ src/lib/bigquery/bigquery-upload.test.ts > private calibration BigQuery upload > fails closed before constructing a REST uploader when env vars are missing 3ms
+ ✓ src/lib/bigquery/bigquery-upload.test.ts > private calibration BigQuery upload > routes sanitized private calibration rows to the five approved tables 4ms
+ ✓ src/lib/bigquery/bigquery-upload.test.ts > private calibration BigQuery upload > skips empty tables without contacting the uploader 0ms
+ ✓ src/lib/bigquery/bigquery-upload.test.ts > private calibration BigQuery upload > rejects forbidden collector fields before upload 1ms
+ ✓ src/lib/__tests__/telemetry-transform.test.ts > transformBatch quarantine rules > projects a clean match into matches + 10 participants 3ms
+ ✓ src/lib/__tests__/telemetry-transform.test.ts > transformBatch quarantine rules > quarantines matches under eight minutes 1ms
+ ✓ src/lib/__tests__/telemetry-transform.test.ts > transformBatch quarantine rules > quarantines a patch mismatch 0ms
+ ✓ src/lib/__tests__/telemetry-transform.test.ts > transformBatch quarantine rules > keeps a confident contributor round and quarantines an ambiguous one 1ms
+ ✓ src/lib/__tests__/telemetry-transform.test.ts > transformBatch quarantine rules > the match still loads even when its rounds are ambiguous 0ms
+ ✓ src/lib/__tests__/telemetry-transform.test.ts > transformBatch quarantine rules > partitions a mixed batch correctly 0ms
  ✓ src/lib/bigquery/calibration-schema.test.ts > BigQuery private calibration schema validation > fails closed before constructing a REST schema client when env vars are missing 3ms
  ✓ src/lib/bigquery/calibration-schema.test.ts > BigQuery private calibration schema validation > reports missing dataset without checking tables 1ms
- ✓ src/lib/bigquery/calibration-schema.test.ts > BigQuery private calibration schema validation > reports valid, missing, and mismatched tables 2ms
- ✓ src/lib/bigquery/calibration-schema.test.ts > BigQuery private calibration schema validation > normalizes BigQuery type aliases during validation 1ms
- ✓ src/lib/bigquery/calibration-schema.test.ts > BigQuery private calibration schema validation > create-missing provisions only missing tables and leaves mismatches unchanged 1ms
+ ✓ src/lib/bigquery/calibration-schema.test.ts > BigQuery private calibration schema validation > reports valid, missing, and mismatched tables 1ms
+ ✓ src/lib/bigquery/calibration-schema.test.ts > BigQuery private calibration schema validation > normalizes BigQuery type aliases during validation 0ms
+ ✓ src/lib/bigquery/calibration-schema.test.ts > BigQuery private calibration schema validation > create-missing provisions only missing tables and leaves mismatches unchanged 0ms
  ✓ src/lib/bigquery/calibration-schema.test.ts > BigQuery private calibration schema validation > schema source of truth contains exactly the five private calibration tables 0ms
- ✓ overlay/src/calibration.test.ts > overlay calibration > uses monitor bounds for a 1920x1080 borderless League window 3ms
- ✓ overlay/src/calibration.test.ts > overlay calibration > supports 2560x1080 ultrawide borderless without clipping card regions 1ms
- ✓ overlay/src/calibration.test.ts > overlay calibration > converts physical calibration bounds to logical CSS pixels using scale factor 0ms
- ✓ overlay/src/calibration.test.ts > overlay calibration > falls back to the monitor when the League window is unavailable 1ms
- ✓ overlay/src/calibration.test.ts > overlay calibration > positions rendered badges in logical CSS pixels from normalized anchors 0ms
- ✓ src/lib/__tests__/champion-detail-seo.test.ts > champion detail structured data > emits localized WebPage, BreadcrumbList, and Person JSON-LD from public champion fields 4ms
- ✓ src/lib/__tests__/champion-detail-seo.test.ts > champion detail structured data > does not include private scoring, member, session, or prompt fields in champion JSON-LD 1ms
- ✓ src/lib/__tests__/champion-detail-seo.test.ts > champion detail structured data > champion detail page wires JsonLd and buildChampionDetailJsonLd into the route 1ms
- ✓ src/lib/__tests__/telemetry-loader-patch.test.ts > telemetry patch resolution > reads the patch from public metadata 2ms
- ✓ src/lib/__tests__/telemetry-loader-patch.test.ts > telemetry patch resolution > rejects missing or malformed metadata patches 1ms
- ✓ src/lib/__tests__/telemetry-loader-patch.test.ts > telemetry patch resolution > keeps CURRENT_PATCH as a validated override 1ms
- ✓ src/__tests__/augment-authority-model.test.ts > augment authority model guards > keeps arammayhem provenance isolated to win_rate 5ms
- ✓ src/__tests__/augment-authority-model.test.ts > augment authority model guards > requires CDragon identity and rarity for current registry-backed statuses 0ms
- ✓ src/__tests__/augment-authority-model.test.ts > augment authority model guards > confirmed live requires first-party live evidence or corroboration, and never placeholders 0ms
- ✓ src/__tests__/augment-authority-model.test.ts > augment authority model guards > uses only valid availability statuses and keeps non-live rows out of live lifecycles 0ms
- ✓ src/__tests__/augment-authority-model.test.ts > augment authority model guards > keeps win_rate isolated to the arammayhem feed and allows nulls 2ms
- ✓ src/__tests__/augment-authority-model.test.ts > augment authority model guards > keeps the reconciliation report aligned with committed artifacts 0ms
- ✓ src/lib/__tests__/oracle-score.test.ts > computeOracleScore > applies combo, tier, system-breaker, and profile bonuses (no set dimension) 2ms
+ ✓ src/lib/__tests__/home-movers.test.ts > moved since last patch > a change inside the noise is not shown; one well beyond it is 3ms
+ ✓ src/lib/__tests__/home-movers.test.ts > moved since last patch > the bar rises with the number of champions tested (Bonferroni over the 3σ rate) 2ms
+ ✓ src/lib/__tests__/home-movers.test.ts > moved since last patch > each side uses its own patch's game count; an unknown count means not tested 0ms
+ ✓ src/lib/__tests__/home-movers.test.ts > moved since last patch > no previous patch in the history: nothing to compare, nothing shown 0ms
+ ✓ src/lib/__tests__/home-movers.test.ts > moved since last patch > rows dated before the patch began predate it: no patch-week line, no comparison 1ms
+ ✓ src/lib/__tests__/home-movers.test.ts > moved since last patch > the empty and predates states never say nothing changed, in every locale 4ms
+ ✓ src/lib/__tests__/oracle-score.test.ts > computeOracleScore > applies combo, tier, system-breaker, and profile bonuses (no set dimension) 3ms
  ✓ src/lib/__tests__/oracle-score.test.ts > computeOracleScore > applies trap and mismatch penalties for a bad champion fit 0ms
  ✓ src/lib/__tests__/oracle-score.test.ts > computeOracleScore > applies one bounded structured mechanical interaction signal 0ms
  ✓ src/lib/__tests__/oracle-score.test.ts > 26.12 preview win-rate neutrality > added augment with no telemetry scores from a neutral 50 base 0ms
  ✓ src/lib/__tests__/oracle-score.test.ts > 26.12 preview win-rate neutrality > an active augment with a real 0.0 win rate is unchanged 0ms
  ✓ src/lib/__tests__/oracle-score.test.ts > baselineOracleScore > rounds to one decimal place 0ms
- ✓ src/lib/__tests__/patch-notes-search.test.ts > patch-notes search entries > builds localized patch-note entries with change kind tokens 2ms
- ✓ src/lib/__tests__/augment-selection.test.ts > overlay augment selection matching > starts any newly reached augment threshold without requiring death state 1ms
- ✓ src/lib/__tests__/augment-selection.test.ts > overlay augment selection matching > does not start when no new augment threshold was reached 0ms
- ✓ src/lib/__tests__/augment-selection.test.ts > overlay augment selection matching > keeps level 7 selection active until the player advances past level 7 0ms
- ✓ src/lib/__tests__/augment-selection.test.ts > overlay augment selection matching > ends selection only after raw card text disappears for two consecutive OCR passes 0ms
- ✓ src/lib/__tests__/augment-selection.test.ts > overlay augment selection matching > preserves three-card slot order from OCR fixture frames 2ms
- ✓ src/lib/__tests__/augment-selection.test.ts > overlay augment selection matching > keeps partial reads incomplete while preserving recognized slots 0ms
- ✓ src/lib/__tests__/augment-selection.test.ts > overlay augment selection matching > treats reroll refresh frames as transient gaps, not selection exit 0ms
- ✓ src/lib/__tests__/augment-selection.test.ts > overlay augment selection matching > clears stale OCR state when normalized gameflow leaves live capture 0ms
- ✓ src/lib/__tests__/augment-selection.test.ts > overlay augment selection matching > matches Steel Your Heart OCR aliases 0ms
- ✓ src/lib/__tests__/augment-selection.test.ts > overlay augment selection matching > matches one-character Traditional Chinese OCR drift 0ms
- ✓ src/lib/__tests__/augment-detail-seo.test.ts > augment detail structured data > builds bounded public JSON-LD for localized augment detail pages 3ms
- ✓ src/lib/__tests__/augment-detail-seo.test.ts > augment detail structured data > augment detail page renders JSON-LD through the shared SEO helper 1ms
- ✓ overlay/src/ocrAvailability.test.ts > OCR availability > treats unavailable system OCR as recoverable OCR-unavailable state 3ms
- ✓ overlay/src/ocrAvailability.test.ts > OCR availability > does not turn OCR unavailability into an overlay data load failure 0ms
- ✓ overlay/src/ocrAvailability.test.ts > OCR availability > maps native backend OCR-unavailable errors to recoverable availability 0ms
- ✓ overlay/src/ocrAvailability.test.ts > OCR availability > ignores non-availability OCR errors 0ms
- ✓ overlay/src/ocrAvailability.test.ts > OCR availability > allows OCR-dependent features when system OCR is available 0ms
  ✓ src/lib/__tests__/ability-augment-fit.test.ts > abilityAugmentFit > Chain Reaction scores high fit for a knockup kit 2ms
  ✓ src/lib/__tests__/ability-augment-fit.test.ts > abilityAugmentFit > rates an eligible basic ability above an ultimate-only match 0ms
  ✓ src/lib/__tests__/ability-augment-fit.test.ts > abilityAugmentFit > Spell Split is a trap-fit for a projectile-less melee kit 0ms
@@ -662,135 +648,149 @@ IntlError: ENVIRONMENT_FALLBACK: There is no `timeZone` configured, this can lea
  ✓ src/lib/__tests__/ability-augment-fit.test.ts > computeOracleScore abilityAugmentFit wiring > positive fit adds strength × weight to the breakdown 0ms
  ✓ src/lib/__tests__/ability-augment-fit.test.ts > computeOracleScore abilityAugmentFit wiring > negative fit subtracts and is clamped to -3..3 0ms
  ✓ src/lib/__tests__/ability-augment-fit.test.ts > computeOracleScore abilityAugmentFit wiring > no signal leaves the dimension at zero 0ms
- ✓ src/lib/__tests__/patch-pbe-format.test.ts > PBE change presentation > strips CDragon markup and template placeholders from text values 2ms
- ✓ src/lib/__tests__/patch-pbe-format.test.ts > PBE change presentation > keeps numeric arrays deterministic 0ms
- ✓ overlay/src/collector/collectorWindows.test.ts > collector window routing > routes pending consent to the bounded consent window only 1ms
- ✓ overlay/src/collector/collectorWindows.test.ts > collector window routing > routes accepted and declined choices to bounded collector controls 0ms
- ✓ overlay/src/collector/collectorWindows.test.ts > collector window routing > keeps the full-screen overlay click-through unless controls are explicitly open 0ms
- ✓ overlay/src/collector/collectorWindows.test.ts > collector window routing > keeps consent in a normal bounded focusable window 0ms
- ✓ overlay/src/collector/collectorWindows.test.ts > collector window routing > keeps collector controls bounded and explicit 0ms
- ✓ src/lib/__tests__/locale-rescue.test.ts > collapseDuplicateLocalePrefix > collapses a doubled prefix for every prefixed locale 1ms
+ ✓ src/lib/__tests__/seo-helper-boundary.test.ts > public SEO helper boundary > covers the SEO helper directory 2ms
+ ✓ src/lib/__tests__/seo-helper-boundary.test.ts > public SEO helper boundary > augment-detail.ts stays a pure transform over public inputs 2ms
+ ✓ src/lib/__tests__/seo-helper-boundary.test.ts > public SEO helper boundary > champion-detail.ts stays a pure transform over public inputs 0ms
+ ✓ src/lib/__tests__/seo-helper-boundary.test.ts > public SEO helper boundary > item-detail.ts stays a pure transform over public inputs 0ms
+ ✓ src/lib/__tests__/seo-helper-boundary.test.ts > public SEO helper boundary > patch-summary.ts stays a pure transform over public inputs 1ms
+ ✓ src/lib/__tests__/ads-consent.test.ts > ad consent gating > ads never load unless the build flag is explicitly 'true' 2ms
+ ✓ src/lib/__tests__/ads-consent.test.ts > ad consent gating > ads never load without explicit granted consent 0ms
+ ✓ src/lib/__tests__/ads-consent.test.ts > ad consent gating > the consent prompt shows only when ads are enabled and undecided 0ms
+ ✓ src/lib/__tests__/ads-consent.test.ts > ad consent gating > stored consent parses only the known values 0ms
+ ✓ src/lib/__tests__/update-workflow-ordering.test.ts > update-data workflow ordering > publishes before it evaluates freshness 2ms
+ ✓ src/lib/__tests__/update-workflow-ordering.test.ts > update-data workflow ordering > freshness reporting cannot be skipped by an earlier failure 0ms
+ ✓ src/lib/__tests__/update-workflow-ordering.test.ts > update-data workflow ordering > the tracking issue closes only on a bounded-healthy state 0ms
+ ✓ src/lib/__tests__/update-workflow-ordering.test.ts > data publishers run normal CI before they push > finds the normal-CI checks and the publishers 1ms
+ ✓ src/lib/__tests__/update-workflow-ordering.test.ts > data publishers run normal CI before they push > update-data.yml runs every normal-CI check before it pushes 1ms
+ ✓ src/lib/__tests__/update-workflow-ordering.test.ts > data publishers run normal CI before they push > update-pbe-preview.yml runs every normal-CI check before it pushes 0ms
+ ✓ src/lib/__tests__/locale-rescue.test.ts > collapseDuplicateLocalePrefix > collapses a doubled prefix for every prefixed locale 2ms
  ✓ src/lib/__tests__/locale-rescue.test.ts > collapseDuplicateLocalePrefix > collapses repeated duplication down to a single prefix 0ms
  ✓ src/lib/__tests__/locale-rescue.test.ts > collapseDuplicateLocalePrefix > leaves well-formed localized paths alone 0ms
  ✓ src/lib/__tests__/locale-rescue.test.ts > collapseDuplicateLocalePrefix > does not touch mixed or partial prefixes 0ms
  ✓ src/lib/__tests__/locale-rescue.test.ts > collapseDuplicateLocalePrefix > never rewrites patch-note routes 0ms
  ✓ src/lib/__tests__/locale-rescue.test.ts > collapseDuplicateLocalePrefix > english default locale never produces a doubled prefix rescue 0ms
- ✓ src/lib/__tests__/patch-notes-detail-route.test.ts > patch-note detail routes > builds stable localized static params from fixture patches 3ms
+ ✓ src/lib/__tests__/patch-notes-detail-route.test.ts > patch-note detail routes > builds stable localized static params from fixture patches 2ms
  ✓ src/lib/__tests__/patch-notes-detail-route.test.ts > patch-note detail routes > builds every public patch and locale static param 1ms
  ✓ src/lib/__tests__/patch-notes-detail-route.test.ts > patch-note detail routes > route count follows fixture patch count changes 0ms
  ✓ src/lib/__tests__/patch-notes-detail-route.test.ts > patch-note detail routes > resolves patch records and canonical detail routes 0ms
- ✓ src/lib/__tests__/patch-notes-detail-route.test.ts > patch-note detail routes > default-locale dotted patch detail routes are generated and proxy-covered 1ms
- ✓ src/lib/__tests__/patch-notes-detail-route.test.ts > patch-note detail routes > patch cards expose crawlable links to detail pages 1ms
- ✓ src/lib/__tests__/pick-state.test.ts > three taps give a verdict > no verdict before three cards, a named pick after the third tap 3ms
- ✓ src/lib/__tests__/pick-state.test.ts > three taps give a verdict > a fourth tap is ignored; tapping an entered card takes it back (a correction, not a reroll) 1ms
- ✓ src/lib/__tests__/pick-state.test.ts > rerolls > tap ↻ on the old card, then the new card: it takes the slot with no reroll left 1ms
- ✓ src/lib/__tests__/pick-state.test.ts > rerolls > a card rerolled away cannot come back, and the reroll pool leaves out everything seen 0ms
- ✓ src/lib/__tests__/pick-state.test.ts > rerolls > rarities can mix after a Golden Reroll, and then no pick is named across them 1ms
- ✓ src/lib/__tests__/pick-state.test.ts > rerolls > hints: every card except the best is suggested for a reroll 0ms
+ ✓ src/lib/__tests__/patch-notes-detail-route.test.ts > patch-note detail routes > default-locale dotted patch detail routes are generated and proxy-covered 0ms
+ ✓ src/lib/__tests__/patch-notes-detail-route.test.ts > patch-note detail routes > patch cards expose crawlable links to detail pages 0ms
+ ✓ overlay/src/ocrAvailability.test.ts > OCR availability > treats unavailable system OCR as recoverable OCR-unavailable state 1ms
+ ✓ overlay/src/ocrAvailability.test.ts > OCR availability > does not turn OCR unavailability into an overlay data load failure 0ms
+ ✓ overlay/src/ocrAvailability.test.ts > OCR availability > maps native backend OCR-unavailable errors to recoverable availability 0ms
+ ✓ overlay/src/ocrAvailability.test.ts > OCR availability > ignores non-availability OCR errors 0ms
+ ✓ overlay/src/ocrAvailability.test.ts > OCR availability > allows OCR-dependent features when system OCR is available 0ms
+ ✓ src/lib/__tests__/augment-availability-derivation.test.ts > augment availability is derived, never written down > the UI names no augment's lifecycle in prose 2ms
+ ✓ src/lib/__tests__/augment-availability-derivation.test.ts > augment availability is derived, never written down > no augment in the catalog is named in a hard-coded disabled claim 1ms
+ ✓ src/lib/__tests__/augment-availability-derivation.test.ts > augment availability is derived, never written down > the live list and the Retired tab both derive from availability.status 0ms
+ ✓ src/lib/__tests__/augment-availability-derivation.test.ts > partitionByAvailability against the live catalog > the disabled set the UI shows is exactly the catalog's disabled set 1ms
+ ✓ src/lib/__tests__/augment-availability-derivation.test.ts > partitionByAvailability against the live catalog > no confirmed-live augment can be presented as not offered 0ms
+ ✓ src/lib/__tests__/augment-availability-derivation.test.ts > partitionByAvailability against the live catalog > every catalog augment with a status lands in exactly one partition 0ms
+ ✓ src/lib/__tests__/augment-availability-derivation.test.ts > partitionByAvailability against the live catalog > lifecycle flags never override the availability verdict 0ms
+ ✓ src/lib/__tests__/augment-availability-derivation.test.ts > partitionByAvailability against the live catalog > disabled entries sort ahead of historical ones 0ms
+ ✓ src/lib/__tests__/augment-availability-derivation.test.ts > partitionByAvailability against the live catalog > an augment with no resolved status is claimed neither live nor withdrawn 0ms
+ ✓ src/lib/__tests__/telemetry-loader-patch.test.ts > telemetry patch resolution > reads the patch from public metadata 2ms
+ ✓ src/lib/__tests__/telemetry-loader-patch.test.ts > telemetry patch resolution > rejects missing or malformed metadata patches 1ms
+ ✓ src/lib/__tests__/telemetry-loader-patch.test.ts > telemetry patch resolution > keeps CURRENT_PATCH as a validated override 1ms
+ ✓ src/lib/__tests__/augment-selection.test.ts > overlay augment selection matching > starts any newly reached augment threshold without requiring death state 2ms
+ ✓ src/lib/__tests__/augment-selection.test.ts > overlay augment selection matching > does not start when no new augment threshold was reached 0ms
+ ✓ src/lib/__tests__/augment-selection.test.ts > overlay augment selection matching > keeps level 7 selection active until the player advances past level 7 0ms
+ ✓ src/lib/__tests__/augment-selection.test.ts > overlay augment selection matching > ends selection only after raw card text disappears for two consecutive OCR passes 0ms
+ ✓ src/lib/__tests__/augment-selection.test.ts > overlay augment selection matching > preserves three-card slot order from OCR fixture frames 2ms
+ ✓ src/lib/__tests__/augment-selection.test.ts > overlay augment selection matching > keeps partial reads incomplete while preserving recognized slots 0ms
+ ✓ src/lib/__tests__/augment-selection.test.ts > overlay augment selection matching > treats reroll refresh frames as transient gaps, not selection exit 0ms
+ ✓ src/lib/__tests__/augment-selection.test.ts > overlay augment selection matching > clears stale OCR state when normalized gameflow leaves live capture 0ms
+ ✓ src/lib/__tests__/augment-selection.test.ts > overlay augment selection matching > matches Steel Your Heart OCR aliases 0ms
+ ✓ src/lib/__tests__/augment-selection.test.ts > overlay augment selection matching > matches one-character Traditional Chinese OCR drift 0ms
+ ✓ src/lib/__tests__/telemetry-schema.test.ts > BigQuery telemetry schema > defines the four calibration tables 2ms
+ ✓ src/lib/__tests__/telemetry-schema.test.ts > BigQuery telemetry schema > matches table carries dedupe key and provenance 0ms
+ ✓ src/lib/__tests__/telemetry-schema.test.ts > BigQuery telemetry schema > participants mirror SafeMatchExport participant fields 0ms
+ ✓ src/lib/__tests__/telemetry-schema.test.ts > BigQuery telemetry schema > contributor round choices keep round order and OCR confidence 0ms
+ ✓ src/lib/__tests__/telemetry-schema.test.ts > BigQuery telemetry schema > quarantine records carry a reason and an R2 reference 0ms
+ ✓ src/lib/__tests__/telemetry-schema.test.ts > BigQuery telemetry schema > no identity fields leak into any table 0ms
+ ✓ src/lib/__tests__/telemetry-schema.test.ts > BigQuery telemetry schema > every table is partitioned to bound scan cost on the free tier 0ms
+ ✓ src/lib/__tests__/patch-notes-links.test.ts > patch-notes link integrity > every linked entity href resolves to a real route 2ms
+ ✓ src/lib/__tests__/patch-notes-links.test.ts > patch-notes link integrity > known refs carry an href and unknown refs do not link 0ms
+ ✓ src/lib/__tests__/patch-notes-links.test.ts > patch-notes link integrity > removed augments in the archive all resolve to the augment route 1ms
+ ✓ src/lib/__tests__/analytics.test.ts > analytics consent gate > does not call the provider without granted consent 1ms
+ ✓ src/lib/__tests__/analytics.test.ts > analytics consent gate > calls the provider after granted consent 1ms
+ ✓ src/lib/__tests__/analytics.test.ts > analytics consent gate > exposes exactly the launch event allowlist 0ms
+ ✓ src/lib/__tests__/augment-detail-seo.test.ts > augment detail structured data > builds bounded public JSON-LD for localized augment detail pages 3ms
+ ✓ src/lib/__tests__/augment-detail-seo.test.ts > augment detail structured data > augment detail page renders JSON-LD through the shared SEO helper 1ms
+ ✓ src/lib/__tests__/patch-notes-search.test.ts > patch-notes search entries > builds localized patch-note entries with change kind tokens 4ms
+ ✓ overlay/src/collector/collectorWindows.test.ts > collector window routing > routes pending consent to the bounded consent window only 2ms
+ ✓ overlay/src/collector/collectorWindows.test.ts > collector window routing > routes accepted and declined choices to bounded collector controls 0ms
+ ✓ overlay/src/collector/collectorWindows.test.ts > collector window routing > keeps the full-screen overlay click-through unless controls are explicitly open 0ms
+ ✓ overlay/src/collector/collectorWindows.test.ts > collector window routing > keeps consent in a normal bounded focusable window 0ms
+ ✓ overlay/src/collector/collectorWindows.test.ts > collector window routing > keeps collector controls bounded and explicit 0ms
+ ✓ src/lib/__tests__/patch-pbe-format.test.ts > PBE change presentation > strips CDragon markup and template placeholders from text values 1ms
+ ✓ src/lib/__tests__/patch-pbe-format.test.ts > PBE change presentation > keeps numeric arrays deterministic 0ms
+ ✓ src/lib/__tests__/damage-calculations.test.ts > computeDamageCalculation > does not apply attacker defensive items to the target by default 3ms
+ ✓ src/lib/__tests__/damage-calculations.test.ts > computeDamageCalculation > only applies explicit target defensive bonuses 0ms
+ ✓ src/lib/__tests__/overlay-probability.test.ts > overlay probability — 26.12 EV layer > expectedValue is monotonic in draw probability 2ms
+ ✓ src/lib/__tests__/overlay-probability.test.ts > overlay probability — 26.12 EV layer > round 4 weighs heavier than round 1 (locked-in picks) 0ms
+ ✓ src/lib/__tests__/overlay-probability.test.ts > overlay probability — 26.12 EV layer > dead set-path machinery is gone 0ms
+ ✓ src/lib/__tests__/champion-detail-seo.test.ts > champion detail structured data > emits localized WebPage, BreadcrumbList, and Person JSON-LD from public champion fields 4ms
+ ✓ src/lib/__tests__/champion-detail-seo.test.ts > champion detail structured data > does not include private scoring, member, session, or prompt fields in champion JSON-LD 1ms
+ ✓ src/lib/__tests__/champion-detail-seo.test.ts > champion detail structured data > champion detail page wires JsonLd and buildChampionDetailJsonLd into the route 0ms
  ✓ src/lib/__tests__/champion-plan-meter.test.ts > champion plan meter > gives anonymous visitors the base allowance and signed-in visitors the bonus 2ms
  ✓ src/lib/__tests__/champion-plan-meter.test.ts > champion plan meter > spends one plan per new champion, reopens for free, then locks 1ms
  ✓ src/lib/__tests__/champion-plan-meter.test.ts > champion plan meter > never meters members 0ms
- ✓ src/lib/__tests__/champion-plan-meter.test.ts > champion plan meter > survives corrupt storage and drops junk entries 1ms
+ ✓ src/lib/__tests__/champion-plan-meter.test.ts > champion plan meter > survives corrupt storage and drops junk entries 0ms
  ✓ src/lib/__tests__/champion-plan-meter.test.ts > champion plan meter > resets at midnight 0ms
- ✓ overlay/src/championResolve.test.ts > resolveKnownChampionSlug > resolves exact and lowercased catalog names 2ms
+ ✓ src/lib/__tests__/combo-lookup.test.ts > normalizeLookupKey > normalizes punctuation, spaces, and ampersands 1ms
+ ✓ src/lib/__tests__/combo-lookup.test.ts > buildComboTierLookup > resolves generated combos through their stored augment slug 0ms
+ ✓ src/lib/__tests__/combo-lookup.test.ts > buildComboTierLookup > keeps the legacy champion and augment name normalization fallback 0ms
+ ✓ src/lib/__tests__/combo-lookup.test.ts > buildComboTierLookup > resolves current generated data for champion detail consumers 1ms
+ ✓ src/lib/__tests__/combo-lookup.test.ts > resolveAugmentChampions > lists champions for an augment, de-duplicated, S/A/B/C only 0ms
+ ✓ src/lib/__tests__/score-pack.test.ts > score pack over the current feeds > builds for every champion with a letter on every card of its pool 2785ms
+ ✓ overlay/src/championResolve.test.ts > resolveKnownChampionSlug > resolves exact and lowercased catalog names 1ms
  ✓ overlay/src/championResolve.test.ts > resolveKnownChampionSlug > resolves localized catalog names 0ms
  ✓ overlay/src/championResolve.test.ts > resolveKnownChampionSlug > resolves punctuation and case via normalization 0ms
  ✓ overlay/src/championResolve.test.ts > resolveKnownChampionSlug > accepts a raw name that already equals a known slug 0ms
  ✓ overlay/src/championResolve.test.ts > resolveKnownChampionSlug > returns null for champ-select placeholder text 0ms
  ✓ overlay/src/championResolve.test.ts > resolveKnownChampionSlug > returns null for empty or garbage input 0ms
  ✓ overlay/src/championResolve.test.ts > normalizeChampionName > keeps ascii letters only, lowercased 0ms
- ✓ src/lib/__tests__/patch-freshness.test.ts > patch freshness > describes day-by-day current observations without false precision 3ms
+ ✓ src/lib/__tests__/patch-freshness.test.ts > patch freshness > describes day-by-day current observations without false precision 2ms
  ✓ src/lib/__tests__/patch-freshness.test.ts > patch freshness > does not call missing, invalid, or old observations no changes 0ms
- ✓ src/lib/__tests__/damage-calculations.test.ts > computeDamageCalculation > does not apply attacker defensive items to the target by default 1ms
- ✓ src/lib/__tests__/damage-calculations.test.ts > computeDamageCalculation > only applies explicit target defensive bonuses 0ms
- ✓ src/lib/__tests__/damage-context.test.ts > parseAugmentStatDelta > returns empty object for non-stat description 9ms
- ✓ src/lib/__tests__/damage-context.test.ts > parseAugmentStatDelta > parses attack speed 0ms
- ✓ src/lib/__tests__/damage-context.test.ts > parseAugmentStatDelta > parses high attack speed without capping 1ms
- ✓ src/lib/__tests__/damage-context.test.ts > parseAugmentStatDelta > parses flat AD 0ms
- ✓ src/lib/__tests__/damage-context.test.ts > parseAugmentStatDelta > parses crit chance 0ms
- ✓ src/lib/__tests__/damage-context.test.ts > parseAugmentStatDelta > parses crit damage 0ms
- ✓ src/lib/__tests__/damage-context.test.ts > parseAugmentStatDelta > parses lethality 0ms
- ✓ src/lib/__tests__/damage-context.test.ts > parseAugmentStatDelta > parses armor penetration % 0ms
- ✓ src/lib/__tests__/damage-context.test.ts > parseAugmentStatDelta > parses multiple stats in one description 0ms
- ✓ src/lib/__tests__/damage-context.test.ts > parseAugmentStatDelta > does not parse champion-specific attack speed clause 0ms
- ✓ src/lib/__tests__/damage-context.test.ts > parseAugmentStatDelta > does not parse bonus-critical-damage formula as crit damage grant 0ms
- ✓ src/lib/__tests__/damage-context.test.ts > parseAugmentStatDelta > does not parse spaced decimal fragment as crit chance 0ms
- ✓ src/lib/__tests__/damage-context.test.ts > parseAugmentStatDelta > still parses valid crit damage grant 0ms
- ✓ src/lib/__tests__/damage-context.test.ts > computeChampionBaseline > returns positive dps for a physical champion 0ms
- ✓ src/lib/__tests__/damage-context.test.ts > computeChampionBaseline > damageType reflects abilityProfile 0ms
- ✓ src/lib/__tests__/damage-context.test.ts > computeAugmentDamageContext > hasParsableStats is false for non-stat augment 0ms
- ✓ src/lib/__tests__/damage-context.test.ts > computeAugmentDamageContext > AD augment increases dps for physical champion 0ms
- ✓ src/lib/__tests__/damage-context.test.ts > computeAugmentDamageContext > attack speed augment increases dps 0ms
- ✓ src/lib/__tests__/damage-context.test.ts > computeAugmentDamageContext > damageType passes through from abilityProfile 0ms
- ✓ src/lib/__tests__/damage-context.test.ts > computeAugmentDamageContext > parsedStats contains the parsed fields 0ms
- ✓ src/lib/__tests__/overlay-trial-lease.test.ts > overlay trial credit leases > reserveTrialCredit delegates to the atomic trial reservation RPC 6ms
- ✓ src/lib/__tests__/overlay-trial-lease.test.ts > overlay trial credit leases > reserveTrialCredit returns null when the RPC reports exhausted trial credits 0ms
- ✓ src/lib/__tests__/overlay-trial-lease.test.ts > overlay trial credit leases > getActiveRelease reads the gated model manifest with the service client 1ms
- ✓ src/lib/__tests__/overlay-probability.test.ts > overlay probability — 26.12 EV layer > expectedValue is monotonic in draw probability 2ms
- ✓ src/lib/__tests__/overlay-probability.test.ts > overlay probability — 26.12 EV layer > round 4 weighs heavier than round 1 (locked-in picks) 0ms
- ✓ src/lib/__tests__/overlay-probability.test.ts > overlay probability — 26.12 EV layer > dead set-path machinery is gone 0ms
- ✓ src/lib/__tests__/auth-error-banner.test.ts > resolveAuthErrorKey > maps the two known auth error codes 1ms
+ ✓ src/lib/__tests__/auth-error-banner.test.ts > resolveAuthErrorKey > maps the two known auth error codes 2ms
  ✓ src/lib/__tests__/auth-error-banner.test.ts > resolveAuthErrorKey > takes the first value of a repeated query param 0ms
  ✓ src/lib/__tests__/auth-error-banner.test.ts > resolveAuthErrorKey > rejects unknown, empty, and hostile values 0ms
- ✓ src/lib/__tests__/telemetry-transform.test.ts > transformBatch quarantine rules > projects a clean match into matches + 10 participants 3ms
- ✓ src/lib/__tests__/telemetry-transform.test.ts > transformBatch quarantine rules > quarantines matches under eight minutes 1ms
- ✓ src/lib/__tests__/telemetry-transform.test.ts > transformBatch quarantine rules > quarantines a patch mismatch 0ms
- ✓ src/lib/__tests__/telemetry-transform.test.ts > transformBatch quarantine rules > keeps a confident contributor round and quarantines an ambiguous one 0ms
- ✓ src/lib/__tests__/telemetry-transform.test.ts > transformBatch quarantine rules > the match still loads even when its rounds are ambiguous 0ms
- ✓ src/lib/__tests__/telemetry-transform.test.ts > transformBatch quarantine rules > partitions a mixed batch correctly 0ms
- ✓ src/lib/__tests__/telemetry-schema.test.ts > BigQuery telemetry schema > defines the four calibration tables 2ms
- ✓ src/lib/__tests__/telemetry-schema.test.ts > BigQuery telemetry schema > matches table carries dedupe key and provenance 1ms
- ✓ src/lib/__tests__/telemetry-schema.test.ts > BigQuery telemetry schema > participants mirror SafeMatchExport participant fields 1ms
- ✓ src/lib/__tests__/telemetry-schema.test.ts > BigQuery telemetry schema > contributor round choices keep round order and OCR confidence 0ms
- ✓ src/lib/__tests__/telemetry-schema.test.ts > BigQuery telemetry schema > quarantine records carry a reason and an R2 reference 0ms
- ✓ src/lib/__tests__/telemetry-schema.test.ts > BigQuery telemetry schema > no identity fields leak into any table 1ms
- ✓ src/lib/__tests__/telemetry-schema.test.ts > BigQuery telemetry schema > every table is partitioned to bound scan cost on the free tier 0ms
- ✓ src/lib/__tests__/analytics.test.ts > analytics consent gate > does not call the provider without granted consent 2ms
- ✓ src/lib/__tests__/analytics.test.ts > analytics consent gate > calls the provider after granted consent 2ms
- ✓ src/lib/__tests__/analytics.test.ts > analytics consent gate > exposes exactly the launch event allowlist 1ms
- ✓ src/lib/__tests__/ads-consent.test.ts > ad consent gating > ads never load unless the build flag is explicitly 'true' 2ms
- ✓ src/lib/__tests__/ads-consent.test.ts > ad consent gating > ads never load without explicit granted consent 0ms
- ✓ src/lib/__tests__/ads-consent.test.ts > ad consent gating > the consent prompt shows only when ads are enabled and undecided 0ms
- ✓ src/lib/__tests__/ads-consent.test.ts > ad consent gating > stored consent parses only the known values 0ms
- ✓ src/lib/__tests__/patch-notes-links.test.ts > patch-notes link integrity > every linked entity href resolves to a real route 1ms
- ✓ src/lib/__tests__/patch-notes-links.test.ts > patch-notes link integrity > known refs carry an href and unknown refs do not link 0ms
- ✓ src/lib/__tests__/patch-notes-links.test.ts > patch-notes link integrity > removed augments in the archive all resolve to the augment route 1ms
- ✓ src/lib/__tests__/score-pack.test.ts > score pack over the current feeds > builds for every champion with a letter on every card of its pool 3023ms
  ✓ src/lib/__tests__/ability-flags.test.ts > ability flags (26.12 ability-augment fit inputs) > jinx Q and W are projectile abilities 1ms
  ✓ src/lib/__tests__/ability-flags.test.ts > ability flags (26.12 ability-augment fit inputs) > alistar Q is a knockup 0ms
  ✓ src/lib/__tests__/ability-flags.test.ts > ability flags (26.12 ability-augment fit inputs) > lux Q is a projectile 0ms
  ✓ src/lib/__tests__/ability-flags.test.ts > ability flags (26.12 ability-augment fit inputs) > garen E is not a projectile 0ms
- ✓ src/lib/__tests__/score-real-data.test.ts > the engine on real rows > boots are graded; build orders are ranked by win rate among paths built in ≥1% of games, never graded 2ms
- ✓ src/lib/__tests__/score-real-data.test.ts > takers adjustment: the unlisted-share envelope does not assume a top-six listing > the envelope runs from 0 to the mass cap, and no letter is stronger than under the old 0.25–0.75 envelope 2051ms
+ ✓ src/lib/__tests__/score-real-data.test.ts > the engine on real rows > boots are graded; build orders are ranked by win rate among paths built in ≥1% of games, never graded 6ms
+ ✓ src/lib/__tests__/score-real-data.test.ts > takers adjustment: the unlisted-share envelope does not assume a top-six listing > the envelope runs from 0 to the mass cap, and no letter is stronger than under the old 0.25–0.75 envelope 1888ms
 stdout | src/lib/__tests__/score-pack.test.ts > score pack over the current feeds > full pool: every graded augment of a rarity is on every champion's grid, unless the game can't offer it to that champion
 offer-rule exclusions (champion × augment): 922 { 'attack-type-or-mana': 438, 'mana-tag': 25, 'ability-unusable': 459 }
 
- ✓ src/lib/__tests__/score-pack.test.ts > score pack over the current feeds > every augment the provider lists for a champion is on that champion's grid 2106ms
- ✓ src/lib/__tests__/score-pack.test.ts > score pack over the current feeds > full pool: every graded augment of a rarity is on every champion's grid, unless the game can't offer it to that champion 1150ms
- ✓ src/lib/__tests__/score-pack.test.ts > score pack over the current feeds > a card's letter is the tier list's letter: graded across all champions, not within the pool 692ms
+ ✓ src/lib/__tests__/score-pack.test.ts > score pack over the current feeds > every augment the provider lists for a champion is on that champion's grid 1875ms
+ ✓ src/lib/__tests__/score-pack.test.ts > score pack over the current feeds > full pool: every graded augment of a rarity is on every champion's grid, unless the game can't offer it to that champion 1100ms
+ ✓ src/lib/__tests__/score-pack.test.ts > score pack over the current feeds > a card's letter is the tier list's letter: graded across all champions, not within the pool 701ms
  ✓ src/lib/__tests__/score-pack.test.ts > score pack over the current feeds > is null while the kill switch is off 0ms
  ✓ src/lib/__tests__/score-math.test.ts > noise always uses the baseline rate: a 3–0 row is never treated as certain > an option that won 3 of 3 carries the set's noise, not zero 2ms
  ✓ src/lib/__tests__/score-math.test.ts > unit guard: the unlisted-pair subtraction stays off until units are confirmed > off with unconfirmed units, off when a listed share exceeds its global share, on only when both hold 0ms
- ✓ src/lib/__tests__/score-math.test.ts > each day's snapshot is combined once with the carried-over prior, never chained > drift is (0.5 pp)² unchanged and (3 pp)² + (1 pp)² changed 1ms
+ ✓ src/lib/__tests__/score-math.test.ts > each day's snapshot is combined once with the carried-over prior, never chained > drift is (0.5 pp)² unchanged and (3 pp)² + (1 pp)² changed 0ms
  ✓ src/lib/__tests__/score-math.test.ts > each day's snapshot is combined once with the carried-over prior, never chained > combining the cumulative day-7 snapshot once differs from chaining days 1..7 0ms
- ✓ src/lib/__tests__/score-math.test.ts > each day's snapshot is combined once with the carried-over prior, never chained > only a patch-to-date snapshot is accepted as evidence 1ms
- ✓ src/lib/__tests__/score-math.test.ts > reliable tiers on the thin, typical and rich simulations > thin (5,000 games, 18 options): misordered split pairs ≤ 15% 7062ms
- ✓ src/lib/__tests__/score-math.test.ts > reliable tiers on the thin, typical and rich simulations > typical (20,000 games, 18 options): misordered split pairs ≤ 12% 4537ms
- ✓ src/lib/__tests__/score-math.test.ts > reliable tiers on the thin, typical and rich simulations > rich (80,000 games, 18 options): misordered split pairs ≤ 8% 4567ms
- ✓ src/lib/__tests__/score-math.test.ts > reliable tiers on the thin, typical and rich simulations > large, precise sets (60 and 173 options) stay well inside the bounds with uncapped tiers 1011ms
- ✓ src/lib/__tests__/score-math.test.ts > reliable tiers on the thin, typical and rich simulations > no well-measured option is shown with a letter stronger than its own estimate (0%) 1086ms
- ✓ src/lib/__tests__/score-math.test.ts > posterior calibration (the reason grading inflates variances by GRADE_INFLATE) > with the multiplier, about 5% of true values fall outside ±1.96 posterior sd 1086ms
+ ✓ src/lib/__tests__/score-math.test.ts > each day's snapshot is combined once with the carried-over prior, never chained > only a patch-to-date snapshot is accepted as evidence 0ms
+ ✓ src/lib/__tests__/score-math.test.ts > reliable tiers on the thin, typical and rich simulations > thin (5,000 games, 18 options): misordered split pairs ≤ 15% 6716ms
+ ✓ src/lib/__tests__/score-math.test.ts > reliable tiers on the thin, typical and rich simulations > typical (20,000 games, 18 options): misordered split pairs ≤ 12% 4532ms
+ ✓ src/lib/__tests__/score-math.test.ts > reliable tiers on the thin, typical and rich simulations > rich (80,000 games, 18 options): misordered split pairs ≤ 8% 4592ms
+ ✓ src/lib/__tests__/score-math.test.ts > reliable tiers on the thin, typical and rich simulations > large, precise sets (60 and 173 options) stay well inside the bounds with uncapped tiers 1008ms
+ ✓ src/lib/__tests__/score-math.test.ts > reliable tiers on the thin, typical and rich simulations > no well-measured option is shown with a letter stronger than its own estimate (0%) 1088ms
+ ✓ src/lib/__tests__/score-math.test.ts > posterior calibration (the reason grading inflates variances by GRADE_INFLATE) > with the multiplier, about 5% of true values fall outside ±1.96 posterior sd 1088ms
  ✓ src/lib/__tests__/score-math.test.ts > close calls and verdict calibration > close call appears exactly when P(θ1 > θ2 + 0.5 pp) < 0.8 0ms
- ✓ src/lib/__tests__/score-math.test.ts > close calls and verdict calibration > typical day: verdicts without a close call hold ≥ 80% in every certainty bin 545ms
- ✓ src/lib/__tests__/score-math.test.ts > close calls and verdict calibration > patch day: verdicts without a close call hold ≥ 80% in every certainty bin 538ms
- ✓ src/lib/__tests__/score-math.test.ts > close calls and verdict calibration > typical day, 0.5 pp margin: verdicts without a close call hold ≥ 80% in every certainty bin 543ms
- ✓ src/lib/__tests__/score-math.test.ts > close calls and verdict calibration > patch day, 0.5 pp margin: verdicts without a close call hold ≥ 80% in every certainty bin 540ms
- ✓ src/lib/__tests__/score-math.test.ts > set debounce > a new grouping shows only when it repeats; a one-day blip never shows 0ms
+ ✓ src/lib/__tests__/score-math.test.ts > close calls and verdict calibration > typical day: verdicts without a close call hold ≥ 80% in every certainty bin 546ms
+ ✓ src/lib/__tests__/score-math.test.ts > close calls and verdict calibration > patch day: verdicts without a close call hold ≥ 80% in every certainty bin 540ms
+ ✓ src/lib/__tests__/score-math.test.ts > close calls and verdict calibration > typical day, 0.5 pp margin: verdicts without a close call hold ≥ 80% in every certainty bin 542ms
+ ✓ src/lib/__tests__/score-math.test.ts > close calls and verdict calibration > patch day, 0.5 pp margin: verdicts without a close call hold ≥ 80% in every certainty bin 538ms
+ ✓ src/lib/__tests__/score-math.test.ts > set debounce > a new grouping shows only when it repeats; a one-day blip never shows 1ms
  ✓ src/lib/__tests__/score-math.test.ts > set debounce > letters never appear out of order: the held grouping keeps its own order 0ms
  ✓ src/lib/__tests__/score-math.test.ts > set debounce > groupingOf follows the graded order 0ms
- ✓ src/lib/__tests__/score-math.test.ts > patch deltas fire on under 1% of rows when true values are unchanged > 3-sigma rule on two patches of the same truth 3ms
+ ✓ src/lib/__tests__/score-math.test.ts > patch deltas fire on under 1% of rows when true values are unchanged > 3-sigma rule on two patches of the same truth 6ms
  ✓ src/lib/__tests__/score-math.test.ts > patch deltas fire on under 1% of rows when true values are unchanged > no delta without a named patch or a repeated grouping 0ms
- ✓ src/lib/__tests__/score-math.test.ts > the synergy flag fires on under 1% of pairs when there is no real interaction > pooled pairs with own rows and ι = 0 3ms
+ ✓ src/lib/__tests__/score-math.test.ts > the synergy flag fires on under 1% of pairs when there is no real interaction > pooled pairs with own rows and ι = 0 4ms
  ✓ src/lib/__tests__/score-math.test.ts > the synergy flag fires on under 1% of pairs when there is no real interaction > a pair without champion-specific data never qualifies, nor any pair while rows are copies 0ms
  ✓ src/lib/__tests__/score-math.test.ts > gambles > expected granted and transmuted appearances are subtracted before any use of pick rates (game-end counting) 0ms
  ✓ src/lib/__tests__/score-math.test.ts > gambles > with pick-time or unknown counting nothing is subtracted (the correction's sign is unknown) 0ms
@@ -802,10 +802,10 @@ offer-rule exclusions (champion × augment): 922 { 'attack-type-or-mana': 438, '
 
  Test Files  92 passed (92)
       Tests  754 passed (754)
-   Start at  04:52:13
-   Duration  22.25s (transform 7.78s, setup 0ms, import 11.47s, tests 44.15s, environment 7ms)
+   Start at  09:21:07
+   Duration  22.02s (transform 6.77s, setup 0ms, import 10.90s, tests 42.47s, environment 8ms)
 
-JSON report written to /var/folders/1r/t0fvbc354033xqcj2lk9cwx40000gn/T/tmp.yWVfv691QF/head-full.json
+JSON report written to /var/folders/1r/t0fvbc354033xqcj2lk9cwx40000gn/T/tmp.DCEz00Ybks/head-full.json
 TEST-ID passed overlay/src/calibration.test.ts > overlay calibration > converts physical calibration bounds to logical CSS pixels using scale factor
 TEST-ID passed overlay/src/calibration.test.ts > overlay calibration > falls back to the monitor when the League window is unavailable
 TEST-ID passed overlay/src/calibration.test.ts > overlay calibration > positions rendered badges in logical CSS pixels from normalized anchors

@@ -1,9 +1,9 @@
 gate: head:clock-shift
-rev: ebcea0c3c27b9d7a615f1b74f0b3eeee7cfc99f2
+rev: ce6d4487371eec10dd2045d3ed7a819d1e58e093
 dir: /Users/jason/Desktop/mayhem-oracle-worktrees/wasfun-aramgg-model-c
 cmd: bash /Users/jason/Desktop/mayhem-oracle-worktrees/wasfun-aramgg-model-c/docs/reviews/2026-10-05-aramgg-model-c-clean/gates/clock-shift.sh /Users/jason/Desktop/mayhem-oracle-worktrees/wasfun-aramgg-model-c /private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/venv311/bin/python /Users/jason/Desktop/mayhem-oracle-worktrees/wasfun-aramgg-model-c/docs/reviews/2026-10-05-aramgg-model-c-clean/gates
 sandbox: (version 1)(allow default)(deny network*)(allow network-bind (local ip "localhost:*"))(allow network-inbound (local ip "localhost:*"))(allow network-outbound (remote ip "localhost:*"))
-started: 2026-10-05 04:57:15 +0800 Asia/Taipei
+started: 2026-10-05 09:26:01 +0800 Asia/Taipei
 env ARAMGG_DATA_API_KEY: absent
 env WASFUN_ARAMGG_LANE: absent
 ---
@@ -12,13 +12,13 @@ clock-shift control: python clock 400 days ahead
 CLOCK-SHIFT 400 python-control exit 0
 @@ section shift-400-vitest-control
 
- RUN  v4.1.5 /private/var/folders/1r/t0fvbc354033xqcj2lk9cwx40000gn/T/tmp.KlSlaBiyIh
+ RUN  v4.1.5 /private/var/folders/1r/t0fvbc354033xqcj2lk9cwx40000gn/T/tmp.0EyKTH7EFg
 
 
  Test Files  1 passed (1)
       Tests  1 passed (1)
-   Start at  04:57:15
-   Duration  97ms (transform 6ms, setup 0ms, import 9ms, tests 2ms, environment 0ms)
+   Start at  09:26:02
+   Duration  96ms (transform 6ms, setup 0ms, import 9ms, tests 2ms, environment 0ms)
 
 CLOCK-SHIFT 400 vitest-control exit 0
 @@ section shift-400-python
@@ -123,6 +123,8 @@ test_a_feed_champion_that_is_another_champions_identity_is_unavailable (test_ara
 test_a_future_champion_has_three_empty_groups_and_no_evidence (test_aramgg_present.Roster.test_a_future_champion_has_three_empty_groups_and_no_evidence) ... ok
 test_a_new_champion_in_roster_and_feed_is_graded_without_a_code_change (test_aramgg_present.Roster.test_a_new_champion_in_roster_and_feed_is_graded_without_a_code_change) ... ok
 test_a_population_is_known_only_when_the_provider_documents_it_and_the_feed_declares_it (test_aramgg_present.Rules.test_a_population_is_known_only_when_the_provider_documents_it_and_the_feed_declares_it) ... ok
+test_a_weaker_tier_never_stands_above_a_stronger_one_whatever_the_ranks (test_aramgg_present.Rules.test_a_weaker_tier_never_stands_above_a_stronger_one_whatever_the_ranks)
+Ranks that contradict the tiers (a stronger-tier row and a weaker-tier row of one column exchange ranks) move ... ok
 test_a_win_rate_in_an_unknown_or_undeclared_population_is_withheld_and_the_listing_still_boards (test_aramgg_present.Rules.test_a_win_rate_in_an_unknown_or_undeclared_population_is_withheld_and_the_listing_still_boards) ... ok
 test_an_exact_tie_is_ordered_by_augment_id (test_aramgg_present.Rules.test_an_exact_tie_is_ordered_by_augment_id) ... ok
 test_every_source_row_is_on_a_board_or_excluded_once_by_its_first_reason (test_aramgg_present.Rules.test_every_source_row_is_on_a_board_or_excluded_once_by_its_first_reason) ... ok
@@ -375,7 +377,7 @@ test_grammar (test_patch_version.PatchVersion.test_grammar) ... ok
 test_order_and_release_line (test_patch_version.PatchVersion.test_order_and_release_line) ... ok
 test_shared_fixture (test_patch_version.PatchVersion.test_shared_fixture) ... ok
 test_subsystems_share_it (test_patch_version.PatchVersion.test_subsystems_share_it) ... ok
-test_typescript_twin_agrees (test_patch_version.PatchVersion.test_typescript_twin_agrees) ... skipped 'tsx unavailable: npm error npx canceled due to missing packages and no YES option: ["tsx@4.23.15"]\nnpm error A complete log of this run can be found in: /Users/jason/.npm/_logs/2026-10-04T20_57_29_177Z-debug-0.log\n'
+test_typescript_twin_agrees (test_patch_version.PatchVersion.test_typescript_twin_agrees) ... skipped 'tsx unavailable: npm error npx canceled due to missing packages and no YES option: ["tsx@4.23.15"]\nnpm error A complete log of this run can be found in: /Users/jason/.npm/_logs/2026-10-05T01_26_15_526Z-debug-0.log\n'
 test_exit_before_completion_is_recorded_as_failed (test_pipeline_status_finalization.PipelineStatusFinalizationTests.test_exit_before_completion_is_recorded_as_failed)
 A required gate failing after an optimistic write must not leave 'ok'. ... ok
 test_final_status_write_happens_after_every_required_gate (test_pipeline_status_finalization.PipelineStatusFinalizationTests.test_final_status_write_happens_after_every_required_gate) ... ok
@@ -565,7 +567,7 @@ A zeroed summary without a diff presents "unchecked" as "unchanged". ... ok
 test_unmeasured_patch_without_a_summary_publishes_cleanly (test_verify_patch_publish.VerifyPatchPublishTests.test_unmeasured_patch_without_a_summary_publishes_cleanly) ... ok
 
 ----------------------------------------------------------------------
-Ran 492 tests in 86.940s
+Ran 493 tests in 86.637s
 
 OK (skipped=1)
 ARAMGG lane skipped: developer contract not confirmed (ARAMGG developer contract is not implementation-ready; unconfirmed: base_url, auth_location, auth_name, auth_value_format, rate_limit_requests, rate_limit_window_seconds, rate_limit_scope, burst_limit, max_concurrency, retry_after_header, rate_limit_429_behavior, credit_failure_charging_semantics, s)
@@ -674,6 +676,7 @@ TEST-ID ok test_aramgg_present.Roster.test_a_feed_champion_that_is_another_champ
 TEST-ID ok test_aramgg_present.Roster.test_a_future_champion_has_three_empty_groups_and_no_evidence
 TEST-ID ok test_aramgg_present.Roster.test_a_new_champion_in_roster_and_feed_is_graded_without_a_code_change
 TEST-ID ok test_aramgg_present.Rules.test_a_population_is_known_only_when_the_provider_documents_it_and_the_feed_declares_it
+TEST-ID ok test_aramgg_present.Rules.test_a_weaker_tier_never_stands_above_a_stronger_one_whatever_the_ranks
 TEST-ID ok test_aramgg_present.Rules.test_a_win_rate_in_an_unknown_or_undeclared_population_is_withheld_and_the_listing_still_boards
 TEST-ID ok test_aramgg_present.Rules.test_an_exact_tie_is_ordered_by_augment_id
 TEST-ID ok test_aramgg_present.Rules.test_every_source_row_is_on_a_board_or_excluded_once_by_its_first_reason
@@ -1068,13 +1071,13 @@ TEST-ID ok test_verify_patch_publish.VerifyPatchPublishTests.test_unmeasured_pat
 CLOCK-SHIFT 400 python exit 0
 @@ section shift-400-model-pytest
 ..........................                                               [100%]
-26 passed in 3.05s
+26 passed in 3.06s
 CLOCK-SHIFT 400 model-pytest exit 0
 @@ section shift-400-vitest
 
  RUN  v4.1.5 /Users/jason/Desktop/mayhem-oracle-worktrees/wasfun-aramgg-model-c
 
-···································································stderr | src/lib/__tests__/pick-screen.test.ts > the Pick screen as rendered > every card on the grid carries a letter, as text
+···············································································stderr | src/lib/__tests__/pick-screen.test.ts > the Pick screen as rendered > every card on the grid carries a letter, as text
 IntlError: ENVIRONMENT_FALLBACK: There is no `timeZone` configured, this can lead to markup mismatches caused by environment differences. Consider adding a global default: https://next-intl.dev/docs/configuration#time-zone
     at useTranslationsImpl (file:///Users/jason/Desktop/mayhem-oracle-worktrees/wasfun-aramgg-model-c/node_modules/use-intl/dist/esm/development/react.js:86:13)
     at useTranslations (file:///Users/jason/Desktop/mayhem-oracle-worktrees/wasfun-aramgg-model-c/node_modules/use-intl/dist/esm/development/react.js:118:10)
@@ -1090,7 +1093,7 @@ IntlError: ENVIRONMENT_FALLBACK: There is no `timeZone` configured, this can lea
   originalMessage: 'There is no `timeZone` configured, this can lead to markup mismatches caused by environment differences. Consider adding a global default: https://next-intl.dev/docs/configuration#time-zone'
 }
 
-·······················································································································································································································stderr | src/lib/__tests__/phase4-member.test.ts > members only, flags off by default, no prompt on Pick > This game shows for members with the flag on, and for nobody else
+················································································································································stderr | src/lib/__tests__/phase4-member.test.ts > members only, flags off by default, no prompt on Pick > This game shows for members with the flag on, and for nobody else
 IntlError: ENVIRONMENT_FALLBACK: There is no `timeZone` configured, this can lead to markup mismatches caused by environment differences. Consider adding a global default: https://next-intl.dev/docs/configuration#time-zone
     at useTranslationsImpl (file:///Users/jason/Desktop/mayhem-oracle-worktrees/wasfun-aramgg-model-c/node_modules/use-intl/dist/esm/development/react.js:86:13)
     at useTranslations (file:///Users/jason/Desktop/mayhem-oracle-worktrees/wasfun-aramgg-model-c/node_modules/use-intl/dist/esm/development/react.js:118:10)
@@ -1106,17 +1109,17 @@ IntlError: ENVIRONMENT_FALLBACK: There is no `timeZone` configured, this can lea
   originalMessage: 'There is no `timeZone` configured, this can lead to markup mismatches caused by environment differences. Consider adding a global default: https://next-intl.dev/docs/configuration#time-zone'
 }
 
-······················································································································································································································································································································································································································································stdout | src/lib/__tests__/score-pack.test.ts > score pack over the current feeds > full pool: every graded augment of a rarity is on every champion's grid, unless the game can't offer it to that champion
+·················································································································································································································································································································································································································································································································stdout | src/lib/__tests__/score-pack.test.ts > score pack over the current feeds > full pool: every graded augment of a rarity is on every champion's grid, unless the game can't offer it to that champion
 offer-rule exclusions (champion × augment): 922 { 'attack-type-or-mana': 438, 'mana-tag': 25, 'ability-unusable': 459 }
 
 ··································
 
  Test Files  92 passed (92)
       Tests  754 passed (754)
-   Start at  04:58:46
-   Duration  22.08s (transform 6.85s, setup 0ms, import 10.76s, tests 42.92s, environment 7ms)
+   Start at  09:27:32
+   Duration  21.63s (transform 6.58s, setup 0ms, import 10.81s, tests 42.07s, environment 8ms)
 
-JSON report written to /var/folders/1r/t0fvbc354033xqcj2lk9cwx40000gn/T/tmp.LeRGFlosPe
+JSON report written to /var/folders/1r/t0fvbc354033xqcj2lk9cwx40000gn/T/tmp.GndXNoxFbA
 TEST-ID passed overlay/src/calibration.test.ts > overlay calibration > converts physical calibration bounds to logical CSS pixels using scale factor
 TEST-ID passed overlay/src/calibration.test.ts > overlay calibration > falls back to the monitor when the League window is unavailable
 TEST-ID passed overlay/src/calibration.test.ts > overlay calibration > positions rendered badges in logical CSS pixels from normalized anchors
@@ -1878,13 +1881,13 @@ clock-shift control: python clock 3650 days ahead
 CLOCK-SHIFT 3650 python-control exit 0
 @@ section shift-3650-vitest-control
 
- RUN  v4.1.5 /private/var/folders/1r/t0fvbc354033xqcj2lk9cwx40000gn/T/tmp.SK8ioPZmhh
+ RUN  v4.1.5 /private/var/folders/1r/t0fvbc354033xqcj2lk9cwx40000gn/T/tmp.ASsHTGCn03
 
 
  Test Files  1 passed (1)
       Tests  1 passed (1)
-   Start at  04:59:08
-   Duration  96ms (transform 5ms, setup 0ms, import 8ms, tests 2ms, environment 0ms)
+   Start at  09:27:54
+   Duration  96ms (transform 6ms, setup 0ms, import 9ms, tests 2ms, environment 0ms)
 
 CLOCK-SHIFT 3650 vitest-control exit 0
 @@ section shift-3650-python
@@ -1989,6 +1992,8 @@ test_a_feed_champion_that_is_another_champions_identity_is_unavailable (test_ara
 test_a_future_champion_has_three_empty_groups_and_no_evidence (test_aramgg_present.Roster.test_a_future_champion_has_three_empty_groups_and_no_evidence) ... ok
 test_a_new_champion_in_roster_and_feed_is_graded_without_a_code_change (test_aramgg_present.Roster.test_a_new_champion_in_roster_and_feed_is_graded_without_a_code_change) ... ok
 test_a_population_is_known_only_when_the_provider_documents_it_and_the_feed_declares_it (test_aramgg_present.Rules.test_a_population_is_known_only_when_the_provider_documents_it_and_the_feed_declares_it) ... ok
+test_a_weaker_tier_never_stands_above_a_stronger_one_whatever_the_ranks (test_aramgg_present.Rules.test_a_weaker_tier_never_stands_above_a_stronger_one_whatever_the_ranks)
+Ranks that contradict the tiers (a stronger-tier row and a weaker-tier row of one column exchange ranks) move ... ok
 test_a_win_rate_in_an_unknown_or_undeclared_population_is_withheld_and_the_listing_still_boards (test_aramgg_present.Rules.test_a_win_rate_in_an_unknown_or_undeclared_population_is_withheld_and_the_listing_still_boards) ... ok
 test_an_exact_tie_is_ordered_by_augment_id (test_aramgg_present.Rules.test_an_exact_tie_is_ordered_by_augment_id) ... ok
 test_every_source_row_is_on_a_board_or_excluded_once_by_its_first_reason (test_aramgg_present.Rules.test_every_source_row_is_on_a_board_or_excluded_once_by_its_first_reason) ... ok
@@ -2241,7 +2246,7 @@ test_grammar (test_patch_version.PatchVersion.test_grammar) ... ok
 test_order_and_release_line (test_patch_version.PatchVersion.test_order_and_release_line) ... ok
 test_shared_fixture (test_patch_version.PatchVersion.test_shared_fixture) ... ok
 test_subsystems_share_it (test_patch_version.PatchVersion.test_subsystems_share_it) ... ok
-test_typescript_twin_agrees (test_patch_version.PatchVersion.test_typescript_twin_agrees) ... skipped 'tsx unavailable: npm error npx canceled due to missing packages and no YES option: ["tsx@4.23.15"]\nnpm error A complete log of this run can be found in: /Users/jason/.npm/_logs/2026-10-04T20_59_21_831Z-debug-0.log\n'
+test_typescript_twin_agrees (test_patch_version.PatchVersion.test_typescript_twin_agrees) ... skipped 'tsx unavailable: npm error npx canceled due to missing packages and no YES option: ["tsx@4.23.15"]\nnpm error A complete log of this run can be found in: /Users/jason/.npm/_logs/2026-10-05T01_28_07_363Z-debug-0.log\n'
 test_exit_before_completion_is_recorded_as_failed (test_pipeline_status_finalization.PipelineStatusFinalizationTests.test_exit_before_completion_is_recorded_as_failed)
 A required gate failing after an optimistic write must not leave 'ok'. ... ok
 test_final_status_write_happens_after_every_required_gate (test_pipeline_status_finalization.PipelineStatusFinalizationTests.test_final_status_write_happens_after_every_required_gate) ... ok
@@ -2431,7 +2436,7 @@ A zeroed summary without a diff presents "unchecked" as "unchanged". ... ok
 test_unmeasured_patch_without_a_summary_publishes_cleanly (test_verify_patch_publish.VerifyPatchPublishTests.test_unmeasured_patch_without_a_summary_publishes_cleanly) ... ok
 
 ----------------------------------------------------------------------
-Ran 492 tests in 85.485s
+Ran 493 tests in 85.262s
 
 OK (skipped=1)
 ARAMGG lane skipped: developer contract not confirmed (ARAMGG developer contract is not implementation-ready; unconfirmed: base_url, auth_location, auth_name, auth_value_format, rate_limit_requests, rate_limit_window_seconds, rate_limit_scope, burst_limit, max_concurrency, retry_after_header, rate_limit_429_behavior, credit_failure_charging_semantics, s)
@@ -2540,6 +2545,7 @@ TEST-ID ok test_aramgg_present.Roster.test_a_feed_champion_that_is_another_champ
 TEST-ID ok test_aramgg_present.Roster.test_a_future_champion_has_three_empty_groups_and_no_evidence
 TEST-ID ok test_aramgg_present.Roster.test_a_new_champion_in_roster_and_feed_is_graded_without_a_code_change
 TEST-ID ok test_aramgg_present.Rules.test_a_population_is_known_only_when_the_provider_documents_it_and_the_feed_declares_it
+TEST-ID ok test_aramgg_present.Rules.test_a_weaker_tier_never_stands_above_a_stronger_one_whatever_the_ranks
 TEST-ID ok test_aramgg_present.Rules.test_a_win_rate_in_an_unknown_or_undeclared_population_is_withheld_and_the_listing_still_boards
 TEST-ID ok test_aramgg_present.Rules.test_an_exact_tie_is_ordered_by_augment_id
 TEST-ID ok test_aramgg_present.Rules.test_every_source_row_is_on_a_board_or_excluded_once_by_its_first_reason
@@ -2934,13 +2940,13 @@ TEST-ID ok test_verify_patch_publish.VerifyPatchPublishTests.test_unmeasured_pat
 CLOCK-SHIFT 3650 python exit 0
 @@ section shift-3650-model-pytest
 ..........................                                               [100%]
-26 passed in 3.03s
+26 passed in 2.97s
 CLOCK-SHIFT 3650 model-pytest exit 0
 @@ section shift-3650-vitest
 
  RUN  v4.1.5 /Users/jason/Desktop/mayhem-oracle-worktrees/wasfun-aramgg-model-c
 
-································································································································stderr | src/lib/__tests__/pick-screen.test.ts > the Pick screen as rendered > every card on the grid carries a letter, as text
+·····································································································································stderr | src/lib/__tests__/pick-screen.test.ts > the Pick screen as rendered > every card on the grid carries a letter, as text
 IntlError: ENVIRONMENT_FALLBACK: There is no `timeZone` configured, this can lead to markup mismatches caused by environment differences. Consider adding a global default: https://next-intl.dev/docs/configuration#time-zone
     at useTranslationsImpl (file:///Users/jason/Desktop/mayhem-oracle-worktrees/wasfun-aramgg-model-c/node_modules/use-intl/dist/esm/development/react.js:86:13)
     at useTranslations (file:///Users/jason/Desktop/mayhem-oracle-worktrees/wasfun-aramgg-model-c/node_modules/use-intl/dist/esm/development/react.js:118:10)
@@ -2956,7 +2962,7 @@ IntlError: ENVIRONMENT_FALLBACK: There is no `timeZone` configured, this can lea
   originalMessage: 'There is no `timeZone` configured, this can lead to markup mismatches caused by environment differences. Consider adding a global default: https://next-intl.dev/docs/configuration#time-zone'
 }
 
-······································stderr | src/lib/__tests__/phase4-member.test.ts > members only, flags off by default, no prompt on Pick > This game shows for members with the flag on, and for nobody else
+·······································································································stderr | src/lib/__tests__/phase4-member.test.ts > members only, flags off by default, no prompt on Pick > This game shows for members with the flag on, and for nobody else
 IntlError: ENVIRONMENT_FALLBACK: There is no `timeZone` configured, this can lead to markup mismatches caused by environment differences. Consider adding a global default: https://next-intl.dev/docs/configuration#time-zone
     at useTranslationsImpl (file:///Users/jason/Desktop/mayhem-oracle-worktrees/wasfun-aramgg-model-c/node_modules/use-intl/dist/esm/development/react.js:86:13)
     at useTranslations (file:///Users/jason/Desktop/mayhem-oracle-worktrees/wasfun-aramgg-model-c/node_modules/use-intl/dist/esm/development/react.js:118:10)
@@ -2972,17 +2978,17 @@ IntlError: ENVIRONMENT_FALLBACK: There is no `timeZone` configured, this can lea
   originalMessage: 'There is no `timeZone` configured, this can lead to markup mismatches caused by environment differences. Consider adding a global default: https://next-intl.dev/docs/configuration#time-zone'
 }
 
-··········································································································································································································································································································································································································································································································································································stdout | src/lib/__tests__/score-pack.test.ts > score pack over the current feeds > full pool: every graded augment of a rarity is on every champion's grid, unless the game can't offer it to that champion
+····································································································································································································································································································································································································································································································stdout | src/lib/__tests__/score-pack.test.ts > score pack over the current feeds > full pool: every graded augment of a rarity is on every champion's grid, unless the game can't offer it to that champion
 offer-rule exclusions (champion × augment): 922 { 'attack-type-or-mana': 438, 'mana-tag': 25, 'ability-unusable': 459 }
 
 ··································
 
  Test Files  92 passed (92)
       Tests  754 passed (754)
-   Start at  05:00:37
-   Duration  22.17s (transform 7.39s, setup 0ms, import 10.86s, tests 42.97s, environment 7ms)
+   Start at  09:29:22
+   Duration  21.75s (transform 6.55s, setup 0ms, import 10.31s, tests 41.98s, environment 7ms)
 
-JSON report written to /var/folders/1r/t0fvbc354033xqcj2lk9cwx40000gn/T/tmp.XOMdT32Eh2
+JSON report written to /var/folders/1r/t0fvbc354033xqcj2lk9cwx40000gn/T/tmp.Ez0vIkySfM
 TEST-ID passed overlay/src/calibration.test.ts > overlay calibration > converts physical calibration bounds to logical CSS pixels using scale factor
 TEST-ID passed overlay/src/calibration.test.ts > overlay calibration > falls back to the monitor when the League window is unavailable
 TEST-ID passed overlay/src/calibration.test.ts > overlay calibration > positions rendered badges in logical CSS pixels from normalized anchors

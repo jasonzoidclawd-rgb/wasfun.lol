@@ -3,7 +3,7 @@ rev: 7d14de3e54fd75a42af5b2ed5f6f71c6d97eac93
 dir: /private/tmp/claude-501/-Users-jason/6ee4aa8f-86d6-4ab8-8dc4-5fdfca3d2cb3/scratchpad/main-base
 cmd: cd scripts && /private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/venv311/bin/python -B /Users/jason/Desktop/mayhem-oracle-worktrees/wasfun-aramgg-model-c/docs/reviews/2026-10-05-aramgg-model-c-clean/gates/unittest_ids.py --discover 'test_*.py'
 sandbox: (version 1)(allow default)(deny network*)(allow network-bind (local ip "localhost:*"))(allow network-inbound (local ip "localhost:*"))(allow network-outbound (remote ip "localhost:*"))
-started: 2026-10-05 04:50:45 +0800 Asia/Taipei
+started: 2026-10-05 09:19:39 +0800 Asia/Taipei
 env ARAMGG_DATA_API_KEY: absent
 env WASFUN_ARAMGG_LANE: absent
 ---
@@ -320,7 +320,7 @@ test_the_label_fallback_path_still_qualifies (test_patch_event_projection.WholeP
 test_grammar (test_patch_version.PatchVersion.test_grammar) ... ok
 test_order_and_release_line (test_patch_version.PatchVersion.test_order_and_release_line) ... ok
 test_subsystems_share_it (test_patch_version.PatchVersion.test_subsystems_share_it) ... ok
-test_typescript_twin_agrees (test_patch_version.PatchVersion.test_typescript_twin_agrees) ... skipped 'tsx unavailable: npm error npx canceled due to missing packages and no YES option: ["tsx@4.23.15"]\nnpm error A complete log of this run can be found in: /Users/jason/.npm/_logs/2026-10-04T20_50_57_769Z-debug-0.log\n'
+test_typescript_twin_agrees (test_patch_version.PatchVersion.test_typescript_twin_agrees) ... skipped 'tsx unavailable: npm error npx canceled due to missing packages and no YES option: ["tsx@4.23.15"]\nnpm error A complete log of this run can be found in: /Users/jason/.npm/_logs/2026-10-05T01_19_52_021Z-debug-0.log\n'
 test_exit_before_completion_is_recorded_as_failed (test_pipeline_status_finalization.PipelineStatusFinalizationTests.test_exit_before_completion_is_recorded_as_failed)
 A required gate failing after an optimistic write must not leave 'ok'. ... ok
 test_final_status_write_happens_after_every_required_gate (test_pipeline_status_finalization.PipelineStatusFinalizationTests.test_final_status_write_happens_after_every_required_gate) ... ok
@@ -510,7 +510,7 @@ A zeroed summary without a diff presents "unchecked" as "unchanged". ... ok
 test_unmeasured_patch_without_a_summary_publishes_cleanly (test_verify_patch_publish.VerifyPatchPublishTests.test_unmeasured_patch_without_a_summary_publishes_cleanly) ... ok
 
 ----------------------------------------------------------------------
-Ran 452 tests in 86.095s
+Ran 452 tests in 85.975s
 
 OK (skipped=1)
 ARAMGG lane skipped: developer contract not confirmed (ARAMGG developer contract is not implementation-ready; unconfirmed: base_url, auth_location, auth_name, auth_value_format, rate_limit_requests, rate_limit_window_seconds, rate_limit_scope, burst_limit, max_concurrency, retry_after_header, rate_limit_429_behavior, credit_failure_charging_semantics, s)

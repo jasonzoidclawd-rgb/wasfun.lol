@@ -98,8 +98,9 @@ None of the three is committed, and nothing in production runs the compiler yet.
 - `repo/docs/reviews/2026-10-05-aramgg-model-c-clean/gates/`: the repository gates. `gates.json` and `logs/` hold
   every gate's log, hash, exit and commit, at the head and at `main`'s merge base. They include the clock-shift,
   patch-parity, lane fail-closed and evidence-scan gates.
-- `negative-controls/`: the verifier's runs on tampered inputs, and on Model A's compiler, which it must reject. The
-  summary is `repo/docs/reviews/2026-10-05-aramgg-model-c-clean/negative-controls/summary.json`.
+- `negative-controls/`: the verifier's runs on tampered inputs, and on two earlier compilers (Model A's, and this
+  branch's own before its tier fix), which it must reject. The summary is
+  `repo/docs/reviews/2026-10-05-aramgg-model-c-clean/negative-controls/summary.json`.
 - `determinism/` (in the repo's review directory): fresh compiles across interpreters, hash seeds, input orders and
   output directories.
 - `analysis/` (in the repo's review directory): the censoring analysis, the three models compared, and an independent

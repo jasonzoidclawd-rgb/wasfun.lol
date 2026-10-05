@@ -1,9 +1,9 @@
 gate: head:tsc
-rev: ebcea0c3c27b9d7a615f1b74f0b3eeee7cfc99f2
+rev: ce6d4487371eec10dd2045d3ed7a819d1e58e093
 dir: /Users/jason/Desktop/mayhem-oracle-worktrees/wasfun-aramgg-model-c
 cmd: ./node_modules/.bin/tsc --noEmit -p tsconfig.json
 sandbox: (version 1)(allow default)(deny network*)(allow network-bind (local ip "localhost:*"))(allow network-inbound (local ip "localhost:*"))(allow network-outbound (remote ip "localhost:*"))
-started: 2026-10-05 04:54:01 +0800 Asia/Taipei
+started: 2026-10-05 09:22:55 +0800 Asia/Taipei
 env ARAMGG_DATA_API_KEY: absent
 env WASFUN_ARAMGG_LANE: absent
 ---
@@ -45,4 +45,4 @@ src/lib/bigquery/calibration-schema-cli.test.ts(101,7): error TS2322: Type 'Mock
 src/lib/bigquery/calibration-schema-cli.test.ts(107,19): error TS2339: Property 'provisioning' does not exist on type 'SchemaCliSummary'.
   Property 'provisioning' does not exist on type 'ValidateSummary'.
 ---
-exit 2
+exit 1

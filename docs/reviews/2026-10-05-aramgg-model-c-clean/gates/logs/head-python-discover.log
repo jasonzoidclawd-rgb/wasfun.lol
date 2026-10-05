@@ -1,9 +1,9 @@
 gate: head:python-discover
-rev: ebcea0c3c27b9d7a615f1b74f0b3eeee7cfc99f2
+rev: ce6d4487371eec10dd2045d3ed7a819d1e58e093
 dir: /Users/jason/Desktop/mayhem-oracle-worktrees/wasfun-aramgg-model-c
 cmd: cd scripts && /private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/venv311/bin/python -B /Users/jason/Desktop/mayhem-oracle-worktrees/wasfun-aramgg-model-c/docs/reviews/2026-10-05-aramgg-model-c-clean/gates/unittest_ids.py --discover 'test_*.py'
 sandbox: (version 1)(allow default)(deny network*)(allow network-bind (local ip "localhost:*"))(allow network-inbound (local ip "localhost:*"))(allow network-outbound (remote ip "localhost:*"))
-started: 2026-10-05 04:52:35 +0800 Asia/Taipei
+started: 2026-10-05 09:21:29 +0800 Asia/Taipei
 env ARAMGG_DATA_API_KEY: absent
 env WASFUN_ARAMGG_LANE: absent
 ---
@@ -108,6 +108,8 @@ test_a_feed_champion_that_is_another_champions_identity_is_unavailable (test_ara
 test_a_future_champion_has_three_empty_groups_and_no_evidence (test_aramgg_present.Roster.test_a_future_champion_has_three_empty_groups_and_no_evidence) ... ok
 test_a_new_champion_in_roster_and_feed_is_graded_without_a_code_change (test_aramgg_present.Roster.test_a_new_champion_in_roster_and_feed_is_graded_without_a_code_change) ... ok
 test_a_population_is_known_only_when_the_provider_documents_it_and_the_feed_declares_it (test_aramgg_present.Rules.test_a_population_is_known_only_when_the_provider_documents_it_and_the_feed_declares_it) ... ok
+test_a_weaker_tier_never_stands_above_a_stronger_one_whatever_the_ranks (test_aramgg_present.Rules.test_a_weaker_tier_never_stands_above_a_stronger_one_whatever_the_ranks)
+Ranks that contradict the tiers (a stronger-tier row and a weaker-tier row of one column exchange ranks) move ... ok
 test_a_win_rate_in_an_unknown_or_undeclared_population_is_withheld_and_the_listing_still_boards (test_aramgg_present.Rules.test_a_win_rate_in_an_unknown_or_undeclared_population_is_withheld_and_the_listing_still_boards) ... ok
 test_an_exact_tie_is_ordered_by_augment_id (test_aramgg_present.Rules.test_an_exact_tie_is_ordered_by_augment_id) ... ok
 test_every_source_row_is_on_a_board_or_excluded_once_by_its_first_reason (test_aramgg_present.Rules.test_every_source_row_is_on_a_board_or_excluded_once_by_its_first_reason) ... ok
@@ -360,7 +362,7 @@ test_grammar (test_patch_version.PatchVersion.test_grammar) ... ok
 test_order_and_release_line (test_patch_version.PatchVersion.test_order_and_release_line) ... ok
 test_shared_fixture (test_patch_version.PatchVersion.test_shared_fixture) ... ok
 test_subsystems_share_it (test_patch_version.PatchVersion.test_subsystems_share_it) ... ok
-test_typescript_twin_agrees (test_patch_version.PatchVersion.test_typescript_twin_agrees) ... skipped 'tsx unavailable: npm error npx canceled due to missing packages and no YES option: ["tsx@4.23.15"]\nnpm error A complete log of this run can be found in: /Users/jason/.npm/_logs/2026-10-04T20_52_48_884Z-debug-0.log\n'
+test_typescript_twin_agrees (test_patch_version.PatchVersion.test_typescript_twin_agrees) ... skipped 'tsx unavailable: npm error npx canceled due to missing packages and no YES option: ["tsx@4.23.15"]\nnpm error A complete log of this run can be found in: /Users/jason/.npm/_logs/2026-10-05T01_21_42_586Z-debug-0.log\n'
 test_exit_before_completion_is_recorded_as_failed (test_pipeline_status_finalization.PipelineStatusFinalizationTests.test_exit_before_completion_is_recorded_as_failed)
 A required gate failing after an optimistic write must not leave 'ok'. ... ok
 test_final_status_write_happens_after_every_required_gate (test_pipeline_status_finalization.PipelineStatusFinalizationTests.test_final_status_write_happens_after_every_required_gate) ... ok
@@ -550,7 +552,7 @@ A zeroed summary without a diff presents "unchecked" as "unchanged". ... ok
 test_unmeasured_patch_without_a_summary_publishes_cleanly (test_verify_patch_publish.VerifyPatchPublishTests.test_unmeasured_patch_without_a_summary_publishes_cleanly) ... ok
 
 ----------------------------------------------------------------------
-Ran 492 tests in 85.429s
+Ran 493 tests in 85.529s
 
 OK (skipped=1)
 ARAMGG lane skipped: developer contract not confirmed (ARAMGG developer contract is not implementation-ready; unconfirmed: base_url, auth_location, auth_name, auth_value_format, rate_limit_requests, rate_limit_window_seconds, rate_limit_scope, burst_limit, max_concurrency, retry_after_header, rate_limit_429_behavior, credit_failure_charging_semantics, s)
@@ -659,6 +661,7 @@ TEST-ID ok test_aramgg_present.Roster.test_a_feed_champion_that_is_another_champ
 TEST-ID ok test_aramgg_present.Roster.test_a_future_champion_has_three_empty_groups_and_no_evidence
 TEST-ID ok test_aramgg_present.Roster.test_a_new_champion_in_roster_and_feed_is_graded_without_a_code_change
 TEST-ID ok test_aramgg_present.Rules.test_a_population_is_known_only_when_the_provider_documents_it_and_the_feed_declares_it
+TEST-ID ok test_aramgg_present.Rules.test_a_weaker_tier_never_stands_above_a_stronger_one_whatever_the_ranks
 TEST-ID ok test_aramgg_present.Rules.test_a_win_rate_in_an_unknown_or_undeclared_population_is_withheld_and_the_listing_still_boards
 TEST-ID ok test_aramgg_present.Rules.test_an_exact_tie_is_ordered_by_augment_id
 TEST-ID ok test_aramgg_present.Rules.test_every_source_row_is_on_a_board_or_excluded_once_by_its_first_reason
