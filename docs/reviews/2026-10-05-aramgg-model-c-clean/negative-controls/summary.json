@@ -1,5 +1,5 @@
 {
- "head": "ebcea0c3c27b9d7a615f1b74f0b3eeee7cfc99f2",
+ "head": "d66fcb4e60101574b935678e4be04b4db2960d7a",
  "gates": "docs/reviews/2026-10-05-aramgg-model-c-clean/gates/gates.json",
  "controls": {
   "nc1-free-grade-swap": {
@@ -52,9 +52,10 @@
     "27 source-counts": "PASS",
     "28 refusals": "PASS",
     "29 current-catalog": "PASS",
-    "30 censoring-is-evidence-only": "PASS"
+    "30 censoring-is-evidence-only": "PASS",
+    "31 tier-boundary": "PASS"
    },
-   "fullVerdictSha256": "ac649c5d15ade62ae86475bb70f33621651bf39f0f144387e129d01620cda73c",
+   "fullVerdictSha256": "75a72294f977cb4cc44a0fdcc241bf7da4d30a3cd94363d34bab939a47117e44",
    "fullVerdict": "kept off the repository (it names rows)"
   },
   "nc2-free-rate-injected": {
@@ -109,9 +110,10 @@
     "27 source-counts": "PASS",
     "28 refusals": "PASS",
     "29 current-catalog": "PASS",
-    "30 censoring-is-evidence-only": "PASS"
+    "30 censoring-is-evidence-only": "PASS",
+    "31 tier-boundary": "PASS"
    },
-   "fullVerdictSha256": "47069e3e498ee5b355af9609c4e2f5a5bc7b3e4eaaf38f2680a845855741806b",
+   "fullVerdictSha256": "c7b3d6e1b2e421fd24dd6e6d9f34c831dce321517c5ac4d2b956878fd60d706d",
    "fullVerdict": "kept off the repository (it names rows)"
   },
   "nc3-member-wins-plus-one": {
@@ -126,7 +128,8 @@
     10,
     21,
     23,
-    30
+    30,
+    31
    ],
    "expectedAtLeast": [
     10,
@@ -164,9 +167,10 @@
     "27 source-counts": "PASS",
     "28 refusals": "PASS",
     "29 current-catalog": "PASS",
-    "30 censoring-is-evidence-only": "FAIL"
+    "30 censoring-is-evidence-only": "FAIL",
+    "31 tier-boundary": "FAIL"
    },
-   "fullVerdictSha256": "180e6a5ed67f7cc34ce4464ebab1ced4361a492d7708059e3ae1e505a37cb01d",
+   "fullVerdictSha256": "0c01f9d01f64054f2782a6ae9abf3d56860e2f03117528c5ad16db78956b3e05",
    "fullVerdict": "kept off the repository (it names rows)"
   },
   "nc4-candidate-one-byte": {
@@ -213,9 +217,10 @@
     "27 source-counts": "PASS",
     "28 refusals": "PASS",
     "29 current-catalog": "PASS",
-    "30 censoring-is-evidence-only": "PASS"
+    "30 censoring-is-evidence-only": "PASS",
+    "31 tier-boundary": "PASS"
    },
-   "fullVerdictSha256": "161ed47afd5f917510d42a698414b3ed375104d97edf815f73671ea770c1df8d",
+   "fullVerdictSha256": "90f0ab846b3585b0000d8f850bf8912f124f84324dc2e56d0f99637b8ceb6598",
    "fullVerdict": "kept off the repository (it names rows)"
   },
   "nc5-member-population-slip": {
@@ -232,7 +237,8 @@
     16,
     21,
     23,
-    30
+    30,
+    31
    ],
    "expectedAtLeast": [
     10,
@@ -271,13 +277,14 @@
     "27 source-counts": "PASS",
     "28 refusals": "PASS",
     "29 current-catalog": "PASS",
-    "30 censoring-is-evidence-only": "FAIL"
+    "30 censoring-is-evidence-only": "FAIL",
+    "31 tier-boundary": "FAIL"
    },
-   "fullVerdictSha256": "3ad4319f779de9196a8986c43aa0dd98ccba27c396c8f84ad4cbd2dfefe41dd7",
+   "fullVerdictSha256": "3adec94de15a138c661a86de09abf0794818b00d9fd7323c8e3536c7bacf8934",
    "fullVerdict": "kept off the repository (it names rows)"
   },
   "nc6-v1-measured-only-compiler": {
-   "tamper": "the verifier at ebcea0c run in a checkout of 88cfb95, the first data-ready review's compiler (measured-only: a listed row whose champion WR is not published is left off the board), over that compiler's own artifacts of this candidate with main's catalog and roster",
+   "tamper": "the verifier at d66fcb4 run in a checkout of 88cfb95, the first data-ready review's compiler (measured-only: a listed row whose champion WR is not published is left off the board), over that compiler's own artifacts of this candidate with main's catalog and roster",
    "filesChanged": [],
    "verdict": "FAIL",
    "exit": 1,
@@ -298,7 +305,8 @@
     24,
     25,
     26,
-    30
+    30,
+    31
    ],
    "expectedAtLeast": [
     20,
@@ -337,9 +345,10 @@
     "27 source-counts": "PASS",
     "28 refusals": "PASS",
     "29 current-catalog": "PASS",
-    "30 censoring-is-evidence-only": "FAIL"
+    "30 censoring-is-evidence-only": "FAIL",
+    "31 tier-boundary": "FAIL"
    },
-   "fullVerdictSha256": "e6b7ba18489ae363879042219355ce9b22b844adf5aba3adcc0bd9180d9c9a67",
+   "fullVerdictSha256": "142dea35260bb58311fa5b53266d10fdc2758e4188969cd3eeaffb87f69e8d01",
    "fullVerdict": "kept off the repository (it names rows)",
    "sideBySide": {
     "champion": "aatrox",
@@ -426,7 +435,8 @@
     21,
     22,
     23,
-    30
+    30,
+    31
    ],
    "expectedAtLeast": [
     20,
@@ -465,9 +475,10 @@
     "27 source-counts": "PASS",
     "28 refusals": "PASS",
     "29 current-catalog": "PASS",
-    "30 censoring-is-evidence-only": "FAIL"
+    "30 censoring-is-evidence-only": "FAIL",
+    "31 tier-boundary": "FAIL"
    },
-   "fullVerdictSha256": "de2033bd6e30b448780075f2bbee4cbdc0013048a4881ee5496b0343f8e8d9fb",
+   "fullVerdictSha256": "ec71f459dbb18c587048ea3b8cf957dc2ef1569660329c91a7da52cedd2c70df",
    "fullVerdict": "kept off the repository (it names rows)"
   },
   "nc8-censored-row-sunk": {
@@ -483,7 +494,8 @@
     10,
     20,
     21,
-    23
+    23,
+    31
    ],
    "expectedAtLeast": [
     20,
@@ -521,9 +533,10 @@
     "27 source-counts": "PASS",
     "28 refusals": "PASS",
     "29 current-catalog": "PASS",
-    "30 censoring-is-evidence-only": "PASS"
+    "30 censoring-is-evidence-only": "PASS",
+    "31 tier-boundary": "FAIL"
    },
-   "fullVerdictSha256": "7dedbfb58cb8cdb42c310bbc9a8505e85286e16b90bfe4e4cd634ce3ce07a46f",
+   "fullVerdictSha256": "764a8eddb246096902c27bcae8e471a910da9ec44b5d42bebb873733a0702d29",
    "fullVerdict": "kept off the repository (it names rows)"
   },
   "nc9-censored-row-invented-rate": {
@@ -538,7 +551,8 @@
     10,
     15,
     21,
-    23
+    23,
+    31
    ],
    "expectedAtLeast": [
     10,
@@ -576,9 +590,10 @@
     "27 source-counts": "PASS",
     "28 refusals": "PASS",
     "29 current-catalog": "PASS",
-    "30 censoring-is-evidence-only": "PASS"
+    "30 censoring-is-evidence-only": "PASS",
+    "31 tier-boundary": "FAIL"
    },
-   "fullVerdictSha256": "0eca11d2aed03be62ef85902ff83e7f6b5c9730c03cf35f8e0a9f4c7d105bd46",
+   "fullVerdictSha256": "e99db908e26965be6ac32f2dbecd4efc7958bd9fd0b1c1a291b0c8600f11ee98",
    "fullVerdict": "kept off the repository (it names rows)"
   },
   "nc10-censored-row-global-rate": {
@@ -596,7 +611,8 @@
     15,
     16,
     21,
-    23
+    23,
+    31
    ],
    "expectedAtLeast": [
     10,
@@ -634,9 +650,10 @@
     "27 source-counts": "PASS",
     "28 refusals": "PASS",
     "29 current-catalog": "PASS",
-    "30 censoring-is-evidence-only": "PASS"
+    "30 censoring-is-evidence-only": "PASS",
+    "31 tier-boundary": "FAIL"
    },
-   "fullVerdictSha256": "55ad06e5760e7be71ed93bc1f046e2ee6f1ae583cec9045d46be7fe42eea8276",
+   "fullVerdictSha256": "71eebe711d2c069d8ed0a3e77c50a88230aa1440f9f33db9b48d1a2794e0c0d2",
    "fullVerdict": "kept off the repository (it names rows)"
   },
   "nc11-censored-row-other-champion-rate": {
@@ -651,7 +668,8 @@
     10,
     15,
     21,
-    23
+    23,
+    31
    ],
    "expectedAtLeast": [
     10,
@@ -689,9 +707,10 @@
     "27 source-counts": "PASS",
     "28 refusals": "PASS",
     "29 current-catalog": "PASS",
-    "30 censoring-is-evidence-only": "PASS"
+    "30 censoring-is-evidence-only": "PASS",
+    "31 tier-boundary": "FAIL"
    },
-   "fullVerdictSha256": "e5a88e0be5d4fd71b0360850ac9264e2f30052562d4d77e035da0bef58779e32",
+   "fullVerdictSha256": "b669ae15de0ffa9ba9e2eec1854ae84a88d8e0055297cf5a5bcd381a716459b4",
    "fullVerdict": "kept off the repository (it names rows)"
   },
   "nc12-censored-row-graded-na": {
@@ -748,9 +767,10 @@
     "27 source-counts": "PASS",
     "28 refusals": "PASS",
     "29 current-catalog": "PASS",
-    "30 censoring-is-evidence-only": "PASS"
+    "30 censoring-is-evidence-only": "PASS",
+    "31 tier-boundary": "PASS"
    },
-   "fullVerdictSha256": "42930d595ada99d4113b25e821858761c0810d5349d96b55a0911c8844dbc524",
+   "fullVerdictSha256": "d589ea67b86fd680d9a9af14aa4bb07084a859732cf5276905d3d403cb7ee7af",
    "fullVerdict": "kept off the repository (it names rows)"
   },
   "nc13-unlisted-augment-added": {
@@ -774,7 +794,8 @@
     21,
     22,
     23,
-    30
+    30,
+    31
    ],
    "expectedAtLeast": [
     10,
@@ -814,9 +835,10 @@
     "27 source-counts": "PASS",
     "28 refusals": "PASS",
     "29 current-catalog": "PASS",
-    "30 censoring-is-evidence-only": "FAIL"
+    "30 censoring-is-evidence-only": "FAIL",
+    "31 tier-boundary": "FAIL"
    },
-   "fullVerdictSha256": "b8fe90364eeafcc2f3124799a7787d85afc50076b01a026216d37be81a445cca",
+   "fullVerdictSha256": "7439c1a6aeb6503a8f2c9e0b4cc3b63a1985b6c88852a9c262814b8da371c440",
    "fullVerdict": "kept off the repository (it names rows)"
   },
   "nc14-malformed-patch-accepted": {
@@ -831,7 +853,8 @@
     10,
     15,
     21,
-    23
+    23,
+    31
    ],
    "expectedAtLeast": [
     10,
@@ -869,9 +892,10 @@
     "27 source-counts": "PASS",
     "28 refusals": "PASS",
     "29 current-catalog": "PASS",
-    "30 censoring-is-evidence-only": "PASS"
+    "30 censoring-is-evidence-only": "PASS",
+    "31 tier-boundary": "FAIL"
    },
-   "fullVerdictSha256": "78e158c29ba76836b6fc049c6bfc66ed3905e0192aa0dd71b1df8b7e09dbf5e6",
+   "fullVerdictSha256": "d40e2428e91ef65bd93b4af9bff0e69ab6ea4912b6ba0e90df86bd927a2124db",
    "fullVerdict": "kept off the repository (it names rows)"
   },
   "nc15-off-patch-rate-accepted": {
@@ -886,7 +910,8 @@
     10,
     15,
     21,
-    23
+    23,
+    31
    ],
    "expectedAtLeast": [
     10,
@@ -924,9 +949,10 @@
     "27 source-counts": "PASS",
     "28 refusals": "PASS",
     "29 current-catalog": "PASS",
-    "30 censoring-is-evidence-only": "PASS"
+    "30 censoring-is-evidence-only": "PASS",
+    "31 tier-boundary": "FAIL"
    },
-   "fullVerdictSha256": "e487ebd7d49df0905e214b79c294a209df2ffb9ff4939a0be1f871084422cc24",
+   "fullVerdictSha256": "7ecb572476a052b32fdb85884526311b1c478d47c850b8ede840cfd365a85208",
    "fullVerdict": "kept off the repository (it names rows)"
   },
   "nc16-posterior-crosses-tier": {
@@ -942,12 +968,14 @@
     10,
     20,
     21,
-    23
+    23,
+    31
    ],
    "expectedAtLeast": [
     20,
     21,
-    23
+    23,
+    31
    ],
    "caught": true,
    "checks": {
@@ -980,9 +1008,10 @@
     "27 source-counts": "PASS",
     "28 refusals": "PASS",
     "29 current-catalog": "PASS",
-    "30 censoring-is-evidence-only": "PASS"
+    "30 censoring-is-evidence-only": "PASS",
+    "31 tier-boundary": "FAIL"
    },
-   "fullVerdictSha256": "39b15b0ef5a387b91a76260d03acdfa1536a205c87851b3829ccb1b47a1a1700",
+   "fullVerdictSha256": "9f927dba7976639c2f3db66d04aa05d6981908f89541f9200c6018207377a48d",
    "fullVerdict": "kept off the repository (it names rows)"
   },
   "nc17-provider-rank-swapped": {
@@ -1036,9 +1065,10 @@
     "27 source-counts": "PASS",
     "28 refusals": "PASS",
     "29 current-catalog": "PASS",
-    "30 censoring-is-evidence-only": "PASS"
+    "30 censoring-is-evidence-only": "PASS",
+    "31 tier-boundary": "PASS"
    },
-   "fullVerdictSha256": "39b15b0ef5a387b91a76260d03acdfa1536a205c87851b3829ccb1b47a1a1700",
+   "fullVerdictSha256": "00e45e4c275561be8b976f4c7130af80b26cda3c64c759f239a9628feba5527a",
    "fullVerdict": "kept off the repository (it names rows)"
   },
   "nc18-candidate-source-tier": {
@@ -1048,11 +1078,17 @@
    "exit": 1,
    "failedChecks": [
     1,
-    23
+    5,
+    20,
+    21,
+    23,
+    31
    ],
    "expectedAtLeast": [
     1,
-    23
+    20,
+    23,
+    31
    ],
    "caught": true,
    "checks": {
@@ -1060,7 +1096,7 @@
     "2 no-network": "PASS",
     "3 no-key-or-lane": "PASS",
     "4 every-active-champion": "PASS",
-    "5 future-champion": "PASS",
+    "5 future-champion": "FAIL",
     "6 three-rarity-groups": "PASS",
     "7 grade-vocabulary": "PASS",
     "8 no-d-grade": "PASS",
@@ -1075,8 +1111,8 @@
     "17 no-malformed-patch": "PASS",
     "18 no-duplicate-identity": "PASS",
     "19 determinism": "PASS",
-    "20 reference-parity": "PASS",
-    "21 every-champion-passes": "PASS",
+    "20 reference-parity": "FAIL",
+    "21 every-champion-passes": "FAIL",
     "22 exclusions-reconcile": "PASS",
     "23 no-hand-edit": "FAIL",
     "24 public-internal-boundary": "PASS",
@@ -1085,9 +1121,10 @@
     "27 source-counts": "PASS",
     "28 refusals": "PASS",
     "29 current-catalog": "PASS",
-    "30 censoring-is-evidence-only": "PASS"
+    "30 censoring-is-evidence-only": "PASS",
+    "31 tier-boundary": "FAIL"
    },
-   "fullVerdictSha256": "dbc523043108347485c99562d86550b452550f916e3393a427502c8ed4353da7",
+   "fullVerdictSha256": "a71bdab59ccc540b535992ed23ab19400d467fc31d329568e18e6a30656f36b2",
    "fullVerdict": "kept off the repository (it names rows)"
   },
   "nc19-catalog-rarity": {
@@ -1111,7 +1148,8 @@
     22,
     23,
     29,
-    30
+    30,
+    31
    ],
    "expectedAtLeast": [
     21,
@@ -1149,12 +1187,63 @@
     "27 source-counts": "PASS",
     "28 refusals": "PASS",
     "29 current-catalog": "FAIL",
-    "30 censoring-is-evidence-only": "FAIL"
+    "30 censoring-is-evidence-only": "FAIL",
+    "31 tier-boundary": "FAIL"
    },
-   "fullVerdictSha256": "3a71658a3ae6bf6c0cd86d773b1db343be1e030299160c67aceccc0ed0eb9dc5",
+   "fullVerdictSha256": "69e939bae3574353fa35dc55df7fc2bc6bf0fa418cd26db88bb4a35cd0f09153",
+   "fullVerdict": "kept off the repository (it names rows)"
+  },
+  "nc20-rank-only-compiler": {
+   "tamper": "the verifier at d66fcb4 run in a checkout of 1aba1fc, this branch's compiler before the tier fix (rank alone orders a column, so ranks that contradict the tiers put a weaker tier first), over that compiler's own artifacts of this candidate with main's catalog and roster",
+   "filesChanged": [],
+   "verdict": "FAIL",
+   "exit": 1,
+   "failedChecks": [
+    23,
+    26,
+    31
+   ],
+   "expectedAtLeast": [
+    31
+   ],
+   "caught": true,
+   "checks": {
+    "1 source-hash": "PASS",
+    "2 no-network": "PASS",
+    "3 no-key-or-lane": "PASS",
+    "4 every-active-champion": "PASS",
+    "5 future-champion": "PASS",
+    "6 three-rarity-groups": "PASS",
+    "7 grade-vocabulary": "PASS",
+    "8 no-d-grade": "PASS",
+    "9 free-has-no-evidence": "PASS",
+    "10 member-evidence-denominator": "PASS",
+    "11 member-maps-to-free": "PASS",
+    "12 grade-order-identical": "PASS",
+    "13 champion-specific-only": "PASS",
+    "14 no-global-copy": "PASS",
+    "15 no-cross-patch": "PASS",
+    "16 no-unknown-population": "PASS",
+    "17 no-malformed-patch": "PASS",
+    "18 no-duplicate-identity": "PASS",
+    "19 determinism": "PASS",
+    "20 reference-parity": "PASS",
+    "21 every-champion-passes": "PASS",
+    "22 exclusions-reconcile": "PASS",
+    "23 no-hand-edit": "FAIL",
+    "24 public-internal-boundary": "PASS",
+    "25 production-inert": "PASS",
+    "26 repo-gates": "FAIL",
+    "27 source-counts": "PASS",
+    "28 refusals": "PASS",
+    "29 current-catalog": "PASS",
+    "30 censoring-is-evidence-only": "PASS",
+    "31 tier-boundary": "FAIL"
+   },
+   "fullVerdictSha256": "5b4a45936bf55c3773fbe30f3f3d6f6e34b43287b102fa5ea59e5338b0e133aa",
    "fullVerdict": "kept off the repository (it names rows)"
   }
  },
- "caught": 19,
- "of": 19
+ "caught": 20,
+ "of": 20
 }
