@@ -71,7 +71,10 @@ None of the three is committed or read by production on this branch.
 On every champion of the feed `sourceRank` is a permutation of 1..n, `sourceTier` never decreases down the rank, and
 inside a tier Seen never increases down the rank. So the provider's order is tier first, then Seen. In Model C:
 
-- **Tier** is the provider's broad strength grouping (its derivation is not documented): a hard boundary.
+- **Tier** is the provider's broad strength grouping (its derivation is not documented): a hard boundary. The
+  compiler groups every column by tier, stronger first, whatever the ranks, and orders each tier's rows by
+  rank: a listing whose ranks contradicted its tiers would still keep each tier's rows together (verifier
+  check 31).
 - **Inside a tier, measured rows**: the provider's Seen order is replaced by the measured outcome (the posterior).
 - **Inside a tier, censored rows** keep the provider's place. The compiler never reads Seen; Seen reaches the board
   only through the provider's own rank, and only where no outcome exists to replace it. Seen decides no grade or

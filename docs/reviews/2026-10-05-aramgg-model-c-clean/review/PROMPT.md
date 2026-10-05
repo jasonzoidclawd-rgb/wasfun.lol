@@ -93,7 +93,7 @@ champion roster (`repo/public/data/champions.json`, both `main`'s). It writes th
 
 None of the three is committed, and nothing in production runs the compiler yet. The rest of the bundle:
 
-- `verifier/`: the output of `repo/scripts/verify_aramgg_present.py`, a deterministic verifier with 30 checks, on
+- `verifier/`: the output of `repo/scripts/verify_aramgg_present.py`, a deterministic verifier with 31 checks, on
   exactly these artifacts.
 - `repo/docs/reviews/2026-10-05-aramgg-model-c-clean/gates/`: the repository gates. `gates.json` and `logs/` hold
   every gate's log, hash, exit and commit, at the head and at `main`'s merge base. They include the clock-shift,
@@ -139,7 +139,8 @@ Evidence (member only)
 Order and grade
 - `sourceTier` is the hard, broad grouping: stronger tiers first, and no row of a weaker tier is ever above a row of a
   stronger tier.
-- Each board starts in the provider's `sourceRank` order.
+- Inside each tier, the board starts in the provider's `sourceRank` order. The tier groups first whatever the ranks:
+  a listing whose ranks contradict its tiers still puts no row of a weaker tier above a stronger one.
 - Inside one tier, the measured rows are re-sorted among the places that tier's measured rows hold, by the reference
   posterior: leave-one-out lift, close-NPMLE prior, posterior mean (`reference/src-9831921/`). Censored rows keep the
   provider's place. The posterior never moves a row across a tier.
@@ -257,11 +258,14 @@ Give the evidence: files, commands you ran, hashes and counts.
 4. Are unresolved, not-live and conflicting identities excluded? (Requirement: they are. Each excluded row has an
    identity, catalog, availability or listing reason, and the exclusions reconcile with the source count.)
 5. Is `sourceTier` used as the broad ordering truth? (Requirement: it is. On every column, rows are grouped by
-   `sourceTier`, stronger tiers first.)
+   `sourceTier`, stronger tiers first. The compiler enforces this for any listing, whatever its ranks, not only for
+   ranks that happen to agree with the tiers.)
 6. Can the posterior cross `sourceTier`? (Requirement: it cannot. No row of a weaker tier is above a row of a stronger
-   tier on any column, and the posterior only permutes a tier's measured rows among that tier's measured places.)
-7. Is `sourceRank` used appropriately? (Requirement: it is. It places censored rows and fixes each tier's places.
-   Judge from the data what it encodes, including its relation to `sourceTier` and `Seen`.)
+   tier on any column of any listing, and the posterior only permutes a tier's measured rows among that tier's
+   measured places.)
+7. Is `sourceRank` used appropriately? (Requirement: it is. It orders the rows inside each tier: it places censored
+   rows and fixes each tier's places. Judge from the data what it encodes, including its relation to `sourceTier` and
+   `Seen`.)
 8. Is `Seen` never mislabelled as PR? (Requirement: it is never called a pick rate in the code, artifacts, labels or
    documents of this branch. It never decides membership, order or grade, and it is labelled `"Seen"` with its
    population in the member artifact.)

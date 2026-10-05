@@ -60,7 +60,7 @@ are generated from `analysis/analysis.json`; every count is of rows, never a row
    - the evidence scan (no paid-derived value, no secret) and its self-tests;
    - the negative controls (all caught);
    - the determinism matrix;
-   - the deterministic verifier (30 of 30 checks).
+   - the deterministic verifier (31 of 31 checks).
 2. **Frozen bundle.** `review/build_bundle.py` freezes the reviewer bundle off the repository: `git archive` of the head
    plus the paid-derived inputs, which are never published. Its digest is the sha256 of its `MANIFEST.sha256`.
 3. **Reviewer A.** `review/run-review.sh REVIEW_DIR A` runs reviewer A, GPT-6 Astra (`gpt-6-astra`) at reasoning

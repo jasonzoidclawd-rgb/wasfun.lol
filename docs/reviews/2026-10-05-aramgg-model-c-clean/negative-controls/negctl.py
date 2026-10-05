@@ -1,11 +1,13 @@
-"""Negative controls for scripts/verify_aramgg_present.py on the clean Model C branch: tampered inputs and one
-superseded compiler, each of which the verifier must FAIL on at least the checks named beside it. A tamper copies the
+"""Negative controls for scripts/verify_aramgg_present.py on the clean Model C branch: tampered inputs and two
+superseded compilers, each of which the verifier must FAIL on at least the checks named beside it. A tamper copies the
 fresh compile at HEAD (or the candidate, or the catalog), changes one thing, re-serializes with the compiler's own
-dumps() so every other byte stays the same, and runs the verifier with the real gates record. The compiler control
-checks out 88cfb95 (the first data-ready review's measured-only compiler, which drops a listed row whose WR is not
-published) in a temporary worktree, compiles the candidate there with main's catalog and roster, copies this verifier
-and the candidate pin into it and runs it over that compiler's own artifacts, then runs both compilers side by side
-on two-champion mutants and records, per case, what the first champion gets (counts only).
+dumps() so every other byte stays the same, and runs the verifier with the real gates record. A compiler control
+checks out an earlier compiler in a temporary worktree, compiles the candidate there with main's catalog and roster,
+copies this verifier and the candidate pin into it and runs it over that compiler's own artifacts: 88cfb95 (the first
+data-ready review's measured-only compiler, which drops a listed row whose WR is not published), then run side by side
+with HEAD's on two-champion mutants, recording per case what the first champion gets (counts only); and 1aba1fc (this
+branch's compiler before the tier fix, which ordered a column by rank alone: on this candidate its artifacts are
+HEAD's, and only ranks that contradict the tiers tell the two apart).
 
 The full verdicts name rows and their evidence states, so they stay in OUT_DIR (off the repository, with their
 sha256 in the summary); the summary and each control's tamper.json hold check numbers and statuses only. The
@@ -25,6 +27,11 @@ CAND = PRESERVED / "aramgg-data-ready-2026-10-04" / "candidate-r3"
 RUN1 = PRESERVED / "aramgg-model-c-clean" / "artifacts"  # the compile at HEAD over main's catalog and roster
 BUNDLE = "docs/reviews/2026-10-05-aramgg-model-c-clean/"
 V1 = "88cfb954ba4d173db80f08f3ef311f91e3fb0e0c"
+PRE_TIER = "1aba1fcaffd5759d4aa1a25b7dcd7b7ba1eb2523"
+COMPILERS = {V1: "the first data-ready review's compiler (measured-only: a listed row whose champion WR is not published "
+                 "is left off the board)",
+             PRE_TIER: "this branch's compiler before the tier fix (rank alone orders a column, so ranks that contradict "
+                       "the tiers put a weaker tier first)"}
 SANDBOX = "(version 1)(allow default)(deny network*)"
 FREE, EVIDENCE, REPORT = "champion-augment-grades.json", "champion-augment-evidence.json", "presentation-report.json"
 RARITIES = ("prismatic", "gold", "silver")
@@ -305,10 +312,11 @@ CONTROLS = {  # name: (kind, target, change, the checks it must fail at least)
     "nc13-unlisted-augment-added": ("artifacts", None, add_unlisted, {10, 20, 21, 22, 23}),
     "nc14-malformed-patch-accepted": ("artifacts", None, accept_withheld("invalid-patch"), {10, 21, 23}),
     "nc15-off-patch-rate-accepted": ("artifacts", None, accept_withheld("off-patch"), {10, 21, 23}),
-    "nc16-posterior-crosses-tier": ("artifacts", None, cross_tier, {20, 21, 23}),
+    "nc16-posterior-crosses-tier": ("artifacts", None, cross_tier, {20, 21, 23, 31}),
     "nc17-provider-rank-swapped": ("artifacts", None, rank_swap, {20, 21, 23}),
     "nc18-candidate-source-tier": ("candidate", "champion-build-feed.json", tier_tamper, {1, 23}),
     "nc19-catalog-rarity": ("catalog", None, rarity_tamper, {21, 22, 23}),
+    "nc20-rank-only-compiler": ("compiler", PRE_TIER, None, {31}),
 }
 summary = {}
 for name, (kind, target, change, expected) in CONTROLS.items():
@@ -325,8 +333,7 @@ for name, (kind, target, change, expected) in CONTROLS.items():
         arts = d / "artifacts"
         p = compile_with(root, CAND / "champion-build-feed.json", CATALOG, ROSTER, arts, d)
         assert p.returncode == 0, p.stderr
-        what = (f"the verifier at {HEAD[:7]} run in a checkout of {target[:7]}, the first data-ready review's compiler "
-                "(measured-only: a listed row whose champion WR is not published is left off the board), over that "
+        what = (f"the verifier at {HEAD[:7]} run in a checkout of {target[:7]}, {COMPILERS[target]}, over that "
                 "compiler's own artifacts of this candidate with main's catalog and roster")
     elif kind == "artifacts":
         arts = d / "artifacts"
@@ -371,7 +378,7 @@ for name, (kind, target, change, expected) in CONTROLS.items():
                      "failedChecks": sorted(failed), "expectedAtLeast": sorted(expected), "caught": caught,
                      "checks": {f"{c['n']} {c['id']}": c["status"] for c in verdict["checks"]},
                      "fullVerdictSha256": sha(d / "verdict.json"), "fullVerdict": "kept off the repository (it names rows)"}
-    if kind == "compiler":
+    if kind == "compiler" and target == V1:
         summary[name]["sideBySide"] = side_by_side(root, d)
     (d / "tamper.json").write_text(json.dumps(summary[name], indent=1) + "\n")
     print(name, summary[name]["verdict"], "failed", sorted(failed), "expected", sorted(expected), "CAUGHT" if caught else "NOT CAUGHT", flush=True)

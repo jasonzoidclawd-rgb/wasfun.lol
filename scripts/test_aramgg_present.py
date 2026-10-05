@@ -214,6 +214,26 @@ class Rules(unittest.TestCase):
         self.assertLess(gamma.index("P_01"), gamma.index("P_02"))
         self.assertEqual(gamma.index("P_02") - gamma.index("P_01"), 1)
 
+    def test_a_weaker_tier_never_stands_above_a_stronger_one_whatever_the_ranks(self):
+        """Ranks that contradict the tiers (a stronger-tier row and a weaker-tier row of one column exchange ranks) move
+        each row only inside its own tier: rank alone would put the weaker tier first."""
+        feed = fixture("feed.json")
+        alpha = feed["champions"]["alpha"]["augments"]
+        row = lambda aid: next(r for r in alpha if r.get("augmentId") == aid)
+        for a, b in (("P_10", "P_01"), ("S_01", "S_06")):  # tier 1 rank 1 and tier 4 rank 31; tier 2 rank 14 and tier 4 rank 29
+            row(a)["sourceRank"], row(b)["sourceRank"] = row(b)["sourceRank"], row(a)["sourceRank"]
+        free, _, _ = compiled(feed)
+        # every prismatic row is measured: the posterior alone orders each tier, so the board stands as it did
+        self.assertEqual(lettered(free, "alpha", "prismatic"), lettered(compiled()[0], "alpha", "prismatic"))
+        # S_01 is now tier 2's last rank, after the censored S_Rex; S_06 is still tier 4's only row
+        self.assertEqual(lettered(free, "alpha", "silver"),
+                         [["S_Rex", "S"], ["S_01", "S"], ["S_02", "A"], ["S_05", "A"], ["S_03", "B"], ["S_06", "C"]])
+        for c in free["champions"]:
+            tier = {r.get("augmentId"): r.get("sourceTier") for r in feed["champions"].get(c["champion"], {}).get("augments", [])}
+            for rarity, column in ids(free, c["champion"]).items():
+                tiers = [tier[a] for a in column]
+                self.assertEqual(tiers, sorted(tiers), f"{c['champion']} {rarity}")
+
 
 class ListedBoard(unittest.TestCase):
     """The board is what the provider lists for the champion; whether, and how, it has published the champion's win

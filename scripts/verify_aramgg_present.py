@@ -12,10 +12,11 @@ imported and socket made, without the ARAMGG key or lane in the environment, the
 another hash seed; boards, excludes and states the evidence of every source row again with its own code; rebuilds
 every board from the provider's listing and the reference model's posteriors (buildChampionAugmentGrades,
 src/lib/champions/augment-grades.ts at 9831921), whose every posterior it compares bit for bit; mutates the source to
-prove each fail-closed rule and that a missing or unusable outcome changes a row's evidence, never its place on the
-board; proves nothing in production runs the compiler or can reach the provider; scans every file this branch adds to
-main for paid-derived values and secrets (the bundle's gates/evidence-scan/scan.py as HEAD holds it); and reads the
-record of the repository gates (--gates: every log hashed, every test named, main's tests beside the head's).
+prove each fail-closed rule, that a missing or unusable outcome changes a row's evidence, never its place on the
+board, and that ranks contradicting the tiers move no row out of its tier; proves nothing in production runs the
+compiler or can reach the provider; scans every file this branch adds to main for paid-derived values and secrets
+(the bundle's gates/evidence-scan/scan.py as HEAD holds it); and reads the record of the repository gates (--gates:
+every log hashed, every test named, main's tests beside the head's).
 
 The board is what the provider lists for the champion (aramgg_present.py): a row it lists, resolved, unique, live, of
 its catalog rarity, on a known listing population with a positive sourceRank and sourceTier is on the board whether or
@@ -122,7 +123,7 @@ CHECKS = (
     (16, "no-unknown-population"), (17, "no-malformed-patch"), (18, "no-duplicate-identity"), (19, "determinism"),
     (20, "reference-parity"), (21, "every-champion-passes"), (22, "exclusions-reconcile"), (23, "no-hand-edit"),
     (24, "public-internal-boundary"), (25, "production-inert"), (26, "repo-gates"), (27, "source-counts"),
-    (28, "refusals"), (29, "current-catalog"), (30, "censoring-is-evidence-only"),
+    (28, "refusals"), (29, "current-catalog"), (30, "censoring-is-evidence-only"), (31, "tier-boundary"),
 )
 PER_CHAMPION = {4, 5, 6, 7, 9, 10, 11, 12, 13, 15, 16, 17, 18, 20}
 
@@ -454,9 +455,11 @@ class Verifier:
             problems.append(f"{run.name}: control {self.y} changed")
         return problems
 
-    def provider_order(self, slug: str, rarity: str) -> list:
-        """The board's augmentIds in the provider's order: sourceRank ascending, ties by augmentId."""
-        return [r["augmentId"] for r in sorted(self.columns[(slug, rarity)], key=lambda r: (r["sourceRank"], utf16(r["augmentId"])))]
+    def provider_order(self, slug: str, rarity: str, ranks: dict | None = None) -> list:
+        """The board's augmentIds in the provider's order: by sourceTier, stronger first, then sourceRank ascending, ties
+        by augmentId (ranks: augmentId -> a rank in place of the listing's)."""
+        rank = lambda r: (ranks or {}).get(r["augmentId"], r["sourceRank"])
+        return [r["augmentId"] for r in sorted(self.columns[(slug, rarity)], key=lambda r: (r["sourceTier"], rank(r), utf16(r["augmentId"])))]
 
     @staticmethod
     def after(old: str, reason: str) -> str:
@@ -506,11 +509,11 @@ class Verifier:
             return {}
         return {aid: struct.unpack(">d", bytes.fromhex(h))[0] for aid, h in zip(col["ids"], col["post"])}
 
-    def expected_board(self, slug: str, rarity: str, post: dict | None = None) -> list:
+    def expected_board(self, slug: str, rarity: str, post: dict | None = None, ranks: dict | None = None) -> list:
         """The board this verifier builds: the provider's order, then the measured rows of each sourceTier re-sorted
         among the places they hold by posterior mean (post: augmentId -> posterior; the reference's by default), best
-        first, ties by augmentId."""
-        slots = self.provider_order(slug, rarity)
+        first, ties by augmentId (ranks: as in provider_order)."""
+        slots = self.provider_order(slug, rarity, ranks)
         tier = {r["augmentId"]: r["sourceTier"] for r in self.columns[(slug, rarity)]}
         post = self.posteriors_of(slug, rarity) if post is None else post
         order = list(slots)
@@ -1799,6 +1802,69 @@ class Verifier:
             f"with no number; {z}'s {len(published)} censored rows given published rates are the same rows, now measured with exactly those numbers, "
             f"each tier's measured rows re-sorted among their places; each of the {len(boarded)} boarded augments is on exactly the boards of the "
             f"champions whose listing of it is eligible ({len(selective)} selective), and the {absent} unlisted live champion-augment pairs are on none")), evidence
+
+    def check_tier_boundary(self):
+        """sourceTier is a hard boundary, whatever the ranks. On every board the rows stand by sourceTier, stronger first,
+        read from the source rows (not from this verifier's rebuild). Then, in every column of two tiers or more, the
+        strongest tier's first-ranked row and the weakest tier's last-ranked row exchange ranks, so that rank alone would
+        put a weaker tier first; compiled, every champion keeps its status and its rows with their evidence, and every
+        board is this verifier's rebuild with the exchanged ranks, with the grades of its places: no row leaves its tier."""
+        problems, multi, inverted = [], [], 0
+        tier_of = lambda slug, aid: self.source_rows[(slug, aid)][0]["sourceTier"]
+        keys = sorted(self.columns, key=lambda k: (utf16(k[0]), k[1]))
+        for slug, rarity in keys:
+            tiers = [tier_of(slug, r["augmentId"]) for r in self.free_by[slug]["rarities"][rarity]]
+            if tiers != sorted(tiers):
+                inverted += 1
+                problems.append(f"{slug}/{rarity}: a weaker tier above a stronger one")
+            if len({r["sourceTier"] for r in self.columns[(slug, rarity)]}) > 1:
+                multi.append((slug, rarity))
+        exchanged = {}  # (champion, rarity) -> augmentId -> its exchanged rank
+        for key in multi:
+            col = self.columns[key]
+            by_rank = lambda r: (r["sourceRank"], utf16(r["augmentId"]))
+            a = min((r for r in col if r["sourceTier"] == min(x["sourceTier"] for x in col)), key=by_rank)
+            b = max((r for r in col if r["sourceTier"] == max(x["sourceTier"] for x in col)), key=by_rank)
+            exchanged[key] = {a["augmentId"]: b["sourceRank"], b["augmentId"]: a["sourceRank"]}
+
+        def exchange(feed):
+            for (slug, _), ranks in exchanged.items():
+                for r in self.rows_of(feed, slug):
+                    if r.get("augmentId") in ranks:
+                        r["sourceRank"] = ranks[r["augmentId"]]
+        run = self.mutant("ranks-contradict-tiers", list(self.feed["champions"]), exchange)
+        rank_alone, rebuilt = 0, 0
+        if run.code != 0:
+            problems.append(f"ranks-contradict-tiers exit {run.code}: {run.stderr.strip()[:160]}")
+        else:
+            free, private = run.entries()
+            for slug, rarity in keys:
+                ranks = exchanged.get((slug, rarity))
+                if ranks:
+                    want = self.expected_board(slug, rarity, ranks=ranks)
+                    alone = sorted(self.columns[(slug, rarity)], key=lambda r: (ranks.get(r["augmentId"], r["sourceRank"]), utf16(r["augmentId"])))
+                    tiers = [r["sourceTier"] for r in alone]
+                    rank_alone += tiers != sorted(tiers)
+                else:
+                    want = [r["augmentId"] for r in self.free_by[slug]["rarities"][rarity]]
+                got = free[slug]["rarities"][rarity]
+                if [r["augmentId"] for r in got] == want and [r["grade"] for r in got] == [blom(k, len(want)) for k in range(1, len(want) + 1)]:
+                    rebuilt += 1
+                else:
+                    problems.append(f"{slug}/{rarity}: with the ranks exchanged, not each tier's rows in their new rank order with its measured rows re-sorted among their places")
+            bare = lambda rows: {aid: {k: v for k, v in x.items() if k not in ("grade", "order")} for aid, x in rows.items()}
+            for slug in sorted(self.free_by, key=utf16):
+                if free[slug]["status"] != self.free_by[slug]["status"] or bare(private[slug]["rows"]) != bare(self.private_by[slug]["rows"]):
+                    problems.append(f"{slug}: exchanging ranks changed its status, its rows or their evidence")
+            if rank_alone != len(exchanged):
+                problems.append(f"the exchange contradicts the tiers in {rank_alone} of {len(exchanged)} columns")
+        evidence = {"boards": len(keys), "boardsWithAWeakerTierAbove": inverted, "columnsOfTwoTiersOrMore": len(multi),
+                    "columnsExchanged": len(exchanged), "rankAloneWouldPutAWeakerTierFirst": rank_alone, "boardsAsRebuilt": rebuilt}
+        return (FAIL if problems else PASS), ("; ".join(problems[:5]) or (
+            f"on all {len(keys)} boards the rows stand by sourceTier, stronger first (read from the source rows); with the strongest tier's first "
+            f"and the weakest tier's last rank exchanged in each of the {len(exchanged)} columns of two tiers or more (by rank alone a weaker tier "
+            f"would stand first in all {rank_alone}), every champion keeps its status and its rows with their evidence, and all {rebuilt} boards are "
+            f"this verifier's rebuild: each tier's rows in their new rank order, its measured rows re-sorted among their places")), evidence
 
     # ── the run ────────────────────────────────────────────────────────────
     def run_checks(self) -> str:

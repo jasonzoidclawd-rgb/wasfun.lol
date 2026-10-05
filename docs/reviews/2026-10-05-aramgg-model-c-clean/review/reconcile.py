@@ -45,7 +45,7 @@ arts = {k: sha(master / "artifacts" / f) for k, f in (("free", "champion-augment
                                                       ("member", "champion-augment-evidence.json"),
                                                       ("report", "presentation-report.json"))}
 contradictions, blockers, problems, reviewers = [], [], [], {}
-if det["verdict"] != "PASS" or any(c["status"] != "PASS" for c in det["checks"]) or len(det["checks"]) != 30:
+if det["verdict"] != "PASS" or any(c["status"] != "PASS" for c in det["checks"]) or len(det["checks"]) != 31:
     problems.append(f"deterministic verdict {det['verdict']}: {[c['n'] for c in det['checks'] if c['status'] != 'PASS']}")
 if det_run["head"] != bundle["head"] or det_run["exit"] != 0:
     problems.append(f"the bundle's verifier ran at {det_run['head'][:7]} (exit {det_run['exit']}), not the reviewed {bundle['head'][:7]}")

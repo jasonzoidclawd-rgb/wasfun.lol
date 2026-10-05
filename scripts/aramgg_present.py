@@ -32,9 +32,9 @@ decides whether a row is on the board. Per champion and rarity (each row gets th
    unit in its last published place, two places at least, plus 1e-9), its winRatePatch is the feed's patch, its
    winRatePopulation is known (declared for win rates: populations.championAugmentWinRates), and the column's
    measured rows share one population. Otherwise it is censored by the first reason in CENSORED that applies.
-3. Order: the provider's recommendation order, sourceRank ascending (ties by augmentId). Then the measured rows of
-   each sourceTier trade the places they hold, best first by posterior mean (ties by augmentId): a censored row keeps
-   its place and no row leaves its tier's places.
+3. Order: by sourceTier, stronger first, whatever the ranks; inside a tier, the provider's recommendation order,
+   sourceRank ascending (ties by augmentId). Then the measured rows of each sourceTier trade the places they hold, best
+   first by posterior mean (ties by augmentId): a censored row keeps its place and no row leaves its tier's places.
 4. Posterior, over the column's measured rows when there are two or more: leave-one-out lift of each row's WR against
    the other measured rows, weighted by games; the normal prior's location and scale as closeNpmle fits them with one
    pick weight for every row (six rounds of a weighted mean, then a grid search on the scale), and each lift's
@@ -275,10 +275,11 @@ def posteriors(rows: list[dict]) -> list[float]:
 
 
 def board(column: list[dict], measured: list[dict]) -> list[str]:
-    """The column's augmentIds in board order: the provider's (sourceRank, ties by augmentId), then the measured rows
-    of each sourceTier re-sorted best first among the places they hold (posterior mean descending, ties by
-    augmentId). measured: the column's measured rows, sorted by augmentId."""
-    slots = sorted(column, key=lambda r: (r["sourceRank"], utf16(r["augmentId"])))
+    """The column's augmentIds in board order: by sourceTier, stronger first, whatever the ranks, and inside a tier the
+    provider's (sourceRank, ties by augmentId); then the measured rows of each sourceTier re-sorted best first among
+    the places they hold (posterior mean descending, ties by augmentId). measured: the column's measured rows, sorted
+    by augmentId."""
+    slots = sorted(column, key=lambda r: (r["sourceTier"], r["sourceRank"], utf16(r["augmentId"])))
     order = [r["augmentId"] for r in slots]
     if len(measured) < 2:
         return order
