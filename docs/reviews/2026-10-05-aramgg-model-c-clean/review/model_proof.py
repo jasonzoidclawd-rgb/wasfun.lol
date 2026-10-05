@@ -11,10 +11,14 @@ so REVIEWER_DIR/stderr.txt holds codex's telemetry and every websocket message i
 - served: the server's own response objects as received (response.created, response.in_progress, response.completed,
   response.failed, response.incomplete), each naming the model that served it and the reasoning it applied, with
   any server event type or codex warning of a reroute or a fallback, and the server's error events.
+  tungstenite logs every message it receives, the server's keepalive pings too: a ping's payload is a few bytes,
+  logged as text or as "Binary Data<length=N>". A received message that is not a JSON object counts as a ping only
+  when the client's next pong echoes it (the same length, and the same bytes when it is logged as text); any other is
+  unparsed.
 It also keeps the account's usage of its rate-limit windows, as the server reported it first and last in the run.
 The proof holds ("ok") only when every level says MODEL at EFFORT, at least one response completed, every request sent
-is answered by a response object or an error event, codex's own count of completed responses (its telemetry, errors
-excluded) is the trace's, no turn failed and nothing signals a reroute or a fallback.
+is answered by a response object or an error event, no received message is unparsed, codex's own count of completed
+responses (its telemetry, errors excluded) is the trace's, no turn failed and nothing signals a reroute or a fallback.
 Writes REVIEWER_DIR/init-and-usage.json (those fields and counts only) and prints one line.
 """
 import json, re, sys, zlib
@@ -26,6 +30,7 @@ unq = lambda v: v.strip('"') if isinstance(v, str) else v
 RECEIVED = "tungstenite::protocol: Received message "
 SENT = re.compile(r'tungstenite::protocol: Sending frame: Frame \{ header: FrameHeader \{ is_final: (\w+), rsv1: (\w+), '
                   r'.*?opcode: ([\w()]+), mask: [^}]*\}, payload: b"(.*)" \}$')
+BINARY = re.compile(r"Binary Data<length=(\d+)>")
 ESC = {"n": 10, "r": 13, "t": 9, "0": 0, "\\": 92, '"': 34, "'": 39}
 PROJECT = re.compile(r"wasfun|mayhem|aramgg|rollout_summar|MEMORY\.md|memories/", re.I)
 REROUTE = re.compile(r"rerout|routed to|fallback", re.I)
@@ -51,14 +56,19 @@ def texts(item):
 
 starts, client_done, client_errors, sent, served, types, faster, signals, errors = [], [], 0, [], {}, set(), set(), [], []
 limits = []  # (primary used %, secondary used %, primary reset epoch) as the server reported them
-unparsed = undecoded = 0
+unparsed = undecoded = pings = 0
+pings_pending = []  # received messages that are not a JSON object, oldest first: (length, bytes when logged as text)
 inflate, partial, project_context, skills = zlib.decompressobj(-15), b"", [], set()
 for line in (d / "stderr.txt").read_text(errors="replace").splitlines():
     if RECEIVED in line:
+        rest = line.split(RECEIVED, 1)[1]
         try:
-            o = json.loads(line.split(RECEIVED, 1)[1])
+            o = json.loads(rest)
         except ValueError:
-            unparsed += 1
+            o = None
+        if not isinstance(o, dict):  # a ping, if the client's next pong echoes it
+            b = BINARY.fullmatch(rest)
+            pings_pending.append((int(b.group(1)), None) if b else (len(rest.encode()), rest.encode()))
             continue
         t = str(o.get("type"))
         types.add(t)
@@ -83,8 +93,16 @@ for line in (d / "stderr.txt").read_text(errors="replace").splitlines():
     m = SENT.search(line)
     if m:
         final, rsv1, opcode, lit = m.groups()
+        if opcode == "Control(Pong)":  # answers the oldest unanswered ping, echoing its payload
+            echo = unescape(lit)
+            n, payload = pings_pending.pop(0) if pings_pending else (None, None)
+            if n == len(echo) and payload in (None, echo):
+                pings += 1
+            else:
+                unparsed += 1
+            continue
         if not opcode.startswith("Data"):
-            continue  # ping, pong, close: control frames, never compressed
+            continue  # ping, close: control frames, never compressed
         partial += unescape(lit)
         if final != "true":
             continue
@@ -124,7 +142,8 @@ for line in (d / "stderr.txt").read_text(errors="replace").splitlines():
         continue
     if (" WARN " in line or " ERROR " in line) and REROUTE.search(line):
         signals.append(line[:200])
-events = [json.loads(l) for l in (d / "events.jsonl").read_text().splitlines() if l.startswith("{")]
+unparsed += len(pings_pending)  # never echoed: not a ping
+events =[json.loads(l) for l in (d / "events.jsonl").read_text().splitlines() if l.startswith("{")]
 turns = [e for e in events if e.get("type") == "turn.completed"]
 objs = [o for v in served.values() for o in v]
 completed = [k for k, v in served.items() if any(o["type"] == "response.completed" for o in v)]
@@ -138,7 +157,7 @@ doc = {
                "models": sorted({o["model"] for o in objs if o["model"]}), "efforts": sorted({o["effort"] for o in objs if o["effort"]}),
                "withoutModelOrEffort": sum(not (o["model"] and o["effort"]) for o in objs),
                "statuses": sorted({str(o["status"]) for o in objs}), "errorEvents": len(errors), "errorTypes": sorted(set(errors)),
-               "unparsedMessages": unparsed},
+               "pingsAnswered": pings, "unparsedMessages": unparsed},
     "client": {"responsesCompleted": len(client_done), "models": sorted({m for m in client_done if m}), "responsesErrored": client_errors},
     "serverEventTypes": sorted(types), "safetyBufferingFasterModelsOffered": sorted(faster),
     "rerouteOrFallbackSignals": signals,
@@ -164,5 +183,6 @@ doc["modelProof"] = {
 p = doc["modelProof"]
 print(f"model proof ok={p['ok']}: requested {p['requestedModels']}/{p['requestedEfforts']}, sent {s['requests']} requests "
       f"{p['sentModels']}/{p['sentEfforts']}, served {v['responses']} responses ({v['completedResponses']} completed, "
-      f"{v['errorEvents']} error events {v['errorTypes']}) {p['servedModels']}/{p['servedEfforts']}, client completed "
+      f"{v['errorEvents']} error events {v['errorTypes']}, {v['pingsAnswered']} pings answered, {v['unparsedMessages']} "
+      f"unparsed) {p['servedModels']}/{p['servedEfforts']}, client completed "
       f"{c['responsesCompleted']}, turns {doc['turnsCompleted']} completed {doc['turnsFailed']} failed, fallback {p['fallback']}")
