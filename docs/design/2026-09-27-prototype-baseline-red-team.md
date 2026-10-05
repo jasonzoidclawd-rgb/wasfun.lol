@@ -111,7 +111,11 @@ Two primary modes:
 
 Overview includes champion identity, core standing/stats, useful synergies, and routes to related augments.
 
+The shared Overview implementation is `src/components/champions/ChampionOverview.tsx`; `src/lib/__tests__/champion-overview-prototype.test.ts` pins the route-level contract. A later experiment or decision surface must not silently replace that Overview or demote it into a collapsed legacy section. If the product owner intentionally supersedes the Champion information architecture, update this contract and its regression test together.
+
 Plan is a focused decision surface. The prototype's demo access-meter/membership behavior is UX reference only; production access rules remain governed by repository entitlement/disclosure contracts.
+
+**Shipping separation rule:** data readiness for a future member-only enhancement is not a release gate for an otherwise complete canonical free surface. Split blocked member/data work into a follow-up rather than leaving approved baseline UI stranded on a long-lived Draft branch. The inverse is also true: never weaken disclosure or invent substitute member statistics just to make a UI slice look complete.
 
 ### Plan picker
 
