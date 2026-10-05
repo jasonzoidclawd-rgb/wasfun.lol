@@ -1,0 +1,56 @@
+{
+ "sealedAt": "2026-10-05 13:38:00 +0800",
+ "reviewer": "A",
+ "aExit": 0,
+ "aBundleIntactAfter": true,
+ "aBundleDigest": "dcfacc7d373b0f635e4c06a55d35689d2302858039fe6efc27985d87213ab0f8",
+ "aThreadId": "01a10a8b-7de4-7051-bff3-bfcfb4405869",
+ "files": {
+  "events.jsonl": {
+   "sha256": "e5aa37f1ea4b9b8610b876ad4eeb44dd13adc96ca4050f4bd254b382da36e914",
+   "bytes": 600554
+  },
+  "exit": {
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+   "bytes": 2
+  },
+  "init-and-usage.json": {
+   "sha256": "1e738c2920a3d1b8373ef0abdac99c985de6f33f80cb9fccead010580543eb56",
+   "bytes": 2491
+  },
+  "output.json": {
+   "sha256": "8eb4b23b8822ce00d15f6e37d6c78891b5429c9b48f8727d698f0c34c6e158fd",
+   "bytes": 10593
+  },
+  "run.json": {
+   "sha256": "6be3ebf630ede9cb015e492bd4428e49dbbdd2ad81eb2bf247754005e120fecb",
+   "bytes": 607
+  },
+  "stderr.txt": {
+   "sha256": "13d77d6686e0f814620528e10018fdc7d5b22859109074b908eff5c653f70e96",
+   "bytes": 4933288
+  }
+ },
+ "aState": [],
+ "codexFilesChangedDuringA": 4,
+ "codexFilesNamingA": [],
+ "tmpFilesChangedDuringA": 1,
+ "tmpFilesNamingA": [],
+ "mode": "0o0",
+ "listingAfterSeal": {
+  "exit": 1,
+  "stderr": "ls: /private/tmp/claude-501/-Users-jason/9fb71d50-8663-4734-a087-03370e5361bd/scratchpad/rv5/A: Permission denied"
+ },
+ "sealedDirs": [
+  {
+   "path": "/private/tmp/claude-501/-Users-jason/9fb71d50-8663-4734-a087-03370e5361bd/scratchpad/rv5/A",
+   "mode": "0o0",
+   "listing": {
+    "exit": 1,
+    "stderr": "ls: /private/tmp/claude-501/-Users-jason/9fb71d50-8663-4734-a087-03370e5361bd/scratchpad/rv5/A: Permission denied"
+   },
+   "sealed": true
+  }
+ ],
+ "sealed": true
+}

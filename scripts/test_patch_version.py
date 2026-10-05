@@ -12,6 +12,7 @@ from aramgg_adapter_contract import Observation  # noqa: F401  (contract imports
 from patch_version import compare_patches, is_patch, parse_patch, release_line, same_release
 
 ROOT = Path(__file__).resolve().parent.parent
+GRAMMAR = json.loads((ROOT / "scripts" / "fixtures" / "patch_grammar.json").read_text(encoding="utf-8"))
 CASES = ["26.19", "26.19.1", "26.19.12", "26.20", "27.1", "1.2.3", "26.19.", "26.19.1.2", " 26.19", "26.x", "", "2026.1"]
 
 
@@ -30,6 +31,23 @@ class PatchVersion(unittest.TestCase):
         self.assertEqual(release_line("26.19.1"), "26.19")
         self.assertTrue(same_release("26.19", "26.19.1"))
         self.assertFalse(same_release("26.19", "26.20"))
+
+    def test_shared_fixture(self):
+        # the cases src/lib/__tests__/stats-provenance.test.ts pins for the TypeScript twin
+        for patch, parsed in GRAMMAR["parse"]:
+            with self.subTest(patch=patch):
+                if parsed is None:
+                    self.assertFalse(is_patch(patch))
+                    with self.assertRaises(ValueError):
+                        parse_patch(patch)
+                else:
+                    self.assertEqual(parse_patch(patch), tuple(parsed))
+        for left, right, sign in GRAMMAR["compare"]:
+            with self.subTest(left=left, right=right):
+                self.assertEqual(compare_patches(left, right), sign)
+        for left, right, same in GRAMMAR["sameRelease"]:
+            with self.subTest(left=left, right=right):
+                self.assertIs(same_release(left, right), same)
 
     def test_subsystems_share_it(self):
         # a hotfix of the published release is not "behind"

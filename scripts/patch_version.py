@@ -10,14 +10,16 @@ from __future__ import annotations
 
 import re
 
-PATCH_RE = re.compile(r"^(\d{1,2})\.(\d{1,2})(?:\.(\d{1,3}))?$")
+# ASCII digits, matched whole: `$` alone would accept a trailing newline and `\d`
+# any Unicode digit, which the TypeScript twin rejects (scripts/fixtures/patch_grammar.json)
+PATCH_RE = re.compile(r"(\d{1,2})\.(\d{1,2})(?:\.(\d{1,3}))?", re.ASCII)
 
 
 def parse_patch(patch: object) -> tuple[int, int, int]:
     """(major, minor, hotfix); hotfix is 0 for a release. ValueError otherwise."""
     if not isinstance(patch, str):
         raise ValueError(f"patch is not a string: {patch!r}")
-    m = PATCH_RE.match(patch)
+    m = PATCH_RE.fullmatch(patch)
     if not m:
         raise ValueError(f"unsupported patch format: {patch!r}")
     return int(m.group(1)), int(m.group(2)), int(m.group(3) or 0)

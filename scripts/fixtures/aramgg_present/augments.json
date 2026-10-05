@@ -1,0 +1,292 @@
+{
+ "augments": [
+  {
+   "augmentId": "P_01",
+   "slug": "prism-01",
+   "name": "Prism 01",
+   "rarity": "prismatic",
+   "availability": {
+    "status": "confirmed_live"
+   }
+  },
+  {
+   "augmentId": "P_02",
+   "slug": "prism-02",
+   "name": "Prism 02",
+   "rarity": "prismatic",
+   "availability": {
+    "status": "confirmed_live"
+   }
+  },
+  {
+   "augmentId": "P_03",
+   "slug": "prism-03",
+   "name": "Prism 03",
+   "rarity": "prismatic",
+   "availability": {
+    "status": "confirmed_live"
+   }
+  },
+  {
+   "augmentId": "P_04",
+   "slug": "prism-04",
+   "name": "Prism 04",
+   "rarity": "prismatic",
+   "availability": {
+    "status": "confirmed_live"
+   }
+  },
+  {
+   "augmentId": "P_05",
+   "slug": "prism-05",
+   "name": "Prism 05",
+   "rarity": "prismatic",
+   "availability": {
+    "status": "confirmed_live"
+   }
+  },
+  {
+   "augmentId": "P_06",
+   "slug": "prism-06",
+   "name": "Prism 06",
+   "rarity": "prismatic",
+   "availability": {
+    "status": "confirmed_live"
+   }
+  },
+  {
+   "augmentId": "P_07",
+   "slug": "prism-07",
+   "name": "Prism 07",
+   "rarity": "prismatic",
+   "availability": {
+    "status": "confirmed_live"
+   }
+  },
+  {
+   "augmentId": "P_08",
+   "slug": "prism-08",
+   "name": "Prism 08",
+   "rarity": "prismatic",
+   "availability": {
+    "status": "confirmed_live"
+   }
+  },
+  {
+   "augmentId": "P_09",
+   "slug": "prism-09",
+   "name": "Prism 09",
+   "rarity": "prismatic",
+   "availability": {
+    "status": "confirmed_live"
+   }
+  },
+  {
+   "augmentId": "P_10",
+   "slug": "prism-10",
+   "name": "Prism 10",
+   "rarity": "prismatic",
+   "availability": {
+    "status": "confirmed_live"
+   }
+  },
+  {
+   "augmentId": "P_11",
+   "slug": "prism-11",
+   "name": "Prism 11",
+   "rarity": "prismatic",
+   "availability": {
+    "status": "confirmed_live"
+   }
+  },
+  {
+   "augmentId": "P_12",
+   "slug": "prism-12",
+   "name": "Prism 12",
+   "rarity": "prismatic",
+   "availability": {
+    "status": "confirmed_live"
+   }
+  },
+  {
+   "augmentId": "G_01",
+   "slug": "gold-01",
+   "name": "Gold 01",
+   "rarity": "gold",
+   "availability": {
+    "status": "confirmed_live"
+   }
+  },
+  {
+   "augmentId": "G_02",
+   "slug": "gold-02",
+   "name": "Gold 02",
+   "rarity": "gold",
+   "availability": {
+    "status": "confirmed_live"
+   }
+  },
+  {
+   "augmentId": "G_03",
+   "slug": "gold-03",
+   "name": "Gold 03",
+   "rarity": "gold",
+   "availability": {
+    "status": "confirmed_live"
+   }
+  },
+  {
+   "augmentId": "G_04",
+   "slug": "gold-04",
+   "name": "Gold 04",
+   "rarity": "gold",
+   "availability": {
+    "status": "confirmed_live"
+   }
+  },
+  {
+   "augmentId": "G_05",
+   "slug": "gold-05",
+   "name": "Gold 05",
+   "rarity": "gold",
+   "availability": {
+    "status": "confirmed_live"
+   }
+  },
+  {
+   "augmentId": "G_06",
+   "slug": "gold-06",
+   "name": "Gold 06",
+   "rarity": "gold",
+   "availability": {
+    "status": "confirmed_live"
+   }
+  },
+  {
+   "augmentId": "G_07",
+   "slug": "gold-07",
+   "name": "Gold 07",
+   "rarity": "gold",
+   "availability": {
+    "status": "confirmed_live"
+   }
+  },
+  {
+   "augmentId": "G_08",
+   "slug": "gold-08",
+   "name": "Gold 08",
+   "rarity": "gold",
+   "availability": {
+    "status": "confirmed_live"
+   }
+  },
+  {
+   "augmentId": "S_01",
+   "slug": "silver-01",
+   "name": "Silver 01",
+   "rarity": "silver",
+   "availability": {
+    "status": "confirmed_live"
+   }
+  },
+  {
+   "augmentId": "S_02",
+   "slug": "silver-02",
+   "name": "Silver 02",
+   "rarity": "silver",
+   "availability": {
+    "status": "confirmed_live"
+   }
+  },
+  {
+   "augmentId": "S_03",
+   "slug": "silver-03",
+   "name": "Silver 03",
+   "rarity": "silver",
+   "availability": {
+    "status": "confirmed_live"
+   }
+  },
+  {
+   "augmentId": "S_04",
+   "slug": "silver-04",
+   "name": "Silver 04",
+   "rarity": "silver",
+   "availability": {
+    "status": "confirmed_live"
+   }
+  },
+  {
+   "augmentId": "S_05",
+   "slug": "silver-05",
+   "name": "Silver 05",
+   "rarity": "silver",
+   "availability": {
+    "status": "confirmed_live"
+   }
+  },
+  {
+   "augmentId": "S_06",
+   "slug": "silver-06",
+   "name": "Silver 06",
+   "rarity": "silver",
+   "availability": {
+    "status": "confirmed_live"
+   }
+  },
+  {
+   "augmentId": "S_Rex",
+   "slug": "silver-rex",
+   "name": "Silver Rex",
+   "rarity": "silver",
+   "availability": {
+    "status": "confirmed_live"
+   }
+  },
+  {
+   "augmentId": "G_Old",
+   "slug": "gold-old",
+   "name": "Gold Old",
+   "rarity": "gold",
+   "availability": {
+    "status": "removed"
+   }
+  },
+  {
+   "augmentId": "G_Twin",
+   "slug": "twin-one",
+   "name": "Twin One",
+   "rarity": "gold",
+   "availability": {
+    "status": "confirmed_live"
+   }
+  },
+  {
+   "augmentId": "G_Twin",
+   "slug": "twin-two",
+   "name": "Twin Two",
+   "rarity": "gold",
+   "availability": {
+    "status": "confirmed_live"
+   }
+  },
+  {
+   "augmentId": "P_Wrong",
+   "slug": "prism-wrong",
+   "name": "Prism Wrong",
+   "rarity": "prismatic",
+   "availability": {
+    "status": "confirmed_live"
+   }
+  },
+  {
+   "augmentId": null,
+   "slug": "no-id",
+   "name": "No Id",
+   "rarity": "gold",
+   "availability": {
+    "status": "confirmed_live"
+   }
+  }
+ ]
+}

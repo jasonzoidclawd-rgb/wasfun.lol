@@ -199,6 +199,22 @@ class Lane(unittest.TestCase):
         self.assertEqual(ctx.exception.stage, "normalize")
         self.assertEqual(digest(self.dir), before)
 
+    def test_without_a_clock_freshness_is_judged_at_the_wall_clock(self):
+        # production passes no `now`: on any date, data observed 8 days before the wall clock is refused, 1 hour is not
+        wall = datetime.now(timezone.utc)
+        old = replace(fixture_batch(), observation=Observation("26.19", (wall - timedelta(days=8)).isoformat(), "dv-99"))
+        before = digest(self.dir)
+        with self.assertRaises(lane.RefreshFailed) as ctx:
+            lane.run_refresh(FakeClient(), FakeNormalizer(old), self.contract, data_dir=self.dir, identity_ctx=IDENTITY,
+                             roster=ROSTER)
+        self.assertEqual(ctx.exception.stage, "normalize")
+        self.assertIn("older than 7 days", str(ctx.exception))
+        self.assertEqual(digest(self.dir), before)
+        fresh = replace(old, observation=Observation("26.19", (wall - timedelta(hours=1)).isoformat(), "dv-100"))
+        summary = lane.run_refresh(FakeClient(), FakeNormalizer(fresh), self.contract, data_dir=self.dir,
+                                   identity_ctx=IDENTITY, roster=ROSTER)
+        self.assertEqual(summary["champions"], len(ROSTER))
+
     def test_unconfirmed_contract_touches_nothing(self):
         before = digest(self.dir)
         with self.assertRaises(lane.RefreshFailed) as ctx:

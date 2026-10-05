@@ -1,0 +1,2 @@
+# The gates' logs are verbatim tool output, each pinned by its sha256 in ../gates.json: no whitespace rule applies.
+*.log -whitespace

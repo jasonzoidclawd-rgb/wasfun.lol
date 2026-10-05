@@ -1,0 +1,2351 @@
+{
+ "schemaVersion": 2,
+ "base": "7d14de3e54fd75a42af5b2ed5f6f71c6d97eac93",
+ "rev": "ce6d4487371eec10dd2045d3ed7a819d1e58e093",
+ "candidateSha256": {
+  "champion-build-feed.json": "e3c152d3528324f7d44462ae140ec75a4c0f4cda78e6761a29087143539e7a16",
+  "augment-stats-feed.json": "80804590b1eec68b9f52b0bd64a0ce198953086cf5bbdc1b7cb591b3ffa3bc81"
+ },
+ "classes": {
+  "synthetic": [
+   "scripts/fixtures/",
+   "scripts/test_",
+   "src/lib/__tests__/"
+  ],
+  "code": [
+   "scripts/aramgg_present.py",
+   "scripts/verify_aramgg_present.py",
+   "scripts/patch_version.py",
+   "docs/reviews/2026-10-05-aramgg-model-c-clean/*.py",
+   "docs/reviews/2026-10-05-aramgg-model-c-clean/*.sh",
+   "docs/reviews/2026-10-05-aramgg-model-c-clean/*.cjs",
+   "docs/reviews/2026-10-05-aramgg-model-c-clean/*.mjs",
+   "docs/reviews/2026-10-05-aramgg-model-c-clean/*.js"
+  ],
+  "document": "everything else"
+ },
+ "rules": {
+  "pairWindow": 10,
+  "chanceThreshold": 0.001,
+  "tied": "names a candidate augment or champion (value or enclosing key)",
+  "distinctiveFields": "appearanceRate, or sourceRank and listPosition together"
+ },
+ "totals": {
+  "files": 83,
+  "evidenceFieldMatches": 298,
+  "candidateTupleMatches": 4,
+  "syntheticCoincidences": 4,
+  "secrets": 0,
+  "binary": 0,
+  "paidDerived": 0,
+  "secretFiles": 0
+ },
+ "required": {
+  "paidDerivedCommitted": 0,
+  "secrets": 0
+ },
+ "byClass": {
+  "synthetic": 10,
+  "code": 33,
+  "document": 40
+ },
+ "paidDerivedFiles": [],
+ "secretFiles": [],
+ "verdict": "PASS",
+ "files": [
+  {
+   "path": "docs/reviews/2026-10-05-aramgg-model-c-clean/CENSORING.md",
+   "status": "A",
+   "class": "document",
+   "bytes": 6360,
+   "sha256": "996cdd2ba2b8412165d49ed6cc4add2eaaf6021b5a8ecad99d00309bf1e63b79",
+   "evidenceFieldMatches": [],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null
+  },
+  {
+   "path": "docs/reviews/2026-10-05-aramgg-model-c-clean/KNOWN-CASES.md",
+   "status": "A",
+   "class": "document",
+   "bytes": 2175,
+   "sha256": "9c0a5a906470d6f251e3b86f938905bef641c5e3d423ce0cebc3b118f2fbccb3",
+   "evidenceFieldMatches": [],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null
+  },
+  {
+   "path": "docs/reviews/2026-10-05-aramgg-model-c-clean/MODEL.md",
+   "status": "A",
+   "class": "document",
+   "bytes": 6646,
+   "sha256": "425cc172bbac3f8e5ffaa82cb95c93d3d3efa04c86e2b52ab92695fb0979c6b3",
+   "evidenceFieldMatches": [],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null
+  },
+  {
+   "path": "docs/reviews/2026-10-05-aramgg-model-c-clean/README.md",
+   "status": "A",
+   "class": "document",
+   "bytes": 5506,
+   "sha256": "32deeaa6800b886dc15aa5ad0de1c7fcb1db05c09683bf30d3d14e4ef369f593",
+   "evidenceFieldMatches": [],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null
+  },
+  {
+   "path": "docs/reviews/2026-10-05-aramgg-model-c-clean/analysis/analysis.json",
+   "status": "A",
+   "class": "document",
+   "bytes": 9399,
+   "sha256": "e85920b942c9dd77424adc03d2c884a03f7a9e0d18a3169b34e3a5caa1b8d1d3",
+   "evidenceFieldMatches": [],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null
+  },
+  {
+   "path": "docs/reviews/2026-10-05-aramgg-model-c-clean/analysis/analysis.py",
+   "status": "A",
+   "class": "code",
+   "bytes": 20180,
+   "sha256": "22f7c8c8e034d38df13ef22ef0a8e36998eef297529cef8194fb11352dc9adfe",
+   "evidenceFieldMatches": [],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null
+  },
+  {
+   "path": "docs/reviews/2026-10-05-aramgg-model-c-clean/analysis/render.py",
+   "status": "A",
+   "class": "code",
+   "bytes": 9879,
+   "sha256": "402c8fbcd9dbb1380d2423b4d7f44388b910265ea53881708c6055e4d757626b",
+   "evidenceFieldMatches": [],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null
+  },
+  {
+   "path": "docs/reviews/2026-10-05-aramgg-model-c-clean/candidate-pin.json",
+   "status": "A",
+   "class": "document",
+   "bytes": 1226,
+   "sha256": "d5a87af23ed8b61f202c8ff5ec96cf79d4668d5e0d3ff4bf13200e28716f627f",
+   "evidenceFieldMatches": [],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null
+  },
+  {
+   "path": "docs/reviews/2026-10-05-aramgg-model-c-clean/determinism/determinism.json",
+   "status": "A",
+   "class": "document",
+   "bytes": 3966,
+   "sha256": "282c6b3ef81b0c13ca1385b42d82baf59440583653424d4f159c23c94ce8b3f8",
+   "evidenceFieldMatches": [],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null
+  },
+  {
+   "path": "docs/reviews/2026-10-05-aramgg-model-c-clean/determinism/determinism.py",
+   "status": "A",
+   "class": "code",
+   "bytes": 4788,
+   "sha256": "8ccb7ccd98b6625d3d3ac2c37c9d60ea0849f8eac4e8a4e64c7cbbfdfb31e75a",
+   "evidenceFieldMatches": [],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null
+  },
+  {
+   "path": "docs/reviews/2026-10-05-aramgg-model-c-clean/gates/clock-shift.sh",
+   "status": "A",
+   "class": "code",
+   "bytes": 2474,
+   "sha256": "fe64f98a0a171b32f0a1e481d15acbe586d9783c3732603ab6850228bd9ce69f",
+   "evidenceFieldMatches": [],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null
+  },
+  {
+   "path": "docs/reviews/2026-10-05-aramgg-model-c-clean/gates/clock-shift/control/shift.test.js",
+   "status": "A",
+   "class": "code",
+   "bytes": 558,
+   "sha256": "77a354950da66bbed3bc11bcf55926a6474b6b87e551f47b9d3da05901089c1e",
+   "evidenceFieldMatches": [],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null
+  },
+  {
+   "path": "docs/reviews/2026-10-05-aramgg-model-c-clean/gates/clock-shift/control/vitest.config.mjs",
+   "status": "A",
+   "class": "code",
+   "bytes": 112,
+   "sha256": "eae8a76c08ebd8b642877aed57d34d53d7f89ec74da23a6298f819882932e3f9",
+   "evidenceFieldMatches": [],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null
+  },
+  {
+   "path": "docs/reviews/2026-10-05-aramgg-model-c-clean/gates/clock-shift/shift.cjs",
+   "status": "A",
+   "class": "code",
+   "bytes": 884,
+   "sha256": "5e72c1566cf46e741f89e37a4b1b4905da8fc70e652a59911798b17e473fee2b",
+   "evidenceFieldMatches": [],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null
+  },
+  {
+   "path": "docs/reviews/2026-10-05-aramgg-model-c-clean/gates/clock-shift/sitecustomize.py",
+   "status": "A",
+   "class": "code",
+   "bytes": 1996,
+   "sha256": "0e8a375ffe9c97b685df71b21d96c96c6fc670ef889e7e8ee5fd709d99551b5c",
+   "evidenceFieldMatches": [],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null
+  },
+  {
+   "path": "docs/reviews/2026-10-05-aramgg-model-c-clean/gates/evidence-scan/scan.py",
+   "status": "A",
+   "class": "code",
+   "bytes": 16149,
+   "sha256": "da059f2715aedec2ff389bf630581f213207518c0a4860ceecdb8a8a4a3cf4e7",
+   "evidenceFieldMatches": [],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null
+  },
+  {
+   "path": "docs/reviews/2026-10-05-aramgg-model-c-clean/gates/evidence-scan/selftest.py",
+   "status": "A",
+   "class": "code",
+   "bytes": 7769,
+   "sha256": "0b000c2e3a1eb5ff0e417dec93476463849c94b6fcad59d75ab5d4db4a82d0b3",
+   "evidenceFieldMatches": [
+    {
+     "line": 98,
+     "key": "winRate"
+    }
+   ],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null
+  },
+  {
+   "path": "docs/reviews/2026-10-05-aramgg-model-c-clean/gates/gates.json",
+   "status": "A",
+   "class": "document",
+   "bytes": 16085,
+   "sha256": "e90c3ea98616dee0b792888467f7942e1dc77164589f7fde31d0d9b8dc74265f",
+   "evidenceFieldMatches": [],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null
+  },
+  {
+   "path": "docs/reviews/2026-10-05-aramgg-model-c-clean/gates/gates.tsv",
+   "status": "A",
+   "class": "document",
+   "bytes": 9388,
+   "sha256": "7041be6cc1ed94216bedd2a2743d27fba1f5663d3e688f94bc0c17aec8e66357",
+   "evidenceFieldMatches": [],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null
+  },
+  {
+   "path": "docs/reviews/2026-10-05-aramgg-model-c-clean/gates/lane_fail_closed.py",
+   "status": "A",
+   "class": "code",
+   "bytes": 4222,
+   "sha256": "fa46288203b5b998268a443c12514911452c15b066aec88245e37e0435533d29",
+   "evidenceFieldMatches": [],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null
+  },
+  {
+   "path": "docs/reviews/2026-10-05-aramgg-model-c-clean/gates/logs/.gitattributes",
+   "status": "A",
+   "class": "document",
+   "bytes": 134,
+   "sha256": "1f30264fe853865d3166de7854811c37d0a2472d89c8cc5003ed19292c0e48cd",
+   "evidenceFieldMatches": [],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null
+  },
+  {
+   "path": "docs/reviews/2026-10-05-aramgg-model-c-clean/gates/logs/base-python-discover.log",
+   "status": "A",
+   "class": "document",
+   "bytes": 123424,
+   "sha256": "c9eb4701172c6607e5ccbeeb5c1ba204459683580894652dcc436a95cd45cfa1",
+   "evidenceFieldMatches": [],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null
+  },
+  {
+   "path": "docs/reviews/2026-10-05-aramgg-model-c-clean/gates/logs/base-tsc.log",
+   "status": "A",
+   "class": "document",
+   "bytes": 7915,
+   "sha256": "81804152d794f0450a8f364e97c923edf2f5d650799c7d465bce804d5b7763e8",
+   "evidenceFieldMatches": [],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null
+  },
+  {
+   "path": "docs/reviews/2026-10-05-aramgg-model-c-clean/gates/logs/base-vitest-full.log",
+   "status": "A",
+   "class": "document",
+   "bytes": 230688,
+   "sha256": "14d8f0ecf5081606b8e6a5ea6f73330dfc04cb5cb0886f44a6746e9d4f286a01",
+   "evidenceFieldMatches": [],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null
+  },
+  {
+   "path": "docs/reviews/2026-10-05-aramgg-model-c-clean/gates/logs/evidence-scan-report.json",
+   "status": "A",
+   "class": "document",
+   "bytes": 38107,
+   "sha256": "184e2c1fdb26ac19ce306e8238360b18fdfd983691a0ae9bade2389c4b063aa4",
+   "evidenceFieldMatches": [],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null
+  },
+  {
+   "path": "docs/reviews/2026-10-05-aramgg-model-c-clean/gates/logs/head-aramgg-focused.log",
+   "status": "A",
+   "class": "document",
+   "bytes": 24837,
+   "sha256": "c4442f5162e9b61ee9d01c3865fd4a5cab2ac7099028f2955094a9e930661e54",
+   "evidenceFieldMatches": [],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null
+  },
+  {
+   "path": "docs/reviews/2026-10-05-aramgg-model-c-clean/gates/logs/head-build.log",
+   "status": "A",
+   "class": "document",
+   "bytes": 5155,
+   "sha256": "5d7ca66be71dd24ac8db2de6d4e2d7ac8ffdf584269d059ed9e3e6904e75b41e",
+   "evidenceFieldMatches": [],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null
+  },
+  {
+   "path": "docs/reviews/2026-10-05-aramgg-model-c-clean/gates/logs/head-clock-shift.log",
+   "status": "A",
+   "class": "document",
+   "bytes": 509731,
+   "sha256": "47cb14fe102c32ffbb58982c9b997cbe79c31beae1b2deab393066277b0003f1",
+   "evidenceFieldMatches": [],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null
+  },
+  {
+   "path": "docs/reviews/2026-10-05-aramgg-model-c-clean/gates/logs/head-evidence-scan-selftest.log",
+   "status": "A",
+   "class": "document",
+   "bytes": 2701,
+   "sha256": "335aafc5700592ec5f858b42f910f8c1213ff379d0d3e59ff605a737bbbaac6e",
+   "evidenceFieldMatches": [],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null
+  },
+  {
+   "path": "docs/reviews/2026-10-05-aramgg-model-c-clean/gates/logs/head-evidence-scan.log",
+   "status": "A",
+   "class": "document",
+   "bytes": 1445,
+   "sha256": "beb7709ea6e7e30b14ca75ddd2210f7f74afa4678e35d50cfc82fbb843460687",
+   "evidenceFieldMatches": [],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null
+  },
+  {
+   "path": "docs/reviews/2026-10-05-aramgg-model-c-clean/gates/logs/head-lane-fail-closed.log",
+   "status": "A",
+   "class": "document",
+   "bytes": 1977,
+   "sha256": "13accd01de0dee5413df1e2743521d2f4278a94fc550777be24792b30e64f309",
+   "evidenceFieldMatches": [],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null
+  },
+  {
+   "path": "docs/reviews/2026-10-05-aramgg-model-c-clean/gates/logs/head-lint.log",
+   "status": "A",
+   "class": "document",
+   "bytes": 859,
+   "sha256": "d7f1227cfcd64a10de4ec3472c1ae35d13dc6c545fa38aaed37223ac2e06ef9e",
+   "evidenceFieldMatches": [],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null
+  },
+  {
+   "path": "docs/reviews/2026-10-05-aramgg-model-c-clean/gates/logs/head-model-pytest.log",
+   "status": "A",
+   "class": "document",
+   "bytes": 725,
+   "sha256": "bbf4f51cee5df0a8c1e42d342abf1f6e33df7720665989f630b8b60569c13efa",
+   "evidenceFieldMatches": [],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null
+  },
+  {
+   "path": "docs/reviews/2026-10-05-aramgg-model-c-clean/gates/logs/head-overlay-build.log",
+   "status": "A",
+   "class": "document",
+   "bytes": 1034,
+   "sha256": "27c71750aaeedfb4156a693995f19980722718a4b1911c097a0e510187a02014",
+   "evidenceFieldMatches": [],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null
+  },
+  {
+   "path": "docs/reviews/2026-10-05-aramgg-model-c-clean/gates/logs/head-overlay-test.log",
+   "status": "A",
+   "class": "document",
+   "bytes": 802,
+   "sha256": "cfcf54401f778b3047099ded508cdef0954ebf93c6deb922977458f0e17d9844",
+   "evidenceFieldMatches": [],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null
+  },
+  {
+   "path": "docs/reviews/2026-10-05-aramgg-model-c-clean/gates/logs/head-patch-parity.log",
+   "status": "A",
+   "class": "document",
+   "bytes": 8809,
+   "sha256": "97dd48a465f433a1d69ac4cd2af2eb785ddaf69cf205e7f844b2502d425cf448",
+   "evidenceFieldMatches": [],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null
+  },
+  {
+   "path": "docs/reviews/2026-10-05-aramgg-model-c-clean/gates/logs/head-present-unittest-py311.log",
+   "status": "A",
+   "class": "document",
+   "bytes": 10423,
+   "sha256": "87279d2c3e849cd30c58401817b319699f5d3c8920cc4f984f2c70fae5f8ef7e",
+   "evidenceFieldMatches": [],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null
+  },
+  {
+   "path": "docs/reviews/2026-10-05-aramgg-model-c-clean/gates/logs/head-present-unittest-py39.log",
+   "status": "A",
+   "class": "document",
+   "bytes": 8203,
+   "sha256": "671494b3bc1fce273b94122bb76d196a943baa712bd044a5120458f8d18548b4",
+   "evidenceFieldMatches": [],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null
+  },
+  {
+   "path": "docs/reviews/2026-10-05-aramgg-model-c-clean/gates/logs/head-public-boundary.log",
+   "status": "A",
+   "class": "document",
+   "bytes": 651,
+   "sha256": "c8a75be8f9b41b50f0e1bd8b4dd5ddbb524fb661542fe1c35cbaf9d697b40bed",
+   "evidenceFieldMatches": [],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null
+  },
+  {
+   "path": "docs/reviews/2026-10-05-aramgg-model-c-clean/gates/logs/head-python-discover.log",
+   "status": "A",
+   "class": "document",
+   "bytes": 133354,
+   "sha256": "496d32a793f775025fc30b853f920cbcf7259ff2fa53d77084867667845fc3ee",
+   "evidenceFieldMatches": [],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null
+  },
+  {
+   "path": "docs/reviews/2026-10-05-aramgg-model-c-clean/gates/logs/head-rendered-html-lint.log",
+   "status": "A",
+   "class": "document",
+   "bytes": 662,
+   "sha256": "86d6c59388ad8071b1bd759d6e68542ea40868b28fae4ecdab6d5bf99e84e667",
+   "evidenceFieldMatches": [],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null
+  },
+  {
+   "path": "docs/reviews/2026-10-05-aramgg-model-c-clean/gates/logs/head-tsc.log",
+   "status": "A",
+   "class": "document",
+   "bytes": 7887,
+   "sha256": "568dfe9b090df79cfb22655094d4e79933698362131e535dca2e653da01a9f34",
+   "evidenceFieldMatches": [],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null
+  },
+  {
+   "path": "docs/reviews/2026-10-05-aramgg-model-c-clean/gates/logs/head-vitest-full.log",
+   "status": "A",
+   "class": "document",
+   "bytes": 230471,
+   "sha256": "9b4118c12b9956f6fc9c8d8c7d41b7e91946a06529b3bb5a29585000359ff818",
+   "evidenceFieldMatches": [],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null
+  },
+  {
+   "path": "docs/reviews/2026-10-05-aramgg-model-c-clean/gates/logs/sandbox-control.log",
+   "status": "A",
+   "class": "document",
+   "bytes": 1686,
+   "sha256": "44a861b60973558a72013b256d941a2850850e00b9d4c717d6b87619909c9cba",
+   "evidenceFieldMatches": [],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null
+  },
+  {
+   "path": "docs/reviews/2026-10-05-aramgg-model-c-clean/gates/patch-parity.sh",
+   "status": "A",
+   "class": "code",
+   "bytes": 1301,
+   "sha256": "66aaa5c1df0c2c1730ecc416c569052a0d57fed4e70ccf63773ae28d9f07dde7",
+   "evidenceFieldMatches": [],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null
+  },
+  {
+   "path": "docs/reviews/2026-10-05-aramgg-model-c-clean/gates/run-gates.sh",
+   "status": "A",
+   "class": "code",
+   "bytes": 8051,
+   "sha256": "afd60b699d67178706238e78a6c615fd97efce20822db1d7c2ee8e4377555fc4",
+   "evidenceFieldMatches": [],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null
+  },
+  {
+   "path": "docs/reviews/2026-10-05-aramgg-model-c-clean/gates/sandbox-control.py",
+   "status": "A",
+   "class": "code",
+   "bytes": 621,
+   "sha256": "aff230582347860e2ee1863836e0a0698ec5c1b442f4c24b74363c7bb82681fe",
+   "evidenceFieldMatches": [],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null
+  },
+  {
+   "path": "docs/reviews/2026-10-05-aramgg-model-c-clean/gates/unittest_ids.py",
+   "status": "A",
+   "class": "code",
+   "bytes": 2231,
+   "sha256": "a9113bd9c9950ba00e92a666d9091e4e0e67937d4b8fd3261c08838b7a9f06f7",
+   "evidenceFieldMatches": [],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null
+  },
+  {
+   "path": "docs/reviews/2026-10-05-aramgg-model-c-clean/gates/vitest_ids.py",
+   "status": "A",
+   "class": "code",
+   "bytes": 1006,
+   "sha256": "93b963fc17b11b0343c71b52600be68e80160bf6b3f435059536e3f87d85a22d",
+   "evidenceFieldMatches": [],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null
+  },
+  {
+   "path": "docs/reviews/2026-10-05-aramgg-model-c-clean/negative-controls/negctl.py",
+   "status": "A",
+   "class": "code",
+   "bytes": 24185,
+   "sha256": "915d9061766af5b8fd246a14d817089fe51abda9acf2abb8952a7c3743ea5ac9",
+   "evidenceFieldMatches": [
+    {
+     "line": 135,
+     "key": "winRate"
+    },
+    {
+     "line": 135,
+     "key": "wins"
+    },
+    {
+     "line": 135,
+     "key": "games"
+    }
+   ],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null
+  },
+  {
+   "path": "docs/reviews/2026-10-05-aramgg-model-c-clean/negative-controls/summary.json",
+   "status": "A",
+   "class": "document",
+   "bytes": 33161,
+   "sha256": "b9373f1570be74ddcd849a62e7e507ff09fb6d43da57c6f43e143f143569acf2",
+   "evidenceFieldMatches": [],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null
+  },
+  {
+   "path": "docs/reviews/2026-10-05-aramgg-model-c-clean/review/FORENSICS.md",
+   "status": "A",
+   "class": "document",
+   "bytes": 12747,
+   "sha256": "9b66f568bbdb8f4dd1ad8bd5165ae9406debe57d9de03158c9dfab0926b7dd39",
+   "evidenceFieldMatches": [],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null
+  },
+  {
+   "path": "docs/reviews/2026-10-05-aramgg-model-c-clean/review/PROMPT.md",
+   "status": "A",
+   "class": "document",
+   "bytes": 22758,
+   "sha256": "756d1c42b8a4ebe5d10c91271dcca26c10ef16482417712d52e5d7d495e6328f",
+   "evidenceFieldMatches": [],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null
+  },
+  {
+   "path": "docs/reviews/2026-10-05-aramgg-model-c-clean/review/blindness-tests/.gitattributes",
+   "status": "A",
+   "class": "document",
+   "bytes": 153,
+   "sha256": "833a1c650f187a38a0f073685c2711246b7dd310f43ed09e00c4a7d5fee2e1f3",
+   "evidenceFieldMatches": [],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null
+  },
+  {
+   "path": "docs/reviews/2026-10-05-aramgg-model-c-clean/review/blindness-tests/regressions.json",
+   "status": "A",
+   "class": "document",
+   "bytes": 6196,
+   "sha256": "6545d2dd71f81b79fb185dcdba69f54bec2108f7fde6d4895c809fc34cc99ab2",
+   "evidenceFieldMatches": [],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null
+  },
+  {
+   "path": "docs/reviews/2026-10-05-aramgg-model-c-clean/review/blindness-tests/results.txt",
+   "status": "A",
+   "class": "document",
+   "bytes": 15562,
+   "sha256": "584685dcac8506139b364cc1777eddfe1f181e655815278a74ae73107e31c4cd",
+   "evidenceFieldMatches": [],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null
+  },
+  {
+   "path": "docs/reviews/2026-10-05-aramgg-model-c-clean/review/blindness-tests/run.py",
+   "status": "A",
+   "class": "code",
+   "bytes": 19304,
+   "sha256": "c2e7b7331e09faa3d76b511370c085a96a0f1ec7ca4b576b26c30ce04622f0bb",
+   "evidenceFieldMatches": [],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null
+  },
+  {
+   "path": "docs/reviews/2026-10-05-aramgg-model-c-clean/review/blindness-tests/v2-blindness.py",
+   "status": "A",
+   "class": "code",
+   "bytes": 13653,
+   "sha256": "d21b7b3f2c30a99beae347833879e9035c47662414c7dca5709243284017a598",
+   "evidenceFieldMatches": [],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null
+  },
+  {
+   "path": "docs/reviews/2026-10-05-aramgg-model-c-clean/review/blindness.py",
+   "status": "A",
+   "class": "code",
+   "bytes": 22789,
+   "sha256": "9ccc14595f2fea58b5fb42c018484cba4759226807742b162af250c6ef0d55b5",
+   "evidenceFieldMatches": [],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null
+  },
+  {
+   "path": "docs/reviews/2026-10-05-aramgg-model-c-clean/review/build_bundle.py",
+   "status": "A",
+   "class": "code",
+   "bytes": 12749,
+   "sha256": "8639c4dd60d82ac8b20e8022f0a64b8d139a1f39befa6d09baf863fd0adfb6d8",
+   "evidenceFieldMatches": [],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null
+  },
+  {
+   "path": "docs/reviews/2026-10-05-aramgg-model-c-clean/review/forensics_check.py",
+   "status": "A",
+   "class": "code",
+   "bytes": 2519,
+   "sha256": "033447509ab441b0e0079555f838121ae4e5b20dd140955b3bbc69f250911276",
+   "evidenceFieldMatches": [],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null
+  },
+  {
+   "path": "docs/reviews/2026-10-05-aramgg-model-c-clean/review/model_proof.py",
+   "status": "A",
+   "class": "code",
+   "bytes": 12150,
+   "sha256": "32548536d0d9fec8f5ef682d4ff99496a3a142575673d8e669cc8045e73f6999",
+   "evidenceFieldMatches": [],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null
+  },
+  {
+   "path": "docs/reviews/2026-10-05-aramgg-model-c-clean/review/model_proof_selftest.py",
+   "status": "A",
+   "class": "code",
+   "bytes": 5445,
+   "sha256": "54ed5f0eaa9dc5ba3fa34b09c12f1aa2106e0948fa0b953144a73b10792c9e38",
+   "evidenceFieldMatches": [],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null
+  },
+  {
+   "path": "docs/reviews/2026-10-05-aramgg-model-c-clean/review/reconcile.py",
+   "status": "A",
+   "class": "code",
+   "bytes": 11737,
+   "sha256": "8044f20d7ae434698c6e06a783a2ef8f21d2740bbbd3ab6fddcb43b734ae39bf",
+   "evidenceFieldMatches": [],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null
+  },
+  {
+   "path": "docs/reviews/2026-10-05-aramgg-model-c-clean/review/review-output.schema.json",
+   "status": "A",
+   "class": "document",
+   "bytes": 1964,
+   "sha256": "14271ab13b3e3e4eb6602776d3d1fbfdfa5faef9d71835d18ad87970b6523e09",
+   "evidenceFieldMatches": [],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null
+  },
+  {
+   "path": "docs/reviews/2026-10-05-aramgg-model-c-clean/review/run-review.sh",
+   "status": "A",
+   "class": "code",
+   "bytes": 5479,
+   "sha256": "4cb4a40ee57b02f3b0d6cc5b373bfc1ee853372bcbe0b35092b4765b1b616f47",
+   "evidenceFieldMatches": [],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null
+  },
+  {
+   "path": "docs/reviews/2026-10-05-aramgg-model-c-clean/review/run-verifier.sh",
+   "status": "A",
+   "class": "code",
+   "bytes": 2948,
+   "sha256": "81c5319fa2931e723dbf94686a5671e47913ff112deada818357cb261c741ee9",
+   "evidenceFieldMatches": [],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null
+  },
+  {
+   "path": "docs/reviews/2026-10-05-aramgg-model-c-clean/review/seal.py",
+   "status": "A",
+   "class": "code",
+   "bytes": 3591,
+   "sha256": "4faa28afa7de6a7fa0a4ab77da22eaa77cec8e20f43a912fa00ef9159f521b6c",
+   "evidenceFieldMatches": [],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null
+  },
+  {
+   "path": "docs/reviews/2026-10-05-aramgg-model-c-clean/review/seal_check.py",
+   "status": "A",
+   "class": "code",
+   "bytes": 2663,
+   "sha256": "1a63e73f0d52beb9f8a9c37cfe8692ba411dbd94eec29d69079a39144b1117c4",
+   "evidenceFieldMatches": [],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null
+  },
+  {
+   "path": "docs/reviews/2026-10-05-aramgg-model-c-clean/review/unseal.py",
+   "status": "A",
+   "class": "code",
+   "bytes": 1381,
+   "sha256": "9a22da2dc2be231a63bd9ff0abf595d6ea9395e7e02e3b1fc8ad9737ddccc4de",
+   "evidenceFieldMatches": [],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null
+  },
+  {
+   "path": "scripts/aramgg_present.py",
+   "status": "A",
+   "class": "code",
+   "bytes": 28832,
+   "sha256": "ef19663e1dc4e18074eb3f421995d6d604b92d1d7135353f95202181ac831adc",
+   "evidenceFieldMatches": [],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null
+  },
+  {
+   "path": "scripts/fixtures/aramgg_present/augments.json",
+   "status": "A",
+   "class": "synthetic",
+   "bytes": 5124,
+   "sha256": "ed9af36f00589248546f4c408f90c7bb67a9c3d0a8aabe52d9060bb37c5f845e",
+   "evidenceFieldMatches": [],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null,
+   "chance": {
+    "pairsHeld": 0,
+    "expectedChanceMatches": 0,
+    "untiedPairMatches": 0,
+    "poissonTail": 1.0,
+    "threshold": 0.001
+   }
+  },
+  {
+   "path": "scripts/fixtures/aramgg_present/champions.json",
+   "status": "A",
+   "class": "synthetic",
+   "bytes": 352,
+   "sha256": "4805756e5defca15b0120b455aa1b0be519ddf86ac113c0dde89dc8ba8bb8150",
+   "evidenceFieldMatches": [],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null,
+   "chance": {
+    "pairsHeld": 0,
+    "expectedChanceMatches": 0,
+    "untiedPairMatches": 0,
+    "poissonTail": 1.0,
+    "threshold": 0.001
+   }
+  },
+  {
+   "path": "scripts/fixtures/aramgg_present/fdlibm-vectors.json",
+   "status": "A",
+   "class": "synthetic",
+   "bytes": 19953,
+   "sha256": "c0abea761f8cac9e8c00d217ee5649e984fdfb25019cae8b0e3150b57fa758d4",
+   "evidenceFieldMatches": [],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null,
+   "chance": {
+    "pairsHeld": 0,
+    "expectedChanceMatches": 0,
+    "untiedPairMatches": 0,
+    "poissonTail": 1.0,
+    "threshold": 0.001
+   }
+  },
+  {
+   "path": "scripts/fixtures/aramgg_present/feed.json",
+   "status": "A",
+   "class": "synthetic",
+   "bytes": 30684,
+   "sha256": "14e77e217ee6e32732055b7583bb51ed72abe6c4b2b5c4fc7d18f502b0f7d5f3",
+   "evidenceFieldMatches": [
+    {
+     "line": 38,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 39,
+     "key": "games"
+    },
+    {
+     "line": 40,
+     "key": "wins"
+    },
+    {
+     "line": 41,
+     "key": "winRate"
+    },
+    {
+     "line": 54,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 55,
+     "key": "games"
+    },
+    {
+     "line": 56,
+     "key": "wins"
+    },
+    {
+     "line": 57,
+     "key": "winRate"
+    },
+    {
+     "line": 70,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 71,
+     "key": "games"
+    },
+    {
+     "line": 72,
+     "key": "wins"
+    },
+    {
+     "line": 73,
+     "key": "winRate"
+    },
+    {
+     "line": 86,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 87,
+     "key": "games"
+    },
+    {
+     "line": 88,
+     "key": "wins"
+    },
+    {
+     "line": 89,
+     "key": "winRate"
+    },
+    {
+     "line": 102,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 103,
+     "key": "games"
+    },
+    {
+     "line": 104,
+     "key": "wins"
+    },
+    {
+     "line": 105,
+     "key": "winRate"
+    },
+    {
+     "line": 118,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 119,
+     "key": "games"
+    },
+    {
+     "line": 120,
+     "key": "wins"
+    },
+    {
+     "line": 121,
+     "key": "winRate"
+    },
+    {
+     "line": 134,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 135,
+     "key": "games"
+    },
+    {
+     "line": 136,
+     "key": "wins"
+    },
+    {
+     "line": 137,
+     "key": "winRate"
+    },
+    {
+     "line": 150,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 151,
+     "key": "games"
+    },
+    {
+     "line": 152,
+     "key": "wins"
+    },
+    {
+     "line": 153,
+     "key": "winRate"
+    },
+    {
+     "line": 166,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 167,
+     "key": "games"
+    },
+    {
+     "line": 168,
+     "key": "wins"
+    },
+    {
+     "line": 169,
+     "key": "winRate"
+    },
+    {
+     "line": 182,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 183,
+     "key": "games"
+    },
+    {
+     "line": 184,
+     "key": "wins"
+    },
+    {
+     "line": 185,
+     "key": "winRate"
+    },
+    {
+     "line": 198,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 199,
+     "key": "games"
+    },
+    {
+     "line": 200,
+     "key": "wins"
+    },
+    {
+     "line": 201,
+     "key": "winRate"
+    },
+    {
+     "line": 214,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 215,
+     "key": "games"
+    },
+    {
+     "line": 216,
+     "key": "wins"
+    },
+    {
+     "line": 217,
+     "key": "winRate"
+    },
+    {
+     "line": 230,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 231,
+     "key": "games"
+    },
+    {
+     "line": 232,
+     "key": "wins"
+    },
+    {
+     "line": 233,
+     "key": "winRate"
+    },
+    {
+     "line": 246,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 247,
+     "key": "games"
+    },
+    {
+     "line": 248,
+     "key": "wins"
+    },
+    {
+     "line": 249,
+     "key": "winRate"
+    },
+    {
+     "line": 262,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 263,
+     "key": "games"
+    },
+    {
+     "line": 264,
+     "key": "wins"
+    },
+    {
+     "line": 265,
+     "key": "winRate"
+    },
+    {
+     "line": 278,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 279,
+     "key": "games"
+    },
+    {
+     "line": 280,
+     "key": "wins"
+    },
+    {
+     "line": 281,
+     "key": "winRate"
+    },
+    {
+     "line": 294,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 295,
+     "key": "games"
+    },
+    {
+     "line": 296,
+     "key": "wins"
+    },
+    {
+     "line": 297,
+     "key": "winRate"
+    },
+    {
+     "line": 310,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 311,
+     "key": "games"
+    },
+    {
+     "line": 312,
+     "key": "wins"
+    },
+    {
+     "line": 313,
+     "key": "winRate"
+    },
+    {
+     "line": 326,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 327,
+     "key": "games"
+    },
+    {
+     "line": 328,
+     "key": "wins"
+    },
+    {
+     "line": 329,
+     "key": "winRate"
+    },
+    {
+     "line": 342,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 343,
+     "key": "games"
+    },
+    {
+     "line": 344,
+     "key": "wins"
+    },
+    {
+     "line": 345,
+     "key": "winRate"
+    },
+    {
+     "line": 358,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 359,
+     "key": "games"
+    },
+    {
+     "line": 360,
+     "key": "wins"
+    },
+    {
+     "line": 361,
+     "key": "winRate"
+    },
+    {
+     "line": 374,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 375,
+     "key": "games"
+    },
+    {
+     "line": 376,
+     "key": "wins"
+    },
+    {
+     "line": 377,
+     "key": "winRate"
+    },
+    {
+     "line": 390,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 391,
+     "key": "games"
+    },
+    {
+     "line": 392,
+     "key": "wins"
+    },
+    {
+     "line": 393,
+     "key": "winRate"
+    },
+    {
+     "line": 406,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 407,
+     "key": "games"
+    },
+    {
+     "line": 408,
+     "key": "wins"
+    },
+    {
+     "line": 409,
+     "key": "winRate"
+    },
+    {
+     "line": 422,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 423,
+     "key": "games"
+    },
+    {
+     "line": 424,
+     "key": "wins"
+    },
+    {
+     "line": 425,
+     "key": "winRate"
+    },
+    {
+     "line": 438,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 439,
+     "key": "games"
+    },
+    {
+     "line": 440,
+     "key": "wins"
+    },
+    {
+     "line": 441,
+     "key": "winRate"
+    },
+    {
+     "line": 454,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 455,
+     "key": "games"
+    },
+    {
+     "line": 456,
+     "key": "wins"
+    },
+    {
+     "line": 457,
+     "key": "winRate"
+    },
+    {
+     "line": 470,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 471,
+     "key": "games"
+    },
+    {
+     "line": 472,
+     "key": "wins"
+    },
+    {
+     "line": 473,
+     "key": "winRate"
+    },
+    {
+     "line": 486,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 496,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 497,
+     "key": "games"
+    },
+    {
+     "line": 498,
+     "key": "wins"
+    },
+    {
+     "line": 499,
+     "key": "winRate"
+    },
+    {
+     "line": 512,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 513,
+     "key": "games"
+    },
+    {
+     "line": 514,
+     "key": "wins"
+    },
+    {
+     "line": 515,
+     "key": "winRate"
+    },
+    {
+     "line": 528,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 545,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 546,
+     "key": "games"
+    },
+    {
+     "line": 547,
+     "key": "wins"
+    },
+    {
+     "line": 548,
+     "key": "winRate"
+    },
+    {
+     "line": 561,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 562,
+     "key": "games"
+    },
+    {
+     "line": 563,
+     "key": "wins"
+    },
+    {
+     "line": 564,
+     "key": "winRate"
+    },
+    {
+     "line": 577,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 578,
+     "key": "games"
+    },
+    {
+     "line": 579,
+     "key": "wins"
+    },
+    {
+     "line": 580,
+     "key": "winRate"
+    },
+    {
+     "line": 593,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 594,
+     "key": "games"
+    },
+    {
+     "line": 595,
+     "key": "wins"
+    },
+    {
+     "line": 596,
+     "key": "winRate"
+    },
+    {
+     "line": 609,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 610,
+     "key": "games"
+    },
+    {
+     "line": 611,
+     "key": "wins"
+    },
+    {
+     "line": 612,
+     "key": "winRate"
+    },
+    {
+     "line": 625,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 626,
+     "key": "games"
+    },
+    {
+     "line": 627,
+     "key": "wins"
+    },
+    {
+     "line": 628,
+     "key": "winRate"
+    },
+    {
+     "line": 641,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 642,
+     "key": "games"
+    },
+    {
+     "line": 643,
+     "key": "wins"
+    },
+    {
+     "line": 644,
+     "key": "winRate"
+    },
+    {
+     "line": 657,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 658,
+     "key": "games"
+    },
+    {
+     "line": 659,
+     "key": "wins"
+    },
+    {
+     "line": 660,
+     "key": "winRate"
+    },
+    {
+     "line": 673,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 674,
+     "key": "games"
+    },
+    {
+     "line": 675,
+     "key": "wins"
+    },
+    {
+     "line": 676,
+     "key": "winRate"
+    },
+    {
+     "line": 688,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 689,
+     "key": "games"
+    },
+    {
+     "line": 690,
+     "key": "wins"
+    },
+    {
+     "line": 691,
+     "key": "winRate"
+    },
+    {
+     "line": 704,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 705,
+     "key": "games"
+    },
+    {
+     "line": 706,
+     "key": "wins"
+    },
+    {
+     "line": 707,
+     "key": "winRate"
+    },
+    {
+     "line": 720,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 721,
+     "key": "games"
+    },
+    {
+     "line": 722,
+     "key": "wins"
+    },
+    {
+     "line": 723,
+     "key": "winRate"
+    },
+    {
+     "line": 736,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 737,
+     "key": "games"
+    },
+    {
+     "line": 738,
+     "key": "wins"
+    },
+    {
+     "line": 739,
+     "key": "winRate"
+    },
+    {
+     "line": 759,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 760,
+     "key": "games"
+    },
+    {
+     "line": 761,
+     "key": "wins"
+    },
+    {
+     "line": 762,
+     "key": "winRate"
+    },
+    {
+     "line": 775,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 776,
+     "key": "games"
+    },
+    {
+     "line": 777,
+     "key": "wins"
+    },
+    {
+     "line": 778,
+     "key": "winRate"
+    },
+    {
+     "line": 791,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 792,
+     "key": "games"
+    },
+    {
+     "line": 793,
+     "key": "wins"
+    },
+    {
+     "line": 794,
+     "key": "winRate"
+    },
+    {
+     "line": 807,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 808,
+     "key": "games"
+    },
+    {
+     "line": 809,
+     "key": "wins"
+    },
+    {
+     "line": 810,
+     "key": "winRate"
+    },
+    {
+     "line": 823,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 824,
+     "key": "games"
+    },
+    {
+     "line": 825,
+     "key": "wins"
+    },
+    {
+     "line": 826,
+     "key": "winRate"
+    },
+    {
+     "line": 839,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 840,
+     "key": "games"
+    },
+    {
+     "line": 841,
+     "key": "wins"
+    },
+    {
+     "line": 842,
+     "key": "winRate"
+    },
+    {
+     "line": 855,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 856,
+     "key": "games"
+    },
+    {
+     "line": 857,
+     "key": "wins"
+    },
+    {
+     "line": 858,
+     "key": "winRate"
+    },
+    {
+     "line": 871,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 872,
+     "key": "games"
+    },
+    {
+     "line": 873,
+     "key": "wins"
+    },
+    {
+     "line": 874,
+     "key": "winRate"
+    },
+    {
+     "line": 887,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 888,
+     "key": "games"
+    },
+    {
+     "line": 889,
+     "key": "wins"
+    },
+    {
+     "line": 890,
+     "key": "winRate"
+    },
+    {
+     "line": 903,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 904,
+     "key": "games"
+    },
+    {
+     "line": 905,
+     "key": "wins"
+    },
+    {
+     "line": 906,
+     "key": "winRate"
+    },
+    {
+     "line": 919,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 920,
+     "key": "games"
+    },
+    {
+     "line": 921,
+     "key": "wins"
+    },
+    {
+     "line": 922,
+     "key": "winRate"
+    },
+    {
+     "line": 935,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 936,
+     "key": "games"
+    },
+    {
+     "line": 937,
+     "key": "wins"
+    },
+    {
+     "line": 938,
+     "key": "winRate"
+    },
+    {
+     "line": 951,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 952,
+     "key": "games"
+    },
+    {
+     "line": 953,
+     "key": "wins"
+    },
+    {
+     "line": 954,
+     "key": "winRate"
+    },
+    {
+     "line": 967,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 968,
+     "key": "games"
+    },
+    {
+     "line": 969,
+     "key": "wins"
+    },
+    {
+     "line": 970,
+     "key": "winRate"
+    },
+    {
+     "line": 983,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 984,
+     "key": "games"
+    },
+    {
+     "line": 985,
+     "key": "wins"
+    },
+    {
+     "line": 986,
+     "key": "winRate"
+    },
+    {
+     "line": 999,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 1000,
+     "key": "games"
+    },
+    {
+     "line": 1001,
+     "key": "wins"
+    },
+    {
+     "line": 1002,
+     "key": "winRate"
+    },
+    {
+     "line": 1015,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 1016,
+     "key": "games"
+    },
+    {
+     "line": 1017,
+     "key": "wins"
+    },
+    {
+     "line": 1018,
+     "key": "winRate"
+    },
+    {
+     "line": 1031,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 1032,
+     "key": "games"
+    },
+    {
+     "line": 1033,
+     "key": "wins"
+    },
+    {
+     "line": 1034,
+     "key": "winRate"
+    },
+    {
+     "line": 1047,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 1048,
+     "key": "games"
+    },
+    {
+     "line": 1049,
+     "key": "wins"
+    },
+    {
+     "line": 1050,
+     "key": "winRate"
+    },
+    {
+     "line": 1063,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 1064,
+     "key": "games"
+    },
+    {
+     "line": 1065,
+     "key": "wins"
+    },
+    {
+     "line": 1066,
+     "key": "winRate"
+    },
+    {
+     "line": 1079,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 1080,
+     "key": "games"
+    },
+    {
+     "line": 1081,
+     "key": "wins"
+    },
+    {
+     "line": 1082,
+     "key": "winRate"
+    },
+    {
+     "line": 1095,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 1096,
+     "key": "games"
+    },
+    {
+     "line": 1097,
+     "key": "wins"
+    },
+    {
+     "line": 1098,
+     "key": "winRate"
+    },
+    {
+     "line": 1111,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 1112,
+     "key": "games"
+    },
+    {
+     "line": 1113,
+     "key": "wins"
+    },
+    {
+     "line": 1114,
+     "key": "winRate"
+    },
+    {
+     "line": 1134,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 1135,
+     "key": "games"
+    },
+    {
+     "line": 1136,
+     "key": "wins"
+    },
+    {
+     "line": 1137,
+     "key": "winRate"
+    },
+    {
+     "line": 1150,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 1151,
+     "key": "games"
+    },
+    {
+     "line": 1152,
+     "key": "wins"
+    },
+    {
+     "line": 1153,
+     "key": "winRate"
+    },
+    {
+     "line": 1173,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 1183,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 1193,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 1203,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 1213,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 1223,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 1233,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 1243,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 1253,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 1263,
+     "key": "appearanceRate"
+    },
+    {
+     "line": 1272,
+     "key": "appearanceRate"
+    }
+   ],
+   "candidateTupleMatches": [
+    {
+     "at": "/champions/alpha/augments/23",
+     "kind": "wins-games-pair",
+     "tied": false,
+     "distinctiveFieldsShared": false,
+     "classification": "synthetic-coincidence"
+    },
+    {
+     "at": "/champions/gamma/augments/0",
+     "kind": "wins-games-pair",
+     "tied": false,
+     "distinctiveFieldsShared": false,
+     "classification": "synthetic-coincidence"
+    },
+    {
+     "at": "/champions/gamma/augments/1",
+     "kind": "wins-games-pair",
+     "tied": false,
+     "distinctiveFieldsShared": false,
+     "classification": "synthetic-coincidence"
+    },
+    {
+     "at": "/champions/gamma/augments/5",
+     "kind": "wins-games-pair",
+     "tied": false,
+     "distinctiveFieldsShared": false,
+     "classification": "synthetic-coincidence"
+    }
+   ],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null,
+   "chance": {
+    "pairsHeld": 68,
+    "expectedChanceMatches": 1.8,
+    "untiedPairMatches": 4,
+    "poissonTail": 0.108708,
+    "threshold": 0.001
+   }
+  },
+  {
+   "path": "scripts/fixtures/aramgg_present/reference.json",
+   "status": "A",
+   "class": "synthetic",
+   "bytes": 7611,
+   "sha256": "564d36167eaeb09acf7201550154f1149a9a58d0e2521d170297e289fe4e66d3",
+   "evidenceFieldMatches": [],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null,
+   "chance": {
+    "pairsHeld": 0,
+    "expectedChanceMatches": 0,
+    "untiedPairMatches": 0,
+    "poissonTail": 1.0,
+    "threshold": 0.001
+   }
+  },
+  {
+   "path": "scripts/fixtures/patch_grammar.json",
+   "status": "A",
+   "class": "synthetic",
+   "bytes": 1697,
+   "sha256": "0294a72da65458dbf4a7be9ae8ea32637293fa729bd1af73132d0e76102d9235",
+   "evidenceFieldMatches": [],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null,
+   "chance": {
+    "pairsHeld": 0,
+    "expectedChanceMatches": 0,
+    "untiedPairMatches": 0,
+    "poissonTail": 1.0,
+    "threshold": 0.001
+   }
+  },
+  {
+   "path": "scripts/test_aramgg_present.py",
+   "status": "A",
+   "class": "synthetic",
+   "bytes": 39257,
+   "sha256": "486618d18e3ccd458fb3cb56b96ca398c07a079e3c82c78e60674acf3645cdff",
+   "evidenceFieldMatches": [
+    {
+     "line": 329,
+     "key": "winRate"
+    },
+    {
+     "line": 329,
+     "key": "wins"
+    },
+    {
+     "line": 329,
+     "key": "games"
+    },
+    {
+     "line": 365,
+     "key": "winRate"
+    },
+    {
+     "line": 365,
+     "key": "games"
+    }
+   ],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null,
+   "chance": {
+    "pairsHeld": 0,
+    "expectedChanceMatches": 0,
+    "untiedPairMatches": 0,
+    "poissonTail": 1.0,
+    "threshold": 0.001
+   }
+  },
+  {
+   "path": "scripts/verify_aramgg_present.py",
+   "status": "A",
+   "class": "code",
+   "bytes": 142549,
+   "sha256": "eae84b0af58b8a977326d5034fc63386db423fae4c484ba261e4f006d4da3fa1",
+   "evidenceFieldMatches": [
+    {
+     "line": 1738,
+     "key": "games"
+    },
+    {
+     "line": 1739,
+     "key": "wins"
+    }
+   ],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null
+  },
+  {
+   "path": "scripts/patch_version.py",
+   "status": "M",
+   "class": "code",
+   "bytes": 1681,
+   "sha256": "971829ec28eaa8cb5d6f0a9094f1a8aa6ccb368f8e2985cd68510e3e71808b95",
+   "evidenceFieldMatches": [],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null
+  },
+  {
+   "path": "scripts/test_aramgg_lane.py",
+   "status": "M",
+   "class": "synthetic",
+   "bytes": 11385,
+   "sha256": "2021eef24417682ff0abb77a48cdcd6f4503603f769876f83f225fef482ed04b",
+   "evidenceFieldMatches": [
+    {
+     "line": 45,
+     "key": "games"
+    }
+   ],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null,
+   "chance": {
+    "pairsHeld": 0,
+    "expectedChanceMatches": 0,
+    "untiedPairMatches": 0,
+    "poissonTail": 1.0,
+    "threshold": 0.001
+   }
+  },
+  {
+   "path": "scripts/test_patch_version.py",
+   "status": "M",
+   "class": "synthetic",
+   "bytes": 3711,
+   "sha256": "45c2f39fa417379a22001b347718252d6fa175787f66911c3ba8cbaa2b9d9c20",
+   "evidenceFieldMatches": [],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null,
+   "chance": {
+    "pairsHeld": 0,
+    "expectedChanceMatches": 0,
+    "untiedPairMatches": 0,
+    "poissonTail": 1.0,
+    "threshold": 0.001
+   }
+  },
+  {
+   "path": "src/lib/__tests__/stats-provenance.test.ts",
+   "status": "M",
+   "class": "synthetic",
+   "bytes": 3902,
+   "sha256": "2e3f2b1d2a6d1df04d6cca95c85e108671e7f2640024f7597570edb8f54522f6",
+   "evidenceFieldMatches": [
+    {
+     "line": 67,
+     "key": "pickRate"
+    }
+   ],
+   "candidateTupleMatches": [],
+   "secrets": [],
+   "paidDerived": false,
+   "why": null,
+   "chance": {
+    "pairsHeld": 0,
+    "expectedChanceMatches": 0,
+    "untiedPairMatches": 0,
+    "poissonTail": 1.0,
+    "threshold": 0.001
+   }
+  }
+ ]
+}
