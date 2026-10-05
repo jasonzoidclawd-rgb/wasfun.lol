@@ -1,5 +1,8 @@
 # Handoff: M0 Baseline — executed by Claude Code (2026-06-13, overnight)
 
+> **Status:** HISTORICAL RECORD · **Scope:** M0 baseline snapshot of 2026-06-13 · **Verified at:** 2026-10-05 against origin/main 86527dc · **Superseded by:** `CLAUDE.md` (current state) and `docs/README.md`
+> The branch state, test counts and the "protected dirty `public/data` file" rule below are void: `public/data/` is generated and must never be hand-edited. Do not use this snapshot as a baseline. This document is a historical record and issues no current instructions.
+
 Ownership note: the plan assigns M0 to Codex; the user instructed Claude Code
 to execute it overnight ("merge feat/26.12-scoring-rebuild to main and start
 milestone 0"). Codex should re-verify this baseline at the start of M1 and

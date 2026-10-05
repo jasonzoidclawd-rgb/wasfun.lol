@@ -1,5 +1,8 @@
 # Mayhem Oracle membership platform — integration ready (2026-06-13)
 
+> **Status:** SUPERSEDED · **Scope:** wasfun.lol (formerly Mayhem Oracle) membership-platform integration status, 2026-06-13 · **Verified at:** 2026-10-05 against origin/main 86527dc · **Superseded by:** M6 merged; current state is `CLAUDE.md` + `docs/README.md`
+> The claim that only M6 integration remains is no longer true; M6 merged. Read `CLAUDE.md` and `docs/README.md` for current state. This document is a historical record and issues no current instructions.
+
 All five implementation workstreams are complete, verified, and pushed to
 origin. Only **M6 integration** remains, and it is intentionally left for you:
 it merges to `main` and prepares the Riot review package — both human gates.

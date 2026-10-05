@@ -1,5 +1,8 @@
 # Patch 26.12 ARAM Mayhem engine impact study
 
+> **Status:** SUPERSEDED · **Scope:** Pre-live/PBE study of patch 26.12 engine impact, dated 2026-05-30 · **Verified at:** 2026-10-05 against origin/main 86527dc · **Superseded by:** 26.12 is long live; read `GAME_MECHANICS.md` and `public/data/pipeline-status.json` for current state
+> Its "pre-live/PBE preview" status and "what is changing" predictions are no longer current. This document is a historical record and issues no current instructions.
+
 Date: 2026-05-30
 Status: pre-live/PBE preview; revisit when Riot publishes full 26.12 patch notes and live telemetry appears.
 

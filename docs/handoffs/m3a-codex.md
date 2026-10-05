@@ -1,4 +1,8 @@
 # Handoff: M3A LCU Collector and Safe Export - Codex
+
+> **Status:** HISTORICAL RECORD · **Scope:** M3A LCU collector handoff, 2026-06-17 · **Verified at:** 2026-10-05 against origin/main 86527dc · **Superseded by:** `CLAUDE.md` and `docs/README.md` for current state
+> A milestone log: its commit hashes, test counts and open questions describe that moment only. This document is a historical record and issues no current instructions.
+
 - Commits: `71f8097` red policy tests; `dbd1565` collector implementation; this `[M3A]` verification commit on `codex/lcu-collector`.
 - Fixtures: `docs/handoffs/fixtures/m3a/sample-batch-v1.json.gz`; `docs/handoffs/fixtures/m3a/sanitizer-test-evidence.txt`.
 - Verification: Rust 15/15; root Vitest 127/127; cargo check, ESLint, root build, overlay build, and macOS app-only release bundle pass. Default Tauri build reaches the release binary and `.app`, then fails in `bundle_dmg.sh`.

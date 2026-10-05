@@ -1,5 +1,8 @@
 # Mobile-First Integration — Execution Plan
 
+> **Status:** SUPERSEDED · **Scope:** June 2026 mobile-first integration execution plan · **Verified at:** 2026-10-05 against origin/main 86527dc · **Superseded by:** `docs/design/2026-09-27-prototype-baseline-red-team.md` (canonical website product/UI baseline)
+> Its phases and gates were written against the June 2026 UI direction and no longer govern presentation or IA. Read the canonical baseline instead. This document is a historical record and issues no current instructions.
+
 **Owner (implementation):** Claude — this is 100% web/Next.js lane work per
 `docs/superpowers/plans/2026-06-13-claude-codex-split-strategy.md`; no
 `overlay/` or `src/lib/scoring/` files are touched anywhere in this plan.

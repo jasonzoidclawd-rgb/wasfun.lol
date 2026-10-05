@@ -1,5 +1,8 @@
 # Mobile Dashboard Integration Packet
 
+> **Status:** SUPERSEDED · **Scope:** June 2026 mobile dashboard integration handoff (repo path predates the wasfun.lol rename, formerly Mayhem Oracle) · **Verified at:** 2026-10-05 against origin/main 86527dc · **Superseded by:** `docs/design/2026-09-27-prototype-baseline-red-team.md` (canonical website product/UI baseline)
+> Its "Current Situation" and next steps describe 2026-06-24 state, not today. Read the canonical baseline instead. This document is a historical record and issues no current instructions.
+
 Date: 2026-06-24
 Owner: Claude/Codex handoff
 Repo: `/Users/jason/Desktop/mayhem-oracle`

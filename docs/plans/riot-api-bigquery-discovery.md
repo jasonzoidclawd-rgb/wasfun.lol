@@ -1,5 +1,8 @@
 # Riot API And BigQuery Discovery Roadmap
 
+> **Status:** DRAFT / FUTURE PLAN · **Scope:** Future Riot API / BigQuery discovery for wasfun.lol (formerly Mayhem Oracle); not scheduled · **Verified at:** 2026-10-05 against origin/main 86527dc
+> The prohibition on public augment win-rate pages (around L80/L91) is superseded by the owner decision of 2026-09-27 recorded in `CLAUDE.md`; the privacy and compliance boundaries remain valid. "The current docs-only update" is wording dated 2026-07-01, not today. This plan authorizes no work by itself.
+
 This is a planning note for future data-platform work. It is not an
 implementation plan for the current docs-only update.
 
