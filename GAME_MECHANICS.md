@@ -1,12 +1,25 @@
 # ARAM Mayhem — Game Mechanics Reference
 # Source: Player-verified corrections (2026-04-02), cross-referenced with gameplay
 
-> This document captures the VERIFIED rules of ARAM Mayhem's augment system.
+**Status:** CURRENT STANDING CONTRACT (durable mechanics) with dated patch-specific sections · **Verified at:** 2026-10-05 (structure only; mechanics claims carry their own evidence dates) · Current patch: read `public/data/pipeline-status.json`
+
+Evidence tags used on section headings:
+
+- `[VERIFIED <date/source>]` — the doc itself records player/live/official-source verification
+- `[ENCODED IN CODE <path>]` — code or tests in the repo encode the claim
+- `[UNVERIFIED]` — no evidence recorded here or in code; treat as unconfirmed
+- `[HISTORICAL <patch>]` — true for an earlier patch or a closed/obsolete item; not a current claim
+
+> This document captures the player-verified rules of ARAM Mayhem's augment system.
 > Anything marked ⚠️ UNVERIFIED needs official data confirmation before shipping.
+> The per-section evidence tags above supersede any blanket "verified" wording.
+> Vocabulary: the user-facing term for the score is now "fit score"; `oracleScore`
+> (src/lib/scoring/oracle-score.ts) remains the internal identifier. Older
+> "Oracle Score" mentions below refer to that same score.
 
 ---
 
-## 1. Augment Selection Timing
+## 1. Augment Selection Timing [VERIFIED 2026-04-02 player corrections + official wiki, pre-26.12; see §8]
 
 Four selection rounds, triggered by **level thresholds**:
 
@@ -33,7 +46,7 @@ queued augments before a key teamfight.
 
 ---
 
-## 2. Tier Synchronization (全場同步)
+## 2. Tier Synchronization (全場同步) [VERIFIED 2026-04-02 player corrections + wiki/Riot support quoted below; probability weights UNVERIFIED]
 
 **Core rule** (official wiki): "Every player is offered the same tier of
 augments in each selection screen; the tier itself is random each time."
@@ -86,9 +99,9 @@ progressing through the track.
 
 ---
 
-## 3. Reroll Mechanism (獨立重骰)
+## 3. Reroll Mechanism (獨立重骰) [VERIFIED 2026-04-02 player corrections, pre-26.12; see §8]
 
-This is the most important mechanic for the Oracle Score algorithm.
+This is the most important mechanic for the Oracle Score (now the "fit score"; internal id `oracleScore`) algorithm.
 
 ### Per-Slot Independent Reroll
 
@@ -116,7 +129,7 @@ own reroll button directly beneath it.
 
 ---
 
-## 4. Smart Tailoring (智慧篩選)
+## 4. Smart Tailoring (智慧篩選) [UNVERIFIED — official pool data is unpublished; rules approximated in code at src/lib/scoring/augment-tailoring.ts]
 
 The augment pool is NOT the full list. The system filters based on:
 
@@ -150,7 +163,7 @@ or game client inspection.
 
 ---
 
-## 5. Probability Model
+## 5. Probability Model [UNVERIFIED — arithmetic on estimated N_tailored inputs from §4]
 
 ### Formula: Targeting a Specific Augment
 
@@ -189,7 +202,7 @@ algorithm should weight combo synergies accordingly.
 
 ---
 
-## 6. Qualitative Change Augments (質變增幅)
+## 6. Qualitative Change Augments (質變增幅) [ENCODED IN CODE src/lib/scoring/oracle-score.ts (`isSystemBreaker`); table contents carry no evidence date here]
 
 These are augments that **rewrite champion mechanics** regardless of their tier
 color. They exist across all tiers and are the true "S-tier" picks.
@@ -218,7 +231,7 @@ The scoring algorithm should have a **qualitative multiplier** for these:
 
 ---
 
-## 7. Mayhem-Specific Mechanics (vs Arena)
+## 7. Mayhem-Specific Mechanics (vs Arena) [UNVERIFIED — no per-claim evidence recorded; sets subsection is HISTORICAL]
 
 | Feature              | Arena (2v2v2v2)     | Mayhem (5v5 ARAM)       |
 |----------------------|---------------------|-------------------------|
@@ -233,7 +246,7 @@ The scoring algorithm should have a **qualitative multiplier** for these:
 | Reroll style         | Different            | 3-slot independent reroll |
 | 5th augment slot     | N/A                 | **Yes** (via select special augments) |
 
-### Historical (pre-26.12): Augment Sets (9 Named Sets, Patch 26.3–26.11)
+### Augment Sets (9 Named Sets, Patch 26.3–26.11) [HISTORICAL 26.3–26.11]
 
 **Removed in 26.12** — Riot removed the Trait/Set system entirely ("homogenized
 builds"). Former set effects return as standalone augments. Set labels survive
@@ -258,7 +271,8 @@ Set bonus tiers scaled at 2, 3, and 4 augments from the same set (historical).
 **Bread Sandwich (historical, pre-26.12)**: acquiring all three "Bread"
 augments (Bread and Butter, Bread and Cheese, Bread and Jam) granted a hidden
 "Bread Sandwich" buff: **250 ultimate haste** and **50 ability haste on each
-basic ability**. Re-verify against live 26.12 before citing.
+basic ability**. Not re-verified against live 26.12 (as of 2026-06; see
+"Historical gates and TODOs"); verify before citing.
 
 ### Hidden Combos (Official Wiki)
 
@@ -293,7 +307,7 @@ the original. Transmuted augments state this in their title.
 
 ---
 
-## 8. Patch 26.12 — Structural Changes (live since 2026-06-09)
+## 8. Patch 26.12 — Structural Changes [HISTORICAL 26.12; as of 2026-06 it was live since 2026-06-09; set removal also pinned by the CLAUDE.md contract]
 
 - **Traits / Augment Sets removed.** No active set bonuses; named set
   progression is gone. Historical set labels remain in scraped data.
@@ -302,14 +316,15 @@ the original. Transmuted augments state this in their title.
   Ability Augments that are usable for your champion") and Quest Augments
   (repeatable objective → reward). Corpus turnover: 40 removed, 59 added (live
   badge counts; official notes said 41/57).
-- **Selection mechanics unchanged:** official notes are silent on rounds /
-  slots / rerolls / tier sync / Golden Reroll — rounds at levels 3/7/11/15,
-  3 slots, 1 independent reroll per slot presumed intact. See "26.12 Live
-  Verification Gate" below for the pending in-game confirmation checklist.
+- **Selection mechanics unchanged (as of 26.12, 2026-06):** official notes are
+  silent on rounds / slots / rerolls / tier sync / Golden Reroll — rounds at
+  levels 3/7/11/15, 3 slots, 1 independent reroll per slot presumed intact.
+  In-game confirmation was never recorded; see "26.12 Live Verification Gate"
+  under "Historical gates and TODOs" below for the unclosed checklist.
 
 ---
 
-## 9. Urgot W Interactions (Verified)
+## 9. Urgot W Interactions [VERIFIED player-verified (date not recorded; Gemini test-case session)]
 
 Included as reference since this was the test case in the Gemini session.
 
@@ -334,18 +349,35 @@ attack (CAN crit, benefits from AS items) → re-activate W. High skill ceiling.
 
 ---
 
-## Data Collection TODO
+## Historical gates and TODOs [HISTORICAL 26.12]
+
+> **HISTORICAL — never formally closed; the repo advanced past 26.12 without
+> recording completion. Closing or waiving it is an owner decision. It is not a
+> current release gate.** The checklists below are kept as written for history.
+> The `26.12-phase2-complete` tag never existed (existing tags:
+> `26.12-phase0-complete`, `26.12-phase1-complete`, `26.12-phase3-complete`).
+
+### Data Collection TODO [HISTORICAL — status by evidence in the repo, 2026-10-05]
+
+Items are kept as originally written; the status note after each is what the
+repo shows, not a new mechanics claim.
 
 - [ ] Scrape complete augment list with tier + tags from arammayhem.com
+  → Status: scrape exists — step 6/19 of `scripts/update-data.sh` runs `scripts/scrape_arammayhem.py`; completeness of tier + tags not re-audited here.
 - [ ] Build champion→tag mapping from CommunityDragon data
+  → Status: pipeline exists — `scripts/update-data.sh` steps 8–9 (CDragon abilities) and 17/19 (`scripts/classify_champions.py` → `kit_tags`); not re-audited here.
 - [ ] Crowdsource or data-mine actual tier probability distribution per round
+  → Status: no evidence in the repo of completion (still UNVERIFIED, see §2).
 - [ ] Verify "item influence on smart tailoring" claim
+  → Status: no evidence of completion (still UNVERIFIED, see §4). Note: `scripts/generate_pool_rules.py` records `item_exclusions` (augment not offered if the player owns a specific item), which is a separate, narrower rule.
 - [ ] Map all augment set memberships
+  → Status: OBSOLETE — augment sets/traits were removed in 26.12 (§7, §8); set labels are historical metadata and never affect scoring.
 - [ ] Calculate N_tailored per champion archetype from actual pool data
+  → Status: no evidence of completion (§4 table remains estimates).
 
 ---
 
-## 26.12 Live Verification Gate (Session 12 — pending first live game)
+### 26.12 Live Verification Gate (Session 12 — was pending first live game) [HISTORICAL 26.12 — never closed; not a current release gate]
 
 OCR benchmark re-run 2026-06-12 under regenerated 26.12 data: 100% (16/16
 labeled crops, avg 221 ms). The corpus contains only pre-26.12 card names —

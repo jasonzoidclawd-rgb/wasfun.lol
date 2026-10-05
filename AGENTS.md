@@ -36,13 +36,17 @@ timestamp (see CLAUDE.md). Verification evidence: use `/usr/bin/diff`,
 
 - Check `git status --short --branch` before editing; preserve unrelated
   changes; call out suspicious pre-existing modifications.
-- Before overlay, data-ingest, or platform-roadmap work, read
+- Before overlay, data-ingest, or platform-roadmap work, treat
   `docs/handoffs/current-github-context.md`,
   `docs/handoffs/overlay-current-state.md`, and
-  `docs/plans/riot-api-bigquery-discovery.md` instead of rediscovering recent
-  state from scratch.
+  `docs/plans/riot-api-bigquery-discovery.md` as context to VERIFY against
+  code and git, not authority. Check `docs/README.md` for a doc's lifecycle
+  first.
 - Never hand-edit `public/data/` (generated; curated fields are pipeline-owned).
 - New user-facing copy goes through all five `messages/*.json` in one commit.
+- New configuration uses `WASFUN_*`; never introduce new `MAYHEM_*` names
+  (existing ones are legacy deployment names; the brand guard enforces the
+  list).
 - Tag before risky overlay work; the overlay's working state is sacred.
 - Data workflows commit to `main` (`update-data.yml` 10:00 + 22:00 UTC,
   `update-pbe-preview.yml` every 6 h) — rebase before pushing;
@@ -58,7 +62,7 @@ Three disclosure layers, enforced at generation time
    readable summaries, champion tiers/win-rates, S-tier combo teaser
    (≤3/champion, name+tier only). Useful and SEO-friendly, never enough to
    cheaply reconstruct the member product.
-2. **Member** — server-gated depth: pool construction, oracle scores and
+2. **Member** — server-gated depth: pool construction, fit scores (`oracleScore`) and
    breakdowns, full combos incl. traps, decision APIs, overlay model manifest.
    Gate with `requireActiveEntitlement()` on the server; hiding UI is not a
    gate. Trial access is a bounded lease, never a durable entitlement.
@@ -141,11 +145,31 @@ champions/augments — with member-only interactive drilldowns layered beneath.
 Prefer prose + cards over raw tables, mobile-first, locale-correct metadata.
 Public pages build trust; they do not hand over member depth.
 
-Ship the strongest truthful surface current data supports. A blocked future
-member enhancement (for example unavailable champion-specific WR/PR) must not
-hold an otherwise shippable canonical free/UI change in Draft; split the
-blocked target into a follow-up PR/issue. Never copy, infer, or fabricate
-member data merely to manufacture differentiation.
+Ship the strongest truthful surface current data supports; a blocked member
+enhancement never holds shippable canonical work (see "Shipping Separation").
+
+## Documentation Authority
+
+The source-of-truth hierarchy lives in `CLAUDE.md`; follow it. A filename
+grants no authority. Historical docs preserve the past and never command.
+When a doc conflicts with code or an owner decision, fix or relabel the doc in
+the same change. New handoff/plan/design docs must be added to `docs/README.md`
+with a status — enforced by `src/lib/__tests__/docs-lifecycle.test.ts`.
+
+## Shipping Separation
+
+- A blocked requirement blocks only the code necessary for that requirement.
+  Ready slice + blocked slice ⇒ PR A ships the ready slice; PR/issue B tracks
+  the blocked part.
+- Never fabricate, substitute, infer, or relabel unavailable data to make
+  blocked work look complete.
+
+Lesson: PR #79 bundled the complete canonical Champion Overview/Plan UI with
+member-only true champion-specific WR/PR, which the provider cannot supply
+(per-champion augment WR is a copy of the global rate). It sat in Draft and
+closed unmerged; the canonical UI and its drift guard never reached `main`
+and the legacy implementation survived. PR #90 later shipped the independent
+canonical slice plus its guard.
 
 ## Scope, Ownership, and Escalation
 
@@ -153,6 +177,12 @@ member data merely to manufacture differentiation.
   in-flight for one task; nothing in the repo is exempt from review or
   architecture scrutiny. When an instruction/handoff doc conflicts with code
   or git history, trust the repo and fix the doc.
+- Production behavior is not the spec; the canonical contract is (see
+  `CLAUDE.md` hierarchy).
+- Scope-expansion stop: if a task grows beyond its packet, stop and re-scope
+  before continuing.
+- Stale-handoff rule: a handoff older than the current base commit is a lead
+  to verify, never an instruction; re-check it against git and code.
 - After changing agent instructions or crossing a subsystem boundary,
   re-review the affected slice end to end (generation → payload → UI → tests)
   instead of assuming a neighboring area is someone else's.
@@ -184,6 +214,9 @@ is explicitly assigned. Avoid recursive agent nesting.
    and web/overlay parity handled.
 3. **Integration** — tests/lint/build green; works with existing routes and
    data; scoring-twin boundary respected.
+
+Independent review: the author of a substantial change is not its only
+verifier.
 
 Do not proceed past a failed gate without fixing it or explicitly documenting
 the deferral.

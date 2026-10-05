@@ -31,43 +31,67 @@ Derived from the Karpathy-style `CLAUDE.md` rules:
 
 Every handoff should include:
 
-1. Goal
-2. Files in scope
-3. Assumptions
-4. Exact change requested
-5. Verification command(s)
-6. Done criteria
-7. Open questions or risks
+1. Canonical contract / owner decision
+2. Goal
+3. Files in scope
+4. Current verified base (commit)
+5. Ships-now slice
+6. Blocked/future slice
+7. Assumptions
+8. Requested change
+9. Product/data/disclosure boundaries
+10. Intentional deviations
+11. Verification
+12. Done criteria
+13. Open risks
+
+If Ships-now and Blocked/future are independently actionable, they default to
+separate PRs.
 
 ## Copy/Paste Template
 
 ```md
 ## Handoff
 
+**Canonical Contract / Owner Decision**
+- [doc path or decision date; or "none"]
+
 **Goal**
 - [one concrete outcome]
 
 **Files In Scope**
 - `path/to/file`
-- `path/to/file`
+
+**Current Verified Base**
+- [commit sha the packet was verified against]
+
+**Ships-Now Slice**
+- [what can ship truthfully today]
+
+**Blocked / Future Slice**
+- [what is blocked, and on what]
 
 **Assumptions**
-- [assumption]
 - [assumption]
 
 **Requested Change**
 - [specific code/doc/test change]
 
+**Product / Data / Disclosure Boundaries**
+- [ladder level, locale, compliance limits]
+
+**Intentional Deviations**
+- [deviation from the canonical contract, or "none"]
+
 **Verification**
 - `npm test`
-- `npm run lint`
+- `npx eslint src scripts`
 
 **Done Criteria**
 - [observable condition]
-- [observable condition]
 
-**Open Questions / Risks**
-- [question or risk]
+**Open Risks**
+- [risk or question]
 ```
 
 ## Recommended Loop
@@ -82,10 +106,10 @@ Every handoff should include:
 
 - `CLAUDE.md` is the standing repo context and should stay stable.
 - `CO_WORKFLOW.md` is the reusable handoff contract between agents.
-- Recent repo state lives in handoff/plan docs, especially
-  `docs/handoffs/current-github-context.md`,
-  `docs/handoffs/overlay-current-state.md`, and
-  `docs/plans/riot-api-bigquery-discovery.md`; cite them in handoff packets
-  when the task touches overlay, collector, Riot API, or data platform work.
-- For this repo, validate web changes with `npm run lint`, `npm test`, and `npm run build`.
+- Handoff/plan docs (e.g. `docs/handoffs/current-github-context.md`,
+  `docs/handoffs/overlay-current-state.md`,
+  `docs/plans/riot-api-bigquery-discovery.md`) are context to VERIFY against
+  code and git, not authority. Check `docs/README.md` for a doc's lifecycle;
+  cite the verified base commit in handoff packets.
+- For this repo, validate web changes with `npx eslint src scripts`, `npm test`, and `npm run build`.
 - For overlay changes, also validate with `cd overlay && npm run build`.
