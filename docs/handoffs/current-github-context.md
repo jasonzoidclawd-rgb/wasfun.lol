@@ -1,9 +1,45 @@
 # Current GitHub Context
 
-Last verified locally for this docs update: `2026-07-06`.
+Last verified against GitHub for this docs update: `2026-10-05`.
 
-This file is context only. Re-verify with `gh` before making merge or release
-decisions.
+This file is context only. Re-verify current refs and PR state before making
+merge or release decisions.
+
+## 2026-10-05: Champion Overview drift incident
+
+Production `main` still had the 2026-09-24 legacy `ChampionHub` as the
+primary Champion Overview even though the 2026-09-27 prototype baseline and
+the owner-directed Champion slice explicitly made the prototype Overview
+canonical.
+
+The cause was procedural, not a mysterious code regression:
+
+- PR #79 (`redesign/champion-overview-prototype`) contained the approved
+  Champion Overview/Plan convergence, but remained Draft because the same PR
+  also named a future member target (true champion-specific WR + PR) that the
+  then-current data could not truthfully supply.
+- That unrelated member-data blocker held the already-shippable free/canonical
+  UI in Draft. Meanwhile `main` kept the earlier `ChampionHub` implementation.
+- By 2026-10-05 PR #79 had diverged to 61 commits ahead / 65 behind `main`
+  and was non-mergeable. Do not revive it as a merge base.
+- The modified Champion paths on `main` were byte-identical to #79's fork
+  point, so the reviewed 14-file Champion slice was safe to port onto current
+  `main` without overwriting later Champion work.
+
+Clean replacement branch: `fix/champion-overview-drift-guard`.
+
+The replacement also:
+- restores `ChampionOverview` as the shared Overview for every champion;
+- removes the now-orphaned legacy `ChampionHub`;
+- ports the Overview/Plan/free-data contract tests from #79;
+- makes the canonical Overview and shipping-separation rule explicit in
+  `AGENTS.md` and the prototype baseline.
+
+**Anti-drift rule:** an unavailable future member/data enhancement must not
+hold an otherwise complete canonical free/UI surface in a long-lived Draft.
+Split the blocked enhancement into a follow-up. Conversely, never invent or
+copy statistics to manufacture member differentiation.
+
 
 ## 2026-07-06: SEO/GEO + auth hardening arc (direct pushes to main, no PRs)
 
