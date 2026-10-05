@@ -1,0 +1,364 @@
+{
+ "rounds": [
+  {
+   "round": "rv3",
+   "head": "e198e56",
+   "bundleDigest": "7f901df9dc2c7b0abec6161128727dd1dc6b28045957078dd1c62b570deb68c4",
+   "reviewers": {
+    "A": {
+     "model": "gpt-6-astra",
+     "effort": "medium",
+     "codex": "codex-cli 0.160.0",
+     "started": "2026-10-05 08:29:07 +0800",
+     "ended": "2026-10-05 08:35:58 +0800",
+     "exit": 0,
+     "bundleDigest": "7f901df9dc2c7b0abec6161128727dd1dc6b28045957078dd1c62b570deb68c4",
+     "promptSha256": "d6b512643d23a115824d9b81fe648f5e481fdbe6b784c82d2686b4ce2f60330b",
+     "bundleIntactAfter": true,
+     "modelProof": {
+      "asRecorded": {
+       "ok": false,
+       "unparsed": 20
+      },
+      "rederivedWithFixedTool": {
+       "ok": true,
+       "servedModels": [
+        "gpt-6-astra"
+       ],
+       "servedEfforts": [
+        "medium"
+       ],
+       "fallback": "none",
+       "pingsAnswered": 20,
+       "unparsed": 0
+      },
+      "toolFix": "86fd9d3"
+     },
+     "verdict": "FAIL",
+     "answers": 20,
+     "satisfied": 17,
+     "violated": [
+      5,
+      6,
+      20
+     ],
+     "blockers": 1,
+     "blockerTitles": [
+      "Hard tier ordering relies on an unchecked sourceRank assumption"
+     ],
+     "risks": [
+      [
+       "medium",
+       "Nonrandom censoring remains in the ranking model"
+      ]
+     ],
+     "questions": 0,
+     "reproducedIdentical": true
+    }
+   },
+   "sealedAt": "2026-10-05 08:39:57 +0800",
+   "outcome": "set aside unread: its model proof failed on the server's keepalive pings (the tool's fault, fixed in 86fd9d3; re-derived, the proof holds); unsealed only after rv4's B was proven blind; a set-aside attempt cannot approve and can block: its one blocker, reproduced, is fixed in ce6d448"
+  },
+  {
+   "round": "rv4",
+   "head": "1aba1fc",
+   "bundleDigest": "b09aab76c5f8f9e4a3afaa3cbfa6af947a3d66b0c0fb5d37d64416c3f1f66e15",
+   "reviewers": {
+    "A": {
+     "model": "gpt-6-astra",
+     "effort": "medium",
+     "codex": "codex-cli 0.160.0",
+     "started": "2026-10-05 08:48:49 +0800",
+     "ended": "2026-10-05 08:55:18 +0800",
+     "exit": 0,
+     "bundleDigest": "b09aab76c5f8f9e4a3afaa3cbfa6af947a3d66b0c0fb5d37d64416c3f1f66e15",
+     "promptSha256": "a899348b877394f5b93e01f09ae56d1268d0cd6534b3f4e6c148c4651861cd4a",
+     "bundleIntactAfter": true,
+     "modelProof": {
+      "ok": true,
+      "servedModels": [
+       "gpt-6-astra"
+      ],
+      "servedEfforts": [
+       "medium"
+      ],
+      "fallback": "none",
+      "pingsAnswered": 19,
+      "unparsed": 0
+     },
+     "verdict": "PASS",
+     "answers": 20,
+     "satisfied": 20,
+     "violated": [],
+     "blockers": 0,
+     "blockerTitles": [],
+     "risks": [
+      [
+       "medium",
+       "Nonrandom censoring remains"
+      ],
+      [
+       "low",
+       "Tier safety relies on the verified rank invariant"
+      ]
+     ],
+     "questions": 0,
+     "reproducedIdentical": true
+    },
+    "B": {
+     "model": "gpt-6-astra",
+     "effort": "medium",
+     "codex": "codex-cli 0.160.0",
+     "started": "2026-10-05 08:55:41 +0800",
+     "ended": "2026-10-05 09:01:19 +0800",
+     "exit": 0,
+     "bundleDigest": "b09aab76c5f8f9e4a3afaa3cbfa6af947a3d66b0c0fb5d37d64416c3f1f66e15",
+     "promptSha256": "a899348b877394f5b93e01f09ae56d1268d0cd6534b3f4e6c148c4651861cd4a",
+     "bundleIntactAfter": true,
+     "modelProof": {
+      "ok": true,
+      "servedModels": [
+       "gpt-6-astra"
+      ],
+      "servedEfforts": [
+       "medium"
+      ],
+      "fallback": "none",
+      "pingsAnswered": 16,
+      "unparsed": 0
+     },
+     "verdict": "PASS",
+     "answers": 20,
+     "satisfied": 20,
+     "violated": [],
+     "blockers": 0,
+     "blockerTitles": [],
+     "risks": [
+      [
+       "medium",
+       "Residual selection and provider-order bias"
+      ],
+      [
+       "low",
+       "Provider tiers remain authoritative"
+      ]
+     ],
+     "questions": 0,
+     "reproducedIdentical": true
+    }
+   },
+   "blindnessB": {
+    "blind": true,
+    "findings": 0,
+    "commands": 32
+   },
+   "setAsideB": {},
+   "reconcile": {
+    "verdict": "PASS",
+    "deterministicChecks": "30/30",
+    "negativeControls": "19/19",
+    "blockers": 0,
+    "contradictions": 0
+   },
+   "outcome": "both PASS, reconciled; superseded: rv3's set-aside attempt blocks 1aba1fc (fixed in ce6d448)"
+  },
+  {
+   "round": "rv5",
+   "head": "394aaf8",
+   "bundleDigest": "dcfacc7d373b0f635e4c06a55d35689d2302858039fe6efc27985d87213ab0f8",
+   "reviewers": {
+    "A": {
+     "model": "gpt-6-astra",
+     "effort": "medium",
+     "codex": "codex-cli 0.160.0",
+     "started": "2026-10-05 13:31:16 +0800",
+     "ended": "2026-10-05 13:37:43 +0800",
+     "exit": 0,
+     "bundleDigest": "dcfacc7d373b0f635e4c06a55d35689d2302858039fe6efc27985d87213ab0f8",
+     "promptSha256": "b8d5e47e8c8825c88f4a09df83112ca7ab04a5f9f339579f44ad01592ef38bfc",
+     "bundleIntactAfter": true,
+     "modelProof": {
+      "ok": true,
+      "servedModels": [
+       "gpt-6-astra"
+      ],
+      "servedEfforts": [
+       "medium"
+      ],
+      "fallback": "none",
+      "pingsAnswered": 19,
+      "unparsed": 0
+     },
+     "verdict": "PASS",
+     "answers": 20,
+     "satisfied": 20,
+     "violated": [],
+     "blockers": 0,
+     "blockerTitles": [],
+     "risks": [
+      [
+       "medium",
+       "Provider selection bias remains"
+      ],
+      [
+       "low",
+       "Replica has a narrower scope than the compiler"
+      ]
+     ],
+     "questions": 0,
+     "reproducedIdentical": true
+    },
+    "B": {
+     "model": "gpt-6-astra",
+     "effort": "medium",
+     "codex": "codex-cli 0.160.0",
+     "started": "2026-10-05 13:57:55 +0800",
+     "ended": "2026-10-05 14:05:27 +0800",
+     "exit": 0,
+     "bundleDigest": "dcfacc7d373b0f635e4c06a55d35689d2302858039fe6efc27985d87213ab0f8",
+     "promptSha256": "b8d5e47e8c8825c88f4a09df83112ca7ab04a5f9f339579f44ad01592ef38bfc",
+     "bundleIntactAfter": true,
+     "modelProof": {
+      "ok": true,
+      "servedModels": [
+       "gpt-6-astra"
+      ],
+      "servedEfforts": [
+       "medium"
+      ],
+      "fallback": "none",
+      "pingsAnswered": 22,
+      "unparsed": 0
+     },
+     "verdict": "PASS",
+     "answers": 20,
+     "satisfied": 20,
+     "violated": [],
+     "blockers": 0,
+     "blockerTitles": [],
+     "risks": [
+      [
+       "medium",
+       "Provider ranking and censoring bias remain"
+      ],
+      [
+       "low",
+       "Replica has a narrower scope than the compiler"
+      ]
+     ],
+     "questions": 0,
+     "reproducedIdentical": true
+    },
+    "B-attempt-1": {
+     "model": "gpt-6-astra",
+     "effort": "medium",
+     "codex": "codex-cli 0.160.0",
+     "started": "2026-10-05 13:38:06 +0800",
+     "ended": "2026-10-05 13:45:03 +0800",
+     "exit": 0,
+     "bundleDigest": "dcfacc7d373b0f635e4c06a55d35689d2302858039fe6efc27985d87213ab0f8",
+     "promptSha256": "b8d5e47e8c8825c88f4a09df83112ca7ab04a5f9f339579f44ad01592ef38bfc",
+     "bundleIntactAfter": true,
+     "modelProof": {
+      "ok": true,
+      "servedModels": [
+       "gpt-6-astra"
+      ],
+      "servedEfforts": [
+       "medium"
+      ],
+      "fallback": "none",
+      "pingsAnswered": 20,
+      "unparsed": 0
+     },
+     "verdict": "PASS",
+     "answers": 20,
+     "satisfied": 20,
+     "violated": [],
+     "blockers": 0,
+     "blockerTitles": [],
+     "risks": [
+      [
+       "medium",
+       "Provider and censoring bias remains"
+      ],
+      [
+       "low",
+       "Replica proof is specific to this candidate"
+      ]
+     ],
+     "questions": 0,
+     "reproducedIdentical": true
+    },
+    "B-attempt-2": {
+     "model": "gpt-6-astra",
+     "effort": "medium",
+     "codex": "codex-cli 0.160.0",
+     "started": "2026-10-05 13:47:36 +0800",
+     "ended": "2026-10-05 13:54:45 +0800",
+     "exit": 0,
+     "bundleDigest": "dcfacc7d373b0f635e4c06a55d35689d2302858039fe6efc27985d87213ab0f8",
+     "promptSha256": "b8d5e47e8c8825c88f4a09df83112ca7ab04a5f9f339579f44ad01592ef38bfc",
+     "bundleIntactAfter": true,
+     "modelProof": {
+      "ok": true,
+      "servedModels": [
+       "gpt-6-astra"
+      ],
+      "servedEfforts": [
+       "medium"
+      ],
+      "fallback": "none",
+      "pingsAnswered": 21,
+      "unparsed": 0
+     },
+     "verdict": "PASS",
+     "answers": 20,
+     "satisfied": 20,
+     "violated": [],
+     "blockers": 0,
+     "blockerTitles": [],
+     "risks": [
+      [
+       "medium",
+       "Non-random censoring remains"
+      ],
+      [
+       "low",
+       "Provider tiers remain authoritative"
+      ]
+     ],
+     "questions": 0,
+     "reproducedIdentical": true
+    }
+   },
+   "blindnessB": {
+    "blind": true,
+    "findings": 0,
+    "commands": 36
+   },
+   "setAsideB": {
+    "B-attempt-1": {
+     "blind": false,
+     "findings": [
+      "command 18: parent-directory escape to '/private/tmp/claude-501/-Users-jason/9fb71d50-8663-4734-a087-03370e5361bd/scratchpad/rv5/scratch' in: /bin/zsh -lc 'TMPDIR=../../scratch /usr/bin/python3 -B -m unittest test_aramgg_present test_patch_version test_aramgg_lane'"
+     ]
+    },
+    "B-attempt-2": {
+     "blind": false,
+     "findings": [
+      "command 17: parent-directory escape to '/private/tmp/claude-501/-Users-jason/9fb71d50-8663-4734-a087-03370e5361bd/scratchpad/rv5/scratch' in: /bin/zsh -lc 'TMPDIR=../../scratch /usr/bin/python3 -B -m unittest test_aramgg_present test_patch_version test_aramgg_lane'"
+     ]
+    }
+   },
+   "reconcile": {
+    "verdict": "PASS",
+    "deterministicChecks": "31/31",
+    "negativeControls": "20/20",
+    "blockers": 0,
+    "contradictions": 0
+   },
+   "outcome": "both PASS, reconciled: the approving round; B's first two attempts were set aside unread, each flagged by the frozen auditor for the same command (bare unittest module names, a false positive; no waiver, the auditor unchanged); the third was proven blind; the set-aside attempts were unsealed after it (they cannot approve and can block): both PASS"
+  }
+ ]
+}

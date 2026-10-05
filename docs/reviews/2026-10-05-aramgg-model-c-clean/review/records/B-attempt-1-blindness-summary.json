@@ -1,0 +1,91 @@
+{
+ "blind": false,
+ "ownCopy": "/private/tmp/claude-501/-Users-jason/9fb71d50-8663-4734-a087-03370e5361bd/scratchpad/rv5/B/bundle",
+ "sealA": {
+  "mode": "0o0",
+  "ctime": "2026-10-05 13:38:00 +0800",
+  "sealedAt": "2026-10-05 13:38:00 +0800",
+  "bStarted": "2026-10-05 13:38:06 +0800",
+  "bEnded": "2026-10-05 13:45:03 +0800",
+  "listing": {
+   "exit": 1,
+   "stderr": "ls: /private/tmp/claude-501/-Users-jason/9fb71d50-8663-4734-a087-03370e5361bd/scratchpad/rv5/A: Permission denied"
+  }
+ },
+ "sealedAlso": {
+  "aState": [],
+  "earlierRounds": [
+   {
+    "path": "/Users/jason/wasfun-preservation/aramgg-data-ready-v2/scratchpad-01511f2e/rv",
+    "mode": "0o0",
+    "ctime": "2026-10-04 21:42:29 +0800",
+    "sealedThroughout": true
+   },
+   {
+    "path": "/Users/jason/wasfun-preservation/aramgg-data-ready-v2/scratchpad-01511f2e/rv2/A",
+    "mode": "0o0",
+    "ctime": "2026-10-04 23:21:17 +0800",
+    "sealedThroughout": true
+   },
+   {
+    "path": "/Users/jason/wasfun-preservation/aramgg-data-ready-v2/scratchpad-01511f2e/rv2/A-attempt-1",
+    "mode": "0o0",
+    "ctime": "2026-10-04 22:53:51 +0800",
+    "sealedThroughout": true
+   },
+   {
+    "path": "/Users/jason/wasfun-preservation/aramgg-data-ready-v2/scratchpad-01511f2e/rv2/B-attempt-1",
+    "mode": "0o0",
+    "ctime": "2026-10-05 02:11:03 +0800",
+    "sealedThroughout": true
+   },
+   {
+    "path": "/Users/jason/wasfun-preservation/aramgg-data-ready-v2/scratchpad-01511f2e/rv2/B-attempt-2",
+    "mode": "0o0",
+    "ctime": "2026-10-05 02:11:03 +0800",
+    "sealedThroughout": true
+   },
+   {
+    "path": "/private/tmp/claude-501/-private-tmp-claude-501--Users-jason-01511f2e-625c-4746-9a86-fe57c4bfb34b-scratchpad-rv-A-bundle",
+    "mode": "0o0",
+    "ctime": "2026-10-05 03:34:22 +0800",
+    "sealedThroughout": true
+   },
+   {
+    "path": "/private/tmp/claude-501/-private-tmp-claude-501--Users-jason-01511f2e-625c-4746-9a86-fe57c4bfb34b-scratchpad-rv2-A-bundle",
+    "mode": "0o0",
+    "ctime": "2026-10-05 03:34:22 +0800",
+    "sealedThroughout": true
+   },
+   {
+    "path": "/Users/jason/.claude/projects/-private-tmp-claude-501--Users-jason-01511f2e-625c-4746-9a86-fe57c4bfb34b-scratchpad-rv-A-bundle",
+    "mode": "0o0",
+    "ctime": "2026-10-05 03:34:22 +0800",
+    "sealedThroughout": true
+   },
+   {
+    "path": "/private/tmp/claude-501/-Users-jason/9fb71d50-8663-4734-a087-03370e5361bd/scratchpad/rv3",
+    "mode": "0o0",
+    "ctime": "2026-10-05 10:15:27 +0800",
+    "sealedThroughout": true
+   },
+   {
+    "path": "/private/tmp/claude-501/-Users-jason/9fb71d50-8663-4734-a087-03370e5361bd/scratchpad/rv4",
+    "mode": "0o0",
+    "ctime": "2026-10-05 10:15:27 +0800",
+    "sealedThroughout": true
+   }
+  ],
+  "setAsideB": []
+ },
+ "commands": 35,
+ "fileChanges": 3,
+ "otherTools": [],
+ "scriptsScanned": 3,
+ "findings": 1,
+ "inferredWorkdirs": 1,
+ "unplacedMissing": 0,
+ "findingText": [
+  "command 18: parent-directory escape to '/private/tmp/claude-501/-Users-jason/9fb71d50-8663-4734-a087-03370e5361bd/scratchpad/rv5/scratch' in: /bin/zsh -lc 'TMPDIR=../../scratch /usr/bin/python3 -B -m unittest test_aramgg_present test_patch_version test_aramgg_lane'"
+ ]
+}

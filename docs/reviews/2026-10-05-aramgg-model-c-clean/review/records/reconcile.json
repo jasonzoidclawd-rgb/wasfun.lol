@@ -1,0 +1,385 @@
+{
+ "verdict": "PASS",
+ "reviewedHead": "394aaf8304c66719ddb436b7edba245e79ead810",
+ "deterministic": "PASS",
+ "deterministicChecks": "31/31",
+ "gateChecks": {
+  "3": "PASS",
+  "24": "PASS",
+  "25": "PASS",
+  "26": "PASS"
+ },
+ "negativeControls": "20/20",
+ "negativeControlFailedChecks": {
+  "nc1-free-grade-swap": [
+   5,
+   10,
+   12,
+   21,
+   23
+  ],
+  "nc2-free-rate-injected": [
+   5,
+   9,
+   10,
+   21,
+   23,
+   24
+  ],
+  "nc3-member-wins-plus-one": [
+   5,
+   10,
+   21,
+   23,
+   30,
+   31
+  ],
+  "nc4-candidate-one-byte": [
+   1,
+   23
+  ],
+  "nc5-member-population-slip": [
+   5,
+   10,
+   13,
+   16,
+   21,
+   23,
+   30,
+   31
+  ],
+  "nc6-v1-measured-only-compiler": [
+   1,
+   7,
+   9,
+   10,
+   13,
+   14,
+   15,
+   16,
+   17,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   30,
+   31
+  ],
+  "nc7-censored-row-dropped": [
+   5,
+   7,
+   10,
+   14,
+   15,
+   16,
+   17,
+   20,
+   21,
+   22,
+   23,
+   30,
+   31
+  ],
+  "nc8-censored-row-sunk": [
+   5,
+   10,
+   20,
+   21,
+   23,
+   31
+  ],
+  "nc9-censored-row-invented-rate": [
+   5,
+   10,
+   15,
+   21,
+   23,
+   31
+  ],
+  "nc10-censored-row-global-rate": [
+   5,
+   10,
+   13,
+   14,
+   15,
+   16,
+   21,
+   23,
+   31
+  ],
+  "nc11-censored-row-other-champion-rate": [
+   5,
+   10,
+   15,
+   21,
+   23,
+   31
+  ],
+  "nc12-censored-row-graded-na": [
+   5,
+   7,
+   9,
+   10,
+   12,
+   21,
+   23,
+   24
+  ],
+  "nc13-unlisted-augment-added": [
+   5,
+   7,
+   10,
+   13,
+   14,
+   15,
+   16,
+   17,
+   20,
+   21,
+   22,
+   23,
+   30,
+   31
+  ],
+  "nc14-malformed-patch-accepted": [
+   5,
+   10,
+   15,
+   21,
+   23,
+   31
+  ],
+  "nc15-off-patch-rate-accepted": [
+   5,
+   10,
+   15,
+   21,
+   23,
+   31
+  ],
+  "nc16-posterior-crosses-tier": [
+   5,
+   10,
+   20,
+   21,
+   23,
+   31
+  ],
+  "nc17-provider-rank-swapped": [
+   5,
+   10,
+   20,
+   21,
+   23
+  ],
+  "nc18-candidate-source-tier": [
+   1,
+   5,
+   20,
+   21,
+   23,
+   31
+  ],
+  "nc19-catalog-rarity": [
+   1,
+   5,
+   6,
+   7,
+   10,
+   13,
+   14,
+   15,
+   16,
+   17,
+   20,
+   21,
+   22,
+   23,
+   29,
+   30,
+   31
+  ],
+  "nc20-rank-only-compiler": [
+   23,
+   26,
+   31
+  ]
+ },
+ "determinism": true,
+ "modelProof": {
+  "A": {
+   "requestedModels": [
+    "gpt-6-astra"
+   ],
+   "requestedEfforts": [
+    "medium"
+   ],
+   "sentModels": [
+    "gpt-6-astra"
+   ],
+   "sentEfforts": [
+    "medium"
+   ],
+   "servedModels": [
+    "gpt-6-astra"
+   ],
+   "servedEfforts": [
+    "medium"
+   ],
+   "fallback": "none",
+   "ok": true
+  },
+  "B": {
+   "requestedModels": [
+    "gpt-6-astra"
+   ],
+   "requestedEfforts": [
+    "medium"
+   ],
+   "sentModels": [
+    "gpt-6-astra"
+   ],
+   "sentEfforts": [
+    "medium"
+   ],
+   "servedModels": [
+    "gpt-6-astra"
+   ],
+   "servedEfforts": [
+    "medium"
+   ],
+   "fallback": "none",
+   "ok": true
+  }
+ },
+ "codexBuilds": {
+  "A": [
+   "codex-cli 0.160.0",
+   "112fae7a5a1223e673c8a1791d32338f37df8b527ff1159bb8adac6c4dbf1b4b"
+  ],
+  "B": [
+   "codex-cli 0.160.0",
+   "112fae7a5a1223e673c8a1791d32338f37df8b527ff1159bb8adac6c4dbf1b4b"
+  ]
+ },
+ "aSeal": {
+  "sealedAt": "2026-10-05 13:38:00 +0800",
+  "mode": "0o0",
+  "sealed": true,
+  "codexFilesNamingA": [],
+  "tmpFilesNamingA": []
+ },
+ "forensics": {
+  "pass": true,
+  "sha256": {
+   "blindness-tests/regressions.json": "6545d2dd71f81b79fb185dcdba69f54bec2108f7fde6d4895c809fc34cc99ab2",
+   "blindness-tests/results.txt": "584685dcac8506139b364cc1777eddfe1f181e655815278a74ae73107e31c4cd",
+   "blindness-tests/run.py": "c2e7b7331e09faa3d76b511370c085a96a0f1ec7ca4b576b26c30ce04622f0bb",
+   "blindness-tests/v2-blindness.py": "d21b7b3f2c30a99beae347833879e9035c47662414c7dca5709243284017a598",
+   "blindness.py": "9ccc14595f2fea58b5fb42c018484cba4759226807742b162af250c6ef0d55b5"
+  },
+  "selfTests": {
+   "v2": "50/50",
+   "regression": "6/6",
+   "adversarial": "32/32",
+   "fix": "7/7",
+   "hardening": "10/10",
+   "guard": "12/12",
+   "seal": "3/3"
+  },
+  "total": "120/120",
+  "problems": []
+ },
+ "auditorRerunReproduces": true,
+ "bundleDigest": "dcfacc7d373b0f635e4c06a55d35689d2302858039fe6efc27985d87213ab0f8",
+ "promptSha256": "b8d5e47e8c8825c88f4a09df83112ca7ab04a5f9f339579f44ad01592ef38bfc",
+ "artifacts": {
+  "free": "88f1ece31a9f1b3bb4628c599472837fbb706a91fd78ca8693c0aa5a00df51b9",
+  "member": "55266180ddb6caeef404d8b7423a300ce2f26b4b4b0ea375a78564e7b4301e51",
+  "report": "9cfb59d4e126756e88bc8c9bff29c73bb9275fded50d420e5d02528d86c25066"
+ },
+ "reviewers": {
+  "A": {
+   "verdict": "PASS",
+   "blockers": 0,
+   "risks": 2,
+   "questions": 0,
+   "bundleDigest": "dcfacc7d373b0f635e4c06a55d35689d2302858039fe6efc27985d87213ab0f8",
+   "allSatisfied": true,
+   "reproducedIdentical": true,
+   "exit": 0,
+   "started": "2026-10-05 13:31:16 +0800",
+   "ended": "2026-10-05 13:37:43 +0800",
+   "bundleIntactAfter": true
+  },
+  "B": {
+   "verdict": "PASS",
+   "blockers": 0,
+   "risks": 2,
+   "questions": 0,
+   "bundleDigest": "dcfacc7d373b0f635e4c06a55d35689d2302858039fe6efc27985d87213ab0f8",
+   "allSatisfied": true,
+   "reproducedIdentical": true,
+   "exit": 0,
+   "started": "2026-10-05 13:57:55 +0800",
+   "ended": "2026-10-05 14:05:27 +0800",
+   "bundleIntactAfter": true
+  },
+  "B-attempt-1": {
+   "verdict": "PASS",
+   "blockers": 0,
+   "risks": 2,
+   "questions": 0,
+   "bundleDigest": "dcfacc7d373b0f635e4c06a55d35689d2302858039fe6efc27985d87213ab0f8",
+   "allSatisfied": true,
+   "reproducedIdentical": true,
+   "exit": 0,
+   "started": "2026-10-05 13:38:06 +0800",
+   "ended": "2026-10-05 13:45:03 +0800",
+   "bundleIntactAfter": true
+  },
+  "B-attempt-2": {
+   "verdict": "PASS",
+   "blockers": 0,
+   "risks": 2,
+   "questions": 0,
+   "bundleDigest": "dcfacc7d373b0f635e4c06a55d35689d2302858039fe6efc27985d87213ab0f8",
+   "allSatisfied": true,
+   "reproducedIdentical": true,
+   "exit": 0,
+   "started": "2026-10-05 13:47:36 +0800",
+   "ended": "2026-10-05 13:54:45 +0800",
+   "bundleIntactAfter": true
+  }
+ },
+ "blindnessB": {
+  "blind": true,
+  "findings": 0,
+  "commands": 36
+ },
+ "seals": {
+  "aState": {},
+  "earlierRounds": {
+   "/Users/jason/wasfun-preservation/aramgg-data-ready-v2/scratchpad-01511f2e/rv": true,
+   "/Users/jason/wasfun-preservation/aramgg-data-ready-v2/scratchpad-01511f2e/rv2/A": true,
+   "/Users/jason/wasfun-preservation/aramgg-data-ready-v2/scratchpad-01511f2e/rv2/A-attempt-1": true,
+   "/Users/jason/wasfun-preservation/aramgg-data-ready-v2/scratchpad-01511f2e/rv2/B-attempt-1": true,
+   "/Users/jason/wasfun-preservation/aramgg-data-ready-v2/scratchpad-01511f2e/rv2/B-attempt-2": true,
+   "/private/tmp/claude-501/-private-tmp-claude-501--Users-jason-01511f2e-625c-4746-9a86-fe57c4bfb34b-scratchpad-rv-A-bundle": true,
+   "/private/tmp/claude-501/-private-tmp-claude-501--Users-jason-01511f2e-625c-4746-9a86-fe57c4bfb34b-scratchpad-rv2-A-bundle": true,
+   "/Users/jason/.claude/projects/-private-tmp-claude-501--Users-jason-01511f2e-625c-4746-9a86-fe57c4bfb34b-scratchpad-rv-A-bundle": true,
+   "/private/tmp/claude-501/-Users-jason/9fb71d50-8663-4734-a087-03370e5361bd/scratchpad/rv3": true,
+   "/private/tmp/claude-501/-Users-jason/9fb71d50-8663-4734-a087-03370e5361bd/scratchpad/rv4": true
+  },
+  "setAsideB": {
+   "B-attempt-1": true,
+   "B-attempt-2": true
+  }
+ },
+ "blockers": [],
+ "contradictions": [],
+ "problems": []
+}

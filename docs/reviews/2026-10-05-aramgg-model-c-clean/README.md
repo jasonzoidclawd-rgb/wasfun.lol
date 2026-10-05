@@ -80,3 +80,19 @@ are generated from `analysis/analysis.json`; every count is of rows, never a row
 
 The reviewers' full answers and the bundle stay outside the repository, in `~/wasfun-preservation/`, because they cite
 paid-derived values.
+
+## The review rounds
+
+| Round | Reviewed | Outcome |
+|---|---|---|
+| `rv3` | `e198e56` | Reviewer A only. It was set aside unread when its model proof failed. The proof tool, not the run, was at fault: it counted the server's keepalive pings as unparsed messages (fixed in `86fd9d3`; re-derived with the fixed tool, the proof holds). A set-aside attempt cannot approve, but it can block, so it was unsealed after `rv4`'s reviewer B was proven blind. It returned FAIL with one blocker: a column was ordered by `sourceRank` alone, so ranks that contradict the tiers could put a weaker tier above a stronger one. The blocker reproduced, and `ce6d448` fixes it. |
+| `rv4` | `1aba1fc` | A and B both PASS, and B was proven blind. Superseded, because `rv3`'s blocker holds at `1aba1fc`. |
+| `rv5` | `394aaf8` | A and B both PASS, and B was proven blind. B's first two attempts were set aside unread: in each, the frozen auditor flagged the same command, `TMPDIR=../../scratch python3 -B -m unittest test_aramgg_present test_patch_version test_aramgg_lane`. Its bare module names are not operands, so the auditor placed it at the copy's root, where `../../scratch` leaves the copy. It ran in `repo/scripts`, where the modules are, and its temporary files were in B's own `scratch/`. No finding was waived and the auditor was not changed. The third attempt was proven blind, with every seal held, the set-aside attempts' included. A and both set-aside attempts were unsealed after it, because a set-aside attempt can block; all four reviews PASS. Reconciled: PASS, 31/31 deterministic checks, 20/20 negative controls, 0 blockers, 0 contradictions. This is the approving round. |
+
+`review/records/` holds the approving round's records:
+
+- each reviewer's run record and model proof, the set-aside attempts' included;
+- A's seal, the seal check after each B attempt, the unseals and the reconciliation;
+- the summary of each B attempt's blindness audit, with the auditor's finding for a set-aside attempt;
+- `preserved.json`, the sha256 of every file of the round and where it is preserved;
+- `rounds.json`, every round's verdicts, counts and blocker and risk titles.
