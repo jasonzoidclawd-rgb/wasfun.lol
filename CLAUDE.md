@@ -102,7 +102,7 @@ Rust changes additionally need a release build plus a binary timestamp check;
 
 ```bash
 cd overlay && npx tauri build 2>&1 | tail -5
-stat -f "%Sm %N" src-tauri/target/release/mayhem-oracle-overlay
+stat -f "%Sm %N" src-tauri/target/release/wasfun-overlay
 ```
 
 rtk caveat: when command output is verification evidence, use absolute tool

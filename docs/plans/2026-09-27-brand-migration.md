@@ -63,13 +63,13 @@ and the "Oracle" feature vocabulary.
 | f. `overlay/src/components/CoachPanel.tsx` | Visible heading "Oracle Coach" → "Coach" |
 | g. `src/app/api/v1/route.ts` | "oracle scores" → "fit scores" |
 | h. `overlay/graphify-out/.graphify_*` | Untracked (`git rm --cached`; already covered by `.gitignore`) |
+| i. Overlay build identity | `tauri.conf.json` `productName` "Mayhem Oracle" → "wasfun.lol"; Cargo package `mayhem-oracle-overlay` → `wasfun-overlay` and lib `mayhem_oracle_lib` → `wasfun_overlay_lib` (`main.rs`, `tests/*.rs`, `Cargo.lock`); `windows-overlay.yml` artifact → `wasfun-overlay-windows-unsigned`; CLAUDE.md release-binary path → `wasfun-overlay`. Tester note: the installer/install folder is now wasfun.lol, so a new install may sit beside the old one; uninstall "Mayhem Oracle" (app data is kept, see the identifier row below; `overlay/README.md` carries the note) |
 
 ### Still kept (allowlisted)
 
 | Identifier | Reason | Migration path |
 | --- | --- | --- |
 | `overlay/src-tauri/tauri.conf.json` `identifier` `com.mayhem-oracle.overlay` | The OS app-data dir (consent and collector state) is keyed on it | Permanent compat until a release moves app data, then rename |
-| `tauri.conf.json` `productName` "Mayhem Oracle"; Cargo crate `mayhem-oracle-overlay` and lib `mayhem_oracle_lib` (`main.rs`, `tests/*.rs`, `Cargo.lock`); `.github/workflows/windows-overlay.yml` artifact name; CLAUDE.md release-binary path | Pending overlay-identity PR (needs a Tauri release build) | Rename together in that PR, then delete these allowlist entries |
 | `MAYHEM_*` env names (`MAYHEM_DATA_DIR`, `MAYHEM_MODEL_SIGNING_KEY`, `MAYHEM_OVERLAY_*`, `MAYHEM_API_BASE`, `MAYHEM_TELEMETRY_ENDPOINT`, `MAYHEM_DEVICE_TOKEN`, `MAYHEM_PUBLISH_STATUS`) | Compatibility debt: deployment config | Coordinated Vercel env / GitHub secret rename plus code change; new config must use `WASFUN_*` |
 | `docs/reviews/2026-10-05-aramgg-model-c-clean/**` (local path `/Users/jason/Desktop/mayhem-oracle…` and npm script banners only) | Hash-bound evidence; the verifier re-hashes the logs | None (immutable) |
 | Historical docs prose | Records of what was true at the time | None |

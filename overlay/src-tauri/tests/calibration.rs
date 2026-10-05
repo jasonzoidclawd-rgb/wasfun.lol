@@ -1,4 +1,4 @@
-use mayhem_oracle_lib::calibration::{
+use wasfun_overlay_lib::calibration::{
     physical_card_rects, physical_to_logical_rect, select_viewport, MonitorInfo, Rect,
 };
 
