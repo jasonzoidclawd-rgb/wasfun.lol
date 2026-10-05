@@ -40,7 +40,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   };
 }
 
-/** Champion Plan tab (Broadcast): the six augments per rarity, metered daily for free visitors. */
+/** Champion Plan tab (Broadcast): every offered augment with public global WR/PR; the meter controls rationale depth. */
 export default async function ChampionPlanPage({ params }: { params: Promise<{ locale: string; slug: string }> }) {
   const { locale, slug } = await params;
   setRequestLocale(locale);
@@ -58,20 +58,26 @@ export default async function ChampionPlanPage({ params }: { params: Promise<{ l
     : null;
   // Labelled with the statistics patch the header shows, not the feed's own label.
   const plan = payload
-    ? { ...buildChampionPlan({ payload, championKit: champ.kit_tags ?? [], catalog: augments, stats: loadAugmentStats() }), patch }
+    ? { ...buildChampionPlan({ payload, championKit: champ.kit_tags ?? [], catalog: augments, stats: loadAugmentStats(), locale }), patch }
     : null;
+  // A live champion resolving to zero offered augments is a pipeline fault, not
+  // an empty product state, so it must not read as "this champion has none".
+  const poolEmpty = !!plan && plan.columns.every((c) => c.rows.length === 0);
 
   return (
     <div>
       <RememberChampion slug={slug} />
       <ChampionHeader champ={champ} champions={champions} patch={patch} locale={locale} tab="plan" />
-      {plan ? (
+      {plan && !poolEmpty ? (
         <PlanView slug={slug} champion={name} plan={plan} />
       ) : (
-        // Kill switch off (or no data): no grade and no augment number is rendered.
+        // Kill switch off, no data, or an empty pool: no grade and no augment
+        // number is rendered, and the two causes say different things.
         <section className="py-10">
           <h1 className="bc-h2">{t("planFor", { champion: name, patch })}</h1>
-          <p className="mt-3 text-[var(--color-text-secondary)]">{t("unavailable")}</p>
+          <p className="mt-3 text-[var(--color-text-secondary)]">
+            {poolEmpty ? t("poolUnavailable") : t("unavailable")}
+          </p>
         </section>
       )}
     </div>

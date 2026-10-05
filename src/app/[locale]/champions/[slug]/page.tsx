@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { ChampionHeader } from "@/components/champions/ChampionHeader";
+import { ChampionOverview, type ChampionOverviewAugment, type ChampionOverviewStat } from "@/components/champions/ChampionOverview";
 import { V3AdSlot } from "@/components/ads/V3AdSlot";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { requireActiveEntitlement } from "@/lib/entitlements/server";
-import { MembershipGate } from "@/components/membership/MembershipGate";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { computeOracleScore, type ComboTier } from "@/lib/scoring/oracle-score";
@@ -13,7 +13,7 @@ import { buildPoolProfile } from "@/lib/scoring/augment-tailoring";
 import { getChampionAugmentPool } from "@/lib/scoring/pool-orchestrator";
 import { analyzeInteractions, type MechanicalInteraction, type AugmentMechanic } from "@/lib/scoring/augment-interactions";
 import { localizedDescription, localizedName } from "@/lib/i18n/localized-name";
-import { buildComboTierLookup } from "@/lib/data/combo-lookup";
+import { buildComboTierLookup, resolveChampionCombos } from "@/lib/data/combo-lookup";
 import { readChampionsFile } from "@/lib/data/read-public-file";
 import { routing, type Locale } from "@/i18n/routing";
 import { ChampionMatrixClient } from "@/components/champions/ChampionMatrixClient";
@@ -32,14 +32,11 @@ import {
 } from "@/components/champions/PoolConstructionSection";
 import type { DecisionGrade } from "@/lib/contracts/decision";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { ChampionHub } from "@/components/pick/ChampionHub";
 import { RememberChampion } from "@/components/home/RememberChampion";
-import { loadIconIndex, loadItemNames } from "@/lib/score/assets";
-import { loadScorePack } from "@/lib/score/pack";
 import { loadAugmentStats } from "@/lib/augments/broadcast-stats";
 import { FollowButton } from "@/components/member/FollowButton";
-import { buildPickPayload } from "@/lib/score/pick-payload";
 import { languageAlternates, localizedUrl } from "@/lib/site";
+import { Link } from "@/i18n/navigation";
 
 type ChampionData = ChampionDetailChampion;
 type AugmentData = ChampionDetailAugment;
@@ -141,14 +138,6 @@ export default async function ChampionPage({
 
   const champ = champions.find((c) => c.slug === slug);
   if (!champ) notFound();
-
-  // v3 hub: the same payload the Pick screen uses. Null while the augment
-  // statistics kill switch is off, so no grade or augment number renders.
-  const th = await getTranslations("hub");
-  const scorePack = loadScorePack();
-  const hubPayload = scorePack
-    ? buildPickPayload({ pack: scorePack, slug, locale, championRecord: champ, icons: loadIconIndex(), items: loadItemNames() })
-    : null;
 
   // Member decision content (pool construction, scored rankings) is gated on an
   // active entitlement — not merely being signed in. A logged-in non-member
@@ -408,6 +397,53 @@ export default async function ChampionPage({
       missileSpeed: t("statMissileSpeed"),
     },
   };
+  const overviewStats: ChampionOverviewStat[] = champ.baseStats
+    ? [
+        { label: baseStatsCopy.rows.health, value: champ.baseStats.baseHP },
+        { label: baseStatsCopy.rows.attackDamage, value: champ.baseStats.baseAD },
+        { label: baseStatsCopy.rows.attackSpeed, value: champ.baseStats.baseAS },
+        { label: baseStatsCopy.rows.attackRange, value: champ.baseStats.attackRange },
+        { label: baseStatsCopy.rows.moveSpeed, value: champ.baseStats.moveSpeed },
+        { label: baseStatsCopy.rows.armor, value: champ.baseStats.baseArmor },
+        { label: baseStatsCopy.rows.magicResist, value: champ.baseStats.baseMR },
+      ]
+        .filter((row): row is { label: string; value: number } => typeof row.value === "number")
+        .map((row) => ({ label: row.label, value: String(row.value) }))
+    : [];
+
+  // The standalone prototype's "Synergy augments" are the public curated
+  // champion↔augment teaser. WR/PR below are still global augment statistics;
+  // champion-specific statistical synergy remains member-only.
+  const publicAugmentBySlug = new Map(publicData.augments.map((augment) => [augment.slug, augment]));
+  const overviewSeen = new Set<string>();
+  const overviewAugments: ChampionOverviewAugment[] = resolveChampionCombos(
+    slug,
+    publicData.combos,
+    publicData.augments,
+  )
+    .slice(0, 3)
+    .flatMap((combo) => {
+      if (overviewSeen.has(combo.augmentSlug)) return [];
+      const augment = publicAugmentBySlug.get(combo.augmentSlug);
+      if (!augment) return [];
+      overviewSeen.add(combo.augmentSlug);
+      const stat = augment.augmentId ? augmentStats?.byId.get(augment.augmentId) : undefined;
+      return [
+        {
+          slug: augment.slug,
+          name: localizedName(augment, locale),
+          icon: augment.icon,
+          rarity: augment.rarity,
+          type: augment.type && augment.type !== "standalone" ? augment.type : null,
+          kit: augment.kit_tags ?? [],
+          wr: stat?.wr ?? null,
+          pr: stat?.pr ?? null,
+          wrDay: stat?.wrDay ?? null,
+          prDay: stat?.prDay ?? null,
+        },
+      ];
+    });
+
   const mechanicLabels: MechanicLabels = {
     ABILITY_CRIT: t("mechanicAbilityCrit"),
     ON_HIT: t("mechanicOnHit"),
@@ -466,21 +502,19 @@ export default async function ChampionPage({
       <JsonLd data={championJsonLd} />
       <ChampionHeader champ={champ} champions={champions} patch={patch} locale={locale} tab="overview" />
 
-      <div className="max-w-4xl py-6">
-      {/* ─── v3 decision hub: Plan card, graded augments, boots, build orders ─── */}
+      <div>
       <RememberChampion slug={slug} />
-      {hubPayload ? (
-        <ChampionHub payload={hubPayload} />
-      ) : (
-        <p className="glass-card p-4 text-[var(--color-text-secondary)]">{th("unavailable")}</p>
-      )}
+      <ChampionOverview
+        championName={champName}
+        championSlug={slug}
+        kit={champ.kit_tags ?? []}
+        stats={overviewStats}
+        augments={overviewAugments}
+        statsOn={!!augmentStats}
+      />
 
       <FollowButton slug={slug} champion={champName} />
       <V3AdSlot slot="v3-champion" />
-
-      {/* ─── Reference: everything the page showed before v3, collapsed ─── */}
-      <details className="mt-6">
-        <summary className="min-h-11 cursor-pointer py-2 font-semibold">{th("reference")}</summary>
 
       {/* ─── Base Stats ─── */}
       {champ.baseStats && (
@@ -632,10 +666,6 @@ export default async function ChampionPage({
         gated={!isMember}
         signInUrl="/account"
         signInNextPath={!isAuthenticated ? `/champions/${slug}` : undefined}
-        // The server gate is requireActiveEntitlement(), so signing in is a
-        // step toward access, never access itself. Each state says exactly
-        // what stands between the reader and the pool: a signed-in non-member
-        // needs an active membership, not another sign-in.
         gateCopy={!isMember ? (isAuthenticated ? {
           title: t("poolGateMemberTitle"),
           description: t("poolGateMemberDescription"),
@@ -647,8 +677,8 @@ export default async function ChampionPage({
         }) : undefined}
       />
 
-      <section className="glass-card p-4">
-        {isMember ? (
+      {isMember && (
+        <section className="glass-card p-4">
           <ChampionMatrixClient
             championSlug={champ.slug}
             augmentNames={Object.fromEntries(augments.map((a) => [a.slug, localizedName(a, locale)]))}
@@ -676,58 +706,51 @@ export default async function ChampionPage({
               lockedCta: tm("lockedCta"),
             }}
           />
-        ) : (
-          <MembershipGate title={tm("lockedTitle")} body={tm("lockedBody")} cta={tm("lockedCta")} />
-        )}
-      </section>
+        </section>
+      )}
 
       {/* ─── Augment Rankings (member-gated: scores + breakdowns) ─── */}
-      <section className="glass-card p-4">
-        <h2 className="text-sm font-bold mb-1 border-l-2 border-[var(--color-neon-primary)] pl-2">
-          {t("augments")} — {t("oracleRanked")}
-        </h2>
-        {isMember ? (
+      {isMember && (
+        <section className="glass-card p-4">
+          <h2 className="text-sm font-bold mb-1 border-l-2 border-[var(--color-neon-primary)] pl-2">
+            {t("augments")} — {t("oracleRanked")}
+          </h2>
           <>
-            <p className="text-[10px] text-[var(--color-text-muted)] mb-3 pl-3">
-              <span className="font-medium text-[var(--color-text-primary)]">N={pool?.total ?? 0}</span>
-              <span> {t("poolKnownTotal", { total: augments.length })}</span>
-              {poolProfile.resource !== "mana" && (
-                <span>
-                  {" · "}
-                  {poolProfile.resource === "none"
-                    ? t("resourceNone")
-                    : poolProfile.resource === "energy"
-                      ? t("resourceEnergy")
-                      : t("resourceMana")}
-                </span>
-              )}
-              {abilityProfile && (
-                <span> · {attackTypeLabel[abilityProfile.attackType] ?? abilityProfile.attackType}</span>
-              )}
-            </p>
+              <p className="text-[10px] text-[var(--color-text-muted)] mb-3 pl-3">
+                <span className="font-medium text-[var(--color-text-primary)]">N={pool?.total ?? 0}</span>
+                <span> {t("poolKnownTotal", { total: augments.length })}</span>
+                {poolProfile.resource !== "mana" && (
+                  <span>
+                    {" · "}
+                    {poolProfile.resource === "none"
+                      ? t("resourceNone")
+                      : poolProfile.resource === "energy"
+                        ? t("resourceEnergy")
+                        : t("resourceMana")}
+                  </span>
+                )}
+                {abilityProfile && (
+                  <span> · {attackTypeLabel[abilityProfile.attackType] ?? abilityProfile.attackType}</span>
+                )}
+              </p>
 
-            <div className="space-y-1.5">
-              {topAugments.map(({ aug, score, breakdown }, i) => (
-                <AugmentRow
-                  key={aug.slug}
-                  rank={i + 1}
-                  aug={aug}
-                  winRate={aug.augmentId ? (augmentStats?.byId.get(aug.augmentId)?.wr ?? null) : null}
-                  score={score}
-                  breakdown={breakdown}
-                  pillLabels={pillLabels}
-                  locale={locale}
-                />
-              ))}
-            </div>
-          </>
-        ) : (
-          <div className="mt-3">
-            <MembershipGate title={tm("lockedTitle")} body={tm("lockedBody")} cta={tm("lockedCta")} />
-          </div>
-        )}
-      </section>
-      </details>
+              <div className="space-y-1.5">
+                {topAugments.map(({ aug, score, breakdown }, i) => (
+                  <AugmentRow
+                    key={aug.slug}
+                    rank={i + 1}
+                    aug={aug}
+                    winRate={aug.augmentId ? (augmentStats?.byId.get(aug.augmentId)?.wr ?? null) : null}
+                    score={score}
+                    breakdown={breakdown}
+                    pillLabels={pillLabels}
+                    locale={locale}
+                  />
+                ))}
+              </div>
+            </>
+        </section>
+      )}
       </div>
     </div>
   );

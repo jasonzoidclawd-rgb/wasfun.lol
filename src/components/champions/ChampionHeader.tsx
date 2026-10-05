@@ -13,7 +13,6 @@ import { memberExtrasEnabled } from "@/lib/plans/flags";
 import { loadChampionHistory, loadChampionLetters, loadPatchState } from "@/lib/score/pack";
 
 const ROLES = new Set(["assassin", "fighter", "mage", "marksman", "support", "tank"]);
-const KIT_TAGS = new Set(["attack", "ability", "cc", "crit", "dot", "haste", "heal_shield", "movement", "on_hit", "tank", "mana"]);
 const TIER_KEY: Record<string, string> = { "S+": "god", S: "strong", A: "good", B: "average", C: "weak" };
 
 export type HeaderChampion = LocalizedNameRecord & {
@@ -61,7 +60,6 @@ export async function ChampionHeader({
   const hasAnyStatistic = hasWinRate || hasPickRate || champ.tier != null || champ.rank != null;
 
   const changes = loadChampionChanges().get(slug) ?? null;
-  const kitLabel = (k: string) => (KIT_TAGS.has(k) ? tb(`kitTag.${k}`) : k);
   const roleLabel = (r: string) => (ROLES.has(r) ? tf(r) : r);
   const measuredOn = readStatsMeasuredOn();
   const statsDate = measuredOn ? new Date(`${measuredOn}T12:00:00Z`).toLocaleDateString(locale, { month: "short", day: "numeric", timeZone: "UTC" }) : null;
@@ -176,16 +174,6 @@ export async function ChampionHeader({
           <PlanTabMeta slug={slug} />
         </Link>
       </nav>
-      {tab === "overview" && (champ.kit_tags ?? []).length > 0 && (
-        <div className="mt-5 flex flex-wrap items-center gap-1.5">
-          <span className="mr-2 font-display text-[13px] font-bold uppercase tracking-[.1em] text-[var(--color-text-muted)]">{tb("kit")}</span>
-          {(champ.kit_tags ?? []).map((tag) => (
-            <span key={tag} className="border border-[var(--color-border-hover)] px-2.5 py-1.5 text-[13px] font-semibold leading-none text-[var(--color-text-secondary)]">
-              {kitLabel(tag)}
-            </span>
-          ))}
-        </div>
-      )}
     </section>
   );
 }

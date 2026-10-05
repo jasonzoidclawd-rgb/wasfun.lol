@@ -123,7 +123,16 @@ locale-degraded data breaks the product even when app tests are green.
 - Hardcoded patch numbers in workflows/scripts are bugs — read the patch from
   `meta.json` or fail loudly.
 
-## Champion Pages: Editorial, Not Table Dumps
+## Champion Pages: Canonical Overview, Editorial Depth
+
+The shared `/[locale]/champions/[slug]` Overview is a product contract, not a
+scratch surface. `src/components/champions/ChampionOverview.tsx` is the
+canonical Overview component and
+`src/lib/__tests__/champion-overview-prototype.test.ts` is its drift guard.
+Do not reintroduce the legacy `ChampionHub` as Champion Overview, collapse the
+canonical Overview into a generic "Reference" drawer, or special-case named
+champions. Any intentional Champion IA change needs an explicit product-owner
+decision and a matching contract-test update.
 
 Target feel (aramgg-style blogpost, better than wiki references): fast public
 page with a hero/quick-recommendation, concise "why this works" reasoning,
@@ -131,6 +140,12 @@ patch-freshness and confidence signals, clear trap warnings, related
 champions/augments — with member-only interactive drilldowns layered beneath.
 Prefer prose + cards over raw tables, mobile-first, locale-correct metadata.
 Public pages build trust; they do not hand over member depth.
+
+Ship the strongest truthful surface current data supports. A blocked future
+member enhancement (for example unavailable champion-specific WR/PR) must not
+hold an otherwise shippable canonical free/UI change in Draft; split the
+blocked target into a follow-up PR/issue. Never copy, infer, or fabricate
+member data merely to manufacture differentiation.
 
 ## Scope, Ownership, and Escalation
 
