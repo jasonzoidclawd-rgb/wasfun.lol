@@ -8,6 +8,9 @@ docs/reviews/2026-10-05-aramgg-model-c-clean/ included), and HEAD must have no t
 run-verifier.sh's output at HEAD itself; NEGCTL_DIR holds negctl.py's per-control outputs, from a commit that differs
 from HEAD only in the review documents. BUNDLE.json records the commits; MANIFEST.sha256 lists every other file; the
 digest is the sha256 of MANIFEST.sha256. The tree is then made read-only except an empty scratch/ for the reviewer.
+current-catalog/ is origin/main's catalog and roster. When main has moved since the merge base, nothing it changed may
+be a file the branch changes, and the verifier's check 29 must have passed on exactly that catalog and roster (byte-
+identical free and member artifacts, the report equal but for its inputs).
 """
 import hashlib, io, json, os, shutil, subprocess, sys, tarfile
 from pathlib import Path
@@ -46,8 +49,11 @@ def extract(tar_bytes, dest):
 
 head = git("rev-parse", "HEAD").strip()
 main = git("merge-base", "HEAD", "origin/main").strip()
+tip = git("rev-parse", "origin/main").strip()
 assert not git("status", "--porcelain", "--untracked-files=no").strip(), "tracked changes in the worktree"
 changed = git("diff", "--name-only", main, head).split()
+moved = git("diff", "--name-only", main, tip).split()
+assert not set(moved) & set(changed), sorted(set(moved) & set(changed))
 out.mkdir(parents=True)
 extract(git("archive", "--format=tar", head, binary=True), out / "repo")
 (out / "diffs").mkdir()
@@ -71,7 +77,7 @@ for src, dst in ((ARTIFACTS, "artifacts"), (V1_ARTIFACTS, "v1-artifacts")):
         shutil.copy2(src / name, out / dst / name)
 (out / "current-catalog").mkdir()
 for name in ("augments", "champions"):
-    (out / "current-catalog" / f"{name}.json").write_bytes(git("show", f"origin/main:public/data/{name}.json", binary=True))
+    (out / "current-catalog" / f"{name}.json").write_bytes(git("show", f"{tip}:public/data/{name}.json", binary=True))
 (out / "verifier").mkdir()
 for name in ("verdict.json", "stdout.txt", "command.txt", "run.json"):
     shutil.copy2(verifier / name, out / "verifier" / name)
@@ -96,8 +102,9 @@ assert verdict["verdict"] == "PASS" and vrun["exit"] == 0 and vrun["head"] == he
 assert neg["caught"] == neg["of"] and {p.name for p in (out / "negative-controls").iterdir()} == set(neg["controls"])
 assert all(sha(out / "negative-controls" / k / "verdict.json") == v["fullVerdictSha256"] for k, v in neg["controls"].items())
 assert all(p.startswith(DOCS + "/") for p in git("diff", "--name-only", neg["head"], head).split()), neg["head"]
-for name in ("augments", "champions"):
-    assert sha(out / "current-catalog" / f"{name}.json") == sha(out / "repo" / "public" / "data" / f"{name}.json"), name
+c29 = next(c for c in verdict["checks"] if c["n"] == 29)  # the verifier compiled with exactly this catalog and roster
+assert c29["status"] == "PASS" and all(c29["evidence"][n] == sha(out / "current-catalog" / f"{n}.json") for n in ("augments", "champions")), c29
+same = all(sha(out / "current-catalog" / f"{n}.json") == sha(out / "repo" / "public" / "data" / f"{n}.json") for n in ("augments", "champions"))
 report = json.loads((out / "artifacts" / "presentation-report.json").read_text())
 passed = sum(c["status"] == "PASS" for c in verdict["checks"])
 index = f"""# Reviewer bundle: clean Model C integration (ARAMGG champion boards)
@@ -108,7 +115,7 @@ Frozen for the independent review. Read `PROMPT.md` for the task; this file maps
 |---|---|
 | `PROMPT.md` | The review task (the same bytes for every reviewer). |
 | `review-output.schema.json` | The JSON schema of the reviewer's final answer. |
-| `repo/` | `git archive` of the reviewed commit `{head}` (branch `integrate/aramgg-model-c`, cut from `origin/main` `{main}`). |
+| `repo/` | `git archive` of the reviewed commit `{head}` (branch `integrate/aramgg-model-c`, cut from `main` at the merge base `{main}`). |
 | `repo/{DOCS}/` | The review documents committed with the branch: `README.md`, `MODEL.md`, `CENSORING.md`, `KNOWN-CASES.md`, `candidate-pin.json`, `gates/` (tools, `gates.json`, `logs/`), `determinism/`, `analysis/`, `negative-controls/` (`negctl.py`, `summary.json`), `review/` (this review's tools). |
 | `diffs/main..HEAD.patch` | Everything the branch changes on `main` (`{len(changed)}` files). |
 | `diffs/{OLD}..HEAD-ported-files.patch` | The branch's code and test files against the contaminated branch's tip `{OLD}`, where they were written: what changed in the port. |
@@ -116,7 +123,7 @@ Frozen for the independent review. Read `PROMPT.md` for the task; this file maps
 | `candidate/` | The frozen candidate (paid run 36798238905, release 16.19.2): `champion-build-feed.json` and `augment-stats-feed.json`, pinned by `repo/{DOCS}/candidate-pin.json`. Paid-derived: review only, never published. |
 | `artifacts/` | The compiler's output at `{head[:7]}` on that candidate with `repo/public/data/augments.json` and `repo/public/data/champions.json` (main's). |
 | `v1-artifacts/` | Model A's output (`{V1}`) on the same inputs, for comparison only. |
-| `current-catalog/` | `origin/main`'s catalog and roster when the bundle was frozen (byte-identical to `repo/public/data/`). |
+| `current-catalog/` | `origin/main`'s catalog and roster at `{tip}`, when the bundle was frozen: {"byte-identical to `repo/public/data/`" if same else f"`main` has changed {len(moved)} files since the merge base, none a file the branch changes (`BUNDLE.json` `mainChangedSinceMergeBase`), and these differ from `repo/public/data/`; with them the compiler writes byte-identical free and member artifacts, the report equal but for its input hashes (`verifier/`, check 29)"}. |
 | `reference/src-{REF}/` | The reference model's sources at `{ref_full}` (`buildChampionAugmentGrades` in `src/lib/champions/augment-grades.ts`, with `src/lib/score/`, `src/lib/decision/grade.ts`). |
 | `reference/harness/`, `reference/reference-*.json` | The vitest files that dumped the reference in a disposable worktree at {REF} (network denied), the reference boards and its posterior means (IEEE-754 bits, hex) for every graded column. |
 | `verifier/` | The deterministic verifier (`repo/scripts/verify_aramgg_present.py`) at `{head[:7]}` on exactly these files: `verdict.json` ({verdict['verdict']}, {passed}/{len(verdict['checks'])} checks), `stdout.txt`, `command.txt`, `run.json`. |
@@ -140,6 +147,7 @@ command, with that machine's paths, is `verifier/command.txt`; `verifier/run.jso
 """
 (out / "INDEX.md").write_text(index)
 (out / "BUNDLE.json").write_text(json.dumps({"head": head, "branch": "integrate/aramgg-model-c", "main": main,
+                                              "originMain": tip, "mainChangedSinceMergeBase": moved,
                                               "changedFiles": changed, "verifierHead": vrun["head"],
                                               "negativeControlsHead": neg["head"], "gatesHead": vrun["gatesHead"],
                                               "oldBranchTip": git("rev-parse", OLD).strip(), "modelA": git("rev-parse", V1).strip(),
@@ -155,4 +163,4 @@ for p in sorted(out.rglob("*"), reverse=True):
         os.chmod(p, 0o555)
 os.chmod(out, 0o555)
 print(json.dumps({"bundle": str(out), "files": len(files), "bytes": sum(p.stat().st_size for p in files),
-                  "digest": digest, "head": head, "main": main, "verifierHead": vrun["head"]}, indent=1))
+                  "digest": digest, "head": head, "main": main, "originMain": tip, "verifierHead": vrun["head"]}, indent=1))

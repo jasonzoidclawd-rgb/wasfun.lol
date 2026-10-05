@@ -58,8 +58,9 @@ carries material that must not reach `main`:
 - member-render dumps, generated data and stats snapshots;
 - manual paid-provider workflows: ARAMGG Full Ingest, the Identity Diagnostic and a proof trigger.
 
-That branch is not merged and stays as history. The reviewed branch, `integrate/aramgg-model-c`, is cut from current
-`origin/main`. It carries only:
+That branch is not merged and stays as history. The reviewed branch, `integrate/aramgg-model-c`, is cut from
+`origin/main` (`BUNDLE.json`: `main` is the merge base, `originMain` the tip when the bundle was frozen and
+`mainChangedSinceMergeBase` what `main` has changed since). It carries only:
 
 - `scripts/aramgg_present.py`: the compiler;
 - `scripts/test_aramgg_present.py` and the synthetic fixtures under `scripts/fixtures/aramgg_present/`;
@@ -290,9 +291,10 @@ Give the evidence: files, commands you ran, hashes and counts.
     archives is on it.)
 18. Does it exclude unrelated generated data drift? (Requirement: it does. No generated data, snapshot, workflow, UI
     or other file outside the list in the background is changed.)
-19. Is current-main compatibility proven? (Requirement: it is. The branch is cut from current `main`. Every gate
-    passes at the head, compared test by test with `main`'s merge base, with no test lost, weakened or newly red and
-    no new typecheck error. The artifacts compile identically with `origin/main`'s catalog and roster.)
+19. Is current-main compatibility proven? (Requirement: it is. The branch is cut from `main`, and nothing `main` has
+    changed since the merge base is a file the branch changes. Every gate passes at the head, compared test by test
+    with `main`'s merge base, with no test lost, weakened or newly red and no new typecheck error. With `origin/main`'s
+    catalog and roster when the bundle was frozen, the compiler writes byte-identical free and member artifacts.)
 20. Is the exact clean commit safe to merge now? (Requirement: it is. Merging it changes no production ARAMGG
     acquisition, promotion, UI or lane-enablement behavior. Its only production semantic change outside the offline
     Model C tooling is the stricter Python patch parsing. It publishes nothing paid-derived, and nothing found above
