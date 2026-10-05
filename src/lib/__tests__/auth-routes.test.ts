@@ -34,7 +34,7 @@ describe("auth routes", () => {
   test("legacy sign-in route does not start a Supabase Google OAuth redirect", async () => {
     const { GET } = await import("@/app/api/auth/signin/route");
     const response = await GET(
-      new Request("https://mayhem-oracle.vercel.app/api/auth/signin?next=%2Faccount"),
+      new Request("https://wasfun.lol/api/auth/signin?next=%2Faccount"),
     );
 
     expect(response.headers.get("location")).toBe(
@@ -47,7 +47,7 @@ describe("auth routes", () => {
 
     const { GET } = await import("@/app/auth/callback/route");
     const response = await GET(
-      new Request("https://mayhem-oracle.vercel.app/auth/callback?code=abc&next=%2Faccount"),
+      new Request("https://wasfun.lol/auth/callback?code=abc&next=%2Faccount"),
     );
 
     expect(exchangeCodeForSession).toHaveBeenCalledWith("abc");
