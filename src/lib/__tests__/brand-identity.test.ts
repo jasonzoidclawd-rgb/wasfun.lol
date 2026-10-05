@@ -14,7 +14,7 @@ const BRAND =
 const SELF = "src/lib/__tests__/brand-identity.test.ts"; // quotes the old brand by necessity
 
 const OVERLAY_IDENTITY = "pending overlay-identity PR (needs Tauri release build); remove when it lands";
-const HISTORICAL = "historical record: old name is what was true at the time";
+const HISTORICAL = "dated record (history, research or draft): old name is what was true when written";
 
 export const ALLOWLIST: { path: string; count: number; reason: string }[] = [
   { path: "overlay/src-tauri/tauri.conf.json", count: 2, reason: "identifier com.mayhem-oracle.overlay keys OS app-data (consent/collector state) — permanent compat until a release moves app data; productName: " + OVERLAY_IDENTITY },

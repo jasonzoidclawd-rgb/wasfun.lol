@@ -38,10 +38,10 @@ or `docs/pipeline` must be added to the table below
 | `docs/plans/2026-07-02-full-riot-locale-coverage.md` | DRAFT / FUTURE PLAN | All-Data-Dragon-locales expansion | Gated, not started (demand gate addendum 2026-07-06). |
 | `docs/plans/2026-07-02-overlay-member-datapack.md` | DRAFT / FUTURE PLAN | Entitlement-gated overlay data pack | Not implemented. |
 | `docs/plans/2026-07-02-item-build-damage-moat.md` | DRAFT / FUTURE PLAN | Champion x augment x item outcome data | Not implemented; compliance boundaries in the Riot discovery plan. |
-| `docs/plans/windows-client-acceleration-plan.md` | DRAFT / FUTURE PLAN | Windows overlay acceleration plan | Plan only; the related handoffs are research. |
+| `docs/plans/windows-client-acceleration-plan.md` | DRAFT / FUTURE PLAN | Windows overlay acceleration plan | Plan only; the related handoffs are research. Its "no public augment win-rate pages" line is superseded by the 2026-09-27 owner decision. |
 | `docs/plans/001-three-card-picker.md` | HISTORICAL RECORD | 2026-06-01 three-card picker MVP plan | Executed long ago; `/pick` exists. Not a task list. |
-| `docs/handoffs/riot-api-discovery-report.md` | RESEARCH / EVIDENCE ONLY | Riot API / BigQuery discovery findings, 2026-07-01 | Evidence, not instruction. |
-| `docs/handoffs/aramgg-client-windows-reference.md` | RESEARCH / EVIDENCE ONLY | Third-party aramgg_client reference study, 2026-07-01 | Evidence about an external repo at a pinned tree SHA. |
+| `docs/handoffs/riot-api-discovery-report.md` | RESEARCH / EVIDENCE ONLY | Riot API / BigQuery discovery findings, 2026-07-01 | Evidence, not instruction. Its "no public augment win-rate pages" line is superseded by the 2026-09-27 owner decision. |
+| `docs/handoffs/aramgg-client-windows-reference.md` | RESEARCH / EVIDENCE ONLY | Third-party aramgg_client reference study, 2026-07-01 | Evidence about an external repo at a pinned tree SHA. Its "no public augment win-rate pages" line is superseded by the 2026-09-27 owner decision. |
 | `docs/handoffs/bigquery-private-calibration-schema.md` | RESEARCH / EVIDENCE ONLY | Private BigQuery table boundaries, 2026-07-02 | Its "no public win-rate product" wording predates the 2026-09-27 owner decision. |
 | `docs/handoffs/windows-lcu-readonly-foundation-design.md` | RESEARCH / EVIDENCE ONLY | Windows LCU read-only foundation design, 2026-07-01 | Design input; overlay work is compliance-sensitive. |
 | `docs/handoffs/windows-ocr-fixture-policy.md` | RESEARCH / EVIDENCE ONLY | Windows OCR fixture policy, 2026-07-01 | Design input. |
