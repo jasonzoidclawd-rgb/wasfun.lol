@@ -26,7 +26,7 @@ The cause was procedural, not a mysterious code regression:
   point, so the reviewed 14-file Champion slice was safe to port onto current
   `main` without overwriting later Champion work.
 
-Clean replacement branch: `fix/champion-overview-drift-guard`.
+Clean replacement: PR #90 (`fix/champion-overview-drift-guard` → `main`).
 
 The replacement also:
 - restores `ChampionOverview` as the shared Overview for every champion;
