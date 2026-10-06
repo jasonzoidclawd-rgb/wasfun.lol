@@ -26,7 +26,7 @@ Not allowed in git:
 ## Diagnostics
 
 OCR diagnostics must remain local-only. Temporary image crops created for
-Tesseract may be written to the OS temp directory only long enough for local OCR
+Windows.Media.Ocr may be written to the OS temp directory only long enough for local OCR
 execution and must not be uploaded by the collector or committed as fixtures.
 
 If a future debug mode saves OCR samples, it must write to an explicit local
