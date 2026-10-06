@@ -138,6 +138,8 @@ type Phase = "idle" | "client_found" | "in_game" | "augment_selection";
 
 const AUGMENT_LEVELS = [3, 7, 11, 15];
 
+const isWindows = navigator.userAgent.includes("Windows");
+
 async function loadJson<T>(path: string): Promise<T> {
   const response = await fetch(new URL(path, window.location.origin));
   if (!response.ok) {
@@ -174,6 +176,7 @@ function App() {
   );
   const [calibration, setCalibration] = useState<OverlayCalibration | null>(null);
   const [calibrationError, setCalibrationError] = useState<string | null>(null);
+  const [captureUnavailable, setCaptureUnavailable] = useState(false);
   const runOcrRef = useRef<(runId: number) => Promise<void>>(async () => {});
   const lastGameTimeRef = useRef<number | null>(null);
   const lastRecordedRoundRef = useRef("");
@@ -280,7 +283,10 @@ function App() {
       if (!cancelled) setOcrAvailability(createOcrAvailability(false));
     });
     invoke<boolean>("check_screen_capture_available").then((ok) => {
-      if (!ok) invoke("open_screen_recording_settings");
+      if (!ok) {
+        if (isWindows) setCaptureUnavailable(true);
+        else invoke("open_screen_recording_settings");
+      }
     });
     const tipTimer = setTimeout(() => setShowStartupTip(false), 6000);
     return () => {
@@ -833,9 +839,12 @@ function App() {
 
   return (
     <div className="overlay-root">
-      {(calibration || calibrationError) && (
+      {(calibration || calibrationError || captureUnavailable) && (
         <div className="calibration-panel">
           <div className="calibration-title">Calibration</div>
+          {captureUnavailable && (
+            <div className="calibration-warning">Screen capture unavailable — card reading is off</div>
+          )}
           {calibration ? (
             <>
               <div>Mode: {calibration.mode}</div>
@@ -952,8 +961,14 @@ function App() {
           <img src="/icon.png" alt="" className="startup-icon" />
           <div className="startup-tip-text">
             <div className="startup-title">wasfun.lol</div>
-            <div className="startup-hint">⌘Q disabled — use menu bar icon to exit</div>
-            <div className="startup-hint">Or ⌘⌥⎋ (Force Quit)</div>
+            {isWindows ? (
+              <div className="startup-hint">Right-click the wasfun.lol tray icon to exit</div>
+            ) : (
+              <>
+                <div className="startup-hint">⌘Q disabled — use menu bar icon to exit</div>
+                <div className="startup-hint">Or ⌘⌥⎋ (Force Quit)</div>
+              </>
+            )}
           </div>
         </div>
       )}
