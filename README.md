@@ -1,113 +1,135 @@
 # wasfun.lol
 
-**ARAM Mayhem decision engine** — Champion tier lists, augment scoring, combo synergies, and patch analysis.
+ARAM Mayhem decision engine at wasfun.lol: champion
+tier lists, augment and item reference, patch analysis, and a pick-screen
+helper. "Mayhem" is the ARAM Mayhem game mode, not the brand. The site is a
+PWA (installable on iOS/Android/desktop browsers).
 
-PWA that works on iOS (Add to Home Screen) and Windows (browser + Microsoft Store).
+Website presentation follows the canonical baseline
+`docs/design/2026-09-27-prototype-baseline-red-team.md`; production UI is not
+the spec.
 
 ## Quick start
 
 ```bash
-# 1. Clone and install
 git clone https://github.com/jasonzoidclawd-rgb/wasfun.lol.git
 cd wasfun.lol
 npm install
-
-# 2. Run dev server
-npm run dev
-# → opens http://localhost:3000
-
-# 3. Test locales
-# http://localhost:3000          → English (default)
-# http://localhost:3000/zh-TW    → 繁體中文
-# http://localhost:3000/zh-CN    → 简体中文
-# http://localhost:3000/ja       → 日本語
-# http://localhost:3000/ko       → 한국어
+npm run dev        # http://localhost:3000
 ```
 
-## Deploy to Vercel (free)
+Locale routes: `/` (en), `/zh-TW`, `/zh-CN`, `/ja`, `/ko`.
 
-1. Push to GitHub
-2. Go to [vercel.com](https://vercel.com) → Import your repo
-3. Framework preset: **Next.js** (auto-detected)
-4. Click **Deploy**
-5. Done — live at `your-project.vercel.app`
+Verification (also the pre-handoff floor): `npm test`, `npx eslint src scripts`,
+`npm run build`, `(cd overlay && npm run build)`.
 
-## Project structure
+## Surfaces
+
+Pages live under `src/app/[locale]/`:
+
+- Public: home, `tier-list`, `champions/[slug]` (Overview + plan), `augments`,
+  `items`, `patch-notes`, `pick` (in-game pick screen), `plan` (champion plan
+  picker), `tools`, `method`, `about`, `contact`, `overlay`, legal pages.
+- Member: `advisor` (live, server-gated), `membership` (invite-code entry),
+  `account` (includes device linking).
+- Dark behind flags, off in production: `plans` (Free/Member/VIP; VIP is a
+  placeholder), Stripe checkout/portal, ads, overlay download, member extras
+  (`src/lib/plans/flags.ts`, `src/lib/billing/config.ts`). Don't treat them as
+  available features.
+
+`/plan` (champion plan picker) is not `/plans` (dark pricing page).
+
+## Stack
+
+Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · next-intl ·
+Supabase (auth, entitlements, telemetry receipts) · Stripe (built, flag-off) ·
+Vercel (deploys every `main` push) · GitHub Actions · optional Tauri 2 overlay
+in `overlay/`.
+
+## Generated data pipeline
+
+`npm run update-data` runs `scripts/update-data.sh`. `update-data.yml` is
+scheduled at 22:00 and 10:00 UTC (plus manual dispatch);
+`update-pbe-preview.yml` every 6 h; `freshness-check.yml` reports only. Publish
+workflows run the CI gates themselves before pushing to `main`.
+
+`public/data/` is generated — never hand-edit. Freshness and the current patch
+are read from `public/data/pipeline-status.json` and `public/data/meta.json`,
+never from this README.
+
+| Source | Provides | Code |
+|--------|----------|------|
+| arammayhem.com | Augment win/pick rates (HTML scrape; internal feed) | `scripts/scrape_arammayhem.py` |
+| CommunityDragon | Champion/item/augment structure and icons | `scripts/scrape_community_dragon.py`, `scripts/cdragon_patch_pipeline.py` |
+| Data Dragon | Base stats, locale names, roster coverage | `scripts/scrape_base_stats.py`, `scripts/enrich_locale_names.py` |
+| LoL wiki | Augment descriptions, item passives | `scripts/augment_wiki_feed.py`, `scripts/enrich_wiki.py` |
+| Riot patch notes | Patch version and prose metadata | `scripts/scrape_patch_notes.py` |
+
+ARAMGG is not a provider: the ingest lane refuses until a contract is
+confirmed, and the offline Model C tooling (`scripts/aramgg_present.py`) has
+no production consumer.
+
+## Disclosure ladder
+
+Three layers: public (`public/data/`, `/api/v1`, plus bounded augment win/pick
+rates rendered server-side) < member (server-gated via
+`requireActiveEntitlement`) < internal (`data/internal/`, calibration, model,
+telemetry, secrets). Enforced by `scripts/export_public_catalog.py` and
+`src/lib/__tests__/public-data-boundary.test.ts`. Details: `AGENTS.md`.
+
+## Membership and billing
+
+Membership is live via invite code redemption (entitlement kinds `member`,
+`trial`, `overlay_tester`). Stripe checkout, portal, webhook and a 7-day trial
+are built but off (`NEXT_PUBLIC_WASFUN_CHECKOUT`); their routes 404 until
+enabled. Nothing can currently be purchased.
+
+## Overlay, device auth, telemetry
+
+The optional Tauri 2 overlay (`overlay/`) is compliance-sensitive: no game
+automation, hidden-information access, or client injection without explicit
+review. CI builds Windows NSIS artifacts only (`windows-overlay.yml`,
+unsigned, tester use); there is no release or updater workflow and downloads
+are flag-gated.
+
+Device auth: the server half is implemented (`/api/device/code|link|token`,
+migration in `supabase/migrations/`); the overlay client is not wired to it
+yet, so the member coach shows unauthenticated.
+
+Telemetry: the overlay collector sends anonymous, de-identified data to
+`/api/telemetry/upload` → R2 + Supabase receipts → nightly BigQuery load
+(`ingest-telemetry.yml`).
+
+## Locales
+
+Current: en, zh-TW, zh-CN, ja, ko (`src/i18n/routing.ts`; every string in all
+five `messages/*.json`). Broader Riot/Data Dragon locale coverage is a gated
+plan (`docs/plans/2026-07-02-full-riot-locale-coverage.md`), not started.
+
+## Layout
 
 ```
-mayhem-oracle/
-├── messages/              # Translation JSON per locale
-│   ├── en.json
-│   ├── zh-TW.json         # 繁體中文
-│   ├── zh-CN.json         # 简体中文
-│   ├── ja.json
-│   └── ko.json
-├── public/
-│   ├── manifest.json      # PWA manifest
-│   ├── icons/             # App icons (192 + 512px)
-│   └── data/              # Static JSON cache (from scraper)
-├── scripts/               # Python data scrapers (GitHub Actions)
+wasfun.lol/
+├── messages/            # per-locale strings (5 files)
+├── public/              # PWA assets; data/ is generated
+├── scripts/             # Python/TS pipeline + tests; update-data.sh
 ├── src/
-│   ├── app/
-│   │   └── [locale]/      # All pages under locale segment
-│   │       ├── layout.tsx  # App shell + providers
-│   │       ├── page.tsx    # Homepage
-│   │       ├── tier-list/
-│   │       ├── champions/[slug]/
-│   │       ├── augments/
-│   │       └── patch-notes/
-│   ├── components/        # React components
-│   ├── i18n/              # Internationalization config
-│   │   ├── routing.ts     # Locale definitions
-│   │   ├── request.ts     # Server-side message loading
-│   │   └── navigation.ts  # Locale-aware Link, useRouter
-│   ├── lib/               # Shared types, utilities, scoring
-│   ├── styles/
-│   │   └── globals.css    # Tailwind + dark gaming theme
-│   └── middleware.ts      # Locale detection + routing
-├── .github/workflows/
-│   └── update-data.yml    # Daily scraper cron
-└── next.config.ts         # Next.js + next-intl plugin
+│   ├── app/[locale]/    # pages;  src/app/api/ route handlers
+│   ├── components/  i18n/  lib/  styles/  types/
+│   └── proxy.ts         # locale routing + request gate
+├── overlay/             # optional Tauri 2 overlay (own package.json)
+├── supabase/migrations/ # schema
+├── data/internal/       # internal feeds (never public)
+├── docs/                # design, plans, handoffs, reviews; index: docs/README.md
+└── .github/workflows/   # update-data, pbe preview, CI, telemetry, SEO
 ```
 
-## Current context
+## Docs authority
 
-- `CLAUDE.md` and `AGENTS.md` contain the short standing contracts for agents.
-- `docs/handoffs/current-github-context.md` records recent PR/merge state.
-- `docs/design/2026-09-27-prototype-baseline-red-team.md` is the canonical website UI/interaction baseline and adversarial review contract.
-- `docs/handoffs/overlay-current-state.md` records the overlay consent,
-  collector, member-coach, and auth findings.
-- `docs/plans/riot-api-bigquery-discovery.md` records the Riot API and
-  BigQuery discovery roadmap.
-
-## Data sources
-
-| Source | What it provides | Method |
-|--------|-----------------|--------|
-| arammayhem.com | Win rates, augments, combos, tier data | RSC wire format scraper |
-| CommunityDragon | Champion icons, item images | Static CDN URLs |
-| LoL-Patch-Change (GitHub) | Bilingual patch diff JSON | Git API / raw fetch |
-| apexlol.info | Combo synergy/trap ratings | HTML scraper |
-| metasrc.com | Secondary validation data | Manual cross-reference |
-
-## Tech stack
-
-- **Next.js 16** — App Router, SSR, static generation
-- **TypeScript** — Type safety everywhere
-- **Tailwind CSS v4** — Utility-first styling
-- **next-intl** — i18n with 5 locales
-- **Vercel** — Free hosting with edge CDN
-- **GitHub Actions** — Free daily data scraper cron
-
-## Supported languages
-
-| Code | Language | Status |
-|------|----------|--------|
-| en | English | ✅ Complete |
-| zh-TW | 繁體中文 | ✅ Complete |
-| zh-CN | 简体中文 | ✅ Complete |
-| ja | 日本語 | ✅ Complete |
-| ko | 한국어 | ✅ Complete |
+`CLAUDE.md` (contracts + source-of-truth hierarchy), `AGENTS.md` (agent rules),
+`CO_WORKFLOW.md` (handoff packets), `docs/README.md` (lifecycle index of every
+doc), and the canonical design baseline above. Handoffs, plans and reviews are
+context to verify, not authority.
 
 ## License
 

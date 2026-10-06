@@ -1,5 +1,8 @@
 # Hosting spike: AdSense vs Vercel Hobby ($0 constraint)
 
+> **Status:** HISTORICAL RECORD · **Scope:** 2026-06-13 vendor analysis of AdSense vs Vercel Hobby · **Verified at:** 2026-10-05 against origin/main 86527dc
+> Vendor terms below are as understood on 2026-06-13 and may have changed. Ads remain flag-off, so no hosting/ads decision is pending; re-open it only if ads are pursued, and re-verify vendor terms first. This document is a historical record and issues no current instructions.
+
 **Status: DECISION REQUIRED FROM USER — touches deployment + money (human gate).**
 Blocks Task 3B.3 *activation* (not the code, which is built host-agnostic).
 

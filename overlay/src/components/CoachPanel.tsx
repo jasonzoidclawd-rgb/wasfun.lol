@@ -31,7 +31,7 @@ export function CoachPanel({
     <aside className="coach-panel">
       <header>
         <div>
-          <strong>Oracle Coach</strong>
+          <strong>Coach</strong>
           <span>{result?.modelVersion ?? "Verified model unavailable"}</span>
         </div>
         <kbd>C</kbd>

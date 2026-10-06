@@ -201,7 +201,7 @@ If a prototype element cannot be implemented without violating one of these, kee
 Deep-scan snapshot on adoption date:
 
 ### Shell/theme delta — **large**
-Current `src/styles/globals.css` still defines the older Mayhem Oracle language:
+Current `src/styles/globals.css` still defines the older Mayhem Oracle language: *Executed 2026-09-27..10-05: see `docs/plans/2026-09-27-brand-migration.md`; survivors are allowlisted in `src/lib/__tests__/brand-identity.test.ts`.*
 - `#0a0e17` blue-black background;
 - cyan `#00d4ff` interactive accent;
 - violet secondary accent;
@@ -234,7 +234,7 @@ Recent phase-4 work contains careful handling for:
 Those are product correctness improvements and should not be simplified away during UI convergence.
 
 ### Product naming delta — **intentional migration needed**
-Repository copy and metadata still use "Mayhem Oracle" broadly. The prototype and domain baseline are `wasfun.lol`. Do not do a blind string replacement: metadata, app manifest, structured data, overlay product names, store packaging, and auth/email surfaces need an explicit migration pass.
+Repository copy and metadata still use "Mayhem Oracle" broadly. The prototype and domain baseline are `wasfun.lol`. Do not do a blind string replacement: metadata, app manifest, structured data, overlay product names, store packaging, and auth/email surfaces need an explicit migration pass. *Executed 2026-09-27..10-05: see `docs/plans/2026-09-27-brand-migration.md`; survivors are allowlisted in `src/lib/__tests__/brand-identity.test.ts`.*
 
 ## 5. PR review / red-team operating protocol
 
@@ -501,7 +501,7 @@ This is an implementation order, not permission for an unreviewed rewrite.
    - keep server entitlement authoritative.
 
 8. **Brand migration**
-   - Mayhem Oracle → wasfun.lol only after inventorying metadata, PWA, structured data, overlay, assets, email/auth, and store packaging.
+   - Mayhem Oracle → wasfun.lol only after inventorying metadata, PWA, structured data, overlay, assets, email/auth, and store packaging. *Executed 2026-09-27..10-05: see `docs/plans/2026-09-27-brand-migration.md`; survivors are allowlisted in `src/lib/__tests__/brand-identity.test.ts`.*
 
 ## 8. Non-goals
 

@@ -1,4 +1,4 @@
-# Mayhem Oracle overlay (Tauri + React + TypeScript)
+# wasfun.lol overlay (Tauri + React + TypeScript)
 
 Desktop companion overlay for ARAM Mayhem. Vite frontend + Tauri (Rust) shell.
 

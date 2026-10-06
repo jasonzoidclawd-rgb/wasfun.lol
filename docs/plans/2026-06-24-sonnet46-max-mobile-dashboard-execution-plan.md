@@ -1,5 +1,8 @@
 # Sonnet 4.6 Max Execution Plan — Mobile Dashboard Integration
 
+> **Status:** SUPERSEDED · **Scope:** June 2026 mobile dashboard execution plan for a specific executor model · **Verified at:** 2026-10-05 against origin/main 86527dc · **Superseded by:** `docs/design/2026-09-27-prototype-baseline-red-team.md` (canonical website product/UI baseline)
+> Its executor assignment, phases and gates are no longer actionable; the canonical baseline governs website presentation. This document is a historical record and issues no current instructions.
+
 **Intended executor:** Claude Code / Sonnet 4.6 / max effort  
 **Reviewer gate:** Codex review before implementation, then phase gates after
 each commit-sized slice.  

@@ -1,5 +1,8 @@
 # Handoff: M2 Membership and Web Product — Claude Code
 
+> **Status:** HISTORICAL RECORD · **Scope:** M2 membership and web product session log, 2026-06-13 · **Verified at:** 2026-10-05 against origin/main 86527dc · **Superseded by:** `CLAUDE.md` and `docs/README.md` for current state
+> A milestone log: its commit hashes, test counts and open questions describe that moment only. This document is a historical record and issues no current instructions.
+
 ## Session log
 
 - 2026-06-13T08:50:00+08:00 — wake 1: Task 2.1 complete. supabase/migrations/20260613_membership_platform.sql (9 tables, RLS everywhere, hashed invite codes, security-definer redeem_invite), src/lib/entitlements/{core,server}.ts, 25 new tests (suite 152/152, eslint + tsc clean). Next: Task 2.2 protected decision APIs.

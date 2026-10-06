@@ -26,7 +26,7 @@ export async function GET(): Promise<Response> {
       description:
         "Free, CORS-enabled, read-only JSON for League of Legends ARAM Mayhem: " +
         "champion tiers, augments, an S-tier combo teaser, items, and patch notes. " +
-        "Member-only telemetry (win-rates, oracle scores, full combo set) is not exposed.",
+        "Member-only telemetry (win-rates, fit scores, full combo set) is not exposed.",
       endpoints,
       attributionExample: `Data by wasfun.lol (${SITE_URL})`,
     },
