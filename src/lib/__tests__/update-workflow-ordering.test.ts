@@ -101,11 +101,14 @@ describe("data publishers run normal CI before they push", () => {
   };
 
   // Windows toolchain and packaging only. None of it reads generated data:
-  // the one Rust test that does (tests/ocr_corpus.rs) is macOS-only.
+  // the one Rust test that does (tests/ocr_corpus.rs) is macOS-only, apart from
+  // a non-blocking Windows report step.
   const WINDOWS_ONLY = new Set([
     "Set up Rust",
     "Install NSIS",
     "Run Rust tests",
+    "Install zh-TW OCR language (for corpus report)",
+    "OCR corpus report (Windows, non-blocking)",
     "Build Windows installer",
     "Audit packaged artifacts",
   ]);
