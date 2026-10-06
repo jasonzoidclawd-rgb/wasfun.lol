@@ -534,6 +534,21 @@ fn set_click_through(app: tauri::AppHandle, ignore: bool) {
             }
         }
     }
+    #[cfg(target_os = "windows")]
+    {
+        use tauri::Manager;
+        if let Some(window) = app.get_webview_window("overlay") {
+            let _ = window.set_ignore_cursor_events(ignore);
+        }
+    }
+}
+
+/// Process-name match for the League client or game (Windows foreground check).
+#[cfg_attr(not(target_os = "windows"), allow(dead_code))]
+fn is_league_foreground_process_name(name: &str) -> bool {
+    let n = name.to_lowercase().replace(' ', "");
+    let n = n.strip_suffix(".exe").unwrap_or(&n);
+    n.contains("leagueoflegends") || n.contains("leagueclient")
 }
 
 /// Returns true if League of Legends is the frontmost application
@@ -559,7 +574,26 @@ fn is_league_foreground() -> bool {
         let s = CStr::from_ptr(ptr).to_str().unwrap_or("").to_lowercase();
         s.replace(' ', "").contains("leagueoflegends")
     }
-    #[cfg(not(target_os = "macos"))]
+    #[cfg(target_os = "windows")]
+    {
+        use windows::Win32::UI::WindowsAndMessaging::{GetForegroundWindow, GetWindowThreadProcessId};
+        let hwnd = unsafe { GetForegroundWindow() };
+        if hwnd.0.is_null() {
+            return false;
+        }
+        let mut pid: u32 = 0;
+        unsafe { GetWindowThreadProcessId(hwnd, Some(&mut pid)) };
+        if pid == 0 {
+            return false;
+        }
+        let pid = sysinfo::Pid::from_u32(pid);
+        let mut sys = sysinfo::System::new();
+        sys.refresh_processes(sysinfo::ProcessesToUpdate::Some(&[pid]), true);
+        sys.process(pid)
+            .map(|p| is_league_foreground_process_name(&p.name().to_string_lossy()))
+            .unwrap_or(false)
+    }
+    #[cfg(not(any(target_os = "macos", target_os = "windows")))]
     {
         true
     }
@@ -623,9 +657,14 @@ pub fn run() {
                 let quit_item = MenuItem::with_id(app, "quit", "Exit wasfun.lol", true, None::<&str>)?;
                 let menu = Menu::with_items(app, &[&quit_item])?;
 
+                #[cfg(target_os = "windows")]
+                let tray_tooltip = "wasfun.lol\nRight-click to exit";
+                #[cfg(not(target_os = "windows"))]
+                let tray_tooltip = "wasfun.lol\n⌘Q disabled — right-click to exit\nOr ⌘⌥⎋ → Force Quit";
+
                 let mut tray_builder = TrayIconBuilder::new()
                     .menu(&menu)
-                    .tooltip("wasfun.lol\n⌘Q disabled — right-click to exit\nOr ⌘⌥⎋ → Force Quit")
+                    .tooltip(tray_tooltip)
                     .on_menu_event(|app, event| {
                         if event.id.as_ref() == "quit" {
                             app.exit(0);
@@ -700,8 +739,46 @@ pub fn run() {
 
             }
 
+            #[cfg(target_os = "windows")]
+            {
+                let window = app.get_webview_window("overlay")
+                    .expect("overlay window not found");
+
+                // Click-through at startup, like macOS setIgnoresMouseEvents_(YES)
+                let _ = window.set_ignore_cursor_events(true);
+
+                // Re-assert always-on-top every 5s — matches the macOS level loop
+                let win = window.clone();
+                std::thread::spawn(move || {
+                    loop {
+                        std::thread::sleep(std::time::Duration::from_secs(5));
+                        let _ = win.set_always_on_top(true);
+                    }
+                });
+            }
+
             Ok(())
         })
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
+}
+
+#[cfg(test)]
+mod tests {
+    use super::is_league_foreground_process_name;
+
+    #[test]
+    fn matches_league_processes() {
+        assert!(is_league_foreground_process_name("League of Legends.exe"));
+        assert!(is_league_foreground_process_name("LeagueClientUx.exe"));
+        assert!(is_league_foreground_process_name("LeagueClient.exe"));
+    }
+
+    #[test]
+    fn rejects_other_processes() {
+        assert!(!is_league_foreground_process_name("wasfun-overlay.exe"));
+        assert!(!is_league_foreground_process_name("RiotClientServices.exe"));
+        assert!(!is_league_foreground_process_name("chrome.exe"));
+        assert!(!is_league_foreground_process_name(""));
+    }
 }
