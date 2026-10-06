@@ -1,6 +1,6 @@
 # Overlay Current State
 
-**Status:** CURRENT OPERATIONAL HANDOFF · **Scope:** overlay focus/consent, auth, entitlement, collector, member coach, packaging · **Verified at:** 2026-10-05 against origin/main 86527dc
+**Status:** CURRENT OPERATIONAL HANDOFF · **Scope:** overlay focus/consent, auth, entitlement, collector, member coach, packaging · **Verified at:** 2026-10-05 against origin/main 8f96210
 
 Context only; it grants no permission to change runtime behavior without a task. Re-derive from code before acting. Tauri 2 app in `overlay/`; the Tauri `identifier` stays `com.mayhem-oracle.overlay` (`overlay/src-tauri/tauri.conf.json`). `MAYHEM_*` env names are legacy config names.
 
@@ -48,6 +48,7 @@ Code exists end to end: bootstrap + signed model package verification and cache,
 
 - CI builds **Windows only**: `.github/workflows/windows-overlay.yml` (path-filtered; runs overlay tests, `cargo test`, artifact audits, NSIS installer) and uploads an **unsigned** artifact, retention 7 days.
 - No macOS CI job, no updater configuration, and no release-publishing workflow were found (`.github/workflows/` listing; no updater keys in `overlay/src-tauri/tauri.conf.json`). macOS local builds follow the Rust-release rule in `CLAUDE.md`.
+- 2026-10-06 Windows parity (branch `fix/windows-overlay-parity`, not yet merged): `set_click_through` and setup now call `set_ignore_cursor_events` on Windows (click-through at startup, `set_always_on_top` re-asserted every 5 s, mirroring macOS). `is_league_foreground` checks the foreground process name via Win32 + `sysinfo` (`is_league_foreground_process_name`, unit-tested) instead of always returning true. Windows tray tooltip and startup hint say "right-click to exit"; a failed screen-capture check shows a warning instead of silently doing nothing. `ocr_corpus` now runs on Windows only with `WASFUN_OCR_CORPUS=1`; the non-blocking CI step (zh-TW OCR language installed in the job, ~17 min) read 16/16 matched (100%), no misses. Behavior on a real Windows + League session is not yet hand-tested.
 - Download gating: the `/overlay` page link shows only with `NEXT_PUBLIC_WASFUN_OVERLAY_DOWNLOAD=on` (`src/lib/plans/flags.ts`, `src/app/[locale]/overlay/page.tsx`). `GET /api/downloads/overlay?platform=windows|mac` (`src/lib/api/downloads.ts`) requires a signed-in user with an active member/trial/overlay_tester entitlement, then redirects to `MAYHEM_OVERLAY_WINDOWS_URL` / `MAYHEM_OVERLAY_MAC_URL` (`src/lib/api/deps.ts`); 503 if unset.
 
 ## Public statistics policy
