@@ -1,7 +1,7 @@
-//! Vision OCR regression test against the committed card-name corpus.
-//! macOS-only: the corpus crops are zh-TW captures and CI for Windows OCR is
-//! covered by the manual Windows checklist instead.
-#![cfg(target_os = "macos")]
+//! OCR regression test against the committed card-name corpus.
+//! macOS (Vision) always runs; Windows (Windows.Media.Ocr) is report-only and
+//! runs only with WASFUN_OCR_CORPUS=1, since it needs the zh-TW OCR language.
+#![cfg(any(target_os = "macos", target_os = "windows"))]
 
 use std::collections::HashMap;
 use std::path::Path;
@@ -54,6 +54,11 @@ fn matches(ocr_text: &str, expected: &str) -> bool {
 
 #[test]
 fn vision_reads_corpus_card_names() {
+    #[cfg(target_os = "windows")]
+    if std::env::var("WASFUN_OCR_CORPUS").as_deref() != Ok("1") {
+        eprintln!("skipping: set WASFUN_OCR_CORPUS=1");
+        return;
+    }
     let overlay_root = Path::new(env!("CARGO_MANIFEST_DIR"))
         .parent()
         .expect("overlay root");

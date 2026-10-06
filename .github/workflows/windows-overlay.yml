@@ -64,6 +64,18 @@ jobs:
         working-directory: overlay/src-tauri
         run: cargo test
 
+      - name: Install zh-TW OCR language (for corpus report)
+        shell: pwsh
+        continue-on-error: true
+        run: Add-WindowsCapability -Online -Name "Language.OCR~~~zh-TW~0.0.1.0"
+
+      - name: OCR corpus report (Windows, non-blocking)
+        working-directory: overlay/src-tauri
+        continue-on-error: true
+        env:
+          WASFUN_OCR_CORPUS: "1"
+        run: cargo test --test ocr_corpus -- --nocapture
+
       - name: Audit renderer artifacts
         working-directory: overlay
         run: npm run audit:windows-artifact
