@@ -13,19 +13,12 @@ const BRAND =
   /mayhem[\s_-]?oracle|大亂鬥神諭|大乱斗神谕|メイヘムオラクル|메이헴\s?오라클/giu;
 const SELF = "src/lib/__tests__/brand-identity.test.ts"; // quotes the old brand by necessity
 
-const OVERLAY_IDENTITY = "pending overlay-identity PR (needs Tauri release build); remove when it lands";
 const HISTORICAL = "dated record (history, research or draft): old name is what was true when written";
 
 export const ALLOWLIST: { path: string; count: number; reason: string }[] = [
-  { path: "overlay/src-tauri/tauri.conf.json", count: 2, reason: "identifier com.mayhem-oracle.overlay keys OS app-data (consent/collector state) — permanent compat until a release moves app data; productName: " + OVERLAY_IDENTITY },
-  { path: "overlay/src-tauri/Cargo.toml", count: 2, reason: OVERLAY_IDENTITY },
-  { path: "overlay/src-tauri/Cargo.lock", count: 1, reason: OVERLAY_IDENTITY },
-  { path: "overlay/src-tauri/src/main.rs", count: 1, reason: OVERLAY_IDENTITY },
-  { path: "overlay/src-tauri/tests/calibration.rs", count: 1, reason: OVERLAY_IDENTITY },
-  { path: "overlay/src-tauri/tests/member_contract.rs", count: 1, reason: OVERLAY_IDENTITY },
-  { path: "overlay/src-tauri/tests/ocr_corpus.rs", count: 1, reason: OVERLAY_IDENTITY },
-  { path: ".github/workflows/windows-overlay.yml", count: 1, reason: OVERLAY_IDENTITY },
-  { path: "CLAUDE.md", count: 2, reason: "'formerly' note in the title + release binary path (" + OVERLAY_IDENTITY + ")" },
+  { path: "overlay/src-tauri/tauri.conf.json", count: 1, reason: "identifier com.mayhem-oracle.overlay keys OS app-data (consent/collector state) — permanent compat until a release moves app data" },
+  { path: "overlay/README.md", count: 2, reason: "tester upgrade note names the old installer" },
+  { path: "CLAUDE.md", count: 1, reason: "'formerly' note in the title" },
   { path: "prototype/companion.html", count: 1, reason: "superseded prototype; intentional 'formerly' wording" },
   { path: "prototype/dashboard.html", count: 2, reason: "superseded prototype; intentional 'formerly' wording" },
   // docs/**: historical records and documents about the rename itself
@@ -41,7 +34,7 @@ export const ALLOWLIST: { path: string; count: number; reason: string }[] = [
   { path: "docs/modernization-proposal-2026-06.md", count: 2, reason: HISTORICAL },
   { path: "docs/patch-26-12-engine-impact.md", count: 1, reason: HISTORICAL },
   { path: "docs/plans/2026-06-24-sonnet46-max-mobile-dashboard-execution-plan.md", count: 4, reason: HISTORICAL },
-  { path: "docs/plans/2026-09-27-brand-migration.md", count: 28, reason: "subject matter: the migration record" },
+  { path: "docs/plans/2026-09-27-brand-migration.md", count: 29, reason: "subject matter: the migration record" },
   { path: "docs/plans/2026-09-27-broadcast-redesign.md", count: 1, reason: "owner decision recording the rename itself" },
   { path: "docs/plans/patch-26.12-scoring-engine-rebuild-plan-prompt.md", count: 3, reason: HISTORICAL },
   { path: "docs/plans/riot-api-bigquery-discovery.md", count: 2, reason: HISTORICAL },

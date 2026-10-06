@@ -79,7 +79,7 @@ jobs:
       - name: Upload Windows overlay bundle
         uses: actions/upload-artifact@v4.6.2
         with:
-          name: mayhem-oracle-overlay-windows-unsigned
+          name: wasfun-overlay-windows-unsigned
           path: overlay/src-tauri/target/release/bundle/**
           if-no-files-found: error
           retention-days: 7
