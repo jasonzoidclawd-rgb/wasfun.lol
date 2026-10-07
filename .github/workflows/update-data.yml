@@ -35,11 +35,12 @@ jobs:
       - name: Regenerate internal data and export public catalogs
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-          # ARAMGG developer API (statistics lane). The lane runs only when
-          # WASFUN_ARAMGG_LANE is "on" (not set yet: the owner switches it on once
-          # ARAMGG data can be graded and the catalog/copy name ARAMGG). Off, or
-          # without a key, it skips and the previous acquisition runs; with a key
-          # ARAMGG rejects, the run fails and the previous feeds are kept.
+          # ARAMGG developer API: the production statistics provider (owner
+          # decision 2026-10-07). Until ARAMGG has promoted once, a failed ARAMGG
+          # refresh falls back to the legacy scrape; after that a promoted ARAMGG
+          # snapshot is never replaced by another provider. Set the lane to
+          # anything but "on" to stop calling ARAMGG.
+          WASFUN_ARAMGG_LANE: "on"
           ARAMGG_DATA_API_KEY: ${{ secrets.ARAMGG_DATA_API_KEY }}
         run: ./scripts/update-data.sh
 

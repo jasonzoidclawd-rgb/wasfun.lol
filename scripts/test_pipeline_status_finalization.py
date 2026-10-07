@@ -79,3 +79,32 @@ class PipelineStatusFinalizationTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class AugmentStatsProvenanceTests(unittest.TestCase):
+    """The recorded augment-stats source is read from the promoted feed, so it switches with the data."""
+
+    def status_for(self, feed: dict | None) -> dict:
+        text = SCRIPT.read_text(encoding="utf-8")
+        function = re.search(r"write_pipeline_status\(\) \{.*?\nPY\n\}\n", text, re.S).group(0)
+        with tempfile.TemporaryDirectory() as tmp:
+            data_dir = Path(tmp)
+            if feed is not None:
+                (data_dir / "augment-stats-feed.json").write_text(json.dumps(feed), encoding="utf-8")
+            env = {**os.environ, "MAYHEM_DATA_DIR": str(data_dir)}
+            result = subprocess.run(
+                ["bash", "-c", "set -euo pipefail; DEGRADED_LANES=()\n" + function + "\nwrite_pipeline_status ok"],
+                cwd=tmp, env=env, capture_output=True, text=True,
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            return json.loads((data_dir / "pipeline-status.json").read_text())["statistics"]["augment_stats"]
+
+    def test_names_the_promoted_provider(self):
+        for provider in ("aramgg", "arammayhem.com"):
+            with self.subTest(provider=provider):
+                stats = self.status_for({"provenance": {"provider": provider}, "patch": "26.20",
+                                         "dataDate": "2026-10-07"})
+                self.assertEqual(stats, {"provider": provider, "patch": "26.20", "data_date": "2026-10-07"})
+
+    def test_missing_feed_records_nothing_rather_than_a_guess(self):
+        self.assertEqual(self.status_for(None), {"provider": None, "patch": None, "data_date": None})

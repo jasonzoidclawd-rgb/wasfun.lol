@@ -85,6 +85,8 @@ def read(name):
         return {}
 
 
+augment_feed = read("augment-stats-feed.json")
+
 # Carry-forward is a real loss of freshness even though the lane exits 0: base
 # stats that were not observed this run are still published under the new patch
 # label. It must not be reported as a fully current structural lane.
@@ -115,6 +117,14 @@ status = {
         "patch": read("meta.json").get("patch"),
         "observed_at": read("meta.json").get("scraped_at"),
         "source": read("meta.json").get("source"),
+        # Augment statistics have their own provider (ARAMGG once promoted, the
+        # legacy scrape before that), read from the promoted feed itself so the
+        # recorded source switches with the data and never by hand.
+        "augment_stats": {
+            "provider": (augment_feed.get("provenance") or {}).get("provider"),
+            "patch": augment_feed.get("patch"),
+            "data_date": augment_feed.get("dataDate"),
+        },
     },
 }
 detail = os.environ.get("PIPELINE_DETAIL", "")

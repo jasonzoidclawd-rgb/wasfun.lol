@@ -32,9 +32,10 @@ it arrives, so a failure past the fetch loop doesn't have to pay again:
 complete archive. A new dataVersion invalidates whatever was archived before.
 
 The lane runs only when switched on (`WASFUN_ARAMGG_LANE=on`, or --enable for
-a manual run): switching it on in production is the owner's decision, once
-the site can grade ARAMGG data and the champion catalog and source copy name
-ARAMGG too (docs/handoffs/2026-09-27-aramgg-ingest.md).
+a manual run). The owner switched it on in production on 2026-10-07
+(update-data.yml); the rights reading it runs under is the owner's
+accepted-risk interpretation in `CONFIRMED_CONTRACT.rights.basis`, not a
+licence (docs/handoffs/2026-09-27-aramgg-ingest.md).
 
 Exit codes: 0 promoted, or the release is unchanged (feeds kept, `checkedAt`
 stamped) · 2 lane not enabled, contract unconfirmed or key missing (skipped,
