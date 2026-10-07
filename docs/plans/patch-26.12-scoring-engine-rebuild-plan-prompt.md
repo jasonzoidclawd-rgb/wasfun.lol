@@ -1,5 +1,8 @@
 # PLAN MODE — Mayhem Oracle: Patch 26.12 Scoring Engine Rebuild
 
+> **Status:** HISTORICAL RECORD · **Scope:** Planning prompt for the 26.12 scoring-engine rebuild (wasfun.lol, formerly Mayhem Oracle) · **Verified at:** 2026-10-05 against origin/main 86527dc · **Superseded by:** `CLAUDE.md` and the `26.12-phase<N>-complete` git tags
+> Ledger of the rebuild prompt; tags `26.12-phase0-complete`, `26.12-phase1-complete` and `26.12-phase3-complete` exist and there is no phase2 tag. Its plan-mode instructions are not to be executed. This document is a historical record and issues no current instructions.
+
 You are in plan mode. Research and produce an execution plan only — no code edits, no commits.
 Ultrathink. Load context exhaustively before writing the plan; use the full context window. Read files completely, don't skim.
 

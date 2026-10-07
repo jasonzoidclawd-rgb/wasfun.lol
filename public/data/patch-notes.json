@@ -5,7 +5,7 @@
   "sourceKind": "cdragon-structured-diff-v1",
   "status": "fresh",
   "sourceUrl": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-19-notes",
-  "scraped_at": "2026-09-28T18:02:40.716583Z",
+  "scraped_at": "2026-10-06T02:10:23.792554Z",
   "patches": [
     {
       "version": "26.19",
@@ -887,6 +887,21 @@
         "Riot Yina"
       ],
       "intro": "With this patch, we have a bunch of systems adjustments aimed at some of the strategies that have been emerging in bot lane, as well as opening up some space for itemization diversity in jungle. Recently we've been seeing increased support roaming really early into the game, to the point where they seem to be operating as a second jungler. While this may be interesting as a strategic option, we feel it is damaging to game integrity when it's the default approach and supports are no longer meaningfully participating in a lane, so we're making higher tradeoffs for this playstyle by tweaking role quest progress for supports and directly addressing specific champions like Camille who have moved into the support role leading this meta. Related, mages are picking up as a prominent class selection in bot lane in both pro and regular play. While they've been niche but powerful picks for a long time, both from your feedback and the stats, it's clear that it's time for some adjustments to equalize the power here a bit between mages and ADCs. Similar to the approach with supports above, they'll still be viable, just not clearly dominant. Additionally, we are tweaking the AD fighter itemization space and the jungle pets to encourage a more diverse meta beyond Sundered Sky users to include more AP and Tank junglers. We're excited to see what shakes out next! Looking for more information on all things League of Legends? Check out our community-run wiki here ! Wrong patch notes? You can find the TFT patch notes here !",
+      "structuredDiff": "unavailable",
+      "sections": []
+    },
+    {
+      "version": "26.15",
+      "title": "League of Legends Patch 26.15 Notes",
+      "released": "2026-07-28",
+      "sourceUrl": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-15-notes",
+      "publishedAt": "2026-07-28T18:00:00.000Z",
+      "authors": [
+        "Riot Cashmiir",
+        "sternest",
+        "Riot Yina"
+      ],
+      "intro": "Welcome to patch 26.15 and Season 3, where Bel’Veth, the Empress of the Void has some changes she’d like to introduce to you, starting with her patchwork update that leans into her evolution fantasy (permanent ult form, anyone?). After that, we’ve got some nerfs to some recent and longer overperforming champions in Locke, Naafiri, Riven, Sylas, and Morde, and then a handful of buffs to some large tanky champions (and Kai’Sa I guess), along with some item and rune adjustments. On the ranked front with the new Season, you can only cash in Aegis of Valor in games you win to remove mixed incentives, and we’re bringing back duoing to Master tier! Continue on for ARAM: Mayhem and Arena changes! Looking for more information on all things League of Legends? Check out our community-run wiki here ! Wrong patch notes? You can find the TFT patch notes here !",
       "structuredDiff": "unavailable",
       "sections": []
     }

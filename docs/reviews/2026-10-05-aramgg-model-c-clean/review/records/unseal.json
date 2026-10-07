@@ -1,0 +1,12 @@
+{
+ "unsealedAt": "2026-10-05 14:05:47 +0800",
+ "blindnessAudit": "blind, 0 findings",
+ "allSealedThroughB": true,
+ "unsealed": [
+  {
+   "path": "/private/tmp/claude-501/-Users-jason/9fb71d50-8663-4734-a087-03370e5361bd/scratchpad/rv5/A",
+   "mode": "0o700",
+   "listable": true
+  }
+ ]
+}

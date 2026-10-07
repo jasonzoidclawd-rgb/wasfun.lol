@@ -3,9 +3,9 @@
   "entity_type": "item",
   "branch": "pbe",
   "lane": "preview",
-  "source_version": "16.20.8228977+branch.main.content.beta",
-  "source_patch_label": "pbe-cycle-16.20.8228977+branch.main.content.beta",
-  "observed_at": "2026-09-28T22:49:45.601532Z",
+  "source_version": "16.20.8245011+branch.releases-16-20.content.release",
+  "source_patch_label": "pbe-cycle-16.20.8245011+branch.releases-16-20.content.release",
+  "observed_at": "2026-10-07T12:25:54.759520Z",
   "source_url": "",
   "entities": [
     {
@@ -3583,7 +3583,7 @@
           "AbilityHaste"
         ],
         "cost": 2500,
-        "description": "<mainText><stats><attention> 95</attention> Ability Power<br><attention> 400</attention> Health<br><attention> 20</attention> Ability Haste</stats><br><br> <active>Active -</active> <active>Supersonic:</active> Dash in target direction, unleashing an arc of magic missiles that deal damage.</mainText>"
+        "description": "<mainText><stats><attention> 95</attention> Ability Power<br><attention> 400</attention> Health<br><attention> 10</attention> Ability Haste</stats><br><br> <active>Active -</active> <active>Supersonic:</active> Dash in target direction, unleashing an arc of magic missiles that deal damage.</mainText>"
       },
       "id": "223152",
       "names": {
@@ -6820,7 +6820,7 @@
           "AbilityHaste"
         ],
         "cost": 2650,
-        "description": "<mainText><stats><attention> 60</attention> Ability Power<br><attention> 350</attention> Health<br><attention> 20</attention> Ability Haste</stats><br><br> <active>Supersonic</active><br>Dash in target direction, unleashing missiles that deal <magicDamage>magic damage</magicDamage>.</mainText>"
+        "description": "<mainText><stats><attention> 60</attention> Ability Power<br><attention> 350</attention> Health<br><attention> 10</attention> Ability Haste</stats><br><br> <active>Supersonic</active><br>Dash in target direction, unleashing missiles that deal <magicDamage>magic damage</magicDamage>.</mainText>"
       },
       "id": "3152",
       "names": {
@@ -13293,7 +13293,7 @@
           "ArmorPenetration"
         ],
         "cost": 1337,
-        "description": "<mainText><stats><attention> 25</attention> Attack Damage</stats><br><br><jadeUnique>Onslaught:</jadeUnique> -0% Cooldown Reduction<br><jadeUnique>Crushing Blow:</jadeUnique> <armorPen>10 Lethality</armorPen></mainText>"
+        "description": "<mainText><stats><attention> 25</attention> Attack Damage</stats><br><br><jadeUnique>Onslaught:</jadeUnique> 10% Cooldown Reduction<br><jadeUnique>Crushing Blow:</jadeUnique> <armorPen>10 Lethality</armorPen></mainText>"
       },
       "id": "773134",
       "names": {

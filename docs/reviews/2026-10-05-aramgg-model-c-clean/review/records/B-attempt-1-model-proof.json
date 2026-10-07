@@ -1,0 +1,133 @@
+{
+ "requested": {
+  "conversationStarts": [
+   {
+    "model": "gpt-6-astra",
+    "slug": "gpt-6-astra",
+    "reasoning_effort": "medium",
+    "approval_policy": "never",
+    "sandbox_policy": "workspace-write",
+    "mcp_servers": "",
+    "provider_name": "OpenAI",
+    "originator": "codex_exec",
+    "app.version": "0.160.0"
+   }
+  ]
+ },
+ "sent": {
+  "requests": 17,
+  "models": [
+   "gpt-6-astra"
+  ],
+  "efforts": [
+   "medium"
+  ],
+  "withoutModelOrEffort": 0,
+  "undecodedMessages": 0,
+  "developerContextNamesProject": [],
+  "skillsListed": [
+   "imagegen",
+   "openai-docs",
+   "skill-creator",
+   "skill-installer"
+  ]
+ },
+ "served": {
+  "responses": 17,
+  "completedResponses": 17,
+  "objects": 51,
+  "byType": {
+   "response.completed": 17,
+   "response.created": 17,
+   "response.in_progress": 17
+  },
+  "models": [
+   "gpt-6-astra"
+  ],
+  "efforts": [
+   "medium"
+  ],
+  "withoutModelOrEffort": 0,
+  "statuses": [
+   "completed",
+   "in_progress"
+  ],
+  "errorEvents": 0,
+  "errorTypes": [],
+  "pingsAnswered": 20,
+  "unparsedMessages": 0
+ },
+ "client": {
+  "responsesCompleted": 17,
+  "models": [
+   "gpt-6-astra"
+  ],
+  "responsesErrored": 0
+ },
+ "serverEventTypes": [
+  "codex.rate_limits",
+  "codex.response.metadata",
+  "response.completed",
+  "response.content_part.added",
+  "response.content_part.done",
+  "response.created",
+  "response.custom_tool_call_input.delta",
+  "response.custom_tool_call_input.done",
+  "response.in_progress",
+  "response.output_item.added",
+  "response.output_item.done",
+  "response.output_text.delta",
+  "response.output_text.done",
+  "responsesapi.websocket_timing"
+ ],
+ "safetyBufferingFasterModelsOffered": [
+  "gpt-6-luna"
+ ],
+ "rerouteOrFallbackSignals": [],
+ "errorItems": 0,
+ "turnsCompleted": 1,
+ "turnsFailed": 0,
+ "usage": [
+  {
+   "input_tokens": 1275148,
+   "cached_input_tokens": 1146880,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 10241,
+   "reasoning_output_tokens": 933
+  }
+ ],
+ "rateLimits": {
+  "first": {
+   "primaryUsedPercent": 26,
+   "secondaryUsedPercent": 15,
+   "primaryResetAt": 1791196290
+  },
+  "last": {
+   "primaryUsedPercent": 48,
+   "secondaryUsedPercent": 18,
+   "primaryResetAt": 1791196290
+  }
+ },
+ "modelProof": {
+  "requestedModels": [
+   "gpt-6-astra"
+  ],
+  "requestedEfforts": [
+   "medium"
+  ],
+  "sentModels": [
+   "gpt-6-astra"
+  ],
+  "sentEfforts": [
+   "medium"
+  ],
+  "servedModels": [
+   "gpt-6-astra"
+  ],
+  "servedEfforts": [
+   "medium"
+  ],
+  "fallback": "none",
+  "ok": true
+ }
+}

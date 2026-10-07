@@ -1,4 +1,8 @@
 # Handoff: M4 Offline Calibration and Signed Model Releases - Codex
+
+> **Status:** HISTORICAL RECORD · **Scope:** M4 offline calibration and signed model releases handoff, 2026-06-17 · **Verified at:** 2026-10-05 against origin/main 86527dc · **Superseded by:** `CLAUDE.md` and `docs/README.md` for current state
+> A milestone log: its commit hashes, test counts and open questions describe that moment only. This document is a historical record and issues no current instructions.
+
 - Commits: scaffold `ec33358` through `54393df`; calibration `9dd7d04` through `884995b` on `codex/model-overlay`.
 - Fixtures: signed scaffold artifacts plus `docs/handoffs/fixtures/m4/sample-candidate-model-config.json` and `sample-candidate-report.json`; the sample candidate is generated from `scripts/model/fixtures/*.ndjson`.
 - Verification: model `unittest` 22/22; root Vitest 134/134; scoped ESLint clean; web production build green; candidate workflow YAML parses; generated candidate/report reproduce byte-for-byte; explicit candidate package signs/verifies; `git diff --check` clean. Overlay build skipped because no overlay files changed.

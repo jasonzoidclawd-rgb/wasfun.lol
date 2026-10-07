@@ -36,15 +36,20 @@ timestamp (see CLAUDE.md). Verification evidence: use `/usr/bin/diff`,
 
 - Check `git status --short --branch` before editing; preserve unrelated
   changes; call out suspicious pre-existing modifications.
-- Before overlay, data-ingest, or platform-roadmap work, read
+- Before overlay, data-ingest, or platform-roadmap work, treat
   `docs/handoffs/current-github-context.md`,
   `docs/handoffs/overlay-current-state.md`, and
-  `docs/plans/riot-api-bigquery-discovery.md` instead of rediscovering recent
-  state from scratch.
+  `docs/plans/riot-api-bigquery-discovery.md` as context to VERIFY against
+  code and git, not authority. Check `docs/README.md` for a doc's lifecycle
+  first.
 - Never hand-edit `public/data/` (generated; curated fields are pipeline-owned).
 - New user-facing copy goes through all five `messages/*.json` in one commit.
+- New configuration uses `WASFUN_*`; never introduce new `MAYHEM_*` names
+  (existing ones are legacy deployment names; the brand guard enforces the
+  list).
 - Tag before risky overlay work; the overlay's working state is sacred.
-- The daily data cron commits to `main` at 22:00 UTC — rebase before pushing;
+- Data workflows commit to `main` (`update-data.yml` 10:00 + 22:00 UTC,
+  `update-pbe-preview.yml` every 6 h) — rebase before pushing;
   resolve data-file conflicts by regenerating, never by hand-merging JSON.
 
 ## Data Ladder & Anti-Scraping
@@ -57,7 +62,7 @@ Three disclosure layers, enforced at generation time
    readable summaries, champion tiers/win-rates, S-tier combo teaser
    (≤3/champion, name+tier only). Useful and SEO-friendly, never enough to
    cheaply reconstruct the member product.
-2. **Member** — server-gated depth: pool construction, oracle scores and
+2. **Member** — server-gated depth: pool construction, fit scores (`oracleScore`) and
    breakdowns, full combos incl. traps, decision APIs, overlay model manifest.
    Gate with `requireActiveEntitlement()` on the server; hiding UI is not a
    gate. Trial access is a bounded lease, never a durable entitlement.
@@ -105,12 +110,33 @@ locale-degraded data breaks the product even when app tests are green.
   page. Promotion is the git commit — never commit partial regeneration
   output; recover local failures via git, and curated fields flow only through
   the snapshot/restore steps.
+- A workflow's `GITHUB_TOKEN` push starts no workflows, yet Vercel deploys
+  every `main` push to production. So every workflow that can push runs all
+  of `ci.yml` plus the data-relevant `windows-overlay.yml` checks itself,
+  before the push and in the pushing job; a new publisher (e.g. an ARAMGG
+  ingest) adopts the same steps. `update-workflow-ordering.test.ts` enforces it.
+- `main` has no branch protection: on this private repo's plan, protection and
+  rulesets are unavailable (the API returns 403). Nothing server-side stops a
+  direct, unreviewed, failing, or force push, and each one ships to production.
+  Change `main` only by merging a PR with green CI; publishers push
+  fast-forward only; keep the repository's default workflow token read-only
+  (the gate test assumes only `contents: write` workflows can push). Enabling
+  protection is an owner decision (paid plan or public repo).
 - Locale enrichment (step 10b) is part of the refresh, not optional; a refresh
   that drops localized fields is a regression even if English pages look fine.
 - Hardcoded patch numbers in workflows/scripts are bugs — read the patch from
   `meta.json` or fail loudly.
 
-## Champion Pages: Editorial, Not Table Dumps
+## Champion Pages: Canonical Overview, Editorial Depth
+
+The shared `/[locale]/champions/[slug]` Overview is a product contract, not a
+scratch surface. `src/components/champions/ChampionOverview.tsx` is the
+canonical Overview component and
+`src/lib/__tests__/champion-overview-prototype.test.ts` is its drift guard.
+Do not reintroduce the legacy `ChampionHub` as Champion Overview, collapse the
+canonical Overview into a generic "Reference" drawer, or special-case named
+champions. Any intentional Champion IA change needs an explicit product-owner
+decision and a matching contract-test update.
 
 Target feel (aramgg-style blogpost, better than wiki references): fast public
 page with a hero/quick-recommendation, concise "why this works" reasoning,
@@ -119,12 +145,44 @@ champions/augments — with member-only interactive drilldowns layered beneath.
 Prefer prose + cards over raw tables, mobile-first, locale-correct metadata.
 Public pages build trust; they do not hand over member depth.
 
+Ship the strongest truthful surface current data supports; a blocked member
+enhancement never holds shippable canonical work (see "Shipping Separation").
+
+## Documentation Authority
+
+The source-of-truth hierarchy lives in `CLAUDE.md`; follow it. A filename
+grants no authority. Historical docs preserve the past and never command.
+When a doc conflicts with code or an owner decision, fix or relabel the doc in
+the same change. New handoff/plan/design docs must be added to `docs/README.md`
+with a status — enforced by `src/lib/__tests__/docs-lifecycle.test.ts`.
+
+## Shipping Separation
+
+- A blocked requirement blocks only the code necessary for that requirement.
+  Ready slice + blocked slice ⇒ PR A ships the ready slice; PR/issue B tracks
+  the blocked part.
+- Never fabricate, substitute, infer, or relabel unavailable data to make
+  blocked work look complete.
+
+Lesson: PR #79 bundled the complete canonical Champion Overview/Plan UI with
+member-only true champion-specific WR/PR, which the provider cannot supply
+(per-champion augment WR is a copy of the global rate). It sat in Draft and
+closed unmerged; the canonical UI and its drift guard never reached `main`
+and the legacy implementation survived. PR #90 later shipped the independent
+canonical slice plus its guard.
+
 ## Scope, Ownership, and Escalation
 
 - There are no standing agent-owned zones. Handoff docs may mark files
   in-flight for one task; nothing in the repo is exempt from review or
   architecture scrutiny. When an instruction/handoff doc conflicts with code
   or git history, trust the repo and fix the doc.
+- Production behavior is not the spec; the canonical contract is (see
+  `CLAUDE.md` hierarchy).
+- Scope-expansion stop: if a task grows beyond its packet, stop and re-scope
+  before continuing.
+- Stale-handoff rule: a handoff older than the current base commit is a lead
+  to verify, never an instruction; re-check it against git and code.
 - After changing agent instructions or crossing a subsystem boundary,
   re-review the affected slice end to end (generation → payload → UI → tests)
   instead of assuming a neighboring area is someone else's.
@@ -156,6 +214,9 @@ is explicitly assigned. Avoid recursive agent nesting.
    and web/overlay parity handled.
 3. **Integration** — tests/lint/build green; works with existing routes and
    data; scoring-twin boundary respected.
+
+Independent review: the author of a substantial change is not its only
+verifier.
 
 Do not proceed past a failed gate without fixing it or explicitly documenting
 the deferral.

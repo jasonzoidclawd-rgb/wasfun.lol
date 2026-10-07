@@ -6,7 +6,7 @@
 use std::collections::HashMap;
 use std::path::Path;
 
-use mayhem_oracle_lib::ocr::{read_card_text, GameLocale};
+use wasfun_overlay_lib::ocr::{read_card_text, GameLocale};
 
 #[derive(serde::Deserialize)]
 struct CatalogAugment {

@@ -1,5 +1,8 @@
 # Collector BigQuery Private Calibration Plan
 
+> **Status:** HISTORICAL RECORD · **Scope:** 2026-07-02 plan for a private collector/BigQuery calibration scaffold · **Verified at:** 2026-10-05 against origin/main 86527dc · **Superseded by:** owner decision 2026-09-27 (see `CLAUDE.md`)
+> Its premise of "no public augment win-rate pages" is superseded: augment win/pick rates across all champions may render on public pages via `src/lib/augments/broadcast-stats.ts`. Its privacy boundaries for collector data still stand in code. This document is a historical record and issues no current instructions.
+
 Date: 2026-07-02
 Branch: `codex/collector-bigquery-private-calibration`
 

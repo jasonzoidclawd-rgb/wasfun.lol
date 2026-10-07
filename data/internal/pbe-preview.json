@@ -2,8 +2,8 @@
   "schema_version": 1,
   "branch": "pbe",
   "lane": "preview",
-  "source_patch_label": "pbe-cycle-16.20.8228977+branch.main.content.beta",
-  "observed_at": "2026-09-28T22:49:45.601532Z",
+  "source_patch_label": "pbe-cycle-16.20.8245011+branch.releases-16-20.content.release",
+  "observed_at": "2026-10-07T12:25:54.759520Z",
   "status": "fresh",
   "events": [
     {
@@ -199,6 +199,45 @@
     },
     {
       "after": {
+        "tooltip": "<OnHit> %i:OnHit% On-Hit</OnHit> deal <magicDamage>@Calc_Damage@ magic damage</magicDamage>, this damage can <crit>Critically Strike</crit>.<br><br><rules>Damage Dealt: @f1.0@</rules>"
+      },
+      "before": {
+        "tooltip": "<OnHit> %i:OnHit% On-Hit</OnHit> consume <scaleMana>@Calc_Mana_Cost@ Mana</scaleMana> to deal <magicDamage>@Calc_Damage@ magic damage</magicDamage>, this damage can <crit>Critically Strike</crit>.<br><br><rules>Damage Dealt: @f1.0@<br>Mana Consumed: @f2.0@</rules>"
+      },
+      "branch": "pbe",
+      "canonical_id": "ARAM_Juiced",
+      "change_kind": "text",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.19.8230722+branch.releases-16-19.content.release",
+        "target_branch": "pbe",
+        "target_version": "16.20.8245011+branch.releases-16-20.content.release"
+      },
+      "detected_at": "2026-10-07T12:25:54.759520Z",
+      "entity_type": "augment",
+      "fields_changed": [
+        "tooltip"
+      ],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Juiced",
+        "ja": "パワーアップ",
+        "ko": "도취",
+        "zh-CN": "注魔",
+        "zh-TW": "強化攻擊"
+      },
+      "slug": "juiced",
+      "source_patch_label": "pbe-cycle-16.20.8245011+branch.releases-16-20.content.release",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-16.20.8232780+branch.main.content.beta",
+      "observed_cycles": 4,
+      "last_seen_cycle": "pbe-cycle-16.20.8245011+branch.releases-16-20.content.release",
+      "last_seen_at": "2026-10-07T12:25:54.759520Z"
+    },
+    {
+      "after": {
         "name": "Overloaded",
         "rarity": "prismatic",
         "tooltip": ""
@@ -358,6 +397,142 @@
       "observed_cycles": 6,
       "last_seen_cycle": "pbe-cycle-16.20.8224341+branch.main.content.beta",
       "last_seen_at": "2026-09-24T10:53:05.149020Z"
+    },
+    {
+      "after": {
+        "base_stats.attackDamagePerLevel": 3.0
+      },
+      "before": {
+        "base_stats.attackDamagePerLevel": 3.5
+      },
+      "branch": "pbe",
+      "canonical_id": "22",
+      "change_kind": "numeric",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.19.8230722+branch.releases-16-19.content.release",
+        "target_branch": "pbe",
+        "target_version": "16.20.8245011+branch.releases-16-20.content.release"
+      },
+      "detected_at": "2026-10-07T12:25:54.759520Z",
+      "entity_type": "champion",
+      "fields_changed": [
+        "base_stats.attackDamagePerLevel"
+      ],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Ashe"
+      },
+      "slug": "ashe",
+      "source_patch_label": "pbe-cycle-16.20.8245011+branch.releases-16-20.content.release",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-16.20.8237719+branch.main.content.beta",
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-16.20.8245011+branch.releases-16-20.content.release",
+      "last_seen_at": "2026-10-07T12:25:54.759520Z"
+    },
+    {
+      "after": {
+        "abilities.W.cooldown_coefficients": [
+          26.0,
+          24.0,
+          22.0,
+          20.0,
+          18.0,
+          14.0
+        ]
+      },
+      "before": {
+        "abilities.W.cooldown_coefficients": [
+          24.0,
+          22.0,
+          20.0,
+          18.0,
+          16.0,
+          14.0
+        ]
+      },
+      "branch": "pbe",
+      "canonical_id": "69",
+      "change_kind": "numeric",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.19.8230722+branch.releases-16-19.content.release",
+        "target_branch": "pbe",
+        "target_version": "16.20.8232780+branch.main.content.beta"
+      },
+      "detected_at": "2026-09-30T17:22:31.766111Z",
+      "entity_type": "champion",
+      "fields_changed": [
+        "abilities.W.cooldown_coefficients"
+      ],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Cassiopeia"
+      },
+      "slug": "cassiopeia",
+      "source_patch_label": "pbe-cycle-16.20.8232780+branch.main.content.beta",
+      "lifecycle": "aged_out",
+      "first_seen_cycle": "pbe-cycle-16.20.8232780+branch.main.content.beta",
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-16.20.8239364+branch.releases-16-20.content.release",
+      "last_seen_at": "2026-09-30T17:22:31.766111Z"
+    },
+    {
+      "after": {
+        "abilities.W.cooldown_coefficients": [
+          24.0,
+          22.0,
+          20.0,
+          18.0,
+          16.0,
+          16.0
+        ],
+        "base_stats.health": 610.0
+      },
+      "before": {
+        "abilities.W.cooldown_coefficients": [
+          24.0,
+          22.0,
+          20.0,
+          18.0,
+          16.0,
+          14.0
+        ],
+        "base_stats.health": 630.0
+      },
+      "branch": "pbe",
+      "canonical_id": "69",
+      "change_kind": "numeric",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.19.8230722+branch.releases-16-19.content.release",
+        "target_branch": "pbe",
+        "target_version": "16.20.8245011+branch.releases-16-20.content.release"
+      },
+      "detected_at": "2026-10-07T12:25:54.759520Z",
+      "entity_type": "champion",
+      "fields_changed": [
+        "abilities.W.cooldown_coefficients",
+        "base_stats.health"
+      ],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Cassiopeia"
+      },
+      "slug": "cassiopeia",
+      "source_patch_label": "pbe-cycle-16.20.8245011+branch.releases-16-20.content.release",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-16.20.8237719+branch.main.content.beta",
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-16.20.8245011+branch.releases-16-20.content.release",
+      "last_seen_at": "2026-10-07T12:25:54.759520Z"
     },
     {
       "after": {
@@ -591,6 +766,55 @@
     },
     {
       "after": {
+        "abilities.W.cost_coefficients": [
+          45.0,
+          50.0,
+          55.0,
+          60.0,
+          65.0,
+          70.0
+        ]
+      },
+      "before": {
+        "abilities.W.cost_coefficients": [
+          40.0,
+          45.0,
+          50.0,
+          55.0,
+          60.0,
+          65.0
+        ]
+      },
+      "branch": "pbe",
+      "canonical_id": "897",
+      "change_kind": "numeric",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.19.8230722+branch.releases-16-19.content.release",
+        "target_branch": "pbe",
+        "target_version": "16.20.8245011+branch.releases-16-20.content.release"
+      },
+      "detected_at": "2026-10-07T12:25:54.759520Z",
+      "entity_type": "champion",
+      "fields_changed": [
+        "abilities.W.cost_coefficients"
+      ],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "K'Sante"
+      },
+      "slug": "ksante",
+      "source_patch_label": "pbe-cycle-16.20.8245011+branch.releases-16-20.content.release",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-16.20.8232780+branch.main.content.beta",
+      "observed_cycles": 4,
+      "last_seen_cycle": "pbe-cycle-16.20.8245011+branch.releases-16-20.content.release",
+      "last_seen_at": "2026-10-07T12:25:54.759520Z"
+    },
+    {
+      "after": {
         "base_stats.armor": 24.0
       },
       "before": {
@@ -636,11 +860,11 @@
       "change_kind": "numeric",
       "comparison": {
         "base_branch": "latest",
-        "base_version": "16.18.8175716+branch.releases-16-18.content.release",
+        "base_version": "16.19.8230722+branch.releases-16-19.content.release",
         "target_branch": "pbe",
-        "target_version": "16.19.8192364+branch.releases-16-19.content.release"
+        "target_version": "16.20.8245011+branch.releases-16-20.content.release"
       },
-      "detected_at": "2026-09-18T20:14:15.497445Z",
+      "detected_at": "2026-10-07T12:25:54.759520Z",
       "entity_type": "champion",
       "fields_changed": [
         "base_stats.attackDamagePerLevel"
@@ -652,12 +876,61 @@
         "en": "Lucian"
       },
       "slug": "lucian",
-      "source_patch_label": "pbe-cycle-16.19.8192364+branch.releases-16-19.content.release",
-      "lifecycle": "aged_out",
+      "source_patch_label": "pbe-cycle-16.20.8245011+branch.releases-16-20.content.release",
+      "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.19.8189424+branch.main.content.beta",
-      "observed_cycles": 3,
-      "last_seen_cycle": "pbe-cycle-16.19.8198988+branch.releases-16-19.content.release",
-      "last_seen_at": "2026-09-18T20:14:15.497445Z"
+      "observed_cycles": 6,
+      "last_seen_cycle": "pbe-cycle-16.20.8245011+branch.releases-16-20.content.release",
+      "last_seen_at": "2026-10-07T12:25:54.759520Z"
+    },
+    {
+      "after": {
+        "abilities.R.cooldown_coefficients": [
+          120.0,
+          110.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "before": {
+        "abilities.R.cooldown_coefficients": [
+          140.0,
+          120.0,
+          100.0,
+          90.0,
+          80.0,
+          8.0
+        ]
+      },
+      "branch": "pbe",
+      "canonical_id": "82",
+      "change_kind": "numeric",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.19.8230722+branch.releases-16-19.content.release",
+        "target_branch": "pbe",
+        "target_version": "16.20.8245011+branch.releases-16-20.content.release"
+      },
+      "detected_at": "2026-10-07T12:25:54.759520Z",
+      "entity_type": "champion",
+      "fields_changed": [
+        "abilities.R.cooldown_coefficients"
+      ],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Mordekaiser"
+      },
+      "slug": "mordekaiser",
+      "source_patch_label": "pbe-cycle-16.20.8245011+branch.releases-16-20.content.release",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-16.20.8232780+branch.main.content.beta",
+      "observed_cycles": 4,
+      "last_seen_cycle": "pbe-cycle-16.20.8245011+branch.releases-16-20.content.release",
+      "last_seen_at": "2026-10-07T12:25:54.759520Z"
     },
     {
       "after": {
@@ -762,6 +1035,133 @@
     },
     {
       "after": {
+        "abilities.W.cooldown_coefficients": [
+          20.0,
+          19.0,
+          18.0,
+          17.0,
+          16.0,
+          15.0
+        ],
+        "abilities.W.range": [
+          5500.0,
+          6000.0,
+          6500.0,
+          7000.0,
+          7500.0,
+          8000.0
+        ],
+        "base_stats.armor": 23.0,
+        "base_stats.magicResistance": 34.0
+      },
+      "before": {
+        "abilities.W.cooldown_coefficients": [
+          22.0,
+          21.0,
+          20.0,
+          19.0,
+          18.0,
+          18.0
+        ],
+        "abilities.W.range": [
+          5500.0,
+          6000.0,
+          6500.0,
+          7000.0,
+          7500.0,
+          7500.0
+        ],
+        "base_stats.armor": 25.0,
+        "base_stats.magicResistance": 31.0
+      },
+      "branch": "pbe",
+      "canonical_id": "50",
+      "change_kind": "numeric",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.19.8230722+branch.releases-16-19.content.release",
+        "target_branch": "pbe",
+        "target_version": "16.20.8245011+branch.releases-16-20.content.release"
+      },
+      "detected_at": "2026-10-07T12:25:54.759520Z",
+      "entity_type": "champion",
+      "fields_changed": [
+        "abilities.W.cooldown_coefficients",
+        "abilities.W.range",
+        "base_stats.armor",
+        "base_stats.magicResistance"
+      ],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Swain"
+      },
+      "slug": "swain",
+      "source_patch_label": "pbe-cycle-16.20.8245011+branch.releases-16-20.content.release",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-16.20.8237719+branch.main.content.beta",
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-16.20.8245011+branch.releases-16-20.content.release",
+      "last_seen_at": "2026-10-07T12:25:54.759520Z"
+    },
+    {
+      "after": {
+        "abilities.Q.cost_coefficients": [
+          30.0,
+          30.0,
+          30.0,
+          30.0,
+          30.0,
+          30.0
+        ],
+        "base_stats.healthRegen": 1.100000023841858,
+        "base_stats.healthRegenPerLevel": 0.07999999821186066
+      },
+      "before": {
+        "abilities.Q.cost_coefficients": [
+          46.0,
+          42.0,
+          38.0,
+          34.0,
+          30.0,
+          26.0
+        ],
+        "base_stats.healthRegen": 0.800000011920929,
+        "base_stats.healthRegenPerLevel": 0.10000000149011612
+      },
+      "branch": "pbe",
+      "canonical_id": "67",
+      "change_kind": "numeric",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.19.8230722+branch.releases-16-19.content.release",
+        "target_branch": "pbe",
+        "target_version": "16.20.8245011+branch.releases-16-20.content.release"
+      },
+      "detected_at": "2026-10-07T12:25:54.759520Z",
+      "entity_type": "champion",
+      "fields_changed": [
+        "abilities.Q.cost_coefficients",
+        "base_stats.healthRegen",
+        "base_stats.healthRegenPerLevel"
+      ],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Vayne"
+      },
+      "slug": "vayne",
+      "source_patch_label": "pbe-cycle-16.20.8245011+branch.releases-16-20.content.release",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-16.20.8237719+branch.main.content.beta",
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-16.20.8245011+branch.releases-16-20.content.release",
+      "last_seen_at": "2026-10-07T12:25:54.759520Z"
+    },
+    {
+      "after": {
         "base_stats.attackDamage": 61.0,
         "base_stats.attackDamagePerLevel": 3.9000000953674316
       },
@@ -854,11 +1254,11 @@
       "change_kind": "text",
       "comparison": {
         "base_branch": "latest",
-        "base_version": "16.19.8217343+branch.releases-16-19.content.release",
+        "base_version": "16.19.8230722+branch.releases-16-19.content.release",
         "target_branch": "pbe",
-        "target_version": "16.20.8228977+branch.main.content.beta"
+        "target_version": "16.20.8245011+branch.releases-16-20.content.release"
       },
-      "detected_at": "2026-09-28T22:49:45.601532Z",
+      "detected_at": "2026-10-07T12:25:54.759520Z",
       "entity_type": "item",
       "fields_changed": [
         "categories"
@@ -870,12 +1270,12 @@
         "en": "Banshee's Veil"
       },
       "slug": "banshee-s-veil",
-      "source_patch_label": "pbe-cycle-16.20.8228977+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.20.8245011+branch.releases-16-20.content.release",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.20.8214880+branch.main.content.beta",
-      "observed_cycles": 3,
-      "last_seen_cycle": "pbe-cycle-16.20.8228977+branch.main.content.beta",
-      "last_seen_at": "2026-09-28T22:49:45.601532Z"
+      "observed_cycles": 7,
+      "last_seen_cycle": "pbe-cycle-16.20.8245011+branch.releases-16-20.content.release",
+      "last_seen_at": "2026-10-07T12:25:54.759520Z"
     },
     {
       "after": {
@@ -926,11 +1326,11 @@
       "change_kind": "text",
       "comparison": {
         "base_branch": "latest",
-        "base_version": "16.19.8217343+branch.releases-16-19.content.release",
+        "base_version": "16.19.8230722+branch.releases-16-19.content.release",
         "target_branch": "pbe",
-        "target_version": "16.20.8228977+branch.main.content.beta"
+        "target_version": "16.20.8245011+branch.releases-16-20.content.release"
       },
-      "detected_at": "2026-09-28T22:49:45.601532Z",
+      "detected_at": "2026-10-07T12:25:54.759520Z",
       "entity_type": "item",
       "fields_changed": [
         "description"
@@ -942,48 +1342,83 @@
         "en": "Force of Nature"
       },
       "slug": "force-of-nature",
-      "source_patch_label": "pbe-cycle-16.20.8228977+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.20.8245011+branch.releases-16-20.content.release",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.20.8214880+branch.main.content.beta",
-      "observed_cycles": 3,
-      "last_seen_cycle": "pbe-cycle-16.20.8228977+branch.main.content.beta",
-      "last_seen_at": "2026-09-28T22:49:45.601532Z"
+      "observed_cycles": 7,
+      "last_seen_cycle": "pbe-cycle-16.20.8245011+branch.releases-16-20.content.release",
+      "last_seen_at": "2026-10-07T12:25:54.759520Z"
     },
     {
       "after": {
-        "description": "<mainText><stats><attention> 60</attention> Ability Power<br><attention> 350</attention> Health<br><attention> 20</attention> Ability Haste</stats><br><br> <active>Supersonic</active><br>Dash in target direction, unleashing missiles that deal <magicDamage>magic damage</magicDamage>.</mainText>"
+        "description": "<mainText><stats><attention> 60</attention> Ability Power<br><attention> 350</attention> Health<br><attention> 10</attention> Ability Haste</stats><br><br> <active>Supersonic</active><br>Dash in target direction, unleashing missiles that deal <magicDamage>magic damage</magicDamage>.</mainText>"
       },
       "before": {
-        "description": "<mainText><stats><attention> 70</attention> Ability Power<br><attention> 300</attention> Health<br><attention> 20</attention> Ability Haste</stats><br><br> <active>Supersonic</active><br>Dash in target direction, unleashing missiles that deal <magicDamage>magic damage</magicDamage>.</mainText>"
+        "description": "<mainText><stats><attention> 60</attention> Ability Power<br><attention> 350</attention> Health<br><attention> 20</attention> Ability Haste</stats><br><br> <active>Supersonic</active><br>Dash in target direction, unleashing missiles that deal <magicDamage>magic damage</magicDamage>.</mainText>"
       },
       "branch": "pbe",
       "canonical_id": "3152",
       "change_kind": "text",
       "comparison": {
         "base_branch": "latest",
-        "base_version": "16.13.7915903+branch.releases-16-13.content.release",
+        "base_version": "16.19.8230722+branch.releases-16-19.content.release",
         "target_branch": "pbe",
-        "target_version": "16.14.7942794+branch.releases-16-14.content.release"
+        "target_version": "16.20.8245011+branch.releases-16-20.content.release"
       },
-      "detected_at": "2026-07-11T11:22:04.994004Z",
+      "detected_at": "2026-10-07T12:25:54.759520Z",
       "entity_type": "item",
       "fields_changed": [
         "description"
       ],
       "is_hotfix": false,
-      "landed": true,
+      "landed": false,
       "lane": "preview",
       "names": {
         "en": "Hextech Rocketbelt"
       },
       "slug": "hextech-rocketbelt",
-      "source_patch_label": "pbe-cycle-16.14.7942794+branch.releases-16-14.content.release",
+      "source_patch_label": "pbe-cycle-16.20.8245011+branch.releases-16-20.content.release",
       "lifecycle": "landed",
       "first_seen_cycle": "pbe-cycle-16.14.7942794+branch.releases-16-14.content.release",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-16.19.8163976+branch.main.content.beta",
-      "last_seen_at": "2026-07-11T11:22:04.994004Z",
+      "observed_cycles": 5,
+      "last_seen_cycle": "pbe-cycle-16.20.8245011+branch.releases-16-20.content.release",
+      "last_seen_at": "2026-10-07T12:25:54.759520Z",
       "landed_at": "2026-09-10T08:39:45.762098Z"
+    },
+    {
+      "after": {
+        "description": "<mainText><stats><attention> 95</attention> Ability Power<br><attention> 400</attention> Health<br><attention> 10</attention> Ability Haste</stats><br><br> <active>Active -</active> <active>Supersonic:</active> Dash in target direction, unleashing an arc of magic missiles that deal damage.</mainText>"
+      },
+      "before": {
+        "description": "<mainText><stats><attention> 95</attention> Ability Power<br><attention> 400</attention> Health<br><attention> 20</attention> Ability Haste</stats><br><br> <active>Active -</active> <active>Supersonic:</active> Dash in target direction, unleashing an arc of magic missiles that deal damage.</mainText>"
+      },
+      "branch": "pbe",
+      "canonical_id": "223152",
+      "change_kind": "text",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.19.8230722+branch.releases-16-19.content.release",
+        "target_branch": "pbe",
+        "target_version": "16.20.8245011+branch.releases-16-20.content.release"
+      },
+      "detected_at": "2026-10-07T12:25:54.759520Z",
+      "entity_type": "item",
+      "fields_changed": [
+        "description"
+      ],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Hextech Rocketbelt"
+      },
+      "slug": "hextech-rocketbelt",
+      "source_patch_label": "pbe-cycle-16.20.8245011+branch.releases-16-20.content.release",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-16.20.8237719+branch.main.content.beta",
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-16.20.8245011+branch.releases-16-20.content.release",
+      "last_seen_at": "2026-10-07T12:25:54.759520Z"
     },
     {
       "after": {
@@ -1287,11 +1722,11 @@
       "change_kind": "text",
       "comparison": {
         "base_branch": "latest",
-        "base_version": "16.19.8217343+branch.releases-16-19.content.release",
+        "base_version": "16.19.8230722+branch.releases-16-19.content.release",
         "target_branch": "pbe",
-        "target_version": "16.20.8228977+branch.main.content.beta"
+        "target_version": "16.20.8245011+branch.releases-16-20.content.release"
       },
-      "detected_at": "2026-09-28T22:49:45.601532Z",
+      "detected_at": "2026-10-07T12:25:54.759520Z",
       "entity_type": "item",
       "fields_changed": [
         "description"
@@ -1303,12 +1738,12 @@
         "en": "Spirit Visage"
       },
       "slug": "spirit-visage",
-      "source_patch_label": "pbe-cycle-16.20.8228977+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.20.8245011+branch.releases-16-20.content.release",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.20.8214880+branch.main.content.beta",
-      "observed_cycles": 3,
-      "last_seen_cycle": "pbe-cycle-16.20.8228977+branch.main.content.beta",
-      "last_seen_at": "2026-09-28T22:49:45.601532Z"
+      "observed_cycles": 7,
+      "last_seen_cycle": "pbe-cycle-16.20.8245011+branch.releases-16-20.content.release",
+      "last_seen_at": "2026-10-07T12:25:54.759520Z"
     },
     {
       "after": {
@@ -1322,11 +1757,11 @@
       "change_kind": "text",
       "comparison": {
         "base_branch": "latest",
-        "base_version": "16.19.8217343+branch.releases-16-19.content.release",
+        "base_version": "16.19.8230722+branch.releases-16-19.content.release",
         "target_branch": "pbe",
-        "target_version": "16.20.8228977+branch.main.content.beta"
+        "target_version": "16.20.8232780+branch.main.content.beta"
       },
-      "detected_at": "2026-09-28T22:49:45.601532Z",
+      "detected_at": "2026-09-30T17:22:31.766111Z",
       "entity_type": "item",
       "fields_changed": [
         "description"
@@ -1338,12 +1773,12 @@
         "en": "The Brutalizer"
       },
       "slug": "the-brutalizer",
-      "source_patch_label": "pbe-cycle-16.20.8228977+branch.main.content.beta",
-      "lifecycle": "upcoming",
+      "source_patch_label": "pbe-cycle-16.20.8232780+branch.main.content.beta",
+      "lifecycle": "aged_out",
       "first_seen_cycle": "pbe-cycle-16.20.8224341+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-16.20.8228977+branch.main.content.beta",
-      "last_seen_at": "2026-09-28T22:49:45.601532Z"
+      "observed_cycles": 4,
+      "last_seen_cycle": "pbe-cycle-16.20.8237719+branch.main.content.beta",
+      "last_seen_at": "2026-09-30T17:22:31.766111Z"
     },
     {
       "after": {
@@ -1357,11 +1792,11 @@
       "change_kind": "text",
       "comparison": {
         "base_branch": "latest",
-        "base_version": "16.19.8217343+branch.releases-16-19.content.release",
+        "base_version": "16.19.8230722+branch.releases-16-19.content.release",
         "target_branch": "pbe",
-        "target_version": "16.20.8228977+branch.main.content.beta"
+        "target_version": "16.20.8245011+branch.releases-16-20.content.release"
       },
-      "detected_at": "2026-09-28T22:49:45.601532Z",
+      "detected_at": "2026-10-07T12:25:54.759520Z",
       "entity_type": "item",
       "fields_changed": [
         "description"
@@ -1373,12 +1808,12 @@
         "en": "Top Lane Quest"
       },
       "slug": "top-lane-quest",
-      "source_patch_label": "pbe-cycle-16.20.8228977+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.20.8245011+branch.releases-16-20.content.release",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.20.8209878+branch.main.content.beta",
-      "observed_cycles": 4,
-      "last_seen_cycle": "pbe-cycle-16.20.8228977+branch.main.content.beta",
-      "last_seen_at": "2026-09-28T22:49:45.601532Z"
+      "observed_cycles": 8,
+      "last_seen_cycle": "pbe-cycle-16.20.8245011+branch.releases-16-20.content.release",
+      "last_seen_at": "2026-10-07T12:25:54.759520Z"
     },
     {
       "after": {
@@ -1392,11 +1827,11 @@
       "change_kind": "text",
       "comparison": {
         "base_branch": "latest",
-        "base_version": "16.19.8217343+branch.releases-16-19.content.release",
+        "base_version": "16.19.8230722+branch.releases-16-19.content.release",
         "target_branch": "pbe",
-        "target_version": "16.20.8228977+branch.main.content.beta"
+        "target_version": "16.20.8245011+branch.releases-16-20.content.release"
       },
-      "detected_at": "2026-09-28T22:49:45.601532Z",
+      "detected_at": "2026-10-07T12:25:54.759520Z",
       "entity_type": "item",
       "fields_changed": [
         "description"
@@ -1408,12 +1843,12 @@
         "en": "Top Lane Quest Reward"
       },
       "slug": "top-lane-quest-reward",
-      "source_patch_label": "pbe-cycle-16.20.8228977+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.20.8245011+branch.releases-16-20.content.release",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.20.8209878+branch.main.content.beta",
-      "observed_cycles": 4,
-      "last_seen_cycle": "pbe-cycle-16.20.8228977+branch.main.content.beta",
-      "last_seen_at": "2026-09-28T22:49:45.601532Z"
+      "observed_cycles": 8,
+      "last_seen_cycle": "pbe-cycle-16.20.8245011+branch.releases-16-20.content.release",
+      "last_seen_at": "2026-10-07T12:25:54.759520Z"
     },
     {
       "after": {
@@ -1427,11 +1862,11 @@
       "change_kind": "text",
       "comparison": {
         "base_branch": "latest",
-        "base_version": "16.19.8217343+branch.releases-16-19.content.release",
+        "base_version": "16.19.8230722+branch.releases-16-19.content.release",
         "target_branch": "pbe",
-        "target_version": "16.20.8228977+branch.main.content.beta"
+        "target_version": "16.20.8245011+branch.releases-16-20.content.release"
       },
-      "detected_at": "2026-09-28T22:49:45.601532Z",
+      "detected_at": "2026-10-07T12:25:54.759520Z",
       "entity_type": "item",
       "fields_changed": [
         "description"
@@ -1443,12 +1878,12 @@
         "en": "Warmog's Armor"
       },
       "slug": "warmog-s-armor",
-      "source_patch_label": "pbe-cycle-16.20.8228977+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.20.8245011+branch.releases-16-20.content.release",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.20.8214880+branch.main.content.beta",
-      "observed_cycles": 3,
-      "last_seen_cycle": "pbe-cycle-16.20.8228977+branch.main.content.beta",
-      "last_seen_at": "2026-09-28T22:49:45.601532Z"
+      "observed_cycles": 7,
+      "last_seen_cycle": "pbe-cycle-16.20.8245011+branch.releases-16-20.content.release",
+      "last_seen_at": "2026-10-07T12:25:54.759520Z"
     },
     {
       "after": {

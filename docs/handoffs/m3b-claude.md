@@ -1,5 +1,8 @@
 # Handoff: M3B Telemetry — Claude Code (in progress)
 
+> **Status:** HISTORICAL RECORD · **Scope:** M3B telemetry handoff, 2026-06-13 · **Verified at:** 2026-10-05 against origin/main 86527dc · **Superseded by:** `CLAUDE.md` and `docs/README.md` for current state
+> A milestone log: its commit hashes, test counts and open questions describe that moment only. This document is a historical record and issues no current instructions.
+
 This file also carries the unblock signal Codex's M4 dispatch waits on.
 
 ## Frozen BigQuery schema (Codex M4 calibration may now start)

@@ -1,4 +1,4 @@
-use mayhem_oracle_lib::member::{
+use wasfun_overlay_lib::member::{
     hash_game_id, parse_bootstrap_response, parse_game_session_response, resolve_api_base,
     verify_manifest, verify_model_package, BootstrapManifest, DEFAULT_API_BASE,
 };

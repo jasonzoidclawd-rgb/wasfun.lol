@@ -1,0 +1,26 @@
+gate: head:evidence-scan-selftest
+rev: ce6d4487371eec10dd2045d3ed7a819d1e58e093
+dir: /Users/jason/Desktop/mayhem-oracle-worktrees/wasfun-aramgg-model-c
+cmd: /private/tmp/claude-501/-Users-jason/86561ef0-14b5-4770-889d-0c3cddc3e3e0/scratchpad/venv311/bin/python -B /Users/jason/Desktop/mayhem-oracle-worktrees/wasfun-aramgg-model-c/docs/reviews/2026-10-05-aramgg-model-c-clean/gates/evidence-scan/selftest.py --candidate /Users/jason/wasfun-preservation/aramgg-data-ready-2026-10-04/candidate-r3 --fixture /Users/jason/Desktop/mayhem-oracle-worktrees/wasfun-aramgg-model-c/scripts/fixtures/aramgg_present/feed.json
+sandbox: (version 1)(allow default)(deny network*)(allow network-bind (local ip "localhost:*"))(allow network-inbound (local ip "localhost:*"))(allow network-outbound (remote ip "localhost:*"))
+started: 2026-10-05 09:29:48 +0800 Asia/Taipei
+env ARAMGG_DATA_API_KEY: absent
+env WASFUN_ARAMGG_LANE: absent
+---
+ok   fixture-as-committed: verdict PASS (want PASS); tuples 4, coincidences 4, paid-derived 0, secrets 0, binary 0
+ok   one-untied-dense-pair-among-the-fixture-is-a-coincidence: verdict PASS (want PASS); tuples 5, coincidences 5, paid-derived 0, secrets 0, binary 0
+ok   aggregate-counts-in-a-document: verdict PASS (want PASS); tuples 0, coincidences 0, paid-derived 0, secrets 0, binary 0
+ok   row-under-its-real-champion: verdict FAIL (want FAIL); tuples 1, coincidences 0, paid-derived 1, secrets 0, binary 0
+ok   row-with-its-real-augment-id: verdict FAIL (want FAIL); tuples 1, coincidences 0, paid-derived 1, secrets 0, binary 0
+ok   25-rows-renamed: verdict FAIL (want FAIL); tuples 25, coincidences 0, paid-derived 1, secrets 0, binary 0
+ok   one-dense-pair-with-its-appearance-rate-among-the-fixture: verdict FAIL (want FAIL); tuples 5, coincidences 4, paid-derived 1, secrets 0, binary 0
+ok   pair-in-a-document: verdict FAIL (want FAIL); tuples 1, coincidences 0, paid-derived 1, secrets 0, binary 0
+ok   augment-and-its-rate-in-a-document: verdict FAIL (want FAIL); tuples 1, coincidences 0, paid-derived 1, secrets 0, binary 0
+ok   evidence-field-in-a-document: verdict FAIL (want FAIL); tuples 0, coincidences 0, paid-derived 1, secrets 0, binary 0
+ok   pair-in-review-code: verdict FAIL (want FAIL); tuples 1, coincidences 0, paid-derived 1, secrets 0, binary 0
+ok   token-in-a-test: verdict FAIL (want FAIL); tuples 0, coincidences 0, paid-derived 0, secrets 1, binary 0
+ok   binary-file: verdict FAIL (want FAIL); tuples 0, coincidences 0, paid-derived 1, secrets 0, binary 1
+ok   committed-row-under-its-real-champion: verdict FAIL (want FAIL); tuples 1, coincidences 0, paid-derived 1, secrets 0, binary 0
+EVIDENCE-SCAN-SELFTEST PASS (14 controls)
+---
+exit 0

@@ -1,0 +1,56 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["verdict", "bundleDigest", "manifestVerified", "reproduced", "answers", "blockers", "risks", "questions", "summary"],
+  "properties": {
+    "verdict": {"type": "string", "enum": ["PASS", "FAIL", "NEEDS_REVIEW"]},
+    "bundleDigest": {"type": "string"},
+    "manifestVerified": {"type": "boolean"},
+    "reproduced": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ran", "freeSha256", "memberSha256", "reportSha256", "identical"],
+      "properties": {
+        "ran": {"type": "boolean"},
+        "freeSha256": {"type": "string"},
+        "memberSha256": {"type": "string"},
+        "reportSha256": {"type": "string"},
+        "identical": {"type": "boolean"}
+      }
+    },
+    "answers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["n", "status", "answer", "evidence"],
+        "properties": {
+          "n": {"type": "integer"},
+          "status": {"type": "string", "enum": ["SATISFIED", "VIOLATED", "UNDETERMINED"]},
+          "answer": {"type": "string"},
+          "evidence": {"type": "string"}
+        }
+      }
+    },
+    "blockers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["title", "detail", "evidence"],
+        "properties": {"title": {"type": "string"}, "detail": {"type": "string"}, "evidence": {"type": "string"}}
+      }
+    },
+    "risks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["title", "detail", "severity"],
+        "properties": {"title": {"type": "string"}, "detail": {"type": "string"}, "severity": {"type": "string", "enum": ["low", "medium", "high"]}}
+      }
+    },
+    "questions": {"type": "array", "items": {"type": "string"}},
+    "summary": {"type": "string"}
+  }
+}

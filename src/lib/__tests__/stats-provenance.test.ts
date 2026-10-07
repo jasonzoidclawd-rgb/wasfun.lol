@@ -51,6 +51,13 @@ describe("patch grammar (twin of scripts/patch_version.py)", () => {
     for (const bad of ["26.19.", "26.19.1.2", " 26.19", "26.x", "", "2026.1", null]) expect(parsePatch(bad)).toBeNull();
   });
 
+  it("agrees with the Python twin on every shared case (scripts/fixtures/patch_grammar.json)", () => {
+    const grammar = read("scripts/fixtures/patch_grammar.json");
+    for (const [patch, parsed] of grammar.parse) expect(parsePatch(patch), JSON.stringify(patch)).toEqual(parsed);
+    for (const [a, b, sign] of grammar.compare) expect(Math.sign(comparePatch(a, b)), `${a} vs ${b}`).toBe(sign);
+    for (const [a, b, same] of grammar.sameRelease) expect(sameRelease(a, b), `${a} vs ${b}`).toBe(same);
+  });
+
   it("orders hotfixes after their release and before the next", () => {
     expect(comparePatch("26.19", "26.19.1")).toBeLessThan(0);
     expect(comparePatch("26.19.9", "26.20")).toBeLessThan(0);

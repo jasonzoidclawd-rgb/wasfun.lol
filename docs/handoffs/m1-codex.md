@@ -1,4 +1,8 @@
 # Handoff: M1 Contracts and Unified Decision Engine - Codex
+
+> **Status:** HISTORICAL RECORD · **Scope:** M1 contracts and decision-engine handoff, 2026-06-13 · **Verified at:** 2026-10-05 against origin/main 86527dc · **Superseded by:** `CLAUDE.md` and `docs/README.md` for current state
+> A milestone log: its commit hashes, test counts and open questions describe that moment only. This document is a historical record and issues no current instructions.
+
 - Commit: `42e7753` on `codex/decision-engine-foundation` (Tasks 1.1-1.4 implementation tip)
 - Fixtures: `docs/handoffs/fixtures/m1/{competitive-brand,exploration-brand,all-weak-brand,hard-trap-garen}.json`
 - Verification: `npm test` 127/127; explicit parity/boundary 10/10 at budget 0; `./node_modules/.bin/eslint src scripts` clean; Web build green; overlay build green; scraper 1/1; classifier 10/10; state harness green; `git diff --check` clean.

@@ -1,4 +1,8 @@
 # Handoff: M5 Member Overlay - Codex
+
+> **Status:** HISTORICAL RECORD · **Scope:** M5 member overlay handoff, 2026-06-17 · **Verified at:** 2026-10-05 against origin/main 86527dc · **Superseded by:** `CLAUDE.md` and `docs/README.md` for current state
+> A milestone log: its commit hashes, test counts and open questions describe that moment only. This document is a historical record and issues no current instructions.
+
 - Commit: `883ad12` on `codex/model-overlay`.
 - Fixtures: frozen M1 decision fixtures, M4 manifest/config/public key, and in-memory Rust HTTP/package fixtures.
 - Verification: `npm test` 142/142; `./node_modules/.bin/eslint src scripts` clean; web and overlay production builds green; Rust 16 unit + 4 member contract tests green; `cargo check` green; arm64 release binary and unsigned `.app` bundle built at `2026-06-13 15:12:34 +0800`.

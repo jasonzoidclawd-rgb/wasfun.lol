@@ -1,0 +1,12 @@
+{
+ "unsealedAt": "2026-10-05 14:05:47 +0800",
+ "why": "a reviewer-B attempt set aside unread cannot approve but can block: reconcile.py reads its review",
+ "afterBlindnessAudit": "B blind, 0 findings; every seal held for B's whole run, this attempt's included",
+ "unsealed": [
+  {
+   "path": "/private/tmp/claude-501/-Users-jason/9fb71d50-8663-4734-a087-03370e5361bd/scratchpad/rv5/B-attempt-1",
+   "mode": "0o700",
+   "listable": true
+  }
+ ]
+}

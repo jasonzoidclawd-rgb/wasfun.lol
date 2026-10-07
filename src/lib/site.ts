@@ -12,10 +12,11 @@ export const SITE_NAME = "wasfun.lol";
 
 /**
  * Operator contact address, surfaced on the Contact page and in legal copy.
- * Placeholder — set NEXT_PUBLIC_CONTACT_EMAIL in prod to a monitored inbox.
+ * Owner-chosen fallback (2026-10-05); the wasfun.lol inbox or forwarding is
+ * provisioned outside the repo. NEXT_PUBLIC_CONTACT_EMAIL overrides it.
  */
 export const CONTACT_EMAIL =
-  process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "hello@mayhemoracle.com";
+  process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "hello@wasfun.lol";
 
 /**
  * "Last updated" stamp shown on Terms and Privacy. Bump when the operator

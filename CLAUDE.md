@@ -1,23 +1,36 @@
 # wasfun.lol — Project Context
 
-ARAM Mayhem decision engine: Next.js 16 PWA (App Router, TypeScript, Tailwind
-v4, next-intl) + optional Tauri overlay in `overlay/`. $0 architecture: static
-JSON in `public/data/`, daily GitHub Actions scrape, Vercel deploy-on-push.
+wasfun.lol (formerly Mayhem Oracle; surviving technical ids are listed in the
+brand guard `src/lib/__tests__/brand-identity.test.ts`). ARAM Mayhem decision
+engine: Next.js 16 PWA (App Router, TypeScript, Tailwind v4, next-intl) +
+optional Tauri overlay in `overlay/`. $0 architecture: static JSON in
+`public/data/`, scheduled GitHub Actions refresh, Vercel deploy-on-push.
+"Mayhem" alone is the ARAM Mayhem game mode, not the brand.
+
+## Source of Truth
+
+Highest wins; a lower level never overrides a higher one:
+
+1. Current executable code, generated state, migrations, workflows, tests
+2. Explicit current owner decisions not superseded
+3. Explicit canonical product/design contracts
+4. Dated operational handoffs verified against the current repo
+5. Plans, research, reviews, historical handoffs
+
+Production is not the spec (a canonical design can be ahead of it). A filename
+("current", "ready", "baseline") grants no authority. Docs lifecycle index:
+`docs/README.md`.
 
 ## Live State
 
-Maintained by `scripts/update-state.sh` (post-commit hook via
-`scripts/install-hooks.sh`); do not hand-edit this block.
+Read it from the source, never from a copy here: data commits come from CI,
+so a checked-in snapshot only drifts.
 
-<!-- STATE:START -->
-- Game patch (structural): `26.19`
-- Statistics patch: `26.19`
-- Live augments: `211`
-- Known augment entities: `278`
-- Tests passing: `756`
-- Cross-parity budget: `0` divergent champions
-- Last tag: `model-decision-v1`
-<!-- STATE:END -->
+- Game / statistics patch: `public/data/pipeline-status.json`
+  (`structural.patch`, `statistics.patch`, `statistics.source`)
+- Live / known augments: `public/data/augments.json` (live =
+  `availability.status == "confirmed_live"`; known = every row)
+- Test count: `npm test` · latest tag: `git describe --tags --abbrev=0`
 
 ## Operating Principles
 
@@ -26,6 +39,19 @@ Maintained by `scripts/update-state.sh` (post-commit hook via
 - Spend tokens on uncertainty and verification, not derivable facts.
 - Smallest change that meets an observable success criterion; red test first.
 - Compound: leave tags, tests, fresh state, and a one-line handoff behind.
+
+## Durable Facts
+
+- Stats provider: arammayhem.com HTML scrape → `data/internal/augment-stats-feed.json`
+  (provenance: `pipeline-status.json` `statistics.source`).
+- ARAMGG lane (`scripts/aramgg_client.py`) refuses until a contract is
+  confirmed in code; legacy scrape publishes meanwhile. Model C
+  (`scripts/aramgg_present.py`) is offline tooling, not a provider.
+- Membership is live via invite code (`/membership`). Stripe checkout is built
+  but flag-off (`src/lib/billing/config.ts`). `/plans` + VIP are dark
+  placeholders (`src/lib/plans/flags.ts`); their fate is an owner decision.
+- Device auth: server implemented (`src/app/api/device/`); overlay client half
+  not wired.
 
 ## Contracts
 
@@ -54,6 +80,10 @@ Maintained by `scripts/update-state.sh` (post-commit hook via
 - The update pipeline is product infrastructure: stale/partial/broken publishes
   are product outages, and freshness claims must trace to `meta.json`
   (AGENTS.md "Update Pipeline Is Product Infrastructure").
+- Website presentation/IA follows the canonical prototype contract in
+  `docs/design/2026-09-27-prototype-baseline-red-team.md`; production UI is
+  not a substitute source of truth. Champion Overview drift is additionally
+  pinned by `src/lib/__tests__/champion-overview-prototype.test.ts`.
 - Overlay work is compliance-sensitive: no game automation, hidden-information
   access, or client injection without explicit review.
 
@@ -72,7 +102,7 @@ Rust changes additionally need a release build plus a binary timestamp check;
 
 ```bash
 cd overlay && npx tauri build 2>&1 | tail -5
-stat -f "%Sm %N" src-tauri/target/release/mayhem-oracle-overlay
+stat -f "%Sm %N" src-tauri/target/release/wasfun-overlay
 ```
 
 rtk caveat: when command output is verification evidence, use absolute tool
@@ -81,12 +111,12 @@ has returned wrong results for bare `diff` / `ls` / `find`.
 
 ## Data Pipeline
 
-`npm run update-data` (daily cron 22:00 UTC): snapshot curated fields → scrape
-arammayhem + CDragon + DDragon + wiki → restore → classify (deterministic
-fallback keeps no-key CI reproducible; optional Groq/LiteLLM enrichment uses
-`CLASSIFIER_URL` / `CLASSIFIER_MODEL`) → breaker validation gate → generate
-pool rules. Ownership: `flags.lifecycle` is
-scraper-owned (live NEW/DELETED badges), `kit_tags` classifier-owned,
+`npm run update-data` (scheduled 22:00 + 10:00 UTC, `update-data.yml`):
+snapshot curated fields → scrape arammayhem + CDragon + DDragon + wiki →
+restore → classify (deterministic fallback keeps no-key CI reproducible;
+optional Groq/LiteLLM enrichment uses `CLASSIFIER_URL` / `CLASSIFIER_MODEL`) →
+breaker validation gate → generate pool rules. Ownership: `flags.lifecycle`
+is scraper-owned (live NEW/DELETED badges), `kit_tags` classifier-owned,
 system breakers a curated list enforced in three places (classifier,
 update-data step gate, data-integrity test).
 
@@ -105,16 +135,16 @@ with `scripts/verify_kill_switch.py --expect off` against a build.
 
 ## Pointers
 
+- `docs/README.md` — docs lifecycle index (status of every doc)
 - `AGENTS.md` — agent operating rules · `CO_WORKFLOW.md` — Claude/Codex handoffs
-- `GAME_MECHANICS.md` — selection mechanics, 26.12 changes, live-gate checklist
-- `docs/handoffs/current-github-context.md` — recent PR/merge state to verify
-  before assuming what is already on `main`.
-- `docs/handoffs/overlay-current-state.md` — overlay consent/focus, collector,
-  member coach, and device-auth findings.
-- `docs/plans/riot-api-bigquery-discovery.md` — Riot API + BigQuery discovery
-  roadmap and compliance boundaries.
-- `docs/reviews/2026-07-02-architecture-review.md` — full-repo review:
-  blocking findings (update-publish test gate, canonicals, telemetry patch
-  stamp, English-persistence root causes) and product-owner questions.
-- 26.12 rebuild ledger: phase tags `26.12-phase<N>-complete`, prompt at
-  `docs/plans/patch-26.12-scoring-engine-rebuild-plan-prompt.md`
+- `GAME_MECHANICS.md` — selection mechanics; patch-specific sections are dated
+- `docs/handoffs/current-github-context.md` — dated operational handoff;
+  verify against git before trusting
+- `docs/handoffs/overlay-current-state.md` — dated overlay operational
+  handoff (auth, entitlement, collector, packaging); verify against code
+- `docs/plans/riot-api-bigquery-discovery.md` — draft future plan, not current
+  authority
+- `docs/reviews/2026-07-02-architecture-review.md` — dated 2026-07-02
+  findings; re-verify
+- `docs/plans/patch-26.12-scoring-engine-rebuild-plan-prompt.md` — historical
+  ledger of the 26.12 phase tags (`26.12-phase<N>-complete`)

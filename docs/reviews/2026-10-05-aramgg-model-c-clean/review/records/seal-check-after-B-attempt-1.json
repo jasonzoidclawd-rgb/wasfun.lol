@@ -1,0 +1,141 @@
+{
+ "checkedAt": "2026-10-05 13:45:16 +0800",
+ "path": "rv5/A",
+ "mode": "0o0",
+ "ctime": "2026-10-05 13:38:00 +0800",
+ "mtime": "2026-10-05 13:37:43 +0800",
+ "listing": {
+  "exit": 1,
+  "stderr": "ls: /private/tmp/claude-501/-Users-jason/9fb71d50-8663-4734-a087-03370e5361bd/scratchpad/rv5/A: Permission denied"
+ },
+ "sealedAt": "2026-10-05 13:38:00 +0800",
+ "aStarted": "2026-10-05 13:31:16 +0800",
+ "bStarted": "2026-10-05 13:38:06 +0800",
+ "bEnded": "2026-10-05 13:45:03 +0800",
+ "unchangedSinceSeal": true,
+ "aState": [],
+ "earlierRounds": [
+  {
+   "path": "/Users/jason/wasfun-preservation/aramgg-data-ready-v2/scratchpad-01511f2e/rv",
+   "mode": "0o0",
+   "ctime": "2026-10-04 21:42:29 +0800",
+   "mtime": "2026-10-04 21:26:10 +0800",
+   "listing": {
+    "exit": 1,
+    "stderr": "ls: /Users/jason/wasfun-preservation/aramgg-data-ready-v2/scratchpad-01511f2e/rv: Permission denied"
+   },
+   "notAfter": "2026-10-05 13:31:16 +0800",
+   "sealedThroughout": true
+  },
+  {
+   "path": "/Users/jason/wasfun-preservation/aramgg-data-ready-v2/scratchpad-01511f2e/rv2/A",
+   "mode": "0o0",
+   "ctime": "2026-10-04 23:21:17 +0800",
+   "mtime": "2026-10-04 23:20:40 +0800",
+   "listing": {
+    "exit": 1,
+    "stderr": "ls: /Users/jason/wasfun-preservation/aramgg-data-ready-v2/scratchpad-01511f2e/rv2/A: Permission denied"
+   },
+   "notAfter": "2026-10-05 13:31:16 +0800",
+   "sealedThroughout": true
+  },
+  {
+   "path": "/Users/jason/wasfun-preservation/aramgg-data-ready-v2/scratchpad-01511f2e/rv2/A-attempt-1",
+   "mode": "0o0",
+   "ctime": "2026-10-04 22:53:51 +0800",
+   "mtime": "2026-10-04 21:47:25 +0800",
+   "listing": {
+    "exit": 1,
+    "stderr": "ls: /Users/jason/wasfun-preservation/aramgg-data-ready-v2/scratchpad-01511f2e/rv2/A-attempt-1: Permission denied"
+   },
+   "notAfter": "2026-10-05 13:31:16 +0800",
+   "sealedThroughout": true
+  },
+  {
+   "path": "/Users/jason/wasfun-preservation/aramgg-data-ready-v2/scratchpad-01511f2e/rv2/B-attempt-1",
+   "mode": "0o0",
+   "ctime": "2026-10-05 02:11:03 +0800",
+   "mtime": "2026-10-04 23:53:13 +0800",
+   "listing": {
+    "exit": 1,
+    "stderr": "ls: /Users/jason/wasfun-preservation/aramgg-data-ready-v2/scratchpad-01511f2e/rv2/B-attempt-1: Permission denied"
+   },
+   "notAfter": "2026-10-05 13:31:16 +0800",
+   "sealedThroughout": true
+  },
+  {
+   "path": "/Users/jason/wasfun-preservation/aramgg-data-ready-v2/scratchpad-01511f2e/rv2/B-attempt-2",
+   "mode": "0o0",
+   "ctime": "2026-10-05 02:11:03 +0800",
+   "mtime": "2026-10-05 00:20:34 +0800",
+   "listing": {
+    "exit": 1,
+    "stderr": "ls: /Users/jason/wasfun-preservation/aramgg-data-ready-v2/scratchpad-01511f2e/rv2/B-attempt-2: Permission denied"
+   },
+   "notAfter": "2026-10-05 13:31:16 +0800",
+   "sealedThroughout": true
+  },
+  {
+   "path": "/private/tmp/claude-501/-private-tmp-claude-501--Users-jason-01511f2e-625c-4746-9a86-fe57c4bfb34b-scratchpad-rv-A-bundle",
+   "mode": "0o0",
+   "ctime": "2026-10-05 03:34:22 +0800",
+   "mtime": "2026-10-04 20:35:47 +0800",
+   "listing": {
+    "exit": 1,
+    "stderr": "ls: /private/tmp/claude-501/-private-tmp-claude-501--Users-jason-01511f2e-625c-4746-9a86-fe57c4bfb34b-scratchpad-rv-A-bundle: Permission denied"
+   },
+   "notAfter": "2026-10-05 13:31:16 +0800",
+   "sealedThroughout": true
+  },
+  {
+   "path": "/private/tmp/claude-501/-private-tmp-claude-501--Users-jason-01511f2e-625c-4746-9a86-fe57c4bfb34b-scratchpad-rv2-A-bundle",
+   "mode": "0o0",
+   "ctime": "2026-10-05 03:34:22 +0800",
+   "mtime": "2026-10-04 22:54:02 +0800",
+   "listing": {
+    "exit": 1,
+    "stderr": "ls: /private/tmp/claude-501/-private-tmp-claude-501--Users-jason-01511f2e-625c-4746-9a86-fe57c4bfb34b-scratchpad-rv2-A-bundle: Permission denied"
+   },
+   "notAfter": "2026-10-05 13:31:16 +0800",
+   "sealedThroughout": true
+  },
+  {
+   "path": "/Users/jason/.claude/projects/-private-tmp-claude-501--Users-jason-01511f2e-625c-4746-9a86-fe57c4bfb34b-scratchpad-rv-A-bundle",
+   "mode": "0o0",
+   "ctime": "2026-10-05 03:34:22 +0800",
+   "mtime": "2026-10-04 20:37:52 +0800",
+   "listing": {
+    "exit": 1,
+    "stderr": "ls: /Users/jason/.claude/projects/-private-tmp-claude-501--Users-jason-01511f2e-625c-4746-9a86-fe57c4bfb34b-scratchpad-rv-A-bundle: Permission denied"
+   },
+   "notAfter": "2026-10-05 13:31:16 +0800",
+   "sealedThroughout": true
+  },
+  {
+   "path": "/private/tmp/claude-501/-Users-jason/9fb71d50-8663-4734-a087-03370e5361bd/scratchpad/rv3",
+   "mode": "0o0",
+   "ctime": "2026-10-05 10:15:27 +0800",
+   "mtime": "2026-10-05 10:15:27 +0800",
+   "listing": {
+    "exit": 1,
+    "stderr": "ls: /private/tmp/claude-501/-Users-jason/9fb71d50-8663-4734-a087-03370e5361bd/scratchpad/rv3: Permission denied"
+   },
+   "notAfter": "2026-10-05 13:31:16 +0800",
+   "sealedThroughout": true
+  },
+  {
+   "path": "/private/tmp/claude-501/-Users-jason/9fb71d50-8663-4734-a087-03370e5361bd/scratchpad/rv4",
+   "mode": "0o0",
+   "ctime": "2026-10-05 10:15:27 +0800",
+   "mtime": "2026-10-05 10:15:27 +0800",
+   "listing": {
+    "exit": 1,
+    "stderr": "ls: /private/tmp/claude-501/-Users-jason/9fb71d50-8663-4734-a087-03370e5361bd/scratchpad/rv4: Permission denied"
+   },
+   "notAfter": "2026-10-05 13:31:16 +0800",
+   "sealedThroughout": true
+  }
+ ],
+ "setAsideB": [],
+ "allSealed": true
+}
