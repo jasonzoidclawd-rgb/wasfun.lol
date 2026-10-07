@@ -37,3 +37,10 @@ export function describeStatsProvider(augmentFeed: FeedLike, buildFeed: BuildFee
 export function providerMessageKey(base: string, provider: Pick<StatsProvider, "id">): string {
   return `${base}_${provider.id === "aramgg" ? "aramgg" : "arammayhem"}`;
 }
+
+/** Pure: the provider named by the public catalog's meta.json `source` URL (same descriptor, no build-feed semantics). */
+export function describeCatalogSource(source: unknown): StatsProvider {
+  const host = typeof source === "string" ? source.replace(/^https?:\/\//, "").replace(/\/.*$/, "") : "";
+  const provider = host === "aramgg.com" ? "aramgg" : host === "arammayhem.com" ? "arammayhem.com" : undefined;
+  return describeStatsProvider({ provenance: { provider } }, null);
+}

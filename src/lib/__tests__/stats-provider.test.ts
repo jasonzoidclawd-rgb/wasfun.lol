@@ -1,7 +1,8 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { describeStatsProvider, providerMessageKey } from "@/lib/data/stats-provider";
+import { describeCatalogSource, describeStatsProvider, getStatsProvider, providerMessageKey } from "@/lib/data/stats-provider";
+import { getCatalogStatsProvider } from "@/lib/data/catalog-provider";
 
 const ROOT = process.cwd();
 const LOCALES = ["en", "zh-TW", "zh-CN", "ja", "ko"] as const;
@@ -107,4 +108,19 @@ describe("statistics copy follows the promoted provider", () => {
       }
     });
   }
+});
+
+describe("shared chrome names the provider from the public catalog", () => {
+  it("the Footer never reads the internal feeds (they would trace into every route)", () => {
+    const footer = readFileSync(path.join(process.cwd(), "src/components/ui/Footer.tsx"), "utf-8");
+    expect(footer).not.toMatch(/stats-provider"/);
+    expect(footer).toMatch(/getCatalogStatsProvider/);
+  });
+
+  it("the public catalog's provider is the feeds' provider", () => {
+    expect(getCatalogStatsProvider().id).toBe(getStatsProvider().id);
+    expect(describeCatalogSource("https://aramgg.com").id).toBe("aramgg");
+    expect(describeCatalogSource("https://arammayhem.com").id).toBe("arammayhem");
+    expect(describeCatalogSource(undefined).id).toBe("unknown");
+  });
 });

@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
-import { getStatsProvider, providerMessageKey } from "@/lib/data/stats-provider";
+import { getCatalogStatsProvider } from "@/lib/data/catalog-provider";
+import { providerMessageKey } from "@/lib/data/stats-provider-shared";
 import { Link } from "@/i18n/navigation";
 import { readPatchClocks } from "@/lib/data/clocks";
 import { Logo, NAV_ITEMS } from "@/components/ui/nav-config";
@@ -12,7 +13,7 @@ export async function Footer() {
   // the structural clock — not from meta.json, which is the statistics clock
   // and legitimately trails the live game.
   const { structuralPatch: patch } = await readPatchClocks();
-  const provider = getStatsProvider();
+  const provider = getCatalogStatsProvider();
   const year = new Date().getFullYear();
 
   const columns: Array<{ title: string; links: Array<{ href: string; label: string }> }> = [
