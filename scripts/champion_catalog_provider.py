@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Switch the champion catalog's statistics to the promoted ARAMGG feed.
+"""Switch the champion and augment catalogs' statistics to the promoted ARAMGG feeds.
 
 Owner decision 2026-10-07 ("Full switch"): once ARAMGG's feeds are promoted,
 champion win rate, pick rate, tier and rank come from ARAMGG too, and
@@ -9,6 +9,11 @@ ARAMGG does not list gets null statistics, not arammayhem's.
 
 ARAMGG's champion tier is 1 (strongest) to 5 (weakest); it maps in order onto
 the catalog's five letters. Rank orders by that tier, then win rate.
+
+The same holds for the catalog's augment win rates (augments.json, read by the
+Oracle score and the damage sim): with ARAMGG's augment feed promoted, every
+row's win_rate and its provenance come from that feed, and the win-rate feed
+the catalog cites is rewritten from it, so no score mixes the two providers.
 
 A no-op while the build feed is arammayhem's (the legacy lane still owns the
 catalog then). Reads and writes data/internal only; export_public_catalog.py
@@ -61,6 +66,36 @@ def switch_catalog(build: dict, catalog: dict) -> dict:
     return {**catalog, "patch": build["patch"], "scraped_at": build["fetchedAt"], "champions": rows}
 
 
+def switch_augment_win_rates(stats: dict, augments: dict, winrate_feed: dict) -> tuple[dict, dict]:
+    win_rates: dict[str, float] = {}
+    for row in stats.get("rows", []):
+        if row.get("augmentId") and isinstance(row.get("winRate"), (int, float)):
+            win_rates.setdefault(row["augmentId"], row["winRate"])
+    rows = []
+    for row in augments.get("augments", []):
+        win_rate = win_rates.get(row.get("augmentId")) if row.get("augmentId") else None
+        provenance = {**(row.get("provenance") or {}),
+                      "win_rate": "aramgg:augment-stats-feed" if win_rate is not None else "aramgg:augment-stats-feed:null"}
+        rows.append({**row, "win_rate": win_rate, "provenance": provenance})
+    covered = sum(1 for r in rows if r["win_rate"] is not None)
+    catalog = {**augments, "augments": rows,
+               "counts": {**(augments.get("counts") or {}), "winRateCoverage": covered}}
+    ids = {r.get("augmentId") for r in rows if r.get("augmentId")}
+    feed = {
+        **winrate_feed,
+        "source": "aramgg",
+        "generated_at": stats["fetchedAt"],
+        "win_rates": {k: v for k, v in win_rates.items() if k in ids},
+        "missingAugmentIds": sorted(i for i in ids if i not in win_rates),
+        "unmatched": [],
+        "counts": {"sourceRows": len(stats.get("rows", [])), "matchedAugmentIds": covered,
+                   "baseCatalogAugmentIds": len(ids), "missingWinRateAugmentIds": len(ids) - covered},
+        "notes": ["Rewritten from ARAMGG's promoted augment-stats-feed (scripts/champion_catalog_provider.py); "
+                  "CDragon remains augment definition authority."],
+    }
+    return catalog, feed
+
+
 def main() -> int:
     build = _read("champion-build-feed.json")
     if (build.get("provenance") or {}).get("provider") != "aramgg":
@@ -69,6 +104,12 @@ def main() -> int:
     catalog = switch_catalog(build, _read("champions.json"))
     _write("champions.json", catalog)
     _write("meta.json", {"patch": build["patch"], "scraped_at": build["fetchedAt"], "source": SOURCE_URL})
+    stats = _read("augment-stats-feed.json")
+    if (stats.get("provenance") or {}).get("provider") == "aramgg":
+        augments, feed = switch_augment_win_rates(stats, _read("augments.json"), _read("augment-winrate-feed.json"))
+        _write("augments.json", augments)
+        _write("augment-winrate-feed.json", feed)
+        print(f"augment catalog: ARAMGG win rates on {augments['counts']['winRateCoverage']} augments")
     listed = sum(1 for r in catalog["champions"] if r["win_rate"] is not None)
     print(f"champion catalog: ARAMGG {build['patch']}, {listed}/{len(catalog['champions'])} champions with statistics")
     return 0

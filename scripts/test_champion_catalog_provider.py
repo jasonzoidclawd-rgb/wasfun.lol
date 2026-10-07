@@ -15,6 +15,11 @@ LEGACY = {"patch": "26.19", "scraped_at": "2026-10-06T00:00:00Z", "champions": [
     {"slug": "ahri", "name": "Ahri", "tier": "A", "rank": 2, "win_rate": 51.0, "pick_rate": None},
     {"slug": "zed", "name": "Zed", "tier": "C", "rank": 3, "win_rate": 48.0, "pick_rate": None},
 ]}
+AUGMENTS = {"patch": "26.19", "counts": {"augments": 2, "winRateCoverage": 2}, "augments": [
+    {"slug": "tank-engine", "augmentId": "A1", "win_rate": 58.0, "provenance": {"win_rate": "arammayhem:augment-winrate-feed", "name": "wiki"}},
+    {"slug": "blade", "augmentId": "A2", "win_rate": 51.0, "provenance": {"win_rate": "arammayhem:augment-winrate-feed"}},
+]}
+WINRATE = {"schemaVersion": 1, "source": "arammayhem", "win_rates": {"A1": 58.0, "A2": 51.0}}
 META = {"patch": "26.19", "scraped_at": "2026-10-06T00:00:00Z", "source": "https://arammayhem.com"}
 
 
@@ -26,15 +31,23 @@ def feed(provider: str) -> dict:
     }}
 
 
+def stats(provider: str) -> dict:
+    return {"patch": "26.19", "fetchedAt": "2026-10-07T22:00:00Z", "provenance": {"provider": provider},
+            "rows": [{"augmentId": "A1", "winRate": 60.5}, {"augmentId": None, "winRate": 40.0}]}
+
+
 def run(provider: str):
     tmp = tempfile.TemporaryDirectory()
     data = Path(tmp.name)
     (data / "champions.json").write_text(json.dumps(LEGACY))
     (data / "meta.json").write_text(json.dumps(META))
     (data / "champion-build-feed.json").write_text(json.dumps(feed(provider)))
+    (data / "augment-stats-feed.json").write_text(json.dumps(stats(provider)))
+    (data / "augments.json").write_text(json.dumps(AUGMENTS))
+    (data / "augment-winrate-feed.json").write_text(json.dumps(WINRATE))
     result = subprocess.run([sys.executable, str(SCRIPT)], env={**os.environ, "DATA_DIR": str(data)},
                             capture_output=True, text=True)
-    out = {n: json.loads((data / n).read_text()) for n in ("champions.json", "meta.json")}
+    out = {n: json.loads((data / n).read_text()) for n in ("champions.json", "meta.json", "augments.json", "augment-winrate-feed.json")}
     tmp.cleanup()
     return result, out
 
@@ -55,11 +68,25 @@ class ChampionCatalogProviderTests(unittest.TestCase):
         zed = next(r for r in out["champions.json"]["champions"] if r["slug"] == "zed")
         self.assertEqual([zed[k] for k in ("tier", "rank", "win_rate", "pick_rate")], [None] * 4)
 
+    def test_augment_win_rates_switch_as_a_whole(self):
+        _, out = run("aramgg")
+        rows = {r["slug"]: r for r in out["augments.json"]["augments"]}
+        self.assertEqual((rows["tank-engine"]["win_rate"], rows["tank-engine"]["provenance"]["win_rate"]),
+                         (60.5, "aramgg:augment-stats-feed"))
+        self.assertEqual(rows["tank-engine"]["provenance"]["name"], "wiki")
+        self.assertEqual((rows["blade"]["win_rate"], rows["blade"]["provenance"]["win_rate"]),
+                         (None, "aramgg:augment-stats-feed:null"), "no arammayhem number survives")
+        self.assertEqual(out["augments.json"]["counts"]["winRateCoverage"], 1)
+        self.assertEqual((out["augment-winrate-feed.json"]["source"], out["augment-winrate-feed.json"]["win_rates"]),
+                         ("aramgg", {"A1": 60.5}))
+
     def test_legacy_feed_leaves_the_catalog_alone(self):
         result, out = run("arammayhem.com")
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(out["champions.json"], LEGACY)
         self.assertEqual(out["meta.json"], META)
+        self.assertEqual(out["augments.json"], AUGMENTS)
+        self.assertEqual(out["augment-winrate-feed.json"], WINRATE)
 
 
 if __name__ == "__main__":
