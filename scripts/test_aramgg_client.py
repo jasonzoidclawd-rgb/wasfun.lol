@@ -19,7 +19,9 @@ from aramgg_client import (
     CreditBudgetExceeded,
     HttpStatusError,
     MalformedResponse,
+    PACING_MARGIN,
     MissingKeyError,
+    QuotaExhausted,
     RateLimitedError,
     TransportError,
 )
@@ -56,6 +58,17 @@ class Server:
                 self.send_header("Content-Type", "application/json")
                 self.end_headers()
                 self.wfile.write(payload)
+
+            def do_HEAD(self):
+                parts = urlsplit(self.path)
+                outer.seen.append({"path": parts.path, "method": "HEAD", "query": parse_qs(parts.query),
+                                   "headers": {k.lower(): v for k, v in self.headers.items()}})
+                queue = outer.script.get(parts.path) or [(200, {}, {})]
+                status, headers, _ = queue.pop(0) if len(queue) > 1 else queue[0]
+                self.send_response(status)
+                for k, v in headers.items():
+                    self.send_header(k, v)
+                self.end_headers()
 
             def log_message(self, *args):
                 pass
@@ -221,7 +234,71 @@ class Transport(unittest.TestCase):
                              KEY, sleep=self.sleeps.append, monotonic=lambda: now[0])
         c.fetch_version_payload()
         c.fetch_version_payload()
-        self.assertEqual(self.sleeps, [5.0])
+        # just under the documented rate: 2 per 10 s, with the pacing margin
+        self.assertEqual(len(self.sleeps), 1)
+        self.assertAlmostEqual(self.sleeps[0], PACING_MARGIN * 5.0)
+
+
+    # ── the documented ARAMGG behaviour ────────────────────────────────────
+    CREDITS = {"x-credits-cost": "1", "x-credits-used-today": "12", "x-credits-daily": "200", "x-credits-remaining": "188"}
+
+    def test_documented_credit_headers_are_kept(self):
+        self.server.script["/global-augment-stats"] = [(200, self.CREDITS, {"data": []})]
+        c = self.client()
+        self.assertIsNone(c.credits_remaining)
+        c.fetch_global_augment_payload()
+        self.assertEqual(c.provider_credits, {"cost": 1, "usedToday": 12, "daily": 200, "remaining": 188})
+        self.assertEqual(c.credits_remaining, 188)
+        self.assertEqual(c.credit_cost("champion-detail"), 1.0)
+
+    def test_429_with_no_credits_left_is_not_retried(self):
+        # the daily quota: it resets at 00:00 UTC, so a retry cannot succeed
+        self.server.script["/global-augment-stats"] = [(429, {**self.CREDITS, "x-credits-remaining": "0"}, {"error": "x"})]
+        with self.assertRaises(QuotaExhausted):
+            self.client().fetch_global_augment_payload()
+        self.assertEqual(len(self.server.seen), 1)
+        self.assertEqual(self.sleeps, [])
+
+    def test_429_without_retry_after_waits_one_rate_window(self):
+        # ARAMGG documents no Retry-After: wait out the 60-second window, then retry
+        self.server.script["/version"] = [(429, {}, {"error": "x"}), (200, {}, {"ok": 1})]
+        c = self.client(retry_after_header="none", rate_limit_requests=60, rate_limit_window_seconds=60)
+        self.assertEqual(c.fetch_version_payload(), {"ok": 1})
+        self.assertIn(60.0, self.sleeps)
+
+    def test_redirects_are_refused_and_the_key_is_not_replayed(self):
+        self.server.script["/version"] = [(302, {"Location": "/elsewhere"}, {})]
+        with self.assertRaises(HttpStatusError) as ctx:
+            self.client().fetch_version_payload()
+        self.assertEqual(ctx.exception.status, 302)
+        self.assertEqual([r["path"] for r in self.server.seen], ["/version"])
+
+    def test_a_key_with_whitespace_is_refused_without_echoing_it(self):
+        bad = "hx_live_FAKE\nsecond-line"
+        with self.assertRaises(MissingKeyError) as ctx:
+            AramggHttpClient(contract_for(self.server.url), bad)
+        self.assertNotIn("FAKE", str(ctx.exception))
+        self.assertEqual(self.server.seen, [])
+
+    def test_verify_key_is_a_free_head_request(self):
+        c = self.client()
+        c.verify_key()
+        self.assertEqual(self.server.seen[0]["method"], "HEAD")
+        self.assertEqual(self.server.seen[0]["path"], "/global-augment-stats")
+        self.assertEqual(c.credits_used, 0)
+        self.server.script["/global-augment-stats"] = [(401, {}, {})]
+        with self.assertRaises(AuthError):
+            self.client().verify_key()
+
+    def test_shipped_contract_sends_the_documented_bearer_header(self):
+        from aramgg_adapter_contract import CONFIRMED_CONTRACT
+        c = AramggHttpClient(replace(CONFIRMED_CONTRACT, base_url=self.server.url), KEY,
+                             sleep=self.sleeps.append, timeout=1.0)
+        c.fetch_champion_detail_payload("266")
+        seen = self.server.seen[0]
+        self.assertEqual(seen["path"], "/data/champion-augments/266.json")
+        self.assertEqual(seen["headers"]["authorization"], f"Bearer {KEY}")
+        self.assertEqual(seen["query"], {})  # the key never rides in the URL
 
 
 if __name__ == "__main__":

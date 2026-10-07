@@ -42,11 +42,20 @@ so a checked-in snapshot only drifts.
 
 ## Durable Facts
 
-- Stats provider: arammayhem.com HTML scrape → `data/internal/augment-stats-feed.json`
-  (provenance: `pipeline-status.json` `statistics.source`).
-- ARAMGG lane (`scripts/aramgg_client.py`) refuses until a contract is
-  confirmed in code; legacy scrape publishes meanwhile. Model C
-  (`scripts/aramgg_present.py`) is offline tooling, not a provider.
+- Augment statistics provider: ARAMGG developer API (`scripts/fetch_aramgg_stats.py`,
+  lane on in `update-data.yml` since 2026-10-07) → `data/internal/augment-stats-feed.json`
+  and `champion-build-feed.json`; provenance in `pipeline-status.json`
+  `statistics.augment_stats.provider`. Until ARAMGG has promoted once, a failed
+  refresh falls back to the arammayhem.com scrape (whole feeds, never mixed);
+  after that the legacy lane never replaces ARAMGG feeds. arammayhem retires after
+  two clean ARAMGG patches and the Data Dragon roster/price swap (owner decision 17B).
+  Once ARAMGG is promoted, step 18b (`scripts/champion_catalog_provider.py`) switches
+  the whole champion catalog (WR, PR, tier 1-5 → S+..C, rank), augment `win_rate`
+  and `meta.json` to it (owner decision 2026-10-07, full switch); grades then use a
+  pair-games volume lower bound. The roster still comes from the arammayhem scrape. The ARAMGG rights reading (`rights.basis`) is the owner's
+  accepted-risk interpretation, not a licence: no raw or bulk ARAMGG data, no API
+  resale through membership. Model C (`scripts/aramgg_present.py`) is offline
+  tooling, not a provider.
 - Membership is live via invite code (`/membership`). Stripe checkout is built
   but flag-off (`src/lib/billing/config.ts`). `/plans` + VIP are dark
   placeholders (`src/lib/plans/flags.ts`); their fate is an owner decision.

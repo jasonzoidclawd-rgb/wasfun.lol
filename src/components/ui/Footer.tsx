@@ -1,4 +1,6 @@
 import { getTranslations } from "next-intl/server";
+import { getCatalogStatsProvider } from "@/lib/data/catalog-provider";
+import { providerMessageKey } from "@/lib/data/stats-provider-shared";
 import { Link } from "@/i18n/navigation";
 import { readPatchClocks } from "@/lib/data/clocks";
 import { Logo, NAV_ITEMS } from "@/components/ui/nav-config";
@@ -11,6 +13,7 @@ export async function Footer() {
   // the structural clock — not from meta.json, which is the statistics clock
   // and legitimately trails the live game.
   const { structuralPatch: patch } = await readPatchClocks();
+  const provider = getCatalogStatsProvider();
   const year = new Date().getFullYear();
 
   const columns: Array<{ title: string; links: Array<{ href: string; label: string }> }> = [
@@ -41,8 +44,8 @@ export async function Footer() {
           <Logo size={22} />
           <p className="mt-3.5 text-[13px] leading-[1.55] text-[var(--color-text-muted)]">{t("riotDisclaimer")}</p>
           <p className="mt-2.5 text-[13px] leading-[1.55] text-[var(--color-text-muted)]">
-            <a href="https://arammayhem.com" target="_blank" rel="noopener noreferrer" className="hover:text-[var(--color-text-primary)]">
-              {tc("dataSource")}
+            <a href={provider.url} target="_blank" rel="noopener noreferrer" className="hover:text-[var(--color-text-primary)]">
+              {tc(providerMessageKey("dataSource", provider))}
             </a>
             {patch && <> · {tc("patchLabel", { patch })}</>}
           </p>

@@ -109,6 +109,13 @@ def resolve_augment(source_slug: str, name: str, rarity: str, ctx: IdentityConte
     return None, "unmatched"
 
 
+def needs_review(method: str) -> bool:
+    """An identity nobody has decided yet. A reviewed "no catalog card"
+    (alias:unresolved) is decided; one the catalog has since outgrown
+    (alias:stale) is not."""
+    return method in ("unmatched", "alias:stale") or method.startswith(("ambiguous", "slug-candidate", "alias:rarity"))
+
+
 def coverage_report(stats_feed: dict, build_feed: dict | None) -> dict:
     live = [r for r in stats_feed["rows"] if r["availability"] == "live"]
     unresolved = [

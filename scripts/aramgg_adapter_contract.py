@@ -3,11 +3,15 @@
 
 This module deliberately contains NO network implementation.
 
-The authenticated ARAMGG developer contract is still required for endpoint
-paths, auth header format, credit/rate limits, source units, denominator
-semantics, and redistribution terms. Those values are represented as explicit
-None placeholders and validation refuses to mark the contract implementation-
-ready until they are filled from ARAMGG documentation or written confirmation.
+`CONFIRMED_CONTRACT` (bottom of the file) holds the developer-API facts, each
+taken from ARAMGG's own documentation and cited there; the evidence is in
+docs/research/2026-09-27-aramgg-api-verification.md. A fact the documentation
+does not state stays unconfirmed (None), or is recorded as explicitly
+undocumented where the lane is safe without it, and validation refuses to run
+the lane while any required fact is unconfirmed. The rights flags are the one
+place a reading is recorded rather than a quote: `rights.basis` says which
+flag rests on which text, and the owner signs that reading off before the lane
+is enabled in production (fetch_aramgg_stats.LANE_SWITCH).
 
 Downstream code should depend on the normalized dataclasses in this file, not
 on ARAMGG's raw JSON shape.
@@ -25,7 +29,13 @@ from patch_version import is_patch
 
 RateScale = Literal["fraction-0-1", "percent-0-100"]
 AugmentAvailability = Literal["live", "retired", "unknown"]
-AugmentWinRateSemantics = Literal["champion-specific", "global-copy", "mixed", "unknown"]
+# "not-published": the source publishes no champion win rate for the row
+# (ARAMGG: the value is null and "must not be converted to 0").
+AugmentWinRateSemantics = Literal["champion-specific", "global-copy", "mixed", "unknown", "not-published"]
+# Burst and concurrency caps the developer docs do not state. Accepted only
+# because AramggHttpClient is strictly sequential and paced at the documented
+# rate, so it never bursts or runs requests concurrently.
+UNDOCUMENTED = "undocumented"
 
 
 @dataclass(frozen=True)
@@ -60,6 +70,8 @@ class AramggRightsContract:
     prohibited_uses: tuple[str, ...] | None = None
     redistribution_terms_reference: str | None = None
     cache_policy: str | None = None
+    # which text each flag rests on, and what is the owner's reading rather than a grant
+    basis: str | None = None
 
 
 @dataclass(frozen=True)
@@ -69,6 +81,8 @@ class AramggApiContract:
     # Confirmed from ARAMGG-owned public material.
     secret_env_var: str = "ARAMGG_DATA_API_KEY"
     developer_portal: str = "https://data.dtodo.cn/developer.html"
+    # What the provider itself says its statistics come from (provenance copy).
+    provider_source_claim: str | None = None
 
     # UNCONFIRMED: authenticated developer documentation must fill these.
     base_url: str | None = None
@@ -82,9 +96,10 @@ class AramggApiContract:
     rate_limit_window_seconds: int | None = None
     rate_limit_scope: str | None = None
     # Use the literal string "none" only if the developer contract explicitly
-    # says there is no separate burst/concurrency cap.
-    burst_limit: int | Literal["none"] | None = None
-    max_concurrency: int | Literal["none"] | None = None
+    # says there is no separate burst/concurrency cap, and UNDOCUMENTED when it
+    # says nothing (safe only for the sequential, paced client).
+    burst_limit: int | Literal["none", "undocumented"] | None = None
+    max_concurrency: int | Literal["none", "undocumented"] | None = None
     # Header name or the literal "none" if ARAMGG documents no Retry-After.
     retry_after_header: str | None = None
     rate_limit_429_behavior: str | None = None
@@ -127,9 +142,16 @@ class AramggRawClient(Protocol):
 @dataclass(frozen=True)
 class Observation:
     patch: str
-    observed_at: str
+    # an exact, timezone-aware measurement time, or None when the source gives only a date
+    observed_at: str | None
     data_version: str | None
     provider: str = "aramgg"
+    # the provider's own patch label, verbatim (ARAMGG: the client version, e.g. "16.19")
+    source_patch: str | None = None
+    # when the provider published this data release (not when it measured it)
+    published_at: str | None = None
+    # the measurement date (YYYY-MM-DD) when the source gives a date without a time
+    data_date: str | None = None
 
 
 @dataclass(frozen=True)
@@ -141,17 +163,32 @@ class NormalizedGlobalAugment:
     win_rate_pct: float
     pick_rate_pct: float
     games: int | None = None
+    wins: int | None = None
+    # the provider's internal augment key, when it gives one (Riot's augmentNameId)
+    source_key: str | None = None
+    # the population the row's rates cover, as the provider labels it ("tencent/CN")
+    population: str | None = None
+    # set when the provider took the win rate from another population than the row
+    win_rate_population: str | None = None
+    # the provider's minimum games for that other population's win rate, when it states one
+    win_rate_min_games: int | None = None
 
 
 @dataclass(frozen=True)
 class NormalizedChampionAugment:
     source_augment_id: str
     rarity: Literal["prismatic", "gold", "silver"]
-    win_rate_pct: float
+    # None only with win_rate_semantics "not-published": the source gives no rate
+    win_rate_pct: float | None
     pick_rate_pct: float | None
     games: int | None
     wins: int | None
     win_rate_semantics: AugmentWinRateSemantics
+    # the provider's recommendation order for this champion (1 = first) and its tier (1 = strongest)
+    source_rank: int | None = None
+    source_tier: int | None = None
+    # population of the raw champion+augment outcome snapshot (for example tencent/CN)
+    population: str | None = None
 
 
 @dataclass(frozen=True)
@@ -163,6 +200,9 @@ class NormalizedChampion:
     augments: tuple[NormalizedChampionAugment, ...]
     # the provider's display name, when it gives one (used only to join to our roster)
     source_champion_name: str | None = None
+    population: str | None = None
+    # the provider's own tier (1 = strongest) for the champion, when it gives one
+    source_tier: int | None = None
 
 
 @dataclass(frozen=True)
@@ -235,6 +275,7 @@ def contract_missing_fields(contract: AramggApiContract) -> list[str]:
     missing: list[str] = []
 
     simple = {
+        "provider_source_claim": contract.provider_source_claim,
         "base_url": contract.base_url,
         "auth_location": contract.auth_location,
         "auth_name": contract.auth_name,
@@ -296,6 +337,7 @@ def contract_missing_fields(contract: AramggApiContract) -> list[str]:
         "rights.prohibited_uses": rights.prohibited_uses,
         "rights.redistribution_terms_reference": rights.redistribution_terms_reference,
         "rights.cache_policy": rights.cache_policy,
+        "rights.basis": rights.basis,
         "rights.cache_ttl_seconds": rights.cache_ttl_seconds,
     }
     # the four permission flags must be real booleans, never a stand-in
@@ -318,14 +360,16 @@ def validate_contract_for_ingest(contract: AramggApiContract) -> None:
         )
 
     def positive_int(name: str, value: object, allow_none_literal: bool = False) -> None:
-        if allow_none_literal and value == "none":
+        if allow_none_literal and value in ("none", UNDOCUMENTED):
             return
         if isinstance(value, bool) or not isinstance(value, int) or value <= 0:
-            suffix = " or explicitly 'none'" if allow_none_literal else ""
+            suffix = f" or explicitly 'none'/{UNDOCUMENTED!r}" if allow_none_literal else ""
             raise ContractError(f"{name} must be a positive integer{suffix}")
 
     positive_int("rate_limit_requests", contract.rate_limit_requests)
     positive_int("rate_limit_window_seconds", contract.rate_limit_window_seconds)
+    # UNDOCUMENTED is safe here: AramggHttpClient sends one request at a time,
+    # paced to the documented rate, so it can exceed no burst or concurrency cap.
     positive_int("burst_limit", contract.burst_limit, allow_none_literal=True)
     positive_int("max_concurrency", contract.max_concurrency, allow_none_literal=True)
     if contract.source_rate_scale not in get_args(RateScale):
@@ -385,6 +429,8 @@ def _validate_id(value: object, where: str) -> None:
 
 # a stamp this far ahead of the validator's clock cannot be an observation
 MAX_FUTURE_SKEW = timedelta(hours=1)
+# a date without a time or zone has begun somewhere once UTC+14 has reached it
+DATE_ONLY_FUTURE_SKEW = timedelta(hours=14)
 # an observation this old must not be promoted as a new refresh
 MAX_OBSERVATION_AGE = timedelta(days=7)
 # the scale heuristics need enough values to be meaningful
@@ -409,15 +455,44 @@ def _parse_observed_at(value: object, now: datetime) -> datetime:
     return parsed
 
 
+def _check_data_date(value: object, now: datetime) -> None:
+    """A date-only observation (YYYY-MM-DD, zone unstated): a real date that has
+    begun somewhere on Earth and is not older than the observation age limit."""
+    if not isinstance(value, str):
+        raise BatchValidationError(f"observation.data_date is not a string: {value!r}")
+    try:
+        day = datetime.strptime(value, "%Y-%m-%d").date()
+    except ValueError:
+        raise BatchValidationError(f"observation.data_date {value!r} is not a YYYY-MM-DD date") from None
+    if day > (now + DATE_ONLY_FUTURE_SKEW).date():
+        raise BatchValidationError(f"observation.data_date {value!r} has not begun anywhere yet")
+    if day < (now - MAX_OBSERVATION_AGE).date():
+        raise BatchValidationError(f"observation.data_date {value!r} is older than {MAX_OBSERVATION_AGE.days} days")
+
+
 def _win_rate_families(batch: NormalizedAramggBatch) -> dict[str, list[float]]:
     """Each win-rate field separately, so a conversion forgotten for one field
     still shows. Win rates only: pick/appearance shares can legitimately all be
-    under 1% (170 champions sharing 100%), so their scale can't be inferred."""
+    under 1% (170 champions sharing 100%), so their scale can't be inferred.
+    Rates the source does not publish (None) are not values and are left out."""
     return {
         "global augment win rate": [r.win_rate_pct for r in batch.global_augments],
         "champion win rate": [c.win_rate_pct for c in batch.champions],
-        "champion augment win rate": [r.win_rate_pct for c in batch.champions for r in c.augments],
+        "champion augment win rate": [r.win_rate_pct for c in batch.champions for r in c.augments
+                                      if r.win_rate_pct is not None],
     }
+
+
+def _validate_wins(wins: int | None, games: int | None, rate_pct: float | None, where: str) -> None:
+    """wins needs games, never exceeds them, and agrees with the stated rate."""
+    if wins is None:
+        return
+    if games is None:
+        raise BatchValidationError(f"{where}: wins requires games")
+    if wins > games:
+        raise BatchValidationError(f"{where}: wins exceeds games")
+    if rate_pct is not None and games > 0 and abs(100 * wins / games - rate_pct) > RATE_TOLERANCE_PCT:
+        raise BatchValidationError(f"{where}: wins/games disagrees with win_rate_pct")
 
 
 def validate_normalized_batch(
@@ -438,7 +513,12 @@ def validate_normalized_batch(
         raise BatchValidationError(f"observation.provider {obs.provider!r} is not 'aramgg'")
     if not is_patch(obs.patch):
         raise BatchValidationError(f"observation.patch {obs.patch!r} is not a patch like '26.19'")
-    _parse_observed_at(obs.observed_at, now)
+    if obs.observed_at is not None:
+        _parse_observed_at(obs.observed_at, now)
+    elif obs.data_date is None:
+        raise BatchValidationError("observation has neither a time nor a date")
+    if obs.data_date is not None:
+        _check_data_date(obs.data_date, now)
     if obs.data_version is not None and (not isinstance(obs.data_version, str) or not obs.data_version.strip()):
         raise BatchValidationError("observation.data_version must be a non-empty string or null")
 
@@ -458,8 +538,10 @@ def validate_normalized_batch(
         _validate_pct(row.win_rate_pct, f"{where} win_rate_pct")
         _validate_pct(row.pick_rate_pct, f"{where} pick_rate_pct")
         _validate_count(row.games, f"{where} games")
+        _validate_count(row.wins, f"{where} wins")
         if row.games == 0:
             raise BatchValidationError(f"{where}: a rate over zero games")
+        _validate_wins(row.wins, row.games, row.win_rate_pct, where)
         global_wr[row.source_id] = row.win_rate_pct
 
     champion_ids: set[str] = set()
@@ -475,8 +557,10 @@ def validate_normalized_batch(
         _validate_count(champion.games, f"{where} games")
         if champion.games == 0:
             raise BatchValidationError(f"{where}: a rate over zero games")
-        if not isinstance(champion.augments, tuple) or not champion.augments:
-            raise BatchValidationError(f"{where}: no augment rows")
+        # A champion may have no augment rows yet (a new release); how many may
+        # be empty is a coverage question for validate_stats_feeds.py.
+        if not isinstance(champion.augments, tuple):
+            raise BatchValidationError(f"{where}: augment rows are not a tuple")
 
         seen_augments: set[tuple[str, str]] = set()
         for row in champion.augments:
@@ -489,21 +573,23 @@ def validate_normalized_batch(
                 raise BatchValidationError(f"{row_where}: duplicate rarity/augment pair")
             seen_augments.add(key)
 
-            _validate_pct(row.win_rate_pct, f"{row_where} win_rate_pct")
+            if row.win_rate_semantics == "not-published":
+                # nothing published means nothing to carry: a rate or a count here is a mapping error
+                if row.win_rate_pct is not None or row.games is not None or row.wins is not None:
+                    raise BatchValidationError(f"{row_where}: 'not-published' row carries a win rate or counts")
+            else:
+                _validate_pct(row.win_rate_pct, f"{row_where} win_rate_pct")
             if row.pick_rate_pct is not None:
                 _validate_pct(row.pick_rate_pct, f"{row_where} pick_rate_pct")
             _validate_count(row.games, f"{row_where} games")
             _validate_count(row.wins, f"{row_where} wins")
+            for label, value in (("source_rank", row.source_rank), ("source_tier", row.source_tier)):
+                if value is not None and (isinstance(value, bool) or not isinstance(value, int) or value < 1):
+                    raise BatchValidationError(f"{row_where}: {label} {value!r} is not a positive integer")
 
             if row.games == 0:
                 raise BatchValidationError(f"{row_where}: a rate over zero games")
-            if row.wins is not None and row.games is None:
-                raise BatchValidationError(f"{row_where}: wins requires games")
-            if row.wins is not None and row.games is not None:
-                if row.wins > row.games:
-                    raise BatchValidationError(f"{row_where}: wins exceeds games")
-                if abs(100 * row.wins / row.games - row.win_rate_pct) > RATE_TOLERANCE_PCT:
-                    raise BatchValidationError(f"{row_where}: wins/games disagrees with win_rate_pct")
+            _validate_wins(row.wins, row.games, row.win_rate_pct, row_where)
             if row.games is not None and champion.games is not None and row.games > champion.games:
                 raise BatchValidationError(f"{row_where}: more games than the champion played")
 
@@ -516,6 +602,9 @@ def validate_normalized_batch(
             elif row.win_rate_semantics == "global-copy" and row.wins is not None:
                 # wins/games would be the champion's own rate, contradicting "copied from global"
                 raise BatchValidationError(f"{row_where}: global-copy row carries wins")
+
+    if not any(champion.augments for champion in batch.champions):
+        raise BatchValidationError("no champion has augment rows: the per-champion payloads did not parse")
 
     # Rates are percentages: a batch whose every rate is <= 1 was not converted
     # from a 0..1 source scale (it would pass the [0,100] range check).
@@ -535,8 +624,159 @@ def validate_normalized_batch(
 
 DEFAULT_UNCONFIRMED_CONTRACT = AramggApiContract()
 
-# The contract the lane runs with. Fill it ONLY from the authenticated ARAMGG
-# developer documentation (see docs/research/2026-09-27-aramgg-api-verification.md);
-# while any field is unconfirmed, validate_contract_for_ingest refuses and the
-# lane exits "skipped" without touching the feeds.
-CONFIRMED_CONTRACT = DEFAULT_UNCONFIRMED_CONTRACT
+# ── The contract the lane runs with ─────────────────────────────────────────
+# Every value below comes from ARAMGG's developer documentation (retrieved
+# 2026-09-27; linked from the developer console at developer_portal):
+#   EN  https://data.dtodo.cn/api/v1/en/docs/cf-data-api.md
+#   ZH  https://data.dtodo.cn/api/v1/zh-CN/docs/cf-data-api.md (the fuller text)
+#   TOS https://aramgg.com/en/terms-of-service (Last Updated 2026-08-06)
+# Quotes and reasoning: docs/research/2026-09-27-aramgg-api-verification.md.
+# Where the docs are silent the value says so. The rights flags are a reading of
+# the documented uses, not a licence grant: `rights.basis` spells out which, and
+# the owner signs it off before the lane is switched on in production.
+DOCS_EN = "https://data.dtodo.cn/api/v1/en/docs/cf-data-api.md"
+DOCS_ZH = "https://data.dtodo.cn/api/v1/zh-CN/docs/cf-data-api.md"
+TERMS = "https://aramgg.com/en/terms-of-service"
+NOT_DEFINED = "denominator not defined by ARAMGG"
+
+CONFIRMED_CONTRACT = AramggApiContract(
+    # ZH §英雄榜单: "当前榜单统计来自腾讯国服公开快照"; PublicStats.source is one of
+    # "iesdev" | "tencent" | "aramgg-client-upload" per row.
+    provider_source_claim=(
+        "ARAMGG: champion ranking and augment recommendation order from Tencent China public-statistics "
+        "snapshots; each row names its source (tencent | iesdev | aramgg-client-upload) and region (CN | WORLD)"
+    ),
+    # EN §Basic Information: recommended domain + "/api/v1/en/". One locale is
+    # enough: statistics are the same in every locale and each locale is charged.
+    base_url="https://data.dtodo.cn/api/v1/en",
+    # EN: "Authorization: Bearer hx_live_..." (the other documented form is "x-api-key: hx_live_...")
+    auth_location="header",
+    auth_name="Authorization",
+    auth_value_format="Bearer {key}",
+    # ZH §请求额度与错误响应: "每个 Key 默认还有 60 requests/minute 的速率限制"
+    rate_limit_requests=60,
+    rate_limit_window_seconds=60,
+    rate_limit_scope="per API key (default limit)",
+    burst_limit=UNDOCUMENTED,
+    max_concurrency=UNDOCUMENTED,
+    # 429 is documented; no Retry-After (or any rate-limit header) is.
+    retry_after_header="none",
+    rate_limit_429_behavior=(
+        "HTTP 429 when the key's daily credits are used up (the quota counts per UTC day and resets at "
+        "00:00 UTC) and when the key exceeds 60 requests/minute; no Retry-After is documented"
+    ),
+    credit_failure_charging_semantics=(
+        "a successful GET costs the listed credits (x-credits-cost; x-credits-remaining reports what is left); "
+        "upstream failures refund the reserved credits; HEAD and config.json cost 0; the charge for a 404 "
+        "is not documented"
+    ),
+    # EN: "Ratio fields: win rate and pick rate use 0-1 decimals, so 0.5234 means 52.34%"
+    source_rate_scale="fraction-0-1",
+    global_augment_win_rate_denominator=(
+        "augments.json stats.winRate over the row's population (stats.source/stats.region, or "
+        "winRateSource/winRateRegion when ARAMGG fills the rate from client uploads); stats.wins/stats.games "
+        "are its counts where published (null for Tencent rows)"
+    ),
+    global_augment_pick_rate_denominator=f"augments.json stats.pickRate, the augment's 0-1 登场率 (appearance rate); {NOT_DEFINED}",
+    champion_win_rate_denominator=(
+        "champions.json stats.winRate from the Tencent China public snapshot; wins and games are not "
+        "published (null; 'must not be converted to 0')"
+    ),
+    champion_pick_rate_denominator=f"champions.json stats.pickRate, the champion's 0-1 登场率 in the same snapshot; {NOT_DEFINED}",
+    # Live contract probe 2026-09-28 (dataVersion 16.19.1) established that the 1-credit raw
+    # per-champion endpoint now publishes pair outcome counts on almost every row. The docs still describe
+    # these fields as nullable, so null remains a valid "not published" state. When all three values are
+    # present, num_win_games / num_games reproduces win_rate to the provider's published precision.
+    champion_augment_win_rate_denominator=(
+        "data/champion-augments stats_json.augments[id].num_win_games / num_games for the champion+augment "
+        "pair. Live API probe 2026-09-28 on dataVersion 16.19.1 verified the ratio against win_rate; rows "
+        "where win_rate, num_win_games and num_games are all null remain not-published."
+    ),
+    champion_augment_pick_rate_denominator=(
+        f"per-champion stats_json.augments[id].pick_rate: Tencent's 0-1 pick/appearance rate of the augment "
+        f"on this champion, published with its official rank and tier; {NOT_DEFINED}"
+    ),
+    champion_augment_games_semantics=(
+        "num_games is the champion+augment pair outcome denominator when published together with "
+        "num_win_games and win_rate; verified against the live 1-credit raw endpoint on 2026-09-28"
+    ),
+    global_augment_suppression_semantics=(
+        "augments.json rows with statsAvailable=false (announced, not yet in the stats snapshot) carry "
+        "all-null stats; null counts are 'not published', never 0"
+    ),
+    champion_augment_suppression_semantics=(
+        "the raw per-champion endpoint may suppress pair outcomes by returning win_rate, num_win_games and "
+        "num_games all null; the lane treats that row as not-published. A partial outcome triplet is rejected "
+        "rather than guessed."
+    ),
+    population_region="per row: stats.region — 'CN' for the Tencent China public snapshot, 'WORLD' for iesdev and aramgg-client-upload rows",
+    population_queue="ARAM: Mayhem (ARAMGG is an ARAM Mayhem statistics site; the docs name no queue id)",
+    observation_timestamp_semantics=(
+        "stats.date (YYYY-MM-DD) is each row's source snapshot date, with no time of day or zone; the feed's "
+        "dataDate is the EARLIEST row date (no row is older than it claims) and observedAt stays null. "
+        "meta.generatedAt/publishedAt say when ARAMGG built/published the release (recorded as publishedAt), "
+        "fetchedAt when we fetched it"
+    ),
+    patch_semantics=(
+        "gamePatch is the League client version of the stats snapshot (e.g. 16.19); aramgg.com labels the "
+        "same release 'Version 26.19', so the patch is the client major + 10 and the minor (16.19 -> 26.19). "
+        "The third part of dataVersion is ARAMGG's apiRelease, never a game hotfix"
+    ),
+    data_version_semantics=(
+        "dataVersion = {gamePatch}.{apiRelease}; apiRelease increments with every ARAMGG data deployment within "
+        "a game patch and is shared by all locales; the free config.json says whether anything changed"
+    ),
+    endpoints=(
+        AramggEndpointContract("version", path="/config.json", method="GET", credits_per_request=0,
+                               max_page_size=0, pagination="none",
+                               response_schema_reference=f"DataApiConfig ({DOCS_EN} §Config)"),
+        AramggEndpointContract("global-augment-stats", path="/augments.json", method="GET", credits_per_request=1,
+                               max_page_size=0, pagination="none",
+                               response_schema_reference=f"ApiEnvelope<PublicAugment[]> ({DOCS_ZH} §海克斯列表)"),
+        AramggEndpointContract("champion-index", path="/champions.json", method="GET", credits_per_request=1,
+                               max_page_size=0, pagination="none",
+                               response_schema_reference=f"ApiEnvelope<PublicChampion[]> ({DOCS_ZH} §英雄榜单)"),
+        AramggEndpointContract("champion-detail", path="/data/champion-augments/{source_champion_id}.json",
+                               method="GET", credits_per_request=1, max_page_size=0, pagination="none",
+                               response_schema_reference=f"ChampionAugmentsRawItem tuples ({DOCS_ZH} §单英雄海克斯统计)"),
+    ),
+    rights=AramggRightsContract(
+        # EN §Per-champion stats: "save progress, and cache results. For later updates, check the free
+        # config.json endpoint's dataVersion first."
+        internal_persistent_storage_allowed=True,
+        # ZH §海克斯强化统计/§英雄统计 用途: "做海克斯胜率榜、登场率榜、强度榜" / "做英雄胜率榜、登场率榜、强度榜";
+        # §单英雄详情: "调用方应优先按 rank 升序展示；tier 和 pickRate 用于展示".
+        public_display_of_raw_rates_allowed=True,
+        # Inferred (see basis): the documented uses derive rankings and tier lists from the rates, and no
+        # clause restricts derived statistics.
+        derived_statistics_allowed=True,
+        # Inferred (see basis): keeping earlier results is the recommended caching, with no stated TTL.
+        historical_snapshots_allowed=True,
+        required_attribution="none stated in the developer docs or the Terms; wasfun.lol credits ARAMGG (aramgg.com) as its source",
+        cache_ttl_seconds="none",
+        prohibited_uses=(
+            "attack or disrupt the service (Terms, Acceptable Use)",
+            "scrape at abusive rates (Terms, Acceptable Use)",
+            "bypass access controls (Terms, Acceptable Use)",
+            "resell the service (Terms, Acceptable Use)",
+            "infringe rights or break the law (Terms, Acceptable Use)",
+            "convert null wins/games to 0 (docs: 调用方不能将其转换成 0)",
+            "override the official recommendation order by pickRate alone (docs: 不应只按 pickRate 覆盖官方顺序)",
+        ),
+        redistribution_terms_reference=(
+            f"no redistribution clause in {DOCS_EN} or {DOCS_ZH}; {TERMS} (2026-08-06) prohibits reselling the service"
+        ),
+        cache_policy="docs: save sync progress and cache results; read the free config.json dataVersion first and refetch only when it changes",
+        basis=(
+            "OWNER-ACCEPTED INTERPRETATION WITH RESIDUAL LEGAL/TERMS RISK, NOT CONFIRMED PERMISSION OR A LICENCE "
+            "GRANT (owner sign-off 2026-10-07). storage/caching: accepted as explicitly supported by the docs "
+            "('save progress, and cache results'). Public display of ARAMGG-derived rates/rankings: accepted only "
+            "where compatible with Riot policy; the documented use ('用途：做海克斯胜率榜、登场率榜、强度榜'; 'tier 和 "
+            "pickRate 用于展示') is not a licence clause, and ARAMGG's terms never make a surface acceptable that "
+            "Riot policy prohibits. Derived statistics (grades, 24H deltas) and snapshot history: inferred rights "
+            "with residual risk, not explicitly granted. Attribution: none required, ARAMGG is credited anyway. "
+            "'Resell the service' is an unresolved boundary: this sign-off grants no permission to expose raw or "
+            "bulk ARAMGG data or to effectively resell the API through paid membership."
+        ),
+    ),
+)

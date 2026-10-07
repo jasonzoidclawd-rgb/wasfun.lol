@@ -1,0 +1,63 @@
+name: ARAMGG Identity Diagnostic
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One keyed ARAMGG run at a time: the daily credit pool belongs to the key, not to a branch.
+concurrency:
+  group: aramgg-credits
+  cancel-in-progress: false
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Find unresolved live ARAMGG augments
+        env:
+          ARAMGG_DATA_API_KEY: ${{ secrets.ARAMGG_DATA_API_KEY }}
+        run: |
+          set -euo pipefail
+          cd scripts
+          python3 - <<'PY'
+          import json
+          from aramgg_adapter_contract import CONFIRMED_CONTRACT
+          from aramgg_client import AramggHttpClient
+          from aramgg_normalize import AramggNormalizer
+          from aramgg_feeds import resolve_global_augment
+          from augment_stats_identity import load_identity_context
+
+          client = AramggHttpClient(CONFIRMED_CONTRACT, credit_budget=1)
+          version = client.fetch_version_payload()
+          payload = client.fetch_global_augment_payload()
+          normalizer = AramggNormalizer()
+          rows = normalizer.global_rows(version, payload)
+          identity = load_identity_context()
+          unresolved = []
+          for r in rows:
+              aid, method = resolve_global_augment(r, identity)
+              if r.availability == "live" and not aid:
+                  unresolved.append({
+                      "sourceId": r.source_id,
+                      "sourceKey": r.source_key,
+                      "name": r.source_name,
+                      "rarity": r.rarity,
+                      "identity": method,
+                  })
+          print(json.dumps({
+              "dataVersion": normalizer.release_identity(version),
+              "total": len(rows),
+              "unresolvedLive": unresolved,
+              "count": len(unresolved),
+              "providerCredits": client.provider_credits,
+          }, ensure_ascii=False, indent=2))
+          PY

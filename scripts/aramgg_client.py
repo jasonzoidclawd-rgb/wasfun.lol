@@ -7,13 +7,24 @@ on an unconfirmed contract, so it cannot guess any of them.
 
 Failure policy (the lane promotes nothing when any request ultimately fails):
   401 / 403        AuthError at once; never retried.
-  429              wait the documented Retry-After (capped), bounded retries.
+  429              QuotaExhausted at once when the response says no credits
+                   remain (the quota resets at 00:00 UTC, so a retry cannot
+                   help); otherwise a rate limit: wait the documented
+                   Retry-After, or one full rate window when none is
+                   documented (capped), bounded retries.
   5xx, timeouts    bounded exponential backoff, then TransportError.
   other 4xx        HttpStatusError at once.
   non-JSON body    MalformedResponse at once (a retry returns the same body).
 
+ARAMGG reports credits on every data response (x-credits-cost,
+x-credits-used-today, x-credits-daily, x-credits-remaining); the client keeps
+the latest values so the lane can refuse a sync that cannot finish today.
+
 The key is read from the environment variable the contract names. It never
-appears in exceptions, reprs or URLs this module reports.
+appears in exceptions, reprs or URLs this module reports: a key with
+whitespace or control characters is refused before any request (the HTTP
+library would otherwise quote it in its error), and redirects are refused, so
+the key is never replayed to another URL or host.
 """
 
 from __future__ import annotations
@@ -25,7 +36,7 @@ import time
 from typing import Callable
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode, urlsplit, urlunsplit
-from urllib.request import Request, urlopen
+from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from aramgg_adapter_contract import (
     AramggApiContract,
@@ -54,7 +65,9 @@ class RateLimitedError(AramggError):
 
 
 class HttpStatusError(AramggError):
-    pass
+    def __init__(self, message: str, status: int | None = None) -> None:
+        super().__init__(message)
+        self.status = status
 
 
 class TransportError(AramggError):
@@ -67,6 +80,46 @@ class MalformedResponse(AramggError):
 
 class CreditBudgetExceeded(AramggError):
     pass
+
+
+class QuotaExhausted(RateLimitedError):
+    """The provider's daily credits are used up; retrying before its reset cannot succeed."""
+
+
+class _NoRedirect(HTTPRedirectHandler):
+    """No documented endpoint redirects; following one would resend the key."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):  # noqa: D401
+        return None  # urllib then raises the 3xx as an HTTPError
+
+
+_open = build_opener(_NoRedirect).open
+
+# Stay under the documented rate: pacing at exactly N per window can put N+1
+# requests inside one window at its edges.
+PACING_MARGIN = 1.1
+
+
+CREDIT_HEADERS = {
+    "cost": "x-credits-cost",
+    "usedToday": "x-credits-used-today",
+    "daily": "x-credits-daily",
+    "remaining": "x-credits-remaining",
+}
+
+
+def _credit_headers(headers) -> dict[str, int]:
+    """The documented credit headers that parse as non-negative integers."""
+    out: dict[str, int] = {}
+    for name, header in CREDIT_HEADERS.items():
+        raw = headers.get(header) if headers is not None else None
+        try:
+            value = int(str(raw).strip())
+        except (TypeError, ValueError):
+            continue
+        if value >= 0:
+            out[name] = value
+    return out
 
 
 def _redacted(url: str) -> str:
@@ -83,7 +136,7 @@ class AramggHttpClient:
         contract: AramggApiContract,
         api_key: str | None = None,
         *,
-        opener: Callable = urlopen,
+        opener: Callable = _open,
         sleep: Callable[[float], None] = time.sleep,
         monotonic: Callable[[], float] = time.monotonic,
         timeout: float = 30.0,
@@ -95,7 +148,10 @@ class AramggHttpClient:
         key = api_key if api_key is not None else os.environ.get(contract.secret_env_var, "")
         if not key or not key.strip():
             raise MissingKeyError(f"{contract.secret_env_var} is not set")
-        self._key = key.strip()
+        key = key.strip()
+        if any(ch.isspace() or ord(ch) < 32 or ord(ch) == 127 for ch in key):
+            raise MissingKeyError(f"{contract.secret_env_var} contains whitespace or control characters")
+        self._key = key
         self.contract = contract
         self._endpoints: dict[str, AramggEndpointContract] = {e.capability: e for e in contract.endpoints}
         self._opener = opener
@@ -107,8 +163,10 @@ class AramggHttpClient:
         self._credit_budget = credit_budget
         self.credits_used = 0.0
         self.requests_made = 0
-        # pacing: at most rate_limit_requests per rate_limit_window_seconds
-        self._min_interval = contract.rate_limit_window_seconds / contract.rate_limit_requests
+        # the provider's own credit report from the latest response that carried one
+        self.provider_credits: dict[str, int] = {}
+        # pacing: fewer than rate_limit_requests per rate_limit_window_seconds
+        self._min_interval = PACING_MARGIN * contract.rate_limit_window_seconds / contract.rate_limit_requests
         self._last_request: float | None = None
 
     def __repr__(self) -> str:  # never show the key
@@ -126,6 +184,15 @@ class AramggHttpClient:
 
     def fetch_champion_detail_payload(self, source_champion_id: str) -> object:
         return self._fetch("champion-detail", {"source_champion_id": source_champion_id})
+
+    def verify_key(self) -> None:
+        """Prove the key without spending credits: a HEAD on a keyed data endpoint
+        (documented: HEAD needs the key and costs no data credits). AuthError when
+        the key is rejected."""
+        endpoint = self._endpoints.get("global-augment-stats")
+        if endpoint is None:
+            raise ContractError("no endpoint for global-augment-stats")
+        self._request(endpoint, {}, method="HEAD")
 
     # ── transport ──────────────────────────────────────────────────────────
     def _fetch(self, capability: str, path_params: dict[str, str] | None = None) -> object:
@@ -171,28 +238,46 @@ class AramggHttpClient:
     def _retry_after(self, exc: HTTPError) -> float | None:
         header = self.contract.retry_after_header
         if not header or header == "none":
-            return None
+            # none documented: wait out one whole rate window before trying again
+            return float(self.contract.rate_limit_window_seconds or 0) or None
         raw = exc.headers.get(header) if exc.headers else None
         try:
             return float(raw) if raw is not None else None
         except ValueError:
             return None
 
-    def _request(self, endpoint: AramggEndpointContract, path_params: dict[str, str]) -> object:
+    @property
+    def credits_remaining(self) -> int | None:
+        """What the provider last said is left today (None before any data response)."""
+        return self.provider_credits.get("remaining")
+
+    def credit_cost(self, capability: str) -> float:
+        endpoint = self._endpoints.get(capability)
+        return float(endpoint.credits_per_request or 0) if endpoint else 0.0
+
+    def _request(self, endpoint: AramggEndpointContract, path_params: dict[str, str],
+                 method: str | None = None) -> object:
         url, headers = self._url_and_headers(endpoint, path_params)
+        method = method or endpoint.method
         where = f"{endpoint.capability} {_redacted(url)}"
         last: str = ""
         for attempt in range(1, self._max_attempts + 1):
-            self._charge(endpoint)
+            if method != "HEAD":  # documented: HEAD consumes no data credits
+                self._charge(endpoint)
             self._pace()
             self.requests_made += 1
             try:
-                with self._opener(Request(url, headers=headers, method=endpoint.method), timeout=self._timeout) as resp:
+                with self._opener(Request(url, headers=headers, method=method), timeout=self._timeout) as resp:
                     body = resp.read()
+                    self.provider_credits.update(_credit_headers(resp.headers))
             except HTTPError as exc:
                 if exc.code in (401, 403):
                     raise AuthError(f"{where}: HTTP {exc.code}; the key was rejected (not retried)") from None
                 if exc.code == 429:
+                    self.provider_credits.update(_credit_headers(exc.headers))
+                    if _credit_headers(exc.headers).get("remaining") == 0:
+                        raise QuotaExhausted(
+                            f"{where}: HTTP 429 with no credits left today (resets 00:00 UTC; not retried)") from None
                     wait = self._retry_after(exc)
                     last = f"HTTP 429 (Retry-After {wait})"
                     if attempt == self._max_attempts:
@@ -207,13 +292,18 @@ class AramggHttpClient:
                         break
                     self._sleep(2 ** attempt)
                     continue
-                raise HttpStatusError(f"{where}: HTTP {exc.code}") from None
+                raise HttpStatusError(f"{where}: HTTP {exc.code}", exc.code) from None
+            except ValueError:
+                # a request the HTTP library refuses to build; its message may quote a header
+                raise TransportError(f"{where}: the request could not be sent (details withheld)") from None
             except (URLError, socket.timeout, TimeoutError, ConnectionError) as exc:
                 last = type(exc).__name__
                 if attempt == self._max_attempts:
                     break
                 self._sleep(2 ** attempt)
                 continue
+            if method == "HEAD":
+                return None
             try:
                 return json.loads(body.decode("utf-8"))
             except (UnicodeDecodeError, ValueError):

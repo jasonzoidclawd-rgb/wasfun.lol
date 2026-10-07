@@ -1,6 +1,8 @@
 """Two clocks for the statistics lane, kept apart on purpose.
 
-  transport — did our fetch run? `fetchedAt`. An HTTP 200 proves only this.
+  transport — did our fetch run? `fetchedAt`, or `checkedAt` when a later run
+              found the provider still serving the same release and fetched
+              nothing new. An HTTP 200 proves only this.
   source    — how old are the statistics themselves? The provider's
               observation (`observedAt`, else `dataDate`), plus how long the
               provider has kept serving that same observation
@@ -55,7 +57,13 @@ def observed_at(doc: dict) -> datetime | None:
 
 
 def observation_identity(doc: dict) -> str | None:
-    """What makes two refreshes 'the same observation'."""
+    """What makes two refreshes 'the same observation': the feed's own
+    `observationKey` when it declares one (a provider whose version counter moves
+    on redeploys of the same measurement), else the provider's data version,
+    else its observation time or date."""
+    key = doc.get("observationKey")
+    if isinstance(key, str) and key:
+        return key
     for key in ("dataVersion", "observedAt", "dataDate"):
         value = doc.get(key)
         if isinstance(value, str) and value:
@@ -87,6 +95,9 @@ def assess(doc: dict | None, now: datetime) -> dict:
                 "observationFirstSeenAt": None, "reasons": ["feed missing"]}
     reasons: list[str] = []
     fetched = parse_time(doc.get("fetchedAt"))
+    checked = parse_time(doc.get("checkedAt"))
+    if fetched is not None and checked is not None and checked > fetched:
+        fetched = checked
     if fetched is None:
         transport = "unknown"
         reasons.append("fetchedAt missing or not a timezone-aware time")
@@ -113,6 +124,7 @@ def assess(doc: dict | None, now: datetime) -> dict:
         "transport": transport,
         "source": source,
         "fetchedAt": doc.get("fetchedAt"),
+        "checkedAt": doc.get("checkedAt"),
         "observedAt": observed.isoformat() if observed else None,
         "observationFirstSeenAt": doc.get("observationFirstSeenAt"),
         "dataVersion": doc.get("dataVersion"),

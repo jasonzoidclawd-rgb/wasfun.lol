@@ -29,7 +29,7 @@ import {
   type Rarity,
 } from "./engine";
 import type { Letter } from "./grade";
-import { estimateVolume } from "./volume";
+import { estimateVolume, volumeFromPairGames } from "./volume";
 import { comparePatch, patchDataState } from "./movers";
 import { rankRanges, type RankRange } from "./rank-range";
 
@@ -64,7 +64,7 @@ export interface ScorePackMeta {
   volumeNote?: string;
   tau: number;
   carryOver: boolean;
-  /** the provider's champion augment rows copy the global rows */
+  /** established semantics of the provider's champion+augment WR rows */
   championWinRates: Feeds["championWinRates"];
   buildCaveat: string;
 }
@@ -95,8 +95,30 @@ export interface ScorePack {
 let cached: ScorePack | null | undefined;
 
 /** For tests: drop the memoized pack (for example after changing the kill switch). */
+/**
+ * The games behind the build feed: fitted from the provider's snapshot history
+ * when it has one (arammayhem), else bounded by its published pair games (ARAMGG).
+ * Both are lower bounds; neither is assumed.
+ */
+export function feedVolume(
+  buildFeed: { patch: string; dataDate: string; champions: Record<string, ChampionRow> },
+  patchStarts: Record<string, string>,
+): { games: number; note?: string } | null {
+  const champions = Object.values(buildFeed.champions);
+  return (
+    estimateVolume(champions.map((c) => c.history ?? []), patchStarts, { patch: buildFeed.patch, dataDate: buildFeed.dataDate }) ??
+    volumeFromPairGames(champions)
+  );
+}
+
 export function resetScorePack(): void {
   cached = undefined;
+}
+
+/** The feed's own provider id as users know it: the numbers are never labelled with another provider. */
+export function providerLabel(provider: string | undefined): string {
+  if (provider === "aramgg") return "aramgg.com";
+  return provider ?? "unknown";
 }
 
 export function loadScorePack(): ScorePack | null {
@@ -113,6 +135,7 @@ function buildScorePack(): ScorePack | null {
     dataDate: string;
     champions: Record<string, ChampionRow>;
     semantics?: { "augments[].winRate"?: { status?: Feeds["championWinRates"] } };
+    provenance?: { provider?: string };
   }>("champion-build-feed.json");
   const feeds: Feeds = {
     augmentRows: statsFeed.rows,
@@ -124,11 +147,7 @@ function buildScorePack(): ScorePack | null {
       .patches?.filter((p) => p.publishedAt)
       .map((p) => [p.version, p.publishedAt as string]) ?? [],
   );
-  const volume = estimateVolume(
-    Object.values(buildFeed.champions).map((c) => c.history ?? []),
-    patchStarts,
-    { patch: buildFeed.patch, dataDate: buildFeed.dataDate },
-  );
+  const volume = feedVolume(buildFeed, patchStarts);
   if (!volume) return null; // no fitted noise scale: grade nothing rather than assume one
   const opts = { volume: volume.games, carryOver: null };
 
@@ -197,7 +216,7 @@ function buildScorePack(): ScorePack | null {
     meta: {
       patch: buildFeed.patch,
       dataDate: buildFeed.dataDate,
-      provider: "arammayhem.com",
+      provider: providerLabel(buildFeed.provenance?.provider),
       volume: volume.games,
       ...(volume.note ? { volumeNote: volume.note } : {}),
       tau: TAU_ASSUMED,
@@ -239,11 +258,7 @@ export function loadChampionLetters(): Map<string, ChampionLetter> | null {
       .patches?.filter((p) => p.publishedAt)
       .map((p) => [p.version, p.publishedAt as string]) ?? [],
   );
-  const volume = estimateVolume(
-    Object.values(buildFeed.champions).map((c) => c.history ?? []),
-    patchStarts,
-    { patch: buildFeed.patch, dataDate: buildFeed.dataDate },
-  );
+  const volume = feedVolume(buildFeed, patchStarts);
   if (!volume) return (championCache = null);
   const feeds = { augmentRows: [], champions: buildFeed.champions, championWinRates: "unknown" as const };
   championCache = new Map(
@@ -303,7 +318,7 @@ export function loadChampionHistory(): Map<string, ChampionHistory> | null {
   }
 
   // the current set again, for its covariance (the cached letters keep m and v only)
-  const volumeNow = estimateVolume(histories, patchStarts, { patch: buildFeed.patch, dataDate: buildFeed.dataDate });
+  const volumeNow = feedVolume(buildFeed, patchStarts);
   const rows = volumeNow
     ? championLetters({ augmentRows: [], champions: buildFeed.champions, championWinRates: "unknown" }, { volume: volumeNow.games })
     : [];

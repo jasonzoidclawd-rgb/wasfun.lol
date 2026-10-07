@@ -3,18 +3,22 @@
 feeds and their snapshots together; a failure at any stage promotes nothing."""
 
 import hashlib
+import io
 import json
+import os
 import shutil
 import tempfile
 import unittest
 from dataclasses import replace
 from datetime import datetime, timedelta, timezone
+from contextlib import redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
 
 import cdragon_snapshot_diff
 import fetch_aramgg_stats as lane
 from aramgg_adapter_contract import (
+    DEFAULT_UNCONFIRMED_CONTRACT,
     NormalizedAramggBatch,
     NormalizedChampion,
     NormalizedChampionAugment,
@@ -126,8 +130,14 @@ class Lane(unittest.TestCase):
         self.refresh(now=NOW + timedelta(hours=12))
         self.assertEqual(self.feed("augment-stats-feed.json")["observationFirstSeenAt"], NOW.isoformat())
         self.assertEqual(self.feed("augment-stats-feed.json")["fetchedAt"], (NOW + timedelta(hours=12)).isoformat())
+        # a new deployment of the same measurement is the same observation: the repeat clock keeps running
         self.refresh(batch=fixture_batch(version="dv-101"), now=NOW + timedelta(hours=13))
-        self.assertEqual(self.feed("augment-stats-feed.json")["observationFirstSeenAt"], (NOW + timedelta(hours=13)).isoformat())
+        self.assertEqual(self.feed("augment-stats-feed.json")["observationFirstSeenAt"], NOW.isoformat())
+        # a new measurement starts a new one
+        newer = replace(fixture_batch(version="dv-102"),
+                        observation=Observation("26.19", (NOW + timedelta(hours=10)).isoformat(), "dv-102"))
+        self.refresh(batch=newer, now=NOW + timedelta(hours=14))
+        self.assertEqual(self.feed("augment-stats-feed.json")["observationFirstSeenAt"], (NOW + timedelta(hours=14)).isoformat())
 
     def test_failure_at_every_stage_promotes_nothing(self):
         for stage in ("after-global-fetch", "after-champion-index", "mid-champion-fetch", "after-normalization",
@@ -142,6 +152,32 @@ class Lane(unittest.TestCase):
                 with self.assertRaises(lane.RefreshFailed):
                     self.refresh(checkpoint=boom)
                 self.assertEqual(digest(self.dir), before)
+
+    def test_identity_preflight_rejects_new_live_rows_before_champion_credits(self):
+        class PreflightNormalizer(FakeNormalizer):
+            def global_rows(self, version, glob):
+                return (
+                    NormalizedGlobalAugment(
+                        "provider-new-9999", "Brand New Provider Augment", "gold",
+                        "live", 51.0, 2.0, 1000,
+                    ),
+                )
+
+        client = FakeClient()
+        before = digest(self.dir)
+        with self.assertRaises(lane.RefreshFailed) as ctx:
+            lane.run_refresh(
+                client,
+                PreflightNormalizer(fixture_batch()),
+                self.contract,
+                data_dir=self.dir,
+                identity_ctx=IDENTITY,
+                roster=ROSTER,
+                now=lambda: NOW,
+            )
+        self.assertEqual(ctx.exception.stage, "identity")
+        self.assertEqual(client.detail_calls, 0)
+        self.assertEqual(digest(self.dir), before)
 
     def test_auth_failure_mid_champions_promotes_nothing(self):
         before = digest(self.dir)
@@ -218,13 +254,43 @@ class Lane(unittest.TestCase):
     def test_unconfirmed_contract_touches_nothing(self):
         before = digest(self.dir)
         with self.assertRaises(lane.RefreshFailed) as ctx:
-            lane.run_refresh(FakeClient(), FakeNormalizer(fixture_batch()), lane.CONFIRMED_CONTRACT, data_dir=self.dir,
-                             identity_ctx=IDENTITY, roster=ROSTER, now=lambda: NOW)
+            lane.run_refresh(FakeClient(), FakeNormalizer(fixture_batch()), DEFAULT_UNCONFIRMED_CONTRACT,
+                             data_dir=self.dir, identity_ctx=IDENTITY, roster=ROSTER, now=lambda: NOW)
         self.assertEqual(ctx.exception.stage, "contract")
         self.assertEqual(digest(self.dir), before)
 
+    def main_output(self, argv, env):
+        out = io.StringIO()
+        with patch.dict(os.environ, env, clear=True), redirect_stdout(out):
+            code = lane.main(argv)
+        return code, out.getvalue()
+
+    def env_without_key(self, **extra):
+        env = {k: v for k, v in os.environ.items()
+               if k not in (lane.CONFIRMED_CONTRACT.secret_env_var, lane.LANE_SWITCH)}
+        return {**env, **extra}
+
+    def test_main_skips_until_the_lane_is_switched_on(self):
+        # production stays on the previous acquisition until the owner switches the lane on
+        code, out = self.main_output([], self.env_without_key(ARAMGG_DATA_API_KEY="hx_live_FAKE_for_tests"))
+        self.assertEqual(code, 2)
+        self.assertIn("not enabled", out)
+
     def test_main_skips_cleanly_while_the_contract_is_unconfirmed(self):
-        self.assertEqual(lane.main([]), 2)
+        with patch.object(lane, "CONFIRMED_CONTRACT", DEFAULT_UNCONFIRMED_CONTRACT):
+            code, out = self.main_output(["--enable"], self.env_without_key())
+        self.assertEqual(code, 2)
+        self.assertIn("contract not confirmed", out)
+
+    def test_main_skips_cleanly_without_a_key(self):
+        # switched on, the confirmed contract, no key: skipped before any request (never reaches the network)
+        code, out = self.main_output([], self.env_without_key(WASFUN_ARAMGG_LANE="on"))
+        self.assertEqual(code, 2)
+        self.assertIn("is not set", out)
+
+    def test_the_shipped_contract_is_confirmed(self):
+        from aramgg_adapter_contract import contract_missing_fields
+        self.assertEqual(contract_missing_fields(lane.CONFIRMED_CONTRACT), [])
 
 
 if __name__ == "__main__":

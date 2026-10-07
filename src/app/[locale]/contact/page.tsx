@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getStatsProvider, providerMessageKey } from "@/lib/data/stats-provider";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { LegalArticle, LegalSection } from "@/components/legal/LegalArticle";
 import { CONTACT_EMAIL, languageAlternates, localizedUrl } from "@/lib/site";
@@ -45,7 +46,7 @@ export default async function ContactPage({
         <p className="mt-2 text-xs text-[var(--color-text-muted)]">{t("responseNote")}</p>
       </LegalSection>
 
-      <LegalSection heading={t("dataTitle")}>{t("dataBody")}</LegalSection>
+      <LegalSection heading={t("dataTitle")}>{t(providerMessageKey("dataBody", getStatsProvider()))}</LegalSection>
     </LegalArticle>
   );
 }

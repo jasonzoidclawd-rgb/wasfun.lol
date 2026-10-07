@@ -168,3 +168,32 @@ class Fetch(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class LegacyScrapeNeverReplacesAramgg(unittest.TestCase):
+    """Owner constraint (2026-10-07): the legacy lane cannot overwrite a promoted ARAMGG snapshot, whoever calls it."""
+
+    def run_main(self, provider: str):
+        tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, tmp)
+        stats, builds = tmp / "augment-stats-feed.json", tmp / "champion-build-feed.json"
+        for path in (stats, builds):
+            path.write_text(json.dumps({"provenance": {"provider": provider}}), encoding="utf-8")
+        with patch.object(scrape_mayhem_stats, "AUGMENT_STATS_PATH", stats), \
+                patch.object(scrape_mayhem_stats, "CHAMPION_BUILD_PATH", builds), \
+                patch.object(scrape_mayhem_stats, "fetch", side_effect=AssertionError("fetched")) as fetched:
+            try:
+                code = scrape_mayhem_stats.main([])
+            except AssertionError:
+                code = None
+        return code, fetched.called, stats.read_text(encoding="utf-8")
+
+    def test_refuses_before_any_request_when_aramgg_is_promoted(self):
+        code, fetched, stats = self.run_main("aramgg")
+        self.assertEqual(code, 4)
+        self.assertFalse(fetched)
+        self.assertIn('"aramgg"', stats)
+
+    def test_runs_when_the_feeds_are_its_own(self):
+        _, fetched, _ = self.run_main("arammayhem.com")
+        self.assertTrue(fetched)

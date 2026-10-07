@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getStatsProvider, providerMessageKey } from "@/lib/data/stats-provider";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { BroadcastAugmentList, type AugmentListRow } from "@/components/augments/BroadcastAugmentList";
 import { V3AdSlot } from "@/components/ads/V3AdSlot";
@@ -120,7 +121,7 @@ export default async function AugmentsPage({
           </div>
           <h1 className="bc-h1">{t("title")}</h1>
           <p className="mt-3.5 max-w-[560px] text-[15.5px] leading-normal text-[var(--color-text-secondary)]">
-            {stats ? t("lead") : t("leadNoStats")}
+            {stats ? t(providerMessageKey("lead", getStatsProvider())) : t("leadNoStats")}
           </p>
           {/* the patch-change badges below are this patch's; say when the rates were measured before it */}
           {predates && stats?.dataDate && patch && (

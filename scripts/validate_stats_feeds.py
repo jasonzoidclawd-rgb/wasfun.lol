@@ -26,11 +26,14 @@ from datetime import datetime
 import sys
 from pathlib import Path
 
+from augment_stats_identity import needs_review
 from data_paths import INTERNAL_DATA_DIR
 
 RARITIES = {"prismatic", "gold", "silver"}
 PROFILES = {"ad", "ap", "tank", "neutral"}
 MIN_CHAMPIONS = 150
+# a list this short is a truncated response or a broken parse, not the live pool
+MIN_LIVE_AUGMENTS = 150
 MIN_LIVE_RESOLVED_SHARE = 0.90
 MAX_NEW_UNMATCHED = 5
 PROVENANCE_KEYS = {"provider", "providerSourceClaim", "authorityLineage", "transport", "sampleSize"}
@@ -91,10 +94,16 @@ def _common(rep: Report, name: str, doc: dict) -> None:
 
 def check_augment_stats(rep: Report, doc: dict) -> None:
     _common(rep, "augment-stats-feed", doc)
+    check_augment_rows(rep, doc.get("rows", []))
+
+
+def check_augment_rows(rep: Report, rows: list[dict]) -> None:
+    """Every check on the rows themselves. The ARAMGG lane also runs this on the
+    rows built from augments.json alone, before any per-champion credit."""
     seen = set()
     live_ids: set[str] = set()
     live = resolved = new_unmatched = 0
-    for i, row in enumerate(doc.get("rows", [])):
+    for i, row in enumerate(rows):
         where = f"augment-stats-feed rows[{i}] {row.get('sourceSlug')}"
         for key in ("sourceSlug", "name", "rarity", "availability", "winRate", "pickRate", "augmentId", "identity"):
             if key not in row:
@@ -115,18 +124,19 @@ def check_augment_stats(rep: Report, doc: dict) -> None:
         if row.get("availability") == "live":
             live += 1
             resolved += bool(row.get("augmentId"))
-            identity = str(row.get("identity", ""))
-            new_unmatched += identity == "unmatched" or identity.startswith(("ambiguous", "slug-candidate", "alias:rarity"))
+            new_unmatched += needs_review(str(row.get("identity", "")))
     # Rates are percentages. A median win rate far from 50 means a scale error
     # (e.g. 0..1 fractions), not a real meta.
-    live_pr = [r["pickRate"] for r in doc.get("rows", [])
+    live_pr = [r["pickRate"] for r in rows
                if r.get("availability") == "live" and isinstance(r.get("pickRate"), (int, float))]
     if len(live_pr) >= 20 and max(live_pr) <= 1.0:
         rep.err("augment-stats-feed: every live pickRate is <= 1: a 0..1 scale, not percentages")
-    live_wr = sorted(r["winRate"] for r in doc.get("rows", [])
+    live_wr = sorted(r["winRate"] for r in rows
                      if r.get("availability") == "live" and isinstance(r.get("winRate"), (int, float)))
     if live_wr and not 30 <= live_wr[len(live_wr) // 2] <= 70:
         rep.err(f"augment-stats-feed: median live win rate {live_wr[len(live_wr) // 2]!r} is not a percentage near 50")
+    if live < MIN_LIVE_AUGMENTS:
+        rep.err(f"augment-stats-feed: {live} live augments < {MIN_LIVE_AUGMENTS} (truncated list?)")
     if live and resolved / live < MIN_LIVE_RESOLVED_SHARE:
         rep.err(f"augment-stats-feed: only {resolved}/{live} live augments resolved to a CDragon id")
     if new_unmatched > MAX_NEW_UNMATCHED:
@@ -158,9 +168,14 @@ def check_champion_builds(rep: Report, doc: dict) -> None:
             if row.get("rarity") not in RARITIES:
                 rep.err(f"{where}: augment rarity {row.get('rarity')!r}")
             _rate(rep, f"{where} {row.get('sourceSlug')}", row.get("appearanceRate"))
-            _rate(rep, f"{where} {row.get('sourceSlug')}", row.get("winRate"))
+            # null = the source publishes no champion win rate for the row (never 0);
+            # a global-copy feed always has the global rate to copy
+            if row.get("winRate") is not None or semantics_status == "global-copy":
+                _rate(rep, f"{where} {row.get('sourceSlug')}", row.get("winRate"))
+            elif row.get("games") is not None or row.get("wins") is not None:
+                rep.err(f"{where} {row.get('sourceSlug')}: games/wins without a win rate")
             _counts(rep, f"{where} {row.get('sourceSlug')}", row)
-            if semantics_status == "champion-specific" and not row.get("games"):
+            if semantics_status == "champion-specific" and row.get("winRate") is not None and not row.get("games"):
                 rep.err(f"{where} {row.get('sourceSlug')}: champion-specific win rate without a games denominator")
             key = (row.get("rarity"), row.get("sourceSlug"))
             if key in pairs:
@@ -180,10 +195,14 @@ def check_champion_builds(rep: Report, doc: dict) -> None:
                 if not row.get("items"):
                     rep.err(f"{where} items.{section}: row with no items")
     semantics = doc.get("semantics", {}).get("augments[].winRate", {})
-    if semantics.get("status") not in ("global-copy", "champion-specific", "mixed", "unknown"):
+    if semantics.get("status") not in ("global-copy", "champion-specific", "mixed", "unknown", "not-published"):
         rep.err(f"champion-build-feed: semantics of augments[].winRate is {semantics.get('status')!r}, not established")
     elif semantics["status"] == "unknown":
         rep.warn("champion-build-feed: champion augment win rates have unknown semantics; Synergy stays unavailable")
+    elif semantics["status"] == "not-published":
+        if any(r.get("winRate") is not None for c in champions.values() for r in c.get("augments", [])):
+            rep.err("champion-build-feed: semantics say not-published but rows carry win rates")
+        rep.warn("champion-build-feed: the provider publishes no champion augment win rates; Synergy stays unavailable")
     elif semantics["status"] != "global-copy":
         rep.warn(f"champion-build-feed: champion augment win rates are now {semantics['status']} "
                  f"({semantics.get('rowsEqualToGlobal')}/{semantics.get('rowsCompared')} equal to global); "

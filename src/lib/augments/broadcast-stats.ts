@@ -13,10 +13,9 @@
  *     before its data date (data/internal/stats-snapshots). No snapshot, no
  *     arrow.
  *   - synergy (champions with a significantly higher WR on an augment) needs a
- *     champion's OWN win rate on the augment. While the provider's champion
- *     rows copy the global rate (`semantics["augments[].winRate"].status` is
- *     "global-copy") there is no such number, and synergy is unavailable
- *     rather than computed from copies.
+ *     champion's OWN denominator-backed win rate on the augment. The feed
+ *     semantics are the gate: only "champion-specific" rows with games can be
+ *     tested; global-copy, mixed, unknown and unpublished rows stay unavailable.
  */
 import { randomBytes } from "node:crypto";
 import { existsSync, readFileSync, statSync } from "node:fs";
@@ -29,7 +28,7 @@ import { sameRelease } from "@/lib/patch";
 const DATA = path.join(process.cwd(), "data", "internal");
 
 type StatsRow = { augmentId?: string; sourceSlug?: string; name?: string; winRate: number | null; pickRate: number | null; availability?: string };
-type StatsFeed = { dataDate?: string; patch?: string; rows: StatsRow[] };
+type StatsFeed = { dataDate?: string; patch?: string; provenance?: { provider?: string }; rows: StatsRow[] };
 
 export type AugmentStat = {
   /** win rate across all champions, percent */
@@ -78,14 +77,16 @@ const dayBefore = (day: string) => new Date(Date.parse(`${day}T00:00:00Z`) - 864
  * rate), and a 24H change is drawn only against a snapshot of the same patch.
  * The provider labels by snapshot time, so games measured before a patch went
  * live can carry the new patch's label: with the patch's release time, both
- * measurements must also fall on the same side of it.
+ * measurements must also fall on the same side of it. Both days must come from
+ * the same provider: the gap between two providers is not a day's change.
  */
 export function buildAugmentStats(feed: StatsFeed, previous: StatsFeed | null, patchStart?: string): AugmentStats {
   // No release date or no measurement dates: whether the two days straddle the release is unknown, so no 24H.
   const sameSide =
     !!previous?.dataDate && !!feed.dataDate && !!patchStart &&
     patchDataState(previous.dataDate, patchStart).predates === patchDataState(feed.dataDate, patchStart).predates;
-  const samePatch = !!previous && sameRelease(previous.patch, feed.patch) && sameSide;
+  const sameProvider = previous?.provenance?.provider === feed.provenance?.provider;
+  const samePatch = !!previous && sameRelease(previous.patch, feed.patch) && sameSide && sameProvider;
   const prev = new Map((samePatch ? previous!.rows : []).filter((r) => r.augmentId).map((r) => [r.augmentId as string, r]));
   const byId = new Map<string, AugmentStat>();
   for (const r of feed.rows) {
@@ -164,7 +165,7 @@ export function computeSynergy(feed: BuildFeed, augmentId: string, globalWr: num
     const z = lift / 100 / Math.sqrt((p * (1 - p)) / r.games);
     if (lift >= 2 && z >= zCrit) rows.push({ slug, wr: r.winRate, lift: round1(lift), games: r.games });
   }
-  // No champion row carries a game count yet: without one nothing can be tested.
+  // If no published pair row carries a game count, nothing can be tested.
   const anyGames = Object.values(feed.champions).some((c) => c.augments?.some((a) => a.games));
   if (!anyGames) return { available: false, reason: "no-champion-rates" };
   return { available: true, rows: rows.sort((a, b) => b.lift - a.lift) };

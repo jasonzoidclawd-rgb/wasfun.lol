@@ -262,7 +262,7 @@ describe("free champion data contract", () => {
       for (const key of ["wr", "pr", "seen", "seenScope", "scopeAll"]) {
         expect(m.bc[key], `${locale}.bc.${key}`).toBeTruthy();
       }
-      for (const key of ["offered", "unavailable", "poolUnavailable", "footnote"]) {
+      for (const key of ["offered", "unavailable", "poolUnavailable", "footnote_aramgg", "footnote_arammayhem"]) {
         expect(m.planMeter[key], `${locale}.planMeter.${key}`).toBeTruthy();
       }
     }

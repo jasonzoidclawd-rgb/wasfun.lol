@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { getStatsProvider, providerMessageKey } from "@/lib/data/stats-provider";
 import path from "node:path";
 import { patchStartOf } from "@/lib/data/patch-start";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -159,7 +160,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <div className="min-w-0 flex-[1_1_560px]">
           {patch && <div className="bc-kicker">{t("kicker", { patch })}</div>}
           <h1 className="bc-h1-hero">{t("title")}</h1>
-          <p className="bc-lead mt-[18px] max-w-[560px]">{t("lead")}</p>
+          <p className="bc-lead mt-[18px] max-w-[560px]">{t(providerMessageKey("lead", getStatsProvider()))}</p>
           <HomeHeroActions
             champions={champions.map((c) => ({ slug: c.slug, name: localizedName(c, locale), icon: c.icon }))}
             labels={{ search: t("searchChamps", { count: champions.length }), browse: t("browseTiers"), recent: t("recent") }}

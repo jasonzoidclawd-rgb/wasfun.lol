@@ -36,10 +36,12 @@ def confirmed_contract() -> AramggApiContract:
         for cap in ("version", "global-augment-stats", "champion-index", "champion-detail")
     )
     rights = AramggRightsContract(True, True, True, True, required_attribution=TEXT, cache_ttl_seconds=3600,
-                                  prohibited_uses=(), redistribution_terms_reference=TEXT, cache_policy=TEXT)
+                                  prohibited_uses=(), redistribution_terms_reference=TEXT, cache_policy=TEXT,
+                                  basis=TEXT)
     fields = {name: TEXT for name in AramggApiContract.__dataclass_fields__
               if name.endswith(("_denominator", "_semantics")) or name.startswith("population_")}
     return AramggApiContract(
+        provider_source_claim=TEXT,
         base_url="https://example.invalid", auth_location="header", auth_name=TEXT, auth_value_format="{key}",
         rate_limit_requests=60, rate_limit_window_seconds=60, rate_limit_scope="key", burst_limit="none",
         max_concurrency=1, retry_after_header="Retry-After", rate_limit_429_behavior=TEXT,
@@ -156,6 +158,13 @@ class BatchValidation(unittest.TestCase):
         self.bad(batch(champ_augs=()))
         self.bad(NormalizedAramggBatch(batch().observation, (), ()))
 
+    def test_one_new_champion_without_rows_is_not_a_parse_failure(self):
+        # a champion the source lists before it has any augment rows; how many may be
+        # empty is validate_stats_feeds.py's coverage floor
+        full = batch()
+        empty = NormalizedChampion("newchamp", 50.0, 1.0, None, ())
+        self.ok(replace(full, champions=full.champions + (empty,)))
+
     def test_case9_duplicate_augments(self):
         self.bad(batch(champ_augs=(aug(), aug())))
 
@@ -192,6 +201,26 @@ class BatchValidation(unittest.TestCase):
         self.bad(batch(champ_augs=(aug(win_rate_semantics="champion-own"),)))
         self.bad(batch(obs=Observation(None, "2026-09-27T10:00:00Z", "v1")))  # type: ignore[arg-type]
         self.bad(batch(obs=Observation("26.19", None, "v1")))  # type: ignore[arg-type]
+
+
+class OwnerSignedRightsReading(unittest.TestCase):
+    """The production rights reading is the owner's accepted-risk interpretation (2026-10-07), never 'rights
+    confirmed': the wording is part of the contract, so a later edit cannot quietly upgrade it to a grant."""
+
+    def test_basis_records_accepted_risk_not_a_grant(self):
+        from aramgg_adapter_contract import CONFIRMED_CONTRACT
+
+        basis = CONFIRMED_CONTRACT.rights.basis or ""
+        for phrase in (
+            "OWNER-ACCEPTED INTERPRETATION WITH RESIDUAL LEGAL/TERMS RISK",
+            "NOT CONFIRMED PERMISSION",
+            "only where compatible with Riot policy",
+            "inferred rights with residual risk",
+            "'Resell the service' is an unresolved boundary",
+            "raw or bulk ARAMGG data",
+        ):
+            self.assertIn(phrase, basis)
+        self.assertNotIn("rights confirmed", basis.lower())
 
 
 if __name__ == "__main__":

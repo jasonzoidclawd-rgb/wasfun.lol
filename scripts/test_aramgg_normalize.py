@@ -29,6 +29,11 @@ class Units(unittest.TestCase):
         self.assertEqual(to_pct(52.4, "percent-0-100", "x"), 52.4)
         self.assertEqual(to_pct("52.4%", "percent-0-100", "x"), 52.4)
 
+    def test_a_percent_string_is_not_a_fraction(self):
+        # "0.52%" is 0.52 percent; read as a fraction it would become 52%
+        with self.assertRaises(BatchValidationError):
+            to_pct("0.52%", "fraction-0-1", "x")
+
     def test_wrong_scale_detected(self):
         with self.assertRaises(BatchValidationError):
             to_pct(52.4, "fraction-0-1", "x")  # a percent where fractions are documented

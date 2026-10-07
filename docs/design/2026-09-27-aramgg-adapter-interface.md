@@ -205,18 +205,22 @@ Required:
 
 - provider augment ID;
 - rarity;
-- normalized win rate;
 - explicit win-rate semantics:
   - `champion-specific`
   - `global-copy`
   - `mixed`
   - `unknown`
+  - `not-published` — the source publishes no champion win rate for the row
+    (ARAMGG's per-champion file: null, "must not be converted to 0"). The row
+    then carries no win rate, games or wins at all;
+- normalized win rate, except for `not-published` rows.
 
 Optional only when genuinely absent:
 
 - pick/appearance rate;
 - games;
-- wins.
+- wins;
+- the provider's own recommendation rank and tier.
 
 ## 6. Contract-readiness validation
 

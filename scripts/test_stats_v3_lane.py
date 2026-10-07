@@ -13,7 +13,11 @@ FUNCTION = re.search(r"run_stats_v3\(\) \{.*?\n\}\n", SCRIPT, re.S).group(0)
 FILES = ("augment-stats-feed.json", "champion-build-feed.json", "changed-augments.json", "augment-kit-tags.json")
 
 
-def run_lane(data: Path, fail_at: str, aramgg_exit: int = 2) -> subprocess.CompletedProcess:
+# what the ARAMGG lane also promotes on success: today's snapshot
+SNAPSHOTTING_ARAMGG = 'mkdir -p "$DATA_DIR/stats-snapshots/2026-09-26"; echo new > "$DATA_DIR/stats-snapshots/2026-09-26/x.json.gz"'
+
+
+def run_lane(data: Path, fail_at: str, aramgg_exit: int = 2, aramgg_extra: str = "") -> subprocess.CompletedProcess:
     """Stub python3: every step 'writes' its outputs; the step named fail_at exits 1.
     The ARAMGG step exits `aramgg_exit` (2 = not configured) and writes only on 0.
     Every invocation is logged to $DATA_DIR/../calls."""
@@ -21,6 +25,7 @@ def run_lane(data: Path, fail_at: str, aramgg_exit: int = 2) -> subprocess.Compl
 echo "$1" >> "$DATA_DIR/../calls"
 case "$1" in *fetch_aramgg_stats*)
   [ {aramgg_exit} -eq 0 ] && for f in augment-stats-feed.json champion-build-feed.json; do echo aramgg > "$DATA_DIR/$f"; done
+  [ {aramgg_exit} -eq 0 ] && {{ {aramgg_extra or ':'}; }}
   exit {aramgg_exit};;
 esac
 for f in {' '.join(FILES)}; do echo new > "$DATA_DIR/$f"; done
@@ -87,8 +92,51 @@ class AramggRoutingTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0)
         self.assertIn("scripts/scrape_mayhem_stats.py", calls)
 
-    def test_failed_aramgg_keeps_previous_feeds_and_runs_nothing_else(self):
+    def test_failed_aramgg_before_any_promotion_falls_back_to_the_legacy_scrape(self):
+        # owner decision 17B: arammayhem stays the automatic fallback until ARAMGG's retirement gates pass
         result, calls, files = self.lane(3)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(calls[:2], ["scripts/fetch_aramgg_stats.py", "scripts/scrape_mayhem_stats.py"])
+        self.assertEqual(files[FILES[0]], "new")
+        self.assertIn("falling back to the legacy scrape", result.stderr)
+
+    def test_failed_aramgg_never_replaces_promoted_aramgg_feeds(self):
+        for code in (2, 3):
+            with self.subTest(aramgg_exit=code):
+                tmp = tempfile.TemporaryDirectory()
+                self.addCleanup(tmp.cleanup)
+                data = Path(tmp.name) / "data"
+                data.mkdir()
+                aramgg_feed = '{"provenance": {"provider": "aramgg"}}'
+                (data / FILES[1]).write_text(aramgg_feed)
+                result = run_lane(data, "nothing-fails", code)
+                calls = (Path(tmp.name) / "calls").read_text().split()
+                self.assertEqual(result.returncode, 1)
+                self.assertEqual(calls, ["scripts/fetch_aramgg_stats.py"])
+                self.assertEqual((data / FILES[1]).read_text(), aramgg_feed)
+
+    def test_legacy_scrape_never_replaces_promoted_aramgg_feeds(self):
+        # the lane switched off (or the key removed) after ARAMGG feeds were promoted
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        data = Path(tmp.name) / "data"
+        data.mkdir()
+        aramgg_feed = '{"provenance": {"provider": "aramgg"}}'
+        (data / FILES[0]).write_text(aramgg_feed)
+        result = run_lane(data, "nothing-fails", 2)
+        calls = (Path(tmp.name) / "calls").read_text().split()
         self.assertEqual(result.returncode, 1)
-        self.assertEqual(calls, ["scripts/fetch_aramgg_stats.py"])
-        self.assertTrue(all(v == "old" for v in files.values()))
+        self.assertNotIn("scripts/scrape_mayhem_stats.py", calls)
+        self.assertEqual((data / FILES[0]).read_text(), aramgg_feed)
+
+    def test_snapshots_go_back_with_the_feeds(self):
+        # ARAMGG promotes feeds and a snapshot; a later step fails: both are rolled back
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        data = Path(tmp.name) / "data"
+        (data / "stats-snapshots" / "2026-09-25").mkdir(parents=True)
+        (data / "stats-snapshots" / "2026-09-25" / "old.json.gz").write_text("old")
+        stub = SNAPSHOTTING_ARAMGG
+        result = run_lane(data, "changed_augments", 0, aramgg_extra=stub)
+        self.assertEqual(result.returncode, 1)
+        self.assertEqual(sorted(p.name for p in (data / "stats-snapshots").iterdir()), ["2026-09-25"])

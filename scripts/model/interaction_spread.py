@@ -68,7 +68,8 @@ def load_rows(build: dict, tags: dict, damage: dict[str, str], rarity: str) -> d
                 continue
             key = row["augmentId"] or f"src:{row['sourceSlug']}"
             a = row["appearanceRate"] / 100.0
-            if a <= 0:
+            # a rate the provider does not publish (null) says nothing about the lift
+            if a <= 0 or row.get("winRate") is None:
                 continue
             profile = (tags.get(row["augmentId"] or "", {}) or {}).get("profile") if row["augmentId"] else None
             reviewed = (tags.get(row["augmentId"] or "", {}) or {}).get("reviewed", False)
@@ -203,7 +204,8 @@ def identifiability(rows: dict) -> dict:
 def global_copy_share(build: dict, stats: dict) -> tuple[int, int]:
     """(rows equal to the augment's global win rate, rows compared)."""
     glob = {r["sourceSlug"]: r["winRate"] for r in stats["rows"]}
-    rows = [r for c in build["champions"].values() for r in c["augments"] if r["sourceSlug"] in glob]
+    rows = [r for c in build["champions"].values() for r in c["augments"]
+            if r["sourceSlug"] in glob and r.get("winRate") is not None]
     same = sum(1 for r in rows if abs(r["winRate"] - glob[r["sourceSlug"]]) < 0.005)
     return same, len(rows)
 

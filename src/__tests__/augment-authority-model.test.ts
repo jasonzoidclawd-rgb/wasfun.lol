@@ -227,16 +227,19 @@ describe("augment authority model guards", () => {
     expect(lifecycleViolations).toEqual([]);
   });
 
-  test("keeps win_rate isolated to the arammayhem feed and allows nulls", () => {
+  test("keeps win_rate isolated to the win-rate feed's one provider and allows nulls", () => {
+    // the feed is arammayhem's, or ARAMGG's once its lane is promoted
+    // (scripts/champion_catalog_provider.py); every row cites that same provider
+    const feedSource = String((winrateFeed as { source?: string }).source ?? "arammayhem");
     const violations = augments.flatMap((augment) => {
       const failures: string[] = [];
-      const provenance = collectArammayhemProvenance(augment.provenance);
+      const winRateProvenance = (augment.provenance as Record<string, JsonValue> | undefined)?.win_rate;
 
       if (augment.win_rate !== null && typeof augment.win_rate !== "number") {
         failures.push(`${augment.slug} win_rate is not number|null`);
       }
-      if (!provenance.some((hit) => hit.path === "win_rate")) {
-        failures.push(`${augment.slug} missing arammayhem win_rate provenance`);
+      if (typeof winRateProvenance !== "string" || !winRateProvenance.toLowerCase().startsWith(`${feedSource}:`)) {
+        failures.push(`${augment.slug} win_rate provenance does not cite ${feedSource}`);
       }
       if (augment.augmentId && typeof augment.win_rate === "number" && winrateFeed.win_rates[augment.augmentId] !== augment.win_rate) {
         failures.push(`${augment.slug} win_rate does not match augment-winrate-feed`);

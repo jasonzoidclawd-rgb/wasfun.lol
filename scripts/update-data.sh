@@ -85,6 +85,8 @@ def read(name):
         return {}
 
 
+augment_feed = read("augment-stats-feed.json")
+
 # Carry-forward is a real loss of freshness even though the lane exits 0: base
 # stats that were not observed this run are still published under the new patch
 # label. It must not be reported as a fully current structural lane.
@@ -115,6 +117,14 @@ status = {
         "patch": read("meta.json").get("patch"),
         "observed_at": read("meta.json").get("scraped_at"),
         "source": read("meta.json").get("source"),
+        # Augment statistics have their own provider (ARAMGG once promoted, the
+        # legacy scrape before that), read from the promoted feed itself so the
+        # recorded source switches with the data and never by hand.
+        "augment_stats": {
+            "provider": (augment_feed.get("provenance") or {}).get("provider"),
+            "patch": augment_feed.get("patch"),
+            "data_date": augment_feed.get("dataDate"),
+        },
     },
 }
 detail = os.environ.get("PIPELINE_DETAIL", "")
@@ -349,20 +359,36 @@ run_stats_v3() {
   for f in "${files[@]}"; do
     [ -f "$DATA_DIR/$f" ] && cp "$DATA_DIR/$f" "$backup/$f"
   done
-  # ARAMGG developer API first (its own atomic refresh). 0 = promoted, so the
-  # legacy scrape must not overwrite it; 2 = not configured (no confirmed
-  # contract or no ARAMGG_DATA_API_KEY), so the legacy scrape runs as before;
-  # anything else = failed: keep the previous feeds, never fall back to another
-  # provider's numbers under the same feeds.
+  # the ARAMGG lane promotes its snapshots with its feeds: they go back together
+  [ -d "$DATA_DIR/stats-snapshots" ] && cp -a "$DATA_DIR/stats-snapshots" "$backup/stats-snapshots"
+  # ARAMGG developer API first (its own atomic refresh). 0 = promoted (or the
+  # release is unchanged), so the legacy scrape must not overwrite it; 2 = not
+  # enabled or not configured (WASFUN_ARAMGG_LANE off, no confirmed contract or
+  # no ARAMGG_DATA_API_KEY), so the legacy scrape runs as before; anything
+  # else = ARAMGG failed. Either way a promoted ARAMGG snapshot is never
+  # replaced by another provider's numbers: the previous feeds are kept. Until
+  # ARAMGG has promoted once, a failed ARAMGG refresh falls back to the legacy
+  # scrape (whole feeds from one provider, never mixed row by row) and the
+  # run records the "aramgg" lane as degraded.
   local aramgg=0
   python3 scripts/fetch_aramgg_stats.py || aramgg=$?
   local acquire="python3 scripts/scrape_mayhem_stats.py"
+  local promoted_aramgg=0
+  grep -Eq '"provider": *"aramgg"' "$DATA_DIR/augment-stats-feed.json" "$DATA_DIR/champion-build-feed.json" 2>/dev/null \
+    && promoted_aramgg=1
   if [ "$aramgg" -eq 0 ]; then
     acquire=true
-  elif [ "$aramgg" -ne 2 ]; then
+  elif [ "$promoted_aramgg" -eq 1 ]; then
     rm -rf "$backup"
-    echo "✗ ARAMGG statistics refresh failed (exit $aramgg); previous feeds kept" >&2
+    if [ "$aramgg" -eq 2 ]; then
+      echo "✗ the feeds are ARAMGG's but the ARAMGG lane is not enabled/configured; not replacing them with another provider" >&2
+    else
+      echo "✗ ARAMGG statistics refresh failed (exit $aramgg); the promoted ARAMGG feeds are kept" >&2
+    fi
     return 1
+  elif [ "$aramgg" -ne 2 ]; then
+    echo "⚠ ARAMGG statistics refresh failed (exit $aramgg) before any ARAMGG promotion; falling back to the legacy scrape" >&2
+    DEGRADED_LANES+=("aramgg")
   fi
   if $acquire \
       && python3 scripts/changed_augments.py \
@@ -375,11 +401,18 @@ run_stats_v3() {
   for f in "${files[@]}"; do
     if [ -f "$backup/$f" ]; then cp "$backup/$f" "$DATA_DIR/$f"; else rm -f "$DATA_DIR/$f"; fi
   done
+  rm -rf "$DATA_DIR/stats-snapshots"
+  [ -d "$backup/stats-snapshots" ] && cp -a "$backup/stats-snapshots" "$DATA_DIR/stats-snapshots"
   rm -rf "$backup"
-  echo "✗ v3 statistics lane failed; restored the previous feeds" >&2
+  echo "✗ v3 statistics lane failed; restored the previous feeds and snapshots" >&2
   return 1
 }
 run_lane statistics-v3 optional run_stats_v3
+
+step "18b/19 champion catalog  ←  the promoted statistics provider"
+# Owner decision 2026-10-07 (full switch): once ARAMGG's feeds are promoted the
+# champion catalog and meta.json follow them as a whole; no-op on arammayhem feeds.
+python3 scripts/champion_catalog_provider.py
 
 step "19/19 export bounded public catalogs + patch/PBE presentation projections"
 python3 scripts/export_public_catalog.py
