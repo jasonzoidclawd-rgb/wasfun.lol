@@ -3,9 +3,9 @@
   "entity_type": "augment",
   "branch": "pbe",
   "lane": "preview",
-  "source_version": "16.20.8245011+branch.releases-16-20.content.release",
-  "source_patch_label": "pbe-cycle-16.20.8245011+branch.releases-16-20.content.release",
-  "observed_at": "2026-10-07T12:25:54.759520Z",
+  "source_version": "16.21.8260843+branch.main.content.release",
+  "source_patch_label": "pbe-cycle-16.21.8260843+branch.main.content.release",
+  "observed_at": "2026-10-07T22:30:01.536882Z",
   "source_url": "",
   "entities": [
     {
@@ -1100,7 +1100,7 @@
       "fields": {
         "name": "Jeweled Gauntlet",
         "rarity": "prismatic",
-        "tooltip": "Your Abilities can <crit>Critically Strike</crit> for @CritDamage*100@% total damage.<br><br>Gain <crit>%i:scaleCrit% @CritGranted@ Crit Chance</crit>.<br><br>Bonus Damage: @f2@"
+        "tooltip": "Your Abilities can <crit>Critically Strike</crit> for @CritDamageTooltip@% increased damage.<br><br>Gain <crit>%i:scaleCrit% @CritGranted@ Crit Chance</crit>.<br><br>Damage Dealt to Champions: @f2@"
       },
       "id": "ARAM_JeweledGauntlet",
       "names": {
