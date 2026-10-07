@@ -318,7 +318,7 @@ export function loadChampionHistory(): Map<string, ChampionHistory> | null {
   }
 
   // the current set again, for its covariance (the cached letters keep m and v only)
-  const volumeNow = estimateVolume(histories, patchStarts, { patch: buildFeed.patch, dataDate: buildFeed.dataDate });
+  const volumeNow = feedVolume(buildFeed, patchStarts);
   const rows = volumeNow
     ? championLetters({ augmentRows: [], champions: buildFeed.champions, championWinRates: "unknown" }, { volume: volumeNow.games })
     : [];
