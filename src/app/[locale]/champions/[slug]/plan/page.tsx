@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getStatsProvider } from "@/lib/data/stats-provider";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing, type Locale } from "@/i18n/routing";
@@ -48,6 +49,7 @@ export default async function ChampionPlanPage({ params }: { params: Promise<{ l
   if (!champ) notFound();
   const t = await getTranslations("planMeter");
   const name = localizedName(champ, locale);
+  const provider = getStatsProvider();
 
   const { augments } = await readAugmentsFile<{
     augments: { augmentId?: string; slug: string; icon: string; rarity: string; kit_tags?: string[] }[];
@@ -69,7 +71,7 @@ export default async function ChampionPlanPage({ params }: { params: Promise<{ l
       <RememberChampion slug={slug} />
       <ChampionHeader champ={champ} champions={champions} patch={patch} locale={locale} tab="plan" />
       {plan && !poolEmpty ? (
-        <PlanView slug={slug} champion={name} plan={plan} />
+        <PlanView slug={slug} champion={name} plan={plan} provider={{ id: provider.id, name: provider.name, perChampionAugmentWr: provider.perChampionAugmentWr }} />
       ) : (
         // Kill switch off, no data, or an empty pool: no grade and no augment
         // number is rendered, and the two causes say different things.

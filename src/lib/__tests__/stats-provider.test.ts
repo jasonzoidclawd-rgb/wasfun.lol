@@ -1,0 +1,110 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import { describeStatsProvider, providerMessageKey } from "@/lib/data/stats-provider";
+
+const ROOT = process.cwd();
+const LOCALES = ["en", "zh-TW", "zh-CN", "ja", "ko"] as const;
+const messages = (l: string) => JSON.parse(readFileSync(path.join(ROOT, "messages", `${l}.json`), "utf-8"));
+const feed = (provider: string | undefined) => ({ provenance: provider === undefined ? {} : { provider } });
+const build = (status: string | undefined) => ({ semantics: status ? { "augments[].winRate": { status } } : {} });
+
+describe("describeStatsProvider", () => {
+  it("maps ARAMGG with champion-specific per-champion augment WR", () => {
+    expect(describeStatsProvider(feed("aramgg"), build("champion-specific"))).toEqual({
+      id: "aramgg",
+      name: "ARAMGG",
+      url: "https://aramgg.com",
+      perChampionAugmentWr: "champion-specific",
+    });
+  });
+
+  it("maps the legacy scrape with global-copy semantics", () => {
+    expect(describeStatsProvider(feed("arammayhem.com"), build("global-copy"))).toEqual({
+      id: "arammayhem",
+      name: "arammayhem.com",
+      url: "https://arammayhem.com",
+      perChampionAugmentWr: "global-copy",
+    });
+  });
+
+  it("never invents a provider: missing, unrecognised or malformed feeds are unknown", () => {
+    for (const f of [null, undefined, {}, feed(undefined), feed("somewhere-else"), feed("")]) {
+      expect(describeStatsProvider(f, build("champion-specific")).id).toBe("unknown");
+    }
+  });
+
+  it("treats mixed / unrecognised / missing semantics as unknown", () => {
+    for (const s of ["mixed", "unknown", "weird", undefined]) {
+      expect(describeStatsProvider(feed("aramgg"), build(s)).perChampionAugmentWr).toBe("unknown");
+    }
+    expect(describeStatsProvider(feed("aramgg"), null).perChampionAugmentWr).toBe("unknown");
+  });
+
+  it("selects a provider-specific message key; unknown falls back to the legacy variant", () => {
+    expect(providerMessageKey("sources_p", describeStatsProvider(feed("aramgg"), null))).toBe("sources_p_aramgg");
+    expect(providerMessageKey("sources_p", describeStatsProvider(feed("arammayhem.com"), null))).toBe("sources_p_arammayhem");
+    expect(providerMessageKey("sources_p", describeStatsProvider(null, null))).toBe("sources_p_arammayhem");
+  });
+});
+
+/** namespace.key families whose wording depends on the promoted statistics provider */
+export const PROVIDER_KEYS: Array<[string, string]> = [
+  ["common", "dataSource"],
+  ["contact", "dataBody"],
+  ["about", "dataBody"],
+  ["method", "sources_p"],
+  ["method", "provenance"],
+  ["augList", "lead"],
+  ["planMeter", "footnote"],
+  ["memberPage", "faqDataA"],
+  ["home", "lead"],
+  ["tierList", "lead"],
+];
+
+describe("statistics copy follows the promoted provider", () => {
+  for (const locale of LOCALES) {
+    const m = messages(locale);
+
+    it(`${locale}: provider-dependent keys exist only as _aramgg and _arammayhem variants`, () => {
+      for (const [ns, key] of PROVIDER_KEYS) {
+        expect(m[ns][key], `${locale} ${ns}.${key} must not exist un-variant`).toBeUndefined();
+        expect(typeof m[ns][`${key}_aramgg`], `${locale} ${ns}.${key}_aramgg`).toBe("string");
+        expect(typeof m[ns][`${key}_arammayhem`], `${locale} ${ns}.${key}_arammayhem`).toBe("string");
+      }
+    });
+
+    it(`${locale}: each variant names its own provider and never the other`, () => {
+      for (const [ns, key] of PROVIDER_KEYS) {
+        const legacy = m[ns][`${key}_arammayhem`];
+        const gg = m[ns][`${key}_aramgg`];
+        expect(legacy, `${ns}.${key}_arammayhem`).toMatch(/arammayhem/i);
+        expect(legacy, `${ns}.${key}_arammayhem`).not.toMatch(/aramgg|tencent|騰訊|腾讯|テンセント|텐센트/i);
+        expect(gg, `${ns}.${key}_aramgg`).toMatch(/ARAMGG/);
+        expect(gg, `${ns}.${key}_aramgg`).not.toMatch(/arammayhem/i);
+      }
+    });
+
+    it(`${locale}: arammayhem appears nowhere outside the legacy variants`, () => {
+      const allowed = new Set(PROVIDER_KEYS.map(([ns, key]) => `${ns}.${key}_arammayhem`));
+      const offenders: string[] = [];
+      const walk = (prefix: string, v: unknown) => {
+        if (typeof v === "string") {
+          if (/arammayhem/i.test(v) && !allowed.has(prefix)) offenders.push(prefix);
+        } else if (v && typeof v === "object") for (const [k, x] of Object.entries(v)) walk(`${prefix}.${k}`, x);
+      };
+      for (const [ns, body] of Object.entries(m)) walk(ns, body);
+      expect(offenders).toEqual([]);
+    });
+
+    it(`${locale}: the per-champion augment WR claim is injected by semantics`, () => {
+      expect(m.planMeter.footnote_aramgg).toContain("{wrNote}");
+      expect(m.planMeter.footnote_arammayhem).toContain("{wrNote}");
+      expect(typeof m.planMeter.wrNote_globalCopy).toBe("string");
+      expect(m.planMeter.wrNote_championSpecific).toContain("{source}");
+      for (const k of ["footnote_aramgg", "footnote_arammayhem", "wrNote_championSpecific"]) {
+        expect(m.planMeter[k], k).not.toMatch(/(copy of the global|複製|复制|複製|복사)/i);
+      }
+    });
+  }
+});

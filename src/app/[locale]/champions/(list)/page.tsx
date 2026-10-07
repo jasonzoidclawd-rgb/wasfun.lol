@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getStatsProvider, providerMessageKey } from "@/lib/data/stats-provider";
 import { readStatsMeasuredOn } from "@/lib/data/stats-measured";
 import { StatsFreshLine } from "@/components/ui/StatsFreshLine";
 import { V3AdSlot } from "@/components/ads/V3AdSlot";
@@ -130,7 +131,7 @@ export default async function ChampionsIndexPage({
           {statsPatch && <div className="bc-kicker">{t("kicker", { patch: statsPatch })}</div>}
           <h1 className="bc-h1">{t("pageTitle")}</h1>
           <p className="mt-3.5 max-w-[560px] text-[15.5px] leading-normal text-[var(--color-text-secondary)]">
-            {t("lead")}
+            {t(providerMessageKey("lead", getStatsProvider()))}
             {fromPatch && <> {t("changeNote", { patch: fromPatch })}</>}
           </p>
           {measuredOn && (

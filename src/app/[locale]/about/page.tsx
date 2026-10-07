@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getStatsProvider, providerMessageKey } from "@/lib/data/stats-provider";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { LegalArticle, LegalSection } from "@/components/legal/LegalArticle";
@@ -35,7 +36,7 @@ export default async function AboutPage({
   return (
     <LegalArticle title={t("title")} intro={t("intro")}>
       <LegalSection heading={t("whatTitle")}>{t("whatBody")}</LegalSection>
-      <LegalSection heading={t("dataTitle")}>{t("dataBody")}</LegalSection>
+      <LegalSection heading={t("dataTitle")}>{t(providerMessageKey("dataBody", getStatsProvider()))}</LegalSection>
       <LegalSection heading={t("disclaimerTitle")}>
         <p>{tf("riotDisclaimer")}</p>
       </LegalSection>

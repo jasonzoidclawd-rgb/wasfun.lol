@@ -29,16 +29,31 @@ describe("one statistics provider, named consistently", () => {
     expect(host(read("public/data/meta.json").source)).toBe(PROVIDER_HOST[provider]);
   });
 
-  it("the source copy names that provider in every locale", () => {
+  it("the source copy for each provider names that provider and never the other, in every locale", () => {
+    // every key whose wording depends on the provider ships as _aramgg / _arammayhem variants; the
+    // selector (src/lib/data/stats-provider-shared.ts) picks one, so no un-variant key may hardcode a provider
+    const KEYS = [["common", "dataSource"], ["home", "lead"], ["tierList", "lead"], ["augList", "lead"]];
+    for (const locale of LOCALES) {
+      const m = read(`messages/${locale}.json`);
+      for (const [ns, key] of KEYS) {
+        expect(m[ns][key], `${locale} ${ns}.${key} must be variant-only`).toBeUndefined();
+        for (const [id, variant] of [["arammayhem.com", "arammayhem"], ["aramgg", "aramgg"]]) {
+          const text = m[ns][`${key}_${variant}`];
+          expect(text, `${locale} ${ns}.${key}_${variant}`).toMatch(COPY_TOKEN[id]);
+          for (const [other, re] of Object.entries(COPY_TOKEN)) {
+            if (other !== id) expect(text, `${locale} ${ns}.${key}_${variant} names ${other}`).not.toMatch(re);
+          }
+        }
+      }
+    }
+  });
+  it("the selected variant for the current feed provider names that provider", () => {
     const token = COPY_TOKEN[provider];
-    expect(token, `no copy token for provider ${provider}`).toBeDefined();
+    const variant = provider === "aramgg" ? "aramgg" : "arammayhem";
     for (const locale of LOCALES) {
       const m = read(`messages/${locale}.json`);
       for (const [ns, key] of [["common", "dataSource"], ["home", "lead"], ["tierList", "lead"], ["augList", "lead"]]) {
-        expect(m[ns][key], `${locale} ${ns}.${key}`).toMatch(token);
-        for (const [other, re] of Object.entries(COPY_TOKEN)) {
-          if (other !== provider) expect(m[ns][key], `${locale} ${ns}.${key} names ${other}`).not.toMatch(re);
-        }
+        expect(m[ns][`${key}_${variant}`], `${locale} ${ns}.${key}`).toMatch(token);
       }
     }
   });

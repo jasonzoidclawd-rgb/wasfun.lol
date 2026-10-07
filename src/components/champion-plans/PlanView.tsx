@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { providerMessageKey, type StatsProvider } from "@/lib/data/stats-provider-shared";
 import { AugmentIcon } from "@/components/augments/AugmentIcon";
 import { Delta } from "@/components/ui/broadcast";
 import { useChampionPlanMeter } from "@/lib/champion-plans/useMeter";
@@ -21,7 +22,7 @@ const KIT = new Set(["attack", "ability", "cc", "crit", "dot", "haste", "heal_sh
  * Opening a daily plan unlocks the fit rationale for the full ranked list;
  * the top pick's rationale remains visible even when the meter is exhausted.
  */
-export function PlanView({ slug, champion, plan }: { slug: string; champion: string; plan: ChampionPlan }) {
+export function PlanView({ slug, champion, plan, provider }: { slug: string; champion: string; plan: ChampionPlan; provider: Pick<StatsProvider, "id" | "name" | "perChampionAugmentWr"> }) {
   const t = useTranslations("planMeter");
   const tb = useTranslations("bc");
   const m = useChampionPlanMeter();
@@ -48,6 +49,15 @@ export function PlanView({ slug, champion, plan }: { slug: string; champion: str
   // Locked only once the meter knows the visitor and has nothing left to spend.
   const locked = !!m.viewer && !open && m.left === 0;
   const anon = m.viewer === "anon";
+
+  // The per-champion augment WR claim is made only when the feed proves that semantics.
+  const wrNote =
+    provider.perChampionAugmentWr === "global-copy"
+      ? t("wrNote_globalCopy")
+      : provider.perChampionAugmentWr === "champion-specific"
+        ? t("wrNote_championSpecific", { source: provider.name })
+        : "";
+  const footnote = t(providerMessageKey("footnote", provider), { champion, wrNote }).replace(/ {2,}/g, " ");
 
   const why = (r: PlanRow) =>
     r.why.kind === "fits"
@@ -187,7 +197,7 @@ export function PlanView({ slug, champion, plan }: { slug: string; champion: str
           );
         })}
       </div>
-      <p className="mt-[22px] max-w-[760px] text-[13.5px] font-medium leading-[1.55] text-[var(--color-text-muted)]">{t("footnote", { champion })}</p>
+      <p className="mt-[22px] max-w-[760px] text-[13.5px] font-medium leading-[1.55] text-[var(--color-text-muted)]">{footnote}</p>
 
       {toast && (
         <div className="fixed bottom-20 left-1/2 z-[70] max-w-[calc(100vw-32px)] -translate-x-1/2 bg-[var(--color-text-primary)] px-[18px] py-3 font-display text-[15px] font-bold uppercase leading-[1.2] tracking-[.06em] text-[#0b0a10] shadow-[0_12px_32px_rgba(0,0,0,0.5)] md:bottom-7">

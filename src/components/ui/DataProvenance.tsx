@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import { getStatsProvider, providerMessageKey } from "@/lib/data/stats-provider";
 import { readFile } from "fs/promises";
 import path from "path";
 
@@ -23,6 +24,7 @@ async function getMeta(): Promise<{ patch?: string; scraped_at?: string }> {
 export async function DataProvenance({ locale }: { locale: string }) {
   const t = await getTranslations("common");
   const { scraped_at } = await getMeta();
+  const provider = getStatsProvider();
 
   let updated: string | null = null;
   if (scraped_at) {
@@ -44,12 +46,12 @@ export async function DataProvenance({ locale }: { locale: string }) {
         </span>
       )}
       <a
-        href="https://arammayhem.com"
+        href={provider.url}
         target="_blank"
         rel="noopener noreferrer"
         className="hover:text-[var(--color-neon-primary)] transition-colors"
       >
-        {t("dataSource")}
+        {t(providerMessageKey("dataSource", provider))}
       </a>
       <span className="basis-full text-[var(--color-text-muted)]/80">
         {t("methodology")}
