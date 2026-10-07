@@ -354,22 +354,31 @@ run_stats_v3() {
   # ARAMGG developer API first (its own atomic refresh). 0 = promoted (or the
   # release is unchanged), so the legacy scrape must not overwrite it; 2 = not
   # enabled or not configured (WASFUN_ARAMGG_LANE off, no confirmed contract or
-  # no ARAMGG_DATA_API_KEY), so the legacy scrape runs as before, unless the
-  # feeds are already ARAMGG's: another provider's numbers never replace them
-  # under the same files; anything else = failed: keep the previous feeds.
+  # no ARAMGG_DATA_API_KEY), so the legacy scrape runs as before; anything
+  # else = ARAMGG failed. Either way a promoted ARAMGG snapshot is never
+  # replaced by another provider's numbers: the previous feeds are kept. Until
+  # ARAMGG has promoted once, a failed ARAMGG refresh falls back to the legacy
+  # scrape (whole feeds from one provider, never mixed row by row) and the
+  # run records the "aramgg" lane as degraded.
   local aramgg=0
   python3 scripts/fetch_aramgg_stats.py || aramgg=$?
   local acquire="python3 scripts/scrape_mayhem_stats.py"
+  local promoted_aramgg=0
+  grep -Eq '"provider": *"aramgg"' "$DATA_DIR/augment-stats-feed.json" "$DATA_DIR/champion-build-feed.json" 2>/dev/null \
+    && promoted_aramgg=1
   if [ "$aramgg" -eq 0 ]; then
     acquire=true
-  elif [ "$aramgg" -eq 2 ] && grep -Eq '"provider": *"aramgg"' "$DATA_DIR/augment-stats-feed.json" 2>/dev/null; then
+  elif [ "$promoted_aramgg" -eq 1 ]; then
     rm -rf "$backup"
-    echo "✗ the feeds are ARAMGG's but the ARAMGG lane is not enabled/configured; not replacing them with another provider" >&2
+    if [ "$aramgg" -eq 2 ]; then
+      echo "✗ the feeds are ARAMGG's but the ARAMGG lane is not enabled/configured; not replacing them with another provider" >&2
+    else
+      echo "✗ ARAMGG statistics refresh failed (exit $aramgg); the promoted ARAMGG feeds are kept" >&2
+    fi
     return 1
   elif [ "$aramgg" -ne 2 ]; then
-    rm -rf "$backup"
-    echo "✗ ARAMGG statistics refresh failed (exit $aramgg); previous feeds kept" >&2
-    return 1
+    echo "⚠ ARAMGG statistics refresh failed (exit $aramgg) before any ARAMGG promotion; falling back to the legacy scrape" >&2
+    DEGRADED_LANES+=("aramgg")
   fi
   if $acquire \
       && python3 scripts/changed_augments.py \

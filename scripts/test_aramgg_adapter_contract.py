@@ -203,5 +203,25 @@ class BatchValidation(unittest.TestCase):
         self.bad(batch(obs=Observation("26.19", None, "v1")))  # type: ignore[arg-type]
 
 
+class OwnerSignedRightsReading(unittest.TestCase):
+    """The production rights reading is the owner's accepted-risk interpretation (2026-10-07), never 'rights
+    confirmed': the wording is part of the contract, so a later edit cannot quietly upgrade it to a grant."""
+
+    def test_basis_records_accepted_risk_not_a_grant(self):
+        from aramgg_adapter_contract import CONFIRMED_CONTRACT
+
+        basis = CONFIRMED_CONTRACT.rights.basis or ""
+        for phrase in (
+            "OWNER-ACCEPTED INTERPRETATION WITH RESIDUAL LEGAL/TERMS RISK",
+            "NOT CONFIRMED PERMISSION",
+            "only where compatible with Riot policy",
+            "inferred rights with residual risk",
+            "'Resell the service' is an unresolved boundary",
+            "raw or bulk ARAMGG data",
+        ):
+            self.assertIn(phrase, basis)
+        self.assertNotIn("rights confirmed", basis.lower())
+
+
 if __name__ == "__main__":
     unittest.main()

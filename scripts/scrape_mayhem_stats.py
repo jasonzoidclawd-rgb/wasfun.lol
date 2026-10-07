@@ -431,11 +431,28 @@ def _read_previous(path: Path) -> dict | None:
         return None
 
 
+def promoted_aramgg_feeds() -> list[str]:
+    """The feeds that already hold a promoted ARAMGG snapshot. This legacy lane never replaces them: once ARAMGG
+    has promoted, only the ARAMGG lane may write these files (owner constraint, 2026-10-07)."""
+    held = []
+    for path in (AUGMENT_STATS_PATH, CHAMPION_BUILD_PATH):
+        previous = _read_previous(path) or {}
+        if (previous.get("provenance") or {}).get("provider") == "aramgg":
+            held.append(path.name)
+    return held
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=0, help="only fetch the first N champions")
     ap.add_argument("--delay", type=float, default=1.0, help="seconds between requests")
     args = ap.parse_args(argv)
+
+    held = promoted_aramgg_feeds()
+    if held:
+        print(f"✗ {', '.join(held)} hold a promoted ARAMGG snapshot; the legacy scrape does not replace it",
+              file=sys.stderr)
+        return 4
 
     ctx = load_identity_context()
     fetched_at = datetime.now(timezone.utc).isoformat()

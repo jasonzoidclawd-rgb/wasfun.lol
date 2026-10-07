@@ -92,11 +92,28 @@ class AramggRoutingTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0)
         self.assertIn("scripts/scrape_mayhem_stats.py", calls)
 
-    def test_failed_aramgg_keeps_previous_feeds_and_runs_nothing_else(self):
+    def test_failed_aramgg_before_any_promotion_falls_back_to_the_legacy_scrape(self):
+        # owner decision 17B: arammayhem stays the automatic fallback until ARAMGG's retirement gates pass
         result, calls, files = self.lane(3)
-        self.assertEqual(result.returncode, 1)
-        self.assertEqual(calls, ["scripts/fetch_aramgg_stats.py"])
-        self.assertTrue(all(v == "old" for v in files.values()))
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(calls[:2], ["scripts/fetch_aramgg_stats.py", "scripts/scrape_mayhem_stats.py"])
+        self.assertEqual(files[FILES[0]], "new")
+        self.assertIn("falling back to the legacy scrape", result.stderr)
+
+    def test_failed_aramgg_never_replaces_promoted_aramgg_feeds(self):
+        for code in (2, 3):
+            with self.subTest(aramgg_exit=code):
+                tmp = tempfile.TemporaryDirectory()
+                self.addCleanup(tmp.cleanup)
+                data = Path(tmp.name) / "data"
+                data.mkdir()
+                aramgg_feed = '{"provenance": {"provider": "aramgg"}}'
+                (data / FILES[1]).write_text(aramgg_feed)
+                result = run_lane(data, "nothing-fails", code)
+                calls = (Path(tmp.name) / "calls").read_text().split()
+                self.assertEqual(result.returncode, 1)
+                self.assertEqual(calls, ["scripts/fetch_aramgg_stats.py"])
+                self.assertEqual((data / FILES[1]).read_text(), aramgg_feed)
 
     def test_legacy_scrape_never_replaces_promoted_aramgg_feeds(self):
         # the lane switched off (or the key removed) after ARAMGG feeds were promoted

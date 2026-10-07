@@ -768,12 +768,15 @@ CONFIRMED_CONTRACT = AramggApiContract(
         ),
         cache_policy="docs: save sync progress and cache results; read the free config.json dataVersion first and refetch only when it changes",
         basis=(
-            "storage/caching: explicit ('save progress, and cache results'). Display of rates and rankings: the "
-            "documented use for third-party integrations ('用途：做海克斯胜率榜、登场率榜、强度榜'; 'tier 和 pickRate "
-            "用于展示'), not a licence clause. Derived statistics (grades, 24H deltas) and snapshot history: "
-            "inferred from those uses and the absence of any restriction; no clause grants them. No attribution "
-            "is required; the Terms forbid reselling the service. Owner/legal sign-off of this reading is "
-            "required before the lane is enabled in production."
+            "OWNER-ACCEPTED INTERPRETATION WITH RESIDUAL LEGAL/TERMS RISK, NOT CONFIRMED PERMISSION OR A LICENCE "
+            "GRANT (owner sign-off 2026-10-07). storage/caching: accepted as explicitly supported by the docs "
+            "('save progress, and cache results'). Public display of ARAMGG-derived rates/rankings: accepted only "
+            "where compatible with Riot policy; the documented use ('用途：做海克斯胜率榜、登场率榜、强度榜'; 'tier 和 "
+            "pickRate 用于展示') is not a licence clause, and ARAMGG's terms never make a surface acceptable that "
+            "Riot policy prohibits. Derived statistics (grades, 24H deltas) and snapshot history: inferred rights "
+            "with residual risk, not explicitly granted. Attribution: none required, ARAMGG is credited anyway. "
+            "'Resell the service' is an unresolved boundary: this sign-off grants no permission to expose raw or "
+            "bulk ARAMGG data or to effectively resell the API through paid membership."
         ),
     ),
 )
