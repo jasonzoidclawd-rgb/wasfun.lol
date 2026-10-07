@@ -68,7 +68,18 @@ implementation constraints.
    10:00 UTC. The 10:00 run is labelled a "redundant guard", so make both runs
    real refreshes, and only then let copy say "updated twice daily". Until
    then, freshness shows `meta.json`'s observed date.
-4. **Provenance copy:** rewrite `/method` and `/about` (all 5 locales), which
+4. **Provenance copy (done, 2026-10-07):** statistics copy now follows the
+   promoted provider automatically. `src/lib/data/stats-provider.ts` reads
+   `provenance.provider` from `augment-stats-feed.json` (and the
+   `augments[].winRate` semantics from `champion-build-feed.json`) and every
+   source sentence/link picks `<key>_aramgg` or `<key>_arammayhem` (unknown
+   falls back to the legacy variant); no copy change is needed at the switch
+   or on fallback. Attribution is "ARAMGG says ..." (Tencent China
+   public-statistics snapshots, public third-party APIs), never our own claim.
+   The per-champion augment WR sentence in `planMeter.footnote` renders only
+   when the feed semantics prove it (`wrNote_globalCopy` /
+   `wrNote_championSpecific`). Guarded by
+   `src/lib/__tests__/stats-provider.test.ts`. Original note: rewrite `/method` and `/about` (all 5 locales), which
    still name arammayhem.com, and the C29 wording "collected via
    arammayhem.com until our direct feed is live". Do **not** reintroduce
    "Tencent public statistics" unless the API documentation states it.

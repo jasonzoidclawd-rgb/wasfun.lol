@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getStatsProvider, providerMessageKey } from "@/lib/data/stats-provider";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { GoogleSignInButton } from "@/components/auth/GoogleSignInButton";
 import { RedeemForm } from "@/components/membership/AccountClient";
@@ -93,7 +94,7 @@ export default async function MembershipPage({
           [t("faqCancelQ"), t("faqCancelA")],
         ] as [string, string][])
       : ([[t("faqSoonQ"), t("faqSoonA")]] as [string, string][])),
-    [t("faqDataQ"), t("faqDataA")],
+    [t("faqDataQ"), t(providerMessageKey("faqDataA", getStatsProvider()))],
     [t("faqRiotQ"), t("faqRiotA")],
   ];
 
