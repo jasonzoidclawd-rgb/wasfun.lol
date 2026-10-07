@@ -1,7 +1,7 @@
 # ARAM Mayhem — Game Mechanics Reference
 # Source: Player-verified corrections (2026-04-02), cross-referenced with gameplay
 
-**Status:** CURRENT STANDING CONTRACT (durable mechanics) with dated patch-specific sections · **Verified at:** 2026-10-05 (structure only; mechanics claims carry their own evidence dates) · Current patch: read `public/data/pipeline-status.json`
+**Status:** RESEARCH / EVIDENCE ONLY — dated, patch-scoped mechanics evidence; each section carries its own evidence tag. Mechanics the engine relies on are encoded in code (code wins). Selection mechanics are unconfirmed for the announced music set until re-verified (§8a) · **Verified at:** 2026-10-07 (structure only; mechanics claims carry their own evidence dates) · Current patch: read `public/data/pipeline-status.json`
 
 Evidence tags used on section headings:
 
@@ -74,14 +74,18 @@ later selections, but the exact distribution needs crowdsource data.
 
 1. **Golden Reroll (Tier-Up)**: Unlocked via Mayhem Progression Track.
    Progression track levels **4, 13, and 31** increase the chances of
-   receiving a Golden Reroll. When used, upgrades one slot's tier by
+   receiving a Golden Reroll [UNVERIFIED — single unsourced line; no code,
+   test or second source]. When used, upgrades one slot's tier by
    one level (Silver→Gold, Gold→Prismatic). This is the primary way
-   to break tier sync.
+   to break tier sync. The tier-up effect (only) is corroborated by a client
+   string, "Reroll into an augment one tier higher." (CommunityDragon `latest`
+   and `pbe`, checked 2026-10-07).
 
 2. **Extra Reroll augments**: Certain augments (e.g., from Blitz data)
    grant "one additional reroll per slot on your next Augment selection."
    This means a player could potentially see up to **9 augments** in a
-   single round (3 slots × 3 options each).
+   single round (3 slots × 3 options each). [CONFLICT — unresolved: §3 says
+   maximum 6 unique augments per round; this line says up to 9.]
 
 3. **Qualitative Change Augments (質變增幅)**: Lower-tier augments that
    function as "system breakers." They don't break tier sync, but they
@@ -119,6 +123,7 @@ own reroll button directly beneath it.
 - Each slot can be rerolled **once** independently
 - Rerolling slot A does NOT affect slots B or C
 - Per round: **minimum 3, maximum 6** unique augments viewable
+  [CONFLICT — unresolved: §2 exception 2 says up to 9 with extra-reroll augments]
 - Player selects exactly **1** augment from whatever is currently showing
 
 ### Reroll Guarantees
@@ -321,6 +326,28 @@ the original. Transmuted augments state this in their title.
   levels 3/7/11/15, 3 slots, 1 independent reroll per slot presumed intact.
   In-game confirmation was never recorded; see "26.12 Live Verification Gate"
   under "Historical gates and TODOs" below for the unclosed checklist.
+
+---
+
+## 8a. Announced next set (Riot dev update 2026-09-08) [PATCH-SCOPED — announced, not modeled]
+
+Riot dev update 2026-09-08, "TL;DW: Team Voice, Classic & More Dev Update"
+(`https://www.leagueoflegends.com/en-us/news/dev/tldw-team-voice-classic-more-dev-update/`):
+"The next ARAM: Mayhem set starts in Patch 26.1 [sic], following the music theme and of course,
+including new Augments. When you spawn in, a musical act will take center stage to create more
+variety in your games, similar to Arena's Guests of Honor. We're adding new in-game missions with
+their own set of rewards outside of the Mayhem progression track." ("26.1" is quoted verbatim; it is
+not restated here as a patch number.)
+
+- **Not stated:** set name, date, augment count, band names, or any change to the progression track.
+- **CommunityDragon 2026-10-07:** no identifiable next-set differences between `pbe` and `latest` in
+  the inspected CDragon artifacts (KIWI roster identical on both); server-side or unpublished config
+  was not checked. No band/music/guest, mission, progression-level, selection-level, card-count or
+  reroll-count config was found in any inspected client file. Evidence:
+  `docs/handoffs/riot-api-discovery-report.md` (addendum 2026-10-07).
+- **Rule:** when the set ships, re-verify rounds, levels, cards, rerolls, tier sync and Golden Reroll
+  before trusting §§1-3. Do not encode band names or mission mechanics until stable Riot client
+  ids/config exist.
 
 ---
 

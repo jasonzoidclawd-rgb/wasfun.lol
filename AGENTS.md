@@ -186,11 +186,14 @@ canonical slice plus its guard.
 - After changing agent instructions or crossing a subsystem boundary,
   re-review the affected slice end to end (generation → payload → UI → tests)
   instead of assuming a neighboring area is someone else's.
+- External platform rules (Riot developer policies) outrank owner preference operationally: escalate
+  a conflict to the owner, never resolve it by citing an owner decision; re-check current Riot
+  policy before compliance-sensitive work.
 - Ask the product owner (concise question, options, a default) before:
   changing the public/member ladder, adding/removing locales, altering
-  entitlement/trial semantics, adding public data surfaces, or any
-  compliance-sensitive overlay behavior. Don't silently pick long-term product
-  strategy.
+  entitlement/trial semantics, adding public data surfaces, a Riot-policy
+  conflict, or any compliance-sensitive overlay behavior. Don't silently pick
+  long-term product strategy.
 - Route work by fit, not zone: crisp mechanical multi-file implementation →
   Codex; ambiguous product/architecture calls → orchestrating agent + product
   owner; risky or cross-cutting changes → independent second-model review

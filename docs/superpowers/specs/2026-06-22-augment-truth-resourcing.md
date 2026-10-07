@@ -36,6 +36,11 @@ wired in but subordinate.
   `match-v5` / `spectator-v5` *by policy* (DevRel: "working as intended"; the stated reason is
   to stop win-rate aggregators). The official Tencent/QQ 26.12 patch page (§2.6) also has **no**
   win rates. Confirmed three ways.
+
+  > **Correction 2026-10-07:** Riot's verifiable statement is a DevRel issue closure (#1109,
+  > 2025-12-18, label "closed: is working": "Expected behavior. Mayhem matches are private.") — not
+  > a policy page. The aggregator rationale and the `spectator-v5` claim are not supported by any
+  > Riot source found; see the 2026-10-07 addendum in `docs/handoffs/riot-api-discovery-report.md`.
 - **arammayhem almost certainly crowdsources from users' local clients (LCU)** — the only
   surface exposing Mayhem match data. Their win rate is an opaque crowdsourced sample; our scrape
   of it covers **185 / 256** augments, centered ~51% (39.8–67.1), refreshed daily.

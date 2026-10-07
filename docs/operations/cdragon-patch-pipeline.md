@@ -26,6 +26,19 @@ must never enter scoring, Advisor inputs, or any live catalog. A PBE preview is
 initially compared to a read-only latest baseline; that comparison is recorded
 in event provenance and does not merge the two lineages.
 
+CommunityDragon is a community extraction of Riot client files, not an official
+Riot API (Riot's developer portal documents no PBE route), so `pbe` carries no
+stability guarantee. The lane snapshots augment, champion and item entities
+only: it does not read `augment-lists.json` or any mode, mission, selection or
+progression data. Isolation from scoring, pool rules and availability rests on
+per-branch snapshot filenames, single-branch lineage checks that reject a branch
+mismatch, and the import graph (`generate_pool_rules.py` and
+`assemble_augments.py` read only `patch-events.json`, the latest lane). No test
+yet pins that scoring, pool-rule and assemble code never read PBE files;
+recommended follow-up. Any future mode-level observation inherits the same
+isolation; see the DRAFT direction in `docs/plans/riot-api-bigquery-discovery.md`
+(authorizes no work).
+
 ## Promotion and recovery
 
 `python3 scripts/cdragon_patch_pipeline.py --branch latest` or `--branch pbe`
@@ -74,9 +87,9 @@ stale, unavailable, or not-yet-confirmed source state.
 
 ## Operator workflow
 
-The daily `.github/workflows/update-data.yml` performs both lane promotions as
-part of the full data refresh. `.github/workflows/update-pbe-preview.yml` polls
-PBE every six hours. Both use the same GitHub Actions concurrency group so they
+The twice-daily (22:00 and 10:00 UTC) `.github/workflows/update-data.yml`
+performs both lane promotions as part of the full data refresh.
+`.github/workflows/update-pbe-preview.yml` polls PBE every six hours. Both use the same GitHub Actions concurrency group so they
 cannot race a snapshot/export transaction.
 
 For a local recovery or inspection:

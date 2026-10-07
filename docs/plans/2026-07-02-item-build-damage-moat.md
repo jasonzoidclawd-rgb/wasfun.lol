@@ -25,6 +25,10 @@ moat. Compliance boundaries: `docs/plans/riot-api-bigquery-discovery.md`.
    the crawl (personal key ≈ 100 req/2min → ~2–3k matches/day: enough for
    per-champion builds at ~1–2 week half-life). Record findings in
    `docs/handoffs/riot-api-discovery-report.md`.
+   > **Stale (2026-10-07):** Mayhem match data is private in Match-V5 (Riot DevRel closed #1109 as
+   > "Expected behavior. Mayhem matches are private."), so "sample 20 matches" and the M2 crawl
+   > below cannot work for ARAM Mayhem. Queue id 2400 = "ARAM: Mayhem" is confirmed from Riot's
+   > `queues.json`. See the 2026-10-07 addendum in `docs/handoffs/riot-api-discovery-report.md`.
 2. **M2 Ingestion (Codex).** Nightly workflow (pattern: `ingest-telemetry`):
    seed-crawl match ids (leaderboard/known puuids frontier), fetch Match-V5,
    sanitize to the same SafeMatchExport shape (drop puuid/riot-id — crawl

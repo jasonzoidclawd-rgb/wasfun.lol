@@ -10,6 +10,12 @@ builds on this look and on aramgg.com as the stats source.
 - **Augment WR/PR:** move to public pages (a ladder change), with the
   `WASFUN_AUGMENT_STATS=off` kill switch honored on every surface. Synergy stays
   member-only and is gated on the server.
+  **Conflict recorded 2026-10-07:** Riot's developer policy (`developer.riotgames.com/docs/lol`)
+  says "Products cannot display win rates for Augments or Arena Mode items. This applies to all
+  websites, applications and overlays." The decision stands as the record of what the owner chose
+  and what ships, but it is an open compliance conflict awaiting an owner decision, not an approved
+  or compliant posture; see the 2026-10-07 addendum in
+  `docs/handoffs/riot-api-discovery-report.md`.
 - **aramgg:** build the UI on the existing feeds now, and relabel the source as
   aramgg.com. aramgg API ingest (data.dtodo.cn, needs a key) and the
   twice-daily (10:00 / 22:00 UTC) cron come in a follow-up PR. Until then, no

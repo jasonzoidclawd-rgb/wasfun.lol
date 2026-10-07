@@ -5,7 +5,8 @@ source wins when two disagree is set in `CLAUDE.md` ("Source of Truth"):
 executable code, generated state and tests outrank owner decisions, which
 outrank canonical contracts, which outrank dated handoffs, which outrank
 plans, research and reviews. A filename ("current", "ready", "baseline") grants
-no authority.
+no authority. External platform rules (Riot developer policies) sit outside
+this ladder and cannot be waived by any of these sources (see `CLAUDE.md`).
 
 ## Lifecycle vocabulary
 
@@ -27,22 +28,22 @@ or `docs/pipeline` must be added to the table below
 | --- | --- | --- | --- |
 | `docs/design/2026-09-27-prototype-baseline-red-team.md` | CURRENT STANDING CONTRACT | Canonical website product/UI baseline | Owner-adopted 2026-09-27; production UI is not the spec. |
 | `docs/design/2026-09-27-aramgg-adapter-interface.md` | DRAFT / FUTURE PLAN | Internal ARAMGG adapter seam | Client/lane code now exists (`scripts/aramgg_client.py`) but refuses until a contract is confirmed in code. |
-| `docs/plans/2026-09-27-broadcast-redesign.md` | CURRENT STANDING CONTRACT | Owner product decisions of 2026-09-27 | Includes the decision that augment WR/PR may render on public pages. |
-| `docs/pipeline/lane-contract.md` | CURRENT STANDING CONTRACT | `scripts/update-data.sh` lane contract | Header says active. |
-| `docs/operations/cdragon-patch-pipeline.md` | CURRENT STANDING CONTRACT | CDragon patch / hotfix / PBE pipeline | Describes the implemented pipeline; verify against workflows and scripts. |
-| `docs/handoffs/current-github-context.md` | CURRENT OPERATIONAL HANDOFF | Dated GitHub refs and PR state | Context only; re-derived 2026-10-05; verify against git before merge/release decisions. |
-| `docs/handoffs/overlay-current-state.md` | CURRENT OPERATIONAL HANDOFF | Overlay findings | Context only; re-derived from code 2026-10-05; verify before acting. |
-| `docs/handoffs/2026-09-27-aramgg-ingest.md` | CURRENT OPERATIONAL HANDOFF | ARAMGG ingest blockers | Branch/PR status lines are dated 2026-09-27; draft PR #77 edits this file. |
+| `docs/plans/2026-09-27-broadcast-redesign.md` | CURRENT STANDING CONTRACT | Owner product decisions of 2026-09-27 | Includes the decision that augment WR/PR may render on public pages; that conflicts with Riot developer policy (open owner decision, conflict note 2026-10-07). |
+| `docs/pipeline/lane-contract.md` | CURRENT STANDING CONTRACT | `scripts/update-data.sh` lane contract | Header says active. Owns lane semantics (failure/promotion policy); pipeline mechanics live in `docs/operations/cdragon-patch-pipeline.md`. |
+| `docs/operations/cdragon-patch-pipeline.md` | CURRENT STANDING CONTRACT | CDragon patch / hotfix / PBE pipeline | Describes the implemented pipeline; verify against workflows and scripts. Owns CDragon/PBE pipeline mechanics; lane semantics live in `docs/pipeline/lane-contract.md`. |
+| `docs/handoffs/current-github-context.md` | CURRENT OPERATIONAL HANDOFF | Dated GitHub refs and PR state | Context only; re-derived 2026-10-07 at 5d3ea58; verify against git before merge/release decisions. |
+| `docs/handoffs/overlay-current-state.md` | CURRENT OPERATIONAL HANDOFF | Overlay findings | Context only; re-derived 2026-10-07 at 5d3ea58; verify before acting. |
+| `docs/handoffs/2026-09-27-aramgg-ingest.md` | CURRENT OPERATIONAL HANDOFF | ARAMGG ingest blockers | Branch/stack lines are stale (dated 2026-09-27); the live draft is PR #77. |
 | `docs/plans/2026-09-27-brand-migration.md` | CURRENT OPERATIONAL HANDOFF | Brand migration ledger | Surviving technical ids are allowlisted in `src/lib/__tests__/brand-identity.test.ts`. |
-| `docs/plans/riot-api-bigquery-discovery.md` | DRAFT / FUTURE PLAN | Future Riot API / BigQuery discovery | Compliance boundaries stand; its ban on public augment WR pages is superseded (owner decision 2026-09-27). |
+| `docs/plans/riot-api-bigquery-discovery.md` | DRAFT / FUTURE PLAN | Future Riot API / BigQuery discovery | Compliance boundaries stand; its ban on public augment WR pages matches Riot policy, and the 2026-09-27 owner decision conflicts with it (open owner decision). Match-V5-first premise stale for Mayhem; holds DRAFT KIWI-scout direction. |
 | `docs/plans/2026-07-02-full-riot-locale-coverage.md` | DRAFT / FUTURE PLAN | All-Data-Dragon-locales expansion | Gated, not started (demand gate addendum 2026-07-06). |
 | `docs/plans/2026-07-02-overlay-member-datapack.md` | DRAFT / FUTURE PLAN | Entitlement-gated overlay data pack | Not implemented. |
-| `docs/plans/2026-07-02-item-build-damage-moat.md` | DRAFT / FUTURE PLAN | Champion x augment x item outcome data | Not implemented; compliance boundaries in the Riot discovery plan. |
-| `docs/plans/windows-client-acceleration-plan.md` | DRAFT / FUTURE PLAN | Windows overlay acceleration plan | Plan only; the related handoffs are research. Its "no public augment win-rate pages" line is superseded by the 2026-09-27 owner decision. |
+| `docs/plans/2026-07-02-item-build-damage-moat.md` | DRAFT / FUTURE PLAN | Champion x augment x item outcome data | Not implemented; compliance boundaries in the Riot discovery plan. Match-V5 discovery step stale (Mayhem matches are private in Match-V5). |
+| `docs/plans/windows-client-acceleration-plan.md` | DRAFT / FUTURE PLAN | Windows overlay acceleration plan | Plan only; the related handoffs are research. Its "no public augment win-rate pages" line matches Riot policy; the 2026-09-27 owner decision conflicts with it (open owner decision). |
 | `docs/plans/001-three-card-picker.md` | HISTORICAL RECORD | 2026-06-01 three-card picker MVP plan | Executed long ago; `/pick` exists. Not a task list. |
-| `docs/handoffs/riot-api-discovery-report.md` | RESEARCH / EVIDENCE ONLY | Riot API / BigQuery discovery findings, 2026-07-01 | Evidence, not instruction. Its "no public augment win-rate pages" line is superseded by the 2026-09-27 owner decision. |
-| `docs/handoffs/aramgg-client-windows-reference.md` | RESEARCH / EVIDENCE ONLY | Third-party aramgg_client reference study, 2026-07-01 | Evidence about an external repo at a pinned tree SHA. Its "no public augment win-rate pages" line is superseded by the 2026-09-27 owner decision. |
-| `docs/handoffs/bigquery-private-calibration-schema.md` | RESEARCH / EVIDENCE ONLY | Private BigQuery table boundaries, 2026-07-02 | Its "no public win-rate product" wording predates the 2026-09-27 owner decision. |
+| `docs/handoffs/riot-api-discovery-report.md` | RESEARCH / EVIDENCE ONLY | Riot API / BigQuery discovery findings, 2026-07-01; 2026-10-07 addendum: Riot policy, Match-V5, CDragon KIWI evidence | Evidence, not instruction. Its "no public augment win-rate pages" line matches Riot policy; the 2026-09-27 owner decision conflicts with it (open owner decision). |
+| `docs/handoffs/aramgg-client-windows-reference.md` | RESEARCH / EVIDENCE ONLY | Third-party aramgg_client reference study, 2026-07-01 | Evidence about an external repo at a pinned tree SHA. Its "no public augment win-rate pages" line matches Riot policy; the 2026-09-27 owner decision conflicts with it (open owner decision). |
+| `docs/handoffs/bigquery-private-calibration-schema.md` | RESEARCH / EVIDENCE ONLY | Private BigQuery table boundaries, 2026-07-02 | Its "no public win-rate product" wording matches Riot policy; the 2026-09-27 owner decision conflicts with it (open owner decision). |
 | `docs/handoffs/windows-lcu-readonly-foundation-design.md` | RESEARCH / EVIDENCE ONLY | Windows LCU read-only foundation design, 2026-07-01 | Design input; overlay work is compliance-sensitive. |
 | `docs/handoffs/windows-ocr-fixture-policy.md` | RESEARCH / EVIDENCE ONLY | Windows OCR fixture policy, 2026-07-01 | Design input. |
 | `docs/handoffs/windows-packaging-distribution.md` | RESEARCH / EVIDENCE ONLY | Windows packaging policy, 2026-07-01/02 | Design input; verify against `windows-overlay.yml`. |
@@ -66,7 +67,7 @@ or `docs/pipeline` must be added to the table below
 | `docs/handoffs/m4-codex.md` | HISTORICAL RECORD | M4 milestone handoff, 2026-06-17 | Milestone log. |
 | `docs/handoffs/m5-codex.md` | HISTORICAL RECORD | M5 milestone handoff, 2026-06-17 | Milestone log. |
 | `docs/plans/patch-26.12-scoring-engine-rebuild-plan-prompt.md` | HISTORICAL RECORD | 26.12 rebuild plan prompt | Ledger of tags `26.12-phase0/1/3-complete`; no phase2 tag. |
-| `docs/plans/collector-bigquery-private-calibration.md` | HISTORICAL RECORD | 2026-07-02 private calibration plan | Its no-public-augment-WR-pages premise is superseded (owner decision 2026-09-27). |
+| `docs/plans/collector-bigquery-private-calibration.md` | HISTORICAL RECORD | 2026-07-02 private calibration plan | Its no-public-augment-WR-pages premise matches Riot policy; the 2026-09-27 owner decision conflicts with it (open owner decision). |
 | `docs/patch-26-12-engine-impact.md` | SUPERSEDED | 26.12 pre-live engine impact study, 2026-05-30 | 26.12 is long live. Listed here although outside the five governed directories. |
 
 ## Outside the table
@@ -74,4 +75,5 @@ or `docs/pipeline` must be added to the table below
 - `docs/reviews/**` — dated review records. `docs/reviews/2026-10-05-aramgg-model-c-clean/` is hash-bound evidence: never edit it.
 - `docs/research/**` — RESEARCH / EVIDENCE ONLY.
 - `docs/superpowers/**` and the other top-level `docs/*.md` — RESEARCH or HISTORICAL RECORD.
+- `GAME_MECHANICS.md` (repo root) — RESEARCH / EVIDENCE ONLY: dated mechanics evidence; code encodes what the engine relies on.
 - `prototype/*.html` — superseded June 2026 prototypes; the canonical baseline is `docs/design/2026-09-27-prototype-baseline-red-team.md`.

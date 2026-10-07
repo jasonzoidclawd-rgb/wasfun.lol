@@ -17,6 +17,11 @@ Highest wins; a lower level never overrides a higher one:
 4. Dated operational handoffs verified against the current repo
 5. Plans, research, reviews, historical handoffs
 
+External platform rules (Riot developer policies, API terms) sit outside this
+ladder: no code, owner decision or contract waives them. Re-check policy
+before compliance-sensitive work; on a conflict, record it and escalate to the
+owner.
+
 Production is not the spec (a canonical design can be ahead of it). A filename
 ("current", "ready", "baseline") grants no authority. Docs lifecycle index:
 `docs/README.md`.
@@ -52,6 +57,14 @@ so a checked-in snapshot only drifts.
   placeholders (`src/lib/plans/flags.ts`); their fate is an owner decision.
 - Device auth: server implemented (`src/app/api/device/`); overlay client half
   not wired.
+- Live structural truth = Riot client data via CommunityDragon `latest` (a
+  community extraction, not a Riot API); `pbe` is advisory preview only, never
+  scoring, pool rules or availability (Riot's API documents no PBE route).
+  Mayhem (queue 2400) is private in Match-V5 per Riot DevRel: don't build on
+  it (`src/lib/riot`, `scripts/riot` are unwired discovery tools).
+- Mayhem membership is inferred (`kiwi_*` stringtable keys +
+  `cherry-augments.json`); the explicit `augment-lists.json` KIWI roster is not
+  consumed.
 
 ## Contracts
 
@@ -70,9 +83,12 @@ so a checked-in snapshot only drifts.
   via `requireActiveEntitlement`) < internal (`data/internal/`, calibration/
   model/telemetry). Enforced by `export_public_catalog.py` +
   `public-data-boundary.test.ts`; see AGENTS.md "Data Ladder & Anti-Scraping".
-  Augment win/pick rates across all champions render on public pages
-  (owner decision 2026-09-27) via `src/lib/augments/broadcast-stats.ts`,
-  never in `public/data/`; synergy stays member-gated.
+  Augment win/pick rates across all champions render on public pages (owner
+  decision 2026-09-27) via `src/lib/augments/broadcast-stats.ts`, never in
+  `public/data/`; synergy stays member-gated. OPEN CONFLICT: Riot's developer
+  policy bars displaying augment win rates on any website, app or overlay; add
+  no new augment win-rate surface until the owner resolves it
+  (`docs/handoffs/riot-api-discovery-report.md`).
 - Localization is data architecture: language-agnostic slugs/ids, per-locale
   display fields resolved through `src/lib/i18n/localized-name.ts`. Raw
   `.name`/`.description` renders and hardcoded `en_US` in shared paths are
@@ -84,8 +100,12 @@ so a checked-in snapshot only drifts.
   `docs/design/2026-09-27-prototype-baseline-red-team.md`; production UI is
   not a substitute source of truth. Champion Overview drift is additionally
   pinned by `src/lib/__tests__/champion-overview-prototype.test.ts`.
+- Mechanics are patch-scoped evidence (`GAME_MECHANICS.md`); model new Mayhem
+  systems only from stable Riot client ids/config, never from leaks or prose.
 - Overlay work is compliance-sensitive: no game automation, hidden-information
-  access, or client injection without explicit review.
+  access or client injection without explicit review; local client access is
+  read-only, visible-information only (no write LCU calls, input simulation,
+  memory reads); Riot does not support the LCU for third parties.
 
 ## Verification
 
@@ -142,8 +162,10 @@ with `scripts/verify_kill_switch.py --expect off` against a build.
   verify against git before trusting
 - `docs/handoffs/overlay-current-state.md` — dated overlay operational
   handoff (auth, entitlement, collector, packaging); verify against code
-- `docs/plans/riot-api-bigquery-discovery.md` — draft future plan, not current
-  authority
+- `docs/plans/riot-api-bigquery-discovery.md` — draft; Match-V5-first premise
+  stale for Mayhem; holds the DRAFT KIWI-scout direction
+- `docs/handoffs/riot-api-discovery-report.md` — Riot policy / Match-V5 /
+  CDragon KIWI evidence (2026-10-07)
 - `docs/reviews/2026-07-02-architecture-review.md` — dated 2026-07-02
   findings; re-verify
 - `docs/plans/patch-26.12-scoring-engine-rebuild-plan-prompt.md` — historical

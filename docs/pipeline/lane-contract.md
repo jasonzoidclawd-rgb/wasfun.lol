@@ -75,10 +75,23 @@ CommunityDragon's `champion-summary.json` includes derived champion variants
 identified by Riot's own back-reference fields (`relatedPrimeContentId` /
 `relatedPrimeItemId`), not by an id threshold, and are skipped structurally.
 
-A missing bin for a *prime* champion is a structured skip. If base-stat coverage
-across prime champions falls below `CHAMPION_BIN_COVERAGE_FLOOR` (95%), the lane
-fails — a path-scheme change or partial CDragon publish must not silently
-promote a gutted roster.
+A missing bin for a *prime* champion is a structured skip. A champion observed
+before keeps its last trusted base stats (carried forward, so the diff is empty
+rather than a false "stat removed"); a never-observed champion is bootstrapped
+without base stats. The guard is `CHAMPION_BIN_RETENTION_CEILING = 0.05`
+(`scripts/cdragon_patch_pipeline.py`): if more than 5% of prime champions would be
+carried forward this run, the lane fails with a "base-stat acquisition collapse"
+error — a path-scheme change or partial CDragon publish must not silently
+promote a stale roster under a new patch label. Bootstrapped champions are not
+counted, and derived variants are excluded from the prime count.
+
+## PBE cadence
+
+`pbe-preview (13)` also runs outside `update-data.sh`:
+`.github/workflows/update-pbe-preview.yml` polls PBE every six hours (cron
+`0 */6 * * *`). Pipeline mechanics (snapshots, promotion, isolation, export)
+are owned by `docs/operations/cdragon-patch-pipeline.md`; this document owns
+lane semantics (failure and promotion policy).
 
 ## Observability
 
