@@ -139,3 +139,35 @@ export function estimateVolume(
 }
 
 export { median };
+
+export interface PairGamesVolume {
+  status: "lower-bound";
+  games: number;
+  /** champions whose published pair games gave a bound */
+  champions: number;
+  note: string;
+}
+
+/**
+ * The volume behind a provider that publishes no history but does publish
+ * champion+augment pair game counts (ARAMGG). Every pair game is a game of that
+ * champion, so a champion's largest pair count bounds its games from below, and
+ * that bound over its pick rate bounds the total. Each champion's ratio is at
+ * most the true total, so their median is too: a LOWER BOUND, like the history
+ * estimate, never an assumption.
+ */
+export function volumeFromPairGames(
+  champions: { pickRate: number | null; augments: { games?: number | null }[] }[],
+): PairGamesVolume | null {
+  const ratios = champions.flatMap((c) => {
+    const most = Math.max(0, ...c.augments.map((a) => (typeof a.games === "number" && a.games > 0 ? a.games : 0)));
+    return most > 0 && (c.pickRate ?? 0) > 0 ? [most / ((c.pickRate as number) / 100)] : [];
+  });
+  if (ratios.length < MIN_CHAMPIONS_PER_PAIR) return null; // not the whole field
+  return {
+    status: "lower-bound",
+    games: median(ratios),
+    champions: ratios.length,
+    note: "from the provider's published champion+augment pair games (no snapshot history)",
+  };
+}

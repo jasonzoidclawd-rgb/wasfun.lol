@@ -44,6 +44,8 @@ export interface ChampionAugmentRow {
   appearanceRate: number; // percent
   /** percent; null when the provider publishes no champion win rate for the row */
   winRate: number | null;
+  /** the pair's game count, when the provider publishes one (ARAMGG) */
+  games?: number | null;
 }
 
 export interface ItemRow {

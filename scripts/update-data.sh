@@ -409,6 +409,11 @@ run_stats_v3() {
 }
 run_lane statistics-v3 optional run_stats_v3
 
+step "18b/19 champion catalog  ←  the promoted statistics provider"
+# Owner decision 2026-10-07 (full switch): once ARAMGG's feeds are promoted the
+# champion catalog and meta.json follow them as a whole; no-op on arammayhem feeds.
+python3 scripts/champion_catalog_provider.py
+
 step "19/19 export bounded public catalogs + patch/PBE presentation projections"
 python3 scripts/export_public_catalog.py
 

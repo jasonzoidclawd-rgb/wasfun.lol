@@ -24,7 +24,7 @@ from aramgg_normalize import AramggNormalizer
 PROBE_CREDITS = 3
 
 
-def probe(client, normalizer: AramggNormalizer, identity_ctx) -> dict:
+def probe(client, normalizer: AramggNormalizer, identity_ctx, now=None) -> dict:
     """Fetch the four documented resources once and normalize one champion."""
     out: dict = {"endpoints": {}}
     version = client.fetch_version_payload()
@@ -43,7 +43,7 @@ def probe(client, normalizer: AramggNormalizer, identity_ctx) -> dict:
     # the full augment list and one champion, through the unchanged mapping
     summary = normalizer.index_summary(index, glob)
     batch = normalizer.normalize(version, glob, normalizer.restrict_index(index, first), {first: detail})
-    validate_normalized_batch(batch, CONFIRMED_CONTRACT)
+    validate_normalized_batch(batch, CONFIRMED_CONTRACT, now=now)
     obs = batch.observation
     keys = [g for g in batch.global_augments if g.source_key]
     by_key = sum(1 for g in keys if g.source_key in identity_ctx.known_ids

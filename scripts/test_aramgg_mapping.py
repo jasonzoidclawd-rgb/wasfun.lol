@@ -802,7 +802,7 @@ class Probe(unittest.TestCase):
         import probe_aramgg
         payloads = Payloads(champions=ROSTER[:5], augments=CATALOG[:30])
         client = FakeClient(payloads)
-        out = probe_aramgg.probe(client, AramggNormalizer(), IDENTITY)
+        out = probe_aramgg.probe(client, AramggNormalizer(), IDENTITY, now=NOW)
         self.assertEqual(client.calls, ["version", "global", "index", f"detail:{ROSTER[0]['id']}"])
         self.assertEqual((out["patch"], out["sourcePatch"], out["dataVersion"]), ("26.19", "16.19", "16.19.1"))
         self.assertEqual((out["dataDate"], out["observedAt"]), ("2026-09-26", None))
