@@ -49,8 +49,10 @@ so a checked-in snapshot only drifts.
   refresh falls back to the arammayhem.com scrape (whole feeds, never mixed);
   after that the legacy lane never replaces ARAMGG feeds. arammayhem retires after
   two clean ARAMGG patches and the Data Dragon roster/price swap (owner decision 17B).
-  Champion tiers, roster and `meta.json` still come from the arammayhem.com scrape
-  (`statistics.source`). The ARAMGG rights reading (`rights.basis`) is the owner's
+  Once ARAMGG is promoted, step 18b (`scripts/champion_catalog_provider.py`) switches
+  the whole champion catalog (WR, PR, tier 1-5 → S+..C, rank), augment `win_rate`
+  and `meta.json` to it (owner decision 2026-10-07, full switch); grades then use a
+  pair-games volume lower bound. The roster still comes from the arammayhem scrape. The ARAMGG rights reading (`rights.basis`) is the owner's
   accepted-risk interpretation, not a licence: no raw or bulk ARAMGG data, no API
   resale through membership. Model C (`scripts/aramgg_present.py`) is offline
   tooling, not a provider.
