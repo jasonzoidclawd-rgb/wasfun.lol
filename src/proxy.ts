@@ -3,6 +3,8 @@ import createIntlMiddleware from "next-intl/middleware";
 import { type NextRequest, NextResponse } from "next/server";
 import { collapseDuplicateLocalePrefix, routing } from "./i18n/routing";
 import { SITE_URL } from "./lib/site";
+import { readsSession } from "./lib/auth/session-pages";
+import { withDeadline } from "./lib/supabase/deadline";
 
 const intlMiddleware = createIntlMiddleware(routing);
 const canonicalSite = new URL(SITE_URL);
@@ -48,9 +50,14 @@ export default async function proxy(request: NextRequest) {
     : intlMiddleware(request);
   const response = intlResponse ?? NextResponse.next({ request });
 
-  // Refresh session so server components can read the current user.
-  // Skip when Supabase env vars are not yet configured (dev without .env.local).
-  if (process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
+  // Refresh the session only where the server render reads it, and never for
+  // longer than the auth deadline (a paused Supabase otherwise holds the page
+  // ~25 s). Skip when Supabase env vars are not configured (dev without .env.local).
+  if (
+    readsSession(request.nextUrl.pathname) &&
+    process.env.NEXT_PUBLIC_SUPABASE_URL &&
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+  ) {
     const supabase = createServerClient(
       process.env.NEXT_PUBLIC_SUPABASE_URL,
       process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
@@ -67,7 +74,7 @@ export default async function proxy(request: NextRequest) {
         },
       },
     );
-    await supabase.auth.getUser();
+    await withDeadline(supabase.auth.getUser(), null);
   }
 
   return response;
