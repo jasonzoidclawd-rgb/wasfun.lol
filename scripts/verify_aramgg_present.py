@@ -1462,8 +1462,7 @@ class Verifier:
         workflow, script = git("show", "HEAD:.github/workflows/update-data.yml"), git("show", "HEAD:scripts/update-data.sh")
         command = "python3 scripts/fetch_aramgg_stats.py"
         if "ARAMGG_DATA_API_KEY: ${{ secrets.ARAMGG_DATA_API_KEY }}" not in workflow or "run: ./scripts/update-data.sh" not in workflow \
-                or not re.search(r"(?m)^\s*schedule:", workflow) \
-                or not re.search(re.escape(command) + r"(?: --resume)? \|\| aramgg=\$\?", script):
+                or not re.search(r"(?m)^\s*schedule:", workflow) or f"{command} || aramgg=$?" not in script:
             problems.append("the scheduled lane is not wired as this check expects (update-data.yml key → update-data.sh → fetch_aramgg_stats.py)")
         lane = {}
         try:
