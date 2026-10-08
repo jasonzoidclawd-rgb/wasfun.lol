@@ -13,6 +13,7 @@ import { RegisterServiceWorker } from "@/components/ui/RegisterServiceWorker";
 import { ConsentManager } from "@/components/ads/ConsentManager";
 import { AnalyticsRuntime } from "@/components/analytics/AnalyticsRuntime";
 import { Footer } from "@/components/ui/Footer";
+import { Analytics } from "@vercel/analytics/next";
 import "@/styles/globals.css";
 
 // Latin UI fonts (Broadcast): Barlow Condensed for display type, Barlow for
@@ -189,6 +190,7 @@ export default async function LocaleLayout({
               privacyLink: tm("privacyLink"),
             }}
           />
+          <Analytics />
         </NextIntlClientProvider>
       </body>
     </html>

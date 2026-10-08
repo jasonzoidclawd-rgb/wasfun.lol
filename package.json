@@ -22,6 +22,7 @@
   "dependencies": {
     "@supabase/ssr": "^0.10.3",
     "@supabase/supabase-js": "^2.105.4",
+    "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "2.0.0",
     "aws4fetch": "^1.0.20",
     "next": "^16.2.4",
