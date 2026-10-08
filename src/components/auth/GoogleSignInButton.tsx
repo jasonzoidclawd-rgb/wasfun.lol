@@ -120,9 +120,11 @@ export function GoogleSignInButton({
 
   return (
     <div className="inline-flex flex-col items-center gap-2">
+      {/* ~100KB of third-party script: wait for browser idle after load so it
+          never competes with the page's own resources on a phone. */}
       <Script
         src={GOOGLE_IDENTITY_SCRIPT_SRC}
-        strategy="afterInteractive"
+        strategy="lazyOnload"
         onLoad={() => setScriptReady(true)}
         onError={() => setMessage(t("signIn.unavailable"))}
       />

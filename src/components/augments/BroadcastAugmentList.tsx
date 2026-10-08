@@ -205,7 +205,7 @@ export function BroadcastAugmentList({
               ? t("metaNoStats")
               : [r.type ? t(`type_${r.type}`) : null, kitText(r.kit) || t("anyChampion")].filter(Boolean).join(" · ");
           return (
-            <div key={r.slug} className="border-b border-[var(--color-border-row)]">
+            <div key={r.slug} className="aug-row border-b border-[var(--color-border-row)]">
               <button
                 type="button"
                 aria-expanded={isOpen}
