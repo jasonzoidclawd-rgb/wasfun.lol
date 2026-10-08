@@ -65,8 +65,6 @@ export const LEGACY_MAYHEM_NAMES: Record<string, string> = {
   MAYHEM_OVERLAY_WINDOWS_SHA256: "env: example only",
   MAYHEM_OVERLAY_MAC_SHA256: "env: example only",
   MAYHEM_API_BASE: "env: overlay dev override",
-  MAYHEM_TELEMETRY_ENDPOINT: "env: overlay runtime",
-  MAYHEM_DEVICE_TOKEN: "env: overlay runtime",
   MAYHEM_TAG_STYLES: "game-mode constant, not brand",
   MAYHEM_START: "game-mode constant, not brand",
   MAYHEM_END: "game-mode constant, not brand",

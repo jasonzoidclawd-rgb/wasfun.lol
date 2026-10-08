@@ -2,12 +2,13 @@ use std::collections::{BTreeMap, HashSet, VecDeque};
 use std::path::PathBuf;
 use std::sync::{
     atomic::{AtomicBool, Ordering},
-    Mutex,
+    Arc, Mutex,
 };
 
 use serde::{Deserialize, Serialize};
 use tauri::State;
 
+use crate::device_auth::DeviceAuthState;
 use crate::lcu::{
     discover_lcu_credentials, normalize_gameflow_phase, LeagueClientCredentials,
 };
@@ -581,7 +582,10 @@ pub async fn confirm_contributor_round_selection(
 }
 
 #[tauri::command]
-pub async fn collector_tick(state: State<'_, CollectorState>) -> Result<CollectorStatus, String> {
+pub async fn collector_tick(
+    state: State<'_, CollectorState>,
+    device_auth: State<'_, Arc<DeviceAuthState>>,
+) -> Result<CollectorStatus, String> {
     let consented = state
         .settings
         .lock()
@@ -614,13 +618,10 @@ pub async fn collector_tick(state: State<'_, CollectorState>) -> Result<Collecto
             settings.policy()
         };
         if !policy.paused && phase != GameflowPhase::InProgress {
-            if let (Ok(endpoint), Ok(token)) = (
-                std::env::var("MAYHEM_TELEMETRY_ENDPOINT"),
-                std::env::var("MAYHEM_DEVICE_TOKEN"),
-            ) {
+            if let Some((endpoint, token)) = device_auth.telemetry_upload() {
                 state
                     .queue
-                    .upload_due(&endpoint, &token, chrono::Utc::now().timestamp())
+                    .upload_due(endpoint.as_str(), &token, chrono::Utc::now().timestamp())
                     .await?;
             }
         }

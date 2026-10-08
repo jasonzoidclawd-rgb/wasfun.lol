@@ -1,6 +1,6 @@
 # Overlay Current State
 
-**Status:** CURRENT OPERATIONAL HANDOFF · **Scope:** overlay focus/consent, auth, entitlement, collector, member coach, packaging · **Verified at:** 2026-10-05 against origin/main 86527dc
+**Status:** CURRENT OPERATIONAL HANDOFF · **Scope:** overlay focus/consent, auth, entitlement, collector, member coach, packaging · **Verified at:** 2026-10-05 against origin/main 86527dc; Auth section updated 2026-10-08
 
 Context only; it grants no permission to change runtime behavior without a task. Re-derive from code before acting. Tauri 2 app in `overlay/`; the Tauri `identifier` stays `com.mayhem-oracle.overlay` (`overlay/src-tauri/tauri.conf.json`). `MAYHEM_*` env names are legacy config names.
 
@@ -24,10 +24,13 @@ Device-code flow, **server half implemented**:
 - Signed-in `POST /api/device/link` (`src/app/api/device/link/route.ts`) links it; the account UI is `src/components/membership/AccountClient.tsx`. Returns 401 without a session.
 - `POST /api/device/token` (`src/app/api/device/token/route.ts`) answers 202 `pending` until linked, then returns the token. Schema: `supabase/migrations/20260820_device_token_exchange.sql`. Code expiry/hash details: `src/lib/api/telemetry.ts` and its deps (`src/lib/api/telemetry-deps.ts`).
 
-**Overlay client half is NOT wired.** Nothing in `overlay/src` or `overlay/src-tauri/src` calls `/api/device/code` or `/api/device/token`, and no device token is stored. Evidence:
+**Overlay client half** (wired 2026-10-08, ported from `2c1e497` on the unmerged `feat/overlay-device-auth-live`):
 
-- Telemetry upload reads hand-set env vars `MAYHEM_TELEMETRY_ENDPOINT` and `MAYHEM_DEVICE_TOKEN` (`overlay/src-tauri/src/collector.rs`) and sends `bearer_auth` (`overlay/src-tauri/src/upload_queue.rs`). Without both, upload is silently skipped.
-- The member coach calls `GET /api/overlay/bootstrap` and `POST /api/overlay/game-session` with no `Authorization` header (`overlay/src-tauri/src/member.rs`), so the server's cookie-less request surfaces as unauthenticated. `MAYHEM_API_BASE` only selects the host (default `https://wasfun.lol`).
+- `overlay/src-tauri/src/device_auth.rs` requests a code (`/api/device/code`), polls `/api/device/token`, and keeps the token in the OS secure store (`keyring`: macOS Keychain, Windows Credential Manager; service `lol.wasfun.overlay`). The webview sees only the pairing code and a linked/unlinked flag.
+- The link window (`overlay/src/auth/DeviceLinkWindow.tsx`, label `device-link`, own least-privilege capability `overlay/src-tauri/capabilities/device-link.json`) opens from the collector controls window.
+- `member.rs` sends `Authorization: Bearer <deviceToken>` on bootstrap and game-session, and wipes the credential only on the server's `device-token-invalid` 401.
+- Telemetry upload uses the same token and `{MAYHEM_API_BASE}/api/telemetry/upload`; the hand-set `MAYHEM_TELEMETRY_ENDPOINT` / `MAYHEM_DEVICE_TOKEN` env path is gone. An unlinked collector keeps its batches queued.
+- Production Supabase (checked 2026-10-08) already has `device_codes.pending_device_token`, though its migration tracker lists only the first three migrations.
 - Tauri/Rust `reqwest` shares no browser cookies; do not try to fix this with cookies.
 
 ## Entitlement
@@ -61,8 +64,5 @@ Overlay work is compliance-sensitive: no game automation, hidden-information acc
 
 ## Next steps (future, not started)
 
-1. Overlay device-code client: request a code, show it, poll `/api/device/token`.
-   Prior art: unmerged remote branch `feat/overlay-device-auth-live` (last commit 2026-08-28, far behind `main`, no open PR) has `2c1e497 feat(overlay): device-link authorization for the member path`; evaluate it before re-implementing.
-2. Secure device-token storage in the desktop app (replacing hand-set `MAYHEM_DEVICE_TOKEN`).
-3. Send `Authorization: Bearer <deviceToken>` on bootstrap, game-session and telemetry upload; retire the env-var path.
-4. Signing + release pipeline (signed installers, release workflow, updater decision) and any macOS CI. Related drafts: #65, #46, #37, #35 (see `docs/handoffs/current-github-context.md`).
+1. Telemetry wire format: the collector gzips `{schemaVersion, matches}`, but `/api/telemetry/upload` runs `JSON.parse` on the raw body and requires a bare array, so every upload is rejected (400). No batch has ever been stored (production `telemetry_batches` count 0 on 2026-10-08).
+2. Signing + release pipeline (signed installers, release workflow, updater decision) and any macOS CI. Related drafts: #65, #46, #37, #35 (see `docs/handoffs/current-github-context.md`).
