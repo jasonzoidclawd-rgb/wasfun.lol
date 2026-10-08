@@ -13,7 +13,6 @@ import { RegisterServiceWorker } from "@/components/ui/RegisterServiceWorker";
 import { ConsentManager } from "@/components/ads/ConsentManager";
 import { AnalyticsRuntime } from "@/components/analytics/AnalyticsRuntime";
 import { Footer } from "@/components/ui/Footer";
-import { SpeedInsights } from "@vercel/speed-insights/next";
 import "@/styles/globals.css";
 
 // Latin UI fonts (Broadcast): Barlow Condensed for display type, Barlow for
@@ -181,9 +180,6 @@ export default async function LocaleLayout({
           <Footer />
           <MobileTabBar />
           <AnalyticsRuntime />
-          {/* Cookieless real-user Core Web Vitals (Vercel Speed Insights); the
-              script is served by Vercel at /_vercel/speed-insights. */}
-          <SpeedInsights />
           <ConsentManager
             copy={{
               title: tm("consentTitle"),

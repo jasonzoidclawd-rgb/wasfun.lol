@@ -21,12 +21,16 @@ type GoogleSignInButtonProps = {
   next: string;
   label: string;
   size?: "large" | "medium";
+  /** Load Google's ~100KB script at browser idle: for pages where signing in
+   * is secondary, not where the button is the page's main action. */
+  deferScript?: boolean;
 };
 
 export function GoogleSignInButton({
   next,
   label,
   size = "large",
+  deferScript = false,
 }: GoogleSignInButtonProps) {
   const t = useTranslations("auth");
   const router = useRouter();
@@ -120,11 +124,9 @@ export function GoogleSignInButton({
 
   return (
     <div className="inline-flex flex-col items-center gap-2">
-      {/* ~100KB of third-party script: wait for browser idle after load so it
-          never competes with the page's own resources on a phone. */}
       <Script
         src={GOOGLE_IDENTITY_SCRIPT_SRC}
-        strategy="lazyOnload"
+        strategy={deferScript ? "lazyOnload" : "afterInteractive"}
         onLoad={() => setScriptReady(true)}
         onError={() => setMessage(t("signIn.unavailable"))}
       />
