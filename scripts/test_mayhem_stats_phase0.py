@@ -102,6 +102,16 @@ class BuildPageTests(unittest.TestCase):
         with self.assertRaises(ParseError):
             parse_build_page(fixture("build-yasuo.html").replace("Appearance rate:", "Seen:", 1))
 
+    def test_rarity_columns_headed_by_h3_augment_titles(self):
+        # 2026-10-08: the provider's column headings became
+        # <h3 ...>Prismatic Augments</h3> (markup copied from the live page).
+        page = fixture("build-yasuo.html")
+        for rarity, label in (("prismatic", "Prismatic"), ("gold", "Gold"), ("silver", "Silver")):
+            attrs = f'class="border-b border-border/30 px-4 py-3 text-sm font-semibold text-rarity-{rarity}" data-astro-cid-kaiunzud'
+            page = page.replace(f"<div {attrs}>{label}</div>", f"<h3 {attrs}>{label} Augments</h3>", 1)
+        self.assertNotIn(">Prismatic</div>", page)
+        self.assertEqual(parse_build_page(page)["augments"], self.page["augments"])
+
 
 class WinRateSemanticsTests(unittest.TestCase):
     PAGES = {"yasuo": {"augments": [{"sourceSlug": "a", "winRate": 55.0}, {"sourceSlug": "b", "winRate": 51.0}]}}
