@@ -182,6 +182,7 @@ export function PoolConstructionSection({
                       next={signInNextPath}
                       label={gateCopy.signIn}
                       size="medium"
+                      deferScript
                     />
                   ) : (
                     <Link

@@ -19,13 +19,14 @@ import "@/styles/globals.css";
 // body text, Inter only for the pre-v3 tier badges. CJK locales fall through to
 // the platform CJK stack defined in globals.css (PingFang / JhengHei / Noto
 // Sans CJK), so we don't ship CJK webfonts.
-// inter-latin.woff2 is an unsubsetted 352KB file (vs ~22KB per Barlow weight)
-// for a font used only on small tier-rank badges — not worth its own eager
-// preload on every page; `swap` still shows text immediately from the
-// fallback while it loads. TODO: re-subset to the two weights .tier-label/
-// .tier-mini actually use (600, 700).
+// inter-latin.woff2 is subset to Latin-1 plus common punctuation, with the
+// wght axis cut to the two weights .tier-label/.tier-mini use (600-700) and
+// opsz pinned at 14 (the badges render at 11-12px), so it is ~24KB instead
+// of the 352KB full variable font. Still not preloaded: `swap` shows the
+// badge text from the fallback while it loads.
 const inter = localFont({
   src: "../../../public/fonts/inter-latin.woff2",
+  weight: "600 700",
   display: "swap",
   variable: "--font-inter",
   preload: false,

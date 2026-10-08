@@ -295,6 +295,14 @@ body:has([data-pick-screen]) .google-auto-placed { display: none !important; }
 .aug-icon.is-retired > .tile { opacity: .5; }
 .aug-icon.is-retired > .initials { color: var(--color-text-muted); }
 }
+/* Augment list rows (~200 on /augments, each icon an endlessly animated ring):
+   rows off screen skip style, layout and paint until scrolled near. The clip
+   margin keeps the icons' glow and the focus ring from being cut at the row
+   edge by the paint containment this implies. Placeholder heights are the
+   measured average row (the tag line wraps on phones), so the scrollbar barely
+   moves as rows render. */
+.aug-row { content-visibility: auto; contain-intrinsic-size: auto 72px; overflow-clip-margin: 24px; }
+@media (min-width: 48rem) { .aug-row { contain-intrinsic-size: auto 61px; } }
 @keyframes aug-spin { to { transform: rotate(1turn); } }
 @keyframes aug-sheen { 0%, 55% { transform: translateX(-140%) skewX(-20deg); } 82%, 100% { transform: translateX(180%) skewX(-20deg); } }
 @media (prefers-reduced-motion: reduce) {

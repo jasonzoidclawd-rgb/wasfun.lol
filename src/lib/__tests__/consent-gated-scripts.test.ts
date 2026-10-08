@@ -1,0 +1,69 @@
+import { execFileSync } from "node:child_process";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { beforeEach, describe, expect, test, vi } from "vitest";
+
+/**
+ * Third-party scripts added for page speed must not widen what loads without
+ * consent or delay a page's main action: Speed Insights renders only behind
+ * the analytics consent decision, and the Google sign-in script is deferred
+ * only where signing in is secondary.
+ */
+const consent = vi.hoisted(() => ({ value: null as "granted" | "denied" | null }));
+
+vi.mock("@/lib/ads/useAdConsent", () => ({ useAdConsent: () => consent.value }));
+vi.mock("@vercel/speed-insights/next", () => ({
+  SpeedInsights: () => createElement("i", { "data-speed-insights": "" }),
+}));
+vi.mock("next/script", () => ({
+  default: ({ strategy }: { strategy: string }) => createElement("i", { "data-script-strategy": strategy }),
+}));
+vi.mock("next-intl", () => ({
+  useLocale: () => "en",
+  useTranslations: () => (k: string) => k,
+}));
+vi.mock("@/i18n/navigation", () => ({
+  usePathname: () => "/",
+  useRouter: () => ({ push: () => {}, refresh: () => {} }),
+}));
+vi.mock("@/lib/supabase/client", () => ({ createClient: () => ({}) }));
+
+import { AnalyticsRuntime } from "@/components/analytics/AnalyticsRuntime";
+import { GoogleSignInButton } from "@/components/auth/GoogleSignInButton";
+
+describe("Speed Insights consent gate", () => {
+  beforeEach(() => {
+    consent.value = null;
+  });
+
+  test.each([null, "denied"] as const)("does not load with consent %s", (value) => {
+    consent.value = value;
+    expect(renderToStaticMarkup(createElement(AnalyticsRuntime))).not.toContain("data-speed-insights");
+  });
+
+  test("loads after granted consent", () => {
+    consent.value = "granted";
+    expect(renderToStaticMarkup(createElement(AnalyticsRuntime))).toContain("data-speed-insights");
+  });
+
+  test("is mounted nowhere else", () => {
+    const importers = execFileSync("git", ["grep", "-l", "@vercel/speed-insights", "--", "src"], { encoding: "utf8" })
+      .trim()
+      .split("\n")
+      .filter((f) => !f.includes("__tests__"));
+    expect(importers).toEqual(["src/components/analytics/AnalyticsRuntime.tsx"]);
+  });
+});
+
+describe("Google sign-in script timing", () => {
+  const render = (deferScript?: boolean) =>
+    renderToStaticMarkup(createElement(GoogleSignInButton, { next: "/account", label: "Sign in", deferScript }));
+
+  test("loads right after hydration where sign-in is the page's main action", () => {
+    expect(render()).toContain('data-script-strategy="afterInteractive"');
+  });
+
+  test("waits for browser idle where the caller defers it", () => {
+    expect(render(true)).toContain('data-script-strategy="lazyOnload"');
+  });
+});

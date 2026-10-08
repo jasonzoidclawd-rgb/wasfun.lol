@@ -1,5 +1,6 @@
 "use client";
 
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { useLocale } from "next-intl";
 import { usePathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
@@ -150,5 +151,7 @@ export function AnalyticsRuntime() {
     };
   }, [consent]);
 
-  return null;
+  // Real-user Core Web Vitals (Vercel Speed Insights) sit behind the same
+  // consent decision as every other analytics provider.
+  return consent === "granted" ? <SpeedInsights /> : null;
 }
