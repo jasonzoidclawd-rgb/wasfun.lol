@@ -371,7 +371,10 @@ run_stats_v3() {
   # scrape (whole feeds from one provider, never mixed row by row) and the
   # run records the "aramgg" lane as degraded.
   local aramgg=0
-  python3 scripts/fetch_aramgg_stats.py || aramgg=$?
+  # --resume: per-champion payloads already archived for this release (CI keeps
+  # .aramgg-raw-archive/ between runs) are not paid for again. Without it every
+  # run that failed after the fetch spent ~175 of the 200 daily credits anew.
+  python3 scripts/fetch_aramgg_stats.py --resume || aramgg=$?
   local acquire="python3 scripts/scrape_mayhem_stats.py"
   local promoted_aramgg=0
   grep -Eq '"provider": *"aramgg"' "$DATA_DIR/augment-stats-feed.json" "$DATA_DIR/champion-build-feed.json" 2>/dev/null \

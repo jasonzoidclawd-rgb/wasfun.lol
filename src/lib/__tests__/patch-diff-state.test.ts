@@ -153,11 +153,19 @@ describe("patch diff state: published wire contract", () => {
   });
 
   test("prose-only history entries are never published as verified zero", () => {
-    // Historical cards only ever had Riot's article metadata — no snapshot
-    // pair was ever compared for them, so none may claim a measured count.
+    // A history card is measured only when an archived snapshot pair covers its
+    // whole patch: the patch that was current keeps its count after the next
+    // one opens (scripts/patch_event_projection.py). Every other history card
+    // only ever had Riot's article metadata, so it may claim no count at all.
     const [, ...history] = readPublicPatchNotes().patches;
     for (const patch of history) {
+      if (patch.structuredDiff === "available") {
+        const listed = patch.sections.reduce((n, section) => n + section.changes.length, 0);
+        expect(patch.summary?.totalChanges, `${patch.version} count must match its listed changes`).toBe(listed);
+        continue;
+      }
       expect(patchChangeState(patch), patch.version).toBe("unavailable");
+      expect(patch.sections, patch.version).toEqual([]);
     }
   });
 });

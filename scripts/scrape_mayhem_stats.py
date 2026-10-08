@@ -219,8 +219,11 @@ def parse_build_augments(page: str) -> list[dict]:
     page = _strip_noise(page)
     section = _section(page, "Best Augments for", ("Augment Combos for", "Build &amp; Augments", "Build & Augments"))
     rows: list[dict] = []
-    # Each rarity column opens with a header div coloured by rarity.
-    heads = list(re.finditer(r'text-rarity-(prismatic|gold|silver)"[^>]*>(Prismatic|Gold|Silver)</div>', section))
+    # Each rarity column opens with a heading coloured by rarity: "Prismatic" in
+    # a <div> until 2026-10, "Prismatic Augments" in an <h3> since. Row names
+    # carry the same colour class, so the heading text must be the rarity word.
+    heads = list(re.finditer(
+        r'text-rarity-(prismatic|gold|silver)"[^>]*>(Prismatic|Gold|Silver)(?: Augments)?</(?:div|h3)>', section))
     if not heads:
         raise ParseError("no rarity columns in the augment section")
     for k, head in enumerate(heads):
