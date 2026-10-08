@@ -6,11 +6,15 @@ import {
 import { buildOverlayAugmentLookup, matchAugmentName } from "./scoring/offer-lookup";
 import {
   advanceOcrSelection,
+  completeRound,
   isCompleteThreeCardOffer,
+  isNewOfferScreen,
   matchAugmentFrame,
+  pendingRound,
+  shopLikelyOpen,
   shouldClearOcrStateForGameflow,
-  shouldEndAugmentSelectionForLevel,
   shouldRunOcrForGameflow,
+  type AugmentRound,
 } from "./augmentSelection";
 import {
   CollectorOverlayController,
@@ -65,6 +69,7 @@ interface LivePlayerData {
   is_dead: boolean;
   game_time: number;
   game_mode: string;
+  item_ids: string[];
 }
 
 interface LcuGameflowState {
@@ -134,10 +139,6 @@ interface OverlayData {
 
 type Phase = "idle" | "client_found" | "in_game" | "augment_selection";
 
-// ─── Constants ───
-
-const AUGMENT_LEVELS = [3, 7, 11, 15];
-
 async function loadJson<T>(path: string): Promise<T> {
   const response = await fetch(new URL(path, window.location.origin));
   if (!response.ok) {
@@ -156,7 +157,13 @@ function App() {
   const [matchedCards, setMatchedCards] = useState<MatchedCard[]>([]);
   const [, setOcrActive] = useState(false);
   const phaseRef = useRef<Phase>("idle");
-  const lastAugmentLevelRef = useRef(0);
+  // Rounds picked this game. A ref for the poll loop, state for rendering.
+  const roundsCompletedRef = useRef(0);
+  const [roundsCompleted, setRoundsCompleted] = useState(0);
+  // The round on screen while OCR runs, and that screen's last full offer.
+  const ocrRoundRef = useRef<AugmentRound | null>(null);
+  const lastOfferRef = useRef<string[]>([]);
+  const lastDeadAtRef = useRef<number | null>(null);
   const ocrTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const ocrActiveRef = useRef(false);
   const ocrRunIdRef = useRef(0);
@@ -451,17 +458,25 @@ function App() {
     );
   }, [overlayData]);
 
-  // Current round
-  const currentRound = (() => {
-    if (!playerData) return null;
-    const level = playerData.level;
-    for (let i = AUGMENT_LEVELS.length - 1; i >= 0; i--) {
-      if (level >= AUGMENT_LEVELS[i]) {
-        return { round: i + 1, level: AUGMENT_LEVELS[i] };
-      }
-    }
-    return null;
-  })();
+  // The round whose screen comes next (null once every unlocked round is picked).
+  const selectionRound = playerData ? pendingRound(playerData.level, roundsCompleted) : null;
+  const currentRound = useMemo(
+    () => (selectionRound ? { round: selectionRound } : null),
+    [selectionRound],
+  );
+
+  const markRoundComplete = useCallback((round: number) => {
+    roundsCompletedRef.current = completeRound(roundsCompletedRef.current, round);
+    setRoundsCompleted(roundsCompletedRef.current);
+  }, []);
+
+  const resetRounds = useCallback(() => {
+    roundsCompletedRef.current = 0;
+    setRoundsCompleted(0);
+    ocrRoundRef.current = null;
+    lastOfferRef.current = [];
+    lastDeadAtRef.current = null;
+  }, []);
 
   const decisionResult = useMemo((): DecisionResult | null => {
     if (
@@ -477,11 +492,11 @@ function App() {
     return runLocalInference(
       {
         championSlug: decisionData.champion.slug,
-        round: currentRound.round as 1 | 2 | 3 | 4,
+        round: currentRound.round,
         screenRarity,
         mode,
         ownedAugmentSlugs: pickedAugments,
-        currentItemIds: [],
+        currentItemIds: playerData?.item_ids ?? [],
         plannedItemIds: [],
         offeredAugmentSlugs: matchedCards.map((card) => card.augment.slug),
         rerollsRemaining: 1,
@@ -498,6 +513,7 @@ function App() {
     memberSnapshot,
     mode,
     pickedAugments,
+    playerData,
   ]);
 
   const stopOcr = useCallback(() => {
@@ -517,7 +533,7 @@ function App() {
     ocrSelectionCompletedRef.current = true;
     setPlayerData(null);
     setChampionSlug(null);
-    lastAugmentLevelRef.current = 0;
+    resetRounds();
     setPickedAugments([]);
     setMatchedCards([]);
     lastGameTimeRef.current = null;
@@ -526,7 +542,7 @@ function App() {
     setCoachOpen(false);
     stopOcr();
     updatePhase(nextPhase);
-  }, [stopOcr, updatePhase]);
+  }, [resetRounds, stopOcr, updatePhase]);
 
   // OCR detection
   const runOcr = useCallback(async (runId: number) => {
@@ -559,20 +575,26 @@ function App() {
       ocrHasSeenCardsRef.current = nextSelection.hasSeenCards;
       ocrEmptyPassesRef.current = nextSelection.emptyPasses;
       setMatchedCards(matched);
+      if (isCompleteThreeCardOffer(matched) && playerData) {
+        const offered = matched.map((card) => card.augment.slug);
+        // A wholly new set right after a pick is the next queued screen.
+        if (ocrRoundRef.current !== null && isNewOfferScreen(lastOfferRef.current, offered)) {
+          markRoundComplete(ocrRoundRef.current);
+          ocrRoundRef.current = pendingRound(playerData.level, roundsCompletedRef.current);
+        }
+        lastOfferRef.current = offered;
+      }
+      const round = ocrRoundRef.current;
       if (
         collectorCaptureEnabled &&
         isCompleteThreeCardOffer(matched) &&
-        playerData
+        round !== null
       ) {
-        const round = AUGMENT_LEVELS.reduce(
-          (current, level, index) => (playerData.level >= level ? index + 1 : current),
-          0,
-        );
         const offeredAugmentSlugs = matched
           .map((card) => card.augment.slug)
           .sort();
         const roundKey = `${round}:${offeredAugmentSlugs.join(",")}`;
-        if (round > 0 && roundKey !== lastRecordedRoundRef.current) {
+        if (roundKey !== lastRecordedRoundRef.current) {
           lastRecordedRoundRef.current = roundKey;
           void invoke("record_contributor_round", {
             round,
@@ -583,6 +605,8 @@ function App() {
       }
 
       if (nextSelection.shouldStop) {
+        // The cards were seen and are gone: this round was picked.
+        if (ocrRoundRef.current !== null) markRoundComplete(ocrRoundRef.current);
         ocrSelectionCompletedRef.current = true;
         updatePhase("in_game");
         stopOcr();
@@ -594,7 +618,15 @@ function App() {
         setMatchedCards([]);
       }
     }
-  }, [collectorCaptureEnabled, nameLookup, ocrKnownNames, playerData, stopOcr, updatePhase]);
+  }, [
+    collectorCaptureEnabled,
+    markRoundComplete,
+    nameLookup,
+    ocrKnownNames,
+    playerData,
+    stopOcr,
+    updatePhase,
+  ]);
 
   useEffect(() => {
     runOcrRef.current = runOcr;
@@ -672,7 +704,7 @@ function App() {
         const lastGameTime = lastGameTimeRef.current;
         if (lastGameTime !== null && data.game_time + 5 < lastGameTime) {
           ocrSelectionCompletedRef.current = true;
-          lastAugmentLevelRef.current = 0;
+          resetRounds();
           setPickedAugments([]);
           setMatchedCards([]);
           lastRecordedRoundRef.current = "";
@@ -684,43 +716,33 @@ function App() {
         if (slug !== championSlug) {
           ocrSelectionCompletedRef.current = true;
           setChampionSlug(slug);
-          lastAugmentLevelRef.current = 0;
+          resetRounds();
           setPickedAugments([]);
           stopOcr();
         }
+        if (data.is_dead) lastDeadAtRef.current = data.game_time;
 
-        const augmentLevel = [...AUGMENT_LEVELS]
-          .reverse()
-          .find((threshold) =>
-            data.level >= threshold && threshold > lastAugmentLevelRef.current
-          );
+        // A screen is owed while an unlocked round is unpicked; look for it
+        // only while the shop can be open.
+        const round = pendingRound(data.level, roundsCompletedRef.current);
+        const screenPossible = round !== null && shopLikelyOpen({
+          isDead: data.is_dead,
+          gameTime: data.game_time,
+          lastDeadAt: lastDeadAtRef.current,
+        });
 
-        const shouldShowSelection = augmentLevel !== undefined;
-
-        if (shouldShowSelection) {
+        if (screenPossible) {
           ocrSelectionCompletedRef.current = false;
-          lastAugmentLevelRef.current = augmentLevel;
           updatePhase("augment_selection");
-          if (leagueIsFocused) startOcr();
-        } else if (phaseRef.current === "augment_selection") {
-          if (ocrSelectionCompletedRef.current) {
-            updatePhase("in_game");
-            stopOcr();
-            return;
-          }
-
-          const doneSelecting = shouldEndAugmentSelectionForLevel({
-            playerLevel: data.level,
-            lastAugmentLevel: lastAugmentLevelRef.current,
-          });
-          if (doneSelecting) {
-            ocrSelectionCompletedRef.current = true;
-            updatePhase("in_game");
-            stopOcr();
-          } else if (leagueIsFocused) {
+          if (leagueIsFocused) {
+            if (!ocrActiveRef.current) {
+              ocrRoundRef.current = round;
+              lastOfferRef.current = [];
+            }
             startOcr();
           }
         } else {
+          if (phaseRef.current === "augment_selection") stopOcr();
           updatePhase("in_game");
         }
         return;
@@ -745,6 +767,7 @@ function App() {
     clearGameOnlyState,
     collectorEnabled,
     leagueFocused,
+    resetRounds,
     startOcr,
     stopOcr,
     updatePhase,
@@ -779,9 +802,10 @@ function App() {
         confirmPickedAugment(current, offered, regionIndex),
       );
       const selectedAugmentSlug = offered[regionIndex];
-      if (selectedAugmentSlug && currentRound) {
+      const round = ocrRoundRef.current ?? currentRound?.round;
+      if (selectedAugmentSlug && round) {
         void invoke("confirm_contributor_round_selection", {
-          round: currentRound.round,
+          round,
           selectedAugmentSlug,
         });
       }

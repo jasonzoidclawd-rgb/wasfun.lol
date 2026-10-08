@@ -25,6 +25,30 @@ pub struct LivePlayerData {
     pub is_dead: bool,
     pub game_time: f64,
     pub game_mode: String,
+    /// The player's own inventory, in slot order.
+    pub item_ids: Vec<String>,
+}
+
+/// Item ids from the player's own Live Client `playerlist` entry, in slot
+/// order, as strings to match the scoring engine's item ids. The player can
+/// see their own inventory, so this is no hidden information.
+fn own_item_ids(player: &serde_json::Value) -> Vec<String> {
+    let mut items: Vec<(u64, u64)> = player
+        .get("items")
+        .and_then(|v| v.as_array())
+        .map(|items| {
+            items
+                .iter()
+                .filter_map(|item| {
+                    let id = item.get("itemID")?.as_u64()?;
+                    let slot = item.get("slot").and_then(|v| v.as_u64()).unwrap_or(u64::MAX);
+                    Some((slot, id))
+                })
+                .collect()
+        })
+        .unwrap_or_default();
+    items.sort();
+    items.into_iter().map(|(_, id)| id.to_string()).collect()
 }
 
 // ─── Tauri Commands ─────────────────────────────────────────────────────────
@@ -136,6 +160,7 @@ async fn get_live_player_data() -> Option<LivePlayerData> {
                 .to_string()
         });
     let is_dead = me.get("isDead").and_then(|v| v.as_bool()).unwrap_or(false);
+    let item_ids = own_item_ids(me);
 
     // Get game data for time and mode
     let game_data: serde_json::Value = client
@@ -164,7 +189,33 @@ async fn get_live_player_data() -> Option<LivePlayerData> {
         is_dead,
         game_time,
         game_mode,
+        item_ids,
     })
+}
+
+#[cfg(test)]
+mod live_player_tests {
+    use super::own_item_ids;
+    use serde_json::json;
+
+    #[test]
+    fn own_items_come_back_in_slot_order_as_string_ids() {
+        // Shape from Riot's documented Live Client playerlist entry.
+        let player = json!({
+            "items": [
+                { "itemID": 3031, "slot": 2, "displayName": "Infinity Edge" },
+                { "itemID": 3006, "slot": 0, "displayName": "Berserker's Greaves" },
+                { "itemID": 3340, "slot": 6, "displayName": "Stealth Ward" }
+            ]
+        });
+        assert_eq!(own_item_ids(&player), vec!["3006", "3031", "3340"]);
+    }
+
+    #[test]
+    fn a_player_without_an_items_array_has_no_items() {
+        assert!(own_item_ids(&json!({ "championName": "Ezreal" })).is_empty());
+        assert!(own_item_ids(&json!({ "items": [{ "slot": 0 }] })).is_empty());
+    }
 }
 
 // ─── OCR Types ──────────────────────────────────────────────────────────────

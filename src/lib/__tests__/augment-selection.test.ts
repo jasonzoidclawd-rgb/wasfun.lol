@@ -5,10 +5,13 @@ import {
   isCompleteThreeCardOffer,
   matchAugment,
   matchAugmentFrame,
+  completeRound,
+  isNewOfferScreen,
+  pendingRound,
+  shopLikelyOpen,
   shouldClearOcrStateForGameflow,
-  shouldEndAugmentSelectionForLevel,
   shouldRunOcrForGameflow,
-  shouldStartAugmentSelection,
+  unlockedRounds,
 } from "../../../overlay/src/augmentSelection";
 import type { PoolAugment } from "../../../overlay/src/scoring";
 
@@ -27,26 +30,49 @@ function augment(slug: string, name: string, name_zh_TW: string): PoolAugment {
 }
 
 describe("overlay augment selection matching", () => {
-  test("starts any newly reached augment threshold without requiring death state", () => {
-    expect(shouldStartAugmentSelection({ augmentLevel: 3 })).toBe(true);
-    expect(shouldStartAugmentSelection({ augmentLevel: 7 })).toBe(true);
-    expect(shouldStartAugmentSelection({ augmentLevel: 11 })).toBe(true);
-    expect(shouldStartAugmentSelection({ augmentLevel: 15 })).toBe(true);
+  // ARAM: Mayhem (wiki): a screen unlocks at levels 3, 7, 11 and 15, appears
+  // only once the shop is open (dead, or back on the spawn platform), and
+  // several unlocked screens are offered one after another, in order.
+  test("each augment level threshold unlocks one round", () => {
+    expect(unlockedRounds(2)).toBe(0);
+    expect(unlockedRounds(3)).toBe(1);
+    expect(unlockedRounds(8)).toBe(2);
+    expect(unlockedRounds(11)).toBe(3);
+    expect(unlockedRounds(18)).toBe(4);
   });
 
-  test("does not start when no new augment threshold was reached", () => {
-    expect(shouldStartAugmentSelection({ augmentLevel: undefined })).toBe(false);
+  test("an unlocked round stays pending after the player levels past its threshold", () => {
+    // Reached 7 while alive, levelled to 9 before dying: round 2 is still owed.
+    expect(pendingRound(9, 1)).toBe(2);
+    expect(pendingRound(9, 2)).toBeNull();
   });
 
-  test("keeps level 7 selection active until the player advances past level 7", () => {
-    expect(shouldEndAugmentSelectionForLevel({
-      playerLevel: 7,
-      lastAugmentLevel: 7,
-    })).toBe(false);
-    expect(shouldEndAugmentSelectionForLevel({
-      playerLevel: 8,
-      lastAugmentLevel: 7,
-    })).toBe(true);
+  test("queued rounds are offered in order, not labelled by the current level", () => {
+    // Reached 11 and 15 before dying: the first screen is round 3, then round 4.
+    expect(pendingRound(15, 2)).toBe(3);
+    expect(pendingRound(15, completeRound(2, 3))).toBe(4);
+    expect(pendingRound(15, completeRound(completeRound(2, 3), 4))).toBeNull();
+  });
+
+  test("completing a round twice counts it once", () => {
+    // A confirmed pick and the screen closing both report the same round.
+    expect(completeRound(completeRound(1, 2), 2)).toBe(2);
+    expect(completeRound(3, 2)).toBe(3);
+  });
+
+  test("a frame sharing no card with the last offer is the next queued screen, not a reroll", () => {
+    const first = ["a", "b", "c"];
+    expect(isNewOfferScreen(first, ["a", "b", "x"])).toBe(false); // one card rerolled
+    expect(isNewOfferScreen(first, ["x", "y", "z"])).toBe(true);
+    expect(isNewOfferScreen([], ["x", "y", "z"])).toBe(false);
+  });
+
+  test("looks for a pending screen only while the shop can be open", () => {
+    expect(shopLikelyOpen({ isDead: false, gameTime: 20, lastDeadAt: null })).toBe(true); // game start
+    expect(shopLikelyOpen({ isDead: true, gameTime: 400, lastDeadAt: 400 })).toBe(true);
+    expect(shopLikelyOpen({ isDead: false, gameTime: 420, lastDeadAt: 400 })).toBe(true); // just respawned
+    expect(shopLikelyOpen({ isDead: false, gameTime: 500, lastDeadAt: 400 })).toBe(false); // out fighting
+    expect(shopLikelyOpen({ isDead: false, gameTime: 500, lastDeadAt: null })).toBe(false);
   });
 
   test("ends selection only after raw card text disappears for two consecutive OCR passes", () => {

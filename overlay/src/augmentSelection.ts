@@ -15,22 +15,68 @@ export interface GameflowCaptureGate {
   liveCaptureAllowed: boolean;
 }
 
-export function shouldStartAugmentSelection({
-  augmentLevel,
-}: {
-  augmentLevel: number | undefined;
-}): boolean {
-  return augmentLevel !== undefined;
+export type AugmentRound = 1 | 2 | 3 | 4;
+
+/** Levels that unlock a selection screen, one per round. */
+export const AUGMENT_LEVELS = [3, 7, 11, 15] as const;
+
+/** Rounds unlocked at this level: one per threshold reached. */
+export function unlockedRounds(level: number): number {
+  return AUGMENT_LEVELS.filter((threshold) => level >= threshold).length;
 }
 
-export function shouldEndAugmentSelectionForLevel({
-  playerLevel,
-  lastAugmentLevel,
+/**
+ * The round whose screen comes next, or null when every unlocked round has
+ * been picked. In ARAM: Mayhem a screen unlocked while the shop is closed
+ * waits until the champion is dead or back on the spawn platform, and several
+ * unlocked screens are offered one after another in order (wiki). So the round
+ * follows the picks already made, not the current level, and stays pending
+ * after the player levels past its threshold.
+ */
+export function pendingRound(level: number, roundsCompleted: number): AugmentRound | null {
+  return roundsCompleted < unlockedRounds(level) ? ((roundsCompleted + 1) as AugmentRound) : null;
+}
+
+/**
+ * Record that `round` was picked. Idempotent: a confirmed pick and the screen
+ * closing can both report the same round.
+ */
+export function completeRound(roundsCompleted: number, round: number): number {
+  return Math.max(roundsCompleted, round);
+}
+
+/**
+ * True when a full offer shares no card with the previous one. A reroll swaps
+ * one card at a time, so a wholly different set is the next queued screen
+ * shown straight after a pick (inferred).
+ */
+export function isNewOfferScreen(previous: readonly string[], next: readonly string[]): boolean {
+  if (previous.length === 0 || next.length === 0) return false;
+  return !next.some((slug) => previous.includes(slug));
+}
+
+/** Seconds after a respawn, or after game start, that the shop stays reachable (inferred). */
+export const SHOP_WINDOW_SECONDS = 30;
+export const GAME_START_SHOP_SECONDS = 90;
+
+/**
+ * Whether a pending screen can be on screen now: the shop opens while the
+ * champion is dead and on the spawn platform after a respawn or at game
+ * start. The Live Client API gives no position, so the platform is
+ * approximated by a short window after respawn and after game start. OCR runs
+ * only then, not for the whole time a round waits.
+ */
+export function shopLikelyOpen({
+  isDead,
+  gameTime,
+  lastDeadAt,
 }: {
-  playerLevel: number;
-  lastAugmentLevel: number;
+  isDead: boolean;
+  gameTime: number;
+  lastDeadAt: number | null;
 }): boolean {
-  return lastAugmentLevel > 0 && playerLevel > lastAugmentLevel;
+  if (isDead || gameTime <= GAME_START_SHOP_SECONDS) return true;
+  return lastDeadAt !== null && gameTime - lastDeadAt <= SHOP_WINDOW_SECONDS;
 }
 
 export function advanceOcrSelection(
