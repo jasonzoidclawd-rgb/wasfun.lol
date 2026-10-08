@@ -2,8 +2,8 @@
   "schema_version": 1,
   "branch": "latest",
   "lane": "live",
-  "current_open_cycle": "26.19",
-  "observed_at": "2026-10-06T02:10:23.792554Z",
+  "current_open_cycle": "26.20",
+  "observed_at": "2026-10-08T22:29:46.567497Z",
   "status": "fresh",
   "comparisons": [
     {
@@ -149,6 +149,30 @@
       "base_version": "16.19.8230722+branch.releases-16-19.content.release",
       "target_branch": "latest",
       "target_version": "16.19.8230722+branch.releases-16-19.content.release"
+    },
+    {
+      "entity_type": "augment",
+      "source_patch_label": "26.20",
+      "base_branch": "latest",
+      "base_version": "16.19.8230722+branch.releases-16-19.content.release",
+      "target_branch": "latest",
+      "target_version": "16.20.8248524+branch.releases-16-20.content.release"
+    },
+    {
+      "entity_type": "champion",
+      "source_patch_label": "26.20",
+      "base_branch": "latest",
+      "base_version": "16.19.8230722+branch.releases-16-19.content.release",
+      "target_branch": "latest",
+      "target_version": "16.20.8248524+branch.releases-16-20.content.release"
+    },
+    {
+      "entity_type": "item",
+      "source_patch_label": "26.20",
+      "base_branch": "latest",
+      "base_version": "16.19.8230722+branch.releases-16-19.content.release",
+      "target_branch": "latest",
+      "target_version": "16.20.8248524+branch.releases-16-20.content.release"
     }
   ],
   "events": [
@@ -10467,6 +10491,600 @@
         "base_version": "16.18.8175716+branch.releases-16-18.content.release",
         "target_branch": "latest",
         "target_version": "16.19.8217343+branch.releases-16-19.content.release"
+      }
+    },
+    {
+      "entity_type": "augment",
+      "canonical_id": "ARAM_Juiced",
+      "slug": "juiced",
+      "names": {
+        "en": "Juiced",
+        "ja": "パワーアップ",
+        "ko": "도취",
+        "zh-CN": "注魔",
+        "zh-TW": "強化攻擊"
+      },
+      "branch": "latest",
+      "lane": "live",
+      "change_kind": "text",
+      "fields_changed": [
+        "tooltip"
+      ],
+      "before": {
+        "tooltip": "<OnHit> %i:OnHit% On-Hit</OnHit> consume <scaleMana>@Calc_Mana_Cost@ Mana</scaleMana> to deal <magicDamage>@Calc_Damage@ magic damage</magicDamage>, this damage can <crit>Critically Strike</crit>.<br><br><rules>Damage Dealt: @f1.0@<br>Mana Consumed: @f2.0@</rules>"
+      },
+      "after": {
+        "tooltip": "<OnHit> %i:OnHit% On-Hit</OnHit> deal <magicDamage>@Calc_Damage@ magic damage</magicDamage>, this damage can <crit>Critically Strike</crit>.<br><br><rules>Damage Dealt: @f1.0@</rules>"
+      },
+      "detected_at": "2026-10-08T22:29:46.567497Z",
+      "source_patch_label": "26.20",
+      "landed": false,
+      "is_hotfix": false,
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.19.8230722+branch.releases-16-19.content.release",
+        "target_branch": "latest",
+        "target_version": "16.20.8248524+branch.releases-16-20.content.release"
+      }
+    },
+    {
+      "entity_type": "champion",
+      "canonical_id": "22",
+      "slug": "ashe",
+      "names": {
+        "en": "Ashe"
+      },
+      "branch": "latest",
+      "lane": "live",
+      "change_kind": "numeric",
+      "fields_changed": [
+        "base_stats.attackDamagePerLevel"
+      ],
+      "before": {
+        "base_stats.attackDamagePerLevel": 3.5
+      },
+      "after": {
+        "base_stats.attackDamagePerLevel": 3.0
+      },
+      "detected_at": "2026-10-08T22:29:46.567497Z",
+      "source_patch_label": "26.20",
+      "landed": false,
+      "is_hotfix": false,
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.19.8230722+branch.releases-16-19.content.release",
+        "target_branch": "latest",
+        "target_version": "16.20.8248524+branch.releases-16-20.content.release"
+      }
+    },
+    {
+      "entity_type": "champion",
+      "canonical_id": "69",
+      "slug": "cassiopeia",
+      "names": {
+        "en": "Cassiopeia"
+      },
+      "branch": "latest",
+      "lane": "live",
+      "change_kind": "numeric",
+      "fields_changed": [
+        "abilities.W.cooldown_coefficients",
+        "base_stats.health"
+      ],
+      "before": {
+        "abilities.W.cooldown_coefficients": [
+          24.0,
+          22.0,
+          20.0,
+          18.0,
+          16.0,
+          14.0
+        ],
+        "base_stats.health": 630.0
+      },
+      "after": {
+        "abilities.W.cooldown_coefficients": [
+          24.0,
+          22.0,
+          20.0,
+          18.0,
+          16.0,
+          16.0
+        ],
+        "base_stats.health": 610.0
+      },
+      "detected_at": "2026-10-08T22:29:46.567497Z",
+      "source_patch_label": "26.20",
+      "landed": false,
+      "is_hotfix": false,
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.19.8230722+branch.releases-16-19.content.release",
+        "target_branch": "latest",
+        "target_version": "16.20.8248524+branch.releases-16-20.content.release"
+      }
+    },
+    {
+      "entity_type": "champion",
+      "canonical_id": "897",
+      "slug": "ksante",
+      "names": {
+        "en": "K'Sante"
+      },
+      "branch": "latest",
+      "lane": "live",
+      "change_kind": "numeric",
+      "fields_changed": [
+        "abilities.W.cost_coefficients"
+      ],
+      "before": {
+        "abilities.W.cost_coefficients": [
+          40.0,
+          45.0,
+          50.0,
+          55.0,
+          60.0,
+          65.0
+        ]
+      },
+      "after": {
+        "abilities.W.cost_coefficients": [
+          45.0,
+          50.0,
+          55.0,
+          60.0,
+          65.0,
+          70.0
+        ]
+      },
+      "detected_at": "2026-10-08T22:29:46.567497Z",
+      "source_patch_label": "26.20",
+      "landed": false,
+      "is_hotfix": false,
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.19.8230722+branch.releases-16-19.content.release",
+        "target_branch": "latest",
+        "target_version": "16.20.8248524+branch.releases-16-20.content.release"
+      }
+    },
+    {
+      "entity_type": "champion",
+      "canonical_id": "236",
+      "slug": "lucian",
+      "names": {
+        "en": "Lucian"
+      },
+      "branch": "latest",
+      "lane": "live",
+      "change_kind": "numeric",
+      "fields_changed": [
+        "base_stats.attackDamagePerLevel"
+      ],
+      "before": {
+        "base_stats.attackDamagePerLevel": 2.5
+      },
+      "after": {
+        "base_stats.attackDamagePerLevel": 2.9000000953674316
+      },
+      "detected_at": "2026-10-08T22:29:46.567497Z",
+      "source_patch_label": "26.20",
+      "landed": false,
+      "is_hotfix": false,
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.19.8230722+branch.releases-16-19.content.release",
+        "target_branch": "latest",
+        "target_version": "16.20.8248524+branch.releases-16-20.content.release"
+      }
+    },
+    {
+      "entity_type": "champion",
+      "canonical_id": "82",
+      "slug": "mordekaiser",
+      "names": {
+        "en": "Mordekaiser"
+      },
+      "branch": "latest",
+      "lane": "live",
+      "change_kind": "numeric",
+      "fields_changed": [
+        "abilities.R.cooldown_coefficients"
+      ],
+      "before": {
+        "abilities.R.cooldown_coefficients": [
+          140.0,
+          120.0,
+          100.0,
+          90.0,
+          80.0,
+          8.0
+        ]
+      },
+      "after": {
+        "abilities.R.cooldown_coefficients": [
+          120.0,
+          110.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "detected_at": "2026-10-08T22:29:46.567497Z",
+      "source_patch_label": "26.20",
+      "landed": false,
+      "is_hotfix": false,
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.19.8230722+branch.releases-16-19.content.release",
+        "target_branch": "latest",
+        "target_version": "16.20.8248524+branch.releases-16-20.content.release"
+      }
+    },
+    {
+      "entity_type": "champion",
+      "canonical_id": "50",
+      "slug": "swain",
+      "names": {
+        "en": "Swain"
+      },
+      "branch": "latest",
+      "lane": "live",
+      "change_kind": "numeric",
+      "fields_changed": [
+        "abilities.W.cooldown_coefficients",
+        "abilities.W.range",
+        "base_stats.armor",
+        "base_stats.magicResistance"
+      ],
+      "before": {
+        "abilities.W.cooldown_coefficients": [
+          22.0,
+          21.0,
+          20.0,
+          19.0,
+          18.0,
+          18.0
+        ],
+        "abilities.W.range": [
+          5500.0,
+          6000.0,
+          6500.0,
+          7000.0,
+          7500.0,
+          7500.0
+        ],
+        "base_stats.armor": 25.0,
+        "base_stats.magicResistance": 31.0
+      },
+      "after": {
+        "abilities.W.cooldown_coefficients": [
+          20.0,
+          19.0,
+          18.0,
+          17.0,
+          16.0,
+          15.0
+        ],
+        "abilities.W.range": [
+          5500.0,
+          6000.0,
+          6500.0,
+          7000.0,
+          7500.0,
+          8000.0
+        ],
+        "base_stats.armor": 23.0,
+        "base_stats.magicResistance": 34.0
+      },
+      "detected_at": "2026-10-08T22:29:46.567497Z",
+      "source_patch_label": "26.20",
+      "landed": false,
+      "is_hotfix": false,
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.19.8230722+branch.releases-16-19.content.release",
+        "target_branch": "latest",
+        "target_version": "16.20.8248524+branch.releases-16-20.content.release"
+      }
+    },
+    {
+      "entity_type": "champion",
+      "canonical_id": "67",
+      "slug": "vayne",
+      "names": {
+        "en": "Vayne"
+      },
+      "branch": "latest",
+      "lane": "live",
+      "change_kind": "numeric",
+      "fields_changed": [
+        "abilities.Q.cost_coefficients",
+        "base_stats.healthRegen",
+        "base_stats.healthRegenPerLevel"
+      ],
+      "before": {
+        "abilities.Q.cost_coefficients": [
+          46.0,
+          42.0,
+          38.0,
+          34.0,
+          30.0,
+          26.0
+        ],
+        "base_stats.healthRegen": 0.800000011920929,
+        "base_stats.healthRegenPerLevel": 0.10000000149011612
+      },
+      "after": {
+        "abilities.Q.cost_coefficients": [
+          30.0,
+          30.0,
+          30.0,
+          30.0,
+          30.0,
+          30.0
+        ],
+        "base_stats.healthRegen": 1.100000023841858,
+        "base_stats.healthRegenPerLevel": 0.07999999821186066
+      },
+      "detected_at": "2026-10-08T22:29:46.567497Z",
+      "source_patch_label": "26.20",
+      "landed": false,
+      "is_hotfix": false,
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.19.8230722+branch.releases-16-19.content.release",
+        "target_branch": "latest",
+        "target_version": "16.20.8248524+branch.releases-16-20.content.release"
+      }
+    },
+    {
+      "entity_type": "item",
+      "canonical_id": "773102",
+      "slug": "banshee-s-veil",
+      "names": {
+        "en": "Banshee's Veil"
+      },
+      "branch": "latest",
+      "lane": "live",
+      "change_kind": "text",
+      "fields_changed": [
+        "categories"
+      ],
+      "before": {
+        "categories": [
+          "SpellBlock",
+          "HealthRegen",
+          "SpellDamage"
+        ]
+      },
+      "after": {
+        "categories": [
+          "Health",
+          "SpellBlock",
+          "HealthRegen"
+        ]
+      },
+      "detected_at": "2026-10-08T22:29:46.567497Z",
+      "source_patch_label": "26.20",
+      "landed": false,
+      "is_hotfix": false,
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.19.8230722+branch.releases-16-19.content.release",
+        "target_branch": "latest",
+        "target_version": "16.20.8248524+branch.releases-16-20.content.release"
+      }
+    },
+    {
+      "entity_type": "item",
+      "canonical_id": "773064",
+      "slug": "force-of-nature",
+      "names": {
+        "en": "Force of Nature"
+      },
+      "branch": "latest",
+      "lane": "live",
+      "change_kind": "text",
+      "fields_changed": [
+        "description"
+      ],
+      "before": {
+        "description": "<mainText><stats><attention> 76</attention> Magic Resist<br><attention> 8%</attention> Move Speed<br><attention> 20</attention> Health Regen per 5 seconds</stats><br><br><jadeUnique>Steadfast</jadeUnique>: Regenerate an additional <scaleHealth> health</scaleHealth> per 5 seconds.</mainText>"
+      },
+      "after": {
+        "description": "<mainText><stats><attention> 76</attention> Magic Resist<br><attention> 8%</attention> Move Speed<br><attention> 40</attention> Health Regen per 5 seconds</stats><br><br><jadeUnique>Steadfast</jadeUnique>: Regenerate an additional <scaleHealth> health</scaleHealth> per 5 seconds.</mainText>"
+      },
+      "detected_at": "2026-10-08T22:29:46.567497Z",
+      "source_patch_label": "26.20",
+      "landed": false,
+      "is_hotfix": false,
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.19.8230722+branch.releases-16-19.content.release",
+        "target_branch": "latest",
+        "target_version": "16.20.8248524+branch.releases-16-20.content.release"
+      }
+    },
+    {
+      "entity_type": "item",
+      "canonical_id": "223152",
+      "slug": "hextech-rocketbelt",
+      "names": {
+        "en": "Hextech Rocketbelt"
+      },
+      "branch": "latest",
+      "lane": "live",
+      "change_kind": "text",
+      "fields_changed": [
+        "description"
+      ],
+      "before": {
+        "description": "<mainText><stats><attention> 95</attention> Ability Power<br><attention> 400</attention> Health<br><attention> 20</attention> Ability Haste</stats><br><br> <active>Active -</active> <active>Supersonic:</active> Dash in target direction, unleashing an arc of magic missiles that deal damage.</mainText>"
+      },
+      "after": {
+        "description": "<mainText><stats><attention> 95</attention> Ability Power<br><attention> 400</attention> Health<br><attention> 10</attention> Ability Haste</stats><br><br> <active>Active -</active> <active>Supersonic:</active> Dash in target direction, unleashing an arc of magic missiles that deal damage.</mainText>"
+      },
+      "detected_at": "2026-10-08T22:29:46.567497Z",
+      "source_patch_label": "26.20",
+      "landed": false,
+      "is_hotfix": false,
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.19.8230722+branch.releases-16-19.content.release",
+        "target_branch": "latest",
+        "target_version": "16.20.8248524+branch.releases-16-20.content.release"
+      }
+    },
+    {
+      "entity_type": "item",
+      "canonical_id": "3152",
+      "slug": "hextech-rocketbelt",
+      "names": {
+        "en": "Hextech Rocketbelt"
+      },
+      "branch": "latest",
+      "lane": "live",
+      "change_kind": "text",
+      "fields_changed": [
+        "description"
+      ],
+      "before": {
+        "description": "<mainText><stats><attention> 60</attention> Ability Power<br><attention> 350</attention> Health<br><attention> 20</attention> Ability Haste</stats><br><br> <active>Supersonic</active><br>Dash in target direction, unleashing missiles that deal <magicDamage>magic damage</magicDamage>.</mainText>"
+      },
+      "after": {
+        "description": "<mainText><stats><attention> 60</attention> Ability Power<br><attention> 350</attention> Health<br><attention> 10</attention> Ability Haste</stats><br><br> <active>Supersonic</active><br>Dash in target direction, unleashing missiles that deal <magicDamage>magic damage</magicDamage>.</mainText>"
+      },
+      "detected_at": "2026-10-08T22:29:46.567497Z",
+      "source_patch_label": "26.20",
+      "landed": false,
+      "is_hotfix": false,
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.19.8230722+branch.releases-16-19.content.release",
+        "target_branch": "latest",
+        "target_version": "16.20.8248524+branch.releases-16-20.content.release"
+      }
+    },
+    {
+      "entity_type": "item",
+      "canonical_id": "773065",
+      "slug": "spirit-visage",
+      "names": {
+        "en": "Spirit Visage"
+      },
+      "branch": "latest",
+      "lane": "live",
+      "change_kind": "text",
+      "fields_changed": [
+        "description"
+      ],
+      "before": {
+        "description": "<mainText><stats><attention> 400</attention> Health<br><attention> 55</attention> Magic Resist<br><attention> 4</attention> Health Regen per 5 seconds<br><attention> 20%</attention> Cooldown Reduction</stats><br><br><jadeUnique>Lifeforce:</jadeUnique> Increases <healing>self-healing</healing>, <healing>Health Regen</healing>, <lifeSteal>Lifesteal</lifeSteal>, and <lifeSteal>Spell Vamp</lifeSteal> effects by 20%.</mainText>"
+      },
+      "after": {
+        "description": "<mainText><stats><attention> 400</attention> Health<br><attention> 55</attention> Magic Resist<br><attention> 20</attention> Health Regen per 5 seconds<br><attention> 20%</attention> Cooldown Reduction</stats><br><br><jadeUnique>Lifeforce:</jadeUnique> Increases <healing>self-healing</healing>, <healing>Health Regen</healing>, <lifeSteal>Lifesteal</lifeSteal>, and <lifeSteal>Spell Vamp</lifeSteal> effects by 20%.</mainText>"
+      },
+      "detected_at": "2026-10-08T22:29:46.567497Z",
+      "source_patch_label": "26.20",
+      "landed": false,
+      "is_hotfix": false,
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.19.8230722+branch.releases-16-19.content.release",
+        "target_branch": "latest",
+        "target_version": "16.20.8248524+branch.releases-16-20.content.release"
+      }
+    },
+    {
+      "entity_type": "item",
+      "canonical_id": "1222",
+      "slug": "top-lane-quest",
+      "names": {
+        "en": "Top Lane Quest"
+      },
+      "branch": "latest",
+      "lane": "live",
+      "change_kind": "text",
+      "fields_changed": [
+        "description"
+      ],
+      "before": {
+        "description": "<mainText><stats></stats><br><br>Takedown champions, minions, towers, plates, and epic monsters to complete your quest. Earn points much faster in top lane!<br><br><font color = '#00FF00'>Rewards</font><br>• Enhance your Teleport with a large max-health shield on use<br>• Flat bonus experience, more experience from all sources, and increased level cap</mainText>"
+      },
+      "after": {
+        "description": "<mainText><stats></stats><br><br>Takedown champions, minions, towers, plates, and epic monsters to complete your quest. Earn points much faster in top lane!<br><br><font color = '#00FF00'>Rewards</font><br>• Enhance your Teleport with a large max-health shield on use and reduced cooldown<br>• Flat bonus experience, more experience from all sources, and increased level cap</mainText>"
+      },
+      "detected_at": "2026-10-08T22:29:46.567497Z",
+      "source_patch_label": "26.20",
+      "landed": false,
+      "is_hotfix": false,
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.19.8230722+branch.releases-16-19.content.release",
+        "target_branch": "latest",
+        "target_version": "16.20.8248524+branch.releases-16-20.content.release"
+      }
+    },
+    {
+      "entity_type": "item",
+      "canonical_id": "1221",
+      "slug": "top-lane-quest-reward",
+      "names": {
+        "en": "Top Lane Quest Reward"
+      },
+      "branch": "latest",
+      "lane": "live",
+      "change_kind": "text",
+      "fields_changed": [
+        "description"
+      ],
+      "before": {
+        "description": "<mainText><stats></stats><br><br><font color = '#00FF00'>Rewards</font><br>• Enhance your Teleport with a large max-health shield on use<br>• Flat bonus experience, more experience from all sources, and an increased level cap</mainText>"
+      },
+      "after": {
+        "description": "<mainText><stats></stats><br><br><font color = '#00FF00'>Rewards</font><br>• Enhance your Teleport with a  shield for 10s on use and 30s reduced cooldown<br>• Flat bonus experience, more experience from all sources, and an increased level cap</mainText>"
+      },
+      "detected_at": "2026-10-08T22:29:46.567497Z",
+      "source_patch_label": "26.20",
+      "landed": false,
+      "is_hotfix": false,
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.19.8230722+branch.releases-16-19.content.release",
+        "target_branch": "latest",
+        "target_version": "16.20.8248524+branch.releases-16-20.content.release"
+      }
+    },
+    {
+      "entity_type": "item",
+      "canonical_id": "773083",
+      "slug": "warmog-s-armor",
+      "names": {
+        "en": "Warmog's Armor"
+      },
+      "branch": "latest",
+      "lane": "live",
+      "change_kind": "text",
+      "fields_changed": [
+        "description"
+      ],
+      "before": {
+        "description": "<mainText><stats><attention> 920</attention> Health<br><attention> 10</attention> Health Regen per 5 seconds</stats><br><br><jadeUnique>Passive:</jadeUnique> Permanently gain <scaleHealth>3.5 Health</scaleHealth> and <healing>0.1 Health Regen</healing> per 5 sec. per stack. 1 stack is gained per minion or monster kill and 10 stacks are gained per Takedown. Maximum bonuses: <scaleHealth> Health</scaleHealth> and <healing> Health Regen</healing> per 5 seconds.</mainText>"
+      },
+      "after": {
+        "description": "<mainText><stats><attention> 920</attention> Health<br><attention> 30</attention> Health Regen per 5 seconds</stats><br><br><jadeUnique>Passive:</jadeUnique> Permanently gain <scaleHealth>3.5 Health</scaleHealth> and <healing>0.1 Health Regen</healing> per 5 sec. per stack. 1 stack is gained per minion or monster kill and 10 stacks are gained per Takedown. Maximum bonuses: <scaleHealth> Health</scaleHealth> and <healing> Health Regen</healing> per 5 seconds.</mainText>"
+      },
+      "detected_at": "2026-10-08T22:29:46.567497Z",
+      "source_patch_label": "26.20",
+      "landed": false,
+      "is_hotfix": false,
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.19.8230722+branch.releases-16-19.content.release",
+        "target_branch": "latest",
+        "target_version": "16.20.8248524+branch.releases-16-20.content.release"
       }
     }
   ]

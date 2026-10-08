@@ -414,8 +414,14 @@
   "ARAM_Juiced": {
    "profile": "neutral",
    "derived": "neutral",
-   "reviewed": true,
-   "textHash": "0a0ba466805d"
+   "reviewed": false,
+   "textHash": "02415d22a217",
+   "staleReview": {
+    "profile": "neutral",
+    "derived": "neutral",
+    "reviewed": true,
+    "textHash": "0a0ba466805d"
+   }
   },
   "ARAM_LegDay": {
    "profile": "neutral",

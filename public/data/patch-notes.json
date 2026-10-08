@@ -1,12 +1,841 @@
 {
   "schema_version": 3,
-  "patch": "26.19",
+  "patch": "26.20",
   "source": "CommunityDragon snapshot diffs",
   "sourceKind": "cdragon-structured-diff-v1",
   "status": "fresh",
-  "sourceUrl": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-19-notes",
-  "scraped_at": "2026-10-06T02:10:23.792554Z",
+  "sourceUrl": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-20-notes",
+  "scraped_at": "2026-10-08T22:29:46.567497Z",
   "patches": [
+    {
+      "version": "26.20",
+      "title": "League of Legends Patch 26.20 Notes",
+      "released": "2026-10-06",
+      "sourceUrl": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-20-notes",
+      "publishedAt": "2026-10-06T18:00:00.000Z",
+      "authors": [],
+      "intro": "Bee wee woop - it's time for WORLDS! For Summoner's Rift, this is the patch we'll be seeing our year-defining competitive play on. Lock in, because we've got some adjustments to some pro staples like Ambessa & K'Sante, and buffs to weaker champions who might be on the edge of viability like Kennen & Kindred. Rocketbelt is getting another tap to make it a bit worse at just being a purchasable Flash for immobile characters, with some immediate compensation for some core users because this is the patch and it's the only shot we've got. There's quite a bit more, including fun stuff for Mayhem & Classic, so read on for details! Looking for more information on all things League of Legends? Check out our community-run wiki here ! Wrong patch notes? You can find the TFT patch notes here !",
+      "structuredDiff": "available",
+      "sections": [
+        {
+          "id": "augments",
+          "title": "Augments",
+          "changes": [
+            {
+              "subject": {
+                "en": "Juiced",
+                "zh-tw": "強化攻擊",
+                "zh-cn": "注魔",
+                "ja-jp": "パワーアップ",
+                "ko-kr": "도취"
+              },
+              "text": {
+                "en": "tooltip: On-Hit consume Mana to deal magic damage , this damage can Critically Strike . Damage Dealt: Mana Consumed: → On-Hit deal magic damage , this damage can Critically Strike . Damage Dealt:"
+              },
+              "kind": "changed",
+              "detectedAt": "2026-10-08T22:29:46.567497Z",
+              "isHotfix": false,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "augment",
+                  "slug": "juiced",
+                  "name": "Juiced",
+                  "known": true,
+                  "names": {
+                    "zh-tw": "強化攻擊",
+                    "zh-cn": "注魔",
+                    "ja-jp": "パワーアップ",
+                    "ko-kr": "도취"
+                  },
+                  "href": "/augments/juiced"
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [
+                {
+                  "label": "tooltip",
+                  "before": "On-Hit consume Mana to deal magic damage , this damage can Critically Strike . Damage Dealt: Mana Consumed:",
+                  "after": "On-Hit deal magic damage , this damage can Critically Strike . Damage Dealt:"
+                }
+              ],
+              "labels": [
+                "tooltip"
+              ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "champions",
+          "title": "Champions",
+          "changes": [
+            {
+              "subject": {
+                "en": "Ashe",
+                "zh-tw": "Ashe",
+                "zh-cn": "Ashe",
+                "ja-jp": "Ashe",
+                "ko-kr": "Ashe"
+              },
+              "text": {
+                "en": "base_stats.attackDamagePerLevel: 3.5 → 3.0"
+              },
+              "kind": "changed",
+              "detectedAt": "2026-10-08T22:29:46.567497Z",
+              "isHotfix": false,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "champion",
+                  "slug": "ashe",
+                  "name": "Ashe",
+                  "known": true,
+                  "names": {
+                    "zh-tw": "Ashe",
+                    "zh-cn": "Ashe",
+                    "ja-jp": "Ashe",
+                    "ko-kr": "Ashe"
+                  },
+                  "href": "/champions/ashe"
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [
+                {
+                  "label": "base_stats.attackDamagePerLevel",
+                  "before": "3.5",
+                  "after": "3.0"
+                }
+              ],
+              "labels": [
+                "base_stats.attackDamagePerLevel"
+              ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            },
+            {
+              "subject": {
+                "en": "Cassiopeia",
+                "zh-tw": "Cassiopeia",
+                "zh-cn": "Cassiopeia",
+                "ja-jp": "Cassiopeia",
+                "ko-kr": "Cassiopeia"
+              },
+              "text": {
+                "en": "abilities.W.cooldown_coefficients: [24.0, 22.0, 20.0, 18.0, 16.0, 14.0] → [24.0, 22.0, 20.0, 18.0, 16.0, 16.0]; base_stats.health: 630.0 → 610.0"
+              },
+              "kind": "changed",
+              "detectedAt": "2026-10-08T22:29:46.567497Z",
+              "isHotfix": false,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "champion",
+                  "slug": "cassiopeia",
+                  "name": "Cassiopeia",
+                  "known": true,
+                  "names": {
+                    "zh-tw": "Cassiopeia",
+                    "zh-cn": "Cassiopeia",
+                    "ja-jp": "Cassiopeia",
+                    "ko-kr": "Cassiopeia"
+                  },
+                  "href": "/champions/cassiopeia"
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [
+                {
+                  "label": "abilities.W.cooldown_coefficients",
+                  "before": "[24.0, 22.0, 20.0, 18.0, 16.0, 14.0]",
+                  "after": "[24.0, 22.0, 20.0, 18.0, 16.0, 16.0]"
+                },
+                {
+                  "label": "base_stats.health",
+                  "before": "630.0",
+                  "after": "610.0"
+                }
+              ],
+              "labels": [
+                "abilities.W.cooldown_coefficients",
+                "base_stats.health"
+              ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            },
+            {
+              "subject": {
+                "en": "K'Sante",
+                "zh-tw": "K'Sante",
+                "zh-cn": "K'Sante",
+                "ja-jp": "K'Sante",
+                "ko-kr": "K'Sante"
+              },
+              "text": {
+                "en": "abilities.W.cost_coefficients: [40.0, 45.0, 50.0, 55.0, 60.0, 65.0] → [45.0, 50.0, 55.0, 60.0, 65.0, 70.0]"
+              },
+              "kind": "changed",
+              "detectedAt": "2026-10-08T22:29:46.567497Z",
+              "isHotfix": false,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "champion",
+                  "slug": "ksante",
+                  "name": "K'Sante",
+                  "known": true,
+                  "names": {
+                    "zh-tw": "K'Sante",
+                    "zh-cn": "K'Sante",
+                    "ja-jp": "K'Sante",
+                    "ko-kr": "K'Sante"
+                  },
+                  "href": "/champions/ksante"
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [
+                {
+                  "label": "abilities.W.cost_coefficients",
+                  "before": "[40.0, 45.0, 50.0, 55.0, 60.0, 65.0]",
+                  "after": "[45.0, 50.0, 55.0, 60.0, 65.0, 70.0]"
+                }
+              ],
+              "labels": [
+                "abilities.W.cost_coefficients"
+              ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            },
+            {
+              "subject": {
+                "en": "Lucian",
+                "zh-tw": "Lucian",
+                "zh-cn": "Lucian",
+                "ja-jp": "Lucian",
+                "ko-kr": "Lucian"
+              },
+              "text": {
+                "en": "base_stats.attackDamagePerLevel: 2.5 → 2.9000000953674316"
+              },
+              "kind": "changed",
+              "detectedAt": "2026-10-08T22:29:46.567497Z",
+              "isHotfix": false,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "champion",
+                  "slug": "lucian",
+                  "name": "Lucian",
+                  "known": true,
+                  "names": {
+                    "zh-tw": "Lucian",
+                    "zh-cn": "Lucian",
+                    "ja-jp": "Lucian",
+                    "ko-kr": "Lucian"
+                  },
+                  "href": "/champions/lucian"
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [
+                {
+                  "label": "base_stats.attackDamagePerLevel",
+                  "before": "2.5",
+                  "after": "2.9000000953674316"
+                }
+              ],
+              "labels": [
+                "base_stats.attackDamagePerLevel"
+              ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            },
+            {
+              "subject": {
+                "en": "Mordekaiser",
+                "zh-tw": "Mordekaiser",
+                "zh-cn": "Mordekaiser",
+                "ja-jp": "Mordekaiser",
+                "ko-kr": "Mordekaiser"
+              },
+              "text": {
+                "en": "abilities.R.cooldown_coefficients: [140.0, 120.0, 100.0, 90.0, 80.0, 8.0] → [120.0, 110.0, 100.0, 100.0, 100.0, 100.0]"
+              },
+              "kind": "changed",
+              "detectedAt": "2026-10-08T22:29:46.567497Z",
+              "isHotfix": false,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "champion",
+                  "slug": "mordekaiser",
+                  "name": "Mordekaiser",
+                  "known": true,
+                  "names": {
+                    "zh-tw": "Mordekaiser",
+                    "zh-cn": "Mordekaiser",
+                    "ja-jp": "Mordekaiser",
+                    "ko-kr": "Mordekaiser"
+                  },
+                  "href": "/champions/mordekaiser"
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [
+                {
+                  "label": "abilities.R.cooldown_coefficients",
+                  "before": "[140.0, 120.0, 100.0, 90.0, 80.0, 8.0]",
+                  "after": "[120.0, 110.0, 100.0, 100.0, 100.0, 100.0]"
+                }
+              ],
+              "labels": [
+                "abilities.R.cooldown_coefficients"
+              ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            },
+            {
+              "subject": {
+                "en": "Swain",
+                "zh-tw": "Swain",
+                "zh-cn": "Swain",
+                "ja-jp": "Swain",
+                "ko-kr": "Swain"
+              },
+              "text": {
+                "en": "abilities.W.cooldown_coefficients: [22.0, 21.0, 20.0, 19.0, 18.0, 18.0] → [20.0, 19.0, 18.0, 17.0, 16.0, 15.0]; abilities.W.range: [5500.0, 6000.0, 6500.0, 7000.0, 7500.0, 7500.0] → [5500.0, 6000.0, 6500.0, 7000.0, 7500.0, 8000.0]; base_stats.armor: 25.0 → 23.0; base_stats.magicResistance: 31.0 → 34.0"
+              },
+              "kind": "changed",
+              "detectedAt": "2026-10-08T22:29:46.567497Z",
+              "isHotfix": false,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "champion",
+                  "slug": "swain",
+                  "name": "Swain",
+                  "known": true,
+                  "names": {
+                    "zh-tw": "Swain",
+                    "zh-cn": "Swain",
+                    "ja-jp": "Swain",
+                    "ko-kr": "Swain"
+                  },
+                  "href": "/champions/swain"
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [
+                {
+                  "label": "abilities.W.cooldown_coefficients",
+                  "before": "[22.0, 21.0, 20.0, 19.0, 18.0, 18.0]",
+                  "after": "[20.0, 19.0, 18.0, 17.0, 16.0, 15.0]"
+                },
+                {
+                  "label": "abilities.W.range",
+                  "before": "[5500.0, 6000.0, 6500.0, 7000.0, 7500.0, 7500.0]",
+                  "after": "[5500.0, 6000.0, 6500.0, 7000.0, 7500.0, 8000.0]"
+                },
+                {
+                  "label": "base_stats.armor",
+                  "before": "25.0",
+                  "after": "23.0"
+                },
+                {
+                  "label": "base_stats.magicResistance",
+                  "before": "31.0",
+                  "after": "34.0"
+                }
+              ],
+              "labels": [
+                "abilities.W.cooldown_coefficients",
+                "abilities.W.range",
+                "base_stats.armor",
+                "base_stats.magicResistance"
+              ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            },
+            {
+              "subject": {
+                "en": "Vayne",
+                "zh-tw": "Vayne",
+                "zh-cn": "Vayne",
+                "ja-jp": "Vayne",
+                "ko-kr": "Vayne"
+              },
+              "text": {
+                "en": "abilities.Q.cost_coefficients: [46.0, 42.0, 38.0, 34.0, 30.0, 26.0] → [30.0, 30.0, 30.0, 30.0, 30.0, 30.0]; base_stats.healthRegen: 0.800000011920929 → 1.100000023841858; base_stats.healthRegenPerLevel: 0.10000000149011612 → 0.07999999821186066"
+              },
+              "kind": "changed",
+              "detectedAt": "2026-10-08T22:29:46.567497Z",
+              "isHotfix": false,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "champion",
+                  "slug": "vayne",
+                  "name": "Vayne",
+                  "known": true,
+                  "names": {
+                    "zh-tw": "Vayne",
+                    "zh-cn": "Vayne",
+                    "ja-jp": "Vayne",
+                    "ko-kr": "Vayne"
+                  },
+                  "href": "/champions/vayne"
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [
+                {
+                  "label": "abilities.Q.cost_coefficients",
+                  "before": "[46.0, 42.0, 38.0, 34.0, 30.0, 26.0]",
+                  "after": "[30.0, 30.0, 30.0, 30.0, 30.0, 30.0]"
+                },
+                {
+                  "label": "base_stats.healthRegen",
+                  "before": "0.800000011920929",
+                  "after": "1.100000023841858"
+                },
+                {
+                  "label": "base_stats.healthRegenPerLevel",
+                  "before": "0.10000000149011612",
+                  "after": "0.07999999821186066"
+                }
+              ],
+              "labels": [
+                "abilities.Q.cost_coefficients",
+                "base_stats.healthRegen",
+                "base_stats.healthRegenPerLevel"
+              ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "new_items",
+          "title": "New Items",
+          "changes": [
+            {
+              "subject": {
+                "en": "Banshee's Veil",
+                "zh-tw": "Banshee's Veil",
+                "zh-cn": "Banshee's Veil",
+                "ja-jp": "Banshee's Veil",
+                "ko-kr": "Banshee's Veil"
+              },
+              "text": {
+                "en": "categories: ['SpellBlock', 'HealthRegen', 'SpellDamage'] → ['Health', 'SpellBlock', 'HealthRegen']"
+              },
+              "kind": "changed",
+              "detectedAt": "2026-10-08T22:29:46.567497Z",
+              "isHotfix": false,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "item",
+                  "slug": "banshee-s-veil",
+                  "name": "Banshee's Veil",
+                  "known": true,
+                  "names": {
+                    "zh-tw": "Banshee's Veil",
+                    "zh-cn": "Banshee's Veil",
+                    "ja-jp": "Banshee's Veil",
+                    "ko-kr": "Banshee's Veil"
+                  },
+                  "href": "/items/773102"
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [
+                {
+                  "label": "categories",
+                  "before": "['SpellBlock', 'HealthRegen', 'SpellDamage']",
+                  "after": "['Health', 'SpellBlock', 'HealthRegen']"
+                }
+              ],
+              "labels": [
+                "categories"
+              ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            },
+            {
+              "subject": {
+                "en": "Force of Nature",
+                "zh-tw": "Force of Nature",
+                "zh-cn": "Force of Nature",
+                "ja-jp": "Force of Nature",
+                "ko-kr": "Force of Nature"
+              },
+              "text": {
+                "en": "description: 76 Magic Resist 8% Move Speed 20 Health Regen per 5 seconds Steadfast : Regenerate an additional health per 5 seconds. → 76 Magic Resist 8% Move Speed 40 Health Regen per 5 seconds Steadfast : Regenerate an additional health per 5 seconds."
+              },
+              "kind": "changed",
+              "detectedAt": "2026-10-08T22:29:46.567497Z",
+              "isHotfix": false,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "item",
+                  "slug": "force-of-nature",
+                  "name": "Force of Nature",
+                  "known": true,
+                  "names": {
+                    "zh-tw": "Force of Nature",
+                    "zh-cn": "Force of Nature",
+                    "ja-jp": "Force of Nature",
+                    "ko-kr": "Force of Nature"
+                  },
+                  "href": "/items/773064"
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [
+                {
+                  "label": "description",
+                  "before": "76 Magic Resist 8% Move Speed 20 Health Regen per 5 seconds Steadfast : Regenerate an additional health per 5 seconds.",
+                  "after": "76 Magic Resist 8% Move Speed 40 Health Regen per 5 seconds Steadfast : Regenerate an additional health per 5 seconds."
+                }
+              ],
+              "labels": [
+                "description"
+              ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            },
+            {
+              "subject": {
+                "en": "Hextech Rocketbelt",
+                "zh-tw": "Hextech Rocketbelt",
+                "zh-cn": "Hextech Rocketbelt",
+                "ja-jp": "Hextech Rocketbelt",
+                "ko-kr": "Hextech Rocketbelt"
+              },
+              "text": {
+                "en": "description: 95 Ability Power 400 Health 20 Ability Haste Active - Supersonic: Dash in target direction, unleashing an arc of magic missiles that deal damage. → 95 Ability Power 400 Health 10 Ability Haste Active - Supersonic: Dash in target direction, unleashing an arc of magic missiles that deal damage."
+              },
+              "kind": "changed",
+              "detectedAt": "2026-10-08T22:29:46.567497Z",
+              "isHotfix": false,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "item",
+                  "slug": "hextech-rocketbelt",
+                  "name": "Hextech Rocketbelt",
+                  "known": true,
+                  "names": {
+                    "zh-tw": "Hextech Rocketbelt",
+                    "zh-cn": "Hextech Rocketbelt",
+                    "ja-jp": "Hextech Rocketbelt",
+                    "ko-kr": "Hextech Rocketbelt"
+                  },
+                  "href": "/items/223152"
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [
+                {
+                  "label": "description",
+                  "before": "95 Ability Power 400 Health 20 Ability Haste Active - Supersonic: Dash in target direction, unleashing an arc of magic missiles that deal damage.",
+                  "after": "95 Ability Power 400 Health 10 Ability Haste Active - Supersonic: Dash in target direction, unleashing an arc of magic missiles that deal damage."
+                }
+              ],
+              "labels": [
+                "description"
+              ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            },
+            {
+              "subject": {
+                "en": "Hextech Rocketbelt",
+                "zh-tw": "Hextech Rocketbelt",
+                "zh-cn": "Hextech Rocketbelt",
+                "ja-jp": "Hextech Rocketbelt",
+                "ko-kr": "Hextech Rocketbelt"
+              },
+              "text": {
+                "en": "description: 60 Ability Power 350 Health 20 Ability Haste Supersonic Dash in target direction, unleashing missiles that deal magic damage . → 60 Ability Power 350 Health 10 Ability Haste Supersonic Dash in target direction, unleashing missiles that deal magic damage ."
+              },
+              "kind": "changed",
+              "detectedAt": "2026-10-08T22:29:46.567497Z",
+              "isHotfix": false,
+              "landedFromPbe": true,
+              "targets": [
+                {
+                  "type": "item",
+                  "slug": "hextech-rocketbelt",
+                  "name": "Hextech Rocketbelt",
+                  "known": true,
+                  "names": {
+                    "zh-tw": "Hextech Rocketbelt",
+                    "zh-cn": "Hextech Rocketbelt",
+                    "ja-jp": "Hextech Rocketbelt",
+                    "ko-kr": "Hextech Rocketbelt"
+                  },
+                  "href": "/items/3152"
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [
+                {
+                  "label": "description",
+                  "before": "60 Ability Power 350 Health 20 Ability Haste Supersonic Dash in target direction, unleashing missiles that deal magic damage .",
+                  "after": "60 Ability Power 350 Health 10 Ability Haste Supersonic Dash in target direction, unleashing missiles that deal magic damage ."
+                }
+              ],
+              "labels": [
+                "description"
+              ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            },
+            {
+              "subject": {
+                "en": "Spirit Visage",
+                "zh-tw": "Spirit Visage",
+                "zh-cn": "Spirit Visage",
+                "ja-jp": "Spirit Visage",
+                "ko-kr": "Spirit Visage"
+              },
+              "text": {
+                "en": "description: 400 Health 55 Magic Resist 4 Health Regen per 5 seconds 20 . → 400 Health 55 Magic Resist 20 Health Regen per 5 seconds 20 ."
+              },
+              "kind": "changed",
+              "detectedAt": "2026-10-08T22:29:46.567497Z",
+              "isHotfix": false,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "item",
+                  "slug": "spirit-visage",
+                  "name": "Spirit Visage",
+                  "known": true,
+                  "names": {
+                    "zh-tw": "Spirit Visage",
+                    "zh-cn": "Spirit Visage",
+                    "ja-jp": "Spirit Visage",
+                    "ko-kr": "Spirit Visage"
+                  },
+                  "href": "/items/773065"
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [
+                {
+                  "label": "description",
+                  "before": "400 Health 55 Magic Resist 4 Health Regen per 5 seconds 20 .",
+                  "after": "400 Health 55 Magic Resist 20 Health Regen per 5 seconds 20 ."
+                }
+              ],
+              "labels": [
+                "description"
+              ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            },
+            {
+              "subject": {
+                "en": "Top Lane Quest",
+                "zh-tw": "Top Lane Quest",
+                "zh-cn": "Top Lane Quest",
+                "ja-jp": "Top Lane Quest",
+                "ko-kr": "Top Lane Quest"
+              },
+              "text": {
+                "en": "description: Takedown champions, minions, towers, plates, and epic monsters to complete your quest. Earn points much faster in top lane! Rewards • Enhance your Teleport with a large max-health shield on use • Flat bonus experience, more experience from all sources, and increased level cap → Takedown champions, minions, towers, plates, and epic monsters to complete your quest. Earn points much faster in top lane! Rewards • Enhance your Teleport with a large max-health shield on use and reduced cooldown • Flat bonus experience, more experience from all sources, and increased level cap"
+              },
+              "kind": "changed",
+              "detectedAt": "2026-10-08T22:29:46.567497Z",
+              "isHotfix": false,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "item",
+                  "slug": "top-lane-quest",
+                  "name": "Top Lane Quest",
+                  "known": false,
+                  "names": {
+                    "zh-tw": "Top Lane Quest",
+                    "zh-cn": "Top Lane Quest",
+                    "ja-jp": "Top Lane Quest",
+                    "ko-kr": "Top Lane Quest"
+                  }
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [
+                {
+                  "label": "description",
+                  "before": "Takedown champions, minions, towers, plates, and epic monsters to complete your quest. Earn points much faster in top lane! Rewards • Enhance your Teleport with a large max-health shield on use • Flat bonus experience, more experience from all sources, and increased level cap",
+                  "after": "Takedown champions, minions, towers, plates, and epic monsters to complete your quest. Earn points much faster in top lane! Rewards • Enhance your Teleport with a large max-health shield on use and reduced cooldown • Flat bonus experience, more experience from all sources, and increased level cap"
+                }
+              ],
+              "labels": [
+                "description"
+              ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            },
+            {
+              "subject": {
+                "en": "Top Lane Quest Reward",
+                "zh-tw": "Top Lane Quest Reward",
+                "zh-cn": "Top Lane Quest Reward",
+                "ja-jp": "Top Lane Quest Reward",
+                "ko-kr": "Top Lane Quest Reward"
+              },
+              "text": {
+                "en": "description: Rewards • Enhance your Teleport with a large max-health shield on use • Flat bonus experience, more experience from all sources, and an increased level cap → Rewards • Enhance your Teleport with a shield for 10s on use and 30s reduced cooldown • Flat bonus experience, more experience from all sources, and an increased level cap"
+              },
+              "kind": "changed",
+              "detectedAt": "2026-10-08T22:29:46.567497Z",
+              "isHotfix": false,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "item",
+                  "slug": "top-lane-quest-reward",
+                  "name": "Top Lane Quest Reward",
+                  "known": false,
+                  "names": {
+                    "zh-tw": "Top Lane Quest Reward",
+                    "zh-cn": "Top Lane Quest Reward",
+                    "ja-jp": "Top Lane Quest Reward",
+                    "ko-kr": "Top Lane Quest Reward"
+                  }
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [
+                {
+                  "label": "description",
+                  "before": "Rewards • Enhance your Teleport with a large max-health shield on use • Flat bonus experience, more experience from all sources, and an increased level cap",
+                  "after": "Rewards • Enhance your Teleport with a shield for 10s on use and 30s reduced cooldown • Flat bonus experience, more experience from all sources, and an increased level cap"
+                }
+              ],
+              "labels": [
+                "description"
+              ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            },
+            {
+              "subject": {
+                "en": "Warmog's Armor",
+                "zh-tw": "Warmog's Armor",
+                "zh-cn": "Warmog's Armor",
+                "ja-jp": "Warmog's Armor",
+                "ko-kr": "Warmog's Armor"
+              },
+              "text": {
+                "en": "description: 920 Health 10 Health Regen per 5 seconds Passive: Permanently gain 3.5 Health and 0.1 Health Regen per 5 sec. per stack. 1 stack is gained per minion or monster kill and 10 stacks are gained per Takedown. Maximum bonuses: Health and Health Regen per 5 seconds. → 920 Health 30 Health Regen per 5 seconds Passive: Permanently gain 3.5 Health and 0.1 Health Regen per 5 sec. per stack. 1 stack is gained per minion or monster kill and 10 stacks are gained per Takedown. Maximum bonuses: Health and Health Regen per 5 seconds."
+              },
+              "kind": "changed",
+              "detectedAt": "2026-10-08T22:29:46.567497Z",
+              "isHotfix": false,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "item",
+                  "slug": "warmog-s-armor",
+                  "name": "Warmog's Armor",
+                  "known": true,
+                  "names": {
+                    "zh-tw": "Warmog's Armor",
+                    "zh-cn": "Warmog's Armor",
+                    "ja-jp": "Warmog's Armor",
+                    "ko-kr": "Warmog's Armor"
+                  },
+                  "href": "/items/773083"
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [
+                {
+                  "label": "description",
+                  "before": "920 Health 10 Health Regen per 5 seconds Passive: Permanently gain 3.5 Health and 0.1 Health Regen per 5 sec. per stack. 1 stack is gained per minion or monster kill and 10 stacks are gained per Takedown. Maximum bonuses: Health and Health Regen per 5 seconds.",
+                  "after": "920 Health 30 Health Regen per 5 seconds Passive: Permanently gain 3.5 Health and 0.1 Health Regen per 5 sec. per stack. 1 stack is gained per minion or monster kill and 10 stacks are gained per Takedown. Maximum bonuses: Health and Health Regen per 5 seconds."
+                }
+              ],
+              "labels": [
+                "description"
+              ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "totalChanges": 16,
+        "byKind": {
+          "changed": 16
+        },
+        "byEntityType": {
+          "augment": 1,
+          "champion": 7,
+          "item": 8
+        },
+        "byLabel": {},
+        "damageRelevant": 0
+      }
+    },
     {
       "version": "26.19",
       "title": "League of Legends Patch 26.19 Notes",
@@ -887,21 +1716,6 @@
         "Riot Yina"
       ],
       "intro": "With this patch, we have a bunch of systems adjustments aimed at some of the strategies that have been emerging in bot lane, as well as opening up some space for itemization diversity in jungle. Recently we've been seeing increased support roaming really early into the game, to the point where they seem to be operating as a second jungler. While this may be interesting as a strategic option, we feel it is damaging to game integrity when it's the default approach and supports are no longer meaningfully participating in a lane, so we're making higher tradeoffs for this playstyle by tweaking role quest progress for supports and directly addressing specific champions like Camille who have moved into the support role leading this meta. Related, mages are picking up as a prominent class selection in bot lane in both pro and regular play. While they've been niche but powerful picks for a long time, both from your feedback and the stats, it's clear that it's time for some adjustments to equalize the power here a bit between mages and ADCs. Similar to the approach with supports above, they'll still be viable, just not clearly dominant. Additionally, we are tweaking the AD fighter itemization space and the jungle pets to encourage a more diverse meta beyond Sundered Sky users to include more AP and Tank junglers. We're excited to see what shakes out next! Looking for more information on all things League of Legends? Check out our community-run wiki here ! Wrong patch notes? You can find the TFT patch notes here !",
-      "structuredDiff": "unavailable",
-      "sections": []
-    },
-    {
-      "version": "26.15",
-      "title": "League of Legends Patch 26.15 Notes",
-      "released": "2026-07-28",
-      "sourceUrl": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-15-notes",
-      "publishedAt": "2026-07-28T18:00:00.000Z",
-      "authors": [
-        "Riot Cashmiir",
-        "sternest",
-        "Riot Yina"
-      ],
-      "intro": "Welcome to patch 26.15 and Season 3, where Bel’Veth, the Empress of the Void has some changes she’d like to introduce to you, starting with her patchwork update that leans into her evolution fantasy (permanent ult form, anyone?). After that, we’ve got some nerfs to some recent and longer overperforming champions in Locke, Naafiri, Riven, Sylas, and Morde, and then a handful of buffs to some large tanky champions (and Kai’Sa I guess), along with some item and rune adjustments. On the ranked front with the new Season, you can only cash in Aegis of Valor in games you win to remove mixed incentives, and we’re bringing back duoing to Master tier! Continue on for ARAM: Mayhem and Arena changes! Looking for more information on all things League of Legends? Check out our community-run wiki here ! Wrong patch notes? You can find the TFT patch notes here !",
       "structuredDiff": "unavailable",
       "sections": []
     }

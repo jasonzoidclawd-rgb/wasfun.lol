@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "identity_key": "CDragon augmentNameId",
-  "generated_at": "2026-10-06T01:59:49.775825+00:00",
+  "generated_at": "2026-10-08T22:20:28.926718+00:00",
   "source": "https://raw.communitydragon.org/latest",
   "sources": {
     "roster": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/cherry-augments.json",
@@ -7896,7 +7896,7 @@
         },
         "ja": {
           "desc": "敵チャンピオンに対する通常攻撃で@AdditionalBolts@発のミサイルが発射され、距離に応じてより多くのダメージを与える。各方向に個別のクールダウンがある。",
-          "tooltip": "敵チャンピオンに対する通常攻撃で、それぞれ<physicalDamage>@DamagePerBolt@の物理ダメージ</physicalDamage>を与えるミサイルを@AdditionalBolts@発発射する。このダメージは、移動距離に応じて最大@MaxDamageAmp*100@%増加する。各方向のクールダウンは@Cooldown@秒。<br><br>それぞれの花火はクリティカル判定を持ち、@OnHitRatio*100@%の効率で通常攻撃時効果を適用する。<br><br>与えたダメージ量: @f2@"
+          "tooltip": "敵チャンピオンに対する通常攻撃で、それぞれ<physicalDamage>@DamagePerBolt@の物理ダメージ</physicalDamage>を与えるミサイルを@AdditionalBolts@発発射する。このダメージは、移動距離に応じて最大@MaxDamageAmp*100@%増加する。各方向のクールダウンは@Cooldown@秒。<br><br>それぞれの矢はクリティカル判定を持ち、@OnHitRatio*100@%の効率で通常攻撃時効果を適用する。<br><br>与えたダメージ量: @f2@"
         },
         "ko": {
           "desc": "적 챔피언 공격 시 이동한 거리에 비례해 피해량이 증가하는 투사체 @AdditionalBolts@개를 발사합니다. 방향마다 재사용 대기시간이 따로 적용됩니다.",
@@ -12799,29 +12799,29 @@
         "rosterSmall": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/Juiced_small.png"
       },
       "effectText": {
-        "desc": "<OnHit>%i:OnHit% On-Hit</OnHit> consume <scaleMana>@Calc_Mana_Cost@ Mana</scaleMana> to deal <magicDamage>@Calc_Damage@ magic damage</magicDamage>, this damage can <crit>Critically Strike</crit>.",
-        "tooltip": "<OnHit> %i:OnHit% On-Hit</OnHit> consume <scaleMana>@Calc_Mana_Cost@ Mana</scaleMana> to deal <magicDamage>@Calc_Damage@ magic damage</magicDamage>, this damage can <crit>Critically Strike</crit>.<br><br><rules>Damage Dealt: @f1.0@<br>Mana Consumed: @f2.0@</rules>"
+        "desc": "<OnHit>%i:OnHit% On-Hit</OnHit> deal <magicDamage>@Calc_Damage@ magic damage</magicDamage>, this damage can <crit>Critically Strike</crit>.",
+        "tooltip": "<OnHit> %i:OnHit% On-Hit</OnHit> deal <magicDamage>@Calc_Damage@ magic damage</magicDamage>, this damage can <crit>Critically Strike</crit>.<br><br><rules>Damage Dealt: @f1.0@</rules>"
       },
       "effectTextByLocale": {
         "en": {
-          "desc": "<OnHit>%i:OnHit% On-Hit</OnHit> consume <scaleMana>@Calc_Mana_Cost@ Mana</scaleMana> to deal <magicDamage>@Calc_Damage@ magic damage</magicDamage>, this damage can <crit>Critically Strike</crit>.",
-          "tooltip": "<OnHit> %i:OnHit% On-Hit</OnHit> consume <scaleMana>@Calc_Mana_Cost@ Mana</scaleMana> to deal <magicDamage>@Calc_Damage@ magic damage</magicDamage>, this damage can <crit>Critically Strike</crit>.<br><br><rules>Damage Dealt: @f1.0@<br>Mana Consumed: @f2.0@</rules>"
+          "desc": "<OnHit>%i:OnHit% On-Hit</OnHit> deal <magicDamage>@Calc_Damage@ magic damage</magicDamage>, this damage can <crit>Critically Strike</crit>.",
+          "tooltip": "<OnHit> %i:OnHit% On-Hit</OnHit> deal <magicDamage>@Calc_Damage@ magic damage</magicDamage>, this damage can <crit>Critically Strike</crit>.<br><br><rules>Damage Dealt: @f1.0@</rules>"
         },
         "zh_cn": {
-          "desc": "<OnHit>%i:OnHit%攻击特效</OnHit>消耗<scaleMana>@Calc_Mana_Cost@法力值</scaleMana>以造成<magicDamage>@Calc_Damage@魔法伤害</magicDamage>，这个伤害可以<crit>暴击</crit>。",
-          "tooltip": "<OnHit>%i:OnHit%攻击特效</OnHit>消耗<scaleMana>@Calc_Mana_Cost@法力值</scaleMana>以造成<magicDamage>@Calc_Damage@魔法伤害</magicDamage>，这个伤害可以<crit>暴击</crit>。<br><br><rules>已造成的伤害：@f1.0@<br>已消耗的法力值：@f2.0@</rules>"
+          "desc": "<OnHit>%i:OnHit%攻击特效</OnHit>造成<magicDamage>@Calc_Damage@魔法伤害</magicDamage>，这个伤害可以<crit>暴击</crit>。",
+          "tooltip": "<OnHit>%i:OnHit%攻击特效</OnHit>造成<magicDamage>@Calc_Damage@魔法伤害</magicDamage>，这个伤害可以<crit>暴击</crit>。<br><br><rules>已造成的伤害：@f1.0@</rules>"
         },
         "zh_tw": {
-          "desc": "<OnHit>%i:OnHit%命中</OnHit>會消耗<scaleMana>@Calc_Mana_Cost@魔力</scaleMana>造成<magicDamage>@Calc_Damage@魔法傷害</magicDamage>，此傷害可<crit>暴擊</crit>。",
-          "tooltip": "<OnHit>%i:OnHit%命中</OnHit>會消耗<scaleMana>@Calc_Mana_Cost@魔力</scaleMana>造成<magicDamage>@Calc_Damage@魔法傷害</magicDamage>，此傷害可<crit>暴擊</crit>。<br><br><rules>傷害量：@f1.0@<br>魔力消耗量：@f2.0@</rules>"
+          "desc": "<OnHit>%i:OnHit%命中</OnHit>會造成<magicDamage>@Calc_Damage@魔法傷害</magicDamage>，此傷害可<crit>暴擊</crit>。",
+          "tooltip": "<OnHit>%i:OnHit%命中</OnHit>會造成<magicDamage>@Calc_Damage@魔法傷害</magicDamage>，此傷害可<crit>暴擊</crit>。<br><br><rules>造成傷害：@f1.0@</rules>"
         },
         "ja": {
-          "desc": "<OnHit>%i:OnHit%通常攻撃時</OnHit>、<scaleMana>@Calc_Mana_Cost@マナ</scaleMana>を消費して<magicDamage>魔法ダメージを@Calc_Damage@</magicDamage>与える。このダメージは<crit>クリティカル判定</crit>を持つ。",
-          "tooltip": "<OnHit>%i:OnHit%通常攻撃時</OnHit>、<scaleMana>@Calc_Mana_Cost@マナ</scaleMana>を消費して<magicDamage>魔法ダメージを@Calc_Damage@</magicDamage>与える。このダメージは<crit>クリティカル判定</crit>を持つ。<br><br><rules>与ダメージ: @f1.0@<br>消費マナ: @f2.0@</rules>"
+          "desc": "<OnHit>%i:OnHit%通常攻撃時</OnHit>、<magicDamage>@Calc_Damage@の魔法ダメージ</magicDamage>を与える。このダメージは<crit>クリティカル判定</crit>を持つ。",
+          "tooltip": "<OnHit>%i:OnHit%通常攻撃時</OnHit>、<magicDamage>@Calc_Damage@の魔法ダメージ</magicDamage>を与える。このダメージは<crit>クリティカル判定</crit>を持つ。<br><br><rules>与えたダメージ量: @f1.0@</rules>"
         },
         "ko": {
-          "desc": "<OnHit>%i:OnHit% 적중 시</OnHit> <scaleMana>마나를 @Calc_Mana_Cost@</scaleMana> 소모해 <magicDamage>@Calc_Damage@의 마법 피해</magicDamage>를 입힙니다. 이 피해량에는 <crit>치명타</crit>가 적용될 수 있습니다.",
-          "tooltip": "<OnHit> %i:OnHit% 적중 시</OnHit> <scaleMana>마나를 @Calc_Mana_Cost@</scaleMana> 소모해 <magicDamage>@Calc_Damage@의 마법 피해</magicDamage>를 입힙니다. 이 피해량에는 <crit>치명타</crit>가 적용될 수 있습니다.<br><br><rules>입힌 피해량: @f1.0@<br>소모한 마나: @f2.0@</rules>"
+          "desc": "<OnHit>%i:OnHit% 적중 시</OnHit> <magicDamage>@Calc_Damage@의 마법 피해</magicDamage>를 입힙니다. 이 피해에는 <crit>치명타</crit>가 적용될 수 있습니다.",
+          "tooltip": "<OnHit> %i:OnHit% 적중 시</OnHit> <magicDamage>@Calc_Damage@의 마법 피해</magicDamage>를 입힙니다. 이 피해에는 <crit>치명타</crit>가 적용될 수 있습니다.<br><br><rules>입힌 피해량: @f1.0@</rules>"
         }
       },
       "dataValues": {},
@@ -13335,7 +13335,7 @@
         },
         "ja": {
           "desc": "通常攻撃4回ごとに、ミサイルを4発発射し、<magicDamage>魔法ダメージ</magicDamage>{{ Item_Keyword_OnHit }}を与える。",
-          "tooltip": "通常攻撃4回ごとに、爆発花火を4発発射し、<magicDamage>@TOOLTIPONLYDamage@の魔法ダメージ</magicDamage>を与える。<br><br>与えたダメージ量: @f2@"
+          "tooltip": "通常攻撃4回ごとに、ミサイルを4発発射し、<magicDamage>@TOOLTIPONLYDamage@の魔法ダメージ</magicDamage>を与える。<br><br>与えたダメージ量: @f2@"
         },
         "ko": {
           "desc": "4번째 기본 공격마다 투사체 4개를 발사해 {{ Item_Keyword_OnHit }} <magicDamage>마법 피해</magicDamage>를 입힙니다.",
@@ -13979,7 +13979,7 @@
         },
         "zh_cn": {
           "desc": "造成技能伤害会发射@NumberOfMissiles@个飞弹，每个造成基于飞行距离的<trueDamage>百分比最大生命值的真实伤害</trueDamage>。",
-          "tooltip": "造成技能伤害会对命中的每个敌人发射@NumberOfMissiles@个飞弹，每个造成基于飞行距离的<trueDamage>@MaxHealthDamageTooltip@%最大生命值的真实伤害</trueDamage>。<br><br>已造成的伤害：@f2@"
+          "tooltip": "造成技能伤害会对命中的每个敌人发射@NumberOfMissiles@个飞弹，基于飞行距离，每个造成至多<trueDamage>@MaxHealthDamageTooltip@%最大生命值的真实伤害</trueDamage>。<br><br>已造成的伤害：@f2@"
         },
         "zh_tw": {
           "desc": "造成技能傷害會對目標發射@NumberOfMissiles@枚飛彈，每一枚飛彈會根據飛行距離造成<trueDamage>百分比最大生命的真實傷害</trueDamage>。",
@@ -13987,7 +13987,7 @@
         },
         "ja": {
           "desc": "スキルでダメージを与えると、@NumberOfMissiles@発のミサイルが発射され、それぞれが飛行距離に応じて<trueDamage>最大体力の一定割合の確定ダメージ</trueDamage>を与える。",
-          "tooltip": "スキルでダメージを与えると、ダメージを与えた敵それぞれに@NumberOfMissiles@発の魔法のミサイルが発射され、それぞれが飛行距離に応じて飛行距離に応じて最大で<trueDamage>最大体力の@MaxHealthDamageTooltip@%の確定ダメージ</trueDamage>を与える。<br><br>与えたダメージ量: @f2@"
+          "tooltip": "スキルでダメージを与えると、ダメージを与えた敵それぞれに@NumberOfMissiles@発の魔法のミサイルが発射され、それぞれが飛行距離に応じて最大で<trueDamage>最大体力の@MaxHealthDamageTooltip@%の確定ダメージ</trueDamage>を与える。<br><br>与えたダメージ量: @f2@"
         },
         "ko": {
           "desc": "스킬 피해를 입히면 투사체 @NumberOfMissiles@개를 발사해 이동한 거리에 따라 각각 <trueDamage>최대 체력 비례 고정 피해</trueDamage>를 입힙니다.",
@@ -17591,8 +17591,8 @@
           "tooltip": "<font color='#F0C200'>任務：</font>擁有@StackThreshold@層以上的雄心之鋼。<br><br>獎勵：雄心之鋼堆層乘以@StackMultiplication@倍。"
         },
         "ja": {
-          "desc": "<font color='#F0C200'>クエスト:</font> @StackThreshold@スタック以上の「心の鋼」を所有する。<br><br>報酬: 「心の鋼」のスタックが@StackMultiplication@倍になる。",
-          "tooltip": "<font color='#F0C200'>クエスト:</font> @StackThreshold@スタック以上の「心の鋼」を所有する。<br><br>報酬: 「心の鋼」のスタックが@StackMultiplication@倍になる。"
+          "desc": "<font color='#F0C200'>クエスト:</font> @StackThreshold@スタック以上の「心の鋼」を所持する。<br><br>報酬: 「心の鋼」のスタックが@StackMultiplication@倍になる。",
+          "tooltip": "<font color='#F0C200'>クエスト:</font> @StackThreshold@スタック以上の「心の鋼」を所持する。<br><br>報酬: 「心の鋼」のスタックが@StackMultiplication@倍になる。"
         },
         "ko": {
           "desc": "<font color='#F0C200'>퀘스트:</font> @StackThreshold@중첩 이상 적용된 강철심장을 보유해야 합니다.<br><br>보상: 강철심장 중첩이 @StackMultiplication@배가 됩니다.",
@@ -17892,7 +17892,7 @@
           "tooltip": "立即獲得一個巴米灰燼。<br><br>條件：持有<keywordMajor>日炎聖盾</keywordMajor>和<keywordMajor>虛偽光彩</keywordMajor>。<br><br>獎勵：將<keywordMajor>日炎聖盾</keywordMajor>和<keywordMajor>虛偽光彩</keywordMajor>合成為<keywordMajor>虛空獻祭</keywordMajor>。"
         },
         "ja": {
-          "desc": "即時: 「バミ シンダー」を1個獲得する。<br><br><font color='#F0C200'>クエスト:</font> <keywordMajor>サンファイア イージス</keywordMajor>と<keywordMajor>ホロウ レディアンス</keywordMajor>を所持する。<br><br><font color='#F0C200'>報酬:</font> これらのアイテムが組み合わさって<keywordMajor>ヴォイドの猛火</keywordMajor>になる。",
+          "desc": "即時: 「バミ シンダー」を1個獲得する。<br><br><font color='#F0C200'>クエスト:</font> <keywordMajor>「サンファイア イージス」</keywordMajor>と<keywordMajor>「ホロウ レディアンス」</keywordMajor>を所持する。<br><br><font color='#F0C200'>報酬:</font> これらのアイテムが組み合わさって<keywordMajor>「ヴォイドの猛火」</keywordMajor>になる。",
           "tooltip": "即時: 「バミ シンダー」を1個獲得する。<br><br>条件: <keywordMajor>「サンファイア イージス」</keywordMajor>と<keywordMajor>「ホロウ レディアンス」</keywordMajor>を所持する。<br><br>報酬: <keywordMajor>「サンファイア イージス」</keywordMajor>と<keywordMajor>「ホロウ レディアンス」</keywordMajor>が組み合わさって<keywordMajor>「ヴォイドの猛火」</keywordMajor>になる。"
         },
         "ko": {
@@ -18949,20 +18949,20 @@
           "tooltip": "Gain @RangeIncrease@ Attack Range."
         },
         "zh_cn": {
-          "desc": "获得@MeleeRangeIncrease@攻击距离，如果你是远程英雄则降低至@RangedRangeIncrease@攻击距离。",
-          "tooltip": "获得@MeleeRangeIncrease@攻击距离，如果你是远程英雄则降低至@RangedRangeIncrease@攻击距离。"
+          "desc": "获得@RangeIncrease@攻击距离。",
+          "tooltip": "获得@RangeIncrease@攻击距离。"
         },
         "zh_tw": {
-          "desc": "增加@MeleeRangeIncrease@攻擊距離，遠攻英雄則減至只增加@RangedRangeIncrease@攻擊距離。",
-          "tooltip": "增加@MeleeRangeIncrease@攻擊距離，遠攻英雄則減至只增加@RangedRangeIncrease@攻擊距離。"
+          "desc": "獲得@RangeIncrease@攻擊距離。",
+          "tooltip": "獲得@RangeIncrease@攻擊距離。"
         },
         "ja": {
-          "desc": "射程距離が@MeleeRangeIncrease@(遠隔攻撃チャンピオンの場合は@RangedRangeIncrease@)増加する。",
-          "tooltip": "射程距離が@MeleeRangeIncrease@(遠隔攻撃チャンピオンの場合は@RangedRangeIncrease@)増加する。"
+          "desc": "射程距離が@RangeIncrease@増加する。",
+          "tooltip": "射程距離が@RangeIncrease@増加する。"
         },
         "ko": {
-          "desc": "공격 사거리가 @MeleeRangeIncrease@ 증가합니다. (원거리 챔피언은 @RangedRangeIncrease@만 증가)",
-          "tooltip": "공격 사거리가 @MeleeRangeIncrease@ 증가합니다. (원거리 챔피언은 @RangedRangeIncrease@만 증가)"
+          "desc": "공격 사거리가 @RangeIncrease@ 증가합니다.",
+          "tooltip": "공격 사거리가 @RangeIncrease@ 증가합니다."
         }
       },
       "dataValues": {},
@@ -19062,20 +19062,20 @@
           "tooltip": "Gain @RangeIncrease@ Attack Range."
         },
         "zh_cn": {
-          "desc": "获得@MeleeRangeIncrease@攻击距离，如果你是远程英雄则降低至@RangedRangeIncrease@攻击距离。",
-          "tooltip": "获得@MeleeRangeIncrease@攻击距离，如果你是远程英雄则降低至@RangedRangeIncrease@攻击距离。"
+          "desc": "获得@RangeIncrease@攻击距离。",
+          "tooltip": "获得@RangeIncrease@攻击距离。"
         },
         "zh_tw": {
-          "desc": "增加@MeleeRangeIncrease@攻擊距離，遠程英雄則減至@RangedRangeIncrease@。",
-          "tooltip": "增加@MeleeRangeIncrease@攻擊距離，遠程英雄則減至@RangedRangeIncrease@。"
+          "desc": "獲得@RangeIncrease@攻擊距離。",
+          "tooltip": "獲得@RangeIncrease@攻擊距離。"
         },
         "ja": {
-          "desc": "射程距離が@MeleeRangeIncrease@(遠隔攻撃チャンピオンの場合は@RangedRangeIncrease@)増加する。",
-          "tooltip": "射程距離が@MeleeRangeIncrease@(遠隔攻撃チャンピオンの場合は@RangedRangeIncrease@)増加する。"
+          "desc": "射程距離が@RangeIncrease@増加する。",
+          "tooltip": "射程距離が@RangeIncrease@増加する。"
         },
         "ko": {
-          "desc": "공격 사거리가 @MeleeRangeIncrease@ 증가합니다. (원거리 챔피언은 @RangedRangeIncrease@만 증가)",
-          "tooltip": "공격 사거리가 @MeleeRangeIncrease@ 증가합니다. (원거리 챔피언은 @RangedRangeIncrease@만 증가)"
+          "desc": "공격 사거리가 @RangeIncrease@ 증가합니다.",
+          "tooltip": "공격 사거리가 @RangeIncrease@ 증가합니다."
         }
       },
       "dataValues": {},
@@ -28085,7 +28085,7 @@
         },
         "ja": {
           "desc": "<crit>クリティカル</crit>時にミサイルを発射し、<magicDamage>魔法ダメージ</magicDamage>を与える。<br><br><crit>%i:scaleCrit%クリティカル率が@CrtiChance*100@%</crit>増加する。",
-          "tooltip": "<crit>クリティカル</crit>時、1 + @AdditionalMis@個のミサイルを発射し、それぞれ<magicDamage>@Damage@の魔法ダメージ</magicDamage>を与える。<br><br><crit>%i:scaleCrit%クリティカル率が@CrtiChance*100@%</crit>増加する。"
+          "tooltip": "<crit>クリティカル</crit>時、1 + @AdditionalMis@発のミサイルを発射し、それぞれ<magicDamage>@Damage@の魔法ダメージ</magicDamage>を与える。<br><br><crit>%i:scaleCrit%クリティカル率が@CrtiChance*100@%</crit>増加する。"
         },
         "ko": {
           "desc": "<crit>치명타</crit> 적중 시 미사일을 발사해 <magicDamage>마법 피해</magicDamage>를 입힙니다.<br><br><crit>%i:scaleCrit% 치명타 확률이 @CrtiChance*100@%</crit> 증가합니다.",
@@ -28437,7 +28437,7 @@
           "tooltip": "獲得召喚師技能「<spellName>黑暗時刻</spellName>」。<br><br>「<spellName>黑暗時刻</spellName>」：向指定位置發射一道璀璨光芒。光芒生效時，將範圍內所有存活單位傳送到另一個領域，持續<attention>@DimensionDuration@</attention>秒。<br><br>自身處於此領域時，獲得以下能力值：<br>%i:scaleHealth% <scaleHealth>@HealthIncrease@生命</scaleHealth><br>%i:scaleAP% <scaleAP>@APIncrease@魔攻</scaleAP><br>%i:scaleAD% <scaleAD>@ADIncrease@物攻</scaleAD><br>%i:scaleSize% <scaleSize>@SelfScaleIncrease@體型</scaleSize><br><br><rules>所有單位都能在該領域內自由移動和行動，但無法選取防禦塔或水晶兵營等目標。</rules><br><br><flavorText>「跟隨你內心的光芒……」——迷失靈魂</flavorText>"
         },
         "ja": {
-          "desc": "サモナースペルの<spellName>闇の訪れ</spellName>を獲得する。ゾーンを生成し、範囲内にいる全員を別次元に転送する。",
+          "desc": "サモナースペルの<spellName>「闇の訪れ」</spellName>を獲得する。ゾーンを生成し、範囲内にいる全員を別次元に転送する。",
           "tooltip": "サモナースペルの<spellName>闇の訪れ</spellName>を獲得する。<br><br><spellName>闇の訪れ</spellName>: 指定地点に輝く光を放つ。光が地面に届くと、<attention>@DimensionDuration@</attention>秒間、範囲内のすべての生存ユニットが異次元に転送される。<br><br>領域内にいる間、自身は以下のステータスが増加する:<br>%i:scaleHealth% <scaleHealth>体力+@HealthIncrease@</scaleHealth><br>%i:scaleAP% <scaleAP>魔力+@APIncrease@</scaleAP><br>%i:scaleAD% <scaleAD>攻撃力+@ADIncrease@</scaleAD><br>%i:scaleSize% <scaleSize>サイズ+@SelfScaleIncrease@</scaleSize><br><br><rules>領域内ではすべてのユニットが自由に動けるが、タワーやインヒビターなどのオブジェクトを対象指定できない。</rules><br><br><flavorText>「己が光を追え…」──迷える魂</flavorText>"
         },
         "ko": {
@@ -29246,7 +29246,7 @@
           "tooltip": "@LaserDelay@秒後，水豚落地，造成<trueDamage>@DamagetoChampions*100@%最大生命的真實傷害</trueDamage>。"
         },
         "ja": {
-          "desc": "サモナースペルとして<spellName>ドロッピバラ</spellName>を獲得する。<br><br><rules>発動から少し遅れて、カピバラが降り注ぎ、<trueDamage>最大体力の@DamagetoChampions*100@%にあたる確定ダメージ</trueDamage>を与える。</rules>",
+          "desc": "サモナースペルとして<spellName>「ドロッピバラ」</spellName>を獲得する。<br><br><rules>発動から少し遅れて、カピバラが降り注ぎ、<trueDamage>最大体力の@DamagetoChampions*100@%にあたる確定ダメージ</trueDamage>を与える。</rules>",
           "tooltip": "@LaserDelay@秒後、カピバラが地面に激突し、<trueDamage>最大体力の@DamagetoChampions*100@%にあたる確定ダメージ</trueDamage>を与える。"
         },
         "ko": {
@@ -30634,7 +30634,7 @@
           "tooltip": "{{Kiwi_GlassCannon_Summary}}<br><br>Damage Dealt: @f1@"
         },
         "zh_cn": {
-          "desc": "减少<scaleHealth>@HPReductionPerc*100@%最大生命值</scaleHealth>。造成@TrueDamagePercSplit@<trueDamage>额外真实伤害</trueDamage>。",
+          "desc": "减少<scaleHealth>@HPReductionPerc*100@%最大生命值</scaleHealth>。造成额外的@TrueDamagePercSplit@伤害作为<trueDamage>真实伤害</trueDamage>。",
           "tooltip": "{{Kiwi_GlassCannon_Summary}}<br><br>已造成的伤害：@f1@"
         },
         "zh_tw": {
@@ -35646,7 +35646,7 @@
           "tooltip": "用【{{SpellName}}】技能对敌方英雄造成伤害会基于其%i:miniAdaptiveForce%伤害类型为你提供@ARMR_Inc@<scaleArmor>护甲</scaleArmor>或<scaleMR>魔抗</scaleMR>。<br><br>额外<scaleArmor>护甲</scaleArmor>：@f1@<br>额外<scaleMR>魔抗</scaleMR>：@f2@<br><br><br><rules>如果这不是你的第一个强化符文，获得@AdditionalARMR@<scaleArmor>护甲</scaleArmor>和<scaleMR>魔抗</scaleMR>。</rules>"
         },
         "zh_tw": {
-          "desc": "「{{SpellName}}」對敵方英雄造成傷害時，增加@ARMR_Inc@<scaleArmor>物防</scaleArmor>和<scaleMR>魔防</scaleMR>。",
+          "desc": "「{{Spellname}}」對敵方英雄造成傷害時，增加@ARMR_Inc@<scaleArmor>物防</scaleArmor>和<scaleMR>魔防</scaleMR>。",
           "tooltip": "以{{SpellName}}對敵方英雄造成傷害時，根據其%i:miniAdaptiveForce%傷害類型，獲得@ARMR_Inc@<scaleArmor>物防</scaleArmor>或<scaleMR>魔防</scaleMR>。<br><br>額外<scaleArmor>物防</scaleArmor>：@f1@<br>額外<scaleMR>魔防</scaleMR>：@f2@<br><br><br><rules>如果這不是你第一件增幅裝置，獲得@AdditionalARMR@<scaleArmor>物防</scaleArmor>和<scaleMR>魔防</scaleMR>。</rules>"
         },
         "ja": {
@@ -35885,7 +35885,7 @@
           "tooltip": "{{Kiwi_TwinFire_Summary}}"
         },
         "ja": {
-          "desc": "スキルダメージ時、1 + @AdditionalMis@個のミサイルを発射し、それぞれ<magicDamage>@Damage@の魔法ダメージ</magicDamage>を与える。<br><br><attention>%i:scaleCrit%クリティカル率が@CrtiChance*100@%</attention>増加する。",
+          "desc": "スキルダメージ時、1 + @AdditionalMis@発のミサイルを発射し、それぞれ<magicDamage>@Damage@の魔法ダメージ</magicDamage>を与える。<br><br><attention>%i:scaleCrit%クリティカル率が@CrtiChance*100@%</attention>増加する。",
           "tooltip": "{{Kiwi_TwinFire_Summary}}"
         },
         "ko": {
@@ -37153,7 +37153,7 @@
           "tooltip": "【{{SpellName}}】技能会在目标终点产生一片【虚空地带】。它会对敌方英雄们造成持续@SlowDuration@秒的@SlowAmount*100@%<status>减速</status>以及<magicDamage>@TotalDamage@魔法伤害</magicDamage>。 <br><br>已减速的英雄数：@f1@"
         },
         "zh_tw": {
-          "desc": "使用「{{SpellName}}」衝刺時會生成一個虛空區域，<status>緩速</status>敵方英雄並造成魔法傷害。",
+          "desc": "使用「{{Spellname}}」衝刺時會生成一個虛空區域，<status>緩速</status>敵方英雄並造成魔法傷害。",
           "tooltip": "「{{SpellName}}」在指定位置生成一個虛空區域。虛空區域會使敵方英雄<status>緩速</status>@SlowAmount*100@%，持續@SlowDuration@秒，並造成<magicDamage>@TotalDamage@魔法傷害</magicDamage>。<br><br>緩速英雄數：@f1@"
         },
         "ja": {

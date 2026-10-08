@@ -1,5 +1,5 @@
 {
-  "scraped_at": "2026-10-06T02:01:09.569217+00:00",
+  "scraped_at": "2026-10-08T22:20:51.662065+00:00",
   "mayhemExclusive": [
     {
       "slug": "atmas-reckoning",
@@ -3484,7 +3484,7 @@
         "Health",
         "HealthRegen"
       ],
-      "description": "920 Health 10 Health Regen per 5 secondsPassive: Permanently gain 3.5 Health and 0.1 Health Regen per 5 sec. per stack. 1 stack is gained per minion or monster kill and 10 stacks are gained per Takedown. Maximum bonuses:  Health and  Health Regen per 5 seconds.",
+      "description": "920 Health 30 Health Regen per 5 secondsPassive: Permanently gain 3.5 Health and 0.1 Health Regen per 5 sec. per stack. 1 stack is gained per minion or monster kill and 10 stacks are gained per Takedown. Maximum bonuses:  Health and  Health Regen per 5 seconds.",
       "tier": "legendary",
       "wikiPassives": [
         {
@@ -7007,7 +7007,7 @@
         "HealthRegen",
         "CooldownReduction"
       ],
-      "description": "400 Health 55 Magic Resist 4 Health Regen per 5 seconds 20% Cooldown ReductionLifeforce: Increases self-healing, Health Regen, Lifesteal, and Spell Vamp effects by 20%.",
+      "description": "400 Health 55 Magic Resist 20 Health Regen per 5 seconds 20% Cooldown ReductionLifeforce: Increases self-healing, Health Regen, Lifesteal, and Spell Vamp effects by 20%.",
       "tier": "legendary",
       "wikiPassives": [
         {
@@ -7039,9 +7039,9 @@
       "cost": 2750,
       "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/773102_bansheesveil.png",
       "categories": [
+        "Health",
         "SpellBlock",
-        "HealthRegen",
-        "SpellDamage"
+        "HealthRegen"
       ],
       "description": "450 Health 55 Magic ResistIntangibility: Grants a Spell Shield that blocks the next enemy ability. This Shield refreshes after no damage is taken from enemy champions for 25 seconds.Shadow Mending: Grants 45 Health Regen per 5 for up to 10 seconds after taking damage from an enemy champion or when the Spell Shield breaks.",
       "tier": "legendary",
@@ -7641,7 +7641,7 @@
         "NonbootsMovement",
         "AbilityHaste"
       ],
-      "description": "60 Ability Power 350 Health 20 Ability Haste SupersonicDash in target direction, unleashing missiles that deal magic damage.",
+      "description": "60 Ability Power 350 Health 10 Ability Haste SupersonicDash in target direction, unleashing missiles that deal magic damage.",
       "tier": "legendary",
       "wikiPassives": [],
       "wikiNotes": [],
@@ -7770,7 +7770,7 @@
       "wikiPassives": [
         {
           "label": "Unique - Wind's Fury:",
-          "text": "Basic attacks on-attack fire additional bolts at up to 2 enemies in front of you, each dealing 65% AD physical damage. Bolts apply on-hit effects and are affected by critical strike modifiers.The bolts will target the closest enemies to you that are not the main target."
+          "text": "Basic attacks on-attack fire additional bolts at up to 2 enemies in front of you, each dealing 60% AD physical damage. Bolts apply on-hit effects and are affected by critical strike modifiers.The bolts will target the closest enemies to you that are not the main target."
         }
       ],
       "wikiNotes": [
@@ -7835,12 +7835,12 @@
         "NonbootsMovement",
         "AbilityHaste"
       ],
-      "description": "95 Ability Power 400 Health 20 Ability Haste Active - Supersonic: Dash in target direction, unleashing an arc of magic missiles that deal damage.",
+      "description": "95 Ability Power 400 Health 10 Ability Haste Active - Supersonic: Dash in target direction, unleashing an arc of magic missiles that deal damage.",
       "tier": "legendary",
       "wikiPassives": [
         {
           "label": "Unique - Supersonic:",
-          "text": "Dash 275 units in the target direction, though not through terrain, then unleash an arc of 7 rockets forward which travel up to 1050 units; and upon collision with an enemy or terrain, explode in a 185-radius area. Enemies within 85 units of your dash and ones hit by any rocket's explosion are dealt 100 (+ 10% AP) magic damage, once per cast (50 second cooldown).Supersonic resets the user's basic attack timer."
+          "text": "Dash 275 units in the target direction, though not through terrain, then unleash an arc of 7 rockets forward which travel up to 1050 units; and upon collision with an enemy or terrain, explode in a 185-radius area. Enemies within 85 units of your dash and ones hit by any rocket's explosion are dealt 135 (+ 15% AP) magic damage, once per cast (50 second cooldown).Supersonic resets the user's basic attack timer."
         }
       ],
       "wikiNotes": [
@@ -8008,7 +8008,7 @@
         "HealthRegen",
         "NonbootsMovement"
       ],
-      "description": "76 Magic Resist 8% Move Speed 20 Health Regen per 5 secondsSteadfast: Regenerate an additional  health per 5 seconds.",
+      "description": "76 Magic Resist 8% Move Speed 40 Health Regen per 5 secondsSteadfast: Regenerate an additional  health per 5 seconds.",
       "tier": "legendary",
       "wikiPassives": [
         {
@@ -8658,6 +8658,10 @@
         {
           "label": "Unique Passive - Hex Cannon:",
           "text": "20% spell vamp."
+        },
+        {
+          "label": "Unique Passive - Reload:",
+          "text": "Basic attacks on-hit and single-target ability against champions reduce the cooldown of this item's active by 3 seconds."
         },
         {
           "label": "Unique Passive - Infinite Precision:",
@@ -10203,7 +10207,7 @@
       "wikiPassives": [
         {
           "label": "Unique - Wind's Fury:",
-          "text": "Basic attacks on-attack fire additional bolts at up to 2 enemies in front of you, each dealing 65% AD physical damage. Bolts apply on-hit effects and are affected by critical strike modifiers.The bolts will target the closest enemies to you that are not the main target."
+          "text": "Basic attacks on-attack fire additional bolts at up to 2 enemies in front of you, each dealing 60% AD physical damage. Bolts apply on-hit effects and are affected by critical strike modifiers.The bolts will target the closest enemies to you that are not the main target."
         }
       ],
       "wikiNotes": [

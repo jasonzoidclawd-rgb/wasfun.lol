@@ -1,6 +1,6 @@
 {
-  "patch": "26.19",
-  "scraped_at": "2026-10-06T01:59:49.775825+00:00",
+  "patch": "26.20",
+  "scraped_at": "2026-10-08T22:20:28.926718+00:00",
   "schemaVersion": "augment-truth-step5",
   "sources": {
     "definition": "data/internal/augment-base-catalog.json",
@@ -89,7 +89,7 @@
       "wikiRarity": "gold",
       "description_zh_TW": "任務：擁有@StackThreshold@層以上的雄心之鋼。 獎勵：雄心之鋼堆層乘以@StackMultiplication@倍。",
       "description_zh_CN": "任务：需求：持有【心之钢】且层数在@StackThreshold@层或以上。 奖励：将你的心之钢层数乘以@StackMultiplication@。",
-      "description_ja": "クエスト: @StackThreshold@スタック以上の「心の鋼」を所有する。 報酬: 「心の鋼」のスタックが@StackMultiplication@倍になる。",
+      "description_ja": "クエスト: @StackThreshold@スタック以上の「心の鋼」を所持する。 報酬: 「心の鋼」のスタックが@StackMultiplication@倍になる。",
       "description_ko": "퀘스트: @StackThreshold@중첩 이상 적용된 강철심장을 보유해야 합니다. 보상: 강철심장 중첩이 @StackMultiplication@배가 됩니다."
     },
     {
@@ -407,7 +407,7 @@
       "wikiRarity": "prismatic",
       "description_zh_TW": "立即獲得一個巴米灰燼。 任務：持有日炎聖盾和虛偽光彩。 獎勵：這些道具能合成虛空獻祭。",
       "description_zh_CN": "即刻：获得1个【斑比的熔渣】。 任务：持有日炎圣盾和璀璨回响。 奖励：将这些装备合成为虚空献祭。",
-      "description_ja": "即時: 「バミ シンダー」を1個獲得する。 クエスト: サンファイア イージスとホロウ レディアンスを所持する。 報酬: これらのアイテムが組み合わさってヴォイドの猛火になる。",
+      "description_ja": "即時: 「バミ シンダー」を1個獲得する。 クエスト: 「サンファイア イージス」と「ホロウ レディアンス」を所持する。 報酬: これらのアイテムが組み合わさって「ヴォイドの猛火」になる。",
       "description_ko": "즉시: 바미의 불씨를 획득합니다. 퀘스트: 태양불꽃 방패와 공허한 광휘를 보유해야 합니다. 보상: 두 아이템이 공허의 불길로 합쳐집니다."
     },
     {
@@ -949,10 +949,10 @@
       "name_ko": "상급 조준경 부착",
       "wikiDescription": "Gain ( 200 / 100) bonus attack range.",
       "wikiRarity": "gold",
-      "description_zh_TW": "增加@MeleeRangeIncrease@攻擊距離，遠程英雄則減至@RangedRangeIncrease@。",
-      "description_zh_CN": "获得@MeleeRangeIncrease@攻击距离，如果你是远程英雄则降低至@RangedRangeIncrease@攻击距离。",
-      "description_ja": "射程距離が@MeleeRangeIncrease@(遠隔攻撃チャンピオンの場合は@RangedRangeIncrease@)増加する。",
-      "description_ko": "공격 사거리가 @MeleeRangeIncrease@ 증가합니다. (원거리 챔피언은 @RangedRangeIncrease@만 증가)"
+      "description_zh_TW": "獲得@RangeIncrease@攻擊距離。",
+      "description_zh_CN": "获得@RangeIncrease@攻击距离。",
+      "description_ja": "射程距離が@RangeIncrease@増加する。",
+      "description_ko": "공격 사거리가 @RangeIncrease@ 증가합니다."
     },
     {
       "augmentId": "ARAM_StackosaurusRex",
@@ -1023,7 +1023,7 @@
       "wikiRarity": "silver",
       "description_zh_TW": "造成技能傷害時，發射1+@AdditionalMis@枚飛彈，每一枚造成@Damage@魔法傷害。 增加%i:scaleCrit% @CrtiChance*100@%暴擊率。",
       "description_zh_CN": "造成技能伤害时，发射1+@AdditionalMis@个飞弹，每个造成@Damage@魔法伤害。 此外，获得%i:scaleCrit%@CrtiChance*100@%暴击几率。",
-      "description_ja": "スキルダメージ時、1 + @AdditionalMis@個のミサイルを発射し、それぞれ@Damage@の魔法ダメージを与える。 %i:scaleCrit%クリティカル率が@CrtiChance*100@%増加する。",
+      "description_ja": "スキルダメージ時、1 + @AdditionalMis@発のミサイルを発射し、それぞれ@Damage@の魔法ダメージを与える。 %i:scaleCrit%クリティカル率が@CrtiChance*100@%増加する。",
       "description_ko": "스킬 피해를 입히면 투사체 1+@AdditionalMis@개를 발사해 각각 @Damage@의 마법 피해를 입힙니다. %i:scaleCrit% 치명타 확률이 @CrtiChance*100@% 증가합니다."
     },
     {
@@ -1876,7 +1876,7 @@
       "name_zh_TW": "牙仙",
       "name_ja": "歯の妖精",
       "name_ko": "이빨 요정",
-      "wikiDescription": "When you deal damage to an enemy champion equal to or more than 25% of their maximum health within 2.5 seconds, they drop a Tooth on the ground (4 second cooldown per target). You can pick up this Tooth by moving over it, granting you a Dental Records stack. For each stack, you gain 3 lethality and flat magic penetration.",
+      "wikiDescription": "When you deal post-mitigation damage to an enemy champion equal to or more than 25% of their maximum health within 2.5 seconds, they drop a Tooth on the ground (4 second cooldown per target). You can pick up this Tooth by moving over it, granting you a Dental Records stack. For each stack, you gain 3 lethality and flat magic penetration.",
       "wikiRarity": "gold",
       "description_zh_TW": "暴擊敵軍會掉落牙齒。撿起牙齒會永久獲得物理致命和魔法穿透。",
       "description_zh_CN": "爆裂敌人会掉落牙齿。拾取牙齿会提供给你永久的穿甲和法术穿透。",
@@ -1950,7 +1950,7 @@
       "name_zh_TW": "轉換惡作劇",
       "name_ja": "魔攻のいたずら",
       "name_ko": "마법사 (물리)",
-      "wikiDescription": "Convert all of your ability power into bonus attack damage at a rate of 1 bonus attack damage per 1.66 ability power. Additionally, increase your total attack damage by 15%. Does not convert the Ability Power obtained from Riftmaker's Void Infusion, nor from Archangel's Staff or Seraph's Embrace's Awe.(bug)",
+      "wikiDescription": "Convert all of your ability power into bonus attack damage at a rate of 1 bonus attack damage per 1.66 ability power. Additionally, increase your total attack damage by 15%.",
       "wikiRarity": "silver",
       "description_zh_TW": "將魔攻轉換為額外物攻。增加@ADAmp*100@%物攻。",
       "description_zh_CN": "将法术强度转化为额外攻击力。获得@ADAmp*100@%攻击力。",
@@ -2315,10 +2315,10 @@
       "name_ko": "조준경 부착",
       "wikiDescription": "Gain ( 75 / 50) bonus attack range.",
       "wikiRarity": "silver",
-      "description_zh_TW": "增加@MeleeRangeIncrease@攻擊距離，遠攻英雄則減至只增加@RangedRangeIncrease@攻擊距離。",
-      "description_zh_CN": "获得@MeleeRangeIncrease@攻击距离，如果你是远程英雄则降低至@RangedRangeIncrease@攻击距离。",
-      "description_ja": "射程距離が@MeleeRangeIncrease@(遠隔攻撃チャンピオンの場合は@RangedRangeIncrease@)増加する。",
-      "description_ko": "공격 사거리가 @MeleeRangeIncrease@ 증가합니다. (원거리 챔피언은 @RangedRangeIncrease@만 증가)"
+      "description_zh_TW": "獲得@RangeIncrease@攻擊距離。",
+      "description_zh_CN": "获得@RangeIncrease@攻击距离。",
+      "description_ja": "射程距離が@RangeIncrease@増加する。",
+      "description_ko": "공격 사거리가 @RangeIncrease@ 증가합니다."
     },
     {
       "augmentId": "SwiftAndSafe",
@@ -2996,7 +2996,7 @@
       "name_ko": "확고한 의지로",
       "wikiDescription": "Upgrades one of your champion's abilities, empowering the ability to grant you 1 / 2 / 3 (based on level) bonus armor or bonus magic resistance permanently when it damages an enemy champion, stacking infinitely (5 second cooldown per target per cast instance). The resistance type granted is based on the target's adaptive type: bonus armor for physical and bonus magic resistance for magic. If this is not your first augment, gain 20 bonus armor and bonus magic resistance.",
       "wikiRarity": "silver",
-      "description_zh_TW": "「{{SpellName}}」對敵方英雄造成傷害時，增加@ARMR_Inc@物防和魔防。",
+      "description_zh_TW": "「{{Spellname}}」對敵方英雄造成傷害時，增加@ARMR_Inc@物防和魔防。",
       "description_zh_CN": "当【{{SpellName}}】技能对敌方英雄造成伤害时，获得@ARMR_Inc@护甲和魔法抗性。",
       "description_ja": "{{Spellname}}で敵チャンピオンにダメージを与えると、物理防御と魔法防御が@ARMR_Inc@増加する。",
       "description_ko": "{{Spellname}} 스킬로 적 챔피언에게 피해를 입히면 방어력 및 마법 저항력이 @ARMR_Inc@ 증가합니다."
@@ -3030,7 +3030,7 @@
       "name_zh_TW": "腿部訓練日",
       "name_ja": "レッグデー",
       "name_ko": "하체 운동의 날",
-      "wikiDescription": "Gain 50 bonus movement speed and 40% slow resist.",
+      "wikiDescription": "Gain 50 bonus movement speed and 50% slow resist.",
       "wikiRarity": "silver",
       "description_zh_TW": "獲得@MovementSpeed@跑速和@SlowResist*100@%緩速抗性。",
       "description_zh_CN": "获得@MovementSpeed@移动速度和@SlowResist*100@%减速抗性。",
@@ -5351,12 +5351,12 @@
       "name_zh_TW": "強化攻擊",
       "name_ja": "パワーアップ",
       "name_ko": "도취",
-      "wikiDescription": "Basic attacks on-hit against enemy champions consume 2.5% of your maximum mana to deal bonus magic damage equal to 4.5% of your maximum mana. This damage can critically strike for (100% + 30%) bonus damage.",
+      "wikiDescription": "Basic attacks against enemy champions deal bonus magic damage on-hit equal to ( 7% / 5.6%) of your maximum mana. This damage can critically strike for (100% + 30%) bonus damage.",
       "wikiRarity": "silver",
-      "description_zh_TW": "%i:OnHit%命中會消耗@Calc_Mana_Cost@魔力造成@Calc_Damage@魔法傷害，此傷害可暴擊。",
-      "description_zh_CN": "%i:OnHit%攻击特效消耗@Calc_Mana_Cost@法力值以造成@Calc_Damage@魔法伤害，这个伤害可以暴击。",
-      "description_ja": "%i:OnHit%通常攻撃時、@Calc_Mana_Cost@マナを消費して魔法ダメージを@Calc_Damage@与える。このダメージはクリティカル判定を持つ。",
-      "description_ko": "%i:OnHit% 적중 시 마나를 @Calc_Mana_Cost@ 소모해 @Calc_Damage@의 마법 피해를 입힙니다. 이 피해량에는 치명타가 적용될 수 있습니다."
+      "description_zh_TW": "%i:OnHit%命中會造成@Calc_Damage@魔法傷害，此傷害可暴擊。",
+      "description_zh_CN": "%i:OnHit%攻击特效造成@Calc_Damage@魔法伤害，这个伤害可以暴击。",
+      "description_ja": "%i:OnHit%通常攻撃時、@Calc_Damage@の魔法ダメージを与える。このダメージはクリティカル判定を持つ。",
+      "description_ko": "%i:OnHit% 적중 시 @Calc_Damage@의 마법 피해를 입힙니다. 이 피해에는 치명타가 적용될 수 있습니다."
     },
     {
       "augmentId": "SpellVolley",
@@ -5744,7 +5744,7 @@
       "name_zh_TW": "鯊魚風暴",
       "name_ja": "シャークテンペスト",
       "name_ko": "상어 폭풍",
-      "wikiDescription": "Your Mark is empowered to circle sharks around it in a 300 radius, dealing 50 – 100 (based on level) magic damage to enemies it passes through as it travels and slowing targets hit by 30% for 1 second. If the missile hits an enemy champion, the sharks circle around their location in a 425 radius instead for 3 seconds, dealing「 25 – 75 (based on level) (+ 20% bonus AD) (+ 12% AP) magic damage every second 」「 75 – 225 (based on level) (+ 60% bonus AD) (+ 36% AP) total magic damage over the duration 」to enemies within the area and slowing them by 30% for 3 seconds. If Mark is not equipped, you will be prompted to replace one of your summoner spells with Mark. The damage dealt by this augment counts as area damage, thus it is able to trigger spell effects.",
+      "wikiDescription": "Your Mark is empowered to circle sharks around it in a 300 radius, dealing 100 – 200 (based on level) magic damage to enemies it passes through as it travels and slowing targets hit by 40% for 1 second. If the missile hits an enemy champion, the sharks circle around their location in a 425 radius instead for 3 seconds, dealing「 30 – 90 (based on level) (+ 25% bonus AD) (+ 15% AP) magic damage every second 」「 90 – 270 (based on level) (+ 75% bonus AD) (+ 45% AP) total magic damage over the duration 」to enemies within the area and slowing them by 40% for 3 seconds. If Mark is not equipped, you will be prompted to replace one of your summoner spells with Mark. The damage dealt by this augment counts as area damage, thus it is able to trigger spell effects.",
       "wikiRarity": "gold",
       "description_zh_TW": "鯊魚會圍繞你的雪球盤旋，緩速並傷害鄰近敵軍。當你的雪球命中英雄時，對方會被困在鯊魚風暴中！",
       "description_zh_CN": "鲨鱼们环绕着你的【雪球】，对附近的敌人们造成伤害和减速。当你的【雪球】命中一个英雄时，其会陷入一阵鲨鱼风暴之中！",
@@ -5819,7 +5819,7 @@
       "name_zh_TW": "觸發地獄火狂襲",
       "name_ja": "巻き起こるインフェルノ",
       "name_ko": "지옥불 난사 발동",
-      "wikiDescription": "Your damaging basic attacks and abilities against at least one enemy champion unique from the previous damaging hit made against champions generate a stack of Style for 6 seconds, refreshing on subsequent unique or non-unique hits and stacking up to 7 times. For each stack, gain 4.25% / 4.5% / 4.75% / 5% (based on level) bonus movement speed, up to a maximum of 29.75% / 31.5% / 33.25% / 35% (based on level). Upon reaching maximum Style stacks, you unleash a torrent of shots for 2.277 seconds, during which you rapidly shoot at nearby enemies over 2.013 seconds at sporadic times in 0.2-second intervals each (up to 10 times per enemy), dealing 20 – 40 (based on level) (+ 40% AD) (+ 25% AP) physical damage with each shot, reduced by 75% against minions. Enemies below 30% of their maximum health are critically struck for「 double damage 」「 40 – 80 (based on level) (+ 80% AD) (+ 50% AP) physical damage 」(15 second cooldown). This effect ends prematurely if you become affected by cast-inhibiting crowd control. Style stacks are represented by grades (→→→→→→). The stacks are consumed at the end of the shooting effect. Shot damage applies life steal. The Style stack count and corresponding symbol letter (see above) is indicated underneath your champion's model. Samira cannot use Inferno Trigger during Triggered Inferno",
+      "wikiDescription": "Your damaging basic attacks and abilities against at least one enemy champion unique from the previous damaging hit made against champions generate a stack of Style for 6 seconds, refreshing on subsequent unique or non-unique hits and stacking up to 7 times. For each stack, gain 4.25% / 4.5% / 4.75% / 5% (based on level) bonus movement speed, up to a maximum of 29.75% / 31.5% / 33.25% / 35% (based on level). Upon reaching maximum Style stacks, you unleash a torrent of shots for 2.277 seconds, during which you rapidly shoot at nearby enemies over 2.013 seconds at sporadic times in 0.2-second intervals each (up to 10 times per enemy), dealing 20 – 40 (based on level) (+ 40% AD) (+ 25% AP) physical damage with each shot, reduced by 75% against minions. Enemies below 30% of their maximum health are critically struck for「 double damage 」「 40 – 80 (based on level) (+ 80% AD) (+ 50% AP) physical damage 」(5 second cooldown). This effect ends prematurely if you become affected by cast-inhibiting crowd control. Style stacks are represented by grades (→→→→→→). The stacks are consumed at the end of the shooting effect. Shot damage applies life steal. The Style stack count and corresponding symbol letter (see above) is indicated underneath your champion's model. Samira cannot use Inferno Trigger during Triggered Inferno",
       "wikiRarity": "prismatic",
       "description_zh_TW": "獲得敢死風采。煞氣等級達到S時，自動使用「地獄火狂襲」。",
       "description_zh_CN": "获得悍勇本色。在你达到S评价等级时，自动使用炼狱扳机。",
@@ -6538,7 +6538,7 @@
       "wikiDescription": "You gain a health threshold equal to 70% maximum health which cannot be modified nor exceeded by any means. In return, you deal bonus true damage equal to ( 25% / 15%) of all of the damage you deal pre-mitigation.",
       "wikiRarity": "prismatic",
       "description_zh_TW": "最大生命減少@HPReductionPerc*100@%。造成額外@TrueDamagePercSplit@真實傷害。",
-      "description_zh_CN": "减少@HPReductionPerc*100@%最大生命值。造成@TrueDamagePercSplit@额外真实伤害。",
+      "description_zh_CN": "减少@HPReductionPerc*100@%最大生命值。造成额外的@TrueDamagePercSplit@伤害作为真实伤害。",
       "description_ja": "最大体力が@HPReductionPerc*100@%低下する。追加で@TrueDamagePercSplit@の確定ダメージを与える。",
       "description_ko": "최대 체력이 @HPReductionPerc*100@% 감소합니다. 피해량의 @TrueDamagePercSplit@만큼 추가 고정 피해를 입힙니다."
     },
@@ -6613,7 +6613,7 @@
       "wikiRarity": "prismatic",
       "description_zh_TW": "獲得召喚師技能「黑暗時刻」。創造一個區域，將其中所有人傳送到另一個次元。",
       "description_zh_CN": "获得当黑暗到来召唤师技能。生成一个地带来将它其中的所有人传送到另一个位面。",
-      "description_ja": "サモナースペルの闇の訪れを獲得する。ゾーンを生成し、範囲内にいる全員を別次元に転送する。",
+      "description_ja": "サモナースペルの「闇の訪れ」を獲得する。ゾーンを生成し、範囲内にいる全員を別次元に転送する。",
       "description_ko": "어둠이 드리우면 소환사 주문을 얻습니다. 내부의 모든 대상을 다른 차원으로 이동시키는 영역을 생성합니다."
     },
     {
@@ -7221,7 +7221,7 @@
       "name_ko": "카피바라 폭격",
       "description_zh_TW": "獲得召喚師技能「空降水豚」。 在短暫延遲後，召喚出水豚，造成@DamagetoChampions*100@%最大生命的真實傷害。",
       "description_zh_CN": "获得卡皮巴拉空投作为一个召唤师技能。 在一阵延迟后，召唤一个卡皮巴拉落下，造成@DamagetoChampions*100@%最大生命值的真实伤害。",
-      "description_ja": "サモナースペルとしてドロッピバラを獲得する。 発動から少し遅れて、カピバラが降り注ぎ、最大体力の@DamagetoChampions*100@%にあたる確定ダメージを与える。",
+      "description_ja": "サモナースペルとして「ドロッピバラ」を獲得する。 発動から少し遅れて、カピバラが降り注ぎ、最大体力の@DamagetoChampions*100@%にあたる確定ダメージを与える。",
       "description_ko": "카피바라 폭격 소환사 주문을 얻습니다. 잠시 후 카피바라를 소환해 최대 체력의 @DamagetoChampions*100@%에 해당하는 고정 피해를 입힙니다."
     },
     {
@@ -8847,7 +8847,7 @@
       "name_ko": "공허 돌진",
       "wikiDescription": "Upgrades one of your champion's abilities that has a dash, empowering the ability to spawn a void zone (250 radius) at the dash's destination after a 0.3-second delay. Enemy champions within the zone are dealt 80 – 400 (based on level) (+ 100% ability haste) magic damage and are slowed by 35% for 1 second.",
       "wikiRarity": "gold",
-      "description_zh_TW": "使用「{{SpellName}}」衝刺時會生成一個虛空區域，緩速敵方英雄並造成魔法傷害。",
+      "description_zh_TW": "使用「{{Spellname}}」衝刺時會生成一個虛空區域，緩速敵方英雄並造成魔法傷害。",
       "description_zh_CN": "用【{{SpellName}}】技能冲刺时会产生一片【虚空地带】来对敌方英雄们造成减速和魔法伤害。",
       "description_ja": "{{Spellname}}でダッシュすると「ヴォイドゾーン」を発生させる。このゾーンは敵チャンピオンにスロウ効果と魔法ダメージを与える。",
       "description_ko": "{{Spellname}} 스킬로 돌진 시 적 챔피언을 둔화시키고 마법 피해를 입히는 공허 지대를 생성합니다."

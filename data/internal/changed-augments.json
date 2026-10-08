@@ -82,6 +82,107 @@
     }
    ],
    "unmatchedNames": []
+  },
+  "26.20": {
+   "patch": "26.20",
+   "parsedAt": "2026-10-08T22:34:19.897452+00:00",
+   "status": "provisional",
+   "policyWhileProvisional": "treat every augment as changed",
+   "sources": {
+    "patchNotes": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-20-notes",
+    "patchNotesPublishedAt": "2026-10-06T18:00:00.000Z",
+    "patchNotesMayhemSection": true,
+    "cdragonDiffEvents": 1
+   },
+   "changed": [
+    {
+     "augmentId": "ARAM_DivineDomain",
+     "evidence": [
+      "patch-notes:bugfix"
+     ]
+    },
+    {
+     "augmentId": "ARAM_InfernalSoul",
+     "evidence": [
+      "patch-notes:bugfix"
+     ]
+    },
+    {
+     "augmentId": "ARAM_InfernoTriggered",
+     "evidence": [
+      "patch-notes:balance"
+     ]
+    },
+    {
+     "augmentId": "ARAM_Juiced",
+     "evidence": [
+      "patch-notes:balance",
+      "cdragon-diff:text"
+     ]
+    },
+    {
+     "augmentId": "ARAM_LegDay",
+     "evidence": [
+      "patch-notes:balance"
+     ]
+    },
+    {
+     "augmentId": "ARAM_Minionmancer",
+     "evidence": [
+      "patch-notes:bugfix"
+     ]
+    },
+    {
+     "augmentId": "ARAM_SkilledSniper",
+     "evidence": [
+      "patch-notes:bugfix"
+     ]
+    },
+    {
+     "augmentId": "Ability_SelfAOE_DoubleCast",
+     "evidence": [
+      "patch-notes:bugfix"
+     ]
+    },
+    {
+     "augmentId": "FishBait",
+     "evidence": [
+      "patch-notes:bugfix"
+     ]
+    },
+    {
+     "augmentId": "KingMe",
+     "evidence": [
+      "patch-notes:bugfix"
+     ]
+    },
+    {
+     "augmentId": "Missile_Split",
+     "evidence": [
+      "patch-notes:balance",
+      "patch-notes:bugfix"
+     ]
+    },
+    {
+     "augmentId": "PromQueen",
+     "evidence": [
+      "patch-notes:bugfix"
+     ]
+    },
+    {
+     "augmentId": "SharkTempest",
+     "evidence": [
+      "patch-notes:balance"
+     ]
+    }
+   ],
+   "unmatchedNames": [
+    {
+     "augmentId": null,
+     "name": "Squishy Slappy Grab",
+     "evidence": "patch-notes:balance"
+    }
+   ]
   }
  }
 }

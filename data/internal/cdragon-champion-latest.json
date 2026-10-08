@@ -3,9 +3,9 @@
   "entity_type": "champion",
   "branch": "latest",
   "lane": "live",
-  "source_version": "16.19.8230722+branch.releases-16-19.content.release",
-  "source_patch_label": "26.19",
-  "observed_at": "2026-10-06T02:10:23.792554Z",
+  "source_version": "16.20.8248524+branch.releases-16-20.content.release",
+  "source_patch_label": "26.20",
+  "observed_at": "2026-10-08T22:29:46.567497Z",
   "source_url": "",
   "entities": [
     {
@@ -28749,7 +28749,7 @@
           "armor": 26.0,
           "armorPerLevel": 4.599999904632568,
           "attackDamage": 59.0,
-          "attackDamagePerLevel": 3.5,
+          "attackDamagePerLevel": 3.0,
           "attackRange": 600.0,
           "attackSpeed": 0.6579999923706055,
           "attackSpeedPerLevel": 3.0,
@@ -32931,7 +32931,7 @@
           "armor": 28.0,
           "armorPerLevel": 4.199999809265137,
           "attackDamage": 60.0,
-          "attackDamagePerLevel": 2.5,
+          "attackDamagePerLevel": 2.9000000953674316,
           "attackRange": 500.0,
           "attackSpeed": 0.6380000114440918,
           "attackSpeedPerLevel": 2.5,
@@ -56341,12 +56341,12 @@
             },
             "cooldown": "@Cooldown@s %i:cooldown%",
             "cooldown_coefficients": [
-              22.0,
-              21.0,
               20.0,
               19.0,
               18.0,
-              18.0
+              17.0,
+              16.0,
+              15.0
             ],
             "cost": "@Cost@ @AbilityResourceName@",
             "cost_coefficients": [
@@ -56455,12 +56455,12 @@
               6500.0,
               7000.0,
               7500.0,
-              7500.0
+              8000.0
             ]
           }
         },
         "base_stats": {
-          "armor": 25.0,
+          "armor": 23.0,
           "armorPerLevel": 4.699999809265137,
           "attackDamage": 58.0,
           "attackDamagePerLevel": 2.700000047683716,
@@ -56472,7 +56472,7 @@
           "healthPerLevel": 99.0,
           "healthRegen": 0.6000000238418579,
           "healthRegenPerLevel": 0.10000000149011612,
-          "magicResistance": 31.0,
+          "magicResistance": 34.0,
           "moveSpeed": 330.0
         }
       },
@@ -67084,12 +67084,12 @@
             ],
             "cost": "@Cost@ @AbilityResourceName@",
             "cost_coefficients": [
-              46.0,
-              42.0,
-              38.0,
-              34.0,
               30.0,
-              26.0
+              30.0,
+              30.0,
+              30.0,
+              30.0,
+              30.0
             ],
             "effect_amounts": {
               "Effect10Amount": [
@@ -67452,8 +67452,8 @@
           "attackSpeedRatio": 0.6700000166893005,
           "health": 580.0,
           "healthPerLevel": 98.0,
-          "healthRegen": 0.800000011920929,
-          "healthRegenPerLevel": 0.10000000149011612,
+          "healthRegen": 1.100000023841858,
+          "healthRegenPerLevel": 0.07999999821186066,
           "magicResistance": 33.0,
           "moveSpeed": 330.0
         }
@@ -68374,7 +68374,7 @@
               20.0,
               18.0,
               16.0,
-              14.0
+              16.0
             ],
             "cost": "@Cost@ @AbilityResourceName@",
             "cost_coefficients": [
@@ -68496,7 +68496,7 @@
           "attackSpeed": 0.6470000147819519,
           "attackSpeedPerLevel": 1.5,
           "attackSpeedRatio": 0.6470000147819519,
-          "health": 630.0,
+          "health": 610.0,
           "healthPerLevel": 98.0,
           "healthRegen": 1.100000023841858,
           "healthRegenPerLevel": 0.10000000149011612,
@@ -77659,12 +77659,12 @@
             },
             "cooldown": "@Cooldown@s %i:cooldown%",
             "cooldown_coefficients": [
-              140.0,
               120.0,
+              110.0,
               100.0,
-              90.0,
-              80.0,
-              8.0
+              100.0,
+              100.0,
+              100.0
             ],
             "cost": "No Cost",
             "cost_coefficients": [
@@ -84067,12 +84067,12 @@
             ],
             "cost": "@Cost@ @AbilityResourceName@",
             "cost_coefficients": [
-              40.0,
               45.0,
               50.0,
               55.0,
               60.0,
-              65.0
+              65.0,
+              70.0
             ],
             "effect_amounts": {
               "Effect10Amount": [
