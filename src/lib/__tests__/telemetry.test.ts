@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import { gzipSync } from "node:zlib";
 import { describe, expect, test } from "vitest";
 import { parseBatch } from "../telemetry/validate";
 import {
@@ -181,6 +182,93 @@ describe("telemetry upload handler", () => {
     });
     const response = await handleTelemetryUpload(request, deps());
     expect(response.status).toBe(413);
+  });
+
+  // The desktop collector (overlay/src-tauri/src/upload_queue.rs) sends a
+  // gzip-encoded {schemaVersion, matches} envelope; the fixture is one of its
+  // batches.
+  const COLLECTOR_BATCH = readFileSync(
+    path.join(process.cwd(), "docs/handoffs/fixtures/m3a/sample-batch-v1.json.gz"),
+  );
+  const gzip = (text: string) => gzipSync(Buffer.from(text));
+  const collectorHeaders = {
+    authorization: "Bearer good-token",
+    "content-type": "application/json",
+    "content-encoding": "gzip",
+    "x-mayhem-schema-version": "1",
+  };
+
+  test("accepts the collector's gzip-encoded batch envelope", async () => {
+    const request = new Request("http://test.local", {
+      method: "POST",
+      headers: collectorHeaders,
+      body: COLLECTOR_BATCH,
+    });
+    const response = await handleTelemetryUpload(request, deps());
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual({ accepted: 1, duplicates: 0 });
+  });
+
+  test("accepts an uncompressed batch envelope", async () => {
+    const request = new Request("http://test.local", {
+      method: "POST",
+      headers: { authorization: "Bearer good-token" },
+      body: JSON.stringify({ schemaVersion: 1, matches: [validMatch()] }),
+    });
+    const response = await handleTelemetryUpload(request, deps());
+    expect(response.status).toBe(200);
+    expect((await response.json()).accepted).toBe(1);
+  });
+
+  test("rejects an envelope with an unknown schema version", async () => {
+    const request = new Request("http://test.local", {
+      method: "POST",
+      headers: collectorHeaders,
+      body: gzip(JSON.stringify({ schemaVersion: 2, matches: [validMatch()] })),
+    });
+    const response = await handleTelemetryUpload(request, deps());
+    expect(response.status).toBe(400);
+    expect(await response.json()).toEqual({ error: "unsupported batch schema" });
+  });
+
+  test("rejects an envelope carrying anything besides schemaVersion and matches", async () => {
+    const request = new Request("http://test.local", {
+      method: "POST",
+      headers: collectorHeaders,
+      body: gzip(JSON.stringify({ schemaVersion: 1, matches: [validMatch()], summonerName: "someone" })),
+    });
+    const response = await handleTelemetryUpload(request, deps());
+    expect(response.status).toBe(400);
+  });
+
+  test("rejects a gzip body that does not decompress", async () => {
+    const request = new Request("http://test.local", {
+      method: "POST",
+      headers: collectorHeaders,
+      body: "not gzip at all",
+    });
+    const response = await handleTelemetryUpload(request, deps());
+    expect(response.status).toBe(400);
+  });
+
+  test("caps the decompressed size, not only the compressed one (413)", async () => {
+    const request = new Request("http://test.local", {
+      method: "POST",
+      headers: collectorHeaders,
+      body: gzip(" ".repeat(5_000_001)),
+    });
+    const response = await handleTelemetryUpload(request, deps());
+    expect(response.status).toBe(413);
+  });
+
+  test("rejects a content encoding it cannot decode (415)", async () => {
+    const request = new Request("http://test.local", {
+      method: "POST",
+      headers: { ...collectorHeaders, "content-encoding": "br" },
+      body: COLLECTOR_BATCH,
+    });
+    const response = await handleTelemetryUpload(request, deps());
+    expect(response.status).toBe(415);
   });
 
   test("streams uploads through the byte cap instead of using unbounded request.text()", async () => {

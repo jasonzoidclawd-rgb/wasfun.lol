@@ -39,18 +39,33 @@ function json(body: unknown, status: number): Response {
   return Response.json(body, { status });
 }
 
-async function readTextWithLimit(
-  request: Request,
-): Promise<{ ok: true; text: string } | { ok: false; status: number; error: string }> {
+type BodyRead = { ok: true; text: string } | { ok: false; status: number; error: string };
+
+/**
+ * Read the upload as text under MAX_BODY_BYTES. The desktop collector sends
+ * `Content-Encoding: gzip` (overlay/src-tauri/src/upload_queue.rs), so a gzip
+ * body is decompressed here and the cap applies to the decompressed bytes: a
+ * small compressed body cannot expand past it.
+ */
+async function readTextWithLimit(request: Request): Promise<BodyRead> {
   const declaredHeader = request.headers.get("content-length");
   const declaredLength = declaredHeader ? Number(declaredHeader) : 0;
   if (Number.isFinite(declaredLength) && declaredLength > MAX_BODY_BYTES) {
     return { ok: false, status: 413, error: "batch too large" };
   }
 
+  const encoding = (request.headers.get("content-encoding") ?? "identity").trim().toLowerCase();
+  if (encoding !== "identity" && encoding !== "gzip") {
+    return { ok: false, status: 415, error: "unsupported content encoding" };
+  }
+
   if (!request.body) return { ok: true, text: "" };
 
-  const reader = request.body.getReader();
+  const stream =
+    encoding === "gzip"
+      ? request.body.pipeThrough(new DecompressionStream("gzip"))
+      : request.body;
+  const reader = stream.getReader();
   const decoder = new TextDecoder();
   let bytes = 0;
   let text = "";
@@ -71,6 +86,20 @@ async function readTextWithLimit(
   } catch {
     return { ok: false, status: 400, error: "invalid request body" };
   }
+}
+
+/**
+ * The collector wraps its matches as `{ schemaVersion: 1, matches: [...] }`;
+ * a bare array of matches is still accepted.
+ */
+function unwrapBatch(raw: unknown): { ok: true; matches: unknown } | { ok: false; error: string } {
+  if (Array.isArray(raw) || raw === null || typeof raw !== "object") return { ok: true, matches: raw };
+  const envelope = raw as Record<string, unknown>;
+  const onlyEnvelopeKeys = Object.keys(envelope).every((key) => key === "schemaVersion" || key === "matches");
+  if (!onlyEnvelopeKeys || envelope.schemaVersion !== 1 || !Array.isArray(envelope.matches)) {
+    return { ok: false, error: "unsupported batch schema" };
+  }
+  return { ok: true, matches: envelope.matches };
 }
 
 export async function handleDeviceCode(request: Request, deps: TelemetryDeps): Promise<Response> {
@@ -140,7 +169,10 @@ export async function handleTelemetryUpload(request: Request, deps: TelemetryDep
     return json({ error: "invalid JSON body" }, 400);
   }
 
-  const parsed = parseBatch(raw);
+  const batch = unwrapBatch(raw);
+  if (!batch.ok) return json({ error: batch.error }, 400);
+
+  const parsed = parseBatch(batch.matches);
   if (!parsed.ok) {
     // Identity leakage is a hard 422 (the collector should never send it).
     const status = parsed.error === "identity field present" ? 422 : 400;
