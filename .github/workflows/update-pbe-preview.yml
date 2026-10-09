@@ -18,7 +18,11 @@ jobs:
       contents: write
 
     steps:
+      # The branch head, not the commit that queued this run: the other data
+      # publisher may have pushed while this run waited for the shared group.
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
 
       - uses: actions/setup-python@v5
         with:

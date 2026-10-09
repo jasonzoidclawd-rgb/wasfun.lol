@@ -158,4 +158,13 @@ describe("data publishers run normal CI before they push", () => {
       .flatMap((step) => commands(step).map((c) => checkKey(step, c)));
     expect(required.filter((check) => !enforced.includes(check))).toEqual([]);
   });
+
+  // Both publishers share one concurrency group, so one often waits for the
+  // other to push. Checking out the commit that queued the run instead of the
+  // branch head made the later push fail non-fast-forward (PBE preview runs
+  // of 2026-10-06, 10-07 and 10-08).
+  test.each(publishers)("%s checks out the branch head, not the commit that queued it", (file) => {
+    const checkout = /^ {6}- uses: actions\/checkout@\S+\n {8}with:\n(?: {10}\S.*\n)*? {10}ref: \$\{\{ github\.ref \}\}$/m;
+    expect(read(file)).toMatch(checkout);
+  });
 });
