@@ -551,7 +551,7 @@
     "loading": "載入中...",
     "error": "發生錯誤",
     "retry": "重試",
-    "dataSource_arammayhem": "統計數據來自 arammayhem.com，該網站未註明資料出處，也未公布場次；資料似乎來自中國伺服器（未經證實）。遊戲資料來自 Riot 的 CommunityDragon 與 Data Dragon。",
+    "dataSource_arammayhem": "統計數據來自 arammayhem.com，該網站表示其數據來自騰訊中國伺服器的 ARAM 大亂鬥對局，並非全球數據（我們尚未證實），且未公布場次。遊戲資料來自 Riot 的 CommunityDragon 與 Data Dragon。",
     "dataSource_aramgg": "強化統計數據來自 ARAMGG；該網站表示其排名依據騰訊中國公開統計快照（我們尚未證實）。遊戲資料來自 Riot 的 CommunityDragon 與 Data Dragon。",
     "notAffiliated": "與拳頭遊戲無關聯",
     "patchLabel": "版本 {patch}",
@@ -956,8 +956,8 @@
     "emailLabel": "電子郵件",
     "responseNote": "我們是小團隊，回覆可能需要幾天時間。",
     "dataTitle": "資料與更正",
-    "dataBody_arammayhem": "遊戲資料來源為 arammayhem.com 與 Riot 的 Data Dragon。發現錯誤嗎？告訴我們，我們會修正。",
-    "dataBody_aramgg": "遊戲資料來源為 ARAMGG 與 Riot 的 Data Dragon。發現錯誤嗎？告訴我們，我們會修正。"
+    "dataBody_arammayhem": "統計數據來自 arammayhem.com，遊戲資料來自 Riot 的 Data Dragon。發現錯誤嗎？告訴我們，我們會修正。",
+    "dataBody_aramgg": "統計數據來自 ARAMGG，遊戲資料來自 Riot 的 Data Dragon。發現錯誤嗎？告訴我們，我們會修正。"
   },
   "privacy": {
     "title": "隱私權與資料使用",
@@ -1025,7 +1025,7 @@
     "faq2Q": "與免費工具有什麼不同？",
     "faq2A": "免費工具呈現整體版本走向；顧問則為你實際拿到的增強選項評分 — 依你的英雄、回合與重骰 — 也就是你在遊戲中真正面對的抉擇。",
     "faq3Q": "這符合 Riot 的規範嗎？",
-    "faq3A": "wasfun.lol 使用公開資料與你自行輸入的內容，不會自動化遊戲操作或存取隱藏資訊，亦與 Riot Games 無關聯。",
+    "faq3A": "wasfun.lol 使用 Riot 的遊戲資料、第三方網站的統計數據（網站名稱列於「我們如何評級」頁面）與你自行輸入的內容，不會自動化遊戲操作或存取隱藏資訊，亦與 Riot Games 無關聯。",
     "faq4Q": "可以取消嗎？",
     "faq4A": "試用與邀請權限會自動到期 — 無需取消。你可隨時在「聯絡我們」頁面要求刪除帳號資料。"
   },
@@ -1184,7 +1184,7 @@
     "title": "我們如何評級",
     "lead": "評級的意義、數字的來源，以及數字無法告訴你的事。",
     "sources_h": "數字從哪裡來",
-    "sources_p_arammayhem": "勝率與選取率來自 arammayhem.com，每日擷取。該網站沒有說明數據來源；看起來涵蓋中國伺服器的對局，但我們無法證實。它只公布比率、不公布場數，而且增幅結果是所有英雄合計：各英雄的增幅勝率只是每個增幅整體勝率的複本，所以我們從不把它當成英雄自己的勝率。",
+    "sources_p_arammayhem": "勝率與選取率來自 arammayhem.com，每日擷取。該網站表示其數據來自騰訊中國伺服器的 ARAM 大亂鬥對局，並非全球數據，其他伺服器的選取率可能不同；我們無法證實這點。它只公布比率、不公布場數，而且增幅結果是所有英雄合計：各英雄的增幅勝率只是每個增幅整體勝率的複本，所以我們從不把它當成英雄自己的勝率。",
     "sources_p_aramgg": "勝率與選取率來自 ARAMGG（aramgg.com），每日擷取。ARAMGG 表示其英雄與增幅排名依據騰訊中國公開統計快照，且其配置使用公開的第三方 API；這兩項說法我們都尚未證實。ARAMGG 對部分資料列公布場數，其各英雄的增幅勝率在有提供時為該英雄自身的數據。公開頁面顯示的是每個增幅在所有英雄合計的比率。",
     "estimand_h": "測量的是什麼",
     "estimand_p": "數字是「選了這個選項的對局勝率」。這是關聯而非因果：較強的玩家與較長的對局可能更常選某些選項。每個選項會與同稀有度的其他選項比較（差值），雜訊以整組的平均勝率計算，而非它自己的勝率。",
@@ -1196,8 +1196,8 @@
     "patch_p": "評級依照目前版本的資料。我們測試過在新版本初期沿用上一版的結果，效果比只用新資料差，所以不這麼做。",
     "cannot_h": "數字無法告訴你的事",
     "cannot_p": "沒有對局數、沒有誤差範圍、沒有分英雄的增幅結果、沒有分段位或分階段的數據。出裝順序的勝率只計算完成該路線的對局，因此路線只互相排名，從不給評級。",
-    "provenance_arammayhem": "數據：arammayhem.com（未說明來源；地區未證實）。英雄與物品資料：Riot Games（Data Dragon、CommunityDragon）。",
-    "provenance_aramgg": "數據：ARAMGG（表示其排名使用騰訊中國公開統計快照；我們未證實）。英雄與物品資料：Riot Games（Data Dragon、CommunityDragon）。"
+    "provenance_arammayhem": "數據：<source>arammayhem.com</source>（表示其數據來自騰訊中國伺服器，並非全球數據；我們未證實）。英雄與物品資料：Riot Games（Data Dragon、CommunityDragon）。",
+    "provenance_aramgg": "數據：<source>ARAMGG</source>（表示其排名使用騰訊中國公開統計快照；我們未證實）。英雄與物品資料：Riot Games（Data Dragon、CommunityDragon）。"
   },
   "swap": {
     "title": "換角檢查",
@@ -1404,7 +1404,7 @@
     "prShort": "出現 {pr}%",
     "prUnlisted": "未列出",
     "moreLocked": "另有 {count} 個已鎖定",
-    "footnote_arammayhem": "依評分引擎為 {champion} 排序。WR 與 PR 都是該強化在所有英雄合計的整體數據，並非 {champion} 自身。{wrNote}「出現」是來源給出的該強化在 {champion} 上的出現率；來源未定義分母，也未公布場次，因此我們不把它標成 PR。數據來自 arammayhem.com（未註明資料出處）。",
+    "footnote_arammayhem": "依評分引擎為 {champion} 排序。WR 與 PR 都是該強化在所有英雄合計的整體數據，並非 {champion} 自身。{wrNote}「出現」是來源給出的該強化在 {champion} 上的出現率；來源未定義分母，也未公布場次，因此我們不把它標成 PR。數據來自 arammayhem.com（該網站表示其數據來自騰訊中國伺服器，並非全球數據；我們未證實）。",
     "footnote_aramgg": "依評分引擎為 {champion} 排序。WR 與 PR 都是該強化在所有英雄合計的整體數據，並非 {champion} 自身。{wrNote}「出現」是 ARAMGG 給出的該強化在 {champion} 上的出現率；其分母未定義，因此我們不把它標成 PR。數據來自 ARAMGG，該網站表示其依據騰訊中國公開統計快照。",
     "wrNote_globalCopy": "來源的分英雄強化 WR 只是整體 WR 的複製值。",
     "wrNote_championSpecific": "{source} 公布各英雄專屬的強化勝率，但此表只顯示每個強化在所有英雄合計的數值。",
@@ -1478,10 +1478,10 @@
     "faqSoonQ": "什麼時候可以付費加入？",
     "faqSoonA": "付費會員即將開放，開放購買前會先在此公布價格。在此之前，請使用邀請碼或試用碼加入。",
     "faqDataQ": "數據從哪裡來？",
-    "faqDataA_arammayhem": "英雄與強化數據來自 arammayhem.com。該網站未註明資料出處，也未公布樣本群體與場次，請將比率視為估計值。強化勝率與選取率為所有英雄合計。效果與圖示來自 Riot 的遊戲資料。",
+    "faqDataA_arammayhem": "英雄與強化數據來自 arammayhem.com。該網站表示其數據來自騰訊中國伺服器的 ARAM 大亂鬥對局，並非全球數據；我們尚未證實，且其未公布場次，請將比率視為估計值。強化勝率與選取率為所有英雄合計。效果與圖示來自 Riot 的遊戲資料。",
     "faqDataA_aramgg": "英雄與強化數據來自 ARAMGG。ARAMGG 表示其排名依據騰訊中國公開統計快照；我們尚未證實，且其樣本群體並未完整公開，請將比率視為估計值。強化勝率與選取率為所有英雄合計。效果與圖示來自 Riot 的遊戲資料。",
     "faqRiotQ": "Riot 允許嗎？",
-    "faqRiotA": "wasfun.lol 使用公開資料與你自行輸入的內容，不會自動操作遊戲或存取隱藏資訊，且與 Riot Games 無關。",
+    "faqRiotA": "wasfun.lol 使用 Riot 的遊戲資料、第三方網站的統計數據（網站名稱列於「我們如何評級」頁面）與你自行輸入的內容，不會自動操作遊戲或存取隱藏資訊，且與 Riot Games 無關。",
     "billingTitle": "帳單",
     "billingTrial": "免費試用至 {date}",
     "billingRenews": "{date} 續訂",

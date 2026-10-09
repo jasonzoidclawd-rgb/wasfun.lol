@@ -551,7 +551,7 @@
     "loading": "로딩 중...",
     "error": "문제가 발생했습니다",
     "retry": "재시도",
-    "dataSource_arammayhem": "통계 출처: arammayhem.com. 이 사이트는 데이터 출처나 게임 수를 공개하지 않으며, 중국 서버 데이터로 보입니다(미확인). 게임 데이터: Riot CommunityDragon 및 Data Dragon.",
+    "dataSource_arammayhem": "통계 출처: arammayhem.com. 이 사이트는 수치가 텐센트 중국 서버의 ARAM 메이헴 게임을 집계한 것이며 글로벌 데이터가 아니라고 밝히고 있습니다(저희는 미확인). 게임 수는 공개하지 않습니다. 게임 데이터: Riot CommunityDragon 및 Data Dragon.",
     "dataSource_aramgg": "증강 통계 출처: ARAMGG. 이 사이트는 순위가 텐센트 중국 공개 통계 스냅샷을 기반으로 한다고 밝히고 있습니다(저희는 확인하지 못했습니다). 게임 데이터: Riot CommunityDragon 및 Data Dragon.",
     "notAffiliated": "Riot Games와 무관합니다",
     "patchLabel": "패치 {patch}",
@@ -956,8 +956,8 @@
     "emailLabel": "이메일",
     "responseNote": "소규모 팀이라 회신에 며칠이 걸릴 수 있습니다.",
     "dataTitle": "데이터 및 정정",
-    "dataBody_arammayhem": "게임 데이터는 arammayhem.com과 Riot의 Data Dragon에서 가져옵니다. 잘못된 부분을 발견하면 알려 주세요. 수정하겠습니다.",
-    "dataBody_aramgg": "게임 데이터는 ARAMGG와 Riot의 Data Dragon에서 가져옵니다. 잘못된 부분을 발견하면 알려 주세요. 수정하겠습니다."
+    "dataBody_arammayhem": "통계는 arammayhem.com, 게임 데이터는 Riot의 Data Dragon에서 가져옵니다. 잘못된 부분을 발견하면 알려 주세요. 수정하겠습니다.",
+    "dataBody_aramgg": "통계는 ARAMGG, 게임 데이터는 Riot의 Data Dragon에서 가져옵니다. 잘못된 부분을 발견하면 알려 주세요. 수정하겠습니다."
   },
   "privacy": {
     "title": "개인정보 및 데이터 이용",
@@ -1025,7 +1025,7 @@
     "faq2Q": "무료 도구와 무엇이 다른가요?",
     "faq2A": "무료 도구는 전체 메타를 보여 줍니다. 어드바이저는 실제로 제시된 증강을 — 당신의 챔피언, 라운드, 리롤에 맞춰 — 채점합니다. 게임에서 실제로 마주하는 선택입니다.",
     "faq3Q": "Riot 규정에 어긋나지 않나요?",
-    "faq3A": "wasfun.lol은 공개 데이터와 사용자가 직접 입력한 내용을 사용합니다. 게임을 자동화하거나 숨겨진 정보에 접근하지 않으며 Riot Games와 무관합니다.",
+    "faq3A": "wasfun.lol은 Riot의 게임 데이터, 제3자 사이트의 통계('등급 산정 방법' 페이지에 사이트 이름 표기), 사용자가 직접 입력한 내용을 사용합니다. 게임을 자동화하거나 숨겨진 정보에 접근하지 않으며 Riot Games와 무관합니다.",
     "faq4Q": "취소할 수 있나요?",
     "faq4A": "체험 및 초대 이용권은 자동으로 만료됩니다 — 취소할 필요가 없습니다. 계정 데이터 삭제는 문의 페이지에서 언제든 요청할 수 있습니다."
   },
@@ -1184,7 +1184,7 @@
     "title": "등급 산정 방법",
     "lead": "등급의 의미, 숫자의 출처, 그리고 숫자가 알려 줄 수 없는 것.",
     "sources_h": "숫자의 출처",
-    "sources_p_arammayhem": "승률과 선택률은 arammayhem.com에서 매일 가져옵니다. 이 사이트는 수치의 출처를 밝히지 않습니다. 중국 서버의 게임을 집계한 것으로 보이지만 확인하지 못했습니다. 비율만 공개하고 게임 수는 공개하지 않으며, 증강 결과는 모든 챔피언 합계입니다. 챔피언별 증강 승률은 각 증강 전체 승률의 복사본이므로 챔피언 자신의 승률로 표시하지 않습니다.",
+    "sources_p_arammayhem": "승률과 선택률은 arammayhem.com에서 매일 가져옵니다. 이 사이트는 수치가 텐센트 중국 서버의 ARAM 메이헴 게임을 집계한 것으로 글로벌 데이터가 아니며 다른 서버에서는 선택률이 다를 수 있다고 밝히지만, 저희는 확인하지 못했습니다. 비율만 공개하고 게임 수는 공개하지 않으며, 증강 결과는 모든 챔피언 합계입니다. 챔피언별 증강 승률은 각 증강 전체 승률의 복사본이므로 챔피언 자신의 승률로 표시하지 않습니다.",
     "sources_p_aramgg": "승률과 선택률은 ARAMGG(aramgg.com)에서 매일 가져옵니다. ARAMGG는 챔피언과 증강 순위가 텐센트 중국 공개 통계 스냅샷을 기반으로 하고 빌드는 공개된 서드파티 API를 사용한다고 밝히고 있지만, 저희는 두 설명 모두 확인하지 못했습니다. ARAMGG는 일부 항목에 게임 수를 공개하며, 챔피언별 증강 승률은 제공되는 경우 해당 챔피언 자신의 수치입니다. 공개 페이지에는 각 증강의 모든 챔피언 합산 수치를 표시합니다.",
     "estimand_h": "무엇을 측정하는가",
     "estimand_p": "숫자는 '그 선택지를 고른 판의 승률'입니다. 이는 인과가 아니라 연관입니다. 더 강한 플레이어나 더 긴 판이 특정 선택지를 더 자주 고를 수 있습니다. 각 선택지는 같은 희귀도의 다른 선택지와 비교하며(차이), 노이즈는 그 선택지 자신의 승률이 아니라 세트 전체의 평균 승률로 계산합니다.",
@@ -1196,8 +1196,8 @@
     "patch_p": "등급은 현재 패치의 데이터를 따릅니다. 새 패치 초반에 이전 패치 결과를 이어 쓰는 방법을 시험했지만 새 데이터만 쓸 때보다 나빠서 사용하지 않습니다.",
     "cannot_h": "숫자가 알려 줄 수 없는 것",
     "cannot_p": "판 수, 오차 범위, 챔피언별 증강 결과, 티어별·단계별 수치는 없습니다. 빌드 순서 승률은 그 경로를 완성한 판만 계산하므로 경로끼리만 순위를 매기고 등급은 주지 않습니다.",
-    "provenance_arammayhem": "데이터: arammayhem.com(출처 미기재, 지역 미확인). 챔피언·아이템 데이터: Riot Games(Data Dragon, CommunityDragon).",
-    "provenance_aramgg": "데이터: ARAMGG(순위에 텐센트 중국 공개 통계 스냅샷을 사용한다고 밝힘, 저희는 미확인). 챔피언·아이템 데이터: Riot Games(Data Dragon, CommunityDragon)."
+    "provenance_arammayhem": "데이터: <source>arammayhem.com</source>(텐센트 중국 서버 데이터이며 글로벌 데이터가 아니라고 밝힘, 저희는 미확인). 챔피언·아이템 데이터: Riot Games(Data Dragon, CommunityDragon).",
+    "provenance_aramgg": "데이터: <source>ARAMGG</source>(순위에 텐센트 중국 공개 통계 스냅샷을 사용한다고 밝힘, 저희는 미확인). 챔피언·아이템 데이터: Riot Games(Data Dragon, CommunityDragon)."
   },
   "swap": {
     "title": "교체 확인",
@@ -1404,7 +1404,7 @@
     "prShort": "등장 {pr}%",
     "prUnlisted": "미표시",
     "moreLocked": "{count}개 더 잠김",
-    "footnote_arammayhem": "{champion}에 맞춰 평가 엔진으로 순위를 매겼습니다. WR과 PR은 모두 전체 챔피언 합산 수치이며 {champion} 자체 수치가 아닙니다. {wrNote} '등장'은 출처가 표시하는 {champion}에서의 등장률이며, 분모와 게임 수가 공개되지 않아 PR로 표기하지 않습니다. 통계 출처: arammayhem.com(데이터 출처 비공개).",
+    "footnote_arammayhem": "{champion}에 맞춰 평가 엔진으로 순위를 매겼습니다. WR과 PR은 모두 전체 챔피언 합산 수치이며 {champion} 자체 수치가 아닙니다. {wrNote} '등장'은 출처가 표시하는 {champion}에서의 등장률이며, 분모와 게임 수가 공개되지 않아 PR로 표기하지 않습니다. 통계 출처: arammayhem.com(텐센트 중국 서버 데이터이며 글로벌 데이터가 아니라고 밝힘, 저희는 미확인).",
     "footnote_aramgg": "{champion}에 맞춰 평가 엔진으로 순위를 매겼습니다. WR과 PR은 모두 전체 챔피언 합산 수치이며 {champion} 자체 수치가 아닙니다. {wrNote} '등장'은 ARAMGG가 표시하는 {champion}에서의 등장률이며, 분모가 정의되어 있지 않아 PR로 표기하지 않습니다. 통계 출처: ARAMGG(텐센트 중국 공개 통계 스냅샷 기반이라고 밝힘).",
     "wrNote_globalCopy": "출처의 챔피언별 증강 WR은 전체 WR을 복사한 값입니다.",
     "wrNote_championSpecific": "{source}는 챔피언별 증강 승률을 공개하지만, 이 표에는 각 증강의 전체 챔피언 합산 수치만 표시합니다.",
@@ -1478,10 +1478,10 @@
     "faqSoonQ": "언제부터 유료로 가입할 수 있나요?",
     "faqSoonA": "유료 멤버십이 곧 열리며, 구매가 가능해지기 전에 여기에서 가격을 안내합니다. 그전까지는 초대 코드나 체험 코드로 가입할 수 있습니다.",
     "faqDataQ": "수치는 어디서 오나요?",
-    "faqDataA_arammayhem": "챔피언과 증강 통계는 arammayhem.com에서 가져옵니다. 이 사이트는 데이터 출처, 표본 집단, 게임 수를 공개하지 않으므로 수치는 추정치로 보세요. 증강 승률과 선택률은 모든 챔피언 합산입니다. 효과와 아이콘은 Riot 게임 데이터입니다.",
+    "faqDataA_arammayhem": "챔피언과 증강 통계는 arammayhem.com에서 가져옵니다. 이 사이트는 텐센트 중국 서버의 ARAM 메이헴 게임을 집계한 것으로 글로벌 데이터가 아니라고 밝히지만 저희는 확인하지 못했고 게임 수도 공개하지 않으므로 수치는 추정치로 보세요. 증강 승률과 선택률은 모든 챔피언 합산입니다. 효과와 아이콘은 Riot 게임 데이터입니다.",
     "faqDataA_aramgg": "챔피언과 증강 통계는 ARAMGG에서 가져옵니다. ARAMGG는 순위가 텐센트 중국 공개 통계 스냅샷을 기반으로 한다고 밝히지만 저희는 확인하지 못했고 표본 집단도 완전히 공개되지 않으므로 수치는 추정치로 보세요. 증강 승률과 선택률은 모든 챔피언 합산입니다. 효과와 아이콘은 Riot 게임 데이터입니다.",
     "faqRiotQ": "Riot에서 허용하나요?",
-    "faqRiotA": "wasfun.lol은 공개 데이터와 사용자가 직접 입력한 내용만 사용하며, 게임을 자동화하거나 숨겨진 정보에 접근하지 않고 Riot Games와 제휴하지 않았습니다.",
+    "faqRiotA": "wasfun.lol은 Riot의 게임 데이터, 제3자 사이트의 통계('등급 산정 방법' 페이지에 사이트 이름 표기), 사용자가 직접 입력한 내용만 사용하며, 게임을 자동화하거나 숨겨진 정보에 접근하지 않고 Riot Games와 제휴하지 않았습니다.",
     "billingTitle": "결제",
     "billingTrial": "{date}까지 무료 체험",
     "billingRenews": "{date} 갱신",

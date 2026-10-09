@@ -32,7 +32,16 @@ export default async function MethodPage({ params }: { params: Promise<{ locale:
           <p className="mt-2 text-[var(--color-text-secondary)]">{t(s === "sources" ? providerMessageKey("sources_p", provider) : `${s}_p`)}</p>
         </section>
       ))}
-      <p className="mt-8 text-xs text-[var(--color-text-muted)]">{t(providerMessageKey("provenance", provider))}</p>
+      {/* The provider asks to be credited as "Data: <provider>" with a link to its site. */}
+      <p className="mt-8 text-xs text-[var(--color-text-muted)]">
+        {t.rich(providerMessageKey("provenance", provider), {
+          source: (chunks) => (
+            <a href={provider.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-[var(--color-text-primary)]">
+              {chunks}
+            </a>
+          ),
+        })}
+      </p>
     </article>
   );
 }

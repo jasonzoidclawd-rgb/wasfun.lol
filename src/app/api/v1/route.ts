@@ -24,11 +24,14 @@ export async function GET(): Promise<Response> {
       ...ATTRIBUTION,
       version: "v1",
       description:
-        "Free, CORS-enabled, read-only JSON for League of Legends ARAM Mayhem: " +
-        "champion tiers, augments, an S-tier combo teaser, items, and patch notes. " +
-        "Member-only telemetry (win-rates, fit scores, full combo set) is not exposed.",
+        "CORS-enabled, read-only JSON for League of Legends ARAM Mayhem: champion " +
+        `win rates, tiers and ranks (statistics from ${ATTRIBUTION.statistics.provider}), ` +
+        "augments, an S-tier combo teaser, items, and patch notes. Augment win rates, " +
+        "fit scores and the full combo set are not exposed.",
       endpoints,
-      attributionExample: `Data by wasfun.lol (${SITE_URL})`,
+      attributionExample:
+        `Data: ${ATTRIBUTION.statistics.provider} (${ATTRIBUTION.statistics.url}) · ` +
+        `Game data: Riot Games · via wasfun.lol (${SITE_URL})`,
     },
     { headers: { ...CORS_HEADERS, ...CACHE_HEADERS } },
   );

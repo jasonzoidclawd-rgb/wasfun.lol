@@ -80,7 +80,9 @@ describe("statistics copy follows the promoted provider", () => {
         const legacy = m[ns][`${key}_arammayhem`];
         const gg = m[ns][`${key}_aramgg`];
         expect(legacy, `${ns}.${key}_arammayhem`).toMatch(/arammayhem/i);
-        expect(legacy, `${ns}.${key}_arammayhem`).not.toMatch(/aramgg|tencent|騰訊|腾讯|テンセント|텐센트/i);
+        // arammayhem.com/data/ itself names Tencent's China servers, so the legacy copy may too;
+        // ARAMGG's own claim (public-statistics snapshots) must never leak into it.
+        expect(legacy, `${ns}.${key}_arammayhem`).not.toMatch(/aramgg|snapshot|快照|スナップショット|스냅샷/i);
         expect(gg, `${ns}.${key}_aramgg`).toMatch(/ARAMGG/);
         expect(gg, `${ns}.${key}_aramgg`).not.toMatch(/arammayhem/i);
       }
