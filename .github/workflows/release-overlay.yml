@@ -126,6 +126,34 @@ jobs:
           [ "$HAS_PRIVATE_KEY" = "true" ] || { echo "Secret TAURI_SIGNING_PRIVATE_KEY is not set" >&2; exit 1; }
           [ "$HAS_RELEASES_TOKEN" = "true" ] || { echo "Secret RELEASES_TOKEN is not set" >&2; exit 1; }
 
+      # Fail fast, before the 20-minute build, when the key, its password or
+      # the public key are malformed. Errors are raised as annotations so they
+      # show on the run summary; nothing secret is echoed (lengths only).
+      - name: Check updater signing key
+        working-directory: overlay
+        shell: bash
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+          TAURI_UPDATER_PUBKEY: ${{ vars.TAURI_UPDATER_PUBKEY }}
+        run: |
+          set -uo pipefail
+          fail=0
+          key_lines="$(printf '%s' "$TAURI_SIGNING_PRIVATE_KEY" | wc -l | tr -d ' ')"
+          echo "private key: ${#TAURI_SIGNING_PRIVATE_KEY} chars, $key_lines line breaks; password: ${#TAURI_SIGNING_PRIVATE_KEY_PASSWORD} chars; pubkey: ${#TAURI_UPDATER_PUBKEY} chars"
+          if ! decoded="$(printf '%s' "$TAURI_UPDATER_PUBKEY" | tr -d '\r\n ' | base64 -d 2>/dev/null)" || [ "${decoded#untrusted comment}" = "$decoded" ]; then
+            echo "::error title=TAURI_UPDATER_PUBKEY::Repo variable TAURI_UPDATER_PUBKEY is not the content of the .key.pub file (expected one base64 line that decodes to 'untrusted comment: ...')."
+            fail=1
+          fi
+          printf 'signing smoke test\n' > sign-check.txt
+          if ! out="$(npx tauri signer sign sign-check.txt 2>&1)"; then
+            msg="$(printf '%s\n' "$out" | grep -v '^\s*$' | tail -n 1 | tr -d '\r')"
+            echo "::error title=Updater signing key::npx tauri signer sign failed: ${msg}"
+            fail=1
+          fi
+          rm -f sign-check.txt sign-check.txt.sig
+          exit "$fail"
+
       - name: Build signed Windows installer
         working-directory: overlay
         shell: bash
@@ -143,7 +171,11 @@ jobs:
             };
             process.stdout.write(JSON.stringify(override));
           ')"
-          npx tauri build --bundles nsis --config "$config"
+          if ! npx tauri build --bundles nsis --config "$config" 2>&1 | tee tauri-build.log; then
+            echo "::error title=tauri build failed::$(grep -v '^\s*$' tauri-build.log | tail -n 1 | tr -d '\r')"
+            grep -v '^\s*$' tauri-build.log | tail -n 40 | tr -d '\r' | while IFS= read -r line; do echo "::error::$line"; done
+            exit 1
+          fi
 
       - name: Audit packaged artifacts
         working-directory: overlay
