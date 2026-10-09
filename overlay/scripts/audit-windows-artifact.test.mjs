@@ -84,6 +84,52 @@ describe("windows artifact audit", () => {
     await expect(auditWindowsArtifact({ overlayRoot })).rejects.toThrow(/ability/i);
   });
 
+  test("accepts the updater pinned to the wasfun.lol-releases repo", async () => {
+    const overlayRoot = await createOverlayFixture();
+    await writeJson(join(overlayRoot, "src-tauri", "tauri.conf.json"), {
+      build: { frontendDist: "../dist" },
+      bundle: { active: true, createUpdaterArtifacts: true },
+      plugins: {
+        updater: {
+          endpoints: [
+            "https://github.com/jasonzoidclawd-rgb/wasfun.lol-releases/releases/latest/download/latest.json",
+          ],
+          pubkey: "",
+          windows: { installMode: "passive" },
+        },
+      },
+    });
+
+    await expect(auditWindowsArtifact({ overlayRoot })).resolves.toBeTruthy();
+  });
+
+  test("rejects an updater endpoint outside the wasfun.lol-releases repo", async () => {
+    const overlayRoot = await createOverlayFixture();
+    await writeJson(join(overlayRoot, "src-tauri", "tauri.conf.json"), {
+      build: { frontendDist: "../dist" },
+      bundle: { active: true },
+      plugins: {
+        updater: {
+          endpoints: ["https://updates.example.invalid/latest.json"],
+          pubkey: "",
+        },
+      },
+    });
+
+    await expect(auditWindowsArtifact({ overlayRoot })).rejects.toThrow(/updater endpoint/i);
+  });
+
+  test("rejects an updater without endpoints", async () => {
+    const overlayRoot = await createOverlayFixture();
+    await writeJson(join(overlayRoot, "src-tauri", "tauri.conf.json"), {
+      build: { frontendDist: "../dist" },
+      bundle: { active: true },
+      plugins: { updater: { pubkey: "" } },
+    });
+
+    await expect(auditWindowsArtifact({ overlayRoot })).rejects.toThrow(/endpoints/i);
+  });
+
   test("rejects remote renderer JavaScript", async () => {
     const overlayRoot = await createOverlayFixture();
     await writeFile(

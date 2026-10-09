@@ -9,7 +9,7 @@ pub(crate) struct LeagueClientCredentials {
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub(crate) enum NormalizedGameflowPhase {
+pub enum NormalizedGameflowPhase {
     None,
     Lobby,
     Matchmaking,
@@ -741,6 +741,21 @@ mod tests {
         let unknown = normalize_gameflow_phase(Some("UnexpectedPhase"));
         assert_eq!(unknown.phase, NormalizedGameflowPhase::Unknown);
         assert!(!unknown.live_capture_allowed);
+    }
+
+    /// Compliance pin: the overlay reads these three read-only LCU paths and
+    /// nothing else. Any change here is a Riot-compliance review, not a refactor.
+    #[test]
+    fn readonly_lcu_path_list_is_unchanged() {
+        assert_eq!(
+            READONLY_GAMEFLOW_PATHS,
+            [
+                "/lol-gameflow/v1/gameflow-phase",
+                "/lol-gameflow/v1/session",
+                "/lol-champ-select/v1/session",
+            ]
+        );
+        assert_eq!(READONLY_GAMEFLOW_PATHS.len(), 3);
     }
 
     #[test]

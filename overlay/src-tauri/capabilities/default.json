@@ -2,10 +2,22 @@
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
   "description": "Capability for the main window",
-  "windows": ["overlay", "consent", "collector-controls"],
+  "windows": [
+    "overlay",
+    "consent",
+    "collector-controls",
+    "main",
+    "popup"
+  ],
   "permissions": [
     "core:default",
     "core:webview:allow-create-webview-window",
-    "core:window:allow-close"
+    "core:window:allow-close",
+    "updater:default",
+    "process:default",
+    "core:window:allow-current-monitor",
+    "core:window:allow-primary-monitor",
+    "core:event:default",
+    "opener:allow-open-url"
   ]
 }

@@ -41,7 +41,7 @@ export interface GameDetection {
 }
 
 export const GAME_DETECTION_EVENT = "game-detection";
-export const MAYHEM_GAME_DETECTED_EVENT = "mayhem-game-detected";
+export const DETECTED_MAYHEM_GAME_EVENT = "mayhem-game-detected";
 export const CHECK_FOR_UPDATES_EVENT = "check-for-updates";
 /** Frontend-only event: the main window saved settings; other windows reload. */
 export const SETTINGS_CHANGED_EVENT = "settings-changed";

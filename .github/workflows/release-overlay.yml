@@ -1,0 +1,214 @@
+# Release the Windows overlay with auto-update artifacts.
+#
+# One-time owner setup (nothing here works until all of it exists):
+#
+#   1. Public repo `jasonzoidclawd-rgb/wasfun.lol-releases`. The installer,
+#      its `.sig` and `latest.json` are published there, so the updater
+#      endpoint in overlay/src-tauri/tauri.conf.json
+#      (https://github.com/jasonzoidclawd-rgb/wasfun.lol-releases/releases/latest/download/latest.json)
+#      resolves without exposing this private repo.
+#   2. Secret `RELEASES_TOKEN` in THIS repo: a fine-grained PAT scoped to
+#      `wasfun.lol-releases` with "Contents: Read and write".
+#   3. Updater signing keypair, generated once on the owner's machine:
+#        npx tauri signer generate -w ~/.tauri/wasfun.key
+#      Then in THIS repo:
+#        secret   TAURI_SIGNING_PRIVATE_KEY           = contents of ~/.tauri/wasfun.key
+#        secret   TAURI_SIGNING_PRIVATE_KEY_PASSWORD  = the password chosen at generation
+#        variable TAURI_UPDATER_PUBKEY                = contents of ~/.tauri/wasfun.key.pub
+#      Losing the private key means shipped installs can never update again,
+#      so back it up outside GitHub. Never commit it.
+#
+# Release flow: bump the version in overlay/src-tauri/tauri.conf.json,
+# overlay/src-tauri/Cargo.toml and overlay/package.json, then push a tag
+# `overlay-v<version>` (e.g. `overlay-v0.2.0`). The tag's version is written
+# into the build, so the installed app, the installer and latest.json agree.
+
+name: Release Overlay
+
+on:
+  push:
+    tags:
+      - "overlay-v*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  release-windows-overlay:
+    name: Build, sign and publish Windows overlay
+    runs-on: windows-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5.0.1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5.0.0
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: |
+            package-lock.json
+            overlay/package-lock.json
+
+      - name: Set up Rust
+        shell: pwsh
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+          rustc --version
+          cargo --version
+
+      - name: Install NSIS
+        shell: pwsh
+        run: choco install nsis -y --no-progress
+
+      - name: Install root dependencies
+        run: npm ci
+
+      - name: Install overlay dependencies
+        working-directory: overlay
+        run: npm ci
+
+      - name: Run overlay tests
+        working-directory: overlay
+        run: npm test
+
+      - name: Build overlay renderer
+        working-directory: overlay
+        run: npm run build
+
+      - name: Run Rust tests
+        working-directory: overlay/src-tauri
+        run: cargo test
+
+      - name: Audit renderer artifacts
+        working-directory: overlay
+        run: npm run audit:windows-artifact
+
+      - name: Resolve release tag and version
+        id: release
+        shell: bash
+        env:
+          REF_NAME: ${{ github.ref_name }}
+          REF_TYPE: ${{ github.ref_type }}
+        run: |
+          set -euo pipefail
+          if [ "$REF_TYPE" = "tag" ]; then
+            tag="$REF_NAME"
+          else
+            # Manual run: release the version the config already carries.
+            version="$(node -p "require('./overlay/src-tauri/tauri.conf.json').version")"
+            tag="overlay-v${version}"
+          fi
+          case "$tag" in
+            overlay-v*) ;;
+            *) echo "Tag '$tag' must start with overlay-v" >&2; exit 1 ;;
+          esac
+          version="${tag#overlay-v}"
+          if ! printf '%s' "$version" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+([-+][0-9A-Za-z.-]+)?$'; then
+            echo "Tag '$tag' does not carry a semver version" >&2
+            exit 1
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Check updater signing configuration
+        shell: bash
+        env:
+          TAURI_UPDATER_PUBKEY: ${{ vars.TAURI_UPDATER_PUBKEY }}
+          HAS_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY != '' }}
+          HAS_RELEASES_TOKEN: ${{ secrets.RELEASES_TOKEN != '' }}
+        run: |
+          set -euo pipefail
+          [ -n "$TAURI_UPDATER_PUBKEY" ] || { echo "Repo variable TAURI_UPDATER_PUBKEY is not set" >&2; exit 1; }
+          [ "$HAS_PRIVATE_KEY" = "true" ] || { echo "Secret TAURI_SIGNING_PRIVATE_KEY is not set" >&2; exit 1; }
+          [ "$HAS_RELEASES_TOKEN" = "true" ] || { echo "Secret RELEASES_TOKEN is not set" >&2; exit 1; }
+
+      - name: Build signed Windows installer
+        working-directory: overlay
+        shell: bash
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+          TAURI_UPDATER_PUBKEY: ${{ vars.TAURI_UPDATER_PUBKEY }}
+          RELEASE_VERSION: ${{ steps.release.outputs.version }}
+        run: |
+          set -euo pipefail
+          config="$(node -e '
+            const override = {
+              version: process.env.RELEASE_VERSION,
+              plugins: { updater: { pubkey: process.env.TAURI_UPDATER_PUBKEY } },
+            };
+            process.stdout.write(JSON.stringify(override));
+          ')"
+          npx tauri build --bundles nsis --config "$config"
+
+      - name: Audit packaged artifacts
+        working-directory: overlay
+        run: npm run audit:windows-artifact
+
+      - name: Write latest.json
+        id: manifest
+        shell: bash
+        env:
+          RELEASE_TAG: ${{ steps.release.outputs.tag }}
+          RELEASE_VERSION: ${{ steps.release.outputs.version }}
+        run: |
+          set -euo pipefail
+          node <<'NODE'
+          const fs = require("node:fs");
+          const path = require("node:path");
+
+          const tag = process.env.RELEASE_TAG;
+          const version = process.env.RELEASE_VERSION;
+          const nsisDir = path.join("overlay", "src-tauri", "target", "release", "bundle", "nsis");
+          const installers = fs.readdirSync(nsisDir).filter((name) => name.endsWith("-setup.exe"));
+          if (installers.length !== 1) {
+            throw new Error(`expected exactly one NSIS installer, found: ${installers.join(", ") || "none"}`);
+          }
+          const installer = installers[0];
+          const signaturePath = path.join(nsisDir, `${installer}.sig`);
+          if (!fs.existsSync(signaturePath)) {
+            throw new Error(`missing updater signature ${signaturePath}; was TAURI_SIGNING_PRIVATE_KEY set?`);
+          }
+          const signature = fs.readFileSync(signaturePath, "utf8").trim();
+          if (!signature) {
+            throw new Error(`empty updater signature ${signaturePath}`);
+          }
+
+          const releaseDir = path.join("release-assets");
+          fs.mkdirSync(releaseDir, { recursive: true });
+          fs.copyFileSync(path.join(nsisDir, installer), path.join(releaseDir, installer));
+          fs.copyFileSync(signaturePath, path.join(releaseDir, `${installer}.sig`));
+
+          const manifest = {
+            version,
+            notes: `wasfun.lol overlay ${version}`,
+            pub_date: new Date().toISOString(),
+            platforms: {
+              "windows-x86_64": {
+                signature,
+                url: `https://github.com/jasonzoidclawd-rgb/wasfun.lol-releases/releases/download/${tag}/${encodeURIComponent(installer)}`,
+              },
+            },
+          };
+          fs.writeFileSync(path.join(releaseDir, "latest.json"), `${JSON.stringify(manifest, null, 2)}\n`);
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, `installer=${installer}\n`);
+          console.log(JSON.stringify({ ...manifest, platforms: { "windows-x86_64": { url: manifest.platforms["windows-x86_64"].url, signature: "<redacted>" } } }, null, 2));
+          NODE
+
+      - name: Publish to wasfun.lol-releases
+        uses: softprops/action-gh-release@v2
+        with:
+          repository: jasonzoidclawd-rgb/wasfun.lol-releases
+          token: ${{ secrets.RELEASES_TOKEN }}
+          tag_name: ${{ steps.release.outputs.tag }}
+          name: wasfun.lol overlay ${{ steps.release.outputs.version }}
+          make_latest: true
+          fail_on_unmatched_files: true
+          files: |
+            release-assets/${{ steps.manifest.outputs.installer }}
+            release-assets/${{ steps.manifest.outputs.installer }}.sig
+            release-assets/latest.json

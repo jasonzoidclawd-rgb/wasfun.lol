@@ -59,7 +59,7 @@ import {
 import {
   DEFAULT_SETTINGS,
   GAME_DETECTION_EVENT,
-  MAYHEM_GAME_DETECTED_EVENT,
+  DETECTED_MAYHEM_GAME_EVENT,
   SETTINGS_CHANGED_EVENT,
   type AppSettings,
   type GameDetection,
@@ -354,7 +354,7 @@ function App() {
   useEffect(() => {
     let disposed = false;
     let unlisten: (() => void) | null = null;
-    void listen<GameDetection>(MAYHEM_GAME_DETECTED_EVENT, (event) => {
+    void listen<GameDetection>(DETECTED_MAYHEM_GAME_EVENT, (event) => {
       const payload = event.payload;
       setDetection(payload);
       if (

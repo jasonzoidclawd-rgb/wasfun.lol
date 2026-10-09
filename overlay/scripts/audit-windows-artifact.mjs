@@ -145,8 +145,29 @@ async function assertTauriConfig(overlayRoot) {
   if (typeof frontendDist !== "string" || /^https?:\/\//i.test(frontendDist)) {
     throw new Error("artifact audit failed: Tauri renderer must be bundled locally");
   }
-  if (config?.plugins?.updater) {
-    throw new Error("artifact audit failed: Tauri updater config must stay disabled");
+  assertUpdaterConfig(config?.plugins?.updater);
+}
+
+// The updater may only ever talk to the owner's public releases repo, and
+// only over HTTPS; a build whose manifest comes from anywhere else is not ours.
+const ALLOWED_UPDATER_ENDPOINT_PREFIX =
+  "https://github.com/jasonzoidclawd-rgb/wasfun.lol-releases/releases/";
+
+function assertUpdaterConfig(updater) {
+  if (updater === undefined) return;
+  const endpoints = updater?.endpoints;
+  if (!Array.isArray(endpoints) || endpoints.length === 0) {
+    throw new Error("artifact audit failed: Tauri updater config must list its endpoints");
+  }
+  for (const endpoint of endpoints) {
+    if (typeof endpoint !== "string" || !endpoint.startsWith(ALLOWED_UPDATER_ENDPOINT_PREFIX)) {
+      throw new Error(
+        `artifact audit failed: Tauri updater endpoint ${JSON.stringify(endpoint)} is not the wasfun.lol-releases repo`,
+      );
+    }
+  }
+  if (typeof updater.pubkey !== "string") {
+    throw new Error("artifact audit failed: Tauri updater pubkey must be a string");
   }
 }
 
