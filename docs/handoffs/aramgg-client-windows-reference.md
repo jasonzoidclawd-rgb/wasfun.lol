@@ -5,6 +5,8 @@ Source: https://github.com/valkia/aramgg_client
 Default branch inspected: `master`
 Git tree SHA from GitHub API: `8eef4efce1d9fa7a53a5e10ba846d5bcea4362b4`
 
+Superseded 2026-10-09 for discovery: the overlay finds the client through files only (lockfile plus a port check), and process inspection is forbidden by `src/lib/__tests__/overlay-no-process-access.test.ts`; see `docs/handoffs/overlay-current-state.md` (Compliance boundary).
+
 ## Scope
 
 This is research only. No source code from `valkia/aramgg_client` was copied into

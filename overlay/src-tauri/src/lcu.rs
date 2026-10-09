@@ -7,40 +7,6 @@ pub(crate) struct LeagueClientCredentials {
     pub auth_token: String,
 }
 
-#[derive(Clone, Debug, PartialEq, Eq)]
-pub(crate) struct LeagueProcessRecord {
-    pub command_line: Option<String>,
-    pub executable_path: Option<PathBuf>,
-}
-
-pub(crate) trait LeagueProcessProvider {
-    fn league_processes(&self) -> Vec<LeagueProcessRecord>;
-}
-
-pub(crate) struct SysinfoLeagueProcessProvider;
-
-impl LeagueProcessProvider for SysinfoLeagueProcessProvider {
-    fn league_processes(&self) -> Vec<LeagueProcessRecord> {
-        let sys = sysinfo::System::new_all();
-        sys.processes()
-            .values()
-            .filter(|process| is_league_process_name(&process.name().to_string_lossy()))
-            .map(|process| LeagueProcessRecord {
-                command_line: Some(
-                    process
-                        .cmd()
-                        .iter()
-                        .map(|arg| arg.to_string_lossy())
-                        .collect::<Vec<_>>()
-                        .join(" "),
-                )
-                .filter(|value| !value.trim().is_empty()),
-                executable_path: process.exe().map(Path::to_path_buf),
-            })
-            .collect()
-    }
-}
-
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub(crate) enum NormalizedGameflowPhase {
@@ -111,39 +77,195 @@ pub(crate) fn parse_log_credentials(log_contents: &str) -> Option<LeagueClientCr
     parse_command_line_credentials(log_contents).or_else(|| parse_local_auth_url(log_contents))
 }
 
+/// The client writes `lockfile` when it starts and deletes it on a clean
+/// exit, so a folder without one has no running client. When the lockfile is
+/// there but unreadable, the client's logs carry the same port and token.
 pub(crate) fn discover_credentials_from_directory(path: &Path) -> Option<LeagueClientCredentials> {
-    if !path.is_dir() {
+    let lockfile = path.join("lockfile");
+    if !lockfile.is_file() {
         return None;
     }
-    parse_lockfile(&path.join("lockfile")).or_else(|| discover_credentials_from_logs(path))
+    parse_lockfile(&lockfile).or_else(|| discover_credentials_from_logs(path))
 }
 
-pub(crate) fn discover_credentials_with_provider<P: LeagueProcessProvider>(
-    provider: &P,
-    manual_directories: &[PathBuf],
+/// The first folder whose credentials answer on their port. A crash leaves a
+/// stale lockfile behind, and with no process check the port is the only
+/// sign that the client is still running.
+pub(crate) fn discover_credentials_in(
+    directories: &[PathBuf],
+    is_live: impl Fn(u16) -> bool,
 ) -> Option<LeagueClientCredentials> {
-    let processes = provider.league_processes();
-
-    processes
-        .iter()
-        .filter_map(|record| record.command_line.as_deref())
-        .find_map(parse_command_line_credentials)
-        .or_else(|| {
-            processes
-                .iter()
-                .filter_map(|record| record.executable_path.as_deref())
-                .filter_map(executable_directory)
-                .find_map(|directory| discover_credentials_from_directory(&directory))
-        })
-        .or_else(|| {
-            manual_directories
-                .iter()
-                .find_map(|directory| discover_credentials_from_directory(directory))
-        })
+    directories.iter().find_map(|directory| {
+        discover_credentials_from_directory(directory)
+            .filter(|credentials| is_live(credentials.port))
+    })
 }
 
+/// The client is found through files only: the lockfile it writes in its
+/// install folder, located from Riot's install metadata. Nothing here lists,
+/// opens or reads another process, so the game process is never touched.
 pub(crate) fn discover_lcu_credentials() -> Option<LeagueClientCredentials> {
-    discover_credentials_with_provider(&SysinfoLeagueProcessProvider, &default_lcu_directories())
+    discover_credentials_in(&league_install_directories(), local_port_is_open)
+}
+
+fn local_port_is_open(port: u16) -> bool {
+    let address = std::net::SocketAddr::from(([127, 0, 0, 1], port));
+    std::net::TcpStream::connect_timeout(&address, std::time::Duration::from_millis(100)).is_ok()
+}
+
+/// Install folders to search, most specific first: those Riot's own metadata
+/// names, then the default locations.
+pub(crate) fn league_install_directories() -> Vec<PathBuf> {
+    let mut directories = Vec::new();
+    for root in riot_metadata_roots() {
+        directories.extend(install_directories_from_metadata(&root));
+    }
+    directories.extend(default_lcu_directories());
+
+    let mut unique: Vec<PathBuf> = Vec::new();
+    for directory in directories
+        .into_iter()
+        .flat_map(|directory| expand_install_directory(&directory))
+    {
+        if !unique.contains(&directory) {
+            unique.push(directory);
+        }
+    }
+    unique
+}
+
+/// The folders Riot's metadata files name for League: the product settings
+/// file's `product_install_full_path`, then `RiotClientInstalls.json`'s
+/// `associated_client` keys.
+pub(crate) fn install_directories_from_metadata(root: &Path) -> Vec<PathBuf> {
+    let mut directories = Vec::new();
+    if let Ok(content) = std::fs::read_to_string(product_settings_path(root)) {
+        directories.extend(parse_product_settings_install_path(&content));
+    }
+    if let Ok(content) = std::fs::read_to_string(root.join("RiotClientInstalls.json")) {
+        directories.extend(parse_riot_client_installs(&content));
+    }
+    directories
+}
+
+pub(crate) fn parse_product_settings_install_path(content: &str) -> Option<PathBuf> {
+    content.lines().find_map(|line| {
+        let value = line.trim().strip_prefix("product_install_full_path:")?;
+        let value = trim_quotes(value.trim());
+        (!value.is_empty()).then(|| PathBuf::from(value))
+    })
+}
+
+pub(crate) fn parse_riot_client_installs(content: &str) -> Vec<PathBuf> {
+    let Ok(installs) = serde_json::from_str::<serde_json::Value>(content) else {
+        return Vec::new();
+    };
+    installs
+        .get("associated_client")
+        .and_then(serde_json::Value::as_object)
+        .map(|clients| {
+            clients
+                .keys()
+                .filter(|path| path.to_lowercase().contains("league of legends"))
+                .map(|path| PathBuf::from(path.trim_end_matches(['/', '\\'])))
+                .collect()
+        })
+        .unwrap_or_default()
+}
+
+/// On macOS the metadata names the app bundle; the lockfile and Config live
+/// in `Contents/LoL` inside it.
+fn expand_install_directory(directory: &Path) -> Vec<PathBuf> {
+    let is_app_bundle = directory
+        .extension()
+        .is_some_and(|extension| extension.eq_ignore_ascii_case("app"));
+    if is_app_bundle {
+        vec![
+            directory.join("Contents").join("LoL"),
+            directory.to_path_buf(),
+        ]
+    } else {
+        vec![directory.to_path_buf()]
+    }
+}
+
+fn product_settings_path(root: &Path) -> PathBuf {
+    root.join("Metadata")
+        .join("league_of_legends.live")
+        .join("league_of_legends.live.product_settings.yaml")
+}
+
+/// The client's display language (`zh_TW`, `ko_KR`, ...), read from its
+/// settings files: Riot's product settings, then each install folder's
+/// `Config/LeagueClientSettings.yaml`.
+pub(crate) fn detect_client_locale() -> Option<String> {
+    let mut files: Vec<PathBuf> = riot_metadata_roots()
+        .iter()
+        .map(|root| product_settings_path(root))
+        .collect();
+    files.extend(
+        league_install_directories()
+            .iter()
+            .map(|directory| directory.join("Config").join("LeagueClientSettings.yaml")),
+    );
+    newest_client_locale(&files)
+}
+
+/// The Riot Client launches League with the product settings' locale, and the
+/// client rewrites its own Config file from that launch value. The two can
+/// disagree after a language change or a launch with another `--locale`, so
+/// the most recently written file wins; on a tie the earlier file in `files`
+/// does.
+pub(crate) fn newest_client_locale(files: &[PathBuf]) -> Option<String> {
+    let mut newest: Option<(Option<std::time::SystemTime>, String)> = None;
+    for file in files {
+        let Some(locale) = std::fs::read_to_string(file)
+            .ok()
+            .and_then(|content| parse_client_locale(&content))
+        else {
+            continue;
+        };
+        let modified = std::fs::metadata(file)
+            .and_then(|metadata| metadata.modified())
+            .ok();
+        if newest
+            .as_ref()
+            .is_none_or(|(newest_modified, _)| modified > *newest_modified)
+        {
+            newest = Some((modified, locale));
+        }
+    }
+    newest.map(|(_, locale)| locale)
+}
+
+/// The first `locale:` setting; `default_locale` and `available_locales`
+/// lists are not the chosen language.
+pub(crate) fn parse_client_locale(content: &str) -> Option<String> {
+    content.lines().find_map(|line| {
+        let value = line.trim().strip_prefix("locale:")?;
+        let value = trim_quotes(value.trim());
+        (!value.is_empty()).then(|| value.to_string())
+    })
+}
+
+fn riot_metadata_roots() -> Vec<PathBuf> {
+    #[cfg(target_os = "windows")]
+    {
+        let program_data = std::env::var_os("PROGRAMDATA")
+            .map(PathBuf::from)
+            .unwrap_or_else(|| PathBuf::from(r"C:\ProgramData"));
+        vec![program_data.join("Riot Games")]
+    }
+
+    #[cfg(target_os = "macos")]
+    {
+        vec![PathBuf::from("/Users/Shared/Riot Games")]
+    }
+
+    #[cfg(not(any(target_os = "macos", target_os = "windows")))]
+    {
+        Vec::new()
+    }
 }
 
 pub(crate) fn normalize_gameflow_phase(raw_phase: Option<&str>) -> GameflowState {
@@ -215,11 +337,6 @@ pub(crate) async fn get_allowed_lcu_json(
         .map_err(|error| error.to_string())
 }
 
-fn is_league_process_name(name: &str) -> bool {
-    let normalized = name.to_lowercase().replace(' ', "");
-    normalized.contains("leagueclientux") || normalized.contains("leagueclient")
-}
-
 fn default_lcu_directories() -> Vec<PathBuf> {
     #[cfg(target_os = "macos")]
     {
@@ -239,14 +356,6 @@ fn default_lcu_directories() -> Vec<PathBuf> {
     #[cfg(not(any(target_os = "macos", target_os = "windows")))]
     {
         Vec::new()
-    }
-}
-
-fn executable_directory(path: &Path) -> Option<PathBuf> {
-    if path.is_dir() {
-        Some(path.to_path_buf())
-    } else {
-        path.parent().map(Path::to_path_buf)
     }
 }
 
@@ -416,98 +525,200 @@ mod tests {
         assert_eq!(credentials.auth_token, "log-token");
     }
 
-    #[derive(Clone)]
-    struct FakeProcessProvider {
-        records: Vec<LeagueProcessRecord>,
-    }
+    #[test]
+    fn reads_install_path_from_product_settings() {
+        let content = "product_install_full_path: \"C:/Riot Games/League of Legends\"\nproduct_install_root: \"C:/Riot Games\"\nsettings:\n    locale: \"zh_TW\"\n";
 
-    impl LeagueProcessProvider for FakeProcessProvider {
-        fn league_processes(&self) -> Vec<LeagueProcessRecord> {
-            self.records.clone()
-        }
+        assert_eq!(
+            parse_product_settings_install_path(content),
+            Some(PathBuf::from("C:/Riot Games/League of Legends"))
+        );
+        assert_eq!(parse_product_settings_install_path("settings: {}\n"), None);
     }
 
     #[test]
-    fn process_discovery_prefers_command_line_credentials() {
-        let provider = FakeProcessProvider {
-            records: vec![LeagueProcessRecord {
-                command_line: Some(
-                    "LeagueClientUx.exe --app-port=61111 --remoting-auth-token=process-token"
-                        .to_string(),
-                ),
-                executable_path: None,
-            }],
-        };
+    fn reads_league_installs_from_riot_client_installs() {
+        let content = r#"{
+            "associated_client": {
+                "C:/Riot Games/League of Legends/": "C:/Riot Games/Riot Client/RiotClientServices.exe",
+                "C:/Riot Games/VALORANT/live/": "C:/Riot Games/Riot Client/RiotClientServices.exe"
+            },
+            "rc_default": "C:/Riot Games/Riot Client/RiotClientServices.exe"
+        }"#;
 
-        let credentials = discover_credentials_with_provider(&provider, &[]).unwrap();
-
-        assert_eq!(credentials.port, 61111);
-        assert_eq!(credentials.auth_token, "process-token");
+        assert_eq!(
+            parse_riot_client_installs(content),
+            vec![PathBuf::from("C:/Riot Games/League of Legends")]
+        );
+        assert!(parse_riot_client_installs("not json").is_empty());
     }
 
     #[test]
-    fn process_discovery_uses_lockfile_next_to_executable() {
-        let temp = tempfile::tempdir().unwrap();
-        let exe = temp.path().join("LeagueClientUx.exe");
-        std::fs::write(&exe, "").unwrap();
+    fn finds_lockfile_in_folder_named_by_riot_metadata() {
+        let root = tempfile::tempdir().unwrap();
+        let install = tempfile::tempdir().unwrap();
+        let metadata = root.path().join("Metadata").join("league_of_legends.live");
+        std::fs::create_dir_all(&metadata).unwrap();
         std::fs::write(
-            temp.path().join("lockfile"),
+            metadata.join("league_of_legends.live.product_settings.yaml"),
+            format!(
+                "product_install_full_path: \"{}\"\n",
+                install.path().display()
+            ),
+        )
+        .unwrap();
+        std::fs::write(
+            install.path().join("lockfile"),
             "LeagueClient:7:61333:lockfile-token:https",
         )
         .unwrap();
-        let provider = FakeProcessProvider {
-            records: vec![LeagueProcessRecord {
-                command_line: None,
-                executable_path: Some(exe),
-            }],
-        };
 
-        let credentials = discover_credentials_with_provider(&provider, &[]).unwrap();
+        let directories = install_directories_from_metadata(root.path());
+        let credentials = discover_credentials_in(&directories, |_| true).unwrap();
 
+        assert_eq!(directories, vec![install.path().to_path_buf()]);
         assert_eq!(credentials.port, 61333);
         assert_eq!(credentials.auth_token, "lockfile-token");
     }
 
     #[test]
-    fn process_discovery_uses_log_fallback_near_executable() {
-        let temp = tempfile::tempdir().unwrap();
-        let exe = temp.path().join("LeagueClientUx.exe");
-        let logs = temp.path().join("Logs").join("LeagueClient Logs");
+    fn reads_client_logs_when_the_lockfile_is_unreadable() {
+        let install = tempfile::tempdir().unwrap();
+        let logs = install.path().join("Logs").join("LeagueClient Logs");
         std::fs::create_dir_all(&logs).unwrap();
-        std::fs::write(&exe, "").unwrap();
+        std::fs::write(install.path().join("lockfile"), "being written").unwrap();
         std::fs::write(
             logs.join("LeagueClientUx.log"),
             "League started with --app-port=61444 --remoting-auth-token=log-file-token",
         )
         .unwrap();
-        let provider = FakeProcessProvider {
-            records: vec![LeagueProcessRecord {
-                command_line: None,
-                executable_path: Some(exe),
-            }],
-        };
 
-        let credentials = discover_credentials_with_provider(&provider, &[]).unwrap();
+        let credentials =
+            discover_credentials_in(&[install.path().to_path_buf()], |_| true).unwrap();
 
         assert_eq!(credentials.port, 61444);
         assert_eq!(credentials.auth_token, "log-file-token");
     }
 
     #[test]
-    fn process_discovery_uses_manual_directory_fallback() {
-        let temp = tempfile::tempdir().unwrap();
+    fn ignores_old_logs_when_the_client_has_exited() {
+        let install = tempfile::tempdir().unwrap();
+        let logs = install.path().join("Logs").join("LeagueClient Logs");
+        std::fs::create_dir_all(&logs).unwrap();
         std::fs::write(
-            temp.path().join("lockfile"),
+            logs.join("LeagueClientUx.log"),
+            "League started with --app-port=61444 --remoting-auth-token=log-file-token",
+        )
+        .unwrap();
+
+        assert!(discover_credentials_in(&[install.path().to_path_buf()], |_| true).is_none());
+    }
+
+    #[test]
+    fn skips_missing_folders_and_uses_the_next_one() {
+        let missing = std::env::temp_dir().join("wasfun-missing-lcu-folder");
+        let install = tempfile::tempdir().unwrap();
+        std::fs::write(
+            install.path().join("lockfile"),
             "LeagueClient:7:61555:manual-token:https",
         )
         .unwrap();
-        let provider = FakeProcessProvider { records: vec![] };
 
         let credentials =
-            discover_credentials_with_provider(&provider, &[PathBuf::from(temp.path())]).unwrap();
+            discover_credentials_in(&[missing, install.path().to_path_buf()], |_| true).unwrap();
 
         assert_eq!(credentials.port, 61555);
         assert_eq!(credentials.auth_token, "manual-token");
+    }
+
+    #[test]
+    fn skips_a_stale_lockfile_for_the_client_that_answers() {
+        let stale = tempfile::tempdir().unwrap();
+        let running = tempfile::tempdir().unwrap();
+        let closed = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let closed_port = closed.local_addr().unwrap().port();
+        let open_port = listener.local_addr().unwrap().port();
+        drop(closed);
+        std::fs::write(
+            stale.path().join("lockfile"),
+            format!("LeagueClient:7:{closed_port}:crashed-token:https"),
+        )
+        .unwrap();
+        std::fs::write(
+            running.path().join("lockfile"),
+            format!("LeagueClient:8:{open_port}:running-token:https"),
+        )
+        .unwrap();
+        let directories = [stale.path().to_path_buf(), running.path().to_path_buf()];
+
+        let credentials = discover_credentials_in(&directories, local_port_is_open).unwrap();
+
+        assert_eq!(credentials.port, open_port);
+        assert_eq!(credentials.auth_token, "running-token");
+        drop(listener);
+        assert!(discover_credentials_in(&directories, local_port_is_open).is_none());
+    }
+
+    #[test]
+    fn newest_settings_file_decides_the_locale() {
+        let folder = tempfile::tempdir().unwrap();
+        let product_settings = folder.path().join("product_settings.yaml");
+        let client_settings = folder.path().join("LeagueClientSettings.yaml");
+        std::fs::write(&product_settings, "settings:\n    locale: \"zh_TW\"\n").unwrap();
+        std::fs::write(
+            &client_settings,
+            "install:\n    globals:\n        locale: \"en_US\"\n",
+        )
+        .unwrap();
+        let set_modified = |path: &Path, seconds: u64| {
+            std::fs::File::options()
+                .write(true)
+                .open(path)
+                .unwrap()
+                .set_modified(std::time::UNIX_EPOCH + std::time::Duration::from_secs(seconds))
+                .unwrap();
+        };
+        let files = [product_settings.clone(), client_settings.clone()];
+
+        set_modified(&product_settings, 2_000_000_000);
+        set_modified(&client_settings, 1_000_000_000);
+        assert_eq!(newest_client_locale(&files), Some("zh_TW".to_string()));
+
+        set_modified(&client_settings, 2_000_000_100);
+        assert_eq!(newest_client_locale(&files), Some("en_US".to_string()));
+
+        set_modified(&client_settings, 2_000_000_000);
+        assert_eq!(newest_client_locale(&files), Some("zh_TW".to_string()));
+    }
+
+    #[test]
+    fn looks_inside_mac_app_bundles() {
+        let bundle = PathBuf::from("/Applications/League of Legends.app");
+
+        assert_eq!(
+            expand_install_directory(&bundle),
+            vec![bundle.join("Contents").join("LoL"), bundle.clone()]
+        );
+        assert_eq!(
+            expand_install_directory(Path::new("C:/Riot Games/League of Legends")),
+            vec![PathBuf::from("C:/Riot Games/League of Legends")]
+        );
+    }
+
+    #[test]
+    fn reads_chosen_client_locale_not_defaults_or_lists() {
+        let client_settings = "install:\n    globals:\n        default_locale: \"en_US\"\n        available_locales:\n            - \"en_US\"\n            - \"zh_TW\"\n        locale: \"zh_TW\"\n        region: \"TW2\"\n";
+
+        assert_eq!(
+            parse_client_locale(client_settings),
+            Some("zh_TW".to_string())
+        );
+        assert_eq!(
+            parse_client_locale("settings:\n    locale: ko_KR\n"),
+            Some("ko_KR".to_string())
+        );
+        assert_eq!(parse_client_locale("default_locale: \"en_US\"\n"), None);
     }
 
     #[test]

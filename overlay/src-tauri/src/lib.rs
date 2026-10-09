@@ -29,8 +29,9 @@ pub struct LivePlayerData {
 
 // ─── Tauri Commands ─────────────────────────────────────────────────────────
 
+// Async so the port check in discovery never waits on the UI thread.
 #[tauri::command]
-fn detect_league_client() -> bool {
+async fn detect_league_client() -> bool {
     lcu::discover_lcu_credentials().is_some()
 }
 
@@ -238,9 +239,8 @@ fn find_league_window() -> Option<calibration::Rect> {
             continue;
         }
 
-        let app_name = window.app_name().unwrap_or_default();
         let title = window.title().unwrap_or_default();
-        if !looks_like_league_window(&app_name, &title) {
+        if !looks_like_league_window(&window_owner_name(&window), &title) {
             continue;
         }
 
@@ -276,6 +276,19 @@ fn find_league_window() -> Option<calibration::Rect> {
         .into_iter()
         .max_by_key(|(score, _)| *score)
         .map(|(_, rect)| rect)
+}
+
+/// The owning app's name, where it costs nothing: macOS reads it from the
+/// window list. xcap names a Windows window's app by opening its process, the
+/// game's included, so Windows matches on the title alone.
+#[cfg(target_os = "macos")]
+fn window_owner_name(window: &xcap::Window) -> String {
+    window.app_name().unwrap_or_default()
+}
+
+#[cfg(not(target_os = "macos"))]
+fn window_owner_name(_window: &xcap::Window) -> String {
+    String::new()
 }
 
 fn looks_like_league_window(app_name: &str, title: &str) -> bool {

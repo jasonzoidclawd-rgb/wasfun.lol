@@ -3,6 +3,8 @@
 Date: 2026-07-01
 Scope: M1 from `docs/plans/windows-client-acceleration-plan.md`.
 
+Superseded 2026-10-09 for discovery: the overlay finds the client through files only (lockfile plus a port check), and process inspection is forbidden by `src/lib/__tests__/overlay-no-process-access.test.ts`; see `docs/handoffs/overlay-current-state.md` (Compliance boundary).
+
 ## Goal
 
 Add a tested Windows League Client Update discovery foundation for the Tauri
