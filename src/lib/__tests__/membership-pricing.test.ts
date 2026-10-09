@@ -1,6 +1,6 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, test, vi } from "vitest";
+import { afterEach, describe, expect, test, vi } from "vitest";
 
 vi.mock("next-intl", () => ({
   useLocale: () => "en",
@@ -19,6 +19,28 @@ const render = (checkout: boolean, viewer: Viewer, month: number | null = 3, yea
   );
 
 describe("membership pricing", () => {
+  afterEach(() => vi.unstubAllEnvs());
+
+  test("the ads rows show only when ads are built in", () => {
+    vi.stubEnv("NEXT_PUBLIC_ADS_ENABLED", "");
+    expect(render(false, "free")).not.toMatch(/freeAds|memberAds/);
+    vi.stubEnv("NEXT_PUBLIC_ADS_ENABLED", "true");
+    const html = render(false, "free");
+    expect(html).toContain("freeAds");
+    expect(html).toContain("memberAds");
+  });
+
+  test("the Advisor line names the overlay only while its download is open", () => {
+    vi.stubEnv("NEXT_PUBLIC_WASFUN_OVERLAY_DOWNLOAD", "");
+    const web = render(false, "free");
+    expect(web).toContain("memberAdvisorWeb");
+    expect(web).not.toMatch(/memberAdvisor</);
+    vi.stubEnv("NEXT_PUBLIC_WASFUN_OVERLAY_DOWNLOAD", "on");
+    const both = render(false, "free");
+    expect(both).toMatch(/memberAdvisor</);
+    expect(both).not.toContain("memberAdvisorWeb");
+  });
+
   test("with checkout off nothing can be bought: no price, no trial, codes instead", () => {
     const html = render(false, "free");
     expect(html).toContain("soonTitle");

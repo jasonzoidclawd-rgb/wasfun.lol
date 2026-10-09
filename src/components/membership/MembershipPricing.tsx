@@ -3,7 +3,9 @@
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { GoogleSignInButton } from "@/components/auth/GoogleSignInButton";
+import { adsBuiltIn } from "@/lib/ads/consent";
 import type { DisplayPrices, Interval } from "@/lib/billing/config";
+import { overlayDownloadEnabled } from "@/lib/plans/flags";
 
 /**
  * Who is looking: signed out, signed in without membership, holding a comped
@@ -141,7 +143,7 @@ export function MembershipPricing({
             <li>{t("freePlans", { free: freePlans, signed: signedInPlans })}</li>
             <li>{t("freeStats")}</li>
             <li>{t("freeTools")}</li>
-            <li className="text-[var(--color-text-muted)]">{t("freeAds")}</li>
+            {adsBuiltIn() && <li className="text-[var(--color-text-muted)]">{t("freeAds")}</li>}
           </ul>
         </div>
 
@@ -174,11 +176,11 @@ export function MembershipPricing({
           )}
           <ul className="mt-6 flex flex-col gap-3 border-t border-[var(--color-border-hover)] pt-5 text-[15.5px] font-medium leading-[1.4] text-[var(--color-text-primary)]">
             <li>{t("memberPlans")}</li>
-            <li>{t("memberAds")}</li>
+            {adsBuiltIn() && <li>{t("memberAds")}</li>}
             <li>
               {t("memberSynergy")} <span className="text-[var(--color-text-muted)]">{t("memberSynergySoon")}</span>
             </li>
-            <li>{t("memberAdvisor")}</li>
+            <li>{overlayDownloadEnabled() ? t("memberAdvisor") : t("memberAdvisorWeb")}</li>
           </ul>
 
           <div className="mt-7">
