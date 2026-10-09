@@ -10,7 +10,7 @@ import {
   CONSENT_WINDOW_LABEL,
   currentWindowLabel,
 } from "./collector/collectorWindows";
-import { MainWindow } from "./app/MainWindow";
+import { MainWindow } from "./app/MainWindowView";
 import { PopupWindow } from "./app/PopupWindow";
 import { POPUP_WINDOW_LABEL } from "./app/popup";
 
