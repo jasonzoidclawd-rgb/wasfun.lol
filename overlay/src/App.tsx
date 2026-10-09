@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import { invoke } from "@tauri-apps/api/core";
+import { listen } from "@tauri-apps/api/event";
 import {
   buildChampionPool,
 } from "./scoring";
@@ -55,6 +56,16 @@ import {
   cssPointFromNormalizedAnchor,
   type OverlayCalibration,
 } from "./calibration";
+import {
+  DEFAULT_SETTINGS,
+  GAME_DETECTION_EVENT,
+  MAYHEM_GAME_DETECTED_EVENT,
+  SETTINGS_CHANGED_EVENT,
+  type AppSettings,
+  type GameDetection,
+} from "./app/mainWindow";
+import { openPopupWindow, shouldOpenPopup } from "./app/popup";
+import { selectOverlayVisibility, statusDotTone } from "./app/overlayVisibility";
 import "./App.css";
 
 // ─── Types ───
@@ -164,7 +175,10 @@ function App() {
   const ocrEmptyPassesRef = useRef(0);
   const ocrSelectionCompletedRef = useRef(false);
   const gameflowCaptureAllowedRef = useRef(false);
-  const [showStartupTip, setShowStartupTip] = useState(true);
+  const [detection, setDetection] = useState<GameDetection | null>(null);
+  const [appSettings, setAppSettings] = useState<AppSettings | null>(null);
+  const appSettingsRef = useRef<AppSettings | null>(null);
+  const lastPopupGameIdRef = useRef<string | null>(null);
   const [leagueFocused, setLeagueFocused] = useState(false);
   const [overlayData, setOverlayData] = useState<OverlayData | null>(null);
   const [abilityProfiles, setAbilityProfiles] = useState<Record<string, AbilityProfile | null>>({});
@@ -282,10 +296,84 @@ function App() {
     invoke<boolean>("check_screen_capture_available").then((ok) => {
       if (!ok) invoke("open_screen_recording_settings");
     });
-    const tipTimer = setTimeout(() => setShowStartupTip(false), 6000);
     return () => {
       cancelled = true;
-      clearTimeout(tipTimer);
+    };
+  }, []);
+
+  // Game detection (Rust LCU watcher). Initialise from the command, then follow
+  // the change event; the legacy Live Client poll remains the fallback.
+  useEffect(() => {
+    let disposed = false;
+    let unlisten: (() => void) | null = null;
+    invoke<GameDetection>("get_game_detection")
+      .then((next) => {
+        if (!disposed) setDetection(next);
+      })
+      .catch(() => {});
+    void listen<GameDetection>(GAME_DETECTION_EVENT, (event) => {
+      setDetection(event.payload);
+    }).then((fn) => {
+      if (disposed) fn();
+      else unlisten = fn;
+    });
+    return () => {
+      disposed = true;
+      unlisten?.();
+    };
+  }, []);
+
+  // App settings (owned by the main window; it emits settings-changed on save).
+  useEffect(() => {
+    let disposed = false;
+    let unlisten: (() => void) | null = null;
+    const apply = (next: AppSettings) => {
+      appSettingsRef.current = next;
+      setAppSettings(next);
+    };
+    invoke<AppSettings>("get_settings")
+      .then((next) => {
+        if (!disposed) apply(next);
+      })
+      .catch(() => {
+        if (!disposed) apply(DEFAULT_SETTINGS);
+      });
+    void listen<AppSettings>(SETTINGS_CHANGED_EVENT, (event) => {
+      apply(event.payload);
+    }).then((fn) => {
+      if (disposed) fn();
+      else unlisten = fn;
+    });
+    return () => {
+      disposed = true;
+      unlisten?.();
+    };
+  }, []);
+
+  // Detection popup: once per game id, only when the setting allows it.
+  useEffect(() => {
+    let disposed = false;
+    let unlisten: (() => void) | null = null;
+    void listen<GameDetection>(MAYHEM_GAME_DETECTED_EVENT, (event) => {
+      const payload = event.payload;
+      setDetection(payload);
+      if (
+        shouldOpenPopup({
+          settings: appSettingsRef.current ?? DEFAULT_SETTINGS,
+          detection: payload,
+          lastGameId: lastPopupGameIdRef.current,
+        })
+      ) {
+        lastPopupGameIdRef.current = payload.game_id;
+        void openPopupWindow();
+      }
+    }).then((fn) => {
+      if (disposed) fn();
+      else unlisten = fn;
+    });
+    return () => {
+      disposed = true;
+      unlisten?.();
     };
   }, []);
 
@@ -814,6 +902,11 @@ function App() {
 
   // ─── Render ───
   const ocrStatusMessage = userFacingOcrStatus(ocrAvailability);
+  const visibility = selectOverlayVisibility({
+    overlayEnabled: appSettings?.overlay_enabled ?? null,
+    detection,
+    localPhase: phase,
+  });
   const badgePositions = useMemo(() => {
     if (!calibration) {
       return BADGE_ANCHORS.map((anchor) => ({
@@ -833,7 +926,7 @@ function App() {
 
   return (
     <div className="overlay-root">
-      {(calibration || calibrationError) && (
+      {visibility.calibration && (calibration || calibrationError) && (
         <div className="calibration-panel">
           <div className="calibration-title">Calibration</div>
           {calibration ? (
@@ -863,21 +956,14 @@ function App() {
         </div>
       )}
 
-      {/* Status dot */}
-      {collectorEnabled && <div
-        className={`status-dot ${
-          phase === "augment_selection"
-            ? "status-ocr"
-            : phase === "in_game"
-              ? "status-connected"
-              : phase === "client_found"
-                ? "status-waiting"
-                : "status-disconnected"
-        }`}
-      />}
+      {/* Status dot — always rendered while the collector is enabled */}
+      {collectorEnabled && visibility.statusDot && (
+        <div className={`status-dot status-${statusDotTone(phase)}`} />
+      )}
 
       {/* Badges overlaid on augment cards during selection */}
-      {memberEnabled &&
+      {visibility.badges &&
+        memberEnabled &&
         phase === "augment_selection" &&
         isCompleteThreeCardOffer(matchedCards) &&
         leagueFocused &&
@@ -917,7 +1003,7 @@ function App() {
       )}
 
       {/* Minimal HUD when in-game but not selecting */}
-      {memberEnabled && phase === "in_game" && championSlug && leagueFocused && (
+      {visibility.hud && memberEnabled && phase === "in_game" && championSlug && leagueFocused && (
         <div className="hud">
           <span className="champion-tag">
             {playerData?.champion ?? championSlug}
@@ -929,36 +1015,20 @@ function App() {
         </div>
       )}
 
-      {/* Idle / waiting */}
-      {collectorEnabled && phase === "idle" && (
-        <div className="idle-panel">Waiting for League client...</div>
-      )}
-      {collectorEnabled && phase === "client_found" && (
-        <div className="idle-panel">Client found — waiting for game...</div>
-      )}
-      {collectorEnabled && dataError && (
+      {/* Diagnostics — outside a game only. Idle / client-found status now lives
+          in the main window. */}
+      {visibility.diagnostics && collectorEnabled && dataError && (
         <div className="idle-panel">Overlay data failed to load: {dataError}</div>
       )}
-      {collectorEnabled && ocrStatusMessage && (
+      {visibility.diagnostics && collectorEnabled && ocrStatusMessage && (
         <div className="idle-panel">{ocrStatusMessage}</div>
       )}
-      {collectorEnabled && memberSnapshot?.error && (
+      {visibility.diagnostics && collectorEnabled && memberSnapshot?.error && (
         <div className="member-error">Member coach unavailable: {memberSnapshot.error}</div>
       )}
 
-      {/* Startup tip — auto-dismisses after 6s */}
-      {collectorEnabled && showStartupTip && (
-        <div className="startup-tip">
-          <img src="/icon.png" alt="" className="startup-icon" />
-          <div className="startup-tip-text">
-            <div className="startup-title">wasfun.lol</div>
-            <div className="startup-hint">⌘Q disabled — use menu bar icon to exit</div>
-            <div className="startup-hint">Or ⌘⌥⎋ (Force Quit)</div>
-          </div>
-        </div>
-      )}
       <CoachPanel
-        open={memberEnabled && coachOpen}
+        open={visibility.coach && memberEnabled && coachOpen}
         result={decisionResult}
         mode={mode}
         onModeChange={setMode}

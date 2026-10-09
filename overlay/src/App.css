@@ -21,11 +21,13 @@ html, body, #root {
 }
 
 /* ─── Status Dot ─── */
+/* Token palette (src/styles/globals.css): purple accent for selection, green
+   in-game, muted while waiting, error red when disconnected. */
 .status-dot { position: fixed; top: 8px; right: 8px; width: 8px; height: 8px; border-radius: 50%; z-index: 100; }
-.status-connected { background: #4ade80; }
-.status-waiting { background: #facc15; }
-.status-disconnected { background: #ef4444; }
-.status-ocr { background: #a78bfa; box-shadow: 0 0 6px #a78bfa; }
+.status-selection { background: oklch(0.74 0.19 295); box-shadow: 0 0 6px oklch(0.74 0.19 295 / 0.6); }
+.status-in-game { background: #22c55e; }
+.status-waiting { background: #857e93; }
+.status-disconnected { background: #ff4655; }
 
 /* ─── Badge (positioned on augment cards) ─── */
 .badge {
@@ -386,52 +388,4 @@ html, body, #root {
 .collector-window-root .collector-panel {
   width: 100%;
   min-height: 100%;
-}
-
-/* ─── Startup Tip ─── */
-.startup-tip {
-  position: fixed;
-  top: 20px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  background: rgba(8, 12, 20, 0.92);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(100, 116, 139, 0.25);
-  border-radius: 10px;
-  padding: 10px 18px;
-  z-index: 200;
-  animation: tipFadeInOut 6s ease-in-out forwards;
-}
-
-.startup-icon {
-  width: 28px;
-  height: 28px;
-  border-radius: 6px;
-}
-
-.startup-tip-text {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-}
-
-.startup-title {
-  color: #e2e8f0;
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.startup-hint {
-  color: #64748b;
-  font-size: 10px;
-}
-
-@keyframes tipFadeInOut {
-  0% { opacity: 0; transform: translateX(-50%) translateY(-8px); }
-  8% { opacity: 1; transform: translateX(-50%) translateY(0); }
-  75% { opacity: 1; }
-  100% { opacity: 0; }
 }

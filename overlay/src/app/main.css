@@ -1,0 +1,294 @@
+/* Main app window + detection popup. Palette mirrors the website tokens in
+   src/styles/globals.css (near-black violet base, square cards, one accent). */
+:root {
+  --mw-bg: #0b0a10;
+  --mw-card: #13111b;
+  --mw-card-hover: #1b1824;
+  --mw-text: #f4f2f7;
+  --mw-text-secondary: #b9b3c6;
+  --mw-text-muted: #857e93;
+  --mw-border: #221e2e;
+  --mw-border-hover: #2c2739;
+  --mw-accent: oklch(0.74 0.19 295);
+  --mw-accent-dim: oklch(0.74 0.19 295 / 0.15);
+  --mw-ok: #22c55e;
+  --mw-error: #ff4655;
+  --mw-radius-card: 0;
+  --mw-radius-badge: 6px;
+  --mw-font-display: "Barlow Condensed", "Barlow", system-ui, sans-serif;
+  --mw-font-body: "Barlow", system-ui, -apple-system, "PingFang TC", "Microsoft JhengHei",
+    "Hiragino Sans", "Noto Sans CJK TC", sans-serif;
+}
+
+.mw-root,
+.popup-root {
+  font-family: var(--mw-font-body);
+  color: var(--mw-text);
+  background: var(--mw-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+.mw-root {
+  width: 100vw;
+  min-height: 100vh;
+  height: 100vh;
+  overflow-y: auto;
+  padding: 16px;
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  font-size: 13px;
+  user-select: none;
+}
+
+.mw-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mw-brand-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--mw-radius-badge);
+}
+
+.mw-brand-name {
+  font-family: var(--mw-font-display);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.mw-brand-version {
+  margin-left: auto;
+  color: var(--mw-text-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.mw-card {
+  background: var(--mw-card);
+  border: 1px solid var(--mw-border);
+  border-radius: var(--mw-radius-card);
+  padding: 12px 14px;
+  display: grid;
+  gap: 8px;
+}
+
+.mw-card-title {
+  font-family: var(--mw-font-display);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mw-text-muted);
+}
+
+.mw-status-row,
+.mw-update-row,
+.mw-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.mw-status-label {
+  color: var(--mw-text-secondary);
+}
+
+.mw-status-value {
+  text-align: right;
+  font-weight: 600;
+}
+
+.tone-ok { color: var(--mw-ok); }
+.tone-accent { color: var(--mw-accent); }
+.tone-muted { color: var(--mw-text-muted); }
+.tone-error { color: var(--mw-error); }
+
+.mw-sub {
+  color: var(--mw-text-muted);
+  font-size: 12px;
+}
+
+.mw-error {
+  color: var(--mw-error);
+  font-size: 12px;
+}
+
+/* Toggle: native checkbox drives state, the span draws the switch. */
+.mw-toggle {
+  cursor: pointer;
+  color: var(--mw-text-secondary);
+}
+
+.mw-toggle input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.mw-switch {
+  flex: none;
+  position: relative;
+  width: 34px;
+  height: 18px;
+  background: var(--mw-card-hover);
+  border: 1px solid var(--mw-border-hover);
+  border-radius: 9px;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+
+.mw-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--mw-text-muted);
+  transition: transform 120ms ease, background 120ms ease;
+}
+
+.mw-toggle input:checked + .mw-switch {
+  background: var(--mw-accent-dim);
+  border-color: var(--mw-accent);
+}
+
+.mw-toggle input:checked + .mw-switch::after {
+  background: var(--mw-accent);
+  transform: translateX(16px);
+}
+
+.mw-toggle input:focus-visible + .mw-switch {
+  outline: 2px solid var(--mw-accent);
+  outline-offset: 2px;
+}
+
+.mw-toggle input:disabled + .mw-switch {
+  opacity: 0.5;
+}
+
+.mw-button {
+  font: inherit;
+  font-weight: 600;
+  padding: 6px 12px;
+  color: var(--mw-bg);
+  background: var(--mw-accent);
+  border: 1px solid var(--mw-accent);
+  border-radius: var(--mw-radius-badge);
+  cursor: pointer;
+}
+
+.mw-button.secondary {
+  color: var(--mw-text);
+  background: var(--mw-card-hover);
+  border-color: var(--mw-border-hover);
+}
+
+.mw-button:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+
+.mw-button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.mw-button:focus-visible,
+.mw-link:focus-visible {
+  outline: 2px solid var(--mw-accent);
+  outline-offset: 2px;
+}
+
+.mw-update-text {
+  color: var(--mw-text-secondary);
+  min-height: 1.2em;
+}
+
+.mw-progress {
+  width: 100%;
+  height: 4px;
+  appearance: none;
+  border: none;
+  background: var(--mw-card-hover);
+}
+
+.mw-progress::-webkit-progress-bar {
+  background: var(--mw-card-hover);
+}
+
+.mw-progress::-webkit-progress-value {
+  background: var(--mw-accent);
+}
+
+.mw-footer {
+  display: grid;
+  gap: 4px;
+  padding-top: 4px;
+  color: var(--mw-text-muted);
+  font-size: 11px;
+  border-top: 1px solid var(--mw-border);
+}
+
+.mw-link {
+  font: inherit;
+  justify-self: start;
+  padding: 0;
+  color: var(--mw-accent);
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+/* ─── Detection popup (320x96) ─── */
+.popup-root {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 14px;
+  border: 1px solid var(--mw-border-hover);
+  border-left: 3px solid var(--mw-accent);
+  font-size: 12px;
+  user-select: none;
+}
+
+.popup-icon {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border-radius: var(--mw-radius-badge);
+}
+
+.popup-text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.popup-text strong {
+  font-family: var(--mw-font-display);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.popup-text span {
+  color: var(--mw-text-secondary);
+  line-height: 1.3;
+}
+
+.popup-hide {
+  flex: none;
+  padding: 5px 10px;
+  font-size: 12px;
+}
