@@ -1,5 +1,6 @@
 "use client";
 
+import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { useLocale } from "next-intl";
 import { usePathname } from "@/i18n/navigation";
@@ -151,7 +152,15 @@ export function AnalyticsRuntime() {
     };
   }, [consent]);
 
-  // Real-user Core Web Vitals (Vercel Speed Insights) sit behind the same
-  // consent decision as every other analytics provider.
-  return consent === "granted" ? <SpeedInsights /> : null;
+  // Owner decision 2026-10-09 ("Yes, cookieless"): aggregate, cookieless
+  // visitor counting (Vercel Web Analytics) and real-user Core Web Vitals
+  // (Vercel Speed Insights) run for every visitor, Pick screen included, with
+  // no consent prompt; the privacy page says so in all five locales. The
+  // Plausible events above stay behind granted consent, and so do ads.
+  return (
+    <>
+      <Analytics />
+      <SpeedInsights />
+    </>
+  );
 }

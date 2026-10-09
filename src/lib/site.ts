@@ -19,10 +19,17 @@ export const CONTACT_EMAIL =
   process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "hello@wasfun.lol";
 
 /**
- * "Last updated" stamp shown on Terms and Privacy. Bump when the operator
- * reviews and revises the legal copy. ISO date, rendered per-locale.
+ * "Last updated" stamp shown on Terms. Bump when the operator reviews and
+ * revises the Terms copy. ISO date, rendered per-locale.
  */
 export const LEGAL_LAST_UPDATED = "2026-06-20";
+
+/**
+ * "Last updated" stamp shown on Privacy, kept apart from Terms so a privacy-only
+ * revision does not restamp the Terms. 2026-10-09: cookieless visitor counting
+ * (Vercel Web Analytics and Speed Insights) without the consent banner.
+ */
+export const PRIVACY_LAST_UPDATED = "2026-10-09";
 
 import { routing, type Locale } from "@/i18n/routing";
 

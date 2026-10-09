@@ -3,7 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { LegalArticle, LegalSection } from "@/components/legal/LegalArticle";
 import {
   CONTACT_EMAIL,
-  LEGAL_LAST_UPDATED,
+  PRIVACY_LAST_UPDATED,
   languageAlternates,
   localizedUrl,
 } from "@/lib/site";
@@ -36,7 +36,7 @@ export default async function PrivacyPage({
   setRequestLocale(locale);
   const t = await getTranslations("privacy");
   const date = new Intl.DateTimeFormat(locale, { dateStyle: "long" }).format(
-    new Date(LEGAL_LAST_UPDATED),
+    new Date(PRIVACY_LAST_UPDATED),
   );
 
   return (
