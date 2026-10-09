@@ -75,6 +75,10 @@ serve member depth from client-reachable static files, weaken entitlement or
 consent gates, or overstate confidence/freshness. Any new public field is a
 deliberate ladder decision — update the boundary test in the same change, and
 ask the product owner if the field moves value down the ladder.
+Owner exception (2026-10-09, "Yes, cookieless"): Vercel Web Analytics and
+Speed Insights run for every visitor without the consent banner
+(`AnalyticsRuntime.tsx`, pinned by `consent-gated-scripts.test.ts`); Plausible
+events and ads stay behind granted consent. Do not undo either side silently.
 
 ## Localization Is Data Architecture
 

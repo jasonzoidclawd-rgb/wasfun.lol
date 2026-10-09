@@ -133,6 +133,12 @@ explicit analytics-consent path (or a clearly worded combined optional-services
 consent) before assuming telemetry is being collected. Do not silently turn on
 tracking by weakening the existing consent gate.
 
+> Superseded for Vercel's counting (2026-10-09): the owner chose "Yes,
+> cookieless", so Vercel Web Analytics and Speed Insights now run without the
+> consent banner and the privacy page says so in all five locales. The
+> Plausible events described above still wait for granted consent. See the
+> owner exception under "Data Ladder & Anti-Scraping" in `AGENTS.md`.
+
 ## Developer contract, verified from ARAMGG's documentation (2026-09-27, later session)
 
 The "authenticated developer portal" turned out not to hide the contract: the

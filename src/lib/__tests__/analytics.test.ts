@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import {
   ANALYTICS_EVENTS,
+  enableAnalytics,
   resetAnalyticsSenderForTests,
   setAnalyticsSenderForTests,
   track,
@@ -9,11 +10,21 @@ import {
 describe("analytics consent gate", () => {
   const getItem = vi.fn<() => string | null>();
 
+  const appendChild = vi.fn();
+
   beforeEach(() => {
     vi.stubGlobal("window", {
       localStorage: { getItem },
     });
+    // The Vercel counting runs for every visitor (owner decision 2026-10-09),
+    // so only these in-code checks keep the Plausible script behind consent.
+    vi.stubGlobal("document", {
+      getElementById: () => null,
+      createElement: () => ({ dataset: {} as Record<string, string> }),
+      head: { appendChild },
+    });
     getItem.mockReturnValue(null);
+    appendChild.mockReset();
   });
 
   afterEach(() => {
@@ -27,6 +38,34 @@ describe("analytics consent gate", () => {
 
     expect(track("page_view")).toBe(false);
     expect(sender).not.toHaveBeenCalled();
+  });
+
+  test.each([null, "denied"])("does not load the Plausible script with stored consent %s", (stored) => {
+    getItem.mockReturnValue(stored);
+
+    expect(enableAnalytics()).toBe(false);
+    expect(appendChild).not.toHaveBeenCalled();
+    expect((window as { plausible?: unknown }).plausible).toBeUndefined();
+  });
+
+  test("does not call the provider after denied consent", () => {
+    const sender = vi.fn();
+    setAnalyticsSenderForTests(sender);
+    getItem.mockReturnValue("denied");
+
+    expect(track("page_view")).toBe(false);
+    expect(sender).not.toHaveBeenCalled();
+  });
+
+  test("loads the Plausible script only after granted consent", () => {
+    getItem.mockReturnValue("granted");
+
+    expect(enableAnalytics()).toBe(true);
+    expect(appendChild).toHaveBeenCalledTimes(1);
+    expect(appendChild.mock.calls[0][0]).toMatchObject({
+      id: "plausible-analytics-script",
+      src: "https://plausible.io/js/script.manual.js",
+    });
   });
 
   test("calls the provider after granted consent", () => {

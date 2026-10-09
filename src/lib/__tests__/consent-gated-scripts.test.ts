@@ -8,21 +8,34 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 /**
  * Which third-party scripts load without the consent banner, and when.
  *
- * Owner decision 2026-10-09 ("Yes, cookieless"): cookieless, aggregate visitor
- * counting (Vercel Web Analytics) and page-speed measurement (Vercel Speed
- * Insights) run for every visitor, whatever the ad-consent state. Ads and the
- * ad partner's script still load only after granted consent, and the
- * Plausible event tracker stays behind consent too (analytics.test.ts).
+ * Owner decision 2026-10-09 ("Yes, cookieless"; the decision card's context
+ * named the Speed Insights real-visitor speed numbers as part of what was not
+ * counted):
+ * cookieless, aggregate visitor counting (Vercel Web Analytics) and page-speed
+ * measurement (Vercel Speed Insights) run for every visitor, whatever the
+ * ad-consent state, and send page addresses without query string or fragment.
+ * Ads and the ad partner's script still load only after granted consent, and
+ * the Plausible event tracker stays behind consent too (analytics.test.ts).
  * The Google sign-in script is deferred only where signing in is secondary.
  */
 const consent = vi.hoisted(() => ({ value: null as "granted" | "denied" | null }));
 
+// The mocks report what each Vercel component would send for a page address
+// carrying a query string and a fragment, so the tests see the redaction.
+const sentUrl = vi.hoisted(() => (type: string, beforeSend?: (event: { type: string; url: string }) => unknown) => {
+  if (!beforeSend) return "unredacted";
+  const out = beforeSend({ type, url: "https://wasfun.lol/zh-TW/membership?checkout=success#plans" });
+  return out && typeof out === "object" && "url" in out ? String((out as { url: unknown }).url) : "dropped";
+});
+
 vi.mock("@/lib/ads/useAdConsent", () => ({ useAdConsent: () => consent.value }));
 vi.mock("@vercel/speed-insights/next", () => ({
-  SpeedInsights: () => createElement("i", { "data-speed-insights": "" }),
+  SpeedInsights: ({ beforeSend }: { beforeSend?: (event: { type: string; url: string }) => unknown }) =>
+    createElement("i", { "data-speed-insights": "", "data-sent-url": sentUrl("vital", beforeSend) }),
 }));
 vi.mock("@vercel/analytics/next", () => ({
-  Analytics: () => createElement("i", { "data-web-analytics": "" }),
+  Analytics: ({ beforeSend }: { beforeSend?: (event: { type: string; url: string }) => unknown }) =>
+    createElement("i", { "data-web-analytics": "", "data-sent-url": sentUrl("pageview", beforeSend) }),
 }));
 vi.mock("@/lib/plans/usePlan", () => ({ usePlan: () => "free" }));
 vi.mock("next/script", () => ({
@@ -42,6 +55,7 @@ import { AnalyticsRuntime } from "@/components/analytics/AnalyticsRuntime";
 import { GoogleSignInButton } from "@/components/auth/GoogleSignInButton";
 import { routing } from "@/i18n/routing";
 import { PRIVACY_LAST_UPDATED } from "@/lib/site";
+import { withoutQueryOrFragment } from "@/lib/vercel-insights";
 
 function importersOf(needle: string): string[] {
   return execFileSync("git", ["grep", "-l", needle, "--", "src"], { encoding: "utf8" })
@@ -60,6 +74,21 @@ describe("cookieless visitor counting runs without the consent banner", () => {
     const html = renderToStaticMarkup(createElement(AnalyticsRuntime));
     expect(html).toContain("data-web-analytics");
     expect(html).toContain("data-speed-insights");
+  });
+
+  test("Web Analytics and Speed Insights send the page address without its query string or fragment", () => {
+    const html = renderToStaticMarkup(createElement(AnalyticsRuntime));
+    expect(html).toContain('data-web-analytics="" data-sent-url="https://wasfun.lol/zh-TW/membership"');
+    expect(html).toContain('data-speed-insights="" data-sent-url="https://wasfun.lol/zh-TW/membership"');
+  });
+
+  test.each([
+    ["https://wasfun.lol/pick/jinx", "https://wasfun.lol/pick/jinx"],
+    ["https://wasfun.lol/membership?checkout=success", "https://wasfun.lol/membership"],
+    ["https://wasfun.lol/account?error=auth_callback#top", "https://wasfun.lol/account"],
+    ["https://wasfun.lol/ko/pick#offer", "https://wasfun.lol/ko/pick"],
+  ])("withoutQueryOrFragment(%s) keeps only %s", (url, expected) => {
+    expect(withoutQueryOrFragment({ type: "pageview", url })).toEqual({ type: "pageview", url: expected });
   });
 
   test("Web Analytics is mounted nowhere else", () => {
@@ -119,6 +148,22 @@ describe("the privacy page discloses the cookieless counting", () => {
     expect(copy.s1Body).toContain("Speed Insights");
     expect(copy.s1Body).toContain("IP");
     expect(copy.s6Body).toContain("Vercel");
+  });
+
+  // Declining blocks every ad (shouldLoadAds needs "granted"), so the page must
+  // not describe the banner as a personalisation toggle.
+  const personalised: Record<string, string> = {
+    en: "personalized",
+    "zh-TW": "個人化",
+    "zh-CN": "个性化",
+    ja: "パーソナライズ",
+    ko: "맞춤",
+  };
+
+  test.each(routing.locales)("%s says declining ads shows no ads, not just non-personalised ones", (locale) => {
+    const copy = privacy(locale);
+    expect(copy.s3Body).not.toContain(personalised[locale]);
+    expect(copy.s7Body).not.toContain(personalised[locale]);
   });
 
   test("the privacy page's last-updated stamp is not older than the cookieless revision", () => {

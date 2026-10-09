@@ -7,6 +7,7 @@ import { usePathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { useAdConsent } from "@/lib/ads/useAdConsent";
 import { enableAnalytics, track } from "@/lib/analytics";
+import { withoutQueryOrFragment } from "@/lib/vercel-insights";
 import { useEffect, useRef } from "react";
 
 type EntityDetail = {
@@ -152,15 +153,18 @@ export function AnalyticsRuntime() {
     };
   }, [consent]);
 
-  // Owner decision 2026-10-09 ("Yes, cookieless"): aggregate, cookieless
-  // visitor counting (Vercel Web Analytics) and real-user Core Web Vitals
-  // (Vercel Speed Insights) run for every visitor, Pick screen included, with
-  // no consent prompt; the privacy page says so in all five locales. The
-  // Plausible events above stay behind granted consent, and so do ads.
+  // Owner decision 2026-10-09 ("Yes, cookieless"; the decision card named the
+  // Speed Insights real-visitor speed numbers as part of what was not being
+  // counted): aggregate, cookieless visitor counting (Vercel Web Analytics)
+  // and real-user Core Web Vitals (Vercel Speed Insights) run for every
+  // visitor, Pick screen included, with no consent prompt; the privacy page
+  // says so in all five locales. Both send the page address without its query
+  // string or fragment. The Plausible events above stay behind granted
+  // consent, and so do ads.
   return (
     <>
-      <Analytics />
-      <SpeedInsights />
+      <Analytics beforeSend={withoutQueryOrFragment} />
+      <SpeedInsights beforeSend={withoutQueryOrFragment} />
     </>
   );
 }
