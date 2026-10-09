@@ -2,8 +2,6 @@
 //! Windows. No external install — replaces the former tesseract subprocess
 //! pipeline.
 
-use sysinfo::System;
-
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum GameLocale {
     ZhTw,
@@ -13,29 +11,15 @@ pub enum GameLocale {
     En,
 }
 
-/// Read the League client's `-Locale=` launch argument to pick OCR languages.
+/// Pick OCR languages from the League client's language setting, read from
+/// its settings files (see `lcu::detect_client_locale`), never from the game
+/// process.
 pub fn detect_game_locale() -> Option<GameLocale> {
-    let sys = System::new_all();
-    let locale = sys
-        .processes()
-        .values()
-        .filter(|process| {
-            let name = process
-                .name()
-                .to_string_lossy()
-                .to_lowercase()
-                .replace(' ', "");
-            name.contains("leagueoflegends") || name.contains("leagueclient")
-        })
-        .flat_map(|process| process.cmd())
-        .map(|arg| arg.to_string_lossy())
-        .find_map(|arg| {
-            arg.strip_prefix("-Locale=")
-                .or_else(|| arg.strip_prefix("--locale="))
-                .map(str::to_string)
-        })?;
+    crate::lcu::detect_client_locale().and_then(|tag| game_locale_from_tag(&tag))
+}
 
-    match locale.as_str() {
+fn game_locale_from_tag(locale: &str) -> Option<GameLocale> {
+    match locale {
         locale if locale.starts_with("zh_TW") => Some(GameLocale::ZhTw),
         locale if locale.starts_with("zh_CN") => Some(GameLocale::ZhCn),
         locale if locale.starts_with("ja_") => Some(GameLocale::Ja),
@@ -336,5 +320,20 @@ mod backend {
         _known_names: &[String],
     ) -> Result<String, String> {
         Err("OCR unavailable: unsupported platform".to_string())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn maps_client_locale_tags_to_ocr_languages() {
+        assert_eq!(game_locale_from_tag("zh_TW"), Some(GameLocale::ZhTw));
+        assert_eq!(game_locale_from_tag("zh_CN"), Some(GameLocale::ZhCn));
+        assert_eq!(game_locale_from_tag("ja_JP"), Some(GameLocale::Ja));
+        assert_eq!(game_locale_from_tag("ko_KR"), Some(GameLocale::Ko));
+        assert_eq!(game_locale_from_tag("en_US"), Some(GameLocale::En));
+        assert_eq!(game_locale_from_tag("de_DE"), None);
     }
 }

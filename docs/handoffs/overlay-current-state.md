@@ -59,6 +59,8 @@ Code exists end to end: bootstrap + signed model package verification and cache,
 
 Overlay work is compliance-sensitive: no game automation, hidden-information access or client injection without explicit review. Do not expose game-session information the player could not normally know. This does not prohibit the advisor's logic over public patch data, the player's champion kit, visible augment offers, items, and explainable multiple-choice recommendations.
 
+The overlay finds the League client through files only (2026-10-09): Riot's install metadata names the install folder, the client's `lockfile` gives the local API port and token (its logs only when the lockfile exists but cannot be read or parsed), and credentials count only when that port answers, since a crash leaves a stale lockfile. The OCR language is the `locale` in Riot's product settings or the client's `Config/LeagueClientSettings.yaml`, whichever was written last (`overlay/src-tauri/src/lcu.rs`, `ocr.rs`). It never lists processes or reads another process's memory; the former `sysinfo` lookup asked to open every process with memory-read rights, the game included. On Windows it opens no other process: League's window is matched by title, because xcap names a window's app by opening its process (that is used only on macOS, where it reads the window list), and only monitors are captured. `src/lib/__tests__/overlay-no-process-access.test.ts` guards the first-party code, the manifest and Cargo.lock; dependencies' internals are outside it.
+
 ## Next steps (future, not started)
 
 1. Overlay device-code client: request a code, show it, poll `/api/device/token`.
