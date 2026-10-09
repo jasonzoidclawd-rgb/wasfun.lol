@@ -68,9 +68,11 @@ jobs:
         working-directory: overlay
         run: npm run audit:windows-artifact
 
+      # Unsigned CI build: updater artifacts need the signing key, which only
+      # release-overlay.yml has, so they are switched off here.
       - name: Build Windows installer
         working-directory: overlay
-        run: npm run package:windows
+        run: npm run package:windows -- --config '{"bundle":{"createUpdaterArtifacts":false}}'
 
       - name: Audit packaged artifacts
         working-directory: overlay

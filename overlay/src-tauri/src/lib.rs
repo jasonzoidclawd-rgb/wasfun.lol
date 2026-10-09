@@ -6,11 +6,14 @@ use std::sync::Arc;
 
 pub mod calibration;
 mod collector;
+pub mod detection;
 mod lcu;
 pub mod member;
 pub mod ocr;
 mod sanitize;
+pub mod settings;
 mod upload_queue;
+mod windows;
 
 #[cfg(target_os = "macos")]
 #[macro_use]
@@ -594,6 +597,9 @@ fn open_screen_recording_settings() {
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
+        .plugin(tauri_plugin_updater::Builder::new().build())
+        .plugin(tauri_plugin_process::init())
+        .plugin(tauri_plugin_opener::init())
         .invoke_handler(tauri::generate_handler![
             detect_league_client,
             get_game_phase,
@@ -617,9 +623,16 @@ pub fn run() {
             collector::collector_tick,
             member::member_bootstrap,
             member::member_game_start,
+            detection::get_game_detection,
+            settings::get_settings,
+            settings::set_settings,
+            windows::get_app_info,
         ])
         .setup(|app| {
             use tauri::Manager;
+
+            app.manage(settings::SettingsState::new(app.path().app_data_dir()?));
+            app.manage(detection::DetectionState::default());
 
             let collector_state = collector::CollectorState::new(app.path().app_data_dir()?)
                 .map_err(std::io::Error::other)?;
@@ -633,16 +646,28 @@ pub fn run() {
                 use tauri::menu::{Menu, MenuItem};
                 use tauri::tray::TrayIconBuilder;
 
-                let quit_item = MenuItem::with_id(app, "quit", "Exit wasfun.lol", true, None::<&str>)?;
-                let menu = Menu::with_items(app, &[&quit_item])?;
+                let open_item = MenuItem::with_id(
+                    app,
+                    windows::TRAY_OPEN_MAIN,
+                    "Open wasfun.lol",
+                    true,
+                    None::<&str>,
+                )?;
+                let updates_item = MenuItem::with_id(
+                    app,
+                    windows::TRAY_CHECK_UPDATES,
+                    "Check for updates",
+                    true,
+                    None::<&str>,
+                )?;
+                let quit_item = MenuItem::with_id(app, windows::TRAY_QUIT, "Exit", true, None::<&str>)?;
+                let menu = Menu::with_items(app, &[&open_item, &updates_item, &quit_item])?;
 
                 let mut tray_builder = TrayIconBuilder::new()
                     .menu(&menu)
                     .tooltip("wasfun.lol\n⌘Q disabled — right-click to exit\nOr ⌘⌥⎋ → Force Quit")
                     .on_menu_event(|app, event| {
-                        if event.id.as_ref() == "quit" {
-                            app.exit(0);
-                        }
+                        windows::handle_tray_menu_event(app, event.id.as_ref());
                     });
 
                 if let Some(icon) = app.default_window_icon().cloned() {
@@ -651,6 +676,10 @@ pub fn run() {
 
                 tray_builder.build(app)?;
             }
+
+            // First launch needs an interface: the overlay window is transparent.
+            windows::show_main_window(app.handle())?;
+            detection::start_detection_loop(app.handle().clone());
 
             #[cfg(target_os = "macos")]
             {

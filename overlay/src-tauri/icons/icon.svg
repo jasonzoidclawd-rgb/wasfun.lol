@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b1824"/>
+      <stop offset="1" stop-color="#0b0a10"/>
+    </linearGradient>
+    <linearGradient id="ac" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c79bff"/>
+      <stop offset="1" stop-color="#9b5cff"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="1024" height="1024" rx="200" fill="url(#bg)"/>
+  <rect x="32" y="32" width="960" height="960" rx="176" fill="none" stroke="#2c2739" stroke-width="12"/>
+  <!-- W drawn as two chevrons (augment card pair), purple accent -->
+  <path d="M196 300 L356 724 L512 420 L668 724 L828 300" fill="none" stroke="url(#ac)" stroke-width="112" stroke-linejoin="miter" stroke-linecap="butt"/>
+  <!-- oracle dot above the centre peak -->
+  <circle cx="512" cy="248" r="46" fill="#f4f2f7"/>
+</svg>

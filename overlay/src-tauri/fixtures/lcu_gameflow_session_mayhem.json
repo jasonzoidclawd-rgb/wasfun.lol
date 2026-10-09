@@ -1,0 +1,30 @@
+{
+  "phase": "ChampSelect",
+  "gameClient": {
+    "observerServerIp": "",
+    "observerServerPort": 0,
+    "running": false,
+    "serverIp": "",
+    "serverPort": 0,
+    "visible": false
+  },
+  "gameData": {
+    "gameId": 991240002,
+    "gameName": "",
+    "isCustomGame": false,
+    "password": "",
+    "playerChampionSelections": [],
+    "queue": {
+      "id": 2400,
+      "name": "ARAM Mayhem",
+      "gameMode": "ARAM",
+      "mapId": 12,
+      "type": "ARAM_MAYHEM"
+    },
+    "spectatorsAllowed": false,
+    "teamOne": [],
+    "teamTwo": []
+  },
+  "gameDodge": { "dodgeIds": [], "phase": "None", "state": "Invalid" },
+  "map": { "id": 12, "name": "Howling Abyss" }
+}
