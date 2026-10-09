@@ -14,7 +14,15 @@ from data_paths import INTERNAL_DATA_DIR, ROOT
 from patch_event_projection import build_patch_notes_projection, build_preview_projection
 
 PUBLIC_DATA_DIR = ROOT / "public" / "data"
-COPY_FILES = ("abilities.json", "champions.json", "meta.json")
+COPY_FILES = ("abilities.json", "meta.json")
+# Champion statistics in public/data/champions.json (served at /data/champions.json and
+# /api/v1/champions) follow the provider meta.json `source` names. arammayhem.com:
+# published as before, stats included (owner decision 2026-10-09, an accepted
+# data-rights risk). ARAMGG or any other or unreadable source: no raw or bulk
+# provider data (ledger #21), so these four stay out and pages render them from
+# data/internal on the server (src/lib/champions/catalog-stats.ts).
+CHAMPION_STATISTICS = frozenset({"win_rate", "pick_rate", "tier", "rank"})
+PUBLIC_STATISTICS_HOST = "arammayhem.com"
 LOCALIZED_AUGMENT_DESCRIPTION_FIELDS = {
     "zh_tw": "description_zh_TW",
     "zh_cn": "description_zh_CN",
@@ -50,6 +58,42 @@ def write_sanitized_json(source: Path, destination: Path, forbidden: set[str]) -
         copy_json(source, destination)
     else:
         write_json(destination, sanitized)
+
+
+def catalog_source_host(source: object) -> str:
+    """The host describeCatalogSource reads from meta.json `source`
+    (src/lib/data/stats-provider-shared.ts): drop an http(s) scheme, then cut at
+    the first slash whose tail holds no line terminator (JS `.` semantics)."""
+    if not isinstance(source, str):
+        return ""
+    host = re.sub(r"^https?://", "", source, count=1)
+    return re.sub(r"/[^\n\r\u2028\u2029]*\Z", "", host, count=1)
+
+
+def champion_statistics_are_public(internal_dir: Path) -> bool:
+    """True only while the internal meta.json names arammayhem.com; fails closed."""
+    try:
+        meta = read_json(internal_dir / "meta.json")
+    except (OSError, ValueError):
+        return False
+    source = meta.get("source") if isinstance(meta, dict) else None
+    return catalog_source_host(source) == PUBLIC_STATISTICS_HOST
+
+
+def write_champions_without_statistics(source: Path, destination: Path) -> None:
+    """The champion roster without its statistics, in the internal row order.
+
+    The order carries no provider ranking: champion_catalog_provider.py
+    switch_catalog keeps the roster's order when it writes ARAMGG's numbers
+    (it only ranks to fill `rank`), so the rows stay in arammayhem's order.
+    """
+    catalog = read_json(source)
+    catalog["champions"] = [
+        {key: value for key, value in row.items() if key not in CHAMPION_STATISTICS}
+        if isinstance(row, dict) else row
+        for row in catalog.get("champions", [])
+    ]
+    write_json(destination, catalog)
 
 
 def strip_keys(value, forbidden: set[str]):
@@ -195,6 +239,10 @@ def export_public_catalog(
 ) -> None:
     for filename in COPY_FILES:
         copy_json(internal_dir / filename, public_dir / filename)
+    if champion_statistics_are_public(internal_dir):
+        copy_json(internal_dir / "champions.json", public_dir / "champions.json")
+    else:
+        write_champions_without_statistics(internal_dir / "champions.json", public_dir / "champions.json")
 
     forbidden_telemetry = {
         "win_rate",

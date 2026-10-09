@@ -21,8 +21,10 @@ const publicCombos = readJson<{ combos: ComboRecord[] }>("public/data/combos.jso
 const publicAugments = readJson<{ augments: CatalogAugment[] }>(
   "public/data/augments.json",
 ).augments;
-const publicChampions = readJson<{ champions: CatalogChampion[] }>(
-  "public/data/champions.json",
+// Champion rank is in public/data only while arammayhem.com is the provider;
+// pages read it from the internal catalog on the server under either.
+const catalogChampions = readJson<{ champions: CatalogChampion[] }>(
+  "data/internal/champions.json",
 ).champions;
 
 describe("the public combo payload carries no ranking evidence", () => {
@@ -73,7 +75,7 @@ describe("the homepage combo claim matches what it can prove", () => {
   });
 
   test("champion rank is a complete, deterministic ordering key", () => {
-    const ranked = publicChampions.filter((c) => c.rank != null);
+    const ranked = catalogChampions.filter((c) => c.rank != null);
     const ranks = ranked.map((c) => c.rank as number);
 
     expect(ranked.length).toBeGreaterThan(0);

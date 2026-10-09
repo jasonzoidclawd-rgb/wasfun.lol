@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, test } from "vitest";
 import { computeOracleScore } from "@/lib/scoring/oracle-score";
+import { withChampionCatalogStats } from "@/lib/champions/catalog-stats";
 
 /**
  * Regression: `championStatisticsAvailable` ANDed win rate with pick rate. When
@@ -73,9 +74,11 @@ describe("champion statistical fields are independently available", () => {
   });
 
   test("live data: win rate survives the pick-rate outage", () => {
-    const champions = JSON.parse(
-      readFileSync(path.join(process.cwd(), "public/data/champions.json"), "utf-8"),
-    ).champions as Champ[];
+    // The public roster with the statistics pages merge from data/internal.
+    const champions: Champ[] = withChampionCatalogStats(
+      JSON.parse(readFileSync(path.join(process.cwd(), "public/data/champions.json"), "utf-8"))
+        .champions as { slug: string }[],
+    );
     const withWr = champions.filter(hasWinRate).length;
     expect(withWr).toBeGreaterThan(champions.length * 0.9);
     // Every champion holding a win rate must be Oracle-scorable.

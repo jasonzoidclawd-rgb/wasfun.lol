@@ -9,6 +9,7 @@ import path from "path";
 import { localizedName } from "@/lib/i18n/localized-name";
 import { BroadcastTierList, type TierRow } from "@/components/champions/BroadcastTierList";
 import { loadChampionChanges } from "@/lib/champions/broadcast-rows";
+import { withChampionCatalogStats, type ChampionCatalogStat } from "@/lib/champions/catalog-stats";
 import { readPatchClocks } from "@/lib/data/clocks";
 import type { Locale } from "@/i18n/routing";
 import { pickRateCoverageLevel } from "@/lib/champions/pick-rate-coverage";
@@ -53,9 +54,17 @@ export type ChampionEntry = {
   };
 };
 
+/**
+ * The public roster with its statistics merged in on the server from
+ * data/internal (catalog-stats.ts): public/data carries tier, rank and rates
+ * only while arammayhem.com is the provider, so the page looks the same under either.
+ */
 async function readChampions(): Promise<{ champions: ChampionEntry[] }> {
   const dataPath = path.join(process.cwd(), "public", "data", "champions.json");
-  return JSON.parse(await readFile(dataPath, "utf-8")) as { champions: ChampionEntry[] };
+  const { champions } = JSON.parse(await readFile(dataPath, "utf-8")) as {
+    champions: Omit<ChampionEntry, keyof ChampionCatalogStat>[];
+  };
+  return { champions: withChampionCatalogStats(champions) as ChampionEntry[] };
 }
 
 export async function generateMetadata({
@@ -102,7 +111,7 @@ export default async function ChampionsIndexPage({
   const t = await getTranslations("tierList");
   const tb = await getTranslations("bc");
 
-  // Broadcast: the source's own tiers (arammayhem.com via the public catalog) with the
+  // Broadcast: the source's own tiers (merged from data/internal on the server) with the
   // pre-v3 badges, and change arrows only where a snapshot measures one.
   const [{ champions: raw }, clocks] = await Promise.all([readChampions(), readPatchClocks()]);
   const measuredOn = readStatsMeasuredOn();

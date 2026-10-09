@@ -1,7 +1,13 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { ATTRIBUTION, buildAttribution } from "@/lib/api/public-catalog";
+import {
+  ATTRIBUTION,
+  buildApiIndexCopy,
+  buildAttribution,
+  servesChampionStatistics,
+} from "@/lib/api/public-catalog";
+import { SITE_URL } from "@/lib/site";
 import { getCatalogStatsProvider } from "@/lib/data/catalog-provider";
 import { describeCatalogSource } from "@/lib/data/stats-provider-shared";
 import { GET as apiIndex } from "@/app/api/v1/route";
@@ -173,19 +179,101 @@ describe("/api/v1 attribution is truthful", () => {
     expect(legacy.statistics).toMatchObject({ provider: "arammayhem.com", url: "https://arammayhem.com" });
   });
 
-  it("the index no longer claims win rates are absent and credits the provider, not wasfun.lol", async () => {
+  it("while arammayhem.com is the provider, the API copy is unchanged: it serves that provider's champion statistics", () => {
+    // Owner decision 2026-10-09: arammayhem's champion statistics stay in /api/v1.
+    const legacy = describeCatalogSource("https://arammayhem.com");
+    expect(buildAttribution(legacy)).toEqual({
+      source: "wasfun.lol",
+      url: SITE_URL,
+      license:
+        "No reuse rights are granted for third-party data served here. Game data (champion, augment and item " +
+        "names, text and icons) belongs to Riot Games, via Data Dragon and CommunityDragon, and is subject to " +
+        "Riot Games' terms. Champion win rates, pick rates, tiers and ranks come from arammayhem.com " +
+        "(https://arammayhem.com); its terms apply, and wasfun.lol cannot license them. wasfun.lol is not " +
+        "endorsed by or affiliated with Riot Games. Wiki-sourced fields (wikiDescription, wikiNotes, " +
+        "wikiPassives) come from the League of Legends Wiki (https://wiki.leagueoflegends.com); its terms apply.",
+      gameData: { owner: "Riot Games", via: ["Data Dragon", "CommunityDragon"], terms: "Riot Games' terms apply" },
+      statistics: {
+        provider: "arammayhem.com",
+        url: "https://arammayhem.com",
+        covers: "champion win rates, pick rates, tiers and ranks",
+        terms: "arammayhem.com's terms apply; wasfun.lol cannot license this data",
+      },
+      wiki: {
+        source: "League of Legends Wiki",
+        url: "https://wiki.leagueoflegends.com",
+        covers: "wikiDescription, wikiNotes, wikiPassives",
+        terms: "the wiki's terms apply; wasfun.lol cannot license this text",
+      },
+    });
+    expect(buildApiIndexCopy(legacy)).toEqual({
+      description:
+        "CORS-enabled, read-only JSON for League of Legends ARAM Mayhem: champion win rates, tiers and ranks " +
+        "(statistics from arammayhem.com), augments, an S-tier combo teaser, items, and patch notes. Augment " +
+        "win rates, fit scores and the full combo set are not exposed.",
+      attributionExample: `Data: arammayhem.com (https://arammayhem.com) · Game data: Riot Games · via wasfun.lol (${SITE_URL})`,
+    });
+    expect(servesChampionStatistics(legacy)).toBe(true);
+  });
+
+  // Ledger #21: no raw or bulk ARAMGG data in /api/v1. The exporter keeps champion
+  // statistics out of public/data for any source but arammayhem.com, so the copy
+  // must not say the API serves them; they are on wasfun.lol pages only.
+  for (const [label, source] of [
+    ["ARAMGG", "https://aramgg.com"],
+    ["an unknown host", "https://www.arammayhem.com"],
+    ["a missing source", undefined],
+  ] as const) {
+    it(`with ${label} as the source, the API claims no champion statistics and credits them to the pages`, () => {
+      const p = describeCatalogSource(source);
+      const attribution = buildAttribution(p);
+      const legacy = buildAttribution(describeCatalogSource("https://arammayhem.com"));
+      expect(attribution.license).not.toMatch(/Champion win rates, pick rates, tiers and ranks come from/);
+      expect(attribution.license).toMatch(/This API serves no champion win rates, pick rates, tiers or ranks/);
+      expect(attribution.license).toMatch(/shown on wasfun\.lol pages only/);
+      expect(attribution.license).toContain(`${p.name} (${p.url})`);
+      expect(attribution.license).toMatch(/cannot license/i);
+      expect(attribution.license).toMatch(/not endorsed by or affiliated with Riot Games/);
+      expect(attribution.statistics).toMatchObject({ provider: p.name, url: p.url });
+      expect(attribution.statistics.covers).not.toBe(legacy.statistics.covers);
+      expect(attribution.statistics.covers).toMatch(/wasfun\.lol pages only, not served by this API/);
+      // Response keys stay backward compatible.
+      expect(Object.keys(attribution)).toEqual(Object.keys(legacy));
+      expect(Object.keys(attribution.statistics)).toEqual(Object.keys(legacy.statistics));
+      expect(servesChampionStatistics(p)).toBe(false);
+      const copy = buildApiIndexCopy(p);
+      expect(copy.description).toMatch(/the champion roster without statistics/);
+      expect(copy.description).not.toMatch(/: champion win rates, tiers and ranks/);
+      expect(copy.description).toMatch(/shown on wasfun\.lol pages only/);
+      expect(copy.description).toMatch(/augment win rates, fit scores and the full combo set are not exposed/i);
+      // Nothing the API serves comes from the provider, so the example does not credit it.
+      expect(copy.attributionExample).toBe(`Game data: Riot Games · via wasfun.lol (${SITE_URL})`);
+    });
+  }
+
+  it("the live index serves the current provider's copy and keeps every key", async () => {
     const body = await (await apiIndex()).json();
     for (const key of ["source", "url", "license", "version", "description", "endpoints", "attributionExample"]) {
       expect(body, `index keeps ${key}`).toHaveProperty(key);
     }
+    expect(body.license).toBe(ATTRIBUTION.license);
+    expect(body.description).toBe(buildApiIndexCopy(provider).description);
+    expect(body.attributionExample).toBe(buildApiIndexCopy(provider).attributionExample);
     expect(body.description).not.toMatch(/free to use/i);
     expect(body.description).not.toMatch(/\(win-rates/i);
     expect(body.description).toMatch(/champion win rates/i);
-    expect(body.description).toMatch(/augment win rates, fit scores and the full combo set are not exposed/i);
     expect(body.description).toContain(provider.name);
     expect(body.attributionExample).not.toMatch(/^Data by wasfun\.lol/);
-    expect(body.attributionExample).toContain(`Data: ${provider.name}`);
-    expect(body.attributionExample).toContain(provider.url);
+  });
+
+  it("the live copy matches the live catalog: it claims champion statistics only while the rows carry them", async () => {
+    const res = await apiResource(new Request("http://localhost/api/v1/champions"), {
+      params: Promise.resolve({ resource: "champions" }),
+    });
+    const { champions } = (await res.json()) as { champions: Array<Record<string, unknown>> };
+    const carried = champions.filter((c) => "win_rate" in c || "tier" in c || "rank" in c || "pick_rate" in c);
+    expect([0, champions.length]).toContain(carried.length);
+    expect(servesChampionStatistics(provider)).toBe(carried.length > 0);
   });
 
   it("every resource response carries the same attribution keys as before", async () => {

@@ -154,3 +154,43 @@ class ChampionIdentityRegressionTests(unittest.TestCase):
         ids = [row.get("id") for row in rows]
         self.assertTrue(all(ids), "every champion must carry a canonical id")
         self.assertEqual(len(set(ids)), len(rows), "canonical ids must be distinct")
+
+
+class StatisticsCoverageSourceTests(unittest.TestCase):
+    """With ARAMGG the public catalog carries no champion statistics; the report's
+    per-field coverage ratios read them from the internal catalog, joined by champion id."""
+
+    def test_ratios_come_from_the_internal_catalog_when_given(self):
+        public_rows = published([
+            {"slug": "teemo", "name": "Teemo", "id": "17"},
+            {"slug": "brand", "name": "Brand", "id": "63"},
+        ])
+        internal_rows = published([
+            {"slug": "teemo", "name": "Teemo", "id": "17", "win_rate": 53.5, "pick_rate": None},
+            {"slug": "brand", "name": "Brand", "id": "63", "win_rate": 55.6, "pick_rate": 4.1},
+        ])
+        report = build_roster_report(DDRAGON_FIXTURE, public_rows, stats_payload=internal_rows)
+        self.assertEqual(report["win_rate_coverage_ratio"], 1.0)
+        self.assertEqual(report["pick_rate_coverage_ratio"], 0.5)
+        self.assertEqual(report["complete_statistical_coverage_ratio"], 0.5)
+        # Roster identity still comes from the published catalog alone.
+        self.assertEqual(report["roster_coverage_ratio"], 1.0)
+
+    def test_statistics_never_decide_pass_or_fail(self):
+        from check_roster_coverage import report_errors
+
+        public_rows = published([
+            {"slug": "teemo", "name": "Teemo", "id": "17"},
+            {"slug": "brand", "name": "Brand", "id": "63"},
+        ])
+        report = build_roster_report(DDRAGON_FIXTURE, public_rows, stats_payload=published([]))
+        self.assertEqual(report["win_rate_coverage_ratio"], 0.0)
+        self.assertEqual(report_errors(report), [])
+
+    def test_default_statistics_file_is_the_internal_catalog(self):
+        import check_roster_coverage
+
+        self.assertEqual(
+            check_roster_coverage.STATISTICS_CHAMPIONS_PATH,
+            check_roster_coverage.INTERNAL_DATA_DIR / "champions.json",
+        )

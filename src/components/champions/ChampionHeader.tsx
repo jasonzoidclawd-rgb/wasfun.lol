@@ -18,6 +18,8 @@ const TIER_KEY: Record<string, string> = { "S+": "god", S: "strong", A: "good", 
 export type HeaderChampion = LocalizedNameRecord & {
   slug: string;
   icon: string;
+  // In public/data only while arammayhem.com is the provider: callers merge these
+  // four from data/internal with withChampionCatalogStats (src/lib/champions/catalog-stats.ts).
   tier?: string | null;
   rank?: number | null;
   win_rate?: number | null;

@@ -12,13 +12,17 @@ import type { PatchNotesData } from "@/lib/types";
 import { tierBadgeClass } from "@/components/dashboard/tier-style";
 import { isConfirmedLive } from "@/lib/augments/availability";
 
-type Champ = LocalizedNameRecord & { slug: string; icon?: string; tier?: string; win_rate?: number | null; rank?: number };
+// tier and win_rate are on the public rows only while arammayhem.com is the
+// statistics provider (scripts/export_public_catalog.py); with ARAMGG they are
+// absent and the row shows its name alone.
+type Champ = LocalizedNameRecord & { slug: string; icon?: string; tier?: string | null; win_rate?: number | null };
 type Aug = LocalizedNameRecord & { slug: string; icon?: string };
 type Corpus = { champs: Champ[]; augs: Aug[]; notes: PatchNoteSearchItem[] };
 
 /**
  * Header search (Broadcast): an inline field with a results dropdown of
- * champions (win rate and tier), augments and patch notes. ⌘K / Ctrl K
+ * champions (win rate and tier when the public roster carries them), augments
+ * and patch notes. ⌘K / Ctrl K
  * focuses it from anywhere; Enter opens the first result. On phones the
  * field sits under the header, toggled by the search button.
  */
@@ -91,10 +95,12 @@ export function CmdKSearch() {
     if (!q || !corpus) return null;
     const hit = (r: LocalizedNameRecord) =>
       `${localizedName(r, locale)} ${r.name}`.toLowerCase().includes(q);
-    const starts = (r: LocalizedNameRecord) => (localizedName(r, locale).toLowerCase().startsWith(q) ? 0 : 1);
+    const name = (r: LocalizedNameRecord) => localizedName(r, locale);
+    const starts = (r: LocalizedNameRecord) => (name(r).toLowerCase().startsWith(q) ? 0 : 1);
+    // Prefix matches first, then by name: never by rank or file order, which carry a provider's ranking.
     const champs = corpus.champs
       .filter(hit)
-      .sort((a, b) => starts(a) - starts(b) || (a.rank ?? 999) - (b.rank ?? 999))
+      .sort((a, b) => starts(a) - starts(b) || name(a).localeCompare(name(b), locale) || a.slug.localeCompare(b.slug))
       .slice(0, 6);
     const augs = corpus.augs.filter(hit).slice(0, 4);
     const notes = corpus.notes

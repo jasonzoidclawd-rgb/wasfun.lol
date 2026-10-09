@@ -14,6 +14,7 @@ import { readAugmentsFile, readChampionsFile } from "@/lib/data/read-public-file
 import { readPatchClocks } from "@/lib/data/clocks";
 import { localizedName, type LocalizedNameRecord } from "@/lib/i18n/localized-name";
 import { loadChampionChanges } from "@/lib/champions/broadcast-rows";
+import { withChampionCatalogStats } from "@/lib/champions/catalog-stats";
 import { HomeHeroActions } from "@/components/home/HomeHeroActions";
 import { PodiumCard } from "@/components/champions/PodiumCard";
 import { AugmentIcon } from "@/components/augments/AugmentIcon";
@@ -28,9 +29,6 @@ import type { ChampionRow } from "@/lib/score/engine";
 type ChampionRecord = LocalizedNameRecord & {
   slug: string;
   icon: string;
-  tier: string;
-  rank: number;
-  win_rate: number | null;
   tags: string[];
 };
 type AugmentRecord = LocalizedNameRecord & {
@@ -86,8 +84,8 @@ function readMovers(): { movers: Mover[]; predates: boolean } {
 /**
  * Home (Broadcast): find your champion, the top of the patch with change
  * arrows, the augments Riot changed this patch, and the way into plans.
- * Champion tiers and win rates are the source's; augment changes are facts
- * from Riot's patch notes.
+ * Champion tiers and win rates are the source's, read from data/internal on
+ * the server (catalog-stats.ts); augment changes are facts from Riot's patch notes.
  */
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -105,9 +103,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const patch = clocks.structuralPatch;
   const statsPatch = clocks.statisticsPatch ?? championsFile.patch ?? null;
   const changes = loadChampionChanges();
+  const champions = withChampionCatalogStats(championsFile.champions);
   // The legend names a baseline patch only when every drawn podium arrow shares it.
   const podiumPatches = new Set(
-    championsFile.champions
+    champions
       .filter((c) => c.tier === "S+")
       .map((c) => changes.get(c.slug))
       .filter((c) => c?.sincePatch != null)
@@ -118,9 +117,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const previousPatch = [...changes.values()].find((c) => c.fromPatch)?.fromPatch ?? null;
   const roles = (tags: string[]) => tags.map((r) => (ROLES.has(r) ? tf(r) : r)).join(" · ");
 
-  const champions = championsFile.champions;
   const podium = champions
-    .filter((c) => c.tier === "S+")
+    .filter((c): c is typeof c & { rank: number } => c.tier === "S+" && c.rank != null)
     .sort((a, b) => a.rank - b.rank)
     .map((c) => ({
       slug: c.slug,

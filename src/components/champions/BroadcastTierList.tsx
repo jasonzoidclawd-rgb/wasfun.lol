@@ -1,10 +1,8 @@
-"use client";
-
-import { useMemo, useState } from "react";
-import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { Delta, TierLabel, TierMini } from "@/components/ui/broadcast";
 import { PodiumCard } from "@/components/champions/PodiumCard";
+import { TierListFilter } from "@/components/champions/TierListFilter";
 
 export type TierRow = {
   slug: string;
@@ -27,8 +25,13 @@ const ROLES = ["all", "fighter", "mage", "marksman", "tank", "support", "assassi
 /**
  * Champion tiers (Broadcast): role tabs and a name filter, S+ as podium
  * cards, an ad between tiers, then each tier as two-column standings rows.
+ *
+ * A server component: every row renders here, and TierListFilter (the client
+ * island) only shows or hides them by the roles and names each row carries as
+ * data attributes. Handing the rows to a client component would serialize the
+ * whole table (tier, rank, win rate per champion) into the page payload.
  */
-export function BroadcastTierList({
+export async function BroadcastTierList({
   rows,
   fromPatch,
   header,
@@ -39,60 +42,45 @@ export function BroadcastTierList({
   fromPatch: string | null;
   ad?: React.ReactNode;
 }) {
-  const t = useTranslations("tierList");
-  const tb = useTranslations("bc");
-  const [role, setRole] = useState<(typeof ROLES)[number]>("all");
-  const [q, setQ] = useState("");
+  const t = await getTranslations("tierList");
+  const tb = await getTranslations("bc");
   const deltaTitle = fromPatch ? tb("sincePatch", { patch: fromPatch }) : undefined;
 
-  const groups = useMemo(() => {
-    const s = q.trim().toLowerCase();
-    const list = rows
-      .filter((c) => (role === "all" || c.tags.includes(role)) && (!s || `${c.name} ${c.en}`.toLowerCase().includes(s)))
-      .sort((a, b) => a.rank - b.rank);
-    return TIERS.map((tier) => ({ tier, rows: list.filter((c) => (TIERS.includes(c.tier as never) ? c.tier : "C") === tier) })).filter(
-      (g) => g.rows.length,
-    );
-  }, [rows, role, q]);
+  const list = [...rows].sort((a, b) => a.rank - b.rank);
+  const groups = TIERS.map((tier) => ({ tier, rows: list.filter((c) => (TIERS.includes(c.tier as never) ? c.tier : "C") === tier) })).filter(
+    (g) => g.rows.length,
+  );
+  // What the filter matches: the row's roles, and its localized and English names.
+  const filterAttrs = (c: TierRow) => ({
+    "data-filter-row": "",
+    "data-roles": c.tags.join(" "),
+    "data-names": `${c.name} ${c.en}`.toLowerCase(),
+  });
 
   const roles = (tags: string[]) => tags.map((r) => ((ROLES as readonly string[]).includes(r) ? t(`filters.${r}`) : r)).join(" · ");
   const top = groups.find((g) => g.tier === "S+");
   const rest = groups.filter((g) => g.tier !== "S+");
 
   return (
-    <>
-      <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-6 pb-6 pt-[clamp(32px,5vw,52px)]">
-        <div>{header}</div>
-        <input
-          type="search"
-          value={q}
-          onChange={(e) => setQ(e.target.value)}
-          placeholder={tb("filterName")}
-          aria-label={tb("filterName")}
-          className="bc-input w-[260px] max-w-full"
-        />
-      </div>
-      <div className="bc-tabs" role="group" aria-label={t("filters.all")}>
-        {ROLES.map((r) => (
-          <button key={r} type="button" aria-pressed={role === r} onClick={() => setRole(r)} className="bc-tab">
-            {t(`filters.${r}`)}
-          </button>
-        ))}
-      </div>
-
-      {groups.length === 0 && <p className="py-10 text-base text-[var(--color-text-muted)]">{tb("noMatch")}</p>}
+    <TierListFilter header={header}>
+      <p data-filter-empty hidden={groups.length > 0} className="py-10 text-base text-[var(--color-text-muted)]">
+        {tb("noMatch")}
+      </p>
 
       {top && (
-        <section className="pt-[30px]">
+        <section data-filter-group className="pt-[30px]">
           <div className="mb-4 flex items-center gap-3">
             <TierLabel tier="S+">{t("tiers.god")}</TierLabel>
-            <span className="font-display text-sm font-semibold uppercase leading-none tracking-[.1em] text-[var(--color-text-muted)]">
+            <span data-filter-count className="font-display text-sm font-semibold uppercase leading-none tracking-[.1em] text-[var(--color-text-muted)]">
               {tb("championsCount", { count: top.rows.length })}
             </span>
           </div>
           <div className="grid gap-3 [grid-template-columns:repeat(auto-fill,minmax(164px,1fr))]">
             {top.rows.map((c) => (
-              <PodiumCard key={c.slug} c={{ ...c, roles: roles(c.tags) }} openPlan={tb("openPlan")} deltaTitle={deltaTitle} />
+              // display: contents keeps the card the grid item; [hidden] still removes it.
+              <div key={c.slug} className="contents" {...filterAttrs(c)}>
+                <PodiumCard c={{ ...c, roles: roles(c.tags) }} openPlan={tb("openPlan")} deltaTitle={deltaTitle} />
+              </div>
             ))}
           </div>
         </section>
@@ -101,16 +89,16 @@ export function BroadcastTierList({
       {ad && <div className="mx-auto max-w-[970px] pt-9">{ad}</div>}
 
       {rest.map((g) => (
-        <section key={g.tier} className="pt-10">
+        <section key={g.tier} data-filter-group className="pt-10">
           <div className="mb-2 flex items-center gap-3">
             <TierLabel tier={g.tier}>{t(`tiers.${TIER_KEY[g.tier]}`)}</TierLabel>
-            <span className="font-display text-sm font-semibold uppercase leading-none tracking-[.1em] text-[var(--color-text-muted)]">
+            <span data-filter-count className="font-display text-sm font-semibold uppercase leading-none tracking-[.1em] text-[var(--color-text-muted)]">
               {tb("championsCount", { count: g.rows.length })}
             </span>
           </div>
           <div className="grid gap-x-10 [grid-template-columns:repeat(auto-fill,minmax(min(440px,100%),1fr))]">
             {g.rows.map((c) => (
-              <div key={c.slug} className="bc-row bc-row-hover relative grid min-h-[58px] grid-cols-[36px_36px_minmax(0,1fr)_auto_auto_auto] items-center gap-x-3">
+              <div key={c.slug} {...filterAttrs(c)} className="bc-row bc-row-hover relative grid min-h-[58px] grid-cols-[36px_36px_minmax(0,1fr)_auto_auto_auto] items-center gap-x-3">
                 <span className="text-right font-display text-lg font-bold leading-none text-[var(--color-text-muted)]">{c.rank}</span>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={c.icon} alt="" width={36} height={36} loading="lazy" className="h-9 w-9 bg-[#1f1b2a]" />
@@ -140,6 +128,6 @@ export function BroadcastTierList({
         </section>
       ))}
       <div className="h-[72px]" />
-    </>
+    </TierListFilter>
   );
 }

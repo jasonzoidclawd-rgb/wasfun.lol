@@ -8,6 +8,7 @@ import { PlanView } from "@/components/champion-plans/PlanView";
 import { RememberChampion } from "@/components/home/RememberChampion";
 import { readAugmentsFile, readChampionsFile } from "@/lib/data/read-public-file";
 import { localizedName } from "@/lib/i18n/localized-name";
+import { withChampionCatalogStats } from "@/lib/champions/catalog-stats";
 import { loadAugmentStats } from "@/lib/augments/broadcast-stats";
 import { buildChampionPlan } from "@/lib/champion-plans/build";
 import { loadIconIndex, loadItemNames } from "@/lib/score/assets";
@@ -23,8 +24,10 @@ export async function generateStaticParams() {
 }
 
 async function champion(slug: string) {
-  const { champions, patch } = await readChampionsFile<{ patch: string; champions: HeaderChampion[] }>();
-  return { champ: champions.find((c) => c.slug === slug), champions, patch };
+  const file = await readChampionsFile<{ patch: string; champions: HeaderChampion[] }>();
+  // The header's tier, rank and rates come from data/internal on the server (catalog-stats.ts).
+  const champions = withChampionCatalogStats(file.champions);
+  return { champ: champions.find((c) => c.slug === slug), champions, patch: file.patch };
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; slug: string }> }): Promise<Metadata> {

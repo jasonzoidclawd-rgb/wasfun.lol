@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { normalizeAugmentSet } from "@/lib/data/augment-set";
+import { withChampionCatalogStats } from "@/lib/champions/catalog-stats";
 import { augmentStatsEnabled, stripAugmentStats } from "@/lib/stats/kill-switch";
 import type { ScoredAugment } from "@/lib/scoring/oracle-score";
 import type {
@@ -95,7 +96,13 @@ export async function loadChampionDetailData(
 
   const statsOn = augmentStatsEnabled();
   return {
-    champions: championsData.champions,
+    // The public catalog decides which champions exist; their tier, rank and
+    // rates come from data/internal (catalog-stats.ts), since the public file
+    // carries them only while arammayhem.com is the provider.
+    champions:
+      source === "member"
+        ? championsData.champions
+        : withChampionCatalogStats(championsData.champions),
     augments: augmentsData.augments.map((augment) => {
       const row = { ...augment, set: normalizeAugmentSet(augment.set, augment.wikiSet) };
       return statsOn ? row : stripAugmentStats(row);

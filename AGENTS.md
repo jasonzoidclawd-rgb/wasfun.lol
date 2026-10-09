@@ -59,9 +59,18 @@ Three disclosure layers, enforced at generation time
 `src/lib/__tests__/public-data-boundary.test.ts`:
 
 1. **Public/free** — sanitized catalogs in `public/data/` and `/api/v1/*`:
-   readable summaries, champion tiers/win-rates, S-tier combo teaser
-   (≤3/champion, name+tier only). Useful and SEO-friendly, never enough to
-   cheaply reconstruct the member product.
+   readable summaries, S-tier combo teaser (≤3/champion, name+tier only).
+   Useful and SEO-friendly, never enough to cheaply reconstruct the member
+   product. Champion tiers, ranks and win/pick rates are in `public/data/` and
+   `/api/v1` only while arammayhem.com is the provider (owner-accepted
+   data-rights risk, 2026-10-09); with ARAMGG or any other provider they stay
+   out of both (no bulk provider data) and pages render them server-side
+   (`src/lib/champions/catalog-stats.ts`), never as props to a client
+   component (those serialize into the page payload as a table). This rule
+   covers `public/data/`, `/api/v1` and page payloads only: the overlay bundle
+   (`overlay/scripts/sync-data.mjs`, in every member download) still packages
+   every champion's and augment's `win_rate` from `data/internal/`. Whether it
+   may carry ARAMGG's numbers once promoted is an open owner decision.
 2. **Member** — server-gated depth: pool construction, fit scores (`oracleScore`) and
    breakdowns, full combos incl. traps, decision APIs, overlay model manifest.
    Gate with `requireActiveEntitlement()` on the server; hiding UI is not a

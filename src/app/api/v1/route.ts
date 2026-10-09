@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import {
   PUBLIC_RESOURCES,
   ATTRIBUTION,
+  API_INDEX_COPY,
   CORS_HEADERS,
   CACHE_HEADERS,
 } from "@/lib/api/public-catalog";
@@ -23,15 +24,10 @@ export async function GET(): Promise<Response> {
     {
       ...ATTRIBUTION,
       version: "v1",
-      description:
-        "CORS-enabled, read-only JSON for League of Legends ARAM Mayhem: champion " +
-        `win rates, tiers and ranks (statistics from ${ATTRIBUTION.statistics.provider}), ` +
-        "augments, an S-tier combo teaser, items, and patch notes. Augment win rates, " +
-        "fit scores and the full combo set are not exposed.",
+      // Provider-conditional: champion statistics are served only while arammayhem.com is the provider.
+      description: API_INDEX_COPY.description,
       endpoints,
-      attributionExample:
-        `Data: ${ATTRIBUTION.statistics.provider} (${ATTRIBUTION.statistics.url}) · ` +
-        `Game data: Riot Games · via wasfun.lol (${SITE_URL})`,
+      attributionExample: API_INDEX_COPY.attributionExample,
     },
     { headers: { ...CORS_HEADERS, ...CACHE_HEADERS } },
   );

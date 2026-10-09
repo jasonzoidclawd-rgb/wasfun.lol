@@ -4,8 +4,9 @@ import { comparePatch, patchDataState } from "@/lib/score/movers";
 
 /**
  * Champion rows for the Broadcast pages (Home podium, tier list, champion
- * header): the source's own tier, rank and win rate from the public catalog,
- * plus change arrows computed from the source's snapshot history.
+ * header): the source's own tier, rank and win rate from the internal catalog
+ * (merged on the server by catalog-stats.ts), plus change arrows computed from
+ * the source's snapshot history.
  *
  * Changes are only ever measured, never filled in: a champion without a
  * comparable snapshot gets `null`, and the arrow is not drawn.

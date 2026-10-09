@@ -22,10 +22,15 @@ from typing import Any, Dict, Iterable, List, Optional, Tuple
 from urllib.request import Request, urlopen
 
 from champion_slug_aliases import canonical_champion_slug
+from data_paths import INTERNAL_DATA_DIR
 
 
 ROOT = Path(__file__).resolve().parent.parent
 PUBLIC_CHAMPIONS_PATH = ROOT / "public" / "data" / "champions.json"
+# The public catalog carries champion statistics only while arammayhem.com is the
+# provider (scripts/export_public_catalog.py), so the report's coverage ratios read
+# them from the internal catalog. They are informational: pass/fail never uses them.
+STATISTICS_CHAMPIONS_PATH = INTERNAL_DATA_DIR / "champions.json"
 DDRAGON_VERSIONS_URL = "https://ddragon.leagueoflegends.com/api/versions.json"
 DDRAGON_CHAMPION_URL = "https://ddragon.leagueoflegends.com/cdn/{version}/data/en_US/champion.json"
 CDRAGON_SUMMARY_URL = (
@@ -156,9 +161,12 @@ def build_roster_report(
     ddragon_payload: Any,
     published_payload: Any,
     cdragon_payload: Optional[Any] = None,
+    stats_payload: Optional[Any] = None,
 ) -> Dict[str, Any]:
     authority = ddragon_entries(ddragon_payload)
     published = published_entries(published_payload)
+    # Statistics rows, joined by champion id; the published rows when none given.
+    statistics = published_entries(stats_payload) if stats_payload is not None else published
     corroboration = cdragon_entries(cdragon_payload) if cdragon_payload is not None else []
 
     authority_ids = {entry["id"] for entry in authority}
@@ -176,7 +184,7 @@ def build_roster_report(
     def _covered(field: str) -> set:
         return {
             entry["id"]
-            for entry in published
+            for entry in statistics
             if entry.get("id") in authority_ids
             and isinstance(entry.get(field), (int, float))
         }
@@ -242,6 +250,14 @@ def load_corroboration_payload(path: Optional[Path]) -> Any:
     return load_json(path) if path else fetch_json(CDRAGON_SUMMARY_URL)
 
 
+def load_stats_payload(path: Path) -> Any:
+    """Report-only input: an unreadable statistics file never fails the gate."""
+    try:
+        return load_json(path)
+    except (OSError, ValueError):
+        return None
+
+
 def report_errors(report: Dict[str, Any]) -> List[str]:
     errors = []
     if report["missing_active_champion_count"]:
@@ -261,6 +277,7 @@ def report_errors(report: Dict[str, Any]) -> List[str]:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--published-file", type=Path, default=PUBLIC_CHAMPIONS_PATH)
+    parser.add_argument("--stats-file", type=Path, default=STATISTICS_CHAMPIONS_PATH)
     parser.add_argument("--ddragon-file", type=Path)
     parser.add_argument("--cdragon-file", type=Path)
     parser.add_argument("--json", action="store_true")
@@ -269,8 +286,9 @@ def main() -> None:
     try:
         ddragon_payload = load_upstream_payload(args.ddragon_file)
         published_payload = load_json(args.published_file)
+        stats_payload = load_stats_payload(args.stats_file)
         cdragon_payload = load_corroboration_payload(args.cdragon_file)
-        report = build_roster_report(ddragon_payload, published_payload, cdragon_payload)
+        report = build_roster_report(ddragon_payload, published_payload, cdragon_payload, stats_payload)
     except Exception as exc:
         if args.json:
             print(json.dumps({"status": "error", "error": str(exc)}, sort_keys=True))

@@ -8,15 +8,18 @@ import {
 } from "@/lib/champions/pick-rate-coverage";
 import { buildChampionDetailJsonLd } from "@/lib/seo/champion-detail";
 import type { ChampionDetailChampion } from "@/lib/champions/detail-data";
+import { withChampionCatalogStats } from "@/lib/champions/catalog-stats";
 
 const locales = ["en", "zh-TW", "zh-CN", "ja", "ko"] as const;
 
 type Champ = { slug: string; pick_rate: number | null; win_rate: number | null };
 
+/** The live roster as pages render it: public rows plus the server-side statistics. */
 function readChampions(): Champ[] {
-  return JSON.parse(
-    readFileSync(path.join(process.cwd(), "public/data/champions.json"), "utf-8"),
-  ).champions as Champ[];
+  return withChampionCatalogStats(
+    JSON.parse(readFileSync(path.join(process.cwd(), "public/data/champions.json"), "utf-8"))
+      .champions as { slug: string }[],
+  );
 }
 
 function readSource(relative: string): string {

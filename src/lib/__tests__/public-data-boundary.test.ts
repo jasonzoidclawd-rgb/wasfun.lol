@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, test } from "vitest";
+import { describeCatalogSource } from "@/lib/data/stats-provider-shared";
 
 const ROOT = process.cwd();
 
@@ -154,16 +155,37 @@ describe("public data boundary", () => {
     expect(statuses.has("removed")).toBe(true);
   });
 
-  test("keeps champion rank, win rate, and pick rate public", () => {
+  test("champion statistics are in the public catalog if and only if arammayhem.com is the provider", () => {
+    // Owner decision 2026-10-09 ("Keep, don't ask"): arammayhem's champion tiers,
+    // ranks and rates stay in public/data and /api/v1, an accepted data-rights
+    // risk, so the exporter copies the catalog byte for byte. Ledger #21: ARAMGG's,
+    // or any other or unknown provider's, never do; pages then render them
+    // server-side (src/lib/champions/catalog-stats.ts). Same host rule as the
+    // exporter (scripts/export_public_catalog.py) and the /api/v1 copy.
+    const meta = readJson("public/data/meta.json") as { source?: unknown };
     const publicChampions = readJson("public/data/champions.json") as {
       champions: Array<Record<string, unknown>>;
     };
+    const arammayhem = describeCatalogSource(meta.source).id === "arammayhem";
 
     expect(publicChampions.champions.length).toBeGreaterThan(100);
+    const stat = ["win_rate", "pick_rate", "tier", "rank"];
+    const mismatches = publicChampions.champions.flatMap((champion) =>
+      stat
+        .filter((field) => (field in champion) !== arammayhem)
+        .map((field) => `${String(champion.slug)}.${field} ${arammayhem ? "missing" : "present"}`),
+    );
+    expect(mismatches).toEqual([]);
+    // The roster facts stay public under either provider.
     for (const champion of publicChampions.champions) {
-      expect(champion).toHaveProperty("rank");
-      expect(champion).toHaveProperty("win_rate");
-      expect(champion).toHaveProperty("pick_rate");
+      expect(champion).toHaveProperty("slug");
+      expect(champion).toHaveProperty("icon");
+    }
+    if (arammayhem) {
+      // Published exactly as the internal catalog, stats and row order included.
+      expect(readFileSync(path.join(ROOT, "public/data/champions.json"), "utf-8")).toBe(
+        readFileSync(path.join(ROOT, "data/internal/champions.json"), "utf-8"),
+      );
     }
   });
 
