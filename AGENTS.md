@@ -69,8 +69,10 @@ Three disclosure layers, enforced at generation time
    component (those serialize into the page payload as a table). This rule
    covers `public/data/`, `/api/v1` and page payloads only: the overlay bundle
    (`overlay/scripts/sync-data.mjs`, in every member download) still packages
-   every champion's and augment's `win_rate` from `data/internal/`. Whether it
-   may carry ARAMGG's numbers once promoted is an open owner decision.
+   every champion's and augment's `win_rate` from `data/internal/`. Owner
+   decision 2026-10-09 ("ship as is"): the download may carry ARAMGG's numbers
+   once promoted, as an owner-accepted ARAMGG-terms risk (ledger #21); keep
+   the ARAMGG credit in the overlay UI.
 2. **Member** — server-gated depth: pool construction, fit scores (`oracleScore`) and
    breakdowns, full combos incl. traps, decision APIs, overlay model manifest.
    Gate with `requireActiveEntitlement()` on the server; hiding UI is not a
