@@ -793,6 +793,62 @@ def extract_augments(
     return out
 
 
+def pending_pbe_augments(
+    pbe_roster: dict | list,
+    latest_roster: dict | list,
+    arena_payload: dict | list,
+    extracted: list[dict],
+) -> list[dict]:
+    """PBE roster rows that are new this cycle but have no readable kiwi_ name key yet.
+
+    Mayhem membership normally comes from `kiwi_<token>_name` stringtable keys.
+    When Riot ships a new Mayhem set to PBE, CommunityDragon publishes the
+    roster rows (id, `nameTRA`, rarity) before its hash list resolves the new
+    stringtable keys, so the kiwi gate silently drops every new augment (26.21:
+    35 rows on PBE, 0 previewed). A preview may show such a row when it is
+    absent from the live roster, is not an Arena augment (CDragon's arena
+    file lists those by apiName/name), and does not duplicate a row already
+    extracted. These rows carry English names only and no tooltip until the
+    keys resolve; they never reach the live catalog, which keeps the kiwi gate.
+    """
+    latest_ids = {str(row.get("augmentNameId")) for row in _roster_rows(latest_roster)}
+    arena_tokens: set[str] = set()
+    for row in _arena_augments(arena_payload):
+        for value in (row.get("apiName"), row.get("name")):
+            token = norm(str(value or ""))
+            if token:
+                arena_tokens.add(token)
+    known_ids = {str(row.get("nameId")) for row in extracted}
+    known_tokens = {registry_token(str(row.get("nameId", ""))) for row in extracted}
+    known_slugs = {str(row.get("slug")) for row in extracted}
+
+    pending: list[dict] = []
+    for row in _roster_rows(pbe_roster):
+        name_id = str(row["augmentNameId"])
+        name = str(row.get("nameTRA") or "").strip()
+        if name_id in latest_ids or name_id in known_ids:
+            continue
+        if not name or not re.search(r"[A-Za-z0-9]", name) or _RULES_TEXT.search(name):
+            continue
+        if norm(name_id) in arena_tokens or norm(name) in arena_tokens:
+            continue
+        slug = _slug_from_name_id(name_id)
+        if registry_token(name_id) in known_tokens or slug in known_slugs:
+            continue
+        known_tokens.add(registry_token(name_id))
+        known_slugs.add(slug)
+        pending.append({
+            "nameId": name_id,
+            "name": name,
+            "names": {"en": name},
+            "slug": slug,
+            "rarity": RARITY_MAP.get(row.get("rarity", ""), row.get("rarity", "")),
+            "tooltip": "",
+        })
+    pending.sort(key=lambda x: x["nameId"])
+    return pending
+
+
 def diff_augments(old: list[dict], new: list[dict]) -> dict[str, list]:
     """Compatibility projection over the shared normalized entity comparator.
 

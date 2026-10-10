@@ -16,6 +16,9 @@ import type { Locale } from "@/i18n/routing";
 import { languageAlternates, localizedUrl } from "@/lib/site";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buildPatchNotesJsonLd } from "@/lib/patch-notes/seo";
+import { buildPatchHeroChrome, formatPatchDate } from "@/lib/patch-notes/chrome";
+import { loadPatchEntityIndex } from "@/lib/patch-notes/load-entity-index";
+import { pbePatchVersion } from "@/lib/patch-notes/pbe";
 
 async function loadPatchNotes(): Promise<PatchNotesData | null> {
   try {
@@ -102,10 +105,11 @@ export default async function PatchNotesPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("patchNotes");
-  const [data, removedAugments, pbePreview] = await Promise.all([
+  const [data, removedAugments, pbePreview, entities] = await Promise.all([
     loadPatchNotes(),
     loadRemovedAugments(),
     loadPbePreview(),
+    loadPatchEntityIndex(),
   ]);
   const route = "/patch-notes";
   const url = localizedUrl(route, locale as Locale);
@@ -125,24 +129,70 @@ export default async function PatchNotesPage({
       })
     : null;
 
+  const current = data?.patches[0] ?? null;
+  const released = current ? formatPatchDate(current.publishedAt || current.released, locale) : "";
+  const chrome = current
+    ? buildPatchHeroChrome(current, locale, t("patchLabel", { patch: current.version }))
+    : null;
+  // English pages get Riot's intro in the same fold the other locales use for
+  // the untranslated original, so the lead stays one line in every language.
+  const riotIntro =
+    chrome?.originalArticle ?? (chrome?.intro ? { title: "", intro: chrome.intro } : null);
+  const sourceUrl = data?.sourceUrl || current?.sourceUrl;
+  const pbeVersion = pbePatchVersion(pbePreview?.source_patch_label);
+
   return (
-    <div className="py-8">
+    <div className="pb-16 pt-10">
       {jsonLd ? <JsonLd data={jsonLd} /> : null}
-      <header className="mb-8">
-        <h1 className="text-3xl font-bold">{t("title")}</h1>
-        <p className="mt-1 text-[var(--color-text-secondary)]">
-          {t("subtitle")}
-          {data?.patch ? ` · ${t("patchLabel", { patch: data.patch })}` : ""}
-        </p>
+      <header className="mb-9 grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+        <div className="min-w-0">
+          <div className="bc-kicker">
+            {current
+              ? released
+                ? t("kicker", { patch: current.version, date: released })
+                : t("patchLabel", { patch: current.version })
+              : t("title")}
+          </div>
+          <h1 className="bc-h1">{t("title")}</h1>
+          <p className="bc-lead mt-4 max-w-[620px]">{t("subtitle")}</p>
+          {riotIntro ? (
+            <details className="mt-3 max-w-[620px] text-[14px]">
+              <summary className="bc-label cursor-pointer text-[12px] hover:text-[var(--color-text-primary)]">
+                {t("originalArticleLabel")}
+              </summary>
+              <div className="mt-2 space-y-2 leading-[1.6] text-[var(--color-text-secondary)]">
+                {riotIntro.title ? (
+                  <p className="font-medium text-[var(--color-text-primary)]">{riotIntro.title}</p>
+                ) : null}
+                {riotIntro.intro ? <p>{riotIntro.intro}</p> : null}
+              </div>
+            </details>
+          ) : null}
+        </div>
+        <div className="flex flex-wrap gap-3">
+          {pbeVersion ? (
+            <a href="#pbe" className="bc-btn bc-btn-primary">
+              {t("pbeJump", { patch: pbeVersion })}
+            </a>
+          ) : null}
+          {sourceUrl ? (
+            <a href={sourceUrl} target="_blank" rel="noreferrer" className="bc-btn bc-btn-ghost">
+              {t("viewRiotSource")} ↗
+            </a>
+          ) : null}
+        </div>
       </header>
       <AdSlot slot="public-patch-notes" />
       {data ? (
-        <>
-          <PatchNotesView data={data} locale={locale} removedAugments={removedAugments} />
-          <PbePreview data={pbePreview} locale={locale} />
-        </>
+        <PatchNotesView
+          data={data}
+          locale={locale}
+          removedAugments={removedAugments}
+          entities={entities}
+          preview={<PbePreview data={pbePreview} locale={locale} entities={entities} />}
+        />
       ) : (
-        <div className="glass-card p-8 text-center text-[var(--color-text-muted)]">
+        <div className="bc-card p-8 text-center text-[var(--color-text-muted)]">
           {t("noData")}
         </div>
       )}

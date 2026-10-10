@@ -1,5 +1,7 @@
 const TAG_RE = /<[^>]+>/g;
-const TOKEN_RE = /@[^@]+@|%[^%]+%/g;
+// @Value@ placeholders and %i:icon% glyphs. A bare "%" after a placeholder
+// ("@Crit*100@% damage") is a unit, not the start of an icon token.
+const TOKEN_RE = /@[^@]+@%?|%i:[^%\s]+%/g;
 
 /** Turn CDragon markup/template strings into readable public change text. */
 export function formatPbeValue(value: unknown): string {
@@ -15,4 +17,17 @@ export function formatPbeValue(value: unknown): string {
     .replace(/&#39;/g, "'")
     .replace(/\s+/g, " ")
     .trim();
+}
+
+/**
+ * The patch a PBE cycle is building. CDragon labels PBE by client version
+ * ("pbe-cycle-16.21.8268295+…"); since 2025 the client major is the season
+ * minus ten (client 15.x = patch 25.x, 16.x = 26.x), so 16.21 is patch 26.21.
+ */
+export function pbePatchVersion(label: string | null | undefined): string | null {
+  const match = label?.match(/(?:^|[^\d.])(\d{2})\.(\d{1,2})\.\d+/);
+  if (!match) return null;
+  const major = Number(match[1]);
+  if (major < 15) return null;
+  return `${major + 10}.${Number(match[2])}`;
 }
