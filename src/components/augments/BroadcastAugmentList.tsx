@@ -187,12 +187,10 @@ export function BroadcastAugmentList({
         </div>
       </div>
 
-      <div className="mx-auto max-w-[970px] pb-1 pt-7">{ad}</div>
-
-      <section className="pb-[72px] pt-4">
-        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 pb-3.5 pt-2">
-          <span className="font-display text-[13px] font-semibold uppercase leading-[1.3] tracking-[.1em] text-[var(--color-text-muted)]">
-            {t("count", { count: list.length })}
+      <section id="augments-results" className="pb-5 pt-3">
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 pb-2 pt-1">
+          <span aria-live="polite" className="font-display text-[13px] font-semibold uppercase leading-[1.3] tracking-[.1em] text-[var(--color-text-muted)]">
+            {t("displayedCount", { visible: visibleRows.length, total: list.length })}
             {statsOn && tab !== "retired" && <> · {t("acrossAll")}</>}
           </span>
           {fresh}
@@ -205,13 +203,13 @@ export function BroadcastAugmentList({
           <span className="bc-label">{t("colAugment")}</span>
           {statsOn && (
             <>
-              <span className="bc-label grid grid-cols-[minmax(0,1fr)_38px] gap-x-2 md:grid-cols-[minmax(0,1fr)_48px]">
+              <span className="bc-label grid grid-cols-1 gap-x-1.5 sm:grid-cols-[minmax(0,1fr)_42px] lg:grid-cols-[minmax(0,1fr)_48px]">
                 <span className="text-right text-[var(--color-text-primary)]">{tb("wr")}</span>
-                <span>{tb("day")}</span>
+                <span className="hidden sm:block">{tb("day")}</span>
               </span>
-              <span className="bc-label grid grid-cols-[minmax(0,1fr)_38px] gap-x-2 md:grid-cols-[minmax(0,1fr)_48px]">
+              <span className="bc-label grid grid-cols-1 gap-x-1.5 sm:grid-cols-[minmax(0,1fr)_42px] lg:grid-cols-[minmax(0,1fr)_48px]">
                 <span className="text-right text-[var(--color-text-primary)]">{tb("pr")}</span>
-                <span>{tb("day")}</span>
+                <span className="hidden sm:block">{tb("day")}</span>
               </span>
             </>
           )}
@@ -219,7 +217,7 @@ export function BroadcastAugmentList({
 
         {list.length === 0 && <p className="py-10 text-base text-[var(--color-text-muted)]">{t("noMatch")}</p>}
 
-        {list.map((r) => {
+        {visibleRows.map((r) => {
           const isOpen = open === r.slug;
           const change = currentChange(r);
           const retired = r.status !== "live";
@@ -236,7 +234,7 @@ export function BroadcastAugmentList({
                 type="button"
                 aria-expanded={isOpen}
                 onClick={() => setOpen(isOpen ? null : r.slug)}
-                className={`grid min-h-[60px] w-full items-center py-2 text-left hover:bg-[var(--color-bg-card)] ${grid} ${isOpen ? "bg-[var(--color-bg-card)]" : ""}`}
+                className={`grid min-h-[56px] w-full items-center py-1.5 text-left hover:bg-[var(--color-bg-card)] sm:min-h-[60px] sm:py-2 ${grid} ${isOpen ? "bg-[var(--color-bg-card)]" : ""}`}
               >
                 <span className="md:hidden">
                   <AugmentIcon src={r.icon} name={r.name} rarity={r.rarity} label={rarityLabel(r.rarity)} retired={retired} size={30}
@@ -247,15 +245,15 @@ export function BroadcastAugmentList({
                     note={change ? tb("changedNote", { kind: tb(`kind.${change.kind}`), patch: change.patch }) : null} />
                 </span>
                 <span className="min-w-0">
-                  <span className="flex flex-wrap items-center gap-2">
-                    <span className="bc-name">{r.name}</span>
+                  <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
+                    <span className="bc-name block min-w-0 max-w-full truncate text-[16px] sm:text-[18px]">{r.name}</span>
                     {change && !retired && (
                       <span className="border border-[oklch(0.74_0.19_295_/_0.6)] px-1.5 py-0.5 font-display text-[11px] font-bold uppercase leading-none tracking-[.08em] text-[var(--color-neon-primary)]">
                         {change.patch} {tb(`kind.${change.kind}`)}
                       </span>
                     )}
                   </span>
-                  <span className={`mt-[3px] block text-[12.5px] font-medium leading-[1.25] ${statsOn && !retired && r.wr == null ? "text-[var(--color-text-secondary)]" : "text-[var(--color-text-muted)]"}`}>
+                  <span className={`mt-[3px] block truncate text-[12px] font-medium leading-[1.25] sm:text-[12.5px] ${statsOn && !retired && r.wr == null ? "text-[var(--color-text-secondary)]" : "text-[var(--color-text-muted)]"}`}>
                     {meta}
                   </span>
                 </span>
@@ -270,6 +268,12 @@ export function BroadcastAugmentList({
               {isOpen && (
                 <div className="flex flex-wrap gap-x-10 gap-y-4 pb-5 pt-1.5 md:pl-14">
                   <div className="flex min-w-0 flex-[1_1_360px] flex-col gap-4">
+                    {statsOn && !retired && (r.wrDay != null || r.prDay != null) && (
+                      <div className="flex flex-wrap gap-x-5 gap-y-1 text-[12px] text-[var(--color-text-secondary)] sm:hidden">
+                        <span>{tb("wr")} {tb("day")}: <Delta value={r.wrDay} /></span>
+                        <span>{tb("pr")} {tb("day")}: <Delta value={r.prDay} /></span>
+                      </div>
+                    )}
                     {r.desc && <p className="text-[15.5px] leading-[1.55] text-[#dcd8e4]">{r.desc}</p>}
                     {r.changes.map((c) => (
                       <ChangeCard key={`${c.patch}-${c.kind}`} c={c} locale={locale} />
@@ -292,7 +296,29 @@ export function BroadcastAugmentList({
             </div>
           );
         })}
+        {visibleRows.length < list.length && (
+          <div className="flex flex-wrap items-center justify-center gap-3 border-b border-[var(--color-border-default)] py-6">
+            <button
+              type="button"
+              aria-controls="augments-results"
+              onClick={() => setVisibleCount((n) => Math.min(n + PAGE_SIZE, list.length))}
+              className="bc-btn bc-btn-primary"
+            >
+              {t("loadMore", { count: Math.min(PAGE_SIZE, list.length - visibleRows.length) })}
+            </button>
+            <button
+              type="button"
+              aria-controls="augments-results"
+              onClick={() => setVisibleCount(list.length)}
+              className="bc-btn bc-btn-ghost"
+            >
+              {t("showAll")}
+            </button>
+          </div>
+        )}
       </section>
+      {/* One optional ad placement after the useful data, never between the controls and results. */}
+      {ad ? <div className="mx-auto w-full max-w-[970px] pb-8">{ad}</div> : null}
     </>
   );
 }
