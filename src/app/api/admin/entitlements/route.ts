@@ -46,8 +46,8 @@ export async function POST(request: Request): Promise<Response> {
   switch (payload.action) {
     case "create-invite": {
       const kind = payload.kind;
-      if (kind !== "member" && kind !== "trial") {
-        return Response.json({ error: "kind must be member|trial" }, { status: 400 });
+      if (kind !== "member" && kind !== "trial" && kind !== "overlay_tester") {
+        return Response.json({ error: "kind must be member|trial|overlay_tester" }, { status: 400 });
       }
       const generated = generateInviteCode();
       const { error } = await service.from("invite_codes").insert(
@@ -70,7 +70,7 @@ export async function POST(request: Request): Promise<Response> {
     }
     case "grant": {
       const { userId, kind } = payload;
-      if (typeof userId !== "string" || (kind !== "member" && kind !== "trial")) {
+      if (typeof userId !== "string" || (kind !== "member" && kind !== "trial" && kind !== "overlay_tester")) {
         return Response.json({ error: "userId and kind are required" }, { status: 400 });
       }
       const { error } = await service.from("entitlements").insert(

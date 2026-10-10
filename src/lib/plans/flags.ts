@@ -20,3 +20,10 @@ export const memberPickEnabled = (): boolean => on(process.env.NEXT_PUBLIC_WASFU
 
 /** Member extras off the clock: Following with patch alerts, saved games, last patch's letters and rank ranges. */
 export const memberExtrasEnabled = (): boolean => on(process.env.NEXT_PUBLIC_WASFUN_MEMBER_EXTRAS);
+
+/**
+ * The "Link a desktop device" form on /account. Off until a released overlay
+ * build shows a link code (the server half shipped first); with it off the
+ * form would ask for a code no app ever displays.
+ */
+export const deviceLinkEnabled = (): boolean => on(process.env.NEXT_PUBLIC_WASFUN_DEVICE_LINK);

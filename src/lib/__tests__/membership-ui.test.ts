@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { describe, expect, test, vi } from "vitest";
 import type { DecisionContext, DecisionResult } from "../contracts/decision";
 import {
@@ -65,23 +67,44 @@ describe("redeemFailureMessage", () => {
     redeemSuccess: "Code redeemed.",
     redeemError: "Could not redeem that code.",
     redeemInvalidExpired: "Invalid or expired code.",
+    redeemAlreadyUsed: "This account already used that code.",
+    redeemNeedsDevice: "Trial codes are redeemed in the desktop app, not here.",
   };
 
-  test("maps invalid expired exhausted and duplicate codes to localized copy", () => {
+  test("maps invalid, expired, exhausted and revoked codes to localized copy", () => {
     for (const error of [
       "invalid invite code",
       "invite code expired",
       "invite code exhausted",
       "invite code revoked",
-      "invite already redeemed",
     ]) {
       expect(redeemFailureMessage(error, copy), error).toBe(copy.redeemInvalidExpired);
     }
   });
 
+  test("a second redemption and a web-side trial code each get their own explanation", () => {
+    expect(redeemFailureMessage("invite already redeemed", copy)).toBe(copy.redeemAlreadyUsed);
+    expect(redeemFailureMessage("trial codes require a linked device", copy)).toBe(copy.redeemNeedsDevice);
+    expect(redeemFailureMessage("device not linked to this account", copy)).toBe(copy.redeemNeedsDevice);
+  });
+
   test("falls back to generic localized copy for unknown failures", () => {
     expect(redeemFailureMessage("redemption failed", copy)).toBe(copy.redeemError);
     expect(redeemFailureMessage(undefined, copy)).toBe(copy.redeemError);
+  });
+});
+
+describe("membership page code section", () => {
+  const source = readFileSync(path.join(process.cwd(), "src/app/[locale]/membership/page.tsx"), "utf8");
+
+  test("exists for everyone who is not a member, so the Member card's #code link never dangles", () => {
+    expect(source).toContain('viewer !== "member" && viewer !== "unknown"');
+    expect(source).not.toContain('(viewer === "free" || viewer === "anon")');
+  });
+
+  test("signed-in non-members, trial holders included, get the redeem form", () => {
+    expect(source).toContain('viewer !== "anon" ? (');
+    expect(source).toContain("redeemNeedsDevice: tm(");
   });
 });
 
