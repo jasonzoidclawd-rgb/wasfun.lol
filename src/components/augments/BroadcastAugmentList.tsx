@@ -318,7 +318,7 @@ export function BroadcastAugmentList({
         )}
       </section>
       {/* One optional ad placement after the useful data, never between the controls and results. */}
-      {ad ? <div className="mx-auto w-full max-w-[970px] pb-8">{ad}</div> : null}
+      {ad ? <div className="mx-auto w-full max-w-[970px]">{ad}</div> : null}
     </>
   );
 }
