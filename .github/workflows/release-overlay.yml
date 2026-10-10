@@ -145,10 +145,19 @@ jobs:
             echo "::error title=TAURI_UPDATER_PUBKEY::Repo variable TAURI_UPDATER_PUBKEY is not the content of the .key.pub file (expected one base64 line that decodes to 'untrusted comment: ...')."
             fail=1
           fi
+          # Non-secret fingerprints so the owner can compare with the local files:
+          #   shasum -a 256 ~/.tauri/<name>.key | cut -c1-8
+          key_fp="$(printf '%s' "$TAURI_SIGNING_PRIVATE_KEY" | tr -d '\r\n ' | sha256sum | cut -c1-8)"
+          pw_trim="$(printf '%s' "$TAURI_SIGNING_PRIVATE_KEY_PASSWORD" | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//')"
+          pw_ws="no"; [ "$pw_trim" != "$TAURI_SIGNING_PRIVATE_KEY_PASSWORD" ] && pw_ws="yes"
+          echo "::notice title=Signing inputs::private key sha256 prefix ${key_fp}, ${#TAURI_SIGNING_PRIVATE_KEY} chars; password ${#TAURI_SIGNING_PRIVATE_KEY_PASSWORD} chars, surrounding whitespace: ${pw_ws}; pubkey ${#TAURI_UPDATER_PUBKEY} chars"
           printf 'signing smoke test\n' > sign-check.txt
           if ! out="$(npx tauri signer sign sign-check.txt 2>&1)"; then
             msg="$(printf '%s\n' "$out" | grep -v '^\s*$' | tail -n 1 | tr -d '\r')"
             echo "::error title=Updater signing key::npx tauri signer sign failed: ${msg}"
+            if [ "$pw_ws" = "yes" ] && TAURI_SIGNING_PRIVATE_KEY_PASSWORD="$pw_trim" npx tauri signer sign sign-check.txt >/dev/null 2>&1; then
+              echo "::error title=Updater signing key::The password works once its surrounding whitespace is removed; re-save TAURI_SIGNING_PRIVATE_KEY_PASSWORD without it."
+            fi
             fail=1
           fi
           rm -f sign-check.txt sign-check.txt.sig
