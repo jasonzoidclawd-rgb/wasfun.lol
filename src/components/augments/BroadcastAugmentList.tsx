@@ -28,6 +28,7 @@ export type AugmentListRow = {
 };
 
 const TABS = ["all", "prismatic", "gold", "silver", "retired"] as const;
+const PAGE_SIZE = 40;
 const SORTS = ["wr", "pr", "name"] as const;
 const RARITIES = new Set(["prismatic", "gold", "silver"]);
 const KIT = new Set(["attack", "ability", "cc", "crit", "dot", "haste", "heal_shield", "movement", "on_hit", "tank", "mana"]);
@@ -35,20 +36,20 @@ const KIT = new Set(["attack", "ability", "cc", "crit", "dot", "haste", "heal_sh
 /** A rate and its 24H change in fixed columns. */
 export function StatCell({ value, day, big = true }: { value: number | null; day: number | null; big?: boolean }) {
   return (
-    <span className="grid grid-cols-[minmax(0,1fr)_38px] items-baseline gap-x-2 md:grid-cols-[minmax(0,1fr)_48px]">
+    <span className="grid min-w-0 grid-cols-1 items-baseline gap-x-1.5 sm:grid-cols-[minmax(0,1fr)_42px] lg:grid-cols-[minmax(0,1fr)_48px]">
       <span
-        className={`text-right font-display font-extrabold leading-none tabular ${big ? "text-[22px] text-[var(--color-text-primary)]" : "text-[19px] font-bold text-[#dcd8e4]"}`}
+        className={`text-right font-display font-extrabold leading-none tabular ${big ? "text-[18px] text-[var(--color-text-primary)] sm:text-[21px] lg:text-[22px]" : "text-[17px] text-[#dcd8e4] sm:text-[19px]"}`}
       >
         {value != null ? (
           <>
             {value.toFixed(1)}
-            <span className="text-[13px] text-[var(--color-text-muted)]">%</span>
+            <span className="text-[11px] text-[var(--color-text-muted)] sm:text-[13px]">%</span>
           </>
         ) : (
           <span className="text-[var(--color-text-muted)]" aria-label="—">—</span>
         )}
       </span>
-      <span>
+      <span className="hidden sm:block">
         <Delta value={day} />
       </span>
     </span>
@@ -76,6 +77,8 @@ export function BroadcastAugmentList({
   const [tab, setTab] = useState<(typeof TABS)[number]>("all");
   const [sort, setSort] = useState<(typeof SORTS)[number]>(statsOn ? "wr" : "name");
   const [q, setQ] = useState("");
+  const [kitFilter, setKitFilter] = useState("all");
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [open, setOpen] = useState<string | null>(null);
 
   const counts = useMemo(() => {
@@ -96,36 +99,56 @@ export function BroadcastAugmentList({
     const byName = (a: AugmentListRow, b: AugmentListRow) => a.name.localeCompare(b.name, locale);
     const key = sort === "pr" ? "pr" : "wr";
     return rows
-      .filter((r) => inTab(r) && (!s || `${r.name} ${r.en}`.toLowerCase().includes(s)))
+      .filter((r) => inTab(r) && (kitFilter === "all" || r.kit.includes(kitFilter)) && (!s || `${r.name} ${r.en}`.toLowerCase().includes(s)))
       .sort(sort === "name" || tab === "retired" ? byName : (a, b) => (b[key] ?? -1) - (a[key] ?? -1) || byName(a, b));
-  }, [rows, tab, sort, q, locale]);
+  }, [rows, tab, sort, q, kitFilter, locale]);
+
+  const visibleRows = list.slice(0, visibleCount);
 
   const rarityLabel = (r: string) => (RARITIES.has(r) ? tb(`rarity.${r}`) : r);
   const kitText = (kit: string[]) => kit.map((k) => (KIT.has(k) ? tb(`kitTag.${k}`) : k)).join(" · ");
   const currentChange = (r: AugmentListRow) => r.changes.find((c) => c.patch === patch) ?? null;
+  // Keep both rates on phones; reveal 24H deltas in the expanded row instead of squeezing names.
   const grid = statsOn
-    ? "grid-cols-[30px_minmax(0,1fr)_92px_84px] gap-x-2.5 md:grid-cols-[40px_minmax(0,1fr)_150px_130px] md:gap-x-4"
-    : "grid-cols-[30px_minmax(0,1fr)] gap-x-2.5 md:grid-cols-[40px_minmax(0,1fr)] md:gap-x-4";
+    ? "grid-cols-[30px_minmax(0,1fr)_62px_58px] gap-x-1.5 sm:grid-cols-[36px_minmax(0,1fr)_116px_106px] sm:gap-x-2.5 lg:grid-cols-[40px_minmax(0,1fr)_148px_132px] lg:gap-x-4"
+    : "grid-cols-[30px_minmax(0,1fr)] gap-x-2.5 sm:grid-cols-[36px_minmax(0,1fr)] lg:grid-cols-[40px_minmax(0,1fr)] lg:gap-x-4";
 
   return (
     <>
-      <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-6 pb-6 pt-[clamp(32px,5vw,52px)]">
-        <div>{header}</div>
-        <input
-          type="search"
-          value={q}
-          onChange={(e) => {
-            setQ(e.target.value);
-            setOpen(null);
-          }}
-          placeholder={tb("filterName")}
-          aria-label={tb("filterName")}
-          className="bc-input w-[260px] max-w-full"
-        />
+      <div className="flex flex-col gap-4 pb-4 pt-6 sm:flex-row sm:items-end sm:justify-between sm:gap-6 md:pt-8">
+        <div className="min-w-0">{header}</div>
+        <div className="flex w-full shrink-0 flex-col gap-2 sm:w-[260px] lg:w-[300px]">
+          <input
+            type="search"
+            value={q}
+            onChange={(e) => {
+              setQ(e.target.value);
+              setVisibleCount(PAGE_SIZE);
+              setOpen(null);
+            }}
+            placeholder={tb("filterName")}
+            aria-label={tb("filterName")}
+            className="bc-input w-full"
+          />
+          <label className="sr-only" htmlFor="augments-kit-filter">{t("filterKit")}</label>
+          <select
+            id="augments-kit-filter"
+            value={kitFilter}
+            onChange={(e) => {
+              setKitFilter(e.target.value);
+              setVisibleCount(PAGE_SIZE);
+              setOpen(null);
+            }}
+            className="bc-input h-[38px] w-full text-[13px]"
+          >
+            <option value="all">{t("allKits")}</option>
+            {Array.from(KIT).map((k) => <option key={k} value={k}>{tb(`kitTag.${k}`)}</option>)}
+          </select>
+        </div>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-b border-[var(--color-border-default)]">
-        <div className="flex flex-wrap gap-x-6" role="group" aria-label={t("tabAll")}>
+      <div className="flex flex-col gap-1 border-b border-[var(--color-border-default)] lg:flex-row lg:items-center lg:justify-between lg:gap-x-6">
+        <div className="flex max-w-full gap-x-4 overflow-x-auto sm:gap-x-6" role="group" aria-label={t("tabAll")}>
           {TABS.map((k) => (
             <button
               key={k}
@@ -133,22 +156,25 @@ export function BroadcastAugmentList({
               aria-pressed={tab === k}
               onClick={() => {
                 setTab(k);
+                if (k === "retired") setSort("name");
+                else if (tab === "retired") setSort(statsOn ? "wr" : "name");
+                setVisibleCount(PAGE_SIZE);
                 setOpen(null);
               }}
-              className="bc-tab"
+              className="bc-tab shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-neon-primary)]"
             >
               {k === "all" ? t("tabAll") : k === "retired" ? tb("retired") : rarityLabel(k)} {counts[k]}
             </button>
           ))}
         </div>
-        <div className="flex items-center gap-1 py-1.5">
+        <div className="flex items-center justify-end gap-1 pb-2 lg:py-1.5">
           <span className="mr-1.5 font-display text-[13px] font-bold uppercase tracking-[.1em] text-[var(--color-text-muted)]">{t("sort")}</span>
-          {SORTS.filter((k) => statsOn || k === "name").map((k) => (
+          {SORTS.filter((k) => (statsOn && tab !== "retired") || k === "name").map((k) => (
             <button
               key={k}
               type="button"
               aria-pressed={sort === k}
-              onClick={() => setSort(k)}
+              onClick={() => { setSort(k); setVisibleCount(PAGE_SIZE); setOpen(null); }}
               className={`h-[30px] border px-2.5 font-display text-[13px] font-bold uppercase leading-none tracking-[.08em] ${
                 sort === k
                   ? "border-[var(--color-neon-primary)] bg-[var(--color-neon-primary)] text-[#0b0a10]"
