@@ -6,6 +6,7 @@ from assemble_augments import (
     assemble_catalog,
     build_cdragon_row,
     lifecycle_for_availability,
+    preferred_icon_url,
     resolve_availability,
 )
 
@@ -433,6 +434,41 @@ class AvailabilityResolverTests(unittest.TestCase):
         self.assertEqual(row["availability"]["status"], "removed")
         self.assertEqual(row["flags"]["lifecycle"], "removed")
         self.assertTrue(row["availability"]["signals"]["tombstone"]["removed"])
+
+
+class PreferredIconUrlTests(unittest.TestCase):
+    CDN = "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/"
+
+    def test_small_icon_wins_over_large_because_cdragon_dropped_large_files(self):
+        # CommunityDragon serves backtobasics_small.png but 404s backtobasics_large.png
+        # (the Arena row's iconLarge is stale), so the large path must never be preferred.
+        icon = {
+            "large": "assets/ux/cherry/augments/icons/backtobasics_large.png",
+            "small": "assets/ux/cherry/augments/icons/backtobasics_small.png",
+            "rosterSmall": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/BackToBasics_small.png",
+        }
+        self.assertEqual(
+            preferred_icon_url(icon),
+            self.CDN + "assets/ux/cherry/augments/icons/backtobasics_small.png",
+        )
+
+    def test_roster_small_is_the_fallback_when_arena_row_has_no_icon(self):
+        icon = {
+            "large": "",
+            "small": "",
+            "rosterSmall": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/UpgradeIE_small.png",
+        }
+        self.assertEqual(
+            preferred_icon_url(icon),
+            self.CDN + "assets/ux/kiwi/augments/icons/upgradeie_small.png",
+        )
+
+    def test_large_icon_is_used_only_when_nothing_else_exists(self):
+        icon = {"large": "assets/ux/cherry/augments/icons/only_large.png"}
+        self.assertEqual(
+            preferred_icon_url(icon),
+            self.CDN + "assets/ux/cherry/augments/icons/only_large.png",
+        )
 
 
 class AssembleCatalogTests(unittest.TestCase):

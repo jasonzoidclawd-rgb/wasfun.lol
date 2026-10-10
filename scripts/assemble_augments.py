@@ -103,7 +103,9 @@ def preferred_icon_url(icon: dict | str | None) -> str:
         return cdragon_asset_url(icon)
     if not isinstance(icon, dict):
         return ""
-    return cdragon_asset_url(icon.get("large") or icon.get("small") or icon.get("rosterSmall"))
+    # CommunityDragon no longer serves most `_large` files (the Arena row's
+    # iconLarge is stale and 404s), while `_small` and the roster path resolve.
+    return cdragon_asset_url(icon.get("small") or icon.get("rosterSmall") or icon.get("large"))
 
 
 def currently_disabled(notes: list[str]) -> bool:
