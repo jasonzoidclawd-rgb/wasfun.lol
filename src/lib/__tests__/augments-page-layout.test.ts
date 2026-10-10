@@ -26,8 +26,8 @@ describe("augment index density and ad allocation", () => {
   });
 
   test("reserves no advertising space before results or with inventory disabled", () => {
-    expect(list.match(/\{ad \?/g)).toHaveLength(1);
-    expect(list.indexOf("{ad ?")).toBeGreaterThan(list.indexOf("visibleRows.map((r)"));
+    expect(list.match(/\{ad && list\.length > 0 \?/g)).toHaveLength(1);
+    expect(list.indexOf("{ad && list.length > 0 ?")).toBeGreaterThan(list.indexOf("visibleRows.map((r)"));
     expect(page).toContain('v3AdsEnabled() ? <V3AdSlot slot="v3-augments" /> : null');
     expect(ads).toContain('process.env.NEXT_PUBLIC_ADS_ENABLED !== "true"');
     expect(ads).toContain('!process.env.NEXT_PUBLIC_ADSENSE_CLIENT');
