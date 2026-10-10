@@ -1,6 +1,11 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { formatPatchDate } from "@/lib/patch-notes/chrome";
+import {
+  lookupPatchEntity,
+  patchEntityName,
+  refLookup,
+  type PatchEntityIndex,
+} from "@/lib/patch-notes/entity-index";
 import { patchChangeState } from "@/lib/patch-notes/digest";
 import {
   normalizeChangeKind,
@@ -11,7 +16,7 @@ import {
   patchNoteSectionAnchor,
 } from "@/lib/patch-notes/seo";
 import { patchDetailRoute } from "@/lib/patch-notes/routes";
-import { describeFreshness } from "@/lib/patch-notes/freshness";
+import { formatPbeValue } from "@/lib/patch-notes/pbe";
 import type {
   PatchChange,
   PatchEntityRef,
@@ -19,6 +24,8 @@ import type {
   PatchSection,
 } from "@/lib/types";
 import { ChangeBadge } from "./ChangeBadge";
+import { MetricValueDiff, metricLabelText } from "./MetricDiff";
+import { PatchEntityIcon } from "./PatchEntityIcon";
 
 type DataLocale = "en" | "zh-tw" | "zh-cn" | "ja-jp" | "ko-kr";
 
@@ -41,119 +48,117 @@ function pickLocaleText(
   return field.en ?? "";
 }
 
+/**
+ * One patch's change list in the Broadcast shell: an anchor strip of its
+ * sections, then one row per change with the entity's art, a kind chip and
+ * each field written as before → after.
+ */
 export async function PatchCard({
   patch,
   locale,
-  isCurrent = false,
-  compact = false,
+  entities = null,
   linkTitle = true,
   explainEmpty = true,
 }: {
   patch: PatchNote;
   locale: string;
-  isCurrent?: boolean;
-  compact?: boolean;
+  /** Catalog icons and localized names; rows fall back to their own names. */
+  entities?: PatchEntityIndex | null;
   linkTitle?: boolean;
   /** Off where a summary card above the list already explains the empty body. */
   explainEmpty?: boolean;
 }) {
   const t = await getTranslations("patchNotes");
   const chain: DataLocale[] = LOCALE_CHAIN[locale] ?? ["en"];
+  const sections = patch.sections.filter((section) => section.changes.length > 0);
 
   return (
-    <article id={patchNoteAnchor(patch.version)} className="glass-card overflow-hidden">
-      <header className="border-b border-[var(--color-border)] px-5 py-4">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="text-xl font-semibold">
-            {linkTitle ? (
-              <Link
-                href={patchDetailRoute(patch.version)}
-                className="hover:text-[var(--color-accent)]"
-              >
-                {t("patchLabel", { patch: patch.version })}
-              </Link>
-            ) : (
-              t("patchLabel", { patch: patch.version })
-            )}
-          </h2>
-          <div className="flex items-center gap-1.5">
-            {isCurrent ? (
-              <span className="inline-flex items-center rounded-full border border-[var(--color-accent)]/40 bg-[var(--color-accent)]/15 px-2 py-0.5 text-xs font-medium text-[var(--color-accent)]">
-                {t("currentBadge")}
-              </span>
-            ) : null}
-            {patch.sourceUrl ? (
+    <article id={patchNoteAnchor(patch.version)} className="min-w-0">
+      {sections.length > 0 || linkTitle ? (
+        <div className="bc-tabs items-end justify-between">
+          <nav aria-label={t("sectionsNav")} className="flex flex-wrap gap-x-6">
+            {sections.map((section) => (
               <a
-                href={patch.sourceUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex min-h-8 items-center rounded-full border border-[var(--color-border)] px-2 text-xs text-[var(--color-text-muted)] hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
+                key={section.id}
+                href={`#${patchNoteSectionAnchor(patch.version, section.id)}`}
+                className="bc-tab inline-flex items-center gap-2"
               >
-                {t("riotSourceShort")}
+                {sectionTitle(section, t)}
+                <span className="tabular text-[var(--color-text-dim)]">{section.changes.length}</span>
               </a>
-            ) : null}
-          </div>
+            ))}
+          </nav>
+          {linkTitle ? (
+            <Link
+              href={patchDetailRoute(patch.version)}
+              className="bc-link inline-flex h-11 items-center text-[13px]"
+            >
+              {t("permalink", { patch: patch.version })}
+            </Link>
+          ) : null}
         </div>
-        {patch.released ? (
-          <p className="mt-1 text-sm text-[var(--color-text-muted)]">
-            {t("releasedOn", { date: formatPatchDate(patch.released, locale) })}
-          </p>
-        ) : null}
-      </header>
+      ) : null}
 
-      <div className={compact ? "space-y-4 px-5 py-5" : "space-y-6 px-5 py-5"}>
-        {explainEmpty && patch.sections.length === 0 ? (
-          <p className="text-sm text-[var(--color-text-muted)]">
-            {/* An empty body means one of two different things. Say which. */}
-            {patchChangeState(patch) === "no-changes"
-              ? t("diffNoChangesBody")
-              : t("diffUnavailableBody")}
-          </p>
-        ) : null}
-        {patch.sections.map((section, idx) => (
-          <Section
-            key={`${section.id}-${idx}`}
-            patchVersion={patch.version}
-            section={section}
-            chain={chain}
-            compact={compact}
-          />
-        ))}
-      </div>
+      {explainEmpty && patch.sections.length === 0 ? (
+        <p className="mt-5 text-sm text-[var(--color-text-muted)]">
+          {/* An empty body means one of two different things. Say which. */}
+          {patchChangeState(patch) === "no-changes"
+            ? t("diffNoChangesBody")
+            : t("diffUnavailableBody")}
+        </p>
+      ) : null}
+
+      {sections.map((section, idx) => (
+        <Section
+          key={`${section.id}-${idx}`}
+          patchVersion={patch.version}
+          section={section}
+          chain={chain}
+          locale={locale}
+          entities={entities}
+        />
+      ))}
     </article>
   );
+}
+
+function sectionTitle(
+  section: PatchSection,
+  t: Awaited<ReturnType<typeof getTranslations<"patchNotes">>>,
+): string {
+  return typeof section.id === "string" && section.id in SECTION_KEYS
+    ? t(`sections.${section.id as SectionKey}`)
+    : section.title;
 }
 
 async function Section({
   patchVersion,
   section,
   chain,
-  compact,
+  locale,
+  entities,
 }: {
   patchVersion: string;
   section: PatchSection;
   chain: DataLocale[];
-  compact: boolean;
+  locale: string;
+  entities: PatchEntityIndex | null;
 }) {
   const t = await getTranslations("patchNotes");
-  const sectionTitle =
-    typeof section.id === "string" && section.id in SECTION_KEYS
-      ? t(`sections.${section.id as SectionKey}`)
-      : section.title;
 
   return (
-    <section id={patchNoteSectionAnchor(patchVersion, section.id)}>
-      <div className="mb-3 flex items-center justify-between gap-3">
-        <h3 className="text-sm font-semibold uppercase tracking-wider text-[var(--color-accent)]">
-          {sectionTitle}
+    <section id={patchNoteSectionAnchor(patchVersion, section.id)} className="scroll-mt-24 pt-9">
+      <div className="flex items-baseline gap-3 border-b border-[var(--color-border-default)] pb-3">
+        <h3 className="font-display text-[22px] font-extrabold uppercase leading-none tracking-[.02em] text-[var(--color-text-primary)]">
+          {sectionTitle(section, t)}
         </h3>
-        <span className="text-xs text-[var(--color-text-muted)]">
+        <span className="font-display tabular text-[15px] font-bold text-[var(--color-text-muted)]">
           {section.changes.length}
         </span>
       </div>
-      <ul className={compact ? "space-y-2" : "space-y-3"}>
-        {section.changes.slice(0, compact ? 12 : undefined).map((change, idx) => (
-          <ChangeRow key={idx} change={change} chain={chain} compact={compact} />
+      <ul>
+        {section.changes.map((change, idx) => (
+          <ChangeRow key={idx} change={change} chain={chain} locale={locale} entities={entities} />
         ))}
       </ul>
     </section>
@@ -174,168 +179,125 @@ type SectionKey = keyof typeof SECTION_KEYS;
 async function ChangeRow({
   change,
   chain,
-  compact,
+  locale,
+  entities,
 }: {
   change: PatchChange;
   chain: DataLocale[];
-  compact: boolean;
+  locale: string;
+  entities: PatchEntityIndex | null;
 }) {
   const t = await getTranslations("patchNotes");
-  const subject = pickLocaleText(change.subject, chain);
-  const text = pickLocaleText(change.text, chain);
   const normalizedKind = normalizeChangeKind(change.kind);
   const kindLabel = t(`kinds.${normalizedKind}`);
   const targets = change.targets ?? [];
-  const related = change.relatedEntities ?? [];
+  const [primary, ...otherTargets] = targets;
+  const related = [...otherTargets, ...(change.relatedEntities ?? [])];
   const metrics = change.metrics ?? [];
-  const labels = change.labels ?? [];
   const engineRefs = change.impact?.engineRefs ?? [];
-  const freshness = change.detectedAt
-    ? describeFreshness("fresh", change.detectedAt)
-    : null;
-  const typeLabel = (type: string) =>
-    t(`objectTypes.${normalizePatchObjectType(type)}`);
+  const typeLabel = (type: string) => t(`objectTypes.${normalizePatchObjectType(type)}`);
+
+  const info = primary ? lookupPatchEntity(entities, refLookup(primary)) : null;
+  const subject = pickLocaleText(change.subject, chain);
+  const name = primary
+    ? patchEntityName(info, primary.names, primary.name, locale)
+    : subject;
+  const text = formatPbeValue(pickLocaleText(change.text, chain));
+  const rarity = info?.rarity ?? primary?.rarity;
 
   return (
-    <li className="rounded-lg border border-[var(--color-border)]/50 bg-[var(--color-bg-card)]/40 px-3 py-3">
-      <div className="flex flex-wrap items-start gap-3">
-        <ChangeBadge kind={change.kind} label={kindLabel} />
-        <div className="min-w-0 flex-1 text-sm">
-          <div className="flex flex-wrap items-center gap-2">
-            {subject ? (
-              <div className="font-medium text-[var(--color-text-primary)]">
-                {subject}
+    <li className="bc-row grid grid-cols-[40px_minmax(0,1fr)] gap-x-4 py-4">
+      <div className="pt-0.5">
+        <PatchEntityIcon
+          type={primary?.type ?? "unknown"}
+          info={info ?? (rarity ? { name, rarity } : null)}
+          name={name || "?"}
+          rarityLabel={rarity ? t(`hotfix.rarities.${rarity as "silver" | "gold" | "prismatic"}`) : undefined}
+          retired={normalizedKind === "removed"}
+        />
+      </div>
+      <div className="min-w-0">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+          {primary?.href && primary.known ? (
+            <Link href={primary.href} className="bc-name hover:text-[var(--color-neon-primary)]">
+              {name}
+            </Link>
+          ) : (
+            <span className="bc-name">{name}</span>
+          )}
+          <ChangeBadge kind={change.kind} label={kindLabel} />
+          {change.isHotfix ? <ChangeBadge kind="hotfix" label={t("hotfixBadge")} /> : null}
+          {change.landedFromPbe ? (
+            <span className="bc-label text-[11px] text-[var(--color-neon-primary)]">{t("landedFromPbe")}</span>
+          ) : null}
+          {change.detail ? (
+            <span className="text-[13px] text-[var(--color-text-muted)]">{change.detail}</span>
+          ) : null}
+        </div>
+
+        {metrics.length ? (
+          <dl className="mt-2.5 grid gap-x-5 gap-y-2 sm:grid-cols-[minmax(120px,190px)_minmax(0,1fr)]">
+            {metrics.map((metric) => (
+              <div key={`${metric.label}-${metric.before}-${metric.after}`} className="contents">
+                <dt className="bc-label pt-[3px] leading-[1.35] normal-case tracking-[.06em]">
+                  {metricLabelText(metric.label, t)}
+                </dt>
+                <dd className="min-w-0 break-words">
+                  <MetricValueDiff before={metric.before} after={metric.after} />
+                </dd>
               </div>
-            ) : null}
-            {change.detail ? (
-              <span className="rounded border border-[var(--color-border)] px-1.5 py-0.5 text-[11px] text-[var(--color-text-muted)]">
-                {change.detail}
-              </span>
-            ) : null}
-            {change.isHotfix ? (
-              <span className="rounded border border-amber-400/35 bg-amber-400/10 px-1.5 py-0.5 text-[11px] font-medium text-amber-200">
-                {t("hotfixBadge")}
-              </span>
-            ) : null}
-            {change.landedFromPbe ? (
-              <span className="rounded border border-cyan-400/35 bg-cyan-400/10 px-1.5 py-0.5 text-[11px] font-medium text-cyan-200">
-                {t("landedFromPbe")}
-              </span>
-            ) : null}
-            {freshness ? (
-              <span className="text-[11px] text-[var(--color-text-muted)]">
-                {freshness.state === "today"
-                  ? t("freshnessToday")
-                  : freshness.state === "days"
-                    ? t("freshnessDays", { days: freshness.days ?? 0 })
-                    : freshness.state === "stale"
-                      ? t("freshnessStale")
-                      : t("freshnessUnavailable")}
+            ))}
+          </dl>
+        ) : text ? (
+          <p className="mt-2 text-[14px] leading-[1.55] text-[var(--color-text-secondary)]">{text}</p>
+        ) : null}
+
+        {related.length || engineRefs.length ? (
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            {related.slice(0, 6).map((entity) => (
+              <EntityChip
+                key={`rel-${entity.type}-${entity.slug}`}
+                entity={entity}
+                locale={locale}
+                entities={entities}
+                typeLabel={typeLabel}
+              />
+            ))}
+            {engineRefs.length ? (
+              <span className="border border-[var(--color-wr-mid)]/40 px-2 py-0.5 text-[12px] text-[var(--color-wr-mid)]">
+                {t("modelImpact", { count: engineRefs.length })}
               </span>
             ) : null}
           </div>
-          <div className="mt-1 text-[var(--color-text-secondary)]">{text}</div>
-        </div>
+        ) : null}
       </div>
-
-      {targets.length || related.length ? (
-        <div className="mt-3 flex flex-wrap gap-2">
-          {targets.map((target) => (
-            <EntityChip
-              key={`${target.type}-${target.slug}`}
-              entity={target}
-              chain={chain}
-              typeLabel={typeLabel}
-            />
-          ))}
-          {related.slice(0, compact ? 2 : 5).map((entity) => (
-            <EntityChip
-              key={`rel-${entity.type}-${entity.slug}`}
-              entity={entity}
-              chain={chain}
-              typeLabel={typeLabel}
-              muted
-            />
-          ))}
-        </div>
-      ) : null}
-
-      {metrics.length ? (
-        <div className="mt-3 grid gap-2 sm:grid-cols-2">
-          {metrics.map((metric) => (
-            <div
-              key={`${metric.label}-${metric.before}-${metric.after}`}
-              className="rounded-md border border-[var(--color-border)]/60 bg-[var(--color-bg-primary)]/40 px-3 py-2 text-xs"
-            >
-              <div className="font-medium text-[var(--color-text-primary)]">
-                {metric.label}
-              </div>
-              <div className="mt-1 text-[var(--color-text-muted)]">
-                <span>{metric.before}</span>
-                <span className="mx-2 text-[var(--color-accent)]">→</span>
-                <span>{metric.after}</span>
-              </div>
-            </div>
-          ))}
-        </div>
-      ) : null}
-
-      {!compact && (labels.length || engineRefs.length) ? (
-        <div className="mt-3 flex flex-wrap gap-2 text-[11px]">
-          {labels.slice(0, 5).map((label) => (
-            <span
-              key={label}
-              className="rounded-full border border-[var(--color-border)] px-2 py-0.5 text-[var(--color-text-muted)]"
-            >
-              {label}
-            </span>
-          ))}
-          {engineRefs.length ? (
-            <span className="rounded-full border border-amber-400/30 bg-amber-400/10 px-2 py-0.5 text-amber-300">
-              {t("modelImpact", { count: engineRefs.length })}
-            </span>
-          ) : null}
-        </div>
-      ) : null}
     </li>
   );
 }
 
 function EntityChip({
   entity,
-  chain,
+  locale,
+  entities,
   typeLabel,
-  muted = false,
 }: {
   entity: PatchEntityRef;
-  chain: DataLocale[];
+  locale: string;
+  entities: PatchEntityIndex | null;
   typeLabel: (type: string) => string;
-  muted?: boolean;
 }) {
-  const className = `inline-flex min-h-8 items-center rounded-full border px-2 text-xs ${
-    muted
-      ? "border-[var(--color-border)] text-[var(--color-text-muted)]"
-      : entity.known
-        ? "border-[var(--color-accent)]/35 bg-[var(--color-accent)]/10 text-[var(--color-accent)]"
-        : "border-rose-400/30 bg-rose-400/10 text-rose-300"
-  }`;
-  const label = `${typeLabel(entity.type)}: ${localizedEntityName(entity, chain)}`;
+  const info = lookupPatchEntity(entities, refLookup(entity));
+  const label = `${typeLabel(entity.type)}: ${patchEntityName(info, entity.names, entity.name, locale)}`;
+  const className =
+    "inline-flex min-h-8 items-center border border-[var(--color-border-hover)] px-2 text-[12.5px] text-[var(--color-text-secondary)]";
 
   if (entity.href && entity.known) {
     return (
-      <Link href={entity.href} className={className}>
+      <Link href={entity.href} className={`${className} hover:border-[var(--color-neon-primary)] hover:text-[var(--color-text-primary)]`}>
         {label}
       </Link>
     );
   }
 
   return <span className={className}>{label}</span>;
-}
-
-function localizedEntityName(entity: PatchEntityRef, chain: DataLocale[]): string {
-  for (const locale of chain) {
-    const name = entity.names?.[locale];
-    if (name) return name;
-  }
-  return entity.name;
 }

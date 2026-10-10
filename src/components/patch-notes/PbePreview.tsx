@@ -1,7 +1,15 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import {
+  lookupPatchEntity,
+  patchEntityName,
+  type PatchEntityIndex,
+} from "@/lib/patch-notes/entity-index";
 import { describeFreshness } from "@/lib/patch-notes/freshness";
-import { formatPbeValue } from "@/lib/patch-notes/pbe";
+import { pbePatchVersion } from "@/lib/patch-notes/pbe";
+import { ChangeBadge } from "./ChangeBadge";
+import { MetricValueDiff, metricLabelText } from "./MetricDiff";
+import { PatchEntityIcon } from "./PatchEntityIcon";
 
 type PreviewEvent = {
   entity_type: "augment" | "champion" | "item";
@@ -24,104 +32,180 @@ export type PbePreviewData = {
   events?: PreviewEvent[];
 };
 
-const localeKeys: Record<string, string[]> = {
-  en: ["en"],
-  "zh-TW": ["zh-TW", "zh-tw", "en"],
-  "zh-CN": ["zh-CN", "zh-cn", "en"],
-  ja: ["ja", "ja-jp", "en"],
-  ko: ["ko", "ko-kr", "en"],
-};
+const TYPE_ORDER: Record<string, number> = { augment: 0, champion: 1, item: 2 };
+const KIND_ORDER: Record<string, number> = { added: 0, removed: 1 };
+const RARITIES = new Set(["silver", "gold", "prismatic"]);
+/** Above this many field rows an event lists its fields by name only. */
+const MAX_FIELD_ROWS = 3;
 
-function eventName(event: PreviewEvent, locale: string): string {
-  for (const key of localeKeys[locale] ?? ["en"]) {
-    if (event.names[key]) return event.names[key];
-  }
-  return event.slug;
+function previewKind(changeKind: string): "added" | "removed" | "changed" {
+  return changeKind === "added" || changeKind === "removed" ? changeKind : "changed";
 }
 
-function eventText(
-  event: PreviewEvent,
-  t: (key: string, values?: Record<string, string | number>) => string,
-): string {
-  if (event.change_kind === "added") return t("pbeAdded");
-  if (event.change_kind === "removed") return t("pbeRemoved");
-  return event.fields_changed.map((field) =>
-    t("pbeFieldChange", {
-      field,
-      before: formatPbeValue(event.before[field]),
-      after: formatPbeValue(event.after[field]),
-    }),
-  ).join("; ");
-}
-
-export async function PbePreview({ data, locale }: { data: PbePreviewData | null; locale: string }) {
+/**
+ * What the next patch changes, read from the PBE before it ships: augments
+ * first (new ones on top), then champions and items. Never live scoring data.
+ */
+export async function PbePreview({
+  data,
+  locale,
+  entities = null,
+}: {
+  data: PbePreviewData | null;
+  locale: string;
+  entities?: PatchEntityIndex | null;
+}) {
   const t = await getTranslations("patchNotes");
   const freshness = describeFreshness(data?.status, data?.observed_at);
-  const events = data?.events ?? [];
+  const events = [...(data?.events ?? [])].sort(
+    (a, b) =>
+      (TYPE_ORDER[a.entity_type] ?? 9) - (TYPE_ORDER[b.entity_type] ?? 9) ||
+      (KIND_ORDER[a.change_kind] ?? 9) - (KIND_ORDER[b.change_kind] ?? 9) ||
+      (a.names.en ?? a.slug).localeCompare(b.names.en ?? b.slug),
+  );
+  const version = pbePatchVersion(data?.source_patch_label);
+  const count = (kind: "added" | "removed" | "changed") =>
+    events.filter((event) => previewKind(event.change_kind) === kind).length;
 
   return (
-    <section className="glass-card overflow-hidden border border-cyan-400/20">
-      <header className="border-b border-cyan-400/15 bg-cyan-400/5 px-5 py-4">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <div className="flex items-center gap-2">
-              <h2 className="text-lg font-semibold text-[var(--color-text-primary)]">{t("pbeTitle")}</h2>
-              <span className="rounded-full border border-cyan-400/35 bg-cyan-400/10 px-2 py-0.5 text-xs font-medium text-cyan-200">
-                {t("previewBadge")}
-              </span>
-            </div>
-            <p className="mt-1 text-sm text-[var(--color-text-muted)]">{t("pbeSubtitle")}</p>
-          </div>
-          <span className="text-xs text-[var(--color-text-muted)]">
-            {freshness.state === "today"
-              ? t("freshnessToday")
-              : freshness.state === "days"
-                ? t("freshnessDays", { days: freshness.days ?? 0 })
-                : freshness.state === "stale"
-                  ? t("freshnessStale")
-                  : t("freshnessUnavailable")}
-          </span>
-        </div>
+    <section id="pbe" aria-labelledby="pbe-title" className="bc-card scroll-mt-24">
+      <header className="border-b border-[var(--color-border-default)] px-5 pb-4 pt-5">
+        <div className="bc-kicker text-[12px]">{t("pbeKicker")}</div>
+        <h2 id="pbe-title" className="bc-h2 mt-2 text-[30px]">
+          {version ? t("pbeTitleVersion", { patch: version }) : t("pbeTitle")}
+        </h2>
+        <p className="mt-2 text-[13.5px] leading-normal text-[var(--color-text-muted)]">{t("pbeSubtitle")}</p>
+        <p className="mt-3 flex items-center gap-2 text-[12.5px] font-medium text-[var(--color-text-secondary)]">
+          <span
+            aria-hidden="true"
+            className={`h-[7px] w-[7px] flex-none rounded-full ${
+              freshness.state === "today" || freshness.state === "days"
+                ? "bg-[var(--color-wr-high)]"
+                : "bg-[var(--color-wr-mid)]"
+            }`}
+          />
+          {freshness.state === "today"
+            ? t("pbeCheckedToday")
+            : freshness.state === "days"
+              ? t("freshnessDays", { days: freshness.days ?? 0 })
+              : freshness.state === "stale"
+                ? t("freshnessStale")
+                : t("freshnessUnavailable")}
+        </p>
       </header>
+
       {freshness.state === "unavailable" ? (
         <p className="px-5 py-5 text-sm text-[var(--color-text-muted)]">{t("pbeUnavailable")}</p>
       ) : (
         <>
           {freshness.state === "stale" ? (
-            <p className="border-b border-amber-400/20 bg-amber-400/5 px-5 py-3 text-sm text-amber-100">
+            <p className="border-b border-[var(--color-wr-mid)]/25 bg-[var(--color-wr-mid)]/[0.06] px-5 py-3 text-[13px] text-[var(--color-wr-mid)]">
               {t("pbeStale")}
             </p>
+          ) : null}
+          {events.length ? (
+            <div className="bc-stats border-x-0">
+              {(["added", "removed", "changed"] as const).map((kind) => (
+                <div key={kind} className="min-w-[30%] flex-1 px-4 py-3">
+                  <div className="font-display tabular text-[26px] font-extrabold leading-none text-[var(--color-text-primary)]">
+                    {count(kind)}
+                  </div>
+                  <div className="bc-label mt-1.5 text-[11px]">{t(`pbeCount_${kind}`)}</div>
+                </div>
+              ))}
+            </div>
           ) : null}
           {!events.length ? (
             <p className="px-5 py-5 text-sm text-[var(--color-text-muted)]">{t("pbeNoChanges")}</p>
           ) : (
-            <ul className="divide-y divide-[var(--color-border)]">
+            <ul className="px-5">
               {events.map((event) => (
-                <li key={`${event.entity_type}-${event.canonical_id}-${event.fields_changed.join("-")}`} className="px-5 py-4">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded border border-cyan-400/30 px-1.5 py-0.5 text-[11px] uppercase tracking-wide text-cyan-200">
-                      {t(`objectTypes.${event.entity_type}`)}
-                    </span>
-                    {event.href && event.known ? (
-                      <Link href={event.href} className="font-medium text-[var(--color-text-primary)] hover:text-[var(--color-accent)]">
-                        {eventName(event, locale)}
-                      </Link>
-                    ) : (
-                      <span className="font-medium text-[var(--color-text-primary)]">{eventName(event, locale)}</span>
-                    )}
-                  </div>
-                  <p className="mt-1 text-sm leading-6 text-[var(--color-text-secondary)]">{eventText(event, t)}</p>
-                  <p className="mt-2 text-[11px] text-[var(--color-text-muted)]">
-                    {describeFreshness("fresh", event.detected_at).state === "today"
-                      ? t("freshnessToday")
-                      : t("freshnessDays", { days: describeFreshness("fresh", event.detected_at).days ?? 0 })}
-                  </p>
-                </li>
+                <PreviewRow
+                  key={`${event.entity_type}-${event.canonical_id}-${event.fields_changed.join("-")}`}
+                  event={event}
+                  locale={locale}
+                  entities={entities}
+                  t={t}
+                />
               ))}
             </ul>
           )}
         </>
       )}
     </section>
+  );
+}
+
+function PreviewRow({
+  event,
+  locale,
+  entities,
+  t,
+}: {
+  event: PreviewEvent;
+  locale: string;
+  entities: PatchEntityIndex | null;
+  t: Awaited<ReturnType<typeof getTranslations<"patchNotes">>>;
+}) {
+  const info = lookupPatchEntity(entities, {
+    type: event.entity_type,
+    slug: event.slug,
+    name: event.names.en,
+    href: event.href,
+    canonicalId: event.canonical_id,
+  });
+  const name = patchEntityName(info, event.names, event.names.en ?? event.slug, locale);
+  const kind = previewKind(event.change_kind);
+  const rawRarity = info?.rarity ?? event.after.rarity ?? event.before.rarity;
+  const rarity = typeof rawRarity === "string" && RARITIES.has(rawRarity) ? rawRarity : undefined;
+  const fields = kind === "changed" ? event.fields_changed : [];
+  const showValues = fields.length <= MAX_FIELD_ROWS;
+
+  return (
+    <li className="bc-row grid grid-cols-[32px_minmax(0,1fr)] gap-x-3 py-3.5 last:border-b-0">
+      <div className="pt-0.5">
+        <PatchEntityIcon
+          type={event.entity_type}
+          info={info ?? (rarity ? { name, rarity } : null)}
+          name={name}
+          rarityLabel={rarity ? t(`hotfix.rarities.${rarity as "silver" | "gold" | "prismatic"}`) : undefined}
+          retired={kind === "removed"}
+          size={32}
+        />
+      </div>
+      <div className="min-w-0">
+        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+          {event.href && event.known ? (
+            <Link href={event.href} className="bc-name text-[16px] hover:text-[var(--color-neon-primary)]">
+              {name}
+            </Link>
+          ) : (
+            <span className="bc-name text-[16px]">{name}</span>
+          )}
+          <ChangeBadge kind={kind} label={t(`kinds.${kind}`)} />
+          <span className="bc-label text-[10.5px]">{t(`objectTypes.${event.entity_type}`)}</span>
+        </div>
+        {fields.length && showValues ? (
+          <dl className="mt-2 space-y-1.5">
+            {fields.map((field) => (
+              <div key={field}>
+                <dt className="bc-label text-[11px] normal-case tracking-[.06em]">{metricLabelText(field, t)}</dt>
+                <dd className="mt-0.5 break-words">
+                  <MetricValueDiff before={event.before[field]} after={event.after[field]} />
+                </dd>
+              </div>
+            ))}
+          </dl>
+        ) : fields.length ? (
+          <p className="mt-1.5 text-[13px] leading-normal text-[var(--color-text-muted)]">
+            {[...new Set(fields.map((field) => metricLabelText(field, t)))].join(" · ")}
+          </p>
+        ) : kind === "added" && typeof event.after.tooltip === "string" && event.after.tooltip ? (
+          <p className="mt-1.5 text-[13px] leading-normal text-[var(--color-text-secondary)]">
+            <MetricValueDiff before="" after={event.after.tooltip} />
+          </p>
+        ) : null}
+      </div>
+    </li>
   );
 }

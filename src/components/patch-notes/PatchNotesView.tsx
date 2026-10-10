@@ -1,15 +1,17 @@
+import type { ReactNode } from "react";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import {
-  buildPatchHeroChrome,
-  formatPatchDate,
-} from "@/lib/patch-notes/chrome";
+import { formatPatchDate } from "@/lib/patch-notes/chrome";
 import { buildPatchDigest, patchChangeState } from "@/lib/patch-notes/digest";
-import { describeFreshness, type FreshnessDescription } from "@/lib/patch-notes/freshness";
-import type { ChangeKind, PatchNote, PatchNotesData } from "@/lib/types";
+import {
+  lookupPatchEntity,
+  patchEntityName,
+  type PatchEntityIndex,
+} from "@/lib/patch-notes/entity-index";
+import { patchDetailRoute } from "@/lib/patch-notes/routes";
+import type { PatchNote, PatchNotesData } from "@/lib/types";
 import { PatchCard } from "./PatchCard";
-
-const RECENT_COUNT = 2;
+import { PatchEntityIcon } from "./PatchEntityIcon";
 
 export interface RemovedPatchAugment {
   slug: string;
@@ -28,161 +30,54 @@ export interface RemovedPatchAugment {
   };
 }
 
+/**
+ * The Patch destination body (prototype "Patch"): the live patch's counts,
+ * then its change list beside a rail with the next patch's PBE preview and
+ * the patch history.
+ */
 export async function PatchNotesView({
   data,
   locale,
   removedAugments,
+  entities = null,
+  preview = null,
   hotfixEventCount = 0,
 }: {
   data: PatchNotesData;
   locale: string;
   removedAugments: RemovedPatchAugment[];
+  entities?: PatchEntityIndex | null;
+  /** The PBE preview card, rendered at the top of the rail. */
+  preview?: ReactNode;
   hotfixEventCount?: number;
 }) {
   const t = await getTranslations("patchNotes");
 
   if (!data.patches.length) {
     return (
-      <div className="glass-card p-8 text-center text-[var(--color-text-muted)]">
+      <div className="bc-card p-8 text-center text-[var(--color-text-muted)]">
         {t("noData")}
       </div>
     );
   }
 
-  const [current, ...rest] = data.patches;
-  const recent = rest.slice(0, RECENT_COUNT);
-  const older = rest.slice(RECENT_COUNT);
-  const freshness = data.status || data.scraped_at
-    ? describeFreshness(data.status, data.scraped_at)
-    : null;
+  const [current, ...history] = data.patches;
 
   return (
-    <div className="space-y-6">
-      <PatchHero
-        patch={current}
-        locale={locale}
-        sourceUrl={data.sourceUrl || current.sourceUrl}
-        freshness={freshness}
-      />
+    <div className="space-y-8">
       <PatchSummary patch={current} hotfixEventCount={hotfixEventCount} />
-      {/* PatchSummary above already names this patch's state. */}
-      <PatchCard patch={current} locale={locale} isCurrent explainEmpty={false} />
-      <RemovedAugmentsTable augments={removedAugments} locale={locale} />
-
-      {recent.length > 0 ? (
-        <section className="space-y-4">
-          <h2 className="text-lg font-semibold text-[var(--color-text-primary)]">
-            {t("recentTitle")}
-          </h2>
-          {recent.map((patch) => (
-            <PatchCard key={patch.version} patch={patch} locale={locale} compact />
-          ))}
-        </section>
-      ) : null}
-
-      {older.length > 0 ? (
-        <details className="group">
-          <summary className="cursor-pointer list-none rounded-md border border-[var(--color-border)] px-4 py-2 text-sm font-medium text-[var(--color-text-secondary)] transition-colors hover:bg-[var(--color-bg-card)]">
-            <span className="group-open:hidden">{t("showOlder")}</span>
-            <span className="hidden group-open:inline">{t("hideOlder")}</span>
-          </summary>
-          <div className="mt-4 space-y-4">
-            {older.map((patch) => (
-              <PatchCard key={patch.version} patch={patch} locale={locale} compact />
-            ))}
-          </div>
-        </details>
-      ) : null}
-    </div>
-  );
-}
-
-async function PatchHero({
-  patch,
-  locale,
-  sourceUrl,
-  freshness,
-}: {
-  patch: PatchNote;
-  locale: string;
-  sourceUrl?: string;
-  freshness: FreshnessDescription | null;
-}) {
-  const t = await getTranslations("patchNotes");
-  const authors = patch.authors?.length ? patch.authors.join(", ") : null;
-  const dateLabel = formatPatchDate(patch.publishedAt || patch.released, locale);
-  const chrome = buildPatchHeroChrome(
-    patch,
-    locale,
-    t("patchLabel", { patch: patch.version }),
-  );
-
-  return (
-    <section className="glass-card overflow-hidden border border-[var(--color-border-hover)]">
-      <div className="bg-gradient-to-br from-cyan-500/15 via-purple-500/10 to-transparent px-5 py-5 sm:px-6">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="rounded-full border border-[var(--color-accent)]/40 bg-[var(--color-accent)]/15 px-2 py-0.5 text-xs font-semibold uppercase tracking-wider text-[var(--color-accent)]">
-            {t("structuredSource")}
-          </span>
-          {dateLabel ? (
-            <span className="text-xs text-[var(--color-text-muted)]">
-              {dateLabel}
-            </span>
-          ) : null}
-          {freshness ? (
-            <span className="text-xs text-[var(--color-text-muted)]">
-              {freshness.state === "today"
-                ? t("freshnessToday")
-                : freshness.state === "days"
-                  ? t("freshnessDays", { days: freshness.days ?? 0 })
-                  : freshness.state === "stale"
-                    ? t("freshnessStale")
-                    : t("freshnessUnavailable")}
-            </span>
-          ) : null}
+      <div className="grid items-start gap-x-10 gap-y-10 lg:grid-cols-[minmax(0,1fr)_360px]">
+        <div className="min-w-0 space-y-12">
+          {/* PatchSummary above already names this patch's state. */}
+          <PatchCard patch={current} locale={locale} entities={entities} explainEmpty={false} />
+          <RemovedAugments augments={removedAugments} locale={locale} entities={entities} />
         </div>
-        <h2 className="mt-3 text-2xl font-bold text-[var(--color-text-primary)] sm:text-3xl">
-          {chrome.heading}
-        </h2>
-        {authors ? (
-          <p className="mt-1 text-sm text-[var(--color-text-muted)]">
-            {t("articleByline", { authors })}
-          </p>
-        ) : null}
-        {chrome.intro ? (
-          <p className="mt-4 max-w-4xl text-sm leading-6 text-[var(--color-text-secondary)]">
-            {chrome.intro}
-          </p>
-        ) : null}
-        {chrome.originalArticle ? (
-          <details className="mt-4 max-w-4xl rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-card)]/35 px-3 py-2 text-sm">
-            <summary className="cursor-pointer font-medium text-[var(--color-text-secondary)] hover:text-[var(--color-accent)]">
-              {t("originalArticleLabel")}
-            </summary>
-            <div className="mt-3 space-y-2 text-[var(--color-text-secondary)]">
-              {chrome.originalArticle.title ? (
-                <p className="font-medium text-[var(--color-text-primary)]">
-                  {chrome.originalArticle.title}
-                </p>
-              ) : null}
-              {chrome.originalArticle.intro ? (
-                <p className="leading-6">{chrome.originalArticle.intro}</p>
-              ) : null}
-            </div>
-          </details>
-        ) : null}
-        {sourceUrl ? (
-          <a
-            href={sourceUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="mt-4 inline-flex min-h-11 items-center rounded-lg border border-[var(--color-border-hover)] px-3 text-sm font-medium text-[var(--color-text-primary)] transition-colors hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
-          >
-            {t("viewRiotSource")} →
-          </a>
-        ) : null}
+        <aside className="min-w-0 space-y-8">
+          {preview}
+          <PatchHistory patches={history} locale={locale} />
+        </aside>
       </div>
-    </section>
+    </div>
   );
 }
 
@@ -198,11 +93,13 @@ async function PatchSummary({
   const digest = buildPatchDigest(patch, hotfixEventCount);
 
   // Counting requires evidence that the count was measured. Without it the
-  // card says so instead of printing eight zeroes that read as a verdict.
+  // strip says so instead of printing zeroes that read as a verdict.
   if (state === "unavailable" || !digest || !patch.summary) {
     return (
-      <section className="glass-card border border-amber-400/25 bg-amber-400/[0.04] p-4">
-        <h2 className="text-sm font-semibold text-amber-200">{t("diffUnavailableTitle")}</h2>
+      <section className="bc-card border-l-2 border-l-[var(--color-wr-mid)] px-5 py-4">
+        <h2 className="font-display text-[16px] font-bold uppercase tracking-[.06em] text-[var(--color-wr-mid)]">
+          {t("diffUnavailableTitle")}
+        </h2>
         <p className="mt-1 text-sm text-[var(--color-text-secondary)]">
           {t("diffUnavailableBody")}
         </p>
@@ -212,8 +109,8 @@ async function PatchSummary({
 
   if (state === "no-changes") {
     return (
-      <section className="glass-card p-4">
-        <h2 className="text-sm font-semibold text-[var(--color-text-primary)]">
+      <section className="bc-card px-5 py-4">
+        <h2 className="font-display text-[16px] font-bold uppercase tracking-[.06em] text-[var(--color-text-primary)]">
           {t("diffNoChangesTitle")}
         </h2>
         <p className="mt-1 text-sm text-[var(--color-text-secondary)]">
@@ -224,107 +121,141 @@ async function PatchSummary({
   }
 
   const summary = patch.summary;
-  const cards = [
-    ["summaryTotal", summary.totalChanges],
-    ["summaryDamage", summary.damageRelevant],
-    ["summaryChampions", summary.byEntityType.champion ?? 0],
-    ["summaryAugments", summary.byEntityType.augment ?? 0],
-    ["summaryItems", summary.byEntityType.item ?? 0],
-    ["summaryAdded", digest.added],
-    ["summaryRemoved", digest.removed],
-    ["summaryHotfixes", digest.hotfixes],
+  // Zero cells for what this patch did not touch add nothing; the total and
+  // the three entity counts always show, added/removed/hotfixes only when set.
+  const cells = [
+    ["summaryTotal", summary.totalChanges, true],
+    ["summaryAugments", summary.byEntityType.augment ?? 0, true],
+    ["summaryChampions", summary.byEntityType.champion ?? 0, true],
+    ["summaryItems", summary.byEntityType.item ?? 0, true],
+    ["summaryAdded", digest.added, digest.added > 0],
+    ["summaryRemoved", digest.removed, digest.removed > 0],
+    ["summaryHotfixes", digest.hotfixes, digest.hotfixes > 0],
   ] as const;
 
   return (
-    <section className="grid grid-cols-2 gap-3 md:grid-cols-4 xl:grid-cols-8">
-      {cards.map(([key, value]) => (
-        <div key={key} className="glass-card p-4">
-          <div className="text-2xl font-bold text-[var(--color-text-primary)]">
-            {value}
+    <section aria-label={t("summaryLabel")} className="bc-stats">
+      {cells
+        .filter(([, , show]) => show)
+        .map(([key, value]) => (
+          <div key={key} className="min-w-[44%] flex-1 px-5 py-4 sm:min-w-[140px]">
+            <div className="font-display tabular text-[40px] font-extrabold leading-none text-[var(--color-text-primary)]">
+              {value}
+            </div>
+            <div className="bc-label mt-2">{t(key)}</div>
           </div>
-          <div className="mt-1 text-xs uppercase tracking-wider text-[var(--color-text-muted)]">
-            {t(key)}
-          </div>
-        </div>
-      ))}
+        ))}
     </section>
   );
 }
 
-async function RemovedAugmentsTable({
+async function PatchHistory({ patches, locale }: { patches: PatchNote[]; locale: string }) {
+  const t = await getTranslations("patchNotes");
+  if (!patches.length) return null;
+
+  return (
+    <section aria-labelledby="patch-history" className="bc-card">
+      <h2 id="patch-history" className="bc-label border-b border-[var(--color-border-default)] px-5 py-4 text-[13px]">
+        {t("historyTitle")}
+      </h2>
+      <ul>
+        {patches.map((patch) => {
+          const state = patchChangeState(patch);
+          return (
+            <li key={patch.version} className="bc-row last:border-b-0">
+              <Link
+                href={patchDetailRoute(patch.version)}
+                className="group flex items-center justify-between gap-3 px-5 py-3.5 hover:bg-[var(--color-bg-card-hover)]"
+              >
+                <span>
+                  <span className="bc-name text-[17px] group-hover:text-[var(--color-neon-primary)]">
+                    {t("patchLabel", { patch: patch.version })}
+                  </span>
+                  {patch.released ? (
+                    <span className="mt-1 block text-[12.5px] text-[var(--color-text-muted)]">
+                      {formatPatchDate(patch.released, locale)}
+                    </span>
+                  ) : null}
+                </span>
+                <span className="font-display tabular text-right text-[14px] font-bold text-[var(--color-text-secondary)]">
+                  {state === "changes"
+                    ? t("historyChanges", { count: patch.summary?.totalChanges ?? 0 })
+                    : state === "no-changes"
+                      ? t("historyNoChanges")
+                      : t("historyUnmeasured")}
+                </span>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
+async function RemovedAugments({
   augments,
   locale,
+  entities,
 }: {
   augments: RemovedPatchAugment[];
   locale: string;
+  entities: PatchEntityIndex | null;
 }) {
   const t = await getTranslations("patchNotes");
   if (!augments.length) return null;
 
   return (
-    <section className="glass-card overflow-hidden">
-      <header className="border-b border-[var(--color-border)] px-5 py-4">
-        <h2 className="text-lg font-semibold text-[var(--color-text-primary)]">
-          {t("removedTitle")}
-        </h2>
-        <p className="mt-1 text-sm text-[var(--color-text-muted)]">
-          {t("removedSubtitle", { count: augments.length })}
-        </p>
-      </header>
-      <div className="overflow-x-auto">
-        <table className="min-w-full text-left text-sm">
-          <thead className="bg-[var(--color-bg-card)]/60 text-xs uppercase tracking-wider text-[var(--color-text-muted)]">
-            <tr>
-              <th className="px-5 py-3 font-medium">{t("removedName")}</th>
-              <th className="px-5 py-3 font-medium">{t("removedRarity")}</th>
-              <th className="px-5 py-3 font-medium">{t("removedStatus")}</th>
-              <th className="px-5 py-3 font-medium">{t("removedVersion")}</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-[var(--color-border)]">
-            {augments.slice(0, 64).map((augment) => (
-              <tr key={augment.slug} className="hover:bg-[var(--color-bg-card)]/35">
-                <td className="px-5 py-3">
-                  <Link
-                    href={`/augments/${augment.slug}`}
-                    className="font-medium text-[var(--color-text-primary)] hover:text-[var(--color-accent)]"
-                  >
-                    {localizedAugmentName(augment, locale)}
-                  </Link>
-                </td>
-                <td className="px-5 py-3 capitalize text-[var(--color-text-secondary)]">
-                  {augment.rarity}
-                </td>
-                <td
-                  className={
-                    augment.availability?.status === "disabled"
-                      ? "px-5 py-3 text-amber-300/90"
-                      : "px-5 py-3 text-[var(--color-text-secondary)]"
-                  }
+    <details className="group bc-card">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 [&::-webkit-details-marker]:hidden">
+        <span>
+          <span className="font-display block text-[18px] font-bold uppercase tracking-[.03em] text-[var(--color-text-primary)]">
+            {t("removedTitle")}
+          </span>
+          <span className="mt-1 block text-[13px] text-[var(--color-text-muted)]">
+            {t("removedSubtitle", { count: augments.length })}
+          </span>
+        </span>
+        <span aria-hidden="true" className="font-display text-[20px] text-[var(--color-text-muted)] transition-transform group-open:rotate-45">
+          +
+        </span>
+      </summary>
+      <ul className="grid border-t border-[var(--color-border-default)] sm:grid-cols-2">
+        {augments.slice(0, 64).map((augment) => {
+          const info = lookupPatchEntity(entities, { type: "augment", slug: augment.slug });
+          const name = patchEntityName(info ?? augment, undefined, augment.name, locale);
+          const status = augment.availability?.status ?? "unknown";
+          return (
+            <li key={augment.slug} className="bc-row flex items-center gap-3 px-5 py-2.5">
+              <PatchEntityIcon
+                type="augment"
+                info={info ?? { name: augment.name, icon: augment.icon, rarity: augment.rarity }}
+                name={name}
+                rarityLabel={t(`hotfix.rarities.${(["silver", "gold", "prismatic"].includes(augment.rarity) ? augment.rarity : "silver") as "silver"}`)}
+                retired
+                size={28}
+              />
+              <span className="min-w-0">
+                <Link
+                  href={`/augments/${augment.slug}`}
+                  className="block truncate text-[14px] font-medium text-[var(--color-text-primary)] hover:text-[var(--color-neon-primary)]"
                 >
-                  {t(`availability_${augment.availability?.status ?? "unknown"}` as never)}
-                </td>
-                <td className="px-5 py-3 text-[var(--color-text-muted)]">
+                  {name}
+                </Link>
+                <span
+                  className={`block text-[12px] ${
+                    status === "disabled" ? "text-[var(--color-wr-mid)]" : "text-[var(--color-text-muted)]"
+                  }`}
+                >
+                  {t(`availability_${status}` as never)}
                   {/* Only an observed transition carries a date. */}
-                  {augment.flags?.lifecycle_patch ?? t("removedVersionUnknown")}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </section>
+                  {augment.flags?.lifecycle_patch ? ` · ${augment.flags.lifecycle_patch}` : ""}
+                </span>
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+    </details>
   );
-}
-
-function localizedAugmentName(augment: RemovedPatchAugment, locale: string): string {
-  if (locale === "zh-TW") return augment.name_zh_TW || augment.name;
-  if (locale === "zh-CN") return augment.name_zh_CN || augment.name;
-  if (locale === "ja") return augment.name_ja || augment.name;
-  if (locale === "ko") return augment.name_ko || augment.name;
-  return augment.name;
-}
-
-export function kindCount(patch: PatchNote, kind: ChangeKind): number {
-  return patch.summary?.byKind[kind] ?? 0;
 }

@@ -5,6 +5,8 @@ import { Link } from "@/i18n/navigation";
 import { routing, type Locale } from "@/i18n/routing";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { PatchCard } from "@/components/patch-notes/PatchCard";
+import { formatPatchDate } from "@/lib/patch-notes/chrome";
+import { loadPatchEntityIndex } from "@/lib/patch-notes/load-entity-index";
 import { readPatchNotesFile } from "@/lib/data/read-public-file";
 import {
   buildPatchDetailStaticParams,
@@ -73,9 +75,10 @@ export default async function PatchDetailPage({
 }) {
   const { locale, patch } = await params;
   setRequestLocale(locale);
-  const [t, data] = await Promise.all([
+  const [t, data, entities] = await Promise.all([
     getTranslations("patchNotes"),
     loadPatchNotes(),
+    loadPatchEntityIndex(),
   ]);
   const note = findPatchByVersion(data, decodeURIComponent(patch));
   if (!note) notFound();
@@ -96,32 +99,29 @@ export default async function PatchDetailPage({
     patchLabel: (patchVersion) => t("patchLabel", { patch: patchVersion }),
   });
 
+  const released = formatPatchDate(note.publishedAt || note.released, locale);
+
   return (
-    <div className="py-8">
+    <div className="pb-16 pt-10">
       <JsonLd data={jsonLd} />
-      <div className="mb-5">
-        <Link
-          href="/patch-notes"
-          className="text-sm font-medium text-[var(--color-text-muted)] hover:text-[var(--color-accent)]"
-        >
-          {"<- "}
-          {t("title")}
-        </Link>
-      </div>
-      <header className="mb-8">
-        <h1 className="text-3xl font-bold">
-          {t("patchLabel", { patch: note.version })}
-        </h1>
-        <p className="mt-1 text-[var(--color-text-secondary)]">
-          {note.title || t("subtitle")}
-        </p>
+      <header className="mb-9 grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+        <div className="min-w-0">
+          <Link href="/patch-notes" className="bc-kicker hover:text-[var(--color-text-primary)]">
+            ← {t("title")}
+          </Link>
+          <h1 className="bc-h1">{t("patchLabel", { patch: note.version })}</h1>
+          <p className="bc-lead mt-4 max-w-[620px]">
+            {released ? t("releasedOn", { date: released }) : note.title || t("subtitle")}
+            {note.version === data.patch ? ` · ${t("currentBadge")}` : ""}
+          </p>
+        </div>
+        {note.sourceUrl ? (
+          <a href={note.sourceUrl} target="_blank" rel="noreferrer" className="bc-btn bc-btn-ghost">
+            {t("viewRiotSource")} ↗
+          </a>
+        ) : null}
       </header>
-      <PatchCard
-        patch={note}
-        locale={locale}
-        isCurrent={note.version === data.patch}
-        linkTitle={false}
-      />
+      <PatchCard patch={note} locale={locale} entities={entities} linkTitle={false} />
     </div>
   );
 }
