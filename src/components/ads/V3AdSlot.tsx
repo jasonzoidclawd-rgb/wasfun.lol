@@ -12,6 +12,7 @@ import { AdSlot } from "./AdSlot";
  */
 export function V3AdSlot({ slot }: { slot: string }) {
   const pathname = usePathname();
-  if (!v3AdsEnabled() || /^\/pick(\/|$)/.test(pathname)) return null;
+  // A placement with no AdSense configuration is empty inventory, not 100px of blank UI.
+  if (!v3AdsEnabled() || process.env.NEXT_PUBLIC_ADS_ENABLED !== "true" || !process.env.NEXT_PUBLIC_ADSENSE_CLIENT || /^\/pick(\/|$)/.test(pathname)) return null;
   return <AdSlot slot={slot} />;
 }
