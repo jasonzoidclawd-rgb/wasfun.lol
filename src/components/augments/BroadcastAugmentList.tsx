@@ -270,8 +270,8 @@ export function BroadcastAugmentList({
                   <div className="flex min-w-0 flex-[1_1_360px] flex-col gap-4">
                     {statsOn && !retired && (r.wrDay != null || r.prDay != null) && (
                       <div className="flex flex-wrap gap-x-5 gap-y-1 text-[12px] text-[var(--color-text-secondary)] sm:hidden">
-                        <span>{tb("wr")} {tb("day")}: <Delta value={r.wrDay} /></span>
-                        <span>{tb("pr")} {tb("day")}: <Delta value={r.prDay} /></span>
+                        {r.wrDay != null && <span>{tb("wr")} {tb("day")}: <Delta value={r.wrDay} /></span>}
+                        {r.prDay != null && <span>{tb("pr")} {tb("day")}: <Delta value={r.prDay} /></span>}
                       </div>
                     )}
                     {r.desc && <p className="text-[15.5px] leading-[1.55] text-[#dcd8e4]">{r.desc}</p>}
