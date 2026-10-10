@@ -534,6 +534,15 @@ fn set_dock_visible(visible: bool) {
 /// Toggle mouse event pass-through on the overlay window
 #[tauri::command]
 fn set_click_through(app: tauri::AppHandle, ignore: bool) {
+    // Windows and Linux: without this the full-screen overlay swallows every
+    // click meant for the game or desktop underneath it.
+    #[cfg(not(target_os = "macos"))]
+    {
+        use tauri::Manager;
+        if let Some(window) = app.get_webview_window("overlay") {
+            let _ = window.set_ignore_cursor_events(ignore);
+        }
+    }
     #[cfg(target_os = "macos")]
     {
         use tauri::Manager;
@@ -665,7 +674,11 @@ pub fn run() {
 
                 let mut tray_builder = TrayIconBuilder::new()
                     .menu(&menu)
-                    .tooltip("wasfun.lol\n⌘Q disabled — right-click to exit\nOr ⌘⌥⎋ → Force Quit")
+                    .tooltip(if cfg!(target_os = "macos") {
+                        "wasfun.lol\n⌘Q disabled — right-click to exit\nOr ⌘⌥⎋ → Force Quit"
+                    } else {
+                        "wasfun.lol\nRight-click to open or exit"
+                    })
                     .on_menu_event(|app, event| {
                         windows::handle_tray_menu_event(app, event.id.as_ref());
                     });
