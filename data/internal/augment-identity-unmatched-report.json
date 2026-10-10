@@ -3,7 +3,7 @@
   "counts": {
     "cdragon": 0,
     "internal_augments": 19,
-    "wiki": 19,
+    "wiki": 18,
     "arammayhem_win_rate": 0
   },
   "sources": {
@@ -389,19 +389,6 @@
             "field": "name",
             "value": "From Downtown",
             "token": "fromdowntown"
-          }
-        ],
-        "hasWikiDescription": true
-      },
-      {
-        "sourceKey": "Buffing, <healing>healing</healing>, or <shield>Shielding</shield> your ally deals <trueDamage>@Damage@ true damage</trueDamage> and <status>Slows enemies surrounding them</status> by @SlowAmount*-100@% for 2 seconds (@ProcCooldown@ seconds Cooldown).<br><br>Damage Dealt: @f2@",
-        "name": "Buffing, <healing>healing</healing>, or <shield>Shielding</shield> your ally deals <trueDamage>@Damage@ true damage</trueDamage> and <status>Slows enemies surrounding them</status> by @SlowAmount*-100@% for 2 seconds (@ProcCooldown@ seconds Cooldown).<br><br>Damage Dealt: @f2@",
-        "status": "unmatched",
-        "tokens": [
-          {
-            "field": "name",
-            "value": "Buffing, <healing>healing</healing>, or <shield>Shielding</shield> your ally deals <trueDamage>@Damage@ true damage</trueDamage> and <status>Slows enemies surrounding them</status> by @SlowAmount*-100@% for 2 seconds (@ProcCooldown@ seconds Cooldown).<br><br>Damage Dealt: @f2@",
-            "token": "buffinghealinghealinghealingorshieldshieldingshieldyourallydealstruedamagedamagetruedamagetruedamageandstatusslowsenemiessurroundingthemstatusbyslowamount100for2secondsproccooldownsecondscooldownbrbrdamagedealtf2"
           }
         ],
         "hasWikiDescription": true

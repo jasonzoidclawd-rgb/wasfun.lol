@@ -1,6 +1,6 @@
 {
   "patch": "26.20",
-  "scraped_at": "2026-10-10T17:13:26.651662+00:00",
+  "scraped_at": "2026-10-10T18:23:13.034922+00:00",
   "schemaVersion": "augment-truth-step5",
   "sources": {
     "definition": "data/internal/augment-base-catalog.json",
@@ -28,7 +28,7 @@
       "displayName": "Tank Engine",
       "rarity": "gold",
       "cdragonRarity": "gold",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/tank_engine_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/tank_engine_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/tank_engine_large.png",
         "small": "assets/ux/cherry/augments/icons/tank_engine_small.png",
@@ -112,7 +112,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 60.08,
       "kit_tags": [
         "tank"
@@ -147,7 +147,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -267,7 +267,7 @@
       "displayName": "Steel Your Heart",
       "rarity": "gold",
       "cdragonRarity": "gold",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/quest_steelyourheart_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/quest_steelyourheart_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/quest_steelyourheart_large.png",
         "small": "assets/ux/cherry/augments/icons/quest_steelyourheart_small.png",
@@ -349,7 +349,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 59.53,
       "kit_tags": [
         "tank"
@@ -383,7 +383,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -502,7 +502,7 @@
       "displayName": "Heavy Hitter",
       "rarity": "silver",
       "cdragonRarity": "silver",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/heavyhitter_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/heavyhitter_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/heavyhitter_large.png",
         "small": "assets/ux/cherry/augments/icons/heavyhitter_small.png",
@@ -586,7 +586,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 57.96,
       "kit_tags": [
         "attack",
@@ -620,7 +620,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -781,7 +781,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 57.12,
       "kit_tags": [
         "attack",
@@ -817,7 +817,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -938,7 +938,7 @@
       "displayName": "Draw Your Sword",
       "rarity": "prismatic",
       "cdragonRarity": "prismatic",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/drawyoursword_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/drawyoursword_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/drawyoursword_large.png",
         "small": "assets/ux/cherry/augments/icons/drawyoursword_small.png",
@@ -1077,7 +1077,7 @@
         "This augment is only available for ranged champions.",
         "This augment is not offered if the champion has built Runaan's Hurricane."
       ],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 61.06,
       "kit_tags": [
         "attack",
@@ -1116,7 +1116,7 @@
             ],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": "live"
@@ -1280,7 +1280,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [
         "haste"
@@ -1315,7 +1315,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -1558,7 +1558,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 56.32,
       "kit_tags": [
         "attack",
@@ -1595,7 +1595,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -1715,7 +1715,7 @@
       "displayName": "Phenomenal Evil",
       "rarity": "gold",
       "cdragonRarity": "gold",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/phenomenalevil_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/phenomenalevil_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/phenomenalevil_large.png",
         "small": "assets/ux/cherry/augments/icons/phenomenalevil_small.png",
@@ -1824,7 +1824,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 58.35,
       "kit_tags": [
         "ability"
@@ -1859,7 +1859,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -2024,7 +2024,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [
         "dot",
@@ -2060,7 +2060,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": "live"
@@ -2227,7 +2227,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [
         "ability",
@@ -2263,7 +2263,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -2384,7 +2384,7 @@
       "displayName": "Goliath",
       "rarity": "prismatic",
       "cdragonRarity": "prismatic",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/goliath_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/goliath_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/goliath_large.png",
         "small": "assets/ux/cherry/augments/icons/goliath_small.png",
@@ -2484,7 +2484,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 57.46,
       "kit_tags": [
         "tank"
@@ -2517,7 +2517,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -2678,7 +2678,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [
         "dot"
@@ -2711,7 +2711,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": "live"
@@ -2830,7 +2830,7 @@
       "displayName": "Magic Missile",
       "rarity": "gold",
       "cdragonRarity": "gold",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/magicmissile_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/magicmissile_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/magicmissile_large.png",
         "small": "assets/ux/cherry/augments/icons/magicmissile_small.png",
@@ -2948,7 +2948,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 54.49,
       "kit_tags": [
         "ability",
@@ -2984,7 +2984,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -3104,7 +3104,7 @@
       "displayName": "Eureka",
       "rarity": "prismatic",
       "cdragonRarity": "prismatic",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/eureka_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/eureka_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/eureka_large.png",
         "small": "assets/ux/cherry/augments/icons/eureka_small.png",
@@ -3178,7 +3178,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 58.25,
       "kit_tags": [
         "ability",
@@ -3212,7 +3212,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -3328,7 +3328,7 @@
       "displayName": "Dual Wield",
       "rarity": "prismatic",
       "cdragonRarity": "prismatic",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/dualwield_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/dualwield_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/dualwield_large.png",
         "small": "assets/ux/cherry/augments/icons/dualwield_small.png",
@@ -3439,7 +3439,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 56.4,
       "kit_tags": [
         "attack",
@@ -3474,7 +3474,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -3592,7 +3592,7 @@
       "displayName": "Infernal Conduit",
       "rarity": "prismatic",
       "cdragonRarity": "prismatic",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/infernalconduit_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/infernalconduit_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/infernalconduit_large.png",
         "small": "assets/ux/cherry/augments/icons/infernalconduit_small.png",
@@ -3721,7 +3721,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 57.38,
       "kit_tags": [
         "ability",
@@ -3757,7 +3757,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -3922,7 +3922,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 55.97,
       "kit_tags": [
         "dot"
@@ -3957,7 +3957,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -4077,7 +4077,7 @@
       "displayName": "Goredrink",
       "rarity": "silver",
       "cdragonRarity": "silver",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/goredrink_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/goredrink_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/goredrink_large.png",
         "small": "assets/ux/cherry/augments/icons/goredrink_small.png",
@@ -4141,7 +4141,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 55.99,
       "kit_tags": [
         "heal_shield"
@@ -4174,7 +4174,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -4290,7 +4290,7 @@
       "displayName": "Deft",
       "rarity": "silver",
       "cdragonRarity": "silver",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/deft_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/deft_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/deft_large.png",
         "small": "assets/ux/cherry/augments/icons/deft_small.png",
@@ -4354,7 +4354,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 55.59,
       "kit_tags": [
         "attack"
@@ -4387,7 +4387,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -4503,7 +4503,7 @@
       "displayName": "Giant Slayer",
       "rarity": "prismatic",
       "cdragonRarity": "prismatic",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/giantslayer_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/giantslayer_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/giantslayer_large.png",
         "small": "assets/ux/cherry/augments/icons/giantslayer_small.png",
@@ -4612,7 +4612,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 56.52,
       "kit_tags": [
         "attack",
@@ -4648,7 +4648,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -4768,7 +4768,7 @@
       "displayName": "Blunt Force",
       "rarity": "silver",
       "cdragonRarity": "silver",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/bluntforce_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/bluntforce_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/bluntforce_large.png",
         "small": "assets/ux/cherry/augments/icons/bluntforce_small.png",
@@ -4832,7 +4832,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 58.39,
       "kit_tags": [
         "attack"
@@ -4865,7 +4865,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -4981,7 +4981,7 @@
       "displayName": "Transmute: Prismatic",
       "rarity": "gold",
       "cdragonRarity": "gold",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/transmuteprismatic_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/transmuteprismatic_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/transmuteprismatic_large.png",
         "small": "assets/ux/cherry/augments/icons/transmuteprismatic_small.png",
@@ -5036,7 +5036,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 65.38,
       "kit_tags": [],
       "flags": {
@@ -5067,7 +5067,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -5183,7 +5183,7 @@
       "displayName": "Ethereal Weapon",
       "rarity": "gold",
       "cdragonRarity": "gold",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/etherealweapon_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/etherealweapon_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/etherealweapon_large.png",
         "small": "assets/ux/cherry/augments/icons/etherealweapon_small.png",
@@ -5256,7 +5256,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 58.1,
       "kit_tags": [
         "ability",
@@ -5292,7 +5292,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -5412,7 +5412,7 @@
       "displayName": "Celestial Body",
       "rarity": "gold",
       "cdragonRarity": "gold",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/celestialbody_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/celestialbody_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/celestialbody_large.png",
         "small": "assets/ux/cherry/augments/icons/celestialbody_small.png",
@@ -5485,7 +5485,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 54.64,
       "kit_tags": [
         "tank"
@@ -5518,7 +5518,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -5679,7 +5679,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 55.29,
       "kit_tags": [
         "attack"
@@ -5712,7 +5712,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -5828,7 +5828,7 @@
       "displayName": "Stackosaurus Rex",
       "rarity": "silver",
       "cdragonRarity": "silver",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/stackosaurusrex_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/stackosaurusrex_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/stackosaurusrex_large.png",
         "small": "assets/ux/cherry/augments/icons/stackosaurusrex_small.png",
@@ -5892,7 +5892,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 56.29,
       "kit_tags": [],
       "flags": {
@@ -5923,7 +5923,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": "live"
@@ -6085,7 +6085,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [
         "ability",
@@ -6122,7 +6122,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -6287,7 +6287,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 53.33,
       "kit_tags": [
         "heal_shield"
@@ -6322,7 +6322,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": "live"
@@ -6443,7 +6443,7 @@
       "displayName": "Ocean Soul",
       "rarity": "silver",
       "cdragonRarity": "silver",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/oceansoul_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/oceansoul_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/oceansoul_large.png",
         "small": "assets/ux/cherry/augments/icons/oceansoul_small.png",
@@ -6498,7 +6498,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 53.58,
       "kit_tags": [
         "heal_shield"
@@ -6532,7 +6532,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -6650,7 +6650,7 @@
       "displayName": "ADAPt",
       "rarity": "silver",
       "cdragonRarity": "silver",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/adapt_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/adapt_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/adapt_large.png",
         "small": "assets/ux/cherry/augments/icons/adapt_small.png",
@@ -6742,7 +6742,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 55.85,
       "kit_tags": [
         "attack",
@@ -6776,7 +6776,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -6892,7 +6892,7 @@
       "displayName": "Back To Basics",
       "rarity": "prismatic",
       "cdragonRarity": "prismatic",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/backtobasics_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/backtobasics_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/backtobasics_large.png",
         "small": "assets/ux/cherry/augments/icons/backtobasics_small.png",
@@ -7001,7 +7001,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 57.9,
       "kit_tags": [
         "ability",
@@ -7036,7 +7036,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -7197,7 +7197,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 53.76,
       "kit_tags": [
         "heal_shield",
@@ -7231,7 +7231,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -7392,7 +7392,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 52.44,
       "kit_tags": [],
       "flags": {
@@ -7425,7 +7425,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": "live"
@@ -7591,7 +7591,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 55.25,
       "kit_tags": [
         "heal_shield",
@@ -7627,7 +7627,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": "live"
@@ -7749,7 +7749,7 @@
       "displayName": "Mystic Punch",
       "rarity": "prismatic",
       "cdragonRarity": "prismatic",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/mysticpunch_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/mysticpunch_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/mysticpunch_large.png",
         "small": "assets/ux/cherry/augments/icons/mysticpunch_small.png",
@@ -7822,7 +7822,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 55.5,
       "kit_tags": [
         "attack",
@@ -7856,7 +7856,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -8152,7 +8152,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 53.62,
       "kit_tags": [],
       "flags": {
@@ -8185,7 +8185,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -8305,7 +8305,7 @@
       "displayName": "Shadow Runner",
       "rarity": "silver",
       "cdragonRarity": "silver",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/shadowrunner_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/shadowrunner_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/shadowrunner_large.png",
         "small": "assets/ux/cherry/augments/icons/shadowrunner_small.png",
@@ -8378,7 +8378,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 55.11,
       "kit_tags": [
         "movement"
@@ -8413,7 +8413,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -8533,7 +8533,7 @@
       "displayName": "Ice Cold",
       "rarity": "silver",
       "cdragonRarity": "silver",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/icecold_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/icecold_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/icecold_large.png",
         "small": "assets/ux/cherry/augments/icons/icecold_small.png",
@@ -8597,7 +8597,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 53.12,
       "kit_tags": [
         "cc"
@@ -8631,7 +8631,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -8794,7 +8794,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [
         "ability",
@@ -8829,7 +8829,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -8947,7 +8947,7 @@
       "displayName": "Slap Around",
       "rarity": "silver",
       "cdragonRarity": "silver",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/slaparound_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/slaparound_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/slaparound_large.png",
         "small": "assets/ux/cherry/augments/icons/slaparound_small.png",
@@ -9020,7 +9020,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 52.13,
       "kit_tags": [
         "attack",
@@ -9057,7 +9057,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -9177,7 +9177,7 @@
       "displayName": "Wooglet's Witchcap",
       "rarity": "prismatic",
       "cdragonRarity": "prismatic",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/quest_woogletswitchcap_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/quest_woogletswitchcap_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/quest_woogletswitchcap_large.png",
         "small": "assets/ux/cherry/augments/icons/quest_woogletswitchcap_small.png",
@@ -9232,7 +9232,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 55.08,
       "kit_tags": [],
       "flags": {
@@ -9263,7 +9263,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -9380,7 +9380,7 @@
       "displayName": "Witchful Thinking",
       "rarity": "silver",
       "cdragonRarity": "silver",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/witchfulthinking_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/witchfulthinking_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/witchfulthinking_large.png",
         "small": "assets/ux/cherry/augments/icons/witchfulthinking_small.png",
@@ -9444,7 +9444,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 52.68,
       "kit_tags": [
         "ability"
@@ -9477,7 +9477,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -9593,7 +9593,7 @@
       "displayName": "Skilled Sniper",
       "rarity": "gold",
       "cdragonRarity": "gold",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/skilledsniper_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/skilledsniper_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/skilledsniper_large.png",
         "small": "assets/ux/cherry/augments/icons/skilledsniper_small.png",
@@ -9675,7 +9675,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 53.08,
       "kit_tags": [
         "ability",
@@ -9711,7 +9711,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -9907,7 +9907,7 @@
       "displayName": "Fan The Hammer",
       "rarity": "prismatic",
       "cdragonRarity": "prismatic",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/fanthehammer_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/fanthehammer_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/fanthehammer_large.png",
         "small": "assets/ux/cherry/augments/icons/fanthehammer_small.png",
@@ -10024,7 +10024,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 52.5,
       "kit_tags": [
         "attack",
@@ -10061,7 +10061,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -10226,7 +10226,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [
         "heal_shield",
@@ -10263,7 +10263,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -10383,7 +10383,7 @@
       "displayName": "Mind to Matter",
       "rarity": "silver",
       "cdragonRarity": "silver",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/mindtomatter_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/mindtomatter_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/mindtomatter_large.png",
         "small": "assets/ux/cherry/augments/icons/mindtomatter_small.png",
@@ -10470,7 +10470,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 53.02,
       "kit_tags": [
         "tank",
@@ -10504,7 +10504,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -10620,7 +10620,7 @@
       "displayName": "Tap Dancer",
       "rarity": "prismatic",
       "cdragonRarity": "prismatic",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/tapdancer_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/tapdancer_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/tapdancer_large.png",
         "small": "assets/ux/cherry/augments/icons/tapdancer_small.png",
@@ -10705,7 +10705,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 52.06,
       "kit_tags": [
         "attack",
@@ -10742,7 +10742,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -10907,7 +10907,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [
         "haste",
@@ -10943,7 +10943,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -11108,7 +11108,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [
         "ability",
@@ -11144,7 +11144,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": "live"
@@ -11311,7 +11311,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [
         "tank",
@@ -11347,7 +11347,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -11467,7 +11467,7 @@
       "displayName": "escAPADe",
       "rarity": "silver",
       "cdragonRarity": "silver",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/escapade_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/escapade_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/escapade_large.png",
         "small": "assets/ux/cherry/augments/icons/escapade_small.png",
@@ -11560,7 +11560,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 53.4,
       "kit_tags": [
         "attack",
@@ -11594,7 +11594,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -11710,7 +11710,7 @@
       "displayName": "Mad Scientist",
       "rarity": "prismatic",
       "cdragonRarity": "prismatic",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/madscientist_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/madscientist_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/madscientist_large.png",
         "small": "assets/ux/cherry/augments/icons/madscientist_small.png",
@@ -11819,7 +11819,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 57.75,
       "kit_tags": [
         "attack",
@@ -11857,7 +11857,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -11977,7 +11977,7 @@
       "displayName": "Light 'Em Up!",
       "rarity": "silver",
       "cdragonRarity": "silver",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/lightemup_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/lightemup_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/lightemup_large.png",
         "small": "assets/ux/cherry/augments/icons/lightemup_small.png",
@@ -12099,7 +12099,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 50.25,
       "kit_tags": [
         "attack",
@@ -12136,7 +12136,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -12301,7 +12301,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 52.78,
       "kit_tags": [
         "ability",
@@ -12336,7 +12336,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": "live"
@@ -12500,7 +12500,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [
         "attack"
@@ -12535,7 +12535,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": "live"
@@ -12657,7 +12657,7 @@
       "displayName": "With Haste",
       "rarity": "gold",
       "cdragonRarity": "gold",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/withhaste_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/withhaste_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/withhaste_large.png",
         "small": "assets/ux/cherry/augments/icons/withhaste_small.png",
@@ -12732,7 +12732,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 52.98,
       "kit_tags": [
         "movement",
@@ -12766,7 +12766,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -12882,7 +12882,7 @@
       "displayName": "Scopiest Weapons",
       "rarity": "prismatic",
       "cdragonRarity": "prismatic",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/scopiestweapons_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/scopiestweapons_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/scopiestweapons_large.png",
         "small": "assets/ux/cherry/augments/icons/scopiestweapons_small.png",
@@ -12971,7 +12971,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 52.77,
       "kit_tags": [
         "attack"
@@ -13004,7 +13004,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -13165,7 +13165,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [],
       "flags": {
@@ -13198,7 +13198,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -13454,7 +13454,7 @@
       "displayName": "Outlaw's Grit",
       "rarity": "gold",
       "cdragonRarity": "gold",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/outlawsgrit_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/outlawsgrit_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/outlawsgrit_large.png",
         "small": "assets/ux/cherry/augments/icons/outlawsgrit_small.png",
@@ -13564,7 +13564,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 53.83,
       "kit_tags": [
         "tank",
@@ -13600,7 +13600,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -13765,7 +13765,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 51.08,
       "kit_tags": [
         "attack"
@@ -13798,7 +13798,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -13959,7 +13959,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [
         "movement",
@@ -13994,7 +13994,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -14157,7 +14157,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [
         "tank",
@@ -14193,7 +14193,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -14313,7 +14313,7 @@
       "displayName": "Homeguard",
       "rarity": "silver",
       "cdragonRarity": "silver",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/homeguard_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/homeguard_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/homeguard_large.png",
         "small": "assets/ux/cherry/augments/icons/homeguard_small.png",
@@ -14386,7 +14386,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 55.73,
       "kit_tags": [
         "movement"
@@ -14419,7 +14419,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -14535,7 +14535,7 @@
       "displayName": "Marksmage",
       "rarity": "gold",
       "cdragonRarity": "gold",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/marksmage_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/marksmage_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/marksmage_large.png",
         "small": "assets/ux/cherry/augments/icons/marksmage_small.png",
@@ -14609,7 +14609,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 52.98,
       "kit_tags": [
         "attack",
@@ -14644,7 +14644,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -14807,7 +14807,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [
         "ability",
@@ -14844,7 +14844,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -14964,7 +14964,7 @@
       "displayName": "Typhoon",
       "rarity": "silver",
       "cdragonRarity": "silver",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/typhoon_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/typhoon_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/typhoon_large.png",
         "small": "assets/ux/cherry/augments/icons/typhoon_small.png",
@@ -15039,7 +15039,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 50.72,
       "kit_tags": [
         "attack",
@@ -15075,7 +15075,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -15195,7 +15195,7 @@
       "displayName": "Big Brain",
       "rarity": "gold",
       "cdragonRarity": "gold",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/bigbrain_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/bigbrain_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/bigbrain_large.png",
         "small": "assets/ux/cherry/augments/icons/bigbrain_small.png",
@@ -15296,7 +15296,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 52.78,
       "kit_tags": [
         "ability",
@@ -15332,7 +15332,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -15497,7 +15497,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 52.82,
       "kit_tags": [
         "ability",
@@ -15533,7 +15533,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -15733,7 +15733,7 @@
       "displayName": "Recursion",
       "rarity": "gold",
       "cdragonRarity": "gold",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/recursion_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/recursion_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/recursion_large.png",
         "small": "assets/ux/cherry/augments/icons/recursion_small.png",
@@ -15797,7 +15797,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 61.19,
       "kit_tags": [
         "haste"
@@ -15830,7 +15830,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -16087,7 +16087,7 @@
       "displayName": "Stats on Stats!",
       "rarity": "gold",
       "cdragonRarity": "gold",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/statsonstats_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/statsonstats_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/statsonstats_large.png",
         "small": "assets/ux/cherry/augments/icons/statsonstats_small.png",
@@ -16160,7 +16160,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 53.45,
       "kit_tags": [],
       "flags": {
@@ -16191,7 +16191,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -16352,7 +16352,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 56.64,
       "kit_tags": [
         "ability"
@@ -16387,7 +16387,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": "live"
@@ -16553,7 +16553,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 54.1,
       "kit_tags": [
         "ability",
@@ -16589,7 +16589,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -16709,7 +16709,7 @@
       "displayName": "First-Aid Kit",
       "rarity": "silver",
       "cdragonRarity": "silver",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/firstaidkit_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/firstaidkit_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/firstaidkit_large.png",
         "small": "assets/ux/cherry/augments/icons/firstaidkit_small.png",
@@ -16773,7 +16773,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 51.25,
       "kit_tags": [
         "heal_shield"
@@ -16806,7 +16806,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -16967,7 +16967,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [
         "ability",
@@ -17003,7 +17003,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": "live"
@@ -17124,7 +17124,7 @@
       "displayName": "Sonic Boom",
       "rarity": "silver",
       "cdragonRarity": "silver",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/sonicboom_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/sonicboom_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/sonicboom_large.png",
         "small": "assets/ux/cherry/augments/icons/sonicboom_small.png",
@@ -17226,7 +17226,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 51.21,
       "kit_tags": [
         "ability",
@@ -17262,7 +17262,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -17379,7 +17379,7 @@
       "displayName": "Dawnbringer's Resolve",
       "rarity": "gold",
       "cdragonRarity": "gold",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/dawnbringersresolve_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/dawnbringersresolve_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/dawnbringersresolve_large.png",
         "small": "assets/ux/cherry/augments/icons/dawnbringersresolve_small.png",
@@ -17481,7 +17481,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 52.24,
       "kit_tags": [
         "heal_shield",
@@ -17516,7 +17516,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -17679,7 +17679,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [
         "ability",
@@ -17715,7 +17715,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": "live"
@@ -17837,7 +17837,7 @@
       "displayName": "Leg Day",
       "rarity": "silver",
       "cdragonRarity": "silver",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/legday_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/legday_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/legday_large.png",
         "small": "assets/ux/cherry/augments/icons/legday_small.png",
@@ -17910,7 +17910,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 53.67,
       "kit_tags": [
         "movement"
@@ -17943,7 +17943,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -18059,7 +18059,7 @@
       "displayName": "Overflow",
       "rarity": "gold",
       "cdragonRarity": "gold",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/overflow_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/overflow_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/overflow_large.png",
         "small": "assets/ux/cherry/augments/icons/overflow_small.png",
@@ -18169,7 +18169,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 51.76,
       "kit_tags": [
         "ability",
@@ -18203,7 +18203,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -18319,7 +18319,7 @@
       "displayName": "Erosion",
       "rarity": "silver",
       "cdragonRarity": "silver",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/erosion_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/erosion_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/erosion_large.png",
         "small": "assets/ux/cherry/augments/icons/erosion_small.png",
@@ -18426,7 +18426,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 53.39,
       "kit_tags": [
         "ability",
@@ -18460,7 +18460,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -18576,7 +18576,7 @@
       "displayName": "FireFox",
       "rarity": "silver",
       "cdragonRarity": "silver",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/firfox_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/firfox_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/firfox_large.png",
         "small": "assets/ux/cherry/augments/icons/firfox_small.png",
@@ -18778,7 +18778,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 50.34,
       "kit_tags": [
         "ability",
@@ -18814,7 +18814,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -18977,7 +18977,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [
         "attack",
@@ -19012,7 +19012,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -19130,7 +19130,7 @@
       "displayName": "From Beginning To End",
       "rarity": "gold",
       "cdragonRarity": "gold",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/frombeginningtoend_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/frombeginningtoend_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/frombeginningtoend_large.png",
         "small": "assets/ux/cherry/augments/icons/frombeginningtoend_small.png",
@@ -19402,7 +19402,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 57.71,
       "kit_tags": [
         "attack",
@@ -19437,7 +19437,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -19600,7 +19600,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 52.55,
       "kit_tags": [
         "movement",
@@ -19636,7 +19636,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -19801,7 +19801,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 51.88,
       "kit_tags": [
         "ability",
@@ -19837,7 +19837,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -20002,7 +20002,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [],
       "flags": {
@@ -20034,7 +20034,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -20152,7 +20152,7 @@
       "displayName": "Spin To Win",
       "rarity": "silver",
       "cdragonRarity": "silver",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/spintowin_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/spintowin_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/spintowin_large.png",
         "small": "assets/ux/cherry/augments/icons/spintowin_small.png",
@@ -20225,7 +20225,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 54.47,
       "kit_tags": [
         "ability",
@@ -20261,7 +20261,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -20426,7 +20426,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [
         "ability",
@@ -20463,7 +20463,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -20583,7 +20583,7 @@
       "displayName": "Omni Soul",
       "rarity": "prismatic",
       "cdragonRarity": "prismatic",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/omnisoul_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/omnisoul_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/omnisoul_large.png",
         "small": "assets/ux/cherry/augments/icons/omnisoul_small.png",
@@ -20647,7 +20647,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 53.05,
       "kit_tags": [],
       "flags": {
@@ -20678,7 +20678,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -20794,7 +20794,7 @@
       "displayName": "All For You",
       "rarity": "gold",
       "cdragonRarity": "gold",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/allforyou_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/allforyou_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/allforyou_large.png",
         "small": "assets/ux/cherry/augments/icons/allforyou_small.png",
@@ -20858,7 +20858,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 50.35,
       "kit_tags": [
         "heal_shield"
@@ -20891,7 +20891,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -21085,7 +21085,7 @@
       "displayName": "Don't Blink",
       "rarity": "silver",
       "cdragonRarity": "silver",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/dontblink_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/dontblink_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/dontblink_large.png",
         "small": "assets/ux/cherry/augments/icons/dontblink_small.png",
@@ -21149,7 +21149,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 52.37,
       "kit_tags": [
         "attack",
@@ -21184,7 +21184,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -21349,7 +21349,7 @@
       "wikiAvailabilityNotes": [
         "This augment is only available on the Butcher's Bridge map."
       ],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [
         "ability",
@@ -21387,7 +21387,7 @@
             ],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": "live"
@@ -21665,7 +21665,7 @@
       "displayName": "Minionmancer",
       "rarity": "gold",
       "cdragonRarity": "gold",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/minionmancer_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/minionmancer_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/minionmancer_large.png",
         "small": "assets/ux/cherry/augments/icons/minionmancer_small.png",
@@ -21747,7 +21747,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 50.44,
       "kit_tags": [
         "ability"
@@ -21780,7 +21780,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -21941,7 +21941,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [
         "ability",
@@ -21978,7 +21978,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": "live"
@@ -22100,7 +22100,7 @@
       "displayName": "Dashing",
       "rarity": "prismatic",
       "cdragonRarity": "prismatic",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/dashing_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/dashing_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/dashing_large.png",
         "small": "assets/ux/cherry/augments/icons/dashing_small.png",
@@ -22182,7 +22182,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 50.34,
       "kit_tags": [
         "movement",
@@ -22216,7 +22216,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -22332,7 +22332,7 @@
       "displayName": "Transmute: Chaos",
       "rarity": "prismatic",
       "cdragonRarity": "prismatic",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/transmutechaos_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/transmutechaos_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/transmutechaos_large.png",
         "small": "assets/ux/cherry/augments/icons/transmutechaos_small.png",
@@ -22432,7 +22432,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 54.18,
       "kit_tags": [],
       "flags": {
@@ -22463,7 +22463,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -22624,7 +22624,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 51.63,
       "kit_tags": [
         "attack",
@@ -22662,7 +22662,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": "live"
@@ -22784,7 +22784,7 @@
       "displayName": "Bread and Cheese",
       "rarity": "gold",
       "cdragonRarity": "gold",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/breadandcheese_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/breadandcheese_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/breadandcheese_large.png",
         "small": "assets/ux/cherry/augments/icons/breadandcheese_small.png",
@@ -22868,7 +22868,7 @@
         "If a champion acquires all three \"Bread\" augments ( Bread and Butter, Bread and Cheese, Bread and Jam), they gain a buff called Bread Sandwich that grants them 250 ultimate haste and an additional 50 ability haste on each basic ability."
       ],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 51.77,
       "kit_tags": [
         "ability",
@@ -22903,7 +22903,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": true,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -23066,7 +23066,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [
         "attack",
@@ -23104,7 +23104,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -23224,7 +23224,7 @@
       "displayName": "It's Killing Time",
       "rarity": "gold",
       "cdragonRarity": "gold",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/itskillingtime_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/itskillingtime_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/itskillingtime_large.png",
         "small": "assets/ux/cherry/augments/icons/itskillingtime_small.png",
@@ -23324,7 +23324,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 50.03,
       "kit_tags": [
         "ability",
@@ -23360,7 +23360,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -23480,7 +23480,7 @@
       "displayName": "Urf's Champion",
       "rarity": "prismatic",
       "cdragonRarity": "prismatic",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/quest_urfschampion_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/quest_urfschampion_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/quest_urfschampion_large.png",
         "small": "assets/ux/cherry/augments/icons/quest_urfschampion_small.png",
@@ -23553,7 +23553,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 53.63,
       "kit_tags": [],
       "flags": {
@@ -23586,7 +23586,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -23707,7 +23707,7 @@
       "displayName": "Apex Inventor",
       "rarity": "gold",
       "cdragonRarity": "gold",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/apexinventor_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/apexinventor_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/apexinventor_large.png",
         "small": "assets/ux/cherry/augments/icons/apexinventor_small.png",
@@ -23780,7 +23780,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 50.03,
       "kit_tags": [
         "haste"
@@ -23813,7 +23813,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -23974,7 +23974,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 50.65,
       "kit_tags": [
         "ability",
@@ -24011,7 +24011,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -24131,7 +24131,7 @@
       "displayName": "Master of Duality",
       "rarity": "prismatic",
       "cdragonRarity": "prismatic",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/masterofduality_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/masterofduality_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/masterofduality_large.png",
         "small": "assets/ux/cherry/augments/icons/masterofduality_small.png",
@@ -24207,7 +24207,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 50.13,
       "kit_tags": [
         "attack",
@@ -24244,7 +24244,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -24409,7 +24409,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 48.95,
       "kit_tags": [
         "heal_shield",
@@ -24446,7 +24446,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -24566,7 +24566,7 @@
       "displayName": "Courage of the Colossus",
       "rarity": "prismatic",
       "cdragonRarity": "prismatic",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/courageofthecolossus_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/courageofthecolossus_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/courageofthecolossus_large.png",
         "small": "assets/ux/cherry/augments/icons/courageofthecolossus_small.png",
@@ -24688,7 +24688,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 50.54,
       "kit_tags": [
         "tank",
@@ -24722,7 +24722,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -24883,7 +24883,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [],
       "flags": {
@@ -24915,7 +24915,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -25078,7 +25078,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 50.43,
       "kit_tags": [],
       "flags": {
@@ -25111,7 +25111,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": "live"
@@ -25278,7 +25278,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [
         "ability",
@@ -25315,7 +25315,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": "live"
@@ -25481,7 +25481,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [
         "ability",
@@ -25516,7 +25516,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -25679,7 +25679,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [
         "ability",
@@ -25713,7 +25713,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": "live"
@@ -25909,7 +25909,7 @@
       "displayName": "Stats!",
       "rarity": "silver",
       "cdragonRarity": "silver",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/stats_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/stats_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/stats_large.png",
         "small": "assets/ux/cherry/augments/icons/stats_small.png",
@@ -25982,7 +25982,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 49.17,
       "kit_tags": [],
       "flags": {
@@ -26014,7 +26014,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -26132,7 +26132,7 @@
       "displayName": "Bread And Butter",
       "rarity": "gold",
       "cdragonRarity": "gold",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/breadandbutter_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/breadandbutter_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/breadandbutter_large.png",
         "small": "assets/ux/cherry/augments/icons/breadandbutter_small.png",
@@ -26216,7 +26216,7 @@
         "If a champion acquires all three \"Bread\" augments ( Bread and Butter, Bread and Cheese, Bread and Jam), they gain a buff called Bread Sandwich that grants them 250 ultimate haste and an additional 50 ability haste on each basic ability."
       ],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 52.75,
       "kit_tags": [
         "ability",
@@ -26251,7 +26251,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": true,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -26414,7 +26414,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [
         "ability",
@@ -26450,7 +26450,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -26568,7 +26568,7 @@
       "displayName": "Infernal Soul",
       "rarity": "silver",
       "cdragonRarity": "silver",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/infernalsoul_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/infernalsoul_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/infernalsoul_large.png",
         "small": "assets/ux/cherry/augments/icons/infernalsoul_small.png",
@@ -26623,7 +26623,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 50.08,
       "kit_tags": [],
       "flags": {
@@ -26654,7 +26654,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -26815,7 +26815,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [
         "heal_shield",
@@ -26851,7 +26851,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": "live"
@@ -26973,7 +26973,7 @@
       "displayName": "Stats on Stats on Stats!",
       "rarity": "prismatic",
       "cdragonRarity": "prismatic",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/statsonstatsonstats_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/statsonstatsonstats_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/statsonstatsonstats_large.png",
         "small": "assets/ux/cherry/augments/icons/statsonstatsonstats_small.png",
@@ -27046,7 +27046,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 50.97,
       "kit_tags": [],
       "flags": {
@@ -27078,7 +27078,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -27196,7 +27196,7 @@
       "displayName": "Ok Boomerang",
       "rarity": "gold",
       "cdragonRarity": "gold",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/okboomerang_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/okboomerang_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/okboomerang_large.png",
         "small": "assets/ux/cherry/augments/icons/okboomerang_small.png",
@@ -27335,7 +27335,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 50.93,
       "kit_tags": [
         "attack",
@@ -27370,7 +27370,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -27533,7 +27533,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [
         "ability",
@@ -27569,7 +27569,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": "live"
@@ -27690,7 +27690,7 @@
       "displayName": "Circle of Death",
       "rarity": "prismatic",
       "cdragonRarity": "prismatic",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/circleofdeath_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/circleofdeath_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/circleofdeath_large.png",
         "small": "assets/ux/cherry/augments/icons/circleofdeath_small.png",
@@ -27763,7 +27763,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 52.91,
       "kit_tags": [
         "heal_shield",
@@ -27799,7 +27799,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -27919,7 +27919,7 @@
       "displayName": "Bread And Jam",
       "rarity": "gold",
       "cdragonRarity": "gold",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/breadandjam_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/breadandjam_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/breadandjam_large.png",
         "small": "assets/ux/cherry/augments/icons/breadandjam_small.png",
@@ -28003,7 +28003,7 @@
         "If a champion acquires all three \"Bread\" augments ( Bread and Butter, Bread and Cheese, Bread and Jam), they gain a buff called Bread Sandwich that grants them 250 ultimate haste and an additional 50 ability haste on each basic ability."
       ],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 49.95,
       "kit_tags": [
         "ability",
@@ -28038,7 +28038,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": true,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -28156,7 +28156,7 @@
       "displayName": "Thread the Needle",
       "rarity": "gold",
       "cdragonRarity": "gold",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/threadtheneedle_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/threadtheneedle_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/threadtheneedle_large.png",
         "small": "assets/ux/cherry/augments/icons/threadtheneedle_small.png",
@@ -28220,7 +28220,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 52.1,
       "kit_tags": [
         "attack",
@@ -28254,7 +28254,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -28370,7 +28370,7 @@
       "displayName": "Searing Dawn",
       "rarity": "gold",
       "cdragonRarity": "gold",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/searingdawn_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/searingdawn_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/searingdawn_large.png",
         "small": "assets/ux/cherry/augments/icons/searingdawn_small.png",
@@ -28454,7 +28454,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 49.26,
       "kit_tags": [
         "ability",
@@ -28489,7 +28489,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -28652,7 +28652,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [
         "cc",
@@ -28688,7 +28688,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": "live"
@@ -28810,7 +28810,7 @@
       "displayName": "Divine Intervention",
       "rarity": "gold",
       "cdragonRarity": "gold",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/slowactingpainkillers_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/slowactingpainkillers_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/slowactingpainkillers_large.png",
         "small": "assets/ux/cherry/augments/icons/slowactingpainkillers_small.png",
@@ -28928,7 +28928,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 49.21,
       "kit_tags": [
         "ability",
@@ -28964,7 +28964,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -29082,7 +29082,7 @@
       "displayName": "Symphony of War",
       "rarity": "prismatic",
       "cdragonRarity": "prismatic",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/symphonyofwar_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/symphonyofwar_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/symphonyofwar_large.png",
         "small": "assets/ux/cherry/augments/icons/symphonyofwar_small.png",
@@ -29342,7 +29342,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 50.98,
       "kit_tags": [
         "attack",
@@ -29378,7 +29378,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -29496,7 +29496,7 @@
       "displayName": "Ultimate Revolution",
       "rarity": "prismatic",
       "cdragonRarity": "prismatic",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/ultimaterevolution_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/ultimaterevolution_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/ultimaterevolution_large.png",
         "small": "assets/ux/cherry/augments/icons/ultimaterevolution_small.png",
@@ -29551,7 +29551,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 48.82,
       "kit_tags": [
         "ability",
@@ -29586,7 +29586,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -29704,7 +29704,7 @@
       "displayName": "Firebrand",
       "rarity": "gold",
       "cdragonRarity": "gold",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/firebrand_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/firebrand_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/firebrand_large.png",
         "small": "assets/ux/cherry/augments/icons/firebrand_small.png",
@@ -29786,7 +29786,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 50.68,
       "kit_tags": [
         "attack",
@@ -29821,7 +29821,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -29939,7 +29939,7 @@
       "displayName": "Ultimate Unstoppable",
       "rarity": "silver",
       "cdragonRarity": "silver",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/ultimateunstoppable_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/ultimateunstoppable_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/ultimateunstoppable_large.png",
         "small": "assets/ux/cherry/augments/icons/ultimateunstoppable_small.png",
@@ -30012,7 +30012,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 48.28,
       "kit_tags": [
         "ability",
@@ -30046,7 +30046,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -30162,7 +30162,7 @@
       "displayName": "Dive Bomber",
       "rarity": "silver",
       "cdragonRarity": "silver",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/divebomber_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/divebomber_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/divebomber_large.png",
         "small": "assets/ux/cherry/augments/icons/divebomber_small.png",
@@ -30235,7 +30235,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 53.18,
       "kit_tags": [
         "dot"
@@ -30270,7 +30270,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -30390,7 +30390,7 @@
       "displayName": "Mountain Soul",
       "rarity": "silver",
       "cdragonRarity": "silver",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/mountainsoul_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/mountainsoul_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/mountainsoul_large.png",
         "small": "assets/ux/cherry/augments/icons/mountainsoul_small.png",
@@ -30445,7 +30445,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 48.12,
       "kit_tags": [],
       "flags": {
@@ -30476,7 +30476,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -30592,7 +30592,7 @@
       "displayName": "Fey Magic",
       "rarity": "prismatic",
       "cdragonRarity": "prismatic",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/feymagic_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/feymagic_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/feymagic_large.png",
         "small": "assets/ux/cherry/augments/icons/feymagic_small.png",
@@ -30674,7 +30674,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 48.82,
       "kit_tags": [
         "ability",
@@ -30708,7 +30708,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -30869,7 +30869,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [
         "heal_shield"
@@ -30904,7 +30904,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": "live"
@@ -31070,7 +31070,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [
         "heal_shield",
@@ -31105,7 +31105,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -31268,7 +31268,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 48.31,
       "kit_tags": [
         "ability",
@@ -31305,7 +31305,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -31425,7 +31425,7 @@
       "displayName": "Impassable",
       "rarity": "gold",
       "cdragonRarity": "gold",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/impassable_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/impassable_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/impassable_large.png",
         "small": "assets/ux/cherry/augments/icons/impassable_small.png",
@@ -31709,7 +31709,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 48.48,
       "kit_tags": [
         "cc"
@@ -31743,7 +31743,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -31906,7 +31906,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [
         "cc"
@@ -31941,7 +31941,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -32061,7 +32061,7 @@
       "displayName": "Blade Waltz",
       "rarity": "prismatic",
       "cdragonRarity": "prismatic",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/bladewaltz_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/bladewaltz_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/bladewaltz_large.png",
         "small": "assets/ux/cherry/augments/icons/bladewaltz_small.png",
@@ -32210,7 +32210,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 50.17,
       "kit_tags": [
         "attack",
@@ -32248,7 +32248,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": "live"
@@ -32414,7 +32414,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 48.99,
       "kit_tags": [
         "attack",
@@ -32453,7 +32453,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -32618,7 +32618,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [
         "ability"
@@ -32653,7 +32653,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": "live"
@@ -32820,7 +32820,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 49.84,
       "kit_tags": [
         "heal_shield",
@@ -32856,7 +32856,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -33021,7 +33021,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 49.55,
       "kit_tags": [
         "attack",
@@ -33058,7 +33058,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": "live"
@@ -33224,7 +33224,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 47.9,
       "kit_tags": [
         "ability",
@@ -33261,7 +33261,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -33426,7 +33426,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [
         "heal_shield",
@@ -33462,7 +33462,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -33625,7 +33625,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [
         "movement"
@@ -33660,7 +33660,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -33904,7 +33904,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 48.26,
       "kit_tags": [
         "ability",
@@ -33941,7 +33941,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -34106,7 +34106,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [
         "ability"
@@ -34141,7 +34141,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": "live"
@@ -34308,7 +34308,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [
         "ability"
@@ -34343,7 +34343,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": "live"
@@ -34510,7 +34510,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [
         "cc",
@@ -34546,7 +34546,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": "live"
@@ -34712,7 +34712,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [
         "haste",
@@ -34747,7 +34747,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -34910,7 +34910,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 49.31,
       "kit_tags": [
         "attack",
@@ -34947,7 +34947,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -35113,7 +35113,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [
         "ability"
@@ -35148,7 +35148,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": "live"
@@ -35270,7 +35270,7 @@
       "displayName": "Can't Touch This",
       "rarity": "prismatic",
       "cdragonRarity": "prismatic",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/canttouchthis_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/canttouchthis_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/canttouchthis_large.png",
         "small": "assets/ux/cherry/augments/icons/canttouchthis_small.png",
@@ -35343,7 +35343,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 48.37,
       "kit_tags": [
         "ability",
@@ -35377,7 +35377,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -35493,7 +35493,7 @@
       "displayName": "Pandora's Box",
       "rarity": "prismatic",
       "cdragonRarity": "prismatic",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/pandoras_box_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/pandoras_box_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/pandoras_box_large.png",
         "small": "assets/ux/cherry/augments/icons/pandoras_box_small.png",
@@ -35548,7 +35548,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 49.87,
       "kit_tags": [],
       "flags": {
@@ -35579,7 +35579,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -35740,7 +35740,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [
         "movement",
@@ -35776,7 +35776,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": "live"
@@ -35943,7 +35943,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 47.8,
       "kit_tags": [
         "ability",
@@ -35978,7 +35978,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": "live"
@@ -36097,7 +36097,7 @@
       "displayName": "Shrink Ray",
       "rarity": "gold",
       "cdragonRarity": "gold",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/shrinkray_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/shrinkray_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/shrinkray_large.png",
         "small": "assets/ux/cherry/augments/icons/shrinkray_small.png",
@@ -36206,7 +36206,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 48.17,
       "kit_tags": [
         "attack",
@@ -36242,7 +36242,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -36405,7 +36405,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [
         "movement",
@@ -36440,7 +36440,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -36603,7 +36603,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [
         "heal_shield"
@@ -36638,7 +36638,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": "live"
@@ -36805,7 +36805,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [
         "heal_shield",
@@ -36840,7 +36840,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -37003,7 +37003,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 46.78,
       "kit_tags": [
         "ability",
@@ -37039,7 +37039,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": "live"
@@ -37292,7 +37292,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [
         "ability",
@@ -37328,7 +37328,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -37494,7 +37494,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 48.04,
       "kit_tags": [
         "tank"
@@ -37529,7 +37529,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": "live"
@@ -37696,7 +37696,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 46.25,
       "kit_tags": [
         "ability"
@@ -37729,7 +37729,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": "live"
@@ -37891,7 +37891,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [
         "ability",
@@ -37927,7 +37927,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": "live"
@@ -38095,7 +38095,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [
         "movement",
@@ -38130,7 +38130,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": "live"
@@ -38295,7 +38295,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [
         "ability",
@@ -38330,7 +38330,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": "live"
@@ -38492,7 +38492,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [
         "ability",
@@ -38529,7 +38529,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -38695,7 +38695,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": 48.03,
       "kit_tags": [
         "movement"
@@ -38730,7 +38730,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": "live"
@@ -38897,7 +38897,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [
         "attack",
@@ -38933,7 +38933,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -39098,7 +39098,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [
         "ability",
@@ -39134,7 +39134,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": "live"
@@ -39300,7 +39300,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [
         "ability",
@@ -39336,7 +39336,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": "live"
@@ -39503,7 +39503,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [
         "ability",
@@ -39539,7 +39539,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": "live"
@@ -39791,7 +39791,7 @@
       "wikiAvailabilityNotes": [
         "This augment is currently disabled."
       ],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [
         "tank",
@@ -39829,7 +39829,7 @@
             ],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -40153,7 +40153,7 @@
       "displayName": "Buff Buddies",
       "rarity": "silver",
       "cdragonRarity": "silver",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/buffbuddies_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/buffbuddies_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/buffbuddies_large.png",
         "small": "assets/ux/cherry/augments/icons/buffbuddies_small.png",
@@ -40358,7 +40358,7 @@
       "displayName": "Cerberus",
       "rarity": "prismatic",
       "cdragonRarity": "prismatic",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/cerberus_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/cerberus_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/cerberus_large.png",
         "small": "assets/ux/cherry/augments/icons/cerberus_small.png",
@@ -40909,7 +40909,7 @@
       "displayName": "Clown College",
       "rarity": "prismatic",
       "cdragonRarity": "prismatic",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/clowncollege_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/clowncollege_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/clowncollege_large.png",
         "small": "assets/ux/cherry/augments/icons/clowncollege_small.png",
@@ -41098,7 +41098,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [
         "attack",
@@ -41135,7 +41135,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -41498,7 +41498,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [
         "crit",
@@ -41534,7 +41534,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -41654,7 +41654,7 @@
       "displayName": "Critical Healing",
       "rarity": "gold",
       "cdragonRarity": "gold",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/criticalhealing_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/criticalhealing_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/criticalhealing_large.png",
         "small": "assets/ux/cherry/augments/icons/criticalhealing_small.png",
@@ -41771,7 +41771,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [
         "heal_shield",
@@ -41806,7 +41806,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -41969,7 +41969,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [
         "attack",
@@ -42006,7 +42006,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -42171,7 +42171,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [
         "attack",
@@ -42207,7 +42207,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -42327,7 +42327,7 @@
       "displayName": "Demon's Dance",
       "rarity": "gold",
       "cdragonRarity": "gold",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/demonsdance_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/demonsdance_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/demonsdance_large.png",
         "small": "assets/ux/cherry/augments/icons/demonsdance_small.png",
@@ -42718,7 +42718,7 @@
       "wikiAvailabilityNotes": [
         "This augment is currently disabled."
       ],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [
         "attack",
@@ -42758,7 +42758,7 @@
             ],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -42924,7 +42924,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [
         "attack",
@@ -42962,7 +42962,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -43277,7 +43277,7 @@
       "displayName": "Executioner",
       "rarity": "gold",
       "cdragonRarity": "gold",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/executioner_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/executioner_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/executioner_large.png",
         "small": "assets/ux/cherry/augments/icons/executioner_small.png",
@@ -43504,7 +43504,7 @@
       "displayName": "Feel the Burn",
       "rarity": "prismatic",
       "cdragonRarity": "prismatic",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/feeltheburn_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/feeltheburn_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/feeltheburn_large.png",
         "small": "assets/ux/cherry/augments/icons/feeltheburn_small.png",
@@ -44009,7 +44009,7 @@
       "displayName": "Frost Wraith",
       "rarity": "silver",
       "cdragonRarity": "silver",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/frostwraith_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/frostwraith_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/frostwraith_large.png",
         "small": "assets/ux/cherry/augments/icons/frostwraith_small.png",
@@ -44644,7 +44644,7 @@
       "displayName": "Guilty Pleasure",
       "rarity": "silver",
       "cdragonRarity": "silver",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/guiltypleasure_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/guiltypleasure_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/guiltypleasure_large.png",
         "small": "assets/ux/cherry/augments/icons/guiltypleasure_small.png",
@@ -44733,7 +44733,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [
         "heal_shield",
@@ -44768,7 +44768,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -45285,7 +45285,7 @@
       "displayName": "Holy Fire",
       "rarity": "gold",
       "cdragonRarity": "gold",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/holyfire_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/holyfire_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/holyfire_large.png",
         "small": "assets/ux/cherry/augments/icons/holyfire_small.png",
@@ -45757,7 +45757,7 @@
       "displayName": "It's Critical",
       "rarity": "gold",
       "cdragonRarity": "gold",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/itscritical_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/itscritical_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/itscritical_large.png",
         "small": "assets/ux/cherry/augments/icons/itscritical_small.png",
@@ -45830,7 +45830,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [
         "crit"
@@ -45863,7 +45863,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -45979,7 +45979,7 @@
       "displayName": "Jeweled Gauntlet",
       "rarity": "prismatic",
       "cdragonRarity": "prismatic",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/jeweledgauntlet_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/jeweledgauntlet_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/jeweledgauntlet_large.png",
         "small": "assets/ux/cherry/augments/icons/jeweledgauntlet_small.png",
@@ -46076,7 +46076,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [
         "ability",
@@ -46111,7 +46111,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -46229,7 +46229,7 @@
       "displayName": "Keystone Conjurer",
       "rarity": "gold",
       "cdragonRarity": "gold",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/keystoneconjurer_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/keystoneconjurer_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/keystoneconjurer_large.png",
         "small": "assets/ux/cherry/augments/icons/keystoneconjurer_small.png",
@@ -46770,7 +46770,7 @@
       "displayName": "Lightning Strikes",
       "rarity": "gold",
       "cdragonRarity": "gold",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/lightningstrikes_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/lightningstrikes_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/lightningstrikes_large.png",
         "small": "assets/ux/cherry/augments/icons/lightningstrikes_small.png",
@@ -47086,7 +47086,7 @@
       "displayName": "Orbital Laser",
       "rarity": "prismatic",
       "cdragonRarity": "prismatic",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/orbitallaser_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/orbitallaser_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/orbitallaser_large.png",
         "small": "assets/ux/cherry/augments/icons/orbitallaser_small.png",
@@ -47450,7 +47450,7 @@
       "displayName": "Perseverance",
       "rarity": "gold",
       "cdragonRarity": "gold",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/perseverance_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/perseverance_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/perseverance_large.png",
         "small": "assets/ux/cherry/augments/icons/perseverance_small.png",
@@ -47535,7 +47535,7 @@
         "This augment is currently disabled.",
         "This augment prevents the user from being offered the Vampirism augment."
       ],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [
         "heal_shield",
@@ -47573,7 +47573,7 @@
             ],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -47973,7 +47973,7 @@
       "displayName": "Quantum Computing",
       "rarity": "prismatic",
       "cdragonRarity": "prismatic",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/quantumcomputing_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/quantumcomputing_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/quantumcomputing_large.png",
         "small": "assets/ux/cherry/augments/icons/quantumcomputing_small.png",
@@ -48275,7 +48275,7 @@
       "wikiAvailabilityNotes": [
         "This augment is currently disabled."
       ],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [
         "ability",
@@ -48313,7 +48313,7 @@
             ],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -48553,7 +48553,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -48594,7 +48594,7 @@
       },
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
     },
     {
       "augmentId": "RedEnvelopes",
@@ -48800,7 +48800,7 @@
       "displayName": "Rejuvenation",
       "rarity": "gold",
       "cdragonRarity": "gold",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/rabblerousing_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/rabblerousing_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/rabblerousing_large.png",
         "small": "assets/ux/cherry/augments/icons/rabblerousing_small.png",
@@ -48880,7 +48880,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [
         "ability",
@@ -48916,7 +48916,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": "live"
@@ -49038,7 +49038,7 @@
       "displayName": "Repulsor",
       "rarity": "silver",
       "cdragonRarity": "silver",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/repulsor_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/repulsor_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/repulsor_large.png",
         "small": "assets/ux/cherry/augments/icons/repulsor_small.png",
@@ -49284,7 +49284,7 @@
       "displayName": "Restless Restoration",
       "rarity": "gold",
       "cdragonRarity": "gold",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/restlessrestoration_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/restlessrestoration_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/restlessrestoration_large.png",
         "small": "assets/ux/cherry/augments/icons/restlessrestoration_small.png",
@@ -49513,7 +49513,7 @@
       "displayName": "Self Destruct",
       "rarity": "silver",
       "cdragonRarity": "silver",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/selfdestruct_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/selfdestruct_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/selfdestruct_large.png",
         "small": "assets/ux/cherry/augments/icons/selfdestruct_small.png",
@@ -49958,7 +49958,7 @@
       "displayName": "Slow Cooker",
       "rarity": "prismatic",
       "cdragonRarity": "prismatic",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/slowcooker_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/slowcooker_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/slowcooker_large.png",
         "small": "assets/ux/cherry/augments/icons/slowcooker_small.png",
@@ -50061,7 +50061,7 @@
         "When a Burn stack has been inflicted to an enemy, all different Burn sources will stack the 1st source's effect and credit the damage to the 1st source's owner (e.g. Tormentor inflicted 1st will be stacked by Slow Cooker)"
       ],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [
         "ability",
@@ -50096,7 +50096,7 @@
             "availabilityNotes": [],
             "hasDescription": false,
             "hasNotes": true,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -50453,7 +50453,7 @@
       "wikiAvailabilityNotes": [
         "This augment is currently disabled."
       ],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [
         "ability",
@@ -50491,7 +50491,7 @@
             ],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -50613,7 +50613,7 @@
       "displayName": "Soul Siphon",
       "rarity": "gold",
       "cdragonRarity": "gold",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/soulsiphon_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/soulsiphon_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/soulsiphon_large.png",
         "small": "assets/ux/cherry/augments/icons/soulsiphon_small.png",
@@ -50686,7 +50686,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [
         "crit",
@@ -50721,7 +50721,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -51114,7 +51114,7 @@
       "displayName": "Tank It Or Leave It",
       "rarity": "silver",
       "cdragonRarity": "silver",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/tankitorleaveit_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/tankitorleaveit_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/tankitorleaveit_large.png",
         "small": "assets/ux/cherry/augments/icons/tankitorleaveit_small.png",
@@ -51222,7 +51222,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [
         "tank",
@@ -51257,7 +51257,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -51375,7 +51375,7 @@
       "displayName": "The Brutalizer",
       "rarity": "silver",
       "cdragonRarity": "silver",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/thebrutalizer_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/thebrutalizer_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/thebrutalizer_large.png",
         "small": "assets/ux/cherry/augments/icons/thebrutalizer_small.png",
@@ -51607,7 +51607,7 @@
       "displayName": "Tormentor",
       "rarity": "silver",
       "cdragonRarity": "silver",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/tormentor_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/tormentor_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/tormentor_large.png",
         "small": "assets/ux/cherry/augments/icons/tormentor_small.png",
@@ -51691,7 +51691,7 @@
         "When a Burn stack has been inflicted to an enemy, all different Burn sources will stack the 1st source's effect and credit the damage to the 1st source's owner (e.g. Tormentor inflicted 1st will be stacked by Slow Cooker)"
       ],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [
         "ability",
@@ -51727,7 +51727,7 @@
             "availabilityNotes": [],
             "hasDescription": false,
             "hasNotes": true,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": "removed"
@@ -51923,7 +51923,7 @@
       "displayName": "Trueshot Prodigy",
       "rarity": "prismatic",
       "cdragonRarity": "prismatic",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/trueshotprodigy_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/trueshotprodigy_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/trueshotprodigy_large.png",
         "small": "assets/ux/cherry/augments/icons/trueshotprodigy_small.png",
@@ -52187,7 +52187,7 @@
       "displayName": "Twice Thrice",
       "rarity": "gold",
       "cdragonRarity": "gold",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/twicethrice_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/twicethrice_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/twicethrice_large.png",
         "small": "assets/ux/cherry/augments/icons/twicethrice_small.png",
@@ -53241,7 +53241,7 @@
         "This augment prevents the user from being offered the Perseverance augment.",
         "This augment is not offered if the champion has built Warmog's Armor."
       ],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [
         "heal_shield",
@@ -53280,7 +53280,7 @@
             ],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -53447,7 +53447,7 @@
       "wikiAvailabilityNotes": [
         "This augment is currently disabled."
       ],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [
         "ability",
@@ -53487,7 +53487,7 @@
             ],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": "live"
@@ -53811,7 +53811,7 @@
       "displayName": "Vulnerability",
       "rarity": "gold",
       "cdragonRarity": "gold",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/vulnerability_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/vulnerability_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/vulnerability_large.png",
         "small": "assets/ux/cherry/augments/icons/vulnerability_small.png",
@@ -53893,7 +53893,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [
         "crit",
@@ -53928,7 +53928,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -54491,7 +54491,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [
         "attack",
@@ -54528,7 +54528,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -54693,7 +54693,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [
         "attack",
@@ -54730,7 +54730,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -54853,7 +54853,7 @@
       "displayName": "Earthwake",
       "rarity": "prismatic",
       "cdragonRarity": "prismatic",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/earthwake_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/earthwake_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/earthwake_large.png",
         "small": "assets/ux/cherry/augments/icons/earthwake_small.png",
@@ -54985,7 +54985,7 @@
       "wikiAvailabilityNotes": [
         "This augment is only offered to up to 2 players on each team for a given game."
       ],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [],
       "flags": {
@@ -55020,7 +55020,7 @@
             ],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -55140,7 +55140,7 @@
       "displayName": "Flashy",
       "rarity": "gold",
       "cdragonRarity": "gold",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/flashy_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/flashy_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/flashy_large.png",
         "small": "assets/ux/cherry/augments/icons/flashy_small.png",
@@ -55260,7 +55260,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [],
       "flags": {
@@ -55292,7 +55292,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -55598,7 +55598,7 @@
       "displayName": "Transmute: Gold",
       "rarity": "silver",
       "cdragonRarity": "silver",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/transmutegold_large.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/transmutegold_small.png",
       "cdragonIcon": {
         "large": "assets/ux/cherry/augments/icons/transmutegold_large.png",
         "small": "assets/ux/cherry/augments/icons/transmutegold_small.png",
@@ -55653,7 +55653,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [],
       "flags": {
@@ -55684,7 +55684,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -56036,7 +56036,7 @@
       "wikiAvailabilityNotes": [
         "This augment is currently disabled."
       ],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [],
       "flags": {
@@ -56071,7 +56071,7 @@
             ],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -56431,7 +56431,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [],
       "flags": {
@@ -56463,7 +56463,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": "live"
@@ -56630,7 +56630,7 @@
       "wikiAvailabilityNotes": [
         "This augment exists in the internal augment data but appears to be disabled."
       ],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [],
       "flags": {
@@ -56665,7 +56665,7 @@
             ],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null
@@ -56830,7 +56830,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-10-10T17:13:27+00:00",
+      "wikiFetchedAt": "2026-10-10T18:23:13+00:00",
       "win_rate": null,
       "kit_tags": [],
       "flags": {
@@ -56862,7 +56862,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-10-10T17:13:27+00:00"
+            "wikiFetchedAt": "2026-10-10T18:23:13+00:00"
           },
           "tencent": {
             "status": null

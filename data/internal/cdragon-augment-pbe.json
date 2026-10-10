@@ -5,7 +5,7 @@
   "lane": "preview",
   "source_version": "16.21.8268295+branch.main.content.beta",
   "source_patch_label": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-  "observed_at": "2026-10-10T17:24:27.360048Z",
+  "observed_at": "2026-10-10T18:32:58.602904Z",
   "source_url": "",
   "entities": [
     {
@@ -1896,7 +1896,11 @@
       },
       "id": "ARAM_SonicBoom",
       "names": {
-        "en": "Sonic Boom"
+        "en": "Sonic Boom",
+        "ja": "ソニックブーム",
+        "ko": "음속 폭발",
+        "zh-CN": "天音爆",
+        "zh-TW": "餘音震盪"
       },
       "slug": "sonic-boom"
     },
@@ -2622,6 +2626,42 @@
     },
     {
       "fields": {
+        "name": "Arcane Axiom",
+        "rarity": "gold",
+        "tooltip": ""
+      },
+      "id": "ArcaneAxiom",
+      "names": {
+        "en": "Arcane Axiom"
+      },
+      "slug": "arcane-axiom"
+    },
+    {
+      "fields": {
+        "name": "Armored Impact",
+        "rarity": "gold",
+        "tooltip": ""
+      },
+      "id": "ArmoredImpact",
+      "names": {
+        "en": "Armored Impact"
+      },
+      "slug": "armored-impact"
+    },
+    {
+      "fields": {
+        "name": "BEES!!!",
+        "rarity": "gold",
+        "tooltip": ""
+      },
+      "id": "BEES",
+      "names": {
+        "en": "BEES!!!"
+      },
+      "slug": "b-e-e-s"
+    },
+    {
+      "fields": {
         "name": "I'm a Baby Kitty Where is Mama",
         "rarity": "prismatic",
         "tooltip": "Standing next to an ally marks them as your mama. <br>Gain <speed>@HuntPercentMS*100@% Movement Speed</speed> when moving towards Mama. Gain <speed>@MamaBonusPercentMS*100@% Movement Speed</speed> and <scaleLevel>@BonusHSP@</scaleLevel> <healing>Heal</healing> and <shield>Shield</shield> Power when close to your mama."
@@ -2631,6 +2671,18 @@
         "en": "I'm a Baby Kitty Where is Mama"
       },
       "slug": "baby-kitty"
+    },
+    {
+      "fields": {
+        "name": "Big Shot",
+        "rarity": "prismatic",
+        "tooltip": ""
+      },
+      "id": "BigShot",
+      "names": {
+        "en": "Big Shot"
+      },
+      "slug": "big-shot"
     },
     {
       "fields": {
@@ -2662,6 +2714,18 @@
     },
     {
       "fields": {
+        "name": "Blue Barrier",
+        "rarity": "silver",
+        "tooltip": ""
+      },
+      "id": "BlueBarrier",
+      "names": {
+        "en": "Blue Barrier"
+      },
+      "slug": "blue-barrier"
+    },
+    {
+      "fields": {
         "name": "BONK!",
         "rarity": "gold",
         "tooltip": "Attacks and Abilities empowered by {{SpellName}} deal an additional @DamageMultiplier*100@% damage to the target and nearby enemies.<br><br>Additional Champions Bonked: @f1@"
@@ -2675,6 +2739,30 @@
         "zh-TW": "當頭棒喝！"
       },
       "slug": "bonk"
+    },
+    {
+      "fields": {
+        "name": "Bouncing Bees",
+        "rarity": "prismatic",
+        "tooltip": ""
+      },
+      "id": "BouncingBees",
+      "names": {
+        "en": "Bouncing Bees"
+      },
+      "slug": "bouncing-bees"
+    },
+    {
+      "fields": {
+        "name": "Brass Blast",
+        "rarity": "gold",
+        "tooltip": ""
+      },
+      "id": "BrassBlast",
+      "names": {
+        "en": "Brass Blast"
+      },
+      "slug": "brass-blast"
     },
     {
       "fields": {
@@ -2715,6 +2803,18 @@
         "zh-TW": "連鎖反應"
       },
       "slug": "chain-reaction"
+    },
+    {
+      "fields": {
+        "name": "CRIMSON COBALT",
+        "rarity": "gold",
+        "tooltip": ""
+      },
+      "id": "CrimsonCobalt",
+      "names": {
+        "en": "CRIMSON COBALT"
+      },
+      "slug": "crimson-cobalt"
     },
     {
       "fields": {
@@ -2870,6 +2970,18 @@
     },
     {
       "fields": {
+        "name": "Double Time",
+        "rarity": "gold",
+        "tooltip": ""
+      },
+      "id": "DoubleTime",
+      "names": {
+        "en": "Double Time"
+      },
+      "slug": "double-time"
+    },
+    {
+      "fields": {
         "name": "Drink Up",
         "rarity": "silver",
         "tooltip": "Everyone on your team instantly gains @InitalHealthPots@ <keywordMajor>Health Potions</keywordMajor>.<br><br>Gain @HealthPotsPerEvent@ <keywordMajor>Health Potions</keywordMajor> every @TakeDownCount@ takedowns."
@@ -2927,6 +3039,18 @@
         "zh-TW": "幻焰之誓"
       },
       "slug": "empyrean-promise"
+    },
+    {
+      "fields": {
+        "name": "Enchanting Butterflies",
+        "rarity": "gold",
+        "tooltip": ""
+      },
+      "id": "EnchantingButterflies",
+      "names": {
+        "en": "Enchanting Butterflies"
+      },
+      "slug": "enchanting-butterflies"
     },
     {
       "fields": {
@@ -3018,6 +3142,30 @@
     },
     {
       "fields": {
+        "name": "Flow of Spirit",
+        "rarity": "silver",
+        "tooltip": ""
+      },
+      "id": "FlowOfSpirit",
+      "names": {
+        "en": "Flow of Spirit"
+      },
+      "slug": "flow-of-spirit"
+    },
+    {
+      "fields": {
+        "name": "Fruitify",
+        "rarity": "silver",
+        "tooltip": ""
+      },
+      "id": "Fruitify",
+      "names": {
+        "en": "Fruitify"
+      },
+      "slug": "fruitify"
+    },
+    {
+      "fields": {
         "name": "Fully Automated",
         "rarity": "silver",
         "tooltip": "Your <keywordMajor>Autocast</keywordMajor> Cooldowns are reduced by @AutocastFlatCDR@ seconds and benefit from your Ability Haste."
@@ -3062,6 +3210,30 @@
     },
     {
       "fields": {
+        "name": "Get Jinxed",
+        "rarity": "gold",
+        "tooltip": ""
+      },
+      "id": "GetJinxed",
+      "names": {
+        "en": "Get Jinxed"
+      },
+      "slug": "get-jinxed"
+    },
+    {
+      "fields": {
+        "name": "Gift of the Drowned",
+        "rarity": "silver",
+        "tooltip": ""
+      },
+      "id": "GiftoftheDrowned",
+      "names": {
+        "en": "Gift of the Drowned"
+      },
+      "slug": "giftofthe-drowned"
+    },
+    {
+      "fields": {
         "name": "Glass Cannon",
         "rarity": "prismatic",
         "tooltip": "{{Kiwi_GlassCannon_Summary}}<br><br>Damage Dealt: @f1@"
@@ -3075,6 +3247,54 @@
         "zh-TW": "玻璃大砲"
       },
       "slug": "glass-cannon"
+    },
+    {
+      "fields": {
+        "name": "THRASH",
+        "rarity": "gold",
+        "tooltip": ""
+      },
+      "id": "GoH_PentakillAug_E",
+      "names": {
+        "en": "THRASH"
+      },
+      "slug": "go-h_-pentakill-aug_-e"
+    },
+    {
+      "fields": {
+        "name": "HEAVY",
+        "rarity": "gold",
+        "tooltip": ""
+      },
+      "id": "GoH_PentakillAug_Q",
+      "names": {
+        "en": "HEAVY"
+      },
+      "slug": "go-h_-pentakill-aug_-q"
+    },
+    {
+      "fields": {
+        "name": "DOOM",
+        "rarity": "gold",
+        "tooltip": ""
+      },
+      "id": "GoH_PentakillAug_R",
+      "names": {
+        "en": "DOOM"
+      },
+      "slug": "go-h_-pentakill-aug_-r"
+    },
+    {
+      "fields": {
+        "name": "POWER",
+        "rarity": "gold",
+        "tooltip": ""
+      },
+      "id": "GoH_PentakillAug_W",
+      "names": {
+        "en": "POWER"
+      },
+      "slug": "go-h_-pentakill-aug_-w"
     },
     {
       "fields": {
@@ -3122,6 +3342,18 @@
     },
     {
       "fields": {
+        "name": "Group Hug",
+        "rarity": "prismatic",
+        "tooltip": ""
+      },
+      "id": "GroupHug",
+      "names": {
+        "en": "Group Hug"
+      },
+      "slug": "group-hug"
+    },
+    {
+      "fields": {
         "name": "Growth Spurt",
         "rarity": "gold",
         "tooltip": "Gain <active>Growth Spurt</active> as a Summoner Spell.<br><br>Growth Spurt suddenly increases your size, <status>Knocking Up</status> nearby enemies for @KnockbackDuration@ second and granting <scaleHealth>@TotalBonusHealth@ max Health</scaleHealth> for @BuffDuration@ seconds."
@@ -3151,6 +3383,18 @@
         "zh-TW": "巴龍之爪"
       },
       "slug": "hand-of-baron"
+    },
+    {
+      "fields": {
+        "name": "Hands off the Talent",
+        "rarity": "silver",
+        "tooltip": ""
+      },
+      "id": "HandsOffTheTalent",
+      "names": {
+        "en": "Hands off the Talent"
+      },
+      "slug": "hands-off-the-talent"
     },
     {
       "fields": {
@@ -3186,6 +3430,18 @@
     },
     {
       "fields": {
+        "name": "Heavy Is The Crown",
+        "rarity": "gold",
+        "tooltip": ""
+      },
+      "id": "HeavyIsTheCrown",
+      "names": {
+        "en": "Heavy Is The Crown"
+      },
+      "slug": "heavy-is-the-crown"
+    },
+    {
+      "fields": {
         "name": "Hextech Soul",
         "rarity": "silver",
         "tooltip": ""
@@ -3215,6 +3471,18 @@
         "zh-TW": "無限循環"
       },
       "slug": "infinite-recursion"
+    },
+    {
+      "fields": {
+        "name": "Jeweled Bracelet",
+        "rarity": "gold",
+        "tooltip": ""
+      },
+      "id": "JeweledBracelet",
+      "names": {
+        "en": "Jeweled Bracelet"
+      },
+      "slug": "jeweled-bracelet"
     },
     {
       "fields": {
@@ -3266,6 +3534,18 @@
     },
     {
       "fields": {
+        "name": "Lich Brain",
+        "rarity": "silver",
+        "tooltip": ""
+      },
+      "id": "LichBrain",
+      "names": {
+        "en": "Lich Brain"
+      },
+      "slug": "lich-brain"
+    },
+    {
+      "fields": {
         "name": "Lil' Extra Help",
         "rarity": "gold",
         "tooltip": "Gain @RangeIncrease@ Attack Range and @ExtraAttackSpeed@ <attackSpeed>Attack Speed</attackSpeed> during your {{SpellName}} duration."
@@ -3275,6 +3555,18 @@
         "en": "Lil' Extra Help"
       },
       "slug": "little-extra-help"
+    },
+    {
+      "fields": {
+        "name": "Lonely Warrior",
+        "rarity": "silver",
+        "tooltip": ""
+      },
+      "id": "LonelyWarrior",
+      "names": {
+        "en": "Lonely Warrior"
+      },
+      "slug": "lonely-warrior"
     },
     {
       "fields": {
@@ -3322,6 +3614,18 @@
     },
     {
       "fields": {
+        "name": "Mosh Monster",
+        "rarity": "prismatic",
+        "tooltip": ""
+      },
+      "id": "MoshMonster",
+      "names": {
+        "en": "Mosh Monster"
+      },
+      "slug": "mosh-monster"
+    },
+    {
+      "fields": {
         "name": "Nature is Healing",
         "rarity": "gold",
         "tooltip": "Entering <keyword>Brush</keyword> restores <healing>@FlatHeal@ + @MissingHealthHeal@ Missing Health</healing>, @BrushCooldown@ second cooldown per brush.<br><br>Total Healing: @f1.0@"
@@ -3351,6 +3655,18 @@
         "zh-TW": "暗夜潛行"
       },
       "slug": "nightstalking"
+    },
+    {
+      "fields": {
+        "name": "No Mana, No Problem",
+        "rarity": "silver",
+        "tooltip": ""
+      },
+      "id": "NoManaNoProblem",
+      "names": {
+        "en": "No Mana, No Problem"
+      },
+      "slug": "no-mana-no-problem"
     },
     {
       "fields": {
@@ -3490,6 +3806,18 @@
     },
     {
       "fields": {
+        "name": "Recoil",
+        "rarity": "gold",
+        "tooltip": ""
+      },
+      "id": "Recoil",
+      "names": {
+        "en": "Recoil"
+      },
+      "slug": "recoil"
+    },
+    {
+      "fields": {
         "name": "Red Envelopes",
         "rarity": "gold",
         "tooltip": "<keyword>Red Envelopes</keyword> appear randomly around you every @TimeBetweenEnvelopes@ seconds. Picking them up gives you between <font color=\"#ffd138\">@EnvelopeValueMin@</font> and <font color=\"#ffd138\">@EnvelopeValueMax@</font> Gold, plus <speed>@MSBuff@ Move Speed</speed> for @BuffDuration@ seconds.<br><br>You have opened <important>@f1@</important> <keyword>Red Envelopes</keyword> and received <font color=\"#ffd138\">@f2@</font> Gold from them.<br><br>Additional Stats Gained:<br>%i:scaleAH% <scaleAbilityHaste>Ability Haste</scaleAbilityHaste>: @f5@<br>%i:scaleMS% <speed>Move Speed</speed>: @f10@<br>%i:scaleAD% <scaleAD>Attack Damage</scaleAD>: @f3@<br>%i:scaleAP% <scaleAP>Ability Power</scaleAP>: @f4@<br>%i:scaleArmor% <scaleArmor>Armor</scaleArmor>: @f6@<br>%i:scaleMR% <scaleMR>Magic Resistance</scaleMR>: @f7@<br>%i:scaleHealth% <scaleHealth>Health</scaleHealth>: @f8@<br>%i:scaleAS% <attackSpeed>Attack Speed</attackSpeed>: @f9*100@%<br>%i:scaleAPen% <armorPen>Lethality</armorPen>: @f11@<br>%i:scaleMPen% <magicPen>Magic Penetration</magicPen>: @f12@"
@@ -3503,6 +3831,30 @@
         "zh-TW": "紅包"
       },
       "slug": "red-envelopes"
+    },
+    {
+      "fields": {
+        "name": "Salvation",
+        "rarity": "gold",
+        "tooltip": ""
+      },
+      "id": "Salvation",
+      "names": {
+        "en": "Salvation"
+      },
+      "slug": "salvation"
+    },
+    {
+      "fields": {
+        "name": "Sap Magic",
+        "rarity": "gold",
+        "tooltip": ""
+      },
+      "id": "SapMagic",
+      "names": {
+        "en": "Sap Magic"
+      },
+      "slug": "sap-magic"
     },
     {
       "fields": {
@@ -3642,6 +3994,18 @@
     },
     {
       "fields": {
+        "name": "Sound Barrier",
+        "rarity": "silver",
+        "tooltip": ""
+      },
+      "id": "Sound_Barrier",
+      "names": {
+        "en": "Sound Barrier"
+      },
+      "slug": "sound_-barrier"
+    },
+    {
+      "fields": {
         "name": "Tripleshot",
         "rarity": "prismatic",
         "tooltip": "{{Kiwi_SpellVolley_Summary}}<br><br>Additional Targets Hit: @f1@<br><rules>Units take less damage from the same spell.</rules>"
@@ -3667,6 +4031,18 @@
         "zh-TW": "刺刺"
       },
       "slug": "stabby-stabby"
+    },
+    {
+      "fields": {
+        "name": "Still Here",
+        "rarity": "gold",
+        "tooltip": ""
+      },
+      "id": "StillHere",
+      "names": {
+        "en": "Still Here"
+      },
+      "slug": "still-here"
     },
     {
       "fields": {
@@ -3702,6 +4078,54 @@
     },
     {
       "fields": {
+        "name": "Take'em Down Down Down",
+        "rarity": "gold",
+        "tooltip": ""
+      },
+      "id": "TakeemDownDownDown",
+      "names": {
+        "en": "Take'em Down Down Down"
+      },
+      "slug": "takeem-down-down-down"
+    },
+    {
+      "fields": {
+        "name": "The Boom and the Bass",
+        "rarity": "gold",
+        "tooltip": ""
+      },
+      "id": "TheBoomAndTheBass",
+      "names": {
+        "en": "The Boom and the Bass"
+      },
+      "slug": "the-boom-and-the-bass"
+    },
+    {
+      "fields": {
+        "name": "Third Times the Harm",
+        "rarity": "prismatic",
+        "tooltip": ""
+      },
+      "id": "ThirdTimesTheHarm",
+      "names": {
+        "en": "Third Times the Harm"
+      },
+      "slug": "third-times-the-harm"
+    },
+    {
+      "fields": {
+        "name": "Tickle Monster",
+        "rarity": "gold",
+        "tooltip": ""
+      },
+      "id": "TickleMonster",
+      "names": {
+        "en": "Tickle Monster"
+      },
+      "slug": "tickle-monster"
+    },
+    {
+      "fields": {
         "name": "Stay Resolute",
         "rarity": "silver",
         "tooltip": "Damaging enemy champions with {{SpellName}} grants you @ARMR_Inc@ <scaleArmor>Armor</scaleArmor> or <scaleMR>Magic Resistance</scaleMR> based on their %i:miniAdaptiveForce% Damage Type. <br><br>Bonus <scaleArmor>Armor</scaleArmor>: @f1@<br>Bonus <scaleMR>Magic Resistance</scaleMR>: @f2@<br><br><br><rules>If this is not your first augment, gain @AdditionalARMR@ <scaleArmor>Armor</scaleArmor> and <scaleMR>Magic Resistance</scaleMR>.</rules>"
@@ -3711,6 +4135,18 @@
         "en": "Stay Resolute"
       },
       "slug": "titans-pulse"
+    },
+    {
+      "fields": {
+        "name": "Totentanz",
+        "rarity": "prismatic",
+        "tooltip": ""
+      },
+      "id": "Totentanz",
+      "names": {
+        "en": "Totentanz"
+      },
+      "slug": "totentanz"
     },
     {
       "fields": {
@@ -3755,6 +4191,18 @@
         "zh-TW": "大絕覺醒"
       },
       "slug": "ultimate-awakening"
+    },
+    {
+      "fields": {
+        "name": "Ultimate Recursion",
+        "rarity": "silver",
+        "tooltip": ""
+      },
+      "id": "UltimateRecursion",
+      "names": {
+        "en": "Ultimate Recursion"
+      },
+      "slug": "ultimate-recursion"
     },
     {
       "fields": {
@@ -3803,6 +4251,18 @@
         "zh-TW": "升級米凱的祝福"
       },
       "slug": "upgrade_-mikaels-blessing"
+    },
+    {
+      "fields": {
+        "name": "Upgrade Stormsurge",
+        "rarity": "gold",
+        "tooltip": ""
+      },
+      "id": "Upgrade_Stormsurge",
+      "names": {
+        "en": "Upgrade Stormsurge"
+      },
+      "slug": "upgrade_-stormsurge"
     },
     {
       "fields": {
@@ -3911,6 +4371,18 @@
         "zh-TW": "虛空衝刺"
       },
       "slug": "void-dash"
+    },
+    {
+      "fields": {
+        "name": "Weapon of Destiny",
+        "rarity": "gold",
+        "tooltip": ""
+      },
+      "id": "WeaponOfDestiny",
+      "names": {
+        "en": "Weapon of Destiny"
+      },
+      "slug": "weapon-of-destiny"
     },
     {
       "fields": {

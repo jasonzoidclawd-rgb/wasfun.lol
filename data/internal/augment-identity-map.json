@@ -7,7 +7,7 @@
     "aliases": 1,
     "source_matches": {
       "internal_augments": 259,
-      "wiki": 202,
+      "wiki": 203,
       "arammayhem_win_rate": 118
     }
   },
@@ -5346,7 +5346,7 @@
         "internal_augments": [
           {
             "sourceKey": "sonic-boom",
-            "name": "Buffing, <healing>healing</healing>, or <shield>Shielding</shield> your ally deals <trueDamage>@Damage@ true damage</trueDamage> and <status>Slows enemies surrounding them</status> by @SlowAmount*-100@% for 2 seconds (@ProcCooldown@ seconds Cooldown).<br><br>Damage Dealt: @f2@",
+            "name": "Sonic Boom",
             "match": {
               "method": "normalized",
               "token": "sonicboom"
@@ -5357,11 +5357,21 @@
             "hasWikiDescription": true
           }
         ],
-        "wiki": [],
+        "wiki": [
+          {
+            "sourceKey": "Sonic Boom",
+            "name": "Sonic Boom",
+            "match": {
+              "method": "normalized",
+              "token": "sonicboom"
+            },
+            "hasWikiDescription": true
+          }
+        ],
         "arammayhem_win_rate": [
           {
             "sourceKey": "sonic-boom",
-            "name": "Buffing, <healing>healing</healing>, or <shield>Shielding</shield> your ally deals <trueDamage>@Damage@ true damage</trueDamage> and <status>Slows enemies surrounding them</status> by @SlowAmount*-100@% for 2 seconds (@ProcCooldown@ seconds Cooldown).<br><br>Damage Dealt: @f2@",
+            "name": "Sonic Boom",
             "match": {
               "method": "normalized",
               "token": "sonicboom"
