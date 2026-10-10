@@ -26,7 +26,7 @@ import { loadScorePack } from "@/lib/score/pack";
 import { AugmentIcon } from "@/components/augments/AugmentIcon";
 import { ChangeCard } from "@/components/augments/BroadcastAugmentList";
 import { GameText, hasUnfilledValues } from "@/components/augments/GameText";
-import { SynergyPanel } from "@/components/augments/SynergyPanel";
+import { SynergyReveal } from "@/components/augments/SynergyReveal";
 import { Delta } from "@/components/ui/broadcast";
 import { StatsFreshLine } from "@/components/ui/StatsFreshLine";
 import { loadAugmentStats, loadChanges } from "@/lib/augments/broadcast-stats";
@@ -402,7 +402,7 @@ export default async function AugmentDetailPage({
           <aside className="flex min-w-0 flex-[1_1_340px] flex-col gap-10">
             <div>
               {stat && statId ? (
-                <SynergyPanel augmentId={statId} name={augmentName} wr={stat.wr} />
+                <SynergyReveal augmentId={statId} name={augmentName} wr={stat.wr} />
               ) : (
                 <p className="text-[14.5px] leading-normal text-[var(--color-text-secondary)]">{live ? tl("synNoStats") : tl("synRetired")}</p>
               )}
