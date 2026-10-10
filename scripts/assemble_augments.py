@@ -361,11 +361,21 @@ def build_cdragon_row(
         availability["status"],
         definition_placeholder=bool(base.get("definitionPlaceholder")),
     )
+    # Preserve curated display labels, but never carry a corrupted Riot rules
+    # template forward after the authoritative base catalog has been repaired.
+    prior_name = (existing_row or {}).get("name")
+    display_name = (
+        prior_name
+        if isinstance(prior_name, str)
+        and prior_name.strip()
+        and not re.search(r"<[A-Za-z/][^>]*>|@[^@\\s]+@", prior_name)
+        else base.get("name", "")
+    )
     row = {
         "augmentId": base["augmentId"],
         "slug": slug,
         "name": base.get("name", ""),
-        "displayName": (existing_row or {}).get("name", base.get("name", "")),
+        "displayName": display_name,
         "rarity": base.get("rarity", ""),
         "cdragonRarity": base.get("rarity", ""),
         "icon": preferred_icon_url(base.get("icon")),
