@@ -363,7 +363,7 @@ function cardScene(scene) {
         return `<div class="row slide ${item.art ? "has-art" : ""}" style="--d:${0.4 + i * 0.32}">
           <div class="bar" style="background:${r ? r.color : "oklch(0.74 0.19 295)"}"></div>
           ${item.art ? artMarkup(item.art, item.rarity ?? null) : ""}
-          <div style="min-width:0"><span class="nm">${esc(item.name)}</span>${sub ? `<span class="rt">${esc(sub)}</span>` : ""}</div>
+          <div style="min-width:0"><span class="nm" data-qa="text" data-fit="2">${esc(item.name)}</span>${sub ? `<span class="rt">${esc(sub)}</span>` : ""}</div>
           ${right}
         </div>`;
       })
