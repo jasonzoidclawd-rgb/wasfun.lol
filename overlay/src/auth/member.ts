@@ -1,5 +1,6 @@
 import { invoke } from "@tauri-apps/api/core";
 import type { DecisionModelConfig } from "../decision/model-config";
+import { OVERLAY_TEST_MODE, TEST_MEMBER_SNAPSHOT } from "../testMode";
 
 export interface MemberSnapshot {
   enabled: boolean;
@@ -40,9 +41,11 @@ export function disabledMember(error: string): MemberSnapshot {
 }
 
 export function bootstrapMember(): Promise<MemberSnapshot> {
+  if (OVERLAY_TEST_MODE) return Promise.resolve(TEST_MEMBER_SNAPSHOT);
   return invoke<MemberSnapshot>("member_bootstrap");
 }
 
 export function verifyMemberGameStart(gameHash: string): Promise<MemberSnapshot> {
+  if (OVERLAY_TEST_MODE) return Promise.resolve(TEST_MEMBER_SNAPSHOT);
   return invoke<MemberSnapshot>("member_game_start", { gameHash });
 }

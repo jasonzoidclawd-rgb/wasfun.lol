@@ -65,6 +65,7 @@ import {
   type GameDetection,
 } from "./app/mainWindow";
 import { openPopupWindow, shouldOpenPopup } from "./app/popup";
+import { OVERLAY_TEST_MODE } from "./testMode";
 import { selectOverlayVisibility, statusDotTone } from "./app/overlayVisibility";
 import "./App.css";
 
@@ -197,8 +198,10 @@ function App() {
   const [coachOpen, setCoachOpen] = useState(false);
   const activeGameHashRef = useRef<string | null>(null);
   const memberBootstrapCompleteRef = useRef(false);
-  const collectorEnabled = collectorStatus?.consent === "accepted";
-  const collectorCaptureEnabled = collectorEnabled && !collectorStatus?.paused;
+  // Test mode: consent is assumed in the UI only; the collector stays unconsented.
+  const collectorEnabled = OVERLAY_TEST_MODE || collectorStatus?.consent === "accepted";
+  const collectorCaptureEnabled =
+    !OVERLAY_TEST_MODE && collectorEnabled && !collectorStatus?.paused;
   const memberEnabled = memberRecommendationsVisible(
     collectorEnabled,
     memberSnapshot,
@@ -358,6 +361,7 @@ function App() {
       const payload = event.payload;
       setDetection(payload);
       if (
+        !OVERLAY_TEST_MODE &&
         shouldOpenPopup({
           settings: appSettingsRef.current ?? DEFAULT_SETTINGS,
           detection: payload,
@@ -1033,7 +1037,7 @@ function App() {
         mode={mode}
         onModeChange={setMode}
       />
-      <CollectorOverlayController onStatus={setCollectorStatus} />
+      {!OVERLAY_TEST_MODE && <CollectorOverlayController onStatus={setCollectorStatus} />}
     </div>
   );
 }

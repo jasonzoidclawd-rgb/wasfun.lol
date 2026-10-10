@@ -691,7 +691,12 @@ pub fn run() {
             }
 
             // First launch needs an interface: the overlay window is transparent.
-            windows::show_main_window(app.handle())?;
+            // DEV-ONLY test mode (WASFUN_OVERLAY_TEST=1, debug builds) skips it.
+            let overlay_test_mode = cfg!(debug_assertions)
+                && std::env::var("WASFUN_OVERLAY_TEST").as_deref() == Ok("1");
+            if !overlay_test_mode {
+                windows::show_main_window(app.handle())?;
+            }
             detection::start_detection_loop(app.handle().clone());
 
             #[cfg(target_os = "macos")]
