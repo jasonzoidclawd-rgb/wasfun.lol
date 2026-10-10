@@ -8,6 +8,7 @@
 import { useEffect, useMemo, useReducer, useSyncExternalStore } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { AugmentIcon } from "@/components/augments/AugmentIcon";
 import { LetterChip } from "@/components/grades/LetterChip";
 import type { Rarity } from "@/lib/score/engine";
 import type { PickCard, PickPayload } from "@/lib/score/pick-payload";
@@ -20,20 +21,22 @@ import { heldIds, isLive, logScreen, newGame, nextLevel, PANDORAS_BOX, seenIds, 
 import { saveGame, setThisGame, useThisGame } from "@/lib/member/local-store";
 
 const RARITIES: Rarity[] = ["prismatic", "gold", "silver"];
-const RARITY_RING: Record<Rarity, string> = {
-  prismatic: "border-[var(--color-rarity-prismatic)]",
-  gold: "border-[var(--color-rarity-gold)]",
-  silver: "border-[var(--color-rarity-silver)]",
-};
 export const LAST_CHAMPION_KEY = "wasfun:pick:champion";
 
 type Card = PickCard & { rarity: Rarity };
 
 function Icon({ src, rarity, size = 40 }: { src: string | null; rarity?: Rarity; size?: number }) {
-  const ring = rarity ? `border-2 ${RARITY_RING[rarity]}` : "border border-[var(--color-border-default)]";
+  // Augments wear the same chrome rarity ring as everywhere else; the name sits next to the icon.
+  if (rarity) {
+    return (
+      <span aria-hidden="true" className="shrink-0">
+        <AugmentIcon src={src} name="" rarity={rarity} label="" size={size} />
+      </span>
+    );
+  }
   return (
     <span
-      className={`inline-flex shrink-0 items-center justify-center overflow-hidden rounded-lg bg-[var(--color-bg-elevated)] ${ring}`}
+      className="inline-flex shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[var(--color-border-default)] bg-[var(--color-bg-elevated)]"
       style={{ width: size, height: size }}
       aria-hidden="true"
     >

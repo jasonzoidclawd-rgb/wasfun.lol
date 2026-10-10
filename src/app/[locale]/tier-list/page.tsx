@@ -40,7 +40,7 @@ export default async function TierListIndex({ params }: { params: Promise<{ loca
           return (
             <section key={r} className="glass-card mt-4 p-4" aria-labelledby={`tl-${r}`}>
               <h2 id={`tl-${r}`} className="text-lg font-bold">{t("title", { rarity: name })}</h2>
-              <AugmentTierRows rows={rows.slice(0, 5)} />
+              <AugmentTierRows rows={rows.slice(0, 5)} rarity={r} />
               <Link href={`/tier-list/${r}`} className="mt-2 inline-flex min-h-11 items-center text-sm underline">
                 {t("seeAll", { count: rows.length, rarity: name })}
               </Link>

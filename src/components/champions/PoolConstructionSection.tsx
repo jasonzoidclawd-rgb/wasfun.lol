@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { AugmentIcon } from "@/components/augments/AugmentIcon";
 import { GoogleSignInButton } from "@/components/auth/GoogleSignInButton";
 import { Link } from "@/i18n/navigation";
 import { Tooltip } from "@/components/ui/Tooltip";
@@ -61,12 +61,6 @@ type PoolConstructionSectionProps = {
 };
 
 const RARITY_BAR_STYLES: Record<PoolRaritySummary["key"], string> = {
-  prismatic: "bg-purple-400",
-  gold:      "bg-yellow-400",
-  silver:    "bg-slate-400",
-};
-
-const RARITY_DOT_STYLES: Record<PoolRaritySummary["key"], string> = {
   prismatic: "bg-purple-400",
   gold:      "bg-yellow-400",
   silver:    "bg-slate-400",
@@ -263,20 +257,16 @@ export function PoolConstructionSection({
             {highlights.map(({ aug, score }) => (
               <Tooltip key={aug.slug} content={aug.wikiDescription ?? aug.description}>
                 <div className="flex items-center gap-2 rounded-lg border border-[var(--color-border-default)]/50 px-2 py-1.5 cursor-default">
-                  <div className="relative w-6 h-6 rounded shrink-0">
-                    <Image
-                      src={aug.icon}
-                      alt={aug.name}
-                      fill
-                      className="object-contain"
-                      sizes="24px"
-                      unoptimized
-                    />
-                  </div>
+                  <AugmentIcon
+                    src={aug.icon}
+                    name={aug.name}
+                    rarity={aug.rarity}
+                    label={raritySummary.find((r) => r.key === aug.rarity)?.label ?? aug.rarity}
+                    size={24}
+                  />
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-1.5">
                       <span className="text-xs font-medium truncate">{aug.name}</span>
-                      <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${RARITY_DOT_STYLES[aug.rarity]}`} />
                     </div>
                     {(aug.kit_tags ?? []).length > 0 && (
                       <div className="text-[9px] text-[var(--color-text-muted)] truncate">

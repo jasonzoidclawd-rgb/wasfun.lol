@@ -458,7 +458,12 @@
     "patchSummaryAddedIn": "{name} was added in patch {patch}.",
     "patchSummaryRemovedIn": "{name} was removed in patch {patch}.",
     "patchSummaryFirstObservedIn": "{name} was first observed in patch {patch}.",
-    "patchSummaryFirstObservedRemovedIn": "{name} was first observed as removed in patch {patch}."
+    "patchSummaryFirstObservedRemovedIn": "{name} was first observed as removed in patch {patch}.",
+    "detailEffect": "Effect",
+    "detailWikiNumbers": "Exact values (LoL Wiki, English)",
+    "detailWikiFull": "Full wiki text (English)",
+    "detailChanges": "Patch changes",
+    "detailVsRarity": "vs {rarity} avg"
   },
   "items": {
     "title": "ARAM Mayhem Items",

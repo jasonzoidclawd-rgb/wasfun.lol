@@ -4,6 +4,7 @@ import { LetterChip } from "@/components/grades/LetterChip";
 import type { GradedOption } from "@/lib/score/engine";
 import type { RankRange } from "@/lib/score/rank-range";
 import { MemberOnly } from "@/components/member/MemberOnly";
+import { AugmentIcon } from "@/components/augments/AugmentIcon";
 
 export interface TierRow extends Pick<GradedOption, "id" | "letter" | "outlined" | "m" | "winRate" | "pickRate" | "order"> {
   name: string;
@@ -18,11 +19,12 @@ function signedWhole(x: number): string {
   return r === 0 ? "0" : `${r > 0 ? "+" : "−"}${Math.abs(r)}`;
 }
 
-/** Graded augment rows (across all champions): icon, name, rates, whole-point lift, letter. */
-export async function AugmentTierRows({ rows }: { rows: TierRow[] }) {
+/** Graded augment rows (across all champions): chrome rarity icon, name, rates, whole-point lift, letter. */
+export async function AugmentTierRows({ rows, rarity }: { rows: TierRow[]; rarity: "prismatic" | "gold" | "silver" }) {
   const t = await getTranslations("tiers");
   const tp = await getTranslations("pick");
   const tm = await getTranslations("member");
+  const rarityLabel = tp(`rarity_${rarity}`);
   return (
     <>
     <div className="flex justify-end gap-3 pb-1 text-[11px] text-[var(--color-text-muted)]" aria-hidden="true">
@@ -40,12 +42,7 @@ export async function AugmentTierRows({ rows }: { rows: TierRow[] }) {
         );
         return (
           <li key={r.id} className="flex min-h-12 items-center gap-3 py-2">
-            {r.icon ? (
-              // eslint-disable-next-line @next/next/no-img-element -- build-time local asset, fixed size
-              <img src={r.icon} alt="" width={32} height={32} className="shrink-0 rounded-md" loading="lazy" />
-            ) : (
-              <span className="h-8 w-8 shrink-0 rounded-md bg-[var(--color-bg-elevated)]" aria-hidden="true" />
-            )}
+            <AugmentIcon src={r.icon} name={r.name} rarity={rarity} label={rarityLabel} size={32} />
             <div className="min-w-0 flex-1">
               {name}
               <div className="text-xs text-[var(--color-text-secondary)]">

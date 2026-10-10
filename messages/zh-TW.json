@@ -376,7 +376,12 @@
     "patchSummaryAddedIn": "{name} 於 {patch} 版本加入。",
     "patchSummaryRemovedIn": "{name} 於 {patch} 版本移除。",
     "patchSummaryFirstObservedIn": "{name} 最早於 {patch} 版本被觀測到。",
-    "patchSummaryFirstObservedRemovedIn": "{name} 最早於 {patch} 版本被觀測為已移除。"
+    "patchSummaryFirstObservedRemovedIn": "{name} 最早於 {patch} 版本被觀測為已移除。",
+    "detailEffect": "效果",
+    "detailWikiNumbers": "精確數值（LoL Wiki，英文）",
+    "detailWikiFull": "完整 Wiki 說明（英文）",
+    "detailChanges": "版本改動",
+    "detailVsRarity": "對比{rarity}平均"
   },
   "items": {
     "title": "ARAM 大亂鬥裝備",

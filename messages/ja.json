@@ -376,7 +376,12 @@
     "patchSummaryAddedIn": "{name} はパッチ {patch} で追加されました。",
     "patchSummaryRemovedIn": "{name} はパッチ {patch} で削除されました。",
     "patchSummaryFirstObservedIn": "{name} はパッチ {patch} で初めて確認されました。",
-    "patchSummaryFirstObservedRemovedIn": "{name} はパッチ {patch} で削除済みとして初めて確認されました。"
+    "patchSummaryFirstObservedRemovedIn": "{name} はパッチ {patch} で削除済みとして初めて確認されました。",
+    "detailEffect": "効果",
+    "detailWikiNumbers": "正確な数値（LoL Wiki・英語）",
+    "detailWikiFull": "Wiki の全文（英語）",
+    "detailChanges": "パッチでの変更",
+    "detailVsRarity": "{rarity}平均との差"
   },
   "items": {
     "title": "ARAMメイヘム アイテム",

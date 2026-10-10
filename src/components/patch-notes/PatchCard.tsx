@@ -287,17 +287,28 @@ function EntityChip({
   typeLabel: (type: string) => string;
 }) {
   const info = lookupPatchEntity(entities, refLookup(entity));
-  const label = `${typeLabel(entity.type)}: ${patchEntityName(info, entity.names, entity.name, locale)}`;
+  const name = patchEntityName(info, entity.names, entity.name, locale);
+  const label = `${typeLabel(entity.type)}: ${name}`;
+  const rarity = info?.rarity ?? entity.rarity;
+  // An entity tag: its art (augments in their chrome rarity ring) before the name.
   const className =
-    "inline-flex min-h-8 items-center border border-[var(--color-border-hover)] px-2 text-[12.5px] text-[var(--color-text-secondary)]";
+    "inline-flex min-h-8 items-center gap-1.5 border border-[var(--color-border-hover)] py-1 pl-1 pr-2 text-[12.5px] text-[var(--color-text-secondary)]";
+  const content = (
+    <>
+      <span aria-hidden="true">
+        <PatchEntityIcon type={entity.type} info={info ?? (rarity ? { name, rarity } : null)} name={name || "?"} size={20} />
+      </span>
+      {label}
+    </>
+  );
 
   if (entity.href && entity.known) {
     return (
       <Link href={entity.href} className={`${className} hover:border-[var(--color-neon-primary)] hover:text-[var(--color-text-primary)]`}>
-        {label}
+        {content}
       </Link>
     );
   }
 
-  return <span className={className}>{label}</span>;
+  return <span className={className}>{content}</span>;
 }

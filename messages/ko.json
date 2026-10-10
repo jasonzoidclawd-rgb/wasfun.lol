@@ -376,7 +376,12 @@
     "patchSummaryAddedIn": "{name}은(는) 패치 {patch}에서 추가되었습니다.",
     "patchSummaryRemovedIn": "{name}은(는) 패치 {patch}에서 제거되었습니다.",
     "patchSummaryFirstObservedIn": "{name}은(는) 패치 {patch}에서 처음 확인되었습니다.",
-    "patchSummaryFirstObservedRemovedIn": "{name}은(는) 패치 {patch}에서 제거된 상태로 처음 확인되었습니다."
+    "patchSummaryFirstObservedRemovedIn": "{name}은(는) 패치 {patch}에서 제거된 상태로 처음 확인되었습니다.",
+    "detailEffect": "효과",
+    "detailWikiNumbers": "정확한 수치 (LoL Wiki, 영어)",
+    "detailWikiFull": "위키 전체 설명 (영어)",
+    "detailChanges": "패치 변경 사항",
+    "detailVsRarity": "{rarity} 평균 대비"
   },
   "items": {
     "title": "ARAM 메이헴 아이템",
