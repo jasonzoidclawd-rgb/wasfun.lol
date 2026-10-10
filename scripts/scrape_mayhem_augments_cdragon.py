@@ -65,6 +65,8 @@ _NONALNUM = re.compile(r"[^a-z0-9]")
 # tooltip. We index both and prefer kiwi_ (it reflects Mayhem-specific tuning).
 _KEY_PREFIX = re.compile(r"^(kiwi|cherry)_(aram_)?(augment_)?")
 _KEY_SUFFIX = re.compile(r"_(tooltip|desc|summary|name)$")
+# Game-text markup or an @Value@ placeholder: effect prose, never an augment name.
+_RULES_TEXT = re.compile(r"<[A-Za-z/][^>]*>|@[^@\s]+@")
 
 
 def fetch_json(url: str) -> dict | list:
@@ -141,14 +143,16 @@ def build_stringtable_definition_index(stringtable: dict) -> dict[str, dict[str,
     """Map normalized CDragon augment token to localized stringtable fields.
 
     The index keeps the selected value and the exact stringtable key. kiwi_* rows
-    beat cherry_* rows; ties keep the longer text, which favors tooltip prose
-    over short aliases without requiring a brittle key allowlist.
+    beat cherry_* rows; an explicit _name key beats a bare kiwi_aram_<token> key
+    (Riot has shipped effect text under the bare key: Sonic Boom, 26.20); ties
+    keep the longer text, which favors tooltip prose over short aliases without
+    requiring a brittle key allowlist. Rules text is never taken as a name.
     """
     entries = stringtable.get("entries", stringtable)
     if not isinstance(entries, dict):
         return {}
 
-    best: dict[str, dict[str, tuple[int, int, str, str]]] = {}
+    best: dict[str, dict[str, tuple[int, int, int, str, str]]] = {}
     for key, value in entries.items():
         if not isinstance(key, str) or not isinstance(value, str):
             continue
@@ -156,15 +160,18 @@ def build_stringtable_definition_index(stringtable: dict) -> dict[str, dict[str,
         if not parts:
             continue
         prefix, token, kind = parts
-        cand = (_source_priority(prefix), len(value), value.strip(), key)
+        if kind == "name" and _RULES_TEXT.search(value):
+            continue
+        explicit = 1 if _KEY_SUFFIX.search(key.lower()) else 0
+        cand = (_source_priority(prefix), explicit, len(value), value.strip(), key)
         current = best.setdefault(token, {}).get(kind)
-        if current is None or cand[:2] > current[:2]:
+        if current is None or cand[:3] > current[:3]:
             best[token][kind] = cand
 
     return {
         token: {
             kind: {"value": text, "key": key, "source": f"cdragon:stringtable:{key}"}
-            for kind, (_priority, _length, text, key) in fields.items()
+            for kind, (_priority, _explicit, _length, text, key) in fields.items()
         }
         for token, fields in best.items()
     }
