@@ -3,6 +3,7 @@ import { getStatsProvider, providerMessageKey } from "@/lib/data/stats-provider"
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { BroadcastAugmentList, type AugmentListRow } from "@/components/augments/BroadcastAugmentList";
 import { V3AdSlot } from "@/components/ads/V3AdSlot";
+import { v3AdsEnabled } from "@/lib/plans/flags";
 import { StatsFreshLine } from "@/components/ui/StatsFreshLine";
 import { readPatchClocks } from "@/lib/data/clocks";
 import { readAugmentsFile } from "@/lib/data/read-public-file";
@@ -119,20 +120,20 @@ export default async function AugmentsPage({
           <div className="bc-kicker">
             {statsDate ? t("kickerDate", { count: liveCount, date: statsDate }) : t("kickerNoStats", { count: liveCount })}
           </div>
-          <h1 className="bc-h1">{t("title")}</h1>
-          <p className="mt-3.5 max-w-[560px] text-[15.5px] leading-normal text-[var(--color-text-secondary)]">
+          <h1 className="mt-1.5 font-display text-[clamp(44px,6vw,72px)] font-extrabold uppercase leading-[0.95] text-[var(--color-text-primary)]">{t("title")}</h1>
+          <p className="mt-2 max-w-[720px] text-[14px] leading-[1.5] text-[var(--color-text-secondary)] sm:text-[15px]">
             {stats ? t(providerMessageKey("lead", getStatsProvider())) : t("leadNoStats")}
           </p>
           {/* the patch-change badges below are this patch's; say when the rates were measured before it */}
           {predates && stats?.dataDate && patch && (
-            <p className="mt-2 max-w-[560px] text-[13.5px] leading-normal text-[var(--color-text-muted)]">
+            <p className="mt-1.5 max-w-[720px] text-[12.5px] leading-normal text-[var(--color-text-muted)]">
               {tHome("changedPredates", { date: stats.dataDate, patch })}
             </p>
           )}
         </>
       }
       fresh={statsDate ? <StatsFreshLine measuredOn={stats?.dataDate ?? null}>{t("statsDate", { date: statsDate })}</StatsFreshLine> : null}
-      ad={<V3AdSlot slot="v3-augments" />}
+      ad={v3AdsEnabled() ? <V3AdSlot slot="v3-augments" /> : null}
     />
   );
 }
