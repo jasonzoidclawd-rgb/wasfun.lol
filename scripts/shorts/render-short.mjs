@@ -1,20 +1,32 @@
 #!/usr/bin/env node
-// Renders a vertical (1080x1920) short from a storyboard: real wasfun.lol pages
-// captured in a phone viewport, plus typographic cards in the site's Broadcast
-// look. Frames are deterministic (animations are scrubbed, not played), so the
+// Renders a vertical (1080x1920) short from a storyboard. Scenes are typographic
+// cards in the site's Broadcast look (fonts inlined from public/fonts, art from the
+// downloaded icon folder) plus, optionally, real wasfun.lol pages in a phone
+// viewport. Frames are deterministic (animations are scrubbed, not played), so the
 // same storyboard always renders the same video.
 //
-//   node scripts/shorts/render-short.mjs storyboard.json out.mp4 [--base http://localhost:3100]
-//        [--exe /opt/pw-browsers/chromium] [--fps 30] [--block-art] [--jpeg-quality 90]
+//   node scripts/shorts/render-short.mjs storyboard.json out.mp4 [options]
 //
-// --block-art   abort CommunityDragon/Data Dragon requests (use where they are
-//               unreachable; broken icons are then hidden instead of shown).
+//   --base URL        site to capture "site" scenes from (default http://localhost:3100;
+//                     card-only storyboards need no site at all)
+//   --icons-dir DIR   downloaded icons (default public/assets/icons: aug/, champ/, item/;
+//                     fill it with `node scripts/fetch-icons.mjs`)
+//   --report FILE     write a JSON audit: per scene, text overflow, safe-zone breaches
+//                     and whether each piece of art loaded (read by qa.ts)
+//   --stills DIR      also write one PNG per scene at its final state
+//   --fixture-art     draw obviously fake placeholder art instead of loading any
+//                     (layout previews where icons are unreachable; never post these)
+//   --block-art       abort CommunityDragon/Data Dragon requests; art shows as monograms
+//   --exe PATH        Chromium to use (default: playwright's)
+//   --fps N  --jpeg-quality N
 // Needs: node 20+, ffmpeg on PATH, and playwright (not a repo dependency):
-//   npm i --no-save playwright   (browsers: set --exe to an installed Chromium or run `npx playwright install chromium`)
-// Storyboards come from scripts/shorts/make-storyboard.ts.
+//   npm i --no-save playwright
+// Storyboards come from scripts/shorts/cli.ts.
 
 import { spawn } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 let chromium;
 try {
@@ -24,107 +36,227 @@ try {
   process.exit(2);
 }
 
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const argv = process.argv.slice(2);
 const flag = (name) => argv.includes(`--${name}`);
 const opt = (name, fallback) => {
   const i = argv.indexOf(`--${name}`);
   return i >= 0 ? argv[i + 1] : fallback;
 };
-const VALUE_OPTS = new Set(["--base", "--exe", "--fps", "--jpeg-quality"]);
+const VALUE_OPTS = new Set(["--base", "--exe", "--fps", "--jpeg-quality", "--icons-dir", "--report", "--stills"]);
 const positional = argv.filter((a, i) => !a.startsWith("--") && !VALUE_OPTS.has(argv[i - 1]));
 const [storyboardPath, outPath] = positional;
 if (!storyboardPath || !outPath) {
-  console.error("usage: render-short.mjs storyboard.json out.mp4 [--base URL] [--block-art]");
+  console.error("usage: render-short.mjs storyboard.json out.mp4 [--base URL] [--icons-dir DIR] [--report FILE] [--stills DIR] [--fixture-art] [--block-art]");
   process.exit(2);
 }
 
 const sb = JSON.parse(readFileSync(storyboardPath, "utf8"));
-const base = (opt("base", "http://localhost:3100")).replace(/\/$/, "");
+const base = opt("base", "http://localhost:3100").replace(/\/$/, "");
 const exe = opt("exe", process.env.CHROMIUM_PATH || undefined);
 const fps = Number(opt("fps", sb.fps ?? 30));
 const quality = Number(opt("jpeg-quality", 90));
+const iconsDir = path.resolve(opt("icons-dir", path.join(ROOT, "public/assets/icons")));
+const reportPath = opt("report", null);
+const stillsDir = opt("stills", null);
 const W = 540;
 const H = 960;
 const SCALE = 2; // 540x960 CSS px at 2x = 1080x1920 output
+// Platform buttons and captions cover the bottom ~24% and right ~13%.
+const SAFE = { left: 16, top: 12, right: W - 56, bottom: H - 214 };
 
 const scenes = sb.scenes;
 const total = scenes.reduce((sum, s) => sum + s.dur, 0);
 const frames = Math.round(total * fps);
+const needsSite = scenes.some((s) => s.type === "site");
 
-const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-// ---------------------------------------------------------------- overlay css
-const FONT_FAMILIES = {
-  en: "",
+// ------------------------------------------------------------------ fonts
+const fontFile = (name) => {
+  const file = path.join(ROOT, "public/fonts", name);
+  return existsSync(file) ? `url(data:font/woff2;base64,${readFileSync(file).toString("base64")}) format("woff2")` : null;
+};
+const FONT_FACES = [
+  ["BcDisplay", "barlow-condensed", [500, 600, 700, 800]],
+  ["BcBody", "barlow", [400, 500, 600, 700]],
+]
+  .flatMap(([family, stem, weights]) =>
+    weights.map((w) => {
+      const src = fontFile(`${stem}-${w}.woff2`);
+      return src ? `@font-face{font-family:"${family}";font-weight:${w};src:${src};font-display:block}` : "";
+    }),
+  )
+  .join("\n");
+
+const CJK_STACK = { en: "", "zh-TW": '"Noto Sans TC",', "zh-CN": '"Noto Sans SC",', ja: '"Noto Sans JP",', ko: '"Noto Sans KR",' };
+const FONT_QUERY = {
   "zh-TW": "Noto+Sans+TC:wght@500;800",
   "zh-CN": "Noto+Sans+SC:wght@500;800",
   ja: "Noto+Sans+JP:wght@500;800",
   ko: "Noto+Sans+KR:wght@500;800",
 };
-const CJK_STACK = {
-  en: "",
-  "zh-TW": '"Noto Sans TC",',
-  "zh-CN": '"Noto Sans SC",',
-  ja: '"Noto Sans JP",',
-  ko: '"Noto Sans KR",',
-};
 const cjk = CJK_STACK[sb.locale] ?? "";
-const fontLink = FONT_FAMILIES[sb.locale]
-  ? `https://fonts.googleapis.com/css2?family=${FONT_FAMILIES[sb.locale]}&display=swap`
-  : null;
+const fontLink = FONT_QUERY[sb.locale] ? `https://fonts.googleapis.com/css2?family=${FONT_QUERY[sb.locale]}&display=swap` : null;
 
+// ------------------------------------------------------------------ overlay css
 const CSS = `
+${FONT_FACES}
 nextjs-portal, [data-nextjs-toast], [data-nextjs-dev-tools-button] { display: none !important; }
-#__ov { --t: 0; position: fixed; inset: 0; z-index: 2147483000; pointer-events: none; overflow: hidden;
-  font-family: var(--font-display), "Barlow Condensed", ${cjk} system-ui, sans-serif; color: #f4f2f7; }
+#__ov { --t: 0; --accent: oklch(0.74 0.19 295); --display: "BcDisplay", "Barlow Condensed", ${cjk} system-ui, sans-serif;
+  --body: "BcBody", "Barlow", ${cjk} system-ui, sans-serif;
+  position: fixed; inset: 0; z-index: 2147483000; pointer-events: none; overflow: hidden;
+  font-family: var(--display); color: #f4f2f7; }
 #__ov * { box-sizing: border-box; }
 .rise { animation: rise .55s cubic-bezier(.2,.8,.2,1) both paused; animation-delay: calc((var(--d, 0) - var(--t)) * 1s); }
 .slide { animation: slide .5s cubic-bezier(.2,.8,.2,1) both paused; animation-delay: calc((var(--d, 0) - var(--t)) * 1s); }
+.pop { animation: pop .6s cubic-bezier(.2,1.1,.3,1) both paused; animation-delay: calc((var(--d, 0) - var(--t)) * 1s); }
 @keyframes rise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
 @keyframes slide { from { opacity: 0; transform: translateX(-60px); } to { opacity: 1; transform: none; } }
+@keyframes pop { from { opacity: 0; transform: scale(.86); } to { opacity: 1; transform: none; } }
+@keyframes dim { from { opacity: 1; } to { opacity: .5; } }
 .card { position: absolute; inset: 0; background:
   radial-gradient(120% 55% at 0% 0%, oklch(0.74 0.19 295 / .26), transparent 62%),
   radial-gradient(90% 45% at 100% 100%, oklch(0.74 0.19 295 / .12), transparent 60%), #0b0a10; }
+.card.silver { --glow: #c9ced8; } .card.gold { --glow: #f2b84b; } .card.prismatic { --glow: #c58bff; }
+.card.silver, .card.gold, .card.prismatic { background:
+  radial-gradient(110% 50% at 0% 0%, color-mix(in oklab, var(--glow) 24%, transparent), transparent 62%),
+  radial-gradient(90% 45% at 100% 100%, oklch(0.74 0.19 295 / .12), transparent 60%), #0b0a10; }
 .brand { position: absolute; left: 28px; top: 28px; display: flex; align-items: center; gap: 10px;
-  font: 800 26px/1 var(--font-display), "Barlow Condensed", sans-serif; letter-spacing: .02em; text-transform: uppercase; }
-.brand i { width: 16px; height: 16px; background: oklch(0.74 0.19 295); display: block; }
-.kicker { font: 700 22px/1 var(--font-display), "Barlow Condensed", sans-serif; letter-spacing: .16em; text-transform: uppercase;
-  color: oklch(0.74 0.19 295); }
+  font: 800 26px/1 var(--display); letter-spacing: .02em; text-transform: uppercase; }
+.brand i { width: 16px; height: 16px; background: var(--accent); display: block; }
+.kicker { font: 700 22px/1 var(--display); letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
 .h1 { font-weight: 800; text-transform: uppercase; line-height: .9; letter-spacing: .005em; }
+.h1.accent { color: var(--accent); }
 .sub { color: #b9b3c6; line-height: 1.35; font-weight: 500; }
 .body { position: absolute; left: 28px; right: 72px; }
 .row { display: grid; grid-template-columns: 8px minmax(0,1fr) auto; align-items: center; gap: 16px;
   height: 104px; padding: 0 20px 0 0; background: #13111b; border: 1px solid #221e2e; margin-bottom: 14px; }
 .row .bar { align-self: stretch; }
+.row.has-art { grid-template-columns: 8px 68px minmax(0,1fr) auto; }
+.row .art { width: 68px; height: 68px; border-width: 2px; }
+.row .art .mono { font-size: 28px; }
+.rval { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.rval .chip { font-size: 14px; padding: 5px 8px; }
 .row .nm { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-weight: 800; text-transform: uppercase; font-size: 38px; line-height: 1.02; letter-spacing: .01em; }
 .cjk .row .nm { font-size: 32px; }
 .cjk .h1 { line-height: 1.14; }
 .h1, .nm, .cap span { text-wrap: balance; }
 .cjk .cap span { font-size: 33px; line-height: 1.12; }
-.row .rt { display: block; margin-top: 8px; font: 700 15px/1 var(--font-display), "Barlow Condensed", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #8d86a0; }
-.tag { font: 800 17px/1 var(--font-display), "Barlow Condensed", sans-serif; letter-spacing: .08em; text-transform: uppercase;
+.row .rt { display: block; margin-top: 8px; font: 700 15px/1 var(--display); letter-spacing: .14em; text-transform: uppercase; color: #8d86a0; }
+.tag { font: 800 17px/1 var(--display); letter-spacing: .08em; text-transform: uppercase;
   padding: 8px 10px; border: 1.5px solid; white-space: nowrap; }
-.row .val { font: 800 26px/1.05 var(--font-display), "Barlow Condensed", sans-serif; letter-spacing: .01em; text-align: right; white-space: nowrap; color: #f4f2f7; }
+.row .val { font: 800 26px/1.05 var(--display); letter-spacing: .01em; text-align: right; white-space: nowrap; color: #f4f2f7; }
 .tag.new { color: #22c55e; border-color: #22c55e66; }
 .tag.gone { color: #ef4444; border-color: #ef444466; }
-.tag.changed { color: oklch(0.74 0.19 295); border-color: oklch(0.74 0.19 295 / .5); }
+.tag.changed { color: var(--accent); border-color: oklch(0.74 0.19 295 / .5); }
 .cap { position: absolute; left: 28px; right: 72px; bottom: 236px; display: grid; grid-template-columns: 8px minmax(0,1fr); gap: 16px;
   background: rgba(11,10,16,.88); padding: 18px 20px 18px 0; backdrop-filter: blur(6px); }
-.cap i { background: oklch(0.74 0.19 295); display: block; }
-.cap b { display: block; font: 700 18px/1 var(--font-display), "Barlow Condensed", sans-serif; letter-spacing: .16em; text-transform: uppercase; color: oklch(0.74 0.19 295); }
+.cap i { background: var(--accent); display: block; }
+.cap b { display: block; font: 700 18px/1 var(--display); letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
 .cap span { display: block; margin-top: 9px; font-weight: 800; font-size: 38px; line-height: 1.02; text-transform: uppercase; }
-.cta { display: inline-block; background: oklch(0.74 0.19 295); color: #0b0a10; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; }
+.cta { display: inline-block; background: var(--accent); color: #0b0a10; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; }
 .legal { color: #8d86a0; line-height: 1.4; font: 500 12px/1.4 system-ui, sans-serif; }
-.progress { position: absolute; left: 0; top: 0; height: 5px; width: calc(var(--p, 0) * 100%); background: oklch(0.74 0.19 295); }
+.progress { position: absolute; left: 0; top: 0; height: 5px; width: calc(var(--p, 0) * 100%); background: var(--accent); }
+
+/* art: squared frames in the rarity colour, like the site's entity frames */
+.art { position: relative; flex: none; background: #13111b; border: 3px solid var(--rc, #3a3548); overflow: hidden; }
+.art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.art .mono { width: 100%; height: 100%; display: grid; place-items: center; font: 800 44px/1 var(--display); color: var(--rc, #b9b3c6); background: #1a1726; }
+.art.silver { --rc: #c9ced8; } .art.gold { --rc: #f2b84b; } .art.prismatic { --rc: #c58bff; }
+.art.glow { box-shadow: 0 0 0 1px #0b0a10, 0 0 54px color-mix(in oklab, var(--rc) 55%, transparent); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font: 800 17px/1 var(--display); letter-spacing: .09em; text-transform: uppercase; padding: 7px 10px; border: 1.5px solid #3a3548; color: #b9b3c6; white-space: nowrap; }
+.chip.silver { color: #c9ced8; border-color: #c9ced8aa; } .chip.gold { color: #f2b84b; border-color: #f2b84baa; }
+.chip.prismatic { color: #c58bff; border-color: #c58bffaa; }
+.chip.buff { color: #22c55e; border-color: #22c55e88; } .chip.nerf { color: #ef4444; border-color: #ef444488; }
+
+/* explainer */
+.xcol { position: absolute; left: 28px; right: 72px; top: 80px; display: flex; flex-direction: column; gap: 16px; }
+.xhead { display: flex; gap: 16px; align-items: center; margin-top: 6px; }
+.xhead .art { width: 92px; height: 92px; }
+.xhead .nm { font-weight: 800; text-transform: uppercase; line-height: .98; letter-spacing: .01em; font-size: 42px; }
+.cjk .xhead .nm { font-size: 36px; line-height: 1.1; }
+.xlabel { display: flex; align-items: center; gap: 12px; margin-top: 4px; }
+.xlabel i { width: 28px; height: 4px; background: var(--rc, var(--accent)); display: block; }
+.xcard { background: #13111b; border: 1px solid #221e2e;
+  border-left: 6px solid var(--rc, var(--accent)); padding: 22px 22px 8px; font-family: var(--body); color: #ece9f3;
+  font-weight: 600; line-height: 1.28; overflow: hidden; }
+.cjk .xcard { line-height: 1.42; font-weight: 500; }
+.xcard p { margin: 0 0 14px; animation: rise .5s cubic-bezier(.2,.8,.2,1) both paused, dim .5s linear forwards paused;
+  animation-delay: calc((var(--d, 0) - var(--t)) * 1s), calc((var(--d2, 9999) - var(--t)) * 1s); }
+.xcard .n { color: #fff; font-weight: 800; background: color-mix(in oklab, var(--rc, var(--accent)) 30%, transparent); padding: 0 4px; margin: 0 -1px; }
+.xnote { font: 600 15px/1.3 var(--body); color: #8d86a0; }
+
+/* before / after wording */
+.dgroup { display: flex; flex-direction: column; gap: 14px; font-family: var(--body); font-size: 30px; line-height: 1.3; }
+.dpanel { background: #13111b; border: 1px solid #221e2e; border-left: 6px solid #3a3548; padding: 16px 20px 14px; color: #ece9f3; font-weight: 600;
+  animation: rise .5s cubic-bezier(.2,.8,.2,1) both paused, dim .5s linear forwards paused;
+  animation-delay: calc((var(--d, 0) - var(--t)) * 1s), calc((var(--d2, 9999) - var(--t)) * 1s); }
+.dpanel.after { border-left-color: #22c55e; }
+.cjk .dpanel { line-height: 1.42; font-weight: 500; }
+.dlabel { font: 800 16px/1 var(--display); letter-spacing: .16em; text-transform: uppercase; color: #8d86a0; margin-bottom: 10px; }
+.dpanel.after .dlabel { color: #22c55e; }
+.dpanel .del { color: #ff8f8f; text-decoration: line-through; text-decoration-thickness: 2px; background: rgba(239,68,68,.16); padding: 0 3px; }
+.dpanel .add { color: #7ff0b0; font-weight: 800; background: rgba(34,197,94,.2); padding: 0 3px; }
+.dpanel .el { color: #8d86a0; }
+
+/* hero */
+.hero-art { position: absolute; left: 28px; top: 132px; width: 212px; height: 212px; }
+.hero-art .art { width: 100%; height: 100%; }
+.hero-art .mono { font-size: 96px; }
 `;
 
 const RARITY = {
-  silver: { color: "#c9ced8", label: "silver" },
-  gold: { color: "#f2b84b", label: "gold" },
-  prismatic: { color: "#c58bff", label: "prismatic" },
+  silver: { color: "#c9ced8" },
+  gold: { color: "#f2b84b" },
+  prismatic: { color: "#c58bff" },
 };
 
+// ------------------------------------------------------------------ art
+const dataUri = new Map();
+function localIcon(kind, id) {
+  const file = path.join(iconsDir, kind, `${id}.png`);
+  if (!existsSync(file)) return null;
+  if (!dataUri.has(file)) dataUri.set(file, `data:image/png;base64,${readFileSync(file).toString("base64")}`);
+  return dataUri.get(file);
+}
+function fixtureIcon(art) {
+  let h = 0;
+  for (const ch of `${art.kind}:${art.id}`) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  const hue = h % 360;
+  const letter = [...String(art.alt ?? art.id)][0]?.toUpperCase() ?? "?";
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="hsl(${hue} 55% 38%)"/><stop offset="1" stop-color="hsl(${(hue + 50) % 360} 60% 18%)"/></linearGradient></defs>
+    <rect width="120" height="120" fill="url(#g)"/><path d="M60 14 106 60 60 106 14 60Z" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3"/>
+    <text x="60" y="76" font-size="50" font-family="sans-serif" font-weight="800" text-anchor="middle" fill="#fff" fill-opacity=".9">${esc(letter)}</text>
+    <text x="60" y="112" font-size="9" font-family="sans-serif" text-anchor="middle" fill="#fff" fill-opacity=".6">FIXTURE ART</text></svg>`;
+  return `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`;
+}
+/** { src, via } for one art ref, or null when nothing may be loaded. */
+function resolveArt(art) {
+  if (!art) return null;
+  if (flag("fixture-art")) return { src: fixtureIcon(art), via: "fixture" };
+  const local = localIcon(art.kind, art.id);
+  if (local) return { src: local, via: "local" };
+  if (art.url && !flag("block-art")) return { src: art.url, via: "remote" };
+  return { src: null, via: "missing" };
+}
+function artMarkup(art, rarity, cls = "") {
+  const r = resolveArt(art);
+  const letter = esc([...String(art?.alt ?? "?")][0]?.toUpperCase() ?? "?");
+  const attrs = `data-qa="art" data-art-id="${esc(art ? `${art.kind}:${art.id}` : "none")}" data-art-via="${r?.via ?? "none"}"`;
+  const img = r?.src ? `<img src="${esc(r.src)}" alt="${esc(art.alt)}" />` : `<div class="mono">${letter}</div>`;
+  return `<div class="art ${rarity ?? ""} ${cls}" ${attrs}>${img}</div>`;
+}
+
 // ------------------------------------------------------------- scene markup
+const runsMarkup = (runs) => runs.map((r) => (r.num ? `<span class="n">${esc(r.text)}</span>` : esc(r.text))).join("");
+
+function chipsMarkup(chips) {
+  return (chips ?? []).map((c) => `<span class="chip ${esc(c.tone ?? "neutral")}">${esc(c.text)}</span>`).join("");
+}
+
 function cardScene(scene) {
   if (scene.type === "title") {
     const lines = scene.lines.map(
@@ -139,18 +271,83 @@ function cardScene(scene) {
         ${scene.sub ? `<div class="sub rise" style="--d:.75;margin-top:26px;font-size:24px">${esc(scene.sub)}</div>` : ""}
       </div>`;
   }
+  if (scene.type === "hero") {
+    const lines = scene.lines
+      .map(
+        (line, i) =>
+          `<div class="h1 rise ${i === scene.accent ? "accent" : ""}" data-fit="2" style="--d:${0.35 + i * 0.16};font-size:${scene.size ?? 72}px">${esc(line)}</div>`,
+      )
+      .join("");
+    return `
+      <div class="card ${scene.rarity ?? ""}"></div>
+      <div class="brand"><i></i>wasfun.lol</div>
+      <div class="hero-art pop" style="--d:.05">${artMarkup(scene.art, scene.rarity, "glow")}</div>
+      <div class="body" style="top:372px;right:56px" data-qa="text">
+        <div class="kicker rise" style="--d:.2">${esc(scene.kicker)}</div>
+        <div style="margin-top:20px">${lines}</div>
+        ${scene.chips?.length ? `<div class="chips rise" style="--d:.8;margin-top:24px">${chipsMarkup(scene.chips)}</div>` : ""}
+      </div>`;
+  }
+  if (scene.type === "explain") {
+    const beats = scene.beats
+      .map((b, i) => {
+        const next = scene.beats[i + 1];
+        return `<p style="--d:${b.at};--d2:${next ? next.at : 9999}">${runsMarkup(b.runs)}</p>`;
+      })
+      .join("");
+    const rc = RARITY[scene.rarity]?.color ?? "var(--accent)";
+    return `
+      <div class="card ${scene.rarity ?? ""}"></div>
+      <div class="brand"><i></i>wasfun.lol</div>
+      <div class="xcol" style="--rc:${rc}">
+        <div class="xhead rise" style="--d:0">
+          ${artMarkup(scene.art, scene.rarity)}
+          <div style="min-width:0"><div class="kicker" style="margin-bottom:10px;font-size:18px">${esc(scene.kicker)}</div>
+            <div class="nm" data-qa="text" data-fit="2">${esc(scene.name)}</div></div>
+        </div>
+        <div class="chips rise" style="--d:.15" data-qa="text">${chipsMarkup(scene.chips)}</div>
+        <div class="xlabel kicker rise" style="--d:.25"><i></i>${esc(scene.label)}</div>
+        <div class="xcard" data-qa="text" data-fit-box="1">${beats}</div>
+        ${scene.note ? `<div class="xnote rise" style="--d:.4">${esc(scene.note)}</div>` : ""}
+      </div>`;
+  }
+  if (scene.type === "diff") {
+    const rc = RARITY[scene.rarity]?.color ?? "var(--accent)";
+    const ops = (list) =>
+      list
+        .map((op) => (op.type === "del" ? `<span class="del">${esc(op.text)}</span>` : op.type === "add" ? `<span class="add">${esc(op.text)}</span>` : op.text === "…" ? `<span class="el">…</span>` : esc(op.text)))
+        .join(" ");
+    return `
+      <div class="card ${scene.rarity ?? ""}"></div>
+      <div class="brand"><i></i>wasfun.lol</div>
+      <div class="xcol" style="--rc:${rc}">
+        <div class="xhead rise" style="--d:0">
+          ${artMarkup(scene.art, scene.rarity)}
+          <div style="min-width:0"><div class="kicker" style="margin-bottom:10px;font-size:18px">${esc(scene.kicker)}</div>
+            <div class="nm" data-qa="text" data-fit="2">${esc(scene.name)}</div></div>
+        </div>
+        ${scene.chips.length ? `<div class="chips rise" style="--d:.15" data-qa="text">${chipsMarkup(scene.chips)}</div>` : ""}
+        <div class="dgroup" data-qa="text" data-fit-box="1">
+          <div class="dpanel before" style="--d:.4;--d2:${scene.afterAt}"><div class="dlabel">${esc(scene.beforeLabel)}</div>${ops(scene.before)}</div>
+          <div class="dpanel after" style="--d:${scene.afterAt}"><div class="dlabel">${esc(scene.afterLabel)}</div>${ops(scene.after)}</div>
+        </div>
+        ${scene.note ? `<div class="xnote rise" style="--d:.6">${esc(scene.note)}</div>` : ""}
+      </div>`;
+  }
   if (scene.type === "list") {
     const rows = scene.items
       .map((item, i) => {
         const r = RARITY[item.rarity] ?? null;
+        const dchip = item.direction ? `<span class="chip ${item.direction === "buff" ? "buff" : item.direction === "nerf" ? "nerf" : ""}">${esc(item.directionLabel ?? item.direction)}</span>` : "";
         const right = item.value
-          ? `<div class="val">${esc(item.value)}</div>`
+          ? `<div class="rval"><div class="val">${esc(item.value)}</div>${dchip}</div>`
           : item.tag
             ? `<div class="tag ${esc(item.tagKind ?? "changed")}">${esc(item.tag)}</div>`
             : "";
         const sub = item.sub ?? item.rarityLabel;
-        return `<div class="row slide" style="--d:${0.4 + i * 0.32}">
+        return `<div class="row slide ${item.art ? "has-art" : ""}" style="--d:${0.4 + i * 0.32}">
           <div class="bar" style="background:${r ? r.color : "oklch(0.74 0.19 295)"}"></div>
+          ${item.art ? artMarkup(item.art, item.rarity ?? null) : ""}
           <div style="min-width:0"><span class="nm">${esc(item.name)}</span>${sub ? `<span class="rt">${esc(sub)}</span>` : ""}</div>
           ${right}
         </div>`;
@@ -161,7 +358,7 @@ function cardScene(scene) {
       <div class="brand"><i></i>wasfun.lol</div>
       <div class="body" style="top:170px">
         <div class="kicker rise" style="--d:0">${esc(scene.kicker)}</div>
-        <div class="h1 rise" style="--d:.1;font-size:${scene.size ?? 64}px;margin:18px 0 34px">${esc(scene.title)}</div>
+        <div class="h1 rise" data-fit="1" style="--d:.1;font-size:${scene.size ?? 64}px;margin:18px 0 28px">${esc(scene.title)}</div>
         ${rows}
         ${scene.note ? `<div class="sub rise" style="--d:${0.6 + scene.items.length * 0.32};margin-top:18px;font-size:20px">${esc(scene.note)}</div>` : ""}
       </div>`;
@@ -211,15 +408,23 @@ const ffmpeg = spawn(
   ],
   { stdio: ["pipe", "inherit", "inherit"] },
 );
+// A crash in the page code must not leave an encoder running behind it.
+process.on("exit", () => ffmpeg.kill("SIGKILL"));
 const ffmpegDone = new Promise((resolve, reject) => {
   ffmpeg.on("exit", (code) => (code === 0 ? resolve() : reject(new Error(`ffmpeg exited ${code}`))));
 });
 
-let loadedUrl = null;
+let loadedUrl; // undefined until the first page is set up
 async function ensurePage(url) {
   if (loadedUrl === url) return;
-  await page.goto(url, { waitUntil: "load", timeout: 180000 });
-  await page.waitForTimeout(1200);
+  if (url === null) {
+    await page.setContent(
+      `<!doctype html><html lang="${esc(sb.htmlLang ?? "en")}"><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;background:#0b0a10"></body></html>`,
+    );
+  } else {
+    await page.goto(url, { waitUntil: "load", timeout: 180000 });
+    await page.waitForTimeout(1200);
+  }
   loadedUrl = url;
 }
 
@@ -257,16 +462,81 @@ async function mountOverlay(scene, siteHide) {
     },
     { css: CSS, html, fontLink, siteHide, cjkClass: sb.locale !== "en" },
   );
-  await page.evaluate(() => document.fonts.ready);
+  await page.evaluate(async () => {
+    await Promise.all(["800 40px BcDisplay", "700 20px BcDisplay", "600 30px BcBody", "800 30px BcBody"].map((f) => document.fonts.load(f).catch(() => [])));
+    await document.fonts.ready;
+    // Art: wait for every image, swap failures for a monogram and mark them.
+    const imgs = [...document.querySelectorAll("#__ov .art img")];
+    await Promise.all(imgs.map((img) => (img.complete ? Promise.resolve() : new Promise((r) => { img.onload = r; img.onerror = r; setTimeout(r, 15000); }))));
+    for (const img of imgs) {
+      if (img.naturalWidth === 0) {
+        const holder = img.closest(".art");
+        holder.dataset.artFailed = "1";
+        const mono = document.createElement("div");
+        mono.className = "mono";
+        mono.textContent = (img.alt || "?").slice(0, 1).toUpperCase();
+        img.replaceWith(mono);
+      }
+    }
+    // Shrink-to-fit: long names and the quoted text must stay inside their boxes.
+    for (const el of document.querySelectorAll("#__ov [data-fit]")) {
+      const maxLines = Number(el.dataset.fit);
+      let size = parseFloat(getComputedStyle(el).fontSize);
+      const lineH = () => parseFloat(getComputedStyle(el).lineHeight) || size;
+      let guard = 0;
+      while ((el.scrollWidth > el.clientWidth + 1 || el.getBoundingClientRect().height > lineH() * maxLines + 2) && size > 18 && guard++ < 60) {
+        size -= 2;
+        el.style.fontSize = `${size}px`;
+      }
+    }
+    const box = document.querySelector("#__ov [data-fit-box]");
+    if (box) {
+      const note = document.querySelector("#__ov .xnote");
+      const limit = 960 - 214 - (note ? 40 : 0) - box.getBoundingClientRect().top;
+      // Start large so a short quote fills the frame; long ones shrink until they fit.
+      let size = 40;
+      box.style.fontSize = `${size}px`;
+      let guard = 0;
+      while (box.getBoundingClientRect().height > limit && size > 20 && guard++ < 20) {
+        size -= 1;
+        box.style.fontSize = `${size}px`;
+      }
+    }
+  });
   await page.waitForTimeout(fontLink ? 800 : 100);
 }
 
+/** What is wrong with the scene at its final state: overflow, safe-zone breaches, art that did not load. */
+async function auditScene(index, scene) {
+  const issues = await page.evaluate(
+    ({ SAFE }) => {
+      const out = { overflow: [], outOfSafeZone: [], art: [] };
+      for (const el of document.querySelectorAll("#__ov [data-qa]")) {
+        const label = el.dataset.qa === "art" ? `art ${el.dataset.artId}` : (el.textContent || "").trim().slice(0, 40);
+        if (el.dataset.qa === "text" && (el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 4)) out.overflow.push(label);
+        const r = el.getBoundingClientRect();
+        if (r.width && (r.left < SAFE.left - 1 || r.right > SAFE.right + 1 || r.top < SAFE.top - 1 || r.bottom > SAFE.bottom + 1)) {
+          out.outOfSafeZone.push(`${label} (${Math.round(r.left)},${Math.round(r.top)} to ${Math.round(r.right)},${Math.round(r.bottom)})`);
+        }
+        if (el.dataset.qa === "art") out.art.push({ id: el.dataset.artId, via: el.dataset.artVia, ok: el.dataset.artFailed !== "1" && el.dataset.artVia !== "missing" });
+      }
+      return out;
+    },
+    { SAFE },
+  );
+  return { scene: index, type: scene.type, ...issues };
+}
+
 console.error(`rendering ${frames} frames (${total.toFixed(1)}s at ${fps}fps) -> ${outPath}`);
+if (stillsDir) mkdirSync(stillsDir, { recursive: true });
+const audits = [];
 let frame = 0;
 let elapsedScenes = 0;
+let sceneIndex = 0;
 for (const scene of scenes) {
-  const shellPath = scene.type === "site" ? scene.path : (sb.shellPath ?? scenes.find((s) => s.type === "site")?.path ?? "/");
-  await ensurePage(base + shellPath);
+  const shellUrl =
+    scene.type === "site" ? base + scene.path : needsSite ? base + (sb.shellPath ?? scenes.find((s) => s.type === "site")?.path ?? "/") : null;
+  await ensurePage(shellUrl);
   await mountOverlay(scene, scene.hide ?? []);
 
   let y0 = 0;
@@ -305,10 +575,22 @@ for (const scene of scenes) {
     await new Promise((resolve) => (ffmpeg.stdin.write(buf) ? resolve() : ffmpeg.stdin.once("drain", resolve)));
     if (frame % 60 === 0) console.error(`  frame ${frame}/${frames}`);
   }
+
+  // Final state of the scene: every animation done, for the audit and the still.
+  await page.evaluate((t) => document.getElementById("__ov").style.setProperty("--t", String(t)), scene.dur + 5);
+  audits.push(await auditScene(sceneIndex, scene));
+  if (stillsDir) await page.screenshot({ path: path.join(stillsDir, `scene-${String(sceneIndex).padStart(2, "0")}-${scene.type}.png`) });
   elapsedScenes += scene.dur;
+  sceneIndex++;
 }
 
 ffmpeg.stdin.end();
 await ffmpegDone;
 await browser.close();
+if (reportPath) {
+  writeFileSync(
+    reportPath,
+    JSON.stringify({ storyboard: path.basename(storyboardPath), seconds: Number(elapsedScenes.toFixed(2)), fps, fixtureArt: flag("fixture-art"), scenes: audits }, null, 2) + "\n",
+  );
+}
 console.error(`done: ${outPath} (${elapsedScenes.toFixed(1)}s)`);

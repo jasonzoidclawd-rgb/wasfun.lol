@@ -1,0 +1,131 @@
+name: Shorts
+
+# Renders the marketing clips with the real icons (a sandbox without network can only draw
+# placeholders), runs the clip QA gate and publishes the result for review. Nothing here
+# posts anywhere: a person watches each clip, then uploads it.
+#
+#   - artifact `shorts-<run id>`: clip.mp4, review.md, package.json, contact-sheet.png ... per clip
+#   - branch `shorts-preview`: the small files only (review, QA, contact sheet) so a reviewer
+#     or an agent can read them without downloading anything. Commits carry [skip ci].
+#
+# Manual runs: Actions > Shorts > Run workflow. The weekly run makes whatever the data
+# supports on a Friday (new wording changes, the latest patch, the best explainers).
+
+on:
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: 'Candidate ids separated by spaces (augment:twin-fire reword:augment:jeweled-gauntlet patch:latest), or "auto"'
+        default: auto
+      locale:
+        description: Language of the clips
+        default: en
+      max_explainers:
+        description: How many augment explainers "auto" adds
+        default: "3"
+  schedule:
+    - cron: "0 14 * * 5"
+  # Changing this file re-runs it, so a broken workflow is seen on its own PR.
+  pull_request:
+    paths:
+      - .github/workflows/shorts.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: shorts
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      LOCALE: ${{ inputs.locale || 'en' }}
+      IDS: ${{ inputs.ids || 'auto' }}
+      MAX_EXPLAINERS: ${{ inputs.max_explainers || '3' }}
+      BASE_URL: https://wasfun.lol
+
+    steps:
+      - uses: actions/checkout@v5.0.1
+
+      - uses: actions/setup-node@v5.0.0
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: |
+          npm ci
+          npm i --no-save playwright@1.64.0
+          npx playwright install --with-deps chromium
+          command -v ffmpeg >/dev/null || (sudo apt-get update -y && sudo apt-get install -y ffmpeg)
+
+      - name: Download the icons (CommunityDragon and Data Dragon)
+        run: ICON_FETCH_DEADLINE_MS=240000 node scripts/fetch-icons.mjs
+
+      - name: Pick candidates
+        id: pick
+        run: |
+          if [ "$IDS" = "auto" ]; then
+            npx jiti scripts/shorts/cli.ts pick --locale "$LOCALE" --max "$MAX_EXPLAINERS" > ids.txt
+          else
+            echo "$IDS" | tr ' ' '\n' | sed '/^$/d' > ids.txt
+          fi
+          echo "candidates:"; cat ids.txt
+
+      - name: Make the clips
+        run: |
+          mkdir -p out
+          failed=0
+          : > out/summary.md
+          while read -r id; do
+            [ -z "$id" ] && continue
+            dir="out/$(echo "$id" | sed 's/[^A-Za-z0-9]\+/-/g; s/^-//; s/-$//')"
+            set +e
+            npx jiti scripts/shorts/cli.ts make "$id" --locale "$LOCALE" --base "$BASE_URL" --out "$dir"
+            code=$?
+            set -e
+            case $code in
+              0) echo "- $id: pass" >> out/summary.md ;;
+              3) echo "- $id: blocked (no clip made)" >> out/summary.md ;;
+              *) echo "- $id: FAILED (exit $code), see $dir/review.md" >> out/summary.md; failed=1
+                 echo "::error title=Clip failed QA::$id (exit $code)" ;;
+            esac
+          done < ids.txt
+          cat out/summary.md >> "$GITHUB_STEP_SUMMARY"
+          echo "$failed" > out/failed.txt
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shorts-${{ github.run_id }}
+          path: out/
+          retention-days: 30
+          if-no-files-found: ignore
+
+      - name: Publish the review files to shorts-preview
+        if: always()
+        run: |
+          [ -d out ] || exit 0
+          rm -rf preview && mkdir -p preview/latest
+          for d in out/*/; do
+            [ -f "$d/storyboard.json" ] || continue
+            name=$(basename "$d")
+            mkdir -p "preview/latest/$name"
+            cp "$d"/{review.md,qa.json,report.json,package.json,storyboard.json,plan.json} "preview/latest/$name/" 2>/dev/null || true
+            [ -f "$d/contact-sheet.png" ] && ffmpeg -y -loglevel error -i "$d/contact-sheet.png" -q:v 4 "preview/latest/$name/contact-sheet.jpg"
+          done
+          cp out/summary.md preview/latest/ 2>/dev/null || true
+          echo "run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" > preview/latest/RUN.txt
+          cd preview
+          git init -q -b shorts-preview
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "shorts preview for run ${{ github.run_id }} [skip ci]"
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:shorts-preview
+
+      - name: Fail the run when a clip failed QA
+        run: '[ "$(cat out/failed.txt 2>/dev/null || echo 0)" = "0" ]'

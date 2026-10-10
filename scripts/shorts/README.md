@@ -1,27 +1,65 @@
 # Short-video clips
 
-Vertical 1080x1920 clips for YouTube Shorts, TikTok and Bilibili, built from the site's own data and screens. Deterministic: the same storyboard renders the same video.
+Vertical 1080x1920 clips for YouTube Shorts, TikTok and Bilibili, made from the site's own data. A clip exists only when the data gives a viewer something real to learn; a candidate with too little text is blocked with the reason, never padded. Deterministic: the same data renders the same video. Nothing here posts anything.
 
-Rules every clip follows (owner decision 2026-10-10): no augment win rates, pick rates, tier letters or "take this" lines; no count of new augments before release day; the end card carries the Riot disclaimer. Tests: `src/lib/__tests__/shorts-storyboards.test.ts`.
+Rules every clip follows (owner decision 2026-10-10): no augment win rates, pick rates, tier letters or "take this" lines; no count of new augments before release day; the closing card carries the Riot disclaimer. The copy rules are enforced by `qa.ts`, not by memory.
 
-## Make a clip
+## The workflow
 
-```bash
-# 1. storyboard from data  (formats: pbe = Mayhem augments on the PBE, patch = patch-day changes)
-npx jiti scripts/shorts/make-storyboard.ts pbe   zh-TW --out sb.json
-npx jiti scripts/shorts/make-storyboard.ts patch en --patch 26.21 --out sb.json
-
-# 2. render against a running site (production, or `npm run dev` on :3100)
-npm i --no-save playwright          # not a repo dependency
-node scripts/shorts/render-short.mjs sb.json clip.mp4 --base https://wasfun.lol
+```
+candidates → plan → render → qa → package → review
 ```
 
-Needs node 20+ and ffmpeg. Use `--exe /path/to/chromium` for an installed browser and `--block-art` only where CommunityDragon is unreachable (champion and augment icons then show as blank tiles).
+```bash
+npx jiti scripts/shorts/cli.ts candidates                  # what the data supports, with scores and block reasons
+npx jiti scripts/shorts/cli.ts pick --max 3                # ids worth making now (news first), one per line
+npx jiti scripts/shorts/cli.ts make augment:twin-fire      # all stages into clips/augment-twin-fire/en/
+npx jiti scripts/shorts/cli.ts make reword:augment:jeweled-gauntlet --locale zh-TW
+npx jiti scripts/shorts/cli.ts make patch:latest
+```
 
-Exit code 3 from the storyboard step means the data holds nothing worth a clip (for example no augment events on the PBE).
+Each stage also runs alone (`plan`, `render <dir>`, `qa <dir>`, `package <dir>`), so a person or an agent can redo one step. `make` exits 3 when the candidate is blocked and 1 when QA fails.
+
+| Candidate id | Clip | Source |
+| --- | --- | --- |
+| `augment:<slug>` | "What does X do?": the augment's own text, numbers highlighted, shown line by line | `augments.json` (live augments) |
+| `reword:<augment\|item>:<slug>` | Before/after wording with the changed words marked | `pbe-preview.json` text events |
+| `patch:<version\|latest>` | Patch-day lists: champion and item changes with buff/nerf marks, then the site | `patch-notes.json` (a CommunityDragon diff) |
+| `pbe-new` | New PBE augments | Blocked until the files hold readable text (today: names and rarity only) |
+
+### What each stage guarantees
+
+- **candidates / plan** (`facts.ts`, `formats.ts`): a clip is ready only when its source text is complete (no `@value@`, `{{token}}` or markup left), fits a short, and has enough to say. Game text is quoted, never reworded; every quote carries a pointer to its source row.
+- **render** (`render-short.mjs`): frames are drawn from CSS animations that are scrubbed, so the output is deterministic. Art comes from `public/assets/icons` (`node scripts/fetch-icons.mjs`), then the remote URL, then a monogram. The renderer audits every scene for text overflow, content outside the platform-safe area, and art that failed to load.
+- **qa** (`qa.ts`): banned-word copy lint (win rate, best/pick advice, tier letters, new-augment counts, endorsement claims), 10–30 s length, closing disclaimer, each quote re-read from its source file, a re-plan that must give the same scenes (so a clip rendered before a data refresh cannot go out stale), and the render audit. Placeholder art (`--fixture-art`) fails QA unless `--allow-fixture-art`, so a layout preview cannot be posted by mistake.
+- **package** (`package.ts`): YouTube / Bilibili titles and descriptions, a TikTok caption, tracked links (`utm_source=<platform>&utm_medium=short&utm_campaign=<kind>`), the data credit, the Riot disclaimer and a before-posting checklist.
+- **review**: `review.md` lists QA results, what the clip quotes and where from, the captions and the checklist. `contact-sheet.png` shows one still per scene.
+
+## Real art needs a network
+
+CommunityDragon and Data Dragon are blocked in some sandboxes; render there with `--fixture-art --allow-fixture-art` to check layout only. The `Shorts` workflow (`.github/workflows/shorts.yml`) renders with the real icons on a runner: run it from Actions, or wait for the Friday run. It uploads an artifact with every clip and publishes the small review files (contact sheets, QA, captions) to the `shorts-preview` branch.
+
+## Setup outside the repo
+
+```bash
+npm i --no-save playwright && npx playwright install chromium   # not a repo dependency
+```
+
+Needs node 20+ and ffmpeg. `--exe /path/to/chromium` uses an installed browser. Render flags: `--base URL` (site for `site` scenes, default `http://localhost:3100`), `--icons-dir`, `--fixture-art`, `--block-art`, `--fps`, `--jpeg-quality`.
 
 ## Before posting
 
-- Watch the clip. Patch-day numbers come from CommunityDragon diffs; check each row against Riot's notes. Lists whose ranks jump more than 4x are dropped as data glitches, but other glitches can get through.
-- Copy outside English is machine-written (`storyboards.ts`); get a native read first.
+- Watch the clip once with the sound off. Patch-day numbers come from CommunityDragon diffs: check each row against Riot's notes.
+- Copy outside English is machine-written (`storyboards.ts`, `explainer.ts`, `reword.ts`, `package.ts`); get a native read first.
 - Sound is not baked in: add a licensed sound inside each app.
+- Descriptions are quoted from the game files via the LoL Wiki and CommunityDragon. Say so in the description (the package does) and confirm the wiki's licence terms before monetizing.
+
+## Tests
+
+`src/lib/__tests__/shorts-*.test.ts` (facts, explainer, reword, formats, qa, package, storyboards).
+
+## Not built yet
+
+- Augment and item wording changes in a *live* patch (`patch-notes.json` tooltip diffs) as wording-diff clips. Today only the PBE feed produces them.
+- New-PBE-augment clips: wait for the roster rows to get text (names alone are not a clip).
+- Voiceover or music: platform tools do this better and licensing stays with the poster.

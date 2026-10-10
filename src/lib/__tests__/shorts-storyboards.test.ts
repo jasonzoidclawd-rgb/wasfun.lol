@@ -260,11 +260,21 @@ describe("buildPatchDayStoryboard", () => {
   const build = (locale: (typeof LOCALES)[number], patch = patchFixture()) =>
     buildPatchDayStoryboard({ patch, catalogs: CATALOGS, labels: LABELS, locale })!;
 
-  it("puts the version in the hook and builds champion, augment and item lists", () => {
+  it("puts the version in the hook and builds champion and item lists", () => {
     const sb = build("en");
-    expect(types(sb)).toEqual(["title", "list", "list", "list", "site", "end"]);
+    expect(types(sb)).toEqual(["title", "list", "list", "site", "end"]);
     expect(JSON.stringify(sb.scenes[0])).toContain("26.20");
+    expect(lists(sb).map((scene) => scene.title)).toEqual(["Champion balance", "Item changes"]);
+  });
+
+  it("leaves out augment text changes (a name and 'changed' tells nobody anything) but keeps added and removed ones", () => {
+    const patch = patchFixture();
+    const augments = patch.sections.find((section) => section.id === "augments")!;
+    augments.changes.push(change("sonic-boom", "Sonic Boom", "augment", [{ label: "tooltip", before: "", after: "Deal damage." }]));
+    augments.changes[augments.changes.length - 1].kind = "added";
+    const sb = build("en", patch);
     expect(lists(sb).map((scene) => scene.title)).toEqual(["Champion balance", "Augment changes", "Item changes"]);
+    expect(lists(sb)[1].items.map((row) => row.name)).toEqual(["Sonic Boom"]);
   });
 
   it("lists the champions with the most clean changes first, capped at four, glitches dropped", () => {
@@ -279,14 +289,12 @@ describe("buildPatchDayStoryboard", () => {
     const champions = lists(build("zh-TW"))[0].items.map((row) => row.name);
     expect(champions).toContain("卡莎碧雅");
     expect(champions).toContain("Lucian");
-    expect(lists(build("zh-TW"))[1].items[0].name).toBe("強化攻擊");
   });
 
-  it("skips augments whose only change is the name key and items the site does not know", () => {
+  it("skips items the site does not know", () => {
     const sb = build("en");
-    expect(lists(sb)[1].items.map((row) => row.name)).toEqual(["Juiced"]);
-    expect(lists(sb)[2].items.map((row) => row.name)).toEqual(["Warmog's Armor"]);
-    expect(lists(sb)[2].items[0]).toMatchObject({ value: "10 → 30", sub: "Health Regen" });
+    expect(lists(sb)[1].items.map((row) => row.name)).toEqual(["Warmog's Armor"]);
+    expect(lists(sb)[1].items[0]).toMatchObject({ value: "10 → 30", sub: "Health Regen" });
   });
 
   it("lists an item once when the patch changes it in two game modes", () => {
@@ -297,11 +305,52 @@ describe("buildPatchDayStoryboard", () => {
         { label: "description", before: "60 Health 10 Health Regen", after: "60 Health 30 Health Regen" },
       ]),
     );
-    expect(lists(build("en", patch))[2].items.map((row) => row.name)).toEqual(["Warmog's Armor"]);
+    expect(lists(build("en", patch))[1].items.map((row) => row.name)).toEqual(["Warmog's Armor"]);
   });
 
   it("drops the item detail line outside English, where descriptions are English only", () => {
-    expect(lists(build("ja"))[2].items[0].sub).toBeUndefined();
+    expect(lists(build("ja"))[1].items[0].sub).toBeUndefined();
+  });
+
+  it("gives champion rows their icon and a buff or nerf mark", () => {
+    const catalogs = { ...CATALOGS, champions: CATALOGS.champions.map((c) => ({ ...c, icon: `https://example.test/${c.slug}.png` })) };
+    const sb = buildPatchDayStoryboard({ patch: patchFixture(), catalogs, labels: LABELS, locale: "en" })!;
+    const rows = lists(sb)[0].items;
+    expect(rows.find((r) => r.name === "Ashe")).toMatchObject({
+      art: { kind: "champ", id: "ashe", url: "https://example.test/ashe.png", alt: "Ashe" },
+      direction: "nerf",
+      directionLabel: "Nerf",
+    });
+    expect(rows.find((r) => r.name === "Lucian")).toMatchObject({ direction: "buff", directionLabel: "Buff" });
+    // The cooldown of the last rank went up, so that is a nerf.
+    expect(rows.find((r) => r.name === "Cassiopeia")).toMatchObject({ direction: "nerf" });
+  });
+
+  it("labels the direction in the clip's language", () => {
+    const sb = build("zh-TW");
+    expect(lists(sb)[0].items.find((r) => r.name === "Lucian")).toMatchObject({ directionLabel: "增強" });
+  });
+
+  it("gives item rows their art by the id in the link, and leaves out the retro item set", () => {
+    const patch = patchFixture();
+    const items = patch.sections.find((section) => section.id === "new_items")!;
+    const withHref = (slug: string, name: string, href: string, before: string, after: string) => {
+      const c = change(slug, name, "item", [{ label: "description", before, after }]);
+      c.targets![0].href = href;
+      return c;
+    };
+    items.changes = [
+      withHref("warmogs-armor", "Warmog's Armor", "/items/223083", "1000 Health 10 Health Regen", "1000 Health 30 Health Regen"),
+      withHref("spirit-visage", "Spirit Visage", "/items/773065", "400 Health 20 Health Regen", "400 Health 40 Health Regen"),
+    ];
+    const catalogs = { ...CATALOGS, items: [{ slug: "warmogs-armor", name: "Warmog's Armor", id: 223083, icon: "https://example.test/223083.png" }] };
+    const sb = buildPatchDayStoryboard({ patch, catalogs, labels: LABELS, locale: "en" })!;
+    const rows = lists(sb).find((scene) => scene.title === "Item changes")!.items;
+    expect(rows.map((r) => r.name)).toEqual(["Warmog's Armor"]);
+    expect(rows[0]).toMatchObject({
+      art: { kind: "item", id: "223083", url: "https://example.test/223083.png", alt: "Warmog's Armor" },
+      direction: "buff",
+    });
   });
 
   it("returns null when nothing usable changed", () => {

@@ -120,9 +120,13 @@ describe("data publishers run normal CI before they push", () => {
 
   // The repository's default GITHUB_TOKEN is read-only, so only a workflow
   // that asks for write access can push.
-  const publishers = readdirSync(workflowsDir).filter(
+  const writers = readdirSync(workflowsDir).filter(
     (file) => /\.ya?ml$/.test(file) && /contents:\s*write|write-all|\bgit push\b/.test(read(file)),
   );
+  // Workflows that publish review files to a throwaway branch nothing is deployed from. They are held
+  // to a narrower rule below instead: they may push only that branch, never a branch Vercel builds.
+  const REVIEW_BRANCH_ONLY: Record<string, string> = { "shorts.yml": "shorts-preview" };
+  const publishers = writers.filter((file) => !(file in REVIEW_BRANCH_ONLY));
 
   test("finds the normal-CI checks and the publishers", () => {
     expect(required).toEqual(
@@ -157,5 +161,21 @@ describe("data publishers run normal CI before they push", () => {
       .filter((step) => !commands(step).some((c) => /^set \+e\b/.test(c)))
       .flatMap((step) => commands(step).map((c) => checkKey(step, c)));
     expect(required.filter((check) => !enforced.includes(check))).toEqual([]);
+  });
+});
+
+describe("review-branch workflows push only their own branch", () => {
+  const workflowsDir = path.join(process.cwd(), ".github/workflows");
+  const read = (file: string) => readFileSync(path.join(workflowsDir, file), "utf-8");
+  const REVIEW_BRANCH_ONLY: Record<string, string> = { "shorts.yml": "shorts-preview" };
+
+  test.each(Object.entries(REVIEW_BRANCH_ONLY))("%s pushes only %s, and without starting CI", (file, branch) => {
+    const source = read(file);
+    const pushes = source.split("\n").filter((line) => /\bgit push\b/.test(line));
+    expect(pushes.length).toBeGreaterThan(0);
+    for (const line of pushes) expect(line).toMatch(new RegExp(`HEAD:${branch}\\s*$`));
+    // Nothing may name a branch that production or normal CI follows.
+    expect(source).not.toMatch(/HEAD:(main|master)\b|refs\/heads\/(main|master)\b/);
+    expect(source).toContain("[skip ci]");
   });
 });

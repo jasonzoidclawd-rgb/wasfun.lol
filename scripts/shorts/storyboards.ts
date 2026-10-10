@@ -14,7 +14,9 @@
 export type Locale = "en" | "zh-TW" | "zh-CN" | "ja" | "ko";
 export const LOCALES: readonly Locale[] = ["en", "zh-TW", "zh-CN", "ja", "ko"];
 
-type Rarity = "silver" | "gold" | "prismatic";
+import { classifyDirection, type DiffOp, type Direction } from "./facts";
+
+export type Rarity = "silver" | "gold" | "prismatic";
 export type TagKind = "new" | "gone" | "changed";
 
 export interface ListItem {
@@ -26,10 +28,85 @@ export interface ListItem {
   tag?: string;
   tagKind?: TagKind;
   rarity?: Rarity | null;
+  /** Icon shown at the start of the row. */
+  art?: ArtRef | null;
+  /** Buff or nerf as read from the numbers, and its label in the clip's language. */
+  direction?: Direction;
+  directionLabel?: string;
+}
+
+/** Art is named, not linked: the renderer resolves it from the downloaded icon folder first, then `url`. */
+export interface ArtRef {
+  kind: "aug" | "champ" | "item";
+  id: string;
+  url?: string | null;
+  alt: string;
+}
+
+export type ChipTone = "silver" | "gold" | "prismatic" | "neutral" | "buff" | "nerf";
+export interface Chip {
+  text: string;
+  tone?: ChipTone;
+}
+
+/** A run of game text; `num` runs are drawn highlighted. */
+export interface RunText {
+  text: string;
+  num?: boolean;
+}
+
+/** One claim on screen and the data file it was read from; qa.ts re-checks it against that file. */
+export interface StoryFact {
+  source: { file: string; key: string; field: string };
+  /** The exact text the clip quotes from that field. */
+  value: string;
 }
 
 export type Scene =
   | { type: "title"; dur: number; kicker: string; lines: string[]; sub?: string; size?: number }
+  | {
+      type: "hero";
+      dur: number;
+      kicker: string;
+      art: ArtRef | null;
+      rarity: Rarity | null;
+      lines: string[];
+      /** Index of the line drawn in the accent colour. */
+      accent?: number;
+      chips?: Chip[];
+      size?: number;
+    }
+  | {
+      type: "diff";
+      dur: number;
+      kicker: string;
+      art: ArtRef | null;
+      rarity: Rarity | null;
+      name: string;
+      chips: Chip[];
+      beforeLabel: string;
+      afterLabel: string;
+      /** Quoted game text: unchanged and removed words. */
+      before: DiffOp[];
+      /** Unchanged and added words. */
+      after: DiffOp[];
+      /** Seconds into the scene when the "after" panel appears. */
+      afterAt: number;
+      note?: string;
+    }
+  | {
+      type: "explain";
+      dur: number;
+      kicker: string;
+      art: ArtRef | null;
+      rarity: Rarity | null;
+      name: string;
+      chips: Chip[];
+      label: string;
+      /** Quoted game text, one sentence per beat, revealed in order at `at` seconds. */
+      beats: { runs: RunText[]; at: number }[];
+      note?: string;
+    }
   | { type: "list"; dur: number; kicker: string; title: string; items: ListItem[]; note?: string; size?: number }
   | {
       type: "site";
@@ -48,8 +125,13 @@ export interface Storyboard {
   locale: Locale;
   htmlLang: string;
   fps: number;
-  shellPath: string;
+  /** A site page the scenes sit on; omitted for clips made only of cards (no running site needed). */
+  shellPath?: string;
   scenes: Scene[];
+  /** Candidate id such as "augment:tripleshot"; set by the pipeline. */
+  id?: string;
+  /** Every quoted claim with its source, re-checked by qa.ts. */
+  facts?: StoryFact[];
 }
 
 interface Copy {
@@ -73,6 +155,7 @@ interface Copy {
   patchHook: (version: string) => string[];
   patchSub: string;
   patchSite: string;
+  direction: Record<Direction, string>;
 }
 
 // Machine-written outside English; every non-English line needs a native read before posting.
@@ -99,6 +182,7 @@ const COPY: Record<Locale, Copy> = {
     patchHook: (v) => [`Patch ${v}`, "is live"],
     patchSub: "Champion, item and augment changes.",
     patchSite: "Every change, one page",
+    direction: { buff: "Buff", nerf: "Nerf", adjusted: "Adjusted" },
   },
   "zh-TW": {
     htmlLang: "zh-TW",
@@ -122,6 +206,7 @@ const COPY: Record<Locale, Copy> = {
     patchHook: (v) => [`${v} 版本`, "正式上線"],
     patchSub: "英雄、裝備、增幅變動一覽",
     patchSite: "所有變動，一頁看完",
+    direction: { buff: "增強", nerf: "削弱", adjusted: "調整" },
   },
   "zh-CN": {
     htmlLang: "zh-CN",
@@ -145,6 +230,7 @@ const COPY: Record<Locale, Copy> = {
     patchHook: (v) => [`${v} 版本`, "正式上线"],
     patchSub: "英雄、装备、强化符文变动一览",
     patchSite: "所有变动，一页看完",
+    direction: { buff: "加强", nerf: "削弱", adjusted: "调整" },
   },
   ja: {
     htmlLang: "ja",
@@ -168,6 +254,7 @@ const COPY: Record<Locale, Copy> = {
     patchHook: (v) => [`パッチ${v}`, "実装"],
     patchSub: "チャンピオン・アイテム・オーグメントの変更",
     patchSite: "すべての変更を1ページで",
+    direction: { buff: "強化", nerf: "弱体化", adjusted: "調整" },
   },
   ko: {
     htmlLang: "ko",
@@ -191,8 +278,23 @@ const COPY: Record<Locale, Copy> = {
     patchHook: (v) => [`패치 ${v}`, "적용"],
     patchSub: "챔피언·아이템·증강 변경점",
     patchSite: "모든 변경점을 한 페이지에",
+    direction: { buff: "버프", nerf: "너프", adjusted: "조정" },
   },
 };
+
+/** The shared closing card: site, tagline and the Riot disclaimer. */
+export function endSceneFor(locale: Locale): Scene {
+  return endScene(COPY[locale], locale);
+}
+
+/** URL path prefix of a locale's site pages ("" for English). */
+export function localePrefix(locale: Locale): string {
+  return COPY[locale].prefix;
+}
+
+export function htmlLangFor(locale: Locale): string {
+  return COPY[locale].htmlLang;
+}
 
 const ROW_CAP = { added: 4, removed: 4, changed: 3, champions: 4, augments: 3, items: 3 } as const;
 const isCjk = (locale: Locale) => locale !== "en";
@@ -374,8 +476,16 @@ export function formatMetricChange(
   return { sub: slot ? `${slot} · ${fields[field]}` : fields[field], value: `${from} → ${to}` };
 }
 
+/** Buff or nerf for one numeric metric, or null when it is not a clean numeric change. */
+export function metricDirection(label: string, before: unknown, after: unknown): Direction | null {
+  const b = toNumbers(before);
+  const a = toNumbers(after);
+  if (!b || !a || b.length !== a.length || hasGlitch(b) || hasGlitch(a)) return null;
+  return classifyDirection(label, b, a);
+}
+
 /** First number that changed in two same-length English descriptions: "20 Ability Haste" -> "10". */
-function describeItemChange(before: string, after: string): { value: string; sub: string } | null {
+function describeItemChange(before: string, after: string): { value: string; sub: string; from: number; to: number } | null {
   const a = before.split(/\s+/);
   const b = after.split(/\s+/);
   if (a.length !== b.length) return null;
@@ -386,7 +496,7 @@ function describeItemChange(before: string, after: string): { value: string; sub
       for (let j = i + 1; j < a.length && words.length < 2 && !numeric.test(a[j]) && /^[A-Za-z']+$/.test(a[j]); j++) {
         words.push(a[j]);
       }
-      return { value: `${a[i]} → ${b[i]}`, sub: words.join(" ") };
+      return { value: `${a[i]} → ${b[i]}`, sub: words.join(" "), from: parseFloat(a[i]), to: parseFloat(b[i]) };
     }
   }
   return null;
@@ -404,13 +514,16 @@ export interface PatchLabels {
 export interface NamedRow {
   slug: string;
   name: string;
+  id?: string | number;
+  augmentId?: string | number;
+  icon?: string;
   [localizedName: string]: unknown;
 }
 
 interface PatchChangeLike {
   kind: string;
   subject: Record<string, string | undefined>;
-  targets?: { type: string; slug: string; name: string; known?: boolean; names?: Record<string, string> }[];
+  targets?: { type: string; slug: string; name: string; known?: boolean; names?: Record<string, string>; href?: string }[];
   metrics?: { label: string; before: unknown; after: unknown }[];
 }
 
@@ -440,6 +553,11 @@ export interface PatchDayInput {
   locale: Locale;
 }
 
+/** Item ids 770000-779999: an old-style item set that is not part of Mayhem (see the item filter below). */
+export function isRetroItemId(id: string): boolean {
+  return /^77\d{4}$/.test(id);
+}
+
 /** Null when no change in the patch is clean enough to put on screen. */
 export function buildPatchDayStoryboard({ patch, catalogs, labels, locale }: PatchDayInput): Storyboard | null {
   const c = COPY[locale];
@@ -457,8 +575,18 @@ export function buildPatchDayStoryboard({ patch, catalogs, labels, locale }: Pat
         .map((m) => formatMetricChange(m.label, m.before, m.after, labels.fields))
         .filter((m): m is { sub: string; value: string } => m !== null);
       if (!metrics.length) return [];
-      const name = localName(champions.get(target.slug), target.name, locale);
-      return [{ count: metrics.length, item: { name, sub: metrics[0].sub, value: metrics[0].value } as ListItem }];
+      const row = champions.get(target.slug);
+      const name = localName(row, target.name, locale);
+      const lead = (change.metrics ?? []).find((m) => formatMetricChange(m.label, m.before, m.after, labels.fields) !== null);
+      const direction = lead ? metricDirection(lead.label, lead.before, lead.after) : null;
+      const item: ListItem = {
+        name,
+        sub: metrics[0].sub,
+        value: metrics[0].value,
+        art: { kind: "champ", id: target.slug, url: row?.icon ?? null, alt: target.name },
+        ...(direction ? { direction, directionLabel: c.direction[direction] } : {}),
+      };
+      return [{ count: metrics.length, item }];
     })
     .sort((x, y) => y.count - x.count || x.item.name.localeCompare(y.item.name))
     .slice(0, ROW_CAP.champions)
@@ -471,9 +599,14 @@ export function buildPatchDayStoryboard({ patch, catalogs, labels, locale }: Pat
       // A "name" change is the scraper picking up a second stringtable key, not a rework.
       const metrics = (change.metrics ?? []).filter((m) => m.label !== "name");
       if (!metrics.length) return [];
-      const kind = change.kind === "added" ? "new" : change.kind === "removed" ? "gone" : "changed";
+      // "Juiced: effect text changed" tells a viewer nothing. A reworded augment is a wording-diff clip
+      // (reword.ts); here only an augment that arrived or left is news without its text.
+      if (change.kind !== "added" && change.kind !== "removed") return [];
+      const kind = change.kind === "added" ? "new" : "gone";
+      const row = augments.get(target.slug);
       return [{
-        name: localName(augments.get(target.slug), target.name, locale),
+        name: localName(row, target.name, locale),
+        art: { kind: "aug", id: row?.augmentId === undefined ? target.slug : String(row.augmentId), url: row?.icon ?? null, alt: target.name },
         sub: labels.fields[metrics[0].label] ?? "",
         tag: labels.kinds[change.kind] ?? labels.kinds.changed,
         tagKind: kind,
@@ -485,11 +618,23 @@ export function buildPatchDayStoryboard({ patch, catalogs, labels, locale }: Pat
     .flatMap((change): ListItem[] => {
       const target = change.targets?.[0];
       if (!target || target.known === false) return [];
+      const itemId = /\/items\/(\d+)$/.exec(target.href ?? "")?.[1] ?? null;
+      // 77xxxx rows are an old-style item set, not Mayhem items (descriptions use a jade tag, stats like
+      // Cooldown Reduction); their changes would be another mode's news. Revisit with the owner's call.
+      if (itemId && isRetroItemId(itemId)) return [];
       const description = (change.metrics ?? []).find((m) => m.label === "description");
       const detail = description ? describeItemChange(String(description.before), String(description.after)) : null;
       if (!detail) return [];
+      const catalogRow = itemId ? catalogs.items.find((row) => String(row.id) === itemId) : undefined;
+      const direction = classifyDirection(detail.sub, [detail.from], [detail.to]);
       // Item text is English only in the data, so the stat name is shown only in English.
-      return [{ name: target.name, value: detail.value, ...(locale === "en" && detail.sub ? { sub: detail.sub } : {}) }];
+      return [{
+        name: target.name,
+        value: detail.value,
+        ...(locale === "en" && detail.sub ? { sub: detail.sub } : {}),
+        ...(itemId ? { art: { kind: "item" as const, id: itemId, url: catalogRow?.icon ?? null, alt: target.name } } : {}),
+        ...(direction !== "adjusted" ? { direction, directionLabel: c.direction[direction] } : {}),
+      }];
     })
     // The same item can be changed once per game mode; the clip lists it once.
     .filter((row, i, all) => all.findIndex((other) => other.name === row.name) === i)
