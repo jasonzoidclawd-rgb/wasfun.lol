@@ -7,6 +7,7 @@ use std::sync::Arc;
 pub mod calibration;
 mod collector;
 pub mod detection;
+mod display_mode;
 mod game_window;
 mod lcu;
 pub mod member;
@@ -571,6 +572,13 @@ fn set_click_through(app: tauri::AppHandle, ignore: bool) {
     }
 }
 
+/// How League is set to display, read from its settings files. The main window
+/// uses it to explain why the overlay may not show in Fullscreen.
+#[tauri::command]
+fn get_display_mode() -> display_mode::DisplayMode {
+    display_mode::read_display_mode(&lcu::league_install_directories())
+}
+
 /// Returns true if League of Legends is the frontmost application
 #[tauri::command]
 fn is_league_foreground() -> bool {
@@ -638,6 +646,7 @@ pub fn run() {
             set_click_through,
             open_screen_recording_settings,
             is_league_foreground,
+            get_display_mode,
             collector::get_collector_status,
             collector::set_collector_consent,
             collector::set_collector_paused,

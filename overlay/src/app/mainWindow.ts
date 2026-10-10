@@ -76,7 +76,7 @@ export function phaseLabel(phase: GamePhase): string {
   return PHASE_LABELS[phase] ?? "unknown";
 }
 
-export type StatusTone = "ok" | "accent" | "muted" | "error";
+export type StatusTone = "ok" | "accent" | "muted" | "warn" | "error";
 
 export interface StatusLine {
   text: string;
@@ -102,6 +102,27 @@ export function gameStatus(detection: GameDetection | null): StatusLine {
     return { text: `Client · ${phaseLabel(detection.phase)}`, tone: "muted" };
   }
   return { text: `Other mode · ${phaseLabel(detection.phase)}`, tone: "muted" };
+}
+
+export type DisplayMode = "fullscreen" | "windowed" | "borderless" | "unknown";
+
+/** How League is set to display; Fullscreen is the one mode the overlay may not show in. */
+export function displayModeStatus(mode: DisplayMode | null): StatusLine {
+  switch (mode) {
+    case "borderless":
+      return { text: "Borderless · overlay shows on the game", tone: "ok" };
+    case "windowed":
+      return { text: "Windowed · overlay shows on the game", tone: "ok" };
+    case "fullscreen":
+      return {
+        text: "Fullscreen · if grades don't show, switch League to Borderless",
+        tone: "warn",
+      };
+    case "unknown":
+      return { text: "Not detected", tone: "muted" };
+    default:
+      return { text: "Checking…", tone: "muted" };
+  }
 }
 
 export function overlayStatus(

@@ -10,6 +10,7 @@ import {
   INITIAL_UPDATE_STATE,
   SETTINGS_CHANGED_EVENT,
   clientStatus,
+  displayModeStatus,
   collectorStatus,
   errorMessage,
   exportedTodayText,
@@ -20,6 +21,7 @@ import {
   updateStateText,
   type AppInfo,
   type AppSettings,
+  type DisplayMode,
   type GameDetection,
   type StatusLine,
 } from "./mainWindow";
@@ -71,6 +73,7 @@ export function MainWindow() {
   const [settings, setSettings] = useState<AppSettings | null>(null);
   const [settingsError, setSettingsError] = useState<string | null>(null);
   const [detection, setDetection] = useState<GameDetection | null>(null);
+  const [displayMode, setDisplayMode] = useState<DisplayMode | null>(null);
   const [updateState, dispatch] = useReducer(updateReducer, INITIAL_UPDATE_STATE);
   const updateHandleRef = useRef<UpdateHandle>(null);
   const autoCheckedRef = useRef(false);
@@ -102,6 +105,17 @@ export function MainWindow() {
     });
     return () => { disposed = true; unlisten?.(); };
   }, []);
+
+  // League's display mode can change between games, so read it again whenever
+  // the client or game phase changes.
+  const detectionPhase = detection?.phase;
+  useEffect(() => {
+    let cancelled = false;
+    invoke<DisplayMode>("get_display_mode")
+      .then((mode) => { if (!cancelled) setDisplayMode(mode); })
+      .catch(() => { if (!cancelled) setDisplayMode("unknown"); });
+    return () => { cancelled = true; };
+  }, [detectionPhase]);
 
   const checkForUpdates = useCallback(async () => {
     updateHandleRef.current = await runUpdateCheck(dispatch);
@@ -158,6 +172,7 @@ export function MainWindow() {
         <StatusRow label="League client" line={clientStatus(detection)} />
         <StatusRow label="Game" line={gameStatus(detection)} />
         <StatusRow label="Overlay" line={overlayStatus(settings, detection)} />
+        <StatusRow label="Screen mode" line={displayModeStatus(displayMode)} />
       </section>
 
       <section className="mw-card" aria-label="Settings">

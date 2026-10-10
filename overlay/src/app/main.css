@@ -13,6 +13,7 @@
   --mw-accent-dim: oklch(0.74 0.19 295 / 0.15);
   --mw-ok: #22c55e;
   --mw-error: #ff4655;
+  --mw-warn: #fbbf24;
   --mw-radius-card: 0;
   --mw-radius-badge: 6px;
   --mw-font-display: "Barlow Condensed", "Barlow", system-ui, sans-serif;
@@ -107,6 +108,7 @@
 .tone-ok { color: var(--mw-ok); }
 .tone-accent { color: var(--mw-accent); }
 .tone-muted { color: var(--mw-text-muted); }
+.tone-warn { color: var(--mw-warn); }
 .tone-error { color: var(--mw-error); }
 
 .mw-sub {

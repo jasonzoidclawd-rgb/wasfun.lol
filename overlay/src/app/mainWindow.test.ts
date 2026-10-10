@@ -3,6 +3,7 @@ import {
   INITIAL_UPDATE_STATE,
   clientStatus,
   collectorStatus,
+  displayModeStatus,
   exportedTodayText,
   gameStatus,
   isGamePhase,
@@ -127,5 +128,23 @@ describe("update state reducer", () => {
     expect(updateStateText(failed)).toBe("Update failed: offline");
     expect(updateBusy(failed)).toBe(false);
     expect(updateReducer(failed, { type: "check" })).toEqual({ status: "checking" });
+  });
+});
+
+describe("display mode status", () => {
+  it("is quiet until the mode is known", () => {
+    expect(displayModeStatus(null)).toEqual({ text: "Checking…", tone: "muted" });
+    expect(displayModeStatus("unknown")).toEqual({ text: "Not detected", tone: "muted" });
+  });
+
+  it("says the overlay shows in Borderless and Windowed", () => {
+    expect(displayModeStatus("borderless").tone).toBe("ok");
+    expect(displayModeStatus("windowed").tone).toBe("ok");
+  });
+
+  it("warns, without blocking, for Fullscreen", () => {
+    const line = displayModeStatus("fullscreen");
+    expect(line.tone).toBe("warn");
+    expect(line.text).toContain("Borderless");
   });
 });
