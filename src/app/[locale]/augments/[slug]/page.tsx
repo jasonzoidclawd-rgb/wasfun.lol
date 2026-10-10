@@ -72,6 +72,8 @@ const RARITY_BADGE: Record<AugmentRarity, string> = {
   silver: "rarity-silver border-current",
 };
 
+const KIT_TAGS = new Set(["attack", "ability", "cc", "crit", "dot", "haste", "heal_shield", "movement", "on_hit", "tank", "mana"]);
+
 // ─── Static params ────────────────────────────────────────────────────────────
 
 export const dynamicParams = false;
@@ -160,6 +162,8 @@ export default async function AugmentDetailPage({
   const graded = augmentId ? (pack!.tierLists[augment.rarity].find((o) => o.id === augmentId) ?? null) : null;
   const tt = await getTranslations("tiers");
   const tp = await getTranslations("pick");
+  const tb = await getTranslations("bc");
+  const kitTagLabel = (tag: string) => (KIT_TAGS.has(tag) ? tb(`kitTag.${tag}`) : tag);
 
   const wikiUrl = `https://wiki.leagueoflegends.com/en-us/${encodeURIComponent(
     augment.name.replace(/ /g, "_"),
@@ -297,7 +301,7 @@ export default async function AugmentDetailPage({
                       key={tag}
                       className="text-[11px] px-2 py-0.5 rounded border border-[var(--color-border)] bg-[var(--color-bg-card)] text-[var(--color-text-secondary)]"
                     >
-                      {tag}
+                      {kitTagLabel(tag)}
                     </span>
                   ))}
                 </div>

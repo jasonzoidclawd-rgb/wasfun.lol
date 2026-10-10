@@ -235,5 +235,56 @@ class AugmentBaseCatalogTests(unittest.TestCase):
         self.assertEqual(by_id["BloodMoneyBurn"]["name"], "Combusting Interest")
         self.assertEqual(catalog["reports"]["kiwiDefinitions"]["aliasedTokens"][0]["token"], "bloodmoney")
 
+    def test_explicit_name_key_beats_bare_key_holding_rules_text(self):
+        # 26.20: Riot's bare kiwi_aram_sonicboom key holds the effect text, not the
+        # name, and it is longer than kiwi_aram_sonicboom_name, so it used to win.
+        tooltip = (
+            "Buffing, <healing>healing</healing>, or <shield>Shielding</shield> your ally deals "
+            "<trueDamage>@Damage@ true damage</trueDamage>.<br><br>Damage Dealt: @f2@"
+        )
+        roster = [{"augmentNameId": "ARAM_SonicBoom", "nameTRA": "", "rarity": "kSilver"}]
+        stringtables_by_locale = {
+            locale: {
+                "entries": {
+                    "kiwi_aram_sonicboom": f"{tooltip} {locale}",
+                    "kiwi_aram_sonicboom_name": f"Sonic Boom {locale}",
+                }
+            }
+            for locale in ("en", "zh_cn", "zh_tw", "ja", "ko")
+        }
+
+        catalog = build_base_catalog(
+            roster=roster,
+            arena_by_locale={"en": {"augments": []}},
+            stringtables_by_locale=stringtables_by_locale,
+            fetched_at="2026-10-10T00:00:00+00:00",
+        )
+
+        sonic = {a["augmentId"]: a for a in catalog["augments"]}["ARAM_SonicBoom"]
+        self.assertEqual(sonic["name"], "Sonic Boom en")
+        self.assertEqual(sonic["names"]["zh_tw"], "Sonic Boom zh_tw")
+        self.assertEqual(sonic["provenance"]["names"]["en"], "cdragon:stringtable:kiwi_aram_sonicboom_name")
+
+        snapshot = extract_augments(
+            roster, {}, names_idx={}, stringtable=stringtables_by_locale["en"]
+        )
+        self.assertEqual(snapshot[0]["name"], "Sonic Boom en")
+
+    def test_rules_text_is_never_taken_as_a_name(self):
+        roster = [{"augmentNameId": "ARAM_SonicBoom", "nameTRA": "Sonic Boom", "rarity": "kSilver"}]
+        stringtable = {"entries": {"kiwi_aram_sonicboom": "Deals <trueDamage>@Damage@ true damage</trueDamage>."}}
+
+        catalog = build_base_catalog(
+            roster=roster,
+            arena_by_locale={"en": {"augments": []}},
+            stringtables_by_locale={"en": stringtable},
+            fetched_at="2026-10-10T00:00:00+00:00",
+        )
+
+        sonic = {a["augmentId"]: a for a in catalog["augments"]}["ARAM_SonicBoom"]
+        self.assertEqual(sonic["name"], "Sonic Boom")
+        self.assertEqual(sonic["names"]["zh_tw"], "Sonic Boom")
+
+
 if __name__ == "__main__":
     unittest.main()
