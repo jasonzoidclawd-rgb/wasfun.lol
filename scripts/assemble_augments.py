@@ -368,7 +368,7 @@ def build_cdragon_row(
         prior_name
         if isinstance(prior_name, str)
         and prior_name.strip()
-        and not re.search(r"<[A-Za-z/][^>]*>|@[^@\\s]+@", prior_name)
+        and not re.search(r"<[A-Za-z/][^>]*>|@[^@\s]+@", prior_name)
         else base.get("name", "")
     )
     row = {
