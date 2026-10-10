@@ -449,7 +449,8 @@
     "catConsumable": "소모품",
     "catTrinket": "장신구",
     "catJungle": "정글",
-    "catLane": "라인"
+    "catLane": "라인",
+    "buildRateNote": "테두리 색은 모든 챔피언의 주요 빌드에서 해당 아이템이 쓰이는 빈도를 나타냅니다(인기도이며 강함이 아닙니다)."
   },
   "patchNotes": {
     "title": "패치 노트",
@@ -1384,7 +1385,9 @@
     "acrossAll": "증강 승률은 모든 챔피언 합산입니다.",
     "seen": "등장",
     "seenScope": "이 조합에 대한 출처의 등장 비율입니다. 분모가 공개되지 않아 픽률이 아닙니다.",
-    "scopeAll": "전체 챔피언 기준"
+    "scopeAll": "전체 챔피언 기준",
+    "tierGrade": "{grade} 티어",
+    "buildRateGrade": "빌드 채택률 {grade}"
   },
   "augList": {
     "kicker": "현재 {count}개 · 통계 패치 {patch}",

@@ -3,6 +3,8 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { readFile } from "fs/promises";
 import path from "path";
 import { ItemsClient } from "@/components/items/ItemsClient";
+import type { FrameGrade } from "@/components/entities/EntityFrame";
+import { itemGrade } from "@/lib/items/build-rate";
 import type { Item } from "@/lib/types";
 import type { Locale } from "@/i18n/routing";
 import { languageAlternates, localizedUrl } from "@/lib/site";
@@ -116,6 +118,13 @@ export default async function ItemsPage({
       })()
     : [];
 
+  // Only the letter reaches the page, never the build shares behind it.
+  const grades: Record<string, FrameGrade> = {};
+  for (const item of data ? [...data.mayhemExclusive, ...processedItems] : []) {
+    const grade = itemGrade(item.name);
+    if (grade) grades[item.name] = grade;
+  }
+
   return (
     <div className="py-8 max-w-6xl">
       <div className="mb-8">
@@ -124,10 +133,10 @@ export default async function ItemsPage({
       </div>
 
       {data ? (
-        <ItemsClient
-          mayhemExclusive={data.mayhemExclusive}
-          items={processedItems}
-        />
+        <>
+          <p className="mb-6 text-xs text-[var(--color-text-muted)]">{t("buildRateNote")}</p>
+          <ItemsClient mayhemExclusive={data.mayhemExclusive} items={processedItems} grades={grades} />
+        </>
       ) : (
         <div className="text-center py-20 text-[var(--color-text-muted)]">
           <p className="text-lg mb-2">Items data not yet generated.</p>

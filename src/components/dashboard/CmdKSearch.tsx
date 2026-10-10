@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import { AugmentIcon } from "@/components/augments/AugmentIcon";
+import { EntityFrame, frameGrade } from "@/components/entities/EntityFrame";
 import { useRouter } from "@/i18n/navigation";
 import { localizedName, type LocalizedNameRecord } from "@/lib/i18n/localized-name";
 import {
@@ -209,8 +210,7 @@ export function CmdKSearch() {
                     onClick={() => go(`/champions/${c.slug}`)}
                     className={optionClass(i, "flex items-center gap-3")}
                   >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={c.icon} alt="" width={30} height={30} className="h-[30px] w-[30px] bg-[#1f1b2a]" loading="lazy" />
+                    <EntityFrame src={c.icon} name={localizedName(c, locale)} grade={frameGrade(c.tier)} size={30} decorative />
                     <span className="bc-name flex-1 text-[17px]">{localizedName(c, locale)}</span>
                     {c.win_rate != null && (
                       <span className="text-[13px] font-medium text-[var(--color-text-secondary)]">{c.win_rate.toFixed(1)}% WR</span>

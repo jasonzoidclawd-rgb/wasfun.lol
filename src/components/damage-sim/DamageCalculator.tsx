@@ -4,6 +4,7 @@ import { useState, useMemo, useRef, useEffect } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import type { ChampionBaseStats, ItemStats } from "@/lib/types";
+import { EntityFrame, frameGrade, type FrameGrade } from "@/components/entities/EntityFrame";
 import {
   statsAtLevel,
   combineStats,
@@ -19,6 +20,7 @@ export interface CalcChampion {
   name: string;
   searchName?: string;
   icon: string;
+  tier?: string | null;
   attackType: "melee" | "ranged";
   damageType: "physical" | "magic" | "mixed";
   playstyle: { damage: number; durability: number; crowdControl: number; mobility: number; utility: number };
@@ -31,6 +33,8 @@ export interface CalcItem {
   name: string;
   searchName?: string;
   icon: string;
+  /** Build-rate letter (popularity across top builds), not strength. */
+  grade?: FrameGrade | null;
   stats: ItemStats;
 }
 
@@ -350,6 +354,8 @@ function ChampionPanel({
   combined?: { totalAD: number; totalAP: number; attackSpeed: number } | null;
 }) {
   const t = useTranslations("damageSim");
+  const tb = useTranslations("bc");
+  const grade = frameGrade(champion?.tier);
   const [search, setSearch] = useState("");
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -397,20 +403,19 @@ function ChampionPanel({
       <div className="p-4">
         <div className="flex items-start gap-3">
           {/* Icon */}
-          <div className="w-16 h-16 rounded-lg border border-[var(--color-border-default)] bg-[var(--color-bg-card)] flex items-center justify-center shrink-0 overflow-hidden">
-            {champion ? (
-              <Image
-                src={champion.icon}
-                alt={champion.name}
-                width={64}
-                height={64}
-                className="rounded-lg"
-                unoptimized
-              />
-            ) : (
+          {champion ? (
+            <EntityFrame
+              src={champion.icon}
+              name={champion.name}
+              grade={grade}
+              label={grade ? tb("tierGrade", { grade }) : undefined}
+              size={64}
+            />
+          ) : (
+            <div className="w-16 h-16 rounded-lg border border-[var(--color-border-default)] bg-[var(--color-bg-card)] flex items-center justify-center shrink-0 overflow-hidden">
               <span className="text-2xl text-[var(--color-text-muted)]">?</span>
-            )}
-          </div>
+            </div>
+          )}
 
           <div className="flex-1 min-w-0">
             {/* Search dropdown */}
@@ -445,14 +450,7 @@ function ChampionPanel({
                         setOpen(false);
                       }}
                     >
-                      <Image
-                        src={c.icon}
-                        alt={c.name}
-                        width={20}
-                        height={20}
-                        className="rounded-sm"
-                        unoptimized
-                      />
+                      <EntityFrame src={c.icon} name={c.name} grade={frameGrade(c.tier)} size={20} decorative />
                       <span>{c.name}</span>
                       <span className="ml-auto text-[10px] text-[var(--color-text-muted)]">
                         {t(c.attackType)} · {t(c.damageType)}
@@ -544,6 +542,7 @@ function ItemSlot({
   onSelect: (id: number | null) => void;
 }) {
   const t = useTranslations("damageSim");
+  const tb = useTranslations("bc");
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState("");
   const ref = useRef<HTMLDivElement>(null);
@@ -582,7 +581,13 @@ function ItemSlot({
         className="flex items-center gap-1 px-1.5 py-1 rounded-lg border border-[var(--color-border-default)] bg-[var(--color-bg-card)]/60 hover:border-red-400/50 transition-colors group"
         title={item.name}
       >
-        <Image src={item.icon} alt={item.name} width={24} height={24} className="rounded-sm" unoptimized />
+        <EntityFrame
+          src={item.icon}
+          name={item.name}
+          grade={item.grade ?? null}
+          label={item.grade ? tb("buildRateGrade", { grade: item.grade }) : undefined}
+          size={24}
+        />
         <span className="text-[10px] text-[var(--color-text-muted)] group-hover:text-red-400">×</span>
       </button>
     );
@@ -616,7 +621,7 @@ function ItemSlot({
                 setSearch("");
               }}
             >
-              <Image src={it.icon} alt={it.name} width={18} height={18} className="rounded-sm" unoptimized />
+              <EntityFrame src={it.icon} name={it.name} grade={it.grade ?? null} size={18} decorative />
               <span className="truncate">{it.name}</span>
             </button>
           ))}

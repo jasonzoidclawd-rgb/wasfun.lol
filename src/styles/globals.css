@@ -295,52 +295,33 @@ body:has([data-pick-screen]) .google-auto-placed { display: none !important; }
 .aug-icon.is-retired > .tile { opacity: .5; }
 .aug-icon.is-retired > .initials { color: var(--color-text-muted); }
 }
-/* ─── Entity frames (champions, items): art framed by strength grade ───
-   Three candidate treatments, previewed at /design/entity-frames before one
-   is chosen. Grade hues follow the champion tier badges (S+ red … C gray),
-   so the long tail of C reads quiet and only the top tiers draw the eye.
-   Only S+ and S move, and nothing moves under prefers-reduced-motion. */
+/* ─── Entity frames (champions, items): art in a chrome ring by grade ───
+   The augment ring recolored by strength grade: champion tier, or an item's
+   build rate. Hues follow the champion tier badges (S+ red … C gray), so the
+   long tail of C reads quiet and only the top tiers draw the eye. Only S+
+   and S spin and shine, and nothing moves under prefers-reduced-motion.
+   Ungraded art gets a plain hairline edge. */
 @layer components {
-.ent { position: relative; display: block; flex: none; isolation: isolate; overflow: hidden; background: #1f1b2a;
-  --g: #6b7280; --g-hi: #9ca3af; --g-lo: #374151; --g-glow: transparent; }
+.ent { position: relative; display: block; flex: none; isolation: isolate; overflow: hidden; border-radius: 8px; background: #1f1b2a;
+  --g: #6b7280; --g-hi: #9ca3af; --g-lo: #374151; --g-glow: transparent; box-shadow: 0 0 9px var(--g-glow); }
 .ent.g-splus { --g: #ff4655; --g-hi: #ffd36b; --g-lo: #8a1020; --g-glow: rgba(255,70,85,.55); }
 .ent.g-s { --g: #ff8c00; --g-hi: #ffe0b0; --g-lo: #8a4a00; --g-glow: rgba(255,140,0,.42); }
 .ent.g-a { --g: #3b82f6; --g-hi: #dbeafe; --g-lo: #1e3a8a; --g-glow: rgba(59,130,246,.3); }
 .ent.g-b { --g: #22c55e; --g-hi: #dcfce7; --g-lo: #14532d; --g-glow: rgba(34,197,94,.22); }
-.ent.g-c { --g: #4b5563; --g-hi: #6b7280; --g-lo: #2a2f38; --g-glow: transparent; }
-.ent > .tile { position: absolute; object-fit: cover; background: #1f1b2a; }
-.ent > .initials { display: flex; align-items: center; justify-content: center; color: var(--color-text-primary); font-family: var(--font-display); font-weight: 800; line-height: 1; }
-
-/* A · Grade chrome: the augment ring, recolored by grade. */
-.ent.v-chrome { border-radius: 8px; box-shadow: 0 0 9px var(--g-glow); }
-.ent.v-chrome > .tile { border-radius: 6px; }
-.ent.v-chrome > .ring { position: absolute; left: -50%; top: -50%; width: 200%; height: 200%;
+.ent.g-c { --g: #4b5563; }
+.ent.g-none { --g: var(--color-border-hover); }
+.ent > .ring { position: absolute; left: -50%; top: -50%; width: 200%; height: 200%;
   background: conic-gradient(from 0deg, var(--g-hi), var(--g), var(--g-lo), var(--g), var(--g-hi), var(--g-lo), var(--g-hi)); }
-.ent.v-chrome.g-splus > .ring { animation: aug-spin 5s linear infinite; }
-.ent.v-chrome.g-s > .ring { animation: aug-spin 9s linear infinite; }
-.ent.v-chrome.g-c > .ring { background: var(--g); }
-.ent.v-chrome > .sheen { position: absolute; top: 0; bottom: 0; left: 0; width: 60%; pointer-events: none; transform: translateX(-140%) skewX(-20deg);
+.ent.g-c > .ring, .ent.g-none > .ring { background: var(--g); }
+.ent.g-splus > .ring { animation: aug-spin 5s linear infinite; }
+.ent.g-s > .ring { animation: aug-spin 9s linear infinite; }
+.ent > .tile { position: absolute; border-radius: 6px; object-fit: cover; background: #1f1b2a; }
+.ent > .initials { display: flex; align-items: center; justify-content: center; color: var(--color-text-primary); font-family: var(--font-display); font-weight: 800; line-height: 1; }
+.ent > .sheen { position: absolute; top: 0; bottom: 0; left: 0; width: 60%; pointer-events: none; transform: translateX(-140%) skewX(-20deg);
   background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.32), rgba(255,255,255,0)); animation: aug-sheen 4.4s ease-in-out infinite; }
-
-/* B · Frame + letter: a flat grade-colored frame and the tier letter in its corner. */
-.ent.v-tab { border: 2px solid var(--g); box-shadow: 0 0 8px var(--g-glow); }
-.ent.v-tab.g-c { border-width: 1px; border-color: var(--color-border-hover); }
-.ent.v-tab > .tile { inset: 0; width: 100%; height: 100%; }
-.ent.v-tab > .tab { position: absolute; right: 0; bottom: 0; padding: 2px 3px 1px 4px; background: var(--g); color: #0b0a10;
-  font: 800 var(--tab-size, 11px)/1 var(--font-display); letter-spacing: .02em; }
-.ent.v-tab.g-c > .tab { background: #2c2739; color: var(--color-text-secondary); }
-
-/* C · Glow bar: unframed art over a grade-colored base bar with a soft underglow. */
-.ent.v-bar { border: 1px solid var(--color-border-hover); overflow: visible; }
-.ent.v-bar > .tile { inset: 0; width: 100%; height: 100%; }
-.ent.v-bar > .bar { position: absolute; left: -1px; right: -1px; bottom: -1px; height: max(3px, 8%); background: var(--g);
-  box-shadow: 0 2px 10px var(--g-glow); overflow: hidden; }
-.ent.v-bar.g-splus > .bar::after { content: ""; position: absolute; inset: 0; width: 50%; transform: translateX(-120%);
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,.7), transparent); animation: ent-bar-sheen 3.6s ease-in-out infinite; }
 }
-@keyframes ent-bar-sheen { 0%, 50% { transform: translateX(-120%); } 90%, 100% { transform: translateX(260%); } }
 @media (prefers-reduced-motion: reduce) {
-  .ent > .ring, .ent > .sheen, .ent > .bar::after { animation: none !important; }
+  .ent > .ring, .ent > .sheen { animation: none !important; }
   .ent > .sheen { display: none; }
 }
 

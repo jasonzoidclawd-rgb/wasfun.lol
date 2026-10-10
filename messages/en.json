@@ -531,7 +531,8 @@
     "catConsumable": "Consumable",
     "catTrinket": "Trinket",
     "catJungle": "Jungle",
-    "catLane": "Lane"
+    "catLane": "Lane",
+    "buildRateNote": "Ring colors show how often top builds use each item, across all champions (popularity, not strength)."
   },
   "patchNotes": {
     "title": "Patch Notes",
@@ -1384,7 +1385,9 @@
     "acrossAll": "Augment win rates are measured across all champions.",
     "seen": "Seen",
     "seenScope": "Our source's appearance rate for this pair. It publishes no denominator, so this is not a pick rate.",
-    "scopeAll": "Across all champions"
+    "scopeAll": "Across all champions",
+    "tierGrade": "Tier {grade}",
+    "buildRateGrade": "Build rate {grade}"
   },
   "augList": {
     "kicker": "{count} live · stats patch {patch}",

@@ -9,6 +9,7 @@ import { useEffect, useMemo, useReducer, useSyncExternalStore } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { AugmentIcon } from "@/components/augments/AugmentIcon";
+import { EntityFrame, frameGrade } from "@/components/entities/EntityFrame";
 import { LetterChip } from "@/components/grades/LetterChip";
 import type { Rarity } from "@/lib/score/engine";
 import type { PickCard, PickPayload } from "@/lib/score/pick-payload";
@@ -50,14 +51,16 @@ function Icon({ src, rarity, size = 40 }: { src: string | null; rarity?: Rarity;
   );
 }
 
-export function PickScreen({ payload }: { payload: PickPayload }) {
+export function PickScreen({ payload, championTier = null }: { payload: PickPayload; championTier?: string | null }) {
   // Member extras stay off unless their flag is on; the plan is only asked for then.
   const memberExtras = memberPickEnabled();
   const plan = usePlan(memberExtras);
   const member = memberExtras && (plan === "member" || plan === "vip");
   const showOdds = member;
   const t = useTranslations("pick");
+  const tb = useTranslations("bc");
   const champion = payload.champion.name;
+  const championGrade = frameGrade(championTier);
   const cards = useMemo(() => {
     const map = new Map<string, Card>();
     for (const r of RARITIES) for (const c of payload.rarities[r]) map.set(c.id, { ...c, rarity: r });
@@ -390,7 +393,13 @@ export function PickScreen({ payload }: { payload: PickPayload }) {
   return (
     <div className="mx-auto max-w-6xl px-4 pb-8 pt-4" data-pick-screen>
       <header className="mb-4 flex items-center gap-3">
-        <Icon src={payload.champion.icon} size={48} />
+        <EntityFrame
+          src={payload.champion.icon}
+          name={champion}
+          grade={championGrade}
+          label={championGrade ? tb("tierGrade", { grade: championGrade }) : undefined}
+          size={48}
+        />
         <div>
           <h1 className="text-2xl font-bold">{champion}</h1>
           <Link href="/pick?change=1" className="inline-flex min-h-11 items-center text-sm text-[var(--color-text-secondary)] underline">

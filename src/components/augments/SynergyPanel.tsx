@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { EntityFrame, frameGrade } from "@/components/entities/EntityFrame";
 import type { SynergyResponse } from "@/lib/api/synergy";
 
 const COLS = "grid grid-cols-[minmax(0,1fr)_60px_58px_52px] gap-x-2.5";
@@ -77,8 +78,7 @@ export function SynergyPanel({ augmentId, name, wr }: { augmentId: string; name:
             {data.rows.map((c) => (
               <Link key={c.slug} href={`/champions/${c.slug}`} className={`${COLS} min-h-11 items-center border-b border-[var(--color-border-row)] py-1 hover:bg-[var(--color-bg-card-hover)]`}>
                 <span className="flex min-w-0 items-center gap-2.5">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={c.icon} alt="" width={28} height={28} className="h-7 w-7 flex-none bg-[#1f1b2a]" />
+                  <EntityFrame src={c.icon} name={c.name} grade={frameGrade(c.tier)} size={28} decorative />
                   <span className="truncate font-display text-[15px] font-bold uppercase leading-[1.1] text-[var(--color-text-primary)]">{c.name}</span>
                 </span>
                 <span className="text-right font-display text-[19px] font-extrabold leading-none tabular">{c.wr.toFixed(1)}<span className="text-xs text-[var(--color-text-muted)]">%</span></span>

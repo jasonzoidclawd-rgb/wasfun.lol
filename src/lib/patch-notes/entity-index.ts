@@ -14,6 +14,8 @@ export type PatchEntityKind = "champion" | "item" | "augment";
 export interface PatchEntityInfo extends LocalizedNameRecord {
   icon?: string;
   rarity?: string;
+  /** Champion tier (S+..C); item catalog rows use the field for their class. */
+  tier?: string | null;
 }
 
 export interface PatchEntityIndex {
@@ -27,6 +29,7 @@ type CatalogRow = LocalizedNameRecord & {
   id?: string | number;
   icon?: string;
   rarity?: string;
+  tier?: string | null;
 };
 
 function pick(row: CatalogRow): PatchEntityInfo {
@@ -38,6 +41,7 @@ function pick(row: CatalogRow): PatchEntityInfo {
     name_ko: row.name_ko,
     icon: row.icon,
     rarity: row.rarity,
+    tier: row.tier,
   };
 }
 

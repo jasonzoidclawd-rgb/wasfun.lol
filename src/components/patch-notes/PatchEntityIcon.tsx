@@ -1,11 +1,16 @@
+import { getTranslations } from "next-intl/server";
 import { AugmentIcon } from "@/components/augments/AugmentIcon";
+import { EntityFrame, frameGrade } from "@/components/entities/EntityFrame";
 import type { PatchEntityInfo } from "@/lib/patch-notes/entity-index";
 
 /**
- * Square art for a patch row: augments keep their rarity ring, champions and
- * items show their Riot art, anything else an initial tile.
+ * Square art for a patch row: augments keep their rarity ring, champions wear
+ * their tier in the same chrome frame, items its plain edge, and anything else
+ * an initial tile. Items stay ungraded here: build-rate grades read internal
+ * data, which the patch-notes routes must never trace
+ * (scripts/verify_public_bundle_boundary.py).
  */
-export function PatchEntityIcon({
+export async function PatchEntityIcon({
   type,
   info,
   name,
@@ -29,6 +34,21 @@ export function PatchEntityIcon({
         label={rarityLabel ?? ""}
         retired={retired}
         size={size}
+      />
+    );
+  }
+  if (info?.icon && (type === "champion" || type === "item")) {
+    const tb = await getTranslations("bc");
+    const grade = type === "champion" ? frameGrade(info.tier) : null;
+    const label = grade ? tb("tierGrade", { grade }) : undefined;
+    return (
+      <EntityFrame
+        src={info.icon}
+        name={name}
+        grade={retired ? null : grade}
+        label={retired ? undefined : label}
+        size={size}
+        className={retired ? "opacity-50 grayscale" : ""}
       />
     );
   }

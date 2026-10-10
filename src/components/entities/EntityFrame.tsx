@@ -1,57 +1,70 @@
-export type FrameVariant = "chrome" | "tab" | "bar";
 export type FrameGrade = "S+" | "S" | "A" | "B" | "C";
 
 const GRADE_CLASS: Record<FrameGrade, string> = { "S+": "g-splus", S: "g-s", A: "g-a", B: "g-b", C: "g-c" };
 
-export const frameGrade = (tier: string | null | undefined): FrameGrade =>
-  tier === "S+" || tier === "S" || tier === "A" || tier === "B" ? tier : "C";
+/** A champion's tier as a frame grade; anything unknown is ungraded. */
+export const frameGrade = (tier: string | null | undefined): FrameGrade | null =>
+  tier === "S+" || tier === "S" || tier === "A" || tier === "B" || tier === "C" ? tier : null;
 
 /**
- * Champion or item art framed by its strength grade (globals.css `.ent`).
- * `label` names the grade for screen readers, since the frame's color alone
- * carries it visually.
+ * Champion or item art in a chrome ring colored by its strength grade
+ * (globals.css `.ent`), the counterpart of the augment rarity ring. `label`
+ * names the grade for screen readers and the tooltip, since the ring's color
+ * alone carries it visually; ungraded art gets a plain edge.
  */
 export function EntityFrame({
   src,
   name,
   grade,
   label,
-  variant,
   size = 40,
+  priority = false,
+  decorative = false,
+  className = "",
 }: {
   src?: string | null;
   name: string;
-  grade: FrameGrade;
-  label: string;
-  variant: FrameVariant;
+  grade: FrameGrade | null;
+  label?: string;
   size?: number;
+  /** Load the art at once (a page's hero image) instead of when it scrolls near. */
+  priority?: boolean;
+  /** Hide from screen readers when the name and grade are already written next to it. */
+  decorative?: boolean;
+  className?: string;
 }) {
-  const b = variant === "chrome" ? (grade === "S+" ? 2.5 : 2) : 0;
-  const tile = variant === "chrome" ? { left: b, top: b, width: size - 2 * b, height: size - 2 * b } : undefined;
+  const b = grade === "S+" ? 2.5 : grade ? 2 : 1;
+  const tile = { left: b, top: b, width: size - 2 * b, height: size - 2 * b };
   return (
     <span
-      role="img"
-      aria-label={`${name}, ${label}`}
-      title={label}
-      className={`ent v-${variant} ${GRADE_CLASS[grade]}`}
+      role={decorative ? undefined : "img"}
+      aria-hidden={decorative || undefined}
+      aria-label={decorative ? undefined : label ? `${name}, ${label}` : name}
+      title={label || undefined}
+      className={`ent ${grade ? GRADE_CLASS[grade] : "g-none"} ${className}`}
       style={{ width: size, height: size }}
     >
-      {variant === "chrome" && <span className="ring" aria-hidden="true" />}
+      <span className="ring" aria-hidden="true" />
       {src ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={src} alt="" width={size} height={size} loading="lazy" decoding="async" draggable={false} className="tile" style={tile} />
+        <img
+          src={src}
+          alt=""
+          width={size}
+          height={size}
+          loading={priority ? "eager" : "lazy"}
+          fetchPriority={priority ? "high" : undefined}
+          decoding="async"
+          draggable={false}
+          className="tile"
+          style={tile}
+        />
       ) : (
-        <span className="tile initials" style={{ ...tile, inset: tile ? undefined : 0, fontSize: Math.round(size * 0.38) }} aria-hidden="true">
+        <span className="tile initials" style={{ ...tile, fontSize: Math.round(size * 0.38) }} aria-hidden="true">
           {(name.trim()[0] ?? "?").toUpperCase()}
         </span>
       )}
-      {variant === "chrome" && (grade === "S+" || grade === "S") && <span className="sheen" aria-hidden="true" />}
-      {variant === "tab" && size >= 28 && (
-        <span className="tab" aria-hidden="true" style={{ ["--tab-size" as string]: `${Math.max(9, Math.round(size * 0.22))}px` }}>
-          {grade}
-        </span>
-      )}
-      {variant === "bar" && <span className="bar" aria-hidden="true" />}
+      {(grade === "S+" || grade === "S") && <span className="sheen" aria-hidden="true" />}
     </span>
   );
 }

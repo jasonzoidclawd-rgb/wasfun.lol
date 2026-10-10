@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Link } from "@/i18n/navigation";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { EntityFrame } from "@/components/entities/EntityFrame";
+import { itemGrade } from "@/lib/items/build-rate";
 import { routing, type Locale } from "@/i18n/routing";
 import type { Item } from "@/lib/types";
 import { localizedName } from "@/lib/i18n/localized-name";
@@ -244,6 +245,9 @@ export default async function ItemDetailPage({
   const item = findItem(data, identifier);
   if (!item) notFound();
   const itemName = localizedName(item, locale);
+  const tb = await getTranslations("bc");
+  const grade = itemGrade(item.name);
+  const gradeLabel = grade ? tb("buildRateGrade", { grade }) : undefined;
 
   const nameToItem = buildNameToItemMap(data.items);
 
@@ -340,16 +344,7 @@ export default async function ItemDetailPage({
       {/* ─── Header ─── */}
       <div className="flex items-start gap-6 mb-8">
         {item.icon && (
-          <div className="relative w-20 h-20 rounded-xl overflow-hidden border-2 border-[var(--color-border-hover)] shrink-0 bg-[var(--color-bg-card)]">
-            <Image
-              src={item.icon}
-              alt={itemName}
-              fill
-              className="object-contain p-1"
-              sizes="80px"
-              unoptimized
-            />
-          </div>
+          <EntityFrame src={item.icon} name={itemName} grade={grade} label={gradeLabel} size={80} priority />
         )}
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-3 flex-wrap">
@@ -364,6 +359,11 @@ export default async function ItemDetailPage({
             {item.tier && (
               <span className={`text-xs font-medium px-2 py-0.5 rounded border ${TIER_BADGE_STYLES[item.tier]}`}>
                 {tierLabel}
+              </span>
+            )}
+            {gradeLabel && (
+              <span title={t("buildRateNote")} className="text-xs font-medium px-2 py-0.5 rounded border border-[var(--color-border-hover)] text-[var(--color-text-secondary)]">
+                {gradeLabel}
               </span>
             )}
           </div>
@@ -509,9 +509,7 @@ export default async function ItemDetailPage({
               const badge = (
                 <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-[var(--color-border-default)] bg-[var(--color-bg-card)]/60 text-sm text-[var(--color-text-secondary)] hover:border-[var(--color-border-hover)] transition-colors">
                   {compItem?.icon && (
-                    <div className="relative w-5 h-5 shrink-0">
-                      <Image src={compItem.icon} alt={component} fill className="object-contain" sizes="20px" unoptimized />
-                    </div>
+                    <EntityFrame src={compItem.icon} name={component} grade={itemGrade(compItem.name)} size={20} decorative />
                   )}
                   <span>{component}</span>
                   {compItem && (

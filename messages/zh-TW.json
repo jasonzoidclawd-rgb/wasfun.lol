@@ -449,7 +449,8 @@
     "catConsumable": "消耗品",
     "catTrinket": "飾品",
     "catJungle": "打野",
-    "catLane": "線上"
+    "catLane": "線上",
+    "buildRateNote": "外框顏色代表各英雄熱門出裝使用該道具的頻率（反映熱門程度，不代表強度）。"
   },
   "patchNotes": {
     "title": "版本更新",
@@ -1384,7 +1385,9 @@
     "acrossAll": "強化勝率為所有英雄合計。",
     "seen": "出現",
     "seenScope": "資料來源對此組合的出現率。來源未公布分母，因此並非選用率。",
-    "scopeAll": "所有英雄整體數據"
+    "scopeAll": "所有英雄整體數據",
+    "tierGrade": "{grade} 階",
+    "buildRateGrade": "出裝率 {grade}"
   },
   "augList": {
     "kicker": "{count} 個現行 · 數據版本 {patch}",
