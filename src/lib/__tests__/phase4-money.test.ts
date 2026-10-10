@@ -87,9 +87,13 @@ describe("ads", () => {
     expect(renderToStaticMarkup(createElement(AdSlot, { slot: "x" }))).toContain("min-height");
   });
 
-  test("v3 placements render nothing while their flag is off, and never on the Pick screen", () => {
+  test("v3 placements reserve space only with active ad inventory, and never on the Pick screen", () => {
     expect(renderToStaticMarkup(createElement(V3AdSlot, { slot: "v3-home" }))).toBe("");
     vi.stubEnv("NEXT_PUBLIC_WASFUN_V3_ADS", "on");
+    expect(renderToStaticMarkup(createElement(V3AdSlot, { slot: "v3-home" }))).toBe("");
+    vi.stubEnv("NEXT_PUBLIC_ADS_ENABLED", "true");
+    expect(renderToStaticMarkup(createElement(V3AdSlot, { slot: "v3-home" }))).toBe("");
+    vi.stubEnv("NEXT_PUBLIC_ADSENSE_CLIENT", "ca-pub-test");
     expect(renderToStaticMarkup(createElement(V3AdSlot, { slot: "v3-home" }))).toContain("min-height");
     route.pathname = "/pick/yasuo";
     expect(renderToStaticMarkup(createElement(V3AdSlot, { slot: "v3-home" }))).toBe("");
