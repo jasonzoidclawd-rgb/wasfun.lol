@@ -246,7 +246,7 @@ export function BroadcastAugmentList({
                 </span>
                 <span className="min-w-0">
                   <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
-                    <span className="bc-name block min-w-0 max-w-full truncate text-[16px] sm:text-[18px]">{r.name}</span>
+                    <span className="bc-name block min-w-0 max-w-full line-clamp-2 text-[16px] sm:line-clamp-1 sm:text-[18px]">{r.name}</span>
                     {change && !retired && (
                       <span className="border border-[oklch(0.74_0.19_295_/_0.6)] px-1.5 py-0.5 font-display text-[11px] font-bold uppercase leading-none tracking-[.08em] text-[var(--color-neon-primary)]">
                         {change.patch} {tb(`kind.${change.kind}`)}
@@ -318,7 +318,7 @@ export function BroadcastAugmentList({
         )}
       </section>
       {/* One optional ad placement after the useful data, never between the controls and results. */}
-      {ad ? <div className="mx-auto w-full max-w-[970px]">{ad}</div> : null}
+      {ad && list.length > 0 ? <div className="mx-auto w-full max-w-[970px]">{ad}</div> : null}
     </>
   );
 }
