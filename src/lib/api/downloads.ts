@@ -5,6 +5,8 @@ import {
 
 export type OverlayPlatform = "windows" | "mac";
 
+export const OVERLAY_PLATFORMS: readonly OverlayPlatform[] = ["windows", "mac"];
+
 export interface OverlayDownloadApiDeps {
   getUser(): Promise<{ id: string } | null>;
   listEntitlements(userId: string): Promise<EntitlementRow[]>;
@@ -12,7 +14,33 @@ export interface OverlayDownloadApiDeps {
   now?(): Date;
 }
 
-function jsonError(error: string, status: number): Response {
+/** Platforms that have an installer configured: the only ones a page should offer. */
+export function availableOverlayPlatforms(
+  artifactUrl: OverlayDownloadApiDeps["artifactUrl"],
+): OverlayPlatform[] {
+  return OVERLAY_PLATFORMS.filter((platform) => !!artifactUrl(platform));
+}
+
+/**
+ * Where a browser lands when the route refuses. A person who clicked a
+ * download button gets a page they can act on (sign in, get a code) instead
+ * of a raw JSON body; programmatic callers still get the JSON.
+ */
+const REFUSAL_PAGES: Record<number, string> = {
+  401: "/account",
+  403: "/membership#code",
+  503: "/account",
+};
+
+function wantsHtml(request: Request): boolean {
+  return (request.headers.get("accept") ?? "").includes("text/html");
+}
+
+function refuse(request: Request, error: string, status: number): Response {
+  const page = REFUSAL_PAGES[status];
+  if (page && wantsHtml(request)) {
+    return Response.redirect(new URL(page, request.url), 303);
+  }
   return Response.json({ error }, { status });
 }
 
@@ -27,23 +55,23 @@ export async function handleOverlayDownload(
   deps: OverlayDownloadApiDeps,
 ): Promise<Response> {
   const platform = parsePlatform(request);
-  if (!platform) return jsonError("invalid-platform", 400);
+  if (!platform) return refuse(request, "invalid-platform", 400);
 
   const user = await deps.getUser();
-  if (!user) return jsonError("unauthenticated", 401);
+  if (!user) return refuse(request, "unauthenticated", 401);
 
   let rows: EntitlementRow[];
   try {
     rows = await deps.listEntitlements(user.id);
   } catch {
-    return jsonError("lookup-failed", 403);
+    return refuse(request, "lookup-failed", 403);
   }
 
   const verdict = pickActiveOverlayDownloadEntitlement(rows, deps.now?.() ?? new Date());
-  if (!verdict.active) return jsonError(verdict.reason, 403);
+  if (!verdict.active) return refuse(request, verdict.reason, 403);
 
   const artifactUrl = deps.artifactUrl(platform);
-  if (!artifactUrl) return jsonError("download-unavailable", 503);
+  if (!artifactUrl) return refuse(request, "download-unavailable", 503);
 
   return Response.redirect(artifactUrl, 302);
 }

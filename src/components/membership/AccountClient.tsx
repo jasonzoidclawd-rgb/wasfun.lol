@@ -9,21 +9,27 @@ interface RedeemCopy {
   redeemSuccess: string;
   redeemError: string;
   redeemInvalidExpired: string;
+  /** This account already used this code. */
+  redeemAlreadyUsed: string;
+  /** Trial codes are redeemed from the desktop app, not the website. */
+  redeemNeedsDevice: string;
 }
 
-const LOCALIZED_REDEEM_ERRORS = [
-  "invalid invite code",
-  "invite code expired",
-  "invite code exhausted",
-  "invite code revoked",
-  "invite already redeemed",
+// Server messages (src/lib/api/invites.ts) → the one localized line that tells
+// the person what to do next. Anything else is a generic failure.
+const LOCALIZED_REDEEM_ERRORS: [string, keyof RedeemCopy][] = [
+  ["invalid invite code", "redeemInvalidExpired"],
+  ["invite code expired", "redeemInvalidExpired"],
+  ["invite code exhausted", "redeemInvalidExpired"],
+  ["invite code revoked", "redeemInvalidExpired"],
+  ["invite already redeemed", "redeemAlreadyUsed"],
+  ["trial codes require a linked device", "redeemNeedsDevice"],
+  ["device not linked to this account", "redeemNeedsDevice"],
 ];
 
 export function redeemFailureMessage(error: string | undefined, copy: RedeemCopy): string {
-  if (error && LOCALIZED_REDEEM_ERRORS.some((known) => error.includes(known))) {
-    return copy.redeemInvalidExpired;
-  }
-  return copy.redeemError;
+  const match = error ? LOCALIZED_REDEEM_ERRORS.find(([known]) => error.includes(known)) : undefined;
+  return match ? copy[match[1]] : copy.redeemError;
 }
 
 export function RedeemForm({ copy }: { copy: RedeemCopy }) {

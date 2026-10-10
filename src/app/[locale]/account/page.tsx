@@ -11,7 +11,9 @@ import {
 import { createClient } from "@/lib/supabase/server";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { SavedGames } from "@/components/member/SavedGames";
-import { memberExtrasEnabled } from "@/lib/plans/flags";
+import { deviceLinkEnabled, memberExtrasEnabled } from "@/lib/plans/flags";
+import { createOverlayDownloadDeps } from "@/lib/api/deps";
+import { availableOverlayPlatforms } from "@/lib/api/downloads";
 import { readAugmentsFile, readChampionsFile } from "@/lib/data/read-public-file";
 import { localizedName, type LocalizedNameRecord } from "@/lib/i18n/localized-name";
 
@@ -133,6 +135,8 @@ export default async function AccountPage({
         : t("statusActiveTrial");
 
   const history = (sessionRows as SessionRow[] | null) ?? [];
+  // Only platforms with an installer configured get a button; the route itself still gates by entitlement.
+  const platforms = availableOverlayPlatforms(createOverlayDownloadDeps().artifactUrl);
 
   // localePrefix is "as-needed": en lands on /, other locales keep their prefix.
   const signoutNext = locale === "en" ? "/" : `/${locale}`;
@@ -181,29 +185,33 @@ export default async function AccountPage({
       <section className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
         <RedeemForm
           copy={{
-            redeemTitle: t("redeemTestCode"),
+            redeemTitle: t("redeemTitle"),
             redeemPlaceholder: t("redeemPlaceholder"),
             redeemButton: t("redeemButton"),
             redeemSuccess: t("redeemSuccess"),
             redeemError: t("redeemError"),
             redeemInvalidExpired: t("redeemInvalidExpired"),
+            redeemAlreadyUsed: t("redeemAlreadyUsed"),
+            redeemNeedsDevice: t("redeemNeedsDevice"),
           }}
         />
       </section>
 
-      <section className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
-        <LinkDeviceForm
-          copy={{
-            linkDeviceTitle: t("linkDeviceTitle"),
-            linkDeviceHelp: t("linkDeviceHelp"),
-            linkDevicePlaceholder: t("linkDevicePlaceholder"),
-            linkDeviceButton: t("linkDeviceButton"),
-            linkDeviceSuccess: t("linkDeviceSuccess"),
-            linkDeviceError: t("linkDeviceError"),
-            linkDeviceInvalidExpired: t("linkDeviceInvalidExpired"),
-          }}
-        />
-      </section>
+      {deviceLinkEnabled() && (
+        <section className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+          <LinkDeviceForm
+            copy={{
+              linkDeviceTitle: t("linkDeviceTitle"),
+              linkDeviceHelp: t("linkDeviceHelp"),
+              linkDevicePlaceholder: t("linkDevicePlaceholder"),
+              linkDeviceButton: t("linkDeviceButton"),
+              linkDeviceSuccess: t("linkDeviceSuccess"),
+              linkDeviceError: t("linkDeviceError"),
+              linkDeviceInvalidExpired: t("linkDeviceInvalidExpired"),
+            }}
+          />
+        </section>
+      )}
 
       {downloadVerdict.active ? (
         <section className="rounded-2xl border border-amber-400/25 bg-amber-400/[0.04] p-5">
@@ -217,22 +225,30 @@ export default async function AccountPage({
                   : t("noExpiry")}
               </p>
             </div>
-            <div className="flex flex-col gap-2 sm:flex-row">
-              {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- API route returns a file redirect, not an app page. */}
-              <a
-                href="/api/downloads/overlay?platform=windows"
-                className="rounded-lg bg-amber-400/90 px-5 py-3 text-center font-semibold text-black transition hover:bg-amber-300"
-              >
-                {t("downloadWindows")}
-              </a>
-              {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- API route returns a file redirect, not an app page. */}
-              <a
-                href="/api/downloads/overlay?platform=mac"
-                className="rounded-lg border border-amber-300/40 px-5 py-3 text-center font-semibold text-amber-100 transition hover:bg-amber-400/10"
-              >
-                {t("downloadMac")}
-              </a>
-            </div>
+            {platforms.length === 0 ? (
+              <p className="text-sm text-amber-100/75">{t("downloadUnavailable")}</p>
+            ) : (
+              <div className="flex flex-col gap-2 sm:flex-row">
+                {platforms.includes("windows") && (
+                  // eslint-disable-next-line @next/next/no-html-link-for-pages -- API route returns a file redirect, not an app page.
+                  <a
+                    href="/api/downloads/overlay?platform=windows"
+                    className="rounded-lg bg-amber-400/90 px-5 py-3 text-center font-semibold text-black transition hover:bg-amber-300"
+                  >
+                    {t("downloadWindows")}
+                  </a>
+                )}
+                {platforms.includes("mac") && (
+                  // eslint-disable-next-line @next/next/no-html-link-for-pages -- API route returns a file redirect, not an app page.
+                  <a
+                    href="/api/downloads/overlay?platform=mac"
+                    className="rounded-lg border border-amber-300/40 px-5 py-3 text-center font-semibold text-amber-100 transition hover:bg-amber-400/10"
+                  >
+                    {t("downloadMac")}
+                  </a>
+                )}
+              </div>
+            )}
             <div className="rounded-xl border border-amber-300/25 bg-black/20 p-4">
               <h3 className="text-sm font-semibold text-amber-100">{t("alphaWarningTitle")}</h3>
               <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-amber-50/75">
@@ -266,7 +282,7 @@ export default async function AccountPage({
       </section>
 
       {!verdict.active ? (
-        <Link href="/advisor" className="text-sm text-amber-300 hover:underline">
+        <Link href="/membership" className="text-sm text-amber-300 hover:underline">
           {t("lockedCta")} →
         </Link>
       ) : null}

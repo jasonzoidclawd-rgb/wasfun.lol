@@ -139,11 +139,12 @@ export default async function MembershipPage({
           </div>
         )}
 
-        {(viewer === "free" || viewer === "anon") && (
+        {/* Everyone who is not a member can use a code here: signed out (sign in first), free, or on a code trial. The Member card's "Have a code?" link points at this section, so it exists whenever that link does. */}
+        {viewer !== "member" && viewer !== "unknown" && (
           <div id="code" className="scroll-mt-24 border-b border-[var(--color-border-default)] py-4">
             <div className="bc-link text-[15px]">{t("codeTitle")}</div>
             <div className="mt-3.5 max-w-md">
-              {viewer === "free" ? (
+              {viewer !== "anon" ? (
                 <RedeemForm
                   copy={{
                     redeemTitle: tm("redeemTitle"),
@@ -152,6 +153,8 @@ export default async function MembershipPage({
                     redeemSuccess: tm("redeemSuccess"),
                     redeemError: tm("redeemError"),
                     redeemInvalidExpired: tm("redeemInvalidExpired"),
+                    redeemAlreadyUsed: tm("redeemAlreadyUsed"),
+                    redeemNeedsDevice: tm("redeemNeedsDevice"),
                   }}
                 />
               ) : (

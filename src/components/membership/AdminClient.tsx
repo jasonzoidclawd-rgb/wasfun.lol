@@ -5,6 +5,7 @@ import { useState } from "react";
 interface AdminCopy {
   createMemberInvite: string;
   createTrialInvite: string;
+  createTesterInvite: string;
   newCodeLabel: string;
   durationDaysLabel: string;
   revoke: string;
@@ -41,14 +42,15 @@ export function AdminConsole({
   const [error, setError] = useState("");
   const [rows, setRows] = useState(initialEntitlements);
 
-  async function createInvite(kind: "member" | "trial") {
+  async function createInvite(kind: "member" | "trial" | "overlay_tester") {
     setError("");
     setNewCode(null);
     const result = await adminPost({
       action: "create-invite",
       kind,
+      // Trial codes have no duration here: they grant game credits via the desktop app.
       memberDurationDays:
-        kind === "member" && durationDays ? Number(durationDays) : undefined,
+        kind !== "trial" && durationDays ? Number(durationDays) : undefined,
     });
     if (result && typeof result.code === "string") setNewCode(result.code);
     else setError(copy.actionFailed);
@@ -90,6 +92,12 @@ export function AdminConsole({
             className="flex-1 rounded-lg border border-white/20 px-4 py-2.5 font-semibold hover:bg-white/5"
           >
             {copy.createTrialInvite}
+          </button>
+          <button
+            onClick={() => createInvite("overlay_tester")}
+            className="flex-1 rounded-lg border border-white/20 px-4 py-2.5 font-semibold hover:bg-white/5"
+          >
+            {copy.createTesterInvite}
           </button>
         </div>
         {newCode ? (

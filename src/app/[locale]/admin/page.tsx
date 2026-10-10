@@ -52,6 +52,7 @@ export default async function AdminPage({
         copy={{
           createMemberInvite: t("createMemberInvite"),
           createTrialInvite: t("createTrialInvite"),
+          createTesterInvite: t("createTesterInvite"),
           newCodeLabel: t("newCodeLabel"),
           durationDaysLabel: t("durationDaysLabel"),
           revoke: t("revoke"),
