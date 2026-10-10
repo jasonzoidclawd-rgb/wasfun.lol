@@ -30,6 +30,7 @@ flate2 = "1"
 hex = "0.4"
 rand = "0.8"
 sha2 = "0.10"
+ed25519-dalek = { version = "2", features = ["pkcs8", "pem"] }
 
 [target.'cfg(target_os = "macos")'.dependencies]
 cocoa = "0.26"
