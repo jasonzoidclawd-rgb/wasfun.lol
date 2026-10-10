@@ -4,7 +4,7 @@
   "lane": "preview",
   "status": "fresh",
   "source_patch_label": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-  "observed_at": "2026-10-10T15:49:12.938260Z",
+  "observed_at": "2026-10-10T17:24:27.360048Z",
   "events": [
     {
       "entity_type": "augment",
@@ -27,7 +27,7 @@
         "tooltip": "Nearby enemies have a chance to drop Stat Anvils on death."
       },
       "after": {},
-      "detected_at": "2026-10-10T15:49:12.938260Z",
+      "detected_at": "2026-10-10T17:24:27.360048Z",
       "source_patch_label": "pbe-cycle-16.21.8268295+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
@@ -57,7 +57,7 @@
       "after": {
         "tooltip": "Your Abilities can <crit>Critically Strike</crit> for @CritDamageTooltip@% increased damage.<br><br>Gain <crit>%i:scaleCrit% @CritGranted@ Crit Chance</crit>.<br><br>Damage Dealt to Champions: @f2@"
       },
-      "detected_at": "2026-10-10T15:49:12.938260Z",
+      "detected_at": "2026-10-10T17:24:27.360048Z",
       "source_patch_label": "pbe-cycle-16.21.8268295+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
@@ -85,7 +85,7 @@
         "tooltip": ""
       },
       "after": {},
-      "detected_at": "2026-10-10T15:49:12.938260Z",
+      "detected_at": "2026-10-10T17:24:27.360048Z",
       "source_patch_label": "pbe-cycle-16.21.8268295+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
@@ -109,7 +109,7 @@
         "tooltip": ""
       },
       "after": {},
-      "detected_at": "2026-10-10T15:49:12.938260Z",
+      "detected_at": "2026-10-10T17:24:27.360048Z",
       "source_patch_label": "pbe-cycle-16.21.8268295+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
@@ -138,7 +138,7 @@
       "after": {
         "tooltip": "<attention>Hollow Radiance</attention> and <attention>Sunfire Aegis</attention> grant <gold>@GoldPerTick@ Gold</gold> per target affected with Immolate. Gain <gold>250 Gold</gold>.<br><br>Gold Earned: @f1@"
       },
-      "detected_at": "2026-10-10T15:49:12.938260Z",
+      "detected_at": "2026-10-10T17:24:27.360048Z",
       "source_patch_label": "pbe-cycle-16.21.8268295+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
@@ -356,7 +356,7 @@
           0.0
         ]
       },
-      "detected_at": "2026-10-10T15:49:12.938260Z",
+      "detected_at": "2026-10-10T17:24:27.360048Z",
       "source_patch_label": "pbe-cycle-16.21.8268295+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
@@ -396,7 +396,7 @@
           500.0
         ]
       },
-      "detected_at": "2026-10-10T15:49:12.938260Z",
+      "detected_at": "2026-10-10T17:24:27.360048Z",
       "source_patch_label": "pbe-cycle-16.21.8268295+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
@@ -454,7 +454,7 @@
         "description": "GeneratedTip_Item_550005_ExternalDescription"
       },
       "after": {},
-      "detected_at": "2026-10-10T15:49:12.938260Z",
+      "detected_at": "2026-10-10T17:24:27.360048Z",
       "source_patch_label": "pbe-cycle-16.21.8268295+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
@@ -511,7 +511,7 @@
         "description": "GeneratedTip_Item_550001_ExternalDescription"
       },
       "after": {},
-      "detected_at": "2026-10-10T15:49:12.938260Z",
+      "detected_at": "2026-10-10T17:24:27.360048Z",
       "source_patch_label": "pbe-cycle-16.21.8268295+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
@@ -568,7 +568,7 @@
         "description": "GeneratedTip_Item_550003_ExternalDescription"
       },
       "after": {},
-      "detected_at": "2026-10-10T15:49:12.938260Z",
+      "detected_at": "2026-10-10T17:24:27.360048Z",
       "source_patch_label": "pbe-cycle-16.21.8268295+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
@@ -625,7 +625,7 @@
         "description": "GeneratedTip_Item_550002_ExternalDescription"
       },
       "after": {},
-      "detected_at": "2026-10-10T15:49:12.938260Z",
+      "detected_at": "2026-10-10T17:24:27.360048Z",
       "source_patch_label": "pbe-cycle-16.21.8268295+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
@@ -682,7 +682,7 @@
         "description": "GeneratedTip_Item_550004_ExternalDescription"
       },
       "after": {},
-      "detected_at": "2026-10-10T15:49:12.938260Z",
+      "detected_at": "2026-10-10T17:24:27.360048Z",
       "source_patch_label": "pbe-cycle-16.21.8268295+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
@@ -739,7 +739,7 @@
         "description": "GeneratedTip_Item_550006_ExternalDescription"
       },
       "after": {},
-      "detected_at": "2026-10-10T15:49:12.938260Z",
+      "detected_at": "2026-10-10T17:24:27.360048Z",
       "source_patch_label": "pbe-cycle-16.21.8268295+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
@@ -796,7 +796,7 @@
         "description": "GeneratedTip_Item_550007_ExternalDescription"
       },
       "after": {},
-      "detected_at": "2026-10-10T15:49:12.938260Z",
+      "detected_at": "2026-10-10T17:24:27.360048Z",
       "source_patch_label": "pbe-cycle-16.21.8268295+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
@@ -822,7 +822,7 @@
       "after": {
         "description": "<mainText><stats></stats><br><br> <active>Active - Consume:</active> Serves a scrumptious scoop to a nearby Poro, causing it to grow in size.<br><br><flavorText>This dazzling confection, coated in sugar crystals, contains all the essential ingredients to keep a Poro sparkling from every angle. Best served under a spotlight. Side effects may include spontaneous dancing, irresistible stage presence, and a fever for the dance floor!</flavorText></mainText>"
       },
-      "detected_at": "2026-10-10T15:49:12.938260Z",
+      "detected_at": "2026-10-10T17:24:27.360048Z",
       "source_patch_label": "pbe-cycle-16.21.8268295+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,

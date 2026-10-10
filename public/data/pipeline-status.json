@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-10T15:53:36.689844Z",
+  "generated_at": "2026-10-10T17:28:43.871380Z",
   "overall": "degraded",
   "degraded_lanes": [
     "aramgg"
@@ -17,7 +17,7 @@
   },
   "statistics": {
     "patch": "26.20",
-    "observed_at": "2026-10-10T15:39:00.978149+00:00",
+    "observed_at": "2026-10-10T17:13:32.939897+00:00",
     "source": "https://arammayhem.com",
     "augment_stats": {
       "provider": "arammayhem.com",

@@ -1,5 +1,5 @@
 {
-  "scraped_at": "2026-10-10T15:40:01.718799+00:00",
+  "scraped_at": "2026-10-10T17:14:47.721738+00:00",
   "mayhemExclusive": [
     {
       "slug": "atmas-reckoning",
@@ -5281,7 +5281,6 @@
         "Immolate and Desolate are auto-targeted effects.",
         "Immolate deals 18.75 (+ 1.25% bonus health) magic damage per tick against minions and monsters.",
         "The aura increases if the user increases in size, but is not impacted by their base size.",
-        "Note: As of V26.11, Immolate aura no longer increases based on bonus size.(bug)",
         "The aura cannot get reduced below the base radius by negative size modifiers."
       ],
       "recipe": [

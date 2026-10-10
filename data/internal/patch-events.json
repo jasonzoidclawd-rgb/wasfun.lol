@@ -3,7 +3,7 @@
   "branch": "latest",
   "lane": "live",
   "current_open_cycle": "26.20",
-  "observed_at": "2026-10-10T15:49:03.581693Z",
+  "observed_at": "2026-10-10T17:24:12.329142Z",
   "status": "fresh",
   "comparisons": [
     {
@@ -10547,6 +10547,36 @@
       "comparison": {
         "base_branch": "latest",
         "base_version": "16.19.8230722+branch.releases-16-19.content.release",
+        "target_branch": "latest",
+        "target_version": "16.20.8248524+branch.releases-16-20.content.release"
+      }
+    },
+    {
+      "entity_type": "augment",
+      "canonical_id": "ARAM_SonicBoom",
+      "slug": "sonic-boom",
+      "names": {
+        "en": "Sonic Boom"
+      },
+      "branch": "latest",
+      "lane": "live",
+      "change_kind": "text",
+      "fields_changed": [
+        "name"
+      ],
+      "before": {
+        "name": "Buffing, <healing>healing</healing>, or <shield>Shielding</shield> your ally deals <trueDamage>@Damage@ true damage</trueDamage> and <status>Slows enemies surrounding them</status> by @SlowAmount*-100@% for 2 seconds (@ProcCooldown@ seconds Cooldown).<br><br>Damage Dealt: @f2@"
+      },
+      "after": {
+        "name": "Sonic Boom"
+      },
+      "detected_at": "2026-10-10T17:24:12.329142Z",
+      "source_patch_label": "26.20",
+      "landed": false,
+      "is_hotfix": true,
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.20.8248524+branch.releases-16-20.content.release",
         "target_branch": "latest",
         "target_version": "16.20.8248524+branch.releases-16-20.content.release"
       }

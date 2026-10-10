@@ -5,7 +5,7 @@
   "sourceKind": "cdragon-structured-diff-v1",
   "status": "fresh",
   "sourceUrl": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-20-notes",
-  "scraped_at": "2026-10-10T15:49:03.581693Z",
+  "scraped_at": "2026-10-10T17:24:12.329142Z",
   "patches": [
     {
       "version": "26.20",
@@ -61,6 +61,53 @@
               ],
               "labels": [
                 "tooltip"
+              ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            },
+            {
+              "subject": {
+                "en": "Sonic Boom",
+                "zh-tw": "Sonic Boom",
+                "zh-cn": "Sonic Boom",
+                "ja-jp": "Sonic Boom",
+                "ko-kr": "Sonic Boom"
+              },
+              "text": {
+                "en": "name: Buffing, healing , or Shielding your ally deals true damage and Slows enemies surrounding them by % for 2 seconds ( seconds Cooldown). Damage Dealt: → Sonic Boom"
+              },
+              "kind": "changed",
+              "detectedAt": "2026-10-10T17:24:12.329142Z",
+              "isHotfix": true,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "augment",
+                  "slug": "sonic-boom",
+                  "name": "Sonic Boom",
+                  "known": true,
+                  "names": {
+                    "zh-tw": "Sonic Boom",
+                    "zh-cn": "Sonic Boom",
+                    "ja-jp": "Sonic Boom",
+                    "ko-kr": "Sonic Boom"
+                  },
+                  "href": "/augments/sonic-boom"
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [
+                {
+                  "label": "name",
+                  "before": "Buffing, healing , or Shielding your ally deals true damage and Slows enemies surrounding them by % for 2 seconds ( seconds Cooldown). Damage Dealt:",
+                  "after": "Sonic Boom"
+                }
+              ],
+              "labels": [
+                "name"
               ],
               "impact": {
                 "damageRelevant": false,
@@ -823,12 +870,12 @@
         }
       ],
       "summary": {
-        "totalChanges": 16,
+        "totalChanges": 17,
         "byKind": {
-          "changed": 16
+          "changed": 17
         },
         "byEntityType": {
-          "augment": 1,
+          "augment": 2,
           "champion": 7,
           "item": 8
         },
