@@ -43,6 +43,7 @@ from scrape_mayhem_augments_cdragon import (
     extract_augments,
     load_json as load_augment_json,
     localized_name_index,
+    pending_pbe_augments,
     registry_token_aliases_from_table,
 )
 
@@ -560,13 +561,16 @@ def fetch_branch_entities(
     playable_summary = [row for row in champion_rows if str(row.get("id")) in details]
 
     aliases = registry_token_aliases_from_table(load_augment_json(INTERNAL_DATA_DIR / "augment-identity-aliases.json") or {})
-    augments = normalize_augment_entities(extract_augments(
+    extracted = extract_augments(
         roster,
         build_tooltip_index(stringtable if isinstance(stringtable, dict) else {}),
         localized_name_index(),
         stringtable=stringtable if isinstance(stringtable, dict) else {},
         registry_token_aliases=aliases,
-    ))
+    )
+    if branch == "pbe":
+        extracted.extend(_pending_pbe_augments(api, roster, extracted, fetch_json, report))
+    augments = normalize_augment_entities(extracted)
     champions = normalize_champion_entities(playable_summary, details, base_stats)
     normalized_items = normalize_item_entities(items)
     return source_version, {
@@ -578,6 +582,41 @@ def fetch_branch_entities(
         "champion": f"{api}/champion-summary.json",
         "item": f"{api}/items.json",
     }
+
+
+def _pending_pbe_augments(
+    api: str,
+    roster: Any,
+    extracted: list[dict[str, Any]],
+    fetch_json: FetchJson,
+    report: dict[str, Any] | None,
+) -> list[dict[str, Any]]:
+    """New PBE roster rows the kiwi name gate cannot see yet (preview only).
+
+    Needs the live roster (what is new) and the PBE arena file (what is Arena,
+    not Mayhem). Without both it adds nothing: a guessed Mayhem augment is
+    worse than a late one.
+    """
+    latest_api = api.replace(_cdragon_base("pbe"), _cdragon_base("latest"), 1)
+    try:
+        latest_roster = fetch_json(f"{latest_api}/cherry-augments.json")
+        arena = fetch_json(f"{_cdragon_base('pbe')}/cdragon/arena/en_us.json")
+    except Exception as exc:  # optional enrichment; the lane itself still promotes
+        print(f"[CDragon:pbe] pending-augment check skipped: {exc}", file=sys.stderr)
+        if report is not None:
+            report["pending_augments"] = {"skipped": str(exc)}
+        return []
+    pending = pending_pbe_augments(roster, latest_roster, arena, extracted)
+    if report is not None:
+        report["pending_augments"] = {"added": [row["nameId"] for row in pending]}
+    if pending:
+        print(
+            f"[CDragon:pbe] {len(pending)} new roster augment(s) without a kiwi name key yet: "
+            + ", ".join(row["name"] for row in pending[:12])
+            + (" …" if len(pending) > 12 else ""),
+            file=sys.stderr,
+        )
+    return pending
 
 
 def _latest_patch_label(internal_dir: Path, source_version: str) -> str:
