@@ -270,6 +270,21 @@ class AugmentBaseCatalogTests(unittest.TestCase):
         )
         self.assertEqual(snapshot[0]["name"], "Sonic Boom en")
 
+    def test_snapshot_does_not_reuse_poisoned_names_from_previous_catalog(self):
+        roster = [{"augmentNameId": "ARAM_SonicBoom", "nameTRA": "Sonic Boom", "rarity": "kSilver"}]
+        old = {
+            "sonicboom": {
+                "en": "Buffing <healing>healing</healing> deals @Damage@ damage",
+                "zh-TW": "治療<healing>效果</healing>造成@Damage@傷害",
+                "ja": "ソニックブーム",
+            }
+        }
+        stringtable = {"entries": {"kiwi_aram_sonicboom_name": "Sonic Boom"}}
+        snapshot = extract_augments(roster, {}, old, stringtable=stringtable)
+        self.assertEqual(snapshot[0]["names"]["en"], "Sonic Boom")
+        self.assertNotIn("zh-TW", snapshot[0]["names"])
+        self.assertEqual(snapshot[0]["names"]["ja"], "ソニックブーム")
+
     def test_rules_text_is_never_taken_as_a_name(self):
         roster = [{"augmentNameId": "ARAM_SonicBoom", "nameTRA": "Sonic Boom", "rarity": "kSilver"}]
         stringtable = {"entries": {"kiwi_aram_sonicboom": "Deals <trueDamage>@Damage@ true damage</trueDamage>."}}

@@ -4,6 +4,7 @@ import unittest
 
 from assemble_augments import (
     assemble_catalog,
+    build_cdragon_row,
     lifecycle_for_availability,
     resolve_availability,
 )
@@ -522,6 +523,25 @@ class AssembleCatalogTests(unittest.TestCase):
         self.assertEqual(row["flags"]["lifecycle"], "active")
         self.assertEqual(row["provenance"]["win_rate"], "arammayhem:augment-winrate-feed")
         self.assertEqual(row["provenance"]["wikiDescription"], "wiki:augment-wiki-feed")
+
+    def test_repaired_name_replaces_poisoned_prior_display_name(self):
+        base = base_row("ARAM_SonicBoom", "Sonic Boom")
+        old = {"name": "Buffing <healing>healing</healing> deals @Damage@ damage"}
+        args = {
+            "base": base,
+            "slug": "sonic-boom",
+            "wiki_row": None,
+            "win_rate": None,
+            "has_win_rate": False,
+            "availability": {"status": "confirmed_live"},
+        }
+        repaired = build_cdragon_row(existing_row=old, **args)
+        self.assertEqual(repaired["name"], "Sonic Boom")
+        self.assertEqual(repaired["displayName"], "Sonic Boom")
+
+        # A normal curated name should continue to survive a refresh.
+        curated = build_cdragon_row(existing_row={"name": "Curated label"}, **args)
+        self.assertEqual(curated["displayName"], "Curated label")
 
     def test_assembled_catalog_uses_meta_patch_when_provided(self):
         output = assemble_catalog(

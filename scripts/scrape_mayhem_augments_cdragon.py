@@ -772,8 +772,15 @@ def extract_augments(
         name_entry = _best_string_entry(stringtable_index, tokens, ("name",))
         en_name = (name_entry or {}).get("value") or a.get("nameTRA") or core
         # Join to localized names; fall back to the English name per locale.
-        names = dict(names_idx.get(token, {}))
-        names.setdefault("en", en_name)
+        # The prior catalog can contain poisoned localized name fields. Never
+        # promote game-rules markup from that cache into the latest/PBE snapshot.
+        names = {
+            locale: value
+            for locale, value in names_idx.get(token, {}).items()
+            if isinstance(value, str) and not _RULES_TEXT.search(value)
+        }
+        # English always follows the currently fetched authoritative stringtable.
+        names["en"] = en_name
         out.append({
             "nameId": name_id,
             "name": en_name,
