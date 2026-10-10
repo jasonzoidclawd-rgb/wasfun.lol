@@ -8,8 +8,10 @@ name: Shorts
 #   - branch `shorts-preview`: the small files only (review, QA, contact sheet) so a reviewer
 #     or an agent can read them without downloading anything. Commits carry [skip ci].
 #
-# Manual runs: Actions > Shorts > Run workflow. The weekly run makes whatever the data
-# supports on a Friday (new wording changes, the latest patch, the best explainers).
+# Manual runs: Actions > Shorts > Run workflow (any branch). The weekly run makes whatever
+# the data supports on a Friday (new wording changes, the latest patch, the best explainers).
+# There is no pull_request trigger on purpose: path filters match the whole PR diff, so it
+# would spend a 6-minute render on every push to a PR that touches this file.
 
 on:
   workflow_dispatch:
@@ -25,10 +27,6 @@ on:
         default: "3"
   schedule:
     - cron: "0 14 * * 5"
-  # Changing this file re-runs it, so a broken workflow is seen on its own PR.
-  pull_request:
-    paths:
-      - .github/workflows/shorts.yml
 
 permissions:
   contents: write
