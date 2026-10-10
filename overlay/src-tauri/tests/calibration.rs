@@ -1,5 +1,5 @@
 use wasfun_overlay_lib::calibration::{
-    physical_card_rects, physical_to_logical_rect, select_viewport, MonitorInfo, Rect,
+    content_box, physical_card_rects, physical_to_logical_rect, select_viewport, MonitorInfo, Rect,
 };
 
 fn monitor(width: u32, height: u32, scale_factor: f64) -> MonitorInfo {
@@ -64,4 +64,44 @@ fn falls_back_to_monitor_when_league_window_is_missing() {
             .warnings
             .contains(&"League window not detected; using monitor bounds.".to_string())
     );
+}
+
+#[test]
+fn content_box_is_the_whole_viewport_at_16_9_and_narrower() {
+    for (width, height) in [(1280, 720), (1920, 1080), (3840, 2160), (1920, 1200), (1280, 1024)] {
+        let viewport = window(width, height);
+        assert_eq!(content_box(&viewport), viewport);
+    }
+}
+
+#[test]
+fn content_box_centres_16_9_in_ultrawide_windows() {
+    let box_2560 = content_box(&window(2560, 1080));
+    assert_eq!((box_2560.x, box_2560.width, box_2560.height), (320, 1920, 1080));
+
+    let box_3440 = content_box(&Rect { x: 100, y: 50, width: 3440, height: 1440 });
+    assert_eq!((box_3440.x, box_3440.y, box_3440.width), (540, 50, 2560));
+}
+
+#[test]
+fn cards_stay_centred_at_every_aspect_ratio() {
+    for (width, height) in [(1280, 720), (1920, 1080), (2560, 1080), (3440, 1440), (1920, 1200)] {
+        let rects = physical_card_rects(&window(width, height));
+        let left_margin = rects[0].x;
+        let right_margin = width as i32 - (rects[2].x + rects[2].width as i32);
+
+        assert!((left_margin - right_margin).abs() <= 2, "{width}x{height}");
+        assert_eq!(rects[0].y, (0.347 * height as f64).round() as i32);
+    }
+}
+
+#[test]
+fn ultrawide_cards_match_the_16_9_layout_shifted_to_the_centre() {
+    let ultrawide = physical_card_rects(&window(2560, 1080));
+    let standard = physical_card_rects(&window(1920, 1080));
+
+    for (wide, normal) in ultrawide.iter().zip(standard.iter()) {
+        assert_eq!(wide.x - normal.x, 320);
+        assert_eq!((wide.y, wide.width, wide.height), (normal.y, normal.width, normal.height));
+    }
 }

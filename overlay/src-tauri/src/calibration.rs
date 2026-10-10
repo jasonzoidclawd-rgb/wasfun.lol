@@ -106,11 +106,31 @@ pub fn physical_card_rects(viewport: &Rect) -> Vec<Rect> {
         .collect()
 }
 
+/// League lays its centred screens out in a 16:9 box scaled to the window
+/// height. In a window wider than 16:9 (ultrawide) that box sits in the middle;
+/// otherwise the whole viewport is used, as before.
+pub fn content_box(viewport: &Rect) -> Rect {
+    let wider_than_16_9 = viewport.width as u64 * 9 > viewport.height as u64 * 16;
+    if !wider_than_16_9 {
+        return viewport.clone();
+    }
+
+    let width = (viewport.height as f64 * 16.0 / 9.0).round() as u32;
+    let margin = (viewport.width - width) / 2;
+    Rect {
+        x: viewport.x + margin as i32,
+        y: viewport.y,
+        width,
+        height: viewport.height,
+    }
+}
+
 pub fn physical_rect_for_region(region: &CardRegion, viewport: &Rect) -> Rect {
-    let x = viewport.x + (region.x * viewport.width as f64).round() as i32;
-    let y = viewport.y + (region.y * viewport.height as f64).round() as i32;
-    let width = (region.w * viewport.width as f64).round() as u32;
-    let height = (region.h * viewport.height as f64).round() as u32;
+    let content = content_box(viewport);
+    let x = content.x + (region.x * content.width as f64).round() as i32;
+    let y = content.y + (region.y * content.height as f64).round() as i32;
+    let width = (region.w * content.width as f64).round() as u32;
+    let height = (region.h * content.height as f64).round() as u32;
     let max_width = (right_rect(viewport) - x).max(0) as u32;
     let max_height = (bottom_rect(viewport) - y).max(0) as u32;
 
