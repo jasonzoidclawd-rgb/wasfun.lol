@@ -186,6 +186,7 @@ nextjs-portal, [data-nextjs-toast], [data-nextjs-dev-tools-button] { display: no
 .xcard p { margin: 0 0 14px; animation: rise .5s cubic-bezier(.2,.8,.2,1) both paused, dim .5s linear forwards paused;
   animation-delay: calc((var(--d, 0) - var(--t)) * 1s), calc((var(--d2, 9999) - var(--t)) * 1s); }
 .xcard .n { color: #fff; font-weight: 800; background: color-mix(in oklab, var(--rc, var(--accent)) 30%, transparent); padding: 0 4px; margin: 0 -1px; }
+.rng { white-space: nowrap; }
 .xnote { font: 600 15px/1.3 var(--body); color: #8d86a0; }
 
 /* before / after wording */
@@ -251,7 +252,21 @@ function artMarkup(art, rarity, cls = "") {
 }
 
 // ------------------------------------------------------------- scene markup
-const runsMarkup = (runs) => runs.map((r) => (r.num ? `<span class="n">${esc(r.text)}</span>` : esc(r.text))).join("");
+// A range such as "0% – 50%" must not break at its dash, so the three runs share a no-break group.
+const runHtml = (r) => (r.num ? `<span class="n">${esc(r.text)}</span>` : esc(r.text));
+const isDash = (r) => r && !r.num && /^\s*[–-]\s*$/.test(r.text);
+function runsMarkup(runs) {
+  let html = "";
+  for (let i = 0; i < runs.length; i++) {
+    if (runs[i].num && isDash(runs[i + 1]) && runs[i + 2]?.num) {
+      html += `<span class="rng">${runHtml(runs[i])}${esc(runs[i + 1].text)}${runHtml(runs[i + 2])}</span>`;
+      i += 2;
+    } else {
+      html += runHtml(runs[i]);
+    }
+  }
+  return html;
+}
 
 function chipsMarkup(chips) {
   return (chips ?? []).map((c) => `<span class="chip ${esc(c.tone ?? "neutral")}">${esc(c.text)}</span>`).join("");
