@@ -66,6 +66,7 @@ import {
 } from "./app/mainWindow";
 import { openPopupWindow, shouldOpenPopup } from "./app/popup";
 import { OVERLAY_TEST_MODE } from "./testMode";
+import { LockOnFrame } from "./app/LockOnFrame";
 import { selectOverlayVisibility, statusDotTone } from "./app/overlayVisibility";
 import "./App.css";
 
@@ -930,6 +931,7 @@ function App() {
 
   return (
     <div className="overlay-root">
+      <LockOnFrame />
       {visibility.calibration && (calibration || calibrationError) && (
         <div className="calibration-panel">
           <div className="calibration-title">Calibration</div>

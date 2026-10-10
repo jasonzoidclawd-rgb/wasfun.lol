@@ -7,6 +7,7 @@ use std::sync::Arc;
 pub mod calibration;
 mod collector;
 pub mod detection;
+mod game_window;
 mod lcu;
 pub mod member;
 pub mod ocr;
@@ -233,6 +234,14 @@ fn monitor_snapshots() -> Result<Vec<MonitorSnapshot>, String> {
     Ok(snapshots)
 }
 
+/// Windows: the in-game window by class and title. The lobby client is not a
+/// match, and no process is opened.
+#[cfg(target_os = "windows")]
+fn find_league_window() -> Option<calibration::Rect> {
+    game_window::find().map(|game| game.rect)
+}
+
+#[cfg(not(target_os = "windows"))]
 fn find_league_window() -> Option<calibration::Rect> {
     let windows = xcap::Window::all().ok()?;
     let mut candidates: Vec<(u64, calibration::Rect)> = Vec::new();
@@ -289,11 +298,12 @@ fn window_owner_name(window: &xcap::Window) -> String {
     window.app_name().unwrap_or_default()
 }
 
-#[cfg(not(target_os = "macos"))]
+#[cfg(all(not(target_os = "macos"), not(target_os = "windows")))]
 fn window_owner_name(_window: &xcap::Window) -> String {
     String::new()
 }
 
+#[cfg(not(target_os = "windows"))]
 fn looks_like_league_window(app_name: &str, title: &str) -> bool {
     let haystack = format!("{} {}", app_name, title)
         .to_lowercase()
@@ -584,7 +594,11 @@ fn is_league_foreground() -> bool {
         let s = CStr::from_ptr(ptr).to_str().unwrap_or("").to_lowercase();
         s.replace(' ', "").contains("leagueoflegends")
     }
-    #[cfg(not(target_os = "macos"))]
+    #[cfg(target_os = "windows")]
+    {
+        game_window::find().is_some_and(|game| game.foreground)
+    }
+    #[cfg(all(not(target_os = "macos"), not(target_os = "windows")))]
     {
         true
     }
@@ -698,6 +712,7 @@ pub fn run() {
                 windows::show_main_window(app.handle())?;
             }
             detection::start_detection_loop(app.handle().clone());
+            game_window::start_follow_loop(app.handle().clone());
 
             #[cfg(target_os = "macos")]
             {
