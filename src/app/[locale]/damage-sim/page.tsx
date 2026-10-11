@@ -16,6 +16,7 @@ import { parseItemStats, computeDamageProfile, computeMagicDamageProfile } from 
 import DamageCalculator, { type CalcChampion, type CalcItem } from "@/components/damage-sim/DamageCalculator";
 import type { Locale } from "@/i18n/routing";
 import { itemGrade } from "@/lib/items/build-rate";
+import { mayhemCatalog, type ItemsFile } from "@/lib/items/catalog";
 import { languageAlternates, localizedUrl } from "@/lib/site";
 import { localizedDescription, localizedName } from "@/lib/i18n/localized-name";
 import { augmentStatsEnabled, stripAugmentStats } from "@/lib/stats/kill-switch";
@@ -24,8 +25,9 @@ import { augmentStatsEnabled, stripAugmentStats } from "@/lib/stats/kill-switch"
 
 async function loadItems(): Promise<Item[]> {
   const f = path.join(process.cwd(), "public", "data", "items.json");
-  const d = JSON.parse(await readFile(f, "utf-8"));
-  return [...(d.mayhemExclusive ?? []), ...(d.items ?? [])];
+  // Mayhem items only: other modes' copies (77xxxx and so on) carry old stats.
+  const { exclusive, items } = mayhemCatalog(JSON.parse(await readFile(f, "utf-8")) as ItemsFile);
+  return [...exclusive, ...items];
 }
 
 async function loadAugments(): Promise<Augment[]> {

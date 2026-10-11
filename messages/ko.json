@@ -450,7 +450,21 @@
     "catTrinket": "장신구",
     "catJungle": "정글",
     "catLane": "라인",
-    "buildRateNote": "테두리 색은 모든 챔피언의 주요 빌드에서 해당 아이템이 쓰이는 빈도를 나타냅니다(인기도이며 강함이 아닙니다)."
+    "buildRateNote": "테두리 색은 모든 챔피언의 주요 빌드에서 해당 아이템이 쓰이는 빈도를 나타냅니다(인기도이며 강함이 아닙니다).",
+    "kicker": "ARAM 메이헴 상점 · 아이템 {count}개",
+    "tabMayhem": "메이헴 변경",
+    "tabComponents": "재료",
+    "tabConsumables": "소모품",
+    "sort": "정렬",
+    "sortRate": "빌드 채택률",
+    "sortName": "이름",
+    "statFilter": "능력치로 필터",
+    "statAll": "전체 능력치",
+    "colItem": "아이템",
+    "colRateShort": "채택",
+    "noBuildRate": "주요 빌드 기록에 없음",
+    "standardCost": "일반 모드 가격 {cost}",
+    "rateWithin": "{cls} 내 순위"
   },
   "patchNotes": {
     "title": "패치 노트",

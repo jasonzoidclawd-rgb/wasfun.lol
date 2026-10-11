@@ -450,7 +450,21 @@
     "catTrinket": "トリンケット",
     "catJungle": "ジャングル",
     "catLane": "レーン",
-    "buildRateNote": "枠の色は、全チャンピオンの主要ビルドでそのアイテムが使われる頻度を示します（人気度であり、強さではありません）。"
+    "buildRateNote": "枠の色は、全チャンピオンの主要ビルドでそのアイテムが使われる頻度を示します（人気度であり、強さではありません）。",
+    "kicker": "ARAMメイヘム ショップ · {count}アイテム",
+    "tabMayhem": "メイヘム調整",
+    "tabComponents": "素材",
+    "tabConsumables": "消耗品",
+    "sort": "並び替え",
+    "sortRate": "採用率",
+    "sortName": "名前",
+    "statFilter": "ステータスで絞り込み",
+    "statAll": "すべて",
+    "colItem": "アイテム",
+    "colRateShort": "採用",
+    "noBuildRate": "主要ビルドの記録になし",
+    "standardCost": "通常価格 {cost}",
+    "rateWithin": "{cls}内の順位"
   },
   "patchNotes": {
     "title": "パッチノート",

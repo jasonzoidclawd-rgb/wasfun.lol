@@ -450,7 +450,21 @@
     "catTrinket": "饰品",
     "catJungle": "打野",
     "catLane": "线上",
-    "buildRateNote": "边框颜色代表各英雄热门出装使用该装备的频率（反映热门程度，不代表强度）。"
+    "buildRateNote": "边框颜色代表各英雄热门出装使用该装备的频率（反映热门程度，不代表强度）。",
+    "kicker": "ARAM 大乱斗商店 · {count} 件装备",
+    "tabMayhem": "大乱斗调整",
+    "tabComponents": "合成材料",
+    "tabConsumables": "消耗品",
+    "sort": "排序",
+    "sortRate": "出装率",
+    "sortName": "名称",
+    "statFilter": "按属性筛选",
+    "statAll": "全部属性",
+    "colItem": "装备",
+    "colRateShort": "出装",
+    "noBuildRate": "未出现在热门出装记录中",
+    "standardCost": "普通模式价格 {cost}",
+    "rateWithin": "在{cls}中排名"
   },
   "patchNotes": {
     "title": "版本更新",
