@@ -157,10 +157,14 @@ describe("data integrity", () => {
   });
 
   test("legacy-only rows are unverified legacy and non-offerable", () => {
-    const legacy = augmentsData.augments.find((augment) => augment.slug === "warlock-juicebox");
+    // Unverified legacy means no CDragon registry row backs the card; a registry
+    // row the wiki names is admitted and resolved like any other.
+    const legacy = augmentsData.augments.filter((augment) => augment.availability?.status === "unverified_legacy");
 
-    expect(legacy?.availability?.status).toBe("unverified_legacy");
-    expect(legacy?.flags.lifecycle).toBe("removed");
+    for (const augment of legacy) {
+      expect(augment.flags.lifecycle, augment.slug).toBe("removed");
+      expect(augment.availability?.signals?.cdragon_registry?.present, augment.slug).toBe(false);
+    }
   });
 
   test("One Trick Pony stays unverified and out of champion pools", () => {
