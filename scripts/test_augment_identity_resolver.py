@@ -65,6 +65,32 @@ class AugmentIdentityResolverTests(unittest.TestCase):
         self.assertEqual(by_slug["quest-steel-your-heart"], "ARAM_Quest_SteelYourHeart")
         self.assertEqual(outputs["unmatched"]["counts"]["internal_augments"], 0)
 
+    def test_display_name_breaks_a_tie_with_another_augments_internal_id(self):
+        # CDragon's PinCushion is Porcupine; Pin Cushion is Overkill.
+        outputs = build_identity_outputs(
+            cdragon_snapshot={
+                "augments": [
+                    {"augmentId": "PinCushion", "name": "Porcupine", "names": {"en": "Porcupine"}, "rarity": "gold"},
+                    {"augmentId": "Overkill", "name": "Pin Cushion", "names": {"en": "Pin Cushion"}, "rarity": "prismatic"},
+                ]
+            },
+            internal_catalog={
+                "augments": [
+                    {"slug": "pin-cushion", "name": "Pin Cushion", "rarity": "prismatic", "flags": {"lifecycle": "removed"}},
+                    {"slug": "porcupine", "name": "Porcupine", "rarity": "gold", "flags": {"lifecycle": "removed"}},
+                ]
+            },
+            alias_table={"aliases": []},
+        )
+
+        by_slug = {
+            source["slug"]: mapping["augmentId"]
+            for mapping in outputs["mapping"]["mappings"]
+            for source in mapping["sources"].get("internal_augments", [])
+        }
+
+        self.assertEqual(by_slug, {"pin-cushion": "Overkill", "porcupine": "PinCushion"})
+
     def test_resolves_base_catalog_augment_ids_and_bare_codenames(self):
         outputs = build_identity_outputs(
             cdragon_snapshot={

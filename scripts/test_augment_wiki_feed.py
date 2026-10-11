@@ -118,5 +118,27 @@ class AugmentWikiFeedTests(unittest.TestCase):
         self.assertNotIn("Item Cooldowns", outputs["feed"]["augments"]["ARAM_ApexInventor"]["wikiDescription"])
 
 
+    def test_display_name_breaks_a_tie_with_another_augments_internal_id(self):
+        # CDragon's PinCushion is Porcupine; Pin Cushion is Overkill.
+        html = (
+            '<table class="wikitable"><tr><th>Augment</th><th>Effect</th><th>Tier</th></tr>'
+            "<tr><td>Pin Cushion</td><td>Overkill text.</td><td>Prismatic</td></tr>"
+            "<tr><td>Porcupine</td><td>Porcupine text.</td><td>Gold</td></tr></table>"
+        )
+        outputs = build_augment_wiki_outputs(
+            html=html,
+            identity_map={},
+            base_catalog={"augments": [
+                {"augmentId": "PinCushion", "name": "Porcupine", "rarity": "gold"},
+                {"augmentId": "Overkill", "name": "Pin Cushion", "rarity": "prismatic"},
+            ]},
+            fetched_at=FETCHED_AT,
+        )
+
+        augments = outputs["feed"]["augments"]
+        self.assertEqual(augments["Overkill"]["wikiDescription"], "Overkill text.")
+        self.assertEqual(augments["PinCushion"]["wikiDescription"], "Porcupine text.")
+        self.assertEqual(outputs["reports"]["wiki_only"]["wikiOnly"], [])
+
 if __name__ == "__main__":
     unittest.main()
