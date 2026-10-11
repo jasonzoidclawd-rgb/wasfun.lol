@@ -1556,5 +1556,60 @@
     "billingUnpaid": "결제가 완료되지 않아 멤버십이 일시 중지되었습니다. 결제 관리에서 카드를 업데이트하세요.",
     "billingIncomplete": "결제가 아직 완료되지 않았습니다.",
     "billingTrialEnds": "{date}까지 무료 체험, 갱신되지 않음"
+  },
+  "champDetail": {
+    "passive": "패시브",
+    "rank": "레벨",
+    "seconds": "{value}초",
+    "ladder": {
+      "damage": "피해량",
+      "cost": "소모값",
+      "cooldown": "재사용",
+      "range": "사거리"
+    },
+    "ratio": {
+      "ap": "주문력의 {value}%",
+      "bonusAd": "추가 공격력의 {value}%",
+      "totalAd": "공격력의 {value}%",
+      "health": "체력의 {value}%"
+    },
+    "damageType": {
+      "magic": "마법 피해",
+      "physical": "물리 피해",
+      "true": "고정 피해"
+    },
+    "cc": {
+      "slow": "둔화",
+      "stun": "기절",
+      "immobilize": "이동 불가",
+      "knockup": "에어본",
+      "root": "속박",
+      "ground": "이동 방해",
+      "fear": "공포",
+      "charm": "매혹",
+      "suppress": "제압",
+      "taunt": "도발",
+      "silence": "침묵"
+    },
+    "flag": {
+      "aoe": "광역",
+      "dash": "돌진",
+      "heal": "회복",
+      "shield": "보호막"
+    },
+    "passiveScales": "스킬 레벨이 아니라 챔피언 레벨에 따라 증가합니다.",
+    "abilitySource": "스킬 수치는 CommunityDragon으로 읽은 Riot 게임 데이터이며, 스킬 레벨별이고 아이템과 증강은 포함하지 않습니다.",
+    "scalingTitle": "1~18레벨",
+    "scalingLead": "레벨을 고르면 그 레벨에서 {name}의 능력치와, 같은 레벨 전체 {count}명 중 각 능력치의 순위를 보여 줍니다.",
+    "scalingLevel": "레벨",
+    "scalingLevelValue": "{level}레벨",
+    "scalingRank": "{count}명 중 {rank}위",
+    "scalingPerLevel": "레벨당 +{value}",
+    "scalingFlat": "증가 없음",
+    "scalingNote": "기본 능력치만 Riot의 레벨당 성장 공식으로 계산했습니다. 아이템, 룬, 증강, ARAM 밸런스 조정은 포함하지 않습니다. 공격 속도 성장은 기본 공격 속도에 적용했습니다.",
+    "kinTitle": "같은 키트, 같은 증강",
+    "kinLead": "{name}의 키트 태그와 대부분 겹치는 챔피언입니다. 같은 증강이 잘 맞습니다.",
+    "kinShared": "같은 키트 태그",
+    "kinExtra": "추가: {tags}"
   }
 }

@@ -1556,5 +1556,60 @@
     "billingUnpaid": "支払いが完了せず、メンバーシップは停止中です。「請求を管理」でカードを更新してください。",
     "billingIncomplete": "チェックアウトがまだ完了していません。",
     "billingTrialEnds": "{date}まで無料トライアル（更新されません）"
+  },
+  "champDetail": {
+    "passive": "パッシブ",
+    "rank": "ランク",
+    "seconds": "{value}秒",
+    "ladder": {
+      "damage": "ダメージ",
+      "cost": "コスト",
+      "cooldown": "CD",
+      "range": "射程"
+    },
+    "ratio": {
+      "ap": "魔力の{value}%",
+      "bonusAd": "増加攻撃力の{value}%",
+      "totalAd": "攻撃力の{value}%",
+      "health": "体力の{value}%"
+    },
+    "damageType": {
+      "magic": "魔法ダメージ",
+      "physical": "物理ダメージ",
+      "true": "確定ダメージ"
+    },
+    "cc": {
+      "slow": "スロウ",
+      "stun": "スタン",
+      "immobilize": "移動不能",
+      "knockup": "ノックアップ",
+      "root": "スネア",
+      "ground": "グラウンド",
+      "fear": "フィアー",
+      "charm": "チャーム",
+      "suppress": "サプレッション",
+      "taunt": "タウント",
+      "silence": "サイレンス"
+    },
+    "flag": {
+      "aoe": "範囲",
+      "dash": "ダッシュ",
+      "heal": "回復",
+      "shield": "シールド"
+    },
+    "passiveScales": "スキルランクではなくチャンピオンレベルで成長します。",
+    "abilitySource": "スキルの数値はRiotのゲームデータ（CommunityDragon経由）で、スキルランク別、アイテムやオーグメントを含みません。",
+    "scalingTitle": "レベル1〜18",
+    "scalingLead": "レベルを選ぶと、そのレベルでの{name}のステータスと、同じレベルの全{count}体の中での順位を表示します。",
+    "scalingLevel": "レベル",
+    "scalingLevelValue": "レベル{level}",
+    "scalingRank": "{count}体中{rank}位",
+    "scalingPerLevel": "レベルごとに+{value}",
+    "scalingFlat": "成長なし",
+    "scalingNote": "基本ステータスのみをRiotのレベル成長式で計算：アイテム、ルーン、オーグメント、ARAMのバランス調整は含みません。攻撃速度の成長は基本攻撃速度に適用しています。",
+    "kinTitle": "同じキット、同じオーグメント",
+    "kinLead": "{name}とキットタグの大半が共通するチャンピオンです。同じオーグメントが合います。",
+    "kinShared": "共通のキットタグ",
+    "kinExtra": "他に {tags}"
   }
 }

@@ -1556,5 +1556,60 @@
     "billingUnpaid": "付款未成功，會員資格已暫停。請在「管理帳單」更新卡片。",
     "billingIncomplete": "結帳尚未完成。",
     "billingTrialEnds": "免費試用至 {date}，不會續訂"
+  },
+  "champDetail": {
+    "passive": "被動",
+    "rank": "等級",
+    "seconds": "{value} 秒",
+    "ladder": {
+      "damage": "傷害",
+      "cost": "消耗",
+      "cooldown": "冷卻",
+      "range": "距離"
+    },
+    "ratio": {
+      "ap": "{value}% 魔攻",
+      "bonusAd": "{value}% 額外物攻",
+      "totalAd": "{value}% 物攻",
+      "health": "{value}% 生命值"
+    },
+    "damageType": {
+      "magic": "魔法傷害",
+      "physical": "物理傷害",
+      "true": "真實傷害"
+    },
+    "cc": {
+      "slow": "緩速",
+      "stun": "暈眩",
+      "immobilize": "定身",
+      "knockup": "擊飛",
+      "root": "禁錮",
+      "ground": "禁足",
+      "fear": "恐懼",
+      "charm": "魅惑",
+      "suppress": "壓制",
+      "taunt": "嘲諷",
+      "silence": "沉默"
+    },
+    "flag": {
+      "aoe": "範圍",
+      "dash": "位移",
+      "heal": "治療",
+      "shield": "護盾"
+    },
+    "passiveScales": "隨英雄等級成長，而非技能等級。",
+    "abilitySource": "技能數值來自 Riot 遊戲資料（經 CommunityDragon 讀取），依技能等級列出，不含裝備與強化。",
+    "scalingTitle": "1 到 18 級",
+    "scalingLead": "選擇等級，查看{name}在該等級的屬性，以及每項屬性在全部 {count} 位英雄同等級中的排名。",
+    "scalingLevel": "等級",
+    "scalingLevelValue": "{level} 級",
+    "scalingRank": "{count} 位中第 {rank}",
+    "scalingPerLevel": "每級 +{value}",
+    "scalingFlat": "不隨等級成長",
+    "scalingNote": "僅計算基礎屬性，依 Riot 每級成長公式：不含裝備、符文、強化或 ARAM 平衡調整。攻速成長以基礎攻速計算。",
+    "kinTitle": "相同技能特性，相同強化",
+    "kinLead": "這些英雄與{name}的技能特性標籤大多相同，因此適合同一批強化。",
+    "kinShared": "相同的技能特性",
+    "kinExtra": "另有 {tags}"
   }
 }
