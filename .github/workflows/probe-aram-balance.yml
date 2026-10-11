@@ -1,8 +1,9 @@
 name: Probe ARAM balance data (temporary)
 
-# Temporary: finds where CommunityDragon keeps per-champion ARAM / Mayhem
-# balance modifiers. The cloud sandbox cannot reach CommunityDragon, so the
-# files ride out as an artifact. Remove before merging.
+# Temporary, read-only: finds where per-champion ARAM / Mayhem balance
+# modifiers live (LoL Wiki ChampionData module, CommunityDragon map12). The
+# cloud sandbox cannot reach either host and cannot read job logs, so the
+# findings are reported as check annotations. Remove before merging.
 on:
   push:
     branches: [claude/champion-page-redesign-oealuu]
@@ -12,35 +13,62 @@ permissions:
   contents: read
 
 jobs:
-  probe:
+  wiki:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Fetch candidates
+      - name: ChampionData module
         run: |
           set -u
-          mkdir -p out && cd out
+          curl -sfL -A "wasfun-probe/1.0" "https://wiki.leagueoflegends.com/en-us/api.php?action=query&prop=revisions&rvprop=content&rvslots=main&format=json&titles=Module:ChampionData/data" -o cd.json || echo "::error::wiki fetch failed"
+          python3 - <<'PY'
+          import json, re
+          try:
+              d = json.load(open("cd.json"))
+              page = next(iter(d["query"]["pages"].values()))
+              lua = page["revisions"][0]["slots"]["main"]["*"]
+          except Exception as e:
+              print(f"::error::wiki parse failed {e}"); raise SystemExit
+          i = lua.find('["Teemo"]')
+          j = lua.find('\n  ["', i + 10)
+          teemo = lua[i:j]
+          def esc(s): return s.replace("%", "%25").replace("\r", "").replace("\n", "%0A")
+          print("::notice title=teemo-entry::" + esc(teemo[:6000]))
+          modes = {}
+          for m in re.finditer(r'\["(aram|ar|nb|ofa|urf|usb|mayhem|kiwi|arena|[a-z_]*mayhem[a-z_]*)"\]\s*=\s*\{', lua, re.I):
+              modes[m.group(1)] = modes.get(m.group(1), 0) + 1
+          keys = {}
+          for m in re.finditer(r'\["aram"\]\s*=\s*\{([^}]*)\}', lua):
+              for k in re.findall(r'\["([a-z_]+)"\]', m.group(1)):
+                  keys[k] = keys.get(k, 0) + 1
+          print("::notice title=modes::" + json.dumps(modes))
+          print("::notice title=aram-keys::" + json.dumps(keys) + f" len={len(lua)} mayhem-mentions={len(re.findall('mayhem', lua, re.I))}")
+          k = lua.lower().find("mayhem")
+          if k >= 0: print("::notice title=mayhem-context::" + esc(lua[max(0,k-1500):k+1500]))
+          a = lua.find('["Aatrox"]'); print("::notice title=aatrox::" + esc(lua[a:a+3500]))
+          PY
+  cdragon:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: map12 and kiwi files
+        run: |
+          set -u
           R=https://raw.communitydragon.org/latest
-          curl -sfL "$R/cdragon/files.exported.txt" -o files.txt || echo "files.exported.txt failed"
-          wc -l files.txt || true
-          grep -iE 'map12|kiwi|aram' files.txt | grep -iE '\.bin|\.json' | head -400 > candidates.txt || true
-          grep -iE '^game/data/maps/shipping/map12/' files.txt | head -200 > map12-files.txt || true
-          grep -iE '^game/(data/)?characters/teemo/' files.txt | head -200 > teemo-files.txt || true
-          wc -l candidates.txt map12-files.txt teemo-files.txt || true
-          for p in game/data/maps/shipping/map12/map12.bin.json game/data/characters/teemo/teemo.bin.json game/data/maps/shipping/common/common.bin.json; do
-            f=$(echo "$p" | tr '/' '_')
-            curl -sfL "$R/$p" -o "$f" && echo "ok $p $(wc -c < "$f")" || echo "miss $p"
-          done
-          # every map12 bin.json, for keyword search
-          mkdir -p map12
-          grep -iE '\.bin\.json$' map12-files.txt | head -60 | while read -r p; do
-            curl -sfL "$R/$p" -o "map12/$(basename "$p")" || echo "miss $p"
-          done
-          grep -ilE 'teemo' map12/* game_data_maps_shipping_map12_map12.bin.json 2>/dev/null > teemo-hits.txt || true
-          grep -oiE '.{0,300}(aram|kiwi)[a-z_]*(balance|buff|modif)[^"]{0,40}.{0,300}' game_data_characters_teemo_teemo.bin.json | head -20 > teemo-aram-context.txt || true
-          ls -la . map12 | head -100
-      - uses: actions/upload-artifact@v4
-        with:
-          name: aram-balance-probe
-          path: out
-          retention-days: 3
+          curl -sfL "$R/cdragon/files.exported.txt" -o files.txt || echo "::error::files.exported.txt failed"
+          echo "::notice title=kiwi-files::$(grep -iE 'kiwi|mayhem' files.txt | grep -iE '\.bin' | head -60 | tr '\n' ' ')"
+          echo "::notice title=map12-bins::$(grep -iE '^game/data/maps/shipping/map12/.*\.bin' files.txt | head -80 | tr '\n' ' ')"
+          echo "::notice title=aram-files::$(grep -iE 'aram' files.txt | grep -iE '\.bin' | head -60 | tr '\n' ' ')"
+          curl -sfL "$R/game/data/maps/shipping/map12/map12.bin.json" -o map12.json || echo "::error::map12 fetch failed"
+          python3 - <<'PY'
+          import json, collections
+          try: d = json.load(open("map12.json"))
+          except Exception as e: print(f"::error::map12 parse {e}"); raise SystemExit
+          types = collections.Counter(v.get("__type", "?") for v in d.values() if isinstance(v, dict))
+          print("::notice title=map12-types::" + json.dumps(types.most_common(60)))
+          hits = [(k, v) for k, v in d.items() if "teemo" in json.dumps(v).lower()]
+          def esc(s): return s.replace("%", "%25").replace("\n", "%0A")
+          print(f"::notice title=teemo-objects::count={len(hits)}")
+          for k, v in hits[:4]:
+              print("::notice title=teemo-obj::" + esc(k + " " + json.dumps(v)[:5000]))
+          PY
