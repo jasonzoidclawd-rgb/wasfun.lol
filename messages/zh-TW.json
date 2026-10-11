@@ -450,7 +450,21 @@
     "catTrinket": "飾品",
     "catJungle": "打野",
     "catLane": "線上",
-    "buildRateNote": "外框顏色代表各英雄熱門出裝使用該道具的頻率（反映熱門程度，不代表強度）。"
+    "buildRateNote": "外框顏色代表各英雄熱門出裝使用該道具的頻率（反映熱門程度，不代表強度）。",
+    "kicker": "ARAM 大亂鬥商店 · {count} 件裝備",
+    "tabMayhem": "大亂鬥調整",
+    "tabComponents": "合成材料",
+    "tabConsumables": "消耗品",
+    "sort": "排序",
+    "sortRate": "出裝率",
+    "sortName": "名稱",
+    "statFilter": "依屬性篩選",
+    "statAll": "全部屬性",
+    "colItem": "裝備",
+    "colRateShort": "出裝",
+    "noBuildRate": "未出現在熱門出裝紀錄中",
+    "standardCost": "一般模式價格 {cost}",
+    "rateWithin": "在{cls}中排名"
   },
   "patchNotes": {
     "title": "版本更新",

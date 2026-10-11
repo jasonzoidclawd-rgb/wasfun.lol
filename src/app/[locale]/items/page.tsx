@@ -2,24 +2,18 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { readFile } from "fs/promises";
 import path from "path";
-import { ItemsClient } from "@/components/items/ItemsClient";
-import type { FrameGrade } from "@/components/entities/EntityFrame";
+import { ItemsClient, type ItemListRow } from "@/components/items/ItemsClient";
 import { itemGrade } from "@/lib/items/build-rate";
-import type { Item } from "@/lib/types";
+import { itemClass, itemIdentifier, mayhemCatalog, type ItemsFile } from "@/lib/items/catalog";
+import { localizedName } from "@/lib/i18n/localized-name";
 import type { Locale } from "@/i18n/routing";
 import { languageAlternates, localizedUrl } from "@/lib/site";
 
-interface ItemsData {
-  scraped_at: string;
-  mayhemExclusive: Item[];
-  items: Item[];
-}
-
-async function loadItemsData(): Promise<ItemsData | null> {
+async function loadItemsData(): Promise<ItemsFile | null> {
   try {
     const filePath = path.join(process.cwd(), "public", "data", "items.json");
     const raw = await readFile(filePath, "utf-8");
-    return JSON.parse(raw) as ItemsData;
+    return JSON.parse(raw) as ItemsFile;
   } catch {
     return null;
   }
@@ -59,90 +53,45 @@ export default async function ItemsPage({
   const t = await getTranslations("items");
 
   const data = await loadItemsData();
-
-  // ── Dedup + auto-tag ──────────────────────────────────────────────────────
-  //
-  // The scraped items[] pool contains several classes of entries that need
-  // to be cleaned up before display:
-  //
-  //  A) Base items (id < 200 000) whose Mayhem-modified counterpart exists at
-  //     id + 220 000.  Hide the base; show the +220 000 version tagged "modified".
-  //
-  //  B) Items whose name (case-insensitive) already appears in mayhemExclusive[].
-  //     Hide them — they are already displayed in the Mayhem tab.
-  //
-  //  C) When multiple entries survive A+B with the same name, keep only the one
-  //     with the highest id (most specific / most recent scrape wins).
-  //     This fixes cases like The Collector appearing as both 226 676 (2 500g)
-  //     and 667 666 (3 000g): the higher-id entry is the correct Mayhem version.
-  //
-  const processedItems = data
-    ? (() => {
-        const allIds = new Set(data.items.map((i) => i.id));
-
-        // Names of items already shown in the Mayhem-exclusive tab (case-insensitive)
-        const exclNames = new Set(
-          data.mayhemExclusive.map((i) => i.name.toLowerCase()),
-        );
-
-        // Base IDs hidden because a Mayhem-modified counterpart (id + 220 000) exists
-        const hiddenBaseIds = new Set(
-          data.items
-            .filter((i) => i.id != null && i.id >= 200_000 && allIds.has(i.id - 220_000))
-            .map((i) => i.id! - 220_000),
-        );
-
-        // Pass 1: remove duplicates-of-exclusive and hidden-base items; auto-tag
-        const candidates: Item[] = data.items
-          .filter((i) => {
-            if (exclNames.has(i.name.toLowerCase())) return false;           // rule B
-            if (i.id != null && i.id < 200_000 && hiddenBaseIds.has(i.id))  // rule A
-              return false;
-            return true;
-          })
-          .map((i): Item => {
-            if (i.id == null || i.id < 200_000) return i;
-            const tag = allIds.has(i.id - 220_000) ? "modified" : "exclusive";
-            return i.mayhemTag ? i : { ...i, mayhemTag: tag };
-          });
-
-        // Pass 2: name-level dedup — keep the entry with the highest id (rule C)
-        const best = new Map<string, Item>();
-        for (const item of candidates) {
-          const key = item.name.toLowerCase();
-          const prev = best.get(key);
-          if (!prev || (item.id ?? 0) > (prev.id ?? 0)) best.set(key, item);
-        }
-
-        return [...best.values()];
-      })()
-    : [];
-
-  // Only the letter reaches the page, never the build shares behind it.
-  const grades: Record<string, FrameGrade> = {};
-  for (const item of data ? [...data.mayhemExclusive, ...processedItems] : []) {
-    const grade = itemGrade(item.name);
-    if (grade) grades[item.name] = grade;
+  if (!data) {
+    return (
+      <div className="py-20 text-center text-[var(--color-text-muted)]">
+        <p className="mb-2 text-lg">Items data not yet generated.</p>
+        <p className="text-sm">Run <code className="rounded bg-[var(--color-bg-card)] px-1.5 py-0.5 text-xs">npm run update-data</code> to generate it.</p>
+      </div>
+    );
   }
 
-  return (
-    <div className="py-8 max-w-6xl">
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold mb-2">{t("title")}</h1>
-        <p className="text-[var(--color-text-secondary)] text-sm">{t("subtitle")}</p>
-      </div>
+  // Mayhem items only (lib/items/catalog): other modes' copies of an item
+  // carry old art and old stats. Only the build-rate letter reaches the page.
+  const { exclusive, items } = mayhemCatalog(data);
+  const rows: ItemListRow[] = [...exclusive, ...items].flatMap((item) => {
+    const ident = itemIdentifier(item);
+    if (!ident) return [];
+    return [{
+      ident,
+      name: localizedName(item, locale),
+      en: item.name,
+      icon: item.icon,
+      cost: item.cost,
+      cls: itemClass(item),
+      tag: item.mayhemTag ?? null,
+      categories: item.categories ?? [],
+      grade: itemGrade(item.name),
+    }];
+  });
 
-      {data ? (
+  return (
+    <ItemsClient
+      rows={rows}
+      header={
         <>
-          <p className="mb-6 text-xs text-[var(--color-text-muted)]">{t("buildRateNote")}</p>
-          <ItemsClient mayhemExclusive={data.mayhemExclusive} items={processedItems} grades={grades} />
+          <div className="bc-kicker">{t("kicker", { count: rows.length })}</div>
+          <h1 className="bc-h1">{t("title")}</h1>
+          <p className="mt-3.5 max-w-[560px] text-[15.5px] leading-normal text-[var(--color-text-secondary)]">{t("subtitle")}</p>
+          <p className="mt-2 max-w-[560px] text-[13.5px] leading-normal text-[var(--color-text-muted)]">{t("buildRateNote")}</p>
         </>
-      ) : (
-        <div className="text-center py-20 text-[var(--color-text-muted)]">
-          <p className="text-lg mb-2">Items data not yet generated.</p>
-          <p className="text-sm">Run <code className="px-1.5 py-0.5 rounded bg-[var(--color-bg-card)] text-xs">python scripts/scrape_community_dragon.py</code> to generate it.</p>
-        </div>
-      )}
-    </div>
+      }
+    />
   );
 }

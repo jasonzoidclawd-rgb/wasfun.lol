@@ -532,7 +532,21 @@
     "catTrinket": "Trinket",
     "catJungle": "Jungle",
     "catLane": "Lane",
-    "buildRateNote": "Ring colors show how often top builds use each item, across all champions (popularity, not strength)."
+    "buildRateNote": "Ring colors show how often top builds use each item, across all champions (popularity, not strength).",
+    "kicker": "ARAM Mayhem shop · {count} items",
+    "tabMayhem": "Mayhem changes",
+    "tabComponents": "Components",
+    "tabConsumables": "Consumables",
+    "sort": "Sort",
+    "sortRate": "Build rate",
+    "sortName": "Name",
+    "statFilter": "Filter by stat",
+    "statAll": "All stats",
+    "colItem": "Item",
+    "colRateShort": "Rate",
+    "noBuildRate": "Not in recorded top builds",
+    "standardCost": "Standard price {cost}",
+    "rateWithin": "Ranked among {cls}"
   },
   "patchNotes": {
     "title": "Patch Notes",

@@ -6,6 +6,7 @@ import { routing } from "@/i18n/routing";
 import { resolvePatchNotesLastModified } from "@/lib/patch-notes/seo";
 import { patchDetailRoute } from "@/lib/patch-notes/routes";
 import type { PatchNotesData } from "@/lib/types";
+import { itemIdentifier, mayhemCatalog, type ItemsFile } from "@/lib/items/catalog";
 
 /**
  * Public, indexable routes (account/admin are excluded — see robots.ts).
@@ -62,16 +63,9 @@ async function augmentSlugs(): Promise<string[]> {
 async function itemIdentifiers(): Promise<string[]> {
   try {
     const file = path.join(process.cwd(), "public", "data", "items.json");
-    const data = JSON.parse(await readFile(file, "utf-8")) as {
-      mayhemExclusive?: { slug: string }[];
-      items?: { id?: number | null }[];
-    };
-    return [
-      ...(data.mayhemExclusive ?? []).map((item) => item.slug),
-      ...(data.items ?? [])
-        .filter((item) => item.id != null)
-        .map((item) => String(item.id)),
-    ];
+    // Mayhem items only: other modes' copies redirect to them (items/[identifier]).
+    const { exclusive, items } = mayhemCatalog(JSON.parse(await readFile(file, "utf-8")) as ItemsFile);
+    return [...exclusive, ...items].flatMap((item) => itemIdentifier(item) ?? []);
   } catch {
     return [];
   }
