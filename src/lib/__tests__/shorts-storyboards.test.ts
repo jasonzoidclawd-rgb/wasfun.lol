@@ -367,6 +367,26 @@ describe("buildPatchDayStoryboard", () => {
     });
   });
 
+  it("keeps only items in the Mayhem id ranges (base items and their ARAM variants), not Arena or other modes", () => {
+    const patch = patchFixture();
+    const items = patch.sections.find((section) => section.id === "new_items")!;
+    const withHref = (slug: string, name: string, href: string) => {
+      const c = change(slug, name, "item", [{ label: "description", before: "10 Health Regen", after: "30 Health Regen" }]);
+      c.targets![0].href = href;
+      return c;
+    };
+    items.changes = [
+      withHref("base", "Base Item", "/items/3083"),
+      withHref("variant", "Variant Item", "/items/223083"),
+      withHref("arena", "Arena Item", "/items/443083"),
+      withHref("other", "Other Mode Item", "/items/663083"),
+      withHref("retro", "Retro Item", "/items/773083"),
+    ];
+    const sb = buildPatchDayStoryboard({ patch, catalogs: CATALOGS, labels: LABELS, locale: "en" })!;
+    const rows = lists(sb).find((scene) => scene.title === "Item changes")!.items;
+    expect(rows.map((r) => r.name)).toEqual(["Base Item", "Variant Item"]);
+  });
+
   it("returns null when nothing usable changed", () => {
     const empty: PatchNoteLike = { version: "26.99", sections: [] };
     expect(buildPatchDayStoryboard({ patch: empty, catalogs: CATALOGS, labels: LABELS, locale: "en" })).toBeNull();

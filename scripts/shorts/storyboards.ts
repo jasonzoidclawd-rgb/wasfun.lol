@@ -15,6 +15,7 @@ export type Locale = "en" | "zh-TW" | "zh-CN" | "ja" | "ko";
 export const LOCALES: readonly Locale[] = ["en", "zh-TW", "zh-CN", "ja", "ko"];
 
 import { classifyDirection, type DiffOp, type Direction } from "./facts";
+import { isMayhemItemId } from "../../src/lib/items/catalog";
 
 export type Rarity = "silver" | "gold" | "prismatic";
 export type TagKind = "new" | "gone" | "changed";
@@ -555,11 +556,6 @@ export interface PatchDayInput {
   locale: Locale;
 }
 
-/** Item ids 770000-779999: an old-style item set that is not part of Mayhem (see the item filter below). */
-export function isRetroItemId(id: string): boolean {
-  return /^77\d{4}$/.test(id);
-}
-
 /** Null when no change in the patch is clean enough to put on screen. */
 export function buildPatchDayStoryboard({ patch, catalogs, labels, locale }: PatchDayInput): Storyboard | null {
   const c = COPY[locale];
@@ -621,9 +617,9 @@ export function buildPatchDayStoryboard({ patch, catalogs, labels, locale }: Pat
       const target = change.targets?.[0];
       if (!target || target.known === false) return [];
       const itemId = /\/items\/(\d+)$/.exec(target.href ?? "")?.[1] ?? null;
-      // 77xxxx rows are an old-style item set, not Mayhem items (descriptions use a jade tag, stats like
-      // Cooldown Reduction); their changes would be another mode's news. Revisit with the owner's call.
-      if (itemId && isRetroItemId(itemId)) return [];
+      // Only Mayhem items (base items and their ARAM variants) are news here: the 77xxxx jade set, Arena
+      // (44xxxx) and other modes' copies carry old art and stats. The site decides this in one place.
+      if (itemId && !isMayhemItemId(Number(itemId))) return [];
       const description = (change.metrics ?? []).find((m) => m.label === "description");
       const detail = description ? describeItemChange(String(description.before), String(description.after)) : null;
       if (!detail) return [];
