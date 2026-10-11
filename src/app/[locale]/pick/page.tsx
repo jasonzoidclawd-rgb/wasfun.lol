@@ -20,11 +20,11 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function PickIndex({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const { champions } = await readChampionsFile<{ champions: (LocalizedNameRecord & { slug: string })[] }>();
+  const { champions } = await readChampionsFile<{ champions: (LocalizedNameRecord & { slug: string; tier?: string | null })[] }>();
   const icons = loadIconIndex();
   const collator = new Intl.Collator(locale, { sensitivity: "base" });
   const list = champions
-    .map((c) => ({ slug: c.slug, name: localizedName(c, locale), icon: icons.champion(c.slug) }))
+    .map((c) => ({ slug: c.slug, name: localizedName(c, locale), icon: icons.champion(c.slug), tier: c.tier ?? null }))
     .sort((a, b) => collator.compare(a.name, b.name));
   return <PickChooser champions={list} />;
 }

@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { Delta, TierLabel, TierMini } from "@/components/ui/broadcast";
 import { PodiumCard } from "@/components/champions/PodiumCard";
+import { EntityFrame, frameGrade } from "@/components/entities/EntityFrame";
 
 export type TierRow = {
   slug: string;
@@ -92,7 +93,7 @@ export function BroadcastTierList({
           </div>
           <div className="grid gap-3 [grid-template-columns:repeat(auto-fill,minmax(164px,1fr))]">
             {top.rows.map((c) => (
-              <PodiumCard key={c.slug} c={{ ...c, roles: roles(c.tags) }} openPlan={tb("openPlan")} deltaTitle={deltaTitle} />
+              <PodiumCard key={c.slug} c={{ ...c, roles: roles(c.tags) }} openPlan={tb("openPlan")} deltaTitle={deltaTitle} gradeLabel={tb("tierGrade", { grade: "S+" })} />
             ))}
           </div>
         </section>
@@ -112,8 +113,7 @@ export function BroadcastTierList({
             {g.rows.map((c) => (
               <div key={c.slug} className="bc-row bc-row-hover relative grid min-h-[58px] grid-cols-[36px_36px_minmax(0,1fr)_auto_auto_auto] items-center gap-x-3">
                 <span className="text-right font-display text-lg font-bold leading-none text-[var(--color-text-muted)]">{c.rank}</span>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={c.icon} alt="" width={36} height={36} loading="lazy" className="h-9 w-9 bg-[#1f1b2a]" />
+                <EntityFrame src={c.icon} name={c.name} grade={frameGrade(c.tier)} size={36} decorative />
                 <Link href={`/champions/${c.slug}`} className="min-w-0 after:absolute after:inset-0">
                   <span className="bc-name block truncate">{c.name}</span>
                   <span className="mt-[3px] block text-[12.5px] font-medium leading-[1.2] text-[var(--color-text-muted)]">{roles(c.tags)}</span>

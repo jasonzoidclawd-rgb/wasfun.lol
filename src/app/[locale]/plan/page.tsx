@@ -20,6 +20,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function PlanPickerPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const { champions } = await readChampionsFile<{ champions: (LocalizedNameRecord & { slug: string; icon: string })[] }>();
-  return <PlanPicker champions={champions.map((c) => ({ slug: c.slug, name: localizedName(c, locale), en: c.name, icon: c.icon }))} />;
+  const { champions } = await readChampionsFile<{ champions: (LocalizedNameRecord & { slug: string; icon: string; tier?: string | null })[] }>();
+  return (
+    <PlanPicker champions={champions.map((c) => ({ slug: c.slug, name: localizedName(c, locale), en: c.name, icon: c.icon, tier: c.tier ?? null }))} />
+  );
 }

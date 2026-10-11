@@ -3,13 +3,15 @@
 import { useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { EntityFrame, frameGrade } from "@/components/entities/EntityFrame";
 import { useChampionPlanMeter } from "@/lib/champion-plans/useMeter";
 
-export type PickerChampion = { slug: string; name: string; en: string; icon: string };
+export type PickerChampion = { slug: string; name: string; en: string; icon: string; tier?: string | null };
 
 /** Plan picker: today's opened plans, a filter, and every champion as a tile. */
 export function PlanPicker({ champions }: { champions: PickerChampion[] }) {
   const t = useTranslations("planMeter");
+  const tb = useTranslations("bc");
   const locale = useLocale();
   const m = useChampionPlanMeter();
   const [q, setQ] = useState("");
@@ -18,6 +20,10 @@ export function PlanPicker({ champions }: { champions: PickerChampion[] }) {
     const s = q.trim().toLowerCase();
     return champions.filter((c) => !s || `${c.name} ${c.en}`.toLowerCase().includes(s)).sort((a, b) => a.name.localeCompare(b.name, locale));
   }, [champions, q, locale]);
+  const gradeLabel = (tier?: string | null) => {
+    const grade = frameGrade(tier);
+    return grade ? tb("tierGrade", { grade }) : undefined;
+  };
   const opened = m.opened.map((s) => bySlug.get(s)).filter((c): c is PickerChampion => !!c);
 
   const status = !m.viewer || m.left === null ? "" : m.viewer === "member" ? t("member") : t("counter", { left: m.left, limit: m.limit ?? 0 });
@@ -36,8 +42,7 @@ export function PlanPicker({ champions }: { champions: PickerChampion[] }) {
               href={`/champions/${c.slug}/plan`}
               className="flex h-9 items-center gap-2 border border-[oklch(0.74_0.19_295_/_0.5)] bg-[var(--color-bg-card)] pl-1 pr-3 text-sm font-semibold text-[var(--color-text-primary)]"
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={c.icon} alt="" width={28} height={28} className="h-7 w-7" />
+              <EntityFrame src={c.icon} name={c.name} grade={frameGrade(c.tier)} size={28} decorative />
               {c.name}
             </Link>
           ))}
@@ -60,8 +65,7 @@ export function PlanPicker({ champions }: { champions: PickerChampion[] }) {
               m.opened.includes(c.slug) ? "border-[oklch(0.74_0.19_295_/_0.55)]" : "border-[var(--color-border-row)]"
             }`}
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={c.icon} alt="" width={52} height={52} loading="lazy" className="h-[52px] w-[52px] bg-[#1f1b2a]" />
+            <EntityFrame src={c.icon} name={c.name} grade={frameGrade(c.tier)} label={gradeLabel(c.tier)} size={52} />
             <span className="max-w-[78px] truncate font-display text-[13px] font-bold uppercase leading-[1.1] text-[var(--color-text-primary)]">{c.name}</span>
           </Link>
         ))}

@@ -376,7 +376,12 @@
     "patchSummaryAddedIn": "{name} 于 {patch} 版本加入。",
     "patchSummaryRemovedIn": "{name} 于 {patch} 版本移除。",
     "patchSummaryFirstObservedIn": "{name} 最早于 {patch} 版本被观测到。",
-    "patchSummaryFirstObservedRemovedIn": "{name} 最早于 {patch} 版本被观测为已移除。"
+    "patchSummaryFirstObservedRemovedIn": "{name} 最早于 {patch} 版本被观测为已移除。",
+    "detailEffect": "效果",
+    "detailWikiNumbers": "精确数值（LoL Wiki，英文）",
+    "detailWikiFull": "完整 Wiki 说明（英文）",
+    "detailChanges": "版本改动",
+    "detailVsRarity": "对比{rarity}平均"
   },
   "items": {
     "title": "ARAM 大乱斗装备",
@@ -444,7 +449,8 @@
     "catConsumable": "消耗品",
     "catTrinket": "饰品",
     "catJungle": "打野",
-    "catLane": "线上"
+    "catLane": "线上",
+    "buildRateNote": "边框颜色代表各英雄热门出装使用该装备的频率（反映热门程度，不代表强度）。"
   },
   "patchNotes": {
     "title": "版本更新",
@@ -1379,7 +1385,9 @@
     "acrossAll": "强化胜率为所有英雄合计。",
     "seen": "出现",
     "seenScope": "数据来源对此组合的出现率。来源未公布分母，因此并非选用率。",
-    "scopeAll": "所有英雄整体数据"
+    "scopeAll": "所有英雄整体数据",
+    "tierGrade": "{grade} 级",
+    "buildRateGrade": "出装率 {grade}"
   },
   "augList": {
     "kicker": "{count} 个现行 · 数据版本 {patch}",

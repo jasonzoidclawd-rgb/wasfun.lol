@@ -295,6 +295,36 @@ body:has([data-pick-screen]) .google-auto-placed { display: none !important; }
 .aug-icon.is-retired > .tile { opacity: .5; }
 .aug-icon.is-retired > .initials { color: var(--color-text-muted); }
 }
+/* ─── Entity frames (champions, items): art in a chrome ring by grade ───
+   The augment ring recolored by strength grade: champion tier, or an item's
+   build rate. Hues follow the champion tier badges (S+ red … C gray), so the
+   long tail of C reads quiet and only the top tiers draw the eye. Only S+
+   and S spin and shine, and nothing moves under prefers-reduced-motion.
+   Ungraded art gets a plain hairline edge. */
+@layer components {
+.ent { position: relative; display: block; flex: none; isolation: isolate; overflow: hidden; border-radius: 8px; background: #1f1b2a;
+  --g: #6b7280; --g-hi: #9ca3af; --g-lo: #374151; --g-glow: transparent; box-shadow: 0 0 9px var(--g-glow); }
+.ent.g-splus { --g: #ff4655; --g-hi: #ffd36b; --g-lo: #8a1020; --g-glow: rgba(255,70,85,.55); }
+.ent.g-s { --g: #ff8c00; --g-hi: #ffe0b0; --g-lo: #8a4a00; --g-glow: rgba(255,140,0,.42); }
+.ent.g-a { --g: #3b82f6; --g-hi: #dbeafe; --g-lo: #1e3a8a; --g-glow: rgba(59,130,246,.3); }
+.ent.g-b { --g: #22c55e; --g-hi: #dcfce7; --g-lo: #14532d; --g-glow: rgba(34,197,94,.22); }
+.ent.g-c { --g: #4b5563; }
+.ent.g-none { --g: var(--color-border-hover); }
+.ent > .ring { position: absolute; left: -50%; top: -50%; width: 200%; height: 200%;
+  background: conic-gradient(from 0deg, var(--g-hi), var(--g), var(--g-lo), var(--g), var(--g-hi), var(--g-lo), var(--g-hi)); }
+.ent.g-c > .ring, .ent.g-none > .ring { background: var(--g); }
+.ent.g-splus > .ring { animation: aug-spin 5s linear infinite; }
+.ent.g-s > .ring { animation: aug-spin 9s linear infinite; }
+.ent > .tile { position: absolute; border-radius: 6px; object-fit: cover; background: #1f1b2a; }
+.ent > .initials { display: flex; align-items: center; justify-content: center; color: var(--color-text-primary); font-family: var(--font-display); font-weight: 800; line-height: 1; }
+.ent > .sheen { position: absolute; top: 0; bottom: 0; left: 0; width: 60%; pointer-events: none; transform: translateX(-140%) skewX(-20deg);
+  background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.32), rgba(255,255,255,0)); animation: aug-sheen 4.4s ease-in-out infinite; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ent > .ring, .ent > .sheen { animation: none !important; }
+  .ent > .sheen { display: none; }
+}
+
 /* Augment list rows (~200 on /augments, each icon an endlessly animated ring):
    rows off screen skip style, layout and paint until scrolled near. The clip
    margin keeps the icons' glow and the focus ring from being cut at the row

@@ -15,6 +15,7 @@ import type { Item, ChampionBaseStats, AbilityProfile } from "@/lib/types";
 import { parseItemStats, computeDamageProfile, computeMagicDamageProfile } from "@/lib/data/itemStats";
 import DamageCalculator, { type CalcChampion, type CalcItem } from "@/components/damage-sim/DamageCalculator";
 import type { Locale } from "@/i18n/routing";
+import { itemGrade } from "@/lib/items/build-rate";
 import { languageAlternates, localizedUrl } from "@/lib/site";
 import { localizedDescription, localizedName } from "@/lib/i18n/localized-name";
 import { augmentStatsEnabled, stripAugmentStats } from "@/lib/stats/kill-switch";
@@ -37,6 +38,7 @@ async function loadAugments(): Promise<Augment[]> {
 interface RawChampion {
   slug: string;
   name: string;
+  tier?: string | null;
   name_zh_TW?: string;
   name_zh_CN?: string;
   name_ja?: string;
@@ -63,6 +65,7 @@ async function loadChampions(locale: string): Promise<CalcChampion[]> {
         name: localizedName(c, locale),
         searchName: c.name,
         icon: c.icon,
+        tier: c.tier ?? null,
         attackType: profile?.attackType ?? "ranged",
         damageType: profile?.damageType ?? "physical",
         playstyle: profile?.playstyle ?? { damage: 3, durability: 3, crowdControl: 1, mobility: 1, utility: 1 },
@@ -396,6 +399,7 @@ export default async function DamageSimPage({
         name: localizedName(item, locale),
         searchName: item.name,
         icon: item.icon,
+        grade: itemGrade(item.name),
         stats: parsed,
       });
     }

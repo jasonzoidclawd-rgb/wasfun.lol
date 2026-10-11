@@ -5,11 +5,11 @@ import { augmentStatsDisabledResponse, augmentStatsEnabled } from "@/lib/stats/k
 import { loadAugmentStats, loadSynergy, requestSalt, type Synergy } from "@/lib/augments/broadcast-stats";
 import { requireActiveEntitlement } from "@/lib/entitlements/server";
 
-type Champ = LocalizedNameRecord & { slug: string; icon: string };
+type Champ = LocalizedNameRecord & { slug: string; icon: string; tier?: string | null };
 
 export type SynergyResponse =
   | { available: false; reason: string }
-  | { available: true; member: true; count: number; rows: { slug: string; name: string; icon: string; wr: number; lift: number; games: number }[] }
+  | { available: true; member: true; count: number; rows: { slug: string; name: string; icon: string; tier: string | null; wr: number; lift: number; games: number }[] }
   /** teaser rows are placeholders: no champion names or icons, so no number of requests reveals who qualifies */
   | { available: true; member: false; count: number; teaser: { wr: number; lift: number; games: number }[] };
 
@@ -65,7 +65,7 @@ export async function handleSynergy(request: Request, deps: SynergyDeps): Promis
   if (await deps.isMember()) {
     const rows = syn.rows.slice(0, SYNERGY_SHOWN).flatMap((r) => {
       const c = bySlug.get(r.slug);
-      return c ? [{ ...r, name: localizedName(c, locale), icon: c.icon }] : [];
+      return c ? [{ ...r, name: localizedName(c, locale), icon: c.icon, tier: c.tier ?? null }] : [];
     });
     return Response.json({ available: true, member: true, count: syn.rows.length, rows } satisfies SynergyResponse, { headers });
   }

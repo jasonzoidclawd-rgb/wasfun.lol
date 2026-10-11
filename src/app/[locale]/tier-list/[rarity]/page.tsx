@@ -58,7 +58,7 @@ export default async function RarityTierList({ params }: { params: Promise<{ loc
       </nav>
       {pack ? (
         <section className="glass-card mt-4 p-4">
-          <AugmentTierRows rows={tierRows(pack, rarity as Rarity, locale, loadIconIndex(), { ranks: memberExtrasEnabled() })} />
+          <AugmentTierRows rows={tierRows(pack, rarity as Rarity, locale, loadIconIndex(), { ranks: memberExtrasEnabled() })} rarity={rarity as Rarity} />
           <V3AdSlot slot="v3-tier-list" />
           <p className="mt-3 text-[11px] text-[var(--color-text-muted)]">{t("legend", { rarity: name })}</p>
         </section>

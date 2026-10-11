@@ -376,7 +376,12 @@
     "patchSummaryAddedIn": "{name} はパッチ {patch} で追加されました。",
     "patchSummaryRemovedIn": "{name} はパッチ {patch} で削除されました。",
     "patchSummaryFirstObservedIn": "{name} はパッチ {patch} で初めて確認されました。",
-    "patchSummaryFirstObservedRemovedIn": "{name} はパッチ {patch} で削除済みとして初めて確認されました。"
+    "patchSummaryFirstObservedRemovedIn": "{name} はパッチ {patch} で削除済みとして初めて確認されました。",
+    "detailEffect": "効果",
+    "detailWikiNumbers": "正確な数値（LoL Wiki・英語）",
+    "detailWikiFull": "Wiki の全文（英語）",
+    "detailChanges": "パッチでの変更",
+    "detailVsRarity": "{rarity}平均との差"
   },
   "items": {
     "title": "ARAMメイヘム アイテム",
@@ -444,7 +449,8 @@
     "catConsumable": "消耗品",
     "catTrinket": "トリンケット",
     "catJungle": "ジャングル",
-    "catLane": "レーン"
+    "catLane": "レーン",
+    "buildRateNote": "枠の色は、全チャンピオンの主要ビルドでそのアイテムが使われる頻度を示します（人気度であり、強さではありません）。"
   },
   "patchNotes": {
     "title": "パッチノート",
@@ -1379,7 +1385,9 @@
     "acrossAll": "オーグメント勝率は全チャンピオン合計です。",
     "seen": "出現",
     "seenScope": "この組み合わせに対するソースの出現率です。分母が公開されていないため、ピック率ではありません。",
-    "scopeAll": "全チャンピオン合計"
+    "scopeAll": "全チャンピオン合計",
+    "tierGrade": "ティア {grade}",
+    "buildRateGrade": "採用率 {grade}"
   },
   "augList": {
     "kicker": "実装中 {count} · 統計パッチ {patch}",

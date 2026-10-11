@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { AugmentIcon } from "@/components/augments/AugmentIcon";
+import { GameText } from "@/components/augments/GameText";
 import { SynergyPanel } from "@/components/augments/SynergyPanel";
 import { Delta } from "@/components/ui/broadcast";
 import type { AugmentChange } from "@/lib/augments/broadcast-stats";
@@ -244,7 +245,11 @@ export function BroadcastAugmentList({
               {isOpen && (
                 <div className="flex flex-wrap gap-x-10 gap-y-4 pb-5 pt-1.5 md:pl-14">
                   <div className="flex min-w-0 flex-[1_1_360px] flex-col gap-4">
-                    {r.desc && <p className="text-[15.5px] leading-[1.55] text-[#dcd8e4]">{r.desc}</p>}
+                    {r.desc && (
+                      <p className="text-[15.5px] leading-[1.55] text-[#dcd8e4]">
+                        <GameText text={r.desc} />
+                      </p>
+                    )}
                     {r.changes.map((c) => (
                       <ChangeCard key={`${c.patch}-${c.kind}`} c={c} locale={locale} />
                     ))}
@@ -278,7 +283,7 @@ const KIND_STYLE: Record<string, { fg: string; edge: string }> = {
   update: { fg: "#b9b3c6", edge: "#3a3448" },
 };
 
-function ChangeCard({ c, locale }: { c: AugmentChange; locale: string }) {
+export function ChangeCard({ c, locale }: { c: AugmentChange; locale: string }) {
   const t = useTranslations("augList");
   const tb = useTranslations("bc");
   const k = KIND_STYLE[c.kind] ?? KIND_STYLE.update;
