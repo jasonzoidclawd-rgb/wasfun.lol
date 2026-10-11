@@ -1606,10 +1606,31 @@
     "scalingRank": "{count}명 중 {rank}위",
     "scalingPerLevel": "레벨당 +{value}",
     "scalingFlat": "증가 없음",
-    "scalingNote": "기본 능력치만 Riot의 레벨당 성장 공식으로 계산했습니다. 아이템, 룬, 증강, ARAM 밸런스 조정은 포함하지 않습니다. 공격 속도 성장은 기본 공격 속도에 적용했습니다.",
+    "scalingNote": "기본 능력치만 Riot의 레벨당 성장 공식으로 계산했습니다. 아이템, 룬, 증강, 위의 메이헴 밸런스 조정은 포함하지 않습니다. 공격 속도 성장은 기본 공격 속도에 적용했습니다.",
     "kinTitle": "같은 키트, 같은 증강",
     "kinLead": "{name}의 키트 태그와 대부분 겹치는 챔피언입니다. 같은 증강이 잘 맞습니다.",
     "kinShared": "같은 키트 태그",
-    "kinExtra": "추가: {tags}"
+    "kinExtra": "추가: {tags}",
+    "balance": {
+      "title": "메이헴 밸런스 조정",
+      "lead": "ARAM 메이헴에서 Riot이 챔피언별로 적용하는 조정으로, 매 게임 적용됩니다. 아래 기본 능력치와 스킬 수치는 조정 전입니다.",
+      "none": "{name}에게는 메이헴 밸런스 조정이 없으며 일반 수치 그대로입니다.",
+      "aram": "ARAM {value}",
+      "abilityChanges": "스킬 조정",
+      "abilityTag": "메이헴 조정",
+      "general": "스킬 전체",
+      "rules": "가하는 피해는 기본 공격, 스킬, 아이템, 증강에, 받는 피해는 기본 공격, 스킬, 소환사 주문에 적용됩니다.",
+      "source": "출처: League of Legends Wiki(ARAM 표와 ARAM: Mayhem 모드 재정의), CC BY-SA. Riot이 서버에서 적용하므로 게임 파일에는 없으며, 스킬 조정 설명은 영어입니다.",
+      "key": {
+        "dmg_dealt": "가하는 피해",
+        "dmg_taken": "받는 피해",
+        "healing": "회복",
+        "shielding": "보호막",
+        "tenacity": "강인함",
+        "ability_haste": "스킬 가속",
+        "total_as": "공격 속도",
+        "energyregen_mod": "기력 회복"
+      }
+    }
   }
 }

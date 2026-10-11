@@ -1,7 +1,9 @@
 import { getTranslations } from "next-intl/server";
 import { localizedDescription, localizedName } from "@/lib/i18n/localized-name";
 import { abilityView, stripIconSlots, type AbilityLadder, type AbilityView } from "@/lib/champions/ability-view";
+import type { BalanceAbilityChange } from "@/lib/champions/mode-balance";
 import type { AbilityProfile } from "@/lib/types";
+import { MayhemChangeList } from "./ChampionModeBalance";
 
 const CC_TYPES = new Set([
   "slow", "stun", "immobilize", "knockup", "root", "ground", "fear", "charm", "suppress", "taunt", "silence",
@@ -75,14 +77,18 @@ export async function ChampionAbilities({
   championSlug,
   profile,
   locale,
+  mayhemChanges = {},
 }: {
   championSlug: string;
   profile: AbilityProfile;
   locale: string;
+  /** ARAM: Mayhem's changes to each ability (wiki English text), keyed by ability key. */
+  mayhemChanges?: Record<string, BalanceAbilityChange["changes"]>;
 }) {
   const t = await getTranslations("champion");
   const td = await getTranslations("champDetail");
   const tb = await getTranslations("bc");
+  const tm = await getTranslations("champDetail.balance");
 
   const damageTypeLabel: Record<string, string> = {
     magic: t("magicDamage"),
@@ -155,7 +161,8 @@ export async function ChampionAbilities({
           return (
             <li
               key={ability.key}
-              className="grid grid-cols-[52px_minmax(0,1fr)] gap-x-4 gap-y-4 border-b border-[var(--color-border-row)] py-5 md:grid-cols-[72px_minmax(0,1fr)_minmax(0,360px)] md:gap-x-6"
+              id={`ability-${ability.key}`}
+              className="scroll-mt-24 grid grid-cols-[52px_minmax(0,1fr)] gap-x-4 gap-y-4 border-b border-[var(--color-border-row)] py-5 md:grid-cols-[72px_minmax(0,1fr)_minmax(0,360px)] md:gap-x-6"
             >
               <div className="relative h-[52px] w-[52px] md:h-[72px] md:w-[72px]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -207,6 +214,14 @@ export async function ChampionAbilities({
                 <p data-game-text className="mt-3 max-w-[68ch] text-[15px] leading-[1.6] text-[var(--color-text-secondary)]">
                   {description}
                 </p>
+                {mayhemChanges[ability.key] && (
+                  <div className="mt-3 max-w-[68ch] border-l-2 border-[var(--color-neon-primary)] pl-3">
+                    <div className="font-display text-[13px] font-bold uppercase leading-none tracking-[.08em] text-[var(--color-neon-primary)]">
+                      {tm("abilityTag")}
+                    </div>
+                    <MayhemChangeList changes={mayhemChanges[ability.key]} lang={locale === "en" ? undefined : "en"} />
+                  </div>
+                )}
               </div>
 
               {(showLadder || view.ratios.length > 0 || view.range) && (

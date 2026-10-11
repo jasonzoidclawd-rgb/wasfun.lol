@@ -1606,10 +1606,31 @@
     "scalingRank": "{count}体中{rank}位",
     "scalingPerLevel": "レベルごとに+{value}",
     "scalingFlat": "成長なし",
-    "scalingNote": "基本ステータスのみをRiotのレベル成長式で計算：アイテム、ルーン、オーグメント、ARAMのバランス調整は含みません。攻撃速度の成長は基本攻撃速度に適用しています。",
+    "scalingNote": "基本ステータスのみをRiotのレベル成長式で計算：アイテム、ルーン、オーグメント、上記のメイヘムのバランス調整は含みません。攻撃速度の成長は基本攻撃速度に適用しています。",
     "kinTitle": "同じキット、同じオーグメント",
     "kinLead": "{name}とキットタグの大半が共通するチャンピオンです。同じオーグメントが合います。",
     "kinShared": "共通のキットタグ",
-    "kinExtra": "他に {tags}"
+    "kinExtra": "他に {tags}",
+    "balance": {
+      "title": "メイヘムのバランス調整",
+      "lead": "ARAMメイヘムでRiotがチャンピオンごとに適用している調整で、毎試合有効です。下の基本ステータスとスキル数値は調整前です。",
+      "none": "{name}にはメイヘムのバランス調整がなく、通常と同じ数値です。",
+      "aram": "ARAM {value}",
+      "abilityChanges": "スキルの調整",
+      "abilityTag": "メイヘムでの調整",
+      "general": "キット全体",
+      "rules": "与ダメージは通常攻撃、スキル、アイテム、オーグメントに、被ダメージは通常攻撃、スキル、サモナースペルに適用されます。",
+      "source": "出典：League of Legends Wiki（ARAMの表とARAM: Mayhemのモード上書き）、CC BY-SA。Riotがサーバー側で適用するためゲームファイルにはありません。スキル調整の説明は英語です。",
+      "key": {
+        "dmg_dealt": "与ダメージ",
+        "dmg_taken": "被ダメージ",
+        "healing": "回復",
+        "shielding": "シールド",
+        "tenacity": "行動妨害耐性",
+        "ability_haste": "スキルヘイスト",
+        "total_as": "攻撃速度",
+        "energyregen_mod": "気力回復"
+      }
+    }
   }
 }

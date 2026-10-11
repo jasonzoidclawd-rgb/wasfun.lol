@@ -1606,10 +1606,31 @@
     "scalingRank": "#{rank} of {count}",
     "scalingPerLevel": "+{value} per level",
     "scalingFlat": "No growth",
-    "scalingNote": "Base stats only, grown with Riot's per-level formula: no items, runes, augments or ARAM balance adjustments. Attack speed growth is applied to base attack speed.",
+    "scalingNote": "Base stats only, grown with Riot's per-level formula: no items, runes, augments or the Mayhem balance adjustments above. Attack speed growth is applied to base attack speed.",
     "kinTitle": "Same kit, same augments",
     "kinLead": "These champions share most of {name}'s kit tags, so the same augments fit them.",
     "kinShared": "Shared kit tags",
-    "kinExtra": "Also {tags}"
+    "kinExtra": "Also {tags}",
+    "balance": {
+      "title": "Mayhem balance",
+      "lead": "Riot's per-champion adjustments in ARAM: Mayhem, active every game. Base stats and ability numbers below are before them.",
+      "none": "No Mayhem balance adjustments: {name} plays with standard numbers.",
+      "aram": "ARAM {value}",
+      "abilityChanges": "Ability changes",
+      "abilityTag": "Mayhem change",
+      "general": "Whole kit",
+      "rules": "Damage dealt counts attacks, abilities, items and augments; damage taken counts attacks, abilities and summoner spells.",
+      "source": "Source: League of Legends Wiki (ARAM table and ARAM: Mayhem overrides), CC BY-SA. Riot applies these on its servers, so they are not in the game files; ability change text is in English.",
+      "key": {
+        "dmg_dealt": "Damage dealt",
+        "dmg_taken": "Damage taken",
+        "healing": "Healing",
+        "shielding": "Shielding",
+        "tenacity": "Tenacity",
+        "ability_haste": "Ability haste",
+        "total_as": "Attack speed",
+        "energyregen_mod": "Energy regen"
+      }
+    }
   }
 }

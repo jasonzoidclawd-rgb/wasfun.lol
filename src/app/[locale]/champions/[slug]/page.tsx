@@ -20,8 +20,10 @@ import { ChampionMatrixClient } from "@/components/champions/ChampionMatrixClien
 import { ChampionAbilities } from "@/components/champions/ChampionAbilities";
 import { ChampionScaling } from "@/components/champions/ChampionScaling";
 import { ChampionKin } from "@/components/champions/ChampionKin";
+import { ChampionModeBalance } from "@/components/champions/ChampionModeBalance";
 import { buildScalingTable } from "@/lib/champions/scaling";
 import { kitKin } from "@/lib/champions/kit-kin";
+import { abilityChangesByKey, loadModeBalance } from "@/lib/champions/mode-balance";
 import {
   loadChampionDetailData,
   type ChampionDetailAugment,
@@ -460,6 +462,8 @@ export default async function ChampionPage({
       )
     : [];
   const kin = kitKin(champ, champions);
+  // ARAM: Mayhem's per-champion balance layer (game balance, not statistics).
+  const modeBalance = loadModeBalance()?.champions[slug] ?? null;
 
   const championRoute = `/champions/${champ.slug}`;
   const championJsonLd = buildChampionDetailJsonLd(champ, locale, {
@@ -479,6 +483,13 @@ export default async function ChampionPage({
       <JsonLd data={championJsonLd} />
       <ChampionHeader champ={champ} champions={champions} patch={patch} locale={locale} tab="overview" />
 
+      <ChampionModeBalance
+        championName={champName}
+        balance={modeBalance}
+        profile={abilityProfile ?? null}
+        locale={locale}
+      />
+
       <div>
       <RememberChampion slug={slug} />
       <ChampionOverview
@@ -494,7 +505,12 @@ export default async function ChampionPage({
       <V3AdSlot slot="v3-champion" />
 
       {abilityProfile && (
-        <ChampionAbilities championSlug={slug} profile={abilityProfile} locale={locale} />
+        <ChampionAbilities
+          championSlug={slug}
+          profile={abilityProfile}
+          locale={locale}
+          mayhemChanges={abilityChangesByKey(modeBalance, abilityProfile.abilities)}
+        />
       )}
 
       {scalingTable.length > 0 && (

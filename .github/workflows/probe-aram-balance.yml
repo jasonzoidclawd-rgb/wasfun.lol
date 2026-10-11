@@ -1,9 +1,9 @@
 name: Probe ARAM balance data (temporary)
 
-# Temporary, read-only: captures samples of the LoL Wiki's ARAM and ARAM:
-# Mayhem per-champion balance sources so the parser can be built offline. The
-# cloud sandbox cannot reach the wiki and cannot read job logs, so the samples
-# are reported as gzip+base64 check annotations. Remove before merging.
+# Temporary, read-only: runs scripts/scrape_mode_balance.py against the live
+# LoL Wiki (unreachable from the cloud sandbox) and reports a digest of its
+# output as check annotations, to confirm the committed file matches what the
+# pipeline produces. Remove before merging.
 on:
   push:
     branches: [claude/champion-page-redesign-oealuu]
@@ -13,49 +13,27 @@ permissions:
   contents: read
 
 jobs:
-  mayhem:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    strategy:
-      matrix:
-        prop: [wikitext, text]
-    steps:
-      - name: fetch
-        run: |
-          python3 - <<'PY2'
-          import json, urllib.request
-          A = "https://wiki.leagueoflegends.com/en-us/api.php"
-          url = f"{A}?action=parse&page=ARAM:_Mayhem&prop=${{ matrix.prop }}|revid&section=14&format=json&formatversion=2"
-          req = urllib.request.Request(url, headers={"User-Agent": "wasfun-probe/1.0"})
-          d = json.load(urllib.request.urlopen(req, timeout=30))["parse"]
-          open("body.txt", "w").write(d["${{ matrix.prop }}"])
-          PY2
-          gzip -9c body.txt | base64 -w0 > blob.txt
-          wc -c blob.txt
-      - name: part 0
-        run: python3 -c "b=open('blob.txt').read(); [print(f'::notice title=${{ matrix.prop }}-{n//4000}::'+b[n:n+4000]) for n in range(0, min(len(b), 36000), 4000)]"
-      - name: part 1
-        run: python3 -c "b=open('blob.txt').read(); [print(f'::notice title=${{ matrix.prop }}-{n//4000}::'+b[n:n+4000]) for n in range(36000, len(b), 4000)]"
-  aram:
+  scrape:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: ChampionData aram tables
+      - uses: actions/checkout@v4
+      - name: run scraper
         run: |
           set -u
-          curl -sfL -A "wasfun-probe/1.0" "https://wiki.leagueoflegends.com/en-us/api.php?action=query&prop=revisions&rvprop=content|ids&rvslots=main&format=json&titles=Module:ChampionData/data" -o cd.json
+          mkdir -p /tmp/out && cp data/internal/champions.json /tmp/out/
+          MAYHEM_DATA_DIR=/tmp/out python3 scripts/scrape_mode_balance.py 2>&1 | tail -5 | sed 's/^/::notice title=scraper::/'
           python3 - <<'PY'
-          import json, re, gzip, base64
-          page = next(iter(json.load(open("cd.json"))["query"]["pages"].values()))
-          rev = page["revisions"][0]
-          lua = rev["slots"]["main"]["*"]
-          # Champion name headers at two-space indent, plus every aram block.
-          keep = []
-          for m in re.finditer(r'^  \["([^"]+)"\]\s*=\s*\{|\["(aram|id|apiname)"\]\s*=\s*(\{[^}]*\}|[^,\n]+)', lua, re.M):
-              keep.append(m.group(0))
-          body = "\n".join(keep)
-          blob = base64.b64encode(gzip.compress(body.encode())).decode()
-          print(f"::notice title=aram-meta::revid={rev.get('revid')} lua={len(lua)} kept={len(body)} blob={len(blob)}")
-          for n in range(0, len(blob), 60000):
-              print(f"::notice title=aram-{n // 60000}::{blob[n:n + 60000]}")
+          import json, hashlib
+          def digest(p):
+              d = json.load(open(p))
+              return hashlib.sha256(json.dumps(d["champions"], sort_keys=True).encode()).hexdigest(), d.get("source"), len(d["champions"])
+          new = digest("/tmp/out/champion-mode-balance.json")
+          old = digest("data/internal/champion-mode-balance.json")
+          print(f"::notice title=digest::live={new[0][:16]} committed={old[0][:16]} match={new[0] == old[0]} rows={new[2]}/{old[2]} source={json.dumps(new[1])}")
+          if new[0] != old[0]:
+              a = json.load(open("/tmp/out/champion-mode-balance.json"))["champions"]
+              b = json.load(open("data/internal/champion-mode-balance.json"))["champions"]
+              diff = [s for s in sorted(set(a) | set(b)) if a.get(s) != b.get(s)]
+              print(f"::notice title=diff::{diff[:40]}")
           PY

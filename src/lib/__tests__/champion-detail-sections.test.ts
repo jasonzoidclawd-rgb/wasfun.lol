@@ -3,6 +3,7 @@ import path from "node:path";
 import { describe, expect, test } from "vitest";
 import { abilityView, rankCount, stripIconSlots } from "@/lib/champions/ability-view";
 import { kitKin } from "@/lib/champions/kit-kin";
+import { abilityChangesByKey, abilityKeyFor, balanceRows, formatDelta, type ModeBalanceFile } from "@/lib/champions/mode-balance";
 import { buildScalingTable, growthAt, rankAt, valueAt } from "@/lib/champions/scaling";
 import type { AbilityEntry, ChampionBaseStats } from "@/lib/types";
 
@@ -87,5 +88,59 @@ describe("champion page below the Overview", () => {
     expect(page).toContain("<ChampionKin");
     expect(page).not.toContain("glass-card");
     expect(page).not.toContain("BaseStatsTable");
+  });
+});
+
+describe("Mayhem balance", () => {
+  const file = JSON.parse(
+    readFileSync(path.join(process.cwd(), "public/data/champion-mode-balance.json"), "utf8"),
+  ) as ModeBalanceFile;
+  const kit = [
+    { key: "passive", name: "Flurry" },
+    { key: "Q", name: "Sonic Wave / Resonating Strike" },
+    { key: "R", name: "Skaarl, the Cowardly Lizard" },
+  ];
+
+  test("Mayhem's override replaces the ARAM value it names", () => {
+    const rows = balanceRows(file.champions.teemo);
+    expect(rows.map((r) => [r.key, r.delta, r.aramDelta, r.tone])).toEqual([
+      ["dmg_dealt", -5, null, "nerf"],
+      ["dmg_taken", 10, null, "nerf"],
+      ["ability_haste", 0, -15, "neutral"],
+    ]);
+  });
+
+  test("less damage taken is a buff; neutral keys without an override are hidden", () => {
+    const rows = balanceRows({ aram: { dmg_taken: 1.1 }, mayhem: { dmg_taken: 0.95, healing: 1 }, overridden: ["dmg_taken"], abilities: [] });
+    expect(rows).toEqual([{ key: "dmg_taken", delta: -5, aramDelta: 10, tone: "buff", unit: "%" }]);
+    expect(formatDelta(-5, "%")).toBe("−5%");
+    expect(formatDelta(2.5, "%")).toBe("+2.5%");
+    expect(formatDelta(-15, "")).toBe("−15");
+  });
+
+  test("ability changes attach to the ability they name", () => {
+    expect(abilityKeyFor("I", kit)).toBe("passive");
+    expect(abilityKeyFor("W", kit)).toBe("W");
+    expect(abilityKeyFor("Resonating Strike", kit)).toBe("Q");
+    expect(abilityKeyFor("Skaarl the Cowardly Lizard", kit)).toBe("R");
+    expect(abilityKeyFor("General", kit)).toBeNull();
+    expect(abilityKeyFor("Soulflare", kit)).toBeNull();
+    const byKey = abilityChangesByKey(file.champions.garen, [{ key: "passive", name: "Perseverance" }, { key: "W", name: "Courage" }]);
+    expect(Object.keys(byKey)).toEqual(["passive", "W"]);
+  });
+
+  test("the published file covers the roster with game balance only", () => {
+    const slugs = Object.keys(file.champions);
+    expect(slugs.length).toBeGreaterThan(100);
+    expect(file.source.license).toContain("CC BY-SA");
+    for (const entry of Object.values(file.champions)) {
+      expect(Object.keys(entry).sort()).toEqual(["abilities", "aram", "mayhem", "overridden"]);
+    }
+  });
+
+  test("the page shows the strip and feeds the ability notes", () => {
+    const page = readFileSync(path.join(process.cwd(), "src/app/[locale]/champions/[slug]/page.tsx"), "utf8");
+    expect(page).toContain("<ChampionModeBalance");
+    expect(page).toContain("mayhemChanges={abilityChangesByKey(modeBalance, abilityProfile.abilities)}");
   });
 });

@@ -1606,10 +1606,31 @@
     "scalingRank": "{count} 位中第 {rank}",
     "scalingPerLevel": "每级 +{value}",
     "scalingFlat": "不随等级成长",
-    "scalingNote": "仅计算基础属性，按 Riot 每级成长公式：不含装备、符文、强化或 ARAM 平衡调整。攻速成长按基础攻速计算。",
+    "scalingNote": "仅计算基础属性，按 Riot 每级成长公式：不含装备、符文、强化或上方的大乱斗平衡调整。攻速成长按基础攻速计算。",
     "kinTitle": "相同技能特性，相同强化",
     "kinLead": "这些英雄与{name}的技能特性标签大多相同，因此适合同一批强化。",
     "kinShared": "相同的技能特性",
-    "kinExtra": "另有 {tags}"
+    "kinExtra": "另有 {tags}",
+    "balance": {
+      "title": "大乱斗平衡调整",
+      "lead": "Riot 在 ARAM 大乱斗中针对个别英雄的调整，每局都生效。下方的基础属性与技能数值为调整前。",
+      "none": "{name} 在大乱斗没有平衡调整，数值与常规模式相同。",
+      "aram": "ARAM {value}",
+      "abilityChanges": "技能调整",
+      "abilityTag": "大乱斗调整",
+      "general": "整体技能",
+      "rules": "造成伤害计入普攻、技能、装备与强化；承受伤害计入普攻、技能与召唤师技能。",
+      "source": "数据来源：League of Legends Wiki（ARAM 表与 ARAM: Mayhem 模式覆盖），CC BY-SA。Riot 在服务器端应用这些调整，游戏文件中没有；技能调整说明为英文。",
+      "key": {
+        "dmg_dealt": "造成伤害",
+        "dmg_taken": "承受伤害",
+        "healing": "治疗",
+        "shielding": "护盾",
+        "tenacity": "韧性",
+        "ability_haste": "技能急速",
+        "total_as": "攻击速度",
+        "energyregen_mod": "能量回复"
+      }
+    }
   }
 }

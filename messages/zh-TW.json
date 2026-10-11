@@ -1606,10 +1606,31 @@
     "scalingRank": "{count} 位中第 {rank}",
     "scalingPerLevel": "每級 +{value}",
     "scalingFlat": "不隨等級成長",
-    "scalingNote": "僅計算基礎屬性，依 Riot 每級成長公式：不含裝備、符文、強化或 ARAM 平衡調整。攻速成長以基礎攻速計算。",
+    "scalingNote": "僅計算基礎屬性，依 Riot 每級成長公式：不含裝備、符文、強化或上方的大亂鬥平衡調整。攻速成長以基礎攻速計算。",
     "kinTitle": "相同技能特性，相同強化",
     "kinLead": "這些英雄與{name}的技能特性標籤大多相同，因此適合同一批強化。",
     "kinShared": "相同的技能特性",
-    "kinExtra": "另有 {tags}"
+    "kinExtra": "另有 {tags}",
+    "balance": {
+      "title": "大亂鬥平衡調整",
+      "lead": "Riot 在 ARAM 大亂鬥中針對個別英雄的調整，每場都生效。下方的基礎屬性與技能數值為調整前。",
+      "none": "{name} 在大亂鬥沒有平衡調整，數值與一般模式相同。",
+      "aram": "ARAM {value}",
+      "abilityChanges": "技能調整",
+      "abilityTag": "大亂鬥調整",
+      "general": "整體技能",
+      "rules": "造成傷害計入普攻、技能、裝備與強化；承受傷害計入普攻、技能與召喚師技能。",
+      "source": "資料來源：League of Legends Wiki（ARAM 表與 ARAM: Mayhem 模式覆寫），CC BY-SA。Riot 在伺服器端套用這些調整，遊戲檔案中沒有；技能調整說明為英文。",
+      "key": {
+        "dmg_dealt": "造成傷害",
+        "dmg_taken": "承受傷害",
+        "healing": "治療",
+        "shielding": "護盾",
+        "tenacity": "韌性",
+        "ability_haste": "技能急速",
+        "total_as": "攻擊速度",
+        "energyregen_mod": "氣力回復"
+      }
+    }
   }
 }
