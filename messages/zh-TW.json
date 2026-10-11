@@ -1620,7 +1620,7 @@
       "abilityTag": "大亂鬥調整",
       "general": "整體技能",
       "rules": "造成傷害計入普攻、技能、裝備與強化；承受傷害計入普攻、技能與召喚師技能。",
-      "source": "資料來源：League of Legends Wiki（ARAM 表與 ARAM: Mayhem 模式覆寫），CC BY-SA。Riot 在伺服器端套用這些調整，遊戲檔案中沒有；技能調整說明為英文。",
+      "source": "資料來源：League of Legends Wiki（ARAM 表與 ARAM: Mayhem 模式覆寫），CC BY-SA。Riot 在伺服器端套用這些調整，遊戲檔案中沒有。",
       "key": {
         "dmg_dealt": "造成傷害",
         "dmg_taken": "承受傷害",
@@ -1630,7 +1630,8 @@
         "ability_haste": "技能急速",
         "total_as": "攻擊速度",
         "energyregen_mod": "氣力回復"
-      }
+      },
+      "englishNote": "技能調整說明為英文。"
     }
   }
 }

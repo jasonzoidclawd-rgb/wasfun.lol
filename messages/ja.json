@@ -1620,7 +1620,7 @@
       "abilityTag": "メイヘムでの調整",
       "general": "キット全体",
       "rules": "与ダメージは通常攻撃、スキル、アイテム、オーグメントに、被ダメージは通常攻撃、スキル、サモナースペルに適用されます。",
-      "source": "出典：League of Legends Wiki（ARAMの表とARAM: Mayhemのモード上書き）、CC BY-SA。Riotがサーバー側で適用するためゲームファイルにはありません。スキル調整の説明は英語です。",
+      "source": "出典：League of Legends Wiki（ARAMの表とARAM: Mayhemのモード上書き）、CC BY-SA。Riotがサーバー側で適用するためゲームファイルにはありません。",
       "key": {
         "dmg_dealt": "与ダメージ",
         "dmg_taken": "被ダメージ",
@@ -1630,7 +1630,8 @@
         "ability_haste": "スキルヘイスト",
         "total_as": "攻撃速度",
         "energyregen_mod": "気力回復"
-      }
+      },
+      "englishNote": "スキル調整の説明は英語です。"
     }
   }
 }

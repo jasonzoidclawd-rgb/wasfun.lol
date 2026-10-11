@@ -1620,7 +1620,7 @@
       "abilityTag": "Mayhem change",
       "general": "Whole kit",
       "rules": "Damage dealt counts attacks, abilities, items and augments; damage taken counts attacks, abilities and summoner spells.",
-      "source": "Source: League of Legends Wiki (ARAM table and ARAM: Mayhem overrides), CC BY-SA. Riot applies these on its servers, so they are not in the game files; ability change text is in English.",
+      "source": "Source: League of Legends Wiki (ARAM table and ARAM: Mayhem overrides), CC BY-SA. Riot applies these on its servers, so they are not in the game files.",
       "key": {
         "dmg_dealt": "Damage dealt",
         "dmg_taken": "Damage taken",
@@ -1630,7 +1630,8 @@
         "ability_haste": "Ability haste",
         "total_as": "Attack speed",
         "energyregen_mod": "Energy regen"
-      }
+      },
+      "englishNote": "Ability change text is in English."
     }
   }
 }

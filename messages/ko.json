@@ -1620,7 +1620,7 @@
       "abilityTag": "메이헴 조정",
       "general": "스킬 전체",
       "rules": "가하는 피해는 기본 공격, 스킬, 아이템, 증강에, 받는 피해는 기본 공격, 스킬, 소환사 주문에 적용됩니다.",
-      "source": "출처: League of Legends Wiki(ARAM 표와 ARAM: Mayhem 모드 재정의), CC BY-SA. Riot이 서버에서 적용하므로 게임 파일에는 없으며, 스킬 조정 설명은 영어입니다.",
+      "source": "출처: League of Legends Wiki(ARAM 표와 ARAM: Mayhem 모드 재정의), CC BY-SA. Riot이 서버에서 적용하므로 게임 파일에는 없습니다.",
       "key": {
         "dmg_dealt": "가하는 피해",
         "dmg_taken": "받는 피해",
@@ -1630,7 +1630,8 @@
         "ability_haste": "스킬 가속",
         "total_as": "공격 속도",
         "energyregen_mod": "기력 회복"
-      }
+      },
+      "englishNote": "스킬 조정 설명은 영어입니다."
     }
   }
 }

@@ -116,6 +116,7 @@ export async function ChampionModeBalance({
       {!empty && (
         <p className="border-t border-[var(--color-border-row)] py-3 text-[12px] leading-normal text-[var(--color-text-dim)]">
           {t("rules")} {t("source")}
+          {english && changes.length > 0 ? ` ${t("englishNote")}` : ""}
         </p>
       )}
     </section>
