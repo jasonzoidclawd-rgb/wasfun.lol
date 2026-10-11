@@ -2,12 +2,12 @@
   "identity_key": "CDragon augmentNameId",
   "normalization": "lowercase, strip non-alphanumerics, strip leading Quest: prefix",
   "counts": {
-    "cdragon": 258,
-    "mapped_augmentIds": 258,
+    "cdragon": 279,
+    "mapped_augmentIds": 273,
     "aliases": 1,
     "source_matches": {
-      "internal_augments": 259,
-      "wiki": 203,
+      "internal_augments": 274,
+      "wiki": 218,
       "arammayhem_win_rate": 118
     }
   },
@@ -269,6 +269,43 @@
             "win_rate": 57.9
           }
         ]
+      }
+    },
+    {
+      "augmentId": "ARAM_BangBang",
+      "cdragon": {
+        "augmentNameId": "ARAM_BangBang",
+        "name": "From Downtown",
+        "slug": "bang-bang",
+        "rarity": "gold"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "from-downtown",
+            "name": "From Downtown",
+            "match": {
+              "method": "normalized",
+              "token": "fromdowntown"
+            },
+            "slug": "from-downtown",
+            "rarity": "gold",
+            "lifecycle": "removed",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "From Downtown",
+            "name": "From Downtown",
+            "match": {
+              "method": "normalized",
+              "token": "fromdowntown"
+            },
+            "hasWikiDescription": true
+          }
+        ],
+        "arammayhem_win_rate": []
       }
     },
     {
@@ -5420,6 +5457,43 @@
       }
     },
     {
+      "augmentId": "ARAM_SpecializedRecursion",
+      "cdragon": {
+        "augmentNameId": "ARAM_SpecializedRecursion",
+        "name": "Pursuit of Haste",
+        "slug": "specialized-recursion",
+        "rarity": "gold"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "pursuit-of-haste",
+            "name": "Pursuit of Haste",
+            "match": {
+              "method": "normalized",
+              "token": "pursuitofhaste"
+            },
+            "slug": "pursuit-of-haste",
+            "rarity": "gold",
+            "lifecycle": "removed",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "Pursuit of Haste",
+            "name": "Pursuit of Haste",
+            "match": {
+              "method": "normalized",
+              "token": "pursuitofhaste"
+            },
+            "hasWikiDescription": true
+          }
+        ],
+        "arammayhem_win_rate": []
+      }
+    },
+    {
       "augmentId": "ARAM_SpeedDemon",
       "cdragon": {
         "augmentNameId": "ARAM_SpeedDemon",
@@ -5828,6 +5902,43 @@
             "win_rate": 48.26
           }
         ]
+      }
+    },
+    {
+      "augmentId": "ARAM_SustainingStrike",
+      "cdragon": {
+        "augmentNameId": "ARAM_SustainingStrike",
+        "name": "Siphon",
+        "slug": "sustaining-strike",
+        "rarity": "silver"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "siphon",
+            "name": "Siphon",
+            "match": {
+              "method": "normalized",
+              "token": "siphon"
+            },
+            "slug": "siphon",
+            "rarity": "silver",
+            "lifecycle": "removed",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "Siphon",
+            "name": "Siphon",
+            "match": {
+              "method": "normalized",
+              "token": "siphon"
+            },
+            "hasWikiDescription": true
+          }
+        ],
+        "arammayhem_win_rate": []
       }
     },
     {
@@ -7802,6 +7913,43 @@
       }
     },
     {
+      "augmentId": "DontChangeTheChannel",
+      "cdragon": {
+        "augmentNameId": "DontChangeTheChannel",
+        "name": "Don't Change the Channel",
+        "slug": "dont-change-the-channel",
+        "rarity": "silver"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "dont-change-the-channel",
+            "name": "Don't Change the Channel",
+            "match": {
+              "method": "normalized",
+              "token": "dontchangethechannel"
+            },
+            "slug": "dont-change-the-channel",
+            "rarity": "silver",
+            "lifecycle": "removed",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "Don't Change the Channel",
+            "name": "Don't Change the Channel",
+            "match": {
+              "method": "normalized",
+              "token": "dontchangethechannel"
+            },
+            "hasWikiDescription": true
+          }
+        ],
+        "arammayhem_win_rate": []
+      }
+    },
+    {
       "augmentId": "DontStopCleavin",
       "cdragon": {
         "augmentNameId": "DontStopCleavin",
@@ -8233,6 +8381,43 @@
       }
     },
     {
+      "augmentId": "ForgedByTheMaster",
+      "cdragon": {
+        "augmentNameId": "ForgedByTheMaster",
+        "name": "Forged By The Master",
+        "slug": "forged-by-the-master",
+        "rarity": "silver"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "forged-by-the-master",
+            "name": "Forged By The Master",
+            "match": {
+              "method": "normalized",
+              "token": "forgedbythemaster"
+            },
+            "slug": "forged-by-the-master",
+            "rarity": "silver",
+            "lifecycle": "removed",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "Forged By The Master",
+            "name": "Forged By The Master",
+            "match": {
+              "method": "normalized",
+              "token": "forgedbythemaster"
+            },
+            "hasWikiDescription": true
+          }
+        ],
+        "arammayhem_win_rate": []
+      }
+    },
+    {
       "augmentId": "FullyAutomated",
       "cdragon": {
         "augmentNameId": "FullyAutomated",
@@ -8654,6 +8839,43 @@
       }
     },
     {
+      "augmentId": "ItsGoTime",
+      "cdragon": {
+        "augmentNameId": "ItsGoTime",
+        "name": "It's Go Time",
+        "slug": "its-go-time",
+        "rarity": "silver"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "its-go-time",
+            "name": "It's Go Time",
+            "match": {
+              "method": "normalized",
+              "token": "itsgotime"
+            },
+            "slug": "its-go-time",
+            "rarity": "silver",
+            "lifecycle": "removed",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "It's Go Time",
+            "name": "It's Go Time",
+            "match": {
+              "method": "normalized",
+              "token": "itsgotime"
+            },
+            "hasWikiDescription": true
+          }
+        ],
+        "arammayhem_win_rate": []
+      }
+    },
+    {
       "augmentId": "KillSecured",
       "cdragon": {
         "augmentNameId": "KillSecured",
@@ -9051,6 +9273,43 @@
       }
     },
     {
+      "augmentId": "Overkill",
+      "cdragon": {
+        "augmentNameId": "Overkill",
+        "name": "Pin Cushion",
+        "slug": "overkill",
+        "rarity": "prismatic"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "pin-cushion",
+            "name": "Pin Cushion",
+            "match": {
+              "method": "display_name",
+              "token": "pincushion"
+            },
+            "slug": "pin-cushion",
+            "rarity": "prismatic",
+            "lifecycle": "removed",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "Pin Cushion",
+            "name": "Pin Cushion",
+            "match": {
+              "method": "display_name",
+              "token": "pincushion"
+            },
+            "hasWikiDescription": true
+          }
+        ],
+        "arammayhem_win_rate": []
+      }
+    },
+    {
       "augmentId": "Overloaded",
       "cdragon": {
         "augmentNameId": "Overloaded",
@@ -9080,6 +9339,80 @@
             "match": {
               "method": "normalized",
               "token": "overloaded"
+            },
+            "hasWikiDescription": true
+          }
+        ],
+        "arammayhem_win_rate": []
+      }
+    },
+    {
+      "augmentId": "PatOnTheBack",
+      "cdragon": {
+        "augmentNameId": "PatOnTheBack",
+        "name": "Pat On The Back",
+        "slug": "pat-on-the-back",
+        "rarity": "gold"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "pat-on-the-back",
+            "name": "Pat On The Back",
+            "match": {
+              "method": "normalized",
+              "token": "patontheback"
+            },
+            "slug": "pat-on-the-back",
+            "rarity": "gold",
+            "lifecycle": "removed",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "Pat On The Back",
+            "name": "Pat On The Back",
+            "match": {
+              "method": "normalized",
+              "token": "patontheback"
+            },
+            "hasWikiDescription": true
+          }
+        ],
+        "arammayhem_win_rate": []
+      }
+    },
+    {
+      "augmentId": "PinCushion",
+      "cdragon": {
+        "augmentNameId": "PinCushion",
+        "name": "Porcupine",
+        "slug": "pin-cushion",
+        "rarity": "gold"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "porcupine",
+            "name": "Porcupine",
+            "match": {
+              "method": "normalized",
+              "token": "porcupine"
+            },
+            "slug": "porcupine",
+            "rarity": "gold",
+            "lifecycle": "removed",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "Porcupine",
+            "name": "Porcupine",
+            "match": {
+              "method": "normalized",
+              "token": "porcupine"
             },
             "hasWikiDescription": true
           }
@@ -9687,6 +10020,43 @@
       }
     },
     {
+      "augmentId": "SpecializedEmpowerment",
+      "cdragon": {
+        "augmentNameId": "SpecializedEmpowerment",
+        "name": "Pursuit of Power",
+        "slug": "specialized-empowerment",
+        "rarity": "gold"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "pursuit-of-power",
+            "name": "Pursuit of Power",
+            "match": {
+              "method": "normalized",
+              "token": "pursuitofpower"
+            },
+            "slug": "pursuit-of-power",
+            "rarity": "silver",
+            "lifecycle": "removed",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "Pursuit of Power",
+            "name": "Pursuit of Power",
+            "match": {
+              "method": "normalized",
+              "token": "pursuitofpower"
+            },
+            "hasWikiDescription": true
+          }
+        ],
+        "arammayhem_win_rate": []
+      }
+    },
+    {
       "augmentId": "SpellVolley",
       "cdragon": {
         "augmentNameId": "SpellVolley",
@@ -9716,6 +10086,43 @@
             "match": {
               "method": "normalized",
               "token": "tripleshot"
+            },
+            "hasWikiDescription": true
+          }
+        ],
+        "arammayhem_win_rate": []
+      }
+    },
+    {
+      "augmentId": "SquishySlappyGrab",
+      "cdragon": {
+        "augmentNameId": "SquishySlappyGrab",
+        "name": "Squishy Slappy Grab",
+        "slug": "squishy-slappy-grab",
+        "rarity": "prismatic"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "squishy-slappy-grab",
+            "name": "Squishy Slappy Grab",
+            "match": {
+              "method": "normalized",
+              "token": "squishyslappygrab"
+            },
+            "slug": "squishy-slappy-grab",
+            "rarity": "prismatic",
+            "lifecycle": "removed",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "Squishy Slappy Grab",
+            "name": "Squishy Slappy Grab",
+            "match": {
+              "method": "normalized",
+              "token": "squishyslappygrab"
             },
             "hasWikiDescription": true
           }
@@ -9825,6 +10232,43 @@
       }
     },
     {
+      "augmentId": "Terraind",
+      "cdragon": {
+        "augmentNameId": "Terraind",
+        "name": "Terrain'd",
+        "slug": "terraind",
+        "rarity": "gold"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "terraind",
+            "name": "Terrain'd",
+            "match": {
+              "method": "normalized",
+              "token": "terraind"
+            },
+            "slug": "terraind",
+            "rarity": "gold",
+            "lifecycle": "removed",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "Terrain'd",
+            "name": "Terrain'd",
+            "match": {
+              "method": "normalized",
+              "token": "terraind"
+            },
+            "hasWikiDescription": true
+          }
+        ],
+        "arammayhem_win_rate": []
+      }
+    },
+    {
       "augmentId": "TitansPulse",
       "cdragon": {
         "augmentNameId": "TitansPulse",
@@ -9885,6 +10329,43 @@
           }
         ],
         "wiki": [],
+        "arammayhem_win_rate": []
+      }
+    },
+    {
+      "augmentId": "TrustyWeapon",
+      "cdragon": {
+        "augmentNameId": "TrustyWeapon",
+        "name": "Trusty Weapon",
+        "slug": "trusty-weapon",
+        "rarity": "silver"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "trusty-weapon",
+            "name": "Trusty Weapon",
+            "match": {
+              "method": "normalized",
+              "token": "trustyweapon"
+            },
+            "slug": "trusty-weapon",
+            "rarity": "silver",
+            "lifecycle": "removed",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "Trusty Weapon",
+            "name": "Trusty Weapon",
+            "match": {
+              "method": "normalized",
+              "token": "trustyweapon"
+            },
+            "hasWikiDescription": true
+          }
+        ],
         "arammayhem_win_rate": []
       }
     },
@@ -10265,6 +10746,80 @@
             "match": {
               "method": "normalized",
               "token": "voiddash"
+            },
+            "hasWikiDescription": true
+          }
+        ],
+        "arammayhem_win_rate": []
+      }
+    },
+    {
+      "augmentId": "WardingWeapon",
+      "cdragon": {
+        "augmentNameId": "WardingWeapon",
+        "name": "Adaptive Ward",
+        "slug": "warding-weapon",
+        "rarity": "silver"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "adaptive-ward",
+            "name": "Adaptive Ward",
+            "match": {
+              "method": "normalized",
+              "token": "adaptiveward"
+            },
+            "slug": "adaptive-ward",
+            "rarity": "silver",
+            "lifecycle": "removed",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "Adaptive Ward",
+            "name": "Adaptive Ward",
+            "match": {
+              "method": "normalized",
+              "token": "adaptiveward"
+            },
+            "hasWikiDescription": true
+          }
+        ],
+        "arammayhem_win_rate": []
+      }
+    },
+    {
+      "augmentId": "WarlockJuicebox",
+      "cdragon": {
+        "augmentNameId": "WarlockJuicebox",
+        "name": "Warlock Juicebox",
+        "slug": "warlock-juicebox",
+        "rarity": "gold"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "warlock-juicebox",
+            "name": "Warlock Juicebox",
+            "match": {
+              "method": "normalized",
+              "token": "warlockjuicebox"
+            },
+            "slug": "warlock-juicebox",
+            "rarity": "gold",
+            "lifecycle": "removed",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "Warlock Juicebox",
+            "name": "Warlock Juicebox",
+            "match": {
+              "method": "normalized",
+              "token": "warlockjuicebox"
             },
             "hasWikiDescription": true
           }

@@ -1,10 +1,16 @@
 {
   "schemaVersion": 1,
   "identity_key": "CDragon augmentNameId",
-  "generated_at": "2026-10-10T18:23:13.034922+00:00",
+  "generated_at": "2026-10-11T07:44:11.415226+00:00",
   "source": "https://raw.communitydragon.org/latest",
   "sources": {
     "roster": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/cherry-augments.json",
+    "rosterNames": {
+      "zh_cn": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/cherry-augments.json",
+      "zh_tw": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_tw/v1/cherry-augments.json",
+      "ja": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/ja_jp/v1/cherry-augments.json",
+      "ko": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/ko_kr/v1/cherry-augments.json"
+    },
     "arena": {
       "en": "https://raw.communitydragon.org/latest/cdragon/arena/en_us.json",
       "zh_cn": "https://raw.communitydragon.org/latest/cdragon/arena/zh_cn.json",
@@ -18,28 +24,31 @@
       "zh_tw": "https://raw.communitydragon.org/latest/game/zh_tw/data/menu/en_us/lol.stringtable.json",
       "ja": "https://raw.communitydragon.org/latest/game/ja_jp/data/menu/en_us/lol.stringtable.json",
       "ko": "https://raw.communitydragon.org/latest/game/ko_kr/data/menu/en_us/lol.stringtable.json"
-    }
+    },
+    "wikiMembership": "https://wiki.leagueoflegends.com/en-us/ARAM:_Mayhem/Augments"
   },
   "notes": [
     "CDragon registry presence is definition only; this catalog does not set live availability.",
     "Rows are matched from kiwi stringtable definition tokens to CDragon augmentNameId; kiwi presence is Mayhem definition evidence only.",
+    "Rows with cdragon.membership come from registry rows without a readable kiwi name key that the LoL Wiki's Mayhem augment table names by display name and rarity.",
     "Rows without an arenaApiName are registry/stringtable definitions with no rich arena dataValues/calculations in the fetched endpoint."
   ],
   "counts": {
-    "augments": 258,
+    "augments": 279,
     "richEndpointMatches": 118,
     "definitionPlaceholders": 1,
     "withIconLarge": 118,
-    "withIconSmall": 258,
-    "withRosterSmallIcon": 258,
+    "withIconSmall": 279,
+    "withRosterSmallIcon": 279,
     "withDataValues": 118,
     "withCalculations": 44,
     "withTooltip": 253,
-    "withAllLocaleNames": 258,
+    "withAllLocaleNames": 279,
     "kiwiDefinitionTokens": 273,
     "kiwiUnmatchedTokens": 15,
     "kiwiAmbiguousTokens": 0,
-    "kiwiAliasedTokens": 10
+    "kiwiAliasedTokens": 10,
+    "wikiCorroboratedRows": 21
   },
   "reports": {
     "kiwiDefinitions": {
@@ -1345,6 +1354,118 @@
         }
       ],
       "duplicateRegistryIds": []
+    },
+    "wikiMembership": {
+      "admitted": [
+        {
+          "augmentNameId": "WardingWeapon",
+          "rosterId": 2138,
+          "wikiName": "Adaptive Ward"
+        },
+        {
+          "augmentNameId": "DontChangeTheChannel",
+          "rosterId": 2131,
+          "wikiName": "Don't Change the Channel"
+        },
+        {
+          "augmentNameId": "DoubleStrike",
+          "rosterId": 2148,
+          "wikiName": "Double Strike"
+        },
+        {
+          "augmentNameId": "ForgedByTheMaster",
+          "rosterId": 2127,
+          "wikiName": "Forged By The Master"
+        },
+        {
+          "augmentNameId": "ARAM_BangBang",
+          "rosterId": 2103,
+          "wikiName": "From Downtown"
+        },
+        {
+          "augmentNameId": "ItsGoTime",
+          "rosterId": 2125,
+          "wikiName": "It's Go Time"
+        },
+        {
+          "augmentNameId": "PatOnTheBack",
+          "rosterId": 2137,
+          "wikiName": "Pat On The Back"
+        },
+        {
+          "augmentNameId": "Overkill",
+          "rosterId": 2135,
+          "wikiName": "Pin Cushion"
+        },
+        {
+          "augmentNameId": "PinCushion",
+          "rosterId": 2139,
+          "wikiName": "Porcupine"
+        },
+        {
+          "augmentNameId": "ARAM_SpecializedRecursion",
+          "rosterId": 2100,
+          "wikiName": "Pursuit of Haste"
+        },
+        {
+          "augmentNameId": "SpecializedEmpowerment",
+          "rosterId": 2116,
+          "wikiName": "Pursuit of Power"
+        },
+        {
+          "augmentNameId": "KeepGoing",
+          "rosterId": 2126,
+          "wikiName": "Reload"
+        },
+        {
+          "augmentNameId": "ARAM_SustainingStrike",
+          "rosterId": 2073,
+          "wikiName": "Siphon"
+        },
+        {
+          "augmentNameId": "SquishySlappyGrab",
+          "rosterId": 2115,
+          "wikiName": "Squishy Slappy Grab"
+        },
+        {
+          "augmentNameId": "Terraind",
+          "rosterId": 2129,
+          "wikiName": "Terrain'd"
+        },
+        {
+          "augmentNameId": "TrustyWeapon",
+          "rosterId": 2136,
+          "wikiName": "Trusty Weapon"
+        },
+        {
+          "augmentNameId": "Quest_UltraHydra",
+          "rosterId": 2141,
+          "wikiName": "Ultra Hydra"
+        },
+        {
+          "augmentNameId": "Upgrade_DeathDance",
+          "rosterId": 2157,
+          "wikiName": "Upgrade Death's Dance"
+        },
+        {
+          "augmentNameId": "Upgrade_Ravenous",
+          "rosterId": 2140,
+          "wikiName": "Upgrade Ravenous Hydra"
+        },
+        {
+          "augmentNameId": "Upgrade_SunderedSky",
+          "rosterId": 2143,
+          "wikiName": "Upgrade Sundered Sky"
+        },
+        {
+          "augmentNameId": "WarlockJuicebox",
+          "rosterId": 2132,
+          "wikiName": "Warlock Juicebox"
+        }
+      ],
+      "ambiguous": [],
+      "rarityMismatch": [],
+      "noRegistryRow": []
     }
   },
   "augments": [
@@ -2071,6 +2192,119 @@
         },
         "dataValues": "cdragon:arena:en_us.dataValues",
         "calculations": "cdragon:arena:en_us.calculations"
+      }
+    },
+    {
+      "augmentId": "ARAM_BangBang",
+      "slug": "bang-bang",
+      "cdragon": {
+        "rosterId": 2103,
+        "augmentNameId": "ARAM_BangBang",
+        "arenaApiName": null,
+        "stringtableTokens": [
+          "bangbang",
+          "fromdowntown"
+        ],
+        "kiwi": {
+          "present": false,
+          "tokens": [],
+          "keys": [],
+          "kinds": []
+        },
+        "membership": {
+          "source": "lol_wiki",
+          "wikiName": "From Downtown"
+        }
+      },
+      "name": "From Downtown",
+      "names": {
+        "en": "From Downtown",
+        "zh_cn": "狙神飞星",
+        "zh_tw": "超遠射擊",
+        "ja": "ロングシュート",
+        "ko": "초장거리 저격"
+      },
+      "rarity": "gold",
+      "icon": {
+        "large": "",
+        "small": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/QuestBangBang_small.png",
+        "rosterSmall": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/QuestBangBang_small.png"
+      },
+      "effectText": {
+        "desc": "",
+        "tooltip": ""
+      },
+      "effectTextByLocale": {
+        "en": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "zh_cn": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "zh_tw": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "ja": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "ko": {
+          "desc": "",
+          "tooltip": ""
+        }
+      },
+      "dataValues": {},
+      "calculations": {},
+      "definitionPlaceholder": false,
+      "provenance": {
+        "definition": "cdragon",
+        "augmentId": "cdragon:cherry-augments.augmentNameId",
+        "name": "cdragon:cherry-augments.nameTRA",
+        "names": {
+          "en": "cdragon:cherry-augments.nameTRA",
+          "zh_cn": "cdragon:cherry-augments:zh_cn.nameTRA",
+          "zh_tw": "cdragon:cherry-augments:zh_tw.nameTRA",
+          "ja": "cdragon:cherry-augments:ja_jp.nameTRA",
+          "ko": "cdragon:cherry-augments:ko_kr.nameTRA"
+        },
+        "rarity": "cdragon:cherry-augments.rarity",
+        "icon": {
+          "large": "",
+          "small": "cdragon:cherry-augments.augmentSmallIconPath",
+          "rosterSmall": "cdragon:cherry-augments.augmentSmallIconPath"
+        },
+        "effectText": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "effectTextByLocale": {
+          "en": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "zh_cn": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "zh_tw": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "ja": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "ko": {
+            "desc": "",
+            "tooltip": ""
+          }
+        },
+        "dataValues": "",
+        "calculations": "",
+        "membership": "lol_wiki:ARAM:_Mayhem/Augments"
       }
     },
     {
@@ -20943,6 +21177,119 @@
       }
     },
     {
+      "augmentId": "ARAM_SpecializedRecursion",
+      "slug": "specialized-recursion",
+      "cdragon": {
+        "rosterId": 2100,
+        "augmentNameId": "ARAM_SpecializedRecursion",
+        "arenaApiName": null,
+        "stringtableTokens": [
+          "specializedrecursion",
+          "pursuitofhaste"
+        ],
+        "kiwi": {
+          "present": false,
+          "tokens": [],
+          "keys": [],
+          "kinds": []
+        },
+        "membership": {
+          "source": "lol_wiki",
+          "wikiName": "Pursuit of Haste"
+        }
+      },
+      "name": "Pursuit of Haste",
+      "names": {
+        "en": "Pursuit of Haste",
+        "zh_cn": "急速之追求",
+        "zh_tw": "疾速追擊",
+        "ja": "素早さの追求",
+        "ko": "가속 추구"
+      },
+      "rarity": "gold",
+      "icon": {
+        "large": "",
+        "small": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GenericAbilityAugmentIcon_Gold.png",
+        "rosterSmall": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GenericAbilityAugmentIcon_Gold.png"
+      },
+      "effectText": {
+        "desc": "",
+        "tooltip": ""
+      },
+      "effectTextByLocale": {
+        "en": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "zh_cn": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "zh_tw": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "ja": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "ko": {
+          "desc": "",
+          "tooltip": ""
+        }
+      },
+      "dataValues": {},
+      "calculations": {},
+      "definitionPlaceholder": false,
+      "provenance": {
+        "definition": "cdragon",
+        "augmentId": "cdragon:cherry-augments.augmentNameId",
+        "name": "cdragon:cherry-augments.nameTRA",
+        "names": {
+          "en": "cdragon:cherry-augments.nameTRA",
+          "zh_cn": "cdragon:cherry-augments:zh_cn.nameTRA",
+          "zh_tw": "cdragon:cherry-augments:zh_tw.nameTRA",
+          "ja": "cdragon:cherry-augments:ja_jp.nameTRA",
+          "ko": "cdragon:cherry-augments:ko_kr.nameTRA"
+        },
+        "rarity": "cdragon:cherry-augments.rarity",
+        "icon": {
+          "large": "",
+          "small": "cdragon:cherry-augments.augmentSmallIconPath",
+          "rosterSmall": "cdragon:cherry-augments.augmentSmallIconPath"
+        },
+        "effectText": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "effectTextByLocale": {
+          "en": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "zh_cn": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "zh_tw": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "ja": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "ko": {
+            "desc": "",
+            "tooltip": ""
+          }
+        },
+        "dataValues": "",
+        "calculations": "",
+        "membership": "lol_wiki:ARAM:_Mayhem/Augments"
+      }
+    },
+    {
       "augmentId": "ARAM_SpeedDemon",
       "slug": "speed-demon",
       "cdragon": {
@@ -22110,6 +22457,119 @@
         },
         "dataValues": "",
         "calculations": ""
+      }
+    },
+    {
+      "augmentId": "ARAM_SustainingStrike",
+      "slug": "sustaining-strike",
+      "cdragon": {
+        "rosterId": 2073,
+        "augmentNameId": "ARAM_SustainingStrike",
+        "arenaApiName": null,
+        "stringtableTokens": [
+          "sustainingstrike",
+          "siphon"
+        ],
+        "kiwi": {
+          "present": false,
+          "tokens": [],
+          "keys": [],
+          "kinds": []
+        },
+        "membership": {
+          "source": "lol_wiki",
+          "wikiName": "Siphon"
+        }
+      },
+      "name": "Siphon",
+      "names": {
+        "en": "Siphon",
+        "zh_cn": "虹吸",
+        "zh_tw": "虹吸",
+        "ja": "サイフォン",
+        "ko": "흡수"
+      },
+      "rarity": "silver",
+      "icon": {
+        "large": "",
+        "small": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GenericAbilityAugmentIcon_Silver.png",
+        "rosterSmall": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GenericAbilityAugmentIcon_Silver.png"
+      },
+      "effectText": {
+        "desc": "",
+        "tooltip": ""
+      },
+      "effectTextByLocale": {
+        "en": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "zh_cn": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "zh_tw": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "ja": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "ko": {
+          "desc": "",
+          "tooltip": ""
+        }
+      },
+      "dataValues": {},
+      "calculations": {},
+      "definitionPlaceholder": false,
+      "provenance": {
+        "definition": "cdragon",
+        "augmentId": "cdragon:cherry-augments.augmentNameId",
+        "name": "cdragon:cherry-augments.nameTRA",
+        "names": {
+          "en": "cdragon:cherry-augments.nameTRA",
+          "zh_cn": "cdragon:cherry-augments:zh_cn.nameTRA",
+          "zh_tw": "cdragon:cherry-augments:zh_tw.nameTRA",
+          "ja": "cdragon:cherry-augments:ja_jp.nameTRA",
+          "ko": "cdragon:cherry-augments:ko_kr.nameTRA"
+        },
+        "rarity": "cdragon:cherry-augments.rarity",
+        "icon": {
+          "large": "",
+          "small": "cdragon:cherry-augments.augmentSmallIconPath",
+          "rosterSmall": "cdragon:cherry-augments.augmentSmallIconPath"
+        },
+        "effectText": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "effectTextByLocale": {
+          "en": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "zh_cn": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "zh_tw": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "ja": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "ko": {
+            "desc": "",
+            "tooltip": ""
+          }
+        },
+        "dataValues": "",
+        "calculations": "",
+        "membership": "lol_wiki:ARAM:_Mayhem/Augments"
       }
     },
     {
@@ -28727,6 +29187,118 @@
       }
     },
     {
+      "augmentId": "DontChangeTheChannel",
+      "slug": "dont-change-the-channel",
+      "cdragon": {
+        "rosterId": 2131,
+        "augmentNameId": "DontChangeTheChannel",
+        "arenaApiName": null,
+        "stringtableTokens": [
+          "dontchangethechannel"
+        ],
+        "kiwi": {
+          "present": false,
+          "tokens": [],
+          "keys": [],
+          "kinds": []
+        },
+        "membership": {
+          "source": "lol_wiki",
+          "wikiName": "Don't Change the Channel"
+        }
+      },
+      "name": "Don't Change the Channel",
+      "names": {
+        "en": "Don't Change the Channel",
+        "zh_cn": "别停止引导",
+        "zh_tw": "別轉台",
+        "ja": "チャンネルはそのまま",
+        "ko": "채널 고정"
+      },
+      "rarity": "silver",
+      "icon": {
+        "large": "",
+        "small": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/DontChangeTheChannel_small.png",
+        "rosterSmall": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/DontChangeTheChannel_small.png"
+      },
+      "effectText": {
+        "desc": "",
+        "tooltip": ""
+      },
+      "effectTextByLocale": {
+        "en": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "zh_cn": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "zh_tw": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "ja": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "ko": {
+          "desc": "",
+          "tooltip": ""
+        }
+      },
+      "dataValues": {},
+      "calculations": {},
+      "definitionPlaceholder": false,
+      "provenance": {
+        "definition": "cdragon",
+        "augmentId": "cdragon:cherry-augments.augmentNameId",
+        "name": "cdragon:cherry-augments.nameTRA",
+        "names": {
+          "en": "cdragon:cherry-augments.nameTRA",
+          "zh_cn": "cdragon:cherry-augments:zh_cn.nameTRA",
+          "zh_tw": "cdragon:cherry-augments:zh_tw.nameTRA",
+          "ja": "cdragon:cherry-augments:ja_jp.nameTRA",
+          "ko": "cdragon:cherry-augments:ko_kr.nameTRA"
+        },
+        "rarity": "cdragon:cherry-augments.rarity",
+        "icon": {
+          "large": "",
+          "small": "cdragon:cherry-augments.augmentSmallIconPath",
+          "rosterSmall": "cdragon:cherry-augments.augmentSmallIconPath"
+        },
+        "effectText": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "effectTextByLocale": {
+          "en": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "zh_cn": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "zh_tw": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "ja": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "ko": {
+            "desc": "",
+            "tooltip": ""
+          }
+        },
+        "dataValues": "",
+        "calculations": "",
+        "membership": "lol_wiki:ARAM:_Mayhem/Augments"
+      }
+    },
+    {
       "augmentId": "DontStopCleavin",
       "slug": "dont-stop-cleavin",
       "cdragon": {
@@ -29072,6 +29644,118 @@
         },
         "dataValues": "",
         "calculations": ""
+      }
+    },
+    {
+      "augmentId": "DoubleStrike",
+      "slug": "double-strike",
+      "cdragon": {
+        "rosterId": 2148,
+        "augmentNameId": "DoubleStrike",
+        "arenaApiName": null,
+        "stringtableTokens": [
+          "doublestrike"
+        ],
+        "kiwi": {
+          "present": false,
+          "tokens": [],
+          "keys": [],
+          "kinds": []
+        },
+        "membership": {
+          "source": "lol_wiki",
+          "wikiName": "Double Strike"
+        }
+      },
+      "name": "Double Strike",
+      "names": {
+        "en": "Double Strike",
+        "zh_cn": "双重打击",
+        "zh_tw": "雙重打擊",
+        "ja": "ダブルストライク",
+        "ko": "2연속 공격"
+      },
+      "rarity": "silver",
+      "icon": {
+        "large": "",
+        "small": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/Adamant_small.png",
+        "rosterSmall": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/Adamant_small.png"
+      },
+      "effectText": {
+        "desc": "",
+        "tooltip": ""
+      },
+      "effectTextByLocale": {
+        "en": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "zh_cn": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "zh_tw": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "ja": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "ko": {
+          "desc": "",
+          "tooltip": ""
+        }
+      },
+      "dataValues": {},
+      "calculations": {},
+      "definitionPlaceholder": false,
+      "provenance": {
+        "definition": "cdragon",
+        "augmentId": "cdragon:cherry-augments.augmentNameId",
+        "name": "cdragon:cherry-augments.nameTRA",
+        "names": {
+          "en": "cdragon:cherry-augments.nameTRA",
+          "zh_cn": "cdragon:cherry-augments:zh_cn.nameTRA",
+          "zh_tw": "cdragon:cherry-augments:zh_tw.nameTRA",
+          "ja": "cdragon:cherry-augments:ja_jp.nameTRA",
+          "ko": "cdragon:cherry-augments:ko_kr.nameTRA"
+        },
+        "rarity": "cdragon:cherry-augments.rarity",
+        "icon": {
+          "large": "",
+          "small": "cdragon:cherry-augments.augmentSmallIconPath",
+          "rosterSmall": "cdragon:cherry-augments.augmentSmallIconPath"
+        },
+        "effectText": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "effectTextByLocale": {
+          "en": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "zh_cn": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "zh_tw": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "ja": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "ko": {
+            "desc": "",
+            "tooltip": ""
+          }
+        },
+        "dataValues": "",
+        "calculations": "",
+        "membership": "lol_wiki:ARAM:_Mayhem/Augments"
       }
     },
     {
@@ -30233,6 +30917,118 @@
         },
         "dataValues": "",
         "calculations": ""
+      }
+    },
+    {
+      "augmentId": "ForgedByTheMaster",
+      "slug": "forged-by-the-master",
+      "cdragon": {
+        "rosterId": 2127,
+        "augmentNameId": "ForgedByTheMaster",
+        "arenaApiName": null,
+        "stringtableTokens": [
+          "forgedbythemaster"
+        ],
+        "kiwi": {
+          "present": false,
+          "tokens": [],
+          "keys": [],
+          "kinds": []
+        },
+        "membership": {
+          "source": "lol_wiki",
+          "wikiName": "Forged By The Master"
+        }
+      },
+      "name": "Forged By The Master",
+      "names": {
+        "en": "Forged By The Master",
+        "zh_cn": "大师铸就",
+        "zh_tw": "大師鑄造",
+        "ja": "マスターに鍛えられて",
+        "ko": "장인의 솜씨"
+      },
+      "rarity": "silver",
+      "icon": {
+        "large": "",
+        "small": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/ForgedByTheMaster_small.png",
+        "rosterSmall": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/ForgedByTheMaster_small.png"
+      },
+      "effectText": {
+        "desc": "",
+        "tooltip": ""
+      },
+      "effectTextByLocale": {
+        "en": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "zh_cn": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "zh_tw": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "ja": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "ko": {
+          "desc": "",
+          "tooltip": ""
+        }
+      },
+      "dataValues": {},
+      "calculations": {},
+      "definitionPlaceholder": false,
+      "provenance": {
+        "definition": "cdragon",
+        "augmentId": "cdragon:cherry-augments.augmentNameId",
+        "name": "cdragon:cherry-augments.nameTRA",
+        "names": {
+          "en": "cdragon:cherry-augments.nameTRA",
+          "zh_cn": "cdragon:cherry-augments:zh_cn.nameTRA",
+          "zh_tw": "cdragon:cherry-augments:zh_tw.nameTRA",
+          "ja": "cdragon:cherry-augments:ja_jp.nameTRA",
+          "ko": "cdragon:cherry-augments:ko_kr.nameTRA"
+        },
+        "rarity": "cdragon:cherry-augments.rarity",
+        "icon": {
+          "large": "",
+          "small": "cdragon:cherry-augments.augmentSmallIconPath",
+          "rosterSmall": "cdragon:cherry-augments.augmentSmallIconPath"
+        },
+        "effectText": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "effectTextByLocale": {
+          "en": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "zh_cn": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "zh_tw": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "ja": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "ko": {
+            "desc": "",
+            "tooltip": ""
+          }
+        },
+        "dataValues": "",
+        "calculations": "",
+        "membership": "lol_wiki:ARAM:_Mayhem/Augments"
       }
     },
     {
@@ -31748,6 +32544,231 @@
       }
     },
     {
+      "augmentId": "ItsGoTime",
+      "slug": "its-go-time",
+      "cdragon": {
+        "rosterId": 2125,
+        "augmentNameId": "ItsGoTime",
+        "arenaApiName": null,
+        "stringtableTokens": [
+          "itsgotime"
+        ],
+        "kiwi": {
+          "present": false,
+          "tokens": [],
+          "keys": [],
+          "kinds": []
+        },
+        "membership": {
+          "source": "lol_wiki",
+          "wikiName": "It's Go Time"
+        }
+      },
+      "name": "It's Go Time",
+      "names": {
+        "en": "It's Go Time",
+        "zh_cn": "前进时间到",
+        "zh_tw": "該出手了",
+        "ja": "始まるぞ",
+        "ko": "출발할 시간"
+      },
+      "rarity": "silver",
+      "icon": {
+        "large": "",
+        "small": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GenericAbilityAugmentIcon_Silver.png",
+        "rosterSmall": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GenericAbilityAugmentIcon_Silver.png"
+      },
+      "effectText": {
+        "desc": "",
+        "tooltip": ""
+      },
+      "effectTextByLocale": {
+        "en": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "zh_cn": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "zh_tw": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "ja": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "ko": {
+          "desc": "",
+          "tooltip": ""
+        }
+      },
+      "dataValues": {},
+      "calculations": {},
+      "definitionPlaceholder": false,
+      "provenance": {
+        "definition": "cdragon",
+        "augmentId": "cdragon:cherry-augments.augmentNameId",
+        "name": "cdragon:cherry-augments.nameTRA",
+        "names": {
+          "en": "cdragon:cherry-augments.nameTRA",
+          "zh_cn": "cdragon:cherry-augments:zh_cn.nameTRA",
+          "zh_tw": "cdragon:cherry-augments:zh_tw.nameTRA",
+          "ja": "cdragon:cherry-augments:ja_jp.nameTRA",
+          "ko": "cdragon:cherry-augments:ko_kr.nameTRA"
+        },
+        "rarity": "cdragon:cherry-augments.rarity",
+        "icon": {
+          "large": "",
+          "small": "cdragon:cherry-augments.augmentSmallIconPath",
+          "rosterSmall": "cdragon:cherry-augments.augmentSmallIconPath"
+        },
+        "effectText": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "effectTextByLocale": {
+          "en": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "zh_cn": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "zh_tw": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "ja": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "ko": {
+            "desc": "",
+            "tooltip": ""
+          }
+        },
+        "dataValues": "",
+        "calculations": "",
+        "membership": "lol_wiki:ARAM:_Mayhem/Augments"
+      }
+    },
+    {
+      "augmentId": "KeepGoing",
+      "slug": "keep-going",
+      "cdragon": {
+        "rosterId": 2126,
+        "augmentNameId": "KeepGoing",
+        "arenaApiName": null,
+        "stringtableTokens": [
+          "keepgoing",
+          "reload"
+        ],
+        "kiwi": {
+          "present": false,
+          "tokens": [],
+          "keys": [],
+          "kinds": []
+        },
+        "membership": {
+          "source": "lol_wiki",
+          "wikiName": "Reload"
+        }
+      },
+      "name": "Reload",
+      "names": {
+        "en": "Reload",
+        "zh_cn": "装填",
+        "zh_tw": "重新載入",
+        "ja": "リロード",
+        "ko": "재장전"
+      },
+      "rarity": "gold",
+      "icon": {
+        "large": "",
+        "small": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/LightningStrikes_small.png",
+        "rosterSmall": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/LightningStrikes_small.png"
+      },
+      "effectText": {
+        "desc": "",
+        "tooltip": ""
+      },
+      "effectTextByLocale": {
+        "en": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "zh_cn": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "zh_tw": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "ja": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "ko": {
+          "desc": "",
+          "tooltip": ""
+        }
+      },
+      "dataValues": {},
+      "calculations": {},
+      "definitionPlaceholder": false,
+      "provenance": {
+        "definition": "cdragon",
+        "augmentId": "cdragon:cherry-augments.augmentNameId",
+        "name": "cdragon:cherry-augments.nameTRA",
+        "names": {
+          "en": "cdragon:cherry-augments.nameTRA",
+          "zh_cn": "cdragon:cherry-augments:zh_cn.nameTRA",
+          "zh_tw": "cdragon:cherry-augments:zh_tw.nameTRA",
+          "ja": "cdragon:cherry-augments:ja_jp.nameTRA",
+          "ko": "cdragon:cherry-augments:ko_kr.nameTRA"
+        },
+        "rarity": "cdragon:cherry-augments.rarity",
+        "icon": {
+          "large": "",
+          "small": "cdragon:cherry-augments.augmentSmallIconPath",
+          "rosterSmall": "cdragon:cherry-augments.augmentSmallIconPath"
+        },
+        "effectText": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "effectTextByLocale": {
+          "en": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "zh_cn": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "zh_tw": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "ja": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "ko": {
+            "desc": "",
+            "tooltip": ""
+          }
+        },
+        "dataValues": "",
+        "calculations": "",
+        "membership": "lol_wiki:ARAM:_Mayhem/Augments"
+      }
+    },
+    {
       "augmentId": "KillSecured",
       "slug": "kill-secured",
       "cdragon": {
@@ -33031,6 +34052,119 @@
       }
     },
     {
+      "augmentId": "Overkill",
+      "slug": "overkill",
+      "cdragon": {
+        "rosterId": 2135,
+        "augmentNameId": "Overkill",
+        "arenaApiName": null,
+        "stringtableTokens": [
+          "overkill",
+          "pincushion"
+        ],
+        "kiwi": {
+          "present": false,
+          "tokens": [],
+          "keys": [],
+          "kinds": []
+        },
+        "membership": {
+          "source": "lol_wiki",
+          "wikiName": "Pin Cushion"
+        }
+      },
+      "name": "Pin Cushion",
+      "names": {
+        "en": "Pin Cushion",
+        "zh_cn": "针插垫",
+        "zh_tw": "針插",
+        "ja": "針山",
+        "ko": "바늘꽂이"
+      },
+      "rarity": "prismatic",
+      "icon": {
+        "large": "",
+        "small": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/SymphonyOfWar_small.png",
+        "rosterSmall": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/SymphonyOfWar_small.png"
+      },
+      "effectText": {
+        "desc": "",
+        "tooltip": ""
+      },
+      "effectTextByLocale": {
+        "en": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "zh_cn": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "zh_tw": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "ja": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "ko": {
+          "desc": "",
+          "tooltip": ""
+        }
+      },
+      "dataValues": {},
+      "calculations": {},
+      "definitionPlaceholder": false,
+      "provenance": {
+        "definition": "cdragon",
+        "augmentId": "cdragon:cherry-augments.augmentNameId",
+        "name": "cdragon:cherry-augments.nameTRA",
+        "names": {
+          "en": "cdragon:cherry-augments.nameTRA",
+          "zh_cn": "cdragon:cherry-augments:zh_cn.nameTRA",
+          "zh_tw": "cdragon:cherry-augments:zh_tw.nameTRA",
+          "ja": "cdragon:cherry-augments:ja_jp.nameTRA",
+          "ko": "cdragon:cherry-augments:ko_kr.nameTRA"
+        },
+        "rarity": "cdragon:cherry-augments.rarity",
+        "icon": {
+          "large": "",
+          "small": "cdragon:cherry-augments.augmentSmallIconPath",
+          "rosterSmall": "cdragon:cherry-augments.augmentSmallIconPath"
+        },
+        "effectText": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "effectTextByLocale": {
+          "en": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "zh_cn": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "zh_tw": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "ja": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "ko": {
+            "desc": "",
+            "tooltip": ""
+          }
+        },
+        "dataValues": "",
+        "calculations": "",
+        "membership": "lol_wiki:ARAM:_Mayhem/Augments"
+      }
+    },
+    {
       "augmentId": "Overloaded",
       "slug": "overloaded",
       "cdragon": {
@@ -33141,6 +34275,231 @@
         },
         "dataValues": "",
         "calculations": ""
+      }
+    },
+    {
+      "augmentId": "PatOnTheBack",
+      "slug": "pat-on-the-back",
+      "cdragon": {
+        "rosterId": 2137,
+        "augmentNameId": "PatOnTheBack",
+        "arenaApiName": null,
+        "stringtableTokens": [
+          "patontheback"
+        ],
+        "kiwi": {
+          "present": false,
+          "tokens": [],
+          "keys": [],
+          "kinds": []
+        },
+        "membership": {
+          "source": "lol_wiki",
+          "wikiName": "Pat On The Back"
+        }
+      },
+      "name": "Pat On The Back",
+      "names": {
+        "en": "Pat On The Back",
+        "zh_cn": "轻拍背部",
+        "zh_tw": "拍拍鼓勵",
+        "ja": "よくやった",
+        "ko": "격려하기"
+      },
+      "rarity": "gold",
+      "icon": {
+        "large": "",
+        "small": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/PatOnTheBack_small.png",
+        "rosterSmall": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/PatOnTheBack_small.png"
+      },
+      "effectText": {
+        "desc": "",
+        "tooltip": ""
+      },
+      "effectTextByLocale": {
+        "en": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "zh_cn": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "zh_tw": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "ja": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "ko": {
+          "desc": "",
+          "tooltip": ""
+        }
+      },
+      "dataValues": {},
+      "calculations": {},
+      "definitionPlaceholder": false,
+      "provenance": {
+        "definition": "cdragon",
+        "augmentId": "cdragon:cherry-augments.augmentNameId",
+        "name": "cdragon:cherry-augments.nameTRA",
+        "names": {
+          "en": "cdragon:cherry-augments.nameTRA",
+          "zh_cn": "cdragon:cherry-augments:zh_cn.nameTRA",
+          "zh_tw": "cdragon:cherry-augments:zh_tw.nameTRA",
+          "ja": "cdragon:cherry-augments:ja_jp.nameTRA",
+          "ko": "cdragon:cherry-augments:ko_kr.nameTRA"
+        },
+        "rarity": "cdragon:cherry-augments.rarity",
+        "icon": {
+          "large": "",
+          "small": "cdragon:cherry-augments.augmentSmallIconPath",
+          "rosterSmall": "cdragon:cherry-augments.augmentSmallIconPath"
+        },
+        "effectText": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "effectTextByLocale": {
+          "en": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "zh_cn": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "zh_tw": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "ja": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "ko": {
+            "desc": "",
+            "tooltip": ""
+          }
+        },
+        "dataValues": "",
+        "calculations": "",
+        "membership": "lol_wiki:ARAM:_Mayhem/Augments"
+      }
+    },
+    {
+      "augmentId": "PinCushion",
+      "slug": "pin-cushion",
+      "cdragon": {
+        "rosterId": 2139,
+        "augmentNameId": "PinCushion",
+        "arenaApiName": null,
+        "stringtableTokens": [
+          "pincushion",
+          "porcupine"
+        ],
+        "kiwi": {
+          "present": false,
+          "tokens": [],
+          "keys": [],
+          "kinds": []
+        },
+        "membership": {
+          "source": "lol_wiki",
+          "wikiName": "Porcupine"
+        }
+      },
+      "name": "Porcupine",
+      "names": {
+        "en": "Porcupine",
+        "zh_cn": "豪猪",
+        "zh_tw": "豪豬",
+        "ja": "ヤマアラシ",
+        "ko": "고슴도치"
+      },
+      "rarity": "gold",
+      "icon": {
+        "large": "",
+        "small": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/PinCushion_small.png",
+        "rosterSmall": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/PinCushion_small.png"
+      },
+      "effectText": {
+        "desc": "",
+        "tooltip": ""
+      },
+      "effectTextByLocale": {
+        "en": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "zh_cn": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "zh_tw": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "ja": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "ko": {
+          "desc": "",
+          "tooltip": ""
+        }
+      },
+      "dataValues": {},
+      "calculations": {},
+      "definitionPlaceholder": false,
+      "provenance": {
+        "definition": "cdragon",
+        "augmentId": "cdragon:cherry-augments.augmentNameId",
+        "name": "cdragon:cherry-augments.nameTRA",
+        "names": {
+          "en": "cdragon:cherry-augments.nameTRA",
+          "zh_cn": "cdragon:cherry-augments:zh_cn.nameTRA",
+          "zh_tw": "cdragon:cherry-augments:zh_tw.nameTRA",
+          "ja": "cdragon:cherry-augments:ja_jp.nameTRA",
+          "ko": "cdragon:cherry-augments:ko_kr.nameTRA"
+        },
+        "rarity": "cdragon:cherry-augments.rarity",
+        "icon": {
+          "large": "",
+          "small": "cdragon:cherry-augments.augmentSmallIconPath",
+          "rosterSmall": "cdragon:cherry-augments.augmentSmallIconPath"
+        },
+        "effectText": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "effectTextByLocale": {
+          "en": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "zh_cn": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "zh_tw": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "ja": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "ko": {
+            "desc": "",
+            "tooltip": ""
+          }
+        },
+        "dataValues": "",
+        "calculations": "",
+        "membership": "lol_wiki:ARAM:_Mayhem/Augments"
       }
     },
     {
@@ -33844,6 +35203,119 @@
         },
         "dataValues": "",
         "calculations": ""
+      }
+    },
+    {
+      "augmentId": "Quest_UltraHydra",
+      "slug": "quest_-ultra-hydra",
+      "cdragon": {
+        "rosterId": 2141,
+        "augmentNameId": "Quest_UltraHydra",
+        "arenaApiName": null,
+        "stringtableTokens": [
+          "questultrahydra",
+          "ultrahydra"
+        ],
+        "kiwi": {
+          "present": false,
+          "tokens": [],
+          "keys": [],
+          "kinds": []
+        },
+        "membership": {
+          "source": "lol_wiki",
+          "wikiName": "Ultra Hydra"
+        }
+      },
+      "name": "Ultra Hydra",
+      "names": {
+        "en": "Ultra Hydra",
+        "zh_cn": "终极九头蛇",
+        "zh_tw": "究極九頭蛇",
+        "ja": "ウルトラ ハイドラ",
+        "ko": "궁극의 히드라"
+      },
+      "rarity": "prismatic",
+      "icon": {
+        "large": "",
+        "small": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/UltraHydra_small.png",
+        "rosterSmall": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/UltraHydra_small.png"
+      },
+      "effectText": {
+        "desc": "",
+        "tooltip": ""
+      },
+      "effectTextByLocale": {
+        "en": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "zh_cn": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "zh_tw": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "ja": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "ko": {
+          "desc": "",
+          "tooltip": ""
+        }
+      },
+      "dataValues": {},
+      "calculations": {},
+      "definitionPlaceholder": false,
+      "provenance": {
+        "definition": "cdragon",
+        "augmentId": "cdragon:cherry-augments.augmentNameId",
+        "name": "cdragon:cherry-augments.nameTRA",
+        "names": {
+          "en": "cdragon:cherry-augments.nameTRA",
+          "zh_cn": "cdragon:cherry-augments:zh_cn.nameTRA",
+          "zh_tw": "cdragon:cherry-augments:zh_tw.nameTRA",
+          "ja": "cdragon:cherry-augments:ja_jp.nameTRA",
+          "ko": "cdragon:cherry-augments:ko_kr.nameTRA"
+        },
+        "rarity": "cdragon:cherry-augments.rarity",
+        "icon": {
+          "large": "",
+          "small": "cdragon:cherry-augments.augmentSmallIconPath",
+          "rosterSmall": "cdragon:cherry-augments.augmentSmallIconPath"
+        },
+        "effectText": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "effectTextByLocale": {
+          "en": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "zh_cn": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "zh_tw": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "ja": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "ko": {
+            "desc": "",
+            "tooltip": ""
+          }
+        },
+        "dataValues": "",
+        "calculations": "",
+        "membership": "lol_wiki:ARAM:_Mayhem/Augments"
       }
     },
     {
@@ -35129,6 +36601,119 @@
       }
     },
     {
+      "augmentId": "SpecializedEmpowerment",
+      "slug": "specialized-empowerment",
+      "cdragon": {
+        "rosterId": 2116,
+        "augmentNameId": "SpecializedEmpowerment",
+        "arenaApiName": null,
+        "stringtableTokens": [
+          "specializedempowerment",
+          "pursuitofpower"
+        ],
+        "kiwi": {
+          "present": false,
+          "tokens": [],
+          "keys": [],
+          "kinds": []
+        },
+        "membership": {
+          "source": "lol_wiki",
+          "wikiName": "Pursuit of Power"
+        }
+      },
+      "name": "Pursuit of Power",
+      "names": {
+        "en": "Pursuit of Power",
+        "zh_cn": "威能之追求",
+        "zh_tw": "追求力量",
+        "ja": "力の追求",
+        "ko": "위력 추구"
+      },
+      "rarity": "gold",
+      "icon": {
+        "large": "",
+        "small": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Marksmage_small.png",
+        "rosterSmall": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Marksmage_small.png"
+      },
+      "effectText": {
+        "desc": "",
+        "tooltip": ""
+      },
+      "effectTextByLocale": {
+        "en": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "zh_cn": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "zh_tw": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "ja": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "ko": {
+          "desc": "",
+          "tooltip": ""
+        }
+      },
+      "dataValues": {},
+      "calculations": {},
+      "definitionPlaceholder": false,
+      "provenance": {
+        "definition": "cdragon",
+        "augmentId": "cdragon:cherry-augments.augmentNameId",
+        "name": "cdragon:cherry-augments.nameTRA",
+        "names": {
+          "en": "cdragon:cherry-augments.nameTRA",
+          "zh_cn": "cdragon:cherry-augments:zh_cn.nameTRA",
+          "zh_tw": "cdragon:cherry-augments:zh_tw.nameTRA",
+          "ja": "cdragon:cherry-augments:ja_jp.nameTRA",
+          "ko": "cdragon:cherry-augments:ko_kr.nameTRA"
+        },
+        "rarity": "cdragon:cherry-augments.rarity",
+        "icon": {
+          "large": "",
+          "small": "cdragon:cherry-augments.augmentSmallIconPath",
+          "rosterSmall": "cdragon:cherry-augments.augmentSmallIconPath"
+        },
+        "effectText": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "effectTextByLocale": {
+          "en": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "zh_cn": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "zh_tw": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "ja": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "ko": {
+            "desc": "",
+            "tooltip": ""
+          }
+        },
+        "dataValues": "",
+        "calculations": "",
+        "membership": "lol_wiki:ARAM:_Mayhem/Augments"
+      }
+    },
+    {
       "augmentId": "SpellVolley",
       "slug": "spell-volley",
       "cdragon": {
@@ -35244,6 +36829,118 @@
         },
         "dataValues": "",
         "calculations": ""
+      }
+    },
+    {
+      "augmentId": "SquishySlappyGrab",
+      "slug": "squishy-slappy-grab",
+      "cdragon": {
+        "rosterId": 2115,
+        "augmentNameId": "SquishySlappyGrab",
+        "arenaApiName": null,
+        "stringtableTokens": [
+          "squishyslappygrab"
+        ],
+        "kiwi": {
+          "present": false,
+          "tokens": [],
+          "keys": [],
+          "kinds": []
+        },
+        "membership": {
+          "source": "lol_wiki",
+          "wikiName": "Squishy Slappy Grab"
+        }
+      },
+      "name": "Squishy Slappy Grab",
+      "names": {
+        "en": "Squishy Slappy Grab",
+        "zh_cn": "软弹啪叽抓",
+        "zh_tw": "伸縮手掌黏黏樂",
+        "ja": "スクイッシースラッピーグラブ",
+        "ko": "말랑 찰싹 손"
+      },
+      "rarity": "prismatic",
+      "icon": {
+        "large": "",
+        "small": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/SquishySlappyGrab_small.png",
+        "rosterSmall": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/SquishySlappyGrab_small.png"
+      },
+      "effectText": {
+        "desc": "",
+        "tooltip": ""
+      },
+      "effectTextByLocale": {
+        "en": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "zh_cn": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "zh_tw": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "ja": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "ko": {
+          "desc": "",
+          "tooltip": ""
+        }
+      },
+      "dataValues": {},
+      "calculations": {},
+      "definitionPlaceholder": false,
+      "provenance": {
+        "definition": "cdragon",
+        "augmentId": "cdragon:cherry-augments.augmentNameId",
+        "name": "cdragon:cherry-augments.nameTRA",
+        "names": {
+          "en": "cdragon:cherry-augments.nameTRA",
+          "zh_cn": "cdragon:cherry-augments:zh_cn.nameTRA",
+          "zh_tw": "cdragon:cherry-augments:zh_tw.nameTRA",
+          "ja": "cdragon:cherry-augments:ja_jp.nameTRA",
+          "ko": "cdragon:cherry-augments:ko_kr.nameTRA"
+        },
+        "rarity": "cdragon:cherry-augments.rarity",
+        "icon": {
+          "large": "",
+          "small": "cdragon:cherry-augments.augmentSmallIconPath",
+          "rosterSmall": "cdragon:cherry-augments.augmentSmallIconPath"
+        },
+        "effectText": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "effectTextByLocale": {
+          "en": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "zh_cn": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "zh_tw": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "ja": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "ko": {
+            "desc": "",
+            "tooltip": ""
+          }
+        },
+        "dataValues": "",
+        "calculations": "",
+        "membership": "lol_wiki:ARAM:_Mayhem/Augments"
       }
     },
     {
@@ -35590,6 +37287,118 @@
       }
     },
     {
+      "augmentId": "Terraind",
+      "slug": "terraind",
+      "cdragon": {
+        "rosterId": 2129,
+        "augmentNameId": "Terraind",
+        "arenaApiName": null,
+        "stringtableTokens": [
+          "terraind"
+        ],
+        "kiwi": {
+          "present": false,
+          "tokens": [],
+          "keys": [],
+          "kinds": []
+        },
+        "membership": {
+          "source": "lol_wiki",
+          "wikiName": "Terrain'd"
+        }
+      },
+      "name": "Terrain'd",
+      "names": {
+        "en": "Terrain'd",
+        "zh_cn": "地形专家",
+        "zh_tw": "劃地為王",
+        "ja": "地形でドン",
+        "ko": "지형 생성됨"
+      },
+      "rarity": "gold",
+      "icon": {
+        "large": "",
+        "small": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/LightningStrikes_small.png",
+        "rosterSmall": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/LightningStrikes_small.png"
+      },
+      "effectText": {
+        "desc": "",
+        "tooltip": ""
+      },
+      "effectTextByLocale": {
+        "en": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "zh_cn": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "zh_tw": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "ja": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "ko": {
+          "desc": "",
+          "tooltip": ""
+        }
+      },
+      "dataValues": {},
+      "calculations": {},
+      "definitionPlaceholder": false,
+      "provenance": {
+        "definition": "cdragon",
+        "augmentId": "cdragon:cherry-augments.augmentNameId",
+        "name": "cdragon:cherry-augments.nameTRA",
+        "names": {
+          "en": "cdragon:cherry-augments.nameTRA",
+          "zh_cn": "cdragon:cherry-augments:zh_cn.nameTRA",
+          "zh_tw": "cdragon:cherry-augments:zh_tw.nameTRA",
+          "ja": "cdragon:cherry-augments:ja_jp.nameTRA",
+          "ko": "cdragon:cherry-augments:ko_kr.nameTRA"
+        },
+        "rarity": "cdragon:cherry-augments.rarity",
+        "icon": {
+          "large": "",
+          "small": "cdragon:cherry-augments.augmentSmallIconPath",
+          "rosterSmall": "cdragon:cherry-augments.augmentSmallIconPath"
+        },
+        "effectText": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "effectTextByLocale": {
+          "en": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "zh_cn": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "zh_tw": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "ja": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "ko": {
+            "desc": "",
+            "tooltip": ""
+          }
+        },
+        "dataValues": "",
+        "calculations": "",
+        "membership": "lol_wiki:ARAM:_Mayhem/Augments"
+      }
+    },
+    {
       "augmentId": "TitansPulse",
       "slug": "titans-pulse",
       "cdragon": {
@@ -35826,6 +37635,118 @@
       }
     },
     {
+      "augmentId": "TrustyWeapon",
+      "slug": "trusty-weapon",
+      "cdragon": {
+        "rosterId": 2136,
+        "augmentNameId": "TrustyWeapon",
+        "arenaApiName": null,
+        "stringtableTokens": [
+          "trustyweapon"
+        ],
+        "kiwi": {
+          "present": false,
+          "tokens": [],
+          "keys": [],
+          "kinds": []
+        },
+        "membership": {
+          "source": "lol_wiki",
+          "wikiName": "Trusty Weapon"
+        }
+      },
+      "name": "Trusty Weapon",
+      "names": {
+        "en": "Trusty Weapon",
+        "zh_cn": "可靠武器",
+        "zh_tw": "可靠武器",
+        "ja": "頼れる武器",
+        "ko": "믿음직한 무기"
+      },
+      "rarity": "silver",
+      "icon": {
+        "large": "",
+        "small": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GenericAbilityAugmentIcon_Silver.png",
+        "rosterSmall": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GenericAbilityAugmentIcon_Silver.png"
+      },
+      "effectText": {
+        "desc": "",
+        "tooltip": ""
+      },
+      "effectTextByLocale": {
+        "en": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "zh_cn": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "zh_tw": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "ja": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "ko": {
+          "desc": "",
+          "tooltip": ""
+        }
+      },
+      "dataValues": {},
+      "calculations": {},
+      "definitionPlaceholder": false,
+      "provenance": {
+        "definition": "cdragon",
+        "augmentId": "cdragon:cherry-augments.augmentNameId",
+        "name": "cdragon:cherry-augments.nameTRA",
+        "names": {
+          "en": "cdragon:cherry-augments.nameTRA",
+          "zh_cn": "cdragon:cherry-augments:zh_cn.nameTRA",
+          "zh_tw": "cdragon:cherry-augments:zh_tw.nameTRA",
+          "ja": "cdragon:cherry-augments:ja_jp.nameTRA",
+          "ko": "cdragon:cherry-augments:ko_kr.nameTRA"
+        },
+        "rarity": "cdragon:cherry-augments.rarity",
+        "icon": {
+          "large": "",
+          "small": "cdragon:cherry-augments.augmentSmallIconPath",
+          "rosterSmall": "cdragon:cherry-augments.augmentSmallIconPath"
+        },
+        "effectText": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "effectTextByLocale": {
+          "en": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "zh_cn": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "zh_tw": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "ja": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "ko": {
+            "desc": "",
+            "tooltip": ""
+          }
+        },
+        "dataValues": "",
+        "calculations": "",
+        "membership": "lol_wiki:ARAM:_Mayhem/Augments"
+      }
+    },
+    {
       "augmentId": "Twinfire",
       "slug": "twinfire",
       "cdragon": {
@@ -36055,6 +37976,119 @@
         },
         "dataValues": "",
         "calculations": ""
+      }
+    },
+    {
+      "augmentId": "Upgrade_DeathDance",
+      "slug": "upgrade_-death-dance",
+      "cdragon": {
+        "rosterId": 2157,
+        "augmentNameId": "Upgrade_DeathDance",
+        "arenaApiName": null,
+        "stringtableTokens": [
+          "upgradedeathdance",
+          "upgradedeathsdance"
+        ],
+        "kiwi": {
+          "present": false,
+          "tokens": [],
+          "keys": [],
+          "kinds": []
+        },
+        "membership": {
+          "source": "lol_wiki",
+          "wikiName": "Upgrade Death's Dance"
+        }
+      },
+      "name": "Upgrade Death's Dance",
+      "names": {
+        "en": "Upgrade Death's Dance",
+        "zh_cn": "升级：死亡之舞",
+        "zh_tw": "升級死亡之舞",
+        "ja": "デスダンス アップグレード",
+        "ko": "죽음의 무도 업그레이드"
+      },
+      "rarity": "silver",
+      "icon": {
+        "large": "",
+        "small": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/UpgradeDeathDance_small.png",
+        "rosterSmall": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/UpgradeDeathDance_small.png"
+      },
+      "effectText": {
+        "desc": "",
+        "tooltip": ""
+      },
+      "effectTextByLocale": {
+        "en": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "zh_cn": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "zh_tw": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "ja": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "ko": {
+          "desc": "",
+          "tooltip": ""
+        }
+      },
+      "dataValues": {},
+      "calculations": {},
+      "definitionPlaceholder": false,
+      "provenance": {
+        "definition": "cdragon",
+        "augmentId": "cdragon:cherry-augments.augmentNameId",
+        "name": "cdragon:cherry-augments.nameTRA",
+        "names": {
+          "en": "cdragon:cherry-augments.nameTRA",
+          "zh_cn": "cdragon:cherry-augments:zh_cn.nameTRA",
+          "zh_tw": "cdragon:cherry-augments:zh_tw.nameTRA",
+          "ja": "cdragon:cherry-augments:ja_jp.nameTRA",
+          "ko": "cdragon:cherry-augments:ko_kr.nameTRA"
+        },
+        "rarity": "cdragon:cherry-augments.rarity",
+        "icon": {
+          "large": "",
+          "small": "cdragon:cherry-augments.augmentSmallIconPath",
+          "rosterSmall": "cdragon:cherry-augments.augmentSmallIconPath"
+        },
+        "effectText": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "effectTextByLocale": {
+          "en": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "zh_cn": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "zh_tw": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "ja": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "ko": {
+            "desc": "",
+            "tooltip": ""
+          }
+        },
+        "dataValues": "",
+        "calculations": "",
+        "membership": "lol_wiki:ARAM:_Mayhem/Augments"
       }
     },
     {
@@ -36400,6 +38434,231 @@
         },
         "dataValues": "",
         "calculations": ""
+      }
+    },
+    {
+      "augmentId": "Upgrade_Ravenous",
+      "slug": "upgrade_-ravenous",
+      "cdragon": {
+        "rosterId": 2140,
+        "augmentNameId": "Upgrade_Ravenous",
+        "arenaApiName": null,
+        "stringtableTokens": [
+          "upgraderavenous",
+          "upgraderavenoushydra"
+        ],
+        "kiwi": {
+          "present": false,
+          "tokens": [],
+          "keys": [],
+          "kinds": []
+        },
+        "membership": {
+          "source": "lol_wiki",
+          "wikiName": "Upgrade Ravenous Hydra"
+        }
+      },
+      "name": "Upgrade Ravenous Hydra",
+      "names": {
+        "en": "Upgrade Ravenous Hydra",
+        "zh_cn": "升级：贪欲九头蛇",
+        "zh_tw": "升級狂怒九頭蛇",
+        "ja": "ラヴァナス ハイドラ アップグレード",
+        "ko": "굶주린 히드라 업그레이드"
+      },
+      "rarity": "gold",
+      "icon": {
+        "large": "",
+        "small": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/UpgradeSheen_small.png",
+        "rosterSmall": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/UpgradeSheen_small.png"
+      },
+      "effectText": {
+        "desc": "",
+        "tooltip": ""
+      },
+      "effectTextByLocale": {
+        "en": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "zh_cn": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "zh_tw": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "ja": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "ko": {
+          "desc": "",
+          "tooltip": ""
+        }
+      },
+      "dataValues": {},
+      "calculations": {},
+      "definitionPlaceholder": false,
+      "provenance": {
+        "definition": "cdragon",
+        "augmentId": "cdragon:cherry-augments.augmentNameId",
+        "name": "cdragon:cherry-augments.nameTRA",
+        "names": {
+          "en": "cdragon:cherry-augments.nameTRA",
+          "zh_cn": "cdragon:cherry-augments:zh_cn.nameTRA",
+          "zh_tw": "cdragon:cherry-augments:zh_tw.nameTRA",
+          "ja": "cdragon:cherry-augments:ja_jp.nameTRA",
+          "ko": "cdragon:cherry-augments:ko_kr.nameTRA"
+        },
+        "rarity": "cdragon:cherry-augments.rarity",
+        "icon": {
+          "large": "",
+          "small": "cdragon:cherry-augments.augmentSmallIconPath",
+          "rosterSmall": "cdragon:cherry-augments.augmentSmallIconPath"
+        },
+        "effectText": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "effectTextByLocale": {
+          "en": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "zh_cn": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "zh_tw": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "ja": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "ko": {
+            "desc": "",
+            "tooltip": ""
+          }
+        },
+        "dataValues": "",
+        "calculations": "",
+        "membership": "lol_wiki:ARAM:_Mayhem/Augments"
+      }
+    },
+    {
+      "augmentId": "Upgrade_SunderedSky",
+      "slug": "upgrade_-sundered-sky",
+      "cdragon": {
+        "rosterId": 2143,
+        "augmentNameId": "Upgrade_SunderedSky",
+        "arenaApiName": null,
+        "stringtableTokens": [
+          "upgradesunderedsky"
+        ],
+        "kiwi": {
+          "present": false,
+          "tokens": [],
+          "keys": [],
+          "kinds": []
+        },
+        "membership": {
+          "source": "lol_wiki",
+          "wikiName": "Upgrade Sundered Sky"
+        }
+      },
+      "name": "Upgrade Sundered Sky",
+      "names": {
+        "en": "Upgrade Sundered Sky",
+        "zh_cn": "升级：焚天",
+        "zh_tw": "升級突破天際",
+        "ja": "サンダード スカイ アップグレード",
+        "ko": "갈라진 하늘 업그레이드"
+      },
+      "rarity": "gold",
+      "icon": {
+        "large": "",
+        "small": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/UpgradeIE_small.png",
+        "rosterSmall": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/UpgradeIE_small.png"
+      },
+      "effectText": {
+        "desc": "",
+        "tooltip": ""
+      },
+      "effectTextByLocale": {
+        "en": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "zh_cn": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "zh_tw": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "ja": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "ko": {
+          "desc": "",
+          "tooltip": ""
+        }
+      },
+      "dataValues": {},
+      "calculations": {},
+      "definitionPlaceholder": false,
+      "provenance": {
+        "definition": "cdragon",
+        "augmentId": "cdragon:cherry-augments.augmentNameId",
+        "name": "cdragon:cherry-augments.nameTRA",
+        "names": {
+          "en": "cdragon:cherry-augments.nameTRA",
+          "zh_cn": "cdragon:cherry-augments:zh_cn.nameTRA",
+          "zh_tw": "cdragon:cherry-augments:zh_tw.nameTRA",
+          "ja": "cdragon:cherry-augments:ja_jp.nameTRA",
+          "ko": "cdragon:cherry-augments:ko_kr.nameTRA"
+        },
+        "rarity": "cdragon:cherry-augments.rarity",
+        "icon": {
+          "large": "",
+          "small": "cdragon:cherry-augments.augmentSmallIconPath",
+          "rosterSmall": "cdragon:cherry-augments.augmentSmallIconPath"
+        },
+        "effectText": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "effectTextByLocale": {
+          "en": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "zh_cn": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "zh_tw": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "ja": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "ko": {
+            "desc": "",
+            "tooltip": ""
+          }
+        },
+        "dataValues": "",
+        "calculations": "",
+        "membership": "lol_wiki:ARAM:_Mayhem/Augments"
       }
     },
     {
@@ -37212,6 +39471,231 @@
         },
         "dataValues": "",
         "calculations": ""
+      }
+    },
+    {
+      "augmentId": "WardingWeapon",
+      "slug": "warding-weapon",
+      "cdragon": {
+        "rosterId": 2138,
+        "augmentNameId": "WardingWeapon",
+        "arenaApiName": null,
+        "stringtableTokens": [
+          "wardingweapon",
+          "adaptiveward"
+        ],
+        "kiwi": {
+          "present": false,
+          "tokens": [],
+          "keys": [],
+          "kinds": []
+        },
+        "membership": {
+          "source": "lol_wiki",
+          "wikiName": "Adaptive Ward"
+        }
+      },
+      "name": "Adaptive Ward",
+      "names": {
+        "en": "Adaptive Ward",
+        "zh_cn": "自适应防护",
+        "zh_tw": "適性之護",
+        "ja": "アダプティブワード",
+        "ko": "적응형 와드"
+      },
+      "rarity": "silver",
+      "icon": {
+        "large": "",
+        "small": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GenericAbilityAugmentIcon_Silver.png",
+        "rosterSmall": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GenericAbilityAugmentIcon_Silver.png"
+      },
+      "effectText": {
+        "desc": "",
+        "tooltip": ""
+      },
+      "effectTextByLocale": {
+        "en": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "zh_cn": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "zh_tw": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "ja": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "ko": {
+          "desc": "",
+          "tooltip": ""
+        }
+      },
+      "dataValues": {},
+      "calculations": {},
+      "definitionPlaceholder": false,
+      "provenance": {
+        "definition": "cdragon",
+        "augmentId": "cdragon:cherry-augments.augmentNameId",
+        "name": "cdragon:cherry-augments.nameTRA",
+        "names": {
+          "en": "cdragon:cherry-augments.nameTRA",
+          "zh_cn": "cdragon:cherry-augments:zh_cn.nameTRA",
+          "zh_tw": "cdragon:cherry-augments:zh_tw.nameTRA",
+          "ja": "cdragon:cherry-augments:ja_jp.nameTRA",
+          "ko": "cdragon:cherry-augments:ko_kr.nameTRA"
+        },
+        "rarity": "cdragon:cherry-augments.rarity",
+        "icon": {
+          "large": "",
+          "small": "cdragon:cherry-augments.augmentSmallIconPath",
+          "rosterSmall": "cdragon:cherry-augments.augmentSmallIconPath"
+        },
+        "effectText": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "effectTextByLocale": {
+          "en": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "zh_cn": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "zh_tw": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "ja": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "ko": {
+            "desc": "",
+            "tooltip": ""
+          }
+        },
+        "dataValues": "",
+        "calculations": "",
+        "membership": "lol_wiki:ARAM:_Mayhem/Augments"
+      }
+    },
+    {
+      "augmentId": "WarlockJuicebox",
+      "slug": "warlock-juicebox",
+      "cdragon": {
+        "rosterId": 2132,
+        "augmentNameId": "WarlockJuicebox",
+        "arenaApiName": null,
+        "stringtableTokens": [
+          "warlockjuicebox"
+        ],
+        "kiwi": {
+          "present": false,
+          "tokens": [],
+          "keys": [],
+          "kinds": []
+        },
+        "membership": {
+          "source": "lol_wiki",
+          "wikiName": "Warlock Juicebox"
+        }
+      },
+      "name": "Warlock Juicebox",
+      "names": {
+        "en": "Warlock Juicebox",
+        "zh_cn": "术士果汁盒",
+        "zh_tw": "術士果汁盒",
+        "ja": "大魔導師のジュースボックス",
+        "ko": "마도사의 주스 상자"
+      },
+      "rarity": "gold",
+      "icon": {
+        "large": "",
+        "small": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/WarlockJuicebox_small.png",
+        "rosterSmall": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/WarlockJuicebox_small.png"
+      },
+      "effectText": {
+        "desc": "",
+        "tooltip": ""
+      },
+      "effectTextByLocale": {
+        "en": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "zh_cn": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "zh_tw": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "ja": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "ko": {
+          "desc": "",
+          "tooltip": ""
+        }
+      },
+      "dataValues": {},
+      "calculations": {},
+      "definitionPlaceholder": false,
+      "provenance": {
+        "definition": "cdragon",
+        "augmentId": "cdragon:cherry-augments.augmentNameId",
+        "name": "cdragon:cherry-augments.nameTRA",
+        "names": {
+          "en": "cdragon:cherry-augments.nameTRA",
+          "zh_cn": "cdragon:cherry-augments:zh_cn.nameTRA",
+          "zh_tw": "cdragon:cherry-augments:zh_tw.nameTRA",
+          "ja": "cdragon:cherry-augments:ja_jp.nameTRA",
+          "ko": "cdragon:cherry-augments:ko_kr.nameTRA"
+        },
+        "rarity": "cdragon:cherry-augments.rarity",
+        "icon": {
+          "large": "",
+          "small": "cdragon:cherry-augments.augmentSmallIconPath",
+          "rosterSmall": "cdragon:cherry-augments.augmentSmallIconPath"
+        },
+        "effectText": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "effectTextByLocale": {
+          "en": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "zh_cn": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "zh_tw": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "ja": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "ko": {
+            "desc": "",
+            "tooltip": ""
+          }
+        },
+        "dataValues": "",
+        "calculations": "",
+        "membership": "lol_wiki:ARAM:_Mayhem/Augments"
       }
     },
     {

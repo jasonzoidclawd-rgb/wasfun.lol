@@ -1,6 +1,6 @@
 {
   "patch": "26.20",
-  "scraped_at": "2026-10-10T18:23:13.034922+00:00",
+  "scraped_at": "2026-10-11T07:44:11.415226+00:00",
   "schemaVersion": "augment-truth-step5",
   "sources": {
     "definition": "data/internal/augment-base-catalog.json",
@@ -8,13 +8,13 @@
     "preserved": "data/internal/augments.json@pre-step5"
   },
   "counts": {
-    "augments": 278,
+    "augments": 284,
     "availability": {
-      "confirmed_live": 211,
+      "confirmed_live": 230,
       "candidate_registry_present": 1,
       "disabled": 8,
       "removed": 44,
-      "unverified_legacy": 14,
+      "unverified_legacy": 1,
       "conflict": 0
     },
     "winRateCoverage": 118
@@ -241,26 +241,36 @@
       "description_ko": "스킬 가속을 @StartingHaste@+처치 관여당 @HastePerStack@ 얻습니다."
     },
     {
+      "augmentId": "WarlockJuicebox",
       "slug": "warlock-juicebox",
       "name": "Warlock Juicebox",
+      "displayName": "Warlock Juicebox",
       "rarity": "gold",
-      "icon": "https://arammayhem.com/augments/Warlock_Juicebox_mayhem_augment.webp",
-      "name_zh_CN": "术士果汁盒",
-      "name_zh_TW": "術士果汁盒",
-      "name_ja": "大魔導師のジュースボックス",
-      "name_ko": "마도사의 주스 상자",
-      "type": "standalone",
-      "flags": {
-        "system_breaker": false,
-        "lifecycle": "removed"
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/warlockjuicebox_small.png",
+      "names": {
+        "en": "Warlock Juicebox",
+        "zh_cn": "术士果汁盒",
+        "zh_tw": "術士果汁盒",
+        "ja": "大魔導師のジュースボックス",
+        "ko": "마도사의 주스 상자"
       },
       "kit_tags": [
         "heal_shield"
       ],
-      "wikiDescription": "Gain the required number of Omnivamp.",
+      "flags": {
+        "system_breaker": false,
+        "lifecycle": "active"
+      },
+      "type": "standalone",
       "availability": {
-        "status": "unverified_legacy"
-      }
+        "status": "confirmed_live"
+      },
+      "name_zh_CN": "术士果汁盒",
+      "name_zh_TW": "術士果汁盒",
+      "name_ja": "大魔導師のジュースボックス",
+      "name_ko": "마도사의 주스 상자",
+      "wikiDescription": "Gain 10% (+ 3% per 100 AP) omnivamp.",
+      "wikiRarity": "gold"
     },
     {
       "augmentId": "ARAM_Dropkick",
@@ -1327,26 +1337,26 @@
       "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/genericabilityaugmenticon_gold.png",
       "names": {
         "en": "Pursuit of Haste",
-        "zh_cn": "Pursuit of Haste",
-        "zh_tw": "Pursuit of Haste",
-        "ja": "Pursuit of Haste",
-        "ko": "Pursuit of Haste"
+        "zh_cn": "急速之追求",
+        "zh_tw": "疾速追擊",
+        "ja": "素早さの追求",
+        "ko": "가속 추구"
       },
       "kit_tags": [
         "haste"
       ],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "removed"
+        "lifecycle": "active"
       },
       "type": "ability",
       "availability": {
-        "status": "unverified_legacy"
+        "status": "confirmed_live"
       },
-      "name_zh_CN": "Pursuit of Haste",
-      "name_zh_TW": "Pursuit of Haste",
-      "name_ja": "Pursuit of Haste",
-      "name_ko": "Pursuit of Haste",
+      "name_zh_CN": "急速之追求",
+      "name_zh_TW": "疾速追擊",
+      "name_ja": "素早さの追求",
+      "name_ko": "가속 추구",
       "wikiDescription": "Assigns quests that require you to hit enemy champions with a specific ability a number of times (counts up to 1 hit per champion per cast instance). There are two quest tiers, and each completed tier rewards you with ability haste on the ability.",
       "wikiRarity": "gold"
     },
@@ -1639,24 +1649,34 @@
       "description_ko": "기본 스킬로 적을 저격하면 해당 스킬 재사용 대기시간의 @ReducedCooldownPercent*100@%를 돌려받습니다. (지속 스킬의 경우 @PeriodicReductionAmount*100@%)"
     },
     {
+      "augmentId": "ForgedByTheMaster",
       "slug": "forged-by-the-master",
       "name": "Forged By The Master",
+      "displayName": "Forged By The Master",
       "rarity": "silver",
-      "icon": "https://arammayhem.com/augments/Forged_By_The_Master_mayhem_augment.webp",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/forgedbythemaster_small.png",
+      "names": {
+        "en": "Forged By The Master",
+        "zh_cn": "大师铸就",
+        "zh_tw": "大師鑄造",
+        "ja": "マスターに鍛えられて",
+        "ko": "장인의 솜씨"
+      },
+      "kit_tags": [],
+      "flags": {
+        "system_breaker": false,
+        "lifecycle": "active"
+      },
+      "type": "standalone",
+      "availability": {
+        "status": "confirmed_live"
+      },
       "name_zh_CN": "大师铸就",
       "name_zh_TW": "大師鑄造",
       "name_ja": "マスターに鍛えられて",
       "name_ko": "장인의 솜씨",
-      "type": "standalone",
-      "flags": {
-        "system_breaker": false,
-        "lifecycle": "removed"
-      },
-      "kit_tags": [],
-      "wikiDescription": "Increase your Item and Augment damage by the required number of.",
-      "availability": {
-        "status": "unverified_legacy"
-      }
+      "wikiDescription": "Increases the damage dealt by your item effects and augments by 45%.",
+      "wikiRarity": "silver"
     },
     {
       "augmentId": "ARAM_FanTheHammer",
@@ -2223,10 +2243,10 @@
       "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/genericabilityaugmenticon_silver.png",
       "names": {
         "en": "Siphon",
-        "zh_cn": "Siphon",
-        "zh_tw": "Siphon",
-        "ja": "Siphon",
-        "ko": "Siphon"
+        "zh_cn": "虹吸",
+        "zh_tw": "虹吸",
+        "ja": "サイフォン",
+        "ko": "흡수"
       },
       "kit_tags": [
         "ability",
@@ -2234,16 +2254,16 @@
       ],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "removed"
+        "lifecycle": "active"
       },
       "type": "ability",
       "availability": {
-        "status": "unverified_legacy"
+        "status": "confirmed_live"
       },
-      "name_zh_CN": "Siphon",
-      "name_zh_TW": "Siphon",
-      "name_ja": "Siphon",
-      "name_ko": "Siphon",
+      "name_zh_CN": "虹吸",
+      "name_zh_TW": "虹吸",
+      "name_ja": "サイフォン",
+      "name_ko": "흡수",
       "wikiDescription": "Upgrades one of your champion's abilities, empowering the ability to heal you for 30% of its post-mitigation damage dealt to enemy champions.",
       "wikiRarity": "silver"
     },
@@ -2613,27 +2633,37 @@
       "description_ko": "존야의 모래시계 재사용 대기시간이 @UpgradeCD@초로 감소합니다. 이제 존야의 모래시계, 추적자의 팔목 보호대 또는 우글렛의 마녀모자 경직 상태에서 이동할 수 있으며 이동 속도가 증가합니다. 250골드를 획득합니다."
     },
     {
+      "augmentId": "Terraind",
       "slug": "terraind",
       "name": "Terrain'd",
+      "displayName": "Terrain'd",
       "rarity": "gold",
-      "icon": "https://arammayhem.com/augments/Terrain_d_mayhem_augment.webp",
-      "name_zh_CN": "地形专家",
-      "name_zh_TW": "劃地為王",
-      "name_ja": "地形でドン",
-      "name_ko": "지형 생성됨",
-      "type": "ability",
-      "flags": {
-        "system_breaker": false,
-        "lifecycle": "removed"
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/lightningstrikes_small.png",
+      "names": {
+        "en": "Terrain'd",
+        "zh_cn": "地形专家",
+        "zh_tw": "劃地為王",
+        "ja": "地形でドン",
+        "ko": "지형 생성됨"
       },
       "kit_tags": [
         "ability",
         "dot"
       ],
-      "wikiDescription": "Your chosen ability deals damage in an area around it.",
+      "flags": {
+        "system_breaker": false,
+        "lifecycle": "active"
+      },
+      "type": "ability",
       "availability": {
-        "status": "unverified_legacy"
-      }
+        "status": "confirmed_live"
+      },
+      "name_zh_CN": "地形专家",
+      "name_zh_TW": "劃地為王",
+      "name_ja": "地形でドン",
+      "name_ko": "지형 생성됨",
+      "wikiDescription": "Upgrades one of your champion's abilities that spawns terrain, empowering the ability to deal 20 – 180 (based on level) (+ 20% AP) magic damage to enemies near the terrain. This damage is increased「 by 200% 」「 to 60 – 540 (based on level) (+ 60% AP) 」if the ability is an ultimate. The damage dealt by this augment counts as area damage, thus it is able to trigger spell effects.",
+      "wikiRarity": "gold"
     },
     {
       "augmentId": "ARAM_Recursion",
@@ -2680,34 +2710,28 @@
       "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/questbangbang_small.png",
       "names": {
         "en": "From Downtown",
-        "zh_cn": "From Downtown",
-        "zh_tw": "From Downtown",
-        "ja": "From Downtown",
-        "ko": "From Downtown"
+        "zh_cn": "狙神飞星",
+        "zh_tw": "超遠射擊",
+        "ja": "ロングシュート",
+        "ko": "초장거리 저격"
       },
       "kit_tags": [
         "ability"
       ],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "removed"
+        "lifecycle": "active"
       },
       "type": "quest",
       "availability": {
-        "status": "unverified_legacy"
+        "status": "confirmed_live"
       },
-      "name_zh_CN": "From Downtown",
-      "name_zh_TW": "From Downtown",
-      "name_ja": "From Downtown",
-      "name_ko": "From Downtown",
-      "wikiDescription": "Quest: Hit enemy champions with abilities while located at least 700 units away from them (at the time of the hit) 15 times (counts up to 1 hit per champion per cast instance). Reward: Upon completing your Quest, hitting enemy champions with abilities while located at least 700 units away from them at the time of the hit fires a meteor to their current location, which upon landing deals 75 – 200 (based on level) (+ 50% bonus AD) (+ 20% AP) magic damage to enemies within the area (8 second cooldown per target per cast instance). The meteor's damage and radius are increased based on your distance to the target at the time of the ability hit, increasing its damage by 0% – 230% and setting its radius to 120 – 1366.88 units. Maximum meteor damage is 172.5 – 460 (based on level) (+ 115% bonus AD) (+ 46% AP).",
-      "wikiRarity": "gold",
-      "recentChanges": {
-        "patch": "26.13",
-        "changes": [
-          "Added restrictions to the largest Area of Effect size."
-        ]
-      }
+      "name_zh_CN": "狙神飞星",
+      "name_zh_TW": "超遠射擊",
+      "name_ja": "ロングシュート",
+      "name_ko": "초장거리 저격",
+      "wikiDescription": "Quest: Hit enemy champions with abilities while located at least 600 units away from them (at the time of the hit) 15 times (counts up to 1 hit per champion per cast instance). Reward: Upon completing your Quest, hitting enemy champions with abilities while located at least 600 units away from them at the time of the hit fires a meteor to their current location, which upon landing deals 75 – 200 (based on level) (+ 50% bonus AD) (+ 20% AP) magic damage to enemies within the area (8 second cooldown per target per cast instance). The meteor's damage and radius are increased based on your distance to the target at the time of the ability hit, increasing its damage by 0% – 230% and setting its radius to 150 – 1708.6 units. Maximum meteor damage is 172.5 – 460 (based on level) (+ 115% bonus AD) (+ 46% AP).",
+      "wikiRarity": "gold"
     },
     {
       "augmentId": "ARAM_StatsOnStats",
@@ -3469,26 +3493,36 @@
       "description_ko": "아군에게 사용하는 체력 회복 및 보호막 효과가 증가합니다."
     },
     {
+      "augmentId": "DontChangeTheChannel",
       "slug": "dont-change-the-channel",
       "name": "Don't Change the Channel",
+      "displayName": "Don't Change the Channel",
       "rarity": "silver",
-      "icon": "https://arammayhem.com/augments/Don_t_Change_the_Channel_mayhem_augment.webp",
-      "name_zh_CN": "别停止引导",
-      "name_zh_TW": "別轉台",
-      "name_ja": "チャンネルはそのまま",
-      "name_ko": "채널 고정",
-      "type": "standalone",
-      "flags": {
-        "system_breaker": false,
-        "lifecycle": "removed"
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/dontchangethechannel_small.png",
+      "names": {
+        "en": "Don't Change the Channel",
+        "zh_cn": "别停止引导",
+        "zh_tw": "別轉台",
+        "ja": "チャンネルはそのまま",
+        "ko": "채널 고정"
       },
       "kit_tags": [
         "heal_shield"
       ],
-      "wikiDescription": "Gain a Shield for every second you spend Channeling.",
+      "flags": {
+        "system_breaker": false,
+        "lifecycle": "active"
+      },
+      "type": "standalone",
       "availability": {
-        "status": "unverified_legacy"
-      }
+        "status": "confirmed_live"
+      },
+      "name_zh_CN": "别停止引导",
+      "name_zh_TW": "別轉台",
+      "name_ja": "チャンネルはそのまま",
+      "name_ko": "채널 고정",
+      "wikiDescription": "For every second that you channel an ability, you gain a 50 – 200 (based on level) (+ 50% AD) (+ 25% AP) (+ 10% bonus health) shield. The shield quickly decays once you stop channeling.",
+      "wikiRarity": "silver"
     },
     {
       "augmentId": "ARAM_DontBlink",
@@ -3565,49 +3599,69 @@
       "description_ko": "귀환하여 대포 발사기에 탑승하세요. 발사기의 사거리, 이동 속도, 피해량이 대폭 증가했습니다."
     },
     {
+      "augmentId": "ItsGoTime",
       "slug": "its-go-time",
       "name": "It's Go Time",
+      "displayName": "It's Go Time",
       "rarity": "silver",
-      "icon": "https://arammayhem.com/augments/It_s_Go_Time_mayhem_augment.webp",
-      "name_zh_CN": "前进时间到",
-      "name_zh_TW": "該出手了",
-      "name_ja": "始まるぞ",
-      "name_ko": "출발할 시간",
-      "type": "ability",
-      "flags": {
-        "system_breaker": false,
-        "lifecycle": "removed"
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/genericabilityaugmenticon_silver.png",
+      "names": {
+        "en": "It's Go Time",
+        "zh_cn": "前进时间到",
+        "zh_tw": "該出手了",
+        "ja": "始まるぞ",
+        "ko": "출발할 시간"
       },
       "kit_tags": [
         "movement",
         "ability"
       ],
-      "wikiDescription": "Activating your chosen ability grants you Movement Speed for its duration.",
-      "availability": {
-        "status": "unverified_legacy"
-      }
-    },
-    {
-      "slug": "trusty-weapon",
-      "name": "Trusty Weapon",
-      "rarity": "silver",
-      "icon": "https://arammayhem.com/augments/Trusty_Weapon_mayhem_augment.webp",
-      "name_zh_CN": "可靠武器",
-      "name_zh_TW": "可靠武器",
-      "name_ja": "頼れる武器",
-      "name_ko": "믿음직한 무기",
-      "type": "ability",
       "flags": {
         "system_breaker": false,
-        "lifecycle": "removed"
+        "lifecycle": "active"
+      },
+      "type": "ability",
+      "availability": {
+        "status": "confirmed_live"
+      },
+      "name_zh_CN": "前进时间到",
+      "name_zh_TW": "該出手了",
+      "name_ja": "始まるぞ",
+      "name_ko": "출발할 시간",
+      "wikiDescription": "Upgrades one of your champion's abilities that has a duration-based effect, empowering the ability to grant 25% – 45% (based on level) bonus movement speed for the effect's duration.",
+      "wikiRarity": "silver"
+    },
+    {
+      "augmentId": "TrustyWeapon",
+      "slug": "trusty-weapon",
+      "name": "Trusty Weapon",
+      "displayName": "Trusty Weapon",
+      "rarity": "silver",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/genericabilityaugmenticon_silver.png",
+      "names": {
+        "en": "Trusty Weapon",
+        "zh_cn": "可靠武器",
+        "zh_tw": "可靠武器",
+        "ja": "頼れる武器",
+        "ko": "믿음직한 무기"
       },
       "kit_tags": [
         "ability"
       ],
-      "wikiDescription": "Striking enemy champions with your chosen ability forges a bond of Friendship. your chosen ability gains temporarily increased damage based on your level of Friendship.",
+      "flags": {
+        "system_breaker": false,
+        "lifecycle": "active"
+      },
+      "type": "ability",
       "availability": {
-        "status": "unverified_legacy"
-      }
+        "status": "confirmed_live"
+      },
+      "name_zh_CN": "可靠武器",
+      "name_zh_TW": "可靠武器",
+      "name_ja": "頼れる武器",
+      "name_ko": "믿음직한 무기",
+      "wikiDescription": "Upgrades one of your champion's abilities, empowering the ability to generate a Friendship stack for 6 seconds when it hits an enemy champion. For each Friendship stack you have, the ability deals 5% increased damage. This effect can stack up to a number of times.",
+      "wikiRarity": "silver"
     },
     {
       "augmentId": "ARAM_Minionmancer",
@@ -4307,27 +4361,37 @@
       "wikiRarity": "prismatic"
     },
     {
+      "augmentId": "WardingWeapon",
       "slug": "adaptive-ward",
       "name": "Adaptive Ward",
+      "displayName": "Adaptive Ward",
       "rarity": "silver",
-      "icon": "https://arammayhem.com/augments/Adaptive_Ward_mayhem_augment.webp",
-      "name_zh_CN": "自适应防护",
-      "name_zh_TW": "適性之護",
-      "name_ja": "アダプティブワード",
-      "name_ko": "적응형 와드",
-      "type": "ability",
-      "flags": {
-        "system_breaker": false,
-        "lifecycle": "removed"
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/genericabilityaugmenticon_silver.png",
+      "names": {
+        "en": "Adaptive Ward",
+        "zh_cn": "自适应防护",
+        "zh_tw": "適性之護",
+        "ja": "アダプティブワード",
+        "ko": "적응형 와드"
       },
       "kit_tags": [
         "tank",
         "ability"
       ],
-      "wikiDescription": "Striking an enemy champion with your chosen ability grants you the required number of Armor or Magic Resist based on their damage type for the required number of seconds. This effect can stack.",
+      "flags": {
+        "system_breaker": false,
+        "lifecycle": "active"
+      },
+      "type": "ability",
       "availability": {
-        "status": "unverified_legacy"
-      }
+        "status": "confirmed_live"
+      },
+      "name_zh_CN": "自适应防护",
+      "name_zh_TW": "適性之護",
+      "name_ja": "アダプティブワード",
+      "name_ko": "적응형 와드",
+      "wikiDescription": "Upgrades one of your champion's abilities, empowering the ability to grant you 7 – 12 (based on level) bonus armor or bonus magic resistance for 6 seconds when it hits an enemy champion (4 second cooldown). This effect can stack up to a number of times. The resistance type granted is based on the target's adaptive type: bonus armor for physical and bonus magic resistance for magic.",
+      "wikiRarity": "silver"
     },
     {
       "augmentId": "ARAM_Stats",
@@ -5582,27 +5646,37 @@
       "description_ko": "체력이 낮은 적에게 접근 시 이동 속도가 증가합니다."
     },
     {
+      "augmentId": "PinCushion",
       "slug": "porcupine",
       "name": "Porcupine",
+      "displayName": "Porcupine",
       "rarity": "gold",
-      "icon": "https://arammayhem.com/augments/Porcupine_mayhem_augment.webp",
-      "name_zh_CN": "豪猪",
-      "name_zh_TW": "豪豬",
-      "name_ja": "ヤマアラシ",
-      "name_ko": "고슴도치",
-      "type": "standalone",
-      "flags": {
-        "system_breaker": false,
-        "lifecycle": "removed"
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/pincushion_small.png",
+      "names": {
+        "en": "Porcupine",
+        "zh_cn": "豪猪",
+        "zh_tw": "豪豬",
+        "ja": "ヤマアラシ",
+        "ko": "고슴도치"
       },
       "kit_tags": [
         "dot",
         "cc"
       ],
-      "wikiDescription": "Taking damage from champions builds up a burst of needles that fly out of you, dealing damage and slowing nearby enemies.",
+      "flags": {
+        "system_breaker": false,
+        "lifecycle": "active"
+      },
+      "type": "standalone",
       "availability": {
-        "status": "unverified_legacy"
-      }
+        "status": "confirmed_live"
+      },
+      "name_zh_CN": "豪猪",
+      "name_zh_TW": "豪豬",
+      "name_ja": "ヤマアラシ",
+      "name_ko": "고슴도치",
+      "wikiDescription": "You build up a burst of needles from within you when taking damage from enemy champions, storing up to 400 – 3900 (based on level) pre-mitigation damage taken. After reaching the maximum damage stored, you consume the stored damage to burst the needles outward in a 400 radius, dealing 75 – 200 (based on level) (+ 125% bonus armor) (+ 125% bonus magic resistance) physical damage to enemies hit and slowing them by 30% for 2 seconds.",
+      "wikiRarity": "gold"
     },
     {
       "augmentId": "ARAM_StuckInHereWithMe",
@@ -6189,18 +6263,18 @@
       "description_ko": "{{SpellName}} 스킬을 사용할 때마다 주변 적을 공포에 빠뜨립니다."
     },
     {
+      "augmentId": "Overkill",
       "slug": "pin-cushion",
       "name": "Pin Cushion",
+      "displayName": "Pin Cushion",
       "rarity": "prismatic",
-      "icon": "https://arammayhem.com/augments/Pin_Cushion_mayhem_augment.webp",
-      "name_zh_CN": "针插垫",
-      "name_zh_TW": "豪豬",
-      "name_ja": "針山",
-      "name_ko": "바늘꽂이",
-      "type": "ability",
-      "flags": {
-        "system_breaker": false,
-        "lifecycle": "removed"
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/symphonyofwar_small.png",
+      "names": {
+        "en": "Pin Cushion",
+        "zh_cn": "针插垫",
+        "zh_tw": "針插",
+        "ja": "針山",
+        "ko": "바늘꽂이"
       },
       "kit_tags": [
         "attack",
@@ -6208,16 +6282,20 @@
         "on_hit",
         "movement"
       ],
-      "wikiDescription": "Attacks during your chosen ability apply Marks that explode at the end of its duration, dealing damage and granting Move Speed.",
-      "availability": {
-        "status": "unverified_legacy"
+      "flags": {
+        "system_breaker": false,
+        "lifecycle": "active"
       },
-      "recentChanges": {
-        "patch": "26.13",
-        "changes": [
-          "Damage per Nail: 20 - 30 ⇒ 20 - 60"
-        ]
-      }
+      "type": "ability",
+      "availability": {
+        "status": "confirmed_live"
+      },
+      "name_zh_CN": "针插垫",
+      "name_zh_TW": "針插",
+      "name_ja": "針山",
+      "name_ko": "바늘꽂이",
+      "wikiDescription": "Upgrades one of your champion's abilities that has a duration-based effect, empowering it to cause basic attacks during the ability's effect to apply Nail stacks against enemy champions. At the end of the ability's duration, or if you die, the stacks on all targets are consumed, dealing 20 – 60 (based on level) physical damage per Nail stack on the target. If this effect would deal lethal damage to the target, the stacks are consumed immediately. Additionally, once a target's stacks are consumed, you gain 10 bonus movement speed per consumed stack for 3 seconds.",
+      "wikiRarity": "prismatic"
     },
     {
       "augmentId": "PinballSnowball",
@@ -7842,27 +7920,37 @@
       "description_ko": "궤도형 레이저 소환사 주문을 얻습니다. 잠시 후 궤도형 레이저로 최대 체력의 @DamagetoChampions*100@%에 해당하는 고정 피해를 입히고, 추가로 @GroundDuration@초 동안 @TotalDamageOverTimeTooltip@의 마법 피해를 입힙니다."
     },
     {
+      "augmentId": "PatOnTheBack",
       "slug": "pat-on-the-back",
       "name": "Pat On The Back",
+      "displayName": "Pat On The Back",
       "rarity": "gold",
-      "icon": "https://arammayhem.com/augments/Pat_On_The_Back_mayhem_augment.webp",
-      "name_zh_CN": "轻拍背部",
-      "name_zh_TW": "拍拍鼓勵",
-      "name_ja": "よくやった",
-      "name_ko": "격려하기",
-      "type": "standalone",
-      "flags": {
-        "system_breaker": false,
-        "lifecycle": "removed"
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/patontheback_small.png",
+      "names": {
+        "en": "Pat On The Back",
+        "zh_cn": "轻拍背部",
+        "zh_tw": "拍拍鼓勵",
+        "ja": "よくやった",
+        "ko": "격려하기"
       },
       "kit_tags": [
         "heal_shield",
         "movement"
       ],
-      "wikiDescription": "Allies encourage you when you walk past, granting you a Shield and Movement Speed.",
+      "flags": {
+        "system_breaker": false,
+        "lifecycle": "removed"
+      },
+      "type": "standalone",
       "availability": {
         "status": "removed"
-      }
+      },
+      "name_zh_CN": "轻拍背部",
+      "name_zh_TW": "拍拍鼓勵",
+      "name_ja": "よくやった",
+      "name_ko": "격려하기",
+      "wikiDescription": "Whenever you are within 200 units of an allied champion, they pat you on the back, granting you a 50 – 150 (based on level) (+ 25% bonus movement speed) shield and 30% bonus movement speed for 3 seconds (9 second cooldown). Subsequent passes only refresh the duration of the effects.",
+      "wikiRarity": "gold"
     },
     {
       "augmentId": "ARAM_Perseverance",
@@ -7938,26 +8026,36 @@
       "description_ko": "시간에 따라 포로를 모읍니다. 적에게 피해를 입히면 모든 포로를 대상에게 발사해 각각 최대 체력 비례 고정 피해를 입힙니다. 포로가 5마리 있다면 대상을 잠시 뒤로 밀어냅니다."
     },
     {
+      "augmentId": "SpecializedEmpowerment",
       "slug": "pursuit-of-power",
       "name": "Pursuit of Power",
-      "rarity": "silver",
-      "icon": "https://arammayhem.com/augments/Pursuit_of_Power_mayhem_augment.webp",
-      "name_zh_CN": "威能之追求",
-      "name_zh_TW": "追求力量",
-      "name_ja": "力の追求",
-      "name_ko": "위력 추구",
-      "type": "ability",
-      "flags": {
-        "system_breaker": false,
-        "lifecycle": "removed"
+      "displayName": "Pursuit of Power",
+      "rarity": "gold",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/marksmage_small.png",
+      "names": {
+        "en": "Pursuit of Power",
+        "zh_cn": "威能之追求",
+        "zh_tw": "追求力量",
+        "ja": "力の追求",
+        "ko": "위력 추구"
       },
       "kit_tags": [
         "ability"
       ],
-      "wikiDescription": "QUEST: Hit enemy champions with your chosen ability the required number of times. REWARD: Permanently increase your chosen ability damage.",
+      "flags": {
+        "system_breaker": false,
+        "lifecycle": "removed"
+      },
+      "type": "ability",
       "availability": {
         "status": "removed"
-      }
+      },
+      "name_zh_CN": "威能之追求",
+      "name_zh_TW": "追求力量",
+      "name_ja": "力の追求",
+      "name_ko": "위력 추구",
+      "wikiDescription": "Quest: Hit an enemy champion with a specific ability 10 times (counts up to 1 hit per champion per cast instance). Reward: Upon completing your Quest, increase the damage of the ability by 30%.",
+      "wikiRarity": "gold"
     },
     {
       "augmentId": "ARAM_QuantumComputing",
@@ -8423,26 +8521,36 @@
       "name_ko": "질주하는 악마"
     },
     {
+      "augmentId": "SquishySlappyGrab",
       "slug": "squishy-slappy-grab",
       "name": "Squishy Slappy Grab",
+      "displayName": "Squishy Slappy Grab",
       "rarity": "prismatic",
-      "icon": "https://arammayhem.com/augments/Squishy_Slappy_Grab_mayhem_augment.webp",
-      "name_zh_CN": "软弹啪叽抓",
-      "name_zh_TW": "伸縮手掌黏黏樂",
-      "name_ja": "スクイッシースラッピーグラブ",
-      "name_ko": "말랑 찰싹 손",
-      "type": "standalone",
-      "flags": {
-        "system_breaker": false,
-        "lifecycle": "removed"
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/squishyslappygrab_small.png",
+      "names": {
+        "en": "Squishy Slappy Grab",
+        "zh_cn": "软弹啪叽抓",
+        "zh_tw": "伸縮手掌黏黏樂",
+        "ja": "スクイッシースラッピーグラブ",
+        "ko": "말랑 찰싹 손"
       },
       "kit_tags": [
         "cc"
       ],
-      "wikiDescription": "Occasionally send out squishy, slappy hands towards all nearby enemy champions, tethering them. Your next attack will pull in all tethered enemies.",
+      "flags": {
+        "system_breaker": false,
+        "lifecycle": "active"
+      },
+      "type": "standalone",
       "availability": {
-        "status": "unverified_legacy"
-      }
+        "status": "confirmed_live"
+      },
+      "name_zh_CN": "软弹啪叽抓",
+      "name_zh_TW": "伸縮手掌黏黏樂",
+      "name_ja": "スクイッシースラッピーグラブ",
+      "name_ko": "말랑 찰싹 손",
+      "wikiDescription": "When an enemy champion is within 450 units of you, after a 1.5-second delay, you send out Squishy Slappy Hands that latch onto all nearby enemy champions within 800 units, forming a tether between yourself and each target for 4 seconds (30 second cooldown). While the tethers persist (950 tether radius), your next basic attack is empowered to pull all tethered enemies toward you, dealing 50 – 150 (based on level) (+ 15% bonus health) magic damage to affected targets and stunning them for 0.25 seconds after the pull ends. Targets are pulled over 450 units, reduced to 350 for those farther away from you. Additionally, you gain a 50 – 200 (based on level) (+ 50% bonus armor) (+ 50% bonus magic resistance) shield for each pulled enemy, lasting for 2.5 seconds.",
+      "wikiRarity": "prismatic"
     },
     {
       "augmentId": "ARAM_TankItOrLeaveIt",
@@ -9731,6 +9839,186 @@
       "name_zh_TW": "升級：虛空之門",
       "name_ja": "アップグレード: ジ＝ロット・ポータル",
       "name_ko": "업그레이드: 즈롯 차원문"
+    },
+    {
+      "augmentId": "DoubleStrike",
+      "slug": "double-strike",
+      "name": "Double Strike",
+      "displayName": "Double Strike",
+      "rarity": "silver",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/adamant_small.png",
+      "names": {
+        "en": "Double Strike",
+        "zh_cn": "双重打击",
+        "zh_tw": "雙重打擊",
+        "ja": "ダブルストライク",
+        "ko": "2연속 공격"
+      },
+      "kit_tags": [],
+      "flags": {
+        "system_breaker": false,
+        "lifecycle": "active"
+      },
+      "type": "standalone",
+      "availability": {
+        "status": "confirmed_live"
+      },
+      "name_zh_CN": "双重打击",
+      "name_zh_TW": "雙重打擊",
+      "name_ja": "ダブルストライク",
+      "name_ko": "2연속 공격",
+      "wikiDescription": "Upgrades one of your champion's abilities that has an empowered basic attack effect, further enhancing the attack to apply on-hit effects to targets it hits a second time.",
+      "wikiRarity": "silver"
+    },
+    {
+      "augmentId": "KeepGoing",
+      "slug": "reload",
+      "name": "Reload",
+      "displayName": "Reload",
+      "rarity": "gold",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/lightningstrikes_small.png",
+      "names": {
+        "en": "Reload",
+        "zh_cn": "装填",
+        "zh_tw": "重新載入",
+        "ja": "リロード",
+        "ko": "재장전"
+      },
+      "kit_tags": [],
+      "flags": {
+        "system_breaker": false,
+        "lifecycle": "active"
+      },
+      "type": "standalone",
+      "availability": {
+        "status": "confirmed_live"
+      },
+      "name_zh_CN": "装填",
+      "name_zh_TW": "重新載入",
+      "name_ja": "リロード",
+      "name_ko": "재장전",
+      "wikiDescription": "Upgrades one of your champion's abilities that has a duration-based effect, causing basic attacks on-hit during the ability to reduce its remaining cooldown by 0.15 – 0.35 (based on level) seconds.",
+      "wikiRarity": "gold"
+    },
+    {
+      "augmentId": "Quest_UltraHydra",
+      "slug": "ultra-hydra",
+      "name": "Ultra Hydra",
+      "displayName": "Ultra Hydra",
+      "rarity": "prismatic",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/ultrahydra_small.png",
+      "names": {
+        "en": "Ultra Hydra",
+        "zh_cn": "终极九头蛇",
+        "zh_tw": "究極九頭蛇",
+        "ja": "ウルトラ ハイドラ",
+        "ko": "궁극의 히드라"
+      },
+      "kit_tags": [],
+      "flags": {
+        "system_breaker": false,
+        "lifecycle": "active"
+      },
+      "type": "standalone",
+      "availability": {
+        "status": "confirmed_live"
+      },
+      "name_zh_CN": "终极九头蛇",
+      "name_zh_TW": "究極九頭蛇",
+      "name_ja": "ウルトラ ハイドラ",
+      "name_ko": "궁극의 히드라",
+      "wikiDescription": "You can now purchase Tiamat, Profane Hydra, Ravenous Hydra, and Titanic Hydra in spite of the item limit imposed by Hydra. Purchasing a Legendary-tier Hydra item (excluding Stridebreaker) grants you a Tiamat for free. Quest: Obtain Profane Hydra, Ravenous Hydra, and Titanic Hydra. Reward: Upon completing your Quest, convert the items you obtained for the quest into Ultra Hydra. While you have Ultra Hydra, you will be imposed with Hydra's item limit. Hydra items cannot be sold while equipped with this augment.",
+      "wikiRarity": "prismatic"
+    },
+    {
+      "augmentId": "Upgrade_DeathDance",
+      "slug": "upgrade-deaths-dance",
+      "name": "Upgrade Death's Dance",
+      "displayName": "Upgrade Death's Dance",
+      "rarity": "silver",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/upgradedeathdance_small.png",
+      "names": {
+        "en": "Upgrade Death's Dance",
+        "zh_cn": "升级：死亡之舞",
+        "zh_tw": "升級死亡之舞",
+        "ja": "デスダンス アップグレード",
+        "ko": "죽음의 무도 업그레이드"
+      },
+      "kit_tags": [],
+      "flags": {
+        "system_breaker": false,
+        "lifecycle": "active"
+      },
+      "type": "standalone",
+      "availability": {
+        "status": "confirmed_live"
+      },
+      "name_zh_CN": "升级：死亡之舞",
+      "name_zh_TW": "升級死亡之舞",
+      "name_ja": "デスダンス アップグレード",
+      "name_ko": "죽음의 무도 업그레이드",
+      "wikiDescription": "Upgrades Death's Dance, empowering Ignore Pain with an increased damage reduction of ( 40% / 15%) and Defy with an increased heal AD ratio of 125% bonus AD. Defy's healing is also granted instantly upon the passive effect being triggered rather than over 2 seconds. Additionally, gain 250.",
+      "wikiRarity": "silver"
+    },
+    {
+      "augmentId": "Upgrade_Ravenous",
+      "slug": "upgrade-ravenous-hydra",
+      "name": "Upgrade Ravenous Hydra",
+      "displayName": "Upgrade Ravenous Hydra",
+      "rarity": "gold",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/upgradesheen_small.png",
+      "names": {
+        "en": "Upgrade Ravenous Hydra",
+        "zh_cn": "升级：贪欲九头蛇",
+        "zh_tw": "升級狂怒九頭蛇",
+        "ja": "ラヴァナス ハイドラ アップグレード",
+        "ko": "굶주린 히드라 업그레이드"
+      },
+      "kit_tags": [],
+      "flags": {
+        "system_breaker": false,
+        "lifecycle": "active"
+      },
+      "type": "standalone",
+      "availability": {
+        "status": "confirmed_live"
+      },
+      "name_zh_CN": "升级：贪欲九头蛇",
+      "name_zh_TW": "升級狂怒九頭蛇",
+      "name_ja": "ラヴァナス ハイドラ アップグレード",
+      "name_ko": "굶주린 히드라 업그레이드",
+      "wikiDescription": "Upgrades Ravenous Hydra, increasing its life steal stat to 20% and empowering Cleave to trigger its effect on ability hits against enemies (1 second cooldown per ability). Additionally, gain 500.",
+      "wikiRarity": "gold"
+    },
+    {
+      "augmentId": "Upgrade_SunderedSky",
+      "slug": "upgrade-sundered-sky",
+      "name": "Upgrade Sundered Sky",
+      "displayName": "Upgrade Sundered Sky",
+      "rarity": "gold",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/upgradeie_small.png",
+      "names": {
+        "en": "Upgrade Sundered Sky",
+        "zh_cn": "升级：焚天",
+        "zh_tw": "升級突破天際",
+        "ja": "サンダード スカイ アップグレード",
+        "ko": "갈라진 하늘 업그레이드"
+      },
+      "kit_tags": [],
+      "flags": {
+        "system_breaker": false,
+        "lifecycle": "active"
+      },
+      "type": "standalone",
+      "availability": {
+        "status": "confirmed_live"
+      },
+      "name_zh_CN": "升级：焚天",
+      "name_zh_TW": "升級突破天際",
+      "name_ja": "サンダード スカイ アップグレード",
+      "name_ko": "갈라진 하늘 업그레이드",
+      "wikiDescription": "Upgrades Sundered Sky, empowering Lightshield Strike with an increased heal health ratio of 9% of your missing health and a reduced cooldown of 5 seconds. Additionally, gain 500.",
+      "wikiRarity": "gold"
     }
   ]
 }

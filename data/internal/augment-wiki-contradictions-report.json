@@ -4,179 +4,11 @@
   "source": "lol_wiki",
   "sourceUrl": "https://wiki.leagueoflegends.com/en-us/ARAM:_Mayhem/Augments",
   "counts": {
-    "existence": 75,
+    "existence": 54,
     "rarity": 2,
-    "availability": 12
+    "availability": 14
   },
   "existence": [
-    {
-      "kind": "wiki_only",
-      "source": "lol_wiki",
-      "sourceKey": "Adaptive Ward",
-      "name": "Adaptive Ward",
-      "wikiRarity": "silver",
-      "status": "unmatched"
-    },
-    {
-      "kind": "wiki_only",
-      "source": "lol_wiki",
-      "sourceKey": "Don't Change the Channel",
-      "name": "Don't Change the Channel",
-      "wikiRarity": "silver",
-      "status": "unmatched"
-    },
-    {
-      "kind": "wiki_only",
-      "source": "lol_wiki",
-      "sourceKey": "Double Strike",
-      "name": "Double Strike",
-      "wikiRarity": "silver",
-      "status": "unmatched"
-    },
-    {
-      "kind": "wiki_only",
-      "source": "lol_wiki",
-      "sourceKey": "Forged By The Master",
-      "name": "Forged By The Master",
-      "wikiRarity": "silver",
-      "status": "unmatched"
-    },
-    {
-      "kind": "wiki_only",
-      "source": "lol_wiki",
-      "sourceKey": "From Downtown",
-      "name": "From Downtown",
-      "wikiRarity": "gold",
-      "status": "unmatched"
-    },
-    {
-      "kind": "wiki_only",
-      "source": "lol_wiki",
-      "sourceKey": "It's Go Time",
-      "name": "It's Go Time",
-      "wikiRarity": "silver",
-      "status": "unmatched"
-    },
-    {
-      "kind": "wiki_only",
-      "source": "lol_wiki",
-      "sourceKey": "Pat On The Back",
-      "name": "Pat On The Back",
-      "wikiRarity": "gold",
-      "status": "unmatched"
-    },
-    {
-      "kind": "wiki_only",
-      "source": "lol_wiki",
-      "sourceKey": "Pin Cushion",
-      "name": "Pin Cushion",
-      "wikiRarity": "prismatic",
-      "status": "unmatched"
-    },
-    {
-      "kind": "wiki_only",
-      "source": "lol_wiki",
-      "sourceKey": "Porcupine",
-      "name": "Porcupine",
-      "wikiRarity": "gold",
-      "status": "unmatched"
-    },
-    {
-      "kind": "wiki_only",
-      "source": "lol_wiki",
-      "sourceKey": "Pursuit of Haste",
-      "name": "Pursuit of Haste",
-      "wikiRarity": "gold",
-      "status": "unmatched"
-    },
-    {
-      "kind": "wiki_only",
-      "source": "lol_wiki",
-      "sourceKey": "Pursuit of Power",
-      "name": "Pursuit of Power",
-      "wikiRarity": "gold",
-      "status": "unmatched"
-    },
-    {
-      "kind": "wiki_only",
-      "source": "lol_wiki",
-      "sourceKey": "Reload",
-      "name": "Reload",
-      "wikiRarity": "gold",
-      "status": "unmatched"
-    },
-    {
-      "kind": "wiki_only",
-      "source": "lol_wiki",
-      "sourceKey": "Siphon",
-      "name": "Siphon",
-      "wikiRarity": "silver",
-      "status": "unmatched"
-    },
-    {
-      "kind": "wiki_only",
-      "source": "lol_wiki",
-      "sourceKey": "Squishy Slappy Grab",
-      "name": "Squishy Slappy Grab",
-      "wikiRarity": "prismatic",
-      "status": "unmatched"
-    },
-    {
-      "kind": "wiki_only",
-      "source": "lol_wiki",
-      "sourceKey": "Terrain'd",
-      "name": "Terrain'd",
-      "wikiRarity": "gold",
-      "status": "unmatched"
-    },
-    {
-      "kind": "wiki_only",
-      "source": "lol_wiki",
-      "sourceKey": "Trusty Weapon",
-      "name": "Trusty Weapon",
-      "wikiRarity": "silver",
-      "status": "unmatched"
-    },
-    {
-      "kind": "wiki_only",
-      "source": "lol_wiki",
-      "sourceKey": "Ultra Hydra",
-      "name": "Ultra Hydra",
-      "wikiRarity": "prismatic",
-      "status": "unmatched"
-    },
-    {
-      "kind": "wiki_only",
-      "source": "lol_wiki",
-      "sourceKey": "Upgrade Death's Dance",
-      "name": "Upgrade Death's Dance",
-      "wikiRarity": "silver",
-      "status": "unmatched"
-    },
-    {
-      "kind": "wiki_only",
-      "source": "lol_wiki",
-      "sourceKey": "Upgrade Ravenous Hydra",
-      "name": "Upgrade Ravenous Hydra",
-      "wikiRarity": "gold",
-      "status": "unmatched"
-    },
-    {
-      "kind": "wiki_only",
-      "source": "lol_wiki",
-      "sourceKey": "Upgrade Sundered Sky",
-      "name": "Upgrade Sundered Sky",
-      "wikiRarity": "gold",
-      "status": "unmatched"
-    },
-    {
-      "kind": "wiki_only",
-      "source": "lol_wiki",
-      "sourceKey": "Warlock Juicebox",
-      "name": "Warlock Juicebox",
-      "wikiRarity": "gold",
-      "status": "unmatched"
-    },
     {
       "kind": "cdragon_only",
       "source": "cdragon",
@@ -597,6 +429,16 @@
     },
     {
       "source": "lol_wiki",
+      "augmentId": "DoubleStrike",
+      "name": "Double Strike",
+      "signal": "wiki_availability_note_with_cdragon_registry_presence",
+      "wikiAvailabilityNotes": [
+        "This augment exists in the internal augment data but appears to be disabled."
+      ],
+      "note": "Registry presence is definition only; Step 4 records wiki evidence and does not resolve availability."
+    },
+    {
+      "source": "lol_wiki",
       "augmentId": "ARAM_DrawYourSword",
       "name": "Draw Your Sword",
       "signal": "wiki_availability_note_with_cdragon_registry_presence",
@@ -654,6 +496,16 @@
       "signal": "wiki_availability_note_with_cdragon_registry_presence",
       "wikiAvailabilityNotes": [
         "This augment is currently disabled."
+      ],
+      "note": "Registry presence is definition only; Step 4 records wiki evidence and does not resolve availability."
+    },
+    {
+      "source": "lol_wiki",
+      "augmentId": "KeepGoing",
+      "name": "Reload",
+      "signal": "wiki_availability_note_with_cdragon_registry_presence",
+      "wikiAvailabilityNotes": [
+        "This augment exists in the internal augment data but appears to be disabled."
       ],
       "note": "Registry presence is definition only; Step 4 records wiki evidence and does not resolve availability."
     },
