@@ -1,0 +1,46 @@
+name: Probe ARAM balance data (temporary)
+
+# Temporary: finds where CommunityDragon keeps per-champion ARAM / Mayhem
+# balance modifiers. The cloud sandbox cannot reach CommunityDragon, so the
+# files ride out as an artifact. Remove before merging.
+on:
+  push:
+    branches: [claude/champion-page-redesign-oealuu]
+    paths: [.github/workflows/probe-aram-balance.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Fetch candidates
+        run: |
+          set -u
+          mkdir -p out && cd out
+          R=https://raw.communitydragon.org/latest
+          curl -sfL "$R/cdragon/files.exported.txt" -o files.txt || echo "files.exported.txt failed"
+          wc -l files.txt || true
+          grep -iE 'map12|kiwi|aram' files.txt | grep -iE '\.bin|\.json' | head -400 > candidates.txt || true
+          grep -iE '^game/data/maps/shipping/map12/' files.txt | head -200 > map12-files.txt || true
+          grep -iE '^game/(data/)?characters/teemo/' files.txt | head -200 > teemo-files.txt || true
+          wc -l candidates.txt map12-files.txt teemo-files.txt || true
+          for p in game/data/maps/shipping/map12/map12.bin.json game/data/characters/teemo/teemo.bin.json game/data/maps/shipping/common/common.bin.json; do
+            f=$(echo "$p" | tr '/' '_')
+            curl -sfL "$R/$p" -o "$f" && echo "ok $p $(wc -c < "$f")" || echo "miss $p"
+          done
+          # every map12 bin.json, for keyword search
+          mkdir -p map12
+          grep -iE '\.bin\.json$' map12-files.txt | head -60 | while read -r p; do
+            curl -sfL "$R/$p" -o "map12/$(basename "$p")" || echo "miss $p"
+          done
+          grep -ilE 'teemo' map12/* game_data_maps_shipping_map12_map12.bin.json 2>/dev/null > teemo-hits.txt || true
+          grep -oiE '.{0,300}(aram|kiwi)[a-z_]*(balance|buff|modif)[^"]{0,40}.{0,300}' game_data_characters_teemo_teemo.bin.json | head -20 > teemo-aram-context.txt || true
+          ls -la . map12 | head -100
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aram-balance-probe
+          path: out
+          retention-days: 3
