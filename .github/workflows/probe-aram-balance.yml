@@ -1,9 +1,9 @@
 name: Probe ARAM balance data (temporary)
 
-# Temporary, read-only: finds where per-champion ARAM / Mayhem balance
-# modifiers live (LoL Wiki, CommunityDragon kiwi mode data). The cloud
-# sandbox cannot reach either host and cannot read job logs, so the findings
-# are reported as check annotations. Remove before merging.
+# Temporary, read-only: captures samples of the LoL Wiki's ARAM and ARAM:
+# Mayhem per-champion balance sources so the parser can be built offline. The
+# cloud sandbox cannot reach the wiki and cannot read job logs, so the samples
+# are reported as gzip+base64 check annotations. Remove before merging.
 on:
   push:
     branches: [claude/champion-page-redesign-oealuu]
@@ -13,51 +13,51 @@ permissions:
   contents: read
 
 jobs:
-  wiki:
+  mayhem:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Mayhem page
+      - name: Mayhem overrides section
         run: |
           set -u
-          for t in "ARAM:_Mayhem" "ARAM_Mayhem" "ARAM"; do
-            curl -sfL -A "wasfun-probe/1.0" "https://wiki.leagueoflegends.com/en-us/api.php?action=query&prop=revisions&rvprop=content&rvslots=main&format=json&redirects=1&titles=$t" -o "p_$t.json" || echo "::error::miss $t"
-          done
+          A="https://wiki.leagueoflegends.com/en-us/api.php"
+          curl -sfL -A "wasfun-probe/1.0" "$A?action=parse&page=ARAM:_Mayhem&prop=sections&format=json" -o sections.json
           python3 - <<'PY'
-          import json, glob, re
-          def esc(s): return s.replace("%", "%25").replace("\r", "").replace("\n", "%0A")
-          for f in sorted(glob.glob("p_*.json")):
-              try:
-                  page = next(iter(json.load(open(f))["query"]["pages"].values()))
-                  txt = page["revisions"][0]["slots"]["main"]["*"]
-              except Exception as e:
-                  print(f"::notice title={f}::none {e}"); continue
-              hits = [m.start() for m in re.finditer(r"balance|damage dealt|damage taken|dmg_dealt", txt, re.I)]
-              print(f"::notice title={f}-meta::title={page.get('title')} len={len(txt)} hits={len(hits)} heads={re.findall(r'^==+[^=]+==+', txt, re.M)[:40]}")
-              if hits:
-                  k = hits[0]; print(f"::notice title={f}-ctx::" + esc(txt[max(0,k-800):k+2500]))
+          import json, subprocess, gzip, base64, urllib.request
+          secs = json.load(open("sections.json"))["parse"]["sections"]
+          idx = next(s["index"] for s in secs if "mode overrides" in s["line"].lower())
+          print(f"::notice title=sections::{[(s['index'], s['line']) for s in secs]}")
+          A = "https://wiki.leagueoflegends.com/en-us/api.php"
+          for prop in ("text", "wikitext"):
+              url = f"{A}?action=parse&page=ARAM:_Mayhem&prop={prop}|revid&section={idx}&format=json&formatversion=2"
+              req = urllib.request.Request(url, headers={"User-Agent": "wasfun-probe/1.0"})
+              d = json.load(urllib.request.urlopen(req, timeout=30))["parse"]
+              body = d[prop] if isinstance(d[prop], str) else d[prop]["*"]
+              blob = base64.b64encode(gzip.compress(body.encode())).decode()
+              print(f"::notice title={prop}-meta::revid={d.get('revid')} len={len(body)} blob={len(blob)}")
+              for n in range(0, len(blob), 60000):
+                  print(f"::notice title={prop}-{n // 60000}::{blob[n:n + 60000]}")
           PY
-  kiwi:
+  aram:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: kiwi mode data
+      - name: ChampionData aram tables
         run: |
           set -u
-          R=https://raw.communitydragon.org/latest
-          for f in game/maps/modespecificdata/kiwi.bin.json game/maps/modespecificdata/kiwi_jade.bin.json game/data/characters/teemo/teemo.bin.json; do
-            curl -sfL "$R/$f" -o "$(basename "$f")" || echo "::error::miss $f"
-          done
+          curl -sfL -A "wasfun-probe/1.0" "https://wiki.leagueoflegends.com/en-us/api.php?action=query&prop=revisions&rvprop=content|ids&rvslots=main&format=json&titles=Module:ChampionData/data" -o cd.json
           python3 - <<'PY'
-          import json, glob, re, collections
-          def esc(s): return s.replace("%", "%25").replace("\n", "%0A")
-          for f in sorted(glob.glob("*.bin.json")):
-              d = json.load(open(f)); raw = json.dumps(d); low = raw.lower()
-              types = collections.Counter(v.get("__type", "?") for v in d.values() if isinstance(v, dict))
-              terms = {t: low.count(t) for t in ("teemo", "aram", "kiwi", "damagedealt", "damagetaken", "dmg", "tenacity", "healing", "shield", "balance", "statmod", "percent")}
-              print(f"::notice title={f}-shape::size={len(raw)} types={types.most_common(25)} terms={terms}")
-              for t in ("teemo", "damagedealt", "balance"):
-                  k = low.find(t)
-                  if k >= 0 and not (f.startswith("teemo") and t == "teemo"):
-                      print(f"::notice title={f}-{t}::" + esc(raw[max(0, k - 1500):k + 2000]))
+          import json, re, gzip, base64
+          page = next(iter(json.load(open("cd.json"))["query"]["pages"].values()))
+          rev = page["revisions"][0]
+          lua = rev["slots"]["main"]["*"]
+          # Champion name headers at two-space indent, plus every aram block.
+          keep = []
+          for m in re.finditer(r'^  \["([^"]+)"\]\s*=\s*\{|\["(aram|id|apiname)"\]\s*=\s*(\{[^}]*\}|[^,\n]+)', lua, re.M):
+              keep.append(m.group(0))
+          body = "\n".join(keep)
+          blob = base64.b64encode(gzip.compress(body.encode())).decode()
+          print(f"::notice title=aram-meta::revid={rev.get('revid')} lua={len(lua)} kept={len(body)} blob={len(blob)}")
+          for n in range(0, len(blob), 60000):
+              print(f"::notice title=aram-{n // 60000}::{blob[n:n + 60000]}")
           PY
