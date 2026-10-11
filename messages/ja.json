@@ -450,7 +450,21 @@
     "catTrinket": "トリンケット",
     "catJungle": "ジャングル",
     "catLane": "レーン",
-    "buildRateNote": "枠の色は、全チャンピオンの主要ビルドでそのアイテムが使われる頻度を示します（人気度であり、強さではありません）。"
+    "buildRateNote": "枠の色は、全チャンピオンの主要ビルドでそのアイテムが使われる頻度を示します（人気度であり、強さではありません）。",
+    "kicker": "ARAMメイヘム ショップ · {count}アイテム",
+    "tabMayhem": "メイヘム調整",
+    "tabComponents": "素材",
+    "tabConsumables": "消耗品",
+    "sort": "並び替え",
+    "sortRate": "採用率",
+    "sortName": "名前",
+    "statFilter": "ステータスで絞り込み",
+    "statAll": "すべて",
+    "colItem": "アイテム",
+    "colRateShort": "採用",
+    "noBuildRate": "主要ビルドの記録になし",
+    "standardCost": "通常価格 {cost}",
+    "rateWithin": "{cls}内の順位"
   },
   "patchNotes": {
     "title": "パッチノート",
@@ -1556,5 +1570,82 @@
     "billingUnpaid": "支払いが完了せず、メンバーシップは停止中です。「請求を管理」でカードを更新してください。",
     "billingIncomplete": "チェックアウトがまだ完了していません。",
     "billingTrialEnds": "{date}まで無料トライアル（更新されません）"
+  },
+  "champDetail": {
+    "passive": "パッシブ",
+    "rank": "ランク",
+    "seconds": "{value}秒",
+    "ladder": {
+      "damage": "ダメージ",
+      "cost": "コスト",
+      "cooldown": "CD",
+      "range": "射程"
+    },
+    "ratio": {
+      "ap": "魔力の{value}%",
+      "bonusAd": "増加攻撃力の{value}%",
+      "totalAd": "攻撃力の{value}%",
+      "health": "体力の{value}%"
+    },
+    "damageType": {
+      "magic": "魔法ダメージ",
+      "physical": "物理ダメージ",
+      "true": "確定ダメージ"
+    },
+    "cc": {
+      "slow": "スロウ",
+      "stun": "スタン",
+      "immobilize": "移動不能",
+      "knockup": "ノックアップ",
+      "root": "スネア",
+      "ground": "グラウンド",
+      "fear": "フィアー",
+      "charm": "チャーム",
+      "suppress": "サプレッション",
+      "taunt": "タウント",
+      "silence": "サイレンス"
+    },
+    "flag": {
+      "aoe": "範囲",
+      "dash": "ダッシュ",
+      "heal": "回復",
+      "shield": "シールド"
+    },
+    "passiveScales": "スキルランクではなくチャンピオンレベルで成長します。",
+    "abilitySource": "スキルの数値はRiotのゲームデータ（CommunityDragon経由）で、スキルランク別、アイテムやオーグメントを含みません。",
+    "scalingTitle": "レベル1〜18",
+    "scalingLead": "レベルを選ぶと、そのレベルでの{name}のステータスと、同じレベルの全{count}体の中での順位を表示します。",
+    "scalingLevel": "レベル",
+    "scalingLevelValue": "レベル{level}",
+    "scalingRank": "{count}体中{rank}位",
+    "scalingPerLevel": "レベルごとに+{value}",
+    "scalingFlat": "成長なし",
+    "scalingNote": "基本ステータスのみをRiotのレベル成長式で計算：アイテム、ルーン、オーグメント、上記のメイヘムのバランス調整は含みません。攻撃速度の成長は基本攻撃速度に適用しています。",
+    "kinTitle": "同じキット、同じオーグメント",
+    "kinLead": "{name}とキットタグの大半が共通するチャンピオンです。同じオーグメントが合います。",
+    "kinShared": "共通のキットタグ",
+    "kinExtra": "他に {tags}",
+    "balance": {
+      "title": "メイヘムのバランス調整",
+      "lead": "ARAMメイヘムでRiotがチャンピオンごとに適用している調整で、毎試合有効です。下の基本ステータスとスキル数値は調整前です。",
+      "none": "{name}にはメイヘムのバランス調整がなく、通常と同じ数値です。",
+      "aram": "ARAM {value}",
+      "abilityChanges": "スキルの調整",
+      "abilityTag": "メイヘムでの調整",
+      "general": "キット全体",
+      "rules": "与ダメージは通常攻撃、スキル、アイテム、オーグメントに、被ダメージは通常攻撃、スキル、サモナースペルに適用されます。",
+      "source": "出典：League of Legends Wiki（ARAMの表とARAM: Mayhemのモード上書き）、CC BY-SA。Riotがサーバー側で適用するためゲームファイルにはありません。",
+      "key": {
+        "dmg_dealt": "与ダメージ",
+        "dmg_taken": "被ダメージ",
+        "healing": "回復",
+        "shielding": "シールド",
+        "tenacity": "行動妨害耐性",
+        "ability_haste": "スキルヘイスト",
+        "total_as": "攻撃速度",
+        "energyregen_mod": "気力回復"
+      },
+      "englishNote": "スキル調整の説明は英語です。"
+    }
   }
 }

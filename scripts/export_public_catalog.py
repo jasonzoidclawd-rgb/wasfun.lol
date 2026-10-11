@@ -195,6 +195,10 @@ def export_public_catalog(
 ) -> None:
     for filename in COPY_FILES:
         copy_json(internal_dir / filename, public_dir / filename)
+    # Per-champion ARAM / Mayhem balance: game balance from the LoL Wiki, not a
+    # statistic. Its optional lane may not have produced a file yet.
+    if (internal_dir / "champion-mode-balance.json").exists():
+        copy_json(internal_dir / "champion-mode-balance.json", public_dir / "champion-mode-balance.json")
 
     forbidden_telemetry = {
         "win_rate",

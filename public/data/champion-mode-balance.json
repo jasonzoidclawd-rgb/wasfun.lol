@@ -1,0 +1,2142 @@
+{
+  "schema": 1,
+  "fetched_at": "2026-10-11T02:31:00Z",
+  "source": {
+    "name": "League of Legends Wiki",
+    "license": "CC BY-SA 3.0",
+    "aram": {
+      "title": "Module:ChampionData/data",
+      "revision": 4078215
+    },
+    "mayhem": {
+      "title": "ARAM: Mayhem",
+      "section": "List of mode overrides",
+      "revision": 4078384
+    }
+  },
+  "champions": {
+    "aatrox": {
+      "aram": {
+        "dmg_dealt": 1.05
+      },
+      "mayhem": {
+        "dmg_dealt": 1.05
+      },
+      "overridden": [],
+      "abilities": []
+    },
+    "ahri": {
+      "aram": {
+        "healing": 0.9
+      },
+      "mayhem": {
+        "healing": 1.0
+      },
+      "overridden": [
+        "healing"
+      ],
+      "abilities": []
+    },
+    "akali": {
+      "aram": {
+        "dmg_taken": 0.95,
+        "energyregen_mod": 1.2,
+        "tenacity": 1.2
+      },
+      "mayhem": {
+        "dmg_taken": 0.95,
+        "energyregen_mod": 1.2,
+        "tenacity": 1.2
+      },
+      "overridden": [],
+      "abilities": []
+    },
+    "akshan": {
+      "aram": {
+        "dmg_dealt": 1.05,
+        "dmg_taken": 0.95
+      },
+      "mayhem": {
+        "dmg_dealt": 1.0,
+        "dmg_taken": 1.0
+      },
+      "overridden": [
+        "dmg_dealt",
+        "dmg_taken"
+      ],
+      "abilities": []
+    },
+    "alistar": {
+      "aram": {
+        "dmg_dealt": 0.95,
+        "dmg_taken": 1.05,
+        "healing": 0.8
+      },
+      "mayhem": {
+        "dmg_dealt": 1.0,
+        "dmg_taken": 1.05,
+        "healing": 1.0
+      },
+      "overridden": [
+        "dmg_dealt",
+        "healing"
+      ],
+      "abilities": []
+    },
+    "ambessa": {
+      "aram": {
+        "dmg_taken": 1.05
+      },
+      "mayhem": {
+        "dmg_taken": 1.0
+      },
+      "overridden": [
+        "dmg_taken"
+      ],
+      "abilities": []
+    },
+    "anivia": {
+      "aram": {
+        "dmg_dealt": 1.05
+      },
+      "mayhem": {
+        "dmg_dealt": 1.05
+      },
+      "overridden": [],
+      "abilities": []
+    },
+    "annie": {
+      "aram": {
+        "dmg_dealt": 0.95,
+        "dmg_taken": 1.05,
+        "shielding": 0.9
+      },
+      "mayhem": {
+        "dmg_dealt": 0.95,
+        "dmg_taken": 1.0,
+        "shielding": 1.0
+      },
+      "overridden": [
+        "dmg_taken",
+        "shielding"
+      ],
+      "abilities": []
+    },
+    "ashe": {
+      "aram": {
+        "dmg_dealt": 1.05
+      },
+      "mayhem": {
+        "dmg_dealt": 1.0
+      },
+      "overridden": [
+        "dmg_dealt"
+      ],
+      "abilities": []
+    },
+    "aurora": {
+      "aram": {
+        "ability_haste": 10.0
+      },
+      "mayhem": {
+        "ability_haste": 10.0
+      },
+      "overridden": [],
+      "abilities": []
+    },
+    "azir": {
+      "aram": {
+        "dmg_taken": 0.95,
+        "total_as": 1.025,
+        "ability_haste": 20.0
+      },
+      "mayhem": {
+        "dmg_taken": 0.95,
+        "total_as": 1.025,
+        "ability_haste": 20.0
+      },
+      "overridden": [],
+      "abilities": []
+    },
+    "bard": {
+      "aram": {
+        "dmg_dealt": 1.15,
+        "dmg_taken": 0.85,
+        "healing": 1.2
+      },
+      "mayhem": {
+        "dmg_dealt": 1.15,
+        "dmg_taken": 0.85,
+        "healing": 1.2
+      },
+      "overridden": [],
+      "abilities": [
+        {
+          "ref": "I",
+          "changes": [
+            {
+              "text": "Meep attack AP ratio changed to 67% AP.",
+              "depth": 1
+            },
+            {
+              "text": "Base Meep recharge time changed to 5 seconds.",
+              "depth": 1
+            },
+            {
+              "text": "Meep attack bonus damage per 3 Chimes changed to 10.",
+              "depth": 1
+            }
+          ]
+        },
+        {
+          "ref": "W",
+          "changes": [
+            {
+              "text": "Base bonus movement speed changed to 25–35%.",
+              "depth": 1
+            },
+            {
+              "text": "Bonus movement speed AP ratio changed to 7.5% per 100 AP.",
+              "depth": 1
+            },
+            {
+              "text": "Recharge changed to 8 seconds.",
+              "depth": 1
+            }
+          ]
+        }
+      ]
+    },
+    "brand": {
+      "aram": {
+        "dmg_dealt": 0.95,
+        "dmg_taken": 1.1,
+        "ability_haste": -10.0
+      },
+      "mayhem": {
+        "dmg_dealt": 0.95,
+        "dmg_taken": 1.1,
+        "ability_haste": -10.0
+      },
+      "overridden": [],
+      "abilities": []
+    },
+    "briar": {
+      "aram": {
+        "dmg_dealt": 1.05,
+        "healing": 1.1
+      },
+      "mayhem": {
+        "dmg_dealt": 1.05,
+        "healing": 1.1
+      },
+      "overridden": [],
+      "abilities": []
+    },
+    "camille": {
+      "aram": {
+        "dmg_dealt": 1.05,
+        "dmg_taken": 0.95,
+        "healing": 1.2,
+        "shielding": 1.1,
+        "ability_haste": 10.0
+      },
+      "mayhem": {
+        "dmg_dealt": 1.05,
+        "dmg_taken": 0.95,
+        "healing": 1.2,
+        "shielding": 1.1,
+        "ability_haste": 10.0
+      },
+      "overridden": [],
+      "abilities": []
+    },
+    "chogath": {
+      "aram": {
+        "dmg_taken": 1.1
+      },
+      "mayhem": {
+        "dmg_taken": 0.95
+      },
+      "overridden": [
+        "dmg_taken"
+      ],
+      "abilities": []
+    },
+    "corki": {
+      "aram": {
+        "dmg_taken": 0.9,
+        "ability_haste": -20.0
+      },
+      "mayhem": {
+        "dmg_taken": 0.95,
+        "ability_haste": -20.0
+      },
+      "overridden": [
+        "dmg_taken"
+      ],
+      "abilities": []
+    },
+    "darius": {
+      "aram": {
+        "dmg_dealt": 1.05
+      },
+      "mayhem": {
+        "dmg_dealt": 1.05
+      },
+      "overridden": [],
+      "abilities": []
+    },
+    "draven": {
+      "aram": {
+        "dmg_dealt": 1.05,
+        "dmg_taken": 0.95
+      },
+      "mayhem": {
+        "dmg_dealt": 1.05,
+        "dmg_taken": 0.95
+      },
+      "overridden": [],
+      "abilities": []
+    },
+    "drmundo": {
+      "aram": {
+        "dmg_dealt": 0.9,
+        "dmg_taken": 1.05,
+        "healing": 0.9
+      },
+      "mayhem": {
+        "dmg_dealt": 0.9,
+        "dmg_taken": 1.05,
+        "healing": 0.9
+      },
+      "overridden": [],
+      "abilities": []
+    },
+    "ekko": {
+      "aram": {
+        "dmg_dealt": 1.1,
+        "tenacity": 1.2
+      },
+      "mayhem": {
+        "dmg_dealt": 1.05,
+        "tenacity": 1.2
+      },
+      "overridden": [
+        "dmg_dealt"
+      ],
+      "abilities": []
+    },
+    "elise": {
+      "aram": {
+        "dmg_dealt": 1.05,
+        "dmg_taken": 0.9,
+        "tenacity": 1.1
+      },
+      "mayhem": {
+        "dmg_dealt": 1.05,
+        "dmg_taken": 0.9,
+        "tenacity": 1.1
+      },
+      "overridden": [],
+      "abilities": []
+    },
+    "evelynn": {
+      "aram": {
+        "dmg_dealt": 1.1,
+        "dmg_taken": 0.9,
+        "tenacity": 1.2
+      },
+      "mayhem": {
+        "dmg_dealt": 1.1,
+        "dmg_taken": 0.9,
+        "tenacity": 1.2
+      },
+      "overridden": [],
+      "abilities": []
+    },
+    "fiddlesticks": {
+      "aram": {
+        "dmg_dealt": 0.95,
+        "dmg_taken": 1.05
+      },
+      "mayhem": {
+        "dmg_dealt": 1.0,
+        "dmg_taken": 1.0
+      },
+      "overridden": [
+        "dmg_dealt",
+        "dmg_taken"
+      ],
+      "abilities": []
+    },
+    "fiora": {
+      "aram": {
+        "dmg_taken": 0.95
+      },
+      "mayhem": {
+        "dmg_taken": 0.95
+      },
+      "overridden": [],
+      "abilities": []
+    },
+    "fizz": {
+      "aram": {
+        "dmg_dealt": 1.05,
+        "dmg_taken": 0.95,
+        "tenacity": 1.1
+      },
+      "mayhem": {
+        "dmg_dealt": 1.0,
+        "dmg_taken": 1.0,
+        "tenacity": 1.0
+      },
+      "overridden": [
+        "dmg_dealt",
+        "dmg_taken",
+        "tenacity"
+      ],
+      "abilities": []
+    },
+    "galio": {
+      "aram": {
+        "dmg_dealt": 0.9,
+        "dmg_taken": 1.05
+      },
+      "mayhem": {
+        "dmg_dealt": 0.9,
+        "dmg_taken": 1.05
+      },
+      "overridden": [],
+      "abilities": []
+    },
+    "gangplank": {
+      "aram": {
+        "dmg_dealt": 1.05
+      },
+      "mayhem": {
+        "dmg_dealt": 1.05
+      },
+      "overridden": [],
+      "abilities": []
+    },
+    "garen": {
+      "aram": {
+        "dmg_taken": 0.95
+      },
+      "mayhem": {
+        "dmg_taken": 0.95
+      },
+      "overridden": [],
+      "abilities": [
+        {
+          "ref": "I",
+          "changes": [
+            {
+              "text": "Bonus health regeneration changed to 2%+0.2% per level up to level 6, then+0.8% up to level 13, then+0.68% of his maximum health.",
+              "depth": 1
+            }
+          ]
+        },
+        {
+          "ref": "W",
+          "changes": [
+            {
+              "text": "Shield strength health ratio changed to 20% bonus health.",
+              "depth": 1
+            },
+            {
+              "text": "Bonus resistances on-kill increased to 0.75 from 0.4.",
+              "depth": 1
+            },
+            {
+              "text": "Cooldown changed to 18–12 seconds.",
+              "depth": 1
+            }
+          ]
+        }
+      ]
+    },
+    "gnar": {
+      "aram": {
+        "total_as": 1.025,
+        "dmg_dealt": 1.05,
+        "dmg_taken": 0.95
+      },
+      "mayhem": {
+        "total_as": 1.025,
+        "dmg_dealt": 1.05,
+        "dmg_taken": 0.95
+      },
+      "overridden": [],
+      "abilities": []
+    },
+    "gragas": {
+      "aram": {
+        "dmg_taken": 0.95
+      },
+      "mayhem": {
+        "dmg_taken": 0.95
+      },
+      "overridden": [],
+      "abilities": []
+    },
+    "gwen": {
+      "aram": {
+        "dmg_dealt": 1.02
+      },
+      "mayhem": {
+        "dmg_dealt": 1.0
+      },
+      "overridden": [
+        "dmg_dealt"
+      ],
+      "abilities": []
+    },
+    "hecarim": {
+      "aram": {
+        "dmg_dealt": 1.05,
+        "dmg_taken": 0.9,
+        "healing": 1.2,
+        "ability_haste": 10.0
+      },
+      "mayhem": {
+        "dmg_dealt": 1.05,
+        "dmg_taken": 0.9,
+        "healing": 1.2,
+        "ability_haste": 10.0
+      },
+      "overridden": [],
+      "abilities": []
+    },
+    "heimerdinger": {
+      "aram": {
+        "dmg_dealt": 0.9,
+        "dmg_taken": 1.1
+      },
+      "mayhem": {
+        "dmg_dealt": 0.9,
+        "dmg_taken": 1.1
+      },
+      "overridden": [],
+      "abilities": []
+    },
+    "hwei": {
+      "aram": {
+        "dmg_dealt": 0.95
+      },
+      "mayhem": {
+        "dmg_dealt": 0.95
+      },
+      "overridden": [],
+      "abilities": [
+        {
+          "ref": "General",
+          "changes": [
+            {
+              "text": "Abilities' damage to minions increased to 100% from 60%.",
+              "depth": 1
+            }
+          ]
+        }
+      ]
+    },
+    "illaoi": {
+      "aram": {
+        "dmg_dealt": 0.95,
+        "dmg_taken": 1.05,
+        "healing": 0.8
+      },
+      "mayhem": {
+        "dmg_dealt": 0.95,
+        "dmg_taken": 1.0,
+        "healing": 0.9
+      },
+      "overridden": [
+        "dmg_taken",
+        "healing"
+      ],
+      "abilities": []
+    },
+    "irelia": {
+      "aram": {
+        "dmg_dealt": 1.05,
+        "ability_haste": 20.0
+      },
+      "mayhem": {
+        "dmg_dealt": 1.05,
+        "ability_haste": 20.0
+      },
+      "overridden": [],
+      "abilities": []
+    },
+    "ivern": {
+      "aram": {
+        "dmg_dealt": 0.95,
+        "shielding": 0.9
+      },
+      "mayhem": {
+        "dmg_dealt": 1.0,
+        "shielding": 1.0
+      },
+      "overridden": [
+        "dmg_dealt",
+        "shielding"
+      ],
+      "abilities": []
+    },
+    "janna": {
+      "aram": {
+        "dmg_dealt": 0.95,
+        "dmg_taken": 1.05,
+        "healing": 0.9
+      },
+      "mayhem": {
+        "dmg_dealt": 1.0,
+        "dmg_taken": 1.0,
+        "healing": 1.0,
+        "shielding": 1.0
+      },
+      "overridden": [
+        "dmg_dealt",
+        "dmg_taken",
+        "healing",
+        "shielding"
+      ],
+      "abilities": []
+    },
+    "jax": {
+      "aram": {
+        "dmg_dealt": 1.05,
+        "dmg_taken": 0.97
+      },
+      "mayhem": {
+        "dmg_dealt": 1.05,
+        "dmg_taken": 0.97
+      },
+      "overridden": [],
+      "abilities": []
+    },
+    "jayce": {
+      "aram": {
+        "dmg_dealt": 1.05
+      },
+      "mayhem": {
+        "dmg_dealt": 1.05
+      },
+      "overridden": [],
+      "abilities": []
+    },
+    "jhin": {
+      "aram": {
+        "dmg_dealt": 0.95,
+        "dmg_taken": 1.05
+      },
+      "mayhem": {
+        "dmg_dealt": 0.95,
+        "dmg_taken": 1.0
+      },
+      "overridden": [
+        "dmg_taken"
+      ],
+      "abilities": []
+    },
+    "jinx": {
+      "aram": {
+        "dmg_dealt": 0.9,
+        "dmg_taken": 1.05
+      },
+      "mayhem": {
+        "dmg_dealt": 0.9,
+        "dmg_taken": 1.05
+      },
+      "overridden": [],
+      "abilities": []
+    },
+    "kaisa": {
+      "aram": {
+        "total_as": 1.025,
+        "dmg_taken": 0.9
+      },
+      "mayhem": {
+        "total_as": 1.025,
+        "dmg_taken": 1.0
+      },
+      "overridden": [
+        "dmg_taken"
+      ],
+      "abilities": []
+    },
+    "kalista": {
+      "aram": {
+        "dmg_dealt": 1.1,
+        "dmg_taken": 0.9
+      },
+      "mayhem": {
+        "dmg_dealt": 1.05,
+        "dmg_taken": 0.95
+      },
+      "overridden": [
+        "dmg_dealt",
+        "dmg_taken"
+      ],
+      "abilities": []
+    },
+    "karma": {
+      "aram": {},
+      "mayhem": {},
+      "overridden": [],
+      "abilities": [
+        {
+          "ref": "Soulflare",
+          "changes": [
+            {
+              "text": "Bonus primary damage increased to 40–220 from 40–190.",
+              "depth": 1
+            }
+          ]
+        }
+      ]
+    },
+    "karthus": {
+      "aram": {
+        "dmg_dealt": 0.93,
+        "dmg_taken": 1.05
+      },
+      "mayhem": {
+        "dmg_dealt": 0.93,
+        "dmg_taken": 1.05
+      },
+      "overridden": [],
+      "abilities": []
+    },
+    "kassadin": {
+      "aram": {
+        "dmg_taken": 0.95
+      },
+      "mayhem": {
+        "dmg_taken": 0.95
+      },
+      "overridden": [],
+      "abilities": []
+    },
+    "katarina": {
+      "aram": {
+        "tenacity": 1.2,
+        "ability_haste": 10.0
+      },
+      "mayhem": {
+        "tenacity": 1.2,
+        "ability_haste": 10.0
+      },
+      "overridden": [],
+      "abilities": []
+    },
+    "kayle": {
+      "aram": {
+        "dmg_dealt": 0.95,
+        "dmg_taken": 1.1
+      },
+      "mayhem": {
+        "dmg_dealt": 0.95,
+        "dmg_taken": 1.1
+      },
+      "overridden": [],
+      "abilities": []
+    },
+    "kayn": {
+      "aram": {
+        "healing": 0.8,
+        "tenacity": 1.2
+      },
+      "mayhem": {
+        "healing": 0.8,
+        "tenacity": 1.2
+      },
+      "overridden": [],
+      "abilities": []
+    },
+    "kennen": {
+      "aram": {
+        "energyregen_mod": 1.2
+      },
+      "mayhem": {
+        "energyregen_mod": 1.2
+      },
+      "overridden": [],
+      "abilities": []
+    },
+    "khazix": {
+      "aram": {
+        "dmg_dealt": 1.1,
+        "dmg_taken": 0.9,
+        "healing": 1.2,
+        "tenacity": 1.2
+      },
+      "mayhem": {
+        "dmg_dealt": 1.1,
+        "dmg_taken": 0.9,
+        "healing": 1.2,
+        "tenacity": 1.2
+      },
+      "overridden": [],
+      "abilities": []
+    },
+    "kindred": {
+      "aram": {
+        "total_as": 1.025,
+        "dmg_dealt": 1.1,
+        "dmg_taken": 0.9
+      },
+      "mayhem": {
+        "total_as": 1.025,
+        "dmg_dealt": 1.0,
+        "dmg_taken": 0.9
+      },
+      "overridden": [
+        "dmg_dealt"
+      ],
+      "abilities": []
+    },
+    "kled": {
+      "aram": {
+        "dmg_dealt": 1.05
+      },
+      "mayhem": {
+        "dmg_dealt": 1.05
+      },
+      "overridden": [],
+      "abilities": [
+        {
+          "ref": "Skaarl the Cowardly Lizard",
+          "changes": [
+            {
+              "text": "While at the allied fountain, Kled generates 25 Courage every 0.25 seconds.",
+              "depth": 1
+            }
+          ]
+        }
+      ]
+    },
+    "kogmaw": {
+      "aram": {
+        "dmg_dealt": 0.92,
+        "dmg_taken": 1.1
+      },
+      "mayhem": {
+        "dmg_dealt": 0.9,
+        "dmg_taken": 1.1
+      },
+      "overridden": [
+        "dmg_dealt"
+      ],
+      "abilities": []
+    },
+    "ksante": {
+      "aram": {
+        "dmg_dealt": 1.05
+      },
+      "mayhem": {
+        "dmg_dealt": 1.05
+      },
+      "overridden": [],
+      "abilities": [
+        {
+          "ref": "W",
+          "changes": [
+            {
+              "text": "Cooldown changed to 10 seconds at all ranks.",
+              "depth": 1
+            },
+            {
+              "text": "Damage reduction changed to 45%.",
+              "depth": 1
+            }
+          ]
+        },
+        {
+          "ref": "E",
+          "changes": [
+            {
+              "text": "Shield strength health ratio changed to 15% bonus health.",
+              "depth": 1
+            }
+          ]
+        }
+      ]
+    },
+    "leblanc": {
+      "aram": {
+        "dmg_dealt": 1.1,
+        "dmg_taken": 0.9,
+        "ability_haste": 20.0
+      },
+      "mayhem": {
+        "dmg_dealt": 1.1,
+        "dmg_taken": 0.9,
+        "ability_haste": 20.0
+      },
+      "overridden": [],
+      "abilities": []
+    },
+    "leesin": {
+      "aram": {
+        "dmg_dealt": 1.05,
+        "dmg_taken": 0.95,
+        "healing": 1.1,
+        "shielding": 1.2,
+        "energyregen_mod": 1.2
+      },
+      "mayhem": {
+        "dmg_dealt": 1.05,
+        "dmg_taken": 0.95,
+        "healing": 1.1,
+        "shielding": 1.2,
+        "energyregen_mod": 1.2
+      },
+      "overridden": [],
+      "abilities": [
+        {
+          "ref": "I",
+          "changes": [
+            {
+              "text": "Bonus attack speed changed to 50%.",
+              "depth": 1
+            },
+            {
+              "text": "Energy restored on first attack changed to 30–50.",
+              "depth": 1
+            },
+            {
+              "text": "Energy restored on second attack changed to 15–25.",
+              "depth": 2
+            }
+          ]
+        },
+        {
+          "ref": "Resonating Strike",
+          "changes": [
+            {
+              "text": "Minimum base damage changed to 80–240.",
+              "depth": 1
+            },
+            {
+              "text": "Maximum base damage changed to 160–480.",
+              "depth": 2
+            }
+          ]
+        },
+        {
+          "ref": "W",
+          "changes": [
+            {
+              "text": "Base shield strength changed to 80–320.",
+              "depth": 1
+            }
+          ]
+        }
+      ]
+    },
+    "leona": {
+      "aram": {
+        "dmg_dealt": 0.95,
+        "dmg_taken": 1.05
+      },
+      "mayhem": {
+        "dmg_dealt": 0.95,
+        "dmg_taken": 1.05
+      },
+      "overridden": [],
+      "abilities": []
+    },
+    "lillia": {
+      "aram": {
+        "dmg_dealt": 0.95,
+        "dmg_taken": 1.05
+      },
+      "mayhem": {
+        "dmg_dealt": 0.95,
+        "dmg_taken": 1.05
+      },
+      "overridden": [],
+      "abilities": []
+    },
+    "lissandra": {
+      "aram": {
+        "dmg_dealt": 0.95,
+        "dmg_taken": 1.05
+      },
+      "mayhem": {
+        "dmg_dealt": 0.95,
+        "dmg_taken": 1.05
+      },
+      "overridden": [],
+      "abilities": []
+    },
+    "locke": {
+      "aram": {
+        "dmg_dealt": 1.15
+      },
+      "mayhem": {
+        "dmg_dealt": 1.05,
+        "dmg_taken": 0.95,
+        "tenacity": 1.2
+      },
+      "overridden": [
+        "dmg_dealt",
+        "dmg_taken",
+        "tenacity"
+      ],
+      "abilities": []
+    },
+    "lucian": {
+      "aram": {
+        "dmg_dealt": 1.05,
+        "dmg_taken": 0.95,
+        "tenacity": 1.2,
+        "ability_haste": 10.0
+      },
+      "mayhem": {
+        "dmg_dealt": 1.0,
+        "dmg_taken": 0.95,
+        "tenacity": 1.2,
+        "ability_haste": 10.0
+      },
+      "overridden": [
+        "dmg_dealt"
+      ],
+      "abilities": []
+    },
+    "lux": {
+      "aram": {
+        "dmg_dealt": 0.9,
+        "dmg_taken": 1.1,
+        "shielding": 0.9
+      },
+      "mayhem": {
+        "dmg_dealt": 0.9,
+        "dmg_taken": 1.1,
+        "shielding": 0.9
+      },
+      "overridden": [],
+      "abilities": []
+    },
+    "malzahar": {
+      "aram": {
+        "dmg_dealt": 0.9,
+        "dmg_taken": 1.1
+      },
+      "mayhem": {
+        "dmg_dealt": 0.9,
+        "dmg_taken": 1.1
+      },
+      "overridden": [],
+      "abilities": [
+        {
+          "ref": "General",
+          "changes": [
+            {
+              "text": "Abilities' damage to minions increased to 100% from 60%.",
+              "depth": 1
+            }
+          ]
+        }
+      ]
+    },
+    "maokai": {
+      "aram": {
+        "dmg_dealt": 0.85,
+        "dmg_taken": 1.1
+      },
+      "mayhem": {
+        "dmg_dealt": 0.95,
+        "dmg_taken": 1.0
+      },
+      "overridden": [
+        "dmg_dealt",
+        "dmg_taken"
+      ],
+      "abilities": []
+    },
+    "mel": {
+      "aram": {
+        "ability_haste": -10.0
+      },
+      "mayhem": {
+        "ability_haste": -10.0
+      },
+      "overridden": [],
+      "abilities": []
+    },
+    "milio": {
+      "aram": {
+        "healing": 0.95,
+        "shielding": 0.9,
+        "ability_haste": -10.0
+      },
+      "mayhem": {
+        "healing": 1.0,
+        "shielding": 1.0,
+        "ability_haste": 0.0
+      },
+      "overridden": [
+        "ability_haste",
+        "healing",
+        "shielding"
+      ],
+      "abilities": []
+    },
+    "missfortune": {
+      "aram": {
+        "dmg_dealt": 0.95,
+        "dmg_taken": 1.05
+      },
+      "mayhem": {
+        "dmg_dealt": 0.95,
+        "dmg_taken": 1.0
+      },
+      "overridden": [
+        "dmg_taken"
+      ],
+      "abilities": []
+    },
+    "mordekaiser": {
+      "aram": {},
+      "mayhem": {
+        "dmg_taken": 1.0
+      },
+      "overridden": [
+        "dmg_taken"
+      ],
+      "abilities": []
+    },
+    "morgana": {
+      "aram": {
+        "dmg_dealt": 0.95,
+        "dmg_taken": 1.1
+      },
+      "mayhem": {
+        "dmg_dealt": 0.95,
+        "dmg_taken": 1.0
+      },
+      "overridden": [
+        "dmg_taken"
+      ],
+      "abilities": []
+    },
+    "naafiri": {
+      "aram": {
+        "dmg_dealt": 1.1,
+        "ability_haste": 10.0
+      },
+      "mayhem": {
+        "dmg_dealt": 1.1,
+        "ability_haste": 10.0
+      },
+      "overridden": [],
+      "abilities": []
+    },
+    "nami": {
+      "aram": {
+        "dmg_dealt": 0.95,
+        "dmg_taken": 1.05
+      },
+      "mayhem": {
+        "dmg_dealt": 1.0,
+        "dmg_taken": 1.0
+      },
+      "overridden": [
+        "dmg_dealt",
+        "dmg_taken"
+      ],
+      "abilities": []
+    },
+    "nasus": {
+      "aram": {
+        "dmg_dealt": 0.9,
+        "dmg_taken": 1.05
+      },
+      "mayhem": {
+        "dmg_dealt": 1.0,
+        "dmg_taken": 1.0
+      },
+      "overridden": [
+        "dmg_dealt",
+        "dmg_taken"
+      ],
+      "abilities": []
+    },
+    "nautilus": {
+      "aram": {
+        "dmg_dealt": 0.95,
+        "dmg_taken": 1.1
+      },
+      "mayhem": {
+        "dmg_dealt": 1.0,
+        "dmg_taken": 1.0
+      },
+      "overridden": [
+        "dmg_dealt",
+        "dmg_taken"
+      ],
+      "abilities": []
+    },
+    "nidalee": {
+      "aram": {
+        "dmg_dealt": 1.1
+      },
+      "mayhem": {
+        "dmg_dealt": 1.1
+      },
+      "overridden": [],
+      "abilities": []
+    },
+    "nocturne": {
+      "aram": {
+        "dmg_dealt": 1.1,
+        "dmg_taken": 0.9,
+        "healing": 1.2
+      },
+      "mayhem": {
+        "dmg_dealt": 1.1,
+        "dmg_taken": 0.9,
+        "healing": 1.2
+      },
+      "overridden": [],
+      "abilities": []
+    },
+    "nunu": {
+      "aram": {
+        "dmg_dealt": 1.1,
+        "dmg_taken": 0.9,
+        "healing": 1.1,
+        "shielding": 1.2,
+        "tenacity": 1.2
+      },
+      "mayhem": {
+        "dmg_dealt": 1.1,
+        "dmg_taken": 0.9,
+        "healing": 1.1,
+        "shielding": 1.2,
+        "tenacity": 1.2
+      },
+      "overridden": [],
+      "abilities": []
+    },
+    "olaf": {
+      "aram": {
+        "dmg_dealt": 1.05
+      },
+      "mayhem": {
+        "dmg_dealt": 1.05
+      },
+      "overridden": [],
+      "abilities": []
+    },
+    "ornn": {
+      "aram": {
+        "dmg_dealt": 0.9,
+        "dmg_taken": 1.05
+      },
+      "mayhem": {
+        "dmg_dealt": 0.9,
+        "dmg_taken": 1.05
+      },
+      "overridden": [],
+      "abilities": [
+        {
+          "ref": "I",
+          "changes": [
+            {
+              "text": "Forge cooldown changed to 90–10 seconds.",
+              "depth": 1
+            }
+          ]
+        }
+      ]
+    },
+    "pyke": {
+      "aram": {
+        "dmg_dealt": 1.1,
+        "dmg_taken": 0.9,
+        "tenacity": 1.2
+      },
+      "mayhem": {
+        "dmg_dealt": 1.1,
+        "dmg_taken": 0.9,
+        "tenacity": 1.2
+      },
+      "overridden": [],
+      "abilities": []
+    },
+    "qiyana": {
+      "aram": {
+        "ability_haste": 20.0,
+        "dmg_dealt": 1.15,
+        "dmg_taken": 0.9,
+        "tenacity": 1.2
+      },
+      "mayhem": {
+        "ability_haste": 20.0,
+        "dmg_dealt": 1.1,
+        "dmg_taken": 0.9,
+        "tenacity": 1.2
+      },
+      "overridden": [
+        "dmg_dealt"
+      ],
+      "abilities": []
+    },
+    "quinn": {
+      "aram": {
+        "total_as": 1.025,
+        "dmg_dealt": 1.1,
+        "dmg_taken": 0.9,
+        "tenacity": 1.2
+      },
+      "mayhem": {
+        "total_as": 1.025,
+        "dmg_dealt": 1.1,
+        "dmg_taken": 0.9,
+        "tenacity": 1.2
+      },
+      "overridden": [],
+      "abilities": []
+    },
+    "rakan": {
+      "aram": {
+        "dmg_taken": 0.95,
+        "ability_haste": 10.0
+      },
+      "mayhem": {
+        "dmg_taken": 0.95,
+        "ability_haste": 10.0
+      },
+      "overridden": [],
+      "abilities": []
+    },
+    "reksai": {
+      "aram": {
+        "dmg_dealt": 1.05,
+        "dmg_taken": 0.9
+      },
+      "mayhem": {
+        "dmg_dealt": 1.05,
+        "dmg_taken": 0.9
+      },
+      "overridden": [],
+      "abilities": []
+    },
+    "rell": {
+      "aram": {
+        "dmg_dealt": 0.95,
+        "shielding": 0.9
+      },
+      "mayhem": {
+        "dmg_dealt": 0.95,
+        "shielding": 0.9
+      },
+      "overridden": [],
+      "abilities": []
+    },
+    "renata": {
+      "aram": {
+        "dmg_dealt": 0.95,
+        "dmg_taken": 1.05
+      },
+      "mayhem": {
+        "dmg_dealt": 1.0,
+        "dmg_taken": 1.05,
+        "shielding": 1.0
+      },
+      "overridden": [
+        "dmg_dealt",
+        "shielding"
+      ],
+      "abilities": []
+    },
+    "renekton": {
+      "aram": {
+        "healing": 1.1
+      },
+      "mayhem": {
+        "healing": 1.1
+      },
+      "overridden": [],
+      "abilities": []
+    },
+    "rengar": {
+      "aram": {
+        "dmg_dealt": 1.05,
+        "dmg_taken": 0.92,
+        "tenacity": 1.2
+      },
+      "mayhem": {
+        "dmg_dealt": 1.05,
+        "dmg_taken": 0.92,
+        "tenacity": 1.2
+      },
+      "overridden": [],
+      "abilities": []
+    },
+    "riven": {
+      "aram": {
+        "dmg_dealt": 1.05,
+        "dmg_taken": 0.92
+      },
+      "mayhem": {
+        "dmg_dealt": 1.05,
+        "dmg_taken": 0.92
+      },
+      "overridden": [],
+      "abilities": []
+    },
+    "ryze": {
+      "aram": {
+        "dmg_dealt": 1.05,
+        "dmg_taken": 0.95
+      },
+      "mayhem": {
+        "dmg_dealt": 1.0,
+        "dmg_taken": 1.0
+      },
+      "overridden": [
+        "dmg_dealt",
+        "dmg_taken"
+      ],
+      "abilities": []
+    },
+    "samira": {
+      "aram": {},
+      "mayhem": {
+        "dmg_taken": 1.0
+      },
+      "overridden": [
+        "dmg_taken"
+      ],
+      "abilities": []
+    },
+    "senna": {
+      "aram": {
+        "dmg_dealt": 0.92,
+        "dmg_taken": 1.05
+      },
+      "mayhem": {
+        "dmg_dealt": 1.0,
+        "dmg_taken": 1.05
+      },
+      "overridden": [
+        "dmg_dealt"
+      ],
+      "abilities": []
+    },
+    "seraphine": {
+      "aram": {
+        "dmg_taken": 1.2,
+        "healing": 0.8,
+        "shielding": 0.8,
+        "ability_haste": -20.0
+      },
+      "mayhem": {
+        "dmg_taken": 1.2,
+        "healing": 0.8,
+        "shielding": 0.8,
+        "ability_haste": 0.0
+      },
+      "overridden": [
+        "ability_haste"
+      ],
+      "abilities": []
+    },
+    "sett": {
+      "aram": {
+        "dmg_taken": 1.1
+      },
+      "mayhem": {
+        "dmg_taken": 1.0
+      },
+      "overridden": [
+        "dmg_taken"
+      ],
+      "abilities": []
+    },
+    "shaco": {
+      "aram": {
+        "dmg_dealt": 1.05
+      },
+      "mayhem": {
+        "dmg_dealt": 1.05
+      },
+      "overridden": [],
+      "abilities": []
+    },
+    "shen": {
+      "aram": {
+        "dmg_dealt": 0.95,
+        "dmg_taken": 1.05
+      },
+      "mayhem": {
+        "dmg_dealt": 0.95,
+        "dmg_taken": 1.05
+      },
+      "overridden": [],
+      "abilities": []
+    },
+    "shyvana": {
+      "aram": {
+        "dmg_taken": 0.95
+      },
+      "mayhem": {
+        "dmg_taken": 1.0
+      },
+      "overridden": [
+        "dmg_taken"
+      ],
+      "abilities": [
+        {
+          "ref": "Dragon's Descent",
+          "changes": [
+            {
+              "text": "Dragon Fury generation per damaging attack or ability changed to 2.5.",
+              "depth": 1
+            }
+          ]
+        }
+      ]
+    },
+    "singed": {
+      "aram": {
+        "dmg_taken": 1.08
+      },
+      "mayhem": {
+        "dmg_taken": 1.0
+      },
+      "overridden": [
+        "dmg_taken"
+      ],
+      "abilities": []
+    },
+    "sion": {
+      "aram": {
+        "dmg_dealt": 0.9,
+        "dmg_taken": 1.1,
+        "ability_haste": -10.0
+      },
+      "mayhem": {
+        "dmg_dealt": 0.9,
+        "dmg_taken": 1.0,
+        "ability_haste": -10.0
+      },
+      "overridden": [
+        "dmg_taken"
+      ],
+      "abilities": []
+    },
+    "sivir": {
+      "aram": {
+        "dmg_dealt": 0.93,
+        "dmg_taken": 1.05
+      },
+      "mayhem": {
+        "dmg_dealt": 0.93,
+        "dmg_taken": 1.05
+      },
+      "overridden": [],
+      "abilities": []
+    },
+    "skarner": {
+      "aram": {},
+      "mayhem": {
+        "dmg_taken": 0.95,
+        "dmg_dealt": 1.05
+      },
+      "overridden": [
+        "dmg_dealt",
+        "dmg_taken"
+      ],
+      "abilities": [
+        {
+          "ref": "Ixtal's Impact",
+          "changes": [
+            {
+              "text": "Cooldown changed to 18–14 seconds (from default).",
+              "depth": 1
+            }
+          ]
+        }
+      ]
+    },
+    "smolder": {
+      "aram": {
+        "dmg_taken": 1.02,
+        "ability_haste": -10.0
+      },
+      "mayhem": {
+        "dmg_taken": 1.0,
+        "ability_haste": 0.0
+      },
+      "overridden": [
+        "ability_haste",
+        "dmg_taken"
+      ],
+      "abilities": []
+    },
+    "sona": {
+      "aram": {},
+      "mayhem": {},
+      "overridden": [],
+      "abilities": [
+        {
+          "ref": "Hymn of Valor",
+          "changes": [
+            {
+              "text": "Cooldown reduced to 8 seconds from 10.",
+              "depth": 1
+            }
+          ]
+        },
+        {
+          "ref": "Aria of Perseverance",
+          "changes": [
+            {
+              "text": "Heal AP ratio increased to 30% AP from 20% AP.",
+              "depth": 1
+            },
+            {
+              "text": "Shield AP ratio increased to 25% AP from 20% AP.",
+              "depth": 1
+            }
+          ]
+        }
+      ]
+    },
+    "soraka": {
+      "aram": {
+        "ability_haste": 10.0
+      },
+      "mayhem": {
+        "ability_haste": 10.0,
+        "healing": 1.0
+      },
+      "overridden": [
+        "healing"
+      ],
+      "abilities": []
+    },
+    "swain": {
+      "aram": {
+        "dmg_dealt": 0.95,
+        "dmg_taken": 1.15,
+        "healing": 0.8
+      },
+      "mayhem": {
+        "dmg_dealt": 1.0,
+        "dmg_taken": 1.0,
+        "healing": 1.0
+      },
+      "overridden": [
+        "dmg_dealt",
+        "dmg_taken",
+        "healing"
+      ],
+      "abilities": [
+        {
+          "ref": "I",
+          "changes": [
+            {
+              "text": "Heal health ratio changed to 3–6%.",
+              "depth": 1
+            }
+          ]
+        }
+      ]
+    },
+    "sylas": {
+      "aram": {
+        "dmg_dealt": 1.05
+      },
+      "mayhem": {
+        "dmg_dealt": 1.05
+      },
+      "overridden": [],
+      "abilities": []
+    },
+    "syndra": {
+      "aram": {
+        "dmg_dealt": 1.05,
+        "ability_haste": 5.0
+      },
+      "mayhem": {
+        "dmg_dealt": 1.05,
+        "ability_haste": 5.0
+      },
+      "overridden": [],
+      "abilities": []
+    },
+    "tahmkench": {
+      "aram": {
+        "dmg_taken": 1.05
+      },
+      "mayhem": {
+        "dmg_taken": 1.0
+      },
+      "overridden": [
+        "dmg_taken"
+      ],
+      "abilities": []
+    },
+    "talon": {
+      "aram": {
+        "dmg_dealt": 1.05,
+        "dmg_taken": 0.95,
+        "tenacity": 1.2
+      },
+      "mayhem": {
+        "dmg_dealt": 1.05,
+        "dmg_taken": 0.95,
+        "tenacity": 1.2
+      },
+      "overridden": [],
+      "abilities": []
+    },
+    "taric": {
+      "aram": {
+        "dmg_taken": 1.1
+      },
+      "mayhem": {
+        "dmg_taken": 1.1
+      },
+      "overridden": [],
+      "abilities": []
+    },
+    "teemo": {
+      "aram": {
+        "dmg_dealt": 0.95,
+        "dmg_taken": 1.1,
+        "ability_haste": -15.0
+      },
+      "mayhem": {
+        "dmg_dealt": 0.95,
+        "dmg_taken": 1.1,
+        "ability_haste": 0.0
+      },
+      "overridden": [
+        "ability_haste"
+      ],
+      "abilities": [
+        {
+          "ref": "Noxious Trap",
+          "changes": [
+            {
+              "text": "Damage dealt to minions increased to 100% from 66%.",
+              "depth": 1
+            }
+          ]
+        }
+      ]
+    },
+    "thresh": {
+      "aram": {
+        "dmg_taken": 1.05
+      },
+      "mayhem": {
+        "dmg_taken": 1.0
+      },
+      "overridden": [
+        "dmg_taken"
+      ],
+      "abilities": [
+        {
+          "ref": "I",
+          "changes": [
+            {
+              "text": "Stacks per soul increased to 3 from 2.",
+              "depth": 1
+            }
+          ]
+        },
+        {
+          "ref": "W",
+          "changes": [
+            {
+              "text": "Cooldown changed to 19–15 seconds.",
+              "depth": 1
+            }
+          ]
+        }
+      ]
+    },
+    "tristana": {
+      "aram": {
+        "dmg_dealt": 1.05,
+        "dmg_taken": 0.95
+      },
+      "mayhem": {
+        "dmg_dealt": 1.0,
+        "dmg_taken": 1.0
+      },
+      "overridden": [
+        "dmg_dealt",
+        "dmg_taken"
+      ],
+      "abilities": []
+    },
+    "trundle": {
+      "aram": {
+        "dmg_taken": 1.05
+      },
+      "mayhem": {
+        "dmg_taken": 1.0
+      },
+      "overridden": [
+        "dmg_taken"
+      ],
+      "abilities": []
+    },
+    "tryndamere": {
+      "aram": {
+        "dmg_dealt": 1.1,
+        "dmg_taken": 0.9,
+        "healing": 1.2
+      },
+      "mayhem": {
+        "dmg_dealt": 1.1,
+        "dmg_taken": 0.9,
+        "healing": 1.2
+      },
+      "overridden": [],
+      "abilities": []
+    },
+    "twitch": {
+      "aram": {
+        "dmg_taken": 0.95
+      },
+      "mayhem": {
+        "dmg_taken": 1.0
+      },
+      "overridden": [
+        "dmg_taken"
+      ],
+      "abilities": []
+    },
+    "urgot": {
+      "aram": {
+        "dmg_taken": 1.05
+      },
+      "mayhem": {
+        "dmg_taken": 1.0
+      },
+      "overridden": [
+        "dmg_taken"
+      ],
+      "abilities": []
+    },
+    "varus": {
+      "aram": {},
+      "mayhem": {
+        "dmg_taken": 1.0
+      },
+      "overridden": [
+        "dmg_taken"
+      ],
+      "abilities": []
+    },
+    "vayne": {
+      "aram": {
+        "dmg_taken": 0.95
+      },
+      "mayhem": {
+        "dmg_dealt": 1.0,
+        "dmg_taken": 1.0
+      },
+      "overridden": [
+        "dmg_dealt",
+        "dmg_taken"
+      ],
+      "abilities": []
+    },
+    "veigar": {
+      "aram": {
+        "dmg_dealt": 0.93,
+        "dmg_taken": 1.1
+      },
+      "mayhem": {
+        "dmg_dealt": 0.93,
+        "dmg_taken": 1.1
+      },
+      "overridden": [],
+      "abilities": []
+    },
+    "velkoz": {
+      "aram": {
+        "dmg_dealt": 0.95,
+        "dmg_taken": 1.05
+      },
+      "mayhem": {
+        "dmg_dealt": 0.95,
+        "dmg_taken": 1.05
+      },
+      "overridden": [],
+      "abilities": []
+    },
+    "vex": {
+      "aram": {
+        "dmg_dealt": 0.95
+      },
+      "mayhem": {
+        "dmg_dealt": 0.95
+      },
+      "overridden": [],
+      "abilities": []
+    },
+    "vi": {
+      "aram": {
+        "dmg_dealt": 1.05,
+        "dmg_taken": 0.95
+      },
+      "mayhem": {
+        "dmg_dealt": 1.05,
+        "dmg_taken": 0.95
+      },
+      "overridden": [],
+      "abilities": []
+    },
+    "viego": {
+      "aram": {
+        "dmg_dealt": 1.05
+      },
+      "mayhem": {
+        "dmg_dealt": 1.05
+      },
+      "overridden": [],
+      "abilities": []
+    },
+    "vladimir": {
+      "aram": {},
+      "mayhem": {
+        "dmg_dealt": 1.0,
+        "dmg_taken": 1.0,
+        "healing": 1.0
+      },
+      "overridden": [
+        "dmg_dealt",
+        "dmg_taken",
+        "healing"
+      ],
+      "abilities": []
+    },
+    "volibear": {
+      "aram": {},
+      "mayhem": {},
+      "overridden": [],
+      "abilities": [
+        {
+          "ref": "Sky Splitter",
+          "changes": [
+            {
+              "text": "Shield health ratio increased to 14% of his maximum health from 11%.",
+              "depth": 1
+            }
+          ]
+        }
+      ]
+    },
+    "warwick": {
+      "aram": {
+        "dmg_dealt": 1.05,
+        "dmg_taken": 0.95
+      },
+      "mayhem": {
+        "dmg_dealt": 1.05,
+        "dmg_taken": 0.95
+      },
+      "overridden": [],
+      "abilities": []
+    },
+    "xayah": {
+      "aram": {
+        "total_as": 1.03,
+        "dmg_dealt": 1.05
+      },
+      "mayhem": {
+        "total_as": 1.0,
+        "dmg_dealt": 1.0
+      },
+      "overridden": [
+        "dmg_dealt",
+        "total_as"
+      ],
+      "abilities": []
+    },
+    "xerath": {
+      "aram": {
+        "dmg_dealt": 0.93,
+        "dmg_taken": 1.05
+      },
+      "mayhem": {
+        "dmg_dealt": 0.93,
+        "dmg_taken": 1.05
+      },
+      "overridden": [],
+      "abilities": []
+    },
+    "xinzhao": {
+      "aram": {
+        "dmg_dealt": 0.95
+      },
+      "mayhem": {
+        "dmg_dealt": 1.0
+      },
+      "overridden": [
+        "dmg_dealt"
+      ],
+      "abilities": []
+    },
+    "yasuo": {
+      "aram": {
+        "total_as": 1.025
+      },
+      "mayhem": {
+        "total_as": 1.025
+      },
+      "overridden": [],
+      "abilities": []
+    },
+    "yone": {
+      "aram": {
+        "total_as": 1.025,
+        "dmg_dealt": 1.05,
+        "dmg_taken": 0.97
+      },
+      "mayhem": {
+        "total_as": 1.025,
+        "dmg_dealt": 1.05,
+        "dmg_taken": 0.97
+      },
+      "overridden": [],
+      "abilities": []
+    },
+    "zaahen": {
+      "aram": {
+        "dmg_dealt": 0.95,
+        "dmg_taken": 1.05
+      },
+      "mayhem": {
+        "dmg_dealt": 1.0,
+        "dmg_taken": 1.0
+      },
+      "overridden": [
+        "dmg_dealt",
+        "dmg_taken"
+      ],
+      "abilities": []
+    },
+    "zac": {
+      "aram": {
+        "dmg_taken": 0.96,
+        "healing": 1.1
+      },
+      "mayhem": {
+        "dmg_taken": 0.96,
+        "healing": 1.1
+      },
+      "overridden": [],
+      "abilities": []
+    },
+    "zed": {
+      "aram": {
+        "dmg_dealt": 1.05,
+        "dmg_taken": 0.95,
+        "energyregen_mod": 1.2,
+        "tenacity": 1.2
+      },
+      "mayhem": {
+        "dmg_dealt": 1.05,
+        "dmg_taken": 0.95,
+        "energyregen_mod": 1.2,
+        "tenacity": 1.2
+      },
+      "overridden": [],
+      "abilities": []
+    },
+    "zeri": {
+      "aram": {
+        "dmg_dealt": 1.1,
+        "dmg_taken": 0.95
+      },
+      "mayhem": {
+        "dmg_dealt": 1.1,
+        "dmg_taken": 0.95
+      },
+      "overridden": [],
+      "abilities": []
+    },
+    "ziggs": {
+      "aram": {
+        "dmg_dealt": 0.92,
+        "dmg_taken": 1.2,
+        "ability_haste": -20.0
+      },
+      "mayhem": {
+        "dmg_dealt": 0.9,
+        "dmg_taken": 1.2,
+        "ability_haste": -20.0
+      },
+      "overridden": [
+        "dmg_dealt"
+      ],
+      "abilities": [
+        {
+          "ref": "General",
+          "changes": [
+            {
+              "text": "Abilities' damage to minions increased to 100% from 60%.",
+              "depth": 1
+            }
+          ]
+        }
+      ]
+    },
+    "zilean": {
+      "aram": {
+        "dmg_dealt": 1.05,
+        "dmg_taken": 0.95
+      },
+      "mayhem": {
+        "dmg_dealt": 1.0,
+        "dmg_taken": 1.0
+      },
+      "overridden": [
+        "dmg_dealt",
+        "dmg_taken"
+      ],
+      "abilities": []
+    },
+    "zoe": {
+      "aram": {
+        "dmg_dealt": 1.1,
+        "dmg_taken": 0.95
+      },
+      "mayhem": {
+        "dmg_dealt": 1.1,
+        "dmg_taken": 0.95
+      },
+      "overridden": [],
+      "abilities": []
+    },
+    "zyra": {
+      "aram": {
+        "dmg_dealt": 0.9,
+        "dmg_taken": 1.05,
+        "ability_haste": -10.0
+      },
+      "mayhem": {
+        "dmg_dealt": 0.9,
+        "dmg_taken": 1.05,
+        "ability_haste": -10.0
+      },
+      "overridden": [],
+      "abilities": []
+    }
+  }
+}

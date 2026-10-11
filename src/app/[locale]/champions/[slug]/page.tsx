@@ -5,10 +5,9 @@ import { V3AdSlot } from "@/components/ads/V3AdSlot";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AugmentIcon } from "@/components/augments/AugmentIcon";
 import { requireActiveEntitlement } from "@/lib/entitlements/server";
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import { computeOracleScore, type ComboTier } from "@/lib/scoring/oracle-score";
-import type { AbilityProfile, AbilityEntry, AbilityStats, ChampionBaseStats } from "@/lib/types";
+import type { AbilityProfile } from "@/lib/types";
 import { Tooltip } from "@/components/ui/Tooltip";
 import { buildPoolProfile } from "@/lib/scoring/augment-tailoring";
 import { getChampionAugmentPool } from "@/lib/scoring/pool-orchestrator";
@@ -18,6 +17,13 @@ import { buildComboTierLookup, resolveChampionCombos } from "@/lib/data/combo-lo
 import { readChampionsFile } from "@/lib/data/read-public-file";
 import { routing, type Locale } from "@/i18n/routing";
 import { ChampionMatrixClient } from "@/components/champions/ChampionMatrixClient";
+import { ChampionAbilities } from "@/components/champions/ChampionAbilities";
+import { ChampionScaling } from "@/components/champions/ChampionScaling";
+import { ChampionKin } from "@/components/champions/ChampionKin";
+import { ChampionModeBalance } from "@/components/champions/ChampionModeBalance";
+import { buildScalingTable } from "@/lib/champions/scaling";
+import { kitKin } from "@/lib/champions/kit-kin";
+import { abilityChangesByKey, loadModeBalance } from "@/lib/champions/mode-balance";
 import {
   loadChampionDetailData,
   type ChampionDetailAugment,
@@ -55,23 +61,7 @@ type PillLabels = {
 
 type MechanicLabels = Record<AugmentMechanic, string>;
 
-type AbilityStatLabels = {
-  damage: string;
-  ap: string;
-  bonusAd: string;
-  totalAd: string;
-  health: string;
-  cooldown: string;
-  cost: string;
-  range: string;
-  dot: string;
-  aoe: string;
-  onHit: string;
-  radius: string;
-  width: string;
-  speed: string;
-  cast: string;
-};
+const KIT_TAG_KEYS = new Set(["attack", "ability", "cc", "crit", "dot", "haste", "heal_shield", "movement", "on_hit", "tank", "mana"]);
 
 // ─── Static params for all current-patch champions ───────────────────────────
 
@@ -126,6 +116,7 @@ export default async function ChampionPage({
   const { locale, slug } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("champion");
+  const tb = await getTranslations("bc");
   const tm = await getTranslations("membership");
   const tg = await getTranslations("grades");
   const rarityLabels: Record<string, string> = { prismatic: t("prismatic"), gold: t("gold"), silver: t("silver") };
@@ -237,32 +228,32 @@ export default async function ChampionPage({
     poolLayers.push({ key, label, detail, kept: poolLayerRemainder, removed });
   };
 
-  if (pool) {
-    appendPoolLayer(
-      "lifecycle",
-      t("poolStepLifecycle"),
-      t("poolStepLifecycleDetail"),
-      countExcluded("disabled", "removed"),
-    );
-    appendPoolLayer(
-      "hard",
-      t("poolStepHard"),
-      t("poolStepHardDetail"),
-      countExcluded("hard-exclusion"),
-    );
-    appendPoolLayer(
-      "tags",
-      t("poolStepTags"),
-      t("poolStepTagsDetail"),
-      countExcluded("tag-mismatch"),
-    );
-    appendPoolLayer(
-      "items",
-      t("poolStepItems"),
-      t("poolStepItemsDetail"),
-      countExcluded("item-exclusion"),
-    );
-  }
+  // Signed-out and non-member visitors see the stack's steps; its counts stay
+  // member-only (zero here, and the gated section renders no number).
+  appendPoolLayer(
+    "lifecycle",
+    t("poolStepLifecycle"),
+    t("poolStepLifecycleDetail"),
+    countExcluded("disabled", "removed"),
+  );
+  appendPoolLayer(
+    "hard",
+    t("poolStepHard"),
+    t("poolStepHardDetail"),
+    countExcluded("hard-exclusion"),
+  );
+  appendPoolLayer(
+    "tags",
+    t("poolStepTags"),
+    t("poolStepTagsDetail"),
+    countExcluded("tag-mismatch"),
+  );
+  appendPoolLayer(
+    "items",
+    t("poolStepItems"),
+    t("poolStepItemsDetail"),
+    countExcluded("item-exclusion"),
+  );
 
   // Pre-compute translated damage/attack type labels
   const damageTypeLabel: Record<string, string> = {
@@ -275,6 +266,7 @@ export default async function ChampionPage({
     melee:  t("melee"),
   };
 
+  const kitLabel = (tag: string) => (KIT_TAG_KEYS.has(tag) ? tb(`kitTag.${tag}`) : tag);
   const poolProfileChips: PoolProfileChip[] = [
     {
       label: t("poolChipResource"),
@@ -295,7 +287,7 @@ export default async function ChampionPage({
     },
     {
       label: t("poolChipTags"),
-      value: (champ.kit_tags ?? []).length > 0 ? (champ.kit_tags ?? []).join(", ") : t("poolUniversal"),
+      value: (champ.kit_tags ?? []).length > 0 ? (champ.kit_tags ?? []).map(kitLabel).join(" · ") : t("poolUniversal"),
     },
   ];
 
@@ -318,7 +310,7 @@ export default async function ChampionPage({
   ];
 
   const tailoredHighlights: TailoredHighlight[] = scoredAugments.slice(0, 6).map(({ aug, score }) => ({
-    aug: displayAugment(aug),
+    aug: { ...displayAugment(aug), kit_tags: (aug.kit_tags ?? []).map(kitLabel) },
     score,
   }));
 
@@ -370,14 +362,6 @@ export default async function ChampionPage({
     mismatch: t("pillMismatch"),
   };
 
-  // Pre-compute translated playstyle labels
-  const playstyleItems: Array<[keyof AbilityProfile["playstyle"], string]> = [
-    ["damage",       t("playstyleDamage")],
-    ["durability",   t("playstyleDurability")],
-    ["crowdControl", t("playstyleCrowdControl")],
-    ["mobility",     t("playstyleMobility")],
-    ["utility",      t("playstyleUtility")],
-  ];
   const baseStatsCopy = {
     title: t("baseStatsTitle"),
     stat: t("baseStatsStat"),
@@ -468,23 +452,18 @@ export default async function ChampionPage({
     AP_SCALING: t("mechanicApScaling"),
     IMMOBILIZE_TRIGGER: t("mechanicImmobilize"),
   };
-  const abilityStatLabels: AbilityStatLabels = {
-    damage: t("abilityStatDamage"),
-    ap: t("abilityStatAp"),
-    bonusAd: t("abilityStatBonusAd"),
-    totalAd: t("abilityStatTotalAd"),
-    health: t("abilityStatHealth"),
-    cooldown: t("abilityStatCooldown"),
-    cost: t("abilityStatCost"),
-    range: t("abilityStatRange"),
-    dot: t("abilityStatDot"),
-    aoe: t("abilityStatAoe"),
-    onHit: t("abilityStatOnHit"),
-    radius: t("abilityStatRadius"),
-    width: t("abilityStatWidth"),
-    speed: t("abilityStatSpeed"),
-    cast: t("abilityStatCast"),
-  };
+
+  // Level explorer: every champion's base stats, so each of this champion's
+  // stats can be ranked at any level in the browser.
+  const scalingTable = champ.baseStats
+    ? buildScalingTable(
+        champ.baseStats,
+        champions.flatMap((c) => (c.baseStats ? [c.baseStats] : [])),
+      )
+    : [];
+  const kin = kitKin(champ, champions);
+  // ARAM: Mayhem's per-champion balance layer (game balance, not statistics).
+  const modeBalance = loadModeBalance()?.champions[slug] ?? null;
 
   const championRoute = `/champions/${champ.slug}`;
   const championJsonLd = buildChampionDetailJsonLd(champ, locale, {
@@ -504,6 +483,13 @@ export default async function ChampionPage({
       <JsonLd data={championJsonLd} />
       <ChampionHeader champ={champ} champions={champions} patch={patch} locale={locale} tab="overview" />
 
+      <ChampionModeBalance
+        championName={champName}
+        balance={modeBalance}
+        profile={abilityProfile ?? null}
+        locale={locale}
+      />
+
       <div>
       <RememberChampion slug={slug} />
       <ChampionOverview
@@ -518,135 +504,20 @@ export default async function ChampionPage({
       <FollowButton slug={slug} champion={champName} />
       <V3AdSlot slot="v3-champion" />
 
-      {/* ─── Base Stats ─── */}
-      {champ.baseStats && (
-        <BaseStatsTable stats={champ.baseStats} copy={baseStatsCopy} />
-      )}
-
-      {/* ─── Mechanical Interactions ─── */}
-      {(mechanicalSynergies.length > 0 || mechanicalTraps.length > 0) && (
-        <section className="glass-card p-4 mb-3 sm:mb-6">
-          <h2 className="text-sm font-bold mb-1 border-l-2 border-[var(--color-neon-primary)] pl-2">
-            {t("mechanicalAnalysis")}
-          </h2>
-          <p className="text-[10px] text-[var(--color-text-muted)] mb-3 pl-3">
-            {t("mechanicalCounts", {
-              synergies: mechanicalSynergies.length,
-              traps: mechanicalTraps.length,
-            })}
-          </p>
-
-          {mechanicalSynergies.length > 0 && (
-            <div className="mb-3">
-              <h3 className="text-xs font-semibold text-green-400 mb-1.5 border-l-2 border-green-400/50 pl-2">
-                {t("mechanicalSynergies")}
-              </h3>
-              <div className="space-y-1">
-                {mechanicalSynergies.map((ix, i) => (
-                  <InteractionRow key={`syn-${i}`} ix={ix} augments={augments} locale={locale} mechanicLabels={mechanicLabels} rarityLabels={rarityLabels} />
-                ))}
-              </div>
-            </div>
-          )}
-
-          {mechanicalTraps.length > 0 && (
-            <div>
-              <h3 className="text-xs font-semibold text-red-400 mb-1.5 border-l-2 border-red-400/50 pl-2">
-                {t("mechanicalTraps")}
-              </h3>
-              <div className="space-y-1">
-                {mechanicalTraps.map((ix, i) => (
-                  <InteractionRow key={`trap-${i}`} ix={ix} augments={augments} locale={locale} mechanicLabels={mechanicLabels} rarityLabels={rarityLabels} />
-                ))}
-              </div>
-            </div>
-          )}
-        </section>
-      )}
-
-      {/* ─── Abilities ─── */}
       {abilityProfile && (
-        <section className="glass-card p-4 mb-3 sm:mb-6">
-          <h2 className="text-sm font-bold mb-3 border-l-2 border-[var(--color-neon-primary)] pl-2">{t("skillOrder")}</h2>
-
-          {/* Damage type + attack type badges + playstyle bars inline */}
-          <div className="flex items-center gap-2 flex-wrap mb-3">
-            <DamageTypeBadge
-              type={abilityProfile.damageType}
-              label={damageTypeLabel[abilityProfile.damageType] ?? abilityProfile.damageType}
-            />
-            <AttackTypeBadge
-              type={abilityProfile.attackType}
-              label={attackTypeLabel[abilityProfile.attackType] ?? abilityProfile.attackType}
-            />
-          </div>
-
-          {/* Playstyle bars — compact row */}
-          <div className="grid grid-cols-5 gap-2 mb-4 px-2 py-2.5 rounded-lg bg-[var(--color-bg-card)]/60">
-            {playstyleItems.map(([key, label]) => (
-              <div key={key} className="flex flex-col items-center gap-1">
-                <div className="flex gap-0.5">
-                  {[1, 2, 3].map((pip) => (
-                    <div
-                      key={pip}
-                      className={`w-3 sm:w-4 h-1.5 rounded-full ${
-                        pip <= abilityProfile.playstyle[key]
-                          ? "bg-[var(--color-neon-primary)]"
-                          : "bg-[var(--color-border-default)]"
-                      }`}
-                    />
-                  ))}
-                </div>
-                <span className="text-[8px] sm:text-[10px] text-[var(--color-text-muted)] uppercase tracking-wide text-center leading-tight">
-                  {label}
-                </span>
-              </div>
-            ))}
-          </div>
-
-          {/* Ability list — compact cards */}
-          <div data-game-text className="space-y-2">
-            {abilityProfile.abilities.map((ability) => {
-              const abilityName = localizedName(ability, locale);
-              // Prefer a real localized description; for English (or when no
-              // translation exists) fall back to the richer wiki text.
-              const localizedDesc = localizedDescription(ability, locale);
-              const abilityDescription =
-                localizedDesc !== ability.description
-                  ? localizedDesc
-                  : ability.wikiDescription ?? ability.description;
-
-              return (
-                <div key={ability.key} className="flex items-start gap-2.5 px-2 py-2 rounded-lg border border-[var(--color-border-default)]/50 bg-[var(--color-bg-card)]/30">
-                  <div className="shrink-0 flex flex-col items-center gap-0.5">
-                    <div className="relative w-8 h-8 sm:w-10 sm:h-10 rounded-lg overflow-hidden border border-[var(--color-border-default)]">
-                      <Image
-                        src={ability.icon}
-                        alt={abilityName}
-                        fill
-                        className="object-contain"
-                        sizes="(max-width: 640px) 32px, 40px"
-                        unoptimized
-                      />
-                    </div>
-                    <span className="text-[9px] font-bold text-[var(--color-text-muted)] uppercase">
-                      {ability.key}
-                    </span>
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <span className="text-xs sm:text-sm font-semibold">{abilityName}</span>
-                    <WikiAbilityStats ability={ability} labels={abilityStatLabels} />
-                    {!ability.cooldown && ability.stats && <AbilityStatLine stats={ability.stats} labels={abilityStatLabels} />}
-                    <p className="text-[11px] text-[var(--color-text-secondary)] mt-1 leading-relaxed line-clamp-2 sm:line-clamp-none">
-                      {abilityDescription}
-                    </p>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </section>
+        <ChampionAbilities
+          championSlug={slug}
+          profile={abilityProfile}
+          locale={locale}
+          mayhemChanges={abilityChangesByKey(modeBalance, abilityProfile.abilities)}
+        />
       )}
+
+      {scalingTable.length > 0 && (
+        <ChampionScaling table={scalingTable} name={champName} />
+      )}
+
+      <ChampionKin championName={champName} kin={kin} locale={locale} />
 
       <PoolConstructionSection
         title={t("poolConstruction")}
@@ -679,8 +550,43 @@ export default async function ChampionPage({
         }) : undefined}
       />
 
+      {/* ─── Mechanical Interactions (member) ─── */}
+      {(mechanicalSynergies.length > 0 || mechanicalTraps.length > 0) && (
+        <section aria-labelledby="champion-mechanics" className="border-t border-[var(--color-border-default)] py-10">
+          <h2 id="champion-mechanics" className="bc-h2">{t("mechanicalAnalysis")}</h2>
+          <p className="mt-2 text-[14.5px] text-[var(--color-text-muted)]">
+            {t("mechanicalCounts", {
+              synergies: mechanicalSynergies.length,
+              traps: mechanicalTraps.length,
+            })}
+          </p>
+          <div className="mt-6 grid gap-x-12 gap-y-8 lg:grid-cols-2">
+            {mechanicalSynergies.length > 0 && (
+              <div>
+                <h3 className="bc-label text-[var(--color-wr-high)]">{t("mechanicalSynergies")}</h3>
+                <ul className="mt-3 border-t border-[var(--color-border-hover)]">
+                  {mechanicalSynergies.map((ix, i) => (
+                    <InteractionRow key={`syn-${i}`} ix={ix} augments={augments} locale={locale} mechanicLabels={mechanicLabels} rarityLabels={rarityLabels} />
+                  ))}
+                </ul>
+              </div>
+            )}
+            {mechanicalTraps.length > 0 && (
+              <div>
+                <h3 className="bc-label text-[var(--color-wr-low)]">{t("mechanicalTraps")}</h3>
+                <ul className="mt-3 border-t border-[var(--color-border-hover)]">
+                  {mechanicalTraps.map((ix, i) => (
+                    <InteractionRow key={`trap-${i}`} ix={ix} augments={augments} locale={locale} mechanicLabels={mechanicLabels} rarityLabels={rarityLabels} />
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        </section>
+      )}
+
       {isMember && (
-        <section className="glass-card p-4">
+        <section className="border-t border-[var(--color-border-default)] py-10">
           <ChampionMatrixClient
             championSlug={champ.slug}
             augmentNames={Object.fromEntries(augments.map((a) => [a.slug, localizedName(a, locale)]))}
@@ -713,12 +619,12 @@ export default async function ChampionPage({
 
       {/* ─── Augment Rankings (member-gated: scores + breakdowns) ─── */}
       {isMember && (
-        <section className="glass-card p-4">
-          <h2 className="text-sm font-bold mb-1 border-l-2 border-[var(--color-neon-primary)] pl-2">
-            {t("augments")} — {t("oracleRanked")}
+        <section aria-labelledby="champion-ranked" className="border-t border-[var(--color-border-default)] py-10">
+          <h2 id="champion-ranked" className="bc-h2">
+            {t("augments")} · {t("oracleRanked")}
           </h2>
           <>
-              <p className="text-[10px] text-[var(--color-text-muted)] mb-3 pl-3">
+              <p className="mt-2 mb-5 text-[14.5px] text-[var(--color-text-muted)]">
                 <span className="font-medium text-[var(--color-text-primary)]">N={pool?.total ?? 0}</span>
                 <span> {t("poolKnownTotal", { total: augments.length })}</span>
                 {poolProfile.resource !== "mana" && (
@@ -736,7 +642,7 @@ export default async function ChampionPage({
                 )}
               </p>
 
-              <div className="space-y-1.5">
+              <ol className="border-t border-[var(--color-border-hover)]">
                 {topAugments.map(({ aug, score, breakdown }, i) => (
                   <AugmentRow
                     key={aug.slug}
@@ -750,7 +656,7 @@ export default async function ChampionPage({
                     locale={locale}
                   />
                 ))}
-              </div>
+              </ol>
             </>
         </section>
       )}
@@ -792,22 +698,20 @@ function AugmentRow({
   const augDescription = localizedDescription(aug, locale);
 
   return (
+    <li className="border-b border-[var(--color-border-row)]">
     <Tooltip content={augDescription}>
-      <div
-        className={`flex items-center gap-2 sm:gap-3 px-2 sm:px-3 py-2 rounded-lg border transition-colors cursor-default
-          border-[var(--color-border-default)]/50`}
-      >
+      <Link href={`/augments/${aug.slug}`} className="flex min-h-14 items-center gap-3 py-2 hover:bg-[var(--color-bg-card)] sm:gap-4">
         {/* Rank */}
-        <span className="text-[10px] text-[var(--color-text-muted)] w-4 text-right shrink-0">
+        <span className="w-6 shrink-0 text-right font-display text-[15px] font-bold text-[var(--color-text-dim)] tabular">
           {rank}
         </span>
 
-        <AugmentIcon src={aug.icon} name={augName} rarity={aug.rarity} label={rarityLabels[aug.rarity] ?? aug.rarity} size={32} />
+        <AugmentIcon src={aug.icon} name={augName} rarity={aug.rarity} label={rarityLabels[aug.rarity] ?? aug.rarity} size={36} />
 
         {/* Name + rarity */}
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-1.5">
-            <span className="text-xs sm:text-sm font-medium truncate">{augName}</span>
+            <span className="truncate font-display text-[17px] font-bold uppercase leading-[1.1]">{augName}</span>
           </div>
           {/* Score breakdown pills — hidden on mobile for compact view */}
           <div className="hidden sm:flex gap-1.5 mt-0.5 flex-wrap">
@@ -839,16 +743,17 @@ function AugmentRow({
         </div>
 
         {/* Win rate — hidden on mobile */}
-        <span className="hidden sm:inline text-xs text-[var(--color-text-muted)] shrink-0">
+        <span className="hidden shrink-0 font-display text-[15px] font-bold text-[var(--color-text-secondary)] tabular sm:inline">
           {winRate != null ? `${winRate.toFixed(1)}%` : "—"}
         </span>
 
         {/* Oracle Score */}
-        <span className={`text-sm sm:text-base font-bold w-10 sm:w-12 text-right shrink-0 ${SCORE_COLOR(score)}`}>
+        <span className={`w-10 shrink-0 text-right font-display text-[22px] font-extrabold tabular sm:w-12 ${SCORE_COLOR(score)}`}>
           {Math.round(score)}
         </span>
-      </div>
+      </Link>
     </Tooltip>
+    </li>
   );
 }
 
@@ -869,34 +774,8 @@ function ScorePill({
       ? "text-green-400/80"
       : "text-[var(--color-text-muted)]";
   return (
-    <span className={`text-[9px] ${color}`}>
+    <span className={`text-[11.5px] font-medium ${color}`}>
       {label}:{value > 0 ? "+" : ""}{value}
-    </span>
-  );
-}
-
-const DAMAGE_TYPE_STYLES: Record<string, string> = {
-  magic:    "text-blue-300 border-blue-400/40 bg-blue-400/10",
-  physical: "text-orange-300 border-orange-400/40 bg-orange-400/10",
-  mixed:    "text-violet-300 border-violet-400/40 bg-violet-400/10",
-};
-
-function DamageTypeBadge({ type, label }: { type: string; label: string }) {
-  const style = DAMAGE_TYPE_STYLES[type] ?? DAMAGE_TYPE_STYLES.mixed;
-  return (
-    <span className={`px-2.5 py-1 rounded-md text-xs font-semibold border ${style}`}>
-      {label}
-    </span>
-  );
-}
-
-function AttackTypeBadge({ type, label }: { type: string; label: string }) {
-  const style = type === "ranged"
-    ? "text-cyan-300 border-cyan-400/40 bg-cyan-400/10"
-    : "text-rose-300 border-rose-400/40 bg-rose-400/10";
-  return (
-    <span className={`px-2.5 py-1 rounded-md text-xs font-semibold border ${style}`}>
-      {label}
     </span>
   );
 }
@@ -931,279 +810,35 @@ function InteractionRow({
   const aug = augments.find((a) => a.slug === ix.augmentSlug);
   const augName = aug ? localizedName(aug, locale) : ix.augmentName;
   const isTrap = ix.type === "trap";
-  const borderColor = isTrap ? "border-red-400/20" : "border-green-400/20";
-  const bgColor = isTrap ? "bg-red-400/5" : "bg-green-400/5";
-
   return (
+    <li className="border-b border-[var(--color-border-row)]">
     <Tooltip content={ix.reason}>
-      <div className={`flex items-center gap-2 px-2 py-1.5 rounded-lg border ${borderColor} ${bgColor} cursor-default`}>
-        {aug && <AugmentIcon src={aug.icon} name={augName} rarity={aug.rarity} label={rarityLabels[aug.rarity] ?? aug.rarity} size={24} />}
+      <Link href={`/augments/${ix.augmentSlug}`} className="flex min-h-12 items-center gap-3 py-2 hover:bg-[var(--color-bg-card)]">
+        {aug && <AugmentIcon src={aug.icon} name={augName} rarity={aug.rarity} label={rarityLabels[aug.rarity] ?? aug.rarity} size={32} />}
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-1.5 flex-wrap">
-            <span className="text-xs font-medium truncate">{augName}</span>
+            <span className="truncate font-display text-[16px] font-bold uppercase leading-[1.1]">{augName}</span>
             {STRENGTH_DOTS(ix.strength, isTrap)}
-            <span className={`text-[9px] font-semibold px-1 py-0.5 rounded border
+            <span className={`border px-1.5 py-0.5 font-display text-[11px] font-bold uppercase tracking-[.06em]
               ${isTrap
-                ? "text-red-300 border-red-400/30 bg-red-400/10"
-                : "text-green-300 border-green-400/30 bg-green-400/10"
+                ? "border-[var(--color-wr-low)]/40 text-[var(--color-wr-low)]"
+                : "border-[var(--color-wr-high)]/40 text-[var(--color-wr-high)]"
               }`}
             >
               {mechanicLabels[ix.mechanic]}
             </span>
             {ix.abilities.length > 0 && (
-              <span className="text-[9px] text-[var(--color-text-muted)]">
+              <span className="text-[12px] text-[var(--color-text-muted)]">
                 {ix.abilities.join(", ")}
               </span>
             )}
           </div>
-          <p className="hidden sm:block text-[10px] text-[var(--color-text-muted)] mt-0.5 line-clamp-1">
+          <p className="mt-0.5 hidden text-[12.5px] text-[var(--color-text-muted)] line-clamp-1 sm:block">
             {ix.reason}
           </p>
         </div>
-      </div>
+      </Link>
     </Tooltip>
-  );
-}
-
-// ─── Ability Stat Line ────────────────────────────────────────────────────────
-
-const DMG_TYPE_COLOR: Record<string, string> = {
-  magic: "text-blue-300",
-  physical: "text-orange-300",
-  true: "text-white",
-};
-
-function AbilityStatLine({ stats, labels }: { stats: AbilityStats; labels: AbilityStatLabels }) {
-  const parts: Array<{ label: string; value: string; color?: string }> = [];
-
-  if (stats.baseDamage?.length) {
-    const dmg = stats.baseDamage;
-    parts.push({
-      label: labels.damage,
-      value: dmg.length > 1 ? `${dmg[0]}–${dmg[dmg.length - 1]}` : `${dmg[0]}`,
-      color: DMG_TYPE_COLOR[stats.damageType ?? ""] ?? "text-[var(--color-text-secondary)]",
-    });
-  }
-
-  if (stats.apRatio) {
-    parts.push({ label: labels.ap, value: `${(stats.apRatio * 100).toFixed(0)}%`, color: "text-blue-300" });
-  }
-  if (stats.adRatio) {
-    parts.push({ label: labels.bonusAd, value: `${(stats.adRatio * 100).toFixed(0)}%`, color: "text-orange-300" });
-  }
-  if (stats.totalAdRatio) {
-    parts.push({ label: labels.totalAd, value: `${(stats.totalAdRatio * 100).toFixed(0)}%`, color: "text-orange-300" });
-  }
-  if (stats.hpRatio) {
-    parts.push({ label: labels.health, value: `${(stats.hpRatio * 100).toFixed(0)}%`, color: "text-green-300" });
-  }
-
-  if (stats.cooldown?.length) {
-    const cd = stats.cooldown;
-    parts.push({
-      label: labels.cooldown,
-      value: cd.length > 1 && cd[0] !== cd[cd.length - 1] ? `${cd[0]}–${cd[cd.length - 1]}s` : `${cd[0]}s`,
-    });
-  }
-
-  if (stats.manaCost?.length) {
-    const cost = stats.manaCost;
-    parts.push({
-      label: labels.cost,
-      value: cost.length > 1 && cost[0] !== cost[cost.length - 1] ? `${cost[0]}–${cost[cost.length - 1]}` : `${cost[0]}`,
-      color: "text-cyan-300",
-    });
-  }
-
-  if (stats.ccType) {
-    parts.push({
-      label: stats.ccType,
-      value: stats.ccDuration ? `${stats.ccDuration}s` : "",
-      color: "text-yellow-300",
-    });
-  }
-
-  if (stats.range) {
-    parts.push({ label: labels.range, value: `${stats.range}` });
-  }
-
-  const flags: string[] = [];
-  if (stats.isDot) flags.push(labels.dot);
-  if (stats.isAoe) flags.push(labels.aoe);
-  if (stats.isOnHit) flags.push(labels.onHit);
-
-  if (parts.length === 0 && flags.length === 0) return null;
-
-  return (
-    <div className="flex gap-2 flex-wrap mt-1">
-      {parts.map((p, i) => (
-        <span key={i} className={`text-[10px] ${p.color ?? "text-[var(--color-text-muted)]"}`}>
-          {p.label}{p.value ? ` ${p.value}` : ""}
-        </span>
-      ))}
-      {flags.map((f) => (
-        <span key={f} className="text-[10px] px-1 py-0.5 rounded bg-[var(--color-border-default)]/50 text-[var(--color-text-muted)]">
-          {f}
-        </span>
-      ))}
-    </div>
-  );
-}
-
-// ─── Wiki Ability Stats ─────────────────────────────────────────────────────
-
-function WikiAbilityStats({ ability, labels }: { ability: AbilityEntry; labels: AbilityStatLabels }) {
-  const pills: Array<{ label: string; value: string; color?: string }> = [];
-
-  if (ability.cooldown) {
-    pills.push({ label: labels.cooldown, value: ability.cooldown });
-  }
-  if (ability.cost) {
-    pills.push({ label: labels.cost, value: ability.cost, color: "text-cyan-300" });
-  }
-  if (ability.range) {
-    pills.push({ label: labels.range, value: ability.range });
-  }
-  if (ability.effectRadius) {
-    pills.push({ label: labels.radius, value: ability.effectRadius });
-  }
-  if (ability.width) {
-    pills.push({ label: labels.width, value: ability.width });
-  }
-  if (ability.speed) {
-    pills.push({ label: labels.speed, value: ability.speed });
-  }
-  if (ability.castTime) {
-    pills.push({ label: labels.cast, value: `${ability.castTime}s` });
-  }
-  if (ability.damageFormula) {
-    pills.push({ label: labels.damage, value: ability.damageFormula, color: "text-purple-300" });
-  }
-
-  if (pills.length === 0) return null;
-
-  return (
-    <div className="flex gap-2 flex-wrap mt-1">
-      {pills.map((p, i) => (
-        <span key={i} className={`text-[10px] ${p.color ?? "text-[var(--color-text-muted)]"}`}>
-          <span className="opacity-60">{p.label}</span> {p.value}
-        </span>
-      ))}
-    </div>
-  );
-}
-
-// ─── Base Stats Table ────────────────────────────────────────────────────────
-
-function statAtLevel(base: number, growth: number, level: number): number {
-  return base + growth * (level - 1) * (0.7025 + 0.0175 * (level - 1));
-}
-
-type StatRow = {
-  label: keyof BaseStatsCopy["rows"];
-  base: keyof ChampionBaseStats;
-  growth?: keyof ChampionBaseStats;
-  decimals?: number;
-  isPercent?: boolean;
-  flat?: boolean; // no growth formula, just show base
-};
-
-type BaseStatsCopy = {
-  title: string;
-  stat: string;
-  base: string;
-  growth: string;
-  at18: string;
-  rows: {
-    health: string;
-    mana: string;
-    hpRegen: string;
-    mpRegen: string;
-    armor: string;
-    magicResist: string;
-    attackDamage: string;
-    attackSpeed: string;
-    attackSpeedGrowth: string;
-    attackRange: string;
-    moveSpeed: string;
-    missileSpeed: string;
-  };
-};
-
-const STAT_ROWS: StatRow[] = [
-  { label: "health", base: "baseHP", growth: "hpGrowth" },
-  { label: "mana", base: "baseMP", growth: "mpGrowth" },
-  { label: "hpRegen", base: "baseHPRegen", growth: "hpRegenGrowth", decimals: 1 },
-  { label: "mpRegen", base: "baseMPRegen", growth: "mpRegenGrowth", decimals: 1 },
-  { label: "armor", base: "baseArmor", growth: "armorGrowth", decimals: 1 },
-  { label: "magicResist", base: "baseMR", growth: "mrGrowth", decimals: 1 },
-  { label: "attackDamage", base: "baseAD", growth: "adGrowth", decimals: 1 },
-  { label: "attackSpeed", base: "baseAS", decimals: 3 },
-  { label: "attackSpeedGrowth", base: "asGrowth", decimals: 1, isPercent: true, flat: true },
-  { label: "attackRange", base: "attackRange", flat: true },
-  { label: "moveSpeed", base: "moveSpeed", flat: true },
-  { label: "missileSpeed", base: "missileSpeed", flat: true },
-];
-
-function BaseStatsTable({
-  stats,
-  copy,
-}: {
-  stats: ChampionBaseStats;
-  copy: BaseStatsCopy;
-}) {
-  const rows = STAT_ROWS.filter((row) => {
-    const val = stats[row.base];
-    return val != null && val !== 0;
-  });
-
-  return (
-    <section className="glass-card p-4 mb-3 sm:mb-6">
-      <h2 className="text-sm font-bold mb-3 border-l-2 border-[var(--color-neon-primary)] pl-2">
-        {copy.title}
-      </h2>
-      <div className="overflow-x-auto rounded-lg">
-        <table className="w-full text-xs sm:text-sm">
-          <thead>
-            <tr className="border-b border-[var(--color-border-default)]">
-              <th className="text-left text-[9px] sm:text-[10px] font-medium text-[var(--color-text-muted)] uppercase tracking-wide px-2 sm:px-3 py-1.5">{copy.stat}</th>
-              <th className="text-right text-[9px] sm:text-[10px] font-medium text-[var(--color-text-muted)] uppercase tracking-wide px-2 sm:px-3 py-1.5">{copy.base}</th>
-              <th className="text-right text-[9px] sm:text-[10px] font-medium text-[var(--color-text-muted)] uppercase tracking-wide px-2 sm:px-3 py-1.5">{copy.growth}</th>
-              <th className="text-right text-[9px] sm:text-[10px] font-medium text-[var(--color-neon-primary)]/70 uppercase tracking-wide px-2 sm:px-3 py-1.5">{copy.at18}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((row) => {
-              const base = stats[row.base] as number;
-              const growth = row.growth ? (stats[row.growth] as number | undefined) : undefined;
-              const dec = row.decimals ?? 0;
-
-              let at18: number | undefined;
-              if (!row.flat && !row.isPercent && growth != null) {
-                at18 = statAtLevel(base, growth, 18);
-              }
-
-              return (
-                <tr
-                  key={row.label}
-                  className="border-b border-[var(--color-border-default)]/30 last:border-0"
-                >
-                  <td className="px-2 sm:px-3 py-1 text-[11px] sm:text-xs text-[var(--color-text-secondary)]">{copy.rows[row.label]}</td>
-                  <td className="px-2 sm:px-3 py-1 text-right tabular-nums font-medium">
-                    {base.toFixed(dec)}{row.isPercent ? "%" : ""}
-                  </td>
-                  <td className="px-2 sm:px-3 py-1 text-right tabular-nums text-[var(--color-text-muted)] text-[11px]">
-                    {growth != null && growth > 0 ? `+${growth}` : "—"}
-                  </td>
-                  <td className="px-2 sm:px-3 py-1 text-right tabular-nums text-[var(--color-neon-primary)] font-medium">
-                    {at18 != null ? at18.toFixed(dec) : "—"}
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </div>
-    </section>
+    </li>
   );
 }

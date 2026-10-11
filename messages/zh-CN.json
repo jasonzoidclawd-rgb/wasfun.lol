@@ -450,7 +450,21 @@
     "catTrinket": "饰品",
     "catJungle": "打野",
     "catLane": "线上",
-    "buildRateNote": "边框颜色代表各英雄热门出装使用该装备的频率（反映热门程度，不代表强度）。"
+    "buildRateNote": "边框颜色代表各英雄热门出装使用该装备的频率（反映热门程度，不代表强度）。",
+    "kicker": "ARAM 大乱斗商店 · {count} 件装备",
+    "tabMayhem": "大乱斗调整",
+    "tabComponents": "合成材料",
+    "tabConsumables": "消耗品",
+    "sort": "排序",
+    "sortRate": "出装率",
+    "sortName": "名称",
+    "statFilter": "按属性筛选",
+    "statAll": "全部属性",
+    "colItem": "装备",
+    "colRateShort": "出装",
+    "noBuildRate": "未出现在热门出装记录中",
+    "standardCost": "普通模式价格 {cost}",
+    "rateWithin": "在{cls}中排名"
   },
   "patchNotes": {
     "title": "版本更新",
@@ -1556,5 +1570,82 @@
     "billingUnpaid": "付款未成功，会员资格已暂停。请在“管理账单”更新卡片。",
     "billingIncomplete": "结账尚未完成。",
     "billingTrialEnds": "免费试用至 {date}，不会续订"
+  },
+  "champDetail": {
+    "passive": "被动",
+    "rank": "等级",
+    "seconds": "{value} 秒",
+    "ladder": {
+      "damage": "伤害",
+      "cost": "消耗",
+      "cooldown": "冷却",
+      "range": "距离"
+    },
+    "ratio": {
+      "ap": "{value}% 法强",
+      "bonusAd": "{value}% 额外攻击力",
+      "totalAd": "{value}% 攻击力",
+      "health": "{value}% 生命值"
+    },
+    "damageType": {
+      "magic": "魔法伤害",
+      "physical": "物理伤害",
+      "true": "真实伤害"
+    },
+    "cc": {
+      "slow": "减速",
+      "stun": "眩晕",
+      "immobilize": "定身",
+      "knockup": "击飞",
+      "root": "禁锢",
+      "ground": "缚地",
+      "fear": "恐惧",
+      "charm": "魅惑",
+      "suppress": "压制",
+      "taunt": "嘲讽",
+      "silence": "沉默"
+    },
+    "flag": {
+      "aoe": "范围",
+      "dash": "位移",
+      "heal": "治疗",
+      "shield": "护盾"
+    },
+    "passiveScales": "随英雄等级成长，而非技能等级。",
+    "abilitySource": "技能数值来自 Riot 游戏数据（经 CommunityDragon 读取），按技能等级列出，不含装备与强化。",
+    "scalingTitle": "1 到 18 级",
+    "scalingLead": "选择等级，查看{name}在该等级的属性，以及每项属性在全部 {count} 位英雄同等级中的排名。",
+    "scalingLevel": "等级",
+    "scalingLevelValue": "{level} 级",
+    "scalingRank": "{count} 位中第 {rank}",
+    "scalingPerLevel": "每级 +{value}",
+    "scalingFlat": "不随等级成长",
+    "scalingNote": "仅计算基础属性，按 Riot 每级成长公式：不含装备、符文、强化或上方的大乱斗平衡调整。攻速成长按基础攻速计算。",
+    "kinTitle": "相同技能特性，相同强化",
+    "kinLead": "这些英雄与{name}的技能特性标签大多相同，因此适合同一批强化。",
+    "kinShared": "相同的技能特性",
+    "kinExtra": "另有 {tags}",
+    "balance": {
+      "title": "大乱斗平衡调整",
+      "lead": "Riot 在 ARAM 大乱斗中针对个别英雄的调整，每局都生效。下方的基础属性与技能数值为调整前。",
+      "none": "{name} 在大乱斗没有平衡调整，数值与常规模式相同。",
+      "aram": "ARAM {value}",
+      "abilityChanges": "技能调整",
+      "abilityTag": "大乱斗调整",
+      "general": "整体技能",
+      "rules": "造成伤害计入普攻、技能、装备与强化；承受伤害计入普攻、技能与召唤师技能。",
+      "source": "数据来源：League of Legends Wiki（ARAM 表与 ARAM: Mayhem 模式覆盖），CC BY-SA。Riot 在服务器端应用这些调整，游戏文件中没有。",
+      "key": {
+        "dmg_dealt": "造成伤害",
+        "dmg_taken": "承受伤害",
+        "healing": "治疗",
+        "shielding": "护盾",
+        "tenacity": "韧性",
+        "ability_haste": "技能急速",
+        "total_as": "攻击速度",
+        "energyregen_mod": "能量回复"
+      },
+      "englishNote": "技能调整说明为英文。"
+    }
   }
 }
