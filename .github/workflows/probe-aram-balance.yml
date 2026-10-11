@@ -51,24 +51,27 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: map12 and kiwi files
+      - name: mode-specific data
         run: |
           set -u
           R=https://raw.communitydragon.org/latest
           curl -sfL "$R/cdragon/files.exported.txt" -o files.txt || echo "::error::files.exported.txt failed"
-          echo "::notice title=kiwi-files::$(grep -iE 'kiwi|mayhem' files.txt | grep -iE '\.bin' | head -60 | tr '\n' ' ')"
-          echo "::notice title=map12-bins::$(grep -iE '^game/data/maps/shipping/map12/.*\.bin' files.txt | head -80 | tr '\n' ' ')"
-          echo "::notice title=aram-files::$(grep -iE 'aram' files.txt | grep -iE '\.bin' | head -60 | tr '\n' ' ')"
-          curl -sfL "$R/game/data/maps/shipping/map12/map12.bin.json" -o map12.json || echo "::error::map12 fetch failed"
+          echo "::notice title=modespecific::$(grep -iE '^game/maps/modespecificdata/' files.txt | tr '\n' ' ')"
+          echo "::notice title=kiwi-maps::$(grep -iE 'kiwi|mayhem' files.txt | grep -viE 'clientstates|particles|/ux/|\.(png|tex|dds|skn|skl|anm|scb|sco|wpk|bnk)' | head -80 | tr '\n' ' ')"
+          for f in $(grep -iE '^game/maps/modespecificdata/.*\.bin\.json$' files.txt); do
+            curl -sfL "$R/$f" -o "$(basename "$f")" || echo "::error::miss $f"
+          done
+          ls -la
           python3 - <<'PY'
-          import json, collections
-          try: d = json.load(open("map12.json"))
-          except Exception as e: print(f"::error::map12 parse {e}"); raise SystemExit
-          types = collections.Counter(v.get("__type", "?") for v in d.values() if isinstance(v, dict))
-          print("::notice title=map12-types::" + json.dumps(types.most_common(60)))
-          hits = [(k, v) for k, v in d.items() if "teemo" in json.dumps(v).lower()]
+          import json, glob
           def esc(s): return s.replace("%", "%25").replace("\n", "%0A")
-          print(f"::notice title=teemo-objects::count={len(hits)}")
-          for k, v in hits[:4]:
-              print("::notice title=teemo-obj::" + esc(k + " " + json.dumps(v)[:5000]))
+          for f in sorted(glob.glob("*.bin.json")):
+              d = json.load(open(f))
+              raw = json.dumps(d)
+              print(f"::notice title={f}-shape::size={len(raw)} keys={list(d)[:5]} types={sorted({v.get('__type','?') for v in d.values() if isinstance(v, dict)})[:20]}")
+              low = raw.lower()
+              for name in ("teemo", "aatrox"):
+                  k = low.find(name)
+                  if k >= 0:
+                      print(f"::notice title={f}-{name}::" + esc(raw[max(0, k - 1200):k + 2500]))
           PY
