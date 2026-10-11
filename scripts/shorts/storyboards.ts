@@ -116,6 +116,8 @@ export type Scene =
       offset?: number;
       scroll?: number;
       hide?: string[];
+      /** Extra CSS for the captured page (applied with !important by the caller's own rules). */
+      css?: string;
       captionKicker?: string;
       caption?: string;
     }
@@ -655,10 +657,17 @@ export function buildPatchDayStoryboard({ patch, catalogs, labels, locale }: Pat
   if (itemRows.length) {
     scenes.push({ type: "list", dur: 4, kicker, title: labels.sections.new_items, items: itemRows });
   }
+  // The site, scrolled to the first section the clip listed. Its champion frames are coloured by tier,
+  // which the clip never says, so that colour is switched off.
+  const firstSection = championRows.length ? "champions" : augmentRows.length ? "augments" : "new-items";
   scenes.push({
-    type: "site", dur: 4.6, path: `${c.prefix}/patch-notes`, scroll: 560,
-    captionKicker: c.siteKicker, caption: c.patchSite,
+    type: "site", dur: 4.6, path: `${c.prefix}/patch-notes`, from: `section[id$="-${firstSection}"]`, offset: 84, scroll: 420,
+    css: PLAIN_FRAMES_CSS, captionKicker: c.siteKicker, caption: c.patchSite,
   });
   scenes.push(endScene(c, locale));
   return { locale, htmlLang: c.htmlLang, fps: 30, shellPath: `${c.prefix}/patch-notes`, scenes };
 }
+
+/** The site's grade-coloured champion and item frames (`.ent`) drawn as its plain, ungraded edge. */
+const PLAIN_FRAMES_CSS =
+  ".ent{box-shadow:none !important}.ent>.ring{background:#3d3750 !important;animation:none !important}.ent>.sheen{display:none !important}";

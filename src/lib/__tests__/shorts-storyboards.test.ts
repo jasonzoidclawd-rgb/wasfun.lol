@@ -267,6 +267,20 @@ describe("buildPatchDayStoryboard", () => {
     expect(lists(sb).map((scene) => scene.title)).toEqual(["Champion balance", "Item changes"]);
   });
 
+  it("shows the site on the champion section, with the champion tier colours switched off", () => {
+    const site = build("en").scenes.find((scene) => scene.type === "site");
+    expect(site).toMatchObject({ path: "/patch-notes", from: 'section[id$="-champions"]' });
+    // the site colours a champion's frame by tier; a clip never implies one
+    expect((site as { css?: string }).css).toMatch(/\.ent\s*>\s*\.ring/);
+  });
+
+  it("falls back to the next section the patch has when it changes no champions", () => {
+    const patch = patchFixture();
+    patch.sections = patch.sections.filter((section) => section.id !== "champions");
+    const site = build("en", patch).scenes.find((scene) => scene.type === "site");
+    expect(site).toMatchObject({ from: 'section[id$="-new-items"]' });
+  });
+
   it("leaves out augment text changes (a name and 'changed' tells nobody anything) but keeps added and removed ones", () => {
     const patch = patchFixture();
     const augments = patch.sections.find((section) => section.id === "augments")!;

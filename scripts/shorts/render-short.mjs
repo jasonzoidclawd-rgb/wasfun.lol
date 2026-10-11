@@ -118,10 +118,16 @@ nextjs-portal, [data-nextjs-toast], [data-nextjs-dev-tools-button] { display: no
 .card { position: absolute; inset: 0; background:
   radial-gradient(120% 55% at 0% 0%, oklch(0.74 0.19 295 / .26), transparent 62%),
   radial-gradient(90% 45% at 100% 100%, oklch(0.74 0.19 295 / .12), transparent 60%), #0b0a10; }
-.card.silver { --glow: #c9ced8; } .card.gold { --glow: #f2b84b; } .card.prismatic { --glow: #c58bff; }
+.card.silver { --glow: #cbd5e1; } .card.gold { --glow: #ffd700; } .card.prismatic { --glow: #c896ff; }
 .card.silver, .card.gold, .card.prismatic { background:
   radial-gradient(110% 50% at 0% 0%, color-mix(in oklab, var(--glow) 24%, transparent), transparent 62%),
   radial-gradient(90% 45% at 100% 100%, oklch(0.74 0.19 295 / .12), transparent 60%), #0b0a10; }
+/* a slow light drifting over the card, and the clip's own art as a faint watermark */
+.card::after { content: ""; position: absolute; inset: 0; pointer-events: none; background:
+  radial-gradient(46% 30% at calc(26% + var(--t) * 2.4%) calc(36% + var(--t) * .6%), color-mix(in oklab, var(--glow, var(--accent)) 13%, transparent), transparent 70%); }
+.ghost { position: absolute; width: 640px; height: 640px; object-fit: cover; pointer-events: none; opacity: .075;
+  filter: grayscale(1) blur(1.5px); -webkit-mask-image: radial-gradient(closest-side, #000 35%, transparent 100%); mask-image: radial-gradient(closest-side, #000 35%, transparent 100%);
+  transform: translateY(calc(var(--t) * -5px)) rotate(-8deg); }
 .brand { position: absolute; left: 28px; top: 28px; display: flex; align-items: center; gap: 10px;
   font: 800 26px/1 var(--display); letter-spacing: .02em; text-transform: uppercase; }
 .brand i { width: 16px; height: 16px; background: var(--accent); display: block; }
@@ -134,7 +140,7 @@ nextjs-portal, [data-nextjs-toast], [data-nextjs-dev-tools-button] { display: no
   height: 104px; padding: 0 20px 0 0; background: #13111b; border: 1px solid #221e2e; margin-bottom: 14px; }
 .row .bar { align-self: stretch; }
 .row.has-art { grid-template-columns: 8px 68px minmax(0,1fr) auto; }
-.row .art { width: 68px; height: 68px; border-width: 2px; }
+.row .art { width: 68px; height: 68px; --b: 3px; --r: 9px; --k: 1.4; }
 .row .art .mono { font-size: 28px; }
 .rval { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
 .rval .chip { font-size: 14px; padding: 5px 8px; }
@@ -159,22 +165,43 @@ nextjs-portal, [data-nextjs-toast], [data-nextjs-dev-tools-button] { display: no
 .legal { color: #8d86a0; line-height: 1.4; font: 500 12px/1.4 system-ui, sans-serif; }
 .progress { position: absolute; left: 0; top: 0; height: 5px; width: calc(var(--p, 0) * 100%); background: var(--accent); }
 
-/* art: squared frames in the rarity colour, like the site's entity frames */
-.art { position: relative; flex: none; background: #13111b; border: 3px solid var(--rc, #3a3548); overflow: hidden; }
-.art img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.art .mono { width: 100%; height: 100%; display: grid; place-items: center; font: 800 44px/1 var(--display); color: var(--rc, #b9b3c6); background: #1a1726; }
-.art.silver { --rc: #c9ced8; } .art.gold { --rc: #f2b84b; } .art.prismatic { --rc: #c58bff; }
-.art.glow { box-shadow: 0 0 0 1px #0b0a10, 0 0 54px color-mix(in oklab, var(--rc) 55%, transparent); }
+/* art: the site's chrome frames (globals.css .aug-icon and .ent). An augment is Riot's art in
+   black and white inside a rotating rarity ring with a sheen; a champion or item gets the
+   site's plain, ungraded edge, so a clip never hints at a tier. The ring and sheen run on --t,
+   so the spin is as deterministic as every other animation here. --b ring width, --r radius,
+   --k glow scale. */
+.art { --b: 3px; --r: 9px; --k: 1.4; position: relative; display: block; flex: none; isolation: isolate; overflow: hidden;
+  border-radius: var(--r); background: #1f1b2a; }
+.art > .ring { position: absolute; left: -50%; top: -50%; width: 200%; height: 200%; background: #3d3750;
+  animation: ov-spin var(--spin, 12s) linear infinite paused; animation-delay: calc(var(--t) * -1s); }
+.art > .tile { position: absolute; inset: var(--b); border-radius: calc(var(--r) - 2px); overflow: hidden; background: #000; }
+.art > .tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.art.aug > .tile img { filter: grayscale(1) contrast(1.1); }
+.art .mono { width: 100%; height: 100%; display: grid; place-items: center; font: 800 44px/1 var(--display); color: #f4f2f7; background: #1a1726; }
+.art > .sheen { position: absolute; top: 0; bottom: 0; left: 0; width: 60%; pointer-events: none; transform: translateX(-140%) skewX(-20deg);
+  background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.34), rgba(255,255,255,0));
+  animation: ov-sheen 4s ease-in-out infinite paused; animation-delay: calc(var(--t) * -1s); }
+.art.plain > .sheen { display: none; }
+.art.aug.prismatic { --spin: 4.8s; box-shadow: 0 0 calc(10px * var(--k)) rgba(200,150,255,.6), 0 0 calc(20px * var(--k)) rgba(124,245,196,.22); }
+.art.aug.prismatic > .ring { background: conic-gradient(from 0deg, #ff7ad9, #c896ff, #8b9dff, #7fdcff, #7cf5c4, #fff28a, #ffb86b, #ff7ad9); }
+.art.aug.gold { --spin: 8s; box-shadow: 0 0 calc(9px * var(--k)) rgba(255,215,0,.45), 0 0 calc(16px * var(--k)) rgba(255,170,0,.15); }
+.art.aug.gold > .ring { background: conic-gradient(from 0deg, #fff6c2, #ffd700, #a8740c, #ffe36b, #fffbe6, #c9971a, #fff6c2); }
+.art.aug.silver { --spin: 12s; box-shadow: 0 0 calc(7px * var(--k)) rgba(203,213,225,.28); }
+.art.aug.silver > .ring { background: conic-gradient(from 0deg, #ffffff, #cbd5e1, #5b6678, #e2e8f0, #ffffff, #8a97ab, #ffffff); }
+.art.aug.silver > .sheen { background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.2), rgba(255,255,255,0)); animation-duration: 6.4s; }
+@keyframes ov-spin { to { transform: rotate(1turn); } }
+@keyframes ov-sheen { 0%, 55% { transform: translateX(-140%) skewX(-20deg); } 82%, 100% { transform: translateX(180%) skewX(-20deg); } }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { font: 800 17px/1 var(--display); letter-spacing: .09em; text-transform: uppercase; padding: 7px 10px; border: 1.5px solid #3a3548; color: #b9b3c6; white-space: nowrap; }
-.chip.silver { color: #c9ced8; border-color: #c9ced8aa; } .chip.gold { color: #f2b84b; border-color: #f2b84baa; }
-.chip.prismatic { color: #c58bff; border-color: #c58bffaa; }
+/* the site's rarity chip: the rarity colour at 55% for the edge and 10% for the fill */
+.chip.silver { color: #94a3b8; border-color: #94a3b88c; background: #94a3b81a; } .chip.gold { color: #ffd700; border-color: #ffd70080; background: #ffd7001a; }
+.chip.prismatic { color: #c896ff; border-color: #c896ff8c; background: #c896ff1a; }
 .chip.buff { color: #22c55e; border-color: #22c55e88; } .chip.nerf { color: #ef4444; border-color: #ef444488; }
 
 /* explainer */
 .xcol { position: absolute; left: 28px; right: 72px; top: 80px; display: flex; flex-direction: column; gap: 16px; }
 .xhead { display: flex; gap: 16px; align-items: center; margin-top: 6px; }
-.xhead .art { width: 92px; height: 92px; }
+.xhead .art { width: 92px; height: 92px; --b: 4px; --r: 12px; --k: 2; }
 .xhead .nm { font-weight: 800; text-transform: uppercase; line-height: .98; letter-spacing: .01em; font-size: 42px; }
 .cjk .xhead .nm { font-size: 36px; line-height: 1.1; }
 .xlabel { display: flex; align-items: center; gap: 12px; margin-top: 4px; }
@@ -204,14 +231,14 @@ nextjs-portal, [data-nextjs-toast], [data-nextjs-dev-tools-button] { display: no
 
 /* hero */
 .hero-art { position: absolute; left: 28px; top: 132px; width: 212px; height: 212px; }
-.hero-art .art { width: 100%; height: 100%; }
+.hero-art .art { width: 100%; height: 100%; --b: 8px; --r: 20px; --k: 5; }
 .hero-art .mono { font-size: 96px; }
 `;
 
 const RARITY = {
-  silver: { color: "#c9ced8" },
-  gold: { color: "#f2b84b" },
-  prismatic: { color: "#c58bff" },
+  silver: { color: "#cbd5e1" },
+  gold: { color: "#ffd700" },
+  prismatic: { color: "#c896ff" },
 };
 
 // ------------------------------------------------------------------ art
@@ -248,7 +275,14 @@ function artMarkup(art, rarity, cls = "") {
   const letter = esc([...String(art?.alt ?? "?")][0]?.toUpperCase() ?? "?");
   const attrs = `data-qa="art" data-art-id="${esc(art ? `${art.kind}:${art.id}` : "none")}" data-art-via="${r?.via ?? "none"}"`;
   const img = r?.src ? `<img src="${esc(r.src)}" alt="${esc(art.alt)}" />` : `<div class="mono">${letter}</div>`;
-  return `<div class="art ${rarity ?? ""} ${cls}" ${attrs}>${img}</div>`;
+  // Augments wear their rarity ring; champions and items the site's plain, ungraded edge.
+  const kind = art?.kind === "aug" ? `aug ${rarity === "prismatic" || rarity === "gold" ? rarity : "silver"}` : "plain";
+  return `<div class="art ${kind} ${cls}" ${attrs}><span class="ring"></span><span class="tile">${img}</span><span class="sheen"></span></div>`;
+}
+
+function ghostMarkup(art, style) {
+  const r = resolveArt(art);
+  return r?.src ? `<img class="ghost" src="${esc(r.src)}" alt="" style="${style}" />` : "";
 }
 
 // ------------------------------------------------------------- scene markup
@@ -295,6 +329,7 @@ function cardScene(scene) {
       .join("");
     return `
       <div class="card ${scene.rarity ?? ""}"></div>
+      ${ghostMarkup(scene.art, "right:-190px;top:300px")}
       <div class="brand"><i></i>wasfun.lol</div>
       <div class="hero-art pop" style="--d:.05">${artMarkup(scene.art, scene.rarity, "glow")}</div>
       <div class="body" style="top:372px;right:56px" data-qa="text">
@@ -313,6 +348,7 @@ function cardScene(scene) {
     const rc = RARITY[scene.rarity]?.color ?? "var(--accent)";
     return `
       <div class="card ${scene.rarity ?? ""}"></div>
+      ${ghostMarkup(scene.art, "right:-250px;top:130px")}
       <div class="brand"><i></i>wasfun.lol</div>
       <div class="xcol" style="--rc:${rc}">
         <div class="xhead rise" style="--d:0">
@@ -334,6 +370,7 @@ function cardScene(scene) {
         .join(" ");
     return `
       <div class="card ${scene.rarity ?? ""}"></div>
+      ${ghostMarkup(scene.art, "right:-250px;top:130px")}
       <div class="brand"><i></i>wasfun.lol</div>
       <div class="xcol" style="--rc:${rc}">
         <div class="xhead rise" style="--d:0">
@@ -443,18 +480,18 @@ async function ensurePage(url) {
   loadedUrl = url;
 }
 
-async function mountOverlay(scene, siteHide) {
+async function mountOverlay(scene, siteHide, siteCss = "") {
   const html =
     (scene.type === "site" ? captionMarkup(scene) : cardScene(scene) + captionMarkup(scene)) +
     `<div class="progress"></div>`;
   await page.evaluate(
-    ({ css, html, fontLink, siteHide, cjkClass }) => {
+    ({ css, html, fontLink, siteHide, siteCss, cjkClass }) => {
       document.getElementById("__ov")?.remove();
       document.getElementById("__ov_css")?.remove();
       document.getElementById("__ov_font")?.remove();
       const style = document.createElement("style");
       style.id = "__ov_css";
-      style.textContent = css + (siteHide.length ? `${siteHide.join(",")}{display:none !important}` : "");
+      style.textContent = css + (siteHide.length ? `${siteHide.join(",")}{display:none !important}` : "") + siteCss;
       document.head.appendChild(style);
       if (fontLink) {
         const link = document.createElement("link");
@@ -475,7 +512,7 @@ async function mountOverlay(scene, siteHide) {
         if (cs.position === "fixed" && el.getBoundingClientRect().bottom >= innerHeight - 2) el.style.display = "none";
       }
     },
-    { css: CSS, html, fontLink, siteHide, cjkClass: sb.locale !== "en" },
+    { css: CSS, html, fontLink, siteHide, siteCss, cjkClass: sb.locale !== "en" },
   );
   await page.evaluate(async () => {
     await Promise.all(["800 40px BcDisplay", "700 20px BcDisplay", "600 30px BcBody", "800 30px BcBody"].map((f) => document.fonts.load(f).catch(() => [])));
@@ -483,6 +520,9 @@ async function mountOverlay(scene, siteHide) {
     // Art: wait for every image, swap failures for a monogram and mark them.
     const imgs = [...document.querySelectorAll("#__ov .art img")];
     await Promise.all(imgs.map((img) => (img.complete ? Promise.resolve() : new Promise((r) => { img.onload = r; img.onerror = r; setTimeout(r, 15000); }))));
+    const ghosts = [...document.querySelectorAll("#__ov .ghost")];
+    await Promise.all(ghosts.map((g) => (g.complete ? Promise.resolve() : new Promise((r) => { g.onload = r; g.onerror = r; setTimeout(r, 15000); }))));
+    for (const g of ghosts) if (g.naturalWidth === 0) g.style.visibility = "hidden";
     for (const img of imgs) {
       if (img.naturalWidth === 0) {
         const holder = img.closest(".art");
@@ -552,7 +592,7 @@ for (const scene of scenes) {
   const shellUrl =
     scene.type === "site" ? base + scene.path : needsSite ? base + (sb.shellPath ?? scenes.find((s) => s.type === "site")?.path ?? "/") : null;
   await ensurePage(shellUrl);
-  await mountOverlay(scene, scene.hide ?? []);
+  await mountOverlay(scene, scene.hide ?? [], scene.css ?? "");
 
   let y0 = 0;
   let y1 = 0;
