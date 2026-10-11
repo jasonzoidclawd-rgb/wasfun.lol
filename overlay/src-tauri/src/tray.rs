@@ -1,0 +1,136 @@
+//! The tray icon: the only visible part of the app besides the game overlay.
+//!
+//! The menu shows one status line (what the overlay is doing, or what blocks
+//! it) and has three actions: toggle the on-screen diagnostics, check for
+//! updates and exit. The frontend writes the status line; the icon tooltip
+//! repeats it.
+
+use tauri::menu::{Menu, MenuItem, PredefinedMenuItem};
+use tauri::tray::{TrayIcon, TrayIconBuilder};
+use tauri::{AppHandle, Emitter, Manager, Wry};
+
+pub const TRAY_STATUS: &str = "status";
+pub const TRAY_DIAGNOSTICS: &str = "diagnostics";
+pub const TRAY_CHECK_UPDATES: &str = "check-updates";
+pub const TRAY_QUIT: &str = "quit";
+
+pub const CHECK_FOR_UPDATES_EVENT: &str = "check-for-updates";
+pub const TOGGLE_DIAGNOSTICS_EVENT: &str = "toggle-diagnostics";
+
+/// Windows cuts a tray tooltip at 127 UTF-16 units; leave room for the title.
+const MAX_STATUS_CHARS: usize = 90;
+const IDLE_STATUS: &str = "Starting…";
+
+/// The pieces of the tray the frontend updates after startup.
+pub struct TrayHandles {
+    status: MenuItem<Wry>,
+    icon: TrayIcon<Wry>,
+}
+
+/// A status line short enough for the tray tooltip.
+pub fn clip_status(text: &str) -> String {
+    let line = text.lines().next().unwrap_or("").trim();
+    if line.chars().count() <= MAX_STATUS_CHARS {
+        return line.to_string();
+    }
+    let mut clipped: String = line.chars().take(MAX_STATUS_CHARS - 1).collect();
+    clipped.push('…');
+    clipped
+}
+
+pub fn build(app: &AppHandle) -> tauri::Result<()> {
+    let status = MenuItem::with_id(app, TRAY_STATUS, IDLE_STATUS, false, None::<&str>)?;
+    let separator = PredefinedMenuItem::separator(app)?;
+    let diagnostics = MenuItem::with_id(
+        app,
+        TRAY_DIAGNOSTICS,
+        "Show or hide diagnostics",
+        true,
+        None::<&str>,
+    )?;
+    let updates = MenuItem::with_id(
+        app,
+        TRAY_CHECK_UPDATES,
+        "Check for updates",
+        true,
+        None::<&str>,
+    )?;
+    let quit = MenuItem::with_id(app, TRAY_QUIT, "Exit", true, None::<&str>)?;
+    let menu = Menu::with_items(app, &[&status, &separator, &diagnostics, &updates, &quit])?;
+
+    let mut builder = TrayIconBuilder::with_id("wasfun")
+        .menu(&menu)
+        .tooltip(tooltip(IDLE_STATUS))
+        .on_menu_event(|app, event| handle_menu_event(app, event.id.as_ref()));
+    if let Some(icon) = app.default_window_icon().cloned() {
+        builder = builder.icon(icon);
+    }
+    let icon = builder.build(app)?;
+
+    app.manage(TrayHandles { status, icon });
+    Ok(())
+}
+
+fn tooltip(status: &str) -> String {
+    format!("wasfun.lol\n{status}")
+}
+
+fn handle_menu_event(app: &AppHandle, id: &str) {
+    match id {
+        TRAY_DIAGNOSTICS => {
+            let _ = app.emit(TOGGLE_DIAGNOSTICS_EVENT, ());
+        }
+        TRAY_CHECK_UPDATES => {
+            let _ = app.emit(CHECK_FOR_UPDATES_EVENT, ());
+        }
+        TRAY_QUIT => app.exit(0),
+        _ => {}
+    }
+}
+
+/// The frontend reports what the overlay is doing; show it in the menu and tooltip.
+#[tauri::command]
+pub fn set_tray_status(handles: tauri::State<'_, TrayHandles>, text: String) {
+    let status = clip_status(&text);
+    let _ = handles.status.set_text(&status);
+    let _ = handles.icon.set_tooltip(Some(tooltip(&status)));
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn events_match_what_the_frontend_listens_for() {
+        assert_eq!(CHECK_FOR_UPDATES_EVENT, "check-for-updates");
+        assert_eq!(TOGGLE_DIAGNOSTICS_EVENT, "toggle-diagnostics");
+    }
+
+    #[test]
+    fn short_status_is_kept_as_is() {
+        assert_eq!(
+            clip_status("Mayhem game · reading the augment screen"),
+            "Mayhem game · reading the augment screen"
+        );
+    }
+
+    #[test]
+    fn long_status_is_cut_to_fit_the_tooltip() {
+        let clipped = clip_status(&"x".repeat(300));
+        assert_eq!(clipped.chars().count(), MAX_STATUS_CHARS);
+        assert!(clipped.ends_with('…'));
+        assert!(tooltip(&clipped).encode_utf16().count() <= 127);
+    }
+
+    #[test]
+    fn only_the_first_line_is_shown() {
+        assert_eq!(clip_status("  first line  \nsecond"), "first line");
+        assert_eq!(clip_status(""), "");
+    }
+
+    #[test]
+    fn multibyte_text_is_cut_on_characters() {
+        let clipped = clip_status(&"字".repeat(200));
+        assert_eq!(clipped.chars().count(), MAX_STATUS_CHARS);
+    }
+}

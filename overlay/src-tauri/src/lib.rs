@@ -14,8 +14,8 @@ pub mod member;
 pub mod ocr;
 mod sanitize;
 pub mod settings;
+mod tray;
 mod upload_queue;
-mod windows;
 
 #[cfg(target_os = "macos")]
 #[macro_use]
@@ -188,18 +188,6 @@ fn check_ocr() -> bool {
     ocr::is_available()
 }
 
-#[tauri::command]
-fn check_screen_capture_available() -> bool {
-    let Ok(monitors) = xcap::Monitor::all() else {
-        return false;
-    };
-    let Some(monitor) = monitors.into_iter().next() else {
-        return false;
-    };
-
-    monitor.capture_image().is_ok()
-}
-
 struct MonitorSnapshot {
     monitor: xcap::Monitor,
     info: calibration::MonitorInfo,
@@ -333,58 +321,6 @@ fn selected_monitor_index(
         .iter()
         .position(|snapshot| snapshot.monitor.is_primary().unwrap_or(false))
         .unwrap_or(0)
-}
-
-fn detect_overlay_calibration() -> Result<calibration::OverlayCalibration, String> {
-    let monitors = monitor_snapshots()?;
-    let game_window = find_league_window();
-    let monitor_index = selected_monitor_index(&monitors, game_window.as_ref());
-
-    Ok(calibration::select_viewport(
-        &monitors[monitor_index].info,
-        game_window.as_ref(),
-    ))
-}
-
-#[cfg(target_os = "windows")]
-fn apply_overlay_window_bounds(
-    app: &tauri::AppHandle,
-    calibration: &calibration::OverlayCalibration,
-) -> Result<(), String> {
-    use tauri::{Manager, PhysicalPosition, PhysicalSize, Position, Size};
-
-    let Some(window) = app.get_webview_window("overlay") else {
-        return Ok(());
-    };
-
-    window
-        .set_position(Position::Physical(PhysicalPosition {
-            x: calibration.viewport.x,
-            y: calibration.viewport.y,
-        }))
-        .map_err(|e| format!("Overlay position failed: {}", e))?;
-    window
-        .set_size(Size::Physical(PhysicalSize {
-            width: calibration.viewport.width,
-            height: calibration.viewport.height,
-        }))
-        .map_err(|e| format!("Overlay size failed: {}", e))?;
-
-    Ok(())
-}
-
-#[tauri::command]
-fn get_overlay_calibration(
-    app: tauri::AppHandle,
-) -> Result<calibration::OverlayCalibration, String> {
-    let calibration = detect_overlay_calibration()?;
-
-    #[cfg(target_os = "windows")]
-    apply_overlay_window_bounds(&app, &calibration)?;
-    #[cfg(not(target_os = "windows"))]
-    let _ = &app;
-
-    Ok(calibration)
 }
 
 fn capture_card_name_crops() -> Result<Vec<(usize, image::DynamicImage)>, String> {
@@ -526,54 +462,8 @@ async fn probe_augment_api() -> Result<String, String> {
 
 // ─── Dock & Settings Commands ───────────────────────────────────────────────
 
-/// Hide app from Dock (accessory mode — no Dock icon, no menu bar)
-#[tauri::command]
-fn set_dock_visible(visible: bool) {
-    #[cfg(target_os = "macos")]
-    unsafe {
-        use cocoa::appkit::NSApplicationActivationPolicy;
-        let app: cocoa::base::id = objc::msg_send![objc::class!(NSApplication), sharedApplication];
-        let policy = if visible {
-            NSApplicationActivationPolicy::NSApplicationActivationPolicyRegular
-        } else {
-            NSApplicationActivationPolicy::NSApplicationActivationPolicyAccessory
-        };
-        let _: () = objc::msg_send![app, setActivationPolicy: policy];
-    }
-}
-
-/// Toggle mouse event pass-through on the overlay window
-#[tauri::command]
-fn set_click_through(app: tauri::AppHandle, ignore: bool) {
-    // Windows and Linux: without this the full-screen overlay swallows every
-    // click meant for the game or desktop underneath it.
-    #[cfg(not(target_os = "macos"))]
-    {
-        use tauri::Manager;
-        if let Some(window) = app.get_webview_window("overlay") {
-            let _ = window.set_ignore_cursor_events(ignore);
-        }
-    }
-    #[cfg(target_os = "macos")]
-    {
-        use tauri::Manager;
-        if let Some(window) = app.get_webview_window("overlay") {
-            let ns_win_ptr = window.ns_window().unwrap();
-            unsafe {
-                use cocoa::appkit::NSWindow;
-                let ns_win = ns_win_ptr as cocoa::base::id;
-                ns_win.setIgnoresMouseEvents_(if ignore {
-                    cocoa::base::YES
-                } else {
-                    cocoa::base::NO
-                });
-            }
-        }
-    }
-}
-
-/// How League is set to display, read from its settings files. The main window
-/// uses it to explain why the overlay may not show in Fullscreen.
+/// How League is set to display, read from its settings files. The tray status
+/// line uses it to explain why the overlay cannot show in Fullscreen.
 #[tauri::command]
 fn get_display_mode() -> display_mode::DisplayMode {
     display_mode::read_display_mode(&lcu::league_install_directories())
@@ -612,17 +502,6 @@ fn is_league_foreground() -> bool {
     }
 }
 
-/// Open macOS System Settings → Privacy → Screen Recording
-#[tauri::command]
-fn open_screen_recording_settings() {
-    #[cfg(target_os = "macos")]
-    {
-        let _ = std::process::Command::new("open")
-            .arg("x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture")
-            .spawn();
-    }
-}
-
 // ─── App Entry ──────────────────────────────────────────────────────────────
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
@@ -638,15 +517,12 @@ pub fn run() {
             get_game_hash,
             get_live_player_data,
             check_ocr,
-            check_screen_capture_available,
             detect_augment_names,
-            get_overlay_calibration,
             probe_augment_api,
-            set_dock_visible,
-            set_click_through,
-            open_screen_recording_settings,
             is_league_foreground,
             get_display_mode,
+            game_window::get_game_window_state,
+            tray::set_tray_status,
             collector::get_collector_status,
             collector::set_collector_consent,
             collector::set_collector_paused,
@@ -658,7 +534,6 @@ pub fn run() {
             detection::get_game_detection,
             settings::get_settings,
             settings::set_settings,
-            windows::get_app_info,
         ])
         .setup(|app| {
             use tauri::Manager;
@@ -673,53 +548,8 @@ pub fn run() {
                 .map_err(std::io::Error::other)?;
             app.manage(member_state);
 
-            // ─── System Tray Icon ──────────────────────────────────────
-            {
-                use tauri::menu::{Menu, MenuItem};
-                use tauri::tray::TrayIconBuilder;
-
-                let open_item = MenuItem::with_id(
-                    app,
-                    windows::TRAY_OPEN_MAIN,
-                    "Open wasfun.lol",
-                    true,
-                    None::<&str>,
-                )?;
-                let updates_item = MenuItem::with_id(
-                    app,
-                    windows::TRAY_CHECK_UPDATES,
-                    "Check for updates",
-                    true,
-                    None::<&str>,
-                )?;
-                let quit_item = MenuItem::with_id(app, windows::TRAY_QUIT, "Exit", true, None::<&str>)?;
-                let menu = Menu::with_items(app, &[&open_item, &updates_item, &quit_item])?;
-
-                let mut tray_builder = TrayIconBuilder::new()
-                    .menu(&menu)
-                    .tooltip(if cfg!(target_os = "macos") {
-                        "wasfun.lol\n⌘Q disabled — right-click to exit\nOr ⌘⌥⎋ → Force Quit"
-                    } else {
-                        "wasfun.lol\nRight-click to open or exit"
-                    })
-                    .on_menu_event(|app, event| {
-                        windows::handle_tray_menu_event(app, event.id.as_ref());
-                    });
-
-                if let Some(icon) = app.default_window_icon().cloned() {
-                    tray_builder = tray_builder.icon(icon);
-                }
-
-                tray_builder.build(app)?;
-            }
-
-            // First launch needs an interface: the overlay window is transparent.
-            // DEV-ONLY test mode (WASFUN_OVERLAY_TEST=1, debug builds) skips it.
-            let overlay_test_mode = cfg!(debug_assertions)
-                && std::env::var("WASFUN_OVERLAY_TEST").as_deref() == Ok("1");
-            if !overlay_test_mode {
-                windows::show_main_window(app.handle())?;
-            }
+            // The tray is the only interface besides the overlay itself.
+            tray::build(app.handle())?;
             detection::start_detection_loop(app.handle().clone());
             game_window::start_follow_loop(app.handle().clone());
 

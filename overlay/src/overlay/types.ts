@@ -1,0 +1,65 @@
+// Shapes the Rust side sends. Field names are exactly what it serialises.
+
+export type GamePhase =
+  | "none"
+  | "lobby"
+  | "matchmaking"
+  | "readyCheck"
+  | "champSelect"
+  | "gameStart"
+  | "inProgress"
+  | "reconnect"
+  | "waitingForStats"
+  | "preEndOfGame"
+  | "endOfGame"
+  | "unknown";
+
+/** `game-detection` payload: what the League client says about the current game. */
+export interface GameDetection {
+  client_found: boolean;
+  phase: GamePhase;
+  queue_id: number | null;
+  is_mayhem: boolean;
+  game_id: string | null;
+}
+
+/** `game-window` payload: the in-game window, from top-level window queries. */
+export interface GameWindowState {
+  found: boolean;
+  foreground: boolean;
+}
+
+/** How League is set to display, read from its settings files. */
+export type DisplayMode = "fullscreen" | "windowed" | "borderless" | "unknown";
+
+/** Live Client API snapshot of the local player. */
+export interface LivePlayerData {
+  champion: string;
+  level: number;
+  is_dead: boolean;
+  game_time: number;
+  game_mode: string;
+}
+
+/** One card-name crop read by OCR; `region_index` is the card slot, 0 to 2. */
+export interface DetectedAugment {
+  text: string;
+  region_index: number;
+}
+
+export const GAME_DETECTION_EVENT = "game-detection";
+export const GAME_WINDOW_EVENT = "game-window";
+export const CHECK_FOR_UPDATES_EVENT = "check-for-updates";
+export const TOGGLE_DIAGNOSTICS_EVENT = "toggle-diagnostics";
+
+/** Phases in which the 3D game is running and the augment screens can appear. */
+const PLAYING: ReadonlySet<GamePhase> = new Set<GamePhase>(["inProgress", "reconnect"]);
+
+export function isPlaying(detection: GameDetection | null): boolean {
+  return detection !== null && PLAYING.has(detection.phase);
+}
+
+/** An ARAM Mayhem game is running right now. */
+export function isMayhemInProgress(detection: GameDetection | null): boolean {
+  return detection !== null && detection.is_mayhem && isPlaying(detection);
+}

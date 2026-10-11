@@ -1,7 +1,4 @@
-export interface GameWindowState {
-  found: boolean;
-  foreground: boolean;
-}
+import type { GameWindowState } from "./types";
 
 /** How long the frame stays up after the overlay locks onto the game. */
 export const LOCK_ON_FLASH_MS = 3000;

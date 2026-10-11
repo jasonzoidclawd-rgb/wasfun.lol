@@ -2,6 +2,8 @@
 
 **Status:** CURRENT OPERATIONAL HANDOFF · **Scope:** overlay focus/consent, auth, entitlement, collector, member coach, packaging · **Verified at:** 2026-10-05 against origin/main 86527dc
 
+> **2026-10-11 update (draft PR #124): the overlay is now a lean in-game layer.** The main, popup, consent and collector windows, member sign-in, the coach panel and the 1,000-line `App.tsx` are removed from the running app. What runs: one transparent click-through `overlay` window that follows the League game window (`src-tauri/src/game_window.rs`, Windows), a tray icon with a status line, diagnostics toggle, update check and exit (`src-tauri/src/tray.rs`), and the frontend in `src/overlay/` (scan loop `useAugmentScan.ts`, offer rules `offer.ts`, status text `status.ts`). Grades come from `DEFAULT_MODEL_CONFIG`, no sign-in. Nothing collects or uploads: the collector, member, settings and upload-queue Rust modules and their commands are still compiled and registered but the frontend no longer calls them, so the sections below describe code that is parked, not running. They return as a second step (owner decision "Lean first", 2026-10-11). Last version run on a real PC: v0.2.0 (before this rewrite).
+
 Context only; it grants no permission to change runtime behavior without a task. Re-derive from code before acting. Tauri 2 app in `overlay/`; the Tauri `identifier` stays `com.mayhem-oracle.overlay` (`overlay/src-tauri/tauri.conf.json`). `MAYHEM_*` env names are legacy config names.
 
 Superseded 2026-10-05: earlier versions of this file prohibited public augment win-rate pages; the owner decision of 2026-09-27 reversed that (see Public statistics policy).

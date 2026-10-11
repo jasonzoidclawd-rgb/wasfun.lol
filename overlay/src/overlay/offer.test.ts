@@ -1,0 +1,147 @@
+import { describe, expect, it } from "vitest";
+import {
+  CLEAR_FRAMES,
+  CONFIRM_FRAMES,
+  EMPTY_TRACKER,
+  ERROR_INTERVAL_MS,
+  type OfferTracker,
+  OFFER_INTERVAL_MS,
+  WATCH_INTERVAL_MS,
+  offerConfirmed,
+  offerSlots,
+  pendingThreshold,
+  roundForThreshold,
+  scanDelay,
+  trackOffer,
+} from "./offer";
+
+const card = (slug: string, regionIndex: number) => ({ augment: { slug }, regionIndex });
+const full = [card("a", 0), card("b", 1), card("c", 2)];
+
+describe("pendingThreshold", () => {
+  it("is null before the first augment level", () => {
+    expect(pendingThreshold(1, 0)).toBeNull();
+    expect(pendingThreshold(2, 0)).toBeNull();
+  });
+
+  it("opens at each augment level and closes once it is handled", () => {
+    expect(pendingThreshold(3, 0)).toBe(3);
+    expect(pendingThreshold(4, 0)).toBe(3);
+    expect(pendingThreshold(3, 3)).toBeNull();
+    expect(pendingThreshold(7, 3)).toBe(7);
+    expect(pendingThreshold(15, 11)).toBe(15);
+  });
+
+  it("gives up on a pick the player is two levels past", () => {
+    expect(pendingThreshold(5, 0)).toBeNull();
+    expect(pendingThreshold(6, 3)).toBeNull();
+    expect(pendingThreshold(17, 15)).toBeNull();
+  });
+
+  it("jumps to the newest level when an earlier one was never handled", () => {
+    expect(pendingThreshold(11, 0)).toBe(11);
+    expect(pendingThreshold(12, 3)).toBe(11);
+  });
+});
+
+describe("roundForThreshold", () => {
+  it("maps augment levels to rounds one to four", () => {
+    expect([3, 7, 11, 15].map(roundForThreshold)).toEqual([1, 2, 3, 4]);
+  });
+});
+
+describe("offerSlots", () => {
+  it("lists the augments by card slot, whatever order they were read in", () => {
+    expect(offerSlots(full)).toEqual(["a", "b", "c"]);
+    expect(offerSlots([card("c", 2), card("a", 0), card("b", 1)])).toEqual(["a", "b", "c"]);
+  });
+
+  it("is null unless three distinct cards fill slots 0 to 2", () => {
+    expect(offerSlots([])).toBeNull();
+    expect(offerSlots(full.slice(0, 2))).toBeNull();
+    expect(offerSlots([card("a", 0), card("a", 1), card("c", 2)])).toBeNull();
+    expect(offerSlots([card("a", 0), card("b", 0), card("c", 2)])).toBeNull();
+    expect(offerSlots([card("a", 0), card("b", 1), card("c", 3)])).toBeNull();
+  });
+});
+
+describe("trackOffer", () => {
+  const seen = (tracker: OfferTracker, ...frames: Array<ReturnType<typeof card>[]>) =>
+    frames.reduce(trackOffer, tracker);
+
+  it("shows an offer only once the same three cards are read twice", () => {
+    let tracker = trackOffer(EMPTY_TRACKER, full);
+    expect(offerConfirmed(tracker)).toBe(false);
+    tracker = trackOffer(tracker, full);
+    expect(tracker.hits).toBe(CONFIRM_FRAMES);
+    expect(offerConfirmed(tracker)).toBe(true);
+  });
+
+  it("restarts the count when a different offer appears", () => {
+    const tracker = seen(EMPTY_TRACKER, full, full, [card("d", 0), card("e", 1), card("f", 2)]);
+    expect(tracker).toMatchObject({ key: "d|e|f", hits: 1, misses: 0 });
+    expect(offerConfirmed(tracker)).toBe(false);
+  });
+
+  it("keeps a confirmed offer through short OCR dropouts", () => {
+    let tracker = seen(EMPTY_TRACKER, full, full);
+    for (let miss = 1; miss < CLEAR_FRAMES; miss++) {
+      tracker = trackOffer(tracker, []);
+      expect(offerConfirmed(tracker)).toBe(true);
+    }
+    tracker = trackOffer(tracker, full);
+    expect(tracker.misses).toBe(0);
+  });
+
+  it("keeps the offer when one card is unreadable but the other two agree", () => {
+    let tracker = seen(EMPTY_TRACKER, full, full);
+    for (let frame = 0; frame < CLEAR_FRAMES * 3; frame++) {
+      tracker = trackOffer(tracker, [card("a", 0), card("c", 2)]);
+      expect(offerConfirmed(tracker)).toBe(true);
+    }
+  });
+
+  it("does not keep the offer alive on cards that disagree with it", () => {
+    let tracker = seen(EMPTY_TRACKER, full, full);
+    for (let frame = 0; frame < CLEAR_FRAMES; frame++) {
+      tracker = trackOffer(tracker, [card("a", 0), card("x", 2)]);
+    }
+    expect(tracker).toEqual(EMPTY_TRACKER);
+  });
+
+  it("does not confirm an offer from partial reads alone", () => {
+    const tracker = seen(EMPTY_TRACKER, [card("a", 0), card("b", 1)], [card("a", 0), card("b", 1)]);
+    expect(offerConfirmed(tracker)).toBe(false);
+  });
+
+  it("clears after enough frames without the offer", () => {
+    let tracker = seen(EMPTY_TRACKER, full, full);
+    for (let miss = 0; miss < CLEAR_FRAMES; miss++) tracker = trackOffer(tracker, []);
+    expect(tracker).toEqual(EMPTY_TRACKER);
+    expect(offerConfirmed(tracker)).toBe(false);
+  });
+
+  it("never confirms noise that keeps changing", () => {
+    let tracker = EMPTY_TRACKER;
+    const noise = [
+      full,
+      [],
+      [card("d", 0), card("e", 1), card("f", 2)],
+      [],
+      [card("x", 0), card("y", 1), card("z", 2)],
+    ];
+    for (const frame of noise) {
+      tracker = trackOffer(tracker, frame);
+      expect(offerConfirmed(tracker)).toBe(false);
+    }
+  });
+});
+
+describe("scanDelay", () => {
+  it("looks fast while an offer may be up and slowly while waiting", () => {
+    expect(scanDelay(EMPTY_TRACKER)).toBe(WATCH_INTERVAL_MS);
+    expect(scanDelay(trackOffer(EMPTY_TRACKER, full))).toBe(OFFER_INTERVAL_MS);
+    expect(OFFER_INTERVAL_MS).toBeLessThan(WATCH_INTERVAL_MS);
+    expect(ERROR_INTERVAL_MS).toBeGreaterThan(WATCH_INTERVAL_MS);
+  });
+});

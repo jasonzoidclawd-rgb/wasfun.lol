@@ -75,6 +75,20 @@ pub fn find() -> Option<GameWindow> {
     None
 }
 
+/// The game window right now. `None` where the window is not followed, so the
+/// frontend falls back to asking whether League is in front.
+#[tauri::command]
+pub fn get_game_window_state() -> Option<GameWindowState> {
+    #[cfg(target_os = "windows")]
+    {
+        Some(GameWindowState::of(find().as_ref()))
+    }
+    #[cfg(not(target_os = "windows"))]
+    {
+        None
+    }
+}
+
 /// Windows only: follow the game window once a second.
 #[cfg(target_os = "windows")]
 pub fn start_follow_loop(app: tauri::AppHandle) {

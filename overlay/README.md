@@ -2,6 +2,18 @@
 
 Desktop companion overlay for ARAM Mayhem. Vite frontend + Tauri (Rust) shell.
 
+## What the app does
+
+A tray icon and one transparent, click-through window. The window sits exactly
+on the League game window (Borderless or Windowed; Exclusive Fullscreen cannot
+be drawn over), reads the three augment cards while an ARAM: Mayhem pick is due
+and puts a grade under each from the bundled model. The tray menu shows what
+the overlay is doing or what blocks it, can toggle an on-screen diagnostics
+panel, checks for updates and exits. There is no other window.
+
+Member sign-in and the contribution collector are parked: their Rust modules
+still compile, but nothing calls them.
+
 ## Runtime configuration
 
 `MAYHEM_API_BASE` selects the web API the member coach talks to. It is read by

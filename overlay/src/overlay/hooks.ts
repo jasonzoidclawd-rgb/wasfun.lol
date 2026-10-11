@@ -1,0 +1,173 @@
+import { useEffect, useRef, useState } from "react";
+import { invoke } from "@tauri-apps/api/core";
+import { listen } from "@tauri-apps/api/event";
+import { loadOverlayData, type OverlayData } from "./data";
+import type { Viewport } from "./placement";
+
+/** Latest payload of a Tauri event, seeded once from `seedCommand` if given. */
+export function useTauriEvent<T>(event: string, seedCommand?: string): T | null {
+  const [value, setValue] = useState<T | null>(null);
+
+  useEffect(() => {
+    let disposed = false;
+    let unlisten: (() => void) | undefined;
+    let sawEvent = false;
+
+    void listen<T>(event, (message) => {
+      sawEvent = true;
+      setValue(message.payload);
+    })
+      .then((stop) => {
+        if (disposed) stop();
+        else unlisten = stop;
+      })
+      .catch(() => {});
+
+    if (seedCommand) {
+      invoke<T>(seedCommand)
+        .then((seed) => {
+          if (!disposed && !sawEvent) setValue(seed);
+        })
+        .catch(() => {});
+    }
+
+    return () => {
+      disposed = true;
+      unlisten?.();
+    };
+  }, [event, seedCommand]);
+
+  return value;
+}
+
+/**
+ * Result of a Tauri command, called now and then while `enabled`. null while
+ * disabled, before the first answer, and whenever the call fails or has nothing.
+ */
+export function usePolledCommand<T>(
+  command: string,
+  intervalMs: number,
+  enabled = true,
+): T | null {
+  const [value, setValue] = useState<T | null>(null);
+
+  useEffect(() => {
+    if (!enabled) {
+      setValue(null);
+      return;
+    }
+    let cancelled = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+
+    const poll = async () => {
+      let next: T | null = null;
+      try {
+        next = (await invoke<T | null>(command)) ?? null;
+      } catch {
+        // The game or client is not answering; try again next time.
+      }
+      if (cancelled) return;
+      setValue(next);
+      timer = setTimeout(poll, intervalMs);
+    };
+    void poll();
+
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [command, intervalMs, enabled]);
+
+  return value;
+}
+
+/** A command that answers once; null until it has. */
+export function useCommandOnce<T>(command: string): T | null {
+  const [value, setValue] = useState<T | null>(null);
+  useEffect(() => {
+    let cancelled = false;
+    invoke<T>(command)
+      .then((answer) => {
+        if (!cancelled) setValue(answer);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [command]);
+  return value;
+}
+
+export function useOverlayData(): { data: OverlayData | null; error: string | null } {
+  const [state, setState] = useState<{ data: OverlayData | null; error: string | null }>({
+    data: null,
+    error: null,
+  });
+
+  useEffect(() => {
+    let cancelled = false;
+    loadOverlayData()
+      .then((data) => {
+        if (!cancelled) setState({ data, error: null });
+      })
+      .catch((error: unknown) => {
+        if (!cancelled) {
+          setState({
+            data: null,
+            error: error instanceof Error ? error.message : "Failed to load overlay data",
+          });
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  return state;
+}
+
+function readViewport(): Viewport {
+  return {
+    width: window.innerWidth,
+    height: window.innerHeight,
+    pixelRatio: window.devicePixelRatio || 1,
+  };
+}
+
+/** The overlay window's size, which follows the game window. */
+export function useViewport(): Viewport {
+  const [viewport, setViewport] = useState<Viewport>(readViewport);
+  useEffect(() => {
+    const update = () => setViewport(readViewport());
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, []);
+  return viewport;
+}
+
+/** The latest value of `value`, readable from callbacks without re-subscribing. */
+export function useLatest<T>(value: T) {
+  const ref = useRef(value);
+  ref.current = value;
+  return ref;
+}
+
+/** Flips on each occurrence of a Tauri event; starts off. */
+export function useToggleOnEvent(event: string): boolean {
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    let disposed = false;
+    let unlisten: (() => void) | undefined;
+    void listen(event, () => setOn((current) => !current))
+      .then((stop) => {
+        if (disposed) stop();
+        else unlisten = stop;
+      })
+      .catch(() => {});
+    return () => {
+      disposed = true;
+      unlisten?.();
+    };
+  }, [event]);
+  return on;
+}
