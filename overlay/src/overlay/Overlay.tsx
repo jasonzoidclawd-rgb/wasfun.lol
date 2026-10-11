@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import type { DecisionResult } from "../contracts/decision";
 import { DEFAULT_MODEL_CONFIG } from "../decision/model-config";
@@ -68,23 +68,25 @@ export default function Overlay() {
   const engine = useChampionEngine(data, championSlug);
   const knownNames = useMemo(() => (data ? knownAugmentNames(data) : []), [data]);
 
-  // The highest augment level whose offer is done; a new game starts over.
-  const [handled, setHandled] = useState(0);
+  // The highest augment level whose offer is done, for the game it was done in.
   const gameId = detection?.game_id ?? null;
-  useEffect(() => setHandled(0), [gameId]);
-  const gameTime = live?.game_time ?? null;
-  const lastGameTime = useRef<number | null>(null);
-  useEffect(() => {
-    if (gameTime === null) return;
-    if (lastGameTime.current !== null && gameTime + 5 < lastGameTime.current) setHandled(0);
-    lastGameTime.current = gameTime;
-  }, [gameTime]);
+  const [done, setDone] = useState<{ gameId: string | null; level: number }>({
+    gameId: null,
+    level: 0,
+  });
+  const handled = done.gameId === gameId ? done.level : 0;
 
   const pending = live ? pendingThreshold(live.level, handled) : null;
   const pendingRef = useLatest(pending);
+  const gameIdRef = useLatest(gameId);
   const markOfferDone = useCallback(
-    () => setHandled((current) => Math.max(current, pendingRef.current ?? current)),
-    [pendingRef],
+    () =>
+      setDone((current) => {
+        const game = gameIdRef.current;
+        const before = current.gameId === game ? current.level : 0;
+        return { gameId: game, level: Math.max(before, pendingRef.current ?? 0) };
+      }),
+    [gameIdRef, pendingRef],
   );
 
   const scanning =

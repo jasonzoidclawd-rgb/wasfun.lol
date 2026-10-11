@@ -58,10 +58,7 @@ export function useAugmentScan(options: ScanOptions): AugmentScan {
   const onOfferDone = useLatest(options.onOfferDone);
 
   useEffect(() => {
-    if (!enabled || !nameLookup) {
-      setCards((current) => (current.length ? [] : current));
-      return;
-    }
+    if (!enabled || !nameLookup) return;
 
     let cancelled = false;
     let timer: ReturnType<typeof setTimeout> | undefined;

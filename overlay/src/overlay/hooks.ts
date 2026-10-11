@@ -52,10 +52,7 @@ export function usePolledCommand<T>(
   const [value, setValue] = useState<T | null>(null);
 
   useEffect(() => {
-    if (!enabled) {
-      setValue(null);
-      return;
-    }
+    if (!enabled) return;
     let cancelled = false;
     let timer: ReturnType<typeof setTimeout> | undefined;
 
@@ -78,7 +75,7 @@ export function usePolledCommand<T>(
     };
   }, [command, intervalMs, enabled]);
 
-  return value;
+  return enabled ? value : null;
 }
 
 /** A command that answers once; null until it has. */
@@ -145,10 +142,12 @@ export function useViewport(): Viewport {
   return viewport;
 }
 
-/** The latest value of `value`, readable from callbacks without re-subscribing. */
+/** The latest committed `value`, readable from callbacks without re-subscribing. */
 export function useLatest<T>(value: T) {
   const ref = useRef(value);
-  ref.current = value;
+  useEffect(() => {
+    ref.current = value;
+  });
   return ref;
 }
 
