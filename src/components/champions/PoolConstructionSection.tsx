@@ -60,17 +60,41 @@ type PoolConstructionSectionProps = {
   gateCopy?: GateCopy;
 };
 
-const RARITY_BAR_STYLES: Record<PoolRaritySummary["key"], string> = {
-  prismatic: "bg-purple-400",
-  gold:      "bg-yellow-400",
-  silver:    "bg-slate-400",
+const RARITY_FILL: Record<PoolRaritySummary["key"], string> = {
+  prismatic: "bg-[var(--color-rarity-prismatic)]",
+  gold:      "bg-[var(--color-rarity-gold)]",
+  silver:    "bg-[var(--color-rarity-silver)]",
 };
 
 function scoreColor(score: number) {
-  if (score >= 80) return "text-amber-300";
-  if (score >= 70) return "text-yellow-400";
-  if (score >= 60) return "text-green-400";
-  return "text-slate-400";
+  if (score >= 80) return "text-[var(--color-accent-strong)]";
+  if (score >= 70) return "text-[var(--color-wr-mid)]";
+  if (score >= 60) return "text-[var(--color-wr-high)]";
+  return "text-[var(--color-text-secondary)]";
+}
+
+/** One stacked bar: the pool's silver / gold / prismatic split, with counts. */
+function RarityMix({ title, raritySummary }: { title: string; raritySummary: PoolRaritySummary[] }) {
+  const total = raritySummary.reduce((n, r) => n + r.count, 0);
+  return (
+    <div>
+      <h3 className="bc-label">{title}</h3>
+      <div className="mt-3 flex h-2.5 w-full gap-px overflow-hidden bg-[var(--color-border-default)]" aria-hidden="true">
+        {raritySummary.map((r) => (
+          <span key={r.key} className={RARITY_FILL[r.key]} style={{ width: `${total ? (r.count / total) * 100 : 0}%` }} />
+        ))}
+      </div>
+      <dl className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
+        {raritySummary.map((r) => (
+          <div key={r.key} className="flex items-center gap-2">
+            <span aria-hidden="true" className={`h-2.5 w-2.5 ${RARITY_FILL[r.key]}`} />
+            <dt className="text-[14px] font-medium text-[var(--color-text-secondary)]">{r.label}</dt>
+            <dd className="font-display text-[18px] font-extrabold leading-none text-[var(--color-text-primary)] tabular">{r.count}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  );
 }
 
 export function PoolConstructionSection({
@@ -91,86 +115,76 @@ export function PoolConstructionSection({
   signInNextPath,
   gateCopy,
 }: PoolConstructionSectionProps) {
+  const rarityLabel = (key: string) => raritySummary.find((r) => r.key === key)?.label ?? key;
   return (
-    <section className="glass-card p-4 mb-3 sm:mb-6">
-      <h2 className="text-sm font-bold mb-1 border-l-2 border-[var(--color-neon-primary)] pl-2">
-        {title}
-      </h2>
-      <p className="text-[10px] text-[var(--color-text-muted)] mb-3 pl-3">
-        {subtitle}
-      </p>
+    <section aria-labelledby="champion-pool" className="border-t border-[var(--color-border-default)] py-10">
+      <h2 id="champion-pool" className="bc-h2">{title}</h2>
+      <p className="mt-2 max-w-[68ch] text-[14.5px] leading-[1.5] text-[var(--color-text-muted)]">{subtitle}</p>
 
-      {/* Profile chips — always visible */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-4">
+      {/* Profile: the kit facts the pool gates read */}
+      <dl className="bc-stats mt-6 grid grid-cols-2 md:grid-cols-4">
         {profileChips.map((chip) => (
-          <div key={chip.label} className="min-w-0 rounded-lg border border-[var(--color-border-default)]/60 px-2 py-2 bg-[var(--color-bg-card)]/40">
-            <div className="text-[9px] uppercase tracking-wide text-[var(--color-text-muted)]">
-              {chip.label}
-            </div>
-            <div className="text-xs font-semibold text-[var(--color-text-primary)] truncate">
+          <div key={chip.label} className="min-w-0 px-4 py-3">
+            <dt className="bc-label truncate">{chip.label}</dt>
+            <dd className="mt-2 break-words font-display text-[18px] font-bold uppercase leading-[1.15] text-[var(--color-text-primary)]">
               {chip.value}
-            </div>
+            </dd>
           </div>
         ))}
-      </div>
+      </dl>
 
-      {/* Rarity summary — always visible; filter + highlights gated */}
-      {gated ? (
-        <div>
-          {/* Rarity bars teaser */}
-          <h3 className="text-xs font-semibold text-[var(--color-text-secondary)] mb-2">
-            {rarityTitle}
-          </h3>
-          <div className="space-y-2 mb-4">
-            {raritySummary.map((rarity) => {
-              const pct = totalAugments > 0 ? Math.round((rarity.count / totalAugments) * 100) : 0;
-              return (
-                <div key={rarity.key}>
-                  <div className="flex items-center justify-between gap-2 mb-1 text-[10px]">
-                    <span className="text-[var(--color-text-secondary)]">{rarity.label}</span>
-                    <span className="font-semibold text-[var(--color-text-primary)]">{rarity.count}</span>
-                  </div>
-                  <div className="h-1.5 rounded-full bg-[var(--color-border-default)]/40 overflow-hidden">
-                    <div
-                      className={`h-full rounded-full ${RARITY_BAR_STYLES[rarity.key]}`}
-                      style={{ width: `${pct}%` }}
-                    />
-                  </div>
-                </div>
-              );
-            })}
+      <div className="mt-8 grid gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
+        <div className="flex flex-col gap-8">
+          <RarityMix title={rarityTitle} raritySummary={raritySummary} />
+
+          <div>
+            <h3 className="bc-label">{filterTitle}</h3>
+            <ol className="mt-3 border-t border-[var(--color-border-hover)]">
+              {layers.map((layer, i) => (
+                <li key={layer.key} className="grid grid-cols-[24px_minmax(0,1fr)_auto] items-center gap-x-3 border-b border-[var(--color-border-row)] py-2.5">
+                  <span className="font-display text-[14px] font-bold leading-none text-[var(--color-text-dim)] tabular">{i + 1}</span>
+                  <span className="min-w-0">
+                    <span className="block truncate text-[14.5px] font-semibold leading-tight text-[var(--color-text-primary)]">{layer.label}</span>
+                    <span className="mt-1 block truncate text-[12.5px] leading-tight text-[var(--color-text-muted)]">{layer.detail}</span>
+                    {!gated && (
+                      <span className="mt-2 block h-[3px] bg-[var(--color-border-default)]" aria-hidden="true">
+                        <span
+                          className="block h-full bg-[var(--color-neon-primary)]"
+                          style={{ width: `${totalAugments > 0 ? (layer.kept / totalAugments) * 100 : 0}%` }}
+                        />
+                      </span>
+                    )}
+                  </span>
+                  {gated ? (
+                    <span aria-hidden="true" className="font-display text-[15px] font-bold leading-none tracking-[.2em] text-[var(--color-text-dim)]">
+                      ···
+                    </span>
+                  ) : (
+                    <span className="text-right">
+                      <span className="block font-display text-[15px] font-bold leading-none text-[var(--color-text-primary)] tabular">
+                        {keptLabel(layer.kept)}
+                      </span>
+                      {layer.removed > 0 && (
+                        <span className="mt-1 block text-[12px] leading-none text-[var(--color-wr-low)] tabular">{removedLabel(layer.removed)}</span>
+                      )}
+                    </span>
+                  )}
+                </li>
+              ))}
+            </ol>
           </div>
+        </div>
 
-          {/* Gate overlay covering filter stack + highlights */}
-          <div className="relative rounded-lg overflow-hidden">
-            <div className="blur-sm pointer-events-none select-none opacity-40" aria-hidden>
-              <div className="grid gap-4 sm:grid-cols-[0.8fr_1.2fr] mb-4">
-                <div>
-                  <h3 className="text-xs font-semibold text-[var(--color-text-secondary)] mb-2">{filterTitle}</h3>
-                  <div className="space-y-1">
-                    {layers.map((layer) => (
-                      <div key={layer.key} className="flex items-center gap-2 rounded-lg border border-[var(--color-border-default)]/50 px-2 py-1.5 h-8" />
-                    ))}
-                  </div>
-                </div>
-                <div>
-                  <h3 className="text-xs font-semibold text-[var(--color-text-secondary)] mb-2">{highlightsTitle}</h3>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-                    {[...Array(6)].map((_, i) => (
-                      <div key={i} className="h-8 rounded-lg border border-[var(--color-border-default)]/50" />
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[var(--color-bg-card)]/70 backdrop-blur-[2px] rounded-lg p-6 text-center">
-              <svg className="w-5 h-5 text-[var(--color-text-muted)]" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
-              </svg>
-              {gateCopy && (
-                <>
-                  <p className="text-sm font-semibold text-[var(--color-text-primary)]">{gateCopy.title}</p>
-                  <p className="text-xs text-[var(--color-text-muted)] max-w-xs">{gateCopy.description}</p>
+        {gated ? (
+          <div className="flex flex-col items-start justify-center gap-3 border border-[var(--color-border-hover)] bg-[var(--color-bg-card)] p-6 sm:p-8">
+            <svg className="h-6 w-6 text-[var(--color-neon-primary)]" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+            </svg>
+            {gateCopy && (
+              <>
+                <p className="font-display text-[24px] font-extrabold uppercase leading-[1.05] text-[var(--color-text-primary)]">{gateCopy.title}</p>
+                <p className="max-w-[46ch] text-[14.5px] leading-[1.5] text-[var(--color-text-secondary)]">{gateCopy.description}</p>
+                <div className="mt-2">
                   {signInNextPath ? (
                     <GoogleSignInButton
                       next={signInNextPath}
@@ -179,112 +193,40 @@ export function PoolConstructionSection({
                       deferScript
                     />
                   ) : (
-                    <Link
-                      href={signInUrl}
-                      className="mt-1 inline-flex items-center gap-2 rounded-lg border border-[var(--color-border-default)] bg-[var(--color-bg-card)] px-4 py-2 text-xs font-medium text-[var(--color-text-primary)] hover:bg-[var(--color-bg-secondary)] transition-colors"
-                    >
+                    <Link href={signInUrl} className="bc-btn bc-btn-primary">
                       {gateCopy.signIn}
                     </Link>
                   )}
-                </>
-              )}
+                </div>
+              </>
+            )}
+          </div>
+        ) : (
+          highlights.length > 0 && (
+            <div>
+              <h3 className="bc-label">{highlightsTitle}</h3>
+              <ol className="mt-3 border-t border-[var(--color-border-hover)]">
+                {highlights.map(({ aug, score }) => (
+                  <li key={aug.slug} className="border-b border-[var(--color-border-row)]">
+                    <Tooltip content={aug.wikiDescription ?? aug.description}>
+                      <Link href={`/augments/${aug.slug}`} className="grid min-h-14 grid-cols-[36px_minmax(0,1fr)_auto] items-center gap-x-3 py-2 hover:bg-[var(--color-bg-card)]">
+                        <AugmentIcon src={aug.icon} name={aug.name} rarity={aug.rarity} label={rarityLabel(aug.rarity)} size={36} />
+                        <span className="min-w-0">
+                          <span className="block truncate font-display text-[17px] font-bold uppercase leading-[1.1] text-[var(--color-text-primary)]">{aug.name}</span>
+                          {(aug.kit_tags ?? []).length > 0 && (
+                            <span className="mt-0.5 block truncate text-[12.5px] text-[var(--color-text-muted)]">{(aug.kit_tags ?? []).join(" · ")}</span>
+                          )}
+                        </span>
+                        <span className={`font-display text-[22px] font-extrabold leading-none tabular ${scoreColor(score)}`}>{Math.round(score)}</span>
+                      </Link>
+                    </Tooltip>
+                  </li>
+                ))}
+              </ol>
             </div>
-          </div>
-        </div>
-      ) : (
-        <>
-        <div className="grid gap-4 sm:grid-cols-[0.8fr_1.2fr] mb-4">
-        <div>
-          <h3 className="text-xs font-semibold text-[var(--color-text-secondary)] mb-2">
-            {rarityTitle}
-          </h3>
-          <div className="space-y-2">
-            {raritySummary.map((rarity) => {
-              const pct = totalAugments > 0 ? Math.round((rarity.count / totalAugments) * 100) : 0;
-              return (
-                <div key={rarity.key}>
-                  <div className="flex items-center justify-between gap-2 mb-1 text-[10px]">
-                    <span className="text-[var(--color-text-secondary)]">{rarity.label}</span>
-                    <span className="font-semibold text-[var(--color-text-primary)]">{rarity.count}</span>
-                  </div>
-                  <div className="h-1.5 rounded-full bg-[var(--color-border-default)]/40 overflow-hidden">
-                    <div
-                      className={`h-full rounded-full ${RARITY_BAR_STYLES[rarity.key]}`}
-                      style={{ width: `${pct}%` }}
-                    />
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-
-        <div>
-          <h3 className="text-xs font-semibold text-[var(--color-text-secondary)] mb-2">
-            {filterTitle}
-          </h3>
-          <div className="space-y-1">
-            {layers.map((layer) => (
-              <div key={layer.key} className="flex items-center gap-2 rounded-lg border border-[var(--color-border-default)]/50 px-2 py-1.5">
-                <div className="flex-1 min-w-0">
-                  <div className="text-xs font-medium text-[var(--color-text-primary)] truncate">
-                    {layer.label}
-                  </div>
-                  <div className="text-[9px] text-[var(--color-text-muted)] truncate">
-                    {layer.detail}
-                  </div>
-                </div>
-                <div className="text-right shrink-0">
-                  <div className="text-[10px] font-semibold text-[var(--color-text-primary)]">
-                    {keptLabel(layer.kept)}
-                  </div>
-                  <div className="text-[9px] text-red-300/80">
-                    {removedLabel(layer.removed)}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
+          )
+        )}
       </div>
-
-      {highlights.length > 0 && (
-        <div>
-          <h3 className="text-xs font-semibold text-[var(--color-text-secondary)] mb-2">
-            {highlightsTitle}
-          </h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-            {highlights.map(({ aug, score }) => (
-              <Tooltip key={aug.slug} content={aug.wikiDescription ?? aug.description}>
-                <div className="flex items-center gap-2 rounded-lg border border-[var(--color-border-default)]/50 px-2 py-1.5 cursor-default">
-                  <AugmentIcon
-                    src={aug.icon}
-                    name={aug.name}
-                    rarity={aug.rarity}
-                    label={raritySummary.find((r) => r.key === aug.rarity)?.label ?? aug.rarity}
-                    size={24}
-                  />
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-1.5">
-                      <span className="text-xs font-medium truncate">{aug.name}</span>
-                    </div>
-                    {(aug.kit_tags ?? []).length > 0 && (
-                      <div className="text-[9px] text-[var(--color-text-muted)] truncate">
-                        {(aug.kit_tags ?? []).join(", ")}
-                      </div>
-                    )}
-                  </div>
-                  <span className={`text-sm font-bold w-10 text-right shrink-0 ${scoreColor(score)}`}>
-                    {Math.round(score)}
-                  </span>
-                </div>
-              </Tooltip>
-            ))}
-          </div>
-        </div>
-      )}
-        </>
-      )}
     </section>
   );
 }

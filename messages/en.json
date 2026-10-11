@@ -1556,5 +1556,82 @@
     "billingUnpaid": "Payment didn’t go through and membership is paused. Update your card in Manage billing.",
     "billingIncomplete": "Checkout isn’t finished yet.",
     "billingTrialEnds": "Free trial until {date}; it won’t renew"
+  },
+  "champDetail": {
+    "passive": "Passive",
+    "rank": "Rank",
+    "seconds": "{value}s",
+    "ladder": {
+      "damage": "Damage",
+      "cost": "Cost",
+      "cooldown": "Cooldown",
+      "range": "Range"
+    },
+    "ratio": {
+      "ap": "{value}% AP",
+      "bonusAd": "{value}% bonus AD",
+      "totalAd": "{value}% AD",
+      "health": "{value}% health"
+    },
+    "damageType": {
+      "magic": "Magic damage",
+      "physical": "Physical damage",
+      "true": "True damage"
+    },
+    "cc": {
+      "slow": "Slow",
+      "stun": "Stun",
+      "immobilize": "Immobilize",
+      "knockup": "Knock-up",
+      "root": "Root",
+      "ground": "Ground",
+      "fear": "Fear",
+      "charm": "Charm",
+      "suppress": "Suppress",
+      "taunt": "Taunt",
+      "silence": "Silence"
+    },
+    "flag": {
+      "aoe": "Area",
+      "dash": "Dash",
+      "heal": "Heal",
+      "shield": "Shield"
+    },
+    "passiveScales": "Scales with champion level, not skill rank.",
+    "abilitySource": "Ability numbers are Riot's game data, read through CommunityDragon, by skill rank and before items or augments.",
+    "scalingTitle": "Level 1 to 18",
+    "scalingLead": "Pick a level to see {name}'s stats there, and where each one ranks among all {count} champions at the same level.",
+    "scalingLevel": "Level",
+    "scalingLevelValue": "Level {level}",
+    "scalingRank": "#{rank} of {count}",
+    "scalingPerLevel": "+{value} per level",
+    "scalingFlat": "No growth",
+    "scalingNote": "Base stats only, grown with Riot's per-level formula: no items, runes, augments or the Mayhem balance adjustments above. Attack speed growth is applied to base attack speed.",
+    "kinTitle": "Same kit, same augments",
+    "kinLead": "These champions share most of {name}'s kit tags, so the same augments fit them.",
+    "kinShared": "Shared kit tags",
+    "kinExtra": "Also {tags}",
+    "balance": {
+      "title": "Mayhem balance",
+      "lead": "Riot's per-champion adjustments in ARAM: Mayhem, active every game. Base stats and ability numbers below are before them.",
+      "none": "No Mayhem balance adjustments: {name} plays with standard numbers.",
+      "aram": "ARAM {value}",
+      "abilityChanges": "Ability changes",
+      "abilityTag": "Mayhem change",
+      "general": "Whole kit",
+      "rules": "Damage dealt counts attacks, abilities, items and augments; damage taken counts attacks, abilities and summoner spells.",
+      "source": "Source: League of Legends Wiki (ARAM table and ARAM: Mayhem overrides), CC BY-SA. Riot applies these on its servers, so they are not in the game files.",
+      "key": {
+        "dmg_dealt": "Damage dealt",
+        "dmg_taken": "Damage taken",
+        "healing": "Healing",
+        "shielding": "Shielding",
+        "tenacity": "Tenacity",
+        "ability_haste": "Ability haste",
+        "total_as": "Attack speed",
+        "energyregen_mod": "Energy regen"
+      },
+      "englishNote": "Ability change text is in English."
+    }
   }
 }

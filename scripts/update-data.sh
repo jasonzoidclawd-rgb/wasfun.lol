@@ -211,6 +211,11 @@ run_lane statistics optional python3 scripts/scrape_arammayhem.py
 step "7/19  Data Dragon  →  active champion identities + base stats"
 python3 scripts/scrape_base_stats.py
 
+step "7b/19 LoL Wiki  →  per-champion ARAM + Mayhem balance (enrich)"
+# Riot applies these server side, so no game-data source carries them. On a
+# failed fetch or validation the previous file stays in place.
+run_lane mode-balance optional python3 scripts/scrape_mode_balance.py
+
 step "8/19  CommunityDragon  →  internal abilities/items"
 python3 scripts/scrape_community_dragon.py
 
