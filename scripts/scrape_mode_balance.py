@@ -45,8 +45,8 @@ from safe_http import read_limited_response
 WIKI_API = "https://wiki.leagueoflegends.com/en-us/api.php"
 HEADERS = {"User-Agent": "wasfunlolBot/1.0 (https://github.com/jasonzoidclawd-rgb/wasfun.lol)"}
 MODULE_TITLE = "Module:ChampionData/data"
-MAYHEM_TITLE = "ARAM: Mayhem"
-MAYHEM_SECTION_HEADING = "list of mode overrides"
+OVERRIDES_PAGE = "ARAM: Mayhem"
+OVERRIDES_SECTION = "list of mode overrides"
 OUT = INTERNAL_DATA_DIR / "champion-mode-balance.json"
 CHAMPIONS = INTERNAL_DATA_DIR / "champions.json"
 
@@ -57,7 +57,7 @@ KEYS = MULTIPLIER_KEYS + FLAT_KEYS
 NEUTRAL = {**{k: 1.0 for k in MULTIPLIER_KEYS}, **{k: 0.0 for k in FLAT_KEYS}}
 
 # "Special modifiers" lines on the Mayhem page → module keys.
-MAYHEM_LABELS = {
+OVERRIDE_LABELS = {
     "damage dealt": "dmg_dealt",
     "damage received": "dmg_taken",
     "damage taken": "dmg_taken",
@@ -95,14 +95,14 @@ def fetch_module() -> tuple[str, int | None]:
 
 
 def fetch_mayhem_section() -> tuple[str, int | None]:
-    sections = wiki_get({"action": "parse", "page": MAYHEM_TITLE, "prop": "sections"})["parse"]["sections"]
+    sections = wiki_get({"action": "parse", "page": OVERRIDES_PAGE, "prop": "sections"})["parse"]["sections"]
     index = next(
-        (s["index"] for s in sections if MAYHEM_SECTION_HEADING in s["line"].lower()),
+        (s["index"] for s in sections if OVERRIDES_SECTION in s["line"].lower()),
         None,
     )
     if index is None:
-        raise ValueError(f"no '{MAYHEM_SECTION_HEADING}' section on {MAYHEM_TITLE}")
-    parsed = wiki_get({"action": "parse", "page": MAYHEM_TITLE, "prop": "wikitext|revid", "section": index})["parse"]
+        raise ValueError(f"no '{OVERRIDES_SECTION}' section on {OVERRIDES_PAGE}")
+    parsed = wiki_get({"action": "parse", "page": OVERRIDES_PAGE, "prop": "wikitext|revid", "section": index})["parse"]
     return parsed["wikitext"], parsed.get("revid")
 
 
@@ -247,7 +247,7 @@ def parse_mayhem_table(wikitext: str) -> dict[str, dict]:
             m = MODIFIER_LINE.match(line)
             if not m:
                 continue
-            key = MAYHEM_LABELS.get(m.group("label").strip().lower())
+            key = OVERRIDE_LABELS.get(m.group("label").strip().lower())
             if key:
                 overrides[key] = _modifier_value(key, float(m.group("to")))
         abilities: list[dict] = []
@@ -349,7 +349,7 @@ def main() -> int:
             "name": "League of Legends Wiki",
             "license": "CC BY-SA 3.0",
             "aram": {"title": MODULE_TITLE, "revision": module_rev},
-            "mayhem": {"title": MAYHEM_TITLE, "section": "List of mode overrides", "revision": mayhem_rev},
+            "mayhem": {"title": OVERRIDES_PAGE, "section": "List of mode overrides", "revision": mayhem_rev},
         },
         "champions": result["champions"],
     }
