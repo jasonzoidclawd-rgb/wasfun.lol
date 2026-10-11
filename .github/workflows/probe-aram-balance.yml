@@ -1,9 +1,9 @@
 name: Probe ARAM balance data (temporary)
 
 # Temporary, read-only: finds where per-champion ARAM / Mayhem balance
-# modifiers live (LoL Wiki ChampionData module, CommunityDragon map12). The
-# cloud sandbox cannot reach either host and cannot read job logs, so the
-# findings are reported as check annotations. Remove before merging.
+# modifiers live (LoL Wiki, CommunityDragon kiwi mode data). The cloud
+# sandbox cannot reach either host and cannot read job logs, so the findings
+# are reported as check annotations. Remove before merging.
 on:
   push:
     branches: [claude/champion-page-redesign-oealuu]
@@ -17,61 +17,47 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: ChampionData module
+      - name: Mayhem page
         run: |
           set -u
-          curl -sfL -A "wasfun-probe/1.0" "https://wiki.leagueoflegends.com/en-us/api.php?action=query&prop=revisions&rvprop=content&rvslots=main&format=json&titles=Module:ChampionData/data" -o cd.json || echo "::error::wiki fetch failed"
+          for t in "ARAM:_Mayhem" "ARAM_Mayhem" "ARAM"; do
+            curl -sfL -A "wasfun-probe/1.0" "https://wiki.leagueoflegends.com/en-us/api.php?action=query&prop=revisions&rvprop=content&rvslots=main&format=json&redirects=1&titles=$t" -o "p_$t.json" || echo "::error::miss $t"
+          done
           python3 - <<'PY'
-          import json, re
-          try:
-              d = json.load(open("cd.json"))
-              page = next(iter(d["query"]["pages"].values()))
-              lua = page["revisions"][0]["slots"]["main"]["*"]
-          except Exception as e:
-              print(f"::error::wiki parse failed {e}"); raise SystemExit
-          i = lua.find('["Teemo"]')
-          j = lua.find('\n  ["', i + 10)
-          teemo = lua[i:j]
+          import json, glob, re
           def esc(s): return s.replace("%", "%25").replace("\r", "").replace("\n", "%0A")
-          print("::notice title=teemo-entry::" + esc(teemo[:6000]))
-          modes = {}
-          for m in re.finditer(r'\["(aram|ar|nb|ofa|urf|usb|mayhem|kiwi|arena|[a-z_]*mayhem[a-z_]*)"\]\s*=\s*\{', lua, re.I):
-              modes[m.group(1)] = modes.get(m.group(1), 0) + 1
-          keys = {}
-          for m in re.finditer(r'\["aram"\]\s*=\s*\{([^}]*)\}', lua):
-              for k in re.findall(r'\["([a-z_]+)"\]', m.group(1)):
-                  keys[k] = keys.get(k, 0) + 1
-          print("::notice title=modes::" + json.dumps(modes))
-          print("::notice title=aram-keys::" + json.dumps(keys) + f" len={len(lua)} mayhem-mentions={len(re.findall('mayhem', lua, re.I))}")
-          k = lua.lower().find("mayhem")
-          if k >= 0: print("::notice title=mayhem-context::" + esc(lua[max(0,k-1500):k+1500]))
-          a = lua.find('["Aatrox"]'); print("::notice title=aatrox::" + esc(lua[a:a+3500]))
+          for f in sorted(glob.glob("p_*.json")):
+              try:
+                  page = next(iter(json.load(open(f))["query"]["pages"].values()))
+                  txt = page["revisions"][0]["slots"]["main"]["*"]
+              except Exception as e:
+                  print(f"::notice title={f}::none {e}"); continue
+              hits = [m.start() for m in re.finditer(r"balance|damage dealt|damage taken|dmg_dealt", txt, re.I)]
+              print(f"::notice title={f}-meta::title={page.get('title')} len={len(txt)} hits={len(hits)} heads={re.findall(r'^==+[^=]+==+', txt, re.M)[:40]}")
+              if hits:
+                  k = hits[0]; print(f"::notice title={f}-ctx::" + esc(txt[max(0,k-800):k+2500]))
           PY
-  cdragon:
+  kiwi:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: mode-specific data
+      - name: kiwi mode data
         run: |
           set -u
           R=https://raw.communitydragon.org/latest
-          curl -sfL "$R/cdragon/files.exported.txt" -o files.txt || echo "::error::files.exported.txt failed"
-          echo "::notice title=modespecific::$(grep -iE '^game/maps/modespecificdata/' files.txt | tr '\n' ' ')"
-          echo "::notice title=kiwi-maps::$(grep -iE 'kiwi|mayhem' files.txt | grep -viE 'clientstates|particles|/ux/|\.(png|tex|dds|skn|skl|anm|scb|sco|wpk|bnk)' | head -80 | tr '\n' ' ')"
-          for f in $(grep -iE '^game/maps/modespecificdata/.*\.bin\.json$' files.txt); do
+          for f in game/maps/modespecificdata/kiwi.bin.json game/maps/modespecificdata/kiwi_jade.bin.json game/data/characters/teemo/teemo.bin.json; do
             curl -sfL "$R/$f" -o "$(basename "$f")" || echo "::error::miss $f"
           done
-          ls -la
           python3 - <<'PY'
-          import json, glob
+          import json, glob, re, collections
           def esc(s): return s.replace("%", "%25").replace("\n", "%0A")
           for f in sorted(glob.glob("*.bin.json")):
-              d = json.load(open(f))
-              raw = json.dumps(d)
-              print(f"::notice title={f}-shape::size={len(raw)} keys={list(d)[:5]} types={sorted({v.get('__type','?') for v in d.values() if isinstance(v, dict)})[:20]}")
-              low = raw.lower()
-              for name in ("teemo", "aatrox"):
-                  k = low.find(name)
-                  if k >= 0:
-                      print(f"::notice title={f}-{name}::" + esc(raw[max(0, k - 1200):k + 2500]))
+              d = json.load(open(f)); raw = json.dumps(d); low = raw.lower()
+              types = collections.Counter(v.get("__type", "?") for v in d.values() if isinstance(v, dict))
+              terms = {t: low.count(t) for t in ("teemo", "aram", "kiwi", "damagedealt", "damagetaken", "dmg", "tenacity", "healing", "shield", "balance", "statmod", "percent")}
+              print(f"::notice title={f}-shape::size={len(raw)} types={types.most_common(25)} terms={terms}")
+              for t in ("teemo", "damagedealt", "balance"):
+                  k = low.find(t)
+                  if k >= 0 and not (f.startswith("teemo") and t == "teemo"):
+                      print(f"::notice title={f}-{t}::" + esc(raw[max(0, k - 1500):k + 2000]))
           PY
