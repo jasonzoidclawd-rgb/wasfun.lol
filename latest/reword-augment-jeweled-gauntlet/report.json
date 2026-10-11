@@ -1,0 +1,41 @@
+{
+  "storyboard": "storyboard.json",
+  "seconds": 17.1,
+  "fps": 30,
+  "fixtureArt": false,
+  "scenes": [
+    {
+      "scene": 0,
+      "type": "hero",
+      "overflow": [],
+      "outOfSafeZone": [],
+      "art": [
+        {
+          "id": "aug:ARAM_JeweledGauntlet",
+          "via": "local",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "scene": 1,
+      "type": "diff",
+      "overflow": [],
+      "outOfSafeZone": [],
+      "art": [
+        {
+          "id": "aug:ARAM_JeweledGauntlet",
+          "via": "local",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "scene": 2,
+      "type": "end",
+      "overflow": [],
+      "outOfSafeZone": [],
+      "art": []
+    }
+  ]
+}

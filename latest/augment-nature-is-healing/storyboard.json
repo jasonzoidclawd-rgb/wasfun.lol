@@ -1,0 +1,139 @@
+{
+  "id": "augment:nature-is-healing",
+  "locale": "en",
+  "htmlLang": "en",
+  "fps": 30,
+  "scenes": [
+    {
+      "type": "hero",
+      "dur": 2.4,
+      "kicker": "Mayhem augment",
+      "art": {
+        "kind": "aug",
+        "id": "NatureIsHealing",
+        "url": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/natureishealing_small.png",
+        "alt": "Nature is Healing"
+      },
+      "rarity": "gold",
+      "lines": [
+        "What does",
+        "Nature is Healing",
+        "do?"
+      ],
+      "accent": 1,
+      "chips": [
+        {
+          "text": "Gold",
+          "tone": "gold"
+        }
+      ],
+      "size": 72
+    },
+    {
+      "type": "explain",
+      "dur": 14,
+      "kicker": "Mayhem augment",
+      "art": {
+        "kind": "aug",
+        "id": "NatureIsHealing",
+        "url": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/natureishealing_small.png",
+        "alt": "Nature is Healing"
+      },
+      "rarity": "gold",
+      "name": "Nature is Healing",
+      "chips": [
+        {
+          "text": "Gold",
+          "tone": "gold"
+        },
+        {
+          "text": "Cooldown 20s",
+          "tone": "neutral"
+        },
+        {
+          "text": "Heal/Shield",
+          "tone": "neutral"
+        }
+      ],
+      "label": "What it does",
+      "beats": [
+        {
+          "runs": [
+            {
+              "text": "Upon entering a patch of brush, you are healed for「 "
+            },
+            {
+              "text": "40 – 300",
+              "num": true
+            },
+            {
+              "text": " (based on level) (+ "
+            },
+            {
+              "text": "15%",
+              "num": true
+            },
+            {
+              "text": " of your missing health) 」「 "
+            },
+            {
+              "text": "6.67 – 50",
+              "num": true
+            },
+            {
+              "text": " (based on level) (+ "
+            },
+            {
+              "text": "2.5%",
+              "num": true
+            },
+            {
+              "text": " of your missing health) every "
+            },
+            {
+              "text": "0.25",
+              "num": true
+            },
+            {
+              "text": " seconds 」over "
+            },
+            {
+              "text": "1.5",
+              "num": true
+            },
+            {
+              "text": " seconds ("
+            },
+            {
+              "text": "20",
+              "num": true
+            },
+            {
+              "text": " second cooldown per brush patch)."
+            }
+          ],
+          "at": 0.5
+        }
+      ]
+    },
+    {
+      "type": "end",
+      "dur": 3,
+      "kicker": "wasfun.lol",
+      "line": "ARAM Mayhem patch data in 5 languages",
+      "cta": "wasfun.lol",
+      "disclaimer": "wasfun.lol isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties.",
+      "size": 64
+    }
+  ],
+  "facts": [
+    {
+      "source": {
+        "file": "public/data/augments.json",
+        "key": "nature-is-healing",
+        "field": "wikiDescription"
+      },
+      "value": "Upon entering a patch of brush, you are healed for「 40 – 300 (based on level) (+ 15% of your missing health) 」「 6.67 – 50 (based on level) (+ 2.5% of your missing health) every 0.25 seconds 」over 1.5 seconds (20 second cooldown per brush patch)."
+    }
+  ]
+}

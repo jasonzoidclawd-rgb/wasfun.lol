@@ -1,0 +1,121 @@
+{
+  "locale": "en",
+  "htmlLang": "en",
+  "fps": 30,
+  "shellPath": "/patch-notes",
+  "scenes": [
+    {
+      "type": "title",
+      "dur": 2.6,
+      "kicker": "26.20 · Patch day",
+      "lines": [
+        "Patch 26.20",
+        "is live"
+      ],
+      "sub": "Champion, item and augment changes.",
+      "size": 76
+    },
+    {
+      "type": "list",
+      "dur": 4.8,
+      "kicker": "26.20 · Patch day",
+      "title": "Champion Balance",
+      "items": [
+        {
+          "name": "Swain",
+          "sub": "W · Cooldown",
+          "value": "22–18 → 20–15",
+          "art": {
+            "kind": "champ",
+            "id": "swain",
+            "url": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/50.png",
+            "alt": "Swain"
+          },
+          "direction": "buff",
+          "directionLabel": "Buff"
+        },
+        {
+          "name": "Vayne",
+          "sub": "Q · Cost",
+          "value": "46–26 → 30",
+          "art": {
+            "kind": "champ",
+            "id": "vayne",
+            "url": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/67.png",
+            "alt": "Vayne"
+          },
+          "direction": "adjusted",
+          "directionLabel": "Adjusted"
+        },
+        {
+          "name": "Cassiopeia",
+          "sub": "W · Cooldown",
+          "value": "24–14 → 24–16",
+          "art": {
+            "kind": "champ",
+            "id": "cassiopeia",
+            "url": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/69.png",
+            "alt": "Cassiopeia"
+          },
+          "direction": "nerf",
+          "directionLabel": "Nerf"
+        },
+        {
+          "name": "Ashe",
+          "sub": "Attack damage per level",
+          "value": "3.5 → 3",
+          "art": {
+            "kind": "champ",
+            "id": "ashe",
+            "url": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/22.png",
+            "alt": "Ashe"
+          },
+          "direction": "nerf",
+          "directionLabel": "Nerf"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "dur": 4,
+      "kicker": "26.20 · Patch day",
+      "title": "Item Changes",
+      "items": [
+        {
+          "name": "Hextech Rocketbelt",
+          "value": "20 → 10",
+          "sub": "Ability Haste",
+          "art": {
+            "kind": "item",
+            "id": "223152",
+            "url": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3152_mage_t4_hextechrocketbelt.png",
+            "alt": "Hextech Rocketbelt"
+          },
+          "direction": "nerf",
+          "directionLabel": "Nerf"
+        }
+      ]
+    },
+    {
+      "type": "site",
+      "dur": 4.6,
+      "path": "/patch-notes",
+      "from": "section[id$=\"-champions\"]",
+      "offset": 84,
+      "scroll": 420,
+      "css": ".ent{box-shadow:none !important}.ent>.ring{background:#3d3750 !important;animation:none !important}.ent>.sheen{display:none !important}",
+      "captionKicker": "wasfun.lol",
+      "caption": "Every change, one page"
+    },
+    {
+      "type": "end",
+      "dur": 3,
+      "kicker": "wasfun.lol",
+      "line": "ARAM Mayhem patch data in 5 languages",
+      "cta": "wasfun.lol",
+      "disclaimer": "wasfun.lol isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties.",
+      "size": 64
+    }
+  ],
+  "id": "patch:26.20"
+}

@@ -1,0 +1,158 @@
+{
+  "id": "augment:light-em-up",
+  "locale": "en",
+  "htmlLang": "en",
+  "fps": 30,
+  "scenes": [
+    {
+      "type": "hero",
+      "dur": 2.4,
+      "kicker": "Mayhem augment",
+      "art": {
+        "kind": "aug",
+        "id": "ARAM_LightemUp",
+        "url": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/lightemup_small.png",
+        "alt": "Light 'Em Up!"
+      },
+      "rarity": "silver",
+      "lines": [
+        "What does",
+        "Light 'Em Up!",
+        "do?"
+      ],
+      "accent": 1,
+      "chips": [
+        {
+          "text": "Silver",
+          "tone": "silver"
+        }
+      ],
+      "size": 72
+    },
+    {
+      "type": "explain",
+      "dur": 16.3,
+      "kicker": "Mayhem augment",
+      "art": {
+        "kind": "aug",
+        "id": "ARAM_LightemUp",
+        "url": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/lightemup_small.png",
+        "alt": "Light 'Em Up!"
+      },
+      "rarity": "silver",
+      "name": "Light 'Em Up!",
+      "chips": [
+        {
+          "text": "Silver",
+          "tone": "silver"
+        },
+        {
+          "text": "Attacks",
+          "tone": "neutral"
+        },
+        {
+          "text": "Abilities",
+          "tone": "neutral"
+        },
+        {
+          "text": "On-hit",
+          "tone": "neutral"
+        }
+      ],
+      "label": "What it does",
+      "beats": [
+        {
+          "runs": [
+            {
+              "text": "Basic attacks generate a stack, up to "
+            },
+            {
+              "text": "4",
+              "num": true
+            },
+            {
+              "text": "."
+            }
+          ],
+          "at": 0.5
+        },
+        {
+          "runs": [
+            {
+              "text": "The fourth stack consumes them all to quickly launch "
+            },
+            {
+              "text": "4",
+              "num": true
+            },
+            {
+              "text": " missiles at the target that each deal "
+            },
+            {
+              "text": "11 – 80",
+              "num": true
+            },
+            {
+              "text": " (based on level) (+ "
+            },
+            {
+              "text": "35%",
+              "num": true
+            },
+            {
+              "text": " bonus AD) (+ "
+            },
+            {
+              "text": "19%",
+              "num": true
+            },
+            {
+              "text": " AP) bonus magic damage on-hit, for a total of "
+            },
+            {
+              "text": "44 – 320",
+              "num": true
+            },
+            {
+              "text": " (based on level) (+ "
+            },
+            {
+              "text": "140%",
+              "num": true
+            },
+            {
+              "text": " bonus AD) (+ "
+            },
+            {
+              "text": "76%",
+              "num": true
+            },
+            {
+              "text": " AP)."
+            }
+          ],
+          "at": 3.07
+        }
+      ]
+    },
+    {
+      "type": "end",
+      "dur": 3,
+      "kicker": "wasfun.lol",
+      "line": "ARAM Mayhem patch data in 5 languages",
+      "cta": "wasfun.lol",
+      "disclaimer": "wasfun.lol isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties.",
+      "size": 64
+    }
+  ],
+  "facts": [
+    {
+      "source": {
+        "file": "public/data/augments.json",
+        "key": "light-em-up",
+        "field": "wikiDescription"
+      },
+      "value": "Basic attacks generate a stack, up to 4. The fourth stack consumes them all to quickly launch 4 missiles at the target that each deal 11 – 80 (based on level) (+ 35% bonus AD) (+ 19% AP) bonus magic damage on-hit, for a total of 44 – 320 (based on level) (+ 140% bonus AD) (+ 76% AP)."
+    }
+  ]
+}

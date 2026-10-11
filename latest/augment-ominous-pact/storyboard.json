@@ -1,0 +1,151 @@
+{
+  "id": "augment:ominous-pact",
+  "locale": "en",
+  "htmlLang": "en",
+  "fps": 30,
+  "scenes": [
+    {
+      "type": "hero",
+      "dur": 2.4,
+      "kicker": "Mayhem augment",
+      "art": {
+        "kind": "aug",
+        "id": "OminousPact",
+        "url": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/wisdomofages_small.png",
+        "alt": "Ominous Pact"
+      },
+      "rarity": "prismatic",
+      "lines": [
+        "What does",
+        "Ominous Pact",
+        "do?"
+      ],
+      "accent": 1,
+      "chips": [
+        {
+          "text": "Prismatic",
+          "tone": "prismatic"
+        }
+      ],
+      "size": 72
+    },
+    {
+      "type": "explain",
+      "dur": 16.8,
+      "kicker": "Mayhem augment",
+      "art": {
+        "kind": "aug",
+        "id": "OminousPact",
+        "url": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/wisdomofages_small.png",
+        "alt": "Ominous Pact"
+      },
+      "rarity": "prismatic",
+      "name": "Ominous Pact",
+      "chips": [
+        {
+          "text": "Prismatic",
+          "tone": "prismatic"
+        },
+        {
+          "text": "Abilities",
+          "tone": "neutral"
+        },
+        {
+          "text": "Heal/Shield",
+          "tone": "neutral"
+        },
+        {
+          "text": "Mobility",
+          "tone": "neutral"
+        }
+      ],
+      "label": "What it does",
+      "beats": [
+        {
+          "runs": [
+            {
+              "text": "Your abilities now have a health cost of "
+            },
+            {
+              "text": "5%",
+              "num": true
+            },
+            {
+              "text": " current health to cast them."
+            }
+          ],
+          "at": 0.5
+        },
+        {
+          "runs": [
+            {
+              "text": "In return, you gain ability power based on your missing health, up to "
+            },
+            {
+              "text": "75 – 150",
+              "num": true
+            },
+            {
+              "text": " (based on level) at "
+            },
+            {
+              "text": "70%",
+              "num": true
+            },
+            {
+              "text": " missing health, "
+            },
+            {
+              "text": "0%",
+              "num": true
+            },
+            {
+              "text": " – "
+            },
+            {
+              "text": "50%",
+              "num": true
+            },
+            {
+              "text": " (based on missing health) bonus movement speed, and "
+            },
+            {
+              "text": "0%",
+              "num": true
+            },
+            {
+              "text": " – "
+            },
+            {
+              "text": "20%",
+              "num": true
+            },
+            {
+              "text": " (based on missing health) omnivamp."
+            }
+          ],
+          "at": 4.4
+        }
+      ]
+    },
+    {
+      "type": "end",
+      "dur": 3,
+      "kicker": "wasfun.lol",
+      "line": "ARAM Mayhem patch data in 5 languages",
+      "cta": "wasfun.lol",
+      "disclaimer": "wasfun.lol isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties.",
+      "size": 64
+    }
+  ],
+  "facts": [
+    {
+      "source": {
+        "file": "public/data/augments.json",
+        "key": "ominous-pact",
+        "field": "wikiDescription"
+      },
+      "value": "Your abilities now have a health cost of 5% current health to cast them. In return, you gain ability power based on your missing health, up to 75 – 150 (based on level) at 70% missing health, 0% – 50% (based on missing health) bonus movement speed, and 0% – 20% (based on missing health) omnivamp."
+    }
+  ]
+}

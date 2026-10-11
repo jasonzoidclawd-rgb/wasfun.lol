@@ -1,0 +1,135 @@
+{
+  "id": "reword:augment:jeweled-gauntlet",
+  "locale": "en",
+  "htmlLang": "en",
+  "fps": 30,
+  "scenes": [
+    {
+      "type": "hero",
+      "dur": 2.4,
+      "kicker": "PBE · Augment",
+      "art": {
+        "kind": "aug",
+        "id": "ARAM_JeweledGauntlet",
+        "url": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/jeweledgauntlet_small.png",
+        "alt": "Jeweled Gauntlet"
+      },
+      "rarity": "prismatic",
+      "lines": [
+        "Reworded",
+        "Jeweled Gauntlet",
+        "on PBE"
+      ],
+      "accent": 1,
+      "chips": [
+        {
+          "text": "Prismatic",
+          "tone": "prismatic"
+        }
+      ],
+      "size": 72
+    },
+    {
+      "type": "diff",
+      "dur": 11.7,
+      "kicker": "PBE · Augment",
+      "art": {
+        "kind": "aug",
+        "id": "ARAM_JeweledGauntlet",
+        "url": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/jeweledgauntlet_small.png",
+        "alt": "Jeweled Gauntlet"
+      },
+      "rarity": "prismatic",
+      "name": "Jeweled Gauntlet",
+      "chips": [
+        {
+          "text": "Prismatic",
+          "tone": "prismatic"
+        }
+      ],
+      "beforeLabel": "Before",
+      "afterLabel": "After",
+      "before": [
+        {
+          "type": "same",
+          "text": "…"
+        },
+        {
+          "type": "same",
+          "text": "Abilities can Critically Strike for X%"
+        },
+        {
+          "type": "del",
+          "text": "total"
+        },
+        {
+          "type": "same",
+          "text": "damage. Gain X Crit Chance."
+        },
+        {
+          "type": "del",
+          "text": "Bonus Damage:"
+        },
+        {
+          "type": "same",
+          "text": "X"
+        }
+      ],
+      "after": [
+        {
+          "type": "same",
+          "text": "…"
+        },
+        {
+          "type": "same",
+          "text": "Abilities can Critically Strike for X%"
+        },
+        {
+          "type": "add",
+          "text": "increased"
+        },
+        {
+          "type": "same",
+          "text": "damage. Gain X Crit Chance."
+        },
+        {
+          "type": "add",
+          "text": "Damage Dealt to Champions:"
+        },
+        {
+          "type": "same",
+          "text": "X"
+        }
+      ],
+      "afterAt": 4.12,
+      "note": "Read from the PBE, not final. X is a value the files do not show yet."
+    },
+    {
+      "type": "end",
+      "dur": 3,
+      "kicker": "wasfun.lol",
+      "line": "ARAM Mayhem patch data in 5 languages",
+      "cta": "wasfun.lol",
+      "disclaimer": "wasfun.lol isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties.",
+      "size": 64
+    }
+  ],
+  "facts": [
+    {
+      "source": {
+        "file": "public/data/pbe-preview.json",
+        "key": "ARAM_JeweledGauntlet",
+        "field": "before.tooltip"
+      },
+      "value": "Your Abilities can <crit>Critically Strike</crit> for @CritDamage*100@% total damage.<br><br>Gain <crit>%i:scaleCrit% @CritGranted@ Crit Chance</crit>.<br><br>Bonus Damage: @f2@"
+    },
+    {
+      "source": {
+        "file": "public/data/pbe-preview.json",
+        "key": "ARAM_JeweledGauntlet",
+        "field": "after.tooltip"
+      },
+      "value": "Your Abilities can <crit>Critically Strike</crit> for @CritDamageTooltip@% increased damage.<br><br>Gain <crit>%i:scaleCrit% @CritGranted@ Crit Chance</crit>.<br><br>Damage Dealt to Champions: @f2@"
+    }
+  ]
+}

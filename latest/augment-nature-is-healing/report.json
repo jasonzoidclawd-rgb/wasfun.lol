@@ -1,0 +1,41 @@
+{
+  "storyboard": "storyboard.json",
+  "seconds": 19.4,
+  "fps": 30,
+  "fixtureArt": false,
+  "scenes": [
+    {
+      "scene": 0,
+      "type": "hero",
+      "overflow": [],
+      "outOfSafeZone": [],
+      "art": [
+        {
+          "id": "aug:NatureIsHealing",
+          "via": "local",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "scene": 1,
+      "type": "explain",
+      "overflow": [],
+      "outOfSafeZone": [],
+      "art": [
+        {
+          "id": "aug:NatureIsHealing",
+          "via": "local",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "scene": 2,
+      "type": "end",
+      "overflow": [],
+      "outOfSafeZone": [],
+      "art": []
+    }
+  ]
+}

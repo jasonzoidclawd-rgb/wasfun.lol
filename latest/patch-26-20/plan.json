@@ -1,0 +1,15 @@
+{
+  "id": "patch:26.20",
+  "locale": "en",
+  "score": 25,
+  "notes": [
+    "numbers come from a CommunityDragon diff: check each row against Riot's notes"
+  ],
+  "package": {
+    "id": "patch:26.20",
+    "kind": "patch-day",
+    "locale": "en",
+    "subject": "26.20",
+    "pagePath": "/patch-notes"
+  }
+}

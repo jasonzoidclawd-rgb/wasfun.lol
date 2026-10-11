@@ -1,0 +1,5 @@
+- reword:augment:jeweled-gauntlet: pass
+- patch:26.20: pass
+- augment:light-em-up: pass
+- augment:nature-is-healing: pass
+- augment:ominous-pact: pass

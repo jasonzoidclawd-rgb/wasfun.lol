@@ -1,0 +1,70 @@
+{
+  "storyboard": "storyboard.json",
+  "seconds": 19,
+  "fps": 30,
+  "fixtureArt": false,
+  "scenes": [
+    {
+      "scene": 0,
+      "type": "title",
+      "overflow": [],
+      "outOfSafeZone": [],
+      "art": []
+    },
+    {
+      "scene": 1,
+      "type": "list",
+      "overflow": [],
+      "outOfSafeZone": [],
+      "art": [
+        {
+          "id": "champ:swain",
+          "via": "local",
+          "ok": true
+        },
+        {
+          "id": "champ:vayne",
+          "via": "local",
+          "ok": true
+        },
+        {
+          "id": "champ:cassiopeia",
+          "via": "local",
+          "ok": true
+        },
+        {
+          "id": "champ:ashe",
+          "via": "local",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "scene": 2,
+      "type": "list",
+      "overflow": [],
+      "outOfSafeZone": [],
+      "art": [
+        {
+          "id": "item:223152",
+          "via": "local",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "scene": 3,
+      "type": "site",
+      "overflow": [],
+      "outOfSafeZone": [],
+      "art": []
+    },
+    {
+      "scene": 4,
+      "type": "end",
+      "overflow": [],
+      "outOfSafeZone": [],
+      "art": []
+    }
+  ]
+}
