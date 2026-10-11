@@ -3,6 +3,7 @@ import { ChampionHeader } from "@/components/champions/ChampionHeader";
 import { ChampionOverview, type ChampionOverviewAugment, type ChampionOverviewStat } from "@/components/champions/ChampionOverview";
 import { V3AdSlot } from "@/components/ads/V3AdSlot";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { AugmentIcon } from "@/components/augments/AugmentIcon";
 import { requireActiveEntitlement } from "@/lib/entitlements/server";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -127,6 +128,7 @@ export default async function ChampionPage({
   const t = await getTranslations("champion");
   const tm = await getTranslations("membership");
   const tg = await getTranslations("grades");
+  const rarityLabels: Record<string, string> = { prismatic: t("prismatic"), gold: t("gold"), silver: t("silver") };
 
   // Existence is decided from static public data before any cookie is read, so
   // an unknown slug 404s without touching the entitlement gate and the
@@ -541,7 +543,7 @@ export default async function ChampionPage({
               </h3>
               <div className="space-y-1">
                 {mechanicalSynergies.map((ix, i) => (
-                  <InteractionRow key={`syn-${i}`} ix={ix} augments={augments} locale={locale} mechanicLabels={mechanicLabels} />
+                  <InteractionRow key={`syn-${i}`} ix={ix} augments={augments} locale={locale} mechanicLabels={mechanicLabels} rarityLabels={rarityLabels} />
                 ))}
               </div>
             </div>
@@ -554,7 +556,7 @@ export default async function ChampionPage({
               </h3>
               <div className="space-y-1">
                 {mechanicalTraps.map((ix, i) => (
-                  <InteractionRow key={`trap-${i}`} ix={ix} augments={augments} locale={locale} mechanicLabels={mechanicLabels} />
+                  <InteractionRow key={`trap-${i}`} ix={ix} augments={augments} locale={locale} mechanicLabels={mechanicLabels} rarityLabels={rarityLabels} />
                 ))}
               </div>
             </div>
@@ -744,6 +746,7 @@ export default async function ChampionPage({
                     score={score}
                     breakdown={breakdown}
                     pillLabels={pillLabels}
+                    rarityLabels={rarityLabels}
                     locale={locale}
                   />
                 ))}
@@ -758,12 +761,6 @@ export default async function ChampionPage({
 
 // ─── Sub-components ───────────────────────────────────────────────────────────
 
-const RARITY_DOT: Record<string, string> = {
-  prismatic: "bg-purple-400",
-  gold:      "bg-yellow-400",
-  silver:    "bg-slate-400",
-};
-
 const SCORE_COLOR = (score: number) => {
   if (score >= 80) return "text-amber-300";
   if (score >= 70) return "text-yellow-400";
@@ -777,6 +774,7 @@ function AugmentRow({
   score,
   breakdown,
   pillLabels,
+  rarityLabels,
   locale,
   winRate,
 }: {
@@ -787,6 +785,7 @@ function AugmentRow({
   score: number;
   breakdown: ReturnType<typeof computeOracleScore>["breakdown"];
   pillLabels: PillLabels;
+  rarityLabels: Record<string, string>;
   locale: string;
 }) {
   const augName = localizedName(aug, locale);
@@ -803,23 +802,12 @@ function AugmentRow({
           {rank}
         </span>
 
-        {/* Icon */}
-        <div className="relative w-7 h-7 sm:w-8 sm:h-8 rounded shrink-0">
-          <Image
-            src={aug.icon}
-            alt={augName}
-            fill
-            className="object-contain"
-            sizes="(max-width: 640px) 28px, 32px"
-            unoptimized
-          />
-        </div>
+        <AugmentIcon src={aug.icon} name={augName} rarity={aug.rarity} label={rarityLabels[aug.rarity] ?? aug.rarity} size={32} />
 
         {/* Name + rarity */}
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-1.5">
             <span className="text-xs sm:text-sm font-medium truncate">{augName}</span>
-            <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${RARITY_DOT[aug.rarity] ?? ""}`} />
           </div>
           {/* Score breakdown pills — hidden on mobile for compact view */}
           <div className="hidden sm:flex gap-1.5 mt-0.5 flex-wrap">
@@ -932,11 +920,13 @@ function InteractionRow({
   augments,
   locale,
   mechanicLabels,
+  rarityLabels,
 }: {
   ix: MechanicalInteraction;
   augments: AugmentData[];
   locale: string;
   mechanicLabels: MechanicLabels;
+  rarityLabels: Record<string, string>;
 }) {
   const aug = augments.find((a) => a.slug === ix.augmentSlug);
   const augName = aug ? localizedName(aug, locale) : ix.augmentName;
@@ -947,18 +937,7 @@ function InteractionRow({
   return (
     <Tooltip content={ix.reason}>
       <div className={`flex items-center gap-2 px-2 py-1.5 rounded-lg border ${borderColor} ${bgColor} cursor-default`}>
-        {aug && (
-          <div className="relative w-6 h-6 rounded shrink-0">
-            <Image
-              src={aug.icon}
-              alt={augName}
-              fill
-              className="object-contain"
-              sizes="24px"
-              unoptimized
-            />
-          </div>
-        )}
+        {aug && <AugmentIcon src={aug.icon} name={augName} rarity={aug.rarity} label={rarityLabels[aug.rarity] ?? aug.rarity} size={24} />}
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-1.5 flex-wrap">
             <span className="text-xs font-medium truncate">{augName}</span>

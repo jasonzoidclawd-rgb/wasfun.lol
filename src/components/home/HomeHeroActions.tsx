@@ -2,9 +2,10 @@
 
 import { useSyncExternalStore } from "react";
 import { Link } from "@/i18n/navigation";
+import { EntityFrame, frameGrade } from "@/components/entities/EntityFrame";
 import { RECENT_CHAMPIONS_KEY, readRecentChampions } from "@/lib/recent-champions";
 
-export type HeroChampion = { slug: string; name: string; icon: string };
+export type HeroChampion = { slug: string; name: string; icon: string; tier?: string | null };
 
 function subscribe(onChange: () => void) {
   const handler = (e: StorageEvent) => e.key === RECENT_CHAMPIONS_KEY && onChange();
@@ -57,8 +58,7 @@ export function HomeHeroActions({
               href={`/champions/${c.slug}`}
               className="flex h-[34px] items-center gap-2 border border-[var(--color-border-default)] bg-[var(--color-bg-card)] pl-1 pr-3 text-sm font-semibold text-[var(--color-text-primary)] hover:border-[var(--color-neon-primary)]"
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={c.icon} alt="" width={26} height={26} className="h-[26px] w-[26px]" />
+              <EntityFrame src={c.icon} name={c.name} grade={frameGrade(c.tier)} size={26} decorative />
               {c.name}
             </Link>
           ))}

@@ -162,7 +162,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           <h1 className="bc-h1-hero">{t("title")}</h1>
           <p className="bc-lead mt-[18px] max-w-[560px]">{t(providerMessageKey("lead", getStatsProvider()))}</p>
           <HomeHeroActions
-            champions={champions.map((c) => ({ slug: c.slug, name: localizedName(c, locale), icon: c.icon }))}
+            champions={champions.map((c) => ({ slug: c.slug, name: localizedName(c, locale), icon: c.icon, tier: c.tier }))}
             labels={{ search: t("searchChamps", { count: champions.length }), browse: t("browseTiers"), recent: t("recent") }}
           />
         </div>
@@ -201,7 +201,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </div>
           <div className="grid gap-3 [grid-template-columns:repeat(auto-fill,minmax(164px,1fr))]">
             {podium.map((c) => (
-              <PodiumCard key={c.slug} c={c} openPlan={tb("openPlan")} deltaTitle={fromPatch ? tb("sincePatch", { patch: fromPatch }) : undefined} />
+              <PodiumCard
+                key={c.slug}
+                c={c}
+                openPlan={tb("openPlan")}
+                deltaTitle={fromPatch ? tb("sincePatch", { patch: fromPatch }) : undefined}
+                gradeLabel={tb("tierGrade", { grade: "S+" })}
+              />
             ))}
           </div>
         </section>

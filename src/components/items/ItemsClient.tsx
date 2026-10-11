@@ -1,12 +1,21 @@
 "use client";
 
-import Image from "next/image";
-import { useState, useMemo } from "react";
+import { createContext, useContext, useState, useMemo } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { Item } from "@/lib/types";
 import { Tooltip } from "@/components/ui/Tooltip";
 import { localizedName } from "@/lib/i18n/localized-name";
+import { EntityFrame, type FrameGrade } from "@/components/entities/EntityFrame";
+
+/** Build-rate letters by English item name, computed on the server (lib/items/build-rate). */
+const GradeContext = createContext<Record<string, FrameGrade>>({});
+
+function useItemGrade(item: Item) {
+  const grade = useContext(GradeContext)[item.name] ?? null;
+  const tb = useTranslations("bc");
+  return { grade, label: grade ? tb("buildRateGrade", { grade }) : undefined };
+}
 
 const MAYHEM_TAG_STYLES: Record<string, string> = {
   exclusive:      "rarity-prismatic",
@@ -150,9 +159,11 @@ function itemIdentifier(item: Item): string | null {
 export function ItemsClient({
   mayhemExclusive,
   items,
+  grades = {},
 }: {
   mayhemExclusive: Item[];
   items: Item[];
+  grades?: Record<string, FrameGrade>;
 }) {
   const t = useTranslations("items");
   const locale = useLocale();
@@ -180,6 +191,7 @@ export function ItemsClient({
   }, [items, search, category, locale]);
 
   return (
+    <GradeContext.Provider value={grades}>
     <div>
       {/* Tab toggle */}
       <div className="flex gap-2 mb-6">
@@ -210,6 +222,7 @@ export function ItemsClient({
         />
       )}
     </div>
+    </GradeContext.Provider>
   );
 }
 
@@ -264,15 +277,14 @@ function MayhemItemCard({ item, tagLabel }: { item: Item; tagLabel: string }) {
   const name = localizedName(item, locale);
   const t = useTranslations("items");
   const tagStyle = MAYHEM_TAG_STYLES[item.mayhemTag ?? "exclusive"];
+  const { grade, label } = useItemGrade(item);
   const ident = itemIdentifier(item);
 
   const cardContent = (
     <div className="flex flex-col gap-3 p-4 rounded-xl border border-[var(--color-border-default)] bg-[var(--color-bg-card)]/60 hover:border-[var(--color-border-hover)] transition-colors">
       <div className="flex items-start gap-3">
         {item.icon ? (
-          <div className="relative w-12 h-12 rounded-lg overflow-hidden shrink-0 border border-[var(--color-border-default)]">
-            <Image src={item.icon} alt={name} fill className="object-contain" sizes="48px" unoptimized />
-          </div>
+          <EntityFrame src={item.icon} name={name} grade={grade} label={label} size={48} />
         ) : (
           <div className="w-12 h-12 rounded-lg shrink-0 bg-[var(--color-bg-card)] border border-[var(--color-border-default)] flex items-center justify-center text-[var(--color-text-muted)] text-xs">?</div>
         )}
@@ -429,6 +441,7 @@ function AllItemsTab({
 
 function CatalogItemCard({ item }: { item: Item }) {
   const t = useTranslations("items");
+  const { grade, label } = useItemGrade(item);
   const locale = useLocale();
   const name = localizedName(item, locale);
   const ident = itemIdentifier(item);
@@ -440,9 +453,7 @@ function CatalogItemCard({ item }: { item: Item }) {
   const cardInner = (
     <div className="flex items-start gap-3 p-3 rounded-lg border border-[var(--color-border-default)] bg-[var(--color-bg-card)]/40 hover:border-[var(--color-border-hover)] transition-colors cursor-pointer">
       {item.icon ? (
-        <div className="relative w-10 h-10 rounded shrink-0">
-          <Image src={item.icon} alt={name} fill className="object-contain" sizes="40px" unoptimized />
-        </div>
+        <EntityFrame src={item.icon} name={name} grade={grade} label={label} size={40} />
       ) : (
         <div className="w-10 h-10 rounded shrink-0 bg-[var(--color-bg-card)] border border-[var(--color-border-default)]" />
       )}

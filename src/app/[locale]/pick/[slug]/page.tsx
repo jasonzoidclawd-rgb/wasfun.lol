@@ -10,7 +10,7 @@ import { loadScorePack } from "@/lib/score/pack";
 import { buildPickPayload } from "@/lib/score/pick-payload";
 import { languageAlternates, localizedUrl } from "@/lib/site";
 
-type Champ = LocalizedNameRecord & { slug: string };
+type Champ = LocalizedNameRecord & { slug: string; tier?: string | null };
 
 export const dynamicParams = false;
 
@@ -57,5 +57,5 @@ export default async function PickPage({ params }: { params: Promise<{ locale: s
       </div>
     );
   }
-  return <PickScreen payload={payload} />;
+  return <PickScreen payload={payload} championTier={c.tier ?? null} />;
 }

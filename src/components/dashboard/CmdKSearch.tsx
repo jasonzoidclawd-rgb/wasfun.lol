@@ -2,6 +2,8 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslations, useLocale } from "next-intl";
+import { AugmentIcon } from "@/components/augments/AugmentIcon";
+import { EntityFrame, frameGrade } from "@/components/entities/EntityFrame";
 import { useRouter } from "@/i18n/navigation";
 import { localizedName, type LocalizedNameRecord } from "@/lib/i18n/localized-name";
 import {
@@ -13,7 +15,7 @@ import { tierBadgeClass } from "@/components/dashboard/tier-style";
 import { isConfirmedLive } from "@/lib/augments/availability";
 
 type Champ = LocalizedNameRecord & { slug: string; icon?: string; tier?: string; win_rate?: number | null; rank?: number };
-type Aug = LocalizedNameRecord & { slug: string; icon?: string };
+type Aug = LocalizedNameRecord & { slug: string; icon?: string; rarity?: string };
 type Corpus = { champs: Champ[]; augs: Aug[]; notes: PatchNoteSearchItem[] };
 
 /**
@@ -26,6 +28,7 @@ export function CmdKSearch() {
   const t = useTranslations("dashboard");
   const tNav = useTranslations("nav");
   const tPatch = useTranslations("patchNotes");
+  const tb = useTranslations("bc");
   const locale = useLocale();
   const router = useRouter();
   const [query, setQuery] = useState("");
@@ -207,8 +210,7 @@ export function CmdKSearch() {
                     onClick={() => go(`/champions/${c.slug}`)}
                     className={optionClass(i, "flex items-center gap-3")}
                   >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={c.icon} alt="" width={30} height={30} className="h-[30px] w-[30px] bg-[#1f1b2a]" loading="lazy" />
+                    <EntityFrame src={c.icon} name={localizedName(c, locale)} grade={frameGrade(c.tier)} size={30} decorative />
                     <span className="bc-name flex-1 text-[17px]">{localizedName(c, locale)}</span>
                     {c.win_rate != null && (
                       <span className="text-[13px] font-medium text-[var(--color-text-secondary)]">{c.win_rate.toFixed(1)}% WR</span>
@@ -231,8 +233,13 @@ export function CmdKSearch() {
                     onClick={() => go(`/augments/${a.slug}`)}
                     className={optionClass(results.champs.length + j, "flex items-center gap-3")}
                   >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={a.icon} alt="" width={28} height={28} className="h-7 w-7 rounded-md bg-black object-cover grayscale" loading="lazy" />
+                    <AugmentIcon
+                      src={a.icon}
+                      name={localizedName(a, locale)}
+                      rarity={a.rarity ?? "silver"}
+                      label={a.rarity === "prismatic" || a.rarity === "gold" || a.rarity === "silver" ? tb(`rarity.${a.rarity}`) : ""}
+                      size={28}
+                    />
                     <span className="flex-1 text-[15px] font-semibold text-[var(--color-text-primary)]">{localizedName(a, locale)}</span>
                   </div>
                 ))}
