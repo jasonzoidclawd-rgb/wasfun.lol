@@ -200,7 +200,7 @@ python3 scripts/augment_identity_resolver.py
 step "4/19  LoL Wiki augment feed  →  internal augment-wiki-feed/reports"
 python3 scripts/augment_wiki_feed.py
 
-step "5/19  Tencent 26.12 official notes  →  augment-tencent-feed"
+step "5/19  Tencent current patch notes  →  augment-tencent-feed"
 python3 scripts/build_tencent_feed.py
 
 step "6/19  arammayhem.com  →  internal champions/augment win-rate feed/combos/meta"
