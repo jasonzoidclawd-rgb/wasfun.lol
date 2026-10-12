@@ -21,7 +21,7 @@ export interface SafeMatchExport {
     };
   }>;
   contributorRounds?: Array<{
-    round: 1 | 2 | 3 | 4;
+    round: 1 | 2 | 3 | 4 | 5;
     offeredAugmentSlugs: string[];
     selectedAugmentSlug?: string;
     ocrConfidence: number;

@@ -1,9 +1,11 @@
 import type { AugmentRound, DecisionMode } from "../contracts/decision";
 
 export const ROUND_VALUE = {
-  scaling: { 1: 6, 2: 3, 3: 0, 4: -6 },
-  immediate: { 1: 0, 2: 1, 3: 3, 4: 5 },
-  neutral: { 1: 0, 2: 0, 3: 0, 4: 0 },
+  // Round 5 (K/DA extra augment) has no fixed timing: no adjustment until
+  // real data shows when it lands.
+  scaling: { 1: 6, 2: 3, 3: 0, 4: -6, 5: 0 },
+  immediate: { 1: 0, 2: 1, 3: 3, 4: 5, 5: 0 },
+  neutral: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 },
 } as const;
 
 export const MODE_MULTIPLIERS = {

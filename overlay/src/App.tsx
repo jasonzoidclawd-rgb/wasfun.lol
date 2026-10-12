@@ -29,6 +29,7 @@ import type {
   ComboTier,
 } from "./scoring";
 import type {
+  AugmentRound,
   DecisionMode,
   DecisionResult,
 } from "./contracts/decision";
@@ -545,6 +546,11 @@ function App() {
     const level = playerData.level;
     for (let i = AUGMENT_LEVELS.length - 1; i >= 0; i--) {
       if (level >= AUGMENT_LEVELS[i]) {
+        // 26.21 K/DA Headliner: a screen after four confirmed picks is the
+        // extra fifth augment, not round 4 again (which would overwrite it).
+        if (i === AUGMENT_LEVELS.length - 1 && pickedAugments.length >= AUGMENT_LEVELS.length) {
+          return { round: AUGMENT_LEVELS.length + 1, level: AUGMENT_LEVELS[i] };
+        }
         return { round: i + 1, level: AUGMENT_LEVELS[i] };
       }
     }
@@ -565,7 +571,7 @@ function App() {
     return runLocalInference(
       {
         championSlug: decisionData.champion.slug,
-        round: currentRound.round as 1 | 2 | 3 | 4,
+        round: currentRound.round as AugmentRound,
         screenRarity,
         mode,
         ownedAugmentSlugs: pickedAugments,
