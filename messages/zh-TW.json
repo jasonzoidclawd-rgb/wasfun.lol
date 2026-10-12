@@ -1647,5 +1647,11 @@
       },
       "englishNote": "技能調整說明為英文。"
     }
+  },
+  "augTag": {
+    "wr": "WR {value}%",
+    "pr": "PR {value}%",
+    "noStats": "尚無對局數據",
+    "scope": "評級、WR 與 PR 為所有英雄合計，依來源公布值顯示"
   }
 }

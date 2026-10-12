@@ -1647,5 +1647,11 @@
       },
       "englishNote": "Ability change text is in English."
     }
+  },
+  "augTag": {
+    "wr": "WR {value}%",
+    "pr": "PR {value}%",
+    "noStats": "No games measured yet",
+    "scope": "Grade, WR and PR across all champions, as the source publishes them"
   }
 }

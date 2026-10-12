@@ -41,6 +41,8 @@ import type { DecisionGrade } from "@/lib/contracts/decision";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { RememberChampion } from "@/components/home/RememberChampion";
 import { loadAugmentStats } from "@/lib/augments/broadcast-stats";
+import { loadAugmentTagIndex, metaFor, type AugmentTagMeta } from "@/lib/augments/tag-meta";
+import { AugmentMeta } from "@/components/augments/AugmentMeta";
 import { FollowButton } from "@/components/member/FollowButton";
 import { languageAlternates, localizedUrl } from "@/lib/site";
 import { Link } from "@/i18n/navigation";
@@ -312,6 +314,7 @@ export default async function ChampionPage({
   const tailoredHighlights: TailoredHighlight[] = scoredAugments.slice(0, 6).map(({ aug, score }) => ({
     aug: { ...displayAugment(aug), kit_tags: (aug.kit_tags ?? []).map(kitLabel) },
     score,
+    meta: tagIndex ? metaFor(tagIndex, aug) : undefined,
   }));
 
 
@@ -348,6 +351,8 @@ export default async function ChampionPage({
 
   // Top augments — show top 20 from filtered pool
   const augmentStats = loadAugmentStats();
+  // every augment mention carries its letter, WR and PR (null index: stats off)
+  const tagIndex = loadAugmentTagIndex();
   const topAugments = scoredAugments.slice(0, 20);
 
   // Pre-compute translated pill labels
@@ -426,6 +431,8 @@ export default async function ChampionPage({
           pr: stat?.pr ?? null,
           wrDay: stat?.wrDay ?? null,
           prDay: stat?.prDay ?? null,
+          letter: (tagIndex && metaFor(tagIndex, augment))?.letter ?? null,
+          outlined: (tagIndex && metaFor(tagIndex, augment))?.outlined ?? false,
         },
       ];
     });
@@ -566,7 +573,7 @@ export default async function ChampionPage({
                 <h3 className="bc-label text-[var(--color-wr-high)]">{t("mechanicalSynergies")}</h3>
                 <ul className="mt-3 border-t border-[var(--color-border-hover)]">
                   {mechanicalSynergies.map((ix, i) => (
-                    <InteractionRow key={`syn-${i}`} ix={ix} augments={augments} locale={locale} mechanicLabels={mechanicLabels} rarityLabels={rarityLabels} />
+                    <InteractionRow key={`syn-${i}`} ix={ix} augments={augments} locale={locale} mechanicLabels={mechanicLabels} rarityLabels={rarityLabels} meta={tagIndex ? metaFor(tagIndex, { slug: ix.augmentSlug }) : undefined} />
                   ))}
                 </ul>
               </div>
@@ -576,7 +583,7 @@ export default async function ChampionPage({
                 <h3 className="bc-label text-[var(--color-wr-low)]">{t("mechanicalTraps")}</h3>
                 <ul className="mt-3 border-t border-[var(--color-border-hover)]">
                   {mechanicalTraps.map((ix, i) => (
-                    <InteractionRow key={`trap-${i}`} ix={ix} augments={augments} locale={locale} mechanicLabels={mechanicLabels} rarityLabels={rarityLabels} />
+                    <InteractionRow key={`trap-${i}`} ix={ix} augments={augments} locale={locale} mechanicLabels={mechanicLabels} rarityLabels={rarityLabels} meta={tagIndex ? metaFor(tagIndex, { slug: ix.augmentSlug }) : undefined} />
                   ))}
                 </ul>
               </div>
@@ -648,7 +655,7 @@ export default async function ChampionPage({
                     key={aug.slug}
                     rank={i + 1}
                     aug={aug}
-                    winRate={aug.augmentId ? (augmentStats?.byId.get(aug.augmentId)?.wr ?? null) : null}
+                    meta={tagIndex ? metaFor(tagIndex, aug) : undefined}
                     score={score}
                     breakdown={breakdown}
                     pillLabels={pillLabels}
@@ -682,12 +689,12 @@ function AugmentRow({
   pillLabels,
   rarityLabels,
   locale,
-  winRate,
+  meta,
 }: {
   rank: number;
   aug: AugmentData;
-  /** all-champion win rate from the same feed as /augments; null with the kill switch off */
-  winRate: number | null;
+  /** letter, WR and PR across all champions from the same feed as /augments; undefined with the kill switch off */
+  meta: AugmentTagMeta | null | undefined;
   score: number;
   breakdown: ReturnType<typeof computeOracleScore>["breakdown"];
   pillLabels: PillLabels;
@@ -708,11 +715,12 @@ function AugmentRow({
 
         <AugmentIcon src={aug.icon} name={augName} rarity={aug.rarity} label={rarityLabels[aug.rarity] ?? aug.rarity} size={36} />
 
-        {/* Name + rarity */}
+        {/* Name + metadata */}
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-1.5">
             <span className="truncate font-display text-[17px] font-bold uppercase leading-[1.1]">{augName}</span>
           </div>
+          <AugmentMeta meta={meta} className="mt-1" />
           {/* Score breakdown pills — hidden on mobile for compact view */}
           <div className="hidden sm:flex gap-1.5 mt-0.5 flex-wrap">
             {breakdown.tierBonus > 0 && (
@@ -741,11 +749,6 @@ function AugmentRow({
             )}
           </div>
         </div>
-
-        {/* Win rate — hidden on mobile */}
-        <span className="hidden shrink-0 font-display text-[15px] font-bold text-[var(--color-text-secondary)] tabular sm:inline">
-          {winRate != null ? `${winRate.toFixed(1)}%` : "—"}
-        </span>
 
         {/* Oracle Score */}
         <span className={`w-10 shrink-0 text-right font-display text-[22px] font-extrabold tabular sm:w-12 ${SCORE_COLOR(score)}`}>
@@ -800,8 +803,11 @@ function InteractionRow({
   locale,
   mechanicLabels,
   rarityLabels,
+  meta,
 }: {
   ix: MechanicalInteraction;
+  /** letter, WR and PR across all champions; undefined with the kill switch off */
+  meta: AugmentTagMeta | null | undefined;
   augments: AugmentData[];
   locale: string;
   mechanicLabels: MechanicLabels;
@@ -833,6 +839,7 @@ function InteractionRow({
               </span>
             )}
           </div>
+          <AugmentMeta meta={meta} className="mt-1" />
           <p className="mt-0.5 hidden text-[12.5px] text-[var(--color-text-muted)] line-clamp-1 sm:block">
             {ix.reason}
           </p>

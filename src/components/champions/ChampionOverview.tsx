@@ -1,7 +1,9 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { AugmentIcon } from "@/components/augments/AugmentIcon";
+import { LetterChip } from "@/components/grades/LetterChip";
 import { Delta } from "@/components/ui/broadcast";
+import type { Letter } from "@/lib/score/grade";
 
 const KIT_TAGS = new Set([
   "attack",
@@ -30,6 +32,9 @@ export type ChampionOverviewAugment = {
   pr: number | null;
   wrDay: number | null;
   prDay: number | null;
+  /** the tier list's letter across all champions (tag metadata); absent when ungraded */
+  letter?: Letter | null;
+  outlined?: boolean;
 };
 
 export type ChampionOverviewStat = {
@@ -94,6 +99,7 @@ export async function ChampionOverview({
   const t = await getTranslations("champion");
   const tb = await getTranslations("bc");
   const ta = await getTranslations("augList");
+  const tp = await getTranslations("pick");
 
   const kitLabel = (tag: string) => (KIT_TAGS.has(tag) ? tb(`kitTag.${tag}`) : tag);
   const rarityLabel = (rarity: string) => (RARITIES.has(rarity) ? tb(`rarity.${rarity}`) : rarity);
@@ -149,8 +155,18 @@ export async function ChampionOverview({
                     <AugmentIcon src={a.icon} name={a.name} rarity={a.rarity} label={rarityLabel(a.rarity)} size={44} />
                   </span>
                   <span className="min-w-0">
-                    <span className="block truncate font-display text-[19px] font-bold uppercase leading-[1.1] text-[var(--color-text-primary)]">
-                      {a.name}
+                    <span className="flex items-center gap-2">
+                      {statsOn && a.letter && (
+                        <LetterChip
+                          letter={a.letter}
+                          thin={!!a.outlined}
+                          size="sm"
+                          label={tp(a.outlined ? "gradeLabelThin" : "gradeLabel", { letter: a.letter })}
+                        />
+                      )}
+                      <span className="block truncate font-display text-[19px] font-bold uppercase leading-[1.1] text-[var(--color-text-primary)]">
+                        {a.name}
+                      </span>
                     </span>
                     <span className="mt-[3px] block truncate text-[13px] font-medium leading-[1.3] text-[var(--color-text-muted)]">
                       {augmentMeta(a)}

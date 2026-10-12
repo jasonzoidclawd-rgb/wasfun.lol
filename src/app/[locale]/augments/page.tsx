@@ -8,6 +8,7 @@ import { readPatchClocks } from "@/lib/data/clocks";
 import { readAugmentsFile } from "@/lib/data/read-public-file";
 import { isConfirmedLive, isDisabled } from "@/lib/augments/availability";
 import { loadAugmentStats, loadChanges } from "@/lib/augments/broadcast-stats";
+import { loadAugmentTagIndex } from "@/lib/augments/tag-meta";
 import { patchDataState } from "@/lib/score/movers";
 import { patchStartOf } from "@/lib/data/patch-start";
 import { localizedDescription, localizedName, type LocalizedDescriptionRecord, type LocalizedNameRecord } from "@/lib/i18n/localized-name";
@@ -72,6 +73,8 @@ export default async function AugmentsPage({
     readPatchClocks(),
   ]);
   const stats = loadAugmentStats();
+  // the tier list's letter joins each row as tag metadata (null: stats off)
+  const tagIndex = loadAugmentTagIndex();
   const changes = loadChanges(augments);
   const patch = clocks.structuralPatch;
 
@@ -81,6 +84,7 @@ export default async function AugmentsPage({
     .filter((a) => isConfirmedLive(a) || isDisabled(a) || a.availability?.status === "removed")
     .map((a) => {
       const s = a.augmentId ? stats?.byId.get(a.augmentId) : undefined;
+      const tag = a.augmentId ? tagIndex?.byId.get(a.augmentId) : undefined;
       const status = isConfirmedLive(a) ? "live" : isDisabled(a) ? "disabled" : "retired";
       return {
         slug: a.slug,
@@ -97,6 +101,8 @@ export default async function AugmentsPage({
         pr: status === "live" ? (s?.pr ?? null) : null,
         wrDay: status === "live" ? (s?.wrDay ?? null) : null,
         prDay: status === "live" ? (s?.prDay ?? null) : null,
+        letter: status === "live" ? (tag?.letter ?? null) : null,
+        outlined: status === "live" ? (tag?.outlined ?? false) : false,
         changes: (a.augmentId && changes.get(a.augmentId)) || [],
       };
     });

@@ -7,7 +7,9 @@ import { AugmentIcon } from "@/components/augments/AugmentIcon";
 import { GameText } from "@/components/augments/GameText";
 import { SynergyPanel } from "@/components/augments/SynergyPanel";
 import { Delta } from "@/components/ui/broadcast";
+import { LetterChip } from "@/components/grades/LetterChip";
 import type { AugmentChange } from "@/lib/augments/broadcast-stats";
+import type { Letter } from "@/lib/score/grade";
 
 export type AugmentListRow = {
   slug: string;
@@ -25,6 +27,9 @@ export type AugmentListRow = {
   pr: number | null;
   wrDay: number | null;
   prDay: number | null;
+  /** the tier list's letter across all champions (tag metadata); null when ungraded or not live */
+  letter: Letter | null;
+  outlined: boolean;
   changes: AugmentChange[];
 };
 
@@ -73,6 +78,7 @@ export function BroadcastAugmentList({
 }) {
   const t = useTranslations("augList");
   const tb = useTranslations("bc");
+  const tp = useTranslations("pick");
   const locale = useLocale();
   const [tab, setTab] = useState<(typeof TABS)[number]>("all");
   const [sort, setSort] = useState<(typeof SORTS)[number]>(statsOn ? "wr" : "name");
@@ -223,6 +229,14 @@ export function BroadcastAugmentList({
                 </span>
                 <span className="min-w-0">
                   <span className="flex flex-wrap items-center gap-2">
+                    {statsOn && !retired && r.letter && (
+                      <LetterChip
+                        letter={r.letter}
+                        thin={r.outlined}
+                        size="sm"
+                        label={tp(r.outlined ? "gradeLabelThin" : "gradeLabel", { letter: r.letter })}
+                      />
+                    )}
                     <span className="bc-name">{r.name}</span>
                     {change && !retired && (
                       <span className="border border-[oklch(0.74_0.19_295_/_0.6)] px-1.5 py-0.5 font-display text-[11px] font-bold uppercase leading-none tracking-[.08em] text-[var(--color-neon-primary)]">
