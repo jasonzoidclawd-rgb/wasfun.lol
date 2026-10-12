@@ -96,10 +96,40 @@ def switch_augment_win_rates(stats: dict, augments: dict, winrate_feed: dict) ->
     return catalog, feed
 
 
+def fill_legacy_pick_rates(build: dict, catalog: dict) -> tuple[dict, int]:
+    """The legacy catalog's champion pick rate, from the same provider's build feed.
+
+    The arammayhem tier-list scrape quarantines its pick-rate cell, so every
+    champion published a null pick rate while the build feed (same provider,
+    validated to sum to 1000%) held one. A row takes it only when its win rate
+    equals the feed's, which proves both come from the same snapshot; nothing
+    else in the row changes.
+    """
+    feed = build.get("champions") or {}
+    filled = 0
+    rows = []
+    for row in catalog.get("champions", []):
+        c = feed.get(row.get("slug")) or {}
+        same_snapshot = (
+            isinstance(row.get("win_rate"), (int, float))
+            and isinstance(c.get("winRate"), (int, float))
+            and abs(row["win_rate"] - c["winRate"]) < 0.005
+        )
+        if row.get("pick_rate") is None and same_snapshot and isinstance(c.get("pickRate"), (int, float)):
+            row = {**row, "pick_rate": c["pickRate"]}
+            filled += 1
+        rows.append(row)
+    return {**catalog, "champions": rows}, filled
+
+
 def main() -> int:
     build = _read("champion-build-feed.json")
     if (build.get("provenance") or {}).get("provider") != "aramgg":
-        print("champion catalog: build feed is not ARAMGG's; the legacy catalog stands")
+        catalog, filled = fill_legacy_pick_rates(build, _read("champions.json"))
+        if filled:
+            _write("champions.json", catalog)
+        print(f"champion catalog: build feed is not ARAMGG's; the legacy catalog stands "
+              f"(pick rate filled on {filled} champions from the same provider)")
         return 0
     catalog = switch_catalog(build, _read("champions.json"))
     _write("champions.json", catalog)

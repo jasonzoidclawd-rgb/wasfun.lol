@@ -8,7 +8,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import type { PoolAugmentInput } from "@/lib/scoring/pool-orchestrator";
-import { offerPool } from "./offer-pool";
+import { championPool } from "@/lib/champions/offered-pool";
 import { augmentStatsEnabled } from "@/lib/stats/kill-switch";
 import type { AbilityProfile, ChampionBaseStats, ChampionTag, PoolRules } from "@/lib/types";
 import { CARRY_OVER_ENABLED, TAU_ASSUMED } from "./config";
@@ -179,14 +179,16 @@ function buildScorePack(): ScorePack | null {
     const row = buildFeed.champions[slug];
     const champ = championCatalog.get(slug);
     if (!row || !champ) return null;
-    // every live augment the game can offer this champion (offer-pool.ts)
-    const { offered } = offerPool({
+    // every live augment the game can offer this champion, plus the ones the
+    // source lists for it: the same pool the champion page counts (offered-pool.ts)
+    const { offered } = championPool({
       championSlug: slug,
-      augments: catalogRows,
+      catalog: catalogRows,
       abilityProfile: abilities[slug],
       baseStats: champ.baseStats,
       poolRules,
       observedLive,
+      listedIds: new Set(row.augments.map((a) => a.augmentId).filter((id): id is string => !!id)),
     });
     const sets = {} as Record<Rarity, GradedOption[]>;
     for (const r of RARITIES) {

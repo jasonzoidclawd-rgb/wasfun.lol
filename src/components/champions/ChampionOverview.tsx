@@ -30,6 +30,8 @@ export type ChampionOverviewAugment = {
   pr: number | null;
   wrDay: number | null;
   prDay: number | null;
+  /** this champion's own appearance rate for the augment (the source's "Seen"), percent */
+  seen: number | null;
 };
 
 export type ChampionOverviewStat = {
@@ -70,11 +72,12 @@ function StatCell({
 }
 
 /**
- * Champion Overview from the canonical standalone prototype:
- * curated kit-fit augments on the left, Kit + Base stats on the right, and a
- * single route into the dedicated Plan surface. Global augment WR/PR stays
- * public only while its kill switch is on; champion-specific synergy remains
- * outside this component and member-gated.
+ * Champion Overview from the canonical standalone prototype: the augments the
+ * source sees most in this champion's games (one per rarity) on the left, Kit
+ * + Base stats on the right, and a single route into the dedicated Plan
+ * surface. "Seen" is this champion's own appearance rate; WR stays each
+ * augment's across all champions. Both are public only while the augment kill
+ * switch is on.
  */
 export async function ChampionOverview({
   championName,
@@ -113,22 +116,22 @@ export async function ChampionOverview({
     <section className="flex flex-wrap gap-x-12 gap-y-8 pb-[72px] pt-8">
       <div className="min-w-0 flex-[1_1_520px]">
         <h2 className="font-display text-[30px] font-extrabold uppercase leading-none text-[var(--color-text-primary)]">
-          {t("overviewSynergyTitle")}
+          {t("overviewSeenTitle", { champion: championName })}
         </h2>
         <p className="mb-2.5 mt-1.5 text-[14.5px] leading-[1.5] text-[var(--color-text-muted)]">
-          {t("overviewSynergyLead")}
+          {t("overviewSeenLead", { champion: championName })}
         </p>
 
         {statsOn && augments.length > 0 && (
           <div className={`grid items-end border-b border-[var(--color-border-hover)] pb-2 pt-1.5 font-display text-xs font-bold uppercase leading-none tracking-[.12em] text-[var(--color-text-muted)] ${rowGrid}`}>
             <span />
             <span />
-            <span className="grid grid-cols-[minmax(0,1fr)_38px] gap-x-2 md:grid-cols-[minmax(0,1fr)_46px]">
-              <span className="text-right text-[var(--color-text-primary)]">{tb("wr")}</span>
-              <span>{tb("day")}</span>
+            <span className="grid grid-cols-[minmax(0,1fr)_38px] gap-x-2 md:grid-cols-[minmax(0,1fr)_46px]" title={tb("seenScope")}>
+              <span className="text-right text-[var(--color-text-primary)]">{tb("seen")}</span>
+              <span />
             </span>
             <span className="grid grid-cols-[minmax(0,1fr)_38px] gap-x-2 md:grid-cols-[minmax(0,1fr)_46px]">
-              <span className="text-right text-[var(--color-text-primary)]">{tb("pr")}</span>
+              <span className="text-right text-[var(--color-text-primary)]">{tb("wr")}</span>
               <span>{tb("day")}</span>
             </span>
           </div>
@@ -158,8 +161,8 @@ export async function ChampionOverview({
                   </span>
                   {statsOn && (
                     <>
-                      <StatCell value={a.wr} day={a.wrDay} />
-                      <StatCell value={a.pr} day={a.prDay} secondary />
+                      <StatCell value={a.seen} day={null} />
+                      <StatCell value={a.wr} day={a.wrDay} secondary />
                     </>
                   )}
                 </Link>
@@ -168,7 +171,7 @@ export async function ChampionOverview({
           </ol>
         ) : (
           <p className="mt-2 text-[15px] font-medium leading-[1.5] text-[var(--color-text-secondary)]">
-            {t("overviewNoSynergy", { champion: championName })}
+            {t("overviewNoSeen", { champion: championName })}
           </p>
         )}
 

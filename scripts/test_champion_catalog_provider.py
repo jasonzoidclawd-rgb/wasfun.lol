@@ -36,10 +36,10 @@ def stats(provider: str) -> dict:
             "rows": [{"augmentId": "A1", "winRate": 60.5}, {"augmentId": None, "winRate": 40.0}]}
 
 
-def run(provider: str):
+def run(provider: str, champions: dict = LEGACY):
     tmp = tempfile.TemporaryDirectory()
     data = Path(tmp.name)
-    (data / "champions.json").write_text(json.dumps(LEGACY))
+    (data / "champions.json").write_text(json.dumps(champions))
     (data / "meta.json").write_text(json.dumps(META))
     (data / "champion-build-feed.json").write_text(json.dumps(feed(provider)))
     (data / "augment-stats-feed.json").write_text(json.dumps(stats(provider)))
@@ -87,6 +87,17 @@ class ChampionCatalogProviderTests(unittest.TestCase):
         self.assertEqual(out["meta.json"], META)
         self.assertEqual(out["augments.json"], AUGMENTS)
         self.assertEqual(out["augment-winrate-feed.json"], WINRATE)
+
+    def test_legacy_pick_rate_comes_from_the_same_snapshot_only(self):
+        legacy = {**LEGACY, "champions": [{**LEGACY["champions"][0], "win_rate": 49.0}, *LEGACY["champions"][1:]]}
+        result, out = run("arammayhem.com", champions=legacy)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        rows = {r["slug"]: r for r in out["champions.json"]["champions"]}
+        self.assertEqual(rows["teemo"]["pick_rate"], 3.1, "same win rate as the feed: same snapshot")
+        self.assertEqual({k: v for k, v in rows["teemo"].items() if k != "pick_rate"},
+                         {k: v for k, v in legacy["champions"][0].items() if k != "pick_rate"})
+        self.assertIsNone(rows["ahri"]["pick_rate"], "51.0 vs the feed's 54.0: different snapshots")
+        self.assertEqual(out["meta.json"], META)
 
 
 if __name__ == "__main__":

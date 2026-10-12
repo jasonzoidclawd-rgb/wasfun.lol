@@ -24,8 +24,10 @@ describe("champion overview prototype convergence", () => {
     expect(Math.max(...comboCounts.values())).toBeLessThanOrEqual(3);
     expect(page).toContain("champions.map((c) => ({ locale, slug: c.slug }))");
     expect(page).toContain("<ChampionOverview");
-    expect(page).toContain("resolveChampionCombos(");
-    expect(page).toContain(".slice(0, 3)");
+    // owner decision 2026-10-12: the left column is this champion's most-seen
+    // augment per rarity, not the heuristic combo teaser
+    expect(page).toContain("loadChampionAugmentPairStats(slug)");
+    expect(page).not.toContain("resolveChampionCombos(");
     expect(page).not.toContain("<ChampionHub");
     expect(page).not.toContain("<details");
     expect(page).not.toContain("<summary");
@@ -38,8 +40,8 @@ describe("champion overview prototype convergence", () => {
   test("matches the canonical standalone Champion Overview structure", () => {
     expect(overview).toContain('flex-[1_1_520px]');
     expect(overview).toContain('flex-[0_1_380px]');
-    expect(overview).toContain('t("overviewSynergyTitle")');
-    expect(overview).toContain('t("overviewSynergyLead")');
+    expect(overview).toContain('t("overviewSeenTitle", { champion: championName })');
+    expect(overview).toContain('t("overviewSeenLead", { champion: championName })');
     expect(overview).toContain('href={\`/augments/\${a.slug}\`}');
     expect(overview).toContain('href={\`/champions/\${championSlug}/plan\`}');
     expect(overview).toContain('tb("kit")');
@@ -64,9 +66,9 @@ describe("champion overview prototype convergence", () => {
         champion: Record<string, string>;
       };
       for (const key of [
-        "overviewSynergyTitle",
-        "overviewSynergyLead",
-        "overviewNoSynergy",
+        "overviewSeenTitle",
+        "overviewSeenLead",
+        "overviewNoSeen",
         "overviewOpenPlan",
       ]) {
         expect(messages.champion[key], `${locale}.${key}`).toBeTruthy();

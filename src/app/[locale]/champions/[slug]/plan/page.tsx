@@ -10,6 +10,7 @@ import { readAugmentsFile, readChampionsFile } from "@/lib/data/read-public-file
 import { localizedName } from "@/lib/i18n/localized-name";
 import { loadAugmentStats } from "@/lib/augments/broadcast-stats";
 import { buildChampionPlan } from "@/lib/champion-plans/build";
+import { loadChampionPool } from "@/lib/champions/offered-pool";
 import { loadIconIndex, loadItemNames } from "@/lib/score/assets";
 import { loadScorePack } from "@/lib/score/pack";
 import { buildPickPayload } from "@/lib/score/pick-payload";
@@ -60,7 +61,18 @@ export default async function ChampionPlanPage({ params }: { params: Promise<{ l
     : null;
   // Labelled with the statistics patch the header shows, not the feed's own label.
   const plan = payload
-    ? { ...buildChampionPlan({ payload, championKit: champ.kit_tags ?? [], catalog: augments, stats: loadAugmentStats(), locale }), patch }
+    ? {
+        ...buildChampionPlan({
+          payload,
+          championKit: champ.kit_tags ?? [],
+          catalog: augments,
+          stats: loadAugmentStats(),
+          locale,
+          // the same pool the Overview's pool section counts
+          poolIds: new Set((loadChampionPool(slug)?.offered ?? []).flatMap((a) => (a.augmentId ? [a.augmentId] : []))),
+        }),
+        patch,
+      }
     : null;
   // A live champion resolving to zero offered augments is a pipeline fault, not
   // an empty product state, so it must not read as "this champion has none".

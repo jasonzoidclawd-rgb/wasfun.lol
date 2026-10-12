@@ -12,6 +12,7 @@
 
 import { readFileSync, writeFileSync } from "fs";
 import { join, resolve } from "path";
+import { dedup, extractBaseDamage, extractRatios, round, uniqueCosts, type SpellData, type SpellDataValue } from "./ability_bin";
 
 const DATA_DIR = resolve(__dirname, "..", process.env.MAYHEM_DATA_DIR ?? "data/internal");
 const ABILITIES_PATH = join(DATA_DIR, "abilities.json");
@@ -50,42 +51,6 @@ interface AbilityStats {
   longRange?: boolean;
 }
 
-interface SpellCalcPart {
-  __type: string;
-  mCoefficient?: number;
-  mStatIndex?: number;
-  mDataValue?: string;
-  mStat?: number | string;
-}
-
-interface SpellDataValue {
-  name: string;
-  values: number[];
-  __type: string;
-}
-
-interface SpellData {
-  ObjectName?: string;
-  mSpell?: {
-    mSpellTags?: string[];
-    mEffectAmount?: Array<{ value?: number[]; __type: string }>;
-    DataValues?: SpellDataValue[];
-    mSpellCalculations?: Record<
-      string,
-      { mFormulaParts?: SpellCalcPart[]; __type: string }
-    >;
-    mCoefficient?: number;
-    mCoefficient2?: number;
-    cooldownTime?: number[];
-    mana?: number[];
-    castRange?: number[];
-    castRangeDisplayOverride?: number[];
-    castRadius?: number[];
-    missileSpeed?: number;
-    mLineWidth?: number;
-  };
-}
-
 interface CharacterRecordBinEntry {
   __type: "CharacterRecord";
   spellNames?: string[];
@@ -118,125 +83,6 @@ interface AbilitiesFile {
 type ChampionBin = Record<string, SpellData | CharacterRecordBinEntry | unknown>;
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
-
-function dedup(arr: number[]): number[] {
-  // Remove trailing duplicates of last value and leading duplicates of first
-  // Return values for ranks 1-5 (indices 1-5 in 7-element arrays)
-  if (arr.length >= 7) return arr.slice(1, 6);
-  if (arr.length >= 5) return arr.slice(0, 5);
-  return arr;
-}
-
-function uniqueCosts(arr: number[]): number[] {
-  const vals = dedup(arr);
-  // If all same, return single value
-  if (vals.every((v) => v === vals[0])) return [vals[0]];
-  return vals;
-}
-
-function extractRatios(
-  spell: SpellData["mSpell"],
-): { apRatio: number; adRatio: number; totalAdRatio: number; hpRatio: number } {
-  let apRatio = 0;
-  let adRatio = 0;
-  let totalAdRatio = 0;
-  let hpRatio = 0;
-
-  if (!spell) return { apRatio, adRatio, totalAdRatio, hpRatio };
-
-  const calcs = spell.mSpellCalculations ?? {};
-  // Look for the primary damage calculation (TotalDamage, EDamageCalc, etc)
-  const damageCalcKey = Object.keys(calcs).find(
-    (k) =>
-      /total.*damage|damage.*calc|^damage$/i.test(k) ||
-      k === "TotalDamage" ||
-      k.endsWith("DamageCalc"),
-  ) ?? Object.keys(calcs)[0];
-
-  if (damageCalcKey) {
-    const calc = calcs[damageCalcKey];
-    const parts = calc.mFormulaParts ?? [];
-    const dvMap = new Map(
-      (spell.DataValues ?? [])
-        .filter((d) => d.values)
-        .map((d) => [d.name, d.values]),
-    );
-
-    for (const part of parts) {
-      if (part.__type === "StatByCoefficientCalculationPart") {
-        // mStat enum: undefined/0 = AP, 1 = bonus AD, 2 = total AD, 9 = crit
-        const stat = part.mStat ?? part.mStatIndex;
-        if (stat === undefined || stat === 0) {
-          apRatio += part.mCoefficient ?? 0;
-        } else if (stat === 1) {
-          // Bonus AD
-          adRatio += part.mCoefficient ?? 0;
-        } else if (stat === 2) {
-          // Total AD
-          totalAdRatio += part.mCoefficient ?? 0;
-        }
-        // stat 9 = crit damage, skip
-      } else if (part.__type === "StatByNamedDataValueCalculationPart") {
-        // Ratio stored in DataValues
-        const dvName = part.mDataValue ?? "";
-        const vals = dvMap.get(dvName);
-        const ratio = vals ? vals[1] ?? vals[0] : 0;
-        const nameLower = dvName.toLowerCase();
-        if (nameLower.includes("ap")) {
-          apRatio += ratio;
-        } else if (nameLower.includes("totalad")) {
-          totalAdRatio += ratio;
-        } else if (
-          nameLower.includes("ad") ||
-          nameLower.includes("bonusad")
-        ) {
-          adRatio += ratio;
-        } else if (nameLower.includes("hp") || nameLower.includes("health")) {
-          hpRatio += ratio;
-        }
-      }
-    }
-  }
-
-  // Fallback: top-level mCoefficient is AP ratio — but ONLY if the spell
-  // has a damage calculation or base damage (otherwise it's often a slow/buff multiplier)
-  const hasDamageCalc = Object.keys(calcs).some(k => /damage/i.test(k));
-  const hasBaseDamage = (spell.DataValues ?? []).some(d => /base.*damage|spell.*base/i.test(d.name));
-  const hasEffectDamage = (spell.mEffectAmount ?? []).some(e => e.value && e.value.some(v => v > 0));
-  if (apRatio === 0 && adRatio === 0 && totalAdRatio === 0 && spell.mCoefficient &&
-      (hasDamageCalc || hasBaseDamage || hasEffectDamage)) {
-    apRatio = spell.mCoefficient;
-  }
-
-  return {
-    apRatio: round(apRatio),
-    adRatio: round(adRatio),
-    totalAdRatio: round(totalAdRatio),
-    hpRatio: round(hpRatio),
-  };
-}
-
-function round(n: number): number {
-  return Math.round(n * 1000) / 1000;
-}
-
-function extractBaseDamage(spell: SpellData["mSpell"]): number[] | undefined {
-  if (!spell) return undefined;
-
-  // Look in DataValues for BaseDamage / SpellBaseDamage
-  const dv = (spell.DataValues ?? []).find((d) =>
-    /base.*damage|spell.*base.*damage/i.test(d.name),
-  );
-  if (dv?.values) return dedup(dv.values);
-
-  // Fallback: first mEffectAmount with values
-  const eff = (spell.mEffectAmount ?? []).find(
-    (e) => e.value && e.value.some((v) => v > 0),
-  );
-  if (eff?.value) return dedup(eff.value);
-
-  return undefined;
-}
 
 function detectCC(
   tags: string[],

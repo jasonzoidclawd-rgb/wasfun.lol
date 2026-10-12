@@ -10,10 +10,11 @@ import { computeOracleScore, type ComboTier } from "@/lib/scoring/oracle-score";
 import type { AbilityProfile } from "@/lib/types";
 import { Tooltip } from "@/components/ui/Tooltip";
 import { buildPoolProfile } from "@/lib/scoring/augment-tailoring";
-import { getChampionAugmentPool } from "@/lib/scoring/pool-orchestrator";
 import { analyzeInteractions, type MechanicalInteraction, type AugmentMechanic } from "@/lib/scoring/augment-interactions";
 import { localizedDescription, localizedName } from "@/lib/i18n/localized-name";
-import { buildComboTierLookup, resolveChampionCombos } from "@/lib/data/combo-lookup";
+import { buildComboTierLookup } from "@/lib/data/combo-lookup";
+import { loadChampionPool } from "@/lib/champions/offered-pool";
+import { loadChampionAugmentPairStats } from "@/lib/champions/augment-pair-stats";
 import { readChampionsFile } from "@/lib/data/read-public-file";
 import { routing, type Locale } from "@/i18n/routing";
 import { ChampionMatrixClient } from "@/components/champions/ChampionMatrixClient";
@@ -146,7 +147,7 @@ export default async function ChampionPage({
 
   const memberData = isMember ? await loadChampionDetailData("member") : null;
   const activeData = memberData ?? publicData;
-  const { augments, combos, poolRules, abilities } = activeData;
+  const { augments, combos, abilities } = activeData;
 
   const activeChamp = activeData.champions.find((c) => c.slug === slug) ?? champ;
   const champName = localizedName(champ, locale);
@@ -174,17 +175,12 @@ export default async function ChampionPage({
     : new Map<string, ComboTier>();
 
   const poolProfile = buildPoolProfile(slug, abilityProfile, activeChamp.baseStats);
-  const pool = isMember
-    ? getChampionAugmentPool({
-        championSlug: slug,
-        augments,
-        abilityProfile,
-        baseStats: activeChamp.baseStats,
-        championKitTags: activeChamp.kit_tags ?? [],
-        poolRules,
-      })
-    : null;
-  const poolAugments = pool ? [...pool.silver, ...pool.gold, ...pool.prismatic] : [];
+  // One pool for every surface: the same augments the Plan tab lists
+  // (offered-pool.ts). Its counts are public; its ranking is member content.
+  const championPool = loadChampionPool(slug);
+  const offeredSlugs = new Set((championPool?.offered ?? []).map((a) => a.slug));
+  const poolAugments = isMember ? augments.filter((a) => offeredSlugs.has(a.slug)) : [];
+  const poolByRarity = (rarity: string) => (championPool?.offered ?? []).filter((a) => a.rarity === rarity).length;
 
   // Oracle scoring consumes champion WIN RATE only (`computeOracleScore` has no
   // pick-rate input), so a missing pick rate must not empty the ranking.
@@ -204,16 +200,7 @@ export default async function ChampionPage({
       .sort((a, b) => b.score - a.score)
     : [];
 
-  const excludedByReason = pool
-    ? pool.excluded.reduce<Record<string, number>>((accumulator, entry) => {
-        accumulator[entry.reason] = (accumulator[entry.reason] ?? 0) + 1;
-        return accumulator;
-      }, {})
-    : {};
-  const countExcluded = (...reasons: string[]) =>
-    reasons.reduce((total, reason) => total + (excludedByReason[reason] ?? 0), 0);
-
-  let poolLayerRemainder = pool?.total ?? augments.length;
+  let poolLayerRemainder = championPool?.total ?? 0;
   const poolLayers: PoolLayer[] = [
     {
       key: "source",
@@ -228,45 +215,33 @@ export default async function ChampionPage({
     poolLayers.push({ key, label, detail, kept: poolLayerRemainder, removed });
   };
 
-  // Signed-out and non-member visitors see the stack's steps; its counts stay
-  // member-only (zero here, and the gated section renders no number).
   appendPoolLayer(
     "lifecycle",
     t("poolStepLifecycle"),
     t("poolStepLifecycleDetail"),
-    countExcluded("disabled", "removed"),
+    championPool?.removed.unavailable ?? 0,
   );
   appendPoolLayer(
-    "hard",
-    t("poolStepHard"),
-    t("poolStepHardDetail"),
-    countExcluded("hard-exclusion"),
+    "offer",
+    t("poolStepOfferRules"),
+    t("poolStepOfferRulesDetail"),
+    championPool?.removed.attackTypeOrMana ?? 0,
   );
   appendPoolLayer(
-    "tags",
-    t("poolStepTags"),
-    t("poolStepTagsDetail"),
-    countExcluded("tag-mismatch"),
-  );
-  appendPoolLayer(
-    "items",
-    t("poolStepItems"),
-    t("poolStepItemsDetail"),
-    countExcluded("item-exclusion"),
+    "ability",
+    t("poolStepAbility"),
+    t("poolStepAbilityDetail"),
+    championPool?.removed.abilityUnusable ?? 0,
   );
 
-  // Pre-compute translated damage/attack type labels
-  const damageTypeLabel: Record<string, string> = {
-    magic:    t("magicDamage"),
-    physical: t("physicalDamage"),
-    mixed:    t("mixedDamage"),
-  };
+  // Pre-compute translated attack type labels
   const attackTypeLabel: Record<string, string> = {
     ranged: t("ranged"),
     melee:  t("melee"),
   };
 
   const kitLabel = (tag: string) => (KIT_TAG_KEYS.has(tag) ? tb(`kitTag.${tag}`) : tag);
+  // the two facts the game's offer rules read
   const poolProfileChips: PoolProfileChip[] = [
     {
       label: t("poolChipResource"),
@@ -281,31 +256,23 @@ export default async function ChampionPage({
       label: t("attackType"),
       value: attackTypeLabel[poolProfile.attackType] ?? poolProfile.attackType,
     },
-    {
-      label: t("damageType"),
-      value: damageTypeLabel[poolProfile.damageType] ?? poolProfile.damageType,
-    },
-    {
-      label: t("poolChipTags"),
-      value: (champ.kit_tags ?? []).length > 0 ? (champ.kit_tags ?? []).map(kitLabel).join(" · ") : t("poolUniversal"),
-    },
   ];
 
   const poolRaritySummary: PoolRaritySummary[] = [
     {
       key: "silver",
       label: t("silver"),
-      count: pool?.silver.length ?? augments.filter((augment) => augment.rarity === "silver").length,
+      count: poolByRarity("silver"),
     },
     {
       key: "gold",
       label: t("gold"),
-      count: pool?.gold.length ?? augments.filter((augment) => augment.rarity === "gold").length,
+      count: poolByRarity("gold"),
     },
     {
       key: "prismatic",
       label: t("prismatic"),
-      count: pool?.prismatic.length ?? augments.filter((augment) => augment.rarity === "prismatic").length,
+      count: poolByRarity("prismatic"),
     },
   ];
 
@@ -397,23 +364,22 @@ export default async function ChampionPage({
         .map((row) => ({ label: row.label, value: String(row.value) }))
     : [];
 
-  // The standalone prototype's "Synergy augments" are the public curated
-  // champion↔augment teaser. WR/PR below are still global augment statistics;
-  // champion-specific statistical synergy remains member-only.
-  const publicAugmentBySlug = new Map(publicData.augments.map((augment) => [augment.slug, augment]));
-  const overviewSeen = new Set<string>();
-  const overviewAugments: ChampionOverviewAugment[] = resolveChampionCombos(
-    slug,
-    publicData.combos,
-    publicData.augments,
-  )
-    .slice(0, 3)
-    .flatMap((combo) => {
-      if (overviewSeen.has(combo.augmentSlug)) return [];
-      const augment = publicAugmentBySlug.get(combo.augmentSlug);
-      if (!augment) return [];
-      overviewSeen.add(combo.augmentSlug);
-      const stat = augment.augmentId ? augmentStats?.byId.get(augment.augmentId) : undefined;
+  // Overview: the augment the source sees most in this champion's games, one
+  // per rarity (owner decision 2026-10-12, "Most seen on him"). "Seen" is this
+  // champion's own appearance rate; WR/PR stay each augment's across all
+  // champions. Empty with the kill switch off (the pair reader returns null).
+  const publicAugmentById = new Map(
+    publicData.augments.flatMap((augment) => (augment.augmentId ? [[augment.augmentId, augment] as const] : [])),
+  );
+  const pairRows = loadChampionAugmentPairStats(slug)?.rows ?? [];
+  const overviewAugments: ChampionOverviewAugment[] = (["prismatic", "gold", "silver"] as const)
+    .flatMap((rarity) => {
+      const top = pairRows
+        .filter((row) => row.augmentId && row.appearanceRate != null && publicAugmentById.get(row.augmentId)?.rarity === rarity)
+        .sort((a, b) => (b.appearanceRate as number) - (a.appearanceRate as number))[0];
+      const augment = top ? publicAugmentById.get(top.augmentId as string) : undefined;
+      if (!top || !augment) return [];
+      const stat = augmentStats?.byId.get(augment.augmentId as string);
       return [
         {
           slug: augment.slug,
@@ -426,6 +392,7 @@ export default async function ChampionPage({
           pr: stat?.pr ?? null,
           wrDay: stat?.wrDay ?? null,
           prDay: stat?.prDay ?? null,
+          seen: top.appearanceRate,
         },
       ];
     });
@@ -523,8 +490,8 @@ export default async function ChampionPage({
         title={t("poolConstruction")}
         subtitle={t("poolConstructionSubtitle", {
           name: champName,
-          kept: pool?.total ?? augments.length,
-          total: augments.length,
+          kept: championPool?.offered.length ?? 0,
+          total: championPool?.total ?? 0,
         })}
         rarityTitle={t("poolRarityMix")}
         filterTitle={t("poolFilterStack")}
@@ -535,7 +502,7 @@ export default async function ChampionPage({
         raritySummary={poolRaritySummary}
         layers={poolLayers}
         highlights={tailoredHighlights}
-        totalAugments={augments.length}
+        totalAugments={championPool?.total ?? 0}
         gated={!isMember}
         signInUrl="/account"
         signInNextPath={!isAuthenticated ? `/champions/${slug}` : undefined}
@@ -625,8 +592,8 @@ export default async function ChampionPage({
           </h2>
           <>
               <p className="mt-2 mb-5 text-[14.5px] text-[var(--color-text-muted)]">
-                <span className="font-medium text-[var(--color-text-primary)]">N={pool?.total ?? 0}</span>
-                <span> {t("poolKnownTotal", { total: augments.length })}</span>
+                <span className="font-medium text-[var(--color-text-primary)]">N={championPool?.offered.length ?? 0}</span>
+                <span> {t("poolKnownTotal", { total: championPool?.total ?? 0 })}</span>
                 {poolProfile.resource !== "mana" && (
                   <span>
                     {" · "}

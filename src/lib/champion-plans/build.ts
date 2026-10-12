@@ -11,6 +11,7 @@
  */
 import type { PickPayload } from "@/lib/score/pick-payload";
 import type { AugmentStats } from "@/lib/augments/broadcast-stats";
+import { localizedName, type LocalizedNameRecord } from "@/lib/i18n/localized-name";
 
 export const PLAN_RARITIES = ["prismatic", "gold", "silver"] as const;
 export type PlanWhy = { kind: "fits"; tags: string[] } | { kind: "any" } | { kind: "strong" };
@@ -44,14 +45,30 @@ export function buildChampionPlan(opts: {
   stats: AugmentStats | null;
   /** used only for the display-name tie-break, so ordering is stable per locale */
   locale?: string;
+  /**
+   * The champion's whole pool (offered-pool.ts) by augment id. Pool augments
+   * the engine has not graded (no games measured) still get a row, last, with
+   * no numbers, so the plan lists everything the champion can be offered.
+   */
+  poolIds?: ReadonlySet<string>;
 }): ChampionPlan {
-  const { payload, championKit, catalog, stats, locale } = opts;
+  const { payload, championKit, catalog, stats, locale, poolIds } = opts;
   const byId = new Map(catalog.filter((a) => a.augmentId).map((a) => [a.augmentId as string, a]));
   const kit = new Set(championKit);
   const collator = new Intl.Collator(locale || "en");
+  const graded = new Set(PLAN_RARITIES.flatMap((r) => (payload.rarities[r] ?? []).map((c) => c.id)));
+  const unmeasured = (rarity: string): { id: string; name: string; pick: number | null }[] =>
+    poolIds
+      ? [...poolIds]
+          .filter((id) => !graded.has(id) && byId.get(id)?.rarity === rarity)
+          .map((id) => ({ id, name: localizedName(byId.get(id) as unknown as LocalizedNameRecord, locale ?? "en"), pick: null }))
+      : [];
   const columns = PLAN_RARITIES.map((rarity) => ({
     rarity,
-    rows: [...(payload.rarities[rarity] ?? [])]
+    rows: [
+      ...(payload.rarities[rarity] ?? []),
+      ...unmeasured(rarity),
+    ]
       .flatMap((card) => {
         const cat = byId.get(card.id);
         if (!cat) return [];
