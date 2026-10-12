@@ -14,12 +14,27 @@
  *  - screens one and two never both offer silver.
  * Order evidence also comes from the fill shape: picks in order leave trailing
  * zeros, never holes.
+ *
+ * Four augments hand out augments the player never picked from a screen:
+ * Transmute: Gold / Prismatic (one random), Transmute: Chaos (two random) and
+ * Pandora's Box (one random prismatic, and every held augment re-rolled into a
+ * prismatic). Their holders break every rule above by design, so they are
+ * excluded from the level, silver-silver and rarity-sync tests and counted
+ * separately; the fill-shape test still applies to them.
  */
 
 export const ROUND_LEVELS = [3, 7, 11, 15] as const;
 export const SLOT_KEY_PATTERN = /^playerAugment(\d+)$/;
 
 export type Rarity = "silver" | "gold" | "prismatic";
+
+/** augments that grant or re-roll augments outside the selection screens */
+export const EXTRA_AUGMENT_IDS: ReadonlySet<string> = new Set([
+  "ARAM_TransmuteGold",
+  "ARAM_TransmutePrismatic",
+  "ARAM_TransmuteChaos",
+  "ARAM_PandorasBox",
+]);
 
 export type AugmentLookupEntry = { augmentId: string; name: string; rarity: Rarity | null };
 export type AugmentLookup = Map<number, AugmentLookupEntry>;
@@ -41,7 +56,9 @@ export type ParticipantSlots = {
   augmentIds: (string | null)[];
   /** numeric ids the catalog does not know */
   unmapped: number[];
-  /** filled slots exceed the rounds the final level could have opened */
+  /** Transmute / Pandora's Box augments held: this row is excluded from the order tests */
+  extraGranters: string[];
+  /** filled slots exceed the rounds the final level could have opened (clean rows only) */
   overLevel: boolean;
 };
 
@@ -67,6 +84,8 @@ export type MatchSlotAnalysis = {
   slotRarityAgreement: SlotRarityAgreement[];
   silverSilverViolations: number;
   overLevelParticipants: number;
+  /** participants holding a Transmute or Pandora's Box, left out of the order tests */
+  excludedParticipants: number;
 };
 
 export type MatchKind = "mayhem-like" | "arena" | "augments-other-map" | "no-augments";
@@ -77,6 +96,10 @@ export type SlotEvidence = {
   matches: number;
   participants: number;
   filledParticipants: number;
+  /** filled participants holding a Transmute or Pandora's Box, excluded from the order tests */
+  excludedParticipants: number;
+  /** filled participants the order tests ran on */
+  cleanParticipants: number;
   prefixShare: number | null;
   holeParticipants: number;
   perSlot: Array<{ slot: number; filled: number; meanAgreement: number | null; matchesMeasured: number }>;
@@ -158,6 +181,7 @@ function analyzeParticipant(p: Record<string, unknown>, slotKeys: string[], look
     if (!entry) unmapped.push(id);
   }
   const champLevel = num(p.champLevel);
+  const extraGranters = augmentIds.filter((id): id is string => id !== null && EXTRA_AUGMENT_IDS.has(id));
   return {
     participantId: num(p.participantId),
     championName: str(p.championName),
@@ -170,7 +194,8 @@ function analyzeParticipant(p: Record<string, unknown>, slotKeys: string[], look
     rarities,
     augmentIds,
     unmapped,
-    overLevel: filledSlots.length > roundsOpenedAtLevel(champLevel),
+    extraGranters,
+    overLevel: extraGranters.length === 0 && filledSlots.length > roundsOpenedAtLevel(champLevel),
   };
 }
 
@@ -203,8 +228,9 @@ export function analyzeMatchSlots(match: unknown, lookup: AugmentLookup): MatchS
   const gameMode = str(info.gameMode);
   const mapId = num(info.mapId);
 
+  const clean = participants.filter((p) => p.extraGranters.length === 0);
   const slotRarityAgreement: SlotRarityAgreement[] = slotKeys.map((_, index) => {
-    const values = participants
+    const values = clean
       .filter((p) => p.slots[index] !== 0)
       .map((p) => {
         // rarity of this positional slot: filled slots are indexed by fill order, so walk back to the position
@@ -213,11 +239,11 @@ export function analyzeMatchSlots(match: unknown, lookup: AugmentLookup): MatchS
       })
       .filter((r): r is Rarity => r !== null);
     const { modal, agreement } = modalRarity(values);
-    return { slot: index + 1, filled: participants.filter((p) => p.slots[index] !== 0).length, modal, agreement };
+    return { slot: index + 1, filled: clean.filter((p) => p.slots[index] !== 0).length, modal, agreement };
   });
 
   let silverSilverViolations = 0;
-  for (const p of participants) {
+  for (const p of clean) {
     if (p.pattern !== "prefix" || p.filled < 2) continue;
     if (p.rarities[0] === "silver" && p.rarities[1] === "silver") silverSilverViolations += 1;
   }
@@ -236,6 +262,7 @@ export function analyzeMatchSlots(match: unknown, lookup: AugmentLookup): MatchS
     slotRarityAgreement,
     silverSilverViolations,
     overLevelParticipants: participants.filter((p) => p.overLevel).length,
+    excludedParticipants: participants.length - clean.length,
   };
 }
 
@@ -251,13 +278,19 @@ function count(map: Record<string, number>, key: string | number | null): void {
  * "inconclusive". The thresholds are stated in `reasons` so a reader can judge
  * them against the raw counts.
  */
-export function aggregateSlotEvidence(analyses: MatchSlotAnalysis[], options: { minMatches?: number } = {}): SlotEvidence {
+export function aggregateSlotEvidence(
+  analyses: MatchSlotAnalysis[],
+  options: { minMatches?: number; minClean?: number } = {},
+): SlotEvidence {
   const minMatches = options.minMatches ?? 10;
+  const minClean = options.minClean ?? 40;
   const mayhem = analyses.filter((a) => a.kind === "mayhem-like");
   const participants = mayhem.flatMap((a) => a.participants);
   const filledParticipants = participants.filter((p) => p.filled > 0);
   const holeParticipants = participants.filter((p) => p.pattern === "holes").length;
   const prefixShare = filledParticipants.length ? (filledParticipants.length - holeParticipants) / filledParticipants.length : null;
+  const cleanFilled = filledParticipants.filter((p) => p.extraGranters.length === 0);
+  const excludedParticipants = filledParticipants.length - cleanFilled.length;
 
   const slotCount = Math.max(0, ...mayhem.map((a) => a.slotKeys.length));
   const perSlot = Array.from({ length: slotCount }, (_, index) => {
@@ -267,7 +300,7 @@ export function aggregateSlotEvidence(analyses: MatchSlotAnalysis[], options: { 
     return { slot: index + 1, filled: rows.reduce((s, r) => s + r.filled, 0), meanAgreement, matchesMeasured: measured.length };
   });
 
-  const silverSilverPairs = participants.filter((p) => p.pattern === "prefix" && p.filled >= 2 && p.rarities[0] && p.rarities[1]).length;
+  const silverSilverPairs = cleanFilled.filter((p) => p.pattern === "prefix" && p.filled >= 2 && p.rarities[0] && p.rarities[1]).length;
   const silverSilverViolations = mayhem.reduce((s, a) => s + a.silverSilverViolations, 0);
   const overLevelParticipants = mayhem.reduce((s, a) => s + a.overLevelParticipants, 0);
   const unmappedIds = [...new Set(participants.flatMap((p) => p.unmapped))].sort((a, b) => a - b);
@@ -285,11 +318,13 @@ export function aggregateSlotEvidence(analyses: MatchSlotAnalysis[], options: { 
     reasons.push(`${mayhem.length} Mayhem-like matches with augments; ${minMatches} needed for a verdict`);
   } else if (filledParticipants.length === 0) {
     reasons.push("no participant carries a playerAugment value");
+  } else if (cleanFilled.length < minClean) {
+    reasons.push(`${cleanFilled.length} participants without a Transmute or Pandora's Box; ${minClean} needed for the order tests`);
   } else {
     const agreementRows = perSlot.filter((s) => s.matchesMeasured >= 3 && s.meanAgreement !== null);
     const weakest = agreementRows.length ? Math.min(...agreementRows.map((s) => s.meanAgreement ?? 0)) : null;
     const violationShare = silverSilverPairs ? silverSilverViolations / silverSilverPairs : 0;
-    const overLevelShare = filledParticipants.length ? overLevelParticipants / filledParticipants.length : 0;
+    const overLevelShare = cleanFilled.length ? overLevelParticipants / cleanFilled.length : 0;
     const mappedShare = 1 - unmappedIds.length / Math.max(1, new Set(participants.flatMap((p) => p.slots.filter((v) => v !== 0))).size);
 
     const fails: string[] = [];
@@ -302,7 +337,7 @@ export function aggregateSlotEvidence(analyses: MatchSlotAnalysis[], options: { 
     if (fails.length === 0) {
       verdict = "supported";
       reasons.push(
-        `${mayhem.length} matches, ${filledParticipants.length} participants with picks: no holes beyond 2%, slot rarity agreement ≥ 0.90, silver-silver ≤ 2%, levels consistent, ids known`,
+        `${mayhem.length} matches, ${cleanFilled.length} participants with picks and no Transmute/Pandora (${excludedParticipants} excluded): no holes beyond 2%, slot rarity agreement ≥ 0.90, silver-silver ≤ 2%, levels consistent, ids known`,
       );
     } else if (weakest !== null && weakest < 0.6 || (prefixShare ?? 1) < 0.9 || violationShare > 0.1) {
       verdict = "contradicted";
@@ -316,6 +351,8 @@ export function aggregateSlotEvidence(analyses: MatchSlotAnalysis[], options: { 
     matches: mayhem.length,
     participants: participants.length,
     filledParticipants: filledParticipants.length,
+    excludedParticipants,
+    cleanParticipants: cleanFilled.length,
     prefixShare,
     holeParticipants,
     perSlot,

@@ -97,6 +97,10 @@ stand for selection round k in an own crawl.
   holes), per-slot rarity agreement across the ten players (tier sync), no
   silver→silver first two picks, pick count ≤ rounds opened by final level,
   ids resolvable as CDragon roster ids via `augment-base-catalog.json`.
+  Holders of Transmute: Gold / Prismatic / Chaos and Pandora's Box (augments
+  granted or re-rolled outside the screens, about a tenth of rows by pick
+  rate) are excluded from the order tests and counted (found by the Champion
+  pages specificity audit thread, 2026-10-12 21:14Z).
 - Verdict rule is stated in the script's `reasons` output. Result pending: no
   key in any cloud environment; the owner runs it locally and pastes the
   summary. The sanitized report goes to `riot-discovery/` (gitignored).

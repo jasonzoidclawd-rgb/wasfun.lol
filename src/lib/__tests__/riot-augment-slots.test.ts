@@ -16,6 +16,8 @@ const lookup: AugmentLookup = buildAugmentLookup({
     { augmentId: "ARAM_Gold1", name: "Gold One", rarity: "gold", cdragon: { rosterId: 21 } },
     { augmentId: "ARAM_Gold2", name: "Gold Two", rarity: "gold", cdragon: { rosterId: 22 } },
     { augmentId: "ARAM_Prism1", name: "Prism One", rarity: "prismatic", cdragon: { rosterId: 31 } },
+    { augmentId: "ARAM_TransmuteChaos", name: "Transmute: Chaos", rarity: "prismatic", cdragon: { rosterId: 1243 } },
+    { augmentId: "ARAM_PandorasBox", name: "Pandora's Box", rarity: "prismatic", cdragon: { rosterId: 12317 } },
     { augmentId: "NoRoster", name: "No roster id", rarity: "gold", cdragon: {} },
   ],
 });
@@ -95,6 +97,34 @@ describe("analyzeMatchSlots", () => {
     expect(a.slotRarityAgreement[2]).toMatchObject({ slot: 3, filled: 2, modal: "prismatic", agreement: 1 });
   });
 
+  it("leaves Transmute and Pandora's Box holders out of the order tests but not the fill-shape test", () => {
+    const rows: Row[] = [
+      // Transmute: Chaos at round 2 granted two extras: five augments at level 11, silver first two, scrambled rarities
+      { slots: [11, 1243, 12, 31, 21, 0], level: 11 },
+      // Pandora's Box re-rolled everything prismatic
+      { slots: [31, 31, 12317, 0, 0, 0], level: 12 },
+      { slots: [11, 21, 31, 0, 0, 0], level: 12 },
+      { slots: [12, 22, 31, 0, 0, 0], level: 12 },
+    ];
+    const match = mayhemMatch("TW2_6", rows);
+    for (const p of match.info.participants as Array<Record<string, unknown>>) {
+      p.playerAugment5 = (rows[(p.participantId as number) - 1].slots[4] ?? 0) as number;
+      p.playerAugment6 = 0;
+    }
+    const a = analyzeMatchSlots(match, lookup);
+    expect(a.participants[0]).toMatchObject({ filled: 5, pattern: "prefix", extraGranters: ["ARAM_TransmuteChaos"], overLevel: false });
+    expect(a.participants[1].extraGranters).toEqual(["ARAM_PandorasBox"]);
+    expect(a.excludedParticipants).toBe(2);
+    expect(a.silverSilverViolations).toBe(0);
+    expect(a.overLevelParticipants).toBe(0);
+    // agreement counts only the two clean rows
+    expect(a.slotRarityAgreement.slice(0, 3).map((s) => [s.filled, s.modal, s.agreement])).toEqual([
+      [2, "silver", 1],
+      [2, "gold", 1],
+      [2, "prismatic", 1],
+    ]);
+  });
+
   it("classifies Arena and augment-less matches apart from Mayhem", () => {
     expect(analyzeMatchSlots(mayhemMatch("NA1_3", orderedRows, { gameMode: "CHERRY", mapId: 30 }), lookup).kind).toBe("arena");
     const none = orderedRows.map((r) => ({ ...r, slots: [0, 0, 0, 0] }));
@@ -115,9 +145,33 @@ describe("aggregateSlotEvidence", () => {
     expect(evidence.verdict).toBe("supported");
     expect(evidence.matches).toBe(12);
     expect(evidence.filledParticipants).toBe(120);
+    expect(evidence.cleanParticipants).toBe(120);
+    expect(evidence.excludedParticipants).toBe(0);
     expect(evidence.prefixShare).toBe(1);
     expect(evidence.perSlot.map((s) => s.meanAgreement)).toEqual([1, 1, 1, 1]);
     expect(evidence.queueIds).toEqual({ "450": 12 });
+  });
+
+  it("stays supported when about a tenth of the rows hold a Transmute, and says how many were excluded", () => {
+    // one player per match took Transmute: Chaos at round 2 and holds five augments at level 11
+    const rows: Row[] = [{ slots: [11, 1243, 12, 31], level: 11 }, ...orderedRows.slice(1)];
+    const analyses = Array.from({ length: 12 }, (_, i) => analyzeMatchSlots(mayhemMatch(`TW2_${i}`, rows), lookup));
+    const evidence = aggregateSlotEvidence(analyses);
+    expect(evidence.verdict).toBe("supported");
+    expect(evidence.excludedParticipants).toBe(12);
+    expect(evidence.cleanParticipants).toBe(108);
+    expect(evidence.overLevelParticipants).toBe(0);
+    expect(evidence.silverSilverViolations).toBe(0);
+    expect(evidence.reasons[0]).toContain("12 excluded");
+  });
+
+  it("is inconclusive when too few rows are free of extra-granting augments", () => {
+    const rows: Row[] = orderedRows.map((r, i) => (i < 8 ? { slots: [11, 1243, 12, 31], level: 16 } : r));
+    const analyses = Array.from({ length: 12 }, (_, i) => analyzeMatchSlots(mayhemMatch(`TW2_${i}`, rows), lookup));
+    const evidence = aggregateSlotEvidence(analyses);
+    expect(evidence.verdict).toBe("inconclusive");
+    expect(evidence.cleanParticipants).toBe(24);
+    expect(evidence.reasons[0]).toContain("40 needed");
   });
 
   it("is inconclusive below the match floor and ignores Arena matches", () => {

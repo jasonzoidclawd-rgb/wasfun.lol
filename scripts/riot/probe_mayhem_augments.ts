@@ -11,7 +11,8 @@
  *   RIOT_API_KEY=RGAPI-... npx --yes tsx scripts/riot/probe_mayhem_augments.ts \
  *     --game-name "Name" --tag-line TW2 --platform tw2 [--count 30] [--timelines 2]
  *
- * Offline re-analysis of payloads already on disk (never commit them):
+ * Raw payloads are kept under riot-discovery/raw (gitignored) so the analysis can
+ * be re-run offline after a fix without spending another key:
  *
  *   npx --yes tsx scripts/riot/probe_mayhem_augments.ts --match-dir ./riot-discovery/raw
  *
@@ -72,7 +73,8 @@ function usage(): string {
     "  npx --yes tsx scripts/riot/probe_mayhem_augments.ts --match-dir ./riot-discovery/raw",
     "",
     "Options: --count 30 (matches to read) · --queue <id> (skip discovery) · --timelines 2 · --hop 1 (other players' recent matches)",
-    "         --out riot-discovery/mayhem-probe-<date>.json · --keep-raw (also save raw payloads under riot-discovery/raw, local only)",
+    "         --out riot-discovery/mayhem-probe-<date>.json · raw payloads are saved under riot-discovery/raw (local only, gitignored) so the",
+    "         analysis can be re-run offline without a key; --no-raw skips that",
   ].join("\n");
 }
 
@@ -128,7 +130,7 @@ function printSummary(report: Report): void {
     "",
     `Mayhem augment-order probe (${report.mode}${report.platform ? `, ${report.platform}` : ""}) — ${report.generatedAt}`,
     `Matches read by kind: ${JSON.stringify(report.matchKinds)}`,
-    `Mayhem-like matches: ${e.matches} · participants with picks: ${e.filledParticipants} of ${e.participants}`,
+    `Mayhem-like matches: ${e.matches} · participants with picks: ${e.filledParticipants} of ${e.participants} · holding Transmute/Pandora's Box (excluded from order tests): ${e.excludedParticipants}`,
     `queueIds: ${JSON.stringify(e.queueIds)} · gameVersions: ${JSON.stringify(e.gameVersions)}`,
     `Fill shape: prefix share ${e.prefixShare === null ? "n/a" : e.prefixShare.toFixed(3)} · participants with holes: ${e.holeParticipants}`,
     `Slot rarity agreement (tier sync): ${e.perSlot
@@ -194,7 +196,7 @@ async function live(args: Args, outPath: string): Promise<void> {
   const hops = numArg(args, "hop", 1);
   const queueArg = strArg(args, "queue");
   let queue = queueArg ? Number(queueArg) : undefined;
-  const keepRaw = args["keep-raw"] === true;
+  const keepRaw = args["no-raw"] !== true;
 
   let requests = 0;
   const counting: typeof fetch = (input, init) => {
