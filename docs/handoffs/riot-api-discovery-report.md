@@ -82,3 +82,21 @@ Environment variables reserved for later ingestion wiring:
 - No decision-dictation product language.
 - Do not commit Riot keys, raw Riot payloads with PUUID/name data, local raw JSON
   samples, or BigQuery credentials.
+
+## 2026-10-12 addendum: pick-order probe
+
+Owner decision 2026-10-12 ("dev key probe first", data source "both"): before
+registering the product for a production key, prove on a personal key that
+Match-V5 fills `playerAugmentN` in pick order for ARAM Mayhem, so slot k can
+stand for selection round k in an own crawl.
+
+- Script: `scripts/riot/probe_mayhem_augments.ts` (I/O) over
+  `src/lib/riot/augment-slots.ts` (analysis, tested in
+  `src/lib/__tests__/riot-augment-slots.test.ts`).
+- Tests it runs, from GAME_MECHANICS.md §1–§2: fill shape (trailing zeros, no
+  holes), per-slot rarity agreement across the ten players (tier sync), no
+  silver→silver first two picks, pick count ≤ rounds opened by final level,
+  ids resolvable as CDragon roster ids via `augment-base-catalog.json`.
+- Verdict rule is stated in the script's `reasons` output. Result pending: no
+  key in any cloud environment; the owner runs it locally and pastes the
+  summary. The sanitized report goes to `riot-discovery/` (gitignored).
