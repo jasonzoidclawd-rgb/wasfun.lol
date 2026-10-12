@@ -290,13 +290,25 @@ def build_identity_indexes(identity_map: dict) -> tuple[dict[str, str], dict[str
 
 
 def removed_snapshot_event_slugs(patch_events: dict) -> set[str]:
-    slugs: set[str] = set()
+    """Keys of CDragon removal events: the event slug AND the registry id.
+
+    A diff event's slug is derived from the registry id (`PoroCharge_Active` →
+    `poro-charge_-active`), while the catalog row keeps its display slug
+    (`poro-stampede`). Matching on the slug alone silently dropped such
+    removals (26.21 dry run, 2026-10-12), so the registry id is a key too and
+    callers test both the row's slug and its augmentId.
+    """
+    keys: set[str] = set()
     for event in patch_events.get("events", []):
         if event.get("entity_type") == "augment" and event.get("change_kind") == "removed":
-            slug = event.get("slug")
-            if slug:
-                slugs.add(slug)
-    return slugs
+            for key in (event.get("slug"), event.get("canonical_id")):
+                if key:
+                    keys.add(key)
+    return keys
+
+
+def is_patch_removed(slug: str | None, augment_id: str | None, removed_keys: set[str]) -> bool:
+    return bool((slug and slug in removed_keys) or (augment_id and augment_id in removed_keys))
 
 
 def preserved_flags(existing_row: dict | None, lifecycle: str) -> dict:
@@ -317,7 +329,7 @@ def preserved_flags(existing_row: dict | None, lifecycle: str) -> dict:
 def existing_removed_is_tombstone(existing_row: dict | None, slug: str, removed_slugs: set[str], wiki_row: dict | None) -> bool:
     """Treat old removed lifecycle as tombstone evidence unless wiki now says disabled."""
 
-    if slug in removed_slugs:
+    if is_patch_removed(slug, (existing_row or {}).get("augmentId"), removed_slugs):
         return True
     if not existing_row:
         return False
@@ -531,7 +543,7 @@ def assemble_catalog(
                 wiki_row=wiki_row,
                 definition_placeholder=bool(base.get("definitionPlaceholder")),
                 tombstone_removed=tombstone_removed,
-                patch_removed=slug in removed_slugs,
+                patch_removed=is_patch_removed(slug, augment_id, removed_slugs),
                 existing_lifecycle=existing_row.get("flags", {}).get("lifecycle"),
                 tencent_status=tencent_status_for(augment_id, slug),
             )
@@ -558,7 +570,7 @@ def assemble_catalog(
             wiki_row=wiki_row,
             definition_placeholder=bool(base.get("definitionPlaceholder")) if base else False,
             tombstone_removed=tombstone_removed,
-            patch_removed=slug in removed_slugs,
+            patch_removed=is_patch_removed(slug, augment_id, removed_slugs),
             existing_lifecycle=existing_row.get("flags", {}).get("lifecycle"),
         )
         rows.append(build_legacy_row(
@@ -592,7 +604,7 @@ def assemble_catalog(
             wiki_row=wiki_row,
             definition_placeholder=bool(base.get("definitionPlaceholder")),
             tombstone_removed=False,
-            patch_removed=slug in removed_slugs,
+            patch_removed=is_patch_removed(slug, augment_id, removed_slugs),
             tencent_status=tencent_status_for(augment_id, slug),
         )
         rows.append(build_cdragon_row(
