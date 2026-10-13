@@ -319,7 +319,13 @@
     "abilityStatSpeed": "速度",
     "abilityStatCast": "詠唱",
     "poolKnownTotal": "/ 既知 {total} 件",
-    "pickRateUnavailable": "現在のソースはピック率を提供していません"
+    "pickRateUnavailable": "現在のソースはピック率を提供していません",
+    "pickStagesTitle": "ピック別のベストオーグメント",
+    "pickStagesLead": "{champion} 自身の各オーグメントでの勝率を、取得したピック順に分けて表示します（ピック 1 は試合で最初のオーグメント）。そのピックで {min} 試合以上のオーグメントのみ順位付けします。",
+    "pickStagesPick": "ピック {pick}",
+    "pickStagesNone": "このピックはまだ試合数が足りません。",
+    "pickStagesGames": "{games} 試合",
+    "pickStagesNote": "勝率はそのピックでの {champion} 自身の値で、出典は {source} です。ピックはオーグメントを実際に取得した順で数えており、提示されたカードではありません。"
   },
   "augments": {
     "title": "オーグメント",

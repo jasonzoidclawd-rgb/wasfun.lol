@@ -382,7 +382,13 @@
     "abilityStatSpeed": "Speed",
     "abilityStatCast": "Cast",
     "poolKnownTotal": "/ {total} known entities",
-    "pickRateUnavailable": "Pick rate unavailable from current source"
+    "pickRateUnavailable": "Pick rate unavailable from current source",
+    "pickStagesTitle": "Best augments by pick",
+    "pickStagesLead": "{champion}’s own win rate with each augment, split by the pick it was taken at (pick 1 is the first augment of the game). Ranked among augments with at least {min} games at that pick.",
+    "pickStagesPick": "Pick {pick}",
+    "pickStagesNone": "Not enough games at this pick yet.",
+    "pickStagesGames": "{games} games",
+    "pickStagesNote": "Win rates are {champion}’s own at that pick, from {source}. Picks count the order augments were taken in, not the cards that were offered."
   },
   "championsIndex": {
     "viewTier": "Tier List",

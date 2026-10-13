@@ -85,3 +85,7 @@ for ARAMGG: part of the accepted risk. Every statistics page credits ARAMKit
 (`*_aramkit` message variants in all five locales). Riot policy on augment win
 rates is unchanged (owner-accepted risk 7D). `WASFUN_AUGMENT_STATS=off` still
 removes every augment statistic.
+
+Champion pages show the per-pick rows to everyone ("Best augments by pick",
+owner decision 2026-10-13 "Everyone"): the champion's own win rate and games
+at each pick, top five per pick among rows with at least 400 games there.

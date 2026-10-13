@@ -319,7 +319,13 @@
     "abilityStatSpeed": "速度",
     "abilityStatCast": "施放",
     "poolKnownTotal": "/ {total} 個已知項目",
-    "pickRateUnavailable": "目前來源未提供選用率"
+    "pickRateUnavailable": "目前來源未提供選用率",
+    "pickStagesTitle": "各輪最佳強化",
+    "pickStagesLead": "{champion} 自身搭配各強化的勝率，依取得該強化的輪次拆分（第 1 輪為本局第一個強化）。僅排名該輪至少 {min} 場的強化。",
+    "pickStagesPick": "第 {pick} 輪",
+    "pickStagesNone": "這一輪的場數還不夠。",
+    "pickStagesGames": "{games} 場",
+    "pickStagesNote": "勝率為 {champion} 在該輪自身的數據，來自 {source}。輪次依強化實際被選取的順序計算，而非系統提供的卡片。"
   },
   "augments": {
     "title": "增強",

@@ -41,6 +41,9 @@ import type { DecisionGrade } from "@/lib/contracts/decision";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { RememberChampion } from "@/components/home/RememberChampion";
 import { loadAugmentStats } from "@/lib/augments/broadcast-stats";
+import { loadPickStages } from "@/lib/augments/pick-stages";
+import { ChampionPickStages, type PickStageAugment } from "@/components/champions/ChampionPickStages";
+import { getStatsProvider } from "@/lib/data/stats-provider";
 import { FollowButton } from "@/components/member/FollowButton";
 import { languageAlternates, localizedUrl } from "@/lib/site";
 import { Link } from "@/i18n/navigation";
@@ -348,6 +351,13 @@ export default async function ChampionPage({
 
   // Top augments — show top 20 from filtered pool
   const augmentStats = loadAugmentStats();
+  // Per-pick rows are champion-specific and public (owner decision 2026-10-13, "Everyone").
+  const pickStages = loadPickStages(slug);
+  const pickStageAugments = new Map<string, PickStageAugment>(
+    augments.flatMap((a) =>
+      a.augmentId ? [[a.augmentId, { slug: a.slug, name: localizedName(a, locale), icon: a.icon, rarity: a.rarity }] as const] : [],
+    ),
+  );
   const topAugments = scoredAugments.slice(0, 20);
 
   // Pre-compute translated pill labels
@@ -500,6 +510,15 @@ export default async function ChampionPage({
         augments={overviewAugments}
         statsOn={!!augmentStats}
       />
+
+      {pickStages.available && (
+        <ChampionPickStages
+          championName={champName}
+          picks={pickStages.picks}
+          augments={pickStageAugments}
+          source={getStatsProvider().name}
+        />
+      )}
 
       <FollowButton slug={slug} champion={champName} />
       <V3AdSlot slot="v3-champion" />

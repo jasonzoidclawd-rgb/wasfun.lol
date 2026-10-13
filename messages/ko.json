@@ -319,7 +319,13 @@
     "abilityStatSpeed": "속도",
     "abilityStatCast": "시전",
     "poolKnownTotal": "/ 알려진 {total}개",
-    "pickRateUnavailable": "현재 출처에서 픽률을 제공하지 않습니다"
+    "pickRateUnavailable": "현재 출처에서 픽률을 제공하지 않습니다",
+    "pickStagesTitle": "픽 순서별 최고 증강",
+    "pickStagesLead": "{champion} 자신의 증강별 승률을 그 증강을 고른 순서로 나눠 보여 줍니다(1픽은 게임의 첫 증강). 해당 픽에서 {min}게임 이상인 증강만 순위를 매깁니다.",
+    "pickStagesPick": "{pick}픽",
+    "pickStagesNone": "이 픽은 아직 게임 수가 부족합니다.",
+    "pickStagesGames": "{games}게임",
+    "pickStagesNote": "승률은 해당 픽에서 {champion} 자신의 수치이며 출처는 {source}입니다. 픽 순서는 실제로 고른 순서이며, 제시된 카드 기준이 아닙니다."
   },
   "augments": {
     "title": "증강",

@@ -319,7 +319,13 @@
     "abilityStatSpeed": "速度",
     "abilityStatCast": "施放",
     "poolKnownTotal": "/ {total} 个已知条目",
-    "pickRateUnavailable": "当前来源未提供选用率"
+    "pickRateUnavailable": "当前来源未提供选用率",
+    "pickStagesTitle": "各轮最佳强化",
+    "pickStagesLead": "{champion} 自身搭配各强化的胜率，按取得该强化的轮次拆分（第 1 轮为本局第一个强化）。仅排名该轮至少 {min} 场的强化。",
+    "pickStagesPick": "第 {pick} 轮",
+    "pickStagesNone": "这一轮的场数还不够。",
+    "pickStagesGames": "{games} 场",
+    "pickStagesNote": "胜率为 {champion} 在该轮自身的数据，来自 {source}。轮次按强化实际被选取的顺序计算，而非系统提供的卡片。"
   },
   "augments": {
     "title": "强化",
