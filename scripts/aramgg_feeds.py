@@ -158,11 +158,11 @@ def _provenance(contract: AramggApiContract, batch: NormalizedAramggBatch, dropp
                 normalizer_report: dict | None) -> dict:
     obs = batch.observation
     return {
-        "provider": PROVIDER,
+        "provider": contract.provider,
         "providerSourceClaim": contract.provider_source_claim,
-        "authorityLineage": f"ARAMGG developer API ({contract.base_url})",
-        "transport": TRANSPORT,
-        "laneVersion": LANE_VERSION,
+        "authorityLineage": contract.authority_lineage or f"ARAMGG developer API ({contract.base_url})",
+        "transport": contract.transport,
+        "laneVersion": contract.lane_version,
         "endpoints": {e.capability: {"method": e.method, "path": e.path} for e in contract.endpoints},
         "population": {"region": contract.population_region, "queue": contract.population_queue},
         # set per feed below: "per-row games" only when that feed's rows carry games
@@ -298,6 +298,9 @@ def build_feeds(
                 row["games"] = r.games
             if r.wins is not None:
                 row["wins"] = r.wins
+            if r.stages:
+                row["stages"] = {str(st.stage): {"winRate": st.win_rate_pct, "pickRate": st.pick_rate_pct,
+                                                 "games": st.games} for st in sorted(r.stages, key=lambda st: st.stage)}
             rows.append(row)
         champions[slug] = {"sourceSlug": champ.source_champion_id, "identity": method, "winRate": champ.win_rate_pct,
                            "pickRate": champ.pick_rate_pct, "games": champ.games, "patch": obs.patch,
@@ -327,9 +330,11 @@ def build_feeds(
             "champions.*.augments[].augmentId": "CDragon augmentNameId via the global list's identity resolution",
             "champions.*.augments[].sourceRank": f"{endpoint('champion-detail')} rank: the provider's recommendation order (1 = first)",
             "champions.*.augments[].sourceTier": f"{endpoint('champion-detail')} tier (1 = strongest, 5 = weakest)",
-            "champions.*.sourceTier": f"{endpoint('champion-index')} stats.tier (1 = strongest, 5 = weakest)",
+            "champions.*.augments[].stages": f"{endpoint('champion-detail')}: the pair at each augment pick "
+                                             "(1 = first pick), when the provider splits by pick order",
+            "champions.*.sourceTier": f"{endpoint('champion-index')} champion tier, in order (1 = strongest, 5 = weakest)",
             "champions.*.population": f"{endpoint('champion-index')} stats.source/stats.region",
-            "champions.*.items": "not provided by the ARAMGG developer contract in use",
+            "champions.*.items": f"not provided by the {contract.provider} contract in use",
         },
         "units": {**_units(contract.source_rate_scale, "appearanceRate", contract.champion_augment_pick_rate_denominator),
                   **_units(contract.source_rate_scale, "pickRate", contract.champion_pick_rate_denominator)},
@@ -346,7 +351,8 @@ def build_feeds(
         "counts": {"champions": len(champions), "failures": len(failures), "augmentRows": len(all_rows),
                    "augmentRowsResolved": sum(1 for r in all_rows if r["augmentId"]),
                    "augmentRowsWithRate": sum(1 for r in all_rows if r["winRate"] is not None),
-                   "augmentRowsWithGames": sum(1 for r in all_rows if r.get("games"))},
+                   "augmentRowsWithGames": sum(1 for r in all_rows if r.get("games")),
+                   "augmentRowsWithStages": sum(1 for r in all_rows if r.get("stages"))},
         "failures": failures,
         "champions": champions,
     }

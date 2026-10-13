@@ -65,6 +65,7 @@
     "title": "找到你的英雄",
     "lead_arammayhem": "每位英雄的梯隊、勝率與攻略。數據來自 arammayhem.com。",
     "lead_aramgg": "每位英雄的梯隊、勝率與攻略。數據來自 ARAMGG。",
+    "lead_aramkit": "每位英雄的梯隊、勝率與攻略。數據來自 ARAMKit。",
     "searchChamps": "搜尋 {count} 位英雄",
     "browseTiers": "瀏覽梯隊",
     "statChampions": "英雄",
@@ -168,6 +169,7 @@
     "kicker": "ARAM 大混戰 · 數據版本 {patch}",
     "lead_arammayhem": "梯隊與勝率來自 arammayhem.com。",
     "lead_aramgg": "梯隊與勝率來自 ARAMGG。",
+    "lead_aramkit": "梯隊與勝率來自 ARAMKit。",
     "changeNote": "▲▼ 表示較 {patch} 版本的變化。",
     "pageTitle": "英雄梯隊"
   },
@@ -620,6 +622,7 @@
     "retry": "重試",
     "dataSource_arammayhem": "統計數據來自 arammayhem.com，該網站未註明資料出處，也未公布場次；資料似乎來自中國伺服器（未經證實）。遊戲資料來自 Riot 的 CommunityDragon 與 Data Dragon。",
     "dataSource_aramgg": "強化統計數據來自 ARAMGG；該網站表示其排名依據騰訊中國公開統計快照（我們尚未證實）。遊戲資料來自 Riot 的 CommunityDragon 與 Data Dragon。",
+    "dataSource_aramkit": "強化統計數據來自 ARAMKit；該網站表示其資料為對局樣本，未說明來自哪個伺服器（我們尚未證實）。遊戲資料來自 Riot 的 CommunityDragon 與 Data Dragon。",
     "notAffiliated": "與拳頭遊戲無關聯",
     "patchLabel": "版本 {patch}",
     "lastUpdated": "更新於 {date}",
@@ -1027,7 +1030,8 @@
     "responseNote": "我們是小團隊，回覆可能需要幾天時間。",
     "dataTitle": "資料與更正",
     "dataBody_arammayhem": "遊戲資料來源為 arammayhem.com 與 Riot 的 Data Dragon。發現錯誤嗎？告訴我們，我們會修正。",
-    "dataBody_aramgg": "遊戲資料來源為 ARAMGG 與 Riot 的 Data Dragon。發現錯誤嗎？告訴我們，我們會修正。"
+    "dataBody_aramgg": "遊戲資料來源為 ARAMGG 與 Riot 的 Data Dragon。發現錯誤嗎？告訴我們，我們會修正。",
+    "dataBody_aramkit": "遊戲資料來源為 ARAMKit 與 Riot 的 Data Dragon。發現錯誤嗎？告訴我們，我們會修正。"
   },
   "privacy": {
     "title": "隱私權與資料使用",
@@ -1126,6 +1130,7 @@
     "dataTitle": "資料來源與更新",
     "dataBody_arammayhem": "公開資料管線整合 arammayhem、Riot 的 CommunityDragon 與 Data Dragon 資料，以及英雄聯盟 Wiki。管線每日執行，並會隨當前版本與來源資料變化更新公開目錄。",
     "dataBody_aramgg": "公開資料管線整合 ARAMGG、Riot 的 CommunityDragon 與 Data Dragon 資料，以及英雄聯盟 Wiki。管線每日執行，並會隨當前版本與來源資料變化更新公開目錄。",
+    "dataBody_aramkit": "公開資料管線整合 ARAMKit、Riot 的 CommunityDragon 與 Data Dragon 資料，以及英雄聯盟 Wiki。管線每日執行，並會隨當前版本與來源資料變化更新公開目錄。",
     "disclaimerTitle": "Riot Games 聲明",
     "contactTitle": "聯絡我們",
     "contactBody": "有問題、發現資料錯誤，或想提供意見嗎？歡迎聯絡我們。",
@@ -1256,6 +1261,7 @@
     "sources_h": "數字從哪裡來",
     "sources_p_arammayhem": "勝率與選取率來自 arammayhem.com，每日擷取。該網站沒有說明數據來源；看起來涵蓋中國伺服器的對局，但我們無法證實。它只公布比率、不公布場數，而且增幅結果是所有英雄合計：各英雄的增幅勝率只是每個增幅整體勝率的複本，所以我們從不把它當成英雄自己的勝率。",
     "sources_p_aramgg": "勝率與選取率來自 ARAMGG（aramgg.com），每日擷取。ARAMGG 表示其英雄與增幅排名依據騰訊中國公開統計快照，且其配置使用公開的第三方 API；這兩項說法我們都尚未證實。ARAMGG 對部分資料列公布場數，其各英雄的增幅勝率在有提供時為該英雄自身的數據。公開頁面顯示的是每個增幅在所有英雄合計的比率。",
+    "sources_p_aramkit": "勝率與選取率來自 ARAMKit（aramkit.com），每次 ARAMKit 發布新資料時擷取一次。ARAMKit 表示其資料來自對局樣本、公開遊戲資源與自動化處理；它未說明對局來自哪個伺服器，我們也尚未證實其資料。ARAMKit 為其資料列公布場數，其各英雄的增幅勝率為該英雄自身的數據。公開頁面顯示的是每個增幅在所有英雄合計的比率。",
     "estimand_h": "測量的是什麼",
     "estimand_p": "數字是「選了這個選項的對局勝率」。這是關聯而非因果：較強的玩家與較長的對局可能更常選某些選項。每個選項會與同稀有度的其他選項比較（差值），雜訊以整組的平均勝率計算，而非它自己的勝率。",
     "letters_h": "評級的意義",
@@ -1267,7 +1273,8 @@
     "cannot_h": "數字無法告訴你的事",
     "cannot_p": "沒有對局數、沒有誤差範圍、沒有分英雄的增幅結果、沒有分段位或分階段的數據。出裝順序的勝率只計算完成該路線的對局，因此路線只互相排名，從不給評級。",
     "provenance_arammayhem": "數據：arammayhem.com（未說明來源；地區未證實）。英雄與物品資料：Riot Games（Data Dragon、CommunityDragon）。",
-    "provenance_aramgg": "數據：ARAMGG（表示其排名使用騰訊中國公開統計快照；我們未證實）。英雄與物品資料：Riot Games（Data Dragon、CommunityDragon）。"
+    "provenance_aramgg": "數據：ARAMGG（表示其排名使用騰訊中國公開統計快照；我們未證實）。英雄與物品資料：Riot Games（Data Dragon、CommunityDragon）。",
+    "provenance_aramkit": "數據：ARAMKit（未說明對局來自哪個伺服器；我們未證實）。英雄與物品資料：Riot Games（Data Dragon、CommunityDragon）。"
   },
   "swap": {
     "title": "換角檢查",
@@ -1408,6 +1415,7 @@
     "title": "強化",
     "lead_arammayhem": "所有英雄合計的勝率與選取率，來自 arammayhem.com。點選強化查看效果、版本變更與適合的英雄。",
     "lead_aramgg": "所有英雄合計的勝率與選取率，來自 ARAMGG。點選強化查看效果、版本變更與適合的英雄。",
+    "lead_aramkit": "所有英雄合計的勝率與選取率，來自 ARAMKit。點選強化查看效果、版本變更與適合的英雄。",
     "leadNoStats": "ARAM 大混戰的所有強化。點選查看效果與版本變更。",
     "statsDate": "數據統計於 {date}",
     "tabAll": "全部",
@@ -1478,6 +1486,7 @@
     "moreLocked": "另有 {count} 個已鎖定",
     "footnote_arammayhem": "依評分引擎為 {champion} 排序。WR 與 PR 都是該強化在所有英雄合計的整體數據，並非 {champion} 自身。{wrNote}「出現」是來源給出的該強化在 {champion} 上的出現率；來源未定義分母，也未公布場次，因此我們不把它標成 PR。數據來自 arammayhem.com（未註明資料出處）。",
     "footnote_aramgg": "依評分引擎為 {champion} 排序。WR 與 PR 都是該強化在所有英雄合計的整體數據，並非 {champion} 自身。{wrNote}「出現」是 ARAMGG 給出的該強化在 {champion} 上的出現率；其分母未定義，因此我們不把它標成 PR。數據來自 ARAMGG，該網站表示其依據騰訊中國公開統計快照。",
+    "footnote_aramkit": "依評分引擎為 {champion} 排序。WR 與 PR 都是該強化在所有英雄合計的整體數據，並非 {champion} 自身。{wrNote}「出現」是 ARAMKit 給出的該強化在 {champion} 上的比率；其分母未定義，因此我們不把它標成 PR。數據來自 ARAMKit。",
     "wrNote_globalCopy": "來源的分英雄強化 WR 只是整體 WR 的複製值。",
     "wrNote_championSpecific": "{source} 公布各英雄專屬的強化勝率，但此表只顯示每個強化在所有英雄合計的數值。",
     "metaTitle": "{champion} ARAM 大混戰攻略：該選的強化",
@@ -1552,6 +1561,7 @@
     "faqDataQ": "數據從哪裡來？",
     "faqDataA_arammayhem": "英雄與強化數據來自 arammayhem.com。該網站未註明資料出處，也未公布樣本群體與場次，請將比率視為估計值。強化勝率與選取率為所有英雄合計。效果與圖示來自 Riot 的遊戲資料。",
     "faqDataA_aramgg": "英雄與強化數據來自 ARAMGG。ARAMGG 表示其排名依據騰訊中國公開統計快照；我們尚未證實，且其樣本群體並未完整公開，請將比率視為估計值。強化勝率與選取率為所有英雄合計。效果與圖示來自 Riot 的遊戲資料。",
+    "faqDataA_aramkit": "英雄與強化數據來自 ARAMKit。ARAMKit 表示其資料來自對局樣本、公開遊戲資源與自動化處理；它未說明對局來自哪個伺服器，樣本群體也未完整公開，我們尚未證實，請將比率視為估計值。強化勝率與選取率為所有英雄合計。效果與圖示來自 Riot 的遊戲資料。",
     "faqRiotQ": "Riot 允許嗎？",
     "faqRiotA": "wasfun.lol 使用公開資料與你自行輸入的內容，不會自動操作遊戲或存取隱藏資訊，且與 Riot Games 無關。",
     "billingTitle": "帳單",

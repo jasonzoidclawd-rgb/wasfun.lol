@@ -1,0 +1,339 @@
+"""ARAMKit public statistics files → NormalizedAramggBatch. The only module that
+may know ARAMKit's field names.
+
+Files (one release = one dataPath, see aramkit_contract.py):
+  aramkit.com/en-US page config        aramKitDataVersions  → Observation
+  stats/all/augment-rankings.json      {rows: [...]}         → NormalizedGlobalAugment
+  stats/all/champion-rankings.json     {rows: [...]}         → champion ids + rates
+  stats/all/champion-details/{id}.json augments.all/stages   → NormalizedChampionAugment (+ stages)
+
+Field names were read from ARAMKit's files on 2026-10-13
+(docs/research/2026-10-13-aramkit-lane.md). Rates are 0..1 fractions,
+converted here exactly once. ARAMKit's augment ids are CommunityDragon roster
+ids (DropBear = 2031), so identity comes from our own CDragon catalog
+(augment-base-catalog.json `cdragon.rosterId`): the provider row's key is the
+catalog's augmentNameId, never a name match. Anything this module does not
+recognise fails closed with a BatchValidationError, or is left out and listed
+in `report`, never filled in.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from datetime import datetime
+from pathlib import Path
+
+from aramgg_adapter_contract import (
+    BatchValidationError,
+    NormalizedAramggBatch,
+    NormalizedAugmentStage,
+    NormalizedChampion,
+    NormalizedChampionAugment,
+    NormalizedGlobalAugment,
+    Observation,
+    RateScale,
+)
+from aramgg_normalize import _id_order, patch_from_client_version, source_id, to_count, to_pct
+
+ROOT = Path(__file__).resolve().parent.parent
+BASE_CATALOG = ROOT / "data" / "internal" / "augment-base-catalog.json"
+PROVIDER = "aramkit"
+SCALE: RateScale = "fraction-0-1"
+RARITIES = ("prismatic", "gold", "silver")
+# ARAMKit's letters, strongest first, onto the 1..5 tier the catalog maps to S+..C
+# (the same ordinal mapping the ARAMGG lane uses).
+TIER_ORDER = ("S", "A", "B", "C", "D")
+DATA_PATH_RE = re.compile(r"data/(\d{2}\.\d{1,2})-(\d{8})-([0-9a-f]{6,64})")
+# a release with more than this share of champions missing their file is broken, not thin
+MAX_MISSING_DETAIL_SHARE = 0.05
+
+
+# ── the release ────────────────────────────────────────────────────────────
+def data_paths_from_page(html: str) -> list[str]:
+    """Every dataPath the page config names, in page order, without duplicates.
+    The config may escape slashes ("data\\/16.20-…" or "data\\u002F16.20-…")."""
+    if not isinstance(html, str):
+        raise BatchValidationError("aramkit.com page: not text")
+    text = html.replace("\\u002F", "/").replace("\\/", "/")
+    seen: list[str] = []
+    for match in DATA_PATH_RE.finditer(text):
+        if match.group(0) not in seen:
+            seen.append(match.group(0))
+    return seen
+
+
+def _path_key(path: str) -> tuple[int, int, str]:
+    match = DATA_PATH_RE.fullmatch(path)
+    if match is None:
+        raise BatchValidationError(f"dataPath {path!r} is not data/<clientPatch>-<YYYYMMDD>-<hash>")
+    major, minor = match.group(1).split(".")
+    return int(major), int(minor), match.group(2)
+
+
+def newest_data_path(paths: list[str]) -> str:
+    """The newest release: highest client patch, then latest date."""
+    if not paths:
+        raise BatchValidationError("aramkit.com page: no dataPath found (the page config changed?)")
+    return max(paths, key=_path_key)
+
+
+def release(version: object) -> dict:
+    """The version payload the client built: {"dataPath": ..., "dataPaths": [...]}."""
+    if not isinstance(version, dict) or not isinstance(version.get("dataPath"), str):
+        raise BatchValidationError("ARAMKit version payload: no dataPath")
+    path = version["dataPath"]
+    match = DATA_PATH_RE.fullmatch(path)
+    if match is None:
+        raise BatchValidationError(f"dataPath {path!r} is not data/<clientPatch>-<YYYYMMDD>-<hash>")
+    game_patch, ymd = match.group(1), match.group(2)
+    try:
+        date = datetime.strptime(ymd, "%Y%m%d").date().isoformat()
+    except ValueError:
+        raise BatchValidationError(f"dataPath {path!r}: {ymd!r} is not a date") from None
+    return {"gamePatch": game_patch, "patch": patch_from_client_version(game_patch, f"dataPath {path}"),
+            "dataVersion": path, "dataDate": date}
+
+
+# ── our CDragon catalog: roster id → augmentNameId, name, rarity ───────────
+def load_catalog(path: Path = BASE_CATALOG) -> dict[str, dict]:
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    out: dict[str, dict] = {}
+    for row in doc.get("augments", []):
+        roster = (row.get("cdragon") or {}).get("rosterId")
+        if roster is None or row.get("rarity") not in RARITIES:
+            continue
+        out[str(roster)] = {"augmentId": row.get("augmentId"), "name": row.get("name") or row.get("augmentId"),
+                            "rarity": row["rarity"]}
+    return out
+
+
+def _rows(payload: object, resource: str) -> list[dict]:
+    if not isinstance(payload, dict) or not isinstance(payload.get("rows"), list):
+        raise BatchValidationError(f"{resource}: no rows list")
+    rows = payload["rows"]
+    for i, row in enumerate(rows):
+        if not isinstance(row, dict):
+            raise BatchValidationError(f"{resource} rows[{i}]: not an object")
+    if not rows:
+        raise BatchValidationError(f"{resource}: no rows")
+    return rows
+
+
+def _tier(value: object, where: str, unknown: list) -> int | None:
+    if value is None:
+        return None
+    if isinstance(value, str) and value.strip().upper() in TIER_ORDER:
+        return TIER_ORDER.index(value.strip().upper()) + 1
+    unknown.append([where, value])
+    return None
+
+
+def _rank(value: object, where: str) -> int | None:
+    count = to_count(value, where)
+    if count == 0:
+        raise BatchValidationError(f"{where}: rank 0")
+    return count
+
+
+class AramkitNormalizer:
+    """Maps ARAMKit's files. See the module docstring."""
+
+    def __init__(self, catalog: dict[str, dict] | None = None) -> None:
+        self.catalog = catalog if catalog is not None else load_catalog()
+        self.report: dict = {}
+
+    # ── release ────────────────────────────────────────────────────────────
+    def release_identity(self, version: object) -> str:
+        return release(version)["dataVersion"]
+
+    def release_patch(self, version: object) -> str:
+        return release(version)["patch"]
+
+    def check_lists(self, version: object, global_payload: object, index_payload: object) -> None:
+        release(version)
+        _rows(global_payload, "augment-rankings.json")
+        self._champion_rows(index_payload)
+
+    # ── champion-rankings.json ─────────────────────────────────────────────
+    @staticmethod
+    def _champion_rows(index_payload: object) -> dict[str, dict]:
+        rows: dict[str, dict] = {}
+        for i, row in enumerate(_rows(index_payload, "champion-rankings.json")):
+            cid = source_id(row.get("id"), f"champion-rankings.json rows[{i}].id")
+            if not cid.isdigit():
+                raise BatchValidationError(f"champion-rankings.json rows[{i}]: id {cid!r} is not a Riot numeric key")
+            if cid in rows:
+                raise BatchValidationError(f"champion-rankings.json: champion {cid} listed twice")
+            rows[cid] = row
+        return rows
+
+    def champion_ids(self, index_payload: object) -> list[str]:
+        """Champions with a published win rate over games: one file each."""
+        rows = self._champion_rows(index_payload)
+        return [cid for cid, row in rows.items() if row.get("winRate") is not None and row.get("sampleCount")]
+
+    # ── augment-rankings.json ──────────────────────────────────────────────
+    def _global_augments(self, payload: object, unknown_tiers: list) -> tuple[list[NormalizedGlobalAugment], dict[str, str]]:
+        out: list[NormalizedGlobalAugment] = []
+        rarity_of: dict[str, str] = {}
+        not_in_catalog: list[str] = []
+        not_published: list[str] = []
+        seen: set[str] = set()
+        for i, row in enumerate(_rows(payload, "augment-rankings.json")):
+            where = f"augment-rankings.json rows[{i}]"
+            aid = source_id(row.get("id"), f"{where}.id")
+            if aid in seen:
+                raise BatchValidationError(f"augment-rankings.json: augment {aid} listed twice")
+            seen.add(aid)
+            card = self.catalog.get(aid)
+            if card is None:
+                not_in_catalog.append(aid)
+                continue
+            rarity_of[aid] = card["rarity"]
+            win = to_pct(row.get("winRate"), SCALE, f"{where} winRate")
+            pick = to_pct(row.get("pickRate"), SCALE, f"{where} pickRate")
+            if win is None or pick is None:
+                not_published.append(aid)
+                continue
+            _tier(row.get("tier"), f"augment {aid}", unknown_tiers)
+            out.append(NormalizedGlobalAugment(
+                source_id=aid, source_name=card["name"], rarity=card["rarity"],  # type: ignore[arg-type]
+                # every listed augment was played on this release
+                availability="live", win_rate_pct=win, pick_rate_pct=pick,
+                games=to_count(row.get("sampleCount"), f"{where} sampleCount"),
+                source_key=card["augmentId"],
+            ))
+        # a card only our catalog lacks (a new augment before CDragon names it) still has a rarity
+        # for the champion rows if ARAMKit is the only source; leave it out and say so
+        self.report["augmentsNotInCatalog"] = sorted(not_in_catalog, key=_id_order)
+        self.report["globalAugmentsNotPublished"] = sorted(not_published, key=_id_order)
+        return out, rarity_of
+
+    def global_rows(self, version: object, global_augments: object) -> tuple[NormalizedGlobalAugment, ...]:
+        release(version)
+        rows, _ = self._global_augments(global_augments, [])
+        return tuple(rows)
+
+    # ── champion-details/{id}.json ─────────────────────────────────────────
+    def _stages(self, cid: str, augments: dict, found: dict) -> dict[str, list[NormalizedAugmentStage]]:
+        stages = augments.get("stages")
+        if stages is None:
+            return {}
+        if not isinstance(stages, dict):
+            raise BatchValidationError(f"champion-details/{cid}: augments.stages is not an object")
+        by_augment: dict[str, list[NormalizedAugmentStage]] = {}
+        for label, rows in stages.items():
+            where = f"champion-details/{cid} stage {label}"
+            if not str(label).isdigit():
+                raise BatchValidationError(f"{where}: stage label is not a pick number")
+            if not isinstance(rows, list):
+                raise BatchValidationError(f"{where}: not a list")
+            for row in rows:
+                if not isinstance(row, dict):
+                    raise BatchValidationError(f"{where}: row is not an object")
+                aid = source_id(row.get("id"), f"{where} id")
+                games = to_count(row.get("sampleCount"), f"{where} augment {aid} sampleCount")
+                win = to_pct(row.get("winRate"), SCALE, f"{where} augment {aid} winRate")
+                if not games or win is None:
+                    found["stageRowsWithoutOutcome"].append([cid, label, aid])
+                    continue
+                by_augment.setdefault(aid, []).append(NormalizedAugmentStage(
+                    stage=int(label), win_rate_pct=win,
+                    pick_rate_pct=to_pct(row.get("pickRate"), SCALE, f"{where} augment {aid} pickRate"),
+                    games=games))
+        return by_augment
+
+    def _champion_augments(self, cid: str, payload: object, rarity_of: dict[str, str], found: dict,
+                           unknown_tiers: list) -> tuple[NormalizedChampionAugment, ...]:
+        if payload is None:  # ARAMKit answered 404 for this champion's file
+            found["perChampionFileMissing"].append(cid)
+            return ()
+        if not isinstance(payload, dict) or not isinstance(payload.get("augments"), dict):
+            raise BatchValidationError(f"champion-details/{cid}: no augments object")
+        champion = payload.get("champion")
+        if isinstance(champion, dict) and champion.get("id") is not None and str(champion["id"]) != cid:
+            raise BatchValidationError(f"champion-details/{cid}: the file is champion {champion['id']!r}")
+        augments = payload["augments"]
+        rows_all = augments.get("all")
+        if not isinstance(rows_all, list):
+            raise BatchValidationError(f"champion-details/{cid}: augments.all is not a list")
+        stages = self._stages(cid, augments, found)
+        out: list[NormalizedChampionAugment] = []
+        seen: set[str] = set()
+        for row in rows_all:
+            if not isinstance(row, dict):
+                raise BatchValidationError(f"champion-details/{cid}: augment row is not an object")
+            aid = source_id(row.get("id"), f"champion-details/{cid} augment id")
+            where = f"champion-details/{cid} augment {aid}"
+            if aid in seen:
+                raise BatchValidationError(f"{where}: listed twice")
+            seen.add(aid)
+            rarity = rarity_of.get(aid) or (self.catalog.get(aid) or {}).get("rarity")
+            if rarity is None:
+                found["championAugmentsNotInCatalog"].append([cid, aid])
+                continue
+            games = to_count(row.get("sampleCount"), f"{where} sampleCount")
+            win = to_pct(row.get("winRate"), SCALE, f"{where} winRate")
+            if not games or win is None:
+                found["championAugmentOutcomesNotPublished"].append([cid, aid])
+                continue
+            out.append(NormalizedChampionAugment(
+                source_augment_id=aid, rarity=rarity,  # type: ignore[arg-type]
+                win_rate_pct=win, pick_rate_pct=to_pct(row.get("pickRate"), SCALE, f"{where} pickRate"),
+                games=games, wins=None, win_rate_semantics="champion-specific",
+                source_rank=_rank(row.get("rank"), f"{where} rank"),
+                source_tier=_tier(row.get("tier"), where, unknown_tiers),
+                stages=tuple(sorted(stages.get(aid, ()), key=lambda s: s.stage)),
+            ))
+        orphans = sorted(set(stages) - seen, key=_id_order)
+        if orphans:
+            found["stageRowsWithoutAllStagesRow"].append([cid, orphans])
+        out.sort(key=lambda r: (r.source_rank is None, r.source_rank or 0, _id_order(r.source_augment_id)))
+        return tuple(out)
+
+    # ── the batch ──────────────────────────────────────────────────────────
+    def normalize(self, version: object, global_augments: object, index: object,
+                  details: dict[str, object]) -> NormalizedAramggBatch:
+        self.report = {}
+        rel = release(version)
+        unknown_tiers: list = []
+        glob, rarity_of = self._global_augments(global_augments, unknown_tiers)
+        champion_rows = self._champion_rows(index)
+        wanted = self.champion_ids(index)
+        if sorted(details) != sorted(wanted):
+            raise BatchValidationError(
+                f"per-champion files for {len(details)} champions, the ranking lists {len(wanted)}")
+        found: dict[str, list] = {"perChampionFileMissing": [], "championAugmentsNotInCatalog": [],
+                                  "championAugmentOutcomesNotPublished": [], "stageRowsWithoutOutcome": [],
+                                  "stageRowsWithoutAllStagesRow": []}
+        champions: list[NormalizedChampion] = []
+        for cid in wanted:
+            row = champion_rows[cid]
+            where = f"champion-rankings.json champion {cid}"
+            champions.append(NormalizedChampion(
+                source_champion_id=cid,
+                win_rate_pct=to_pct(row.get("winRate"), SCALE, f"{where} winRate"),  # type: ignore[arg-type]
+                pick_rate_pct=to_pct(row.get("pickRate"), SCALE, f"{where} pickRate"),
+                games=to_count(row.get("sampleCount"), f"{where} sampleCount"),
+                augments=self._champion_augments(cid, details[cid], rarity_of, found, unknown_tiers),
+                source_tier=_tier(row.get("tier"), where, unknown_tiers),
+            ))
+        if len(found["perChampionFileMissing"]) > MAX_MISSING_DETAIL_SHARE * max(1, len(wanted)):
+            raise BatchValidationError(
+                f"{len(found['perChampionFileMissing'])} of {len(wanted)} champion files are missing: "
+                "the release is incomplete")
+        self.report.update({
+            "championsNotRanked": sorted((cid for cid in champion_rows if cid not in wanted), key=_id_order),
+            **found,
+            "unknownTierLabels": unknown_tiers[:20],
+            "sourceDates": {"earliest": rel["dataDate"], "latest": rel["dataDate"], "spreadDays": 0},
+            "dataPaths": (version.get("dataPaths") if isinstance(version, dict) else None) or [],
+        })
+        return NormalizedAramggBatch(
+            observation=Observation(patch=rel["patch"], observed_at=None, data_date=rel["dataDate"],
+                                    data_version=rel["dataVersion"], provider=PROVIDER,
+                                    source_patch=rel["gamePatch"], published_at=None),
+            global_augments=tuple(glob),
+            champions=tuple(champions),
+        )

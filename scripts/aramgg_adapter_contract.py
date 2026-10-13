@@ -78,6 +78,16 @@ class AramggRightsContract:
 class AramggApiContract:
     """Developer-contract facts required before the adapter can fetch."""
 
+    # Which provider the contract describes: stamped on the observation, the
+    # feeds' provenance and the unchanged-release check. ARAMGG unless a
+    # contract for another provider (aramkit_contract.py) says otherwise.
+    provider: str = "aramgg"
+    # How the lane reaches it, and the version of the mapping that builds the
+    # feeds (bumped when the mapping or the feed shape changes).
+    transport: str = "developer-api"
+    lane_version: int = 4
+    authority_lineage: str | None = None
+
     # Confirmed from ARAMGG-owned public material.
     secret_env_var: str = "ARAMGG_DATA_API_KEY"
     developer_portal: str = "https://data.dtodo.cn/developer.html"
@@ -87,7 +97,8 @@ class AramggApiContract:
     # UNCONFIRMED: authenticated developer documentation must fill these.
     base_url: str | None = None
     # Authentication may be a header or query parameter; do not assume either.
-    auth_location: Literal["header", "query"] | None = None
+    # "none" only for a provider whose files are public and keyless.
+    auth_location: Literal["header", "query", "none"] | None = None
     auth_name: str | None = None
     # Exact value syntax, e.g. "Bearer {key}" or "{key}". Never infer it.
     auth_value_format: str | None = None
@@ -175,6 +186,18 @@ class NormalizedGlobalAugment:
 
 
 @dataclass(frozen=True)
+class NormalizedAugmentStage:
+    """The champion+augment pair at one augment pick (1 = the first pick of the
+    game), counted from the order the player took augments in that match."""
+
+    stage: int
+    win_rate_pct: float
+    # the augment's share of this champion's picks at this stage (sums to ~100 per stage)
+    pick_rate_pct: float | None
+    games: int
+
+
+@dataclass(frozen=True)
 class NormalizedChampionAugment:
     source_augment_id: str
     rarity: Literal["prismatic", "gold", "silver"]
@@ -189,6 +212,8 @@ class NormalizedChampionAugment:
     source_tier: int | None = None
     # population of the raw champion+augment outcome snapshot (for example tencent/CN)
     population: str | None = None
+    # per augment pick, when the provider splits the pair by pick order
+    stages: tuple[NormalizedAugmentStage, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -374,8 +399,10 @@ def validate_contract_for_ingest(contract: AramggApiContract) -> None:
     positive_int("max_concurrency", contract.max_concurrency, allow_none_literal=True)
     if contract.source_rate_scale not in get_args(RateScale):
         raise ContractError(f"source_rate_scale {contract.source_rate_scale!r} is not one of {get_args(RateScale)}")
-    if contract.auth_location not in ("header", "query"):
-        raise ContractError(f"auth_location {contract.auth_location!r} must be 'header' or 'query'")
+    if contract.auth_location not in ("header", "query", "none"):
+        raise ContractError(f"auth_location {contract.auth_location!r} must be 'header', 'query' or 'none'")
+    if contract.auth_location == "none" and (contract.auth_name, contract.auth_value_format) != ("none", "none"):
+        raise ContractError("a keyless contract (auth_location 'none') must say auth_name and auth_value_format 'none'")
 
     for endpoint in contract.endpoints:
         credits = endpoint.credits_per_request
@@ -495,6 +522,33 @@ def _validate_wins(wins: int | None, games: int | None, rate_pct: float | None, 
         raise BatchValidationError(f"{where}: wins/games disagrees with win_rate_pct")
 
 
+# augment picks per game: four level rounds, plus one granted pick (patch 26.21 K/DA)
+MAX_AUGMENT_STAGE = 5
+
+
+def _validate_stages(stages: object, games: int | None, where: str) -> None:
+    """Per-pick rows: distinct stages 1..MAX_AUGMENT_STAGE, real rates, positive
+    games, and never more games at one pick than the pair played in all."""
+    if not isinstance(stages, tuple):
+        raise BatchValidationError(f"{where}: stages are not a tuple")
+    seen: set[int] = set()
+    for stage in stages:
+        label = getattr(stage, "stage", None)
+        stage_where = f"{where} stage {label!r}"
+        if isinstance(label, bool) or not isinstance(label, int) or not 1 <= label <= MAX_AUGMENT_STAGE:
+            raise BatchValidationError(f"{stage_where}: not a pick number 1..{MAX_AUGMENT_STAGE}")
+        if label in seen:
+            raise BatchValidationError(f"{stage_where}: duplicate stage")
+        seen.add(label)
+        _validate_pct(stage.win_rate_pct, f"{stage_where} win_rate_pct")
+        if stage.pick_rate_pct is not None:
+            _validate_pct(stage.pick_rate_pct, f"{stage_where} pick_rate_pct")
+        if isinstance(stage.games, bool) or not isinstance(stage.games, int) or stage.games <= 0:
+            raise BatchValidationError(f"{stage_where}: games must be a positive integer")
+        if games is not None and stage.games > games:
+            raise BatchValidationError(f"{stage_where}: more games at one pick than the pair played")
+
+
 def validate_normalized_batch(
     batch: NormalizedAramggBatch,
     contract: AramggApiContract,
@@ -509,8 +563,8 @@ def validate_normalized_batch(
     now = now or datetime.now(timezone.utc)
 
     obs = batch.observation
-    if obs.provider != "aramgg":
-        raise BatchValidationError(f"observation.provider {obs.provider!r} is not 'aramgg'")
+    if obs.provider != contract.provider:
+        raise BatchValidationError(f"observation.provider {obs.provider!r} is not {contract.provider!r}")
     if not is_patch(obs.patch):
         raise BatchValidationError(f"observation.patch {obs.patch!r} is not a patch like '26.19'")
     if obs.observed_at is not None:
@@ -592,6 +646,7 @@ def validate_normalized_batch(
             _validate_wins(row.wins, row.games, row.win_rate_pct, row_where)
             if row.games is not None and champion.games is not None and row.games > champion.games:
                 raise BatchValidationError(f"{row_where}: more games than the champion played")
+            _validate_stages(row.stages, row.games, row_where)
 
             if row.win_rate_semantics == "champion-specific":
                 # validate_contract_for_ingest above guarantees the games semantics are confirmed

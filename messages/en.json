@@ -128,6 +128,7 @@
     "title": "Find your champion",
     "lead_arammayhem": "Tiers, win rates and a plan for every champion. Stats from arammayhem.com.",
     "lead_aramgg": "Tiers, win rates and a plan for every champion. Stats from ARAMGG.",
+    "lead_aramkit": "Tiers, win rates and a plan for every champion. Stats from ARAMKit.",
     "searchChamps": "Search {count} champions",
     "browseTiers": "Browse tiers",
     "statChampions": "Champions",
@@ -231,6 +232,7 @@
     "kicker": "ARAM Mayhem · Stats patch {patch}",
     "lead_arammayhem": "Tiers and win rates from arammayhem.com.",
     "lead_aramgg": "Tiers and win rates from ARAMGG.",
+    "lead_aramkit": "Tiers and win rates from ARAMKit.",
     "changeNote": "▲▼ show the change since patch {patch}.",
     "pageTitle": "Champion tiers"
   },
@@ -702,6 +704,7 @@
     "retry": "Retry",
     "dataSource_arammayhem": "Stats from arammayhem.com, which doesn’t name its data source or publish game counts; they appear to cover the Chinese servers (unverified). Game data from Riot's CommunityDragon and Data Dragon.",
     "dataSource_aramgg": "Augment stats from ARAMGG, which says its rankings are based on Tencent China public-statistics snapshots (we have not verified this). Game data from Riot's CommunityDragon and Data Dragon.",
+    "dataSource_aramkit": "Augment stats from ARAMKit, which describes its data as match samples and does not name the server they come from (we have not verified it). Game data from Riot's CommunityDragon and Data Dragon.",
     "notAffiliated": "Not affiliated with Riot Games",
     "patchLabel": "Patch {patch}",
     "lastUpdated": "Updated {date}",
@@ -1095,7 +1098,8 @@
     "responseNote": "We're a small team, so replies can take a few days.",
     "dataTitle": "Data and corrections",
     "dataBody_arammayhem": "Game data is sourced from arammayhem.com and Riot's Data Dragon. Spotted something wrong? Let us know and we'll fix it.",
-    "dataBody_aramgg": "Game data is sourced from ARAMGG and Riot's Data Dragon. Spotted something wrong? Let us know and we'll fix it."
+    "dataBody_aramgg": "Game data is sourced from ARAMGG and Riot's Data Dragon. Spotted something wrong? Let us know and we'll fix it.",
+    "dataBody_aramkit": "Game data is sourced from ARAMKit and Riot's Data Dragon. Spotted something wrong? Let us know and we'll fix it."
   },
   "privacy": {
     "title": "Privacy & data use",
@@ -1126,6 +1130,7 @@
     "dataTitle": "Data sources and updates",
     "dataBody_arammayhem": "Our public data pipeline combines arammayhem, Riot's CommunityDragon and Data Dragon feeds, and the League of Legends wiki. It runs daily and refreshes the public catalog as the current patch and source data change.",
     "dataBody_aramgg": "Our public data pipeline combines ARAMGG, Riot's CommunityDragon and Data Dragon feeds, and the League of Legends wiki. It runs daily and refreshes the public catalog as the current patch and source data change.",
+    "dataBody_aramkit": "Our public data pipeline combines ARAMKit, Riot's CommunityDragon and Data Dragon feeds, and the League of Legends wiki. It runs daily and refreshes the public catalog as the current patch and source data change.",
     "disclaimerTitle": "Riot Games disclaimer",
     "contactTitle": "Contact",
     "contactBody": "Have a question, found a data issue, or want to share feedback? Please get in touch.",
@@ -1256,6 +1261,7 @@
     "sources_h": "Where the numbers come from",
     "sources_p_arammayhem": "Win and pick rates come from arammayhem.com, fetched daily. That site doesn't say where its numbers come from; they appear to cover games on the Chinese servers, which we haven't been able to verify. It publishes rates, not game counts, and it publishes augment results for all champions together: its per-champion augment win rates are copies of each augment's overall rate, so we never show them as a champion's own.",
     "sources_p_aramgg": "Win and pick rates come from ARAMGG (aramgg.com), fetched daily. ARAMGG says its champion and augment rankings are based on Tencent China public-statistics snapshots and that its builds use public third-party APIs; we have not verified either claim. ARAMGG publishes game counts for some rows, and its per-champion augment win rates are champion-specific where it provides them. Public pages show each augment's rate across all champions.",
+    "sources_p_aramkit": "Win and pick rates come from ARAMKit (aramkit.com), read once per ARAMKit data release. ARAMKit says its data comes from match samples, public game resources and automated processing; it does not name the server its matches come from, and we have not verified its data. ARAMKit publishes game counts for its rows, and its per-champion augment win rates are champion-specific. Public pages show each augment's rate across all champions.",
     "estimand_h": "What is measured",
     "estimand_p": "The number is the win rate in games where the option was taken. That is an association, not a cause: stronger players and longer games can take some options more often. Each option is compared with the other options of its rarity (lift), and its noise uses the set's average win rate, never its own.",
     "letters_h": "What a letter means",
@@ -1267,7 +1273,8 @@
     "cannot_h": "What the numbers can't tell you",
     "cannot_p": "No game counts, no margins of error, no per-champion augment results, no per-rank or per-stage splits. Build-order win rates count only games that finished the path, so paths are ranked against each other and never graded.",
     "provenance_arammayhem": "Data: arammayhem.com (source unstated; region unverified). Champion and item data: Riot Games (Data Dragon, CommunityDragon).",
-    "provenance_aramgg": "Data: ARAMGG (says its rankings use Tencent China public-statistics snapshots; not verified by us). Champion and item data: Riot Games (Data Dragon, CommunityDragon)."
+    "provenance_aramgg": "Data: ARAMGG (says its rankings use Tencent China public-statistics snapshots; not verified by us). Champion and item data: Riot Games (Data Dragon, CommunityDragon).",
+    "provenance_aramkit": "Data: ARAMKit (does not name the server its matches come from; not verified by us). Champion and item data: Riot Games (Data Dragon, CommunityDragon)."
   },
   "swap": {
     "title": "Swap check",
@@ -1408,6 +1415,7 @@
     "title": "Augments",
     "lead_arammayhem": "Win and pick rates across all champions, from arammayhem.com. Select an augment for its effect, its patch changes and the champions it suits.",
     "lead_aramgg": "Win and pick rates across all champions, from ARAMGG. Select an augment for its effect, its patch changes and the champions it suits.",
+    "lead_aramkit": "Win and pick rates across all champions, from ARAMKit. Select an augment for its effect, its patch changes and the champions it suits.",
     "leadNoStats": "Every augment in ARAM Mayhem. Select one for its effect and patch changes.",
     "statsDate": "Stats measured {date}",
     "tabAll": "All",
@@ -1478,6 +1486,7 @@
     "moreLocked": "{count} more locked",
     "footnote_arammayhem": "Ranked by our grading engine for {champion}. WR and PR are each augment’s rates across all champions, not {champion}’s own. {wrNote} “Seen” is the source’s appearance rate for that augment on {champion}; the source does not define its denominator or publish game counts, so we do not relabel it as PR. Stats from arammayhem.com, which doesn’t name its data source.",
     "footnote_aramgg": "Ranked by our grading engine for {champion}. WR and PR are each augment’s rates across all champions, not {champion}’s own. {wrNote} “Seen” is ARAMGG’s appearance rate for that augment on {champion}; its denominator is not defined, so we do not relabel it as PR. Stats from ARAMGG, which says they are based on Tencent China public-statistics snapshots.",
+    "footnote_aramkit": "Ranked by our grading engine for {champion}. WR and PR are each augment’s rates across all champions, not {champion}’s own. {wrNote} “Seen” is ARAMKit’s rate for that augment on {champion}; its denominator is not defined, so we do not relabel it as PR. Stats from ARAMKit.",
     "wrNote_globalCopy": "The source’s per-champion augment WR is a copy of the global value.",
     "wrNote_championSpecific": "{source} publishes champion-specific augment win rates, but this table shows only each augment’s all-champion value.",
     "metaTitle": "{champion} ARAM Mayhem plan: augments to take",
@@ -1552,6 +1561,7 @@
     "faqDataQ": "Where do the numbers come from?",
     "faqDataA_arammayhem": "Champion and augment stats come from arammayhem.com. It doesn’t name its data source or publish its population or game counts, so treat rates as estimates. Augment win and pick rates are measured across all champions. Effects and icons come from Riot’s game data.",
     "faqDataA_aramgg": "Champion and augment stats come from ARAMGG. ARAMGG says its rankings are based on Tencent China public-statistics snapshots; we have not verified that, and it does not fully document its population, so treat rates as estimates. Augment win and pick rates are measured across all champions. Effects and icons come from Riot’s game data.",
+    "faqDataA_aramkit": "Champion and augment stats come from ARAMKit. ARAMKit says its data comes from match samples, public game resources and automated processing; it does not name the server its matches come from or fully document its population, and we have not verified it, so treat rates as estimates. Augment win and pick rates are measured across all champions. Effects and icons come from Riot’s game data.",
     "faqRiotQ": "Is this allowed by Riot?",
     "faqRiotA": "wasfun.lol uses public data and your own manual inputs. It doesn’t automate gameplay or access hidden information, and it isn’t affiliated with Riot Games.",
     "billingTitle": "Billing",
