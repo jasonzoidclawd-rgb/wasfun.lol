@@ -40,7 +40,7 @@ class VerifyLiveSeoWorkflowTests(unittest.TestCase):
 
         self.assertRegex(text, r"(?ms)permissions:\s*\n\s*contents:\s*read")
         self.assertIn("concurrency:", text)
-        self.assertIn("runs-on: ubuntu-latest", text)
+        self.assertIn("runs-on: [self-hosted, macOS, wasfun-ci]", text)
         self.assertIn("timeout-minutes: 10", text)
         self.assertIn("actions/checkout@v4", text)
         self.assertIn("actions/setup-python@v5", text)
