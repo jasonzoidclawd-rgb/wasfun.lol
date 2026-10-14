@@ -119,14 +119,16 @@ describe("free champion data contract", () => {
     }
   });
 
-  // §2 — the provider's per-champion WR is a documented copy of the global value,
-  // which is why it may never be presented as champion-specific.
-  test("the provider's per-champion win rate is a global copy, so none is shown", () => {
+  // §2 — the free plan's WR is the global value whatever the provider's
+  // per-champion rows are. arammayhem's rows are documented copies of the global
+  // value; ARAMGG's are the champion's own (7/19904 equal on 2026-10-12), which
+  // the free plan still does not show. The feed must say which one it carries.
+  test("the free plan never shows the provider's per-champion win rate", () => {
     const feed = JSON.parse(read("data/internal/champion-build-feed.json"));
     const sem = feed.semantics["augments[].winRate"];
-    expect(sem.status).toBe("global-copy");
-    expect(sem.rowsEqualToGlobal).toBe(sem.rowsCompared);
-    // build.ts must not reintroduce the fallback to the copied per-champion value
+    expect(["global-copy", "champion-specific"]).toContain(sem.status);
+    if (sem.status === "global-copy") expect(sem.rowsEqualToGlobal).toBe(sem.rowsCompared);
+    // build.ts must not reintroduce the fallback to the per-champion value
     expect(read("src/lib/champion-plans/build.ts")).not.toContain("?? card.winRate");
   });
 
@@ -164,13 +166,16 @@ describe("free champion data contract", () => {
     expect(rows[1].wr).not.toBe(98); // not the provider/pack copy
   });
 
-  // §3 — the appearance value is never relabelled as a pick rate.
-  test("`seen` stays a separate sparse quantity and is never aliased to pr", () => {
+  // §3 — the appearance value is never relabelled as a pick rate. How many rows
+  // carry it depends on the provider (sparse from arammayhem, most rows from
+  // ARAMGG), so the guard is that it is not the global pick rate under another name.
+  test("`seen` stays a separate quantity and is never aliased to pr", () => {
     for (const slug of POPULATED_CHAMPIONS) {
       const rows = planFor(slug)!.columns.flatMap((c) => c.rows);
       const seen = rows.filter((r) => r.seen != null);
       expect(seen.length, slug).toBeGreaterThan(0);
-      expect(seen.length, slug).toBeLessThan(rows.length / 2);
+      const aliased = seen.filter((r) => r.pr != null && r.seen === r.pr);
+      expect(aliased.length, slug).toBeLessThan(seen.length / 2);
     }
     const view = read("src/components/champion-plans/PlanView.tsx");
     // the Seen chip carries its own label and scope note, not the PR label

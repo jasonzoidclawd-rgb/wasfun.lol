@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   buildAugmentStats,
@@ -101,8 +103,12 @@ describe("synergy", () => {
     expect(computeSynergy(feed("champion-specific", 20), "A", 50)).toEqual({ available: true, rows: [] });
   });
 
-  it("says so for the live feed today (the provider's champion rows are global copies)", () => {
-    expect(loadSynergy("ARAM_TankEngine")).toEqual({ available: false, reason: "no-champion-rates" });
+  it("follows the live feed: available only when its champion rows are the champion's own", () => {
+    const status = JSON.parse(readFileSync(path.join(process.cwd(), "data/internal/champion-build-feed.json"), "utf8"))
+      .semantics?.["augments[].winRate"]?.status;
+    const synergy = loadSynergy("ARAM_TankEngine");
+    if (status === "champion-specific") expect(synergy.available).toBe(true);
+    else expect(synergy).toEqual({ available: false, reason: "no-champion-rates" });
   });
 });
 
