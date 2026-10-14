@@ -38,7 +38,10 @@ say "Checking tools"
 command -v brew >/dev/null || die "Homebrew is missing: install it from https://brew.sh first"
 xcode-select -p >/dev/null 2>&1 || die "git is missing: run 'xcode-select --install' first"
 command -v gh >/dev/null || brew install --no-upgrade gh
+# the model-signing tests need OpenSSL 3 for Ed25519; macOS ships LibreSSL
+brew list openssl@3 >/dev/null 2>&1 || brew install --no-upgrade openssl@3
 BREW_BIN="$(brew --prefix)/bin"
+OPENSSL_BIN="$(brew --prefix openssl@3)/bin"
 
 if ! gh auth status >/dev/null 2>&1; then
   say "Sign in to GitHub as jasonzoidclawd-rgb"
@@ -140,7 +143,7 @@ sudo tee "$PLIST" >/dev/null <<PLIST
   <key>WorkingDirectory</key><string>$RUNNER_DIR</string>
   <key>ProgramArguments</key><array><string>$RUNNER_DIR/run.sh</string></array>
   <key>EnvironmentVariables</key><dict>
-    <key>PATH</key><string>$BREW_BIN:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+    <key>PATH</key><string>$OPENSSL_BIN:$BREW_BIN:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
     <key>HOME</key><string>$CI_HOME</string>
     <key>AGENT_TOOLSDIRECTORY</key><string>$TOOLCACHE</string>
     <key>RUNNER_TOOL_CACHE</key><string>$TOOLCACHE</string>

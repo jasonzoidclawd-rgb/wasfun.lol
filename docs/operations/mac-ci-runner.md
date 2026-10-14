@@ -33,8 +33,9 @@ cd ~/Desktop/wasfun.lol && git fetch origin claude/ci-mac-runner && git show ori
    sleeping when the display is off".
 2. Create the user: System Settings → Users & Groups → Add User → Standard,
    name `ci`. It never needs to log in.
-3. Tools the jobs call: `brew install gh` (git ships with Xcode's command line
-   tools). Homebrew in `/opt/homebrew` is readable by `ci`.
+3. Tools the jobs call: `brew install gh openssl@3` (git ships with Xcode's
+   command line tools; the model-signing tests need OpenSSL 3, and macOS ships
+   LibreSSL). Homebrew in `/opt/homebrew` is readable by `ci`.
 4. Python builds from `actions/setup-python` expect GitHub's tool-cache path,
    and setup-python can only install a missing Python with `sudo`, which `ci`
    cannot use. So pre-install Python 3.11 and 3.12 there as `ci`, from
@@ -70,7 +71,7 @@ cd ~/Desktop/wasfun.lol && git fetch origin claude/ci-mac-runner && git show ori
      <key>WorkingDirectory</key><string>/Users/ci/actions-runner</string>
      <key>ProgramArguments</key><array><string>/Users/ci/actions-runner/run.sh</string></array>
      <key>EnvironmentVariables</key><dict>
-       <key>PATH</key><string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+       <key>PATH</key><string>/opt/homebrew/opt/openssl@3/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
        <key>AGENT_TOOLSDIRECTORY</key><string>/Users/runner/hostedtoolcache</string>
        <key>RUNNER_TOOL_CACHE</key><string>/Users/runner/hostedtoolcache</string>
      </dict>
