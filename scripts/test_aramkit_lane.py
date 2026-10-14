@@ -37,7 +37,8 @@ NEWER_PATH = "data/16.20-20261014-0123456789ab"
 
 def page(*paths: str) -> bytes:
     # the Next.js flight payload escapes slashes; both escapes occur in the wild
-    versions = ",".join(f'{{\\"dataPath\\":\\"{p.replace("/", "\\u002F", 1)}\\"}}' for p in paths)
+    escaped = [p.replace("/", "\\u002F", 1) for p in paths]
+    versions = ",".join(f'{{\\"dataPath\\":\\"{e}\\"}}' for e in escaped)
     return f'<html><script>self.__next_f.push([1,"{{\\"aramKitDataVersions\\":[{versions}]}}"])</script></html>'.encode()
 
 
