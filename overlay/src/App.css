@@ -1,3 +1,5 @@
+@import "./fonts.css";
+
 * {
   margin: 0;
   padding: 0;
@@ -9,7 +11,7 @@ html, body, #root {
   height: 100%;
   background: transparent;
   overflow: hidden;
-  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-family: var(--mw-font-body);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -59,8 +61,9 @@ html, body, #root {
 }
 
 .badge-tier {
+  font-family: var(--mw-font-display);
   font-size: 42px;
-  font-weight: 900;
+  font-weight: 800;
   line-height: 1;
   text-shadow: 0 0 20px currentColor;
 }
@@ -78,8 +81,9 @@ html, body, #root {
 }
 
 .badge-grade {
+  font-family: var(--mw-font-display);
   font-size: 18px;
-  font-weight: 900;
+  font-weight: 800;
   line-height: 1.1;
   text-shadow: 0 0 16px currentColor;
 }
@@ -359,7 +363,7 @@ html, body, #root {
   height: 100vh;
   display: grid;
   color: #cbd5e1;
-  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-family: var(--mw-font-body);
 }
 
 .consent-window-root {
