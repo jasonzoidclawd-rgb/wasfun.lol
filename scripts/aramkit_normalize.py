@@ -3,12 +3,15 @@ may know ARAMKit's field names.
 
 Files (one release = one dataPath, see aramkit_contract.py):
   aramkit.com/en-US page config        aramKitDataVersions  → Observation
-  stats/all/augment-rankings.json      {rows: [...]}         → NormalizedGlobalAugment
+  stats/all/augment-rankings.json      {all: [...], stages}  → NormalizedGlobalAugment
   stats/all/champion-rankings.json     {rows: [...]}         → champion ids + rates
   stats/all/champion-details/{id}.json augments.all/stages   → NormalizedChampionAugment (+ stages)
 
 Field names were read from ARAMKit's files on 2026-10-13
-(docs/research/2026-10-13-aramkit-lane.md). Rates are 0..1 fractions,
+(docs/research/2026-10-13-aramkit-lane.md) and checked against the real
+16.20 release on 2026-10-14 (the "ARAMKit file shapes" workflow): unlike the
+two champion files, augment-rankings.json has no `rows` list; its rows are
+`all`, with per-pick global rows under `stages` (not read yet). Rates are 0..1 fractions,
 converted here exactly once. ARAMKit's augment ids are CommunityDragon roster
 ids (DropBear = 2031), so identity comes from our own CDragon catalog
 (augment-base-catalog.json `cdragon.rosterId`): the provider row's key is the
@@ -132,6 +135,13 @@ def _rows(payload: object, resource: str) -> list[dict]:
     return rows
 
 
+def _augment_rows(payload: object) -> list[dict]:
+    """augment-rankings.json: {"all": [rows], "stages": {"1": [rows], ...}}."""
+    if not isinstance(payload, dict) or not isinstance(payload.get("all"), list):
+        raise BatchValidationError("augment-rankings.json: no `all` list")
+    return _rows({"rows": payload["all"]}, "augment-rankings.json all")
+
+
 def _tier(value: object, where: str, unknown: list) -> int | None:
     if value is None:
         return None
@@ -222,7 +232,7 @@ class AramkitNormalizer:
 
     def check_lists(self, version: object, global_payload: object, index_payload: object) -> None:
         release(version)
-        _rows(global_payload, "augment-rankings.json")
+        _augment_rows(global_payload)
         self._champion_rows(split_brackets(index_payload)[0])
 
     # ── champion-rankings.json ─────────────────────────────────────────────
@@ -256,8 +266,8 @@ class AramkitNormalizer:
         not_in_catalog: list[str] = []
         not_published: list[str] = []
         seen: set[str] = set()
-        for i, row in enumerate(_rows(payload, "augment-rankings.json")):
-            where = f"augment-rankings.json rows[{i}]"
+        for i, row in enumerate(_augment_rows(payload)):
+            where = f"augment-rankings.json all[{i}]"
             aid = source_id(row.get("id"), f"{where}.id")
             if aid in seen:
                 raise BatchValidationError(f"augment-rankings.json: augment {aid} listed twice")

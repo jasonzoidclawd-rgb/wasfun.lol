@@ -1,7 +1,9 @@
 name: ARAMKit file shapes
 
 # Prints the key names and types of ARAMKit's real statistics files (no full
-# file) so the lane's mapping can follow the real format. Six paced requests.
+# file) so the lane's mapping can follow the real format, then (--check) runs
+# the whole lane into a scratch directory and prints counts only: nothing is
+# written to the repo or promoted. About 350 paced requests, like one refresh.
 on:
   workflow_dispatch:
     inputs:
@@ -10,15 +12,18 @@ on:
         default: "157"
   push:
     branches: [claude/hexmayhem-breakdown-164w81]
-    paths: [scripts/aramkit_shape.py, .github/workflows/aramkit-shape.yml]
+    paths: [scripts/aramkit_shape.py, scripts/aramkit_normalize.py, .github/workflows/aramkit-shape.yml]
 
 jobs:
   shape:
     runs-on: [self-hosted, macOS, wasfun-ci]
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v5.0.1
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Print ARAMKit file shapes
-        run: cd scripts && python3 aramkit_shape.py --champion "${{ github.event.inputs.champion || '157' }}"
+      - name: Print ARAMKit file shapes and check the lane
+        env:
+          CHAMPION: ${{ github.event.inputs.champion || '157' }}
+        run: cd scripts && python3 aramkit_shape.py --champion "$CHAMPION" --check
