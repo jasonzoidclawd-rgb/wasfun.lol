@@ -1,50 +1,13 @@
 {
   "identity_key": "CDragon augmentNameId",
   "counts": {
-    "cdragon": 6,
+    "cdragon": 0,
     "internal_augments": 4,
     "wiki": 3,
     "arammayhem_win_rate": 0
   },
   "sources": {
-    "cdragon": [
-      {
-        "augmentNameId": "DoubleStrike",
-        "name": "Double Strike",
-        "slug": "double-strike",
-        "rarity": "silver"
-      },
-      {
-        "augmentNameId": "KeepGoing",
-        "name": "Reload",
-        "slug": "keep-going",
-        "rarity": "gold"
-      },
-      {
-        "augmentNameId": "Quest_UltraHydra",
-        "name": "Ultra Hydra",
-        "slug": "quest_-ultra-hydra",
-        "rarity": "prismatic"
-      },
-      {
-        "augmentNameId": "Upgrade_DeathDance",
-        "name": "Upgrade Death's Dance",
-        "slug": "upgrade_-death-dance",
-        "rarity": "silver"
-      },
-      {
-        "augmentNameId": "Upgrade_Ravenous",
-        "name": "Upgrade Ravenous Hydra",
-        "slug": "upgrade_-ravenous",
-        "rarity": "gold"
-      },
-      {
-        "augmentNameId": "Upgrade_SunderedSky",
-        "name": "Upgrade Sundered Sky",
-        "slug": "upgrade_-sundered-sky",
-        "rarity": "gold"
-      }
-    ],
+    "cdragon": [],
     "internal_augments": [
       {
         "sourceKey": "mystery-augment",

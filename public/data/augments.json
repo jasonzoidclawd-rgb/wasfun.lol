@@ -1,6 +1,6 @@
 {
   "patch": "26.20",
-  "scraped_at": "2026-10-11T07:44:11.415226+00:00",
+  "scraped_at": "2026-10-14T11:50:11.122042+00:00",
   "schemaVersion": "augment-truth-step5",
   "sources": {
     "definition": "data/internal/augment-base-catalog.json",
@@ -1747,7 +1747,7 @@
       "name_zh_TW": "逃跑計畫",
       "name_ja": "脱出プラン",
       "name_ko": "도주 계획",
-      "wikiDescription": "Upon dropping below 35% of your maximum health, gain a shield for 65% of your maximum health, 150% bonus movement speed, and reduced size (75 second cooldown). These effects all decay over 5.5 seconds.",
+      "wikiDescription": "Upon dropping below 35% of your maximum health, gain a shield for 65% of your maximum health for 5.5 seconds, during which you also gain 150% bonus movement speed and have reduced size (75 second cooldown). The shield and bonus movement speed decay over the duration.",
       "wikiRarity": "silver",
       "description_zh_TW": "達到@HealthThreshold*100@%生命時，獲得大量逐漸衰減的護盾、逐漸衰減的跑速，以及逐漸恢復的縮小效果。",
       "description_zh_CN": "在降至@HealthThreshold*100@%生命值时，获得巨量持续衰减的护盾、持续衰减的移动速度和持续衰减的缩小效果。",
@@ -5893,7 +5893,7 @@
       "name_zh_TW": "觸發地獄火狂襲",
       "name_ja": "巻き起こるインフェルノ",
       "name_ko": "지옥불 난사 발동",
-      "wikiDescription": "Your damaging basic attacks and abilities against at least one enemy champion unique from the previous damaging hit made against champions generate a stack of Style for 6 seconds, refreshing on subsequent unique or non-unique hits and stacking up to 7 times. For each stack, gain 4.25% / 4.5% / 4.75% / 5% (based on level) bonus movement speed, up to a maximum of 29.75% / 31.5% / 33.25% / 35% (based on level). Upon reaching maximum Style stacks, you unleash a torrent of shots for 2.277 seconds, during which you rapidly shoot at nearby enemies over 2.013 seconds at sporadic times in 0.2-second intervals each (up to 10 times per enemy), dealing 20 – 40 (based on level) (+ 40% AD) (+ 25% AP) physical damage with each shot, reduced by 75% against minions. Enemies below 30% of their maximum health are critically struck for「 double damage 」「 40 – 80 (based on level) (+ 80% AD) (+ 50% AP) physical damage 」(5 second cooldown). This effect ends prematurely if you become affected by cast-inhibiting crowd control. Style stacks are represented by grades (→→→→→→). The stacks are consumed at the end of the shooting effect. Shot damage applies life steal. The Style stack count and corresponding symbol letter (see above) is indicated underneath your champion's model. Samira cannot use Inferno Trigger during Triggered Inferno",
+      "wikiDescription": "Your damaging basic attacks and abilities against at least one enemy champion unique from the previous damaging hit made against champions generate a stack of Style for 6 seconds, refreshing on subsequent unique or non-unique hits and stacking up to 7 times. For each stack, gain 4.25% / 4.5% / 4.75% / 5% (based on level) bonus movement speed, up to a maximum of 29.75% / 31.5% / 33.25% / 35% (based on level). Upon reaching maximum Style stacks, if an enemy champion is within range, you unleash a torrent of shots for 2.277 seconds. Over the first 2.013 seconds, you rapidly shoot at enemies within 600 units at sporadic times in 0.2-second intervals each (up to 10 times per enemy), dealing 20 – 40 (based on level) (+ 40% AD) (+ 25% AP) physical damage with each shot, reduced by 75% against minions. Enemies below 30% of their maximum health are critically struck for「 double damage 」「 40 – 80 (based on level) (+ 80% AD) (+ 50% AP) physical damage 」(5 second cooldown). This effect ends prematurely if you become affected by cast-inhibiting crowd control. Style stacks are represented by grades (→→→→→→). The stacks are consumed at the end of the shooting effect. Shot damage applies life steal. The Style stack count and corresponding symbol letter (see above) is indicated underneath your champion's model. Samira cannot use Inferno Trigger during Triggered Inferno",
       "wikiRarity": "prismatic",
       "description_zh_TW": "獲得敢死風采。煞氣等級達到S時，自動使用「地獄火狂襲」。",
       "description_zh_CN": "获得悍勇本色。在你达到S评价等级时，自动使用炼狱扳机。",

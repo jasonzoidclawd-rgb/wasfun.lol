@@ -3,8 +3,8 @@
   "source": "https://lol.qq.com/gicp/news/410/37088140.html",
   "note": "Section-aware corroboration: Mayhem added/adjusted => live; removed/disabled sections => non-current; unrelated prose is ignored.",
   "counts": {
-    "keys": 295,
-    "live": 73,
+    "keys": 283,
+    "live": 61,
     "no_signal": 186,
     "removed": 36
   },
@@ -1995,106 +1995,6 @@
         ]
       }
     },
-    "warlock-juicebox": {
-      "tencent_status": "live",
-      "matchedNames": [
-        "术士果汁盒"
-      ],
-      "matchedSections": {
-        "live": [
-          "术士果汁盒"
-        ]
-      }
-    },
-    "forged-by-the-master": {
-      "tencent_status": "live",
-      "matchedNames": [
-        "大师铸就"
-      ],
-      "matchedSections": {
-        "live": [
-          "大师铸就"
-        ]
-      }
-    },
-    "terraind": {
-      "tencent_status": "live",
-      "matchedNames": [
-        "地形专家"
-      ],
-      "matchedSections": {
-        "live": [
-          "地形专家"
-        ]
-      }
-    },
-    "dont-change-the-channel": {
-      "tencent_status": "live",
-      "matchedNames": [
-        "别停止引导"
-      ],
-      "matchedSections": {
-        "live": [
-          "别停止引导"
-        ]
-      }
-    },
-    "its-go-time": {
-      "tencent_status": "live",
-      "matchedNames": [
-        "前进时间到"
-      ],
-      "matchedSections": {
-        "live": [
-          "前进时间到"
-        ]
-      }
-    },
-    "trusty-weapon": {
-      "tencent_status": "live",
-      "matchedNames": [
-        "可靠武器"
-      ],
-      "matchedSections": {
-        "live": [
-          "可靠武器",
-          "可靠武器"
-        ]
-      }
-    },
-    "adaptive-ward": {
-      "tencent_status": "live",
-      "matchedNames": [
-        "自适应防护"
-      ],
-      "matchedSections": {
-        "live": [
-          "自适应防护"
-        ]
-      }
-    },
-    "porcupine": {
-      "tencent_status": "live",
-      "matchedNames": [
-        "豪猪"
-      ],
-      "matchedSections": {
-        "live": [
-          "豪猪"
-        ]
-      }
-    },
-    "pin-cushion": {
-      "tencent_status": "live",
-      "matchedNames": [
-        "针插垫"
-      ],
-      "matchedSections": {
-        "live": [
-          "针插垫"
-        ]
-      }
-    },
     "mystery-augment": {
       "tencent_status": null,
       "matchedNames": [],
@@ -2105,43 +2005,10 @@
       "matchedNames": [],
       "matchedSections": {}
     },
-    "pat-on-the-back": {
-      "tencent_status": "live",
-      "matchedNames": [
-        "轻拍背部"
-      ],
-      "matchedSections": {
-        "live": [
-          "轻拍背部"
-        ]
-      }
-    },
-    "pursuit-of-power": {
-      "tencent_status": "live",
-      "matchedNames": [
-        "威能之追求"
-      ],
-      "matchedSections": {
-        "live": [
-          "威能之追求"
-        ]
-      }
-    },
     "support-main": {
       "tencent_status": null,
       "matchedNames": [],
       "matchedSections": {}
-    },
-    "squishy-slappy-grab": {
-      "tencent_status": "live",
-      "matchedNames": [
-        "软弹啪叽抓"
-      ],
-      "matchedSections": {
-        "live": [
-          "软弹啪叽抓"
-        ]
-      }
     },
     "trailblazer": {
       "tencent_status": null,

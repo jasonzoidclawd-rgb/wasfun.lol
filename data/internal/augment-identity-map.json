@@ -3,11 +3,11 @@
   "normalization": "lowercase, strip non-alphanumerics, strip leading Quest: prefix",
   "counts": {
     "cdragon": 279,
-    "mapped_augmentIds": 273,
+    "mapped_augmentIds": 279,
     "aliases": 1,
     "source_matches": {
-      "internal_augments": 274,
-      "wiki": 218,
+      "internal_augments": 280,
+      "wiki": 224,
       "arammayhem_win_rate": 118
     }
   },
@@ -290,7 +290,7 @@
             },
             "slug": "from-downtown",
             "rarity": "gold",
-            "lifecycle": "removed",
+            "lifecycle": "active",
             "hasWikiDescription": true
           }
         ],
@@ -5475,7 +5475,7 @@
             },
             "slug": "pursuit-of-haste",
             "rarity": "gold",
-            "lifecycle": "removed",
+            "lifecycle": "active",
             "hasWikiDescription": true
           }
         ],
@@ -5923,7 +5923,7 @@
             },
             "slug": "siphon",
             "rarity": "silver",
-            "lifecycle": "removed",
+            "lifecycle": "active",
             "hasWikiDescription": true
           }
         ],
@@ -7931,7 +7931,7 @@
             },
             "slug": "dont-change-the-channel",
             "rarity": "silver",
-            "lifecycle": "removed",
+            "lifecycle": "active",
             "hasWikiDescription": true
           }
         ],
@@ -8033,6 +8033,43 @@
             "match": {
               "method": "normalized",
               "token": "bolstered"
+            },
+            "hasWikiDescription": true
+          }
+        ],
+        "arammayhem_win_rate": []
+      }
+    },
+    {
+      "augmentId": "DoubleStrike",
+      "cdragon": {
+        "augmentNameId": "DoubleStrike",
+        "name": "Double Strike",
+        "slug": "double-strike",
+        "rarity": "silver"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "double-strike",
+            "name": "Double Strike",
+            "match": {
+              "method": "normalized",
+              "token": "doublestrike"
+            },
+            "slug": "double-strike",
+            "rarity": "silver",
+            "lifecycle": "active",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "Double Strike",
+            "name": "Double Strike",
+            "match": {
+              "method": "normalized",
+              "token": "doublestrike"
             },
             "hasWikiDescription": true
           }
@@ -8399,7 +8436,7 @@
             },
             "slug": "forged-by-the-master",
             "rarity": "silver",
-            "lifecycle": "removed",
+            "lifecycle": "active",
             "hasWikiDescription": true
           }
         ],
@@ -8857,7 +8894,7 @@
             },
             "slug": "its-go-time",
             "rarity": "silver",
-            "lifecycle": "removed",
+            "lifecycle": "active",
             "hasWikiDescription": true
           }
         ],
@@ -8868,6 +8905,43 @@
             "match": {
               "method": "normalized",
               "token": "itsgotime"
+            },
+            "hasWikiDescription": true
+          }
+        ],
+        "arammayhem_win_rate": []
+      }
+    },
+    {
+      "augmentId": "KeepGoing",
+      "cdragon": {
+        "augmentNameId": "KeepGoing",
+        "name": "Reload",
+        "slug": "keep-going",
+        "rarity": "gold"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "reload",
+            "name": "Reload",
+            "match": {
+              "method": "normalized",
+              "token": "reload"
+            },
+            "slug": "reload",
+            "rarity": "gold",
+            "lifecycle": "active",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "Reload",
+            "name": "Reload",
+            "match": {
+              "method": "normalized",
+              "token": "reload"
             },
             "hasWikiDescription": true
           }
@@ -9291,7 +9365,7 @@
             },
             "slug": "pin-cushion",
             "rarity": "prismatic",
-            "lifecycle": "removed",
+            "lifecycle": "active",
             "hasWikiDescription": true
           }
         ],
@@ -9402,7 +9476,7 @@
             },
             "slug": "porcupine",
             "rarity": "gold",
-            "lifecycle": "removed",
+            "lifecycle": "active",
             "hasWikiDescription": true
           }
         ],
@@ -9635,6 +9709,43 @@
             "match": {
               "method": "normalized",
               "token": "sneakerhead"
+            },
+            "hasWikiDescription": true
+          }
+        ],
+        "arammayhem_win_rate": []
+      }
+    },
+    {
+      "augmentId": "Quest_UltraHydra",
+      "cdragon": {
+        "augmentNameId": "Quest_UltraHydra",
+        "name": "Ultra Hydra",
+        "slug": "quest_-ultra-hydra",
+        "rarity": "prismatic"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "ultra-hydra",
+            "name": "Ultra Hydra",
+            "match": {
+              "method": "normalized",
+              "token": "ultrahydra"
+            },
+            "slug": "ultra-hydra",
+            "rarity": "prismatic",
+            "lifecycle": "active",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "Ultra Hydra",
+            "name": "Ultra Hydra",
+            "match": {
+              "method": "normalized",
+              "token": "ultrahydra"
             },
             "hasWikiDescription": true
           }
@@ -10037,7 +10148,7 @@
               "token": "pursuitofpower"
             },
             "slug": "pursuit-of-power",
-            "rarity": "silver",
+            "rarity": "gold",
             "lifecycle": "removed",
             "hasWikiDescription": true
           }
@@ -10112,7 +10223,7 @@
             },
             "slug": "squishy-slappy-grab",
             "rarity": "prismatic",
-            "lifecycle": "removed",
+            "lifecycle": "active",
             "hasWikiDescription": true
           }
         ],
@@ -10250,7 +10361,7 @@
             },
             "slug": "terraind",
             "rarity": "gold",
-            "lifecycle": "removed",
+            "lifecycle": "active",
             "hasWikiDescription": true
           }
         ],
@@ -10351,7 +10462,7 @@
             },
             "slug": "trusty-weapon",
             "rarity": "silver",
-            "lifecycle": "removed",
+            "lifecycle": "active",
             "hasWikiDescription": true
           }
         ],
@@ -10444,6 +10555,43 @@
       }
     },
     {
+      "augmentId": "Upgrade_DeathDance",
+      "cdragon": {
+        "augmentNameId": "Upgrade_DeathDance",
+        "name": "Upgrade Death's Dance",
+        "slug": "upgrade_-death-dance",
+        "rarity": "silver"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "upgrade-deaths-dance",
+            "name": "Upgrade Death's Dance",
+            "match": {
+              "method": "normalized",
+              "token": "upgradedeathsdance"
+            },
+            "slug": "upgrade-deaths-dance",
+            "rarity": "silver",
+            "lifecycle": "active",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "Upgrade Death's Dance",
+            "name": "Upgrade Death's Dance",
+            "match": {
+              "method": "normalized",
+              "token": "upgradedeathsdance"
+            },
+            "hasWikiDescription": true
+          }
+        ],
+        "arammayhem_win_rate": []
+      }
+    },
+    {
       "augmentId": "Upgrade_DeathFireGrasp",
       "cdragon": {
         "augmentNameId": "Upgrade_DeathFireGrasp",
@@ -10521,6 +10669,80 @@
           }
         ],
         "wiki": [],
+        "arammayhem_win_rate": []
+      }
+    },
+    {
+      "augmentId": "Upgrade_Ravenous",
+      "cdragon": {
+        "augmentNameId": "Upgrade_Ravenous",
+        "name": "Upgrade Ravenous Hydra",
+        "slug": "upgrade_-ravenous",
+        "rarity": "gold"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "upgrade-ravenous-hydra",
+            "name": "Upgrade Ravenous Hydra",
+            "match": {
+              "method": "normalized",
+              "token": "upgraderavenoushydra"
+            },
+            "slug": "upgrade-ravenous-hydra",
+            "rarity": "gold",
+            "lifecycle": "active",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "Upgrade Ravenous Hydra",
+            "name": "Upgrade Ravenous Hydra",
+            "match": {
+              "method": "normalized",
+              "token": "upgraderavenoushydra"
+            },
+            "hasWikiDescription": true
+          }
+        ],
+        "arammayhem_win_rate": []
+      }
+    },
+    {
+      "augmentId": "Upgrade_SunderedSky",
+      "cdragon": {
+        "augmentNameId": "Upgrade_SunderedSky",
+        "name": "Upgrade Sundered Sky",
+        "slug": "upgrade_-sundered-sky",
+        "rarity": "gold"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "upgrade-sundered-sky",
+            "name": "Upgrade Sundered Sky",
+            "match": {
+              "method": "normalized",
+              "token": "upgradesunderedsky"
+            },
+            "slug": "upgrade-sundered-sky",
+            "rarity": "gold",
+            "lifecycle": "active",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "Upgrade Sundered Sky",
+            "name": "Upgrade Sundered Sky",
+            "match": {
+              "method": "normalized",
+              "token": "upgradesunderedsky"
+            },
+            "hasWikiDescription": true
+          }
+        ],
         "arammayhem_win_rate": []
       }
     },
@@ -10772,7 +10994,7 @@
             },
             "slug": "adaptive-ward",
             "rarity": "silver",
-            "lifecycle": "removed",
+            "lifecycle": "active",
             "hasWikiDescription": true
           }
         ],
@@ -10809,7 +11031,7 @@
             },
             "slug": "warlock-juicebox",
             "rarity": "gold",
-            "lifecycle": "removed",
+            "lifecycle": "active",
             "hasWikiDescription": true
           }
         ],
