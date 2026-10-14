@@ -373,16 +373,7 @@
       "goldEarned": "獲得ゴールド",
       "cs": "CS",
       "gameDuration": "試合時間"
-    },
-    "itemBuildsTitle": "アイテムビルド",
-    "itemBuildsLead": "{champion} プレイヤーのビルドです。コアビルドは試合の {floor}% 以上で使われたルートの中で勝率順、その他は使用頻度順に並べています。",
-    "itemBuildsStarting": "スタートアイテム",
-    "itemBuildsBoots": "ブーツ",
-    "itemBuildsCore": "コアビルド",
-    "itemBuildsLate": "後半のアイテム",
-    "itemBuildsMostBuilt": "最多ビルド",
-    "itemBuildsPr": "試合の {pr}",
-    "itemBuildsNote": "出典は {source} です。コアビルドの勝率はそのルートを完成させた試合だけを数えるため、ビルド同士で比べ、{champion} の全体勝率とは比べないでください。枠の色は全チャンピオンの上位ビルドでの使用頻度（人気度で、強さではありません）を示します。"
+    }
   },
   "augments": {
     "title": "オーグメント",

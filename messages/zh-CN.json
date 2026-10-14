@@ -373,16 +373,7 @@
       "goldEarned": "获得金币",
       "cs": "补刀",
       "gameDuration": "对局时长"
-    },
-    "itemBuildsTitle": "出装",
-    "itemBuildsLead": "{champion} 玩家的出装。核心出装在至少 {floor}% 场次采用的路线中按胜率排序；其他分类按采用次数排序。",
-    "itemBuildsStarting": "起手装备",
-    "itemBuildsBoots": "鞋子",
-    "itemBuildsCore": "核心出装",
-    "itemBuildsLate": "后期装备",
-    "itemBuildsMostBuilt": "最多人用",
-    "itemBuildsPr": "{pr} 场次采用",
-    "itemBuildsNote": "数据来自 {source}。核心出装的胜率只计入做完整条路线的对局，请相互比较，不要与 {champion} 的整体胜率比较。外框颜色表示该装备在所有英雄热门出装中的使用频率（热度，不是强度）。"
+    }
   },
   "augments": {
     "title": "强化",

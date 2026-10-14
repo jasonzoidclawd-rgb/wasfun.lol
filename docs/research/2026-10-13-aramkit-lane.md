@@ -107,5 +107,5 @@ skills, summoners, augmentCombinations (their shapes were not recorded).
 **Known gap (2026-10-14):** the normalizer does not map ARAMKit's `items` or
 `builds` yet (their row shape was never recorded), so an ARAMKit promotion
 writes `champions.*.items: {}`. Until they are mapped from a real file, that
-empties the champion pages' "Item builds" section and the items' build-rate
-rings, which today read arammayhem's builds.
+empties the items' build-rate rings and the champion pages' item builds
+(PR #136), which today read arammayhem's builds.

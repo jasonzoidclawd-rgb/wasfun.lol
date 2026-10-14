@@ -436,16 +436,7 @@
       "goldEarned": "Gold earned",
       "cs": "Minions killed",
       "gameDuration": "Game length"
-    },
-    "itemBuildsTitle": "Item builds",
-    "itemBuildsLead": "What {champion} players build. Core builds are ranked by win rate among paths built in at least {floor}% of games; the other groups by how often they are built.",
-    "itemBuildsStarting": "Starting items",
-    "itemBuildsBoots": "Boots",
-    "itemBuildsCore": "Core builds",
-    "itemBuildsLate": "Later items",
-    "itemBuildsMostBuilt": "Most built",
-    "itemBuildsPr": "{pr} of games",
-    "itemBuildsNote": "From {source}. A core build’s win rate counts only games that finished it, so compare builds with each other, not with {champion}’s overall win rate. Ring colors show how often top builds use each item across all champions (popularity, not strength)."
+    }
   },
   "championsIndex": {
     "viewTier": "Tier List",

@@ -1,9 +1,0 @@
-/* The website's typography (the owner's Claude Design system, src/styles/globals.css):
-   Barlow for body text, Barlow Condensed for display type and every tier/grade
-   badge. Bundled with the app (Windows has neither installed); CJK falls back
-   to the platform stack. Copies of public/fonts/*.woff2. */
-@font-face { font-family: "Barlow"; src: url("./assets/fonts/barlow-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Barlow"; src: url("./assets/fonts/barlow-600.woff2") format("woff2"); font-weight: 500 600; font-display: swap; }
-@font-face { font-family: "Barlow"; src: url("./assets/fonts/barlow-700.woff2") format("woff2"); font-weight: 700 900; font-display: swap; }
-@font-face { font-family: "Barlow Condensed"; src: url("./assets/fonts/barlow-condensed-700.woff2") format("woff2"); font-weight: 500 700; font-display: swap; }
-@font-face { font-family: "Barlow Condensed"; src: url("./assets/fonts/barlow-condensed-800.woff2") format("woff2"); font-weight: 800 900; font-display: swap; }

@@ -9,7 +9,7 @@ html, body, #root {
   height: 100%;
   background: transparent;
   overflow: hidden;
-  font-family: "Barlow", system-ui, -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -63,7 +63,6 @@ html, body, #root {
   font-weight: 900;
   line-height: 1;
   text-shadow: 0 0 20px currentColor;
-  font-family: "Barlow Condensed", "Barlow", system-ui, sans-serif;
 }
 
 .badge-score {
@@ -83,7 +82,6 @@ html, body, #root {
   font-weight: 900;
   line-height: 1.1;
   text-shadow: 0 0 16px currentColor;
-  font-family: "Barlow Condensed", "Barlow", system-ui, sans-serif;
 }
 
 .badge-warning,
@@ -361,7 +359,7 @@ html, body, #root {
   height: 100vh;
   display: grid;
   color: #cbd5e1;
-  font-family: "Barlow", system-ui, -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
 }
 
 .consent-window-root {
