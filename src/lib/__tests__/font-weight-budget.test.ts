@@ -4,9 +4,8 @@ import { describe, expect, test } from "vitest";
 
 /**
  * Page-weight guard: every page pulls the self-hosted Latin webfonts, so one
- * oversized file costs every visitor on a phone. The Inter badge font was a
- * full 352KB variable font until it was subset to the weights and glyphs the
- * tier badges use (~24KB); each Barlow weight is ~22KB.
+ * oversized file costs every visitor on a phone. Each Barlow weight is ~22KB
+ * (the Inter badge font was retired 2026-10-14: badges use Barlow Condensed).
  */
 const FONT_DIR = path.join(process.cwd(), "public/fonts");
 const MAX_BYTES = 40 * 1024;

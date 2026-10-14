@@ -30,8 +30,9 @@ Tokens are in `src/styles/globals.css`. The old token names are kept, so
 existing pages pick up the palette: bg `#0b0a10`, surface `#13111b`, borders
 `#221e2e` / `#2c2739`, text `#f4f2f7` / `#b9b3c6` / `#857e93`, accent
 `oklch(0.74 0.19 295)`, square corners. Fonts are self-hosted in
-`public/fonts`: Barlow Condensed (display), Barlow (body), and Inter only for
-the pre-v3 tier badges. The component classes (`bc-*`, `aug-icon`,
+`public/fonts`: Barlow Condensed (display, and since 2026-10-14 every tier and
+grade badge: owner, "this applies to the entire project") and Barlow (body).
+Inter is retired. The component classes (`bc-*`, `aug-icon`,
 `tier-label`, `tier-mini`) live in `@layer components`, so Tailwind utilities
 override them.
 

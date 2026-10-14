@@ -373,7 +373,16 @@
       "goldEarned": "획득 골드",
       "cs": "CS",
       "gameDuration": "게임 시간"
-    }
+    },
+    "itemBuildsTitle": "아이템 빌드",
+    "itemBuildsLead": "{champion} 플레이어들의 빌드입니다. 핵심 빌드는 게임의 {floor}% 이상에서 쓰인 경로 중 승률 순, 나머지는 사용 빈도 순입니다.",
+    "itemBuildsStarting": "시작 아이템",
+    "itemBuildsBoots": "신발",
+    "itemBuildsCore": "핵심 빌드",
+    "itemBuildsLate": "후반 아이템",
+    "itemBuildsMostBuilt": "최다 빌드",
+    "itemBuildsPr": "게임의 {pr}",
+    "itemBuildsNote": "출처는 {source}입니다. 핵심 빌드 승률은 해당 경로를 완성한 게임만 세므로 빌드끼리 비교하고, {champion}의 전체 승률과는 비교하지 마세요. 테두리 색은 모든 챔피언의 상위 빌드에서 그 아이템이 쓰이는 빈도(인기도이며 강도가 아님)입니다."
   },
   "augments": {
     "title": "증강",

@@ -48,6 +48,8 @@ import { loadChampionStatsDetail } from "@/lib/champions/champion-stats-detail";
 import { ChampionPerformance } from "@/components/champions/ChampionPerformance";
 import { ChampionAugmentTable, type AugmentTableMeta } from "@/components/champions/ChampionAugmentTable";
 import { PICK_MIN_GAMES } from "@/lib/augments/pick-stages";
+import { loadItemBuilds } from "@/lib/champions/item-builds";
+import { ChampionItemBuilds } from "@/components/champions/ChampionItemBuilds";
 import { FollowButton } from "@/components/member/FollowButton";
 import { languageAlternates, localizedUrl } from "@/lib/site";
 import { Link } from "@/i18n/navigation";
@@ -368,6 +370,7 @@ export default async function ChampionPage({
   const tableAugments: AugmentTableMeta[] = [...pickStageAugments.entries()]
     .filter(([id]) => tableAugmentIds.has(id))
     .map(([augmentId, a]) => ({ augmentId, slug: a.slug, name: a.name, icon: a.icon ?? null, rarity: a.rarity }));
+  const itemBuilds = loadItemBuilds(slug, locale);
   const topAugments = scoredAugments.slice(0, 20);
 
   // Pre-compute translated pill labels
@@ -548,6 +551,10 @@ export default async function ChampionPage({
           minGames={PICK_MIN_GAMES}
           source={getStatsProvider().name}
         />
+      )}
+
+      {itemBuilds.groups.length > 0 && (
+        <ChampionItemBuilds championName={champName} groups={itemBuilds.groups} source={getStatsProvider().name} />
       )}
 
       <FollowButton slug={slug} champion={champName} />

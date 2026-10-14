@@ -373,7 +373,16 @@
       "goldEarned": "獲得金錢",
       "cs": "擊殺小兵",
       "gameDuration": "對戰時長"
-    }
+    },
+    "itemBuildsTitle": "出裝",
+    "itemBuildsLead": "{champion} 玩家的出裝。核心出裝在至少 {floor}% 場次採用的路線中依勝率排序；其他分類依採用次數排序。",
+    "itemBuildsStarting": "起手裝備",
+    "itemBuildsBoots": "鞋子",
+    "itemBuildsCore": "核心出裝",
+    "itemBuildsLate": "後期裝備",
+    "itemBuildsMostBuilt": "最多人用",
+    "itemBuildsPr": "{pr} 場次採用",
+    "itemBuildsNote": "資料來自 {source}。核心出裝的勝率只計入做完整條路線的對戰，請彼此比較，不要與 {champion} 的整體勝率比較。外框顏色代表該裝備在所有英雄熱門出裝中的使用頻率（熱門度，不是強度）。"
   },
   "augments": {
     "title": "增強",

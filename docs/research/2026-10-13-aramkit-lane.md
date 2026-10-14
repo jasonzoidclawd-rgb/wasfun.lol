@@ -103,3 +103,9 @@ and kept in separate `high` objects, never mixed into the main rows.
 `champion.stats` field names not in `PROFILE_UNITS` are reported
 (`profileFieldsNotRecognised`), not guessed. Not yet read: builds, items,
 skills, summoners, augmentCombinations (their shapes were not recorded).
+
+**Known gap (2026-10-14):** the normalizer does not map ARAMKit's `items` or
+`builds` yet (their row shape was never recorded), so an ARAMKit promotion
+writes `champions.*.items: {}`. Until they are mapped from a real file, that
+empties the champion pages' "Item builds" section and the items' build-rate
+rings, which today read arammayhem's builds.
