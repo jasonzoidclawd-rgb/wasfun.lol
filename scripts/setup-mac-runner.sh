@@ -64,6 +64,41 @@ say "Preparing the Python tool cache that actions/setup-python expects"
 sudo mkdir -p "$TOOLCACHE"
 sudo chown -R "$CI_USER":staff /Users/runner
 
+# actions/setup-python installs a missing Python with `sudo installer`, which
+# `ci` cannot run. So put each Python the workflows ask for into the tool cache
+# now, as self-contained builds owned by `ci`; jobs then find them and never
+# need sudo.
+pbs_tag=""
+for minor in 3.11 3.12; do
+  if [[ -n "$(sudo find "$TOOLCACHE/Python" -maxdepth 2 -name arm64.complete -path "*/$minor.*" 2>/dev/null)" ]]; then
+    say "Python $minor already in the tool cache"
+    continue
+  fi
+  say "Installing Python $minor into the tool cache"
+  if [[ -z "$pbs_tag" ]]; then
+    pbs_tag="$(gh api repos/astral-sh/python-build-standalone/releases/latest --jq .tag_name)"
+    pbs_sums="$(curl -fsSL "https://github.com/astral-sh/python-build-standalone/releases/download/$pbs_tag/SHA256SUMS")"
+  fi
+  line="$(grep -E "^[0-9a-f]{64} +cpython-${minor}\.[0-9]+\+${pbs_tag}-aarch64-apple-darwin-install_only\.tar\.gz$" <<<"$pbs_sums")"
+  [[ -n "$line" ]] || die "no Python $minor build found in python-build-standalone $pbs_tag"
+  expected="${line%% *}"
+  pyball="${line##* }"
+  full="${pyball#cpython-}"; full="${full%%+*}"
+  tmp="$(mktemp -d /tmp/wasfun-python.XXXXXX)"
+  chmod 755 "$tmp"
+  curl -fsSL -o "$tmp/$pyball" "https://github.com/astral-sh/python-build-standalone/releases/download/$pbs_tag/$pyball"
+  actual="$(shasum -a 256 "$tmp/$pyball" | cut -d' ' -f1)"
+  [[ "$actual" == "$expected" ]] || die "Python download checksum mismatch ($actual vs '$expected')"
+  chmod 644 "$tmp/$pyball"
+  dest="$TOOLCACHE/Python/$full/arm64"
+  sudo rm -rf "$TOOLCACHE/Python/$full"
+  sudo -u "$CI_USER" mkdir -p "$dest"
+  sudo -u "$CI_USER" tar xzf "$tmp/$pyball" -C "$dest" --strip-components 1
+  sudo -u "$CI_USER" "$dest/bin/python" --version
+  sudo -u "$CI_USER" touch "$TOOLCACHE/Python/$full/arm64.complete"
+  rm -rf "$tmp"
+done
+
 if sudo test -x "$RUNNER_DIR/config.sh"; then
   say "Runner already downloaded"
 else
@@ -108,6 +143,7 @@ sudo tee "$PLIST" >/dev/null <<PLIST
     <key>PATH</key><string>$BREW_BIN:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
     <key>HOME</key><string>$CI_HOME</string>
     <key>AGENT_TOOLSDIRECTORY</key><string>$TOOLCACHE</string>
+    <key>RUNNER_TOOL_CACHE</key><string>$TOOLCACHE</string>
   </dict>
   <key>RunAtLoad</key><true/>
   <key>KeepAlive</key><true/>

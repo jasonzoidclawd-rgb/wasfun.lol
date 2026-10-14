@@ -35,9 +35,18 @@ cd ~/Desktop/wasfun.lol && git fetch origin claude/ci-mac-runner && git show ori
    name `ci`. It never needs to log in.
 3. Tools the jobs call: `brew install gh` (git ships with Xcode's command line
    tools). Homebrew in `/opt/homebrew` is readable by `ci`.
-4. Python builds from `actions/setup-python` expect GitHub's tool-cache path:
+4. Python builds from `actions/setup-python` expect GitHub's tool-cache path,
+   and setup-python can only install a missing Python with `sudo`, which `ci`
+   cannot use. So pre-install Python 3.11 and 3.12 there as `ci`, from
+   [python-build-standalone](https://github.com/astral-sh/python-build-standalone/releases)
+   (`cpython-<version>+<tag>-aarch64-apple-darwin-install_only.tar.gz`, checked
+   against the release's `SHA256SUMS`):
    ```bash
    sudo mkdir -p /Users/runner/hostedtoolcache && sudo chown -R ci /Users/runner
+   # for each version, e.g. 3.11.17:
+   sudo -u ci mkdir -p /Users/runner/hostedtoolcache/Python/3.11.17/arm64
+   sudo -u ci tar xzf <tarball> -C /Users/runner/hostedtoolcache/Python/3.11.17/arm64 --strip-components 1
+   sudo -u ci touch /Users/runner/hostedtoolcache/Python/3.11.17/arm64.complete
    ```
 5. GitHub → this repo → Settings → Actions → Runners → New self-hosted runner →
    macOS, ARM64. In Terminal, become `ci` and paste GitHub's download commands,
@@ -63,6 +72,7 @@ cd ~/Desktop/wasfun.lol && git fetch origin claude/ci-mac-runner && git show ori
      <key>EnvironmentVariables</key><dict>
        <key>PATH</key><string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
        <key>AGENT_TOOLSDIRECTORY</key><string>/Users/runner/hostedtoolcache</string>
+       <key>RUNNER_TOOL_CACHE</key><string>/Users/runner/hostedtoolcache</string>
      </dict>
      <key>RunAtLoad</key><true/>
      <key>KeepAlive</key><true/>
