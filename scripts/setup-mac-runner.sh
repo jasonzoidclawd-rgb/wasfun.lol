@@ -28,6 +28,11 @@ die() { printf '\nERROR: %s\n' "$*" >&2; exit 1; }
 
 say "Asking for your Mac password once (sudo)"
 sudo -v
+# keep sudo's ticket fresh until this script ends, so it never asks again
+while kill -0 "$$" 2>/dev/null; do sudo -n true 2>/dev/null; sleep 30; done &
+
+# commands run as `ci` must not start inside the owner's home, which `ci` cannot read
+cd /
 
 say "Checking tools"
 command -v brew >/dev/null || die "Homebrew is missing: install it from https://brew.sh first"
@@ -59,7 +64,7 @@ say "Preparing the Python tool cache that actions/setup-python expects"
 sudo mkdir -p "$TOOLCACHE"
 sudo chown -R "$CI_USER":staff /Users/runner
 
-if [[ -x "$RUNNER_DIR/config.sh" ]]; then
+if sudo test -x "$RUNNER_DIR/config.sh"; then
   say "Runner already downloaded"
 else
   say "Downloading the latest GitHub Actions runner"
@@ -68,7 +73,8 @@ else
   expected="$(gh api repos/actions/runner/releases/latest --jq .body | sed 's/<!--[^>]*-->//g' \
     | grep -o "actions-runner-osx-arm64-$version\.tar\.gz *[0-9a-f]\{64\}" | awk '{print $NF}' | head -1)"
   tarball="actions-runner-osx-arm64-$version.tar.gz"
-  tmp="$(mktemp -d)"
+  # /tmp, not $TMPDIR: the owner's per-user temp folder is closed to `ci`
+  tmp="$(mktemp -d /tmp/wasfun-runner.XXXXXX)"
   chmod 755 "$tmp"
   curl -fsSL -o "$tmp/$tarball" "https://github.com/actions/runner/releases/download/v$version/$tarball"
   actual="$(shasum -a 256 "$tmp/$tarball" | cut -d' ' -f1)"
