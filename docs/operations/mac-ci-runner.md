@@ -16,7 +16,18 @@ chose "Mac, separate user" over running it under his own account.
 
 When the Mac is off or asleep, jobs queue and nothing refreshes.
 
-## Setup (once, about 10 minutes, from the owner's admin account)
+## Setup in one paste
+
+From the owner's own account in Terminal (asks for the Mac password, and for a
+GitHub sign-in if `gh` is not signed in):
+
+```bash
+cd ~/Desktop/wasfun.lol && git fetch origin claude/ci-mac-runner && git show origin/claude/ci-mac-runner:scripts/setup-mac-runner.sh > /tmp/setup-mac-runner.sh && bash /tmp/setup-mac-runner.sh
+```
+
+`scripts/setup-mac-runner.sh` does every step below and is safe to re-run.
+
+## Setup by hand (once, about 10 minutes, from the owner's admin account)
 
 1. Keep the Mac awake: System Settings → Energy → turn on "Prevent automatic
    sleeping when the display is off".
