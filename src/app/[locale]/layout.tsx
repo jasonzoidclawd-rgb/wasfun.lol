@@ -18,10 +18,10 @@ import { Analytics } from "@vercel/analytics/next";
 import { Footer } from "@/components/ui/Footer";
 import "@/styles/globals.css";
 
-// Latin UI fonts (Broadcast): Barlow Condensed for display type and tier/grade
-// letters, Barlow for body text. CJK locales fall through to the platform CJK
-// stack defined in globals.css (PingFang / JhengHei / Noto Sans CJK), so we
-// don't ship CJK webfonts.
+// Latin UI fonts (Broadcast): Barlow Condensed for display type, Barlow for
+// body text, Oswald 700 (~13KB, Latin) for tier and grade letters. CJK locales
+// fall through to the platform CJK stack defined in globals.css (PingFang /
+// JhengHei / Noto Sans CJK), so we don't ship CJK webfonts.
 const barlow = localFont({
   src: [
     { path: "../../../public/fonts/barlow-400.woff2", weight: "400" },
@@ -41,6 +41,14 @@ const barlowCondensed = localFont({
   ],
   display: "swap",
   variable: "--font-barlow-condensed",
+});
+// Not preloaded: `swap` shows the badge letters in the display face while it loads.
+const oswald = localFont({
+  src: "../../../public/fonts/oswald-700.woff2",
+  weight: "700",
+  display: "swap",
+  variable: "--font-oswald",
+  preload: false,
 });
 
 // Barlow's Latin-1 files above lack the letters of Polish, Turkish, Czech and
@@ -197,7 +205,7 @@ export default async function LocaleLayout({
   };
 
   return (
-    <html lang={locale} className={`dark ${barlow.variable} ${barlowCondensed.variable} ${barlowLatinExt.variable} ${barlowVietnamese.variable} ${barlowCondensedLatinExt.variable} ${barlowCondensedVietnamese.variable}`}>
+    <html lang={locale} className={`dark ${barlow.variable} ${barlowCondensed.variable} ${barlowLatinExt.variable} ${barlowVietnamese.variable} ${barlowCondensedLatinExt.variable} ${barlowCondensedVietnamese.variable} ${oswald.variable}`}>
       <body className="min-h-screen bg-[var(--color-bg-primary)] text-[var(--color-text-primary)]">
         <script
           type="application/ld+json"

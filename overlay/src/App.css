@@ -35,9 +35,7 @@ html, body, #root {
 .badge {
   position: absolute;
   transform: translate(-50%, 0);
-  background: rgba(8, 12, 20, 0.92);
   backdrop-filter: blur(12px);
-  border: 1.5px solid rgba(100, 116, 139, 0.3);
   border-radius: 8px;
   padding: 6px 14px;
   display: flex;
@@ -48,10 +46,25 @@ html, body, #root {
   z-index: 50;
 }
 
-.badge-S { border-color: rgba(251, 191, 36, 0.5); box-shadow: 0 0 12px rgba(251, 191, 36, 0.15); }
-.badge-A { border-color: rgba(74, 222, 128, 0.4); box-shadow: 0 0 12px rgba(74, 222, 128, 0.1); }
-.badge-B { border-color: rgba(96, 165, 250, 0.3); }
-.badge-C { border-color: rgba(148, 163, 184, 0.2); }
+/* The website's tier badge treatment (globals.css "Tier badges"): the augment
+   icon's chrome ring in the grade color all around, with a glow; the top
+   grade's ring spins. --g comes from the grade token on the element. */
+@property --tier-spin { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes tier-spin { to { --tier-spin: 1turn; } }
+.badge {
+  --g: #64748b;
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(rgba(8, 12, 20, 0.92), rgba(8, 12, 20, 0.92)) padding-box,
+    conic-gradient(from var(--tier-spin), color-mix(in srgb, var(--g) 35%, #fff), var(--g),
+      color-mix(in srgb, var(--g) 45%, #000), var(--g), color-mix(in srgb, var(--g) 35%, #fff),
+      color-mix(in srgb, var(--g) 45%, #000), color-mix(in srgb, var(--g) 35%, #fff)) border-box;
+  box-shadow: 0 0 12px color-mix(in srgb, var(--g) 35%, transparent);
+}
+.badge-grade-hot { animation: tier-spin 5s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .badge-grade-hot { animation: none; }
+}
 
 .badge-label {
   font-size: 8px;
@@ -61,9 +74,9 @@ html, body, #root {
 }
 
 .badge-tier {
-  font-family: var(--mw-font-display);
+  font-family: var(--mw-font-tier);
   font-size: 42px;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1;
   text-shadow: 0 0 20px currentColor;
 }
@@ -81,9 +94,9 @@ html, body, #root {
 }
 
 .badge-grade {
-  font-family: var(--mw-font-display);
+  font-family: var(--mw-font-tier);
   font-size: 18px;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.1;
   text-shadow: 0 0 16px currentColor;
 }
