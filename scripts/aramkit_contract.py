@@ -55,8 +55,8 @@ ARAMKIT_CONTRACT = AramggApiContract(
     credit_failure_charging_semantics="none: the files are public and cost nothing",
     # champion-rankings.json: {"winRate":0.4878,"pickRate":0.0327}
     source_rate_scale="fraction-0-1",
-    global_augment_win_rate_denominator="augment-rankings.json rows[].winRate over rows[].sampleCount games",
-    global_augment_pick_rate_denominator=f"augment-rankings.json rows[].pickRate; {NOT_DEFINED}",
+    global_augment_win_rate_denominator="augment-rankings.json all[].winRate over all[].sampleCount games",
+    global_augment_pick_rate_denominator=f"augment-rankings.json all[].pickRate; {NOT_DEFINED}",
     champion_win_rate_denominator="champion-rankings.json rows[].winRate over rows[].sampleCount games",
     champion_pick_rate_denominator=(
         "champion-rankings.json rows[].pickRate: champion games / matches (the 173 rates sum to 1000%, "

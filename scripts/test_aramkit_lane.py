@@ -43,9 +43,14 @@ def page(*paths: str) -> bytes:
 
 
 def augment_rankings() -> dict:
-    return {"rows": [{"id": int(rid), "rank": n + 1, "tier": "SABCD"[n % 5], "sampleCount": 50_000 + n,
-                      "winRate": round(0.45 + (n % 10) / 100, 4), "pickRate": round(0.01 + (n % 7) / 100, 4)}
-                     for n, rid in enumerate(AUGMENTS)]}
+    # the real layout (16.20, 2026-10-14): rows under `all`, per-pick global rows under `stages`
+    rows = [{"id": int(rid), "rank": n + 1, "tier": "SABCD"[n % 5], "sampleCount": 50_000 + n,
+             "winRate": round(0.45 + (n % 10) / 100, 4), "pickRate": round(0.01 + (n % 7) / 100, 4),
+             "blueWinRate": 0.5, "redWinRate": 0.5, "stageAgnostic": False, "availableStages": [1, 2, 3, 4]}
+            for n, rid in enumerate(AUGMENTS)]
+    stages = {str(s): [{k: v for k, v in r.items() if k not in ("stageAgnostic", "availableStages")}
+                       | {"sampleCount": r["sampleCount"] // 4} for r in rows] for s in range(1, 5)}
+    return {"all": rows, "stages": stages}
 
 
 def champion_rankings() -> dict:
@@ -233,8 +238,8 @@ class Normalize(unittest.TestCase):
 
     def test_unknown_augment_is_reported_not_invented(self):
         def add_unknown(glob, index, details):
-            glob["rows"].append({"id": 999_999, "rank": 999, "tier": "C", "sampleCount": 5, "winRate": 0.5,
-                                 "pickRate": 0.01})
+            glob["all"].append({"id": 999_999, "rank": 999, "tier": "C", "sampleCount": 5, "winRate": 0.5,
+                                "pickRate": 0.01})
         batch, report = self.batch(add_unknown)
         self.assertIn("999999", report["augmentsNotInCatalog"])
         self.assertNotIn("999999", {g.source_id for g in batch.global_augments})
@@ -246,6 +251,13 @@ class Normalize(unittest.TestCase):
         bad = replace(batch, champions=(replace(champ, augments=(bad_row,) + champ.augments[1:]),) + batch.champions[1:])
         with self.assertRaises(BatchValidationError):
             validate_normalized_batch(bad, ARAMKIT_CONTRACT, now=NOW)
+
+    def test_augment_rankings_without_an_all_list_fails_closed(self):
+        # the synthetic layout the lane was first built on; the real file never had it
+        def rows_layout(glob, index, details):
+            glob["rows"] = glob.pop("all")
+        with self.assertRaisesRegex(BatchValidationError, "no `all` list"):
+            self.batch(rows_layout)
 
     def test_file_for_another_champion_fails_closed(self):
         def swap(glob, index, details):
