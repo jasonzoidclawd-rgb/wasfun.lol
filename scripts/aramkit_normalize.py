@@ -25,9 +25,11 @@ from datetime import datetime
 from pathlib import Path
 
 from aramgg_adapter_contract import (
+    PROFILE_UNITS,
     BatchValidationError,
     NormalizedAramggBatch,
     NormalizedAugmentStage,
+    NormalizedBracket,
     NormalizedChampion,
     NormalizedChampionAugment,
     NormalizedGlobalAugment,
@@ -47,6 +49,16 @@ TIER_ORDER = ("S", "A", "B", "C", "D")
 DATA_PATH_RE = re.compile(r"data/(\d{2}\.\d{1,2})-(\d{8})-([0-9a-f]{6,64})")
 # a release with more than this share of champions missing their file is broken, not thin
 MAX_MISSING_DETAIL_SHARE = 0.05
+# champion.stats fields ARAMKit publishes as 0..1 fractions (damageShare 0.2096 seen 2026-10-13)
+FRACTION_PROFILE_FIELDS = ("damageShare", "killParticipation")
+
+
+def split_brackets(payload: object) -> tuple[object, object]:
+    """The client returns {"all": ..., "high": ...} for the champion list and
+    each champion file; a payload without that envelope is the main bracket."""
+    if isinstance(payload, dict) and set(payload) == {"all", "high"}:
+        return payload["all"], payload["high"]
+    return payload, None
 
 
 # ── the release ────────────────────────────────────────────────────────────
@@ -136,6 +148,64 @@ def _rank(value: object, where: str) -> int | None:
     return count
 
 
+def _available_stages(value: object, where: str) -> tuple[int, ...]:
+    if value is None:
+        return ()
+    if not isinstance(value, list) or any(isinstance(v, bool) or not isinstance(v, int) for v in value):
+        raise BatchValidationError(f"{where}: availableStages {value!r} is not a list of pick numbers")
+    return tuple(sorted(set(value)))
+
+
+def _bracket(row: dict | None, where: str, games_all: int | None, unknown_tiers: list) -> NormalizedBracket | None:
+    """A high-bracket row as a NormalizedBracket; None when absent or without an outcome."""
+    if row is None:
+        return None
+    win = to_pct(row.get("winRate"), SCALE, f"{where} winRate")
+    games = to_count(row.get("sampleCount"), f"{where} sampleCount")
+    if win is None or not games:
+        return None
+    return NormalizedBracket(win_rate_pct=win, pick_rate_pct=to_pct(row.get("pickRate"), SCALE, f"{where} pickRate"),
+                             games=games, source_tier=_tier(row.get("tier"), where, unknown_tiers))
+
+
+def _high_augment_rows(cid: str, payload: object, found: dict) -> dict[str, dict]:
+    if payload is None:
+        return {}
+    augments = payload.get("augments") if isinstance(payload, dict) else None
+    rows = augments.get("all") if isinstance(augments, dict) else None
+    if not isinstance(rows, list):
+        raise BatchValidationError(f"champion-details/{cid} (high): augments.all is not a list")
+    out: dict[str, dict] = {}
+    for row in rows:
+        if not isinstance(row, dict):
+            raise BatchValidationError(f"champion-details/{cid} (high): augment row is not an object")
+        out[source_id(row.get("id"), f"champion-details/{cid} (high) augment id")] = row
+    return out
+
+
+def _profile(cid: str, payload: object, found: dict) -> tuple[tuple[str, float], ...]:
+    """champion.stats → (name, value) in PROFILE_UNITS names; fractions become percentages.
+    Fields we do not know (or that are not plain numbers) are listed in the report, never guessed."""
+    champion = payload.get("champion") if isinstance(payload, dict) else None
+    stats = champion.get("stats") if isinstance(champion, dict) else None
+    if not isinstance(stats, dict):
+        return ()
+    out: list[tuple[str, float]] = []
+    for name, value in stats.items():
+        if name in ("sampleCount", "winRate", "pickRate", "blueWinRate", "redWinRate"):
+            continue  # carried by the ranking row
+        if name not in PROFILE_UNITS or isinstance(value, bool) or not isinstance(value, (int, float)):
+            found["profileFieldsNotRecognised"].append([cid, name])
+            continue
+        if name in FRACTION_PROFILE_FIELDS:
+            if not 0 <= value <= 1:
+                found["profileFieldsNotRecognised"].append([cid, name])
+                continue
+            value = round(value * 100, 2)
+        out.append((name, float(value)))
+    return tuple(out)
+
+
 class AramkitNormalizer:
     """Maps ARAMKit's files. See the module docstring."""
 
@@ -153,7 +223,7 @@ class AramkitNormalizer:
     def check_lists(self, version: object, global_payload: object, index_payload: object) -> None:
         release(version)
         _rows(global_payload, "augment-rankings.json")
-        self._champion_rows(index_payload)
+        self._champion_rows(split_brackets(index_payload)[0])
 
     # ── champion-rankings.json ─────────────────────────────────────────────
     @staticmethod
@@ -168,9 +238,15 @@ class AramkitNormalizer:
             rows[cid] = row
         return rows
 
+    def _high_champion_rows(self, index_high: object, missing: list) -> dict[str, dict]:
+        if index_high is None:
+            missing.append("champion-rankings.json (high)")
+            return {}
+        return self._champion_rows(index_high)
+
     def champion_ids(self, index_payload: object) -> list[str]:
         """Champions with a published win rate over games: one file each."""
-        rows = self._champion_rows(index_payload)
+        rows = self._champion_rows(split_brackets(index_payload)[0])
         return [cid for cid, row in rows.items() if row.get("winRate") is not None and row.get("sampleCount")]
 
     # ── augment-rankings.json ──────────────────────────────────────────────
@@ -196,13 +272,14 @@ class AramkitNormalizer:
             if win is None or pick is None:
                 not_published.append(aid)
                 continue
-            _tier(row.get("tier"), f"augment {aid}", unknown_tiers)
             out.append(NormalizedGlobalAugment(
                 source_id=aid, source_name=card["name"], rarity=card["rarity"],  # type: ignore[arg-type]
                 # every listed augment was played on this release
                 availability="live", win_rate_pct=win, pick_rate_pct=pick,
                 games=to_count(row.get("sampleCount"), f"{where} sampleCount"),
                 source_key=card["augmentId"],
+                source_rank=_rank(row.get("rank"), f"{where} rank"),
+                source_tier=_tier(row.get("tier"), f"augment {aid}", unknown_tiers),
             ))
         # a card only our catalog lacks (a new augment before CDragon names it) still has a rarity
         # for the champion rows if ARAMKit is the only source; leave it out and say so
@@ -245,10 +322,11 @@ class AramkitNormalizer:
         return by_augment
 
     def _champion_augments(self, cid: str, payload: object, rarity_of: dict[str, str], found: dict,
-                           unknown_tiers: list) -> tuple[NormalizedChampionAugment, ...]:
+                           unknown_tiers: list, high_payload: object = None) -> tuple[NormalizedChampionAugment, ...]:
         if payload is None:  # ARAMKit answered 404 for this champion's file
             found["perChampionFileMissing"].append(cid)
             return ()
+        high_rows = _high_augment_rows(cid, high_payload, found)
         if not isinstance(payload, dict) or not isinstance(payload.get("augments"), dict):
             raise BatchValidationError(f"champion-details/{cid}: no augments object")
         champion = payload.get("champion")
@@ -285,6 +363,10 @@ class AramkitNormalizer:
                 source_rank=_rank(row.get("rank"), f"{where} rank"),
                 source_tier=_tier(row.get("tier"), where, unknown_tiers),
                 stages=tuple(sorted(stages.get(aid, ()), key=lambda s: s.stage)),
+                blue_win_rate_pct=to_pct(row.get("blueWinRate"), SCALE, f"{where} blueWinRate"),
+                red_win_rate_pct=to_pct(row.get("redWinRate"), SCALE, f"{where} redWinRate"),
+                available_stages=_available_stages(row.get("availableStages"), where),
+                high=_bracket(high_rows.get(aid), f"champion-details/{cid} high augment {aid}", games, unknown_tiers),
             ))
         orphans = sorted(set(stages) - seen, key=_id_order)
         if orphans:
@@ -299,25 +381,38 @@ class AramkitNormalizer:
         rel = release(version)
         unknown_tiers: list = []
         glob, rarity_of = self._global_augments(global_augments, unknown_tiers)
-        champion_rows = self._champion_rows(index)
-        wanted = self.champion_ids(index)
+        index_all, index_high = split_brackets(index)
+        champion_rows = self._champion_rows(index_all)
+        high_rows = self._high_champion_rows(index_high, found_high := [])
+        wanted = self.champion_ids(index_all)
         if sorted(details) != sorted(wanted):
             raise BatchValidationError(
                 f"per-champion files for {len(details)} champions, the ranking lists {len(wanted)}")
         found: dict[str, list] = {"perChampionFileMissing": [], "championAugmentsNotInCatalog": [],
                                   "championAugmentOutcomesNotPublished": [], "stageRowsWithoutOutcome": [],
-                                  "stageRowsWithoutAllStagesRow": []}
+                                  "stageRowsWithoutAllStagesRow": [], "highBracketFileMissing": [],
+                                  "profileFieldsNotRecognised": [], "highBracketListMissing": found_high}
         champions: list[NormalizedChampion] = []
         for cid in wanted:
             row = champion_rows[cid]
             where = f"champion-rankings.json champion {cid}"
+            detail, detail_high = split_brackets(details[cid])
+            if detail is not None and detail_high is None and index_high is not None:
+                found["highBracketFileMissing"].append(cid)
+            games = to_count(row.get("sampleCount"), f"{where} sampleCount")
             champions.append(NormalizedChampion(
                 source_champion_id=cid,
                 win_rate_pct=to_pct(row.get("winRate"), SCALE, f"{where} winRate"),  # type: ignore[arg-type]
                 pick_rate_pct=to_pct(row.get("pickRate"), SCALE, f"{where} pickRate"),
-                games=to_count(row.get("sampleCount"), f"{where} sampleCount"),
-                augments=self._champion_augments(cid, details[cid], rarity_of, found, unknown_tiers),
+                games=games,
+                augments=self._champion_augments(cid, detail, rarity_of, found, unknown_tiers, detail_high),
                 source_tier=_tier(row.get("tier"), where, unknown_tiers),
+                source_rank=_rank(row.get("rank"), f"{where} rank"),
+                blue_win_rate_pct=to_pct(row.get("blueWinRate"), SCALE, f"{where} blueWinRate"),
+                red_win_rate_pct=to_pct(row.get("redWinRate"), SCALE, f"{where} redWinRate"),
+                profile=_profile(cid, detail, found),
+                high=_bracket(high_rows.get(cid), f"champion-rankings.json (high) champion {cid}", games,
+                              unknown_tiers),
             ))
         if len(found["perChampionFileMissing"]) > MAX_MISSING_DETAIL_SHARE * max(1, len(wanted)):
             raise BatchValidationError(

@@ -17,6 +17,11 @@ Failure policy (the lane promotes nothing when any request ultimately fails):
 
 Requests are sequential and paced (one a second by default) with an
 identifying User-Agent. Redirects are refused.
+
+Brackets: every file exists under stats/all/ and under stats/high/ (ARAMKit's
+high-rank bracket). The champion list and each champion file are read from
+both and returned as {"all": ..., "high": ...}; a high-bracket file that is
+missing (404) is None, never an error, since the bracket only adds columns.
 """
 
 from __future__ import annotations
@@ -29,7 +34,7 @@ from urllib.error import HTTPError, URLError
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from aramgg_client import HttpStatusError, MalformedResponse, TransportError, USER_AGENT
-from aramkit_contract import BRACKET, DATA_HOST, SITE_URL
+from aramkit_contract import BRACKET, DATA_HOST, HIGH_BRACKET, SITE_URL
 from aramkit_normalize import data_paths_from_page, newest_data_path
 
 
@@ -60,6 +65,7 @@ class AramkitHttpClient:
         max_attempts: int = 3,
         min_interval: float = 1.0,
         bracket: str = BRACKET,
+        high_bracket: str | None = HIGH_BRACKET,
     ) -> None:
         self._opener = opener
         self._sleep = sleep
@@ -69,6 +75,7 @@ class AramkitHttpClient:
         self._min_interval = min_interval
         self._last_request: float | None = None
         self._bracket = bracket
+        self._high_bracket = high_bracket
         self.data_path: str | None = None
         self.requests_made = 0
         # the ARAMGG lane reports these; keyless files cost nothing
@@ -92,18 +99,30 @@ class AramkitHttpClient:
         return self._get(self._stats_url("augment-rankings.json"))
 
     def fetch_champion_index_payload(self) -> object:
-        return self._get(self._stats_url("champion-rankings.json"))
+        return self._both("champion-rankings.json")
 
     def fetch_champion_detail_payload(self, source_champion_id: str) -> object:
         if not str(source_champion_id).isdigit():
             raise ValueError(f"champion id {source_champion_id!r} is not a Riot numeric key")
-        return self._get(self._stats_url(f"champion-details/{source_champion_id}.json"))
+        return self._both(f"champion-details/{source_champion_id}.json")
+
+    def _both(self, file: str) -> dict:
+        """The file in the main bracket (a 404 there propagates) and in the high bracket (a 404 there is None)."""
+        main = self._get(self._stats_url(file))
+        high = None
+        if self._high_bracket:
+            try:
+                high = self._get(self._stats_url(file, self._high_bracket))
+            except HttpStatusError as exc:
+                if exc.status != 404:
+                    raise
+        return {"all": main, "high": high}
 
     # ── transport ──────────────────────────────────────────────────────────
-    def _stats_url(self, file: str) -> str:
+    def _stats_url(self, file: str, bracket: str | None = None) -> str:
         if self.data_path is None:
             raise RuntimeError("fetch_version_payload must run first: no dataPath")
-        return f"{DATA_HOST}/{self.data_path}/stats/{self._bracket}/{file}"
+        return f"{DATA_HOST}/{self.data_path}/stats/{bracket or self._bracket}/{file}"
 
     def _pace(self) -> None:
         if self._last_request is not None:

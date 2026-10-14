@@ -25,6 +25,7 @@ DATA_HOST = "https://data.aramkit.com"
 TERMS = "https://aramkit.com/en-US/terms"
 # the "all brackets" population; "high" is ARAMKit's high bracket (a fixed 25% of matches)
 BRACKET = "all"
+HIGH_BRACKET = "high"
 NOT_DEFINED = "denominator not defined by ARAMKit"
 
 ARAMKIT_CONTRACT = AramggApiContract(

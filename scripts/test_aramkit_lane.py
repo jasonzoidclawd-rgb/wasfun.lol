@@ -65,8 +65,24 @@ def champion_detail(cid: str, i: int) -> dict:
         for s in range(1, 5):
             stages[str(s)].append({"id": int(rid), "sampleCount": games // 4, "pickRate": 0.08,
                                    "winRate": round(0.42 + (s + j) % 8 / 100, 4)})
-    return {"champion": {"id": int(cid), "rank": i + 1, "tier": "A"}, "summoners": [], "skills": [],
+    stats = {"sampleCount": 40_000 + i, "winRate": 0.5, "pickRate": 0.05, "kda": 2.8, "damageToChampions": 42934,
+             "damageShare": 0.2096, "gameDuration": 1044, "aFieldWeDoNotKnow": 7}
+    return {"champion": {"id": int(cid), "rank": i + 1, "tier": "A", "stats": stats}, "summoners": [], "skills": [],
             "augments": {"all": rows, "stages": stages}, "augmentCombinations": [], "items": [], "builds": []}
+
+
+def quarter(doc):
+    """A high-bracket copy: every sampleCount a quarter, every win rate a point higher."""
+    if isinstance(doc, list):
+        return [quarter(v) for v in doc]
+    if not isinstance(doc, dict):
+        return doc
+    out = {k: quarter(v) for k, v in doc.items()}
+    if isinstance(out.get("sampleCount"), int):
+        out["sampleCount"] //= 4
+    if isinstance(out.get("winRate"), float):
+        out["winRate"] = round(out["winRate"] + 0.01, 4)
+    return out
 
 
 class FakeSite:
@@ -81,6 +97,11 @@ class FakeSite:
         self.files[f"{base}/champion-rankings.json"] = json.dumps(champion_rankings()).encode()
         for i, c in enumerate(ROSTER):
             self.files[f"{base}/champion-details/{c['id']}.json"] = json.dumps(champion_detail(str(c["id"]), i)).encode()
+        # the high bracket: the same files over a quarter of the games
+        high = f"{DATA_HOST}/{NEW_PATH}/stats/high"
+        for name, url in list(self.files.items()):
+            if name.startswith(base) and "augment-rankings" not in name:
+                self.files[high + name[len(base):]] = json.dumps(quarter(json.loads(url))).encode()
 
     def detail_url(self, cid) -> str:
         return f"{DATA_HOST}/{NEW_PATH}/stats/all/champion-details/{cid}.json"
@@ -120,8 +141,8 @@ class Client(unittest.TestCase):
         site, clock, slept = FakeSite(), [100.0], []
         client = AramkitHttpClient(opener=site.open, sleep=slept.append, monotonic=lambda: clock[0])
         client.fetch_version_payload()
-        client.fetch_champion_index_payload()
-        self.assertEqual(slept, [1.0])
+        client.fetch_champion_index_payload()  # stats/all, then stats/high
+        self.assertEqual(slept, [1.0, 1.0])
 
     def test_access_denied_is_not_retried(self):
         site = FakeSite()
@@ -173,6 +194,41 @@ class Normalize(unittest.TestCase):
         self.assertEqual([s.stage for s in row.stages], [1, 2, 3, 4])
         self.assertGreater(row.win_rate_pct, 1)
         validate_normalized_batch(batch, ARAMKIT_CONTRACT, now=NOW)
+
+    def test_profile_sides_and_high_bracket_ride_along(self):
+        batch, report = self.batch()
+        champ = batch.champions[0]
+        profile = dict(champ.profile)
+        self.assertEqual(profile["damageShare"], 20.96)
+        self.assertEqual(profile["kda"], 2.8)
+        self.assertNotIn("winRate", profile)
+        self.assertIn([champ.source_champion_id, "aFieldWeDoNotKnow"], report["profileFieldsNotRecognised"])
+        self.assertEqual((champ.blue_win_rate_pct, champ.red_win_rate_pct, champ.source_rank), (50.0, 50.0, 1))
+        self.assertEqual(champ.high.games, champ.games // 4)
+        row = champ.augments[0]
+        self.assertEqual(row.available_stages, (1, 2, 3, 4))
+        self.assertEqual(row.high.games, row.games // 4)
+        self.assertAlmostEqual(row.high.win_rate_pct, row.win_rate_pct + 1, places=6)
+        self.assertTrue(all(g.source_rank and g.source_tier for g in batch.global_augments))
+        validate_normalized_batch(batch, ARAMKIT_CONTRACT, now=NOW)
+
+    def test_missing_high_bracket_is_reported_not_fatal(self):
+        def drop_high(glob, index, details):
+            index["high"] = None
+            for cid in details:
+                details[cid]["high"] = None
+        batch, report = self.batch(drop_high)
+        self.assertIsNone(batch.champions[0].high)
+        self.assertIsNone(batch.champions[0].augments[0].high)
+        self.assertEqual(report["highBracketListMissing"], ["champion-rankings.json (high)"])
+
+    def test_high_bracket_with_more_games_than_all_fails(self):
+        batch, _ = self.batch()
+        champ = batch.champions[0]
+        bad = replace(batch, champions=(replace(champ, high=replace(champ.high, games=champ.games + 1)),)
+                      + batch.champions[1:])
+        with self.assertRaises(BatchValidationError):
+            validate_normalized_batch(bad, ARAMKIT_CONTRACT, now=NOW)
 
     def test_unknown_augment_is_reported_not_invented(self):
         def add_unknown(glob, index, details):
@@ -227,6 +283,15 @@ class Lane(unittest.TestCase):
         self.assertEqual(summary["champions"], len(ROSTER))
         row = next(iter(build["champions"].values()))["augments"][0]
         self.assertEqual(sorted(row["stages"]), ["1", "2", "3", "4"])
+        self.assertEqual(row["availableStages"], [1, 2, 3, 4])
+        self.assertEqual(row["sideWinRate"], {"blue": 50.0, "red": 50.0})
+        self.assertEqual(row["high"]["games"], row["games"] // 4)
+        champ = next(iter(build["champions"].values()))
+        self.assertEqual(champ["profile"]["damageShare"], 20.96)
+        self.assertEqual(build["profileUnits"]["damageShare"], "percent")
+        self.assertEqual(champ["high"]["games"], champ["games"] // 4)
+        self.assertIn("sourceRank", champ)
+        self.assertTrue(all("sourceRank" in r and "sourceTier" in r for r in stats["rows"]))
         self.assertTrue(all(r["identity"] == "key" for r in stats["rows"]))
         self.assertEqual(lane.validate_stats_feeds.validate(self.dir).errors, [])
 

@@ -183,6 +183,9 @@ class NormalizedGlobalAugment:
     win_rate_population: str | None = None
     # the provider's minimum games for that other population's win rate, when it states one
     win_rate_min_games: int | None = None
+    # the provider's own overall rank (1 = first) and tier (1 = strongest) for the augment
+    source_rank: int | None = None
+    source_tier: int | None = None
 
 
 @dataclass(frozen=True)
@@ -195,6 +198,27 @@ class NormalizedAugmentStage:
     # the augment's share of this champion's picks at this stage (sums to ~100 per stage)
     pick_rate_pct: float | None
     games: int
+
+
+@dataclass(frozen=True)
+class NormalizedBracket:
+    """The same measurement in a provider's narrower population (ARAMKit's
+    "high ranks" bracket): rates and games only, never mixed into the main row."""
+
+    win_rate_pct: float
+    pick_rate_pct: float | None
+    games: int
+    source_tier: int | None = None
+
+
+# profile fields a provider may publish per champion, and the unit each is stored in
+PROFILE_UNITS: dict[str, str] = {
+    "kda": "ratio", "kills": "per game", "deaths": "per game", "assists": "per game", "damageToChampions": "per game", "damageTaken": "per game",
+    "damageSelfMitigated": "per game", "damageDealtToTurrets": "per game", "healsOnTeammates": "per game",
+    "damageShieldedOnTeammates": "per game", "timeCcingOthers": "seconds per game", "goldEarned": "per game",
+    "cs": "per game", "killParticipation": "percent", "damageShare": "percent", "gameDuration": "seconds",
+    "multikills": "per game", "damageGoldEfficiency": "damage per gold",
+}
 
 
 @dataclass(frozen=True)
@@ -214,6 +238,12 @@ class NormalizedChampionAugment:
     population: str | None = None
     # per augment pick, when the provider splits the pair by pick order
     stages: tuple[NormalizedAugmentStage, ...] = ()
+    # the pair's win rate on each map side, when the provider splits by side
+    blue_win_rate_pct: float | None = None
+    red_win_rate_pct: float | None = None
+    # the picks at which the augment can be offered, as the provider states them
+    available_stages: tuple[int, ...] = ()
+    high: NormalizedBracket | None = None
 
 
 @dataclass(frozen=True)
@@ -228,6 +258,12 @@ class NormalizedChampion:
     population: str | None = None
     # the provider's own tier (1 = strongest) for the champion, when it gives one
     source_tier: int | None = None
+    source_rank: int | None = None
+    blue_win_rate_pct: float | None = None
+    red_win_rate_pct: float | None = None
+    # (name, value) in PROFILE_UNITS names and units
+    profile: tuple[tuple[str, float], ...] = ()
+    high: NormalizedBracket | None = None
 
 
 @dataclass(frozen=True)
@@ -526,6 +562,43 @@ def _validate_wins(wins: int | None, games: int | None, rate_pct: float | None, 
 MAX_AUGMENT_STAGE = 5
 
 
+def _positive_int_or_none(value: object, where: str) -> None:
+    if value is not None and (isinstance(value, bool) or not isinstance(value, int) or value < 1):
+        raise BatchValidationError(f"{where}: {value!r} is not a positive integer")
+
+
+def _validate_extras(obj: object, games: int | None, where: str) -> None:
+    """Side win rates, the narrower-bracket copy, available picks and the
+    champion profile: optional, but well-formed when present."""
+    for label in ("blue_win_rate_pct", "red_win_rate_pct"):
+        value = getattr(obj, label, None)
+        if value is not None:
+            _validate_pct(value, f"{where} {label}")
+    high = getattr(obj, "high", None)
+    if high is not None:
+        _validate_pct(high.win_rate_pct, f"{where} high win_rate_pct")
+        if high.pick_rate_pct is not None:
+            _validate_pct(high.pick_rate_pct, f"{where} high pick_rate_pct")
+        if isinstance(high.games, bool) or not isinstance(high.games, int) or high.games <= 0:
+            raise BatchValidationError(f"{where} high: games must be a positive integer")
+        if games is not None and high.games > games:
+            raise BatchValidationError(f"{where} high: more games than the whole population")
+        _positive_int_or_none(high.source_tier, f"{where} high source_tier")
+    stages = getattr(obj, "available_stages", ())
+    if any(isinstance(s, bool) or not isinstance(s, int) or not 1 <= s <= MAX_AUGMENT_STAGE for s in stages) \
+            or len(set(stages)) != len(stages):
+        raise BatchValidationError(f"{where}: available_stages {stages!r} are not distinct picks 1..{MAX_AUGMENT_STAGE}")
+    seen: set[str] = set()
+    for name, value in getattr(obj, "profile", ()):
+        if name not in PROFILE_UNITS or name in seen:
+            raise BatchValidationError(f"{where}: profile field {name!r} is unknown or repeated")
+        seen.add(name)
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value < 0:
+            raise BatchValidationError(f"{where}: profile {name} {value!r} is not a non-negative number")
+        if PROFILE_UNITS[name] == "percent":
+            _validate_pct(value, f"{where} profile {name}")
+
+
 def _validate_stages(stages: object, games: int | None, where: str) -> None:
     """Per-pick rows: distinct stages 1..MAX_AUGMENT_STAGE, real rates, positive
     games, and never more games at one pick than the pair played in all."""
@@ -611,6 +684,8 @@ def validate_normalized_batch(
         _validate_count(champion.games, f"{where} games")
         if champion.games == 0:
             raise BatchValidationError(f"{where}: a rate over zero games")
+        _positive_int_or_none(champion.source_rank, f"{where} source_rank")
+        _validate_extras(champion, champion.games, where)
         # A champion may have no augment rows yet (a new release); how many may
         # be empty is a coverage question for validate_stats_feeds.py.
         if not isinstance(champion.augments, tuple):
@@ -647,6 +722,7 @@ def validate_normalized_batch(
             if row.games is not None and champion.games is not None and row.games > champion.games:
                 raise BatchValidationError(f"{row_where}: more games than the champion played")
             _validate_stages(row.stages, row.games, row_where)
+            _validate_extras(row, row.games, row_where)
 
             if row.win_rate_semantics == "champion-specific":
                 # validate_contract_for_ingest above guarantees the games semantics are confirmed

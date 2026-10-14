@@ -90,7 +90,8 @@ so a checked-in snapshot only drifts.
   (owner decision 2026-09-27) via `src/lib/augments/broadcast-stats.ts`,
   never in `public/data/`; synergy stays member-gated. A champion's own
   augment win rates by pick (`augments[].stages`) are public on champion pages
-  (owner decision 2026-10-13, `src/lib/augments/pick-stages.ts`).
+  (owner decision 2026-10-13, `src/lib/augments/pick-stages.ts`); so are its full
+  augment table and the provider's champion profile (`src/lib/champions/champion-stats-detail.ts`).
 - Localization is data architecture: language-agnostic slugs/ids, per-locale
   display fields resolved through `src/lib/i18n/localized-name.ts`. Raw
   `.name`/`.description` renders and hardcoded `en_US` in shared paths are

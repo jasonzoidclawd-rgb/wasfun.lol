@@ -44,6 +44,10 @@ import { loadAugmentStats } from "@/lib/augments/broadcast-stats";
 import { loadPickStages } from "@/lib/augments/pick-stages";
 import { ChampionPickStages, type PickStageAugment } from "@/components/champions/ChampionPickStages";
 import { getStatsProvider } from "@/lib/data/stats-provider";
+import { loadChampionStatsDetail } from "@/lib/champions/champion-stats-detail";
+import { ChampionPerformance } from "@/components/champions/ChampionPerformance";
+import { ChampionAugmentTable, type AugmentTableMeta } from "@/components/champions/ChampionAugmentTable";
+import { PICK_MIN_GAMES } from "@/lib/augments/pick-stages";
 import { FollowButton } from "@/components/member/FollowButton";
 import { languageAlternates, localizedUrl } from "@/lib/site";
 import { Link } from "@/i18n/navigation";
@@ -358,6 +362,12 @@ export default async function ChampionPage({
       a.augmentId ? [[a.augmentId, { slug: a.slug, name: localizedName(a, locale), icon: a.icon, rarity: a.rarity }] as const] : [],
     ),
   );
+  // Everything else the provider publishes for this champion (public, same decision).
+  const statsDetail = loadChampionStatsDetail(slug);
+  const tableAugmentIds = new Set(statsDetail.augments?.rows.map((r) => r.augmentId) ?? []);
+  const tableAugments: AugmentTableMeta[] = [...pickStageAugments.entries()]
+    .filter(([id]) => tableAugmentIds.has(id))
+    .map(([augmentId, a]) => ({ augmentId, slug: a.slug, name: a.name, icon: a.icon ?? null, rarity: a.rarity }));
   const topAugments = scoredAugments.slice(0, 20);
 
   // Pre-compute translated pill labels
@@ -511,11 +521,31 @@ export default async function ChampionPage({
         statsOn={!!augmentStats}
       />
 
+      {statsDetail.performance && (
+        <ChampionPerformance
+          championName={champName}
+          performance={statsDetail.performance}
+          source={getStatsProvider().name}
+          locale={locale}
+        />
+      )}
+
       {pickStages.available && (
         <ChampionPickStages
           championName={champName}
           picks={pickStages.picks}
           augments={pickStageAugments}
+          source={getStatsProvider().name}
+        />
+      )}
+
+      {statsDetail.augments && (
+        <ChampionAugmentTable
+          championName={champName}
+          championWr={statsDetail.augments.championWr}
+          rows={statsDetail.augments.rows}
+          augments={tableAugments}
+          minGames={PICK_MIN_GAMES}
           source={getStatsProvider().name}
         />
       )}

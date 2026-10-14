@@ -89,3 +89,17 @@ removes every augment statistic.
 Champion pages show the per-pick rows to everyone ("Best augments by pick",
 owner decision 2026-10-13 "Everyone"): the champion's own win rate and games
 at each pick, top five per pick among rows with at least 400 games there.
+
+The same decision covers the rest of each champion file, shown on champion
+pages (`src/lib/champions/champion-stats-detail.ts`): "How {champion} plays"
+(games, rank, blue/red side win rate, the high-rank bracket, and the
+per-game averages in `champion.stats`, each placed among every champion) and
+"Every augment on {champion}" (the champion's own win rate, lift over its
+own win rate, pick rate, games, ARAMKit's tier for the champion, the picks
+the augment can be offered at, the high-rank win rate; filter by pick and
+rarity). The high bracket (`stats/high/`) is read alongside `stats/all/`
+(one extra request per file; a missing high file is reported, never fatal)
+and kept in separate `high` objects, never mixed into the main rows.
+`champion.stats` field names not in `PROFILE_UNITS` are reported
+(`profileFieldsNotRecognised`), not guessed. Not yet read: builds, items,
+skills, summoners, augmentCombinations (their shapes were not recorded).
