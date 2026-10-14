@@ -3,9 +3,9 @@
   "entity_type": "champion",
   "branch": "pbe",
   "lane": "preview",
-  "source_version": "16.21.8277638+branch.main.content.beta",
-  "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-  "observed_at": "2026-10-14T16:17:26.858563Z",
+  "source_version": "16.21.8282428+branch.main.content.beta",
+  "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+  "observed_at": "2026-10-14T21:10:24.927480Z",
   "source_url": "",
   "entities": [
     {
@@ -6797,7 +6797,7 @@
           "healthRegen": 1.600000023841858,
           "healthRegenPerLevel": 0.12999999523162842,
           "magicResistance": 30.0,
-          "moveSpeed": 335.0
+          "moveSpeed": 330.0
         }
       },
       "id": "112",
@@ -21060,12 +21060,12 @@
             },
             "cooldown": "@Cooldown@s %i:cooldown%",
             "cooldown_coefficients": [
-              6.0,
-              6.0,
-              6.0,
-              6.0,
-              6.0,
-              6.0
+              7.0,
+              7.0,
+              7.0,
+              7.0,
+              7.0,
+              7.0
             ],
             "cost": "@Cost@ @AbilityResourceName@",
             "cost_coefficients": [
@@ -71286,22 +71286,22 @@
                 0.0
               ],
               "Effect1Amount": [
-                0.0,
-                0.0,
-                0.0,
-                0.0,
-                0.0,
-                0.0,
-                0.0
+                50.0,
+                70.0,
+                90.0,
+                110.0,
+                130.0,
+                150.0,
+                170.0
               ],
               "Effect2Amount": [
-                0.0,
-                0.0,
-                0.0,
-                0.0,
-                0.0,
-                0.0,
-                0.0
+                150.0,
+                227.5,
+                292.5,
+                357.5,
+                422.5,
+                487.5,
+                555.0
               ],
               "Effect3Amount": [
                 0.0,
@@ -76746,12 +76746,12 @@
             ],
             "cost": "@Cost@ Mana and <font color='#CC3300'>@HealthCost*100@% Current Health</font> Per Second",
             "cost_coefficients": [
-              50.0,
-              55.0,
               60.0,
               65.0,
               70.0,
-              75.0
+              75.0,
+              80.0,
+              85.0
             ],
             "effect_amounts": {
               "Effect10Amount": [

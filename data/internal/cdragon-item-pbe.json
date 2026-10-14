@@ -3,9 +3,9 @@
   "entity_type": "item",
   "branch": "pbe",
   "lane": "preview",
-  "source_version": "16.21.8277638+branch.main.content.beta",
-  "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-  "observed_at": "2026-10-14T16:17:26.858563Z",
+  "source_version": "16.21.8282428+branch.main.content.beta",
+  "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+  "observed_at": "2026-10-14T21:10:24.927480Z",
   "source_url": "",
   "entities": [
     {
@@ -9453,7 +9453,7 @@
           "Tenacity"
         ],
         "cost": 2750,
-        "description": "<mainText><stats><attention> 85</attention> Ability Power<br><attention> 400</attention> Health<br><attention> 30%</attention> Tenacity</stats><br><br><passive>Relentless</passive><br>When you use an Ability, reset your auto attack timer and gain <attackSpeed>90% Attack Speed</attackSpeed> for your next 3 Attacks.<br><br>When you Attack, reduce your non-Dash and Blink Abilities Ability Cooldowns by 0.5 seconds.</mainText>"
+        "description": "<mainText><stats><attention> 85</attention> Ability Power<br><attention> 400</attention> Health<br><attention> 30%</attention> Tenacity</stats><br><br><passive>Relentless</passive><br>When you use an Ability, reset your auto attack timer and gain <attackSpeed>90% Attack Speed</attackSpeed> for your next 3 Attacks.<br><br>When you Attack, reduce your non-Dash and Blink Abilities Ability Cooldowns by 0.3 seconds.</mainText>"
       },
       "id": "447110",
       "names": {

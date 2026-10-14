@@ -2,8 +2,8 @@
   "schema_version": 1,
   "branch": "pbe",
   "lane": "preview",
-  "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-  "observed_at": "2026-10-14T16:17:26.858563Z",
+  "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+  "observed_at": "2026-10-14T21:10:24.927480Z",
   "status": "fresh",
   "events": [
     {
@@ -20,9 +20,9 @@
         "base_branch": "latest",
         "base_version": "16.20.8248524+branch.releases-16-20.content.release",
         "target_branch": "pbe",
-        "target_version": "16.21.8277638+branch.main.content.beta"
+        "target_version": "16.21.8282428+branch.main.content.beta"
       },
-      "detected_at": "2026-10-14T16:17:26.858563Z",
+      "detected_at": "2026-10-14T21:10:24.927480Z",
       "entity_type": "augment",
       "fields_changed": [],
       "is_hotfix": false,
@@ -32,12 +32,12 @@
         "en": "Arcane Axiom"
       },
       "slug": "arcane-axiom",
-      "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "last_seen_at": "2026-10-14T16:17:26.858563Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "last_seen_at": "2026-10-14T21:10:24.927480Z"
     },
     {
       "after": {
@@ -53,9 +53,9 @@
         "base_branch": "latest",
         "base_version": "16.20.8248524+branch.releases-16-20.content.release",
         "target_branch": "pbe",
-        "target_version": "16.21.8277638+branch.main.content.beta"
+        "target_version": "16.21.8282428+branch.main.content.beta"
       },
-      "detected_at": "2026-10-14T16:17:26.858563Z",
+      "detected_at": "2026-10-14T21:10:24.927480Z",
       "entity_type": "augment",
       "fields_changed": [],
       "is_hotfix": false,
@@ -65,12 +65,12 @@
         "en": "Armored Impact"
       },
       "slug": "armored-impact",
-      "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "last_seen_at": "2026-10-14T16:17:26.858563Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "last_seen_at": "2026-10-14T21:10:24.927480Z"
     },
     {
       "after": {
@@ -86,9 +86,9 @@
         "base_branch": "latest",
         "base_version": "16.20.8248524+branch.releases-16-20.content.release",
         "target_branch": "pbe",
-        "target_version": "16.21.8277638+branch.main.content.beta"
+        "target_version": "16.21.8282428+branch.main.content.beta"
       },
-      "detected_at": "2026-10-14T16:17:26.858563Z",
+      "detected_at": "2026-10-14T21:10:24.927480Z",
       "entity_type": "augment",
       "fields_changed": [],
       "is_hotfix": false,
@@ -98,12 +98,12 @@
         "en": "BEES!!!"
       },
       "slug": "b-e-e-s",
-      "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "last_seen_at": "2026-10-14T16:17:26.858563Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "last_seen_at": "2026-10-14T21:10:24.927480Z"
     },
     {
       "after": {
@@ -119,9 +119,9 @@
         "base_branch": "latest",
         "base_version": "16.20.8248524+branch.releases-16-20.content.release",
         "target_branch": "pbe",
-        "target_version": "16.21.8277638+branch.main.content.beta"
+        "target_version": "16.21.8282428+branch.main.content.beta"
       },
-      "detected_at": "2026-10-14T16:17:26.858563Z",
+      "detected_at": "2026-10-14T21:10:24.927480Z",
       "entity_type": "augment",
       "fields_changed": [],
       "is_hotfix": false,
@@ -131,12 +131,12 @@
         "en": "Big Shot"
       },
       "slug": "big-shot",
-      "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "last_seen_at": "2026-10-14T16:17:26.858563Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "last_seen_at": "2026-10-14T21:10:24.927480Z"
     },
     {
       "after": {
@@ -152,9 +152,9 @@
         "base_branch": "latest",
         "base_version": "16.20.8248524+branch.releases-16-20.content.release",
         "target_branch": "pbe",
-        "target_version": "16.21.8277638+branch.main.content.beta"
+        "target_version": "16.21.8282428+branch.main.content.beta"
       },
-      "detected_at": "2026-10-14T16:17:26.858563Z",
+      "detected_at": "2026-10-14T21:10:24.927480Z",
       "entity_type": "augment",
       "fields_changed": [],
       "is_hotfix": false,
@@ -164,12 +164,12 @@
         "en": "Blue Barrier"
       },
       "slug": "blue-barrier",
-      "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "last_seen_at": "2026-10-14T16:17:26.858563Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "last_seen_at": "2026-10-14T21:10:24.927480Z"
     },
     {
       "after": {
@@ -185,9 +185,9 @@
         "base_branch": "latest",
         "base_version": "16.20.8248524+branch.releases-16-20.content.release",
         "target_branch": "pbe",
-        "target_version": "16.21.8277638+branch.main.content.beta"
+        "target_version": "16.21.8282428+branch.main.content.beta"
       },
-      "detected_at": "2026-10-14T16:17:26.858563Z",
+      "detected_at": "2026-10-14T21:10:24.927480Z",
       "entity_type": "augment",
       "fields_changed": [],
       "is_hotfix": false,
@@ -197,12 +197,12 @@
         "en": "Bouncing Bees"
       },
       "slug": "bouncing-bees",
-      "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "last_seen_at": "2026-10-14T16:17:26.858563Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "last_seen_at": "2026-10-14T21:10:24.927480Z"
     },
     {
       "after": {
@@ -218,9 +218,9 @@
         "base_branch": "latest",
         "base_version": "16.20.8248524+branch.releases-16-20.content.release",
         "target_branch": "pbe",
-        "target_version": "16.21.8277638+branch.main.content.beta"
+        "target_version": "16.21.8282428+branch.main.content.beta"
       },
-      "detected_at": "2026-10-14T16:17:26.858563Z",
+      "detected_at": "2026-10-14T21:10:24.927480Z",
       "entity_type": "augment",
       "fields_changed": [],
       "is_hotfix": false,
@@ -230,12 +230,12 @@
         "en": "Brass Blast"
       },
       "slug": "brass-blast",
-      "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "last_seen_at": "2026-10-14T16:17:26.858563Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "last_seen_at": "2026-10-14T21:10:24.927480Z"
     },
     {
       "after": {
@@ -291,9 +291,9 @@
         "base_branch": "latest",
         "base_version": "16.20.8248524+branch.releases-16-20.content.release",
         "target_branch": "pbe",
-        "target_version": "16.21.8277638+branch.main.content.beta"
+        "target_version": "16.21.8282428+branch.main.content.beta"
       },
-      "detected_at": "2026-10-14T16:17:26.858563Z",
+      "detected_at": "2026-10-14T21:10:24.927480Z",
       "entity_type": "augment",
       "fields_changed": [],
       "is_hotfix": false,
@@ -303,12 +303,12 @@
         "en": "CRIMSON COBALT"
       },
       "slug": "crimson-cobalt",
-      "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "last_seen_at": "2026-10-14T16:17:26.858563Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "last_seen_at": "2026-10-14T21:10:24.927480Z"
     },
     {
       "after": {
@@ -324,9 +324,9 @@
         "base_branch": "latest",
         "base_version": "16.20.8248524+branch.releases-16-20.content.release",
         "target_branch": "pbe",
-        "target_version": "16.21.8277638+branch.main.content.beta"
+        "target_version": "16.21.8282428+branch.main.content.beta"
       },
-      "detected_at": "2026-10-14T16:17:26.858563Z",
+      "detected_at": "2026-10-14T21:10:24.927480Z",
       "entity_type": "augment",
       "fields_changed": [],
       "is_hotfix": false,
@@ -336,12 +336,12 @@
         "en": "Double Time"
       },
       "slug": "double-time",
-      "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "last_seen_at": "2026-10-14T16:17:26.858563Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "last_seen_at": "2026-10-14T21:10:24.927480Z"
     },
     {
       "after": {
@@ -397,9 +397,9 @@
         "base_branch": "latest",
         "base_version": "16.20.8248524+branch.releases-16-20.content.release",
         "target_branch": "pbe",
-        "target_version": "16.21.8277638+branch.main.content.beta"
+        "target_version": "16.21.8282428+branch.main.content.beta"
       },
-      "detected_at": "2026-10-14T16:17:26.858563Z",
+      "detected_at": "2026-10-14T21:10:24.927480Z",
       "entity_type": "augment",
       "fields_changed": [],
       "is_hotfix": false,
@@ -409,12 +409,12 @@
         "en": "Enchanting Butterflies"
       },
       "slug": "enchanting-butterflies",
-      "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "last_seen_at": "2026-10-14T16:17:26.858563Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "last_seen_at": "2026-10-14T21:10:24.927480Z"
     },
     {
       "after": {
@@ -430,9 +430,9 @@
         "base_branch": "latest",
         "base_version": "16.20.8248524+branch.releases-16-20.content.release",
         "target_branch": "pbe",
-        "target_version": "16.21.8277638+branch.main.content.beta"
+        "target_version": "16.21.8282428+branch.main.content.beta"
       },
-      "detected_at": "2026-10-14T16:17:26.858563Z",
+      "detected_at": "2026-10-14T21:10:24.927480Z",
       "entity_type": "augment",
       "fields_changed": [],
       "is_hotfix": false,
@@ -442,12 +442,12 @@
         "en": "Flow of Spirit"
       },
       "slug": "flow-of-spirit",
-      "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "last_seen_at": "2026-10-14T16:17:26.858563Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "last_seen_at": "2026-10-14T21:10:24.927480Z"
     },
     {
       "after": {
@@ -463,9 +463,9 @@
         "base_branch": "latest",
         "base_version": "16.20.8248524+branch.releases-16-20.content.release",
         "target_branch": "pbe",
-        "target_version": "16.21.8277638+branch.main.content.beta"
+        "target_version": "16.21.8282428+branch.main.content.beta"
       },
-      "detected_at": "2026-10-14T16:17:26.858563Z",
+      "detected_at": "2026-10-14T21:10:24.927480Z",
       "entity_type": "augment",
       "fields_changed": [],
       "is_hotfix": false,
@@ -475,12 +475,12 @@
         "en": "Fruitify"
       },
       "slug": "fruitify",
-      "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "last_seen_at": "2026-10-14T16:17:26.858563Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "last_seen_at": "2026-10-14T21:10:24.927480Z"
     },
     {
       "after": {
@@ -496,9 +496,9 @@
         "base_branch": "latest",
         "base_version": "16.20.8248524+branch.releases-16-20.content.release",
         "target_branch": "pbe",
-        "target_version": "16.21.8277638+branch.main.content.beta"
+        "target_version": "16.21.8282428+branch.main.content.beta"
       },
-      "detected_at": "2026-10-14T16:17:26.858563Z",
+      "detected_at": "2026-10-14T21:10:24.927480Z",
       "entity_type": "augment",
       "fields_changed": [],
       "is_hotfix": false,
@@ -508,12 +508,12 @@
         "en": "Get Jinxed"
       },
       "slug": "get-jinxed",
-      "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "last_seen_at": "2026-10-14T16:17:26.858563Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "last_seen_at": "2026-10-14T21:10:24.927480Z"
     },
     {
       "after": {
@@ -529,9 +529,9 @@
         "base_branch": "latest",
         "base_version": "16.20.8248524+branch.releases-16-20.content.release",
         "target_branch": "pbe",
-        "target_version": "16.21.8277638+branch.main.content.beta"
+        "target_version": "16.21.8282428+branch.main.content.beta"
       },
-      "detected_at": "2026-10-14T16:17:26.858563Z",
+      "detected_at": "2026-10-14T21:10:24.927480Z",
       "entity_type": "augment",
       "fields_changed": [],
       "is_hotfix": false,
@@ -541,12 +541,12 @@
         "en": "Gift of the Drowned"
       },
       "slug": "giftofthe-drowned",
-      "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "last_seen_at": "2026-10-14T16:17:26.858563Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "last_seen_at": "2026-10-14T21:10:24.927480Z"
     },
     {
       "after": {
@@ -562,9 +562,9 @@
         "base_branch": "latest",
         "base_version": "16.20.8248524+branch.releases-16-20.content.release",
         "target_branch": "pbe",
-        "target_version": "16.21.8277638+branch.main.content.beta"
+        "target_version": "16.21.8282428+branch.main.content.beta"
       },
-      "detected_at": "2026-10-14T16:17:26.858563Z",
+      "detected_at": "2026-10-14T21:10:24.927480Z",
       "entity_type": "augment",
       "fields_changed": [],
       "is_hotfix": false,
@@ -574,12 +574,12 @@
         "en": "THRASH"
       },
       "slug": "go-h_-pentakill-aug_-e",
-      "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "last_seen_at": "2026-10-14T16:17:26.858563Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "last_seen_at": "2026-10-14T21:10:24.927480Z"
     },
     {
       "after": {
@@ -595,9 +595,9 @@
         "base_branch": "latest",
         "base_version": "16.20.8248524+branch.releases-16-20.content.release",
         "target_branch": "pbe",
-        "target_version": "16.21.8277638+branch.main.content.beta"
+        "target_version": "16.21.8282428+branch.main.content.beta"
       },
-      "detected_at": "2026-10-14T16:17:26.858563Z",
+      "detected_at": "2026-10-14T21:10:24.927480Z",
       "entity_type": "augment",
       "fields_changed": [],
       "is_hotfix": false,
@@ -607,12 +607,12 @@
         "en": "HEAVY"
       },
       "slug": "go-h_-pentakill-aug_-q",
-      "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "last_seen_at": "2026-10-14T16:17:26.858563Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "last_seen_at": "2026-10-14T21:10:24.927480Z"
     },
     {
       "after": {
@@ -628,9 +628,9 @@
         "base_branch": "latest",
         "base_version": "16.20.8248524+branch.releases-16-20.content.release",
         "target_branch": "pbe",
-        "target_version": "16.21.8277638+branch.main.content.beta"
+        "target_version": "16.21.8282428+branch.main.content.beta"
       },
-      "detected_at": "2026-10-14T16:17:26.858563Z",
+      "detected_at": "2026-10-14T21:10:24.927480Z",
       "entity_type": "augment",
       "fields_changed": [],
       "is_hotfix": false,
@@ -640,12 +640,12 @@
         "en": "DOOM"
       },
       "slug": "go-h_-pentakill-aug_-r",
-      "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "last_seen_at": "2026-10-14T16:17:26.858563Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "last_seen_at": "2026-10-14T21:10:24.927480Z"
     },
     {
       "after": {
@@ -661,9 +661,9 @@
         "base_branch": "latest",
         "base_version": "16.20.8248524+branch.releases-16-20.content.release",
         "target_branch": "pbe",
-        "target_version": "16.21.8277638+branch.main.content.beta"
+        "target_version": "16.21.8282428+branch.main.content.beta"
       },
-      "detected_at": "2026-10-14T16:17:26.858563Z",
+      "detected_at": "2026-10-14T21:10:24.927480Z",
       "entity_type": "augment",
       "fields_changed": [],
       "is_hotfix": false,
@@ -673,12 +673,12 @@
         "en": "POWER"
       },
       "slug": "go-h_-pentakill-aug_-w",
-      "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "last_seen_at": "2026-10-14T16:17:26.858563Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "last_seen_at": "2026-10-14T21:10:24.927480Z"
     },
     {
       "after": {
@@ -694,9 +694,9 @@
         "base_branch": "latest",
         "base_version": "16.20.8248524+branch.releases-16-20.content.release",
         "target_branch": "pbe",
-        "target_version": "16.21.8277638+branch.main.content.beta"
+        "target_version": "16.21.8282428+branch.main.content.beta"
       },
-      "detected_at": "2026-10-14T16:17:26.858563Z",
+      "detected_at": "2026-10-14T21:10:24.927480Z",
       "entity_type": "augment",
       "fields_changed": [],
       "is_hotfix": false,
@@ -706,12 +706,12 @@
         "en": "Group Hug"
       },
       "slug": "group-hug",
-      "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "last_seen_at": "2026-10-14T16:17:26.858563Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "last_seen_at": "2026-10-14T21:10:24.927480Z"
     },
     {
       "after": {
@@ -727,9 +727,9 @@
         "base_branch": "latest",
         "base_version": "16.20.8248524+branch.releases-16-20.content.release",
         "target_branch": "pbe",
-        "target_version": "16.21.8277638+branch.main.content.beta"
+        "target_version": "16.21.8282428+branch.main.content.beta"
       },
-      "detected_at": "2026-10-14T16:17:26.858563Z",
+      "detected_at": "2026-10-14T21:10:24.927480Z",
       "entity_type": "augment",
       "fields_changed": [],
       "is_hotfix": false,
@@ -739,12 +739,12 @@
         "en": "Hands off the Talent"
       },
       "slug": "hands-off-the-talent",
-      "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "last_seen_at": "2026-10-14T16:17:26.858563Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "last_seen_at": "2026-10-14T21:10:24.927480Z"
     },
     {
       "after": {
@@ -760,9 +760,9 @@
         "base_branch": "latest",
         "base_version": "16.20.8248524+branch.releases-16-20.content.release",
         "target_branch": "pbe",
-        "target_version": "16.21.8277638+branch.main.content.beta"
+        "target_version": "16.21.8282428+branch.main.content.beta"
       },
-      "detected_at": "2026-10-14T16:17:26.858563Z",
+      "detected_at": "2026-10-14T21:10:24.927480Z",
       "entity_type": "augment",
       "fields_changed": [],
       "is_hotfix": false,
@@ -772,12 +772,12 @@
         "en": "Heavy Is The Crown"
       },
       "slug": "heavy-is-the-crown",
-      "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "last_seen_at": "2026-10-14T16:17:26.858563Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "last_seen_at": "2026-10-14T21:10:24.927480Z"
     },
     {
       "after": {},
@@ -830,9 +830,9 @@
         "base_branch": "latest",
         "base_version": "16.20.8248524+branch.releases-16-20.content.release",
         "target_branch": "pbe",
-        "target_version": "16.21.8277638+branch.main.content.beta"
+        "target_version": "16.21.8282428+branch.main.content.beta"
       },
-      "detected_at": "2026-10-14T16:17:26.858563Z",
+      "detected_at": "2026-10-14T21:10:24.927480Z",
       "entity_type": "augment",
       "fields_changed": [],
       "is_hotfix": false,
@@ -846,12 +846,12 @@
         "zh-TW": "土豪賭客"
       },
       "slug": "high-roller",
-      "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "last_seen_at": "2026-10-14T16:17:26.858563Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "last_seen_at": "2026-10-14T21:10:24.927480Z"
     },
     {
       "after": {
@@ -941,9 +941,9 @@
         "base_branch": "latest",
         "base_version": "16.20.8248524+branch.releases-16-20.content.release",
         "target_branch": "pbe",
-        "target_version": "16.21.8277638+branch.main.content.beta"
+        "target_version": "16.21.8282428+branch.main.content.beta"
       },
-      "detected_at": "2026-10-14T16:17:26.858563Z",
+      "detected_at": "2026-10-14T21:10:24.927480Z",
       "entity_type": "augment",
       "fields_changed": [],
       "is_hotfix": false,
@@ -953,12 +953,12 @@
         "en": "Jeweled Bracelet"
       },
       "slug": "jeweled-bracelet",
-      "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "last_seen_at": "2026-10-14T16:17:26.858563Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "last_seen_at": "2026-10-14T21:10:24.927480Z"
     },
     {
       "after": {
@@ -974,9 +974,9 @@
         "base_branch": "latest",
         "base_version": "16.20.8248524+branch.releases-16-20.content.release",
         "target_branch": "pbe",
-        "target_version": "16.21.8277638+branch.main.content.beta"
+        "target_version": "16.21.8282428+branch.main.content.beta"
       },
-      "detected_at": "2026-10-14T16:17:26.858563Z",
+      "detected_at": "2026-10-14T21:10:24.927480Z",
       "entity_type": "augment",
       "fields_changed": [
         "tooltip"
@@ -992,12 +992,12 @@
         "zh-TW": "寶石手套"
       },
       "slug": "jeweled-gauntlet",
-      "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.21.8264391+branch.main.content.beta",
-      "observed_cycles": 3,
-      "last_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "last_seen_at": "2026-10-14T16:17:26.858563Z"
+      "observed_cycles": 4,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "last_seen_at": "2026-10-14T21:10:24.927480Z"
     },
     {
       "after": {
@@ -1052,9 +1052,9 @@
         "base_branch": "latest",
         "base_version": "16.20.8248524+branch.releases-16-20.content.release",
         "target_branch": "pbe",
-        "target_version": "16.21.8277638+branch.main.content.beta"
+        "target_version": "16.21.8282428+branch.main.content.beta"
       },
-      "detected_at": "2026-10-14T16:17:26.858563Z",
+      "detected_at": "2026-10-14T21:10:24.927480Z",
       "entity_type": "augment",
       "fields_changed": [],
       "is_hotfix": false,
@@ -1064,12 +1064,12 @@
         "en": "Lich Brain"
       },
       "slug": "lich-brain",
-      "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "last_seen_at": "2026-10-14T16:17:26.858563Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "last_seen_at": "2026-10-14T21:10:24.927480Z"
     },
     {
       "after": {
@@ -1085,9 +1085,9 @@
         "base_branch": "latest",
         "base_version": "16.20.8248524+branch.releases-16-20.content.release",
         "target_branch": "pbe",
-        "target_version": "16.21.8277638+branch.main.content.beta"
+        "target_version": "16.21.8282428+branch.main.content.beta"
       },
-      "detected_at": "2026-10-14T16:17:26.858563Z",
+      "detected_at": "2026-10-14T21:10:24.927480Z",
       "entity_type": "augment",
       "fields_changed": [],
       "is_hotfix": false,
@@ -1097,12 +1097,12 @@
         "en": "Lonely Warrior"
       },
       "slug": "lonely-warrior",
-      "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "last_seen_at": "2026-10-14T16:17:26.858563Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "last_seen_at": "2026-10-14T21:10:24.927480Z"
     },
     {
       "after": {
@@ -1118,9 +1118,9 @@
         "base_branch": "latest",
         "base_version": "16.20.8248524+branch.releases-16-20.content.release",
         "target_branch": "pbe",
-        "target_version": "16.21.8277638+branch.main.content.beta"
+        "target_version": "16.21.8282428+branch.main.content.beta"
       },
-      "detected_at": "2026-10-14T16:17:26.858563Z",
+      "detected_at": "2026-10-14T21:10:24.927480Z",
       "entity_type": "augment",
       "fields_changed": [],
       "is_hotfix": false,
@@ -1130,12 +1130,12 @@
         "en": "Mosh Monster"
       },
       "slug": "mosh-monster",
-      "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "last_seen_at": "2026-10-14T16:17:26.858563Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "last_seen_at": "2026-10-14T21:10:24.927480Z"
     },
     {
       "after": {},
@@ -1151,9 +1151,9 @@
         "base_branch": "latest",
         "base_version": "16.20.8248524+branch.releases-16-20.content.release",
         "target_branch": "pbe",
-        "target_version": "16.21.8277638+branch.main.content.beta"
+        "target_version": "16.21.8282428+branch.main.content.beta"
       },
-      "detected_at": "2026-10-14T16:17:26.858563Z",
+      "detected_at": "2026-10-14T21:10:24.927480Z",
       "entity_type": "augment",
       "fields_changed": [],
       "is_hotfix": false,
@@ -1167,12 +1167,12 @@
         "zh-TW": "多重射擊"
       },
       "slug": "multishot",
-      "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "last_seen_at": "2026-10-14T16:17:26.858563Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "last_seen_at": "2026-10-14T21:10:24.927480Z"
     },
     {
       "after": {
@@ -1188,9 +1188,9 @@
         "base_branch": "latest",
         "base_version": "16.20.8248524+branch.releases-16-20.content.release",
         "target_branch": "pbe",
-        "target_version": "16.21.8277638+branch.main.content.beta"
+        "target_version": "16.21.8282428+branch.main.content.beta"
       },
-      "detected_at": "2026-10-14T16:17:26.858563Z",
+      "detected_at": "2026-10-14T21:10:24.927480Z",
       "entity_type": "augment",
       "fields_changed": [],
       "is_hotfix": false,
@@ -1200,12 +1200,12 @@
         "en": "No Mana, No Problem"
       },
       "slug": "no-mana-no-problem",
-      "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "last_seen_at": "2026-10-14T16:17:26.858563Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "last_seen_at": "2026-10-14T21:10:24.927480Z"
     },
     {
       "after": {
@@ -1259,9 +1259,9 @@
         "base_branch": "latest",
         "base_version": "16.20.8248524+branch.releases-16-20.content.release",
         "target_branch": "pbe",
-        "target_version": "16.21.8277638+branch.main.content.beta"
+        "target_version": "16.21.8282428+branch.main.content.beta"
       },
-      "detected_at": "2026-10-14T16:17:26.858563Z",
+      "detected_at": "2026-10-14T21:10:24.927480Z",
       "entity_type": "augment",
       "fields_changed": [],
       "is_hotfix": false,
@@ -1271,12 +1271,12 @@
         "en": "Poro Stampede"
       },
       "slug": "poro-charge_-active",
-      "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "last_seen_at": "2026-10-14T16:17:26.858563Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "last_seen_at": "2026-10-14T21:10:24.927480Z"
     },
     {
       "after": {
@@ -1292,9 +1292,9 @@
         "base_branch": "latest",
         "base_version": "16.20.8248524+branch.releases-16-20.content.release",
         "target_branch": "pbe",
-        "target_version": "16.21.8277638+branch.main.content.beta"
+        "target_version": "16.21.8282428+branch.main.content.beta"
       },
-      "detected_at": "2026-10-14T16:17:26.858563Z",
+      "detected_at": "2026-10-14T21:10:24.927480Z",
       "entity_type": "augment",
       "fields_changed": [],
       "is_hotfix": false,
@@ -1304,12 +1304,12 @@
         "en": "Recoil"
       },
       "slug": "recoil",
-      "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "last_seen_at": "2026-10-14T16:17:26.858563Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "last_seen_at": "2026-10-14T21:10:24.927480Z"
     },
     {
       "after": {
@@ -1325,9 +1325,9 @@
         "base_branch": "latest",
         "base_version": "16.20.8248524+branch.releases-16-20.content.release",
         "target_branch": "pbe",
-        "target_version": "16.21.8277638+branch.main.content.beta"
+        "target_version": "16.21.8282428+branch.main.content.beta"
       },
-      "detected_at": "2026-10-14T16:17:26.858563Z",
+      "detected_at": "2026-10-14T21:10:24.927480Z",
       "entity_type": "augment",
       "fields_changed": [],
       "is_hotfix": false,
@@ -1337,12 +1337,12 @@
         "en": "Salvation"
       },
       "slug": "salvation",
-      "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "last_seen_at": "2026-10-14T16:17:26.858563Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "last_seen_at": "2026-10-14T21:10:24.927480Z"
     },
     {
       "after": {
@@ -1358,9 +1358,9 @@
         "base_branch": "latest",
         "base_version": "16.20.8248524+branch.releases-16-20.content.release",
         "target_branch": "pbe",
-        "target_version": "16.21.8277638+branch.main.content.beta"
+        "target_version": "16.21.8282428+branch.main.content.beta"
       },
-      "detected_at": "2026-10-14T16:17:26.858563Z",
+      "detected_at": "2026-10-14T21:10:24.927480Z",
       "entity_type": "augment",
       "fields_changed": [],
       "is_hotfix": false,
@@ -1370,12 +1370,12 @@
         "en": "Sap Magic"
       },
       "slug": "sap-magic",
-      "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "last_seen_at": "2026-10-14T16:17:26.858563Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "last_seen_at": "2026-10-14T21:10:24.927480Z"
     },
     {
       "after": {
@@ -1391,9 +1391,9 @@
         "base_branch": "latest",
         "base_version": "16.20.8248524+branch.releases-16-20.content.release",
         "target_branch": "pbe",
-        "target_version": "16.21.8277638+branch.main.content.beta"
+        "target_version": "16.21.8282428+branch.main.content.beta"
       },
-      "detected_at": "2026-10-14T16:17:26.858563Z",
+      "detected_at": "2026-10-14T21:10:24.927480Z",
       "entity_type": "augment",
       "fields_changed": [],
       "is_hotfix": false,
@@ -1403,12 +1403,12 @@
         "en": "Sound Barrier"
       },
       "slug": "sound_-barrier",
-      "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "last_seen_at": "2026-10-14T16:17:26.858563Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "last_seen_at": "2026-10-14T21:10:24.927480Z"
     },
     {
       "after": {},
@@ -1461,9 +1461,9 @@
         "base_branch": "latest",
         "base_version": "16.20.8248524+branch.releases-16-20.content.release",
         "target_branch": "pbe",
-        "target_version": "16.21.8277638+branch.main.content.beta"
+        "target_version": "16.21.8282428+branch.main.content.beta"
       },
-      "detected_at": "2026-10-14T16:17:26.858563Z",
+      "detected_at": "2026-10-14T21:10:24.927480Z",
       "entity_type": "augment",
       "fields_changed": [],
       "is_hotfix": false,
@@ -1473,12 +1473,12 @@
         "en": "Still Here"
       },
       "slug": "still-here",
-      "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "last_seen_at": "2026-10-14T16:17:26.858563Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "last_seen_at": "2026-10-14T21:10:24.927480Z"
     },
     {
       "after": {
@@ -1532,9 +1532,9 @@
         "base_branch": "latest",
         "base_version": "16.20.8248524+branch.releases-16-20.content.release",
         "target_branch": "pbe",
-        "target_version": "16.21.8277638+branch.main.content.beta"
+        "target_version": "16.21.8282428+branch.main.content.beta"
       },
-      "detected_at": "2026-10-14T16:17:26.858563Z",
+      "detected_at": "2026-10-14T21:10:24.927480Z",
       "entity_type": "augment",
       "fields_changed": [],
       "is_hotfix": false,
@@ -1544,12 +1544,12 @@
         "en": "Take'em Down Down Down"
       },
       "slug": "takeem-down-down-down",
-      "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "last_seen_at": "2026-10-14T16:17:26.858563Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "last_seen_at": "2026-10-14T21:10:24.927480Z"
     },
     {
       "after": {
@@ -1565,9 +1565,9 @@
         "base_branch": "latest",
         "base_version": "16.20.8248524+branch.releases-16-20.content.release",
         "target_branch": "pbe",
-        "target_version": "16.21.8277638+branch.main.content.beta"
+        "target_version": "16.21.8282428+branch.main.content.beta"
       },
-      "detected_at": "2026-10-14T16:17:26.858563Z",
+      "detected_at": "2026-10-14T21:10:24.927480Z",
       "entity_type": "augment",
       "fields_changed": [],
       "is_hotfix": false,
@@ -1577,12 +1577,12 @@
         "en": "The Boom and the Bass"
       },
       "slug": "the-boom-and-the-bass",
-      "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "last_seen_at": "2026-10-14T16:17:26.858563Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "last_seen_at": "2026-10-14T21:10:24.927480Z"
     },
     {
       "after": {
@@ -1598,9 +1598,9 @@
         "base_branch": "latest",
         "base_version": "16.20.8248524+branch.releases-16-20.content.release",
         "target_branch": "pbe",
-        "target_version": "16.21.8277638+branch.main.content.beta"
+        "target_version": "16.21.8282428+branch.main.content.beta"
       },
-      "detected_at": "2026-10-14T16:17:26.858563Z",
+      "detected_at": "2026-10-14T21:10:24.927480Z",
       "entity_type": "augment",
       "fields_changed": [],
       "is_hotfix": false,
@@ -1610,12 +1610,12 @@
         "en": "Third Times the Harm"
       },
       "slug": "third-times-the-harm",
-      "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "last_seen_at": "2026-10-14T16:17:26.858563Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "last_seen_at": "2026-10-14T21:10:24.927480Z"
     },
     {
       "after": {
@@ -1631,9 +1631,9 @@
         "base_branch": "latest",
         "base_version": "16.20.8248524+branch.releases-16-20.content.release",
         "target_branch": "pbe",
-        "target_version": "16.21.8277638+branch.main.content.beta"
+        "target_version": "16.21.8282428+branch.main.content.beta"
       },
-      "detected_at": "2026-10-14T16:17:26.858563Z",
+      "detected_at": "2026-10-14T21:10:24.927480Z",
       "entity_type": "augment",
       "fields_changed": [],
       "is_hotfix": false,
@@ -1643,12 +1643,12 @@
         "en": "Tickle Monster"
       },
       "slug": "tickle-monster",
-      "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "last_seen_at": "2026-10-14T16:17:26.858563Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "last_seen_at": "2026-10-14T21:10:24.927480Z"
     },
     {
       "after": {
@@ -1664,9 +1664,9 @@
         "base_branch": "latest",
         "base_version": "16.20.8248524+branch.releases-16-20.content.release",
         "target_branch": "pbe",
-        "target_version": "16.21.8277638+branch.main.content.beta"
+        "target_version": "16.21.8282428+branch.main.content.beta"
       },
-      "detected_at": "2026-10-14T16:17:26.858563Z",
+      "detected_at": "2026-10-14T21:10:24.927480Z",
       "entity_type": "augment",
       "fields_changed": [],
       "is_hotfix": false,
@@ -1676,12 +1676,12 @@
         "en": "Totentanz"
       },
       "slug": "totentanz",
-      "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "last_seen_at": "2026-10-14T16:17:26.858563Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "last_seen_at": "2026-10-14T21:10:24.927480Z"
     },
     {
       "after": {
@@ -1697,9 +1697,9 @@
         "base_branch": "latest",
         "base_version": "16.20.8248524+branch.releases-16-20.content.release",
         "target_branch": "pbe",
-        "target_version": "16.21.8277638+branch.main.content.beta"
+        "target_version": "16.21.8282428+branch.main.content.beta"
       },
-      "detected_at": "2026-10-14T16:17:26.858563Z",
+      "detected_at": "2026-10-14T21:10:24.927480Z",
       "entity_type": "augment",
       "fields_changed": [],
       "is_hotfix": false,
@@ -1709,12 +1709,12 @@
         "en": "Ultimate Recursion"
       },
       "slug": "ultimate-recursion",
-      "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "last_seen_at": "2026-10-14T16:17:26.858563Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "last_seen_at": "2026-10-14T21:10:24.927480Z"
     },
     {
       "after": {
@@ -1730,9 +1730,9 @@
         "base_branch": "latest",
         "base_version": "16.20.8248524+branch.releases-16-20.content.release",
         "target_branch": "pbe",
-        "target_version": "16.21.8277638+branch.main.content.beta"
+        "target_version": "16.21.8282428+branch.main.content.beta"
       },
-      "detected_at": "2026-10-14T16:17:26.858563Z",
+      "detected_at": "2026-10-14T21:10:24.927480Z",
       "entity_type": "augment",
       "fields_changed": [
         "tooltip"
@@ -1748,12 +1748,12 @@
         "zh-TW": "升級獻祭"
       },
       "slug": "upgrade_-immolate",
-      "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "last_seen_at": "2026-10-14T16:17:26.858563Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "last_seen_at": "2026-10-14T21:10:24.927480Z"
     },
     {
       "after": {
@@ -1769,9 +1769,9 @@
         "base_branch": "latest",
         "base_version": "16.20.8248524+branch.releases-16-20.content.release",
         "target_branch": "pbe",
-        "target_version": "16.21.8277638+branch.main.content.beta"
+        "target_version": "16.21.8282428+branch.main.content.beta"
       },
-      "detected_at": "2026-10-14T16:17:26.858563Z",
+      "detected_at": "2026-10-14T21:10:24.927480Z",
       "entity_type": "augment",
       "fields_changed": [],
       "is_hotfix": false,
@@ -1781,12 +1781,12 @@
         "en": "Upgrade Stormsurge"
       },
       "slug": "upgrade_-stormsurge",
-      "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "last_seen_at": "2026-10-14T16:17:26.858563Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "last_seen_at": "2026-10-14T21:10:24.927480Z"
     },
     {
       "after": {
@@ -1802,9 +1802,9 @@
         "base_branch": "latest",
         "base_version": "16.20.8248524+branch.releases-16-20.content.release",
         "target_branch": "pbe",
-        "target_version": "16.21.8277638+branch.main.content.beta"
+        "target_version": "16.21.8282428+branch.main.content.beta"
       },
-      "detected_at": "2026-10-14T16:17:26.858563Z",
+      "detected_at": "2026-10-14T21:10:24.927480Z",
       "entity_type": "augment",
       "fields_changed": [],
       "is_hotfix": false,
@@ -1814,12 +1814,12 @@
         "en": "Weapon of Destiny"
       },
       "slug": "weapon-of-destiny",
-      "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "last_seen_at": "2026-10-14T16:17:26.858563Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "last_seen_at": "2026-10-14T21:10:24.927480Z"
     },
     {
       "after": {
@@ -2070,9 +2070,9 @@
         "base_branch": "latest",
         "base_version": "16.20.8248524+branch.releases-16-20.content.release",
         "target_branch": "pbe",
-        "target_version": "16.21.8277638+branch.main.content.beta"
+        "target_version": "16.21.8282428+branch.main.content.beta"
       },
-      "detected_at": "2026-10-14T16:17:26.858563Z",
+      "detected_at": "2026-10-14T21:10:24.927480Z",
       "entity_type": "champion",
       "fields_changed": [
         "abilities.Q.cooldown_coefficients"
@@ -2084,12 +2084,12 @@
         "en": "Darius"
       },
       "slug": "darius",
-      "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "observed_cycles": 1,
-      "last_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "last_seen_at": "2026-10-14T16:17:26.858563Z"
+      "observed_cycles": 2,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "last_seen_at": "2026-10-14T21:10:24.927480Z"
     },
     {
       "after": {
@@ -2231,9 +2231,9 @@
         "base_branch": "latest",
         "base_version": "16.20.8248524+branch.releases-16-20.content.release",
         "target_branch": "pbe",
-        "target_version": "16.21.8277638+branch.main.content.beta"
+        "target_version": "16.21.8282428+branch.main.content.beta"
       },
-      "detected_at": "2026-10-14T16:17:26.858563Z",
+      "detected_at": "2026-10-14T21:10:24.927480Z",
       "entity_type": "champion",
       "fields_changed": [
         "base_stats.attackDamagePerLevel",
@@ -2246,12 +2246,12 @@
         "en": "Jinx"
       },
       "slug": "jinx",
-      "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "observed_cycles": 1,
-      "last_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "last_seen_at": "2026-10-14T16:17:26.858563Z"
+      "observed_cycles": 2,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "last_seen_at": "2026-10-14T21:10:24.927480Z"
     },
     {
       "after": {
@@ -2400,9 +2400,9 @@
         "base_branch": "latest",
         "base_version": "16.20.8248524+branch.releases-16-20.content.release",
         "target_branch": "pbe",
-        "target_version": "16.21.8277638+branch.main.content.beta"
+        "target_version": "16.21.8282428+branch.main.content.beta"
       },
-      "detected_at": "2026-10-14T16:17:26.858563Z",
+      "detected_at": "2026-10-14T21:10:24.927480Z",
       "entity_type": "champion",
       "fields_changed": [
         "abilities.W.cooldown_coefficients"
@@ -2414,12 +2414,12 @@
         "en": "Lee Sin"
       },
       "slug": "leesin",
-      "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "observed_cycles": 1,
-      "last_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "last_seen_at": "2026-10-14T16:17:26.858563Z"
+      "observed_cycles": 2,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "last_seen_at": "2026-10-14T21:10:24.927480Z"
     },
     {
       "after": {
@@ -2455,6 +2455,55 @@
       "observed_cycles": 6,
       "last_seen_cycle": "pbe-cycle-16.20.8224341+branch.main.content.beta",
       "last_seen_at": "2026-09-24T10:53:05.149020Z"
+    },
+    {
+      "after": {
+        "abilities.W.cost_coefficients": [
+          60.0,
+          65.0,
+          70.0,
+          75.0,
+          80.0,
+          85.0
+        ]
+      },
+      "before": {
+        "abilities.W.cost_coefficients": [
+          50.0,
+          55.0,
+          60.0,
+          65.0,
+          70.0,
+          75.0
+        ]
+      },
+      "branch": "pbe",
+      "canonical_id": "805",
+      "change_kind": "numeric",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.20.8248524+branch.releases-16-20.content.release",
+        "target_branch": "pbe",
+        "target_version": "16.21.8282428+branch.main.content.beta"
+      },
+      "detected_at": "2026-10-14T21:10:24.927480Z",
+      "entity_type": "champion",
+      "fields_changed": [
+        "abilities.W.cost_coefficients"
+      ],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Locke"
+      },
+      "slug": "locke",
+      "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "observed_cycles": 1,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "last_seen_at": "2026-10-14T21:10:24.927480Z"
     },
     {
       "after": {
@@ -2505,9 +2554,9 @@
         "base_branch": "latest",
         "base_version": "16.20.8248524+branch.releases-16-20.content.release",
         "target_branch": "pbe",
-        "target_version": "16.21.8277638+branch.main.content.beta"
+        "target_version": "16.21.8282428+branch.main.content.beta"
       },
-      "detected_at": "2026-10-14T16:17:26.858563Z",
+      "detected_at": "2026-10-14T21:10:24.927480Z",
       "entity_type": "champion",
       "fields_changed": [
         "base_stats.healthRegen"
@@ -2519,12 +2568,12 @@
         "en": "Wukong"
       },
       "slug": "monkeyking",
-      "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "observed_cycles": 1,
-      "last_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "last_seen_at": "2026-10-14T16:17:26.858563Z"
+      "observed_cycles": 2,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "last_seen_at": "2026-10-14T21:10:24.927480Z"
     },
     {
       "after": {
@@ -2641,8 +2690,8 @@
       "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "observed_cycles": 1,
-      "last_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
+      "observed_cycles": 2,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
       "last_seen_at": "2026-10-14T16:17:26.858563Z"
     },
     {
@@ -2760,9 +2809,9 @@
         "base_branch": "latest",
         "base_version": "16.20.8248524+branch.releases-16-20.content.release",
         "target_branch": "pbe",
-        "target_version": "16.21.8277638+branch.main.content.beta"
+        "target_version": "16.21.8282428+branch.main.content.beta"
       },
-      "detected_at": "2026-10-14T16:17:26.858563Z",
+      "detected_at": "2026-10-14T21:10:24.927480Z",
       "entity_type": "champion",
       "fields_changed": [
         "base_stats.healthPerLevel"
@@ -2774,12 +2823,12 @@
         "en": "Sion"
       },
       "slug": "sion",
-      "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "observed_cycles": 1,
-      "last_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "last_seen_at": "2026-10-14T16:17:26.858563Z"
+      "observed_cycles": 2,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "last_seen_at": "2026-10-14T21:10:24.927480Z"
     },
     {
       "after": {
@@ -3049,9 +3098,9 @@
         "base_branch": "latest",
         "base_version": "16.20.8248524+branch.releases-16-20.content.release",
         "target_branch": "pbe",
-        "target_version": "16.21.8277638+branch.main.content.beta"
+        "target_version": "16.21.8282428+branch.main.content.beta"
       },
-      "detected_at": "2026-10-14T16:17:26.858563Z",
+      "detected_at": "2026-10-14T21:10:24.927480Z",
       "entity_type": "champion",
       "fields_changed": [
         "abilities.Q.coefficients.coefficient1",
@@ -3074,12 +3123,12 @@
         "en": "Varus"
       },
       "slug": "varus",
-      "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.21.8264391+branch.main.content.beta",
-      "observed_cycles": 3,
-      "last_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "last_seen_at": "2026-10-14T16:17:26.858563Z"
+      "observed_cycles": 4,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "last_seen_at": "2026-10-14T21:10:24.927480Z"
     },
     {
       "after": {
@@ -3181,8 +3230,8 @@
       "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "observed_cycles": 1,
-      "last_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
+      "observed_cycles": 2,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
       "last_seen_at": "2026-10-14T16:17:26.858563Z"
     },
     {
@@ -3225,6 +3274,41 @@
     },
     {
       "after": {
+        "base_stats.moveSpeed": 330.0
+      },
+      "before": {
+        "base_stats.moveSpeed": 335.0
+      },
+      "branch": "pbe",
+      "canonical_id": "112",
+      "change_kind": "numeric",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.20.8248524+branch.releases-16-20.content.release",
+        "target_branch": "pbe",
+        "target_version": "16.21.8282428+branch.main.content.beta"
+      },
+      "detected_at": "2026-10-14T21:10:24.927480Z",
+      "entity_type": "champion",
+      "fields_changed": [
+        "base_stats.moveSpeed"
+      ],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Viktor"
+      },
+      "slug": "viktor",
+      "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "observed_cycles": 1,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "last_seen_at": "2026-10-14T21:10:24.927480Z"
+    },
+    {
+      "after": {
         "abilities.E.effect_amounts.Effect5Amount": [
           0.0,
           0.0,
@@ -3253,9 +3337,9 @@
         "base_branch": "latest",
         "base_version": "16.20.8248524+branch.releases-16-20.content.release",
         "target_branch": "pbe",
-        "target_version": "16.21.8277638+branch.main.content.beta"
+        "target_version": "16.21.8282428+branch.main.content.beta"
       },
-      "detected_at": "2026-10-14T16:17:26.858563Z",
+      "detected_at": "2026-10-14T21:10:24.927480Z",
       "entity_type": "champion",
       "fields_changed": [
         "abilities.E.effect_amounts.Effect5Amount"
@@ -3267,12 +3351,12 @@
         "en": "Xin Zhao"
       },
       "slug": "xinzhao",
-      "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "observed_cycles": 1,
-      "last_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "last_seen_at": "2026-10-14T16:17:26.858563Z"
+      "observed_cycles": 2,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "last_seen_at": "2026-10-14T21:10:24.927480Z"
     },
     {
       "after": {
@@ -3338,9 +3422,9 @@
         "base_branch": "latest",
         "base_version": "16.20.8248524+branch.releases-16-20.content.release",
         "target_branch": "pbe",
-        "target_version": "16.21.8277638+branch.main.content.beta"
+        "target_version": "16.21.8282428+branch.main.content.beta"
       },
-      "detected_at": "2026-10-14T16:17:26.858563Z",
+      "detected_at": "2026-10-14T21:10:24.927480Z",
       "entity_type": "champion",
       "fields_changed": [
         "abilities.E.range"
@@ -3352,12 +3436,12 @@
         "en": "Yuumi"
       },
       "slug": "yuumi",
-      "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.21.8264391+branch.main.content.beta",
-      "observed_cycles": 3,
-      "last_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "last_seen_at": "2026-10-14T16:17:26.858563Z"
+      "observed_cycles": 4,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "last_seen_at": "2026-10-14T21:10:24.927480Z"
     },
     {
       "after": {
@@ -3373,9 +3457,9 @@
         "base_branch": "latest",
         "base_version": "16.20.8248524+branch.releases-16-20.content.release",
         "target_branch": "pbe",
-        "target_version": "16.21.8277638+branch.main.content.beta"
+        "target_version": "16.21.8282428+branch.main.content.beta"
       },
-      "detected_at": "2026-10-14T16:17:26.858563Z",
+      "detected_at": "2026-10-14T21:10:24.927480Z",
       "entity_type": "item",
       "fields_changed": [
         "description"
@@ -3387,12 +3471,12 @@
         "en": "Atma's Impaler"
       },
       "slug": "atma-s-impaler",
-      "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "observed_cycles": 1,
-      "last_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "last_seen_at": "2026-10-14T16:17:26.858563Z"
+      "observed_cycles": 2,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "last_seen_at": "2026-10-14T21:10:24.927480Z"
     },
     {
       "after": {
@@ -3451,9 +3535,9 @@
         "base_branch": "latest",
         "base_version": "16.20.8248524+branch.releases-16-20.content.release",
         "target_branch": "pbe",
-        "target_version": "16.21.8277638+branch.main.content.beta"
+        "target_version": "16.21.8282428+branch.main.content.beta"
       },
-      "detected_at": "2026-10-14T16:17:26.858563Z",
+      "detected_at": "2026-10-14T21:10:24.927480Z",
       "entity_type": "item",
       "fields_changed": [
         "description"
@@ -3465,12 +3549,12 @@
         "en": "Bastionbreaker"
       },
       "slug": "bastionbreaker",
-      "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "observed_cycles": 1,
-      "last_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "last_seen_at": "2026-10-14T16:17:26.858563Z"
+      "observed_cycles": 2,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "last_seen_at": "2026-10-14T21:10:24.927480Z"
     },
     {
       "after": {
@@ -3523,9 +3607,9 @@
         "base_branch": "latest",
         "base_version": "16.20.8248524+branch.releases-16-20.content.release",
         "target_branch": "pbe",
-        "target_version": "16.21.8277638+branch.main.content.beta"
+        "target_version": "16.21.8282428+branch.main.content.beta"
       },
-      "detected_at": "2026-10-14T16:17:26.858563Z",
+      "detected_at": "2026-10-14T21:10:24.927480Z",
       "entity_type": "item",
       "fields_changed": [
         "description"
@@ -3537,12 +3621,12 @@
         "en": "Dawncore"
       },
       "slug": "dawncore",
-      "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "observed_cycles": 1,
-      "last_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "last_seen_at": "2026-10-14T16:17:26.858563Z"
+      "observed_cycles": 2,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "last_seen_at": "2026-10-14T21:10:24.927480Z"
     },
     {
       "after": {
@@ -3558,9 +3642,9 @@
         "base_branch": "latest",
         "base_version": "16.20.8248524+branch.releases-16-20.content.release",
         "target_branch": "pbe",
-        "target_version": "16.21.8277638+branch.main.content.beta"
+        "target_version": "16.21.8282428+branch.main.content.beta"
       },
-      "detected_at": "2026-10-14T16:17:26.858563Z",
+      "detected_at": "2026-10-14T21:10:24.927480Z",
       "entity_type": "item",
       "fields_changed": [
         "description"
@@ -3572,12 +3656,12 @@
         "en": "Dawncore"
       },
       "slug": "dawncore",
-      "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "observed_cycles": 1,
-      "last_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "last_seen_at": "2026-10-14T16:17:26.858563Z"
+      "observed_cycles": 2,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "last_seen_at": "2026-10-14T21:10:24.927480Z"
     },
     {
       "after": {
@@ -3593,9 +3677,9 @@
         "base_branch": "latest",
         "base_version": "16.20.8248524+branch.releases-16-20.content.release",
         "target_branch": "pbe",
-        "target_version": "16.21.8277638+branch.main.content.beta"
+        "target_version": "16.21.8282428+branch.main.content.beta"
       },
-      "detected_at": "2026-10-14T16:17:26.858563Z",
+      "detected_at": "2026-10-14T21:10:24.927480Z",
       "entity_type": "item",
       "fields_changed": [
         "description"
@@ -3607,12 +3691,12 @@
         "en": "Dawncore"
       },
       "slug": "dawncore",
-      "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "observed_cycles": 1,
-      "last_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "last_seen_at": "2026-10-14T16:17:26.858563Z"
+      "observed_cycles": 2,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "last_seen_at": "2026-10-14T21:10:24.927480Z"
     },
     {
       "after": {
@@ -3663,9 +3747,9 @@
         "base_branch": "latest",
         "base_version": "16.20.8248524+branch.releases-16-20.content.release",
         "target_branch": "pbe",
-        "target_version": "16.21.8277638+branch.main.content.beta"
+        "target_version": "16.21.8282428+branch.main.content.beta"
       },
-      "detected_at": "2026-10-14T16:17:26.858563Z",
+      "detected_at": "2026-10-14T21:10:24.927480Z",
       "entity_type": "item",
       "fields_changed": [
         "cost"
@@ -3677,12 +3761,12 @@
         "en": "Gluttonous Greaves"
       },
       "slug": "gluttonous-greaves",
-      "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "observed_cycles": 1,
-      "last_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "last_seen_at": "2026-10-14T16:17:26.858563Z"
+      "observed_cycles": 2,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "last_seen_at": "2026-10-14T21:10:24.927480Z"
     },
     {
       "after": {},
@@ -3732,9 +3816,9 @@
         "base_branch": "latest",
         "base_version": "16.20.8248524+branch.releases-16-20.content.release",
         "target_branch": "pbe",
-        "target_version": "16.21.8277638+branch.main.content.beta"
+        "target_version": "16.21.8282428+branch.main.content.beta"
       },
-      "detected_at": "2026-10-14T16:17:26.858563Z",
+      "detected_at": "2026-10-14T21:10:24.927480Z",
       "entity_type": "item",
       "fields_changed": [],
       "is_hotfix": false,
@@ -3744,12 +3828,12 @@
         "en": "Healthbar Cleanup: Reset Color"
       },
       "slug": "healthbar-cleanup-reset-color",
-      "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.21.8264391+branch.main.content.beta",
-      "observed_cycles": 3,
-      "last_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "last_seen_at": "2026-10-14T16:17:26.858563Z"
+      "observed_cycles": 4,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "last_seen_at": "2026-10-14T21:10:24.927480Z"
     },
     {
       "after": {},
@@ -3799,9 +3883,9 @@
         "base_branch": "latest",
         "base_version": "16.20.8248524+branch.releases-16-20.content.release",
         "target_branch": "pbe",
-        "target_version": "16.21.8277638+branch.main.content.beta"
+        "target_version": "16.21.8282428+branch.main.content.beta"
       },
-      "detected_at": "2026-10-14T16:17:26.858563Z",
+      "detected_at": "2026-10-14T21:10:24.927480Z",
       "entity_type": "item",
       "fields_changed": [],
       "is_hotfix": false,
@@ -3811,12 +3895,12 @@
         "en": "Healthbar Splash: Blue"
       },
       "slug": "healthbar-splash-blue",
-      "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.21.8264391+branch.main.content.beta",
-      "observed_cycles": 3,
-      "last_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "last_seen_at": "2026-10-14T16:17:26.858563Z"
+      "observed_cycles": 4,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "last_seen_at": "2026-10-14T21:10:24.927480Z"
     },
     {
       "after": {},
@@ -3866,9 +3950,9 @@
         "base_branch": "latest",
         "base_version": "16.20.8248524+branch.releases-16-20.content.release",
         "target_branch": "pbe",
-        "target_version": "16.21.8277638+branch.main.content.beta"
+        "target_version": "16.21.8282428+branch.main.content.beta"
       },
-      "detected_at": "2026-10-14T16:17:26.858563Z",
+      "detected_at": "2026-10-14T21:10:24.927480Z",
       "entity_type": "item",
       "fields_changed": [],
       "is_hotfix": false,
@@ -3878,12 +3962,12 @@
         "en": "Healthbar Splash: Green"
       },
       "slug": "healthbar-splash-green",
-      "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.21.8264391+branch.main.content.beta",
-      "observed_cycles": 3,
-      "last_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "last_seen_at": "2026-10-14T16:17:26.858563Z"
+      "observed_cycles": 4,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "last_seen_at": "2026-10-14T21:10:24.927480Z"
     },
     {
       "after": {},
@@ -3933,9 +4017,9 @@
         "base_branch": "latest",
         "base_version": "16.20.8248524+branch.releases-16-20.content.release",
         "target_branch": "pbe",
-        "target_version": "16.21.8277638+branch.main.content.beta"
+        "target_version": "16.21.8282428+branch.main.content.beta"
       },
-      "detected_at": "2026-10-14T16:17:26.858563Z",
+      "detected_at": "2026-10-14T21:10:24.927480Z",
       "entity_type": "item",
       "fields_changed": [],
       "is_hotfix": false,
@@ -3945,12 +4029,12 @@
         "en": "Healthbar Splash: Orange"
       },
       "slug": "healthbar-splash-orange",
-      "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.21.8264391+branch.main.content.beta",
-      "observed_cycles": 3,
-      "last_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "last_seen_at": "2026-10-14T16:17:26.858563Z"
+      "observed_cycles": 4,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "last_seen_at": "2026-10-14T21:10:24.927480Z"
     },
     {
       "after": {},
@@ -4000,9 +4084,9 @@
         "base_branch": "latest",
         "base_version": "16.20.8248524+branch.releases-16-20.content.release",
         "target_branch": "pbe",
-        "target_version": "16.21.8277638+branch.main.content.beta"
+        "target_version": "16.21.8282428+branch.main.content.beta"
       },
-      "detected_at": "2026-10-14T16:17:26.858563Z",
+      "detected_at": "2026-10-14T21:10:24.927480Z",
       "entity_type": "item",
       "fields_changed": [],
       "is_hotfix": false,
@@ -4012,12 +4096,12 @@
         "en": "Healthbar Splash: Pink"
       },
       "slug": "healthbar-splash-pink",
-      "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.21.8264391+branch.main.content.beta",
-      "observed_cycles": 3,
-      "last_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "last_seen_at": "2026-10-14T16:17:26.858563Z"
+      "observed_cycles": 4,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "last_seen_at": "2026-10-14T21:10:24.927480Z"
     },
     {
       "after": {},
@@ -4067,9 +4151,9 @@
         "base_branch": "latest",
         "base_version": "16.20.8248524+branch.releases-16-20.content.release",
         "target_branch": "pbe",
-        "target_version": "16.21.8277638+branch.main.content.beta"
+        "target_version": "16.21.8282428+branch.main.content.beta"
       },
-      "detected_at": "2026-10-14T16:17:26.858563Z",
+      "detected_at": "2026-10-14T21:10:24.927480Z",
       "entity_type": "item",
       "fields_changed": [],
       "is_hotfix": false,
@@ -4079,12 +4163,12 @@
         "en": "Healthbar Splash: Rainbow"
       },
       "slug": "healthbar-splash-rainbow",
-      "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.21.8264391+branch.main.content.beta",
-      "observed_cycles": 3,
-      "last_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "last_seen_at": "2026-10-14T16:17:26.858563Z"
+      "observed_cycles": 4,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "last_seen_at": "2026-10-14T21:10:24.927480Z"
     },
     {
       "after": {
@@ -4171,9 +4255,9 @@
         "base_branch": "latest",
         "base_version": "16.20.8248524+branch.releases-16-20.content.release",
         "target_branch": "pbe",
-        "target_version": "16.21.8277638+branch.main.content.beta"
+        "target_version": "16.21.8282428+branch.main.content.beta"
       },
-      "detected_at": "2026-10-14T16:17:26.858563Z",
+      "detected_at": "2026-10-14T21:10:24.927480Z",
       "entity_type": "item",
       "fields_changed": [
         "description"
@@ -4185,12 +4269,12 @@
         "en": "Hubris"
       },
       "slug": "hubris",
-      "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "observed_cycles": 1,
-      "last_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "last_seen_at": "2026-10-14T16:17:26.858563Z"
+      "observed_cycles": 2,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "last_seen_at": "2026-10-14T21:10:24.927480Z"
     },
     {
       "after": {
@@ -4206,9 +4290,9 @@
         "base_branch": "latest",
         "base_version": "16.20.8248524+branch.releases-16-20.content.release",
         "target_branch": "pbe",
-        "target_version": "16.21.8277638+branch.main.content.beta"
+        "target_version": "16.21.8282428+branch.main.content.beta"
       },
-      "detected_at": "2026-10-14T16:17:26.858563Z",
+      "detected_at": "2026-10-14T21:10:24.927480Z",
       "entity_type": "item",
       "fields_changed": [
         "description"
@@ -4220,12 +4304,12 @@
         "en": "Hubris"
       },
       "slug": "hubris",
-      "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "observed_cycles": 1,
-      "last_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "last_seen_at": "2026-10-14T16:17:26.858563Z"
+      "observed_cycles": 2,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "last_seen_at": "2026-10-14T21:10:24.927480Z"
     },
     {
       "after": {
@@ -4241,9 +4325,9 @@
         "base_branch": "latest",
         "base_version": "16.20.8248524+branch.releases-16-20.content.release",
         "target_branch": "pbe",
-        "target_version": "16.21.8277638+branch.main.content.beta"
+        "target_version": "16.21.8282428+branch.main.content.beta"
       },
-      "detected_at": "2026-10-14T16:17:26.858563Z",
+      "detected_at": "2026-10-14T21:10:24.927480Z",
       "entity_type": "item",
       "fields_changed": [
         "cost"
@@ -4255,12 +4339,12 @@
         "en": "Immortal Path"
       },
       "slug": "immortal-path",
-      "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "observed_cycles": 1,
-      "last_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "last_seen_at": "2026-10-14T16:17:26.858563Z"
+      "observed_cycles": 2,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "last_seen_at": "2026-10-14T21:10:24.927480Z"
     },
     {
       "after": {
@@ -4348,9 +4432,9 @@
         "base_branch": "latest",
         "base_version": "16.20.8248524+branch.releases-16-20.content.release",
         "target_branch": "pbe",
-        "target_version": "16.21.8277638+branch.main.content.beta"
+        "target_version": "16.21.8282428+branch.main.content.beta"
       },
-      "detected_at": "2026-10-14T16:17:26.858563Z",
+      "detected_at": "2026-10-14T21:10:24.927480Z",
       "entity_type": "item",
       "fields_changed": [
         "description"
@@ -4362,12 +4446,12 @@
         "en": "Mirage Blade"
       },
       "slug": "mirage-blade",
-      "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "observed_cycles": 1,
-      "last_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "last_seen_at": "2026-10-14T16:17:26.858563Z"
+      "observed_cycles": 2,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "last_seen_at": "2026-10-14T21:10:24.927480Z"
     },
     {
       "after": {
@@ -4410,7 +4494,7 @@
     },
     {
       "after": {
-        "description": "<mainText><stats><attention> 85</attention> Ability Power<br><attention> 400</attention> Health<br><attention> 30%</attention> Tenacity</stats><br><br><passive>Relentless</passive><br>When you use an Ability, reset your auto attack timer and gain <attackSpeed>90% Attack Speed</attackSpeed> for your next 3 Attacks.<br><br>When you Attack, reduce your non-Dash and Blink Abilities Ability Cooldowns by 0.5 seconds.</mainText>"
+        "description": "<mainText><stats><attention> 85</attention> Ability Power<br><attention> 400</attention> Health<br><attention> 30%</attention> Tenacity</stats><br><br><passive>Relentless</passive><br>When you use an Ability, reset your auto attack timer and gain <attackSpeed>90% Attack Speed</attackSpeed> for your next 3 Attacks.<br><br>When you Attack, reduce your non-Dash and Blink Abilities Ability Cooldowns by 0.3 seconds.</mainText>"
       },
       "before": {
         "description": "<mainText><stats><attention> 85</attention> Ability Power<br><attention> 400</attention> Health<br><attention> 30%</attention> Tenacity</stats><br><br><passive>Relentless</passive><br>When you use an Ability, reset your auto attack timer and gain <attackSpeed>90% Attack Speed</attackSpeed> for your next 2 Attacks.<br><br>When you Attack, reduce your non-Dash and Blink Abilities Ability Cooldowns by 0.5 seconds.</mainText>"
@@ -4422,9 +4506,9 @@
         "base_branch": "latest",
         "base_version": "16.20.8248524+branch.releases-16-20.content.release",
         "target_branch": "pbe",
-        "target_version": "16.21.8277638+branch.main.content.beta"
+        "target_version": "16.21.8282428+branch.main.content.beta"
       },
-      "detected_at": "2026-10-14T16:17:26.858563Z",
+      "detected_at": "2026-10-14T21:10:24.927480Z",
       "entity_type": "item",
       "fields_changed": [
         "description"
@@ -4436,12 +4520,12 @@
         "en": "Moonflair Spellblade"
       },
       "slug": "moonflair-spellblade",
-      "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "observed_cycles": 1,
-      "last_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "last_seen_at": "2026-10-14T16:17:26.858563Z"
+      "observed_cycles": 2,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "last_seen_at": "2026-10-14T21:10:24.927480Z"
     },
     {
       "after": {
@@ -4493,9 +4577,9 @@
         "base_branch": "latest",
         "base_version": "16.20.8248524+branch.releases-16-20.content.release",
         "target_branch": "pbe",
-        "target_version": "16.21.8277638+branch.main.content.beta"
+        "target_version": "16.21.8282428+branch.main.content.beta"
       },
-      "detected_at": "2026-10-14T16:17:26.858563Z",
+      "detected_at": "2026-10-14T21:10:24.927480Z",
       "entity_type": "item",
       "fields_changed": [
         "description"
@@ -4507,12 +4591,12 @@
         "en": "Night Harvester"
       },
       "slug": "night-harvester",
-      "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "observed_cycles": 1,
-      "last_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "last_seen_at": "2026-10-14T16:17:26.858563Z"
+      "observed_cycles": 2,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "last_seen_at": "2026-10-14T21:10:24.927480Z"
     },
     {
       "after": {},
@@ -4562,9 +4646,9 @@
         "base_branch": "latest",
         "base_version": "16.20.8248524+branch.releases-16-20.content.release",
         "target_branch": "pbe",
-        "target_version": "16.21.8277638+branch.main.content.beta"
+        "target_version": "16.21.8282428+branch.main.content.beta"
       },
-      "detected_at": "2026-10-14T16:17:26.858563Z",
+      "detected_at": "2026-10-14T21:10:24.927480Z",
       "entity_type": "item",
       "fields_changed": [],
       "is_hotfix": false,
@@ -4574,12 +4658,12 @@
         "en": "Party Favor"
       },
       "slug": "party-favor",
-      "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.21.8264391+branch.main.content.beta",
-      "observed_cycles": 3,
-      "last_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "last_seen_at": "2026-10-14T16:17:26.858563Z"
+      "observed_cycles": 4,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "last_seen_at": "2026-10-14T21:10:24.927480Z"
     },
     {
       "after": {
@@ -4631,9 +4715,9 @@
         "base_branch": "latest",
         "base_version": "16.20.8248524+branch.releases-16-20.content.release",
         "target_branch": "pbe",
-        "target_version": "16.21.8277638+branch.main.content.beta"
+        "target_version": "16.21.8282428+branch.main.content.beta"
       },
-      "detected_at": "2026-10-14T16:17:26.858563Z",
+      "detected_at": "2026-10-14T21:10:24.927480Z",
       "entity_type": "item",
       "fields_changed": [
         "description"
@@ -4645,12 +4729,12 @@
         "en": "Poro-Snax"
       },
       "slug": "poro-snax",
-      "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.21.8264391+branch.main.content.beta",
-      "observed_cycles": 3,
-      "last_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "last_seen_at": "2026-10-14T16:17:26.858563Z"
+      "observed_cycles": 4,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "last_seen_at": "2026-10-14T21:10:24.927480Z"
     },
     {
       "after": {
@@ -4913,9 +4997,9 @@
         "base_branch": "latest",
         "base_version": "16.20.8248524+branch.releases-16-20.content.release",
         "target_branch": "pbe",
-        "target_version": "16.21.8277638+branch.main.content.beta"
+        "target_version": "16.21.8282428+branch.main.content.beta"
       },
-      "detected_at": "2026-10-14T16:17:26.858563Z",
+      "detected_at": "2026-10-14T21:10:24.927480Z",
       "entity_type": "item",
       "fields_changed": [
         "description"
@@ -4927,12 +5011,12 @@
         "en": "Turbo Chemtank"
       },
       "slug": "turbo-chemtank",
-      "source_patch_label": "pbe-cycle-16.21.8277638+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.21.8282428+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "observed_cycles": 1,
-      "last_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "last_seen_at": "2026-10-14T16:17:26.858563Z"
+      "observed_cycles": 2,
+      "last_seen_cycle": "pbe-cycle-16.21.8282428+branch.main.content.beta",
+      "last_seen_at": "2026-10-14T21:10:24.927480Z"
     },
     {
       "after": {
