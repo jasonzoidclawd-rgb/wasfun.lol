@@ -1,0 +1,17 @@
+/* Bundled Latin UI fonts, same files as the website's public/fonts/: Barlow
+   Condensed for display type and tier/grade letters, Barlow for body text.
+   Shared by every overlay window (App.css and app/main.css import it). */
+@font-face { font-family: "Barlow"; src: url("./assets/fonts/barlow-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Barlow"; src: url("./assets/fonts/barlow-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Barlow"; src: url("./assets/fonts/barlow-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Barlow"; src: url("./assets/fonts/barlow-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Barlow Condensed"; src: url("./assets/fonts/barlow-condensed-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Barlow Condensed"; src: url("./assets/fonts/barlow-condensed-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Barlow Condensed"; src: url("./assets/fonts/barlow-condensed-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Barlow Condensed"; src: url("./assets/fonts/barlow-condensed-800.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+
+:root {
+  --mw-font-display: "Barlow Condensed", "Barlow", system-ui, sans-serif;
+  --mw-font-body: "Barlow", system-ui, -apple-system, "PingFang TC", "Microsoft JhengHei",
+    "Hiragino Sans", "Noto Sans CJK TC", sans-serif;
+}
