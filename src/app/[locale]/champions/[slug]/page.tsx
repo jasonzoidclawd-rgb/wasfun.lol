@@ -21,6 +21,10 @@ import { ChampionAbilities } from "@/components/champions/ChampionAbilities";
 import { ChampionScaling } from "@/components/champions/ChampionScaling";
 import { ChampionKin } from "@/components/champions/ChampionKin";
 import { ChampionModeBalance } from "@/components/champions/ChampionModeBalance";
+import { ChampionBuilds } from "@/components/champions/ChampionBuilds";
+import { loadIconIndex, loadItemNames } from "@/lib/score/assets";
+import { loadScorePack } from "@/lib/score/pack";
+import { buildPickPayload } from "@/lib/score/pick-payload";
 import { buildScalingTable } from "@/lib/champions/scaling";
 import { kitKin } from "@/lib/champions/kit-kin";
 import { abilityChangesByKey, loadModeBalance } from "@/lib/champions/mode-balance";
@@ -466,6 +470,12 @@ export default async function ChampionPage({
   const modeBalance = loadModeBalance()?.champions[slug] ?? null;
 
   const championRoute = `/champions/${champ.slug}`;
+  // Item builds: the same score-pack payload the Plan and Pick screens use (null with the kill switch on).
+  const scorePack = loadScorePack();
+  const buildPayload = scorePack
+    ? buildPickPayload({ pack: scorePack, slug, locale, championRecord: champ, icons: loadIconIndex(), items: loadItemNames() })
+    : null;
+
   const championJsonLd = buildChampionDetailJsonLd(champ, locale, {
     url: localizedUrl(championRoute, locale as Locale),
     homeUrl: localizedUrl("/", locale as Locale),
@@ -502,6 +512,8 @@ export default async function ChampionPage({
       />
 
       <FollowButton slug={slug} champion={champName} />
+
+      <ChampionBuilds championName={champName} payload={buildPayload} />
       <V3AdSlot slot="v3-champion" />
 
       {abilityProfile && (

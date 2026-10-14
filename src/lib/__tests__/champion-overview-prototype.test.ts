@@ -35,6 +35,13 @@ describe("champion overview prototype convergence", () => {
     expect(page).not.toContain("twistedfate");
   });
 
+  // Owner decision 2026-10-14: item builds sit on the champion page, from the
+  // same score-pack payload the public Plan and Pick screens use.
+  test("shows the champion's item builds on the Overview", () => {
+    expect(page).toContain("<ChampionBuilds");
+    expect(page).toContain("buildPickPayload(");
+  });
+
   test("matches the canonical standalone Champion Overview structure", () => {
     expect(overview).toContain('flex-[1_1_520px]');
     expect(overview).toContain('flex-[0_1_380px]');
