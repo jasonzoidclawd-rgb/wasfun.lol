@@ -1,11 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-14T15:09:38.504844Z",
-  "overall": "degraded",
-  "degraded_lanes": [
-    "aramkit",
-    "aramgg"
-  ],
+  "generated_at": "2026-10-15T02:53:59.240180Z",
+  "overall": "ok",
+  "degraded_lanes": [],
   "structural_lane": {
     "status": "ok",
     "carriedForward": 0,
@@ -18,12 +15,12 @@
   },
   "statistics": {
     "patch": "26.20",
-    "observed_at": "2026-10-14T14:48:06.332658+00:00",
-    "source": "https://arammayhem.com",
+    "observed_at": "2026-10-15T02:47:16.828516+00:00",
+    "source": "https://aramkit.com",
     "augment_stats": {
-      "provider": "arammayhem.com",
+      "provider": "aramkit",
       "patch": "26.20",
-      "data_date": "2026-10-11"
+      "data_date": "2026-10-14"
     }
   }
 }
