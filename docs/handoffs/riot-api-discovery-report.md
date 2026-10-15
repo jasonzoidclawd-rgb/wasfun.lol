@@ -104,3 +104,28 @@ stand for selection round k in an own crawl.
 - Verdict rule is stated in the script's `reasons` output. Result pending: no
   key in any cloud environment; the owner runs it locally and pastes the
   summary. The sanitized report goes to `riot-discovery/` (gitignored).
+
+## 2026-10-15 addendum: Headliners (patch 26.21) in the probe
+
+PBE reading by the Champion pages specificity audit thread (2026-10-15): the
+26.21 Headliner bands change what a `playerAugmentN` row can hold.
+
+- Pentakill shows a separate ability-upgrade screen (HEAVY / POWER / THRASH,
+  DOOM at level 18). Its choices are augment registry rows 3170–3173 plus a
+  blank 3176 (`GoH_PentakillAug_*`), so a Pentakill game may write up to two of
+  them into augment slots. The probe drops them before any count
+  (`PENTAKILL_UPGRADE_ROSTER_IDS`, `pentakillUpgrades` per row); positions of
+  the cards around them are kept. They never enter statistics (plan 26.21 P4).
+- K/DA grants one extra, normal 3-card pick when the four photocards are
+  collected, at no fixed level. On a Headliner patch (`info.gameVersion`
+  16.21+, repo label 26.21+) a clean row holding exactly one pick more than its
+  level opened is read as that grant (`extraPick: "kda-candidate"`) and leaves
+  the rarity-sync and silver-silver tests like a Transmute holder; the fill-shape
+  test still applies. Two picks beyond the level stays an over-level failure.
+  Before 26.21 the same shape is a failure, so the 26.20 window (plan P15) is
+  the clean one for the verdict.
+- Whether Match-V5 names the headlining band is unknown. The probe lists any
+  payload key that looks like it (`headlinerFieldCandidates`, names only, no
+  values) so the first 26.21 run answers it; without such a field no
+  per-Headliner statistic can come from Riot data, and the K/DA share can only
+  be estimated from rows holding one extra pick.

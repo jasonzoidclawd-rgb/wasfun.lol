@@ -3,6 +3,8 @@ import {
   aggregateSlotEvidence,
   analyzeMatchSlots,
   buildAugmentLookup,
+  findHeadlinerFieldCandidates,
+  isHeadlinerPatch,
   roundsOpenedAtLevel,
   summarizeTimelineAugmentEvents,
   type AugmentLookup,
@@ -19,8 +21,12 @@ const lookup: AugmentLookup = buildAugmentLookup({
     { augmentId: "ARAM_TransmuteChaos", name: "Transmute: Chaos", rarity: "prismatic", cdragon: { rosterId: 1243 } },
     { augmentId: "ARAM_PandorasBox", name: "Pandora's Box", rarity: "prismatic", cdragon: { rosterId: 12317 } },
     { augmentId: "NoRoster", name: "No roster id", rarity: "gold", cdragon: {} },
+    // Pentakill ability upgrades land in the registry as gold "augments" (26.21 PBE)
+    { augmentId: "GoH_PentakillAug_Q", name: "HEAVY", rarity: "gold", cdragon: { rosterId: 3170 } },
+    { augmentId: "GoH_PentakillAug_Generic", name: "", rarity: "gold", cdragon: { rosterId: 3176 } },
   ],
 });
+const HEADLINER_VERSION = { gameVersion: "16.21.8282428.1234" };
 
 type Row = { slots: number[]; level: number; win?: boolean };
 
@@ -125,6 +131,97 @@ describe("analyzeMatchSlots", () => {
     ]);
   });
 
+  it("drops Pentakill upgrade rows from the picks and keeps the positions of the cards around them", () => {
+    const rows: Row[] = [
+      // HEAVY taken on the Pentakill screen after pick 1; it sits in playerAugment2 and is not a card
+      { slots: [11, 3170, 21, 31, 0], level: 16 },
+      // blank Pentakill row (3176) known only by its augmentId pattern, after all four picks
+      { slots: [11, 21, 31, 22, 3176], level: 16 },
+      // unknown-to-catalog Pentakill id still dropped by roster id
+      { slots: [12, 22, 31, 3172, 0], level: 12 },
+      { slots: [12, 22, 31, 0, 0], level: 12 },
+    ];
+    const match = mayhemMatch("TW2_7", rows, HEADLINER_VERSION);
+    for (const p of match.info.participants as Array<Record<string, unknown>>) {
+      p.playerAugment5 = rows[(p.participantId as number) - 1].slots[4] ?? 0;
+    }
+    const a = analyzeMatchSlots(match, lookup);
+    expect(a.headlinerPatch).toBe(true);
+    expect(a.participants[0]).toMatchObject({
+      filled: 3,
+      picks: [11, 21, 31],
+      cardSlots: [11, 21, 31, 0],
+      pentakillUpgrades: [3170],
+      pattern: "prefix",
+      extraPick: "none",
+      overLevel: false,
+      unmapped: [],
+    });
+    expect(a.participants[1]).toMatchObject({ filled: 4, pentakillUpgrades: [3176], overLevel: false });
+    expect(a.participants[2]).toMatchObject({ filled: 3, pentakillUpgrades: [3172], unmapped: [], overLevel: false });
+    expect(a.pentakillParticipants).toBe(3);
+    expect(a.excludedParticipants).toBe(0);
+    // slot 2 is gold for every row once the upgrade row is removed
+    expect(a.slotRarityAgreement[1]).toMatchObject({ slot: 2, filled: 4, modal: "gold", agreement: 1 });
+    expect(a.slotRarityAgreement[4]).toMatchObject({ slot: 5, filled: 0 });
+  });
+
+  it("reads one pick beyond the level as the K/DA extra pick on a Headliner patch, and as over-level before it", () => {
+    const rows: Row[] = [
+      // photocards completed at level 6, after pick 1, while dead: two silvers at one opened round
+      { slots: [11, 12, 0, 0, 0], level: 6 },
+      { slots: [11, 21, 0, 0, 0], level: 9 },
+      { slots: [12, 21, 0, 0, 0], level: 9 },
+      // full game with the K/DA pick: five cards at level 16
+      { slots: [11, 21, 31, 22, 12], level: 16 },
+      // two beyond the level is still a failure
+      { slots: [11, 21, 31, 22, 12], level: 10 },
+    ];
+    const withSlot5 = (match: ReturnType<typeof mayhemMatch>) => {
+      for (const p of match.info.participants as Array<Record<string, unknown>>) {
+        p.playerAugment5 = rows[(p.participantId as number) - 1].slots[4] ?? 0;
+      }
+      return match;
+    };
+    const live = analyzeMatchSlots(withSlot5(mayhemMatch("TW2_8", rows, HEADLINER_VERSION)), lookup);
+    expect(live.participants.map((p) => p.extraPick)).toEqual(["kda-candidate", "none", "none", "kda-candidate", "none"]);
+    expect(live.participants.map((p) => p.overLevel)).toEqual([false, false, false, false, true]);
+    expect(live.kdaCandidates).toBe(2);
+    expect(live.overLevelParticipants).toBe(1);
+    // K/DA rows leave the order tests: the silver-silver pair at row 0 is not a violation, slot 2 agreement uses the others
+    expect(live.excludedParticipants).toBe(2);
+    expect(live.silverSilverViolations).toBe(0);
+    expect(live.slotRarityAgreement[1]).toMatchObject({ slot: 2, filled: 3, modal: "gold", agreement: 1 });
+
+    const before = analyzeMatchSlots(withSlot5(mayhemMatch("TW2_9", rows, { gameVersion: "16.20.8248524.1" })), lookup);
+    expect(before.headlinerPatch).toBe(false);
+    expect(before.kdaCandidates).toBe(0);
+    expect(before.participants.map((p) => p.extraPick)).toEqual(["none", "none", "none", "none", "none"]);
+    expect(before.overLevelParticipants).toBe(3);
+    expect(before.silverSilverViolations).toBe(1);
+  });
+
+  it("knows which gameVersion numbering carries Headliners", () => {
+    expect(isHeadlinerPatch("16.20.8248524.1")).toBe(false);
+    expect(isHeadlinerPatch("16.21.8282428.1")).toBe(true);
+    expect(isHeadlinerPatch("17.1.1.1")).toBe(true);
+    expect(isHeadlinerPatch("26.20.1")).toBe(false);
+    expect(isHeadlinerPatch("26.21")).toBe(true);
+    expect(isHeadlinerPatch("27.1")).toBe(true);
+    expect(isHeadlinerPatch(null)).toBeNull();
+    expect(isHeadlinerPatch("pbe")).toBeNull();
+  });
+
+  it("lists payload keys that could name the headlining band, without reading their values", () => {
+    const match = mayhemMatch("TW2_10", orderedRows, { headlinerBandId: 3, teams: [{ teamId: 100, bans: [] }] });
+    for (const p of match.info.participants as Array<Record<string, unknown>>) {
+      p.challenges = { kda: 4.5, photocardsCollected: 4 };
+      p.missions = { playerScore0: 1 };
+    }
+    expect(findHeadlinerFieldCandidates(match)).toEqual(["info.headlinerBandId", "info.participants[].challenges.photocardsCollected"]);
+    expect(analyzeMatchSlots(mayhemMatch("TW2_11", orderedRows), lookup).headlinerFieldCandidates).toEqual([]);
+  });
+
   it("classifies Arena and augment-less matches apart from Mayhem", () => {
     expect(analyzeMatchSlots(mayhemMatch("NA1_3", orderedRows, { gameMode: "CHERRY", mapId: 30 }), lookup).kind).toBe("arena");
     const none = orderedRows.map((r) => ({ ...r, slots: [0, 0, 0, 0] }));
@@ -163,6 +260,29 @@ describe("aggregateSlotEvidence", () => {
     expect(evidence.overLevelParticipants).toBe(0);
     expect(evidence.silverSilverViolations).toBe(0);
     expect(evidence.reasons[0]).toContain("12 excluded");
+  });
+
+  it("stays supported on a Headliner patch with K/DA extra picks and Pentakill upgrade rows in the mix", () => {
+    // row 0: K/DA 5th pick at level 16; row 1: Pentakill HEAVY in slot 2; the rest ordered
+    const rows: Row[] = [{ slots: [11, 21, 31, 22, 12], level: 16 }, { slots: [11, 3170, 21, 31, 22], level: 16 }, ...orderedRows.slice(2)];
+    const analyses = Array.from({ length: 12 }, (_, i) => {
+      const match = mayhemMatch(`TW2_${i}`, rows, HEADLINER_VERSION);
+      for (const p of match.info.participants as Array<Record<string, unknown>>) {
+        p.playerAugment5 = rows[(p.participantId as number) - 1].slots[4] ?? 0;
+      }
+      return analyzeMatchSlots(match, lookup);
+    });
+    const evidence = aggregateSlotEvidence(analyses);
+    expect(evidence.verdict).toBe("supported");
+    expect(evidence.headlinerMatches).toBe(12);
+    expect(evidence.kdaCandidates).toBe(12);
+    expect(evidence.pentakillParticipants).toBe(12);
+    expect(evidence.excludedParticipants).toBe(12);
+    expect(evidence.cleanParticipants).toBe(108);
+    expect(evidence.overLevelParticipants).toBe(0);
+    expect(evidence.unmappedIds).toEqual([]);
+    expect(evidence.perSlot[4]).toMatchObject({ slot: 5, filled: 0 });
+    expect(evidence.reasons[1]).toContain("12 rows read as K/DA extra picks, 12 rows carried Pentakill upgrade ids");
   });
 
   it("is inconclusive when too few rows are free of extra-granting augments", () => {

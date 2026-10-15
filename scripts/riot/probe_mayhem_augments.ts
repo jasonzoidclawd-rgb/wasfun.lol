@@ -130,8 +130,9 @@ function printSummary(report: Report): void {
     "",
     `Mayhem augment-order probe (${report.mode}${report.platform ? `, ${report.platform}` : ""}) — ${report.generatedAt}`,
     `Matches read by kind: ${JSON.stringify(report.matchKinds)}`,
-    `Mayhem-like matches: ${e.matches} · participants with picks: ${e.filledParticipants} of ${e.participants} · holding Transmute/Pandora's Box (excluded from order tests): ${e.excludedParticipants}`,
+    `Mayhem-like matches: ${e.matches} · participants with picks: ${e.filledParticipants} of ${e.participants} · excluded from order tests (Transmute/Pandora's Box/K/DA extra pick): ${e.excludedParticipants}`,
     `queueIds: ${JSON.stringify(e.queueIds)} · gameVersions: ${JSON.stringify(e.gameVersions)}`,
+    `Headliners (26.21+): ${e.headlinerMatches} matches · K/DA extra-pick candidates: ${e.kdaCandidates} · rows with Pentakill upgrade ids 3170-3173/3176 (dropped before counting): ${e.pentakillParticipants} · band-naming keys found: ${e.headlinerFieldCandidates.length ? e.headlinerFieldCandidates.join(", ") : "none"}`,
     `Fill shape: prefix share ${e.prefixShare === null ? "n/a" : e.prefixShare.toFixed(3)} · participants with holes: ${e.holeParticipants}`,
     `Slot rarity agreement (tier sync): ${e.perSlot
       .map((s) => `slot${s.slot} ${s.meanAgreement === null ? "n/a" : s.meanAgreement.toFixed(2)} (${s.filled} picks, ${s.matchesMeasured} matches)`)
