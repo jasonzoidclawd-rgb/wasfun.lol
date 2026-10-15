@@ -28,6 +28,7 @@ from datetime import datetime
 from pathlib import Path
 
 from aramgg_adapter_contract import (
+    MAX_AUGMENT_STAGE,
     PROFILE_UNITS,
     BatchValidationError,
     NormalizedAramggBatch,
@@ -52,6 +53,10 @@ TIER_ORDER = ("S", "A", "B", "C", "D")
 DATA_PATH_RE = re.compile(r"data/(\d{2}\.\d{1,2})-(\d{8})-([0-9a-f]{6,64})")
 # a release with more than this share of champions missing their file is broken, not thin
 MAX_MISSING_DETAIL_SHARE = 0.05
+# 26.21 Pentakill Headliner: the HEAVY/POWER/THRASH/DOOM ability-upgrade screen uses augment ids
+# 3170-3173 (+ a blank 3176; 3174-3175 do not exist). Not offered cards, so never augment statistics,
+# whatever the catalog says (plan wasfun-patch-26.21 section 1f).
+HEADLINER_UPGRADE_IDS = frozenset({"3170", "3171", "3172", "3173", "3176"})
 # champion.stats fields ARAMKit publishes as 0..1 fractions (damageShare 0.2096 seen 2026-10-13)
 FRACTION_PROFILE_FIELDS = ("damageShare", "killParticipation")
 
@@ -265,6 +270,7 @@ class AramkitNormalizer:
         rarity_of: dict[str, str] = {}
         not_in_catalog: list[str] = []
         not_published: list[str] = []
+        upgrades: list[str] = []
         seen: set[str] = set()
         for i, row in enumerate(_augment_rows(payload)):
             where = f"augment-rankings.json all[{i}]"
@@ -272,6 +278,9 @@ class AramkitNormalizer:
             if aid in seen:
                 raise BatchValidationError(f"augment-rankings.json: augment {aid} listed twice")
             seen.add(aid)
+            if aid in HEADLINER_UPGRADE_IDS:
+                upgrades.append(aid)
+                continue
             card = self.catalog.get(aid)
             if card is None:
                 not_in_catalog.append(aid)
@@ -295,6 +304,7 @@ class AramkitNormalizer:
         # for the champion rows if ARAMKit is the only source; leave it out and say so
         self.report["augmentsNotInCatalog"] = sorted(not_in_catalog, key=_id_order)
         self.report["globalAugmentsNotPublished"] = sorted(not_published, key=_id_order)
+        self.report["headlinerUpgradesExcluded"] = sorted(upgrades, key=_id_order)
         return out, rarity_of
 
     def global_rows(self, version: object, global_augments: object) -> tuple[NormalizedGlobalAugment, ...]:
@@ -314,12 +324,18 @@ class AramkitNormalizer:
             where = f"champion-details/{cid} stage {label}"
             if not str(label).isdigit():
                 raise BatchValidationError(f"{where}: stage label is not a pick number")
+            if int(label) > MAX_AUGMENT_STAGE:
+                # past the K/DA fifth pick nothing is known to exist; drop it rather than fail the release
+                found["stagesBeyondLastPick"].append([cid, label])
+                continue
             if not isinstance(rows, list):
                 raise BatchValidationError(f"{where}: not a list")
             for row in rows:
                 if not isinstance(row, dict):
                     raise BatchValidationError(f"{where}: row is not an object")
                 aid = source_id(row.get("id"), f"{where} id")
+                if aid in HEADLINER_UPGRADE_IDS:
+                    continue
                 games = to_count(row.get("sampleCount"), f"{where} augment {aid} sampleCount")
                 win = to_pct(row.get("winRate"), SCALE, f"{where} augment {aid} winRate")
                 if not games or win is None:
@@ -357,6 +373,8 @@ class AramkitNormalizer:
             if aid in seen:
                 raise BatchValidationError(f"{where}: listed twice")
             seen.add(aid)
+            if aid in HEADLINER_UPGRADE_IDS:
+                continue
             rarity = rarity_of.get(aid) or (self.catalog.get(aid) or {}).get("rarity")
             if rarity is None:
                 found["championAugmentsNotInCatalog"].append([cid, aid])
@@ -400,7 +418,7 @@ class AramkitNormalizer:
                 f"per-champion files for {len(details)} champions, the ranking lists {len(wanted)}")
         found: dict[str, list] = {"perChampionFileMissing": [], "championAugmentsNotInCatalog": [],
                                   "championAugmentOutcomesNotPublished": [], "stageRowsWithoutOutcome": [],
-                                  "stageRowsWithoutAllStagesRow": [], "highBracketFileMissing": [],
+                                  "stageRowsWithoutAllStagesRow": [], "stagesBeyondLastPick": [], "highBracketFileMissing": [],
                                   "profileFieldsNotRecognised": [], "highBracketListMissing": found_high}
         champions: list[NormalizedChampion] = []
         for cid in wanted:
