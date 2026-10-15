@@ -66,6 +66,7 @@ export async function ChampionPickStages({
                           </span>
                           <span className="block text-[12.5px] font-medium leading-[1.3] text-[var(--color-text-muted)] tabular">
                             {t("pickStagesGames", { games: k(r.games) })}
+                            {r.pr != null && ` · ${t("pickStagesPr", { pr: r.pr.toFixed(1) })}`}
                           </span>
                         </span>
                         <span className="text-right font-display text-[19px] font-extrabold leading-none tabular">

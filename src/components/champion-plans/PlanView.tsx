@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { providerMessageKey, type StatsProvider } from "@/lib/data/stats-provider-shared";
@@ -8,7 +8,7 @@ import { AugmentIcon } from "@/components/augments/AugmentIcon";
 import { Delta } from "@/components/ui/broadcast";
 import { useChampionPlanMeter } from "@/lib/champion-plans/useMeter";
 import { SIGN_IN_BONUS } from "@/lib/champion-plans/meter";
-import type { ChampionPlan, PlanRow } from "@/lib/champion-plans/build";
+import { comparePlanRows, type ChampionPlan, type PlanRow } from "@/lib/champion-plans/build";
 
 const RARITY_EDGE: Record<string, { bg: string; fg: string; edge: string }> = {
   prismatic: { bg: "rgba(200,150,255,0.15)", fg: "#c896ff", edge: "rgba(200,150,255,0.4)" },
@@ -16,15 +16,41 @@ const RARITY_EDGE: Record<string, { bg: string; fg: string; edge: string }> = {
   silver: { bg: "rgba(148,163,184,0.15)", fg: "#94a3b8", edge: "rgba(148,163,184,0.4)" },
 };
 const KIT = new Set(["attack", "ability", "cc", "crit", "dot", "haste", "heal_shield", "movement", "on_hit", "tank", "mana"]);
+const k = (n: number) => (n >= 1000 ? `${(n / 1000).toFixed(n >= 10000 ? 0 : 1)}k` : String(n));
 
 /**
- * A champion's plan. Global WR/PR stay public for every offered augment.
+ * A champion's plan. WR/PR stay public for every offered augment: the
+ * champion's own, switchable to one pick, when the plan's scope is "champion";
+ * each augment's all-champion value otherwise.
  * Opening a daily plan unlocks the fit rationale for the full ranked list;
  * the top pick's rationale remains visible even when the meter is exhausted.
  */
 export function PlanView({ slug, champion, plan, provider }: { slug: string; champion: string; plan: ChampionPlan; provider: Pick<StatsProvider, "id" | "name" | "perChampionAugmentWr"> }) {
   const t = useTranslations("planMeter");
   const tb = useTranslations("bc");
+  const tc = useTranslations("champion");
+  const own = plan.scope === "champion";
+  const [pick, setPick] = useState<string | null>(null);
+  // One pick re-ranks each column by the champion's numbers at that pick; an
+  // augment never taken at that pick stays listed, unmeasured, at the end.
+  const columns = useMemo(() => {
+    const collator = new Intl.Collator();
+    return plan.columns.map((col) => ({
+      rarity: col.rarity,
+      rows: col.rows
+        .map((r) => {
+          const cell = !pick ? { wr: r.wr, pr: r.pr, games: r.games } : (r.stages[pick] ?? { wr: null, pr: null, games: null });
+          return { r, ...cell, name: r.name };
+        })
+        .sort((a, b) => (pick ? comparePlanRows(a, b, plan.minGames, collator) : a.r.n - b.r.n)),
+    }));
+  }, [plan, pick]);
+  const chip = (active: boolean) =>
+    `h-9 border px-3 font-display text-[13px] font-bold uppercase leading-none tracking-[.06em] transition-colors ${
+      active
+        ? "border-[var(--color-neon-primary)] text-[var(--color-text-primary)]"
+        : "border-[var(--color-border-hover)] text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)]"
+    }`;
   const m = useChampionPlanMeter();
   const [toast, setToast] = useState<string | null>(null);
   const tried = useRef(false);
@@ -57,7 +83,9 @@ export function PlanView({ slug, champion, plan, provider }: { slug: string; cha
       : provider.perChampionAugmentWr === "champion-specific"
         ? t("wrNote_championSpecific", { source: provider.name })
         : "";
-  const footnote = t(providerMessageKey("footnote", provider), { champion, wrNote }).replace(/ {2,}/g, " ");
+  const footnote = own
+    ? t("footnoteChampion", { champion, source: provider.name, min: plan.minGames })
+    : t(providerMessageKey("footnote", provider), { champion, wrNote }).replace(/ {2,}/g, " ");
 
   const why = (r: PlanRow) =>
     r.why.kind === "fits"
@@ -74,7 +102,8 @@ export function PlanView({ slug, champion, plan, provider }: { slug: string; cha
         : t("statusStats");
 
   return (
-    <section className="pb-[72px] pt-7">
+    // Game counts show only on the champion's own provider numbers (rendered-HTML lint exception).
+    <section data-provider-counts={own ? "" : undefined} className="pb-[72px] pt-7">
       {locked && (
         <div className="mb-7 flex flex-wrap items-center justify-between gap-x-8 gap-y-[18px] border border-[oklch(0.74_0.19_295_/_0.55)] bg-[var(--color-bg-card)] px-6 py-[22px]">
           <div className="flex-[1_1_360px]">
@@ -103,8 +132,21 @@ export function PlanView({ slug, champion, plan, provider }: { slug: string; cha
         <span className="font-display text-sm font-bold uppercase leading-none tracking-[.08em] text-[var(--color-text-secondary)]">{status}</span>
       </div>
 
+      {own && plan.picks.length > 0 && (
+        <div className="mb-5 flex flex-wrap gap-1.5" role="group" aria-label={tc("augTableAllPicks")}>
+          <button type="button" className={chip(pick === null)} aria-pressed={pick === null} onClick={() => setPick(null)}>
+            {tc("augTableAllPicks")}
+          </button>
+          {plan.picks.map((p) => (
+            <button key={p} type="button" className={chip(pick === p)} aria-pressed={pick === p} onClick={() => setPick(p)}>
+              {tc("pickStagesPick", { pick: p })}
+            </button>
+          ))}
+        </div>
+      )}
+
       <div className="grid gap-x-8 gap-y-5 [grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr))]">
-        {plan.columns.map((col) => {
+        {columns.map((col) => {
           const r = RARITY_EDGE[col.rarity];
           const rows = col.rows;
           return (
@@ -123,18 +165,25 @@ export function PlanView({ slug, champion, plan, provider }: { slug: string; cha
                   <span className="hidden md:inline">{t("colHead")}</span>
                 </span>
               </div>
-              {rows.map((a) => {
-                const showWhy = open || a.n === 1;
+              {rows.map(({ r: a, wr, pr, games }, i) => {
+                const n = i + 1;
+                const showWhy = open || n === 1;
+                const low = own && games !== null && games < plan.minGames;
                 return (
                   <Link
                     key={a.augmentId}
                     href={`/augments/${a.slug}`}
-                    className="grid grid-cols-[22px_40px_minmax(0,1fr)] items-center gap-x-3 border-b border-[var(--color-border-row)] py-3 hover:bg-[var(--color-bg-card)] md:grid-cols-[22px_40px_minmax(0,1fr)_148px]"
+                    className={`grid grid-cols-[22px_40px_minmax(0,1fr)] items-center gap-x-3 border-b border-[var(--color-border-row)] py-3 hover:bg-[var(--color-bg-card)] md:grid-cols-[22px_40px_minmax(0,1fr)_148px] ${low ? "opacity-50" : ""}`}
                   >
-                    <span className="font-display text-xl font-extrabold leading-none text-[var(--color-text-muted)]">{a.n}</span>
+                    <span className="font-display text-xl font-extrabold leading-none text-[var(--color-text-muted)]">{n}</span>
                     <AugmentIcon src={a.icon} name={a.name} rarity={a.rarity} label={tb(`rarity.${col.rarity}`)} size={40} />
                     <span className="min-w-0">
                       <span className="bc-name block">{a.name}</span>
+                      {own && games !== null && (
+                        <span className="block text-[12.5px] font-medium leading-[1.3] text-[var(--color-text-muted)] tabular">
+                          {tc("pickStagesGames", { games: k(games) })}
+                        </span>
+                      )}
                       {/* A metered row simply has no rationale. The one locked
                           banner above is the only upgrade prompt on the page. */}
                       {showWhy && (
@@ -163,9 +212,9 @@ export function PlanView({ slug, champion, plan, provider }: { slug: string; cha
                     <span className="col-start-3 mt-2 flex flex-wrap items-baseline gap-x-2.5 gap-y-1 md:col-start-4 md:mt-0 md:grid md:grid-cols-[26px_minmax(0,1fr)_40px] md:gap-x-1.5 md:gap-y-1.5">
                       <span className="font-display text-[11px] font-bold uppercase tracking-[.08em] text-[var(--color-text-muted)]">{tb("wr")}</span>
                       <span className="text-right font-display text-[22px] font-extrabold leading-none tabular text-[var(--color-text-primary)]">
-                        {a.wr != null ? (
+                        {wr != null ? (
                           <>
-                            {a.wr.toFixed(1)}
+                            {wr.toFixed(1)}
                             <span className="text-[13px] text-[var(--color-text-muted)]">%</span>
                           </>
                         ) : (
@@ -179,9 +228,9 @@ export function PlanView({ slug, champion, plan, provider }: { slug: string; cha
                       <Delta value={a.wrDay} className="text-[13px]" />
                       <span className="ml-1.5 font-display text-[11px] font-bold uppercase tracking-[.08em] text-[var(--color-text-muted)] md:ml-0">{tb("pr")}</span>
                       <span className="text-right font-display text-[18px] font-bold leading-none tabular text-[var(--color-text-secondary)]">
-                        {a.pr != null ? (
+                        {pr != null ? (
                           <>
-                            {a.pr.toFixed(1)}
+                            {pr.toFixed(1)}
                             <span className="text-[12px] text-[var(--color-text-muted)]">%</span>
                           </>
                         ) : (

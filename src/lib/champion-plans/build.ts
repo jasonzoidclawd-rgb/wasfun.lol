@@ -1,16 +1,23 @@
 /**
- * A champion's plan (Broadcast): every offered augment in each rarity, with the
- * augment's global WR + PR and their measured 24H changes, the champion's
- * source appearance rate when available, and a one-line reason.
+ * A champion's plan (Broadcast): every offered augment in each rarity, with a
+ * win rate, pick rate and a one-line reason.
  *
- * Ordering is rarity, then global win rate descending, then localized name —
- * facts the visitor can already see. The engine's graded order is deliberately
+ * When the provider's per-champion rows are the champion's own (feed semantics
+ * "champion-specific", passed in as `champion`), WR, PR and games are the
+ * champion's own with that augment, with the per-pick split for the pick
+ * filter (owner decision 2026-10-13 #25: per-champion and per-pick augment
+ * numbers are public). Otherwise WR/PR are the augment's all-champion values
+ * with their measured 24H changes, plus the source's appearance rate.
+ *
+ * Ordering is rarity, then win rate descending (rows under the minimum games
+ * after the rest), then localized name — facts the visitor can already see. The engine's graded order is deliberately
  * NOT used here: it is a private grading value, and sorting the public table by
  * it would publish a member signal as row position. Grade letters are likewise
  * not shipped. Server-only; null while the kill switch is off.
  */
 import type { PickPayload } from "@/lib/score/pick-payload";
 import type { AugmentStats } from "@/lib/augments/broadcast-stats";
+import type { ChampionAugmentTable } from "@/lib/champions/champion-stats-detail";
 
 export const PLAN_RARITIES = ["prismatic", "gold", "silver"] as const;
 export type PlanWhy = { kind: "fits"; tags: string[] } | { kind: "any" } | { kind: "strong" };
@@ -22,18 +29,45 @@ export type PlanRow = {
   name: string;
   icon: string;
   rarity: string;
-  /** win rate across all champions; null when the global feed has no measurement */
+  /** the champion's own win rate (scope "champion") or the all-champion one (scope "global"); null when unmeasured */
   wr: number | null;
   wrDay: number | null;
-  /** pick rate across all champions */
+  /** the champion's own pick rate (scope "champion") or the all-champion one (scope "global") */
   pr: number | null;
   prDay: number | null;
-  /** provider appearance rate for this champion+augment pair; not a pick rate */
+  /** games behind wr; scope "champion" only */
+  games: number | null;
+  /** pick → the champion's own numbers at that pick; scope "champion" only */
+  stages: Record<string, { wr: number; pr: number | null; games: number }>;
+  /** provider appearance rate for this champion+augment pair; not a pick rate; scope "global" only */
   seen: number | null;
   why: PlanWhy;
 };
 
-export type ChampionPlan = { patch: string; columns: { rarity: (typeof PLAN_RARITIES)[number]; rows: PlanRow[] }[] };
+export type ChampionPlan = {
+  patch: string;
+  /** whose numbers WR/PR are: the champion's own, or each augment's across all champions */
+  scope: "champion" | "global";
+  /** picks with a per-pick split (scope "champion"), ascending */
+  picks: string[];
+  minGames: number;
+  columns: { rarity: (typeof PLAN_RARITIES)[number]; rows: PlanRow[] }[];
+};
+
+/** Rarity-column order: enough games first, then WR desc, unmeasured last, then name. */
+export function comparePlanRows(
+  a: { wr: number | null; games: number | null; name: string },
+  b: { wr: number | null; games: number | null; name: string },
+  minGames: number,
+  collator: Intl.Collator,
+): number {
+  if ((a.wr === null) !== (b.wr === null)) return a.wr === null ? 1 : -1; // unmeasured rows sort after measured ones
+  const thinA = a.games !== null && a.games < minGames;
+  const thinB = b.games !== null && b.games < minGames;
+  if (thinA !== thinB) return thinA ? 1 : -1;
+  if (a.wr !== null && b.wr !== null && a.wr !== b.wr) return b.wr - a.wr;
+  return collator.compare(a.name, b.name);
+}
 
 type CatalogRow = { augmentId?: string; slug: string; icon: string; rarity: string; kit_tags?: string[] };
 
@@ -42,42 +76,41 @@ export function buildChampionPlan(opts: {
   championKit: string[];
   catalog: CatalogRow[];
   stats: AugmentStats | null;
+  /** the champion's own augment rows, present only when the feed is champion-specific */
+  champion?: ChampionAugmentTable | null;
+  /** below this many games a champion row is ranked after the rest */
+  minGames?: number;
   /** used only for the display-name tie-break, so ordering is stable per locale */
   locale?: string;
 }): ChampionPlan {
-  const { payload, championKit, catalog, stats, locale } = opts;
+  const { payload, championKit, catalog, stats, champion, locale, minGames = 0 } = opts;
   const byId = new Map(catalog.filter((a) => a.augmentId).map((a) => [a.augmentId as string, a]));
   const kit = new Set(championKit);
   const collator = new Intl.Collator(locale || "en");
+  const own = champion ? new Map(champion.rows.map((r) => [r.augmentId, r])) : null;
   const columns = PLAN_RARITIES.map((rarity) => ({
     rarity,
     rows: [...(payload.rarities[rarity] ?? [])]
       .flatMap((card) => {
         const cat = byId.get(card.id);
         if (!cat) return [];
-        // The public win rate is the global feed's, joined by augment id, and
-        // nothing else. The provider's per-champion win rate is a copy of the
-        // global value (3114/3114 rows), so falling back to it would present a
-        // copied number as a measurement. An unmeasured augment keeps its row
-        // and renders as unavailable instead.
-        return [{ card, cat, wr: stats?.byId.get(card.id)?.wr ?? null }];
+        // Champion scope: the champion's own row, or nothing (an augment the
+        // champion never took stays listed, unmeasured). Global scope: the
+        // global feed's value joined by augment id, never the provider's
+        // per-champion copy. Neither falls back to the other.
+        const mine = own?.get(card.id);
+        const wr = own ? (mine?.wr ?? null) : (stats?.byId.get(card.id)?.wr ?? null);
+        return [{ card, cat, mine, wr, games: own ? (mine?.games ?? null) : null, name: card.name }];
       })
       // Free ordering is explainable from what the visitor can see: rarity,
-      // then global win rate, then the localized name. It deliberately does NOT
+      // then win rate, then the localized name. It deliberately does NOT
       // use the engine's graded order — that is a private grading value, and
       // ordering by it would leak a member signal into the public surface.
-      .sort((a, b) => {
-        if (a.wr !== b.wr) {
-          if (a.wr === null) return 1; // unmeasured rows sort after measured ones
-          if (b.wr === null) return -1;
-          return b.wr - a.wr;
-        }
-        return collator.compare(a.card.name, b.card.name);
-      })
-      .map(({ card, cat, wr }, i): PlanRow => {
+      .sort((a, b) => comparePlanRows(a, b, minGames, collator))
+      .map(({ card, cat, mine, wr, games }, i): PlanRow => {
         const tags = cat.kit_tags ?? [];
         const hits = tags.filter((t) => kit.has(t));
-        const global = stats?.byId.get(card.id);
+        const global = own ? undefined : stats?.byId.get(card.id);
         return {
           n: i + 1,
           augmentId: card.id,
@@ -87,12 +120,16 @@ export function buildChampionPlan(opts: {
           rarity: cat.rarity,
           wr,
           wrDay: global?.wrDay ?? null,
-          pr: global?.pr ?? null,
+          pr: own ? (mine?.pr ?? null) : (global?.pr ?? null),
           prDay: global?.prDay ?? null,
-          seen: card.pick,
+          games,
+          stages: mine?.stages ?? {},
+          // champion scope: PR is already the champion's own appearance rate
+          seen: own ? null : card.pick,
           why: hits.length ? { kind: "fits", tags: hits } : tags.length ? { kind: "strong" } : { kind: "any" },
         };
       }),
   }));
-  return { patch: payload.meta.patch, columns };
+  const picks = own ? [...new Set(champion!.rows.flatMap((r) => Object.keys(r.stages)))].sort((a, b) => Number(a) - Number(b)) : [];
+  return { patch: payload.meta.patch, scope: own ? "champion" : "global", picks, minGames, columns };
 }
