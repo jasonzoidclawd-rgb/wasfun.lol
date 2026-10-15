@@ -9,6 +9,10 @@ the data holds:
 - a two-decimal percentage ("56.98%");
 - a decimal lift ("+1.3 pp", "−0.4 pp", "lift +2.5");
 - a number followed by "games" (and locale equivalents): we never observe counts.
+  The one exception is a provider's own reported sample size, shown on the
+  champion sections that carry `data-provider-counts` (owner decisions
+  2026-10-13 #25 and 2026-10-14: show every per-champion number the provider
+  carries, games included). Those subtrees skip only this rule.
 
 Scans the visible text of every prerendered page in the Next build output
 (.next/server/app/**/*.html): scripts, styles and attributes are stripped, so
@@ -30,57 +34,83 @@ import sys
 from html.parser import HTMLParser
 from pathlib import Path
 
+COUNT_RULE = "count of games"
+
 RULES: list[tuple[str, re.Pattern[str]]] = [
     ("plus-minus", re.compile(r"±")),
     ("confidence", re.compile(r"\bconfidence\b|置信|信賴度|信頼度|신뢰도", re.I)),
     ("significant", re.compile(r"\bsignifican(?:t|ce)\b|显著|顯著|有意差|유의", re.I)),
     ("two-decimal percentage", re.compile(r"(?<![\d.])\d+\.\d{2}\s*%")),
     ("decimal lift", re.compile(r"[+\-−]\s?\d+\.\d+\s*(?:pp\b|points?\b|個百分點|个百分点|ポイント|%p)", re.I)),
-    ("count of games", re.compile(r"\d[\d,.]*\s*(?:games?\b|場對局|场对局|場比賽|场比赛|試合|게임)", re.I)),
+    (COUNT_RULE, re.compile(r"\d[\d,.]*\s*(?:games?\b|場對局|场对局|場比賽|场比赛|試合|게임)", re.I)),
 ]
 
 
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 
 
+def _pop_to(stack: list[str], tag: str) -> None:
+    """Pop to the matching tag (tolerates sloppy nesting)."""
+    while stack:
+        if stack.pop() == tag:
+            break
+
+
 class _Visible(HTMLParser):
-    """Collects visible text, skipping scripts, styles and data-game-text subtrees."""
+    """Collects visible text, skipping scripts, styles and data-game-text subtrees.
+
+    `parts` is all visible text; `count_parts` leaves out data-provider-counts
+    subtrees, for the count-of-games rule only.
+    """
 
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.parts: list[str] = []
+        self.count_parts: list[str] = []
         self.skip_stack: list[str] = []  # open tags inside a skipped subtree
+        self.counts_stack: list[str] = []  # open tags inside a data-provider-counts subtree
 
     def handle_starttag(self, tag, attrs):
         if tag in VOID:
             return
         if self.skip_stack or tag in ("script", "style", "template") or any(k == "data-game-text" for k, _ in attrs):
             self.skip_stack.append(tag)
+        if self.counts_stack or any(k == "data-provider-counts" for k, _ in attrs):
+            self.counts_stack.append(tag)
 
     def handle_endtag(self, tag):
-        if tag in VOID or not self.skip_stack:
+        if tag in VOID:
             return
-        # pop to the matching tag (tolerates sloppy nesting)
-        while self.skip_stack:
-            if self.skip_stack.pop() == tag:
-                break
+        if self.skip_stack:
+            _pop_to(self.skip_stack, tag)
+        if self.counts_stack:
+            _pop_to(self.counts_stack, tag)
 
     def handle_data(self, data):
         if not self.skip_stack:
             self.parts.append(data)
+            if not self.counts_stack:
+                self.count_parts.append(data)
+
+
+def _join(parts: list[str]) -> str:
+    return re.sub(r"\s+", " ", " ".join(parts))
 
 
 def visible_text(page: str) -> str:
     parser = _Visible()
     parser.feed(page)
-    return re.sub(r"\s+", " ", " ".join(parser.parts))
+    return _join(parser.parts)
 
 
 def lint(root: Path) -> list[tuple[str, str, str]]:
     problems = []
     for path in sorted(root.rglob("*.html")):
-        text = visible_text(path.read_text(encoding="utf-8", errors="replace"))
+        parser = _Visible()
+        parser.feed(path.read_text(encoding="utf-8", errors="replace"))
+        texts = {True: _join(parser.count_parts), False: _join(parser.parts)}
         for name, pattern in RULES:
+            text = texts[name == COUNT_RULE]
             for m in pattern.finditer(text):
                 context = text[max(0, m.start() - 50) : m.end() + 30].strip()
                 problems.append((str(path.relative_to(root)), name, context))

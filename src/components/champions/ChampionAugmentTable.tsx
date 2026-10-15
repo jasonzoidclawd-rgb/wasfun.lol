@@ -94,7 +94,7 @@ export function ChampionAugmentTable({
     : highCol ? COLS_HIGH : COLS_BASE;
 
   return (
-    <section aria-labelledby="champion-augment-table" className="border-t border-[var(--color-border-default)] py-10">
+    <section data-provider-counts aria-labelledby="champion-augment-table" className="border-t border-[var(--color-border-default)] py-10">
       <h2 id="champion-augment-table" className="bc-h2">{t("augTableTitle", { champion: championName })}</h2>
       <p className="mt-2 max-w-[640px] text-[14.5px] leading-normal text-[var(--color-text-secondary)]">
         {t("augTableLead", { champion: championName, wr: championWr !== null ? `${championWr.toFixed(1)}%` : "–", min: minGames })}
