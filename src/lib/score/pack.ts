@@ -118,6 +118,7 @@ export function resetScorePack(): void {
 /** The feed's own provider id as users know it: the numbers are never labelled with another provider. */
 export function providerLabel(provider: string | undefined): string {
   if (provider === "aramgg") return "aramgg.com";
+  if (provider === "aramkit") return "aramkit.com";
   return provider ?? "unknown";
 }
 

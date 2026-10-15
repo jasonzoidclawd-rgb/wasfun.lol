@@ -94,6 +94,35 @@ describe("champion plan full public WR/PR", () => {
     expect(rows[1]).toMatchObject({ pr: 29, seen: null });
   });
 
+  test("champion scope shows the champion's own WR/PR/games and per-pick split, never the global value", () => {
+    const payload = payloadWith(3);
+    const catalog = payload.rarities.prismatic.map((card) => ({ augmentId: card.id, slug: card.id.toLowerCase(), icon: "", rarity: "prismatic" }));
+    const stats: AugmentStats = {
+      patch: "26.19",
+      dataDate: "2026-09-25",
+      byId: new Map(payload.rarities.prismatic.map((card) => [card.id, { wr: 99, pr: 99, wrDay: 1, prDay: 1 }])),
+    };
+    const row = (augmentId: string, wr: number, games: number, stages: Record<string, { wr: number; pr: number | null; games: number }> = {}) => ({
+      augmentId, wr, pr: 2, games, lift: null, tier: null, picks: [], highWr: null, highGames: null, stages,
+    });
+    const plan = buildChampionPlan({
+      payload,
+      championKit: [],
+      catalog,
+      stats,
+      // A0 is the best WR but thin; A1 has a per-pick split; A2 was never taken
+      champion: { championWr: 50, rows: [row("A0", 70, 100), row("A1", 55, 5000, { "1": { wr: 54, pr: 1.5, games: 3000 }, "2": { wr: 57, pr: 0.5, games: 2000 } })] },
+      minGames: 400,
+    });
+    expect(plan.scope).toBe("champion");
+    expect(plan.picks).toEqual(["1", "2"]);
+    const rows = plan.columns[0].rows;
+    expect(rows.map((r) => r.augmentId)).toEqual(["A1", "A0", "A2"]);
+    expect(rows[0]).toMatchObject({ wr: 55, pr: 2, games: 5000, wrDay: null, prDay: null, seen: null });
+    expect(rows[0].stages["2"]).toEqual({ wr: 57, pr: 0.5, games: 2000 });
+    expect(rows[2]).toMatchObject({ wr: null, pr: null, games: null, stages: {} });
+  });
+
   test("the shared plan route renders every row's statistics even when rationale is metered", () => {
     const view = readFileSync(path.join(ROOT, "src/components/champion-plans/PlanView.tsx"), "utf8");
     const page = readFileSync(path.join(ROOT, "src/app/[locale]/champions/[slug]/plan/page.tsx"), "utf8");
@@ -101,8 +130,8 @@ describe("champion plan full public WR/PR", () => {
 
     expect(view).toContain("const rows = col.rows;");
     expect(view).not.toContain("col.rows.slice(0, 1)");
-    expect(view).toContain("a.pr.toFixed(1)");
-    expect(view).toContain("a.wr.toFixed(1)");
+    expect(view).toContain("pr.toFixed(1)");
+    expect(view).toContain("wr.toFixed(1)");
     expect(build).not.toContain("PLAN_SIZE");
     expect(build).not.toContain(".slice(0,");
     expect(page).toContain("champions.map((c) => ({ locale, slug: c.slug }))");

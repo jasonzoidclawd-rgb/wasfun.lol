@@ -233,7 +233,7 @@ export function MainWindow() {
       </section>
 
       <footer className="mw-footer">
-        <p>Statistics: ARAMGG · arammayhem.com · Game data: Riot Data Dragon</p>
+        <p>Statistics: ARAMKit · ARAMGG · arammayhem.com · Game data: Riot Data Dragon</p>
         <button type="button" className="mw-link" onClick={() => void openUrl(SITE_URL)}>
           wasfun.lol
         </button>

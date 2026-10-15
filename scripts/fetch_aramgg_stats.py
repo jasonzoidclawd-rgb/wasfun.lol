@@ -116,15 +116,16 @@ def check_patch_against_structural(stats_patch: str, structural_patch: str | Non
         raise ReleaseMismatch(f"statistics patch {stats_patch} is not within two releases of the structural patch {structural_patch}")
 
 
-def _unchanged_release(data_dir: Path, identity: str | None) -> dict | None:
-    """Both promoted feeds, when they already hold this release from this lane version."""
+def _unchanged_release(data_dir: Path, identity: str | None,
+                       provider: str = PROVIDER, lane_version: int = LANE_VERSION) -> dict | None:
+    """Both promoted feeds, when they already hold this release from this provider and lane version."""
     if not identity:
         return None
     docs = [_read(data_dir / name) for name in FEEDS]
     for doc in docs:
         provenance = (doc or {}).get("provenance") or {}
-        if not doc or provenance.get("provider") != PROVIDER or doc.get("dataVersion") != identity \
-                or provenance.get("laneVersion") != LANE_VERSION:
+        if not doc or provenance.get("provider") != provider or doc.get("dataVersion") != identity \
+                or provenance.get("laneVersion") != lane_version:
             return None
     return dict(zip(FEEDS, docs))
 
@@ -171,8 +172,8 @@ def _reject_unreviewed(rows: list[dict] | None) -> None:
     if unreviewed:
         sample = ", ".join(f"{r['sourceSlug']}:{r['name']} ({r['identity']})" for r in unreviewed[:8])
         raise ValueError(
-            f"{len(unreviewed)} live ARAMGG augments need identity review "
-            f"before paid champion fetch: {sample}"
+            f"{len(unreviewed)} live provider augments need identity review "
+            f"before the per-champion fetch: {sample}"
         )
 
 
@@ -224,7 +225,7 @@ def run_refresh(
         raise ValueError("replay needs an archive_dir")
     recover_pending_transaction(data_dir)
     stage = "contract"
-    scratch = Path(tempfile.mkdtemp(prefix="aramgg-refresh-"))
+    scratch = Path(tempfile.mkdtemp(prefix=f"{contract.provider}-refresh-"))
     archive = RawArchive(archive_dir) if archive_dir is not None else None
     try:
         validate_contract_for_ingest(contract)
@@ -268,7 +269,8 @@ def run_refresh(
             release_patch = getattr(normalizer, "release_patch", None)
             if release_patch is not None:
                 check_patch_against_structural(release_patch(raw["version"]), structural_patch)
-            current = None if force else _unchanged_release(data_dir, identity)
+            current = None if force else _unchanged_release(data_dir, identity, contract.provider,
+                                                            contract.lane_version)
             if current is not None:
                 # Nothing new to fetch. The rows, fetchedAt and observation clocks stay
                 # as they are (an old observation keeps ageing); checkedAt records that

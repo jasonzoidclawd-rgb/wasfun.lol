@@ -434,13 +434,18 @@ def _read_previous(path: Path) -> dict | None:
         return None
 
 
+# providers whose promoted feeds this legacy lane never replaces
+PROMOTED_PROVIDERS = ("aramgg", "aramkit")
+
+
 def promoted_aramgg_feeds() -> list[str]:
-    """The feeds that already hold a promoted ARAMGG snapshot. This legacy lane never replaces them: once ARAMGG
-    has promoted, only the ARAMGG lane may write these files (owner constraint, 2026-10-07)."""
+    """The feeds that already hold a promoted ARAMGG (or ARAMKit) snapshot. This legacy lane never replaces them:
+    once a production provider has promoted, only a production lane may write these files (owner constraint,
+    2026-10-07; ARAMKit since 2026-10-13)."""
     held = []
     for path in (AUGMENT_STATS_PATH, CHAMPION_BUILD_PATH):
         previous = _read_previous(path) or {}
-        if (previous.get("provenance") or {}).get("provider") == "aramgg":
+        if (previous.get("provenance") or {}).get("provider") in PROMOTED_PROVIDERS:
             held.append(path.name)
     return held
 
@@ -453,7 +458,7 @@ def main(argv: list[str] | None = None) -> int:
 
     held = promoted_aramgg_feeds()
     if held:
-        print(f"✗ {', '.join(held)} hold a promoted ARAMGG snapshot; the legacy scrape does not replace it",
+        print(f"✗ {', '.join(held)} hold a promoted production-provider snapshot; the legacy scrape does not replace it",
               file=sys.stderr)
         return 4
 
