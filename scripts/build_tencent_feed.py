@@ -53,7 +53,7 @@ HAS_CJK = re.compile(r"[一-鿿]")
 
 MAYHEM_START = "海克斯大乱斗"
 # Top-level sections that can follow the Mayhem block (26.12: Arena; 26.20 had no Arena block).
-MAYHEM_END_MARKERS = ["斗魂竞技场", "极地大乱斗", "经典模式", "召唤师峡谷", "云顶之弈", "即将上线", "皮肤", "5人排位"]
+SECTION_END_MARKERS = ["斗魂竞技场", "极地大乱斗", "经典模式", "召唤师峡谷", "云顶之弈", "即将上线", "皮肤", "5人排位"]
 REMOVED_START = "已移除的强化符文"
 ADDED_START = "新增的强化符文"
 ADJUSTED_START = "强化符文调整"
@@ -142,7 +142,7 @@ def _slice_between(text: str, start_marker: str, end_markers: list[str]) -> str:
 
 
 def _mayhem_section(page_text: str) -> str:
-    return _slice_between(page_text, MAYHEM_START, MAYHEM_END_MARKERS)
+    return _slice_between(page_text, MAYHEM_START, SECTION_END_MARKERS)
 
 
 def has_mayhem_section(page_text: str) -> bool:
