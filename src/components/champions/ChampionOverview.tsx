@@ -127,11 +127,11 @@ export async function ChampionOverview({
             <span />
             <span className="grid grid-cols-[minmax(0,1fr)_38px] gap-x-2 md:grid-cols-[minmax(0,1fr)_46px]">
               <span className="text-right text-[var(--color-text-primary)]">{tb("wr")}</span>
-              <span>{tb("day")}</span>
+              <span>{ownStats ? null : tb("day")}</span>
             </span>
             <span className="grid grid-cols-[minmax(0,1fr)_38px] gap-x-2 md:grid-cols-[minmax(0,1fr)_46px]">
               <span className="text-right text-[var(--color-text-primary)]">{tb("pr")}</span>
-              <span>{tb("day")}</span>
+              <span>{ownStats ? null : tb("day")}</span>
             </span>
           </div>
         )}
@@ -170,7 +170,7 @@ export async function ChampionOverview({
           </ol>
         ) : (
           <p className="mt-2 text-[15px] font-medium leading-[1.5] text-[var(--color-text-secondary)]">
-            {t("overviewNoSynergy", { champion: championName })}
+            {t(ownStats ? "overviewNoSynergyOwn" : "overviewNoSynergy", { champion: championName })}
           </p>
         )}
 

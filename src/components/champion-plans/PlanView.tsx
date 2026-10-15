@@ -162,7 +162,7 @@ export function PlanView({ slug, champion, plan, provider }: { slug: string; cha
                 </span>
                 <span className="flex flex-wrap items-baseline gap-x-2.5 font-display text-xs font-semibold uppercase leading-none tracking-[.1em] text-[var(--color-text-muted)]">
                   <span>{t("offered", { count: rows.length })}</span>
-                  <span className="hidden md:inline">{t("colHead")}</span>
+                  <span className="hidden md:inline">{t(own ? "colHeadOwn" : "colHead")}</span>
                 </span>
               </div>
               {rows.map(({ r: a, wr, pr, games }, i) => {
