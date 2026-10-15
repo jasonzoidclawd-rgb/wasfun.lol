@@ -18,7 +18,7 @@ concurrency:
 
 jobs:
   update:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, macOS, wasfun-ci]
     permissions:
       contents: write
       issues: write
@@ -47,6 +47,12 @@ jobs:
           # snapshot is never replaced by another provider. Set the lane to
           # anything but "on" to stop calling ARAMGG.
           WASFUN_ARAMGG_LANE: "on"
+          # ARAMKit public statistics files: tried before ARAMGG (owner decision
+          # "Switch now", 2026-10-13, an owner-accepted terms risk recorded in
+          # scripts/aramkit_contract.py, not a licence). Once ARAMKit has
+          # promoted, ARAMGG is not called. Set to anything but "on" to hand the
+          # feeds back to ARAMGG.
+          WASFUN_ARAMKIT_LANE: "on"
           ARAMGG_DATA_API_KEY: ${{ secrets.ARAMGG_DATA_API_KEY }}
         run: ./scripts/update-data.sh
 

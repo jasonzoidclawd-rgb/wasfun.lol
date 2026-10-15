@@ -36,8 +36,6 @@ const NON_MAYHEM_IDS = new Set([
   222141, // Cappa Juice
   6032, 550007, // test/placeholder items
   3128, // Deathfire Grasp (removed patch 5.11)
-  2019, // Steel Sigil (Arena item)
-  2021, // Tunneler (Arena item)
   4402, // Innervating Locket (Arena; only old-style art exists, no ARAM variant)
   994403, // "Golden Spatula" — duplicate of "The Golden Spatula" in mayhemExclusive
 ]);

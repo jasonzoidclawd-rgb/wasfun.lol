@@ -13,7 +13,7 @@ concurrency:
 
 jobs:
   update-pbe-preview:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, macOS, wasfun-ci]
     permissions:
       contents: write
 

@@ -56,6 +56,13 @@ so a checked-in snapshot only drifts.
   accepted-risk interpretation, not a licence: no raw or bulk ARAMGG data, no API
   resale through membership. Model C (`scripts/aramgg_present.py`) is offline
   tooling, not a provider.
+- ARAMKit lane (owner decision "Switch now", 2026-10-13; an owner-accepted
+  terms risk, not a licence: `scripts/aramkit_contract.py` `rights.basis`):
+  `scripts/fetch_aramkit_stats.py` (`WASFUN_ARAMKIT_LANE`) runs before ARAMGG
+  in `update-data.sh` and reads ARAMKit's public files once per release. Once
+  ARAMKit has promoted, ARAMGG is not called and step 18b follows ARAMKit;
+  providers are never mixed. Its build feed carries per-pick rows
+  (`augments[].stages`). Evidence: `docs/research/2026-10-13-aramkit-lane.md`.
 - Membership is live via invite code (`/membership`). Stripe checkout is built
   but flag-off (`src/lib/billing/config.ts`). `/plans` + VIP are dark
   placeholders (`src/lib/plans/flags.ts`); their fate is an owner decision.
@@ -81,7 +88,10 @@ so a checked-in snapshot only drifts.
   `public-data-boundary.test.ts`; see AGENTS.md "Data Ladder & Anti-Scraping".
   Augment win/pick rates across all champions render on public pages
   (owner decision 2026-09-27) via `src/lib/augments/broadcast-stats.ts`,
-  never in `public/data/`; synergy stays member-gated.
+  never in `public/data/`; synergy stays member-gated. A champion's own
+  augment win rates by pick (`augments[].stages`) are public on champion pages
+  (owner decision 2026-10-13, `src/lib/augments/pick-stages.ts`); so are its full
+  augment table and the provider's champion profile (`src/lib/champions/champion-stats-detail.ts`).
 - Localization is data architecture: language-agnostic slugs/ids, per-locale
   display fields resolved through `src/lib/i18n/localized-name.ts`. Raw
   `.name`/`.description` renders and hardcoded `en_US` in shared paths are

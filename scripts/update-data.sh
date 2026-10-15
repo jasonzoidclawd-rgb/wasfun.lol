@@ -364,7 +364,7 @@ run_stats_v3() {
   for f in "${files[@]}"; do
     [ -f "$DATA_DIR/$f" ] && cp "$DATA_DIR/$f" "$backup/$f"
   done
-  # the ARAMGG lane promotes its snapshots with its feeds: they go back together
+  # the ARAMKit/ARAMGG lanes promote their snapshots with their feeds: they go back together
   [ -d "$DATA_DIR/stats-snapshots" ] && cp -a "$DATA_DIR/stats-snapshots" "$backup/stats-snapshots"
   # ARAMGG developer API first (its own atomic refresh). 0 = promoted (or the
   # release is unchanged), so the legacy scrape must not overwrite it; 2 = not
@@ -375,20 +375,46 @@ run_stats_v3() {
   # ARAMGG has promoted once, a failed ARAMGG refresh falls back to the legacy
   # scrape (whole feeds from one provider, never mixed row by row) and the
   # run records the "aramgg" lane as degraded.
-  local aramgg=0
-  python3 scripts/fetch_aramgg_stats.py || aramgg=$?
+  #
+  # ARAMKit's public files come before both (owner decision "Switch now",
+  # 2026-10-13, an owner-accepted terms risk: scripts/aramkit_contract.py).
+  # 0 = promoted or unchanged: ARAMGG is not called (no credits spent) and the
+  # legacy scrape does not run. Once the feeds are ARAMKit's, a failed ARAMKit
+  # refresh keeps them (degraded) rather than switching provider for a day;
+  # only switching the ARAMKit lane off (exit 2) hands the feeds back to
+  # ARAMGG, as a whole.
+  local aramkit=0
+  python3 scripts/fetch_aramkit_stats.py || aramkit=$?
+  local promoted_aramkit=0
+  grep -Eq '"provider": *"aramkit"' "$DATA_DIR/augment-stats-feed.json" "$DATA_DIR/champion-build-feed.json" 2>/dev/null \
+    && promoted_aramkit=1
+  local aramgg=2
+  if [ "$aramkit" -eq 0 ]; then
+    aramgg=0
+  elif [ "$aramkit" -ne 2 ] && [ "$promoted_aramkit" -eq 1 ]; then
+    rm -rf "$backup"
+    echo "✗ ARAMKit statistics refresh failed (exit $aramkit); the promoted ARAMKit feeds are kept" >&2
+    return 1
+  else
+    if [ "$aramkit" -ne 2 ]; then
+      echo "⚠ ARAMKit statistics refresh failed (exit $aramkit) before any ARAMKit promotion; trying ARAMGG" >&2
+      DEGRADED_LANES+=("aramkit")
+    fi
+    aramgg=0
+    python3 scripts/fetch_aramgg_stats.py || aramgg=$?
+  fi
   local acquire="python3 scripts/scrape_mayhem_stats.py"
   local promoted_aramgg=0
   grep -Eq '"provider": *"aramgg"' "$DATA_DIR/augment-stats-feed.json" "$DATA_DIR/champion-build-feed.json" 2>/dev/null \
     && promoted_aramgg=1
   if [ "$aramgg" -eq 0 ]; then
     acquire=true
-  elif [ "$promoted_aramgg" -eq 1 ]; then
+  elif [ "$promoted_aramgg" -eq 1 ] || [ "$promoted_aramkit" -eq 1 ]; then
     rm -rf "$backup"
     if [ "$aramgg" -eq 2 ]; then
-      echo "✗ the feeds are ARAMGG's but the ARAMGG lane is not enabled/configured; not replacing them with another provider" >&2
+      echo "✗ the feeds are a production provider's but no production lane is enabled/configured; not replacing them with the legacy scrape" >&2
     else
-      echo "✗ ARAMGG statistics refresh failed (exit $aramgg); the promoted ARAMGG feeds are kept" >&2
+      echo "✗ ARAMGG statistics refresh failed (exit $aramgg); the promoted feeds are kept" >&2
     fi
     return 1
   elif [ "$aramgg" -ne 2 ]; then
@@ -415,8 +441,9 @@ run_stats_v3() {
 run_lane statistics-v3 optional run_stats_v3
 
 step "18b/19 champion catalog  ←  the promoted statistics provider"
-# Owner decision 2026-10-07 (full switch): once ARAMGG's feeds are promoted the
-# champion catalog and meta.json follow them as a whole; no-op on arammayhem feeds.
+# Owner decision 2026-10-07 (full switch): once ARAMGG's (or, since 2026-10-13,
+# ARAMKit's) feeds are promoted the champion catalog and meta.json follow them as
+# a whole; no-op on arammayhem feeds.
 python3 scripts/champion_catalog_provider.py
 
 step "19/19 export bounded public catalogs + patch/PBE presentation projections"

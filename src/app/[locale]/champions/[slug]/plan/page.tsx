@@ -10,6 +10,8 @@ import { readAugmentsFile, readChampionsFile } from "@/lib/data/read-public-file
 import { localizedName } from "@/lib/i18n/localized-name";
 import { loadAugmentStats } from "@/lib/augments/broadcast-stats";
 import { buildChampionPlan } from "@/lib/champion-plans/build";
+import { loadChampionStatsDetail } from "@/lib/champions/champion-stats-detail";
+import { PICK_MIN_GAMES } from "@/lib/augments/pick-stages";
 import { loadIconIndex, loadItemNames } from "@/lib/score/assets";
 import { loadScorePack } from "@/lib/score/pack";
 import { buildPickPayload } from "@/lib/score/pick-payload";
@@ -41,7 +43,11 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   };
 }
 
-/** Champion Plan tab (Broadcast): every offered augment with public global WR/PR; the meter controls rationale depth. */
+/**
+ * Champion Plan tab (Broadcast): every offered augment with public WR/PR — the
+ * champion's own (and per pick) when the provider publishes champion-specific
+ * rows, else each augment's all-champion value; the meter controls rationale depth.
+ */
 export default async function ChampionPlanPage({ params }: { params: Promise<{ locale: string; slug: string }> }) {
   const { locale, slug } = await params;
   setRequestLocale(locale);
@@ -60,7 +66,18 @@ export default async function ChampionPlanPage({ params }: { params: Promise<{ l
     : null;
   // Labelled with the statistics patch the header shows, not the feed's own label.
   const plan = payload
-    ? { ...buildChampionPlan({ payload, championKit: champ.kit_tags ?? [], catalog: augments, stats: loadAugmentStats(), locale }), patch }
+    ? {
+        ...buildChampionPlan({
+          payload,
+          championKit: champ.kit_tags ?? [],
+          catalog: augments,
+          stats: loadAugmentStats(),
+          champion: loadChampionStatsDetail(slug).augments,
+          minGames: PICK_MIN_GAMES,
+          locale,
+        }),
+        patch,
+      }
     : null;
   // A live champion resolving to zero offered augments is a pipeline fault, not
   // an empty product state, so it must not read as "this champion has none".

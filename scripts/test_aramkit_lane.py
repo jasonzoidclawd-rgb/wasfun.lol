@@ -1,0 +1,349 @@
+#!/usr/bin/env python3
+"""The ARAMKit lane end to end over a fake aramkit.com: synthetic files in the
+shape read from ARAMKit on 2026-10-13 go through the real client, normalizer
+and refresh, and come out as both feeds with per-pick (stage) rows."""
+
+import io
+import json
+import shutil
+import tempfile
+import unittest
+from dataclasses import replace
+from datetime import datetime, timezone
+from pathlib import Path
+from urllib.error import HTTPError
+
+import fetch_aramgg_stats as lane
+import fetch_aramkit_stats
+from aramgg_adapter_contract import BatchValidationError, NormalizedAugmentStage, validate_normalized_batch
+from aramgg_client import TransportError
+from aramkit_client import AccessDenied, AramkitHttpClient
+from aramkit_contract import ARAMKIT_CONTRACT, DATA_HOST
+from aramkit_normalize import AramkitNormalizer, data_paths_from_page, load_catalog, newest_data_path, release
+from augment_stats_identity import load_identity_context
+
+ROOT = Path(__file__).resolve().parent.parent
+REAL = ROOT / "data" / "internal"
+NOW = datetime(2026, 10, 13, 12, 0, tzinfo=timezone.utc)
+ROSTER = json.loads((ROOT / "public" / "data" / "champions.json").read_text(encoding="utf-8"))["champions"]
+IDENTITY = load_identity_context()
+CATALOG = load_catalog()
+# roster ids of catalog cards the identity context knows, in a stable order
+AUGMENTS = sorted((rid for rid, card in CATALOG.items() if card["augmentId"] in IDENTITY.known_ids), key=int)
+OLD_PATH = "data/16.19-20261008-ab12cd34ef56"
+NEW_PATH = "data/16.20-20261013-cc5824b85cfd"
+NEWER_PATH = "data/16.20-20261014-0123456789ab"
+
+
+def page(*paths: str) -> bytes:
+    # the Next.js flight payload escapes slashes; both escapes occur in the wild
+    escaped = [p.replace("/", "\\u002F", 1) for p in paths]
+    versions = ",".join(f'{{\\"dataPath\\":\\"{e}\\"}}' for e in escaped)
+    return f'<html><script>self.__next_f.push([1,"{{\\"aramKitDataVersions\\":[{versions}]}}"])</script></html>'.encode()
+
+
+def augment_rankings() -> dict:
+    # the real layout (16.20, 2026-10-14): rows under `all`, per-pick global rows under `stages`
+    rows = [{"id": int(rid), "rank": n + 1, "tier": "SABCD"[n % 5], "sampleCount": 50_000 + n,
+             "winRate": round(0.45 + (n % 10) / 100, 4), "pickRate": round(0.01 + (n % 7) / 100, 4),
+             "blueWinRate": 0.5, "redWinRate": 0.5, "stageAgnostic": False, "availableStages": [1, 2, 3, 4]}
+            for n, rid in enumerate(AUGMENTS)]
+    stages = {str(s): [{k: v for k, v in r.items() if k not in ("stageAgnostic", "availableStages")}
+                       | {"sampleCount": r["sampleCount"] // 4} for r in rows] for s in range(1, 5)}
+    return {"all": rows, "stages": stages}
+
+
+def champion_rankings() -> dict:
+    return {"rows": [{"id": int(c["id"]), "rank": i + 1, "tier": "SABCD"[i % 5], "sampleCount": 40_000 + i,
+                      "winRate": round(0.47 + (i % 7) / 100, 4), "pickRate": round(10 / len(ROSTER), 6),
+                      "blueWinRate": 0.5, "redWinRate": 0.5} for i, c in enumerate(ROSTER)]}
+
+
+def champion_detail(cid: str, i: int) -> dict:
+    picked = AUGMENTS[i % 40:(i % 40) + 12]
+    rows, stages = [], {str(s): [] for s in range(1, 5)}
+    for j, rid in enumerate(picked):
+        games = 1000 + 40 * j
+        rows.append({"id": int(rid), "rank": j + 1, "tier": "SABCD"[j % 5], "sampleCount": games,
+                     "pickRate": round(0.3 - j / 100, 4), "winRate": round(0.44 + ((i + j) % 9) / 100, 4),
+                     "blueWinRate": 0.5, "redWinRate": 0.5, "augmentWinRate": 0.5, "augmentRank": 3,
+                     "augmentTier": "A", "stageAgnostic": False, "availableStages": [1, 2, 3, 4]})
+        for s in range(1, 5):
+            stages[str(s)].append({"id": int(rid), "sampleCount": games // 4, "pickRate": 0.08,
+                                   "winRate": round(0.42 + (s + j) % 8 / 100, 4)})
+    stats = {"sampleCount": 40_000 + i, "winRate": 0.5, "pickRate": 0.05, "kda": 2.8, "damageToChampions": 42934,
+             "damageShare": 0.2096, "gameDuration": 1044, "aFieldWeDoNotKnow": 7}
+    return {"champion": {"id": int(cid), "rank": i + 1, "tier": "A", "stats": stats}, "summoners": [], "skills": [],
+            "augments": {"all": rows, "stages": stages}, "augmentCombinations": [], "items": [], "builds": []}
+
+
+def quarter(doc):
+    """A high-bracket copy: every sampleCount a quarter, every win rate a point higher."""
+    if isinstance(doc, list):
+        return [quarter(v) for v in doc]
+    if not isinstance(doc, dict):
+        return doc
+    out = {k: quarter(v) for k, v in doc.items()}
+    if isinstance(out.get("sampleCount"), int):
+        out["sampleCount"] //= 4
+    if isinstance(out.get("winRate"), float):
+        out["winRate"] = round(out["winRate"] + 0.01, 4)
+    return out
+
+
+class FakeSite:
+    """data.aramkit.com + aramkit.com/en-US, by URL. Records every request."""
+
+    def __init__(self, paths=(OLD_PATH, NEW_PATH)):
+        self.files: dict[str, bytes] = {"https://aramkit.com/en-US": page(*paths)}
+        self.status: dict[str, int] = {}
+        self.requests: list[str] = []
+        base = f"{DATA_HOST}/{NEW_PATH}/stats/all"
+        self.files[f"{base}/augment-rankings.json"] = json.dumps(augment_rankings()).encode()
+        self.files[f"{base}/champion-rankings.json"] = json.dumps(champion_rankings()).encode()
+        for i, c in enumerate(ROSTER):
+            self.files[f"{base}/champion-details/{c['id']}.json"] = json.dumps(champion_detail(str(c["id"]), i)).encode()
+        # the high bracket: the same files over a quarter of the games
+        high = f"{DATA_HOST}/{NEW_PATH}/stats/high"
+        for name, url in list(self.files.items()):
+            if name.startswith(base) and "augment-rankings" not in name:
+                self.files[high + name[len(base):]] = json.dumps(quarter(json.loads(url))).encode()
+
+    def detail_url(self, cid) -> str:
+        return f"{DATA_HOST}/{NEW_PATH}/stats/all/champion-details/{cid}.json"
+
+    def open(self, request, timeout=None):
+        url = request.full_url
+        self.requests.append(url)
+        if url in self.status:
+            raise HTTPError(url, self.status[url], "status", {}, io.BytesIO(b""))
+        if url not in self.files:
+            raise HTTPError(url, 404, "not found", {}, io.BytesIO(b""))
+        return io.BytesIO(self.files[url])
+
+
+def client_for(site: FakeSite) -> AramkitHttpClient:
+    return AramkitHttpClient(opener=site.open, sleep=lambda s: None, min_interval=0)
+
+
+class Release(unittest.TestCase):
+    def test_page_paths_unescape_and_newest_wins(self):
+        paths = data_paths_from_page(page(OLD_PATH, NEW_PATH).decode())
+        self.assertEqual(paths, [OLD_PATH, NEW_PATH])
+        self.assertEqual(data_paths_from_page('"data\\/16.20-20261013-cc5824b85cfd"'), [NEW_PATH])
+        self.assertEqual(newest_data_path([NEW_PATH, OLD_PATH, NEWER_PATH]), NEWER_PATH)
+
+    def test_release_maps_client_patch_to_year_patch(self):
+        rel = release({"dataPath": NEW_PATH})
+        self.assertEqual((rel["patch"], rel["gamePatch"], rel["dataDate"]), ("26.20", "16.20", "2026-10-13"))
+
+    def test_page_without_paths_fails_closed(self):
+        with self.assertRaises(BatchValidationError):
+            newest_data_path(data_paths_from_page("<html>redesigned</html>"))
+
+
+class Client(unittest.TestCase):
+    def test_paces_requests_one_a_second(self):
+        site, clock, slept = FakeSite(), [100.0], []
+        client = AramkitHttpClient(opener=site.open, sleep=slept.append, monotonic=lambda: clock[0])
+        client.fetch_version_payload()
+        client.fetch_champion_index_payload()  # stats/all, then stats/high
+        self.assertEqual(slept, [1.0, 1.0])
+
+    def test_access_denied_is_not_retried(self):
+        site = FakeSite()
+        client = client_for(site)
+        client.fetch_version_payload()
+        url = site.detail_url(ROSTER[0]["id"])
+        for status in (403, 429):
+            site.status[url] = status
+            before = len(site.requests)
+            with self.assertRaises(AccessDenied):
+                client.fetch_champion_detail_payload(str(ROSTER[0]["id"]))
+            self.assertEqual(len(site.requests) - before, 1)
+
+    def test_server_error_backs_off_then_fails(self):
+        site, slept = FakeSite(), []
+        client = AramkitHttpClient(opener=site.open, sleep=slept.append, min_interval=0)
+        client.fetch_version_payload()
+        site.status[site.detail_url(ROSTER[0]["id"])] = 503
+        with self.assertRaises(TransportError):
+            client.fetch_champion_detail_payload(str(ROSTER[0]["id"]))
+        self.assertEqual(slept, [2, 4])
+
+    def test_the_first_page_read_fixes_the_release(self):
+        site = FakeSite()
+        client = client_for(site)
+        client.fetch_version_payload()
+        site.files["https://aramkit.com/en-US"] = page(NEW_PATH, NEWER_PATH)
+        self.assertEqual(client.fetch_version_payload()["dataPath"], NEWER_PATH)
+        self.assertEqual(client.data_path, NEW_PATH)
+
+
+class Normalize(unittest.TestCase):
+    def batch(self, mutate=None):
+        site = FakeSite()
+        client = client_for(site)
+        version = client.fetch_version_payload()
+        glob, index = client.fetch_global_augment_payload(), client.fetch_champion_index_payload()
+        details = {str(c["id"]): client.fetch_champion_detail_payload(str(c["id"])) for c in ROSTER}
+        if mutate:
+            mutate(glob, index, details)
+        normalizer = AramkitNormalizer(CATALOG)
+        return normalizer.normalize(version, glob, index, details), normalizer.report
+
+    def test_rates_are_percent_and_champion_specific_with_stages(self):
+        batch, _ = self.batch()
+        self.assertEqual(batch.observation.provider, "aramkit")
+        row = batch.champions[0].augments[0]
+        self.assertEqual(row.win_rate_semantics, "champion-specific")
+        self.assertEqual([s.stage for s in row.stages], [1, 2, 3, 4])
+        self.assertGreater(row.win_rate_pct, 1)
+        validate_normalized_batch(batch, ARAMKIT_CONTRACT, now=NOW)
+
+    def test_profile_sides_and_high_bracket_ride_along(self):
+        batch, report = self.batch()
+        champ = batch.champions[0]
+        profile = dict(champ.profile)
+        self.assertEqual(profile["damageShare"], 20.96)
+        self.assertEqual(profile["kda"], 2.8)
+        self.assertNotIn("winRate", profile)
+        self.assertIn([champ.source_champion_id, "aFieldWeDoNotKnow"], report["profileFieldsNotRecognised"])
+        self.assertEqual((champ.blue_win_rate_pct, champ.red_win_rate_pct, champ.source_rank), (50.0, 50.0, 1))
+        self.assertEqual(champ.high.games, champ.games // 4)
+        row = champ.augments[0]
+        self.assertEqual(row.available_stages, (1, 2, 3, 4))
+        self.assertEqual(row.high.games, row.games // 4)
+        self.assertAlmostEqual(row.high.win_rate_pct, row.win_rate_pct + 1, places=6)
+        self.assertTrue(all(g.source_rank and g.source_tier for g in batch.global_augments))
+        validate_normalized_batch(batch, ARAMKIT_CONTRACT, now=NOW)
+
+    def test_missing_high_bracket_is_reported_not_fatal(self):
+        def drop_high(glob, index, details):
+            index["high"] = None
+            for cid in details:
+                details[cid]["high"] = None
+        batch, report = self.batch(drop_high)
+        self.assertIsNone(batch.champions[0].high)
+        self.assertIsNone(batch.champions[0].augments[0].high)
+        self.assertEqual(report["highBracketListMissing"], ["champion-rankings.json (high)"])
+
+    def test_high_bracket_with_more_games_than_all_fails(self):
+        batch, _ = self.batch()
+        champ = batch.champions[0]
+        bad = replace(batch, champions=(replace(champ, high=replace(champ.high, games=champ.games + 1)),)
+                      + batch.champions[1:])
+        with self.assertRaises(BatchValidationError):
+            validate_normalized_batch(bad, ARAMKIT_CONTRACT, now=NOW)
+
+    def test_unknown_augment_is_reported_not_invented(self):
+        def add_unknown(glob, index, details):
+            glob["all"].append({"id": 999_999, "rank": 999, "tier": "C", "sampleCount": 5, "winRate": 0.5,
+                                "pickRate": 0.01})
+        batch, report = self.batch(add_unknown)
+        self.assertIn("999999", report["augmentsNotInCatalog"])
+        self.assertNotIn("999999", {g.source_id for g in batch.global_augments})
+
+    def test_stage_games_above_pair_games_fail_validation(self):
+        batch, _ = self.batch()
+        champ = batch.champions[0]
+        bad_row = replace(champ.augments[0], stages=(NormalizedAugmentStage(1, 50.0, 10.0, champ.augments[0].games + 1),))
+        bad = replace(batch, champions=(replace(champ, augments=(bad_row,) + champ.augments[1:]),) + batch.champions[1:])
+        with self.assertRaises(BatchValidationError):
+            validate_normalized_batch(bad, ARAMKIT_CONTRACT, now=NOW)
+
+    def test_augment_rankings_without_an_all_list_fails_closed(self):
+        # the synthetic layout the lane was first built on; the real file never had it
+        def rows_layout(glob, index, details):
+            glob["rows"] = glob.pop("all")
+        with self.assertRaisesRegex(BatchValidationError, "no `all` list"):
+            self.batch(rows_layout)
+
+    def test_file_for_another_champion_fails_closed(self):
+        def swap(glob, index, details):
+            first, second = str(ROSTER[0]["id"]), str(ROSTER[1]["id"])
+            details[first] = details[second]
+        with self.assertRaises(BatchValidationError):
+            self.batch(swap)
+
+
+class Lane(unittest.TestCase):
+    def setUp(self):
+        self.dir = Path(tempfile.mkdtemp())
+        for name in lane.FEEDS + lane.COMPANIONS:
+            shutil.copy(REAL / name, self.dir / name)
+
+    def tearDown(self):
+        shutil.rmtree(self.dir)
+
+    def refresh(self, site, **kw):
+        return lane.run_refresh(client_for(site), AramkitNormalizer(CATALOG), ARAMKIT_CONTRACT,
+                                data_dir=self.dir, identity_ctx=IDENTITY, roster=ROSTER, now=lambda: NOW,
+                                structural_patch="26.20", **kw)
+
+    def feed(self, name):
+        return json.loads((self.dir / name).read_text(encoding="utf-8"))
+
+    def test_clean_refresh_promotes_aramkit_feeds_with_stages(self):
+        summary = self.refresh(FakeSite())
+        stats, build = self.feed("augment-stats-feed.json"), self.feed("champion-build-feed.json")
+        for doc in (stats, build):
+            self.assertEqual(doc["provenance"]["provider"], "aramkit")
+            self.assertEqual(doc["provenance"]["transport"], "public-static-files")
+            self.assertEqual(doc["provenance"]["laneVersion"], 1)
+            self.assertEqual(doc["dataVersion"], NEW_PATH)
+        self.assertEqual(build["semantics"]["augments[].winRate"]["status"], "champion-specific")
+        self.assertEqual(summary["champions"], len(ROSTER))
+        row = next(iter(build["champions"].values()))["augments"][0]
+        self.assertEqual(sorted(row["stages"]), ["1", "2", "3", "4"])
+        self.assertEqual(row["availableStages"], [1, 2, 3, 4])
+        self.assertEqual(row["sideWinRate"], {"blue": 50.0, "red": 50.0})
+        self.assertEqual(row["high"]["games"], row["games"] // 4)
+        champ = next(iter(build["champions"].values()))
+        self.assertEqual(champ["profile"]["damageShare"], 20.96)
+        self.assertEqual(build["profileUnits"]["damageShare"], "percent")
+        self.assertEqual(champ["high"]["games"], champ["games"] // 4)
+        self.assertIn("sourceRank", champ)
+        self.assertTrue(all("sourceRank" in r and "sourceTier" in r for r in stats["rows"]))
+        self.assertTrue(all(r["identity"] == "key" for r in stats["rows"]))
+        self.assertEqual(lane.validate_stats_feeds.validate(self.dir).errors, [])
+
+    def test_unchanged_release_reads_only_the_page(self):
+        self.refresh(FakeSite())
+        site = FakeSite()
+        summary = self.refresh(site)
+        self.assertTrue(summary["unchanged"])
+        self.assertEqual(site.requests, ["https://aramkit.com/en-US"])
+
+    def test_blocked_mid_sync_promotes_nothing(self):
+        before = {p: p.read_bytes() for p in self.dir.iterdir() if p.is_file()}
+        site = FakeSite()
+        site.status[site.detail_url(ROSTER[30]["id"])] = 403
+        with self.assertRaises(lane.RefreshFailed) as ctx:
+            self.refresh(site)
+        self.assertEqual(ctx.exception.stage, "fetch")
+        self.assertEqual({p: p.read_bytes() for p in self.dir.iterdir() if p.is_file()}, before)
+        # stopped at the refusal: no further champion files were read
+        self.assertEqual(site.requests[-1], site.detail_url(ROSTER[30]["id"]))
+
+    def test_a_new_release_during_the_sync_promotes_nothing(self):
+        site = FakeSite()
+        real_open = site.open
+
+        def open_and_publish(request, timeout=None):
+            if request.full_url == site.detail_url(ROSTER[-1]["id"]):
+                site.files["https://aramkit.com/en-US"] = page(NEW_PATH, NEWER_PATH)
+            return real_open(request, timeout)
+
+        site.open = open_and_publish
+        with self.assertRaises(lane.RefreshFailed) as ctx:
+            self.refresh(site)
+        self.assertIn("ReleaseMismatch", str(ctx.exception))
+
+    def test_lane_is_off_unless_switched_on(self):
+        self.assertFalse(fetch_aramkit_stats.lane_enabled())
+        self.assertTrue(fetch_aramkit_stats.lane_enabled(True))
+
+
+if __name__ == "__main__":
+    unittest.main()
