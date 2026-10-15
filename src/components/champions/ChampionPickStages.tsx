@@ -31,7 +31,7 @@ export async function ChampionPickStages({
   const rarityLabel = (rarity: string) => (["prismatic", "gold", "silver"].includes(rarity) ? tb(`rarity.${rarity}`) : rarity);
 
   return (
-    <section aria-labelledby="champion-pick-stages" className="border-t border-[var(--color-border-default)] py-10">
+    <section data-provider-counts aria-labelledby="champion-pick-stages" className="border-t border-[var(--color-border-default)] py-10">
       <h2 id="champion-pick-stages" className="bc-h2">
         {t("pickStagesTitle")}
       </h2>

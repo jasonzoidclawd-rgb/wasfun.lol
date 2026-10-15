@@ -56,7 +56,7 @@ export async function ChampionPerformance({
   }
 
   return (
-    <section aria-labelledby="champion-performance" className="border-t border-[var(--color-border-default)] py-10">
+    <section data-provider-counts aria-labelledby="champion-performance" className="border-t border-[var(--color-border-default)] py-10">
       <h2 id="champion-performance" className="bc-h2">{t("perfTitle", { champion: championName })}</h2>
       {games !== null && (
         <p className="mt-2 max-w-[640px] text-[14.5px] leading-normal text-[var(--color-text-secondary)]">
