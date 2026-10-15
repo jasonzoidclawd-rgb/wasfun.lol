@@ -9,9 +9,12 @@ describe("augmentRoundFor", () => {
     expect(augmentRoundFor({ level: 9, levels: LEVELS, pickedAugments: ["a"], extraPickSlug: null, offeredSlugs: ["x", "y", "z"] })).toEqual({ round: 2, level: 7 });
   });
 
-  // PBE footage (Vandiril, 2026-10-06): the K/DA reward arrived at level 14
-  // as a normal 3-card screen after three picks.
+  // PBE footage (Yozu, 2026-10-09): the K/DA reward arrived at level 6, after
+  // one pick, as a normal 3-card screen once the photocard set completed.
   test("a fresh screen after every level round is picked is the K/DA extra pick", () => {
+    expect(
+      augmentRoundFor({ level: 6, levels: LEVELS, pickedAugments: ["a"], extraPickSlug: null, offeredSlugs: ["x", "y", "z"] }),
+    ).toEqual({ round: 5, level: 3 });
     expect(
       augmentRoundFor({ level: 14, levels: LEVELS, pickedAugments: ["a", "b", "c"], extraPickSlug: null, offeredSlugs: ["x", "y", "z"] }),
     ).toEqual({ round: 5, level: 11 });

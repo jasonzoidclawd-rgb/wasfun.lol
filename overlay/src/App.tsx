@@ -655,10 +655,14 @@ function App() {
         isCompleteThreeCardOffer(matched) &&
         playerData
       ) {
-        const round = AUGMENT_LEVELS.reduce(
-          (current, level, index) => (playerData.level >= level ? index + 1 : current),
-          0,
-        );
+        const round =
+          augmentRoundFor({
+            level: playerData.level,
+            levels: AUGMENT_LEVELS,
+            pickedAugments,
+            extraPickSlug,
+            offeredSlugs: matched.map((card) => card.augment.slug),
+          })?.round ?? 0;
         const offeredAugmentSlugs = matched
           .map((card) => card.augment.slug)
           .sort();
@@ -685,7 +689,16 @@ function App() {
         setMatchedCards([]);
       }
     }
-  }, [collectorCaptureEnabled, nameLookup, ocrKnownNames, playerData, stopOcr, updatePhase]);
+  }, [
+    collectorCaptureEnabled,
+    extraPickSlug,
+    nameLookup,
+    ocrKnownNames,
+    pickedAugments,
+    playerData,
+    stopOcr,
+    updatePhase,
+  ]);
 
   useEffect(() => {
     runOcrRef.current = runOcr;

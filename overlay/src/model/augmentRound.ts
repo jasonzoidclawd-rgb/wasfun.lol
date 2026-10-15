@@ -14,9 +14,10 @@ export const EXTRA_AUGMENT_ROUND = 5;
 /**
  * Which augment round the current screen belongs to. Rounds 1-4 follow the
  * level thresholds. The 26.21 K/DA Headliner grants one extra augment as an
- * ordinary 3-card screen at no fixed level (PBE: level 14, after three
- * picks), so a fresh screen once every level round is already picked is
- * round 5. Needs confirmed picks; without them the level decides.
+ * ordinary 3-card screen when the photocard set completes, at no fixed level
+ * (PBE: level 6, after one pick), so a fresh screen once every level round
+ * is already picked is round 5. Needs confirmed picks; without them the
+ * level decides.
  */
 export function augmentRoundFor(input: AugmentRoundInput): { round: number; level: number } | null {
   const { level, levels, pickedAugments, extraPickSlug, offeredSlugs } = input;
