@@ -7,14 +7,17 @@ import { loadScorePack } from "@/lib/score/pack";
 import { loadIconIndex, loadItemNames } from "@/lib/score/assets";
 import { loadAugmentStats } from "@/lib/augments/broadcast-stats";
 import { augmentStatsEnabled } from "@/lib/stats/kill-switch";
+import { computeChampionAugmentTable, type ChampionStatsFeed } from "@/lib/champions/champion-stats-detail";
+import { PICK_MIN_GAMES } from "@/lib/augments/pick-stages";
 
 /**
  * The free Champion data contract, proved against the real current dataset.
  *
  * The rule it exists to protect: a free visitor — signed out or signed in
  * without a membership — sees every augment the champion can actually be
- * offered, with the truthful global win rate where it is measured. Membership
- * adds champion-specific depth; it never unlocks the basic pool.
+ * offered, with a truthful win rate where it is measured: the champion's own
+ * when the provider publishes champion-specific rows (owner decision
+ * 2026-10-13 #25), else the global one. Membership never unlocks the basic pool.
  */
 const ROOT = process.cwd();
 const read = (f: string) => readFileSync(path.join(ROOT, f), "utf8");
@@ -35,6 +38,12 @@ const { augments } = JSON.parse(read("public/data/augments.json")) as {
   augments: { augmentId?: string; slug: string; icon: string; rarity: string; kit_tags?: string[] }[];
 };
 
+const buildFeed = JSON.parse(read("data/internal/champion-build-feed.json")) as {
+  semantics: Record<string, { status: string; rowsEqualToGlobal?: number; rowsCompared?: number }>;
+  champions: Record<string, { augments?: { augmentId?: string; winRate?: number; appearanceRate?: number; games?: number }[] }>;
+};
+const championSpecific = buildFeed.semantics["augments[].winRate"].status === "champion-specific";
+
 function planFor(slug: string, locale = "en") {
   const pack = loadScorePack();
   if (!pack) return null;
@@ -54,9 +63,13 @@ function planFor(slug: string, locale = "en") {
     championKit: champ.kit_tags ?? [],
     catalog: augments,
     stats: loadAugmentStats(),
+    // as the plan page's loadChampionStatsDetail, with the feed parsed once
+    champion: computeChampionAugmentTable(buildFeed as ChampionStatsFeed, slug),
+    minGames: PICK_MIN_GAMES,
     locale,
   });
 }
+
 
 describe("free champion data contract", () => {
   test("the statistics kill switch is on, so this suite is asserting real numbers", () => {
@@ -106,30 +119,58 @@ describe("free champion data contract", () => {
     expect(Math.abs(bare - populated)).toBeLessThan(20);
   });
 
-  // §2 — WR is joined from the global feed by augment id, never copied from the
-  // provider's per-champion row.
-  test("every measured WR equals the global feed value for that augment id", () => {
-    const stats = loadAugmentStats()!;
-    for (const slug of [...NO_COMBO_CHAMPIONS, ...POPULATED_CHAMPIONS]) {
-      for (const row of planFor(slug)!.columns.flatMap((c) => c.rows)) {
-        const global = stats.byId.get(row.augmentId);
-        if (global) expect(row.wr, `${slug}/${row.slug}`).toBe(global.wr);
-        else expect(row.wr, `${slug}/${row.slug} unmeasured`).toBeNull();
-      }
-    }
-  });
-
-  // §2 — the free plan's WR is the global value whatever the provider's
-  // per-champion rows are. arammayhem's rows are documented copies of the global
-  // value; ARAMGG's are the champion's own (7/19904 equal on 2026-10-12), which
-  // the free plan still does not show. The feed must say which one it carries.
-  test("the free plan never shows the provider's per-champion win rate", () => {
-    const feed = JSON.parse(read("data/internal/champion-build-feed.json"));
-    const sem = feed.semantics["augments[].winRate"];
+  // §2 — WR/PR come from exactly one source: the champion's own feed row when
+  // the feed is champion-specific, else the global feed by augment id. Neither
+  // falls back to the other, and never to the pack's per-champion copy.
+  test("every measured WR/PR is the champion's own row, or the global value when the feed has none", () => {
+    const sem = buildFeed.semantics["augments[].winRate"];
     expect(["global-copy", "champion-specific"]).toContain(sem.status);
     if (sem.status === "global-copy") expect(sem.rowsEqualToGlobal).toBe(sem.rowsCompared);
-    // build.ts must not reintroduce the fallback to the per-champion value
+    const stats = loadAugmentStats()!;
+    for (const slug of [...NO_COMBO_CHAMPIONS, ...POPULATED_CHAMPIONS]) {
+      const plan = planFor(slug)!;
+      expect(plan.scope, slug).toBe(championSpecific ? "champion" : "global");
+      const own = new Map((buildFeed.champions[slug]?.augments ?? []).map((r) => [r.augmentId, r]));
+      for (const row of plan.columns.flatMap((c) => c.rows)) {
+        if (championSpecific) {
+          const mine = own.get(row.augmentId);
+          expect(row.wr, `${slug}/${row.slug}`).toBe(mine?.winRate ?? null);
+          expect(row.pr, `${slug}/${row.slug}`).toBe(mine?.appearanceRate ?? null);
+          expect(row.games, `${slug}/${row.slug}`).toBe(mine?.games ?? null);
+        } else {
+          const global = stats.byId.get(row.augmentId);
+          expect(row.wr, `${slug}/${row.slug}`).toBe(global?.wr ?? null);
+        }
+      }
+    }
+    // build.ts must not reintroduce the fallback to the pack's per-champion value
     expect(read("src/lib/champion-plans/build.ts")).not.toContain("?? card.winRate");
+  });
+
+  // §2 — the bug report of 2026-10-15: every champion's plan showed the same
+  // numbers. With champion-specific rows, every one of the champions gets a
+  // plan whose numbers (overall and at each pick) are its own and no other's.
+  test("every champion's plan numbers are its own, overall and at every pick", () => {
+    if (!championSpecific) return;
+    const seen = new Map<string, string>();
+    const failures: string[] = [];
+    for (const champ of champions) {
+      const plan = planFor(champ.slug);
+      if (!plan) {
+        failures.push(`${champ.slug}: no plan`);
+        continue;
+      }
+      const rows = plan.columns.flatMap((c) => c.rows);
+      const measured = rows.filter((r) => r.wr !== null);
+      if (measured.length === 0) failures.push(`${champ.slug}: no measured row`);
+      if (!rows.some((r) => Object.keys(r.stages).length > 0)) failures.push(`${champ.slug}: no per-pick numbers`);
+      const key = JSON.stringify(rows.map((r) => [r.augmentId, r.wr, r.pr, r.games, r.stages]));
+      const twin = seen.get(key);
+      if (twin) failures.push(`${champ.slug}: same plan numbers as ${twin}`);
+      seen.set(key, champ.slug);
+    }
+    expect(failures).toEqual([]);
+    expect(seen.size).toBe(champions.length);
   });
 
   // §2 — a missing measurement removes the number, never the row.
@@ -171,6 +212,11 @@ describe("free champion data contract", () => {
   // ARAMGG), so the guard is that it is not the global pick rate under another name.
   test("`seen` stays a separate quantity and is never aliased to pr", () => {
     for (const slug of POPULATED_CHAMPIONS) {
+      if (championSpecific) {
+        // PR is already the champion's own appearance rate; a Seen chip would repeat it
+        expect(planFor(slug)!.columns.flatMap((c) => c.rows).every((r) => r.seen === null), slug).toBe(true);
+        continue;
+      }
       const rows = planFor(slug)!.columns.flatMap((c) => c.rows);
       const seen = rows.filter((r) => r.seen != null);
       expect(seen.length, slug).toBeGreaterThan(0);
@@ -184,7 +230,7 @@ describe("free champion data contract", () => {
   });
 
   // §4 — free ordering uses only publicly visible facts.
-  test("free ordering is rarity, then global WR desc, then localized name", () => {
+  test("free ordering is rarity, then thin rows last, then WR desc, then localized name", () => {
     for (const slug of [...NO_COMBO_CHAMPIONS, ...POPULATED_CHAMPIONS]) {
       const plan = planFor(slug)!;
       expect(plan.columns.map((c) => c.rarity)).toEqual([...RARITIES]);
@@ -193,9 +239,12 @@ describe("free champion data contract", () => {
         for (let i = 1; i < col.rows.length; i++) {
           const prev = col.rows[i - 1];
           const cur = col.rows[i];
+          const thin = (r: typeof cur) => r.games !== null && r.games < PICK_MIN_GAMES;
           if (prev.wr === null) {
             // once unmeasured begins, no measured row may follow
             expect(cur.wr, `${slug}/${col.rarity}: measured after unmeasured`).toBeNull();
+          } else if (cur.wr !== null && thin(prev) !== thin(cur)) {
+            expect(thin(prev), `${slug}/${col.rarity}: thin row before a ranked one @${i}`).toBe(false);
           } else if (cur.wr !== null) {
             expect(prev.wr, `${slug}/${col.rarity} @${i}`).toBeGreaterThanOrEqual(cur.wr);
             if (prev.wr === cur.wr) {

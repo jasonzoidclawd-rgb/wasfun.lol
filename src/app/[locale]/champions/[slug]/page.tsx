@@ -418,8 +418,10 @@ export default async function ChampionPage({
     : [];
 
   // The standalone prototype's "Synergy augments" are the public curated
-  // champion↔augment teaser. WR/PR below are still global augment statistics;
-  // champion-specific statistical synergy remains member-only.
+  // champion↔augment teaser. Their WR/PR are the champion's own when the
+  // provider publishes champion-specific rows (owner decision 2026-10-13 #25),
+  // else each augment's all-champion value; never one standing in for the other.
+  const ownAugmentRows = statsDetail.augments ? new Map(statsDetail.augments.rows.map((r) => [r.augmentId, r])) : null;
   const publicAugmentBySlug = new Map(publicData.augments.map((augment) => [augment.slug, augment]));
   const overviewSeen = new Set<string>();
   const overviewAugments: ChampionOverviewAugment[] = resolveChampionCombos(
@@ -433,7 +435,8 @@ export default async function ChampionPage({
       const augment = publicAugmentBySlug.get(combo.augmentSlug);
       if (!augment) return [];
       overviewSeen.add(combo.augmentSlug);
-      const stat = augment.augmentId ? augmentStats?.byId.get(augment.augmentId) : undefined;
+      const own = ownAugmentRows && augment.augmentId ? ownAugmentRows.get(augment.augmentId) : undefined;
+      const stat = !ownAugmentRows && augment.augmentId ? augmentStats?.byId.get(augment.augmentId) : undefined;
       return [
         {
           slug: augment.slug,
@@ -442,8 +445,8 @@ export default async function ChampionPage({
           rarity: augment.rarity,
           type: augment.type && augment.type !== "standalone" ? augment.type : null,
           kit: augment.kit_tags ?? [],
-          wr: stat?.wr ?? null,
-          pr: stat?.pr ?? null,
+          wr: own?.wr ?? stat?.wr ?? null,
+          pr: own?.pr ?? stat?.pr ?? null,
           wrDay: stat?.wrDay ?? null,
           prDay: stat?.prDay ?? null,
         },
@@ -519,6 +522,7 @@ export default async function ChampionPage({
         stats={overviewStats}
         augments={overviewAugments}
         statsOn={!!augmentStats}
+        ownStats={!!ownAugmentRows}
       />
 
       {statsDetail.performance && (
