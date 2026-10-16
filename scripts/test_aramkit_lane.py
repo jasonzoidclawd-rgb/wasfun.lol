@@ -181,7 +181,7 @@ class Client(unittest.TestCase):
 
 
 class Normalize(unittest.TestCase):
-    def batch(self, mutate=None):
+    def batch(self, mutate=None, catalog=None):
         site = FakeSite()
         client = client_for(site)
         version = client.fetch_version_payload()
@@ -189,7 +189,7 @@ class Normalize(unittest.TestCase):
         details = {str(c["id"]): client.fetch_champion_detail_payload(str(c["id"])) for c in ROSTER}
         if mutate:
             mutate(glob, index, details)
-        normalizer = AramkitNormalizer(CATALOG)
+        normalizer = AramkitNormalizer(catalog or CATALOG)
         return normalizer.normalize(version, glob, index, details), normalizer.report
 
     def test_rates_are_percent_and_champion_specific_with_stages(self):
@@ -243,6 +243,43 @@ class Normalize(unittest.TestCase):
         batch, report = self.batch(add_unknown)
         self.assertIn("999999", report["augmentsNotInCatalog"])
         self.assertNotIn("999999", {g.source_id for g in batch.global_augments})
+
+    def test_pentakill_ability_upgrades_never_become_augment_rows(self):
+        # 26.21 Headliners: Pentakill's HEAVY/POWER/THRASH/DOOM upgrade screen uses augment ids
+        # 3170-3173 (+ a blank 3176). Not offered cards: kept out even if the catalog admitted them.
+        rid = AUGMENTS[0]
+        catalog = dict(CATALOG) | {"3170": dict(CATALOG[rid], augmentId="Kiwi_Pentakill_Heavy", name="HEAVY")}
+
+        def add_upgrade(glob, index, details):
+            glob["all"].append({"id": 3170, "rank": 999, "tier": "S", "sampleCount": 9000, "winRate": 0.6,
+                                "pickRate": 0.3})
+            for doc in (d["all"] for d in details.values()):
+                doc["augments"]["all"].append({"id": 3170, "rank": 99, "tier": "S", "sampleCount": 900,
+                                               "winRate": 0.6, "pickRate": 0.3})
+                doc["augments"]["stages"]["2"].append({"id": 3170, "sampleCount": 900, "pickRate": 0.3,
+                                                       "winRate": 0.6})
+        batch, report = self.batch(add_upgrade, catalog=catalog)
+        self.assertNotIn("3170", {g.source_id for g in batch.global_augments})
+        self.assertFalse(any(r.source_augment_id == "3170" for c in batch.champions for r in c.augments))
+        self.assertEqual(report["headlinerUpgradesExcluded"], ["3170"])
+        validate_normalized_batch(batch, ARAMKIT_CONTRACT, now=NOW)
+
+    def test_kda_fifth_pick_stays_its_own_stage_and_later_picks_are_dropped(self):
+        # 26.21 K/DA: an extra pick when the photocard set completes. A "5" stays stage 5, never
+        # folded into 1-4; a label past 5 is reported and dropped, not a failed refresh.
+        def add_stages(glob, index, details):
+            for doc in (d["all"] for d in details.values()):
+                first = doc["augments"]["all"][0]
+                doc["augments"]["stages"]["5"] = [{"id": first["id"], "sampleCount": 50, "pickRate": 0.1,
+                                                   "winRate": 0.55}]
+                doc["augments"]["stages"]["6"] = [{"id": first["id"], "sampleCount": 5, "pickRate": 0.1,
+                                                   "winRate": 0.5}]
+        batch, report = self.batch(add_stages)
+        row = batch.champions[0].augments[0]
+        self.assertEqual([s.stage for s in row.stages], [1, 2, 3, 4, 5])
+        self.assertEqual(row.stages[-1].games, 50)
+        self.assertEqual(len(report["stagesBeyondLastPick"]), len(batch.champions))
+        validate_normalized_batch(batch, ARAMKIT_CONTRACT, now=NOW)
 
     def test_stage_games_above_pair_games_fail_validation(self):
         batch, _ = self.batch()
