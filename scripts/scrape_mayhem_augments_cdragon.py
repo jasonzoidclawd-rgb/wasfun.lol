@@ -38,6 +38,7 @@ from urllib.request import Request, urlopen
 
 from augment_identity_resolver import normalize_identity_key
 from augment_wiki_feed import WIKI_PAGE_URL, extract_wiki_augments, fetch_wiki_html
+from mayhem_non_cards import is_non_card_roster_row
 from cdragon_entity_adapters import normalize_augment_entities
 from cdragon_snapshot_diff import build_snapshot, compare_snapshots
 from data_paths import INTERNAL_DATA_DIR
@@ -243,10 +244,15 @@ def _arena_index(arena_en: dict | list) -> dict[str, list[dict]]:
 
 
 def _roster_rows(roster: dict | list) -> list[dict]:
+    """Registry rows that can be Mayhem cards; Headliner upgrade rows never are."""
     augments = roster.get("augments", roster) if isinstance(roster, dict) else roster
     if not isinstance(augments, list):
         return []
-    return [augment for augment in augments if isinstance(augment, dict) and augment.get("augmentNameId")]
+    return [
+        augment
+        for augment in augments
+        if isinstance(augment, dict) and augment.get("augmentNameId") and not is_non_card_roster_row(augment)
+    ]
 
 
 def _mayhem_roster_augments(

@@ -41,6 +41,7 @@ from aramgg_adapter_contract import (
     RateScale,
 )
 from aramgg_normalize import _id_order, patch_from_client_version, source_id, to_count, to_pct
+from mayhem_non_cards import PENTAKILL_UPGRADE_ROSTER_IDS
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE_CATALOG = ROOT / "data" / "internal" / "augment-base-catalog.json"
@@ -56,7 +57,7 @@ MAX_MISSING_DETAIL_SHARE = 0.05
 # 26.21 Pentakill Headliner: the HEAVY/POWER/THRASH/DOOM ability-upgrade screen uses augment ids
 # 3170-3173 (+ a blank 3176; 3174-3175 do not exist). Not offered cards, so never augment statistics,
 # whatever the catalog says (plan wasfun-patch-26.21 section 1f).
-HEADLINER_UPGRADE_IDS = frozenset({"3170", "3171", "3172", "3173", "3176"})
+HEADLINER_UPGRADE_IDS = PENTAKILL_UPGRADE_ROSTER_IDS
 # champion.stats fields ARAMKit publishes as 0..1 fractions (damageShare 0.2096 seen 2026-10-13)
 FRACTION_PROFILE_FIELDS = ("damageShare", "killParticipation")
 
