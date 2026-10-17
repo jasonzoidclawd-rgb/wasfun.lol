@@ -53,6 +53,27 @@ def shape(value: object, depth: int = 0, max_depth: int = 6) -> object:
     return value
 
 
+def item_rows(detail: dict, rows: int = 3) -> dict:
+    """The first rows of each item slot and build archetype in full (a few rows, never the file)."""
+    population = detail.get("all", detail)
+    out: dict[str, object] = {}
+    for kind in ("items", "builds"):
+        block = population.get(kind) or {}
+        for variant in ("filtered", "unfiltered"):
+            part = block.get(variant) or {}
+            if kind == "items":
+                for slot, slot_rows in (part.get("slots") or {}).items():
+                    out[f"items.{variant}.slots.{slot}"] = {"len": len(slot_rows), "first": slot_rows[:rows]}
+            else:
+                for arch in part.get("archetypes") or []:
+                    profiles = arch.get("profiles") or []
+                    out[f"builds.{variant}.{arch.get('key')}"] = {
+                        **{k: v for k, v in arch.items() if k != "profiles"},
+                        "profiles": {"len": len(profiles), "first": [shape(p, 0, 8) for p in profiles[:2]]},
+                    }
+    return out
+
+
 def check() -> int:
     """The full lane into a scratch data dir; prints counts, writes nothing in the repo."""
     from aramkit_contract import ARAMKIT_CONTRACT
@@ -107,6 +128,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--champion", default="157", help="Riot numeric champion key (default Yasuo)")
     ap.add_argument("--check", action="store_true", help="then run the whole lane into a scratch dir (see above)")
+    ap.add_argument("--items", action="store_true", help="also print the first rows of each item slot and build archetype")
     args = ap.parse_args(argv)
 
     client = AramkitHttpClient()
@@ -121,6 +143,9 @@ def main(argv: list[str] | None = None) -> int:
     ):
         print(f"\n== {label} ==")
         print(json.dumps(shape(fetch()), indent=1, ensure_ascii=False))
+    if args.items:
+        print(f"\n== champion-details/{args.champion}.json items and builds (first rows) ==")
+        print(json.dumps(item_rows(client.fetch_champion_detail_payload(args.champion)), indent=1, ensure_ascii=False))
     print(f"\nrequests: {client.requests_made}")
     return check() if args.check else 0
 
