@@ -136,6 +136,26 @@ def check() -> int:
         if cores or b.get("slots"):
             build_prints.setdefault((cores, json.dumps(b.get("slots"), sort_keys=True)), []).append(slug)
     with_builds = sum(len(v) for v in build_prints.values())
+    # family keys need a label in every locale; item ids need a catalog row to show a name
+    family_keys: dict[str, int] = {}
+    item_ids: set[str] = set()
+    for champ in champions.values():
+        b = champ.get("builds") or {}
+        for f in b.get("families", []):
+            family_keys[f["key"]] = family_keys.get(f["key"], 0) + 1
+            for c in f["cores"]:
+                item_ids.update(c["items"])
+                for r in c["routes"]:
+                    item_ids.update(r["order"])
+                    item_ids.update(i for s in r["starters"] for i in s["items"])
+                    item_ids.update(x["item"] for x in r["boots"] + r["later"])
+        item_ids.update(x["item"] for rows in (b.get("slots") or {}).values() for x in rows)
+    item_ids.discard("0")
+    catalog_ids: set[str] = set()
+    items_file = Path(__file__).resolve().parent.parent / "public" / "data" / "items.json"
+    if items_file.exists():
+        doc = json.loads(items_file.read_text(encoding="utf-8"))
+        catalog_ids = {str(i["id"]) for i in doc.get("items", []) + doc.get("mayhemExclusive", []) if i.get("id") is not None}
     shared_builds = [slugs for slugs in build_prints.values() if len(slugs) > 1]
     print("\n== check: every champion ==")
     print(json.dumps({
@@ -149,6 +169,9 @@ def check() -> int:
         "championsWithBuilds": with_builds,
         "championsWithoutBuilds": sorted(slug for slug, c in champions.items() if not c.get("builds")),
         "championsSharingIdenticalBuilds": shared_builds[:10],
+        "buildFamilyKeys": dict(sorted(family_keys.items(), key=lambda kv: -kv[1])),
+        "buildItemIds": len(item_ids),
+        "buildItemIdsNotInCatalog": sorted(item_ids - catalog_ids, key=int) if catalog_ids else "no catalog",
         "normalizeReport": {k: len(v) if isinstance(v, list) else v for k, v in normalizer.report.items()},
     }, indent=1, default=str))
     print(f"\nrequests: {client.requests_made}")
