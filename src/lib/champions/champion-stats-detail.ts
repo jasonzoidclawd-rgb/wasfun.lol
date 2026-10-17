@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { augmentStatsEnabled } from "@/lib/stats/kill-switch";
+import { computeChampionBuilds, type ChampionBuilds, type FeedBuilds } from "@/lib/champions/champion-builds";
 
 /**
  * Everything the statistics provider publishes about one champion beyond its
@@ -13,7 +14,8 @@ import { augmentStatsEnabled } from "@/lib/stats/kill-switch";
  *   - augments: every augment the champion took, with the champion's own win
  *     rate, pick rate and games, its lift over the champion's own win rate,
  *     the provider's tier, the picks it can be offered at, the high-rank win
- *     rate and the per-pick split.
+ *     rate and the per-pick split;
+ *   - builds: the champion's item builds (champion-builds.ts).
  *
  * Public on champion pages (owner decision 2026-10-13, "Everyone"; Riot policy
  * 7D stays an owner-accepted risk). The augment table needs champion-specific
@@ -43,6 +45,7 @@ type FeedChampion = {
   profile?: Record<string, number>;
   high?: Bracket;
   augments?: FeedAugment[];
+  builds?: FeedBuilds;
 };
 export type ChampionStatsFeed = {
   provenance?: { provider?: unknown };
@@ -181,11 +184,16 @@ function readFeed(): ChampionStatsFeed | null {
   }
 }
 
-export function loadChampionStatsDetail(slug: string): { performance: ChampionPerformance | null; augments: ChampionAugmentTable | null } {
+export function loadChampionStatsDetail(slug: string): {
+  performance: ChampionPerformance | null;
+  augments: ChampionAugmentTable | null;
+  builds: ChampionBuilds | null;
+} {
   const feed = readFeed();
-  if (!feed?.champions) return { performance: null, augments: null };
+  if (!feed?.champions) return { performance: null, augments: null, builds: null };
   return {
     performance: computeChampionPerformance(feed, slug),
     augments: augmentStatsEnabled() ? computeChampionAugmentTable(feed, slug) : null,
+    builds: computeChampionBuilds(feed.champions[slug]?.builds),
   };
 }
