@@ -129,6 +129,14 @@ def check() -> int:
             with_rows += 1
             fingerprints.setdefault(tuple(sorted((r.get("augmentId"), r.get("winRate")) for r in rows)), []).append(slug)
     shared = [slugs for slugs in fingerprints.values() if len(slugs) > 1]
+    build_prints: dict = {}
+    for slug, champ in champions.items():
+        b = champ.get("builds") or {}
+        cores = tuple(tuple(c["items"]) + (c["games"],) for f in b.get("families", []) for c in f["cores"])
+        if cores or b.get("slots"):
+            build_prints.setdefault((cores, json.dumps(b.get("slots"), sort_keys=True)), []).append(slug)
+    with_builds = sum(len(v) for v in build_prints.values())
+    shared_builds = [slugs for slugs in build_prints.values() if len(slugs) > 1]
     print("\n== check: every champion ==")
     print(json.dumps({
         "provider": build.get("provenance", {}).get("provider") if isinstance(build.get("provenance"), dict) else None,
@@ -138,10 +146,13 @@ def check() -> int:
                                        if not any(r.get("games") for r in c.get("augments", []))),
         "augmentRows": rows_total, "rowsWithPickStages": staged, "rowsEqualToGlobalRate": copies,
         "championsSharingIdenticalRows": shared[:10],
+        "championsWithBuilds": with_builds,
+        "championsWithoutBuilds": sorted(slug for slug, c in champions.items() if not c.get("builds")),
+        "championsSharingIdenticalBuilds": shared_builds[:10],
         "normalizeReport": {k: len(v) if isinstance(v, list) else v for k, v in normalizer.report.items()},
     }, indent=1, default=str))
     print(f"\nrequests: {client.requests_made}")
-    return 0 if with_rows == len(champions) and not shared else 1
+    return 0 if with_rows == len(champions) == with_builds and not shared and not shared_builds else 1
 
 
 def main(argv: list[str] | None = None) -> int:
