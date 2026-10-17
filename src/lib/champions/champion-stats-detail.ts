@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { augmentStatsEnabled } from "@/lib/stats/kill-switch";
+import { PICK_MIN_GAMES } from "@/lib/augments/pick-stages";
 import { computeChampionBuilds, type ChampionBuilds, type FeedBuilds } from "@/lib/champions/champion-builds";
 
 /**
@@ -194,6 +195,6 @@ export function loadChampionStatsDetail(slug: string): {
   return {
     performance: computeChampionPerformance(feed, slug),
     augments: augmentStatsEnabled() ? computeChampionAugmentTable(feed, slug) : null,
-    builds: computeChampionBuilds(feed.champions[slug]?.builds),
+    builds: computeChampionBuilds(feed.champions[slug]?.builds, PICK_MIN_GAMES),
   };
 }

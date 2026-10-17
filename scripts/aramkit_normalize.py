@@ -229,6 +229,7 @@ MAX_BUILD_STARTERS = 3
 MAX_BUILD_BOOTS = 4
 MAX_BUILD_LATER = 6
 MAX_SLOT_ITEMS = 8
+MAX_ALL_ITEMS = 60
 ITEM_SLOTS = 6
 
 
@@ -263,7 +264,8 @@ def _builds(cid: str, payload: object, found: dict) -> dict | None:
     build families (lethality, crit, …) → core sets of three → the buy orders players used, each
     with its starters, boots and later items; plus the items bought in each of slots 1-6. Every
     share is of the row above it (family: of the champion's games; core: of its family; route: of
-    its core; starters/boots/later: of the route; slot rows: of the champion's games). A champion
+    its core; starters/boots/later: of the route; slot rows: of the games that reached the slot;
+    `items`: every item the champion finished, as the provider lists it). A champion
     whose rows do not read is reported and left without builds, never guessed."""
     if not isinstance(payload, dict) or not isinstance(payload.get("builds"), dict):
         found["buildsMissing"].append(cid)
@@ -303,6 +305,8 @@ def _builds(cid: str, payload: object, found: dict) -> dict | None:
                     for r in item_slots.get(label) or []]
             if rows:
                 slots[label] = _by_games(rows)[:MAX_SLOT_ITEMS]
+        every = [{"item": _item_id(r.get("id"), f"{where} item"), **_rates(r, f"{where} item", "pickRate")}
+                 for r in ((payload.get("items") or {}).get(BUILD_VARIANT) or {}).get("all") or []]
     except BatchValidationError as exc:
         found["buildsNotRecognised"].append([cid, str(exc)[:160]])
         return None
@@ -313,7 +317,7 @@ def _builds(cid: str, payload: object, found: dict) -> dict | None:
     return {"variant": BUILD_VARIANT,
             "games": to_count(total, f"{where} sampleCount"),
             "pickRate": to_pct(variant.get("pickRate"), SCALE, f"{where} pickRate"),
-            "families": _by_games(families), "slots": slots}
+            "families": _by_games(families), "slots": slots, "items": _by_games(every)[:MAX_ALL_ITEMS]}
 
 
 class AramkitNormalizer:

@@ -33,7 +33,7 @@ const feed = (): FeedBuilds => ({
 
 describe("computeChampionBuilds", () => {
   it("compares each row with the rows listed beside it, never with the champion's overall rate", () => {
-    const b = computeChampionBuilds(feed())!;
+    const b = computeChampionBuilds(feed(), 400)!;
     expect(b.games).toBe(10000);
     expect(b.families.map((f) => f.key)).toEqual(["lethality"]);
     const [fam] = b.families;
@@ -52,13 +52,24 @@ describe("computeChampionBuilds", () => {
     expect(b.slots[1].rows.map((x) => x.vs)).toEqual([1, -3]);
   });
 
+  it("ranks cores best first among those with enough games, and marks the most played", () => {
+    const f = feed();
+    f.families![0].cores!.push(
+      { items: ["6697", "3036", "6694"], ...r(3000, 10, 51), routes: [] },
+      { items: ["3142", "6694", "3036"], ...r(100, 1, 90), routes: [] },
+    );
+    const cores = computeChampionBuilds(f, 400)!.families[0].cores;
+    // 51% on 3000 games beats 49% on 6000; 90% on 100 games is too thin to rank and goes last
+    expect(cores.map((c) => [c.wr, c.mostBuilt])).toEqual([[51, false], [49, true], [45, false], [90, false]]);
+  });
+
   it("is null when the provider publishes no builds", () => {
-    expect(computeChampionBuilds(undefined)).toBeNull();
-    expect(computeChampionBuilds({ families: [], slots: {} })).toBeNull();
+    expect(computeChampionBuilds(undefined, 400)).toBeNull();
+    expect(computeChampionBuilds({ families: [], slots: {} }, 400)).toBeNull();
   });
 
   it("names every item once, leaving out 'no boots'", () => {
-    const ids = buildItemIds(computeChampionBuilds(feed())!);
+    const ids = buildItemIds(computeChampionBuilds(feed(), 400)!);
     expect(ids).toContain("3008");
     expect(ids).not.toContain("0");
     expect(new Set(ids).size).toBe(ids.length);

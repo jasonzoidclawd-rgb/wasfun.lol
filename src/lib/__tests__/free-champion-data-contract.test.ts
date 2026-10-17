@@ -352,7 +352,7 @@ describe("free champion data contract", () => {
     const failures: string[] = [];
     const familyNames = LOCALES.map((locale) => [locale, JSON.parse(read(`messages/${locale}.json`)).itemBuild?.family ?? {}] as const);
     for (const champ of champions) {
-      const b = computeChampionBuilds(buildFeed.champions[champ.slug]?.builds);
+      const b = computeChampionBuilds(buildFeed.champions[champ.slug]?.builds, PICK_MIN_GAMES);
       if (!b || b.families.length === 0 || b.slots.length === 0) {
         failures.push(`${champ.slug}: no builds`);
         continue;
