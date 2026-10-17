@@ -238,6 +238,7 @@
     "poolGateMemberDescription": "你已登录。完整筛选堆栈与个性化精选需在会员生效后开启 — 请兑换邀请码或试用码。",
     "poolGateMemberCta": "兑换代码",
     "oracleRanked": "按此英雄排序",
+    "rankedNoDataNote": "此强化池中有 {count} 个强化暂无数据，因此不参与排名。",
     "scoredFor": "为 {name}（{wr}% 胜率）评分，已计入组合加成。",
     "strongCombos": "强力组合",
     "trapsAvoid": "陷阱 — 避免选择",
@@ -902,7 +903,8 @@
     "strong": "强",
     "steady": "稳",
     "average": "普",
-    "weak": "拉"
+    "weak": "拉",
+    "noData": "暂无数据"
   },
   "membership": {
     "title": "会员",

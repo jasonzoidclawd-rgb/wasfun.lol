@@ -301,6 +301,7 @@
     "poolGateMemberDescription": "You're signed in. The complete filter stack and tailored highlights unlock when your membership is active — redeem an invite or trial code.",
     "poolGateMemberCta": "Redeem a code",
     "oracleRanked": "Ranked for this champion",
+    "rankedNoDataNote": "{count, plural, one {# augment in this pool has} other {# augments in this pool have}} no data yet, so {count, plural, one {it is} other {they are}} not ranked.",
     "scoredFor": "Scored for {name} ({wr}% WR). Combo bonuses applied.",
     "strongCombos": "Strong Combos",
     "trapsAvoid": "Traps — Avoid",
@@ -984,7 +985,8 @@
     "strong": "Strong",
     "steady": "Steady",
     "average": "Average",
-    "weak": "Weak"
+    "weak": "Weak",
+    "noData": "No data yet"
   },
   "membership": {
     "title": "Membership",

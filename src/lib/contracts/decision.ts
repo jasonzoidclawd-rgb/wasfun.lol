@@ -1,5 +1,6 @@
 export type DecisionMode = "competitive" | "exploration";
-export type DecisionGrade = "hot" | "strong" | "steady" | "average" | "weak";
+/** "no-data": no measured win rate yet; the candidate is listed, never ranked. */
+export type DecisionGrade = "hot" | "strong" | "steady" | "average" | "weak" | "no-data";
 export type AugmentRound = 1 | 2 | 3 | 4;
 export type AugmentRarity = "silver" | "gold" | "prismatic";
 

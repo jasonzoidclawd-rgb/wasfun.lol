@@ -238,6 +238,7 @@
     "poolGateMemberDescription": "サインイン済みです。完全なフィルタースタックとカスタムハイライトはメンバーシップが有効になると開放されます。招待コードまたはトライアルコードを引き換えてください。",
     "poolGateMemberCta": "コードを引き換える",
     "oracleRanked": "このチャンピオン向け順位",
+    "rankedNoDataNote": "このプールの {count} 個のオーグメントはまだデータがないため、ランキングに含めていません。",
     "scoredFor": "{name}（{wr}% 勝率）のスコア。コンボボーナス適用済み。",
     "strongCombos": "強力なコンボ",
     "trapsAvoid": "トラップ — 避けるべき",
@@ -902,7 +903,8 @@
     "strong": "強い",
     "steady": "安定",
     "average": "普通",
-    "weak": "微妙"
+    "weak": "微妙",
+    "noData": "データ未集計"
   },
   "membership": {
     "title": "メンバーシップ",

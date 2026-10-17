@@ -1,5 +1,10 @@
 import { describe, expect, test } from "vitest";
-import { baselineOracleScore, computeOracleScore, type ScoredAugment } from "../scoring/oracle-score";
+import {
+  baselineOracleScore,
+  computeOracleScore,
+  hasMeasuredWinRate,
+  type ScoredAugment,
+} from "../scoring/oracle-score";
 import { SCORE_WEIGHTS, type AbilityProfile } from "../types";
 
 const baseAugment: ScoredAugment = {
@@ -129,3 +134,17 @@ describe("baselineOracleScore", () => {
     expect(score).toBeCloseTo(59.6, 5);
   });
 });
+
+describe("hasMeasuredWinRate (26.21 P9 no-data state)", () => {
+  test("a finite win rate is a measurement", () => {
+    expect(hasMeasuredWinRate(baseAugment)).toBe(true);
+    expect(hasMeasuredWinRate({ ...baseAugment, win_rate: 0 })).toBe(true);
+  });
+
+  test("a missing, non-finite or preview-zero win rate is not", () => {
+    expect(hasMeasuredWinRate({ ...baseAugment, win_rate: null })).toBe(false);
+    expect(hasMeasuredWinRate({ ...baseAugment, win_rate: Number.NaN })).toBe(false);
+    expect(hasMeasuredWinRate({ ...baseAugment, win_rate: 0, flags: { lifecycle: "added" } })).toBe(false);
+  });
+});
+

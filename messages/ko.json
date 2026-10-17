@@ -238,6 +238,7 @@
     "poolGateMemberDescription": "로그인되었습니다. 전체 필터 스택과 맞춤 하이라이트는 멤버십이 활성화되면 열립니다. 초대 코드나 체험 코드를 사용하세요.",
     "poolGateMemberCta": "코드 사용하기",
     "oracleRanked": "이 챔피언 기준 순위",
+    "rankedNoDataNote": "이 풀의 증강 {count}개는 아직 데이터가 없어 순위에 넣지 않았습니다.",
     "scoredFor": "{name}({wr}% 승률) 점수. 콤보 보너스 적용됨.",
     "strongCombos": "강력한 콤보",
     "trapsAvoid": "함정 — 피해야 할",
@@ -902,7 +903,8 @@
     "strong": "강함",
     "steady": "안정",
     "average": "보통",
-    "weak": "약함"
+    "weak": "약함",
+    "noData": "데이터 없음"
   },
   "membership": {
     "title": "멤버십",

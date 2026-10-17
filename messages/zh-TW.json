@@ -238,6 +238,7 @@
     "poolGateMemberDescription": "你已登入。完整篩選堆疊與客製化精選需在會員生效後開啟 — 請兌換邀請碼或試用碼。",
     "poolGateMemberCta": "兌換代碼",
     "oracleRanked": "依此英雄排序",
+    "rankedNoDataNote": "此增強池中有 {count} 個增強尚無數據，因此不列入排名。",
     "scoredFor": "為 {name}（{wr}% 勝率）評分，已套用組合加成。",
     "strongCombos": "強力組合",
     "trapsAvoid": "陷阱 — 避免選擇",
@@ -902,7 +903,8 @@
     "strong": "強",
     "steady": "穩",
     "average": "普",
-    "weak": "拉"
+    "weak": "拉",
+    "noData": "尚無數據"
   },
   "membership": {
     "title": "會員",
