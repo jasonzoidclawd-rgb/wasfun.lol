@@ -53,24 +53,44 @@ def shape(value: object, depth: int = 0, max_depth: int = 6) -> object:
     return value
 
 
-def item_rows(detail: dict, rows: int = 3) -> dict:
-    """The first rows of each item slot and build archetype in full (a few rows, never the file)."""
+def _ids(items: object) -> list:
+    return [i.get("id") for i in items or [] if isinstance(i, dict)]
+
+
+def _rate(row: dict) -> dict:
+    return {k: row.get(k) for k in ("sampleCount", "pickRate", "winRate") if k in row}
+
+
+def item_rows(detail: dict, rows: int = 10) -> dict:
+    """Compact item-slot and build rows for one champion: the most-played rows of each item slot
+    and every build profile with its buy orders, starters, boots and later items. Augment-specific
+    item splits are counted, not printed. A few hundred numbers, never the file."""
     population = detail.get("all", detail)
     out: dict[str, object] = {}
-    for kind in ("items", "builds"):
-        block = population.get(kind) or {}
-        for variant in ("filtered", "unfiltered"):
-            part = block.get(variant) or {}
-            if kind == "items":
-                for slot, slot_rows in (part.get("slots") or {}).items():
-                    out[f"items.{variant}.slots.{slot}"] = {"len": len(slot_rows), "first": slot_rows[:rows]}
-            else:
-                for arch in part.get("archetypes") or []:
-                    profiles = arch.get("profiles") or []
-                    out[f"builds.{variant}.{arch.get('key')}"] = {
-                        **{k: v for k, v in arch.items() if k != "profiles"},
-                        "profiles": {"len": len(profiles), "first": profiles[:2]},
-                    }
+    items = (population.get("items") or {}).get("filtered") or {}
+    for slot, slot_rows in (items.get("slots") or {}).items():
+        top = sorted(slot_rows, key=lambda r: -(r.get("sampleCount") or 0))[:rows]
+        out[f"slot{slot}"] = {"len": len(slot_rows), "keys": sorted(slot_rows[0]) if slot_rows else [],
+                              "top": [[r.get("id"), r.get("sampleCount"), r.get("pickRate"), r.get("winRate")] for r in top]}
+    builds = (population.get("builds") or {}).get("filtered") or {}
+    out["builds"] = {k: v for k, v in builds.items() if k != "archetypes"}
+    for arch in builds.get("archetypes") or []:
+        profiles = []
+        for prof in arch.get("profiles") or []:
+            routes = []
+            for route in prof.get("routes") or []:
+                routes.append({
+                    "order": _ids(route.get("purchaseOrder")), **_rate(route),
+                    "starters": [[_ids(s.get("items")), *_rate(s).values()] for s in (route.get("starters") or [])[:3]],
+                    "boots": [[(b.get("item") or {}).get("id"), *_rate(b).values()] for b in (route.get("boots") or [])[:3]],
+                    "later": [[(x.get("item") or {}).get("id"), *_rate(x).values()] for x in (route.get("laterItems") or [])[:5]],
+                    "routeKeys": sorted(route),
+                })
+            profiles.append({"set": _ids(prof.get("itemSet")), **_rate(prof),
+                             "routeCoverageRate": prof.get("routeCoverageRate"),
+                             "augmentSpecificCounts": [len(i.get("augmentSpecific") or []) for i in prof.get("itemSet") or []],
+                             "routes": routes})
+        out[f"arch.{arch.get('key')}"] = {**{k: v for k, v in arch.items() if k != "profiles"}, "profiles": profiles}
     return out
 
 
@@ -144,8 +164,9 @@ def main(argv: list[str] | None = None) -> int:
         print(f"\n== {label} ==")
         print(json.dumps(shape(fetch()), indent=1, ensure_ascii=False))
     if args.items:
-        print(f"\n== champion-details/{args.champion}.json items and builds (first rows) ==")
-        print(json.dumps(item_rows(client.fetch_champion_detail_payload(args.champion)), indent=1, ensure_ascii=False))
+        print(f"\n== champion-details/{args.champion}.json items and builds (compact) ==")
+        for key, value in item_rows(client.fetch_champion_detail_payload(args.champion)).items():
+            print(f"{key} {json.dumps(value, separators=(',', ':'), ensure_ascii=False)}")
     print(f"\nrequests: {client.requests_made}")
     return check() if args.check else 0
 
