@@ -157,6 +157,14 @@ def check() -> int:
         doc = json.loads(items_file.read_text(encoding="utf-8"))
         catalog_ids = {str(i["id"]) for i in doc.get("items", []) + doc.get("mayhemExclusive", []) if i.get("id") is not None}
     shared_builds = [slugs for slugs in build_prints.values() if len(slugs) > 1]
+    # the Pick screen and item rings read champions[slug].items (aramkit_item_sections)
+    section_prints: dict = {}
+    for slug, champ in champions.items():
+        sections = champ.get("items") or {}
+        if sections.get("core"):
+            section_prints.setdefault(json.dumps(sections, sort_keys=True), []).append(slug)
+    with_sections = sum(len(v) for v in section_prints.values())
+    shared_sections = [slugs for slugs in section_prints.values() if len(slugs) > 1]
     print("\n== check: every champion ==")
     print(json.dumps({
         "provider": build.get("provenance", {}).get("provider") if isinstance(build.get("provenance"), dict) else None,
@@ -172,10 +180,17 @@ def check() -> int:
         "buildFamilyKeys": dict(sorted(family_keys.items(), key=lambda kv: -kv[1])),
         "buildItemIds": len(item_ids),
         "buildItemIdsNotInCatalog": sorted(item_ids - catalog_ids, key=int) if catalog_ids else "no catalog",
+        "championsWithItemSections": with_sections,
+        "championsWithoutCoreSection": sorted(slug for slug, c in champions.items() if not (c.get("items") or {}).get("core")),
+        "championsWithoutStartingSection": sorted(slug for slug, c in champions.items() if not (c.get("items") or {}).get("starting")),
+        "championsWithoutBootsSection": sorted(slug for slug, c in champions.items() if not (c.get("items") or {}).get("boots")),
+        "championsSharingIdenticalItemSections": shared_sections[:10],
+        "itemIdsNotInCatalog": build.get("itemIdsNotInCatalog", []),
         "normalizeReport": {k: len(v) if isinstance(v, list) else v for k, v in normalizer.report.items()},
     }, indent=1, default=str))
     print(f"\nrequests: {client.requests_made}")
-    return 0 if with_rows == len(champions) == with_builds and not shared and not shared_builds else 1
+    return 0 if (with_rows == len(champions) == with_builds == with_sections
+                 and not shared and not shared_builds and not shared_sections) else 1
 
 
 def main(argv: list[str] | None = None) -> int:
