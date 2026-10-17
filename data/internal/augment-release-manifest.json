@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "patch": "26.21",
+  "decision": "26.21 plan P3, default \"Leak list, auto-undo\" built as a draft pending Jason's removals card (2026-10-17). Removals turn off when the site's structural patch reaches 26.21; provider games or Tencent live on 26.21+ undo one.",
+  "source": "Leaked 26.21 removal list (wasfun-patch-26.21/2026-10-12-update-plan.md). Multishot is not listed: only the PBE name-key diff removes it, so it needs a second source.",
+  "cdragonDiffNeedsSecondSource": true,
+  "undo": {
+    "providerMinGames": 1000
+  },
+  "removals": [
+    {"augmentId": "ARAM_Dropkick", "slug": "dropkick", "name": "Dropkick"},
+    {"augmentId": "ARAM_DropBear", "slug": "dropbear", "name": "DropBear"},
+    {"augmentId": "ARAM_HighRoller", "slug": "high-roller", "name": "High Roller"},
+    {"augmentId": "ARAM_FanTheHammer", "slug": "fan-the-hammer", "name": "Fan The Hammer"},
+    {"augmentId": "SkipTheBasics", "slug": "ult-bot", "name": "Ult Bot"},
+    {"augmentId": "DimensionShift_Active", "slug": "dimension-shift", "name": "Dimension Shift"},
+    {"augmentId": "PoroCharge_Active", "slug": "poro-stampede", "name": "Poro Stampede"},
+    {"augmentId": "CriticalMissile", "slug": "critical-missile", "name": "Critical Missile"},
+    {"augmentId": "BloodMoneyBurn", "slug": "combusting-interest", "name": "Combusting Interest"},
+    {"augmentId": "ARAM_SpiritualPurification", "slug": "spiritual-purification", "name": "Spiritual Purification"},
+    {"augmentId": "ARAM_YowchMyCoins", "slug": "yowch-my-coins", "name": "Yowch, My Coins!"},
+    {"augmentId": "Equilibrium", "slug": "our-healing", "name": "Our Healing"},
+    {"augmentId": "BrushPower", "slug": "hide-on-bush", "name": "Hide on Bush"},
+    {"augmentId": "CritNCast", "slug": "crit-n-cast", "name": "Crit 'n Cast"}
+  ]
+}
