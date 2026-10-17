@@ -69,7 +69,7 @@ def item_rows(detail: dict, rows: int = 3) -> dict:
                     profiles = arch.get("profiles") or []
                     out[f"builds.{variant}.{arch.get('key')}"] = {
                         **{k: v for k, v in arch.items() if k != "profiles"},
-                        "profiles": {"len": len(profiles), "first": [shape(p, 0, 8) for p in profiles[:2]]},
+                        "profiles": {"len": len(profiles), "first": profiles[:2]},
                     }
     return out
 
