@@ -1716,5 +1716,37 @@
       },
       "englishNote": "Ability change text is in English."
     }
+  },
+  "itemBuild": {
+    "title": "{champion} item builds",
+    "meta": "{games} games with a full core · {source}",
+    "familiesLabel": "Build family",
+    "cores": "Core builds",
+    "coresHead": "WR · vs family · share",
+    "route": "Most common buy order",
+    "routeShare": "{share}% of this core",
+    "starters": "Start with",
+    "boots": "Boots",
+    "later": "Then buy",
+    "noBoots": "No boots",
+    "slots": "Items by slot",
+    "slotsHead": "WR vs the slot's other items",
+    "slot": "Item {n}",
+    "vsFamily": "Points above or below the build family's win rate",
+    "vsCore": "Points above or below the core's win rate",
+    "vsGroup": "Points above or below the rows listed with it",
+    "vsSlot": "Points above or below the other items in this slot",
+    "footnote": "Win rate of {champion} games with that build, from {source}. The green or red number compares a row with the rows listed beside it (a core with its build family, boots with other boots, an item with the other items in its slot), never with {champion}'s overall win rate, because games that finish more items run longer. Each share is of the row above it. Rows under {min} games are dimmed. \"No boots\" means boots were never finished.",
+    "family": {
+      "ap": "AP",
+      "tank": "Tank",
+      "bruiser": "Bruiser",
+      "crit": "Crit",
+      "lethality": "Lethality",
+      "on_hit": "On-hit",
+      "ad": "AD",
+      "utility": "Utility",
+      "hybrid": "Hybrid"
+    }
   }
 }

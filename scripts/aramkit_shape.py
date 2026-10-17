@@ -53,6 +53,47 @@ def shape(value: object, depth: int = 0, max_depth: int = 6) -> object:
     return value
 
 
+def _ids(items: object) -> list:
+    return [i.get("id") for i in items or [] if isinstance(i, dict)]
+
+
+def _rate(row: dict) -> dict:
+    return {k: row.get(k) for k in ("sampleCount", "pickRate", "winRate") if k in row}
+
+
+def item_rows(detail: dict, rows: int = 10) -> dict:
+    """Compact item-slot and build rows for one champion: the most-played rows of each item slot
+    and every build profile with its buy orders, starters, boots and later items. Augment-specific
+    item splits are counted, not printed. A few hundred numbers, never the file."""
+    population = detail.get("all", detail)
+    out: dict[str, object] = {}
+    items = (population.get("items") or {}).get("filtered") or {}
+    for slot, slot_rows in (items.get("slots") or {}).items():
+        top = sorted(slot_rows, key=lambda r: -(r.get("sampleCount") or 0))[:rows]
+        out[f"slot{slot}"] = {"len": len(slot_rows), "keys": sorted(slot_rows[0]) if slot_rows else [],
+                              "top": [[r.get("id"), r.get("sampleCount"), r.get("pickRate"), r.get("winRate")] for r in top]}
+    builds = (population.get("builds") or {}).get("filtered") or {}
+    out["builds"] = {k: v for k, v in builds.items() if k != "archetypes"}
+    for arch in builds.get("archetypes") or []:
+        profiles = []
+        for prof in arch.get("profiles") or []:
+            routes = []
+            for route in prof.get("routes") or []:
+                routes.append({
+                    "order": _ids(route.get("purchaseOrder")), **_rate(route),
+                    "starters": [[_ids(s.get("items")), *_rate(s).values()] for s in (route.get("starters") or [])[:3]],
+                    "boots": [[(b.get("item") or {}).get("id"), *_rate(b).values()] for b in (route.get("boots") or [])[:3]],
+                    "later": [[(x.get("item") or {}).get("id"), *_rate(x).values()] for x in (route.get("laterItems") or [])[:5]],
+                    "routeKeys": sorted(route),
+                })
+            profiles.append({"set": _ids(prof.get("itemSet")), **_rate(prof),
+                             "routeCoverageRate": prof.get("routeCoverageRate"),
+                             "augmentSpecificCounts": [len(i.get("augmentSpecific") or []) for i in prof.get("itemSet") or []],
+                             "routes": routes})
+        out[f"arch.{arch.get('key')}"] = {**{k: v for k, v in arch.items() if k != "profiles"}, "profiles": profiles}
+    return out
+
+
 def check() -> int:
     """The full lane into a scratch data dir; prints counts, writes nothing in the repo."""
     from aramkit_contract import ARAMKIT_CONTRACT
@@ -88,6 +129,34 @@ def check() -> int:
             with_rows += 1
             fingerprints.setdefault(tuple(sorted((r.get("augmentId"), r.get("winRate")) for r in rows)), []).append(slug)
     shared = [slugs for slugs in fingerprints.values() if len(slugs) > 1]
+    build_prints: dict = {}
+    for slug, champ in champions.items():
+        b = champ.get("builds") or {}
+        cores = tuple(tuple(c["items"]) + (c["games"],) for f in b.get("families", []) for c in f["cores"])
+        if cores or b.get("slots"):
+            build_prints.setdefault((cores, json.dumps(b.get("slots"), sort_keys=True)), []).append(slug)
+    with_builds = sum(len(v) for v in build_prints.values())
+    # family keys need a label in every locale; item ids need a catalog row to show a name
+    family_keys: dict[str, int] = {}
+    item_ids: set[str] = set()
+    for champ in champions.values():
+        b = champ.get("builds") or {}
+        for f in b.get("families", []):
+            family_keys[f["key"]] = family_keys.get(f["key"], 0) + 1
+            for c in f["cores"]:
+                item_ids.update(c["items"])
+                for r in c["routes"]:
+                    item_ids.update(r["order"])
+                    item_ids.update(i for s in r["starters"] for i in s["items"])
+                    item_ids.update(x["item"] for x in r["boots"] + r["later"])
+        item_ids.update(x["item"] for rows in (b.get("slots") or {}).values() for x in rows)
+    item_ids.discard("0")
+    catalog_ids: set[str] = set()
+    items_file = Path(__file__).resolve().parent.parent / "public" / "data" / "items.json"
+    if items_file.exists():
+        doc = json.loads(items_file.read_text(encoding="utf-8"))
+        catalog_ids = {str(i["id"]) for i in doc.get("items", []) + doc.get("mayhemExclusive", []) if i.get("id") is not None}
+    shared_builds = [slugs for slugs in build_prints.values() if len(slugs) > 1]
     print("\n== check: every champion ==")
     print(json.dumps({
         "provider": build.get("provenance", {}).get("provider") if isinstance(build.get("provenance"), dict) else None,
@@ -97,16 +166,23 @@ def check() -> int:
                                        if not any(r.get("games") for r in c.get("augments", []))),
         "augmentRows": rows_total, "rowsWithPickStages": staged, "rowsEqualToGlobalRate": copies,
         "championsSharingIdenticalRows": shared[:10],
+        "championsWithBuilds": with_builds,
+        "championsWithoutBuilds": sorted(slug for slug, c in champions.items() if not c.get("builds")),
+        "championsSharingIdenticalBuilds": shared_builds[:10],
+        "buildFamilyKeys": dict(sorted(family_keys.items(), key=lambda kv: -kv[1])),
+        "buildItemIds": len(item_ids),
+        "buildItemIdsNotInCatalog": sorted(item_ids - catalog_ids, key=int) if catalog_ids else "no catalog",
         "normalizeReport": {k: len(v) if isinstance(v, list) else v for k, v in normalizer.report.items()},
     }, indent=1, default=str))
     print(f"\nrequests: {client.requests_made}")
-    return 0 if with_rows == len(champions) and not shared else 1
+    return 0 if with_rows == len(champions) == with_builds and not shared and not shared_builds else 1
 
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--champion", default="157", help="Riot numeric champion key (default Yasuo)")
     ap.add_argument("--check", action="store_true", help="then run the whole lane into a scratch dir (see above)")
+    ap.add_argument("--items", action="store_true", help="also print the first rows of each item slot and build archetype")
     args = ap.parse_args(argv)
 
     client = AramkitHttpClient()
@@ -121,6 +197,10 @@ def main(argv: list[str] | None = None) -> int:
     ):
         print(f"\n== {label} ==")
         print(json.dumps(shape(fetch()), indent=1, ensure_ascii=False))
+    if args.items:
+        print(f"\n== champion-details/{args.champion}.json items and builds (compact) ==")
+        for key, value in item_rows(client.fetch_champion_detail_payload(args.champion)).items():
+            print(f"{key} {json.dumps(value, separators=(',', ':'), ensure_ascii=False)}")
     print(f"\nrequests: {client.requests_made}")
     return check() if args.check else 0
 

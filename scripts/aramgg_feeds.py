@@ -342,6 +342,8 @@ def build_feeds(
             champions[slug]["profile"] = dict(champ.profile)
         if champ.high is not None:
             champions[slug]["high"] = _bracket_json(champ.high)
+        if getattr(champ, "builds", None):
+            champions[slug]["builds"] = champ.builds
         if champ.population:
             champions[slug]["population"] = champ.population
     if len(failures) > max(2, len(batch.champions) // 20):
@@ -380,6 +382,9 @@ def build_feeds(
                                                       "offered at, when given",
             "champions.*.augments[].high": f"{endpoint('champion-detail')} in the high-rank bracket, when given",
             "champions.*.items": f"not provided by the {contract.provider} contract in use",
+            "champions.*.builds": f"{endpoint('champion-detail')} builds + items (the provider's filtered variant): "
+                                  "build families, core sets, buy orders with starters, boots and later items, and "
+                                  "items per build slot; rates in percent, each share of the row above it, when given",
         },
         "units": {**_units(contract.source_rate_scale, "appearanceRate", contract.champion_augment_pick_rate_denominator),
                   **_units(contract.source_rate_scale, "pickRate", contract.champion_pick_rate_denominator)},
