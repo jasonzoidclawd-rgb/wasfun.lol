@@ -37,7 +37,7 @@ export type BuildRow = { games: number; share: number; wr: number; vs: number | 
 export type BuildItemRow = BuildRow & { item: string };
 export type BuildStarter = BuildRow & { items: string[] };
 export type BuildRoute = BuildRow & { order: string[]; starters: BuildStarter[]; boots: BuildItemRow[]; later: BuildItemRow[] };
-export type BuildCore = BuildRow & { items: string[]; routes: BuildRoute[] };
+export type BuildCore = BuildRow & { items: string[]; routes: BuildRoute[]; mostBuilt: boolean };
 export type BuildFamily = BuildRow & { key: string; cores: BuildCore[] };
 export type ChampionBuilds = { games: number | null; families: BuildFamily[]; slots: { slot: number; rows: BuildItemRow[] }[] };
 
@@ -67,11 +67,27 @@ function relative<T extends BuildRow>(list: T[], against: number | null = null):
   return list.map((r) => ({ ...r, vs: round1(r.wr - (base as number)) }));
 }
 
+/**
+ * Best first: rows with at least `minGames` games by win rate, then the thinner
+ * rows by games, so a rare row on a lucky streak never takes the top spot.
+ */
+function ranked<T extends BuildRow>(list: T[], minGames: number): T[] {
+  const solid = list.filter((r) => r.games >= minGames).sort((a, b) => b.wr - a.wr || b.games - a.games);
+  const thin = list.filter((r) => r.games < minGames).sort((a, b) => b.games - a.games);
+  return [...solid, ...thin];
+}
+
 const ids = (v: unknown): string[] | null =>
   Array.isArray(v) && v.length > 0 && v.every((i) => typeof i === "string" && i) ? (v as string[]) : null;
 const one = (v: unknown): string | null => (typeof v === "string" && v ? v : null);
 
-export function computeChampionBuilds(builds: FeedBuilds | null | undefined): ChampionBuilds | null {
+/**
+ * Families and buy orders stay most played first (a family is a style to pick,
+ * a buy order is how most players build the core); cores, starters, boots,
+ * later items and slot items are ranked best first (`ranked`), and the most
+ * played core is marked.
+ */
+export function computeChampionBuilds(builds: FeedBuilds | null | undefined, minGames: number): ChampionBuilds | null {
   if (!builds || typeof builds !== "object") return null;
   const families = relative(
     rows(builds.families, "pickRate", (f, base) => {
@@ -85,21 +101,24 @@ export function computeChampionBuilds(builds: FeedBuilds | null | undefined): Ch
           return {
             ...rb,
             order,
-            starters: relative(rows(r.starters, "share", (s, sb) => (ids(s.items) ? { ...sb, items: ids(s.items)! } : null))),
-            boots: relative(rows(r.boots, "share", (b, bb) => (one(b.item) ? { ...bb, item: b.item! } : null))),
-            later: relative(rows(r.later, "share", (l, lb) => (one(l.item) ? { ...lb, item: l.item! } : null))),
+            starters: ranked(relative(rows(r.starters, "share", (s, sb) => (ids(s.items) ? { ...sb, items: ids(s.items)! } : null))), minGames),
+            boots: ranked(relative(rows(r.boots, "share", (b, bb) => (one(b.item) ? { ...bb, item: b.item! } : null))), minGames),
+            later: ranked(relative(rows(r.later, "share", (l, lb) => (one(l.item) ? { ...lb, item: l.item! } : null))), minGames),
           };
         });
-        return { ...cb, items, routes: relative(routes, cb.wr) };
+        return { ...cb, items, routes: relative(routes, cb.wr), mostBuilt: false };
       });
-      return cores.length ? { ...base, key: f.key, cores: relative(cores, base.wr) } : null;
+      if (!cores.length) return null;
+      const most = cores.reduce((a, b) => (b.games > a.games ? b : a));
+      most.mostBuilt = true;
+      return { ...base, key: f.key, cores: ranked(relative(cores, base.wr), minGames) };
     }),
   );
   const slots: ChampionBuilds["slots"] = [];
   for (const [label, list] of Object.entries(builds.slots ?? {})) {
     const slot = Number(label);
     if (!Number.isInteger(slot) || slot < 1) continue;
-    const r = relative(rows(list, "pickRate", (x, b) => (one(x.item) ? { ...b, item: x.item! } : null)));
+    const r = ranked(relative(rows(list, "pickRate", (x, b) => (one(x.item) ? { ...b, item: x.item! } : null))), minGames);
     if (r.length) slots.push({ slot, rows: r });
   }
   slots.sort((a, b) => a.slot - b.slot);

@@ -18,8 +18,9 @@ const SUB = "font-display text-[11px] font-bold uppercase leading-none tracking-
 
 /**
  * A champion's item builds on the Plan tab (lib/champions/champion-builds):
- * pick a build family, then a core; the core's most common buy order shows
- * with its starters, boots and later items. Items by slot 1-6 sit below.
+ * pick a build family, then a core (best win rate first among cores with
+ * enough games; the most played one is marked); the core's most common buy
+ * order shows with its starters, boots and later items. Items by slot 1-6 sit below.
  * Every green or red number compares a row with the rows listed beside it.
  */
 export function ChampionBuildOrder({
@@ -156,7 +157,14 @@ export function ChampionBuildOrder({
                     <span className="flex gap-1">{c.items.map((id) => <span key={id}>{icon(id, 32)}</span>)}</span>
                     <span className="min-w-0">
                       <span className="block truncate text-[14px] font-semibold text-[var(--color-text-primary)]">{c.items.map(name).join(" · ")}</span>
-                      <span className="block text-[12.5px] font-medium text-[var(--color-text-muted)] tabular">{tc("pickStagesGames", { games: k(c.games) })}</span>
+                      <span className="flex flex-wrap items-center gap-x-2 text-[12.5px] font-medium text-[var(--color-text-muted)] tabular">
+                        {tc("pickStagesGames", { games: k(c.games) })}
+                        {c.mostBuilt && (
+                          <span className="inline-block whitespace-nowrap border border-[var(--color-border-hover)] px-1.5 py-0.5 font-display text-[10px] font-bold uppercase leading-none tracking-[.08em] text-[var(--color-text-secondary)]">
+                            {t("mostBuilt")}
+                          </span>
+                        )}
+                      </span>
                     </span>
                     <span className="col-span-2 sm:col-span-1">{stat(c, t("vsFamily"))}</span>
                   </button>
