@@ -1,14 +1,22 @@
 {
   "schemaVersion": 1,
   "channel": "pbe",
-  "fetchedAt": "2026-10-19T16:47:45Z",
+  "fetchedAt": "2026-10-19T17:28:48Z",
   "source": "cdragon:pbe:lol.stringtable",
   "intro": {
     "en": "Sing alongside a unique Headliner every match, unleashing game-wide bonuses and effects.",
     "zh-TW": "每場對戰都能與獨特的主秀英雄同台合唱，釋放全場加成和效果。",
     "zh-CN": "在每场比赛中与一位独特的“赛季之星”一同高歌，从而触发全场范围的加成与特效。",
     "ja": "各試合ごとにユニークなヘッドライナーと一緒に歌い、試合全体に影響するボーナスや効果を解放しよう。",
-    "ko": "게임마다 특별한 헤드라이너와 함께 노래해 보세요. 게임 전체에 추가 효과가 적용됩니다."
+    "ko": "게임마다 특별한 헤드라이너와 함께 노래해 보세요. 게임 전체에 추가 효과가 적용됩니다.",
+    "es": "Canta junto a un Artista Principal único en cada partida y activa bonificaciones y efectos para toda la partida.",
+    "pt-BR": "Cante junto com um Headliner único a cada partida, liberando efeitos que valem para o jogo todo.",
+    "de": "Singe in jedem Match an der Seite eines einzigartigen Headliners und entfessle spielweite Boni und Effekte.",
+    "fr": "Chantez aux côtés d'une tête d'affiche unique à chaque partie, et débloquez des bonus et effets valables pour toute la partie.",
+    "ru": "В каждом матче вы сможете спеть вместе с уникальным хэдлайнером, получая различные бонусы и эффекты.",
+    "vi": "Song hành cùng một Nghệ Sĩ Chính độc nhất trong mỗi trận, kích hoạt các hiệu ứng và lợi ích trên toàn trận.",
+    "tr": "Her karşılaşmada eşsiz bir Assolist'e eşlik ederek tüm oyunu etkileyen ilaveleri ve etkileri ortaya çıkar.",
+    "pl": "W każdym meczu śpiewaj u boku gwiazdy wieczoru, zapewniając premie i efekty innym graczom."
   },
   "bands": [
     {
@@ -19,21 +27,45 @@
         "zh-TW": "K/DA",
         "zh-CN": "K/DA",
         "ja": "K/DA",
-        "ko": "K/DA"
+        "ko": "K/DA",
+        "es": "K/DA",
+        "pt-BR": "K/DA",
+        "de": "K/DA",
+        "fr": "K/DA",
+        "ru": "K/DA",
+        "vi": "K/DA",
+        "tr": "K/DA",
+        "pl": "K/DA"
       },
       "rule": {
         "en": "Collect all 4 Cards to gain an Augment!",
         "zh-TW": "收集全部4張小卡即可獲得增幅裝置！",
         "zh-CN": "集齐所有4张卡片即可获得一个符文！",
         "ja": "全4種のカードを集めると、オーグメントを獲得する！",
-        "ko": "카드 4장을 모두 모으면 증강을 획득합니다!"
+        "ko": "카드 4장을 모두 모으면 증강을 획득합니다!",
+        "es": "¡Reúne las 4 tarjetas para obtener un Aumento!",
+        "pt-BR": "Colete todas as 4 cartinhas para receber um Aprimoramento!",
+        "de": "Sammle alle 4 Karten, um eine Augmentierung zu erhalten!",
+        "fr": "Collectionnez les 4 cartes pour obtenir une optimisation !",
+        "ru": "Соберите все 4 фото, чтобы получить аугментацию!",
+        "vi": "Thu thập đủ 4 Photocard để nhận một Nâng Cấp!",
+        "tr": "Bir eklenti kazanmak için 4 kartın hepsini topla!",
+        "pl": "Zbierz wszystkie 4 karty, aby zyskać ulepszenie!"
       },
       "details": {
         "en": "K/DA will occasionally throw Photocards to their loyal fans! Collect them all to gain an additional Augment and prove your devotion!",
         "zh-TW": "K/DA偶爾會將小卡丟給鐵粉！收集所有小卡即可獲得額外增幅裝置，展現你對她們的熱愛！",
         "zh-CN": "K/DA会时不时地投掷明星卡给她们的忠实粉丝们！集齐它们就会获得一个额外的强化符文并证明你的忠诚！",
         "ja": "K/DAが大ファンにフォトカードを投げることがある！フォトカードを全種類集めれば、追加のオーグメントを獲得し、K/DA愛を証明することができる！",
-        "ko": "K/DA가 열렬한 팬들을 향해 가끔 포토카드를 던집니다! 모두 모아 추가 증강을 획득하고 팬심을 증명하세요!"
+        "ko": "K/DA가 열렬한 팬들을 향해 가끔 포토카드를 던집니다! 모두 모아 추가 증강을 획득하고 팬심을 증명하세요!",
+        "es": "¡A veces K/DA les lanzará tarjetas a sus fieles fans! ¡Colecciónalas todas para obtener un Aumento adicional y demostrar tu devoción!",
+        "pt-BR": "O K/DA ocasionalmente jogará cartinhas para seus fãs leais! Colete todas para receber um Aprimoramento adicional e mostrar sua devoção!",
+        "de": "K/DA werfen ihren treuen Fans gelegentlich Fotokarten zu! Sammle sie alle, um eine zusätzliche Augmentierung zu erhalten und deine Hingabe zu beweisen!",
+        "fr": "K/DA offre parfois des photos à ses fans ! Collectionnez toutes les photos pour obtenir une optimisation supplémentaire et prouver que c'est vous leur plus grand fan !",
+        "ru": "K/DA периодически бросают верным поклонникам фото! Соберите их все, чтобы получить доп. аугментацию и проявить свою преданность!",
+        "vi": "K/DA thỉnh thoảng sẽ tung Photocard cho những fan trung thành! Sưu tầm đủ để nhận thêm một Nâng Cấp và chứng minh tình yêu của bạn dành cho K/DA!",
+        "tr": "K/DA ara sıra sadık hayranlarına forokart fırlatır! İlave bir eklenti kazanmak ve bağlılığını kanıtlamak için hepsini topla!",
+        "pl": "K/DA będą od czasu do czasu rzucać karty swoim wiernym fanom! Zbierz je wszystkie, aby zyskać dodatkowe ulepszenie i udowodnić im swoje oddanie!"
       },
       "trackRewards": [
         {
@@ -41,21 +73,45 @@
           "zh-TW": "你的護盾會賦予目標跑速。",
           "zh-CN": "你的护盾效果会为目标提供移动速度。",
           "ja": "自身が付与するシールドは、対象の移動速度を増加させる。",
-          "ko": "내 보호막이 대상에게 이동 속도를 부여합니다."
+          "ko": "내 보호막이 대상에게 이동 속도를 부여합니다.",
+          "es": "Tus escudos otorgan velocidad de movimiento al objetivo.",
+          "pt-BR": "Seus Escudos concedem Velocidade de Movimento ao alvo.",
+          "de": "Deine Schilde gewähren dem Ziel Lauftempo.",
+          "fr": "Vos boucliers octroient de la vitesse de déplacement à la cible.",
+          "ru": "Накладывая на цель щит, вы даете ей скорость передвижения.",
+          "vi": "Lá Chắn của bạn cho mục tiêu Tốc Độ Di Chuyển.",
+          "tr": "Kalkanların hedefe hareket hızı kazandırır.",
+          "pl": "Twoje tarcze zapewniają celowi prędkość ruchu."
         },
         {
           "en": "Bonus Health is converted to Lethality.",
           "zh-TW": "額外生命會轉換為物理致命。",
           "zh-CN": "额外生命值转化为穿甲。",
           "ja": "増加体力が脅威に変換される。",
-          "ko": "추가 체력이 물리 관통력으로 전환됩니다."
+          "ko": "추가 체력이 물리 관통력으로 전환됩니다.",
+          "es": "La vida adicional se convierte en letalidad.",
+          "pt-BR": "Vida adicional é convertida em Letalidade.",
+          "de": "Zusätzliches Leben wird in Tödlichkeitsfaktor umgewandelt.",
+          "fr": "Vos PV bonus sont convertis en létalité.",
+          "ru": "Доп. здоровье преобразуется в смертоносность.",
+          "vi": "Máu cộng thêm được chuyển đổi thành Sát Lực.",
+          "tr": "İlave can, zırh deşmeye dönüştürülür.",
+          "pl": "Dodatkowe zdrowie jest zamieniane w destrukcję."
         },
         {
           "en": "Takedowns refund your Ultimate cooldown.",
           "zh-TW": "參與擊殺會返還你的大絕冷卻時間。",
           "zh-CN": "参与击杀后会返还你的终极技能冷却时间。",
           "ja": "キルまたはアシストでアルティメットのクールダウンが短縮される。",
-          "ko": "처치 관여 시 궁극기 재사용 대기시간이 반환됩니다."
+          "ko": "처치 관여 시 궁극기 재사용 대기시간이 반환됩니다.",
+          "es": "Los derribos restablecen el enfriamiento de tu definitiva.",
+          "pt-BR": "Eliminações restituem o Tempo de Recarga da sua ultimate.",
+          "de": "Kills/Unterstützungen verringern die Abklingzeit deiner ultimativen Fähigkeit.",
+          "fr": "Les éliminations réduisent le délai de récupération de votre ultime.",
+          "ru": "Участия в убийствах сокращают перезарядку вашего абс. умения.",
+          "vi": "Tham gia hạ gục sẽ hoàn lại hồi chiêu Chiêu Cuối.",
+          "tr": "Alt etmeler ultinin bekleme süresini iade eder.",
+          "pl": "Udziały w zabójstwach skracają czas odnowienia twojej superumiejętności."
         }
       ],
       "track": 4
@@ -68,21 +124,45 @@
         "zh-TW": "殺五社",
         "zh-CN": "五杀乐队",
         "ja": "Pentakill",
-        "ko": "펜타킬"
+        "ko": "펜타킬",
+        "es": "Pentakill",
+        "pt-BR": "Pentakill",
+        "de": "Pentakill",
+        "fr": "Pentakill",
+        "ru": "Pentakill",
+        "vi": "Pentakill",
+        "tr": "Pentakill",
+        "pl": "Pentakill"
       },
       "rule": {
         "en": "Empower your Abilities!",
         "zh-TW": "強化你的技能！",
         "zh-CN": "强化你的技能！",
         "ja": "スキルを強化しよう！",
-        "ko": "스킬을 강화하세요!"
+        "ko": "스킬을 강화하세요!",
+        "es": "¡Potencia tus habilidades!",
+        "pt-BR": "Fortaleça suas Habilidades!",
+        "de": "Verstärke deine Fähigkeiten!",
+        "fr": "Renforcez vos compétences !",
+        "ru": "Усиливайте свои умения!",
+        "vi": "Cường hóa các Kỹ Năng của bạn!",
+        "tr": "Yeteneklerini Güçlendir!",
+        "pl": "Wzmocnij swoje umiejętności!"
       },
       "details": {
         "en": "Empower one of your basic Abilities, granting it 20 Ability Haste, 10% increased damage, and 10% increased Healing and Shielding. At Level 18, Empower another Ability-- even your Ultimate!",
         "zh-TW": "強化你其中一項基礎技能，賦予該技能 20技能加速、10%額外傷害，以及10%額外治療和護盾。 等級18時，強化另一個技能，這有可能是你的大絕！",
         "zh-CN": "强化你的一个基础技能，为它提供20技能急速、10%额外伤害、以及10%治疗和护盾效果。 在18级时，强化另一个技能——甚至可以是你的终极技能！",
         "ja": "通常スキルが1つ強化され、スキルヘイストが20、ダメージが10%、体力回復効果とシールド効果が10%増加する。 レベル18になると別のスキルが強化される。アルティメットも強化可能！",
-        "ko": "기본 스킬 중 하나를 강화해 스킬 가속 20 증가, 피해량 10% 증가, 체력 회복량 및 보호막 흡수량 10% 증가 효과를 부여합니다. 18레벨이 되면 다른 스킬을 하나 더 강화할 수 있습니다. 궁극기도 가능하죠!"
+        "ko": "기본 스킬 중 하나를 강화해 스킬 가속 20 증가, 피해량 10% 증가, 체력 회복량 및 보호막 흡수량 10% 증가 효과를 부여합니다. 18레벨이 되면 다른 스킬을 하나 더 강화할 수 있습니다. 궁극기도 가능하죠!",
+        "es": "Potencia una de tus habilidades básicas, lo que le otorga 20 de Aceleración de Habilidad, un 10% de daño aumentado y un 10% de curaciones y escudos aumentados. En el nivel 18, potencia otra habilidad, ¡hasta tu definitiva!",
+        "pt-BR": "Fortalece uma das suas Habilidades básicas, concedendo a ela 20 de Aceleração de Habilidade e um aumento de 10% no Dano, na Cura e no Escudo. No nível 18, Fortalece outra Habilidade — até mesmo sua Ultimate!",
+        "de": "Verstärke einer deiner Grundfähigkeiten und gewähre ihr 20 Fähigkeitstempo, 10 % erhöhten Schaden sowie 10 % erhöhte Heilung und Schilde. Auf Stufe 18 kannst du eine weitere Fähigkeit verstärken – sogar deine ultimative Fähigkeit!",
+        "fr": "Renforcer l'une de vos compétences de base vous permet de gagner 20 accélération de compétence, 10% de dégâts bonus, et 10% de soins et de boucliers bonus. Au niveau 18, vous pouvez renforcer une autre compétence. Vous pouvez même renforcer votre compétence ultime !",
+        "ru": "Усиливает 1 из ваших баз. умений – для него действует 20 ускорения умений, его урон на 10% выше, оно дает на 10% больше лечения и щитов. На 18-м уровне усиливает другое умение – может подействовать на ваше абс. умение!",
+        "vi": "Cường Hóa một Kỹ Năng cơ bản của bạn, cho kỹ năng đó 20 Điểm Hồi Kỹ Năng, tăng 10% sát thương và tăng 10% Hồi Máu và Lá Chắn. Ở Cấp 18, Cường Hóa thêm một Kỹ Năng khác - kể cả Chiêu Cuối!",
+        "tr": "Temel yeteneklerinden birini güçlendirip yeteneğe 20 Yetenek Hızı , fazladan %10 Hasar ve fazladan %10 iyileştirme ile kalkan etkisi kazandır. 18. seviyede başka bir yeteneği güçlendirebilirsin, ultini bile!",
+        "pl": "Wzmocnienie jednej z twoich podstawowych umiejętności zapewnia jej 20 pkt. przyspieszenia umiejętności, 10% więcej obrażeń oraz 10% siły leczenia i tarcz. Na 18. poziomie wzmocnij kolejną umiejętność. Możesz wybrać nawet swoją superumiejętność!"
       },
       "trackRewards": [
         {
@@ -90,21 +170,45 @@
           "zh-TW": "敵軍死亡時會掉落治療果實。",
           "zh-CN": "敌人在阵亡时掉落治疗水果。",
           "ja": "倒した敵が回復効果のあるフルーツをドロップする。",
-          "ko": "적이 사망 시 체력 회복 과일을 떨어뜨립니다."
+          "ko": "적이 사망 시 체력 회복 과일을 떨어뜨립니다.",
+          "es": "Los enemigos dejan caer fruta curativa al morir.",
+          "pt-BR": "Inimigos derrubam frutas revigorantes ao serem abatidos.",
+          "de": "Gegner lassen beim Tod heilende Früchte fallen.",
+          "fr": "Les ennemis laissent tomber des fruits permettant de récupérer des PV à leur mort.",
+          "ru": "При гибели врагов на их месте остаются лечебные фрукты.",
+          "vi": "Kẻ địch khi bị hạ sẽ rơi trái cây hồi máu.",
+          "tr": "Rakipler katledildiğinde iyileştiren meyveler bırakır.",
+          "pl": "Wrogowie po śmierci upuszczają leczące owoce."
         },
         {
           "en": "Mana from items is converted to Ability Power.",
           "zh-TW": "從道具獲得的魔力會轉換為魔攻。",
           "zh-CN": "从装备获得的法力转化为法术强度。",
           "ja": "アイテムから得られるマナが魔力に変換される。",
-          "ko": "아이템으로 얻는 마나가 주문력으로 전환됩니다."
+          "ko": "아이템으로 얻는 마나가 주문력으로 전환됩니다.",
+          "es": "El maná de los objetos se convierte en poder de habilidad.",
+          "pt-BR": "O Mana de itens é convertido em PdH.",
+          "de": "Mana von Gegenständen wird in Fähigkeitsstärke umgewandelt.",
+          "fr": "Le mana provenant des objets est converti en puissance.",
+          "ru": "Мана от предметов преобразуется в силу умений.",
+          "vi": "Năng Lượng từ trang bị được chuyển đổi thành Sức Mạnh Phép Thuật.",
+          "tr": "Eşyaların sağladığı mana, yetenek gücüne dönüştürülür.",
+          "pl": "Mana z przedmiotów jest zamieniana na moc umiejętności."
         },
         {
           "en": "Attacks from max range deal more damage.",
           "zh-TW": "從最遠距離發動的普攻會造成更高傷害。",
           "zh-CN": "从最大距离打出的攻击造成额外伤害。",
           "ja": "最大射程からの通常攻撃のダメージが増加する。",
-          "ko": "최대 사거리에서 기본 공격 시 추가 피해를 입힙니다."
+          "ko": "최대 사거리에서 기본 공격 시 추가 피해를 입힙니다.",
+          "es": "Los ataques que golpean desde el alcance máximo infligen más daño.",
+          "pt-BR": "Ataques no alcance máximo causam mais dano.",
+          "de": "Angriffe aus max. Reichweite verursachen mehr Schaden.",
+          "fr": "Les attaques à portée max infligent plus de dégâts.",
+          "ru": "Автоатаки с макс. дальности наносят больше урона.",
+          "vi": "Đòn Đánh từ tầm tối đa gây thêm sát thương.",
+          "tr": "Azami menzilden yapılan saldırılar daha fazla hasar verir.",
+          "pl": "Ataki z maks. zasięgu zadają więcej obrażeń."
         }
       ],
       "track": 1
@@ -117,21 +221,45 @@
         "zh-TW": "心鋼之聲",
         "zh-CN": "心之钢",
         "ja": "Heartsteel",
-        "ko": "HEARTSTEEL"
+        "ko": "HEARTSTEEL",
+        "es": "HEARTSTEEL",
+        "pt-BR": "HEARTSTEEL",
+        "de": "HEARTSTEEL",
+        "fr": "HEARTSTEEL",
+        "ru": "HEARTSTEEL",
+        "vi": "HEARTSTEEL",
+        "tr": "HEARTSTEEL",
+        "pl": "HEARTSTEEL"
       },
       "rule": {
         "en": "Some Augments are enhanced by the Band!",
         "zh-TW": "有些增幅裝置會獲得樂團加持！",
         "zh-CN": "一些强化符文已被这支乐队给增强了！",
         "ja": "バンドが一部のオーグメントを強化する！",
-        "ko": "일부 증강이 밴드에 의해 강화되었습니다!"
+        "ko": "일부 증강이 밴드에 의해 강화되었습니다!",
+        "es": "¡La banda mejoró algunos Aumentos!",
+        "pt-BR": "Alguns Aprimoramentos foram melhorados pela banda!",
+        "de": "Manche Augmentierungen werden durch die Band verstärkt!",
+        "fr": "Certaines optimisations sont renforcées par le groupe !",
+        "ru": "Группа усиливает некоторые аугментации!",
+        "vi": "Một số Nâng Cấp được ban nhạc cường hóa!",
+        "tr": "Bazı eklentiler grup sayesinde güçlenir!",
+        "pl": "Niektóre ulepszenia mogą zostać wzmocnione przez zespół!"
       },
       "details": {
         "en": "HEARTSTEEL members have a chance to put Stickers on your Augments, granting you a bonus if you pick the Augment with a Sticker. Each member provides a unique bonus.",
         "zh-TW": "心鋼之聲成員可能會在你的增幅裝置貼上貼紙。如果選擇有貼紙的增幅裝置，就能獲得加成。每位成員提供的加成都不一樣。",
         "zh-CN": "【心之钢】成员们有一定几率给你的强化符文贴上贴纸，从而在你选择一个带贴纸的强化符文时为你提供一个加成。每个成员会提供一个独特加成。",
         "ja": "Heartsteelのメンバーが一定確率でオーグメントにステッカーを貼る。ステッカー付きのオーグメントを選択するとボーナスを獲得できる。メンバーはそれぞれ独自のボーナスを付与する。",
-        "ko": "HEARTSTEEL 멤버는 일정 확률로 플레이어의 증강에 스티커를 붙입니다. 스티커가 붙은 증강을 선택하면 추가 효과를 얻습니다. 멤버마다 고유한 추가 효과를 제공합니다."
+        "ko": "HEARTSTEEL 멤버는 일정 확률로 플레이어의 증강에 스티커를 붙입니다. 스티커가 붙은 증강을 선택하면 추가 효과를 얻습니다. 멤버마다 고유한 추가 효과를 제공합니다.",
+        "es": "Los integrantes de HEARTSTEEL tienen una probabilidad de adherir stickers en tus Aumentos, lo que te otorga una bonificación si eliges el Aumento con un sticker. Cada integrante otorga una bonificación única.",
+        "pt-BR": "Os integrantes do HEARTSTEEL têm chance de colar Adesivos nos seus Aprimoramentos, concedendo um efeito se você o escolher a opção sorteada. Cada integrante concede um efeito exclusivo.",
+        "de": "HEARTSTEEL-Mitglieder haben die Chance, Sticker auf deinen Augmentierungen zu platzieren, die dir einen Bonus gewähren, wenn du die Augmentierung mit einem Sticker wählst. Jedes Mitglied gewährt einen einzigartigen Bonus.",
+        "fr": "Les membres de HEARTSTEEL ont une chance de placer des stickers sur les optimisations, vous accordant un bonus si vous choisissez l'optimisation avec un autocollant. Chaque membre offre un bonus unique.",
+        "ru": "Участники группы HEARTSTEEL могут приклеить на ваши аугментации наклейки, дающие вам бонус при выборе соответствующей аугментации. Бонус каждого участника группы уникален.",
+        "vi": "Các thành viên HEARTSTEEL có cơ hội dán Nhãn Dán lên Nâng Cấp của bạn. Nếu chọn Nâng Cấp có Nhãn Dán, bạn sẽ nhận thêm phần thưởng. Mỗi thành viên mang đến một phần thưởng riêng.",
+        "tr": "HEARTSTEEL üyeleri bir ihtimalle eklentilerine çıkartma yapıştırır. Çıkartmalı eklentiyi seçersen sana bir ilave sağlarlar. Her üyenin ilavesi birbirinden farklıdır.",
+        "pl": "Członkowie HEARTSTEEL mogą nakleić na twoje ulepszenia naklejki, zapewniając im premie. Każdy członek zapewnia inną premię."
       },
       "trackRewards": [
         {
@@ -139,21 +267,45 @@
           "zh-TW": "根據你的生命獲得魔攻。",
           "zh-CN": "获得基于你的生命值的法术强度。",
           "ja": "自身の体力に応じて魔力を獲得する。",
-          "ko": "체력에 따라 주문력을 얻습니다."
+          "ko": "체력에 따라 주문력을 얻습니다.",
+          "es": "Obtienes poder de habilidad según tu vida.",
+          "pt-BR": "Recebe Poder de Habilidade com base na sua Vida.",
+          "de": "Du erhältst Fähigkeitsstärke basierend auf deinem Leben.",
+          "fr": "Vous gagnez de la puissance en fonction de vos PV.",
+          "ru": "Вы получаете силу умений, зависящую от здоровья.",
+          "vi": "Nhận Sức Mạnh Phép Thuật dựa trên Máu của bạn.",
+          "tr": "Canına bağlı olarak yetenek gücü kazanırsın.",
+          "pl": "Zyskuj moc umiejętności zależną od swojego zdrowia."
         },
         {
           "en": "Attacks periodically heal you.",
           "zh-TW": "普攻會定期回復你的生命。",
           "zh-CN": "攻击周期性地治疗你。",
           "ja": "通常攻撃で定期的に体力が回復する。",
-          "ko": "기본 공격 시 주기적으로 체력을 회복합니다."
+          "ko": "기본 공격 시 주기적으로 체력을 회복합니다.",
+          "es": "Los ataques te otorgan curación periódicamente.",
+          "pt-BR": "Ataques curam você periodicamente.",
+          "de": "Angriffe heilen dich regelmäßig.",
+          "fr": "Les attaques vous permettent périodiquement de récupérer des PV.",
+          "ru": "Автоатаки периодически исцеляют вас.",
+          "vi": "Đòn Đánh định kỳ hồi máu cho bạn.",
+          "tr": "Saldırılar belirli aralıklarla seni iyileştirir.",
+          "pl": "Ataki okresowo zapewniają ci uzdrowienie."
         },
         {
           "en": "Burst enemies to summon a lightning strike.",
           "zh-TW": "對敵軍造成爆發傷害即可召喚雷擊。",
           "zh-CN": "爆裂敌人以召唤一次闪电打击。",
           "ja": "敵にバーストダメージを与えると稲妻が召喚される。",
-          "ko": "적에게 폭발적인 피해를 입히면 벼락을 소환합니다."
+          "ko": "적에게 폭발적인 피해를 입히면 벼락을 소환합니다.",
+          "es": "Inflige daño súbito a los enemigos para invocar un relámpago.",
+          "pt-BR": "Cause dano explosivo para invocar relâmpagos.",
+          "de": "Füge Gegnern Schadensspitzen zu, um Blitze herbeizurufen.",
+          "fr": "Infligez des dégâts de burst aux ennemis pour invoquer un éclair.",
+          "ru": "Нанося ''взрывной'' урон, вы поражаете врага молнией.",
+          "vi": "Dồn sát thương lên kẻ địch để triệu hồi một tia sét.",
+          "tr": "Rakiplere anlık hasar vererek bir yıldırım çağırırsın.",
+          "pl": "Zadawaj wrogom obrażenia eksplozywne, aby przywołać uderzenie błyskawicy."
         }
       ],
       "track": 2
@@ -166,21 +318,45 @@
         "zh-TW": "True Damage",
         "zh-CN": "真实伤害",
         "ja": "True Damage",
-        "ko": "True Damage"
+        "ko": "True Damage",
+        "es": "True Damage",
+        "pt-BR": "True Damage",
+        "de": "True Damage",
+        "fr": "True Damage",
+        "ru": "True Damage",
+        "vi": "True Damage",
+        "tr": "True Damage",
+        "pl": "True Damage"
       },
       "rule": {
         "en": "Hype the crowd to be showered with Anvils!",
         "zh-TW": "讓觀眾嗨起來，迎接鐵砧雨吧！",
         "zh-CN": "炒热观众气氛来迎接【锻造器】之雨！",
         "ja": "観客を盛り上げて、金床の雨を降らせよう！",
-        "ko": "관중을 열광시켜 모루 세례를 받으세요!"
+        "ko": "관중을 열광시켜 모루 세례를 받으세요!",
+        "es": "¡Anima al público para que caiga una lluvia de Yunques!",
+        "pt-BR": "Agite a galera para receber uma chuva de Bigornas!",
+        "de": "Heize die Menge an, um mit Schmieden überschüttet zu werden!",
+        "fr": "Motivez la foule pour qu'elle soit submergée d'enclumes !",
+        "ru": "Заведите зрителей, чтобы получить наковальни!",
+        "vi": "Khuấy động khán giả để nhận cơn mưa Gói Trang Bị!",
+        "tr": "Örs yağmuruna tutulmak için seyircileri coştur!",
+        "pl": "Rozgrzej tłum, aby posypały się Kowadła!"
       },
       "details": {
         "en": "Multi-kills, shutdowns, and destroying towers excite Minions, causing them to drop Anvils for the team that generated the hype!",
         "zh-TW": "連續擊殺、終結連殺和摧毀防禦塔都會讓士兵興奮，讓他們為炒熱氣氛的隊伍掉落鐵砧！",
         "zh-CN": "多杀、终结连杀、以及摧毁防御塔都会激起小兵的干劲，使它们为提供干劲的队伍掉落锻造器！",
         "ja": "マルチキル、シャットダウン、タワーの破壊を達成するとミニオンが興奮し、盛り上げてくれたチーム向けの金床をドロップする！",
-        "ko": "다중 킬, 제압 및 포탑 파괴 시 미니언을 열광시켜 환호를 유도한 팀에게 모루를 떨어뜨리도록 합니다!"
+        "ko": "다중 킬, 제압 및 포탑 파괴 시 미니언을 열광시켜 환호를 유도한 팀에게 모루를 떨어뜨리도록 합니다!",
+        "es": "Lograr asesinatos múltiples, terminar rachas y destruir torres hace que los súbditos se emocionen, ¡lo que hace que suelten Yunques para el equipo que los animó más!",
+        "pt-BR": "Abates múltiplos, neutralizações e destruição de torres empolgam as tropas, fazendo com que elas deixem Bigornas para a equipe que gerou o hype!",
+        "de": "Mehrfach-Kills, Shutdowns und die Zerstörung von Türmen heizen den Vasallen ein, woraufhin sie Schmieden für das Team fallen lassen, das den Hype ausgelöst hat!",
+        "fr": "Les éliminations multiples, les interruptions et la destruction de tourelles réjouissent les sbires, qui laissent alors tomber des enclumes pour l'équipe à l'origine de cette effervescence !",
+        "ru": "Множественные убийства, конец серии убийств и уничтожение башен воодушевляют миньонов – они бросают наковальни воодушевившей их команде!",
+        "vi": "Hạ gục liên hoàn, chấm dứt chuỗi và phá hủy trụ sẽ làm Lính phấn khích, khiến chúng thả Gói Trang Bị cho đội tạo không khí sôi động!",
+        "tr": "Çoklu skorlar, seri sonlandırmalar ve yıkılan kuleler minyonları coşturur ve bu heyecana sebep olan takıma nitelik örsü kazandırır!",
+        "pl": "Wielobójstwa, kończenie serii i niszczenie wież powodują ekscytację wśród stworów, przez co upuszczają one Kowadła dla drużyny, która wywołała w nich takie emocje!"
       },
       "trackRewards": [
         {
@@ -188,21 +364,45 @@
           "zh-TW": "每有一名鄰近敵軍，獲得額外能力值。",
           "zh-CN": "附近每存在一个敌人，获得属性。",
           "ja": "近くにいる敵1体ごとにステータスが増加する。",
-          "ko": "주변에 있는 적 한 명당 능력치를 얻습니다."
+          "ko": "주변에 있는 적 한 명당 능력치를 얻습니다.",
+          "es": "Obtienes estadísticas por cada enemigo cercano.",
+          "pt-BR": "Receba atributos para cada inimigo próximo.",
+          "de": "Du erhältst für jeden Gegner in der Nähe Werte.",
+          "fr": "Vous gagnez des stats pour chaque ennemi à proximité.",
+          "ru": "Вы получаете показатели, зависящие от числа врагов рядом.",
+          "vi": "Nhận thêm chỉ số với mỗi kẻ địch ở gần.",
+          "tr": "Yakınındaki her rakip için nitelikler kazanırsın.",
+          "pl": "Zyskuj statystyki za każdego pobliskiego wroga."
         },
         {
           "en": "Takedowns strengthen your first item.",
           "zh-TW": "參與擊殺會強化你的第一個道具。",
           "zh-CN": "参与击杀后会增强你的第一件装备。",
           "ja": "キルまたはアシストを達成すると、最初のアイテムが強化される。",
-          "ko": "처치 관여 시 첫 번째 아이템이 강화됩니다."
+          "ko": "처치 관여 시 첫 번째 아이템이 강화됩니다.",
+          "es": "Los derribos fortalecen tu primer objeto.",
+          "pt-BR": "Eliminações fortalecem seu primeiro item.",
+          "de": "Kills/Unterstützungen verstärken deinen ersten Gegenstand.",
+          "fr": "Les éliminations renforcent votre premier objet.",
+          "ru": "Участия в убийствах усиливают ваш 1-й предмет.",
+          "vi": "Tham gia hạ gục sẽ cường hóa trang bị đầu tiên của bạn.",
+          "tr": "Alt etmeler ilk eşyanı güçlendirir.",
+          "pl": "Udziały w zabójstwach wzmacniają twój pierwszy przedmiot."
         },
         {
           "en": "Every third Attack explodes.",
           "zh-TW": "每三次普攻會爆炸。",
           "zh-CN": "每第三次攻击会爆炸。",
           "ja": "通常攻撃3回ごとに爆発が起きる。",
-          "ko": "3번째 기본 공격마다 폭발합니다."
+          "ko": "3번째 기본 공격마다 폭발합니다.",
+          "es": "Cada tercer ataque explota.",
+          "pt-BR": "Cada terceiro Ataque causa uma explosão.",
+          "de": "Jeder dritte Angriff explodiert.",
+          "fr": "Chaque troisième attaque explose.",
+          "ru": "Каждая 3-я автоатака вызывает взрыв.",
+          "vi": "Mỗi Đòn Đánh thứ ba sẽ phát nổ.",
+          "tr": "Her üçüncü saldırı patlama oluşturur.",
+          "pl": "Co trzeci atak wybucha."
         }
       ],
       "track": 3
@@ -215,21 +415,45 @@
         "zh-TW": "指令行",
         "zh-CN": "命令行",
         "ja": "Command Line",
-        "ko": "커맨드 라인"
+        "ko": "커맨드 라인",
+        "es": "Línea de Comando",
+        "pt-BR": "Linha de Comando",
+        "de": "Systemsteuerung",
+        "fr": "PsychoProjet",
+        "ru": "Командная строка",
+        "vi": "Lệnh Chủ",
+        "tr": "Komut Satırı",
+        "pl": "Wiersz Poleceń"
       },
       "rule": {
         "en": "Hacked Rerolls improve your Augments!",
         "zh-TW": "駭入重抽可強化增幅裝置！",
         "zh-CN": "【被黑入的刷新】会改良你的强化符文！",
         "ja": "オーグメントはハックされたリロールによって強化される！",
-        "ko": "해킹된 새로고침으로 증강이 개선됩니다!"
+        "ko": "해킹된 새로고침으로 증강이 개선됩니다!",
+        "es": "¡Los rerroleos hackeados mejoran tus Aumentos!",
+        "pt-BR": "Atualizações Hackeadas melhoram seus Aprimoramentos!",
+        "de": "Gehackte Aktualisierungen verbessern deine Augmentierungen!",
+        "fr": "Les relances piratées améliorent vos optimisations !",
+        "ru": "Взломанные перевыборы улучшают аугментации!",
+        "vi": "Lượt Đổi Bị Hack giúp Nâng Cấp của bạn xịn hơn!",
+        "tr": "Hack'lenmiş Yenilemeler Eklentilerini geliştirir!",
+        "pl": "Zhakowane wymiany ulepszają ulepszenia!"
       },
       "details": {
         "en": "Your first reroll each Augment Selection also increases the rarity of the rerolled Augment.",
         "zh-TW": "每次選擇增幅裝置時的首次重抽會提升重抽後該增幅裝置的稀有度。",
         "zh-CN": "你在每轮符文选择中的第一次刷新还会提升被刷新强化符文的稀有度。",
         "ja": "オーグメント選択時に、最初にリロールされたオーグメントのティアが高くなる。",
-        "ko": "각 증강 선택에서 첫 새로고침 시 새로고침한 증강의 등급이 상승합니다."
+        "ko": "각 증강 선택에서 첫 새로고침 시 새로고침한 증강의 등급이 상승합니다.",
+        "es": "Tu primer rerroleo en cada selección de Aumento también aumenta la rareza del Aumento rerroleado.",
+        "pt-BR": "Sua primeira atualização a cada seleção de Aprimoramentos também aumenta a raridade do Aprimoramento atualizado.",
+        "de": "Deine erste Aktualisierung bei jeder Augmentierungsauswahl erhöht außerdem die Seltenheit der aktualisierten Augmentierung.",
+        "fr": "Votre première relance à chaque sélection d'optimisation augmente également la rareté de l'optimisation relancée.",
+        "ru": "После 1-го перевыбора каждой аугментации ее редкость повышается.",
+        "vi": "Lần đổi lại đầu tiên trong mỗi vòng Chọn Nâng Cấp cũng sẽ tăng độ hiếm của Nâng Cấp được đổi lại.",
+        "tr": "Her eklenti Seçimindeki ilk yenilemen, yenilenen eklentinin nadirliğini de arttırır.",
+        "pl": "Pierwsza wymiana podczas każdego wyboru ulepszeń zwiększa ich rzadkość."
       },
       "trackRewards": []
     },
@@ -241,21 +465,45 @@
         "zh-TW": "超萌咖啡廳",
         "zh-CN": "咖啡甜心",
         "ja": "Cafe Cuties",
-        "ko": "귀염둥이 카페"
+        "ko": "귀염둥이 카페",
+        "es": "Monerías de Café",
+        "pt-BR": "Kawaii Café",
+        "de": "Konditorei",
+        "fr": "Café Chouchous",
+        "ru": "Кафе красоты",
+        "vi": "Tiệm Trà Ngọt Ngào",
+        "tr": "Tatlı Pastane",
+        "pl": "Kawiarniane Cukiereczki"
       },
       "rule": {
         "en": "Healing Relics are empowered!",
         "zh-TW": "補包已強化！",
         "zh-CN": "【治疗圣物】获得强化！",
         "ja": "回復系の遺宝が強化された！",
-        "ko": "체력 회복 유물이 강화되었습니다!"
+        "ko": "체력 회복 유물이 강화되었습니다!",
+        "es": "¡Se potenciaron las reliquias de curación!",
+        "pt-BR": "Relíquias de Vida estão fortalecidas!",
+        "de": "Heilende Relikte sind verstärkt!",
+        "fr": "Les reliques de soins sont renforcées !",
+        "ru": "Исцеляющие реликвии усилены!",
+        "vi": "Cổ Vật Hồi Phục được cường hóa!",
+        "tr": "Can Yadigârları güçlendirildi!",
+        "pl": "Relikty Zdrowia są wzmocnione!"
       },
       "details": {
         "en": "The Health Relic Aura restores an additional 20% missing Health and grants 25% bonus Move Speed that decays over 6 seconds.",
         "zh-TW": "補包光環會額外回復20%已損失生命，並賦予25%額外跑速，效果在6秒內逐漸衰減。",
         "zh-CN": "治疗圣物光环会额外回复20%已损失生命值，并提供在6秒里持续衰减的25%移动速度加成。",
         "ja": "生命の遺宝のオーラが、減少体力の20%を追加で回復し、6秒かけて減衰する25%の増加移動速度を付与する。",
-        "ko": "체력의 유물 오라가 잃은 체력의 20%만큼 추가로 체력을 회복시키고 6초에 걸쳐 점차 원래대로 돌아오는 추가 이동 속도를 25% 부여합니다."
+        "ko": "체력의 유물 오라가 잃은 체력의 20%만큼 추가로 체력을 회복시키고 6초에 걸쳐 점차 원래대로 돌아오는 추가 이동 속도를 25% 부여합니다.",
+        "es": "El Aura de la Reliquia de Vida cura un 20% de Vida faltante adicional y otorga un 25% de Velocidad de Movimiento adicional que decae a lo largo de 6 seg.",
+        "pt-BR": "A Aura da Relíquia de Vida restaura 20% a mais da Vida perdida e concede 25% de Velocidade de Movimento adicional que decai ao longo de 6s.",
+        "de": "Die Aura der Lebensrelikte stellt zusätzlich 20 % des fehlenden Lebens wieder her und gewährt 25 % zusätzliches Lauftempo, das über 6 Sekunden abfällt.",
+        "fr": "Le halo de la relique de soins soigne 20% de PV manquants bonus et octroie 25% de vitesse de déplacement bonus, qui diminue en 6 sec.",
+        "ru": "Аура исцеляющей реликвии дополнительно восстанавливает 20% от недост. здоровья и дает 25% доп. скорости передвижения (ослабевает за 6 сек.).",
+        "vi": "Hào Quang Cổ Vật Hồi Phục hồi thêm 20% Máu đã mất và cho 25% Tốc Độ Di Chuyển cộng thêm, giảm dần trong 6 giây.",
+        "tr": "Can Yadigârı haresi eksik canın %20'sini daha iyileştirir ve 6 saniye içinde azalacak şekilde %25 İlave Hareket Hızı kazandırır.",
+        "pl": "Aura Reliktu Zdrowia przywraca dodatkowe 20% brakującego zdrowia i zapewnia 25% premii do prędkości ruchu, która zanika w ciągu 6 sekund."
       },
       "trackRewards": []
     },
@@ -267,21 +515,45 @@
         "zh-TW": "太空律動",
         "zh-CN": "太空律动",
         "ja": "Space Groove",
-        "ko": "우주 그루브"
+        "ko": "우주 그루브",
+        "es": "Onda Espacial",
+        "pt-BR": "Embalos no Espaço",
+        "de": "Weltraum-Groove",
+        "fr": "Astro-groove",
+        "ru": "Галактика грува",
+        "vi": "Hành Tinh Diệu Kỳ",
+        "tr": "Uzayın Ritmi",
+        "pl": "Kosmofaza"
       },
       "rule": {
         "en": "Boogie down on the Dance Floor!",
         "zh-TW": "在舞池盡情熱舞吧！",
         "zh-CN": "跳起舞步跃入舞池！",
         "ja": "ダンスフロアでブギーを踊ろう！",
-        "ko": "무대에서 신나게 춤을 추세요!"
+        "ko": "무대에서 신나게 춤을 추세요!",
+        "es": "¡Sacude el cuerpo en la Pista de Baile!",
+        "pt-BR": "Se jogue na Pista de Dança!",
+        "de": "Schwing das Tanzbein auf der Tanzfläche!",
+        "fr": "Déhanchez-vous sur la piste de danse !",
+        "ru": "Зажигайте на танцполе!",
+        "vi": "Quẩy hết mình trên Sàn Nhảy nào!",
+        "tr": "Dans pistinde kurtlarını dök!",
+        "pl": "Daj czadu na parkiecie!"
       },
       "details": {
         "en": "Boogie down on the Dance Floor until the Disco Ball drops, granting everyone 1000 gold!",
         "zh-TW": "在舞池盡情跳舞，直到迪斯可球掉下，所有人都能獲得1000金錢！",
         "zh-CN": "跳起舞步跃入舞池直到迪斯科灯球落下，从而为每个人提供1000金币！",
         "ja": "ダンスフロアでブギーを踊ろう！ミラーボールが落下すると、全員が1000ゴールドを獲得できる！",
-        "ko": "디스코 볼이 떨어질 때까지 무대에서 신나게 춤을 추세요. 모두가 1,000골드를 획득합니다!"
+        "ko": "디스코 볼이 떨어질 때까지 무대에서 신나게 춤을 추세요. 모두가 1,000골드를 획득합니다!",
+        "es": "Sacude el cuerpo en la Pista de Baile hasta que caiga la Bola Disco, ¡la cual les otorga a todos 1000 de oro!",
+        "pt-BR": "Dance na Pista de Dança até o Globo Espelhado cair, concedendo 1.000 de ouro a todo mundo!",
+        "de": "Schwing das Tanzbein auf der Tanzfläche, bis die Disco-Kugel herabfällt und jeder 1.000 Gold erhält!",
+        "fr": "Déhanchez-vous sur la piste de danse jusqu'à ce que la boule Disco tombe, accordant à chacun 1000 PO !",
+        "ru": "Зажигайте на танцполе, пока не упадет диско-шар, дающий всем 1000 золота!",
+        "vi": "Quẩy hết mình trên Sàn Nhảy cho đến khi Quả Cầu Disco rơi xuống, tặng mỗi người 1.000 Vàng!",
+        "tr": "Disko topu ganimetler verip herkese 1000 Altın kazandırana kadar dans pistinde kurtlarını dök!",
+        "pl": "Wskakuj na parkiet i wywijaj, dopóki nie spadnie kula, która zapewni wszystkim 1000 sztuk złota!"
       },
       "trackRewards": []
     },
@@ -293,21 +565,45 @@
         "zh-TW": "蜜蜂樂團",
         "zh-CN": "小蜜蜂乐队",
         "ja": "The Bee Band",
-        "ko": "꿀벌 유랑단"
+        "ko": "꿀벌 유랑단",
+        "es": "La Abeja de Van Gogh",
+        "pt-BR": "Kid Abelhuda",
+        "de": "Bienenbande",
+        "fr": "Les abeilles du Swing",
+        "ru": "Группа ''Пчелы''",
+        "vi": "The Bee Band",
+        "tr": "Grup Vızvız",
+        "pl": "Pszczelaści"
       },
       "rule": {
         "en": "Grab the Honey, avoid the Bees!",
         "zh-TW": "收集蜂蜜，避開蜜蜂！",
         "zh-CN": "拿走蜂蜜，躲开蜜蜂！",
         "ja": "ハチを避けながらハチミツを手に入れよう！",
-        "ko": "꿀은 집고, 벌은 피하세요!"
+        "ko": "꿀은 집고, 벌은 피하세요!",
+        "es": "¡Toma la Miel y elude a las Abejas!",
+        "pt-BR": "Pegue o Mel e evite as Abelhas!",
+        "de": "Schnapp dir den Honig, aber meide die Bienen!",
+        "fr": "Attrapez le miel, évitez les abeilles !",
+        "ru": "Собирайте мед, избегая пчел!",
+        "vi": "Nhặt Mật Ong, né Ong!",
+        "tr": "Balı kap, arılardan kaç!",
+        "pl": "Łap miodek, ale unikaj pszczół!"
       },
       "details": {
         "en": "Honey and Bees periodically fly across the map. Collecting Honey grants you and your team 25 gold and heals you for 20% of your maximum health. Being struck by a Bee damages you for 15% of your maximum health.",
         "zh-TW": "蜜蜂和蜂蜜會定期飛越整張地圖。收集蜂蜜會讓你和你的隊伍獲得25金錢，並為你回復最大生命的20%。被蜜蜂攻擊則會受到等同於你最大生命15%的傷害。",
         "zh-CN": "蜂蜜和小蜜蜂会周期性地飞越地图。收集蜂蜜可为你和你的队伍提供25金币，并为你治疗20%最大生命值。被小蜜蜂击中会对你造成相当于15%最大生命值的伤害。",
         "ja": "一定時間ごとに、ハチミツとハチがマップを横切って飛んでくる。ハチミツを回収すると、自チームに25ゴールドが付与され、自身の最大体力の20%にあたる体力が回復する。ハチの攻撃を受けると、自身の最大体力の15%にあたるダメージを受ける。",
-        "ko": "꿀과 벌이 주기적으로 맵을 가로질러 날아다닙니다. 꿀을 수집하면 자신과 아군이 25골드를 획득하고 최대 체력의 20%만큼 자신의 체력을 회복합니다. 벌에게 닿으면 최대 체력의 15%에 해당하는 피해를 입습니다."
+        "ko": "꿀과 벌이 주기적으로 맵을 가로질러 날아다닙니다. 꿀을 수집하면 자신과 아군이 25골드를 획득하고 최대 체력의 20%만큼 자신의 체력을 회복합니다. 벌에게 닿으면 최대 체력의 15%에 해당하는 피해를 입습니다.",
+        "es": "Miel y Abejas vuelan de forma periódica por el mapa. Al recolectar Miel, tú y tu equipo obtienen 25 de oro y te cura un 20% de tu Vida Máxima. Recibir un golpe de una Abeja te inflige daño equivalente a un 15% de tu Vida Máxima.",
+        "pt-BR": "Mel e Abelhas voam periodicamente pelo mapa. Coletar Mel concede a você e à sua equipe 25 de ouro e cura 20% da sua Vida máxima. Uma ferroada de Abelha causa dano equivalente a 15% da sua Vida máxima.",
+        "de": "Honig und Bienen fliegen regelmäßig über die Karte. Das Sammeln von Honig gewährt dir und deinem Team 25 Gold und heilt dich um 20 % deines maximalen Lebens. Wenn du von einer Biene getroffen wirst, erleidest du Schaden in Höhe von 15 % deines maximalen Lebens.",
+        "fr": "Du miel et des abeilles apparaissent de temps en temps sur la carte. Récolter du miel vous accorde, à vous et à votre équipe, 25 PO et vous soigne de 20% de vos PV max. Être touché par une abeille vous inflige des dégâts équivalents à 15% de vos PV max.",
+        "ru": "По карте периодически пролетают мед и пчелы. Собрав мед, вы и ваши союзники получаете 25 золота и восстанавливаете 20% от макс. здоровья. Если вас поразит пчела, вы получаете урон в размере 15% от макс. здоровья.",
+        "vi": "Mật Ong và Ong sẽ định kỳ bay trên bản đồ. Nhặt Mật Ong sẽ cho bạn và cả đội 25 vàng và hồi 20% máu tối đa cho bạn. Bị Ong tấn công sẽ khiến bạn mất 15% máu tối đa.",
+        "tr": "Bal ve arılar belirli aralıklarla harita boyunca uçar. Bal toplamak sana ve takımına 25 Altın kazandırır ve seni azami canının %20'sine eşdeğer miktarda iyileştirir. Bir arıdan isabet almak azami canının %15'ine eşdeğer miktarda hasar verir.",
+        "pl": "Miód i pszczoły co jakiś czas przelatują przez mapę. Zebranie miodu zapewnia tobie i twojej drużynie 25 szt. złota i przywraca ci 20% twojego maksymalnego zdrowia. Uderzenie przez pszczołę zadaje obrażenia równe 15% maksymalnego zdrowia."
       },
       "trackRewards": []
     }
