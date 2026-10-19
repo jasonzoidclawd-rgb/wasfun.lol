@@ -1,13 +1,8 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { LegalArticle, LegalSection } from "@/components/legal/LegalArticle";
-import {
-  CONTACT_EMAIL,
-  LEGAL_LAST_UPDATED,
-  languageAlternates,
-  localizedUrl,
-} from "@/lib/site";
-import type { Locale } from "@/i18n/routing";
+import { CONTACT_EMAIL, LEGAL_LAST_UPDATED } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 
 export async function generateMetadata({
   params,
@@ -16,13 +11,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "privacy" });
-  return {
-    title: t("title"),
-    alternates: {
-      canonical: localizedUrl("/privacy", locale as Locale),
-      languages: languageAlternates("/privacy"),
-    },
-  };
+  return pageMetadata({ locale, path: "/privacy", title: t("title") });
 }
 
 const SECTIONS = [1, 2, 3, 4, 5, 6, 7, 8] as const;

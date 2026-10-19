@@ -19,8 +19,9 @@ import {
   buildPatchDetailMetadataText,
   withLocaleTitle,
 } from "@/lib/patch-notes/seo";
-import { languageAlternates, localizedUrl } from "@/lib/site";
+import { localizedUrl } from "@/lib/site";
 import type { PatchNotesData } from "@/lib/types";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 
 // Languages outside PRERENDERED_LOCALES render on first visit; unknown
 // params still 404 through the page's own notFound().
@@ -59,18 +60,7 @@ export async function generateMetadata({
     subtitle: t("subtitle"),
     patchLabel: (patchVersion) => t("patchLabel", { patch: patchVersion }),
   });
-  const url = localizedUrl(route, locale as Locale);
-
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: url,
-      languages: languageAlternates(route),
-    },
-    openGraph: { title, description, url, locale },
-    twitter: { card: "summary_large_image", title, description },
-  };
+  return pageMetadata({ locale, path: route, title, description });
 }
 
 export default async function PatchDetailPage({

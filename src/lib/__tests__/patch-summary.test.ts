@@ -36,7 +36,7 @@ function englishCopy(name: string) {
   return {
     title: "Patch summary",
     body: ({ patch }: { patch: string }) =>
-      `This augment page for ${name} reflects public Arena Mayhem data for patch ${patch}.`,
+      `This augment page for ${name} reflects public ARAM: Mayhem data for patch ${patch}.`,
     availability: (status: string) => AVAILABILITY_COPY[status]?.(name),
     dated: ({ patch, event }: { patch: string; event: string }) =>
       event === "added"
@@ -51,7 +51,7 @@ describe("public patch summary", () => {
 
     expect(summary?.title).toBe("Patch summary");
     expect(summary?.lines).toEqual([
-      "This augment page for Tank Engine reflects public Arena Mayhem data for patch 26.13.",
+      "This augment page for Tank Engine reflects public ARAM: Mayhem data for patch 26.13.",
     ]);
   });
 
@@ -79,7 +79,7 @@ describe("public patch summary", () => {
       );
 
       expect(summary?.lines, availabilityStatus).toEqual([
-        "This augment page for Tank Engine reflects public Arena Mayhem data for patch 26.18.",
+        "This augment page for Tank Engine reflects public ARAM: Mayhem data for patch 26.18.",
       ]);
     }
   });
@@ -106,7 +106,7 @@ describe("public patch summary", () => {
     );
 
     expect(summary?.lines).toEqual([
-      "This augment page for Warlock Juicebox reflects public Arena Mayhem data for patch 26.18.",
+      "This augment page for Warlock Juicebox reflects public ARAM: Mayhem data for patch 26.18.",
     ]);
   });
 
@@ -122,7 +122,7 @@ describe("public patch summary", () => {
 
     expect(summary?.lines.join(" ")).not.toContain("was removed in patch");
     expect(summary?.lines).toEqual([
-      "This augment page for Warlock Juicebox reflects public Arena Mayhem data for patch 26.18.",
+      "This augment page for Warlock Juicebox reflects public ARAM: Mayhem data for patch 26.18.",
       "Warlock Juicebox has been removed from the current pool.",
     ]);
   });

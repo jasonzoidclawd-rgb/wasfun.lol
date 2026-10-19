@@ -14,12 +14,11 @@ import path from "path";
 import type { Item, ChampionBaseStats, AbilityProfile } from "@/lib/types";
 import { parseItemStats, computeDamageProfile, computeMagicDamageProfile } from "@/lib/data/itemStats";
 import DamageCalculator, { type CalcChampion, type CalcItem } from "@/components/damage-sim/DamageCalculator";
-import type { Locale } from "@/i18n/routing";
 import { itemGrade } from "@/lib/items/build-rate";
 import { mayhemCatalog, type ItemsFile } from "@/lib/items/catalog";
-import { languageAlternates, localizedUrl } from "@/lib/site";
 import { localizedDescription, localizedName } from "@/lib/i18n/localized-name";
 import { augmentStatsEnabled, stripAugmentStats } from "@/lib/stats/kill-switch";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 
 // ─── Data loaders ─────────────────────────────────────────────────────────────
 
@@ -209,18 +208,7 @@ export async function generateMetadata({
   const route = "/damage-sim";
   const title = t("title");
   const description = t("subtitle", { armor: TARGET_ARMOR, mr: TARGET_MR });
-  const url = localizedUrl(route, locale as Locale);
-
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: url,
-      languages: languageAlternates(route),
-    },
-    openGraph: { title, description, url, locale },
-    twitter: { card: "summary_large_image", title, description },
-  };
+  return pageMetadata({ locale, path: route, title, description });
 }
 
 // ─── Page ─────────────────────────────────────────────────────────────────────

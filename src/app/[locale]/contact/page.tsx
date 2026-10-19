@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { getStatsProvider, providerMessageKey } from "@/lib/data/stats-provider";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { LegalArticle, LegalSection } from "@/components/legal/LegalArticle";
-import { CONTACT_EMAIL, languageAlternates, localizedUrl } from "@/lib/site";
-import type { Locale } from "@/i18n/routing";
+import { CONTACT_EMAIL } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 
 export async function generateMetadata({
   params,
@@ -12,13 +12,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "contact" });
-  return {
-    title: t("title"),
-    alternates: {
-      canonical: localizedUrl("/contact", locale as Locale),
-      languages: languageAlternates("/contact"),
-    },
-  };
+  return pageMetadata({ locale, path: "/contact", title: t("title") });
 }
 
 export default async function ContactPage({

@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "title": "wasfun.lol — ARAMメイヘムコンパニオン",
-    "description": "リアルタイムのティアリスト、オーグメント推奨、パッチ分析。LoL ARAMメイヘムモード専用。"
+    "title": "ランダムミッド：メイヘム オーグメント ティアリストとビルド",
+    "description": "LoL ランダムミッド：メイヘム（ARAM Mayhem）のオーグメント ティアリスト、チャンピオンごと・ピックごとのオーグメント勝率、アイテムビルド、パッチノート。"
   },
   "nav": {
     "home": "ホーム",
@@ -176,12 +176,12 @@
   "champion": {
     "indexTitle": "チャンピオン",
     "indexSubtitle": "{count} 体のチャンピオン — クリックしてそのチャンピオン向けのオーグメント順位を確認",
-    "metaTitle": "ARAMメイヘム チャンピオン",
-    "metaDescription": "ARAMメイヘムの全チャンピオンを、現行ティア、勝率、ピック率、ローカライズ済みステータスで確認できます。",
-    "metaDescriptionNoPickRate": "ARAMメイヘムの全チャンピオンを、現行ティア、勝率、ローカライズ済みステータスで確認できます。",
-    "metaDescriptionPartialPickRate": "ARAMメイヘムの全チャンピオンを、現行ティア、勝率、取得できる範囲のピック率、ローカライズ済みステータスで確認できます。",
-    "metaDetailTitle": "{name} ARAMメイヘム ガイド：オーグメント・ブーツ・ビルド",
-    "metaDetailDescription": "ARAMメイヘム パッチ{patch}の{name}：オーグメント評価、ブーツ、ビルド順と、試合中に使える選択画面。",
+    "metaTitle": "ランダムミッド：メイヘム チャンピオン",
+    "metaDescription": "ランダムミッド：メイヘムの全チャンピオンを、現行ティア、勝率、ピック率、ローカライズ済みステータスで確認できます。",
+    "metaDescriptionNoPickRate": "ランダムミッド：メイヘムの全チャンピオンを、現行ティア、勝率、ローカライズ済みステータスで確認できます。",
+    "metaDescriptionPartialPickRate": "ランダムミッド：メイヘムの全チャンピオンを、現行ティア、勝率、取得できる範囲のピック率、ローカライズ済みステータスで確認できます。",
+    "metaDetailTitle": "{name} メイヘム ガイド：オーグメント・ブーツ・ビルド",
+    "metaDetailDescription": "ランダムミッド：メイヘム パッチ{patch}の{name}：オーグメント評価、ブーツ、ビルド順と、試合中に使える選択画面。",
     "augments": "ベストオーグメント",
     "builds": "推奨ビルド",
     "combos": "コンボシナジー",
@@ -381,10 +381,10 @@
   "augments": {
     "title": "オーグメント",
     "subtitle": "{count} 個の使用可能オーグメント · パッチ {patch}",
-    "metaTitle": "ARAMメイヘム オーグメント",
-    "metaDescription": "ARAMメイヘムの全オーグメントの全チャンピオン合計の勝率・採用率、レアリティ、パッチ変更、削除済みオーグメント。",
+    "metaTitle": "ランダムミッド：メイヘム オーグメント",
+    "metaDescription": "ランダムミッド：メイヘムの全オーグメントの全チャンピオン合計の勝率・採用率、レアリティ、パッチ変更、削除済みオーグメント。",
     "metaDetailTitle": "{name} オーグメントガイド",
-    "metaDetailDescription": "{name} は {rarity} の ARAMメイヘム オーグメントです。効果の文脈、パッチ状態、公開チャンピオン強力コンボを確認できます。",
+    "metaDetailDescription": "{name} は {rarity} のランダムミッド：メイヘム オーグメントです。効果の文脈、パッチ状態、公開チャンピオン強力コンボを確認できます。",
     "search": "名前、セット、効果で検索...",
     "sortWinRate": "並び替え：勝率",
     "sortName": "並び替え：名前",
@@ -443,10 +443,10 @@
     "detailVsRarity": "{rarity}平均との差"
   },
   "items": {
-    "title": "ARAMメイヘム アイテム",
+    "title": "ランダムミッド：メイヘム アイテム",
     "subtitle": "メイヘム専用アイテムと調整アイテムのデータ",
-    "metaDetailTitle": "{name} ARAMメイヘム アイテム",
-    "metaDetailDescription": "{name} のアイテムステータス、価格、効果、レシピ、ARAMメイヘムでの変更を確認できます。",
+    "metaDetailTitle": "{name} ランダムミッド：メイヘム アイテム",
+    "metaDetailDescription": "{name} のアイテムステータス、価格、効果、レシピ、ランダムミッド：メイヘムでの変更を確認できます。",
     "patchSummaryTitle": "パッチ概要",
     "patchSummaryBody": "この {name} のアイテムページは、パッチ {patch} の ARAMメイヘム公開データに基づいています。",
     "tierStarter": "スターター",
@@ -1325,10 +1325,10 @@
     "liftColumn": "{rarity} オーグメント平均との差（ポイント、全チャンピオン）"
   },
   "tiers": {
-    "indexTitle": "ARAM メイヘム オーグメント ティアリスト",
+    "indexTitle": "ランダムミッド：メイヘム オーグメント ティアリスト",
     "indexLead": "評価済みオーグメントの評価（全チャンピオン合計）。枠線の評価はデータ不足か不確かなものです。レアリティを選んでください。",
     "title": "{rarity}オーグメント ティアリスト",
-    "metaDescription": "ARAM メイヘムの{rarity}オーグメントを全チャンピオン合計で S〜D に評価し、勝率とピック率を掲載。",
+    "metaDescription": "ランダムミッド：メイヘムの{rarity}オーグメントを全チャンピオン合計で S〜D に評価し、勝率とピック率を掲載。",
     "lead": "評価は各オーグメントを他の{rarity}オーグメントと全チャンピオン合計で比べたものです。差をデータで区別できるときだけ評価が変わります。",
     "colAugment": "オーグメント",
     "colVsAverage": "平均との差",
@@ -1580,7 +1580,7 @@
     "footnoteChampion": "勝率とピック率は {champion} 自身の各オーグメントでの数値で、出典は {source} です。ピックを選ぶとそのピックでの数値だけを表示します。{min} 試合未満の行は薄く表示され、最後に並びます。相性の理由は当サイトの採点エンジンによるものです。",
     "wrNote_globalCopy": "ソースのチャンピオン別オーグメント WR は全体 WR の複製です。",
     "wrNote_championSpecific": "{source} はチャンピオン別のオーグメント勝率を公開していますが、この表に表示するのは各オーグメントの全チャンピオン合計の値だけです。",
-    "metaTitle": "{champion} ARAM Mayhem プラン：取るべきオーグメント",
+    "metaTitle": "{champion} メイヘム プラン：取るべきオーグメント",
     "metaDescription": "{champion} で利用可能な全オーグメントを、{champion} 自身の勝率・ピック率（全体と各ピック）とともに表示。",
     "unavailable": "プランは現在利用できません。",
     "pickerTitle": "チャンピオンプラン",

@@ -4,15 +4,17 @@ import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations } from "next-intl/server";
 import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
-import { routing, isSupportedLocale } from "@/i18n/routing";
+import { isSupportedLocale } from "@/i18n/routing";
 import { PRERENDERED_LOCALES } from "@/i18n/locales";
-import { SITE_NAME, SITE_URL, localizedUrl, languageAlternates } from "@/lib/site";
+import { SITE_NAME, SITE_URL, searchVerification } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 import { Navbar } from "@/components/ui/Navbar";
 import { MobileTabBar } from "@/components/ui/MobileTabBar";
 import { NavigationProgress } from "@/components/ui/NavigationProgress";
 import { RegisterServiceWorker } from "@/components/ui/RegisterServiceWorker";
 import { ConsentManager } from "@/components/ads/ConsentManager";
 import { AnalyticsRuntime } from "@/components/analytics/AnalyticsRuntime";
+import { Analytics } from "@vercel/analytics/next";
 import { Footer } from "@/components/ui/Footer";
 import "@/styles/globals.css";
 
@@ -130,16 +132,21 @@ export async function generateMetadata({
   if (!isSupportedLocale(locale)) notFound();
 
   const t = await getTranslations({ locale, namespace: "metadata" });
-  const title = t("title");
+  // The home page's own title, branded like every other page's.
+  const title = `${t("title")} | ${SITE_NAME}`;
   const description = t("description");
 
+  const page = pageMetadata({ locale, path: "/", title, description });
+
   return {
+    ...page,
     metadataBase: new URL(SITE_URL),
+    // Page titles already name the mode; a short brand suffix keeps search
+    // results from cutting the page's own words off.
     title: {
-      template: `%s | ${title}`,
+      template: `%s | ${SITE_NAME}`,
       default: title,
     },
-    description,
     manifest: "/manifest.json",
     icons: {
       icon: [
@@ -148,30 +155,12 @@ export async function generateMetadata({
       ],
       apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
     },
-    alternates: {
-      canonical: localizedUrl("/", locale),
-      languages: languageAlternates("/"),
-    },
-    openGraph: {
-      type: "website",
-      siteName: SITE_NAME,
-      title,
-      description,
-      url: localizedUrl("/", locale),
-      locale,
-      images: [{ url: "/og.png", width: 1200, height: 630, alt: SITE_NAME }],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: ["/og.png"],
-    },
     robots: {
       index: true,
       follow: true,
       googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
     },
+    verification: searchVerification(),
     appleWebApp: {
       capable: true,
       statusBarStyle: "black-translucent",
@@ -211,7 +200,7 @@ export default async function LocaleLayout({
     name: SITE_NAME,
     url: SITE_URL,
     description: tmeta("description"),
-    inLanguage: routing.locales,
+    inLanguage: locale,
     publisher: {
       "@type": "Organization",
       name: SITE_NAME,
@@ -241,6 +230,11 @@ export default async function LocaleLayout({
           <Footer />
           <MobileTabBar />
           <AnalyticsRuntime />
+          {/* Visitor counting (owner decision 2026-10-09): Vercel Web Analytics
+              sets no cookies and stores no personal data, so it runs without
+              the ad consent banner. It records nothing until Web Analytics is
+              enabled for the project in Vercel. */}
+          <Analytics />
           <ConsentManager
             copy={{
               title: tm("consentTitle"),

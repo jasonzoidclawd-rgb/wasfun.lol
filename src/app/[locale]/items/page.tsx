@@ -6,8 +6,7 @@ import { ItemsClient, type ItemListRow } from "@/components/items/ItemsClient";
 import { itemGrade } from "@/lib/items/build-rate";
 import { itemClass, itemIdentifier, mayhemCatalog, type ItemsFile } from "@/lib/items/catalog";
 import { localizedName } from "@/lib/i18n/localized-name";
-import type { Locale } from "@/i18n/routing";
-import { languageAlternates, localizedUrl } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 
 async function loadItemsData(): Promise<ItemsFile | null> {
   try {
@@ -29,18 +28,7 @@ export async function generateMetadata({
   const route = "/items";
   const title = t("title");
   const description = t("subtitle");
-  const url = localizedUrl(route, locale as Locale);
-
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: url,
-      languages: languageAlternates(route),
-    },
-    openGraph: { title, description, url, locale },
-    twitter: { card: "summary_large_image", title, description },
-  };
+  return pageMetadata({ locale, path: route, title, description });
 }
 
 export default async function ItemsPage({

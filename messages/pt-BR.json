@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "title": "wasfun.lol — Companheiro do ARAM Mayhem",
-    "description": "Tier lists em tempo real, recomendações de Aumentos e análise de atualizações para o modo ARAM Mayhem de League of Legends."
+    "title": "ARAM: Desordem – tier list de Aprimoramentos e builds",
+    "description": "Tier lists de Aprimoramentos do ARAM: Desordem (ARAM Mayhem), a taxa de vitória dos Aprimoramentos de cada campeão por escolha, builds e notas de atualização de League of Legends."
   },
   "nav": {
     "home": "Início",
@@ -239,12 +239,12 @@
   "champion": {
     "indexTitle": "Campeões",
     "indexSubtitle": "{count} campeões — clique em qualquer um para ver os Aumentos classificados para ele",
-    "metaTitle": "Campeões do ARAM Mayhem",
-    "metaDescription": "Veja todos os campeões do ARAM Mayhem com tiers ao vivo, taxas de vitória, taxas de escolha e atributos de campeão traduzidos.",
-    "metaDescriptionNoPickRate": "Veja todos os campeões do ARAM Mayhem com tiers ao vivo, taxas de vitória e atributos de campeão traduzidos.",
-    "metaDescriptionPartialPickRate": "Veja todos os campeões do ARAM Mayhem com tiers ao vivo, taxas de vitória, taxas de escolha quando disponíveis e atributos de campeão traduzidos.",
-    "metaDetailTitle": "Guia de {name} no ARAM Mayhem: Aumentos, botas e builds",
-    "metaDetailDescription": "{name} na atualização {patch} do ARAM Mayhem: Aumentos com nota, botas e ordem de build, além da tela de Escolha para a sua partida.",
+    "metaTitle": "Campeões do ARAM: Desordem",
+    "metaDescription": "Veja todos os campeões do ARAM: Desordem com tiers ao vivo, taxas de vitória, taxas de escolha e atributos de campeão traduzidos.",
+    "metaDescriptionNoPickRate": "Veja todos os campeões do ARAM: Desordem com tiers ao vivo, taxas de vitória e atributos de campeão traduzidos.",
+    "metaDescriptionPartialPickRate": "Veja todos os campeões do ARAM: Desordem com tiers ao vivo, taxas de vitória, taxas de escolha quando disponíveis e atributos de campeão traduzidos.",
+    "metaDetailTitle": "Guia de {name} no ARAM: Desordem – Aprimoramentos, botas e builds",
+    "metaDetailDescription": "{name} na atualização {patch} do ARAM: Desordem: Aprimoramentos com nota, botas e ordem de build, além da tela de Escolha para a sua partida.",
     "augments": "Melhores Aumentos",
     "builds": "Build recomendada",
     "combos": "Sinergias de combo",
@@ -463,10 +463,10 @@
   "augments": {
     "title": "Aumentos",
     "subtitle": "{count} Aumentos ativos · Atualização {patch}",
-    "metaTitle": "Aumentos do ARAM Mayhem",
-    "metaDescription": "Todos os Aumentos do ARAM Mayhem com taxas de vitória e de escolha em todos os campeões, raridade, mudanças por atualização e Aumentos aposentados.",
-    "metaDetailTitle": "Guia do Aumento {name}",
-    "metaDetailDescription": "{name} é um Aumento de raridade {rarity} do ARAM Mayhem. Veja o contexto do efeito, o status na atualização e os combos públicos mais fortes com campeões.",
+    "metaTitle": "Aprimoramentos do ARAM: Desordem",
+    "metaDescription": "Todos os Aprimoramentos do ARAM: Desordem com taxas de vitória e de escolha em todos os campeões, raridade, mudanças por atualização e Aprimoramentos aposentados.",
+    "metaDetailTitle": "Guia do Aprimoramento {name}",
+    "metaDetailDescription": "{name} é um Aprimoramento de raridade {rarity} do ARAM: Desordem. Veja o contexto do efeito, o status na atualização e os combos públicos mais fortes com campeões.",
     "search": "Buscar nome, conjunto ou efeito...",
     "sortWinRate": "Ordenar: Taxa de vitória",
     "sortName": "Ordenar: Nome",
@@ -497,7 +497,7 @@
     "detailStrongOn": "Forte nos campeões",
     "detailKitSynergy": "Sinergia de kit",
     "patchSummaryTitle": "Resumo da atualização",
-    "patchSummaryBody": "Esta página do Aumento {name} reflete os dados públicos do Arena Mayhem na atualização {patch}.",
+    "patchSummaryBody": "Esta página do Aumento {name} reflete os dados públicos do ARAM: Desordem na atualização {patch}.",
     "patchSummaryRemoved": "{name} foi removido da pool atual.",
     "sortRarity": "Ordenar: Raridade",
     "subtitleNoPatch": "{count} Aumentos ativos",
@@ -525,12 +525,12 @@
     "detailVsRarity": "vs. média da raridade {rarity}"
   },
   "items": {
-    "title": "Itens do ARAM Mayhem",
+    "title": "Itens do ARAM: Desordem",
     "subtitle": "Itens exclusivos do Mayhem e atributos de itens modificados",
-    "metaDetailTitle": "{name}: item do ARAM Mayhem",
-    "metaDetailDescription": "Veja atributos, custo, efeitos, receita e modificações no ARAM Mayhem do item {name}.",
+    "metaDetailTitle": "{name}: item do ARAM: Desordem",
+    "metaDetailDescription": "Veja atributos, custo, efeitos, receita e modificações no ARAM: Desordem do item {name}.",
     "patchSummaryTitle": "Resumo da atualização",
-    "patchSummaryBody": "Esta página do item {name} reflete os dados públicos do Arena Mayhem na atualização {patch}.",
+    "patchSummaryBody": "Esta página do item {name} reflete os dados públicos do ARAM: Desordem na atualização {patch}.",
     "tierStarter": "Inicial",
     "tierBasic": "Básico",
     "tierEpic": "Épico",
@@ -1325,10 +1325,10 @@
     "liftColumn": "Pontos acima ou abaixo da média dos Aumentos de raridade {rarity}, todos os campeões"
   },
   "tiers": {
-    "indexTitle": "Tier lists de Aumentos do ARAM Mayhem",
+    "indexTitle": "Tier lists de Aprimoramentos do ARAM: Desordem",
     "indexLead": "Letras dos Aumentos com nota, em todos os campeões. Letras contornadas têm poucos dados ou são incertas. Escolha uma raridade.",
     "title": "Tier list de Aumentos: {rarity}",
-    "metaDescription": "Aumentos de raridade {rarity} no ARAM: Mayhem, com notas de S a D em todos os campeões, com taxas de vitória e de escolha.",
+    "metaDescription": "Aprimoramentos de raridade {rarity} no ARAM: Desordem, com notas de S a D em todos os campeões, com taxas de vitória e de escolha.",
     "lead": "As letras comparam cada Aumento com os outros Aumentos de raridade {rarity}, em todos os campeões. Uma letra só muda quando os dados conseguem ordenar a diferença.",
     "colAugment": "Aumento",
     "colVsAverage": "vs. média",
@@ -1580,7 +1580,7 @@
     "footnoteChampion": "A taxa de vitória e a taxa de escolha são as de {champion} com cada Aumento, segundo {source}; uma escolha específica as mostra só naquela escolha. Linhas com menos de {min} partidas ficam esmaecidas e no fim. Os motivos de afinidade vêm do nosso motor de notas.",
     "wrNote_globalCopy": "A TV de Aumento por campeão da fonte é uma cópia do valor global.",
     "wrNote_championSpecific": "{source} publica taxas de vitória de Aumentos específicas por campeão, mas esta tabela mostra só o valor de cada Aumento em todos os campeões.",
-    "metaTitle": "Plano de {champion} no ARAM Mayhem: Aumentos para pegar",
+    "metaTitle": "Plano de {champion} no ARAM: Desordem – Aprimoramentos para pegar",
     "metaDescription": "Todos os Aumentos disponíveis para {champion}, com a taxa de vitória e a taxa de escolha de {champion}, no geral e em cada escolha.",
     "unavailable": "Os planos estão indisponíveis no momento.",
     "pickerTitle": "Planos de campeão",

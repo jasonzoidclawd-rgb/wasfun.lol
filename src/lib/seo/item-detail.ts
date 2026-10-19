@@ -29,7 +29,7 @@ export function buildItemDetailJsonLd(
   const description =
     options.description?.trim() ||
     item.description?.trim() ||
-    `${options.name} item details for League of Legends Arena Mayhem.`;
+    `${options.name} item details for League of Legends ARAM: Mayhem.`;
   const itemId = `${options.url}#item`;
   const properties = [
     item.cost > 0 ? propertyValue("Gold cost", String(item.cost)) : null,

@@ -7,7 +7,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import type { Locale } from "@/i18n/routing";
 import { PRERENDERED_LOCALES } from "@/i18n/locales";
 import { localizedDescription, localizedName, type LocalizedDescriptionRecord } from "@/lib/i18n/localized-name";
-import { languageAlternates, localizedUrl } from "@/lib/site";
+import { localizedUrl } from "@/lib/site";
 import { buildAugmentDetailJsonLd } from "@/lib/seo/augment-detail";
 import { buildPatchSummary } from "@/lib/seo/patch-summary";
 import { readPatchClocks } from "@/lib/data/clocks";
@@ -31,6 +31,7 @@ import { SynergyReveal } from "@/components/augments/SynergyReveal";
 import { Delta } from "@/components/ui/broadcast";
 import { StatsFreshLine } from "@/components/ui/StatsFreshLine";
 import { loadAugmentStats, loadChanges } from "@/lib/augments/broadcast-stats";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -120,18 +121,7 @@ export async function generateMetadata({
   const route = `/augments/${augment.slug}`;
   const title = t("metaDetailTitle", { name, rarity });
   const description = t("metaDetailDescription", { name, rarity });
-  const url = localizedUrl(route, locale as Locale);
-
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: url,
-      languages: languageAlternates(route),
-    },
-    openGraph: { title, description, url, locale },
-    twitter: { card: "summary_large_image", title, description },
-  };
+  return pageMetadata({ locale, path: route, title, description });
 }
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
