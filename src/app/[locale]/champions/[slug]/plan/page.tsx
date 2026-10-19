@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { getStatsProvider } from "@/lib/data/stats-provider";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { routing, type Locale } from "@/i18n/routing";
+import type { Locale } from "@/i18n/routing";
+import { PRERENDERED_LOCALES } from "@/i18n/locales";
 import { ChampionHeader, type HeaderChampion } from "@/components/champions/ChampionHeader";
 import { PlanView } from "@/components/champion-plans/PlanView";
 import { ChampionBuildOrder } from "@/components/champion-plans/ChampionBuildOrder";
@@ -23,11 +24,13 @@ import { loadScorePack } from "@/lib/score/pack";
 import { buildPickPayload } from "@/lib/score/pick-payload";
 import { languageAlternates, localizedUrl } from "@/lib/site";
 
-export const dynamicParams = false;
+// Languages outside PRERENDERED_LOCALES render on first visit; unknown
+// params still 404 through the page's own notFound().
+export const dynamicParams = true;
 
 export async function generateStaticParams() {
   const { champions } = await readChampionsFile<{ champions: { slug: string }[] }>();
-  return routing.locales.flatMap((locale) => champions.map((c) => ({ locale, slug: c.slug })));
+  return PRERENDERED_LOCALES.flatMap((locale) => champions.map((c) => ({ locale, slug: c.slug })));
 }
 
 async function champion(slug: string) {

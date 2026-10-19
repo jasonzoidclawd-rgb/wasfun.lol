@@ -4,7 +4,8 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Link } from "@/i18n/navigation";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { routing, type Locale } from "@/i18n/routing";
+import type { Locale } from "@/i18n/routing";
+import { PRERENDERED_LOCALES } from "@/i18n/locales";
 import { localizedDescription, localizedName, type LocalizedDescriptionRecord } from "@/lib/i18n/localized-name";
 import { languageAlternates, localizedUrl } from "@/lib/site";
 import { buildAugmentDetailJsonLd } from "@/lib/seo/augment-detail";
@@ -84,13 +85,15 @@ const KIT_TAGS = new Set(["attack", "ability", "cc", "crit", "dot", "haste", "he
 
 // ─── Static params ────────────────────────────────────────────────────────────
 
-export const dynamicParams = false;
+// Languages outside PRERENDERED_LOCALES render on first visit; unknown
+// params still 404 through the page's own notFound().
+export const dynamicParams = true;
 
 export async function generateStaticParams() {
-  // No try/catch: with dynamicParams=false a data read failure must fail the
+  // No try/catch: a data read failure must fail the
   // build loudly instead of publishing a site with zero augment pages.
   const augments = await loadAugments();
-  return routing.locales.flatMap((locale) =>
+  return PRERENDERED_LOCALES.flatMap((locale) =>
     augments.map((augment) => ({ locale, slug: augment.slug })),
   );
 }
@@ -183,8 +186,9 @@ export default async function AugmentDetailPage({
     url: pageUrl,
     homeUrl: localizedUrl("/", locale as Locale),
     name: augmentName,
+    // The wiki text is English; other locales use the client's own description.
     description:
-      augment.wikiDescription ??
+      (locale === "en" ? augment.wikiDescription : localizedDescription(augment, locale)) ||
       t("metaDetailDescription", {
         name: augmentName,
         rarity: rarityLabel[augment.rarity],

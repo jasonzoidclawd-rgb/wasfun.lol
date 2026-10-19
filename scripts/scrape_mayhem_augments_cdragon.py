@@ -41,6 +41,7 @@ from augment_wiki_feed import WIKI_PAGE_URL, extract_wiki_augments, fetch_wiki_h
 from cdragon_entity_adapters import normalize_augment_entities
 from cdragon_snapshot_diff import build_snapshot, compare_snapshots
 from data_paths import INTERNAL_DATA_DIR
+from locale_registry import CDRAGON_BY_KEY, NAME_FIELD_BY_CODE
 from safe_http import read_limited_response
 
 CDRAGON = "https://raw.communitydragon.org/latest"
@@ -54,13 +55,9 @@ HEADERS = {"User-Agent": "wasfunlol/1.0 (data pipeline)"}
 
 RARITY_MAP = {"kSilver": "silver", "kGold": "gold", "kPrismatic": "prismatic"}
 ARENA_RARITY_MAP = {0: "silver", 1: "gold", 2: "prismatic"}
-CDRAGON_LOCALES = {
-    "en": "en_us",
-    "zh_cn": "zh_cn",
-    "zh_tw": "zh_tw",
-    "ja": "ja_jp",
-    "ko": "ko_kr",
-}
+# augment names-map key → CommunityDragon locale, one per site language
+# (src/i18n/locales.json).
+CDRAGON_LOCALES = dict(CDRAGON_BY_KEY)
 
 BASE_CATALOG_PATH = INTERNAL_DATA_DIR / "augment-base-catalog.json"
 IDENTITY_ALIAS_PATH = INTERNAL_DATA_DIR / "augment-identity-aliases.json"
@@ -892,8 +889,7 @@ def write_base_catalog(path: Path = BASE_CATALOG_PATH) -> dict:
 
 
 # UI locale key → augments.json localized-name field.
-_NAME_FIELDS = {"en": "name", "zh-TW": "name_zh_TW", "zh-CN": "name_zh_CN",
-                "ja": "name_ja", "ko": "name_ko"}
+_NAME_FIELDS = dict(NAME_FIELD_BY_CODE)
 
 
 def localized_name_index() -> dict[str, dict[str, str]]:

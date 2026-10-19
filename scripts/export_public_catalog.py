@@ -11,16 +11,12 @@ import shutil
 from pathlib import Path
 
 from data_paths import INTERNAL_DATA_DIR, ROOT
+from locale_registry import DESCRIPTION_FIELD_BY_KEY
 from patch_event_projection import build_patch_notes_projection, build_preview_projection
 
 PUBLIC_DATA_DIR = ROOT / "public" / "data"
 COPY_FILES = ("abilities.json", "champions.json", "meta.json")
-LOCALIZED_AUGMENT_DESCRIPTION_FIELDS = {
-    "zh_tw": "description_zh_TW",
-    "zh_cn": "description_zh_CN",
-    "ja": "description_ja",
-    "ko": "description_ko",
-}
+LOCALIZED_AUGMENT_DESCRIPTION_FIELDS = dict(DESCRIPTION_FIELD_BY_KEY)
 TAG_RE = re.compile(r"<[^>]+>")
 BR_RE = re.compile(r"<br\s*/?>", re.IGNORECASE)
 WHITESPACE_RE = re.compile(r"\s+")

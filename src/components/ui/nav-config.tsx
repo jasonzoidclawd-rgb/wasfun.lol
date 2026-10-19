@@ -1,12 +1,9 @@
 import type { Locale } from "@/i18n/routing";
+import { LOCALE_META } from "@/i18n/locales";
 
-export const LOCALE_LABELS: Record<Locale, { label: string; short: string }> = {
-  en: { label: "English", short: "EN" },
-  "zh-TW": { label: "繁體中文", short: "繁中" },
-  "zh-CN": { label: "简体中文", short: "简中" },
-  ja: { label: "日本語", short: "日本語" },
-  ko: { label: "한국어", short: "한국어" },
-};
+export const LOCALE_LABELS: Record<Locale, { label: string; short: string }> = Object.fromEntries(
+  Object.entries(LOCALE_META).map(([code, meta]) => [code, { label: meta.label, short: meta.short }]),
+) as Record<Locale, { label: string; short: string }>;
 
 /** A champion's Plan tab belongs to Plan, not Champions. */
 export const PLAN_TAB = /^\/champions\/[^/]+\/plan$/;

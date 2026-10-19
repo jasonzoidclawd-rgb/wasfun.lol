@@ -5,6 +5,7 @@ import { getMessages, getTranslations } from "next-intl/server";
 import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing, isSupportedLocale } from "@/i18n/routing";
+import { PRERENDERED_LOCALES } from "@/i18n/locales";
 import { SITE_NAME, SITE_URL, localizedUrl, languageAlternates } from "@/lib/site";
 import { Navbar } from "@/components/ui/Navbar";
 import { MobileTabBar } from "@/components/ui/MobileTabBar";
@@ -52,11 +53,71 @@ const barlowCondensed = localFont({
   variable: "--font-barlow-condensed",
 });
 
-export const dynamicParams = false;
+// Barlow's Latin-1 files above lack the letters of Polish, Turkish, Czech and
+// Vietnamese (ł, ş, ğ, ạ, ư...). These subsets carry them, scoped by
+// unicode-range so a page only downloads them when it shows such a letter.
+// No metric fallback: a fallback face here would shadow the Latin-1 files.
+// next/font needs literal options, so each range is written out in place.
+const barlowLatinExt = localFont({
+  src: [
+    { path: "../../../public/fonts/barlow-latin-ext-400.woff2", weight: "400" },
+    { path: "../../../public/fonts/barlow-latin-ext-500.woff2", weight: "500" },
+    { path: "../../../public/fonts/barlow-latin-ext-600.woff2", weight: "600" },
+    { path: "../../../public/fonts/barlow-latin-ext-700.woff2", weight: "700" },
+  ],
+  display: "swap",
+  variable: "--font-barlow-latin-ext",
+  preload: false,
+  adjustFontFallback: false,
+  declarations: [{ prop: "unicode-range", value: "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF" }],
+});
+const barlowVietnamese = localFont({
+  src: [
+    { path: "../../../public/fonts/barlow-vietnamese-400.woff2", weight: "400" },
+    { path: "../../../public/fonts/barlow-vietnamese-500.woff2", weight: "500" },
+    { path: "../../../public/fonts/barlow-vietnamese-600.woff2", weight: "600" },
+    { path: "../../../public/fonts/barlow-vietnamese-700.woff2", weight: "700" },
+  ],
+  display: "swap",
+  variable: "--font-barlow-vietnamese",
+  preload: false,
+  adjustFontFallback: false,
+  declarations: [{ prop: "unicode-range", value: "U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB" }],
+});
+const barlowCondensedLatinExt = localFont({
+  src: [
+    { path: "../../../public/fonts/barlow-condensed-latin-ext-500.woff2", weight: "500" },
+    { path: "../../../public/fonts/barlow-condensed-latin-ext-600.woff2", weight: "600" },
+    { path: "../../../public/fonts/barlow-condensed-latin-ext-700.woff2", weight: "700" },
+    { path: "../../../public/fonts/barlow-condensed-latin-ext-800.woff2", weight: "800" },
+  ],
+  display: "swap",
+  variable: "--font-barlow-condensed-latin-ext",
+  preload: false,
+  adjustFontFallback: false,
+  declarations: [{ prop: "unicode-range", value: "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF" }],
+});
+const barlowCondensedVietnamese = localFont({
+  src: [
+    { path: "../../../public/fonts/barlow-condensed-vietnamese-500.woff2", weight: "500" },
+    { path: "../../../public/fonts/barlow-condensed-vietnamese-600.woff2", weight: "600" },
+    { path: "../../../public/fonts/barlow-condensed-vietnamese-700.woff2", weight: "700" },
+    { path: "../../../public/fonts/barlow-condensed-vietnamese-800.woff2", weight: "800" },
+  ],
+  display: "swap",
+  variable: "--font-barlow-condensed-vietnamese",
+  preload: false,
+  adjustFontFallback: false,
+  declarations: [{ prop: "unicode-range", value: "U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB" }],
+});
+
+// Languages outside PRERENDERED_LOCALES render on first visit; unknown
+// params still 404 through the page's own notFound().
+export const dynamicParams = true;
 
 // Generate static params for all locales (enables static rendering)
 export function generateStaticParams() {
-  return routing.locales.map((locale) => ({ locale }));
+  return PRERENDERED_LOCALES.map((locale) => ({ locale }));
 }
 
 // Dynamic metadata per locale
@@ -159,7 +220,7 @@ export default async function LocaleLayout({
   };
 
   return (
-    <html lang={locale} className={`dark ${inter.variable} ${barlow.variable} ${barlowCondensed.variable}`}>
+    <html lang={locale} className={`dark ${inter.variable} ${barlow.variable} ${barlowCondensed.variable} ${barlowLatinExt.variable} ${barlowVietnamese.variable} ${barlowCondensedLatinExt.variable} ${barlowCondensedVietnamese.variable}`}>
       <body className="min-h-screen bg-[var(--color-bg-primary)] text-[var(--color-text-primary)]">
         <script
           type="application/ld+json"
