@@ -308,7 +308,11 @@ python3 scripts/classify_champions.py --allow-partial
 python3 scripts/classify_augments.py --skip-classified --allow-partial
 python3 - <<'PY'
 import json
+import sys
 from pathlib import Path
+
+sys.path.insert(0, "scripts")
+from locale_registry import SUFFIXES
 
 data_dir = Path("data/internal")
 champions = json.loads((data_dir / "champions.json").read_text())["champions"]
@@ -326,7 +330,7 @@ missing_breakers = [
     if not next((a for a in augments if a.get("slug") == slug and a.get("flags", {}).get("system_breaker") is True), None)
 ]
 locale_failures = []
-for suffix in ("zh_TW", "zh_CN", "ja", "ko"):
+for suffix in SUFFIXES:
     champion_field = f"name_{suffix}"
     augment_field = f"name_{suffix}"
     champion_count = sum(1 for c in champions if str(c.get(champion_field) or "").strip())

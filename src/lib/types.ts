@@ -130,7 +130,10 @@ export type PatchSectionId =
   | "bugfixes"
   | string; // unknown locale-only ids tolerated
 
-export type PatchLocale = "en" | "zh-tw" | "zh-cn" | "ja-jp" | "ko-kr";
+// The `patch` codes in src/i18n/locales.json.
+export type PatchLocale =
+  | "en" | "zh-tw" | "zh-cn" | "ja-jp" | "ko-kr"
+  | "es-mx" | "pt-br" | "de-de" | "fr-fr" | "ru-ru" | "vi-vn" | "tr-tr" | "pl-pl";
 
 export type PatchSourceStatus = "fresh" | "stale" | "unavailable" | "not_yet_confirmed";
 

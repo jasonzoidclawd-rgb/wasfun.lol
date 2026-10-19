@@ -2,7 +2,7 @@
 """Mayhem Headliners (26.21+) as reference data, from Riot's own client strings.
 
 One band "headlines" each Mayhem game and changes one rule. This step reads the
-band names and rules from the client string tables in all five locales and writes
+band names and rules from the client string tables in every site language and writes
 `data/internal/headliners.json`. It quotes Riot's text only: no advice, no
 statistics (owner decision "Reference now", 2026-10-19).
 
@@ -26,12 +26,14 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from data_paths import INTERNAL_DATA_DIR
+from locale_registry import LOCALES as SITE_LOCALES
 
 HEADLINERS_PATH = INTERNAL_DATA_DIR / "headliners.json"
 CDRAGON_ROOT = "https://raw.communitydragon.org"
 STRINGTABLE_PATH = "game/{locale}/data/menu/en_us/lol.stringtable.json"
 # Site locale -> CommunityDragon locale, in the site's own locale spelling.
-LOCALES = {"en": "en_us", "zh-TW": "zh_tw", "zh-CN": "zh_cn", "ja": "ja_jp", "ko": "ko_kr"}
+# Site locale code → CommunityDragon string-table locale, for every site language.
+LOCALES = {row["code"]: row["cdragon"] for row in SITE_LOCALES}
 
 # (band id, string-table prefix). Display order follows the client's own list.
 BANDS = (

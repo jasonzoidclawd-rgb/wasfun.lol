@@ -301,7 +301,6 @@
     "poolGateMemberDescription": "You're signed in. The complete filter stack and tailored highlights unlock when your membership is active — redeem an invite or trial code.",
     "poolGateMemberCta": "Redeem a code",
     "oracleRanked": "Ranked for this champion",
-    "rankedNoDataNote": "{count, plural, one {# augment in this pool has} other {# augments in this pool have}} no data yet, so {count, plural, one {it is} other {they are}} not ranked.",
     "scoredFor": "Scored for {name} ({wr}% WR). Combo bonuses applied.",
     "strongCombos": "Strong Combos",
     "trapsAvoid": "Traps — Avoid",
@@ -440,7 +439,8 @@
       "goldEarned": "Gold earned",
       "cs": "Minions killed",
       "gameDuration": "Game length"
-    }
+    },
+    "rankedNoDataNote": "{count, plural, one {# augment in this pool has} other {# augments in this pool have}} no data yet, so {count, plural, one {it is} other {they are}} not ranked."
   },
   "championsIndex": {
     "viewTier": "Tier List",
@@ -978,7 +978,38 @@
     "rawDamageTypeNote": "bypasses resistances AND shields; only blocked by invulnerability",
     "jeweledInteractionNote": "abilities crit at 145% base (not 200%). Bonus crit damage additive on top.",
     "trueDamageInteractionNote": "unaffected by pen or reduction; damage amp DOES apply.",
-    "giantSlayerInteractionNote": "bonus damage vs high-HP targets; multiplicative with other amp."
+    "giantSlayerInteractionNote": "bonus damage vs high-HP targets; multiplicative with other amp.",
+    "fxPhysicalPreMitigation": "Base AD × crit multiplier",
+    "fxArmorMitigation": "damage × 100 / (100 + effective armor)",
+    "fxEffectiveArmor": "(target armor × (1 − % armor pen)) − lethality",
+    "fxMagicPreMitigation": "AP × ability ratio",
+    "fxMrMitigation": "damage × 100 / (100 + effective MR)",
+    "fxEffectiveMr": "(target MR × (1 − % magic pen)) − flat magic pen",
+    "fxAutoCrit": "2.0 + Σ bonus crit damage",
+    "fxAbilityCrit": "1.45 + Σ bonus crit damage",
+    "fxAverageAuto": "AD × (1 + crit chance × (crit multiplier − 1))",
+    "fxAmpTotal": "total = base × Π (1 + amp)",
+    "adTableTitle": "AD Items · Physical Damage Profile vs {armor} Armor",
+    "adTableLegend": "Eff AD = AD × 100/(100+armor) · Crit Hit = Eff AD × (2.0+bonus crit) · Avg × = weighted by crit chance · Armor pen order: % pen first, then lethality",
+    "adTableFootnote": "{count} Mayhem AD items · champion base stats and multi-item stacking not yet modelled",
+    "apTableTitle": "AP Items · Magic Damage Profile vs {mr} MR",
+    "apTableLegend": "Magic Mult = 100/(100+effective MR) · Eff AP = AP × Magic Mult · Actual damage = AP × ability ratio × Magic Mult (ratios vary per champion spell)",
+    "apTableFootnote": "{count} Mayhem AP items · ability ratios, champion base stats, and multi-item stacking not yet modelled",
+    "colItem": "Item",
+    "colCritChance": "Crit%",
+    "colBonusCrit": "+Crit%",
+    "colArmorPen": "Pen%",
+    "colEffAd": "Eff AD",
+    "colCritHit": "Crit Hit",
+    "colAvgMult": "Avg ×",
+    "colMagicPen": "MPen%",
+    "colFlatPen": "Flat Pen",
+    "colEffMr": "Eff MR",
+    "colMagicMult": "Magic Mult",
+    "colEffAp": "Eff AP",
+    "armorShort": "Armor",
+    "armorChange": "Armor {from} → {to}",
+    "perSecond": "{value}/s"
   },
   "grades": {
     "hot": "Hot",
@@ -1092,7 +1123,8 @@
     "privacyTitle": "Privacy & data use",
     "privacyAds": "Public pages may show Google AdSense ads, gated behind your consent choice.",
     "privacyCollector": "The optional desktop collector uploads only de-identified match data — never your Riot ID, name, or chat.",
-    "privacyRetention": "Raw uploads are deleted after 30 days; only de-identified aggregates are kept long-term."
+    "privacyRetention": "Raw uploads are deleted after 30 days; only de-identified aggregates are kept long-term.",
+    "historyRow": "Round {round} · {mode} · {date}"
   },
   "companion": {
     "title": "Companion",
@@ -1724,6 +1756,39 @@
       },
       "englishNote": "Ability change text is in English."
     }
+  },
+  "itemBuild": {
+    "title": "{champion} item builds",
+    "meta": "{games} games with a full core · {source}",
+    "familiesLabel": "Build family",
+    "cores": "Core builds",
+    "coresHead": "WR · vs family · share",
+    "route": "Most common buy order",
+    "routeShare": "{share}% of this core",
+    "starters": "Start with",
+    "boots": "Boots",
+    "later": "Then buy",
+    "noBoots": "No boots",
+    "slots": "Items by slot",
+    "slotsHead": "Best win rate first · vs the slot's other items",
+    "slot": "Item {n}",
+    "vsFamily": "Points above or below the build family's win rate",
+    "vsCore": "Points above or below the core's win rate",
+    "vsGroup": "Points above or below the rows listed with it",
+    "vsSlot": "Points above or below the other items in this slot",
+    "footnote": "Win rate of {champion} games with that build, from {source}. The green or red number compares a row with the rows listed beside it (a core with its build family, boots with other boots, an item with the other items in its slot), never with {champion}'s overall win rate, because games that finish more items run longer. Each share is of the row above it. Rows are ranked by win rate among those with {min} games or more; thinner rows follow, dimmed. \"No boots\" means boots were never finished.",
+    "family": {
+      "ap": "AP",
+      "tank": "Tank",
+      "bruiser": "Bruiser",
+      "crit": "Crit",
+      "lethality": "Lethality",
+      "on_hit": "On-hit",
+      "ad": "AD",
+      "utility": "Utility",
+      "hybrid": "Hybrid"
+    },
+    "mostBuilt": "Most built"
   },
   "headliners": {
     "metaTitle": "Mayhem Headliners: every band and its rule",

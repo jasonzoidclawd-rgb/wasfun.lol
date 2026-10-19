@@ -9,6 +9,7 @@ import { loadAugmentStats } from "@/lib/augments/broadcast-stats";
 import { augmentStatsEnabled } from "@/lib/stats/kill-switch";
 import { computeChampionAugmentTable, type ChampionStatsFeed } from "@/lib/champions/champion-stats-detail";
 import { PICK_MIN_GAMES } from "@/lib/augments/pick-stages";
+import { buildItemIds, computeChampionBuilds, resolveBuildItems, type FeedBuilds } from "@/lib/champions/champion-builds";
 
 /**
  * The free Champion data contract, proved against the real current dataset.
@@ -40,7 +41,7 @@ const { augments } = JSON.parse(read("public/data/augments.json")) as {
 
 const buildFeed = JSON.parse(read("data/internal/champion-build-feed.json")) as {
   semantics: Record<string, { status: string; rowsEqualToGlobal?: number; rowsCompared?: number }>;
-  champions: Record<string, { augments?: { augmentId?: string; winRate?: number; appearanceRate?: number; games?: number }[] }>;
+  champions: Record<string, { augments?: { augmentId?: string; winRate?: number; appearanceRate?: number; games?: number }[]; builds?: FeedBuilds }>;
 };
 const championSpecific = buildFeed.semantics["augments[].winRate"].status === "champion-specific";
 
@@ -340,5 +341,35 @@ describe("free champion data contract", () => {
       }
     }
     expect(hits).toEqual([]);
+  });
+
+  // Item builds: once the feed carries them, every champion has its own.
+  test("every champion has its own item builds once the feed carries them, with every item in the catalog", () => {
+    const items = JSON.parse(read("public/data/items.json"));
+    const withBuilds = champions.filter((c) => buildFeed.champions[c.slug]?.builds);
+    if (withBuilds.length === 0) return; // the refresh has not mapped builds yet
+    const seen = new Map<string, string>();
+    const failures: string[] = [];
+    const familyNames = LOCALES.map((locale) => [locale, JSON.parse(read(`messages/${locale}.json`)).itemBuild?.family ?? {}] as const);
+    for (const champ of champions) {
+      const b = computeChampionBuilds(buildFeed.champions[champ.slug]?.builds, PICK_MIN_GAMES);
+      if (!b || b.families.length === 0 || b.slots.length === 0) {
+        failures.push(`${champ.slug}: no builds`);
+        continue;
+      }
+      const print = JSON.stringify([b.families.map((f) => f.cores.map((c) => [c.items, c.games])), b.slots]);
+      if (seen.has(print)) failures.push(`${champ.slug}: same builds as ${seen.get(print)}`);
+      seen.set(print, champ.slug);
+      for (const f of b.families) {
+        for (const [locale, names] of familyNames) {
+          if (!names[f.key]) failures.push(`${champ.slug}: build family ${f.key} has no ${locale} name`);
+        }
+      }
+      const ids = buildItemIds(b);
+      const known = resolveBuildItems(ids, items, "zh-TW");
+      const unknown = ids.filter((id) => !known[id]);
+      if (unknown.length) failures.push(`${champ.slug}: items not in the catalog ${unknown.join(",")}`);
+    }
+    expect(failures).toEqual([]);
   });
 });

@@ -57,6 +57,7 @@ export function CmdKSearch() {
         augs: (augData.augments as (Aug & { availability?: { status?: string } })[]).filter(isConfirmedLive),
         notes: buildPatchNoteSearchItems(patchData as PatchNotesData | null, locale, {
           patchLabel: (patch) => tPatch("patchLabel", { patch }),
+          sectionLabel: (id) => (tPatch.has(`sections.${id}`) ? tPatch(`sections.${id}` as "sections.augments") : undefined),
         }),
       });
     }).catch(() => setFailed(true));

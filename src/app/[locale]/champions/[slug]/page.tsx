@@ -15,7 +15,8 @@ import { analyzeInteractions, type MechanicalInteraction, type AugmentMechanic }
 import { localizedDescription, localizedName } from "@/lib/i18n/localized-name";
 import { buildComboTierLookup, resolveChampionCombos } from "@/lib/data/combo-lookup";
 import { readChampionsFile } from "@/lib/data/read-public-file";
-import { routing, type Locale } from "@/i18n/routing";
+import type { Locale } from "@/i18n/routing";
+import { PRERENDERED_LOCALES } from "@/i18n/locales";
 import { ChampionMatrixClient } from "@/components/champions/ChampionMatrixClient";
 import { ChampionAbilities } from "@/components/champions/ChampionAbilities";
 import { ChampionScaling } from "@/components/champions/ChampionScaling";
@@ -68,17 +69,23 @@ type PillLabels = {
 
 type MechanicLabels = Record<AugmentMechanic, string>;
 
+const ROLE_TAGS = ["assassin", "fighter", "mage", "marksman", "support", "tank"] as const;
+type RoleTag = (typeof ROLE_TAGS)[number];
+const isRoleTag = (tag: string): tag is RoleTag => (ROLE_TAGS as readonly string[]).includes(tag);
+
 const KIT_TAG_KEYS = new Set(["attack", "ability", "cc", "crit", "dot", "haste", "heal_shield", "movement", "on_hit", "tank", "mana"]);
 
 // ─── Static params for all current-patch champions ───────────────────────────
 
-export const dynamicParams = false;
+// Languages outside PRERENDERED_LOCALES render on first visit; unknown
+// params still 404 through the page's own notFound().
+export const dynamicParams = true;
 
 
 export async function generateStaticParams() {
   const { champions } = await readChampionsFile<{ champions: ChampionData[] }>();
 
-  return routing.locales.flatMap((locale) =>
+  return PRERENDERED_LOCALES.flatMap((locale) =>
     champions.map((c) => ({ locale, slug: c.slug }))
   );
 }
@@ -124,6 +131,7 @@ export default async function ChampionPage({
   setRequestLocale(locale);
   const t = await getTranslations("champion");
   const tb = await getTranslations("bc");
+  const tFilters = await getTranslations("tierList.filters");
   const tm = await getTranslations("membership");
   const tg = await getTranslations("grades");
   const rarityLabels: Record<string, string> = { prismatic: t("prismatic"), gold: t("gold"), silver: t("silver") };
@@ -499,10 +507,12 @@ export default async function ChampionPage({
     championsUrl: localizedUrl("/champions", locale as Locale),
     championsLabel: t("indexTitle"),
     name: champName,
+    description: t("metaDetailDescription", { name: champName, patch }),
     patch,
-    tagLabels: champ.tags,
-    classLabels: champ.classes,
-    kitTagLabels: champ.kit_tags,
+    tagLabels: champ.tags.map((tag) => (isRoleTag(tag) ? tFilters(tag) : tag)),
+    // Classes exist only in English (the scraper's labels), so other locales omit them.
+    classLabels: locale === "en" ? champ.classes : undefined,
+    kitTagLabels: champ.kit_tags?.map(kitLabel),
   });
 
   return (

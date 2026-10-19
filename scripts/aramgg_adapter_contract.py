@@ -264,6 +264,8 @@ class NormalizedChampion:
     # (name, value) in PROFILE_UNITS names and units
     profile: tuple[tuple[str, float], ...] = ()
     high: NormalizedBracket | None = None
+    # item builds, already in feed shape (aramkit_normalize._builds), when the provider publishes them
+    builds: dict | None = None
 
 
 @dataclass(frozen=True)

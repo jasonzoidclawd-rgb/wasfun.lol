@@ -19,6 +19,7 @@ from aramgg_adapter_contract import BatchValidationError, NormalizedAugmentStage
 from aramgg_client import TransportError
 from aramkit_client import AccessDenied, AramkitHttpClient
 from aramkit_contract import ARAMKIT_CONTRACT, DATA_HOST
+from aramkit_item_sections import item_sections
 from aramkit_normalize import AramkitNormalizer, data_paths_from_page, load_catalog, newest_data_path, release
 from augment_stats_identity import load_identity_context
 
@@ -74,7 +75,45 @@ def champion_detail(cid: str, i: int) -> dict:
     stats = {"sampleCount": 40_000 + i, "winRate": 0.5, "pickRate": 0.05, "kda": 2.8, "damageToChampions": 42934,
              "damageShare": 0.2096, "gameDuration": 1044, "aFieldWeDoNotKnow": 7}
     return {"champion": {"id": int(cid), "rank": i + 1, "tier": "A", "stats": stats}, "summoners": [], "skills": [],
-            "augments": {"all": rows, "stages": stages}, "augmentCombinations": [], "items": [], "builds": []}
+            "augments": {"all": rows, "stages": stages}, "augmentCombinations": [],
+            "items": item_slots(i), "builds": item_builds(i)}
+
+
+def _r(games: int, pick: float, win: float) -> dict:
+    return {"sampleCount": games, "pickRate": pick, "winRate": win}
+
+
+def item_builds(i: int) -> dict:
+    """The real layout (Nocturne 16.20, read 2026-10-17): families → profiles (core set) → routes
+    (buy order) with starters, boots (id 0 = no boots) and later items. Numbers differ per champion."""
+    core = [126697, 6696, (6676, 3031, 6699)[i % 3]]  # real item ids, so the catalog names them
+    route = {"rank": 1, "purchaseOrder": [{"id": x} for x in core], **_r(7000 + i, 0.40, 0.4912),
+             "starters": [{"rank": 1, "items": [{"id": 1036}, {"id": 3134}], **_r(2800, 0.38, 0.4985)},
+                          {"rank": 2, "items": [{"id": 1036}, {"id": 3133}], **_r(1800, 0.25, 0.4961)}],
+             "boots": [{"rank": 1, "item": {"id": 3008}, "kind": "boots", **_r(660, 0.09, 0.5056)},
+                       {"rank": 2, "item": {"id": 0}, "kind": "boots", **_r(5000, 0.69, 0.492)}],
+             "laterItems": [{"rank": r, "item": {"id": x}, "kind": "later", **_r(300 + 10 * r, 0.05, 0.53)}
+                            for r, x in enumerate([3142, 2517, 6699, 6333, 3036, 3031, 3814], start=1)]}
+    small = {**route, "rank": 2, "purchaseOrder": [{"id": x} for x in reversed(core)], **_r(1500, 0.08, 0.4903)}
+    third = {**route, "rank": 3, **_r(900, 0.05, 0.47)}
+    profile = {"rank": 1, "itemSet": [{"id": x, "augmentSpecific": []} for x in core], **_r(18000 + i, 0.4465, 0.485),
+               "routeCoverageRate": 0.947, "routes": [small, route, third]}
+    crit = {"rank": 1, "itemSet": [{"id": 6676}, {"id": 6696}, {"id": 3036}], **_r(7000, 0.14, 0.5083),
+            "routeCoverageRate": 0.91, "routes": [route]}
+    families = [{"key": "crit", "rank": 1, **_r(5000, 0.0775, 0.4825), "profiles": [crit]},
+                {"key": "lethality", "rank": 2, **_r(40000 + i, 0.6372, 0.4831), "profiles": [profile]}]
+    return {"filtered": {"sampleCount": 64000, "pickRate": 0.6768, "archetypes": families},
+            "unfiltered": {"sampleCount": 64000, "pickRate": 0.6768, "archetypes": families}}
+
+
+def item_slots(i: int) -> dict:
+    slots = {str(s): [{"rank": r, "id": 3000 + 10 * s + r, **_r(100 * (12 - r) + i, 0.01 * (12 - r), 0.48 + r / 200)}
+                      for r in range(1, 11)] for s in range(1, 7)}
+    every = [{"rank": 1, "id": 3031, **_r(9000 + i, 0.15, 0.51)},  # Infinity Edge
+             {"rank": 2, "id": 3006, **_r(4000 + i, 0.07, 0.50)},  # Berserker's Greaves (boots)
+             {"rank": 3, "id": 3047, **_r(2500, 0.04, 0.49)}]  # Plated Steelcaps (boots)
+    variant = {"sampleCount": 60000, "pickRate": 0.71, "all": every, "slots": slots}
+    return {"filtered": variant, "unfiltered": variant}
 
 
 def quarter(doc):
@@ -218,6 +257,43 @@ class Normalize(unittest.TestCase):
         self.assertTrue(all(g.source_rank and g.source_tier for g in batch.global_augments))
         validate_normalized_batch(batch, ARAMKIT_CONTRACT, now=NOW)
 
+    def test_item_builds_keep_families_cores_routes_and_slots(self):
+        batch, report = self.batch()
+        builds = batch.champions[0].builds
+        self.assertEqual(builds["variant"], "filtered")
+        self.assertEqual([f["key"] for f in builds["families"]], ["lethality", "crit"])  # most games first
+        lethality = builds["families"][0]
+        self.assertEqual((lethality["pickRate"], lethality["winRate"]), (63.72, 48.31))
+        core = lethality["cores"][0]
+        self.assertEqual(core["items"], ["126697", "6696", "6676"])
+        self.assertEqual((core["share"], core["routeCoverage"]), (44.65, 94.7))
+        # at most two buy orders, most played first
+        self.assertEqual([r["games"] for r in core["routes"]], [7000, 1500])
+        route = core["routes"][0]
+        self.assertEqual(route["order"], ["126697", "6696", "6676"])
+        self.assertEqual([b["item"] for b in route["boots"]], ["3008", "0"])  # "0" is no boots
+        self.assertEqual(route["starters"][0], {"items": ["1036", "3134"], "games": 2800, "share": 38.0, "winRate": 49.85})
+        self.assertEqual(len(route["later"]), 6)
+        self.assertEqual(sorted(builds["slots"]), [str(s) for s in range(1, 7)])
+        slot = builds["slots"]["1"]
+        self.assertEqual(len(slot), 8)
+        self.assertEqual([r["games"] for r in slot], sorted((r["games"] for r in slot), reverse=True))
+        self.assertEqual([r["item"] for r in builds["items"]], ["3031", "3006", "3047"])
+        self.assertEqual((report["buildsMissing"], report["buildsNotRecognised"]), ([], []))
+        self.assertNotEqual(batch.champions[0].builds, batch.champions[1].builds)
+
+    def test_unreadable_builds_are_reported_and_left_out(self):
+        def break_one(glob, index, details):
+            cid = next(iter(details))
+            details[cid]["all"]["builds"]["filtered"]["archetypes"][1]["profiles"][0]["winRate"] = "high"
+            return cid
+        batch, report = self.batch(break_one)
+        broken = batch.champions[0]
+        self.assertIsNone(broken.builds)
+        self.assertEqual(report["buildsNotRecognised"][0][0], broken.source_champion_id)
+        self.assertTrue(all(c.builds for c in batch.champions[1:]))
+        validate_normalized_batch(batch, ARAMKIT_CONTRACT, now=NOW)
+
     def test_missing_high_bracket_is_reported_not_fatal(self):
         def drop_high(glob, index, details):
             index["high"] = None
@@ -341,9 +417,36 @@ class Lane(unittest.TestCase):
         self.assertEqual(build["profileUnits"]["damageShare"], "percent")
         self.assertEqual(champ["high"]["games"], champ["games"] // 4)
         self.assertIn("sourceRank", champ)
+        self.assertEqual(champ["builds"]["families"][0]["cores"][0]["routes"][0]["boots"][1]["item"], "0")
+        self.assertIn("champions.*.builds", build["fieldProvenance"])
+        # the builds also fill the Pick screen's item sections, from ARAMKit's own numbers
+        self.assertNotIn("itemIdsNotInCatalog", build)
+        self.assertIn("aramkit_item_sections", build["fieldProvenance"]["champions.*.items"])
+        for champ in build["champions"].values():
+            items, games = champ["items"], champ["games"]
+            self.assertEqual(sorted(items), ["boots", "core", "starting"])
+            self.assertEqual([[i["name"] for i in r["items"]] for r in items["boots"]],
+                             [["Berserker's Greaves"], ["Plated Steelcaps"]])
+            for row in (r for rows in items.values() for r in rows):
+                self.assertEqual(row["pickRate"], round(row["games"] * 100 / games, 2))
+        first = next(iter(build["champions"].values()))["items"]
+        # one buy order in two families is one row; the two games sets are disjoint
+        self.assertEqual([(r["games"], r["items"][0]["sourceSlug"]) for r in first["core"]], [(14000, "hubris"), (1500, "the_collector")])
+        self.assertEqual(first["starting"][0]["games"], 2800 * 3)
         self.assertTrue(all("sourceRank" in r and "sourceTier" in r for r in stats["rows"]))
         self.assertTrue(all(r["identity"] == "key" for r in stats["rows"]))
         self.assertEqual(lane.validate_stats_feeds.validate(self.dir).errors, [])
+
+    def test_validator_rejects_a_broken_build_row(self):
+        self.refresh(FakeSite())
+        path = self.dir / "champion-build-feed.json"
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        core = next(iter(doc["champions"].values()))["builds"]["families"][0]["cores"][0]
+        core["winRate"], core["routes"][0]["later"][0]["item"] = 140.0, ""
+        path.write_text(json.dumps(doc), encoding="utf-8")
+        errors = lane.validate_stats_feeds.validate(self.dir).errors
+        self.assertTrue(any("core: rate 140.0" in e for e in errors), errors)
+        self.assertTrue(any("later: items" in e for e in errors), errors)
 
     def test_unchanged_release_reads_only_the_page(self):
         self.refresh(FakeSite())
@@ -380,6 +483,25 @@ class Lane(unittest.TestCase):
     def test_lane_is_off_unless_switched_on(self):
         self.assertFalse(fetch_aramkit_stats.lane_enabled())
         self.assertTrue(fetch_aramkit_stats.lane_enabled(True))
+
+
+class ItemSections(unittest.TestCase):
+    CATALOG = {"1": {"name": "Long Sword", "boots": False}, "2": {"name": "Ionian Boots of Lucidity", "boots": True}}
+
+    def test_an_unknown_item_leaves_its_rows_out_and_is_reported(self):
+        route = {"order": ["1", "9"], "games": 50, "winRate": 50.0, "starters": [{"items": ["1"], "games": 40, "winRate": 55.0}]}
+        builds = {"families": [{"cores": [{"routes": [route]}]}],
+                  "items": [{"item": "2", "games": 30, "winRate": 60.0}, {"item": "0", "games": 9, "winRate": 1.0}]}
+        unknown: set[str] = set()
+        out = item_sections(builds, 200, self.CATALOG, unknown)
+        self.assertEqual(unknown, {"9"})
+        self.assertNotIn("core", out)
+        self.assertEqual(out["starting"], [{"items": [{"sourceSlug": "long_sword", "name": "Long Sword"}],
+                                            "pickRate": 20.0, "winRate": 55.0, "games": 40}])
+        self.assertEqual([r["items"][0]["sourceSlug"] for r in out["boots"]], ["ionian_boots_of_lucidity"])
+
+    def test_no_champion_games_means_no_sections(self):
+        self.assertEqual(item_sections({"families": []}, None, self.CATALOG, set()), {})
 
 
 if __name__ == "__main__":
