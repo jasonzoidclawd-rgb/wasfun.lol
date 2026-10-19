@@ -1,5 +1,3 @@
-#![allow(unexpected_cfgs)] // objc 0.2 macros emit cfg(cargo-clippy) on current rustc.
-
 use image::GenericImageView;
 use serde::{Deserialize, Serialize};
 use std::sync::Arc;
@@ -16,10 +14,6 @@ mod sanitize;
 pub mod settings;
 mod tray;
 mod upload_queue;
-
-#[cfg(target_os = "macos")]
-#[macro_use]
-extern crate objc;
 
 // ─── Types ──────────────────────────────────────────────────────────────────
 
@@ -223,82 +217,11 @@ fn monitor_snapshots() -> Result<Vec<MonitorSnapshot>, String> {
     Ok(snapshots)
 }
 
-/// Windows: the in-game window by class and title. The lobby client is not a
-/// match, and no process is opened.
-#[cfg(target_os = "windows")]
+/// The in-game window from top-level window queries (Windows: class and title;
+/// macOS: the window list). The lobby client never matches and no process is
+/// opened.
 fn find_league_window() -> Option<calibration::Rect> {
     game_window::find().map(|game| game.rect)
-}
-
-#[cfg(not(target_os = "windows"))]
-fn find_league_window() -> Option<calibration::Rect> {
-    let windows = xcap::Window::all().ok()?;
-    let mut candidates: Vec<(u64, calibration::Rect)> = Vec::new();
-
-    for window in windows {
-        if window.is_minimized().unwrap_or(false) {
-            continue;
-        }
-
-        let title = window.title().unwrap_or_default();
-        if !looks_like_league_window(&window_owner_name(&window), &title) {
-            continue;
-        }
-
-        let (Ok(x), Ok(y), Ok(width), Ok(height)) = (
-            window.x(),
-            window.y(),
-            window.width(),
-            window.height(),
-        ) else {
-            continue;
-        };
-        let rect = calibration::Rect {
-            x,
-            y,
-            width,
-            height,
-        };
-
-        if rect.width < 640 || rect.height < 480 {
-            continue;
-        }
-
-        let area = rect.width as u64 * rect.height as u64;
-        let focus_bonus = if window.is_focused().unwrap_or(false) {
-            area / 2
-        } else {
-            0
-        };
-        candidates.push((area + focus_bonus, rect));
-    }
-
-    candidates
-        .into_iter()
-        .max_by_key(|(score, _)| *score)
-        .map(|(_, rect)| rect)
-}
-
-/// The owning app's name, where it costs nothing: macOS reads it from the
-/// window list. xcap names a Windows window's app by opening its process, the
-/// game's included, so Windows matches on the title alone.
-#[cfg(target_os = "macos")]
-fn window_owner_name(window: &xcap::Window) -> String {
-    window.app_name().unwrap_or_default()
-}
-
-#[cfg(all(not(target_os = "macos"), not(target_os = "windows")))]
-fn window_owner_name(_window: &xcap::Window) -> String {
-    String::new()
-}
-
-#[cfg(not(target_os = "windows"))]
-fn looks_like_league_window(app_name: &str, title: &str) -> bool {
-    let haystack = format!("{} {}", app_name, title)
-        .to_lowercase()
-        .replace(' ', "");
-
-    haystack.contains("leagueoflegends") || haystack.contains("leagueclient")
 }
 
 fn selected_monitor_index(
@@ -338,25 +261,22 @@ fn capture_card_name_crops() -> Result<Vec<(usize, image::DynamicImage)>, String
 
     for (i, region) in calibration::CARD_NAME_REGIONS.iter().enumerate() {
         let rect = calibration::physical_rect_for_region(region, &calibration.viewport);
-        let px = rect.x - monitor.info.x;
-        let py = rect.y - monitor.info.y;
-
-        if px < 0 || py < 0 {
+        let Some(crop) = calibration::rect_in_capture(
+            &rect,
+            &monitor.info,
+            screenshot.width(),
+            screenshot.height(),
+        ) else {
             continue;
-        }
-
-        let px = px as u32;
-        let py = py as u32;
-        let pw = rect.width;
-        let ph = rect.height;
-
-        if px + pw > screenshot.width() || py + ph > screenshot.height() {
-            continue;
-        }
+        };
 
         crops.push((
             i,
-            image::DynamicImage::ImageRgba8(screenshot.view(px, py, pw, ph).to_image()),
+            image::DynamicImage::ImageRgba8(
+                screenshot
+                    .view(crop.x as u32, crop.y as u32, crop.width, crop.height)
+                    .to_image(),
+            ),
         ));
     }
 
@@ -469,36 +389,30 @@ fn get_display_mode() -> display_mode::DisplayMode {
     display_mode::read_display_mode(&lcu::league_install_directories())
 }
 
-/// Returns true if League of Legends is the frontmost application
+/// Returns true if the League game window is in front.
 #[tauri::command]
 fn is_league_foreground() -> bool {
-    #[cfg(target_os = "macos")]
-    unsafe {
-        use std::ffi::CStr;
-        let workspace: cocoa::base::id =
-            objc::msg_send![objc::class!(NSWorkspace), sharedWorkspace];
-        let frontmost: cocoa::base::id = objc::msg_send![workspace, frontmostApplication];
-        if frontmost.is_null() {
-            return false;
-        }
-        let bundle_id: cocoa::base::id = objc::msg_send![frontmost, bundleIdentifier];
-        if bundle_id.is_null() {
-            return false;
-        }
-        let ptr = cocoa::foundation::NSString::UTF8String(bundle_id);
-        if ptr.is_null() {
-            return false;
-        }
-        let s = CStr::from_ptr(ptr).to_str().unwrap_or("").to_lowercase();
-        s.replace(' ', "").contains("leagueoflegends")
-    }
-    #[cfg(target_os = "windows")]
+    #[cfg(any(target_os = "macos", target_os = "windows"))]
     {
         game_window::find().is_some_and(|game| game.foreground)
     }
-    #[cfg(all(not(target_os = "macos"), not(target_os = "windows")))]
+    #[cfg(not(any(target_os = "macos", target_os = "windows")))]
     {
         true
+    }
+}
+
+/// macOS: whether Screen Recording is allowed, without which nothing can be
+/// read. `None` where no such permission exists.
+#[tauri::command]
+fn get_capture_access() -> Option<bool> {
+    #[cfg(target_os = "macos")]
+    {
+        Some(game_window::has_capture_access())
+    }
+    #[cfg(not(target_os = "macos"))]
+    {
+        None
     }
 }
 
@@ -520,6 +434,7 @@ pub fn run() {
             detect_augment_names,
             probe_augment_api,
             is_league_foreground,
+            get_capture_access,
             get_display_mode,
             game_window::get_game_window_state,
             tray::set_tray_status,
@@ -553,65 +468,12 @@ pub fn run() {
             detection::start_detection_loop(app.handle().clone());
             game_window::start_follow_loop(app.handle().clone());
 
+            // macOS: no Dock icon or app menu, and ask once for the Screen
+            // Recording permission card reading needs.
             #[cfg(target_os = "macos")]
             {
-                use tauri::Manager;
-                let window = app.get_webview_window("overlay")
-                    .expect("overlay window not found");
-
-                let ns_win_ptr = window.ns_window().unwrap();
-
-                // Hide from Dock — make this a pure background overlay
-                unsafe {
-                    use cocoa::appkit::NSApplicationActivationPolicy;
-                    let app_ptr: cocoa::base::id = objc::msg_send![objc::class!(NSApplication), sharedApplication];
-                    let _: () = objc::msg_send![app_ptr, setActivationPolicy: NSApplicationActivationPolicy::NSApplicationActivationPolicyAccessory];
-                }
-
-                // Initial setup — overlay covering full screen
-                unsafe {
-                    use cocoa::appkit::{NSWindow, NSWindowCollectionBehavior};
-                    let ns_win = ns_win_ptr as cocoa::base::id;
-
-                    // Cover the full screen without native fullscreen
-                    let main_screen: cocoa::base::id = msg_send![objc::class!(NSScreen), mainScreen];
-                    let frame: cocoa::foundation::NSRect = msg_send![main_screen, frame];
-                    ns_win.setFrame_display_(frame, cocoa::base::YES);
-
-                    // 2147483639 = INT32_MAX - 8; 10 above League fullscreen level (2147483629)
-                    // Required for true macOS fullscreen — borderless windowed only needs 1500
-                    ns_win.setLevel_(2147483639);
-                    ns_win.setCollectionBehavior_(
-                        NSWindowCollectionBehavior::NSWindowCollectionBehaviorCanJoinAllSpaces
-                            | NSWindowCollectionBehavior::NSWindowCollectionBehaviorStationary
-                            | NSWindowCollectionBehavior::NSWindowCollectionBehaviorFullScreenAuxiliary
-                            | NSWindowCollectionBehavior::NSWindowCollectionBehaviorIgnoresCycle,
-                    );
-                    ns_win.setIgnoresMouseEvents_(cocoa::base::YES);
-                    ns_win.setHidesOnDeactivate_(cocoa::base::NO);
-                }
-
-                // Re-assert level every 5s — game windows can temporarily jump above us
-                // during mode switches. Fetches ns_window fresh on main thread each time
-                // to avoid retaining a stale raw pointer across the thread boundary.
-                let win = app.get_webview_window("overlay").unwrap();
-                std::thread::spawn(move || {
-                    loop {
-                        std::thread::sleep(std::time::Duration::from_secs(5));
-                        let win_ref = win.clone();
-                        let _ = win.run_on_main_thread(move || {
-                            if let Ok(ptr) = win_ref.ns_window() {
-                                unsafe {
-                                    use cocoa::appkit::NSWindow;
-                                    let ns_win = ptr as cocoa::base::id;
-                                    ns_win.setLevel_(2147483639);
-                                    let _: () = objc::msg_send![ns_win, orderFrontRegardless];
-                                }
-                            }
-                        });
-                    }
-                });
-
+                app.set_activation_policy(tauri::ActivationPolicy::Accessory);
+                game_window::request_capture_access();
             }
 
             Ok(())

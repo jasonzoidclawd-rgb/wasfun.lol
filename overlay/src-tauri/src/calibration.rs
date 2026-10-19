@@ -153,6 +153,39 @@ pub fn physical_to_logical_rect(rect: &Rect, scale_factor: f64) -> Rect {
     }
 }
 
+/// Where a screen rect lies inside a capture of `monitor`, in capture pixels.
+/// Screen coordinates are points on macOS while a Retina capture is in pixels,
+/// so the capture's own size sets the scale (1 on Windows). `None` when the
+/// rect does not fit inside the capture.
+pub fn rect_in_capture(
+    rect: &Rect,
+    monitor: &MonitorInfo,
+    capture_width: u32,
+    capture_height: u32,
+) -> Option<Rect> {
+    if monitor.width == 0 || monitor.height == 0 {
+        return None;
+    }
+    let scale_x = capture_width as f64 / monitor.width as f64;
+    let scale_y = capture_height as f64 / monitor.height as f64;
+
+    let x = ((rect.x - monitor.x) as f64 * scale_x).round() as i64;
+    let y = ((rect.y - monitor.y) as f64 * scale_y).round() as i64;
+    let width = (rect.width as f64 * scale_x).round() as i64;
+    let height = (rect.height as f64 * scale_y).round() as i64;
+
+    let fits = x >= 0
+        && y >= 0
+        && x + width <= capture_width as i64
+        && y + height <= capture_height as i64;
+    fits.then_some(Rect {
+        x: x as i32,
+        y: y as i32,
+        width: width as u32,
+        height: height as u32,
+    })
+}
+
 pub fn overlap_area(left: &Rect, right: &MonitorInfo) -> u64 {
     let x1 = left.x.max(right.x);
     let y1 = left.y.max(right.y);

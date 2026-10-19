@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { diagnosticLines, statusLine, type StatusInput } from "./status";
+import { diagnosticLines, platformOf, statusLine, type StatusInput } from "./status";
 import type { GameDetection } from "./types";
 
 const detection = (overrides: Partial<GameDetection> = {}): GameDetection => ({
@@ -12,6 +12,8 @@ const detection = (overrides: Partial<GameDetection> = {}): GameDetection => ({
 });
 
 const base: StatusInput = {
+  platform: "windows",
+  captureAllowed: null,
   detection: detection(),
   windowState: { found: true, foreground: true },
   inFront: true,
@@ -20,6 +22,18 @@ const base: StatusInput = {
   dataError: null,
   update: "idle",
 };
+
+describe("platformOf", () => {
+  it("reads WebView2 and WKWebView user agents", () => {
+    expect(
+      platformOf("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Edg/129.0"),
+    ).toBe("windows");
+    expect(platformOf("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15")).toBe(
+      "macos",
+    );
+    expect(platformOf("Mozilla/5.0 (X11; Linux x86_64)")).toBe("other");
+  });
+});
 
 describe("statusLine", () => {
   it("says the overlay is reading during a Mayhem game", () => {
@@ -40,6 +54,20 @@ describe("statusLine", () => {
     expect(statusLine({ ...base, update: "installing" })).toBe("Installing an update…");
     expect(statusLine({ ...base, dataError: "x" })).toBe("Overlay data failed to load");
     expect(statusLine({ ...base, ocrReady: false })).toContain("OCR language pack");
+  });
+
+  it("asks for Screen Recording on a Mac that has not allowed it", () => {
+    const mac = { ...base, platform: "macos" as const };
+    expect(statusLine({ ...mac, captureAllowed: false })).toContain("Allow Screen Recording");
+    expect(statusLine({ ...mac, captureAllowed: true })).toBe("Mayhem game · reading the augment screen");
+  });
+
+  it("names the Mac's own OCR blocker and never asks it to leave Fullscreen", () => {
+    const mac = { ...base, platform: "macos" as const, captureAllowed: true };
+    expect(statusLine({ ...mac, ocrReady: false })).toContain("macOS 10.15");
+    expect(statusLine({ ...mac, displayMode: "fullscreen" })).toBe(
+      "Mayhem game · reading the augment screen",
+    );
   });
 
   it("does not claim a blocker while the OCR check is still running", () => {

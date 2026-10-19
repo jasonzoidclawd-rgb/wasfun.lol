@@ -5,11 +5,18 @@ Desktop companion overlay for ARAM Mayhem. Vite frontend + Tauri (Rust) shell.
 ## What the app does
 
 A tray icon and one transparent, click-through window. The window sits exactly
-on the League game window (Borderless or Windowed; Exclusive Fullscreen cannot
-be drawn over), reads the three augment cards while an ARAM: Mayhem pick is due
-and puts a grade under each from the bundled model. The tray menu shows what
+on the League game window, reads the three augment cards while an ARAM: Mayhem
+pick is due and puts a grade under each from the bundled model. On Windows
+League must be in Borderless or Windowed (Exclusive Fullscreen cannot be drawn
+over); on macOS the overlay also sits above Fullscreen. The tray menu shows what
 the overlay is doing or what blocks it, can toggle an on-screen diagnostics
 panel, checks for updates and exits. There is no other window.
+
+On macOS (10.15 or later; a local build, no published installer) the app asks
+once for Screen Recording, which it needs to read window titles and the cards.
+macOS applies the permission after the app is reopened; until then the tray
+says so. The game window is found in the system window list by its title
+(`game_window/macos.rs`); nothing reads the game process.
 
 Member sign-in and the contribution collector are parked: their Rust modules
 still compile, but nothing calls them.

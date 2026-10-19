@@ -5,16 +5,24 @@
 //! exactly on the game's client area, and is hidden when the player leaves the
 //! game. No handle to the game process is opened and nothing is injected.
 //!
-//! League has to run in Borderless or Windowed mode: in exclusive fullscreen
-//! no ordinary window can be drawn over the game.
+//! On Windows League has to run in Borderless or Windowed mode: in exclusive
+//! fullscreen no ordinary window can be drawn over the game. On macOS the
+//! overlay sits above League's Fullscreen level too.
 
-#![cfg_attr(not(target_os = "windows"), allow(dead_code))]
+#![cfg_attr(not(any(target_os = "windows", target_os = "macos")), allow(dead_code))]
 
 use crate::calibration::Rect;
 use serde::Serialize;
 
+#[cfg(target_os = "macos")]
+mod macos;
 #[cfg(target_os = "windows")]
 mod win32;
+#[cfg(any(target_os = "macos", test))]
+mod window_list;
+
+#[cfg(target_os = "macos")]
+pub use macos::{has_capture_access, request_capture_access};
 
 /// Smallest game window worth covering; anything smaller is a transient state.
 const MIN_WIDTH: u32 = 640;
@@ -25,7 +33,8 @@ pub const GAME_WINDOW_EVENT: &str = "game-window";
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct GameWindow {
-    /// Client area in physical screen pixels.
+    /// Client area in the screen units the platform's window list uses:
+    /// physical pixels on Windows, points on macOS (as xcap's monitors are).
     pub rect: Rect,
     pub foreground: bool,
 }
@@ -70,7 +79,12 @@ pub fn find() -> Option<GameWindow> {
     win32::find_game_window()
 }
 
-#[cfg(not(target_os = "windows"))]
+#[cfg(target_os = "macos")]
+pub fn find() -> Option<GameWindow> {
+    macos::find_game_window()
+}
+
+#[cfg(not(any(target_os = "windows", target_os = "macos")))]
 pub fn find() -> Option<GameWindow> {
     None
 }
@@ -79,26 +93,39 @@ pub fn find() -> Option<GameWindow> {
 /// frontend falls back to asking whether League is in front.
 #[tauri::command]
 pub fn get_game_window_state() -> Option<GameWindowState> {
-    #[cfg(target_os = "windows")]
+    #[cfg(any(target_os = "windows", target_os = "macos"))]
     {
         Some(GameWindowState::of(find().as_ref()))
     }
-    #[cfg(not(target_os = "windows"))]
+    #[cfg(not(any(target_os = "windows", target_os = "macos")))]
     {
         None
     }
 }
 
-/// Windows only: follow the game window once a second.
-#[cfg(target_os = "windows")]
+/// Windows and macOS: follow the game window once a second.
+#[cfg(any(target_os = "windows", target_os = "macos"))]
 pub fn start_follow_loop(app: tauri::AppHandle) {
     std::thread::spawn(move || follow_loop(app));
 }
 
-#[cfg(not(target_os = "windows"))]
+#[cfg(not(any(target_os = "windows", target_os = "macos")))]
 pub fn start_follow_loop(_app: tauri::AppHandle) {}
 
 #[cfg(target_os = "windows")]
+fn place(window: &tauri::WebviewWindow, rect: &Rect) -> Result<(), String> {
+    window
+        .hwnd()
+        .map_err(|error| error.to_string())
+        .and_then(|hwnd| win32::place_overlay(hwnd.0 as isize, rect))
+}
+
+#[cfg(target_os = "macos")]
+fn place(window: &tauri::WebviewWindow, rect: &Rect) -> Result<(), String> {
+    macos::place_overlay(window, rect)
+}
+
+#[cfg(any(target_os = "windows", target_os = "macos"))]
 fn follow_loop(app: tauri::AppHandle) {
     use std::time::Duration;
     use tauri::{Emitter, Manager};
@@ -116,11 +143,7 @@ fn follow_loop(app: tauri::AppHandle) {
         if let Some(window) = app.get_webview_window("overlay") {
             match plan_overlay(game.as_ref()) {
                 OverlayPlan::Show(rect) => {
-                    let placed = window
-                        .hwnd()
-                        .map_err(|error| error.to_string())
-                        .and_then(|hwnd| win32::place_overlay(hwnd.0 as isize, &rect));
-                    if let Err(error) = placed {
+                    if let Err(error) = place(&window, &rect) {
                         eprintln!("{error}");
                     }
                 }

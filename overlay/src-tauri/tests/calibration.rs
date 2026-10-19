@@ -1,5 +1,6 @@
 use wasfun_overlay_lib::calibration::{
-    content_box, physical_card_rects, physical_to_logical_rect, select_viewport, MonitorInfo, Rect,
+    content_box, physical_card_rects, physical_to_logical_rect, rect_in_capture, select_viewport,
+    MonitorInfo, Rect,
 };
 
 fn monitor(width: u32, height: u32, scale_factor: f64) -> MonitorInfo {
@@ -104,4 +105,35 @@ fn ultrawide_cards_match_the_16_9_layout_shifted_to_the_centre() {
         assert_eq!(wide.x - normal.x, 320);
         assert_eq!((wide.y, wide.width, wide.height), (normal.y, normal.width, normal.height));
     }
+}
+
+#[test]
+fn crops_at_the_same_place_when_capture_and_screen_share_units() {
+    let monitor = MonitorInfo { x: 1920, y: 0, width: 1920, height: 1080, scale_factor: 1.0 };
+    let card = Rect { x: 1920 + 420, y: 375, width: 330, height: 90 };
+
+    assert_eq!(
+        rect_in_capture(&card, &monitor, 1920, 1080),
+        Some(Rect { x: 420, y: 375, width: 330, height: 90 })
+    );
+}
+
+#[test]
+fn scales_point_rects_into_a_retina_capture() {
+    // macOS reports the screen in points; the capture comes back in pixels.
+    let monitor = MonitorInfo { x: 0, y: 0, width: 1512, height: 982, scale_factor: 2.0 };
+    let card = Rect { x: 331, y: 341, width: 260, height: 82 };
+
+    assert_eq!(
+        rect_in_capture(&card, &monitor, 3024, 1964),
+        Some(Rect { x: 662, y: 682, width: 520, height: 164 })
+    );
+}
+
+#[test]
+fn skips_rects_outside_the_capture() {
+    let monitor = MonitorInfo { x: 0, y: 0, width: 1920, height: 1080, scale_factor: 1.0 };
+
+    assert_eq!(rect_in_capture(&Rect { x: -10, y: 0, width: 100, height: 50 }, &monitor, 1920, 1080), None);
+    assert_eq!(rect_in_capture(&Rect { x: 1900, y: 0, width: 100, height: 50 }, &monitor, 1920, 1080), None);
 }

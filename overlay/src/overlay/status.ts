@@ -12,7 +12,20 @@ import {
 
 export type UpdateState = "idle" | "installing";
 
+/** Desktop platform the overlay runs on; some blockers only exist on one. */
+export type Platform = "windows" | "macos" | "other";
+
+/** The platform from the webview's user agent (WebView2 or WKWebView). */
+export function platformOf(userAgent: string): Platform {
+  if (/Windows/i.test(userAgent)) return "windows";
+  if (/Macintosh|Mac OS X/i.test(userAgent)) return "macos";
+  return "other";
+}
+
 export interface StatusInput {
+  platform: Platform;
+  /** macOS Screen Recording; null where there is no such permission. */
+  captureAllowed: boolean | null;
   detection: GameDetection | null;
   windowState: GameWindowState | null;
   /** League is the window in front right now. */
@@ -28,15 +41,21 @@ export interface StatusInput {
 export function statusLine(input: StatusInput): string {
   if (input.update === "installing") return "Installing an update…";
   if (input.dataError) return "Overlay data failed to load";
+  if (input.captureAllowed === false) {
+    return "Allow Screen Recording for wasfun.lol in System Settings, then reopen it";
+  }
   if (input.ocrReady === false) {
-    return "Card reading unavailable: install a Windows OCR language pack";
+    return input.platform === "macos"
+      ? "Card reading unavailable: needs macOS 10.15 or later"
+      : "Card reading unavailable: install a Windows OCR language pack";
   }
 
   const { detection } = input;
   if (!detection?.client_found) return "League is not running";
 
   if (isMayhemInProgress(detection)) {
-    if (input.displayMode === "fullscreen") {
+    // On macOS the overlay sits above League's Fullscreen level.
+    if (input.displayMode === "fullscreen" && input.platform !== "macos") {
       return "Mayhem game · League is in Fullscreen, switch to Borderless to see grades";
     }
     return input.inFront
@@ -74,6 +93,9 @@ export function diagnosticLines(input: DiagnosticsInput): string[] {
     `overlay window ${physical} px (${viewport.width}x${viewport.height} css, ratio ${viewport.pixelRatio})`,
     `game window: ${windowState?.found ? "found" : "not found"}, in front ${yesNo(input.inFront)}`,
     `screen mode: ${input.displayMode ?? "unknown"}`,
+    ...(input.captureAllowed === null
+      ? []
+      : [`screen recording: ${input.captureAllowed ? "allowed" : "not allowed"}`]),
     `client: ${detection?.client_found ? "found" : "not found"}, phase ${
       detection?.phase ?? "unknown"
     }, queue ${detection?.queue_id ?? "none"}`,

@@ -18,7 +18,7 @@ import { LockOnFrame } from "./LockOnFrame";
 import { pendingThreshold, roundForThreshold } from "./offer";
 import { badgePositions } from "./placement";
 import { useSelfUpdate } from "./selfUpdate";
-import { diagnosticLines, statusLine } from "./status";
+import { diagnosticLines, platformOf, statusLine } from "./status";
 import {
   GAME_DETECTION_EVENT,
   GAME_WINDOW_EVENT,
@@ -42,7 +42,7 @@ import "./overlay.css";
 export default function Overlay() {
   const { data, error: dataError } = useOverlayData();
   const detection = useTauriEvent<GameDetection>(GAME_DETECTION_EVENT, "get_game_detection");
-  // Windows pushes this from the window-following loop; elsewhere it stays null.
+  // Windows and macOS push this from the window-following loop; elsewhere it stays null.
   const windowState = useTauriEvent<GameWindowState>(GAME_WINDOW_EVENT, "get_game_window_state");
   const showDiagnostics = useToggleOnEvent(TOGGLE_DIAGNOSTICS_EVENT);
   const viewport = useViewport();
@@ -59,6 +59,9 @@ export default function Overlay() {
     detection?.client_found === true,
   );
   const ocrChecked = useCommandOnce<boolean>("check_ocr");
+  const platform = useMemo(() => platformOf(navigator.userAgent), []);
+  // macOS only: Screen Recording, without which no card can be read.
+  const captureAllowed = usePolledCommand<boolean>("get_capture_access", 5000, platform === "macos");
 
   const mayhemLive = isMayhemInProgress(detection);
   const live = usePolledCommand<LivePlayerData>("get_live_player_data", 2000, mayhemLive);
@@ -90,7 +93,12 @@ export default function Overlay() {
   );
 
   const scanning =
-    ocrChecked !== false && mayhemLive && inFront && pending !== null && engine !== null;
+    ocrChecked !== false &&
+    captureAllowed !== false &&
+    mayhemLive &&
+    inFront &&
+    pending !== null &&
+    engine !== null;
   const scan = useAugmentScan({
     enabled: scanning,
     nameLookup: engine?.nameLookup ?? null,
@@ -123,6 +131,8 @@ export default function Overlay() {
   const update = useSelfUpdate(isPlaying(detection) || windowState?.found === true);
 
   const status = {
+    platform,
+    captureAllowed,
     detection,
     windowState,
     inFront,

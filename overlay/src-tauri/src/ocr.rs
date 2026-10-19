@@ -60,21 +60,18 @@ pub fn read_card_text(
 }
 
 #[cfg(target_os = "macos")]
-#[allow(deprecated)]
 mod backend {
     use super::GameLocale;
-    use cocoa::base::{id, nil, BOOL, NO, YES};
-    use cocoa::foundation::{NSArray, NSData, NSInteger, NSString, NSUInteger};
-    use objc::rc::autoreleasepool;
-    use objc::runtime::Class;
-    use std::ffi::CStr;
-
-    // Vision must be linked for its classes to be registered with the runtime.
-    #[link(name = "Vision", kind = "framework")]
-    extern "C" {}
+    use objc2::rc::autoreleasepool;
+    use objc2::runtime::AnyClass;
+    use objc2::AllocAnyThread;
+    use objc2_foundation::{NSArray, NSData, NSDictionary, NSString};
+    use objc2_vision::{
+        VNImageRequestHandler, VNRecognizeTextRequest, VNRequest, VNRequestTextRecognitionLevel,
+    };
 
     pub fn is_available() -> bool {
-        Class::get("VNRecognizeTextRequest").is_some()
+        AnyClass::get(c"VNRecognizeTextRequest").is_some()
     }
 
     fn recognition_languages(locale: Option<GameLocale>) -> Vec<&'static str> {
@@ -88,42 +85,9 @@ mod backend {
         }
     }
 
-    /// Build an autorelease-safe NSArray of NSStrings: the array retains each
-    /// element, so we drop our own +1 from init_str immediately after.
-    unsafe fn nsstring_array(values: &[&str]) -> id {
-        let strings: Vec<id> = values
-            .iter()
-            .map(|value| NSString::alloc(nil).init_str(value))
-            .collect();
-        let array = NSArray::arrayWithObjects(nil, &strings);
-        for string in strings {
-            let _: () = msg_send![string, release];
-        }
-        array
-    }
-
-    unsafe fn nsstring_to_string(string: id) -> String {
-        if string == nil {
-            return String::new();
-        }
-        let ptr = NSString::UTF8String(string);
-        if ptr.is_null() {
-            return String::new();
-        }
-        CStr::from_ptr(ptr).to_string_lossy().into_owned()
-    }
-
-    unsafe fn nserror_description(error: id) -> String {
-        if error == nil {
-            return "unknown Vision error".to_string();
-        }
-        let description: id = msg_send![error, localizedDescription];
-        let text = nsstring_to_string(description);
-        if text.is_empty() {
-            "unknown Vision error".to_string()
-        } else {
-            text
-        }
+    fn string_array(values: &[&str]) -> objc2::rc::Retained<NSArray<NSString>> {
+        let strings: Vec<_> = values.iter().map(|value| NSString::from_str(value)).collect();
+        NSArray::from_retained_slice(&strings)
     }
 
     pub fn recognize(
@@ -137,79 +101,38 @@ mod backend {
             .map_err(|e| format!("OCR failed: PNG encode: {}", e))?;
         let png = png.into_inner();
 
-        autoreleasepool(|| unsafe {
-            if !is_available() {
-                return Err(
-                    "OCR unavailable: Vision text recognition requires macOS 10.15+".to_string(),
-                );
-            }
+        if !is_available() {
+            return Err("OCR unavailable: Vision text recognition requires macOS 10.15+".to_string());
+        }
 
-            let data = NSData::dataWithBytes_length_(
-                nil,
-                png.as_ptr() as *const std::os::raw::c_void,
-                png.len() as u64,
-            );
-
-            let request: id = msg_send![class!(VNRecognizeTextRequest), new];
-            if request == nil {
-                return Err("OCR unavailable: Vision request init failed".to_string());
-            }
-            // 0 = VNRequestTextRecognitionLevelAccurate
-            let _: () = msg_send![request, setRecognitionLevel: 0 as NSInteger];
-            let _: () = msg_send![request, setUsesLanguageCorrection: YES];
-
-            let languages = nsstring_array(&recognition_languages(locale));
-            let _: () = msg_send![request, setRecognitionLanguages: languages];
-
+        autoreleasepool(|_| {
+            let request = VNRecognizeTextRequest::new();
+            request.setRecognitionLevel(VNRequestTextRecognitionLevel::Accurate);
+            request.setUsesLanguageCorrection(true);
+            request.setRecognitionLanguages(&string_array(&recognition_languages(locale)));
             if !known_names.is_empty() {
                 let words: Vec<&str> = known_names.iter().map(String::as_str).collect();
-                let words = nsstring_array(&words);
-                let _: () = msg_send![request, setCustomWords: words];
+                request.setCustomWords(&string_array(&words));
             }
 
-            let options: id = msg_send![class!(NSDictionary), dictionary];
-            let handler: id = msg_send![class!(VNImageRequestHandler), alloc];
-            let handler: id = msg_send![handler, initWithData: data options: options];
-            if handler == nil {
-                let _: () = msg_send![request, release];
-                return Err("OCR failed: Vision could not read image data".to_string());
-            }
+            let data = NSData::with_bytes(&png);
+            let options = NSDictionary::new();
+            let handler =
+                VNImageRequestHandler::initWithData_options(VNImageRequestHandler::alloc(), &data, &options);
 
-            let requests = NSArray::arrayWithObject(nil, request);
-            let mut error: id = nil;
-            let ok: BOOL = msg_send![handler, performRequests: requests error: &mut error];
+            let as_request: &VNRequest = &request;
+            let requests = NSArray::from_slice(&[as_request]);
+            handler
+                .performRequests_error(&requests)
+                .map_err(|error| format!("OCR failed: {}", error.localizedDescription()))?;
 
-            let result = if ok == NO {
-                Err(format!("OCR failed: {}", nserror_description(error)))
-            } else {
-                let results: id = msg_send![request, results];
-                let count: NSUInteger = if results == nil {
-                    0
-                } else {
-                    msg_send![results, count]
-                };
-                let mut out = String::new();
-                for index in 0..count {
-                    let observation: id = msg_send![results, objectAtIndex: index];
-                    let candidates: id = msg_send![observation, topCandidates: 1 as NSUInteger];
-                    let candidate_count: NSUInteger = if candidates == nil {
-                        0
-                    } else {
-                        msg_send![candidates, count]
-                    };
-                    if candidate_count == 0 {
-                        continue;
-                    }
-                    let candidate: id = msg_send![candidates, objectAtIndex: 0 as NSUInteger];
-                    let string: id = msg_send![candidate, string];
-                    out.push_str(&nsstring_to_string(string));
+            let mut out = String::new();
+            for observation in request.results().unwrap_or_default().iter() {
+                if let Some(candidate) = observation.topCandidates(1).firstObject() {
+                    out.push_str(&candidate.string().to_string());
                 }
-                Ok(out)
-            };
-
-            let _: () = msg_send![handler, release];
-            let _: () = msg_send![request, release];
-            result
+            }
+            Ok(out)
         })
     }
 }
