@@ -1,8 +1,16 @@
 import { describe, expect, test } from "vitest";
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import { routing } from "@/i18n/routing";
 
-const locales = ["en", "zh-TW", "zh-CN", "ja", "ko"] as const;
+const locales = routing.locales;
+
+// Latin tokens that read the same in every language: the brand, the game's
+// stat acronyms, and code placeholders. Anything else left in English is
+// untranslated.
+const UNTRANSLATED_ALLOWED_TOKENS = new Set([
+  "wasfun", "lol", "Riot", "ARAM", "KDA", "DPS", "DoT", "HOT", "VIP", "MAYHEM", "XXXX",
+]);
 
 const requiredKeys = [
   "nav.champions",
@@ -62,6 +70,14 @@ function flattenKeys(value: unknown, prefix = ""): string[] {
   );
 }
 
+function flattenEntries(value: unknown, prefix = ""): [string, unknown][] {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return [[prefix, value]];
+
+  return Object.entries(value as Record<string, unknown>).flatMap(([key, child]) =>
+    flattenEntries(child, prefix ? `${prefix}.${key}` : key),
+  );
+}
+
 function getByPath(messages: Record<string, unknown>, keyPath: string): unknown {
   return keyPath.split(".").reduce<unknown>((current, key) => {
     if (!current || typeof current !== "object") return undefined;
@@ -97,6 +113,24 @@ describe("i18n messages", () => {
       expect(formula, `${locale}:damageSim.stackingRuleFormula`).toEqual(expect.any(String));
       expect(formula, `${locale}:damageSim.stackingRuleFormula`).not.toBe("");
       expect(formula, `${locale}:damageSim.stackingRuleFormula`).not.toBe(label);
+    }
+  });
+
+  test("no locale leaves an English phrase untranslated", () => {
+    const english = new Map(flattenEntries(readMessages("en")));
+
+    for (const locale of locales) {
+      if (locale === "en") continue;
+      const untranslated = flattenEntries(readMessages(locale))
+        .filter(([key, value]) => typeof value === "string" && value === english.get(key))
+        .filter(([, value]) =>
+          (String(value).replace(/\{[^}]*\}/g, "").match(/[A-Za-z]{3,}/g) ?? []).some(
+            (token) => !UNTRANSLATED_ALLOWED_TOKENS.has(token),
+          ),
+        )
+        .map(([key]) => key);
+
+      expect(untranslated, locale).toEqual([]);
     }
   });
 });
