@@ -20,6 +20,8 @@ export interface LocaleMeta {
   patch: string;
   /** Patch-notes locales tried before English. */
   patchFallback: string[];
+  /** Built at deploy time; other languages render on first visit, then stay cached. */
+  prerender: boolean;
 }
 
 const BY_CODE = new Map<string, LocaleMeta>(
@@ -29,6 +31,13 @@ const BY_CODE = new Map<string, LocaleMeta>(
 export const LOCALE_META: Record<Locale, LocaleMeta> = Object.fromEntries(
   routing.locales.map((code) => [code, BY_CODE.get(code) as LocaleMeta]),
 ) as Record<Locale, LocaleMeta>;
+
+/**
+ * Languages whose pages are generated at build time. Building every page in
+ * all 13 languages (~19,000 pages) runs past Vercel's build limit, so the rest
+ * render on first request and are cached from then on (dynamicParams = true).
+ */
+export const PRERENDERED_LOCALES: Locale[] = routing.locales.filter((code) => LOCALE_META[code].prerender);
 
 export function localeMeta(locale: string): LocaleMeta | undefined {
   return BY_CODE.get(locale);
