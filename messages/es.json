@@ -1307,8 +1307,8 @@
     "pandoraForGame": "según lo que tienes",
     "pandoraForGameLabel": "Letra {letter} según lo que tienes",
     "pandoraDepends": "Su valor depende de lo que tengas.",
-    "headliner": "Cabeza de cartel",
-    "headlinerPrompt": "¿Qué banda encabeza esta partida? Tócala para ver su regla.",
+    "headliner": "Artista Principal",
+    "headlinerPrompt": "¿Qué banda es el Artista Principal de esta partida? Tócala para ver su regla.",
     "headlinerNoEffect": "Las notas de aquí aún no cambian según la banda.",
     "headlinerAll": "Todas las bandas"
   },
@@ -1453,7 +1453,7 @@
     "advisorTitle": "Asesor",
     "advisorBody": "Evalúa los tres aumentos que te ofrecen, para tu campeón y tu ronda. Solo miembros.",
     "open": "Abrir →",
-    "headlinersTitle": "Cabezas de cartel",
+    "headlinersTitle": "Artistas principales",
     "headlinersBody": "Cada banda de Mayhem y la regla que añade a la partida."
   },
   "bc": {
@@ -1791,9 +1791,9 @@
     "mostBuilt": "Más construido"
   },
   "headliners": {
-    "metaTitle": "Cabezas de cartel de Mayhem: cada banda y su regla",
-    "metaDescription": "Cada cabeza de cartel de ARAM Mayhem y la regla que añade a la partida, con las palabras de Riot.",
-    "title": "Cabezas de cartel",
+    "metaTitle": "Artistas principales de Mayhem: cada banda y su regla",
+    "metaDescription": "Cada Artista Principal de ARAM Mayhem y la regla que añade a la partida, con las palabras de Riot.",
+    "title": "Artistas principales",
     "previewNote": "Del cliente del PBE, antes del lanzamiento. Riot aún puede cambiarlo.",
     "liveNote": "Del cliente del juego en vivo.",
     "statsNote": "Todas las notas y tasas de victoria de este sitio promedian partidas de todas las bandas. Nadie publica cifras por banda todavía, así que una banda nunca cambia una clasificación aquí.",

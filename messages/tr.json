@@ -1307,8 +1307,8 @@
     "pandoraForGame": "elindekilere göre",
     "pandoraForGameLabel": "Elindekilere göre {letter} notu",
     "pandoraDepends": "Değeri elindekilere bağlı.",
-    "headliner": "Baş grup",
-    "headlinerPrompt": "Bu maçta sahnede hangi grup var? Kuralını görmek için dokun.",
+    "headliner": "Assolist",
+    "headlinerPrompt": "Bu maçın assolisti hangi grup? Kuralını görmek için dokun.",
     "headlinerNoEffect": "Buradaki notlar henüz gruba göre değişmiyor.",
     "headlinerAll": "Tüm gruplar"
   },
@@ -1453,7 +1453,7 @@
     "advisorTitle": "Danışman",
     "advisorBody": "Sana sunulan üç güçlendirmeyi şampiyonuna ve turuna göre puanla. Yalnızca üyeler.",
     "open": "Aç →",
-    "headlinersTitle": "Baş gruplar",
+    "headlinersTitle": "Assolistler",
     "headlinersBody": "Mayhem'deki her grup ve maça eklediği kural."
   },
   "bc": {
@@ -1791,9 +1791,9 @@
     "mostBuilt": "En çok yapılan"
   },
   "headliners": {
-    "metaTitle": "Mayhem baş grupları: her grup ve kuralı",
-    "metaDescription": "ARAM Mayhem'deki her baş grup ve maça eklediği kural, Riot'un kendi sözleriyle.",
-    "title": "Baş gruplar",
+    "metaTitle": "Mayhem assolistleri: her grup ve kuralı",
+    "metaDescription": "ARAM Mayhem'deki her assolist ve maça eklediği kural, Riot'un kendi sözleriyle.",
+    "title": "Assolistler",
     "previewNote": "Çıkıştan önce PBE istemcisinden. Riot hâlâ değiştirebilir.",
     "liveNote": "Canlı oyun istemcisinden.",
     "statsNote": "Bu sitedeki her not ve kazanma oranı tüm grupların maçlarının ortalamasıdır. Henüz kimse grup başına veri yayımlamıyor, bu yüzden bir grup burada hiçbir sıralamayı değiştirmez.",

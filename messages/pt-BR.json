@@ -1307,8 +1307,8 @@
     "pandoraForGame": "para o que você tem",
     "pandoraForGameLabel": "Nota {letter} para o que você tem",
     "pandoraDepends": "O valor dele depende do que você tem.",
-    "headliner": "Atração principal",
-    "headlinerPrompt": "Qual banda é a atração principal desta partida? Toque nela para ver a regra.",
+    "headliner": "Headliner",
+    "headlinerPrompt": "Qual banda é o Headliner desta partida? Toque nela para ver a regra.",
     "headlinerNoEffect": "As notas aqui ainda não mudam por banda.",
     "headlinerAll": "Todas as bandas"
   },
@@ -1453,7 +1453,7 @@
     "advisorTitle": "Conselheiro",
     "advisorBody": "Avalie os três Aumentos oferecidos a você, para o seu campeão e a sua rodada. Só para assinantes.",
     "open": "Abrir →",
-    "headlinersTitle": "Atrações principais",
+    "headlinersTitle": "Headliners",
     "headlinersBody": "Cada banda do Mayhem e a regra que ela adiciona à partida."
   },
   "bc": {
@@ -1791,9 +1791,9 @@
     "mostBuilt": "Mais construída"
   },
   "headliners": {
-    "metaTitle": "Atrações principais do Mayhem: cada banda e sua regra",
-    "metaDescription": "Cada atração principal do ARAM Mayhem e a regra que ela adiciona à partida, nas palavras da Riot.",
-    "title": "Atrações principais",
+    "metaTitle": "Headliners do Mayhem: cada banda e sua regra",
+    "metaDescription": "Cada Headliner do ARAM Mayhem e a regra que ele adiciona à partida, nas palavras da Riot.",
+    "title": "Headliners",
     "previewNote": "Do cliente do PBE, antes do lançamento. A Riot ainda pode mudar.",
     "liveNote": "Do cliente do jogo ao vivo.",
     "statsNote": "Todas as notas e taxas de vitória deste site são médias de partidas de todas as bandas. Ninguém publica números por banda ainda, então uma banda nunca muda um ranking aqui.",
