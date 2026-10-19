@@ -7,6 +7,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from locale_registry import PATCH_LOCALES
 from verify_patch_publish import (
     PATCH_NOTES_SCHEMA_VERSION,
     PatchPublishError,
@@ -53,6 +54,9 @@ def patch_note(
                             "zh-cn": "测试",
                             "ja-jp": "テスト",
                             "ko-kr": "테스트",
+                            # The projection fills every other language (English
+                            # fallback), so a published subject carries them all.
+                            **{loc: "Fixture" for loc in PATCH_LOCALES if loc not in {"en", "zh-tw", "zh-cn", "ja-jp", "ko-kr"}},
                         },
                         "text": text,
                         "kind": kind,

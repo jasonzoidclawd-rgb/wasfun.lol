@@ -62,7 +62,8 @@ class VerifyLivePatchSeoTests(unittest.TestCase):
     def test_build_expected_routes_matches_next_intl_locale_prefixes(self):
         routes = build_expected_routes(patch_notes_fixture())
 
-        self.assertEqual(SUPPORTED_LOCALES, ("en", "zh-TW", "zh-CN", "ja", "ko"))
+        self.assertEqual(SUPPORTED_LOCALES[:5], ("en", "zh-TW", "zh-CN", "ja", "ko"))
+        self.assertIn("pt-BR", SUPPORTED_LOCALES)
         self.assertEqual(localized_path("/patch-notes", "en"), "/patch-notes")
         self.assertEqual(
             localized_path("/patch-notes/26.13", "zh-TW"),

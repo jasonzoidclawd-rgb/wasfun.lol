@@ -8,6 +8,7 @@ import html
 import re
 from typing import Any
 
+from locale_registry import LOCALES
 from generate_pool_rules import (
     comparison_crosses_cycle_boundary,
     comparison_is_patch_adjacent,
@@ -48,12 +49,14 @@ PUBLIC_EVENT_FIELDS = (
 
 
 def _locale_names(names: dict[str, Any]) -> dict[str, str]:
+    """Patch-locale name map; each language falls back to English. Event name maps
+    may be keyed by site code (zh-TW), patch locale (zh-tw) or names-map key (ja)."""
+    english = str(names.get("en") or "")
     return {
-        "en": str(names.get("en") or ""),
-        "zh-tw": str(names.get("zh-TW") or names.get("zh-tw") or names.get("en") or ""),
-        "zh-cn": str(names.get("zh-CN") or names.get("zh-cn") or names.get("en") or ""),
-        "ja-jp": str(names.get("ja") or names.get("ja-jp") or names.get("en") or ""),
-        "ko-kr": str(names.get("ko") or names.get("ko-kr") or names.get("en") or ""),
+        row["patch"]: str(
+            names.get(row["code"]) or names.get(row["patch"]) or names.get(row["key"]) or english
+        )
+        for row in LOCALES
     }
 
 

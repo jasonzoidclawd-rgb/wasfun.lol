@@ -1,3 +1,4 @@
+import { patchLocaleChain } from "@/i18n/locales";
 import { patchNoteSectionHref } from "@/lib/patch-notes/seo";
 import type {
   PatchChange,
@@ -16,16 +17,8 @@ export interface PatchNoteSearchItem {
   searchText: string;
 }
 
-const PATCH_LOCALE_CHAIN: Record<string, PatchLocale[]> = {
-  en: ["en"],
-  "zh-CN": ["zh-cn", "en"],
-  "zh-TW": ["zh-tw", "zh-cn", "en"],
-  ja: ["ja-jp", "en"],
-  ko: ["ko-kr", "en"],
-};
-
 function localeChain(locale: string): PatchLocale[] {
-  return PATCH_LOCALE_CHAIN[locale] ?? ["en"];
+  return patchLocaleChain(locale) as PatchLocale[];
 }
 
 function pickLocalizedText(
