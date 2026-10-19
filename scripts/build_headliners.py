@@ -49,8 +49,50 @@ TRACKS = (1, 2, 3, 4)
 TRACK_REWARDS = (1, 2, 3)
 INTRO_KEY = "{17fe9a3513}"
 
-# Precomputed hash ids for the names above (formula in the module docstring).
-KEY_HASHES: dict[str, str] = {}
+# Precomputed hash ids for the names above (formula in the module docstring),
+# read from the 26.21 PBE string tables on 2026-10-19.
+KEY_HASHES: dict[str, str] = {
+    "Kiwi_26S3_LCU_Progression_B1_AugmentReward1_Desc": "{13f56881be}",
+    "Kiwi_26S3_LCU_Progression_B1_AugmentReward2_Desc": "{383c091393}",
+    "Kiwi_26S3_LCU_Progression_B1_AugmentReward3_Desc": "{1b48e4b691}",
+    "Kiwi_26S3_LCU_Progression_B2_AugmentReward1_Desc": "{1085633f03}",
+    "Kiwi_26S3_LCU_Progression_B2_AugmentReward2_Desc": "{140dac8c85}",
+    "Kiwi_26S3_LCU_Progression_B2_AugmentReward3_Desc": "{3546914b55}",
+    "Kiwi_26S3_LCU_Progression_B3_AugmentReward1_Desc": "{0ec5100a2e}",
+    "Kiwi_26S3_LCU_Progression_B3_AugmentReward2_Desc": "{288091b113}",
+    "Kiwi_26S3_LCU_Progression_B3_AugmentReward3_Desc": "{352608c6ff}",
+    "Kiwi_26S3_LCU_Progression_B4_AugmentReward1_Desc": "{1ccd36673c}",
+    "Kiwi_26S3_LCU_Progression_B4_AugmentReward2_Desc": "{3e338a5717}",
+    "Kiwi_26S3_LCU_Progression_B4_AugmentReward3_Desc": "{2aaec0d8a4}",
+    "Kiwi_26S3_Reward_B1NameTag": "{285647b904}",
+    "Kiwi_26S3_Reward_B2NameTag": "{25cbc1d5e9}",
+    "Kiwi_26S3_Reward_B3NameTag": "{3d1546a6e3}",
+    "Kiwi_26S3_Reward_B4NameTag": "{2d7a417828}",
+    "Kiwi_GoH_Bees_Long_Desc": "{011c66e76b}",
+    "Kiwi_GoH_Bees_Short_Desc": "{213c8d5d01}",
+    "Kiwi_GoH_Bees_Title": "{3346f6b0c0}",
+    "Kiwi_GoH_CafeCuties_Long_Desc": "{35dda09876}",
+    "Kiwi_GoH_CafeCuties_Short_Desc": "{0ff5de8b34}",
+    "Kiwi_GoH_CafeCuties_Title": "{11076a0d0f}",
+    "Kiwi_GoH_CommandLine_Long_Desc": "{2fa9b15a8a}",
+    "Kiwi_GoH_CommandLine_Short_Desc": "{09acdbc6bd}",
+    "Kiwi_GoH_CommandLine_Title": "{03fe1a3f07}",
+    "Kiwi_GoH_Disco_Long_Desc": "{2231fccf96}",
+    "Kiwi_GoH_Disco_Short_Desc": "{13ad522768}",
+    "Kiwi_GoH_Disco_Title": "{34769ad709}",
+    "Kiwi_GoH_Heartsteel_Long_Desc": "{0399a7892c}",
+    "Kiwi_GoH_Heartsteel_Short_Desc": "{399e1172a5}",
+    "Kiwi_GoH_Heartsteel_Title": "{3b3c115cca}",
+    "Kiwi_GoH_KDA_Long_Desc": "{182d6e16af}",
+    "Kiwi_GoH_KDA_Short_Desc": "{03ff557e32}",
+    "Kiwi_GoH_KDA_Title": "{001df2fad1}",
+    "Kiwi_GoH_Pentakill_Long_Desc": "{1dd39b0cc8}",
+    "Kiwi_GoH_Pentakill_Short_Desc": "{1c004fd873}",
+    "Kiwi_GoH_Pentakill_Title": "{2ed1194330}",
+    "Kiwi_GoH_TrueDamage_Long_Desc": "{275a35821d}",
+    "Kiwi_GoH_TrueDamage_Short_Desc": "{23191218fb}",
+    "Kiwi_GoH_TrueDamage_Title": "{1cc6f111ae}",
+}
 
 _TAG = re.compile(r"<[^>]*>")
 _ICON = re.compile(r"%i:[^%]*%")
