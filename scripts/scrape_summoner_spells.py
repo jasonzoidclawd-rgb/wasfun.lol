@@ -3,14 +3,14 @@ wasfun.lol — summoner spells from CommunityDragon
 ====================================================
 The statistics provider names a champion's summoner spell pairs by Riot spell
 key (4 = Flash). This writes the spell catalog the champion pages resolve them
-with: name in every site locale and the icon, from CommunityDragon's
+with: name in every site language and the icon, from CommunityDragon's
 summoner-spells.json (the same game data as step 8, one file per locale).
 
 Usage:
     python3 scripts/scrape_summoner_spells.py
 
 Output:
-    data/internal/summoner-spells.json  — {"spells": [{id, name, name_zh_TW, …, icon, gameModes}]}
+    data/internal/summoner-spells.json  — {"spells": [{id, name, name_<suffix>, …, icon, gameModes}]}
 
 A locale that fails to load leaves its names out (pages fall back to English);
 an English list that fails to load or reads empty exits 1 and keeps the
@@ -24,11 +24,12 @@ import sys
 from datetime import datetime, timezone
 
 from data_paths import INTERNAL_DATA_DIR
+from locale_registry import LOCALIZED
 from scrape_community_dragon import cdn_url, fetch_json
 
 CDRAGON_GLOBAL = "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/"
-# CommunityDragon locale folder → our name field (en is `name`)
-LOCALES = {"zh_tw": "name_zh_TW", "zh_cn": "name_zh_CN", "ja_jp": "name_ja", "ko_kr": "name_ko"}
+# CommunityDragon locale folder → our name field (en is `name`), every site language
+LOCALES = {row["cdragon"]: f"name_{row['suffix']}" for row in LOCALIZED}
 OUT = INTERNAL_DATA_DIR / "summoner-spells.json"
 
 
