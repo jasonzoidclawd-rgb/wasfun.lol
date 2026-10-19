@@ -1749,5 +1749,16 @@
       "hybrid": "混合"
     },
     "mostBuilt": "最多人出"
+  },
+  "loadout": {
+    "title": "{champion} 出场配置",
+    "meta": "{champion} 自己的对局 · {source}",
+    "spells": "召唤师技能",
+    "skills": "技能主升顺序",
+    "pairs": "最佳强化组合",
+    "mostPlayed": "最多人用",
+    "vsGroup": "高于或低于同列其他选项的百分点",
+    "headPr": "胜率 · 对比同列 · 选取率",
+    "footnote": "使用该召唤师技能、技能顺序或强化组合的{champion}对局胜率，数据来自 {source}。绿色或红色数字是与同一列表的其他项目相比，从不与{champion}的整体胜率相比，因为同时拿到两个强化的对局都打得够久才拿到第二个。行按胜率排序（只计 {min} 场以上）；场数较少的行排在后面并变暗。选取率为 {source} 的数字。"
   }
 }

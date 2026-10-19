@@ -266,6 +266,9 @@ class NormalizedChampion:
     high: NormalizedBracket | None = None
     # item builds, already in feed shape (aramkit_normalize._builds), when the provider publishes them
     builds: dict | None = None
+    # summoner spell pairs, skill max orders and augment pairs, already in feed shape
+    # (aramkit_normalize._loadout), when the provider publishes them
+    loadout: dict | None = None
 
 
 @dataclass(frozen=True)
