@@ -1,0 +1,315 @@
+{
+  "schemaVersion": 1,
+  "channel": "pbe",
+  "fetchedAt": "2026-10-19T16:47:45Z",
+  "source": "cdragon:pbe:lol.stringtable",
+  "intro": {
+    "en": "Sing alongside a unique Headliner every match, unleashing game-wide bonuses and effects.",
+    "zh-TW": "每場對戰都能與獨特的主秀英雄同台合唱，釋放全場加成和效果。",
+    "zh-CN": "在每场比赛中与一位独特的“赛季之星”一同高歌，从而触发全场范围的加成与特效。",
+    "ja": "各試合ごとにユニークなヘッドライナーと一緒に歌い、試合全体に影響するボーナスや効果を解放しよう。",
+    "ko": "게임마다 특별한 헤드라이너와 함께 노래해 보세요. 게임 전체에 추가 효과가 적용됩니다."
+  },
+  "bands": [
+    {
+      "id": "kda",
+      "key": "Kiwi_GoH_KDA",
+      "title": {
+        "en": "K/DA",
+        "zh-TW": "K/DA",
+        "zh-CN": "K/DA",
+        "ja": "K/DA",
+        "ko": "K/DA"
+      },
+      "rule": {
+        "en": "Collect all 4 Cards to gain an Augment!",
+        "zh-TW": "收集全部4張小卡即可獲得增幅裝置！",
+        "zh-CN": "集齐所有4张卡片即可获得一个符文！",
+        "ja": "全4種のカードを集めると、オーグメントを獲得する！",
+        "ko": "카드 4장을 모두 모으면 증강을 획득합니다!"
+      },
+      "details": {
+        "en": "K/DA will occasionally throw Photocards to their loyal fans! Collect them all to gain an additional Augment and prove your devotion!",
+        "zh-TW": "K/DA偶爾會將小卡丟給鐵粉！收集所有小卡即可獲得額外增幅裝置，展現你對她們的熱愛！",
+        "zh-CN": "K/DA会时不时地投掷明星卡给她们的忠实粉丝们！集齐它们就会获得一个额外的强化符文并证明你的忠诚！",
+        "ja": "K/DAが大ファンにフォトカードを投げることがある！フォトカードを全種類集めれば、追加のオーグメントを獲得し、K/DA愛を証明することができる！",
+        "ko": "K/DA가 열렬한 팬들을 향해 가끔 포토카드를 던집니다! 모두 모아 추가 증강을 획득하고 팬심을 증명하세요!"
+      },
+      "trackRewards": [
+        {
+          "en": "Your shields grant the target Move Speed.",
+          "zh-TW": "你的護盾會賦予目標跑速。",
+          "zh-CN": "你的护盾效果会为目标提供移动速度。",
+          "ja": "自身が付与するシールドは、対象の移動速度を増加させる。",
+          "ko": "내 보호막이 대상에게 이동 속도를 부여합니다."
+        },
+        {
+          "en": "Bonus Health is converted to Lethality.",
+          "zh-TW": "額外生命會轉換為物理致命。",
+          "zh-CN": "额外生命值转化为穿甲。",
+          "ja": "増加体力が脅威に変換される。",
+          "ko": "추가 체력이 물리 관통력으로 전환됩니다."
+        },
+        {
+          "en": "Takedowns refund your Ultimate cooldown.",
+          "zh-TW": "參與擊殺會返還你的大絕冷卻時間。",
+          "zh-CN": "参与击杀后会返还你的终极技能冷却时间。",
+          "ja": "キルまたはアシストでアルティメットのクールダウンが短縮される。",
+          "ko": "처치 관여 시 궁극기 재사용 대기시간이 반환됩니다."
+        }
+      ],
+      "track": 4
+    },
+    {
+      "id": "pentakill",
+      "key": "Kiwi_GoH_Pentakill",
+      "title": {
+        "en": "Pentakill",
+        "zh-TW": "殺五社",
+        "zh-CN": "五杀乐队",
+        "ja": "Pentakill",
+        "ko": "펜타킬"
+      },
+      "rule": {
+        "en": "Empower your Abilities!",
+        "zh-TW": "強化你的技能！",
+        "zh-CN": "强化你的技能！",
+        "ja": "スキルを強化しよう！",
+        "ko": "스킬을 강화하세요!"
+      },
+      "details": {
+        "en": "Empower one of your basic Abilities, granting it 20 Ability Haste, 10% increased damage, and 10% increased Healing and Shielding. At Level 18, Empower another Ability-- even your Ultimate!",
+        "zh-TW": "強化你其中一項基礎技能，賦予該技能 20技能加速、10%額外傷害，以及10%額外治療和護盾。 等級18時，強化另一個技能，這有可能是你的大絕！",
+        "zh-CN": "强化你的一个基础技能，为它提供20技能急速、10%额外伤害、以及10%治疗和护盾效果。 在18级时，强化另一个技能——甚至可以是你的终极技能！",
+        "ja": "通常スキルが1つ強化され、スキルヘイストが20、ダメージが10%、体力回復効果とシールド効果が10%増加する。 レベル18になると別のスキルが強化される。アルティメットも強化可能！",
+        "ko": "기본 스킬 중 하나를 강화해 스킬 가속 20 증가, 피해량 10% 증가, 체력 회복량 및 보호막 흡수량 10% 증가 효과를 부여합니다. 18레벨이 되면 다른 스킬을 하나 더 강화할 수 있습니다. 궁극기도 가능하죠!"
+      },
+      "trackRewards": [
+        {
+          "en": "Enemies drop healing fruit on death.",
+          "zh-TW": "敵軍死亡時會掉落治療果實。",
+          "zh-CN": "敌人在阵亡时掉落治疗水果。",
+          "ja": "倒した敵が回復効果のあるフルーツをドロップする。",
+          "ko": "적이 사망 시 체력 회복 과일을 떨어뜨립니다."
+        },
+        {
+          "en": "Mana from items is converted to Ability Power.",
+          "zh-TW": "從道具獲得的魔力會轉換為魔攻。",
+          "zh-CN": "从装备获得的法力转化为法术强度。",
+          "ja": "アイテムから得られるマナが魔力に変換される。",
+          "ko": "아이템으로 얻는 마나가 주문력으로 전환됩니다."
+        },
+        {
+          "en": "Attacks from max range deal more damage.",
+          "zh-TW": "從最遠距離發動的普攻會造成更高傷害。",
+          "zh-CN": "从最大距离打出的攻击造成额外伤害。",
+          "ja": "最大射程からの通常攻撃のダメージが増加する。",
+          "ko": "최대 사거리에서 기본 공격 시 추가 피해를 입힙니다."
+        }
+      ],
+      "track": 1
+    },
+    {
+      "id": "heartsteel",
+      "key": "Kiwi_GoH_Heartsteel",
+      "title": {
+        "en": "HEARTSTEEL",
+        "zh-TW": "心鋼之聲",
+        "zh-CN": "心之钢",
+        "ja": "Heartsteel",
+        "ko": "HEARTSTEEL"
+      },
+      "rule": {
+        "en": "Some Augments are enhanced by the Band!",
+        "zh-TW": "有些增幅裝置會獲得樂團加持！",
+        "zh-CN": "一些强化符文已被这支乐队给增强了！",
+        "ja": "バンドが一部のオーグメントを強化する！",
+        "ko": "일부 증강이 밴드에 의해 강화되었습니다!"
+      },
+      "details": {
+        "en": "HEARTSTEEL members have a chance to put Stickers on your Augments, granting you a bonus if you pick the Augment with a Sticker. Each member provides a unique bonus.",
+        "zh-TW": "心鋼之聲成員可能會在你的增幅裝置貼上貼紙。如果選擇有貼紙的增幅裝置，就能獲得加成。每位成員提供的加成都不一樣。",
+        "zh-CN": "【心之钢】成员们有一定几率给你的强化符文贴上贴纸，从而在你选择一个带贴纸的强化符文时为你提供一个加成。每个成员会提供一个独特加成。",
+        "ja": "Heartsteelのメンバーが一定確率でオーグメントにステッカーを貼る。ステッカー付きのオーグメントを選択するとボーナスを獲得できる。メンバーはそれぞれ独自のボーナスを付与する。",
+        "ko": "HEARTSTEEL 멤버는 일정 확률로 플레이어의 증강에 스티커를 붙입니다. 스티커가 붙은 증강을 선택하면 추가 효과를 얻습니다. 멤버마다 고유한 추가 효과를 제공합니다."
+      },
+      "trackRewards": [
+        {
+          "en": "Gain Ability Power based on your Health.",
+          "zh-TW": "根據你的生命獲得魔攻。",
+          "zh-CN": "获得基于你的生命值的法术强度。",
+          "ja": "自身の体力に応じて魔力を獲得する。",
+          "ko": "체력에 따라 주문력을 얻습니다."
+        },
+        {
+          "en": "Attacks periodically heal you.",
+          "zh-TW": "普攻會定期回復你的生命。",
+          "zh-CN": "攻击周期性地治疗你。",
+          "ja": "通常攻撃で定期的に体力が回復する。",
+          "ko": "기본 공격 시 주기적으로 체력을 회복합니다."
+        },
+        {
+          "en": "Burst enemies to summon a lightning strike.",
+          "zh-TW": "對敵軍造成爆發傷害即可召喚雷擊。",
+          "zh-CN": "爆裂敌人以召唤一次闪电打击。",
+          "ja": "敵にバーストダメージを与えると稲妻が召喚される。",
+          "ko": "적에게 폭발적인 피해를 입히면 벼락을 소환합니다."
+        }
+      ],
+      "track": 2
+    },
+    {
+      "id": "true-damage",
+      "key": "Kiwi_GoH_TrueDamage",
+      "title": {
+        "en": "True Damage",
+        "zh-TW": "True Damage",
+        "zh-CN": "真实伤害",
+        "ja": "True Damage",
+        "ko": "True Damage"
+      },
+      "rule": {
+        "en": "Hype the crowd to be showered with Anvils!",
+        "zh-TW": "讓觀眾嗨起來，迎接鐵砧雨吧！",
+        "zh-CN": "炒热观众气氛来迎接【锻造器】之雨！",
+        "ja": "観客を盛り上げて、金床の雨を降らせよう！",
+        "ko": "관중을 열광시켜 모루 세례를 받으세요!"
+      },
+      "details": {
+        "en": "Multi-kills, shutdowns, and destroying towers excite Minions, causing them to drop Anvils for the team that generated the hype!",
+        "zh-TW": "連續擊殺、終結連殺和摧毀防禦塔都會讓士兵興奮，讓他們為炒熱氣氛的隊伍掉落鐵砧！",
+        "zh-CN": "多杀、终结连杀、以及摧毁防御塔都会激起小兵的干劲，使它们为提供干劲的队伍掉落锻造器！",
+        "ja": "マルチキル、シャットダウン、タワーの破壊を達成するとミニオンが興奮し、盛り上げてくれたチーム向けの金床をドロップする！",
+        "ko": "다중 킬, 제압 및 포탑 파괴 시 미니언을 열광시켜 환호를 유도한 팀에게 모루를 떨어뜨리도록 합니다!"
+      },
+      "trackRewards": [
+        {
+          "en": "Gain stats for each nearby enemy.",
+          "zh-TW": "每有一名鄰近敵軍，獲得額外能力值。",
+          "zh-CN": "附近每存在一个敌人，获得属性。",
+          "ja": "近くにいる敵1体ごとにステータスが増加する。",
+          "ko": "주변에 있는 적 한 명당 능력치를 얻습니다."
+        },
+        {
+          "en": "Takedowns strengthen your first item.",
+          "zh-TW": "參與擊殺會強化你的第一個道具。",
+          "zh-CN": "参与击杀后会增强你的第一件装备。",
+          "ja": "キルまたはアシストを達成すると、最初のアイテムが強化される。",
+          "ko": "처치 관여 시 첫 번째 아이템이 강화됩니다."
+        },
+        {
+          "en": "Every third Attack explodes.",
+          "zh-TW": "每三次普攻會爆炸。",
+          "zh-CN": "每第三次攻击会爆炸。",
+          "ja": "通常攻撃3回ごとに爆発が起きる。",
+          "ko": "3번째 기본 공격마다 폭발합니다."
+        }
+      ],
+      "track": 3
+    },
+    {
+      "id": "command-line",
+      "key": "Kiwi_GoH_CommandLine",
+      "title": {
+        "en": "Command Line",
+        "zh-TW": "指令行",
+        "zh-CN": "命令行",
+        "ja": "Command Line",
+        "ko": "커맨드 라인"
+      },
+      "rule": {
+        "en": "Hacked Rerolls improve your Augments!",
+        "zh-TW": "駭入重抽可強化增幅裝置！",
+        "zh-CN": "【被黑入的刷新】会改良你的强化符文！",
+        "ja": "オーグメントはハックされたリロールによって強化される！",
+        "ko": "해킹된 새로고침으로 증강이 개선됩니다!"
+      },
+      "details": {
+        "en": "Your first reroll each Augment Selection also increases the rarity of the rerolled Augment.",
+        "zh-TW": "每次選擇增幅裝置時的首次重抽會提升重抽後該增幅裝置的稀有度。",
+        "zh-CN": "你在每轮符文选择中的第一次刷新还会提升被刷新强化符文的稀有度。",
+        "ja": "オーグメント選択時に、最初にリロールされたオーグメントのティアが高くなる。",
+        "ko": "각 증강 선택에서 첫 새로고침 시 새로고침한 증강의 등급이 상승합니다."
+      },
+      "trackRewards": []
+    },
+    {
+      "id": "cafe-cuties",
+      "key": "Kiwi_GoH_CafeCuties",
+      "title": {
+        "en": "Cafe Cuties",
+        "zh-TW": "超萌咖啡廳",
+        "zh-CN": "咖啡甜心",
+        "ja": "Cafe Cuties",
+        "ko": "귀염둥이 카페"
+      },
+      "rule": {
+        "en": "Healing Relics are empowered!",
+        "zh-TW": "補包已強化！",
+        "zh-CN": "【治疗圣物】获得强化！",
+        "ja": "回復系の遺宝が強化された！",
+        "ko": "체력 회복 유물이 강화되었습니다!"
+      },
+      "details": {
+        "en": "The Health Relic Aura restores an additional 20% missing Health and grants 25% bonus Move Speed that decays over 6 seconds.",
+        "zh-TW": "補包光環會額外回復20%已損失生命，並賦予25%額外跑速，效果在6秒內逐漸衰減。",
+        "zh-CN": "治疗圣物光环会额外回复20%已损失生命值，并提供在6秒里持续衰减的25%移动速度加成。",
+        "ja": "生命の遺宝のオーラが、減少体力の20%を追加で回復し、6秒かけて減衰する25%の増加移動速度を付与する。",
+        "ko": "체력의 유물 오라가 잃은 체력의 20%만큼 추가로 체력을 회복시키고 6초에 걸쳐 점차 원래대로 돌아오는 추가 이동 속도를 25% 부여합니다."
+      },
+      "trackRewards": []
+    },
+    {
+      "id": "space-groove",
+      "key": "Kiwi_GoH_Disco",
+      "title": {
+        "en": "Space Groove",
+        "zh-TW": "太空律動",
+        "zh-CN": "太空律动",
+        "ja": "Space Groove",
+        "ko": "우주 그루브"
+      },
+      "rule": {
+        "en": "Boogie down on the Dance Floor!",
+        "zh-TW": "在舞池盡情熱舞吧！",
+        "zh-CN": "跳起舞步跃入舞池！",
+        "ja": "ダンスフロアでブギーを踊ろう！",
+        "ko": "무대에서 신나게 춤을 추세요!"
+      },
+      "details": {
+        "en": "Boogie down on the Dance Floor until the Disco Ball drops, granting everyone 1000 gold!",
+        "zh-TW": "在舞池盡情跳舞，直到迪斯可球掉下，所有人都能獲得1000金錢！",
+        "zh-CN": "跳起舞步跃入舞池直到迪斯科灯球落下，从而为每个人提供1000金币！",
+        "ja": "ダンスフロアでブギーを踊ろう！ミラーボールが落下すると、全員が1000ゴールドを獲得できる！",
+        "ko": "디스코 볼이 떨어질 때까지 무대에서 신나게 춤을 추세요. 모두가 1,000골드를 획득합니다!"
+      },
+      "trackRewards": []
+    },
+    {
+      "id": "bee-band",
+      "key": "Kiwi_GoH_Bees",
+      "title": {
+        "en": "The Bee Band",
+        "zh-TW": "蜜蜂樂團",
+        "zh-CN": "小蜜蜂乐队",
+        "ja": "The Bee Band",
+        "ko": "꿀벌 유랑단"
+      },
+      "rule": {
+        "en": "Grab the Honey, avoid the Bees!",
+        "zh-TW": "收集蜂蜜，避開蜜蜂！",
+        "zh-CN": "拿走蜂蜜，躲开蜜蜂！",
+        "ja": "ハチを避けながらハチミツを手に入れよう！",
+        "ko": "꿀은 집고, 벌은 피하세요!"
+      },
+      "details": {
+        "en": "Honey and Bees periodically fly across the map. Collecting Honey grants you and your team 25 gold and heals you for 20% of your maximum health. Being struck by a Bee damages you for 15% of your maximum health.",
+        "zh-TW": "蜜蜂和蜂蜜會定期飛越整張地圖。收集蜂蜜會讓你和你的隊伍獲得25金錢，並為你回復最大生命的20%。被蜜蜂攻擊則會受到等同於你最大生命15%的傷害。",
+        "zh-CN": "蜂蜜和小蜜蜂会周期性地飞越地图。收集蜂蜜可为你和你的队伍提供25金币，并为你治疗20%最大生命值。被小蜜蜂击中会对你造成相当于15%最大生命值的伤害。",
+        "ja": "一定時間ごとに、ハチミツとハチがマップを横切って飛んでくる。ハチミツを回収すると、自チームに25ゴールドが付与され、自身の最大体力の20%にあたる体力が回復する。ハチの攻撃を受けると、自身の最大体力の15%にあたるダメージを受ける。",
+        "ko": "꿀과 벌이 주기적으로 맵을 가로질러 날아다닙니다. 꿀을 수집하면 자신과 아군이 25골드를 획득하고 최대 체력의 20%만큼 자신의 체력을 회복합니다. 벌에게 닿으면 최대 체력의 15%에 해당하는 피해를 입습니다."
+      },
+      "trackRewards": []
+    }
+  ]
+}
