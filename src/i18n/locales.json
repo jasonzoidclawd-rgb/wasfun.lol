@@ -1,0 +1,18 @@
+{
+  "$comment": "Single source of truth for the site's languages, read by the web app (src/i18n/locales.ts) and the data pipeline (scripts/locale_registry.py). code: URL and next-intl locale. suffix: the name_<suffix>/description_<suffix> field on champion, item, ability and augment records (null for English, which uses name/description). key: the locale key in augment names/effectTextByLocale maps. ddragon/cdragon: Riot Data Dragon and CommunityDragon locale codes. patch: the patch-notes text locale. patchFallback: other patch locales to try before English. prerender: build the language's pages at deploy time; the others render on first visit and are then cached, which keeps the build inside Vercel's time limit.",
+  "locales": [
+    { "code": "en", "prerender": true, "label": "English", "short": "EN", "suffix": null, "key": "en", "ddragon": "en_US", "cdragon": "en_us", "patch": "en", "patchFallback": [] },
+    { "code": "zh-TW", "prerender": true, "label": "繁體中文", "short": "繁中", "suffix": "zh_TW", "key": "zh_tw", "ddragon": "zh_TW", "cdragon": "zh_tw", "patch": "zh-tw", "patchFallback": ["zh-cn"] },
+    { "code": "zh-CN", "prerender": true, "label": "简体中文", "short": "简中", "suffix": "zh_CN", "key": "zh_cn", "ddragon": "zh_CN", "cdragon": "zh_cn", "patch": "zh-cn", "patchFallback": [] },
+    { "code": "ja", "prerender": true, "label": "日本語", "short": "日本語", "suffix": "ja", "key": "ja", "ddragon": "ja_JP", "cdragon": "ja_jp", "patch": "ja-jp", "patchFallback": [] },
+    { "code": "ko", "prerender": true, "label": "한국어", "short": "한국어", "suffix": "ko", "key": "ko", "ddragon": "ko_KR", "cdragon": "ko_kr", "patch": "ko-kr", "patchFallback": [] },
+    { "code": "es", "prerender": false, "label": "Español", "short": "ES", "suffix": "es", "key": "es", "ddragon": "es_MX", "cdragon": "es_mx", "patch": "es-mx", "patchFallback": [] },
+    { "code": "pt-BR", "prerender": false, "label": "Português", "short": "PT", "suffix": "pt_BR", "key": "pt_br", "ddragon": "pt_BR", "cdragon": "pt_br", "patch": "pt-br", "patchFallback": [] },
+    { "code": "de", "prerender": false, "label": "Deutsch", "short": "DE", "suffix": "de", "key": "de", "ddragon": "de_DE", "cdragon": "de_de", "patch": "de-de", "patchFallback": [] },
+    { "code": "fr", "prerender": false, "label": "Français", "short": "FR", "suffix": "fr", "key": "fr", "ddragon": "fr_FR", "cdragon": "fr_fr", "patch": "fr-fr", "patchFallback": [] },
+    { "code": "ru", "prerender": false, "label": "Русский", "short": "RU", "suffix": "ru", "key": "ru", "ddragon": "ru_RU", "cdragon": "ru_ru", "patch": "ru-ru", "patchFallback": [] },
+    { "code": "vi", "prerender": false, "label": "Tiếng Việt", "short": "VI", "suffix": "vi", "key": "vi", "ddragon": "vi_VN", "cdragon": "vi_vn", "patch": "vi-vn", "patchFallback": [] },
+    { "code": "tr", "prerender": false, "label": "Türkçe", "short": "TR", "suffix": "tr", "key": "tr", "ddragon": "tr_TR", "cdragon": "tr_tr", "patch": "tr-tr", "patchFallback": [] },
+    { "code": "pl", "prerender": false, "label": "Polski", "short": "PL", "suffix": "pl", "key": "pl", "ddragon": "pl_PL", "cdragon": "pl_pl", "patch": "pl-pl", "patchFallback": [] }
+  ]
+}

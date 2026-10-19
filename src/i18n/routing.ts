@@ -1,7 +1,8 @@
 import { defineRouting } from "next-intl/routing";
 
 export const routing = defineRouting({
-  locales: ["en", "zh-TW", "zh-CN", "ja", "ko"],
+  // Keep in step with src/i18n/locales.json (locale-registry.test.ts).
+  locales: ["en", "zh-TW", "zh-CN", "ja", "ko", "es", "pt-BR", "de", "fr", "ru", "vi", "tr", "pl"],
   defaultLocale: "en",
   localePrefix: "as-needed", // no /en/ prefix for default locale
 });

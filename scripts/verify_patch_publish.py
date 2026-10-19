@@ -11,6 +11,8 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
+from locale_registry import PATCH_LOCALES
+
 
 ROOT = Path(__file__).resolve().parent.parent
 PUBLIC_DATA_DIR = ROOT / "public" / "data"
@@ -204,7 +206,7 @@ def verify_patch_publish(
         change.get("subject", {}).get("en", "?")
         for change in changes
         if not isinstance(change.get("subject"), dict)
-        or not all(change["subject"].get(loc) for loc in ("en", "zh-tw", "zh-cn", "ja-jp", "ko-kr"))
+        or not all(change["subject"].get(loc) for loc in PATCH_LOCALES)
     ]
     if missing_subject_locales:
         raise PatchPublishError(

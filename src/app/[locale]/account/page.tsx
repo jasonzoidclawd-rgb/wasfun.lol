@@ -135,6 +135,7 @@ export default async function AccountPage({
         : t("statusActiveTrial");
 
   const history = (sessionRows as SessionRow[] | null) ?? [];
+  const historyNames = history.length > 0 ? await savedGameNames(locale) : {};
   // Only platforms with an installer configured get a button; the route itself still gates by entitlement.
   const platforms = availableOverlayPlatforms(createOverlayDownloadDeps().artifactUrl);
 
@@ -270,10 +271,13 @@ export default async function AccountPage({
           <ul className="mt-3 divide-y divide-white/5">
             {history.map((row) => (
               <li key={row.id} className="flex items-center justify-between py-2 text-sm">
-                <span className="font-medium capitalize">{row.champion_slug}</span>
+                <span className="font-medium capitalize">{historyNames[row.champion_slug] ?? row.champion_slug}</span>
                 <span className="text-white/50">
-                  R{row.round} · {row.mode} ·{" "}
-                  {new Date(row.created_at).toLocaleDateString(locale)}
+                  {t("historyRow", {
+                    round: row.round,
+                    mode: row.mode === "competitive" ? t("advModeCompetitive") : row.mode === "exploration" ? t("advModeExploration") : row.mode,
+                    date: new Date(row.created_at).toLocaleDateString(locale),
+                  })}
                 </span>
               </li>
             ))}

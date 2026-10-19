@@ -5,7 +5,7 @@
   "sourceKind": "cdragon-structured-diff-v1",
   "status": "fresh",
   "sourceUrl": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-20-notes",
-  "scraped_at": "2026-10-15T02:46:19.331790Z",
+  "scraped_at": "2026-10-19T10:51:53.904567Z",
   "patches": [
     {
       "version": "26.20",
@@ -27,7 +27,15 @@
                 "zh-tw": "強化攻擊",
                 "zh-cn": "注魔",
                 "ja-jp": "パワーアップ",
-                "ko-kr": "도취"
+                "ko-kr": "도취",
+                "es-mx": "Juiced",
+                "pt-br": "Juiced",
+                "de-de": "Juiced",
+                "fr-fr": "Juiced",
+                "ru-ru": "Juiced",
+                "vi-vn": "Juiced",
+                "tr-tr": "Juiced",
+                "pl-pl": "Juiced"
               },
               "text": {
                 "en": "tooltip: On-Hit consume Mana to deal magic damage , this damage can Critically Strike . Damage Dealt: Mana Consumed: → On-Hit deal magic damage , this damage can Critically Strike . Damage Dealt:"
@@ -46,7 +54,15 @@
                     "zh-tw": "強化攻擊",
                     "zh-cn": "注魔",
                     "ja-jp": "パワーアップ",
-                    "ko-kr": "도취"
+                    "ko-kr": "도취",
+                    "es-mx": "Juiced",
+                    "pt-br": "Juiced",
+                    "de-de": "Juiced",
+                    "fr-fr": "Juiced",
+                    "ru-ru": "Juiced",
+                    "vi-vn": "Juiced",
+                    "tr-tr": "Juiced",
+                    "pl-pl": "Juiced"
                   },
                   "href": "/augments/juiced"
                 }
@@ -74,7 +90,15 @@
                 "zh-tw": "Sonic Boom",
                 "zh-cn": "Sonic Boom",
                 "ja-jp": "Sonic Boom",
-                "ko-kr": "Sonic Boom"
+                "ko-kr": "Sonic Boom",
+                "es-mx": "Sonic Boom",
+                "pt-br": "Sonic Boom",
+                "de-de": "Sonic Boom",
+                "fr-fr": "Sonic Boom",
+                "ru-ru": "Sonic Boom",
+                "vi-vn": "Sonic Boom",
+                "tr-tr": "Sonic Boom",
+                "pl-pl": "Sonic Boom"
               },
               "text": {
                 "en": "name: Buffing, healing , or Shielding your ally deals true damage and Slows enemies surrounding them by % for 2 seconds ( seconds Cooldown). Damage Dealt: → Sonic Boom"
@@ -93,7 +117,15 @@
                     "zh-tw": "Sonic Boom",
                     "zh-cn": "Sonic Boom",
                     "ja-jp": "Sonic Boom",
-                    "ko-kr": "Sonic Boom"
+                    "ko-kr": "Sonic Boom",
+                    "es-mx": "Sonic Boom",
+                    "pt-br": "Sonic Boom",
+                    "de-de": "Sonic Boom",
+                    "fr-fr": "Sonic Boom",
+                    "ru-ru": "Sonic Boom",
+                    "vi-vn": "Sonic Boom",
+                    "tr-tr": "Sonic Boom",
+                    "pl-pl": "Sonic Boom"
                   },
                   "href": "/augments/sonic-boom"
                 }
@@ -127,7 +159,15 @@
                 "zh-tw": "Ashe",
                 "zh-cn": "Ashe",
                 "ja-jp": "Ashe",
-                "ko-kr": "Ashe"
+                "ko-kr": "Ashe",
+                "es-mx": "Ashe",
+                "pt-br": "Ashe",
+                "de-de": "Ashe",
+                "fr-fr": "Ashe",
+                "ru-ru": "Ashe",
+                "vi-vn": "Ashe",
+                "tr-tr": "Ashe",
+                "pl-pl": "Ashe"
               },
               "text": {
                 "en": "base_stats.attackDamagePerLevel: 3.5 → 3.0"
@@ -146,7 +186,15 @@
                     "zh-tw": "Ashe",
                     "zh-cn": "Ashe",
                     "ja-jp": "Ashe",
-                    "ko-kr": "Ashe"
+                    "ko-kr": "Ashe",
+                    "es-mx": "Ashe",
+                    "pt-br": "Ashe",
+                    "de-de": "Ashe",
+                    "fr-fr": "Ashe",
+                    "ru-ru": "Ashe",
+                    "vi-vn": "Ashe",
+                    "tr-tr": "Ashe",
+                    "pl-pl": "Ashe"
                   },
                   "href": "/champions/ashe"
                 }
@@ -174,7 +222,15 @@
                 "zh-tw": "Cassiopeia",
                 "zh-cn": "Cassiopeia",
                 "ja-jp": "Cassiopeia",
-                "ko-kr": "Cassiopeia"
+                "ko-kr": "Cassiopeia",
+                "es-mx": "Cassiopeia",
+                "pt-br": "Cassiopeia",
+                "de-de": "Cassiopeia",
+                "fr-fr": "Cassiopeia",
+                "ru-ru": "Cassiopeia",
+                "vi-vn": "Cassiopeia",
+                "tr-tr": "Cassiopeia",
+                "pl-pl": "Cassiopeia"
               },
               "text": {
                 "en": "abilities.W.cooldown_coefficients: [24.0, 22.0, 20.0, 18.0, 16.0, 14.0] → [24.0, 22.0, 20.0, 18.0, 16.0, 16.0]; base_stats.health: 630.0 → 610.0"
@@ -193,7 +249,15 @@
                     "zh-tw": "Cassiopeia",
                     "zh-cn": "Cassiopeia",
                     "ja-jp": "Cassiopeia",
-                    "ko-kr": "Cassiopeia"
+                    "ko-kr": "Cassiopeia",
+                    "es-mx": "Cassiopeia",
+                    "pt-br": "Cassiopeia",
+                    "de-de": "Cassiopeia",
+                    "fr-fr": "Cassiopeia",
+                    "ru-ru": "Cassiopeia",
+                    "vi-vn": "Cassiopeia",
+                    "tr-tr": "Cassiopeia",
+                    "pl-pl": "Cassiopeia"
                   },
                   "href": "/champions/cassiopeia"
                 }
@@ -227,7 +291,15 @@
                 "zh-tw": "K'Sante",
                 "zh-cn": "K'Sante",
                 "ja-jp": "K'Sante",
-                "ko-kr": "K'Sante"
+                "ko-kr": "K'Sante",
+                "es-mx": "K'Sante",
+                "pt-br": "K'Sante",
+                "de-de": "K'Sante",
+                "fr-fr": "K'Sante",
+                "ru-ru": "K'Sante",
+                "vi-vn": "K'Sante",
+                "tr-tr": "K'Sante",
+                "pl-pl": "K'Sante"
               },
               "text": {
                 "en": "abilities.W.cost_coefficients: [40.0, 45.0, 50.0, 55.0, 60.0, 65.0] → [45.0, 50.0, 55.0, 60.0, 65.0, 70.0]"
@@ -246,7 +318,15 @@
                     "zh-tw": "K'Sante",
                     "zh-cn": "K'Sante",
                     "ja-jp": "K'Sante",
-                    "ko-kr": "K'Sante"
+                    "ko-kr": "K'Sante",
+                    "es-mx": "K'Sante",
+                    "pt-br": "K'Sante",
+                    "de-de": "K'Sante",
+                    "fr-fr": "K'Sante",
+                    "ru-ru": "K'Sante",
+                    "vi-vn": "K'Sante",
+                    "tr-tr": "K'Sante",
+                    "pl-pl": "K'Sante"
                   },
                   "href": "/champions/ksante"
                 }
@@ -274,7 +354,15 @@
                 "zh-tw": "Lucian",
                 "zh-cn": "Lucian",
                 "ja-jp": "Lucian",
-                "ko-kr": "Lucian"
+                "ko-kr": "Lucian",
+                "es-mx": "Lucian",
+                "pt-br": "Lucian",
+                "de-de": "Lucian",
+                "fr-fr": "Lucian",
+                "ru-ru": "Lucian",
+                "vi-vn": "Lucian",
+                "tr-tr": "Lucian",
+                "pl-pl": "Lucian"
               },
               "text": {
                 "en": "base_stats.attackDamagePerLevel: 2.5 → 2.9000000953674316"
@@ -293,7 +381,15 @@
                     "zh-tw": "Lucian",
                     "zh-cn": "Lucian",
                     "ja-jp": "Lucian",
-                    "ko-kr": "Lucian"
+                    "ko-kr": "Lucian",
+                    "es-mx": "Lucian",
+                    "pt-br": "Lucian",
+                    "de-de": "Lucian",
+                    "fr-fr": "Lucian",
+                    "ru-ru": "Lucian",
+                    "vi-vn": "Lucian",
+                    "tr-tr": "Lucian",
+                    "pl-pl": "Lucian"
                   },
                   "href": "/champions/lucian"
                 }
@@ -321,7 +417,15 @@
                 "zh-tw": "Mordekaiser",
                 "zh-cn": "Mordekaiser",
                 "ja-jp": "Mordekaiser",
-                "ko-kr": "Mordekaiser"
+                "ko-kr": "Mordekaiser",
+                "es-mx": "Mordekaiser",
+                "pt-br": "Mordekaiser",
+                "de-de": "Mordekaiser",
+                "fr-fr": "Mordekaiser",
+                "ru-ru": "Mordekaiser",
+                "vi-vn": "Mordekaiser",
+                "tr-tr": "Mordekaiser",
+                "pl-pl": "Mordekaiser"
               },
               "text": {
                 "en": "abilities.R.cooldown_coefficients: [140.0, 120.0, 100.0, 90.0, 80.0, 8.0] → [120.0, 110.0, 100.0, 100.0, 100.0, 100.0]"
@@ -340,7 +444,15 @@
                     "zh-tw": "Mordekaiser",
                     "zh-cn": "Mordekaiser",
                     "ja-jp": "Mordekaiser",
-                    "ko-kr": "Mordekaiser"
+                    "ko-kr": "Mordekaiser",
+                    "es-mx": "Mordekaiser",
+                    "pt-br": "Mordekaiser",
+                    "de-de": "Mordekaiser",
+                    "fr-fr": "Mordekaiser",
+                    "ru-ru": "Mordekaiser",
+                    "vi-vn": "Mordekaiser",
+                    "tr-tr": "Mordekaiser",
+                    "pl-pl": "Mordekaiser"
                   },
                   "href": "/champions/mordekaiser"
                 }
@@ -368,7 +480,15 @@
                 "zh-tw": "Swain",
                 "zh-cn": "Swain",
                 "ja-jp": "Swain",
-                "ko-kr": "Swain"
+                "ko-kr": "Swain",
+                "es-mx": "Swain",
+                "pt-br": "Swain",
+                "de-de": "Swain",
+                "fr-fr": "Swain",
+                "ru-ru": "Swain",
+                "vi-vn": "Swain",
+                "tr-tr": "Swain",
+                "pl-pl": "Swain"
               },
               "text": {
                 "en": "abilities.W.cooldown_coefficients: [22.0, 21.0, 20.0, 19.0, 18.0, 18.0] → [20.0, 19.0, 18.0, 17.0, 16.0, 15.0]; abilities.W.range: [5500.0, 6000.0, 6500.0, 7000.0, 7500.0, 7500.0] → [5500.0, 6000.0, 6500.0, 7000.0, 7500.0, 8000.0]; base_stats.armor: 25.0 → 23.0; base_stats.magicResistance: 31.0 → 34.0"
@@ -387,7 +507,15 @@
                     "zh-tw": "Swain",
                     "zh-cn": "Swain",
                     "ja-jp": "Swain",
-                    "ko-kr": "Swain"
+                    "ko-kr": "Swain",
+                    "es-mx": "Swain",
+                    "pt-br": "Swain",
+                    "de-de": "Swain",
+                    "fr-fr": "Swain",
+                    "ru-ru": "Swain",
+                    "vi-vn": "Swain",
+                    "tr-tr": "Swain",
+                    "pl-pl": "Swain"
                   },
                   "href": "/champions/swain"
                 }
@@ -433,7 +561,15 @@
                 "zh-tw": "Vayne",
                 "zh-cn": "Vayne",
                 "ja-jp": "Vayne",
-                "ko-kr": "Vayne"
+                "ko-kr": "Vayne",
+                "es-mx": "Vayne",
+                "pt-br": "Vayne",
+                "de-de": "Vayne",
+                "fr-fr": "Vayne",
+                "ru-ru": "Vayne",
+                "vi-vn": "Vayne",
+                "tr-tr": "Vayne",
+                "pl-pl": "Vayne"
               },
               "text": {
                 "en": "abilities.Q.cost_coefficients: [46.0, 42.0, 38.0, 34.0, 30.0, 26.0] → [30.0, 30.0, 30.0, 30.0, 30.0, 30.0]; base_stats.healthRegen: 0.800000011920929 → 1.100000023841858; base_stats.healthRegenPerLevel: 0.10000000149011612 → 0.07999999821186066"
@@ -452,7 +588,15 @@
                     "zh-tw": "Vayne",
                     "zh-cn": "Vayne",
                     "ja-jp": "Vayne",
-                    "ko-kr": "Vayne"
+                    "ko-kr": "Vayne",
+                    "es-mx": "Vayne",
+                    "pt-br": "Vayne",
+                    "de-de": "Vayne",
+                    "fr-fr": "Vayne",
+                    "ru-ru": "Vayne",
+                    "vi-vn": "Vayne",
+                    "tr-tr": "Vayne",
+                    "pl-pl": "Vayne"
                   },
                   "href": "/champions/vayne"
                 }
@@ -498,7 +642,15 @@
                 "zh-tw": "Banshee's Veil",
                 "zh-cn": "Banshee's Veil",
                 "ja-jp": "Banshee's Veil",
-                "ko-kr": "Banshee's Veil"
+                "ko-kr": "Banshee's Veil",
+                "es-mx": "Banshee's Veil",
+                "pt-br": "Banshee's Veil",
+                "de-de": "Banshee's Veil",
+                "fr-fr": "Banshee's Veil",
+                "ru-ru": "Banshee's Veil",
+                "vi-vn": "Banshee's Veil",
+                "tr-tr": "Banshee's Veil",
+                "pl-pl": "Banshee's Veil"
               },
               "text": {
                 "en": "categories: ['SpellBlock', 'HealthRegen', 'SpellDamage'] → ['Health', 'SpellBlock', 'HealthRegen']"
@@ -517,7 +669,15 @@
                     "zh-tw": "Banshee's Veil",
                     "zh-cn": "Banshee's Veil",
                     "ja-jp": "Banshee's Veil",
-                    "ko-kr": "Banshee's Veil"
+                    "ko-kr": "Banshee's Veil",
+                    "es-mx": "Banshee's Veil",
+                    "pt-br": "Banshee's Veil",
+                    "de-de": "Banshee's Veil",
+                    "fr-fr": "Banshee's Veil",
+                    "ru-ru": "Banshee's Veil",
+                    "vi-vn": "Banshee's Veil",
+                    "tr-tr": "Banshee's Veil",
+                    "pl-pl": "Banshee's Veil"
                   },
                   "href": "/items/773102"
                 }
@@ -545,7 +705,15 @@
                 "zh-tw": "Force of Nature",
                 "zh-cn": "Force of Nature",
                 "ja-jp": "Force of Nature",
-                "ko-kr": "Force of Nature"
+                "ko-kr": "Force of Nature",
+                "es-mx": "Force of Nature",
+                "pt-br": "Force of Nature",
+                "de-de": "Force of Nature",
+                "fr-fr": "Force of Nature",
+                "ru-ru": "Force of Nature",
+                "vi-vn": "Force of Nature",
+                "tr-tr": "Force of Nature",
+                "pl-pl": "Force of Nature"
               },
               "text": {
                 "en": "description: 76 Magic Resist 8% Move Speed 20 Health Regen per 5 seconds Steadfast : Regenerate an additional health per 5 seconds. → 76 Magic Resist 8% Move Speed 40 Health Regen per 5 seconds Steadfast : Regenerate an additional health per 5 seconds."
@@ -564,7 +732,15 @@
                     "zh-tw": "Force of Nature",
                     "zh-cn": "Force of Nature",
                     "ja-jp": "Force of Nature",
-                    "ko-kr": "Force of Nature"
+                    "ko-kr": "Force of Nature",
+                    "es-mx": "Force of Nature",
+                    "pt-br": "Force of Nature",
+                    "de-de": "Force of Nature",
+                    "fr-fr": "Force of Nature",
+                    "ru-ru": "Force of Nature",
+                    "vi-vn": "Force of Nature",
+                    "tr-tr": "Force of Nature",
+                    "pl-pl": "Force of Nature"
                   },
                   "href": "/items/773064"
                 }
@@ -592,7 +768,15 @@
                 "zh-tw": "Hextech Rocketbelt",
                 "zh-cn": "Hextech Rocketbelt",
                 "ja-jp": "Hextech Rocketbelt",
-                "ko-kr": "Hextech Rocketbelt"
+                "ko-kr": "Hextech Rocketbelt",
+                "es-mx": "Hextech Rocketbelt",
+                "pt-br": "Hextech Rocketbelt",
+                "de-de": "Hextech Rocketbelt",
+                "fr-fr": "Hextech Rocketbelt",
+                "ru-ru": "Hextech Rocketbelt",
+                "vi-vn": "Hextech Rocketbelt",
+                "tr-tr": "Hextech Rocketbelt",
+                "pl-pl": "Hextech Rocketbelt"
               },
               "text": {
                 "en": "description: 95 Ability Power 400 Health 20 Ability Haste Active - Supersonic: Dash in target direction, unleashing an arc of magic missiles that deal damage. → 95 Ability Power 400 Health 10 Ability Haste Active - Supersonic: Dash in target direction, unleashing an arc of magic missiles that deal damage."
@@ -611,7 +795,15 @@
                     "zh-tw": "Hextech Rocketbelt",
                     "zh-cn": "Hextech Rocketbelt",
                     "ja-jp": "Hextech Rocketbelt",
-                    "ko-kr": "Hextech Rocketbelt"
+                    "ko-kr": "Hextech Rocketbelt",
+                    "es-mx": "Hextech Rocketbelt",
+                    "pt-br": "Hextech Rocketbelt",
+                    "de-de": "Hextech Rocketbelt",
+                    "fr-fr": "Hextech Rocketbelt",
+                    "ru-ru": "Hextech Rocketbelt",
+                    "vi-vn": "Hextech Rocketbelt",
+                    "tr-tr": "Hextech Rocketbelt",
+                    "pl-pl": "Hextech Rocketbelt"
                   },
                   "href": "/items/223152"
                 }
@@ -639,7 +831,15 @@
                 "zh-tw": "Hextech Rocketbelt",
                 "zh-cn": "Hextech Rocketbelt",
                 "ja-jp": "Hextech Rocketbelt",
-                "ko-kr": "Hextech Rocketbelt"
+                "ko-kr": "Hextech Rocketbelt",
+                "es-mx": "Hextech Rocketbelt",
+                "pt-br": "Hextech Rocketbelt",
+                "de-de": "Hextech Rocketbelt",
+                "fr-fr": "Hextech Rocketbelt",
+                "ru-ru": "Hextech Rocketbelt",
+                "vi-vn": "Hextech Rocketbelt",
+                "tr-tr": "Hextech Rocketbelt",
+                "pl-pl": "Hextech Rocketbelt"
               },
               "text": {
                 "en": "description: 60 Ability Power 350 Health 20 Ability Haste Supersonic Dash in target direction, unleashing missiles that deal magic damage . → 60 Ability Power 350 Health 10 Ability Haste Supersonic Dash in target direction, unleashing missiles that deal magic damage ."
@@ -658,7 +858,15 @@
                     "zh-tw": "Hextech Rocketbelt",
                     "zh-cn": "Hextech Rocketbelt",
                     "ja-jp": "Hextech Rocketbelt",
-                    "ko-kr": "Hextech Rocketbelt"
+                    "ko-kr": "Hextech Rocketbelt",
+                    "es-mx": "Hextech Rocketbelt",
+                    "pt-br": "Hextech Rocketbelt",
+                    "de-de": "Hextech Rocketbelt",
+                    "fr-fr": "Hextech Rocketbelt",
+                    "ru-ru": "Hextech Rocketbelt",
+                    "vi-vn": "Hextech Rocketbelt",
+                    "tr-tr": "Hextech Rocketbelt",
+                    "pl-pl": "Hextech Rocketbelt"
                   },
                   "href": "/items/3152"
                 }
@@ -686,7 +894,15 @@
                 "zh-tw": "Spirit Visage",
                 "zh-cn": "Spirit Visage",
                 "ja-jp": "Spirit Visage",
-                "ko-kr": "Spirit Visage"
+                "ko-kr": "Spirit Visage",
+                "es-mx": "Spirit Visage",
+                "pt-br": "Spirit Visage",
+                "de-de": "Spirit Visage",
+                "fr-fr": "Spirit Visage",
+                "ru-ru": "Spirit Visage",
+                "vi-vn": "Spirit Visage",
+                "tr-tr": "Spirit Visage",
+                "pl-pl": "Spirit Visage"
               },
               "text": {
                 "en": "description: 400 Health 55 Magic Resist 4 Health Regen per 5 seconds 20 . → 400 Health 55 Magic Resist 20 Health Regen per 5 seconds 20 ."
@@ -705,7 +921,15 @@
                     "zh-tw": "Spirit Visage",
                     "zh-cn": "Spirit Visage",
                     "ja-jp": "Spirit Visage",
-                    "ko-kr": "Spirit Visage"
+                    "ko-kr": "Spirit Visage",
+                    "es-mx": "Spirit Visage",
+                    "pt-br": "Spirit Visage",
+                    "de-de": "Spirit Visage",
+                    "fr-fr": "Spirit Visage",
+                    "ru-ru": "Spirit Visage",
+                    "vi-vn": "Spirit Visage",
+                    "tr-tr": "Spirit Visage",
+                    "pl-pl": "Spirit Visage"
                   },
                   "href": "/items/773065"
                 }
@@ -733,7 +957,15 @@
                 "zh-tw": "Top Lane Quest",
                 "zh-cn": "Top Lane Quest",
                 "ja-jp": "Top Lane Quest",
-                "ko-kr": "Top Lane Quest"
+                "ko-kr": "Top Lane Quest",
+                "es-mx": "Top Lane Quest",
+                "pt-br": "Top Lane Quest",
+                "de-de": "Top Lane Quest",
+                "fr-fr": "Top Lane Quest",
+                "ru-ru": "Top Lane Quest",
+                "vi-vn": "Top Lane Quest",
+                "tr-tr": "Top Lane Quest",
+                "pl-pl": "Top Lane Quest"
               },
               "text": {
                 "en": "description: Takedown champions, minions, towers, plates, and epic monsters to complete your quest. Earn points much faster in top lane! Rewards • Enhance your Teleport with a large max-health shield on use • Flat bonus experience, more experience from all sources, and increased level cap → Takedown champions, minions, towers, plates, and epic monsters to complete your quest. Earn points much faster in top lane! Rewards • Enhance your Teleport with a large max-health shield on use and reduced cooldown • Flat bonus experience, more experience from all sources, and increased level cap"
@@ -752,7 +984,15 @@
                     "zh-tw": "Top Lane Quest",
                     "zh-cn": "Top Lane Quest",
                     "ja-jp": "Top Lane Quest",
-                    "ko-kr": "Top Lane Quest"
+                    "ko-kr": "Top Lane Quest",
+                    "es-mx": "Top Lane Quest",
+                    "pt-br": "Top Lane Quest",
+                    "de-de": "Top Lane Quest",
+                    "fr-fr": "Top Lane Quest",
+                    "ru-ru": "Top Lane Quest",
+                    "vi-vn": "Top Lane Quest",
+                    "tr-tr": "Top Lane Quest",
+                    "pl-pl": "Top Lane Quest"
                   }
                 }
               ],
@@ -779,7 +1019,15 @@
                 "zh-tw": "Top Lane Quest Reward",
                 "zh-cn": "Top Lane Quest Reward",
                 "ja-jp": "Top Lane Quest Reward",
-                "ko-kr": "Top Lane Quest Reward"
+                "ko-kr": "Top Lane Quest Reward",
+                "es-mx": "Top Lane Quest Reward",
+                "pt-br": "Top Lane Quest Reward",
+                "de-de": "Top Lane Quest Reward",
+                "fr-fr": "Top Lane Quest Reward",
+                "ru-ru": "Top Lane Quest Reward",
+                "vi-vn": "Top Lane Quest Reward",
+                "tr-tr": "Top Lane Quest Reward",
+                "pl-pl": "Top Lane Quest Reward"
               },
               "text": {
                 "en": "description: Rewards • Enhance your Teleport with a large max-health shield on use • Flat bonus experience, more experience from all sources, and an increased level cap → Rewards • Enhance your Teleport with a shield for 10s on use and 30s reduced cooldown • Flat bonus experience, more experience from all sources, and an increased level cap"
@@ -798,7 +1046,15 @@
                     "zh-tw": "Top Lane Quest Reward",
                     "zh-cn": "Top Lane Quest Reward",
                     "ja-jp": "Top Lane Quest Reward",
-                    "ko-kr": "Top Lane Quest Reward"
+                    "ko-kr": "Top Lane Quest Reward",
+                    "es-mx": "Top Lane Quest Reward",
+                    "pt-br": "Top Lane Quest Reward",
+                    "de-de": "Top Lane Quest Reward",
+                    "fr-fr": "Top Lane Quest Reward",
+                    "ru-ru": "Top Lane Quest Reward",
+                    "vi-vn": "Top Lane Quest Reward",
+                    "tr-tr": "Top Lane Quest Reward",
+                    "pl-pl": "Top Lane Quest Reward"
                   }
                 }
               ],
@@ -825,7 +1081,15 @@
                 "zh-tw": "Warmog's Armor",
                 "zh-cn": "Warmog's Armor",
                 "ja-jp": "Warmog's Armor",
-                "ko-kr": "Warmog's Armor"
+                "ko-kr": "Warmog's Armor",
+                "es-mx": "Warmog's Armor",
+                "pt-br": "Warmog's Armor",
+                "de-de": "Warmog's Armor",
+                "fr-fr": "Warmog's Armor",
+                "ru-ru": "Warmog's Armor",
+                "vi-vn": "Warmog's Armor",
+                "tr-tr": "Warmog's Armor",
+                "pl-pl": "Warmog's Armor"
               },
               "text": {
                 "en": "description: 920 Health 10 Health Regen per 5 seconds Passive: Permanently gain 3.5 Health and 0.1 Health Regen per 5 sec. per stack. 1 stack is gained per minion or monster kill and 10 stacks are gained per Takedown. Maximum bonuses: Health and Health Regen per 5 seconds. → 920 Health 30 Health Regen per 5 seconds Passive: Permanently gain 3.5 Health and 0.1 Health Regen per 5 sec. per stack. 1 stack is gained per minion or monster kill and 10 stacks are gained per Takedown. Maximum bonuses: Health and Health Regen per 5 seconds."
@@ -844,7 +1108,15 @@
                     "zh-tw": "Warmog's Armor",
                     "zh-cn": "Warmog's Armor",
                     "ja-jp": "Warmog's Armor",
-                    "ko-kr": "Warmog's Armor"
+                    "ko-kr": "Warmog's Armor",
+                    "es-mx": "Warmog's Armor",
+                    "pt-br": "Warmog's Armor",
+                    "de-de": "Warmog's Armor",
+                    "fr-fr": "Warmog's Armor",
+                    "ru-ru": "Warmog's Armor",
+                    "vi-vn": "Warmog's Armor",
+                    "tr-tr": "Warmog's Armor",
+                    "pl-pl": "Warmog's Armor"
                   },
                   "href": "/items/773083"
                 }
@@ -907,7 +1179,15 @@
                 "zh-tw": "小丑學院",
                 "zh-cn": "小丑学院",
                 "ja-jp": "ピエロ大学",
-                "ko-kr": "광대 대학"
+                "ko-kr": "광대 대학",
+                "es-mx": "Clown College",
+                "pt-br": "Clown College",
+                "de-de": "Clown College",
+                "fr-fr": "Clown College",
+                "ru-ru": "Clown College",
+                "vi-vn": "Clown College",
+                "tr-tr": "Clown College",
+                "pl-pl": "Clown College"
               },
               "text": {
                 "en": "tooltip: Gain Deceive Summoner Spell. Gain Backstab Passive. When you die, spawn an exploding box that deals a large amount of true damage and Fear nearby enemies. → Gain Deceive Summoner Spell. Gain Backstab Passive. When you die, deal a large amount of true damage and Fear nearby enemies."
@@ -926,7 +1206,15 @@
                     "zh-tw": "小丑學院",
                     "zh-cn": "小丑学院",
                     "ja-jp": "ピエロ大学",
-                    "ko-kr": "광대 대학"
+                    "ko-kr": "광대 대학",
+                    "es-mx": "Clown College",
+                    "pt-br": "Clown College",
+                    "de-de": "Clown College",
+                    "fr-fr": "Clown College",
+                    "ru-ru": "Clown College",
+                    "vi-vn": "Clown College",
+                    "tr-tr": "Clown College",
+                    "pl-pl": "Clown College"
                   },
                   "href": "/augments/clown-college"
                 }
@@ -954,7 +1242,15 @@
                 "zh-tw": "Titan's Resolve",
                 "zh-cn": "Titan's Resolve",
                 "ja-jp": "Titan's Resolve",
-                "ko-kr": "Titan's Resolve"
+                "ko-kr": "Titan's Resolve",
+                "es-mx": "Titan's Resolve",
+                "pt-br": "Titan's Resolve",
+                "de-de": "Titan's Resolve",
+                "fr-fr": "Titan's Resolve",
+                "ru-ru": "Titan's Resolve",
+                "vi-vn": "Titan's Resolve",
+                "tr-tr": "Titan's Resolve",
+                "pl-pl": "Titan's Resolve"
               },
               "text": {
                 "en": "tooltip: Dealing and receiving champion damage grants you a stack of Juggernauting for seconds. For every stacks of Juggernauting you gain Adaptive Force , Armor , Magic Resist , Size , and Tenacity . Stacks fall off faster the more you have. Maximum Juggernauting Level: → Dealing and receiving champion damage grants you stack of Juggernauting for seconds. For every stacks of Juggernauting you gain Adaptive Force , Armor , Magic Resist , Size , and Tenacity . Stacks fall off faster the more you have. Maximum Juggernauting Level:"
@@ -973,7 +1269,15 @@
                     "zh-tw": "Titan's Resolve",
                     "zh-cn": "Titan's Resolve",
                     "ja-jp": "Titan's Resolve",
-                    "ko-kr": "Titan's Resolve"
+                    "ko-kr": "Titan's Resolve",
+                    "es-mx": "Titan's Resolve",
+                    "pt-br": "Titan's Resolve",
+                    "de-de": "Titan's Resolve",
+                    "fr-fr": "Titan's Resolve",
+                    "ru-ru": "Titan's Resolve",
+                    "vi-vn": "Titan's Resolve",
+                    "tr-tr": "Titan's Resolve",
+                    "pl-pl": "Titan's Resolve"
                   }
                 }
               ],
@@ -1000,7 +1304,15 @@
                 "zh-tw": "輸出超負荷",
                 "zh-cn": "超负荷",
                 "ja-jp": "オーバーロード",
-                "ko-kr": "과충전"
+                "ko-kr": "과충전",
+                "es-mx": "Overloaded",
+                "pt-br": "Overloaded",
+                "de-de": "Overloaded",
+                "fr-fr": "Overloaded",
+                "ru-ru": "Overloaded",
+                "vi-vn": "Overloaded",
+                "tr-tr": "Overloaded",
+                "pl-pl": "Overloaded"
               },
               "text": {
                 "en": "Added in the CommunityDragon snapshot."
@@ -1019,7 +1331,15 @@
                     "zh-tw": "輸出超負荷",
                     "zh-cn": "超负荷",
                     "ja-jp": "オーバーロード",
-                    "ko-kr": "과충전"
+                    "ko-kr": "과충전",
+                    "es-mx": "Overloaded",
+                    "pt-br": "Overloaded",
+                    "de-de": "Overloaded",
+                    "fr-fr": "Overloaded",
+                    "ru-ru": "Overloaded",
+                    "vi-vn": "Overloaded",
+                    "tr-tr": "Overloaded",
+                    "pl-pl": "Overloaded"
                   },
                   "href": "/augments/overloaded"
                 }
@@ -1039,7 +1359,15 @@
                 "zh-tw": "高能量場域",
                 "zh-cn": "电涌力场",
                 "ja-jp": "サージフィールド",
-                "ko-kr": "방출 역장"
+                "ko-kr": "방출 역장",
+                "es-mx": "Surge Field",
+                "pt-br": "Surge Field",
+                "de-de": "Surge Field",
+                "fr-fr": "Surge Field",
+                "ru-ru": "Surge Field",
+                "vi-vn": "Surge Field",
+                "tr-tr": "Surge Field",
+                "pl-pl": "Surge Field"
               },
               "text": {
                 "en": "Added in the CommunityDragon snapshot."
@@ -1058,7 +1386,15 @@
                     "zh-tw": "高能量場域",
                     "zh-cn": "电涌力场",
                     "ja-jp": "サージフィールド",
-                    "ko-kr": "방출 역장"
+                    "ko-kr": "방출 역장",
+                    "es-mx": "Surge Field",
+                    "pt-br": "Surge Field",
+                    "de-de": "Surge Field",
+                    "fr-fr": "Surge Field",
+                    "ru-ru": "Surge Field",
+                    "vi-vn": "Surge Field",
+                    "tr-tr": "Surge Field",
+                    "pl-pl": "Surge Field"
                   },
                   "href": "/augments/surge-field"
                 }
@@ -1084,7 +1420,15 @@
                 "zh-tw": "Aatrox",
                 "zh-cn": "Aatrox",
                 "ja-jp": "Aatrox",
-                "ko-kr": "Aatrox"
+                "ko-kr": "Aatrox",
+                "es-mx": "Aatrox",
+                "pt-br": "Aatrox",
+                "de-de": "Aatrox",
+                "fr-fr": "Aatrox",
+                "ru-ru": "Aatrox",
+                "vi-vn": "Aatrox",
+                "tr-tr": "Aatrox",
+                "pl-pl": "Aatrox"
               },
               "text": {
                 "en": "abilities.W.cooldown_coefficients: [20.0, 18.0, 16.0, 14.0, 12.0, 12.0] → [18.0, 16.5, 15.0, 13.5, 12.0, 12.0]"
@@ -1103,7 +1447,15 @@
                     "zh-tw": "Aatrox",
                     "zh-cn": "Aatrox",
                     "ja-jp": "Aatrox",
-                    "ko-kr": "Aatrox"
+                    "ko-kr": "Aatrox",
+                    "es-mx": "Aatrox",
+                    "pt-br": "Aatrox",
+                    "de-de": "Aatrox",
+                    "fr-fr": "Aatrox",
+                    "ru-ru": "Aatrox",
+                    "vi-vn": "Aatrox",
+                    "tr-tr": "Aatrox",
+                    "pl-pl": "Aatrox"
                   },
                   "href": "/champions/aatrox"
                 }
@@ -1131,7 +1483,15 @@
                 "zh-tw": "Draven",
                 "zh-cn": "Draven",
                 "ja-jp": "Draven",
-                "ko-kr": "Draven"
+                "ko-kr": "Draven",
+                "es-mx": "Draven",
+                "pt-br": "Draven",
+                "de-de": "Draven",
+                "fr-fr": "Draven",
+                "ru-ru": "Draven",
+                "vi-vn": "Draven",
+                "tr-tr": "Draven",
+                "pl-pl": "Draven"
               },
               "text": {
                 "en": "base_stats.attackDamage: 62.0 → 64.0"
@@ -1150,7 +1510,15 @@
                     "zh-tw": "Draven",
                     "zh-cn": "Draven",
                     "ja-jp": "Draven",
-                    "ko-kr": "Draven"
+                    "ko-kr": "Draven",
+                    "es-mx": "Draven",
+                    "pt-br": "Draven",
+                    "de-de": "Draven",
+                    "fr-fr": "Draven",
+                    "ru-ru": "Draven",
+                    "vi-vn": "Draven",
+                    "tr-tr": "Draven",
+                    "pl-pl": "Draven"
                   },
                   "href": "/champions/draven"
                 }
@@ -1178,7 +1546,15 @@
                 "zh-tw": "Elise",
                 "zh-cn": "Elise",
                 "ja-jp": "Elise",
-                "ko-kr": "Elise"
+                "ko-kr": "Elise",
+                "es-mx": "Elise",
+                "pt-br": "Elise",
+                "de-de": "Elise",
+                "fr-fr": "Elise",
+                "ru-ru": "Elise",
+                "vi-vn": "Elise",
+                "tr-tr": "Elise",
+                "pl-pl": "Elise"
               },
               "text": {
                 "en": "abilities.R.effect_amounts.Effect2Amount: [0.0, 12.0, 22.0, 32.0, 42.0, 0.0, 0.0] → [0.0, 14.0, 24.0, 34.0, 44.0, 0.0, 0.0]"
@@ -1197,7 +1573,15 @@
                     "zh-tw": "Elise",
                     "zh-cn": "Elise",
                     "ja-jp": "Elise",
-                    "ko-kr": "Elise"
+                    "ko-kr": "Elise",
+                    "es-mx": "Elise",
+                    "pt-br": "Elise",
+                    "de-de": "Elise",
+                    "fr-fr": "Elise",
+                    "ru-ru": "Elise",
+                    "vi-vn": "Elise",
+                    "tr-tr": "Elise",
+                    "pl-pl": "Elise"
                   },
                   "href": "/champions/elise"
                 }
@@ -1225,7 +1609,15 @@
                 "zh-tw": "Fiora",
                 "zh-cn": "Fiora",
                 "ja-jp": "Fiora",
-                "ko-kr": "Fiora"
+                "ko-kr": "Fiora",
+                "es-mx": "Fiora",
+                "pt-br": "Fiora",
+                "de-de": "Fiora",
+                "fr-fr": "Fiora",
+                "ru-ru": "Fiora",
+                "vi-vn": "Fiora",
+                "tr-tr": "Fiora",
+                "pl-pl": "Fiora"
               },
               "text": {
                 "en": "abilities.R.coefficients.coefficient1: 0.6 → 0.7; base_stats.healthPerLevel: 99.0 → 105.0"
@@ -1244,7 +1636,15 @@
                     "zh-tw": "Fiora",
                     "zh-cn": "Fiora",
                     "ja-jp": "Fiora",
-                    "ko-kr": "Fiora"
+                    "ko-kr": "Fiora",
+                    "es-mx": "Fiora",
+                    "pt-br": "Fiora",
+                    "de-de": "Fiora",
+                    "fr-fr": "Fiora",
+                    "ru-ru": "Fiora",
+                    "vi-vn": "Fiora",
+                    "tr-tr": "Fiora",
+                    "pl-pl": "Fiora"
                   },
                   "href": "/champions/fiora"
                 }
@@ -1278,7 +1678,15 @@
                 "zh-tw": "Kha'Zix",
                 "zh-cn": "Kha'Zix",
                 "ja-jp": "Kha'Zix",
-                "ko-kr": "Kha'Zix"
+                "ko-kr": "Kha'Zix",
+                "es-mx": "Kha'Zix",
+                "pt-br": "Kha'Zix",
+                "de-de": "Kha'Zix",
+                "fr-fr": "Kha'Zix",
+                "ru-ru": "Kha'Zix",
+                "vi-vn": "Kha'Zix",
+                "tr-tr": "Kha'Zix",
+                "pl-pl": "Kha'Zix"
               },
               "text": {
                 "en": "abilities.W.effect_amounts.Effect4Amount: [2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0] → [2.25, 2.25, 2.25, 2.25, 2.25, 2.25, 2.25]; abilities.W.effect_amounts.Effect6Amount: [2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0] → [2.25, 2.25, 2.25, 2.25, 2.25, 2.25, 2.25]"
@@ -1297,7 +1705,15 @@
                     "zh-tw": "Kha'Zix",
                     "zh-cn": "Kha'Zix",
                     "ja-jp": "Kha'Zix",
-                    "ko-kr": "Kha'Zix"
+                    "ko-kr": "Kha'Zix",
+                    "es-mx": "Kha'Zix",
+                    "pt-br": "Kha'Zix",
+                    "de-de": "Kha'Zix",
+                    "fr-fr": "Kha'Zix",
+                    "ru-ru": "Kha'Zix",
+                    "vi-vn": "Kha'Zix",
+                    "tr-tr": "Kha'Zix",
+                    "pl-pl": "Kha'Zix"
                   },
                   "href": "/champions/khazix"
                 }
@@ -1331,7 +1747,15 @@
                 "zh-tw": "Lillia",
                 "zh-cn": "Lillia",
                 "ja-jp": "Lillia",
-                "ko-kr": "Lillia"
+                "ko-kr": "Lillia",
+                "es-mx": "Lillia",
+                "pt-br": "Lillia",
+                "de-de": "Lillia",
+                "fr-fr": "Lillia",
+                "ru-ru": "Lillia",
+                "vi-vn": "Lillia",
+                "tr-tr": "Lillia",
+                "pl-pl": "Lillia"
               },
               "text": {
                 "en": "base_stats.armor: 22.0 → 24.0"
@@ -1350,7 +1774,15 @@
                     "zh-tw": "Lillia",
                     "zh-cn": "Lillia",
                     "ja-jp": "Lillia",
-                    "ko-kr": "Lillia"
+                    "ko-kr": "Lillia",
+                    "es-mx": "Lillia",
+                    "pt-br": "Lillia",
+                    "de-de": "Lillia",
+                    "fr-fr": "Lillia",
+                    "ru-ru": "Lillia",
+                    "vi-vn": "Lillia",
+                    "tr-tr": "Lillia",
+                    "pl-pl": "Lillia"
                   },
                   "href": "/champions/lillia"
                 }
@@ -1378,7 +1810,15 @@
                 "zh-tw": "Nocturne",
                 "zh-cn": "Nocturne",
                 "ja-jp": "Nocturne",
-                "ko-kr": "Nocturne"
+                "ko-kr": "Nocturne",
+                "es-mx": "Nocturne",
+                "pt-br": "Nocturne",
+                "de-de": "Nocturne",
+                "fr-fr": "Nocturne",
+                "ru-ru": "Nocturne",
+                "vi-vn": "Nocturne",
+                "tr-tr": "Nocturne",
+                "pl-pl": "Nocturne"
               },
               "text": {
                 "en": "abilities.R.cooldown_coefficients: [140.0, 115.0, 90.0, 90.0, 90.0, 90.0] → [160.0, 130.0, 100.0, 100.0, 100.0, 100.0]"
@@ -1397,7 +1837,15 @@
                     "zh-tw": "Nocturne",
                     "zh-cn": "Nocturne",
                     "ja-jp": "Nocturne",
-                    "ko-kr": "Nocturne"
+                    "ko-kr": "Nocturne",
+                    "es-mx": "Nocturne",
+                    "pt-br": "Nocturne",
+                    "de-de": "Nocturne",
+                    "fr-fr": "Nocturne",
+                    "ru-ru": "Nocturne",
+                    "vi-vn": "Nocturne",
+                    "tr-tr": "Nocturne",
+                    "pl-pl": "Nocturne"
                   },
                   "href": "/champions/nocturne"
                 }
@@ -1425,7 +1873,15 @@
                 "zh-tw": "Ryze",
                 "zh-cn": "Ryze",
                 "ja-jp": "Ryze",
-                "ko-kr": "Ryze"
+                "ko-kr": "Ryze",
+                "es-mx": "Ryze",
+                "pt-br": "Ryze",
+                "de-de": "Ryze",
+                "fr-fr": "Ryze",
+                "ru-ru": "Ryze",
+                "vi-vn": "Ryze",
+                "tr-tr": "Ryze",
+                "pl-pl": "Ryze"
               },
               "text": {
                 "en": "abilities.E.cost_coefficients: [35.0, 45.0, 55.0, 65.0, 75.0, 85.0] → [40.0, 50.0, 60.0, 70.0, 80.0, 90.0]; base_stats.armorPerLevel: 4.199999809265137 → 4.699999809265137"
@@ -1444,7 +1900,15 @@
                     "zh-tw": "Ryze",
                     "zh-cn": "Ryze",
                     "ja-jp": "Ryze",
-                    "ko-kr": "Ryze"
+                    "ko-kr": "Ryze",
+                    "es-mx": "Ryze",
+                    "pt-br": "Ryze",
+                    "de-de": "Ryze",
+                    "fr-fr": "Ryze",
+                    "ru-ru": "Ryze",
+                    "vi-vn": "Ryze",
+                    "tr-tr": "Ryze",
+                    "pl-pl": "Ryze"
                   },
                   "href": "/champions/ryze"
                 }
@@ -1478,7 +1942,15 @@
                 "zh-tw": "Vi",
                 "zh-cn": "Vi",
                 "ja-jp": "Vi",
-                "ko-kr": "Vi"
+                "ko-kr": "Vi",
+                "es-mx": "Vi",
+                "pt-br": "Vi",
+                "de-de": "Vi",
+                "fr-fr": "Vi",
+                "ru-ru": "Vi",
+                "vi-vn": "Vi",
+                "tr-tr": "Vi",
+                "pl-pl": "Vi"
               },
               "text": {
                 "en": "base_stats.attackDamage: 63.0 → 61.0; base_stats.attackDamagePerLevel: 3.5 → 3.9000000953674316"
@@ -1497,7 +1969,15 @@
                     "zh-tw": "Vi",
                     "zh-cn": "Vi",
                     "ja-jp": "Vi",
-                    "ko-kr": "Vi"
+                    "ko-kr": "Vi",
+                    "es-mx": "Vi",
+                    "pt-br": "Vi",
+                    "de-de": "Vi",
+                    "fr-fr": "Vi",
+                    "ru-ru": "Vi",
+                    "vi-vn": "Vi",
+                    "tr-tr": "Vi",
+                    "pl-pl": "Vi"
                   },
                   "href": "/champions/vi"
                 }
@@ -1537,7 +2017,15 @@
                 "zh-tw": "Cloak and Dagger",
                 "zh-cn": "Cloak and Dagger",
                 "ja-jp": "Cloak and Dagger",
-                "ko-kr": "Cloak and Dagger"
+                "ko-kr": "Cloak and Dagger",
+                "es-mx": "Cloak and Dagger",
+                "pt-br": "Cloak and Dagger",
+                "de-de": "Cloak and Dagger",
+                "fr-fr": "Cloak and Dagger",
+                "ru-ru": "Cloak and Dagger",
+                "vi-vn": "Cloak and Dagger",
+                "tr-tr": "Cloak and Dagger",
+                "pl-pl": "Cloak and Dagger"
               },
               "text": {
                 "en": "Added in the CommunityDragon snapshot."
@@ -1556,7 +2044,15 @@
                     "zh-tw": "Cloak and Dagger",
                     "zh-cn": "Cloak and Dagger",
                     "ja-jp": "Cloak and Dagger",
-                    "ko-kr": "Cloak and Dagger"
+                    "ko-kr": "Cloak and Dagger",
+                    "es-mx": "Cloak and Dagger",
+                    "pt-br": "Cloak and Dagger",
+                    "de-de": "Cloak and Dagger",
+                    "fr-fr": "Cloak and Dagger",
+                    "ru-ru": "Cloak and Dagger",
+                    "vi-vn": "Cloak and Dagger",
+                    "tr-tr": "Cloak and Dagger",
+                    "pl-pl": "Cloak and Dagger"
                   },
                   "href": "/items/773162"
                 }
@@ -1576,7 +2072,15 @@
                 "zh-tw": "Moonflair Spellblade",
                 "zh-cn": "Moonflair Spellblade",
                 "ja-jp": "Moonflair Spellblade",
-                "ko-kr": "Moonflair Spellblade"
+                "ko-kr": "Moonflair Spellblade",
+                "es-mx": "Moonflair Spellblade",
+                "pt-br": "Moonflair Spellblade",
+                "de-de": "Moonflair Spellblade",
+                "fr-fr": "Moonflair Spellblade",
+                "ru-ru": "Moonflair Spellblade",
+                "vi-vn": "Moonflair Spellblade",
+                "tr-tr": "Moonflair Spellblade",
+                "pl-pl": "Moonflair Spellblade"
               },
               "text": {
                 "en": "Added in the CommunityDragon snapshot."
@@ -1595,7 +2099,15 @@
                     "zh-tw": "Moonflair Spellblade",
                     "zh-cn": "Moonflair Spellblade",
                     "ja-jp": "Moonflair Spellblade",
-                    "ko-kr": "Moonflair Spellblade"
+                    "ko-kr": "Moonflair Spellblade",
+                    "es-mx": "Moonflair Spellblade",
+                    "pt-br": "Moonflair Spellblade",
+                    "de-de": "Moonflair Spellblade",
+                    "fr-fr": "Moonflair Spellblade",
+                    "ru-ru": "Moonflair Spellblade",
+                    "vi-vn": "Moonflair Spellblade",
+                    "tr-tr": "Moonflair Spellblade",
+                    "pl-pl": "Moonflair Spellblade"
                   },
                   "href": "/items/773161"
                 }
@@ -1615,7 +2127,15 @@
                 "zh-tw": "Runic Compass",
                 "zh-cn": "Runic Compass",
                 "ja-jp": "Runic Compass",
-                "ko-kr": "Runic Compass"
+                "ko-kr": "Runic Compass",
+                "es-mx": "Runic Compass",
+                "pt-br": "Runic Compass",
+                "de-de": "Runic Compass",
+                "fr-fr": "Runic Compass",
+                "ru-ru": "Runic Compass",
+                "vi-vn": "Runic Compass",
+                "tr-tr": "Runic Compass",
+                "pl-pl": "Runic Compass"
               },
               "text": {
                 "en": "description: 100 Health 50 Base Mana Regen 5 Gold Per 10 Seconds Support Quest Earn 0 gold from this item to transform it into Bounty of Worlds . Shared Riches (0s, max 0 charges) While near an ally champion, damage enemy champions or kill minions to gain gold. Active (3 charges) Places an Invisible Stealth Ward that grants vision. → 60 Health 75 Base Mana Regen 5 Gold Per 10 Seconds Support Quest Earn 0 gold from this item to transform it into Bounty of Worlds . Shared Riches (0s, max 0 charges) While near an ally champion, damage enemy champions or kill minions to gain gold. Active (3 charges) Places an Invisible Stealth Ward that grants vision."
@@ -1634,7 +2154,15 @@
                     "zh-tw": "Runic Compass",
                     "zh-cn": "Runic Compass",
                     "ja-jp": "Runic Compass",
-                    "ko-kr": "Runic Compass"
+                    "ko-kr": "Runic Compass",
+                    "es-mx": "Runic Compass",
+                    "pt-br": "Runic Compass",
+                    "de-de": "Runic Compass",
+                    "fr-fr": "Runic Compass",
+                    "ru-ru": "Runic Compass",
+                    "vi-vn": "Runic Compass",
+                    "tr-tr": "Runic Compass",
+                    "pl-pl": "Runic Compass"
                   }
                 }
               ],
@@ -1661,7 +2189,15 @@
                 "zh-tw": "Zz'Rot Portal",
                 "zh-cn": "Zz'Rot Portal",
                 "ja-jp": "Zz'Rot Portal",
-                "ko-kr": "Zz'Rot Portal"
+                "ko-kr": "Zz'Rot Portal",
+                "es-mx": "Zz'Rot Portal",
+                "pt-br": "Zz'Rot Portal",
+                "de-de": "Zz'Rot Portal",
+                "fr-fr": "Zz'Rot Portal",
+                "ru-ru": "Zz'Rot Portal",
+                "vi-vn": "Zz'Rot Portal",
+                "tr-tr": "Zz'Rot Portal",
+                "pl-pl": "Zz'Rot Portal"
               },
               "text": {
                 "en": "description: 50 Armor 50 Magic Resist 5 Health Regen per 5 seconds Point Runner: Grants +30 of your resistances. → 50 Armor 50 Magic Resist 5 Health Regen per 5 seconds Point Runner: Standing near turrets or Void Gates grants up to 30% Move Speed that builds up over 2 seconds. Active 150s Spawn a Void Gate at the target location for 150 seconds. Every 4 seconds the gate spawns a volatile Voidspawn that travels down the nearest lane."
@@ -1680,7 +2216,15 @@
                     "zh-tw": "Zz'Rot Portal",
                     "zh-cn": "Zz'Rot Portal",
                     "ja-jp": "Zz'Rot Portal",
-                    "ko-kr": "Zz'Rot Portal"
+                    "ko-kr": "Zz'Rot Portal",
+                    "es-mx": "Zz'Rot Portal",
+                    "pt-br": "Zz'Rot Portal",
+                    "de-de": "Zz'Rot Portal",
+                    "fr-fr": "Zz'Rot Portal",
+                    "ru-ru": "Zz'Rot Portal",
+                    "vi-vn": "Zz'Rot Portal",
+                    "tr-tr": "Zz'Rot Portal",
+                    "pl-pl": "Zz'Rot Portal"
                   },
                   "href": "/items/773512"
                 }

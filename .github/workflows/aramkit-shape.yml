@@ -10,6 +10,9 @@ on:
       champion:
         description: Riot numeric champion key
         default: "157"
+      check:
+        description: Also run the whole lane into a scratch directory (about 350 requests)
+        default: "yes"
   push:
     branches: [claude/hexmayhem-breakdown-164w81]
     paths: [scripts/aramkit_shape.py, scripts/aramkit_normalize.py, .github/workflows/aramkit-shape.yml]
@@ -23,7 +26,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Print ARAMKit file shapes and check the lane
+      - name: Print ARAMKit file shapes (and check the lane on request)
         env:
-          CHAMPION: ${{ github.event.inputs.champion || '157' }}
-        run: cd scripts && python3 aramkit_shape.py --champion "$CHAMPION" --check
+          CHAMPION: ${{ github.event.inputs.champion || '56' }}
+          CHECK: ${{ github.event.inputs.check || 'no' }}
+        run: cd scripts && python3 aramkit_shape.py --champion "$CHAMPION" --items $([ "$CHECK" = yes ] && echo --check)
