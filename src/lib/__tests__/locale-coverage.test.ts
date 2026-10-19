@@ -1,7 +1,8 @@
 import { describe, expect, test } from "vitest";
 import championsData from "../../../public/data/champions.json";
 import augmentsData from "../../../public/data/augments.json";
-import { routing, type Locale } from "@/i18n/routing";
+import { routing } from "@/i18n/routing";
+import { LOCALE_META } from "@/i18n/locales";
 import { localizedDescription, localizedName } from "@/lib/i18n/localized-name";
 import { loadChampionDetailData } from "@/lib/champions/detail-data";
 
@@ -10,13 +11,6 @@ type LocalizedRecord = Record<string, unknown> & {
   name: string;
   description?: string;
   wikiDescription?: string;
-};
-
-const localeSuffix: Record<Exclude<Locale, "en">, string> = {
-  "zh-TW": "zh_TW",
-  "zh-CN": "zh_CN",
-  ja: "ja",
-  ko: "ko",
 };
 
 function hasText(value: unknown): value is string {
@@ -34,7 +28,7 @@ describe("locale coverage", () => {
   test("public catalogs keep localized name and augment description coverage above fallback thresholds", () => {
     for (const locale of routing.locales) {
       if (locale === "en") continue;
-      const suffix = localeSuffix[locale];
+      const suffix = LOCALE_META[locale].suffix;
 
       expect(coverage(champions, `name_${suffix}`), `${locale} champion name coverage`).toBeGreaterThanOrEqual(0.9);
       expect(coverage(augments, `name_${suffix}`), `${locale} augment name coverage`).toBeGreaterThanOrEqual(0.8);

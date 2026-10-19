@@ -18,10 +18,12 @@ from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any, Callable
 
+from locale_registry import CODES
+
 
 ROOT = Path(__file__).resolve().parent.parent
 PATCH_NOTES_PATH = ROOT / "public" / "data" / "patch-notes.json"
-SUPPORTED_LOCALES = ("en", "zh-TW", "zh-CN", "ja", "ko")
+SUPPORTED_LOCALES = tuple(CODES)
 DEFAULT_LOCALE = "en"
 USER_AGENT = "wasfunlol-live-seo-verifier/1.0"
 

@@ -19,6 +19,7 @@ from collections import Counter
 from pathlib import Path
 
 from data_paths import INTERNAL_DATA_DIR
+from locale_registry import NAME_FIELD_BY_KEY
 
 
 AUGMENTS_PATH = INTERNAL_DATA_DIR / "augments.json"
@@ -53,12 +54,7 @@ AVAILABILITY_STATUS_ORDER = [
     "conflict",
 ]
 
-LOCALE_FIELDS = {
-    "zh_cn": "name_zh_CN",
-    "zh_tw": "name_zh_TW",
-    "ja": "name_ja",
-    "ko": "name_ko",
-}
+LOCALE_FIELDS = dict(NAME_FIELD_BY_KEY)
 
 
 def read_json(path: Path) -> dict:

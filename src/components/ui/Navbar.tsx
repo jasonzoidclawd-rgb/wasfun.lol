@@ -95,7 +95,7 @@ function LanguageMenu() {
         <span aria-hidden="true" className="h-0 w-0 border-x-4 border-t-[5px] border-x-transparent border-t-[var(--color-text-muted)]" />
       </button>
       {open && (
-        <div id="language-list" className="absolute right-0 top-11 z-[45] w-[230px] border border-[var(--color-border-hover)] bg-[var(--color-bg-card)] py-1.5 shadow-[0_18px_44px_rgba(0,0,0,0.55)]">
+        <div id="language-list" className="absolute right-0 top-11 z-[45] max-h-[min(75vh,600px)] w-[230px] overflow-y-auto border border-[var(--color-border-hover)] bg-[var(--color-bg-card)] py-1.5 shadow-[0_18px_44px_rgba(0,0,0,0.55)]">
           <div className="bc-label px-3.5 py-2">{t("language")}</div>
           {routing.locales.map((loc) => (
             <button
