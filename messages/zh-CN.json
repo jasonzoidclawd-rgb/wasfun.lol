@@ -1274,7 +1274,11 @@
     "newGame": "新的一局",
     "pandoraForGame": "按你手上的强化",
     "pandoraForGameLabel": "按你手上的强化评为 {letter}",
-    "pandoraDepends": "它的价值取决于你手上的强化。"
+    "pandoraDepends": "它的价值取决于你手上的强化。",
+    "headliner": "头牌乐队",
+    "headlinerPrompt": "这局由哪支乐队担纲？点击即可查看规则。",
+    "headlinerNoEffect": "评级目前不会因乐队而改变。",
+    "headlinerAll": "所有乐队"
   },
   "hub": {
     "planTitle": "要拿什么？",
@@ -1416,7 +1420,9 @@
     "simBody": "在任意等级下，针对目标比较不同出装。",
     "advisorTitle": "顾问",
     "advisorBody": "根据你的英雄和回合，为三个强化选项评分。会员专享。",
-    "open": "打开 →"
+    "open": "打开 →",
+    "headlinersTitle": "头牌乐队",
+    "headlinersBody": "每支 ARAM 大乱斗乐队，以及它为对局加入的规则。"
   },
   "bc": {
     "rarity": {
@@ -1718,5 +1724,16 @@
       },
       "englishNote": "技能调整说明为英文。"
     }
+  },
+  "headliners": {
+    "metaTitle": "ARAM 大乱斗 头牌乐队：每支乐队与规则",
+    "metaDescription": "ARAM 大乱斗每支头牌乐队为对局加入的规则，以 Riot 原文呈现。",
+    "title": "头牌乐队",
+    "previewNote": "来自上线前的 PBE 客户端，Riot 仍可能修改。",
+    "liveNote": "来自正式游戏客户端。",
+    "statsNote": "本站所有评级与胜率都是所有乐队对局的平均。目前没有任何来源公布各乐队的数据，因此乐队不会改变这里的任何排名。",
+    "trackHeading": "该乐队路线解锁的强化",
+    "source": "乐队名称与规则均为 Riot 游戏客户端原文。",
+    "openPick": "打开选择界面 →"
   }
 }

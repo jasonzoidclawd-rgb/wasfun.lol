@@ -50,3 +50,7 @@ export function readCombosFile<T>(): Promise<T> {
 export function readPipelineStatusFile<T>(): Promise<T> {
   return parseJsonFile<T>(path.join(process.cwd(), "public", "data", "pipeline-status.json"));
 }
+
+export function readHeadlinersFile<T>(): Promise<T> {
+  return parseJsonFile<T>(path.join(process.cwd(), "public", "data", "headliners.json"));
+}

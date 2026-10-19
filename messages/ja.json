@@ -1274,7 +1274,11 @@
     "newGame": "新しい試合",
     "pandoraForGame": "手持ちのオーグメントに対して",
     "pandoraForGameLabel": "手持ちに対する評価 {letter}",
-    "pandoraDepends": "価値は手持ちのオーグメント次第です。"
+    "pandoraDepends": "価値は手持ちのオーグメント次第です。",
+    "headliner": "ヘッドライナー",
+    "headlinerPrompt": "この試合のバンドはどれですか？タップするとルールが表示されます。",
+    "headlinerNoEffect": "評価はまだバンドによって変わりません。",
+    "headlinerAll": "すべてのバンド"
   },
   "hub": {
     "planTitle": "何を取る？",
@@ -1416,7 +1420,9 @@
     "simBody": "任意のレベルで、ターゲットに対するビルドを比較。",
     "advisorTitle": "アドバイザー",
     "advisorBody": "提示された3つのオーグメントを、チャンピオンとラウンドに合わせて採点。メンバー限定。",
-    "open": "開く →"
+    "open": "開く →",
+    "headlinersTitle": "ヘッドライナー",
+    "headlinersBody": "メイヘムの各バンドと、試合に加わるルール。"
   },
   "bc": {
     "rarity": {
@@ -1718,5 +1724,16 @@
       },
       "englishNote": "スキル調整の説明は英語です。"
     }
+  },
+  "headliners": {
+    "metaTitle": "ARAMメイヘム ヘッドライナー：全バンドとルール",
+    "metaDescription": "ARAMメイヘムの各ヘッドライナーが試合に加えるルールを、Riot の原文で掲載。",
+    "title": "ヘッドライナー",
+    "previewNote": "リリース前の PBE クライアントより。Riot が変更する可能性があります。",
+    "liveNote": "本番のゲームクライアントより。",
+    "statsNote": "このサイトの評価と勝率は、すべてのバンドの試合の平均です。バンド別の数値はまだどこにも公開されていないため、バンドによって順位が変わることはありません。",
+    "trackHeading": "このバンドのトラックで解放されるオーグメント",
+    "source": "バンド名とルールはゲームクライアント内の Riot の原文です。",
+    "openPick": "ピック画面を開く →"
   }
 }

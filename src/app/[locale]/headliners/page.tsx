@@ -1,0 +1,63 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import type { Locale } from "@/i18n/routing";
+import { Link } from "@/i18n/navigation";
+import { headlinerText, loadHeadliners, localizeHeadliners } from "@/lib/headliners";
+import { languageAlternates, localizedUrl } from "@/lib/site";
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "headliners" });
+  return {
+    title: t("metaTitle"),
+    description: t("metaDescription"),
+    alternates: { canonical: localizedUrl("/headliners", locale as Locale), languages: languageAlternates("/headliners") },
+  };
+}
+
+/** Headliners: each band's rule as Riot words it. Reference only; no grade depends on it. */
+export default async function HeadlinersPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const file = await loadHeadliners();
+  if (!file) notFound();
+  const t = await getTranslations("headliners");
+  const bands = localizeHeadliners(file, locale);
+  const intro = headlinerText(file.intro, locale);
+  return (
+    <section className="mx-auto max-w-[1100px] pb-[72px] pt-[clamp(32px,5vw,52px)]">
+      <h1 className="bc-h1 mt-0">{t("title")}</h1>
+      <p className="mt-2 text-[13px] text-[var(--color-text-muted)]">{file.channel === "pbe" ? t("previewNote") : t("liveNote")}</p>
+      {intro && <p className="mt-4 max-w-[720px] text-[16px] leading-normal text-[var(--color-text-secondary)]">{intro}</p>}
+      <p className="mt-3 max-w-[720px] text-[14px] leading-normal text-[var(--color-text-secondary)]">{t("statsNote")}</p>
+      <ul className="mt-7 grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))]">
+        {bands.map((band) => (
+          <li key={band.id} id={band.id} className="bc-card p-6">
+            <h2 className="font-display text-[28px] font-extrabold uppercase leading-none text-[var(--color-text-primary)]">{band.title}</h2>
+            <p className="mt-3 text-[15.5px] font-semibold leading-normal text-[var(--color-text-primary)]">{band.rule}</p>
+            {band.details && band.details !== band.rule && (
+              <p className="mt-2 text-[14.5px] leading-normal text-[var(--color-text-secondary)]">{band.details}</p>
+            )}
+            {band.trackRewards.length > 0 && (
+              <>
+                <h3 className="mt-4 text-xs font-bold uppercase tracking-wider text-[var(--color-text-secondary)]">{t("trackHeading")}</h3>
+                <ul className="mt-1.5 list-disc space-y-1 pl-5 text-[14px] text-[var(--color-text-secondary)]">
+                  {band.trackRewards.map((reward) => (
+                    <li key={reward}>{reward}</li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </li>
+        ))}
+      </ul>
+      <p className="mt-6 text-[12px] leading-snug text-[var(--color-text-muted)]">{t("source")}</p>
+      <p className="mt-2 text-[13px]">
+        <Link href="/pick" className="bc-link">
+          {t("openPick")}
+        </Link>
+      </p>
+    </section>
+  );
+}

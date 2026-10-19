@@ -1,0 +1,223 @@
+#!/usr/bin/env python3
+"""Mayhem Headliners (26.21+) as reference data, from Riot's own client strings.
+
+One band "headlines" each Mayhem game and changes one rule. This step reads the
+band names and rules from the client string tables in all five locales and writes
+`data/internal/headliners.json`. It quotes Riot's text only: no advice, no
+statistics (owner decision "Reference now", 2026-10-19).
+
+The live (`latest`) client is read first. Before the release that carries the
+bands, only PBE has them: the file is then marked `channel: "pbe"` and the site
+labels it a preview. Neither channel carrying the bands leaves the previous file
+in place.
+
+String table keys are stored hashed: `{%010x}` of xxh3_64(lower(name)) masked to
+38 bits. CommunityDragon prints a readable name only for keys it has resolved, so
+each key is looked up by name first and by its precomputed hash second.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+from data_paths import INTERNAL_DATA_DIR
+
+HEADLINERS_PATH = INTERNAL_DATA_DIR / "headliners.json"
+CDRAGON_ROOT = "https://raw.communitydragon.org"
+STRINGTABLE_PATH = "game/{locale}/data/menu/en_us/lol.stringtable.json"
+# Site locale -> CommunityDragon locale, in the site's own locale spelling.
+LOCALES = {"en": "en_us", "zh-TW": "zh_tw", "zh-CN": "zh_cn", "ja": "ja_jp", "ko": "ko_kr"}
+
+# (band id, string-table prefix). Display order follows the client's own list.
+BANDS = (
+    ("kda", "Kiwi_GoH_KDA"),
+    ("pentakill", "Kiwi_GoH_Pentakill"),
+    ("heartsteel", "Kiwi_GoH_Heartsteel"),
+    ("true-damage", "Kiwi_GoH_TrueDamage"),
+    ("command-line", "Kiwi_GoH_CommandLine"),
+    ("cafe-cuties", "Kiwi_GoH_CafeCuties"),
+    ("space-groove", "Kiwi_GoH_Disco"),
+    ("bee-band", "Kiwi_GoH_Bees"),
+)
+FIELDS = (("title", "_Title"), ("rule", "_Short_Desc"), ("details", "_Long_Desc"))
+TRACKS = (1, 2, 3, 4)
+TRACK_REWARDS = (1, 2, 3)
+INTRO_KEY = "{17fe9a3513}"
+
+# Precomputed hash ids for the names above (formula in the module docstring).
+KEY_HASHES: dict[str, str] = {}
+
+_TAG = re.compile(r"<[^>]*>")
+_ICON = re.compile(r"%i:[^%]*%")
+_SPACE = re.compile(r"[ \t ]+")
+
+
+def clean(value: object) -> str | None:
+    """Client markup to plain text; None when nothing readable is left."""
+    if not isinstance(value, str):
+        return None
+    text = re.sub(r"<br\s*/?>", " ", value, flags=re.IGNORECASE)
+    text = _ICON.sub("", _TAG.sub("", text))
+    text = _SPACE.sub(" ", text).strip()
+    # an unresolved @Value@ placeholder would print as code on the page
+    if not text or re.search(r"@[^@\s]+@|\{\{", text):
+        return None
+    return text
+
+
+def _entries(table: object) -> dict:
+    if isinstance(table, dict):
+        entries = table.get("entries", table)
+        return entries if isinstance(entries, dict) else {}
+    return {}
+
+
+def lookup(entries: dict, name: str) -> str | None:
+    for key in (name, name.lower(), KEY_HASHES.get(name)):
+        if key and key in entries:
+            return clean(entries[key])
+    return None
+
+
+def _localized(tables: dict[str, dict], name: str) -> dict[str, str]:
+    out = {}
+    for locale in LOCALES:
+        text = lookup(tables.get(locale, {}), name)
+        if text:
+            out[locale] = text
+    return out
+
+
+def has_bands(en_table: object) -> bool:
+    entries = _entries(en_table)
+    return all(lookup(entries, f"{prefix}_Title") for _, prefix in BANDS)
+
+
+def _track_owner(name_tag: str | None, titles: dict[str, str]) -> str | None:
+    """The band whose English title opens a track's name-tag reward ("Pentakill Name Tag")."""
+    if not name_tag:
+        return None
+    for band_id, title in sorted(titles.items(), key=lambda item: -len(item[1])):
+        if name_tag.lower().startswith(title.lower()):
+            return band_id
+    return None
+
+
+def build_headliners(tables: dict[str, object], *, channel: str, fetched_at: str) -> dict:
+    """`tables` maps site locale -> raw string table payload."""
+    entries = {locale: _entries(tables.get(locale)) for locale in LOCALES}
+    bands = []
+    for band_id, prefix in BANDS:
+        band = {"id": band_id, "key": prefix}
+        for field, suffix in FIELDS:
+            band[field] = _localized(entries, prefix + suffix)
+        band["trackRewards"] = []
+        bands.append(band)
+
+    titles = {band["id"]: band["title"].get("en", "") for band in bands}
+    by_id = {band["id"]: band for band in bands}
+    for track in TRACKS:
+        owner = _track_owner(lookup(entries["en"], f"Kiwi_26S3_Reward_B{track}NameTag"), titles)
+        if owner is None:
+            continue
+        rewards = [
+            _localized(entries, f"Kiwi_26S3_LCU_Progression_B{track}_AugmentReward{n}_Desc")
+            for n in TRACK_REWARDS
+        ]
+        by_id[owner]["trackRewards"] = [reward for reward in rewards if reward.get("en")]
+        by_id[owner]["track"] = track
+
+    return {
+        "schemaVersion": 1,
+        "channel": channel,
+        "fetchedAt": fetched_at,
+        "source": f"cdragon:{channel}:lol.stringtable",
+        "intro": _localized(entries, INTRO_KEY),
+        "bands": bands,
+    }
+
+
+def validate(data: dict) -> list[str]:
+    problems = []
+    for band in data.get("bands", []):
+        for field, _ in FIELDS:
+            if not band.get(field, {}).get("en"):
+                problems.append(f"{band['id']}: no English {field}")
+    if len(data.get("bands", [])) != len(BANDS):
+        problems.append("band count changed")
+    return problems
+
+
+def _fetch(channel: str, cdragon_locale: str) -> object:
+    from scrape_mayhem_augments_cdragon import fetch_json
+
+    return fetch_json(f"{CDRAGON_ROOT}/{channel}/{STRINGTABLE_PATH.format(locale=cdragon_locale)}")
+
+
+def fetch_tables() -> tuple[str, dict[str, object]] | None:
+    for channel in ("latest", "pbe"):
+        en = _fetch(channel, LOCALES["en"])
+        if not has_bands(en):
+            print(f"  {channel}: no Headliner strings")
+            continue
+        tables = {"en": en}
+        for locale, cdragon_locale in LOCALES.items():
+            if locale != "en":
+                tables[locale] = _fetch(channel, cdragon_locale)
+        return channel, tables
+    return None
+
+
+def read_extract(path: Path) -> tuple[str, dict[str, object], dict[str, str]]:
+    """A saved string extract (.headliners-fixtures/pbe-headliner-strings.json shape).
+
+    {"channel", "strings": {cdragon or site locale: {hash or name: value}},
+     "keyNames": {hash: name}}. Hashed keys are renamed through `keyNames`;
+    the name -> hash map comes back so the live fetch can find the same keys.
+    """
+    extract = json.loads(path.read_text(encoding="utf-8"))
+    names = {h: n for h, n in (extract.get("keyNames") or {}).items() if isinstance(n, str)}
+    by_cdragon = {cdragon: site for site, cdragon in LOCALES.items()}
+    tables = {
+        by_cdragon.get(locale, locale): {"entries": {names.get(key, key): value for key, value in strings.items()}}
+        for locale, strings in extract["strings"].items()
+    }
+    return str(extract.get("channel") or "pbe"), tables, {n: h for h, n in names.items()}
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--output", type=Path, default=HEADLINERS_PATH)
+    parser.add_argument("--from-extract", type=Path, help="build from a saved string extract instead of fetching")
+    args = parser.parse_args()
+
+    if args.from_extract:
+        channel, tables, hashes = read_extract(args.from_extract)
+        wanted = [name for name in hashes if name.startswith(("Kiwi_GoH_", "Kiwi_26S3_Reward_B", "Kiwi_26S3_LCU_Progression_B"))]
+        print("Key hashes (for KEY_HASHES):")
+        print(json.dumps({name: hashes[name] for name in sorted(wanted)}, indent=4))
+    else:
+        fetched = fetch_tables()
+        if fetched is None:
+            print("No client carries Headliner strings; keeping the previous file.")
+            return 0
+        channel, tables = fetched
+    data = build_headliners(
+        tables, channel=channel, fetched_at=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    )
+    problems = validate(data)
+    if problems:
+        print("Headliners not written: " + "; ".join(problems), file=sys.stderr)
+        return 1
+    args.output.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"Wrote {args.output} ({channel}, {len(data['bands'])} bands)")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

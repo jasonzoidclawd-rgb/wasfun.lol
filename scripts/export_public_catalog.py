@@ -199,6 +199,9 @@ def export_public_catalog(
     # statistic. Its optional lane may not have produced a file yet.
     if (internal_dir / "champion-mode-balance.json").exists():
         copy_json(internal_dir / "champion-mode-balance.json", public_dir / "champion-mode-balance.json")
+    # Headliner bands and rules: Riot's client text, not a statistic (optional lane).
+    if (internal_dir / "headliners.json").exists():
+        copy_json(internal_dir / "headliners.json", public_dir / "headliners.json")
 
     forbidden_telemetry = {
         "win_rate",

@@ -1274,7 +1274,11 @@
     "newGame": "새 게임",
     "pandoraForGame": "보유한 증강 기준",
     "pandoraForGameLabel": "보유한 증강 기준 등급 {letter}",
-    "pandoraDepends": "가치는 보유한 증강에 따라 달라집니다."
+    "pandoraDepends": "가치는 보유한 증강에 따라 달라집니다.",
+    "headliner": "헤드라이너",
+    "headlinerPrompt": "이번 게임의 밴드는 무엇인가요? 누르면 규칙이 보입니다.",
+    "headlinerNoEffect": "등급은 아직 밴드에 따라 바뀌지 않습니다.",
+    "headlinerAll": "모든 밴드"
   },
   "hub": {
     "planTitle": "무엇을 고를까요?",
@@ -1416,7 +1420,9 @@
     "simBody": "어떤 레벨에서든 대상을 두고 빌드를 비교합니다.",
     "advisorTitle": "어드바이저",
     "advisorBody": "챔피언과 라운드에 맞춰 제시된 증강 세 개를 평가합니다. 멤버 전용.",
-    "open": "열기 →"
+    "open": "열기 →",
+    "headlinersTitle": "헤드라이너",
+    "headlinersBody": "아수라장의 모든 밴드와 각 밴드가 게임에 더하는 규칙."
   },
   "bc": {
     "rarity": {
@@ -1718,5 +1724,16 @@
       },
       "englishNote": "스킬 조정 설명은 영어입니다."
     }
+  },
+  "headliners": {
+    "metaTitle": "ARAM 아수라장 헤드라이너: 모든 밴드와 규칙",
+    "metaDescription": "아수라장 헤드라이너가 게임에 더하는 규칙을 Riot 원문 그대로 소개합니다.",
+    "title": "헤드라이너",
+    "previewNote": "출시 전 PBE 클라이언트 기준입니다. Riot이 변경할 수 있습니다.",
+    "liveNote": "라이브 게임 클라이언트 기준입니다.",
+    "statsNote": "이 사이트의 모든 등급과 승률은 모든 밴드의 게임을 평균한 값입니다. 아직 밴드별 수치를 공개하는 곳이 없어, 밴드에 따라 순위가 바뀌지 않습니다.",
+    "trackHeading": "이 밴드 트랙에서 해금되는 증강",
+    "source": "밴드 이름과 규칙은 게임 클라이언트의 Riot 원문입니다.",
+    "openPick": "선택 화면 열기 →"
   }
 }
