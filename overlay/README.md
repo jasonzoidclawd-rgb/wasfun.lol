@@ -18,9 +18,9 @@ macOS applies the permission after the app is reopened; until then the tray
 says so, and its "Screen Recording settings…" item opens the right pane. The
 bundle is ad-hoc signed (`signingIdentity: "-"`), and macOS ties an ad-hoc
 grant to that exact build, so every rebuild needs the grant again:
-`tccutil reset ScreenCapture com.mayhem-oracle.overlay`, reopen the app, allow
-it. The game window is found in the system window list by its title
-(`game_window/macos.rs`); nothing reads the game process.
+`tccutil reset ScreenCapture` with the `identifier` from `tauri.conf.json`,
+reopen the app, allow it. The game window is found in the system window list
+by its title (`game_window/macos.rs`); nothing reads the game process.
 
 Member sign-in and the contribution collector are parked: their Rust modules
 still compile, but nothing calls them.
