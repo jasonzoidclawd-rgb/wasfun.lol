@@ -2,7 +2,8 @@
 //!
 //! The menu shows one status line (what the overlay is doing, or what blocks
 //! it) and has three actions: toggle the on-screen diagnostics, check for
-//! updates and exit. The frontend writes the status line; the icon tooltip
+//! updates and exit. On macOS it also opens the Screen Recording settings,
+//! because a missing grant hides the overlay along with its status. The frontend writes the status line; the icon tooltip
 //! repeats it.
 
 use tauri::menu::{Menu, MenuItem, PredefinedMenuItem};
@@ -13,6 +14,13 @@ pub const TRAY_STATUS: &str = "status";
 pub const TRAY_DIAGNOSTICS: &str = "diagnostics";
 pub const TRAY_CHECK_UPDATES: &str = "check-updates";
 pub const TRAY_QUIT: &str = "quit";
+#[cfg(target_os = "macos")]
+pub const TRAY_SCREEN_RECORDING: &str = "screen-recording";
+
+/// System Settings › Privacy & Security › Screen Recording.
+#[cfg(target_os = "macos")]
+const SCREEN_RECORDING_SETTINGS: &str =
+    "x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture";
 
 pub const CHECK_FOR_UPDATES_EVENT: &str = "check-for-updates";
 pub const TOGGLE_DIAGNOSTICS_EVENT: &str = "toggle-diagnostics";
@@ -57,6 +65,17 @@ pub fn build(app: &AppHandle) -> tauri::Result<()> {
     )?;
     let quit = MenuItem::with_id(app, TRAY_QUIT, "Exit", true, None::<&str>)?;
     let menu = Menu::with_items(app, &[&status, &separator, &diagnostics, &updates, &quit])?;
+    #[cfg(target_os = "macos")]
+    menu.insert(
+        &MenuItem::with_id(
+            app,
+            TRAY_SCREEN_RECORDING,
+            "Screen Recording settings…",
+            true,
+            None::<&str>,
+        )?,
+        2,
+    )?;
 
     let mut builder = TrayIconBuilder::with_id("wasfun")
         .menu(&menu)
@@ -84,6 +103,12 @@ fn handle_menu_event(app: &AppHandle, id: &str) {
             let _ = app.emit(CHECK_FOR_UPDATES_EVENT, ());
         }
         TRAY_QUIT => app.exit(0),
+        #[cfg(target_os = "macos")]
+        TRAY_SCREEN_RECORDING => {
+            let _ = std::process::Command::new("/usr/bin/open")
+                .arg(SCREEN_RECORDING_SETTINGS)
+                .spawn();
+        }
         _ => {}
     }
 }
