@@ -7,12 +7,13 @@ import { RARITIES } from "@/lib/score/engine";
 import { loadScorePack } from "@/lib/score/pack";
 import { tierRows } from "@/lib/score/tier-rows";
 import { pageMetadata } from "@/lib/seo/page-metadata";
+import { statisticsPatchTitle } from "@/lib/seo/patch-title";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "tiers" });
   const route = "/tier-list";
-  return pageMetadata({ locale, path: route, title: t("indexTitle"), description: t("indexLead") });
+  return pageMetadata({ locale, path: route, title: await statisticsPatchTitle(locale, t("indexTitle")), description: t("indexLead") });
 }
 
 /** The augment tier lists' index: the top of each rarity, and a link to the full list. */
