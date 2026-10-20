@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { getStatsProvider } from "@/lib/data/stats-provider";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import type { Locale } from "@/i18n/routing";
 import { PRERENDERED_LOCALES } from "@/i18n/locales";
 import { ChampionHeader, type HeaderChampion } from "@/components/champions/ChampionHeader";
 import { PlanView } from "@/components/champion-plans/PlanView";
@@ -19,7 +18,7 @@ import { PICK_MIN_GAMES } from "@/lib/augments/pick-stages";
 import { loadIconIndex, loadItemNames } from "@/lib/score/assets";
 import { loadScorePack } from "@/lib/score/pack";
 import { buildPickPayload } from "@/lib/score/pick-payload";
-import { languageAlternates, localizedUrl } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 
 // Languages outside PRERENDERED_LOCALES render on first visit; unknown
 // params still 404 through the page's own notFound().
@@ -42,11 +41,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const t = await getTranslations({ locale, namespace: "planMeter" });
   const name = localizedName(champ, locale);
   const route = `/champions/${slug}/plan`;
-  return {
-    title: t("metaTitle", { champion: name }),
-    description: t("metaDescription", { champion: name }),
-    alternates: { canonical: localizedUrl(route, locale as Locale), languages: languageAlternates(route) },
-  };
+  return pageMetadata({ locale, path: route, title: t("metaTitle", { champion: name }), description: t("metaDescription", { champion: name }) });
 }
 
 /**

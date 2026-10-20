@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "title": "wasfun.lol — Trợ thủ ARAM Mayhem",
-    "description": "Bảng xếp hạng theo thời gian thực, gợi ý Lõi Nâng Cấp và phân tích phiên bản cho chế độ ARAM Mayhem của Liên Minh Huyền Thoại."
+    "title": "ARAM Mayhem: bảng xếp hạng Lõi Nâng Cấp và lối lên đồ",
+    "description": "Bảng xếp hạng Lõi Nâng Cấp ARAM Mayhem, tỉ lệ thắng Lõi Nâng Cấp riêng của từng tướng theo mỗi lượt chọn, lối lên đồ và ghi chú phiên bản Liên Minh Huyền Thoại."
   },
   "nav": {
     "home": "Trang chủ",
@@ -497,7 +497,7 @@
     "detailStrongOn": "Mạnh trên các tướng",
     "detailKitSynergy": "Cộng hưởng bộ kỹ năng",
     "patchSummaryTitle": "Tóm tắt phiên bản",
-    "patchSummaryBody": "Trang Lõi Nâng Cấp {name} này phản ánh dữ liệu Arena Mayhem công khai cho phiên bản {patch}.",
+    "patchSummaryBody": "Trang Lõi Nâng Cấp {name} này phản ánh dữ liệu ARAM Mayhem công khai cho phiên bản {patch}.",
     "patchSummaryRemoved": "{name} đã bị gỡ khỏi kho hiện tại.",
     "sortRarity": "Sắp xếp: Độ hiếm",
     "subtitleNoPatch": "{count} Lõi Nâng Cấp đang có",
@@ -530,7 +530,7 @@
     "metaDetailTitle": "{name} – Trang bị ARAM Mayhem",
     "metaDetailDescription": "Xem chỉ số, giá, hiệu ứng, công thức ghép và điều chỉnh ARAM Mayhem của {name}.",
     "patchSummaryTitle": "Tóm tắt phiên bản",
-    "patchSummaryBody": "Trang trang bị {name} này phản ánh dữ liệu Arena Mayhem công khai cho phiên bản {patch}.",
+    "patchSummaryBody": "Trang trang bị {name} này phản ánh dữ liệu ARAM Mayhem công khai cho phiên bản {patch}.",
     "tierStarter": "Khởi đầu",
     "tierBasic": "Cơ bản",
     "tierEpic": "Sử thi",

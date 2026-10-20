@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "title": "wasfun.lol — Compañero de ARAM Mayhem",
-    "description": "Listas de tiers en tiempo real, recomendaciones de aumentos y análisis de parches para el modo ARAM Mayhem de League of Legends."
+    "title": "ARAM: Caos – tier list de aumentos y builds",
+    "description": "Tier lists de aumentos de ARAM: Caos (ARAM Mayhem), la tasa de victorias de los aumentos de cada campeón por elección, builds y notas del parche de League of Legends."
   },
   "nav": {
     "home": "Inicio",
@@ -239,12 +239,12 @@
   "champion": {
     "indexTitle": "Campeones",
     "indexSubtitle": "{count} campeones: haz clic en cualquiera para ver sus aumentos clasificados para ese campeón",
-    "metaTitle": "Campeones de ARAM Mayhem",
-    "metaDescription": "Explora todos los campeones de ARAM Mayhem con tiers en vivo, tasas de victorias, tasas de selección y estadísticas de campeones localizadas.",
-    "metaDescriptionNoPickRate": "Explora todos los campeones de ARAM Mayhem con tiers en vivo, tasas de victorias y estadísticas de campeones localizadas.",
-    "metaDescriptionPartialPickRate": "Explora todos los campeones de ARAM Mayhem con tiers en vivo, tasas de victorias, tasas de selección cuando estén disponibles y estadísticas de campeones localizadas.",
-    "metaDetailTitle": "Guía de {name} en ARAM Mayhem: aumentos, botas y builds",
-    "metaDetailDescription": "{name} en el parche {patch} de ARAM Mayhem: aumentos calificados, botas y órdenes de build, además de la pantalla de elección para tu partida.",
+    "metaTitle": "Campeones de ARAM: Caos",
+    "metaDescription": "Explora todos los campeones de ARAM: Caos con tiers en vivo, tasas de victorias, tasas de selección y estadísticas de campeones localizadas.",
+    "metaDescriptionNoPickRate": "Explora todos los campeones de ARAM: Caos con tiers en vivo, tasas de victorias y estadísticas de campeones localizadas.",
+    "metaDescriptionPartialPickRate": "Explora todos los campeones de ARAM: Caos con tiers en vivo, tasas de victorias, tasas de selección cuando estén disponibles y estadísticas de campeones localizadas.",
+    "metaDetailTitle": "Guía de {name} en ARAM: Caos – aumentos, botas y builds",
+    "metaDetailDescription": "{name} en el parche {patch} de ARAM: Caos: aumentos calificados, botas y órdenes de build, además de la pantalla de elección para tu partida.",
     "augments": "Mejores aumentos",
     "builds": "Build recomendada",
     "combos": "Sinergias de combos",
@@ -463,10 +463,10 @@
   "augments": {
     "title": "Aumentos",
     "subtitle": "{count} aumentos activos · Parche {patch}",
-    "metaTitle": "Aumentos de ARAM Mayhem",
-    "metaDescription": "Todos los aumentos de ARAM Mayhem con sus tasas de victorias y de selección entre todos los campeones, rareza, cambios de parche y aumentos retirados.",
+    "metaTitle": "Aumentos de ARAM: Caos",
+    "metaDescription": "Todos los aumentos de ARAM: Caos con sus tasas de victorias y de selección entre todos los campeones, rareza, cambios de parche y aumentos retirados.",
     "metaDetailTitle": "Guía del aumento {name}",
-    "metaDetailDescription": "{name} es un aumento de {rarity} de ARAM Mayhem. Consulta el contexto de su efecto, su estado en el parche y los mejores combos públicos con campeones.",
+    "metaDetailDescription": "{name} es un aumento de {rarity} de ARAM: Caos. Consulta el contexto de su efecto, su estado en el parche y los mejores combos públicos con campeones.",
     "search": "Buscar por nombre, set o efecto...",
     "sortWinRate": "Ordenar: tasa de victorias",
     "sortName": "Ordenar: nombre",
@@ -497,7 +497,7 @@
     "detailStrongOn": "Fuerte en campeones",
     "detailKitSynergy": "Sinergia con el kit",
     "patchSummaryTitle": "Resumen del parche",
-    "patchSummaryBody": "Esta página del aumento {name} refleja los datos públicos de Arena Mayhem para el parche {patch}.",
+    "patchSummaryBody": "Esta página del aumento {name} refleja los datos públicos de ARAM: Caos para el parche {patch}.",
     "patchSummaryRemoved": "{name} se eliminó del grupo actual.",
     "sortRarity": "Ordenar: rareza",
     "subtitleNoPatch": "{count} aumentos activos",
@@ -525,12 +525,12 @@
     "detailVsRarity": "vs prom. de {rarity}"
   },
   "items": {
-    "title": "Objetos de ARAM Mayhem",
+    "title": "Objetos de ARAM: Caos",
     "subtitle": "Objetos exclusivos de Mayhem y estadísticas de objetos modificadas",
-    "metaDetailTitle": "{name}: objeto de ARAM Mayhem",
-    "metaDetailDescription": "Consulta las estadísticas, el costo, los efectos, las recetas y las modificaciones de ARAM Mayhem de {name}.",
+    "metaDetailTitle": "{name}: objeto de ARAM: Caos",
+    "metaDetailDescription": "Consulta las estadísticas, el costo, los efectos, las recetas y las modificaciones de ARAM: Caos de {name}.",
     "patchSummaryTitle": "Resumen del parche",
-    "patchSummaryBody": "Esta página del objeto {name} refleja los datos públicos de Arena Mayhem para el parche {patch}.",
+    "patchSummaryBody": "Esta página del objeto {name} refleja los datos públicos de ARAM: Caos para el parche {patch}.",
     "tierStarter": "Inicial",
     "tierBasic": "Básico",
     "tierEpic": "Épico",
@@ -1325,10 +1325,10 @@
     "liftColumn": "Puntos por encima o por debajo del aumento de {rarity} promedio, todos los campeones"
   },
   "tiers": {
-    "indexTitle": "Listas de tiers de aumentos de ARAM Mayhem",
+    "indexTitle": "Listas de tiers de aumentos de ARAM: Caos",
     "indexLead": "Letras de los aumentos calificados, entre todos los campeones. Las letras con contorno tienen pocos datos o son inciertas. Elige una rareza.",
     "title": "Lista de tiers de aumentos de {rarity}",
-    "metaDescription": "Aumentos de {rarity} en ARAM: Mayhem, calificados de S a D entre todos los campeones, con tasas de victorias y de selección.",
+    "metaDescription": "Aumentos de {rarity} en ARAM: Caos, calificados de S a D entre todos los campeones, con tasas de victorias y de selección.",
     "lead": "Las letras comparan cada aumento con los demás aumentos de {rarity}, entre todos los campeones. Una letra solo cambia cuando los datos pueden ordenar la diferencia.",
     "colAugment": "Aumento",
     "colVsAverage": "vs promedio",
@@ -1580,7 +1580,7 @@
     "footnoteChampion": "La tasa de victorias y la tasa de selección son las propias de {champion} con cada aumento, de {source}; una elección las muestra solo para esa elección. Las filas con menos de {min} partidas aparecen atenuadas y al final. Los motivos de encaje provienen de nuestro motor de calificación.",
     "wrNote_globalCopy": "La tasa de victorias de aumentos por campeón de la fuente es una copia del valor global.",
     "wrNote_championSpecific": "{source} publica tasas de victorias de aumentos específicas por campeón, pero esta tabla solo muestra el valor de cada aumento entre todos los campeones.",
-    "metaTitle": "Plan de {champion} en ARAM Mayhem: aumentos que tomar",
+    "metaTitle": "Plan de {champion} en ARAM: Caos – aumentos que tomar",
     "metaDescription": "Todos los aumentos disponibles para {champion}, con la tasa de victorias y la tasa de selección propias de {champion}, en general y en cada elección.",
     "unavailable": "Los planes no están disponibles en este momento.",
     "pickerTitle": "Planes por campeón",

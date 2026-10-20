@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "title": "wasfun.lol — ARAM 메이헴 도우미",
-    "description": "실시간 티어 리스트, 증강 추천, 패치 분석. 리그 오브 레전드 ARAM 메이헴 모드 전용."
+    "title": "무작위 총력전: 아수라장 증강 티어 리스트와 빌드",
+    "description": "리그 오브 레전드 무작위 총력전: 아수라장(ARAM Mayhem)의 증강 티어 리스트, 챔피언별·선택 차례별 증강 승률, 아이템 빌드와 패치 노트."
   },
   "nav": {
     "home": "홈",
@@ -176,12 +176,12 @@
   "champion": {
     "indexTitle": "챔피언",
     "indexSubtitle": "{count}명의 챔피언 — 클릭하여 해당 챔피언에 맞춘 증강 순위 확인",
-    "metaTitle": "ARAM 메이헴 챔피언",
-    "metaDescription": "모든 ARAM 메이헴 챔피언의 실시간 티어, 승률, 선택률, 현지화된 챔피언 스탯을 확인하세요.",
-    "metaDescriptionNoPickRate": "모든 ARAM 메이헴 챔피언의 실시간 티어, 승률, 현지화된 챔피언 스탯을 확인하세요.",
-    "metaDescriptionPartialPickRate": "모든 ARAM 메이헴 챔피언의 실시간 티어, 승률, 제공되는 범위의 선택률, 현지화된 챔피언 스탯을 확인하세요.",
-    "metaDetailTitle": "{name} ARAM 메이헴 가이드: 증강, 신발, 빌드",
-    "metaDetailDescription": "ARAM 메이헴 패치 {patch}의 {name}: 증강 등급, 신발, 빌드 순서와 게임 중 쓰는 선택 화면.",
+    "metaTitle": "무작위 총력전: 아수라장 챔피언",
+    "metaDescription": "모든 아수라장 챔피언의 실시간 티어, 승률, 선택률, 현지화된 챔피언 스탯을 확인하세요.",
+    "metaDescriptionNoPickRate": "모든 아수라장 챔피언의 실시간 티어, 승률, 현지화된 챔피언 스탯을 확인하세요.",
+    "metaDescriptionPartialPickRate": "모든 아수라장 챔피언의 실시간 티어, 승률, 제공되는 범위의 선택률, 현지화된 챔피언 스탯을 확인하세요.",
+    "metaDetailTitle": "{name} 아수라장 공략: 증강, 신발, 빌드",
+    "metaDetailDescription": "무작위 총력전: 아수라장 패치 {patch}의 {name}: 증강 등급, 신발, 빌드 순서와 게임 중 쓰는 선택 화면.",
     "augments": "최고 증강",
     "builds": "추천 빌드",
     "combos": "콤보 시너지",
@@ -381,10 +381,10 @@
   "augments": {
     "title": "증강",
     "subtitle": "{count}개 사용 가능 증강 · 패치 {patch}",
-    "metaTitle": "ARAM 메이헴 증강",
-    "metaDescription": "ARAM 메이헴 모든 증강의 전체 챔피언 승률·선택률, 희귀도, 패치 변경, 삭제된 증강.",
+    "metaTitle": "무작위 총력전: 아수라장 증강",
+    "metaDescription": "아수라장 모든 증강의 전체 챔피언 승률·선택률, 희귀도, 패치 변경, 삭제된 증강.",
     "metaDetailTitle": "{name} 증강 가이드",
-    "metaDetailDescription": "{name}은 {rarity} ARAM 메이헴 증강입니다. 효과 맥락, 패치 상태, 공개 챔피언 강력 조합을 확인하세요.",
+    "metaDetailDescription": "{name}은 {rarity} 아수라장 증강입니다. 효과 맥락, 패치 상태, 공개 챔피언 강력 조합을 확인하세요.",
     "search": "이름, 세트, 효과 검색...",
     "sortWinRate": "정렬: 승률",
     "sortName": "정렬: 이름",
@@ -443,10 +443,10 @@
     "detailVsRarity": "{rarity} 평균 대비"
   },
   "items": {
-    "title": "ARAM 메이헴 아이템",
+    "title": "아수라장 아이템",
     "subtitle": "메이헴 전용 아이템 및 수정된 아이템 데이터",
-    "metaDetailTitle": "{name} ARAM 메이헴 아이템",
-    "metaDetailDescription": "{name}의 아이템 스탯, 가격, 효과, 조합식, ARAM 메이헴 변경 사항을 확인하세요.",
+    "metaDetailTitle": "{name} 아수라장 아이템",
+    "metaDetailDescription": "{name}의 아이템 스탯, 가격, 효과, 조합식, 아수라장 변경 사항을 확인하세요.",
     "patchSummaryTitle": "패치 요약",
     "patchSummaryBody": "이 {name} 아이템 페이지는 {patch} 패치의 ARAM 메이헴 공개 데이터를 반영합니다.",
     "tierStarter": "시작",
@@ -1325,10 +1325,10 @@
     "liftColumn": "{rarity} 증강 평균 대비 차이(%p, 전체 챔피언)"
   },
   "tiers": {
-    "indexTitle": "ARAM 대혼란 증강 티어 리스트",
+    "indexTitle": "아수라장 증강 티어 리스트",
     "indexLead": "등급이 매겨진 증강의 등급(전체 챔피언 합계). 테두리 등급은 데이터가 부족하거나 불확실합니다. 희귀도를 고르세요.",
     "title": "{rarity} 증강 티어 리스트",
-    "metaDescription": "ARAM 대혼란의 {rarity} 증강을 전체 챔피언 합계로 S~D 등급과 승률·선택률과 함께 보여 줍니다.",
+    "metaDescription": "무작위 총력전: 아수라장의 {rarity} 증강을 전체 챔피언 합계로 S~D 등급과 승률·선택률과 함께 보여 줍니다.",
     "lead": "등급은 각 증강을 다른 {rarity} 증강과 전체 챔피언 합계로 비교한 것입니다. 데이터로 차이를 구분할 수 있을 때만 등급이 바뀝니다.",
     "colAugment": "증강",
     "colVsAverage": "평균 대비",
@@ -1580,7 +1580,7 @@
     "footnoteChampion": "승률과 픽률은 {champion} 자체의 증강별 수치이며 출처는 {source}입니다. 픽을 선택하면 해당 픽의 수치만 표시합니다. {min}게임 미만인 행은 흐리게 표시되고 마지막에 놓입니다. 조합 이유는 저희 평가 엔진에서 나옵니다.",
     "wrNote_globalCopy": "출처의 챔피언별 증강 WR은 전체 WR을 복사한 값입니다.",
     "wrNote_championSpecific": "{source}는 챔피언별 증강 승률을 공개하지만, 이 표에는 각 증강의 전체 챔피언 합산 수치만 표시합니다.",
-    "metaTitle": "{champion} ARAM 아수라장 플랜: 골라야 할 증강",
+    "metaTitle": "{champion} 아수라장 플랜: 골라야 할 증강",
     "metaDescription": "{champion}에서 이용 가능한 모든 증강을 {champion} 자체의 승률·픽률(전체 및 픽별)과 함께 표시합니다.",
     "unavailable": "플랜을 지금 사용할 수 없습니다.",
     "pickerTitle": "챔피언 플랜",

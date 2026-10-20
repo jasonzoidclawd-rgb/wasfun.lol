@@ -5,13 +5,12 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AugmentTierRows } from "@/components/tiers/AugmentTierRows";
 import { Link } from "@/i18n/navigation";
-import type { Locale } from "@/i18n/routing";
 import { PRERENDERED_LOCALES } from "@/i18n/locales";
 import { loadIconIndex } from "@/lib/score/assets";
 import { RARITIES, type Rarity } from "@/lib/score/engine";
 import { loadScorePack } from "@/lib/score/pack";
 import { tierRows } from "@/lib/score/tier-rows";
-import { languageAlternates, localizedUrl } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 
 // Languages outside PRERENDERED_LOCALES render on first visit; unknown
 // params still 404 through the page's own notFound().
@@ -28,11 +27,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const tp = await getTranslations({ locale, namespace: "pick" });
   const name = tp(`rarity_${rarity}`);
   const route = `/tier-list/${rarity}`;
-  return {
-    title: t("title", { rarity: name }),
-    description: t("metaDescription", { rarity: name }),
-    alternates: { canonical: localizedUrl(route, locale as Locale), languages: languageAlternates(route) },
-  };
+  return pageMetadata({ locale, path: route, title: t("title", { rarity: name }), description: t("metaDescription", { rarity: name }) });
 }
 
 export default async function RarityTierList({ params }: { params: Promise<{ locale: string; rarity: string }> }) {

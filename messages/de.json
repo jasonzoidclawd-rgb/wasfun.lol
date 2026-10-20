@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "title": "wasfun.lol — Begleiter für ARAM Mayhem",
-    "description": "Tier-Listen in Echtzeit, Verstärkungsempfehlungen und Patchanalysen für den Modus ARAM Mayhem in League of Legends."
+    "title": "ARAM: Chaos – Tier-Liste der Augmentierungen und Builds",
+    "description": "Tier-Listen der Augmentierungen in ARAM: Chaos (ARAM Mayhem), die Siegesraten der Augmentierungen jedes Champions je Wahl, Builds und Patchnotes für League of Legends."
   },
   "nav": {
     "home": "Start",
@@ -239,12 +239,12 @@
   "champion": {
     "indexTitle": "Champions",
     "indexSubtitle": "{count} Champions – klicke auf einen, um seine Verstärkungen für ihn gerankt zu sehen",
-    "metaTitle": "ARAM-Mayhem-Champions",
-    "metaDescription": "Alle ARAM-Mayhem-Champions mit aktuellen Tiers, Siegesraten, Pickraten und lokalisierten Champion-Werten.",
-    "metaDescriptionNoPickRate": "Alle ARAM-Mayhem-Champions mit aktuellen Tiers, Siegesraten und lokalisierten Champion-Werten.",
-    "metaDescriptionPartialPickRate": "Alle ARAM-Mayhem-Champions mit aktuellen Tiers, Siegesraten, Pickraten (wo verfügbar) und lokalisierten Champion-Werten.",
-    "metaDetailTitle": "{name}-Guide für ARAM Mayhem: Verstärkungen, Stiefel und Builds",
-    "metaDetailDescription": "{name} in ARAM Mayhem, Patch {patch}: bewertete Verstärkungen, Stiefel und Kaufreihenfolgen sowie der Wahl-Bildschirm für dein Spiel.",
+    "metaTitle": "Champions in ARAM: Chaos",
+    "metaDescription": "Alle Champions in ARAM: Chaos mit aktuellen Tiers, Siegesraten, Pickraten und lokalisierten Champion-Werten.",
+    "metaDescriptionNoPickRate": "Alle Champions in ARAM: Chaos mit aktuellen Tiers, Siegesraten und lokalisierten Champion-Werten.",
+    "metaDescriptionPartialPickRate": "Alle Champions in ARAM: Chaos mit aktuellen Tiers, Siegesraten, Pickraten (wo verfügbar) und lokalisierten Champion-Werten.",
+    "metaDetailTitle": "{name}-Guide für ARAM: Chaos – Augmentierungen, Stiefel und Builds",
+    "metaDetailDescription": "{name} in ARAM: Chaos, Patch {patch}: bewertete Augmentierungen, Stiefel und Kaufreihenfolgen sowie der Wahl-Bildschirm für dein Spiel.",
     "augments": "Beste Verstärkungen",
     "builds": "Empfohlener Build",
     "combos": "Kombo-Synergien",
@@ -463,10 +463,10 @@
   "augments": {
     "title": "Verstärkungen",
     "subtitle": "{count} aktive Verstärkungen · Patch {patch}",
-    "metaTitle": "ARAM-Mayhem-Verstärkungen",
-    "metaDescription": "Alle ARAM-Mayhem-Verstärkungen mit Sieges- und Pickraten über alle Champions, Seltenheit, Patchänderungen und entfernten Verstärkungen.",
-    "metaDetailTitle": "Guide zur Verstärkung {name}",
-    "metaDetailDescription": "{name} ist eine ARAM-Mayhem-Verstärkung der Seltenheit {rarity}. Sieh Effektkontext, Patchstatus und die stärksten öffentlichen Champion-Kombos.",
+    "metaTitle": "Augmentierungen in ARAM: Chaos",
+    "metaDescription": "Alle Augmentierungen in ARAM: Chaos mit Sieges- und Pickraten über alle Champions, Seltenheit, Patchänderungen und entfernten Augmentierungen.",
+    "metaDetailTitle": "Guide zur Augmentierung {name}",
+    "metaDetailDescription": "{name} ist eine Augmentierung der Seltenheit {rarity} in ARAM: Chaos. Sieh Effektkontext, Patchstatus und die stärksten öffentlichen Champion-Kombos.",
     "search": "Name, Set oder Effekt suchen …",
     "sortWinRate": "Sortieren: Siegesrate",
     "sortName": "Sortieren: Name",
@@ -525,10 +525,10 @@
     "detailVsRarity": "ggü. Ø {rarity}"
   },
   "items": {
-    "title": "ARAM-Mayhem-Gegenstände",
+    "title": "Gegenstände in ARAM: Chaos",
     "subtitle": "Mayhem-exklusive Gegenstände und geänderte Gegenstandswerte",
-    "metaDetailTitle": "{name} – ARAM-Mayhem-Gegenstand",
-    "metaDetailDescription": "Werte, Kosten, Effekte, Rezepte und ARAM-Mayhem-Änderungen von {name}.",
+    "metaDetailTitle": "{name} – Gegenstand in ARAM: Chaos",
+    "metaDetailDescription": "Werte, Kosten, Effekte, Rezepte und Änderungen in ARAM: Chaos von {name}.",
     "patchSummaryTitle": "Patch-Zusammenfassung",
     "patchSummaryBody": "Diese Gegenstandsseite für {name} gibt öffentliche Arena-Mayhem-Daten für Patch {patch} wieder.",
     "tierStarter": "Start",
@@ -1325,10 +1325,10 @@
     "liftColumn": "Punkte über oder unter der durchschnittlichen {rarity}-Verstärkung, alle Champions"
   },
   "tiers": {
-    "indexTitle": "Tier-Listen der ARAM-Mayhem-Verstärkungen",
+    "indexTitle": "Tier-Listen der Augmentierungen in ARAM: Chaos",
     "indexLead": "Noten für die bewerteten Verstärkungen, über alle Champions. Umrandete Noten sind dünn belegt oder unsicher. Wähle eine Seltenheit.",
     "title": "Tier-Liste: {rarity}-Verstärkungen",
-    "metaDescription": "{rarity}-Verstärkungen in ARAM: Mayhem, benotet von S bis D über alle Champions, mit Sieges- und Pickraten.",
+    "metaDescription": "{rarity}-Augmentierungen in ARAM: Chaos, benotet von S bis D über alle Champions, mit Sieges- und Pickraten.",
     "lead": "Die Noten vergleichen jede Verstärkung mit den anderen {rarity}-Verstärkungen, über alle Champions. Eine Note ändert sich nur, wenn die Daten den Unterschied ordnen können.",
     "colAugment": "Verstärkung",
     "colVsAverage": "ggü. Durchschnitt",
@@ -1580,7 +1580,7 @@
     "footnoteChampion": "Sieges- und Pickrate sind die von {champion} mit jeder Verstärkung, von {source}; eine Wahl zeigt sie nur für diese Wahl. Zeilen unter {min} Spielen sind abgeblendet und stehen am Ende. Die Begründungen stammen aus unserer Bewertungs-Engine.",
     "wrNote_globalCopy": "Die championspezifische Verstärkungs-SR der Quelle ist eine Kopie des globalen Werts.",
     "wrNote_championSpecific": "{source} veröffentlicht championspezifische Verstärkungs-Siegesraten, aber diese Tabelle zeigt nur den Wert jeder Verstärkung über alle Champions.",
-    "metaTitle": "ARAM-Mayhem-Plan für {champion}: Welche Verstärkungen nehmen?",
+    "metaTitle": "Plan für {champion} in ARAM: Chaos – welche Augmentierungen nehmen?",
     "metaDescription": "Alle verfügbaren Verstärkungen für {champion}, mit der eigenen Sieges- und Pickrate von {champion}, insgesamt und bei jeder Wahl.",
     "unavailable": "Pläne sind gerade nicht verfügbar.",
     "pickerTitle": "Champion-Pläne",

@@ -13,12 +13,13 @@ import {
   readPbePreviewFile,
 } from "@/lib/data/read-public-file";
 import type { Locale } from "@/i18n/routing";
-import { languageAlternates, localizedUrl } from "@/lib/site";
+import { localizedUrl } from "@/lib/site";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buildPatchNotesJsonLd } from "@/lib/patch-notes/seo";
 import { buildPatchHeroChrome, formatPatchDate } from "@/lib/patch-notes/chrome";
 import { loadPatchEntityIndex } from "@/lib/patch-notes/load-entity-index";
 import { pbePatchVersion } from "@/lib/patch-notes/pbe";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 
 async function loadPatchNotes(): Promise<PatchNotesData | null> {
   try {
@@ -83,18 +84,7 @@ export async function generateMetadata({
   const description = data?.patch
     ? `${t("subtitle")} · ${t("patchLabel", { patch: data.patch })}`
     : t("subtitle");
-  const url = localizedUrl(route, locale as Locale);
-
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: url,
-      languages: languageAlternates(route),
-    },
-    openGraph: { title, description, url, locale },
-    twitter: { card: "summary_large_image", title, description },
-  };
+  return pageMetadata({ locale, path: route, title, description });
 }
 
 export default async function PatchNotesPage({

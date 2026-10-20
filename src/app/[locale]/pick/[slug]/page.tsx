@@ -2,14 +2,13 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PickScreen } from "@/components/pick/PickScreen";
-import type { Locale } from "@/i18n/routing";
 import { PRERENDERED_LOCALES } from "@/i18n/locales";
 import { readChampionsFile } from "@/lib/data/read-public-file";
 import { localizedName, type LocalizedNameRecord } from "@/lib/i18n/localized-name";
 import { loadIconIndex, loadItemNames } from "@/lib/score/assets";
 import { loadScorePack } from "@/lib/score/pack";
 import { buildPickPayload } from "@/lib/score/pick-payload";
-import { languageAlternates, localizedUrl } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 
 type Champ = LocalizedNameRecord & { slug: string; tier?: string | null };
 
@@ -34,11 +33,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const t = await getTranslations({ locale, namespace: "pick" });
   const name = localizedName(c, locale);
   const route = `/pick/${slug}`;
-  return {
-    title: t("metaTitle", { champion: name }),
-    description: t("metaDescription", { champion: name }),
-    alternates: { canonical: localizedUrl(route, locale as Locale), languages: languageAlternates(route) },
-  };
+  return pageMetadata({ locale, path: route, title: t("metaTitle", { champion: name }), description: t("metaDescription", { champion: name }) });
 }
 
 export default async function PickPage({ params }: { params: Promise<{ locale: string; slug: string }> }) {
