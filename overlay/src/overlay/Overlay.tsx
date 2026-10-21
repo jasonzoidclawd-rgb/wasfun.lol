@@ -2,8 +2,8 @@ import { useEffect, useMemo } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import type { DecisionResult } from "../contracts/decision";
 import { DEFAULT_MODEL_CONFIG } from "../decision/model-config";
-import { GRADE_TOKENS, runLocalInference } from "../model/inference";
-import { localizedGrade, localizedNoData } from "../model/presentation";
+import { runLocalInference } from "../model/inference";
+import { GRADE_TIERS, localizedHardWarning, localizedNoData } from "../model/presentation";
 import { knownAugmentNames, makeChampionResolver } from "./engine";
 import {
   useCommandOnce,
@@ -134,7 +134,7 @@ export default function Overlay() {
             (entry) => entry.augmentSlug === card.augment.slug,
           );
           if (!position || !candidate) return null;
-          const grade = GRADE_TOKENS[candidate.grade];
+          const grade = GRADE_TIERS[candidate.grade];
           return (
             <div
               className="badge"
@@ -143,10 +143,10 @@ export default function Overlay() {
             >
               {card.augment.lifecycle === "added" && <span className="badge-new">NEW</span>}
               <span className="badge-grade" style={{ color: grade.color }}>
-                {localizedGrade(candidate.grade, navigator.language)}
+                {grade.tier}
               </span>
               {candidate.warnings.includes("hard-incompatible") && (
-                <strong className="badge-warning">Hard warning</strong>
+                <strong className="badge-warning">{localizedHardWarning(navigator.language)}</strong>
               )}
             </div>
           );

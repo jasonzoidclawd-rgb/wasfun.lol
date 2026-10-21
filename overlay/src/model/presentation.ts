@@ -1,45 +1,21 @@
 import type { DecisionGrade } from "../contracts/decision";
 
-const GRADE_LABELS: Record<string, Record<DecisionGrade, string>> = {
-  en: {
-    hot: "Hot",
-    strong: "Strong",
-    steady: "Steady",
-    average: "Average",
-    weak: "Warning",
-  },
-  "zh-TW": {
-    hot: "極佳",
-    strong: "強勢",
-    steady: "穩定",
-    average: "普通",
-    weak: "警示",
-  },
-  "zh-CN": {
-    hot: "极佳",
-    strong: "强势",
-    steady: "稳定",
-    average: "普通",
-    weak: "警示",
-  },
-  ja: {
-    hot: "最適",
-    strong: "強力",
-    steady: "安定",
-    average: "平均",
-    weak: "警告",
-  },
-  ko: {
-    hot: "최상",
-    strong: "강력",
-    steady: "안정",
-    average: "보통",
-    weak: "경고",
-  },
+/**
+ * The site's S+ to C tier scale (colours from its tier badges). A grade is the
+ * card's place among the augments of that rarity this champion can be offered,
+ * ranked by the model: top 10% S+, next 20% S, next 30% A, next 25% B, last 15% C
+ * (decision/grade.ts).
+ */
+export const GRADE_TIERS: Record<DecisionGrade, { tier: string; color: string }> = {
+  hot: { tier: "S+", color: "#ff4655" },
+  strong: { tier: "S", color: "#ff8c00" },
+  steady: { tier: "A", color: "#3b82f6" },
+  average: { tier: "B", color: "#22c55e" },
+  weak: { tier: "C", color: "#6b7280" },
 };
 
 /** Under a card whose name matched no augment: new this patch, not in the data yet. */
-const NO_DATA_LABELS: Record<keyof typeof GRADE_LABELS, string> = {
+const NO_DATA_LABELS: Record<SupportedLocale, string> = {
   en: "No data yet",
   "zh-TW": "尚無資料",
   "zh-CN": "暂无数据",
@@ -47,7 +23,21 @@ const NO_DATA_LABELS: Record<keyof typeof GRADE_LABELS, string> = {
   ko: "데이터 없음",
 };
 
-function supportedLocale(locale: string): keyof typeof GRADE_LABELS {
+/**
+ * Under a card the champion's augment pool says it cannot be offered: its kit
+ * tags, resource or abilities do not fit this champion (scoring/pool-orchestrator.ts).
+ */
+const HARD_WARNING_LABELS: Record<SupportedLocale, string> = {
+  en: "Doesn't fit",
+  "zh-TW": "不適合此英雄",
+  "zh-CN": "不适合此英雄",
+  ja: "このチャンピオンに不向き",
+  ko: "챔피언과 안 맞음",
+};
+
+type SupportedLocale = "en" | "zh-TW" | "zh-CN" | "ja" | "ko";
+
+function supportedLocale(locale: string): SupportedLocale {
   if (locale.toLowerCase().startsWith("zh-tw")) return "zh-TW";
   if (locale.toLowerCase().startsWith("zh-cn")) return "zh-CN";
   if (locale.toLowerCase().startsWith("ja")) return "ja";
@@ -55,8 +45,8 @@ function supportedLocale(locale: string): keyof typeof GRADE_LABELS {
   return "en";
 }
 
-export function localizedGrade(grade: DecisionGrade, locale: string): string {
-  return GRADE_LABELS[supportedLocale(locale)][grade];
+export function localizedHardWarning(locale: string): string {
+  return HARD_WARNING_LABELS[supportedLocale(locale)];
 }
 
 export function localizedNoData(locale: string): string {
