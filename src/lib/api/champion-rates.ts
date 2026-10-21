@@ -5,15 +5,26 @@ import { checkRateLimit } from "./rate-limit";
 
 /**
  * GET /api/overlay/champion-rates?champion=<slug> — one champion's augment
- * win and pick rates for the desktop overlay, fetched once as a game starts so
- * the installer carries no statistics. The same numbers the champion page
- * shows everyone (owner decision 2026-10-13), trimmed to what the overlay
- * draws: rows with enough games, one decimal, no game counts or per-pick
- * splits. Off with the augment-stats kill switch.
+ * win and pick rates and ARAMKit tiers for the desktop overlay, fetched once as
+ * a game starts so the installer carries no statistics and grades follow the
+ * site's data without a rebuild. The same numbers the champion page shows
+ * everyone (owner decision 2026-10-13), trimmed to what the overlay draws:
+ * rows with enough games, one decimal, no game counts or per-pick splits. It
+ * also lists the live augments' names in the overlay's languages, so cards new
+ * since the installer was built can be read. Off with the augment-stats kill
+ * switch.
  */
 
 type Rarity = "silver" | "gold" | "prismatic";
-type FeedRow = { augmentId?: string | null; winRate?: number | null; appearanceRate?: number | null; games?: number | null };
+/** The languages the overlay reads card names in. */
+const OVERLAY_NAME_FIELDS = ["name", "name_zh_TW", "name_zh_CN", "name_ja", "name_ko"] as const;
+type FeedRow = {
+  augmentId?: string | null;
+  winRate?: number | null;
+  appearanceRate?: number | null;
+  games?: number | null;
+  sourceTier?: number | null;
+};
 export type ChampionRatesFeed = {
   patch?: string | null;
   dataDate?: string | null;
@@ -21,15 +32,23 @@ export type ChampionRatesFeed = {
   semantics?: { "augments[].winRate"?: { status?: string } };
   champions: Record<string, { augments?: FeedRow[] }>;
 };
-export type CatalogRow = { slug: string; augmentId?: string | null; rarity?: string | null };
+export type CatalogRow = {
+  slug: string;
+  augmentId?: string | null;
+  rarity?: string | null;
+  availability?: { status?: string | null } | null;
+} & Partial<Record<(typeof OVERLAY_NAME_FIELDS)[number], string | null>>;
 
-export type AugmentRate = { wr: number; pr: number | null; rarity: Rarity };
+/** `tier`: ARAMKit's tier for the pair, 1 (S+) to 5 (C), as the champion page shows it. */
+export type AugmentRate = { wr: number; pr: number | null; rarity: Rarity; tier: number | null };
+export type LiveAugment = { slug: string; rarity: Rarity; names: string[] };
 export type ChampionRates = {
   provider: string | null;
   patch: string | null;
   dataDate: string | null;
   champion: string;
   augments: Record<string, AugmentRate>;
+  live: LiveAugment[];
 };
 
 /** The champion pages' "not enough data" floor: fewer games than this, no rate. */
@@ -40,6 +59,8 @@ export const RATES_LIMIT = { limit: 20, windowMs: 10 * 60_000 };
 const RARITIES = new Set<string>(["silver", "gold", "prismatic"]);
 const num = (value: unknown): value is number => typeof value === "number" && Number.isFinite(value);
 const oneDecimal = (value: number) => Math.round(value * 10) / 10;
+const tierOf = (value: unknown) =>
+  typeof value === "number" && Number.isInteger(value) && value >= 1 && value <= 5 ? value : null;
 
 /** Null when the feed has no champion-specific rates or no row for `champion`. */
 export function computeChampionRates(
@@ -61,10 +82,31 @@ export function computeChampionRates(
       wr: oneDecimal(row.winRate),
       pr: num(row.appearanceRate) ? oneDecimal(row.appearanceRate) : null,
       rarity: known.rarity as Rarity,
+      tier: tierOf(row.sourceTier),
     };
   }
   const provider = typeof feed.provenance?.provider === "string" ? feed.provenance.provider : null;
-  return { provider, patch: feed.patch ?? null, dataDate: feed.dataDate ?? null, champion, augments };
+  return {
+    provider,
+    patch: feed.patch ?? null,
+    dataDate: feed.dataDate ?? null,
+    champion,
+    augments,
+    live: liveAugments(catalog),
+  };
+}
+
+/** Every augment offered this patch, with its names in the overlay's languages. */
+export function liveAugments(catalog: CatalogRow[]): LiveAugment[] {
+  const live: LiveAugment[] = [];
+  for (const row of catalog) {
+    if (row.availability?.status !== "confirmed_live" || !row.rarity || !RARITIES.has(row.rarity)) continue;
+    const names = [
+      ...new Set(OVERLAY_NAME_FIELDS.map((field) => row[field]).filter((name): name is string => !!name)),
+    ];
+    if (names.length) live.push({ slug: row.slug, rarity: row.rarity as Rarity, names });
+  }
+  return live;
 }
 
 export interface ChampionRatesDeps {
