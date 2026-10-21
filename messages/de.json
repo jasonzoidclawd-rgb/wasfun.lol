@@ -606,7 +606,13 @@
     "colRateShort": "Rate",
     "noBuildRate": "Nicht in erfassten Top-Builds",
     "standardCost": "Standardpreis {cost}",
-    "rateWithin": "Gerankt unter {cls}"
+    "rateWithin": "Gerankt unter {cls}",
+    "usageChampions": "Champions, die es bauen",
+    "usageChampionsNote": "Beste Siegesrate zuerst, nur Champions mit {min}+ Spielen. Die grüne oder rote Zahl vergleicht das Item mit den anderen fertigen Items des Champions. Summen von wasfun aus ARAMKit-Daten.",
+    "usageVs": "Punkte über oder unter den anderen fertigen Items des Champions",
+    "usageAugments": "Verstärkungen seiner Käufer",
+    "usageAugmentsNote": "Alle Champions zusammen, nur {min}+ Spiele. Neben der Siegesrate steht ARAMKits Zugewinn.",
+    "usageLift": "ARAMKits Zugewinn für dieses Item mit dieser Verstärkung, in Punkten"
   },
   "patchNotes": {
     "title": "Patchnotes",

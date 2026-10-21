@@ -3,7 +3,14 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Link, permanentRedirect } from "@/i18n/navigation";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { EntityFrame } from "@/components/entities/EntityFrame";
+import { EntityFrame, frameGrade } from "@/components/entities/EntityFrame";
+import { AugmentIcon } from "@/components/augments/AugmentIcon";
+import { Delta } from "@/components/ui/broadcast";
+import { pct } from "@/components/champion-plans/build-parts";
+import { loadItemUsage } from "@/lib/items/item-usage";
+import { PICK_MIN_GAMES } from "@/lib/augments/pick-stages";
+import { augmentStatsEnabled } from "@/lib/stats/kill-switch";
+import type { LocalizedNameRecord } from "@/lib/i18n/localized-name";
 import { itemGrade } from "@/lib/items/build-rate";
 import { itemClass, itemIdentifier, mayhemCatalog, mayhemCounterpart } from "@/lib/items/catalog";
 import { CLASS_LABEL_KEY, TAG_CHIP } from "@/components/items/item-labels";
@@ -14,6 +21,7 @@ import { localizedName } from "@/lib/i18n/localized-name";
 import { buildItemDetailJsonLd } from "@/lib/seo/item-detail";
 import { buildPatchSummary } from "@/lib/seo/patch-summary";
 import { readItemsFile } from "@/lib/data/read-public-file";
+import { readAugmentsFile, readChampionsFile } from "@/lib/data/read-public-file";
 import { readPatchClocks } from "@/lib/data/clocks";
 import { localizedUrl } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo/page-metadata";
@@ -209,6 +217,13 @@ const TIER_LABEL_KEY: Record<string, string> = {
   legendary: "tierLegendary", boots: "tierBoots",
 };
 
+// Rows shown in the "who builds it" sections.
+const USAGE_CHAMPIONS = 10;
+const USAGE_AUGMENTS = 6;
+
+type ChampionRow = LocalizedNameRecord & { slug: string; icon?: string | null; tier?: string | null };
+type AugmentRow = LocalizedNameRecord & { augmentId: string; slug: string; icon?: string | null; rarity: string };
+
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
 
@@ -305,6 +320,21 @@ export default async function ItemDetailPage({
     categoryLabels,
   });
 
+  // Who builds it and with which augments: wasfun's sums of the provider's per-champion rows.
+  const usage = loadItemUsage(item.name, data, PICK_MIN_GAMES);
+  const usageChampions = (usage?.champions ?? []).slice(0, USAGE_CHAMPIONS);
+  const usageAugments = augmentStatsEnabled() ? (usage?.augments ?? []).slice(0, USAGE_AUGMENTS) : [];
+  const championRows = usageChampions.length
+    ? new Map(
+        (await readChampionsFile<{ champions: ChampionRow[] }>()).champions.map((c) => [c.slug, c] as const),
+      )
+    : new Map<string, ChampionRow>();
+  const augmentRows = usageAugments.length
+    ? new Map((await readAugmentsFile<{ augments: AugmentRow[] }>()).augments.map((a) => [a.augmentId, a] as const))
+    : new Map<string, AugmentRow>();
+  const shownChampions = usageChampions.filter((r) => championRows.has(r.slug));
+  const shownAugments = usageAugments.filter((r) => augmentRows.has(r.augmentId));
+
   const chipBase = "font-display inline-flex h-[22px] items-center border px-2 text-[12px] font-bold uppercase leading-none tracking-[.1em]";
   const showNotes = !!item.wikiNotes?.length && (!isModified || effectBlocks.length > 0);
 
@@ -392,6 +422,41 @@ export default async function ItemDetailPage({
                 <div className="bc-stats">
                   {stats.map((s, i) => <StatCell key={i} text={s} />)}
                 </div>
+              </section>
+            )}
+
+            {/* ─── Champions that build it (provider rows summed by wasfun; rates only, no game counts) ─── */}
+            {shownChampions.length > 0 && (
+              // The note names the games floor; no game counts are shown (rendered-HTML lint exception).
+              <section data-provider-counts="" aria-labelledby="item-champions" className="flex flex-col gap-3">
+                <h2 id="item-champions" className="bc-h2">{t("usageChampions")}</h2>
+                <ol className="border-t border-[var(--color-border-row)]">
+                  {shownChampions.map((r) => {
+                    const c = championRows.get(r.slug)!;
+                    const name = localizedName(c, locale);
+                    return (
+                      <li key={r.slug}>
+                        <Link
+                          href={`/champions/${r.slug}`}
+                          className="flex min-h-[52px] items-center gap-3 border-b border-[var(--color-border-row)] py-2 hover:bg-[var(--color-bg-card)]"
+                        >
+                          <EntityFrame src={c.icon} name={name} grade={frameGrade(c.tier)} size={36} decorative />
+                          <span className="bc-name min-w-0 flex-1 truncate text-[15px]">{name}</span>
+                          <span className="flex shrink-0 flex-col items-end gap-1 tabular">
+                            <span className="flex items-baseline gap-x-1.5">
+                              <span className="font-display text-[17px] font-bold leading-none text-[var(--color-text-primary)]">{pct(r.wr)}</span>
+                              <Delta value={r.vs} className="text-[12px]" title={t("usageVs")} />
+                            </span>
+                            <span className="font-display text-[12px] font-semibold leading-none text-[var(--color-text-muted)]">
+                              {tb("pr")} {r.pr.toFixed(1)}%
+                            </span>
+                          </span>
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ol>
+                <p className="text-[12.5px] leading-snug text-[var(--color-text-muted)]">{t("usageChampionsNote", { min: PICK_MIN_GAMES })}</p>
               </section>
             )}
 
@@ -484,6 +549,37 @@ export default async function ItemDetailPage({
                   })}
                 </div>
                 <p className="mt-2 text-[12.5px] text-[var(--color-text-muted)]">{t("recipeNote")}</p>
+              </section>
+            )}
+
+            {/* ─── Augments its buyers held (augment statistics: off with the kill switch) ─── */}
+            {shownAugments.length > 0 && (
+              <section data-provider-counts="" aria-labelledby="item-augments">
+                <h2 id="item-augments" className="bc-label">{t("usageAugments")}</h2>
+                <ol className="mt-3 border-t border-[var(--color-border-row)]">
+                  {shownAugments.map((r) => {
+                    const a = augmentRows.get(r.augmentId)!;
+                    const name = localizedName(a, locale);
+                    return (
+                      <li key={r.augmentId}>
+                        <Link
+                          href={`/augments/${a.slug}`}
+                          className="flex min-h-[52px] items-center gap-3 border-b border-[var(--color-border-row)] py-2 hover:bg-[var(--color-bg-card)]"
+                        >
+                          <span aria-hidden="true" className="shrink-0">
+                            <AugmentIcon src={a.icon} name="" rarity={a.rarity} label="" size={36} />
+                          </span>
+                          <span className="bc-name min-w-0 flex-1 truncate text-[15px]">{name}</span>
+                          <span className="flex shrink-0 items-baseline gap-x-1.5 tabular">
+                            <span className="font-display text-[17px] font-bold leading-none text-[var(--color-text-primary)]">{pct(r.wr)}</span>
+                            <Delta value={r.lift} className="text-[12px]" title={t("usageLift")} />
+                          </span>
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ol>
+                <p className="mt-2 text-[12.5px] leading-snug text-[var(--color-text-muted)]">{t("usageAugmentsNote", { min: PICK_MIN_GAMES })}</p>
               </section>
             )}
 
