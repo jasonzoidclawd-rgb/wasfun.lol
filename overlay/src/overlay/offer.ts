@@ -1,33 +1,42 @@
-// Pure rules for when to look for the augment cards and when an offer counts
-// as really on screen. No I/O here; the scan loop in useAugmentScan feeds it.
+// Pure rules for when a pick screen is up and when an offer counts as really
+// on screen. No I/O here; the scan loop in useAugmentScan feeds it.
 
 import type { AugmentRound } from "../contracts/decision";
 
 /** Player levels at which an augment screen opens (rounds 1 to 4). */
 export const AUGMENT_LEVELS = [3, 7, 11, 15] as const;
 
-/** Levels a pick may be pending after its threshold: past that, it was missed. */
-const PICK_GRACE_LEVELS = 2;
-
-/**
- * The augment level whose pick may be on screen now, or null. `handled` is the
- * highest level whose offer is already done. A pick is open from reaching its
- * level until it is made, or until the player is two levels past it (the app
- * started late, or the pick was skipped), so the screen is not watched all game.
- */
-export function pendingThreshold(level: number, handled: number): number | null {
-  for (let index = AUGMENT_LEVELS.length - 1; index >= 0; index--) {
-    const threshold = AUGMENT_LEVELS[index];
-    if (level >= threshold && threshold > handled) {
-      return level < threshold + PICK_GRACE_LEVELS ? threshold : null;
-    }
-  }
-  return null;
+/** The augment round a pick at this level belongs to: the last round reached, at least 1. */
+export function roundForLevel(level: number): AugmentRound {
+  const reached = AUGMENT_LEVELS.filter((threshold) => level >= threshold).length;
+  return Math.max(1, reached) as AugmentRound;
 }
 
-export function roundForThreshold(threshold: number): AugmentRound {
-  const index = AUGMENT_LEVELS.indexOf(threshold as (typeof AUGMENT_LEVELS)[number]);
-  return (index < 0 ? 1 : index + 1) as AugmentRound;
+/**
+ * Whether a pick screen is up. The blue button under the cards opens it; the
+ * screen counts as closed once the button and every card of the offer have
+ * been gone for PICK_GONE_FRAMES passes. A tooltip can cover the button while
+ * the cards are still there, so cards still being read keep it open.
+ */
+export interface PickScreen {
+  open: boolean;
+  /** Passes in a row with neither the button nor a card. */
+  gone: number;
+}
+
+export const CLOSED_PICK: PickScreen = { open: false, gone: 0 };
+export const PICK_GONE_FRAMES = 2;
+
+export function trackPickScreen(
+  previous: PickScreen,
+  button: boolean,
+  cardsOnScreen: boolean,
+): PickScreen {
+  if (button) return { open: true, gone: 0 };
+  if (!previous.open) return previous;
+  if (cardsOnScreen) return { open: true, gone: 0 };
+  const gone = previous.gone + 1;
+  return gone >= PICK_GONE_FRAMES ? CLOSED_PICK : { open: true, gone };
 }
 
 /** Frames in a row an offer must be seen before it is shown. */
@@ -145,12 +154,12 @@ export function offerConfirmed(tracker: OfferTracker): boolean {
   return tracker.key !== null && tracker.hits >= CONFIRM_FRAMES;
 }
 
-/** Look often while an offer may be up, rarely while waiting for one. */
-export const WATCH_INTERVAL_MS = 1500;
+/** Look for the button about once a second; read the cards often while a pick is up. */
+export const WATCH_INTERVAL_MS = 1000;
 export const OFFER_INTERVAL_MS = 400;
 /** After an OCR or capture error: back off instead of failing in a tight loop. */
 export const ERROR_INTERVAL_MS = 5000;
 
-export function scanDelay(tracker: OfferTracker): number {
-  return tracker.key !== null ? OFFER_INTERVAL_MS : WATCH_INTERVAL_MS;
+export function scanDelay(pick: PickScreen): number {
+  return pick.open ? OFFER_INTERVAL_MS : WATCH_INTERVAL_MS;
 }

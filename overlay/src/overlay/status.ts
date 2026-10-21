@@ -74,7 +74,7 @@ export interface DiagnosticsInput extends StatusInput {
   viewport: { width: number; height: number; pixelRatio: number };
   live: LivePlayerData | null;
   championSlug: string | null;
-  pendingLevel: number | null;
+  pickOpen: boolean;
   /** What the last OCR pass read, per card slot, and what it matched. */
   lastFrame: { read: DetectedAugment[]; matched: string[] } | null;
   scanning: boolean;
@@ -103,9 +103,7 @@ export function diagnosticLines(input: DiagnosticsInput): string[] {
     `player: ${live ? `${live.champion} level ${live.level}` : "no live data"}${
       input.championSlug ? ` (${input.championSlug})` : ""
     }`,
-    `augment screen: ${
-      input.pendingLevel === null ? "not due" : `due at level ${input.pendingLevel}`
-    }, scanning ${yesNo(input.scanning)}`,
+    `pick screen: ${input.pickOpen ? "up" : "not up"}, scanning ${yesNo(input.scanning)}`,
   ];
 
   if (lastFrame) {

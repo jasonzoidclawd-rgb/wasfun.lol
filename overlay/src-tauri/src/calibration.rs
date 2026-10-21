@@ -59,6 +59,53 @@ pub const CARD_NAME_REGIONS: [CardRegion; 3] = [
     },
 ];
 
+/// The inside of the blue button under the cards (the one that hides and shows
+/// them). The game shows it for every pick: augments, Pentakill ability
+/// upgrades and stat anvils, and takes it away once the pick is made. Kept a
+/// little inside the button so a slightly different scale still lands on it.
+pub const PICK_BUTTON_REGION: CardRegion = CardRegion {
+    x: 0.465,
+    y: 0.784,
+    w: 0.07,
+    h: 0.02,
+};
+
+/// Share of sampled points that must be the button's teal for it to count.
+const PICK_BUTTON_MIN_FILL: f64 = 0.75;
+const PICK_BUTTON_SAMPLES_X: u32 = 24;
+const PICK_BUTTON_SAMPLES_Y: u32 = 5;
+
+/// The button's fill: a dark teal, (9, 81, 99) at its middle, shading from
+/// (8, 62, 76) at the top to (10, 114, 139) at the bottom.
+pub fn is_pick_button_fill([r, g, b]: [u8; 3]) -> bool {
+    let (r, g, b) = (r as i32, g as i32, b as i32);
+    r <= 40
+        && (45..=150).contains(&g)
+        && (60..=175).contains(&b)
+        && b >= g
+        && g - r >= 35
+        && b - r >= 50
+}
+
+/// Whether the pick button fills `rect`, a rect in capture pixels; `pixel`
+/// reads one RGB pixel of the capture.
+pub fn pick_button_visible(rect: &Rect, pixel: impl Fn(u32, u32) -> [u8; 3]) -> bool {
+    if rect.width == 0 || rect.height == 0 || rect.x < 0 || rect.y < 0 {
+        return false;
+    }
+    let mut hits = 0;
+    for row in 0..PICK_BUTTON_SAMPLES_Y {
+        let y = rect.y as u32 + (rect.height * (2 * row + 1)) / (2 * PICK_BUTTON_SAMPLES_Y);
+        for column in 0..PICK_BUTTON_SAMPLES_X {
+            let x = rect.x as u32 + (rect.width * (2 * column + 1)) / (2 * PICK_BUTTON_SAMPLES_X);
+            if is_pick_button_fill(pixel(x, y)) {
+                hits += 1;
+            }
+        }
+    }
+    hits as f64 >= PICK_BUTTON_MIN_FILL * (PICK_BUTTON_SAMPLES_X * PICK_BUTTON_SAMPLES_Y) as f64
+}
+
 const FULLSCREEN_TOLERANCE_PX: i32 = 24;
 const FULLSCREEN_TOLERANCE_RATIO: f64 = 0.02;
 

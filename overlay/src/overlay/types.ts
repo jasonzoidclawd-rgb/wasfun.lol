@@ -47,6 +47,12 @@ export interface DetectedAugment {
   region_index: number;
 }
 
+/** One look at the screen: the pick button, and the card names when they were read. */
+export interface PickScreenScan {
+  button: boolean;
+  cards: DetectedAugment[];
+}
+
 export const GAME_DETECTION_EVENT = "game-detection";
 export const GAME_WINDOW_EVENT = "game-window";
 export const CHECK_FOR_UPDATES_EVENT = "check-for-updates";

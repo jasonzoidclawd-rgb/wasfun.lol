@@ -246,7 +246,11 @@ fn selected_monitor_index(
         .unwrap_or(0)
 }
 
-fn capture_card_name_crops() -> Result<Vec<(usize, image::DynamicImage)>, String> {
+/// One look at the screen: whether the pick button is up, and the card-name
+/// crops when it is or when `read_cards` asks for them anyway.
+fn capture_pick_screen(
+    read_cards: bool,
+) -> Result<(bool, Vec<(usize, image::DynamicImage)>), String> {
     let monitors = monitor_snapshots()?;
     let game_window = find_league_window();
     let monitor_index = selected_monitor_index(&monitors, game_window.as_ref());
@@ -256,20 +260,31 @@ fn capture_card_name_crops() -> Result<Vec<(usize, image::DynamicImage)>, String
         .monitor
         .capture_image()
         .map_err(|e| format!("Capture failed: {}", e))?;
-
-    let mut crops = Vec::with_capacity(calibration::CARD_NAME_REGIONS.len());
-
-    for (i, region) in calibration::CARD_NAME_REGIONS.iter().enumerate() {
+    let in_capture = |region: &calibration::CardRegion| {
         let rect = calibration::physical_rect_for_region(region, &calibration.viewport);
-        let Some(crop) = calibration::rect_in_capture(
+        calibration::rect_in_capture(
             &rect,
             &monitor.info,
             screenshot.width(),
             screenshot.height(),
-        ) else {
+        )
+    };
+
+    let button = in_capture(&calibration::PICK_BUTTON_REGION).is_some_and(|rect| {
+        calibration::pick_button_visible(&rect, |x, y| {
+            let [r, g, b, _] = screenshot.get_pixel(x, y).0;
+            [r, g, b]
+        })
+    });
+    if !button && !read_cards {
+        return Ok((false, Vec::new()));
+    }
+
+    let mut crops = Vec::with_capacity(calibration::CARD_NAME_REGIONS.len());
+    for (i, region) in calibration::CARD_NAME_REGIONS.iter().enumerate() {
+        let Some(crop) = in_capture(region) else {
             continue;
         };
-
         crops.push((
             i,
             image::DynamicImage::ImageRgba8(
@@ -280,18 +295,35 @@ fn capture_card_name_crops() -> Result<Vec<(usize, image::DynamicImage)>, String
         ));
     }
 
-    Ok(crops)
+    Ok((button, crops))
 }
 
+#[derive(Serialize, Clone, Debug)]
+pub struct PickScreenScan {
+    /// The blue button under the cards is on screen: a pick is open.
+    pub button: bool,
+    pub cards: Vec<DetectedAugment>,
+}
+
+/// Looks for the pick button and reads the card names while it is up. With
+/// `read_cards` the names are read even without the button, so a pick whose
+/// button sits under a tooltip is not taken for a finished one.
 #[tauri::command]
-async fn detect_augment_names(
+async fn scan_pick_screen(
     known_names: Option<Vec<String>>,
-) -> Result<Vec<DetectedAugment>, String> {
+    read_cards: Option<bool>,
+) -> Result<PickScreenScan, String> {
     if !is_league_foreground() {
         return Err("League of Legends is not the foreground application".to_string());
     }
 
-    let crops = capture_card_name_crops()?;
+    let (button, crops) = capture_pick_screen(read_cards.unwrap_or(false))?;
+    if crops.is_empty() {
+        return Ok(PickScreenScan {
+            button,
+            cards: Vec::new(),
+        });
+    }
     let locale = ocr::detect_game_locale();
 
     // Vision biases language correction toward these names; the Windows
@@ -318,16 +350,16 @@ async fn detect_augment_names(
         }));
     }
 
-    let mut results = Vec::with_capacity(handles.len());
+    let mut cards = Vec::with_capacity(handles.len());
     for handle in handles {
         match handle.await {
-            Ok(Ok(Some(result))) => results.push(result),
+            Ok(Ok(Some(result))) => cards.push(result),
             Ok(Ok(None)) => {}
             Ok(Err(error)) => return Err(error),
             Err(error) => return Err(format!("OCR worker failed: {}", error)),
         }
     }
-    Ok(results)
+    Ok(PickScreenScan { button, cards })
 }
 
 // ─── API Probe (check if augment data available via Live Client) ────────────
@@ -431,7 +463,7 @@ pub fn run() {
             get_game_hash,
             get_live_player_data,
             check_ocr,
-            detect_augment_names,
+            scan_pick_screen,
             probe_augment_api,
             is_league_foreground,
             get_capture_access,

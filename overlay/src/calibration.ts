@@ -35,10 +35,14 @@ export const CARD_NAME_REGIONS: NormalizedRegion[] = [
   { x: 0.609, y: 0.347, w: 0.172, h: 0.083 },
 ];
 
+/**
+ * Bottom middle of each grade badge: just above the top edge of each card
+ * (y 0.179), so the badge never covers the card's name or text.
+ */
 export const BADGE_ANCHORS: NormalizedAnchor[] = [
-  { x: 0.305, y: 0.62 },
-  { x: 0.5, y: 0.62 },
-  { x: 0.695, y: 0.62 },
+  { x: 0.305, y: 0.168 },
+  { x: 0.5, y: 0.168 },
+  { x: 0.695, y: 0.168 },
 ];
 
 const FULLSCREEN_TOLERANCE_PX = 24;

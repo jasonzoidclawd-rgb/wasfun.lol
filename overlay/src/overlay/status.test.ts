@@ -100,7 +100,7 @@ describe("diagnosticLines", () => {
     viewport: { width: 1280, height: 720, pixelRatio: 1.5 },
     live: { champion: "Garen", level: 7, is_dead: false, game_time: 600, game_mode: "KIWI" },
     championSlug: "garen",
-    pendingLevel: 7,
+    pickOpen: true,
     scanning: true,
     lastFrame: {
       read: [
@@ -116,7 +116,7 @@ describe("diagnosticLines", () => {
     expect(lines[0]).toContain("1920x1080 px");
     expect(lines.join("\n")).toContain("screen mode: borderless");
     expect(lines.join("\n")).toContain("Garen level 7 (garen)");
-    expect(lines.join("\n")).toContain("due at level 7, scanning yes");
+    expect(lines.join("\n")).toContain("pick screen: up, scanning yes");
   });
 
   it("shows what each card slot read, including an empty slot", () => {
@@ -132,7 +132,7 @@ describe("diagnosticLines", () => {
       windowState: null,
       live: null,
       championSlug: null,
-      pendingLevel: null,
+      pickOpen: false,
       scanning: false,
       lastFrame: null,
       displayMode: null,
@@ -141,7 +141,7 @@ describe("diagnosticLines", () => {
     });
     const text = lines.join("\n");
     expect(text).toContain("no live data");
-    expect(text).toContain("not due, scanning no");
+    expect(text).toContain("pick screen: not up, scanning no");
     expect(text).toContain("card reading: checking");
     expect(text).toContain("(no pass yet)");
     expect(text).toContain("data error: boom");

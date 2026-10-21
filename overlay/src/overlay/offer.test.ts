@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   CLEAR_FRAMES,
+  CLOSED_PICK,
   CONFIRM_FRAMES,
   EMPTY_TRACKER,
   ERROR_INTERVAL_MS,
@@ -11,44 +12,50 @@ import {
   offerSlots,
   partialOfferSlots,
   unmatchedRegions,
-  pendingThreshold,
-  roundForThreshold,
+  PICK_GONE_FRAMES,
+  roundForLevel,
   scanDelay,
   trackOffer,
+  trackPickScreen,
 } from "./offer";
 
 const card = (slug: string, regionIndex: number) => ({ augment: { slug }, regionIndex });
 const full = [card("a", 0), card("b", 1), card("c", 2)];
 
-describe("pendingThreshold", () => {
-  it("is null before the first augment level", () => {
-    expect(pendingThreshold(1, 0)).toBeNull();
-    expect(pendingThreshold(2, 0)).toBeNull();
-  });
-
-  it("opens at each augment level and closes once it is handled", () => {
-    expect(pendingThreshold(3, 0)).toBe(3);
-    expect(pendingThreshold(4, 0)).toBe(3);
-    expect(pendingThreshold(3, 3)).toBeNull();
-    expect(pendingThreshold(7, 3)).toBe(7);
-    expect(pendingThreshold(15, 11)).toBe(15);
-  });
-
-  it("gives up on a pick the player is two levels past", () => {
-    expect(pendingThreshold(5, 0)).toBeNull();
-    expect(pendingThreshold(6, 3)).toBeNull();
-    expect(pendingThreshold(17, 15)).toBeNull();
-  });
-
-  it("jumps to the newest level when an earlier one was never handled", () => {
-    expect(pendingThreshold(11, 0)).toBe(11);
-    expect(pendingThreshold(12, 3)).toBe(11);
+describe("roundForLevel", () => {
+  it("is the last augment round the player has reached", () => {
+    expect([0, 3, 6, 7, 11, 15, 18].map(roundForLevel)).toEqual([1, 1, 1, 2, 3, 4, 4]);
   });
 });
 
-describe("roundForThreshold", () => {
-  it("maps augment levels to rounds one to four", () => {
-    expect([3, 7, 11, 15].map(roundForThreshold)).toEqual([1, 2, 3, 4]);
+describe("trackPickScreen", () => {
+  it("opens as soon as the button is up", () => {
+    expect(trackPickScreen(CLOSED_PICK, true, false).open).toBe(true);
+    expect(trackPickScreen(CLOSED_PICK, false, false)).toBe(CLOSED_PICK);
+  });
+
+  it("closes once the button and the cards have been gone long enough", () => {
+    let pick = trackPickScreen(CLOSED_PICK, true, true);
+    for (let pass = 1; pass < PICK_GONE_FRAMES; pass++) {
+      pick = trackPickScreen(pick, false, false);
+      expect(pick.open).toBe(true);
+    }
+    expect(trackPickScreen(pick, false, false)).toEqual(CLOSED_PICK);
+  });
+
+  it("stays open while a tooltip covers the button but the cards are still read", () => {
+    let pick = trackPickScreen(CLOSED_PICK, true, true);
+    for (let pass = 0; pass < PICK_GONE_FRAMES * 3; pass++) {
+      pick = trackPickScreen(pick, false, true);
+    }
+    expect(pick).toEqual({ open: true, gone: 0 });
+  });
+
+  it("opens again for the next pick", () => {
+    let pick = trackPickScreen(CLOSED_PICK, true, true);
+    for (let pass = 0; pass < PICK_GONE_FRAMES; pass++) pick = trackPickScreen(pick, false, false);
+    expect(pick.open).toBe(false);
+    expect(trackPickScreen(pick, true, false).open).toBe(true);
   });
 });
 
@@ -189,9 +196,9 @@ describe("trackOffer", () => {
 });
 
 describe("scanDelay", () => {
-  it("looks fast while an offer may be up and slowly while waiting", () => {
-    expect(scanDelay(EMPTY_TRACKER)).toBe(WATCH_INTERVAL_MS);
-    expect(scanDelay(trackOffer(EMPTY_TRACKER, full))).toBe(OFFER_INTERVAL_MS);
+  it("reads fast while a pick is up and only watches for the button otherwise", () => {
+    expect(scanDelay(CLOSED_PICK)).toBe(WATCH_INTERVAL_MS);
+    expect(scanDelay(trackPickScreen(CLOSED_PICK, true, false))).toBe(OFFER_INTERVAL_MS);
     expect(OFFER_INTERVAL_MS).toBeLessThan(WATCH_INTERVAL_MS);
     expect(ERROR_INTERVAL_MS).toBeGreaterThan(WATCH_INTERVAL_MS);
   });

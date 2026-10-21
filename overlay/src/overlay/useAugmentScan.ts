@@ -6,6 +6,7 @@ import { matchAugmentName } from "../scoring/offer-lookup";
 import type { OverlayAugmentLookup } from "../scoring/offer-lookup";
 import { useLatest } from "./hooks";
 import {
+  CLOSED_PICK,
   EMPTY_TRACKER,
   ERROR_INTERVAL_MS,
   offerConfirmed,
@@ -14,10 +15,12 @@ import {
   partialOfferSlots,
   scanDelay,
   trackOffer,
+  trackPickScreen,
   unmatchedRegions,
   type OfferTracker,
+  type PickScreen,
 } from "./offer";
-import type { DetectedAugment } from "./types";
+import type { DetectedAugment, PickScreenScan } from "./types";
 
 export interface ScanFrame {
   read: DetectedAugment[];
@@ -36,26 +39,28 @@ export interface AugmentScan {
   lastFrame: ScanFrame | null;
   /** The system reported that text recognition cannot run on this PC. */
   ocrBlocked: boolean;
+  /** A pick screen (augments, ability upgrades, stat anvil) is up. */
+  pickOpen: boolean;
 }
 
 interface ScanOptions {
-  /** Look at the screen at all: right game, League in front, an augment due. */
+  /** Look at the screen at all: right game, League in front. */
   enabled: boolean;
   nameLookup: OverlayAugmentLookup | null;
   knownNames: string[];
   /** Keep `lastFrame` up to date. */
   captureFrames: boolean;
-  /** A confirmed offer has gone from the screen: the pick was made. */
-  onOfferDone: () => void;
 }
 
 const sameOffer = (a: MatchedAugmentCard[], b: MatchedAugmentCard[]) =>
   a.length === b.length && a.every((card, i) => card.augment.slug === b[i].augment.slug);
 
 /**
- * Reads the three card names from the screen while an augment pick may be up.
- * The backend crops the game's card-name boxes and runs the system OCR; this
- * loop matches the text to augments and decides when an offer is really there.
+ * Watches for the blue button the game shows under the cards of every pick,
+ * and reads the three card names while that pick is up. The backend checks the
+ * button and, when asked, crops the card-name boxes and runs the system OCR;
+ * this loop matches the text to augments and decides when an offer is really
+ * there. When the pick is over it drops everything and waits for the next one.
  */
 export function useAugmentScan(options: ScanOptions): AugmentScan {
   const { enabled, nameLookup, knownNames } = options;
@@ -63,8 +68,8 @@ export function useAugmentScan(options: ScanOptions): AugmentScan {
   const [unknownRegion, setUnknownRegion] = useState<number | null>(null);
   const [lastFrame, setLastFrame] = useState<ScanFrame | null>(null);
   const [ocrBlocked, setOcrBlocked] = useState(false);
+  const [pickOpen, setPickOpen] = useState(false);
   const captureFrames = useLatest(options.captureFrames);
-  const onOfferDone = useLatest(options.onOfferDone);
 
   useEffect(() => {
     if (!enabled || !nameLookup) return;
@@ -72,19 +77,27 @@ export function useAugmentScan(options: ScanOptions): AugmentScan {
     let cancelled = false;
     let timer: ReturnType<typeof setTimeout> | undefined;
     let tracker: OfferTracker = EMPTY_TRACKER;
+    let pick: PickScreen = CLOSED_PICK;
     let shown: MatchedAugmentCard[] = [];
 
     const pass = async () => {
-      let delay = scanDelay(tracker);
+      let delay = scanDelay(pick);
       try {
-        const read = await invoke<DetectedAugment[]>("detect_augment_names", { knownNames });
+        // While a pick is up the cards are read even when a tooltip covers the button.
+        const scan = await invoke<PickScreenScan>("scan_pick_screen", {
+          knownNames,
+          readCards: pick.open,
+        });
         if (cancelled) return;
         setOcrBlocked(false);
 
+        const read = scan.cards;
         const matched = matchAugmentFrame(read, nameLookup, matchAugmentName);
         const unmatched = unmatchedRegions(read, matched);
-        const wasConfirmed = offerConfirmed(tracker);
-        tracker = trackOffer(tracker, matched, unmatched);
+        pick = trackPickScreen(pick, scan.button, matched.length > 0);
+        setPickOpen(pick.open);
+        // The pick is over: forget its offer and wait for the next button.
+        tracker = pick.open ? trackOffer(tracker, matched, unmatched) : EMPTY_TRACKER;
 
         // A confirmed offer stays up through a dropout frame or a partial read
         // it absorbed; anything else that is not confirmed shows nothing.
@@ -105,8 +118,7 @@ export function useAugmentScan(options: ScanOptions): AugmentScan {
         if (captureFrames.current) {
           setLastFrame({ read, matched: matched.map((card) => card.augment.slug) });
         }
-        if (wasConfirmed && tracker.key === null) onOfferDone.current();
-        delay = scanDelay(tracker);
+        delay = scanDelay(pick);
       } catch (error) {
         if (cancelled) return;
         if (ocrAvailabilityFromError(error)) setOcrBlocked(true);
@@ -121,8 +133,9 @@ export function useAugmentScan(options: ScanOptions): AugmentScan {
       clearTimeout(timer);
       setCards((current) => (current.length ? [] : current));
       setUnknownRegion(null);
+      setPickOpen(false);
     };
-  }, [enabled, nameLookup, knownNames, captureFrames, onOfferDone]);
+  }, [enabled, nameLookup, knownNames, captureFrames]);
 
-  return { cards, unknownRegion, lastFrame, ocrBlocked };
+  return { cards, unknownRegion, lastFrame, ocrBlocked, pickOpen };
 }

@@ -31,47 +31,47 @@ html, body, #root {
   pointer-events: none;
 }
 
-/* Grade badge under an augment card. */
+/* Grade badge above a card: its bottom middle sits on the anchor. */
 .badge {
   position: absolute;
-  transform: translate(-50%, 0);
+  transform: translate(-50%, -100%);
   background: rgba(8, 12, 20, 0.92);
   backdrop-filter: blur(12px);
-  border: 1.5px solid rgba(100, 116, 139, 0.3);
-  border-radius: 8px;
-  padding: 6px 14px;
+  border: 2px solid rgba(100, 116, 139, 0.3);
+  border-radius: 12px;
+  padding: 9px 21px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
-  min-width: 100px;
+  gap: 3px;
+  min-width: 150px;
   z-index: 50;
 }
 
 .badge-grade {
   font-family: "Oswald", system-ui, -apple-system, "Segoe UI", sans-serif;
-  font-size: 20px;
+  font-size: 30px;
   font-weight: 600;
   line-height: 1.1;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  text-shadow: 0 0 14px currentColor;
+  text-shadow: 0 0 21px currentColor;
 }
 
 .badge-new {
-  font-size: 8px;
+  font-size: 12px;
   font-weight: 800;
   color: #4ade80;
-  border: 1px solid rgba(74, 222, 128, 0.4);
-  border-radius: 3px;
-  padding: 0 3px;
-  margin-bottom: 2px;
-  letter-spacing: 0.5px;
+  border: 1.5px solid rgba(74, 222, 128, 0.4);
+  border-radius: 4px;
+  padding: 0 4px;
+  margin-bottom: 3px;
+  letter-spacing: 0.75px;
 }
 
 .badge-warning {
   color: #fb7185;
-  font-size: 9px;
+  font-size: 14px;
   font-weight: 800;
   text-transform: uppercase;
 }
@@ -79,7 +79,7 @@ html, body, #root {
 /* A card whose name matched no augment: no grade, said plainly. */
 .badge-unknown .badge-grade {
   color: #94a3b8;
-  font-size: 15px;
+  font-size: 22px;
   text-shadow: none;
 }
 

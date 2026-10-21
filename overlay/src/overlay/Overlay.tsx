@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import type { DecisionResult } from "../contracts/decision";
 import { DEFAULT_MODEL_CONFIG } from "../decision/model-config";
@@ -7,7 +7,6 @@ import { localizedGrade, localizedNoData } from "../model/presentation";
 import { knownAugmentNames, makeChampionResolver } from "./engine";
 import {
   useCommandOnce,
-  useLatest,
   useOverlayData,
   usePolledCommand,
   useTauriEvent,
@@ -15,7 +14,7 @@ import {
   useViewport,
 } from "./hooks";
 import { LockOnFrame } from "./LockOnFrame";
-import { pendingThreshold, roundForThreshold } from "./offer";
+import { roundForLevel } from "./offer";
 import { badgePositions } from "./placement";
 import { useSelfUpdate } from "./selfUpdate";
 import { diagnosticLines, platformOf, statusLine } from "./status";
@@ -36,8 +35,8 @@ import "./overlay.css";
 
 /**
  * The whole in-game overlay: a transparent, click-through layer that sits on
- * the game window, reads the three augment cards when a pick is due and puts a
- * grade under each. Everything else (status, updates, exit) is in the tray.
+ * the game window, reads the three cards while the game's pick button is up and
+ * puts a grade above each. Everything else (status, updates, exit) is in the tray.
  */
 export default function Overlay() {
   const { data, error: dataError } = useOverlayData();
@@ -71,51 +70,25 @@ export default function Overlay() {
   const engine = useChampionEngine(data, championSlug);
   const knownNames = useMemo(() => (data ? knownAugmentNames(data) : []), [data]);
 
-  // The highest augment level whose offer is done, for the game it was done in.
-  const gameId = detection?.game_id ?? null;
-  const [done, setDone] = useState<{ gameId: string | null; level: number }>({
-    gameId: null,
-    level: 0,
-  });
-  const handled = done.gameId === gameId ? done.level : 0;
-
-  const pending = live ? pendingThreshold(live.level, handled) : null;
-  const pendingRef = useLatest(pending);
-  const gameIdRef = useLatest(gameId);
-  const markOfferDone = useCallback(
-    () =>
-      setDone((current) => {
-        const game = gameIdRef.current;
-        const before = current.gameId === game ? current.level : 0;
-        return { gameId: game, level: Math.max(before, pendingRef.current ?? 0) };
-      }),
-    [gameIdRef, pendingRef],
-  );
-
   const scanning =
-    ocrChecked !== false &&
-    captureAllowed !== false &&
-    mayhemLive &&
-    inFront &&
-    pending !== null &&
-    engine !== null;
+    ocrChecked !== false && captureAllowed !== false && mayhemLive && inFront && engine !== null;
   const scan = useAugmentScan({
     enabled: scanning,
     nameLookup: engine?.nameLookup ?? null,
     knownNames,
     captureFrames: showDiagnostics,
-    onOfferDone: markOfferDone,
   });
+  const round = roundForLevel(live?.level ?? 0);
   const ocrReady = ocrChecked === null ? null : ocrChecked && !scan.ocrBlocked;
 
   const decision = useMemo((): DecisionResult | null => {
     const complete =
       scan.cards.length === 3 || (scan.cards.length === 2 && scan.unknownRegion !== null);
-    if (!engine || !complete || pending === null) return null;
+    if (!engine || !complete) return null;
     return runLocalInference(
       {
         championSlug: engine.decisionData.champion.slug,
-        round: roundForThreshold(pending),
+        round,
         screenRarity: scan.cards[0].augment.rarity,
         mode: "competitive",
         ownedAugmentSlugs: [],
@@ -128,7 +101,7 @@ export default function Overlay() {
       engine.decisionData,
       DEFAULT_MODEL_CONFIG,
     );
-  }, [engine, scan.cards, scan.unknownRegion, pending]);
+  }, [engine, scan.cards, scan.unknownRegion, round]);
 
   const update = useSelfUpdate(isPlaying(detection) || windowState?.found === true);
 
@@ -198,7 +171,7 @@ export default function Overlay() {
             viewport,
             live,
             championSlug,
-            pendingLevel: pending,
+            pickOpen: scan.pickOpen,
             lastFrame: scan.lastFrame,
             scanning,
           }).join("\n")}

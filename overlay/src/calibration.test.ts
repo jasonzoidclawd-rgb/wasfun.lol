@@ -69,7 +69,7 @@ describe("overlay calibration", () => {
       1.25,
     );
 
-    expect(middle).toEqual({ left: "1024px", top: "714px" });
+    expect(middle).toEqual({ left: "1024px", top: "194px" });
   });
 
   test("uses the whole viewport at 16:9 and narrower", () => {
@@ -130,6 +130,6 @@ describe("overlay calibration", () => {
       1,
     );
 
-    expect(middle).toEqual({ left: "1720px", top: "893px" });
+    expect(middle).toEqual({ left: "1720px", top: "242px" });
   });
 });

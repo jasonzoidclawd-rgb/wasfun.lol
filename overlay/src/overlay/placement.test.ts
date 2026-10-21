@@ -7,7 +7,7 @@ describe("badgePositions", () => {
   it("puts the three badges at the card anchors of a 16:9 window", () => {
     const positions = badgePositions({ width: 1920, height: 1080, pixelRatio: 1 });
     expect(positions.map((p) => px(p.left))).toEqual([586, 960, 1334]);
-    expect(positions.every((p) => px(p.top) === 670)).toBe(true);
+    expect(positions.every((p) => px(p.top) === 181)).toBe(true);
   });
 
   it("lands in the same place relative to the window at any display scaling", () => {
