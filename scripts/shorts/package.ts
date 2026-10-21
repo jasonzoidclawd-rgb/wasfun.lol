@@ -284,7 +284,6 @@ export function buildExplainerPackage(facts: ExplainerFacts, locale: Locale, opt
       locale,
       subject: facts.displayName,
       pagePath: `/augments/${facts.slug}`,
-      fallbackText: facts.fallbackText,
     },
     options,
   );

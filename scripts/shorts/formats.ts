@@ -120,7 +120,6 @@ export function planCandidate(id: string, locale: Locale, ctx: DataContext): Pla
           locale,
           subject: assessed.facts.displayName,
           pagePath: `/augments/${assessed.facts.slug}`,
-          fallbackText: assessed.facts.fallbackText,
         },
         score: assessed.score,
         notes: assessed.notes,

@@ -220,9 +220,6 @@ export interface ExplainerFacts {
   /** Key of the downloaded icon (`public/assets/icons/aug/<augmentId>.png`), when the row has one. */
   augmentId: string | null;
   icon: string | null;
-  /** Locale of `text`; differs from the clip locale when the localized text was unusable. */
-  textLocale: Locale;
-  fallbackText: boolean;
   text: string;
   sentences: string[];
   cooldownSeconds: number | null;
@@ -271,21 +268,12 @@ export function assessAugmentExplainer(augment: AugmentRowLike, locale: Locale):
   }
   if (!RARITIES.has(augment.rarity)) reasons.push(`unknown rarity "${augment.rarity}"`);
 
-  // Prefer the clip's own language when its text is complete, else English with a note.
-  let field = DESCRIPTION_KEY[locale];
-  let text = typeof augment[field] === "string" ? (augment[field] as string).trim() : "";
-  let textLocale: Locale = locale;
-  let fallback = false;
-  if (locale !== "en" && (!text || hasUnresolvedTokens(text))) {
-    notes.push(text ? `${locale} text has unresolved values; using English` : `no ${locale} text; using English`);
-    field = DESCRIPTION_KEY.en;
-    text = typeof augment[field] === "string" ? (augment[field] as string).trim() : "";
-    textLocale = "en";
-    fallback = true;
-  }
-  if (!text) reasons.push(`no ${textLocale} description`);
+  // A clip carries its own language or none: English text under a translated name is not a localized clip.
+  const field = DESCRIPTION_KEY[locale];
+  const text = typeof augment[field] === "string" ? (augment[field] as string).trim() : "";
+  if (!text) reasons.push(`no ${locale} description`);
   else {
-    if (hasUnresolvedTokens(text)) reasons.push(`unresolved values in the ${textLocale} description`);
+    if (hasUnresolvedTokens(text)) reasons.push(`unresolved values in the ${locale} description`);
     const width = visualLength(text);
     if (width < MIN_INFO_CHARS) reasons.push(`too little text (${width} width units)`);
     if (width > MAX_SHORT_CHARS) reasons.push(`too long for a short (${width} width units)`);
@@ -293,7 +281,7 @@ export function assessAugmentExplainer(augment: AugmentRowLike, locale: Locale):
   if (reasons.length) return { ok: false, reasons };
 
   const numbers = new Set(splitRuns(text).filter((r) => r.num).map((r) => r.text));
-  const score = Math.min(visualLength(text), 300) / 10 + 6 * numbers.size - (fallback ? 10 : 0);
+  const score = Math.min(visualLength(text), 300) / 10 + 6 * numbers.size;
   return {
     ok: true,
     score,
@@ -308,11 +296,9 @@ export function assessAugmentExplainer(augment: AugmentRowLike, locale: Locale):
       kitTags: augment.kit_tags ?? [],
       augmentId: augment.augmentId === undefined ? null : String(augment.augmentId),
       icon: augment.icon ?? null,
-      textLocale,
-      fallbackText: fallback,
       text,
       sentences: splitSentences(text),
-      cooldownSeconds: textLocale === "en" ? cooldownOf(text) : null,
+      cooldownSeconds: locale === "en" ? cooldownOf(text) : null,
       source: { file: "public/data/augments.json", key: augment.slug, field },
     },
   };

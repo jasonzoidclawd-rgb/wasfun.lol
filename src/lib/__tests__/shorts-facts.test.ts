@@ -87,8 +87,6 @@ describe("assessAugmentExplainer", () => {
       name: "Swift and Safe",
       rarity: "silver",
       type: "standalone",
-      textLocale: "en",
-      fallbackText: false,
       cooldownSeconds: 5,
       source: { file: "public/data/augments.json", key: "swift-and-safe", field: "wikiDescription" },
     });
@@ -102,16 +100,17 @@ describe("assessAugmentExplainer", () => {
       "zh-TW",
     );
     if (!result.ok) throw new Error(result.reasons.join());
-    expect(result.facts.textLocale).toBe("zh-TW");
-    expect(result.facts.fallbackText).toBe(false);
     expect(result.facts.source.field).toBe("description_zh_TW");
   });
 
-  it("falls back to English when the localized text still has placeholders, and says so", () => {
+  it("blocks a localized clip whose own text still has placeholders instead of showing English under a translated name", () => {
     const result = assessAugmentExplainer(row({ description_zh_TW: "可造成額外@DamageAmplification*100@%傷害" }), "zh-TW");
-    if (!result.ok) throw new Error(result.reasons.join());
-    expect(result.facts.textLocale).toBe("en");
-    expect(result.facts.fallbackText).toBe(true);
+    expect(result).toMatchObject({ ok: false });
+    if (result.ok) return;
+    expect(result.reasons.join(" ")).toMatch(/zh-TW/);
+    expect(assessAugmentExplainer(row({ description_zh_TW: "" }), "zh-TW")).toMatchObject({ ok: false });
+    // The same augment is still a clip in English.
+    expect(assessAugmentExplainer(row({ description_zh_TW: "" }), "en")).toMatchObject({ ok: true });
   });
 
   it("blocks augments that are not confirmed live", () => {

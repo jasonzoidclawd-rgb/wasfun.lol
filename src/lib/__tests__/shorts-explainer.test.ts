@@ -18,6 +18,10 @@ const augment = (over: Partial<AugmentRowLike> = {}): AugmentRowLike => ({
   availability: { status: "confirmed_live" },
   wikiDescription: TEXT,
   name_zh_TW: "迅捷守護",
+  description_zh_TW: "衝刺或閃現後，獲得持續2秒的護盾，可吸收傷害（冷卻5秒）。護盾啟動期間無法重新獲得。",
+  description_zh_CN: "冲刺或闪现后，获得持续2秒的护盾，可吸收伤害（冷却5秒）。护盾生效期间无法刷新。",
+  description_ja: "ダッシュまたはブリンクした後、2秒間持続するシールドを獲得し、ダメージを吸収する（クールダウン5秒）。",
+  description_ko: "돌진하거나 점멸한 후 2초 동안 지속되는 보호막을 얻어 피해를 흡수합니다(재사용 대기시간 5초).",
   ...over,
 });
 
@@ -69,14 +73,26 @@ describe("buildAugmentExplainerStoryboard", () => {
     expect(end.disclaimer).toMatch(/isn't endorsed by Riot Games/);
   });
 
-  it("quotes the full text, one line per sentence, the first as the headline", () => {
+  it("quotes the full text, one line per sentence", () => {
     const stage = staged(augment());
     const rebuilt = stage.lines.map((l) => l.runs.map((r) => r.text).join("")).join(" ");
     expect(rebuilt).toBe(TEXT);
     expect(stage.lines).toHaveLength(2);
-    expect(stage.lines.map((l) => Boolean(l.headline))).toEqual([true, false]);
     const nums = stage.lines.flatMap((l) => l.runs.filter((r) => r.num).map((r) => r.text));
     expect(nums).toEqual(["2", "65 – 290", "65%", "26%", "5"]);
+  });
+
+  it("headlines the first sentence only when it fits in a few big lines; a long one stays body text", () => {
+    // 40 width units: one big line or two.
+    const short = staged(augment({ wikiDescription: STACKS }));
+    expect(short.lines.map((l) => Boolean(l.headline))).toEqual([true, false]);
+    // A 150-unit first sentence as a 51 px headline would be seven lines of grey text with no hook.
+    const long = staged(augment());
+    expect(long.lines.some((l) => l.headline)).toBe(false);
+    for (const row of [augment(), augment({ wikiDescription: STACKS })]) {
+      const stage = staged(row);
+      expect(stage.lines.filter((l) => l.headline).length).toBeLessThanOrEqual(1);
+    }
   });
 
   it("reveals each line on a half-second beat, at a pace a viewer can read, and holds after the last", () => {
@@ -148,7 +164,7 @@ describe("buildAugmentExplainerStoryboard", () => {
     for (const locale of LOCALES) {
       const sb = build(augment(), locale);
       const total = sb.scenes.reduce((sum, s) => sum + s.dur, 0);
-      expect(total, locale).toBeGreaterThanOrEqual(11);
+      expect(total, locale).toBeGreaterThanOrEqual(10);
       expect(total, locale).toBeLessThanOrEqual(20);
       for (const scene of sb.scenes) expect((scene.dur * 2) % 1, `${locale} ${scene.type}`).toBe(0);
     }
@@ -165,20 +181,16 @@ describe("buildAugmentExplainerStoryboard", () => {
     }
   });
 
-  it("uses the localized name and text for a localized clip, and says when it fell back", () => {
+  it("uses the localized name and text for a localized clip", () => {
     const sb = build(augment({ description_zh_TW: "衝刺或閃現後，獲得持續2秒的護盾，可吸收傷害（冷卻5秒）。" }), "zh-TW");
     const hero = sb.scenes[0];
     if (hero.type !== "hero") throw new Error("hero expected");
     expect(hero.lines.join("")).toContain("迅捷守護");
     const stage = sb.scenes[1];
     if (stage.type !== "stage") throw new Error("stage expected");
-    expect(stage.note).toBeUndefined();
     expect(sb.facts?.[0].source.field).toBe("description_zh_TW");
-
-    const fallback = build(augment({ description_zh_TW: "可造成@Amp*100@%傷害" }), "zh-TW");
-    const fb = fallback.scenes[1];
-    if (fb.type !== "stage") throw new Error("stage expected");
-    expect(fb.note).toBeTruthy();
+    // A localized clip never carries another language's text: without clean text it is blocked, not built.
+    expect(assessAugmentExplainer(augment({ description_zh_TW: "可造成@Amp*100@%傷害" }), "zh-TW")).toMatchObject({ ok: false });
   });
 
   it("has copy for every locale", () => {

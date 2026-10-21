@@ -50,7 +50,7 @@ export function authoredStrings(sb: Storyboard): Authored[] {
         add(scene.kicker, scene.label, scene.note, ...scene.chips.map((c) => c.text));
         break;
       case "stage":
-        add(scene.kicker, scene.note, ...scene.chips.map((c) => c.text));
+        add(scene.kicker, ...scene.chips.map((c) => c.text));
         break;
       case "diff":
         add(scene.kicker, scene.beforeLabel, scene.afterLabel, scene.note, ...scene.chips.map((c) => c.text));
@@ -189,6 +189,8 @@ export interface RenderReport {
   seconds: number;
   fps: number;
   fixtureArt: boolean;
+  /** Mean per-channel difference (0-255) between a looping clip's first and last frame; null or absent when the clip does not loop. */
+  loopDiff?: number | null;
   scenes: {
     scene: number;
     type: string;
@@ -198,8 +200,18 @@ export interface RenderReport {
   }[];
 }
 
+/** A loop whose last frame differs from its first by more than this jumps visibly when the platform replays it. */
+export const MAX_LOOP_DIFF = 5;
+
 export function checkRenderReport(report: RenderReport, options: { allowFixtureArt?: boolean } = {}): Finding[] {
   const findings: Finding[] = [];
+  if (typeof report.loopDiff === "number" && report.loopDiff > MAX_LOOP_DIFF) {
+    findings.push({
+      severity: "warning",
+      check: "loop",
+      message: `the last frame differs from the first by ${report.loopDiff.toFixed(1)} (limit ${MAX_LOOP_DIFF}): the clip will jump when it loops`,
+    });
+  }
   if (report.fixtureArt && !options.allowFixtureArt) {
     findings.push({ severity: "error", check: "fixture-art", message: "rendered with placeholder art: a layout preview, never to be posted" });
   }

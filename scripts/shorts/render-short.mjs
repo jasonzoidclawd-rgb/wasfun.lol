@@ -178,6 +178,10 @@ nextjs-portal, [data-nextjs-toast], [data-nextjs-dev-tools-button] { display: no
 .art > .tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
 /* Clips show no grade, so the art keeps its colour; the site greys it because its rings carry grades. */
 .art.aug > .tile img { filter: saturate(1.08) contrast(1.05); }
+/* CommunityDragon augment icons are mostly a white glyph on black (the colour lives in the game's frame, which we redraw as the ring).
+   A greyscale icon gets the rarity colour as a glow behind the glyph, so the art is not a grey square. */
+.art.aug.mono > .tile { background: radial-gradient(70% 70% at 50% 44%, color-mix(in oklab, var(--rc) 70%, #0b0a10) 0%, color-mix(in oklab, var(--rc) 26%, #07060b) 58%, #07060b 100%); }
+.art.aug.mono > .tile img { mix-blend-mode: screen; filter: contrast(1.2) brightness(1.08) drop-shadow(0 0 2px #fff); }
 .art .mono { width: 100%; height: 100%; display: grid; place-items: center; font: 800 44px/1 var(--display); color: #f4f2f7; background: #1a1726; }
 .art > .sheen { position: absolute; top: 0; bottom: 0; left: 0; width: 60%; pointer-events: none; transform: translateX(-140%) skewX(-20deg);
   background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.34), rgba(255,255,255,0));
@@ -200,11 +204,11 @@ nextjs-portal, [data-nextjs-toast], [data-nextjs-dev-tools-button] { display: no
 .chip.buff { color: #22c55e; border-color: #22c55e88; } .chip.nerf { color: #ef4444; border-color: #ef444488; }
 
 /* explainer */
-.xcol { position: absolute; left: 28px; right: 72px; top: 80px; display: flex; flex-direction: column; gap: 16px; }
+.xcol { position: absolute; left: 28px; right: 72px; top: 80px; display: flex; flex-direction: column; gap: 18px; }
 .xhead { display: flex; gap: 16px; align-items: center; margin-top: 6px; }
-.xhead .art { width: 92px; height: 92px; --b: 4px; --r: 12px; --k: 2; }
-.xhead .nm { font-weight: 800; text-transform: uppercase; line-height: .98; letter-spacing: .01em; font-size: 42px; }
-.cjk .xhead .nm { font-size: 36px; line-height: 1.1; }
+.xhead .art { width: 120px; height: 120px; --b: 5px; --r: 16px; --k: 2.6; }
+.xhead .nm { font-weight: 800; text-transform: uppercase; line-height: 1.06; letter-spacing: .01em; font-size: 50px; color: var(--rc, #fff); text-shadow: 0 0 28px color-mix(in oklab, var(--rc, #fff) 45%, transparent); }
+.cjk .xhead .nm { font-size: 42px; line-height: 1.16; }
 .xlabel { display: flex; align-items: center; gap: 12px; margin-top: 4px; }
 .xlabel i { width: 28px; height: 4px; background: var(--rc, var(--accent)); display: block; }
 .xcard { background: #13111b; border: 1px solid #221e2e;
@@ -289,7 +293,7 @@ nextjs-portal, [data-nextjs-toast], [data-nextjs-dev-tools-button] { display: no
 /* big hero (augment explainers): the art in colour at poster size, the name in the rarity colour */
 .hero-art.big { top: 116px; width: 260px; height: 260px; animation: settle .55s cubic-bezier(.2,.9,.25,1.05) both paused; animation-delay: calc((0 - var(--t)) * 1s); }
 .hero-art.big .art { --b: 10px; --r: 26px; --k: 7; }
-@keyframes settle { from { transform: scale(.88) rotate(-3deg); } to { transform: none; } }
+@keyframes settle { from { transform: scale(.88) rotate(-3deg); opacity: 0; } to { transform: none; opacity: 1; } }
 .hname { font-weight: 800; text-transform: uppercase; line-height: 1.16; letter-spacing: .005em; color: var(--subject); text-wrap: balance;
   text-shadow: 0 0 38px color-mix(in oklab, var(--subject) 50%, transparent);
   animation: bandpop .4s cubic-bezier(.2,.9,.25,1.05) both paused; animation-delay: calc((var(--d, 0) - var(--t)) * 1s); }
@@ -313,6 +317,15 @@ nextjs-portal, [data-nextjs-toast], [data-nextjs-dev-tools-button] { display: no
 .pips.big i { width: 46px; height: 12px; background: #2a2636; animation: pipon .25s ease-out both paused; animation-delay: calc((var(--d, 0) - var(--t)) * 1s); }
 @keyframes pipon { from { background: #2a2636; transform: scaleY(1); } 50% { transform: scaleY(2.2); } to { background: var(--rc); transform: scaleY(1); } }
 .fadeout { animation: fadeout .5s ease-in both paused; animation-delay: calc((var(--out, 9999) - var(--t)) * 1s); }
+/* the art flies from poster size into the header, so the cut from the hook to the reading scene is one move */
+.xhead .art.flip { position: relative; z-index: 3; transform-origin: 0 0; animation: flip .5s cubic-bezier(.2,.8,.2,1) both paused; animation-delay: calc((0 - var(--t)) * 1s); }
+@keyframes flip { from { transform: translate(0, 30px) scale(2.1667); } to { transform: none; } }
+.xhead .art { filter: drop-shadow(0 0 calc(7px + 6px * sin(calc(var(--t) * 2.6))) color-mix(in oklab, var(--rc, var(--accent)) 70%, transparent)); }
+/* motes: slow lights rising through the frame, one pass each, on the same clock */
+.mote { position: absolute; left: var(--x); top: 0; width: var(--s); height: var(--s); border-radius: 50%; background: var(--subject); pointer-events: none;
+  opacity: calc(.12 + .38 * (.5 + .5 * sin(calc(var(--t) * 1.9 + var(--o)))));
+  transform: translateY(calc(980px - mod(calc(var(--t) * var(--v) + var(--o) * 90), 1040) * 1px)); }
+.cjk .hw { margin-right: .06em; }
 @keyframes fadeout { from { opacity: 1; } to { opacity: 0; } }
 `;
 
@@ -358,7 +371,19 @@ function artMarkup(art, rarity, cls = "") {
   const img = r?.src ? `<img src="${esc(r.src)}" alt="${esc(art.alt)}" />` : `<div class="mono">${letter}</div>`;
   // Augments wear their rarity ring; champions and items the site's plain, ungraded edge.
   const kind = art?.kind === "aug" ? `aug ${rarity === "prismatic" || rarity === "gold" ? rarity : "silver"}` : "plain";
-  return `<div class="art ${kind} ${cls}" ${attrs}><span class="ring"></span><span class="tile">${img}</span><span class="sheen"></span></div>`;
+  const rc = RARITY[rarity]?.color ?? RARITY.silver.color;
+  return `<div class="art ${kind} ${cls}" style="--rc:${rc}" ${attrs}><span class="ring"></span><span class="tile">${img}</span><span class="sheen"></span></div>`;
+}
+
+/** Slow lights rising through the frame (positions fixed, motion on the scene clock). */
+function motesMarkup(n = 14) {
+  return Array.from({ length: n }, (_, i) => {
+    const x = Math.round(((i * 0.618034 + 0.13) % 1) * 500 + 14);
+    const size = 3 + (i % 3);
+    const speed = 22 + ((i * 7) % 5) * 7;
+    const offset = ((i * 0.37) % 1) * 11;
+    return `<i class="mote" style="--x:${x}px;--s:${size}px;--v:${speed};--o:${offset.toFixed(2)}"></i>`;
+  }).join("");
 }
 
 function ghostMarkup(art, style) {
@@ -451,6 +476,7 @@ function cardScene(scene) {
     return `
       <div class="card subject"></div>
       <div class="beam" style="--bx:66%;--ph:0"></div><div class="beam" style="--bx:22%;--ph:2.4;opacity:.3"></div>
+      ${motesMarkup()}
       <div class="wipe" style="--d:0"></div>
       <div class="brand"><i></i>wasfun.lol</div>
       <div class="hero-art big">${artMarkup(scene.art, scene.rarity, "glow")}</div>
@@ -473,16 +499,16 @@ function cardScene(scene) {
     return `
       <div class="card subject"></div>
       <div class="beam" style="--bx:80%;--ph:1.3;opacity:.3"></div>
+      ${motesMarkup()}
       <div class="brand"><i></i>wasfun.lol</div>
       <div class="xcol" style="--rc:${scene.color}">
-        <div class="xhead rise" style="--d:0">
-          ${artMarkup(scene.art, scene.rarity)}
-          <div style="min-width:0"><div class="kicker" style="margin-bottom:10px;font-size:18px">${esc(scene.kicker)}</div>
-            <div class="nm" data-qa="text" data-fit="2">${esc(scene.name)}</div></div>
+        <div class="xhead">
+          ${artMarkup(scene.art, scene.rarity, "flip")}
+          <div style="min-width:0"><div class="kicker rise" style="--d:.22;margin-bottom:10px;font-size:18px">${esc(scene.kicker)}</div>
+            <div class="nm rise" style="--d:.3" data-qa="text" data-fit="2">${esc(scene.name)}</div></div>
         </div>
-        <div class="chips rise" style="--d:.15" data-qa="text">${chipsMarkup(scene.chips)}</div>
-        <div class="stext" data-qa="text" data-fit-box="1" data-fit-start="30">${lines.join("")}</div>
-        ${scene.note ? `<div class="xnote rise" style="--d:.4">${esc(scene.note)}</div>` : ""}
+        <div class="chips rise" style="--d:.4" data-qa="text">${chipsMarkup(scene.chips)}</div>
+        <div class="stext" data-qa="text" data-fit-box="1" data-fit-start="40">${lines.join("")}</div>
       </div>
       <div class="flash"></div>`;
   }
@@ -596,7 +622,7 @@ function cardScene(scene) {
       .join("");
     return `
       <div class="card subject"></div>
-      <div class="beam" style="--bx:62%;--ph:0"></div><div class="beam" style="--bx:28%;--ph:2.4;opacity:.35"></div>
+      <div class="beam" style="--bx:66%;--ph:0"></div><div class="beam" style="--bx:22%;--ph:2.4;opacity:.3"></div>
       <div class="wipe" style="--d:0"></div>
       <div class="brand"><i></i>wasfun.lol</div>
       <div class="body" style="top:170px;right:58px" data-qa="text">
@@ -641,10 +667,12 @@ function cardScene(scene) {
   }
   if (scene.type === "end") {
     // A looping clip fades the card out so its last frame matches the hook's first.
+    // The two beams are drawn where the opening scene's beams start (--t:0), so the loop closes on the same light.
     return `
       <div class="card ${scene.color ? "subject" : ""}"></div>
+      ${scene.loop ? `<div class="beam" style="--t:0;--bx:66%;--ph:0"></div><div class="beam" style="--t:0;--bx:22%;--ph:2.4;opacity:.3"></div>` : ""}
       <div class="brand"><i></i>wasfun.lol</div>
-      <div class="${scene.loop ? "fadeout" : ""}" style="position:absolute;inset:0;--out:${(scene.dur - 0.5).toFixed(2)}">
+      <div class="${scene.loop ? "fadeout" : ""}" style="position:absolute;inset:0;--out:${(scene.dur - 0.6).toFixed(2)}">
         <div class="body" style="top:${scene.prompt ? 280 : 330}px;right:58px">
           <div class="kicker rise" style="--d:0">${esc(scene.kicker ?? "")}</div>
           <div class="h1 rise" style="--d:.12;font-size:${scene.size ?? 66}px;margin-top:20px">${esc(scene.line)}</div>
@@ -682,7 +710,10 @@ const ffmpeg = spawn(
     "-y", "-loglevel", "error",
     "-f", "image2pipe", "-framerate", String(fps), "-c:v", "mjpeg", "-i", "-",
     "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo",
+    // The frames are full-range JPEG: say so, and convert to the limited range every player expects.
+    "-vf", "scale=in_range=full:out_range=tv:out_color_matrix=bt709,format=yuv420p",
     "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "18", "-preset", "medium", "-r", String(fps),
+    "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv",
     "-c:a", "aac", "-b:a", "96k", "-shortest", "-movflags", "+faststart",
     outPath,
   ],
@@ -778,6 +809,23 @@ async function mountOverlay(scene, siteHide, siteCss = "") {
         mono.className = "mono";
         mono.textContent = (img.alt || "?").slice(0, 1).toUpperCase();
         img.replaceWith(mono);
+        continue;
+      }
+      // A greyscale icon (white glyph on black) is tinted by the rarity colour; a coloured one is left as it is.
+      const holder = img.closest(".art.aug");
+      if (!holder) continue;
+      try {
+        const canvas = document.createElement("canvas");
+        canvas.width = canvas.height = 24;
+        const g = canvas.getContext("2d", { willReadFrequently: true });
+        g.drawImage(img, 0, 0, 24, 24);
+        const d = g.getImageData(0, 0, 24, 24).data;
+        let spread = 0;
+        for (let i = 0; i < d.length; i += 4) spread += Math.max(d[i], d[i + 1], d[i + 2]) - Math.min(d[i], d[i + 1], d[i + 2]);
+        holder.dataset.artSpread = (spread / (d.length / 4)).toFixed(1);
+        if (spread / (d.length / 4) < 14) holder.classList.add("mono");
+      } catch {
+        /* a cross-origin image cannot be read: leave it untinted */
       }
     }
     // Shrink-to-fit: long names and the quoted text must stay inside their boxes.
@@ -817,7 +865,7 @@ async function auditScene(index, scene) {
       const out = { overflow: [], outOfSafeZone: [], art: [] };
       for (const el of document.querySelectorAll("#__ov [data-qa]")) {
         const label = el.dataset.qa === "art" ? `art ${el.dataset.artId}` : (el.textContent || "").trim().slice(0, 40);
-        if (el.dataset.qa === "text" && (el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 4)) out.overflow.push(label);
+        if (el.dataset.qa === "text" && (el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 4)) out.overflow.push(`${label} (scroll ${el.scrollWidth}x${el.scrollHeight}, box ${el.clientWidth}x${el.clientHeight})`);
         const r = el.getBoundingClientRect();
         if (r.width && (r.left < SAFE.left - 1 || r.right > SAFE.right + 1 || r.top < SAFE.top - 1 || r.bottom > SAFE.bottom + 1)) {
           out.outOfSafeZone.push(`${label} (${Math.round(r.left)},${Math.round(r.top)} to ${Math.round(r.right)},${Math.round(r.bottom)})`);
@@ -831,6 +879,8 @@ async function auditScene(index, scene) {
   return { scene: index, type: scene.type, ...issues };
 }
 
+let firstFrame = null;
+let lastFrame = null;
 console.error(`rendering ${frames} frames (${total.toFixed(1)}s at ${fps}fps) -> ${outPath}`);
 if (stillsDir) mkdirSync(stillsDir, { recursive: true });
 const audits = [];
@@ -876,6 +926,8 @@ for (const scene of scenes) {
       { t, p: frame / frames, y, site: scene.type === "site", hideBroken: flag("block-art") },
     );
     const buf = await page.screenshot({ type: "jpeg", quality });
+    if (frame === 0) firstFrame = buf;
+    lastFrame = buf;
     await new Promise((resolve) => (ffmpeg.stdin.write(buf) ? resolve() : ffmpeg.stdin.once("drain", resolve)));
     if (frame % 60 === 0) console.error(`  frame ${frame}/${frames}`);
   }
@@ -889,13 +941,31 @@ for (const scene of scenes) {
   sceneIndex++;
 }
 
+// A looping clip must end on its first frame: measure how far the last one is.
+let loopDiff = null;
+if (scenes.at(-1)?.loop && firstFrame && lastFrame) {
+  try {
+    loopDiff = await page.evaluate(async ([a, b]) => {
+      const load = (b64) => new Promise((resolve, reject) => { const img = new Image(); img.onload = () => resolve(img); img.onerror = reject; img.src = `data:image/jpeg;base64,${b64}`; });
+      const [x, y] = await Promise.all([load(a), load(b)]);
+      const pixels = (img) => { const c = document.createElement("canvas"); c.width = 108; c.height = 192; const g = c.getContext("2d", { willReadFrequently: true }); g.drawImage(img, 0, 0, 108, 192); return g.getImageData(0, 0, 108, 192).data; };
+      const p = pixels(x), q = pixels(y);
+      let sum = 0, n = 0;
+      for (let i = 0; i < p.length; i += 4) for (let k = 0; k < 3; k++, n++) sum += Math.abs(p[i + k] - q[i + k]);
+      return sum / n;
+    }, [firstFrame.toString("base64"), lastFrame.toString("base64")]);
+  } catch {
+    loopDiff = null; // a page that forbids data: images cannot measure it
+  }
+}
+
 ffmpeg.stdin.end();
 await ffmpegDone;
 await browser.close();
 if (reportPath) {
   writeFileSync(
     reportPath,
-    JSON.stringify({ storyboard: path.basename(storyboardPath), seconds: Number(elapsedScenes.toFixed(2)), fps, fixtureArt: flag("fixture-art"), scenes: audits }, null, 2) + "\n",
+    JSON.stringify({ storyboard: path.basename(storyboardPath), seconds: Number(elapsedScenes.toFixed(2)), fps, fixtureArt: flag("fixture-art"), loopDiff: loopDiff === null ? null : Number(loopDiff.toFixed(2)), scenes: audits }, null, 2) + "\n",
   );
 }
 console.error(`done: ${outPath} (${elapsedScenes.toFixed(1)}s)`);

@@ -26,7 +26,6 @@ export interface ExplainerLabels {
 
 interface Copy {
   kicker: string;
-  fallbackNote: string;
   endLine: string;
   prompt: string;
 }
@@ -35,31 +34,26 @@ interface Copy {
 const COPY: Record<Locale, Copy> = {
   en: {
     kicker: "Mayhem augment",
-    fallbackNote: "Text shown in English.",
     endLine: "Every augment, in your language",
     prompt: "Which augment do you want explained next?",
   },
   "zh-TW": {
     kicker: "大混戰增幅",
-    fallbackNote: "效果文字為英文",
     endLine: "每個增幅，用你的語言看",
     prompt: "下一個想看哪個增幅？",
   },
   "zh-CN": {
     kicker: "乱斗强化符文",
-    fallbackNote: "效果文字为英文",
     endLine: "每个强化符文，用你的语言看",
     prompt: "下一个想看哪个强化符文？",
   },
   ja: {
     kicker: "メイヘム オーグメント",
-    fallbackNote: "効果テキストは英語です",
     endLine: "すべてのオーグメントを、あなたの言語で",
     prompt: "次はどのオーグメントを見たい？",
   },
   ko: {
     kicker: "아수라장 증강",
-    fallbackNote: "효과 설명은 영어입니다",
     endLine: "모든 증강을 내 언어로",
     prompt: "다음에 보고 싶은 증강은?",
   },
@@ -85,6 +79,8 @@ const MAX_COUNTED_PER_LINE = 2;
 const MAX_TAG_CHIPS = 3;
 const MIN_PIPS = 2;
 const MAX_PIPS = 8;
+/** A headline is set at 1.5x body size: past about three lines it is a wall of grey text, not a hook. Width units, CJK = 2. */
+const HEADLINE_MAX_UNITS = 56;
 
 const round2 = (x: number) => Number(x.toFixed(2));
 /** The next half-second at or after `x`. */
@@ -138,6 +134,7 @@ export function buildAugmentExplainerStoryboard(
   }
 
   const stacks = stackCount(facts.sentences);
+  const headlined = visualLength(facts.sentences[0] ?? "") <= HEADLINE_MAX_UNITS;
   let pips: { count: number; line: number; at: number } | undefined;
   let cursor = FIRST_LINE_AT;
   let lastEnd = 0;
@@ -152,9 +149,11 @@ export function buildAugmentExplainerStoryboard(
     }
     lastEnd = end;
     cursor = end + LINE_GAP_SECONDS;
-    lines.push({ runs: markCounts(splitRuns(sentence), index === 0), at, read, ...(index === 0 ? { headline: true } : {}) });
+    const headline = headlined && index === 0;
+    lines.push({ runs: markCounts(splitRuns(sentence), headline), at, read, ...(headline ? { headline: true } : {}) });
   }
-  const stageDur = Math.max(4, onBeat(lastEnd + HOLD_AFTER_LAST_LINE));
+  // Six seconds at least: with the hero and closing card that keeps even a one-line text inside the 10 s a short needs.
+  const stageDur = Math.max(6, onBeat(lastEnd + HOLD_AFTER_LAST_LINE));
 
   const end = endSceneFor(locale);
   if (end.type !== "end") throw new Error("the shared closing card is not an end scene");
@@ -184,7 +183,6 @@ export function buildAugmentExplainerStoryboard(
       lines,
       ...(pips ? { pips } : {}),
       color,
-      ...(facts.fallbackText ? { note: c.fallbackNote } : {}),
     },
     {
       ...end,

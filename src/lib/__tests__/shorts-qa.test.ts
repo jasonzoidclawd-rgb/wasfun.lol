@@ -162,6 +162,14 @@ const report = (over: Partial<RenderReport> = {}): RenderReport => ({
 });
 
 describe("checkRenderReport", () => {
+  it("warns when a looping clip's last frame is far from its first, and says nothing when it was not measured", () => {
+    expect(checkRenderReport(report({ loopDiff: 2 }))).toEqual([]);
+    expect(checkRenderReport(report({ loopDiff: null }))).toEqual([]);
+    expect(checkRenderReport(report())).toEqual([]);
+    const findings = checkRenderReport(report({ loopDiff: 14 }));
+    expect(findings).toEqual([expect.objectContaining({ severity: "warning", check: "loop" })]);
+  });
+
   it("passes a clean render", () => {
     expect(checkRenderReport(report())).toEqual([]);
   });
