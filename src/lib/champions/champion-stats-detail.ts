@@ -211,7 +211,7 @@ export function loadChampionStatsDetail(slug: string): {
   return {
     performance: computeChampionPerformance(feed, slug),
     augments: augmentStatsEnabled() ? computeChampionAugmentTable(feed, slug) : null,
-    builds: computeChampionBuilds(feed.champions[slug]?.builds, PICK_MIN_GAMES),
+    builds: computeChampionBuilds(feed.champions[slug]?.builds, PICK_MIN_GAMES, { augmentStats: augmentStatsEnabled() }),
     loadout: computeChampionLoadout(feed.champions[slug], PICK_MIN_GAMES, { augmentStats: augmentStatsEnabled() }),
   };
 }
