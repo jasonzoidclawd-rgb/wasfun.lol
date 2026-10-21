@@ -21,7 +21,19 @@ const feed: ChampionRatesFeed = {
   champions: {
     garen: {
       augments: [
-        { augmentId: "ARAM_TankEngine", winRate: 55.432, appearanceRate: 12.06, games: 9000, sourceTier: 2 },
+        {
+          augmentId: "ARAM_TankEngine",
+          winRate: 55.432,
+          appearanceRate: 12.06,
+          games: 9000,
+          sourceTier: 2,
+          stages: {
+            "1": { winRate: 58.46, games: 3000 },
+            "2": { winRate: 50, games: 399 },
+            "4": { winRate: 52.04, games: 500 },
+            "5": { winRate: 60, games: 900 },
+          },
+        },
         { augmentId: "ARAM_Deft", winRate: 47.05, appearanceRate: null, games: 400, sourceTier: 9 },
         { augmentId: "ARAM_Thin", winRate: 70, appearanceRate: 0.2, games: 399 },
         { augmentId: "ARAM_NotInCatalog", winRate: 52, appearanceRate: 3, games: 5000 },
@@ -114,8 +126,8 @@ describe("computeChampionRates", () => {
       dataDate: "2026-10-17",
       champion: "garen",
       augments: {
-        "tank-engine": { wr: 55.4, pr: 12.1, rarity: "gold", tier: 2 },
-        deft: { wr: 47.1, pr: null, rarity: "silver", tier: null },
+        "tank-engine": { wr: 55.4, pr: 12.1, rarity: "gold", tier: 2, picks: { "1": 58.5, "4": 52 } },
+        deft: { wr: 47.1, pr: null, rarity: "silver", tier: null, picks: {} },
       },
       live: [
         { slug: "tank-engine", rarity: "gold", names: ["Tank Engine", "坦克引擎"] },
@@ -217,7 +229,7 @@ describe("handleChampionRates", () => {
     expect(response.status).toBe(200);
     expect(response.headers.get("cache-control")).toBe("private, max-age=600");
     const body = await response.json();
-    expect(body.augments.deft).toEqual({ wr: 47.1, pr: null, rarity: "silver", tier: null });
+    expect(body.augments.deft).toEqual({ wr: 47.1, pr: null, rarity: "silver", tier: null, picks: {} });
     expect(body.builds.families[0].cores[0].order).toEqual(["6631", "3065", "3053"]);
   });
 

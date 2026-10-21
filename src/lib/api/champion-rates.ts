@@ -17,7 +17,10 @@ import { checkRateLimit } from "./rate-limit";
  * a game starts so the installer carries no statistics and grades follow the
  * site's data without a rebuild. The same numbers the champion page shows
  * everyone (owner decision 2026-10-13), trimmed to what the overlay draws:
- * rows with enough games, one decimal, no game counts or per-pick splits. It
+ * rows with enough games, one decimal, no game counts. Each row also carries the
+ * win rate at each pick (1 to 4) that has enough games, as the champion page's
+ * per-pick table shows it, so a badge can show the number for the pick on
+ * screen. It
  * also lists the live augments' names in the overlay's languages, so cards new
  * since the installer was built can be read, and the champion's item builds
  * (overlay-builds.ts). Off with the augment-stats kill switch, builds included:
@@ -33,6 +36,7 @@ type FeedRow = {
   appearanceRate?: number | null;
   games?: number | null;
   sourceTier?: number | null;
+  stages?: Record<string, { winRate?: number | null; games?: number | null }> | null;
 };
 export type ChampionRatesFeed = {
   patch?: string | null;
@@ -48,8 +52,17 @@ export type CatalogRow = {
   availability?: { status?: string | null } | null;
 } & Partial<Record<(typeof OVERLAY_NAME_FIELDS)[number], string | null>>;
 
-/** `tier`: ARAMKit's tier for the pair, 1 (S+) to 5 (C), as the champion page shows it. */
-export type AugmentRate = { wr: number; pr: number | null; rarity: Rarity; tier: number | null };
+/**
+ * `tier`: ARAMKit's tier for the pair, 1 (S+) to 5 (C), as the champion page shows it.
+ * `picks`: win rate by pick number ("1" to "4"), only picks with enough games.
+ */
+export type AugmentRate = {
+  wr: number;
+  pr: number | null;
+  rarity: Rarity;
+  tier: number | null;
+  picks: Record<string, number>;
+};
 export type LiveAugment = { slug: string; rarity: Rarity; names: string[] };
 export type ChampionRates = {
   provider: string | null;
@@ -92,6 +105,7 @@ export function computeChampionRates(
       pr: num(row.appearanceRate) ? oneDecimal(row.appearanceRate) : null,
       rarity: known.rarity as Rarity,
       tier: tierOf(row.sourceTier),
+      picks: pickRates(row.stages, minGames),
     };
   }
   const provider = typeof feed.provenance?.provider === "string" ? feed.provenance.provider : null;
@@ -103,6 +117,19 @@ export function computeChampionRates(
     augments,
     live: liveAugments(catalog),
   };
+}
+
+const PICKS = ["1", "2", "3", "4"];
+
+/** Win rate at each pick with at least `minGames` games, to one decimal. */
+function pickRates(stages: FeedRow["stages"], minGames: number): Record<string, number> {
+  const picks: Record<string, number> = {};
+  for (const pick of PICKS) {
+    const stage = stages?.[pick];
+    if (!stage || !num(stage.winRate) || !num(stage.games) || stage.games < minGames) continue;
+    picks[pick] = oneDecimal(stage.winRate);
+  }
+  return picks;
 }
 
 /** Every augment offered this patch, with its names in the overlay's languages. */
