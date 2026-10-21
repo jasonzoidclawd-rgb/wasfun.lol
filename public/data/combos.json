@@ -1,6 +1,6 @@
 {
   "patch": "26.20",
-  "scraped_at": "2026-10-21T00:17:18.922748+00:00",
+  "scraped_at": "2026-10-21T15:33:09.857373+00:00",
   "generated_from": "internal-pool-mechanics",
   "combos": [
     {
@@ -30,7 +30,7 @@
     },
     {
       "champion": "ahri",
-      "augment": "Multishot",
+      "augment": "Spell Split",
       "tier": "S"
     },
     {
@@ -175,7 +175,7 @@
     },
     {
       "champion": "aurora",
-      "augment": "Multishot",
+      "augment": "Spell Split",
       "tier": "S"
     },
     {
@@ -235,7 +235,7 @@
     },
     {
       "champion": "blitzcrank",
-      "augment": "Multishot",
+      "augment": "Spell Split",
       "tier": "S"
     },
     {
@@ -250,7 +250,7 @@
     },
     {
       "champion": "brand",
-      "augment": "Multishot",
+      "augment": "Spell Split",
       "tier": "S"
     },
     {
@@ -305,12 +305,12 @@
     },
     {
       "champion": "cassiopeia",
-      "augment": "Combusting Interest",
+      "augment": "From Downtown",
       "tier": "S"
     },
     {
       "champion": "cassiopeia",
-      "augment": "From Downtown",
+      "augment": "Infernal Conduit",
       "tier": "S"
     },
     {
@@ -325,11 +325,6 @@
     },
     {
       "champion": "corki",
-      "augment": "Combusting Interest",
-      "tier": "S"
-    },
-    {
-      "champion": "corki",
       "augment": "Firebrand",
       "tier": "S"
     },
@@ -339,18 +334,23 @@
       "tier": "S"
     },
     {
+      "champion": "corki",
+      "augment": "Jeweled Gauntlet",
+      "tier": "S"
+    },
+    {
       "champion": "darius",
       "augment": "Bolstered",
       "tier": "S"
     },
     {
       "champion": "darius",
-      "augment": "Combusting Interest",
+      "augment": "Firebrand",
       "tier": "S"
     },
     {
       "champion": "darius",
-      "augment": "Firebrand",
+      "augment": "Infernal Conduit",
       "tier": "S"
     },
     {
@@ -440,12 +440,12 @@
     },
     {
       "champion": "ezreal",
-      "augment": "Multishot",
+      "augment": "Spell Split",
       "tier": "S"
     },
     {
       "champion": "ezreal",
-      "augment": "Spell Split",
+      "augment": "Tripleshot",
       "tier": "S"
     },
     {
@@ -455,12 +455,12 @@
     },
     {
       "champion": "fiddlesticks",
-      "augment": "Combusting Interest",
+      "augment": "Firebrand",
       "tier": "S"
     },
     {
       "champion": "fiddlesticks",
-      "augment": "Firebrand",
+      "augment": "Infernal Conduit",
       "tier": "S"
     },
     {
@@ -545,7 +545,7 @@
     },
     {
       "champion": "gnar",
-      "augment": "Multishot",
+      "augment": "Spell Split",
       "tier": "S"
     },
     {
@@ -555,12 +555,12 @@
     },
     {
       "champion": "gragas",
-      "augment": "Multishot",
+      "augment": "Spell Split",
       "tier": "S"
     },
     {
       "champion": "gragas",
-      "augment": "Spell Split",
+      "augment": "Tripleshot",
       "tier": "S"
     },
     {
@@ -600,12 +600,12 @@
     },
     {
       "champion": "hwei",
-      "augment": "Multishot",
+      "augment": "Spell Split",
       "tier": "S"
     },
     {
       "champion": "hwei",
-      "augment": "Spell Split",
+      "augment": "Tripleshot",
       "tier": "S"
     },
     {
@@ -750,12 +750,12 @@
     },
     {
       "champion": "karthus",
-      "augment": "Multishot",
+      "augment": "Spell Split",
       "tier": "S"
     },
     {
       "champion": "karthus",
-      "augment": "Spell Split",
+      "augment": "Tripleshot",
       "tier": "S"
     },
     {
@@ -785,7 +785,7 @@
     },
     {
       "champion": "katarina",
-      "augment": "Multishot",
+      "augment": "Spell Split",
       "tier": "S"
     },
     {
@@ -830,7 +830,7 @@
     },
     {
       "champion": "kennen",
-      "augment": "Multishot",
+      "augment": "Spell Split",
       "tier": "S"
     },
     {
@@ -880,7 +880,7 @@
     },
     {
       "champion": "kogmaw",
-      "augment": "Multishot",
+      "augment": "Spell Split",
       "tier": "S"
     },
     {
@@ -910,7 +910,7 @@
     },
     {
       "champion": "leblanc",
-      "augment": "Multishot",
+      "augment": "Spell Split",
       "tier": "S"
     },
     {
@@ -950,12 +950,12 @@
     },
     {
       "champion": "lillia",
-      "augment": "Multishot",
+      "augment": "Spell Split",
       "tier": "S"
     },
     {
       "champion": "lillia",
-      "augment": "Spell Split",
+      "augment": "Tripleshot",
       "tier": "S"
     },
     {
@@ -970,7 +970,7 @@
     },
     {
       "champion": "lissandra",
-      "augment": "Multishot",
+      "augment": "Spell Split",
       "tier": "S"
     },
     {
@@ -1025,17 +1025,17 @@
     },
     {
       "champion": "malzahar",
-      "augment": "Combusting Interest",
-      "tier": "S"
-    },
-    {
-      "champion": "malzahar",
       "augment": "Infernal Conduit",
       "tier": "S"
     },
     {
       "champion": "malzahar",
       "augment": "Jeweled Gauntlet",
+      "tier": "S"
+    },
+    {
+      "champion": "malzahar",
+      "augment": "Pressure Cooker",
       "tier": "S"
     },
     {
@@ -1180,17 +1180,17 @@
     },
     {
       "champion": "nasus",
-      "augment": "Combusting Interest",
-      "tier": "S"
-    },
-    {
-      "champion": "nasus",
       "augment": "Firebrand",
       "tier": "S"
     },
     {
       "champion": "nasus",
       "augment": "Infernal Conduit",
+      "tier": "S"
+    },
+    {
+      "champion": "nasus",
+      "augment": "Pressure Cooker",
       "tier": "S"
     },
     {
@@ -1220,7 +1220,7 @@
     },
     {
       "champion": "neeko",
-      "augment": "Multishot",
+      "augment": "Spell Split",
       "tier": "S"
     },
     {
@@ -1260,12 +1260,12 @@
     },
     {
       "champion": "nocturne",
-      "augment": "Multishot",
+      "augment": "Spell Split",
       "tier": "S"
     },
     {
       "champion": "nocturne",
-      "augment": "Spell Split",
+      "augment": "Tripleshot",
       "tier": "S"
     },
     {
@@ -1360,12 +1360,12 @@
     },
     {
       "champion": "pyke",
-      "augment": "Multishot",
+      "augment": "Spell Split",
       "tier": "S"
     },
     {
       "champion": "pyke",
-      "augment": "Spell Split",
+      "augment": "Tripleshot",
       "tier": "S"
     },
     {
@@ -1515,12 +1515,12 @@
     },
     {
       "champion": "rumble",
-      "augment": "Combusting Interest",
+      "augment": "Firebrand",
       "tier": "S"
     },
     {
       "champion": "rumble",
-      "augment": "Firebrand",
+      "augment": "Infernal Conduit",
       "tier": "S"
     },
     {
@@ -1610,7 +1610,7 @@
     },
     {
       "champion": "shaco",
-      "augment": "Combusting Interest",
+      "augment": "Critical Rhythm",
       "tier": "S"
     },
     {
@@ -1640,12 +1640,12 @@
     },
     {
       "champion": "singed",
-      "augment": "Combusting Interest",
+      "augment": "Firebrand",
       "tier": "S"
     },
     {
       "champion": "singed",
-      "augment": "Firebrand",
+      "augment": "Infernal Conduit",
       "tier": "S"
     },
     {
@@ -1660,7 +1660,7 @@
     },
     {
       "champion": "sion",
-      "augment": "Mercy's Strike",
+      "augment": "Ravenous Bind",
       "tier": "S"
     },
     {
@@ -1690,7 +1690,7 @@
     },
     {
       "champion": "smolder",
-      "augment": "Multishot",
+      "augment": "Spell Split",
       "tier": "S"
     },
     {
@@ -1726,16 +1726,16 @@
     {
       "champion": "swain",
       "augment": "Jeweled Gauntlet",
-      "tier": "S"
-    },
-    {
-      "champion": "swain",
-      "augment": "Multishot",
       "tier": "S"
     },
     {
       "champion": "swain",
       "augment": "Spell Split",
+      "tier": "S"
+    },
+    {
+      "champion": "swain",
+      "augment": "Tripleshot",
       "tier": "S"
     },
     {
@@ -1765,7 +1765,7 @@
     },
     {
       "champion": "syndra",
-      "augment": "Multishot",
+      "augment": "Spell Split",
       "tier": "S"
     },
     {
@@ -1830,17 +1830,17 @@
     },
     {
       "champion": "teemo",
-      "augment": "Combusting Interest",
-      "tier": "S"
-    },
-    {
-      "champion": "teemo",
       "augment": "Firebrand",
       "tier": "S"
     },
     {
       "champion": "teemo",
       "augment": "Infernal Conduit",
+      "tier": "S"
+    },
+    {
+      "champion": "teemo",
+      "augment": "Jeweled Gauntlet",
       "tier": "S"
     },
     {
@@ -1980,7 +1980,7 @@
     },
     {
       "champion": "veigar",
-      "augment": "Multishot",
+      "augment": "Spell Split",
       "tier": "S"
     },
     {
@@ -2115,7 +2115,7 @@
     },
     {
       "champion": "xerath",
-      "augment": "Multishot",
+      "augment": "Spell Split",
       "tier": "S"
     },
     {
@@ -2245,7 +2245,7 @@
     },
     {
       "champion": "ziggs",
-      "augment": "Multishot",
+      "augment": "Spell Split",
       "tier": "S"
     },
     {
@@ -2265,7 +2265,7 @@
     },
     {
       "champion": "zoe",
-      "augment": "Multishot",
+      "augment": "Spell Split",
       "tier": "S"
     },
     {
@@ -2280,7 +2280,7 @@
     },
     {
       "champion": "zyra",
-      "augment": "Multishot",
+      "augment": "Spell Split",
       "tier": "S"
     }
   ]

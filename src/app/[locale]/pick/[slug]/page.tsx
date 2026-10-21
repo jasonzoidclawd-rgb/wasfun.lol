@@ -3,7 +3,12 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PickScreen } from "@/components/pick/PickScreen";
 import { PRERENDERED_LOCALES } from "@/i18n/locales";
-import { readChampionsFile } from "@/lib/data/read-public-file";
+import { readChampionsFile, readItemsFile } from "@/lib/data/read-public-file";
+import { getStatsProvider } from "@/lib/data/stats-provider";
+import { PICK_MIN_GAMES } from "@/lib/augments/pick-stages";
+import { buildItemIds, resolveBuildItems } from "@/lib/champions/champion-builds";
+import { loadChampionStatsDetail } from "@/lib/champions/champion-stats-detail";
+import type { ItemsFile } from "@/lib/items/catalog";
 import { loadHeadliners, localizeHeadliners } from "@/lib/headliners";
 import { localizedName, type LocalizedNameRecord } from "@/lib/i18n/localized-name";
 import { loadIconIndex, loadItemNames } from "@/lib/score/assets";
@@ -56,8 +61,18 @@ export default async function PickPage({ params }: { params: Promise<{ locale: s
       </div>
     );
   }
+  // The same ARAMKit builds the Plan tab shows, ranked the same way.
+  const builds = loadChampionStatsDetail(slug).builds;
+  const pickBuilds = builds
+    ? {
+        builds,
+        items: resolveBuildItems(buildItemIds(builds), await readItemsFile<ItemsFile>(), locale),
+        source: getStatsProvider().name,
+        minGames: PICK_MIN_GAMES,
+      }
+    : null;
   // Bands only exist in live games once the client ships them; a PBE preview stays on /headliners.
   const headlinerFile = await loadHeadliners();
   const headliners = headlinerFile?.channel === "latest" ? localizeHeadliners(headlinerFile, locale) : null;
-  return <PickScreen payload={payload} championTier={c.tier ?? null} headliners={headliners} />;
+  return <PickScreen payload={payload} championTier={c.tier ?? null} headliners={headliners} builds={pickBuilds} />;
 }

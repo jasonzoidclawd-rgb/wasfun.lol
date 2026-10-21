@@ -1270,12 +1270,6 @@
     "legendThin": "Çerçeveli: veri az ya da harf, kaynağın verisindeki doğrulanmamış bir birime bağlı",
     "legendSource": "Harfler ve kazanma oranları tüm şampiyonlar içindir: veri kaynağı güçlendirme sonuçlarını şampiyon başına değil, tüm şampiyonlar için birlikte yayımlar. “Görülme”, kaynağın {champion} için listelediği durumda verdiği görünme oranıdır (kaynak bunu tanımlamadığı için seçilme oranı değildir); şampiyon başına yalnızca birkaç güçlendirme listelendiğinden geri kalanlar listelenmedi olarak işaretlenir.",
     "items": "Eşyalar",
-    "bootsLine": "kazanma %{win} · seçilme %{pick}",
-    "buildOrderHeading": "Eşya sırası · en yüksek kazanma oranı önce",
-    "mostBuilt": "En çok yapılan",
-    "buildCloseCall": "Başa baş: #{a} ve #{b} ayırt edilemeyecek kadar yakın.",
-    "buildCaveat": "Maçların en az %1'inde yapılan yollar. Kazanma oranı yalnızca yolu tamamlayan maçları sayar; bu yüzden yolları {champion} şampiyonunun genel kazanma oranıyla değil, birbirleriyle karşılaştır.",
-    "noBuilds": "Henüz sıralanacak kadar yaygın bir eşya sırası yok.",
     "noAds": "Bu ekranda herkes için reklam ve yükseltme teklifi yok.",
     "unavailable": "Notlar şu anda kullanılamıyor.",
     "gradeLabel": "{letter} notu, tüm şampiyonlarda",
@@ -1284,9 +1278,6 @@
     "howWeRank": "Nasıl sıralıyoruz",
     "openPick": "{champion} için Seçim ekranını aç",
     "offlineReady": "Çevrim dışı kullanım için kaydedildi",
-    "gradeLabelOwn": "{letter} notu",
-    "winShort": "kazanma %{win}",
-    "pickShort": "seçilme %{pick}",
     "staleWarning": "iki günden eski",
     "mixedRarities": "Bu kartlar farklı nadirliklerden. Her nadirlik kendi grubuna göre notlandığı için tek bir seçim önerilemez: harfleri karşılaştır.",
     "cardLineUnlisted": "tüm şampiyonlarda kazanma %{win} · {champion} için listelenmedi",
@@ -1783,7 +1774,13 @@
       "utility": "Fayda",
       "hybrid": "Hibrit"
     },
-    "mostBuilt": "En çok yapılan"
+    "mostBuilt": "En çok yapılan",
+    "pickFoot": "{min}+ maçlık çekirdekler arasında kazanma oranına göre sıralı; yeşil veya kırmızı sayı bir çekirdeği kendi dizilim ailesiyle karşılaştırır.",
+    "allBuilds": "Tüm dizilimler Plan sekmesinde",
+    "fitsTitle": "Güçlendirmelerine uygun eşyalar",
+    "fitsHint": "Aldığın güçlendirmede “Bunu aldım”a dokun; bu şampiyonun onu taşırken en çok kazandığı eşyalar burada görünür.",
+    "fitsNone": "Aldığın güçlendirmelerle henüz {min}+ maçı olan eşya yok.",
+    "fitsLift": "Bu güçlendirmeyle bu eşya için ARAMKit artışı, puan olarak"
   },
   "loadout": {
     "title": "{champion} kurulumu",

@@ -1270,12 +1270,6 @@
     "legendThin": "Contour : données peu nombreuses, ou note qui dépend d'une unité non confirmée dans les données de la source",
     "legendSource": "Notes et taux de victoire tous champions confondus : la source publie les résultats des augments pour l'ensemble des champions, pas par champion. « Vu » est le taux d'apparition donné par la source pour {champion}, lorsqu'elle en indique un (elle ne le définit pas, ce n'est donc pas un taux de sélection) ; elle n'en liste que quelques-uns par champion, les autres sont donc marqués non listés.",
     "items": "Objets",
-    "bootsLine": "victoire {win}% · sélection {pick}%",
-    "buildOrderHeading": "Ordre de build · meilleur taux de victoire d'abord",
-    "mostBuilt": "Le plus construit",
-    "buildCloseCall": "Cas serré : #{a} et #{b} sont trop proches pour être départagés.",
-    "buildCaveat": "Chemins construits dans au moins 1% des parties. Le taux de victoire ne compte que les parties où le chemin a été terminé : comparez les chemins entre eux, pas avec le taux de victoire global de {champion}.",
-    "noBuilds": "Aucun ordre de build n'est encore assez courant pour être classé.",
     "noAds": "Ni publicité ni incitation à passer à une offre supérieure sur cet écran, pour tout le monde.",
     "unavailable": "Les notes sont indisponibles pour le moment.",
     "gradeLabel": "Note {letter}, tous champions confondus",
@@ -1284,9 +1278,6 @@
     "howWeRank": "Notre méthode de classement",
     "openPick": "Ouvrir l'écran de choix pour {champion}",
     "offlineReady": "Enregistré pour une utilisation hors ligne",
-    "gradeLabelOwn": "Note {letter}",
-    "winShort": "victoire {win}%",
-    "pickShort": "sélection {pick}%",
     "staleWarning": "date de plus de deux jours",
     "mixedRarities": "Ces cartes sont de raretés différentes. Chaque rareté est notée par rapport à ses propres augments, il n'y a donc pas un seul choix à désigner : comparez les lettres.",
     "cardLineUnlisted": "victoire {win}% tous champions · non listé pour {champion}",
@@ -1783,7 +1774,13 @@
       "utility": "Utilitaire",
       "hybrid": "Hybride"
     },
-    "mostBuilt": "Le plus construit"
+    "mostBuilt": "Le plus construit",
+    "pickFoot": "Classés par taux de victoire parmi les cœurs à {min}+ parties ; le chiffre vert ou rouge compare un cœur à sa famille de build.",
+    "allBuilds": "Tous les builds dans l'onglet Plan",
+    "fitsTitle": "Objets pour vos augments",
+    "fitsHint": "Touchez « Pris » sur l'augment choisi : les objets avec lesquels ce champion a le plus gagné en le portant s'affichent ici.",
+    "fitsNone": "Aucun objet n'a encore {min}+ parties avec les augments choisis.",
+    "fitsLift": "Gain selon ARAMKit pour cet objet avec cet augment, en points"
   },
   "loadout": {
     "title": "Configuration de {champion}",

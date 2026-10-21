@@ -20,7 +20,10 @@ import { localizedName } from "@/lib/i18n/localized-name";
  *
  * Public on champion pages (owner decision 2026-10-14, show everything the
  * provider carries). Item builds are not augment statistics, so the augment
- * kill switch does not remove them.
+ * kill switch does not remove them. Item fits are: `fits` (for each augment,
+ * the items this champion's players bought while holding it, with the win rate
+ * of those games and the provider's lift) is filled only when the caller says
+ * augment statistics are on.
  */
 
 type FeedRow = { games?: number | null; share?: number | null; pickRate?: number | null; winRate?: number | null };
@@ -28,7 +31,16 @@ type FeedItemRow = FeedRow & { item?: string | null };
 type FeedRoute = FeedRow & { order?: string[]; starters?: (FeedRow & { items?: string[] })[]; boots?: FeedItemRow[]; later?: FeedItemRow[] };
 type FeedCore = FeedRow & { items?: string[]; routeCoverage?: number | null; routes?: FeedRoute[] };
 type FeedFamily = FeedRow & { key?: string; cores?: FeedCore[] };
-export type FeedBuilds = { variant?: string; games?: number | null; pickRate?: number | null; families?: FeedFamily[]; slots?: Record<string, FeedItemRow[]> };
+type FeedFitRow = FeedItemRow & { lift?: number | null };
+export type FeedBuilds = {
+  variant?: string;
+  games?: number | null;
+  pickRate?: number | null;
+  families?: FeedFamily[];
+  slots?: Record<string, FeedItemRow[]>;
+  /** By augmentNameId (scripts/aramkit_normalize.py `_item_fits`). */
+  itemFits?: Record<string, FeedFitRow[]>;
+};
 
 /** Item id "0" is the provider's "finished no boots". */
 export const NO_BOOTS = "0";
@@ -39,7 +51,15 @@ export type BuildStarter = BuildRow & { items: string[] };
 export type BuildRoute = BuildRow & { order: string[]; starters: BuildStarter[]; boots: BuildItemRow[]; later: BuildItemRow[] };
 export type BuildCore = BuildRow & { items: string[]; routes: BuildRoute[]; mostBuilt: boolean };
 export type BuildFamily = BuildRow & { key: string; cores: BuildCore[] };
-export type ChampionBuilds = { games: number | null; families: BuildFamily[]; slots: { slot: number; rows: BuildItemRow[] }[] };
+/** `lift`: the provider's lift for the item with this augment, in points. */
+export type BuildFit = BuildItemRow & { lift: number };
+export type ChampionBuilds = {
+  games: number | null;
+  families: BuildFamily[];
+  slots: { slot: number; rows: BuildItemRow[] }[];
+  /** By augmentNameId, best first (`ranked`); empty while augment statistics are off. */
+  fits: Record<string, BuildFit[]>;
+};
 
 const num = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v);
 const round1 = (v: number) => Math.round(v * 10) / 10;
@@ -87,7 +107,11 @@ const one = (v: unknown): string | null => (typeof v === "string" && v ? v : nul
  * later items and slot items are ranked best first (`ranked`), and the most
  * played core is marked.
  */
-export function computeChampionBuilds(builds: FeedBuilds | null | undefined, minGames: number): ChampionBuilds | null {
+export function computeChampionBuilds(
+  builds: FeedBuilds | null | undefined,
+  minGames: number,
+  { augmentStats = false }: { augmentStats?: boolean } = {},
+): ChampionBuilds | null {
   if (!builds || typeof builds !== "object") return null;
   const families = relative(
     rows(builds.families, "pickRate", (f, base) => {
@@ -123,7 +147,33 @@ export function computeChampionBuilds(builds: FeedBuilds | null | undefined, min
   }
   slots.sort((a, b) => a.slot - b.slot);
   if (!families.length && !slots.length) return null;
-  return { games: num(builds.games) ? builds.games : null, families, slots };
+  const fits: ChampionBuilds["fits"] = {};
+  if (augmentStats) {
+    for (const [augment, list] of Object.entries(builds.itemFits ?? {})) {
+      const r = ranked(rows(list, "share", (x, b) => (one(x.item) && num(x.lift) ? { ...b, item: x.item!, lift: x.lift } : null)), minGames);
+      if (r.length) fits[augment] = r;
+    }
+  }
+  return { games: num(builds.games) ? builds.games : null, families, slots, fits };
+}
+
+/**
+ * The items that fit the augments a player holds: for each held augment with
+ * fits, its best `perAugment` items among rows with `minGames` games, in the
+ * order the augments were taken.
+ */
+export function fitsForAugments(
+  b: ChampionBuilds,
+  held: string[],
+  minGames: number,
+  perAugment = 3,
+): { augment: string; rows: BuildFit[] }[] {
+  const out: { augment: string; rows: BuildFit[] }[] = [];
+  for (const augment of held) {
+    const rows = (b.fits[augment] ?? []).filter((r) => r.games >= minGames).slice(0, perAugment);
+    if (rows.length) out.push({ augment, rows });
+  }
+  return out;
 }
 
 /** Every item id the builds name, "no boots" left out. */
@@ -140,6 +190,7 @@ export function buildItemIds(b: ChampionBuilds): string[] {
     }
   }
   for (const s of b.slots) s.rows.forEach((x) => out.add(x.item));
+  for (const list of Object.values(b.fits)) list.forEach((x) => out.add(x.item));
   out.delete(NO_BOOTS);
   return [...out];
 }

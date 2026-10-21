@@ -1,6 +1,14 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { augmentStatsDisabledResponse, augmentStatsEnabled } from "@/lib/stats/kill-switch";
+import type { FeedBuilds } from "@/lib/champions/champion-builds";
+import type { ItemsFile } from "@/lib/items/catalog";
+import en from "../../../messages/en.json";
+import zhTW from "../../../messages/zh-TW.json";
+import zhCN from "../../../messages/zh-CN.json";
+import ja from "../../../messages/ja.json";
+import ko from "../../../messages/ko.json";
+import { computeOverlayBuilds, type OverlayBuildLabels, type OverlayBuilds } from "./overlay-builds";
 import { checkRateLimit } from "./rate-limit";
 
 /**
@@ -11,8 +19,9 @@ import { checkRateLimit } from "./rate-limit";
  * everyone (owner decision 2026-10-13), trimmed to what the overlay draws:
  * rows with enough games, one decimal, no game counts or per-pick splits. It
  * also lists the live augments' names in the overlay's languages, so cards new
- * since the installer was built can be read. Off with the augment-stats kill
- * switch.
+ * since the installer was built can be read, and the champion's item builds
+ * (overlay-builds.ts). Off with the augment-stats kill switch, builds included:
+ * the overlay asks for everything in one request per game.
  */
 
 type Rarity = "silver" | "gold" | "prismatic";
@@ -30,7 +39,7 @@ export type ChampionRatesFeed = {
   dataDate?: string | null;
   provenance?: { provider?: unknown };
   semantics?: { "augments[].winRate"?: { status?: string } };
-  champions: Record<string, { augments?: FeedRow[] }>;
+  champions: Record<string, { augments?: FeedRow[]; builds?: FeedBuilds }>;
 };
 export type CatalogRow = {
   slug: string;
@@ -113,6 +122,8 @@ export interface ChampionRatesDeps {
   statsEnabled: () => boolean;
   feed: () => ChampionRatesFeed | null;
   catalog: () => CatalogRow[];
+  /** The item catalog and labels the builds are named from; without it the answer carries no builds. */
+  buildNames?: () => { items: ItemsFile; labels: OverlayBuildLabels } | null;
   now?: () => number;
 }
 
@@ -142,7 +153,11 @@ export function handleChampionRates(request: Request, deps: ChampionRatesDeps): 
   if (!feed) return Response.json({ error: "no-stats" }, { status: 503, headers: { "Cache-Control": "no-store" } });
   const rates = computeChampionRates(feed, deps.catalog(), champion);
   if (!rates) return Response.json({ error: "unknown-champion" }, { status: 404, headers });
-  return Response.json(rates, { headers });
+  const names = deps.buildNames?.();
+  const builds: OverlayBuilds | null = names
+    ? computeOverlayBuilds(feed.champions[champion]?.builds, names.items, names.labels, RATES_MIN_GAMES)
+    : null;
+  return Response.json({ ...rates, builds }, { headers });
 }
 
 // Literal paths, one per file: Vercel's file tracer bundles only what it can resolve.
@@ -165,5 +180,23 @@ export function createChampionRatesDeps(): ChampionRatesDeps {
       parseOrNull<{ augments: CatalogRow[] }>(() =>
         readFileSync(path.join(process.cwd(), "public", "data", "augments.json"), "utf-8"),
       )?.augments ?? [],
+    buildNames: () => {
+      const items = parseOrNull<ItemsFile>(() =>
+        readFileSync(path.join(process.cwd(), "public", "data", "items.json"), "utf-8"),
+      );
+      return items ? { items, labels: OVERLAY_BUILD_LABELS } : null;
+    },
   };
 }
+
+const label = (m: { itemBuild: { noBoots: string; family: Record<string, string> } }) => ({
+  noBoots: m.itemBuild.noBoots,
+  family: m.itemBuild.family,
+});
+const OVERLAY_BUILD_LABELS: OverlayBuildLabels = {
+  en: label(en),
+  "zh-TW": label(zhTW),
+  "zh-CN": label(zhCN),
+  ja: label(ja),
+  ko: label(ko),
+};

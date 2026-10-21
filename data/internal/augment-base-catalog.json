@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "identity_key": "CDragon augmentNameId",
-  "generated_at": "2026-10-21T00:17:12.826077+00:00",
+  "generated_at": "2026-10-21T15:32:31.126482+00:00",
   "source": "https://raw.communitydragon.org/latest",
   "sources": {
     "roster": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/cherry-augments.json",
@@ -66,18 +66,18 @@
     "withRosterSmallIcon": 279,
     "withDataValues": 118,
     "withCalculations": 44,
-    "withTooltip": 253,
+    "withTooltip": 252,
     "withAllLocaleNames": 279,
-    "kiwiDefinitionTokens": 273,
+    "kiwiDefinitionTokens": 270,
     "kiwiUnmatchedTokens": 15,
     "kiwiAmbiguousTokens": 0,
-    "kiwiAliasedTokens": 10,
-    "wikiCorroboratedRows": 21
+    "kiwiAliasedTokens": 9,
+    "wikiCorroboratedRows": 24
   },
   "reports": {
     "kiwiDefinitions": {
-      "definitionTokens": 273,
-      "matchedRegistryRows": 258,
+      "definitionTokens": 270,
+      "matchedRegistryRows": 255,
       "unmatchedTokens": [
         {
           "token": "burn",
@@ -1343,15 +1343,6 @@
           ]
         },
         {
-          "token": "porocharge",
-          "selectedAugmentNameId": "PoroCharge_Active",
-          "keys": [
-            "kiwi_augment_porocharge_name",
-            "kiwi_augment_porocharge_summary",
-            "kiwi_augment_porocharge_tooltip"
-          ]
-        },
-        {
           "token": "setautocast",
           "selectedAugmentNameId": "FullyAutomated",
           "keys": [
@@ -1407,9 +1398,19 @@
           "wikiName": "From Downtown"
         },
         {
+          "augmentNameId": "ARAM_HighRoller",
+          "rosterId": 2095,
+          "wikiName": "High Roller"
+        },
+        {
           "augmentNameId": "ItsGoTime",
           "rosterId": 2125,
           "wikiName": "It's Go Time"
+        },
+        {
+          "augmentNameId": "ARAM_Multishot",
+          "rosterId": 2055,
+          "wikiName": "Multishot"
         },
         {
           "augmentNameId": "PatOnTheBack",
@@ -1425,6 +1426,11 @@
           "augmentNameId": "PinCushion",
           "rosterId": 2139,
           "wikiName": "Porcupine"
+        },
+        {
+          "augmentNameId": "PoroCharge_Active",
+          "rosterId": 2046,
+          "wikiName": "Poro Stampede"
         },
         {
           "augmentNameId": "ARAM_SpecializedRecursion",
@@ -2947,13 +2953,13 @@
           2.0
         ],
         "OutOfCombatTimer": [
-          3.0,
-          3.0,
-          3.0,
-          3.0,
-          3.0,
-          3.0,
-          3.0
+          5.0,
+          5.0,
+          5.0,
+          5.0,
+          5.0,
+          5.0,
+          5.0
         ],
         "ShieldBaseTooltip": [
           1.0,
@@ -5972,13 +5978,13 @@
           0.05000000074505806
         ],
         "SpellIDCD": [
-          5.0,
-          5.0,
-          5.0,
-          5.0,
-          5.0,
-          5.0,
-          5.0
+          6.0,
+          6.0,
+          6.0,
+          6.0,
+          6.0,
+          6.0,
+          6.0
         ],
         "TenacityGain": [
           0.009999999776482582,
@@ -7108,13 +7114,13 @@
       },
       "dataValues": {
         "HealAmount": [
-          0.25,
-          0.25,
-          0.30000001192092896,
-          0.30000001192092896,
-          0.30000001192092896,
-          0.30000001192092896,
-          0.30000001192092896
+          0.3499999940395355,
+          0.3499999940395355,
+          0.4000000059604645,
+          0.4000000059604645,
+          0.4000000059604645,
+          0.4000000059604645,
+          0.4000000059604645
         ],
         "HealDuration": [
           3.0,
@@ -9698,8 +9704,8 @@
         "AttackReduction": [
           0.4000000059604645,
           0.4000000059604645,
+          0.44999998807907104,
           0.5,
-          0.6000000238418579,
           0.4000000059604645,
           0.4000000059604645,
           0.4000000059604645
@@ -13375,13 +13381,13 @@
           500.0
         ],
         "MaxAmmo": [
-          1.0,
           2.0,
-          3.0,
           4.0,
-          5.0,
           6.0,
-          7.0
+          8.0,
+          10.0,
+          12.0,
+          14.0
         ],
         "MaxLevel": [
           2.0,
@@ -15771,20 +15777,14 @@
           "highroller"
         ],
         "kiwi": {
-          "present": true,
-          "tokens": [
-            "highroller"
-          ],
-          "keys": [
-            "kiwi_augment_highroller_name",
-            "kiwi_augment_highroller_summary",
-            "kiwi_augment_highroller_tooltip"
-          ],
-          "kinds": [
-            "name",
-            "summary",
-            "tooltip"
-          ]
+          "present": false,
+          "tokens": [],
+          "keys": [],
+          "kinds": []
+        },
+        "membership": {
+          "source": "lol_wiki",
+          "wikiName": "High Roller"
         }
       },
       "name": "High Roller",
@@ -15873,21 +15873,21 @@
       "provenance": {
         "definition": "cdragon",
         "augmentId": "cdragon:cherry-augments.augmentNameId",
-        "name": "cdragon:stringtable:kiwi_augment_highroller_name",
+        "name": "cdragon:cherry-augments.nameTRA",
         "names": {
-          "en": "cdragon:stringtable:kiwi_augment_highroller_name",
-          "zh_tw": "cdragon:stringtable:kiwi_augment_highroller_name",
-          "zh_cn": "cdragon:stringtable:kiwi_augment_highroller_name",
-          "ja": "cdragon:stringtable:kiwi_augment_highroller_name",
-          "ko": "cdragon:stringtable:kiwi_augment_highroller_name",
-          "es": "cdragon:stringtable:kiwi_augment_highroller_name",
-          "pt_br": "cdragon:stringtable:kiwi_augment_highroller_name",
-          "de": "cdragon:stringtable:kiwi_augment_highroller_name",
-          "fr": "cdragon:stringtable:kiwi_augment_highroller_name",
-          "ru": "cdragon:stringtable:kiwi_augment_highroller_name",
-          "vi": "cdragon:stringtable:kiwi_augment_highroller_name",
-          "tr": "cdragon:stringtable:kiwi_augment_highroller_name",
-          "pl": "cdragon:stringtable:kiwi_augment_highroller_name"
+          "en": "cdragon:cherry-augments.nameTRA",
+          "zh_tw": "cdragon:cherry-augments:zh_tw.nameTRA",
+          "zh_cn": "cdragon:cherry-augments:zh_cn.nameTRA",
+          "ja": "cdragon:cherry-augments:ja_jp.nameTRA",
+          "ko": "cdragon:cherry-augments:ko_kr.nameTRA",
+          "es": "cdragon:cherry-augments:es_mx.nameTRA",
+          "pt_br": "cdragon:cherry-augments:pt_br.nameTRA",
+          "de": "cdragon:cherry-augments:de_de.nameTRA",
+          "fr": "cdragon:cherry-augments:fr_fr.nameTRA",
+          "ru": "cdragon:cherry-augments:ru_ru.nameTRA",
+          "vi": "cdragon:cherry-augments:vi_vn.nameTRA",
+          "tr": "cdragon:cherry-augments:tr_tr.nameTRA",
+          "pl": "cdragon:cherry-augments:pl_pl.nameTRA"
         },
         "rarity": "cdragon:cherry-augments.rarity",
         "icon": {
@@ -15954,7 +15954,8 @@
           }
         },
         "dataValues": "",
-        "calculations": ""
+        "calculations": "",
+        "membership": "lol_wiki:ARAM:_Mayhem/Augments"
       }
     },
     {
@@ -18496,61 +18497,61 @@
         "rosterSmall": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/JeweledGauntlet_small.png"
       },
       "effectText": {
-        "desc": "Your Abilities can <crit>Critically Strike</crit>. <br><br>Gain <crit>%i:scaleCrit% @CritGranted@% Crit Chance</crit>.",
-        "tooltip": "Your Abilities can <crit>Critically Strike</crit> for @CritDamage*100@% total damage.<br><br>Gain <crit>%i:scaleCrit% @CritGranted@ Crit Chance</crit>.<br><br>Bonus Damage: @f2@"
+        "desc": "Your Abilities can <crit>Critically Strike</crit>. <br><br>Gain <crit>%i:scaleCrit% @CritGranted@ Crit Chance</crit>.",
+        "tooltip": "Your Abilities can <crit>Critically Strike</crit> for @CritDamageTooltip@% increased damage.<br><br>Gain <crit>%i:scaleCrit% @CritGranted@ Crit Chance</crit>.<br><br>Damage Dealt to Champions: @f2@"
       },
       "effectTextByLocale": {
         "en": {
-          "desc": "Your Abilities can <crit>Critically Strike</crit>. <br><br>Gain <crit>%i:scaleCrit% @CritGranted@% Crit Chance</crit>.",
-          "tooltip": "Your Abilities can <crit>Critically Strike</crit> for @CritDamage*100@% total damage.<br><br>Gain <crit>%i:scaleCrit% @CritGranted@ Crit Chance</crit>.<br><br>Bonus Damage: @f2@"
+          "desc": "Your Abilities can <crit>Critically Strike</crit>. <br><br>Gain <crit>%i:scaleCrit% @CritGranted@ Crit Chance</crit>.",
+          "tooltip": "Your Abilities can <crit>Critically Strike</crit> for @CritDamageTooltip@% increased damage.<br><br>Gain <crit>%i:scaleCrit% @CritGranted@ Crit Chance</crit>.<br><br>Damage Dealt to Champions: @f2@"
         },
         "zh_tw": {
-          "desc": "技能可以<crit>暴擊</crit>。<br><br>增加<crit>%i:scaleCrit% @CritGranted@%暴擊率</crit>。",
-          "tooltip": "技能可造成@CritDamage*100@%總傷害的<crit>暴擊</crit>。<br><br>增加<crit>%i:scaleCrit% @CritGranted@暴擊率</crit>。<br><br>額外傷害：@f2@"
+          "desc": "技能可以<crit>暴擊</crit>。<br><br>增加<crit>%i:scaleCrit% @CritGranted@暴擊率</crit>。",
+          "tooltip": "你的技能可以<crit>造成暴擊</crit>，造成@CritDamageTooltip@%額外傷害。<br><br>增加<crit>%i:scaleCrit% @CritGranted@暴擊率</crit>。<br><br>對英雄造成的傷害：@f2@"
         },
         "zh_cn": {
-          "desc": "你的技能可以造成<crit>暴击</crit>。<br><br>获得<crit>%i:scaleCrit% @CritGranted@暴击几率</crit>。",
-          "tooltip": "你的技能可以造成<crit>暴击</crit>，造成@CritDamage*100@%总伤害。<br><br>获得<crit>%i:scaleCrit% @CritGranted@暴击几率</crit>。<br><br>额外伤害：@f2@"
+          "desc": "你的技能可以造成<crit>暴击</crit>。<br><br>获得<crit>%i:scaleCrit%@CritGranted@%暴击几率</crit>。",
+          "tooltip": "你的技能可可产生<crit>暴击</crit>以造成@CritDamageTooltip@%额外伤害。<br><br>获得<crit>%i:scaleCrit%@CritGranted@%暴击几率</crit>。<br><br>已对英雄造成的伤害：@f2@"
         },
         "ja": {
-          "desc": "スキルが<crit>クリティカル</crit>判定を持つ。<br><br><crit>クリティカル率が%i:scaleCrit% @CritGranted@</crit>増加する。",
-          "tooltip": "スキルに<crit>クリティカル</crit>判定が付与され、クリティカル時に@CritDamage*100@%の合計ダメージを与える。<br><br><crit>%i:scaleCrit%クリティカル率が@CritGranted@</crit>増加する。<br><br>追加ダメージ: @f2@"
+          "desc": "スキルが<crit>クリティカル</crit>判定を持つ。<br><br><crit>%i:scaleCrit%クリティカル率が@CritGranted@</crit>増加する。",
+          "tooltip": "スキルが<crit>クリティカル判定</crit>を持ち、@CritDamageTooltip@%増加したダメージを与えられるようになる。<br><br><crit>%i:scaleCrit%クリティカル率が@CritGranted@</crit>増加する。<br><br>チャンピオンに与えたダメージ量: @f2@"
         },
         "ko": {
-          "desc": "스킬에 <crit>치명타</crit>가 적용될 수 있습니다. <br><br><crit>%i:scaleCrit% 치명타 확률이 @CritGranted@%</crit> 증가합니다.",
-          "tooltip": "스킬에 총 @CritDamage*100@%의 피해를 입히는 <crit>치명타</crit>가 적용될 수 있습니다.<br><br><crit>%i:scaleCrit% 치명타 확률이 @CritGranted@</crit> 증가합니다.<br><br>추가 피해량: @f2@"
+          "desc": "스킬에 <crit>치명타</crit>가 적용될 수 있습니다. <br><br><crit>치명타 확률%i:scaleCrit%을 @CritGranted@</crit> 얻습니다.",
+          "tooltip": "스킬에 <crit>치명타</crit>가 적용되어 @CritDamageTooltip@% 증가한 피해를 입힐 수 있습니다.<br><br><crit>치명타 확률%i:scaleCrit%을 @CritGranted@</crit> 얻습니다.<br><br>챔피언에게 입힌 피해량: @f2@"
         },
         "es": {
-          "desc": "Tus habilidades pueden <crit>infligir golpes críticos</crit>. <br><br>Obtienes un <crit>%i:scaleCrit% @CritGranted@% de Probabilidad de Golpe Crítico</crit>.",
-          "tooltip": "Tus habilidades pueden <crit>asestar un golpe crítico</crit> que inflige un @CritDamage*100@% del daño total.<br><br>Obtienes <crit>%i:scaleCrit% de @CritGranted@ Probabilidad de Golpe Crítico</crit>.<br><br>Daño adicional: @f2@"
+          "desc": "Tus habilidades pueden <crit>infligir golpes críticos</crit>. <br><br>Obtienes un <crit>%i:scaleCrit% @CritGranted@ de Probabilidad de Golpe Crítico</crit>.",
+          "tooltip": "Tus habilidades pueden asestar <crit>golpes críticos</crit> para infligir un @CritDamageTooltip@% de daño adicional.<br><br>Obtienes <crit>%i:scaleCrit% @CritGranted@ de Probabilidad de Golpe Crítico</crit>.<br><br>Daño infligido a campeones: @f2@"
         },
         "pt_br": {
-          "desc": "Suas Habilidades podem causar <crit>Acerto Crítico</crit>. <br><br>Recebe <crit>%i:scaleCrit% @CritGranted@% de Chance de Crítico</crit>.",
-          "tooltip": "Suas Habilidades podem causar <crit>Acerto Crítico</crit> de @CritDamage*100@% do dano total.<br><br>Recebe <crit>%i:scaleCrit% @CritGranted@ de Chance de Crítico</crit>.<br><br>Dano adicional: @f2@"
+          "desc": "Suas Habilidades podem causar <crit>Acerto Crítico</crit>. <br><br>Recebe <crit>%i:scaleCrit% @CritGranted@ de Chance de Acerto Crítico</crit>.",
+          "tooltip": "Suas Habilidades podem provocar <crit>Acerto Crítico</crit>, causando @CritDamageTooltip@% a mais de dano.<br><br>Recebe <crit>%i:scaleCrit% @CritGranted@ de Chance de Acerto Crítico</crit>.<br><br>Dano causado a Campeões: @f2@"
         },
         "de": {
-          "desc": "Deine Fähigkeiten können <crit>kritisch treffen</crit>. <br><br>Du erhältst <crit>%i:scaleCrit% @CritGranted@&nbsp; Chance auf kritische Treffer</crit>.",
-          "tooltip": "Deine Fähigkeiten können <crit>kritisch treffen</crit> und @CritDamage*100@ % Gesamtschaden verursachen.<br><br>Du erhältst <crit>%i:scaleCrit% @CritGranted@ Chance auf kritische Treffer</crit>.<br><br>Zusätzlicher Schaden: @f2@"
+          "desc": "Deine Fähigkeiten können <crit>kritisch treffen</crit>. <br><br>Du erhältst <crit>%i:scaleCrit% @CritGranted@ Chance auf kritische Treffer</crit>.",
+          "tooltip": "Deine Fähigkeiten können <crit>kritisch treffen</crit>, um @CritDamageTooltip@ % erhöhten Schaden zu verursachen.<br><br>Du erhältst <crit>%i:scaleCrit% @CritGranted@ Chance auf kritische Treffer</crit>.<br><br>Verursachter Schaden an Champions: @f2@"
         },
         "fr": {
-          "desc": "Vos compétences peuvent infliger des <crit>coups critiques</crit>. <br><br>Vous gagnez <crit>%i:scaleCrit% @CritGranted@% de chances de coup critique</crit>.",
-          "tooltip": "Vos compétences peuvent infliger des <crit>coups critiques</crit> pour un total de @CritDamage*100@% de dégâts.<br><br>Vous gagnez <crit>%i:scaleCrit% @CritGranted@ de chances de coup critique</crit>.<br><br>Dégâts bonus : @f2@."
+          "desc": "Vos compétences peuvent infliger des <crit>coups critiques</crit>. <br><br>Vous gagnez <crit>%i:scaleCrit% @CritGranted@ de chances de coup critique</crit>.",
+          "tooltip": "Vos compétences peuvent infliger des <crit>coups critiques</crit> pour @CritDamageTooltip@% de dégâts bonus.<br><br>Vous gagnez <crit>%i:scaleCrit% @CritGranted@ de chances de coup critique</crit>.<br><br>Dégâts infligés aux champions : @f2@."
         },
         "ru": {
-          "desc": "Ваши умения могут наносить <crit>крит. урон</crit>. <br><br>Вы получаете <crit>%i:scaleCrit% @CritGranted@% шанса крит. удара</crit>.",
-          "tooltip": "Ваши умения могут наносить <crit>крит. урон</crit> (@CritDamage*100@% урона всего).<br><br>Вы получаете <crit>%i:scaleCrit% @CritGranted@ шанса крит. удара</crit>.<br><br>Доп. урон: @f2@"
+          "desc": "Ваши умения могут наносить <crit>крит. урон</crit>.<br><br>Вы получаете <crit>%i:scaleCrit% @CritGranted@ шанса крит. удара</crit>.",
+          "tooltip": "Ваши умения могут наносить <crit>крит. урон</crit> (урон на @CritDamageTooltip@% выше).<br><br>Вы получаете <crit>%i:scaleCrit% @CritGranted@ шанса крит. удара</crit>.<br><br>Нанесенный чемпионам урон: @f2@"
         },
         "vi": {
           "desc": "Kỹ năng của bạn có thể <crit>Chí Mạng</crit>. <br><br>Nhận <crit>%i:scaleCrit% @CritGranted@ Tỉ Lệ Chí Mạng</crit>.",
-          "tooltip": "Kỹ năng của bạn có thể <crit>Chí Mạng</crit> gây tổng cộng @CritDamage*100@% sát thương.<br><br>Nhận <crit>%i:scaleCrit% @CritGranted@ Tỉ Lệ Chí Mạng</crit>.<br><br>Sát Thương Cộng Thêm: @f2@"
+          "tooltip": "Kỹ Năng của bạn có thể <crit>Chí Mạng</crit> gây thêm @CritDamageTooltip@% sát thương.<br><br>Nhận <crit>%i:scaleCrit% @CritGranted@ Tỉ Lệ Chí Mạng</crit>.<br><br>Sát Thương Gây Lên Tướng: @f2@"
         },
         "tr": {
           "desc": "Yeteneklerin <crit>kritik vuruş</crit> yapabilir.<br><br><crit>@CritGranted@ Kritik Vuruş İhtimali %i:scaleCrit%</crit> kazanırsın.",
-          "tooltip": "Yeteneklerin <crit>kritik vuruş</crit> yaparak toplamda %@CritDamage*100@ Hasar verebilir.<br><br><crit>@CritGranted@ Kritik Vuruş İhtimali %i:scaleCrit%</crit> kazanırsın.<br><br>İlave Hasar: @f2@"
+          "tooltip": "Yetenekler <crit>kritik vuruş</crit> yaparak %@CritDamageTooltip@ daha fazla hasar verebilir.<br><br><crit>@CritGranted@ Kritik Vuruş İhtimali %i:scaleCrit%</crit> kazanırsın.<br><br>Şampiyonlara Verilen Hasar: @f2@"
         },
         "pl": {
-          "desc": "Twoje umiejętności mogą <crit>trafiać krytycznie</crit>.<br><br>Zyskujesz <crit>%i:scaleCrit% @CritGranted@% szansy na trafienie krytyczne</crit>.",
-          "tooltip": "Twoje umiejętności mogą <crit>trafiać krytycznie</crit>, zadając @CritDamage*100@% obrażeń całkowitych.<br><br>Zyskujesz <crit>%i:scaleCrit% @CritGranted@ szansy na trafienie krytyczne</crit>.<br><br>Obrażenia dodatkowe: @f2@ pkt."
+          "desc": "Twoje umiejętności mogą <crit>trafiać krytycznie</crit>.<br><br>Zyskujesz <crit>%i:scaleCrit% @CritGranted@ szansy na trafienie krytyczne</crit>.",
+          "tooltip": "Twoje umiejętności mogą <crit>trafić krytycznie</crit>, zadając @CritDamageTooltip@% zwiększonych obrażeń.<br><br>Zyskujesz <crit>%i:scaleCrit% @CritGranted@ szansy na trafienie krytyczne</crit>.<br><br>Obrażenia zadane bohaterom: @f2@ pkt."
         }
       },
       "dataValues": {
@@ -21514,13 +21515,13 @@
           2.0
         ],
         "MinionAmp": [
-          0.3499999940395355,
           0.4000000059604645,
           0.550000011920929,
-          0.550000011920929,
-          0.550000011920929,
-          0.550000011920929,
-          0.550000011920929
+          0.699999988079071,
+          0.8500000238418579,
+          1.0,
+          1.149999976158142,
+          1.2999999523162842
         ]
       },
       "calculations": {},
@@ -22019,16 +22020,14 @@
           "multishot"
         ],
         "kiwi": {
-          "present": true,
-          "tokens": [
-            "multishot"
-          ],
-          "keys": [
-            "kiwi_aram_augment_multishot_name"
-          ],
-          "kinds": [
-            "name"
-          ]
+          "present": false,
+          "tokens": [],
+          "keys": [],
+          "kinds": []
+        },
+        "membership": {
+          "source": "lol_wiki",
+          "wikiName": "Multishot"
         }
       },
       "name": "Multishot",
@@ -22117,21 +22116,21 @@
       "provenance": {
         "definition": "cdragon",
         "augmentId": "cdragon:cherry-augments.augmentNameId",
-        "name": "cdragon:stringtable:kiwi_aram_augment_multishot_name",
+        "name": "cdragon:cherry-augments.nameTRA",
         "names": {
-          "en": "cdragon:stringtable:kiwi_aram_augment_multishot_name",
-          "zh_tw": "cdragon:stringtable:kiwi_aram_augment_multishot_name",
-          "zh_cn": "cdragon:stringtable:kiwi_aram_augment_multishot_name",
-          "ja": "cdragon:stringtable:kiwi_aram_augment_multishot_name",
-          "ko": "cdragon:stringtable:kiwi_aram_augment_multishot_name",
-          "es": "cdragon:stringtable:kiwi_aram_augment_multishot_name",
-          "pt_br": "cdragon:stringtable:kiwi_aram_augment_multishot_name",
-          "de": "cdragon:stringtable:kiwi_aram_augment_multishot_name",
-          "fr": "cdragon:stringtable:kiwi_aram_augment_multishot_name",
-          "ru": "cdragon:stringtable:kiwi_aram_augment_multishot_name",
-          "vi": "cdragon:stringtable:kiwi_aram_augment_multishot_name",
-          "tr": "cdragon:stringtable:kiwi_aram_augment_multishot_name",
-          "pl": "cdragon:stringtable:kiwi_aram_augment_multishot_name"
+          "en": "cdragon:cherry-augments.nameTRA",
+          "zh_tw": "cdragon:cherry-augments:zh_tw.nameTRA",
+          "zh_cn": "cdragon:cherry-augments:zh_cn.nameTRA",
+          "ja": "cdragon:cherry-augments:ja_jp.nameTRA",
+          "ko": "cdragon:cherry-augments:ko_kr.nameTRA",
+          "es": "cdragon:cherry-augments:es_mx.nameTRA",
+          "pt_br": "cdragon:cherry-augments:pt_br.nameTRA",
+          "de": "cdragon:cherry-augments:de_de.nameTRA",
+          "fr": "cdragon:cherry-augments:fr_fr.nameTRA",
+          "ru": "cdragon:cherry-augments:ru_ru.nameTRA",
+          "vi": "cdragon:cherry-augments:vi_vn.nameTRA",
+          "tr": "cdragon:cherry-augments:tr_tr.nameTRA",
+          "pl": "cdragon:cherry-augments:pl_pl.nameTRA"
         },
         "rarity": "cdragon:cherry-augments.rarity",
         "icon": {
@@ -22198,7 +22197,8 @@
           }
         },
         "dataValues": "",
-        "calculations": ""
+        "calculations": "",
+        "membership": "lol_wiki:ARAM:_Mayhem/Augments"
       }
     },
     {
@@ -31706,13 +31706,13 @@
           2.0
         ],
         "SpinDamageAmp": [
-          0.15000000596046448,
           0.25,
           0.3499999940395355,
           0.44999998807907104,
           0.550000011920929,
           0.6499999761581421,
-          0.75
+          0.75,
+          0.8500000238418579
         ],
         "SpinHaste": [
           15.0,
@@ -36249,10 +36249,10 @@
       },
       "dataValues": {
         "Cooldown": [
-          10.0,
+          12.0,
+          12.0,
           10.0,
           8.0,
-          6.0,
           4.0,
           2.0,
           2.0
@@ -36300,12 +36300,12 @@
           "mFormulaParts": [
             {
               "__type": "ByCharLevelInterpolationCalculationPart",
-              "mEndValue": 525.0,
+              "mEndValue": 375.0,
               "mStartValue": 175.0
             },
             {
               "__type": "StatByCoefficientCalculationPart",
-              "mCoefficient": 1.0,
+              "mCoefficient": 0.5,
               "mStat": 2,
               "mStatFormula": 2
             },
@@ -38109,12 +38109,12 @@
       },
       "effectText": {
         "desc": "<attention>Hollow Radiance</attention> and <attention>Sunfire Aegis</attention> grant <gold>@GoldPerTick@ Gold</gold> per target affected with Immolate. Gain <gold>250 Gold</gold>.",
-        "tooltip": "<attention>Hollow Radiance</attention> and <attention>Sunfire Aegis</attention> grant <gold>@GoldPerTick@ Gold</gold> per target affected with Immolate.  Gain <gold>250 Gold</gold>.<br><br>Gold Earned: @f1@"
+        "tooltip": "<attention>Hollow Radiance</attention> and <attention>Sunfire Aegis</attention> grant <gold>@GoldPerTick@ Gold</gold> per target affected with Immolate. Gain <gold>250 Gold</gold>.<br><br>Gold Earned: @f1@"
       },
       "effectTextByLocale": {
         "en": {
           "desc": "<attention>Hollow Radiance</attention> and <attention>Sunfire Aegis</attention> grant <gold>@GoldPerTick@ Gold</gold> per target affected with Immolate. Gain <gold>250 Gold</gold>.",
-          "tooltip": "<attention>Hollow Radiance</attention> and <attention>Sunfire Aegis</attention> grant <gold>@GoldPerTick@ Gold</gold> per target affected with Immolate.  Gain <gold>250 Gold</gold>.<br><br>Gold Earned: @f1@"
+          "tooltip": "<attention>Hollow Radiance</attention> and <attention>Sunfire Aegis</attention> grant <gold>@GoldPerTick@ Gold</gold> per target affected with Immolate. Gain <gold>250 Gold</gold>.<br><br>Gold Earned: @f1@"
         },
         "zh_tw": {
           "desc": "每有一名受獻祭影響的目標，<attention>虛偽光彩</attention>和<attention>日炎聖盾</attention>賦予<gold>@GoldPerTick@金錢</gold>。獲得<gold>250金錢</gold>。",
@@ -38122,31 +38122,31 @@
         },
         "zh_cn": {
           "desc": "<attention>【璀璨回响】</attention>和<attention>【日炎圣盾】</attention>每当有目标受到【献祭】效果影响时，提供<gold>@GoldPerTick@ 金币</gold> 。获得<gold>250金币</gold>。",
-          "tooltip": "<attention>【璀璨回响】</attention>和<attention>【日炎圣盾】</attention>每当有目标受到【献祭】效果影响时，提供<gold>@GoldPerTick@ 金币</gold> 。获得<gold>250金币</gold>。<br><br>已赚得金币：@f1@"
+          "tooltip": "<attention>【璀璨回响】</attention>和<attention>【日炎圣盾】</attention>每当有目标受到【献祭】效果影响时，提供<gold>@GoldPerTick@金币</gold>。获得<gold>250金币</gold>。<br><br>已赚取的金币：@f1@"
         },
         "ja": {
           "desc": "<attention>「ホロウ レディアンス」</attention>と<attention>「サンファイア イージス」</attention>が「猛火」の影響を受けた対象1体ごとに<gold>@GoldPerTick@ゴールド</gold>を付与する。<gold>250ゴールド</gold>を獲得する。",
-          "tooltip": "<attention>「ホロウ レディアンス」</attention>と<attention>「サンファイア イージス」</attention>が「猛火」の影響を受けた対象1体ごとに<gold>@GoldPerTick@ゴールド</gold>を付与する。<gold>250ゴールド</gold>を獲得する。<br><br>獲得ゴールド: @f1@"
+          "tooltip": "<attention>ホロウ レディアンス</attention>と<attention>サンファイア イージス</attention>が「猛火」の影響を受けた対象1体ごとに<gold>@GoldPerTick@ゴールド</gold>を付与する。<gold>250ゴールド</gold>を獲得する。<br><br>獲得ゴールド: @f1@"
         },
         "ko": {
           "desc": "<attention>공허한 광휘</attention> 및 <attention>태양불꽃 방패</attention>가 불사르기 효과가 적용된 대상 수에 비례하여 <gold>@GoldPerTick@골드</gold>를 제공합니다. <gold>250골드</gold>를 획득합니다.",
-          "tooltip": "<attention>공허한 광휘</attention> 및 <attention>태양불꽃 방패</attention>가 불사르기 효과가 적용된 대상 수에 비례하여 <gold>@GoldPerTick@골드</gold>를 제공합니다.  <gold>250골드</gold>를 획득합니다.<br><br>획득한 골드: @f1@"
+          "tooltip": "<attention>공허한 광휘</attention> 및 <attention>태양불꽃 방패</attention>가 불사르기 효과가 적용된 대상 수에 비례하여 <gold>@GoldPerTick@골드</gold>를 제공합니다. <gold>250골드</gold>를 획득합니다.<br><br>획득한 골드: @f1@"
         },
         "es": {
           "desc": "<attention>Resplandor Vacío</attention> y <attention>Égida de Fuego Solar</attention> otorgan <gold>@GoldPerTick@ de oro</gold> por cada objetivo afectado por Inmolar. Obtienes <gold>250 de oro</gold>.",
-          "tooltip": "<attention>Resplandor Vacío</attention> y <attention>Égida de Fuego Solar</attention> otorgan <gold>@GoldPerTick@ de oro</gold> por cada objetivo afectado por Inmolar.  Obtienes <gold>250 de oro</gold>.<br><br>Oro obtenido: @f1@"
+          "tooltip": "<attention>Resplandor Vacío</attention> y <attention>Égida de Fuego Solar</attention> otorgan <gold>@GoldPerTick@ de oro</gold> por cada objetivo afectado por Inmolar. Obtienes <gold>250 de oro</gold>.<br><br>Oro obtenido: @f1@"
         },
         "pt_br": {
           "desc": "<attention>Resplendor Vazio</attention> e <attention>Égide de Fogo Solar</attention> concedem <gold>@GoldPerTick@ de ouro</gold> por alvo afetado por Imolar. Recebe <gold>250 de ouro</gold>.",
-          "tooltip": "<attention>Resplendor Vazio</attention> e <attention>Égide de Fogo Solar</attention> concedem <gold>@GoldPerTick@ de ouro</gold> por alvo afetado por Imolar.  Recebe <gold>250 de ouro</gold>.<br><br>Ouro recebido: @f1@"
+          "tooltip": "<attention>Resplendor Vazio</attention> e <attention>Égide de Fogo Solar</attention> concedem <gold>@GoldPerTick@ de Ouro</gold> por alvo afetado por Imolar. Recebe <gold>250 de Ouro</gold>.<br><br>Ouro recebido: @f1@"
         },
         "de": {
           "desc": "<attention>Hohler Glanz</attention> und <attention>Sonnenfeuer-Ägide</attention> gewähren pro Ziel, das an Brennen leidet, <gold>@GoldPerTick@&nbsp;Gold</gold>. Du erhältst 250&nbsp;<gold>Gold</gold>.",
-          "tooltip": "<attention>Hohler Glanz</attention> und <attention>Sonnenfeuer-Ägide</attention> gewähren pro Ziel, das an Brennen leidet, <gold>@GoldPerTick@&nbsp;Gold</gold>.  Du erhältst <gold>250&nbsp;Gold</gold>.<br><br>Verdientes Gold: @f1@"
+          "tooltip": "<attention>Hohler Glanz</attention> und <attention>Sonnenfeuer-Ägide</attention> gewähren pro Ziel, das an Brennen leidet, <gold>@GoldPerTick@ Gold</gold>. Du erhältst <gold>250 Gold</gold>.<br><br>Verdientes Gold: @f1@"
         },
         "fr": {
           "desc": "<attention>Rayonnement du vide</attention> et <attention>Égide solaire</attention> octroient <gold>@GoldPerTick@ PO</gold> par cible touchée par Immolation. Vous gagnez <gold>250 PO</gold>.",
-          "tooltip": "<attention>Rayonnement du vide</attention> et <attention>Égide solaire</attention> octroient <gold>@GoldPerTick@ PO</gold> par cible touchée par Immolation.  Vous gagnez <gold>250 PO</gold>.<br><br>PO gagnées : @f1@."
+          "tooltip": "<attention>Rayonnement du vide</attention> et <attention>Égide solaire</attention> octroient <gold>@GoldPerTick@ PO</gold> par cible touchée par Immolation. Vous gagnez <gold>250 PO</gold>.<br><br>PO gagnées : @f1@."
         },
         "ru": {
           "desc": "<attention>Сияние пустоты</attention> и <attention>Эгида солнечного пламени</attention> дают по <gold>@GoldPerTick@ золота</gold> за каждую цель, на которую действует Изничтожение. Вы получаете <gold>250 золота</gold>.",
@@ -38154,15 +38154,15 @@
         },
         "vi": {
           "desc": "<attention>Áo Choàng Hắc Quang</attention> và <attention>Khiên Thái Dương</attention> sẽ cho <gold>@GoldPerTick@ Vàng</gold> với mỗi mục tiêu bị ảnh hưởng bởi Hiến Tế. Nhận <gold>250 Vàng</gold>.",
-          "tooltip": "<attention>Áo Choàng Hắc Quang</attention> và <attention>Khiên Thái Dương</attention> sẽ cho <gold>@GoldPerTick@ Vàng</gold> với mỗi mục tiêu bị ảnh hưởng bởi Hiến Tế.  Nhận <gold>250 Vàng</gold>.<br><br>Vàng Kiếm Được: @f1@"
+          "tooltip": "<attention>Áo Choàng Hắc Quang</attention> và <attention>Khiên Thái Dương</attention> sẽ cho <gold>@GoldPerTick@ Vàng</gold> với mỗi mục tiêu bị ảnh hưởng bởi Hiến Tế. Nhận <gold>250 Vàng</gold>.<br><br>Vàng Kiếm Được: @f1@"
         },
         "tr": {
           "desc": "<attention>Donuk Işıltı</attention> ve <attention>Günateşi Kalkanı</attention>, Alev Kusan'dan etkilenen hedef başına <gold>@GoldPerTick@ Altın</gold> kazandırır. <gold>250 Altın</gold> kazanırsın.",
-          "tooltip": "<attention>Donuk Işıltı</attention> ve <attention>Günateşi Kalkanı</attention>, Alev Kusan'dan etkilenen hedef başına <gold>@GoldPerTick@ Altın</gold> kazandırır.  <gold>250 Altın</gold> kazanırsın.<br><br>Kazanılan Altın: @f1@"
+          "tooltip": "<attention>Donuk Işıltı</attention> ve <attention>Günateşi Kalkanı</attention>, Alev Kusan'dan etkilenen hedef başına <gold>@GoldPerTick@ Altın</gold> kazandırır. <gold>250 Altın</gold> kazanırsın.<br><br>Kazanılan Altın: @f1@"
         },
         "pl": {
           "desc": "<attention>Głucha Poświata</attention> i <attention>Słoneczna Egida</attention> zapewniają <gold>@GoldPerTick@ szt. złota</gold> za każdy cel pod wpływem Pożogi. Zyskujesz <gold>250 szt. złota</gold>.",
-          "tooltip": "<attention>Głucha Poświata</attention> i <attention>Słoneczna Egida</attention> zapewniają <gold>@GoldPerTick@ szt. złota</gold> za każdy cel pod wpływem Pożogi.  Zyskujesz <gold>250 szt. złota</gold>.<br><br>Zdobyte złoto: @f1@ szt."
+          "tooltip": "<attention>Głucha Poświata</attention> i <attention>Słoneczna Egida</attention> zapewniają <gold>@GoldPerTick@ szt. złota</gold> za każdy cel pod wpływem Pożogi. Zyskujesz <gold>250 szt. złota</gold>.<br><br>Zdobyte złoto: @f1@ szt."
         }
       },
       "dataValues": {},
@@ -45694,13 +45694,13 @@
         "rosterSmall": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/EmpyreamPromise_small.png"
       },
       "effectText": {
-        "desc": "Gain  %i:scaleHealShield% @HSAmp*100@% Heal and Shield power. Gain <spellName>Empyrean Promise</spellName> as a Summoner Spell.<br><br><rules><active>Vigilance</active><br>Teleport to an ally and grant <shield>@ShieldAmount@ Shield</shield> for @ShieldDuration@ seconds after landing.</rules>",
-        "tooltip": "Gain  %i:scaleHealShield% @HSAmp*100@% Heal and Shield power. Gain <spellName>Empyrean Promise</spellName> as a Summoner Spell.<br><br><rules><active>Vigilance</active><br>Teleport to an ally and grant <shield>@ShieldAmount@ Shield</shield> for @ShieldDuration@ seconds after landing.</rules>"
+        "desc": "Gain %i:scaleHealShield% @HSAmp*100@% Heal and Shield power. Gain <spellName>Empyrean Promise</spellName> as a Summoner Spell.<br><br><rules><active>Vigilance</active><br>Teleport to an ally and grant <shield>@ShieldAmount@ Shield</shield> for @ShieldDuration@ seconds after landing.</rules>",
+        "tooltip": "Gain %i:scaleHealShield% @HSAmp*100@% Heal and Shield power. Gain <spellName>Empyrean Promise</spellName> as a Summoner Spell.<br><br><rules><active>Vigilance</active><br>Teleport to an ally and grant <shield>@ShieldAmount@ Shield</shield> for @ShieldDuration@ seconds after landing.</rules>"
       },
       "effectTextByLocale": {
         "en": {
-          "desc": "Gain  %i:scaleHealShield% @HSAmp*100@% Heal and Shield power. Gain <spellName>Empyrean Promise</spellName> as a Summoner Spell.<br><br><rules><active>Vigilance</active><br>Teleport to an ally and grant <shield>@ShieldAmount@ Shield</shield> for @ShieldDuration@ seconds after landing.</rules>",
-          "tooltip": "Gain  %i:scaleHealShield% @HSAmp*100@% Heal and Shield power. Gain <spellName>Empyrean Promise</spellName> as a Summoner Spell.<br><br><rules><active>Vigilance</active><br>Teleport to an ally and grant <shield>@ShieldAmount@ Shield</shield> for @ShieldDuration@ seconds after landing.</rules>"
+          "desc": "Gain %i:scaleHealShield% @HSAmp*100@% Heal and Shield power. Gain <spellName>Empyrean Promise</spellName> as a Summoner Spell.<br><br><rules><active>Vigilance</active><br>Teleport to an ally and grant <shield>@ShieldAmount@ Shield</shield> for @ShieldDuration@ seconds after landing.</rules>",
+          "tooltip": "Gain %i:scaleHealShield% @HSAmp*100@% Heal and Shield power. Gain <spellName>Empyrean Promise</spellName> as a Summoner Spell.<br><br><rules><active>Vigilance</active><br>Teleport to an ally and grant <shield>@ShieldAmount@ Shield</shield> for @ShieldDuration@ seconds after landing.</rules>"
         },
         "zh_tw": {
           "desc": "增加%i:scaleHealShield% @HSAmp*100@%治療量和護盾量。獲得<spellName>幻焰之誓</spellName>召喚師技能。<br><br><rules><active>全神貫注</active><br>傳送到友軍身旁，抵達時獲得<shield>@ShieldAmount@護盾</shield>，持續@ShieldDuration@秒。</rules>",
@@ -45719,16 +45719,16 @@
           "tooltip": "체력 회복 및 보호막 효과%i:scaleHealShield%가 @HSAmp*100@% 증가합니다. <spellName>창공의 서약</spellName> 소환사 주문을 얻습니다.<br><br><rules><active>경계</active><br>아군에게 순간이동하고, 착지 후 @ShieldDuration@초 동안 <shield>@ShieldAmount@의 피해를 흡수하는 보호막</shield>을 부여합니다.</rules>"
         },
         "es": {
-          "desc": "Obtienes un @HSAmp*100@% de poder de curaciones y escudos (%i:scaleHealShield%). Obtienes <spellName>Promesa Empírea</spellName> como hechizo de invocador.<br><br><rules><active>Vigilancia</active><br>Te teletransportas hacia un aliado y obtienes un <shield>escudo que absorbe @ShieldAmount@ de daño</shield> y dura @ShieldDuration@ seg al llegar a destino.</rules>",
-          "tooltip": "Obtienes un @HSAmp*100@% de poder de curaciones y escudos (%i:scaleHealShield%). Obtienes <spellName>Promesa Empírea</spellName> como hechizo de invocador.<br><br><rules><active>Vigilancia</active><br>Te teletransportas hacia un aliado y obtienes un <shield>escudo que absorbe @ShieldAmount@ de daño</shield> y dura @ShieldDuration@ seg al llegar a destino.</rules>"
+          "desc": "Obtienes un %i:scaleHealShield% @HSAmp*100@% de poder de curaciones y escudos. Obtienes <spellName>Promesa Empírea</spellName> como hechizo de invocador.<br><br><rules><active>Vigilancia</active><br>Te teletransportas hacia un aliado y obtienes un <shield>escudo que absorbe @ShieldAmount@ de daño</shield> y dura @ShieldDuration@ seg al llegar a destino.</rules>",
+          "tooltip": "Obtienes un %i:scaleHealShield% @HSAmp*100@% de poder de curaciones y escudos. Obtienes <spellName>Promesa Empírea</spellName> como hechizo de invocador.<br><br><rules><active>Vigilancia</active><br>Te teletransportas hacia un aliado y obtienes un <shield>escudo que absorbe @ShieldAmount@ de daño</shield> y dura @ShieldDuration@ seg al llegar a destino.</rules>"
         },
         "pt_br": {
-          "desc": "Recebe %i:scaleHealShield% @HSAmp*100@% de Resistência do Escudo e Cura. Recebe o Feitiço de Invocador <spellName>Promessa Empírea</spellName>.<br><br><rules><active>Vigilância</active><br>Teleporta-se até um aliado e concede <shield>@ShieldAmount@ de Escudo</shield> por @ShieldDuration@s ao aterrissar.</rules>",
-          "tooltip": "Recebe %i:scaleHealShield% @HSAmp*100@% de Resistência do Escudo e Cura. Recebe o Feitiço de Invocador <spellName>Promessa Empírea</spellName>.<br><br><rules><active>Vigilância</active><br>Teleporta-se até um aliado e concede <shield>@ShieldAmount@ de Escudo</shield> por @ShieldDuration@s ao aterrissar.</rules>"
+          "desc": "Recebe %i:scaleHealShield% @HSAmp*100@% de Potência de Escudo e Cura. Recebe o Feitiço de Invocador <spellName>Promessa Empírea</spellName>.<br><br><rules><active>Vigilância</active><br>Teleporta-se até um aliado e concede <shield>@ShieldAmount@ de Escudo</shield> por @ShieldDuration@s ao chegar no local.</rules>",
+          "tooltip": "Recebe %i:scaleHealShield% @HSAmp*100@% de Potência de Escudo e Cura. Recebe o Feitiço de Invocador <spellName>Promessa Empírea</spellName>.<br><br><rules><active>Vigilância</active><br>Teleporta-se até um aliado e concede <shield>@ShieldAmount@ de Escudo</shield> por @ShieldDuration@s ao chegar no local.</rules>"
         },
         "de": {
-          "desc": "Du erhältst %i:scaleHealShield% @HSAmp*100@&nbsp;% Heil- und Schildkraft. Du erhältst <spellName>Elysisches Versprechen</spellName> als Beschwörerzauber.<br><br><rules><active>Wachsamkeit</active><br>Du teleportierst dich zu einem Verbündeten und gewährst ihm @ShieldDuration@&nbsp;Sekunden lang einen <shield>Schild in Höhe von @ShieldAmount@</shield>.</rules>",
-          "tooltip": "Du erhältst %i:scaleHealShield% @HSAmp*100@&nbsp;% Heil- und Schildkraft. Du erhältst <spellName>Elysisches Versprechen</spellName> als Beschwörerzauber.<br><br><rules><active>Wachsamkeit</active><br>Du teleportierst dich zu einem Verbündeten und gewährst ihm @ShieldDuration@&nbsp;Sekunden lang einen <shield>Schild in Höhe von @ShieldAmount@</shield>.</rules>"
+          "desc": "Du erhältst %i:scaleHealShield% @HSAmp*100@ % Heil- und Schildkraft. Du erhältst <spellName>Elysisches Versprechen</spellName> als Beschwörerzauber.<br><br><rules><active>Wachsamkeit</active><br>Du teleportierst dich zu einem Verbündeten und gewährst ihm @ShieldDuration@ Sekunden lang einen <shield>Schild in Höhe von @ShieldAmount@</shield>.</rules>",
+          "tooltip": "Du erhältst %i:scaleHealShield% @HSAmp*100@ % Heil- und Schildkraft. Du erhältst <spellName>Elysisches Versprechen</spellName> als Beschwörerzauber.<br><br><rules><active>Wachsamkeit</active><br>Du teleportierst dich zu einem Verbündeten und gewährst ihm @ShieldDuration@ Sekunden lang einen <shield>Schild in Höhe von @ShieldAmount@</shield>.</rules>"
         },
         "fr": {
           "desc": "Vous gagnez %i:scaleHealShield% @HSAmp*100@% d'efficacité des soins et des boucliers. Vous obtenez le sort d'invocateur <spellName>Promesse empyréenne</spellName>.<br><br><rules><active>Vigilance</active><br>Vous vous téléportez à l'emplacement d'un allié puis vous gagnez un <shield>bouclier de @ShieldAmount@ PV</shield> pendant @ShieldDuration@ sec.</rules>",
@@ -45743,12 +45743,12 @@
           "tooltip": "Nhận %i:scaleHealShield% @HSAmp*100@% Sức Mạnh Hồi Máu & Lá Chắn. Nhận Phép Bổ Trợ <spellName>Nhẫn Hỏa Ảnh</spellName>.<br><br><rules><active>Vệ Binh</active><br>Dịch chuyển đến một đồng đội và trao <shield>@ShieldAmount@ Lá Chắn</shield> trong @ShieldDuration@ giây khi tới nơi.</rules>"
         },
         "tr": {
-          "desc": "%@HSAmp*100@ %i:scaleHealShield% İyileştirme ve Kalkan Gücü kazanırsın. <spellName>Arş Hükümdarı'nın Güvencesi</spellName> sihirdar büyüsünü kazanırsın.<br><br><rules><active>Tetikte</active><br>Bir takım arkadaşına ışınlanıp konuma ulaştığında @ShieldDuration@ saniyeliğine <shield>@ShieldAmount@ Kalkan</shield> verirsin.</rules>",
-          "tooltip": "%@HSAmp*100@ %i:scaleHealShield% İyileştirme ve Kalkan Gücü kazanırsın. <spellName>Arş Hükümdarı'nın Güvencesi</spellName> sihirdar büyüsünü kazanırsın.<br><br><rules><active>Tetikte</active><br>Bir takım arkadaşına ışınlanıp konuma ulaştığında @ShieldDuration@ saniyeliğine <shield>@ShieldAmount@ Kalkan</shield> verirsin.</rules>"
+          "desc": "%@HSAmp*100@ İyileştirme ve Kalkan Gücü %i:scaleHealShield% kazanırsın. <spellName>Arş Hükümdarı'nın Güvencesi</spellName> sihirdar büyüsünü kazanırsın.<br><br><rules><active>Tetikte</active><br>Bir takım arkadaşına ışınlanıp konuma ulaştığında @ShieldDuration@ saniyeliğine <shield>@ShieldAmount@ Kalkan</shield> verirsin.</rules>",
+          "tooltip": "%@HSAmp*100@ İyileştirme ve Kalkan Gücü %i:scaleHealShield% kazanırsın. <spellName>Arş Hükümdarı'nın Güvencesi</spellName> sihirdar büyüsünü kazanırsın.<br><br><rules><active>Tetikte</active><br>Bir takım arkadaşına ışınlanıp konuma ulaştığında @ShieldDuration@ saniyeliğine <shield>@ShieldAmount@ Kalkan</shield> verirsin.</rules>"
         },
         "pl": {
-          "desc": "Zyskujesz %i:scaleHealShield% @HSAmp*100@% siły leczenia i tarcz. Otrzymujesz <spellName>Empirejską Obietnicę</spellName> jako czar przywoływacza.<br><br><rules><active>Czujność</active><br>Teleportujesz się do sojusznika i po wylądowaniu przyznajesz mu <shield>@ShieldAmount@ pkt. tarczy</shield> na @ShieldDuration@ sek.</rules>",
-          "tooltip": "Zyskujesz %i:scaleHealShield% @HSAmp*100@% siły leczenia i tarcz. Otrzymujesz <spellName>Empirejską Obietnicę</spellName> jako czar przywoływacza.<br><br><rules><active>Czujność</active><br>Teleportujesz się do sojusznika i po wylądowaniu przyznajesz mu <shield>@ShieldAmount@ pkt. tarczy</shield> na @ShieldDuration@ sek.</rules>"
+          "desc": "Zyskujesz %i:scaleHealShield% @HSAmp*100@% siły leczenia i tarcz. Otrzymujesz <spellName>Empirejską Obietnicę</spellName> jako czar przywoływacza.<br><br><rules><active>Czujność</active><br>Teleportujesz się do sojusznika i po wylądowaniu osłaniasz go tarczą o wytrzymałości <shield>@ShieldAmount@ pkt.</shield> na @ShieldDuration@ sek.</rules>",
+          "tooltip": "Zyskujesz %i:scaleHealShield% @HSAmp*100@% siły leczenia i tarcz. Otrzymujesz <spellName>Empirejską Obietnicę</spellName> jako czar przywoływacza.<br><br><rules><active>Czujność</active><br>Teleportujesz się do sojusznika i po wylądowaniu osłaniasz go tarczą o wytrzymałości <shield>@ShieldAmount@ pkt.</shield> na @ShieldDuration@ sek.</rules>"
         }
       },
       "dataValues": {},
@@ -52168,12 +52168,12 @@
         "rosterSmall": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/Overextender_small.png"
       },
       "effectText": {
-        "desc": "Recall to enter your Cannon Launcher.  It has significantly increased range, travel speed, and damage.",
+        "desc": "Recall to enter your Cannon Launcher. It has significantly increased range, travel speed, and damage.",
         "tooltip": "Your Cannon Launcher has significantly increased range, travel speed, and damage. Recall to enter your Cannon Launcher. <br><br>Units Travelled: @f1@"
       },
       "effectTextByLocale": {
         "en": {
-          "desc": "Recall to enter your Cannon Launcher.  It has significantly increased range, travel speed, and damage.",
+          "desc": "Recall to enter your Cannon Launcher. It has significantly increased range, travel speed, and damage.",
           "tooltip": "Your Cannon Launcher has significantly increased range, travel speed, and damage. Recall to enter your Cannon Launcher. <br><br>Units Travelled: @f1@"
         },
         "zh_tw": {
@@ -52181,7 +52181,7 @@
           "tooltip": "你的砲擊發射器射程、砲彈速度和傷害大幅提升。施放回城進入你的砲擊發射器。<br><br>移動單位：@f1@"
         },
         "zh_cn": {
-          "desc": "回城并进入到你的加农炮发射器。它的范围、飞行速度和伤害已经得到显著提升。",
+          "desc": "回城并进入到你的加农炮发射器。它的距离、飞行速度和伤害已经得到显著提升。",
           "tooltip": "你的加农炮发射器的距离、飞行速度和伤害已经得到显著提升。回城并进入到你的加农炮发射器。<br><br>旅途经过的单位数：@f1@"
         },
         "ja": {
@@ -52189,23 +52189,23 @@
           "tooltip": "「キャノンランチャー」の射程、移動速度、ダメージが大幅に増加する。リコールで「キャノンランチャー」に入る。<br><br>移動距離: @f1@"
         },
         "ko": {
-          "desc": "귀환하여 대포 발사기에 탑승하세요.  발사기의 사거리, 이동 속도, 피해량이 대폭 증가했습니다.",
+          "desc": "귀환하여 대포 발사기에 탑승하세요. 발사기의 사거리, 이동 속도, 피해량이 대폭 증가했습니다.",
           "tooltip": "대포 발사기의 사거리, 이동 속도, 피해량이 대폭 증가했습니다. 귀환하여 대포 발사기에 탑승하세요. <br><br>이동한 유닛: @f1@"
         },
         "es": {
-          "desc": "Al usar la retirada, entras a un cañón lanzador  con mucho alcance que tiene velocidad de desplazamiento aumentada e inflige una gran cantidad de daño.",
+          "desc": "Al usar la retirada, entras a un cañón lanzador con mucho alcance que tiene velocidad de desplazamiento aumentada e inflige una gran cantidad de daño.",
           "tooltip": "Tu cañón lanzador tiene mucho más alcance y velocidad de desplazamiento. Además, inflige mucho más daño. Para entrar a tu cañón lanzador, usa la retirada. <br><br>Unidades recorridas: @f1@"
         },
         "pt_br": {
-          "desc": "Retorne para entrar no seu Lançador de Canhão.  O alcance, a velocidade de deslocamento e o dano foram significativamente aumentados.",
+          "desc": "Retorne para entrar no seu Lançador de Canhão. O alcance, a velocidade de deslocamento e o dano foram significativamente aumentados.",
           "tooltip": "Seu Lançador de Canhão tem alcance, velocidade de deslocamento e dano significativamente aumentados. Retorne para entrar no seu Lançador de Canhão. <br><br>Unidades percorridas: @f1@"
         },
         "de": {
-          "desc": "Aktiviere den Rückruf, um in deinen Kanonenwerfer einzusteigen.  Seine Reichweite, Geschossgeschwindigkeit und Schaden sind erheblich erhöht.",
+          "desc": "Aktiviere den Rückruf, um in deinen Kanonenwerfer einzusteigen. Seine Reichweite, Geschossgeschwindigkeit und Schaden sind erheblich erhöht.",
           "tooltip": "Dein Kanonenwerfer hat deutlich erhöhte Reichweite, Geschossgeschwindigkeit und Schaden. Aktiviere den Rückruf, um in deinen Kanonenwerfer einzusteigen.<br><br>Zurückgelegte Einheiten: @f1@"
         },
         "fr": {
-          "desc": "Faites un Rappel pour entrer dans votre canon.  Il bénéficie d'une portée, d'une vitesse de déplacement et de dégâts considérablement augmentés.",
+          "desc": "Faites un Rappel pour entrer dans votre canon. Il bénéficie d'une portée, d'une vitesse de déplacement et de dégâts considérablement augmentés.",
           "tooltip": "Votre canon bénéficie d'une portée, d'une vitesse de déplacement et de dégâts considérablement augmentés. Faites un Rappel pour entrer dans votre canon. <br><br>Unités parcourues : @f1@."
         },
         "ru": {
@@ -52213,15 +52213,15 @@
           "tooltip": "Ваша пусковая пушка значительно повышает дальность и скорость полета и наносимый при приземлении урон. Используйте Возвращение, чтобы сесть в пусковую пушку. <br><br>Расстояние полета: @f1@ ед."
         },
         "vi": {
-          "desc": "Biến Về để chui vào Súng Đại Bác của bạn.  Nó có tầm bắn, tốc độ bay và sát thương tăng lên đáng kể.",
+          "desc": "Biến Về để chui vào Súng Đại Bác của bạn. Nó có tầm bắn, tốc độ bay và sát thương tăng lên đáng kể.",
           "tooltip": "Súng Đại Bác của bạn có tầm bắn, tốc độ bay và sát thương tăng lên đáng kể. Biến Về để chui vào Súng Đại Bác của bạn. <br><br>Quãng Đường Đã Di Chuyển: @f1@"
         },
         "tr": {
-          "desc": "Topatar'ına girmek için üsse dön.  Menzili, seyahat hızı ve hasarı önemli ölçüde arttı.",
+          "desc": "Topatar'ına girmek için üsse dön. Menzili, seyahat hızı ve hasarı önemli ölçüde arttı.",
           "tooltip": "Topatar'ının menzili, seyahat hızı ve hasarı önemli ölçüde arttı. Topatar'ına girmek için üsse dön.<br><br>Kat Edilen Birim: @f1@"
         },
         "pl": {
-          "desc": "Użyj Powrotu, by wejść do swojej Wyrzutni Działowej.  Ma znacznie zwiększony zasięg, prędkość pocisku i obrażenia.",
+          "desc": "Użyj Powrotu, by wejść do swojej Wyrzutni Działowej. Ma znacznie zwiększony zasięg, prędkość wyrzutu i obrażenia.",
           "tooltip": "Twoja Wyrzutnia Działowa ma znacznie zwiększony zasięg, prędkość i obrażenia. Użyj Powrotu, aby wejść do Wyrzutni Działowej.<br><br>Przebyte jednostki: @f1@"
         }
       },
@@ -53488,24 +53488,17 @@
         "arenaApiName": null,
         "stringtableTokens": [
           "porochargeactive",
-          "porostampede",
-          "porocharge"
+          "porostampede"
         ],
         "kiwi": {
-          "present": true,
-          "tokens": [
-            "porocharge"
-          ],
-          "keys": [
-            "kiwi_augment_porocharge_name",
-            "kiwi_augment_porocharge_summary",
-            "kiwi_augment_porocharge_tooltip"
-          ],
-          "kinds": [
-            "name",
-            "summary",
-            "tooltip"
-          ]
+          "present": false,
+          "tokens": [],
+          "keys": [],
+          "kinds": []
+        },
+        "membership": {
+          "source": "lol_wiki",
+          "wikiName": "Poro Stampede"
         }
       },
       "name": "Poro Stampede",
@@ -53531,61 +53524,61 @@
         "rosterSmall": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/QuestPoroCharge_small.png"
       },
       "effectText": {
-        "desc": "<font color='#F0C200'>QUEST:</font> Gather Poro Snax and feed @QuestRequirement@ Poros.<br><br><font color='#F0C200'>REWARD:</font> Gain the Poro Charge Summoner Spell, which launches waves of Poros at the enemy team. Additional waves unlock per Quest Level.<br><br><flavorText>\"Oho! Look how charming they are!\" — Poro Herder</flavorText>",
-        "tooltip": "Poro Snax appear around you every <attention>@TimeBetweenSnax@</attention> seconds. Feeding <keyword>Poros</keyword> gives you stacks of <spellName>Poro Love</spellName>. At <attention>@WaveRequirement1@</attention> stacks, unlock the <spellName>Poro Charge</spellName> Summoner Spell. Feeding more <keyword>Poros</keyword> increases how many waves you launch.<br><br><spellName>Poro Charge</spellName>: Launch waves of <keyword>Poros</keyword> that deal <physicalDamage>@Damage@ physical damage</physicalDamage> to enemy champions. <br><br>You currently launch <attention>@f1@</attention> waves of <keyword>Poros</keyword>. <br><br><rules>Poros can only hit a single enemy, and only the first wave knocks enemies up.</rules><br><br><flavorText>\"Oho! Look how charming they are!\" — Poro Herder</flavorText>"
+        "desc": "",
+        "tooltip": ""
       },
       "effectTextByLocale": {
         "en": {
-          "desc": "<font color='#F0C200'>QUEST:</font> Gather Poro Snax and feed @QuestRequirement@ Poros.<br><br><font color='#F0C200'>REWARD:</font> Gain the Poro Charge Summoner Spell, which launches waves of Poros at the enemy team. Additional waves unlock per Quest Level.<br><br><flavorText>\"Oho! Look how charming they are!\" — Poro Herder</flavorText>",
-          "tooltip": "Poro Snax appear around you every <attention>@TimeBetweenSnax@</attention> seconds. Feeding <keyword>Poros</keyword> gives you stacks of <spellName>Poro Love</spellName>. At <attention>@WaveRequirement1@</attention> stacks, unlock the <spellName>Poro Charge</spellName> Summoner Spell. Feeding more <keyword>Poros</keyword> increases how many waves you launch.<br><br><spellName>Poro Charge</spellName>: Launch waves of <keyword>Poros</keyword> that deal <physicalDamage>@Damage@ physical damage</physicalDamage> to enemy champions. <br><br>You currently launch <attention>@f1@</attention> waves of <keyword>Poros</keyword>. <br><br><rules>Poros can only hit a single enemy, and only the first wave knocks enemies up.</rules><br><br><flavorText>\"Oho! Look how charming they are!\" — Poro Herder</flavorText>"
+          "desc": "",
+          "tooltip": ""
         },
         "zh_tw": {
-          "desc": "<font color='#F0C200'>任務：</font>收集普羅點心並餵食@QuestRequirement@普羅。<br><br><font color='#F0C200'>獎勵：</font>召喚師技能「普羅衝鋒」——向敵方隊伍發射一波波超可愛又超危險的普羅。任務每升一級，就能發射更多次普羅。<br><br><flavorText>「喔呵！你看看他們多可愛啊！」——普羅牧人</flavorText>",
-          "tooltip": "普羅點心每隔<attention>@TimeBetweenSnax@</attention>秒會出現在你身邊。餵食<keyword>普羅</keyword>會讓你獲得<spellName>普羅的愛</spellName>層數。達<attention>@WaveRequirement1@</attention>層時，解鎖召喚師技能<spellName>普羅衝鋒</spellName>。餵食越多<keyword>普羅</keyword>可以發射越多波普羅。<br><br><spellName>普羅衝鋒</spellName>：發射一波波<keyword>普羅</keyword>，對敵方英雄造成<physicalDamage>@Damage@物理傷害</physicalDamage>。<br><br>目前可發射<attention>@f1@</attention>波<keyword>普羅</keyword>。<br><br><rules>普羅只能擊中一名敵軍，且只有第一波會造成擊飛。</rules><br><br><flavorText>「喔呵！你看看他們多可愛啊！」——普羅牧人</flavorText>"
+          "desc": "",
+          "tooltip": ""
         },
         "zh_cn": {
-          "desc": "<font color='#F0C200'>任务：</font>收集【魄罗佳肴】并投喂@QuestRequirement@只魄罗<br><br><font color='#F0C200'>奖励：</font>获得【魄罗冲锋】召唤师技能，可让魄罗们对敌方队伍发动几波攻势。每任务等级都会解锁额外的波次。<br><br><flavorText>“噢吼！它们可真萌啊！”——魄罗驯养人</flavorText>",
-          "tooltip": "【魄罗佳肴】会每<attention>@TimeBetweenSnax@</attention>秒出现在你周围。投喂<keyword>魄罗</keyword>会给你<spellName>魄罗之爱</spellName>层数。在<attention>@WaveRequirement1@</attention>层时，解锁<spellName>魄罗冲锋</spellName>召唤师技能。投喂更多<keyword>魄罗</keyword>会提升你发动攻势的波次。<br><br><spellName>魄罗冲锋</spellName>：发动若干波次的<keyword>魄罗</keyword>攻势，可对敌方英雄们造成<physicalDamage>@Damage@物理伤害</physicalDamage>。<br><br>你当前可发动<attention>@f1@</attention>波<keyword>魄罗</keyword>攻势。<br><br><rules>魄罗们仅能命中单个敌方英雄，并且仅第一波攻势会击飞敌人们。</rules><br><br><flavorText>“噢吼！它们可真萌啊！”——魄罗驯养人</flavorText>"
+          "desc": "",
+          "tooltip": ""
         },
         "ja": {
-          "desc": "<font color='#F0C200'>クエスト:</font> 「ポロのおやつ」を集めて@QuestRequirement@体のポロにあげる。<br><br><font color='#F0C200'>報酬:</font> サモナースペル「ポロチャージ」を獲得する。発動すると、敵チームに向かってポロの波を放つ。クエストレベルに応じて波の数が増加する。<br><br><flavorText>「おや？なんて愛らしいんでしょう！」──ポロの世話係</flavorText>",
-          "tooltip": "<attention>@TimeBetweenSnax@</attention>秒ごとに周囲に「ポロのおやつ」が出現する。<keyword>ポロ</keyword>におやつをあげると、<spellName>「ポロラブ」</spellName>のスタックを獲得する。<attention>@WaveRequirement1@</attention>スタックで、サモナースペルの<spellName>「ポロチャージ」</spellName>が解除される。おやつをあげた<keyword>ポロ</keyword>の数に応じてウェーブ数が増加する。<br><br><spellName>ポロチャージ</spellName>: <keyword>ポロ</keyword>のウェーブを放ち、敵チャンピオンに<physicalDamage>@Damage@の物理ダメージ</physicalDamage>を与える。<br><br>現在の<keyword>ポロ</keyword>のウェーブ数: <attention>@f1@</attention>回。<br><br><rules>ポロが命中するのは敵1体のみで、最初のウェーブは敵をノックアップさせる。</rules><br><br><flavorText>「おや？なんて愛らしいんでしょう！」──ポロの世話係</flavorText>"
+          "desc": "",
+          "tooltip": ""
         },
         "ko": {
-          "desc": "<font color='#F0C200'>퀘스트:</font> 포로 간식을 모아 포로 @QuestRequirement@마리에게 줘야 합니다.<br><br><font color='#F0C200'>보상:</font> 적 팀에게 포로 무리를 날리는 포로 돌격 소환사 주문을 얻습니다. 퀘스트 레벨당 추가 무리를 얻습니다.<br><br><flavorText>\"아! 어찌나 사랑스러운지!\" - 포로치기</flavorText>",
-          "tooltip": "<attention>@TimeBetweenSnax@</attention>초마다 주변에 포로 간식이 나타납니다. <keyword>포로</keyword>에게 먹이를 주면 <spellName>포로의 사랑</spellName> 중첩을 얻습니다. <attention>@WaveRequirement1@</attention>중첩 시 <spellName>포로 돌격</spellName> 소환사 주문을 잠금 해제합니다. <keyword>포로</keyword>에게 간식을 많이 줄수록 더 많은 무리를 날려 보냅니다.<br><br><spellName>포로 돌격</spellName>: <keyword>포로</keyword> 무리를 날려 보내 적 챔피언에게 <physicalDamage>@Damage@의 물리 피해</physicalDamage>를 입힙니다. <br><br>현재 <keyword>포로</keyword> 무리 <attention>@f1@</attention>개를 날립니다. <br><br><rules>포로는 적 1명만 타격할 수 있습니다. 또한 첫 번째 무리만 적을 공중으로 띄워 올립니다.</rules><br><br><flavorText>\"아! 어찌나 사랑스러운지!\" - 포로치기</flavorText>"
+          "desc": "",
+          "tooltip": ""
         },
         "es": {
-          "desc": "<font color='#F0C200'>MISIÓN:</font> Reúne Porogalletas y alimenta a @QuestRequirement@ poros.<br><br><font color='#F0C200'>RECOMPENSA:</font> Obtienes el hechizo de invocador Poroestampida, que lanza oleadas de poros contra el equipo enemigo. Por cada nivel de misión, lanzas más oleadas.<br><br><flavorText>\"¡Owwww! ¡Mira qué esponjositos son!\" — Pastor de poros</flavorText>",
-          "tooltip": "Cada <attention>@TimeBetweenSnax@</attention> seg, aparecen Porogalletas a tu alrededor. Cuando alimentas a los <keyword>poros</keyword>, obtienes acumulaciones de <spellName>Poroamor</spellName>. Al reunir <attention>@WaveRequirement1@</attention> acumulaciones, obtienes el hechizo de invocador <spellName>Poroestampida</spellName>. Cuantos más <keyword>poros</keyword> alimentas, más estampidas lanzas.<br><br><spellName>Poroestampida</spellName>: Lanzas estampidas de <keyword>poros</keyword> que infligen <physicalDamage>@Damage@ de daño físico</physicalDamage> a los campeones enemigos. <br><br>Actualmente, lanzas <attention>@f1@</attention> estampida(s) de <keyword>poros</keyword>. <br><br><rules>Los poros solo pueden impactar a un enemigo. La única oleada que lanza por el aire a los enemigos es la primera.</rules><br><br><flavorText>\"¡Owwww! ¡Mira qué esponjositos son!\" — Pastor de poros</flavorText>"
+          "desc": "",
+          "tooltip": ""
         },
         "pt_br": {
-          "desc": "<font color='#F0C200'>MISSÃO:</font> junte Poritos e alimente @QuestRequirement@ Poros.<br><br><font color='#F0C200'>RECOMPENSA:</font> recebe o Feitiço de Invocador Investida de Poro, que lança levas de Poros na equipe inimiga. Levas adicionais são habilitadas por Nível de Missão.<br><br><flavorText>''Ahá! Olha que charme!'' — Pastor de Poros</flavorText>",
-          "tooltip": "Poritos surgem ao seu redor a cada <attention>@TimeBetweenSnax@</attention>s. Alimentar <keyword>Poros</keyword> concede acúmulos de <spellName>Poro do Amor</spellName>. Ao conseguir <attention>@WaveRequirement1@</attention> acúmulos, habilita o Feitiço de Invocador <spellName>Investida de Poro</spellName>. Alimentar mais <keyword>Poros</keyword> aumenta o número de levas lançadas.<br><br><spellName>Investida de Poro</spellName>: lança levas de <keyword>Poros</keyword> que causam <physicalDamage>@Damage@ de Dano Físico</physicalDamage> a Campeões inimigos. <br><br>No momento, você lança <attention>@f1@</attention> levas de <keyword>Poros</keyword>. <br><br><rules>Poros atingem um único inimigo, e só a primeira leva arremessa inimigos ao ar.</rules><br><br><flavorText>''Ahá! Olha que charme!'' — Pastor de Poros</flavorText>"
+          "desc": "",
+          "tooltip": ""
         },
         "de": {
-          "desc": "<font color='#F0C200'>QUEST:</font> Sammle Poro-Snacks und füttere @QuestRequirement@ Poros.<br><br><font color='#F0C200'>BELOHNUNG:</font> Du erhältst den Beschwörerzauber „Poro-Ansturm“, der Wellen von Poros auf das gegnerische Team schleudert. Zusätzliche Wellen werden pro Quest-Stufe freigeschaltet.<br><br><flavorText>„Oho! Sieh nur, wie bezaubernd sie sind!“ – Poro-Hirte</flavorText>",
-          "tooltip": "Alle <attention>@TimeBetweenSnax@</attention> Sekunden erscheinen Poro-Snacks um dich herum. Wenn du <keyword>Poros</keyword> fütterst, erhältst du Steigerungen von <spellName>Poro-Liebe</spellName>. Bei <attention>@WaveRequirement1@</attention> Steigerungen wird der Beschwörerzauber <spellName>Poro-Ansturm</spellName> freigeschaltet. Je mehr <keyword>Poros</keyword> du fütterst, desto mehr Wellen entsendest du.<br><br><spellName>Poro-Ansturm</spellName>: Entsendet Wellen von <keyword>Poros</keyword>, die gegnerischen Champions <physicalDamage>@Damage@ normalen Schaden</physicalDamage> zufügen. <br><br>Du entsendest aktuell <attention>@f1@</attention> Wellen von <keyword>Poros</keyword>.<br><br><rules>Poros können nur einen einzelnen Gegner treffen. Nur die erste Welle schleudert Gegner außerdem in die Luft.</rules><br><br><flavorText>„Oho! Sieh nur, wie bezaubernd sie sind!“ – Poro-Hirte</flavorText>"
+          "desc": "",
+          "tooltip": ""
         },
         "fr": {
-          "desc": "<font color='#F0C200'>QUÊTE :</font> obtenez des Poro-Snax et nourrissez @QuestRequirement@ Poros.<br><br><font color='#F0C200'>RÉCOMPENSE :</font> vous gagnez le sort d'invocateur Charge de Poro, qui lance des vagues de Poros sur l'équipe ennemie. Des vagues supplémentaires se débloquent à chaque niveau de quête.<br><br><flavorText>« Aha ! Regardez comme ils sont charmants ! » — Berger des Poros</flavorText>",
-          "tooltip": "Des Poro-Snax apparaissent autour de vous toutes les <attention>@TimeBetweenSnax@</attention> sec. Nourrir les <keyword>Poros</keyword> vous octroie des effets cumulés d'<spellName>Amour des Poros</spellName>. À <attention>@WaveRequirement1@</attention> effets cumulés, vous débloquez le sort d'invocateur <spellName>Charge de Poro</spellName>. Nourrir davantage de <keyword>Poros</keyword> augmente le nombre de vagues que vous lancez.<br><br><spellName>Charge de Poro</spellName> : vous lancez des vagues de <keyword>Poros</keyword> qui infligent <physicalDamage>@Damage@ pts de dégâts physiques</physicalDamage> aux champions ennemis. <br><br>Vous lancez actuellement <attention>@f1@</attention> vagues de <keyword>Poros</keyword>. <br><br><rules>Les Poros ne peuvent toucher qu'un seul ennemi, et seule la première vague projette les ennemis en l'air.</rules><br><br><flavorText>« Aha ! Regardez comme ils sont charmants ! » — Berger des Poros</flavorText>"
+          "desc": "",
+          "tooltip": ""
         },
         "ru": {
-          "desc": "<font color='#F0C200'>ЗАДАНИЕ:</font> соберите поро-снэки и накормите @QuestRequirement@ поро.<br><br><font color='#F0C200'>НАГРАДА:</font> вы получаете заклинание призывателя ''Натиск поро'', выпускающее волны поро в сторону вражеской команды (число волн зависит от ур. задания).<br><br><flavorText>''Охо-хо, какие милахи!'' (пастух поро)</flavorText>",
-          "tooltip": "Раз в <attention>@TimeBetweenSnax@</attention> сек. рядом с вами появляются поро-снэки. Накормив <keyword>поро</keyword>, вы получаете заряды <spellName>Любви поро</spellName>. При <attention>@WaveRequirement1@</attention> зар. вы получаете заклинание призывателя <spellName>Натиск поро</spellName>. Чем больше <keyword>поро</keyword> вы накормите, тем больше волн выпустите.<br><br><spellName>Натиск поро</spellName>: вы выпускаете волны <keyword>поро</keyword>, наносящие вражеским чемпионам <physicalDamage>@Damage@ ед. физ. урона</physicalDamage>. <br><br>Текущие волны <keyword>поро</keyword>: <attention>@f1@</attention>. <br><br><rules>Каждый поро может поразить не более 1 врага. 1-я волна также подбрасывает врагов.</rules><br><br><flavorText>''Охо-хо, какие милахи!'' (пастух поро)</flavorText>"
+          "desc": "",
+          "tooltip": ""
         },
         "vi": {
-          "desc": "<font color='#F0C200'>NHIỆM VỤ:</font> Thu Thập Bánh Quy Poro và cho @QuestRequirement@ Poro ăn.<br><br><font color='#F0C200'>PHẦN THƯỞNG:</font> Nhận Phép Bổ Trợ Poro Đột Kích, cho phép bạn phóng những đợt Poro về phía đội địch. Các đợt tấn công bổ sung sẽ được mở khóa theo từng Cấp Nhiệm Vụ.<br><br><flavorText>\"Ô hô! Xem chúng dễ thương làm sao kìa!\" - Người Chăn Poro</flavorText>",
-          "tooltip": "Bánh Quy Poro xuất hiện xung quanh bạn mỗi <attention>@TimeBetweenSnax@</attention> giây. Cho <keyword>Poro</keyword> ăn sẽ cho bạn cộng dồn <spellName>Tình Yêu Poro</spellName>. Ở <attention>@WaveRequirement1@</attention> cộng dồn, mở khóa Phép Bổ Trợ <spellName>Poro Đột Kích</spellName>. Cho thêm nhiều <keyword>Poro</keyword> ăn hơn sẽ tăng số đợt tấn công.<br><br><spellName>Poro Đột Kích</spellName>: Phóng các đợt <keyword>Poro</keyword> gây <physicalDamage>@Damage@ sát thương vật lý</physicalDamage> lên tướng địch. <br><br>Bạn hiện có thể phóng <attention>@f1@</attention> đợt <keyword>Poro</keyword>. <br><br><rules>Poro chỉ có thể trúng một tướng địch duy nhất, và chỉ đợt tấn công đầu tiên mới hất tung kẻ địch.</rules><br><br><flavorText>\"Ô hô! Xem chúng dễ thương làm sao kìa!\" - Người Chăn Poro</flavorText>"
+          "desc": "",
+          "tooltip": ""
         },
         "tr": {
-          "desc": "<font color='#F0C200'>HEDEF:</font> Poro Yemi topla ve @QuestRequirement@ poro besle.<br><br><font color='#F0C200'>ÖDÜL:</font> Rakip takıma poro dalgaları gönderen Poro Hücumu sihirdar büyüsünü kazanırsın. Hedef seviyesi başına ilave dalgalar açılır.<br><br><flavorText>''Yaaa, şunların sevimliliğine bak!'' - Poro Çobanı</flavorText>",
-          "tooltip": "Etrafında her <attention>@TimeBetweenSnax@</attention> saniyede bir Poro Yemi belirir. <keyword>Poroları</keyword> beslemek sana <spellName>Poro Sevgisi</spellName> yükü kazandırır. <attention>@WaveRequirement1@</attention> yüke ulaştığında <spellName>Poro Hücumu</spellName> sihirdar büyüsünü açarsın. Daha fazla <keyword>poro</keyword> beslemek, gönderilecek dalga sayısını arttırır.<br><br><spellName>Poro Hücumu</spellName>: Rakip şampiyonlara <physicalDamage>@Damage@ Fiziksel Hasar</physicalDamage> veren <keyword>poro</keyword> dalgaları gönderirsin. <br><br>Şu anda <attention>@f1@</attention> <keyword>poro</keyword> dalgası gönderiyorsun.<br><br><rules>Porolar yalnızca tek bir rakibe isabet edebilir ve sadece ilk poro dalgası rakipleri havaya savurur.</rules><br><br><flavorText>''Yaaa, şunların sevimliliğine bak!'' - Poro Çobanı</flavorText>"
+          "desc": "",
+          "tooltip": ""
         },
         "pl": {
-          "desc": "<font color='#F0C200'>ZADANIE:</font> Zbierz Poro-Chrupki i nakarm @QuestRequirement@ Poro.<br><br><font color='#F0C200'>NAGRODA:</font> Zyskujesz czar przywoływacza Szarża Poro, który wystrzeliwuje fale Poro w kierunku wrogiej drużyny. Dodatkowe fale odblokowują się wraz z poziomem zadania.<br><br><flavorText>„Oho! Spójrzcie, jakie urocze!” — Pasterz Poro</flavorText>",
-          "tooltip": "Poro-Chrupki pojawiają się wokół ciebie co <attention>@TimeBetweenSnax@</attention> sek. Karmienie <keyword>Poro</keyword> przyznaje ładunki <spellName>Miłości Poro</spellName>. Przy <attention>@WaveRequirement1@</attention> ładunkach odblokowujesz czar przywoływacza <spellName>Szarża Poro</spellName>. Nakarmienie większej liczby <keyword>Poro</keyword> zwiększa liczbę wystrzeliwanych fal.<br><br><spellName>Szarża Poro</spellName>: Wystrzeliwuje fale <keyword>Poro</keyword>, które zadają wrogim bohaterom <physicalDamage>@Damage@ pkt. obrażeń fizycznych</physicalDamage>.<br><br>Obecnie wypuszczasz fale <keyword>Poro</keyword> w liczbie: <attention>@f1@</attention>.<br><br><rules>Poro mogą trafić tylko jednego wroga i tylko pierwsza fala podrzuca wrogów.</rules><br><br><flavorText>„Oho! Spójrzcie, jakie urocze!” — Pasterz Poro</flavorText>"
+          "desc": "",
+          "tooltip": ""
         }
       },
       "dataValues": {},
@@ -53594,21 +53587,21 @@
       "provenance": {
         "definition": "cdragon",
         "augmentId": "cdragon:cherry-augments.augmentNameId",
-        "name": "cdragon:stringtable:kiwi_augment_porocharge_name",
+        "name": "cdragon:cherry-augments.nameTRA",
         "names": {
-          "en": "cdragon:stringtable:kiwi_augment_porocharge_name",
-          "zh_tw": "cdragon:stringtable:kiwi_augment_porocharge_name",
-          "zh_cn": "cdragon:stringtable:kiwi_augment_porocharge_name",
-          "ja": "cdragon:stringtable:kiwi_augment_porocharge_name",
-          "ko": "cdragon:stringtable:kiwi_augment_porocharge_name",
-          "es": "cdragon:stringtable:kiwi_augment_porocharge_name",
-          "pt_br": "cdragon:stringtable:kiwi_augment_porocharge_name",
-          "de": "cdragon:stringtable:kiwi_augment_porocharge_name",
-          "fr": "cdragon:stringtable:kiwi_augment_porocharge_name",
-          "ru": "cdragon:stringtable:kiwi_augment_porocharge_name",
-          "vi": "cdragon:stringtable:kiwi_augment_porocharge_name",
-          "tr": "cdragon:stringtable:kiwi_augment_porocharge_name",
-          "pl": "cdragon:stringtable:kiwi_augment_porocharge_name"
+          "en": "cdragon:cherry-augments.nameTRA",
+          "zh_tw": "cdragon:cherry-augments:zh_tw.nameTRA",
+          "zh_cn": "cdragon:cherry-augments:zh_cn.nameTRA",
+          "ja": "cdragon:cherry-augments:ja_jp.nameTRA",
+          "ko": "cdragon:cherry-augments:ko_kr.nameTRA",
+          "es": "cdragon:cherry-augments:es_mx.nameTRA",
+          "pt_br": "cdragon:cherry-augments:pt_br.nameTRA",
+          "de": "cdragon:cherry-augments:de_de.nameTRA",
+          "fr": "cdragon:cherry-augments:fr_fr.nameTRA",
+          "ru": "cdragon:cherry-augments:ru_ru.nameTRA",
+          "vi": "cdragon:cherry-augments:vi_vn.nameTRA",
+          "tr": "cdragon:cherry-augments:tr_tr.nameTRA",
+          "pl": "cdragon:cherry-augments:pl_pl.nameTRA"
         },
         "rarity": "cdragon:cherry-augments.rarity",
         "icon": {
@@ -53617,65 +53610,66 @@
           "rosterSmall": "cdragon:cherry-augments.augmentSmallIconPath"
         },
         "effectText": {
-          "desc": "cdragon:stringtable:kiwi_augment_porocharge_summary",
-          "tooltip": "cdragon:stringtable:kiwi_augment_porocharge_tooltip"
+          "desc": "",
+          "tooltip": ""
         },
         "effectTextByLocale": {
           "en": {
-            "desc": "cdragon:stringtable:kiwi_augment_porocharge_summary",
-            "tooltip": "cdragon:stringtable:kiwi_augment_porocharge_tooltip"
+            "desc": "",
+            "tooltip": ""
           },
           "zh_tw": {
-            "desc": "cdragon:stringtable:kiwi_augment_porocharge_summary",
-            "tooltip": "cdragon:stringtable:kiwi_augment_porocharge_tooltip"
+            "desc": "",
+            "tooltip": ""
           },
           "zh_cn": {
-            "desc": "cdragon:stringtable:kiwi_augment_porocharge_summary",
-            "tooltip": "cdragon:stringtable:kiwi_augment_porocharge_tooltip"
+            "desc": "",
+            "tooltip": ""
           },
           "ja": {
-            "desc": "cdragon:stringtable:kiwi_augment_porocharge_summary",
-            "tooltip": "cdragon:stringtable:kiwi_augment_porocharge_tooltip"
+            "desc": "",
+            "tooltip": ""
           },
           "ko": {
-            "desc": "cdragon:stringtable:kiwi_augment_porocharge_summary",
-            "tooltip": "cdragon:stringtable:kiwi_augment_porocharge_tooltip"
+            "desc": "",
+            "tooltip": ""
           },
           "es": {
-            "desc": "cdragon:stringtable:kiwi_augment_porocharge_summary",
-            "tooltip": "cdragon:stringtable:kiwi_augment_porocharge_tooltip"
+            "desc": "",
+            "tooltip": ""
           },
           "pt_br": {
-            "desc": "cdragon:stringtable:kiwi_augment_porocharge_summary",
-            "tooltip": "cdragon:stringtable:kiwi_augment_porocharge_tooltip"
+            "desc": "",
+            "tooltip": ""
           },
           "de": {
-            "desc": "cdragon:stringtable:kiwi_augment_porocharge_summary",
-            "tooltip": "cdragon:stringtable:kiwi_augment_porocharge_tooltip"
+            "desc": "",
+            "tooltip": ""
           },
           "fr": {
-            "desc": "cdragon:stringtable:kiwi_augment_porocharge_summary",
-            "tooltip": "cdragon:stringtable:kiwi_augment_porocharge_tooltip"
+            "desc": "",
+            "tooltip": ""
           },
           "ru": {
-            "desc": "cdragon:stringtable:kiwi_augment_porocharge_summary",
-            "tooltip": "cdragon:stringtable:kiwi_augment_porocharge_tooltip"
+            "desc": "",
+            "tooltip": ""
           },
           "vi": {
-            "desc": "cdragon:stringtable:kiwi_augment_porocharge_summary",
-            "tooltip": "cdragon:stringtable:kiwi_augment_porocharge_tooltip"
+            "desc": "",
+            "tooltip": ""
           },
           "tr": {
-            "desc": "cdragon:stringtable:kiwi_augment_porocharge_summary",
-            "tooltip": "cdragon:stringtable:kiwi_augment_porocharge_tooltip"
+            "desc": "",
+            "tooltip": ""
           },
           "pl": {
-            "desc": "cdragon:stringtable:kiwi_augment_porocharge_summary",
-            "tooltip": "cdragon:stringtable:kiwi_augment_porocharge_tooltip"
+            "desc": "",
+            "tooltip": ""
           }
         },
         "dataValues": "",
-        "calculations": ""
+        "calculations": "",
+        "membership": "lol_wiki:ARAM:_Mayhem/Augments"
       }
     },
     {
@@ -57043,7 +57037,7 @@
         "zh_cn": "软弹啪叽抓",
         "ja": "スクイッシースラッピーグラブ",
         "ko": "말랑 찰싹 손",
-        "es": "Mano de la Amistad",
+        "es": "Manotazo Pegajoso",
         "pt_br": "Puxão Pegajoso",
         "de": "Weicher Klatsch-Griff",
         "fr": "Claque molle",

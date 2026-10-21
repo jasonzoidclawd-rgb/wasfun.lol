@@ -14,6 +14,8 @@ import { LetterChip } from "@/components/grades/LetterChip";
 import type { Rarity } from "@/lib/score/engine";
 import type { LocalizedHeadliner } from "@/lib/headliners";
 import type { PickCard, PickPayload } from "@/lib/score/pick-payload";
+import type { BuildItemInfo, ChampionBuilds } from "@/lib/champions/champion-builds";
+import { PickItemBuild } from "./PickItemBuild";
 import { rememberChampion } from "@/lib/recent-champions";
 import { memberPickEnabled } from "@/lib/plans/flags";
 import { usePlan } from "@/lib/plans/usePlan";
@@ -52,14 +54,19 @@ function Icon({ src, rarity, size = 40 }: { src: string | null; rarity?: Rarity;
   );
 }
 
+export type PickBuilds = { builds: ChampionBuilds; items: Record<string, BuildItemInfo>; source: string; minGames: number };
+
 export function PickScreen({
   payload,
   championTier = null,
   headliners = null,
+  builds = null,
 }: {
   payload: PickPayload;
   championTier?: string | null;
   headliners?: LocalizedHeadliner[] | null;
+  /** The champion's ARAMKit item builds, when the provider publishes them. */
+  builds?: PickBuilds | null;
 }) {
   // Member extras stay off unless their flag is on; the plan is only asked for then.
   const memberExtras = memberPickEnabled();
@@ -82,14 +89,23 @@ export function PickScreen({
   // when the next one starts, and never applied to this screen.
   const stored = useThisGame();
   const now = useSyncExternalStore(noSubscribe, minuteNow, () => 0);
-  const game = member && isLive(stored, payload.champion.slug, payload.meta.patch, now) ? stored : null;
+  const live = isLive(stored, payload.champion.slug, payload.meta.patch, now) ? stored : null;
+  const game = member ? live : null;
+  // Anyone can say which card they took, for the items that fit their augments;
+  // the log then also shapes the grades, the odds and "This game", for members only.
+  const fitsShown = !!builds && Object.keys(builds.builds.fits).length > 0;
+  const canTake = member || fitsShown;
+  // a just-finished game's augments still pick the items until the next game starts
+  const finished = stored && stored.champion === payload.champion.slug && stored.patch === payload.meta.patch && nextLevel(stored) === null ? stored : null;
+  const lastGame = live ?? finished;
+  const held = lastGame ? heldIds(lastGame) : [];
   // a just-finished game stays on show until the next one starts
-  const shown = game ?? (member && stored && stored.champion === payload.champion.slug && stored.patch === payload.meta.patch && nextLevel(stored) === null ? stored : null);
+  const shown = member ? lastGame : null;
   const reading = readScreen(state, cards, payload.meta.tau, game ? { seen: seenIds(game), held: heldIds(game) } : null);
   const takeCard = (id: string) => {
-    const current = game ?? newGame(payload.champion.slug, payload.meta.patch);
-    // a finished game, or another champion's, is saved before a new one starts
-    if (stored && stored !== game) saveGame(stored, stored.patch ?? payload.meta.patch);
+    const current = live ?? newGame(payload.champion.slug, payload.meta.patch);
+    // a finished game, or another champion's, is saved before a new one starts (members keep saved games)
+    if (member && stored && stored !== live) saveGame(stored, stored.patch ?? payload.meta.patch);
     const logged = logScreen(current, {
       rarity: cards.get(id)!.rarity,
       onScreen: state.slots.map((s) => s.id),
@@ -182,7 +198,7 @@ export function PickScreen({
                   ) : (
                     <p className="mt-1 text-xs text-[var(--color-text-secondary)]">{t("pandoraDepends")}</p>
                   ))}
-                {member && state.slots.length === SCREEN_SIZE && (
+                {canTake && state.slots.length === SCREEN_SIZE && (
                   <button
                     type="button"
                     onClick={() => takeCard(c.id)}
@@ -344,59 +360,20 @@ export function PickScreen({
     </section>
   );
 
-  const bestBoots = payload.boots[0];
-  const items = (
-    <section aria-labelledby="pick-items" className="rounded-[var(--radius-card)] border border-[var(--color-border-default)] bg-[var(--color-bg-card)] p-4">
-      <h2 id="pick-items" className="mb-2 text-xs font-bold uppercase tracking-wider text-[var(--color-text-secondary)]">{t("items")}</h2>
-      {bestBoots && (
-        <div className="mb-3 flex items-center gap-3">
-          <Icon src={bestBoots.icons[0]} size={32} />
-          <div className="min-w-0 flex-1">
-            <div className="font-semibold">{bestBoots.names[0]}</div>
-            <div className="text-xs text-[var(--color-text-secondary)]">
-              {t("bootsLine", { win: bestBoots.winRate.toFixed(1), pick: bestBoots.pickRate.toFixed(1) })}
-            </div>
-          </div>
-          <LetterChip letter={bestBoots.letter} thin={bestBoots.outlined} label={t("gradeLabelOwn", { letter: bestBoots.letter })} />
-        </div>
-      )}
-      <h3 className="mb-1 text-xs font-bold uppercase tracking-wider text-[var(--color-text-secondary)]">{t("buildOrderHeading")}</h3>
-      {payload.builds.length === 0 ? (
-        <p className="text-sm text-[var(--color-text-secondary)]">{t("noBuilds")}</p>
-      ) : (
-        <ol className="divide-y divide-[var(--color-border-default)]">
-          {payload.builds.slice(0, 3).map((b) => (
-            <li key={b.id} className="flex gap-3 py-2">
-              <span className="w-5 text-lg font-bold">{b.rank}</span>
-              <div className="min-w-0 flex-1">
-                <div className="flex items-center gap-1" aria-hidden="true">
-                  {b.icons.map((src, i) => (
-                    <span key={i} className="flex items-center gap-1">
-                      {i > 0 && <span className="text-[var(--color-text-muted)]">›</span>}
-                      <Icon src={src} size={24} />
-                    </span>
-                  ))}
-                </div>
-                <div className="mt-1 text-sm">{b.names.join(" › ")}</div>
-                {b.mostBuilt && <span className="mt-1 inline-block rounded border border-[var(--color-border-hover)] px-1 text-[11px]">{t("mostBuilt")}</span>}
-              </div>
-              <div className="shrink-0 text-right text-sm">
-                <div className="font-bold">{t("winShort", { win: b.winRate.toFixed(1) })}</div>
-                <div className="text-xs text-[var(--color-text-secondary)]">{t("pickShort", { pick: b.pickRate.toFixed(1) })}</div>
-              </div>
-            </li>
-          ))}
-        </ol>
-      )}
-      {payload.builds.slice(1, 3).map((b) =>
-        b.closeCallWithAbove ? (
-          <p key={b.id} className="mt-2 rounded-lg border border-[var(--color-border-hover)] p-2 text-sm font-semibold">
-            {t("buildCloseCall", { a: b.rank - 1, b: b.rank })}
-          </p>
-        ) : null,
-      )}
-      <p className="mt-2 text-[11px] leading-snug text-[var(--color-text-muted)]">{t("buildCaveat", { champion })}</p>
-    </section>
+  const items = builds && (
+    <PickItemBuild
+      slug={payload.champion.slug}
+      builds={builds.builds}
+      items={builds.items}
+      source={builds.source}
+      minGames={builds.minGames}
+      held={held.flatMap((id) => {
+        const c = cards.get(id);
+        return c ? [{ id, name: c.name, icon: c.icon, rarity: c.rarity }] : [];
+      })}
+      // members clear their log under "This game"
+      onClearHeld={member ? null : () => setThisGame(null)}
+    />
   );
 
   return (

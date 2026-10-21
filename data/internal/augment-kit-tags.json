@@ -414,8 +414,14 @@
   "ARAM_JeweledGauntlet": {
    "profile": "ad",
    "derived": "ad",
-   "reviewed": true,
-   "textHash": "3f69b6d6cc0e"
+   "reviewed": false,
+   "textHash": "048604071455",
+   "staleReview": {
+    "profile": "ad",
+    "derived": "ad",
+    "reviewed": true,
+    "textHash": "3f69b6d6cc0e"
+   }
   },
   "ARAM_Juiced": {
    "profile": "neutral",
@@ -833,8 +839,14 @@
   "ARAM_Upgrade_Immolate": {
    "profile": "neutral",
    "derived": "neutral",
-   "reviewed": true,
-   "textHash": "673b8bb0d819"
+   "reviewed": false,
+   "textHash": "788b219b6d51",
+   "staleReview": {
+    "profile": "neutral",
+    "derived": "neutral",
+    "reviewed": true,
+    "textHash": "673b8bb0d819"
+   }
   },
   "ARAM_Upgrade_Sheen": {
    "profile": "neutral",
@@ -1034,8 +1046,14 @@
   "EmpyreanPromise": {
    "profile": "neutral",
    "derived": "neutral",
-   "reviewed": true,
-   "textHash": "c7989c135a1c"
+   "reviewed": false,
+   "textHash": "f7d43d44cca8",
+   "staleReview": {
+    "profile": "neutral",
+    "derived": "neutral",
+    "reviewed": true,
+    "textHash": "c7989c135a1c"
+   }
   },
   "EndlessDecimation": {
    "profile": "ad",
@@ -1212,8 +1230,14 @@
   "Overextender": {
    "profile": "neutral",
    "derived": "neutral",
-   "reviewed": true,
-   "textHash": "ac30885b8247"
+   "reviewed": false,
+   "textHash": "0a850a5eaa12",
+   "staleReview": {
+    "profile": "neutral",
+    "derived": "neutral",
+    "reviewed": true,
+    "textHash": "ac30885b8247"
+   }
   },
   "Overkill": {
    "profile": "neutral",

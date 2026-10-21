@@ -1,5 +1,5 @@
 {
-  "scraped_at": "2026-10-21T00:19:04.493822+00:00",
+  "scraped_at": "2026-10-21T15:35:03.904671+00:00",
   "mayhemExclusive": [
     {
       "slug": "atmas-reckoning",
@@ -2729,7 +2729,7 @@
         "ArmorPenetration",
         "AbilityHaste"
       ],
-      "description": "55 Attack Damage 22 Lethality 15 Ability HasteShaped Charge  (0s)Dealing Ability damage to a Champion or Epic Monster deals an additional  true damage.SabotageTaking down a champion within 3 seconds of damaging them grants Sabotage for 90 seconds. While you have Sabotage, your next Attack against an Epic Monster or Turret deals an additional  true damage over 3 seconds.",
+      "description": "55 Attack Damage 18 Lethality 15 Ability HasteShaped Charge  (0s)Dealing Ability damage to a Champion or Epic Monster deals an additional  true damage.SabotageTaking down a champion within 3 seconds of damaging them grants Sabotage for 25000 seconds. While you have Sabotage, your next Attack against an Epic Monster or Turret deals an additional  true damage over 3 seconds.",
       "tier": "legendary",
       "wikiPassives": [],
       "wikiNotes": [],
@@ -5571,7 +5571,7 @@
         "SpellDamage",
         "ManaRegen"
       ],
-      "description": "50 Ability Power 20% Heal and Shield Power 150% Base Mana RegenFirst LightGain 2% Heal and Shield Power and 10 Ability Power per 100% Base Mana Regen.",
+      "description": "50 Ability Power 20% Heal and Shield Power 150% Base Mana RegenFirst LightGain 2% Heal and Shield Power and 15 Ability Power per 100% Base Mana Regen.",
       "tier": "legendary",
       "wikiPassives": [
         {
@@ -6349,7 +6349,7 @@
         "ArmorPenetration",
         "AbilityHaste"
       ],
-      "description": "55 Attack Damage 18 Lethality 10 Ability HasteEminenceWhen a champion that you damaged within 3 seconds dies, gain 12 Attack Damage plus 3 per champion killed for 90 seconds.",
+      "description": "55 Attack Damage 18 Lethality 10 Ability HasteEminenceWhen a champion that you damaged within 3 seconds dies, gain  Attack Damage plus  per champion killed for 90 seconds.",
       "tier": "legendary",
       "wikiPassives": [],
       "wikiNotes": [],
@@ -7549,7 +7549,7 @@
         "Active",
         "NonbootsMovement"
       ],
-      "description": "600 Health 80 Adaptive ForceIgnore the next time you are Immobilized, instead dropping a chemical cannister nearby (s Cooldown). Picking up the cannister reduces the Cooldown by 15 seconds and restores 4% max Health. Enemies stepping on the cannister destroy it.",
+      "description": "600 Health 80 Adaptive ForceIgnore the next time you are Immobilized, instead dropping a chemical cannister nearby (s Cooldown). Picking up the cannister reduces the Cooldown by 15 seconds and restores 20% max Health. Enemies stepping on the cannister destroy it.",
       "wikiPassives": [
         {
           "label": "Unique - Supercharged:",
@@ -7752,7 +7752,7 @@
         "NonbootsMovement",
         "AbilityHaste"
       ],
-      "description": "90 Ability Power 300 Health 25 Ability HasteSoulrend  (0s) per championDamaging a champion with Attacks or Abilities deals an additional  magic damage and grants you 40% Move Speed for 1.5 seconds.Damaging a new champion will extend the duration of the Move Speed bonus.",
+      "description": "90 Ability Power 300 Health 25 Ability HasteSoulrend  (0s) per championDamaging a champion with Attacks or Abilities deals an additional  magic damage and grants you 60% Move Speed for 1 seconds.Damaging a new champion will extend the duration of the Move Speed bonus.",
       "wikiPassives": [
         {
           "label": "Unique - Soulrend:",
@@ -8070,7 +8070,7 @@
         "NonbootsMovement",
         "AbilityHaste"
       ],
-      "description": "65 Adaptive Force 60% Attack Speed 6% Move SpeedBlur On-Hit reduce the remaining cooldowns of your Dash and Blink Abilities by 20% (reduced to 5% for Ultimates).",
+      "description": "65 Adaptive Force 60% Attack Speed 6% Move SpeedBlur On-Hit reduce the remaining cooldowns of your Dash and Blink Abilities by 15% (reduced to 5% for Ultimates).",
       "wikiPassives": [
         {
           "label": "Unique - Blur:",
@@ -8435,7 +8435,7 @@
         "SpellDamage",
         "Tenacity"
       ],
-      "description": "85 Ability Power 400 Health 30% TenacityRelentlessWhen you use an Ability, reset your auto attack timer and gain 90% Attack Speed for your next 2 Attacks.When you Attack, reduce your non-Dash and Blink Abilities Ability Cooldowns by 0.5 seconds.",
+      "description": "85 Ability Power 400 Health 30% TenacityRelentlessWhen you use an Ability, reset your auto attack timer and gain 90% Attack Speed for your next 3 Attacks.When you Attack, reduce your non-Dash and Blink Abilities Ability Cooldowns by 0.3 seconds.",
       "wikiPassives": [
         {
           "label": "Unique - Relentless:",
@@ -11430,7 +11430,7 @@
         "SpellDamage",
         "ManaRegen"
       ],
-      "description": "45 Ability Power 16% Heal and Shield Power 100% Base Mana RegenFirst LightGain 2% Heal and Shield Power and 10 Ability Power per 100% Base Mana Regen.",
+      "description": "45 Ability Power 16% Heal and Shield Power 100% Base Mana RegenFirst LightGain 2% Heal and Shield Power and 15 Ability Power per 100% Base Mana Regen.",
       "tier": "legendary",
       "wikiPassives": [],
       "wikiNotes": [],
@@ -11718,7 +11718,7 @@
         "SpellDamage",
         "ManaRegen"
       ],
-      "description": "45 Ability Power 12% Heal and Shield Power 200% Base Mana RegenFirst LightGain 3% Heal and Shield Power and 10 Ability Power per 100% Base Mana Regen.",
+      "description": "45 Ability Power 12% Heal and Shield Power 200% Base Mana RegenFirst LightGain 3% Heal and Shield Power and 15 Ability Power per 100% Base Mana Regen.",
       "tier": "legendary",
       "wikiPassives": [
         {
@@ -11801,7 +11801,7 @@
         "ArmorPenetration",
         "AbilityHaste"
       ],
-      "description": "50 Attack Damage 18 Lethality 10 Ability HasteEminenceWhen a champion that you have damaged with the last 3 seconds dies, gain 15 Attack Damage for the rest of the round, or until slain. Eminence's Attack Damage is permanently increased by 2 each time this triggers.",
+      "description": "50 Attack Damage 18 Lethality 10 Ability HasteEminenceWhen a champion that you have damaged with the last 3 seconds dies, gain  Attack Damage for the rest of the round, or until slain. Eminence's Attack Damage is permanently increased by  each time this triggers.",
       "tier": "legendary",
       "wikiPassives": [
         {
@@ -13368,7 +13368,7 @@
         "Damage",
         "CriticalStrike"
       ],
-      "description": "45 Armor 15% Critical Strike ChanceImpact: Grants bonus Attack Damage equal to 1.5% of Maximum Health.",
+      "description": "45 Armor 18% Critical Strike ChanceImpact: Grants bonus Attack Damage equal to 2% of Maximum Health.",
       "wikiPassives": [],
       "wikiNotes": [
         "All champions have between 1260-1764 base health at level 13, therefore, this item was cost efficient for every champion in the game by level 13.",
@@ -16822,6 +16822,34 @@
       "name_pl": "Nagolenniki Berserkera"
     },
     {
+      "id": 3008,
+      "name": "Gluttonous Greaves",
+      "cost": 1100,
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3008_gluttonousgreaves.png",
+      "categories": [
+        "LifeSteal",
+        "SpellVamp",
+        "Boots"
+      ],
+      "description": "45 Move Speed 4% OmnivampSlayGain 0.6% Omnivamp on Champion takedown, stacking up to 10 times.",
+      "tier": "boots",
+      "wikiPassives": [],
+      "wikiNotes": [],
+      "recipe": [],
+      "name_zh_TW": "貪婪護脛",
+      "name_zh_CN": "暴食胫甲",
+      "name_ja": "グラトナス ブーツ",
+      "name_ko": "탐욕의 군화",
+      "name_es": "Grebas Glotonas",
+      "name_pt_BR": "Grevas Vorazes",
+      "name_de": "Unersättliche Beinschienen",
+      "name_fr": "Jambières gloutonnes",
+      "name_ru": "Алчные наголенники",
+      "name_vi": "Giày Phàm Ăn",
+      "name_tr": "Açgözlü Çizmeleri",
+      "name_pl": "Nagolenniki Pasibrzucha"
+    },
+    {
       "id": 3020,
       "name": "Sorcerer's Shoes",
       "cost": 1100,
@@ -16930,6 +16958,34 @@
       "name_vi": "Máy Chuyển Pha Hextech",
       "name_tr": "Hextech Alternatörü",
       "name_pl": "Alternator Hextech"
+    },
+    {
+      "id": 3168,
+      "name": "Immortal Path",
+      "cost": 1100,
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3168_immortalcreed.png",
+      "categories": [
+        "LifeSteal",
+        "SpellVamp",
+        "Boots"
+      ],
+      "description": "45 Move Speed 4% OmnivampSlayGain 0.6% Omnivamp on Champion takedown, stacking up to 10 times.Now and ForeverWhile above half Health, deal 4% increased damage. While below half Health, gain 12% increased healing, shielding, and regeneration.",
+      "tier": "boots",
+      "wikiPassives": [],
+      "wikiNotes": [],
+      "recipe": [],
+      "name_zh_TW": "不朽之道",
+      "name_zh_CN": "不朽之路",
+      "name_ja": "不滅の道",
+      "name_ko": "불멸의 길",
+      "name_es": "Camino Inmortal",
+      "name_pt_BR": "Caminho Imortal",
+      "name_de": "Unsterblicher Pfad",
+      "name_fr": "Voie immortelle",
+      "name_ru": "Путь бессмертного",
+      "name_vi": "Giày Bất Tử",
+      "name_tr": "Ebedi Yol",
+      "name_pl": "Nieśmiertelna Ścieżka"
     },
     {
       "id": 3172,
@@ -17314,34 +17370,6 @@
       "name_pl": "Ghostcrawlers"
     },
     {
-      "id": 3008,
-      "name": "Gluttonous Greaves",
-      "cost": 1000,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3008_gluttonousgreaves.png",
-      "categories": [
-        "LifeSteal",
-        "SpellVamp",
-        "Boots"
-      ],
-      "description": "45 Move Speed 4% OmnivampSlayGain 0.6% Omnivamp on Champion takedown, stacking up to 10 times.",
-      "tier": "boots",
-      "wikiPassives": [],
-      "wikiNotes": [],
-      "recipe": [],
-      "name_zh_TW": "貪婪護脛",
-      "name_zh_CN": "暴食胫甲",
-      "name_ja": "グラトナス ブーツ",
-      "name_ko": "탐욕의 군화",
-      "name_es": "Grebas Glotonas",
-      "name_pt_BR": "Grevas Vorazes",
-      "name_de": "Unersättliche Beinschienen",
-      "name_fr": "Jambières gloutonnes",
-      "name_ru": "Алчные наголенники",
-      "name_vi": "Giày Phàm Ăn",
-      "name_tr": "Açgözlü Çizmeleri",
-      "name_pl": "Nagolenniki Pasibrzucha"
-    },
-    {
       "id": 3009,
       "name": "Boots of Swiftness",
       "cost": 1000,
@@ -17419,34 +17447,6 @@
       "name_vi": "Dao Hung Tàn",
       "name_tr": "Dişli Kama",
       "name_pl": "Ząbkowany Sztylet"
-    },
-    {
-      "id": 3168,
-      "name": "Immortal Path",
-      "cost": 1000,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3168_immortalcreed.png",
-      "categories": [
-        "LifeSteal",
-        "SpellVamp",
-        "Boots"
-      ],
-      "description": "45 Move Speed 4% OmnivampSlayGain 0.6% Omnivamp on Champion takedown, stacking up to 10 times.Now and ForeverWhile above half Health, deal 4% increased damage. While below half Health, gain 12% increased healing, shielding, and regeneration.",
-      "tier": "boots",
-      "wikiPassives": [],
-      "wikiNotes": [],
-      "recipe": [],
-      "name_zh_TW": "不朽之道",
-      "name_zh_CN": "不朽之路",
-      "name_ja": "不滅の道",
-      "name_ko": "불멸의 길",
-      "name_es": "Camino Inmortal",
-      "name_pt_BR": "Caminho Imortal",
-      "name_de": "Unsterblicher Pfad",
-      "name_fr": "Voie immortelle",
-      "name_ru": "Путь бессмертного",
-      "name_vi": "Giày Bất Tử",
-      "name_tr": "Ebedi Yol",
-      "name_pl": "Nieśmiertelna Ścieżka"
     },
     {
       "id": 3170,
@@ -21754,51 +21754,6 @@
       "name_vi": "Bình Máu",
       "name_tr": "Can İksiri",
       "name_pl": "Mikstura Zdrowia"
-    },
-    {
-      "id": 550007,
-      "name": "Party Favor",
-      "cost": 10,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/kiwi/kiwi_550007.png",
-      "categories": [
-        "Health",
-        "SpellBlock",
-        "HealthRegen",
-        "Armor",
-        "Damage",
-        "CriticalStrike",
-        "AttackSpeed",
-        "LifeSteal",
-        "SpellDamage",
-        "Mana",
-        "ManaRegen",
-        "Consumable",
-        "Aura",
-        "Vision",
-        "Trinket",
-        "Stealth",
-        "Active",
-        "GoldPer",
-        "CooldownReduction",
-        "Slow",
-        "SpellVamp",
-        "OnHit",
-        "Boots",
-        "NonbootsMovement",
-        "Tenacity",
-        "MagicPenetration",
-        "ArmorPenetration",
-        "Lane",
-        "Jungle",
-        "Bilgewater",
-        "MagicResist",
-        "AbilityHaste"
-      ],
-      "description": "GeneratedTip_Item_550007_ExternalDescription",
-      "wikiPassives": [],
-      "wikiNotes": [],
-      "recipe": [],
-      "tier": null
     }
   ]
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildItemIds, computeChampionBuilds, resolveBuildItems, type FeedBuilds } from "@/lib/champions/champion-builds";
+import { buildItemIds, computeChampionBuilds, fitsForAugments, resolveBuildItems, type FeedBuilds } from "@/lib/champions/champion-builds";
 import type { ItemsFile } from "@/lib/items/catalog";
 
 const r = (games: number, share: number, winRate: number) => ({ games, share, winRate });
@@ -28,6 +28,15 @@ const feed = (): FeedBuilds => ({
     "2": [{ item: "6696", games: 3000, pickRate: 30, winRate: 49 }, { item: "6676", games: 1000, pickRate: 10, winRate: 45 }],
     "1": [{ item: "126697", games: 5000, pickRate: 50, winRate: 48 }],
     x: [{ item: "1", games: 1, pickRate: 1, winRate: 1 }],
+  },
+  itemFits: {
+    ARAM_A: [
+      { item: "3031", ...r(5000, 19, 54), lift: 4 },
+      { item: "3036", ...r(600, 5, 59.6), lift: 7.8 },
+      { item: "6333", ...r(200, 2, 70), lift: 9 },
+      { item: "3814", ...r(900, 6, 51), lift: null },
+    ],
+    ARAM_B: [{ item: "3142", ...r(300, 3, 60), lift: 1 }],
   },
 });
 
@@ -66,6 +75,16 @@ describe("computeChampionBuilds", () => {
   it("is null when the provider publishes no builds", () => {
     expect(computeChampionBuilds(undefined, 400)).toBeNull();
     expect(computeChampionBuilds({ families: [], slots: {} }, 400)).toBeNull();
+  });
+
+  it("lists the items bought with each augment only while augment statistics are on", () => {
+    expect(computeChampionBuilds(feed(), 400)!.fits).toEqual({});
+    const b = computeChampionBuilds(feed(), 400, { augmentStats: true })!;
+    // best win rate first among rows with enough games, thin rows after; a row without a lift is dropped
+    expect(b.fits.ARAM_A.map((x) => [x.item, x.wr, x.lift])).toEqual([["3036", 59.6, 7.8], ["3031", 54, 4], ["6333", 70, 9]]);
+    // for the augments held, in the order taken: only rows with enough games, at most `perAugment`
+    expect(fitsForAugments(b, ["ARAM_B", "ARAM_A", "ARAM_NONE"], 400, 1)).toEqual([{ augment: "ARAM_A", rows: [b.fits.ARAM_A[0]] }]);
+    expect(buildItemIds(b)).toContain("6333");
   });
 
   it("names every item once, leaving out 'no boots'", () => {

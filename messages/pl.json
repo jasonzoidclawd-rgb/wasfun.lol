@@ -1270,12 +1270,6 @@
     "legendThin": "Obrysowane: mało danych albo litera zależna od niepotwierdzonej jednostki w danych źródła",
     "legendSource": "Litery i współczynniki zwycięstw dotyczą wszystkich bohaterów: źródło danych publikuje wyniki ulepszeń dla wszystkich bohaterów łącznie, a nie dla każdego z osobna. „Widziane” to wskaźnik pojawiania się podawany przez źródło dla bohatera {champion}, jeśli go podaje (źródło go nie definiuje, więc to nie jest współczynnik wyborów); podaje go tylko dla kilku ulepszeń na bohatera, więc pozostałe są oznaczone jako niewymienione.",
     "items": "Przedmioty",
-    "bootsLine": "wygrane {win}% · wybory {pick}%",
-    "buildOrderHeading": "Kolejność budowania · najwyższy współczynnik zwycięstw najpierw",
-    "mostBuilt": "Najczęściej budowane",
-    "buildCloseCall": "Wyrównane: #{a} i #{b} są zbyt blisko, by je rozdzielić.",
-    "buildCaveat": "Ścieżki budowane w co najmniej 1% gier. Współczynnik zwycięstw liczy tylko gry, w których ścieżkę ukończono, więc porównuj ścieżki ze sobą, a nie z ogólnym współczynnikiem zwycięstw bohatera {champion}.",
-    "noBuilds": "Żadna kolejność budowania nie jest jeszcze na tyle częsta, by ją uszeregować.",
     "noAds": "Bez reklam i zachęt do zakupu na tym ekranie, dla wszystkich.",
     "unavailable": "Oceny są w tej chwili niedostępne.",
     "gradeLabel": "Ocena {letter}, u wszystkich bohaterów",
@@ -1284,9 +1278,6 @@
     "howWeRank": "Jak oceniamy",
     "openPick": "Otwórz ekran Wybór dla: {champion}",
     "offlineReady": "Zapisano do użytku offline",
-    "gradeLabelOwn": "Ocena {letter}",
-    "winShort": "wygrane {win}%",
-    "pickShort": "wybory {pick}%",
     "staleWarning": "starsze niż dwa dni",
     "mixedRarities": "Te karty mają różne rzadkości. Każda rzadkość jest oceniana na tle własnej stawki, więc nie da się wskazać jednego wyboru: porównaj litery.",
     "cardLineUnlisted": "wygrane {win}% u wszystkich bohaterów · niewymienione dla: {champion}",
@@ -1783,7 +1774,13 @@
       "utility": "Użyteczność",
       "hybrid": "Hybryda"
     },
-    "mostBuilt": "Najczęściej budowane"
+    "mostBuilt": "Najczęściej budowane",
+    "pickFoot": "Według współczynnika zwycięstw wśród rdzeni z {min}+ grami; zielona lub czerwona liczba porównuje rdzeń z jego rodziną buildów.",
+    "allBuilds": "Wszystkie buildy w zakładce Plan",
+    "fitsTitle": "Przedmioty do twoich ulepszeń",
+    "fitsHint": "Stuknij „Wziąłem to” przy wybranym ulepszeniu, a tu pojawią się przedmioty, z którymi ten bohater z nim najczęściej wygrywał.",
+    "fitsNone": "Żaden przedmiot nie ma jeszcze {min}+ gier z twoimi ulepszeniami.",
+    "fitsLift": "Wzrost wg ARAMKit dla tego przedmiotu z tym ulepszeniem, w punktach"
   },
   "loadout": {
     "title": "Ustawienia: {champion}",
