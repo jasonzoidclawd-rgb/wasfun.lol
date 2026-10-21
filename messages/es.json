@@ -1781,5 +1781,16 @@
       "hybrid": "Híbrido"
     },
     "mostBuilt": "Más construido"
+  },
+  "loadout": {
+    "title": "Configuración de {champion}",
+    "meta": "Partidas de {champion} · {source}",
+    "spells": "Hechizos de invocador",
+    "skills": "Orden de mejora de habilidades",
+    "pairs": "Mejores pares de aumentos",
+    "mostPlayed": "Más jugado",
+    "vsGroup": "Puntos por encima o por debajo de las filas listadas junto a ella",
+    "headPr": "% vic. · vs lista · % sel.",
+    "footnote": "Tasa de victorias de las partidas de {champion} con ese par de hechizos, orden de habilidades o par de aumentos, de {source}. El número verde o rojo compara una fila con las demás de su lista, nunca con la tasa de victorias general de {champion}, porque una partida con los dos aumentos de un par duró lo suficiente para llegar al segundo. Las filas se ordenan por tasa de victorias entre las que tienen {min} partidas o más; las que tienen menos van después, atenuadas. % sel. es la tasa de selección de {source}."
   }
 }

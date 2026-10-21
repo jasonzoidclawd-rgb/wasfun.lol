@@ -1781,5 +1781,16 @@
       "hybrid": "Hibrit"
     },
     "mostBuilt": "En çok yapılan"
+  },
+  "loadout": {
+    "title": "{champion} kurulumu",
+    "meta": "{champion} maçları · {source}",
+    "spells": "Sihirdar büyüleri",
+    "skills": "Yetenek geliştirme sırası",
+    "pairs": "En iyi güçlendirme ikilileri",
+    "mostPlayed": "En çok oynanan",
+    "vsGroup": "Birlikte listelenen satırların üstünde veya altında kalan puan",
+    "headPr": "KO · listeye göre · SO",
+    "footnote": "O büyü ikilisi, yetenek sırası veya güçlendirme ikilisiyle oynanan {champion} maçlarının kazanma oranı, kaynak: {source}. Yeşil veya kırmızı sayı bir satırı kendi listesindeki diğer satırlarla karşılaştırır, asla {champion} şampiyonunun genel kazanma oranıyla değil; çünkü bir ikilinin iki güçlendirmesini de alan maç, ikincisine ulaşacak kadar uzun sürmüştür. Satırlar {min} veya daha fazla maçı olanlar arasında kazanma oranına göre sıralanır; daha az maçı olanlar soluk olarak arkadan gelir. SO, {source} kaynağının seçilme oranıdır."
   }
 }

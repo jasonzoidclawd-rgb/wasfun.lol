@@ -74,8 +74,17 @@ def champion_detail(cid: str, i: int) -> dict:
                                    "winRate": round(0.42 + (s + j) % 8 / 100, 4)})
     stats = {"sampleCount": 40_000 + i, "winRate": 0.5, "pickRate": 0.05, "kda": 2.8, "damageToChampions": 42934,
              "damageShare": 0.2096, "gameDuration": 1044, "aFieldWeDoNotKnow": 7}
-    return {"champion": {"id": int(cid), "rank": i + 1, "tier": "A", "stats": stats}, "summoners": [], "skills": [],
-            "augments": {"all": rows, "stages": stages}, "augmentCombinations": [],
+    # the real layout (Nocturne 16.20, read 2026-10-17): spell pairs by Riot key, "Q>W>E" max orders,
+    # augment pairs by roster id; numbers differ per champion
+    summoners = [{"rank": 1, "spells": [{"id": 4}, {"id": 32}], **_r(23_000 + i, 0.96, 0.4814)},
+                 {"rank": 2, "spells": [{"id": 32}, {"id": 6}], **_r(600, 0.02, 0.47)}]
+    skills = [{"rank": 2, "order": "Q>E>W", **_r(2000, 0.1, 0.49)},
+              {"rank": 1, "order": "Q>W>E", **_r(8000 + i, 0.36, 0.4977)}]
+    pairs = [{"rank": 1, "augmentIds": [int(picked[0]), int(picked[1])], **_r(1371 + i, 0.0015, 0.6543)},
+             {"rank": 2, "augmentIds": [int(picked[2]), 999999], **_r(900, 0.001, 0.6)},
+             {"rank": 3, "augmentIds": [int(picked[3]), 3170], **_r(800, 0.001, 0.6)}]
+    return {"champion": {"id": int(cid), "rank": i + 1, "tier": "A", "stats": stats}, "summoners": summoners,
+            "skills": skills, "augments": {"all": rows, "stages": stages}, "augmentCombinations": pairs,
             "items": item_slots(i), "builds": item_builds(i)}
 
 
@@ -282,6 +291,33 @@ class Normalize(unittest.TestCase):
         self.assertEqual((report["buildsMissing"], report["buildsNotRecognised"]), ([], []))
         self.assertNotEqual(batch.champions[0].builds, batch.champions[1].builds)
 
+    def test_summoners_skill_orders_and_augment_pairs_ride_along(self):
+        batch, report = self.batch()
+        champ = batch.champions[0]
+        loadout = champ.loadout
+        self.assertEqual(loadout["summoners"][0], {"spells": ["4", "32"], "games": 23_000, "pickRate": 96.0, "winRate": 48.14})
+        self.assertEqual([s["order"] for s in loadout["skills"]], [["Q", "W", "E"], ["Q", "E", "W"]])  # most games first
+        # pairs name our augmentNameIds; an unknown augment or a Headliner upgrade drops its pair
+        self.assertEqual(len(loadout["augmentPairs"]), 1)
+        pair = loadout["augmentPairs"][0]
+        self.assertEqual(pair["augments"], [CATALOG[AUGMENTS[0]]["augmentId"], CATALOG[AUGMENTS[1]]["augmentId"]])
+        self.assertEqual((pair["games"], pair["winRate"]), (1371, 65.43))
+        cid = champ.source_champion_id
+        self.assertIn([cid, [AUGMENTS[2], "999999"]], report["augmentPairsNotInCatalog"])
+        self.assertIn([cid, [AUGMENTS[3], "3170"]], report["augmentPairsNotInCatalog"])
+        self.assertEqual(report["loadoutNotRecognised"], [])
+        self.assertNotEqual(batch.champions[0].loadout, batch.champions[1].loadout)
+
+    def test_an_unreadable_loadout_section_is_reported_and_only_it_is_left_out(self):
+        def break_one(glob, index, details):
+            details[next(iter(details))]["all"]["skills"][0]["order"] = "Q then W"
+        batch, report = self.batch(break_one)
+        broken = batch.champions[0]
+        self.assertNotIn("skills", broken.loadout)
+        self.assertIn("summoners", broken.loadout)
+        self.assertEqual(report["loadoutNotRecognised"][0][0], broken.source_champion_id)
+        self.assertTrue(all("skills" in c.loadout for c in batch.champions[1:]))
+
     def test_unreadable_builds_are_reported_and_left_out(self):
         def break_one(glob, index, details):
             cid = next(iter(details))
@@ -419,6 +455,10 @@ class Lane(unittest.TestCase):
         self.assertIn("sourceRank", champ)
         self.assertEqual(champ["builds"]["families"][0]["cores"][0]["routes"][0]["boots"][1]["item"], "0")
         self.assertIn("champions.*.builds", build["fieldProvenance"])
+        self.assertEqual(champ["summoners"][0]["spells"], ["4", "32"])
+        self.assertEqual(champ["skills"][0]["order"], ["Q", "W", "E"])
+        self.assertEqual(len(champ["augmentPairs"]), 1)
+        self.assertTrue({"champions.*.summoners", "champions.*.skills", "champions.*.augmentPairs"} <= set(build["fieldProvenance"]))
         # the builds also fill the Pick screen's item sections, from ARAMKit's own numbers
         self.assertNotIn("itemIdsNotInCatalog", build)
         self.assertIn("aramkit_item_sections", build["fieldProvenance"]["champions.*.items"])
