@@ -1,6 +1,8 @@
 import { useEffect, useMemo } from "react";
 import { invoke } from "@tauri-apps/api/core";
-import { TIER_CLASS, cardTier } from "../model/presentation";
+import { cardTier } from "../model/presentation";
+import { rerollOdds, type AugmentRate } from "../model/reroll";
+import { Badge } from "./Badge";
 import { knownAugmentNames, makeChampionResolver } from "./engine";
 import {
   useCommandOnce,
@@ -95,6 +97,9 @@ export default function Overlay() {
   }, [trayText]);
 
   const positions = useMemo(() => badgePositions(viewport), [viewport]);
+  // The champion's own win and pick rates; their source waits on the owner's call.
+  const rates: Record<string, AugmentRate> | null = null;
+  const visibleSlugs = scan.cards.map((card) => card.augment.slug);
 
   return (
     <div className="overlay-root">
@@ -105,18 +110,16 @@ export default function Overlay() {
           const position = positions[card.regionIndex];
           const tier = cardTier(data?.tiers ?? null, championSlug, card.augment.slug);
           if (!position || !tier) return null;
+          const rate = rates?.[card.augment.slug] ?? null;
+          const reroll = rates ? rerollOdds(card.augment.slug, visibleSlugs, rates) : null;
           return (
-            <div
-              className={`badge ${TIER_CLASS[tier]}`}
+            <Badge
               key={card.augment.slug}
-              style={{ left: position.left, top: position.top }}
-            >
-              <span className="ring" aria-hidden="true" />
-              <span className="face">
-                <span className="badge-tier">{tier}</span>
-              </span>
-              {(tier === "S+" || tier === "S") && <span className="sheen" aria-hidden="true" />}
-            </div>
+              tier={tier}
+              rate={rate}
+              reroll={reroll}
+              position={position}
+            />
           );
         })}
 
