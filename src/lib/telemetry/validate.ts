@@ -76,7 +76,8 @@ function parseParticipant(raw: unknown): SafeMatchExport["participants"][number]
 function parseContributorRounds(raw: unknown): SafeMatchExport["contributorRounds"] | null {
   if (raw === undefined) return undefined;
   if (!Array.isArray(raw)) return null;
-  // A real Mayhem game has at most 4 rounds; cap length to prevent a single
+  // A real Mayhem game has at most 5 picks (4 rounds plus the 26.21 K/DA
+  // Headliner extra augment); cap length to prevent a single
   // upload inflating BqRoundRow output (amplification/DoS surface).
   if (raw.length > 8) return null;
   const rounds: NonNullable<SafeMatchExport["contributorRounds"]> = [];
@@ -84,7 +85,7 @@ function parseContributorRounds(raw: unknown): SafeMatchExport["contributorRound
     if (!entry || typeof entry !== "object") return null;
     const r = entry as Record<string, unknown>;
     if (
-      ![1, 2, 3, 4].includes(r.round as number) ||
+      ![1, 2, 3, 4, 5].includes(r.round as number) ||
       !isStringArray(r.offeredAugmentSlugs) ||
       (r.selectedAugmentSlug !== undefined && typeof r.selectedAugmentSlug !== "string") ||
       !finiteInt(r.ocrConfidence)
@@ -92,7 +93,7 @@ function parseContributorRounds(raw: unknown): SafeMatchExport["contributorRound
       return null;
     }
     rounds.push({
-      round: r.round as 1 | 2 | 3 | 4,
+      round: r.round as 1 | 2 | 3 | 4 | 5,
       offeredAugmentSlugs: r.offeredAugmentSlugs,
       ...(typeof r.selectedAugmentSlug === "string"
         ? { selectedAugmentSlug: r.selectedAugmentSlug }

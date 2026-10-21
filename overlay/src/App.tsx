@@ -29,6 +29,7 @@ import type {
   ComboTier,
 } from "./scoring";
 import type {
+  AugmentRound,
   DecisionMode,
   DecisionResult,
 } from "./contracts/decision";
@@ -44,6 +45,7 @@ import {
 import { CoachPanel } from "./components/CoachPanel";
 import { GRADE_TOKENS, runLocalInference } from "./model/inference";
 import { confirmPickedAugment, localizedGrade } from "./model/presentation";
+import { augmentRoundFor, EXTRA_AUGMENT_ROUND } from "./model/augmentRound";
 import {
   canRunOcr,
   createOcrAvailability,
@@ -164,6 +166,7 @@ function App() {
   const [playerData, setPlayerData] = useState<LivePlayerData | null>(null);
   const [championSlug, setChampionSlug] = useState<string | null>(null);
   const [pickedAugments, setPickedAugments] = useState<string[]>([]);
+  const [extraPickSlug, setExtraPickSlug] = useState<string | null>(null);
   const [matchedCards, setMatchedCards] = useState<MatchedCard[]>([]);
   const [, setOcrActive] = useState(false);
   const phaseRef = useRef<Phase>("idle");
@@ -539,17 +542,16 @@ function App() {
     );
   }, [overlayData]);
 
-  // Current round
-  const currentRound = (() => {
-    if (!playerData) return null;
-    const level = playerData.level;
-    for (let i = AUGMENT_LEVELS.length - 1; i >= 0; i--) {
-      if (level >= AUGMENT_LEVELS[i]) {
-        return { round: i + 1, level: AUGMENT_LEVELS[i] };
-      }
-    }
-    return null;
-  })();
+  // Current round (5 = the 26.21 K/DA Headliner extra augment)
+  const currentRound = playerData
+    ? augmentRoundFor({
+        level: playerData.level,
+        levels: AUGMENT_LEVELS,
+        pickedAugments,
+        extraPickSlug,
+        offeredSlugs: matchedCards.map((card) => card.augment.slug),
+      })
+    : null;
 
   const decisionResult = useMemo((): DecisionResult | null => {
     if (
@@ -565,7 +567,7 @@ function App() {
     return runLocalInference(
       {
         championSlug: decisionData.champion.slug,
-        round: currentRound.round as 1 | 2 | 3 | 4,
+        round: currentRound.round as AugmentRound,
         screenRarity,
         mode,
         ownedAugmentSlugs: pickedAugments,
@@ -607,6 +609,7 @@ function App() {
     setChampionSlug(null);
     lastAugmentLevelRef.current = 0;
     setPickedAugments([]);
+    setExtraPickSlug(null);
     setMatchedCards([]);
     lastGameTimeRef.current = null;
     lastRecordedRoundRef.current = "";
@@ -652,10 +655,14 @@ function App() {
         isCompleteThreeCardOffer(matched) &&
         playerData
       ) {
-        const round = AUGMENT_LEVELS.reduce(
-          (current, level, index) => (playerData.level >= level ? index + 1 : current),
-          0,
-        );
+        const round =
+          augmentRoundFor({
+            level: playerData.level,
+            levels: AUGMENT_LEVELS,
+            pickedAugments,
+            extraPickSlug,
+            offeredSlugs: matched.map((card) => card.augment.slug),
+          })?.round ?? 0;
         const offeredAugmentSlugs = matched
           .map((card) => card.augment.slug)
           .sort();
@@ -682,7 +689,16 @@ function App() {
         setMatchedCards([]);
       }
     }
-  }, [collectorCaptureEnabled, nameLookup, ocrKnownNames, playerData, stopOcr, updatePhase]);
+  }, [
+    collectorCaptureEnabled,
+    extraPickSlug,
+    nameLookup,
+    ocrKnownNames,
+    pickedAugments,
+    playerData,
+    stopOcr,
+    updatePhase,
+  ]);
 
   useEffect(() => {
     runOcrRef.current = runOcr;
@@ -762,6 +778,7 @@ function App() {
           ocrSelectionCompletedRef.current = true;
           lastAugmentLevelRef.current = 0;
           setPickedAugments([]);
+          setExtraPickSlug(null);
           setMatchedCards([]);
           lastRecordedRoundRef.current = "";
           stopOcr();
@@ -774,6 +791,7 @@ function App() {
           setChampionSlug(slug);
           lastAugmentLevelRef.current = 0;
           setPickedAugments([]);
+          setExtraPickSlug(null);
           stopOcr();
         }
 
@@ -867,6 +885,9 @@ function App() {
         confirmPickedAugment(current, offered, regionIndex),
       );
       const selectedAugmentSlug = offered[regionIndex];
+      if (selectedAugmentSlug && currentRound?.round === EXTRA_AUGMENT_ROUND) {
+        setExtraPickSlug(selectedAugmentSlug);
+      }
       if (selectedAugmentSlug && currentRound) {
         void invoke("confirm_contributor_round_selection", {
           round: currentRound.round,

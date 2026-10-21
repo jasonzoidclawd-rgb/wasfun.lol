@@ -83,18 +83,20 @@ export function scoreToTier(score: number): "S" | "A" | "B" | "C" {
  * Round weight — HYPOTHESIS (plan §3): later rounds lock in less-correctable
  * picks. Validate against live 26.12 win rates before trusting the values.
  */
-export const ROUND_WEIGHT: Record<1 | 2 | 3 | 4, number> = {
+export const ROUND_WEIGHT: Record<1 | 2 | 3 | 4 | 5, number> = {
   1: 1.0,
   2: 1.0,
   3: 1.1,
   4: 1.2,
+  // 26.21 K/DA extra augment: no fixed timing, so no lock-in weight.
+  5: 1.0,
 };
 
 /** EV annotation = score × draw probability × round weight. */
 export function expectedValue(
   score: number,
   probability: number,
-  round: 1 | 2 | 3 | 4,
+  round: 1 | 2 | 3 | 4 | 5,
 ): number {
   return score * probability * (ROUND_WEIGHT[round] ?? 1);
 }
