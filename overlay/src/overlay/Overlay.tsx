@@ -3,7 +3,7 @@ import { invoke } from "@tauri-apps/api/core";
 import type { DecisionResult } from "../contracts/decision";
 import { DEFAULT_MODEL_CONFIG } from "../decision/model-config";
 import { runLocalInference } from "../model/inference";
-import { GRADE_TIERS, localizedHardWarning, localizedNoData } from "../model/presentation";
+import { GRADE_TIERS, cardBadge, localizedHardWarning, localizedNoData } from "../model/presentation";
 import { knownAugmentNames, makeChampionResolver } from "./engine";
 import {
   useCommandOnce,
@@ -134,6 +134,8 @@ export default function Overlay() {
             (entry) => entry.augmentSlug === card.augment.slug,
           );
           if (!position || !candidate) return null;
+          const badge = cardBadge(candidate.warnings);
+          if (badge === "hidden") return null;
           const grade = GRADE_TIERS[candidate.grade];
           return (
             <div
@@ -145,7 +147,7 @@ export default function Overlay() {
               <span className="badge-grade" style={{ color: grade.color }}>
                 {grade.tier}
               </span>
-              {candidate.warnings.includes("hard-incompatible") && (
+              {badge === "kit-warning" && (
                 <strong className="badge-warning">{localizedHardWarning(navigator.language)}</strong>
               )}
             </div>

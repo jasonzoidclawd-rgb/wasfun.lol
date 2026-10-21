@@ -45,6 +45,21 @@ function supportedLocale(locale: string): SupportedLocale {
   return "en";
 }
 
+/** Pool rules about the champion's kit: a card that breaks one is offered but fits poorly. */
+const KIT_EXCLUSIONS = new Set(["hard-exclusion", "ability-ineligible", "resource-mismatch", "tag-mismatch"]);
+
+/**
+ * What a graded card's badge shows. The game only offers cards in the
+ * champion's pool, so a card our pool rules reject for anything but its kit
+ * (another rarity than the screen, not in the live catalog) was most likely
+ * misread: it gets no badge rather than a false C.
+ */
+export function cardBadge(warnings: ReadonlyArray<string>): "grade" | "kit-warning" | "hidden" {
+  if (!warnings.includes("hard-incompatible")) return "grade";
+  const reason = warnings.find((warning) => warning.startsWith("excluded:"))?.slice("excluded:".length);
+  return reason && KIT_EXCLUSIONS.has(reason) ? "kit-warning" : "hidden";
+}
+
 export function localizedHardWarning(locale: string): string {
   return HARD_WARNING_LABELS[supportedLocale(locale)];
 }
