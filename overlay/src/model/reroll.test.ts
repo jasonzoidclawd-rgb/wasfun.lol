@@ -9,28 +9,47 @@ const rates: Record<string, AugmentRate> = {
   mid: silver(54),
   high: silver(60),
   top: silver(62),
+  untiered: silver(65),
   gold: { wr: 90, pr: 5, rarity: "gold" },
+};
+const tiers: Record<string, number> = {
+  shown: 3,
+  "also-shown": 1,
+  low: 4,
+  mid: 3,
+  high: 2,
+  top: 1,
+  gold: 1,
 };
 
 describe("rerollOdds", () => {
-  it("compares the card with the same-rarity augments not on screen", () => {
-    // Pool: low 50, mid 54, high 60, top 62 (also-shown and gold left out).
-    expect(rerollOdds("shown", ["shown", "also-shown", "other"], rates)).toEqual({
-      better: 0.5,
-      change: 1.5,
+  it("counts the same-rarity augments off screen with a better tier", () => {
+    // Pool: low B, mid A, high S, top S+ (also-shown, untiered and gold left out).
+    expect(rerollOdds("shown", ["shown", "also-shown", "other"], rates, tiers)).toEqual({
+      up: 0.5,
       poolSize: 4,
     });
   });
 
-  it("says a reroll of the best card is a likely loss", () => {
-    const odds = rerollOdds("top", ["top", "also-shown"], rates);
-    expect(odds?.better).toBe(0);
-    expect(odds?.change).toBeLessThan(0);
+  it("goes by the tier, not the win rate", () => {
+    // mid (A, 54%) is below shown's 55% but the same tier: not an upgrade.
+    const odds = rerollOdds("mid", ["mid"], rates, tiers);
+    expect(odds).toEqual({ up: 0.6, poolSize: 5 });
   });
 
-  it("has nothing to say without the card's own rate or any replacement", () => {
-    expect(rerollOdds("unknown", [], rates)).toBeNull();
-    expect(rerollOdds("gold", [], rates)).toBeNull();
+  it("gives an S+ card no chance of a better one", () => {
+    expect(rerollOdds("top", ["top", "also-shown"], rates, tiers)?.up).toBe(0);
+  });
+
+  it("leaves out augments no longer offered", () => {
+    const live = new Set(["shown", "low", "mid"]);
+    expect(rerollOdds("shown", ["shown"], rates, tiers, live)).toEqual({ up: 0, poolSize: 2 });
+  });
+
+  it("has nothing to say without the card's rate and tier or any replacement", () => {
+    expect(rerollOdds("unknown", [], rates, tiers)).toBeNull();
+    expect(rerollOdds("untiered", [], rates, tiers)).toBeNull();
+    expect(rerollOdds("gold", [], rates, tiers)).toBeNull();
   });
 });
 

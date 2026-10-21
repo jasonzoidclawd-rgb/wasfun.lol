@@ -175,7 +175,7 @@ html, body, #root {
   color: #9ca3af;
 }
 
-/* Win rate, pick rate and the reroll estimate, beside the frame. */
+/* Win rate and the reroll estimate, beside the frame. */
 .badge-stats {
   display: flex;
   flex-direction: column;
@@ -208,12 +208,6 @@ html, body, #root {
 }
 .badge-stats .reroll {
   font-size: 15px;
-}
-.badge-stats .up {
-  color: #4ade80;
-}
-.badge-stats .down {
-  color: #fb7185;
 }
 
 @keyframes badge-spin {

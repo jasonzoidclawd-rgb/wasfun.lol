@@ -111,6 +111,13 @@ export default function Overlay() {
 
   const positions = useMemo(() => badgePositions(viewport), [viewport]);
   const rates = fetched?.augments ?? null;
+  // The tiers the badges show, for the reroll estimate too.
+  const championTiers =
+    fetched?.tiers ?? (championSlug ? data?.tiers?.champions[championSlug] : null) ?? null;
+  const liveSlugs = useMemo(
+    () => new Set((fetched?.live ?? []).map((augment) => augment.slug)),
+    [fetched],
+  );
   const visibleSlugs = scan.cards.map((card) => card.augment.slug);
   // Grades exist for this champion at all (not off, not loading), so a card
   // without one is a card without data yet, and says so.
@@ -132,7 +139,10 @@ export default function Overlay() {
             : cardTier(data?.tiers ?? null, championSlug, card.augment.slug);
           if (!position || (!tier && !graded)) return null;
           const rate = rates?.[card.augment.slug] ?? null;
-          const reroll = rates ? rerollOdds(card.augment.slug, visibleSlugs, rates) : null;
+          const reroll =
+            rates && championTiers
+              ? rerollOdds(card.augment.slug, visibleSlugs, rates, championTiers, liveSlugs)
+              : null;
           return (
             <Badge
               key={card.augment.slug}

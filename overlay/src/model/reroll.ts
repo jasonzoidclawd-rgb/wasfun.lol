@@ -1,10 +1,13 @@
 /**
- * What rerolling one card is worth, from the champion's own win rates.
+ * What rerolling one card is worth, in ARAMKit's tiers for the champion.
  *
  * A reroll replaces that card with another augment of the same rarity that is
  * not already on screen (GAME_MECHANICS.md §3). Which augment comes up is not
- * published, so every augment of that rarity the champion has a rate for counts
- * as equally likely: an estimate, not the game's real odds.
+ * published, so every candidate counts as equally likely: an estimate, not the
+ * game's real odds. The candidates are the champion's rated augments (400+
+ * games): the list a champion has rows for is the pool tailored to it, and an
+ * augment it has no rows for is one it is barely ever offered. An augment with
+ * no tier yet (new this patch) is left out rather than guessed.
  */
 
 export interface AugmentRate {
@@ -16,30 +19,40 @@ export interface AugmentRate {
 }
 
 export interface RerollOdds {
-  /** Share of possible replacements with a higher win rate, 0 to 1. */
-  better: number;
-  /** Average replacement win rate minus this card's, points. */
-  change: number;
+  /** Share of possible replacements with a better tier than this card, 0 to 1. */
+  up: number;
   /** Augments the reroll could bring. */
   poolSize: number;
 }
 
+/**
+ * `tiers`: ARAMKit tier per augment (1 = S+ … 5 = C). `live`: the slugs offered
+ * this patch; empty when unknown, and then nothing is left out for it.
+ */
 export function rerollOdds(
   slug: string,
   visibleSlugs: ReadonlyArray<string>,
   rates: Readonly<Record<string, AugmentRate>>,
+  tiers: Readonly<Record<string, number>>,
+  live: ReadonlySet<string> = new Set(),
 ): RerollOdds | null {
   const card = rates[slug];
-  if (!card) return null;
+  const cardTier = tiers[slug];
+  if (!card || cardTier === undefined) return null;
   const shown = new Set(visibleSlugs);
   shown.add(slug);
   const pool = Object.entries(rates)
-    .filter(([other, rate]) => rate.rarity === card.rarity && !shown.has(other))
-    .map(([, rate]) => rate.wr);
+    .filter(
+      ([other, rate]) =>
+        rate.rarity === card.rarity &&
+        !shown.has(other) &&
+        tiers[other] !== undefined &&
+        (live.size === 0 || live.has(other)),
+    )
+    .map(([other]) => tiers[other]);
   if (pool.length === 0) return null;
-  const better = pool.filter((wr) => wr > card.wr).length / pool.length;
-  const mean = pool.reduce((sum, wr) => sum + wr, 0) / pool.length;
-  return { better, change: Math.round((mean - card.wr) * 10) / 10, poolSize: pool.length };
+  const up = pool.filter((tier) => tier < cardTier).length / pool.length;
+  return { up, poolSize: pool.length };
 }
 
 /** An augment offered this patch, with its names in the overlay's languages. */

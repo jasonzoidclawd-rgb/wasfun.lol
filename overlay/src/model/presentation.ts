@@ -107,13 +107,13 @@ export function confirmPickedAugment(
 
 type BadgeLocale = "en" | "zh-TW" | "zh-CN" | "ja" | "ko";
 
-/** Before the share of rerolls that bring a higher win rate. */
+/** Before the share of rerolls that bring a better tier. */
 const REROLL_LABELS: Record<BadgeLocale, string> = {
-  en: "Reroll better",
-  "zh-TW": "重骰更好",
-  "zh-CN": "重掷更好",
-  ja: "リロール改善",
-  ko: "리롤 개선",
+  en: "Reroll up-tier",
+  "zh-TW": "重骰升階",
+  "zh-CN": "重掷升阶",
+  ja: "リロール昇格",
+  ko: "리롤 등급 상승",
 };
 
 function badgeLocale(locale: string): BadgeLocale {
@@ -148,9 +148,3 @@ export function localizedPending(locale: string): { word: string; note: string }
 
 /** 54.25 → "54.3%". */
 export const formatRate = (value: number) => `${value.toFixed(1)}%`;
-
-/** A points change with its sign: 1.5 → "+1.5", -1.2 → "−1.2", 0 → "±0". */
-export function formatChange(value: number): string {
-  if (value === 0) return "±0";
-  return value > 0 ? `+${value.toFixed(1)}` : `−${Math.abs(value).toFixed(1)}`;
-}
