@@ -1,7 +1,6 @@
 import { useEffect, useMemo } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { cardTier, tierLetter } from "../model/presentation";
-import { rerollOdds } from "../model/reroll";
 import { Badge } from "./Badge";
 import { knownAugmentNames, makeChampionResolver, withLiveAugments } from "./engine";
 import {
@@ -118,14 +117,6 @@ export default function Overlay() {
 
   const positions = useMemo(() => badgePositions(viewport), [viewport]);
   const rates = fetched?.augments ?? null;
-  // The tiers the badges show, for the reroll estimate too.
-  const championTiers =
-    fetched?.tiers ?? (championSlug ? data?.tiers?.champions[championSlug] : null) ?? null;
-  const liveSlugs = useMemo(
-    () => new Set((fetched?.live ?? []).map((augment) => augment.slug)),
-    [fetched],
-  );
-  const visibleSlugs = scan.cards.map((card) => card.augment.slug);
   // Grades exist for this champion at all (not off, not loading), so a card
   // without one is a card without data yet, and says so.
   const graded = Boolean(
@@ -146,16 +137,14 @@ export default function Overlay() {
             : cardTier(data?.tiers ?? null, championSlug, card.augment.slug);
           if (!position || (!tier && !graded)) return null;
           const rate = rates?.[card.augment.slug] ?? null;
-          const reroll =
-            rates && championTiers
-              ? rerollOdds(card.augment.slug, visibleSlugs, rates, championTiers, liveSlugs)
-              : null;
           return (
             <Badge
               key={card.augment.slug}
               tier={tier}
               rate={rate}
-              reroll={reroll}
+              // The reroll line is off until ARAMKit publishes 26.21 and the
+              // new augments are in the pool (Fable review, Oct 21).
+              reroll={null}
               pick={pick}
               position={position}
             />
