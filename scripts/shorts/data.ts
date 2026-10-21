@@ -4,6 +4,7 @@ import path from "node:path";
 import type { AugmentRowLike } from "./facts";
 import type { ExplainerLabels } from "./explainer";
 import type { DataContext, LocaleMessages } from "./formats";
+import type { HeadlinersFileLike } from "./headliners";
 import type { RewordEventLike } from "./reword";
 import type { Locale, NamedRow, PatchLabels, PatchNoteLike } from "./storyboards";
 
@@ -51,6 +52,14 @@ export function localeMessages(locale: Locale): LocaleMessages {
   };
 }
 
+function loadHeadliners(): HeadlinersFileLike | null {
+  try {
+    return readRepoJson<HeadlinersFileLike>("public/data/headliners.json");
+  } catch {
+    return null;
+  }
+}
+
 /** Everything the formats need, read once from the repo's data files. */
 export function loadDataContext(): DataContext {
   const augments = loadAugments();
@@ -64,6 +73,7 @@ export function loadDataContext(): DataContext {
       augments: augments as unknown as NamedRow[],
       items: rowsOf<NamedRow>("public/data/items.json", "items"),
     },
+    headliners: loadHeadliners(),
     messages: localeMessages,
   };
 }

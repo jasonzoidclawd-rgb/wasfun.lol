@@ -55,11 +55,21 @@ export function authoredStrings(sb: Storyboard): Authored[] {
       case "list":
         add(scene.kicker, scene.title, scene.note, ...scene.items.flatMap((item) => [item.tag, item.sub]));
         break;
+      case "hook":
+        add(scene.kicker, ...scene.lines.map((words) => words.join(" ")), scene.sub);
+        break;
+      case "band":
+        // the name and the rule are quoted data (verifyFacts); the counter is a number
+        add(scene.kicker, scene.label);
+        break;
+      case "bands":
+        add(scene.kicker, scene.title);
+        break;
       case "site":
         add(scene.captionKicker, scene.caption);
         break;
       case "end":
-        add(scene.kicker, scene.line, scene.cta);
+        add(scene.kicker, scene.line, scene.cta, scene.prompt);
         break;
     }
   });
@@ -100,7 +110,7 @@ export function lintCopy(sb: Storyboard): Finding[] {
 
 /** Re-reads each quoted claim's source and fails when the data no longer says exactly that. */
 export function verifyFacts(sb: Storyboard, read: (file: string) => unknown): Finding[] {
-  const quotes = sb.scenes.some((scene) => scene.type === "explain" || scene.type === "diff");
+  const quotes = sb.scenes.some((scene) => scene.type === "explain" || scene.type === "diff" || scene.type === "band" || scene.type === "bands");
   if (!sb.facts?.length) {
     return quotes
       ? [{ severity: "error", check: "facts", message: "storyboard quotes game text but has no source facts: nothing on screen can be traced to data" }]

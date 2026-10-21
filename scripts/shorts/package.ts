@@ -14,7 +14,7 @@ export interface PackageOptions {
   baseUrl: string;
 }
 
-export type ClipKind = "augment-explainer" | "reword" | "patch-day";
+export type ClipKind = "augment-explainer" | "reword" | "patch-day" | "headliners";
 
 export interface PackageInput {
   id: string;
@@ -79,6 +79,13 @@ const COPY: Record<Locale, Copy> = {
         intro: (v) => `What changed in patch ${v}, read from the game files.`,
         more: "Every change",
       },
+      headliners: {
+        youtubeTitle: () => "Every ARAM Mayhem Headliner and its rule",
+        tiktok: () => "Every ARAM Mayhem Headliner and its rule",
+        bilibiliTitle: () => "Every ARAM Mayhem Headliner and its rule",
+        intro: () => "Every Headliner band in ARAM Mayhem and the rule it adds to a game, in Riot's own words.",
+        more: "All Headliners",
+      },
     },
     credit: "Game text and art: Riot Games. Descriptions via the League of Legends Wiki and CommunityDragon.",
     tags: ["ARAMMayhem", "LeagueOfLegends", "LoL", "Mayhem"],
@@ -105,6 +112,13 @@ const COPY: Record<Locale, Copy> = {
         bilibiliTitle: (v) => `${v} 版本變動一覽`,
         intro: (v) => `${v} 版本有哪些變動，資料取自遊戲檔案。`,
         more: "所有變動",
+      },
+      headliners: {
+        youtubeTitle: () => "ARAM 大混戰全部主秀英雄與規則",
+        tiktok: () => "ARAM 大混戰全部主秀英雄與規則",
+        bilibiliTitle: () => "ARAM 大混戰全部主秀英雄與規則",
+        intro: () => "ARAM 大混戰每位主秀英雄為對局加入的規則，以 Riot 原文呈現。",
+        more: "所有主秀英雄",
       },
     },
     credit: "遊戲文字與美術：Riot Games。說明文字來自 League of Legends Wiki 與 CommunityDragon。",
@@ -133,6 +147,13 @@ const COPY: Record<Locale, Copy> = {
         intro: (v) => `${v} 版本有哪些变动，数据取自游戏文件。`,
         more: "所有变动",
       },
+      headliners: {
+        youtubeTitle: () => "ARAM 乱斗全部赛季之星与规则",
+        tiktok: () => "ARAM 乱斗全部赛季之星与规则",
+        bilibiliTitle: () => "ARAM 乱斗全部赛季之星与规则",
+        intro: () => "ARAM 乱斗每位赛季之星为对局加入的规则，以 Riot 原文呈现。",
+        more: "所有赛季之星",
+      },
     },
     credit: "游戏文字与美术：Riot Games。说明文字来自 League of Legends Wiki 与 CommunityDragon。",
     tags: ["英雄联盟", "海克斯大乱斗", "ARAM", "LoL"],
@@ -159,6 +180,13 @@ const COPY: Record<Locale, Copy> = {
         bilibiliTitle: (v) => `パッチ${v} 変更点まとめ`,
         intro: (v) => `パッチ${v}の変更点を、ゲームファイルから読み取って紹介します。`,
         more: "すべての変更",
+      },
+      headliners: {
+        youtubeTitle: () => "ARAMメイヘム 全ヘッドライナーとルール",
+        tiktok: () => "ARAMメイヘム 全ヘッドライナーとルール",
+        bilibiliTitle: () => "ARAMメイヘム 全ヘッドライナーとルール",
+        intro: () => "ARAMメイヘムの各ヘッドライナーが試合に加えるルールを、Riotの原文で紹介します。",
+        more: "すべてのヘッドライナー",
       },
     },
     credit: "ゲームテキストとアート: Riot Games。説明文は League of Legends Wiki と CommunityDragon 経由。",
@@ -187,6 +215,13 @@ const COPY: Record<Locale, Copy> = {
         intro: (v) => `패치 ${v}에서 바뀐 점을 게임 파일에서 읽어 소개합니다.`,
         more: "모든 변경점",
       },
+      headliners: {
+        youtubeTitle: () => "ARAM 아수라장 모든 헤드라이너와 규칙",
+        tiktok: () => "ARAM 아수라장 모든 헤드라이너와 규칙",
+        bilibiliTitle: () => "ARAM 아수라장 모든 헤드라이너와 규칙",
+        intro: () => "ARAM 아수라장 헤드라이너가 게임에 더하는 규칙을 Riot 원문 그대로 소개합니다.",
+        more: "모든 헤드라이너",
+      },
     },
     credit: "게임 텍스트와 아트: Riot Games. 설명은 League of Legends Wiki 및 CommunityDragon 기준.",
     tags: ["리그오브레전드", "롤", "아수라장", "ARAM"],
@@ -204,7 +239,9 @@ function checklist(input: PackageInput): string[] {
     "Watch the clip once with the sound off: can it be read start to finish?",
     input.kind === "augment-explainer"
       ? "Compare the quoted text with the in-game augment card when you can (the data refreshes every 12 hours)."
-      : "Compare every number and wording with the game or Riot's notes (the data is a CommunityDragon diff and the PBE can change again).",
+      : input.kind === "headliners"
+        ? "Compare each band's name and rule with the game client or Riot's 26.21 notes. If the clip's first card says PBE, wait for the live client's text before posting."
+        : "Compare every number and wording with the game or Riot's notes (the data is a CommunityDragon diff and the PBE can change again).",
     "Add a licensed sound inside the app; no music is baked into the file.",
     "Paste the description as it is: it carries the data credit and the Riot disclaimer.",
     "Add no statistics, tiers or advice in the title, caption or comments.",

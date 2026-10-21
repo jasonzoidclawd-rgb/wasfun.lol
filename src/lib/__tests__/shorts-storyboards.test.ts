@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   LOCALES,
+  endSceneFor,
   buildPatchDayStoryboard,
   buildPbePreviewStoryboard,
   formatMetricChange,
@@ -390,5 +391,16 @@ describe("buildPatchDayStoryboard", () => {
   it("returns null when nothing usable changed", () => {
     const empty: PatchNoteLike = { version: "26.99", sections: [] };
     expect(buildPatchDayStoryboard({ patch: empty, catalogs: CATALOGS, labels: LABELS, locale: "en" })).toBeNull();
+  });
+});
+
+describe("closing card", () => {
+  it("names the site's thirteen languages, not the five the clips are made in", () => {
+    for (const locale of LOCALES) {
+      const end = endSceneFor(locale);
+      if (end.type !== "end") throw new Error("not an end scene");
+      expect(end.line, locale).toContain("13");
+      expect(end.line, locale).not.toMatch(/\b5\b|五/);
+    }
   });
 });

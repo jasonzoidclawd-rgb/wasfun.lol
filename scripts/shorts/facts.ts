@@ -80,6 +80,7 @@ const HOLES: RegExp[] = [
   /(?:^|\s)%(?!\w)/, // "by % for": a number dropped before the sign
   /\(\s+[a-z]/i, // "( seconds Cooldown)"
   /\bfor\s+seconds?\b/i, // "for seconds": a duration dropped
+  /[「」『』]/, // the wiki's template corner brackets around a computed value
 ];
 
 /** True when the text still has template debris, so printing it would show a hole. */
@@ -319,7 +320,7 @@ export function assessAugmentExplainer(augment: AugmentRowLike, locale: Locale):
 
 export interface Candidate {
   id: string;
-  format: "augment-explainer" | "reword" | "patch-day" | "pbe-new";
+  format: "augment-explainer" | "reword" | "patch-day" | "pbe-new" | "headliners";
   label: string;
   ready: boolean;
   score: number;

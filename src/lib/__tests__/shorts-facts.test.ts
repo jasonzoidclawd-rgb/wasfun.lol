@@ -67,6 +67,7 @@ describe("hasUnresolvedTokens", () => {
     "slows enemies by % for 2 seconds",
     "( seconds Cooldown)",
     "for seconds",
+    "healed for 「 40 – 300 (based on level) 」",
   ])("flags %s", (text) => {
     expect(hasUnresolvedTokens(text)).toBe(true);
   });

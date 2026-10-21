@@ -163,7 +163,7 @@ nextjs-portal, [data-nextjs-toast], [data-nextjs-dev-tools-button] { display: no
 .cap span { display: block; margin-top: 9px; font-weight: 800; font-size: 38px; line-height: 1.02; text-transform: uppercase; }
 .cta { display: inline-block; background: var(--accent); color: #0b0a10; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; }
 .legal { color: #8d86a0; line-height: 1.4; font: 500 12px/1.4 system-ui, sans-serif; }
-.progress { position: absolute; left: 0; top: 0; height: 5px; width: calc(var(--p, 0) * 100%); background: var(--accent); }
+.progress { position: absolute; left: 0; top: 0; height: 5px; width: calc(var(--p, 0) * 100%); background: var(--subject, var(--accent)); }
 
 /* art: the site's chrome frames (globals.css .aug-icon and .ent). An augment is Riot's art in
    black and white inside a rotating rarity ring with a sheen; a champion or item gets the
@@ -176,7 +176,8 @@ nextjs-portal, [data-nextjs-toast], [data-nextjs-dev-tools-button] { display: no
   animation: ov-spin var(--spin, 12s) linear infinite paused; animation-delay: calc(var(--t) * -1s); }
 .art > .tile { position: absolute; inset: var(--b); border-radius: calc(var(--r) - 2px); overflow: hidden; background: #000; }
 .art > .tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.art.aug > .tile img { filter: grayscale(1) contrast(1.1); }
+/* Clips show no grade, so the art keeps its colour; the site greys it because its rings carry grades. */
+.art.aug > .tile img { filter: saturate(1.08) contrast(1.05); }
 .art .mono { width: 100%; height: 100%; display: grid; place-items: center; font: 800 44px/1 var(--display); color: #f4f2f7; background: #1a1726; }
 .art > .sheen { position: absolute; top: 0; bottom: 0; left: 0; width: 60%; pointer-events: none; transform: translateX(-140%) skewX(-20deg);
   background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.34), rgba(255,255,255,0));
@@ -233,6 +234,59 @@ nextjs-portal, [data-nextjs-toast], [data-nextjs-dev-tools-button] { display: no
 .hero-art { position: absolute; left: 28px; top: 132px; width: 212px; height: 212px; }
 .hero-art .art { width: 100%; height: 100%; --b: 8px; --r: 20px; --k: 5; }
 .hero-art .mono { font-size: 96px; }
+/* hook / deck clips: one subject colour per scene (--subject, also --accent), stage beams, a counter,
+   a word-by-word headline and an equaliser. Everything runs on --t like the rest. */
+.card.subject { --glow: var(--subject); background:
+  radial-gradient(120% 55% at 0% 0%, color-mix(in oklab, var(--subject) 30%, transparent), transparent 62%),
+  radial-gradient(90% 50% at 100% 100%, color-mix(in oklab, var(--subject) 16%, transparent), transparent 60%), #0b0a10; }
+.beam { position: absolute; top: -40px; left: var(--bx, 50%); width: 300px; height: 820px; margin-left: -150px; transform-origin: 50% 0;
+  background: linear-gradient(to bottom, color-mix(in oklab, var(--subject) 52%, transparent), transparent 88%);
+  clip-path: polygon(45% 0, 55% 0, 100% 100%, 0 100%); opacity: .5; mix-blend-mode: screen;
+  transform: rotate(calc(sin(calc(var(--t) * 1.7 + var(--ph, 0))) * 15deg)); }
+.wipe { position: absolute; left: 0; top: 0; height: 6px; background: var(--subject); transform-origin: 0 50%;
+  animation: wipe .3s cubic-bezier(.2,.8,.2,1) both paused; animation-delay: calc((var(--d, 0) - var(--t)) * 1s); }
+@keyframes wipe { from { transform: scaleX(0); width: 100%; } to { transform: scaleX(1); width: 100%; } }
+.flash { position: absolute; inset: 0; background: var(--subject); pointer-events: none;
+  animation: flash .24s ease-out both paused; animation-delay: calc((0 - var(--t)) * 1s); }
+@keyframes flash { from { opacity: .4; } to { opacity: 0; } }
+.hw { display: inline-block; margin-right: .2em; font-weight: 800; text-transform: uppercase; line-height: .92; letter-spacing: .005em;
+  animation: wordpop .34s cubic-bezier(.2,.9,.25,1.05) both paused; animation-delay: calc((var(--d, 0) - var(--t)) * 1s); }
+.hw.accent { color: var(--subject); transform-origin: 0 100%; text-shadow: 0 0 34px color-mix(in oklab, var(--subject) 55%, transparent); }
+.hl { white-space: nowrap; line-height: .94; }
+@keyframes wordpop { from { opacity: 0; transform: translateY(38px) scale(.9); } to { opacity: 1; transform: none; } }
+.pips { display: flex; gap: 6px; margin-top: 12px; }
+.pips i { display: block; width: 26px; height: 6px; background: #2a2636; }
+.pips i.on { background: var(--subject); }
+.cnt { position: absolute; left: 28px; top: 70px; font: 800 26px/1 var(--display); letter-spacing: .04em; }
+.cnt b { color: var(--subject); font-weight: 800; }
+.cnt span { color: #8d86a0; }
+.ghostnum { position: absolute; right: 40px; top: 120px; font: 800 380px/1 var(--display); color: var(--subject); opacity: .1;
+  transform: translateY(calc(var(--t) * -4px)); letter-spacing: -.02em; }
+.bnm { font-weight: 800; text-transform: uppercase; font-size: 92px; line-height: 1.17; letter-spacing: .005em; color: var(--subject);
+  text-shadow: 0 0 36px color-mix(in oklab, var(--subject) 50%, transparent);
+  animation: bandpop .4s cubic-bezier(.2,.9,.25,1.05) both paused; animation-delay: calc((var(--d, 0) - var(--t)) * 1s); }
+@keyframes bandpop { from { opacity: 0; transform: translateX(-46px) scale(.92) rotate(-2deg); } to { opacity: 1; transform: none; } }
+.cjk .bnm { font-size: 80px; line-height: 1.2; }
+.blabel { display: flex; align-items: center; gap: 12px; margin-top: 34px; }
+.blabel i { width: 28px; height: 4px; background: var(--subject); display: block; }
+.brule { margin-top: 14px; font: 700 42px/1.16 var(--body); color: #fff; }
+.cjk .brule { font-weight: 600; line-height: 1.32; font-size: 38px; }
+.eq { position: absolute; left: 28px; right: 72px; top: 668px; height: 78px; display: flex; align-items: flex-end; gap: 6px; opacity: .9; }
+.eq i { flex: 1; display: block; background: var(--subject);
+  height: calc(8px + 68px * (.5 + .5 * sin(calc(var(--t) * 7.5 + var(--i) * .85))));
+  -webkit-mask-image: linear-gradient(to top, #000 30%, transparent); mask-image: linear-gradient(to top, #000 30%, transparent); }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 4px; }
+.gcell { display: grid; grid-template-columns: 6px minmax(0,1fr); gap: 12px; background: #13111b; border: 1px solid #221e2e; padding: 10px 10px 10px 0; min-height: 118px;
+  animation: pop .45s cubic-bezier(.2,1.1,.3,1) both paused; animation-delay: calc((var(--d, 0) - var(--t)) * 1s); }
+.gcell i { background: var(--c); display: block; }
+.gcell .gn { font: 800 28px/1 var(--display); letter-spacing: .01em; text-transform: uppercase; color: var(--c); }
+.cjk .gcell .gn { font-size: 26px; }
+.gcell .gr { margin-top: 8px; font: 600 17px/1.28 var(--body); color: #cfc9dd; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.cjk .gcell .gr { font-size: 16px; line-height: 1.34; font-weight: 500; }
+.prompt { display: flex; align-items: center; gap: 12px; margin-top: 30px; font: 700 24px/1.2 var(--body); color: #e6e1f0; }
+.prompt i { width: 6px; align-self: stretch; background: var(--subject, var(--accent)); display: block; }
+.fadeout { animation: fadeout .5s ease-in both paused; animation-delay: calc((var(--out, 9999) - var(--t)) * 1s); }
+@keyframes fadeout { from { opacity: 1; } to { opacity: 0; } }
 `;
 
 const RARITY = {
@@ -415,16 +469,78 @@ function cardScene(scene) {
         ${scene.note ? `<div class="sub rise" style="--d:${0.6 + scene.items.length * 0.32};margin-top:18px;font-size:20px">${esc(scene.note)}</div>` : ""}
       </div>`;
   }
-  if (scene.type === "end") {
+  if (scene.type === "hook") {
+    let n = 0;
+    const lines = scene.lines
+      .map((words) => {
+        const html = words
+          .map((w) => {
+            const i = n++;
+            return `<span class="hw ${i === scene.accent ? "accent" : ""}" style="--d:${(0.05 + i * 0.12).toFixed(2)}">${esc(w)}</span>`;
+          })
+          .join("");
+        return `<div class="hl" data-fit="1" style="font-size:${scene.size ?? 104}px">${html}</div>`;
+      })
+      .join("");
+    return `
+      <div class="card subject"></div>
+      <div class="beam" style="--bx:62%;--ph:0"></div><div class="beam" style="--bx:28%;--ph:2.4;opacity:.35"></div>
+      <div class="wipe" style="--d:0"></div>
+      <div class="brand"><i></i>wasfun.lol</div>
+      <div class="body" style="top:170px;right:58px" data-qa="text">
+        <div class="kicker rise" style="--d:.05">${esc(scene.kicker)}</div>
+        <div style="margin-top:24px">${lines}</div>
+        ${scene.sub ? `<div class="sub rise" style="--d:${(0.3 + n * 0.12).toFixed(2)};margin-top:26px;font-size:24px">${esc(scene.sub)}</div>` : ""}
+      </div>`;
+  }
+  if (scene.type === "band") {
+    const pips = Array.from({ length: scene.total }, (_, i) => `<i class="${i < scene.index ? "on" : ""}"></i>`).join("");
+    const eq = Array.from({ length: 16 }, (_, i) => `<i style="--i:${i}"></i>`).join("");
+    return `
+      <div class="card subject"></div>
+      <div class="beam" style="--bx:70%;--ph:${(scene.index * 1.3).toFixed(1)}"></div>
+      <div class="ghostnum">${String(scene.index).padStart(2, "0")}</div>
+      <div class="brand"><i></i>wasfun.lol</div>
+      <div class="cnt"><b>${String(scene.index).padStart(2, "0")}</b><span> / ${String(scene.total).padStart(2, "0")}</span><div class="pips">${pips}</div></div>
+      <div class="body" style="top:190px;right:58px">
+        <div class="kicker rise" style="--d:.05">${esc(scene.kicker)}</div>
+        <div class="bnm" data-qa="text" data-fit="2" style="--d:.08;margin-top:22px">${esc(scene.title)}</div>
+        <div class="blabel kicker rise" style="--d:.4"><i></i>${esc(scene.label)}</div>
+        <div class="brule rise" data-qa="text" data-fit="4" style="--d:.5">${esc(scene.rule)}</div>
+      </div>
+      <div class="eq">${eq}</div>
+      <div class="flash"></div>`;
+  }
+  if (scene.type === "bands") {
+    const cells = scene.items
+      .map(
+        (item, i) =>
+          `<div class="gcell" style="--c:${esc(item.color)};--d:${(0.45 + i * 0.12).toFixed(2)}"><i></i><div style="min-width:0"><div class="gn" data-qa="text" data-fit="1">${esc(item.title)}</div><div class="gr" data-qa="text">${esc(item.rule)}</div></div></div>`,
+      )
+      .join("");
     return `
       <div class="card"></div>
       <div class="brand"><i></i>wasfun.lol</div>
-      <div class="body" style="top:330px;right:36px">
-        <div class="kicker rise" style="--d:0">${esc(scene.kicker ?? "")}</div>
-        <div class="h1 rise" style="--d:.12;font-size:${scene.size ?? 66}px;margin-top:20px">${esc(scene.line)}</div>
-        <div class="rise" style="--d:.4;margin-top:34px"><span class="cta" style="font-size:46px;padding:12px 22px">${esc(scene.cta)}</span></div>
-      </div>
-      <div class="legal rise" style="--d:.7;position:absolute;left:28px;right:72px;bottom:236px">${esc(scene.disclaimer)}</div>`;
+      <div class="body" style="top:112px">
+        <div class="kicker rise" style="--d:0">${esc(scene.kicker)}</div>
+        <div class="h1 rise" data-fit="1" style="--d:.1;font-size:56px;margin:12px 0 18px">${esc(scene.title)}</div>
+        <div class="grid2">${cells}</div>
+      </div>`;
+  }
+  if (scene.type === "end") {
+    // A looping clip fades the card out so its last frame matches the hook's first.
+    return `
+      <div class="card ${scene.color ? "subject" : ""}"></div>
+      <div class="brand"><i></i>wasfun.lol</div>
+      <div class="${scene.loop ? "fadeout" : ""}" style="position:absolute;inset:0;--out:${(scene.dur - 0.5).toFixed(2)}">
+        <div class="body" style="top:${scene.prompt ? 280 : 330}px;right:58px">
+          <div class="kicker rise" style="--d:0">${esc(scene.kicker ?? "")}</div>
+          <div class="h1 rise" style="--d:.12;font-size:${scene.size ?? 66}px;margin-top:20px">${esc(scene.line)}</div>
+          <div class="rise" style="--d:.4;margin-top:34px"><span class="cta" style="font-size:${scene.ctaSize ?? 46}px;padding:12px 22px">${esc(scene.cta)}</span></div>
+          ${scene.prompt ? `<div class="prompt rise" data-qa="text" style="--d:.7"><i></i><span>${esc(scene.prompt)}</span></div>` : ""}
+        </div>
+        <div class="legal rise" style="--d:.7;position:absolute;left:28px;right:72px;bottom:236px">${esc(scene.disclaimer)}</div>
+      </div>`;
   }
   throw new Error(`unknown card scene type ${scene.type}`);
 }
@@ -485,7 +601,7 @@ async function mountOverlay(scene, siteHide, siteCss = "") {
     (scene.type === "site" ? captionMarkup(scene) : cardScene(scene) + captionMarkup(scene)) +
     `<div class="progress"></div>`;
   await page.evaluate(
-    ({ css, html, fontLink, siteHide, siteCss, cjkClass }) => {
+    ({ css, html, fontLink, siteHide, siteCss, cjkClass, color }) => {
       document.getElementById("__ov")?.remove();
       document.getElementById("__ov_css")?.remove();
       document.getElementById("__ov_font")?.remove();
@@ -503,6 +619,10 @@ async function mountOverlay(scene, siteHide, siteCss = "") {
       const ov = document.createElement("div");
       ov.id = "__ov";
       if (cjkClass) ov.className = "cjk";
+      if (color) {
+        ov.style.setProperty("--accent", color);
+        ov.style.setProperty("--subject", color);
+      }
       ov.innerHTML = html;
       document.body.appendChild(ov);
       // The phone bottom nav and any other fixed bottom bar would sit under the caption.
@@ -512,7 +632,7 @@ async function mountOverlay(scene, siteHide, siteCss = "") {
         if (cs.position === "fixed" && el.getBoundingClientRect().bottom >= innerHeight - 2) el.style.display = "none";
       }
     },
-    { css: CSS, html, fontLink, siteHide, siteCss, cjkClass: sb.locale !== "en" },
+    { css: CSS, html, fontLink, siteHide, siteCss, cjkClass: sb.locale !== "en", color: scene.color ?? null },
   );
   await page.evaluate(async () => {
     await Promise.all(["800 40px BcDisplay", "700 20px BcDisplay", "600 30px BcBody", "800 30px BcBody"].map((f) => document.fonts.load(f).catch(() => [])));
@@ -632,7 +752,8 @@ for (const scene of scenes) {
   }
 
   // Final state of the scene: every animation done, for the audit and the still.
-  await page.evaluate((t) => document.getElementById("__ov").style.setProperty("--t", String(t)), scene.dur + 5);
+  const finalT = scene.loop ? scene.dur - 0.51 : scene.dur + 5; // a looping card fades out in its last half second
+  await page.evaluate((t) => document.getElementById("__ov").style.setProperty("--t", String(t)), finalT);
   audits.push(await auditScene(sceneIndex, scene));
   if (stillsDir) await page.screenshot({ path: path.join(stillsDir, `scene-${String(sceneIndex).padStart(2, "0")}-${scene.type}.png`) });
   elapsedScenes += scene.dur;

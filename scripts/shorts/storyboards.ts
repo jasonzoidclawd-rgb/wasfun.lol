@@ -122,7 +122,55 @@ export type Scene =
       captionKicker?: string;
       caption?: string;
     }
-  | { type: "end"; dur: number; kicker?: string; line: string; cta: string; disclaimer: string; size?: number };
+  | {
+      /** Word-by-word headline on a plain card, the first frame of a clip. Each inner array is one line. */
+      type: "hook";
+      dur: number;
+      kicker: string;
+      lines: string[][];
+      /** Index (across all words, in reading order) of the word drawn in the subject colour. */
+      accent?: number;
+      sub?: string;
+      color: string;
+      size?: number;
+    }
+  | {
+      /** One card of a deck: the counter, a name in the subject colour and a quoted rule. */
+      type: "band";
+      dur: number;
+      kicker: string;
+      index: number;
+      total: number;
+      title: string;
+      label: string;
+      rule: string;
+      color: string;
+    }
+  | {
+      /** The whole deck at a glance: every name with its rule. */
+      type: "bands";
+      dur: number;
+      kicker: string;
+      title: string;
+      items: { title: string; rule: string; color: string }[];
+    }
+  | {
+      type: "end";
+      dur: number;
+      kicker?: string;
+      line: string;
+      cta: string;
+      disclaimer: string;
+      size?: number;
+      /** Font size of the link pill; long links need less than the default 46. */
+      ctaSize?: number;
+      /** A question under the link that invites a comment (never advice). */
+      prompt?: string;
+      /** Fade the card out at the end so the last frame matches the first one of a hook clip. */
+      loop?: boolean;
+      /** Subject colour of the card (the hook's, so a looping clip ends where it began). */
+      color?: string;
+    };
 
 export interface Storyboard {
   locale: Locale;
@@ -177,7 +225,7 @@ const COPY: Record<Locale, Copy> = {
     note: "Subject to change before release.",
     siteKicker: "wasfun.lol",
     site: "Every PBE change, one page",
-    end: "ARAM Mayhem patch data in 5 languages",
+    end: "ARAM Mayhem patch data in 13 languages",
     disclaimer:
       "wasfun.lol isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties.",
     rarity: { silver: "Silver", gold: "Gold", prismatic: "Prismatic" },
@@ -201,7 +249,7 @@ const COPY: Record<Locale, Copy> = {
     note: "正式上線前可能再變動",
     siteKicker: "wasfun.lol",
     site: "所有 PBE 變動，一頁看完",
-    end: "ARAM 大混戰版本資料，五種語言",
+    end: "ARAM 大混戰版本資料，13 種語言",
     disclaimer:
       "wasfun.lol 未經 Riot Games 認可，亦不代表 Riot Games 或任何參與製作、管理 Riot Games 產品之人士的觀點或意見。",
     rarity: { silver: "白銀", gold: "黃金", prismatic: "稜彩" },
@@ -225,7 +273,7 @@ const COPY: Record<Locale, Copy> = {
     note: "正式上线前可能再变动",
     siteKicker: "wasfun.lol",
     site: "所有 PBE 变动，一页看完",
-    end: "ARAM 乱斗版本数据，五种语言",
+    end: "ARAM 乱斗版本数据，13 种语言",
     disclaimer:
       "wasfun.lol 未经 Riot Games 认可，也不代表 Riot Games 或任何参与制作、管理 Riot Games 产品人员的观点或意见。",
     rarity: { silver: "白银", gold: "黄金", prismatic: "棱彩" },
@@ -249,7 +297,7 @@ const COPY: Record<Locale, Copy> = {
     note: "リリース前に変更される場合があります",
     siteKicker: "wasfun.lol",
     site: "PBEの変更を1ページで",
-    end: "ARAMメイヘムのパッチ情報、5言語対応",
+    end: "ARAMメイヘムのパッチ情報、13言語対応",
     disclaimer:
       "wasfun.lolはRiot Gamesの公式なものではなく、Riot Gamesまたは Riot Gamesの製品の制作・管理に公式に関わる者の見解や意見を反映するものではありません。",
     rarity: { silver: "シルバー", gold: "ゴールド", prismatic: "プリズマ" },
@@ -273,7 +321,7 @@ const COPY: Record<Locale, Copy> = {
     note: "출시 전에 바뀔 수 있습니다",
     siteKicker: "wasfun.lol",
     site: "PBE 변경점을 한 페이지에",
-    end: "ARAM 아수라장 패치 데이터, 5개 언어",
+    end: "ARAM 아수라장 패치 데이터, 13개 언어",
     disclaimer:
       "wasfun.lol은 Riot Games의 공식 승인을 받지 않았으며 Riot Games 또는 Riot Games 제품의 제작·관리에 공식적으로 관여한 사람들의 견해나 의견을 반영하지 않습니다.",
     rarity: { silver: "실버", gold: "골드", prismatic: "프리즘" },

@@ -7,9 +7,11 @@
  *   reword:<augment|item>:<slug> before/after wording     (pbe-preview.json text events)
  *   patch:<version>              patch-day changes        (patch-notes.json)
  *   pbe-new                      new PBE augments         (gated: names only until text exists)
+ *   headliner:all                every Headliner band     (headliners.json, Riot's client text)
  */
 
 import { buildAugmentExplainerStoryboard, type ExplainerLabels } from "./explainer";
+import { assessHeadliners, buildHeadlinersStoryboard, type HeadlinersFileLike } from "./headliners";
 import { assessAugmentExplainer, hasUnresolvedTokens, rankAugmentExplainers, type AugmentRowLike, type Candidate } from "./facts";
 import type { PackageInput } from "./package";
 import { assessReword, buildRewordStoryboard, rankRewords, type RewordCatalogs, type RewordEventLike, type RewordLabels } from "./reword";
@@ -33,6 +35,8 @@ export interface DataContext {
   pbeEvents: (RewordEventLike & { after: Record<string, unknown> })[];
   patches: PatchNoteLike[];
   catalogs: { champions: NamedRow[]; augments: NamedRow[]; items: NamedRow[] };
+  /** public/data/headliners.json, or null when the file is missing. */
+  headliners?: HeadlinersFileLike | null;
   messages: (locale: Locale) => LocaleMessages;
 }
 
@@ -73,6 +77,27 @@ function planPatch(version: string, locale: Locale, ctx: DataContext): PlanResul
       package: { id: `patch:${patch.version}`, kind: "patch-day", locale, subject: patch.version, pagePath: "/patch-notes" },
       score: rows * 5,
       notes: ["numbers come from a CommunityDragon diff: check each row against Riot's notes"],
+    },
+  };
+}
+
+function planHeadliners(locale: Locale, ctx: DataContext): PlanResult {
+  const assessed = assessHeadliners(ctx.headliners, locale);
+  if (!assessed.ok) return { ok: false, reasons: assessed.reasons };
+  return {
+    ok: true,
+    clip: {
+      storyboard: { ...buildHeadlinersStoryboard(assessed.facts, locale), id: "headliner:all" },
+      package: {
+        id: "headliner:all",
+        kind: "headliners",
+        locale,
+        subject: "Headliners",
+        pagePath: "/headliners",
+        fallbackText: assessed.facts.fallbackText,
+      },
+      score: assessed.score,
+      notes: assessed.notes,
     },
   };
 }
@@ -118,6 +143,7 @@ export function planCandidate(id: string, locale: Locale, ctx: DataContext): Pla
     };
   }
   if (format === "patch" && a) return planPatch(a, locale, ctx);
+  if (format === "headliner" && a === "all") return planHeadliners(locale, ctx);
   if (format === "pbe-new") return { ok: false, reasons: [pbeNewStatus(ctx).reason] };
   return { ok: false, reasons: [`unknown candidate "${id}"`] };
 }
@@ -150,6 +176,12 @@ export function listCandidates(locale: Locale, ctx: DataContext): Candidate[] {
         : { id: `patch:${patch.version}`, format: "patch-day", label: `Patch ${patch.version}`, ready: false, score: 0, reasons: planned.reasons, notes: [] },
     );
   }
+  const headliners = planHeadliners(locale, ctx);
+  out.push(
+    headliners.ok
+      ? { id: "headliner:all", format: "headliners", label: "Every Headliner band", ready: true, score: headliners.clip.score, reasons: [], notes: headliners.clip.notes }
+      : { id: "headliner:all", format: "headliners", label: "Every Headliner band", ready: false, score: 0, reasons: headliners.reasons, notes: [] },
+  );
   const pbe = pbeNewStatus(ctx);
   out.push({ id: "pbe-new", format: "pbe-new", label: "New PBE augments", ready: false, score: 0, reasons: [pbe.reason], notes: [] });
   return out;
