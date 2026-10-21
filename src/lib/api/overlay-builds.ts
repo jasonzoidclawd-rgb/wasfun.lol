@@ -16,7 +16,10 @@ import {
  * families, their top cores in the order players buy them, and each core's
  * boots and starters. Rows under `minGames` games are left out, numbers carry
  * one decimal and no game counts. Names come in the overlay's languages, so
- * the overlay needs no item or label table of its own.
+ * the overlay needs no item or label table of its own. `fits` carries, for
+ * each augment (augmentNameId), the items this champion's players won most
+ * with while holding it, for the overlay to show once it knows the card taken.
+ * The answer is off with the augment-stats kill switch, so fits ride along.
  */
 
 /** The languages the overlay draws in, as message-file locale codes. */
@@ -37,13 +40,16 @@ export type OverlayCore = OverlayBuildRow & {
   starters: (OverlayBuildRow & { items: string[] })[];
 };
 export type OverlayFamily = OverlayBuildRow & { key: string; names: Names; cores: OverlayCore[] };
+/** `lift`: ARAMKit's lift for the item with the augment, in points. */
+export type OverlayFit = { item: string; wr: number; lift: number };
 export type OverlayBuilds = {
   families: OverlayFamily[];
+  fits: Record<string, OverlayFit[]>;
   /** Every item id above ("0" = no boots), with its names and art. */
   items: Record<string, { names: Names; icon: string | null }>;
 };
 
-export const OVERLAY_BUILD_LIMITS = { families: 3, cores: 3, boots: 3, starters: 2 } as const;
+export const OVERLAY_BUILD_LIMITS = { families: 3, cores: 3, boots: 3, starters: 2, fits: 3 } as const;
 
 const oneDecimal = (value: number) => Math.round(value * 10) / 10;
 const short = (r: BuildRow): OverlayBuildRow => ({ wr: oneDecimal(r.wr), pr: oneDecimal(r.share) });
@@ -55,7 +61,7 @@ export function computeOverlayBuilds(
   labels: OverlayBuildLabels,
   minGames: number,
 ): OverlayBuilds | null {
-  const builds = computeChampionBuilds(feed, minGames);
+  const builds = computeChampionBuilds(feed, minGames, { augmentStats: true });
   if (!builds) return null;
   const solid = <T extends BuildRow>(rows: T[]) => rows.filter((r) => r.games >= minGames);
 
@@ -85,6 +91,11 @@ export function computeOverlayBuilds(
     families.push({ ...short(family), key: family.key, names, cores });
   }
   if (!families.length) return null;
+  const fits: OverlayBuilds["fits"] = {};
+  for (const [augment, list] of Object.entries(builds.fits)) {
+    const rows = solid(list).slice(0, OVERLAY_BUILD_LIMITS.fits);
+    if (rows.length) fits[augment] = rows.map((r) => ({ item: r.item, wr: oneDecimal(r.wr), lift: oneDecimal(r.lift) }));
+  }
 
   const ids = new Set<string>();
   for (const f of families) {
@@ -94,6 +105,7 @@ export function computeOverlayBuilds(
       c.starters.forEach((s) => s.items.forEach((id) => ids.add(id)));
     }
   }
+  for (const list of Object.values(fits)) list.forEach((f) => ids.add(f.item));
   const perLocale = OVERLAY_LOCALES.map((locale) => resolveBuildItems([...ids], itemsFile, locale));
   const items: OverlayBuilds["items"] = {};
   for (const id of ids) {
@@ -110,5 +122,5 @@ export function computeOverlayBuilds(
       icon: en.icon,
     };
   }
-  return { families, items };
+  return { families, fits, items };
 }

@@ -61,6 +61,13 @@ feed.champions.garen.builds = {
     },
     { key: "tank", games: 350, pickRate: 1.8, winRate: 49, cores: [] },
   ],
+  itemFits: {
+    ARAM_Fit: [
+      { item: "3053", games: 900, share: 10, winRate: 55.04, lift: 3.26 },
+      { item: "1055", games: 100, share: 1, winRate: 70, lift: 9 },
+    ],
+    ARAM_Thin: [{ item: "3078", games: 50, share: 1, winRate: 60, lift: 2 }],
+  },
 };
 const item = (id: number, name: string, zh: string) => ({ id, name, name_zh_TW: zh, icon: `https://cdn.example/${id}.png` });
 const itemsFile = {
@@ -172,6 +179,10 @@ describe("computeOverlayBuilds", () => {
     });
     expect(builds.items["0"].names["zh-TW"]).toBe("不出鞋");
     expect(builds.items["3071"]).toBeUndefined();
+  });
+
+  test("lists the items that fit each augment, enough games only, one decimal", () => {
+    expect(builds.fits).toEqual({ ARAM_Fit: [{ item: "3053", wr: 55, lift: 3.3 }] });
   });
 
   test("gives nothing without builds", () => {
