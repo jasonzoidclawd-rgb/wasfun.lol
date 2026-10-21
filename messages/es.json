@@ -1268,12 +1268,6 @@
     "legendThin": "Con contorno: pocos datos, o una letra que depende de una unidad sin confirmar en los datos de la fuente",
     "legendSource": "Las letras y las tasas de victorias son de todos los campeones: la fuente de datos publica los resultados de los aumentos de todos los campeones juntos, no por campeón. “Visto” es la tasa de aparición que la fuente indica para {champion}, cuando la indica (no la define, así que no es una tasa de selección); solo indica unos pocos aumentos por campeón, así que el resto se marca como no listado.",
     "items": "Objetos",
-    "bootsLine": "victorias {win}% · selección {pick}%",
-    "buildOrderHeading": "Orden de build · mayor tasa de victorias primero",
-    "mostBuilt": "Más construido",
-    "buildCloseCall": "Muy parejo: #{a} y #{b} están demasiado cerca para separarlos.",
-    "buildCaveat": "Rutas construidas en al menos 1% de las partidas. La tasa de victorias solo cuenta las partidas que completaron la ruta, así que compara las rutas entre sí, no con la tasa de victorias general de {champion}.",
-    "noBuilds": "Todavía no hay un orden de build lo bastante común para clasificarlo.",
     "noAds": "Sin anuncios ni avisos para mejorar tu plan en esta pantalla, para todos.",
     "unavailable": "Las letras no están disponibles en este momento.",
     "gradeLabel": "Letra {letter}, entre todos los campeones",
@@ -1282,9 +1276,6 @@
     "howWeRank": "Cómo clasificamos",
     "openPick": "Abrir la pantalla de elección de {champion}",
     "offlineReady": "Guardado para usar sin conexión",
-    "gradeLabelOwn": "Letra {letter}",
-    "winShort": "victorias {win}%",
-    "pickShort": "selección {pick}%",
     "staleWarning": "con más de dos días de antigüedad",
     "mixedRarities": "Estas cartas son de rarezas distintas. Cada rareza se califica frente a su propio grupo, así que no hay una sola elección que nombrar: compara las letras.",
     "cardLineUnlisted": "victorias {win}% entre todos los campeones · no listado para {champion}",
@@ -1775,7 +1766,9 @@
       "utility": "Utilidad",
       "hybrid": "Híbrido"
     },
-    "mostBuilt": "Más construido"
+    "mostBuilt": "Más construido",
+    "pickFoot": "Ordenado por tasa de victoria entre núcleos con {min}+ partidas; el número verde o rojo compara un núcleo con su familia de build.",
+    "allBuilds": "Todas las builds en la pestaña Plan"
   },
   "loadout": {
     "title": "Configuración de {champion}",

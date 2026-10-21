@@ -1268,12 +1268,6 @@
     "legendThin": "Contornada: poucos dados, ou uma letra que depende de uma unidade não confirmada nos dados da fonte",
     "legendSource": "Letras e taxas de vitória são de todos os campeões: a fonte de dados publica os resultados dos Aumentos de todos os campeões juntos, não por campeão. “Vista” é a taxa de aparição da fonte em {champion}, quando ela informa (a fonte não a define, então não é uma taxa de escolha); ela lista só alguns Aumentos por campeão, então os demais aparecem como não listados.",
     "items": "Itens",
-    "bootsLine": "vitória {win}% · escolha {pick}%",
-    "buildOrderHeading": "Ordem de build · maior taxa de vitória primeiro",
-    "mostBuilt": "Mais construída",
-    "buildCloseCall": "Empate técnico: #{a} e #{b} estão próximos demais para separar.",
-    "buildCaveat": "Caminhos usados em pelo menos 1% das partidas. A taxa de vitória conta só as partidas que completaram o caminho, então compare os caminhos entre si, não com a taxa de vitória geral de {champion}.",
-    "noBuilds": "Nenhuma ordem de build é comum o bastante para classificar ainda.",
     "noAds": "Sem anúncios e sem pedidos de upgrade nesta tela, para todo mundo.",
     "unavailable": "As notas estão indisponíveis no momento.",
     "gradeLabel": "Nota {letter}, em todos os campeões",
@@ -1282,9 +1276,6 @@
     "howWeRank": "Como classificamos",
     "openPick": "Abrir a tela de Escolha de {champion}",
     "offlineReady": "Salvo para uso off-line",
-    "gradeLabelOwn": "Nota {letter}",
-    "winShort": "vitória {win}%",
-    "pickShort": "escolha {pick}%",
     "staleWarning": "mais de dois dias atrás",
     "mixedRarities": "Estas cartas são de raridades diferentes. Cada raridade recebe nota em relação ao próprio grupo, então não há uma única escolha para indicar: compare as letras.",
     "cardLineUnlisted": "vitória {win}% em todos os campeões · não listado para {champion}",
@@ -1775,7 +1766,9 @@
       "utility": "Utilidade",
       "hybrid": "Híbrido"
     },
-    "mostBuilt": "Mais construída"
+    "mostBuilt": "Mais construída",
+    "pickFoot": "Ordenado por taxa de vitória entre núcleos com {min}+ partidas; o número verde ou vermelho compara um núcleo com sua família de build.",
+    "allBuilds": "Todas as builds na aba Plano"
   },
   "loadout": {
     "title": "Configuração de {champion}",

@@ -1268,12 +1268,6 @@
     "legendThin": "Outlined: thin data, or a letter that depends on an unconfirmed unit in the source's data",
     "legendSource": "Letters and win rates are across all champions: the data source publishes augment results for all champions together, not per champion. “Seen” is the source’s appearance rate on {champion}, where it lists one (it doesn’t define it, so it isn’t a pick rate); it lists only a few augments per champion, so the rest are marked not listed.",
     "items": "Items",
-    "bootsLine": "win {win}% · pick {pick}%",
-    "buildOrderHeading": "Build order · highest win rate first",
-    "mostBuilt": "Most built",
-    "buildCloseCall": "Close call: #{a} and #{b} are too close to separate.",
-    "buildCaveat": "Paths built in at least 1% of games. Win rate counts only games that finished the path, so compare paths with each other, not with {champion}'s overall win rate.",
-    "noBuilds": "No build order is common enough to rank yet.",
     "noAds": "No ads and no upgrade prompts on this screen, for everyone.",
     "unavailable": "Grades are unavailable right now.",
     "gradeLabel": "Grade {letter}, across all champions",
@@ -1282,9 +1276,6 @@
     "howWeRank": "How we rank",
     "openPick": "Open the Pick screen for {champion}",
     "offlineReady": "Saved for offline use",
-    "gradeLabelOwn": "Grade {letter}",
-    "winShort": "win {win}%",
-    "pickShort": "pick {pick}%",
     "staleWarning": "more than two days old",
     "mixedRarities": "These cards are from different rarities. Each rarity is graded against its own field, so there is no single pick to name: compare the letters.",
     "cardLineUnlisted": "win {win}% across all champions · not listed for {champion}",
@@ -1775,7 +1766,9 @@
       "utility": "Utility",
       "hybrid": "Hybrid"
     },
-    "mostBuilt": "Most built"
+    "mostBuilt": "Most built",
+    "pickFoot": "Ranked by win rate among cores with {min}+ games; the green or red number compares a core with its build family.",
+    "allBuilds": "All builds on the Plan tab"
   },
   "loadout": {
     "title": "{champion} setup",

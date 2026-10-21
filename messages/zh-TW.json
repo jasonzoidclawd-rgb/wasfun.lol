@@ -1268,12 +1268,6 @@
     "legendThin": "外框：資料不足，或評級取決於來源資料中未確認的單位",
     "legendSource": "評級與勝率都是所有英雄合計：資料來源只公布所有英雄合計的增幅結果，不分英雄。「出現」是來源給出的 {champion} 出現率（來源未定義，因此不是選取率）；來源每位英雄只列出少數增幅，其餘標示為未列出。",
     "items": "裝備",
-    "bootsLine": "勝率 {win}% · 選取 {pick}%",
-    "buildOrderHeading": "出裝順序 · 勝率由高到低",
-    "mostBuilt": "最多人出",
-    "buildCloseCall": "難分高下：#{a} 與 #{b} 太接近，無法區分。",
-    "buildCaveat": "只列入至少 1% 對局使用的路線。勝率只計算完成該路線的對局，請比較路線之間，而非與 {champion} 的整體勝率比較。",
-    "noBuilds": "目前沒有夠常見的出裝順序可排名。",
     "noAds": "這個畫面對所有人都沒有廣告與升級提示。",
     "unavailable": "評級暫時無法提供。",
     "gradeLabel": "評級 {letter}，所有英雄合計",
@@ -1282,9 +1276,6 @@
     "howWeRank": "我們如何評級",
     "openPick": "開啟 {champion} 的選擇畫面",
     "offlineReady": "已存為離線可用",
-    "gradeLabelOwn": "評級 {letter}",
-    "winShort": "勝率 {win}%",
-    "pickShort": "選取 {pick}%",
     "staleWarning": "資料已超過兩天",
     "mixedRarities": "這些卡來自不同稀有度。各稀有度只與同稀有度比較評級，因此無法指定單一選擇：請比較評級。",
     "cardLineUnlisted": "所有英雄勝率 {win}% · {champion} 未列出",
@@ -1775,7 +1766,9 @@
       "utility": "輔助",
       "hybrid": "混合"
     },
-    "mostBuilt": "最多人出"
+    "mostBuilt": "最多人出",
+    "pickFoot": "依勝率排序，只比 {min} 場以上的核心；綠色或紅色數字是和同流派相比。",
+    "allBuilds": "在攻略頁看全部出裝"
   },
   "loadout": {
     "title": "{champion} 的出場配置",

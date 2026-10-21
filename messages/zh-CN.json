@@ -1268,12 +1268,6 @@
     "legendThin": "外框：数据不足，或评级取决于来源数据中未确认的单位",
     "legendSource": "评级与胜率都是所有英雄合计：数据来源只公布所有英雄合计的强化结果，不分英雄。“出现”是来源给出的 {champion} 出现率（来源未定义，因此不是选取率）；来源每位英雄只列出少数强化，其余标示为未列出。",
     "items": "装备",
-    "bootsLine": "胜率 {win}% · 选取 {pick}%",
-    "buildOrderHeading": "出装顺序 · 胜率从高到低",
-    "mostBuilt": "最多人出",
-    "buildCloseCall": "难分高下：#{a} 和 #{b} 太接近，无法区分。",
-    "buildCaveat": "只列出至少 1% 对局使用的路线。胜率只计算完成该路线的对局，请比较路线之间，而不是与 {champion} 的整体胜率比较。",
-    "noBuilds": "目前没有足够常见的出装顺序可以排名。",
     "noAds": "这个界面对所有人都没有广告和升级提示。",
     "unavailable": "评级暂时无法提供。",
     "gradeLabel": "评级 {letter}，所有英雄合计",
@@ -1282,9 +1276,6 @@
     "howWeRank": "我们如何评级",
     "openPick": "打开 {champion} 的选择界面",
     "offlineReady": "已保存为离线可用",
-    "gradeLabelOwn": "评级 {letter}",
-    "winShort": "胜率 {win}%",
-    "pickShort": "选取 {pick}%",
     "staleWarning": "数据已超过两天",
     "mixedRarities": "这些卡来自不同稀有度。各稀有度只与同稀有度比较评级，因此无法指定单一选择：请比较评级。",
     "cardLineUnlisted": "所有英雄胜率 {win}% · {champion} 未列出",
@@ -1775,7 +1766,9 @@
       "utility": "辅助",
       "hybrid": "混合"
     },
-    "mostBuilt": "最多人出"
+    "mostBuilt": "最多人出",
+    "pickFoot": "按胜率排序，只比 {min} 场以上的核心；绿色或红色数字是和同流派相比。",
+    "allBuilds": "在攻略页看全部出装"
   },
   "loadout": {
     "title": "{champion} 的出场配置",
