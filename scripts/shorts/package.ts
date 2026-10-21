@@ -242,6 +242,7 @@ function checklist(input: PackageInput): string[] {
       : input.kind === "headliners"
         ? "Compare each band's name and rule with the game client or Riot's 26.21 notes. If the clip's first card says PBE, wait for the live client's text before posting."
         : "Compare every number and wording with the game or Riot's notes (the data is a CommunityDragon diff and the PBE can change again).",
+    "Pick cover.png as the cover: the clip loops into an empty stage, so its first frame is blank.",
     "Add a licensed sound inside the app; no music is baked into the file.",
     "Paste the description as it is: it carries the data credit and the Riot disclaimer.",
     "Add no statistics, tiers or advice in the title, caption or comments.",

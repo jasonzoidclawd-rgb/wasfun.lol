@@ -257,6 +257,7 @@ nextjs-portal, [data-nextjs-toast], [data-nextjs-dev-tools-button] { display: no
   animation: wordpop .34s cubic-bezier(.2,.9,.25,1.05) both paused; animation-delay: calc((var(--d, 0) - var(--t)) * 1s); }
 .hw.accent { color: var(--subject); transform-origin: 0 100%; text-shadow: 0 0 34px color-mix(in oklab, var(--subject) 55%, transparent); }
 .hl { white-space: nowrap; line-height: .94; }
+.cjk .hl, .cjk .hw { line-height: 1.14; }
 @keyframes wordpop { from { opacity: 0; transform: translateY(38px) scale(.9); } to { opacity: 1; transform: none; } }
 .pips { display: flex; gap: 6px; margin-top: 12px; }
 .pips i { display: block; width: 26px; height: 6px; background: #2a2636; }
@@ -320,6 +321,10 @@ nextjs-portal, [data-nextjs-toast], [data-nextjs-dev-tools-button] { display: no
 /* the art flies from poster size into the header, so the cut from the hook to the reading scene is one move */
 .xhead .art.flip { position: relative; z-index: 3; transform-origin: 0 0; animation: flip .5s cubic-bezier(.2,.8,.2,1) both paused; animation-delay: calc((0 - var(--t)) * 1s); }
 @keyframes flip { from { transform: translate(0, 30px) scale(2.1667); } to { transform: none; } }
+/* the art rings out each time a counted figure lands, so the text and the picture move together */
+.pulse { position: absolute; left: 0; top: 6px; width: 120px; height: 120px; border-radius: 22px; border: 3px solid var(--rc); box-sizing: border-box; pointer-events: none; opacity: 0;
+  animation: pulse .8s cubic-bezier(.2,.7,.3,1) forwards paused; animation-delay: calc((var(--d, 0) - var(--t)) * 1s); }
+@keyframes pulse { 0% { opacity: .85; transform: scale(1); } 100% { opacity: 0; transform: scale(2.1); } }
 .xhead .art { filter: drop-shadow(0 0 calc(7px + 6px * sin(calc(var(--t) * 2.6))) color-mix(in oklab, var(--rc, var(--accent)) 70%, transparent)); }
 /* motes: slow lights rising through the frame, one pass each, on the same clock */
 .mote { position: absolute; left: var(--x); top: 0; width: var(--s); height: var(--s); border-radius: 50%; background: var(--subject); pointer-events: none;
@@ -375,10 +380,12 @@ function artMarkup(art, rarity, cls = "") {
   return `<div class="art ${kind} ${cls}" style="--rc:${rc}" ${attrs}><span class="ring"></span><span class="tile">${img}</span><span class="sheen"></span></div>`;
 }
 
-/** Slow lights rising through the frame (positions fixed, motion on the scene clock). */
-function motesMarkup(n = 14) {
+/** Slow lights rising through the frame (positions fixed, motion on the scene clock). `gutters` keeps them out of the text column. */
+function motesMarkup(n = 14, gutters = false) {
   return Array.from({ length: n }, (_, i) => {
-    const x = Math.round(((i * 0.618034 + 0.13) % 1) * 500 + 14);
+    const unit = (i * 0.618034 + 0.13) % 1;
+    // In the reading scene the lights keep to the margins: next to a word a speck reads as a stray full stop.
+    const x = gutters ? (i % 2 ? Math.round(486 + unit * 40) : Math.round(5 + unit * 16)) : Math.round(unit * 500 + 14);
     const size = 3 + (i % 3);
     const speed = 22 + ((i * 7) % 5) * 7;
     const offset = ((i * 0.37) % 1) * 11;
@@ -438,14 +445,21 @@ function stagePieces(runs) {
   }
   return out;
 }
-function stageLineMarkup(line, nextAt) {
+/** The pieces of a line with the second each is reached, by width. */
+function stageTimed(line) {
   const pieces = stagePieces(line.runs);
   const total = pieces.reduce((n, p) => n + unitsOf(p.text), 0) || 1;
   let seen = 0;
-  const words = pieces
+  return pieces.map((p) => {
+    const d = line.at + line.read * (seen / total);
+    seen += unitsOf(p.text);
+    return { ...p, d };
+  });
+}
+function stageLineMarkup(line, nextAt) {
+  const words = stageTimed(line)
     .map((p) => {
-      const d = (line.at + line.read * (seen / total)).toFixed(2);
-      seen += unitsOf(p.text);
+      const d = p.d.toFixed(2);
       if (p.space) return esc(p.text);
       const cls = `w${p.num ? " n" : ""}${p.count ? " cn" : ""}`;
       const count = p.count ? ` data-count="${esc(p.text)}" data-at="${d}" data-dur="0.7"` : "";
@@ -499,9 +513,12 @@ function cardScene(scene) {
     return `
       <div class="card subject"></div>
       <div class="beam" style="--bx:80%;--ph:1.3;opacity:.3"></div>
-      ${motesMarkup()}
+      ${motesMarkup(12, true)}
       <div class="brand"><i></i>wasfun.lol</div>
       <div class="xcol" style="--rc:${scene.color}">
+        ${scene.lines
+          .flatMap((line) => stageTimed(line).filter((p) => p.count).map((p) => `<i class="pulse" style="--d:${p.d.toFixed(2)}"></i>`))
+          .join("")}
         <div class="xhead">
           ${artMarkup(scene.art, scene.rarity, "flip")}
           <div style="min-width:0"><div class="kicker rise" style="--d:.22;margin-bottom:10px;font-size:18px">${esc(scene.kicker)}</div>
@@ -930,6 +947,13 @@ for (const scene of scenes) {
     lastFrame = buf;
     await new Promise((resolve) => (ffmpeg.stdin.write(buf) ? resolve() : ffmpeg.stdin.once("drain", resolve)));
     if (frame % 60 === 0) console.error(`  frame ${frame}/${frames}`);
+  }
+
+  // Frame 0 is the empty stage on purpose (the clip loops into it), so a platform that takes it as the cover
+  // shows nothing: write the opening scene's poster moment next to the clip.
+  if (stillsDir && sceneIndex === 0 && scene.type !== "site") {
+    await page.evaluate((t) => window.__tick(t), Math.min(1, Math.max(0.3, scene.dur - 0.2)));
+    await page.screenshot({ path: path.join(stillsDir, "..", "cover.png") });
   }
 
   // Final state of the scene: every animation done, for the audit and the still.

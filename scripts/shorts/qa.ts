@@ -207,7 +207,7 @@ export function checkRenderReport(report: RenderReport, options: { allowFixtureA
   const findings: Finding[] = [];
   if (typeof report.loopDiff === "number" && report.loopDiff > MAX_LOOP_DIFF) {
     findings.push({
-      severity: "warning",
+      severity: "warn",
       check: "loop",
       message: `the last frame differs from the first by ${report.loopDiff.toFixed(1)} (limit ${MAX_LOOP_DIFF}): the clip will jump when it loops`,
     });

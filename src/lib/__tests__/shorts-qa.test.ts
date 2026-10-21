@@ -167,7 +167,7 @@ describe("checkRenderReport", () => {
     expect(checkRenderReport(report({ loopDiff: null }))).toEqual([]);
     expect(checkRenderReport(report())).toEqual([]);
     const findings = checkRenderReport(report({ loopDiff: 14 }));
-    expect(findings).toEqual([expect.objectContaining({ severity: "warning", check: "loop" })]);
+    expect(findings).toEqual([expect.objectContaining({ severity: "warn", check: "loop" })]);
   });
 
   it("passes a clean render", () => {

@@ -22,7 +22,7 @@ Each stage also runs alone (`plan`, `render <dir>`, `qa <dir>`, `package <dir>`)
 
 | Candidate id | Clip | Source |
 | --- | --- | --- |
-| `augment:<slug>` | The augment's art in colour, then its own text read along word by word (the first sentence as the headline, the big figures counting up, one pip per stack for "up to N" stacks), about 15 s | `augments.json` (live augments) |
+| `augment:<slug>` | The augment's art in colour, then its own text read along word by word (long sentences cut at their clauses, a short first beat as the headline, the big figures counting up and the art ringing out as each lands, one pip per stack for "up to N" stacks), about 15 s | `augments.json` (live augments) |
 | `headliner:all` | "Every Mayhem game gets a Headliner": one coloured card per band with Riot's own rule text, a recap grid, a comment question, 25 s | `headliners.json` (says PBE and not final until the file comes from the live client) |
 | `reword:<augment\|item>:<slug>` | Before/after wording with the changed words marked | `pbe-preview.json` text events |
 | `patch:<version\|latest>` | Patch-day lists: champion and item changes with buff/nerf marks, then the site | `patch-notes.json` (a CommunityDragon diff) |
@@ -37,6 +37,7 @@ Each stage also runs alone (`plan`, `render <dir>`, `qa <dir>`, `package <dir>`)
   - Colour: each scene has one subject colour (the augment's rarity colour, a Headliner band's colour). They are ours, never a grade and never Riot's artwork.
 - **qa** (`qa.ts`): banned-word copy lint (win rate, best/pick advice, tier letters, new-augment counts, endorsement claims), 10–30 s length, closing disclaimer, each quote re-read from its source file, a re-plan that must give the same scenes (so a clip rendered before a data refresh cannot go out stale), and the render audit. Placeholder art (`--fixture-art`) fails QA unless `--allow-fixture-art`, so a layout preview cannot be posted by mistake.
 - **package** (`package.ts`): YouTube / Bilibili titles and descriptions, a TikTok caption, tracked links (`utm_source=<platform>&utm_medium=short&utm_campaign=<kind>`), the data credit, the Riot disclaimer and a before-posting checklist.
+- **cover**: `render` also writes `cover.png`, the opening scene's poster moment; the clip's own frame 0 is the empty stage it loops into, so set the cover by hand when posting.
 - **review**: `review.md` lists QA results, what the clip quotes and where from, the captions and the checklist. `contact-sheet.png` shows one still per scene.
 
 ## Real art needs a network
