@@ -1,4 +1,7 @@
 name: Update Data
+# Patch Watch passes the upstream change it saw; the title lets it tell a
+# repeat of the same change from a new one.
+run-name: Update Data${{ inputs.reason && format(' ({0})', inputs.reason) || '' }}
 
 on:
   # A source-of-truth pipeline workflow change can trigger its own full,
@@ -11,6 +14,11 @@ on:
     - cron: '0 22 * * *'   # 22:00 UTC = 06:00 Taipei
     - cron: '0 10 * * *'   # second daily refresh (also guards against a dropped schedule event)
   workflow_dispatch:
+    inputs:
+      reason:
+        description: 'Why this run started (set by Patch Watch)'
+        required: false
+        default: ''
 
 concurrency:
   group: data-pipeline-${{ github.ref }}

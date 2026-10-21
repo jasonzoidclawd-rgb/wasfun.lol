@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import json
 import sys
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Callable
 
@@ -29,6 +30,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PUBLIC_DIR = ROOT / "public" / "data"
 INTERNAL_DIR = ROOT / "data" / "internal"
 SNAPSHOT_TYPES = ("augment", "champion", "item")
+REPEAT_WINDOW = timedelta(hours=6)
 
 
 def _read_json(path: Path) -> Any:
@@ -77,14 +79,21 @@ def decide(
     cdragon_build: str | None,
 ) -> dict[str, Any]:
     reasons: list[str] = []
+    signals: list[str] = []
     if riot_is_newer(published, riot_patch):
         reasons.append(f"riot: patch notes {riot_patch} newer than published {published}")
+        signals.append(f"riot {riot_patch}")
     if cdragon_build and builds != {cdragon_build}:
         shown = ", ".join(sorted(builds)) or "none"
         reasons.append(f"cdragon: latest build {cdragon_build} differs from snapshots ({shown})")
+        signals.append(f"cdragon {cdragon_build.split('+', 1)[0]}")
     return {
         "refresh": bool(reasons),
         "reasons": reasons,
+        # Names the change, not the time: the watcher starts one refresh per
+        # signature, so Riot's notes (a day early) never hold back the game
+        # files' roll, and a change that keeps failing retries only slowly.
+        "signature": "; ".join(signals),
         "published_patch": published,
         "published_builds": sorted(builds),
         "riot_patch": riot_patch,
@@ -131,6 +140,34 @@ def main(
     return verdict
 
 
+def started_recently(
+    runs: list[dict[str, Any]],
+    signature: str,
+    now: datetime | None = None,
+) -> bool:
+    """Did a dispatched Update Data run for this signature start in the window?
+
+    `runs` is `gh run list --json createdAt,displayTitle`; Update Data's
+    run-name puts the dispatch reason in parentheses after its name.
+    """
+    cutoff = (now or datetime.now(timezone.utc)) - REPEAT_WINDOW
+    for run in runs:
+        if f"({signature})" not in str(run.get("displayTitle", "")):
+            continue
+        try:
+            created = datetime.fromisoformat(str(run.get("createdAt", "")).replace("Z", "+00:00"))
+        except ValueError:
+            continue
+        if created > cutoff:
+            return True
+    return False
+
+
 if __name__ == "__main__":
-    json.dump(main(), sys.stdout, indent=2)
-    sys.stdout.write("\n")
+    if len(sys.argv) == 3 and sys.argv[1] == "--started-recently":
+        # Usage: --started-recently runs.json, with the signature on stdin.
+        runs = json.loads(Path(sys.argv[2]).read_text(encoding="utf-8"))
+        print("yes" if started_recently(runs, sys.stdin.read().strip()) else "no")
+    else:
+        json.dump(main(), sys.stdout, indent=2)
+        sys.stdout.write("\n")

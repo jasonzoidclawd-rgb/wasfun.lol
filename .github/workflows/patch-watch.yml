@@ -37,9 +37,11 @@ jobs:
           refresh=$(python3 -c "import json; print('yes' if json.load(open('upstream.json'))['refresh'] else 'no')")
           echo "refresh=$refresh" >> "$GITHUB_OUTPUT"
 
-      # At most one watcher-started refresh per 6 hours, so a source that keeps
-      # differing (a refresh that fails, a build the pipeline rejects) cannot
-      # queue a 30-minute job on the Mac every hour.
+      # One refresh per change: a signature (e.g. "cdragon 16.21.8298620")
+      # already dispatched in the last 6 hours is not started again, so a
+      # change that keeps differing (a refresh that fails, a build the pipeline
+      # rejects) cannot queue a 30-minute job on the Mac every hour, while a
+      # new change (the game files rolling after Riot's notes) never waits.
       - name: Start Update Data when Riot or CommunityDragon moved
         if: steps.check.outputs.refresh == 'yes'
         env:
@@ -51,12 +53,13 @@ jobs:
             echo "Update Data is already queued or running; nothing to start."
             exit 0
           fi
-          since=$(python3 -c "from datetime import datetime, timedelta, timezone; print((datetime.now(timezone.utc) - timedelta(hours=6)).strftime('%Y-%m-%dT%H:%M:%SZ'))")
-          recent=$(gh run list --workflow "Update Data" --event workflow_dispatch --limit 20 --json createdAt \
-            --jq "[.[] | select(.createdAt > \"$since\")] | length")
-          if [ "$recent" != "0" ]; then
-            echo "A dispatched Update Data run started after $since; waiting for the next window."
+          signature=$(python3 -c "import json; print(json.load(open('upstream.json'))['signature'])")
+          gh run list --workflow "Update Data" --event workflow_dispatch --limit 30 \
+            --json createdAt,displayTitle > dispatched.json
+          repeat=$(printf '%s' "$signature" | python3 scripts/check_upstream_change.py --started-recently dispatched.json)
+          if [ "$repeat" = "yes" ]; then
+            echo "Already started a refresh for \"$signature\" in the last 6 hours."
             exit 0
           fi
-          gh workflow run "Update Data"
-          echo "Started Update Data."
+          gh workflow run "Update Data" -f reason="$signature"
+          echo "Started Update Data for $signature."
