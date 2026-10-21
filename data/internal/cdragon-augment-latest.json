@@ -3,9 +3,9 @@
   "entity_type": "augment",
   "branch": "latest",
   "lane": "live",
-  "source_version": "16.20.8248524+branch.releases-16-20.content.release",
+  "source_version": "16.21.8298620+branch.releases-16-21.content.release",
   "source_patch_label": "26.21",
-  "observed_at": "2026-10-21T00:32:05.749208Z",
+  "observed_at": "2026-10-21T15:48:18.828108Z",
   "source_url": "",
   "entities": [
     {
@@ -1378,30 +1378,6 @@
     },
     {
       "fields": {
-        "name": "High Roller",
-        "rarity": "prismatic",
-        "tooltip": "Nearby enemies have a chance to drop Stat Anvils on death."
-      },
-      "id": "ARAM_HighRoller",
-      "names": {
-        "de": "Würfelspieler",
-        "en": "High Roller",
-        "es": "Derrochador",
-        "fr": "Flambeur",
-        "ja": "ギャンブラー",
-        "ko": "도박꾼",
-        "pl": "Fart",
-        "pt-BR": "Experiente",
-        "ru": "Азартный игрок",
-        "tr": "Talihli",
-        "vi": "Tay Bạc",
-        "zh-CN": "掷骰狂人",
-        "zh-TW": "土豪賭客"
-      },
-      "slug": "high-roller"
-    },
-    {
-      "fields": {
         "name": "Holy Fire",
         "rarity": "gold",
         "tooltip": "<healing>Healing</healing> or <shield>Shielding</shield> applies an infinitely stacking <keywordMajor>Burn</keywordMajor> to a nearby enemy, dealing up to <magicDamage>@BurnPercentMax*100@% max Health magic damage</magicDamage> over @BurnDuration@ seconds (minimum @BurnPercentMin*100@%).<br><br>Damage scales with the relative size of the <healing>heal</healing> or <shield>Shielding</shield> to the <scaleHealth>max Health</scaleHealth> of the champion being aided.<br><br>Damage Dealt: @f2@"
@@ -1620,7 +1596,7 @@
       "fields": {
         "name": "Jeweled Gauntlet",
         "rarity": "prismatic",
-        "tooltip": "Your Abilities can <crit>Critically Strike</crit> for @CritDamage*100@% total damage.<br><br>Gain <crit>%i:scaleCrit% @CritGranted@ Crit Chance</crit>.<br><br>Bonus Damage: @f2@"
+        "tooltip": "Your Abilities can <crit>Critically Strike</crit> for @CritDamageTooltip@% increased damage.<br><br>Gain <crit>%i:scaleCrit% @CritGranted@ Crit Chance</crit>.<br><br>Damage Dealt to Champions: @f2@"
       },
       "id": "ARAM_JeweledGauntlet",
       "names": {
@@ -1963,30 +1939,6 @@
         "zh-TW": "裂地龍魂"
       },
       "slug": "mountain-soul"
-    },
-    {
-      "fields": {
-        "name": "Multishot",
-        "rarity": "prismatic",
-        "tooltip": ""
-      },
-      "id": "ARAM_Multishot",
-      "names": {
-        "de": "Mehrfachschuss",
-        "en": "Multishot",
-        "es": "Multidisparo",
-        "fr": "Multiples coups",
-        "ja": "マルチショット",
-        "ko": "다중 공격",
-        "pl": "Wielostrzał",
-        "pt-BR": "Disparos Múltiplos",
-        "ru": "Град снарядов",
-        "tr": "Çoklu Atış",
-        "vi": "Bắn Liên Hoàn",
-        "zh-CN": "多重射击",
-        "zh-TW": "多重射擊"
-      },
-      "slug": "multishot"
     },
     {
       "fields": {
@@ -3544,7 +3496,7 @@
       "fields": {
         "name": "Upgrade Immolate",
         "rarity": "silver",
-        "tooltip": "<attention>Hollow Radiance</attention> and <attention>Sunfire Aegis</attention> grant <gold>@GoldPerTick@ Gold</gold> per target affected with Immolate.  Gain <gold>250 Gold</gold>.<br><br>Gold Earned: @f1@"
+        "tooltip": "<attention>Hollow Radiance</attention> and <attention>Sunfire Aegis</attention> grant <gold>@GoldPerTick@ Gold</gold> per target affected with Immolate. Gain <gold>250 Gold</gold>.<br><br>Gold Earned: @f1@"
       },
       "id": "ARAM_Upgrade_Immolate",
       "names": {
@@ -5015,18 +4967,6 @@
         "zh-TW": "搗蛋鬼"
       },
       "slug": "poltergeist"
-    },
-    {
-      "fields": {
-        "name": "Poro Stampede",
-        "rarity": "prismatic",
-        "tooltip": ""
-      },
-      "id": "PoroCharge_Active",
-      "names": {
-        "en": "Poro Stampede"
-      },
-      "slug": "poro-charge_-active"
     },
     {
       "fields": {

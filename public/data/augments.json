@@ -1,6 +1,6 @@
 {
   "patch": "26.20",
-  "scraped_at": "2026-10-21T00:17:12.826077+00:00",
+  "scraped_at": "2026-10-21T15:32:31.126482+00:00",
   "schemaVersion": "augment-truth-step5",
   "sources": {
     "definition": "data/internal/augment-base-catalog.json",
@@ -10,10 +10,10 @@
   "counts": {
     "augments": 284,
     "availability": {
-      "confirmed_live": 230,
+      "confirmed_live": 215,
       "candidate_registry_present": 1,
       "disabled": 8,
-      "removed": 44,
+      "removed": 59,
       "unverified_legacy": 1,
       "conflict": 0
     },
@@ -461,11 +461,11 @@
       ],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "removed"
       },
       "type": "standalone",
       "availability": {
-        "status": "confirmed_live"
+        "status": "removed"
       },
       "name_zh_TW": "奪命飛踢",
       "name_zh_CN": "飞身踢",
@@ -763,11 +763,11 @@
       ],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "removed"
       },
       "type": "standalone",
       "availability": {
-        "status": "confirmed_live"
+        "status": "removed"
       },
       "name_zh_TW": "燃燒利息",
       "name_zh_CN": "炽燃利息",
@@ -2029,11 +2029,14 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "removed",
+        "lifecycle_patch": "26.21",
+        "lifecycle_event": "removed",
+        "lifecycle_provenance": "snapshot_diff"
       },
       "type": "standalone",
       "availability": {
-        "status": "confirmed_live"
+        "status": "removed"
       },
       "name_zh_TW": "土豪賭客",
       "name_zh_CN": "掷骰狂人",
@@ -2787,11 +2790,11 @@
       ],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "removed"
       },
       "type": "standalone",
       "availability": {
-        "status": "confirmed_live"
+        "status": "removed"
       },
       "name_zh_TW": "旋風鎚",
       "name_zh_CN": "连拨击锤",
@@ -4562,11 +4565,11 @@
       ],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "removed"
       },
       "type": "standalone",
       "availability": {
-        "status": "confirmed_live"
+        "status": "removed"
       },
       "name_zh_TW": "天降戰熊",
       "name_zh_CN": "空投熊",
@@ -5882,7 +5885,7 @@
       "wikiDescription": "Your launch with the Cannon Launcher is now empowered, increasing the launch range by 12,000 units and the impact damage by 50%, as well as the travel speed by a significant amount. Additionally, your Recall is now functional and is upgraded to Empowered Recall. Total launch range is 18,500 units, reduced to 16,500 after your team's Outer turret is destroyed. Increased impact damage is 180 – 690 (based on level) magic damage.",
       "wikiRarity": "gold",
       "description_zh_TW": "回城進入你的砲擊發射器。它的射程、砲彈速度和傷害都大幅提升。",
-      "description_zh_CN": "回城并进入到你的加农炮发射器。它的范围、飞行速度和伤害已经得到显著提升。",
+      "description_zh_CN": "回城并进入到你的加农炮发射器。它的距离、飞行速度和伤害已经得到显著提升。",
       "description_ja": "リコールで「キャノンランチャー」に入る。射程、移動速度、ダメージが大幅に増加する。",
       "description_ko": "귀환하여 대포 발사기에 탑승하세요. 발사기의 사거리, 이동 속도, 피해량이 대폭 증가했습니다.",
       "description_es": "Al usar la retirada, entras a un cañón lanzador con mucho alcance que tiene velocidad de desplazamiento aumentada e inflige una gran cantidad de daño.",
@@ -5892,7 +5895,7 @@
       "description_ru": "Используйте Возвращение, чтобы сесть в пусковую пушку, значительно повышающую дальность и скорость полета и наносимый при приземлении урон.",
       "description_vi": "Biến Về để chui vào Súng Đại Bác của bạn. Nó có tầm bắn, tốc độ bay và sát thương tăng lên đáng kể.",
       "description_tr": "Topatar'ına girmek için üsse dön. Menzili, seyahat hızı ve hasarı önemli ölçüde arttı.",
-      "description_pl": "Użyj Powrotu, by wejść do swojej Wyrzutni Działowej. Ma znacznie zwiększony zasięg, prędkość pocisku i obrażenia."
+      "description_pl": "Użyj Powrotu, by wejść do swojej Wyrzutni Działowej. Ma znacznie zwiększony zasięg, prędkość wyrzutu i obrażenia."
     },
     {
       "augmentId": "ItsGoTime",
@@ -6928,11 +6931,11 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "removed"
       },
       "type": "standalone",
       "availability": {
-        "status": "confirmed_live"
+        "status": "removed"
       },
       "name_zh_TW": "哎呀，我的金幣！",
       "name_zh_CN": "哎哟，我的硬币！",
@@ -8606,11 +8609,11 @@
       ],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "removed"
       },
       "type": "standalone",
       "availability": {
-        "status": "confirmed_live"
+        "status": "removed"
       },
       "name_zh_TW": "靈魂淨化",
       "name_zh_CN": "心灵净化",
@@ -9184,14 +9187,14 @@
       "description_zh_CN": "获得%i:scaleHealShield%@HSAmp*100@%治疗和护盾强度。获得至高天诺言作为一个召唤师技能。 警惕 传送至你的友军并在着陆时提供持续@ShieldDuration@秒的@ShieldAmount@护盾值。",
       "description_ja": "体力回復およびシールド効果が%i:scaleHealShield% @HSAmp*100@%増加する。サモナースペルとして荘厳の天球の約束を獲得する。 警戒 味方のところまでテレポートし、到着後@ShieldDuration@秒間、耐久値@ShieldAmount@のシールドを付与する。",
       "description_ko": "체력 회복 및 보호막 효과%i:scaleHealShield%가 @HSAmp*100@% 증가합니다. 창공의 서약 소환사 주문을 얻습니다. 경계 아군에게 순간이동하고, 착지 후 @ShieldDuration@초 동안 @ShieldAmount@의 피해를 흡수하는 보호막을 부여합니다.",
-      "description_es": "Obtienes un @HSAmp*100@% de poder de curaciones y escudos (%i:scaleHealShield%). Obtienes Promesa Empírea como hechizo de invocador. Vigilancia Te teletransportas hacia un aliado y obtienes un escudo que absorbe @ShieldAmount@ de daño y dura @ShieldDuration@ seg al llegar a destino.",
-      "description_pt_BR": "Recebe %i:scaleHealShield% @HSAmp*100@% de Resistência do Escudo e Cura. Recebe o Feitiço de Invocador Promessa Empírea. Vigilância Teleporta-se até um aliado e concede @ShieldAmount@ de Escudo por @ShieldDuration@s ao aterrissar.",
+      "description_es": "Obtienes un %i:scaleHealShield% @HSAmp*100@% de poder de curaciones y escudos. Obtienes Promesa Empírea como hechizo de invocador. Vigilancia Te teletransportas hacia un aliado y obtienes un escudo que absorbe @ShieldAmount@ de daño y dura @ShieldDuration@ seg al llegar a destino.",
+      "description_pt_BR": "Recebe %i:scaleHealShield% @HSAmp*100@% de Potência de Escudo e Cura. Recebe o Feitiço de Invocador Promessa Empírea. Vigilância Teleporta-se até um aliado e concede @ShieldAmount@ de Escudo por @ShieldDuration@s ao chegar no local.",
       "description_de": "Du erhältst %i:scaleHealShield% @HSAmp*100@ % Heil- und Schildkraft. Du erhältst Elysisches Versprechen als Beschwörerzauber. Wachsamkeit Du teleportierst dich zu einem Verbündeten und gewährst ihm @ShieldDuration@ Sekunden lang einen Schild in Höhe von @ShieldAmount@.",
       "description_fr": "Vous gagnez %i:scaleHealShield% @HSAmp*100@% d'efficacité des soins et des boucliers. Vous obtenez le sort d'invocateur Promesse empyréenne. Vigilance Vous vous téléportez à l'emplacement d'un allié puis vous gagnez un bouclier de @ShieldAmount@ PV pendant @ShieldDuration@ sec.",
       "description_ru": "Вы получаете %i:scaleHealShield% @HSAmp*100@% эффективности лечения и щитов. Также вы получаете заклинание призывателя Эмпирейское обещание. Бдительность Вы телепортируетесь к союзнику и накладываете на него щит прочностью @ShieldAmount@ на @ShieldDuration@ сек.",
       "description_vi": "Nhận %i:scaleHealShield% @HSAmp*100@% Sức Mạnh Hồi Máu & Lá Chắn. Nhận Phép Bổ Trợ Nhẫn Hỏa Ảnh. Vệ Binh Dịch chuyển đến một đồng đội và trao @ShieldAmount@ Lá Chắn trong @ShieldDuration@ giây khi tới nơi.",
-      "description_tr": "%@HSAmp*100@ %i:scaleHealShield% İyileştirme ve Kalkan Gücü kazanırsın. Arş Hükümdarı'nın Güvencesi sihirdar büyüsünü kazanırsın. Tetikte Bir takım arkadaşına ışınlanıp konuma ulaştığında @ShieldDuration@ saniyeliğine @ShieldAmount@ Kalkan verirsin.",
-      "description_pl": "Zyskujesz %i:scaleHealShield% @HSAmp*100@% siły leczenia i tarcz. Otrzymujesz Empirejską Obietnicę jako czar przywoływacza. Czujność Teleportujesz się do sojusznika i po wylądowaniu przyznajesz mu @ShieldAmount@ pkt. tarczy na @ShieldDuration@ sek."
+      "description_tr": "%@HSAmp*100@ İyileştirme ve Kalkan Gücü %i:scaleHealShield% kazanırsın. Arş Hükümdarı'nın Güvencesi sihirdar büyüsünü kazanırsın. Tetikte Bir takım arkadaşına ışınlanıp konuma ulaştığında @ShieldDuration@ saniyeliğine @ShieldAmount@ Kalkan verirsin.",
+      "description_pl": "Zyskujesz %i:scaleHealShield% @HSAmp*100@% siły leczenia i tarcz. Otrzymujesz Empirejską Obietnicę jako czar przywoływacza. Czujność Teleportujesz się do sojusznika i po wylądowaniu osłaniasz go tarczą o wytrzymałości @ShieldAmount@ pkt. na @ShieldDuration@ sek."
     },
     {
       "augmentId": "KillSecured",
@@ -9695,11 +9698,11 @@
       ],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "removed"
       },
       "type": "standalone",
       "availability": {
-        "status": "confirmed_live"
+        "status": "removed"
       },
       "name_zh_TW": "躲草叢",
       "name_zh_CN": "藏身草丛",
@@ -10107,11 +10110,11 @@
       ],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "removed"
       },
       "type": "standalone",
       "availability": {
-        "status": "confirmed_live"
+        "status": "removed"
       },
       "name_zh_TW": "共享治療",
       "name_zh_CN": "我们的治疗",
@@ -10461,11 +10464,14 @@
       ],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "removed",
+        "lifecycle_patch": "26.21",
+        "lifecycle_event": "removed",
+        "lifecycle_provenance": "snapshot_diff"
       },
       "type": "ability",
       "availability": {
-        "status": "confirmed_live"
+        "status": "removed"
       },
       "name_zh_TW": "多重射擊",
       "name_zh_CN": "多重射击",
@@ -10917,11 +10923,11 @@
       ],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "removed"
       },
       "type": "standalone",
       "availability": {
-        "status": "confirmed_live"
+        "status": "removed"
       },
       "name_zh_TW": "次元轉移",
       "name_zh_CN": "位面转移",
@@ -10978,11 +10984,11 @@
       ],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "removed"
       },
       "type": "quest",
       "availability": {
-        "status": "confirmed_live"
+        "status": "removed"
       },
       "name_zh_TW": "普羅衝鋒",
       "name_zh_CN": "魄罗蛮冲",
@@ -10997,19 +11003,7 @@
       "name_tr": "Poro Sürüsü",
       "name_pl": "Pęd Poro",
       "wikiDescription": "Poro-Snaxes will now randomly appear around you every 25 – 15 (based on level) seconds. You can pick up a Poro-Snax by moving over it, granting you a Poro-Snax charge. Poro-Snaxes will not spawn while you are at the maximum number of Poro-Snax charges (2). Feeding a Poro with a Poro-Snax generates a stack of Poro Love. At 5 stacks, you are granted the Poro Charge summoner spell and are prompted to replace one of your summoner spells with it. You are then assigned with quests that require you to reach a certain amount of Poro Love stacks. There are nine quest tiers, and each completed tier rewards you with an additional Poro wave for Poro Charge. Poro Charge: After a 1-second delay, you unleash a stampede of Poros, summoning a phalanx of 5 massive Poros that charge forward in the target direction. Enemies hit by the charge are dealt 100 – 200 (based on level) (+ 20 per Poro Love stack) physical damage, reduced to 15% against minions, and slowed by 85% for 2 seconds. Each Poro stops upon colliding with an enemy champion. Fire additional waves of Poros based on the number of Poro Love stacks you have. Each subsequent wave is fired 0.75 seconds after the previous one. Enemy champions take 50% damage from subsequent waves that hit them.",
-      "wikiRarity": "prismatic",
-      "description_zh_TW": "任務：收集普羅點心並餵食@QuestRequirement@普羅。 獎勵：召喚師技能「普羅衝鋒」——向敵方隊伍發射一波波超可愛又超危險的普羅。任務每升一級，就能發射更多次普羅。 「喔呵！你看看他們多可愛啊！」——普羅牧人",
-      "description_zh_CN": "任务：收集【魄罗佳肴】并投喂@QuestRequirement@只魄罗 奖励：获得【魄罗冲锋】召唤师技能，可让魄罗们对敌方队伍发动几波攻势。每任务等级都会解锁额外的波次。 “噢吼！它们可真萌啊！”——魄罗驯养人",
-      "description_ja": "クエスト: 「ポロのおやつ」を集めて@QuestRequirement@体のポロにあげる。 報酬: サモナースペル「ポロチャージ」を獲得する。発動すると、敵チームに向かってポロの波を放つ。クエストレベルに応じて波の数が増加する。 「おや？なんて愛らしいんでしょう！」──ポロの世話係",
-      "description_ko": "퀘스트: 포로 간식을 모아 포로 @QuestRequirement@마리에게 줘야 합니다. 보상: 적 팀에게 포로 무리를 날리는 포로 돌격 소환사 주문을 얻습니다. 퀘스트 레벨당 추가 무리를 얻습니다. \"아! 어찌나 사랑스러운지!\" - 포로치기",
-      "description_es": "MISIÓN: Reúne Porogalletas y alimenta a @QuestRequirement@ poros. RECOMPENSA: Obtienes el hechizo de invocador Poroestampida, que lanza oleadas de poros contra el equipo enemigo. Por cada nivel de misión, lanzas más oleadas. \"¡Owwww! ¡Mira qué esponjositos son!\" — Pastor de poros",
-      "description_pt_BR": "MISSÃO: junte Poritos e alimente @QuestRequirement@ Poros. RECOMPENSA: recebe o Feitiço de Invocador Investida de Poro, que lança levas de Poros na equipe inimiga. Levas adicionais são habilitadas por Nível de Missão. ''Ahá! Olha que charme!'' — Pastor de Poros",
-      "description_de": "QUEST: Sammle Poro-Snacks und füttere @QuestRequirement@ Poros. BELOHNUNG: Du erhältst den Beschwörerzauber „Poro-Ansturm“, der Wellen von Poros auf das gegnerische Team schleudert. Zusätzliche Wellen werden pro Quest-Stufe freigeschaltet. „Oho! Sieh nur, wie bezaubernd sie sind!“ – Poro-Hirte",
-      "description_fr": "QUÊTE : obtenez des Poro-Snax et nourrissez @QuestRequirement@ Poros. RÉCOMPENSE : vous gagnez le sort d'invocateur Charge de Poro, qui lance des vagues de Poros sur l'équipe ennemie. Des vagues supplémentaires se débloquent à chaque niveau de quête. « Aha ! Regardez comme ils sont charmants ! » — Berger des Poros",
-      "description_ru": "ЗАДАНИЕ: соберите поро-снэки и накормите @QuestRequirement@ поро. НАГРАДА: вы получаете заклинание призывателя ''Натиск поро'', выпускающее волны поро в сторону вражеской команды (число волн зависит от ур. задания). ''Охо-хо, какие милахи!'' (пастух поро)",
-      "description_vi": "NHIỆM VỤ: Thu Thập Bánh Quy Poro và cho @QuestRequirement@ Poro ăn. PHẦN THƯỞNG: Nhận Phép Bổ Trợ Poro Đột Kích, cho phép bạn phóng những đợt Poro về phía đội địch. Các đợt tấn công bổ sung sẽ được mở khóa theo từng Cấp Nhiệm Vụ. \"Ô hô! Xem chúng dễ thương làm sao kìa!\" - Người Chăn Poro",
-      "description_tr": "HEDEF: Poro Yemi topla ve @QuestRequirement@ poro besle. ÖDÜL: Rakip takıma poro dalgaları gönderen Poro Hücumu sihirdar büyüsünü kazanırsın. Hedef seviyesi başına ilave dalgalar açılır. ''Yaaa, şunların sevimliliğine bak!'' - Poro Çobanı",
-      "description_pl": "ZADANIE: Zbierz Poro-Chrupki i nakarm @QuestRequirement@ Poro. NAGRODA: Zyskujesz czar przywoływacza Szarża Poro, który wystrzeliwuje fale Poro w kierunku wrogiej drużyny. Dodatkowe fale odblokowują się wraz z poziomem zadania. „Oho! Spójrzcie, jakie urocze!” — Pasterz Poro"
+      "wikiRarity": "prismatic"
     },
     {
       "slug": "mystery-augment",
@@ -11481,11 +11475,11 @@
       ],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "removed"
       },
       "type": "standalone",
       "availability": {
-        "status": "confirmed_live"
+        "status": "removed"
       },
       "name_zh_TW": "暴擊和施法",
       "name_zh_CN": "由暴生急",
@@ -11604,11 +11598,11 @@
       ],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "removed"
       },
       "type": "standalone",
       "availability": {
-        "status": "confirmed_live"
+        "status": "removed"
       },
       "name_zh_TW": "暴擊沖天炮",
       "name_zh_CN": "暴击飞弹",
@@ -12699,18 +12693,18 @@
       "name_pl": "Brylantowa Rękawica",
       "wikiDescription": "Your abilities can now critically strike for (145% + bonus critical damage) damage. Additionally, gain 25% (+ 4.5% per 100 AP) critical strike chance. If both Jeweled Gauntlet and Vulnerability are equipped, only rolls the critical strike chance of the augment that has the higher critical damage (or either if equal). The interaction between Jeweled Gauntlet and Vulnerability may behave incorrectly with persistent area damage effects.(bug)",
       "wikiRarity": "prismatic",
-      "description_zh_TW": "技能可以暴擊。 增加%i:scaleCrit% @CritGranted@%暴擊率。",
-      "description_zh_CN": "你的技能可以造成暴击。 获得%i:scaleCrit% @CritGranted@暴击几率。",
-      "description_ja": "スキルがクリティカル判定を持つ。 クリティカル率が%i:scaleCrit% @CritGranted@増加する。",
-      "description_ko": "스킬에 치명타가 적용될 수 있습니다. %i:scaleCrit% 치명타 확률이 @CritGranted@% 증가합니다.",
-      "description_es": "Tus habilidades pueden infligir golpes críticos. Obtienes un %i:scaleCrit% @CritGranted@% de Probabilidad de Golpe Crítico.",
-      "description_pt_BR": "Suas Habilidades podem causar Acerto Crítico. Recebe %i:scaleCrit% @CritGranted@% de Chance de Crítico.",
+      "description_zh_TW": "技能可以暴擊。 增加%i:scaleCrit% @CritGranted@暴擊率。",
+      "description_zh_CN": "你的技能可以造成暴击。 获得%i:scaleCrit%@CritGranted@%暴击几率。",
+      "description_ja": "スキルがクリティカル判定を持つ。 %i:scaleCrit%クリティカル率が@CritGranted@増加する。",
+      "description_ko": "스킬에 치명타가 적용될 수 있습니다. 치명타 확률%i:scaleCrit%을 @CritGranted@ 얻습니다.",
+      "description_es": "Tus habilidades pueden infligir golpes críticos. Obtienes un %i:scaleCrit% @CritGranted@ de Probabilidad de Golpe Crítico.",
+      "description_pt_BR": "Suas Habilidades podem causar Acerto Crítico. Recebe %i:scaleCrit% @CritGranted@ de Chance de Acerto Crítico.",
       "description_de": "Deine Fähigkeiten können kritisch treffen. Du erhältst %i:scaleCrit% @CritGranted@ Chance auf kritische Treffer.",
-      "description_fr": "Vos compétences peuvent infliger des coups critiques. Vous gagnez %i:scaleCrit% @CritGranted@% de chances de coup critique.",
-      "description_ru": "Ваши умения могут наносить крит. урон. Вы получаете %i:scaleCrit% @CritGranted@% шанса крит. удара.",
+      "description_fr": "Vos compétences peuvent infliger des coups critiques. Vous gagnez %i:scaleCrit% @CritGranted@ de chances de coup critique.",
+      "description_ru": "Ваши умения могут наносить крит. урон. Вы получаете %i:scaleCrit% @CritGranted@ шанса крит. удара.",
       "description_vi": "Kỹ năng của bạn có thể Chí Mạng. Nhận %i:scaleCrit% @CritGranted@ Tỉ Lệ Chí Mạng.",
       "description_tr": "Yeteneklerin kritik vuruş yapabilir. @CritGranted@ Kritik Vuruş İhtimali %i:scaleCrit% kazanırsın.",
-      "description_pl": "Twoje umiejętności mogą trafiać krytycznie. Zyskujesz %i:scaleCrit% @CritGranted@% szansy na trafienie krytyczne."
+      "description_pl": "Twoje umiejętności mogą trafiać krytycznie. Zyskujesz %i:scaleCrit% @CritGranted@ szansy na trafienie krytyczne."
     },
     {
       "augmentId": "ARAM_KeystoneConjurer",
@@ -13933,7 +13927,7 @@
         "zh_cn": "软弹啪叽抓",
         "ja": "スクイッシースラッピーグラブ",
         "ko": "말랑 찰싹 손",
-        "es": "Mano de la Amistad",
+        "es": "Manotazo Pegajoso",
         "pt_br": "Puxão Pegajoso",
         "de": "Weicher Klatsch-Griff",
         "fr": "Claque molle",
@@ -13957,7 +13951,7 @@
       "name_zh_CN": "软弹啪叽抓",
       "name_ja": "スクイッシースラッピーグラブ",
       "name_ko": "말랑 찰싹 손",
-      "name_es": "Mano de la Amistad",
+      "name_es": "Manotazo Pegajoso",
       "name_pt_BR": "Puxão Pegajoso",
       "name_de": "Weicher Klatsch-Griff",
       "name_fr": "Claque molle",
@@ -15395,11 +15389,11 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "removed"
       },
       "type": "standalone",
       "availability": {
-        "status": "confirmed_live"
+        "status": "removed"
       },
       "name_zh_TW": "大絕電腦",
       "name_zh_CN": "大招工具人",
