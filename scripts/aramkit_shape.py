@@ -94,6 +94,29 @@ def item_rows(detail: dict, rows: int = 10) -> dict:
     return out
 
 
+def augment_paths(value: object, path: str = "", out: dict | None = None) -> dict:
+    """Every key path (list indices folded to []) whose name mentions an augment: how often it
+    occurs, how often it is non-empty, and the first non-empty value's shape with two elements.
+    A few dozen lines, never the file."""
+    out = {} if out is None else out
+    if isinstance(value, dict):
+        for k, v in value.items():
+            p = f"{path}.{k}" if path else str(k)
+            if "augment" in str(k).lower():
+                seen = out.setdefault(p, {"occurs": 0, "nonEmpty": 0, "example": None})
+                seen["occurs"] += 1
+                if v not in (None, [], {}, ""):
+                    seen["nonEmpty"] += 1
+                    if seen["example"] is None:
+                        seen["example"] = ({"<list len>": len(v), "<first two>": [shape(x, 3) for x in v[:2]]}
+                                           if isinstance(v, list) else shape(v, 3))
+            augment_paths(v, p, out)
+    elif isinstance(value, list):
+        for v in value:
+            augment_paths(v, f"{path}[]", out)
+    return out
+
+
 def check() -> int:
     """The full lane into a scratch data dir; prints counts, writes nothing in the repo."""
     from aramkit_contract import ARAMKIT_CONTRACT
@@ -214,6 +237,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--champion", default="157", help="Riot numeric champion key (default Yasuo)")
     ap.add_argument("--check", action="store_true", help="then run the whole lane into a scratch dir (see above)")
     ap.add_argument("--items", action="store_true", help="also print the first rows of each item slot and build archetype")
+    ap.add_argument("--augments", action="store_true",
+                    help="also print every key path in champion-details that mentions an augment, with two samples")
     args = ap.parse_args(argv)
 
     client = AramkitHttpClient()
@@ -232,6 +257,10 @@ def main(argv: list[str] | None = None) -> int:
         print(f"\n== champion-details/{args.champion}.json items and builds (compact) ==")
         for key, value in item_rows(client.fetch_champion_detail_payload(args.champion)).items():
             print(f"{key} {json.dumps(value, separators=(',', ':'), ensure_ascii=False)}")
+    if args.augments:
+        print(f"\n== champion-details/{args.champion}.json augment-linked paths ==")
+        for key, value in augment_paths(client.fetch_champion_detail_payload(args.champion)).items():
+            print(f"{key} {json.dumps(value, separators=(',', ':'), ensure_ascii=False)[:1500]}")
     print(f"\nrequests: {client.requests_made}")
     return check() if args.check else 0
 
