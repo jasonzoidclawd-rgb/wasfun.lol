@@ -439,7 +439,8 @@
       "goldEarned": "Oro obtenido",
       "cs": "Súbditos asesinados",
       "gameDuration": "Duración de la partida"
-    }
+    },
+    "rankedNoDataNote": "{count, plural, one {# aumento de este grupo aún no tiene} other {# aumentos de este grupo aún no tienen}} datos, así que no {count, plural, one {se clasifica} other {se clasifican}}."
   },
   "championsIndex": {
     "viewTier": "Lista de tiers",
@@ -1015,7 +1016,8 @@
     "strong": "Fuerte",
     "steady": "Sólido",
     "average": "Promedio",
-    "weak": "Débil"
+    "weak": "Débil",
+    "noData": "Sin datos aún"
   },
   "membership": {
     "title": "Membresía",
@@ -1299,7 +1301,11 @@
     "newGame": "Nueva partida",
     "pandoraForGame": "según lo que tienes",
     "pandoraForGameLabel": "Letra {letter} según lo que tienes",
-    "pandoraDepends": "Su valor depende de lo que tengas."
+    "pandoraDepends": "Su valor depende de lo que tengas.",
+    "headliner": "Artista Principal",
+    "headlinerPrompt": "¿Qué banda es el Artista Principal de esta partida? Tócala para ver su regla.",
+    "headlinerNoEffect": "Las notas de aquí aún no cambian según la banda.",
+    "headlinerAll": "Todas las bandas"
   },
   "hub": {
     "planTitle": "¿Qué vas a tomar?",
@@ -1441,7 +1447,9 @@
     "simBody": "Compara builds contra un objetivo en cualquier nivel.",
     "advisorTitle": "Asesor",
     "advisorBody": "Evalúa los tres aumentos que te ofrecen, para tu campeón y tu ronda. Solo miembros.",
-    "open": "Abrir →"
+    "open": "Abrir →",
+    "headlinersTitle": "Artistas principales",
+    "headlinersBody": "Cada banda de Mayhem y la regla que añade a la partida."
   },
   "bc": {
     "rarity": {
@@ -1787,5 +1795,16 @@
     "vsGroup": "Puntos por encima o por debajo de las filas listadas junto a ella",
     "headPr": "% vic. · vs lista · % sel.",
     "footnote": "Tasa de victorias de las partidas de {champion} con ese par de hechizos, orden de habilidades o par de aumentos, de {source}. El número verde o rojo compara una fila con las demás de su lista, nunca con la tasa de victorias general de {champion}, porque una partida con los dos aumentos de un par duró lo suficiente para llegar al segundo. Las filas se ordenan por tasa de victorias entre las que tienen {min} partidas o más; las que tienen menos van después, atenuadas. % sel. es la tasa de selección de {source}."
+  },
+  "headliners": {
+    "metaTitle": "Artistas principales de Mayhem: cada banda y su regla",
+    "metaDescription": "Cada Artista Principal de ARAM Mayhem y la regla que añade a la partida, con las palabras de Riot.",
+    "title": "Artistas principales",
+    "previewNote": "Del cliente del PBE, antes del lanzamiento. Riot aún puede cambiarlo.",
+    "liveNote": "Del cliente del juego en vivo.",
+    "statsNote": "Todas las notas y tasas de victoria de este sitio promedian partidas de todas las bandas. Nadie publica cifras por banda todavía, así que una banda nunca cambia una clasificación aquí.",
+    "trackHeading": "Aumentos que desbloquea la ruta de esta banda",
+    "source": "Los nombres y reglas de las bandas son texto de Riot tomado del cliente del juego.",
+    "openPick": "Abrir la pantalla Elegir →"
   }
 }

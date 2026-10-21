@@ -39,7 +39,7 @@
         "augmentSlug": "ethereal-weapon",
         "grade": "weak",
         "score": 60.547,
-        "percentile": 0.958,
+        "percentile": 0.978,
         "probability": {
           "initialThree": 0.061,
           "withNormalRerolls": 0.082
@@ -63,7 +63,7 @@
         "augmentSlug": "upgrade-sheen",
         "grade": "weak",
         "score": 56.875,
-        "percentile": 0.979,
+        "percentile": 1,
         "probability": {
           "initialThree": 0.061,
           "withNormalRerolls": 0.082
@@ -85,7 +85,7 @@
       },
       {
         "augmentSlug": "endless-decimation",
-        "grade": "weak",
+        "grade": "no-data",
         "score": 55.228,
         "percentile": 1,
         "probability": {
@@ -96,7 +96,7 @@
           "kit-mismatch"
         ],
         "reasons": [
-          "reliability:rarity-prior"
+          "reliability:no-data"
         ],
         "confidence": "low",
         "breakdown": {

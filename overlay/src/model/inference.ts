@@ -18,6 +18,7 @@ export const GRADE_TOKENS: Record<
   steady: { color: "#38bdf8", warning: false },
   average: { color: "#94a3b8", warning: false },
   weak: { color: "#fb7185", warning: true },
+  "no-data": { color: "#64748b", warning: false },
 };
 
 export function runLocalInference(

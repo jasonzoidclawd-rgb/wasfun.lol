@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PickScreen } from "@/components/pick/PickScreen";
 import { PRERENDERED_LOCALES } from "@/i18n/locales";
 import { readChampionsFile } from "@/lib/data/read-public-file";
+import { loadHeadliners, localizeHeadliners } from "@/lib/headliners";
 import { localizedName, type LocalizedNameRecord } from "@/lib/i18n/localized-name";
 import { loadIconIndex, loadItemNames } from "@/lib/score/assets";
 import { loadScorePack } from "@/lib/score/pack";
@@ -55,5 +56,8 @@ export default async function PickPage({ params }: { params: Promise<{ locale: s
       </div>
     );
   }
-  return <PickScreen payload={payload} championTier={c.tier ?? null} />;
+  // Bands only exist in live games once the client ships them; a PBE preview stays on /headliners.
+  const headlinerFile = await loadHeadliners();
+  const headliners = headlinerFile?.channel === "latest" ? localizeHeadliners(headlinerFile, locale) : null;
+  return <PickScreen payload={payload} championTier={c.tier ?? null} headliners={headliners} />;
 }

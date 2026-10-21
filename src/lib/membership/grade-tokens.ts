@@ -1,7 +1,8 @@
 import type { DecisionGrade } from "../contracts/decision";
 
 /**
- * The one source of truth for the five-grade visual language (夯/強/穩/普/拉).
+ * The one source of truth for the five-grade visual language (夯/強/穩/普/拉),
+ * plus the ungraded "no data yet" state.
  * Web and overlay both render from this so a grade looks identical everywhere
  * (strategy §5 item 1). Labels are localized via the `grades` i18n namespace;
  * this module owns only color, ordering, and intensity.
@@ -61,9 +62,20 @@ export const GRADE_TOKENS: Record<DecisionGrade, GradeToken> = {
     accent: "#fb7185",
     isWarning: true,
   },
+  // No measured win rate yet (26.21 plan P9): listed, never ranked.
+  "no-data": {
+    grade: "no-data",
+    order: 5,
+    intensity: 0,
+    className: "bg-transparent text-slate-400 border border-dashed border-slate-500/50",
+    accent: "#64748b",
+    isWarning: false,
+  },
 };
 
+/** The five strength grades, hot first; "no-data" is not a strength and is left out. */
 export const GRADES_IN_ORDER: DecisionGrade[] = Object.values(GRADE_TOKENS)
+  .filter((token) => token.grade !== "no-data")
   .sort((a, b) => a.order - b.order)
   .map((token) => token.grade);
 

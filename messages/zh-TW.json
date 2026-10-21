@@ -376,7 +376,8 @@
       "goldEarned": "獲得金錢",
       "cs": "擊殺小兵",
       "gameDuration": "對戰時長"
-    }
+    },
+    "rankedNoDataNote": "此增強池中有 {count} 個增強尚無數據，因此不列入排名。"
   },
   "augments": {
     "title": "增強",
@@ -933,7 +934,8 @@
     "strong": "強",
     "steady": "穩",
     "average": "普",
-    "weak": "拉"
+    "weak": "拉",
+    "noData": "尚無數據"
   },
   "membership": {
     "title": "會員",
@@ -1299,7 +1301,11 @@
     "newGame": "新的一局",
     "pandoraForGame": "依你手上的增幅",
     "pandoraForGameLabel": "依你手上的增幅評為 {letter}",
-    "pandoraDepends": "它的價值取決於你手上的增幅。"
+    "pandoraDepends": "它的價值取決於你手上的增幅。",
+    "headliner": "主秀英雄",
+    "headlinerPrompt": "這場由哪個樂團擔綱？點選即可查看規則。",
+    "headlinerNoEffect": "評級目前不會因樂團而改變。",
+    "headlinerAll": "所有樂團"
   },
   "hub": {
     "planTitle": "要拿什麼？",
@@ -1441,7 +1447,9 @@
     "simBody": "在任何等級下，以目標比較不同出裝。",
     "advisorTitle": "顧問",
     "advisorBody": "依你的英雄與回合，為三個強化選項評分。會員限定。",
-    "open": "開啟 →"
+    "open": "開啟 →",
+    "headlinersTitle": "主秀英雄",
+    "headlinersBody": "每個 ARAM 大亂鬥樂團，以及它為對局加入的規則。"
   },
   "bc": {
     "rarity": {
@@ -1787,5 +1795,16 @@
     "vsGroup": "高於或低於同列其他選項的百分點",
     "headPr": "勝率 · 對比同列 · 選取率",
     "footnote": "使用該召喚師技能、技能順序或強化組合的{champion}對局勝率，資料來自 {source}。綠色或紅色數字是與同一列表的其他項目相比，從不與{champion}的整體勝率相比，因為同時拿到兩個強化的對局都打得夠久才拿到第二個。列按勝率排序（只計 {min} 場以上）；場數較少的列排在後面並變暗。選取率為 {source} 的數字。"
+  },
+  "headliners": {
+    "metaTitle": "ARAM 大亂鬥 主秀英雄：每個樂團與規則",
+    "metaDescription": "ARAM 大亂鬥每位主秀英雄為對局加入的規則，以 Riot 原文呈現。",
+    "title": "主秀英雄",
+    "previewNote": "來自上線前的 PBE 用戶端，Riot 仍可能修改。",
+    "liveNote": "來自正式遊戲用戶端。",
+    "statsNote": "本站所有評級與勝率都是所有樂團對局的平均。目前沒有任何來源公布各樂團的數據，因此樂團不會改變這裡的任何排名。",
+    "trackHeading": "此樂團路線解鎖的增強",
+    "source": "樂團名稱與規則皆為 Riot 遊戲用戶端原文。",
+    "openPick": "開啟選擇畫面 →"
   }
 }

@@ -5,13 +5,14 @@
  * is loaded it works with no network. No ads and no upgrade prompts render
  * here, for anyone: a mis-tap during a death timer costs a real decision.
  */
-import { useEffect, useMemo, useReducer, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useReducer, useState, useSyncExternalStore } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { AugmentIcon } from "@/components/augments/AugmentIcon";
 import { EntityFrame, frameGrade } from "@/components/entities/EntityFrame";
 import { LetterChip } from "@/components/grades/LetterChip";
 import type { Rarity } from "@/lib/score/engine";
+import type { LocalizedHeadliner } from "@/lib/headliners";
 import type { PickCard, PickPayload } from "@/lib/score/pick-payload";
 import { rememberChampion } from "@/lib/recent-champions";
 import { memberPickEnabled } from "@/lib/plans/flags";
@@ -51,7 +52,15 @@ function Icon({ src, rarity, size = 40 }: { src: string | null; rarity?: Rarity;
   );
 }
 
-export function PickScreen({ payload, championTier = null }: { payload: PickPayload; championTier?: string | null }) {
+export function PickScreen({
+  payload,
+  championTier = null,
+  headliners = null,
+}: {
+  payload: PickPayload;
+  championTier?: string | null;
+  headliners?: LocalizedHeadliner[] | null;
+}) {
   // Member extras stay off unless their flag is on; the plan is only asked for then.
   const memberExtras = memberPickEnabled();
   const plan = usePlan(memberExtras);
@@ -412,6 +421,7 @@ export function PickScreen({ payload, championTier = null }: { payload: PickPayl
         <div className="order-1 min-w-0 space-y-4 lg:order-2">
           {takePanel}
           {thisGame}
+          {headliners && headliners.length > 0 && <HeadlinerNote bands={headliners} />}
           <div className="hidden lg:block">{items}</div>
         </div>
         <div className="order-3 min-w-0 lg:hidden">{items}</div>
@@ -419,6 +429,46 @@ export function PickScreen({ payload, championTier = null }: { payload: PickPayl
       <FreshnessLine patch={payload.meta.patch} dataDate={payload.meta.dataDate} provider={payload.meta.provider} />
       <p className="mt-1 text-xs text-[var(--color-text-muted)]">{t("noAds")}</p>
     </div>
+  );
+}
+
+/** The band headlining this game, as Riot states its rule. It changes no grade on this screen. */
+function HeadlinerNote({ bands }: { bands: LocalizedHeadliner[] }) {
+  const t = useTranslations("pick");
+  const [chosen, setChosen] = useState<string | null>(null);
+  const band = bands.find((b) => b.id === chosen) ?? null;
+  return (
+    <section aria-labelledby="pick-headliner" className="rounded-[var(--radius-card)] border border-[var(--color-border-default)] bg-[var(--color-bg-card)] p-4">
+      <h2 id="pick-headliner" className="mb-2 text-xs font-bold uppercase tracking-wider text-[var(--color-text-secondary)]">
+        {t("headliner")}
+      </h2>
+      <p className="mb-2 text-sm text-[var(--color-text-secondary)]">{t("headlinerPrompt")}</p>
+      <div className="flex flex-wrap gap-2">
+        {bands.map((b) => (
+          <button
+            key={b.id}
+            type="button"
+            onClick={() => setChosen(chosen === b.id ? null : b.id)}
+            aria-pressed={chosen === b.id}
+            className={`min-h-11 rounded-lg border px-3 text-sm font-semibold ${chosen === b.id ? "border-[var(--color-text-primary)]" : "border-[var(--color-border-hover)] text-[var(--color-text-secondary)]"}`}
+          >
+            {b.title}
+          </button>
+        ))}
+      </div>
+      {band && (
+        <div className="mt-3" aria-live="polite">
+          <p className="text-sm font-semibold">{band.rule}</p>
+          {band.details && band.details !== band.rule && <p className="mt-1 text-sm text-[var(--color-text-secondary)]">{band.details}</p>}
+        </div>
+      )}
+      <p className="mt-3 text-[11px] leading-snug text-[var(--color-text-muted)]">
+        {t("headlinerNoEffect")}{" "}
+        <Link href="/headliners" className="underline">
+          {t("headlinerAll")}
+        </Link>
+      </p>
+    </section>
   );
 }
 

@@ -439,7 +439,8 @@
       "goldEarned": "Zdobyte złoto",
       "cs": "Zabite stwory",
       "gameDuration": "Długość gry"
-    }
+    },
+    "rankedNoDataNote": "{count, plural, one {# ulepszenie w tej puli nie ma} few {# ulepszenia w tej puli nie mają} many {# ulepszeń w tej puli nie ma} other {# ulepszenia w tej puli nie ma}} jeszcze danych, więc nie {count, plural, one {jest klasyfikowane} other {są klasyfikowane}}."
   },
   "championsIndex": {
     "viewTier": "Ranking",
@@ -1015,7 +1016,8 @@
     "strong": "Silne",
     "steady": "Stabilne",
     "average": "Przeciętne",
-    "weak": "Słabe"
+    "weak": "Słabe",
+    "noData": "Brak danych"
   },
   "membership": {
     "title": "Członkostwo",
@@ -1299,7 +1301,11 @@
     "newGame": "Nowa gra",
     "pandoraForGame": "dla tego, co masz",
     "pandoraForGameLabel": "Ocena {letter} dla tego, co masz",
-    "pandoraDepends": "Jego wartość zależy od tego, co masz."
+    "pandoraDepends": "Jego wartość zależy od tego, co masz.",
+    "headliner": "Gwiazda wieczoru",
+    "headlinerPrompt": "Który zespół jest gwiazdą wieczoru w tej grze? Dotknij go, aby zobaczyć jego zasadę.",
+    "headlinerNoEffect": "Oceny tutaj jeszcze nie zmieniają się w zależności od zespołu.",
+    "headlinerAll": "Wszystkie zespoły"
   },
   "hub": {
     "planTitle": "Co weźmiesz?",
@@ -1441,7 +1447,9 @@
     "simBody": "Porównuj buildy przeciwko celowi na dowolnym poziomie.",
     "advisorTitle": "Doradca",
     "advisorBody": "Oceń trzy oferowane ulepszenia dla twojego bohatera i rundy. Tylko dla członków.",
-    "open": "Otwórz →"
+    "open": "Otwórz →",
+    "headlinersTitle": "Gwiazdy wieczoru",
+    "headlinersBody": "Każdy zespół z Mayhem i zasada, którą dodaje do gry."
   },
   "bc": {
     "rarity": {
@@ -1787,5 +1795,16 @@
     "vsGroup": "Punkty powyżej lub poniżej wierszy wymienionych razem z nim",
     "headPr": "WR · wobec listy · PR",
     "footnote": "Współczynnik zwycięstw gier bohatera {champion} z daną parą czarów, kolejnością umiejętności lub parą ulepszeń, ze źródła {source}. Zielona lub czerwona liczba porównuje wiersz z pozostałymi wierszami tej samej listy, nigdy z ogólnym współczynnikiem zwycięstw bohatera {champion}, bo gra z oboma ulepszeniami pary trwała dość długo, by dojść do drugiego. Wiersze są uszeregowane według współczynnika zwycięstw spośród tych z co najmniej {min} grami; słabiej udokumentowane idą dalej, przygaszone. PR to współczynnik wyborów według {source}."
+  },
+  "headliners": {
+    "metaTitle": "Gwiazdy wieczoru w Mayhem: każdy zespół i jego zasada",
+    "metaDescription": "Każda gwiazda wieczoru ARAM Mayhem i zasada, którą dodaje do gry, słowami Riot.",
+    "title": "Gwiazdy wieczoru",
+    "previewNote": "Z klienta PBE, przed premierą. Riot może to jeszcze zmienić.",
+    "liveNote": "Z klienta gry na żywo.",
+    "statsNote": "Każda ocena i współczynnik zwycięstw na tej stronie to średnia z gier ze wszystkimi zespołami. Nikt jeszcze nie publikuje liczb dla poszczególnych zespołów, więc zespół nigdy nie zmienia tu rankingu.",
+    "trackHeading": "Ulepszenia odblokowywane na ścieżce tego zespołu",
+    "source": "Nazwy zespołów i zasady to tekst Riot z klienta gry.",
+    "openPick": "Otwórz ekran Wybór →"
   }
 }

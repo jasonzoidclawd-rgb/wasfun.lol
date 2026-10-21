@@ -97,6 +97,7 @@ export default async function AdvisorPage({
     steady: tg("steady"),
     average: tg("average"),
     weak: tg("weak"),
+    "no-data": tg("noData"),
   };
 
   return (
