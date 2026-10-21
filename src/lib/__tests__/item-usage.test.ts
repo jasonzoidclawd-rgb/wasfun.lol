@@ -42,15 +42,15 @@ describe("computeItemUsage", () => {
 
   it("adds up each champion's copies of an item and compares it with the champion's other items", () => {
     const ie = usage.get("infinity edge")!;
-    // Yasuo: 3031 and 223031 are one item, 4000 games at 55%; its catalogued items average 53.2%
+    // Yasuo: 3031 and 223031 are one item, 4000 games at 55%; its other catalogued item (6676) is at 46%
     expect(ie.champions).toEqual([
-      { slug: "yasuo", wr: 55, pr: 80, vs: 1.8 },
-      { slug: "yone", wr: 50, pr: 50, vs: -2.6 },
+      { slug: "yasuo", wr: 55, pr: 80, vs: 9 },
+      { slug: "yone", wr: 50, pr: 50, vs: -20 },
     ]);
   });
 
   it("leaves out champions under the games floor and ids the catalog lacks", () => {
-    expect(usage.get("the collector")!.champions.map((c) => c.slug)).toEqual(["yasuo"]);
+    expect(usage.get("the collector")!.champions).toEqual([{ slug: "yasuo", wr: 46, pr: 20, vs: -9 }]);
     expect([...usage.keys()].sort()).toEqual(["infinity edge", "the collector"]);
   });
 

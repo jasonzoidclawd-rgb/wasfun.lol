@@ -9,7 +9,8 @@ import type { ItemsFile } from "@/lib/items/catalog";
  *
  * - `champions`: each champion that finished the item, with its win rate in
  *   those games, its share of the champion's games (`pr`) and `vs`, that win
- *   rate minus the games-weighted win rate of every item the champion finished.
+ *   rate minus the games-weighted win rate of the champion's other finished
+ *   items (this item's own games left out, else the gap shrinks toward zero).
  *   Never against the champion's overall win rate: finishing an item takes a
  *   longer game, so that comparison would measure game length.
  * - `augments`: the augments the item's buyers held, every champion's rows for
@@ -68,11 +69,12 @@ export function computeItemUsage(feed: UsageFeed, items: ItemsFile, minGames: nu
       add(byItem, k, r.games, r.winRate, r.pickRate);
     }
     const all = [...byItem.values()].reduce((s, a) => ({ games: s.games + a.games, wins: s.wins + a.wins }), { games: 0, wins: 0 });
-    const base = all.games > 0 && byItem.size > 1 ? (all.wins / all.games) * 100 : null;
     for (const [k, a] of byItem) {
       if (a.games < minGames) continue;
       const wr = (a.wins / a.games) * 100;
-      const row = { slug, wr: round1(wr), pr: round1(a.share), vs: base === null ? null : round1(wr - base) };
+      const others = all.games - a.games;
+      const vs = others > 0 ? round1(wr - ((all.wins - a.wins) / others) * 100) : null;
+      const row = { slug, wr: round1(wr), pr: round1(a.share), vs };
       champions.set(k, [...(champions.get(k) ?? []), row]);
     }
     for (const [augment, rows] of Object.entries(builds.itemFits ?? {})) {
