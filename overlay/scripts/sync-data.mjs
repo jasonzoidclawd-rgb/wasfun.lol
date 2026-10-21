@@ -1,5 +1,5 @@
 import { mkdir, rm, writeFile } from "node:fs/promises";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -109,6 +109,40 @@ function compactCombo(combo, augmentSlugByKey) {
   };
 }
 
+// ARAMKit's tier for each champion+augment pair (1 = S+ … 5 = C), the same
+// tier the site's champion pages show. Only the tier ships, never the rates or
+// game counts. Pairs under MIN_TIER_GAMES are left out ("not enough data"),
+// and nothing ships when the feed's augment rates are not champion-specific or
+// the augment-stats kill switch is off.
+const MIN_TIER_GAMES = 400;
+
+function augmentStatsEnabled(env = process.env) {
+  const raw = env.WASFUN_AUGMENT_STATS;
+  return raw === undefined || ["on", "1", "true"].includes(raw.trim().toLowerCase());
+}
+
+export function championTiers(feed, augments, env = process.env) {
+  const empty = { provider: null, patch: null, dataDate: null, champions: {} };
+  if (!feed?.champions || !augmentStatsEnabled(env)) return empty;
+  if (feed.semantics?.["augments[].winRate"]?.status !== "champion-specific") return empty;
+
+  const slugById = new Map(augments.filter((a) => a.augmentId).map((a) => [a.augmentId, a.slug]));
+  const champions = {};
+  for (const [championSlug, champion] of Object.entries(feed.champions)) {
+    const tiers = {};
+    for (const row of champion.augments ?? []) {
+      const slug = slugById.get(row.augmentId);
+      const tier = row.sourceTier;
+      if (!slug || !Number.isInteger(tier) || tier < 1 || tier > 5) continue;
+      if (typeof row.games !== "number" || row.games < MIN_TIER_GAMES) continue;
+      tiers[slug] = tier;
+    }
+    if (Object.keys(tiers).length) champions[championSlug] = tiers;
+  }
+  const provider = typeof feed.provenance?.provider === "string" ? feed.provenance.provider : null;
+  return { provider, patch: feed.patch ?? null, dataDate: feed.dataDate ?? null, champions };
+}
+
 async function main() {
   const champions = readJson("champions.json").champions ?? [];
   const augments = readJson("augments.json").augments ?? [];
@@ -116,6 +150,8 @@ async function main() {
   const abilities = readJson("abilities.json").profiles ?? {};
   const poolRules = readJson("pool-rules.json");
   const augmentSlugByKey = buildAugmentSlugIndex(augments);
+  const feedPath = path.join(sourceRoot, "champion-build-feed.json");
+  const tiers = championTiers(existsSync(feedPath) ? readJson("champion-build-feed.json") : null, augments);
 
   await rm(targetRoot, { recursive: true, force: true });
   await mkdir(abilityTargetRoot, { recursive: true });
@@ -137,6 +173,7 @@ async function main() {
       path.join(targetRoot, "pool-rules.json"),
       JSON.stringify(poolRules),
     ),
+    writeFile(path.join(targetRoot, "champion-tiers.json"), JSON.stringify(tiers)),
   ]);
 
   await Promise.all(
@@ -146,4 +183,4 @@ async function main() {
   );
 }
 
-await main();
+if (process.argv[1] === __filename) await main();

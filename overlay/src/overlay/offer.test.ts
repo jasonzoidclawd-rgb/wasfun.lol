@@ -13,7 +13,6 @@ import {
   partialOfferSlots,
   unmatchedRegions,
   PICK_GONE_FRAMES,
-  roundForLevel,
   scanDelay,
   trackOffer,
   trackPickScreen,
@@ -21,12 +20,6 @@ import {
 
 const card = (slug: string, regionIndex: number) => ({ augment: { slug }, regionIndex });
 const full = [card("a", 0), card("b", 1), card("c", 2)];
-
-describe("roundForLevel", () => {
-  it("is the last augment round the player has reached", () => {
-    expect([0, 3, 6, 7, 11, 15, 18].map(roundForLevel)).toEqual([1, 1, 1, 2, 3, 4, 4]);
-  });
-});
 
 describe("trackPickScreen", () => {
   it("opens as soon as the button is up", () => {

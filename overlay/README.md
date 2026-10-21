@@ -8,8 +8,10 @@ A tray icon and one transparent, click-through window. The window sits exactly
 on the League game window. In an ARAM: Mayhem game it watches for the blue
 button the game puts under the cards of every pick (augments, Pentakill ability
 upgrades, stat anvils); while that button is up it reads the three cards and
-puts a grade above each augment from the bundled model, and once the button is
-gone it clears and waits for the next one. On Windows
+puts ARAMKit's tier for your champion above each augment (S+ to C, the tier
+the site's champion pages show; `champion-tiers.json`, built by
+`scripts/sync-data.mjs` with letters only and a 400-game floor). Once the button
+is gone it clears and waits for the next one. On Windows
 League must be in Borderless or Windowed (Exclusive Fullscreen cannot be drawn
 over); on macOS the overlay also sits above Fullscreen. The tray menu shows what
 the overlay is doing or what blocks it, can toggle an on-screen diagnostics

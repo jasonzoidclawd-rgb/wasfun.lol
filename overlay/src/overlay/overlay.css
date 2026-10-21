@@ -31,56 +31,150 @@ html, body, #root {
   pointer-events: none;
 }
 
-/* Grade badge above a card: its bottom middle sits on the anchor. */
+/*
+ * Grade badge above a card, in the site's grade frame (globals.css `.ent`): a
+ * chrome ring coloured by tier that turns slowly for S+ and S, a dark face with
+ * the letter in Oswald, and a glow in the tier's colour. Its bottom middle sits
+ * on the anchor.
+ */
 .badge {
+  --g: #4b5563;
+  --g-hi: #9ca3af;
+  --g-lo: #374151;
+  --g-glow: rgba(0, 0, 0, 0);
+  --g-ink: #9ca3af;
+  --g-face: rgba(75, 85, 99, 0.18);
+  --b: 3px;
   position: absolute;
   transform: translate(-50%, -100%);
-  background: rgba(8, 12, 20, 0.92);
-  backdrop-filter: blur(12px);
-  border: 2px solid rgba(100, 116, 139, 0.3);
+  width: 84px;
+  height: 66px;
   border-radius: 12px;
-  padding: 9px 21px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 3px;
-  min-width: 150px;
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow:
+    0 0 18px var(--g-glow),
+    0 6px 16px rgba(0, 0, 0, 0.55);
   z-index: 50;
 }
 
-.badge-grade {
+.badge.g-splus {
+  --g: #ff4655;
+  --g-hi: #ffd36b;
+  --g-lo: #8a1020;
+  --g-glow: rgba(255, 70, 85, 0.55);
+  --g-ink: #ff6b77;
+  --g-face: rgba(255, 70, 85, 0.2);
+  --b: 4px;
+}
+.badge.g-s {
+  --g: #ff8c00;
+  --g-hi: #ffe0b0;
+  --g-lo: #8a4a00;
+  --g-glow: rgba(255, 140, 0, 0.42);
+  --g-ink: #ffa733;
+  --g-face: rgba(255, 140, 0, 0.18);
+}
+.badge.g-a {
+  --g: #3b82f6;
+  --g-hi: #dbeafe;
+  --g-lo: #1e3a8a;
+  --g-glow: rgba(59, 130, 246, 0.3);
+  --g-ink: #6ea4ff;
+  --g-face: rgba(59, 130, 246, 0.16);
+}
+.badge.g-b {
+  --g: #22c55e;
+  --g-hi: #dcfce7;
+  --g-lo: #14532d;
+  --g-glow: rgba(34, 197, 94, 0.22);
+  --g-ink: #4ade80;
+  --g-face: rgba(34, 197, 94, 0.14);
+}
+
+.badge > .ring {
+  position: absolute;
+  left: -50%;
+  top: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(
+    from 0deg,
+    var(--g-hi),
+    var(--g),
+    var(--g-lo),
+    var(--g),
+    var(--g-hi),
+    var(--g-lo),
+    var(--g-hi)
+  );
+}
+.badge.g-c > .ring {
+  background: var(--g);
+}
+.badge.g-splus > .ring {
+  animation: badge-spin 5s linear infinite;
+}
+.badge.g-s > .ring {
+  animation: badge-spin 9s linear infinite;
+}
+
+.badge > .face {
+  position: absolute;
+  inset: var(--b);
+  border-radius: calc(12px - var(--b));
+  background:
+    radial-gradient(120% 90% at 50% 0%, var(--g-face), rgba(0, 0, 0, 0) 70%),
+    #0d0b14;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.badge-tier {
   font-family: "Oswald", system-ui, -apple-system, "Segoe UI", sans-serif;
-  font-size: 30px;
+  font-size: 40px;
   font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  text-shadow: 0 0 21px currentColor;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--g-ink);
+  text-shadow: 0 0 16px var(--g-glow);
 }
 
-.badge-new {
-  font-size: 12px;
-  font-weight: 800;
-  color: #4ade80;
-  border: 1.5px solid rgba(74, 222, 128, 0.4);
-  border-radius: 4px;
-  padding: 0 4px;
-  margin-bottom: 3px;
-  letter-spacing: 0.75px;
+.badge > .sheen {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 60%;
+  pointer-events: none;
+  transform: translateX(-140%) skewX(-20deg);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0));
+  animation: badge-sheen 4.4s ease-in-out infinite;
 }
 
-.badge-warning {
-  color: #fb7185;
-  font-size: 14px;
-  font-weight: 800;
-  text-transform: uppercase;
+@keyframes badge-spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
-
-/* A card whose name matched no augment: no grade, said plainly. */
-.badge-unknown .badge-grade {
-  color: #94a3b8;
-  font-size: 22px;
-  text-shadow: none;
+@keyframes badge-sheen {
+  0%,
+  55% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  82%,
+  100% {
+    transform: translateX(180%) skewX(-20deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .badge > .ring {
+    animation: none !important;
+  }
+  .badge > .sheen {
+    display: none;
+  }
 }
 
 /* Tray > Show diagnostics: the facts needed to see why nothing shows. */

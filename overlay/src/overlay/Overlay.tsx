@@ -1,9 +1,6 @@
 import { useEffect, useMemo } from "react";
 import { invoke } from "@tauri-apps/api/core";
-import type { DecisionResult } from "../contracts/decision";
-import { DEFAULT_MODEL_CONFIG } from "../decision/model-config";
-import { runLocalInference } from "../model/inference";
-import { GRADE_TIERS, cardBadge, localizedHardWarning, localizedNoData } from "../model/presentation";
+import { TIER_CLASS, cardTier } from "../model/presentation";
 import { knownAugmentNames, makeChampionResolver } from "./engine";
 import {
   useCommandOnce,
@@ -14,7 +11,6 @@ import {
   useViewport,
 } from "./hooks";
 import { LockOnFrame } from "./LockOnFrame";
-import { roundForLevel } from "./offer";
 import { badgePositions } from "./placement";
 import { useSelfUpdate } from "./selfUpdate";
 import { diagnosticLines, platformOf, statusLine } from "./status";
@@ -36,7 +32,7 @@ import "./overlay.css";
 /**
  * The whole in-game overlay: a transparent, click-through layer that sits on
  * the game window, reads the three cards while the game's pick button is up and
- * puts a grade above each. Everything else (status, updates, exit) is in the tray.
+ * puts ARAMKit's tier for the champion above each. Everything else (status, updates, exit) is in the tray.
  */
 export default function Overlay() {
   const { data, error: dataError } = useOverlayData();
@@ -78,30 +74,7 @@ export default function Overlay() {
     knownNames,
     captureFrames: showDiagnostics,
   });
-  const round = roundForLevel(live?.level ?? 0);
   const ocrReady = ocrChecked === null ? null : ocrChecked && !scan.ocrBlocked;
-
-  const decision = useMemo((): DecisionResult | null => {
-    const complete =
-      scan.cards.length === 3 || (scan.cards.length === 2 && scan.unknownRegion !== null);
-    if (!engine || !complete) return null;
-    return runLocalInference(
-      {
-        championSlug: engine.decisionData.champion.slug,
-        round,
-        screenRarity: scan.cards[0].augment.rarity,
-        mode: "competitive",
-        ownedAugmentSlugs: [],
-        currentItemIds: [],
-        plannedItemIds: [],
-        offeredAugmentSlugs: scan.cards.map((card) => card.augment.slug),
-        rerollsRemaining: 1,
-        goldenRerollAvailable: false,
-      },
-      engine.decisionData,
-      DEFAULT_MODEL_CONFIG,
-    );
-  }, [engine, scan.cards, scan.unknownRegion, round]);
 
   const update = useSelfUpdate(isPlaying(detection) || windowState?.found === true);
 
@@ -127,44 +100,25 @@ export default function Overlay() {
     <div className="overlay-root">
       <LockOnFrame state={windowState} />
 
-      {inFront && decision &&
+      {inFront &&
         scan.cards.map((card) => {
           const position = positions[card.regionIndex];
-          const candidate = decision.candidates.find(
-            (entry) => entry.augmentSlug === card.augment.slug,
-          );
-          if (!position || !candidate) return null;
-          const badge = cardBadge(candidate.warnings);
-          if (badge === "hidden") return null;
-          const grade = GRADE_TIERS[candidate.grade];
+          const tier = cardTier(data?.tiers ?? null, championSlug, card.augment.slug);
+          if (!position || !tier) return null;
           return (
             <div
-              className="badge"
+              className={`badge ${TIER_CLASS[tier]}`}
               key={card.augment.slug}
-              style={{ left: position.left, top: position.top, borderColor: grade.color }}
+              style={{ left: position.left, top: position.top }}
             >
-              {card.augment.lifecycle === "added" && <span className="badge-new">NEW</span>}
-              <span className="badge-grade" style={{ color: grade.color }}>
-                {grade.tier}
+              <span className="ring" aria-hidden="true" />
+              <span className="face">
+                <span className="badge-tier">{tier}</span>
               </span>
-              {badge === "kit-warning" && (
-                <strong className="badge-warning">{localizedHardWarning(navigator.language)}</strong>
-              )}
+              {(tier === "S+" || tier === "S") && <span className="sheen" aria-hidden="true" />}
             </div>
           );
         })}
-
-      {inFront && decision && scan.unknownRegion !== null && positions[scan.unknownRegion] && (
-        <div
-          className="badge badge-unknown"
-          style={{
-            left: positions[scan.unknownRegion].left,
-            top: positions[scan.unknownRegion].top,
-          }}
-        >
-          <span className="badge-grade">{localizedNoData(navigator.language)}</span>
-        </div>
-      )}
 
       {showDiagnostics && (
         <pre className="diagnostics">
@@ -174,6 +128,7 @@ export default function Overlay() {
             live,
             championSlug,
             pickOpen: scan.pickOpen,
+            grades: data?.tiers ?? null,
             lastFrame: scan.lastFrame,
             scanning,
           }).join("\n")}

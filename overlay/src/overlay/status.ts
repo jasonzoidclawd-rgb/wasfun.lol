@@ -1,5 +1,6 @@
 // Plain-language status for the tray menu and the diagnostics panel. Pure.
 
+import type { ChampionTiers } from "../model/presentation";
 import {
   isMayhemInProgress,
   isPlaying,
@@ -75,12 +76,22 @@ export interface DiagnosticsInput extends StatusInput {
   live: LivePlayerData | null;
   championSlug: string | null;
   pickOpen: boolean;
+  /** The bundled tiers the grades come from. */
+  grades: ChampionTiers | null;
   /** What the last OCR pass read, per card slot, and what it matched. */
   lastFrame: { read: DetectedAugment[]; matched: string[] } | null;
   scanning: boolean;
 }
 
 const yesNo = (value: boolean) => (value ? "yes" : "no");
+
+function gradeSource(tiers: ChampionTiers | null, championSlug: string | null): string {
+  if (!tiers?.provider) return "none bundled";
+  const source = `${tiers.provider} ${tiers.patch ?? "?"} (${tiers.dataDate ?? "?"})`;
+  if (!championSlug) return source;
+  const count = Object.keys(tiers.champions[championSlug] ?? {}).length;
+  return `${source}, ${count} augments for ${championSlug}`;
+}
 
 /** The facts needed to tell, from one screenshot, why the overlay is not working. */
 export function diagnosticLines(input: DiagnosticsInput): string[] {
@@ -104,6 +115,7 @@ export function diagnosticLines(input: DiagnosticsInput): string[] {
       input.championSlug ? ` (${input.championSlug})` : ""
     }`,
     `pick screen: ${input.pickOpen ? "up" : "not up"}, scanning ${yesNo(input.scanning)}`,
+    `grades: ${gradeSource(input.grades, input.championSlug)}`,
   ];
 
   if (lastFrame) {

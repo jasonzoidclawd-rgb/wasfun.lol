@@ -1,17 +1,6 @@
 // Pure rules for when a pick screen is up and when an offer counts as really
 // on screen. No I/O here; the scan loop in useAugmentScan feeds it.
 
-import type { AugmentRound } from "../contracts/decision";
-
-/** Player levels at which an augment screen opens (rounds 1 to 4). */
-export const AUGMENT_LEVELS = [3, 7, 11, 15] as const;
-
-/** The augment round a pick at this level belongs to: the last round reached, at least 1. */
-export function roundForLevel(level: number): AugmentRound {
-  const reached = AUGMENT_LEVELS.filter((threshold) => level >= threshold).length;
-  return Math.max(1, reached) as AugmentRound;
-}
-
 /**
  * Whether a pick screen is up. The blue button under the cards opens it; the
  * screen counts as closed once the button and every card of the offer have

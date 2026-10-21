@@ -3,6 +3,7 @@ import type {
   ChampionTag,
   PoolRules,
 } from "../scoring";
+import type { ChampionTiers } from "../model/presentation";
 
 // The data the installer ships (`overlay/public/data`, copied from the site's
 // generated `public/data` by scripts/sync-data.mjs).
@@ -54,6 +55,8 @@ export interface OverlayData {
   champions: OverlayChampion[];
   combos: OverlayCombo[];
   poolRules: PoolRules;
+  /** ARAMKit's tier per champion and augment, the grade each card shows. */
+  tiers: ChampionTiers;
 }
 
 export async function loadJson<T>(path: string): Promise<T> {
@@ -65,16 +68,18 @@ export async function loadJson<T>(path: string): Promise<T> {
 }
 
 export async function loadOverlayData(): Promise<OverlayData> {
-  const [augments, champions, combos, poolRules] = await Promise.all([
+  const [augments, champions, combos, poolRules, tiers] = await Promise.all([
     loadJson<{ augments: OverlayAugment[] }>("/data/augments.json"),
     loadJson<{ champions: OverlayChampion[] }>("/data/champions.json"),
     loadJson<{ combos: OverlayCombo[] }>("/data/combos.json"),
     loadJson<PoolRules>("/data/pool-rules.json"),
+    loadJson<ChampionTiers>("/data/champion-tiers.json"),
   ]);
   return {
     augments: augments.augments,
     champions: champions.champions,
     combos: combos.combos,
     poolRules,
+    tiers,
   };
 }

@@ -1,43 +1,84 @@
 import type { DecisionGrade } from "../contracts/decision";
 
+/** The site's tier scale: ARAMKit tier 1 … 5 (champion-tiers.json) as S+ … C. */
+export type TierLetter = "S+" | "S" | "A" | "B" | "C";
+
+const TIER_LETTERS: Record<number, TierLetter> = { 1: "S+", 2: "S", 3: "A", 4: "B", 5: "C" };
+
+/** Class suffix per letter, the same names as the site's grade frames (`.ent.g-*`). */
+export const TIER_CLASS: Record<TierLetter, string> = {
+  "S+": "g-splus",
+  S: "g-s",
+  A: "g-a",
+  B: "g-b",
+  C: "g-c",
+};
+
+export interface ChampionTiers {
+  provider: string | null;
+  patch: string | null;
+  dataDate: string | null;
+  /** champion slug → augment slug → ARAMKit tier (1 best … 5). */
+  champions: Record<string, Record<string, number>>;
+}
+
 /**
- * The site's S+ to C tier scale (colours from its tier badges). A grade is the
- * card's place among the augments of that rarity this champion can be offered,
- * ranked by the model: top 10% S+, next 20% S, next 30% A, next 25% B, last 15% C
- * (decision/grade.ts).
+ * The card's grade for this champion: ARAMKit's own tier for the pair, as on
+ * the site's champion pages. Null when ARAMKit has no tier for it (a new
+ * augment, or fewer than 400 games): the card then gets no badge.
  */
-export const GRADE_TIERS: Record<DecisionGrade, { tier: string; color: string }> = {
-  hot: { tier: "S+", color: "#ff4655" },
-  strong: { tier: "S", color: "#ff8c00" },
-  steady: { tier: "A", color: "#3b82f6" },
-  average: { tier: "B", color: "#22c55e" },
-  weak: { tier: "C", color: "#6b7280" },
-};
-
-/** Under a card whose name matched no augment: new this patch, not in the data yet. */
-const NO_DATA_LABELS: Record<SupportedLocale, string> = {
-  en: "No data yet",
-  "zh-TW": "尚無資料",
-  "zh-CN": "暂无数据",
-  ja: "データなし",
-  ko: "데이터 없음",
-};
+export function cardTier(
+  tiers: ChampionTiers | null,
+  championSlug: string | null,
+  augmentSlug: string,
+): TierLetter | null {
+  if (!tiers || !championSlug) return null;
+  return TIER_LETTERS[tiers.champions[championSlug]?.[augmentSlug] ?? 0] ?? null;
+}
 
 /**
- * Under a card the champion's augment pool says it cannot be offered: its kit
- * tags, resource or abilities do not fit this champion (scoring/pool-orchestrator.ts).
+ * The decision model's grade words. The in-game badges show ARAMKit tiers
+ * instead; these stay for the member coach and its parity tests.
  */
-const HARD_WARNING_LABELS: Record<SupportedLocale, string> = {
-  en: "Doesn't fit",
-  "zh-TW": "不適合此英雄",
-  "zh-CN": "不适合此英雄",
-  ja: "このチャンピオンに不向き",
-  ko: "챔피언과 안 맞음",
+const GRADE_LABELS: Record<string, Record<DecisionGrade, string>> = {
+  en: {
+    hot: "Hot",
+    strong: "Strong",
+    steady: "Steady",
+    average: "Average",
+    weak: "Warning",
+  },
+  "zh-TW": {
+    hot: "極佳",
+    strong: "強勢",
+    steady: "穩定",
+    average: "普通",
+    weak: "警示",
+  },
+  "zh-CN": {
+    hot: "极佳",
+    strong: "强势",
+    steady: "稳定",
+    average: "普通",
+    weak: "警示",
+  },
+  ja: {
+    hot: "最適",
+    strong: "強力",
+    steady: "安定",
+    average: "平均",
+    weak: "警告",
+  },
+  ko: {
+    hot: "최상",
+    strong: "강력",
+    steady: "안정",
+    average: "보통",
+    weak: "경고",
+  },
 };
 
-type SupportedLocale = "en" | "zh-TW" | "zh-CN" | "ja" | "ko";
-
-function supportedLocale(locale: string): SupportedLocale {
+function labelLocale(locale: string): keyof typeof GRADE_LABELS {
   if (locale.toLowerCase().startsWith("zh-tw")) return "zh-TW";
   if (locale.toLowerCase().startsWith("zh-cn")) return "zh-CN";
   if (locale.toLowerCase().startsWith("ja")) return "ja";
@@ -45,27 +86,8 @@ function supportedLocale(locale: string): SupportedLocale {
   return "en";
 }
 
-/** Pool rules about the champion's kit: a card that breaks one is offered but fits poorly. */
-const KIT_EXCLUSIONS = new Set(["hard-exclusion", "ability-ineligible", "resource-mismatch", "tag-mismatch"]);
-
-/**
- * What a graded card's badge shows. The game only offers cards in the
- * champion's pool, so a card our pool rules reject for anything but its kit
- * (another rarity than the screen, not in the live catalog) was most likely
- * misread: it gets no badge rather than a false C.
- */
-export function cardBadge(warnings: ReadonlyArray<string>): "grade" | "kit-warning" | "hidden" {
-  if (!warnings.includes("hard-incompatible")) return "grade";
-  const reason = warnings.find((warning) => warning.startsWith("excluded:"))?.slice("excluded:".length);
-  return reason && KIT_EXCLUSIONS.has(reason) ? "kit-warning" : "hidden";
-}
-
-export function localizedHardWarning(locale: string): string {
-  return HARD_WARNING_LABELS[supportedLocale(locale)];
-}
-
-export function localizedNoData(locale: string): string {
-  return NO_DATA_LABELS[supportedLocale(locale)];
+export function localizedGrade(grade: DecisionGrade, locale: string): string {
+  return GRADE_LABELS[labelLocale(locale)][grade];
 }
 
 export function confirmPickedAugment(
