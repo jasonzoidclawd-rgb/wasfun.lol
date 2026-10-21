@@ -11,6 +11,7 @@ import { RARITIES, type Rarity } from "@/lib/score/engine";
 import { loadScorePack } from "@/lib/score/pack";
 import { tierRows } from "@/lib/score/tier-rows";
 import { pageMetadata } from "@/lib/seo/page-metadata";
+import { statisticsPatchTitle } from "@/lib/seo/patch-title";
 
 // Languages outside PRERENDERED_LOCALES render on first visit; unknown
 // params still 404 through the page's own notFound().
@@ -27,7 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const tp = await getTranslations({ locale, namespace: "pick" });
   const name = tp(`rarity_${rarity}`);
   const route = `/tier-list/${rarity}`;
-  return pageMetadata({ locale, path: route, title: t("title", { rarity: name }), description: t("metaDescription", { rarity: name }) });
+  return pageMetadata({ locale, path: route, title: await statisticsPatchTitle(locale, t("title", { rarity: name })), description: t("metaDescription", { rarity: name }) });
 }
 
 export default async function RarityTierList({ params }: { params: Promise<{ locale: string; rarity: string }> }) {
