@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "patch": "26.21",
   "decision": "26.21 plan P3: Jason chose \"Leak list, auto-undo\" on the removals card (2026-10-19). Removals turn off when the site's structural patch reaches 26.21; provider games or Tencent live on 26.21+ undo one.",
-  "source": "Leaked 26.21 removal list (wasfun-patch-26.21/2026-10-12-update-plan.md). Multishot is not listed: only the PBE name-key diff removes it, so it needs a second source.",
+  "source": "Leaked 26.21 removal list (wasfun-patch-26.21/2026-10-12-update-plan.md), reconciled with Riot's official 26.21 notes on 2026-10-21: Yowch, My Coins! was leaked but not removed (Riot lists 13 removals; CDragon, Tencent and the wiki keep it live), so it is no longer listed. Multishot is not listed: only the PBE name-key diff removes it, so it needs a second source.",
   "cdragonDiffNeedsSecondSource": true,
   "undo": {
     "providerMinGames": 1000
@@ -18,7 +18,6 @@
     {"augmentId": "CriticalMissile", "slug": "critical-missile", "name": "Critical Missile"},
     {"augmentId": "BloodMoneyBurn", "slug": "combusting-interest", "name": "Combusting Interest"},
     {"augmentId": "ARAM_SpiritualPurification", "slug": "spiritual-purification", "name": "Spiritual Purification"},
-    {"augmentId": "ARAM_YowchMyCoins", "slug": "yowch-my-coins", "name": "Yowch, My Coins!"},
     {"augmentId": "Equilibrium", "slug": "our-healing", "name": "Our Healing"},
     {"augmentId": "BrushPower", "slug": "hide-on-bush", "name": "Hide on Bush"},
     {"augmentId": "CritNCast", "slug": "crit-n-cast", "name": "Crit 'n Cast"}

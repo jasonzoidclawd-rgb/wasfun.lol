@@ -343,10 +343,42 @@ def preserved_flags(existing_row: dict | None, lifecycle: str) -> dict:
     return existing_flags
 
 
-def existing_removed_is_tombstone(existing_row: dict | None, slug: str, removed_slugs: set[str], wiki_row: dict | None) -> bool:
-    """Treat old removed lifecycle as tombstone evidence unless wiki now says disabled."""
+def tombstone_came_from_a_held_diff(existing_signals: dict | None) -> bool:
+    """A tombstone an earlier run wrote while the CDragon diff was held.
 
-    if is_patch_removed(slug, (existing_row or {}).get("augmentId"), removed_slugs):
+    Before 2026-10-21 a held name-key removal still counted as a tombstone for
+    an existing row, so main published Multishot as removed by the tombstone
+    alone. Such a tombstone is the held diff itself, not a second source.
+    """
+
+    if not isinstance(existing_signals, dict):
+        return False
+    diff = existing_signals.get("cdragon_diff")
+    resolution = existing_signals.get("resolution")
+    return (
+        isinstance(diff, dict)
+        and diff.get("heldForSecondSource") is True
+        and isinstance(resolution, dict)
+        and resolution.get("removedSources") == ["tombstone"]
+    )
+
+
+def existing_removed_is_tombstone(
+    existing_row: dict | None,
+    slug: str,
+    removed_slugs: set[str],
+    wiki_row: dict | None,
+    *,
+    diff_needs_second_source: bool = False,
+) -> bool:
+    """Treat old removed lifecycle as tombstone evidence unless wiki now says disabled.
+
+    A current-patch name-key removal is tombstone evidence only when the diff
+    may remove on its own; while a release manifest holds it for a second
+    source, the row's own history decides.
+    """
+
+    if is_patch_removed(slug, (existing_row or {}).get("augmentId"), removed_slugs) and not diff_needs_second_source:
         return True
     if not existing_row:
         return False
@@ -355,6 +387,8 @@ def existing_removed_is_tombstone(existing_row: dict | None, slug: str, removed_
     existing_tombstone = existing_signals.get("tombstone") if isinstance(existing_signals, dict) else None
     if isinstance(existing_tombstone, dict) and isinstance(existing_tombstone.get("removed"), bool):
         if not existing_tombstone["removed"]:
+            return False
+        if tombstone_came_from_a_held_diff(existing_signals):
             return False
         return existing_availability.get("status") in {"removed", "disabled"}
     if existing_row.get("flags", {}).get("lifecycle") != "removed":
@@ -555,7 +589,14 @@ def assemble_catalog(
         wiki_row = wiki_by_id.get(augment_id) if augment_id else None
         has_win_rate = bool(augment_id in win_rates)
         win_rate = win_rates.get(augment_id) if augment_id else None
-        tombstone_removed = existing_removed_is_tombstone(existing_row, slug, removed_slugs, wiki_row)
+        release_kwargs = release.availability_kwargs(augment_id, slug)
+        tombstone_removed = existing_removed_is_tombstone(
+            existing_row,
+            slug,
+            removed_slugs,
+            wiki_row,
+            diff_needs_second_source=bool(release_kwargs.get("diff_needs_second_source")),
+        )
 
         if base and is_primary:
             kiwi_signal = kiwi_signal_from_base(base)
@@ -572,7 +613,7 @@ def assemble_catalog(
                 patch_removed=is_patch_removed(slug, augment_id, removed_slugs),
                 existing_lifecycle=existing_row.get("flags", {}).get("lifecycle"),
                 tencent_status=tencent_status_for(augment_id, slug),
-                **release.availability_kwargs(augment_id, slug),
+                **release_kwargs,
             )
             rows.append(build_cdragon_row(
                 base=base,
@@ -599,7 +640,7 @@ def assemble_catalog(
             tombstone_removed=tombstone_removed,
             patch_removed=is_patch_removed(slug, augment_id, removed_slugs),
             existing_lifecycle=existing_row.get("flags", {}).get("lifecycle"),
-            **release.availability_kwargs(augment_id, slug),
+            **release_kwargs,
         )
         rows.append(build_legacy_row(
             existing_row=existing_row,

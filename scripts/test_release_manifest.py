@@ -107,6 +107,37 @@ class ReleaseManifestTests(unittest.TestCase):
         tencent = {"patch": "26.21", "augments": {"ARAM_Multishot": {"tencent_status": "removed", "patch": "26.21"}}}
         self.assertEqual(status(assemble(removed_slugs={"multishot"}, tencent=tencent), "ARAM_Multishot"), "removed")
 
+    def test_a_held_diff_removal_does_not_tombstone_an_existing_live_row(self):
+        # 2026-10-21 data commit 431c4b5: Multishot was an existing live row, so
+        # the held name-key removal came back as a "tombstone" and flipped it.
+        first = assemble()
+        rerun = by_id(assemble(existing=first, removed_slugs={"multishot"}))["ARAM_Multishot"]
+        self.assertEqual(rerun["availability"]["status"], "confirmed_live")
+        self.assertEqual(rerun["flags"]["lifecycle"], "active")
+        self.assertTrue(rerun["availability"]["signals"]["cdragon_diff"]["heldForSecondSource"])
+        self.assertFalse(rerun["availability"]["signals"]["tombstone"]["removed"])
+        self.assertEqual(rerun["availability"]["signals"]["resolution"]["removedSources"], [])
+
+    def test_a_tombstone_written_from_a_held_diff_does_not_latch(self):
+        # the row main published on 2026-10-21: removed by the tombstone alone
+        latched = assemble()
+        row = by_id(latched)["ARAM_Multishot"]
+        row["availability"]["status"] = "removed"
+        row["flags"]["lifecycle"] = "removed"
+        row["availability"]["signals"]["tombstone"] = {"removed": True}
+        row["availability"]["signals"]["cdragon_diff"] = {"removed": True, "heldForSecondSource": True}
+        row["availability"]["signals"]["resolution"]["removedSources"] = ["tombstone"]
+        rerun = by_id(assemble(existing=latched, removed_slugs={"multishot"}))["ARAM_Multishot"]
+        self.assertEqual(rerun["availability"]["status"], "confirmed_live")
+        self.assertFalse(rerun["availability"]["signals"]["tombstone"]["removed"])
+
+    def test_a_second_source_removes_an_existing_row_the_diff_held(self):
+        first = assemble()
+        tencent = {"patch": "26.21", "augments": {"ARAM_Multishot": {"tencent_status": "removed", "patch": "26.21"}}}
+        removed = assemble(existing=first, removed_slugs={"multishot"}, tencent=tencent)
+        self.assertEqual(status(removed, "ARAM_Multishot"), "removed")
+        self.assertEqual(status(assemble(existing=removed, removed_slugs={"multishot"}, tencent=tencent), "ARAM_Multishot"), "removed")
+
     def test_a_listed_augment_the_diff_also_removes_is_removed(self):
         self.assertEqual(status(assemble(removed_slugs={"high-roller"}), "ARAM_HighRoller"), "removed")
 
