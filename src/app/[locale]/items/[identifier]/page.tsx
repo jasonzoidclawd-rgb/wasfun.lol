@@ -15,7 +15,8 @@ import { buildItemDetailJsonLd } from "@/lib/seo/item-detail";
 import { buildPatchSummary } from "@/lib/seo/patch-summary";
 import { readItemsFile } from "@/lib/data/read-public-file";
 import { readPatchClocks } from "@/lib/data/clocks";
-import { languageAlternates, localizedUrl } from "@/lib/site";
+import { localizedUrl } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 
 // Raw Riot API category identifier → translation key in items namespace.
 const CATEGORY_LABEL_KEY: Record<string, string> = {
@@ -193,18 +194,7 @@ export async function generateMetadata({
   const route = `/items/${identifier}`;
   const title = t("metaDetailTitle", { name });
   const description = t("metaDetailDescription", { name });
-  const url = localizedUrl(route, locale as Locale);
-
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: url,
-      languages: languageAlternates(route),
-    },
-    openGraph: { title, description, url, locale },
-    twitter: { card: "summary_large_image", title, description },
-  };
+  return pageMetadata({ locale, path: route, title, description });
 }
 
 // ─── Styles ───────────────────────────────────────────────────────────────────

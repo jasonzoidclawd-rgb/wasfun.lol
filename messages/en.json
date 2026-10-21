@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "title": "wasfun.lol — ARAM Mayhem Companion",
-    "description": "Real-time tier lists, augment recommendations, and patch analysis for League of Legends ARAM Mayhem mode."
+    "title": "ARAM Mayhem Tier List, Augments and Builds",
+    "description": "ARAM: Mayhem augment tier lists, each champion's own augment win rates by pick, item builds and patch notes for League of Legends."
   },
   "nav": {
     "home": "Home",
@@ -498,7 +498,7 @@
     "detailStrongOn": "Strong on champions",
     "detailKitSynergy": "Kit synergy",
     "patchSummaryTitle": "Patch summary",
-    "patchSummaryBody": "This augment page for {name} reflects public Arena Mayhem data for patch {patch}.",
+    "patchSummaryBody": "This augment page for {name} reflects public ARAM: Mayhem data for patch {patch}.",
     "patchSummaryRemoved": "{name} has been removed from the current pool.",
     "sortRarity": "Sort: Rarity",
     "subtitleNoPatch": "{count} live augments",
@@ -531,7 +531,7 @@
     "metaDetailTitle": "{name} ARAM Mayhem Item",
     "metaDetailDescription": "See {name} item stats, cost, effects, recipes, and ARAM Mayhem modifications.",
     "patchSummaryTitle": "Patch summary",
-    "patchSummaryBody": "This item page for {name} reflects public Arena Mayhem data for patch {patch}.",
+    "patchSummaryBody": "This item page for {name} reflects public ARAM: Mayhem data for patch {patch}.",
     "tierStarter": "Starter",
     "tierBasic": "Basic",
     "tierEpic": "Epic",

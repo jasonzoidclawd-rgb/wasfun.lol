@@ -50,8 +50,9 @@ import { ChampionPerformance } from "@/components/champions/ChampionPerformance"
 import { ChampionAugmentTable, type AugmentTableMeta } from "@/components/champions/ChampionAugmentTable";
 import { PICK_MIN_GAMES } from "@/lib/augments/pick-stages";
 import { FollowButton } from "@/components/member/FollowButton";
-import { languageAlternates, localizedUrl } from "@/lib/site";
+import { localizedUrl } from "@/lib/site";
 import { Link } from "@/i18n/navigation";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 
 type ChampionData = ChampionDetailChampion;
 type AugmentData = ChampionDetailAugment;
@@ -106,18 +107,7 @@ export async function generateMetadata({
   // no upstream tier in the title: the page's letter is ours
   const title = t("metaDetailTitle", { name, patch: data.patch });
   const description = t("metaDetailDescription", { name, patch: data.patch });
-  const url = localizedUrl(route, locale as Locale);
-
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: url,
-      languages: languageAlternates(route),
-    },
-    openGraph: { title, description, url, locale },
-    twitter: { card: "summary_large_image", title, description },
-  };
+  return pageMetadata({ locale, path: route, title, description });
 }
 
 // ─── Page ─────────────────────────────────────────────────────────────────────

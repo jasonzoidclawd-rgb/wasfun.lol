@@ -32,7 +32,7 @@ export function buildAugmentDetailJsonLd(
   const description =
     options.description?.trim() ||
     augment.wikiDescription?.trim() ||
-    `${options.name} augment details for League of Legends Arena Mayhem.`;
+    `${options.name} augment details for League of Legends ARAM: Mayhem.`;
   const termId = `${options.url}#augment`;
   const properties = [
     options.rarityLabel ? propertyValue("Rarity", options.rarityLabel) : null,
@@ -88,7 +88,7 @@ export function buildAugmentDetailJsonLd(
         inLanguage: locale,
         inDefinedTermSet: {
           "@type": "DefinedTermSet",
-          name: "League of Legends Arena Mayhem Augments",
+          name: "League of Legends ARAM: Mayhem Augments",
         },
         ...(properties.length ? { additionalProperty: properties } : {}),
       },

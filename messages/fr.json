@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "title": "wasfun.lol — compagnon ARAM Mayhem",
-    "description": "Classements en temps réel, recommandations d'augments et analyse des patchs pour le mode ARAM Mayhem de League of Legends."
+    "title": "ARAM : Chaos – tier list des augments et builds",
+    "description": "Tier lists des augments d'ARAM : Chaos (ARAM Mayhem), le taux de victoire des augments de chaque champion à chaque choix, builds et notes de patch de League of Legends."
   },
   "nav": {
     "home": "Accueil",
@@ -239,12 +239,12 @@
   "champion": {
     "indexTitle": "Champions",
     "indexSubtitle": "{count} champions — cliquez sur l'un d'eux pour voir ses augments classés pour ce champion",
-    "metaTitle": "Champions ARAM Mayhem",
-    "metaDescription": "Parcourez tous les champions d'ARAM Mayhem avec paliers, taux de victoire et de sélection en direct, et stats des champions localisées.",
-    "metaDescriptionNoPickRate": "Parcourez tous les champions d'ARAM Mayhem avec paliers et taux de victoire en direct, et stats des champions localisées.",
-    "metaDescriptionPartialPickRate": "Parcourez tous les champions d'ARAM Mayhem avec paliers et taux de victoire en direct, taux de sélection lorsqu'ils sont disponibles, et stats des champions localisées.",
-    "metaDetailTitle": "Guide {name} ARAM Mayhem : augments, bottes et builds",
-    "metaDetailDescription": "{name} en ARAM Mayhem, patch {patch} : augments notés, bottes et ordres de build, plus l'écran de choix pour votre partie.",
+    "metaTitle": "Champions ARAM : Chaos",
+    "metaDescription": "Parcourez tous les champions d'ARAM : Chaos avec paliers, taux de victoire et de sélection en direct, et stats des champions localisées.",
+    "metaDescriptionNoPickRate": "Parcourez tous les champions d'ARAM : Chaos avec paliers et taux de victoire en direct, et stats des champions localisées.",
+    "metaDescriptionPartialPickRate": "Parcourez tous les champions d'ARAM : Chaos avec paliers et taux de victoire en direct, taux de sélection lorsqu'ils sont disponibles, et stats des champions localisées.",
+    "metaDetailTitle": "Guide {name} ARAM : Chaos – augments, bottes et builds",
+    "metaDetailDescription": "{name} en ARAM : Chaos, patch {patch} : augments notés, bottes et ordres de build, plus l'écran de choix pour votre partie.",
     "augments": "Meilleurs augments",
     "builds": "Build recommandé",
     "combos": "Synergies de combos",
@@ -464,10 +464,10 @@
   "augments": {
     "title": "Augments",
     "subtitle": "{count} augments en jeu · Patch {patch}",
-    "metaTitle": "Augments ARAM Mayhem",
-    "metaDescription": "Tous les augments d'ARAM Mayhem avec taux de victoire et de sélection tous champions confondus, rareté, modifications de patch et augments retirés.",
+    "metaTitle": "Augments ARAM : Chaos",
+    "metaDescription": "Tous les augments d'ARAM : Chaos avec taux de victoire et de sélection tous champions confondus, rareté, modifications de patch et augments retirés.",
     "metaDetailTitle": "Guide de l'augment {name}",
-    "metaDetailDescription": "{name} est un augment {rarity} d'ARAM Mayhem. Consultez le contexte de son effet, son statut dans le patch et ses meilleurs combos publics avec des champions.",
+    "metaDetailDescription": "{name} est un augment {rarity} d'ARAM : Chaos. Consultez le contexte de son effet, son statut dans le patch et ses meilleurs combos publics avec des champions.",
     "search": "Rechercher nom, set ou effet...",
     "sortWinRate": "Tri : taux de victoire",
     "sortName": "Tri : nom",
@@ -526,10 +526,10 @@
     "detailVsRarity": "vs moyenne {rarity}"
   },
   "items": {
-    "title": "Objets ARAM Mayhem",
+    "title": "Objets ARAM : Chaos",
     "subtitle": "Objets exclusifs à Mayhem et statistiques d'objets modifiées",
-    "metaDetailTitle": "{name}, objet ARAM Mayhem",
-    "metaDetailDescription": "Consultez les statistiques, le coût, les effets, la recette et les modifications ARAM Mayhem de l'objet {name}.",
+    "metaDetailTitle": "{name}, objet ARAM : Chaos",
+    "metaDetailDescription": "Consultez les statistiques, le coût, les effets, la recette et les modifications ARAM : Chaos de l'objet {name}.",
     "patchSummaryTitle": "Résumé du patch",
     "patchSummaryBody": "Cette page de l'objet {name} reflète les données publiques d'ARAM Mayhem pour le patch {patch}.",
     "tierStarter": "De départ",
@@ -1331,10 +1331,10 @@
     "liftColumn": "Points au-dessus ou en dessous de l'augment {rarity} moyen, tous champions"
   },
   "tiers": {
-    "indexTitle": "Classements des augments ARAM Mayhem",
+    "indexTitle": "Classements des augments ARAM : Chaos",
     "indexLead": "Lettres des augments notés, tous champions confondus. Les lettres avec contour sont peu fiables ou incertaines. Choisissez une rareté.",
     "title": "Classement des augments {rarity}",
-    "metaDescription": "Augments {rarity} en ARAM Mayhem, notés de S à D tous champions confondus, avec taux de victoire et de sélection.",
+    "metaDescription": "Augments {rarity} en ARAM : Chaos, notés de S à D tous champions confondus, avec taux de victoire et de sélection.",
     "lead": "Les lettres comparent chaque augment aux autres augments {rarity}, tous champions confondus. Une lettre ne change que lorsque les données permettent d'ordonner la différence.",
     "colAugment": "Augment",
     "colVsAverage": "vs moyenne",
@@ -1588,7 +1588,7 @@
     "footnoteChampion": "Le taux de victoire et le taux de sélection sont ceux de {champion} avec chaque augment, d'après {source} ; un choix les affiche pour ce choix uniquement. Les lignes sous {min} parties sont grisées et classées en dernier. Les raisons d'adéquation viennent de notre moteur de notation.",
     "wrNote_globalCopy": "Le WR d'augment par champion de la source est une copie de la valeur globale.",
     "wrNote_championSpecific": "{source} publie des taux de victoire d'augments propres à chaque champion, mais ce tableau n'affiche que la valeur de chaque augment tous champions confondus.",
-    "metaTitle": "Plan {champion} ARAM Mayhem : augments à prendre",
+    "metaTitle": "Plan {champion} ARAM : Chaos – augments à prendre",
     "metaDescription": "Tous les augments disponibles pour {champion}, avec le taux de victoire et le taux de sélection propres à {champion}, au global et à chaque choix.",
     "unavailable": "Les plans sont indisponibles pour le moment.",
     "pickerTitle": "Plans de champion",

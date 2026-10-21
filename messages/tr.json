@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "title": "wasfun.lol — ARAM Mayhem Yardımcısı",
-    "description": "League of Legends ARAM Mayhem modu için anlık kademe listeleri, güçlendirme önerileri ve yama analizi."
+    "title": "ARAM: Şamata eklenti kademe listesi ve dizilimler",
+    "description": "League of Legends ARAM: Şamata (ARAM Mayhem) için eklenti kademe listeleri, her şampiyonun seçim sırasına göre eklenti kazanma oranları, dizilimler ve yama notları."
   },
   "nav": {
     "home": "Ana Sayfa",
@@ -239,12 +239,12 @@
   "champion": {
     "indexTitle": "Şampiyonlar",
     "indexSubtitle": "{count} şampiyon; o şampiyona göre sıralanmış güçlendirmeleri görmek için birine tıkla",
-    "metaTitle": "ARAM Mayhem Şampiyonları",
-    "metaDescription": "Tüm ARAM Mayhem şampiyonlarına canlı kademeler, kazanma oranları, seçilme oranları ve yerelleştirilmiş şampiyon istatistikleriyle göz at.",
-    "metaDescriptionNoPickRate": "Tüm ARAM Mayhem şampiyonlarına canlı kademeler, kazanma oranları ve yerelleştirilmiş şampiyon istatistikleriyle göz at.",
-    "metaDescriptionPartialPickRate": "Tüm ARAM Mayhem şampiyonlarına canlı kademeler, kazanma oranları, mevcut olduğunda seçilme oranları ve yerelleştirilmiş şampiyon istatistikleriyle göz at.",
-    "metaDetailTitle": "{name} ARAM Mayhem Rehberi: güçlendirmeler, botlar ve dizilimler",
-    "metaDetailDescription": "ARAM Mayhem {patch} yamasında {name}: notlanmış güçlendirmeler, botlar ve eşya sıraları, ayrıca oyunun için Seçim ekranı.",
+    "metaTitle": "ARAM: Şamata Şampiyonları",
+    "metaDescription": "Tüm ARAM: Şamata şampiyonlarına canlı kademeler, kazanma oranları, seçilme oranları ve yerelleştirilmiş şampiyon istatistikleriyle göz at.",
+    "metaDescriptionNoPickRate": "Tüm ARAM: Şamata şampiyonlarına canlı kademeler, kazanma oranları ve yerelleştirilmiş şampiyon istatistikleriyle göz at.",
+    "metaDescriptionPartialPickRate": "Tüm ARAM: Şamata şampiyonlarına canlı kademeler, kazanma oranları, mevcut olduğunda seçilme oranları ve yerelleştirilmiş şampiyon istatistikleriyle göz at.",
+    "metaDetailTitle": "{name} ARAM: Şamata Rehberi – eklentiler, botlar ve dizilimler",
+    "metaDetailDescription": "ARAM: Şamata {patch} yamasında {name}: notlanmış eklentiler, botlar ve eşya sıraları, ayrıca oyunun için Seçim ekranı.",
     "augments": "En İyi Güçlendirmeler",
     "builds": "Önerilen Dizilim",
     "combos": "Kombo Sinerjileri",
@@ -464,10 +464,10 @@
   "augments": {
     "title": "Güçlendirmeler",
     "subtitle": "{count} canlı güçlendirme · Yama {patch}",
-    "metaTitle": "ARAM Mayhem Güçlendirmeleri",
-    "metaDescription": "Tüm ARAM Mayhem güçlendirmeleri: tüm şampiyonlardaki kazanma ve seçilme oranları, nadirlik, yama değişiklikleri ve kaldırılan güçlendirmeler.",
-    "metaDetailTitle": "{name} Güçlendirme Rehberi",
-    "metaDetailDescription": "{name}, {rarity} nadirlikte bir ARAM Mayhem güçlendirmesidir. Etki bağlamını, yama durumunu ve herkese açık en güçlü şampiyon kombolarını gör.",
+    "metaTitle": "ARAM: Şamata Eklentileri",
+    "metaDescription": "Tüm ARAM: Şamata eklentileri: tüm şampiyonlardaki kazanma ve seçilme oranları, nadirlik, yama değişiklikleri ve kaldırılan eklentiler.",
+    "metaDetailTitle": "{name} Eklenti Rehberi",
+    "metaDetailDescription": "{name}, {rarity} nadirlikte bir ARAM: Şamata eklentisidir. Etki bağlamını, yama durumunu ve herkese açık en güçlü şampiyon kombolarını gör.",
     "search": "Ad, set veya etki ara...",
     "sortWinRate": "Sırala: Kazanma Oranı",
     "sortName": "Sırala: Ad",
@@ -498,7 +498,7 @@
     "detailStrongOn": "Güçlü olduğu şampiyonlar",
     "detailKitSynergy": "Kit sinerjisi",
     "patchSummaryTitle": "Yama özeti",
-    "patchSummaryBody": "{name} için bu güçlendirme sayfası, {patch} yamasına ait herkese açık Arena Mayhem verilerini yansıtır.",
+    "patchSummaryBody": "{name} için bu güçlendirme sayfası, {patch} yamasına ait herkese açık ARAM: Şamata verilerini yansıtır.",
     "patchSummaryRemoved": "{name} güncel havuzdan kaldırıldı.",
     "sortRarity": "Sırala: Nadirlik",
     "subtitleNoPatch": "{count} canlı güçlendirme",
@@ -526,12 +526,12 @@
     "detailVsRarity": "{rarity} ortalamasına göre"
   },
   "items": {
-    "title": "ARAM Mayhem Eşyaları",
+    "title": "ARAM: Şamata Eşyaları",
     "subtitle": "Mayhem'e özel eşyalar ve değiştirilmiş eşya istatistikleri",
-    "metaDetailTitle": "{name} ARAM Mayhem Eşyası",
-    "metaDetailDescription": "{name} eşyasının istatistiklerini, bedelini, etkilerini, tariflerini ve ARAM Mayhem değişikliklerini gör.",
+    "metaDetailTitle": "{name} ARAM: Şamata Eşyası",
+    "metaDetailDescription": "{name} eşyasının istatistiklerini, bedelini, etkilerini, tariflerini ve ARAM: Şamata değişikliklerini gör.",
     "patchSummaryTitle": "Yama özeti",
-    "patchSummaryBody": "{name} için bu eşya sayfası, {patch} yamasına ait herkese açık Arena Mayhem verilerini yansıtır.",
+    "patchSummaryBody": "{name} için bu eşya sayfası, {patch} yamasına ait herkese açık ARAM: Şamata verilerini yansıtır.",
     "tierStarter": "Başlangıç",
     "tierBasic": "Temel",
     "tierEpic": "Destansı",
@@ -1331,10 +1331,10 @@
     "liftColumn": "Ortalama {rarity} güçlendirmenin üstünde veya altında kalan puan, tüm şampiyonlar"
   },
   "tiers": {
-    "indexTitle": "ARAM Mayhem güçlendirme kademe listeleri",
+    "indexTitle": "ARAM: Şamata eklenti kademe listeleri",
     "indexLead": "Notlanan güçlendirmeler için harfler, tüm şampiyonlarda. Çerçeveli harfler az veriye dayanır veya belirsizdir. Bir nadirlik seç.",
     "title": "{rarity} güçlendirme kademe listesi",
-    "metaDescription": "ARAM: Mayhem'de {rarity} güçlendirmeler; tüm şampiyonlarda S'den D'ye notlandı, kazanma ve seçilme oranlarıyla.",
+    "metaDescription": "ARAM: Şamata'da {rarity} eklentiler; tüm şampiyonlarda S'den D'ye notlandı, kazanma ve seçilme oranlarıyla.",
     "lead": "Harfler her güçlendirmeyi tüm şampiyonlarda diğer {rarity} güçlendirmelerle karşılaştırır. Bir harf yalnızca veri farkı sıralayabildiğinde değişir.",
     "colAugment": "Güçlendirme",
     "colVsAverage": "ortalamaya göre",
@@ -1588,7 +1588,7 @@
     "footnoteChampion": "Kazanma ve seçilme oranları, {champion} şampiyonunun her güçlendirmeyle kendi oranlarıdır, kaynak: {source}; bir seçim sekmesi bunları yalnızca o seçim için gösterir. {min} maçın altındaki satırlar soluk gösterilir ve en sona sıralanır. Uyum gerekçeleri not motorumuzdan gelir.",
     "wrNote_globalCopy": "Kaynağın şampiyon başına güçlendirme KO'su, genel değerin bir kopyasıdır.",
     "wrNote_championSpecific": "{source} şampiyona özel güçlendirme kazanma oranları yayımlıyor, ancak bu tablo yalnızca her güçlendirmenin tüm şampiyonlardaki değerini gösterir.",
-    "metaTitle": "{champion} ARAM Mayhem planı: alınacak güçlendirmeler",
+    "metaTitle": "{champion} ARAM: Şamata planı – alınacak eklentiler",
     "metaDescription": "{champion} için mevcut tüm güçlendirmeler; şampiyonun kendi kazanma ve seçilme oranlarıyla, genel ve her seçim için.",
     "unavailable": "Planlar şu anda kullanılamıyor.",
     "pickerTitle": "Şampiyon planları",

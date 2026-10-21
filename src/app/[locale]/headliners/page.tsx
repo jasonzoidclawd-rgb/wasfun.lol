@@ -1,19 +1,14 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import type { Locale } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
 import { headlinerText, loadHeadliners, localizeHeadliners } from "@/lib/headliners";
-import { languageAlternates, localizedUrl } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "headliners" });
-  return {
-    title: t("metaTitle"),
-    description: t("metaDescription"),
-    alternates: { canonical: localizedUrl("/headliners", locale as Locale), languages: languageAlternates("/headliners") },
-  };
+  return pageMetadata({ locale, path: "/headliners", title: t("metaTitle"), description: t("metaDescription") });
 }
 
 /** Headliners: each band's rule as Riot words it. Reference only; no grade depends on it. */

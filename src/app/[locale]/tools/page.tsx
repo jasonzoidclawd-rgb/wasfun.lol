@@ -1,16 +1,12 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import type { Locale } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
-import { languageAlternates, localizedUrl } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "tools" });
-  return {
-    title: t("metaTitle"),
-    alternates: { canonical: localizedUrl("/tools", locale as Locale), languages: languageAlternates("/tools") },
-  };
+  return pageMetadata({ locale, path: "/tools", title: t("metaTitle") });
 }
 
 /** Tools (Broadcast): the secondary utilities that left the top nav. */

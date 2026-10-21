@@ -10,9 +10,8 @@ import type { DecisionGrade } from "@/lib/contracts/decision";
 import { loadPublicJson } from "@/lib/data/public-loader";
 import { readMemberAccess } from "@/lib/membership/read-member-access";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import type { Locale } from "@/i18n/routing";
-import { languageAlternates, localizedUrl } from "@/lib/site";
 import { localizedName } from "@/lib/i18n/localized-name";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 
 type RawChampion = {
   slug: string;
@@ -45,18 +44,7 @@ export async function generateMetadata({
   const route = "/advisor";
   const title = t("title");
   const description = t("description");
-  const url = localizedUrl(route, locale as Locale);
-
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: url,
-      languages: languageAlternates(route),
-    },
-    openGraph: { title, description, url, locale },
-    twitter: { card: "summary_large_image", title, description },
-  };
+  return pageMetadata({ locale, path: route, title, description });
 }
 
 // The Advisor is a member tool: this page ships only the public picker catalog

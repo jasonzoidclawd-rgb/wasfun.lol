@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "title": "wasfun.lol — pomocnik do ARAM Mayhem",
-    "description": "Aktualne rankingi poziomów, rekomendacje ulepszeń i analiza patchy dla trybu ARAM Mayhem w League of Legends."
+    "title": "ARAM: Chaos – ranking ulepszeń i buildy",
+    "description": "Rankingi ulepszeń w ARAM: Chaos (ARAM Mayhem), współczynniki zwycięstw ulepszeń każdego bohatera przy każdym wyborze, buildy i opisy patchy League of Legends."
   },
   "nav": {
     "home": "Start",
@@ -239,12 +239,12 @@
   "champion": {
     "indexTitle": "Bohaterowie",
     "indexSubtitle": "{count} bohaterów — kliknij dowolnego, aby zobaczyć ulepszenia uszeregowane dla niego",
-    "metaTitle": "Bohaterowie ARAM Mayhem",
-    "metaDescription": "Przeglądaj wszystkich bohaterów ARAM Mayhem z aktualnymi poziomami, współczynnikami zwycięstw i wyborów oraz przetłumaczonymi statystykami bohaterów.",
-    "metaDescriptionNoPickRate": "Przeglądaj wszystkich bohaterów ARAM Mayhem z aktualnymi poziomami, współczynnikami zwycięstw i przetłumaczonymi statystykami bohaterów.",
-    "metaDescriptionPartialPickRate": "Przeglądaj wszystkich bohaterów ARAM Mayhem z aktualnymi poziomami, współczynnikami zwycięstw, współczynnikami wyborów tam, gdzie są dostępne, i przetłumaczonymi statystykami bohaterów.",
-    "metaDetailTitle": "{name} — poradnik ARAM Mayhem: ulepszenia, buty i buildy",
-    "metaDetailDescription": "{name} w ARAM Mayhem, patch {patch}: ocenione ulepszenia, buty i kolejność budowania oraz ekran Wybór dla twojej gry.",
+    "metaTitle": "Bohaterowie ARAM: Chaos",
+    "metaDescription": "Przeglądaj wszystkich bohaterów ARAM: Chaos z aktualnymi poziomami, współczynnikami zwycięstw i wyborów oraz przetłumaczonymi statystykami bohaterów.",
+    "metaDescriptionNoPickRate": "Przeglądaj wszystkich bohaterów ARAM: Chaos z aktualnymi poziomami, współczynnikami zwycięstw i przetłumaczonymi statystykami bohaterów.",
+    "metaDescriptionPartialPickRate": "Przeglądaj wszystkich bohaterów ARAM: Chaos z aktualnymi poziomami, współczynnikami zwycięstw, współczynnikami wyborów tam, gdzie są dostępne, i przetłumaczonymi statystykami bohaterów.",
+    "metaDetailTitle": "Poradnik {name} do ARAM: Chaos – ulepszenia, buty i buildy",
+    "metaDetailDescription": "{name} w ARAM: Chaos, patch {patch}: ocenione ulepszenia, buty i kolejność budowania oraz ekran Wybór dla twojej gry.",
     "augments": "Najlepsze ulepszenia",
     "builds": "Zalecany build",
     "combos": "Synergie kombinacji",
@@ -464,10 +464,10 @@
   "augments": {
     "title": "Ulepszenia",
     "subtitle": "Aktywne ulepszenia: {count} · Patch {patch}",
-    "metaTitle": "Ulepszenia ARAM Mayhem",
-    "metaDescription": "Wszystkie ulepszenia ARAM Mayhem ze współczynnikami zwycięstw i wyborów u wszystkich bohaterów, rzadkością, zmianami w patchach i wycofanymi ulepszeniami.",
+    "metaTitle": "Ulepszenia ARAM: Chaos",
+    "metaDescription": "Wszystkie ulepszenia ARAM: Chaos ze współczynnikami zwycięstw i wyborów u wszystkich bohaterów, rzadkością, zmianami w patchach i wycofanymi ulepszeniami.",
     "metaDetailTitle": "{name} — poradnik do ulepszenia",
-    "metaDetailDescription": "{name} to ulepszenie ARAM Mayhem o rzadkości: {rarity}. Zobacz kontekst efektu, status w patchu i najmocniejsze publiczne kombinacje z bohaterami.",
+    "metaDetailDescription": "{name} to ulepszenie ARAM: Chaos o rzadkości: {rarity}. Zobacz kontekst efektu, status w patchu i najmocniejsze publiczne kombinacje z bohaterami.",
     "search": "Szukaj nazwy, zestawu lub efektu...",
     "sortWinRate": "Sortuj: wsp. zwycięstw",
     "sortName": "Sortuj: nazwa",
@@ -498,7 +498,7 @@
     "detailStrongOn": "Mocne u bohaterów",
     "detailKitSynergy": "Synergia z zestawem umiejętności",
     "patchSummaryTitle": "Podsumowanie patcha",
-    "patchSummaryBody": "Ta strona ulepszenia {name} odzwierciedla publiczne dane Arena Mayhem dla patcha {patch}.",
+    "patchSummaryBody": "Ta strona ulepszenia {name} odzwierciedla publiczne dane ARAM: Chaos dla patcha {patch}.",
     "patchSummaryRemoved": "{name} zostało usunięte z obecnej puli.",
     "sortRarity": "Sortuj: rzadkość",
     "subtitleNoPatch": "Aktywne ulepszenia: {count}",
@@ -526,12 +526,12 @@
     "detailVsRarity": "wobec średniej: {rarity}"
   },
   "items": {
-    "title": "Przedmioty ARAM Mayhem",
+    "title": "Przedmioty ARAM: Chaos",
     "subtitle": "Przedmioty dostępne tylko w Mayhem i zmienione statystyki przedmiotów",
-    "metaDetailTitle": "{name} — przedmiot w ARAM Mayhem",
-    "metaDetailDescription": "Zobacz statystyki, koszt, efekty, przepisy i zmiany w ARAM Mayhem dla przedmiotu {name}.",
+    "metaDetailTitle": "{name} — przedmiot w ARAM: Chaos",
+    "metaDetailDescription": "Zobacz statystyki, koszt, efekty, przepisy i zmiany w ARAM: Chaos dla przedmiotu {name}.",
     "patchSummaryTitle": "Podsumowanie patcha",
-    "patchSummaryBody": "Ta strona przedmiotu {name} odzwierciedla publiczne dane Arena Mayhem dla patcha {patch}.",
+    "patchSummaryBody": "Ta strona przedmiotu {name} odzwierciedla publiczne dane ARAM: Chaos dla patcha {patch}.",
     "tierStarter": "Startowe",
     "tierBasic": "Podstawowe",
     "tierEpic": "Epickie",
@@ -1331,10 +1331,10 @@
     "liftColumn": "Punkty powyżej lub poniżej średniego ulepszenia o rzadkości: {rarity}, u wszystkich bohaterów"
   },
   "tiers": {
-    "indexTitle": "Rankingi poziomów ulepszeń ARAM Mayhem",
+    "indexTitle": "Rankingi poziomów ulepszeń ARAM: Chaos",
     "indexLead": "Litery dla ocenionych ulepszeń, u wszystkich bohaterów. Obrysowane litery oznaczają mało danych lub niepewność. Wybierz rzadkość.",
     "title": "Ranking poziomów ulepszeń: {rarity}",
-    "metaDescription": "Ulepszenia o rzadkości {rarity} w ARAM: Mayhem, ocenione od S do D u wszystkich bohaterów, ze współczynnikami zwycięstw i wyborów.",
+    "metaDescription": "Ulepszenia o rzadkości {rarity} w ARAM: Chaos, ocenione od S do D u wszystkich bohaterów, ze współczynnikami zwycięstw i wyborów.",
     "lead": "Litery porównują każde ulepszenie z innymi ulepszeniami o rzadkości: {rarity}, u wszystkich bohaterów. Litera zmienia się tylko wtedy, gdy dane pozwalają uszeregować różnicę.",
     "colAugment": "Ulepszenie",
     "colVsAverage": "wobec średniej",
@@ -1588,7 +1588,7 @@
     "footnoteChampion": "Współczynnik zwycięstw i wyborów to własne wartości bohatera {champion} z każdym ulepszeniem, ze źródła {source}; wybrany numer wyboru pokazuje je tylko dla tego wyboru. Wiersze z mniej niż {min} grami są przyciemnione i na końcu. Uzasadnienie dopasowania pochodzi z naszego silnika ocen.",
     "wrNote_globalCopy": "WR ulepszenia dla bohatera podawany przez źródło to kopia wartości globalnej.",
     "wrNote_championSpecific": "{source} publikuje współczynniki zwycięstw ulepszeń dla poszczególnych bohaterów, ale ta tabela pokazuje tylko wartość każdego ulepszenia u wszystkich bohaterów.",
-    "metaTitle": "{champion} — plan ARAM Mayhem: ulepszenia do wzięcia",
+    "metaTitle": "Plan {champion} do ARAM: Chaos – ulepszenia do wzięcia",
     "metaDescription": "Wszystkie dostępne ulepszenia dla bohatera {champion}, z jego własnym współczynnikiem zwycięstw i wyborów, ogółem i w każdym wyborze.",
     "unavailable": "Plany są w tej chwili niedostępne.",
     "pickerTitle": "Plany bohaterów",
