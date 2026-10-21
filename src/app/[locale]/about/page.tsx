@@ -3,8 +3,7 @@ import { getStatsProvider, providerMessageKey } from "@/lib/data/stats-provider"
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { LegalArticle, LegalSection } from "@/components/legal/LegalArticle";
-import { languageAlternates, localizedUrl } from "@/lib/site";
-import type { Locale } from "@/i18n/routing";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 
 export async function generateMetadata({
   params,
@@ -13,14 +12,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "about" });
-  return {
-    title: t("title"),
-    description: t("intro"),
-    alternates: {
-      canonical: localizedUrl("/about", locale as Locale),
-      languages: languageAlternates("/about"),
-    },
-  };
+  return pageMetadata({ locale, path: "/about", title: t("title"), description: t("intro") });
 }
 
 export default async function AboutPage({

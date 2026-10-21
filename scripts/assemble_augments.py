@@ -19,6 +19,8 @@ from collections import Counter
 from pathlib import Path
 
 from data_paths import INTERNAL_DATA_DIR
+from locale_registry import NAME_FIELD_BY_KEY
+from release_manifest import RELEASE_MANIFEST_PATH, ReleaseManifest
 
 
 AUGMENTS_PATH = INTERNAL_DATA_DIR / "augments.json"
@@ -29,6 +31,8 @@ TENCENT_FEED_PATH = INTERNAL_DATA_DIR / "augment-tencent-feed.json"
 IDENTITY_MAP_PATH = INTERNAL_DATA_DIR / "augment-identity-map.json"
 PATCH_EVENTS_PATH = INTERNAL_DATA_DIR / "patch-events.json"
 META_PATH = INTERNAL_DATA_DIR / "meta.json"
+PATCH_METADATA_PATH = INTERNAL_DATA_DIR / "patch-metadata.json"
+STATS_FEED_PATH = INTERNAL_DATA_DIR / "augment-stats-feed.json"
 
 CDRAGON_CDN_BASE = (
     "https://raw.communitydragon.org/latest/plugins/"
@@ -53,12 +57,7 @@ AVAILABILITY_STATUS_ORDER = [
     "conflict",
 ]
 
-LOCALE_FIELDS = {
-    "zh_cn": "name_zh_CN",
-    "zh_tw": "name_zh_TW",
-    "ja": "name_ja",
-    "ko": "name_ko",
-}
+LOCALE_FIELDS = dict(NAME_FIELD_BY_KEY)
 
 
 def read_json(path: Path) -> dict:
@@ -159,8 +158,15 @@ def resolve_availability(
     tencent_status: str | None = None,
     telemetry_status: str | None = None,
     existing_lifecycle: str | None = None,
+    release_removed: bool = False,
+    release_signal: dict | None = None,
+    diff_needs_second_source: bool = False,
 ) -> dict:
-    """Resolve availability.status according to the spec's ordering."""
+    """Resolve availability.status according to the spec's ordering.
+
+    `release_removed` / `release_signal` / `diff_needs_second_source` come from
+    an active release manifest (release_manifest.py).
+    """
 
     wiki = wiki_signal(wiki_row, definition_placeholder)
     live_sources: list[str] = []
@@ -170,8 +176,13 @@ def resolve_availability(
 
     if tombstone_removed:
         stale_removed_sources.append("tombstone")
-    if patch_removed:
+    # While a release manifest is active, a name-key removal it does not list
+    # needs a second removed/disabled source (26.21: Multishot).
+    diff_removes = patch_removed and not diff_needs_second_source
+    if diff_removes:
         removed_sources.append("cdragon_diff")
+    if release_removed:
+        removed_sources.append("release_manifest")
     if wiki["status"] == "disabled":
         disabled_sources.append("wiki")
     elif wiki["status"] == "live":
@@ -196,7 +207,7 @@ def resolve_availability(
 
     if definition_placeholder:
         status = "candidate_registry_present"
-    elif patch_removed:
+    elif diff_removes:
         status = "removed"
     elif (disabled_sources or removed_sources) and observed_live_sources:
         status = "conflict"
@@ -233,7 +244,11 @@ def resolve_availability(
         "wiki": wiki,
         "tencent": {"status": tencent_status},
         "telemetry": {"status": telemetry_status},
-        "cdragon_diff": {"removed": patch_removed},
+        "cdragon_diff": (
+            {"removed": patch_removed, "heldForSecondSource": True}
+            if patch_removed and not diff_removes
+            else {"removed": patch_removed}
+        ),
         "tombstone": {"removed": tombstone_removed},
         "existing_catalog": {"slug": slug, "lifecycle": existing_lifecycle},
         "resolution": {
@@ -242,6 +257,8 @@ def resolve_availability(
             "removedSources": removed_sources + stale_removed_sources,
         },
     }
+    if release_signal is not None:
+        signals["release_manifest"] = release_signal
     return {"status": status, "signals": signals}
 
 
@@ -494,8 +511,17 @@ def assemble_catalog(
     removed_slugs: set[str] | None = None,
     tencent_feed: dict | None = None,
     patch: str | None = None,
+    release_manifest: dict | None = None,
+    structural_patch: str | None = None,
+    stats_feed: dict | None = None,
 ) -> dict:
     removed_slugs = removed_slugs or set()
+    release = ReleaseManifest(
+        release_manifest,
+        structural_patch=structural_patch,
+        tencent_feed=tencent_feed,
+        stats_feed=stats_feed,
+    )
     base_by_id = {row["augmentId"]: row for row in base_catalog.get("augments", [])}
     wiki_by_id = wiki_feed.get("augments", {})
     win_rates = winrate_feed.get("win_rates", {})
@@ -546,6 +572,7 @@ def assemble_catalog(
                 patch_removed=is_patch_removed(slug, augment_id, removed_slugs),
                 existing_lifecycle=existing_row.get("flags", {}).get("lifecycle"),
                 tencent_status=tencent_status_for(augment_id, slug),
+                **release.availability_kwargs(augment_id, slug),
             )
             rows.append(build_cdragon_row(
                 base=base,
@@ -572,6 +599,7 @@ def assemble_catalog(
             tombstone_removed=tombstone_removed,
             patch_removed=is_patch_removed(slug, augment_id, removed_slugs),
             existing_lifecycle=existing_row.get("flags", {}).get("lifecycle"),
+            **release.availability_kwargs(augment_id, slug),
         )
         rows.append(build_legacy_row(
             existing_row=existing_row,
@@ -606,6 +634,7 @@ def assemble_catalog(
             tombstone_removed=False,
             patch_removed=is_patch_removed(slug, augment_id, removed_slugs),
             tencent_status=tencent_status_for(augment_id, slug),
+            **release.availability_kwargs(augment_id, slug),
         )
         rows.append(build_cdragon_row(
             base=base,
@@ -651,6 +680,9 @@ def main() -> None:
     identity_map = read_json(IDENTITY_MAP_PATH)
     tencent_feed = read_json(TENCENT_FEED_PATH) if TENCENT_FEED_PATH.exists() else {}
     meta = read_json(META_PATH) if META_PATH.exists() else {}
+    patch_metadata = read_json(PATCH_METADATA_PATH) if PATCH_METADATA_PATH.exists() else {}
+    release_manifest = read_json(RELEASE_MANIFEST_PATH) if RELEASE_MANIFEST_PATH.exists() else None
+    stats_feed = read_json(STATS_FEED_PATH) if STATS_FEED_PATH.exists() else None
     removed_slugs = (
         removed_snapshot_event_slugs(read_json(PATCH_EVENTS_PATH))
         if PATCH_EVENTS_PATH.exists()
@@ -666,6 +698,9 @@ def main() -> None:
         removed_slugs=removed_slugs,
         tencent_feed=tencent_feed,
         patch=meta.get("patch"),
+        release_manifest=release_manifest,
+        structural_patch=patch_metadata.get("patch"),
+        stats_feed=stats_feed,
     )
     write_json(args.output, output)
 

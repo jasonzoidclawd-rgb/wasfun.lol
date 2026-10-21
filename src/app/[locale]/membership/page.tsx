@@ -8,8 +8,8 @@ import { checkoutEnabled, displayPrices, TRIAL_DAYS } from "@/lib/billing/config
 import { FREE_PLANS_ANON, SIGN_IN_BONUS } from "@/lib/champion-plans/meter";
 import { pickActiveMemberEntitlement, type EntitlementRow } from "@/lib/entitlements/core";
 import { createClient } from "@/lib/supabase/server";
-import { CONTACT_EMAIL, languageAlternates, localizedUrl } from "@/lib/site";
-import type { Locale } from "@/i18n/routing";
+import { CONTACT_EMAIL } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 
 export const dynamic = "force-dynamic";
 
@@ -20,14 +20,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "memberPage" });
-  return {
-    title: t("metaTitle"),
-    description: t("metaDescription"),
-    alternates: {
-      canonical: localizedUrl("/membership", locale as Locale),
-      languages: languageAlternates("/membership"),
-    },
-  };
+  return pageMetadata({ locale, path: "/membership", title: t("metaTitle"), description: t("metaDescription") });
 }
 
 type ViewerInfo = {

@@ -1,4 +1,5 @@
 import type { PoolAugment } from "./scoring";
+import { normalizeAugmentNameForLookup } from "./scoring/offer-lookup";
 
 export interface DetectedAugmentText {
   text: string;
@@ -135,6 +136,24 @@ export function matchAugment(
   return bestMatch;
 }
 
+// 26.21 Pentakill Headliner ability upgrades (CDragon PBE cherry-augments ids
+// 3170-3173: HEAVY [Q], POWER [W], THRASH [E], DOOM [R]) appear on a pick
+// screen like augments but are not augments. Names per client language.
+const HEADLINER_UPGRADE_NAMES = new Set(
+  [
+    "HEAVY", "POWER", "THRASH", "DOOM",
+    "重金屬", "力量金屬", "鞭擊金屬", "末日金屬",
+    "重型", "力量", "鞭挞", "厄运",
+    "ヘビー", "パワー", "スラッシュ", "ドゥーム",
+    "헤비", "파워", "스래시", "둠",
+  ].map(normalizeAugmentNameForLookup),
+);
+
+export function isHeadlinerUpgradeCard(ocrText: string): boolean {
+  const cleaned = normalizeAugmentNameForLookup(ocrText).replace(/[[［(（][qwer][\]］)）]$/, "");
+  return HEADLINER_UPGRADE_NAMES.has(cleaned);
+}
+
 export function matchAugmentFrame(
   detected: DetectedAugmentText[],
   lookup: Map<string, PoolAugment>,
@@ -145,6 +164,7 @@ export function matchAugmentFrame(
 ): MatchedAugmentCard[] {
   return detected
     .map((entry) => {
+      if (isHeadlinerUpgradeCard(entry.text)) return null;
       const augment = matcher(entry.text, lookup);
       if (!augment) return null;
       return {

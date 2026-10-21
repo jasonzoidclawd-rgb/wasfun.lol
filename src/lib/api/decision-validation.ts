@@ -7,7 +7,7 @@ import type {
 
 const MODES: readonly DecisionMode[] = ["competitive", "exploration"];
 const RARITIES: readonly AugmentRarity[] = ["silver", "gold", "prismatic"];
-const ROUNDS: readonly AugmentRound[] = [1, 2, 3, 4];
+const ROUNDS: readonly AugmentRound[] = [1, 2, 3, 4, 5];
 
 export type ContextParse =
   | { ok: true; context: DecisionContext }
@@ -31,7 +31,7 @@ export function parseDecisionContext(body: unknown): ContextParse {
     return { ok: false, error: "championSlug is required" };
   }
   if (!ROUNDS.includes(b.round as AugmentRound)) {
-    return { ok: false, error: "round must be 1-4" };
+    return { ok: false, error: "round must be 1-5" };
   }
   if (!RARITIES.includes(b.screenRarity as AugmentRarity)) {
     return { ok: false, error: "screenRarity must be silver|gold|prismatic" };

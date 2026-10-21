@@ -140,5 +140,57 @@ class AugmentWikiFeedTests(unittest.TestCase):
         self.assertEqual(augments["PinCushion"]["wikiDescription"], "Porcupine text.")
         self.assertEqual(outputs["reports"]["wiki_only"]["wikiOnly"], [])
 
+
+class FetchWikiRetryTests(unittest.TestCase):
+    def _response(self, body):
+        import io
+
+        response = io.BytesIO(body.encode("utf-8"))
+        response.__enter__ = lambda *_: response
+        response.__exit__ = lambda *_: False
+        return response
+
+    def test_retries_a_502_then_succeeds(self):
+        from unittest.mock import patch
+        from urllib.error import HTTPError
+
+        import augment_wiki_feed
+
+        bad = HTTPError(augment_wiki_feed.WIKI_API, 502, "Bad Gateway", {}, None)
+        good = self._response('{"parse": {"text": "<table></table>"}}')
+        with patch.object(augment_wiki_feed, "urlopen", side_effect=[bad, good]) as opened, \
+                patch.object(augment_wiki_feed, "sleep") as slept:
+            self.assertEqual(augment_wiki_feed.fetch_wiki_html(), "<table></table>")
+        self.assertEqual(opened.call_count, 2)
+        slept.assert_called_once_with(augment_wiki_feed.WIKI_RETRY_PAUSES_S[0])
+
+    def test_gives_up_after_the_last_retry(self):
+        from unittest.mock import patch
+        from urllib.error import HTTPError
+
+        import augment_wiki_feed
+
+        bad = HTTPError(augment_wiki_feed.WIKI_API, 502, "Bad Gateway", {}, None)
+        attempts = len(augment_wiki_feed.WIKI_RETRY_PAUSES_S) + 1
+        with patch.object(augment_wiki_feed, "urlopen", side_effect=[bad] * attempts) as opened, \
+                patch.object(augment_wiki_feed, "sleep"):
+            with self.assertRaisesRegex(RuntimeError, "failed to fetch wiki page"):
+                augment_wiki_feed.fetch_wiki_html()
+        self.assertEqual(opened.call_count, attempts)
+
+    def test_a_404_fails_at_once(self):
+        from unittest.mock import patch
+        from urllib.error import HTTPError
+
+        import augment_wiki_feed
+
+        missing = HTTPError(augment_wiki_feed.WIKI_API, 404, "Not Found", {}, None)
+        with patch.object(augment_wiki_feed, "urlopen", side_effect=[missing]) as opened, \
+                patch.object(augment_wiki_feed, "sleep") as slept:
+            with self.assertRaises(RuntimeError):
+                augment_wiki_feed.fetch_wiki_html()
+        self.assertEqual(opened.call_count, 1)
+        slept.assert_not_called()
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,3 +1,4 @@
+import { patchLocaleChain } from "@/i18n/locales";
 import { patchNoteSectionHref } from "@/lib/patch-notes/seo";
 import type {
   PatchChange,
@@ -16,16 +17,8 @@ export interface PatchNoteSearchItem {
   searchText: string;
 }
 
-const PATCH_LOCALE_CHAIN: Record<string, PatchLocale[]> = {
-  en: ["en"],
-  "zh-CN": ["zh-cn", "en"],
-  "zh-TW": ["zh-tw", "zh-cn", "en"],
-  ja: ["ja-jp", "en"],
-  ko: ["ko-kr", "en"],
-};
-
 function localeChain(locale: string): PatchLocale[] {
-  return PATCH_LOCALE_CHAIN[locale] ?? ["en"];
+  return patchLocaleChain(locale) as PatchLocale[];
 }
 
 function pickLocalizedText(
@@ -39,10 +32,16 @@ function pickLocalizedText(
   return field.en ?? "";
 }
 
+interface PatchNoteSearchOptions {
+  patchLabel: (patch: string) => string;
+  /** Localized label for a known section id; the scraped English title otherwise. */
+  sectionLabel?: (sectionId: string) => string | undefined;
+}
+
 export function buildPatchNoteSearchItems(
   data: PatchNotesData | null | undefined,
   locale: string,
-  options: { patchLabel: (patch: string) => string },
+  options: PatchNoteSearchOptions,
 ): PatchNoteSearchItem[] {
   if (!data?.patches?.length) return [];
   const chain = localeChain(locale);
@@ -58,7 +57,7 @@ function buildSectionSearchItem(
   patch: PatchNote,
   section: PatchSection,
   chain: PatchLocale[],
-  options: { patchLabel: (patch: string) => string },
+  options: PatchNoteSearchOptions,
 ): PatchNoteSearchItem {
   const snippets = section.changes
     .slice(0, 4)
@@ -71,7 +70,8 @@ function buildSectionSearchItem(
   const kindTokens = Array.from(
     new Set(section.changes.map((change) => change.kind).filter(Boolean)),
   );
-  const name = `${options.patchLabel(patch.version)} · ${section.title}`;
+  const sectionTitle = options.sectionLabel?.(String(section.id)) ?? section.title;
+  const name = `${options.patchLabel(patch.version)} · ${sectionTitle}`;
   const snippet = snippets.join(" ").slice(0, 220);
 
   return {

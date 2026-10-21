@@ -242,6 +242,35 @@ class AugmentBaseCatalogTests(unittest.TestCase):
         self.assertEqual(report["rarityMismatch"][0]["augmentNameId"], "ARAM_Terror")
         self.assertEqual(report["noRegistryRow"], [{"wikiName": "Not In The Registry"}])
 
+    def test_pentakill_headliner_upgrades_never_enter_the_catalog(self):
+        # 26.21: Pentakill's HEAVY/POWER/THRASH/DOOM screen lives in the augment registry
+        # (ids 3170-3173, blank 3176) but offers ability upgrades, not cards. Neither a kiwi
+        # name key nor a wiki row may admit them.
+        roster = [
+            {"id": 3170, "augmentNameId": "GoH_PentakillAug_Q", "nameTRA": "HEAVY", "rarity": "kGold"},
+            {"id": 3171, "augmentNameId": "GoH_PentakillAug_W", "nameTRA": "POWER", "rarity": "kGold"},
+            {"id": 3176, "augmentNameId": "Renamed_Later", "nameTRA": "THRASH", "rarity": "kGold"},
+            {"id": 2123, "augmentNameId": "Overloaded", "nameTRA": "Overloaded", "rarity": "kPrismatic"},
+        ]
+        catalog = build_base_catalog(
+            roster=roster,
+            arena_by_locale={"en": {"augments": []}},
+            stringtables_by_locale={"en": {"entries": {
+                "kiwi_GoH_PentakillAug_Q_name": "HEAVY",
+                "kiwi_overloaded_name": "Overloaded",
+            }}},
+            fetched_at="2026-10-21T00:00:00+00:00",
+            wiki_rows=[{"name": "POWER", "wikiRarity": "gold"}, {"name": "THRASH", "wikiRarity": "gold"}],
+        )
+
+        self.assertEqual([augment["augmentId"] for augment in catalog["augments"]], ["Overloaded"])
+        self.assertEqual(
+            [row["nameId"] for row in extract_augments(roster, {}, {}, stringtable={"entries": {
+                "kiwi_GoH_PentakillAug_Q_name": "HEAVY",
+            }})],
+            [],
+        )
+
     def test_without_wiki_rows_the_kiwi_gate_alone_decides(self):
         catalog = build_base_catalog(
             roster=[{"augmentNameId": "Quest_UltraHydra", "nameTRA": "Ultra Hydra", "rarity": "kPrismatic"}],

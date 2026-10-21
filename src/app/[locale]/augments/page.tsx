@@ -12,8 +12,7 @@ import { loadAugmentTagIndex } from "@/lib/augments/tag-meta";
 import { patchDataState } from "@/lib/score/movers";
 import { patchStartOf } from "@/lib/data/patch-start";
 import { localizedDescription, localizedName, type LocalizedDescriptionRecord, type LocalizedNameRecord } from "@/lib/i18n/localized-name";
-import type { Locale } from "@/i18n/routing";
-import { languageAlternates, localizedUrl } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 
 type CatalogAugment = LocalizedNameRecord &
   LocalizedDescriptionRecord & {
@@ -37,18 +36,7 @@ export async function generateMetadata({
   const route = "/augments";
   const title = t("metaTitle");
   const description = t("metaDescription");
-  const url = localizedUrl(route, locale as Locale);
-
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: url,
-      languages: languageAlternates(route),
-    },
-    openGraph: { title, description, url, locale },
-    twitter: { card: "summary_large_image", title, description },
-  };
+  return pageMetadata({ locale, path: route, title, description });
 }
 
 /**

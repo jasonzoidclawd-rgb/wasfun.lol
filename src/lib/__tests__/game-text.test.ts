@@ -8,11 +8,15 @@ import {
   splitGameText,
   stripIconSlots,
 } from "@/lib/augments/game-text";
-import en from "../../../messages/en.json";
-import zhTW from "../../../messages/zh-TW.json";
-import zhCN from "../../../messages/zh-CN.json";
-import ja from "../../../messages/ja.json";
-import ko from "../../../messages/ko.json";
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { routing } from "@/i18n/routing";
+
+type Messages = { gameText: Record<string, string> };
+const messagesByLocale = Object.fromEntries(
+  routing.locales.map((locale) => [locale, JSON.parse(readFileSync(path.join(process.cwd(), "messages", `${locale}.json`), "utf8")) as Messages]),
+);
+const zhTW = messagesByLocale["zh-TW"];
 
 // real rows from public/data/augments.json on main, 2026-10-21
 const MYSTIC_PUNCH_ZH_TW = "{{ Item_Keyword_OnHit }}會縮短技能冷卻時間@CooldownRefund@秒%i:scaleCooldown%。";
@@ -61,15 +65,15 @@ describe("game text markers", () => {
     expect(hasUnfilledValues("plain %i:scaleAD% text")).toBe(false);
   });
 
-  it("has a gameText label in every locale for every keyword it knows", () => {
-    for (const messages of [en, zhTW, zhCN, ja, ko]) {
-      const t = (key: string) => (messages as { gameText: Record<string, string> }).gameText[key];
-      const labels = keywordLabels(t);
+  it("has a gameText label in every routed locale for every keyword it knows", () => {
+    expect(Object.keys(messagesByLocale).length).toBe(routing.locales.length);
+    for (const [locale, messages] of Object.entries(messagesByLocale)) {
+      const labels = keywordLabels((key) => messages.gameText[key]);
       for (const keyword of Object.keys(KEYWORD_MESSAGE_KEYS)) {
-        expect(labels[keyword], keyword).toBeTruthy();
+        expect(labels[keyword], `${locale} ${keyword}`).toBeTruthy();
         expect(labels[keyword]).not.toMatch(/[@{}%]/);
       }
     }
-    expect(keywordLabels((k) => zhTW.gameText[k as keyof typeof zhTW.gameText])).toEqual(zhKeywords);
+    expect(keywordLabels((k) => zhTW.gameText[k])).toEqual(zhKeywords);
   });
 });

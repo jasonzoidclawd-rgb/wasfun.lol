@@ -6,7 +6,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AugmentIcon } from "@/components/augments/AugmentIcon";
 import { requireActiveEntitlement } from "@/lib/entitlements/server";
 import { notFound } from "next/navigation";
-import { computeOracleScore, type ComboTier } from "@/lib/scoring/oracle-score";
+import { computeOracleScore, hasMeasuredWinRate, type ComboTier } from "@/lib/scoring/oracle-score";
 import type { AbilityProfile } from "@/lib/types";
 import { Tooltip } from "@/components/ui/Tooltip";
 import { buildPoolProfile } from "@/lib/scoring/augment-tailoring";
@@ -15,7 +15,8 @@ import { analyzeInteractions, type MechanicalInteraction, type AugmentMechanic }
 import { localizedDescription, localizedName } from "@/lib/i18n/localized-name";
 import { buildComboTierLookup, resolveChampionCombos } from "@/lib/data/combo-lookup";
 import { readChampionsFile } from "@/lib/data/read-public-file";
-import { routing, type Locale } from "@/i18n/routing";
+import type { Locale } from "@/i18n/routing";
+import { PRERENDERED_LOCALES } from "@/i18n/locales";
 import { ChampionMatrixClient } from "@/components/champions/ChampionMatrixClient";
 import { ChampionAbilities } from "@/components/champions/ChampionAbilities";
 import { ChampionScaling } from "@/components/champions/ChampionScaling";
@@ -53,8 +54,9 @@ import { ChampionPerformance } from "@/components/champions/ChampionPerformance"
 import { ChampionAugmentTable, type AugmentTableMeta } from "@/components/champions/ChampionAugmentTable";
 import { PICK_MIN_GAMES } from "@/lib/augments/pick-stages";
 import { FollowButton } from "@/components/member/FollowButton";
-import { languageAlternates, localizedUrl } from "@/lib/site";
+import { localizedUrl } from "@/lib/site";
 import { Link } from "@/i18n/navigation";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 
 type ChampionData = ChampionDetailChampion;
 type AugmentData = ChampionDetailAugment;
@@ -72,17 +74,23 @@ type PillLabels = {
 
 type MechanicLabels = Record<AugmentMechanic, string>;
 
+const ROLE_TAGS = ["assassin", "fighter", "mage", "marksman", "support", "tank"] as const;
+type RoleTag = (typeof ROLE_TAGS)[number];
+const isRoleTag = (tag: string): tag is RoleTag => (ROLE_TAGS as readonly string[]).includes(tag);
+
 const KIT_TAG_KEYS = new Set(["attack", "ability", "cc", "crit", "dot", "haste", "heal_shield", "movement", "on_hit", "tank", "mana"]);
 
 // ─── Static params for all current-patch champions ───────────────────────────
 
-export const dynamicParams = false;
+// Languages outside PRERENDERED_LOCALES render on first visit; unknown
+// params still 404 through the page's own notFound().
+export const dynamicParams = true;
 
 
 export async function generateStaticParams() {
   const { champions } = await readChampionsFile<{ champions: ChampionData[] }>();
 
-  return routing.locales.flatMap((locale) =>
+  return PRERENDERED_LOCALES.flatMap((locale) =>
     champions.map((c) => ({ locale, slug: c.slug }))
   );
 }
@@ -103,18 +111,7 @@ export async function generateMetadata({
   // no upstream tier in the title: the page's letter is ours
   const title = t("metaDetailTitle", { name, patch: data.patch });
   const description = t("metaDetailDescription", { name, patch: data.patch });
-  const url = localizedUrl(route, locale as Locale);
-
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: url,
-      languages: languageAlternates(route),
-    },
-    openGraph: { title, description, url, locale },
-    twitter: { card: "summary_large_image", title, description },
-  };
+  return pageMetadata({ locale, path: route, title, description });
 }
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
@@ -128,6 +125,7 @@ export default async function ChampionPage({
   setRequestLocale(locale);
   const t = await getTranslations("champion");
   const tb = await getTranslations("bc");
+  const tFilters = await getTranslations("tierList.filters");
   const tm = await getTranslations("membership");
   const tg = await getTranslations("grades");
   const gameTextKeywords = keywordLabels(await getTranslations("gameText"));
@@ -201,8 +199,12 @@ export default async function ChampionPage({
 
   // Oracle scoring consumes champion WIN RATE only (`computeOracleScore` has no
   // pick-rate input), so a missing pick rate must not empty the ranking.
+  // An augment with no measured win rate is left out of the order rather than
+  // ranked on a placeholder (26.21 plan P9); the section says how many.
+  const unrankedNoDataCount = poolAugments.filter((aug) => !hasMeasuredWinRate(aug)).length;
   const scoredAugments = champWr !== null
     ? poolAugments
+      .filter((aug) => hasMeasuredWinRate(aug))
       .map((aug) => {
         const comboTier = comboBySlug.get(aug.slug);
         const result = computeOracleScore({
@@ -506,10 +508,12 @@ export default async function ChampionPage({
     championsUrl: localizedUrl("/champions", locale as Locale),
     championsLabel: t("indexTitle"),
     name: champName,
+    description: t("metaDetailDescription", { name: champName, patch }),
     patch,
-    tagLabels: champ.tags,
-    classLabels: champ.classes,
-    kitTagLabels: champ.kit_tags,
+    tagLabels: champ.tags.map((tag) => (isRoleTag(tag) ? tFilters(tag) : tag)),
+    // Classes exist only in English (the scraper's labels), so other locales omit them.
+    classLabels: locale === "en" ? champ.classes : undefined,
+    kitTagLabels: champ.kit_tags?.map(kitLabel),
   });
 
   return (
@@ -672,6 +676,7 @@ export default async function ChampionPage({
                 steady: tg("steady"),
                 average: tg("average"),
                 weak: tg("weak"),
+                "no-data": tg("noData"),
               } as Record<DecisionGrade, string>,
               lockedTitle: tm("lockedTitle"),
               lockedBody: tm("lockedBody"),
@@ -721,6 +726,11 @@ export default async function ChampionPage({
                   />
                 ))}
               </ol>
+              {unrankedNoDataCount > 0 && (
+                <p className="mt-3 text-[13px] text-[var(--color-text-muted)]">
+                  {t("rankedNoDataNote", { count: unrankedNoDataCount })}
+                </p>
+              )}
             </>
         </section>
       )}

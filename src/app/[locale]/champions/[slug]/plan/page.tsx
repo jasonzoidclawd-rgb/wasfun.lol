@@ -2,26 +2,34 @@ import type { Metadata } from "next";
 import { getStatsProvider } from "@/lib/data/stats-provider";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { routing, type Locale } from "@/i18n/routing";
+import { PRERENDERED_LOCALES } from "@/i18n/locales";
 import { ChampionHeader, type HeaderChampion } from "@/components/champions/ChampionHeader";
 import { PlanView } from "@/components/champion-plans/PlanView";
+import { ChampionBuildOrder } from "@/components/champion-plans/ChampionBuildOrder";
+import { ChampionLoadout, type LoadoutAbility, type LoadoutAugment } from "@/components/champion-plans/ChampionLoadout";
 import { RememberChampion } from "@/components/home/RememberChampion";
-import { readAugmentsFile, readChampionsFile } from "@/lib/data/read-public-file";
+import { readAbilitiesFile, readAugmentsFile, readChampionsFile, readItemsFile } from "@/lib/data/read-public-file";
 import { localizedName } from "@/lib/i18n/localized-name";
 import { loadAugmentStats } from "@/lib/augments/broadcast-stats";
 import { buildChampionPlan } from "@/lib/champion-plans/build";
-import { loadChampionStatsDetail } from "@/lib/champions/champion-stats-detail";
+import { loadChampionStatsDetail, loadSummonerSpells } from "@/lib/champions/champion-stats-detail";
+import { resolveSpells } from "@/lib/champions/champion-loadout";
+import type { AbilityProfile } from "@/lib/types";
+import { buildItemIds, resolveBuildItems } from "@/lib/champions/champion-builds";
+import type { ItemsFile } from "@/lib/items/catalog";
 import { PICK_MIN_GAMES } from "@/lib/augments/pick-stages";
 import { loadIconIndex, loadItemNames } from "@/lib/score/assets";
 import { loadScorePack } from "@/lib/score/pack";
 import { buildPickPayload } from "@/lib/score/pick-payload";
-import { languageAlternates, localizedUrl } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 
-export const dynamicParams = false;
+// Languages outside PRERENDERED_LOCALES render on first visit; unknown
+// params still 404 through the page's own notFound().
+export const dynamicParams = true;
 
 export async function generateStaticParams() {
   const { champions } = await readChampionsFile<{ champions: { slug: string }[] }>();
-  return routing.locales.flatMap((locale) => champions.map((c) => ({ locale, slug: c.slug })));
+  return PRERENDERED_LOCALES.flatMap((locale) => champions.map((c) => ({ locale, slug: c.slug })));
 }
 
 async function champion(slug: string) {
@@ -36,17 +44,15 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const t = await getTranslations({ locale, namespace: "planMeter" });
   const name = localizedName(champ, locale);
   const route = `/champions/${slug}/plan`;
-  return {
-    title: t("metaTitle", { champion: name }),
-    description: t("metaDescription", { champion: name }),
-    alternates: { canonical: localizedUrl(route, locale as Locale), languages: languageAlternates(route) },
-  };
+  return pageMetadata({ locale, path: route, title: t("metaTitle", { champion: name }), description: t("metaDescription", { champion: name }) });
 }
 
 /**
  * Champion Plan tab (Broadcast): every offered augment with public WR/PR — the
  * champion's own (and per pick) when the provider publishes champion-specific
  * rows, else each augment's all-champion value; the meter controls rationale depth.
+ * Below it, the champion's item builds, then its summoner spells, skill
+ * orders and augment pairs, when the provider publishes them.
  */
 export default async function ChampionPlanPage({ params }: { params: Promise<{ locale: string; slug: string }> }) {
   const { locale, slug } = await params;
@@ -58,8 +64,28 @@ export default async function ChampionPlanPage({ params }: { params: Promise<{ l
   const provider = getStatsProvider();
 
   const { augments } = await readAugmentsFile<{
-    augments: { augmentId?: string; slug: string; icon: string; rarity: string; kit_tags?: string[] }[];
+    augments: { augmentId?: string; slug: string; name: string; icon: string; rarity: string; kit_tags?: string[] }[];
   }>();
+  const detail = loadChampionStatsDetail(slug);
+  const builds = detail.builds;
+  const buildItems = builds ? resolveBuildItems(buildItemIds(builds), await readItemsFile<ItemsFile>(), locale) : {};
+  const loadout = detail.loadout;
+  const loadoutSpells = loadout ? resolveSpells(loadout.summoners.flatMap((r) => r.spells), loadSummonerSpells(), locale) : {};
+  const loadoutAbilities: Record<string, LoadoutAbility> = {};
+  if (loadout?.skills.length) {
+    const { profiles } = await readAbilitiesFile<{ profiles?: Record<string, AbilityProfile> }>();
+    for (const a of profiles?.[slug]?.abilities ?? []) {
+      if (/^[QWER]$/.test(a.key)) loadoutAbilities[a.key] = { name: localizedName(a, locale), icon: a.icon ?? null };
+    }
+  }
+  const pairIds = new Set(loadout?.augmentPairs.flatMap((r) => r.augments) ?? []);
+  const loadoutAugments: Record<string, LoadoutAugment> = Object.fromEntries(
+    augments.flatMap((a) =>
+      a.augmentId && pairIds.has(a.augmentId)
+        ? [[a.augmentId, { slug: a.slug, name: localizedName(a, locale), icon: a.icon ?? null, rarity: a.rarity }]]
+        : [],
+    ),
+  );
   const pack = loadScorePack();
   const payload = pack
     ? buildPickPayload({ pack, slug, locale, championRecord: champ, icons: loadIconIndex(), items: loadItemNames() })
@@ -72,7 +98,7 @@ export default async function ChampionPlanPage({ params }: { params: Promise<{ l
           championKit: champ.kit_tags ?? [],
           catalog: augments,
           stats: loadAugmentStats(),
-          champion: loadChampionStatsDetail(slug).augments,
+          champion: detail.augments,
           minGames: PICK_MIN_GAMES,
           locale,
         }),
@@ -98,6 +124,18 @@ export default async function ChampionPlanPage({ params }: { params: Promise<{ l
             {poolEmpty ? t("poolUnavailable") : t("unavailable")}
           </p>
         </section>
+      )}
+      {builds && <ChampionBuildOrder champion={name} builds={builds} items={buildItems} source={provider.name} minGames={PICK_MIN_GAMES} />}
+      {loadout && (
+        <ChampionLoadout
+          champion={name}
+          loadout={loadout}
+          spells={loadoutSpells}
+          abilities={loadoutAbilities}
+          augments={loadoutAugments}
+          source={provider.name}
+          minGames={PICK_MIN_GAMES}
+        />
       )}
     </div>
   );

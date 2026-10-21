@@ -67,3 +67,15 @@ describe("Google sign-in script timing", () => {
     expect(render(true)).toContain('data-script-strategy="lazyOnload"');
   });
 });
+
+describe("Vercel Web Analytics", () => {
+  // Cookieless visitor counting (owner decision 2026-10-09) is the one script
+  // that runs without consent; it must stay that one package, mounted once.
+  test("is mounted once, in the locale layout", () => {
+    const importers = execFileSync("git", ["grep", "-l", "@vercel/analytics", "--", "src"], { encoding: "utf8" })
+      .trim()
+      .split("\n")
+      .filter((f) => !f.includes("__tests__"));
+    expect(importers).toEqual(["src/app/[locale]/layout.tsx"]);
+  });
+});

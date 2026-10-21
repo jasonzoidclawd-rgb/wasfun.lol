@@ -1,6 +1,6 @@
 {
   "patch": "26.20",
-  "scraped_at": "2026-10-15T02:31:55.284838+00:00",
+  "scraped_at": "2026-10-21T15:33:09.857373+00:00",
   "generated_from": "internal-pool-mechanics",
   "combos": [
     {
@@ -131,13 +131,6 @@
     },
     {
       "champion": "aatrox",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "aatrox",
       "augment": "Flashbang",
       "augmentSlug": "flashbang",
       "tier": "A",
@@ -432,13 +425,6 @@
     },
     {
       "champion": "aatrox",
-      "augment": "Dimension Shift",
-      "augmentSlug": "dimension-shift",
-      "tier": "C",
-      "ref": "mechanical:ap_scaling"
-    },
-    {
-      "champion": "aatrox",
       "augment": "Don't Change the Channel",
       "augmentSlug": "dont-change-the-channel",
       "tier": "C",
@@ -523,13 +509,6 @@
     },
     {
       "champion": "ahri",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "S",
-      "ref": "ability-fit:Q/E"
-    },
-    {
-      "champion": "ahri",
       "augment": "Spell Split",
       "augmentSlug": "spell-split",
       "tier": "S",
@@ -593,24 +572,10 @@
     },
     {
       "champion": "ahri",
-      "augment": "Crit 'n Cast",
-      "augmentSlug": "crit-n-cast",
-      "tier": "A",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "ahri",
       "augment": "Dashing",
       "augmentSlug": "dashing",
       "tier": "A",
       "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "ahri",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "ahri",
@@ -803,13 +768,6 @@
     },
     {
       "champion": "ahri",
-      "augment": "Ult Bot",
-      "augmentSlug": "ult-bot",
-      "tier": "A",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "ahri",
       "augment": "Ultimate Awakening",
       "augmentSlug": "ultimate-awakening",
       "tier": "A",
@@ -943,13 +901,6 @@
     },
     {
       "champion": "ahri",
-      "augment": "Dimension Shift",
-      "augmentSlug": "dimension-shift",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "ahri",
       "augment": "Don't Change the Channel",
       "augmentSlug": "dont-change-the-channel",
       "tier": "C",
@@ -966,13 +917,6 @@
       "champion": "ahri",
       "augment": "Draw Your Sword",
       "augmentSlug": "draw-your-sword",
-      "tier": "C",
-      "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "ahri",
-      "augment": "DropBear",
-      "augmentSlug": "dropbear",
       "tier": "C",
       "ref": "mechanical:attack_speed"
     },
@@ -1174,13 +1118,6 @@
     },
     {
       "champion": "akali",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "S",
-      "ref": "ability-fit:Q/E/R"
-    },
-    {
-      "champion": "akali",
       "augment": "Phenomenal Evil",
       "augmentSlug": "phenomenal-evil",
       "tier": "S",
@@ -1241,13 +1178,6 @@
       "augmentSlug": "dashing",
       "tier": "A",
       "ref": "mechanical:dash_synergy"
-    },
-    {
-      "champion": "akali",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "akali",
@@ -1561,13 +1491,6 @@
       "champion": "akshan",
       "augment": "Endless Decimation",
       "augmentSlug": "endless-decimation",
-      "tier": "B",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "akshan",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
       "tier": "B",
       "ref": "mechanical:on_hit"
     },
@@ -1867,13 +1790,6 @@
     },
     {
       "champion": "alistar",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
-    },
-    {
-      "champion": "alistar",
       "augment": "Empowered By The Faithful",
       "augmentSlug": "empowered-by-the-faithful",
       "tier": "A",
@@ -2084,13 +2000,6 @@
     },
     {
       "champion": "alistar",
-      "augment": "Dimension Shift",
-      "augmentSlug": "dimension-shift",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "alistar",
       "augment": "Don't Change the Channel",
       "augmentSlug": "dont-change-the-channel",
       "tier": "C",
@@ -2098,22 +2007,8 @@
     },
     {
       "champion": "alistar",
-      "augment": "DropBear",
-      "augmentSlug": "dropbear",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "alistar",
       "augment": "escAPADe",
       "augmentSlug": "escapade",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "alistar",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -2315,13 +2210,6 @@
     },
     {
       "champion": "ambessa",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
-    },
-    {
-      "champion": "ambessa",
       "augment": "Dual Wield",
       "augmentSlug": "dual-wield",
       "tier": "A",
@@ -2359,13 +2247,6 @@
       "champion": "ambessa",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "ambessa",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
       "tier": "A",
       "ref": "mechanical:on_hit"
     },
@@ -2651,13 +2532,6 @@
     },
     {
       "champion": "ambessa",
-      "augment": "Dimension Shift",
-      "augmentSlug": "dimension-shift",
-      "tier": "C",
-      "ref": "mechanical:ap_scaling"
-    },
-    {
-      "champion": "ambessa",
       "augment": "Don't Change the Channel",
       "augmentSlug": "dont-change-the-channel",
       "tier": "C",
@@ -2774,13 +2648,6 @@
       "augmentSlug": "tank-it-or-leave-it",
       "tier": "S",
       "ref": "mechanical:on_cast"
-    },
-    {
-      "champion": "amumu",
-      "augment": "Ult Bot",
-      "augmentSlug": "ult-bot",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
     },
     {
       "champion": "amumu",
@@ -2903,13 +2770,6 @@
     },
     {
       "champion": "anivia",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "S",
-      "ref": "ability-fit:Q/R"
-    },
-    {
-      "champion": "anivia",
       "augment": "Phenomenal Evil",
       "augmentSlug": "phenomenal-evil",
       "tier": "S",
@@ -2956,13 +2816,6 @@
       "augmentSlug": "vulnerability",
       "tier": "S",
       "ref": "mechanical:ability_crit"
-    },
-    {
-      "champion": "anivia",
-      "augment": "Combusting Interest",
-      "augmentSlug": "combusting-interest",
-      "tier": "A",
-      "ref": "mechanical:dot_synergy"
     },
     {
       "champion": "anivia",
@@ -3183,13 +3036,6 @@
     },
     {
       "champion": "annie",
-      "augment": "Crit 'n Cast",
-      "augmentSlug": "crit-n-cast",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "annie",
       "augment": "Eureka",
       "augmentSlug": "eureka",
       "tier": "S",
@@ -3337,13 +3183,6 @@
     },
     {
       "champion": "annie",
-      "augment": "Ult Bot",
-      "augmentSlug": "ult-bot",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "annie",
       "augment": "Ultimate Awakening",
       "augmentSlug": "ultimate-awakening",
       "tier": "S",
@@ -3369,20 +3208,6 @@
       "augmentSlug": "with-haste",
       "tier": "S",
       "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "annie",
-      "augment": "Combusting Interest",
-      "augmentSlug": "combusting-interest",
-      "tier": "A",
-      "ref": "mechanical:dot_synergy"
-    },
-    {
-      "champion": "annie",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "annie",
@@ -3519,13 +3344,6 @@
     },
     {
       "champion": "annie",
-      "augment": "Dimension Shift",
-      "augmentSlug": "dimension-shift",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "annie",
       "augment": "Don't Change the Channel",
       "augmentSlug": "dont-change-the-channel",
       "tier": "C",
@@ -3537,13 +3355,6 @@
       "augmentSlug": "double-strike",
       "tier": "C",
       "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "annie",
-      "augment": "DropBear",
-      "augmentSlug": "dropbear",
-      "tier": "C",
-      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "annie",
@@ -3785,13 +3596,6 @@
     },
     {
       "champion": "aphelios",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
-      "tier": "S",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "aphelios",
       "augment": "Get Excited!",
       "augmentSlug": "get-excited",
       "tier": "S",
@@ -4009,13 +3813,6 @@
     },
     {
       "champion": "ashe",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
-    },
-    {
-      "champion": "ashe",
       "augment": "Master of Duality",
       "augmentSlug": "master-of-duality",
       "tier": "A",
@@ -4184,13 +3981,6 @@
     },
     {
       "champion": "aurelionsol",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "S",
-      "ref": "ability-fit:Q"
-    },
-    {
-      "champion": "aurelionsol",
       "augment": "Phenomenal Evil",
       "augmentSlug": "phenomenal-evil",
       "tier": "S",
@@ -4352,13 +4142,6 @@
     },
     {
       "champion": "aurora",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "S",
-      "ref": "ability-fit:Q/E"
-    },
-    {
-      "champion": "aurora",
       "augment": "Spell Split",
       "augmentSlug": "spell-split",
       "tier": "S",
@@ -4370,13 +4153,6 @@
       "augmentSlug": "tripleshot",
       "tier": "S",
       "ref": "ability-fit:Q/E"
-    },
-    {
-      "champion": "aurora",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "aurora",
@@ -4534,13 +4310,6 @@
     },
     {
       "champion": "aurora",
-      "augment": "Dimension Shift",
-      "augmentSlug": "dimension-shift",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "aurora",
       "augment": "Don't Change the Channel",
       "augmentSlug": "dont-change-the-channel",
       "tier": "C",
@@ -4557,13 +4326,6 @@
       "champion": "aurora",
       "augment": "Draw Your Sword",
       "augmentSlug": "draw-your-sword",
-      "tier": "C",
-      "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "aurora",
-      "augment": "DropBear",
-      "augmentSlug": "dropbear",
       "tier": "C",
       "ref": "mechanical:attack_speed"
     },
@@ -4790,13 +4552,6 @@
       "augmentSlug": "mercys-strike",
       "tier": "S",
       "ref": "ability-fit:E"
-    },
-    {
-      "champion": "azir",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "S",
-      "ref": "ability-fit:Q"
     },
     {
       "champion": "azir",
@@ -5199,13 +4954,6 @@
     },
     {
       "champion": "bard",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "S",
-      "ref": "ability-fit:Q"
-    },
-    {
-      "champion": "bard",
       "augment": "Ravenous Bind",
       "augmentSlug": "ravenous-bind",
       "tier": "S",
@@ -5245,13 +4993,6 @@
       "augmentSlug": "cruelty",
       "tier": "A",
       "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "bard",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "bard",
@@ -5493,13 +5234,6 @@
     },
     {
       "champion": "bard",
-      "augment": "Dimension Shift",
-      "augmentSlug": "dimension-shift",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "bard",
       "augment": "Don't Change the Channel",
       "augmentSlug": "dont-change-the-channel",
       "tier": "C",
@@ -5509,13 +5243,6 @@
       "champion": "bard",
       "augment": "Draw Your Sword",
       "augmentSlug": "draw-your-sword",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "bard",
-      "augment": "DropBear",
-      "augmentSlug": "dropbear",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -5756,20 +5483,6 @@
       "augmentSlug": "deft",
       "tier": "A",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "belveth",
-      "augment": "DropBear",
-      "augmentSlug": "dropbear",
-      "tier": "A",
-      "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "belveth",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "belveth",
@@ -5983,13 +5696,6 @@
     },
     {
       "champion": "belveth",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
-      "tier": "B",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "belveth",
       "augment": "Final Form",
       "augmentSlug": "final-form",
       "tier": "B",
@@ -6186,13 +5892,6 @@
     },
     {
       "champion": "blitzcrank",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "S",
-      "ref": "ability-fit:Q"
-    },
-    {
-      "champion": "blitzcrank",
       "augment": "Spell Split",
       "augmentSlug": "spell-split",
       "tier": "S",
@@ -6225,13 +5924,6 @@
       "augmentSlug": "cruelty",
       "tier": "A",
       "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "blitzcrank",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "blitzcrank",
@@ -6515,13 +6207,6 @@
     },
     {
       "champion": "brand",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "S",
-      "ref": "ability-fit:Q"
-    },
-    {
-      "champion": "brand",
       "augment": "Spell Split",
       "augmentSlug": "spell-split",
       "tier": "S",
@@ -6540,20 +6225,6 @@
       "augmentSlug": "vulnerability",
       "tier": "S",
       "ref": "mechanical:ability_crit"
-    },
-    {
-      "champion": "brand",
-      "augment": "Combusting Interest",
-      "augmentSlug": "combusting-interest",
-      "tier": "A",
-      "ref": "mechanical:dot_synergy"
-    },
-    {
-      "champion": "brand",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "brand",
@@ -6760,24 +6431,10 @@
     },
     {
       "champion": "brand",
-      "augment": "Dimension Shift",
-      "augmentSlug": "dimension-shift",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "brand",
       "augment": "Double Strike",
       "augmentSlug": "double-strike",
       "tier": "C",
       "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "brand",
-      "augment": "DropBear",
-      "augmentSlug": "dropbear",
-      "tier": "C",
-      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "brand",
@@ -7236,13 +6893,6 @@
     },
     {
       "champion": "briar",
-      "augment": "Combusting Interest",
-      "augmentSlug": "combusting-interest",
-      "tier": "A",
-      "ref": "mechanical:dot_synergy"
-    },
-    {
-      "champion": "briar",
       "augment": "Critical Rhythm",
       "augmentSlug": "critical-rhythm",
       "tier": "A",
@@ -7271,20 +6921,6 @@
     },
     {
       "champion": "briar",
-      "augment": "DropBear",
-      "augmentSlug": "dropbear",
-      "tier": "A",
-      "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "briar",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
-    },
-    {
-      "champion": "briar",
       "augment": "Dual Wield",
       "augmentSlug": "dual-wield",
       "tier": "A",
@@ -7308,13 +6944,6 @@
       "champion": "briar",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "briar",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
       "tier": "A",
       "ref": "mechanical:on_hit"
     },
@@ -7635,13 +7264,6 @@
     },
     {
       "champion": "caitlyn",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
-    },
-    {
-      "champion": "caitlyn",
       "augment": "Dual Wield",
       "augmentSlug": "dual-wield",
       "tier": "A",
@@ -7658,13 +7280,6 @@
       "champion": "caitlyn",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "caitlyn",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
       "tier": "A",
       "ref": "mechanical:on_hit"
     },
@@ -7994,13 +7609,6 @@
       "champion": "camille",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
-      "tier": "S",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "camille",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
       "tier": "S",
       "ref": "mechanical:on_hit"
     },
@@ -8349,13 +7957,6 @@
     },
     {
       "champion": "camille",
-      "augment": "Dimension Shift",
-      "augmentSlug": "dimension-shift",
-      "tier": "C",
-      "ref": "mechanical:ap_scaling"
-    },
-    {
-      "champion": "camille",
       "augment": "Don't Change the Channel",
       "augmentSlug": "dont-change-the-channel",
       "tier": "C",
@@ -8423,13 +8024,6 @@
       "augmentSlug": "double-defense",
       "tier": "S",
       "ref": "ability-fit:E"
-    },
-    {
-      "champion": "cassiopeia",
-      "augment": "Combusting Interest",
-      "augmentSlug": "combusting-interest",
-      "tier": "S",
-      "ref": "mechanical:dot_synergy"
     },
     {
       "champion": "cassiopeia",
@@ -8535,13 +8129,6 @@
       "augmentSlug": "vulnerability",
       "tier": "S",
       "ref": "mechanical:ability_crit"
-    },
-    {
-      "champion": "cassiopeia",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "cassiopeia",
@@ -8692,13 +8279,6 @@
     },
     {
       "champion": "cassiopeia",
-      "augment": "Dimension Shift",
-      "augmentSlug": "dimension-shift",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "cassiopeia",
       "augment": "Don't Change the Channel",
       "augmentSlug": "dont-change-the-channel",
       "tier": "C",
@@ -8710,13 +8290,6 @@
       "augmentSlug": "double-strike",
       "tier": "C",
       "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "cassiopeia",
-      "augment": "DropBear",
-      "augmentSlug": "dropbear",
-      "tier": "C",
-      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "cassiopeia",
@@ -8944,20 +8517,6 @@
     },
     {
       "champion": "chogath",
-      "augment": "Crit 'n Cast",
-      "augmentSlug": "crit-n-cast",
-      "tier": "A",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "chogath",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
-    },
-    {
-      "champion": "chogath",
       "augment": "Empowered By The Faithful",
       "augmentSlug": "empowered-by-the-faithful",
       "tier": "A",
@@ -9112,13 +8671,6 @@
     },
     {
       "champion": "chogath",
-      "augment": "Ult Bot",
-      "augmentSlug": "ult-bot",
-      "tier": "A",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "chogath",
       "augment": "Ultimate Awakening",
       "augmentSlug": "ultimate-awakening",
       "tier": "A",
@@ -9259,24 +8811,10 @@
     },
     {
       "champion": "chogath",
-      "augment": "Dimension Shift",
-      "augmentSlug": "dimension-shift",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "chogath",
       "augment": "Double Strike",
       "augmentSlug": "double-strike",
       "tier": "C",
       "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "chogath",
-      "augment": "DropBear",
-      "augmentSlug": "dropbear",
-      "tier": "C",
-      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "chogath",
@@ -9455,13 +8993,6 @@
     },
     {
       "champion": "corki",
-      "augment": "Combusting Interest",
-      "augmentSlug": "combusting-interest",
-      "tier": "S",
-      "ref": "mechanical:dot_synergy"
-    },
-    {
-      "champion": "corki",
       "augment": "Firebrand",
       "augmentSlug": "firebrand",
       "tier": "S",
@@ -9480,13 +9011,6 @@
       "augmentSlug": "jeweled-gauntlet",
       "tier": "S",
       "ref": "mechanical:ability_crit"
-    },
-    {
-      "champion": "corki",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "S",
-      "ref": "ability-fit:W/R"
     },
     {
       "champion": "corki",
@@ -9581,20 +9105,6 @@
     },
     {
       "champion": "corki",
-      "augment": "DropBear",
-      "augmentSlug": "dropbear",
-      "tier": "A",
-      "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "corki",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
-    },
-    {
-      "champion": "corki",
       "augment": "Dual Wield",
       "augmentSlug": "dual-wield",
       "tier": "A",
@@ -9611,13 +9121,6 @@
       "champion": "corki",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "corki",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
       "tier": "A",
       "ref": "mechanical:on_hit"
     },
@@ -9910,13 +9413,6 @@
     },
     {
       "champion": "darius",
-      "augment": "Combusting Interest",
-      "augmentSlug": "combusting-interest",
-      "tier": "S",
-      "ref": "mechanical:dot_synergy"
-    },
-    {
-      "champion": "darius",
       "augment": "Firebrand",
       "augmentSlug": "firebrand",
       "tier": "S",
@@ -10045,13 +9541,6 @@
       "champion": "darius",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "darius",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
       "tier": "A",
       "ref": "mechanical:on_hit"
     },
@@ -10344,13 +9833,6 @@
     },
     {
       "champion": "diana",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "S",
-      "ref": "ability-fit:Q"
-    },
-    {
-      "champion": "diana",
       "augment": "Ravenous Bind",
       "augmentSlug": "ravenous-bind",
       "tier": "S",
@@ -10397,13 +9879,6 @@
       "augmentSlug": "dashing",
       "tier": "A",
       "ref": "mechanical:dash_synergy"
-    },
-    {
-      "champion": "diana",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "diana",
@@ -10610,13 +10085,6 @@
     },
     {
       "champion": "diana",
-      "augment": "Dimension Shift",
-      "augmentSlug": "dimension-shift",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "diana",
       "augment": "Don't Change the Channel",
       "augmentSlug": "dont-change-the-channel",
       "tier": "C",
@@ -10628,13 +10096,6 @@
       "augmentSlug": "double-strike",
       "tier": "C",
       "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "diana",
-      "augment": "DropBear",
-      "augmentSlug": "dropbear",
-      "tier": "C",
-      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "diana",
@@ -10855,13 +10316,6 @@
     },
     {
       "champion": "draven",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
-    },
-    {
-      "champion": "draven",
       "augment": "Dual Wield",
       "augmentSlug": "dual-wield",
       "tier": "A",
@@ -10899,13 +10353,6 @@
       "champion": "draven",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "draven",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
       "tier": "A",
       "ref": "mechanical:on_hit"
     },
@@ -11275,13 +10722,6 @@
     },
     {
       "champion": "drmundo",
-      "augment": "Combusting Interest",
-      "augmentSlug": "combusting-interest",
-      "tier": "A",
-      "ref": "mechanical:dot_synergy"
-    },
-    {
-      "champion": "drmundo",
       "augment": "Firebrand",
       "augmentSlug": "firebrand",
       "tier": "A",
@@ -11408,13 +10848,6 @@
     },
     {
       "champion": "ekko",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "S",
-      "ref": "ability-fit:Q"
-    },
-    {
-      "champion": "ekko",
       "augment": "Ravenous Bind",
       "augmentSlug": "ravenous-bind",
       "tier": "S",
@@ -11440,13 +10873,6 @@
       "augmentSlug": "tripleshot",
       "tier": "S",
       "ref": "ability-fit:Q"
-    },
-    {
-      "champion": "ekko",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "ekko",
@@ -11702,22 +11128,8 @@
     },
     {
       "champion": "ekko",
-      "augment": "Dimension Shift",
-      "augmentSlug": "dimension-shift",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "ekko",
       "augment": "Don't Change the Channel",
       "augmentSlug": "dont-change-the-channel",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "ekko",
-      "augment": "DropBear",
-      "augmentSlug": "dropbear",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -11870,13 +11282,6 @@
     },
     {
       "champion": "elise",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "S",
-      "ref": "ability-fit:W/E"
-    },
-    {
-      "champion": "elise",
       "augment": "Ravenous Bind",
       "augmentSlug": "ravenous-bind",
       "tier": "S",
@@ -11937,20 +11342,6 @@
       "augmentSlug": "bread-and-jam",
       "tier": "A",
       "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "elise",
-      "augment": "Crit 'n Cast",
-      "augmentSlug": "crit-n-cast",
-      "tier": "A",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "elise",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "elise",
@@ -12077,13 +11468,6 @@
       "augmentSlug": "twin-fire",
       "tier": "A",
       "ref": "mechanical:on_cast"
-    },
-    {
-      "champion": "elise",
-      "augment": "Ult Bot",
-      "augmentSlug": "ult-bot",
-      "tier": "A",
-      "ref": "mechanical:ability_haste"
     },
     {
       "champion": "elise",
@@ -12297,13 +11681,6 @@
     },
     {
       "champion": "elise",
-      "augment": "Dimension Shift",
-      "augmentSlug": "dimension-shift",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "elise",
       "augment": "Don't Change the Channel",
       "augmentSlug": "dont-change-the-channel",
       "tier": "C",
@@ -12313,13 +11690,6 @@
       "champion": "elise",
       "augment": "Draw Your Sword",
       "augmentSlug": "draw-your-sword",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "elise",
-      "augment": "DropBear",
-      "augmentSlug": "dropbear",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -12465,13 +11835,6 @@
     },
     {
       "champion": "evelynn",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "S",
-      "ref": "ability-fit:Q/W"
-    },
-    {
-      "champion": "evelynn",
       "augment": "Phenomenal Evil",
       "augmentSlug": "phenomenal-evil",
       "tier": "S",
@@ -12546,20 +11909,6 @@
       "augmentSlug": "bread-and-jam",
       "tier": "A",
       "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "evelynn",
-      "augment": "Crit 'n Cast",
-      "augmentSlug": "crit-n-cast",
-      "tier": "A",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "evelynn",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "evelynn",
@@ -12656,13 +12005,6 @@
       "champion": "evelynn",
       "augment": "Surge Field",
       "augmentSlug": "surge-field",
-      "tier": "A",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "evelynn",
-      "augment": "Ult Bot",
-      "augmentSlug": "ult-bot",
       "tier": "A",
       "ref": "mechanical:ability_haste"
     },
@@ -12871,22 +12213,8 @@
     },
     {
       "champion": "evelynn",
-      "augment": "Dimension Shift",
-      "augmentSlug": "dimension-shift",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "evelynn",
       "augment": "Don't Change the Channel",
       "augmentSlug": "dont-change-the-channel",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "evelynn",
-      "augment": "DropBear",
-      "augmentSlug": "dropbear",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -13018,13 +12346,6 @@
     },
     {
       "champion": "ezreal",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "S",
-      "ref": "ability-fit:Q/W/E"
-    },
-    {
-      "champion": "ezreal",
       "augment": "Spell Split",
       "augmentSlug": "spell-split",
       "tier": "S",
@@ -13057,20 +12378,6 @@
       "augmentSlug": "draw-your-sword",
       "tier": "A",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "ezreal",
-      "augment": "DropBear",
-      "augmentSlug": "dropbear",
-      "tier": "A",
-      "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "ezreal",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "ezreal",
@@ -13249,13 +12556,6 @@
     },
     {
       "champion": "ezreal",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
-      "tier": "B",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "ezreal",
       "augment": "Final Form",
       "augmentSlug": "final-form",
       "tier": "B",
@@ -13424,13 +12724,6 @@
     },
     {
       "champion": "fiddlesticks",
-      "augment": "Combusting Interest",
-      "augmentSlug": "combusting-interest",
-      "tier": "S",
-      "ref": "mechanical:dot_synergy"
-    },
-    {
-      "champion": "fiddlesticks",
       "augment": "Firebrand",
       "augmentSlug": "firebrand",
       "tier": "S",
@@ -13456,13 +12749,6 @@
       "augmentSlug": "mercys-strike",
       "tier": "S",
       "ref": "ability-fit:W"
-    },
-    {
-      "champion": "fiddlesticks",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "S",
-      "ref": "ability-fit:E"
     },
     {
       "champion": "fiddlesticks",
@@ -13781,13 +13067,6 @@
     },
     {
       "champion": "fiora",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
-      "tier": "S",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "fiora",
       "augment": "Get Excited!",
       "augmentSlug": "get-excited",
       "tier": "S",
@@ -13925,13 +13204,6 @@
       "augmentSlug": "double-defense",
       "tier": "A",
       "ref": "ability-fit:R"
-    },
-    {
-      "champion": "fiora",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "fiora",
@@ -14138,24 +13410,10 @@
     },
     {
       "champion": "fizz",
-      "augment": "Combusting Interest",
-      "augmentSlug": "combusting-interest",
-      "tier": "A",
-      "ref": "mechanical:dot_synergy"
-    },
-    {
-      "champion": "fizz",
       "augment": "Dashing",
       "augmentSlug": "dashing",
       "tier": "A",
       "ref": "mechanical:dash_synergy"
-    },
-    {
-      "champion": "fizz",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "fizz",
@@ -14453,13 +13711,6 @@
     },
     {
       "champion": "galio",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "S",
-      "ref": "ability-fit:Q"
-    },
-    {
-      "champion": "galio",
       "augment": "Ravenous Bind",
       "augmentSlug": "ravenous-bind",
       "tier": "S",
@@ -14520,20 +13771,6 @@
       "augmentSlug": "double-defense",
       "tier": "A",
       "ref": "ability-fit:R"
-    },
-    {
-      "champion": "galio",
-      "augment": "Combusting Interest",
-      "augmentSlug": "combusting-interest",
-      "tier": "A",
-      "ref": "mechanical:dot_synergy"
-    },
-    {
-      "champion": "galio",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "galio",
@@ -14782,13 +14019,6 @@
     },
     {
       "champion": "galio",
-      "augment": "Dimension Shift",
-      "augmentSlug": "dimension-shift",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "galio",
       "augment": "Don't Change the Channel",
       "augmentSlug": "dont-change-the-channel",
       "tier": "C",
@@ -14796,22 +14026,8 @@
     },
     {
       "champion": "galio",
-      "augment": "DropBear",
-      "augmentSlug": "dropbear",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "galio",
       "augment": "escAPADe",
       "augmentSlug": "escapade",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "galio",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -14985,20 +14201,6 @@
     },
     {
       "champion": "gangplank",
-      "augment": "Combusting Interest",
-      "augmentSlug": "combusting-interest",
-      "tier": "A",
-      "ref": "mechanical:dot_synergy"
-    },
-    {
-      "champion": "gangplank",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
-    },
-    {
-      "champion": "gangplank",
       "augment": "Empowered By The Faithful",
       "augmentSlug": "empowered-by-the-faithful",
       "tier": "A",
@@ -15139,13 +14341,6 @@
     },
     {
       "champion": "garen",
-      "augment": "Combusting Interest",
-      "augmentSlug": "combusting-interest",
-      "tier": "A",
-      "ref": "mechanical:dot_synergy"
-    },
-    {
-      "champion": "garen",
       "augment": "Critical Rhythm",
       "augmentSlug": "critical-rhythm",
       "tier": "A",
@@ -15174,13 +14369,6 @@
     },
     {
       "champion": "garen",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
-    },
-    {
-      "champion": "garen",
       "augment": "Dual Wield",
       "augmentSlug": "dual-wield",
       "tier": "A",
@@ -15204,13 +14392,6 @@
       "champion": "garen",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "garen",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
       "tier": "A",
       "ref": "mechanical:on_hit"
     },
@@ -15524,13 +14705,6 @@
     },
     {
       "champion": "gnar",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "S",
-      "ref": "ability-fit:Q"
-    },
-    {
-      "champion": "gnar",
       "augment": "Spell Split",
       "augmentSlug": "spell-split",
       "tier": "S",
@@ -15584,20 +14758,6 @@
       "augmentSlug": "draw-your-sword",
       "tier": "A",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "gnar",
-      "augment": "DropBear",
-      "augmentSlug": "dropbear",
-      "tier": "A",
-      "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "gnar",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "gnar",
@@ -15804,13 +14964,6 @@
     },
     {
       "champion": "gnar",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
-      "tier": "B",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "gnar",
       "augment": "Final Form",
       "augmentSlug": "final-form",
       "tier": "B",
@@ -15958,13 +15111,6 @@
     },
     {
       "champion": "gragas",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "S",
-      "ref": "ability-fit:Q/R"
-    },
-    {
-      "champion": "gragas",
       "augment": "Spell Split",
       "augmentSlug": "spell-split",
       "tier": "S",
@@ -16028,24 +15174,10 @@
     },
     {
       "champion": "gragas",
-      "augment": "Crit 'n Cast",
-      "augmentSlug": "crit-n-cast",
-      "tier": "A",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "gragas",
       "augment": "Cruelty",
       "augmentSlug": "cruelty",
       "tier": "A",
       "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "gragas",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "gragas",
@@ -16242,13 +15374,6 @@
       "augmentSlug": "twin-fire",
       "tier": "A",
       "ref": "mechanical:on_cast"
-    },
-    {
-      "champion": "gragas",
-      "augment": "Ult Bot",
-      "augmentSlug": "ult-bot",
-      "tier": "A",
-      "ref": "mechanical:ability_haste"
     },
     {
       "champion": "gragas",
@@ -16420,13 +15545,6 @@
     },
     {
       "champion": "gragas",
-      "augment": "Dimension Shift",
-      "augmentSlug": "dimension-shift",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "gragas",
       "augment": "Don't Change the Channel",
       "augmentSlug": "dont-change-the-channel",
       "tier": "C",
@@ -16434,22 +15552,8 @@
     },
     {
       "champion": "gragas",
-      "augment": "DropBear",
-      "augmentSlug": "dropbear",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "gragas",
       "augment": "escAPADe",
       "augmentSlug": "escapade",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "gragas",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -16637,13 +15741,6 @@
     },
     {
       "champion": "graves",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
-    },
-    {
-      "champion": "graves",
       "augment": "Dual Wield",
       "augmentSlug": "dual-wield",
       "tier": "A",
@@ -16674,13 +15771,6 @@
       "champion": "graves",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "graves",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
       "tier": "A",
       "ref": "mechanical:on_hit"
     },
@@ -17232,13 +16322,6 @@
     },
     {
       "champion": "hecarim",
-      "augment": "Combusting Interest",
-      "augmentSlug": "combusting-interest",
-      "tier": "A",
-      "ref": "mechanical:dot_synergy"
-    },
-    {
-      "champion": "hecarim",
       "augment": "Courage of the Colossus",
       "augmentSlug": "courage-of-the-colossus",
       "tier": "A",
@@ -17281,13 +16364,6 @@
     },
     {
       "champion": "hecarim",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
-    },
-    {
-      "champion": "hecarim",
       "augment": "Dual Wield",
       "augmentSlug": "dual-wield",
       "tier": "A",
@@ -17311,13 +16387,6 @@
       "champion": "hecarim",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "hecarim",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
       "tier": "A",
       "ref": "mechanical:on_hit"
     },
@@ -17589,13 +16658,6 @@
     },
     {
       "champion": "heimerdinger",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "S",
-      "ref": "ability-fit:W/E"
-    },
-    {
-      "champion": "heimerdinger",
       "augment": "Phenomenal Evil",
       "augmentSlug": "phenomenal-evil",
       "tier": "S",
@@ -17670,20 +16732,6 @@
       "augmentSlug": "bread-and-jam",
       "tier": "A",
       "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "heimerdinger",
-      "augment": "Crit 'n Cast",
-      "augmentSlug": "crit-n-cast",
-      "tier": "A",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "heimerdinger",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "heimerdinger",
@@ -17780,13 +16828,6 @@
       "champion": "heimerdinger",
       "augment": "Surge Field",
       "augmentSlug": "surge-field",
-      "tier": "A",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "heimerdinger",
-      "augment": "Ult Bot",
-      "augmentSlug": "ult-bot",
       "tier": "A",
       "ref": "mechanical:ability_haste"
     },
@@ -17932,13 +16973,6 @@
     },
     {
       "champion": "heimerdinger",
-      "augment": "Dimension Shift",
-      "augmentSlug": "dimension-shift",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "heimerdinger",
       "augment": "Double Strike",
       "augmentSlug": "double-strike",
       "tier": "C",
@@ -17948,13 +16982,6 @@
       "champion": "heimerdinger",
       "augment": "Draw Your Sword",
       "augmentSlug": "draw-your-sword",
-      "tier": "C",
-      "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "heimerdinger",
-      "augment": "DropBear",
-      "augmentSlug": "dropbear",
       "tier": "C",
       "ref": "mechanical:attack_speed"
     },
@@ -18142,13 +17169,6 @@
     },
     {
       "champion": "hwei",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "S",
-      "ref": "ability-fit:Q"
-    },
-    {
-      "champion": "hwei",
       "augment": "Spell Split",
       "augmentSlug": "spell-split",
       "tier": "S",
@@ -18160,13 +17180,6 @@
       "augmentSlug": "tripleshot",
       "tier": "S",
       "ref": "ability-fit:Q"
-    },
-    {
-      "champion": "hwei",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "hwei",
@@ -18275,24 +17288,10 @@
     },
     {
       "champion": "hwei",
-      "augment": "Dimension Shift",
-      "augmentSlug": "dimension-shift",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "hwei",
       "augment": "Double Strike",
       "augmentSlug": "double-strike",
       "tier": "C",
       "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "hwei",
-      "augment": "DropBear",
-      "augmentSlug": "dropbear",
-      "tier": "C",
-      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "hwei",
@@ -18555,13 +17554,6 @@
     },
     {
       "champion": "illaoi",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
-    },
-    {
-      "champion": "illaoi",
       "augment": "Dual Wield",
       "augmentSlug": "dual-wield",
       "tier": "A",
@@ -18585,13 +17577,6 @@
       "champion": "illaoi",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "illaoi",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
       "tier": "A",
       "ref": "mechanical:on_hit"
     },
@@ -18835,13 +17820,6 @@
     },
     {
       "champion": "irelia",
-      "augment": "DropBear",
-      "augmentSlug": "dropbear",
-      "tier": "S",
-      "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "irelia",
       "augment": "Dual Wield",
       "augmentSlug": "dual-wield",
       "tier": "S",
@@ -18858,13 +17836,6 @@
       "champion": "irelia",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
-      "tier": "S",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "irelia",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
       "tier": "S",
       "ref": "mechanical:on_hit"
     },
@@ -19017,13 +17988,6 @@
     },
     {
       "champion": "irelia",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
-    },
-    {
-      "champion": "irelia",
       "augment": "Earthwake",
       "augmentSlug": "earthwake",
       "tier": "A",
@@ -19084,13 +18048,6 @@
       "augmentSlug": "holy-snowball",
       "tier": "A",
       "ref": "mechanical:dash_synergy"
-    },
-    {
-      "champion": "irelia",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "A",
-      "ref": "ability-fit:R"
     },
     {
       "champion": "irelia",
@@ -19339,13 +18296,6 @@
     },
     {
       "champion": "ivern",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "S",
-      "ref": "ability-fit:Q"
-    },
-    {
-      "champion": "ivern",
       "augment": "Ravenous Bind",
       "augmentSlug": "ravenous-bind",
       "tier": "S",
@@ -19406,13 +18356,6 @@
       "augmentSlug": "dashing",
       "tier": "A",
       "ref": "mechanical:dash_synergy"
-    },
-    {
-      "champion": "ivern",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "ivern",
@@ -19654,13 +18597,6 @@
     },
     {
       "champion": "ivern",
-      "augment": "Dimension Shift",
-      "augmentSlug": "dimension-shift",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "ivern",
       "augment": "Don't Change the Channel",
       "augmentSlug": "dont-change-the-channel",
       "tier": "C",
@@ -19677,13 +18613,6 @@
       "champion": "ivern",
       "augment": "Draw Your Sword",
       "augmentSlug": "draw-your-sword",
-      "tier": "C",
-      "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "ivern",
-      "augment": "DropBear",
-      "augmentSlug": "dropbear",
       "tier": "C",
       "ref": "mechanical:attack_speed"
     },
@@ -19885,13 +18814,6 @@
     },
     {
       "champion": "janna",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "S",
-      "ref": "ability-fit:Q"
-    },
-    {
-      "champion": "janna",
       "augment": "Ravenous Bind",
       "augmentSlug": "ravenous-bind",
       "tier": "S",
@@ -19931,13 +18853,6 @@
       "augmentSlug": "cruelty",
       "tier": "A",
       "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "janna",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "janna",
@@ -20172,13 +19087,6 @@
     },
     {
       "champion": "janna",
-      "augment": "Dimension Shift",
-      "augmentSlug": "dimension-shift",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "janna",
       "augment": "Don't Change the Channel",
       "augmentSlug": "dont-change-the-channel",
       "tier": "C",
@@ -20188,13 +19096,6 @@
       "champion": "janna",
       "augment": "Draw Your Sword",
       "augmentSlug": "draw-your-sword",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "janna",
-      "augment": "DropBear",
-      "augmentSlug": "dropbear",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -20389,13 +19290,6 @@
     },
     {
       "champion": "jarvaniv",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
-    },
-    {
-      "champion": "jarvaniv",
       "augment": "Dual Wield",
       "augmentSlug": "dual-wield",
       "tier": "A",
@@ -20419,13 +19313,6 @@
       "champion": "jarvaniv",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "jarvaniv",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
       "tier": "A",
       "ref": "mechanical:on_hit"
     },
@@ -20718,13 +19605,6 @@
     },
     {
       "champion": "jax",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
-    },
-    {
-      "champion": "jax",
       "augment": "Final Form",
       "augmentSlug": "final-form",
       "tier": "A",
@@ -20904,13 +19784,6 @@
       "augmentSlug": "vulnerability",
       "tier": "S",
       "ref": "mechanical:ability_crit"
-    },
-    {
-      "champion": "jayce",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "jayce",
@@ -21124,13 +19997,6 @@
     },
     {
       "champion": "jhin",
-      "augment": "Crit 'n Cast",
-      "augmentSlug": "crit-n-cast",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "jhin",
       "augment": "Eureka",
       "augmentSlug": "eureka",
       "tier": "S",
@@ -21177,13 +20043,6 @@
       "augmentSlug": "master-of-duality",
       "tier": "S",
       "ref": "mechanical:on_cast"
-    },
-    {
-      "champion": "jhin",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "S",
-      "ref": "ability-fit:Q/W/E"
     },
     {
       "champion": "jhin",
@@ -21285,13 +20144,6 @@
     },
     {
       "champion": "jhin",
-      "augment": "Ult Bot",
-      "augmentSlug": "ult-bot",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "jhin",
       "augment": "Ultimate Awakening",
       "augmentSlug": "ultimate-awakening",
       "tier": "S",
@@ -21362,20 +20214,6 @@
     },
     {
       "champion": "jhin",
-      "augment": "DropBear",
-      "augmentSlug": "dropbear",
-      "tier": "A",
-      "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "jhin",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
-    },
-    {
-      "champion": "jhin",
       "augment": "Dual Wield",
       "augmentSlug": "dual-wield",
       "tier": "A",
@@ -21392,13 +20230,6 @@
       "champion": "jhin",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "jhin",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
       "tier": "A",
       "ref": "mechanical:on_hit"
     },
@@ -21712,13 +20543,6 @@
     },
     {
       "champion": "jinx",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
-    },
-    {
-      "champion": "jinx",
       "augment": "Dual Wield",
       "augmentSlug": "dual-wield",
       "tier": "A",
@@ -21742,13 +20566,6 @@
       "champion": "jinx",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "jinx",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
       "tier": "A",
       "ref": "mechanical:on_hit"
     },
@@ -22055,13 +20872,6 @@
     },
     {
       "champion": "kaisa",
-      "augment": "DropBear",
-      "augmentSlug": "dropbear",
-      "tier": "S",
-      "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "kaisa",
       "augment": "Dual Wield",
       "augmentSlug": "dual-wield",
       "tier": "S",
@@ -22078,13 +20888,6 @@
       "champion": "kaisa",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
-      "tier": "S",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "kaisa",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
       "tier": "S",
       "ref": "mechanical:on_hit"
     },
@@ -22157,13 +20960,6 @@
       "augmentSlug": "mercys-strike",
       "tier": "S",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "kaisa",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "S",
-      "ref": "ability-fit:Q/W"
     },
     {
       "champion": "kaisa",
@@ -22262,13 +21058,6 @@
       "augmentSlug": "double-defense",
       "tier": "A",
       "ref": "ability-fit:R"
-    },
-    {
-      "champion": "kaisa",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "kaisa",
@@ -22580,13 +21369,6 @@
     },
     {
       "champion": "kalista",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
-    },
-    {
-      "champion": "kalista",
       "augment": "Dual Wield",
       "augmentSlug": "dual-wield",
       "tier": "A",
@@ -22617,13 +21399,6 @@
       "champion": "kalista",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "kalista",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
       "tier": "A",
       "ref": "mechanical:on_hit"
     },
@@ -22902,13 +21677,6 @@
     },
     {
       "champion": "karma",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "S",
-      "ref": "ability-fit:Q/W"
-    },
-    {
-      "champion": "karma",
       "augment": "Ravenous Bind",
       "augmentSlug": "ravenous-bind",
       "tier": "S",
@@ -23182,13 +21950,6 @@
     },
     {
       "champion": "karthus",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "S",
-      "ref": "ability-fit:E"
-    },
-    {
-      "champion": "karthus",
       "augment": "Spell Split",
       "augmentSlug": "spell-split",
       "tier": "S",
@@ -23200,13 +21961,6 @@
       "augmentSlug": "tripleshot",
       "tier": "S",
       "ref": "ability-fit:E"
-    },
-    {
-      "champion": "karthus",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "karthus",
@@ -23350,24 +22104,10 @@
     },
     {
       "champion": "karthus",
-      "augment": "Dimension Shift",
-      "augmentSlug": "dimension-shift",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "karthus",
       "augment": "Double Strike",
       "augmentSlug": "double-strike",
       "tier": "C",
       "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "karthus",
-      "augment": "DropBear",
-      "augmentSlug": "dropbear",
-      "tier": "C",
-      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "karthus",
@@ -23567,13 +22307,6 @@
     },
     {
       "champion": "kassadin",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
-    },
-    {
-      "champion": "kassadin",
       "augment": "Empowered By The Faithful",
       "augmentSlug": "empowered-by-the-faithful",
       "tier": "A",
@@ -23784,22 +22517,8 @@
     },
     {
       "champion": "kassadin",
-      "augment": "Dimension Shift",
-      "augmentSlug": "dimension-shift",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "kassadin",
       "augment": "Don't Change the Channel",
       "augmentSlug": "dont-change-the-channel",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "kassadin",
-      "augment": "DropBear",
-      "augmentSlug": "dropbear",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -23917,13 +22636,6 @@
     },
     {
       "champion": "katarina",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "S",
-      "ref": "ability-fit:Q"
-    },
-    {
-      "champion": "katarina",
       "augment": "Spell Split",
       "augmentSlug": "spell-split",
       "tier": "S",
@@ -23942,13 +22654,6 @@
       "augmentSlug": "vulnerability",
       "tier": "S",
       "ref": "mechanical:ability_crit"
-    },
-    {
-      "champion": "katarina",
-      "augment": "Combusting Interest",
-      "augmentSlug": "combusting-interest",
-      "tier": "A",
-      "ref": "mechanical:dot_synergy"
     },
     {
       "champion": "katarina",
@@ -24162,13 +22867,6 @@
     },
     {
       "champion": "kayle",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "S",
-      "ref": "ability-fit:Q"
-    },
-    {
-      "champion": "kayle",
       "augment": "Ravenous Bind",
       "augmentSlug": "ravenous-bind",
       "tier": "S",
@@ -24201,13 +22899,6 @@
       "augmentSlug": "vulnerability",
       "tier": "S",
       "ref": "mechanical:ability_crit"
-    },
-    {
-      "champion": "kayle",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "kayle",
@@ -24491,13 +23182,6 @@
     },
     {
       "champion": "kayn",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
-    },
-    {
-      "champion": "kayn",
       "augment": "Dual Wield",
       "augmentSlug": "dual-wield",
       "tier": "A",
@@ -24661,13 +23345,6 @@
       "champion": "kayn",
       "augment": "Endless Decimation",
       "augmentSlug": "endless-decimation",
-      "tier": "B",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "kayn",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
       "tier": "B",
       "ref": "mechanical:on_hit"
     },
@@ -24862,13 +23539,6 @@
     },
     {
       "champion": "kennen",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "S",
-      "ref": "ability-fit:Q"
-    },
-    {
-      "champion": "kennen",
       "augment": "Spell Split",
       "augmentSlug": "spell-split",
       "tier": "S",
@@ -24922,27 +23592,6 @@
       "augmentSlug": "bread-and-jam",
       "tier": "A",
       "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "kennen",
-      "augment": "Combusting Interest",
-      "augmentSlug": "combusting-interest",
-      "tier": "A",
-      "ref": "mechanical:dot_synergy"
-    },
-    {
-      "champion": "kennen",
-      "augment": "Crit 'n Cast",
-      "augmentSlug": "crit-n-cast",
-      "tier": "A",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "kennen",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "kennen",
@@ -25079,13 +23728,6 @@
     },
     {
       "champion": "kennen",
-      "augment": "Ult Bot",
-      "augmentSlug": "ult-bot",
-      "tier": "A",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "kennen",
       "augment": "Ultimate Awakening",
       "augmentSlug": "ultimate-awakening",
       "tier": "A",
@@ -25205,13 +23847,6 @@
     },
     {
       "champion": "kennen",
-      "augment": "Dimension Shift",
-      "augmentSlug": "dimension-shift",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "kennen",
       "augment": "Double Strike",
       "augmentSlug": "double-strike",
       "tier": "C",
@@ -25221,13 +23856,6 @@
       "champion": "kennen",
       "augment": "Draw Your Sword",
       "augmentSlug": "draw-your-sword",
-      "tier": "C",
-      "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "kennen",
-      "augment": "DropBear",
-      "augmentSlug": "dropbear",
       "tier": "C",
       "ref": "mechanical:attack_speed"
     },
@@ -25443,13 +24071,6 @@
     },
     {
       "champion": "khazix",
-      "augment": "DropBear",
-      "augmentSlug": "dropbear",
-      "tier": "S",
-      "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "khazix",
       "augment": "Dual Wield",
       "augmentSlug": "dual-wield",
       "tier": "S",
@@ -25466,13 +24087,6 @@
       "champion": "khazix",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
-      "tier": "S",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "khazix",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
       "tier": "S",
       "ref": "mechanical:on_hit"
     },
@@ -25552,13 +24166,6 @@
       "augmentSlug": "mercys-strike",
       "tier": "S",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "khazix",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "S",
-      "ref": "ability-fit:W"
     },
     {
       "champion": "khazix",
@@ -25685,13 +24292,6 @@
       "augmentSlug": "zealot",
       "tier": "S",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "khazix",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "khazix",
@@ -25968,13 +24568,6 @@
     },
     {
       "champion": "kindred",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
-      "tier": "S",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "kindred",
       "augment": "Get Excited!",
       "augmentSlug": "get-excited",
       "tier": "S",
@@ -26105,13 +24698,6 @@
       "augmentSlug": "zealot",
       "tier": "S",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "kindred",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "kindred",
@@ -26290,13 +24876,6 @@
     },
     {
       "champion": "kled",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
-    },
-    {
-      "champion": "kled",
       "augment": "Dual Wield",
       "augmentSlug": "dual-wield",
       "tier": "A",
@@ -26521,13 +25100,6 @@
     },
     {
       "champion": "kled",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
-      "tier": "B",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "kled",
       "augment": "Final Form",
       "augmentSlug": "final-form",
       "tier": "B",
@@ -26616,13 +25188,6 @@
       "augmentSlug": "upgrade-ravenous-hydra",
       "tier": "B",
       "ref": "mechanical:lifesteal"
-    },
-    {
-      "champion": "kled",
-      "augment": "Dimension Shift",
-      "augmentSlug": "dimension-shift",
-      "tier": "C",
-      "ref": "mechanical:ap_scaling"
     },
     {
       "champion": "kled",
@@ -26738,13 +25303,6 @@
     },
     {
       "champion": "kogmaw",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "S",
-      "ref": "ability-fit:Q/E"
-    },
-    {
-      "champion": "kogmaw",
       "augment": "Spell Split",
       "augmentSlug": "spell-split",
       "tier": "S",
@@ -26756,13 +25314,6 @@
       "augmentSlug": "tripleshot",
       "tier": "S",
       "ref": "ability-fit:Q/E"
-    },
-    {
-      "champion": "kogmaw",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "kogmaw",
@@ -27041,13 +25592,6 @@
       "champion": "ksante",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
-      "tier": "S",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "ksante",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
       "tier": "S",
       "ref": "mechanical:on_hit"
     },
@@ -27375,13 +25919,6 @@
     },
     {
       "champion": "leblanc",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "S",
-      "ref": "ability-fit:E"
-    },
-    {
-      "champion": "leblanc",
       "augment": "Spell Split",
       "augmentSlug": "spell-split",
       "tier": "S",
@@ -27428,13 +25965,6 @@
       "augmentSlug": "dashing",
       "tier": "A",
       "ref": "mechanical:dash_synergy"
-    },
-    {
-      "champion": "leblanc",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "leblanc",
@@ -27676,13 +26206,6 @@
     },
     {
       "champion": "leblanc",
-      "augment": "Dimension Shift",
-      "augmentSlug": "dimension-shift",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "leblanc",
       "augment": "Double Strike",
       "augmentSlug": "double-strike",
       "tier": "C",
@@ -27692,13 +26215,6 @@
       "champion": "leblanc",
       "augment": "Draw Your Sword",
       "augmentSlug": "draw-your-sword",
-      "tier": "C",
-      "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "leblanc",
-      "augment": "DropBear",
-      "augmentSlug": "dropbear",
       "tier": "C",
       "ref": "mechanical:attack_speed"
     },
@@ -27942,13 +26458,6 @@
     },
     {
       "champion": "leesin",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
-    },
-    {
-      "champion": "leesin",
       "augment": "Dual Wield",
       "augmentSlug": "dual-wield",
       "tier": "A",
@@ -27986,13 +26495,6 @@
       "champion": "leesin",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "leesin",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
       "tier": "A",
       "ref": "mechanical:on_hit"
     },
@@ -28544,13 +27046,6 @@
     },
     {
       "champion": "lillia",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "S",
-      "ref": "ability-fit:E"
-    },
-    {
-      "champion": "lillia",
       "augment": "Spell Split",
       "augmentSlug": "spell-split",
       "tier": "S",
@@ -28569,20 +27064,6 @@
       "augmentSlug": "vulnerability",
       "tier": "S",
       "ref": "mechanical:ability_crit"
-    },
-    {
-      "champion": "lillia",
-      "augment": "Combusting Interest",
-      "augmentSlug": "combusting-interest",
-      "tier": "A",
-      "ref": "mechanical:dot_synergy"
-    },
-    {
-      "champion": "lillia",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "lillia",
@@ -28803,24 +27284,10 @@
     },
     {
       "champion": "lillia",
-      "augment": "Dimension Shift",
-      "augmentSlug": "dimension-shift",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "lillia",
       "augment": "Double Strike",
       "augmentSlug": "double-strike",
       "tier": "C",
       "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "lillia",
-      "augment": "DropBear",
-      "augmentSlug": "dropbear",
-      "tier": "C",
-      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "lillia",
@@ -29013,13 +27480,6 @@
     },
     {
       "champion": "lissandra",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "S",
-      "ref": "ability-fit:Q/E"
-    },
-    {
-      "champion": "lissandra",
       "augment": "Spell Split",
       "augmentSlug": "spell-split",
       "tier": "S",
@@ -29052,13 +27512,6 @@
       "augmentSlug": "cruelty",
       "tier": "A",
       "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "lissandra",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "lissandra",
@@ -29272,13 +27725,6 @@
     },
     {
       "champion": "lissandra",
-      "augment": "Dimension Shift",
-      "augmentSlug": "dimension-shift",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "lissandra",
       "augment": "Don't Change the Channel",
       "augmentSlug": "dont-change-the-channel",
       "tier": "C",
@@ -29295,13 +27741,6 @@
       "champion": "lissandra",
       "augment": "Draw Your Sword",
       "augmentSlug": "draw-your-sword",
-      "tier": "C",
-      "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "lissandra",
-      "augment": "DropBear",
-      "augmentSlug": "dropbear",
       "tier": "C",
       "ref": "mechanical:attack_speed"
     },
@@ -29507,13 +27946,6 @@
       "augmentSlug": "mercys-strike",
       "tier": "S",
       "ref": "ability-fit:W"
-    },
-    {
-      "champion": "locke",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "S",
-      "ref": "ability-fit:Q"
     },
     {
       "champion": "locke",
@@ -29769,13 +28201,6 @@
     },
     {
       "champion": "lucian",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
-    },
-    {
-      "champion": "lucian",
       "augment": "Dual Wield",
       "augmentSlug": "dual-wield",
       "tier": "A",
@@ -29813,13 +28238,6 @@
       "champion": "lucian",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "lucian",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
       "tier": "A",
       "ref": "mechanical:on_hit"
     },
@@ -30112,13 +28530,6 @@
     },
     {
       "champion": "lulu",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "S",
-      "ref": "ability-fit:Q"
-    },
-    {
-      "champion": "lulu",
       "augment": "Ravenous Bind",
       "augmentSlug": "ravenous-bind",
       "tier": "S",
@@ -30161,13 +28572,6 @@
     },
     {
       "champion": "lulu",
-      "augment": "Combusting Interest",
-      "augmentSlug": "combusting-interest",
-      "tier": "A",
-      "ref": "mechanical:dot_synergy"
-    },
-    {
-      "champion": "lulu",
       "augment": "Courage of the Colossus",
       "augmentSlug": "courage-of-the-colossus",
       "tier": "A",
@@ -30179,13 +28583,6 @@
       "augmentSlug": "cruelty",
       "tier": "A",
       "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "lulu",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "lulu",
@@ -30392,13 +28789,6 @@
     },
     {
       "champion": "lulu",
-      "augment": "Dimension Shift",
-      "augmentSlug": "dimension-shift",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "lulu",
       "augment": "Don't Change the Channel",
       "augmentSlug": "dont-change-the-channel",
       "tier": "C",
@@ -30410,13 +28800,6 @@
       "augmentSlug": "double-strike",
       "tier": "C",
       "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "lulu",
-      "augment": "DropBear",
-      "augmentSlug": "dropbear",
-      "tier": "C",
-      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "lulu",
@@ -30616,13 +28999,6 @@
     },
     {
       "champion": "lux",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "S",
-      "ref": "ability-fit:Q/W/R"
-    },
-    {
-      "champion": "lux",
       "augment": "Ravenous Bind",
       "augmentSlug": "ravenous-bind",
       "tier": "S",
@@ -30648,13 +29024,6 @@
       "augmentSlug": "tripleshot",
       "tier": "S",
       "ref": "ability-fit:Q/W/R"
-    },
-    {
-      "champion": "lux",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "lux",
@@ -30882,20 +29251,6 @@
     },
     {
       "champion": "lux",
-      "augment": "Dimension Shift",
-      "augmentSlug": "dimension-shift",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "lux",
-      "augment": "DropBear",
-      "augmentSlug": "dropbear",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "lux",
       "augment": "escAPADe",
       "augmentSlug": "escapade",
       "tier": "C",
@@ -31064,13 +29419,6 @@
     },
     {
       "champion": "malphite",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
-    },
-    {
-      "champion": "malphite",
       "augment": "Empowered By The Faithful",
       "augmentSlug": "empowered-by-the-faithful",
       "tier": "A",
@@ -31131,13 +29479,6 @@
       "augmentSlug": "mind-to-matter",
       "tier": "A",
       "ref": "mechanical:mana_scaling"
-    },
-    {
-      "champion": "malphite",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "A",
-      "ref": "ability-fit:R"
     },
     {
       "champion": "malphite",
@@ -31229,13 +29570,6 @@
       "augmentSlug": "twin-fire",
       "tier": "A",
       "ref": "mechanical:on_cast"
-    },
-    {
-      "champion": "malphite",
-      "augment": "Ult Bot",
-      "augmentSlug": "ult-bot",
-      "tier": "A",
-      "ref": "mechanical:ability_haste"
     },
     {
       "champion": "malphite",
@@ -31407,13 +29741,6 @@
     },
     {
       "champion": "malphite",
-      "augment": "DropBear",
-      "augmentSlug": "dropbear",
-      "tier": "C",
-      "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "malphite",
       "augment": "Endless Decimation",
       "augmentSlug": "endless-decimation",
       "tier": "C",
@@ -31540,13 +29867,6 @@
     },
     {
       "champion": "malzahar",
-      "augment": "Combusting Interest",
-      "augmentSlug": "combusting-interest",
-      "tier": "S",
-      "ref": "mechanical:dot_synergy"
-    },
-    {
-      "champion": "malzahar",
       "augment": "Infernal Conduit",
       "augmentSlug": "infernal-conduit",
       "tier": "S",
@@ -31628,20 +29948,6 @@
       "augmentSlug": "bread-and-jam",
       "tier": "A",
       "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "malzahar",
-      "augment": "Crit 'n Cast",
-      "augmentSlug": "crit-n-cast",
-      "tier": "A",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "malzahar",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "malzahar",
@@ -31771,13 +30077,6 @@
     },
     {
       "champion": "malzahar",
-      "augment": "Ult Bot",
-      "augmentSlug": "ult-bot",
-      "tier": "A",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "malzahar",
       "augment": "Ultimate Awakening",
       "augmentSlug": "ultimate-awakening",
       "tier": "A",
@@ -31918,24 +30217,10 @@
     },
     {
       "champion": "malzahar",
-      "augment": "Dimension Shift",
-      "augmentSlug": "dimension-shift",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "malzahar",
       "augment": "Double Strike",
       "augmentSlug": "double-strike",
       "tier": "C",
       "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "malzahar",
-      "augment": "DropBear",
-      "augmentSlug": "dropbear",
-      "tier": "C",
-      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "malzahar",
@@ -32142,20 +30427,6 @@
     },
     {
       "champion": "maokai",
-      "augment": "Combusting Interest",
-      "augmentSlug": "combusting-interest",
-      "tier": "A",
-      "ref": "mechanical:dot_synergy"
-    },
-    {
-      "champion": "maokai",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
-    },
-    {
-      "champion": "maokai",
       "augment": "Empowered By The Faithful",
       "augmentSlug": "empowered-by-the-faithful",
       "tier": "A",
@@ -32317,22 +30588,8 @@
     },
     {
       "champion": "maokai",
-      "augment": "Dimension Shift",
-      "augmentSlug": "dimension-shift",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "maokai",
       "augment": "Don't Change the Channel",
       "augmentSlug": "dont-change-the-channel",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "maokai",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -32492,13 +30749,6 @@
     },
     {
       "champion": "masteryi",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
-      "tier": "S",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "masteryi",
       "augment": "Get Excited!",
       "augmentSlug": "get-excited",
       "tier": "S",
@@ -32629,13 +30879,6 @@
       "augmentSlug": "zealot",
       "tier": "S",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "masteryi",
-      "augment": "Combusting Interest",
-      "augmentSlug": "combusting-interest",
-      "tier": "A",
-      "ref": "mechanical:dot_synergy"
     },
     {
       "champion": "masteryi",
@@ -32772,13 +31015,6 @@
     },
     {
       "champion": "mel",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "S",
-      "ref": "ability-fit:E"
-    },
-    {
-      "champion": "mel",
       "augment": "Ravenous Bind",
       "augmentSlug": "ravenous-bind",
       "tier": "S",
@@ -32804,13 +31040,6 @@
       "augmentSlug": "tripleshot",
       "tier": "S",
       "ref": "ability-fit:E"
-    },
-    {
-      "champion": "mel",
-      "augment": "Combusting Interest",
-      "augmentSlug": "combusting-interest",
-      "tier": "A",
-      "ref": "mechanical:dot_synergy"
     },
     {
       "champion": "mel",
@@ -33094,13 +31323,6 @@
     },
     {
       "champion": "milio",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "S",
-      "ref": "ability-fit:Q"
-    },
-    {
-      "champion": "milio",
       "augment": "Ravenous Bind",
       "augmentSlug": "ravenous-bind",
       "tier": "S",
@@ -33133,20 +31355,6 @@
       "augmentSlug": "vulnerability",
       "tier": "S",
       "ref": "mechanical:ability_crit"
-    },
-    {
-      "champion": "milio",
-      "augment": "Combusting Interest",
-      "augmentSlug": "combusting-interest",
-      "tier": "A",
-      "ref": "mechanical:dot_synergy"
-    },
-    {
-      "champion": "milio",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "milio",
@@ -33360,22 +31568,8 @@
     },
     {
       "champion": "milio",
-      "augment": "Dimension Shift",
-      "augmentSlug": "dimension-shift",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "milio",
       "augment": "Don't Change the Channel",
       "augmentSlug": "dont-change-the-channel",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "milio",
-      "augment": "DropBear",
-      "augmentSlug": "dropbear",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -33514,13 +31708,6 @@
     },
     {
       "champion": "missfortune",
-      "augment": "Combusting Interest",
-      "augmentSlug": "combusting-interest",
-      "tier": "A",
-      "ref": "mechanical:dot_synergy"
-    },
-    {
-      "champion": "missfortune",
       "augment": "Critical Rhythm",
       "augmentSlug": "critical-rhythm",
       "tier": "A",
@@ -33556,20 +31743,6 @@
     },
     {
       "champion": "missfortune",
-      "augment": "DropBear",
-      "augmentSlug": "dropbear",
-      "tier": "A",
-      "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "missfortune",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
-    },
-    {
-      "champion": "missfortune",
       "augment": "Dual Wield",
       "augmentSlug": "dual-wield",
       "tier": "A",
@@ -33586,13 +31759,6 @@
       "champion": "missfortune",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "missfortune",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
       "tier": "A",
       "ref": "mechanical:on_hit"
     },
@@ -33948,13 +32114,6 @@
     },
     {
       "champion": "monkeyking",
-      "augment": "Combusting Interest",
-      "augmentSlug": "combusting-interest",
-      "tier": "A",
-      "ref": "mechanical:dot_synergy"
-    },
-    {
-      "champion": "monkeyking",
       "augment": "Critical Rhythm",
       "augmentSlug": "critical-rhythm",
       "tier": "A",
@@ -33987,20 +32146,6 @@
       "augmentSlug": "double-tap",
       "tier": "A",
       "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "monkeyking",
-      "augment": "DropBear",
-      "augmentSlug": "dropbear",
-      "tier": "A",
-      "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "monkeyking",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "monkeyking",
@@ -34041,13 +32186,6 @@
       "champion": "monkeyking",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "monkeyking",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
       "tier": "A",
       "ref": "mechanical:on_hit"
     },
@@ -34498,20 +32636,6 @@
       "augmentSlug": "rejuvenation",
       "tier": "S",
       "ref": "ability-fit:W/R"
-    },
-    {
-      "champion": "mordekaiser",
-      "augment": "Combusting Interest",
-      "augmentSlug": "combusting-interest",
-      "tier": "A",
-      "ref": "mechanical:dot_synergy"
-    },
-    {
-      "champion": "mordekaiser",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "mordekaiser",
@@ -34746,13 +32870,6 @@
     },
     {
       "champion": "morgana",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "S",
-      "ref": "ability-fit:Q"
-    },
-    {
-      "champion": "morgana",
       "augment": "Ravenous Bind",
       "augmentSlug": "ravenous-bind",
       "tier": "S",
@@ -34788,13 +32905,6 @@
     },
     {
       "champion": "morgana",
-      "augment": "Combusting Interest",
-      "augmentSlug": "combusting-interest",
-      "tier": "A",
-      "ref": "mechanical:dot_synergy"
-    },
-    {
-      "champion": "morgana",
       "augment": "Courage of the Colossus",
       "augmentSlug": "courage-of-the-colossus",
       "tier": "A",
@@ -34806,13 +32916,6 @@
       "augmentSlug": "cruelty",
       "tier": "A",
       "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "morgana",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "morgana",
@@ -35026,13 +33129,6 @@
     },
     {
       "champion": "morgana",
-      "augment": "Dimension Shift",
-      "augmentSlug": "dimension-shift",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "morgana",
       "augment": "Don't Change the Channel",
       "augmentSlug": "dont-change-the-channel",
       "tier": "C",
@@ -35049,13 +33145,6 @@
       "champion": "morgana",
       "augment": "Draw Your Sword",
       "augmentSlug": "draw-your-sword",
-      "tier": "C",
-      "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "morgana",
-      "augment": "DropBear",
-      "augmentSlug": "dropbear",
       "tier": "C",
       "ref": "mechanical:attack_speed"
     },
@@ -35285,13 +33374,6 @@
     },
     {
       "champion": "naafiri",
-      "augment": "Combusting Interest",
-      "augmentSlug": "combusting-interest",
-      "tier": "A",
-      "ref": "mechanical:dot_synergy"
-    },
-    {
-      "champion": "naafiri",
       "augment": "Critical Rhythm",
       "augmentSlug": "critical-rhythm",
       "tier": "A",
@@ -35483,13 +33565,6 @@
       "champion": "naafiri",
       "augment": "Endless Decimation",
       "augmentSlug": "endless-decimation",
-      "tier": "B",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "naafiri",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
       "tier": "B",
       "ref": "mechanical:on_hit"
     },
@@ -35754,13 +33829,6 @@
     },
     {
       "champion": "nami",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
-    },
-    {
-      "champion": "nami",
       "augment": "Empowered By The Faithful",
       "augmentSlug": "empowered-by-the-faithful",
       "tier": "A",
@@ -35800,13 +33868,6 @@
       "augmentSlug": "master-of-duality",
       "tier": "A",
       "ref": "mechanical:on_cast"
-    },
-    {
-      "champion": "nami",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "A",
-      "ref": "ability-fit:R"
     },
     {
       "champion": "nami",
@@ -36020,13 +34081,6 @@
     },
     {
       "champion": "nami",
-      "augment": "Dimension Shift",
-      "augmentSlug": "dimension-shift",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "nami",
       "augment": "Don't Change the Channel",
       "augmentSlug": "dont-change-the-channel",
       "tier": "C",
@@ -36036,13 +34090,6 @@
       "champion": "nami",
       "augment": "Draw Your Sword",
       "augmentSlug": "draw-your-sword",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "nami",
-      "augment": "DropBear",
-      "augmentSlug": "dropbear",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -36157,13 +34204,6 @@
       "augmentSlug": "upgrade-sheen",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "nasus",
-      "augment": "Combusting Interest",
-      "augmentSlug": "combusting-interest",
-      "tier": "S",
-      "ref": "mechanical:dot_synergy"
     },
     {
       "champion": "nasus",
@@ -36370,13 +34410,6 @@
     },
     {
       "champion": "nasus",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
-      "tier": "B",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "nasus",
       "augment": "Heavy Hitter",
       "augmentSlug": "heavy-hitter",
       "tier": "B",
@@ -36489,13 +34522,6 @@
     },
     {
       "champion": "nautilus",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "S",
-      "ref": "ability-fit:Q"
-    },
-    {
-      "champion": "nautilus",
       "augment": "Ravenous Bind",
       "augmentSlug": "ravenous-bind",
       "tier": "S",
@@ -36538,13 +34564,6 @@
     },
     {
       "champion": "nautilus",
-      "augment": "Combusting Interest",
-      "augmentSlug": "combusting-interest",
-      "tier": "A",
-      "ref": "mechanical:dot_synergy"
-    },
-    {
-      "champion": "nautilus",
       "augment": "Courage of the Colossus",
       "augmentSlug": "courage-of-the-colossus",
       "tier": "A",
@@ -36556,13 +34575,6 @@
       "augmentSlug": "cruelty",
       "tier": "A",
       "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "nautilus",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "nautilus",
@@ -36825,13 +34837,6 @@
     },
     {
       "champion": "nautilus",
-      "augment": "Dimension Shift",
-      "augmentSlug": "dimension-shift",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "nautilus",
       "augment": "Don't Change the Channel",
       "augmentSlug": "dont-change-the-channel",
       "tier": "C",
@@ -36850,13 +34855,6 @@
       "augmentSlug": "double-tap",
       "tier": "C",
       "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "nautilus",
-      "augment": "DropBear",
-      "augmentSlug": "dropbear",
-      "tier": "C",
-      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "nautilus",
@@ -36883,13 +34881,6 @@
       "champion": "nautilus",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
-      "tier": "C",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "nautilus",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
       "tier": "C",
       "ref": "mechanical:on_hit"
     },
@@ -37112,13 +35103,6 @@
     },
     {
       "champion": "neeko",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "S",
-      "ref": "ability-fit:E"
-    },
-    {
-      "champion": "neeko",
       "augment": "Spell Split",
       "augmentSlug": "spell-split",
       "tier": "S",
@@ -37151,13 +35135,6 @@
       "augmentSlug": "cruelty",
       "tier": "A",
       "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "neeko",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "neeko",
@@ -37343,20 +35320,6 @@
     },
     {
       "champion": "neeko",
-      "augment": "Dimension Shift",
-      "augmentSlug": "dimension-shift",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "neeko",
-      "augment": "DropBear",
-      "augmentSlug": "dropbear",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "neeko",
       "augment": "escAPADe",
       "augmentSlug": "escapade",
       "tier": "C",
@@ -37518,13 +35481,6 @@
     },
     {
       "champion": "nidalee",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "S",
-      "ref": "ability-fit:Q"
-    },
-    {
-      "champion": "nidalee",
       "augment": "Ravenous Bind",
       "augmentSlug": "ravenous-bind",
       "tier": "S",
@@ -37557,20 +35513,6 @@
       "augmentSlug": "vulnerability",
       "tier": "S",
       "ref": "mechanical:ability_crit"
-    },
-    {
-      "champion": "nidalee",
-      "augment": "Combusting Interest",
-      "augmentSlug": "combusting-interest",
-      "tier": "A",
-      "ref": "mechanical:dot_synergy"
-    },
-    {
-      "champion": "nidalee",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "nidalee",
@@ -37896,13 +35838,6 @@
     },
     {
       "champion": "nilah",
-      "augment": "Combusting Interest",
-      "augmentSlug": "combusting-interest",
-      "tier": "A",
-      "ref": "mechanical:dot_synergy"
-    },
-    {
-      "champion": "nilah",
       "augment": "Critical Rhythm",
       "augmentSlug": "critical-rhythm",
       "tier": "A",
@@ -37921,13 +35856,6 @@
       "augmentSlug": "deft",
       "tier": "A",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "nilah",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "nilah",
@@ -38134,13 +36062,6 @@
     },
     {
       "champion": "nilah",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
-      "tier": "B",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "nilah",
       "augment": "Final Form",
       "augmentSlug": "final-form",
       "tier": "B",
@@ -38260,13 +36181,6 @@
     },
     {
       "champion": "nilah",
-      "augment": "Dimension Shift",
-      "augmentSlug": "dimension-shift",
-      "tier": "C",
-      "ref": "mechanical:ap_scaling"
-    },
-    {
-      "champion": "nilah",
       "augment": "Don't Change the Channel",
       "augmentSlug": "dont-change-the-channel",
       "tier": "C",
@@ -38365,13 +36279,6 @@
     },
     {
       "champion": "nocturne",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "S",
-      "ref": "ability-fit:Q"
-    },
-    {
-      "champion": "nocturne",
       "augment": "Spell Split",
       "augmentSlug": "spell-split",
       "tier": "S",
@@ -38428,20 +36335,6 @@
     },
     {
       "champion": "nocturne",
-      "augment": "DropBear",
-      "augmentSlug": "dropbear",
-      "tier": "A",
-      "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "nocturne",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
-    },
-    {
-      "champion": "nocturne",
       "augment": "Dual Wield",
       "augmentSlug": "dual-wield",
       "tier": "A",
@@ -38465,13 +36358,6 @@
       "champion": "nocturne",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "nocturne",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
       "tier": "A",
       "ref": "mechanical:on_hit"
     },
@@ -38841,13 +36727,6 @@
     },
     {
       "champion": "nunu",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "S",
-      "ref": "ability-fit:W/E"
-    },
-    {
-      "champion": "nunu",
       "augment": "Ravenous Bind",
       "augmentSlug": "ravenous-bind",
       "tier": "S",
@@ -38887,13 +36766,6 @@
       "augmentSlug": "cruelty",
       "tier": "A",
       "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "nunu",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "nunu",
@@ -39149,13 +37021,6 @@
     },
     {
       "champion": "nunu",
-      "augment": "Dimension Shift",
-      "augmentSlug": "dimension-shift",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "nunu",
       "augment": "Don't Change the Channel",
       "augmentSlug": "dont-change-the-channel",
       "tier": "C",
@@ -39163,22 +37028,8 @@
     },
     {
       "champion": "nunu",
-      "augment": "DropBear",
-      "augmentSlug": "dropbear",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "nunu",
       "augment": "escAPADe",
       "augmentSlug": "escapade",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "nunu",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -39352,13 +37203,6 @@
     },
     {
       "champion": "olaf",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
-    },
-    {
-      "champion": "olaf",
       "augment": "Dual Wield",
       "augmentSlug": "dual-wield",
       "tier": "A",
@@ -39492,13 +37336,6 @@
     },
     {
       "champion": "olaf",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
-      "tier": "B",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "olaf",
       "augment": "Final Form",
       "augmentSlug": "final-form",
       "tier": "B",
@@ -39613,13 +37450,6 @@
       "champion": "olaf",
       "augment": "Cruelty",
       "augmentSlug": "cruelty",
-      "tier": "C",
-      "ref": "mechanical:ap_scaling"
-    },
-    {
-      "champion": "olaf",
-      "augment": "Dimension Shift",
-      "augmentSlug": "dimension-shift",
       "tier": "C",
       "ref": "mechanical:ap_scaling"
     },
@@ -39772,13 +37602,6 @@
     },
     {
       "champion": "orianna",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "S",
-      "ref": "ability-fit:Q/E"
-    },
-    {
-      "champion": "orianna",
       "augment": "Ravenous Bind",
       "augmentSlug": "ravenous-bind",
       "tier": "S",
@@ -39839,20 +37662,6 @@
       "augmentSlug": "bread-and-jam",
       "tier": "A",
       "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "orianna",
-      "augment": "Crit 'n Cast",
-      "augmentSlug": "crit-n-cast",
-      "tier": "A",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "orianna",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "orianna",
@@ -39986,13 +37795,6 @@
       "augmentSlug": "twin-fire",
       "tier": "A",
       "ref": "mechanical:on_cast"
-    },
-    {
-      "champion": "orianna",
-      "augment": "Ult Bot",
-      "augmentSlug": "ult-bot",
-      "tier": "A",
-      "ref": "mechanical:ability_haste"
     },
     {
       "champion": "orianna",
@@ -40136,13 +37938,6 @@
     },
     {
       "champion": "orianna",
-      "augment": "Dimension Shift",
-      "augmentSlug": "dimension-shift",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "orianna",
       "augment": "Don't Change the Channel",
       "augmentSlug": "dont-change-the-channel",
       "tier": "C",
@@ -40154,13 +37949,6 @@
       "augmentSlug": "double-strike",
       "tier": "C",
       "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "orianna",
-      "augment": "DropBear",
-      "augmentSlug": "dropbear",
-      "tier": "C",
-      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "orianna",
@@ -40360,13 +38148,6 @@
     },
     {
       "champion": "ornn",
-      "augment": "Combusting Interest",
-      "augmentSlug": "combusting-interest",
-      "tier": "A",
-      "ref": "mechanical:dot_synergy"
-    },
-    {
-      "champion": "ornn",
       "augment": "Courage of the Colossus",
       "augmentSlug": "courage-of-the-colossus",
       "tier": "A",
@@ -40378,13 +38159,6 @@
       "augmentSlug": "cruelty",
       "tier": "A",
       "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "ornn",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "ornn",
@@ -40584,13 +38358,6 @@
     },
     {
       "champion": "pantheon",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "S",
-      "ref": "ability-fit:Q"
-    },
-    {
-      "champion": "pantheon",
       "augment": "Ravenous Bind",
       "augmentSlug": "ravenous-bind",
       "tier": "S",
@@ -40658,20 +38425,6 @@
       "augmentSlug": "deft",
       "tier": "A",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "pantheon",
-      "augment": "DropBear",
-      "augmentSlug": "dropbear",
-      "tier": "A",
-      "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "pantheon",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "pantheon",
@@ -40948,13 +38701,6 @@
     },
     {
       "champion": "pantheon",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
-      "tier": "B",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "pantheon",
       "augment": "Final Form",
       "augmentSlug": "final-form",
       "tier": "B",
@@ -41207,13 +38953,6 @@
     },
     {
       "champion": "poppy",
-      "augment": "Combusting Interest",
-      "augmentSlug": "combusting-interest",
-      "tier": "A",
-      "ref": "mechanical:dot_synergy"
-    },
-    {
-      "champion": "poppy",
       "augment": "Critical Rhythm",
       "augmentSlug": "critical-rhythm",
       "tier": "A",
@@ -41232,13 +38971,6 @@
       "augmentSlug": "deft",
       "tier": "A",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "poppy",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "poppy",
@@ -41452,13 +39184,6 @@
     },
     {
       "champion": "poppy",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
-      "tier": "B",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "poppy",
       "augment": "Final Form",
       "augmentSlug": "final-form",
       "tier": "B",
@@ -41627,13 +39352,6 @@
     },
     {
       "champion": "pyke",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "S",
-      "ref": "ability-fit:Q"
-    },
-    {
-      "champion": "pyke",
       "augment": "Spell Split",
       "augmentSlug": "spell-split",
       "tier": "S",
@@ -41669,13 +39387,6 @@
     },
     {
       "champion": "pyke",
-      "augment": "Combusting Interest",
-      "augmentSlug": "combusting-interest",
-      "tier": "A",
-      "ref": "mechanical:dot_synergy"
-    },
-    {
-      "champion": "pyke",
       "augment": "Courage of the Colossus",
       "augmentSlug": "courage-of-the-colossus",
       "tier": "A",
@@ -41708,20 +39419,6 @@
       "augmentSlug": "deft",
       "tier": "A",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "pyke",
-      "augment": "DropBear",
-      "augmentSlug": "dropbear",
-      "tier": "A",
-      "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "pyke",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "pyke",
@@ -41986,13 +39683,6 @@
       "champion": "pyke",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
-      "tier": "B",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "pyke",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
       "tier": "B",
       "ref": "mechanical:on_hit"
     },
@@ -42180,13 +39870,6 @@
     },
     {
       "champion": "qiyana",
-      "augment": "Combusting Interest",
-      "augmentSlug": "combusting-interest",
-      "tier": "A",
-      "ref": "mechanical:dot_synergy"
-    },
-    {
-      "champion": "qiyana",
       "augment": "Courage of the Colossus",
       "augmentSlug": "courage-of-the-colossus",
       "tier": "A",
@@ -42236,13 +39919,6 @@
     },
     {
       "champion": "qiyana",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
-    },
-    {
-      "champion": "qiyana",
       "augment": "Dual Wield",
       "augmentSlug": "dual-wield",
       "tier": "A",
@@ -42273,13 +39949,6 @@
       "champion": "qiyana",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "qiyana",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
       "tier": "A",
       "ref": "mechanical:on_hit"
     },
@@ -42579,13 +40248,6 @@
     },
     {
       "champion": "qiyana",
-      "augment": "Dimension Shift",
-      "augmentSlug": "dimension-shift",
-      "tier": "C",
-      "ref": "mechanical:ap_scaling"
-    },
-    {
-      "champion": "qiyana",
       "augment": "escAPADe",
       "augmentSlug": "escapade",
       "tier": "C",
@@ -42719,13 +40381,6 @@
     },
     {
       "champion": "quinn",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
-    },
-    {
-      "champion": "quinn",
       "augment": "Dual Wield",
       "augmentSlug": "dual-wield",
       "tier": "A",
@@ -42756,13 +40411,6 @@
       "champion": "quinn",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "quinn",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
       "tier": "A",
       "ref": "mechanical:on_hit"
     },
@@ -43097,13 +40745,6 @@
     },
     {
       "champion": "rakan",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "S",
-      "ref": "ability-fit:Q/E"
-    },
-    {
-      "champion": "rakan",
       "augment": "Ravenous Bind",
       "augmentSlug": "ravenous-bind",
       "tier": "S",
@@ -43164,13 +40805,6 @@
       "augmentSlug": "dashing",
       "tier": "A",
       "ref": "mechanical:dash_synergy"
-    },
-    {
-      "champion": "rakan",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "rakan",
@@ -43419,13 +41053,6 @@
     },
     {
       "champion": "rakan",
-      "augment": "Dimension Shift",
-      "augmentSlug": "dimension-shift",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "rakan",
       "augment": "Don't Change the Channel",
       "augmentSlug": "dont-change-the-channel",
       "tier": "C",
@@ -43437,13 +41064,6 @@
       "augmentSlug": "double-strike",
       "tier": "C",
       "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "rakan",
-      "augment": "DropBear",
-      "augmentSlug": "dropbear",
-      "tier": "C",
-      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "rakan",
@@ -43678,13 +41298,6 @@
     },
     {
       "champion": "rammus",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
-    },
-    {
-      "champion": "rammus",
       "augment": "From Downtown",
       "augmentSlug": "from-downtown",
       "tier": "A",
@@ -43846,24 +41459,10 @@
     },
     {
       "champion": "rammus",
-      "augment": "Dimension Shift",
-      "augmentSlug": "dimension-shift",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "rammus",
       "augment": "Double Strike",
       "augmentSlug": "double-strike",
       "tier": "C",
       "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "rammus",
-      "augment": "DropBear",
-      "augmentSlug": "dropbear",
-      "tier": "C",
-      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "rammus",
@@ -44133,13 +41732,6 @@
     },
     {
       "champion": "reksai",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
-      "tier": "S",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "reksai",
       "augment": "Get Excited!",
       "augmentSlug": "get-excited",
       "tier": "S",
@@ -44301,13 +41893,6 @@
     },
     {
       "champion": "reksai",
-      "augment": "Ult Bot",
-      "augmentSlug": "ult-bot",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "reksai",
       "augment": "Upgrade Ravenous Hydra",
       "augmentSlug": "upgrade-ravenous-hydra",
       "tier": "S",
@@ -44340,20 +41925,6 @@
       "augmentSlug": "zealot",
       "tier": "S",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "reksai",
-      "augment": "Combusting Interest",
-      "augmentSlug": "combusting-interest",
-      "tier": "A",
-      "ref": "mechanical:dot_synergy"
-    },
-    {
-      "champion": "reksai",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "reksai",
@@ -44798,13 +42369,6 @@
     },
     {
       "champion": "renata",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "S",
-      "ref": "ability-fit:Q/E/R"
-    },
-    {
-      "champion": "renata",
       "augment": "Ravenous Bind",
       "augmentSlug": "ravenous-bind",
       "tier": "S",
@@ -44837,13 +42401,6 @@
       "augmentSlug": "vulnerability",
       "tier": "S",
       "ref": "mechanical:ability_crit"
-    },
-    {
-      "champion": "renata",
-      "augment": "Combusting Interest",
-      "augmentSlug": "combusting-interest",
-      "tier": "A",
-      "ref": "mechanical:dot_synergy"
     },
     {
       "champion": "renata",
@@ -45113,13 +42670,6 @@
     },
     {
       "champion": "renekton",
-      "augment": "Combusting Interest",
-      "augmentSlug": "combusting-interest",
-      "tier": "A",
-      "ref": "mechanical:dot_synergy"
-    },
-    {
-      "champion": "renekton",
       "augment": "Critical Rhythm",
       "augmentSlug": "critical-rhythm",
       "tier": "A",
@@ -45138,13 +42688,6 @@
       "augmentSlug": "deft",
       "tier": "A",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "renekton",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "renekton",
@@ -45414,13 +42957,6 @@
     },
     {
       "champion": "renekton",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
-      "tier": "B",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "renekton",
       "augment": "Final Form",
       "augmentSlug": "final-form",
       "tier": "B",
@@ -45645,13 +43181,6 @@
     },
     {
       "champion": "rengar",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
-      "tier": "S",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "rengar",
       "augment": "Get Excited!",
       "augmentSlug": "get-excited",
       "tier": "S",
@@ -45775,13 +43304,6 @@
       "augmentSlug": "zealot",
       "tier": "S",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "rengar",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "rengar",
@@ -46079,13 +43601,6 @@
     },
     {
       "champion": "riven",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
-    },
-    {
-      "champion": "riven",
       "augment": "Dual Wield",
       "augmentSlug": "dual-wield",
       "tier": "A",
@@ -46102,13 +43617,6 @@
       "champion": "riven",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "riven",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
       "tier": "A",
       "ref": "mechanical:on_hit"
     },
@@ -46317,13 +43825,6 @@
     },
     {
       "champion": "riven",
-      "augment": "Dimension Shift",
-      "augmentSlug": "dimension-shift",
-      "tier": "C",
-      "ref": "mechanical:ap_scaling"
-    },
-    {
-      "champion": "riven",
       "augment": "Empyrean Promise",
       "augmentSlug": "empyrean-promise",
       "tier": "C",
@@ -46394,13 +43895,6 @@
     },
     {
       "champion": "rumble",
-      "augment": "Combusting Interest",
-      "augmentSlug": "combusting-interest",
-      "tier": "S",
-      "ref": "mechanical:dot_synergy"
-    },
-    {
-      "champion": "rumble",
       "augment": "Firebrand",
       "augmentSlug": "firebrand",
       "tier": "S",
@@ -46426,13 +43920,6 @@
       "augmentSlug": "mercys-strike",
       "tier": "S",
       "ref": "ability-fit:W"
-    },
-    {
-      "champion": "rumble",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "S",
-      "ref": "ability-fit:Q/E/R"
     },
     {
       "champion": "rumble",
@@ -46524,20 +44011,6 @@
       "augmentSlug": "bread-and-jam",
       "tier": "A",
       "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "rumble",
-      "augment": "Crit 'n Cast",
-      "augmentSlug": "crit-n-cast",
-      "tier": "A",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "rumble",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "rumble",
@@ -46664,13 +44137,6 @@
       "augmentSlug": "twin-fire",
       "tier": "A",
       "ref": "mechanical:on_cast"
-    },
-    {
-      "champion": "rumble",
-      "augment": "Ult Bot",
-      "augmentSlug": "ult-bot",
-      "tier": "A",
-      "ref": "mechanical:ability_haste"
     },
     {
       "champion": "rumble",
@@ -46807,13 +44273,6 @@
     },
     {
       "champion": "rumble",
-      "augment": "Dimension Shift",
-      "augmentSlug": "dimension-shift",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "rumble",
       "augment": "Don't Change the Channel",
       "augmentSlug": "dont-change-the-channel",
       "tier": "C",
@@ -46821,22 +44280,8 @@
     },
     {
       "champion": "rumble",
-      "augment": "DropBear",
-      "augmentSlug": "dropbear",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "rumble",
       "augment": "escAPADe",
       "augmentSlug": "escapade",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "rumble",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -46996,13 +44441,6 @@
     },
     {
       "champion": "ryze",
-      "augment": "Crit 'n Cast",
-      "augmentSlug": "crit-n-cast",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "ryze",
       "augment": "Eureka",
       "augmentSlug": "eureka",
       "tier": "S",
@@ -47049,13 +44487,6 @@
       "augmentSlug": "mad-scientist",
       "tier": "S",
       "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "ryze",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "S",
-      "ref": "ability-fit:Q"
     },
     {
       "champion": "ryze",
@@ -47150,13 +44581,6 @@
     },
     {
       "champion": "ryze",
-      "augment": "Ult Bot",
-      "augmentSlug": "ult-bot",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "ryze",
       "augment": "Ultimate Awakening",
       "augmentSlug": "ultimate-awakening",
       "tier": "S",
@@ -47175,13 +44599,6 @@
       "augmentSlug": "with-haste",
       "tier": "S",
       "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "ryze",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "ryze",
@@ -47318,13 +44735,6 @@
     },
     {
       "champion": "ryze",
-      "augment": "Dimension Shift",
-      "augmentSlug": "dimension-shift",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "ryze",
       "augment": "Double Strike",
       "augmentSlug": "double-strike",
       "tier": "C",
@@ -47334,13 +44744,6 @@
       "champion": "ryze",
       "augment": "Draw Your Sword",
       "augmentSlug": "draw-your-sword",
-      "tier": "C",
-      "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "ryze",
-      "augment": "DropBear",
-      "augmentSlug": "dropbear",
       "tier": "C",
       "ref": "mechanical:attack_speed"
     },
@@ -47570,13 +44973,6 @@
     },
     {
       "champion": "samira",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
-    },
-    {
-      "champion": "samira",
       "augment": "Dual Wield",
       "augmentSlug": "dual-wield",
       "tier": "A",
@@ -47733,13 +45129,6 @@
       "champion": "samira",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
-      "tier": "B",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "samira",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
       "tier": "B",
       "ref": "mechanical:on_hit"
     },
@@ -47969,13 +45358,6 @@
     },
     {
       "champion": "sejuani",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "S",
-      "ref": "ability-fit:W/R"
-    },
-    {
-      "champion": "sejuani",
       "augment": "Phenomenal Evil",
       "augmentSlug": "phenomenal-evil",
       "tier": "S",
@@ -48088,13 +45470,6 @@
     },
     {
       "champion": "sejuani",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
-    },
-    {
-      "champion": "sejuani",
       "augment": "Eureka",
       "augmentSlug": "eureka",
       "tier": "A",
@@ -48153,13 +45528,6 @@
       "champion": "sejuani",
       "augment": "Surge Field",
       "augmentSlug": "surge-field",
-      "tier": "A",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "sejuani",
-      "augment": "Ult Bot",
-      "augmentSlug": "ult-bot",
       "tier": "A",
       "ref": "mechanical:ability_haste"
     },
@@ -48319,29 +45687,8 @@
     },
     {
       "champion": "sejuani",
-      "augment": "Dimension Shift",
-      "augmentSlug": "dimension-shift",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "sejuani",
-      "augment": "DropBear",
-      "augmentSlug": "dropbear",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "sejuani",
       "augment": "escAPADe",
       "augmentSlug": "escapade",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "sejuani",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -48522,13 +45869,6 @@
     },
     {
       "champion": "senna",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
-    },
-    {
-      "champion": "senna",
       "augment": "Dual Wield",
       "augmentSlug": "dual-wield",
       "tier": "A",
@@ -48678,13 +46018,6 @@
       "champion": "senna",
       "augment": "Endless Decimation",
       "augmentSlug": "endless-decimation",
-      "tier": "B",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "senna",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
       "tier": "B",
       "ref": "mechanical:on_hit"
     },
@@ -48862,13 +46195,6 @@
       "augmentSlug": "mercys-strike",
       "tier": "S",
       "ref": "ability-fit:W"
-    },
-    {
-      "champion": "seraphine",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "S",
-      "ref": "ability-fit:E"
     },
     {
       "champion": "seraphine",
@@ -49194,13 +46520,6 @@
     },
     {
       "champion": "sett",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
-    },
-    {
-      "champion": "sett",
       "augment": "Dual Wield",
       "augmentSlug": "dual-wield",
       "tier": "A",
@@ -49224,13 +46543,6 @@
       "champion": "sett",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "sett",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
       "tier": "A",
       "ref": "mechanical:on_hit"
     },
@@ -49474,13 +46786,6 @@
     },
     {
       "champion": "sett",
-      "augment": "Dimension Shift",
-      "augmentSlug": "dimension-shift",
-      "tier": "C",
-      "ref": "mechanical:ap_scaling"
-    },
-    {
-      "champion": "sett",
       "augment": "Don't Change the Channel",
       "augmentSlug": "dont-change-the-channel",
       "tier": "C",
@@ -49593,13 +46898,6 @@
     },
     {
       "champion": "shaco",
-      "augment": "Combusting Interest",
-      "augmentSlug": "combusting-interest",
-      "tier": "S",
-      "ref": "mechanical:dot_synergy"
-    },
-    {
-      "champion": "shaco",
       "augment": "Critical Rhythm",
       "augmentSlug": "critical-rhythm",
       "tier": "S",
@@ -49644,13 +46942,6 @@
       "champion": "shaco",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
-      "tier": "S",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "shaco",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
       "tier": "S",
       "ref": "mechanical:on_hit"
     },
@@ -49821,13 +47112,6 @@
       "augmentSlug": "cruelty",
       "tier": "A",
       "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "shaco",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "shaco",
@@ -49989,13 +47273,6 @@
       "augmentSlug": "dashing",
       "tier": "A",
       "ref": "mechanical:dash_synergy"
-    },
-    {
-      "champion": "shen",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "shen",
@@ -50223,13 +47500,6 @@
     },
     {
       "champion": "shen",
-      "augment": "Dimension Shift",
-      "augmentSlug": "dimension-shift",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "shen",
       "augment": "Don't Change the Channel",
       "augmentSlug": "dont-change-the-channel",
       "tier": "C",
@@ -50241,13 +47511,6 @@
       "augmentSlug": "double-strike",
       "tier": "C",
       "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "shen",
-      "augment": "DropBear",
-      "augmentSlug": "dropbear",
-      "tier": "C",
-      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "shen",
@@ -50503,13 +47766,6 @@
     },
     {
       "champion": "shyvana",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "S",
-      "ref": "ability-fit:E"
-    },
-    {
-      "champion": "shyvana",
       "augment": "Ravenous Bind",
       "augmentSlug": "ravenous-bind",
       "tier": "S",
@@ -50535,13 +47791,6 @@
       "augmentSlug": "tripleshot",
       "tier": "S",
       "ref": "ability-fit:E"
-    },
-    {
-      "champion": "shyvana",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "shyvana",
@@ -50706,13 +47955,6 @@
     },
     {
       "champion": "shyvana",
-      "augment": "Dimension Shift",
-      "augmentSlug": "dimension-shift",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "shyvana",
       "augment": "Don't Change the Channel",
       "augmentSlug": "dont-change-the-channel",
       "tier": "C",
@@ -50720,22 +47962,8 @@
     },
     {
       "champion": "shyvana",
-      "augment": "DropBear",
-      "augmentSlug": "dropbear",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "shyvana",
       "augment": "escAPADe",
       "augmentSlug": "escapade",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "shyvana",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -50885,13 +48113,6 @@
       "augmentSlug": "chain-reaction",
       "tier": "S",
       "ref": "ability-fit:E"
-    },
-    {
-      "champion": "singed",
-      "augment": "Combusting Interest",
-      "augmentSlug": "combusting-interest",
-      "tier": "S",
-      "ref": "mechanical:dot_synergy"
     },
     {
       "champion": "singed",
@@ -51091,13 +48312,6 @@
     },
     {
       "champion": "sion",
-      "augment": "Mercy's Strike",
-      "augmentSlug": "mercys-strike",
-      "tier": "S",
-      "ref": "ability-fit:W"
-    },
-    {
-      "champion": "sion",
       "augment": "Ravenous Bind",
       "augmentSlug": "ravenous-bind",
       "tier": "S",
@@ -51119,38 +48333,10 @@
     },
     {
       "champion": "sion",
-      "augment": "Critical Rhythm",
-      "augmentSlug": "critical-rhythm",
-      "tier": "A",
-      "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "sion",
       "augment": "Cruelty",
       "augmentSlug": "cruelty",
       "tier": "A",
       "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "sion",
-      "augment": "Deft",
-      "augmentSlug": "deft",
-      "tier": "A",
-      "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "sion",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
-    },
-    {
-      "champion": "sion",
-      "augment": "Dual Wield",
-      "augmentSlug": "dual-wield",
-      "tier": "A",
-      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "sion",
@@ -51161,31 +48347,10 @@
     },
     {
       "champion": "sion",
-      "augment": "Get Excited!",
-      "augmentSlug": "get-excited",
-      "tier": "A",
-      "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "sion",
       "augment": "Guilty Pleasure",
       "augmentSlug": "guilty-pleasure",
       "tier": "A",
       "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "sion",
-      "augment": "Lil' Extra Help",
-      "augmentSlug": "lil-extra-help",
-      "tier": "A",
-      "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "sion",
-      "augment": "Master of Duality",
-      "augmentSlug": "master-of-duality",
-      "tier": "A",
-      "ref": "mechanical:on_cast"
     },
     {
       "champion": "sion",
@@ -51203,36 +48368,8 @@
     },
     {
       "champion": "sion",
-      "augment": "Symphony of War",
-      "augmentSlug": "symphony-of-war",
-      "tier": "A",
-      "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "sion",
       "augment": "Tank It Or Leave It",
       "augmentSlug": "tank-it-or-leave-it",
-      "tier": "A",
-      "ref": "mechanical:on_cast"
-    },
-    {
-      "champion": "sion",
-      "augment": "Tap Dancer",
-      "augmentSlug": "tap-dancer",
-      "tier": "A",
-      "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "sion",
-      "augment": "Tooth Fairy",
-      "augmentSlug": "tooth-fairy",
-      "tier": "A",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "sion",
-      "augment": "Twin Fire",
-      "augmentSlug": "twin-fire",
       "tier": "A",
       "ref": "mechanical:on_cast"
     },
@@ -51252,38 +48389,10 @@
     },
     {
       "champion": "sion",
-      "augment": "Zealot",
-      "augmentSlug": "zealot",
-      "tier": "A",
-      "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "sion",
       "augment": "Adaptive Ward",
       "augmentSlug": "adaptive-ward",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
-    },
-    {
-      "champion": "sion",
-      "augment": "Blade Waltz",
-      "augmentSlug": "blade-waltz",
-      "tier": "B",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "sion",
-      "augment": "BONK!",
-      "augmentSlug": "bonk",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
-    },
-    {
-      "champion": "sion",
-      "augment": "Clown College",
-      "augmentSlug": "clown-college",
-      "tier": "B",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "sion",
@@ -51294,22 +48403,8 @@
     },
     {
       "champion": "sion",
-      "augment": "Double Tap",
-      "augmentSlug": "double-tap",
-      "tier": "B",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "sion",
       "augment": "Endless Decimation",
       "augmentSlug": "endless-decimation",
-      "tier": "B",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "sion",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
       "tier": "B",
       "ref": "mechanical:on_hit"
     },
@@ -51329,38 +48424,10 @@
     },
     {
       "champion": "sion",
-      "augment": "Heavy Hitter",
-      "augmentSlug": "heavy-hitter",
-      "tier": "B",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "sion",
       "augment": "Hellbent",
       "augmentSlug": "hellbent",
       "tier": "B",
       "ref": "mechanical:lifesteal"
-    },
-    {
-      "champion": "sion",
-      "augment": "Juiced",
-      "augmentSlug": "juiced",
-      "tier": "B",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "sion",
-      "augment": "Light 'Em Up!",
-      "augmentSlug": "light-em-up",
-      "tier": "B",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "sion",
-      "augment": "Marksmage",
-      "augmentSlug": "marksmage",
-      "tier": "B",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "sion",
@@ -51371,24 +48438,10 @@
     },
     {
       "champion": "sion",
-      "augment": "Mystic Punch",
-      "augmentSlug": "mystic-punch",
-      "tier": "B",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "sion",
       "augment": "Ominous Pact",
       "augmentSlug": "ominous-pact",
       "tier": "B",
       "ref": "mechanical:lifesteal"
-    },
-    {
-      "champion": "sion",
-      "augment": "Pin Cushion",
-      "augmentSlug": "pin-cushion",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
     },
     {
       "champion": "sion",
@@ -51424,20 +48477,6 @@
       "augmentSlug": "terror",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
-    },
-    {
-      "champion": "sion",
-      "augment": "Triggered Inferno",
-      "augmentSlug": "triggered-inferno",
-      "tier": "B",
-      "ref": "mechanical:lifesteal"
-    },
-    {
-      "champion": "sion",
-      "augment": "Typhoon",
-      "augmentSlug": "typhoon",
-      "tier": "B",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "sion",
@@ -51497,13 +48536,6 @@
     },
     {
       "champion": "sivir",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
-    },
-    {
-      "champion": "sivir",
       "augment": "Dual Wield",
       "augmentSlug": "dual-wield",
       "tier": "A",
@@ -51527,13 +48559,6 @@
       "champion": "sivir",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "sivir",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
       "tier": "A",
       "ref": "mechanical:on_hit"
     },
@@ -51770,13 +48795,6 @@
     },
     {
       "champion": "skarner",
-      "augment": "Combusting Interest",
-      "augmentSlug": "combusting-interest",
-      "tier": "A",
-      "ref": "mechanical:dot_synergy"
-    },
-    {
-      "champion": "skarner",
       "augment": "Critical Rhythm",
       "augmentSlug": "critical-rhythm",
       "tier": "A",
@@ -51788,13 +48806,6 @@
       "augmentSlug": "deft",
       "tier": "A",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "skarner",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "skarner",
@@ -51961,13 +48972,6 @@
       "champion": "skarner",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
-      "tier": "B",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "skarner",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
       "tier": "B",
       "ref": "mechanical:on_hit"
     },
@@ -52176,13 +49180,6 @@
     },
     {
       "champion": "smolder",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "S",
-      "ref": "ability-fit:Q/W/E"
-    },
-    {
-      "champion": "smolder",
       "augment": "Spell Split",
       "augmentSlug": "spell-split",
       "tier": "S",
@@ -52211,13 +49208,6 @@
     },
     {
       "champion": "smolder",
-      "augment": "Combusting Interest",
-      "augmentSlug": "combusting-interest",
-      "tier": "A",
-      "ref": "mechanical:dot_synergy"
-    },
-    {
-      "champion": "smolder",
       "augment": "Critical Rhythm",
       "augmentSlug": "critical-rhythm",
       "tier": "A",
@@ -52236,20 +49226,6 @@
       "augmentSlug": "draw-your-sword",
       "tier": "A",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "smolder",
-      "augment": "DropBear",
-      "augmentSlug": "dropbear",
-      "tier": "A",
-      "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "smolder",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "smolder",
@@ -52477,13 +49453,6 @@
     },
     {
       "champion": "smolder",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
-      "tier": "B",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "smolder",
       "augment": "Final Form",
       "augmentSlug": "final-form",
       "tier": "B",
@@ -52722,13 +49691,6 @@
     },
     {
       "champion": "sona",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "A",
-      "ref": "ability-fit:R"
-    },
-    {
-      "champion": "sona",
       "augment": "Ominous Pact",
       "augmentSlug": "ominous-pact",
       "tier": "A",
@@ -52974,13 +49936,6 @@
     },
     {
       "champion": "soraka",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
-    },
-    {
-      "champion": "soraka",
       "augment": "Empowered By The Faithful",
       "augmentSlug": "empowered-by-the-faithful",
       "tier": "A",
@@ -53163,13 +50118,6 @@
     },
     {
       "champion": "soraka",
-      "augment": "Dimension Shift",
-      "augmentSlug": "dimension-shift",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "soraka",
       "augment": "Don't Change the Channel",
       "augmentSlug": "dont-change-the-channel",
       "tier": "C",
@@ -53181,13 +50129,6 @@
       "augmentSlug": "double-strike",
       "tier": "C",
       "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "soraka",
-      "augment": "DropBear",
-      "augmentSlug": "dropbear",
-      "tier": "C",
-      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "soraka",
@@ -53380,13 +50321,6 @@
     },
     {
       "champion": "swain",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "S",
-      "ref": "ability-fit:Q/E"
-    },
-    {
-      "champion": "swain",
       "augment": "Spell Split",
       "augmentSlug": "spell-split",
       "tier": "S",
@@ -53412,13 +50346,6 @@
       "augmentSlug": "double-defense",
       "tier": "A",
       "ref": "ability-fit:R"
-    },
-    {
-      "champion": "swain",
-      "augment": "Combusting Interest",
-      "augmentSlug": "combusting-interest",
-      "tier": "A",
-      "ref": "mechanical:dot_synergy"
     },
     {
       "champion": "swain",
@@ -53688,13 +50615,6 @@
     },
     {
       "champion": "sylas",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "S",
-      "ref": "ability-fit:Q/E/R"
-    },
-    {
-      "champion": "sylas",
       "augment": "Ravenous Bind",
       "augmentSlug": "ravenous-bind",
       "tier": "S",
@@ -53741,13 +50661,6 @@
       "augmentSlug": "dashing",
       "tier": "A",
       "ref": "mechanical:dash_synergy"
-    },
-    {
-      "champion": "sylas",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "sylas",
@@ -54080,13 +50993,6 @@
     },
     {
       "champion": "sylas",
-      "augment": "Dimension Shift",
-      "augmentSlug": "dimension-shift",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "sylas",
       "augment": "Don't Change the Channel",
       "augmentSlug": "dont-change-the-channel",
       "tier": "C",
@@ -54094,22 +51000,8 @@
     },
     {
       "champion": "sylas",
-      "augment": "DropBear",
-      "augmentSlug": "dropbear",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "sylas",
       "augment": "escAPADe",
       "augmentSlug": "escapade",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "sylas",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -54234,13 +51126,6 @@
     },
     {
       "champion": "syndra",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "S",
-      "ref": "ability-fit:E"
-    },
-    {
-      "champion": "syndra",
       "augment": "Spell Split",
       "augmentSlug": "spell-split",
       "tier": "S",
@@ -54252,13 +51137,6 @@
       "augmentSlug": "tripleshot",
       "tier": "S",
       "ref": "ability-fit:E"
-    },
-    {
-      "champion": "syndra",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "syndra",
@@ -54451,24 +51329,10 @@
     },
     {
       "champion": "syndra",
-      "augment": "Dimension Shift",
-      "augmentSlug": "dimension-shift",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "syndra",
       "augment": "Double Strike",
       "augmentSlug": "double-strike",
       "tier": "C",
       "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "syndra",
-      "augment": "DropBear",
-      "augmentSlug": "dropbear",
-      "tier": "C",
-      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "syndra",
@@ -54710,13 +51574,6 @@
     },
     {
       "champion": "tahmkench",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "S",
-      "ref": "ability-fit:Q/W"
-    },
-    {
-      "champion": "tahmkench",
       "augment": "Phenomenal Evil",
       "augmentSlug": "phenomenal-evil",
       "tier": "S",
@@ -54805,13 +51662,6 @@
       "augmentSlug": "upgrade-ravenous-hydra",
       "tier": "S",
       "ref": "mechanical:on_cast"
-    },
-    {
-      "champion": "tahmkench",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "tahmkench",
@@ -54927,13 +51777,6 @@
     },
     {
       "champion": "tahmkench",
-      "augment": "Dimension Shift",
-      "augmentSlug": "dimension-shift",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "tahmkench",
       "augment": "Don't Change the Channel",
       "augmentSlug": "dont-change-the-channel",
       "tier": "C",
@@ -54945,13 +51788,6 @@
       "augmentSlug": "double-strike",
       "tier": "C",
       "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "tahmkench",
-      "augment": "DropBear",
-      "augmentSlug": "dropbear",
-      "tier": "C",
-      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "tahmkench",
@@ -55186,13 +52022,6 @@
     },
     {
       "champion": "taliyah",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "S",
-      "ref": "ability-fit:Q/R"
-    },
-    {
-      "champion": "taliyah",
       "augment": "Slap Around",
       "augmentSlug": "slap-around",
       "tier": "S",
@@ -55281,6 +52110,13 @@
       "augmentSlug": "holy-snowball",
       "tier": "A",
       "ref": "mechanical:dash_synergy"
+    },
+    {
+      "champion": "taliyah",
+      "augment": "Jeweled Gauntlet",
+      "augmentSlug": "jeweled-gauntlet",
+      "tier": "A",
+      "ref": "mechanical:ability_crit"
     },
     {
       "champion": "taliyah",
@@ -55375,22 +52211,8 @@
     },
     {
       "champion": "taliyah",
-      "augment": "Jeweled Gauntlet",
-      "augmentSlug": "jeweled-gauntlet",
-      "tier": "B",
-      "ref": "mechanical:ability_crit"
-    },
-    {
-      "champion": "taliyah",
       "augment": "Overloaded",
       "augmentSlug": "overloaded",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
-    },
-    {
-      "champion": "taliyah",
-      "augment": "Pin Cushion",
-      "augmentSlug": "pin-cushion",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
     },
@@ -55437,6 +52259,188 @@
       "ref": "ability-fit:Q/W/E/R"
     },
     {
+      "champion": "taliyah",
+      "augment": "Double Strike",
+      "augmentSlug": "double-strike",
+      "tier": "C",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "taliyah",
+      "augment": "Draw Your Sword",
+      "augmentSlug": "draw-your-sword",
+      "tier": "C",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "taliyah",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "C",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "taliyah",
+      "augment": "escAPADe",
+      "augmentSlug": "escapade",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "taliyah",
+      "augment": "Ethereal Weapon",
+      "augmentSlug": "ethereal-weapon",
+      "tier": "C",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "taliyah",
+      "augment": "Final Form",
+      "augmentSlug": "final-form",
+      "tier": "C",
+      "ref": "mechanical:lifesteal"
+    },
+    {
+      "champion": "taliyah",
+      "augment": "From Beginning To End",
+      "augmentSlug": "from-beginning-to-end",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "taliyah",
+      "augment": "Get Excited!",
+      "augmentSlug": "get-excited",
+      "tier": "C",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "taliyah",
+      "augment": "Goldrend",
+      "augmentSlug": "goldrend",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "taliyah",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "C",
+      "ref": "mechanical:lifesteal"
+    },
+    {
+      "champion": "taliyah",
+      "augment": "Infernal Conduit",
+      "augmentSlug": "infernal-conduit",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "taliyah",
+      "augment": "Marksmage",
+      "augmentSlug": "marksmage",
+      "tier": "C",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "taliyah",
+      "augment": "Ok Boomerang",
+      "augmentSlug": "ok-boomerang",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "taliyah",
+      "augment": "Ominous Pact",
+      "augmentSlug": "ominous-pact",
+      "tier": "C",
+      "ref": "mechanical:lifesteal"
+    },
+    {
+      "champion": "taliyah",
+      "augment": "Pin Cushion",
+      "augmentSlug": "pin-cushion",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "taliyah",
+      "augment": "Porcupine",
+      "augmentSlug": "porcupine",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "taliyah",
+      "augment": "Purist - Caster",
+      "augmentSlug": "purist-caster",
+      "tier": "C",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "taliyah",
+      "augment": "Reload",
+      "augmentSlug": "reload",
+      "tier": "C",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "taliyah",
+      "augment": "Shark Tempest",
+      "augmentSlug": "shark-tempest",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "taliyah",
+      "augment": "Triggered Inferno",
+      "augmentSlug": "triggered-inferno",
+      "tier": "C",
+      "ref": "mechanical:lifesteal"
+    },
+    {
+      "champion": "taliyah",
+      "augment": "Twin Fire",
+      "augmentSlug": "twin-fire",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "taliyah",
+      "augment": "Upgrade Death's Dance",
+      "augmentSlug": "upgrade-deaths-dance",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "taliyah",
+      "augment": "Upgrade Ravenous Hydra",
+      "augmentSlug": "upgrade-ravenous-hydra",
+      "tier": "C",
+      "ref": "mechanical:lifesteal"
+    },
+    {
+      "champion": "taliyah",
+      "augment": "Upgrade Sheen",
+      "augmentSlug": "upgrade-sheen",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "taliyah",
+      "augment": "Urf's Champion",
+      "augmentSlug": "quest-urfs-champion",
+      "tier": "C",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "taliyah",
+      "augment": "Zealot",
+      "augmentSlug": "zealot",
+      "tier": "C",
+      "ref": "mechanical:attack_speed"
+    },
+    {
       "champion": "talon",
       "augment": "Jeweled Gauntlet",
       "augmentSlug": "jeweled-gauntlet",
@@ -55473,13 +52477,6 @@
     },
     {
       "champion": "talon",
-      "augment": "Combusting Interest",
-      "augmentSlug": "combusting-interest",
-      "tier": "A",
-      "ref": "mechanical:dot_synergy"
-    },
-    {
-      "champion": "talon",
       "augment": "Critical Rhythm",
       "augmentSlug": "critical-rhythm",
       "tier": "A",
@@ -55498,13 +52495,6 @@
       "augmentSlug": "deft",
       "tier": "A",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "talon",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "talon",
@@ -55720,13 +52710,6 @@
       "champion": "talon",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
-      "tier": "B",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "talon",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
       "tier": "B",
       "ref": "mechanical:on_hit"
     },
@@ -56009,13 +52992,6 @@
       "augmentSlug": "warlock-juicebox",
       "tier": "B",
       "ref": "mechanical:lifesteal"
-    },
-    {
-      "champion": "teemo",
-      "augment": "Combusting Interest",
-      "augmentSlug": "combusting-interest",
-      "tier": "S",
-      "ref": "mechanical:dot_synergy"
     },
     {
       "champion": "teemo",
@@ -56082,13 +53058,6 @@
     },
     {
       "champion": "teemo",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "A",
-      "ref": "ability-fit:R"
-    },
-    {
-      "champion": "teemo",
       "augment": "Phenomenal Evil",
       "augmentSlug": "phenomenal-evil",
       "tier": "A",
@@ -56313,13 +53282,6 @@
     },
     {
       "champion": "thresh",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "S",
-      "ref": "ability-fit:Q"
-    },
-    {
-      "champion": "thresh",
       "augment": "Ravenous Bind",
       "augmentSlug": "ravenous-bind",
       "tier": "S",
@@ -56373,13 +53335,6 @@
       "augmentSlug": "cruelty",
       "tier": "A",
       "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "thresh",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "thresh",
@@ -56614,13 +53569,6 @@
     },
     {
       "champion": "thresh",
-      "augment": "Dimension Shift",
-      "augmentSlug": "dimension-shift",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "thresh",
       "augment": "Don't Change the Channel",
       "augmentSlug": "dont-change-the-channel",
       "tier": "C",
@@ -56637,13 +53585,6 @@
       "champion": "thresh",
       "augment": "Draw Your Sword",
       "augmentSlug": "draw-your-sword",
-      "tier": "C",
-      "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "thresh",
-      "augment": "DropBear",
-      "augmentSlug": "dropbear",
       "tier": "C",
       "ref": "mechanical:attack_speed"
     },
@@ -56852,13 +53793,6 @@
     },
     {
       "champion": "tristana",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
-    },
-    {
-      "champion": "tristana",
       "augment": "Dual Wield",
       "augmentSlug": "dual-wield",
       "tier": "A",
@@ -56987,13 +53921,6 @@
       "champion": "tristana",
       "augment": "Double Tap",
       "augmentSlug": "double-tap",
-      "tier": "B",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "tristana",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
       "tier": "B",
       "ref": "mechanical:on_hit"
     },
@@ -57223,13 +54150,6 @@
     },
     {
       "champion": "trundle",
-      "augment": "Combusting Interest",
-      "augmentSlug": "combusting-interest",
-      "tier": "A",
-      "ref": "mechanical:dot_synergy"
-    },
-    {
-      "champion": "trundle",
       "augment": "Critical Rhythm",
       "augmentSlug": "critical-rhythm",
       "tier": "A",
@@ -57370,13 +54290,6 @@
     },
     {
       "champion": "trundle",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
-      "tier": "B",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "trundle",
       "augment": "Final Form",
       "augmentSlug": "final-form",
       "tier": "B",
@@ -57512,13 +54425,6 @@
       "champion": "trundle",
       "augment": "Cruelty",
       "augmentSlug": "cruelty",
-      "tier": "C",
-      "ref": "mechanical:ap_scaling"
-    },
-    {
-      "champion": "trundle",
-      "augment": "Dimension Shift",
-      "augmentSlug": "dimension-shift",
       "tier": "C",
       "ref": "mechanical:ap_scaling"
     },
@@ -57692,13 +54598,6 @@
     },
     {
       "champion": "tryndamere",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
-    },
-    {
-      "champion": "tryndamere",
       "augment": "Dual Wield",
       "augmentSlug": "dual-wield",
       "tier": "A",
@@ -57827,13 +54726,6 @@
       "champion": "tryndamere",
       "augment": "Endless Decimation",
       "augmentSlug": "endless-decimation",
-      "tier": "B",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "tryndamere",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
       "tier": "B",
       "ref": "mechanical:on_hit"
     },
@@ -57986,13 +54878,6 @@
     },
     {
       "champion": "twistedfate",
-      "augment": "Crit 'n Cast",
-      "augmentSlug": "crit-n-cast",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "twistedfate",
       "augment": "Eureka",
       "augmentSlug": "eureka",
       "tier": "S",
@@ -58032,13 +54917,6 @@
       "augmentSlug": "mad-scientist",
       "tier": "S",
       "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "twistedfate",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "S",
-      "ref": "ability-fit:Q"
     },
     {
       "champion": "twistedfate",
@@ -58112,13 +54990,6 @@
     },
     {
       "champion": "twistedfate",
-      "augment": "Ult Bot",
-      "augmentSlug": "ult-bot",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "twistedfate",
       "augment": "Ultimate Awakening",
       "augmentSlug": "ultimate-awakening",
       "tier": "S",
@@ -58189,20 +55060,6 @@
     },
     {
       "champion": "twistedfate",
-      "augment": "DropBear",
-      "augmentSlug": "dropbear",
-      "tier": "A",
-      "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "twistedfate",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
-    },
-    {
-      "champion": "twistedfate",
       "augment": "Dual Wield",
       "augmentSlug": "dual-wield",
       "tier": "A",
@@ -58219,13 +55076,6 @@
       "champion": "twistedfate",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "twistedfate",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
       "tier": "A",
       "ref": "mechanical:on_hit"
     },
@@ -58567,13 +55417,6 @@
     },
     {
       "champion": "twitch",
-      "augment": "Combusting Interest",
-      "augmentSlug": "combusting-interest",
-      "tier": "A",
-      "ref": "mechanical:dot_synergy"
-    },
-    {
-      "champion": "twitch",
       "augment": "Critical Rhythm",
       "augmentSlug": "critical-rhythm",
       "tier": "A",
@@ -58625,13 +55468,6 @@
       "champion": "twitch",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "twitch",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
       "tier": "A",
       "ref": "mechanical:on_hit"
     },
@@ -59239,13 +56075,6 @@
     },
     {
       "champion": "urgot",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
-      "tier": "S",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "urgot",
       "augment": "Get Excited!",
       "augmentSlug": "get-excited",
       "tier": "S",
@@ -59390,13 +56219,6 @@
       "augmentSlug": "cruelty",
       "tier": "A",
       "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "urgot",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "urgot",
@@ -59568,13 +56390,6 @@
     },
     {
       "champion": "urgot",
-      "augment": "Dimension Shift",
-      "augmentSlug": "dimension-shift",
-      "tier": "C",
-      "ref": "mechanical:ap_scaling"
-    },
-    {
-      "champion": "urgot",
       "augment": "Don't Change the Channel",
       "augmentSlug": "dont-change-the-channel",
       "tier": "C",
@@ -59715,13 +56530,6 @@
     },
     {
       "champion": "varus",
-      "augment": "DropBear",
-      "augmentSlug": "dropbear",
-      "tier": "S",
-      "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "varus",
       "augment": "Dual Wield",
       "augmentSlug": "dual-wield",
       "tier": "S",
@@ -59738,13 +56546,6 @@
       "champion": "varus",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
-      "tier": "S",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "varus",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
       "tier": "S",
       "ref": "mechanical:on_hit"
     },
@@ -59768,6 +56569,13 @@
       "augmentSlug": "heavy-hitter",
       "tier": "S",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "varus",
+      "augment": "Jeweled Gauntlet",
+      "augmentSlug": "jeweled-gauntlet",
+      "tier": "S",
+      "ref": "mechanical:ability_crit"
     },
     {
       "champion": "varus",
@@ -59810,13 +56618,6 @@
       "augmentSlug": "mercys-strike",
       "tier": "S",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "varus",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "S",
-      "ref": "ability-fit:Q/W/R"
     },
     {
       "champion": "varus",
@@ -59918,13 +56719,6 @@
     },
     {
       "champion": "varus",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
-    },
-    {
-      "champion": "varus",
       "augment": "Empowered By The Faithful",
       "augmentSlug": "empowered-by-the-faithful",
       "tier": "A",
@@ -59981,13 +56775,6 @@
     },
     {
       "champion": "varus",
-      "augment": "Tank It Or Leave It",
-      "augmentSlug": "tank-it-or-leave-it",
-      "tier": "A",
-      "ref": "mechanical:on_cast"
-    },
-    {
-      "champion": "varus",
       "augment": "Triggered Inferno",
       "augmentSlug": "triggered-inferno",
       "tier": "A",
@@ -60019,14 +56806,14 @@
       "augment": "Adaptive Ward",
       "augmentSlug": "adaptive-ward",
       "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
+      "ref": "ability-fit:Q/E/R"
     },
     {
       "champion": "varus",
       "augment": "BONK!",
       "augmentSlug": "bonk",
       "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
+      "ref": "ability-fit:Q/E/R"
     },
     {
       "champion": "varus",
@@ -60047,7 +56834,7 @@
       "augment": "Echo Cast",
       "augmentSlug": "echo-cast",
       "tier": "B",
-      "ref": "ability-fit:W/E/R"
+      "ref": "ability-fit:E/R"
     },
     {
       "champion": "varus",
@@ -60061,7 +56848,7 @@
       "augment": "It's Go Time",
       "augmentSlug": "its-go-time",
       "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
+      "ref": "ability-fit:Q/E/R"
     },
     {
       "champion": "varus",
@@ -60075,28 +56862,28 @@
       "augment": "Overloaded",
       "augmentSlug": "overloaded",
       "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
+      "ref": "ability-fit:Q/E/R"
     },
     {
       "champion": "varus",
       "augment": "Pin Cushion",
       "augmentSlug": "pin-cushion",
       "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
+      "ref": "ability-fit:Q/E/R"
     },
     {
       "champion": "varus",
       "augment": "Pursuit of Haste",
       "augmentSlug": "pursuit-of-haste",
       "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
+      "ref": "ability-fit:Q/E/R"
     },
     {
       "champion": "varus",
       "augment": "Siphon",
       "augmentSlug": "siphon",
       "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
+      "ref": "ability-fit:Q/E/R"
     },
     {
       "champion": "varus",
@@ -60117,21 +56904,21 @@
       "augment": "Stay Resolute",
       "augmentSlug": "stay-resolute",
       "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
+      "ref": "ability-fit:Q/E/R"
     },
     {
       "champion": "varus",
       "augment": "Terrain'd",
       "augmentSlug": "terraind",
       "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
+      "ref": "ability-fit:Q/E/R"
     },
     {
       "champion": "varus",
       "augment": "Terror",
       "augmentSlug": "terror",
       "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
+      "ref": "ability-fit:Q/E/R"
     },
     {
       "champion": "varus",
@@ -60145,7 +56932,7 @@
       "augment": "Trusty Weapon",
       "augmentSlug": "trusty-weapon",
       "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
+      "ref": "ability-fit:Q/E/R"
     },
     {
       "champion": "vayne",
@@ -60212,13 +56999,6 @@
     },
     {
       "champion": "vayne",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
-    },
-    {
-      "champion": "vayne",
       "augment": "Dual Wield",
       "augmentSlug": "dual-wield",
       "tier": "A",
@@ -60256,13 +57036,6 @@
       "champion": "vayne",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "vayne",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
       "tier": "A",
       "ref": "mechanical:on_hit"
     },
@@ -60583,13 +57356,6 @@
     },
     {
       "champion": "veigar",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "S",
-      "ref": "ability-fit:Q"
-    },
-    {
-      "champion": "veigar",
       "augment": "Spell Split",
       "augmentSlug": "spell-split",
       "tier": "S",
@@ -60601,13 +57367,6 @@
       "augmentSlug": "tripleshot",
       "tier": "S",
       "ref": "ability-fit:Q"
-    },
-    {
-      "champion": "veigar",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "veigar",
@@ -60793,24 +57552,10 @@
     },
     {
       "champion": "veigar",
-      "augment": "Dimension Shift",
-      "augmentSlug": "dimension-shift",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "veigar",
       "augment": "Double Strike",
       "augmentSlug": "double-strike",
       "tier": "C",
       "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "veigar",
-      "augment": "DropBear",
-      "augmentSlug": "dropbear",
-      "tier": "C",
-      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "veigar",
@@ -61031,13 +57776,6 @@
     },
     {
       "champion": "velkoz",
-      "augment": "Crit 'n Cast",
-      "augmentSlug": "crit-n-cast",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "velkoz",
       "augment": "Eureka",
       "augmentSlug": "eureka",
       "tier": "S",
@@ -61091,13 +57829,6 @@
       "augmentSlug": "master-of-duality",
       "tier": "S",
       "ref": "mechanical:on_cast"
-    },
-    {
-      "champion": "velkoz",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "S",
-      "ref": "ability-fit:Q/W"
     },
     {
       "champion": "velkoz",
@@ -61192,13 +57923,6 @@
     },
     {
       "champion": "velkoz",
-      "augment": "Ult Bot",
-      "augmentSlug": "ult-bot",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "velkoz",
       "augment": "Ultimate Awakening",
       "augmentSlug": "ultimate-awakening",
       "tier": "S",
@@ -61224,20 +57948,6 @@
       "augmentSlug": "with-haste",
       "tier": "S",
       "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "velkoz",
-      "augment": "Combusting Interest",
-      "augmentSlug": "combusting-interest",
-      "tier": "A",
-      "ref": "mechanical:dot_synergy"
-    },
-    {
-      "champion": "velkoz",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "velkoz",
@@ -61444,20 +58154,6 @@
     },
     {
       "champion": "velkoz",
-      "augment": "Dimension Shift",
-      "augmentSlug": "dimension-shift",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "velkoz",
-      "augment": "DropBear",
-      "augmentSlug": "dropbear",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "velkoz",
       "augment": "escAPADe",
       "augmentSlug": "escapade",
       "tier": "C",
@@ -61584,13 +58280,6 @@
     },
     {
       "champion": "vex",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "S",
-      "ref": "ability-fit:Q/E/R"
-    },
-    {
-      "champion": "vex",
       "augment": "Ravenous Bind",
       "augmentSlug": "ravenous-bind",
       "tier": "S",
@@ -61637,13 +58326,6 @@
       "augmentSlug": "dashing",
       "tier": "A",
       "ref": "mechanical:dash_synergy"
-    },
-    {
-      "champion": "vex",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "vex",
@@ -61836,13 +58518,6 @@
     },
     {
       "champion": "vex",
-      "augment": "Dimension Shift",
-      "augmentSlug": "dimension-shift",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "vex",
       "augment": "Don't Change the Channel",
       "augmentSlug": "dont-change-the-channel",
       "tier": "C",
@@ -61859,13 +58534,6 @@
       "champion": "vex",
       "augment": "Draw Your Sword",
       "augmentSlug": "draw-your-sword",
-      "tier": "C",
-      "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "vex",
-      "augment": "DropBear",
-      "augmentSlug": "dropbear",
       "tier": "C",
       "ref": "mechanical:attack_speed"
     },
@@ -62151,13 +58819,6 @@
     },
     {
       "champion": "vi",
-      "augment": "Ult Bot",
-      "augmentSlug": "ult-bot",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "vi",
       "augment": "Upgrade Ravenous Hydra",
       "augmentSlug": "upgrade-ravenous-hydra",
       "tier": "S",
@@ -62228,13 +58889,6 @@
     },
     {
       "champion": "vi",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
-    },
-    {
-      "champion": "vi",
       "augment": "Dual Wield",
       "augmentSlug": "dual-wield",
       "tier": "A",
@@ -62272,13 +58926,6 @@
       "champion": "vi",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "vi",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
       "tier": "A",
       "ref": "mechanical:on_hit"
     },
@@ -62648,13 +59295,6 @@
     },
     {
       "champion": "viego",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
-    },
-    {
-      "champion": "viego",
       "augment": "Dual Wield",
       "augmentSlug": "dual-wield",
       "tier": "A",
@@ -62678,13 +59318,6 @@
       "champion": "viego",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "viego",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
       "tier": "A",
       "ref": "mechanical:on_hit"
     },
@@ -62865,13 +59498,6 @@
     },
     {
       "champion": "viego",
-      "augment": "Ult Bot",
-      "augmentSlug": "ult-bot",
-      "tier": "A",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "viego",
       "augment": "Upgrade Ravenous Hydra",
       "augmentSlug": "upgrade-ravenous-hydra",
       "tier": "A",
@@ -62998,13 +59624,6 @@
     },
     {
       "champion": "viktor",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "S",
-      "ref": "ability-fit:E"
-    },
-    {
-      "champion": "viktor",
       "augment": "Ravenous Bind",
       "augmentSlug": "ravenous-bind",
       "tier": "S",
@@ -63037,13 +59656,6 @@
       "augmentSlug": "vulnerability",
       "tier": "S",
       "ref": "mechanical:ability_crit"
-    },
-    {
-      "champion": "viktor",
-      "augment": "Combusting Interest",
-      "augmentSlug": "combusting-interest",
-      "tier": "A",
-      "ref": "mechanical:dot_synergy"
     },
     {
       "champion": "viktor",
@@ -63334,13 +59946,6 @@
     },
     {
       "champion": "vladimir",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "S",
-      "ref": "ability-fit:E/R"
-    },
-    {
-      "champion": "vladimir",
       "augment": "Ravenous Bind",
       "augmentSlug": "ravenous-bind",
       "tier": "S",
@@ -63366,13 +59971,6 @@
       "augmentSlug": "tripleshot",
       "tier": "S",
       "ref": "ability-fit:E/R"
-    },
-    {
-      "champion": "vladimir",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "vladimir",
@@ -63579,13 +60177,6 @@
     },
     {
       "champion": "vladimir",
-      "augment": "Dimension Shift",
-      "augmentSlug": "dimension-shift",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "vladimir",
       "augment": "Don't Change the Channel",
       "augmentSlug": "dont-change-the-channel",
       "tier": "C",
@@ -63593,22 +60184,8 @@
     },
     {
       "champion": "vladimir",
-      "augment": "DropBear",
-      "augmentSlug": "dropbear",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "vladimir",
       "augment": "escAPADe",
       "augmentSlug": "escapade",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "vladimir",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -63789,13 +60366,6 @@
     },
     {
       "champion": "volibear",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
-    },
-    {
-      "champion": "volibear",
       "augment": "Dual Wield",
       "augmentSlug": "dual-wield",
       "tier": "A",
@@ -63819,13 +60389,6 @@
       "champion": "volibear",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "volibear",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
       "tier": "A",
       "ref": "mechanical:on_hit"
     },
@@ -64202,13 +60765,6 @@
     },
     {
       "champion": "warwick",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
-    },
-    {
-      "champion": "warwick",
       "augment": "Dual Wield",
       "augmentSlug": "dual-wield",
       "tier": "A",
@@ -64232,13 +60788,6 @@
       "champion": "warwick",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "warwick",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
       "tier": "A",
       "ref": "mechanical:on_hit"
     },
@@ -64573,13 +61122,6 @@
     },
     {
       "champion": "xayah",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
-    },
-    {
-      "champion": "xayah",
       "augment": "Dual Wield",
       "augmentSlug": "dual-wield",
       "tier": "A",
@@ -64596,13 +61138,6 @@
       "champion": "xayah",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "xayah",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
       "tier": "A",
       "ref": "mechanical:on_hit"
     },
@@ -64832,13 +61367,6 @@
     },
     {
       "champion": "xerath",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "S",
-      "ref": "ability-fit:Q/E"
-    },
-    {
-      "champion": "xerath",
       "augment": "Spell Split",
       "augmentSlug": "spell-split",
       "tier": "S",
@@ -64850,13 +61378,6 @@
       "augmentSlug": "tripleshot",
       "tier": "S",
       "ref": "ability-fit:Q/E"
-    },
-    {
-      "champion": "xerath",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "xerath",
@@ -65077,20 +61598,6 @@
     },
     {
       "champion": "xerath",
-      "augment": "Dimension Shift",
-      "augmentSlug": "dimension-shift",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "xerath",
-      "augment": "DropBear",
-      "augmentSlug": "dropbear",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "xerath",
       "augment": "escAPADe",
       "augmentSlug": "escapade",
       "tier": "C",
@@ -65245,13 +61752,6 @@
     },
     {
       "champion": "xinzhao",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "S",
-      "ref": "ability-fit:W"
-    },
-    {
-      "champion": "xinzhao",
       "augment": "Ravenous Bind",
       "augmentSlug": "ravenous-bind",
       "tier": "S",
@@ -65340,20 +61840,6 @@
       "augmentSlug": "deft",
       "tier": "A",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "xinzhao",
-      "augment": "DropBear",
-      "augmentSlug": "dropbear",
-      "tier": "A",
-      "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "xinzhao",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "xinzhao",
@@ -65539,13 +62025,6 @@
     },
     {
       "champion": "xinzhao",
-      "augment": "Ult Bot",
-      "augmentSlug": "ult-bot",
-      "tier": "A",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "xinzhao",
       "augment": "Ultimate Awakening",
       "augmentSlug": "ultimate-awakening",
       "tier": "A",
@@ -65639,13 +62118,6 @@
       "champion": "xinzhao",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
-      "tier": "B",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "xinzhao",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
       "tier": "B",
       "ref": "mechanical:on_hit"
     },
@@ -65931,13 +62403,6 @@
     },
     {
       "champion": "yasuo",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
-    },
-    {
-      "champion": "yasuo",
       "augment": "Dual Wield",
       "augmentSlug": "dual-wield",
       "tier": "A",
@@ -65975,13 +62440,6 @@
       "champion": "yasuo",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "yasuo",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
       "tier": "A",
       "ref": "mechanical:on_hit"
     },
@@ -66379,13 +62837,6 @@
     },
     {
       "champion": "yone",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
-    },
-    {
-      "champion": "yone",
       "augment": "Dual Wield",
       "augmentSlug": "dual-wield",
       "tier": "A",
@@ -66423,13 +62874,6 @@
       "champion": "yone",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "yone",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
       "tier": "A",
       "ref": "mechanical:on_hit"
     },
@@ -66780,13 +63224,6 @@
       "champion": "yorick",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "yorick",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
       "tier": "A",
       "ref": "mechanical:on_hit"
     },
@@ -67044,20 +63481,6 @@
     },
     {
       "champion": "yunara",
-      "augment": "Combusting Interest",
-      "augmentSlug": "combusting-interest",
-      "tier": "A",
-      "ref": "mechanical:dot_synergy"
-    },
-    {
-      "champion": "yunara",
-      "augment": "Crit 'n Cast",
-      "augmentSlug": "crit-n-cast",
-      "tier": "A",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "yunara",
       "augment": "Critical Rhythm",
       "augmentSlug": "critical-rhythm",
       "tier": "A",
@@ -67100,13 +63523,6 @@
     },
     {
       "champion": "yunara",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
-    },
-    {
-      "champion": "yunara",
       "augment": "Dual Wield",
       "augmentSlug": "dual-wield",
       "tier": "A",
@@ -67137,13 +63553,6 @@
       "champion": "yunara",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "yunara",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
       "tier": "A",
       "ref": "mechanical:on_hit"
     },
@@ -67373,13 +63782,6 @@
     },
     {
       "champion": "yunara",
-      "augment": "Ult Bot",
-      "augmentSlug": "ult-bot",
-      "tier": "A",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "yunara",
       "augment": "Upgrade Ravenous Hydra",
       "augmentSlug": "upgrade-ravenous-hydra",
       "tier": "A",
@@ -67506,13 +63908,6 @@
     },
     {
       "champion": "yuumi",
-      "augment": "Combusting Interest",
-      "augmentSlug": "combusting-interest",
-      "tier": "S",
-      "ref": "mechanical:dot_synergy"
-    },
-    {
-      "champion": "yuumi",
       "augment": "Dashing",
       "augmentSlug": "dashing",
       "tier": "S",
@@ -67566,13 +63961,6 @@
       "augmentSlug": "mercys-strike",
       "tier": "S",
       "ref": "ability-fit:W/E/R"
-    },
-    {
-      "champion": "yuumi",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "S",
-      "ref": "ability-fit:Q"
     },
     {
       "champion": "yuumi",
@@ -67657,13 +64045,6 @@
       "augmentSlug": "tripleshot",
       "tier": "S",
       "ref": "ability-fit:Q"
-    },
-    {
-      "champion": "yuumi",
-      "augment": "Ult Bot",
-      "augmentSlug": "ult-bot",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
     },
     {
       "champion": "yuumi",
@@ -68017,13 +64398,6 @@
     },
     {
       "champion": "zaahen",
-      "augment": "Combusting Interest",
-      "augmentSlug": "combusting-interest",
-      "tier": "A",
-      "ref": "mechanical:dot_synergy"
-    },
-    {
-      "champion": "zaahen",
       "augment": "Critical Rhythm",
       "augmentSlug": "critical-rhythm",
       "tier": "A",
@@ -68056,13 +64430,6 @@
       "augmentSlug": "double-tap",
       "tier": "A",
       "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "zaahen",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "zaahen",
@@ -68103,13 +64470,6 @@
       "champion": "zaahen",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "zaahen",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
       "tier": "A",
       "ref": "mechanical:on_hit"
     },
@@ -68425,13 +64785,6 @@
       "champion": "zaahen",
       "augment": "Cruelty",
       "augmentSlug": "cruelty",
-      "tier": "C",
-      "ref": "mechanical:ap_scaling"
-    },
-    {
-      "champion": "zaahen",
-      "augment": "Dimension Shift",
-      "augmentSlug": "dimension-shift",
       "tier": "C",
       "ref": "mechanical:ap_scaling"
     },
@@ -68570,13 +64923,6 @@
     },
     {
       "champion": "zac",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
-    },
-    {
-      "champion": "zac",
       "augment": "Empowered By The Faithful",
       "augmentSlug": "empowered-by-the-faithful",
       "tier": "A",
@@ -68651,13 +64997,6 @@
       "augmentSlug": "clown-college",
       "tier": "C",
       "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "zac",
-      "augment": "Dimension Shift",
-      "augmentSlug": "dimension-shift",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
     },
     {
       "champion": "zac",
@@ -68934,13 +65273,6 @@
     },
     {
       "champion": "zed",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
-    },
-    {
-      "champion": "zed",
       "augment": "Dual Wield",
       "augmentSlug": "dual-wield",
       "tier": "A",
@@ -68971,13 +65303,6 @@
       "champion": "zed",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "zed",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
       "tier": "A",
       "ref": "mechanical:on_hit"
     },
@@ -69263,13 +65588,6 @@
     },
     {
       "champion": "zeri",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
-    },
-    {
-      "champion": "zeri",
       "augment": "Dual Wield",
       "augmentSlug": "dual-wield",
       "tier": "A",
@@ -69300,13 +65618,6 @@
       "champion": "zeri",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "zeri",
-      "augment": "Fan The Hammer",
-      "augmentSlug": "fan-the-hammer",
       "tier": "A",
       "ref": "mechanical:on_hit"
     },
@@ -69571,13 +65882,6 @@
     },
     {
       "champion": "ziggs",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "S",
-      "ref": "ability-fit:Q"
-    },
-    {
-      "champion": "ziggs",
       "augment": "Spell Split",
       "augmentSlug": "spell-split",
       "tier": "S",
@@ -69589,13 +65893,6 @@
       "augmentSlug": "tripleshot",
       "tier": "S",
       "ref": "ability-fit:Q"
-    },
-    {
-      "champion": "ziggs",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "ziggs",
@@ -69830,22 +66127,8 @@
     },
     {
       "champion": "ziggs",
-      "augment": "Dimension Shift",
-      "augmentSlug": "dimension-shift",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "ziggs",
       "augment": "Draw Your Sword",
       "augmentSlug": "draw-your-sword",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "ziggs",
-      "augment": "DropBear",
-      "augmentSlug": "dropbear",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -69981,13 +66264,6 @@
       "augmentSlug": "double-defense",
       "tier": "A",
       "ref": "ability-fit:R"
-    },
-    {
-      "champion": "zilean",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "zilean",
@@ -70208,13 +66484,6 @@
     },
     {
       "champion": "zilean",
-      "augment": "Dimension Shift",
-      "augmentSlug": "dimension-shift",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "zilean",
       "augment": "Double Strike",
       "augmentSlug": "double-strike",
       "tier": "C",
@@ -70224,13 +66493,6 @@
       "champion": "zilean",
       "augment": "Draw Your Sword",
       "augmentSlug": "draw-your-sword",
-      "tier": "C",
-      "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "zilean",
-      "augment": "DropBear",
-      "augmentSlug": "dropbear",
       "tier": "C",
       "ref": "mechanical:attack_speed"
     },
@@ -70432,13 +66694,6 @@
     },
     {
       "champion": "zoe",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "S",
-      "ref": "ability-fit:Q/W/E"
-    },
-    {
-      "champion": "zoe",
       "augment": "Spell Split",
       "augmentSlug": "spell-split",
       "tier": "S",
@@ -70471,13 +66726,6 @@
       "augmentSlug": "dashing",
       "tier": "A",
       "ref": "mechanical:dash_synergy"
-    },
-    {
-      "champion": "zoe",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "zoe",
@@ -70761,22 +67009,8 @@
     },
     {
       "champion": "zoe",
-      "augment": "Dimension Shift",
-      "augmentSlug": "dimension-shift",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "zoe",
       "augment": "Draw Your Sword",
       "augmentSlug": "draw-your-sword",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "zoe",
-      "augment": "DropBear",
-      "augmentSlug": "dropbear",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -70894,13 +67128,6 @@
     },
     {
       "champion": "zyra",
-      "augment": "Multishot",
-      "augmentSlug": "multishot",
-      "tier": "S",
-      "ref": "ability-fit:Q/E"
-    },
-    {
-      "champion": "zyra",
       "augment": "Spell Split",
       "augmentSlug": "spell-split",
       "tier": "S",
@@ -70964,24 +67191,10 @@
     },
     {
       "champion": "zyra",
-      "augment": "Crit 'n Cast",
-      "augmentSlug": "crit-n-cast",
-      "tier": "A",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "zyra",
       "augment": "Cruelty",
       "augmentSlug": "cruelty",
       "tier": "A",
       "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "zyra",
-      "augment": "Dropkick",
-      "augmentSlug": "dropkick",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "zyra",
@@ -71139,13 +67352,6 @@
     },
     {
       "champion": "zyra",
-      "augment": "Ult Bot",
-      "augmentSlug": "ult-bot",
-      "tier": "A",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "zyra",
       "augment": "Ultimate Awakening",
       "augmentSlug": "ultimate-awakening",
       "tier": "A",
@@ -71258,24 +67464,10 @@
     },
     {
       "champion": "zyra",
-      "augment": "Dimension Shift",
-      "augmentSlug": "dimension-shift",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "zyra",
       "augment": "Double Strike",
       "augmentSlug": "double-strike",
       "tier": "C",
       "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "zyra",
-      "augment": "DropBear",
-      "augmentSlug": "dropbear",
-      "tier": "C",
-      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "zyra",

@@ -219,6 +219,9 @@ run_lane mode-balance optional python3 scripts/scrape_mode_balance.py
 step "8/19  CommunityDragon  →  internal abilities/items"
 python3 scripts/scrape_community_dragon.py
 
+step "8b/19 CommunityDragon  →  internal summoner-spells.json (names for the provider's spell pairs)"
+run_lane summoner-spells optional python3 scripts/scrape_summoner_spells.py
+
 step "9/19  CommunityDragon ability stats  →  internal abilities.json (enrich)"
 run_lane ability-stats-enrich optional npx --yes tsx scripts/scrape_ability_stats.ts
 
@@ -245,6 +248,11 @@ run_lane cdragon-live required python3 scripts/cdragon_patch_pipeline.py --branc
 step "13/19 CommunityDragon pbe  →  preview snapshots + lifecycle reconciliation"
 # Preview is advisory; a PBE outage must never block the live catalog.
 run_lane pbe-preview optional python3 scripts/cdragon_patch_pipeline.py --branch pbe
+
+step "13b/19 CommunityDragon string tables  →  Headliner bands and rules (reference)"
+# Riot's own band names and rules in five locales; live client first, PBE as a
+# labelled preview. A failed fetch keeps the previous file.
+run_lane headliners optional python3 scripts/build_headliners.py
 
 step "14/19 patch-note removed augment tombstones  →  augment resolver input"
 python3 scripts/apply_removed_augment_tombstones.py
@@ -303,7 +311,11 @@ python3 scripts/classify_champions.py --allow-partial
 python3 scripts/classify_augments.py --skip-classified --allow-partial
 python3 - <<'PY'
 import json
+import sys
 from pathlib import Path
+
+sys.path.insert(0, "scripts")
+from locale_registry import SUFFIXES
 
 data_dir = Path("data/internal")
 champions = json.loads((data_dir / "champions.json").read_text())["champions"]
@@ -321,7 +333,7 @@ missing_breakers = [
     if not next((a for a in augments if a.get("slug") == slug and a.get("flags", {}).get("system_breaker") is True), None)
 ]
 locale_failures = []
-for suffix in ("zh_TW", "zh_CN", "ja", "ko"):
+for suffix in SUFFIXES:
     champion_field = f"name_{suffix}"
     augment_field = f"name_{suffix}"
     champion_count = sum(1 for c in champions if str(c.get(champion_field) or "").strip())

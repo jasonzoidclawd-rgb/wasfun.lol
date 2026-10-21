@@ -1,20 +1,15 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PickChooser } from "@/components/pick/PickChooser";
-import type { Locale } from "@/i18n/routing";
 import { readChampionsFile } from "@/lib/data/read-public-file";
 import { localizedName, type LocalizedNameRecord } from "@/lib/i18n/localized-name";
 import { loadIconIndex } from "@/lib/score/assets";
-import { languageAlternates, localizedUrl } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "pick" });
-  return {
-    title: t("chooseTitle"),
-    description: t("chooseLead"),
-    alternates: { canonical: localizedUrl("/pick", locale as Locale), languages: languageAlternates("/pick") },
-  };
+  return pageMetadata({ locale, path: "/pick", title: t("chooseTitle"), description: t("chooseLead") });
 }
 
 export default async function PickIndex({ params }: { params: Promise<{ locale: string }> }) {

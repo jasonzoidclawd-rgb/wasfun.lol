@@ -3,9 +3,9 @@
   "entity_type": "champion",
   "branch": "latest",
   "lane": "live",
-  "source_version": "16.20.8248524+branch.releases-16-20.content.release",
-  "source_patch_label": "26.20",
-  "observed_at": "2026-10-15T02:46:19.331790Z",
+  "source_version": "16.21.8298620+branch.releases-16-21.content.release",
+  "source_patch_label": "26.21",
+  "observed_at": "2026-10-21T15:48:18.828108Z",
   "source_url": "",
   "entities": [
     {
@@ -5366,8 +5366,8 @@
           },
           "Q": {
             "coefficients": {
-              "coefficient1": 1.0,
-              "coefficient2": 1.5
+              "coefficient1": 0.0,
+              "coefficient2": 0.0
             },
             "cooldown": "@Cooldown@s %i:cooldown%",
             "cooldown_coefficients": [
@@ -5416,49 +5416,49 @@
                 0.0
               ],
               "Effect3Amount": [
-                0.15,
-                0.15,
-                0.15,
-                0.15,
-                0.15,
-                0.15,
-                0.15
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
               ],
               "Effect4Amount": [
-                0.5,
-                0.5,
-                0.5,
-                0.5,
-                0.5,
-                0.5,
-                0.5
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
               ],
               "Effect5Amount": [
-                4.0,
-                4.0,
-                4.0,
-                4.0,
-                4.0,
-                4.0,
-                4.0
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
               ],
               "Effect6Amount": [
-                3.0,
-                3.0,
-                3.0,
-                3.0,
-                3.0,
-                3.0,
-                3.0
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
               ],
               "Effect7Amount": [
-                -0.2,
-                -0.2,
-                -0.2,
-                -0.2,
-                -0.2,
-                -0.2,
-                -0.2
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
               ],
               "Effect8Amount": [
                 0.0,
@@ -5470,13 +5470,13 @@
                 0.0
               ],
               "Effect9Amount": [
-                0.33,
-                0.33,
-                0.33,
-                0.33,
-                0.33,
-                0.33,
-                0.33
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
               ]
             },
             "range": [
@@ -5655,40 +5655,40 @@
                 0.0
               ],
               "Effect2Amount": [
-                0.025,
-                0.03,
-                0.035,
-                0.04,
-                0.045,
-                0.05,
-                0.055
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
               ],
               "Effect3Amount": [
-                6.0,
-                6.0,
-                6.0,
-                6.0,
-                6.0,
-                6.0,
-                6.0
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
               ],
               "Effect4Amount": [
-                3.0,
-                3.0,
-                3.0,
-                3.0,
-                3.0,
-                3.0,
-                3.0
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
               ],
               "Effect5Amount": [
-                120.0,
-                120.0,
-                120.0,
-                120.0,
-                120.0,
-                120.0,
-                120.0
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
               ],
               "Effect6Amount": [
                 0.0,
@@ -6797,7 +6797,7 @@
           "healthRegen": 1.600000023841858,
           "healthRegenPerLevel": 0.12999999523162842,
           "magicResistance": 30.0,
-          "moveSpeed": 335.0
+          "moveSpeed": 330.0
         }
       },
       "id": "112",
@@ -11125,11 +11125,11 @@
             "cooldown": "@Cooldown@s %i:cooldown%",
             "cooldown_coefficients": [
               9.0,
-              8.0,
-              7.0,
-              6.0,
-              5.0,
-              5.0
+              7.75,
+              6.5,
+              5.25,
+              4.0,
+              2.75
             ],
             "cost": "@Cost@ @AbilityResourceName@",
             "cost_coefficients": [
@@ -15427,8 +15427,8 @@
           },
           "R": {
             "coefficients": {
-              "coefficient1": 0.4,
-              "coefficient2": 0.8
+              "coefficient1": 0.0,
+              "coefficient2": 0.0
             },
             "cooldown": "@Cooldown@s %i:cooldown%",
             "cooldown_coefficients": [
@@ -15684,7 +15684,7 @@
           "attackSpeedPerLevel": 1.2999999523162842,
           "attackSpeedRatio": 0.6790000200271606,
           "health": 655.0,
-          "healthPerLevel": 87.0,
+          "healthPerLevel": 95.0,
           "healthRegen": 1.7999999523162842,
           "healthRegenPerLevel": 0.1599999964237213,
           "magicResistance": 32.0,
@@ -29795,12 +29795,12 @@
           "armor": 26.0,
           "armorPerLevel": 4.199999809265137,
           "attackDamage": 59.0,
-          "attackDamagePerLevel": 3.25,
+          "attackDamagePerLevel": 3.0,
           "attackRange": 525.0,
           "attackSpeed": 0.625,
           "attackSpeedPerLevel": 1.0,
           "attackSpeedRatio": 0.625,
-          "health": 630.0,
+          "health": 610.0,
           "healthPerLevel": 105.0,
           "healthRegen": 0.75,
           "healthRegenPerLevel": 0.10000000149011612,
@@ -44052,12 +44052,12 @@
               ]
             },
             "range": [
-              25000.0,
-              25000.0,
-              25000.0,
-              25000.0,
-              25000.0,
-              25000.0
+              500.0,
+              500.0,
+              500.0,
+              500.0,
+              500.0,
+              500.0
             ]
           },
           "Q": {
@@ -55509,13 +55509,13 @@
                 0.0
               ],
               "Effect5Amount": [
-                250.0,
-                250.0,
-                250.0,
-                250.0,
-                250.0,
-                250.0,
-                250.0
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
               ],
               "Effect6Amount": [
                 0.0,
@@ -64978,7 +64978,7 @@
           },
           "Q": {
             "coefficients": {
-              "coefficient1": 0.55,
+              "coefficient1": 0.0,
               "coefficient2": 0.0
             },
             "cooldown": "@Cooldown@s %i:cooldown%",
@@ -65010,31 +65010,31 @@
                 0.0
               ],
               "Effect1Amount": [
-                30.0,
-                60.0,
-                90.0,
-                120.0,
-                150.0,
-                180.0,
-                210.0
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
               ],
               "Effect2Amount": [
-                30.0,
-                30.0,
-                30.0,
-                30.0,
-                30.0,
-                30.0,
-                30.0
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
               ],
               "Effect3Amount": [
-                70.0,
-                70.0,
-                70.0,
-                70.0,
-                70.0,
-                70.0,
-                70.0
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
               ],
               "Effect4Amount": [
                 0.0,
@@ -65883,7 +65883,7 @@
           "attackSpeedRatio": 0.6579999923706055,
           "health": 610.0,
           "healthPerLevel": 99.0,
-          "healthRegen": 0.699999988079071,
+          "healthRegen": 1.100000023841858,
           "healthRegenPerLevel": 0.12999999523162842,
           "magicResistance": 28.0,
           "moveSpeed": 340.0
@@ -66800,12 +66800,12 @@
             },
             "cooldown": "@Cooldown@s %i:cooldown%",
             "cooldown_coefficients": [
-              7.0,
-              7.0,
-              7.0,
-              7.0,
-              7.0,
-              7.0
+              8.0,
+              8.0,
+              8.0,
+              8.0,
+              8.0,
+              8.0
             ],
             "cost": "@Cost@ @AbilityResourceName@",
             "cost_coefficients": [
@@ -76746,12 +76746,12 @@
             ],
             "cost": "@Cost@ Mana and <font color='#CC3300'>@HealthCost*100@% Current Health</font> Per Second",
             "cost_coefficients": [
-              50.0,
-              55.0,
               60.0,
               65.0,
               70.0,
-              75.0
+              75.0,
+              80.0,
+              85.0
             ],
             "effect_amounts": {
               "Effect10Amount": [

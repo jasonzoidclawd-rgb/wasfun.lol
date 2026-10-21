@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "title": "wasfun.lol — ARAM Mayhem Companion",
-    "description": "Real-time tier lists, augment recommendations, and patch analysis for League of Legends ARAM Mayhem mode."
+    "title": "ARAM Mayhem Tier List, Augments and Builds",
+    "description": "ARAM: Mayhem augment tier lists, each champion's own augment win rates by pick, item builds and patch notes for League of Legends."
   },
   "nav": {
     "home": "Home",
@@ -439,7 +439,8 @@
       "goldEarned": "Gold earned",
       "cs": "Minions killed",
       "gameDuration": "Game length"
-    }
+    },
+    "rankedNoDataNote": "{count, plural, one {# augment in this pool has} other {# augments in this pool have}} no data yet, so {count, plural, one {it is} other {they are}} not ranked."
   },
   "championsIndex": {
     "viewTier": "Tier List",
@@ -497,7 +498,7 @@
     "detailStrongOn": "Strong on champions",
     "detailKitSynergy": "Kit synergy",
     "patchSummaryTitle": "Patch summary",
-    "patchSummaryBody": "This augment page for {name} reflects public Arena Mayhem data for patch {patch}.",
+    "patchSummaryBody": "This augment page for {name} reflects public ARAM: Mayhem data for patch {patch}.",
     "patchSummaryRemoved": "{name} has been removed from the current pool.",
     "sortRarity": "Sort: Rarity",
     "subtitleNoPatch": "{count} live augments",
@@ -530,7 +531,7 @@
     "metaDetailTitle": "{name} ARAM Mayhem Item",
     "metaDetailDescription": "See {name} item stats, cost, effects, recipes, and ARAM Mayhem modifications.",
     "patchSummaryTitle": "Patch summary",
-    "patchSummaryBody": "This item page for {name} reflects public Arena Mayhem data for patch {patch}.",
+    "patchSummaryBody": "This item page for {name} reflects public ARAM: Mayhem data for patch {patch}.",
     "tierStarter": "Starter",
     "tierBasic": "Basic",
     "tierEpic": "Epic",
@@ -977,14 +978,46 @@
     "rawDamageTypeNote": "bypasses resistances AND shields; only blocked by invulnerability",
     "jeweledInteractionNote": "abilities crit at 145% base (not 200%). Bonus crit damage additive on top.",
     "trueDamageInteractionNote": "unaffected by pen or reduction; damage amp DOES apply.",
-    "giantSlayerInteractionNote": "bonus damage vs high-HP targets; multiplicative with other amp."
+    "giantSlayerInteractionNote": "bonus damage vs high-HP targets; multiplicative with other amp.",
+    "fxPhysicalPreMitigation": "Base AD × crit multiplier",
+    "fxArmorMitigation": "damage × 100 / (100 + effective armor)",
+    "fxEffectiveArmor": "(target armor × (1 − % armor pen)) − lethality",
+    "fxMagicPreMitigation": "AP × ability ratio",
+    "fxMrMitigation": "damage × 100 / (100 + effective MR)",
+    "fxEffectiveMr": "(target MR × (1 − % magic pen)) − flat magic pen",
+    "fxAutoCrit": "2.0 + Σ bonus crit damage",
+    "fxAbilityCrit": "1.45 + Σ bonus crit damage",
+    "fxAverageAuto": "AD × (1 + crit chance × (crit multiplier − 1))",
+    "fxAmpTotal": "total = base × Π (1 + amp)",
+    "adTableTitle": "AD Items · Physical Damage Profile vs {armor} Armor",
+    "adTableLegend": "Eff AD = AD × 100/(100+armor) · Crit Hit = Eff AD × (2.0+bonus crit) · Avg × = weighted by crit chance · Armor pen order: % pen first, then lethality",
+    "adTableFootnote": "{count} Mayhem AD items · champion base stats and multi-item stacking not yet modelled",
+    "apTableTitle": "AP Items · Magic Damage Profile vs {mr} MR",
+    "apTableLegend": "Magic Mult = 100/(100+effective MR) · Eff AP = AP × Magic Mult · Actual damage = AP × ability ratio × Magic Mult (ratios vary per champion spell)",
+    "apTableFootnote": "{count} Mayhem AP items · ability ratios, champion base stats, and multi-item stacking not yet modelled",
+    "colItem": "Item",
+    "colCritChance": "Crit%",
+    "colBonusCrit": "+Crit%",
+    "colArmorPen": "Pen%",
+    "colEffAd": "Eff AD",
+    "colCritHit": "Crit Hit",
+    "colAvgMult": "Avg ×",
+    "colMagicPen": "MPen%",
+    "colFlatPen": "Flat Pen",
+    "colEffMr": "Eff MR",
+    "colMagicMult": "Magic Mult",
+    "colEffAp": "Eff AP",
+    "armorShort": "Armor",
+    "armorChange": "Armor {from} → {to}",
+    "perSecond": "{value}/s"
   },
   "grades": {
     "hot": "Hot",
     "strong": "Strong",
     "steady": "Steady",
     "average": "Average",
-    "weak": "Weak"
+    "weak": "Weak",
+    "noData": "No data yet"
   },
   "membership": {
     "title": "Membership",
@@ -1082,15 +1115,11 @@
     "matrixError": "Could not load the matrix.",
     "matrixRoundN": "Round",
     "matrixTopPick": "Top pick",
-    "consentTitle": "Privacy & ads",
-    "consentBody": "We use Google AdSense on public pages. Allow personalized ads?",
-    "consentAccept": "Allow",
-    "consentDecline": "Decline",
-    "privacyLink": "Privacy",
     "privacyTitle": "Privacy & data use",
     "privacyAds": "Public pages may show Google AdSense ads, gated behind your consent choice.",
     "privacyCollector": "The optional desktop collector uploads only de-identified match data — never your Riot ID, name, or chat.",
-    "privacyRetention": "Raw uploads are deleted after 30 days; only de-identified aggregates are kept long-term."
+    "privacyRetention": "Raw uploads are deleted after 30 days; only de-identified aggregates are kept long-term.",
+    "historyRow": "Round {round} · {mode} · {date}"
   },
   "companion": {
     "title": "Companion",
@@ -1167,15 +1196,15 @@
     "s2Title": "Optional desktop collector",
     "s2Body": "If you install the optional desktop collector, it uploads only de-identified match data — never your Riot ID, name, or chat.",
     "s3Title": "Advertising",
-    "s3Body": "Public pages may show Google AdSense ads, gated behind your consent choice. You can decline personalized ads at any time using the consent banner.",
+    "s3Body": "Public pages may show Google AdSense ads. Members see none, and the Pick screen and the overlay never show ads. Visitors in the EEA, the UK and Switzerland are asked first in Google's consent message and can change their choice from its privacy settings link.",
     "s4Title": "Cookies",
-    "s4Body": "We use essential cookies for sign-in and your consent preference. Ad partners may set additional cookies only if you allow personalized ads.",
+    "s4Body": "We use essential cookies for sign-in. Google and its ad partners may set cookies to show and measure ads; in the EEA, the UK and Switzerland, only for what you allow in Google's consent message.",
     "s5Title": "Data retention",
     "s5Body": "Raw collector uploads are deleted after 30 days; only de-identified aggregates are kept long-term. You can request deletion of your account data at any time.",
     "s6Title": "Who we share with",
     "s6Body": "We use Google (sign-in and ads), Supabase (authentication and storage) and Stripe (payments, for members who subscribe) as service providers. Card details go to Stripe and never reach our servers; we store only Stripe customer and subscription ids and their status. We don't sell your personal data.",
     "s7Title": "Your choices",
-    "s7Body": "Decline personalized ads in the consent banner, or contact us to access or delete your data.",
+    "s7Body": "Change your ad choices in Google's consent message (EEA, UK and Switzerland) or in Google's My Ad Center (myadcenter.google.com), or contact us to access or delete your data.",
     "s8Title": "Contact",
     "s8Body": "Privacy questions? Reach us at {email}."
   },
@@ -1241,12 +1270,6 @@
     "legendThin": "Outlined: thin data, or a letter that depends on an unconfirmed unit in the source's data",
     "legendSource": "Letters and win rates are across all champions: the data source publishes augment results for all champions together, not per champion. “Seen” is the source’s appearance rate on {champion}, where it lists one (it doesn’t define it, so it isn’t a pick rate); it lists only a few augments per champion, so the rest are marked not listed.",
     "items": "Items",
-    "bootsLine": "win {win}% · pick {pick}%",
-    "buildOrderHeading": "Build order · highest win rate first",
-    "mostBuilt": "Most built",
-    "buildCloseCall": "Close call: #{a} and #{b} are too close to separate.",
-    "buildCaveat": "Paths built in at least 1% of games. Win rate counts only games that finished the path, so compare paths with each other, not with {champion}'s overall win rate.",
-    "noBuilds": "No build order is common enough to rank yet.",
     "noAds": "No ads and no upgrade prompts on this screen, for everyone.",
     "unavailable": "Grades are unavailable right now.",
     "gradeLabel": "Grade {letter}, across all champions",
@@ -1255,9 +1278,6 @@
     "howWeRank": "How we rank",
     "openPick": "Open the Pick screen for {champion}",
     "offlineReady": "Saved for offline use",
-    "gradeLabelOwn": "Grade {letter}",
-    "winShort": "win {win}%",
-    "pickShort": "pick {pick}%",
     "staleWarning": "more than two days old",
     "mixedRarities": "These cards are from different rarities. Each rarity is graded against its own field, so there is no single pick to name: compare the letters.",
     "cardLineUnlisted": "win {win}% across all champions · not listed for {champion}",
@@ -1272,7 +1292,11 @@
     "newGame": "New game",
     "pandoraForGame": "for what you hold",
     "pandoraForGameLabel": "Grade {letter} for what you hold",
-    "pandoraDepends": "Its value depends on what you hold."
+    "pandoraDepends": "Its value depends on what you hold.",
+    "headliner": "Headliner",
+    "headlinerPrompt": "Which band is headlining this game? Tap it to see its rule.",
+    "headlinerNoEffect": "Grades here don't change by band yet.",
+    "headlinerAll": "All bands"
   },
   "hub": {
     "planTitle": "What will you take?",
@@ -1414,7 +1438,9 @@
     "simBody": "Compare builds against a target at any level.",
     "advisorTitle": "Advisor",
     "advisorBody": "Score the three augments you are offered, for your champion and round. Members only.",
-    "open": "Open →"
+    "open": "Open →",
+    "headlinersTitle": "Headliners",
+    "headlinersBody": "Every Mayhem band and the rule it adds to a game."
   },
   "bc": {
     "rarity": {
@@ -1716,6 +1742,67 @@
       },
       "englishNote": "Ability change text is in English."
     }
+  },
+  "itemBuild": {
+    "title": "{champion} item builds",
+    "meta": "{games} games with a full core · {source}",
+    "familiesLabel": "Build family",
+    "cores": "Core builds",
+    "coresHead": "WR · vs family · share",
+    "route": "Most common buy order",
+    "routeShare": "{share}% of this core",
+    "starters": "Start with",
+    "boots": "Boots",
+    "later": "Then buy",
+    "noBoots": "No boots",
+    "slots": "Items by slot",
+    "slotsHead": "Best win rate first · vs the slot's other items",
+    "slot": "Item {n}",
+    "vsFamily": "Points above or below the build family's win rate",
+    "vsCore": "Points above or below the core's win rate",
+    "vsGroup": "Points above or below the rows listed with it",
+    "vsSlot": "Points above or below the other items in this slot",
+    "footnote": "Win rate of {champion} games with that build, from {source}. The green or red number compares a row with the rows listed beside it (a core with its build family, boots with other boots, an item with the other items in its slot), never with {champion}'s overall win rate, because games that finish more items run longer. Each share is of the row above it. Rows are ranked by win rate among those with {min} games or more; thinner rows follow, dimmed. \"No boots\" means boots were never finished.",
+    "family": {
+      "ap": "AP",
+      "tank": "Tank",
+      "bruiser": "Bruiser",
+      "crit": "Crit",
+      "lethality": "Lethality",
+      "on_hit": "On-hit",
+      "ad": "AD",
+      "utility": "Utility",
+      "hybrid": "Hybrid"
+    },
+    "mostBuilt": "Most built",
+    "pickFoot": "Ranked by win rate among cores with {min}+ games; the green or red number compares a core with its build family.",
+    "allBuilds": "All builds on the Plan tab",
+    "fitsTitle": "Items for your augments",
+    "fitsHint": "Tap “Took this” on the augment you take, and the items this champion did best with while holding it show here.",
+    "fitsNone": "No item has {min}+ games with the augments you took yet.",
+    "fitsLift": "ARAMKit's lift for this item with this augment, in points"
+  },
+  "loadout": {
+    "title": "{champion} setup",
+    "meta": "{champion}'s own games · {source}",
+    "spells": "Summoner spells",
+    "skills": "Skill max order",
+    "pairs": "Best augment pairs",
+    "mostPlayed": "Most played",
+    "vsGroup": "Points above or below the rows listed with it",
+    "headPr": "WR · vs list · PR",
+    "footnote": "Win rate of {champion} games with that spell pair, skill order or pair of augments, from {source}. The green or red number compares a row with the others in its list, never with {champion}'s overall win rate, because a game with both augments of a pair ran long enough to reach the second. Rows are ranked by win rate among those with {min} games or more; thinner rows follow, dimmed. PR is {source}'s pick rate."
+  },
+  "headliners": {
+    "metaTitle": "Mayhem Headliners: every band and its rule",
+    "metaDescription": "Every ARAM: Mayhem Headliner and the rule it adds to a game, in Riot's own words.",
+    "title": "Headliners",
+    "previewNote": "From the PBE client, before release. Riot can still change it.",
+    "liveNote": "From the live game client.",
+    "statsNote": "Every grade and win rate on this site averages games across all bands. Nobody publishes numbers per band yet, so a band never changes a ranking here.",
+    "trackHeading": "Augments unlocked on this band's track",
+    "source": "Band names and rules are Riot's own text from the game client.",
+    "openPick": "Open the Pick screen →"
   },
   "augTag": {
     "wr": "WR {value}%",

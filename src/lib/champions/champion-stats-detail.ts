@@ -1,6 +1,9 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { augmentStatsEnabled } from "@/lib/stats/kill-switch";
+import { PICK_MIN_GAMES } from "@/lib/augments/pick-stages";
+import { computeChampionBuilds, type ChampionBuilds, type FeedBuilds } from "@/lib/champions/champion-builds";
+import { computeChampionLoadout, type ChampionLoadout, type FeedLoadout, type SpellCatalogRow } from "@/lib/champions/champion-loadout";
 
 /**
  * Everything the statistics provider publishes about one champion beyond its
@@ -13,7 +16,10 @@ import { augmentStatsEnabled } from "@/lib/stats/kill-switch";
  *   - augments: every augment the champion took, with the champion's own win
  *     rate, pick rate and games, its lift over the champion's own win rate,
  *     the provider's tier, the picks it can be offered at, the high-rank win
- *     rate and the per-pick split.
+ *     rate and the per-pick split;
+ *   - builds: the champion's item builds (champion-builds.ts);
+ *   - loadout: summoner spell pairs, skill max orders and augment pairs
+ *     (champion-loadout.ts; the pairs go with the kill switch).
  *
  * Public on champion pages (owner decision 2026-10-13, "Everyone"; Riot policy
  * 7D stays an owner-accepted risk). The augment table needs champion-specific
@@ -33,7 +39,7 @@ type FeedAugment = {
   high?: Bracket;
   stages?: Record<string, { winRate?: number | null; pickRate?: number | null; games?: number | null }>;
 };
-type FeedChampion = {
+type FeedChampion = FeedLoadout & {
   winRate?: number | null;
   pickRate?: number | null;
   games?: number | null;
@@ -43,6 +49,7 @@ type FeedChampion = {
   profile?: Record<string, number>;
   high?: Bracket;
   augments?: FeedAugment[];
+  builds?: FeedBuilds;
 };
 export type ChampionStatsFeed = {
   provenance?: { provider?: unknown };
@@ -173,19 +180,38 @@ export function computeChampionAugmentTable(feed: ChampionStatsFeed, slug: strin
   return rows.length ? { championWr, rows } : null;
 }
 
-function readFeed(): ChampionStatsFeed | null {
+// Literal paths, one per file: Vercel's file tracer bundles only what it can resolve.
+function parseOrNull<T>(read: () => string): T | null {
   try {
-    return JSON.parse(readFileSync(path.join(process.cwd(), "data", "internal", "champion-build-feed.json"), "utf-8"));
+    return JSON.parse(read());
   } catch {
     return null;
   }
 }
 
-export function loadChampionStatsDetail(slug: string): { performance: ChampionPerformance | null; augments: ChampionAugmentTable | null } {
+const readFeed = () =>
+  parseOrNull<ChampionStatsFeed>(() => readFileSync(path.join(process.cwd(), "data", "internal", "champion-build-feed.json"), "utf-8"));
+
+/** The summoner spell catalog (scripts/scrape_summoner_spells.py); empty until the pipeline first writes it. */
+export function loadSummonerSpells(): SpellCatalogRow[] {
+  const doc = parseOrNull<{ spells?: SpellCatalogRow[] }>(() =>
+    readFileSync(path.join(process.cwd(), "data", "internal", "summoner-spells.json"), "utf-8"),
+  );
+  return Array.isArray(doc?.spells) ? doc.spells : [];
+}
+
+export function loadChampionStatsDetail(slug: string): {
+  performance: ChampionPerformance | null;
+  augments: ChampionAugmentTable | null;
+  builds: ChampionBuilds | null;
+  loadout: ChampionLoadout | null;
+} {
   const feed = readFeed();
-  if (!feed?.champions) return { performance: null, augments: null };
+  if (!feed?.champions) return { performance: null, augments: null, builds: null, loadout: null };
   return {
     performance: computeChampionPerformance(feed, slug),
     augments: augmentStatsEnabled() ? computeChampionAugmentTable(feed, slug) : null,
+    builds: computeChampionBuilds(feed.champions[slug]?.builds, PICK_MIN_GAMES, { augmentStats: augmentStatsEnabled() }),
+    loadout: computeChampionLoadout(feed.champions[slug], PICK_MIN_GAMES, { augmentStats: augmentStatsEnabled() }),
   };
 }

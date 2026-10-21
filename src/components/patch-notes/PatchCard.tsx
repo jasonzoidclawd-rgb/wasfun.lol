@@ -15,11 +15,13 @@ import {
   patchNoteAnchor,
   patchNoteSectionAnchor,
 } from "@/lib/patch-notes/seo";
+import { patchLocaleChain } from "@/i18n/locales";
 import { patchDetailRoute } from "@/lib/patch-notes/routes";
 import { formatPbeValue } from "@/lib/patch-notes/pbe";
 import type {
   PatchChange,
   PatchEntityRef,
+  PatchLocale,
   PatchNote,
   PatchSection,
 } from "@/lib/types";
@@ -27,15 +29,7 @@ import { ChangeBadge } from "./ChangeBadge";
 import { MetricValueDiff, metricLabelText } from "./MetricDiff";
 import { PatchEntityIcon } from "./PatchEntityIcon";
 
-type DataLocale = "en" | "zh-tw" | "zh-cn" | "ja-jp" | "ko-kr";
-
-const LOCALE_CHAIN: Record<string, DataLocale[]> = {
-  en: ["en"],
-  "zh-CN": ["zh-cn", "en"],
-  "zh-TW": ["zh-tw", "zh-cn", "en"],
-  ja: ["ja-jp", "en"],
-  ko: ["ko-kr", "en"],
-};
+type DataLocale = PatchLocale;
 
 function pickLocaleText(
   field: PatchChange["text"] | PatchChange["subject"],
@@ -69,7 +63,7 @@ export async function PatchCard({
   explainEmpty?: boolean;
 }) {
   const t = await getTranslations("patchNotes");
-  const chain: DataLocale[] = LOCALE_CHAIN[locale] ?? ["en"];
+  const chain = patchLocaleChain(locale) as DataLocale[];
   const sections = patch.sections.filter((section) => section.changes.length > 0);
 
   return (

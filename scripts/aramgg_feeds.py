@@ -32,6 +32,7 @@ from aramgg_adapter_contract import (
 )
 from augment_stats_identity import resolve_augment
 from champion_slug_aliases import canonical_champion_slug
+from aramkit_item_sections import item_sections, load_item_catalog
 from datetime import datetime
 
 SCHEMA_VERSION = 1
@@ -292,6 +293,8 @@ def build_feeds(
     }
     champions: dict[str, dict] = {}
     failures: list[dict] = []
+    item_catalog: dict | None = None
+    unknown_items: set[str] = set()  # item ids in the provider's builds that our catalog lacks; their rows are left out
     for champ in batch.champions:
         slug, method = resolve_champion(champ)
         if slug is None:
@@ -342,6 +345,13 @@ def build_feeds(
             champions[slug]["profile"] = dict(champ.profile)
         if champ.high is not None:
             champions[slug]["high"] = _bracket_json(champ.high)
+        if getattr(champ, "builds", None):
+            champions[slug]["builds"] = champ.builds
+            if item_catalog is None:
+                item_catalog = load_item_catalog()
+            champions[slug]["items"] = item_sections(champ.builds, champ.games, item_catalog, unknown_items)
+        for key, rows in (getattr(champ, "loadout", None) or {}).items():
+            champions[slug][key] = rows
         if champ.population:
             champions[slug]["population"] = champ.population
     if len(failures) > max(2, len(batch.champions) // 20):
@@ -379,7 +389,17 @@ def build_feeds(
             "champions.*.augments[].availableStages": f"{endpoint('champion-detail')} the picks the augment can be "
                                                       "offered at, when given",
             "champions.*.augments[].high": f"{endpoint('champion-detail')} in the high-rank bracket, when given",
-            "champions.*.items": f"not provided by the {contract.provider} contract in use",
+            "champions.*.items": (f"{endpoint('champion-detail')} builds (aramkit_item_sections): buy orders of "
+                                  "three items, boots and starting sets; pickRate = row games / champion games"
+                                  if item_catalog is not None else f"not provided by the {contract.provider} contract in use"),
+            "champions.*.summoners": f"{endpoint('champion-detail')} summoner spell pairs (Riot spell keys), "
+                                     "pickRate = share of the champion's games, when given",
+            "champions.*.skills": f"{endpoint('champion-detail')} skill max orders (first maxed first), when given",
+            "champions.*.augmentPairs": f"{endpoint('champion-detail')} the champion's best augment pairs "
+                                        "(augmentNameIds), pickRate = share of the champion's games, when given",
+            "champions.*.builds": f"{endpoint('champion-detail')} builds + items (the provider's filtered variant): "
+                                  "build families, core sets, buy orders with starters, boots and later items, and "
+                                  "items per build slot; rates in percent, each share of the row above it, when given",
         },
         "units": {**_units(contract.source_rate_scale, "appearanceRate", contract.champion_augment_pick_rate_denominator),
                   **_units(contract.source_rate_scale, "pickRate", contract.champion_pick_rate_denominator)},
@@ -402,4 +422,6 @@ def build_feeds(
         "failures": failures,
         "champions": champions,
     }
+    if unknown_items:
+        build_feed["itemIdsNotInCatalog"] = sorted(unknown_items)
     return stats_feed, build_feed

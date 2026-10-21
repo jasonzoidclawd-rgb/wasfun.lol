@@ -246,7 +246,7 @@ export default function DamageCalculator({
           <DamageCard title={t("physicalDamage")} accent={STAT_COLORS.physical}>
             <StatLine label={t("totalAD")} value={combined.totalAD.toFixed(1)} color={STAT_COLORS.ad} />
             <StatLine
-              label={`Armor ${damage.targetArmor.toFixed(0)} → ${damage.effectiveArmor.toFixed(1)}`}
+              label={t("armorChange", { from: damage.targetArmor.toFixed(0), to: damage.effectiveArmor.toFixed(1) })}
               value={`${(damage.armorMult * 100).toFixed(1)}%`}
               small
             />
@@ -309,7 +309,7 @@ export default function DamageCalculator({
                 color="text-rose-300"
               />
             )}
-            <StatLine label={t("attackSpeed")} value={`${combined.attackSpeed.toFixed(3)}/s`} color={STAT_COLORS.as} />
+            <StatLine label={t("attackSpeed")} value={t("perSecond", { value: combined.attackSpeed.toFixed(3) })} color={STAT_COLORS.as} />
             {combined.critChance > 0 && (
               <StatLine
                 label={t("critChance")}
@@ -489,7 +489,7 @@ function ChampionPanel({
           <div className="grid grid-cols-4 gap-x-3 gap-y-1 mt-3 text-xs">
             <StatCell icon="♥" label="HP" value={stats.hp.toFixed(0)} color={STAT_COLORS.hp} />
             <StatCell icon="⚔" label="AD" value={(combined?.totalAD ?? stats.ad).toFixed(1)} color={STAT_COLORS.ad} highlight={!!combined && (combined.totalAD > stats.ad)} />
-            <StatCell icon="🛡" label="Armor" value={stats.armor.toFixed(1)} color={STAT_COLORS.armor} />
+            <StatCell icon="🛡" label={t("armorShort")} value={stats.armor.toFixed(1)} color={STAT_COLORS.armor} />
             <StatCell icon="✦" label="MR" value={stats.mr.toFixed(1)} color={STAT_COLORS.mr} />
             <StatCell icon="⚡" label="AS" value={(combined?.attackSpeed ?? stats.attackSpeed).toFixed(3)} color={STAT_COLORS.as} highlight={!!combined && (combined.attackSpeed > stats.attackSpeed)} />
             <StatCell icon="✧" label="AP" value={(combined?.totalAP ?? 0).toFixed(0)} color={STAT_COLORS.ap} highlight={!!combined && combined.totalAP > 0} />

@@ -33,7 +33,7 @@ export function buildChampionDetailJsonLd(
 ): Record<string, unknown> {
   const description =
     options.description?.trim() ||
-    `${options.name} champion details for League of Legends Arena Mayhem.`;
+    `${options.name} champion details for League of Legends ARAM: Mayhem.`;
   const championId = `${options.url}#champion`;
   const winRate = formatRate(champion.win_rate);
   const pickRate = formatRate(champion.pick_rate);

@@ -14,13 +14,12 @@ import path from "path";
 import type { Item, ChampionBaseStats, AbilityProfile } from "@/lib/types";
 import { parseItemStats, computeDamageProfile, computeMagicDamageProfile } from "@/lib/data/itemStats";
 import DamageCalculator, { type CalcChampion, type CalcItem } from "@/components/damage-sim/DamageCalculator";
-import type { Locale } from "@/i18n/routing";
 import { itemGrade } from "@/lib/items/build-rate";
 import { mayhemCatalog, type ItemsFile } from "@/lib/items/catalog";
-import { languageAlternates, localizedUrl } from "@/lib/site";
 import { GameText } from "@/components/augments/GameText";
 import { localizedDescription, localizedName } from "@/lib/i18n/localized-name";
 import { augmentStatsEnabled, stripAugmentStats } from "@/lib/stats/kill-switch";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 
 // ─── Data loaders ─────────────────────────────────────────────────────────────
 
@@ -74,9 +73,9 @@ async function loadChampions(locale: string): Promise<CalcChampion[]> {
         playstyle: profile?.playstyle ?? { damage: 3, durability: 3, crowdControl: 1, mobility: 1, utility: 1 },
         abilities: (profile?.abilities ?? []).map((a) => ({
           key: a.key,
-          name: a.name,
+          name: localizedName(a, locale),
           icon: a.icon,
-          description: a.description,
+          description: localizedDescription(a, locale),
         })),
         baseStats: c.baseStats!,
       };
@@ -210,18 +209,7 @@ export async function generateMetadata({
   const route = "/damage-sim";
   const title = t("title");
   const description = t("subtitle", { armor: TARGET_ARMOR, mr: TARGET_MR });
-  const url = localizedUrl(route, locale as Locale);
-
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: url,
-      languages: languageAlternates(route),
-    },
-    openGraph: { title, description, url, locale },
-    twitter: { card: "summary_large_image", title, description },
-  };
+  return pageMetadata({ locale, path: route, title, description });
 }
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
@@ -234,6 +222,7 @@ export default async function DamageSimPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("damageSim");
+  const tRarity = await getTranslations("bc.rarity");
 
   const [allItems, augments, calcChampions] = await Promise.all([
     loadItems(),
@@ -432,28 +421,28 @@ export default async function DamageSimPage({
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
 
           <FormulaCard title={t("physicalDamagePipeline")} source="wiki.leagueoflegends.com/en-us/Damage">
-            <FormulaLine label={t("preMitigation")} formula="Base AD × crit_multiplier" />
-            <FormulaLine label={t("armorMitigation")} formula="damage × 100 / (100 + effectiveArmor)" />
-            <FormulaLine label={t("effectiveArmor")} formula="(targetArmor × (1 − %pen)) − lethality" note={t("noteMin0")} />
+            <FormulaLine label={t("preMitigation")} formula={t("fxPhysicalPreMitigation")} />
+            <FormulaLine label={t("armorMitigation")} formula={t("fxArmorMitigation")} />
+            <FormulaLine label={t("effectiveArmor")} formula={t("fxEffectiveArmor")} note={t("noteMin0")} />
           </FormulaCard>
 
           <FormulaCard title={t("magicDamagePipeline")} source="wiki.leagueoflegends.com/en-us/Damage">
-            <FormulaLine label={t("preMitigation")} formula="AP × ability_ratio" note={t("noteRatioVaries")} />
-            <FormulaLine label={t("mrMitigation")} formula="damage × 100 / (100 + effectiveMR)" />
-            <FormulaLine label={t("effectiveMr")} formula="(targetMR × (1 − %magic pen)) − flat magic pen" note={t("noteMin0")} />
+            <FormulaLine label={t("preMitigation")} formula={t("fxMagicPreMitigation")} note={t("noteRatioVaries")} />
+            <FormulaLine label={t("mrMitigation")} formula={t("fxMrMitigation")} />
+            <FormulaLine label={t("effectiveMr")} formula={t("fxEffectiveMr")} note={t("noteMin0")} />
           </FormulaCard>
 
           <FormulaCard title={t("criticalStrike")} source="wiki.leagueoflegends.com/en-us/Critical_strike">
-            <FormulaLine label={t("autoAttackCrit")} formula="2.0 + Σ bonus_crit_damage" note={t("noteBase200")} />
-            <FormulaLine label={t("abilityCrit")} formula="1.45 + Σ bonus_crit_damage" note={t("noteJeweled")} />
+            <FormulaLine label={t("autoAttackCrit")} formula={t("fxAutoCrit")} note={t("noteBase200")} />
+            <FormulaLine label={t("abilityCrit")} formula={t("fxAbilityCrit")} note={t("noteJeweled")} />
             <FormulaLine label={t("bonusCritStacking")} formula={t("noteCritAdditive")} />
-            <FormulaLine label={t("averageAutoDamage")} formula="AD × (1 + critChance × (critMod − 1))" />
+            <FormulaLine label={t("averageAutoDamage")} formula={t("fxAverageAuto")} />
             <FormulaLine label={t("critChanceCap")} formula="100%" />
           </FormulaCard>
 
           <FormulaCard title={t("damageAmplification")} source="wiki.leagueoflegends.com/en-us/Damage">
             <FormulaLine label={t("stackingRule")} formula={t("stackingRuleFormula")} />
-            <FormulaLine label={t("formula")} formula="total = base × Π (1 + amp_i)" />
+            <FormulaLine label={t("formula")} formula={t("fxAmpTotal")} />
             <FormulaLine label={t("example")} formula="20% + 20% = 1.20 × 1.20 = 1.44×" note={t("noteNot140")} />
             <div className="mt-1 space-y-1 text-xs text-[var(--color-text-muted)]">
               <p><span className="text-amber-300">{augmentName("giant-slayer", "Giant Slayer")}</span> — {t("giantSlayerAmp")}</p>
@@ -526,7 +515,7 @@ export default async function DamageSimPage({
                   >
                     <div className="flex items-center gap-2 shrink-0 w-40">
                       <span className={`text-xs font-semibold ${RARITY_STYLE[aug.rarity]}`}>
-                        {aug.rarity[0].toUpperCase()}
+                        {tRarity(aug.rarity).slice(0, 1).toUpperCase()}
                       </span>
                       <span className="text-sm font-medium text-[var(--color-text-primary)] truncate">
                         {localizedName(aug, locale)}
@@ -555,21 +544,18 @@ export default async function DamageSimPage({
 
       {/* ─── Item Damage Table ─── */}
       <section>
-        <SectionHeading>AD Items · Physical Damage Profile vs {TARGET_ARMOR} Armor</SectionHeading>
-        <p className="text-xs text-[var(--color-text-muted)] mb-3">
-          Eff AD = AD × 100/(100+armor) · Crit Hit = Eff AD × (2.0+bonus_crit) · Avg × = weighted by crit chance ·
-          Armor pen order: %pen first, then lethality
-        </p>
+        <SectionHeading>{t("adTableTitle", { armor: TARGET_ARMOR })}</SectionHeading>
+        <p className="text-xs text-[var(--color-text-muted)] mb-3">{t("adTableLegend")}</p>
         <div className="overflow-x-auto rounded-xl border border-[var(--color-border-default)]">
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b border-[var(--color-border-default)] bg-[var(--color-bg-card)]/80">
-                {["Item", "AD", "Crit%", "+Crit%", "Leth", "Pen%", "Eff AD", "Crit Hit", "Avg ×"].map((h) => (
+                {(["colItem", "itemStatAD", "colCritChance", "colBonusCrit", "itemStatLethality", "colArmorPen", "colEffAd", "colCritHit", "colAvgMult"] as const).map((key, i, keys) => (
                   <th
-                    key={h}
-                    className={`px-3 py-3 text-[10px] uppercase tracking-widest text-[var(--color-text-muted)] font-semibold ${h === "Item" ? "text-left pl-4" : "text-right"} ${h === "Avg ×" ? "pr-4" : ""}`}
+                    key={key}
+                    className={`px-3 py-3 text-[10px] uppercase tracking-widest text-[var(--color-text-muted)] font-semibold ${i === 0 ? "text-left pl-4" : "text-right"} ${i === keys.length - 1 ? "pr-4" : ""}`}
                   >
-                    {h}
+                    {t(key)}
                   </th>
                 ))}
               </tr>
@@ -597,27 +583,24 @@ export default async function DamageSimPage({
           </table>
         </div>
         <p className="text-[11px] text-[var(--color-text-muted)] mt-3">
-          {deduped.length} Mayhem AD items · champion base stats and multi-item stacking not yet modelled
+          {t("adTableFootnote", { count: deduped.length })}
         </p>
       </section>
 
       {/* ─── AP Item Table ─── */}
       <section>
-        <SectionHeading>AP Items · Magic Damage Profile vs {TARGET_MR} MR</SectionHeading>
-        <p className="text-xs text-[var(--color-text-muted)] mb-3">
-          Magic Mult = 100/(100+effectiveMR) · Eff AP = AP × MagicMult ·
-          Actual damage = AP × ability_ratio × MagicMult (ratios vary per champion spell)
-        </p>
+        <SectionHeading>{t("apTableTitle", { mr: TARGET_MR })}</SectionHeading>
+        <p className="text-xs text-[var(--color-text-muted)] mb-3">{t("apTableLegend")}</p>
         <div className="overflow-x-auto rounded-xl border border-[var(--color-border-default)]">
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b border-[var(--color-border-default)] bg-[var(--color-bg-card)]/80">
-                {["Item", "AP", "MPen%", "Flat Pen", "Eff MR", "Magic Mult", "Eff AP"].map((h) => (
+                {(["colItem", "itemStatAP", "colMagicPen", "colFlatPen", "colEffMr", "colMagicMult", "colEffAp"] as const).map((key, i, keys) => (
                   <th
-                    key={h}
-                    className={`px-3 py-3 text-[10px] uppercase tracking-widest text-[var(--color-text-muted)] font-semibold ${h === "Item" ? "text-left pl-4" : "text-right"} ${h === "Eff AP" ? "pr-4" : ""}`}
+                    key={key}
+                    className={`px-3 py-3 text-[10px] uppercase tracking-widest text-[var(--color-text-muted)] font-semibold ${i === 0 ? "text-left pl-4" : "text-right"} ${i === keys.length - 1 ? "pr-4" : ""}`}
                   >
-                    {h}
+                    {t(key)}
                   </th>
                 ))}
               </tr>
@@ -643,7 +626,7 @@ export default async function DamageSimPage({
           </table>
         </div>
         <p className="text-[11px] text-[var(--color-text-muted)] mt-3">
-          {apDeduped.length} Mayhem AP items · ability ratios, champion base stats, and multi-item stacking not yet modelled
+          {t("apTableFootnote", { count: apDeduped.length })}
         </p>
       </section>
 

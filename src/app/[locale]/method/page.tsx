@@ -1,19 +1,14 @@
 import type { Metadata } from "next";
 import { getStatsProvider, providerMessageKey } from "@/lib/data/stats-provider";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import type { Locale } from "@/i18n/routing";
-import { languageAlternates, localizedUrl } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 
 const SECTIONS = ["sources", "estimand", "letters", "pick", "patch", "cannot"] as const;
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "method" });
-  return {
-    title: t("title"),
-    description: t("lead"),
-    alternates: { canonical: localizedUrl("/method", locale as Locale), languages: languageAlternates("/method") },
-  };
+  return pageMetadata({ locale, path: "/method", title: t("title"), description: t("lead") });
 }
 
 /** How we rank: the estimand, the data source and its limits, and what a letter means. */

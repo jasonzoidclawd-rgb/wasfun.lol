@@ -183,6 +183,33 @@
      "evidence": "patch-notes:balance"
     }
    ]
+  },
+  "26.21": {
+   "patch": "26.21",
+   "parsedAt": "2026-10-21T15:56:15.590707+00:00",
+   "status": "provisional",
+   "policyWhileProvisional": "treat every augment as changed",
+   "sources": {
+    "patchNotes": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-21-notes",
+    "patchNotesPublishedAt": "2026-10-20T18:00:00.000Z",
+    "patchNotesMayhemSection": true,
+    "cdragonDiffEvents": 2
+   },
+   "changed": [
+    {
+     "augmentId": "ARAM_JeweledGauntlet",
+     "evidence": [
+      "cdragon-diff:text"
+     ]
+    },
+    {
+     "augmentId": "ARAM_Upgrade_Immolate",
+     "evidence": [
+      "cdragon-diff:text"
+     ]
+    }
+   ],
+   "unmatchedNames": []
   }
  }
 }
