@@ -1776,5 +1776,16 @@
       "hybrid": "Hybrid"
     },
     "mostBuilt": "Am häufigsten gebaut"
+  },
+  "loadout": {
+    "title": "Setup für {champion}",
+    "meta": "Eigene Spiele von {champion} · {source}",
+    "spells": "Beschwörerzauber",
+    "skills": "Reihenfolge beim Maximieren der Fähigkeiten",
+    "pairs": "Beste Verstärkungspaare",
+    "mostPlayed": "Am häufigsten gespielt",
+    "vsGroup": "Punkte über oder unter den mit ihr gelisteten Zeilen",
+    "headPr": "SR · ggü. Liste · PR",
+    "footnote": "Siegesrate von Spielen mit {champion} und diesem Zauberpaar, dieser Fähigkeitenreihenfolge oder diesem Verstärkungspaar, von {source}. Die grüne oder rote Zahl vergleicht eine Zeile mit den anderen Zeilen ihrer Liste, nie mit der Gesamt-Siegesrate von {champion}, denn ein Spiel mit beiden Verstärkungen eines Paares dauerte lange genug, um die zweite zu erreichen. Zeilen sind nach Siegesrate geordnet, unter denen mit {min} Spielen oder mehr; dünnere Zeilen folgen abgeblendet. PR ist die Pickrate von {source}."
   }
 }

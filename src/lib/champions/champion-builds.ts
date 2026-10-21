@@ -45,7 +45,7 @@ const num = (v: unknown): v is number => typeof v === "number" && Number.isFinit
 const round1 = (v: number) => Math.round(v * 10) / 10;
 
 /** Rows with games, a share and a win rate; anything else is dropped, never guessed. */
-function rows<T extends FeedRow, U>(list: T[] | undefined, shareKey: "share" | "pickRate", make: (r: T, base: BuildRow) => U | null): U[] {
+export function rows<T extends FeedRow, U>(list: T[] | undefined, shareKey: "share" | "pickRate", make: (r: T, base: BuildRow) => U | null): U[] {
   const out: U[] = [];
   for (const r of list ?? []) {
     const share = r[shareKey];
@@ -57,7 +57,7 @@ function rows<T extends FeedRow, U>(list: T[] | undefined, shareKey: "share" | "
 }
 
 /** Each row's win rate minus the games-weighted win rate of its siblings (all rows when `against` is null). */
-function relative<T extends BuildRow>(list: T[], against: number | null = null): T[] {
+export function relative<T extends BuildRow>(list: T[], against: number | null = null): T[] {
   let base = against;
   if (base === null) {
     const games = list.reduce((s, r) => s + r.games, 0);
@@ -71,7 +71,7 @@ function relative<T extends BuildRow>(list: T[], against: number | null = null):
  * Best first: rows with at least `minGames` games by win rate, then the thinner
  * rows by games, so a rare row on a lucky streak never takes the top spot.
  */
-function ranked<T extends BuildRow>(list: T[], minGames: number): T[] {
+export function ranked<T extends BuildRow>(list: T[], minGames: number): T[] {
   const solid = list.filter((r) => r.games >= minGames).sort((a, b) => b.wr - a.wr || b.games - a.games);
   const thin = list.filter((r) => r.games < minGames).sort((a, b) => b.games - a.games);
   return [...solid, ...thin];

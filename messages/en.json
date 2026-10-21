@@ -1776,5 +1776,16 @@
       "hybrid": "Hybrid"
     },
     "mostBuilt": "Most built"
+  },
+  "loadout": {
+    "title": "{champion} setup",
+    "meta": "{champion}'s own games · {source}",
+    "spells": "Summoner spells",
+    "skills": "Skill max order",
+    "pairs": "Best augment pairs",
+    "mostPlayed": "Most played",
+    "vsGroup": "Points above or below the rows listed with it",
+    "headPr": "WR · vs list · PR",
+    "footnote": "Win rate of {champion} games with that spell pair, skill order or pair of augments, from {source}. The green or red number compares a row with the others in its list, never with {champion}'s overall win rate, because a game with both augments of a pair ran long enough to reach the second. Rows are ranked by win rate among those with {min} games or more; thinner rows follow, dimmed. PR is {source}'s pick rate."
   }
 }

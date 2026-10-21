@@ -1776,5 +1776,16 @@
       "hybrid": "Híbrido"
     },
     "mostBuilt": "Mais construída"
+  },
+  "loadout": {
+    "title": "Configuração de {champion}",
+    "meta": "Partidas de {champion} · {source}",
+    "spells": "Feitiços de Invocador",
+    "skills": "Ordem de evolução das habilidades",
+    "pairs": "Melhores pares de Aumentos",
+    "mostPlayed": "Mais jogado",
+    "vsGroup": "Pontos acima ou abaixo das linhas listadas junto",
+    "headPr": "TV · vs. lista · TE",
+    "footnote": "Taxa de vitória das partidas de {champion} com aquele par de feitiços, ordem de habilidades ou par de Aumentos, segundo {source}. O número verde ou vermelho compara uma linha com as outras da mesma lista, nunca com a taxa de vitória geral de {champion}, porque uma partida com os dois Aumentos de um par durou o bastante para chegar ao segundo. As linhas são ordenadas pela taxa de vitória entre as que têm {min} partidas ou mais; as com menos vêm depois, esmaecidas. TE é a taxa de escolha de {source}."
   }
 }
