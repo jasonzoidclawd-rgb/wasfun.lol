@@ -1,6 +1,7 @@
 import { useEffect, useMemo } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { cardTier, tierLetter } from "../model/presentation";
+import { poolIsCurrent, rerollBeatsBest } from "../model/reroll";
 import { Badge } from "./Badge";
 import { knownAugmentNames, makeChampionResolver, withLiveAugments } from "./engine";
 import {
@@ -123,13 +124,27 @@ export default function Overlay() {
     fetched?.tiers ?? (championSlug && data?.tiers?.champions[championSlug]),
   );
   const unknownPosition = scan.unknownRegion === null ? null : positions[scan.unknownRegion];
+  // One reroll number per screen, on the best card, and only while ARAMKit's
+  // data is for the patch being played.
+  const rarityOf = useMemo(
+    () => new Map((fetched?.live ?? []).map((augment) => [augment.slug, augment.rarity])),
+    [fetched],
+  );
+  const reroll = poolIsCurrent(fetched)
+    ? rerollBeatsBest(
+        scan.cards.map((card) => card.augment.slug),
+        scan.cards.map((card) => fetched.tiers?.[card.augment.slug] ?? null),
+        fetched.pool,
+        rarityOf,
+      )
+    : null;
 
   return (
     <div className="overlay-root">
       <LockOnFrame state={windowState} />
 
       {inFront &&
-        scan.cards.map((card) => {
+        scan.cards.map((card, index) => {
           const position = positions[card.regionIndex];
           // The site's current tiers once fetched; the ones bundled at build time until then.
           const tier = fetched?.tiers
@@ -142,9 +157,7 @@ export default function Overlay() {
               key={card.augment.slug}
               tier={tier}
               rate={rate}
-              // The reroll line is off until ARAMKit publishes 26.21 and the
-              // new augments are in the pool (Fable review, Oct 21).
-              reroll={null}
+              reroll={reroll?.best === index ? reroll : null}
               pick={pick}
               position={position}
             />

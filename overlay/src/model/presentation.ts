@@ -107,13 +107,13 @@ export function confirmPickedAugment(
 
 type BadgeLocale = "en" | "zh-TW" | "zh-CN" | "ja" | "ko";
 
-/** Before the share of rerolls that bring a better tier. */
+/** Before the chance a reroll beats the best card on screen. */
 const REROLL_LABELS: Record<BadgeLocale, string> = {
-  en: "Reroll up-tier",
-  "zh-TW": "重骰升階",
-  "zh-CN": "重掷升阶",
-  ja: "リロール昇格",
-  ko: "리롤 등급 상승",
+  en: "Reroll beats best",
+  "zh-TW": "重骰勝過最佳",
+  "zh-CN": "重掷胜过最佳",
+  ja: "リロールで最良超え",
+  ko: "리롤로 최고 초과",
 };
 
 function badgeLocale(locale: string): BadgeLocale {

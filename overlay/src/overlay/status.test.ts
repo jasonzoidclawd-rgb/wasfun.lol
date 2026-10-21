@@ -113,6 +113,8 @@ describe("diagnosticLines", () => {
         augments: { deft: { wr: 47.1, pr: null, rarity: "silver", picks: {} } },
         tiers: null,
         live: [{ slug: "deft", rarity: "silver", names: ["Deft"] }],
+        pool: { deft: 2 },
+        gamePatch: "26.21",
       },
     } as RatesState,
     grades: {
@@ -138,7 +140,7 @@ describe("diagnosticLines", () => {
     expect(lines.join("\n")).toContain("Garen level 7 (garen)");
     expect(lines.join("\n")).toContain("pick screen: up, scanning yes, augment pick 2");
     expect(lines.join("\n")).toContain("grades: aramkit 26.20 (2026-10-17), 2 augments for garen");
-    expect(lines.join("\n")).toContain("rates: aramkit 26.20 (2026-10-17), 1 augments, 1 live names");
+    expect(lines.join("\n")).toContain("rates: aramkit 26.20 (2026-10-17), 1 augments, 1 live names, reroll off (game 26.21)");
     expect(lines.join("\n")).toContain(
       "badge delay: 320 ms at most after the button (capture 6 ms, reading 180 ms)",
     );

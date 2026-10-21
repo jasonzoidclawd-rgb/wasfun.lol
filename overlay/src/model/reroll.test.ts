@@ -1,55 +1,79 @@
 import { describe, expect, it } from "vitest";
-import { parseChampionRates, pickWinRate, rerollOdds, type AugmentRate } from "./reroll";
+import {
+  parseChampionRates,
+  pickWinRate,
+  poolIsCurrent,
+  rerollBeatsBest,
+  type AugmentRate,
+  type ChampionRates,
+} from "./reroll";
 
-const silver = (wr: number): AugmentRate => ({ wr, pr: 5, rarity: "silver", picks: {} });
-const rates: Record<string, AugmentRate> = {
-  shown: silver(55),
-  "also-shown": silver(70),
-  low: silver(50),
-  mid: silver(54),
-  high: silver(60),
-  top: silver(62),
-  untiered: silver(65),
-  gold: { wr: 90, pr: 5, rarity: "gold", picks: {} },
-};
-const tiers: Record<string, number> = {
-  shown: 3,
-  "also-shown": 1,
-  low: 4,
+// Tiers: 1 = S+ … 5 = C.
+const pool: Record<string, number> = {
+  "card-a": 3,
+  "card-b": 2,
+  "card-c": 4,
+  low: 5,
   mid: 3,
   high: 2,
   top: 1,
-  gold: 1,
+  "gold-top": 1,
 };
+const rarityOf = new Map<string, AugmentRate["rarity"]>([
+  ["card-a", "silver"],
+  ["card-b", "silver"],
+  ["card-c", "silver"],
+  ["low", "silver"],
+  ["mid", "silver"],
+  ["high", "silver"],
+  ["top", "silver"],
+  ["gold-top", "gold"],
+]);
+const cards = ["card-a", "card-b", "card-c"];
 
-describe("rerollOdds", () => {
-  it("counts the same-rarity augments off screen with a better tier", () => {
-    // Pool: low B, mid A, high S, top S+ (also-shown, untiered and gold left out).
-    expect(rerollOdds("shown", ["shown", "also-shown", "other"], rates, tiers)).toEqual({
-      up: 0.5,
-      poolSize: 4,
-    });
+describe("rerollBeatsBest", () => {
+  it("counts the same-rarity augments off screen that beat the best card", () => {
+    // Best on screen: card-b (S). Pool off screen: low C, mid A, high S, top S+.
+    expect(rerollBeatsBest(cards, [3, 2, 4], pool, rarityOf)).toEqual({ up: 0.25, poolSize: 4, best: 1 });
   });
 
-  it("goes by the tier, not the win rate", () => {
-    // mid (A, 54%) is below shown's 55% but the same tier: not an upgrade.
-    const odds = rerollOdds("mid", ["mid"], rates, tiers);
-    expect(odds).toEqual({ up: 0.6, poolSize: 5 });
+  it("does not count an equal tier as better", () => {
+    expect(rerollBeatsBest(cards, [3, 3, 4], pool, rarityOf)).toEqual({ up: 0.5, poolSize: 4, best: 0 });
   });
 
-  it("gives an S+ card no chance of a better one", () => {
-    expect(rerollOdds("top", ["top", "also-shown"], rates, tiers)?.up).toBe(0);
+  it("skips cards without a tier when finding the best", () => {
+    expect(rerollBeatsBest(cards, [null, null, 4], pool, rarityOf)?.best).toBe(2);
+    expect(rerollBeatsBest(cards, [null, null, null], pool, rarityOf)).toBeNull();
   });
 
-  it("leaves out augments no longer offered", () => {
-    const live = new Set(["shown", "low", "mid"]);
-    expect(rerollOdds("shown", ["shown"], rates, tiers, live)).toEqual({ up: 0, poolSize: 2 });
+  it("gives an S+ card nothing to beat", () => {
+    expect(rerollBeatsBest(["top", "low", "mid"], [1, 5, 3], pool, rarityOf)?.up).toBe(0);
   });
 
-  it("has nothing to say without the card's rate and tier or any replacement", () => {
-    expect(rerollOdds("unknown", [], rates, tiers)).toBeNull();
-    expect(rerollOdds("untiered", [], rates, tiers)).toBeNull();
-    expect(rerollOdds("gold", [], rates, tiers)).toBeNull();
+  it("has nothing to say when nothing could come up", () => {
+    expect(rerollBeatsBest(["gold-top"], [1], pool, rarityOf)).toBeNull();
+    expect(rerollBeatsBest(["unknown"], [2], pool, rarityOf)).toBeNull();
+  });
+});
+
+describe("poolIsCurrent", () => {
+  const rates = (patch: string | null, gamePatch: string | null, withPool = true): ChampionRates => ({
+    provider: "aramkit",
+    patch,
+    dataDate: null,
+    augments: {},
+    tiers: null,
+    live: [],
+    pool: withPool ? { a: 1 } : null,
+    gamePatch,
+  });
+
+  it("holds only when the data is for the patch being played", () => {
+    expect(poolIsCurrent(rates("26.21", "26.21"))).toBe(true);
+    expect(poolIsCurrent(rates("26.20", "26.21"))).toBe(false);
+    expect(poolIsCurrent(rates("26.21", null))).toBe(false);
+    expect(poolIsCurrent(rates("26.21", "26.21", false))).toBe(false);
+    expect(poolIsCurrent(null)).toBe(false);
   });
 });
 
@@ -78,6 +102,8 @@ describe("parseChampionRates", () => {
       },
       tiers: null,
       live: [],
+      pool: null,
+      gamePatch: null,
     });
   });
 
@@ -97,9 +123,20 @@ describe("parseChampionRates", () => {
     };
     const rates = parseChampionRates(withTiers, "garen");
     expect(rates?.tiers).toEqual({ "tank-engine": 2 });
+    expect(rates?.pool).toBeNull();
+    expect(rates?.gamePatch).toBeNull();
     expect(rates?.live).toEqual([
       { slug: "heavy-crown", rarity: "gold", names: ["Heavy Crown", "沉重王冠"] },
     ]);
+  });
+
+  it("reads the reroll pool and the game's patch", () => {
+    const rates = parseChampionRates(
+      { ...body, pool: { "tank-engine": 2, rare: 5, odd: 9, text: "1" }, gamePatch: "26.21" },
+      "garen",
+    );
+    expect(rates?.pool).toEqual({ "tank-engine": 2, rare: 5 });
+    expect(rates?.gamePatch).toBe("26.21");
   });
 
   it("ignores an answer for another champion or an error body", () => {

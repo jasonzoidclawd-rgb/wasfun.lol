@@ -1,6 +1,7 @@
 // Plain-language status for the tray menu and the diagnostics panel. Pure.
 
 import type { ChampionTiers } from "../model/presentation";
+import { poolIsCurrent } from "../model/reroll";
 import type { PickLatency } from "./offer";
 import type { RatesState } from "./useChampionRates";
 import {
@@ -119,10 +120,13 @@ function rateSource(state: RatesState): string {
     case "failed":
       return `not available (${state.error}), tiers only`;
     case "ready": {
-      const { provider, patch, dataDate, augments, live } = state.rates;
+      const { provider, patch, dataDate, augments, live, gamePatch } = state.rates;
+      const reroll = poolIsCurrent(state.rates)
+        ? "reroll on"
+        : `reroll off (game ${gamePatch ?? "?"})`;
       return `${provider ?? "?"} ${patch ?? "?"} (${dataDate ?? "?"}), ${
         Object.keys(augments).length
-      } augments, ${live.length} live names`;
+      } augments, ${live.length} live names, ${reroll}`;
     }
   }
 }
