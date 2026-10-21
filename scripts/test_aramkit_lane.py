@@ -122,7 +122,19 @@ def item_slots(i: int) -> dict:
              {"rank": 2, "id": 3006, **_r(4000 + i, 0.07, 0.50)},  # Berserker's Greaves (boots)
              {"rank": 3, "id": 3047, **_r(2500, 0.04, 0.49)}]  # Plated Steelcaps (boots)
     variant = {"sampleCount": 60000, "pickRate": 0.71, "all": every, "slots": slots}
-    return {"filtered": variant, "unfiltered": variant}
+    # The unfiltered variant also lists, per item, the augments its buyers held (the real layout,
+    # Nocturne 16.20 read 2026-10-21): augment roster id, games, share of the item's games, win
+    # rate and ARAMKit's lift. Item 9999 stands for one an augment grants (absent from `filtered`).
+    a, b, c = (int(AUGMENTS[(i + n) % len(AUGMENTS)]) for n in range(3))
+
+    def fits(*rows):
+        return [{"id": x, "sampleCount": g, "pickRate": p, "winRate": w, "synergyDelta": d} for x, g, p, w, d in rows]
+    linked = [{**every[0], "augmentSpecific": fits((a, 5689 + i, 0.1884, 0.5959, 0.0781), (b, 300, 0.02, 0.6, -0.012),
+                                                   (3170, 900, 0.1, 0.55, 0.02), (999999, 800, 0.1, 0.5, 0.01))},
+              {**every[1], "augmentSpecific": fits((a, 4000, 0.2, 0.52, 0.01))},
+              every[2],
+              {"rank": 4, "id": 9999, **_r(66051, 0.5, 0.52), "augmentSpecific": fits((c, 66051, 0.8784, 0.5219, 0.0311))}]
+    return {"filtered": variant, "unfiltered": {**variant, "all": linked}}
 
 
 def quarter(doc):
@@ -290,6 +302,32 @@ class Normalize(unittest.TestCase):
         self.assertEqual([r["item"] for r in builds["items"]], ["3031", "3006", "3047"])
         self.assertEqual((report["buildsMissing"], report["buildsNotRecognised"]), ([], []))
         self.assertNotEqual(batch.champions[0].builds, batch.champions[1].builds)
+
+    def test_item_fits_list_the_items_bought_with_each_augment(self):
+        batch, report = self.batch()
+        champ = batch.champions[0]
+        fits = champ.builds["itemFits"]
+        a, b, c = (CATALOG[AUGMENTS[n]]["augmentId"] for n in range(3))
+        # keyed by our augmentNameId, most games first; rates in percent, lift in points
+        self.assertEqual(fits[a], [{"item": "3031", "games": 5689, "share": 18.84, "winRate": 59.59, "lift": 7.81},
+                                   {"item": "3006", "games": 4000, "share": 20.0, "winRate": 52.0, "lift": 1.0}])
+        self.assertEqual(fits[b], [{"item": "3031", "games": 300, "share": 2.0, "winRate": 60.0, "lift": -1.2}])
+        # an item an augment grants is not a buy: left out
+        self.assertNotIn(c, fits)
+        # a Headliner upgrade or an augment our catalog lacks is reported and dropped
+        cid = champ.source_champion_id
+        self.assertIn([cid, ["3170", "999999"]], report["itemFitsNotInCatalog"])
+        self.assertNotEqual(batch.champions[0].builds["itemFits"], batch.champions[1].builds["itemFits"])
+
+    def test_unreadable_item_fits_are_reported_and_only_they_are_left_out(self):
+        def break_one(glob, index, details):
+            details[next(iter(details))]["all"]["items"]["unfiltered"]["all"][0]["augmentSpecific"][0]["winRate"] = "high"
+        batch, report = self.batch(break_one)
+        broken = batch.champions[0]
+        self.assertNotIn("itemFits", broken.builds)
+        self.assertTrue(broken.builds["families"])
+        self.assertEqual(report["itemFitsNotRecognised"][0][0], broken.source_champion_id)
+        self.assertTrue(all("itemFits" in c.builds for c in batch.champions[1:]))
 
     def test_summoners_skill_orders_and_augment_pairs_ride_along(self):
         batch, report = self.batch()
@@ -487,6 +525,19 @@ class Lane(unittest.TestCase):
         errors = lane.validate_stats_feeds.validate(self.dir).errors
         self.assertTrue(any("core: rate 140.0" in e for e in errors), errors)
         self.assertTrue(any("later: items" in e for e in errors), errors)
+
+    def test_item_fits_reach_the_feed_and_the_validator_checks_them(self):
+        self.refresh(FakeSite())
+        path = self.dir / "champion-build-feed.json"
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        fits = next(iter(doc["champions"].values()))["builds"]["itemFits"]
+        rows = next(iter(fits.values()))
+        self.assertEqual(sorted(rows[0]), ["games", "item", "lift", "share", "winRate"])
+        self.assertEqual(lane.validate_stats_feeds.validate(self.dir).errors, [])
+        rows[0]["lift"] = 781.0
+        path.write_text(json.dumps(doc), encoding="utf-8")
+        errors = lane.validate_stats_feeds.validate(self.dir).errors
+        self.assertTrue(any("lift 781.0" in e for e in errors), errors)
 
     def test_unchanged_release_reads_only_the_page(self):
         self.refresh(FakeSite())

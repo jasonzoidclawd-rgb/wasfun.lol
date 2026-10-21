@@ -2,19 +2,9 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { Link } from "@/i18n/navigation";
-import { EntityFrame } from "@/components/entities/EntityFrame";
 import { Delta } from "@/components/ui/broadcast";
-import { NO_BOOTS, type BuildItemInfo, type BuildRow, type ChampionBuilds } from "@/lib/champions/champion-builds";
-
-const k = (n: number) => (n >= 1000 ? `${(n / 1000).toFixed(n >= 10000 ? 0 : 1)}k` : String(n));
-const pct = (v: number) => (
-  <>
-    {v.toFixed(1)}
-    <span className="text-[0.6em] text-[var(--color-text-muted)]">%</span>
-  </>
-);
-const SUB = "font-display text-[11px] font-bold uppercase leading-none tracking-[.1em] text-[var(--color-text-muted)]";
+import type { BuildItemInfo, BuildRow, ChampionBuilds } from "@/lib/champions/champion-builds";
+import { BuildItemIcon, BuildItemLink, familyChip, itemName, k, MostBuiltTag, pct, SUB } from "./build-parts";
 
 /**
  * A champion's item builds on the Plan tab (lib/champions/champion-builds):
@@ -45,37 +35,15 @@ export function ChampionBuildOrder({
   const core = family?.cores[ci] ?? family?.cores[0] ?? null;
   const route = core?.routes[0] ?? null;
 
-  const name = (id: string) => (id === NO_BOOTS ? t("noBoots") : (items[id]?.name ?? `#${id}`));
+  const name = (id: string) => itemName(items, id, t("noBoots"));
   const familyName = (key: string) => (t.has(`family.${key}`) ? t(`family.${key}`) : key);
-  const icon = (id: string, size: number) =>
-    id === NO_BOOTS ? (
-      <span
-        aria-hidden="true"
-        className="inline-flex shrink-0 items-center justify-center border border-dashed border-[var(--color-border-hover)] text-[var(--color-text-muted)]"
-        style={{ width: size, height: size }}
-      >
-        —
-      </span>
-    ) : (
-      <EntityFrame src={items[id]?.icon} name={name(id)} grade={null} size={size} decorative />
-    );
-  const itemLink = (id: string, children: React.ReactNode, className = "") => {
-    const href = id === NO_BOOTS ? null : items[id]?.href;
-    return href ? (
-      <Link href={href} className={`hover:underline ${className}`}>
-        {children}
-      </Link>
-    ) : (
-      <span className={className}>{children}</span>
-    );
-  };
+  const icon = (id: string, size: number) => <BuildItemIcon id={id} items={items} name={name(id)} size={size} />;
+  const itemLink = (id: string, children: React.ReactNode, className = "") => (
+    <BuildItemLink id={id} items={items} className={className}>
+      {children}
+    </BuildItemLink>
+  );
   const dim = (r: BuildRow) => (r.games < minGames ? "opacity-50" : "");
-  const chip = (active: boolean) =>
-    `h-9 border px-3 font-display text-[13px] font-bold uppercase leading-none tracking-[.06em] transition-colors ${
-      active
-        ? "border-[var(--color-neon-primary)] text-[var(--color-text-primary)]"
-        : "border-[var(--color-border-hover)] text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)]"
-    }`;
   const stat = (r: BuildRow, vsTitle: string) => (
     <span className="flex shrink-0 items-baseline justify-end gap-x-2 tabular">
       <span className="font-display text-[17px] font-bold leading-none text-[var(--color-text-primary)]">{pct(r.wr)}</span>
@@ -125,7 +93,7 @@ export function ChampionBuildOrder({
               <button
                 key={f.key}
                 type="button"
-                className={chip(i === fi)}
+                className={familyChip(i === fi)}
                 aria-pressed={i === fi}
                 onClick={() => {
                   setFi(i);
@@ -159,11 +127,7 @@ export function ChampionBuildOrder({
                       <span className="block truncate text-[14px] font-semibold text-[var(--color-text-primary)]">{c.items.map(name).join(" · ")}</span>
                       <span className="flex flex-wrap items-center gap-x-2 text-[12.5px] font-medium text-[var(--color-text-muted)] tabular">
                         {tc("pickStagesGames", { games: k(c.games) })}
-                        {c.mostBuilt && (
-                          <span className="inline-block whitespace-nowrap border border-[var(--color-border-hover)] px-1.5 py-0.5 font-display text-[10px] font-bold uppercase leading-none tracking-[.08em] text-[var(--color-text-secondary)]">
-                            {t("mostBuilt")}
-                          </span>
-                        )}
+                        {c.mostBuilt && <MostBuiltTag>{t("mostBuilt")}</MostBuiltTag>}
                       </span>
                     </span>
                     <span className="col-span-2 sm:col-span-1">{stat(c, t("vsFamily"))}</span>

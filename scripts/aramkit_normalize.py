@@ -321,6 +321,60 @@ def _builds(cid: str, payload: object, found: dict) -> dict | None:
             "families": _by_games(families), "slots": slots, "items": _by_games(every)[:MAX_ALL_ITEMS]}
 
 
+# Items bought with each augment, per champion (champion-details `items.unfiltered.all[].augmentSpecific`).
+FITS_VARIANT = "unfiltered"
+MAX_FITS_PER_AUGMENT = 8
+
+
+def _lift(value: object, where: str) -> float:
+    """ARAMKit's synergyDelta, a 0..1-scale difference, in points."""
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not -1 <= value <= 1:
+        raise BatchValidationError(f"{where}: synergyDelta {value!r} is not a difference of rates")
+    return round(value * 100, 2)
+
+
+def _item_fits(cid: str, payload: object, catalog: dict[str, dict], found: dict) -> dict | None:
+    """champion-details `items.unfiltered.all[].augmentSpecific` → for each augment (our
+    augmentNameId), the items this champion's players bought while holding it: games, the share of
+    the item's games that held the augment, the win rate of those games and ARAMKit's lift (points),
+    most games first. Only items the filtered variant lists count, so an item an augment grants is
+    never offered as a buy. Unreadable rows are reported and the champion keeps its builds without
+    fits; an augment our catalog lacks (or a Headliner upgrade) is reported and dropped."""
+    items = (payload.get("items") or {}) if isinstance(payload, dict) else {}
+    linked = (items.get(FITS_VARIANT) or {}).get("all")
+    buyable = {str(r.get("id")) for r in ((items.get(BUILD_VARIANT) or {}).get("all") or []) if isinstance(r, dict)}
+    if not isinstance(linked, list) or not buyable:
+        return None
+    where = f"champion-details/{cid} items.{FITS_VARIANT}"
+    fits: dict[str, list[dict]] = {}
+    unknown: list[str] = []
+    try:
+        for row in linked:
+            if not isinstance(row, dict) or not row.get("augmentSpecific"):
+                continue
+            item = _item_id(row.get("id"), f"{where} item")
+            if item not in buyable:
+                continue
+            for fit in row["augmentSpecific"]:
+                fw = f"{where} item {item} augment"
+                if not isinstance(fit, dict):
+                    raise BatchValidationError(f"{fw}: not a row")
+                roster = source_id(fit.get("id"), f"{fw} id")
+                augment = (catalog.get(roster) or {}).get("augmentId")
+                if roster in HEADLINER_UPGRADE_IDS or not augment:
+                    if roster not in unknown:
+                        unknown.append(roster)
+                    continue
+                fits.setdefault(augment, []).append(
+                    {"item": item, **_rates(fit, fw), "lift": _lift(fit.get("synergyDelta"), fw)})
+    except BatchValidationError as exc:
+        found["itemFitsNotRecognised"].append([cid, str(exc)[:160]])
+        return None
+    if unknown:
+        found["itemFitsNotInCatalog"].append([cid, unknown])
+    return {augment: _by_games(rows)[:MAX_FITS_PER_AUGMENT] for augment, rows in fits.items()}
+
+
 # Summoner spell pairs, skill max orders and augment pairs per champion (champion-details
 # `summoners`, `skills`, `augmentCombinations`). ARAMKit lists at most a handful of each.
 MAX_LOADOUT_ROWS = 10
@@ -587,6 +641,7 @@ class AramkitNormalizer:
                                   "stageRowsWithoutAllStagesRow": [], "stagesBeyondLastPick": [], "highBracketFileMissing": [],
                                   "profileFieldsNotRecognised": [], "highBracketListMissing": found_high,
                                   "buildsMissing": [], "buildsNotRecognised": [],
+                                  "itemFitsNotRecognised": [], "itemFitsNotInCatalog": [],
                                   "loadoutNotRecognised": [], "augmentPairsNotInCatalog": []}
         champions: list[NormalizedChampion] = []
         for cid in wanted:
@@ -596,6 +651,10 @@ class AramkitNormalizer:
             if detail is not None and detail_high is None and index_high is not None:
                 found["highBracketFileMissing"].append(cid)
             games = to_count(row.get("sampleCount"), f"{where} sampleCount")
+            builds = _builds(cid, detail, found) if detail is not None else None
+            fits = _item_fits(cid, detail, self.catalog, found) if builds is not None else None
+            if fits:
+                builds["itemFits"] = fits
             champions.append(NormalizedChampion(
                 source_champion_id=cid,
                 win_rate_pct=to_pct(row.get("winRate"), SCALE, f"{where} winRate"),  # type: ignore[arg-type]
@@ -607,7 +666,7 @@ class AramkitNormalizer:
                 blue_win_rate_pct=to_pct(row.get("blueWinRate"), SCALE, f"{where} blueWinRate"),
                 red_win_rate_pct=to_pct(row.get("redWinRate"), SCALE, f"{where} redWinRate"),
                 profile=_profile(cid, detail, found),
-                builds=_builds(cid, detail, found) if detail is not None else None,
+                builds=builds,
                 loadout=_loadout(cid, detail, self.catalog, found) if detail is not None else None,
                 high=_bracket(high_rows.get(cid), f"champion-rankings.json (high) champion {cid}", games,
                               unknown_tiers),

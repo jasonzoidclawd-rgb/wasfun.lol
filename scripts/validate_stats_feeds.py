@@ -184,6 +184,14 @@ def _check_builds(rep: Report, where: str, builds) -> None:
         for r in rows:
             row(f"{where} builds slot {label}", r, "pickRate")
             items(f"{where} builds slot {label}", [r.get("item")])
+    for augment, rows in (builds.get("itemFits") or {}).items():
+        fw = f"{where} builds itemFits {augment}"
+        for r in rows:
+            row(fw, r)
+            items(fw, [r.get("item")])
+            lift = r.get("lift")
+            if isinstance(lift, bool) or not isinstance(lift, (int, float)) or not -100 <= lift <= 100:
+                rep.err(f"{fw}: lift {lift!r} is not a difference in points")
 
 
 def check_champion_builds(rep: Report, doc: dict) -> None:

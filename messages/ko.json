@@ -1270,12 +1270,6 @@
     "legendThin": "테두리: 데이터 부족 또는 출처 데이터의 확인되지 않은 단위에 좌우되는 등급",
     "legendSource": "등급과 승률은 전체 챔피언 합계입니다: 데이터 출처는 증강 결과를 챔피언별이 아닌 전체 합계로만 공개합니다. '등장'은 출처가 표시하는 {champion}의 등장률입니다(정의가 없으므로 선택률이 아닙니다). 출처는 챔피언마다 일부 증강만 표시하므로 나머지는 미표시로 나타냅니다.",
     "items": "아이템",
-    "bootsLine": "승률 {win}% · 선택 {pick}%",
-    "buildOrderHeading": "빌드 순서 · 승률 높은 순",
-    "mostBuilt": "가장 많이 사용",
-    "buildCloseCall": "박빙: #{a}와(과) #{b}은(는) 너무 비슷해 구분할 수 없습니다.",
-    "buildCaveat": "1% 이상의 판에서 쓰인 경로만 표시합니다. 승률은 그 경로를 완성한 판만 계산하므로, {champion}의 전체 승률이 아니라 경로끼리 비교하세요.",
-    "noBuilds": "아직 순위를 매길 만큼 흔한 빌드 순서가 없습니다.",
     "noAds": "이 화면에는 누구에게도 광고나 업그레이드 안내가 없습니다.",
     "unavailable": "지금은 등급을 표시할 수 없습니다.",
     "gradeLabel": "등급 {letter}, 전체 챔피언 합계",
@@ -1284,9 +1278,6 @@
     "howWeRank": "등급 산정 방법",
     "openPick": "{champion} 선택 화면 열기",
     "offlineReady": "오프라인용으로 저장됨",
-    "gradeLabelOwn": "등급 {letter}",
-    "winShort": "승률 {win}%",
-    "pickShort": "선택 {pick}%",
     "staleWarning": "이틀 넘게 지난 데이터",
     "mixedRarities": "희귀도가 다른 카드입니다. 등급은 희귀도별로 매기므로 하나를 고를 수 없습니다. 등급을 비교하세요.",
     "cardLineUnlisted": "전체 챔피언 승률 {win}% · {champion} 미표시",
@@ -1783,7 +1774,13 @@
       "utility": "유틸리티",
       "hybrid": "하이브리드"
     },
-    "mostBuilt": "가장 많이 사용"
+    "mostBuilt": "가장 많이 사용",
+    "pickFoot": "{min}게임 이상인 핵심 빌드를 승률순으로 정렬했습니다. 초록·빨강 숫자는 같은 빌드 계열과 비교한 값입니다.",
+    "allBuilds": "플랜 탭에서 전체 빌드 보기",
+    "fitsTitle": "고른 증강에 맞는 아이템",
+    "fitsHint": "고른 증강에서 「이걸 골랐어요」를 누르면, 이 챔피언이 그 증강을 들고 승률이 가장 높았던 아이템이 여기 나와요.",
+    "fitsNone": "고른 증강에는 아직 {min}판 이상 데이터가 있는 아이템이 없어요.",
+    "fitsLift": "ARAMKit 리프트: 이 증강을 들었을 때 이 아이템이 더하는 승률(포인트)"
   },
   "loadout": {
     "title": "{champion} 세팅",

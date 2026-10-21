@@ -30,7 +30,7 @@ jobs:
         env:
           CHAMPION: ${{ github.event.inputs.champion || '56' }}
           CHECK: ${{ github.event.inputs.check || 'no' }}
-        run: cd scripts && python3 aramkit_shape.py --champion "$CHAMPION" --items $([ "$CHECK" = yes ] && echo --check)
+        run: cd scripts && python3 aramkit_shape.py --champion "$CHAMPION" --items --augments $([ "$CHECK" = yes ] && echo --check)
       - name: Print the summoner spell catalog (CommunityDragon, written to this checkout only)
         if: ${{ github.event.inputs.check == 'yes' }}
         run: |

@@ -1270,12 +1270,6 @@
     "legendThin": "Viền ngoài: dữ liệu mỏng, hoặc hạng phụ thuộc vào một đơn vị chưa xác nhận trong dữ liệu của nguồn",
     "legendSource": "Hạng và tỉ lệ thắng tính trên mọi tướng: nguồn dữ liệu công bố kết quả Lõi Nâng Cấp gộp chung mọi tướng, không theo từng tướng. “Xuất hiện” là tỉ lệ xuất hiện của nguồn trên {champion}, khi nguồn có liệt kê (nguồn không định nghĩa nó, nên đây không phải tỉ lệ chọn); nguồn chỉ liệt kê vài Lõi Nâng Cấp cho mỗi tướng, nên phần còn lại được đánh dấu là không có trong danh sách.",
     "items": "Trang bị",
-    "bootsLine": "thắng {win}% · chọn {pick}%",
-    "buildOrderHeading": "Thứ tự lên đồ · tỉ lệ thắng cao nhất trước",
-    "mostBuilt": "Lên nhiều nhất",
-    "buildCloseCall": "Sát nút: #{a} và #{b} quá gần nhau để phân định.",
-    "buildCaveat": "Các đường lên đồ xuất hiện trong ít nhất 1% số trận. Tỉ lệ thắng chỉ tính các trận đã hoàn thành đường lên đồ, nên hãy so sánh các đường với nhau, không so với tỉ lệ thắng chung của {champion}.",
-    "noBuilds": "Chưa có thứ tự lên đồ nào đủ phổ biến để xếp hạng.",
     "noAds": "Không có quảng cáo và không có lời mời nâng cấp trên màn hình này, cho tất cả mọi người.",
     "unavailable": "Hiện chưa có hạng.",
     "gradeLabel": "Hạng {letter}, trên mọi tướng",
@@ -1284,9 +1278,6 @@
     "howWeRank": "Cách chúng tôi xếp hạng",
     "openPick": "Mở màn hình Chọn cho {champion}",
     "offlineReady": "Đã lưu để dùng ngoại tuyến",
-    "gradeLabelOwn": "Hạng {letter}",
-    "winShort": "thắng {win}%",
-    "pickShort": "chọn {pick}%",
     "staleWarning": "đã cũ hơn hai ngày",
     "mixedRarities": "Các thẻ này thuộc độ hiếm khác nhau. Mỗi độ hiếm được xếp hạng trong nhóm riêng, nên không có một lựa chọn duy nhất: hãy so sánh các hạng.",
     "cardLineUnlisted": "thắng {win}% trên mọi tướng · không có trong danh sách của {champion}",
@@ -1783,7 +1774,13 @@
       "utility": "Hỗ trợ",
       "hybrid": "Lai"
     },
-    "mostBuilt": "Lên nhiều nhất"
+    "mostBuilt": "Lên nhiều nhất",
+    "pickFoot": "Xếp theo tỉ lệ thắng trong các bộ cốt lõi có từ {min} trận; số xanh hoặc đỏ so một bộ với nhóm build của nó.",
+    "allBuilds": "Xem mọi build ở thẻ Kế hoạch",
+    "fitsTitle": "Trang bị hợp Lõi Nâng Cấp của bạn",
+    "fitsHint": "Bấm “Đã lấy” ở Lõi Nâng Cấp bạn chọn, các trang bị mà tướng này thắng nhiều nhất khi có lõi đó sẽ hiện ở đây.",
+    "fitsNone": "Lõi Nâng Cấp bạn chọn chưa có trang bị nào đủ {min}+ trận.",
+    "fitsLift": "Mức tăng theo ARAMKit của trang bị này với Lõi Nâng Cấp này, tính bằng điểm"
   },
   "loadout": {
     "title": "Thiết lập của {champion}",

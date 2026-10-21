@@ -1270,12 +1270,6 @@
     "legendThin": "Umrandet: dünne Datenlage oder eine Note, die von einer unbestätigten Einheit in den Quelldaten abhängt",
     "legendSource": "Noten und Siegesraten gelten über alle Champions: Die Datenquelle veröffentlicht Verstärkungsergebnisse für alle Champions zusammen, nicht pro Champion. „Gesehen“ ist die Erscheinungsrate der Quelle bei {champion}, sofern sie eine angibt (sie definiert sie nicht, daher ist es keine Pickrate); sie listet nur wenige Verstärkungen pro Champion, die übrigen sind als nicht gelistet markiert.",
     "items": "Gegenstände",
-    "bootsLine": "Sieg {win} % · Pick {pick} %",
-    "buildOrderHeading": "Kaufreihenfolge · höchste Siegesrate zuerst",
-    "mostBuilt": "Am häufigsten gebaut",
-    "buildCloseCall": "Knapp: #{a} und #{b} liegen zu nah beieinander.",
-    "buildCaveat": "Pfade, die in mindestens 1 % der Spiele gebaut wurden. Die Siegesrate zählt nur Spiele, in denen der Pfad abgeschlossen wurde – vergleiche Pfade also untereinander, nicht mit der Gesamt-Siegesrate von {champion}.",
-    "noBuilds": "Noch ist keine Kaufreihenfolge häufig genug für ein Ranking.",
     "noAds": "Keine Werbung und keine Upgrade-Hinweise auf diesem Bildschirm, für alle.",
     "unavailable": "Noten sind gerade nicht verfügbar.",
     "gradeLabel": "Note {letter}, über alle Champions",
@@ -1284,9 +1278,6 @@
     "howWeRank": "So ranken wir",
     "openPick": "Wahlbildschirm für {champion} öffnen",
     "offlineReady": "Für die Offline-Nutzung gespeichert",
-    "gradeLabelOwn": "Note {letter}",
-    "winShort": "Sieg {win} %",
-    "pickShort": "Pick {pick} %",
     "staleWarning": "älter als zwei Tage",
     "mixedRarities": "Diese Karten haben verschiedene Seltenheiten. Jede Seltenheit wird gegen ihr eigenes Feld benotet, daher gibt es keine eindeutige Empfehlung: Vergleiche die Noten.",
     "cardLineUnlisted": "Sieg {win} % über alle Champions · nicht gelistet für {champion}",
@@ -1783,7 +1774,13 @@
       "utility": "Nutzen",
       "hybrid": "Hybrid"
     },
-    "mostBuilt": "Am häufigsten gebaut"
+    "mostBuilt": "Am häufigsten gebaut",
+    "pickFoot": "Nach Siegrate sortiert, nur Kerne mit {min}+ Spielen; die grüne oder rote Zahl vergleicht einen Kern mit seiner Build-Familie.",
+    "allBuilds": "Alle Builds im Plan-Tab",
+    "fitsTitle": "Items für deine Verstärkungen",
+    "fitsHint": "Tippe bei der Verstärkung, die du nimmst, auf „Genommen“, dann stehen hier die Items, mit denen dieser Champion damit am häufigsten gewann.",
+    "fitsNone": "Für deine Verstärkungen hat noch kein Item {min}+ Spiele.",
+    "fitsLift": "ARAMKits Zugewinn für dieses Item mit dieser Verstärkung, in Punkten"
   },
   "loadout": {
     "title": "Setup für {champion}",
