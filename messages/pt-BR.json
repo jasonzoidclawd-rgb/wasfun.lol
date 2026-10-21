@@ -1776,7 +1776,11 @@
     },
     "mostBuilt": "Mais construída",
     "pickFoot": "Ordenado por taxa de vitória entre núcleos com {min}+ partidas; o número verde ou vermelho compara um núcleo com sua família de build.",
-    "allBuilds": "Todas as builds na aba Plano"
+    "allBuilds": "Todas as builds na aba Plano",
+    "fitsTitle": "Itens para seus aumentos",
+    "fitsHint": "Toque em “Peguei esta” no aumento que você pegar, e os itens com que este campeão mais venceu usando-o aparecem aqui.",
+    "fitsNone": "Nenhum item tem {min}+ partidas com os aumentos que você pegou ainda.",
+    "fitsLift": "Ganho do ARAMKit para este item com este aumento, em pontos"
   },
   "loadout": {
     "title": "Configuração de {champion}",

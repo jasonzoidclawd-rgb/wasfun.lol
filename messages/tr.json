@@ -1776,7 +1776,11 @@
     },
     "mostBuilt": "En çok yapılan",
     "pickFoot": "{min}+ maçlık çekirdekler arasında kazanma oranına göre sıralı; yeşil veya kırmızı sayı bir çekirdeği kendi dizilim ailesiyle karşılaştırır.",
-    "allBuilds": "Tüm dizilimler Plan sekmesinde"
+    "allBuilds": "Tüm dizilimler Plan sekmesinde",
+    "fitsTitle": "Güçlendirmelerine uygun eşyalar",
+    "fitsHint": "Aldığın güçlendirmede “Bunu aldım”a dokun; bu şampiyonun onu taşırken en çok kazandığı eşyalar burada görünür.",
+    "fitsNone": "Aldığın güçlendirmelerle henüz {min}+ maçı olan eşya yok.",
+    "fitsLift": "Bu güçlendirmeyle bu eşya için ARAMKit artışı, puan olarak"
   },
   "loadout": {
     "title": "{champion} kurulumu",

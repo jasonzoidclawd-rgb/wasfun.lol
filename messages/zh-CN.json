@@ -1776,7 +1776,11 @@
     },
     "mostBuilt": "最多人出",
     "pickFoot": "按胜率排序，只比 {min} 场以上的核心；绿色或红色数字是和同流派相比。",
-    "allBuilds": "在攻略页看全部出装"
+    "allBuilds": "在攻略页看全部出装",
+    "fitsTitle": "配合你拿的海克斯",
+    "fitsHint": "在你拿的海克斯上点「选了这张」，这里就会列出这个英雄带着它时胜率最高的装备。",
+    "fitsNone": "你拿的海克斯还没有 {min} 场以上的搭配装备。",
+    "fitsLift": "ARAMKit 算的加成：带这张海克斯时这件装备多出的百分点"
   },
   "loadout": {
     "title": "{champion} 的出场配置",

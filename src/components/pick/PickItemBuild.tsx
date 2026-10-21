@@ -4,11 +4,17 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { Delta } from "@/components/ui/broadcast";
-import type { BuildItemInfo, BuildRow, ChampionBuilds } from "@/lib/champions/champion-builds";
+import { AugmentIcon } from "@/components/augments/AugmentIcon";
+import { fitsForAugments, type BuildItemInfo, type BuildRow, type ChampionBuilds } from "@/lib/champions/champion-builds";
+import type { Rarity } from "@/lib/score/engine";
 import { BuildItemIcon, BuildItemLink, familyChip, itemName, MostBuiltTag, pct, SUB } from "@/components/champion-plans/build-parts";
 
 /** Cores listed per family; the most played core is added after them when it is not among them. */
 const CORES = 3;
+/** Items listed per augment taken. */
+const FITS = 3;
+
+export type HeldAugment = { id: string; name: string; icon: string | null; rarity: Rarity };
 
 /**
  * The Pick screen's item panel: the champion's ARAMKit builds as the Plan tab
@@ -16,7 +22,8 @@ const CORES = 3;
  * fights. Pick a build family, then a core (best win rate first among cores
  * with enough games, the most played one marked); the chosen core shows its
  * most common buy order, its best boots and its best starters. The full table
- * lives on the Plan tab.
+ * lives on the Plan tab. Above them, once the player says which augments they
+ * took, the items this champion's players did best with while holding each one.
  */
 export function PickItemBuild({
   slug,
@@ -24,12 +31,18 @@ export function PickItemBuild({
   items,
   source,
   minGames,
+  held = [],
+  onClearHeld = null,
 }: {
   slug: string;
   builds: ChampionBuilds;
   items: Record<string, BuildItemInfo>;
   source: string;
   minGames: number;
+  /** The augments taken this game, in order. */
+  held?: HeldAugment[];
+  /** Forgets the augments taken; null when another section offers it. */
+  onClearHeld?: (() => void) | null;
 }) {
   const t = useTranslations("itemBuild");
   const tp = useTranslations("pick");
@@ -42,6 +55,8 @@ export function PickItemBuild({
   if (most && !shown.includes(most)) shown.push(most);
   const core = shown[ci] ?? shown[0] ?? null;
   const route = core?.routes[0] ?? null;
+  const hasFits = Object.keys(builds.fits).length > 0;
+  const fits = fitsForAugments(builds, held.map((a) => a.id), minGames, FITS);
 
   const name = (id: string) => itemName(items, id, t("noBoots"));
   const familyName = (key: string) => (t.has(`family.${key}`) ? t(`family.${key}`) : key);
@@ -100,6 +115,52 @@ export function PickItemBuild({
         </h2>
         <span className={SUB}>{source}</span>
       </div>
+
+      {hasFits && (
+        <div className="mb-4 border-b-2 border-[var(--color-border-hover)] pb-3">
+          <div className="mb-1 flex items-baseline justify-between gap-3">
+            <span className={SUB}>{t("fitsTitle")}</span>
+            {onClearHeld && held.length > 0 && (
+              <button type="button" onClick={onClearHeld} className="min-h-11 px-1 text-[12px] font-semibold text-[var(--color-text-muted)] underline">
+                {tp("clear")}
+              </button>
+            )}
+          </div>
+          {held.length === 0 ? (
+            <p className="text-[13px] font-medium leading-snug text-[var(--color-text-secondary)]">{t("fitsHint")}</p>
+          ) : fits.length === 0 ? (
+            <p className="text-[13px] font-medium leading-snug text-[var(--color-text-secondary)]">{t("fitsNone", { min: minGames })}</p>
+          ) : (
+            fits.map(({ augment, rows }) => {
+              const a = held.find((h) => h.id === augment)!;
+              return (
+                <div key={augment} className="mt-2">
+                  <div className="mb-1 flex items-center gap-2">
+                    <span aria-hidden="true" className="shrink-0">
+                      <AugmentIcon src={a.icon} name="" rarity={a.rarity} label="" size={22} />
+                    </span>
+                    <span className="truncate text-[13px] font-bold text-[var(--color-text-primary)]">{a.name}</span>
+                  </div>
+                  {rows.map((r) => (
+                    <div key={r.item} className="flex items-center gap-x-2 border-b border-[var(--color-border-row)] py-1.5">
+                      <BuildItemIcon id={r.item} items={items} name={name(r.item)} size={24} />
+                      <span className="min-w-0 flex-1 truncate text-[13px] font-medium text-[var(--color-text-secondary)]">
+                        <BuildItemLink id={r.item} items={items}>
+                          {name(r.item)}
+                        </BuildItemLink>
+                      </span>
+                      <span className="flex shrink-0 items-baseline gap-x-1.5 tabular">
+                        <span className="font-display text-[15px] font-bold leading-none text-[var(--color-text-primary)]">{pct(r.wr)}</span>
+                        <Delta value={r.lift} className="text-[11px]" title={t("fitsLift")} />
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              );
+            })
+          )}
+        </div>
+      )}
 
       {builds.families.length > 1 && (
         <div className="mb-3 flex flex-wrap gap-1.5" role="group" aria-label={t("familiesLabel")}>

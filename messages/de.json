@@ -1776,7 +1776,11 @@
     },
     "mostBuilt": "Am häufigsten gebaut",
     "pickFoot": "Nach Siegrate sortiert, nur Kerne mit {min}+ Spielen; die grüne oder rote Zahl vergleicht einen Kern mit seiner Build-Familie.",
-    "allBuilds": "Alle Builds im Plan-Tab"
+    "allBuilds": "Alle Builds im Plan-Tab",
+    "fitsTitle": "Items für deine Verstärkungen",
+    "fitsHint": "Tippe bei der Verstärkung, die du nimmst, auf „Genommen“, dann stehen hier die Items, mit denen dieser Champion damit am häufigsten gewann.",
+    "fitsNone": "Für deine Verstärkungen hat noch kein Item {min}+ Spiele.",
+    "fitsLift": "ARAMKits Zugewinn für dieses Item mit dieser Verstärkung, in Punkten"
   },
   "loadout": {
     "title": "Setup für {champion}",

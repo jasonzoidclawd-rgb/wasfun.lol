@@ -1776,7 +1776,11 @@
     },
     "mostBuilt": "Najczęściej budowane",
     "pickFoot": "Według współczynnika zwycięstw wśród rdzeni z {min}+ grami; zielona lub czerwona liczba porównuje rdzeń z jego rodziną buildów.",
-    "allBuilds": "Wszystkie buildy w zakładce Plan"
+    "allBuilds": "Wszystkie buildy w zakładce Plan",
+    "fitsTitle": "Przedmioty do twoich ulepszeń",
+    "fitsHint": "Stuknij „Wziąłem to” przy wybranym ulepszeniu, a tu pojawią się przedmioty, z którymi ten bohater z nim najczęściej wygrywał.",
+    "fitsNone": "Żaden przedmiot nie ma jeszcze {min}+ gier z twoimi ulepszeniami.",
+    "fitsLift": "Wzrost wg ARAMKit dla tego przedmiotu z tym ulepszeniem, w punktach"
   },
   "loadout": {
     "title": "Ustawienia: {champion}",

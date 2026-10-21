@@ -1776,7 +1776,11 @@
     },
     "mostBuilt": "Le plus construit",
     "pickFoot": "Classés par taux de victoire parmi les cœurs à {min}+ parties ; le chiffre vert ou rouge compare un cœur à sa famille de build.",
-    "allBuilds": "Tous les builds dans l'onglet Plan"
+    "allBuilds": "Tous les builds dans l'onglet Plan",
+    "fitsTitle": "Objets pour vos augments",
+    "fitsHint": "Touchez « Pris » sur l'augment choisi : les objets avec lesquels ce champion a le plus gagné en le portant s'affichent ici.",
+    "fitsNone": "Aucun objet n'a encore {min}+ parties avec les augments choisis.",
+    "fitsLift": "Gain selon ARAMKit pour cet objet avec cet augment, en points"
   },
   "loadout": {
     "title": "Configuration de {champion}",

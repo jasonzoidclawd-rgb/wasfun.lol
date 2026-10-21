@@ -89,14 +89,23 @@ export function PickScreen({
   // when the next one starts, and never applied to this screen.
   const stored = useThisGame();
   const now = useSyncExternalStore(noSubscribe, minuteNow, () => 0);
-  const game = member && isLive(stored, payload.champion.slug, payload.meta.patch, now) ? stored : null;
+  const live = isLive(stored, payload.champion.slug, payload.meta.patch, now) ? stored : null;
+  const game = member ? live : null;
+  // Anyone can say which card they took, for the items that fit their augments;
+  // the log then also shapes the grades, the odds and "This game", for members only.
+  const fitsShown = !!builds && Object.keys(builds.builds.fits).length > 0;
+  const canTake = member || fitsShown;
+  // a just-finished game's augments still pick the items until the next game starts
+  const finished = stored && stored.champion === payload.champion.slug && stored.patch === payload.meta.patch && nextLevel(stored) === null ? stored : null;
+  const lastGame = live ?? finished;
+  const held = lastGame ? heldIds(lastGame) : [];
   // a just-finished game stays on show until the next one starts
-  const shown = game ?? (member && stored && stored.champion === payload.champion.slug && stored.patch === payload.meta.patch && nextLevel(stored) === null ? stored : null);
+  const shown = member ? lastGame : null;
   const reading = readScreen(state, cards, payload.meta.tau, game ? { seen: seenIds(game), held: heldIds(game) } : null);
   const takeCard = (id: string) => {
-    const current = game ?? newGame(payload.champion.slug, payload.meta.patch);
-    // a finished game, or another champion's, is saved before a new one starts
-    if (stored && stored !== game) saveGame(stored, stored.patch ?? payload.meta.patch);
+    const current = live ?? newGame(payload.champion.slug, payload.meta.patch);
+    // a finished game, or another champion's, is saved before a new one starts (members keep saved games)
+    if (member && stored && stored !== live) saveGame(stored, stored.patch ?? payload.meta.patch);
     const logged = logScreen(current, {
       rarity: cards.get(id)!.rarity,
       onScreen: state.slots.map((s) => s.id),
@@ -189,7 +198,7 @@ export function PickScreen({
                   ) : (
                     <p className="mt-1 text-xs text-[var(--color-text-secondary)]">{t("pandoraDepends")}</p>
                   ))}
-                {member && state.slots.length === SCREEN_SIZE && (
+                {canTake && state.slots.length === SCREEN_SIZE && (
                   <button
                     type="button"
                     onClick={() => takeCard(c.id)}
@@ -352,7 +361,19 @@ export function PickScreen({
   );
 
   const items = builds && (
-    <PickItemBuild slug={payload.champion.slug} builds={builds.builds} items={builds.items} source={builds.source} minGames={builds.minGames} />
+    <PickItemBuild
+      slug={payload.champion.slug}
+      builds={builds.builds}
+      items={builds.items}
+      source={builds.source}
+      minGames={builds.minGames}
+      held={held.flatMap((id) => {
+        const c = cards.get(id);
+        return c ? [{ id, name: c.name, icon: c.icon, rarity: c.rarity }] : [];
+      })}
+      // members clear their log under "This game"
+      onClearHeld={member ? null : () => setThisGame(null)}
+    />
   );
 
   return (

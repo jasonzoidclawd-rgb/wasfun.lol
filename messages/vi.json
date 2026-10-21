@@ -1776,7 +1776,11 @@
     },
     "mostBuilt": "Lên nhiều nhất",
     "pickFoot": "Xếp theo tỉ lệ thắng trong các bộ cốt lõi có từ {min} trận; số xanh hoặc đỏ so một bộ với nhóm build của nó.",
-    "allBuilds": "Xem mọi build ở thẻ Kế hoạch"
+    "allBuilds": "Xem mọi build ở thẻ Kế hoạch",
+    "fitsTitle": "Trang bị hợp Lõi Nâng Cấp của bạn",
+    "fitsHint": "Bấm “Đã lấy” ở Lõi Nâng Cấp bạn chọn, các trang bị mà tướng này thắng nhiều nhất khi có lõi đó sẽ hiện ở đây.",
+    "fitsNone": "Lõi Nâng Cấp bạn chọn chưa có trang bị nào đủ {min}+ trận.",
+    "fitsLift": "Mức tăng theo ARAMKit của trang bị này với Lõi Nâng Cấp này, tính bằng điểm"
   },
   "loadout": {
     "title": "Thiết lập của {champion}",
