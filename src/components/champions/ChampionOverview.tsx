@@ -72,9 +72,9 @@ function StatCell({
 /**
  * Champion Overview from the canonical standalone prototype:
  * curated kit-fit augments on the left, Kit + Base stats on the right, and a
- * single route into the dedicated Plan surface. Global augment WR/PR stays
- * public only while its kill switch is on; champion-specific synergy remains
- * outside this component and member-gated.
+ * single route into the dedicated Plan surface. Augment WR/PR stay public
+ * only while their kill switch is on; they are the champion's own when
+ * `ownStats` (champion-specific provider rows), else all-champion values.
  */
 export async function ChampionOverview({
   championName,
@@ -83,6 +83,7 @@ export async function ChampionOverview({
   stats,
   augments,
   statsOn,
+  ownStats = false,
 }: {
   championName: string;
   championSlug: string;
@@ -90,6 +91,7 @@ export async function ChampionOverview({
   stats: ChampionOverviewStat[];
   augments: ChampionOverviewAugment[];
   statsOn: boolean;
+  ownStats?: boolean;
 }) {
   const t = await getTranslations("champion");
   const tb = await getTranslations("bc");
@@ -116,7 +118,7 @@ export async function ChampionOverview({
           {t("overviewSynergyTitle")}
         </h2>
         <p className="mb-2.5 mt-1.5 text-[14.5px] leading-[1.5] text-[var(--color-text-muted)]">
-          {t("overviewSynergyLead")}
+          {ownStats ? t("overviewSynergyLeadOwn", { champion: championName }) : t("overviewSynergyLead")}
         </p>
 
         {statsOn && augments.length > 0 && (
@@ -125,11 +127,11 @@ export async function ChampionOverview({
             <span />
             <span className="grid grid-cols-[minmax(0,1fr)_38px] gap-x-2 md:grid-cols-[minmax(0,1fr)_46px]">
               <span className="text-right text-[var(--color-text-primary)]">{tb("wr")}</span>
-              <span>{tb("day")}</span>
+              <span>{ownStats ? null : tb("day")}</span>
             </span>
             <span className="grid grid-cols-[minmax(0,1fr)_38px] gap-x-2 md:grid-cols-[minmax(0,1fr)_46px]">
               <span className="text-right text-[var(--color-text-primary)]">{tb("pr")}</span>
-              <span>{tb("day")}</span>
+              <span>{ownStats ? null : tb("day")}</span>
             </span>
           </div>
         )}
@@ -168,7 +170,7 @@ export async function ChampionOverview({
           </ol>
         ) : (
           <p className="mt-2 text-[15px] font-medium leading-[1.5] text-[var(--color-text-secondary)]">
-            {t("overviewNoSynergy", { champion: championName })}
+            {t(ownStats ? "overviewNoSynergyOwn" : "overviewNoSynergy", { champion: championName })}
           </p>
         )}
 

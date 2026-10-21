@@ -173,6 +173,115 @@ class AugmentBaseCatalogTests(unittest.TestCase):
         self.assertTrue(codename["cdragon"]["kiwi"]["present"])
         self.assertIn("kiwi_chainreaction_name", codename["cdragon"]["kiwi"]["keys"])
 
+    def test_wiki_named_registry_rows_join_without_a_readable_kiwi_key(self):
+        # 26.20: CDragon had not unhashed the kiwi name keys of augments added
+        # since ~26.17, so Ultra Hydra and 20 others never reached the catalog.
+        roster = [
+            {"id": 2123, "augmentNameId": "Overloaded", "nameTRA": "Overloaded", "rarity": "kPrismatic"},
+            {"id": 2141, "augmentNameId": "Quest_UltraHydra", "nameTRA": "Ultra Hydra", "rarity": "kPrismatic",
+             "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/UltraHydra_small.png"},
+            # internal ids lie: PinCushion is Porcupine, Overkill is Pin Cushion
+            {"id": 2139, "augmentNameId": "PinCushion", "nameTRA": "Porcupine", "rarity": "kGold"},
+            {"id": 2135, "augmentNameId": "Overkill", "nameTRA": "Pin Cushion", "rarity": "kPrismatic"},
+            {"id": 2108, "augmentNameId": "SupportMain", "nameTRA": "Support Main", "rarity": "kSilver"},
+            {"id": 15, "augmentNameId": "CircleofDeath", "nameTRA": "Circle of Death", "rarity": "kPrismatic"},
+            {"id": 1015, "augmentNameId": "CircleofDeath", "nameTRA": "Circle of Death", "rarity": "kPrismatic"},
+            {"id": 2065, "augmentNameId": "ARAM_Terror", "nameTRA": "Terror", "rarity": "kSilver"},
+            {"id": 1424, "augmentNameId": "ARAM_MissingPingAugment", "nameTRA": "???", "rarity": "kPrismatic"},
+        ]
+        stringtables_by_locale = {"en": {"entries": {"kiwi_overloaded_name": "Overloaded"}}}
+        rosters_by_locale = {
+            "zh_tw": [
+                {"augmentNameId": "Quest_UltraHydra", "nameTRA": "究極九頭蛇"},
+                {"augmentNameId": "Overkill", "nameTRA": "針插"},
+            ],
+        }
+        wiki_rows = [
+            {"name": "Overloaded", "wikiRarity": "prismatic"},
+            {"name": "Ultra Hydra", "wikiRarity": "prismatic"},
+            {"name": "Pin Cushion", "wikiRarity": "prismatic"},
+            {"name": "Porcupine", "wikiRarity": "gold"},
+            {"name": "Circle of Death", "wikiRarity": "prismatic"},
+            {"name": "Terror", "wikiRarity": "gold"},
+            {"name": "Not In The Registry", "wikiRarity": "silver"},
+            {"name": "???", "wikiRarity": "prismatic"},
+        ]
+
+        catalog = build_base_catalog(
+            roster=roster,
+            arena_by_locale={"en": {"augments": []}},
+            stringtables_by_locale=stringtables_by_locale,
+            fetched_at="2026-10-11T00:00:00+00:00",
+            wiki_rows=wiki_rows,
+            rosters_by_locale=rosters_by_locale,
+        )
+
+        by_id = {augment["augmentId"]: augment for augment in catalog["augments"]}
+        self.assertEqual(set(by_id), {"Overloaded", "Quest_UltraHydra", "PinCushion", "Overkill"})
+        self.assertEqual(catalog["counts"]["wikiCorroboratedRows"], 3)
+        self.assertNotIn("membership", by_id["Overloaded"]["cdragon"])
+
+        hydra = by_id["Quest_UltraHydra"]
+        self.assertEqual(hydra["name"], "Ultra Hydra")
+        self.assertEqual(hydra["rarity"], "prismatic")
+        self.assertEqual(hydra["names"]["zh_tw"], "究極九頭蛇")
+        self.assertEqual(hydra["provenance"]["names"]["zh_tw"], "cdragon:cherry-augments:zh_tw.nameTRA")
+        self.assertEqual(hydra["names"]["ko"], "Ultra Hydra")
+        self.assertFalse(hydra["cdragon"]["kiwi"]["present"])
+        self.assertEqual(hydra["cdragon"]["membership"], {"source": "lol_wiki", "wikiName": "Ultra Hydra"})
+        self.assertFalse(hydra["definitionPlaceholder"])
+        self.assertTrue(hydra["icon"]["small"].endswith("UltraHydra_small.png"))
+
+        self.assertEqual(by_id["Overkill"]["name"], "Pin Cushion")
+        self.assertEqual(by_id["PinCushion"]["name"], "Porcupine")
+
+        report = catalog["reports"]["wikiMembership"]
+        self.assertEqual(report["ambiguous"], [
+            {"wikiName": "Circle of Death", "augmentNameIds": ["CircleofDeath", "CircleofDeath"]},
+        ])
+        self.assertEqual(report["rarityMismatch"][0]["augmentNameId"], "ARAM_Terror")
+        self.assertEqual(report["noRegistryRow"], [{"wikiName": "Not In The Registry"}])
+
+    def test_pentakill_headliner_upgrades_never_enter_the_catalog(self):
+        # 26.21: Pentakill's HEAVY/POWER/THRASH/DOOM screen lives in the augment registry
+        # (ids 3170-3173, blank 3176) but offers ability upgrades, not cards. Neither a kiwi
+        # name key nor a wiki row may admit them.
+        roster = [
+            {"id": 3170, "augmentNameId": "GoH_PentakillAug_Q", "nameTRA": "HEAVY", "rarity": "kGold"},
+            {"id": 3171, "augmentNameId": "GoH_PentakillAug_W", "nameTRA": "POWER", "rarity": "kGold"},
+            {"id": 3176, "augmentNameId": "Renamed_Later", "nameTRA": "THRASH", "rarity": "kGold"},
+            {"id": 2123, "augmentNameId": "Overloaded", "nameTRA": "Overloaded", "rarity": "kPrismatic"},
+        ]
+        catalog = build_base_catalog(
+            roster=roster,
+            arena_by_locale={"en": {"augments": []}},
+            stringtables_by_locale={"en": {"entries": {
+                "kiwi_GoH_PentakillAug_Q_name": "HEAVY",
+                "kiwi_overloaded_name": "Overloaded",
+            }}},
+            fetched_at="2026-10-21T00:00:00+00:00",
+            wiki_rows=[{"name": "POWER", "wikiRarity": "gold"}, {"name": "THRASH", "wikiRarity": "gold"}],
+        )
+
+        self.assertEqual([augment["augmentId"] for augment in catalog["augments"]], ["Overloaded"])
+        self.assertEqual(
+            [row["nameId"] for row in extract_augments(roster, {}, {}, stringtable={"entries": {
+                "kiwi_GoH_PentakillAug_Q_name": "HEAVY",
+            }})],
+            [],
+        )
+
+    def test_without_wiki_rows_the_kiwi_gate_alone_decides(self):
+        catalog = build_base_catalog(
+            roster=[{"augmentNameId": "Quest_UltraHydra", "nameTRA": "Ultra Hydra", "rarity": "kPrismatic"}],
+            arena_by_locale={"en": {"augments": []}},
+            stringtables_by_locale={"en": {"entries": {}}},
+            fetched_at="2026-10-11T00:00:00+00:00",
+        )
+
+        self.assertEqual(catalog["augments"], [])
+        self.assertEqual(catalog["counts"]["wikiCorroboratedRows"], 0)
+
     def test_hotfix_snapshot_uses_same_kiwi_definition_set_as_base_catalog(self):
         roster = [
             {

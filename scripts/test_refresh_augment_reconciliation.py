@@ -27,6 +27,12 @@ class Refresh(unittest.TestCase):
     def test_two_augments_confirmed_live_upstream(self):
         # the 2026-09-26 failure: upstream confirmed two unverified_legacy augments as live
         report, augments = load()
+        # the committed catalog may hold fewer than two legacy rows; demote removed ones to get two
+        legacy = [a for a in augments if a["availability"]["status"] == "unverified_legacy"]
+        removed = sorted((a for a in augments if a["availability"]["status"] == "removed"), key=lambda a: a["slug"])
+        for a in removed[: max(0, 2 - len(legacy))]:
+            a["availability"] = {**a["availability"], "status": "unverified_legacy"}
+        report = r.refreshed(report, augments)
         before = report["availability"]["byStatus"]
         moved = sorted(a["slug"] for a in augments if a["availability"]["status"] == "unverified_legacy")[:2]
         for a in augments:

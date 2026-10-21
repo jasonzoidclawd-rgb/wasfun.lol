@@ -32,6 +32,14 @@ class RenderedLintTests(unittest.TestCase):
         self.assertEqual(visible_text(html).strip(), "ok")
         self.assertEqual(run(html), [])
 
+    def test_provider_counts_sections_allow_only_game_counts(self):
+        html = (
+            '<section data-provider-counts><p>Akali 5.1k games · over 512,175 games</p>'
+            "<p>win 56.98%</p></section><p>based on 300 games</p>"
+        )
+        self.assertEqual(sorted(run(html)), ["count of games", "two-decimal percentage"])
+        self.assertIn("5.1k games", visible_text(html))
+
 
 if __name__ == "__main__":
     unittest.main()

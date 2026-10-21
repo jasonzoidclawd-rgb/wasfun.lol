@@ -1,16 +1,13 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import type { Locale } from "@/i18n/routing";
 import { overlayDownloadEnabled } from "@/lib/plans/flags";
-import { languageAlternates, localizedUrl } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "overlay" });
   return {
-    title: t("title"),
-    description: t("lead"),
-    alternates: { canonical: localizedUrl("/overlay", locale as Locale), languages: languageAlternates("/overlay") },
+    ...pageMetadata({ locale, path: "/overlay", title: t("title"), description: t("lead") }),
     // not indexed until there is something to download
     ...(overlayDownloadEnabled() ? {} : { robots: { index: false, follow: true } }),
   };

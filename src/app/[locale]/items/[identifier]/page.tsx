@@ -7,14 +7,16 @@ import { EntityFrame } from "@/components/entities/EntityFrame";
 import { itemGrade } from "@/lib/items/build-rate";
 import { itemClass, itemIdentifier, mayhemCatalog, mayhemCounterpart } from "@/lib/items/catalog";
 import { CLASS_LABEL_KEY, TAG_CHIP } from "@/components/items/item-labels";
-import { routing, type Locale } from "@/i18n/routing";
+import type { Locale } from "@/i18n/routing";
+import { PRERENDERED_LOCALES } from "@/i18n/locales";
 import type { Item } from "@/lib/types";
 import { localizedName } from "@/lib/i18n/localized-name";
 import { buildItemDetailJsonLd } from "@/lib/seo/item-detail";
 import { buildPatchSummary } from "@/lib/seo/patch-summary";
 import { readItemsFile } from "@/lib/data/read-public-file";
 import { readPatchClocks } from "@/lib/data/clocks";
-import { languageAlternates, localizedUrl } from "@/lib/site";
+import { localizedUrl } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 
 // Raw Riot API category identifier → translation key in items namespace.
 const CATEGORY_LABEL_KEY: Record<string, string> = {
@@ -155,13 +157,15 @@ function parseDescription(raw: string): ParsedDescription {
 
 // ─── Static params ────────────────────────────────────────────────────────────
 
-export const dynamicParams = false;
+// Languages outside PRERENDERED_LOCALES render on first visit; unknown
+// params still 404 through the page's own notFound().
+export const dynamicParams = true;
 
 export async function generateStaticParams() {
-  // No try/catch: with dynamicParams=false a data read failure must fail the
+  // No try/catch: a data read failure must fail the
   // build loudly instead of publishing a site with zero item pages.
   const data = await loadItemsData();
-  return routing.locales.flatMap((locale) => [
+  return PRERENDERED_LOCALES.flatMap((locale) => [
     ...data.mayhemExclusive.map((item) => ({
       locale,
       identifier: item.slug,
@@ -190,18 +194,7 @@ export async function generateMetadata({
   const route = `/items/${identifier}`;
   const title = t("metaDetailTitle", { name });
   const description = t("metaDetailDescription", { name });
-  const url = localizedUrl(route, locale as Locale);
-
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: url,
-      languages: languageAlternates(route),
-    },
-    openGraph: { title, description, url, locale },
-    twitter: { card: "summary_large_image", title, description },
-  };
+  return pageMetadata({ locale, path: route, title, description });
 }
 
 // ─── Styles ───────────────────────────────────────────────────────────────────

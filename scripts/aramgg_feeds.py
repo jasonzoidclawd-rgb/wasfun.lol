@@ -23,6 +23,7 @@ from datetime import timezone
 
 from aramgg_adapter_contract import (
     NOT_DEFINED,
+    PROFILE_UNITS,
     AramggApiContract,
     DroppedRows,
     NormalizedAramggBatch,
@@ -31,6 +32,7 @@ from aramgg_adapter_contract import (
 )
 from augment_stats_identity import resolve_augment
 from champion_slug_aliases import canonical_champion_slug
+from aramkit_item_sections import item_sections, load_item_catalog
 from datetime import datetime
 
 SCHEMA_VERSION = 1
@@ -143,6 +145,10 @@ def global_stats_rows(global_augments, identity_ctx) -> list[dict]:
             row["games"] = r.games
         if r.wins is not None:
             row["wins"] = r.wins
+        if r.source_rank is not None:
+            row["sourceRank"] = r.source_rank
+        if r.source_tier is not None:
+            row["sourceTier"] = r.source_tier
         rows.append(row)
     return rows
 
@@ -158,11 +164,11 @@ def _provenance(contract: AramggApiContract, batch: NormalizedAramggBatch, dropp
                 normalizer_report: dict | None) -> dict:
     obs = batch.observation
     return {
-        "provider": PROVIDER,
+        "provider": contract.provider,
         "providerSourceClaim": contract.provider_source_claim,
-        "authorityLineage": f"ARAMGG developer API ({contract.base_url})",
-        "transport": TRANSPORT,
-        "laneVersion": LANE_VERSION,
+        "authorityLineage": contract.authority_lineage or f"ARAMGG developer API ({contract.base_url})",
+        "transport": contract.transport,
+        "laneVersion": contract.lane_version,
         "endpoints": {e.capability: {"method": e.method, "path": e.path} for e in contract.endpoints},
         "population": {"region": contract.population_region, "queue": contract.population_queue},
         # set per feed below: "per-row games" only when that feed's rows carry games
@@ -200,6 +206,20 @@ def _units(scale: str | None, field_name: str, meaning: str | None) -> dict:
                      **({"confirmation": "ARAMGG developer documentation"} if defined else
                         {"note": f"scale documented ({scale}, converted once to percent); denominator not defined"})},
     }
+
+
+def _bracket_json(b) -> dict:
+    """A narrower-population copy (ARAMKit's high bracket) as feed JSON."""
+    out = {"winRate": b.win_rate_pct, "pickRate": b.pick_rate_pct, "games": b.games}
+    if b.source_tier is not None:
+        out["sourceTier"] = b.source_tier
+    return out
+
+
+def _sides_json(obj) -> dict | None:
+    if obj.blue_win_rate_pct is None and obj.red_win_rate_pct is None:
+        return None
+    return {"blue": obj.blue_win_rate_pct, "red": obj.red_win_rate_pct}
 
 
 def build_feeds(
@@ -254,6 +274,8 @@ def build_feeds(
             "rows[].population": f"{endpoint('global-augment-stats')} stats.source/stats.region",
             "rows[].winRatePopulation": f"{endpoint('global-augment-stats')} stats.winRateSource/winRateRegion, when set",
             "rows[].winRateMinimumGames": f"{endpoint('global-augment-stats')} stats.winRateMinimumGames, when set",
+            "rows[].sourceRank": f"{endpoint('global-augment-stats')} rank (1 = first), when given",
+            "rows[].sourceTier": f"{endpoint('global-augment-stats')} tier (1 = strongest, 5 = weakest), when given",
         },
         "units": _units(contract.source_rate_scale, "pickRate", contract.global_augment_pick_rate_denominator),
         "populations": {"rates": _populations(g.population for g in batch.global_augments),
@@ -271,6 +293,8 @@ def build_feeds(
     }
     champions: dict[str, dict] = {}
     failures: list[dict] = []
+    item_catalog: dict | None = None
+    unknown_items: set[str] = set()  # item ids in the provider's builds that our catalog lacks; their rows are left out
     for champ in batch.champions:
         slug, method = resolve_champion(champ)
         if slug is None:
@@ -298,12 +322,36 @@ def build_feeds(
                 row["games"] = r.games
             if r.wins is not None:
                 row["wins"] = r.wins
+            if r.stages:
+                row["stages"] = {str(st.stage): {"winRate": st.win_rate_pct, "pickRate": st.pick_rate_pct,
+                                                 "games": st.games} for st in sorted(r.stages, key=lambda st: st.stage)}
+            if (sides := _sides_json(r)) is not None:
+                row["sideWinRate"] = sides
+            if r.available_stages:
+                row["availableStages"] = list(r.available_stages)
+            if r.high is not None:
+                row["high"] = _bracket_json(r.high)
             rows.append(row)
         champions[slug] = {"sourceSlug": champ.source_champion_id, "identity": method, "winRate": champ.win_rate_pct,
                            "pickRate": champ.pick_rate_pct, "games": champ.games, "patch": obs.patch,
                            "dataDate": data_date, "augments": rows, "items": {}}
         if champ.source_tier is not None:
             champions[slug]["sourceTier"] = champ.source_tier
+        if champ.source_rank is not None:
+            champions[slug]["sourceRank"] = champ.source_rank
+        if (sides := _sides_json(champ)) is not None:
+            champions[slug]["sideWinRate"] = sides
+        if champ.profile:
+            champions[slug]["profile"] = dict(champ.profile)
+        if champ.high is not None:
+            champions[slug]["high"] = _bracket_json(champ.high)
+        if getattr(champ, "builds", None):
+            champions[slug]["builds"] = champ.builds
+            if item_catalog is None:
+                item_catalog = load_item_catalog()
+            champions[slug]["items"] = item_sections(champ.builds, champ.games, item_catalog, unknown_items)
+        for key, rows in (getattr(champ, "loadout", None) or {}).items():
+            champions[slug][key] = rows
         if champ.population:
             champions[slug]["population"] = champ.population
     if len(failures) > max(2, len(batch.champions) // 20):
@@ -327,12 +375,35 @@ def build_feeds(
             "champions.*.augments[].augmentId": "CDragon augmentNameId via the global list's identity resolution",
             "champions.*.augments[].sourceRank": f"{endpoint('champion-detail')} rank: the provider's recommendation order (1 = first)",
             "champions.*.augments[].sourceTier": f"{endpoint('champion-detail')} tier (1 = strongest, 5 = weakest)",
-            "champions.*.sourceTier": f"{endpoint('champion-index')} stats.tier (1 = strongest, 5 = weakest)",
+            "champions.*.augments[].stages": f"{endpoint('champion-detail')}: the pair at each augment pick "
+                                             "(1 = first pick), when the provider splits by pick order",
+            "champions.*.sourceTier": f"{endpoint('champion-index')} champion tier, in order (1 = strongest, 5 = weakest)",
             "champions.*.population": f"{endpoint('champion-index')} stats.source/stats.region",
-            "champions.*.items": "not provided by the ARAMGG developer contract in use",
+            "champions.*.sourceRank": f"{endpoint('champion-index')} rank (1 = first), when given",
+            "champions.*.sideWinRate": f"{endpoint('champion-index')} win rate on the blue and red side, when given",
+            "champions.*.profile": f"{endpoint('champion-detail')} champion.stats: per-game averages, "
+                                   "units in profileUnits, when given",
+            "champions.*.high": f"{endpoint('champion-index')} in the provider's high-rank bracket "
+                                "(a narrower population), when given; never mixed into the main row",
+            "champions.*.augments[].sideWinRate": f"{endpoint('champion-detail')} the pair's win rate per side, when given",
+            "champions.*.augments[].availableStages": f"{endpoint('champion-detail')} the picks the augment can be "
+                                                      "offered at, when given",
+            "champions.*.augments[].high": f"{endpoint('champion-detail')} in the high-rank bracket, when given",
+            "champions.*.items": (f"{endpoint('champion-detail')} builds (aramkit_item_sections): buy orders of "
+                                  "three items, boots and starting sets; pickRate = row games / champion games"
+                                  if item_catalog is not None else f"not provided by the {contract.provider} contract in use"),
+            "champions.*.summoners": f"{endpoint('champion-detail')} summoner spell pairs (Riot spell keys), "
+                                     "pickRate = share of the champion's games, when given",
+            "champions.*.skills": f"{endpoint('champion-detail')} skill max orders (first maxed first), when given",
+            "champions.*.augmentPairs": f"{endpoint('champion-detail')} the champion's best augment pairs "
+                                        "(augmentNameIds), pickRate = share of the champion's games, when given",
+            "champions.*.builds": f"{endpoint('champion-detail')} builds + items (the provider's filtered variant): "
+                                  "build families, core sets, buy orders with starters, boots and later items, and "
+                                  "items per build slot; rates in percent, each share of the row above it, when given",
         },
         "units": {**_units(contract.source_rate_scale, "appearanceRate", contract.champion_augment_pick_rate_denominator),
                   **_units(contract.source_rate_scale, "pickRate", contract.champion_pick_rate_denominator)},
+        "profileUnits": {name: PROFILE_UNITS[name] for name in sorted({n for c in batch.champions for n, _ in c.profile})},
         "populations": {
             "champions": _populations(c.population for c in batch.champions),
             "championAugments": _populations(
@@ -346,8 +417,11 @@ def build_feeds(
         "counts": {"champions": len(champions), "failures": len(failures), "augmentRows": len(all_rows),
                    "augmentRowsResolved": sum(1 for r in all_rows if r["augmentId"]),
                    "augmentRowsWithRate": sum(1 for r in all_rows if r["winRate"] is not None),
-                   "augmentRowsWithGames": sum(1 for r in all_rows if r.get("games"))},
+                   "augmentRowsWithGames": sum(1 for r in all_rows if r.get("games")),
+                   "augmentRowsWithStages": sum(1 for r in all_rows if r.get("stages"))},
         "failures": failures,
         "champions": champions,
     }
+    if unknown_items:
+        build_feed["itemIdsNotInCatalog"] = sorted(unknown_items)
     return stats_feed, build_feed

@@ -2,21 +2,24 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PickScreen } from "@/components/pick/PickScreen";
-import { routing, type Locale } from "@/i18n/routing";
+import { PRERENDERED_LOCALES } from "@/i18n/locales";
 import { readChampionsFile } from "@/lib/data/read-public-file";
+import { loadHeadliners, localizeHeadliners } from "@/lib/headliners";
 import { localizedName, type LocalizedNameRecord } from "@/lib/i18n/localized-name";
 import { loadIconIndex, loadItemNames } from "@/lib/score/assets";
 import { loadScorePack } from "@/lib/score/pack";
 import { buildPickPayload } from "@/lib/score/pick-payload";
-import { languageAlternates, localizedUrl } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 
 type Champ = LocalizedNameRecord & { slug: string; tier?: string | null };
 
-export const dynamicParams = false;
+// Languages outside PRERENDERED_LOCALES render on first visit; unknown
+// params still 404 through the page's own notFound().
+export const dynamicParams = true;
 
 export async function generateStaticParams() {
   const { champions } = await readChampionsFile<{ champions: Champ[] }>();
-  return routing.locales.flatMap((locale) => champions.map((c) => ({ locale, slug: c.slug })));
+  return PRERENDERED_LOCALES.flatMap((locale) => champions.map((c) => ({ locale, slug: c.slug })));
 }
 
 async function champion(slug: string): Promise<Champ | undefined> {
@@ -31,11 +34,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const t = await getTranslations({ locale, namespace: "pick" });
   const name = localizedName(c, locale);
   const route = `/pick/${slug}`;
-  return {
-    title: t("metaTitle", { champion: name }),
-    description: t("metaDescription", { champion: name }),
-    alternates: { canonical: localizedUrl(route, locale as Locale), languages: languageAlternates(route) },
-  };
+  return pageMetadata({ locale, path: route, title: t("metaTitle", { champion: name }), description: t("metaDescription", { champion: name }) });
 }
 
 export default async function PickPage({ params }: { params: Promise<{ locale: string; slug: string }> }) {
@@ -57,5 +56,8 @@ export default async function PickPage({ params }: { params: Promise<{ locale: s
       </div>
     );
   }
-  return <PickScreen payload={payload} championTier={c.tier ?? null} />;
+  // Bands only exist in live games once the client ships them; a PBE preview stays on /headliners.
+  const headlinerFile = await loadHeadliners();
+  const headliners = headlinerFile?.channel === "latest" ? localizeHeadliners(headlinerFile, locale) : null;
+  return <PickScreen payload={payload} championTier={c.tier ?? null} headliners={headliners} />;
 }

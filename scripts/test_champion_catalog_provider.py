@@ -80,6 +80,16 @@ class ChampionCatalogProviderTests(unittest.TestCase):
         self.assertEqual((out["augment-winrate-feed.json"]["source"], out["augment-winrate-feed.json"]["win_rates"]),
                          ("aramgg", {"A1": 60.5}))
 
+    def test_aramkit_owns_the_catalog_the_same_way(self):
+        result, out = run("aramkit")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        rows = {r["slug"]: r for r in out["champions.json"]["champions"]}
+        self.assertEqual((rows["ahri"]["tier"], rows["ahri"]["rank"]), ("S+", 1))
+        self.assertEqual(out["meta.json"]["source"], "https://aramkit.com")
+        aug = {r["slug"]: r for r in out["augments.json"]["augments"]}
+        self.assertEqual(aug["tank-engine"]["provenance"]["win_rate"], "aramkit:augment-stats-feed")
+        self.assertEqual(out["augment-winrate-feed.json"]["source"], "aramkit")
+
     def test_legacy_feed_leaves_the_catalog_alone(self):
         result, out = run("arammayhem.com")
         self.assertEqual(result.returncode, 0, result.stderr)

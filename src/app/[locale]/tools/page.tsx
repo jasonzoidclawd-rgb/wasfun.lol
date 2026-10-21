@@ -1,16 +1,12 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import type { Locale } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
-import { languageAlternates, localizedUrl } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "tools" });
-  return {
-    title: t("metaTitle"),
-    alternates: { canonical: localizedUrl("/tools", locale as Locale), languages: languageAlternates("/tools") },
-  };
+  return pageMetadata({ locale, path: "/tools", title: t("metaTitle") });
 }
 
 /** Tools (Broadcast): the secondary utilities that left the top nav. */
@@ -22,6 +18,7 @@ export default async function ToolsPage({ params }: { params: Promise<{ locale: 
     { href: "/items", title: t("itemsTitle"), body: t("itemsBody") },
     { href: "/damage-sim", title: t("simTitle"), body: t("simBody") },
     { href: "/advisor", title: t("advisorTitle"), body: t("advisorBody") },
+    { href: "/headliners", title: t("headlinersTitle"), body: t("headlinersBody") },
   ];
   return (
     <section className="mx-auto max-w-[1100px] pb-[72px] pt-[clamp(32px,5vw,52px)]">

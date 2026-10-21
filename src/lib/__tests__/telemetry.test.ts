@@ -95,6 +95,26 @@ describe("parseBatch (server-side allowlist re-validation)", () => {
     }
   });
 
+  test("accepts a fifth contributor round (26.21 K/DA Headliner extra augment)", () => {
+    const withFifth = validMatch({
+      contributorRounds: [1, 2, 3, 4, 5].map((round) => ({
+        round,
+        offeredAugmentSlugs: ["a", "b", "c"],
+        selectedAugmentSlug: "a",
+        ocrConfidence: 0.9,
+      })),
+    });
+    const result = parseBatch([withFifth]);
+    expect(result.ok).toBe(true);
+    if (result.ok) {
+      expect(result.matches[0].contributorRounds!.map((r) => r.round)).toEqual([1, 2, 3, 4, 5]);
+    }
+    const sixth = validMatch({
+      contributorRounds: [{ round: 6, offeredAugmentSlugs: ["a", "b", "c"], ocrConfidence: 0.9 }],
+    });
+    expect(parseBatch([sixth]).ok).toBe(false);
+  });
+
   test("rejects empty and oversized batches", () => {
     expect(parseBatch([])).toMatchObject({ ok: false, error: "empty batch" });
     expect(parseBatch(Array.from({ length: 101 }, () => validMatch()))).toMatchObject({

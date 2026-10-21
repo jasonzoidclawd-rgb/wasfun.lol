@@ -171,8 +171,8 @@ describe("public data boundary", () => {
     // Ladder decision (owner, 2026-09-27): an augment's win and pick rate across
     // all champions render on public pages (Augments, Home, Plan), read from
     // data/internal at render time behind the kill switch. They are not a
-    // public-data field, and synergy (per-champion lift) stays member-gated
-    // behind /api/augments/synergy.
+    // public-data field, and synergy stays member-gated behind
+    // /api/augments/synergy. A champion's own rows are public on its page (next test).
     const catalog = readJson("public/data/augments.json");
     const stat = new Set(["win_rate", "winRate", "pick_rate", "pickRate", "appearanceRate", "lift"]);
     expect(collectForbiddenKeys(catalog, stat)).toEqual([]);
@@ -184,6 +184,33 @@ describe("public data boundary", () => {
     const synergy = readFileSync(path.join(ROOT, "src/lib/api/synergy.ts"), "utf-8");
     expect(synergy).toContain("await deps.isMember()");
     expect(synergy).toContain("requireActiveEntitlement");
+  });
+
+  test("a champion's own augment table, picks and profile are public on its page only", () => {
+    // Ladder decision (owner, 2026-10-13, ledger #25, "Everyone"; Riot policy 7D
+    // stays an owner-accepted risk): a champion page shows that champion's own
+    // augment win rate, pick rate, games, lift and per-pick split, plus the
+    // provider's champion profile. One champion per request, read server-side
+    // from data/internal; never a public-data field, so no bulk export exists.
+    const champions = readJson("public/data/champions.json");
+    const perChampion = new Set(["augments", "stages", "lift", "profile", "sideWinRate", "high", "appearanceRate"]);
+    expect(collectForbiddenKeys(champions, perChampion)).toEqual([]);
+
+    const detail = readFileSync(path.join(ROOT, "src/lib/champions/champion-stats-detail.ts"), "utf-8");
+    expect(detail).toContain('path.join(process.cwd(), "data", "internal", "champion-build-feed.json")');
+    expect(detail).toContain("augments: augmentStatsEnabled() ? computeChampionAugmentTable(feed, slug) : null");
+    // a provider that copies the global rate into champion rows never shows as the champion's own
+    expect(detail).toContain('status !== "champion-specific") return null');
+    expect(detail).toMatch(/export function loadChampionStatsDetail\(slug: string\)/);
+    // augment pairs are augment statistics; spell pairs and skill orders are not
+    expect(detail).toContain("computeChampionLoadout(feed.champions[slug], PICK_MIN_GAMES, { augmentStats: augmentStatsEnabled() })");
+
+    const picks = readFileSync(path.join(ROOT, "src/lib/augments/pick-stages.ts"), "utf-8");
+    expect(picks).toContain('if (!augmentStatsEnabled()) return { available: false, reason: "kill-switch" };');
+
+    const page = readFileSync(path.join(ROOT, "src/app/[locale]/champions/[slug]/page.tsx"), "utf-8");
+    expect(page).toContain("loadChampionStatsDetail(slug)");
+    expect(page).toContain("loadPickStages(slug)");
   });
 
   test("member overlay sync is a separate package and does not loosen website public catalogs", () => {

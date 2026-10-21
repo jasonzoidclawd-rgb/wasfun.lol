@@ -42,7 +42,7 @@ const BASE_CONTEXT: DecisionContext = {
 
 function augment(
   slug: string,
-  winRate: number,
+  winRate: number | null,
   options: {
     rarity?: "silver" | "gold" | "prismatic";
     kitTags?: ChampionTag[];
@@ -51,6 +51,7 @@ function augment(
     set?: string;
     wikiSet?: string;
     availabilityStatus?: string;
+    lifecycle?: string;
   } = {},
 ) {
   return {
@@ -65,7 +66,7 @@ function augment(
     wikiSet: options.wikiSet,
     availability: options.availabilityStatus ? { status: options.availabilityStatus } : undefined,
     flags: {
-      lifecycle: "active",
+      lifecycle: options.lifecycle ?? "active",
       system_breaker: options.systemBreaker ?? false,
     },
   };
@@ -366,3 +367,98 @@ describe("evaluateDecision contract", () => {
     );
   });
 });
+
+describe("no data yet (26.21 P9)", () => {
+  test("an offered augment with no win rate gets no grade and sits below the ranked cards", () => {
+    const result = evaluateDecision(
+      { ...BASE_CONTEXT, offeredAugmentSlugs: ["unmeasured", "weak", "best"] },
+      data([
+        augment("best", 60),
+        augment("middle", 55),
+        augment("weak", 45),
+        augment("unmeasured", null),
+      ]),
+      DEFAULT_MODEL_CONFIG,
+    );
+
+    expect(result.candidates.map((candidate) => candidate.augmentSlug)).toEqual([
+      "best",
+      "weak",
+      "unmeasured",
+    ]);
+    expect(result.candidates[2].grade).toBe("no-data");
+    expect(result.candidates[2].reasons).toContain("reliability:no-data");
+  });
+
+  test("an augment with no data takes no percentile slot from measured augments", () => {
+    const measured = [augment("best", 60), augment("middle", 55), augment("weak", 45)];
+    const offered = { ...BASE_CONTEXT, offeredAugmentSlugs: ["best", "middle", "weak"] };
+    const without = evaluateDecision(offered, data(measured), DEFAULT_MODEL_CONFIG);
+    const withUnmeasured = evaluateDecision(
+      offered,
+      data([...measured, augment("new-a", null), augment("new-b", null)]),
+      DEFAULT_MODEL_CONFIG,
+    );
+
+    expect(withUnmeasured.candidates.map((c) => [c.augmentSlug, c.grade, c.percentile])).toEqual(
+      without.candidates.map((c) => [c.augmentSlug, c.grade, c.percentile]),
+    );
+    // The offer pool still holds them: they can be drawn, they just aren't graded.
+    expect(withUnmeasured.poolSize).toBe(5);
+  });
+
+  test("a newly added augment's preview 0 is no data, not a 0% win rate", () => {
+    const result = evaluateDecision(
+      { ...BASE_CONTEXT, offeredAugmentSlugs: ["fresh"] },
+      data([augment("best", 60), augment("fresh", 0, { lifecycle: "added" })]),
+      DEFAULT_MODEL_CONFIG,
+    );
+
+    expect(result.candidates[0].grade).toBe("no-data");
+  });
+
+  test("no-data cards are listed by name, not by a placeholder score", () => {
+    const result = evaluateDecision(
+      { ...BASE_CONTEXT, offeredAugmentSlugs: ["zeta", "alpha", "mid"] },
+      data([
+        augment("zeta", null, { systemBreaker: true }),
+        augment("alpha", null),
+        augment("mid", null),
+        augment("measured", 52),
+      ]),
+      DEFAULT_MODEL_CONFIG,
+    );
+
+    expect(result.candidates.map((c) => c.augmentSlug)).toEqual(["alpha", "mid", "zeta"]);
+    expect(result.candidates.every((c) => c.grade === "no-data")).toBe(true);
+  });
+
+  test("with no measured offer the reroll advice says the offers are not measured", () => {
+    const result = evaluateDecision(
+      { ...BASE_CONTEXT, rerollsRemaining: 1, offeredAugmentSlugs: ["a", "b", "c"] },
+      data([augment("a", null), augment("b", null), augment("c", null), augment("d", 50)]),
+      DEFAULT_MODEL_CONFIG,
+    );
+
+    expect(result.reroll).toEqual({ stance: "consider", reasons: ["offers-not-measured"] });
+  });
+
+  test("the reroll advice reads the best measured offer, not a no-data card listed above it", () => {
+    const result = evaluateDecision(
+      { ...BASE_CONTEXT, rerollsRemaining: 1, offeredAugmentSlugs: ["new", "best"] },
+      data([
+        augment("new", null),
+        augment("best", 60),
+        augment("b", 55),
+        augment("c", 52),
+        augment("d", 50),
+        augment("e", 48),
+      ]),
+      DEFAULT_MODEL_CONFIG,
+    );
+
+    expect(result.candidates[0]).toMatchObject({ augmentSlug: "best", grade: "hot" });
+    expect(result.reroll.stance).toBe("keep");
+  });
+});
+

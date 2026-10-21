@@ -11,16 +11,12 @@ import shutil
 from pathlib import Path
 
 from data_paths import INTERNAL_DATA_DIR, ROOT
+from locale_registry import DESCRIPTION_FIELD_BY_KEY
 from patch_event_projection import build_patch_notes_projection, build_preview_projection
 
 PUBLIC_DATA_DIR = ROOT / "public" / "data"
 COPY_FILES = ("abilities.json", "champions.json", "meta.json")
-LOCALIZED_AUGMENT_DESCRIPTION_FIELDS = {
-    "zh_tw": "description_zh_TW",
-    "zh_cn": "description_zh_CN",
-    "ja": "description_ja",
-    "ko": "description_ko",
-}
+LOCALIZED_AUGMENT_DESCRIPTION_FIELDS = dict(DESCRIPTION_FIELD_BY_KEY)
 TAG_RE = re.compile(r"<[^>]+>")
 BR_RE = re.compile(r"<br\s*/?>", re.IGNORECASE)
 WHITESPACE_RE = re.compile(r"\s+")
@@ -199,6 +195,9 @@ def export_public_catalog(
     # statistic. Its optional lane may not have produced a file yet.
     if (internal_dir / "champion-mode-balance.json").exists():
         copy_json(internal_dir / "champion-mode-balance.json", public_dir / "champion-mode-balance.json")
+    # Headliner bands and rules: Riot's client text, not a statistic (optional lane).
+    if (internal_dir / "headliners.json").exists():
+        copy_json(internal_dir / "headliners.json", public_dir / "headliners.json")
 
     forbidden_telemetry = {
         "win_rate",

@@ -1,10 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-10T18:37:09.114322Z",
-  "overall": "degraded",
-  "degraded_lanes": [
-    "aramgg"
-  ],
+  "generated_at": "2026-10-21T00:33:04.786165Z",
+  "overall": "ok",
+  "degraded_lanes": [],
   "structural_lane": {
     "status": "ok",
     "carriedForward": 0,
@@ -12,17 +10,17 @@
     "bootstrappedWithoutBaseStats": []
   },
   "structural": {
-    "patch": "26.20",
+    "patch": "26.21",
     "source": "riot_patch_notes"
   },
   "statistics": {
     "patch": "26.20",
-    "observed_at": "2026-10-10T18:23:18.271772+00:00",
-    "source": "https://arammayhem.com",
+    "observed_at": "2026-10-18T13:58:01.081680+00:00",
+    "source": "https://aramkit.com",
     "augment_stats": {
-      "provider": "arammayhem.com",
+      "provider": "aramkit",
       "patch": "26.20",
-      "data_date": "2026-10-09"
+      "data_date": "2026-10-17"
     }
   }
 }

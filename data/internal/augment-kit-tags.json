@@ -47,6 +47,12 @@
    "reviewed": true,
    "textHash": "c8d1edcb28bc"
   },
+  "ARAM_BangBang": {
+   "profile": "neutral",
+   "derived": "neutral",
+   "reviewed": false,
+   "textHash": "adc83b19e793"
+  },
   "ARAM_BigBrain": {
    "profile": "ap",
    "derived": "ap",
@@ -676,6 +682,12 @@
    "reviewed": true,
    "textHash": "ff4a64866b11"
   },
+  "ARAM_SpecializedRecursion": {
+   "profile": "neutral",
+   "derived": "neutral",
+   "reviewed": false,
+   "textHash": "adc83b19e793"
+  },
   "ARAM_SpinToWin": {
    "profile": "neutral",
    "derived": "neutral",
@@ -725,6 +737,12 @@
    "derived": "neutral",
    "reviewed": true,
    "textHash": "49bdf7fa13c5"
+  },
+  "ARAM_SustainingStrike": {
+   "profile": "neutral",
+   "derived": "neutral",
+   "reviewed": false,
+   "textHash": "adc83b19e793"
   },
   "ARAM_SymphonyofWar": {
    "profile": "ad",
@@ -970,6 +988,12 @@
    "reviewed": true,
    "textHash": "5289a68c4606"
   },
+  "DontChangeTheChannel": {
+   "profile": "neutral",
+   "derived": "neutral",
+   "reviewed": false,
+   "textHash": "adc83b19e793"
+  },
   "DontStopCleavin": {
    "profile": "neutral",
    "derived": "neutral",
@@ -988,6 +1012,12 @@
    "reviewed": true,
    "override": "ability shield scaling with the target's missing Health",
    "textHash": "03d44c26dbbd"
+  },
+  "DoubleStrike": {
+   "profile": "neutral",
+   "derived": "neutral",
+   "reviewed": false,
+   "textHash": "adc83b19e793"
   },
   "DrinkUp": {
    "profile": "neutral",
@@ -1044,6 +1074,12 @@
    "derived": "neutral",
    "reviewed": true,
    "textHash": "460175f19bec"
+  },
+  "ForgedByTheMaster": {
+   "profile": "neutral",
+   "derived": "neutral",
+   "reviewed": false,
+   "textHash": "adc83b19e793"
   },
   "FullyAutomated": {
    "profile": "neutral",
@@ -1107,6 +1143,18 @@
    "reviewed": true,
    "textHash": "7c79758fd700"
   },
+  "ItsGoTime": {
+   "profile": "neutral",
+   "derived": "neutral",
+   "reviewed": false,
+   "textHash": "adc83b19e793"
+  },
+  "KeepGoing": {
+   "profile": "neutral",
+   "derived": "neutral",
+   "reviewed": false,
+   "textHash": "adc83b19e793"
+  },
   "KillSecured": {
    "profile": "neutral",
    "derived": "neutral",
@@ -1167,7 +1215,19 @@
    "reviewed": true,
    "textHash": "ac30885b8247"
   },
+  "Overkill": {
+   "profile": "neutral",
+   "derived": "neutral",
+   "reviewed": false,
+   "textHash": "adc83b19e793"
+  },
   "Overloaded": {
+   "profile": "neutral",
+   "derived": "neutral",
+   "reviewed": false,
+   "textHash": "adc83b19e793"
+  },
+  "PinCushion": {
    "profile": "neutral",
    "derived": "neutral",
    "reviewed": false,
@@ -1203,6 +1263,12 @@
    "derived": "neutral",
    "reviewed": true,
    "textHash": "da19002be6cb"
+  },
+  "Quest_UltraHydra": {
+   "profile": "neutral",
+   "derived": "neutral",
+   "reviewed": false,
+   "textHash": "adc83b19e793"
   },
   "ReEnergize": {
    "profile": "neutral",
@@ -1260,6 +1326,12 @@
    "reviewed": true,
    "textHash": "9e04f330a99d"
   },
+  "SquishySlappyGrab": {
+   "profile": "neutral",
+   "derived": "neutral",
+   "reviewed": false,
+   "textHash": "adc83b19e793"
+  },
   "StabbyStabby": {
    "profile": "neutral",
    "derived": "neutral",
@@ -1278,11 +1350,23 @@
    "reviewed": true,
    "textHash": "6ba1e61560ed"
   },
+  "Terraind": {
+   "profile": "neutral",
+   "derived": "neutral",
+   "reviewed": false,
+   "textHash": "adc83b19e793"
+  },
   "TitansPulse": {
    "profile": "neutral",
    "derived": "neutral",
    "reviewed": true,
    "textHash": "055aea07c946"
+  },
+  "TrustyWeapon": {
+   "profile": "neutral",
+   "derived": "neutral",
+   "reviewed": false,
+   "textHash": "adc83b19e793"
   },
   "Twinfire": {
    "profile": "neutral",
@@ -1295,6 +1379,12 @@
    "derived": "neutral",
    "reviewed": true,
    "textHash": "bde242ce46b0"
+  },
+  "Upgrade_DeathDance": {
+   "profile": "neutral",
+   "derived": "neutral",
+   "reviewed": false,
+   "textHash": "adc83b19e793"
   },
   "Upgrade_DeathFireGrasp": {
    "profile": "neutral",
@@ -1315,6 +1405,18 @@
    "override": "support item upgrade",
    "textHash": "a97f55e28ba1"
   },
+  "Upgrade_Ravenous": {
+   "profile": "neutral",
+   "derived": "neutral",
+   "reviewed": false,
+   "textHash": "adc83b19e793"
+  },
+  "Upgrade_SunderedSky": {
+   "profile": "neutral",
+   "derived": "neutral",
+   "reviewed": false,
+   "textHash": "adc83b19e793"
+  },
   "Upgrade_ZzRotPortal": {
    "profile": "neutral",
    "derived": "neutral",
@@ -1332,6 +1434,18 @@
    "derived": "neutral",
    "reviewed": true,
    "textHash": "7934f904f9dd"
+  },
+  "WardingWeapon": {
+   "profile": "neutral",
+   "derived": "neutral",
+   "reviewed": false,
+   "textHash": "adc83b19e793"
+  },
+  "WarlockJuicebox": {
+   "profile": "neutral",
+   "derived": "neutral",
+   "reviewed": false,
+   "textHash": "adc83b19e793"
   },
   "YouSpinMeRightRound": {
    "profile": "neutral",

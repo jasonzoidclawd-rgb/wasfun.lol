@@ -3,9 +3,9 @@
   "source": "https://lol.qq.com/gicp/news/410/37088140.html",
   "note": "Section-aware corroboration: Mayhem added/adjusted => live; removed/disabled sections => non-current; unrelated prose is ignored.",
   "counts": {
-    "keys": 277,
-    "live": 58,
-    "no_signal": 183,
+    "keys": 283,
+    "live": 61,
+    "no_signal": 186,
     "removed": 36
   },
   "augments": {
@@ -39,6 +39,17 @@
       "tencent_status": null,
       "matchedNames": [],
       "matchedSections": {}
+    },
+    "ARAM_BangBang": {
+      "tencent_status": "live",
+      "matchedNames": [
+        "狙神飞星"
+      ],
+      "matchedSections": {
+        "live": [
+          "狙神飞星"
+        ]
+      }
     },
     "ARAM_BigBrain": {
       "tencent_status": null,
@@ -811,6 +822,17 @@
       "matchedNames": [],
       "matchedSections": {}
     },
+    "ARAM_SpecializedRecursion": {
+      "tencent_status": "live",
+      "matchedNames": [
+        "急速之追求"
+      ],
+      "matchedSections": {
+        "live": [
+          "急速之追求"
+        ]
+      }
+    },
     "ARAM_SpeedDemon": {
       "tencent_status": "removed",
       "matchedNames": [
@@ -873,6 +895,18 @@
       "tencent_status": null,
       "matchedNames": [],
       "matchedSections": {}
+    },
+    "ARAM_SustainingStrike": {
+      "tencent_status": "live",
+      "matchedNames": [
+        "虹吸"
+      ],
+      "matchedSections": {
+        "live": [
+          "虹吸",
+          "虹吸"
+        ]
+      }
     },
     "ARAM_SymphonyofWar": {
       "tencent_status": null,
@@ -1252,6 +1286,17 @@
       "matchedNames": [],
       "matchedSections": {}
     },
+    "DontChangeTheChannel": {
+      "tencent_status": "live",
+      "matchedNames": [
+        "别停止引导"
+      ],
+      "matchedSections": {
+        "live": [
+          "别停止引导"
+        ]
+      }
+    },
     "DontStopCleavin": {
       "tencent_status": null,
       "matchedNames": [],
@@ -1272,6 +1317,11 @@
           "加固护盾"
         ]
       }
+    },
+    "DoubleStrike": {
+      "tencent_status": null,
+      "matchedNames": [],
+      "matchedSections": {}
     },
     "DrinkUp": {
       "tencent_status": null,
@@ -1340,6 +1390,17 @@
       "tencent_status": null,
       "matchedNames": [],
       "matchedSections": {}
+    },
+    "ForgedByTheMaster": {
+      "tencent_status": "live",
+      "matchedNames": [
+        "大师铸就"
+      ],
+      "matchedSections": {
+        "live": [
+          "大师铸就"
+        ]
+      }
     },
     "FullyAutomated": {
       "tencent_status": null,
@@ -1421,6 +1482,22 @@
       "matchedSections": {}
     },
     "InfiniteRecursion": {
+      "tencent_status": null,
+      "matchedNames": [],
+      "matchedSections": {}
+    },
+    "ItsGoTime": {
+      "tencent_status": "live",
+      "matchedNames": [
+        "前进时间到"
+      ],
+      "matchedSections": {
+        "live": [
+          "前进时间到"
+        ]
+      }
+    },
+    "KeepGoing": {
       "tencent_status": null,
       "matchedNames": [],
       "matchedSections": {}
@@ -1516,6 +1593,17 @@
         ]
       }
     },
+    "Overkill": {
+      "tencent_status": "live",
+      "matchedNames": [
+        "针插垫"
+      ],
+      "matchedSections": {
+        "live": [
+          "针插垫"
+        ]
+      }
+    },
     "Overloaded": {
       "tencent_status": "live",
       "matchedNames": [
@@ -1524,6 +1612,28 @@
       "matchedSections": {
         "live": [
           "超负荷"
+        ]
+      }
+    },
+    "PatOnTheBack": {
+      "tencent_status": "live",
+      "matchedNames": [
+        "轻拍背部"
+      ],
+      "matchedSections": {
+        "live": [
+          "轻拍背部"
+        ]
+      }
+    },
+    "PinCushion": {
+      "tencent_status": "live",
+      "matchedNames": [
+        "豪猪"
+      ],
+      "matchedSections": {
+        "live": [
+          "豪猪"
         ]
       }
     },
@@ -1565,6 +1675,11 @@
       "matchedSections": {}
     },
     "Quest_Sneakerhead": {
+      "tencent_status": null,
+      "matchedNames": [],
+      "matchedSections": {}
+    },
+    "Quest_UltraHydra": {
       "tencent_status": null,
       "matchedNames": [],
       "matchedSections": {}
@@ -1656,6 +1771,17 @@
       "matchedNames": [],
       "matchedSections": {}
     },
+    "SpecializedEmpowerment": {
+      "tencent_status": "live",
+      "matchedNames": [
+        "威能之追求"
+      ],
+      "matchedSections": {
+        "live": [
+          "威能之追求"
+        ]
+      }
+    },
     "SpellVolley": {
       "tencent_status": "live",
       "matchedNames": [
@@ -1664,6 +1790,17 @@
       "matchedSections": {
         "live": [
           "三重射击"
+        ]
+      }
+    },
+    "SquishySlappyGrab": {
+      "tencent_status": "live",
+      "matchedNames": [
+        "软弹啪叽抓"
+      ],
+      "matchedSections": {
+        "live": [
+          "软弹啪叽抓"
         ]
       }
     },
@@ -1688,6 +1825,17 @@
       "matchedNames": [],
       "matchedSections": {}
     },
+    "Terraind": {
+      "tencent_status": "live",
+      "matchedNames": [
+        "地形专家"
+      ],
+      "matchedSections": {
+        "live": [
+          "地形专家"
+        ]
+      }
+    },
     "TitansPulse": {
       "tencent_status": "live",
       "matchedNames": [
@@ -1704,12 +1852,29 @@
       "matchedNames": [],
       "matchedSections": {}
     },
+    "TrustyWeapon": {
+      "tencent_status": "live",
+      "matchedNames": [
+        "可靠武器"
+      ],
+      "matchedSections": {
+        "live": [
+          "可靠武器",
+          "可靠武器"
+        ]
+      }
+    },
     "Twinfire": {
       "tencent_status": null,
       "matchedNames": [],
       "matchedSections": {}
     },
     "UltimateAwakening": {
+      "tencent_status": null,
+      "matchedNames": [],
+      "matchedSections": {}
+    },
+    "Upgrade_DeathDance": {
       "tencent_status": null,
       "matchedNames": [],
       "matchedSections": {}
@@ -1725,6 +1890,16 @@
       "matchedSections": {}
     },
     "Upgrade_MikaelsBlessing": {
+      "tencent_status": null,
+      "matchedNames": [],
+      "matchedSections": {}
+    },
+    "Upgrade_Ravenous": {
+      "tencent_status": null,
+      "matchedNames": [],
+      "matchedSections": {}
+    },
+    "Upgrade_SunderedSky": {
       "tencent_status": null,
       "matchedNames": [],
       "matchedSections": {}
@@ -1776,6 +1951,28 @@
         ]
       }
     },
+    "WardingWeapon": {
+      "tencent_status": "live",
+      "matchedNames": [
+        "自适应防护"
+      ],
+      "matchedSections": {
+        "live": [
+          "自适应防护"
+        ]
+      }
+    },
+    "WarlockJuicebox": {
+      "tencent_status": "live",
+      "matchedNames": [
+        "术士果汁盒"
+      ],
+      "matchedSections": {
+        "live": [
+          "术士果汁盒"
+        ]
+      }
+    },
     "WindBeneathBlade": {
       "tencent_status": "removed",
       "matchedNames": [
@@ -1798,121 +1995,6 @@
         ]
       }
     },
-    "warlock-juicebox": {
-      "tencent_status": "live",
-      "matchedNames": [
-        "术士果汁盒"
-      ],
-      "matchedSections": {
-        "live": [
-          "术士果汁盒"
-        ]
-      }
-    },
-    "ARAM_SpecializedRecursion": {
-      "tencent_status": null,
-      "matchedNames": [],
-      "matchedSections": {}
-    },
-    "forged-by-the-master": {
-      "tencent_status": "live",
-      "matchedNames": [
-        "大师铸就"
-      ],
-      "matchedSections": {
-        "live": [
-          "大师铸就"
-        ]
-      }
-    },
-    "ARAM_SustainingStrike": {
-      "tencent_status": null,
-      "matchedNames": [],
-      "matchedSections": {}
-    },
-    "terraind": {
-      "tencent_status": "live",
-      "matchedNames": [
-        "地形专家"
-      ],
-      "matchedSections": {
-        "live": [
-          "地形专家"
-        ]
-      }
-    },
-    "ARAM_BangBang": {
-      "tencent_status": null,
-      "matchedNames": [],
-      "matchedSections": {}
-    },
-    "dont-change-the-channel": {
-      "tencent_status": "live",
-      "matchedNames": [
-        "别停止引导"
-      ],
-      "matchedSections": {
-        "live": [
-          "别停止引导"
-        ]
-      }
-    },
-    "its-go-time": {
-      "tencent_status": "live",
-      "matchedNames": [
-        "前进时间到"
-      ],
-      "matchedSections": {
-        "live": [
-          "前进时间到"
-        ]
-      }
-    },
-    "trusty-weapon": {
-      "tencent_status": "live",
-      "matchedNames": [
-        "可靠武器"
-      ],
-      "matchedSections": {
-        "live": [
-          "可靠武器",
-          "可靠武器"
-        ]
-      }
-    },
-    "adaptive-ward": {
-      "tencent_status": "live",
-      "matchedNames": [
-        "自适应防护"
-      ],
-      "matchedSections": {
-        "live": [
-          "自适应防护"
-        ]
-      }
-    },
-    "porcupine": {
-      "tencent_status": "live",
-      "matchedNames": [
-        "豪猪"
-      ],
-      "matchedSections": {
-        "live": [
-          "豪猪"
-        ]
-      }
-    },
-    "pin-cushion": {
-      "tencent_status": "live",
-      "matchedNames": [
-        "针插垫"
-      ],
-      "matchedSections": {
-        "live": [
-          "针插垫"
-        ]
-      }
-    },
     "mystery-augment": {
       "tencent_status": null,
       "matchedNames": [],
@@ -1923,43 +2005,10 @@
       "matchedNames": [],
       "matchedSections": {}
     },
-    "pat-on-the-back": {
-      "tencent_status": "live",
-      "matchedNames": [
-        "轻拍背部"
-      ],
-      "matchedSections": {
-        "live": [
-          "轻拍背部"
-        ]
-      }
-    },
-    "pursuit-of-power": {
-      "tencent_status": "live",
-      "matchedNames": [
-        "威能之追求"
-      ],
-      "matchedSections": {
-        "live": [
-          "威能之追求"
-        ]
-      }
-    },
     "support-main": {
       "tencent_status": null,
       "matchedNames": [],
       "matchedSections": {}
-    },
-    "squishy-slappy-grab": {
-      "tencent_status": "live",
-      "matchedNames": [
-        "软弹啪叽抓"
-      ],
-      "matchedSections": {
-        "live": [
-          "软弹啪叽抓"
-        ]
-      }
     },
     "trailblazer": {
       "tencent_status": null,

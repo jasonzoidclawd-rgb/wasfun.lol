@@ -108,6 +108,7 @@ describe("member overlay decision parity", () => {
       steady: { color: "#38bdf8", warning: false },
       average: { color: "#94a3b8", warning: false },
       weak: { color: "#fb7185", warning: true },
+      "no-data": { color: "#64748b", warning: false },
     });
   });
 
@@ -126,6 +127,8 @@ describe("member overlay decision parity", () => {
   test("localizes grades and adds only explicit confirmed picks", () => {
     expect(localizedGrade("weak", "zh-TW")).toBe("警示");
     expect(localizedGrade("hot", "en-US")).toBe("Hot");
+    expect(localizedGrade("no-data", "zh-TW")).toBe("尚無數據");
+    expect(localizedGrade("no-data", "en-US")).toBe("No data yet");
     expect(confirmPickedAugment([], ["first", "second", "third"], 1)).toEqual([
       "second",
     ]);

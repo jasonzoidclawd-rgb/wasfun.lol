@@ -368,6 +368,17 @@ def _identity_lookup(identity_map: dict[str, Any], base_catalog: dict[str, Any])
     return lookup
 
 
+def _display_name_lookup(base_catalog: dict[str, Any]) -> dict[str, set[str]]:
+    """Display names only: breaks a tie when an internal id equals another
+    augment's name (`PinCushion` is Porcupine; Pin Cushion is `Overkill`)."""
+    lookup: dict[str, set[str]] = {}
+    for augment in base_catalog.get("augments", []):
+        names = augment.get("names") if isinstance(augment.get("names"), dict) else {}
+        for value in [augment.get("name"), *names.values()]:
+            _add_lookup_token(lookup, value, _augment_id(augment))
+    return lookup
+
+
 def _alias_hits(identity_map: dict[str, Any], token: str) -> list[dict[str, Any]]:
     hits: list[dict[str, Any]] = []
     for entry in identity_map.get("alias_entries", []):
@@ -383,6 +394,7 @@ def _resolve_wiki_row(
     row: dict[str, Any],
     lookup: dict[str, set[str]],
     identity_map: dict[str, Any],
+    display_lookup: dict[str, set[str]] | None = None,
 ) -> dict[str, Any]:
     tokens = []
     seen: set[str] = set()
@@ -396,6 +408,12 @@ def _resolve_wiki_row(
     for token in tokens:
         for augment_id in lookup.get(token["token"], set()):
             direct[augment_id] = token["token"]
+    if len(direct) > 1 and display_lookup is not None:
+        name_token = normalize_identity_key(row.get("name"))
+        by_display_name = display_lookup.get(name_token, set()) & set(direct)
+        if len(by_display_name) == 1:
+            augment_id = next(iter(by_display_name))
+            return {"status": "matched", "augmentId": augment_id, "method": "display_name", "token": name_token}
     if len(direct) == 1:
         augment_id, token = next(iter(direct.items()))
         return {"status": "matched", "augmentId": augment_id, "method": "normalized", "token": token}
@@ -471,6 +489,7 @@ def build_augment_wiki_outputs(
     page_note_entries = extract_page_note_entries(html)
     page_notes = [entry["text"] for entry in page_note_entries]
     lookup = _identity_lookup(identity_map, base_catalog)
+    display_lookup = _display_name_lookup(base_catalog)
     notes_by_augment_id = _notes_by_augment_id(page_note_entries, lookup, identity_map)
     cdragon_by_id = _base_by_id(base_catalog)
 
@@ -479,7 +498,7 @@ def build_augment_wiki_outputs(
     matched_rows: list[tuple[str, dict[str, Any], dict[str, Any]]] = []
 
     for row in rows:
-        resolution = _resolve_wiki_row(row, lookup, identity_map)
+        resolution = _resolve_wiki_row(row, lookup, identity_map, display_lookup)
         if resolution["status"] != "matched":
             unmatched_rows.append(_unmatched_row(row, resolution))
             continue

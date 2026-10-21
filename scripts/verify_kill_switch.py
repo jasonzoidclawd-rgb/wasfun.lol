@@ -8,7 +8,8 @@ page, static payload, script chunk or API response. This crawls:
 - every /api/v1 resource and every public/data/*.json file;
 - every /_next/static script the crawled pages reference;
 - the augment-statistics APIs (decision evaluate / champion matrix, overlay
-  bootstrap), which must answer 503 while the switch is off;
+  bootstrap, overlay champion rates), which must answer 503 while the switch
+  is off;
 
 and runs three independent detectors on everything it fetches:
 
@@ -60,6 +61,7 @@ STATS_APIS = (
     ("POST", "/api/decision/evaluate"),
     ("POST", "/api/decision/champion-matrix"),
     ("GET", "/api/overlay/bootstrap"),
+    ("GET", "/api/overlay/champion-rates?champion=garen"),
     ("GET", "/api/augments/synergy?id=ARAM_TankEngine"),
 )
 

@@ -100,6 +100,20 @@ def _build_cdragon_index(cdragon_augments: list[dict]) -> tuple[dict, dict]:
     return by_id, index
 
 
+def _build_display_name_index(cdragon_augments: list[dict]) -> dict[str, set[str]]:
+    """Display names only: the tie-break when an internal id collides with
+    another augment's name (`PinCushion` is Porcupine; Pin Cushion is `Overkill`)."""
+    index: dict[str, set[str]] = defaultdict(set)
+    for augment in cdragon_augments:
+        augment_id = _cdragon_id(augment)
+        names = augment.get("names") if isinstance(augment.get("names"), dict) else {}
+        for value in [augment.get("name", ""), *names.values()]:
+            token = normalize_identity_key(value)
+            if augment_id and token:
+                index[token].add(augment_id)
+    return index
+
+
 def _alias_entries(alias_table: dict, cdragon_ids: set[str]) -> list[dict]:
     entries = alias_table.get("aliases", []) if isinstance(alias_table, dict) else []
     normalized: list[dict] = []
@@ -159,12 +173,20 @@ def _resolve_record(
     cdragon_index: dict[str, set[str]],
     alias_by_token: dict[str, list[dict]],
     include_slug: bool,
+    display_index: dict[str, set[str]] | None = None,
 ) -> dict:
     tokens = _source_tokens(record, include_slug)
     direct: dict[str, str] = {}
     for token in tokens:
         for augment_id in cdragon_index.get(token["token"], set()):
             direct[augment_id] = token["token"]
+
+    if len(direct) > 1 and display_index is not None:
+        name_token = normalize_identity_key(record.get("name"))
+        by_display_name = display_index.get(name_token, set()) & set(direct)
+        if len(by_display_name) == 1:
+            augment_id = next(iter(by_display_name))
+            return {"status": "matched", "augmentId": augment_id, "method": "display_name", "token": name_token}
 
     if len(direct) == 1:
         augment_id, token = next(iter(direct.items()))
@@ -339,6 +361,7 @@ def _availability_disagreements(record: dict, resolution: dict | None) -> list[d
 def build_identity_outputs(cdragon_snapshot: dict, internal_catalog: dict, alias_table: dict) -> dict:
     cdragon_augments = cdragon_snapshot.get("augments", [])
     cdragon_by_id, cdragon_index = _build_cdragon_index(cdragon_augments)
+    display_index = _build_display_name_index(cdragon_augments)
     aliases = _alias_entries(alias_table, set(cdragon_by_id))
     alias_by_token = _alias_index(aliases)
 
@@ -377,6 +400,7 @@ def build_identity_outputs(cdragon_snapshot: dict, internal_catalog: dict, alias
                 cdragon_index,
                 alias_by_token,
                 include_slug[source],
+                display_index,
             )
             if resolution["status"] == "matched":
                 augment_id = resolution["augmentId"]

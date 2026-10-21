@@ -1,0 +1,38 @@
+name: ARAMKit file shapes
+
+# Prints the key names and types of ARAMKit's real statistics files (no full
+# file) so the lane's mapping can follow the real format, then (--check) runs
+# the whole lane into a scratch directory and prints counts only: nothing is
+# written to the repo or promoted. About 350 paced requests, like one refresh.
+on:
+  workflow_dispatch:
+    inputs:
+      champion:
+        description: Riot numeric champion key
+        default: "157"
+      check:
+        description: Also run the whole lane into a scratch directory (about 350 requests)
+        default: "yes"
+  push:
+    branches: [claude/hexmayhem-breakdown-164w81]
+    paths: [scripts/aramkit_shape.py, scripts/aramkit_normalize.py, .github/workflows/aramkit-shape.yml]
+
+jobs:
+  shape:
+    runs-on: [self-hosted, macOS, wasfun-ci]
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5.0.1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Print ARAMKit file shapes (and check the lane on request)
+        env:
+          CHAMPION: ${{ github.event.inputs.champion || '56' }}
+          CHECK: ${{ github.event.inputs.check || 'no' }}
+        run: cd scripts && python3 aramkit_shape.py --champion "$CHAMPION" --items $([ "$CHECK" = yes ] && echo --check)
+      - name: Print the summoner spell catalog (CommunityDragon, written to this checkout only)
+        if: ${{ github.event.inputs.check == 'yes' }}
+        run: |
+          cd scripts && python3 scrape_summoner_spells.py
+          python3 -c "import json; [print(s['id'], s['name'], s.get('name_zh_TW'), s.get('name_ja'), s.get('name_ko'), s.get('gameModes'), s.get('icon')) for s in json.load(open('../data/internal/summoner-spells.json'))['spells']]"

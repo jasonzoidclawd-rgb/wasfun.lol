@@ -145,6 +145,47 @@ def check_augment_rows(rep: Report, rows: list[dict]) -> None:
         rep.warn(f"augment-stats-feed: {new_unmatched} live rows need an alias-table decision")
 
 
+def _check_builds(rep: Report, where: str, builds) -> None:
+    """champion `builds` (optional; aramkit_normalize._builds): every row carries games and
+    rates in percent, and every item is a non-empty id string."""
+    if builds is None:
+        return
+    if not isinstance(builds, dict):
+        rep.err(f"{where} builds: not an object")
+        return
+
+    def row(w: str, r: dict, share: str = "share") -> None:
+        _rate(rep, w, r.get(share))
+        _rate(rep, w, r.get("winRate"))
+        if isinstance(r.get("games"), bool) or not isinstance(r.get("games"), int) or r["games"] <= 0:
+            rep.err(f"{w}: games {r.get('games')!r} is not a positive integer")
+
+    def items(w: str, ids) -> None:
+        if not isinstance(ids, list) or not ids or not all(isinstance(i, str) and i for i in ids):
+            rep.err(f"{w}: items {ids!r} are not item ids")
+
+    for fam in builds.get("families", []):
+        fw = f"{where} builds {fam.get('key')}"
+        row(fw, fam, "pickRate")
+        for core in fam.get("cores", []):
+            row(f"{fw} core", core)
+            items(f"{fw} core", core.get("items"))
+            for route in core.get("routes", []):
+                row(f"{fw} route", route)
+                items(f"{fw} route", route.get("order"))
+                for s in route.get("starters", []):
+                    row(f"{fw} starter", s)
+                    items(f"{fw} starter", s.get("items"))
+                for key in ("boots", "later"):
+                    for r in route.get(key, []):
+                        row(f"{fw} {key}", r)
+                        items(f"{fw} {key}", [r.get("item")])
+    for label, rows in (builds.get("slots") or {}).items():
+        for r in rows:
+            row(f"{where} builds slot {label}", r, "pickRate")
+            items(f"{where} builds slot {label}", [r.get("item")])
+
+
 def check_champion_builds(rep: Report, doc: dict) -> None:
     _common(rep, "champion-build-feed", doc)
     champions = doc.get("champions", {})
@@ -188,6 +229,7 @@ def check_champion_builds(rep: Report, doc: dict) -> None:
         for row in champ.get("history", []):
             _rate(rep, f"{where} history {row.get('snapshot')}", row.get("winRate"))
             _rate(rep, f"{where} history {row.get('snapshot')}", row.get("pickRate"))
+        _check_builds(rep, where, champ.get("builds"))
         for section, rows in champ.get("items", {}).items():
             for row in rows:
                 _rate(rep, f"{where} items.{section}", row.get("pickRate"))
