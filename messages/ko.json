@@ -1722,5 +1722,8 @@
     "pr": "PR {value}%",
     "noStats": "아직 측정된 게임이 없습니다",
     "scope": "등급·WR·PR은 전체 챔피언 합산, 출처 공표값 그대로"
+  },
+  "gameText": {
+    "keywordOnHit": "적중 시 효과"
   }
 }

@@ -1,19 +1,21 @@
-// Riot's localized augment text still carries the template slots CDragon has
-// not resolved for that language (`@Haste@`, `@DamageAmp*100@`).
-const SLOT = /(@[^@\s]+@)/;
+import { useTranslations } from "next-intl";
+import { hasUnfilledValues, keywordLabels, splitGameText } from "@/lib/augments/game-text";
 
-export const hasUnfilledValues = (text: string) => SLOT.test(text);
+export { hasUnfilledValues };
 
 /**
- * Augment effect text with each unresolved value slot drawn as a muted "?"
- * box instead of the raw token, so a translation missing its numbers reads as
- * missing numbers rather than as broken markup.
+ * Localized augment effect text. Inline icon markers are dropped, keyword
+ * slots become the localized game term, and every value slot CDragon left
+ * unresolved (`@Haste@`, `{{SpellName}}`) is drawn as a muted "?" box instead
+ * of the raw token, so a translation missing its numbers reads as missing
+ * numbers rather than as broken markup. See `src/lib/augments/game-text.ts`.
  */
 export function GameText({ text }: { text: string }) {
+  const t = useTranslations("gameText");
   return (
     <>
-      {text.split(SLOT).map((part, i) =>
-        i % 2 === 1 ? (
+      {splitGameText(text, keywordLabels(t)).map((part, i) =>
+        part.kind === "slot" ? (
           <span
             key={i}
             aria-label="?"
@@ -22,7 +24,7 @@ export function GameText({ text }: { text: string }) {
             ?
           </span>
         ) : (
-          part
+          part.value
         ),
       )}
     </>

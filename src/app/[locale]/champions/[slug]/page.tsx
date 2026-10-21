@@ -42,6 +42,8 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { RememberChampion } from "@/components/home/RememberChampion";
 import { loadAugmentStats } from "@/lib/augments/broadcast-stats";
 import { loadAugmentTagIndex, metaFor, type AugmentTagMeta } from "@/lib/augments/tag-meta";
+import { keywordLabels, plainGameText } from "@/lib/augments/game-text";
+import { GameText } from "@/components/augments/GameText";
 import { AugmentMeta } from "@/components/augments/AugmentMeta";
 import { loadPickStages } from "@/lib/augments/pick-stages";
 import { ChampionPickStages, type PickStageAugment } from "@/components/champions/ChampionPickStages";
@@ -128,6 +130,7 @@ export default async function ChampionPage({
   const tb = await getTranslations("bc");
   const tm = await getTranslations("membership");
   const tg = await getTranslations("grades");
+  const gameTextKeywords = keywordLabels(await getTranslations("gameText"));
   const rarityLabels: Record<string, string> = { prismatic: t("prismatic"), gold: t("gold"), silver: t("silver") };
 
   // Existence is decided from static public data before any cookie is read, so
@@ -159,8 +162,9 @@ export default async function ChampionPage({
 
   const activeChamp = activeData.champions.find((c) => c.slug === slug) ?? champ;
   const champName = localizedName(champ, locale);
+  // localized text keeps Riot's template markers: drop icons, fill keywords, "?" for unfilled values
   const localizedAugmentDescription = (augment: AugmentData): string =>
-    localizedDescription(augment, locale) || augment.wikiDescription || augment.description || "";
+    plainGameText(localizedDescription(augment, locale) || augment.wikiDescription || augment.description || "", gameTextKeywords);
   const displayAugment = (augment: AugmentData): AugmentData => {
     const description = localizedAugmentDescription(augment);
     return {
@@ -759,7 +763,7 @@ function AugmentRow({
 
   return (
     <li className="border-b border-[var(--color-border-row)]">
-    <Tooltip content={augDescription}>
+    <Tooltip content={augDescription ? <GameText text={augDescription} /> : null}>
       <Link href={`/augments/${aug.slug}`} className="flex min-h-14 items-center gap-3 py-2 hover:bg-[var(--color-bg-card)] sm:gap-4">
         {/* Rank */}
         <span className="w-6 shrink-0 text-right font-display text-[15px] font-bold text-[var(--color-text-dim)] tabular">

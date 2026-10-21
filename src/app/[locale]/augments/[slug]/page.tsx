@@ -26,6 +26,7 @@ import { loadScorePack } from "@/lib/score/pack";
 import { AugmentIcon } from "@/components/augments/AugmentIcon";
 import { ChangeCard } from "@/components/augments/BroadcastAugmentList";
 import { GameText, hasUnfilledValues } from "@/components/augments/GameText";
+import { keywordLabels } from "@/lib/augments/game-text";
 import { SynergyReveal } from "@/components/augments/SynergyReveal";
 import { Delta } from "@/components/ui/broadcast";
 import { StatsFreshLine } from "@/components/ui/StatsFreshLine";
@@ -142,6 +143,7 @@ export default async function AugmentDetailPage({
   setRequestLocale(locale);
   const t = await getTranslations("augments");
   const tChamp = await getTranslations("champion");
+  const gameTextKeywords = keywordLabels(await getTranslations("gameText"));
 
   const augmentsData = await loadAugmentsData();
   const augments = augmentsData.augments;
@@ -365,7 +367,7 @@ export default async function AugmentDetailPage({
               {locale !== "en" && augment.wikiDescription && augment.wikiDescription !== description && (
                 <details className="mt-4 max-w-[68ch] border border-[var(--color-border-default)] bg-[var(--color-bg-card)]">
                   <summary className="bc-label flex min-h-11 cursor-pointer items-center px-3.5">
-                    {hasUnfilledValues(description) ? t("detailWikiNumbers") : t("detailWikiFull")}
+                    {hasUnfilledValues(description, gameTextKeywords) ? t("detailWikiNumbers") : t("detailWikiFull")}
                   </summary>
                   <p data-game-text lang="en" className="px-3.5 pb-3.5 text-[14.5px] leading-[1.55] text-[var(--color-text-secondary)]">
                     {augment.wikiDescription}
