@@ -1,0 +1,62 @@
+name: Patch Watch
+
+# Starts the full data refresh as soon as Riot ships, instead of waiting for
+# the next scheduled run. Hourly, a one-minute read of two version stamps (no
+# data is written here): Riot's newest patch-notes article and CommunityDragon
+# latest's game build, compared with what main published. Update Data owns
+# everything after that, including its own checks before it pushes.
+on:
+  schedule:
+    - cron: '17 * * * *'   # off the hour: GitHub delays :00 schedules most
+  workflow_dispatch:
+
+concurrency:
+  group: patch-watch
+  cancel-in-progress: true
+
+jobs:
+  watch:
+    runs-on: [self-hosted, macOS, wasfun-ci]
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Compare Riot and CommunityDragon with the published data
+        id: check
+        run: |
+          python3 scripts/check_upstream_change.py > upstream.json
+          cat upstream.json
+          refresh=$(python3 -c "import json; print('yes' if json.load(open('upstream.json'))['refresh'] else 'no')")
+          echo "refresh=$refresh" >> "$GITHUB_OUTPUT"
+
+      # At most one watcher-started refresh per 6 hours, so a source that keeps
+      # differing (a refresh that fails, a build the pipeline rejects) cannot
+      # queue a 30-minute job on the Mac every hour.
+      - name: Start Update Data when Riot or CommunityDragon moved
+        if: steps.check.outputs.refresh == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          active=$(gh run list --workflow "Update Data" --limit 20 --json status \
+            --jq '[.[] | select(.status != "completed")] | length')
+          if [ "$active" != "0" ]; then
+            echo "Update Data is already queued or running; nothing to start."
+            exit 0
+          fi
+          since=$(python3 -c "from datetime import datetime, timedelta, timezone; print((datetime.now(timezone.utc) - timedelta(hours=6)).strftime('%Y-%m-%dT%H:%M:%SZ'))")
+          recent=$(gh run list --workflow "Update Data" --event workflow_dispatch --limit 20 --json createdAt \
+            --jq "[.[] | select(.createdAt > \"$since\")] | length")
+          if [ "$recent" != "0" ]; then
+            echo "A dispatched Update Data run started after $since; waiting for the next window."
+            exit 0
+          fi
+          gh workflow run "Update Data"
+          echo "Started Update Data."

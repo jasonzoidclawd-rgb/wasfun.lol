@@ -10,6 +10,7 @@ import re
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
+from time import sleep
 from typing import Any
 from urllib.error import HTTPError, URLError
 from urllib.parse import unquote, urlencode
@@ -22,6 +23,7 @@ from data_paths import INTERNAL_DATA_DIR
 WIKI_PAGE_TITLE = "ARAM:_Mayhem/Augments"
 WIKI_PAGE_URL = "https://wiki.leagueoflegends.com/en-us/ARAM:_Mayhem/Augments"
 WIKI_API = "https://wiki.leagueoflegends.com/api.php"
+WIKI_RETRY_PAUSES_S = (5, 20)
 HEADERS = {"User-Agent": "wasfunlolBot/1.0 (https://github.com/jasonzoidclawd-rgb/wasfun.lol)"}
 
 IDENTITY_MAP_PATH = INTERNAL_DATA_DIR / "augment-identity-map.json"
@@ -654,11 +656,22 @@ def fetch_wiki_html(page_title: str = WIKI_PAGE_TITLE) -> str:
         "redirects": "1",
     })
     req = Request(f"{WIKI_API}?{params}", headers=HEADERS)
-    try:
-        with urlopen(req, timeout=30) as response:
-            data = json.load(response)
-    except (HTTPError, URLError, TimeoutError, json.JSONDecodeError) as exc:
-        raise RuntimeError(f"failed to fetch wiki page: {exc}") from exc
+    # The wiki answers an occasional 502; one of them stopped the whole
+    # 2026-10-21 07:20Z refresh at this step. Retry server-side and network
+    # errors; a 4xx or a malformed body is a real answer and fails at once.
+    for attempt, pause in enumerate((*WIKI_RETRY_PAUSES_S, None)):
+        try:
+            with urlopen(req, timeout=30) as response:
+                data = json.load(response)
+            break
+        except (HTTPError, URLError, TimeoutError, json.JSONDecodeError) as exc:
+            transient = isinstance(exc, (URLError, TimeoutError)) and (
+                not isinstance(exc, HTTPError) or exc.code >= 500
+            )
+            if not transient or pause is None:
+                raise RuntimeError(f"failed to fetch wiki page: {exc}") from exc
+            print(f"  [WARN] wiki fetch attempt {attempt + 1} failed ({exc}); retrying in {pause}s")
+            sleep(pause)
     if "error" in data:
         raise RuntimeError(f"wiki API error: {data['error'].get('info', data['error'])}")
     html = data.get("parse", {}).get("text")

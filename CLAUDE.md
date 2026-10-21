@@ -130,7 +130,8 @@ has returned wrong results for bare `diff` / `ls` / `find`.
 
 ## Data Pipeline
 
-`npm run update-data` (scheduled 22:00 + 10:00 UTC, `update-data.yml`):
+`npm run update-data` (scheduled 22:00 + 10:00 UTC, `update-data.yml`; `patch-watch.yml`
+also starts it within the hour when Riot's notes or CDragon latest move):
 snapshot curated fields → scrape arammayhem + CDragon + DDragon + wiki →
 restore → classify (deterministic fallback keeps no-key CI reproducible;
 optional Groq/LiteLLM enrichment uses `CLASSIFIER_URL` / `CLASSIFIER_MODEL`) →
