@@ -2,13 +2,16 @@ import { useEffect, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { matchAugmentFrame, type MatchedAugmentCard } from "../augmentSelection";
 import { ocrAvailabilityFromError } from "../ocrAvailability";
-import { matchAugmentName } from "../scoring/offer-lookup";
+import { matchAugmentName, normalizeAugmentNameForLookup } from "../scoring/offer-lookup";
 import type { OverlayAugmentLookup } from "../scoring/offer-lookup";
 import { useLatest } from "./hooks";
 import {
   CLOSED_PICK,
   EMPTY_TRACKER,
   ERROR_INTERVAL_MS,
+  cleanRead,
+  nameLengthsBySlug,
+  nextShownSlots,
   offerConfirmed,
   offerKey,
   offerSlots,
@@ -83,6 +86,9 @@ export function useAugmentScan(options: ScanOptions): AugmentScan {
     let tracker: OfferTracker = EMPTY_TRACKER;
     let pick: PickScreen = CLOSED_PICK;
     let shown: MatchedAugmentCard[] = [];
+    // The augment badged in each card slot (null: none there), or null for no offer.
+    let shownSlots: ReadonlyArray<string | null> | null = null;
+    const nameLengths = nameLengthsBySlug(nameLookup);
     // Start of the latest look that found no pick; the button came up after it.
     let lastClosedLook: number | null = null;
     // While a pick waits for its badges: when the button can first have shown.
@@ -118,15 +124,23 @@ export function useAugmentScan(options: ScanOptions): AugmentScan {
         // The pick is over: forget its offer and wait for the next button.
         tracker = pick.open ? trackOffer(tracker, matched, unmatched) : EMPTY_TRACKER;
 
-        // A confirmed offer stays up through a dropout frame or a partial read
-        // it absorbed; anything else that is not confirmed shows nothing.
-        let next = shown;
+        // The offer shown stays until the pick closes or a cleanly read reroll
+        // replaces it; a tooltip over the cards changes nothing.
         const frameSlots = offerSlots(matched) ?? partialOfferSlots(matched, unmatched);
-        if (frameSlots && offerKey(frameSlots) === tracker.key) {
-          next = offerConfirmed(tracker) ? matched : [];
-        } else if (!offerConfirmed(tracker)) {
-          next = [];
-        }
+        const confirmed =
+          frameSlots && offerKey(frameSlots) === tracker.key && offerConfirmed(tracker)
+            ? frameSlots
+            : null;
+        const clean = matched
+          .filter((card) =>
+            cleanRead(normalizeAugmentNameForLookup(card.ocrText), card.augment.slug, nameLengths),
+          )
+          .map((card) => card.regionIndex);
+        const slots = nextShownSlots(pick.open, shownSlots, confirmed, clean);
+        let next = shown;
+        if (!slots) next = [];
+        else if (slots !== shownSlots) next = matched;
+        shownSlots = slots;
         if (!sameOffer(next, shown)) {
           if (next.length && !shown.length && pickSince !== null) {
             setLatency({
@@ -138,7 +152,7 @@ export function useAugmentScan(options: ScanOptions): AugmentScan {
           }
           shown = next;
           setCards(next);
-          const unknown = next.length === 2 ? tracker.slots.indexOf(null) : -1;
+          const unknown = slots ? slots.indexOf(null) : -1;
           setUnknownRegion(unknown < 0 ? null : unknown);
         }
 

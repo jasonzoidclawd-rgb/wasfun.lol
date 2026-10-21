@@ -10,6 +10,9 @@ import {
   SETTLE_INTERVAL_MS,
   SETTLE_WINDOW_MS,
   WATCH_INTERVAL_MS,
+  cleanRead,
+  nameLengthsBySlug,
+  nextShownSlots,
   offerConfirmed,
   offerSlots,
   partialOfferSlots,
@@ -183,6 +186,79 @@ describe("trackOffer", () => {
     for (const [frame, unknown] of noise) {
       tracker = trackOffer(tracker, frame, unknown);
       expect(offerConfirmed(tracker)).toBe(false);
+    }
+  });
+});
+
+describe("cleanRead", () => {
+  const lookup = new Map([
+    ["暗夜潛行", { slug: "nightstalking" }],
+    ["nightstalking", { slug: "nightstalking" }],
+    ["老練狙擊手", { slug: "skilled-sniper" }],
+  ]);
+  const lengths = nameLengthsBySlug(lookup);
+
+  it("takes the whole name, give or take one character", () => {
+    expect(cleanRead("暗夜潛行", "nightstalking", lengths)).toBe(true);
+    expect(cleanRead("夜潛行", "nightstalking", lengths)).toBe(true);
+    expect(cleanRead("nightstalking", "nightstalking", lengths)).toBe(true);
+  });
+
+  it("rejects a read a tooltip lengthened or cut short", () => {
+    expect(cleanRead("沉重王沉重王冠老練狙擊手", "skilled-sniper", lengths)).toBe(false);
+    expect(cleanRead("狙擊", "skilled-sniper", lengths)).toBe(false);
+    expect(cleanRead("暗夜潛行", "unknown", lengths)).toBe(false);
+  });
+});
+
+describe("nextShownSlots", () => {
+  const offer = ["a", "b", "c"];
+
+  it("shows the first confirmed offer", () => {
+    expect(nextShownSlots(true, null, offer, [])).toBe(offer);
+    expect(nextShownSlots(true, null, null, [])).toBeNull();
+  });
+
+  it("keeps the offer while a tooltip hides or garbles the names", () => {
+    expect(nextShownSlots(true, offer, null, [])).toBe(offer);
+    expect(nextShownSlots(true, offer, ["a", null, "c"], [0, 2])).toBe(offer);
+    // A tooltip fragment matched another augment in the middle slot.
+    expect(nextShownSlots(true, offer, ["a", "x", "c"], [0, 2])).toBe(offer);
+  });
+
+  it("moves to a reroll read cleanly", () => {
+    const rerolled = ["a", "e", "c"];
+    expect(nextShownSlots(true, offer, rerolled, [0, 1, 2])).toBe(rerolled);
+    expect(nextShownSlots(true, offer, rerolled, [1])).toBe(rerolled);
+  });
+
+  it("fills in a new card once it is in the catalog and read cleanly", () => {
+    const partial = ["a", null, "c"];
+    expect(nextShownSlots(true, partial, offer, [1])).toBe(offer);
+    expect(nextShownSlots(true, partial, offer, [0, 2])).toBe(partial);
+  });
+
+  it("takes everything down when the pick closes", () => {
+    expect(nextShownSlots(false, offer, offer, [0, 1, 2])).toBeNull();
+  });
+
+  it("keeps badges up through a tooltip that outlasts the tracker", () => {
+    let tracker = EMPTY_TRACKER;
+    let shown: ReadonlyArray<string | null> | null = null;
+    const frames: Array<[ReturnType<typeof card>[], number[]]> = [
+      [full, [0, 1, 2]],
+      // The cursor rests on the first card: its tooltip covers the names.
+      ...Array.from({ length: CLEAR_FRAMES * 4 }, (): [ReturnType<typeof card>[], number[]] => [
+        [card("c", 2)],
+        [2],
+      ]),
+    ];
+    for (const [frame, clean] of frames) {
+      tracker = trackOffer(tracker, frame, frame.length === 1 ? [0] : []);
+      const slots = offerSlots(frame);
+      const confirmed = slots && offerConfirmed(tracker) ? slots : null;
+      shown = nextShownSlots(true, shown, confirmed, clean);
+      expect(shown).toEqual(["a", "b", "c"]);
     }
   });
 });

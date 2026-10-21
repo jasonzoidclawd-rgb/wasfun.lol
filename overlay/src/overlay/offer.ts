@@ -151,6 +151,62 @@ export function offerConfirmed(tracker: OfferTracker): boolean {
 }
 
 /**
+ * The length of every catalog name of each augment, as the lookup holds them
+ * (normalized), so a read can be checked against the name it matched.
+ */
+export function nameLengthsBySlug(
+  lookup: ReadonlyMap<string, { slug: string }>,
+): Map<string, number[]> {
+  const lengths = new Map<string, number[]>();
+  for (const [name, augment] of lookup) {
+    const list = lengths.get(augment.slug) ?? [];
+    list.push(name.length);
+    lengths.set(augment.slug, list);
+  }
+  return lengths;
+}
+
+/**
+ * Whether `normalized` (the read, normalized as the lookup keys are) is the
+ * whole name of `slug`, give or take one character. A tooltip over the card
+ * adds its own text or cuts the name short, so such a read is longer or
+ * shorter than any name and may have matched the wrong augment by a fragment.
+ */
+export function cleanRead(
+  normalized: string,
+  slug: string,
+  lengths: ReadonlyMap<string, number[]>,
+): boolean {
+  return (lengths.get(slug) ?? []).some((length) => Math.abs(length - normalized.length) <= 1);
+}
+
+/**
+ * The cards to badge after a read, by slot (null: no badge there), or null
+ * for none. While the pick is up an offer once shown stays: a tooltip over the
+ * cards hides names or shows its own, and that is not the cards going away.
+ * Only another confirmed offer replaces it (a reroll), and only when every
+ * slot that changed was read cleanly, so tooltip text cannot swap a badge. The
+ * pick closing takes everything down.
+ *
+ * `frame`: this read's offer when the tracker confirmed it; `clean`: the slots
+ * this read matched cleanly.
+ */
+export function nextShownSlots(
+  pickOpen: boolean,
+  shown: ReadonlyArray<string | null> | null,
+  frame: ReadonlyArray<string | null> | null,
+  clean: ReadonlyArray<number>,
+): ReadonlyArray<string | null> | null {
+  if (!pickOpen) return null;
+  if (!frame) return shown;
+  if (!shown) return frame;
+  const replaces = frame.every(
+    (slug, slot) => slug === shown[slot] || (slug !== null && clean.includes(slot)),
+  );
+  return replaces ? frame : shown;
+}
+
+/**
  * Badges must follow the cards within half a second. Looking for the button
  * costs a few milliseconds, so it is checked often; once it is up the cards are
  * read back to back until an offer shows, then often enough to catch a reroll.
