@@ -76,6 +76,13 @@ html, body, #root {
   text-transform: uppercase;
 }
 
+/* A card whose name matched no augment: no grade, said plainly. */
+.badge-unknown .badge-grade {
+  color: #94a3b8;
+  font-size: 15px;
+  text-shadow: none;
+}
+
 /* Tray > Show diagnostics: the facts needed to see why nothing shows. */
 .diagnostics {
   position: fixed;

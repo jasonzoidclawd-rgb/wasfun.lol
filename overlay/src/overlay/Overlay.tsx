@@ -3,7 +3,7 @@ import { invoke } from "@tauri-apps/api/core";
 import type { DecisionResult } from "../contracts/decision";
 import { DEFAULT_MODEL_CONFIG } from "../decision/model-config";
 import { GRADE_TOKENS, runLocalInference } from "../model/inference";
-import { localizedGrade } from "../model/presentation";
+import { localizedGrade, localizedNoData } from "../model/presentation";
 import { knownAugmentNames, makeChampionResolver } from "./engine";
 import {
   useCommandOnce,
@@ -109,7 +109,9 @@ export default function Overlay() {
   const ocrReady = ocrChecked === null ? null : ocrChecked && !scan.ocrBlocked;
 
   const decision = useMemo((): DecisionResult | null => {
-    if (!engine || scan.cards.length !== 3 || pending === null) return null;
+    const complete =
+      scan.cards.length === 3 || (scan.cards.length === 2 && scan.unknownRegion !== null);
+    if (!engine || !complete || pending === null) return null;
     return runLocalInference(
       {
         championSlug: engine.decisionData.champion.slug,
@@ -126,7 +128,7 @@ export default function Overlay() {
       engine.decisionData,
       DEFAULT_MODEL_CONFIG,
     );
-  }, [engine, scan.cards, pending]);
+  }, [engine, scan.cards, scan.unknownRegion, pending]);
 
   const update = useSelfUpdate(isPlaying(detection) || windowState?.found === true);
 
@@ -176,6 +178,18 @@ export default function Overlay() {
             </div>
           );
         })}
+
+      {inFront && decision && scan.unknownRegion !== null && positions[scan.unknownRegion] && (
+        <div
+          className="badge badge-unknown"
+          style={{
+            left: positions[scan.unknownRegion].left,
+            top: positions[scan.unknownRegion].top,
+          }}
+        >
+          <span className="badge-grade">{localizedNoData(navigator.language)}</span>
+        </div>
+      )}
 
       {showDiagnostics && (
         <pre className="diagnostics">

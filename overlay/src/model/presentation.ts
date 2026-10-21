@@ -38,6 +38,15 @@ const GRADE_LABELS: Record<string, Record<DecisionGrade, string>> = {
   },
 };
 
+/** Under a card whose name matched no augment: new this patch, not in the data yet. */
+const NO_DATA_LABELS: Record<keyof typeof GRADE_LABELS, string> = {
+  en: "No data yet",
+  "zh-TW": "尚無資料",
+  "zh-CN": "暂无数据",
+  ja: "データなし",
+  ko: "데이터 없음",
+};
+
 function supportedLocale(locale: string): keyof typeof GRADE_LABELS {
   if (locale.toLowerCase().startsWith("zh-tw")) return "zh-TW";
   if (locale.toLowerCase().startsWith("zh-cn")) return "zh-CN";
@@ -48,6 +57,10 @@ function supportedLocale(locale: string): keyof typeof GRADE_LABELS {
 
 export function localizedGrade(grade: DecisionGrade, locale: string): string {
   return GRADE_LABELS[supportedLocale(locale)][grade];
+}
+
+export function localizedNoData(locale: string): string {
+  return NO_DATA_LABELS[supportedLocale(locale)];
 }
 
 export function confirmPickedAugment(

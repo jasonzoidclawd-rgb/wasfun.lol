@@ -9,9 +9,12 @@ import {
   EMPTY_TRACKER,
   ERROR_INTERVAL_MS,
   offerConfirmed,
+  offerKey,
   offerSlots,
+  partialOfferSlots,
   scanDelay,
   trackOffer,
+  unmatchedRegions,
   type OfferTracker,
 } from "./offer";
 import type { DetectedAugment } from "./types";
@@ -22,8 +25,13 @@ export interface ScanFrame {
 }
 
 export interface AugmentScan {
-  /** The three cards of the offer on screen, once it is confirmed; else empty. */
+  /**
+   * The cards of the offer on screen, once it is confirmed; else empty. Three,
+   * or two when the third card's name matched no augment.
+   */
   cards: MatchedAugmentCard[];
+  /** The slot of that unmatched third card, or null. */
+  unknownRegion: number | null;
   /** What the latest pass read and matched, kept only for the diagnostics panel. */
   lastFrame: ScanFrame | null;
   /** The system reported that text recognition cannot run on this PC. */
@@ -52,6 +60,7 @@ const sameOffer = (a: MatchedAugmentCard[], b: MatchedAugmentCard[]) =>
 export function useAugmentScan(options: ScanOptions): AugmentScan {
   const { enabled, nameLookup, knownNames } = options;
   const [cards, setCards] = useState<MatchedAugmentCard[]>([]);
+  const [unknownRegion, setUnknownRegion] = useState<number | null>(null);
   const [lastFrame, setLastFrame] = useState<ScanFrame | null>(null);
   const [ocrBlocked, setOcrBlocked] = useState(false);
   const captureFrames = useLatest(options.captureFrames);
@@ -73,17 +82,24 @@ export function useAugmentScan(options: ScanOptions): AugmentScan {
         setOcrBlocked(false);
 
         const matched = matchAugmentFrame(read, nameLookup, matchAugmentName);
+        const unmatched = unmatchedRegions(read, matched);
         const wasConfirmed = offerConfirmed(tracker);
-        tracker = trackOffer(tracker, matched);
+        tracker = trackOffer(tracker, matched, unmatched);
 
-        // A confirmed offer stays up through a dropout frame; anything else
-        // that is not confirmed shows nothing.
+        // A confirmed offer stays up through a dropout frame or a partial read
+        // it absorbed; anything else that is not confirmed shows nothing.
         let next = shown;
-        if (offerSlots(matched)) next = offerConfirmed(tracker) ? matched : [];
-        else if (!offerConfirmed(tracker)) next = [];
+        const frameSlots = offerSlots(matched) ?? partialOfferSlots(matched, unmatched);
+        if (frameSlots && offerKey(frameSlots) === tracker.key) {
+          next = offerConfirmed(tracker) ? matched : [];
+        } else if (!offerConfirmed(tracker)) {
+          next = [];
+        }
         if (!sameOffer(next, shown)) {
           shown = next;
           setCards(next);
+          const unknown = next.length === 2 ? tracker.slots.indexOf(null) : -1;
+          setUnknownRegion(unknown < 0 ? null : unknown);
         }
 
         if (captureFrames.current) {
@@ -104,8 +120,9 @@ export function useAugmentScan(options: ScanOptions): AugmentScan {
       cancelled = true;
       clearTimeout(timer);
       setCards((current) => (current.length ? [] : current));
+      setUnknownRegion(null);
     };
   }, [enabled, nameLookup, knownNames, captureFrames, onOfferDone]);
 
-  return { cards, lastFrame, ocrBlocked };
+  return { cards, unknownRegion, lastFrame, ocrBlocked };
 }

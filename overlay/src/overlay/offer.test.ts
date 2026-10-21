@@ -9,6 +9,8 @@ import {
   WATCH_INTERVAL_MS,
   offerConfirmed,
   offerSlots,
+  partialOfferSlots,
+  unmatchedRegions,
   pendingThreshold,
   roundForThreshold,
   scanDelay,
@@ -65,9 +67,36 @@ describe("offerSlots", () => {
   });
 });
 
+describe("partialOfferSlots", () => {
+  it("names two known cards and one card read but not in the catalog", () => {
+    expect(partialOfferSlots([card("a", 0), card("c", 2)], [1])).toEqual(["a", null, "c"]);
+  });
+
+  it("is null without exactly two distinct known cards and one unknown slot", () => {
+    expect(partialOfferSlots(full, [])).toBeNull();
+    expect(partialOfferSlots([card("a", 0), card("c", 2)], [])).toBeNull();
+    expect(partialOfferSlots([card("a", 0)], [1, 2])).toBeNull();
+    expect(partialOfferSlots([card("a", 0), card("a", 2)], [1])).toBeNull();
+    expect(partialOfferSlots([card("a", 0), card("c", 2)], [2])).toBeNull();
+  });
+});
+
+describe("unmatchedRegions", () => {
+  it("lists card slots whose read name matched no augment", () => {
+    const read = [
+      { text: "手腳麻利", region_index: 0 },
+      { text: "大鬧一場", region_index: 1 },
+      { text: " ", region_index: 2 },
+    ];
+    expect(unmatchedRegions(read, [card("deft", 0)])).toEqual([1]);
+    expect(unmatchedRegions([{ text: "x", region_index: 1 }], [])).toEqual([]);
+    expect(unmatchedRegions([{ text: "大鬧一場", region_index: 3 }], [])).toEqual([]);
+  });
+});
+
 describe("trackOffer", () => {
   const seen = (tracker: OfferTracker, ...frames: Array<ReturnType<typeof card>[]>) =>
-    frames.reduce(trackOffer, tracker);
+    frames.reduce((current, frame) => trackOffer(current, frame), tracker);
 
   it("shows an offer only once the same three cards are read twice", () => {
     let tracker = trackOffer(EMPTY_TRACKER, full);
@@ -112,6 +141,28 @@ describe("trackOffer", () => {
   it("does not confirm an offer from partial reads alone", () => {
     const tracker = seen(EMPTY_TRACKER, [card("a", 0), card("b", 1)], [card("a", 0), card("b", 1)]);
     expect(offerConfirmed(tracker)).toBe(false);
+  });
+
+  it("confirms two known cards and one unknown card after two frames", () => {
+    const frame = [card("a", 0), card("c", 2)];
+    let tracker = trackOffer(EMPTY_TRACKER, frame, [1]);
+    expect(offerConfirmed(tracker)).toBe(false);
+    tracker = trackOffer(tracker, frame, [1]);
+    expect(offerConfirmed(tracker)).toBe(true);
+    expect(tracker.slots).toEqual(["a", null, "c"]);
+  });
+
+  it("keeps a confirmed full offer when a hovered card reads as unknown", () => {
+    let tracker = seen(EMPTY_TRACKER, full, full);
+    tracker = trackOffer(tracker, [card("a", 0), card("c", 2)], [1]);
+    expect(tracker).toMatchObject({ key: "a|b|c", misses: 0 });
+  });
+
+  it("moves to the full offer once the unknown card is recognised", () => {
+    const frame = [card("a", 0), card("c", 2)];
+    let tracker = trackOffer(trackOffer(EMPTY_TRACKER, frame, [1]), frame, [1]);
+    tracker = trackOffer(tracker, full);
+    expect(tracker).toMatchObject({ key: "a|b|c", hits: 1 });
   });
 
   it("clears after enough frames without the offer", () => {
