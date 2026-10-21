@@ -11,6 +11,7 @@ import {
   shouldStartAugmentSelection,
 } from "../../../overlay/src/augmentSelection";
 import type { PoolAugment } from "../../../overlay/src/scoring";
+import { matchAugmentName } from "../../../overlay/src/scoring/offer-lookup";
 
 function augment(slug: string, name: string, name_zh_TW: string): PoolAugment {
   return {
@@ -111,6 +112,45 @@ describe("overlay augment selection matching", () => {
 
     expect(matched.map((card) => card.regionIndex)).toEqual([0, 2]);
     expect(isCompleteThreeCardOffer(matched)).toBe(false);
+  });
+
+  // 26.21 Pentakill Headliner (PBE, CDragon cherry-augments ids 3170-3173):
+  // an ability-upgrade screen offering HEAVY [Q], POWER [W], THRASH [E] and
+  // later DOOM [R]. They are not augments, but substring matching would read
+  // them as Heavy Hitter and Pursuit of Power.
+  test("ignores Pentakill ability-upgrade cards in every client language", () => {
+    const heavyHitter = augment("heavy-hitter", "Heavy Hitter", "重擊手");
+    const pursuit = augment("pursuit-of-power", "Pursuit of Power", "力量追求");
+    const juiced = augment("juiced", "Juiced", "加料");
+    const lookup = new Map<string, PoolAugment>([
+      ["heavyhitter", heavyHitter],
+      ["重型打击者", heavyHitter],
+      ["ヘビーヒッター", heavyHitter],
+      ["pursuitofpower", pursuit],
+      ["力量追寻", pursuit],
+      ["パワージュース", juiced],
+    ]);
+    const screens = [
+      ["HEAVY [Q]", "POWER [W]", "THRASH [E]"],
+      ["HEAVY", "POWER", "DOOM"],
+      ["重金屬", "力量金屬", "末日金屬"],
+      ["重型", "力量", "厄运"],
+      ["ヘビー", "パワー", "ドゥーム"],
+      ["헤비", "파워", "둠"],
+    ];
+    for (const texts of screens) {
+      const matched = matchAugmentFrame(
+        texts.map((text, region_index) => ({ text, region_index })),
+        lookup,
+        matchAugmentName,
+      );
+      expect(matched).toEqual([]);
+    }
+    expect(
+      matchAugmentFrame([{ text: "Heavy Hitter", region_index: 0 }], lookup, matchAugmentName).map(
+        (card) => card.augment.slug,
+      ),
+    ).toEqual(["heavy-hitter"]);
   });
 
   test("treats reroll refresh frames as transient gaps, not selection exit", () => {
