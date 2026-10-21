@@ -299,16 +299,20 @@ nextjs-portal, [data-nextjs-toast], [data-nextjs-dev-tools-button] { display: no
   text-shadow: 0 0 38px color-mix(in oklab, var(--subject) 50%, transparent);
   animation: bandpop .4s cubic-bezier(.2,.9,.25,1.05) both paused; animation-delay: calc((var(--d, 0) - var(--t)) * 1s); }
 .cjk .hname { line-height: 1.2; }
-/* stage: the quoted text is laid out whole and dimmed; each word lights when the clip reaches it */
-.stext { --wc: #ece9f3; font-family: var(--body); color: var(--wc); font-weight: 600; line-height: 1.26; font-size: 30px; }
+/* stage: the quoted text is laid out whole but unseen; each word appears, in the rarity colour, when the clip reaches it, then settles */
+.stext { --wc: #ece9f3; font-family: var(--body); color: var(--wc); font-weight: 600; line-height: 1.26; font-size: 30px; word-spacing: .12em; } /* Barlow's space is 0.2em: ")(" reads as a typo on a phone */
 .cjk .stext { line-height: 1.42; font-weight: 500; }
 .sline { margin: 0 0 .55em; animation: dimline .4s ease-out both paused; animation-delay: calc((var(--d2, 9999) - var(--t)) * 1s); }
 @keyframes dimline { from { opacity: 1; } to { opacity: .62; } }
 .sline.head { --wc: #fff; font-size: 1.5em; font-weight: 800; line-height: 1.12; color: var(--wc); }
 .cjk .sline.head { line-height: 1.3; }
 /* a word flashes the rarity colour as it is reached, then settles: the colour travels along the sentence at reading pace */
-.w { opacity: .3; animation: wlit .5s ease-out both paused; animation-delay: calc((var(--d, 0) - var(--t)) * 1s); }
-@keyframes wlit { 0% { opacity: .3; color: var(--rc); } 28% { opacity: 1; color: var(--rc); } 100% { opacity: 1; color: var(--wc); } }
+.w { opacity: 0; animation: wlit .5s ease-out both paused; animation-delay: calc((var(--d, 0) - var(--t)) * 1s); }
+@keyframes wlit { 0% { opacity: 0; color: var(--rc); } 28% { opacity: 1; color: var(--rc); } 100% { opacity: 1; color: var(--wc); } }
+/* Korean breaks between words, not inside them; no one-word last lines */
+.ko .stext, .ko .brule { word-break: keep-all; }
+.sline, .brule { text-wrap: pretty; }
+.brule { text-wrap: balance; }
 .w.n { --wc: #fff; font-weight: 800; color: var(--wc); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .w.cn { display: inline-block; text-align: left; background: color-mix(in oklab, var(--rc) 32%, transparent); padding: 0 .16em; margin: 0 -.02em;
   animation: wlit .5s ease-out both paused, numpop .5s cubic-bezier(.2,1.2,.3,1) both paused;
@@ -761,7 +765,7 @@ async function mountOverlay(scene, siteHide, siteCss = "") {
     (scene.type === "site" ? captionMarkup(scene) : cardScene(scene) + captionMarkup(scene)) +
     `<div class="progress"></div>`;
   await page.evaluate(
-    ({ css, html, fontLink, siteHide, siteCss, cjkClass, color }) => {
+    ({ css, html, fontLink, siteHide, siteCss, cjkClass, koClass, color }) => {
       document.getElementById("__ov")?.remove();
       document.getElementById("__ov_css")?.remove();
       document.getElementById("__ov_font")?.remove();
@@ -778,7 +782,7 @@ async function mountOverlay(scene, siteHide, siteCss = "") {
       }
       const ov = document.createElement("div");
       ov.id = "__ov";
-      if (cjkClass) ov.className = "cjk";
+      if (cjkClass) ov.className = koClass ? "cjk ko" : "cjk";
       if (color) {
         ov.style.setProperty("--accent", color);
         ov.style.setProperty("--subject", color);
@@ -807,7 +811,7 @@ async function mountOverlay(scene, siteHide, siteCss = "") {
         if (cs.position === "fixed" && el.getBoundingClientRect().bottom >= innerHeight - 2) el.style.display = "none";
       }
     },
-    { css: CSS, html, fontLink, siteHide, siteCss, cjkClass: sb.locale !== "en", color: scene.color ?? null },
+    { css: CSS, html, fontLink, siteHide, siteCss, cjkClass: sb.locale !== "en", koClass: sb.locale === "ko", color: scene.color ?? null },
   );
   await page.evaluate(async () => {
     await Promise.all(["800 40px BcDisplay", "700 20px BcDisplay", "600 30px BcBody", "800 30px BcBody"].map((f) => document.fonts.load(f).catch(() => [])));

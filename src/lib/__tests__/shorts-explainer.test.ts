@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { assessAugmentExplainer, visualLength, type AugmentRowLike } from "../../../scripts/shorts/facts";
-import { breakLong, buildAugmentExplainerStoryboard, type ExplainerLabels } from "../../../scripts/shorts/explainer";
+import { assessAugmentExplainer, type AugmentRowLike } from "../../../scripts/shorts/facts";
+import { buildAugmentExplainerStoryboard, type ExplainerLabels } from "../../../scripts/shorts/explainer";
 import { checkShape, lintCopy, verifyFacts } from "../../../scripts/shorts/qa";
 import { LOCALES } from "../../../scripts/shorts/storyboards";
 
@@ -73,12 +73,11 @@ describe("buildAugmentExplainerStoryboard", () => {
     expect(end.disclaimer).toMatch(/isn't endorsed by Riot Games/);
   });
 
-  it("quotes the full text, one line per clause-sized beat", () => {
+  it("quotes the full text, one line per sentence", () => {
     const stage = staged(augment());
     const rebuilt = stage.lines.map((l) => l.runs.map((r) => r.text).join("")).join(" ");
     expect(rebuilt).toBe(TEXT);
-    // The first sentence is long enough to be cut at "and"; the second is short.
-    expect(stage.lines).toHaveLength(3);
+    expect(stage.lines).toHaveLength(2);
     const nums = stage.lines.flatMap((l) => l.runs.filter((r) => r.num).map((r) => r.text));
     expect(nums).toEqual(["2", "65 – 290", "65%", "26%", "5"]);
   });
@@ -86,8 +85,7 @@ describe("buildAugmentExplainerStoryboard", () => {
   it("headlines the first sentence only when it fits in a few big lines; a long one stays body text", () => {
     // 40 width units: one big line or two.
     const short = staged(augment({ wikiDescription: STACKS }));
-    expect(short.lines[0].headline).toBe(true);
-    expect(short.lines.slice(1).some((l) => l.headline)).toBe(false);
+    expect(short.lines.map((l) => Boolean(l.headline))).toEqual([true, false]);
     // A 150-unit first sentence as a 51 px headline would be seven lines of grey text with no hook.
     const long = staged(augment());
     expect(long.lines.some((l) => l.headline)).toBe(false);
@@ -116,18 +114,30 @@ describe("buildAugmentExplainerStoryboard", () => {
   it("makes the big figures count up, at most two per line, and never the small ones", () => {
     const counted = (line: { runs: { text: string; count?: boolean }[] }) => line.runs.filter((r) => r.count).map((r) => r.text);
     const swift = staged(augment());
-    expect(swift.lines.flatMap(counted)).toEqual(["65 – 290"]);
+    expect(counted(swift.lines[0])).toEqual(["65 – 290"]);
+    expect(counted(swift.lines[1])).toEqual([]);
 
     const stacks = staged(augment({ wikiDescription: STACKS }));
     // No range or two-digit figure in the headline: its first number counts.
     expect(counted(stacks.lines[0])).toEqual(["4"]);
-    expect(stacks.lines.slice(1).flatMap(counted)).toEqual(["11 – 80", "44 – 320"]);
+    expect(counted(stacks.lines[1])).toEqual(["11 – 80", "44 – 320"]);
     for (const stage of [swift, stacks]) {
       for (const line of stage.lines) {
         expect(counted(line).length).toBeLessThanOrEqual(2);
         for (const run of line.runs) if (run.count) expect(run.num).toBe(true);
       }
     }
+  });
+
+  it("never counts up a duration or a distance, the least interesting figures in a text", () => {
+    const counted = (text: string) =>
+      staged(augment({ wikiDescription: text }))
+        .lines.flatMap((l) => l.runs.filter((r) => r.count).map((r) => r.text));
+    expect(
+      counted("Dealing damage fires 3 missiles that deal 20 true damage, rising with distance travelled (maximum at 1000 units). Lasts 12 seconds and can only trigger every 6 seconds."),
+    ).toEqual(["20"]);
+    // The headline's fallback number skips them too, and a text with nothing else counts nothing.
+    expect(counted("For 12 seconds your attacks are empowered. You also move 400 units faster.")).toEqual([]);
   });
 
   it("lights one pip per stack for an 'up to N' stack, and only then", () => {
@@ -216,56 +226,5 @@ describe("buildAugmentExplainerStoryboard", () => {
     expect(checkShape(sb)).toEqual([]);
     expect(verifyFacts(sb, () => [row])).toEqual([]);
     expect(verifyFacts({ ...sb, facts: [] }, () => [row]).some((f) => f.severity === "error")).toBe(true);
-  });
-});
-
-describe("breakLong", () => {
-  const TWIN_FIRE =
-    "Damaging abilities against enemy champions launch 1 (+ 1 per 33.33% critical strike chance) missiles at the target that each deal 10 – 30 (based on level) (+ 7% bonus AD) (+ 7% AP) magic damage (5 second cooldown).";
-  const OMINOUS =
-    "In return, you gain ability power based on your missing health, up to 75 – 150 (based on level) at 70% missing health, 0% – 50% (based on missing health) bonus movement speed, and 0% – 20% (based on missing health) omnivamp.";
-
-  it("leaves a sentence that fits in a few lines alone", () => {
-    expect(breakLong("Basic attacks generate a stack, up to 4.")).toEqual(["Basic attacks generate a stack, up to 4."]);
-  });
-
-  it("cuts a long sentence at its clauses and never rewords it", () => {
-    for (const text of [TWIN_FIRE, OMINOUS, TEXT.split(". ")[0] + "."]) {
-      const parts = breakLong(text);
-      expect(parts.length).toBeGreaterThan(1);
-      expect(parts.join(" ")).toBe(text);
-    }
-  });
-
-  it("cuts before a relative word when there is no comma, and at commas when there are some", () => {
-    expect(breakLong(TWIN_FIRE)[1]).toMatch(/^that each deal 10 – 30/);
-    expect(breakLong(OMINOUS).map((part) => part.slice(-1))).toEqual([",", ",", ",", "."]);
-  });
-
-  it("never cuts inside a bracket or a range, and never leaves a stub", () => {
-    for (const text of [TWIN_FIRE, OMINOUS, STACKS]) {
-      for (const part of breakLong(text)) {
-        expect(part.split("(").length - part.split(")").length, part).toBe(0);
-        expect(part).not.toMatch(/(?:^|\s)[–-]\s*$|^[–-]\s/);
-        expect(visualLength(part)).toBeGreaterThanOrEqual(24);
-      }
-    }
-  });
-
-  it("cuts CJK text after its commas, counting each character as two units", () => {
-    const text = "衝刺或閃現後，獲得持續2秒的護盾，可以吸收65 – 290（依等級）（+65%攻擊力）傷害，護盾啟動期間無法重新獲得，冷卻時間5秒。";
-    const parts = breakLong(text);
-    expect(parts.length).toBeGreaterThan(1);
-    expect(parts.join("")).toBe(text);
-    expect(parts.slice(0, -1).every((part) => part.endsWith("，"))).toBe(true);
-  });
-
-  it("puts the stack pips under the beat that says 'up to N'", () => {
-    const longStacks =
-      "Whenever you hit with a basic attack against an enemy champion while this is active you gain a stack, up to 4, which are all consumed by the next ability you cast.";
-    const stage = staged(augment({ wikiDescription: longStacks }));
-    expect(stage.pips).toBeDefined();
-    const pipLine = stage.lines[stage.pips!.line].runs.map((r) => r.text).join("");
-    expect(pipLine).toMatch(/up to 4/);
   });
 });

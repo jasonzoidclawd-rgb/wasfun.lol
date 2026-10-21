@@ -66,7 +66,7 @@ const RARITY_COLORS: Record<Rarity, string> = {
   prismatic: "#c896ff",
 };
 
-/** How fast the words light, in width units (CJK = 2) per second. The whole sentence is already on screen, dimmed, so a viewer can read ahead. */
+/** How fast the words appear, in width units (CJK = 2) per second: about 300 words a minute, quick enough that nobody waits on the text. */
 const READ_UNITS_PER_SECOND = 30;
 const MIN_READ_SECONDS = 1;
 const LINE_GAP_SECONDS = 0.25;
@@ -82,30 +82,28 @@ const MAX_PIPS = 8;
 /** A headline is set at 1.5x body size: past about three lines it is a wall of grey text, not a hook. Width units, CJK = 2. */
 const HEADLINE_MAX_UNITS = 56;
 
-/** A beat longer than this is a wall of text that crawls; it is cut at a clause. Width units, CJK = 2. */
-const BEAT_MAX_UNITS = 96;
-/** No fragment shorter than this: "In return," alone is not a beat. */
-const BEAT_MIN_UNITS = 24;
-/** Words a clause can start at when there is no punctuation to cut on (English text only). */
-const CLAUSE_WORDS = /\s(?=(?:that|which|when|while|and|then|or)\s)/g;
-
 const round2 = (x: number) => Number(x.toFixed(2));
 /** The next half-second at or after `x`. */
 const onBeat = (x: number) => Math.ceil(x * 2 - 1e-6) / 2;
 
 const figures = (text: string) => [...text.matchAll(/\d+(?:\.\d+)?/g)].map((m) => Number(m[0]));
 
-/** Marks the figures that count up: ranges and two-digit plain numbers (never percentages), at most two per line; the headline falls back to its first number. */
+/** A figure that measures time or distance: counting it up celebrates the least interesting number in the text. */
+const UNIT_AFTER = /^\s*(?:seconds?|secs?|units?|秒|초|단위|単位|单位|單位|ユニット)/i;
+const followedByUnit = (runs: StageRun[], i: number) => UNIT_AFTER.test(runs[i + 1]?.text ?? "");
+
+/** Marks the figures that count up: ranges and two-digit plain numbers (never percentages, durations or distances), at most two per line; the headline falls back to its first number. */
 function markCounts(runs: StageRun[], headline: boolean): StageRun[] {
-  const isBig = (r: StageRun) => r.num && (/\d\s?[–-]\s?\d/.test(r.text) || (!r.text.includes("%") && Math.max(...figures(r.text)) >= 10));
+  const isBig = (r: StageRun, i: number) =>
+    r.num && !followedByUnit(runs, i) && (/\d\s?[–-]\s?\d/.test(r.text) || (!r.text.includes("%") && Math.max(...figures(r.text)) >= 10));
   const chosen = runs
     .map((r, i) => ({ r, i }))
-    .filter(({ r }) => isBig(r))
+    .filter(({ r, i }) => isBig(r, i))
     .sort((a, b) => Math.max(...figures(b.r.text)) - Math.max(...figures(a.r.text)))
     .slice(0, MAX_COUNTED_PER_LINE)
     .map(({ i }) => i);
   if (!chosen.length && headline) {
-    const first = runs.findIndex((r) => r.num);
+    const first = runs.findIndex((r, i) => r.num && !followedByUnit(runs, i));
     if (first >= 0) chosen.push(first);
   }
   return runs.map((r, i) => (chosen.includes(i) ? { ...r, count: true } : r));
@@ -120,43 +118,6 @@ function stackCount(sentences: string[]): { count: number; line: number } | null
     if (count >= MIN_PIPS && count <= MAX_PIPS) return { count, line };
   }
   return null;
-}
-
-/**
- * Cuts one long sentence into beats at clause boundaries, outside brackets, so a reader is never
- * handed a seven-line block. Nothing is reworded: the beats joined by a space are the sentence.
- * Cut points, best first: after a comma, semicolon or colon (and the CJK forms); before a relative
- * or joining word. The cut nearest the middle wins.
- */
-export function breakLong(sentence: string): string[] {
-  const text = sentence.trim();
-  if (visualLength(text) <= BEAT_MAX_UNITS) return [text];
-
-  const depth: number[] = [];
-  let level = 0;
-  for (const ch of text) {
-    if ("(（".includes(ch)) level++;
-    depth.push(level);
-    if (")）".includes(ch)) level = Math.max(0, level - 1);
-  }
-  // `cut` is where the first part ends, `skip` how much separator is dropped.
-  const options: { cut: number; skip: number; penalty: number }[] = [];
-  for (const m of text.matchAll(/[,;:](?=\s)/g)) options.push({ cut: m.index + 1, skip: 1, penalty: 0 });
-  for (const m of text.matchAll(/[，；：、]/g)) options.push({ cut: m.index + 1, skip: 0, penalty: 0 });
-  for (const m of text.matchAll(CLAUSE_WORDS)) options.push({ cut: m.index, skip: 1, penalty: 25 });
-
-  let best: { first: string; rest: string; cost: number } | null = null;
-  for (const { cut, skip, penalty } of options) {
-    if (depth[cut - 1] > 0) continue; // inside a bracket
-    const first = text.slice(0, cut).trim();
-    const rest = text.slice(cut + skip).trim();
-    const a = visualLength(first);
-    const b = visualLength(rest);
-    if (a < BEAT_MIN_UNITS || b < BEAT_MIN_UNITS) continue;
-    const cost = Math.abs(a - b) + penalty;
-    if (!best || cost < best.cost) best = { first, rest, cost };
-  }
-  return best ? [...breakLong(best.first), ...breakLong(best.rest)] : [text];
 }
 
 export function buildAugmentExplainerStoryboard(
@@ -177,23 +138,13 @@ export function buildAugmentExplainerStoryboard(
     if (text) chips.push({ text, tone: "neutral" });
   }
 
-  // One line per clause-sized beat: a sentence that would crawl across seven lines is cut where it breathes.
-  const beatsBySentence = facts.sentences.map(breakLong);
-  const beats = beatsBySentence.flat();
-  const stacked = stackCount(facts.sentences);
-  // The pips sit under the beat that says "up to N" (the sentence's first beat when it was cut elsewhere).
-  const stacks = stacked && {
-    count: stacked.count,
-    line:
-      beatsBySentence.slice(0, stacked.line).reduce((n, parts) => n + parts.length, 0) +
-      Math.max(0, beatsBySentence[stacked.line].findIndex((beat) => new RegExp(`\\bup to ${stacked.count}\\b`, "i").test(beat))),
-  };
-  const headlined = visualLength(beats[0] ?? "") <= HEADLINE_MAX_UNITS;
+  const stacks = stackCount(facts.sentences);
+  const headlined = visualLength(facts.sentences[0] ?? "") <= HEADLINE_MAX_UNITS;
   let pips: { count: number; line: number; at: number } | undefined;
   let cursor = FIRST_LINE_AT;
   let lastEnd = 0;
   const lines: StageLine[] = [];
-  for (const [index, sentence] of beats.entries()) {
+  for (const [index, sentence] of facts.sentences.entries()) {
     const at = onBeat(cursor);
     const read = round2(Math.max(MIN_READ_SECONDS, visualLength(sentence) / READ_UNITS_PER_SECOND));
     let end = at + read;

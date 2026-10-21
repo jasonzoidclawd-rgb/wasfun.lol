@@ -22,7 +22,7 @@ Each stage also runs alone (`plan`, `render <dir>`, `qa <dir>`, `package <dir>`)
 
 | Candidate id | Clip | Source |
 | --- | --- | --- |
-| `augment:<slug>` | The augment's art in colour, then its own text read along word by word (long sentences cut at their clauses, a short first beat as the headline, the big figures counting up and the art ringing out as each lands, one pip per stack for "up to N" stacks), about 15 s | `augments.json` (live augments) |
+| `augment:<slug>` | The augment's art in colour, then its own text, appearing word by word at reading pace (a short first sentence as the headline, the big figures counting up and the art ringing out as each lands, one pip per stack for "up to N" stacks), about 15 s | `augments.json` (live augments) |
 | `headliner:all` | "Every Mayhem game gets a Headliner": one coloured card per band with Riot's own rule text, a recap grid, a comment question, 25 s | `headliners.json` (says PBE and not final until the file comes from the live client) |
 | `reword:<augment\|item>:<slug>` | Before/after wording with the changed words marked | `pbe-preview.json` text events |
 | `patch:<version\|latest>` | Patch-day lists: champion and item changes with buff/nerf marks, then the site | `patch-notes.json` (a CommunityDragon diff) |
