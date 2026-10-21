@@ -6,7 +6,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AugmentIcon } from "@/components/augments/AugmentIcon";
 import { requireActiveEntitlement } from "@/lib/entitlements/server";
 import { notFound } from "next/navigation";
-import { computeOracleScore, type ComboTier } from "@/lib/scoring/oracle-score";
+import { computeOracleScore, hasMeasuredWinRate, type ComboTier } from "@/lib/scoring/oracle-score";
 import type { AbilityProfile } from "@/lib/types";
 import { Tooltip } from "@/components/ui/Tooltip";
 import { buildPoolProfile } from "@/lib/scoring/augment-tailoring";
@@ -193,8 +193,12 @@ export default async function ChampionPage({
 
   // Oracle scoring consumes champion WIN RATE only (`computeOracleScore` has no
   // pick-rate input), so a missing pick rate must not empty the ranking.
+  // An augment with no measured win rate is left out of the order rather than
+  // ranked on a placeholder (26.21 plan P9); the section says how many.
+  const unrankedNoDataCount = poolAugments.filter((aug) => !hasMeasuredWinRate(aug)).length;
   const scoredAugments = champWr !== null
     ? poolAugments
+      .filter((aug) => hasMeasuredWinRate(aug))
       .map((aug) => {
         const comboTier = comboBySlug.get(aug.slug);
         const result = computeOracleScore({
@@ -661,6 +665,7 @@ export default async function ChampionPage({
                 steady: tg("steady"),
                 average: tg("average"),
                 weak: tg("weak"),
+                "no-data": tg("noData"),
               } as Record<DecisionGrade, string>,
               lockedTitle: tm("lockedTitle"),
               lockedBody: tm("lockedBody"),
@@ -710,6 +715,11 @@ export default async function ChampionPage({
                   />
                 ))}
               </ol>
+              {unrankedNoDataCount > 0 && (
+                <p className="mt-3 text-[13px] text-[var(--color-text-muted)]">
+                  {t("rankedNoDataNote", { count: unrankedNoDataCount })}
+                </p>
+              )}
             </>
         </section>
       )}

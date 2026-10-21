@@ -24,6 +24,7 @@ const STATIC_PATHS = [
   "/augments",
   "/items",
   "/patch-notes",
+  "/headliners",
   "/advisor",
   "/pick",
   "/damage-sim",

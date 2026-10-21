@@ -376,7 +376,8 @@
       "goldEarned": "获得金币",
       "cs": "补刀",
       "gameDuration": "对局时长"
-    }
+    },
+    "rankedNoDataNote": "此强化池中有 {count} 个强化暂无数据，因此不参与排名。"
   },
   "augments": {
     "title": "强化",
@@ -933,7 +934,8 @@
     "strong": "强",
     "steady": "稳",
     "average": "普",
-    "weak": "拉"
+    "weak": "拉",
+    "noData": "暂无数据"
   },
   "membership": {
     "title": "会员",
@@ -1290,7 +1292,11 @@
     "newGame": "新的一局",
     "pandoraForGame": "按你手上的强化",
     "pandoraForGameLabel": "按你手上的强化评为 {letter}",
-    "pandoraDepends": "它的价值取决于你手上的强化。"
+    "pandoraDepends": "它的价值取决于你手上的强化。",
+    "headliner": "赛季之星",
+    "headlinerPrompt": "这局由哪支乐队担纲？点击即可查看规则。",
+    "headlinerNoEffect": "评级目前不会因乐队而改变。",
+    "headlinerAll": "所有乐队"
   },
   "hub": {
     "planTitle": "要拿什么？",
@@ -1432,7 +1438,9 @@
     "simBody": "在任意等级下，针对目标比较不同出装。",
     "advisorTitle": "顾问",
     "advisorBody": "根据你的英雄和回合，为三个强化选项评分。会员专享。",
-    "open": "打开 →"
+    "open": "打开 →",
+    "headlinersTitle": "赛季之星",
+    "headlinersBody": "每支 ARAM 大乱斗乐队，以及它为对局加入的规则。"
   },
   "bc": {
     "rarity": {
@@ -1780,5 +1788,16 @@
     "vsGroup": "高于或低于同列其他选项的百分点",
     "headPr": "胜率 · 对比同列 · 选取率",
     "footnote": "使用该召唤师技能、技能顺序或强化组合的{champion}对局胜率，数据来自 {source}。绿色或红色数字是与同一列表的其他项目相比，从不与{champion}的整体胜率相比，因为同时拿到两个强化的对局都打得够久才拿到第二个。行按胜率排序（只计 {min} 场以上）；场数较少的行排在后面并变暗。选取率为 {source} 的数字。"
+  },
+  "headliners": {
+    "metaTitle": "ARAM 大乱斗 赛季之星：每支乐队与规则",
+    "metaDescription": "ARAM 大乱斗每位赛季之星为对局加入的规则，以 Riot 原文呈现。",
+    "title": "赛季之星",
+    "previewNote": "来自上线前的 PBE 客户端，Riot 仍可能修改。",
+    "liveNote": "来自正式游戏客户端。",
+    "statsNote": "本站所有评级与胜率都是所有乐队对局的平均。目前没有任何来源公布各乐队的数据，因此乐队不会改变这里的任何排名。",
+    "trackHeading": "该乐队路线解锁的强化",
+    "source": "乐队名称与规则均为 Riot 游戏客户端原文。",
+    "openPick": "打开选择界面 →"
   }
 }

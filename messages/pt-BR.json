@@ -439,7 +439,8 @@
       "goldEarned": "Ouro obtido",
       "cs": "Tropas abatidas",
       "gameDuration": "Duração da partida"
-    }
+    },
+    "rankedNoDataNote": "{count, plural, one {# Aumento deste grupo ainda não tem} other {# Aumentos deste grupo ainda não têm}} dados, então não {count, plural, one {entra} other {entram}} no ranking."
   },
   "championsIndex": {
     "viewTier": "Tier List",
@@ -1015,7 +1016,8 @@
     "strong": "Forte",
     "steady": "Estável",
     "average": "Mediano",
-    "weak": "Fraco"
+    "weak": "Fraco",
+    "noData": "Ainda sem dados"
   },
   "membership": {
     "title": "Assinatura",
@@ -1290,7 +1292,11 @@
     "newGame": "Nova partida",
     "pandoraForGame": "para o que você tem",
     "pandoraForGameLabel": "Nota {letter} para o que você tem",
-    "pandoraDepends": "O valor dele depende do que você tem."
+    "pandoraDepends": "O valor dele depende do que você tem.",
+    "headliner": "Headliner",
+    "headlinerPrompt": "Qual banda é o Headliner desta partida? Toque nela para ver a regra.",
+    "headlinerNoEffect": "As notas aqui ainda não mudam por banda.",
+    "headlinerAll": "Todas as bandas"
   },
   "hub": {
     "planTitle": "O que você vai pegar?",
@@ -1432,7 +1438,9 @@
     "simBody": "Compare builds contra um alvo em qualquer nível.",
     "advisorTitle": "Conselheiro",
     "advisorBody": "Avalie os três Aumentos oferecidos a você, para o seu campeão e a sua rodada. Só para assinantes.",
-    "open": "Abrir →"
+    "open": "Abrir →",
+    "headlinersTitle": "Headliners",
+    "headlinersBody": "Cada banda do Mayhem e a regra que ela adiciona à partida."
   },
   "bc": {
     "rarity": {
@@ -1780,5 +1788,16 @@
     "vsGroup": "Pontos acima ou abaixo das linhas listadas junto",
     "headPr": "TV · vs. lista · TE",
     "footnote": "Taxa de vitória das partidas de {champion} com aquele par de feitiços, ordem de habilidades ou par de Aumentos, segundo {source}. O número verde ou vermelho compara uma linha com as outras da mesma lista, nunca com a taxa de vitória geral de {champion}, porque uma partida com os dois Aumentos de um par durou o bastante para chegar ao segundo. As linhas são ordenadas pela taxa de vitória entre as que têm {min} partidas ou mais; as com menos vêm depois, esmaecidas. TE é a taxa de escolha de {source}."
+  },
+  "headliners": {
+    "metaTitle": "Headliners do Mayhem: cada banda e sua regra",
+    "metaDescription": "Cada Headliner do ARAM Mayhem e a regra que ele adiciona à partida, nas palavras da Riot.",
+    "title": "Headliners",
+    "previewNote": "Do cliente do PBE, antes do lançamento. A Riot ainda pode mudar.",
+    "liveNote": "Do cliente do jogo ao vivo.",
+    "statsNote": "Todas as notas e taxas de vitória deste site são médias de partidas de todas as bandas. Ninguém publica números por banda ainda, então uma banda nunca muda um ranking aqui.",
+    "trackHeading": "Aumentos liberados na trilha desta banda",
+    "source": "Os nomes e regras das bandas são texto da própria Riot, do cliente do jogo.",
+    "openPick": "Abrir a tela Escolha →"
   }
 }

@@ -439,7 +439,8 @@
       "goldEarned": "Gold earned",
       "cs": "Minions killed",
       "gameDuration": "Game length"
-    }
+    },
+    "rankedNoDataNote": "{count, plural, one {# augment in this pool has} other {# augments in this pool have}} no data yet, so {count, plural, one {it is} other {they are}} not ranked."
   },
   "championsIndex": {
     "viewTier": "Tier List",
@@ -1015,7 +1016,8 @@
     "strong": "Strong",
     "steady": "Steady",
     "average": "Average",
-    "weak": "Weak"
+    "weak": "Weak",
+    "noData": "No data yet"
   },
   "membership": {
     "title": "Membership",
@@ -1290,7 +1292,11 @@
     "newGame": "New game",
     "pandoraForGame": "for what you hold",
     "pandoraForGameLabel": "Grade {letter} for what you hold",
-    "pandoraDepends": "Its value depends on what you hold."
+    "pandoraDepends": "Its value depends on what you hold.",
+    "headliner": "Headliner",
+    "headlinerPrompt": "Which band is headlining this game? Tap it to see its rule.",
+    "headlinerNoEffect": "Grades here don't change by band yet.",
+    "headlinerAll": "All bands"
   },
   "hub": {
     "planTitle": "What will you take?",
@@ -1432,7 +1438,9 @@
     "simBody": "Compare builds against a target at any level.",
     "advisorTitle": "Advisor",
     "advisorBody": "Score the three augments you are offered, for your champion and round. Members only.",
-    "open": "Open →"
+    "open": "Open →",
+    "headlinersTitle": "Headliners",
+    "headlinersBody": "Every Mayhem band and the rule it adds to a game."
   },
   "bc": {
     "rarity": {
@@ -1780,5 +1788,16 @@
     "vsGroup": "Points above or below the rows listed with it",
     "headPr": "WR · vs list · PR",
     "footnote": "Win rate of {champion} games with that spell pair, skill order or pair of augments, from {source}. The green or red number compares a row with the others in its list, never with {champion}'s overall win rate, because a game with both augments of a pair ran long enough to reach the second. Rows are ranked by win rate among those with {min} games or more; thinner rows follow, dimmed. PR is {source}'s pick rate."
+  },
+  "headliners": {
+    "metaTitle": "Mayhem Headliners: every band and its rule",
+    "metaDescription": "Every ARAM: Mayhem Headliner and the rule it adds to a game, in Riot's own words.",
+    "title": "Headliners",
+    "previewNote": "From the PBE client, before release. Riot can still change it.",
+    "liveNote": "From the live game client.",
+    "statsNote": "Every grade and win rate on this site averages games across all bands. Nobody publishes numbers per band yet, so a band never changes a ranking here.",
+    "trackHeading": "Augments unlocked on this band's track",
+    "source": "Band names and rules are Riot's own text from the game client.",
+    "openPick": "Open the Pick screen →"
   }
 }

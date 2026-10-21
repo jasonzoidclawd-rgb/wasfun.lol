@@ -20,6 +20,9 @@ PBE_ROSTER = {
         {"id": 3150, "augmentNameId": "Upgrade_Stormsurge", "nameTRA": "Upgrade Stormsurge", "rarity": "kGold"},
         # No display name yet: nothing to show, so it waits.
         {"id": 3176, "augmentNameId": "GoH_PentakillAug_Generic", "nameTRA": "", "rarity": "kGold"},
+        # 26.21 Pentakill Headliner ability upgrades: named, new, not Arena, and still not cards.
+        {"id": 3170, "augmentNameId": "GoH_PentakillAug_Q", "nameTRA": "HEAVY", "rarity": "kGold"},
+        {"id": 3173, "augmentNameId": "GoH_PentakillAug_R", "nameTRA": "DOOM", "rarity": "kPrismatic"},
         {"id": 3177, "augmentNameId": "Placeholder", "nameTRA": "???", "rarity": "kGold"},
         # A new Arena augment shares the registry; the arena file names it.
         {"id": 3200, "augmentNameId": "ArenaOnlyThing", "nameTRA": "Arena Only Thing", "rarity": "kSilver"},
@@ -46,6 +49,11 @@ class PendingPbeAugmentTests(unittest.TestCase):
         for row in pending:
             self.assertEqual(row["names"], {"en": row["name"]})
             self.assertEqual(row["tooltip"], "")
+
+    def test_pentakill_headliner_upgrades_are_never_pending(self):
+        names = [row["nameId"] for row in pending_pbe_augments(PBE_ROSTER, LIVE_ROSTER, ARENA, EXTRACTED)]
+        self.assertNotIn("GoH_PentakillAug_Q", names)
+        self.assertNotIn("GoH_PentakillAug_R", names)
 
     def test_rows_already_live_or_extracted_are_never_pending(self):
         self.assertEqual(pending_pbe_augments(LIVE_ROSTER, LIVE_ROSTER, ARENA, EXTRACTED), [])

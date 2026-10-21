@@ -439,7 +439,8 @@
       "goldEarned": "Kazanılan altın",
       "cs": "Öldürülen minyon",
       "gameDuration": "Maç süresi"
-    }
+    },
+    "rankedNoDataNote": "Bu havuzdaki {count} güçlendirmenin henüz verisi yok, bu yüzden sıralanmıyor."
   },
   "championsIndex": {
     "viewTier": "Kademe Listesi",
@@ -1015,7 +1016,8 @@
     "strong": "Güçlü",
     "steady": "İstikrarlı",
     "average": "Ortalama",
-    "weak": "Zayıf"
+    "weak": "Zayıf",
+    "noData": "Henüz veri yok"
   },
   "membership": {
     "title": "Üyelik",
@@ -1290,7 +1292,11 @@
     "newGame": "Yeni oyun",
     "pandoraForGame": "elindekilere göre",
     "pandoraForGameLabel": "Elindekilere göre {letter} notu",
-    "pandoraDepends": "Değeri elindekilere bağlı."
+    "pandoraDepends": "Değeri elindekilere bağlı.",
+    "headliner": "Assolist",
+    "headlinerPrompt": "Bu maçın assolisti hangi grup? Kuralını görmek için dokun.",
+    "headlinerNoEffect": "Buradaki notlar henüz gruba göre değişmiyor.",
+    "headlinerAll": "Tüm gruplar"
   },
   "hub": {
     "planTitle": "Ne alacaksın?",
@@ -1432,7 +1438,9 @@
     "simBody": "Dizilimleri her seviyede bir hedefe karşı karşılaştır.",
     "advisorTitle": "Danışman",
     "advisorBody": "Sana sunulan üç güçlendirmeyi şampiyonuna ve turuna göre puanla. Yalnızca üyeler.",
-    "open": "Aç →"
+    "open": "Aç →",
+    "headlinersTitle": "Assolistler",
+    "headlinersBody": "Mayhem'deki her grup ve maça eklediği kural."
   },
   "bc": {
     "rarity": {
@@ -1780,5 +1788,16 @@
     "vsGroup": "Birlikte listelenen satırların üstünde veya altında kalan puan",
     "headPr": "KO · listeye göre · SO",
     "footnote": "O büyü ikilisi, yetenek sırası veya güçlendirme ikilisiyle oynanan {champion} maçlarının kazanma oranı, kaynak: {source}. Yeşil veya kırmızı sayı bir satırı kendi listesindeki diğer satırlarla karşılaştırır, asla {champion} şampiyonunun genel kazanma oranıyla değil; çünkü bir ikilinin iki güçlendirmesini de alan maç, ikincisine ulaşacak kadar uzun sürmüştür. Satırlar {min} veya daha fazla maçı olanlar arasında kazanma oranına göre sıralanır; daha az maçı olanlar soluk olarak arkadan gelir. SO, {source} kaynağının seçilme oranıdır."
+  },
+  "headliners": {
+    "metaTitle": "Mayhem assolistleri: her grup ve kuralı",
+    "metaDescription": "ARAM Mayhem'deki her assolist ve maça eklediği kural, Riot'un kendi sözleriyle.",
+    "title": "Assolistler",
+    "previewNote": "Çıkıştan önce PBE istemcisinden. Riot hâlâ değiştirebilir.",
+    "liveNote": "Canlı oyun istemcisinden.",
+    "statsNote": "Bu sitedeki her not ve kazanma oranı tüm grupların maçlarının ortalamasıdır. Henüz kimse grup başına veri yayımlamıyor, bu yüzden bir grup burada hiçbir sıralamayı değiştirmez.",
+    "trackHeading": "Bu grubun yolunda açılan güçlendirmeler",
+    "source": "Grup adları ve kurallar, oyun istemcisindeki Riot'un kendi metnidir.",
+    "openPick": "Seçim ekranını aç →"
   }
 }

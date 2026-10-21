@@ -1,5 +1,6 @@
 export type DecisionMode = "competitive" | "exploration";
-export type DecisionGrade = "hot" | "strong" | "steady" | "average" | "weak";
+/** "no-data": no measured win rate yet; the candidate is listed, never ranked. */
+export type DecisionGrade = "hot" | "strong" | "steady" | "average" | "weak" | "no-data";
 // Rounds 1-4 open at levels 3/7/11/15; round 5 is the extra augment the
 // 26.21 K/DA Headliner grants for four Photocards (no level threshold).
 export type AugmentRound = 1 | 2 | 3 | 4 | 5;

@@ -9,6 +9,7 @@ import { PICK_MIN_GAMES } from "@/lib/augments/pick-stages";
 import { buildItemIds, resolveBuildItems } from "@/lib/champions/champion-builds";
 import { loadChampionStatsDetail } from "@/lib/champions/champion-stats-detail";
 import type { ItemsFile } from "@/lib/items/catalog";
+import { loadHeadliners, localizeHeadliners } from "@/lib/headliners";
 import { localizedName, type LocalizedNameRecord } from "@/lib/i18n/localized-name";
 import { loadIconIndex, loadItemNames } from "@/lib/score/assets";
 import { loadScorePack } from "@/lib/score/pack";
@@ -70,5 +71,8 @@ export default async function PickPage({ params }: { params: Promise<{ locale: s
         minGames: PICK_MIN_GAMES,
       }
     : null;
-  return <PickScreen payload={payload} championTier={c.tier ?? null} builds={pickBuilds} />;
+  // Bands only exist in live games once the client ships them; a PBE preview stays on /headliners.
+  const headlinerFile = await loadHeadliners();
+  const headliners = headlinerFile?.channel === "latest" ? localizeHeadliners(headlinerFile, locale) : null;
+  return <PickScreen payload={payload} championTier={c.tier ?? null} headliners={headliners} builds={pickBuilds} />;
 }

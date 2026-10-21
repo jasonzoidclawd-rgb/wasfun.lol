@@ -7,6 +7,7 @@ import type {
 import { abilityAugmentFit } from "../scoring/ability-augment-fit";
 import {
   computeOracleScore,
+  hasMeasuredWinRate,
   type ComboTier,
   type MechanicalInteractionScoreSignal,
   type ScoredAugment,
@@ -59,6 +60,7 @@ const GRADE_ORDER: Record<DecisionGrade, number> = {
   steady: 2,
   average: 3,
   weak: 4,
+  "no-data": 5,
 };
 
 function normalize(value: string): string {
@@ -106,8 +108,7 @@ function rarityPrior(
       (augment) =>
         augment.rarity === context.screenRarity &&
         isOfferableForPrior(augment, data) &&
-        typeof augment.win_rate === "number" &&
-        Number.isFinite(augment.win_rate),
+        hasMeasuredWinRate(augment),
     )
     .map((augment) => augment.win_rate as number);
   const [minimum, maximum] = modelConfig.priorClamp;
@@ -233,11 +234,13 @@ function evaluateCandidate(
     warnings.push("kit-mismatch");
   }
   reasons.push(
-    confidenceValue >= modelConfig.confidence.active
-      ? "reliability:high-confidence"
-      : confidenceValue > 0
-        ? "reliability:bounded-confidence"
-        : "reliability:rarity-prior",
+    !hasMeasuredWinRate(augment)
+      ? "reliability:no-data"
+      : confidenceValue >= modelConfig.confidence.active
+        ? "reliability:high-confidence"
+        : confidenceValue > 0
+          ? "reliability:bounded-confidence"
+          : "reliability:rarity-prior",
   );
   if (oracle.breakdown.comboBonus > 0) reasons.push("synergy:combo");
   if (oracle.breakdown.mechanicalInteraction > 0) reasons.push("synergy:mechanical");
@@ -284,10 +287,15 @@ function candidateResult(
 ): DecisionCandidateResult {
   const initialThree = hardIncompatible ? 0 : targetProbability(poolSize, 3);
   const normalDraws = 3 + Math.max(0, Math.min(3, context.rerollsRemaining));
+  const grade: DecisionGrade = hardIncompatible
+    ? "weak"
+    : hasMeasuredWinRate(evaluation.augment)
+      ? gradeForPercentile(percentile)
+      : "no-data";
 
   return {
     augmentSlug: evaluation.augment.slug,
-    grade: hardIncompatible ? "weak" : gradeForPercentile(percentile),
+    grade,
     score: evaluation.score,
     percentile: round(percentile),
     probability: {
@@ -313,7 +321,10 @@ function rerollResult(
       reasons: ["golden-reroll-separate-pool"],
     };
   }
-  const best = candidates[0];
+  if (candidates.length > 0 && candidates.every((candidate) => candidate.grade === "no-data")) {
+    return { stance: "consider", reasons: ["offers-not-measured"] };
+  }
+  const best = candidates.find((candidate) => candidate.grade !== "no-data");
   if (!best || context.rerollsRemaining <= 0 || GRADE_ORDER[best.grade] <= GRADE_ORDER.strong) {
     return {
       stance: "keep",
@@ -346,27 +357,40 @@ export function evaluateDecision(
   const prior = rarityPrior(context, data, modelConfig);
   const exclusions = new Map(pool.excluded.map((entry) => [normalize(entry.slug), entry.reason]));
 
-  const rankedEligible = eligible
-    .map((augment) => evaluateCandidate(augment, context, data, modelConfig, prior))
+  const evaluated = eligible.map((augment) =>
+    evaluateCandidate(augment, context, data, modelConfig, prior),
+  );
+  // Only measured augments are ranked; an augment with no data yet stays in the
+  // offer pool (it can be drawn) but takes no percentile slot (26.21 plan P9).
+  const rankedEligible = evaluated
+    .filter((evaluation) => hasMeasuredWinRate(evaluation.augment))
     .sort(
       (left, right) =>
         right.score - left.score || left.augment.slug.localeCompare(right.augment.slug),
     );
+  const unmeasuredEligible = evaluated
+    .filter((evaluation) => !hasMeasuredWinRate(evaluation.augment))
+    .sort((left, right) => left.augment.slug.localeCompare(right.augment.slug));
   const eligibleResults = new Map(
-    rankedEligible.map((evaluation, rank) => [
-      normalize(evaluation.augment.slug),
-      candidateResult(
-        evaluation,
-        percentileForRank(rank, rankedEligible.length),
-        rankedEligible.length,
-        context,
-        false,
+    [
+      ...rankedEligible.map((evaluation, rank) =>
+        candidateResult(
+          evaluation,
+          percentileForRank(rank, rankedEligible.length),
+          eligible.length,
+          context,
+          false,
+        ),
       ),
-    ]),
+      ...unmeasuredEligible.map((evaluation) =>
+        candidateResult(evaluation, 1, eligible.length, context, false),
+      ),
+    ].map((result) => [normalize(result.augmentSlug), result]),
   );
 
   const candidateSlugs =
-    context.offeredAugmentSlugs ?? rankedEligible.map((evaluation) => evaluation.augment.slug);
+    context.offeredAugmentSlugs ??
+    [...rankedEligible, ...unmeasuredEligible].map((evaluation) => evaluation.augment.slug);
   const bySlug = new Map(data.augments.map((augment) => [normalize(augment.slug), augment]));
   const candidates = candidateSlugs
     .map((slug) => {
@@ -382,7 +406,7 @@ export function evaluateDecision(
       return candidateResult(
         evaluateCandidate(augment, context, data, modelConfig, prior, exclusionReason),
         1,
-        rankedEligible.length,
+        eligible.length,
         context,
         true,
       );
@@ -391,14 +415,15 @@ export function evaluateDecision(
     .sort(
       (left, right) =>
         GRADE_ORDER[left.grade] - GRADE_ORDER[right.grade] ||
-        right.score - left.score ||
+        // A no-data card has no rank, so its placeholder score never orders it.
+        (left.grade === "no-data" ? 0 : right.score - left.score) ||
         left.augmentSlug.localeCompare(right.augmentSlug),
     );
 
   return {
     modelVersion: modelConfig.modelVersion,
     context,
-    poolSize: rankedEligible.length,
+    poolSize: eligible.length,
     candidates,
     reroll: rerollResult(context, candidates),
   };

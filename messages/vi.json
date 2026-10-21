@@ -439,7 +439,8 @@
       "goldEarned": "Vàng kiếm được",
       "cs": "Lính đã hạ",
       "gameDuration": "Thời lượng trận"
-    }
+    },
+    "rankedNoDataNote": "{count} Lõi Nâng Cấp trong nhóm này chưa có dữ liệu nên không được xếp hạng."
   },
   "championsIndex": {
     "viewTier": "Bảng xếp hạng",
@@ -1015,7 +1016,8 @@
     "strong": "Mạnh",
     "steady": "Ổn định",
     "average": "Trung bình",
-    "weak": "Yếu"
+    "weak": "Yếu",
+    "noData": "Chưa có dữ liệu"
   },
   "membership": {
     "title": "Thành viên",
@@ -1290,7 +1292,11 @@
     "newGame": "Trận mới",
     "pandoraForGame": "theo những gì bạn đang có",
     "pandoraForGameLabel": "Hạng {letter} theo những gì bạn đang có",
-    "pandoraDepends": "Giá trị của nó phụ thuộc vào những gì bạn đang có."
+    "pandoraDepends": "Giá trị của nó phụ thuộc vào những gì bạn đang có.",
+    "headliner": "Nghệ Sĩ Chính",
+    "headlinerPrompt": "Ban nhạc nào là Nghệ Sĩ Chính của trận này? Chạm vào để xem luật của nó.",
+    "headlinerNoEffect": "Điểm ở đây chưa thay đổi theo ban nhạc.",
+    "headlinerAll": "Tất cả ban nhạc"
   },
   "hub": {
     "planTitle": "Bạn sẽ lấy gì?",
@@ -1432,7 +1438,9 @@
     "simBody": "So sánh lối lên đồ với một mục tiêu ở mọi cấp.",
     "advisorTitle": "Cố vấn",
     "advisorBody": "Chấm điểm ba Lõi Nâng Cấp được đưa ra, theo tướng và vòng của bạn. Chỉ dành cho thành viên.",
-    "open": "Mở →"
+    "open": "Mở →",
+    "headlinersTitle": "Nghệ Sĩ Chính",
+    "headlinersBody": "Mọi ban nhạc trong Mayhem và luật nó thêm vào trận đấu."
   },
   "bc": {
     "rarity": {
@@ -1780,5 +1788,16 @@
     "vsGroup": "Điểm cao hơn hoặc thấp hơn các dòng được liệt kê cùng",
     "headPr": "WR · so với danh sách · PR",
     "footnote": "Tỉ lệ thắng của các trận {champion} với cặp phép bổ trợ, thứ tự kỹ năng hoặc cặp Lõi Nâng Cấp đó, theo {source}. Số xanh hoặc đỏ so sánh một dòng với các dòng khác trong cùng danh sách, không bao giờ so với tỉ lệ thắng chung của {champion}, vì trận có cả hai Lõi Nâng Cấp của một cặp đã kéo dài đủ lâu để tới lõi thứ hai. Các dòng được xếp theo tỉ lệ thắng trong số các dòng có từ {min} trận trở lên; các dòng ít trận hơn xếp sau và được làm mờ. PR là tỉ lệ chọn của {source}."
+  },
+  "headliners": {
+    "metaTitle": "Nghệ Sĩ Chính trong Mayhem: từng ban nhạc và luật của nó",
+    "metaDescription": "Mọi Nghệ Sĩ Chính của ARAM Mayhem và luật nó thêm vào trận đấu, theo đúng lời của Riot.",
+    "title": "Nghệ Sĩ Chính",
+    "previewNote": "Lấy từ máy khách PBE, trước khi ra mắt. Riot vẫn có thể thay đổi.",
+    "liveNote": "Lấy từ máy khách trò chơi chính thức.",
+    "statsNote": "Mọi điểm và tỉ lệ thắng trên trang này đều là trung bình các trận của tất cả ban nhạc. Chưa ai công bố số liệu theo từng ban nhạc, nên ban nhạc không bao giờ thay đổi thứ hạng ở đây.",
+    "trackHeading": "Lõi Nâng Cấp mở khóa trên lộ trình của ban nhạc này",
+    "source": "Tên ban nhạc và luật là văn bản gốc của Riot trong máy khách trò chơi.",
+    "openPick": "Mở màn hình Chọn →"
   }
 }

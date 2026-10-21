@@ -439,7 +439,8 @@
       "goldEarned": "Erhaltenes Gold",
       "cs": "Getötete Vasallen",
       "gameDuration": "Spieldauer"
-    }
+    },
+    "rankedNoDataNote": "{count, plural, one {# Verstärkung in diesem Pool hat} other {# Verstärkungen in diesem Pool haben}} noch keine Daten und {count, plural, one {wird} other {werden}} daher nicht eingestuft."
   },
   "championsIndex": {
     "viewTier": "Tier-Liste",
@@ -1015,7 +1016,8 @@
     "strong": "Stark",
     "steady": "Solide",
     "average": "Mittel",
-    "weak": "Schwach"
+    "weak": "Schwach",
+    "noData": "Noch keine Daten"
   },
   "membership": {
     "title": "Mitgliedschaft",
@@ -1290,7 +1292,11 @@
     "newGame": "Neues Spiel",
     "pandoraForGame": "für das, was du hast",
     "pandoraForGameLabel": "Note {letter} für das, was du hast",
-    "pandoraDepends": "Ihr Wert hängt davon ab, was du hast."
+    "pandoraDepends": "Ihr Wert hängt davon ab, was du hast.",
+    "headliner": "Headliner",
+    "headlinerPrompt": "Welche Band ist in diesem Spiel der Headliner? Tippe sie an, um ihre Regel zu sehen.",
+    "headlinerNoEffect": "Die Noten hier ändern sich noch nicht je nach Band.",
+    "headlinerAll": "Alle Bands"
   },
   "hub": {
     "planTitle": "Was nimmst du?",
@@ -1432,7 +1438,9 @@
     "simBody": "Vergleiche Builds gegen ein Ziel auf jeder Stufe.",
     "advisorTitle": "Berater",
     "advisorBody": "Bewerte die drei Verstärkungen, die dir angeboten werden, für deinen Champion und deine Runde. Nur für Mitglieder.",
-    "open": "Öffnen →"
+    "open": "Öffnen →",
+    "headlinersTitle": "Headliner",
+    "headlinersBody": "Jede Mayhem-Band und die Regel, die sie einem Spiel hinzufügt."
   },
   "bc": {
     "rarity": {
@@ -1780,5 +1788,16 @@
     "vsGroup": "Punkte über oder unter den mit ihr gelisteten Zeilen",
     "headPr": "SR · ggü. Liste · PR",
     "footnote": "Siegesrate von Spielen mit {champion} und diesem Zauberpaar, dieser Fähigkeitenreihenfolge oder diesem Verstärkungspaar, von {source}. Die grüne oder rote Zahl vergleicht eine Zeile mit den anderen Zeilen ihrer Liste, nie mit der Gesamt-Siegesrate von {champion}, denn ein Spiel mit beiden Verstärkungen eines Paares dauerte lange genug, um die zweite zu erreichen. Zeilen sind nach Siegesrate geordnet, unter denen mit {min} Spielen oder mehr; dünnere Zeilen folgen abgeblendet. PR ist die Pickrate von {source}."
+  },
+  "headliners": {
+    "metaTitle": "Mayhem-Headliner: jede Band und ihre Regel",
+    "metaDescription": "Jeder Headliner in ARAM Mayhem und die Regel, die er einem Spiel hinzufügt, in Riots eigenen Worten.",
+    "title": "Headliner",
+    "previewNote": "Aus dem PBE-Client, vor dem Release. Riot kann es noch ändern.",
+    "liveNote": "Aus dem Live-Spielclient.",
+    "statsNote": "Jede Note und Siegrate auf dieser Seite mittelt Spiele über alle Bands. Noch niemand veröffentlicht Zahlen pro Band, daher ändert eine Band hier nie eine Rangfolge.",
+    "trackHeading": "Verstärkungen, die der Pfad dieser Band freischaltet",
+    "source": "Bandnamen und Regeln sind Riots eigener Text aus dem Spielclient.",
+    "openPick": "Wahlbildschirm öffnen →"
   }
 }

@@ -439,7 +439,8 @@
       "goldEarned": "Or gagné",
       "cs": "Sbires tués",
       "gameDuration": "Durée de partie"
-    }
+    },
+    "rankedNoDataNote": "{count, plural, one {# augment de ce pool n'a} other {# augments de ce pool n'ont}} pas encore de données, {count, plural, one {il n'est donc pas classé} other {ils ne sont donc pas classés}}."
   },
   "championsIndex": {
     "viewTier": "Classement",
@@ -1015,7 +1016,8 @@
     "strong": "Fort",
     "steady": "Stable",
     "average": "Moyen",
-    "weak": "Faible"
+    "weak": "Faible",
+    "noData": "Pas encore de données"
   },
   "membership": {
     "title": "Adhésion",
@@ -1290,7 +1292,11 @@
     "newGame": "Nouvelle partie",
     "pandoraForGame": "selon ce que vous avez",
     "pandoraForGameLabel": "Note {letter} selon ce que vous avez",
-    "pandoraDepends": "Sa valeur dépend de ce que vous avez."
+    "pandoraDepends": "Sa valeur dépend de ce que vous avez.",
+    "headliner": "Tête d'affiche",
+    "headlinerPrompt": "Quel groupe est en tête d'affiche de cette partie ? Touchez-le pour voir sa règle.",
+    "headlinerNoEffect": "Les notes ici ne changent pas encore selon le groupe.",
+    "headlinerAll": "Tous les groupes"
   },
   "hub": {
     "planTitle": "Qu'allez-vous prendre ?",
@@ -1432,7 +1438,9 @@
     "simBody": "Comparez des builds contre une cible à n'importe quel niveau.",
     "advisorTitle": "Conseiller",
     "advisorBody": "Évaluez les trois augments proposés, pour votre champion et votre manche. Réservé aux membres.",
-    "open": "Ouvrir →"
+    "open": "Ouvrir →",
+    "headlinersTitle": "Têtes d'affiche",
+    "headlinersBody": "Chaque groupe de Mayhem et la règle qu'il ajoute à la partie."
   },
   "bc": {
     "rarity": {
@@ -1780,5 +1788,16 @@
     "vsGroup": "Points au-dessus ou en dessous des lignes listées avec elle",
     "headPr": "WR · vs liste · PR",
     "footnote": "Taux de victoire des parties de {champion} avec cette paire de sorts, cet ordre de compétences ou cette paire d'augments, d'après {source}. Le chiffre vert ou rouge compare une ligne aux autres lignes de sa liste, jamais au taux de victoire global de {champion}, car une partie avec les deux augments d'une paire a duré assez longtemps pour atteindre le second. Les lignes sont classées par taux de victoire parmi celles qui comptent {min} parties ou plus ; les plus minces suivent, estompées. PR est le taux de sélection de {source}."
+  },
+  "headliners": {
+    "metaTitle": "Têtes d'affiche de Mayhem : chaque groupe et sa règle",
+    "metaDescription": "Chaque tête d'affiche d'ARAM Mayhem et la règle qu'elle ajoute à la partie, dans les mots de Riot.",
+    "title": "Têtes d'affiche",
+    "previewNote": "Tiré du client PBE, avant la sortie. Riot peut encore le modifier.",
+    "liveNote": "Tiré du client du jeu en direct.",
+    "statsNote": "Toutes les notes et tous les taux de victoire de ce site font la moyenne des parties de tous les groupes. Personne ne publie encore de chiffres par groupe, donc un groupe ne change jamais un classement ici.",
+    "trackHeading": "Augments débloqués sur le parcours de ce groupe",
+    "source": "Les noms et règles des groupes sont le texte de Riot, tiré du client du jeu.",
+    "openPick": "Ouvrir l'écran Choix →"
   }
 }
