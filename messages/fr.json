@@ -1790,6 +1790,17 @@
     },
     "mostBuilt": "Le plus construit"
   },
+  "loadout": {
+    "title": "Configuration de {champion}",
+    "meta": "Parties de {champion} · {source}",
+    "spells": "Sorts d'invocateur",
+    "skills": "Ordre de montée des compétences",
+    "pairs": "Meilleures paires d'augments",
+    "mostPlayed": "Le plus joué",
+    "vsGroup": "Points au-dessus ou en dessous des lignes listées avec elle",
+    "headPr": "WR · vs liste · PR",
+    "footnote": "Taux de victoire des parties de {champion} avec cette paire de sorts, cet ordre de compétences ou cette paire d'augments, d'après {source}. Le chiffre vert ou rouge compare une ligne aux autres lignes de sa liste, jamais au taux de victoire global de {champion}, car une partie avec les deux augments d'une paire a duré assez longtemps pour atteindre le second. Les lignes sont classées par taux de victoire parmi celles qui comptent {min} parties ou plus ; les plus minces suivent, estompées. PR est le taux de sélection de {source}."
+  },
   "headliners": {
     "metaTitle": "Têtes d'affiche de Mayhem : chaque groupe et sa règle",
     "metaDescription": "Chaque tête d'affiche d'ARAM Mayhem et la règle qu'elle ajoute à la partie, dans les mots de Riot.",

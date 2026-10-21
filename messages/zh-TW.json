@@ -1790,6 +1790,17 @@
     },
     "mostBuilt": "最多人出"
   },
+  "loadout": {
+    "title": "{champion} 的出場配置",
+    "meta": "{champion} 自己的對局 · {source}",
+    "spells": "召喚師技能",
+    "skills": "技能主升順序",
+    "pairs": "最佳強化組合",
+    "mostPlayed": "最多人用",
+    "vsGroup": "高於或低於同列其他選項的百分點",
+    "headPr": "勝率 · 對比同列 · 選取率",
+    "footnote": "使用該召喚師技能、技能順序或強化組合的{champion}對局勝率，資料來自 {source}。綠色或紅色數字是與同一列表的其他項目相比，從不與{champion}的整體勝率相比，因為同時拿到兩個強化的對局都打得夠久才拿到第二個。列按勝率排序（只計 {min} 場以上）；場數較少的列排在後面並變暗。選取率為 {source} 的數字。"
+  },
   "headliners": {
     "metaTitle": "ARAM 大亂鬥 主秀英雄：每個樂團與規則",
     "metaDescription": "ARAM 大亂鬥每位主秀英雄為對局加入的規則，以 Riot 原文呈現。",

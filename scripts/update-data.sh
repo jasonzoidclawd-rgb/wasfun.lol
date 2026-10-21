@@ -219,6 +219,9 @@ run_lane mode-balance optional python3 scripts/scrape_mode_balance.py
 step "8/19  CommunityDragon  →  internal abilities/items"
 python3 scripts/scrape_community_dragon.py
 
+step "8b/19 CommunityDragon  →  internal summoner-spells.json (names for the provider's spell pairs)"
+run_lane summoner-spells optional python3 scripts/scrape_summoner_spells.py
+
 step "9/19  CommunityDragon ability stats  →  internal abilities.json (enrich)"
 run_lane ability-stats-enrich optional npx --yes tsx scripts/scrape_ability_stats.ts
 

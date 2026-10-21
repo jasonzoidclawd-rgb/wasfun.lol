@@ -31,3 +31,8 @@ jobs:
           CHAMPION: ${{ github.event.inputs.champion || '56' }}
           CHECK: ${{ github.event.inputs.check || 'no' }}
         run: cd scripts && python3 aramkit_shape.py --champion "$CHAMPION" --items $([ "$CHECK" = yes ] && echo --check)
+      - name: Print the summoner spell catalog (CommunityDragon, written to this checkout only)
+        if: ${{ github.event.inputs.check == 'yes' }}
+        run: |
+          cd scripts && python3 scrape_summoner_spells.py
+          python3 -c "import json; [print(s['id'], s['name'], s.get('name_zh_TW'), s.get('name_ja'), s.get('name_ko'), s.get('gameModes'), s.get('icon')) for s in json.load(open('../data/internal/summoner-spells.json'))['spells']]"

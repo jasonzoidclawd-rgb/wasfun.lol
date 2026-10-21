@@ -321,6 +321,72 @@ def _builds(cid: str, payload: object, found: dict) -> dict | None:
             "families": _by_games(families), "slots": slots, "items": _by_games(every)[:MAX_ALL_ITEMS]}
 
 
+# Summoner spell pairs, skill max orders and augment pairs per champion (champion-details
+# `summoners`, `skills`, `augmentCombinations`). ARAMKit lists at most a handful of each.
+MAX_LOADOUT_ROWS = 10
+SKILL_ORDER_RE = re.compile(r"[QWER](>[QWER])+")
+
+
+def _loadout(cid: str, payload: object, catalog: dict[str, dict], found: dict) -> dict | None:
+    """champion-details `summoners` / `skills` / `augmentCombinations` → the champion's summoner
+    spell pairs (Riot spell keys), skill max orders ("Q>W>E" → ["Q", "W", "E"]) and best augment
+    pairs (our augmentNameIds), each with games, the provider's pick rate and win rate, in percent. A section whose rows do not read is reported and left out, never guessed; a pair
+    naming an augment our catalog lacks (or a Headliner upgrade screen) is reported and dropped."""
+    if not isinstance(payload, dict):
+        return None
+    out: dict[str, list[dict]] = {}
+
+    def section(key: str, read) -> None:
+        rows = payload.get(key)
+        if rows is None:
+            return
+        where = f"champion-details/{cid} {key}"
+        try:
+            if not isinstance(rows, list):
+                raise BatchValidationError(f"{where}: not a list")
+            got = [r for r in (read(row, f"{where} row") for row in rows) if r is not None]
+        except BatchValidationError as exc:
+            found["loadoutNotRecognised"].append([cid, str(exc)[:160]])
+            return
+        if got:
+            out[key] = _by_games(got)[:MAX_LOADOUT_ROWS]
+
+    def spells(row: object, where: str) -> dict:
+        if not isinstance(row, dict) or not isinstance(row.get("spells"), list) or len(row["spells"]) != 2:
+            raise BatchValidationError(f"{where}: not a pair of spells")
+        ids = []
+        for spell in row["spells"]:
+            sid = spell.get("id") if isinstance(spell, dict) else None
+            if isinstance(sid, bool) or not isinstance(sid, int) or sid <= 0:
+                raise BatchValidationError(f"{where}: spell id {sid!r} is not a positive integer")
+            ids.append(str(sid))
+        return {"spells": ids, **_rates(row, where, "pickRate")}
+
+    def skills(row: object, where: str) -> dict:
+        order = row.get("order") if isinstance(row, dict) else None
+        if not isinstance(order, str) or not SKILL_ORDER_RE.fullmatch(order.replace(" ", "")):
+            raise BatchValidationError(f"{where}: skill order {order!r} is not like Q>W>E")
+        return {"order": order.replace(" ", "").split(">"), **_rates(row, where, "pickRate")}
+
+    def pairs(row: object, where: str) -> dict | None:
+        ids = row.get("augmentIds") if isinstance(row, dict) else None
+        if not isinstance(ids, list) or len(ids) != 2:
+            raise BatchValidationError(f"{where}: not a pair of augments")
+        roster = [source_id(i, f"{where} augment id") for i in ids]
+        known = [(catalog.get(r) or {}).get("augmentId") for r in roster]
+        if any(r in HEADLINER_UPGRADE_IDS for r in roster) or not all(known):
+            found["augmentPairsNotInCatalog"].append([cid, roster])
+            return None
+        return {"augments": known, **_rates(row, where, "pickRate")}
+
+    section("summoners", spells)
+    section("skills", skills)
+    section("augmentCombinations", pairs)
+    if "augmentCombinations" in out:
+        out["augmentPairs"] = out.pop("augmentCombinations")
+    return out or None
+
+
 class AramkitNormalizer:
     """Maps ARAMKit's files. See the module docstring."""
 
@@ -520,7 +586,8 @@ class AramkitNormalizer:
                                   "championAugmentOutcomesNotPublished": [], "stageRowsWithoutOutcome": [],
                                   "stageRowsWithoutAllStagesRow": [], "stagesBeyondLastPick": [], "highBracketFileMissing": [],
                                   "profileFieldsNotRecognised": [], "highBracketListMissing": found_high,
-                                  "buildsMissing": [], "buildsNotRecognised": []}
+                                  "buildsMissing": [], "buildsNotRecognised": [],
+                                  "loadoutNotRecognised": [], "augmentPairsNotInCatalog": []}
         champions: list[NormalizedChampion] = []
         for cid in wanted:
             row = champion_rows[cid]
@@ -541,6 +608,7 @@ class AramkitNormalizer:
                 red_win_rate_pct=to_pct(row.get("redWinRate"), SCALE, f"{where} redWinRate"),
                 profile=_profile(cid, detail, found),
                 builds=_builds(cid, detail, found) if detail is not None else None,
+                loadout=_loadout(cid, detail, self.catalog, found) if detail is not None else None,
                 high=_bracket(high_rows.get(cid), f"champion-rankings.json (high) champion {cid}", games,
                               unknown_tiers),
             ))

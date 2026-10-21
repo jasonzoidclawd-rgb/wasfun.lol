@@ -1,10 +1,17 @@
 name: CI
 
+# One run per change on the single Mac runner: pushes to main, and pull
+# requests (a push to a PR branch used to start a push run and a
+# pull_request run). A newer push to a PR cancels its older queued run.
 on:
   push:
     branches:
-      - "**"
+      - main
   pull_request:
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   test-and-lint:

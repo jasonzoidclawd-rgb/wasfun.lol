@@ -202,6 +202,8 @@ describe("public data boundary", () => {
     // a provider that copies the global rate into champion rows never shows as the champion's own
     expect(detail).toContain('status !== "champion-specific") return null');
     expect(detail).toMatch(/export function loadChampionStatsDetail\(slug: string\)/);
+    // augment pairs are augment statistics; spell pairs and skill orders are not
+    expect(detail).toContain("computeChampionLoadout(feed.champions[slug], PICK_MIN_GAMES, { augmentStats: augmentStatsEnabled() })");
 
     const picks = readFileSync(path.join(ROOT, "src/lib/augments/pick-stages.ts"), "utf-8");
     expect(picks).toContain('if (!augmentStatsEnabled()) return { available: false, reason: "kill-switch" };');

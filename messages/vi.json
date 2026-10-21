@@ -1790,6 +1790,17 @@
     },
     "mostBuilt": "Lên nhiều nhất"
   },
+  "loadout": {
+    "title": "Thiết lập của {champion}",
+    "meta": "Các trận của {champion} · {source}",
+    "spells": "Phép bổ trợ",
+    "skills": "Thứ tự nâng tối đa kỹ năng",
+    "pairs": "Cặp Lõi Nâng Cấp tốt nhất",
+    "mostPlayed": "Dùng nhiều nhất",
+    "vsGroup": "Điểm cao hơn hoặc thấp hơn các dòng được liệt kê cùng",
+    "headPr": "WR · so với danh sách · PR",
+    "footnote": "Tỉ lệ thắng của các trận {champion} với cặp phép bổ trợ, thứ tự kỹ năng hoặc cặp Lõi Nâng Cấp đó, theo {source}. Số xanh hoặc đỏ so sánh một dòng với các dòng khác trong cùng danh sách, không bao giờ so với tỉ lệ thắng chung của {champion}, vì trận có cả hai Lõi Nâng Cấp của một cặp đã kéo dài đủ lâu để tới lõi thứ hai. Các dòng được xếp theo tỉ lệ thắng trong số các dòng có từ {min} trận trở lên; các dòng ít trận hơn xếp sau và được làm mờ. PR là tỉ lệ chọn của {source}."
+  },
   "headliners": {
     "metaTitle": "Nghệ Sĩ Chính trong Mayhem: từng ban nhạc và luật của nó",
     "metaDescription": "Mọi Nghệ Sĩ Chính của ARAM Mayhem và luật nó thêm vào trận đấu, theo đúng lời của Riot.",

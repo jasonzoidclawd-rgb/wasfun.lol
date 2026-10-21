@@ -1790,6 +1790,17 @@
     },
     "mostBuilt": "Najczęściej budowane"
   },
+  "loadout": {
+    "title": "Ustawienia: {champion}",
+    "meta": "Gry bohatera {champion} · {source}",
+    "spells": "Czary przywoływacza",
+    "skills": "Kolejność rozwijania umiejętności",
+    "pairs": "Najlepsze pary ulepszeń",
+    "mostPlayed": "Najczęściej grane",
+    "vsGroup": "Punkty powyżej lub poniżej wierszy wymienionych razem z nim",
+    "headPr": "WR · wobec listy · PR",
+    "footnote": "Współczynnik zwycięstw gier bohatera {champion} z daną parą czarów, kolejnością umiejętności lub parą ulepszeń, ze źródła {source}. Zielona lub czerwona liczba porównuje wiersz z pozostałymi wierszami tej samej listy, nigdy z ogólnym współczynnikiem zwycięstw bohatera {champion}, bo gra z oboma ulepszeniami pary trwała dość długo, by dojść do drugiego. Wiersze są uszeregowane według współczynnika zwycięstw spośród tych z co najmniej {min} grami; słabiej udokumentowane idą dalej, przygaszone. PR to współczynnik wyborów według {source}."
+  },
   "headliners": {
     "metaTitle": "Gwiazdy wieczoru w Mayhem: każdy zespół i jego zasada",
     "metaDescription": "Każda gwiazda wieczoru ARAM Mayhem i zasada, którą dodaje do gry, słowami Riot.",

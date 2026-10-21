@@ -165,6 +165,16 @@ def check() -> int:
             section_prints.setdefault(json.dumps(sections, sort_keys=True), []).append(slug)
     with_sections = sum(len(v) for v in section_prints.values())
     shared_sections = [slugs for slugs in section_prints.values() if len(slugs) > 1]
+    # summoner spell pairs, skill max orders and augment pairs (aramkit_normalize._loadout)
+    loadout_prints: dict = {}
+    spell_ids: set[str] = set()
+    for slug, champ in champions.items():
+        spell_ids.update(i for r in champ.get("summoners") or [] for i in r["spells"])
+        key = json.dumps([champ.get(k) for k in ("summoners", "skills", "augmentPairs")], sort_keys=True)
+        if champ.get("summoners") or champ.get("skills"):
+            loadout_prints.setdefault(key, []).append(slug)
+    with_loadout = sum(len(v) for v in loadout_prints.values())
+    shared_loadouts = [slugs for slugs in loadout_prints.values() if len(slugs) > 1]
     print("\n== check: every champion ==")
     print(json.dumps({
         "provider": build.get("provenance", {}).get("provider") if isinstance(build.get("provenance"), dict) else None,
@@ -186,11 +196,17 @@ def check() -> int:
         "championsWithoutBootsSection": sorted(slug for slug, c in champions.items() if not (c.get("items") or {}).get("boots")),
         "championsSharingIdenticalItemSections": shared_sections[:10],
         "itemIdsNotInCatalog": build.get("itemIdsNotInCatalog", []),
+        "championsWithSpellsOrSkills": with_loadout,
+        "championsWithoutSummoners": sorted(slug for slug, c in champions.items() if not c.get("summoners")),
+        "championsWithoutSkills": sorted(slug for slug, c in champions.items() if not c.get("skills")),
+        "championsWithoutAugmentPairs": sorted(slug for slug, c in champions.items() if not c.get("augmentPairs")),
+        "championsSharingIdenticalLoadouts": shared_loadouts[:10],
+        "summonerSpellIds": sorted(spell_ids, key=int),
         "normalizeReport": {k: len(v) if isinstance(v, list) else v for k, v in normalizer.report.items()},
     }, indent=1, default=str))
     print(f"\nrequests: {client.requests_made}")
-    return 0 if (with_rows == len(champions) == with_builds == with_sections
-                 and not shared and not shared_builds and not shared_sections) else 1
+    return 0 if (with_rows == len(champions) == with_builds == with_sections == with_loadout
+                 and not shared and not shared_builds and not shared_sections and not shared_loadouts) else 1
 
 
 def main(argv: list[str] | None = None) -> int:
