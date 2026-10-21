@@ -1,6 +1,5 @@
 use image::GenericImageView;
 use serde::{Deserialize, Serialize};
-use std::sync::Arc;
 
 pub mod calibration;
 mod collector;
@@ -10,6 +9,7 @@ mod game_window;
 mod lcu;
 pub mod member;
 pub mod ocr;
+mod read_cache;
 mod sanitize;
 pub mod settings;
 mod tray;
@@ -326,7 +326,10 @@ pub struct PickScreenScan {
 
 /// Looks for the pick button and reads the card names while it is up. With
 /// `read_cards` the names are read even without the button, so a pick whose
-/// button sits under a tooltip is not taken for a finished one.
+/// button sits under a tooltip is not taken for a finished one. A name whose
+/// picture was read before is not read again (see `read_cache`), so looking
+/// often while a pick is up costs little. `known_names` replaces the names
+/// the recognizer expects when given; `set_ocr_words` does the same once.
 #[tauri::command]
 async fn scan_pick_screen(
     known_names: Option<Vec<String>>,
@@ -336,6 +339,9 @@ async fn scan_pick_screen(
     #[cfg(any(target_os = "macos", target_os = "windows"))]
     if !game.as_ref().is_some_and(|game| game.foreground) {
         return Err("League of Legends is not the foreground application".to_string());
+    }
+    if let Some(names) = known_names {
+        ocr::set_known_names(names);
     }
 
     let started = std::time::Instant::now();
@@ -352,32 +358,34 @@ async fn scan_pick_screen(
     }
     let started = std::time::Instant::now();
     let locale = ocr::detect_game_locale();
-
     // Vision biases language correction toward these names; the Windows
     // backend ignores them (fuzzy matching happens in the frontend).
-    let known_names: Arc<Vec<String>> = Arc::new(
-        known_names
-            .unwrap_or_default()
-            .into_iter()
-            .map(|name| name.trim().to_string())
-            .filter(|name| !name.is_empty())
-            .collect(),
-    );
+    let known_names = ocr::known_names_for(locale);
 
+    let mut cards = Vec::with_capacity(crops.len());
     let mut handles = Vec::with_capacity(crops.len());
     for (i, crop) in crops {
+        let (print, remembered) = ocr::remembered_read(&crop, locale);
+        if let Some(text) = remembered {
+            cards.extend(text.map(|text| DetectedAugment {
+                text,
+                region_index: i,
+            }));
+            continue;
+        }
         let known_names = known_names.clone();
         handles.push(tokio::task::spawn_blocking(move || {
-            ocr::read_card_text(&crop, locale, &known_names).map(|text| {
-                text.map(|text| DetectedAugment {
-                    text,
-                    region_index: i,
-                })
-            })
+            let text = ocr::read_card_text(&crop, locale, &known_names)?;
+            if let Some(print) = print {
+                ocr::remember_read(print, locale, text.clone());
+            }
+            Ok::<_, String>(text.map(|text| DetectedAugment {
+                text,
+                region_index: i,
+            }))
         }));
     }
 
-    let mut cards = Vec::with_capacity(handles.len());
     for handle in handles {
         match handle.await {
             Ok(Ok(Some(result))) => cards.push(result),
@@ -386,12 +394,20 @@ async fn scan_pick_screen(
             Err(error) => return Err(format!("OCR worker failed: {}", error)),
         }
     }
+    cards.sort_by_key(|card| card.region_index);
     Ok(PickScreenScan {
         button,
         cards,
         capture_ms,
         ocr_ms: started.elapsed().as_millis() as u32,
     })
+}
+
+/// The augment names the card reader should expect, in every language; the
+/// overlay sends them when the champion's list changes.
+#[tauri::command]
+fn set_ocr_words(names: Vec<String>) {
+    ocr::set_known_names(names);
 }
 
 // ─── Champion rates ─────────────────────────────────────────────────────────
@@ -534,6 +550,7 @@ pub fn run() {
             get_live_player_data,
             check_ocr,
             scan_pick_screen,
+            set_ocr_words,
             fetch_champion_rates,
             probe_augment_api,
             is_league_foreground,

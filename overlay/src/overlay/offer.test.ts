@@ -277,9 +277,17 @@ describe("scanDelay", () => {
     expect(scanDelay(open, false, SETTLE_WINDOW_MS + 1)).toBe(OFFER_INTERVAL_MS);
   });
 
-  it("leaves room in half a second for a look and a read", () => {
+  it("leaves room in 0.2 s for a look and a read", () => {
     // The button can come up just after a look; the next look finds it and the
-    // read must still land the badges inside 500 ms.
-    expect(WATCH_INTERVAL_MS + SETTLE_INTERVAL_MS).toBeLessThanOrEqual(150);
+    // read must still land the badges inside 200 ms.
+    expect(WATCH_INTERVAL_MS + SETTLE_INTERVAL_MS).toBeLessThanOrEqual(50);
+    expect(OFFER_INTERVAL_MS).toBeLessThanOrEqual(50);
+  });
+
+  it("looks again at once when the button and cards are gone", () => {
+    const fading = trackPickScreen(open, false, false);
+    expect(fading.open).toBe(true);
+    expect(scanDelay(fading, true, 5000)).toBe(SETTLE_INTERVAL_MS);
+    expect(trackPickScreen(fading, false, false).open).toBe(false);
   });
 });

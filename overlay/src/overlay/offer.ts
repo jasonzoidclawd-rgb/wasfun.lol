@@ -207,13 +207,15 @@ export function nextShownSlots(
 }
 
 /**
- * Badges must follow the cards within half a second. Looking for the button
- * costs a few milliseconds, so it is checked often; once it is up the cards are
- * read back to back until an offer shows, then often enough to catch a reroll.
+ * Badges must follow the button within 0.2 s, and go when the pick does. The
+ * backend reuses the read of any name picture it has read before, so a look
+ * costs little unless a new name is on screen: it looks for the button every
+ * 50 ms, reads the cards back to back until an offer shows, then keeps
+ * looking every 50 ms to catch a reroll or the pick ending.
  */
-export const WATCH_INTERVAL_MS = 150;
+export const WATCH_INTERVAL_MS = 50;
 export const SETTLE_INTERVAL_MS = 0;
-export const OFFER_INTERVAL_MS = 250;
+export const OFFER_INTERVAL_MS = 50;
 /**
  * Back-to-back reads stop this long after the button with no offer found:
  * ability upgrades and stat anvils have no augment names to find.
@@ -222,9 +224,14 @@ export const SETTLE_WINDOW_MS = 1500;
 /** After an OCR or capture error: back off instead of failing in a tight loop. */
 export const ERROR_INTERVAL_MS = 5000;
 
-/** `openForMs`: how long the pick has been up. */
+/**
+ * `openForMs`: how long the pick has been up. A look that found neither the
+ * button nor a card is checked again at once, so the badges go as soon as a
+ * second look agrees the pick is over.
+ */
 export function scanDelay(pick: PickScreen, showing: boolean, openForMs: number): number {
   if (!pick.open) return WATCH_INTERVAL_MS;
+  if (pick.gone > 0) return SETTLE_INTERVAL_MS;
   return showing || openForMs > SETTLE_WINDOW_MS ? OFFER_INTERVAL_MS : SETTLE_INTERVAL_MS;
 }
 

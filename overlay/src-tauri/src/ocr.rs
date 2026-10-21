@@ -2,6 +2,10 @@
 //! Windows. No external install — replaces the former tesseract subprocess
 //! pipeline.
 
+use crate::read_cache::{names_in_script, Fingerprint, ReadCache, Script};
+use std::sync::{Arc, Mutex};
+use std::time::{Duration, Instant};
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum GameLocale {
     ZhTw,
@@ -11,11 +15,103 @@ pub enum GameLocale {
     En,
 }
 
+/// How long the language read from the client's settings files is trusted
+/// before they are read again; it changes only when the player switches
+/// language, and the files are slow to read on every look.
+const LOCALE_REFRESH: Duration = Duration::from_secs(30);
+static LOCALE: Mutex<Option<(Instant, Option<GameLocale>)>> = Mutex::new(None);
+
 /// Pick OCR languages from the League client's language setting, read from
 /// its settings files (see `lcu::detect_client_locale`), never from the game
 /// process.
 pub fn detect_game_locale() -> Option<GameLocale> {
-    crate::lcu::detect_client_locale().and_then(|tag| game_locale_from_tag(&tag))
+    let mut cached = LOCALE.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
+    if let Some((read_at, locale)) = *cached {
+        if read_at.elapsed() < LOCALE_REFRESH {
+            return locale;
+        }
+    }
+    let locale = crate::lcu::detect_client_locale().and_then(|tag| game_locale_from_tag(&tag));
+    *cached = Some((Instant::now(), locale));
+    locale
+}
+
+fn script_of(locale: Option<GameLocale>) -> Option<Script> {
+    match locale? {
+        GameLocale::ZhTw | GameLocale::ZhCn => Some(Script::Han),
+        GameLocale::Ja => Some(Script::Japanese),
+        GameLocale::Ko => Some(Script::Hangul),
+        GameLocale::En => Some(Script::Latin),
+    }
+}
+
+/// The augment names the recognizer is told to expect, all languages, and the
+/// share of them written in each game language.
+struct Words {
+    all: Vec<String>,
+    by_locale: Vec<(Option<GameLocale>, Arc<Vec<String>>)>,
+}
+
+static WORDS: Mutex<Words> = Mutex::new(Words {
+    all: Vec::new(),
+    by_locale: Vec::new(),
+});
+static READS: Mutex<ReadCache<Option<GameLocale>>> = Mutex::new(ReadCache::new());
+
+/// Replaces the names the recognizer expects. The frontend sends them once per
+/// champion instead of with every look.
+pub fn set_known_names(names: Vec<String>) {
+    let mut names: Vec<String> = names
+        .into_iter()
+        .map(|name| name.trim().to_string())
+        .filter(|name| !name.is_empty())
+        .collect();
+    names.sort();
+    names.dedup();
+    let mut words = WORDS.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
+    if words.all == names {
+        return;
+    }
+    *words = Words {
+        all: names,
+        by_locale: Vec::new(),
+    };
+    // A name may read differently with other hints.
+    READS.lock().unwrap_or_else(|poisoned| poisoned.into_inner()).clear();
+}
+
+/// The expected names written in the game's language.
+pub fn known_names_for(locale: Option<GameLocale>) -> Arc<Vec<String>> {
+    let mut words = WORDS.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
+    if let Some((_, names)) = words.by_locale.iter().find(|(key, _)| *key == locale) {
+        return names.clone();
+    }
+    let names = Arc::new(names_in_script(&words.all, script_of(locale)));
+    words.by_locale.push((locale, names.clone()));
+    names
+}
+
+/// What an earlier look read from the same picture: Some(text, None for no
+/// text) when it was read before, None when it must be read.
+pub fn remembered_read(
+    crop: &image::DynamicImage,
+    locale: Option<GameLocale>,
+) -> (Option<Fingerprint>, Option<Option<String>>) {
+    let Some(print) = Fingerprint::of(crop) else {
+        return (None, None);
+    };
+    let text = READS
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner())
+        .get(&locale, &print);
+    (Some(print), text)
+}
+
+pub fn remember_read(print: Fingerprint, locale: Option<GameLocale>, text: Option<String>) {
+    READS
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner())
+        .put(locale, print, text);
 }
 
 fn game_locale_from_tag(locale: &str) -> Option<GameLocale> {
@@ -62,6 +158,8 @@ pub fn read_card_text(
 #[cfg(target_os = "macos")]
 mod backend {
     use super::GameLocale;
+    use image::codecs::png::{CompressionType, FilterType as PngFilter, PngEncoder};
+    use image::ImageEncoder;
     use objc2::rc::autoreleasepool;
     use objc2::runtime::AnyClass;
     use objc2::AllocAnyThread;
@@ -95,11 +193,18 @@ mod backend {
         locale: Option<GameLocale>,
         known_names: &[String],
     ) -> Result<String, String> {
-        let mut png = std::io::Cursor::new(Vec::new());
-        image
-            .write_to(&mut png, image::ImageFormat::Png)
+        // Fast compression: the PNG only carries the pixels to Vision, and
+        // the default level costs more time than the bytes it saves.
+        let rgba = image.to_rgba8();
+        let mut png = Vec::new();
+        PngEncoder::new_with_quality(&mut png, CompressionType::Fast, PngFilter::NoFilter)
+            .write_image(
+                rgba.as_raw(),
+                rgba.width(),
+                rgba.height(),
+                image::ExtendedColorType::Rgba8,
+            )
             .map_err(|e| format!("OCR failed: PNG encode: {}", e))?;
-        let png = png.into_inner();
 
         if !is_available() {
             return Err("OCR unavailable: Vision text recognition requires macOS 10.15+".to_string());

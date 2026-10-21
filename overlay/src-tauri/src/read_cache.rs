@@ -1,0 +1,221 @@
+//! Remembers what the OCR read from each card-name crop, so a crop that shows
+//! the same picture as one read before is not read again. Reading a name costs
+//! the most of any step; comparing two small thumbnails costs next to nothing.
+//! While a pick stays up the same three names are on screen pass after pass,
+//! and an augment seen earlier in the game reads instantly when it comes back.
+
+use image::DynamicImage;
+
+/// A crop is reduced to this many cells of average brightness.
+const COLUMNS: u32 = 32;
+const ROWS: u32 = 8;
+const CELLS: usize = (COLUMNS * ROWS) as usize;
+/// Two crops show the same picture when their cells differ by at most this on
+/// average and no cell differs by more than `MAX_CELL_DIFF`. Different names
+/// differ by far more: whole letters land in different cells.
+const MAX_MEAN_DIFF: f64 = 3.0;
+const MAX_CELL_DIFF: u8 = 24;
+/// Reads kept; the oldest goes first. A game shows a few dozen names at most.
+pub const CAPACITY: usize = 64;
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct Fingerprint {
+    width: u32,
+    height: u32,
+    cells: Vec<u8>,
+}
+
+impl Fingerprint {
+    /// None for a crop too small to reduce.
+    pub fn of(image: &DynamicImage) -> Option<Self> {
+        let luma = image.to_luma8();
+        let (width, height) = luma.dimensions();
+        if width < COLUMNS || height < ROWS {
+            return None;
+        }
+        let mut sums = vec![0u64; CELLS];
+        let mut counts = vec![0u64; CELLS];
+        for (x, y, pixel) in luma.enumerate_pixels() {
+            let cell = ((y * ROWS / height) * COLUMNS + x * COLUMNS / width) as usize;
+            sums[cell] += pixel.0[0] as u64;
+            counts[cell] += 1;
+        }
+        let cells = sums
+            .iter()
+            .zip(&counts)
+            .map(|(sum, count)| (sum / (*count).max(1)) as u8)
+            .collect();
+        Some(Self { width, height, cells })
+    }
+
+    /// The average cell difference, or None when the two are not the same picture.
+    fn distance(&self, other: &Self) -> Option<f64> {
+        if self.width != other.width || self.height != other.height {
+            return None;
+        }
+        let mut total = 0u64;
+        for (a, b) in self.cells.iter().zip(&other.cells) {
+            let diff = a.abs_diff(*b);
+            if diff > MAX_CELL_DIFF {
+                return None;
+            }
+            total += diff as u64;
+        }
+        let mean = total as f64 / CELLS as f64;
+        (mean <= MAX_MEAN_DIFF).then_some(mean)
+    }
+}
+
+struct Entry<K> {
+    key: K,
+    print: Fingerprint,
+    text: Option<String>,
+}
+
+/// Reads by picture. `K` is whatever else the read depended on (the OCR
+/// languages), so a read is reused only under the same settings.
+pub struct ReadCache<K> {
+    entries: Vec<Entry<K>>,
+}
+
+impl<K: PartialEq> ReadCache<K> {
+    pub const fn new() -> Self {
+        Self { entries: Vec::new() }
+    }
+
+    /// The text read from the closest matching picture (None inside: no text
+    /// was found there), or None when no picture matches.
+    pub fn get(&mut self, key: &K, print: &Fingerprint) -> Option<Option<String>> {
+        let (index, _) = self
+            .entries
+            .iter()
+            .enumerate()
+            .filter(|(_, entry)| entry.key == *key)
+            .filter_map(|(index, entry)| entry.print.distance(print).map(|d| (index, d)))
+            .min_by(|a, b| a.1.total_cmp(&b.1))?;
+        let entry = self.entries.remove(index);
+        let text = entry.text.clone();
+        self.entries.push(entry);
+        Some(text)
+    }
+
+    pub fn put(&mut self, key: K, print: Fingerprint, text: Option<String>) {
+        self.entries.push(Entry { key, print, text });
+        if self.entries.len() > CAPACITY {
+            self.entries.remove(0);
+        }
+    }
+
+    pub fn clear(&mut self) {
+        self.entries.clear();
+    }
+}
+
+/// The writing system of the game's language, to keep only the augment names
+/// written in it as hints for the OCR.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Script {
+    /// Chinese characters.
+    Han,
+    /// Kanji and kana.
+    Japanese,
+    Hangul,
+    Latin,
+}
+
+fn is_han(c: char) -> bool {
+    matches!(c, '\u{4E00}'..='\u{9FFF}' | '\u{3400}'..='\u{4DBF}' | '\u{F900}'..='\u{FAFF}')
+}
+
+fn is_kana(c: char) -> bool {
+    matches!(c, '\u{3040}'..='\u{30FF}')
+}
+
+fn is_hangul(c: char) -> bool {
+    matches!(c, '\u{AC00}'..='\u{D7AF}' | '\u{1100}'..='\u{11FF}' | '\u{3130}'..='\u{318F}')
+}
+
+/// The names written in `script`; every name when the script is not known.
+pub fn names_in_script(names: &[String], script: Option<Script>) -> Vec<String> {
+    let keep = |name: &str| match script {
+        None => true,
+        Some(Script::Han) => name.chars().any(is_han),
+        Some(Script::Japanese) => name.chars().any(|c| is_han(c) || is_kana(c)),
+        Some(Script::Hangul) => name.chars().any(is_hangul),
+        Some(Script::Latin) => name.chars().all(|c| c < '\u{0250}' || c.is_whitespace()),
+    };
+    names.iter().filter(|name| keep(name)).cloned().collect()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use image::{Rgba, RgbaImage};
+
+    /// A dark crop with light bars where `marks` says, standing in for letters.
+    fn crop(marks: &[(u32, u32)], shade: u8) -> DynamicImage {
+        let mut image = RgbaImage::from_pixel(320, 48, Rgba([20, 20, 30, 255]));
+        for &(from, to) in marks {
+            for x in from..to {
+                for y in 12..36 {
+                    image.put_pixel(x, y, Rgba([shade, shade, shade, 255]));
+                }
+            }
+        }
+        DynamicImage::ImageRgba8(image)
+    }
+
+    #[test]
+    fn the_same_name_reads_from_the_cache() {
+        let mut cache = ReadCache::new();
+        let first = Fingerprint::of(&crop(&[(20, 60), (80, 140)], 230)).unwrap();
+        cache.put(1, first, Some("沉重王冠".to_string()));
+        // The same card a moment later, a shade lighter.
+        let again = Fingerprint::of(&crop(&[(20, 60), (80, 140)], 236)).unwrap();
+        assert_eq!(cache.get(&1, &again), Some(Some("沉重王冠".to_string())));
+    }
+
+    #[test]
+    fn another_name_is_read_again() {
+        let mut cache = ReadCache::new();
+        cache.put(1, Fingerprint::of(&crop(&[(20, 60), (80, 140)], 230)).unwrap(), Some("a".into()));
+        let other = Fingerprint::of(&crop(&[(20, 60), (90, 150)], 230)).unwrap();
+        assert_eq!(cache.get(&1, &other), None);
+        let longer = Fingerprint::of(&crop(&[(20, 60), (80, 140), (160, 200)], 230)).unwrap();
+        assert_eq!(cache.get(&1, &longer), None);
+    }
+
+    #[test]
+    fn reads_under_other_settings_or_sizes_are_not_reused() {
+        let mut cache = ReadCache::new();
+        let print = Fingerprint::of(&crop(&[(20, 60)], 230)).unwrap();
+        cache.put(1, print.clone(), Some("a".into()));
+        assert_eq!(cache.get(&2, &print), None);
+        let smaller = DynamicImage::ImageRgba8(RgbaImage::from_pixel(160, 24, Rgba([20, 20, 30, 255])));
+        assert_eq!(cache.get(&1, &Fingerprint::of(&smaller).unwrap()), None);
+    }
+
+    #[test]
+    fn the_oldest_read_goes_first() {
+        let mut cache = ReadCache::new();
+        for i in 0..=CAPACITY as u32 {
+            cache.put(i, Fingerprint::of(&crop(&[(20, 60)], 230)).unwrap(), None);
+        }
+        let print = Fingerprint::of(&crop(&[(20, 60)], 230)).unwrap();
+        assert_eq!(cache.get(&0, &print), None);
+        assert_eq!(cache.get(&1, &print), Some(None));
+    }
+
+    #[test]
+    fn keeps_the_names_of_the_game_language() {
+        let names: Vec<String> = ["Heavy Crown", "沉重王冠", "重い王冠", "무거운 왕관", "Café"]
+            .iter()
+            .map(|name| name.to_string())
+            .collect();
+        assert_eq!(names_in_script(&names, Some(Script::Latin)), ["Heavy Crown", "Café"]);
+        assert_eq!(names_in_script(&names, Some(Script::Han)), ["沉重王冠", "重い王冠"]);
+        assert_eq!(names_in_script(&names, Some(Script::Japanese)), ["沉重王冠", "重い王冠"]);
+        assert_eq!(names_in_script(&names, Some(Script::Hangul)), ["무거운 왕관"]);
+        assert_eq!(names_in_script(&names, None).len(), 5);
+    }
+}

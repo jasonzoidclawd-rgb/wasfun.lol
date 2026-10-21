@@ -78,6 +78,11 @@ export function useAugmentScan(options: ScanOptions): AugmentScan {
   const [latency, setLatency] = useState<PickLatency | null>(null);
   const captureFrames = useLatest(options.captureFrames);
 
+  // The names the reader should expect go to the backend once, not with every look.
+  useEffect(() => {
+    invoke("set_ocr_words", { names: knownNames }).catch(() => {});
+  }, [knownNames]);
+
   useEffect(() => {
     if (!enabled || !nameLookup) return;
 
@@ -101,10 +106,7 @@ export function useAugmentScan(options: ScanOptions): AugmentScan {
       const started = performance.now();
       try {
         // While a pick is up the cards are read even when a tooltip covers the button.
-        const scan = await invoke<PickScreenScan>("scan_pick_screen", {
-          knownNames,
-          readCards: pick.open,
-        });
+        const scan = await invoke<PickScreenScan>("scan_pick_screen", { readCards: pick.open });
         if (cancelled) return;
         setOcrBlocked(false);
 
@@ -176,7 +178,7 @@ export function useAugmentScan(options: ScanOptions): AugmentScan {
       setUnknownRegion(null);
       setPickOpen(false);
     };
-  }, [enabled, nameLookup, knownNames, captureFrames]);
+  }, [enabled, nameLookup, captureFrames]);
 
   return { cards, unknownRegion, lastFrame, ocrBlocked, pickOpen, latency };
 }
