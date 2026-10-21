@@ -30,6 +30,7 @@ import {
 import { useAugmentScan } from "./useAugmentScan";
 import { useChampionEngine } from "./useChampionEngine";
 import { useChampionRates } from "./useChampionRates";
+import { usePickNumber } from "./usePickNumber";
 import "./overlay.css";
 
 /**
@@ -89,6 +90,12 @@ export default function Overlay() {
     knownNames,
     captureFrames: showDiagnostics,
   });
+  const pick = usePickNumber(
+    mayhemLive ? championSlug : null,
+    scan.pickOpen,
+    scan.cards.length > 0,
+    live,
+  );
   const ocrReady = ocrChecked === null ? null : ocrChecked && !scan.ocrBlocked;
 
   const update = useSelfUpdate(isPlaying(detection) || windowState?.found === true);
@@ -149,6 +156,7 @@ export default function Overlay() {
               tier={tier}
               rate={rate}
               reroll={reroll}
+              pick={pick}
               position={position}
             />
           );
@@ -156,7 +164,14 @@ export default function Overlay() {
 
       {inFront && graded && unknownPosition && (
         // A card whose name matched no augment: new since the last data refresh.
-        <Badge key="unknown" tier={null} rate={null} reroll={null} position={unknownPosition} />
+        <Badge
+          key="unknown"
+          tier={null}
+          rate={null}
+          reroll={null}
+          pick={null}
+          position={unknownPosition}
+        />
       )}
 
       {showDiagnostics && (
@@ -167,6 +182,7 @@ export default function Overlay() {
             live,
             championSlug,
             pickOpen: scan.pickOpen,
+            pick,
             grades: data?.tiers ?? null,
             latency: scan.latency,
             rates: ratesState,

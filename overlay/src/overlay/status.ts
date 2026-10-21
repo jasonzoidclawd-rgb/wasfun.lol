@@ -78,6 +78,8 @@ export interface DiagnosticsInput extends StatusInput {
   live: LivePlayerData | null;
   championSlug: string | null;
   pickOpen: boolean;
+  /** Which augment pick of the game this is, 1 to 4, as counted; null between games. */
+  pick: number | null;
   /** The bundled tiers, which the grades come from until the site's arrive. */
   grades: ChampionTiers | null;
   /** The champion's win and pick rates, fetched from wasfun.lol. */
@@ -146,7 +148,9 @@ export function diagnosticLines(input: DiagnosticsInput): string[] {
     `player: ${live ? `${live.champion} level ${live.level}` : "no live data"}${
       input.championSlug ? ` (${input.championSlug})` : ""
     }`,
-    `pick screen: ${input.pickOpen ? "up" : "not up"}, scanning ${yesNo(input.scanning)}`,
+    `pick screen: ${input.pickOpen ? "up" : "not up"}, scanning ${yesNo(input.scanning)}${
+      input.pick === null ? "" : `, augment pick ${input.pick}`
+    }`,
     `grades: ${gradeSource(input.grades, input.championSlug, input.rates)}`,
     `rates: ${rateSource(input.rates)}`,
     `badge delay: ${

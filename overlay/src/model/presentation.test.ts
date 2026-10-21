@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { cardTier, localizedPending, tierLetter, type ChampionTiers } from "./presentation";
+import {
+  cardTier,
+  localizedPending,
+  localizedWinRateLabel,
+  tierLetter,
+  type ChampionTiers,
+} from "./presentation";
 
 const tiers: ChampionTiers = {
   provider: "aramkit",
@@ -37,5 +43,13 @@ describe("localizedPending", () => {
     expect(localizedPending("zh-TW").note).toContain("有資料後自動顯示評級");
     expect(localizedPending("ko-KR").word).toBe("수집 중");
     expect(localizedPending("fr-FR")).toEqual(localizedPending("en-US"));
+  });
+});
+
+describe("localizedWinRateLabel", () => {
+  it("names the pick when the rate is that pick's", () => {
+    expect(localizedWinRateLabel("zh-TW", 2)).toBe("第2輪 WR");
+    expect(localizedWinRateLabel("en-US", 4)).toBe("Pick 4 WR");
+    expect(localizedWinRateLabel("zh-TW", null)).toBe("WR");
   });
 });

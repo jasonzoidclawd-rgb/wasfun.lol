@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { parseChampionRates, rerollOdds, type AugmentRate } from "./reroll";
+import { parseChampionRates, pickWinRate, rerollOdds, type AugmentRate } from "./reroll";
 
-const silver = (wr: number): AugmentRate => ({ wr, pr: 5, rarity: "silver" });
+const silver = (wr: number): AugmentRate => ({ wr, pr: 5, rarity: "silver", picks: {} });
 const rates: Record<string, AugmentRate> = {
   shown: silver(55),
   "also-shown": silver(70),
@@ -10,7 +10,7 @@ const rates: Record<string, AugmentRate> = {
   high: silver(60),
   top: silver(62),
   untiered: silver(65),
-  gold: { wr: 90, pr: 5, rarity: "gold" },
+  gold: { wr: 90, pr: 5, rarity: "gold", picks: {} },
 };
 const tiers: Record<string, number> = {
   shown: 3,
@@ -73,8 +73,8 @@ describe("parseChampionRates", () => {
       patch: "26.20",
       dataDate: "2026-10-17",
       augments: {
-        "tank-engine": { wr: 55.4, pr: 12.1, rarity: "gold" },
-        deft: { wr: 47.1, pr: null, rarity: "silver" },
+        "tank-engine": { wr: 55.4, pr: 12.1, rarity: "gold", picks: {} },
+        deft: { wr: 47.1, pr: null, rarity: "silver", picks: {} },
       },
       tiers: null,
       live: [],
@@ -106,5 +106,31 @@ describe("parseChampionRates", () => {
     expect(parseChampionRates(body, "teemo")).toBeNull();
     expect(parseChampionRates({ error: "augment-stats-unavailable" }, "garen")).toBeNull();
     expect(parseChampionRates(null, "garen")).toBeNull();
+  });
+});
+
+describe("pick win rates", () => {
+  it("reads each pick's win rate and drops anything else", () => {
+    const body = {
+      champion: "brand",
+      augments: {
+        "combusting-interest": {
+          wr: 54.7,
+          pr: 30.1,
+          rarity: "gold",
+          tier: 1,
+          picks: { "1": 58.5, "4": 49.2, "5": 60, "2": "51" },
+        },
+      },
+    };
+    const rate = parseChampionRates(body, "brand")!.augments["combusting-interest"];
+    expect(rate.picks).toEqual({ "1": 58.5, "4": 49.2 });
+    expect(pickWinRate(rate, 4)).toEqual({ wr: 49.2, pick: 4 });
+  });
+
+  it("falls back to the all-picks average", () => {
+    const rate: AugmentRate = { wr: 54.7, pr: null, rarity: "gold", picks: { "1": 58.5 } };
+    expect(pickWinRate(rate, 2)).toEqual({ wr: 54.7, pick: null });
+    expect(pickWinRate(rate, null)).toEqual({ wr: 54.7, pick: null });
   });
 });

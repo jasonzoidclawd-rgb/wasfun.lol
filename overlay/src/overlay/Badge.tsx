@@ -3,25 +3,30 @@ import {
   formatRate,
   localizedPending,
   localizedRerollLabel,
+  localizedWinRateLabel,
   type TierLetter,
 } from "../model/presentation";
-import type { AugmentRate, RerollOdds } from "../model/reroll";
+import { pickWinRate, type AugmentRate, type RerollOdds } from "../model/reroll";
 
 /**
  * One card's badge: the tier in the site's grade frame and, when the
- * champion's rates are known, its win rate and the chance a reroll of this
- * card brings a better tier. A card with no grade yet (`tier` null) gets a grey
+ * champion's rates are known, its win rate at the pick on screen (the
+ * all-picks average when that pick has too few games) and the chance a reroll
+ * of this card brings a better tier. A card with no grade yet (`tier` null) gets a grey
  * frame saying data is being collected.
  */
 export function Badge({
   tier,
   rate,
   reroll,
+  pick,
   position,
 }: {
   tier: TierLetter | null;
   rate: AugmentRate | null;
   reroll: RerollOdds | null;
+  /** The augment pick on screen, 1 to 4, when known. */
+  pick: number | null;
   position: { left: string; top: string };
 }) {
   if (!tier) {
@@ -40,6 +45,7 @@ export function Badge({
       </div>
     );
   }
+  const shown = rate ? pickWinRate(rate, pick) : null;
   return (
     <div className={`badge ${TIER_CLASS[tier]}`} style={{ left: position.left, top: position.top }}>
       <div className="badge-frame">
@@ -49,10 +55,11 @@ export function Badge({
         </span>
         {(tier === "S+" || tier === "S") && <span className="sheen" aria-hidden="true" />}
       </div>
-      {rate && (
+      {shown && (
         <div className="badge-stats">
           <span className="stat">
-            <span className="stat-label">WR</span> {formatRate(rate.wr)}
+            <span className="stat-label">{localizedWinRateLabel(navigator.language, shown.pick)}</span>{" "}
+            {formatRate(shown.wr)}
           </span>
           {reroll && (
             <span className="stat reroll">

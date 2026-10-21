@@ -129,6 +129,23 @@ export function localizedRerollLabel(locale: string): string {
   return REROLL_LABELS[badgeLocale(locale)];
 }
 
+/** The win rate's label: for pick `pick` when it is that pick's number, else plain. */
+export function localizedWinRateLabel(locale: string, pick: number | null): string {
+  if (pick === null) return "WR";
+  switch (badgeLocale(locale)) {
+    case "zh-TW":
+      return `第${pick}輪 WR`;
+    case "zh-CN":
+      return `第${pick}轮 WR`;
+    case "ja":
+      return `${pick}回目 WR`;
+    case "ko":
+      return `${pick}번째 WR`;
+    default:
+      return `Pick ${pick} WR`;
+  }
+}
+
 /**
  * A card with no grade yet (new this patch, or under 400 games for the
  * champion): a short word for the frame and a line saying the grade comes on

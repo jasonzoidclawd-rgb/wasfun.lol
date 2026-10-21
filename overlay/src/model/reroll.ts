@@ -16,6 +16,8 @@ export interface AugmentRate {
   /** How often the champion takes it, percent. */
   pr: number | null;
   rarity: "silver" | "gold" | "prismatic";
+  /** The win rate at each pick ("1" to "4") with enough games, when the site sends it. */
+  picks: Record<string, number>;
 }
 
 export interface RerollOdds {
@@ -95,11 +97,16 @@ export function parseChampionRates(body: unknown, champion: string): ChampionRat
   let tiers: Record<string, number> | null = null;
   for (const [slug, row] of Object.entries(record.augments as Record<string, unknown>)) {
     if (typeof row !== "object" || row === null) continue;
-    const { wr, pr, rarity, tier } = row as Record<string, unknown>;
+    const { wr, pr, rarity, tier, picks } = row as Record<string, unknown>;
     if ("tier" in row) tiers ??= {};
     if (isTier(tier)) (tiers ??= {})[slug] = tier;
     if (!isRate(wr) || typeof rarity !== "string" || !RARITIES.has(rarity)) continue;
-    augments[slug] = { wr, pr: isRate(pr) ? pr : null, rarity: rarity as AugmentRate["rarity"] };
+    augments[slug] = {
+      wr,
+      pr: isRate(pr) ? pr : null,
+      rarity: rarity as AugmentRate["rarity"],
+      picks: parsePicks(picks),
+    };
   }
   return {
     provider: text(record.provider),
@@ -113,6 +120,21 @@ export function parseChampionRates(body: unknown, champion: string): ChampionRat
 
 const isTier = (value: unknown): value is number =>
   typeof value === "number" && Number.isInteger(value) && value >= 1 && value <= 5;
+
+function parsePicks(value: unknown): Record<string, number> {
+  const picks: Record<string, number> = {};
+  if (typeof value !== "object" || value === null) return picks;
+  for (const [pick, wr] of Object.entries(value)) {
+    if (/^[1-4]$/.test(pick) && isRate(wr)) picks[pick] = wr;
+  }
+  return picks;
+}
+
+/** The win rate for pick `pick` when there is one, else the all-picks average. */
+export function pickWinRate(rate: AugmentRate, pick: number | null): { wr: number; pick: number | null } {
+  const forPick = pick === null ? undefined : rate.picks[String(pick)];
+  return forPick === undefined ? { wr: rate.wr, pick: null } : { wr: forPick, pick };
+}
 
 function parseLive(value: unknown): LiveAugment[] {
   if (!Array.isArray(value)) return [];

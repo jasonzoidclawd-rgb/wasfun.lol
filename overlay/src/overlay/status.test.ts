@@ -102,6 +102,7 @@ describe("diagnosticLines", () => {
     live: { champion: "Garen", level: 7, is_dead: false, game_time: 600, game_mode: "KIWI" },
     championSlug: "garen",
     pickOpen: true,
+    pick: 2,
     latency: { badgesMs: 320, captureMs: 6, ocrMs: 180 },
     rates: {
       status: "ready",
@@ -109,7 +110,7 @@ describe("diagnosticLines", () => {
         provider: "aramkit",
         patch: "26.20",
         dataDate: "2026-10-17",
-        augments: { deft: { wr: 47.1, pr: null, rarity: "silver" } },
+        augments: { deft: { wr: 47.1, pr: null, rarity: "silver", picks: {} } },
         tiers: null,
         live: [{ slug: "deft", rarity: "silver", names: ["Deft"] }],
       },
@@ -135,7 +136,7 @@ describe("diagnosticLines", () => {
     expect(lines[0]).toContain("1920x1080 px");
     expect(lines.join("\n")).toContain("screen mode: borderless");
     expect(lines.join("\n")).toContain("Garen level 7 (garen)");
-    expect(lines.join("\n")).toContain("pick screen: up, scanning yes");
+    expect(lines.join("\n")).toContain("pick screen: up, scanning yes, augment pick 2");
     expect(lines.join("\n")).toContain("grades: aramkit 26.20 (2026-10-17), 2 augments for garen");
     expect(lines.join("\n")).toContain("rates: aramkit 26.20 (2026-10-17), 1 augments, 1 live names");
     expect(lines.join("\n")).toContain(
@@ -166,6 +167,7 @@ describe("diagnosticLines", () => {
       live: null,
       championSlug: null,
       pickOpen: false,
+      pick: null,
       latency: null,
       rates: { status: "failed", error: "Rates request failed: HTTP 503" },
       grades: null,
