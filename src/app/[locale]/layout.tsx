@@ -8,11 +8,11 @@ import { isSupportedLocale } from "@/i18n/routing";
 import { PRERENDERED_LOCALES } from "@/i18n/locales";
 import { SITE_NAME, SITE_URL, searchVerification } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo/page-metadata";
+import { adsenseAccountMeta } from "@/lib/ads/adsense";
 import { Navbar } from "@/components/ui/Navbar";
 import { MobileTabBar } from "@/components/ui/MobileTabBar";
 import { NavigationProgress } from "@/components/ui/NavigationProgress";
 import { RegisterServiceWorker } from "@/components/ui/RegisterServiceWorker";
-import { ConsentManager } from "@/components/ads/ConsentManager";
 import { AnalyticsRuntime } from "@/components/analytics/AnalyticsRuntime";
 import { Analytics } from "@vercel/analytics/next";
 import { Footer } from "@/components/ui/Footer";
@@ -161,6 +161,8 @@ export async function generateMetadata({
       googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
     },
     verification: searchVerification(),
+    // AdSense site review reads this before any ad is switched on.
+    other: adsenseAccountMeta(process.env.NEXT_PUBLIC_ADSENSE_CLIENT),
     appleWebApp: {
       capable: true,
       statusBarStyle: "black-translucent",
@@ -191,7 +193,6 @@ export default async function LocaleLayout({
 
   // Load all messages for client components
   const messages = await getMessages();
-  const tm = await getTranslations({ locale, namespace: "membership" });
   const tmeta = await getTranslations({ locale, namespace: "metadata" });
 
   const jsonLd = {
@@ -232,18 +233,9 @@ export default async function LocaleLayout({
           <AnalyticsRuntime />
           {/* Visitor counting (owner decision 2026-10-09): Vercel Web Analytics
               sets no cookies and stores no personal data, so it runs without
-              the ad consent banner. It records nothing until Web Analytics is
+              asking for consent. It records nothing until Web Analytics is
               enabled for the project in Vercel. */}
           <Analytics />
-          <ConsentManager
-            copy={{
-              title: tm("consentTitle"),
-              body: tm("consentBody"),
-              accept: tm("consentAccept"),
-              decline: tm("consentDecline"),
-              privacyLink: tm("privacyLink"),
-            }}
-          />
         </NextIntlClientProvider>
       </body>
     </html>

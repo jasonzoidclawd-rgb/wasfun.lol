@@ -1,7 +1,6 @@
 "use client";
 
 import { shouldLoadAds } from "@/lib/ads/consent";
-import { useAdConsent } from "@/lib/ads/useAdConsent";
 import { track } from "@/lib/analytics";
 import { usePlan } from "@/lib/plans/usePlan";
 import { useEffect, useRef } from "react";
@@ -18,14 +17,16 @@ declare global {
 /**
  * A single AdSense unit for PUBLIC reference pages only. Never rendered on
  * Advisor, account, admin, auth, or member surfaces. The ad script loads
- * lazily and ONLY after consent — never on first paint. A fixed min-height is
- * always reserved so enabling ads later causes no layout shift.
+ * lazily after hydration, never on first paint, and brings Google's certified
+ * consent message with it, which asks visitors in the EEA, UK and Switzerland
+ * before personalized ads (the owner publishes that message in AdSense's
+ * Privacy & messaging). While ads are on, a fixed min-height is reserved so
+ * the unit causes no layout shift; while they are off, nothing renders.
  *
  * Members see no ads anywhere: for them the slot renders nothing. An ad loads
  * only once the plan is known to be free.
  */
 export function AdSlot({ slot, minHeight = 100 }: { slot: string; minHeight?: number }) {
-  const consent = useAdConsent();
   const plan = usePlan();
   const pushed = useRef(false);
   const slotRef = useRef<HTMLDivElement | null>(null);
@@ -33,7 +34,7 @@ export function AdSlot({ slot, minHeight = 100 }: { slot: string; minHeight?: nu
   const visibilityRatio = useRef(0);
   const viewableTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const member = plan === "member" || plan === "vip";
-  const active = shouldLoadAds(ADS_ENABLED, consent) && Boolean(AD_CLIENT) && plan === "free";
+  const active = shouldLoadAds(ADS_ENABLED) && Boolean(AD_CLIENT) && plan === "free";
 
   useEffect(() => {
     if (!active || pushed.current) return;
@@ -89,8 +90,10 @@ export function AdSlot({ slot, minHeight = 100 }: { slot: string; minHeight?: nu
     };
   }, [active, slot]);
 
-  if (member) return null;
-  // Reserve space regardless so the slot never shifts layout.
+  // Members see nothing, and neither does anyone while ads are switched off
+  // for this build: an empty reserved box would only be a gap.
+  if (member || !shouldLoadAds(ADS_ENABLED) || !AD_CLIENT) return null;
+  // Reserve space while the plan resolves so the slot never shifts layout.
   return (
     <div ref={slotRef} style={{ minHeight }} aria-hidden={!active} className="my-4 w-full overflow-hidden">
       {active ? (
