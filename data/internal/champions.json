@@ -1136,7 +1136,7 @@
       ],
       "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/222.png",
       "baseStats": {
-        "baseHP": 630,
+        "baseHP": 610,
         "hpGrowth": 105,
         "baseArmor": 26,
         "armorGrowth": 4.2,
@@ -1542,7 +1542,7 @@
       "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/14.png",
       "baseStats": {
         "baseHP": 655,
-        "hpGrowth": 87,
+        "hpGrowth": 95,
         "baseArmor": 36,
         "armorGrowth": 4.2,
         "baseMR": 32,
@@ -1950,7 +1950,7 @@
         "baseAS": 0.658,
         "asGrowth": 2.11,
         "attackRange": 525,
-        "moveSpeed": 335,
+        "moveSpeed": 330,
         "baseMP": 405,
         "mpGrowth": 45,
         "baseHPRegen": 8,
@@ -5188,7 +5188,7 @@
         "moveSpeed": 340,
         "baseMP": 330,
         "mpGrowth": 65,
-        "baseHPRegen": 3.5,
+        "baseHPRegen": 5.5,
         "hpRegenGrowth": 0.65
       },
       "kit_tags": [
@@ -5956,7 +5956,7 @@
         "haste",
         "heal_shield"
       ],
-      "name_zh_TW": "睿娜妲‧格萊斯克",
+      "name_zh_TW": "睿娜妲．格萊斯克",
       "name_zh_CN": "炼金男爵",
       "name_ja": "レナータ・グラスク",
       "name_ko": "레나타 글라스크",
@@ -7112,7 +7112,7 @@
         "attackRange": 525,
         "moveSpeed": 330,
         "baseMP": 320,
-        "mpGrowth": 40,
+        "mpGrowth": 50,
         "baseHPRegen": 7,
         "hpRegenGrowth": 0.75
       },
@@ -8121,7 +8121,7 @@
         "attackRange": 125,
         "moveSpeed": 340,
         "baseMP": 280,
-        "mpGrowth": 70,
+        "mpGrowth": 60,
         "baseHPRegen": 9,
         "hpRegenGrowth": 0.9
       },

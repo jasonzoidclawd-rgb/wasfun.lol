@@ -1,5 +1,5 @@
 {
-  "scraped_at": "2026-10-20T14:38:54.850992+00:00",
+  "scraped_at": "2026-10-21T00:19:04.493822+00:00",
   "mayhemExclusive": [
     {
       "slug": "atmas-reckoning",
@@ -5576,7 +5576,7 @@
       "wikiPassives": [
         {
           "label": "Unique - First Light:",
-          "text": "Gain 2% heal and shield power and 10 ability power for every additional 100% base mana regeneration."
+          "text": "Gain 2% heal and shield power and 15 ability power for every additional 100% base mana regeneration."
         }
       ],
       "wikiNotes": [
@@ -10884,11 +10884,11 @@
         },
         {
           "label": "Unique Passive - Fervent Vapor:",
-          "text": "Your heals and shields on another unit grant them 25% bonus attack speed for 6 seconds. This does not include regeneration effects. 2200 Atma's Impaler Recipe: Chain Vest + Avarice Blade + 780.Stats: 45 armor, 15% critical strike chance."
+          "text": "Your heals and shields on another unit grant them 25% bonus attack speed for 6 seconds. This does not include regeneration effects. 2200 Atma's Impaler Recipe: Chain Vest + Avarice Blade + 780.Stats: 45 armor, 18% critical strike chance."
         },
         {
           "label": "Unique Passive - Impact:",
-          "text": "Grants bonus attack damage equal to 1.5% maximum health. 2300 Banner of Command Recipe: Fiendish Codex + Emblem of Valor + 890.Stats: 40 ability power, 30 armor, 10% cooldown reduction."
+          "text": "Grants bonus attack damage equal to 2% maximum health. 2300 Banner of Command Recipe: Fiendish Codex + Emblem of Valor + 890.Stats: 40 ability power, 30 armor, 10% cooldown reduction."
         },
         {
           "label": "Unique Passive - Leadership:",
@@ -11723,7 +11723,7 @@
       "wikiPassives": [
         {
           "label": "Unique - First Light:",
-          "text": "Gain 2% heal and shield power and 10 ability power for every additional 100% base mana regeneration."
+          "text": "Gain 2% heal and shield power and 15 ability power for every additional 100% base mana regeneration."
         }
       ],
       "wikiNotes": [
@@ -11806,7 +11806,7 @@
       "wikiPassives": [
         {
           "label": "Unique - Eminence:",
-          "text": "Scoring a takedown against an enemy champion within 3 seconds of damaging them generates a permanent stack and grants you 12 (+ 3 per stack) bonus attack damage for 90 seconds."
+          "text": "Scoring a takedown against an enemy champion within 3 seconds of damaging them generates a permanent stack and grants you ( 15 / 10) (+ ( 3 / 2) per stack) bonus attack damage for 90 seconds."
         }
       ],
       "wikiNotes": [
@@ -21798,19 +21798,7 @@
       "wikiPassives": [],
       "wikiNotes": [],
       "recipe": [],
-      "tier": null,
-      "name_zh_TW": "派對禮物",
-      "name_zh_CN": "派对礼品",
-      "name_ja": "パーティーのおみやげ",
-      "name_ko": "파티 선물",
-      "name_es": "Recuerdito de fiesta",
-      "name_pt_BR": "Lembrancinha",
-      "name_de": "Gastgeschenk",
-      "name_fr": "Cadeau",
-      "name_ru": "Гостинец",
-      "name_vi": "Quà Nhập Tiệc",
-      "name_tr": "Parti Hediyesi",
-      "name_pl": "Imprezowy Podarek"
+      "tier": null
     }
   ]
 }

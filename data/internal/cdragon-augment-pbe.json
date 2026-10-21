@@ -3,9 +3,9 @@
   "entity_type": "augment",
   "branch": "pbe",
   "lane": "preview",
-  "source_version": "16.21.8289811+branch.releases-16-21.content.release",
-  "source_patch_label": "pbe-cycle-16.21.8289811+branch.releases-16-21.content.release",
-  "observed_at": "2026-10-20T21:06:38.328833Z",
+  "source_version": "16.22.8301522+branch.main.content.beta",
+  "source_patch_label": "pbe-cycle-16.22.8301522+branch.main.content.beta",
+  "observed_at": "2026-10-21T00:32:13.710633Z",
   "source_url": "",
   "entities": [
     {
@@ -5198,6 +5198,18 @@
     },
     {
       "fields": {
+        "name": "One Hit Wonder",
+        "rarity": "gold",
+        "tooltip": ""
+      },
+      "id": "OneHitWonder",
+      "names": {
+        "en": "One Hit Wonder"
+      },
+      "slug": "one-hit-wonder"
+    },
+    {
+      "fields": {
         "name": "Overextender",
         "rarity": "gold",
         "tooltip": "Your Cannon Launcher has significantly increased range, travel speed, and damage. Recall to enter your Cannon Launcher. <br><br>Units Travelled: @f1@"
@@ -5339,6 +5351,18 @@
         "en": "Sneakerhead"
       },
       "slug": "quest_-sneakerhead"
+    },
+    {
+      "fields": {
+        "name": "RISE",
+        "rarity": "prismatic",
+        "tooltip": ""
+      },
+      "id": "RISE",
+      "names": {
+        "en": "RISE"
+      },
+      "slug": "r-i-s-e"
     },
     {
       "fields": {

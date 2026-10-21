@@ -1,12 +1,27 @@
 {
   "schema_version": 3,
-  "patch": "26.20",
+  "patch": "26.21",
   "source": "CommunityDragon snapshot diffs",
   "sourceKind": "cdragon-structured-diff-v1",
   "status": "fresh",
-  "sourceUrl": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-20-notes",
-  "scraped_at": "2026-10-20T14:52:48.344958Z",
+  "sourceUrl": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-21-notes",
+  "scraped_at": "2026-10-21T00:32:05.749208Z",
   "patches": [
+    {
+      "version": "26.21",
+      "title": "League of Legends Patch 26.21 Notes",
+      "released": "2026-10-20",
+      "sourceUrl": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-21-notes",
+      "publishedAt": "2026-10-20T18:00:00.000Z",
+      "authors": [
+        "Riot wroadie",
+        "Riot Cashmiir",
+        "sternest"
+      ],
+      "intro": "Worlds has begun, but time still passes for the rest of us non-professional mortals, so here we’ve got 26.21. This is a pretty chunky patch, with changes to some chunks like Rammus, Sion, Nunu (& Willump), as well as to a bunch of other champions across roles who’ve been on top of the game, either in presence in their role or in power. Others can have a bit more breathing room with the Worlds patch locked in, like Azir, Orianna, and Ryze. Finally, we’ve been seeing Gluttonous Greaves & Hubris overperform on ranged characters in particular, so those are getting nerfed a bit, and maybe Dawncore can work its way into some more builds with buffs. Looking for more information on all things League of Legends? Check out our community-run wiki here ! Wrong patch notes? You can find the TFT patch notes here !",
+      "structuredDiff": "unavailable",
+      "sections": []
+    },
     {
       "version": "26.20",
       "title": "League of Legends Patch 26.20 Notes",
