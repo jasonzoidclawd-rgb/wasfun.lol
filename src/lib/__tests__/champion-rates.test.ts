@@ -19,18 +19,20 @@ const feed: ChampionRatesFeed = {
   champions: {
     garen: {
       augments: [
-        { augmentId: "ARAM_TankEngine", winRate: 55.432, appearanceRate: 12.06, games: 9000 },
-        { augmentId: "ARAM_Deft", winRate: 47.05, appearanceRate: null, games: 400 },
+        { augmentId: "ARAM_TankEngine", winRate: 55.432, appearanceRate: 12.06, games: 9000, sourceTier: 2 },
+        { augmentId: "ARAM_Deft", winRate: 47.05, appearanceRate: null, games: 400, sourceTier: 9 },
         { augmentId: "ARAM_Thin", winRate: 70, appearanceRate: 0.2, games: 399 },
         { augmentId: "ARAM_NotInCatalog", winRate: 52, appearanceRate: 3, games: 5000 },
       ],
     },
   },
 };
+const live = { availability: { status: "confirmed_live" } };
 const catalog: CatalogRow[] = [
-  { slug: "tank-engine", augmentId: "ARAM_TankEngine", rarity: "gold" },
-  { slug: "deft", augmentId: "ARAM_Deft", rarity: "silver" },
-  { slug: "thin", augmentId: "ARAM_Thin", rarity: "prismatic" },
+  { slug: "tank-engine", augmentId: "ARAM_TankEngine", rarity: "gold", name: "Tank Engine", name_zh_TW: "坦克引擎", name_zh_CN: "坦克引擎", ...live },
+  { slug: "deft", augmentId: "ARAM_Deft", rarity: "silver", name: "Deft", ...live },
+  { slug: "thin", augmentId: "ARAM_Thin", rarity: "prismatic", name: "Thin", availability: { status: "removed" } },
+  { slug: "heavy-crown", rarity: "gold", name: "Heavy Crown", name_zh_TW: "沉重王冠", ...live },
 ];
 
 const deps = (overrides: Partial<ChampionRatesDeps> = {}): ChampionRatesDeps => ({
@@ -54,9 +56,14 @@ describe("computeChampionRates", () => {
       dataDate: "2026-10-17",
       champion: "garen",
       augments: {
-        "tank-engine": { wr: 55.4, pr: 12.1, rarity: "gold" },
-        deft: { wr: 47.1, pr: null, rarity: "silver" },
+        "tank-engine": { wr: 55.4, pr: 12.1, rarity: "gold", tier: 2 },
+        deft: { wr: 47.1, pr: null, rarity: "silver", tier: null },
       },
+      live: [
+        { slug: "tank-engine", rarity: "gold", names: ["Tank Engine", "坦克引擎"] },
+        { slug: "deft", rarity: "silver", names: ["Deft"] },
+        { slug: "heavy-crown", rarity: "gold", names: ["Heavy Crown", "沉重王冠"] },
+      ],
     });
   });
 
@@ -76,7 +83,9 @@ describe("computeChampionRates", () => {
       for (const rate of Object.values(rates?.augments ?? {})) {
         expect(rate.wr).toBeGreaterThan(0);
         expect(rate.wr).toBeLessThan(100);
+        expect(rate.tier === null || (rate.tier >= 1 && rate.tier <= 5)).toBe(true);
       }
+      expect(rates?.live.length).toBeGreaterThan(150);
     }
   });
 });
@@ -86,7 +95,7 @@ describe("handleChampionRates", () => {
     const response = handleChampionRates(get("?champion=garen"), deps());
     expect(response.status).toBe(200);
     expect(response.headers.get("cache-control")).toBe("private, max-age=600");
-    expect((await response.json()).augments.deft).toEqual({ wr: 47.1, pr: null, rarity: "silver" });
+    expect((await response.json()).augments.deft).toEqual({ wr: 47.1, pr: null, rarity: "silver", tier: null });
   });
 
   test("the kill switch removes the rates", async () => {
