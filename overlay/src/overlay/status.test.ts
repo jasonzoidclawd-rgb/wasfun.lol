@@ -110,6 +110,8 @@ describe("diagnosticLines", () => {
         patch: "26.20",
         dataDate: "2026-10-17",
         augments: { deft: { wr: 47.1, pr: null, rarity: "silver" } },
+        tiers: null,
+        live: [{ slug: "deft", rarity: "silver", names: ["Deft"] }],
       },
     } as RatesState,
     grades: {
@@ -135,10 +137,19 @@ describe("diagnosticLines", () => {
     expect(lines.join("\n")).toContain("Garen level 7 (garen)");
     expect(lines.join("\n")).toContain("pick screen: up, scanning yes");
     expect(lines.join("\n")).toContain("grades: aramkit 26.20 (2026-10-17), 2 augments for garen");
-    expect(lines.join("\n")).toContain("rates: aramkit 26.20 (2026-10-17), 1 augments");
+    expect(lines.join("\n")).toContain("rates: aramkit 26.20 (2026-10-17), 1 augments, 1 live names");
     expect(lines.join("\n")).toContain(
       "badge delay: 320 ms at most after the button (capture 6 ms, reading 180 ms)",
     );
+  });
+
+  it("names the site as the grade source once its tiers arrive", () => {
+    const ready = input.rates as Extract<RatesState, { status: "ready" }>;
+    const text = diagnosticLines({
+      ...input,
+      rates: { ...ready, rates: { ...ready.rates, patch: "26.21", tiers: { deft: 2, goliath: 4, bonk: 1 } } },
+    }).join("\n");
+    expect(text).toContain("grades: from wasfun.lol, aramkit 26.21 (2026-10-17), 3 augments");
   });
 
   it("shows what each card slot read, including an empty slot", () => {

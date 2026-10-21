@@ -78,7 +78,7 @@ export interface DiagnosticsInput extends StatusInput {
   live: LivePlayerData | null;
   championSlug: string | null;
   pickOpen: boolean;
-  /** The bundled tiers the grades come from. */
+  /** The bundled tiers, which the grades come from until the site's arrive. */
   grades: ChampionTiers | null;
   /** The champion's win and pick rates, fetched from wasfun.lol. */
   rates: RatesState;
@@ -91,7 +91,16 @@ export interface DiagnosticsInput extends StatusInput {
 
 const yesNo = (value: boolean) => (value ? "yes" : "no");
 
-function gradeSource(tiers: ChampionTiers | null, championSlug: string | null): string {
+function gradeSource(
+  tiers: ChampionTiers | null,
+  championSlug: string | null,
+  rates: RatesState,
+): string {
+  if (rates.status === "ready" && rates.rates.tiers) {
+    const { provider, patch, dataDate } = rates.rates;
+    const count = Object.keys(rates.rates.tiers).length;
+    return `from wasfun.lol, ${provider ?? "?"} ${patch ?? "?"} (${dataDate ?? "?"}), ${count} augments`;
+  }
   if (!tiers?.provider) return "none bundled";
   const source = `${tiers.provider} ${tiers.patch ?? "?"} (${tiers.dataDate ?? "?"})`;
   if (!championSlug) return source;
@@ -108,8 +117,10 @@ function rateSource(state: RatesState): string {
     case "failed":
       return `not available (${state.error}), tiers only`;
     case "ready": {
-      const { provider, patch, dataDate, augments } = state.rates;
-      return `${provider ?? "?"} ${patch ?? "?"} (${dataDate ?? "?"}), ${Object.keys(augments).length} augments`;
+      const { provider, patch, dataDate, augments, live } = state.rates;
+      return `${provider ?? "?"} ${patch ?? "?"} (${dataDate ?? "?"}), ${
+        Object.keys(augments).length
+      } augments, ${live.length} live names`;
     }
   }
 }
@@ -136,7 +147,7 @@ export function diagnosticLines(input: DiagnosticsInput): string[] {
       input.championSlug ? ` (${input.championSlug})` : ""
     }`,
     `pick screen: ${input.pickOpen ? "up" : "not up"}, scanning ${yesNo(input.scanning)}`,
-    `grades: ${gradeSource(input.grades, input.championSlug)}`,
+    `grades: ${gradeSource(input.grades, input.championSlug, input.rates)}`,
     `rates: ${rateSource(input.rates)}`,
     `badge delay: ${
       input.latency

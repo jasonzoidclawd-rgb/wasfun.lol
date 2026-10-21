@@ -33,7 +33,12 @@ export function cardTier(
   augmentSlug: string,
 ): TierLetter | null {
   if (!tiers || !championSlug) return null;
-  return TIER_LETTERS[tiers.champions[championSlug]?.[augmentSlug] ?? 0] ?? null;
+  return tierLetter(tiers.champions[championSlug]?.[augmentSlug]);
+}
+
+/** ARAMKit tier 1 … 5 as its letter; null for anything else. */
+export function tierLetter(tier: number | null | undefined): TierLetter | null {
+  return TIER_LETTERS[tier ?? 0] ?? null;
 }
 
 /**

@@ -1,9 +1,9 @@
 import { useEffect, useMemo } from "react";
 import { invoke } from "@tauri-apps/api/core";
-import { cardTier } from "../model/presentation";
+import { cardTier, tierLetter } from "../model/presentation";
 import { rerollOdds } from "../model/reroll";
 import { Badge } from "./Badge";
-import { knownAugmentNames, makeChampionResolver } from "./engine";
+import { knownAugmentNames, makeChampionResolver, withLiveAugments } from "./engine";
 import {
   useCommandOnce,
   useOverlayData,
@@ -68,13 +68,24 @@ export default function Overlay() {
   const championSlug = live && resolveChampion ? resolveChampion(live.champion) : null;
   const engine = useChampionEngine(data, championSlug);
   const ratesState = useChampionRates(championSlug);
-  const knownNames = useMemo(() => (data ? knownAugmentNames(data) : []), [data]);
+  // What wasfun.lol sent for this champion: rates, tiers and the live augment
+  // names, which also cover augments newer than this build.
+  const fetched = ratesState.status === "ready" ? ratesState.rates : null;
+  const nameLookup = useMemo(() => {
+    if (!engine) return null;
+    return fetched ? withLiveAugments(engine.nameLookup, fetched.live) : engine.nameLookup;
+  }, [engine, fetched]);
+  const knownNames = useMemo(() => {
+    if (!data) return [];
+    const liveNames = (fetched?.live ?? []).flatMap((augment) => augment.names);
+    return [...new Set([...knownAugmentNames(data), ...liveNames])];
+  }, [data, fetched]);
 
   const scanning =
     ocrChecked !== false && captureAllowed !== false && mayhemLive && inFront && engine !== null;
   const scan = useAugmentScan({
     enabled: scanning,
-    nameLookup: engine?.nameLookup ?? null,
+    nameLookup,
     knownNames,
     captureFrames: showDiagnostics,
   });
@@ -99,7 +110,7 @@ export default function Overlay() {
   }, [trayText]);
 
   const positions = useMemo(() => badgePositions(viewport), [viewport]);
-  const rates = ratesState.status === "ready" ? ratesState.rates.augments : null;
+  const rates = fetched?.augments ?? null;
   const visibleSlugs = scan.cards.map((card) => card.augment.slug);
 
   return (
@@ -109,7 +120,10 @@ export default function Overlay() {
       {inFront &&
         scan.cards.map((card) => {
           const position = positions[card.regionIndex];
-          const tier = cardTier(data?.tiers ?? null, championSlug, card.augment.slug);
+          // The site's current tiers once fetched; the ones bundled at build time until then.
+          const tier = fetched?.tiers
+            ? tierLetter(fetched.tiers[card.augment.slug])
+            : cardTier(data?.tiers ?? null, championSlug, card.augment.slug);
           if (!position || !tier) return null;
           const rate = rates?.[card.augment.slug] ?? null;
           const reroll = rates ? rerollOdds(card.augment.slug, visibleSlugs, rates) : null;

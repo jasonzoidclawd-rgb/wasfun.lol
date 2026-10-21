@@ -2,8 +2,10 @@ import { buildChampionPool } from "../scoring";
 import type { AbilityProfile, ComboTier } from "../scoring";
 import {
   buildOverlayAugmentLookup,
+  normalizeAugmentNameForLookup,
   type OverlayAugmentLookup,
 } from "../scoring/offer-lookup";
+import type { LiveAugment } from "../model/reroll";
 import { normalizeChampionName, resolveKnownChampionSlug } from "../championResolve";
 import type { DecisionEngineData } from "../decision/evaluate";
 import type { OverlayData } from "./data";
@@ -32,6 +34,39 @@ export function makeChampionResolver(data: OverlayData): (name: string) => strin
   }
   const knownSlugs = new Set(data.champions.map((champion) => champion.slug));
   return (name) => resolveKnownChampionSlug(name, slugByName, knownSlugs);
+}
+
+/**
+ * `lookup` plus the live augments wasfun.lol lists that this build does not
+ * know (new since it was built), so their cards can be read and graded. Names
+ * this build already has keep their augment. The added entries carry no model
+ * score: the badges grade by ARAMKit tier alone.
+ */
+export function withLiveAugments(
+  lookup: OverlayAugmentLookup,
+  live: ReadonlyArray<LiveAugment>,
+): OverlayAugmentLookup {
+  const known = new Set([...lookup.values()].map((augment) => augment.slug));
+  const added = live.filter((augment) => !known.has(augment.slug));
+  if (!added.length) return lookup;
+  const extended: OverlayAugmentLookup = new Map(lookup);
+  for (const augment of added) {
+    const entry = {
+      slug: augment.slug,
+      name: augment.names[0],
+      rarity: augment.rarity,
+      win_rate: 50,
+      score: 0,
+      tier: "C" as const,
+      probability: 0,
+      probabilityWithReroll: 0,
+    };
+    for (const name of augment.names) {
+      const key = normalizeAugmentNameForLookup(name);
+      if (key && !extended.has(key)) extended.set(key, entry);
+    }
+  }
+  return extended;
 }
 
 /** Every augment name the OCR may see, to bias text recognition. */

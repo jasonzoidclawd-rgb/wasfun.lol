@@ -42,12 +42,26 @@ export function rerollOdds(
   return { better, change: Math.round((mean - card.wr) * 10) / 10, poolSize: pool.length };
 }
 
+/** An augment offered this patch, with its names in the overlay's languages. */
+export interface LiveAugment {
+  slug: string;
+  rarity: AugmentRate["rarity"];
+  names: string[];
+}
+
 /** One champion's rates as wasfun.lol serves them (/api/overlay/champion-rates). */
 export interface ChampionRates {
   provider: string | null;
   patch: string | null;
   dataDate: string | null;
   augments: Record<string, AugmentRate>;
+  /**
+   * ARAMKit's tier (1 = S+ … 5 = C) per augment slug, or null when the site
+   * does not send tiers yet; the badges then use the bundled ones.
+   */
+  tiers: Record<string, number> | null;
+  /** Every live augment, so cards newer than this build can be read. */
+  live: LiveAugment[];
 }
 
 const RARITIES = new Set(["silver", "gold", "prismatic"]);
@@ -65,9 +79,12 @@ export function parseChampionRates(body: unknown, champion: string): ChampionRat
   if (record.champion !== champion) return null;
   if (typeof record.augments !== "object" || record.augments === null) return null;
   const augments: Record<string, AugmentRate> = {};
+  let tiers: Record<string, number> | null = null;
   for (const [slug, row] of Object.entries(record.augments as Record<string, unknown>)) {
     if (typeof row !== "object" || row === null) continue;
-    const { wr, pr, rarity } = row as Record<string, unknown>;
+    const { wr, pr, rarity, tier } = row as Record<string, unknown>;
+    if ("tier" in row) tiers ??= {};
+    if (isTier(tier)) (tiers ??= {})[slug] = tier;
     if (!isRate(wr) || typeof rarity !== "string" || !RARITIES.has(rarity)) continue;
     augments[slug] = { wr, pr: isRate(pr) ? pr : null, rarity: rarity as AugmentRate["rarity"] };
   }
@@ -76,5 +93,24 @@ export function parseChampionRates(body: unknown, champion: string): ChampionRat
     patch: text(record.patch),
     dataDate: text(record.dataDate),
     augments,
+    tiers,
+    live: parseLive(record.live),
   };
+}
+
+const isTier = (value: unknown): value is number =>
+  typeof value === "number" && Number.isInteger(value) && value >= 1 && value <= 5;
+
+function parseLive(value: unknown): LiveAugment[] {
+  if (!Array.isArray(value)) return [];
+  const live: LiveAugment[] = [];
+  for (const entry of value) {
+    if (typeof entry !== "object" || entry === null) continue;
+    const { slug, rarity, names } = entry as Record<string, unknown>;
+    if (typeof slug !== "string" || typeof rarity !== "string" || !RARITIES.has(rarity)) continue;
+    if (!Array.isArray(names)) continue;
+    const kept = names.filter((name): name is string => typeof name === "string" && name.length > 0);
+    if (kept.length) live.push({ slug, rarity: rarity as LiveAugment["rarity"], names: kept });
+  }
+  return live;
 }
