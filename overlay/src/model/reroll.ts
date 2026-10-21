@@ -41,3 +41,40 @@ export function rerollOdds(
   const mean = pool.reduce((sum, wr) => sum + wr, 0) / pool.length;
   return { better, change: Math.round((mean - card.wr) * 10) / 10, poolSize: pool.length };
 }
+
+/** One champion's rates as wasfun.lol serves them (/api/overlay/champion-rates). */
+export interface ChampionRates {
+  provider: string | null;
+  patch: string | null;
+  dataDate: string | null;
+  augments: Record<string, AugmentRate>;
+}
+
+const RARITIES = new Set(["silver", "gold", "prismatic"]);
+const isRate = (value: unknown): value is number =>
+  typeof value === "number" && Number.isFinite(value) && value >= 0 && value <= 100;
+const text = (value: unknown) => (typeof value === "string" ? value : null);
+
+/**
+ * The rates for `champion` from a response body, keeping only well-formed
+ * rows; null when the body is for another champion or not a rates answer.
+ */
+export function parseChampionRates(body: unknown, champion: string): ChampionRates | null {
+  if (typeof body !== "object" || body === null) return null;
+  const record = body as Record<string, unknown>;
+  if (record.champion !== champion) return null;
+  if (typeof record.augments !== "object" || record.augments === null) return null;
+  const augments: Record<string, AugmentRate> = {};
+  for (const [slug, row] of Object.entries(record.augments as Record<string, unknown>)) {
+    if (typeof row !== "object" || row === null) continue;
+    const { wr, pr, rarity } = row as Record<string, unknown>;
+    if (!isRate(wr) || typeof rarity !== "string" || !RARITIES.has(rarity)) continue;
+    augments[slug] = { wr, pr: isRate(pr) ? pr : null, rarity: rarity as AugmentRate["rarity"] };
+  }
+  return {
+    provider: text(record.provider),
+    patch: text(record.patch),
+    dataDate: text(record.dataDate),
+    augments,
+  };
+}

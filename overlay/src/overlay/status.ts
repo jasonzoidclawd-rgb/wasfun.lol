@@ -2,6 +2,7 @@
 
 import type { ChampionTiers } from "../model/presentation";
 import type { PickLatency } from "./offer";
+import type { RatesState } from "./useChampionRates";
 import {
   isMayhemInProgress,
   isPlaying,
@@ -79,6 +80,8 @@ export interface DiagnosticsInput extends StatusInput {
   pickOpen: boolean;
   /** The bundled tiers the grades come from. */
   grades: ChampionTiers | null;
+  /** The champion's win and pick rates, fetched from wasfun.lol. */
+  rates: RatesState;
   /** How fast the badges followed the button on the last pick. */
   latency: PickLatency | null;
   /** What the last OCR pass read, per card slot, and what it matched. */
@@ -94,6 +97,21 @@ function gradeSource(tiers: ChampionTiers | null, championSlug: string | null): 
   if (!championSlug) return source;
   const count = Object.keys(tiers.champions[championSlug] ?? {}).length;
   return `${source}, ${count} augments for ${championSlug}`;
+}
+
+function rateSource(state: RatesState): string {
+  switch (state.status) {
+    case "idle":
+      return "waiting for the champion";
+    case "loading":
+      return "fetching";
+    case "failed":
+      return `not available (${state.error}), tiers only`;
+    case "ready": {
+      const { provider, patch, dataDate, augments } = state.rates;
+      return `${provider ?? "?"} ${patch ?? "?"} (${dataDate ?? "?"}), ${Object.keys(augments).length} augments`;
+    }
+  }
 }
 
 /** The facts needed to tell, from one screenshot, why the overlay is not working. */
@@ -119,6 +137,7 @@ export function diagnosticLines(input: DiagnosticsInput): string[] {
     }`,
     `pick screen: ${input.pickOpen ? "up" : "not up"}, scanning ${yesNo(input.scanning)}`,
     `grades: ${gradeSource(input.grades, input.championSlug)}`,
+    `rates: ${rateSource(input.rates)}`,
     `badge delay: ${
       input.latency
         ? `${input.latency.badgesMs} ms at most after the button (capture ${input.latency.captureMs} ms, reading ${input.latency.ocrMs} ms)`

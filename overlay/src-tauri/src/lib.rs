@@ -394,6 +394,44 @@ async fn scan_pick_screen(
     })
 }
 
+// ─── Champion rates ─────────────────────────────────────────────────────────
+
+/// The champion's augment win and pick rates from wasfun.lol, fetched once a
+/// game so the installer carries no statistics. The body is passed through for
+/// the frontend to check; any failure leaves the badges with their tier only.
+#[tauri::command]
+async fn fetch_champion_rates(champion: String) -> Result<serde_json::Value, String> {
+    if champion.is_empty()
+        || champion.len() > 40
+        || !champion
+            .chars()
+            .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-')
+    {
+        return Err(format!("Bad champion: {}", champion));
+    }
+    let base = member::resolve_api_base(std::env::var("MAYHEM_API_BASE").ok().as_deref())?;
+    let mut url = base
+        .join("/api/overlay/champion-rates")
+        .map_err(|e| format!("Bad rates URL: {}", e))?;
+    url.query_pairs_mut().append_pair("champion", &champion);
+    let response = reqwest::Client::builder()
+        .timeout(std::time::Duration::from_secs(8))
+        .build()
+        .map_err(|e| format!("HTTP client failed: {}", e))?
+        .get(url)
+        .send()
+        .await
+        .map_err(|e| format!("Rates request failed: {}", e))?;
+    let status = response.status();
+    if !status.is_success() {
+        return Err(format!("Rates request failed: HTTP {}", status.as_u16()));
+    }
+    response
+        .json()
+        .await
+        .map_err(|e| format!("Rates response unreadable: {}", e))
+}
+
 // ─── API Probe (check if augment data available via Live Client) ────────────
 
 #[cfg(debug_assertions)]
@@ -496,6 +534,7 @@ pub fn run() {
             get_live_player_data,
             check_ocr,
             scan_pick_screen,
+            fetch_champion_rates,
             probe_augment_api,
             is_league_foreground,
             get_capture_access,

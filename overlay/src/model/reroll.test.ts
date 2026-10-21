@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { rerollOdds, type AugmentRate } from "./reroll";
+import { parseChampionRates, rerollOdds, type AugmentRate } from "./reroll";
 
 const silver = (wr: number): AugmentRate => ({ wr, pr: 5, rarity: "silver" });
 const rates: Record<string, AugmentRate> = {
@@ -31,5 +31,38 @@ describe("rerollOdds", () => {
   it("has nothing to say without the card's own rate or any replacement", () => {
     expect(rerollOdds("unknown", [], rates)).toBeNull();
     expect(rerollOdds("gold", [], rates)).toBeNull();
+  });
+});
+
+describe("parseChampionRates", () => {
+  const body = {
+    provider: "aramkit",
+    patch: "26.20",
+    dataDate: "2026-10-17",
+    champion: "garen",
+    augments: {
+      "tank-engine": { wr: 55.4, pr: 12.1, rarity: "gold" },
+      deft: { wr: 47.1, pr: null, rarity: "silver" },
+      broken: { wr: "55", pr: 1, rarity: "gold" },
+      odd: { wr: 50, pr: 1, rarity: "mythic" },
+    },
+  };
+
+  it("keeps the well-formed rows of the champion asked for", () => {
+    expect(parseChampionRates(body, "garen")).toEqual({
+      provider: "aramkit",
+      patch: "26.20",
+      dataDate: "2026-10-17",
+      augments: {
+        "tank-engine": { wr: 55.4, pr: 12.1, rarity: "gold" },
+        deft: { wr: 47.1, pr: null, rarity: "silver" },
+      },
+    });
+  });
+
+  it("ignores an answer for another champion or an error body", () => {
+    expect(parseChampionRates(body, "teemo")).toBeNull();
+    expect(parseChampionRates({ error: "augment-stats-unavailable" }, "garen")).toBeNull();
+    expect(parseChampionRates(null, "garen")).toBeNull();
   });
 });

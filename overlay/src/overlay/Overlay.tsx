@@ -1,7 +1,7 @@
 import { useEffect, useMemo } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { cardTier } from "../model/presentation";
-import { rerollOdds, type AugmentRate } from "../model/reroll";
+import { rerollOdds } from "../model/reroll";
 import { Badge } from "./Badge";
 import { knownAugmentNames, makeChampionResolver } from "./engine";
 import {
@@ -29,6 +29,7 @@ import {
 } from "./types";
 import { useAugmentScan } from "./useAugmentScan";
 import { useChampionEngine } from "./useChampionEngine";
+import { useChampionRates } from "./useChampionRates";
 import "./overlay.css";
 
 /**
@@ -66,6 +67,7 @@ export default function Overlay() {
   const resolveChampion = useMemo(() => (data ? makeChampionResolver(data) : null), [data]);
   const championSlug = live && resolveChampion ? resolveChampion(live.champion) : null;
   const engine = useChampionEngine(data, championSlug);
+  const ratesState = useChampionRates(championSlug);
   const knownNames = useMemo(() => (data ? knownAugmentNames(data) : []), [data]);
 
   const scanning =
@@ -97,8 +99,7 @@ export default function Overlay() {
   }, [trayText]);
 
   const positions = useMemo(() => badgePositions(viewport), [viewport]);
-  // The champion's own win and pick rates; their source waits on the owner's call.
-  const rates: Record<string, AugmentRate> | null = null;
+  const rates = ratesState.status === "ready" ? ratesState.rates.augments : null;
   const visibleSlugs = scan.cards.map((card) => card.augment.slug);
 
   return (
@@ -133,6 +134,7 @@ export default function Overlay() {
             pickOpen: scan.pickOpen,
             grades: data?.tiers ?? null,
             latency: scan.latency,
+            rates: ratesState,
             lastFrame: scan.lastFrame,
             scanning,
           }).join("\n")}

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { diagnosticLines, platformOf, statusLine, type StatusInput } from "./status";
 import type { GameDetection } from "./types";
+import type { RatesState } from "./useChampionRates";
 
 const detection = (overrides: Partial<GameDetection> = {}): GameDetection => ({
   client_found: true,
@@ -102,6 +103,15 @@ describe("diagnosticLines", () => {
     championSlug: "garen",
     pickOpen: true,
     latency: { badgesMs: 320, captureMs: 6, ocrMs: 180 },
+    rates: {
+      status: "ready",
+      rates: {
+        provider: "aramkit",
+        patch: "26.20",
+        dataDate: "2026-10-17",
+        augments: { deft: { wr: 47.1, pr: null, rarity: "silver" } },
+      },
+    } as RatesState,
     grades: {
       provider: "aramkit",
       patch: "26.20",
@@ -125,6 +135,7 @@ describe("diagnosticLines", () => {
     expect(lines.join("\n")).toContain("Garen level 7 (garen)");
     expect(lines.join("\n")).toContain("pick screen: up, scanning yes");
     expect(lines.join("\n")).toContain("grades: aramkit 26.20 (2026-10-17), 2 augments for garen");
+    expect(lines.join("\n")).toContain("rates: aramkit 26.20 (2026-10-17), 1 augments");
     expect(lines.join("\n")).toContain(
       "badge delay: 320 ms at most after the button (capture 6 ms, reading 180 ms)",
     );
@@ -145,6 +156,7 @@ describe("diagnosticLines", () => {
       championSlug: null,
       pickOpen: false,
       latency: null,
+      rates: { status: "failed", error: "Rates request failed: HTTP 503" },
       grades: null,
       scanning: false,
       lastFrame: null,
@@ -157,6 +169,7 @@ describe("diagnosticLines", () => {
     expect(text).toContain("pick screen: not up, scanning no");
     expect(text).toContain("grades: none bundled");
     expect(text).toContain("badge delay: no pick yet");
+    expect(text).toContain("rates: not available (Rates request failed: HTTP 503), tiers only");
     expect(text).toContain("card reading: checking");
     expect(text).toContain("(no pass yet)");
     expect(text).toContain("data error: boom");
