@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import { AdSlot } from "@/components/ads/AdSlot";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { HeadlinerStrip } from "@/components/patch-notes/HeadlinerStrip";
+import { MayhemAugments } from "@/components/patch-notes/MayhemAugments";
 import {
   PatchNotesView,
   type RemovedPatchAugment,
 } from "@/components/patch-notes/PatchNotesView";
 import { PbePreview, type PbePreviewData } from "@/components/patch-notes/PbePreview";
+import { loadHeadliners } from "@/lib/headliners";
 import type { PatchNotesData } from "@/lib/types";
 import {
   readAugmentsFile,
@@ -37,34 +40,39 @@ async function loadPbePreview(): Promise<PbePreviewData | null> {
   }
 }
 
-async function loadRemovedAugments(): Promise<RemovedPatchAugment[]> {
+async function loadAugmentRoster(): Promise<RemovedPatchAugment[]> {
   try {
     const data = await readAugmentsFile<{ augments: RemovedPatchAugment[] }>();
-    // `flags.lifecycle` collapses disabled / removed / unverified / candidate
-    // onto "removed". Partition on the resolved verdict instead, and order by
-    // state first — most lifecycle dates are genuinely unknown, so sorting by
-    // date would order the table by an absent value.
-    const STATE_ORDER: Record<string, number> = {
-      disabled: 0,
-      removed: 1,
-      unverified_legacy: 2,
-      candidate_registry_present: 3,
-    };
-    return data.augments
-      .filter(
-        (augment) =>
-          augment.availability?.status &&
-          augment.availability.status !== "confirmed_live",
-      )
-      .sort((a, b) => {
-        const rank =
-          (STATE_ORDER[a.availability?.status ?? ""] ?? 9) -
-          (STATE_ORDER[b.availability?.status ?? ""] ?? 9);
-        return rank || a.name.localeCompare(b.name);
-      });
+    return data.augments;
   } catch {
     return [];
   }
+}
+
+/**
+ * `flags.lifecycle` collapses disabled / removed / unverified / candidate onto
+ * "removed". Partition on the resolved verdict instead, and order by state
+ * first: most lifecycle dates are genuinely unknown, so sorting by date would
+ * order the table by an absent value.
+ */
+function notOfferedAugments(roster: RemovedPatchAugment[]): RemovedPatchAugment[] {
+  const STATE_ORDER: Record<string, number> = {
+    disabled: 0,
+    removed: 1,
+    unverified_legacy: 2,
+    candidate_registry_present: 3,
+  };
+  return roster
+    .filter(
+      (augment) =>
+        augment.availability?.status && augment.availability.status !== "confirmed_live",
+    )
+    .sort((a, b) => {
+      const rank =
+        (STATE_ORDER[a.availability?.status ?? ""] ?? 9) -
+        (STATE_ORDER[b.availability?.status ?? ""] ?? 9);
+      return rank || a.name.localeCompare(b.name);
+    });
 }
 
 export async function generateMetadata({
@@ -95,12 +103,14 @@ export default async function PatchNotesPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("patchNotes");
-  const [data, removedAugments, pbePreview, entities] = await Promise.all([
+  const [data, roster, pbePreview, entities, headliners] = await Promise.all([
     loadPatchNotes(),
-    loadRemovedAugments(),
+    loadAugmentRoster(),
     loadPbePreview(),
     loadPatchEntityIndex(),
+    loadHeadliners(),
   ]);
+  const removedAugments = notOfferedAugments(roster);
   const route = "/patch-notes";
   const url = localizedUrl(route, locale as Locale);
   const title = data?.patch
@@ -179,6 +189,19 @@ export default async function PatchNotesPage({
           locale={locale}
           removedAugments={removedAugments}
           entities={entities}
+          mayhem={
+            <>
+              {headliners ? <HeadlinerStrip file={headliners} locale={locale} /> : null}
+              <MayhemAugments
+                notes={current?.modeNotes?.mayhem}
+                roster={roster}
+                entities={entities}
+                locale={locale}
+                patch={current?.version ?? data.patch}
+                sourceUrl={sourceUrl}
+              />
+            </>
+          }
           preview={<PbePreview data={pbePreview} locale={locale} entities={entities} />}
         />
       ) : (
