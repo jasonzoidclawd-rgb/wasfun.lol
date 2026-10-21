@@ -58,12 +58,6 @@ html, body, #root {
   text-shadow: 0 0 14px currentColor;
 }
 
-.badge-prob {
-  font-size: 9px;
-  color: #64748b;
-  font-weight: 500;
-}
-
 .badge-new {
   font-size: 8px;
   font-weight: 800;

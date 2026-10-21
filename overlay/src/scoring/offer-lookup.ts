@@ -212,17 +212,25 @@ export function matchAugmentName(
 
   const cjkTitleMatch = matchCjkTextWindow(cleaned, lookup);
   if (cjkTitleMatch) return cjkTitleMatch;
+  // A Han character is a word: two edits in a four-character title make another
+  // name, and the window match above already forgives one misread character.
+  if (isHanText(cleaned)) return null;
 
   let bestMatch: PoolAugment | null = null;
   let bestDist = Infinity;
+  let ambiguous = false;
   for (const [name, augment] of lookup) {
     const dist = levenshtein(cleaned, name);
     const threshold = Math.ceil(Math.min(cleaned.length, name.length) * 0.3);
-    if (dist <= threshold && dist < bestDist) {
+    if (dist > threshold) continue;
+    if (dist < bestDist) {
       bestDist = dist;
       bestMatch = augment;
+      ambiguous = false;
+    } else if (dist === bestDist && bestMatch?.slug !== augment.slug) {
+      ambiguous = true;
     }
   }
 
-  return bestMatch;
+  return ambiguous ? null : bestMatch;
 }

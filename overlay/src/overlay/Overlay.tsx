@@ -170,9 +170,6 @@ export default function Overlay() {
               <span className="badge-grade" style={{ color: grade.color }}>
                 {localizedGrade(candidate.grade, navigator.language)}
               </span>
-              <span className="badge-prob">
-                P:{Math.round(candidate.probability.withNormalRerolls * 100)}%
-              </span>
               {candidate.warnings.includes("hard-incompatible") && (
                 <strong className="badge-warning">Hard warning</strong>
               )}
