@@ -92,7 +92,17 @@ const figures = (text: string) => [...text.matchAll(/\d+(?:\.\d+)?/g)].map((m) =
 const UNIT_AFTER = /^\s*(?:seconds?|secs?|units?|秒|초|단위|単位|单位|單位|ユニット)/i;
 const followedByUnit = (runs: StageRun[], i: number) => UNIT_AFTER.test(runs[i + 1]?.text ?? "");
 
-/** Marks the figures that count up: ranges and two-digit plain numbers (never percentages, durations or distances), at most two per line; the headline falls back to its first number. */
+/** True when run `i` sits inside a bracket opened earlier in the line: "(+ 35% bonus AD)" is a scaling of something else, not a figure of its own. */
+const insideBrackets = (runs: StageRun[], i: number) => {
+  const before = runs.slice(0, i).map((r) => r.text).join("");
+  return (before.match(/\(/g) ?? []).length > (before.match(/\)/g) ?? []).length;
+};
+
+/**
+ * Marks the figures that count up: ranges and two-digit plain numbers (never durations or distances), at most two
+ * per line; the headline falls back to its first number. A sentence left with none counts its own percentages
+ * (a stat like "25% critical strike chance"), never a percentage in a bracket, so the clip keeps moving after the first sentence.
+ */
 function markCounts(runs: StageRun[], headline: boolean): StageRun[] {
   const isBig = (r: StageRun, i: number) =>
     r.num && !followedByUnit(runs, i) && (/\d\s?[–-]\s?\d/.test(r.text) || (!r.text.includes("%") && Math.max(...figures(r.text)) >= 10));
@@ -105,6 +115,14 @@ function markCounts(runs: StageRun[], headline: boolean): StageRun[] {
   if (!chosen.length && headline) {
     const first = runs.findIndex((r, i) => r.num && !followedByUnit(runs, i));
     if (first >= 0) chosen.push(first);
+  }
+  if (!chosen.length) {
+    const percents = runs
+      .map((r, i) => ({ r, i }))
+      .filter(({ r, i }) => r.num && r.text.includes("%") && !insideBrackets(runs, i))
+      .slice(0, MAX_COUNTED_PER_LINE)
+      .map(({ i }) => i);
+    chosen.push(...percents);
   }
   return runs.map((r, i) => (chosen.includes(i) ? { ...r, count: true } : r));
 }

@@ -140,6 +140,19 @@ describe("buildAugmentExplainerStoryboard", () => {
     expect(counted("For 12 seconds your attacks are empowered. You also move 400 units faster.")).toEqual([]);
   });
 
+  it("counts a stat percentage in a sentence with no other counted figure, never a scaling percentage in brackets", () => {
+    const counted = (text: string) =>
+      staged(augment({ wikiDescription: text }))
+        .lines.flatMap((l) => l.runs.filter((r) => r.count).map((r) => r.text));
+    expect(
+      counted(
+        "Gain a shield that absorbs 65 – 290 (based on level) (+ 65% AD) (+ 26% AP) damage. Additionally, gain 25% critical strike chance. Hits deal 0.33% of the target's maximum health, up to 1% with distance. Deals 20 (+ 40% AP) damage.",
+      ),
+    ).toEqual(["65 – 290", "25%", "0.33%", "1%", "20"]);
+    // A bracket's percentages are scalings of something else: a sentence holding only those counts nothing.
+    expect(counted("The shield heals for (+ 40% AP) (+ 20% bonus health) and fades slowly.")).toEqual([]);
+  });
+
   it("lights one pip per stack for an 'up to N' stack, and only then", () => {
     expect(staged(augment()).pips).toBeUndefined();
     const stage = staged(augment({ wikiDescription: STACKS }));

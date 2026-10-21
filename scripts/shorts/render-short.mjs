@@ -326,11 +326,12 @@ nextjs-portal, [data-nextjs-toast], [data-nextjs-dev-tools-button] { display: no
 /* the art flies from poster size into the header, so the cut from the hook to the reading scene is one move */
 .xhead .art.flip { position: relative; z-index: 3; transform-origin: 0 0; animation: flip .5s cubic-bezier(.2,.8,.2,1) both paused; animation-delay: calc((0 - var(--t)) * 1s); }
 @keyframes flip { from { transform: translate(0, 30px) scale(2.1667); } to { transform: none; } }
-/* the art rings out when a counted figure lands (the count has finished), so the text and the picture move together */
-.pulse { position: absolute; left: 0; top: 6px; width: 120px; height: 120px; border-radius: 22px; border: 5px solid var(--rc); box-sizing: border-box; pointer-events: none; opacity: 0;
+/* the art rings out when a counted figure lands (the count has finished); the ring passes behind the name and chips, and is gone before it reaches the headline */
+.pulse { position: absolute; left: 0; top: 6px; width: 120px; height: 120px; border-radius: 22px; border: 5px solid var(--rc); box-sizing: border-box; pointer-events: none; opacity: 0; z-index: 1;
   box-shadow: 0 0 26px var(--rc), inset 0 0 18px color-mix(in oklab, var(--rc) 60%, transparent);
-  animation: pulse 1.1s cubic-bezier(.15,.7,.3,1) forwards paused; animation-delay: calc((var(--d, 0) - var(--t)) * 1s); }
-@keyframes pulse { 0% { opacity: 1; transform: scale(1); } 45% { opacity: .75; } 100% { opacity: 0; transform: scale(2.4); } }
+  animation: pulse .9s cubic-bezier(.15,.7,.3,1) forwards paused; animation-delay: calc((var(--d, 0) - var(--t)) * 1s); }
+@keyframes pulse { 0% { opacity: 1; transform: scale(1); } 40% { opacity: .55; } 100% { opacity: 0; transform: scale(1.7); } }
+.xhead > div:not(.art), .xcol .chips { position: relative; z-index: 2; }
 .xhead .art { filter: drop-shadow(0 0 calc(7px + 6px * sin(calc(var(--t) * 2.6))) color-mix(in oklab, var(--rc, var(--accent)) 70%, transparent)); }
 /* motes: slow lights rising through the frame, one pass each, on the same clock */
 .mote { position: absolute; left: var(--x); top: 0; width: var(--s); height: var(--s); border-radius: 50%; background: var(--subject); pointer-events: none;
