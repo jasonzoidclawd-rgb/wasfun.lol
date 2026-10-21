@@ -161,11 +161,15 @@ def resolve_availability(
     release_removed: bool = False,
     release_signal: dict | None = None,
     diff_needs_second_source: bool = False,
+    release_added: bool = False,
 ) -> dict:
     """Resolve availability.status according to the spec's ordering.
 
-    `release_removed` / `release_signal` / `diff_needs_second_source` come from
-    an active release manifest (release_manifest.py).
+    `release_removed` / `release_added` / `release_signal` /
+    `diff_needs_second_source` come from an active release manifest
+    (release_manifest.py). `release_added` is a listed addition still inside its
+    corroboration window or corroborated by real data: registry presence plus
+    that listing is live evidence, like a kiwi key or the wiki table.
     """
 
     wiki = wiki_signal(wiki_row, definition_placeholder)
@@ -183,6 +187,8 @@ def resolve_availability(
         removed_sources.append("cdragon_diff")
     if release_removed:
         removed_sources.append("release_manifest")
+    elif release_added:
+        live_sources.append("release_manifest")
     if wiki["status"] == "disabled":
         disabled_sources.append("wiki")
     elif wiki["status"] == "live":
@@ -217,11 +223,13 @@ def resolve_availability(
         status = "removed"
     elif stale_removed_sources:
         status = "removed"
-    elif cdragon_present and (kiwi_present or wiki["status"] == "live" or tencent_status == "live"):
+    elif cdragon_present and (
+        kiwi_present or wiki["status"] == "live" or tencent_status == "live" or "release_manifest" in live_sources
+    ):
         # CDragon-primary: first-party registry presence plus a Mayhem kiwi
-        # stringtable entry is sufficient live evidence. Wiki/Tencent remain
-        # additive corroboration signals and every removal/disable/tombstone
-        # branch above still wins.
+        # stringtable entry is sufficient live evidence. Wiki/Tencent and a
+        # reviewed manifest addition remain additive corroboration signals and
+        # every removal/disable/tombstone branch above still wins.
         status = "confirmed_live"
     elif cdragon_present:
         status = "candidate_registry_present"
@@ -555,6 +563,7 @@ def assemble_catalog(
         structural_patch=structural_patch,
         tencent_feed=tencent_feed,
         stats_feed=stats_feed,
+        as_of=base_catalog.get("generated_at"),
     )
     base_by_id = {row["augmentId"]: row for row in base_catalog.get("augments", [])}
     wiki_by_id = wiki_feed.get("augments", {})

@@ -15,7 +15,20 @@ MANIFEST = {
     ],
     "cdragonDiffNeedsSecondSource": True,
     "undo": {"providerMinGames": 1000},
+    "additions": {
+        "listedAt": "2026-10-21",
+        "corroborationWindowDays": 14,
+        "rows": [{"augmentId": "ArcaneAxiom", "rosterId": 3118, "name": "Arcane Axiom", "rarity": "gold"}],
+    },
 }
+
+
+def listed_base(augment_id: str, name: str) -> dict:
+    """A registry row the manifest lists: no kiwi key, no wiki row."""
+    base = base_row(augment_id, name)
+    base["cdragon"]["kiwi"] = {"present": False, "keys": [], "tokens": []}
+    base["cdragon"]["membership"] = {"source": "release_manifest", "patch": "26.21", "listedName": name}
+    return base
 
 
 def live_base(augment_id: str, name: str) -> dict:
@@ -29,13 +42,14 @@ BASES = [
     live_base("ARAM_HighRoller", "High Roller"),
     live_base("ARAM_Multishot", "Multishot"),
     live_base("ARAM_ADAPt", "ADAPt"),
+    listed_base("ArcaneAxiom", "Arcane Axiom"),
 ]
 
 
-def assemble(*, structural_patch="26.21", existing=None, removed_slugs=None, tencent=None, stats=None, wiki=None):
+def assemble(*, structural_patch="26.21", existing=None, removed_slugs=None, tencent=None, stats=None, wiki=None, generated_at="2026-10-21T00:00:00+00:00"):
     return assemble_catalog(
         existing_catalog=existing or {"patch": "26.20", "augments": []},
-        base_catalog={"generated_at": "2026-10-21T00:00:00+00:00", "augments": BASES},
+        base_catalog={"generated_at": generated_at, "augments": BASES},
         wiki_feed={"augments": wiki or {}},
         winrate_feed={"win_rates": {}},
         identity_map={"mappings": []},
@@ -137,6 +151,36 @@ class ReleaseManifestTests(unittest.TestCase):
         removed = assemble(existing=first, removed_slugs={"multishot"}, tencent=tencent)
         self.assertEqual(status(removed, "ARAM_Multishot"), "removed")
         self.assertEqual(status(assemble(existing=removed, removed_slugs={"multishot"}, tencent=tencent), "ARAM_Multishot"), "removed")
+
+    def test_a_listed_addition_is_live_on_the_manifest_patch_without_any_other_source(self):
+        row = by_id(assemble())["ArcaneAxiom"]
+        self.assertEqual(row["availability"]["status"], "confirmed_live")
+        self.assertEqual(row["flags"]["lifecycle"], "active")
+        self.assertEqual(row["availability"]["signals"]["resolution"]["liveSources"], ["release_manifest"])
+        signal = row["availability"]["signals"]["release_manifest"]
+        self.assertEqual(signal["patch"], "26.21")
+        self.assertTrue(signal["listedAddition"])
+        self.assertFalse(signal["expired"])
+        self.assertEqual(signal["corroboratedBy"], [])
+        # before the manifest patch the registry row alone is only a candidate
+        self.assertEqual(status(assemble(structural_patch="26.20"), "ArcaneAxiom"), "candidate_registry_present")
+
+    def test_an_uncorroborated_addition_parks_after_the_window_and_provider_games_keep_it(self):
+        late = "2026-11-05T00:00:00+00:00"  # listedAt + 15 days
+        parked = by_id(assemble(generated_at=late))["ArcaneAxiom"]
+        self.assertEqual(parked["availability"]["status"], "candidate_registry_present")
+        self.assertTrue(parked["availability"]["signals"]["release_manifest"]["expired"])
+        stats = {"patch": "26.21", "rows": [{"augmentId": "ArcaneAxiom", "games": 5000}]}
+        kept = by_id(assemble(generated_at=late, stats=stats))["ArcaneAxiom"]
+        self.assertEqual(kept["availability"]["status"], "confirmed_live")
+        self.assertEqual(kept["availability"]["signals"]["release_manifest"]["corroboratedBy"], ["provider:26.21"])
+        # the window is inclusive of its last day
+        self.assertEqual(status(assemble(generated_at="2026-11-04T23:00:00+00:00"), "ArcaneAxiom"), "confirmed_live")
+
+    def test_a_listed_addition_never_counts_as_a_removal(self):
+        row = by_id(assemble())["ArcaneAxiom"]
+        self.assertNotIn("release_manifest", row["availability"]["signals"]["resolution"]["removedSources"])
+        self.assertNotIn("listed", row["availability"]["signals"]["release_manifest"])
 
     def test_a_listed_augment_the_diff_also_removes_is_removed(self):
         self.assertEqual(status(assemble(removed_slugs={"high-roller"}), "ARAM_HighRoller"), "removed")
