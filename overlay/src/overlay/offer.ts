@@ -28,8 +28,13 @@ export function trackPickScreen(
   return gone >= PICK_GONE_FRAMES ? CLOSED_PICK : { open: true, gone };
 }
 
-/** Frames in a row an offer must be seen before it is shown. */
-export const CONFIRM_FRAMES = 2;
+/**
+ * Reads needed before an offer is shown. Three different augment names in the
+ * three slots of an open pick are not noise, so one read shows them; an offer
+ * with a card that matched nothing waits for a second read.
+ */
+export const CONFIRM_FRAMES = 1;
+export const PARTIAL_CONFIRM_FRAMES = 2;
 /** Frames in a row without it before it is taken down. */
 export const CLEAR_FRAMES = 3;
 
@@ -140,15 +145,39 @@ export function trackOffer(
 }
 
 export function offerConfirmed(tracker: OfferTracker): boolean {
-  return tracker.key !== null && tracker.hits >= CONFIRM_FRAMES;
+  if (tracker.key === null) return false;
+  const needed = tracker.slots.includes(null) ? PARTIAL_CONFIRM_FRAMES : CONFIRM_FRAMES;
+  return tracker.hits >= needed;
 }
 
-/** Look for the button about once a second; read the cards often while a pick is up. */
-export const WATCH_INTERVAL_MS = 1000;
-export const OFFER_INTERVAL_MS = 400;
+/**
+ * Badges must follow the cards within half a second. Looking for the button
+ * costs a few milliseconds, so it is checked often; once it is up the cards are
+ * read back to back until an offer shows, then often enough to catch a reroll.
+ */
+export const WATCH_INTERVAL_MS = 150;
+export const SETTLE_INTERVAL_MS = 0;
+export const OFFER_INTERVAL_MS = 250;
+/**
+ * Back-to-back reads stop this long after the button with no offer found:
+ * ability upgrades and stat anvils have no augment names to find.
+ */
+export const SETTLE_WINDOW_MS = 1500;
 /** After an OCR or capture error: back off instead of failing in a tight loop. */
 export const ERROR_INTERVAL_MS = 5000;
 
-export function scanDelay(pick: PickScreen): number {
-  return pick.open ? OFFER_INTERVAL_MS : WATCH_INTERVAL_MS;
+/** `openForMs`: how long the pick has been up. */
+export function scanDelay(pick: PickScreen, showing: boolean, openForMs: number): number {
+  if (!pick.open) return WATCH_INTERVAL_MS;
+  return showing || openForMs > SETTLE_WINDOW_MS ? OFFER_INTERVAL_MS : SETTLE_INTERVAL_MS;
+}
+
+/**
+ * How long badges took to follow the button, at most: from the last look that
+ * did not see it (the button came up after that) to the badges showing.
+ */
+export interface PickLatency {
+  badgesMs: number;
+  captureMs: number;
+  ocrMs: number;
 }

@@ -7,6 +7,8 @@ import {
   ERROR_INTERVAL_MS,
   type OfferTracker,
   OFFER_INTERVAL_MS,
+  SETTLE_INTERVAL_MS,
+  SETTLE_WINDOW_MS,
   WATCH_INTERVAL_MS,
   offerConfirmed,
   offerSlots,
@@ -98,18 +100,16 @@ describe("trackOffer", () => {
   const seen = (tracker: OfferTracker, ...frames: Array<ReturnType<typeof card>[]>) =>
     frames.reduce((current, frame) => trackOffer(current, frame), tracker);
 
-  it("shows an offer only once the same three cards are read twice", () => {
-    let tracker = trackOffer(EMPTY_TRACKER, full);
-    expect(offerConfirmed(tracker)).toBe(false);
-    tracker = trackOffer(tracker, full);
+  it("shows three known cards on the first read, so badges are not a pass late", () => {
+    const tracker = trackOffer(EMPTY_TRACKER, full);
     expect(tracker.hits).toBe(CONFIRM_FRAMES);
     expect(offerConfirmed(tracker)).toBe(true);
   });
 
-  it("restarts the count when a different offer appears", () => {
-    const tracker = seen(EMPTY_TRACKER, full, full, [card("d", 0), card("e", 1), card("f", 2)]);
-    expect(tracker).toMatchObject({ key: "d|e|f", hits: 1, misses: 0 });
-    expect(offerConfirmed(tracker)).toBe(false);
+  it("moves to a rerolled offer at once", () => {
+    const tracker = seen(EMPTY_TRACKER, full, full, [card("a", 0), card("e", 1), card("c", 2)]);
+    expect(tracker).toMatchObject({ key: "a|e|c", hits: 1, misses: 0 });
+    expect(offerConfirmed(tracker)).toBe(true);
   });
 
   it("keeps a confirmed offer through short OCR dropouts", () => {
@@ -172,27 +172,38 @@ describe("trackOffer", () => {
     expect(offerConfirmed(tracker)).toBe(false);
   });
 
-  it("never confirms noise that keeps changing", () => {
+  it("never confirms partial reads that keep changing", () => {
     let tracker = EMPTY_TRACKER;
-    const noise = [
-      full,
-      [],
-      [card("d", 0), card("e", 1), card("f", 2)],
-      [],
-      [card("x", 0), card("y", 1), card("z", 2)],
+    const noise: Array<[ReturnType<typeof card>[], number[]]> = [
+      [[card("a", 0), card("b", 1)], [2]],
+      [[], []],
+      [[card("d", 0), card("f", 2)], [1]],
+      [[card("x", 1), card("y", 2)], [0]],
     ];
-    for (const frame of noise) {
-      tracker = trackOffer(tracker, frame);
+    for (const [frame, unknown] of noise) {
+      tracker = trackOffer(tracker, frame, unknown);
       expect(offerConfirmed(tracker)).toBe(false);
     }
   });
 });
 
 describe("scanDelay", () => {
-  it("reads fast while a pick is up and only watches for the button otherwise", () => {
-    expect(scanDelay(CLOSED_PICK)).toBe(WATCH_INTERVAL_MS);
-    expect(scanDelay(trackPickScreen(CLOSED_PICK, true, false))).toBe(OFFER_INTERVAL_MS);
-    expect(OFFER_INTERVAL_MS).toBeLessThan(WATCH_INTERVAL_MS);
+  const open = trackPickScreen(CLOSED_PICK, true, false);
+
+  it("reads back to back until the offer shows, then watches for rerolls", () => {
+    expect(scanDelay(CLOSED_PICK, false, 0)).toBe(WATCH_INTERVAL_MS);
+    expect(scanDelay(open, false, 200)).toBe(SETTLE_INTERVAL_MS);
+    expect(scanDelay(open, true, 200)).toBe(OFFER_INTERVAL_MS);
     expect(ERROR_INTERVAL_MS).toBeGreaterThan(WATCH_INTERVAL_MS);
+  });
+
+  it("slows down on a pick with no augment names, like an ability upgrade", () => {
+    expect(scanDelay(open, false, SETTLE_WINDOW_MS + 1)).toBe(OFFER_INTERVAL_MS);
+  });
+
+  it("leaves room in half a second for a look and a read", () => {
+    // The button can come up just after a look; the next look finds it and the
+    // read must still land the badges inside 500 ms.
+    expect(WATCH_INTERVAL_MS + SETTLE_INTERVAL_MS).toBeLessThanOrEqual(150);
   });
 });

@@ -101,6 +101,7 @@ describe("diagnosticLines", () => {
     live: { champion: "Garen", level: 7, is_dead: false, game_time: 600, game_mode: "KIWI" },
     championSlug: "garen",
     pickOpen: true,
+    latency: { badgesMs: 320, captureMs: 6, ocrMs: 180 },
     grades: {
       provider: "aramkit",
       patch: "26.20",
@@ -124,6 +125,9 @@ describe("diagnosticLines", () => {
     expect(lines.join("\n")).toContain("Garen level 7 (garen)");
     expect(lines.join("\n")).toContain("pick screen: up, scanning yes");
     expect(lines.join("\n")).toContain("grades: aramkit 26.20 (2026-10-17), 2 augments for garen");
+    expect(lines.join("\n")).toContain(
+      "badge delay: 320 ms at most after the button (capture 6 ms, reading 180 ms)",
+    );
   });
 
   it("shows what each card slot read, including an empty slot", () => {
@@ -140,6 +144,7 @@ describe("diagnosticLines", () => {
       live: null,
       championSlug: null,
       pickOpen: false,
+      latency: null,
       grades: null,
       scanning: false,
       lastFrame: null,
@@ -151,6 +156,7 @@ describe("diagnosticLines", () => {
     expect(text).toContain("no live data");
     expect(text).toContain("pick screen: not up, scanning no");
     expect(text).toContain("grades: none bundled");
+    expect(text).toContain("badge delay: no pick yet");
     expect(text).toContain("card reading: checking");
     expect(text).toContain("(no pass yet)");
     expect(text).toContain("data error: boom");

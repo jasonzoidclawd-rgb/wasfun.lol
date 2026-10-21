@@ -1,6 +1,7 @@
 // Plain-language status for the tray menu and the diagnostics panel. Pure.
 
 import type { ChampionTiers } from "../model/presentation";
+import type { PickLatency } from "./offer";
 import {
   isMayhemInProgress,
   isPlaying,
@@ -78,6 +79,8 @@ export interface DiagnosticsInput extends StatusInput {
   pickOpen: boolean;
   /** The bundled tiers the grades come from. */
   grades: ChampionTiers | null;
+  /** How fast the badges followed the button on the last pick. */
+  latency: PickLatency | null;
   /** What the last OCR pass read, per card slot, and what it matched. */
   lastFrame: { read: DetectedAugment[]; matched: string[] } | null;
   scanning: boolean;
@@ -116,6 +119,11 @@ export function diagnosticLines(input: DiagnosticsInput): string[] {
     }`,
     `pick screen: ${input.pickOpen ? "up" : "not up"}, scanning ${yesNo(input.scanning)}`,
     `grades: ${gradeSource(input.grades, input.championSlug)}`,
+    `badge delay: ${
+      input.latency
+        ? `${input.latency.badgesMs} ms at most after the button (capture ${input.latency.captureMs} ms, reading ${input.latency.ocrMs} ms)`
+        : "no pick yet"
+    }`,
   ];
 
   if (lastFrame) {

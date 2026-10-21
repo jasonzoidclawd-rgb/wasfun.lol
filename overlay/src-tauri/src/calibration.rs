@@ -233,6 +233,40 @@ pub fn rect_in_capture(
     })
 }
 
+/// The smallest rect holding every rect in `rects`; `None` for none.
+pub fn bounding_rect(rects: &[Rect]) -> Option<Rect> {
+    let first = rects.first()?;
+    let (mut left, mut top) = (first.x, first.y);
+    let (mut right, mut bottom) = (right_rect(first), bottom_rect(first));
+    for rect in &rects[1..] {
+        left = left.min(rect.x);
+        top = top.min(rect.y);
+        right = right.max(right_rect(rect));
+        bottom = bottom.max(bottom_rect(rect));
+    }
+    Some(Rect {
+        x: left,
+        y: top,
+        width: (right - left) as u32,
+        height: (bottom - top) as u32,
+    })
+}
+
+/// `rect` relative to the monitor's top-left corner, as a region capture takes
+/// it: (x, y, width, height). `None` when it is empty or not wholly on the
+/// monitor.
+pub fn region_on_monitor(rect: &Rect, monitor: &MonitorInfo) -> Option<(u32, u32, u32, u32)> {
+    let x = rect.x as i64 - monitor.x as i64;
+    let y = rect.y as i64 - monitor.y as i64;
+    let fits = rect.width > 0
+        && rect.height > 0
+        && x >= 0
+        && y >= 0
+        && x + rect.width as i64 <= monitor.width as i64
+        && y + rect.height as i64 <= monitor.height as i64;
+    fits.then_some((x as u32, y as u32, rect.width, rect.height))
+}
+
 pub fn overlap_area(left: &Rect, right: &MonitorInfo) -> u64 {
     let x1 = left.x.max(right.x);
     let y1 = left.y.max(right.y);

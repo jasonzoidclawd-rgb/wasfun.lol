@@ -51,6 +51,9 @@ export interface DetectedAugment {
 export interface PickScreenScan {
   button: boolean;
   cards: DetectedAugment[];
+  /** Time spent capturing the screen and reading the names. */
+  capture_ms: number;
+  ocr_ms: number;
 }
 
 export const GAME_DETECTION_EVENT = "game-detection";

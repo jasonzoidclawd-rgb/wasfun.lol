@@ -132,6 +132,7 @@ export default function Overlay() {
             championSlug,
             pickOpen: scan.pickOpen,
             grades: data?.tiers ?? null,
+            latency: scan.latency,
             lastFrame: scan.lastFrame,
             scanning,
           }).join("\n")}

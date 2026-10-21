@@ -1,7 +1,7 @@
 use wasfun_overlay_lib::calibration::{
-    content_box, is_pick_button_fill, physical_card_rects, physical_rect_for_region,
-    physical_to_logical_rect, pick_button_visible, rect_in_capture, select_viewport, MonitorInfo,
-    Rect, PICK_BUTTON_REGION,
+    bounding_rect, content_box, is_pick_button_fill, physical_card_rects, physical_rect_for_region,
+    physical_to_logical_rect, pick_button_visible, rect_in_capture, region_on_monitor,
+    select_viewport, MonitorInfo, Rect, PICK_BUTTON_REGION,
 };
 
 fn monitor(width: u32, height: u32, scale_factor: f64) -> MonitorInfo {
@@ -137,6 +137,27 @@ fn skips_rects_outside_the_capture() {
 
     assert_eq!(rect_in_capture(&Rect { x: -10, y: 0, width: 100, height: 50 }, &monitor, 1920, 1080), None);
     assert_eq!(rect_in_capture(&Rect { x: 1900, y: 0, width: 100, height: 50 }, &monitor, 1920, 1080), None);
+}
+
+#[test]
+fn the_three_card_names_share_one_band() {
+    let band = bounding_rect(&physical_card_rects(&window(1920, 1080))).unwrap();
+    assert_eq!(band, Rect { x: 420, y: 375, width: 1079, height: 90 });
+    assert_eq!(bounding_rect(&[]), None);
+}
+
+#[test]
+fn regions_are_captured_relative_to_their_monitor() {
+    // A second monitor to the right, reported in points as macOS does.
+    let monitor = MonitorInfo { x: 1512, y: 0, width: 1512, height: 982, scale_factor: 2.0 };
+
+    assert_eq!(
+        region_on_monitor(&Rect { x: 1512 + 331, y: 341, width: 260, height: 82 }, &monitor),
+        Some((331, 341, 260, 82))
+    );
+    assert_eq!(region_on_monitor(&Rect { x: 1500, y: 341, width: 260, height: 82 }, &monitor), None);
+    assert_eq!(region_on_monitor(&Rect { x: 2900, y: 341, width: 260, height: 82 }, &monitor), None);
+    assert_eq!(region_on_monitor(&Rect { x: 1600, y: 341, width: 0, height: 82 }, &monitor), None);
 }
 
 /// Bottom-middle crops of 1920x1080 zh-TW captures from 2026-10-21, taken at

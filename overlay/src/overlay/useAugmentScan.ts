@@ -18,6 +18,7 @@ import {
   trackPickScreen,
   unmatchedRegions,
   type OfferTracker,
+  type PickLatency,
   type PickScreen,
 } from "./offer";
 import type { DetectedAugment, PickScreenScan } from "./types";
@@ -41,6 +42,8 @@ export interface AugmentScan {
   ocrBlocked: boolean;
   /** A pick screen (augments, ability upgrades, stat anvil) is up. */
   pickOpen: boolean;
+  /** How fast the badges followed the button on the last pick that showed them. */
+  latency: PickLatency | null;
 }
 
 interface ScanOptions {
@@ -69,6 +72,7 @@ export function useAugmentScan(options: ScanOptions): AugmentScan {
   const [lastFrame, setLastFrame] = useState<ScanFrame | null>(null);
   const [ocrBlocked, setOcrBlocked] = useState(false);
   const [pickOpen, setPickOpen] = useState(false);
+  const [latency, setLatency] = useState<PickLatency | null>(null);
   const captureFrames = useLatest(options.captureFrames);
 
   useEffect(() => {
@@ -79,9 +83,16 @@ export function useAugmentScan(options: ScanOptions): AugmentScan {
     let tracker: OfferTracker = EMPTY_TRACKER;
     let pick: PickScreen = CLOSED_PICK;
     let shown: MatchedAugmentCard[] = [];
+    // Start of the latest look that found no pick; the button came up after it.
+    let lastClosedLook: number | null = null;
+    // While a pick waits for its badges: when the button can first have shown.
+    let pickSince: number | null = null;
+    let openedAt = 0;
+    const nextDelay = () => scanDelay(pick, shown.length > 0, performance.now() - openedAt);
 
     const pass = async () => {
-      let delay = scanDelay(pick);
+      let delay = nextDelay();
+      const started = performance.now();
       try {
         // While a pick is up the cards are read even when a tooltip covers the button.
         const scan = await invoke<PickScreenScan>("scan_pick_screen", {
@@ -94,8 +105,16 @@ export function useAugmentScan(options: ScanOptions): AugmentScan {
         const read = scan.cards;
         const matched = matchAugmentFrame(read, nameLookup, matchAugmentName);
         const unmatched = unmatchedRegions(read, matched);
+        const wasOpen = pick.open;
         pick = trackPickScreen(pick, scan.button, matched.length > 0);
         setPickOpen(pick.open);
+        if (!pick.open) {
+          lastClosedLook = started;
+          pickSince = null;
+        } else if (!wasOpen) {
+          pickSince = lastClosedLook ?? started;
+          openedAt = started;
+        }
         // The pick is over: forget its offer and wait for the next button.
         tracker = pick.open ? trackOffer(tracker, matched, unmatched) : EMPTY_TRACKER;
 
@@ -109,6 +128,14 @@ export function useAugmentScan(options: ScanOptions): AugmentScan {
           next = [];
         }
         if (!sameOffer(next, shown)) {
+          if (next.length && !shown.length && pickSince !== null) {
+            setLatency({
+              badgesMs: Math.round(performance.now() - pickSince),
+              captureMs: scan.capture_ms,
+              ocrMs: scan.ocr_ms,
+            });
+            pickSince = null;
+          }
           shown = next;
           setCards(next);
           const unknown = next.length === 2 ? tracker.slots.indexOf(null) : -1;
@@ -118,7 +145,7 @@ export function useAugmentScan(options: ScanOptions): AugmentScan {
         if (captureFrames.current) {
           setLastFrame({ read, matched: matched.map((card) => card.augment.slug) });
         }
-        delay = scanDelay(pick);
+        delay = nextDelay();
       } catch (error) {
         if (cancelled) return;
         if (ocrAvailabilityFromError(error)) setOcrBlocked(true);
@@ -137,5 +164,5 @@ export function useAugmentScan(options: ScanOptions): AugmentScan {
     };
   }, [enabled, nameLookup, knownNames, captureFrames]);
 
-  return { cards, unknownRegion, lastFrame, ocrBlocked, pickOpen };
+  return { cards, unknownRegion, lastFrame, ocrBlocked, pickOpen, latency };
 }

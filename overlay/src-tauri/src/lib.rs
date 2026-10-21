@@ -217,13 +217,6 @@ fn monitor_snapshots() -> Result<Vec<MonitorSnapshot>, String> {
     Ok(snapshots)
 }
 
-/// The in-game window from top-level window queries (Windows: class and title;
-/// macOS: the window list). The lobby client never matches and no process is
-/// opened.
-fn find_league_window() -> Option<calibration::Rect> {
-    game_window::find().map(|game| game.rect)
-}
-
 fn selected_monitor_index(
     monitors: &[MonitorSnapshot],
     game_window: Option<&calibration::Rect>,
@@ -246,49 +239,72 @@ fn selected_monitor_index(
         .unwrap_or(0)
 }
 
-/// One look at the screen: whether the pick button is up, and the card-name
-/// crops when it is or when `read_cards` asks for them anyway.
-fn capture_pick_screen(
-    read_cards: bool,
-) -> Result<(bool, Vec<(usize, image::DynamicImage)>), String> {
-    let monitors = monitor_snapshots()?;
-    let game_window = find_league_window();
-    let monitor_index = selected_monitor_index(&monitors, game_window.as_ref());
-    let monitor = &monitors[monitor_index];
-    let calibration = calibration::select_viewport(&monitor.info, game_window.as_ref());
-    let screenshot = monitor
+/// Captures `rect`, in screen units, from `monitor`: just that region when the
+/// capture API takes it, else the whole monitor. Returns the image and the
+/// screen area it shows.
+fn capture_area(
+    monitor: &MonitorSnapshot,
+    rect: &calibration::Rect,
+) -> Result<(image::RgbaImage, calibration::MonitorInfo), String> {
+    if let Some((x, y, width, height)) = calibration::region_on_monitor(rect, &monitor.info) {
+        if let Ok(image) = monitor.monitor.capture_region(x, y, width, height) {
+            let area = calibration::MonitorInfo {
+                x: rect.x,
+                y: rect.y,
+                width: rect.width,
+                height: rect.height,
+                scale_factor: monitor.info.scale_factor,
+            };
+            return Ok((image, area));
+        }
+    }
+    let image = monitor
         .monitor
         .capture_image()
         .map_err(|e| format!("Capture failed: {}", e))?;
-    let in_capture = |region: &calibration::CardRegion| {
-        let rect = calibration::physical_rect_for_region(region, &calibration.viewport);
-        calibration::rect_in_capture(
-            &rect,
-            &monitor.info,
-            screenshot.width(),
-            screenshot.height(),
-        )
-    };
+    Ok((image, monitor.info.clone()))
+}
 
-    let button = in_capture(&calibration::PICK_BUTTON_REGION).is_some_and(|rect| {
-        calibration::pick_button_visible(&rect, |x, y| {
-            let [r, g, b, _] = screenshot.get_pixel(x, y).0;
-            [r, g, b]
-        })
-    });
+/// One look at the screen: whether the pick button is up, and the card-name
+/// crops when it is or when `read_cards` asks for them anyway. Only the button
+/// and the band of card names are captured, not the whole screen, so a look
+/// that finds no pick costs a few milliseconds.
+fn capture_pick_screen(
+    game_window: Option<&calibration::Rect>,
+    read_cards: bool,
+) -> Result<(bool, Vec<(usize, image::DynamicImage)>), String> {
+    let monitors = monitor_snapshots()?;
+    let monitor = &monitors[selected_monitor_index(&monitors, game_window)];
+    let viewport = calibration::select_viewport(&monitor.info, game_window).viewport;
+
+    let button_rect = calibration::physical_rect_for_region(&calibration::PICK_BUTTON_REGION, &viewport);
+    let (image, area) = capture_area(monitor, &button_rect)?;
+    let button = calibration::rect_in_capture(&button_rect, &area, image.width(), image.height())
+        .is_some_and(|rect| {
+            calibration::pick_button_visible(&rect, |x, y| {
+                let [r, g, b, _] = image.get_pixel(x, y).0;
+                [r, g, b]
+            })
+        });
     if !button && !read_cards {
         return Ok((false, Vec::new()));
     }
 
-    let mut crops = Vec::with_capacity(calibration::CARD_NAME_REGIONS.len());
-    for (i, region) in calibration::CARD_NAME_REGIONS.iter().enumerate() {
-        let Some(crop) = in_capture(region) else {
+    let name_rects = calibration::physical_card_rects(&viewport);
+    let Some(band) = calibration::bounding_rect(&name_rects) else {
+        return Ok((button, Vec::new()));
+    };
+    let (image, area) = capture_area(monitor, &band)?;
+    let mut crops = Vec::with_capacity(name_rects.len());
+    for (i, rect) in name_rects.iter().enumerate() {
+        let Some(crop) = calibration::rect_in_capture(rect, &area, image.width(), image.height())
+        else {
             continue;
         };
         crops.push((
             i,
             image::DynamicImage::ImageRgba8(
-                screenshot
+                image
                     .view(crop.x as u32, crop.y as u32, crop.width, crop.height)
                     .to_image(),
             ),
@@ -303,6 +319,9 @@ pub struct PickScreenScan {
     /// The blue button under the cards is on screen: a pick is open.
     pub button: bool,
     pub cards: Vec<DetectedAugment>,
+    /// Time spent capturing the screen and reading the names, for diagnostics.
+    pub capture_ms: u32,
+    pub ocr_ms: u32,
 }
 
 /// Looks for the pick button and reads the card names while it is up. With
@@ -313,17 +332,25 @@ async fn scan_pick_screen(
     known_names: Option<Vec<String>>,
     read_cards: Option<bool>,
 ) -> Result<PickScreenScan, String> {
-    if !is_league_foreground() {
+    let game = game_window::find();
+    #[cfg(any(target_os = "macos", target_os = "windows"))]
+    if !game.as_ref().is_some_and(|game| game.foreground) {
         return Err("League of Legends is not the foreground application".to_string());
     }
 
-    let (button, crops) = capture_pick_screen(read_cards.unwrap_or(false))?;
+    let started = std::time::Instant::now();
+    let (button, crops) =
+        capture_pick_screen(game.as_ref().map(|game| &game.rect), read_cards.unwrap_or(false))?;
+    let capture_ms = started.elapsed().as_millis() as u32;
     if crops.is_empty() {
         return Ok(PickScreenScan {
             button,
             cards: Vec::new(),
+            capture_ms,
+            ocr_ms: 0,
         });
     }
+    let started = std::time::Instant::now();
     let locale = ocr::detect_game_locale();
 
     // Vision biases language correction toward these names; the Windows
@@ -359,7 +386,12 @@ async fn scan_pick_screen(
             Err(error) => return Err(format!("OCR worker failed: {}", error)),
         }
     }
-    Ok(PickScreenScan { button, cards })
+    Ok(PickScreenScan {
+        button,
+        cards,
+        capture_ms,
+        ocr_ms: started.elapsed().as_millis() as u32,
+    })
 }
 
 // ─── API Probe (check if augment data available via Live Client) ────────────
