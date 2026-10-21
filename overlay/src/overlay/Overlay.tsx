@@ -112,6 +112,12 @@ export default function Overlay() {
   const positions = useMemo(() => badgePositions(viewport), [viewport]);
   const rates = fetched?.augments ?? null;
   const visibleSlugs = scan.cards.map((card) => card.augment.slug);
+  // Grades exist for this champion at all (not off, not loading), so a card
+  // without one is a card without data yet, and says so.
+  const graded = Boolean(
+    fetched?.tiers ?? (championSlug && data?.tiers?.champions[championSlug]),
+  );
+  const unknownPosition = scan.unknownRegion === null ? null : positions[scan.unknownRegion];
 
   return (
     <div className="overlay-root">
@@ -124,7 +130,7 @@ export default function Overlay() {
           const tier = fetched?.tiers
             ? tierLetter(fetched.tiers[card.augment.slug])
             : cardTier(data?.tiers ?? null, championSlug, card.augment.slug);
-          if (!position || !tier) return null;
+          if (!position || (!tier && !graded)) return null;
           const rate = rates?.[card.augment.slug] ?? null;
           const reroll = rates ? rerollOdds(card.augment.slug, visibleSlugs, rates) : null;
           return (
@@ -137,6 +143,11 @@ export default function Overlay() {
             />
           );
         })}
+
+      {inFront && graded && unknownPosition && (
+        // A card whose name matched no augment: new since the last data refresh.
+        <Badge key="unknown" tier={null} rate={null} reroll={null} position={unknownPosition} />
+      )}
 
       {showDiagnostics && (
         <pre className="diagnostics">

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cardTier, type ChampionTiers } from "./presentation";
+import { cardTier, localizedPending, tierLetter, type ChampionTiers } from "./presentation";
 
 const tiers: ChampionTiers = {
   provider: "aramkit",
@@ -19,5 +19,23 @@ describe("cardTier", () => {
     expect(cardTier(tiers, "garen", "deft")).toBeNull();
     expect(cardTier(tiers, null, "deft")).toBeNull();
     expect(cardTier(null, "yasuo", "deft")).toBeNull();
+  });
+});
+
+describe("tierLetter", () => {
+  it("maps ARAMKit's 1 to 5 onto S+ to C and nothing else", () => {
+    expect([1, 2, 3, 4, 5].map((tier) => tierLetter(tier))).toEqual(["S+", "S", "A", "B", "C"]);
+    expect(tierLetter(0)).toBeNull();
+    expect(tierLetter(6)).toBeNull();
+    expect(tierLetter(undefined)).toBeNull();
+  });
+});
+
+describe("localizedPending", () => {
+  it("says data is being collected in the client's language", () => {
+    expect(localizedPending("zh-TW").word).toBe("收集中");
+    expect(localizedPending("zh-TW").note).toContain("有資料後自動顯示評級");
+    expect(localizedPending("ko-KR").word).toBe("수집 중");
+    expect(localizedPending("fr-FR")).toEqual(localizedPending("en-US"));
   });
 });

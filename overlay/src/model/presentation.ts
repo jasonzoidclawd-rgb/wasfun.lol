@@ -129,6 +129,23 @@ export function localizedRerollLabel(locale: string): string {
   return REROLL_LABELS[badgeLocale(locale)];
 }
 
+/**
+ * A card with no grade yet (new this patch, or under 400 games for the
+ * champion): a short word for the frame and a line saying the grade comes on
+ * its own once there is data, since the overlay fetches grades every game.
+ */
+const PENDING_LABELS: Record<BadgeLocale, { word: string; note: string }> = {
+  en: { word: "Soon", note: "Collecting data · grade shows once it's in" },
+  "zh-TW": { word: "收集中", note: "資料收集中，有資料後自動顯示評級" },
+  "zh-CN": { word: "收集中", note: "数据收集中，有数据后自动显示评级" },
+  ja: { word: "収集中", note: "データ収集中・揃い次第評価を表示" },
+  ko: { word: "수집 중", note: "데이터 수집 중 · 준비되면 등급 표시" },
+};
+
+export function localizedPending(locale: string): { word: string; note: string } {
+  return PENDING_LABELS[badgeLocale(locale)];
+}
+
 /** 54.25 → "54.3%". */
 export const formatRate = (value: number) => `${value.toFixed(1)}%`;
 

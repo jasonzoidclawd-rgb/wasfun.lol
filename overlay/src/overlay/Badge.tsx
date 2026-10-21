@@ -2,6 +2,7 @@ import {
   TIER_CLASS,
   formatChange,
   formatRate,
+  localizedPending,
   localizedRerollLabel,
   type TierLetter,
 } from "../model/presentation";
@@ -10,7 +11,8 @@ import type { AugmentRate, RerollOdds } from "../model/reroll";
 /**
  * One card's badge: the tier in the site's grade frame and, when the
  * champion's rates are known, its win and pick rate and what a reroll of this
- * card would likely bring.
+ * card would likely bring. A card with no grade yet (`tier` null) gets a grey
+ * frame saying data is being collected.
  */
 export function Badge({
   tier,
@@ -18,11 +20,27 @@ export function Badge({
   reroll,
   position,
 }: {
-  tier: TierLetter;
+  tier: TierLetter | null;
   rate: AugmentRate | null;
   reroll: RerollOdds | null;
   position: { left: string; top: string };
 }) {
+  if (!tier) {
+    const pending = localizedPending(navigator.language);
+    return (
+      <div className="badge pending" style={{ left: position.left, top: position.top }}>
+        <div className="badge-frame">
+          <span className="ring" aria-hidden="true" />
+          <span className="face">
+            <span className="badge-pending">{pending.word}</span>
+          </span>
+        </div>
+        <div className="badge-stats">
+          <span className="pending-note">{pending.note}</span>
+        </div>
+      </div>
+    );
+  }
   return (
     <div className={`badge ${TIER_CLASS[tier]}`} style={{ left: position.left, top: position.top }}>
       <div className="badge-frame">
