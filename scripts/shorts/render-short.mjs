@@ -313,6 +313,7 @@ nextjs-portal, [data-nextjs-toast], [data-nextjs-dev-tools-button] { display: no
 .ko .stext, .ko .brule { word-break: keep-all; }
 .sline, .brule { text-wrap: pretty; }
 .brule { text-wrap: balance; }
+.g { white-space: nowrap; }
 .w.n { --wc: #fff; font-weight: 800; color: var(--wc); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .w.cn { display: inline-block; text-align: left; background: color-mix(in oklab, var(--rc) 32%, transparent); padding: 0 .16em; margin: 0 -.02em;
   animation: wlit .5s ease-out both paused, numpop .5s cubic-bezier(.2,1.2,.3,1) both paused;
@@ -325,10 +326,11 @@ nextjs-portal, [data-nextjs-toast], [data-nextjs-dev-tools-button] { display: no
 /* the art flies from poster size into the header, so the cut from the hook to the reading scene is one move */
 .xhead .art.flip { position: relative; z-index: 3; transform-origin: 0 0; animation: flip .5s cubic-bezier(.2,.8,.2,1) both paused; animation-delay: calc((0 - var(--t)) * 1s); }
 @keyframes flip { from { transform: translate(0, 30px) scale(2.1667); } to { transform: none; } }
-/* the art rings out each time a counted figure lands, so the text and the picture move together */
-.pulse { position: absolute; left: 0; top: 6px; width: 120px; height: 120px; border-radius: 22px; border: 3px solid var(--rc); box-sizing: border-box; pointer-events: none; opacity: 0;
-  animation: pulse .8s cubic-bezier(.2,.7,.3,1) forwards paused; animation-delay: calc((var(--d, 0) - var(--t)) * 1s); }
-@keyframes pulse { 0% { opacity: .85; transform: scale(1); } 100% { opacity: 0; transform: scale(2.1); } }
+/* the art rings out when a counted figure lands (the count has finished), so the text and the picture move together */
+.pulse { position: absolute; left: 0; top: 6px; width: 120px; height: 120px; border-radius: 22px; border: 5px solid var(--rc); box-sizing: border-box; pointer-events: none; opacity: 0;
+  box-shadow: 0 0 26px var(--rc), inset 0 0 18px color-mix(in oklab, var(--rc) 60%, transparent);
+  animation: pulse 1.1s cubic-bezier(.15,.7,.3,1) forwards paused; animation-delay: calc((var(--d, 0) - var(--t)) * 1s); }
+@keyframes pulse { 0% { opacity: 1; transform: scale(1); } 45% { opacity: .75; } 100% { opacity: 0; transform: scale(2.4); } }
 .xhead .art { filter: drop-shadow(0 0 calc(7px + 6px * sin(calc(var(--t) * 2.6))) color-mix(in oklab, var(--rc, var(--accent)) 70%, transparent)); }
 /* motes: slow lights rising through the frame, one pass each, on the same clock */
 .mote { position: absolute; left: var(--x); top: 0; width: var(--s); height: var(--s); border-radius: 50%; background: var(--subject); pointer-events: none;
@@ -424,6 +426,10 @@ function chipsMarkup(chips) {
 }
 
 // ---- stage: word-by-word reveal of quoted text
+/** How long a counted figure takes to count up; its pulse on the art fires when it lands. */
+const COUNT_SECONDS = 0.7;
+/** A bracket group up to this wide never breaks across lines (wider ones may). */
+const MAX_GROUP_UNITS = 26;
 const CJK_RE = /[\u2e80-\u9fff\uac00-\ud7af\uff00-\uffef]/;
 const unitsOf = (text) => [...text].reduce((n, ch) => n + (CJK_RE.test(ch) ? 2 : 1), 0);
 /** Words (and CJK characters) of one line, numbers whole; a range split by percent signs stays together. */
@@ -460,15 +466,41 @@ function stageTimed(line) {
     return { ...p, d };
   });
 }
+const bracketDepth = (text) => (text.match(/\(/g) ?? []).length - (text.match(/\)/g) ?? []).length;
+/** Pieces with each short "(…)" group gathered, so a bracket never splits across two lines. */
+function bracketGroups(pieces) {
+  const out = [];
+  for (let i = 0; i < pieces.length; i++) {
+    const p = pieces[i];
+    if (!p.space && bracketDepth(p.text) > 0) {
+      let depth = 0;
+      let j = i;
+      for (; j < pieces.length; j++) {
+        if (!pieces[j].space) depth += bracketDepth(pieces[j].text);
+        if (depth <= 0) break;
+      }
+      const group = pieces.slice(i, j + 1);
+      const units = group.reduce((n, g) => n + unitsOf(g.text), 0);
+      if (j < pieces.length && depth <= 0 && units <= MAX_GROUP_UNITS && !group.some((g) => CJK_RE.test(g.text))) {
+        out.push({ group });
+        i = j;
+        continue;
+      }
+    }
+    out.push(p);
+  }
+  return out;
+}
 function stageLineMarkup(line, nextAt) {
-  const words = stageTimed(line)
-    .map((p) => {
-      const d = p.d.toFixed(2);
-      if (p.space) return esc(p.text);
-      const cls = `w${p.num ? " n" : ""}${p.count ? " cn" : ""}`;
-      const count = p.count ? ` data-count="${esc(p.text)}" data-at="${d}" data-dur="0.7"` : "";
-      return `<span class="${cls}" style="--d:${d}"${count}>${esc(p.text)}</span>`;
-    })
+  const one = (p) => {
+    const d = p.d.toFixed(2);
+    if (p.space) return esc(p.text);
+    const cls = `w${p.num ? " n" : ""}${p.count ? " cn" : ""}`;
+    const count = p.count ? ` data-count="${esc(p.text)}" data-at="${d}" data-dur="${COUNT_SECONDS}"` : "";
+    return `<span class="${cls}" style="--d:${d}"${count}>${esc(p.text)}</span>`;
+  };
+  const words = bracketGroups(stageTimed(line))
+    .map((item) => (item.group ? `<span class="g">${item.group.map(one).join("")}</span>` : one(item)))
     .join("");
   return `<p class="sline${line.headline ? " head" : ""}" style="--d2:${nextAt}">${words}</p>`;
 }
@@ -521,7 +553,7 @@ function cardScene(scene) {
       <div class="brand"><i></i>wasfun.lol</div>
       <div class="xcol" style="--rc:${scene.color}">
         ${scene.lines
-          .flatMap((line) => stageTimed(line).filter((p) => p.count).map((p) => `<i class="pulse" style="--d:${p.d.toFixed(2)}"></i>`))
+          .flatMap((line) => stageTimed(line).filter((p) => p.count).map((p) => `<i class="pulse" style="--d:${(p.d + COUNT_SECONDS).toFixed(2)}"></i>`))
           .join("")}
         <div class="xhead">
           ${artMarkup(scene.art, scene.rarity, "flip")}
@@ -868,7 +900,7 @@ async function mountOverlay(scene, siteHide, siteCss = "") {
       let size = Number(box.dataset.fitStart) || 40;
       box.style.fontSize = `${size}px`;
       let guard = 0;
-      while (box.getBoundingClientRect().height > limit && size > 20 && guard++ < 20) {
+      while ((box.getBoundingClientRect().height > limit || box.scrollWidth > box.clientWidth + 1) && size > 20 && guard++ < 20) {
         size -= 1;
         box.style.fontSize = `${size}px`;
       }

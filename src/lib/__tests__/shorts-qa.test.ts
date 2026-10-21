@@ -142,6 +142,26 @@ describe("checkShape", () => {
     expect(checkShape(long)[0]).toMatchObject({ severity: "error", check: "shape" });
   });
 
+  it("warns when the reading scene has no counted figure, so nothing moves once the text is read", () => {
+    const stage = (count: boolean): Storyboard => {
+      const board = sb();
+      board.scenes[1] = {
+        type: "stage",
+        dur: 9,
+        kicker: "Mayhem augment",
+        art: { kind: "aug", id: "Test", url: null, alt: "Test" },
+        rarity: "gold",
+        name: "Test",
+        chips: [],
+        color: "#ffd700",
+        lines: [{ runs: [{ text: "You take " }, { text: "25%", num: true, count }, { text: " more damage." }], at: 0.5, read: 6 }],
+      };
+      return board;
+    };
+    expect(checkShape(stage(false))).toEqual([expect.objectContaining({ severity: "warn", check: "motion" })]);
+    expect(checkShape(stage(true))).toEqual([]);
+  });
+
   it("requires the closing disclaimer scene", () => {
     const board = sb();
     board.scenes.pop();

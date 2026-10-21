@@ -165,6 +165,17 @@ export function checkShape(sb: Storyboard): Finding[] {
       message: `${seconds.toFixed(1)} s is outside ${MIN_SECONDS}-${MAX_SECONDS} s`,
     });
   }
+  // A reading scene with no counted figure is words appearing and then a still frame: the art never moves.
+  for (const [i, scene] of sb.scenes.entries()) {
+    if (scene.type === "stage" && !scene.lines.some((line) => line.runs.some((run) => run.count))) {
+      findings.push({
+        severity: "warn",
+        check: "motion",
+        scene: i,
+        message: "no figure counts up in the reading scene: once the words are read, nothing moves. Check it looks worth posting.",
+      });
+    }
+  }
   const last = sb.scenes[sb.scenes.length - 1];
   if (!last || last.type !== "end" || !last.disclaimer) {
     findings.push({ severity: "error", check: "shape", message: "the clip must close on the card with the Riot disclaimer" });
