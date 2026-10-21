@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { assessAugmentExplainer, type AugmentRowLike } from "../../../scripts/shorts/facts";
 import { buildAugmentExplainerStoryboard, type ExplainerLabels } from "../../../scripts/shorts/explainer";
+import { checkShape, lintCopy, verifyFacts } from "../../../scripts/shorts/qa";
 import { LOCALES } from "../../../scripts/shorts/storyboards";
 
 const TEXT =
@@ -33,10 +34,18 @@ function build(row: AugmentRowLike, locale: (typeof LOCALES)[number] = "en") {
   return buildAugmentExplainerStoryboard(assessed.facts, locale, LABELS);
 }
 
+const STACKS = "Basic attacks generate a stack, up to 4. The fourth stack consumes them all to launch 4 missiles that each deal 11 – 80 (based on level) (+ 35% bonus AD) damage, for a total of 44 – 320 (based on level).";
+
+const staged = (row: AugmentRowLike, locale: (typeof LOCALES)[number] = "en") => {
+  const stage = build(row, locale).scenes[1];
+  if (stage.type !== "stage") throw new Error("stage expected");
+  return stage;
+};
+
 describe("buildAugmentExplainerStoryboard", () => {
-  it("opens on the augment's art and name, explains the text, then closes with the disclaimer", () => {
+  it("opens on the augment's art and name, stages the text, then closes with the disclaimer", () => {
     const sb = build(augment());
-    expect(sb.scenes.map((s) => s.type)).toEqual(["hero", "explain", "end"]);
+    expect(sb.scenes.map((s) => s.type)).toEqual(["hero", "stage", "end"]);
     expect(sb.shellPath).toBeUndefined();
     expect(sb.id).toBe("augment:swift-and-safe");
 
@@ -48,28 +57,74 @@ describe("buildAugmentExplainerStoryboard", () => {
       url: "https://example.test/swift_small.png",
       alt: "Swift and Safe",
     });
-    expect(hero.lines.join(" ")).toContain("Swift and Safe");
+    // The name alone, big, in the rarity colour: no "What does ... do?" label.
+    expect(hero.lines).toEqual(["Swift and Safe"]);
     expect(hero.rarity).toBe("silver");
+    expect(hero.big).toBe(true);
+    expect(hero.color).toBe("#cbd5e1");
+    expect(hero.dur).toBe(1.5);
 
     const end = sb.scenes[2];
     if (end.type !== "end") throw new Error("end expected");
     expect(end.disclaimer).toMatch(/isn't endorsed by Riot Games/);
   });
 
-  it("quotes the full text, split into ordered beats with numbers flagged", () => {
-    const sb = build(augment());
-    const explain = sb.scenes[1];
-    if (explain.type !== "explain") throw new Error("explain expected");
-    const rebuilt = explain.beats.map((b) => b.runs.map((r) => r.text).join("")).join(" ");
+  it("quotes the full text, one line per sentence, the first as the headline", () => {
+    const stage = staged(augment());
+    const rebuilt = stage.lines.map((l) => l.runs.map((r) => r.text).join("")).join(" ");
     expect(rebuilt).toBe(TEXT);
-    expect(explain.beats).toHaveLength(2);
-    const nums = explain.beats.flatMap((b) => b.runs.filter((r) => r.num).map((r) => r.text));
+    expect(stage.lines).toHaveLength(2);
+    expect(stage.lines.map((l) => Boolean(l.headline))).toEqual([true, false]);
+    const nums = stage.lines.flatMap((l) => l.runs.filter((r) => r.num).map((r) => r.text));
     expect(nums).toEqual(["2", "65 – 290", "65%", "26%", "5"]);
-    // Beats appear one after another and the scene lasts until the last one has been read.
-    const times = explain.beats.map((b) => b.at);
-    expect(times).toEqual([...times].sort((a, b) => a - b));
-    expect(times[0]).toBeLessThan(1);
-    expect(explain.dur).toBeGreaterThan(times[times.length - 1] + 2);
+  });
+
+  it("reveals each line on a half-second beat, at a pace a viewer can read, and holds after the last", () => {
+    for (const row of [augment(), augment({ wikiDescription: STACKS })]) {
+      const stage = staged(row);
+      const ats = stage.lines.map((l) => l.at);
+      expect(ats, row.slug).toEqual([...ats].sort((a, b) => a - b));
+      for (const line of stage.lines) {
+        expect((line.at * 2) % 1).toBe(0);
+        expect(line.read).toBeGreaterThanOrEqual(1);
+      }
+      const last = stage.lines[stage.lines.length - 1];
+      expect(stage.dur).toBeGreaterThanOrEqual(last.at + last.read + 1);
+      // Each line starts after the one before it has been read.
+      stage.lines.slice(1).forEach((line, i) => expect(line.at).toBeGreaterThanOrEqual(stage.lines[i].at + stage.lines[i].read));
+    }
+  });
+
+  it("makes the big figures count up, at most two per line, and never the small ones", () => {
+    const counted = (line: { runs: { text: string; count?: boolean }[] }) => line.runs.filter((r) => r.count).map((r) => r.text);
+    const swift = staged(augment());
+    expect(counted(swift.lines[0])).toEqual(["65 – 290"]);
+    expect(counted(swift.lines[1])).toEqual([]);
+
+    const stacks = staged(augment({ wikiDescription: STACKS }));
+    // No range or two-digit figure in the headline: its first number counts.
+    expect(counted(stacks.lines[0])).toEqual(["4"]);
+    expect(counted(stacks.lines[1])).toEqual(["11 – 80", "44 – 320"]);
+    for (const stage of [swift, stacks]) {
+      for (const line of stage.lines) {
+        expect(counted(line).length).toBeLessThanOrEqual(2);
+        for (const run of line.runs) if (run.count) expect(run.num).toBe(true);
+      }
+    }
+  });
+
+  it("lights one pip per stack for an 'up to N' stack, and only then", () => {
+    expect(staged(augment()).pips).toBeUndefined();
+    const stage = staged(augment({ wikiDescription: STACKS }));
+    expect(stage.pips).toMatchObject({ count: 4, line: 0 });
+    const pips = stage.pips;
+    if (!pips) throw new Error("pips expected");
+    // The pips land on the beat after the headline appears, and the next line waits for the last one.
+    expect(pips.at).toBeGreaterThan(stage.lines[0].at);
+    expect((pips.at * 2) % 1).toBe(0);
+    expect(stage.lines[1].at).toBeGreaterThanOrEqual(pips.at + (pips.count - 1) * 0.5);
+    // A bigger number is not a stack count.
+    expect(staged(augment({ wikiDescription: "Gain a stack every hit, up to 75 – 150 (based on level) bonus damage on the next hit and more." })).pips).toBeUndefined();
   });
 
   it("records the quoted text and its source so qa can re-check it", () => {
@@ -80,9 +135,7 @@ describe("buildAugmentExplainerStoryboard", () => {
   });
 
   it("shows rarity, type, cooldown and kit tags as chips", () => {
-    const explain = build(augment()).scenes[1];
-    if (explain.type !== "explain") throw new Error("explain expected");
-    expect(explain.chips).toEqual([
+    expect(staged(augment()).chips).toEqual([
       { text: "Silver", tone: "silver" },
       { text: "Ability", tone: "neutral" },
       { text: "Cooldown 5s", tone: "neutral" },
@@ -91,10 +144,25 @@ describe("buildAugmentExplainerStoryboard", () => {
     ]);
   });
 
-  it("keeps the total inside the short-video range", () => {
-    const total = build(augment()).scenes.reduce((sum, s) => sum + s.dur, 0);
-    expect(total).toBeGreaterThanOrEqual(11);
-    expect(total).toBeLessThanOrEqual(25);
+  it("keeps the total inside the short-video range and every cut on the half-second beat", () => {
+    for (const locale of LOCALES) {
+      const sb = build(augment(), locale);
+      const total = sb.scenes.reduce((sum, s) => sum + s.dur, 0);
+      expect(total, locale).toBeGreaterThanOrEqual(11);
+      expect(total, locale).toBeLessThanOrEqual(20);
+      for (const scene of sb.scenes) expect((scene.dur * 2) % 1, `${locale} ${scene.type}`).toBe(0);
+    }
+  });
+
+  it("closes on the link to the augment pages and a comment question, and fades out to loop", () => {
+    for (const locale of LOCALES) {
+      const end = build(augment(), locale).scenes.at(-1);
+      if (end?.type !== "end") throw new Error("end expected");
+      expect(end.cta).toBe("wasfun.lol/augments");
+      expect(end.prompt?.length, locale).toBeGreaterThan(0);
+      expect(end.loop).toBe(true);
+      expect(end.color).toBe(staged(augment(), locale).color);
+    }
   });
 
   it("uses the localized name and text for a localized clip, and says when it fell back", () => {
@@ -102,14 +170,14 @@ describe("buildAugmentExplainerStoryboard", () => {
     const hero = sb.scenes[0];
     if (hero.type !== "hero") throw new Error("hero expected");
     expect(hero.lines.join("")).toContain("迅捷守護");
-    const explain = sb.scenes[1];
-    if (explain.type !== "explain") throw new Error("explain expected");
-    expect(explain.note).toBeUndefined();
+    const stage = sb.scenes[1];
+    if (stage.type !== "stage") throw new Error("stage expected");
+    expect(stage.note).toBeUndefined();
     expect(sb.facts?.[0].source.field).toBe("description_zh_TW");
 
     const fallback = build(augment({ description_zh_TW: "可造成@Amp*100@%傷害" }), "zh-TW");
     const fb = fallback.scenes[1];
-    if (fb.type !== "explain") throw new Error("explain expected");
+    if (fb.type !== "stage") throw new Error("stage expected");
     expect(fb.note).toBeTruthy();
   });
 
@@ -125,11 +193,15 @@ describe("buildAugmentExplainerStoryboard", () => {
 
   it("never prints a statistic, tier or recommendation in its own copy", () => {
     for (const locale of LOCALES) {
-      const sb = build(augment(), locale);
-      const own = sb.scenes.flatMap((s) =>
-        s.type === "hero" ? [s.kicker, ...s.lines] : s.type === "explain" ? [s.kicker, s.label] : [],
-      );
-      expect(own.join(" ")).not.toMatch(/win ?rate|pick ?rate|tier|best|should|勝率|胜率|选取率|選取率|승률|픽률/i);
+      expect(lintCopy(build(augment(), locale)), locale).toEqual([]);
     }
+  });
+
+  it("passes the clip's own shape and fact checks", () => {
+    const row = augment();
+    const sb = build(row);
+    expect(checkShape(sb)).toEqual([]);
+    expect(verifyFacts(sb, () => [row])).toEqual([]);
+    expect(verifyFacts({ ...sb, facts: [] }, () => [row]).some((f) => f.severity === "error")).toBe(true);
   });
 });

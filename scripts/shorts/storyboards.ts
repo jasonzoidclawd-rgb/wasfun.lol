@@ -56,6 +56,22 @@ export interface RunText {
   num?: boolean;
 }
 
+/** A number run the clip makes count up from zero when its word lights. */
+export interface StageRun extends RunText {
+  count?: boolean;
+}
+
+/** One quoted sentence of a stage scene. */
+export interface StageLine {
+  runs: StageRun[];
+  /** Seconds into the scene when the first word lights (always on the half-second beat). */
+  at: number;
+  /** Seconds the words take to light, first to last. */
+  read: number;
+  /** The first sentence, drawn large. */
+  headline?: boolean;
+}
+
 /** One claim on screen and the data file it was read from; qa.ts re-checks it against that file. */
 export interface StoryFact {
   source: { file: string; key: string; field: string };
@@ -76,6 +92,10 @@ export type Scene =
       accent?: number;
       chips?: Chip[];
       size?: number;
+      /** Big layout: a 290 px art tile and the name at poster size, on a card in the subject colour. */
+      big?: boolean;
+      /** Subject colour of the card (the augment's rarity colour for an explainer). */
+      color?: string;
     }
   | {
       type: "diff";
@@ -106,6 +126,24 @@ export type Scene =
       label: string;
       /** Quoted game text, one sentence per beat, revealed in order at `at` seconds. */
       beats: { runs: RunText[]; at: number }[];
+      note?: string;
+    }
+  | {
+      /**
+       * An augment's quoted text read along at reading pace: every word lights as it is reached, the
+       * first sentence is the headline, the big figures count up, and a stack count can light pips.
+       */
+      type: "stage";
+      dur: number;
+      kicker: string;
+      art: ArtRef | null;
+      rarity: Rarity | null;
+      name: string;
+      chips: Chip[];
+      lines: StageLine[];
+      /** One pip per stack of an "up to N" stack, lit on the beat after `lines[line]` starts. */
+      pips?: { count: number; line: number; at: number };
+      color: string;
       note?: string;
     }
   | { type: "list"; dur: number; kicker: string; title: string; items: ListItem[]; note?: string; size?: number }

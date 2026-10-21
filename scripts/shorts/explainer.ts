@@ -1,16 +1,20 @@
 /**
- * "What does this augment do?" clips: the augment's art, its exact in-game text
- * (numbers highlighted) and the few structured facts that sit next to it
- * (rarity, type, cooldown, kit tags). Quoted text is never reworded, so every
- * number on screen is a number in the data.
+ * "What does this augment do?" clips: the augment's art in colour, its exact in-game text read
+ * along at reading pace (every word lights as it is reached), the big figures counting up, and
+ * a stack count as pips when the text says "up to N" stacks. Quoted text is never reworded, so
+ * every number on screen is a number in the data.
  *
  * Rules every clip follows (owner decision 2026-10-10): no win rates, pick rates,
  * tier letters or "take this" lines. This format has none by construction: it only
- * quotes the description.
+ * quotes the description. The rarity colour is the game's own (the same one the site's
+ * rings use), not a grade.
+ *
+ * Timing sits on a half-second grid (120 BPM): scene lengths and the moment each line
+ * starts are multiples of 0.5 s, so a sound added inside the app lands on the cuts.
  */
 
 import { splitRuns, visualLength, type ExplainerFacts } from "./facts";
-import { endSceneFor, htmlLangFor, type Chip, type Locale, type Scene, type Storyboard } from "./storyboards";
+import { endSceneFor, htmlLangFor, type Chip, type Locale, type Rarity, type Scene, type StageLine, type StageRun, type Storyboard } from "./storyboards";
 
 export interface ExplainerLabels {
   rarity: Record<string, string>;
@@ -22,53 +26,98 @@ export interface ExplainerLabels {
 
 interface Copy {
   kicker: string;
-  hook: (name: string) => string[];
-  label: string;
   fallbackNote: string;
+  endLine: string;
+  prompt: string;
 }
 
 // Machine-written outside English; every non-English line needs a native read before posting.
 const COPY: Record<Locale, Copy> = {
   en: {
     kicker: "Mayhem augment",
-    hook: (name) => ["What does", name, "do?"],
-    label: "What it does",
     fallbackNote: "Text shown in English.",
+    endLine: "Every augment, in your language",
+    prompt: "Which augment do you want explained next?",
   },
   "zh-TW": {
     kicker: "大混戰增幅",
-    hook: (name) => [name, "有什麼效果？"],
-    label: "效果說明",
     fallbackNote: "效果文字為英文",
+    endLine: "每個增幅，用你的語言看",
+    prompt: "下一個想看哪個增幅？",
   },
   "zh-CN": {
     kicker: "乱斗强化符文",
-    hook: (name) => [name, "有什么效果？"],
-    label: "效果说明",
     fallbackNote: "效果文字为英文",
+    endLine: "每个强化符文，用你的语言看",
+    prompt: "下一个想看哪个强化符文？",
   },
   ja: {
     kicker: "メイヘム オーグメント",
-    hook: (name) => [name, "の効果は？"],
-    label: "効果",
     fallbackNote: "効果テキストは英語です",
+    endLine: "すべてのオーグメントを、あなたの言語で",
+    prompt: "次はどのオーグメントを見たい？",
   },
   ko: {
     kicker: "아수라장 증강",
-    hook: (name) => [name, "효과는?"],
-    label: "효과",
     fallbackNote: "효과 설명은 영어입니다",
+    endLine: "모든 증강을 내 언어로",
+    prompt: "다음에 보고 싶은 증강은?",
   },
 };
 
-/** Reading speed used to time the beats, in width units (CJK = 2) per second. */
-const READ_UNITS_PER_SECOND = 24;
-const READ_BASE_SECONDS = 0.9;
-const HOLD_AFTER_LAST_BEAT = 2.2;
-const HERO_SECONDS = 2.4;
-const MAX_TAG_CHIPS = 3;
+/** The game's own rarity colours (the ones the site's rings use). */
+const RARITY_COLORS: Record<Rarity, string> = {
+  silver: "#cbd5e1",
+  gold: "#ffd700",
+  prismatic: "#c896ff",
+};
 
-const readSeconds = (sentence: string) => READ_BASE_SECONDS + visualLength(sentence) / READ_UNITS_PER_SECOND;
+/** How fast the words light, in width units (CJK = 2) per second. The whole sentence is already on screen, dimmed, so a viewer can read ahead. */
+const READ_UNITS_PER_SECOND = 30;
+const MIN_READ_SECONDS = 1;
+const LINE_GAP_SECONDS = 0.25;
+const HOLD_AFTER_LAST_LINE = 1;
+const FIRST_LINE_AT = 0.5;
+const HERO_SECONDS = 1.5;
+const END_SECONDS = 2.5;
+const PIP_STEP_SECONDS = 0.5;
+const MAX_COUNTED_PER_LINE = 2;
+const MAX_TAG_CHIPS = 3;
+const MIN_PIPS = 2;
+const MAX_PIPS = 8;
+
+const round2 = (x: number) => Number(x.toFixed(2));
+/** The next half-second at or after `x`. */
+const onBeat = (x: number) => Math.ceil(x * 2 - 1e-6) / 2;
+
+const figures = (text: string) => [...text.matchAll(/\d+(?:\.\d+)?/g)].map((m) => Number(m[0]));
+
+/** Marks the figures that count up: ranges and two-digit plain numbers (never percentages), at most two per line; the headline falls back to its first number. */
+function markCounts(runs: StageRun[], headline: boolean): StageRun[] {
+  const isBig = (r: StageRun) => r.num && (/\d\s?[–-]\s?\d/.test(r.text) || (!r.text.includes("%") && Math.max(...figures(r.text)) >= 10));
+  const chosen = runs
+    .map((r, i) => ({ r, i }))
+    .filter(({ r }) => isBig(r))
+    .sort((a, b) => Math.max(...figures(b.r.text)) - Math.max(...figures(a.r.text)))
+    .slice(0, MAX_COUNTED_PER_LINE)
+    .map(({ i }) => i);
+  if (!chosen.length && headline) {
+    const first = runs.findIndex((r) => r.num);
+    if (first >= 0) chosen.push(first);
+  }
+  return runs.map((r, i) => (chosen.includes(i) ? { ...r, count: true } : r));
+}
+
+/** "... a stack, up to 4." -> 4 stacks. A bigger number after "up to" is a value, not a stack count. */
+function stackCount(sentences: string[]): { count: number; line: number } | null {
+  for (let line = 0; line < sentences.length; line++) {
+    if (!/\bstacks?\b/i.test(sentences[line])) continue;
+    const match = /\bup to (\d+)\b(?!\s?[–-]\s?\d)/i.exec(sentences[line]);
+    const count = match ? Number(match[1]) : 0;
+    if (count >= MIN_PIPS && count <= MAX_PIPS) return { count, line };
+  }
+  return null;
+}
 
 export function buildAugmentExplainerStoryboard(
   facts: ExplainerFacts,
@@ -77,6 +126,7 @@ export function buildAugmentExplainerStoryboard(
 ): Storyboard {
   const c = COPY[locale];
   const art = { kind: "aug" as const, id: facts.augmentId ?? facts.slug, url: facts.icon, alt: facts.name };
+  const color = RARITY_COLORS[facts.rarity];
 
   const chips: Chip[] = [{ text: labels.rarity[facts.rarity] ?? facts.rarity, tone: facts.rarity }];
   const typeLabel = facts.type ? labels.types[facts.type] : undefined;
@@ -87,16 +137,27 @@ export function buildAugmentExplainerStoryboard(
     if (text) chips.push({ text, tone: "neutral" });
   }
 
-  const hook = c.hook(facts.displayName);
-  const accent = hook.indexOf(facts.displayName);
+  const stacks = stackCount(facts.sentences);
+  let pips: { count: number; line: number; at: number } | undefined;
+  let cursor = FIRST_LINE_AT;
+  let lastEnd = 0;
+  const lines: StageLine[] = [];
+  for (const [index, sentence] of facts.sentences.entries()) {
+    const at = onBeat(cursor);
+    const read = round2(Math.max(MIN_READ_SECONDS, visualLength(sentence) / READ_UNITS_PER_SECOND));
+    let end = at + read;
+    if (stacks && stacks.line === index) {
+      pips = { count: stacks.count, line: index, at: at + PIP_STEP_SECONDS };
+      end = Math.max(end, pips.at + (stacks.count - 1) * PIP_STEP_SECONDS + 0.25);
+    }
+    lastEnd = end;
+    cursor = end + LINE_GAP_SECONDS;
+    lines.push({ runs: markCounts(splitRuns(sentence), index === 0), at, read, ...(index === 0 ? { headline: true } : {}) });
+  }
+  const stageDur = Math.max(4, onBeat(lastEnd + HOLD_AFTER_LAST_LINE));
 
-  let at = 0.5;
-  const beats = facts.sentences.map((sentence) => {
-    const beat = { runs: splitRuns(sentence), at: Number(at.toFixed(2)) };
-    at += readSeconds(sentence);
-    return beat;
-  });
-  const explainDur = Math.max(6, Number((at + HOLD_AFTER_LAST_BEAT).toFixed(1)));
+  const end = endSceneFor(locale);
+  if (end.type !== "end") throw new Error("the shared closing card is not an end scene");
 
   const scenes: Scene[] = [
     {
@@ -105,24 +166,36 @@ export function buildAugmentExplainerStoryboard(
       kicker: c.kicker,
       art,
       rarity: facts.rarity,
-      lines: hook,
-      accent,
+      lines: [facts.displayName],
+      accent: 0,
       chips: chips.slice(0, 1),
-      size: locale === "en" ? 72 : 56,
+      size: locale === "en" ? 104 : 84,
+      big: true,
+      color,
     },
     {
-      type: "explain",
-      dur: explainDur,
+      type: "stage",
+      dur: stageDur,
       kicker: c.kicker,
       art,
       rarity: facts.rarity,
       name: facts.displayName,
       chips,
-      label: c.label,
-      beats,
+      lines,
+      ...(pips ? { pips } : {}),
+      color,
       ...(facts.fallbackText ? { note: c.fallbackNote } : {}),
     },
-    endSceneFor(locale),
+    {
+      ...end,
+      dur: END_SECONDS,
+      line: c.endLine,
+      cta: "wasfun.lol/augments",
+      ctaSize: 36,
+      prompt: c.prompt,
+      loop: true,
+      color,
+    },
   ];
 
   return {

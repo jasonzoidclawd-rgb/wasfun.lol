@@ -165,9 +165,9 @@ nextjs-portal, [data-nextjs-toast], [data-nextjs-dev-tools-button] { display: no
 .legal { color: #8d86a0; line-height: 1.4; font: 500 12px/1.4 system-ui, sans-serif; }
 .progress { position: absolute; left: 0; top: 0; height: 5px; width: calc(var(--p, 0) * 100%); background: var(--subject, var(--accent)); }
 
-/* art: the site's chrome frames (globals.css .aug-icon and .ent). An augment is Riot's art in
-   black and white inside a rotating rarity ring with a sheen; a champion or item gets the
-   site's plain, ungraded edge, so a clip never hints at a tier. The ring and sheen run on --t,
+/* art: the site's chrome frames (globals.css .aug-icon and .ent). An augment sits in a rotating
+   rarity ring with a sheen, its art kept in colour; a champion or item gets the site's plain,
+   ungraded edge, so a clip never hints at a tier. The ring and sheen run on --t,
    so the spin is as deterministic as every other animation here. --b ring width, --r radius,
    --k glow scale. */
 .art { --b: 3px; --r: 9px; --k: 1.4; position: relative; display: block; flex: none; isolation: isolate; overflow: hidden;
@@ -285,6 +285,33 @@ nextjs-portal, [data-nextjs-toast], [data-nextjs-dev-tools-button] { display: no
 .cjk .gcell .gr { font-size: 16px; line-height: 1.34; font-weight: 500; }
 .prompt { display: flex; align-items: center; gap: 12px; margin-top: 30px; font: 700 24px/1.2 var(--body); color: #e6e1f0; }
 .prompt i { width: 6px; align-self: stretch; background: var(--subject, var(--accent)); display: block; }
+
+/* big hero (augment explainers): the art in colour at poster size, the name in the rarity colour */
+.hero-art.big { top: 116px; width: 260px; height: 260px; animation: settle .55s cubic-bezier(.2,.9,.25,1.05) both paused; animation-delay: calc((0 - var(--t)) * 1s); }
+.hero-art.big .art { --b: 10px; --r: 26px; --k: 7; }
+@keyframes settle { from { transform: scale(.88) rotate(-3deg); } to { transform: none; } }
+.hname { font-weight: 800; text-transform: uppercase; line-height: 1.16; letter-spacing: .005em; color: var(--subject); text-wrap: balance;
+  text-shadow: 0 0 38px color-mix(in oklab, var(--subject) 50%, transparent);
+  animation: bandpop .4s cubic-bezier(.2,.9,.25,1.05) both paused; animation-delay: calc((var(--d, 0) - var(--t)) * 1s); }
+.cjk .hname { line-height: 1.2; }
+/* stage: the quoted text is laid out whole and dimmed; each word lights when the clip reaches it */
+.stext { --wc: #ece9f3; font-family: var(--body); color: var(--wc); font-weight: 600; line-height: 1.26; font-size: 30px; }
+.cjk .stext { line-height: 1.42; font-weight: 500; }
+.sline { margin: 0 0 .55em; animation: dimline .4s ease-out both paused; animation-delay: calc((var(--d2, 9999) - var(--t)) * 1s); }
+@keyframes dimline { from { opacity: 1; } to { opacity: .62; } }
+.sline.head { --wc: #fff; font-size: 1.5em; font-weight: 800; line-height: 1.12; color: var(--wc); }
+.cjk .sline.head { line-height: 1.3; }
+/* a word flashes the rarity colour as it is reached, then settles: the colour travels along the sentence at reading pace */
+.w { opacity: .3; animation: wlit .5s ease-out both paused; animation-delay: calc((var(--d, 0) - var(--t)) * 1s); }
+@keyframes wlit { 0% { opacity: .3; color: var(--rc); } 28% { opacity: 1; color: var(--rc); } 100% { opacity: 1; color: var(--wc); } }
+.w.n { --wc: #fff; font-weight: 800; color: var(--wc); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.w.cn { display: inline-block; text-align: left; background: color-mix(in oklab, var(--rc) 32%, transparent); padding: 0 .16em; margin: 0 -.02em;
+  animation: wlit .5s ease-out both paused, numpop .5s cubic-bezier(.2,1.2,.3,1) both paused;
+  animation-delay: calc((var(--d, 0) - var(--t)) * 1s), calc((var(--d, 0) - var(--t)) * 1s); }
+@keyframes numpop { 0% { transform: scale(1); } 35% { transform: scale(1.2); } 100% { transform: scale(1); } }
+.pips.big { display: flex; gap: 8px; margin: .35em 0 .75em; }
+.pips.big i { width: 46px; height: 12px; background: #2a2636; animation: pipon .25s ease-out both paused; animation-delay: calc((var(--d, 0) - var(--t)) * 1s); }
+@keyframes pipon { from { background: #2a2636; transform: scaleY(1); } 50% { transform: scaleY(2.2); } to { background: var(--rc); transform: scaleY(1); } }
 .fadeout { animation: fadeout .5s ease-in both paused; animation-delay: calc((var(--out, 9999) - var(--t)) * 1s); }
 @keyframes fadeout { from { opacity: 1; } to { opacity: 0; } }
 `;
@@ -360,6 +387,49 @@ function chipsMarkup(chips) {
   return (chips ?? []).map((c) => `<span class="chip ${esc(c.tone ?? "neutral")}">${esc(c.text)}</span>`).join("");
 }
 
+// ---- stage: word-by-word reveal of quoted text
+const CJK_RE = /[\u2e80-\u9fff\uac00-\ud7af\uff00-\uffef]/;
+const unitsOf = (text) => [...text].reduce((n, ch) => n + (CJK_RE.test(ch) ? 2 : 1), 0);
+/** Words (and CJK characters) of one line, numbers whole; a range split by percent signs stays together. */
+function stagePieces(runs) {
+  const out = [];
+  for (let i = 0; i < runs.length; i++) {
+    const r = runs[i];
+    if (r.num) {
+      if (isDash(runs[i + 1]) && runs[i + 2]?.num) {
+        out.push({ text: r.text + runs[i + 1].text + runs[i + 2].text, num: true, count: Boolean(r.count || runs[i + 2].count) });
+        i += 2;
+      } else {
+        out.push({ text: r.text, num: true, count: Boolean(r.count) });
+      }
+    } else {
+      for (const tok of r.text.split(/(\s+)/)) {
+        if (!tok) continue;
+        if (/^\s+$/.test(tok)) out.push({ text: tok, space: true });
+        else if (CJK_RE.test(tok)) for (const ch of tok) out.push({ text: ch });
+        else out.push({ text: tok });
+      }
+    }
+  }
+  return out;
+}
+function stageLineMarkup(line, nextAt) {
+  const pieces = stagePieces(line.runs);
+  const total = pieces.reduce((n, p) => n + unitsOf(p.text), 0) || 1;
+  let seen = 0;
+  const words = pieces
+    .map((p) => {
+      const d = (line.at + line.read * (seen / total)).toFixed(2);
+      seen += unitsOf(p.text);
+      if (p.space) return esc(p.text);
+      const cls = `w${p.num ? " n" : ""}${p.count ? " cn" : ""}`;
+      const count = p.count ? ` data-count="${esc(p.text)}" data-at="${d}" data-dur="0.7"` : "";
+      return `<span class="${cls}" style="--d:${d}"${count}>${esc(p.text)}</span>`;
+    })
+    .join("");
+  return `<p class="sline${line.headline ? " head" : ""}" style="--d2:${nextAt}">${words}</p>`;
+}
+
 function cardScene(scene) {
   if (scene.type === "title") {
     const lines = scene.lines.map(
@@ -373,6 +443,48 @@ function cardScene(scene) {
         <div style="margin-top:22px">${lines.join("")}</div>
         ${scene.sub ? `<div class="sub rise" style="--d:.75;margin-top:26px;font-size:24px">${esc(scene.sub)}</div>` : ""}
       </div>`;
+  }
+  if (scene.type === "hero" && scene.big) {
+    const name = scene.lines
+      .map((line) => `<div class="hname" data-qa="text" data-fit="2" style="--d:.1;font-size:${scene.size ?? 104}px">${esc(line)}</div>`)
+      .join("");
+    return `
+      <div class="card subject"></div>
+      <div class="beam" style="--bx:66%;--ph:0"></div><div class="beam" style="--bx:22%;--ph:2.4;opacity:.3"></div>
+      <div class="wipe" style="--d:0"></div>
+      <div class="brand"><i></i>wasfun.lol</div>
+      <div class="hero-art big">${artMarkup(scene.art, scene.rarity, "glow")}</div>
+      <div class="body" style="top:402px;right:58px" data-qa="text">
+        <div class="kicker rise" style="--d:.08">${esc(scene.kicker)}</div>
+        <div style="margin-top:16px">${name}</div>
+        ${scene.chips?.length ? `<div class="chips rise" style="--d:.4;margin-top:22px">${chipsMarkup(scene.chips)}</div>` : ""}
+      </div>`;
+  }
+  if (scene.type === "stage") {
+    const lines = scene.lines.map((line, i) => {
+      const next = scene.lines[i + 1];
+      const row = stageLineMarkup(line, next ? next.at : 9999);
+      if (scene.pips && scene.pips.line === i) {
+        const pips = Array.from({ length: scene.pips.count }, (_, k) => `<i style="--d:${(scene.pips.at + k * 0.5).toFixed(2)}"></i>`).join("");
+        return `${row}<div class="pips big">${pips}</div>`;
+      }
+      return row;
+    });
+    return `
+      <div class="card subject"></div>
+      <div class="beam" style="--bx:80%;--ph:1.3;opacity:.3"></div>
+      <div class="brand"><i></i>wasfun.lol</div>
+      <div class="xcol" style="--rc:${scene.color}">
+        <div class="xhead rise" style="--d:0">
+          ${artMarkup(scene.art, scene.rarity)}
+          <div style="min-width:0"><div class="kicker" style="margin-bottom:10px;font-size:18px">${esc(scene.kicker)}</div>
+            <div class="nm" data-qa="text" data-fit="2">${esc(scene.name)}</div></div>
+        </div>
+        <div class="chips rise" style="--d:.15" data-qa="text">${chipsMarkup(scene.chips)}</div>
+        <div class="stext" data-qa="text" data-fit-box="1" data-fit-start="30">${lines.join("")}</div>
+        ${scene.note ? `<div class="xnote rise" style="--d:.4">${esc(scene.note)}</div>` : ""}
+      </div>
+      <div class="flash"></div>`;
   }
   if (scene.type === "hero") {
     const lines = scene.lines
@@ -625,6 +737,21 @@ async function mountOverlay(scene, siteHide, siteCss = "") {
       }
       ov.innerHTML = html;
       document.body.appendChild(ov);
+      // Counting figures: each shows its full text until its word lights, then counts up from zero.
+      const counters = [...ov.querySelectorAll("[data-count]")].map((el) => ({ el, full: el.dataset.count, at: Number(el.dataset.at), dur: Number(el.dataset.dur) }));
+      window.__tick = (t) => {
+        ov.style.setProperty("--t", String(t));
+        for (const c of counters) {
+          if (t < c.at) { c.el.textContent = c.full; continue; }
+          const p = Math.min(1, (t - c.at) / c.dur);
+          const e = 1 - Math.pow(1 - p, 3);
+          c.el.textContent = p >= 1 ? c.full : c.full.replace(/\d+(?:\.\d+)?/g, (m) => {
+            const decimals = (m.split(".")[1] || "").length;
+            const v = Number(m) * e;
+            return decimals ? v.toFixed(decimals) : String(Math.round(v));
+          });
+        }
+      };
       // The phone bottom nav and any other fixed bottom bar would sit under the caption.
       for (const el of document.querySelectorAll("body *")) {
         if (ov.contains(el) || el === ov) continue;
@@ -669,7 +796,7 @@ async function mountOverlay(scene, siteHide, siteCss = "") {
       const note = document.querySelector("#__ov .xnote");
       const limit = 960 - 214 - (note ? 40 : 0) - box.getBoundingClientRect().top;
       // Start large so a short quote fills the frame; long ones shrink until they fit.
-      let size = 40;
+      let size = Number(box.dataset.fitStart) || 40;
       box.style.fontSize = `${size}px`;
       let guard = 0;
       while (box.getBoundingClientRect().height > limit && size > 20 && guard++ < 20) {
@@ -677,6 +804,8 @@ async function mountOverlay(scene, siteHide, siteCss = "") {
         box.style.fontSize = `${size}px`;
       }
     }
+    // A counting figure keeps its final width, so the line does not reflow while it counts.
+    for (const el of document.querySelectorAll("#__ov [data-count]")) el.style.minWidth = `${el.getBoundingClientRect().width}px`;
   });
   await page.waitForTimeout(fontLink ? 800 : 100);
 }
@@ -737,7 +866,7 @@ for (const scene of scenes) {
     await page.evaluate(
       ({ t, p, y, site, hideBroken }) => {
         const ov = document.getElementById("__ov");
-        ov.style.setProperty("--t", String(t));
+        window.__tick(t);
         ov.style.setProperty("--p", String(p));
         if (site) {
           window.scrollTo(0, y);
@@ -753,7 +882,7 @@ for (const scene of scenes) {
 
   // Final state of the scene: every animation done, for the audit and the still.
   const finalT = scene.loop ? scene.dur - 0.51 : scene.dur + 5; // a looping card fades out in its last half second
-  await page.evaluate((t) => document.getElementById("__ov").style.setProperty("--t", String(t)), finalT);
+  await page.evaluate((t) => window.__tick(t), finalT);
   audits.push(await auditScene(sceneIndex, scene));
   if (stillsDir) await page.screenshot({ path: path.join(stillsDir, `scene-${String(sceneIndex).padStart(2, "0")}-${scene.type}.png`) });
   elapsedScenes += scene.dur;

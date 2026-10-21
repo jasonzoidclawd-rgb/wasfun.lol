@@ -49,6 +49,9 @@ export function authoredStrings(sb: Storyboard): Authored[] {
       case "explain":
         add(scene.kicker, scene.label, scene.note, ...scene.chips.map((c) => c.text));
         break;
+      case "stage":
+        add(scene.kicker, scene.note, ...scene.chips.map((c) => c.text));
+        break;
       case "diff":
         add(scene.kicker, scene.beforeLabel, scene.afterLabel, scene.note, ...scene.chips.map((c) => c.text));
         break;
@@ -110,7 +113,7 @@ export function lintCopy(sb: Storyboard): Finding[] {
 
 /** Re-reads each quoted claim's source and fails when the data no longer says exactly that. */
 export function verifyFacts(sb: Storyboard, read: (file: string) => unknown): Finding[] {
-  const quotes = sb.scenes.some((scene) => scene.type === "explain" || scene.type === "diff" || scene.type === "band" || scene.type === "bands");
+  const quotes = sb.scenes.some((scene) => scene.type === "explain" || scene.type === "stage" || scene.type === "diff" || scene.type === "band" || scene.type === "bands");
   if (!sb.facts?.length) {
     return quotes
       ? [{ severity: "error", check: "facts", message: "storyboard quotes game text but has no source facts: nothing on screen can be traced to data" }]
