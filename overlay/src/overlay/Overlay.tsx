@@ -158,7 +158,7 @@ export default function Overlay() {
               tier={tier}
               rate={rate}
               reroll={reroll?.best === index ? reroll : null}
-              pick={pick}
+              pick={pick?.stats ?? null}
               position={position}
             />
           );

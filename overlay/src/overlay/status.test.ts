@@ -102,7 +102,7 @@ describe("diagnosticLines", () => {
     live: { champion: "Garen", level: 7, is_dead: false, game_time: 600, game_mode: "KIWI" },
     championSlug: "garen",
     pickOpen: true,
-    pick: 2,
+    pick: { screen: 2, stats: 2 },
     latency: { badgesMs: 320, captureMs: 6, ocrMs: 180 },
     rates: {
       status: "ready",

@@ -1,14 +1,14 @@
 import { useState } from "react";
-import { NO_PICKS, pickNumber, trackPicks, type PickCount } from "./pickCount";
+import { NO_PICKS, pickNumber, trackPicks, type PickCount, type PickOnScreen } from "./pickCount";
 import type { LivePlayerData } from "./types";
 
-/** The augment pick on screen this game (1 to 4), or null between games. */
+/** The augment screen on display this game and the pick its win rates are for, or null between games. */
 export function usePickNumber(
   game: string | null,
   pickOpen: boolean,
   hasCards: boolean,
   live: LivePlayerData | null,
-): number | null {
+): PickOnScreen | null {
   const [state, setState] = useState<{ key: string; count: PickCount }>({ key: "", count: NO_PICKS });
   const level = live?.level ?? null;
   // Counted once per change of game or pick screen, during render (React's

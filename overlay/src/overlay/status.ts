@@ -3,6 +3,7 @@
 import type { ChampionTiers } from "../model/presentation";
 import { poolIsCurrent } from "../model/reroll";
 import type { PickLatency } from "./offer";
+import type { PickOnScreen } from "./pickCount";
 import type { RatesState } from "./useChampionRates";
 import {
   isMayhemInProgress,
@@ -73,14 +74,19 @@ export function statusLine(input: StatusInput): string {
     : "League is open · waiting for an ARAM: Mayhem game";
 }
 
+function pickNote(pick: PickOnScreen): string {
+  if (pick.stats === null) return " (extra, all-picks WR)";
+  return pick.stats === pick.screen ? "" : ` (WR for pick ${pick.stats})`;
+}
+
 export interface DiagnosticsInput extends StatusInput {
   /** Overlay window size in CSS pixels and the display's pixel ratio. */
   viewport: { width: number; height: number; pixelRatio: number };
   live: LivePlayerData | null;
   championSlug: string | null;
   pickOpen: boolean;
-  /** Which augment pick of the game this is, 1 to 4, as counted; null between games. */
-  pick: number | null;
+  /** Which augment screen of the game this is and the pick its win rates are for; null between games. */
+  pick: PickOnScreen | null;
   /** The bundled tiers, which the grades come from until the site's arrive. */
   grades: ChampionTiers | null;
   /** The champion's win and pick rates, fetched from wasfun.lol. */
@@ -153,7 +159,9 @@ export function diagnosticLines(input: DiagnosticsInput): string[] {
       input.championSlug ? ` (${input.championSlug})` : ""
     }`,
     `pick screen: ${input.pickOpen ? "up" : "not up"}, scanning ${yesNo(input.scanning)}${
-      input.pick === null ? "" : `, augment pick ${input.pick}`
+      input.pick === null
+        ? ""
+        : `, augment pick ${input.pick.screen}${pickNote(input.pick)}`
     }`,
     `grades: ${gradeSource(input.grades, input.championSlug, input.rates)}`,
     `rates: ${rateSource(input.rates)}`,
