@@ -66,6 +66,9 @@ describe("poolIsCurrent", () => {
     live: [],
     pool: withPool ? { a: 1 } : null,
     gamePatch,
+    championWr: null,
+    baselines: {},
+    builds: null,
   });
 
   it("holds only when the data is for the patch being played", () => {
@@ -104,7 +107,38 @@ describe("parseChampionRates", () => {
       live: [],
       pool: null,
       gamePatch: null,
+      championWr: null,
+      baselines: {},
+      builds: null,
     });
+  });
+
+  it("reads the champion's own average, confidence classes and new augments", () => {
+    const rates = parseChampionRates(
+      {
+        ...body,
+        championWr: 52.3,
+        baselines: { all: 54.3, "1": 58.5, "5": 40, bad: "x" },
+        augments: {
+          "tank-engine": {
+            wr: 55.4,
+            pr: 12.1,
+            rarity: "gold",
+            picks: { "1": 58.5, "4": 52 },
+            conf: "solid",
+            pickConf: { "1": "solid", "4": "thin", "2": "maybe" },
+          },
+          deft: { wr: 47.1, pr: null, rarity: "silver", conf: "huge" },
+        },
+        live: [{ slug: "get-jinxed", rarity: "gold", names: ["Get Jinxed"], newThisPatch: true }],
+      },
+      "garen",
+    );
+    expect(rates?.championWr).toBe(52.3);
+    expect(rates?.baselines).toEqual({ all: 54.3, "1": 58.5 });
+    expect(rates?.augments["tank-engine"]).toMatchObject({ conf: "solid", pickConf: { "1": "solid", "4": "thin" } });
+    expect(rates?.augments.deft.conf).toBeUndefined();
+    expect(rates?.live).toEqual([{ slug: "get-jinxed", rarity: "gold", names: ["Get Jinxed"], newThisPatch: true }]);
   });
 
   it("reads the tiers and live augment names when the site sends them", () => {

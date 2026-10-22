@@ -1,6 +1,8 @@
 use image::GenericImageView;
 use serde::{Deserialize, Serialize};
 
+#[cfg(feature = "aramhex-test")]
+mod aramhex;
 pub mod calibration;
 mod collector;
 pub mod detection;
@@ -24,6 +26,9 @@ pub struct LivePlayerData {
     pub is_dead: bool,
     pub game_time: f64,
     pub game_mode: String,
+    /// Item ids the local player holds (their own row of the Live Client API).
+    pub items: Vec<u32>,
+    pub current_gold: f64,
 }
 
 // ─── Tauri Commands ─────────────────────────────────────────────────────────
@@ -101,6 +106,10 @@ async fn get_live_player_data() -> Option<LivePlayerData> {
         .to_string();
 
     let level = active.get("level").and_then(|v| v.as_u64()).unwrap_or(1) as u32;
+    let current_gold = active
+        .get("currentGold")
+        .and_then(|v| v.as_f64())
+        .unwrap_or(0.0);
 
     // Get player list to find champion
     let players: Vec<serde_json::Value> = client
@@ -136,6 +145,7 @@ async fn get_live_player_data() -> Option<LivePlayerData> {
                 .to_string()
         });
     let is_dead = me.get("isDead").and_then(|v| v.as_bool()).unwrap_or(false);
+    let items = held_items(me);
 
     // Get game data for time and mode
     let game_data: serde_json::Value = client
@@ -164,7 +174,24 @@ async fn get_live_player_data() -> Option<LivePlayerData> {
         is_dead,
         game_time,
         game_mode,
+        items,
+        current_gold,
     })
+}
+
+/// The item ids in a Live Client API `playerlist` entry (`items[].itemID`).
+fn held_items(player: &serde_json::Value) -> Vec<u32> {
+    player
+        .get("items")
+        .and_then(|v| v.as_array())
+        .map(|items| {
+            items
+                .iter()
+                .filter_map(|item| item.get("itemID").and_then(|id| id.as_u64()))
+                .filter_map(|id| u32::try_from(id).ok())
+                .collect()
+        })
+        .unwrap_or_default()
 }
 
 // ─── OCR Types ──────────────────────────────────────────────────────────────
@@ -415,8 +442,13 @@ fn set_ocr_words(names: Vec<String>) {
 /// The champion's augment win and pick rates from wasfun.lol, fetched once a
 /// game so the installer carries no statistics. The body is passed through for
 /// the frontend to check; any failure leaves the badges with their tier only.
+/// A local test build (`--features aramhex-test`, never released) swaps in
+/// aramhex's numbers from the app's data folder (aramhex.rs).
 #[tauri::command]
-async fn fetch_champion_rates(champion: String) -> Result<serde_json::Value, String> {
+async fn fetch_champion_rates(
+    app: tauri::AppHandle,
+    champion: String,
+) -> Result<serde_json::Value, String> {
     if champion.is_empty()
         || champion.len() > 40
         || !champion
@@ -442,10 +474,21 @@ async fn fetch_champion_rates(champion: String) -> Result<serde_json::Value, Str
     if !status.is_success() {
         return Err(format!("Rates request failed: HTTP {}", status.as_u16()));
     }
-    response
+    let body: serde_json::Value = response
         .json()
         .await
-        .map_err(|e| format!("Rates response unreadable: {}", e))
+        .map_err(|e| format!("Rates response unreadable: {}", e))?;
+    #[cfg(feature = "aramhex-test")]
+    let body = {
+        use tauri::Manager;
+        match app.path().app_data_dir() {
+            Ok(dir) => aramhex::overlay(body, &dir.join("aramhex-rates.json"), &champion),
+            Err(_) => body,
+        }
+    };
+    #[cfg(not(feature = "aramhex-test"))]
+    let _ = &app;
+    Ok(body)
 }
 
 // ─── API Probe (check if augment data available via Live Client) ────────────

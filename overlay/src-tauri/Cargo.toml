@@ -32,6 +32,10 @@ rand = "0.8"
 sha2 = "0.10"
 ed25519-dalek = { version = "2", features = ["pkcs8", "pem"] }
 
+[features]
+# Local test only, never in a release: aramhex's CC BY-NC numbers (src/aramhex.rs).
+aramhex-test = []
+
 [target.'cfg(target_os = "macos")'.dependencies]
 objc2 = "0.6"
 objc2-foundation = { version = "0.3", default-features = false, features = ["std", "objc2-core-foundation", "NSArray", "NSData", "NSDictionary", "NSEnumerator", "NSError", "NSGeometry", "NSString", "NSValue"] }

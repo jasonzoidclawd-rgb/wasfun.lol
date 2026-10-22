@@ -39,6 +39,9 @@ export interface LivePlayerData {
   is_dead: boolean;
   game_time: number;
   game_mode: string;
+  /** Item ids the player holds; absent from builds older than the build strip. */
+  items?: number[];
+  current_gold?: number;
 }
 
 /** One card-name crop read by OCR; `region_index` is the card slot, 0 to 2. */
