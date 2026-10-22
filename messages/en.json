@@ -1303,6 +1303,7 @@
     "thisGameNext": "Next: level {level}",
     "thisGameEmpty": "Tap “Took this” under the card you take. The cards clear for the next screen.",
     "level": "Lv {level}",
+    "extraScreen": "Extra",
     "thisGameLine": "win {win}% across all champions · {offered} cards offered",
     "undoLast": "Undo last",
     "newGame": "New game",
@@ -1443,7 +1444,8 @@
     "savedEmpty": "Games you log on the Pick screen with This game appear here. They are kept in this browser only.",
     "savedGame": "{champion} · patch {patch}",
     "currentGame": "{champion} · this game",
-    "savedPick": "Level {level}: {augment}"
+    "savedPick": "Level {level}: {augment}",
+    "savedExtraPick": "Extra pick: {augment}"
   },
   "tools": {
     "metaTitle": "Tools",

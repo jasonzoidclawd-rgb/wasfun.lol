@@ -1303,6 +1303,7 @@
     "thisGameNext": "Tiếp theo: cấp {level}",
     "thisGameEmpty": "Chạm “Đã lấy” dưới thẻ bạn chọn. Các thẻ sẽ được xóa cho màn hình tiếp theo.",
     "level": "Cấp {level}",
+    "extraScreen": "Thêm",
     "thisGameLine": "thắng {win}% trên mọi tướng · {offered} thẻ được đưa ra",
     "undoLast": "Hoàn tác lượt cuối",
     "newGame": "Trận mới",
@@ -1443,7 +1444,8 @@
     "savedEmpty": "Các trận bạn ghi lại bằng Trận này trên màn hình Chọn sẽ hiện ở đây. Chúng chỉ được lưu trên trình duyệt này.",
     "savedGame": "{champion} · bản {patch}",
     "currentGame": "{champion} · trận này",
-    "savedPick": "Cấp {level}: {augment}"
+    "savedPick": "Cấp {level}: {augment}",
+    "savedExtraPick": "Lượt chọn thêm: {augment}"
   },
   "tools": {
     "metaTitle": "Công cụ",

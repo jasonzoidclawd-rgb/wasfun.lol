@@ -15,6 +15,7 @@ from aramgg_adapter_contract import (
     BatchValidationError,
     ContractError,
     NormalizedAramggBatch,
+    NormalizedAugmentStage,
     NormalizedChampion,
     NormalizedChampionAugment,
     NormalizedGlobalAugment,
@@ -126,6 +127,15 @@ class BatchValidation(unittest.TestCase):
 
     def test_valid_batch_passes(self):
         self.ok(batch())
+
+    def test_a_sixth_augment_pick_is_a_real_stage(self):
+        # K/DA photocard rewards add up to two extra picks: a player has seen six screens in one
+        # game, so one stage-6 row must not fail the whole batch
+        stages = tuple(NormalizedAugmentStage(s, 55.0, 10.0, 100) for s in range(1, 7))
+        self.ok(batch((aug(stages=stages, available_stages=tuple(range(1, 7))),)))
+        for bad in ({"stages": (NormalizedAugmentStage(7, 55.0, 10.0, 100),)}, {"available_stages": (1, 7)}):
+            with self.assertRaises(BatchValidationError):
+                validate_normalized_batch(batch((aug(**bad),)), confirmed_contract(), now=NOW)
 
     def test_case7_unconverted_fractions_rejected(self):
         def glob(wr, pr):

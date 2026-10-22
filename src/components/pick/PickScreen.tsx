@@ -274,11 +274,13 @@ export function PickScreen({
         <p className="text-sm text-[var(--color-text-secondary)]">{t("thisGameEmpty")}</p>
       ) : (
         <ol className="space-y-2">
-          {shown.screens.map((screen) => {
+          {shown.screens.map((screen, i) => {
             const c = cards.get(screen.taken);
             return (
-              <li key={screen.level} className="flex items-center gap-3">
-                <span className="w-10 shrink-0 text-xs text-[var(--color-text-muted)]">{t("level", { level: screen.level })}</span>
+              <li key={i} className="flex items-center gap-3">
+                <span className="w-10 shrink-0 text-xs text-[var(--color-text-muted)]">
+                  {screen.level === null ? t("extraScreen") : t("level", { level: screen.level })}
+                </span>
                 <Icon src={c?.icon ?? null} rarity={screen.rarity} size={28} />
                 <div className="min-w-0 flex-1">
                   <div className="text-sm font-semibold">{c?.name ?? screen.taken}</div>

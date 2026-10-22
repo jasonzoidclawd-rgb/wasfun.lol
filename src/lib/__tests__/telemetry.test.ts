@@ -109,10 +109,26 @@ describe("parseBatch (server-side allowlist re-validation)", () => {
     if (result.ok) {
       expect(result.matches[0].contributorRounds!.map((r) => r.round)).toEqual([1, 2, 3, 4, 5]);
     }
-    const sixth = validMatch({
-      contributorRounds: [{ round: 6, offeredAugmentSlugs: ["a", "b", "c"], ocrConfidence: 0.9 }],
+    const seventh = validMatch({
+      contributorRounds: [{ round: 7, offeredAugmentSlugs: ["a", "b", "c"], ocrConfidence: 0.9 }],
     });
-    expect(parseBatch([sixth]).ok).toBe(false);
+    expect(parseBatch([seventh]).ok).toBe(false);
+  });
+
+  test("accepts a sixth contributor round (a second photocard reward screen)", () => {
+    const withSixth = validMatch({
+      contributorRounds: [1, 2, 3, 4, 5, 6].map((round) => ({
+        round,
+        offeredAugmentSlugs: ["a", "b", "c"],
+        selectedAugmentSlug: "a",
+        ocrConfidence: 0.9,
+      })),
+    });
+    const result = parseBatch([withSixth]);
+    expect(result.ok).toBe(true);
+    if (result.ok) {
+      expect(result.matches[0].contributorRounds!.map((r) => r.round)).toEqual([1, 2, 3, 4, 5, 6]);
+    }
   });
 
   test("rejects empty and oversized batches", () => {

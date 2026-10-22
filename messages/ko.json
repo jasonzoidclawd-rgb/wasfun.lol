@@ -1303,6 +1303,7 @@
     "thisGameNext": "다음: {level}레벨",
     "thisGameEmpty": "고른 카드 아래의 “이걸 골랐어요”를 누르세요. 다음 화면을 위해 카드가 비워집니다.",
     "level": "{level}레벨",
+    "extraScreen": "추가",
     "thisGameLine": "전체 챔피언 승률 {win}% · 제시된 카드 {offered}장",
     "undoLast": "마지막 취소",
     "newGame": "새 게임",
@@ -1443,7 +1444,8 @@
     "savedEmpty": "Pick 화면의 “이번 게임”으로 기록한 게임이 여기에 표시됩니다. 이 브라우저에만 저장됩니다.",
     "savedGame": "{champion} · {patch} 패치",
     "currentGame": "{champion} · 이번 게임",
-    "savedPick": "{level}레벨: {augment}"
+    "savedPick": "{level}레벨: {augment}",
+    "savedExtraPick": "추가 선택: {augment}"
   },
   "tools": {
     "metaTitle": "도구",

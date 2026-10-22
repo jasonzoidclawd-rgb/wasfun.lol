@@ -1303,6 +1303,7 @@
     "thisGameNext": "下一次：{level} 級",
     "thisGameEmpty": "在你選的卡片下點「選了這張」。卡片會清空，準備下一個畫面。",
     "level": "{level} 級",
+    "extraScreen": "額外",
     "thisGameLine": "全英雄勝率 {win}% · 出現過 {offered} 張卡",
     "undoLast": "復原上一筆",
     "newGame": "新的一局",
@@ -1443,7 +1444,8 @@
     "savedEmpty": "在 Pick 畫面用「本場」記錄的對局會出現在這裡，只保存在這個瀏覽器。",
     "savedGame": "{champion} · {patch} 版本",
     "currentGame": "{champion} · 本場",
-    "savedPick": "{level} 級：{augment}"
+    "savedPick": "{level} 級：{augment}",
+    "savedExtraPick": "額外選擇：{augment}"
   },
   "tools": {
     "metaTitle": "工具",

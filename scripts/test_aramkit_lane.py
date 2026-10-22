@@ -414,20 +414,25 @@ class Normalize(unittest.TestCase):
         self.assertEqual(report["headlinerUpgradesExcluded"], ["3170"])
         validate_normalized_batch(batch, ARAMKIT_CONTRACT, now=NOW)
 
-    def test_kda_fifth_pick_stays_its_own_stage_and_later_picks_are_dropped(self):
-        # 26.21 K/DA: an extra pick when the photocard set completes. A "5" stays stage 5, never
-        # folded into 1-4; a label past 5 is reported and dropped, not a failed refresh.
+    def test_kda_extra_picks_stay_their_own_stages_and_later_picks_are_dropped(self):
+        # 26.21 K/DA: an extra pick for each photocard reward, up to six picks a game. A "5" or "6"
+        # stays its own stage, never folded into 1-4; a label past 6 is reported and dropped, and a
+        # pick past 6 in availableStages is dropped, not a failed refresh.
         def add_stages(glob, index, details):
             for doc in (d["all"] for d in details.values()):
                 first = doc["augments"]["all"][0]
+                first["availableStages"] = [1, 2, 3, 4, 5, 6, 7]
                 doc["augments"]["stages"]["5"] = [{"id": first["id"], "sampleCount": 50, "pickRate": 0.1,
                                                    "winRate": 0.55}]
-                doc["augments"]["stages"]["6"] = [{"id": first["id"], "sampleCount": 5, "pickRate": 0.1,
+                doc["augments"]["stages"]["6"] = [{"id": first["id"], "sampleCount": 20, "pickRate": 0.1,
+                                                   "winRate": 0.5}]
+                doc["augments"]["stages"]["7"] = [{"id": first["id"], "sampleCount": 5, "pickRate": 0.1,
                                                    "winRate": 0.5}]
         batch, report = self.batch(add_stages)
         row = batch.champions[0].augments[0]
-        self.assertEqual([s.stage for s in row.stages], [1, 2, 3, 4, 5])
-        self.assertEqual(row.stages[-1].games, 50)
+        self.assertEqual([s.stage for s in row.stages], [1, 2, 3, 4, 5, 6])
+        self.assertEqual([s.games for s in row.stages[-2:]], [50, 20])
+        self.assertEqual(row.available_stages, (1, 2, 3, 4, 5, 6))
         self.assertEqual(len(report["stagesBeyondLastPick"]), len(batch.champions))
         validate_normalized_batch(batch, ARAMKIT_CONTRACT, now=NOW)
 

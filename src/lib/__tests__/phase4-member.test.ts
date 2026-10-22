@@ -52,11 +52,19 @@ describe("This game: the log", () => {
     for (const t of ["d", "g", "j"]) g = logScreen(g, { rarity: "gold", onScreen: [t, `${t}1`, `${t}2`], rerolledAway: [], taken: t });
     expect(g.screens.map((s) => s.level)).toEqual([3, 7, 11, 15]);
     expect(nextLevel(g)).toBeNull();
-    // a fifth screen is refused
-    expect(logScreen(g, { rarity: "gold", onScreen: ["x", "y", "w"], rerolledAway: [], taken: "x" })).toBe(g);
     expect(heldIds(g)).toEqual(["a", "d", "g", "j"]);
     expect(seenIds(g)).toContain("z");
     expect(undoLast(g).screens).toHaveLength(3);
+  });
+
+  test("photocard rewards add up to two extra screens at no level; a seventh is refused", () => {
+    let g: ThisGame = newGame("yasuo");
+    for (const t of ["a", "d", "g", "j", "m", "p"]) g = logScreen(g, { rarity: "gold", onScreen: [t, `${t}1`, `${t}2`], rerolledAway: [], taken: t });
+    expect(g.screens.map((s) => s.level)).toEqual([3, 7, 11, 15, null, null]);
+    expect(heldIds(g)).toEqual(["a", "d", "g", "j", "m", "p"]);
+    expect(nextLevel(g)).toBeNull();
+    expect(logScreen(g, { rarity: "gold", onScreen: ["x", "y", "w"], rerolledAway: [], taken: "x" })).toBe(g);
+    expect(undoLast(g).screens).toHaveLength(5);
   });
 
   test("only a live game's log applies: same champion and patch, a screen to come, not idle", () => {
@@ -68,8 +76,11 @@ describe("This game: the log", () => {
     expect(isLive(g, "yasuo", "26.19", t0 + GAME_IDLE_MS)).toBe(false);
     // a game stored before this rule (no patch or time) is never applied
     expect(isLive({ champion: "yasuo", screens: [] }, "yasuo", "26.19", t0)).toBe(false);
+    // all four level screens logged: still live, a K/DA extra screen may come; six is done
     let done = g;
     for (const t of ["d", "e", "f"]) done = logScreen(done, { rarity: "gold", onScreen: [t, `${t}1`, `${t}2`], rerolledAway: [], taken: t }, t0);
+    expect(isLive(done, "yasuo", "26.19", t0)).toBe(true);
+    for (const t of ["m", "p"]) done = logScreen(done, { rarity: "gold", onScreen: [t, `${t}1`, `${t}2`], rerolledAway: [], taken: t }, t0);
     expect(isLive(done, "yasuo", "26.19", t0)).toBe(false);
   });
 

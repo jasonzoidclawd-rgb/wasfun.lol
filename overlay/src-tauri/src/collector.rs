@@ -531,10 +531,7 @@ pub async fn record_contributor_round(
     if !state.consented_and_resumed() {
         return Err("collector consent is required and collection must be resumed".to_string());
     }
-    // Rounds 1-4 plus the 26.21 K/DA Headliner extra augment.
-    if !(1..=5).contains(&round) {
-        return Err("round must be between 1 and 5".to_string());
-    }
+    validate_contributor_round(round)?;
     let offered = normalize_offers(offered_augment_slugs)?;
     let mut runtime = state.runtime.lock().await;
     runtime.captured_rounds.insert(
@@ -547,6 +544,15 @@ pub async fn record_contributor_round(
             captured_at_epoch_ms: chrono::Utc::now().timestamp_millis(),
         },
     );
+    Ok(())
+}
+
+/// Rounds 1-4 open at levels 3/7/11/15; rounds 5 and 6 are the 26.21 K/DA
+/// Headliner's photocard extra augments (a player has seen six in one game).
+fn validate_contributor_round(round: u8) -> Result<(), String> {
+    if !(1..=6).contains(&round) {
+        return Err("round must be between 1 and 6".to_string());
+    }
     Ok(())
 }
 
@@ -769,6 +775,15 @@ mod tests {
         for phase in ["None", "Lobby", "Matchmaking", "ReadyCheck", "EndOfGame"] {
             assert_eq!(GameflowPhase::from_lcu(phase), GameflowPhase::None);
         }
+    }
+
+    #[test]
+    fn contributor_rounds_run_one_to_six() {
+        for round in 1..=6 {
+            assert!(validate_contributor_round(round).is_ok());
+        }
+        assert!(validate_contributor_round(0).is_err());
+        assert!(validate_contributor_round(7).is_err());
     }
 
     #[test]

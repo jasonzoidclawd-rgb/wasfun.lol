@@ -1303,6 +1303,7 @@
     "thisGameNext": "Sonraki: seviye {level}",
     "thisGameEmpty": "Aldığın kartın altındaki “Bunu aldım”a dokun. Kartlar bir sonraki ekran için temizlenir.",
     "level": "Sv {level}",
+    "extraScreen": "Ekstra",
     "thisGameLine": "tüm şampiyonlarda kazanma %{win} · {offered} kart sunuldu",
     "undoLast": "Sonuncuyu geri al",
     "newGame": "Yeni oyun",
@@ -1443,7 +1444,8 @@
     "savedEmpty": "Seçim ekranında Bu oyun ile kaydettiğin oyunlar burada görünür. Yalnızca bu tarayıcıda saklanır.",
     "savedGame": "{champion} · yama {patch}",
     "currentGame": "{champion} · bu oyun",
-    "savedPick": "Seviye {level}: {augment}"
+    "savedPick": "Seviye {level}: {augment}",
+    "savedExtraPick": "Ekstra seçim: {augment}"
   },
   "tools": {
     "metaTitle": "Araçlar",
