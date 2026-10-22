@@ -3,7 +3,7 @@
   "branch": "pbe",
   "lane": "preview",
   "source_patch_label": "pbe-cycle-16.22.8306571+branch.main.content.beta",
-  "observed_at": "2026-10-22T13:10:27.288939Z",
+  "observed_at": "2026-10-22T15:02:14.638984Z",
   "status": "fresh",
   "events": [
     {
@@ -1247,7 +1247,7 @@
         "target_branch": "pbe",
         "target_version": "16.22.8306571+branch.main.content.beta"
       },
-      "detected_at": "2026-10-22T13:10:27.288939Z",
+      "detected_at": "2026-10-22T15:02:14.638984Z",
       "entity_type": "augment",
       "fields_changed": [],
       "is_hotfix": false,
@@ -1262,7 +1262,7 @@
       "first_seen_cycle": "pbe-cycle-16.22.8301522+branch.main.content.beta",
       "observed_cycles": 2,
       "last_seen_cycle": "pbe-cycle-16.22.8306571+branch.main.content.beta",
-      "last_seen_at": "2026-10-22T13:10:27.288939Z"
+      "last_seen_at": "2026-10-22T15:02:14.638984Z"
     },
     {
       "after": {
@@ -1351,7 +1351,7 @@
         "target_branch": "pbe",
         "target_version": "16.22.8306571+branch.main.content.beta"
       },
-      "detected_at": "2026-10-22T13:10:27.288939Z",
+      "detected_at": "2026-10-22T15:02:14.638984Z",
       "entity_type": "augment",
       "fields_changed": [],
       "is_hotfix": false,
@@ -1366,7 +1366,7 @@
       "first_seen_cycle": "pbe-cycle-16.22.8301522+branch.main.content.beta",
       "observed_cycles": 2,
       "last_seen_cycle": "pbe-cycle-16.22.8306571+branch.main.content.beta",
-      "last_seen_at": "2026-10-22T13:10:27.288939Z"
+      "last_seen_at": "2026-10-22T15:02:14.638984Z"
     },
     {
       "after": {
@@ -2774,7 +2774,7 @@
         "target_branch": "pbe",
         "target_version": "16.22.8306571+branch.main.content.beta"
       },
-      "detected_at": "2026-10-22T13:10:27.288939Z",
+      "detected_at": "2026-10-22T15:02:14.638984Z",
       "entity_type": "champion",
       "fields_changed": [
         "abilities.E.cost_coefficients",
@@ -2802,7 +2802,7 @@
       "first_seen_cycle": "pbe-cycle-16.22.8301522+branch.main.content.beta",
       "observed_cycles": 2,
       "last_seen_cycle": "pbe-cycle-16.22.8306571+branch.main.content.beta",
-      "last_seen_at": "2026-10-22T13:10:27.288939Z"
+      "last_seen_at": "2026-10-22T15:02:14.638984Z"
     },
     {
       "after": {
