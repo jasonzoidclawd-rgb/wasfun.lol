@@ -524,7 +524,13 @@
     "colRateShort": "出裝",
     "noBuildRate": "未出現在熱門出裝紀錄中",
     "standardCost": "一般模式價格 {cost}",
-    "rateWithin": "在{cls}中排名"
+    "rateWithin": "在{cls}中排名",
+    "usageChampions": "最常出這件的英雄",
+    "usageChampionsNote": "依勝率排序，只算 {min} 場以上的英雄；綠色或紅色數字是和這隻英雄其他裝備的勝率相比。由 wasfun 加總 ARAMKit 資料。",
+    "usageVs": "高於或低於這隻英雄其他裝備勝率的百分點",
+    "usageAugments": "出這件的人常帶的海克斯",
+    "usageAugmentsNote": "所有英雄加總，只算 {min} 場以上；勝率旁是 ARAMKit 算的加成。",
+    "usageLift": "ARAMKit 算的加成：帶這張海克斯時這件裝多出的百分點"
   },
   "patchNotes": {
     "title": "版本更新",
@@ -1811,5 +1817,14 @@
     "trackHeading": "此樂團路線解鎖的增強",
     "source": "樂團名稱與規則皆為 Riot 遊戲用戶端原文。",
     "openPick": "開啟選擇畫面 →"
+  },
+  "augTag": {
+    "wr": "WR {value}%",
+    "pr": "PR {value}%",
+    "noStats": "尚無對局數據",
+    "scope": "評級、WR 與 PR 為所有英雄合計，依來源公布值顯示"
+  },
+  "gameText": {
+    "keywordOnHit": "命中效果"
   }
 }

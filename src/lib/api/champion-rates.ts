@@ -22,8 +22,10 @@ import { checkRateLimit } from "./rate-limit";
  * per-pick table shows it, so a badge can show the number for the pick on
  * screen. It
  * also lists the live augments' names in the overlay's languages, so cards new
- * since the installer was built can be read, and the champion's item builds
- * (overlay-builds.ts). Off with the augment-stats kill switch, builds included:
+ * since the installer was built can be read, the champion's item builds
+ * (overlay-builds.ts), and the reroll pool: ARAMKit's tier for every live
+ * augment the champion has a row for, whatever its games, with the game's
+ * patch, so the overlay can tell whether that pool is the current patch's. Off with the augment-stats kill switch, builds included:
  * the overlay asks for everything in one request per game.
  */
 
@@ -64,12 +66,18 @@ export type AugmentRate = {
   picks: Record<string, number>;
 };
 export type LiveAugment = { slug: string; rarity: Rarity; names: string[] };
+/**
+ * `pool`: ARAMKit's tier (1 to 5) for every live augment the champion has a row
+ * for, at any number of games: the augments a reroll can bring. Tiers only, no
+ * rates, so the 400-game floor for numbers still holds.
+ */
 export type ChampionRates = {
   provider: string | null;
   patch: string | null;
   dataDate: string | null;
   champion: string;
   augments: Record<string, AugmentRate>;
+  pool: Record<string, number>;
   live: LiveAugment[];
 };
 
@@ -96,15 +104,18 @@ export function computeChampionRates(
   if (!rows) return null;
   const byId = new Map(catalog.filter((row) => row.augmentId).map((row) => [row.augmentId, row]));
   const augments: Record<string, AugmentRate> = {};
+  const pool: Record<string, number> = {};
   for (const row of rows) {
     const known = row.augmentId ? byId.get(row.augmentId) : undefined;
     if (!known || !known.rarity || !RARITIES.has(known.rarity)) continue;
+    const tier = tierOf(row.sourceTier);
+    if (tier !== null && known.availability?.status === "confirmed_live") pool[known.slug] = tier;
     if (!num(row.winRate) || !num(row.games) || row.games < minGames) continue;
     augments[known.slug] = {
       wr: oneDecimal(row.winRate),
       pr: num(row.appearanceRate) ? oneDecimal(row.appearanceRate) : null,
       rarity: known.rarity as Rarity,
-      tier: tierOf(row.sourceTier),
+      tier,
       picks: pickRates(row.stages, minGames),
     };
   }
@@ -115,6 +126,7 @@ export function computeChampionRates(
     dataDate: feed.dataDate ?? null,
     champion,
     augments,
+    pool,
     live: liveAugments(catalog),
   };
 }
@@ -151,6 +163,8 @@ export interface ChampionRatesDeps {
   catalog: () => CatalogRow[];
   /** The item catalog and labels the builds are named from; without it the answer carries no builds. */
   buildNames?: () => { items: ItemsFile; labels: OverlayBuildLabels } | null;
+  /** The game's current patch (pipeline-status.json `structural.patch`). */
+  gamePatch?: () => string | null;
   now?: () => number;
 }
 
@@ -184,7 +198,8 @@ export function handleChampionRates(request: Request, deps: ChampionRatesDeps): 
   const builds: OverlayBuilds | null = names
     ? computeOverlayBuilds(feed.champions[champion]?.builds, names.items, names.labels, RATES_MIN_GAMES)
     : null;
-  return Response.json({ ...rates, builds }, { headers });
+  const gamePatch = deps.gamePatch?.() ?? null;
+  return Response.json({ ...rates, gamePatch, builds }, { headers });
 }
 
 // Literal paths, one per file: Vercel's file tracer bundles only what it can resolve.
@@ -207,6 +222,12 @@ export function createChampionRatesDeps(): ChampionRatesDeps {
       parseOrNull<{ augments: CatalogRow[] }>(() =>
         readFileSync(path.join(process.cwd(), "public", "data", "augments.json"), "utf-8"),
       )?.augments ?? [],
+    gamePatch: () => {
+      const status = parseOrNull<{ structural?: { patch?: unknown } }>(() =>
+        readFileSync(path.join(process.cwd(), "public", "data", "pipeline-status.json"), "utf-8"),
+      );
+      return typeof status?.structural?.patch === "string" ? status.structural.patch : null;
+    },
     buildNames: () => {
       const items = parseOrNull<ItemsFile>(() =>
         readFileSync(path.join(process.cwd(), "public", "data", "items.json"), "utf-8"),

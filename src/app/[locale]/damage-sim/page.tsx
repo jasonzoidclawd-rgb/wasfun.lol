@@ -16,6 +16,7 @@ import { parseItemStats, computeDamageProfile, computeMagicDamageProfile } from 
 import DamageCalculator, { type CalcChampion, type CalcItem } from "@/components/damage-sim/DamageCalculator";
 import { itemGrade } from "@/lib/items/build-rate";
 import { mayhemCatalog, type ItemsFile } from "@/lib/items/catalog";
+import { GameText } from "@/components/augments/GameText";
 import { localizedDescription, localizedName } from "@/lib/i18n/localized-name";
 import { augmentStatsEnabled, stripAugmentStats } from "@/lib/stats/kill-switch";
 import { pageMetadata } from "@/lib/seo/page-metadata";
@@ -528,7 +529,7 @@ export default async function DamageSimPage({
                       ))}
                     </div>
                     <p className="text-xs text-[var(--color-text-muted)] leading-relaxed flex-1 min-w-0">
-                      {localizedDescription(aug, locale) || aug.description}
+                      <GameText text={localizedDescription(aug, locale) || aug.description || ""} />
                     </p>
                     <span className="text-xs text-[var(--color-text-muted)] shrink-0 tabular-nums">
                       {aug.win_rate != null ? `${aug.win_rate.toFixed(1)}%` : "—"}

@@ -42,6 +42,10 @@ import type { DecisionGrade } from "@/lib/contracts/decision";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { RememberChampion } from "@/components/home/RememberChampion";
 import { loadAugmentStats } from "@/lib/augments/broadcast-stats";
+import { loadAugmentTagIndex, metaFor, type AugmentTagMeta } from "@/lib/augments/tag-meta";
+import { keywordLabels, plainGameText } from "@/lib/augments/game-text";
+import { GameText } from "@/components/augments/GameText";
+import { AugmentMeta } from "@/components/augments/AugmentMeta";
 import { loadPickStages } from "@/lib/augments/pick-stages";
 import { ChampionPickStages, type PickStageAugment } from "@/components/champions/ChampionPickStages";
 import { getStatsProvider } from "@/lib/data/stats-provider";
@@ -124,6 +128,7 @@ export default async function ChampionPage({
   const tFilters = await getTranslations("tierList.filters");
   const tm = await getTranslations("membership");
   const tg = await getTranslations("grades");
+  const gameTextKeywords = keywordLabels(await getTranslations("gameText"));
   const rarityLabels: Record<string, string> = { prismatic: t("prismatic"), gold: t("gold"), silver: t("silver") };
 
   // Existence is decided from static public data before any cookie is read, so
@@ -155,8 +160,9 @@ export default async function ChampionPage({
 
   const activeChamp = activeData.champions.find((c) => c.slug === slug) ?? champ;
   const champName = localizedName(champ, locale);
+  // localized text keeps Riot's template markers: drop icons, fill keywords, "?" for unfilled values
   const localizedAugmentDescription = (augment: AugmentData): string =>
-    localizedDescription(augment, locale) || augment.wikiDescription || augment.description || "";
+    plainGameText(localizedDescription(augment, locale) || augment.wikiDescription || augment.description || "", gameTextKeywords);
   const displayAugment = (augment: AugmentData): AugmentData => {
     const description = localizedAugmentDescription(augment);
     return {
@@ -318,9 +324,12 @@ export default async function ChampionPage({
     },
   ];
 
+  // every augment mention carries its letter, WR and PR (null index: stats off)
+  const tagIndex = loadAugmentTagIndex();
   const tailoredHighlights: TailoredHighlight[] = scoredAugments.slice(0, 6).map(({ aug, score }) => ({
     aug: { ...displayAugment(aug), kit_tags: (aug.kit_tags ?? []).map(kitLabel) },
     score,
+    meta: tagIndex ? metaFor(tagIndex, aug) : undefined,
   }));
 
 
@@ -451,6 +460,8 @@ export default async function ChampionPage({
           pr: own?.pr ?? stat?.pr ?? null,
           wrDay: stat?.wrDay ?? null,
           prDay: stat?.prDay ?? null,
+          letter: (tagIndex && metaFor(tagIndex, augment))?.letter ?? null,
+          outlined: (tagIndex && metaFor(tagIndex, augment))?.outlined ?? false,
         },
       ];
     });
@@ -623,7 +634,7 @@ export default async function ChampionPage({
                 <h3 className="bc-label text-[var(--color-wr-high)]">{t("mechanicalSynergies")}</h3>
                 <ul className="mt-3 border-t border-[var(--color-border-hover)]">
                   {mechanicalSynergies.map((ix, i) => (
-                    <InteractionRow key={`syn-${i}`} ix={ix} augments={augments} locale={locale} mechanicLabels={mechanicLabels} rarityLabels={rarityLabels} />
+                    <InteractionRow key={`syn-${i}`} ix={ix} augments={augments} locale={locale} mechanicLabels={mechanicLabels} rarityLabels={rarityLabels} meta={tagIndex ? metaFor(tagIndex, { slug: ix.augmentSlug }) : undefined} />
                   ))}
                 </ul>
               </div>
@@ -633,7 +644,7 @@ export default async function ChampionPage({
                 <h3 className="bc-label text-[var(--color-wr-low)]">{t("mechanicalTraps")}</h3>
                 <ul className="mt-3 border-t border-[var(--color-border-hover)]">
                   {mechanicalTraps.map((ix, i) => (
-                    <InteractionRow key={`trap-${i}`} ix={ix} augments={augments} locale={locale} mechanicLabels={mechanicLabels} rarityLabels={rarityLabels} />
+                    <InteractionRow key={`trap-${i}`} ix={ix} augments={augments} locale={locale} mechanicLabels={mechanicLabels} rarityLabels={rarityLabels} meta={tagIndex ? metaFor(tagIndex, { slug: ix.augmentSlug }) : undefined} />
                   ))}
                 </ul>
               </div>
@@ -706,7 +717,7 @@ export default async function ChampionPage({
                     key={aug.slug}
                     rank={i + 1}
                     aug={aug}
-                    winRate={aug.augmentId ? (augmentStats?.byId.get(aug.augmentId)?.wr ?? null) : null}
+                    meta={tagIndex ? metaFor(tagIndex, aug) : undefined}
                     score={score}
                     breakdown={breakdown}
                     pillLabels={pillLabels}
@@ -745,12 +756,12 @@ function AugmentRow({
   pillLabels,
   rarityLabels,
   locale,
-  winRate,
+  meta,
 }: {
   rank: number;
   aug: AugmentData;
-  /** all-champion win rate from the same feed as /augments; null with the kill switch off */
-  winRate: number | null;
+  /** letter, WR and PR across all champions from the same feed as /augments; undefined with the kill switch off */
+  meta: AugmentTagMeta | null | undefined;
   score: number;
   breakdown: ReturnType<typeof computeOracleScore>["breakdown"];
   pillLabels: PillLabels;
@@ -762,7 +773,7 @@ function AugmentRow({
 
   return (
     <li className="border-b border-[var(--color-border-row)]">
-    <Tooltip content={augDescription}>
+    <Tooltip content={augDescription ? <GameText text={augDescription} /> : null}>
       <Link href={`/augments/${aug.slug}`} className="flex min-h-14 items-center gap-3 py-2 hover:bg-[var(--color-bg-card)] sm:gap-4">
         {/* Rank */}
         <span className="w-6 shrink-0 text-right font-display text-[15px] font-bold text-[var(--color-text-dim)] tabular">
@@ -771,11 +782,12 @@ function AugmentRow({
 
         <AugmentIcon src={aug.icon} name={augName} rarity={aug.rarity} label={rarityLabels[aug.rarity] ?? aug.rarity} size={36} />
 
-        {/* Name + rarity */}
+        {/* Name + metadata */}
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-1.5">
             <span className="truncate font-display text-[17px] font-bold uppercase leading-[1.1]">{augName}</span>
           </div>
+          <AugmentMeta meta={meta} className="mt-1" />
           {/* Score breakdown pills — hidden on mobile for compact view */}
           <div className="hidden sm:flex gap-1.5 mt-0.5 flex-wrap">
             {breakdown.tierBonus > 0 && (
@@ -804,11 +816,6 @@ function AugmentRow({
             )}
           </div>
         </div>
-
-        {/* Win rate — hidden on mobile */}
-        <span className="hidden shrink-0 font-display text-[15px] font-bold text-[var(--color-text-secondary)] tabular sm:inline">
-          {winRate != null ? `${winRate.toFixed(1)}%` : "—"}
-        </span>
 
         {/* Oracle Score */}
         <span className={`w-10 shrink-0 text-right font-display text-[22px] font-extrabold tabular sm:w-12 ${SCORE_COLOR(score)}`}>
@@ -863,8 +870,11 @@ function InteractionRow({
   locale,
   mechanicLabels,
   rarityLabels,
+  meta,
 }: {
   ix: MechanicalInteraction;
+  /** letter, WR and PR across all champions; undefined with the kill switch off */
+  meta: AugmentTagMeta | null | undefined;
   augments: AugmentData[];
   locale: string;
   mechanicLabels: MechanicLabels;
@@ -896,6 +906,7 @@ function InteractionRow({
               </span>
             )}
           </div>
+          <AugmentMeta meta={meta} className="mt-1" />
           <p className="mt-0.5 hidden text-[12.5px] text-[var(--color-text-muted)] line-clamp-1 sm:block">
             {ix.reason}
           </p>

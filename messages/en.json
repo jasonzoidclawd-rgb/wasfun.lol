@@ -606,7 +606,13 @@
     "colRateShort": "Rate",
     "noBuildRate": "Not in recorded top builds",
     "standardCost": "Standard price {cost}",
-    "rateWithin": "Ranked among {cls}"
+    "rateWithin": "Ranked among {cls}",
+    "usageChampions": "Champions who build it",
+    "usageChampionsNote": "Best win rate first, champions with {min}+ games only. The green or red number compares the item with the champion's other finished items. wasfun's sums of ARAMKit data.",
+    "usageVs": "Points above or below the champion's other finished items",
+    "usageAugments": "Augments its buyers hold",
+    "usageAugmentsNote": "All champions added up, {min}+ games only. Beside the win rate is ARAMKit's lift for the pair.",
+    "usageLift": "ARAMKit's lift for this item with this augment, in points"
   },
   "patchNotes": {
     "title": "Patch Notes",
@@ -1811,5 +1817,14 @@
     "trackHeading": "Augments unlocked on this band's track",
     "source": "Band names and rules are Riot's own text from the game client.",
     "openPick": "Open the Pick screen →"
+  },
+  "augTag": {
+    "wr": "WR {value}%",
+    "pr": "PR {value}%",
+    "noStats": "No games measured yet",
+    "scope": "Grade, WR and PR across all champions, as the source publishes them"
+  },
+  "gameText": {
+    "keywordOnHit": "On-Hit"
   }
 }

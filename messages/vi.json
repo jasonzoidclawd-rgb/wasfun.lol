@@ -606,7 +606,13 @@
     "colRateShort": "Tỉ lệ",
     "noBuildRate": "Không có trong các lối lên đồ hàng đầu đã ghi nhận",
     "standardCost": "Giá chuẩn {cost}",
-    "rateWithin": "Xếp hạng trong nhóm {cls}"
+    "rateWithin": "Xếp hạng trong nhóm {cls}",
+    "usageChampions": "Tướng hay lên món này",
+    "usageChampionsNote": "Tỉ lệ thắng cao nhất trước, chỉ tướng có {min}+ trận. Số xanh hoặc đỏ so món này với các món hoàn chỉnh khác của tướng. wasfun cộng gộp dữ liệu ARAMKit.",
+    "usageVs": "Điểm cao hơn hoặc thấp hơn các món hoàn chỉnh khác của tướng",
+    "usageAugments": "Lõi Nâng Cấp người mua hay có",
+    "usageAugmentsNote": "Cộng gộp mọi tướng, chỉ {min}+ trận. Cạnh tỉ lệ thắng là mức tăng theo ARAMKit.",
+    "usageLift": "Mức tăng theo ARAMKit của trang bị này với Lõi Nâng Cấp này, tính bằng điểm"
   },
   "patchNotes": {
     "title": "Ghi chú cập nhật",
@@ -1811,5 +1817,14 @@
     "trackHeading": "Lõi Nâng Cấp mở khóa trên lộ trình của ban nhạc này",
     "source": "Tên ban nhạc và luật là văn bản gốc của Riot trong máy khách trò chơi.",
     "openPick": "Mở màn hình Chọn →"
+  },
+  "augTag": {
+    "wr": "WR {value}%",
+    "pr": "PR {value}%",
+    "noStats": "Chưa có trận nào được đo",
+    "scope": "Hạng, WR và PR trên mọi tướng, theo đúng số nguồn công bố"
+  },
+  "gameText": {
+    "keywordOnHit": "Trên đòn đánh"
   }
 }

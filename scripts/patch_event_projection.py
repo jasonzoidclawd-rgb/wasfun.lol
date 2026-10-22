@@ -12,6 +12,7 @@ from locale_registry import LOCALES
 from generate_pool_rules import (
     comparison_crosses_cycle_boundary,
     comparison_is_patch_adjacent,
+    comparison_is_within_one_client_patch,
 )
 
 
@@ -28,6 +29,11 @@ SECTION_BY_ENTITY = {
 REQUIRED_STRUCTURAL_LANES = frozenset({"augment", "champion", "item"})
 _TAG_RE = re.compile(r"<[^>]+>")
 _TOKEN_RE = re.compile(r"@[^@]+@|%[^%]+%")
+# CDragon reports "forever" as a huge number (a 90 s buff that became 25000 s, a
+# range of 25000): a sentinel, not a balance change. Only fields that measure
+# time, distance or an effect value can carry one.
+_SENTINEL_FIELD_RE = re.compile(r"cooldown|duration|range|effect", re.IGNORECASE)
+_SENTINEL_AT_LEAST = 10_000
 PUBLIC_EVENT_FIELDS = (
     "entity_type",
     "canonical_id",
@@ -105,6 +111,18 @@ def _href(event: dict[str, Any], known: dict[str, set[str]]) -> tuple[bool, str 
     return (True, f"/{route}/{key}") if route else (False, None)
 
 
+def _is_hotfix(event: dict[str, Any]) -> bool:
+    """Hotfix by the client versions the event was diffed across.
+
+    Archived events carry a flag computed from the patch label, which marked the
+    patch's own changes as hotfixes whenever the previous snapshot had been
+    relabelled early. The comparison record decides; the stored flag is only the
+    answer for an event with no versions.
+    """
+    within = comparison_is_within_one_client_patch(event.get("comparison"))
+    return bool(event.get("is_hotfix")) if within is None else within
+
+
 def _event_to_change(event: dict[str, Any], known: dict[str, set[str]]) -> dict[str, Any]:
     entity_type = str(event.get("entity_type") or "unknown")
     names = _locale_names(event.get("names", {}))
@@ -123,7 +141,7 @@ def _event_to_change(event: dict[str, Any], known: dict[str, set[str]]) -> dict[
         "text": {"en": _change_text(event)},
         "kind": _kind(event),
         "detectedAt": event.get("detected_at"),
-        "isHotfix": bool(event.get("is_hotfix")),
+        "isHotfix": _is_hotfix(event),
         "landedFromPbe": bool(event.get("landed_from_pbe")),
         "targets": [target],
         "relatedEntities": [],
@@ -138,6 +156,119 @@ def _event_to_change(event: dict[str, Any], known: dict[str, set[str]]) -> dict[
         "labels": list(event.get("fields_changed", [])),
         "impact": {"damageRelevant": False, "modelSignals": [], "engineRefs": []},
     }
+
+
+def _numbers(value: Any) -> list[float]:
+    """Every number in a stored field value, however it is nested.
+
+    Strings count only when the whole string is a number, so a tooltip that
+    mentions "250 Gold" contributes nothing.
+    """
+    if isinstance(value, bool):
+        return []
+    if isinstance(value, (int, float)):
+        return [float(value)]
+    if isinstance(value, str):
+        try:
+            return [float(value)]
+        except ValueError:
+            return []
+    if isinstance(value, (list, tuple)):
+        return [number for item in value for number in _numbers(item)]
+    if isinstance(value, dict):
+        return [number for item in value.values() for number in _numbers(item)]
+    return []
+
+
+def _metric_is_publishable(field: str, before: Any, after: Any) -> bool:
+    """False for a metric that would print something Riot never shipped.
+
+    Three ways the snapshots lie, none of them a balance change:
+      identical text   — the change lived in a @token@ the display strips;
+      a value zeroed   — CDragon stopped exposing an ability's numbers, so
+                         "1.0 → 0.0" is a gap in the files. Ability data only: a
+                         cost that really becomes 0 is a change;
+      a huge sentinel  — "forever" stored as 25000.
+    """
+    if _display(before) == _display(after):
+        return False
+    before_numbers = _numbers(before)
+    after_numbers = _numbers(after)
+    if (
+        field.startswith("abilities.")
+        and any(before_numbers)
+        and after_numbers
+        and not any(after_numbers)
+    ):
+        return False
+    if _SENTINEL_FIELD_RE.search(field) and any(
+        abs(number) >= _SENTINEL_AT_LEAST for number in before_numbers + after_numbers
+    ):
+        return False
+    return True
+
+
+def _item_id(event: dict[str, Any]) -> int | None:
+    try:
+        return int(str(event.get("canonical_id")))
+    except ValueError:
+        return None
+
+
+def _is_aram_item_variant(item_id: int | None) -> bool:
+    return item_id is not None and 220_000 <= item_id < 230_000
+
+
+def _is_mayhem_item_id(item_id: int | None) -> bool:
+    """Mirror of `isMayhemItemId` in src/lib/items/catalog.ts: base items and
+    their ARAM variants. Every other range is another mode (32xxxx, 44xxxx Arena,
+    55xxxx test items, 77xxxx, ...)."""
+    return item_id is not None and (item_id < 100_000 or _is_aram_item_variant(item_id))
+
+
+def _publishable_events(events: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """The events a reader may be shown: truthful numbers, this mode's items.
+
+    The archive keeps every event; this narrows only the public list. A changed
+    row keeps its readable fields and goes when none is left. When an item's base
+    id and its ARAM variant both changed the same way, only the variant is shown,
+    as the item catalog does.
+    """
+    kept: list[dict[str, Any]] = []
+    for event in events:
+        if event.get("entity_type") == "item" and event.get("canonical_id") is not None:
+            item_id = _item_id(event)
+            if item_id is not None and not _is_mayhem_item_id(item_id):
+                continue
+        if event.get("change_kind") in {"added", "removed"}:
+            kept.append(event)
+            continue
+        before = event.get("before", {})
+        after = event.get("after", {})
+        fields = [
+            field
+            for field in event.get("fields_changed", [])
+            if _metric_is_publishable(field, before.get(field), after.get(field))
+        ]
+        if fields:
+            kept.append({**event, "fields_changed": fields})
+
+    variants = {
+        (event.get("slug"), event.get("change_kind"), tuple(event.get("fields_changed", [])))
+        for event in kept
+        if event.get("entity_type") == "item" and _is_aram_item_variant(_item_id(event))
+    }
+    return [
+        event
+        for event in kept
+        if not (
+            event.get("entity_type") == "item"
+            and (item_id := _item_id(event)) is not None
+            and item_id < 100_000
+            and (event.get("slug"), event.get("change_kind"), tuple(event.get("fields_changed", [])))
+            in variants
+        )
+    ]
 
 
 def _empty_summary() -> dict[str, Any]:
@@ -301,7 +432,7 @@ def _apply_structural_evidence(
         card.pop("summary", None)
         return card
 
-    events = _dated_events(patch_events, cycle, landed_preview_keys)
+    events = _publishable_events(_dated_events(patch_events, cycle, landed_preview_keys))
     groups: dict[str, list[dict[str, Any]]] = {}
     for event in events:
         section = SECTION_BY_ENTITY.get(event.get("entity_type"), "general")

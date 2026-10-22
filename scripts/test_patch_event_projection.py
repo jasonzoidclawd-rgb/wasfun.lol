@@ -10,6 +10,7 @@ from generate_pool_rules import (
     comparison_crosses_cycle_boundary,
     comparison_crosses_patch_boundary,
     comparison_is_patch_adjacent,
+    comparison_is_within_one_client_patch,
 )
 from patch_event_projection import (
     _dated_events,
@@ -768,6 +769,273 @@ class HistoricalPatchEvidenceTests(unittest.TestCase):
         # is correctly unknown rather than a verified zero.
         self.assertEqual(after["26.19"]["structuredDiff"], "unavailable")
         self.assertNotIn("summary", after["26.19"])
+
+
+class TruthfulRowsTests(unittest.TestCase):
+    """The published list drops rows that would print a false number or a test item.
+
+    The archive keeps every event; only the public projection is filtered, and the
+    summary counts exactly the rows that survive.
+    """
+
+    def project(self, events: list[dict], known: dict | None = None) -> dict:
+        projection = build_patch_notes_projection(
+            {
+                "current_open_cycle": "26.13",
+                "observed_at": "2026-07-11T01:00:00Z",
+                "comparisons": comparisons(ADJACENT, "26.13"),
+                "events": events,
+            },
+            {"patches": [{"version": "26.13", "articleTitle": "Patch 26.13 Notes"}]},
+            known=known,
+        )
+        return projection["patches"][0]
+
+    def rows(self, card: dict) -> list[dict]:
+        return [change for section in card["sections"] for change in section["changes"]]
+
+    def test_a_metric_that_reads_zero_after_a_real_value_is_dropped(self):
+        varus = event(
+            canonical_id="110",
+            slug="varus",
+            names={"en": "Varus"},
+            fields_changed=[
+                "abilities.Q.coefficients.coefficient1",
+                "abilities.Q.effect_amounts.Effect1Amount",
+            ],
+            before={
+                "abilities.Q.coefficients.coefficient1": 1.0,
+                "abilities.Q.effect_amounts.Effect1Amount": [10, 46, 82],
+            },
+            after={
+                "abilities.Q.coefficients.coefficient1": 0.0,
+                "abilities.Q.effect_amounts.Effect1Amount": [0.0, 0.0, 0.0],
+            },
+        )
+
+        card = self.project([varus])
+
+        self.assertEqual(self.rows(card), [])
+        self.assertEqual(card["summary"]["totalChanges"], 0)
+
+    def test_a_row_keeps_its_readable_metrics_and_loses_only_the_unreadable_ones(self):
+        sion = event(
+            canonical_id="14",
+            slug="sion",
+            names={"en": "Sion"},
+            fields_changed=["abilities.R.coefficients.coefficient1", "abilities.R.cooldown"],
+            before={"abilities.R.coefficients.coefficient1": 0.4, "abilities.R.cooldown": [120, 100, 80]},
+            after={"abilities.R.coefficients.coefficient1": 0.0, "abilities.R.cooldown": [110, 90, 70]},
+        )
+
+        (row,) = self.rows(self.project([sion]))
+
+        self.assertEqual([metric["label"] for metric in row["metrics"]], ["abilities.R.cooldown"])
+        self.assertEqual(row["labels"], ["abilities.R.cooldown"])
+        self.assertEqual(row["text"]["en"], "abilities.R.cooldown: [120, 100, 80] → [110, 90, 70]")
+
+    def test_a_real_zero_outside_the_ability_data_is_kept(self):
+        # A cost going to 0 is a change; only CDragon's ability coefficients vanish.
+        potion = event(
+            entity_type="item",
+            canonical_id="2003",
+            slug="health-potion",
+            names={"en": "Health Potion"},
+            change_kind="numeric",
+            fields_changed=["cost"],
+            before={"cost": 50},
+            after={"cost": 0},
+        )
+
+        (row,) = self.rows(self.project([potion]))
+
+        self.assertEqual(row["text"]["en"], "cost: 50 → 0")
+
+    def test_identical_text_after_tokens_are_stripped_is_not_a_change(self):
+        dawncore = event(
+            entity_type="item",
+            canonical_id="226621",
+            slug="dawncore",
+            names={"en": "Dawncore"},
+            change_kind="text",
+            fields_changed=["description"],
+            before={"description": "<b>45</b> Ability Power @Old@ First Light Gain 3 Base Mana Regen."},
+            after={"description": "<b>45</b> Ability Power @New@ First Light Gain 3 Base Mana Regen."},
+        )
+
+        self.assertEqual(self.rows(self.project([dawncore])), [])
+
+    def test_an_infinite_duration_sentinel_is_not_a_number(self):
+        yuumi = event(
+            slug="yuumi",
+            canonical_id="350",
+            names={"en": "Yuumi"},
+            fields_changed=["abilities.E.range"],
+            before={"abilities.E.range": 25000},
+            after={"abilities.E.range": 500},
+        )
+        bastion = event(
+            entity_type="item",
+            canonical_id="2520",
+            slug="bastionbreaker",
+            names={"en": "Bastionbreaker"},
+            fields_changed=["effects.duration"],
+            before={"effects.duration": 90},
+            after={"effects.duration": 25000},
+        )
+
+        self.assertEqual(self.rows(self.project([yuumi, bastion])), [])
+
+    def test_a_large_cost_is_not_a_sentinel(self):
+        item = event(
+            entity_type="item",
+            canonical_id="3089",
+            slug="rabadons-deathcap",
+            names={"en": "Rabadon's Deathcap"},
+            fields_changed=["cost"],
+            before={"cost": 3600},
+            after={"cost": 12000},
+        )
+
+        self.assertEqual(len(self.rows(self.project([item]))), 1)
+
+    def test_other_mode_item_copies_and_test_items_are_not_patch_rows(self):
+        def item(item_id: str, slug: str, kind: str = "numeric") -> dict:
+            return event(
+                entity_type="item",
+                canonical_id=item_id,
+                slug=slug,
+                names={"en": slug.title()},
+                change_kind=kind,
+                fields_changed=[] if kind == "removed" else ["cost"],
+                before={} if kind == "added" else {"cost": 100},
+                after={} if kind == "removed" else {"cost": 150},
+            )
+
+        events = [
+            item("3008", "gluttonous-greaves"),       # base item (Mayhem uses it)
+            item("223008", "gluttonous-greaves-aram"),  # ARAM variant
+            item("550001", "healthbar-splash-blue", "removed"),  # test item
+            item("447100", "mirage-blade"),            # Arena
+            item("773005", "atmas-impaler"),           # another mode's copy
+        ]
+
+        card = self.project(events)
+
+        self.assertEqual(
+            sorted(row["targets"][0]["slug"] for row in self.rows(card)),
+            ["gluttonous-greaves", "gluttonous-greaves-aram"],
+        )
+        self.assertEqual(card["summary"]["totalChanges"], 2)
+
+    def test_a_removed_augment_stays_even_when_the_site_no_longer_lists_it(self):
+        gone = event(
+            entity_type="augment",
+            canonical_id="PoroCharge_Active",
+            slug="poro-charge_-active",
+            names={"en": "Poro Stampede"},
+            change_kind="removed",
+            fields_changed=[],
+            before={"name": "Poro Stampede", "rarity": "prismatic"},
+            after={},
+        )
+
+        (row,) = self.rows(self.project([gone]))
+
+        self.assertEqual(row["kind"], "removed")
+        self.assertFalse(row["targets"][0]["known"])
+
+    def test_summary_counts_only_the_rows_that_survive(self):
+        survivors = event(
+            canonical_id="14",
+            slug="sion",
+            names={"en": "Sion"},
+            fields_changed=["abilities.R.cooldown"],
+            before={"abilities.R.cooldown": [120, 100, 80]},
+            after={"abilities.R.cooldown": [110, 90, 70]},
+        )
+        unreadable = event(
+            canonical_id="110",
+            slug="varus",
+            names={"en": "Varus"},
+            fields_changed=["abilities.Q.coefficients.coefficient1"],
+            before={"abilities.Q.coefficients.coefficient1": 1.0},
+            after={"abilities.Q.coefficients.coefficient1": 0.0},
+        )
+
+        card = self.project([survivors, unreadable])
+
+        self.assertEqual(len(self.rows(card)), 1)
+        self.assertEqual(card["summary"]["totalChanges"], 1)
+        self.assertEqual(card["summary"]["byEntityType"], {"champion": 1})
+        self.assertEqual(card["summary"]["byKind"], {"changed": 1})
+
+    def test_an_item_and_its_aram_variant_that_changed_alike_show_once(self):
+        def dawncore(item_id: str, text: str) -> dict:
+            return event(
+                entity_type="item",
+                canonical_id=item_id,
+                slug="dawncore",
+                names={"en": "Dawncore"},
+                change_kind="text",
+                fields_changed=["description"],
+                before={"description": "Old"},
+                after={"description": text},
+            )
+
+        card = self.project([dawncore("6621", "New"), dawncore("226621", "New aram")])
+
+        (row,) = self.rows(card)
+        self.assertEqual(row["text"]["en"], "description: Old → New aram")
+        self.assertEqual(card["summary"]["totalChanges"], 1)
+
+    def test_a_base_item_with_no_aram_variant_is_kept(self):
+        base = event(
+            entity_type="item",
+            canonical_id="3168",
+            slug="immortal-path",
+            names={"en": "Immortal Path"},
+            fields_changed=["cost"],
+            before={"cost": 2500},
+            after={"cost": 2600},
+        )
+
+        self.assertEqual(len(self.rows(self.project([base]))), 1)
+
+    def test_a_patch_day_change_is_not_a_hotfix_whatever_the_stored_flag_says(self):
+        # Archived 26.21 events read is_hotfix True because the 16.20 snapshot had
+        # already been relabelled; the comparison says 16.20 -> 16.21.
+        patch_day = event(is_hotfix=True, comparison=BOUNDARY_18, source_patch_label="26.18")
+        hotfix = event(
+            canonical_id="64",
+            slug="lee-sin",
+            names={"en": "Lee Sin"},
+            is_hotfix=False,
+            comparison=SAME_PATCH_18,
+            source_patch_label="26.18",
+        )
+        card = build_patch_notes_projection(
+            {
+                "current_open_cycle": "26.18",
+                "observed_at": "2026-07-11T01:00:00Z",
+                "comparisons": comparisons(BOUNDARY_18, "26.18"),
+                "events": [patch_day, hotfix],
+            },
+            {"patches": [{"version": "26.18", "articleTitle": "Patch 26.18 Notes"}]},
+        )["patches"][0]
+
+        flags = {
+            change["targets"][0]["slug"]: change["isHotfix"]
+            for section in card["sections"]
+            for change in section["changes"]
+        }
+        self.assertEqual(flags, {"brand": False, "lee-sin": True})
+
+    def test_client_patch_membership_needs_known_versions(self):
+        self.assertIs(comparison_is_within_one_client_patch(SAME_PATCH_18), True)
+        self.assertIs(comparison_is_within_one_client_patch(BOUNDARY_18), False)
+        self.assertIsNone(comparison_is_within_one_client_patch({"base_version": "unknown"}))
+        self.assertIsNone(comparison_is_within_one_client_patch(None))
 
 
 if __name__ == "__main__":

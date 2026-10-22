@@ -524,7 +524,13 @@
     "colRateShort": "채택",
     "noBuildRate": "주요 빌드 기록에 없음",
     "standardCost": "일반 모드 가격 {cost}",
-    "rateWithin": "{cls} 내 순위"
+    "rateWithin": "{cls} 내 순위",
+    "usageChampions": "이 아이템을 가는 챔피언",
+    "usageChampionsNote": "승률순, {min}판 이상인 챔피언만. 초록 또는 빨강 숫자는 그 챔피언의 다른 완성 아이템과 비교한 값이에요. ARAMKit 데이터를 wasfun이 합산.",
+    "usageVs": "그 챔피언의 다른 완성 아이템 대비 승률 차이(포인트)",
+    "usageAugments": "구매자가 자주 든 증강",
+    "usageAugmentsNote": "모든 챔피언 합산, {min}판 이상만. 승률 옆은 ARAMKit 리프트예요.",
+    "usageLift": "ARAMKit 리프트: 이 증강을 들었을 때 이 아이템이 더하는 승률(포인트)"
   },
   "patchNotes": {
     "title": "패치 노트",
@@ -1811,5 +1817,14 @@
     "trackHeading": "이 밴드 트랙에서 해금되는 증강",
     "source": "밴드 이름과 규칙은 게임 클라이언트의 Riot 원문입니다.",
     "openPick": "선택 화면 열기 →"
+  },
+  "augTag": {
+    "wr": "WR {value}%",
+    "pr": "PR {value}%",
+    "noStats": "아직 측정된 게임이 없습니다",
+    "scope": "등급·WR·PR은 전체 챔피언 합산, 출처 공표값 그대로"
+  },
+  "gameText": {
+    "keywordOnHit": "적중 시 효과"
   }
 }

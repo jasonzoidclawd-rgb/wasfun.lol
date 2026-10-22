@@ -100,6 +100,28 @@ def _version_parts(value: str) -> tuple[int, ...] | None:
     return tuple(int(number) for number in numbers) if numbers else None
 
 
+def _client_minor(value: Any) -> tuple[int, int] | None:
+    """The client major.minor ("16.21" of "16.21.8298620+..."), which is the patch."""
+    parts = _version_parts(str(value or ""))
+    return parts[:2] if parts and len(parts) >= 2 else None
+
+
+def _is_hotfix(previous: dict[str, Any], current: dict[str, Any]) -> bool:
+    """A live diff inside one client patch, as opposed to the patch itself landing.
+
+    The patch label is stamped on a snapshot when Riot's notes go up, so the
+    snapshot taken just before the patch can already carry the new label; only the
+    client major.minor tells the two builds apart.
+    """
+    if current["branch"] != "latest":
+        return False
+    before = _client_minor(previous.get("source_version"))
+    after = _client_minor(current.get("source_version"))
+    if before and after:
+        return before == after
+    return previous["source_patch_label"] == current["source_patch_label"]
+
+
 def _assert_entity(entity: Any) -> None:
     if not isinstance(entity, dict):
         raise SnapshotValidationError("snapshot entity must be an object")
@@ -317,10 +339,7 @@ def compare_snapshots(
             "detected_at": detected_at,
             "source_patch_label": current["source_patch_label"],
             "landed": False,
-            "is_hotfix": (
-                current["branch"] == "latest"
-                and previous["source_patch_label"] == current["source_patch_label"]
-            ),
+            "is_hotfix": _is_hotfix(previous, current),
             "comparison": comparison,
         })
 

@@ -121,8 +121,11 @@ describe("data publishers run normal CI before they push", () => {
   // The repository's default GITHUB_TOKEN is read-only, so only a workflow
   // that asks for write access can push.
   const publishers = readdirSync(workflowsDir).filter(
-    (file) => /\.ya?ml$/.test(file) && /contents:\s*write|write-all|\bgit push\b/.test(read(file)),
+    (file) => /\.ya?ml$/.test(file) && /contents:\s*write|write-all|\bgit push\b|push_data_commit\.sh/.test(read(file)),
   );
+  // Publishers push through scripts/push_data_commit.sh, which retries a
+  // rejected push on the moved branch head.
+  const PUSH = /\bgit push\b|\bpush_data_commit\.sh\b/;
 
   test("finds the normal-CI checks and the publishers", () => {
     expect(required).toEqual(
@@ -137,7 +140,7 @@ describe("data publishers run normal CI before they push", () => {
   });
 
   test.each(publishers)("%s runs every normal-CI check before it pushes", (file) => {
-    const pushes = (step: Step) => commands(step).some((c) => /\bgit push\b/.test(c));
+    const pushes = (step: Step) => commands(step).some((c) => PUSH.test(c));
     const pushingJobs = parseJobs(read(file)).filter((steps) => steps.some(pushes));
     expect(pushingJobs).toHaveLength(1);
     const steps = pushingJobs[0];
@@ -145,7 +148,10 @@ describe("data publishers run normal CI before they push", () => {
     const push = steps[pushAt];
 
     expect(push.condition ?? "").not.toMatch(/always\(\)|failure\(\)|cancelled\(\)/);
-    for (const command of commands(push).filter((c) => /\bgit push\b/.test(c))) {
+    const script = readFileSync(path.join(process.cwd(), "scripts/push_data_commit.sh"), "utf-8");
+    const pushCommands = [...commands(push), ...script.split("\n").map((l) => l.trim())].filter((c) => /\bgit push\b/.test(c));
+    expect(pushCommands.length).toBeGreaterThan(0);
+    for (const command of pushCommands) {
       expect(command).not.toMatch(/\s(-f|--force\S*)(\s|$)|\s\+\S/);
     }
 
@@ -157,5 +163,13 @@ describe("data publishers run normal CI before they push", () => {
       .filter((step) => !commands(step).some((c) => /^set \+e\b/.test(c)))
       .flatMap((step) => commands(step).map((c) => checkKey(step, c)));
     expect(required.filter((check) => !enforced.includes(check))).toEqual([]);
+  });
+
+  // Both publishers share one concurrency group, so a run often waits while
+  // main moves. Checking out the commit that queued it made the final push
+  // fail non-fast-forward (Update Data, 2026-10-21 18:51Z).
+  test.each(publishers)("%s checks out the branch head, not the commit that queued it", (file) => {
+    const checkout = /^ {6}- uses: actions\/checkout@\S+\n {8}with:\n(?: {10}\S.*\n)*? {10}ref: \$\{\{ github\.ref \}\}$/m;
+    expect(read(file)).toMatch(checkout);
   });
 });
