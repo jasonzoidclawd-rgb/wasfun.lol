@@ -99,11 +99,13 @@ class MayhemNotesTests(unittest.TestCase):
             },
         )
 
-    def test_keeps_no_riot_prose(self):
+    def test_keeps_no_riot_prose_beyond_the_lead(self):
         notes = self.notes(article(mayhem_section()))
         encoded = json.dumps(notes, ensure_ascii=False)
 
-        for prose in ("invented", "Invented", "STAGE CREW", "more to come"):
+        # Owner decision 2026-10-22: the first two sentences of the section may be quoted; nothing else.
+        self.assertEqual(notes["lead"], {"en": "An invented lead."})
+        for prose in ("Invented rule", "Invented description", "STAGE CREW", "More invented prose", "more to come"):
             self.assertNotIn(prose, encoded)
 
     def test_html_entities_in_names_are_decoded(self):
@@ -233,6 +235,157 @@ class ProjectionTests(unittest.TestCase):
         self.assertEqual(card["sections"], [])
         self.assertEqual(card["structuredDiff"], "unavailable")
         self.assertNotIn("summary", card)
+
+
+def lead_section(paragraphs: str, *, after: str = "") -> str:
+    """A Mayhem section whose opening blockquote holds `paragraphs` (markup), then the Headliners list."""
+    return (
+        '<header class="header-primary"><h2 id="patch-aram:-mayhem">ARAM: Mayhem</h2></header>'
+        '<div class="content-border"><div class="white-stone accent-before"><div>'
+        f'<blockquote class="blockquote context">{paragraphs}</blockquote>'
+        '<hr class="divider"><h4 class="change-detail-title">Headliners</h4>'
+        "<ul><li><strong>K/DA</strong> Invented rule.</li></ul>" + after + "</div></div></div>"
+    )
+
+
+class MayhemLeadTests(unittest.TestCase):
+    """The first two sentences of Riot's Mayhem section may be quoted (owner decision 2026-10-22)."""
+
+    def lead(self, paragraphs: str, **kwargs):
+        return scraper.extract_mayhem_lead(article(lead_section(paragraphs, **kwargs)))
+
+    def test_takes_the_first_two_sentences_of_the_first_paragraph(self):
+        lead = self.lead(
+            "<p>Welcome to the invented release - “Test Tour”. Every match has a Headliner that bends the rules. "
+            "Turn your sound up!<br><br><strong>STAGE CREW</strong> A later paragraph.</p>"
+        )
+
+        self.assertEqual(
+            lead,
+            "Welcome to the invented release - “Test Tour”. Every match has a Headliner that bends the rules.",
+        )
+
+    def test_a_one_sentence_paragraph_is_quoted_whole(self):
+        self.assertEqual(self.lead("<p>Only one invented sentence.<br><br>Second paragraph.</p>"), "Only one invented sentence.")
+
+    def test_separate_paragraph_elements_count_as_paragraphs(self):
+        lead = self.lead("<p>First invented one. Second invented one. Third.</p><p>Another paragraph. More.</p>")
+
+        self.assertEqual(lead, "First invented one. Second invented one.")
+
+    def test_a_single_line_break_is_a_space_not_a_paragraph(self):
+        self.assertEqual(self.lead("<p>One invented<br>sentence broken by a tag. Two.</p>"), "One invented sentence broken by a tag. Two.")
+
+    def test_abbreviations_and_decimals_do_not_end_a_sentence(self):
+        lead = self.lead("<p>Patch 26.21 adds bands, e.g. a new one. Costs 3.5 gold. Third.</p>")
+
+        self.assertEqual(lead, "Patch 26.21 adds bands, e.g. a new one. Costs 3.5 gold.")
+
+    def test_a_closing_quote_after_the_full_stop_stays_with_its_sentence(self):
+        lead = self.lead("<p>She said “go on.” Then it began. Third.</p>")
+
+        self.assertEqual(lead, "She said “go on.” Then it began.")
+
+    def test_chinese_and_japanese_full_stops_end_sentences_without_a_space(self):
+        lead = self.lead("<p>歡迎來到最新的版本。每場對局都有主秀英雄！第三句。</p>")
+
+        self.assertEqual(lead, "歡迎來到最新的版本。每場對局都有主秀英雄！")
+
+    def test_html_entities_are_decoded_and_tags_dropped(self):
+        lead = self.lead("<p>Bees &amp; <strong>bands</strong> arrive. Two.</p>")
+
+        self.assertEqual(lead, "Bees & bands arrive. Two.")
+
+    def test_no_blockquote_before_the_first_list_means_no_lead(self):
+        section = (
+            '<header class="header-primary"><h2 id="patch-aram:-mayhem">ARAM: Mayhem</h2></header>'
+            '<div class="content-border"><div class="white-stone"><div>'
+            '<hr class="divider"><h4 class="change-detail-title">Headliners</h4>'
+            '<blockquote class="blockquote context"><p>Quote after a list. Two.</p></blockquote>'
+            "</div></div></div>"
+        )
+
+        self.assertIsNone(scraper.extract_mayhem_lead(article(section)))
+
+    def test_the_summoners_rift_intro_is_never_the_lead(self):
+        self.assertIsNone(scraper.extract_mayhem_lead(article()))
+
+    def test_a_first_sentence_too_long_to_quote_gives_no_lead(self):
+        self.assertIsNone(self.lead("<p>" + "word " * 120 + "end.</p>"))
+
+    def test_a_second_sentence_that_would_run_past_the_cap_is_left_out(self):
+        long_second = "Word " * 70 + "end."
+        lead = self.lead(f"<p>Short invented opener. {long_second}</p>")
+
+        self.assertEqual(lead, "Short invented opener.")
+
+    def test_the_lead_travels_with_the_notes_by_language(self):
+        notes = scraper.extract_mayhem_notes(article(lead_section("<p>Hello invented world. Two.</p>")))
+
+        self.assertEqual(notes["lead"], {"en": "Hello invented world. Two."})
+
+    def test_notes_without_a_lead_have_no_lead_key(self):
+        notes = scraper.extract_mayhem_notes(article(lead_section("<div>no paragraph text at all</div>").replace("no paragraph text at all", "")))
+
+        self.assertNotIn("lead", notes)
+
+
+class LocalizedLeadTests(unittest.TestCase):
+    PATH = "/en-us/news/game-updates/league-of-legends-patch-26-21-notes"
+
+    def run_build(self, pages: dict[str, str]):
+        calls: list[str] = []
+
+        def fetcher(path: str) -> str:
+            calls.append(path)
+            if path not in pages:
+                raise OSError(f"HTTP 404 for {path}")
+            page = pages[path]
+            if isinstance(page, Exception):
+                raise page
+            return page
+
+        document = scraper.build_metadata_document([self.PATH], fetcher=fetcher)
+        return document["patches"][0], calls
+
+    def test_reads_the_same_section_from_each_language_that_has_an_article(self):
+        pages = {
+            self.PATH: article(lead_section("<p>English invented opener. Two. Three.</p>")),
+            self.PATH.replace("/en-us/", "/zh-tw/"): article(lead_section("<p>繁中開場白。第二句。第三句。</p>")),
+            self.PATH.replace("/en-us/", "/ja-jp/"): article(lead_section("<p>日本語の書き出し。二つ目。三つ目。</p>")),
+        }
+
+        patch, calls = self.run_build(pages)
+
+        self.assertEqual(
+            patch["modeNotes"]["mayhem"]["lead"],
+            {"en": "English invented opener. Two.", "zh-tw": "繁中開場白。第二句。", "ja-jp": "日本語の書き出し。二つ目。"},
+        )
+        self.assertIn(self.PATH.replace("/en-us/", "/ko-kr/"), calls)
+
+    def test_a_language_whose_article_is_missing_or_has_no_section_is_skipped(self):
+        pages = {
+            self.PATH: article(lead_section("<p>English invented opener. Two.</p>")),
+            self.PATH.replace("/en-us/", "/ko-kr/"): article(),
+            self.PATH.replace("/en-us/", "/de-de/"): OSError("timed out"),
+        }
+
+        patch, _ = self.run_build(pages)
+
+        self.assertEqual(patch["modeNotes"]["mayhem"]["lead"], {"en": "English invented opener. Two."})
+
+    def test_other_languages_are_not_fetched_for_a_patch_without_a_lead(self):
+        patch, calls = self.run_build({self.PATH: article()})
+
+        self.assertNotIn("modeNotes", patch)
+        self.assertEqual(calls, [self.PATH])
+
+    def test_the_site_never_asks_for_the_english_article_twice(self):
+        pages = {self.PATH: article(lead_section("<p>English invented opener. Two.</p>"))}
+
+        _, calls = self.run_build(pages)
+
+        self.assertEqual(calls.count(self.PATH), 1)
 
 
 if __name__ == "__main__":

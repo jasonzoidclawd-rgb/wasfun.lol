@@ -225,12 +225,16 @@ export interface PatchSection {
 export type PatchStructuredDiffState = "available" | "unavailable";
 
 /**
- * What Riot's own article says about a mode, by name. Facts only: no Riot
- * sentence is kept, and none of it counts as a change (`summary` stays the
- * game-file diff). `rarity` is null when the article's rarity word is unknown.
+ * What Riot's own article says about a mode, by name. Facts only, and none of
+ * it counts as a change (`summary` stays the game-file diff). The one Riot
+ * passage kept is `lead`: the first two sentences of the section, per patch-notes
+ * locale (owner decision 2026-10-22), quoted with a link. `rarity` is null when
+ * the article's rarity word is unknown.
  */
 export interface PatchMayhemNotes {
   source: "riot-notes";
+  /** Riot's opening sentences by patch-notes locale ("en", "zh-tw", "ja-jp", ...). */
+  lead?: Record<string, string>;
   headliners: string[];
   newAugments: { name: string; rarity: "silver" | "gold" | "prismatic" | null }[];
   removedAugments: string[];
