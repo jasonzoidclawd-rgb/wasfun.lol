@@ -35,7 +35,8 @@ const feed: ChampionRatesFeed = {
           },
         },
         { augmentId: "ARAM_Deft", winRate: 47.05, appearanceRate: null, games: 400, sourceTier: 9 },
-        { augmentId: "ARAM_Thin", winRate: 70, appearanceRate: 0.2, games: 399 },
+        { augmentId: "ARAM_Thin", winRate: 70, appearanceRate: 0.2, games: 399, sourceTier: 1 },
+        { augmentId: "ARAM_Rare", winRate: 40, appearanceRate: 0.1, games: 120, sourceTier: 5 },
         { augmentId: "ARAM_NotInCatalog", winRate: 52, appearanceRate: 3, games: 5000 },
       ],
     },
@@ -102,6 +103,7 @@ const catalog: CatalogRow[] = [
   { slug: "deft", augmentId: "ARAM_Deft", rarity: "silver", name: "Deft", ...live },
   { slug: "thin", augmentId: "ARAM_Thin", rarity: "prismatic", name: "Thin", availability: { status: "removed" } },
   { slug: "heavy-crown", rarity: "gold", name: "Heavy Crown", name_zh_TW: "沉重王冠", ...live },
+  { slug: "rare", augmentId: "ARAM_Rare", rarity: "silver", name: "Rare", ...live },
 ];
 
 const deps = (overrides: Partial<ChampionRatesDeps> = {}): ChampionRatesDeps => ({
@@ -109,6 +111,7 @@ const deps = (overrides: Partial<ChampionRatesDeps> = {}): ChampionRatesDeps => 
   feed: () => feed,
   catalog: () => catalog,
   buildNames: () => ({ items: itemsFile, labels }),
+  gamePatch: () => "26.21",
   ...overrides,
 });
 const get = (query: string, address = "203.0.113.7") =>
@@ -129,10 +132,13 @@ describe("computeChampionRates", () => {
         "tank-engine": { wr: 55.4, pr: 12.1, rarity: "gold", tier: 2, picks: { "1": 58.5, "4": 52 } },
         deft: { wr: 47.1, pr: null, rarity: "silver", tier: null, picks: {} },
       },
+      // Tiers at any games, live augments only: the reroll pool.
+      pool: { "tank-engine": 2, rare: 5 },
       live: [
         { slug: "tank-engine", rarity: "gold", names: ["Tank Engine", "坦克引擎"] },
         { slug: "deft", rarity: "silver", names: ["Deft"] },
         { slug: "heavy-crown", rarity: "gold", names: ["Heavy Crown", "沉重王冠"] },
+        { slug: "rare", rarity: "silver", names: ["Rare"] },
       ],
     });
   });
@@ -231,6 +237,8 @@ describe("handleChampionRates", () => {
     const body = await response.json();
     expect(body.augments.deft).toEqual({ wr: 47.1, pr: null, rarity: "silver", tier: null, picks: {} });
     expect(body.builds.families[0].cores[0].order).toEqual(["6631", "3065", "3053"]);
+    expect(body.gamePatch).toBe("26.21");
+    expect(body.pool).toEqual({ "tank-engine": 2, rare: 5 });
   });
 
   test("answers without builds when the item catalog cannot be read", async () => {

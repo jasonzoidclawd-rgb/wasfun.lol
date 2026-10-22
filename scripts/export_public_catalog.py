@@ -20,6 +20,12 @@ LOCALIZED_AUGMENT_DESCRIPTION_FIELDS = dict(DESCRIPTION_FIELD_BY_KEY)
 TAG_RE = re.compile(r"<[^>]+>")
 BR_RE = re.compile(r"<br\s*/?>", re.IGNORECASE)
 WHITESPACE_RE = re.compile(r"\s+")
+# Inline icon markers from the client stringtable (`%i:scaleCooldown%`): no text meaning.
+# Value slots (`@Haste@`) and keyword slots (`{{ Item_Keyword_OnHit }}`) stay for the
+# renderer (src/lib/augments/game-text.ts): numbers cannot be filled from Arena data values
+# and keywords need the visitor's locale.
+ICON_RE = re.compile(r"%i:[^%\s]+%")
+SPACE_BEFORE_PUNCT_RE = re.compile(r"\s+([.,;:!?\u3002\uff0c\u3001\uff1b\uff1a\uff01\uff1f])")
 
 
 def read_json(path: Path) -> dict:
@@ -66,7 +72,9 @@ def sanitized_description(value: object) -> str | None:
     text = BR_RE.sub(" ", value)
     text = TAG_RE.sub("", text)
     text = html.unescape(text)
-    text = WHITESPACE_RE.sub(" ", text).strip()
+    text = ICON_RE.sub("", text)
+    text = WHITESPACE_RE.sub(" ", text)
+    text = SPACE_BEFORE_PUNCT_RE.sub(r"\1", text).strip()
     return text or None
 
 

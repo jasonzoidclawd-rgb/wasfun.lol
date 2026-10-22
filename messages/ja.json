@@ -524,7 +524,13 @@
     "colRateShort": "採用",
     "noBuildRate": "主要ビルドの記録になし",
     "standardCost": "通常価格 {cost}",
-    "rateWithin": "{cls}内の順位"
+    "rateWithin": "{cls}内の順位",
+    "usageChampions": "このアイテムを積むチャンピオン",
+    "usageChampionsNote": "勝率順、{min} 試合以上のチャンピオンのみ。緑または赤の数字は、そのチャンピオンの他の完成アイテムとの差です。ARAMKit のデータを wasfun が集計。",
+    "usageVs": "そのチャンピオンの他の完成アイテムとの勝率差（ポイント）",
+    "usageAugments": "購入者がよく持つオーグメント",
+    "usageAugmentsNote": "全チャンピオンの合計、{min} 試合以上のみ。勝率の横は ARAMKit のリフトです。",
+    "usageLift": "ARAMKit のリフト：このオーグメントを持つときのこのアイテムの上乗せ（ポイント）"
   },
   "patchNotes": {
     "title": "パッチノート",
@@ -1813,5 +1819,14 @@
     "trackHeading": "このバンドのトラックで解放されるオーグメント",
     "source": "バンド名とルールはゲームクライアント内の Riot の原文です。",
     "openPick": "ピック画面を開く →"
+  },
+  "augTag": {
+    "wr": "WR {value}%",
+    "pr": "PR {value}%",
+    "noStats": "計測済みの試合がまだありません",
+    "scope": "評価・WR・PR は全チャンピオン合計、ソースの公表値のまま"
+  },
+  "gameText": {
+    "keywordOnHit": "通常攻撃時効果"
   }
 }

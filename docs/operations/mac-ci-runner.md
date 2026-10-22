@@ -27,6 +27,23 @@ cd ~/Desktop/wasfun.lol && git fetch origin claude/ci-mac-runner && git show ori
 
 `scripts/setup-mac-runner.sh` does every step below and is safe to re-run.
 
+## A second runner (2026-10-21)
+
+One runner runs one job at a time, so a CI run's two jobs (test-and-lint,
+python-pipeline-tests) and other PRs wait in line. To run two jobs at once on
+the same Mac, add runner 2 under the same `ci` user and label:
+
+```bash
+RUNNER_NUMBER=2 bash /tmp/setup-mac-runner.sh
+```
+
+It installs `/Users/ci/actions-runner-2`, registers `mac-mini-ci-2` and starts
+`lol.wasfun.ci-runner-2`; runner 1 is never touched, so it is safe while a job
+runs. A `next build` peaks around 3-4 GB of memory and every core, so two at
+once can slow a game on the same Mac. Undo: `sudo launchctl bootout
+system/lol.wasfun.ci-runner-2` and remove `mac-mini-ci-2` under Settings →
+Actions → Runners.
+
 ## Setup by hand (once, about 10 minutes, from the owner's admin account)
 
 1. Keep the Mac awake: System Settings → Energy → turn on "Prevent automatic

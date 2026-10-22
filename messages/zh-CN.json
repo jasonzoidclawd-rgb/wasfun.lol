@@ -524,7 +524,13 @@
     "colRateShort": "出装",
     "noBuildRate": "未出现在热门出装记录中",
     "standardCost": "普通模式价格 {cost}",
-    "rateWithin": "在{cls}中排名"
+    "rateWithin": "在{cls}中排名",
+    "usageChampions": "最常出这件的英雄",
+    "usageChampionsNote": "按胜率排序，只算 {min} 场以上的英雄；绿色或红色数字是和这个英雄其他装备的胜率相比。由 wasfun 汇总 ARAMKit 数据。",
+    "usageVs": "高于或低于这个英雄其他装备胜率的百分点",
+    "usageAugments": "出这件的人常带的海克斯",
+    "usageAugmentsNote": "所有英雄汇总，只算 {min} 场以上；胜率旁是 ARAMKit 算的加成。",
+    "usageLift": "ARAMKit 算的加成：带这张海克斯时这件装备多出的百分点"
   },
   "patchNotes": {
     "title": "版本更新",
@@ -1813,5 +1819,14 @@
     "trackHeading": "该乐队路线解锁的强化",
     "source": "乐队名称与规则均为 Riot 游戏客户端原文。",
     "openPick": "打开选择界面 →"
+  },
+  "augTag": {
+    "wr": "WR {value}%",
+    "pr": "PR {value}%",
+    "noStats": "尚无对局数据",
+    "scope": "评级、WR 与 PR 为所有英雄合计，按来源公布值显示"
+  },
+  "gameText": {
+    "keywordOnHit": "攻击特效"
   }
 }

@@ -1,5 +1,7 @@
 /* Main app window + detection popup. Palette mirrors the website tokens in
    src/styles/globals.css (near-black violet base, square cards, one accent). */
+@import "../fonts.css";
+
 :root {
   --mw-bg: #0b0a10;
   --mw-card: #13111b;
@@ -15,9 +17,6 @@
   --mw-error: #ff4655;
   --mw-radius-card: 0;
   --mw-radius-badge: 6px;
-  --mw-font-display: "Barlow Condensed", "Barlow", system-ui, sans-serif;
-  --mw-font-body: "Barlow", system-ui, -apple-system, "PingFang TC", "Microsoft JhengHei",
-    "Hiragino Sans", "Noto Sans CJK TC", sans-serif;
 }
 
 .mw-root,

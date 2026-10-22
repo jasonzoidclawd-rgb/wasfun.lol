@@ -606,7 +606,13 @@
     "colRateShort": "Uso",
     "noBuildRate": "No aparece en las mejores builds registradas",
     "standardCost": "Precio estándar {cost}",
-    "rateWithin": "Clasificado entre {cls}"
+    "rateWithin": "Clasificado entre {cls}",
+    "usageChampions": "Campeones que lo construyen",
+    "usageChampionsNote": "Mejor tasa de victorias primero, solo campeones con {min}+ partidas. El número verde o rojo compara el objeto con los demás objetos terminados del campeón. Sumas de wasfun con datos de ARAMKit.",
+    "usageVs": "Puntos por encima o por debajo de los demás objetos terminados del campeón",
+    "usageAugments": "Aumentos que llevan sus compradores",
+    "usageAugmentsNote": "Todos los campeones sumados, solo {min}+ partidas. Junto a la tasa de victorias está la mejora de ARAMKit.",
+    "usageLift": "Mejora de ARAMKit para este objeto con este aumento, en puntos"
   },
   "patchNotes": {
     "title": "Notas del parche",
@@ -1813,5 +1819,14 @@
     "trackHeading": "Aumentos que desbloquea la ruta de esta banda",
     "source": "Los nombres y reglas de las bandas son texto de Riot tomado del cliente del juego.",
     "openPick": "Abrir la pantalla Elegir →"
+  },
+  "augTag": {
+    "wr": "WR {value}%",
+    "pr": "PR {value}%",
+    "noStats": "Aún no hay partidas medidas",
+    "scope": "Nota, WR y PR de todos los campeones, tal como los publica la fuente"
+  },
+  "gameText": {
+    "keywordOnHit": "Al impactar"
   }
 }

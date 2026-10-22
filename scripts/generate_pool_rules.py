@@ -220,6 +220,23 @@ def _source_version_key(version: object) -> tuple[int, int] | None:
     return int(match.group(1)), int(match.group(2))
 
 
+def comparison_is_within_one_client_patch(comparison: object) -> bool | None:
+    """True for a diff between two builds of ONE client patch (16.21.a -> 16.21.b).
+
+    That is a hotfix: a change Riot shipped after the patch landed. A diff that
+    crosses client major.minor (16.20 -> 16.21) is the patch itself, whatever
+    label either snapshot carries; the label is stamped when Riot's notes go up,
+    which can be before CommunityDragon moves. None when the versions are unknown.
+    """
+    if not isinstance(comparison, dict):
+        return None
+    base = _source_version_key(comparison.get("base_version"))
+    target = _source_version_key(comparison.get("target_version"))
+    if base is None or target is None:
+        return None
+    return base == target
+
+
 def comparison_is_patch_adjacent(comparison: object) -> bool:
     """True when a diff compares consecutive (or identical) game patches.
 

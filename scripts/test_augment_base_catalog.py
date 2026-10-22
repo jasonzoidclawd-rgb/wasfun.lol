@@ -271,6 +271,79 @@ class AugmentBaseCatalogTests(unittest.TestCase):
             [],
         )
 
+    def test_release_manifest_listed_registry_rows_join_by_id_name_and_rarity(self):
+        # 26.21: Riot's notes added 35 augments; CDragon had no kiwi key for any
+        # and the wiki named none, so a reviewed manifest lists them. The registry
+        # also carries unshipped rows (7001-7015) that no list names.
+        roster = [
+            {"id": 3118, "augmentNameId": "ArcaneAxiom", "nameTRA": "Arcane Axiom", "rarity": "kGold",
+             "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/ArcaneAxiom_small.png"},
+            {"id": 3051, "augmentNameId": "BlueBarrier", "nameTRA": "Blue Barrier", "rarity": "kSilver"},
+            {"id": 3150, "augmentNameId": "Upgrade_Stormsurge", "nameTRA": "Upgrade Stormsurge", "rarity": "kGold"},
+            {"id": 7014, "augmentNameId": "DipDiveDodge", "nameTRA": "Ragebait", "rarity": "kSilver"},
+            {"id": 3170, "augmentNameId": "GoH_PentakillAug_Q", "nameTRA": "HEAVY", "rarity": "kGold"},
+            {"id": 2141, "augmentNameId": "Quest_UltraHydra", "nameTRA": "Ultra Hydra", "rarity": "kPrismatic"},
+        ]
+        manifest = {
+            "patch": "26.21",
+            "additions": {
+                "listedAt": "2026-10-21",
+                "rows": [
+                    {"augmentId": "ArcaneAxiom", "rosterId": 3118, "name": "Arcane Axiom", "rarity": "gold"},
+                    {"augmentId": "BlueBarrier", "rosterId": 3051, "name": "Blue Barrier", "rarity": "prismatic"},
+                    {"augmentId": "Upgrade_Stormsurge", "rosterId": 3150, "name": "Upgrade: Stormsurge", "rarity": "gold"},
+                    {"augmentId": "GoH_PentakillAug_Q", "rosterId": 3170, "name": "HEAVY", "rarity": "gold"},
+                    {"augmentId": "Quest_UltraHydra", "rosterId": 2141, "name": "Ultra Hydra", "rarity": "prismatic"},
+                    {"augmentId": "NotInRegistry", "rosterId": 9999, "name": "Not In Registry", "rarity": "gold"},
+                ],
+            },
+        }
+        rosters_by_locale = {"zh_tw": [{"augmentNameId": "ArcaneAxiom", "nameTRA": "奧術公理"}]}
+
+        catalog = build_base_catalog(
+            roster=roster,
+            arena_by_locale={"en": {"augments": []}},
+            stringtables_by_locale={"en": {"entries": {}}},
+            fetched_at="2026-10-21T00:00:00+00:00",
+            wiki_rows=[{"name": "Ultra Hydra", "wikiRarity": "prismatic"}],
+            rosters_by_locale=rosters_by_locale,
+            release_manifest=manifest,
+        )
+
+        by_id = {augment["augmentId"]: augment for augment in catalog["augments"]}
+        # Riot's punctuation differs from the registry's; the normalized name still matches
+        self.assertEqual(sorted(by_id), ["ArcaneAxiom", "Quest_UltraHydra", "Upgrade_Stormsurge"])
+        axiom = by_id["ArcaneAxiom"]
+        self.assertEqual(axiom["cdragon"]["membership"], {"source": "release_manifest", "patch": "26.21", "listedName": "Arcane Axiom"})
+        self.assertEqual(axiom["provenance"]["membership"], "release_manifest:augment-release-manifest.json")
+        self.assertEqual(axiom["names"]["zh_tw"], "奧術公理")
+        self.assertEqual(axiom["rarity"], "gold")
+        self.assertFalse(axiom["cdragon"]["kiwi"]["present"])
+        # the wiki admitted Ultra Hydra first; the manifest does not re-admit it
+        self.assertEqual(by_id["Quest_UltraHydra"]["cdragon"]["membership"]["source"], "lol_wiki")
+        report = catalog["reports"]["releaseManifest"]
+        self.assertEqual([row["augmentNameId"] for row in report["admitted"]], ["ArcaneAxiom", "Upgrade_Stormsurge"])
+        self.assertEqual(report["rarityMismatch"][0]["augmentNameId"], "BlueBarrier")
+        self.assertEqual(report["noRegistryRow"], [{"augmentNameId": "GoH_PentakillAug_Q"}, {"augmentNameId": "NotInRegistry"}])
+        self.assertEqual(report["alreadyAdmitted"], ["Quest_UltraHydra"])
+        self.assertEqual(catalog["counts"]["manifestListedRows"], 2)
+        self.assertNotIn("DipDiveDodge", by_id)
+
+    def test_manifest_rows_whose_registry_name_differs_are_not_admitted(self):
+        roster = [{"id": 3118, "augmentNameId": "ArcaneAxiom", "nameTRA": "Something Else", "rarity": "kGold"}]
+        manifest = {"patch": "26.21", "additions": {"rows": [
+            {"augmentId": "ArcaneAxiom", "rosterId": 3118, "name": "Arcane Axiom", "rarity": "gold"},
+        ]}}
+        catalog = build_base_catalog(
+            roster=roster,
+            arena_by_locale={"en": {"augments": []}},
+            stringtables_by_locale={"en": {"entries": {}}},
+            fetched_at="2026-10-21T00:00:00+00:00",
+            release_manifest=manifest,
+        )
+        self.assertEqual(catalog["augments"], [])
+        self.assertEqual(catalog["reports"]["releaseManifest"]["nameMismatch"][0]["augmentNameId"], "ArcaneAxiom")
+
     def test_without_wiki_rows_the_kiwi_gate_alone_decides(self):
         catalog = build_base_catalog(
             roster=[{"augmentNameId": "Quest_UltraHydra", "nameTRA": "Ultra Hydra", "rarity": "kPrismatic"}],

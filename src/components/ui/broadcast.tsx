@@ -22,12 +22,12 @@ export function Delta({ value, className = "", title }: { value: number | null |
   );
 }
 
-/** Pre-v3 tier group label ("God Tier / S+" …): Inter, uppercase, tinted. */
+/** Tier group label ("God Tier / S+" …): Barlow Condensed 800, uppercase, tinted. */
 export function TierLabel({ tier, children }: { tier: string; children: React.ReactNode }) {
   return <span className={`tier-label ${tierBadgeClass(tier)}`}>{children}</span>;
 }
 
-/** Pre-v3 mini tier badge ("S+"). */
+/** Mini tier badge ("S+"). */
 export function TierMini({ tier }: { tier: string }) {
   return <span className={`tier-mini ${tierBadgeClass(tier)}`}>{tier}</span>;
 }

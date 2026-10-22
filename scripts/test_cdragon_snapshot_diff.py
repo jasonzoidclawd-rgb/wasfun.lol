@@ -161,6 +161,30 @@ class CDragonSnapshotDiffTests(unittest.TestCase):
         self.assertTrue(event["is_hotfix"])
         self.assertEqual(event["source_patch_label"], "26.13")
 
+    def test_patch_day_diff_across_client_versions_is_not_a_hotfix(self):
+        # Riot ships a new patch as a new client major.minor; both snapshots can
+        # already carry the new patch label (the label is relabelled at release).
+        before = snapshot("augment", "latest", "16.20.1", [entity("A", "arcane-comet", tooltip="10")])
+        after = snapshot("augment", "latest", "16.21.1", [entity("A", "arcane-comet", tooltip="12")])
+
+        event = compare_snapshots(before, after, detected_at="2026-10-20T12:00:00Z")[0]
+
+        self.assertEqual(before["source_patch_label"], after["source_patch_label"])
+        self.assertFalse(event["is_hotfix"])
+
+    def test_hotfix_needs_the_same_client_major_minor(self):
+        for old, new, expected in [
+            ("16.13.1", "16.13.2", True),
+            ("16.13", "16.13.1", True),
+            ("16.13.2", "16.14.1", False),
+            ("16.21.9", "17.1.1", False),
+        ]:
+            with self.subTest(old=old, new=new):
+                before = snapshot("augment", "latest", old, [entity("A", "arcane-comet", tooltip="10")])
+                after = snapshot("augment", "latest", new, [entity("A", "arcane-comet", tooltip="12")])
+                event = compare_snapshots(before, after, detected_at="2026-10-20T12:00:00Z")[0]
+                self.assertEqual(event["is_hotfix"], expected)
+
     def test_comparison_is_stable_and_idempotent(self):
         before = snapshot("item", "latest", "16.13.1", [entity("2", "zeta", cost=2), entity("1", "alpha", cost=1)])
         after = snapshot("item", "latest", "16.13.2", [entity("3", "beta", cost=3), entity("1", "alpha", cost=2)])

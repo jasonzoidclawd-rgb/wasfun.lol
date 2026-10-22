@@ -9,14 +9,23 @@
 # never run as the owner and cannot read his home folder.
 #
 # Safe to run again: each step skips what is already done.
+#
+# More runners on the same Mac: RUNNER_NUMBER=2 bash setup-mac-runner.sh adds
+# runner mac-mini-ci-2 in /Users/ci/actions-runner-2 with its own service
+# (lol.wasfun.ci-runner-2), same user and label, so two jobs run at once. It
+# never touches runner 1, which keeps its original names.
 set -euo pipefail
 
 REPO="jasonzoidclawd-rgb/wasfun.lol"
 CI_USER="ci"
 CI_HOME="/Users/$CI_USER"
-RUNNER_DIR="$CI_HOME/actions-runner"
-PLIST="/Library/LaunchDaemons/lol.wasfun.ci-runner.plist"
-LABEL="lol.wasfun.ci-runner"
+N="${RUNNER_NUMBER:-1}"
+[[ "$N" =~ ^[1-9]$ ]] || { echo "RUNNER_NUMBER must be 1-9" >&2; exit 1; }
+if [[ "$N" == 1 ]]; then SUFFIX=""; else SUFFIX="-$N"; fi
+RUNNER_DIR="$CI_HOME/actions-runner$SUFFIX"
+RUNNER_NAME="mac-mini-ci$SUFFIX"
+LABEL="lol.wasfun.ci-runner$SUFFIX"
+PLIST="/Library/LaunchDaemons/$LABEL.plist"
 TOOLCACHE="/Users/runner/hostedtoolcache"
 
 say() { printf '\n==> %s\n' "$*"; }
@@ -129,8 +138,8 @@ else
   say "Registering the runner with GitHub (label wasfun-ci)"
   token="$(gh api -X POST "repos/$REPO/actions/runners/registration-token" --jq .token)"
   sudo -u "$CI_USER" -H env PATH="$BREW_BIN:/usr/bin:/bin:/usr/sbin:/sbin" \
-    bash -c 'cd "$1" && ./config.sh --url "https://github.com/$2" --token "$3" --labels wasfun-ci --name mac-mini-ci --unattended --replace' \
-    _ "$RUNNER_DIR" "$REPO" "$token"
+    bash -c 'cd "$1" && ./config.sh --url "https://github.com/$2" --token "$3" --labels wasfun-ci --name "$4" --unattended --replace' \
+    _ "$RUNNER_DIR" "$REPO" "$token" "$RUNNER_NAME"
 fi
 
 say "Starting the runner at boot as '$CI_USER'"
@@ -161,12 +170,12 @@ sudo launchctl bootstrap system "$PLIST"
 
 say "Waiting for GitHub to see the runner"
 for _ in $(seq 1 20); do
-  status="$(gh api "repos/$REPO/actions/runners" --jq '.runners[] | select(.name=="mac-mini-ci") | .status' 2>/dev/null || true)"
+  status="$(gh api "repos/$REPO/actions/runners" --jq '.runners[] | select(.name=="'"$RUNNER_NAME"'") | .status' 2>/dev/null || true)"
   [[ "$status" == "online" ]] && break
   sleep 3
 done
 if [[ "${status:-}" == "online" ]]; then
-  say "Done: runner 'mac-mini-ci' is online. You can merge PR #137 now."
+  say "Done: runner '$RUNNER_NAME' is online."
 else
   die "runner is not online yet; log: sudo tail -50 $RUNNER_DIR/runner.log"
 fi
