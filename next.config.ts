@@ -5,6 +5,9 @@ const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
 const nextConfig: NextConfig = {
   outputFileTracingRoot: process.cwd(),
+  // Seconds a page may take to prerender (default 60). The Mac mini CI runs
+  // two site builds at once, and under that load ordinary pages went past 60 s.
+  staticPageGenerationTimeout: 180,
   // Allow CommunityDragon champion icons
   images: {
     remotePatterns: [
