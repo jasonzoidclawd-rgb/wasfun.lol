@@ -3,6 +3,7 @@ import { AdSlot } from "@/components/ads/AdSlot";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { HeadlinerStrip } from "@/components/patch-notes/HeadlinerStrip";
 import { MayhemAugments } from "@/components/patch-notes/MayhemAugments";
+import { MayhemLead } from "@/components/patch-notes/MayhemLead";
 import {
   PatchNotesView,
   type RemovedPatchAugment,
@@ -191,6 +192,12 @@ export default async function PatchNotesPage({
           entities={entities}
           mayhem={
             <>
+              <MayhemLead
+                notes={current?.modeNotes?.mayhem}
+                locale={locale}
+                patch={current?.version ?? data.patch}
+                sourceUrl={sourceUrl}
+              />
               {headliners ? <HeadlinerStrip file={headliners} locale={locale} /> : null}
               <MayhemAugments
                 notes={current?.modeNotes?.mayhem}
