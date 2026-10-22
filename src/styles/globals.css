@@ -59,7 +59,6 @@
   --font-body: var(--font-barlow-latin-ext), var(--font-barlow-vietnamese), var(--font-barlow), "Barlow", system-ui, -apple-system, "PingFang TC",
     "PingFang SC", "Microsoft JhengHei", "Microsoft YaHei", "Hiragino Sans",
     "Noto Sans CJK TC", "Noto Sans CJK SC", "Noto Sans CJK JP", "Noto Sans CJK KR", sans-serif;
-  --font-badge: var(--font-inter), "Inter", system-ui, sans-serif;
 }
 
 /* ─── Base styles ─── */
@@ -84,7 +83,6 @@ body {
 @layer components {
 /* ─── Broadcast type & controls ─── */
 .font-display { font-family: var(--font-display); }
-.font-badge { font-family: var(--font-badge); }
 .tabular { font-variant-numeric: tabular-nums; }
 
 /* Page wrapper: 1400px column with the prototype's fluid gutter. */
@@ -199,16 +197,44 @@ body {
   border-color: oklch(0.74 0.19 295 / 0.6);
 }
 
-/* ─── Tier badge colors (pre-v3 badges, kept) ───
-   Group label: Inter 700 12/16 uppercase .025em, 4px 12px, radius 6.
-   Mini badge:  Inter 600 11/16, 2px 6px, radius 4. */
-@layer components { .tier-label { display: inline-block; padding: 4px 12px; border-radius: 6px; font: 700 12px/16px var(--font-badge); letter-spacing: .025em; text-transform: uppercase; }
-.tier-mini { display: inline-block; padding: 2px 6px; border-radius: 4px; font: 600 11px/16px var(--font-badge); } }
-.tier-god    { background: rgba(255, 70, 85, 0.15); color: #ff4655; border: 1px solid rgba(255, 70, 85, 0.3); }
-.tier-strong { background: rgba(255, 140, 0, 0.15); color: #ff8c00; border: 1px solid rgba(255, 140, 0, 0.3); }
-.tier-good   { background: rgba(59, 130, 246, 0.15); color: #3b82f6; border: 1px solid rgba(59, 130, 246, 0.3); }
-.tier-avg    { background: rgba(34, 197, 94, 0.15); color: #22c55e; border: 1px solid rgba(34, 197, 94, 0.3); }
-.tier-weak   { background: rgba(107, 114, 128, 0.15); color: #6b7280; border: 1px solid rgba(107, 114, 128, 0.3); }
+/* ─── Tier badges ───
+   Tier letters in Oswald 700 (owner pick 2026-10-14) inside the augment icon's
+   chrome ring, recolored by tier like the entity frames (.ent): a conic chrome
+   border all around, a glow, and for S+ and S a spinning ring and a sheen.
+   The ring is a border-box gradient whose angle animates through @property;
+   a browser without @property shows the same ring standing still. Nothing
+   moves under prefers-reduced-motion. --font-tier sits in the plain :root
+   below, not @theme: Tailwind drops @theme tokens no utility uses.
+   Group label: 700 12/16 uppercase .06em, 4px 12px, radius 6.
+   Mini badge:  700 12/16, 2px 6px, radius 4. */
+@layer components { .tier-label { display: inline-block; padding: 4px 12px; border-radius: 6px; font: 700 12px/16px var(--font-tier); letter-spacing: .06em; text-transform: uppercase; }
+.tier-mini { display: inline-block; padding: 2px 6px; border-radius: 4px; font: 700 12px/16px var(--font-tier); } }
+@property --tier-spin { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes tier-spin { to { --tier-spin: 1turn; } }
+@keyframes tier-sheen { 0%, 55% { transform: translateX(-140%) skewX(-20deg); } 82%, 100% { transform: translateX(260%) skewX(-20deg); } }
+.tier-god, .tier-strong, .tier-good, .tier-avg, .tier-weak {
+  --g-hi: var(--g); --g-lo: var(--g); --g-glow: transparent;
+  position: relative; overflow: hidden; isolation: isolate; font-family: var(--font-tier); color: var(--g);
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(var(--tier-fill), var(--tier-fill)) padding-box,
+    conic-gradient(from var(--tier-spin), var(--g-hi), var(--g), var(--g-lo), var(--g), var(--g-hi), var(--g-lo), var(--g-hi)) border-box;
+  --tier-fill: color-mix(in srgb, var(--g) 14%, var(--color-bg-card));
+  box-shadow: 0 0 8px var(--g-glow);
+}
+.tier-god    { --g: #ff4655; --g-hi: #ffd36b; --g-lo: #8a1020; --g-glow: rgba(255, 70, 85, .5); animation: tier-spin 5s linear infinite; }
+.tier-strong { --g: #ff8c00; --g-hi: #ffe0b0; --g-lo: #8a4a00; --g-glow: rgba(255, 140, 0, .38); animation: tier-spin 9s linear infinite; }
+.tier-good   { --g: #3b82f6; --g-hi: #dbeafe; --g-lo: #1e3a8a; --g-glow: rgba(59, 130, 246, .25); }
+.tier-avg    { --g: #22c55e; --g-hi: #dcfce7; --g-lo: #14532d; --g-glow: rgba(34, 197, 94, .18); }
+.tier-weak   { --g: #6b7280; }
+.tier-god::after, .tier-strong::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 45%; z-index: -1; pointer-events: none;
+  transform: translateX(-140%) skewX(-20deg); animation: tier-sheen 4.4s ease-in-out infinite;
+  background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.28), rgba(255,255,255,0)); }
+.tier-strong::after { animation-duration: 6s; }
+@media (prefers-reduced-motion: reduce) {
+  .tier-god, .tier-strong { animation: none; }
+  .tier-god::after, .tier-strong::after { display: none; }
+}
 
 /* ─── Augment rarity badges ─── */
 .rarity-prismatic { background: rgba(200, 150, 255, 0.15); color: var(--color-rarity-prismatic); border: 1px solid rgba(200, 150, 255, 0.4); }
@@ -241,6 +267,7 @@ body {
    (src/lib/__tests__/grade-chip-contrast.test.ts). The site is dark today;
    the light set applies under [data-theme="light"]. */
 :root {
+  --font-tier: var(--font-oswald), "Oswald", var(--font-display);
   --grade-S-fill: #3987e5; --grade-S-ink: #0e1116;
   --grade-A-fill: #1c5cab; --grade-A-ink: #ffffff;
   --grade-B-fill: #383835; --grade-B-ink: #ffffff;
@@ -260,7 +287,7 @@ body {
   --grade-S-edge: #1c5cab; --grade-A-edge: #2f6fbf; --grade-B-edge: #6b6b66; --grade-C-edge: #c0413f; --grade-D-edge: #c93a39;
 }
 .grade-chip { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px;
-  border-radius: 6px; font-weight: 800; font-size: 15px; line-height: 1; flex: none; border: 2px solid transparent; }
+  border-radius: 6px; font-family: var(--font-tier); font-weight: 700; font-size: 16px; line-height: 1; flex: none; border: 2px solid transparent; }
 .grade-chip.is-S { background: var(--grade-S-fill); color: var(--grade-S-ink); }
 .grade-chip.is-A { background: var(--grade-A-fill); color: var(--grade-A-ink); }
 .grade-chip.is-B { background: var(--grade-B-fill); color: var(--grade-B-ink); }

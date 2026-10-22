@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useMemo, useRef } from "react";
+import { useState, useEffect, useCallback, useMemo, useRef, type CSSProperties } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 import {
@@ -1002,7 +1002,7 @@ function App() {
               <div
                 className={`badge badge-grade-${candidate.grade}`}
                 key={card.augment.slug}
-                style={{ left: pos.left, top: pos.top, borderColor: grade.color }}
+                style={{ left: pos.left, top: pos.top, "--g": grade.color } as CSSProperties}
               >
                 {card.augment.lifecycle === "added" && (
                   <span className="badge-new">NEW</span>
