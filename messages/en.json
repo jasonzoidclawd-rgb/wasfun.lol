@@ -1803,5 +1803,14 @@
     "trackHeading": "Augments unlocked on this band's track",
     "source": "Band names and rules are Riot's own text from the game client.",
     "openPick": "Open the Pick screen →"
+  },
+  "augTag": {
+    "wr": "WR {value}%",
+    "pr": "PR {value}%",
+    "noStats": "No games measured yet",
+    "scope": "Grade, WR and PR across all champions, as the source publishes them"
+  },
+  "gameText": {
+    "keywordOnHit": "On-Hit"
   }
 }

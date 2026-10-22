@@ -301,6 +301,8 @@ body {
 .grade-chip.is-open.is-D { border-color: var(--grade-D-edge); }
 .grade-chip.is-dashed { border-style: dashed; }
 .grade-chip.is-lg { width: 44px; height: 44px; font-size: 22px; border-radius: 10px; }
+/* the letter inside an augment mention's metadata line (AugmentMeta) */
+.grade-chip.is-sm { width: 20px; height: 20px; font-size: 11.5px; border-radius: 5px; border-width: 1.5px; }
 
 /* No ads on the Pick screen, even if an ad script survived a client-side navigation. */
 body:has([data-pick-screen]) ins.adsbygoogle,

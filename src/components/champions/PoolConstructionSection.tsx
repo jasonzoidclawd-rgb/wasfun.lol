@@ -1,4 +1,6 @@
 import { AugmentIcon } from "@/components/augments/AugmentIcon";
+import { AugmentMeta } from "@/components/augments/AugmentMeta";
+import type { AugmentTagMeta } from "@/lib/augments/tag-meta";
 import { GoogleSignInButton } from "@/components/auth/GoogleSignInButton";
 import { Link } from "@/i18n/navigation";
 import { Tooltip } from "@/components/ui/Tooltip";
@@ -33,6 +35,8 @@ export type TailoredHighlight = {
     kit_tags?: string[];
   };
   score: number;
+  /** letter, WR and PR across all champions; undefined with the kill switch off */
+  meta?: AugmentTagMeta | null;
 };
 
 type GateCopy = {
@@ -206,13 +210,14 @@ export function PoolConstructionSection({
             <div>
               <h3 className="bc-label">{highlightsTitle}</h3>
               <ol className="mt-3 border-t border-[var(--color-border-hover)]">
-                {highlights.map(({ aug, score }) => (
+                {highlights.map(({ aug, score, meta }) => (
                   <li key={aug.slug} className="border-b border-[var(--color-border-row)]">
                     <Tooltip content={aug.wikiDescription ?? aug.description}>
                       <Link href={`/augments/${aug.slug}`} className="grid min-h-14 grid-cols-[36px_minmax(0,1fr)_auto] items-center gap-x-3 py-2 hover:bg-[var(--color-bg-card)]">
                         <AugmentIcon src={aug.icon} name={aug.name} rarity={aug.rarity} label={rarityLabel(aug.rarity)} size={36} />
                         <span className="min-w-0">
                           <span className="block truncate font-display text-[17px] font-bold uppercase leading-[1.1] text-[var(--color-text-primary)]">{aug.name}</span>
+                          <AugmentMeta meta={meta} className="mt-1" />
                           {(aug.kit_tags ?? []).length > 0 && (
                             <span className="mt-0.5 block truncate text-[12.5px] text-[var(--color-text-muted)]">{(aug.kit_tags ?? []).join(" · ")}</span>
                           )}

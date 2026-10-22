@@ -1803,5 +1803,14 @@
     "trackHeading": "Aumentos que desbloquea la ruta de esta banda",
     "source": "Los nombres y reglas de las bandas son texto de Riot tomado del cliente del juego.",
     "openPick": "Abrir la pantalla Elegir →"
+  },
+  "augTag": {
+    "wr": "WR {value}%",
+    "pr": "PR {value}%",
+    "noStats": "Aún no hay partidas medidas",
+    "scope": "Nota, WR y PR de todos los campeones, tal como los publica la fuente"
+  },
+  "gameText": {
+    "keywordOnHit": "Al impactar"
   }
 }

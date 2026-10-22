@@ -1803,5 +1803,14 @@
     "trackHeading": "Lõi Nâng Cấp mở khóa trên lộ trình của ban nhạc này",
     "source": "Tên ban nhạc và luật là văn bản gốc của Riot trong máy khách trò chơi.",
     "openPick": "Mở màn hình Chọn →"
+  },
+  "augTag": {
+    "wr": "WR {value}%",
+    "pr": "PR {value}%",
+    "noStats": "Chưa có trận nào được đo",
+    "scope": "Hạng, WR và PR trên mọi tướng, theo đúng số nguồn công bố"
+  },
+  "gameText": {
+    "keywordOnHit": "Trên đòn đánh"
   }
 }

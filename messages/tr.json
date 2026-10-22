@@ -1803,5 +1803,14 @@
     "trackHeading": "Bu grubun yolunda açılan güçlendirmeler",
     "source": "Grup adları ve kurallar, oyun istemcisindeki Riot'un kendi metnidir.",
     "openPick": "Seçim ekranını aç →"
+  },
+  "augTag": {
+    "wr": "WR {value}%",
+    "pr": "PR {value}%",
+    "noStats": "Henüz ölçülen oyun yok",
+    "scope": "Tüm şampiyonlar için not, WR ve PR, kaynağın yayımladığı şekliyle"
+  },
+  "gameText": {
+    "keywordOnHit": "İsabet Etkisi"
   }
 }

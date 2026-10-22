@@ -16,17 +16,28 @@ still offered:
 While a manifest is active, a CDragon name-key removal of an augment it does not
 list (26.21: Multishot) needs a second removed/disabled source before it wins.
 
+Additions (owner decision 2026-10-21, "Riot list now"): a manifest may also list
+the augments Riot's official notes add. The base-catalog scraper admits a listed
+registry row only when its id, roster id, display name and rarity all match
+(`scrape_mayhem_augments_cdragon.py`), and from the manifest patch on that row
+counts one "release_manifest" live source. A listed addition that no other source
+corroborates (provider games, Tencent live, a kiwi key or the wiki) within
+`additions.corroborationWindowDays` of `additions.listedAt` stops counting as live
+and parks as a registry candidate, mirroring the removals' auto-undo.
+
 The manifest is reviewed data in `data/internal/augment-release-manifest.json`.
 """
 
 from __future__ import annotations
 
 import re
+from datetime import date, datetime, timedelta
 
 from data_paths import INTERNAL_DATA_DIR
 
 RELEASE_MANIFEST_PATH = INTERNAL_DATA_DIR / "augment-release-manifest.json"
 DEFAULT_PROVIDER_MIN_GAMES = 1000
+DEFAULT_ADDITION_WINDOW_DAYS = 14
 
 _PATCH_RE = re.compile(r"^(\d+)\.(\d+)")
 
@@ -41,6 +52,24 @@ def _at_or_after(value: object, target: tuple[int, int]) -> bool:
     return key is not None and key >= target
 
 
+def _as_date(value: object) -> date | None:
+    """Calendar date of an ISO date or timestamp; None when unreadable."""
+    text = str(value or "").strip()
+    if not text:
+        return None
+    try:
+        return datetime.fromisoformat(text.replace("Z", "+00:00")).date()
+    except ValueError:
+        return None
+
+
+def manifest_additions(manifest: dict | None) -> list[dict]:
+    """The reviewed addition rows of a manifest (empty when it lists none)."""
+    additions = (manifest or {}).get("additions") if isinstance(manifest, dict) else None
+    rows = additions.get("rows") if isinstance(additions, dict) else None
+    return [row for row in rows or [] if isinstance(row, dict) and row.get("augmentId")]
+
+
 class ReleaseManifest:
     def __init__(
         self,
@@ -49,6 +78,7 @@ class ReleaseManifest:
         structural_patch: str | None,
         tencent_feed: dict | None = None,
         stats_feed: dict | None = None,
+        as_of: object = None,
     ) -> None:
         manifest = manifest if isinstance(manifest, dict) else {}
         self.patch = str(manifest.get("patch") or "")
@@ -61,6 +91,12 @@ class ReleaseManifest:
                 for key in (row.get("augmentId"), row.get("slug")):
                     if key:
                         self._listed.add(str(key))
+        self._additions = {str(row["augmentId"]): row for row in manifest_additions(manifest)}
+        additions = manifest.get("additions") if isinstance(manifest.get("additions"), dict) else {}
+        self._listed_at = _as_date(additions.get("listedAt"))
+        window = additions.get("corroborationWindowDays", DEFAULT_ADDITION_WINDOW_DAYS)
+        self._window_days = int(window) if isinstance(window, (int, float)) else DEFAULT_ADDITION_WINDOW_DAYS
+        self._as_of = _as_date(as_of)
         self._diff_needs_second_source = bool(manifest.get("cdragonDiffNeedsSecondSource"))
         undo = manifest.get("undo") if isinstance(manifest.get("undo"), dict) else {}
         min_games = undo.get("providerMinGames", DEFAULT_PROVIDER_MIN_GAMES)
@@ -95,14 +131,38 @@ class ReleaseManifest:
                 break
         return evidence
 
+    def _addition_expires_on(self) -> date | None:
+        if self._listed_at is None:
+            return None
+        return self._listed_at + timedelta(days=self._window_days)
+
+    def _addition_expired(self) -> bool:
+        """Past the corroboration window, by the catalog's own clock (never without one)."""
+        expires_on = self._addition_expires_on()
+        return expires_on is not None and self._as_of is not None and self._as_of > expires_on
+
     def availability_kwargs(self, augment_id: str | None, slug: str | None) -> dict:
         """Extra resolve_availability arguments for one catalog row."""
         if not self.active:
             return {}
-        if not self._is_listed(augment_id, slug):
-            return {"diff_needs_second_source": self._diff_needs_second_source}
-        undone_by = self._undone_by(augment_id, slug)
-        return {
-            "release_removed": not undone_by,
-            "release_signal": {"patch": self.patch, "listed": True, "undoneBy": undone_by},
-        }
+        if self._is_listed(augment_id, slug):
+            undone_by = self._undone_by(augment_id, slug)
+            return {
+                "release_removed": not undone_by,
+                "release_signal": {"patch": self.patch, "listed": True, "undoneBy": undone_by},
+            }
+        kwargs: dict = {"diff_needs_second_source": self._diff_needs_second_source}
+        if augment_id and augment_id in self._additions:
+            corroborated_by = self._undone_by(augment_id, slug)
+            expired = self._addition_expired()
+            expires_on = self._addition_expires_on()
+            kwargs["release_added"] = bool(corroborated_by) or not expired
+            kwargs["release_signal"] = {
+                "patch": self.patch,
+                "listedAddition": True,
+                "corroboratedBy": corroborated_by,
+                "expired": expired,
+                "listedAt": self._listed_at.isoformat() if self._listed_at else None,
+                "expiresOn": expires_on.isoformat() if expires_on else None,
+            }
+        return kwargs

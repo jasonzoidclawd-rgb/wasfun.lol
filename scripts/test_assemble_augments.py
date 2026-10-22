@@ -5,8 +5,10 @@ import unittest
 from assemble_augments import (
     assemble_catalog,
     build_cdragon_row,
+    is_patch_removed,
     lifecycle_for_availability,
     preferred_icon_url,
+    removed_snapshot_event_slugs,
     resolve_availability,
 )
 
@@ -434,6 +436,53 @@ class AvailabilityResolverTests(unittest.TestCase):
         self.assertEqual(row["availability"]["status"], "removed")
         self.assertEqual(row["flags"]["lifecycle"], "removed")
         self.assertTrue(row["availability"]["signals"]["tombstone"]["removed"])
+
+
+class RemovalEventKeyTests(unittest.TestCase):
+    """26.21 dry run: Poro Stampede's removal event carries the registry slug
+    `poro-charge_-active`, the catalog row the display slug `poro-stampede`."""
+
+    PATCH_EVENTS = {
+        "events": [
+            {"entity_type": "augment", "change_kind": "removed", "slug": "poro-charge_-active", "canonical_id": "PoroCharge_Active"},
+            {"entity_type": "augment", "change_kind": "removed", "slug": "high-roller", "canonical_id": "ARAM_HighRoller"},
+            {"entity_type": "augment", "change_kind": "text", "slug": "jeweled-gauntlet", "canonical_id": "ARAM_JeweledGauntlet"},
+            {"entity_type": "item", "change_kind": "removed", "slug": "some-item", "canonical_id": "223069"},
+        ]
+    }
+
+    def test_removal_keys_carry_slug_and_registry_id_for_augments_only(self):
+        keys = removed_snapshot_event_slugs(self.PATCH_EVENTS)
+        self.assertEqual(keys, {"poro-charge_-active", "PoroCharge_Active", "high-roller", "ARAM_HighRoller"})
+
+    def test_row_with_display_slug_is_removed_through_its_registry_id(self):
+        keys = removed_snapshot_event_slugs(self.PATCH_EVENTS)
+        self.assertTrue(is_patch_removed("poro-stampede", "PoroCharge_Active", keys))
+        self.assertTrue(is_patch_removed("high-roller", None, keys))
+        self.assertFalse(is_patch_removed("jeweled-gauntlet", "ARAM_JeweledGauntlet", keys))
+        self.assertFalse(is_patch_removed(None, None, keys))
+
+    def test_assembled_catalog_removes_a_row_whose_slug_differs_from_the_event_slug(self):
+        base = base_row("PoroCharge_Active", "Poro Stampede")
+        base["cdragon"]["kiwi"] = {"present": True, "keys": ["kiwi_porocharge_name"], "tokens": ["porocharge"]}
+        existing = {"augments": [{"augmentId": "PoroCharge_Active", "slug": "poro-stampede", "name": "Poro Stampede",
+                                   "rarity": "prismatic", "flags": {"lifecycle": "active"},
+                                   "availability": {"status": "confirmed_live", "signals": {"tombstone": {"removed": False}}}}]}
+        identity_map = {"rows": [{"augmentId": "PoroCharge_Active", "slug": "poro-stampede", "name": "Poro Stampede", "lifecycle": "active"}]}
+        wiki = {"augments": {"PoroCharge_Active": {"name": "Poro Stampede", "status": "live", "description": "Poros."}}}
+        output = assemble_catalog(
+            existing_catalog=existing,
+            base_catalog={"augments": [base]},
+            wiki_feed=wiki,
+            winrate_feed={"win_rates": {}},
+            identity_map=identity_map,
+            removed_slugs=removed_snapshot_event_slugs(self.PATCH_EVENTS),
+        )
+        row = next(r for r in output["augments"] if r["augmentId"] == "PoroCharge_Active")
+        self.assertEqual(row["slug"], "poro-stampede")
+        self.assertEqual(row["availability"]["status"], "removed")
+        self.assertIn("cdragon_diff", row["availability"]["signals"]["resolution"]["removedSources"])
+        self.assertEqual(row["flags"]["lifecycle"], "removed")
 
 
 class PreferredIconUrlTests(unittest.TestCase):

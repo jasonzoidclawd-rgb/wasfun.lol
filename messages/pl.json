@@ -1803,5 +1803,14 @@
     "trackHeading": "Ulepszenia odblokowywane na ścieżce tego zespołu",
     "source": "Nazwy zespołów i zasady to tekst Riot z klienta gry.",
     "openPick": "Otwórz ekran Wybór →"
+  },
+  "augTag": {
+    "wr": "WR {value}%",
+    "pr": "PR {value}%",
+    "noStats": "Brak zmierzonych gier",
+    "scope": "Ocena, WR i PR dla wszystkich bohaterów, tak jak publikuje je źródło"
+  },
+  "gameText": {
+    "keywordOnHit": "Przy trafieniu"
   }
 }

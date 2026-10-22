@@ -43,6 +43,7 @@ from cdragon_entity_adapters import normalize_augment_entities
 from cdragon_snapshot_diff import build_snapshot, compare_snapshots
 from data_paths import INTERNAL_DATA_DIR
 from locale_registry import CDRAGON_BY_KEY, NAME_FIELD_BY_CODE
+from release_manifest import RELEASE_MANIFEST_PATH, manifest_additions
 from safe_http import read_limited_response
 
 CDRAGON = "https://raw.communitydragon.org/latest"
@@ -647,6 +648,80 @@ def _wiki_corroborated_roster_augments(
     return sorted(matched.values(), key=lambda item: item[0]["augmentNameId"]), report
 
 
+def _manifest_listed_roster_augments(
+    roster: dict | list,
+    admitted: list[dict],
+    release_manifest: dict | None,
+) -> tuple[list[tuple[dict, dict]], dict]:
+    """Registry rows a reviewed release manifest lists as added (owner decision 2026-10-21).
+
+    26.21: Riot's notes added 35 augments; CDragon's registry carried all of them
+    but with no kiwi name key, the wiki named none, and the same registry also
+    carried 15 rows Riot never shipped (ids 7001-7015). So a listed row joins
+    only when the manifest's augmentId, rosterId, display name and rarity all
+    match one registry row that the kiwi gate and the wiki did not already
+    admit. Every rejection is reported, never guessed around. Membership only:
+    availability is resolved downstream, where the listing is one live source
+    until its corroboration window closes (release_manifest.py).
+    """
+    rows = manifest_additions(release_manifest)
+    patch = str((release_manifest or {}).get("patch") or "")
+    admitted_ids = {augment["augmentId"] for augment in admitted}
+    admitted_names = {
+        normalize_identity_key(name)
+        for augment in admitted
+        for name in [augment.get("name"), *(augment.get("names") or {}).values()]
+        if normalize_identity_key(name)
+    }
+    registry_by_id: dict[str, list[dict]] = {}
+    for row in _roster_rows(roster):
+        registry_by_id.setdefault(str(row["augmentNameId"]), []).append(row)
+
+    matched: dict[str, tuple[dict, dict]] = {}
+    report: dict[str, list] = {
+        "admitted": [],
+        "alreadyAdmitted": [],
+        "noRegistryRow": [],
+        "ambiguous": [],
+        "nameMismatch": [],
+        "rarityMismatch": [],
+    }
+    for listed in rows:
+        augment_id = str(listed["augmentId"])
+        name = str(listed.get("name") or "").strip()
+        token = normalize_identity_key(name)
+        if augment_id in admitted_ids or (token and token in admitted_names):
+            report["alreadyAdmitted"].append(augment_id)
+            continue
+        candidates = registry_by_id.get(augment_id, [])
+        roster_id = listed.get("rosterId")
+        if roster_id is not None:
+            candidates = [row for row in candidates if str(row.get("id")) == str(roster_id)]
+        if not candidates:
+            report["noRegistryRow"].append({"augmentNameId": augment_id})
+            continue
+        if len(candidates) > 1:
+            report["ambiguous"].append({"augmentNameId": augment_id, "rosterIds": [row.get("id") for row in candidates]})
+            continue
+        row = candidates[0]
+        registry_name = str(row.get("nameTRA") or "").strip()
+        if not token or normalize_identity_key(registry_name) != token:
+            report["nameMismatch"].append({"augmentNameId": augment_id, "listedName": name, "registryName": registry_name})
+            continue
+        rarity = _normalize_rarity(row.get("rarity"))
+        if listed.get("rarity") != rarity:
+            report["rarityMismatch"].append({
+                "augmentNameId": augment_id,
+                "listedRarity": listed.get("rarity"),
+                "cdragonRarity": rarity,
+            })
+            continue
+        matched[augment_id] = (row, {"source": "release_manifest", "patch": patch, "listedName": name})
+        report["admitted"].append({"augmentNameId": augment_id, "rosterId": row.get("id"), "listedName": name})
+
+    return sorted(matched.values(), key=lambda item: item[0]["augmentNameId"]), report
+
+
 def _base_row(
     roster_row: dict,
     kiwi_definition: dict | None,
@@ -709,7 +784,11 @@ def _base_row(
     }
     if membership:
         cdragon["membership"] = membership
-        provenance["membership"] = "lol_wiki:ARAM:_Mayhem/Augments"
+        provenance["membership"] = (
+            "release_manifest:augment-release-manifest.json"
+            if membership.get("source") == "release_manifest"
+            else "lol_wiki:ARAM:_Mayhem/Augments"
+        )
 
     return {
         "augmentId": augment_id,
@@ -743,6 +822,7 @@ def build_base_catalog(
     source: str = CDRAGON,
     wiki_rows: list[dict] | None = None,
     rosters_by_locale: dict[str, dict | list] | None = None,
+    release_manifest: dict | None = None,
 ) -> dict:
     """Build the Step 2 CDragon authoritative base catalog.
 
@@ -774,6 +854,11 @@ def build_base_catalog(
         _base_row(roster_row, None, membership=membership, **row_inputs)
         for roster_row, membership in wiki_roster
     )
+    manifest_roster, manifest_report = _manifest_listed_roster_augments(roster, augments, release_manifest)
+    augments.extend(
+        _base_row(roster_row, None, membership=membership, **row_inputs)
+        for roster_row, membership in manifest_roster
+    )
 
     augments.sort(key=lambda augment: augment["augmentId"])
     return {
@@ -802,6 +887,7 @@ def build_base_catalog(
             "CDragon registry presence is definition only; this catalog does not set live availability.",
             "Rows are matched from kiwi stringtable definition tokens to CDragon augmentNameId; kiwi presence is Mayhem definition evidence only.",
             "Rows with cdragon.membership come from registry rows without a readable kiwi name key that the LoL Wiki's Mayhem augment table names by display name and rarity.",
+            "Rows with cdragon.membership.source release_manifest are registry rows the reviewed release manifest lists as added (Riot's notes), matched by augmentNameId, roster id, display name and rarity.",
             "Rows without an arenaApiName are registry/stringtable definitions with no rich arena dataValues/calculations in the fetched endpoint.",
         ],
         "counts": {
@@ -811,8 +897,9 @@ def build_base_catalog(
             "kiwiAmbiguousTokens": len(kiwi_report["ambiguousTokens"]),
             "kiwiAliasedTokens": len(kiwi_report["aliasedTokens"]),
             "wikiCorroboratedRows": len(wiki_report["admitted"]),
+            "manifestListedRows": len(manifest_report["admitted"]),
         },
-        "reports": {"kiwiDefinitions": kiwi_report, "wikiMembership": wiki_report},
+        "reports": {"kiwiDefinitions": kiwi_report, "wikiMembership": wiki_report, "releaseManifest": manifest_report},
         "augments": augments,
     }
 
@@ -882,13 +969,18 @@ def write_base_catalog(path: Path = BASE_CATALOG_PATH) -> dict:
         registry_token_aliases=registry_token_aliases_from_table(alias_table),
         wiki_rows=fetch_wiki_membership_rows(load_json(path)),
         rosters_by_locale=fetch_roster_names_by_locale(),
+        release_manifest=load_json(RELEASE_MANIFEST_PATH) if RELEASE_MANIFEST_PATH.exists() else None,
     )
     path.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    manifest_report = catalog["reports"]["releaseManifest"]
+    rejected = {key: len(rows) for key, rows in manifest_report.items() if key != "admitted" and rows}
     print(
         f"  Mayhem base catalog: {catalog['counts']['augments']} augments; "
         f"{catalog['counts']['richEndpointMatches']} rich endpoint matches; "
         f"{catalog['counts']['withTooltip']} with tooltip; "
-        f"{catalog['counts']['wikiCorroboratedRows']} admitted by wiki name (no readable kiwi key)"
+        f"{catalog['counts']['wikiCorroboratedRows']} admitted by wiki name (no readable kiwi key); "
+        f"{catalog['counts']['manifestListedRows']} admitted by release manifest"
+        + (f" (not admitted: {rejected})" if rejected else "")
     )
     print(f"  → {path.name} written")
     return catalog

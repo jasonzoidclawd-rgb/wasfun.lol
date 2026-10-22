@@ -1803,5 +1803,14 @@
     "trackHeading": "Augments débloqués sur le parcours de ce groupe",
     "source": "Les noms et règles des groupes sont le texte de Riot, tiré du client du jeu.",
     "openPick": "Ouvrir l'écran Choix →"
+  },
+  "augTag": {
+    "wr": "WR {value}%",
+    "pr": "PR {value}%",
+    "noStats": "Aucune partie mesurée pour l'instant",
+    "scope": "Note, WR et PR sur tous les champions, tels que la source les publie"
+  },
+  "gameText": {
+    "keywordOnHit": "À l'impact"
   }
 }

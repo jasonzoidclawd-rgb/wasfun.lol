@@ -105,3 +105,28 @@ export function matchTimelineUrl(
 export function platformStatusUrl(platformRoute: RiotPlatformRoute = "na1"): string {
   return `${riotPlatformBaseUrl(platformRoute)}/lol/status/v4/platform-data`;
 }
+
+/** The regional host that serves a platform's account-v1 and match-v5 calls. */
+export function regionalRouteForPlatform(platformRoute: RiotPlatformRoute): RiotRegionalRoute {
+  switch (platformRoute) {
+    case "br1":
+    case "la1":
+    case "la2":
+    case "na1":
+      return "americas";
+    case "jp1":
+    case "kr":
+      return "asia";
+    case "eun1":
+    case "euw1":
+    case "me1":
+    case "ru":
+    case "tr1":
+      return "europe";
+    case "oc1":
+    case "sg2":
+    case "tw2":
+    case "vn2":
+      return "sea";
+  }
+}

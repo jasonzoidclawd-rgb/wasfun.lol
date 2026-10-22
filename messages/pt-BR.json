@@ -1803,5 +1803,14 @@
     "trackHeading": "Aumentos liberados na trilha desta banda",
     "source": "Os nomes e regras das bandas são texto da própria Riot, do cliente do jogo.",
     "openPick": "Abrir a tela Escolha →"
+  },
+  "augTag": {
+    "wr": "WR {value}%",
+    "pr": "PR {value}%",
+    "noStats": "Nenhuma partida medida ainda",
+    "scope": "Nota, WR e PR de todos os campeões, como a fonte publica"
+  },
+  "gameText": {
+    "keywordOnHit": "Ao Acertar"
   }
 }

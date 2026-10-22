@@ -1803,5 +1803,14 @@
     "trackHeading": "Verstärkungen, die der Pfad dieser Band freischaltet",
     "source": "Bandnamen und Regeln sind Riots eigener Text aus dem Spielclient.",
     "openPick": "Wahlbildschirm öffnen →"
+  },
+  "augTag": {
+    "wr": "WR {value}%",
+    "pr": "PR {value}%",
+    "noStats": "Noch keine Spiele gemessen",
+    "scope": "Note, WR und PR über alle Champions, wie die Quelle sie veröffentlicht"
+  },
+  "gameText": {
+    "keywordOnHit": "Treffereffekt"
   }
 }

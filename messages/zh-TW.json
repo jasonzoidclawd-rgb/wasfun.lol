@@ -1803,5 +1803,14 @@
     "trackHeading": "此樂團路線解鎖的增強",
     "source": "樂團名稱與規則皆為 Riot 遊戲用戶端原文。",
     "openPick": "開啟選擇畫面 →"
+  },
+  "augTag": {
+    "wr": "WR {value}%",
+    "pr": "PR {value}%",
+    "noStats": "尚無對局數據",
+    "scope": "評級、WR 與 PR 為所有英雄合計，依來源公布值顯示"
+  },
+  "gameText": {
+    "keywordOnHit": "命中效果"
   }
 }

@@ -68,7 +68,6 @@ export const LEGACY_MAYHEM_NAMES: Record<string, string> = {
   MAYHEM_TELEMETRY_ENDPOINT: "env: overlay runtime",
   MAYHEM_DEVICE_TOKEN: "env: overlay runtime",
   MAYHEM_START: "game-mode constant, not brand",
-  MAYHEM_END: "game-mode constant, not brand",
   MAYHEM_EXCLUSIVE_ITEMS: "game-mode constant, not brand",
   MAYHEM_DESCRIPTION_OVERRIDES: "game-mode constant, not brand",
   MAYHEM_PRICE_OVERRIDES: "game-mode constant, not brand",
