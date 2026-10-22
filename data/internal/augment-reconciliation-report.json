@@ -44,10 +44,10 @@
       "conflict"
     ],
     "byStatus": {
-      "confirmed_live": 215,
+      "confirmed_live": 252,
       "candidate_registry_present": 1,
       "disabled": 8,
-      "removed": 59,
+      "removed": 57,
       "unverified_legacy": 1,
       "conflict": 0
     },
@@ -2373,7 +2373,7 @@
     ]
   },
   "removed": {
-    "count": 59,
+    "count": 57,
     "augments": [
       {
         "slug": "bounce-of-the-poro-king",
@@ -4006,58 +4006,6 @@
         }
       },
       {
-        "slug": "multishot",
-        "augmentId": "ARAM_Multishot",
-        "name": "Multishot",
-        "signals": {
-          "cdragon_registry": {
-            "present": true,
-            "augmentId": "ARAM_Multishot",
-            "definitionPlaceholder": false
-          },
-          "kiwi": {
-            "present": false,
-            "keys": [],
-            "tokens": []
-          },
-          "wiki": {
-            "present": true,
-            "status": "live",
-            "availabilityNotes": [],
-            "hasDescription": true,
-            "hasNotes": false,
-            "wikiFetchedAt": "2026-10-21T15:32:33+00:00"
-          },
-          "tencent": {
-            "status": "live"
-          },
-          "telemetry": {
-            "status": null
-          },
-          "cdragon_diff": {
-            "removed": true,
-            "heldForSecondSource": true
-          },
-          "tombstone": {
-            "removed": true
-          },
-          "existing_catalog": {
-            "slug": "multishot",
-            "lifecycle": "active"
-          },
-          "resolution": {
-            "liveSources": [
-              "wiki",
-              "tencent"
-            ],
-            "disabledSources": [],
-            "removedSources": [
-              "tombstone"
-            ]
-          }
-        }
-      },
-      {
         "slug": "mystery-augment",
         "augmentId": null,
         "name": "???",
@@ -5571,68 +5519,6 @@
               "tencent",
               "tombstone"
             ]
-          }
-        }
-      },
-      {
-        "slug": "yowch-my-coins",
-        "augmentId": "ARAM_YowchMyCoins",
-        "name": "Yowch, My Coins!",
-        "signals": {
-          "cdragon_registry": {
-            "present": true,
-            "augmentId": "ARAM_YowchMyCoins",
-            "definitionPlaceholder": false
-          },
-          "kiwi": {
-            "present": true,
-            "keys": [
-              "kiwi_ouchmycoins_name",
-              "kiwi_ouchmycoins_summary",
-              "kiwi_ouchmycoins_tooltip"
-            ],
-            "tokens": [
-              "ouchmycoins"
-            ]
-          },
-          "wiki": {
-            "present": true,
-            "status": "live",
-            "availabilityNotes": [],
-            "hasDescription": true,
-            "hasNotes": false,
-            "wikiFetchedAt": "2026-10-21T15:32:33+00:00"
-          },
-          "tencent": {
-            "status": "live"
-          },
-          "telemetry": {
-            "status": null
-          },
-          "cdragon_diff": {
-            "removed": false
-          },
-          "tombstone": {
-            "removed": false
-          },
-          "existing_catalog": {
-            "slug": "yowch-my-coins",
-            "lifecycle": "active"
-          },
-          "resolution": {
-            "liveSources": [
-              "wiki",
-              "tencent"
-            ],
-            "disabledSources": [],
-            "removedSources": [
-              "release_manifest"
-            ]
-          },
-          "release_manifest": {
-            "patch": "26.21",
-            "listed": true,
-            "undoneBy": []
           }
         }
       }

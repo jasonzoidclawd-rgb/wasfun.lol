@@ -1,13 +1,224 @@
 {
   "identity_key": "CDragon augmentNameId",
   "counts": {
-    "cdragon": 0,
+    "cdragon": 35,
     "internal_augments": 6,
     "wiki": 5,
     "arammayhem_win_rate": 2
   },
   "sources": {
-    "cdragon": [],
+    "cdragon": [
+      {
+        "augmentNameId": "ArcaneAxiom",
+        "name": "Arcane Axiom",
+        "slug": "arcane-axiom",
+        "rarity": "gold"
+      },
+      {
+        "augmentNameId": "ArmoredImpact",
+        "name": "Armored Impact",
+        "slug": "armored-impact",
+        "rarity": "gold"
+      },
+      {
+        "augmentNameId": "BEES",
+        "name": "BEES!!!",
+        "slug": "b-e-e-s",
+        "rarity": "gold"
+      },
+      {
+        "augmentNameId": "BigShot",
+        "name": "Big Shot",
+        "slug": "big-shot",
+        "rarity": "prismatic"
+      },
+      {
+        "augmentNameId": "BlueBarrier",
+        "name": "Blue Barrier",
+        "slug": "blue-barrier",
+        "rarity": "silver"
+      },
+      {
+        "augmentNameId": "BouncingBees",
+        "name": "Bouncing Bees",
+        "slug": "bouncing-bees",
+        "rarity": "prismatic"
+      },
+      {
+        "augmentNameId": "BrassBlast",
+        "name": "Brass Blast",
+        "slug": "brass-blast",
+        "rarity": "gold"
+      },
+      {
+        "augmentNameId": "CrimsonCobalt",
+        "name": "CRIMSON COBALT",
+        "slug": "crimson-cobalt",
+        "rarity": "gold"
+      },
+      {
+        "augmentNameId": "DoubleTime",
+        "name": "Double Time",
+        "slug": "double-time",
+        "rarity": "gold"
+      },
+      {
+        "augmentNameId": "EnchantingButterflies",
+        "name": "Enchanting Butterflies",
+        "slug": "enchanting-butterflies",
+        "rarity": "gold"
+      },
+      {
+        "augmentNameId": "FlowOfSpirit",
+        "name": "Flow of Spirit",
+        "slug": "flow-of-spirit",
+        "rarity": "silver"
+      },
+      {
+        "augmentNameId": "Fruitify",
+        "name": "Fruitify",
+        "slug": "fruitify",
+        "rarity": "silver"
+      },
+      {
+        "augmentNameId": "GetJinxed",
+        "name": "Get Jinxed",
+        "slug": "get-jinxed",
+        "rarity": "gold"
+      },
+      {
+        "augmentNameId": "GiftoftheDrowned",
+        "name": "Gift of the Drowned",
+        "slug": "giftofthe-drowned",
+        "rarity": "silver"
+      },
+      {
+        "augmentNameId": "GroupHug",
+        "name": "Group Hug",
+        "slug": "group-hug",
+        "rarity": "prismatic"
+      },
+      {
+        "augmentNameId": "HandsOffTheTalent",
+        "name": "Hands off the Talent",
+        "slug": "hands-off-the-talent",
+        "rarity": "silver"
+      },
+      {
+        "augmentNameId": "HeavyIsTheCrown",
+        "name": "Heavy Is The Crown",
+        "slug": "heavy-is-the-crown",
+        "rarity": "gold"
+      },
+      {
+        "augmentNameId": "JeweledBracelet",
+        "name": "Jeweled Bracelet",
+        "slug": "jeweled-bracelet",
+        "rarity": "gold"
+      },
+      {
+        "augmentNameId": "LichBrain",
+        "name": "Lich Brain",
+        "slug": "lich-brain",
+        "rarity": "silver"
+      },
+      {
+        "augmentNameId": "LonelyWarrior",
+        "name": "Lonely Warrior",
+        "slug": "lonely-warrior",
+        "rarity": "silver"
+      },
+      {
+        "augmentNameId": "MoshMonster",
+        "name": "Mosh Monster",
+        "slug": "mosh-monster",
+        "rarity": "prismatic"
+      },
+      {
+        "augmentNameId": "NoManaNoProblem",
+        "name": "No Mana, No Problem",
+        "slug": "no-mana-no-problem",
+        "rarity": "silver"
+      },
+      {
+        "augmentNameId": "Recoil",
+        "name": "Recoil",
+        "slug": "recoil",
+        "rarity": "gold"
+      },
+      {
+        "augmentNameId": "Salvation",
+        "name": "Salvation",
+        "slug": "salvation",
+        "rarity": "gold"
+      },
+      {
+        "augmentNameId": "SapMagic",
+        "name": "Sap Magic",
+        "slug": "sap-magic",
+        "rarity": "gold"
+      },
+      {
+        "augmentNameId": "Sound_Barrier",
+        "name": "Sound Barrier",
+        "slug": "sound_-barrier",
+        "rarity": "silver"
+      },
+      {
+        "augmentNameId": "StillHere",
+        "name": "Still Here",
+        "slug": "still-here",
+        "rarity": "gold"
+      },
+      {
+        "augmentNameId": "TakeemDownDownDown",
+        "name": "Take'em Down Down Down",
+        "slug": "takeem-down-down-down",
+        "rarity": "gold"
+      },
+      {
+        "augmentNameId": "TheBoomAndTheBass",
+        "name": "The Boom and the Bass",
+        "slug": "the-boom-and-the-bass",
+        "rarity": "gold"
+      },
+      {
+        "augmentNameId": "ThirdTimesTheHarm",
+        "name": "Third Times the Harm",
+        "slug": "third-times-the-harm",
+        "rarity": "prismatic"
+      },
+      {
+        "augmentNameId": "TickleMonster",
+        "name": "Tickle Monster",
+        "slug": "tickle-monster",
+        "rarity": "gold"
+      },
+      {
+        "augmentNameId": "Totentanz",
+        "name": "Totentanz",
+        "slug": "totentanz",
+        "rarity": "prismatic"
+      },
+      {
+        "augmentNameId": "UltimateRecursion",
+        "name": "Ultimate Recursion",
+        "slug": "ultimate-recursion",
+        "rarity": "silver"
+      },
+      {
+        "augmentNameId": "Upgrade_Stormsurge",
+        "name": "Upgrade Stormsurge",
+        "slug": "upgrade_-stormsurge",
+        "rarity": "gold"
+      },
+      {
+        "augmentNameId": "WeaponOfDestiny",
+        "name": "Weapon of Destiny",
+        "slug": "weapon-of-destiny",
+        "rarity": "gold"
+      }
+    ],
     "internal_augments": [
       {
         "sourceKey": "high-roller",

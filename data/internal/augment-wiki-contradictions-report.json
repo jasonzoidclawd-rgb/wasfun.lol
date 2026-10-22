@@ -4,8 +4,8 @@
   "source": "lol_wiki",
   "sourceUrl": "https://wiki.leagueoflegends.com/en-us/ARAM:_Mayhem/Augments",
   "counts": {
-    "existence": 65,
-    "rarity": 2,
+    "existence": 76,
+    "rarity": 3,
     "availability": 14
   },
   "existence": [
@@ -236,6 +236,13 @@
     {
       "kind": "cdragon_only",
       "source": "cdragon",
+      "augmentId": "ArcaneAxiom",
+      "name": "Arcane Axiom",
+      "rarity": "gold"
+    },
+    {
+      "kind": "cdragon_only",
+      "source": "cdragon",
       "augmentId": "BabyKitty",
       "name": "I'm a Baby Kitty Where is Mama",
       "rarity": "prismatic"
@@ -320,9 +327,23 @@
     {
       "kind": "cdragon_only",
       "source": "cdragon",
+      "augmentId": "EnchantingButterflies",
+      "name": "Enchanting Butterflies",
+      "rarity": "gold"
+    },
+    {
+      "kind": "cdragon_only",
+      "source": "cdragon",
       "augmentId": "Equilibrium",
       "name": "Our Healing",
       "rarity": "gold"
+    },
+    {
+      "kind": "cdragon_only",
+      "source": "cdragon",
+      "augmentId": "Fruitify",
+      "name": "Fruitify",
+      "rarity": "silver"
     },
     {
       "kind": "cdragon_only",
@@ -355,6 +376,13 @@
     {
       "kind": "cdragon_only",
       "source": "cdragon",
+      "augmentId": "GroupHug",
+      "name": "Group Hug",
+      "rarity": "prismatic"
+    },
+    {
+      "kind": "cdragon_only",
+      "source": "cdragon",
       "augmentId": "HasteMakesWaste",
       "name": "Haste Makes Waste",
       "rarity": "prismatic"
@@ -369,9 +397,30 @@
     {
       "kind": "cdragon_only",
       "source": "cdragon",
+      "augmentId": "HeavyIsTheCrown",
+      "name": "Heavy Is The Crown",
+      "rarity": "gold"
+    },
+    {
+      "kind": "cdragon_only",
+      "source": "cdragon",
+      "augmentId": "JeweledBracelet",
+      "name": "Jeweled Bracelet",
+      "rarity": "gold"
+    },
+    {
+      "kind": "cdragon_only",
+      "source": "cdragon",
       "augmentId": "LaserHeal",
       "name": "Laser Heal",
       "rarity": "prismatic"
+    },
+    {
+      "kind": "cdragon_only",
+      "source": "cdragon",
+      "augmentId": "LonelyWarrior",
+      "name": "Lonely Warrior",
+      "rarity": "silver"
     },
     {
       "kind": "cdragon_only",
@@ -385,6 +434,13 @@
       "source": "cdragon",
       "augmentId": "RedEnvelopes",
       "name": "Red Envelopes",
+      "rarity": "gold"
+    },
+    {
+      "kind": "cdragon_only",
+      "source": "cdragon",
+      "augmentId": "SapMagic",
+      "name": "Sap Magic",
       "rarity": "gold"
     },
     {
@@ -407,6 +463,20 @@
       "augmentId": "StabbyStabby",
       "name": "Stabby Stabby",
       "rarity": "silver"
+    },
+    {
+      "kind": "cdragon_only",
+      "source": "cdragon",
+      "augmentId": "StillHere",
+      "name": "Still Here",
+      "rarity": "gold"
+    },
+    {
+      "kind": "cdragon_only",
+      "source": "cdragon",
+      "augmentId": "TakeemDownDownDown",
+      "name": "Take'em Down Down Down",
+      "rarity": "gold"
     },
     {
       "kind": "cdragon_only",
@@ -435,6 +505,13 @@
       "augmentId": "Upgrade_MikaelsBlessing",
       "name": "Upgrade Mikael's Blessing",
       "rarity": "prismatic"
+    },
+    {
+      "kind": "cdragon_only",
+      "source": "cdragon",
+      "augmentId": "Upgrade_Stormsurge",
+      "name": "Upgrade Stormsurge",
+      "rarity": "gold"
     },
     {
       "kind": "cdragon_only",
@@ -472,6 +549,14 @@
       "name": "BONK!",
       "wikiRarity": "silver",
       "cdragonRarity": "gold",
+      "note": "CDragon remains rarity authority; this report is evidence only."
+    },
+    {
+      "source": "lol_wiki",
+      "augmentId": "FlowOfSpirit",
+      "name": "Flow of Spirit",
+      "wikiRarity": "gold",
+      "cdragonRarity": "silver",
       "note": "CDragon remains rarity authority; this report is evidence only."
     },
     {

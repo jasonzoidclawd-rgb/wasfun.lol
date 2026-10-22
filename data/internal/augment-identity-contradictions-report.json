@@ -2,12 +2,257 @@
   "identity_key": "CDragon augmentNameId",
   "counts": {
     "identity": 0,
-    "existence": 11,
+    "existence": 46,
     "rarity": 0,
     "availability": 63
   },
   "identity": [],
   "existence": [
+    {
+      "kind": "cdragon_only",
+      "source": "cdragon",
+      "augmentNameId": "ArcaneAxiom",
+      "name": "Arcane Axiom",
+      "rarity": "gold"
+    },
+    {
+      "kind": "cdragon_only",
+      "source": "cdragon",
+      "augmentNameId": "ArmoredImpact",
+      "name": "Armored Impact",
+      "rarity": "gold"
+    },
+    {
+      "kind": "cdragon_only",
+      "source": "cdragon",
+      "augmentNameId": "BEES",
+      "name": "BEES!!!",
+      "rarity": "gold"
+    },
+    {
+      "kind": "cdragon_only",
+      "source": "cdragon",
+      "augmentNameId": "BigShot",
+      "name": "Big Shot",
+      "rarity": "prismatic"
+    },
+    {
+      "kind": "cdragon_only",
+      "source": "cdragon",
+      "augmentNameId": "BlueBarrier",
+      "name": "Blue Barrier",
+      "rarity": "silver"
+    },
+    {
+      "kind": "cdragon_only",
+      "source": "cdragon",
+      "augmentNameId": "BouncingBees",
+      "name": "Bouncing Bees",
+      "rarity": "prismatic"
+    },
+    {
+      "kind": "cdragon_only",
+      "source": "cdragon",
+      "augmentNameId": "BrassBlast",
+      "name": "Brass Blast",
+      "rarity": "gold"
+    },
+    {
+      "kind": "cdragon_only",
+      "source": "cdragon",
+      "augmentNameId": "CrimsonCobalt",
+      "name": "CRIMSON COBALT",
+      "rarity": "gold"
+    },
+    {
+      "kind": "cdragon_only",
+      "source": "cdragon",
+      "augmentNameId": "DoubleTime",
+      "name": "Double Time",
+      "rarity": "gold"
+    },
+    {
+      "kind": "cdragon_only",
+      "source": "cdragon",
+      "augmentNameId": "EnchantingButterflies",
+      "name": "Enchanting Butterflies",
+      "rarity": "gold"
+    },
+    {
+      "kind": "cdragon_only",
+      "source": "cdragon",
+      "augmentNameId": "FlowOfSpirit",
+      "name": "Flow of Spirit",
+      "rarity": "silver"
+    },
+    {
+      "kind": "cdragon_only",
+      "source": "cdragon",
+      "augmentNameId": "Fruitify",
+      "name": "Fruitify",
+      "rarity": "silver"
+    },
+    {
+      "kind": "cdragon_only",
+      "source": "cdragon",
+      "augmentNameId": "GetJinxed",
+      "name": "Get Jinxed",
+      "rarity": "gold"
+    },
+    {
+      "kind": "cdragon_only",
+      "source": "cdragon",
+      "augmentNameId": "GiftoftheDrowned",
+      "name": "Gift of the Drowned",
+      "rarity": "silver"
+    },
+    {
+      "kind": "cdragon_only",
+      "source": "cdragon",
+      "augmentNameId": "GroupHug",
+      "name": "Group Hug",
+      "rarity": "prismatic"
+    },
+    {
+      "kind": "cdragon_only",
+      "source": "cdragon",
+      "augmentNameId": "HandsOffTheTalent",
+      "name": "Hands off the Talent",
+      "rarity": "silver"
+    },
+    {
+      "kind": "cdragon_only",
+      "source": "cdragon",
+      "augmentNameId": "HeavyIsTheCrown",
+      "name": "Heavy Is The Crown",
+      "rarity": "gold"
+    },
+    {
+      "kind": "cdragon_only",
+      "source": "cdragon",
+      "augmentNameId": "JeweledBracelet",
+      "name": "Jeweled Bracelet",
+      "rarity": "gold"
+    },
+    {
+      "kind": "cdragon_only",
+      "source": "cdragon",
+      "augmentNameId": "LichBrain",
+      "name": "Lich Brain",
+      "rarity": "silver"
+    },
+    {
+      "kind": "cdragon_only",
+      "source": "cdragon",
+      "augmentNameId": "LonelyWarrior",
+      "name": "Lonely Warrior",
+      "rarity": "silver"
+    },
+    {
+      "kind": "cdragon_only",
+      "source": "cdragon",
+      "augmentNameId": "MoshMonster",
+      "name": "Mosh Monster",
+      "rarity": "prismatic"
+    },
+    {
+      "kind": "cdragon_only",
+      "source": "cdragon",
+      "augmentNameId": "NoManaNoProblem",
+      "name": "No Mana, No Problem",
+      "rarity": "silver"
+    },
+    {
+      "kind": "cdragon_only",
+      "source": "cdragon",
+      "augmentNameId": "Recoil",
+      "name": "Recoil",
+      "rarity": "gold"
+    },
+    {
+      "kind": "cdragon_only",
+      "source": "cdragon",
+      "augmentNameId": "Salvation",
+      "name": "Salvation",
+      "rarity": "gold"
+    },
+    {
+      "kind": "cdragon_only",
+      "source": "cdragon",
+      "augmentNameId": "SapMagic",
+      "name": "Sap Magic",
+      "rarity": "gold"
+    },
+    {
+      "kind": "cdragon_only",
+      "source": "cdragon",
+      "augmentNameId": "Sound_Barrier",
+      "name": "Sound Barrier",
+      "rarity": "silver"
+    },
+    {
+      "kind": "cdragon_only",
+      "source": "cdragon",
+      "augmentNameId": "StillHere",
+      "name": "Still Here",
+      "rarity": "gold"
+    },
+    {
+      "kind": "cdragon_only",
+      "source": "cdragon",
+      "augmentNameId": "TakeemDownDownDown",
+      "name": "Take'em Down Down Down",
+      "rarity": "gold"
+    },
+    {
+      "kind": "cdragon_only",
+      "source": "cdragon",
+      "augmentNameId": "TheBoomAndTheBass",
+      "name": "The Boom and the Bass",
+      "rarity": "gold"
+    },
+    {
+      "kind": "cdragon_only",
+      "source": "cdragon",
+      "augmentNameId": "ThirdTimesTheHarm",
+      "name": "Third Times the Harm",
+      "rarity": "prismatic"
+    },
+    {
+      "kind": "cdragon_only",
+      "source": "cdragon",
+      "augmentNameId": "TickleMonster",
+      "name": "Tickle Monster",
+      "rarity": "gold"
+    },
+    {
+      "kind": "cdragon_only",
+      "source": "cdragon",
+      "augmentNameId": "Totentanz",
+      "name": "Totentanz",
+      "rarity": "prismatic"
+    },
+    {
+      "kind": "cdragon_only",
+      "source": "cdragon",
+      "augmentNameId": "UltimateRecursion",
+      "name": "Ultimate Recursion",
+      "rarity": "silver"
+    },
+    {
+      "kind": "cdragon_only",
+      "source": "cdragon",
+      "augmentNameId": "Upgrade_Stormsurge",
+      "name": "Upgrade Stormsurge",
+      "rarity": "gold"
+    },
+    {
+      "kind": "cdragon_only",
+      "source": "cdragon",
+      "augmentNameId": "WeaponOfDestiny",
+      "name": "Weapon of Destiny",
+      "rarity": "gold"
+    },
     {
       "kind": "source_only",
       "source": "internal_augments",

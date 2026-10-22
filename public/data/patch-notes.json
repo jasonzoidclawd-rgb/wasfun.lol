@@ -5,7 +5,7 @@
   "sourceKind": "cdragon-structured-diff-v1",
   "status": "fresh",
   "sourceUrl": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-21-notes",
-  "scraped_at": "2026-10-22T04:07:36.024530Z",
+  "scraped_at": "2026-10-22T13:10:17.837733Z",
   "patches": [
     {
       "version": "26.21",
@@ -1028,6 +1028,188 @@
           ]
         }
       ],
+      "modeNotes": {
+        "mayhem": {
+          "source": "riot-notes",
+          "headliners": [
+            "K/DA",
+            "HEARTSTEEL",
+            "True Damage",
+            "Pentakill",
+            "Disco",
+            "Cafe Cuties",
+            "Bees",
+            "Command Line"
+          ],
+          "newAugments": [
+            {
+              "name": "Blue Barrier",
+              "rarity": "silver"
+            },
+            {
+              "name": "Flow of Spirit",
+              "rarity": "silver"
+            },
+            {
+              "name": "Fruitify",
+              "rarity": "silver"
+            },
+            {
+              "name": "Gift of the Drowned",
+              "rarity": "silver"
+            },
+            {
+              "name": "Hands Off The Talent",
+              "rarity": "silver"
+            },
+            {
+              "name": "Lich Brain",
+              "rarity": "silver"
+            },
+            {
+              "name": "Lonely Warrior",
+              "rarity": "silver"
+            },
+            {
+              "name": "No Mana, No Problem",
+              "rarity": "silver"
+            },
+            {
+              "name": "Sound Barrier",
+              "rarity": "silver"
+            },
+            {
+              "name": "Ultimate Recursion",
+              "rarity": "silver"
+            },
+            {
+              "name": "Arcane Axiom",
+              "rarity": "gold"
+            },
+            {
+              "name": "Armored Impact",
+              "rarity": "gold"
+            },
+            {
+              "name": "BEES!!!",
+              "rarity": "gold"
+            },
+            {
+              "name": "Brass Blast",
+              "rarity": "gold"
+            },
+            {
+              "name": "CRIMSON COBALT",
+              "rarity": "gold"
+            },
+            {
+              "name": "Double Time",
+              "rarity": "gold"
+            },
+            {
+              "name": "Enchanting Butterflies",
+              "rarity": "gold"
+            },
+            {
+              "name": "Get Jinxed",
+              "rarity": "gold"
+            },
+            {
+              "name": "Heavy Is The Crown",
+              "rarity": "gold"
+            },
+            {
+              "name": "Jeweled Bracelet",
+              "rarity": "gold"
+            },
+            {
+              "name": "Recoil",
+              "rarity": "gold"
+            },
+            {
+              "name": "Salvation",
+              "rarity": "gold"
+            },
+            {
+              "name": "Sap Magic",
+              "rarity": "gold"
+            },
+            {
+              "name": "Still Here",
+              "rarity": "gold"
+            },
+            {
+              "name": "Take’em Down Down Down",
+              "rarity": "gold"
+            },
+            {
+              "name": "The Boom and the Bass",
+              "rarity": "gold"
+            },
+            {
+              "name": "Tickle Monster",
+              "rarity": "gold"
+            },
+            {
+              "name": "Upgrade: Stormsurge",
+              "rarity": "gold"
+            },
+            {
+              "name": "Weapon Of Destiny",
+              "rarity": "gold"
+            },
+            {
+              "name": "Big Shot",
+              "rarity": "prismatic"
+            },
+            {
+              "name": "Bouncing Bees",
+              "rarity": "prismatic"
+            },
+            {
+              "name": "Group Hug",
+              "rarity": "prismatic"
+            },
+            {
+              "name": "Mosh Monster",
+              "rarity": "prismatic"
+            },
+            {
+              "name": "Third Times The Harm",
+              "rarity": "prismatic"
+            },
+            {
+              "name": "Totentanz",
+              "rarity": "prismatic"
+            }
+          ],
+          "removedAugments": [
+            "Combusting Interest",
+            "Crit 'n Cast",
+            "Critical Missile",
+            "Dimension Shift",
+            "DropBear",
+            "Dropkick",
+            "Fan the Hammer",
+            "Hide on Bush",
+            "High Roller",
+            "Our Healing",
+            "Poro Stampede",
+            "Spiritual Purification",
+            "Ult Bot"
+          ],
+          "counts": {
+            "headliners": 8,
+            "newAugments": 35,
+            "removedAugments": 13,
+            "newByRarity": {
+              "silver": 10,
+              "gold": 19,
+              "prismatic": 6
+            }
+          }
+        }
+      },
       "summary": {
         "totalChanges": 16,
         "byKind": {

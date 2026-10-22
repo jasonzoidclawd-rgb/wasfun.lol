@@ -14,7 +14,189 @@
         "Riot Cashmiir",
         "sternest"
       ],
-      "intro": "Worlds has begun, but time still passes for the rest of us non-professional mortals, so here we’ve got 26.21. This is a pretty chunky patch, with changes to some chunks like Rammus, Sion, Nunu (& Willump), as well as to a bunch of other champions across roles who’ve been on top of the game, either in presence in their role or in power. Others can have a bit more breathing room with the Worlds patch locked in, like Azir, Orianna, and Ryze. Finally, we’ve been seeing Gluttonous Greaves & Hubris overperform on ranged characters in particular, so those are getting nerfed a bit, and maybe Dawncore can work its way into some more builds with buffs. Looking for more information on all things League of Legends? Check out our community-run wiki here ! Wrong patch notes? You can find the TFT patch notes here !"
+      "intro": "Worlds has begun, but time still passes for the rest of us non-professional mortals, so here we’ve got 26.21. This is a pretty chunky patch, with changes to some chunks like Rammus, Sion, Nunu (& Willump), as well as to a bunch of other champions across roles who’ve been on top of the game, either in presence in their role or in power. Others can have a bit more breathing room with the Worlds patch locked in, like Azir, Orianna, and Ryze. Finally, we’ve been seeing Gluttonous Greaves & Hubris overperform on ranged characters in particular, so those are getting nerfed a bit, and maybe Dawncore can work its way into some more builds with buffs. Looking for more information on all things League of Legends? Check out our community-run wiki here ! Wrong patch notes? You can find the TFT patch notes here !",
+      "modeNotes": {
+        "mayhem": {
+          "source": "riot-notes",
+          "headliners": [
+            "K/DA",
+            "HEARTSTEEL",
+            "True Damage",
+            "Pentakill",
+            "Disco",
+            "Cafe Cuties",
+            "Bees",
+            "Command Line"
+          ],
+          "newAugments": [
+            {
+              "name": "Blue Barrier",
+              "rarity": "silver"
+            },
+            {
+              "name": "Flow of Spirit",
+              "rarity": "silver"
+            },
+            {
+              "name": "Fruitify",
+              "rarity": "silver"
+            },
+            {
+              "name": "Gift of the Drowned",
+              "rarity": "silver"
+            },
+            {
+              "name": "Hands Off The Talent",
+              "rarity": "silver"
+            },
+            {
+              "name": "Lich Brain",
+              "rarity": "silver"
+            },
+            {
+              "name": "Lonely Warrior",
+              "rarity": "silver"
+            },
+            {
+              "name": "No Mana, No Problem",
+              "rarity": "silver"
+            },
+            {
+              "name": "Sound Barrier",
+              "rarity": "silver"
+            },
+            {
+              "name": "Ultimate Recursion",
+              "rarity": "silver"
+            },
+            {
+              "name": "Arcane Axiom",
+              "rarity": "gold"
+            },
+            {
+              "name": "Armored Impact",
+              "rarity": "gold"
+            },
+            {
+              "name": "BEES!!!",
+              "rarity": "gold"
+            },
+            {
+              "name": "Brass Blast",
+              "rarity": "gold"
+            },
+            {
+              "name": "CRIMSON COBALT",
+              "rarity": "gold"
+            },
+            {
+              "name": "Double Time",
+              "rarity": "gold"
+            },
+            {
+              "name": "Enchanting Butterflies",
+              "rarity": "gold"
+            },
+            {
+              "name": "Get Jinxed",
+              "rarity": "gold"
+            },
+            {
+              "name": "Heavy Is The Crown",
+              "rarity": "gold"
+            },
+            {
+              "name": "Jeweled Bracelet",
+              "rarity": "gold"
+            },
+            {
+              "name": "Recoil",
+              "rarity": "gold"
+            },
+            {
+              "name": "Salvation",
+              "rarity": "gold"
+            },
+            {
+              "name": "Sap Magic",
+              "rarity": "gold"
+            },
+            {
+              "name": "Still Here",
+              "rarity": "gold"
+            },
+            {
+              "name": "Take’em Down Down Down",
+              "rarity": "gold"
+            },
+            {
+              "name": "The Boom and the Bass",
+              "rarity": "gold"
+            },
+            {
+              "name": "Tickle Monster",
+              "rarity": "gold"
+            },
+            {
+              "name": "Upgrade: Stormsurge",
+              "rarity": "gold"
+            },
+            {
+              "name": "Weapon Of Destiny",
+              "rarity": "gold"
+            },
+            {
+              "name": "Big Shot",
+              "rarity": "prismatic"
+            },
+            {
+              "name": "Bouncing Bees",
+              "rarity": "prismatic"
+            },
+            {
+              "name": "Group Hug",
+              "rarity": "prismatic"
+            },
+            {
+              "name": "Mosh Monster",
+              "rarity": "prismatic"
+            },
+            {
+              "name": "Third Times The Harm",
+              "rarity": "prismatic"
+            },
+            {
+              "name": "Totentanz",
+              "rarity": "prismatic"
+            }
+          ],
+          "removedAugments": [
+            "Combusting Interest",
+            "Crit 'n Cast",
+            "Critical Missile",
+            "Dimension Shift",
+            "DropBear",
+            "Dropkick",
+            "Fan the Hammer",
+            "Hide on Bush",
+            "High Roller",
+            "Our Healing",
+            "Poro Stampede",
+            "Spiritual Purification",
+            "Ult Bot"
+          ],
+          "counts": {
+            "headliners": 8,
+            "newAugments": 35,
+            "removedAugments": 13,
+            "newByRarity": {
+              "silver": 10,
+              "gold": 19,
+              "prismatic": 6
+            }
+          }
+        }
+      }
     },
     {
       "version": "26.20",

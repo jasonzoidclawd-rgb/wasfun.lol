@@ -1,12 +1,14 @@
 {
-  "patch": "26.12",
-  "source": "https://lol.qq.com/gicp/news/410/37088140.html",
-  "note": "Section-aware corroboration: Mayhem added/adjusted => live; removed/disabled sections => non-current; unrelated prose is ignored.",
+  "patch": "26.21",
+  "source": "https://lol.qq.com/gicp/news/410/37099805.html",
+  "discoveredVia": "https://apps.game.qq.com/cmc/zmMcnTargetContentList?r0=jsonp&page=1&num=40&target=24&source=web_pc",
+  "note": "Section-aware corroboration: Mayhem added/adjusted => live; removed/disabled sections => non-current; unrelated prose is ignored. Keys the current page does not name keep their last signal (see each row's patch).",
   "counts": {
-    "keys": 283,
-    "live": 61,
-    "no_signal": 186,
-    "removed": 36
+    "keys": 318,
+    "matchedOnCurrentPage": 49,
+    "live": 89,
+    "no_signal": 180,
+    "removed": 49
   },
   "augments": {
     "ARAM_ADAPt": {
@@ -33,7 +35,9 @@
         "live": [
           "大法师"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
     "ARAM_BacktoBasics": {
       "tencent_status": null,
@@ -49,7 +53,9 @@
         "live": [
           "狙神飞星"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
     "ARAM_BigBrain": {
       "tencent_status": null,
@@ -65,7 +71,9 @@
         "live": [
           "利刃华尔兹"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
     "ARAM_BluntForce": {
       "tencent_status": null,
@@ -96,7 +104,9 @@
         "removed": [
           "霸符兄弟"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
     "ARAM_CantTouchThis": {
       "tencent_status": null,
@@ -117,7 +127,9 @@
         "removed": [
           "地狱三头犬"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
     "ARAM_CircleofDeath": {
       "tencent_status": null,
@@ -143,7 +155,9 @@
         "removed": [
           "砸开那颗蛋"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
     "ARAM_CriticalHealing": {
       "tencent_status": null,
@@ -179,7 +193,9 @@
         "removed": [
           "魔鬼之舞"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
     "ARAM_DiveBomber": {
       "tencent_status": null,
@@ -195,7 +211,9 @@
         "live": [
           "飞升仪式"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
     "ARAM_DivineIntervention": {
       "tencent_status": null,
@@ -221,23 +239,41 @@
         "live": [
           "亮出你的剑"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
     "ARAM_DropBear": {
-      "tencent_status": "live",
+      "tencent_status": "removed",
       "matchedNames": [
         "空投熊"
       ],
       "matchedSections": {
+        "removed": [
+          "空投熊"
+        ],
         "live": [
           "空投熊"
         ]
-      }
+      },
+      "patch": "26.21",
+      "source": "https://lol.qq.com/gicp/news/410/37099805.html"
     },
     "ARAM_Dropkick": {
-      "tencent_status": null,
-      "matchedNames": [],
-      "matchedSections": {}
+      "tencent_status": "removed",
+      "matchedNames": [
+        "飞身踢"
+      ],
+      "matchedSections": {
+        "removed": [
+          "飞身踢"
+        ],
+        "live": [
+          "飞身踢"
+        ]
+      },
+      "patch": "26.21",
+      "source": "https://lol.qq.com/gicp/news/410/37099805.html"
     },
     "ARAM_DualWield": {
       "tencent_status": null,
@@ -263,7 +299,9 @@
         "live": [
           "吃过路兵"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
     "ARAM_Erosion": {
       "tencent_status": null,
@@ -289,12 +327,25 @@
         "removed": [
           "裁决使"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
     "ARAM_FanTheHammer": {
-      "tencent_status": null,
-      "matchedNames": [],
-      "matchedSections": {}
+      "tencent_status": "removed",
+      "matchedNames": [
+        "连拨击锤"
+      ],
+      "matchedSections": {
+        "removed": [
+          "连拨击锤"
+        ],
+        "live": [
+          "连拨击锤"
+        ]
+      },
+      "patch": "26.21",
+      "source": "https://lol.qq.com/gicp/news/410/37099805.html"
     },
     "ARAM_FeeltheBurn": {
       "tencent_status": "removed",
@@ -305,7 +356,9 @@
         "removed": [
           "感受燃烧"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
     "ARAM_FeyMagic": {
       "tencent_status": null,
@@ -351,12 +404,22 @@
         "removed": [
           "冰霜 幽灵"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
     "ARAM_GetExcited": {
-      "tencent_status": null,
-      "matchedNames": [],
-      "matchedSections": {}
+      "tencent_status": "live",
+      "matchedNames": [
+        "罪恶快感"
+      ],
+      "matchedSections": {
+        "live": [
+          "罪恶快感"
+        ]
+      },
+      "patch": "26.21",
+      "source": "https://lol.qq.com/gicp/news/410/37099805.html"
     },
     "ARAM_GiantSlayer": {
       "tencent_status": null,
@@ -392,18 +455,9 @@
         "live": [
           "濒死悟道"
         ]
-      }
-    },
-    "ARAM_HighRoller": {
-      "tencent_status": "live",
-      "matchedNames": [
-        "掷骰狂人"
-      ],
-      "matchedSections": {
-        "live": [
-          "掷骰狂人"
-        ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
     "ARAM_HolyFire": {
       "tencent_status": "removed",
@@ -414,7 +468,9 @@
         "removed": [
           "圣火"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
     "ARAM_Homeguard": {
       "tencent_status": null,
@@ -435,7 +491,9 @@
         "live": [
           "泰坦的坚决"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
     "ARAM_Impassable": {
       "tencent_status": null,
@@ -486,7 +544,9 @@
         "removed": [
           "基石法师"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
     "ARAM_LegDay": {
       "tencent_status": null,
@@ -507,7 +567,9 @@
         "removed": [
           "闪电打击"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
     "ARAM_LittleDevil": {
       "tencent_status": null,
@@ -563,7 +625,9 @@
         "live": [
           "多重射击"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
     "ARAM_MysticPunch": {
       "tencent_status": null,
@@ -624,7 +688,9 @@
         "removed": [
           "魄罗之王的弹跳"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
     "ARAM_Poro_Blast": {
       "tencent_status": "removed",
@@ -635,7 +701,9 @@
         "removed": [
           "魄罗爆破手"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
     "ARAM_ProteinShake": {
       "tencent_status": null,
@@ -681,7 +749,9 @@
         "live": [
           "快步"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
     "ARAM_RabbleRousing": {
       "tencent_status": "live",
@@ -692,7 +762,9 @@
         "live": [
           "活力焕发"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
     "ARAM_Recall": {
       "tencent_status": "removed",
@@ -705,12 +777,22 @@
           "作弊：我能回城！",
           "作弊"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
     "ARAM_Recursion": {
-      "tencent_status": null,
-      "matchedNames": [],
-      "matchedSections": {}
+      "tencent_status": "live",
+      "matchedNames": [
+        "循环往复"
+      ],
+      "matchedSections": {
+        "live": [
+          "循环往复"
+        ]
+      },
+      "patch": "26.21",
+      "source": "https://lol.qq.com/gicp/news/410/37099805.html"
     },
     "ARAM_Repulsor": {
       "tencent_status": "removed",
@@ -721,7 +803,9 @@
         "removed": [
           "退敌力场"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
     "ARAM_RestlessRestoration": {
       "tencent_status": "removed",
@@ -732,7 +816,9 @@
         "removed": [
           "无休回复"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
     "ARAM_ScopedWeapons": {
       "tencent_status": null,
@@ -763,7 +849,9 @@
         "removed": [
           "自我毁灭"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
     "ARAM_ShadowRunner": {
       "tencent_status": null,
@@ -794,7 +882,9 @@
         "removed": [
           "一板一眼"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
     "ARAM_SlowCooker": {
       "tencent_status": null,
@@ -810,7 +900,9 @@
         "live": [
           "下雪天"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
     "ARAM_SonicBoom": {
       "tencent_status": null,
@@ -831,7 +923,9 @@
         "live": [
           "急速之追求"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
     "ARAM_SpeedDemon": {
       "tencent_status": "removed",
@@ -842,7 +936,9 @@
         "removed": [
           "速度恶魔"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
     "ARAM_SpinToWin": {
       "tencent_status": null,
@@ -858,12 +954,25 @@
         "live": [
           "灵魄炸弹"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
     "ARAM_SpiritualPurification": {
-      "tencent_status": null,
-      "matchedNames": [],
-      "matchedSections": {}
+      "tencent_status": "removed",
+      "matchedNames": [
+        "心灵净化"
+      ],
+      "matchedSections": {
+        "removed": [
+          "心灵净化"
+        ],
+        "live": [
+          "心灵净化"
+        ]
+      },
+      "patch": "26.21",
+      "source": "https://lol.qq.com/gicp/news/410/37099805.html"
     },
     "ARAM_StackosaurusRex": {
       "tencent_status": "live",
@@ -874,7 +983,9 @@
         "live": [
           "叠角龙"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
     "ARAM_Stats": {
       "tencent_status": null,
@@ -906,7 +1017,9 @@
           "虹吸",
           "虹吸"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
     "ARAM_SymphonyofWar": {
       "tencent_status": null,
@@ -937,7 +1050,9 @@
         "live": [
           "惊惧"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
     "ARAM_TheBrutalizer": {
       "tencent_status": "removed",
@@ -948,7 +1063,9 @@
         "removed": [
           "残暴之力"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
     "ARAM_ThreadtheNeedle": {
       "tencent_status": null,
@@ -964,7 +1081,9 @@
         "removed": [
           "折磨者"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
     "ARAM_TransmuteChaos": {
       "tencent_status": null,
@@ -990,7 +1109,9 @@
         "removed": [
           "精准奇才"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
     "ARAM_TwiceThrice": {
       "tencent_status": "removed",
@@ -1001,7 +1122,9 @@
         "removed": [
           "接二连三"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
     "ARAM_Typhoon": {
       "tencent_status": null,
@@ -1032,7 +1155,9 @@
         "removed": [
           "升级：弯刀"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
     "ARAM_Upgrade_Hubris": {
       "tencent_status": "removed",
@@ -1043,7 +1168,9 @@
         "removed": [
           "升级：狂妄"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
     "ARAM_Upgrade_IE": {
       "tencent_status": null,
@@ -1074,7 +1201,9 @@
         "removed": [
           "虚空裂隙"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
     "ARAM_Vulnerability": {
       "tencent_status": null,
@@ -1090,7 +1219,9 @@
         "removed": [
           "当心小蛋糕！"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
     "ARAM_WeeWooWeeWoo": {
       "tencent_status": "live",
@@ -1101,7 +1232,9 @@
         "live": [
           "喂呜喂呜"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
     "ARAM_WeightedPopoffs": {
       "tencent_status": "removed",
@@ -1112,7 +1245,9 @@
         "removed": [
           "负重爆气"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
     "ARAM_WindspeakersBlessing": {
       "tencent_status": null,
@@ -1138,7 +1273,9 @@
         "live": [
           "哎哟，我的硬币！"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
     "ARAM_Zealot": {
       "tencent_status": null,
@@ -1159,12 +1296,53 @@
         "live": [
           "回响施放"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
     "Adamant": {
       "tencent_status": null,
       "matchedNames": [],
       "matchedSections": {}
+    },
+    "ArcaneAxiom": {
+      "tencent_status": "live",
+      "matchedNames": [
+        "奥术公理"
+      ],
+      "matchedSections": {
+        "live": [
+          "奥术公理"
+        ]
+      },
+      "patch": "26.21",
+      "source": "https://lol.qq.com/gicp/news/410/37099805.html"
+    },
+    "ArmoredImpact": {
+      "tencent_status": "live",
+      "matchedNames": [
+        "装甲冲击"
+      ],
+      "matchedSections": {
+        "live": [
+          "装甲冲击"
+        ]
+      },
+      "patch": "26.21",
+      "source": "https://lol.qq.com/gicp/news/410/37099805.html"
+    },
+    "BEES": {
+      "tencent_status": "live",
+      "matchedNames": [
+        "小蜜蜂！！！"
+      ],
+      "matchedSections": {
+        "live": [
+          "小蜜蜂！！！"
+        ]
+      },
+      "patch": "26.21",
+      "source": "https://lol.qq.com/gicp/news/410/37099805.html"
     },
     "BabyKitty": {
       "tencent_status": "removed",
@@ -1175,7 +1353,22 @@
         "removed": [
           "小猫咪找妈妈"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
+    },
+    "BigShot": {
+      "tencent_status": "live",
+      "matchedNames": [
+        "大腕"
+      ],
+      "matchedSections": {
+        "live": [
+          "大腕"
+        ]
+      },
+      "patch": "26.21",
+      "source": "https://lol.qq.com/gicp/news/410/37099805.html"
     },
     "BiggestSnowballEver": {
       "tencent_status": null,
@@ -1183,15 +1376,33 @@
       "matchedSections": {}
     },
     "BloodMoneyBurn": {
-      "tencent_status": "live",
+      "tencent_status": "removed",
       "matchedNames": [
         "炽燃利息"
       ],
       "matchedSections": {
+        "removed": [
+          "炽燃利息"
+        ],
         "live": [
           "炽燃利息"
         ]
-      }
+      },
+      "patch": "26.21",
+      "source": "https://lol.qq.com/gicp/news/410/37099805.html"
+    },
+    "BlueBarrier": {
+      "tencent_status": "live",
+      "matchedNames": [
+        "蓝色屏障"
+      ],
+      "matchedSections": {
+        "live": [
+          "蓝色屏障"
+        ]
+      },
+      "patch": "26.21",
+      "source": "https://lol.qq.com/gicp/news/410/37099805.html"
     },
     "Bonk": {
       "tencent_status": "live",
@@ -1202,18 +1413,51 @@
         "live": [
           "邦！"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
+    },
+    "BouncingBees": {
+      "tencent_status": "live",
+      "matchedNames": [
+        "弹跳蜜蜂"
+      ],
+      "matchedSections": {
+        "live": [
+          "弹跳蜜蜂"
+        ]
+      },
+      "patch": "26.21",
+      "source": "https://lol.qq.com/gicp/news/410/37099805.html"
+    },
+    "BrassBlast": {
+      "tencent_status": "live",
+      "matchedNames": [
+        "黄铜爆音"
+      ],
+      "matchedSections": {
+        "live": [
+          "黄铜爆音"
+        ]
+      },
+      "patch": "26.21",
+      "source": "https://lol.qq.com/gicp/news/410/37099805.html"
     },
     "BrushPower": {
-      "tencent_status": "live",
+      "tencent_status": "removed",
       "matchedNames": [
         "藏身草丛"
       ],
       "matchedSections": {
+        "removed": [
+          "藏身草丛"
+        ],
         "live": [
           "藏身草丛"
         ]
-      }
+      },
+      "patch": "26.21",
+      "source": "https://lol.qq.com/gicp/news/410/37099805.html"
     },
     "BurstingTeeth": {
       "tencent_status": "live",
@@ -1226,7 +1470,9 @@
           "牙仙子",
           "牙仙"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
     "ChainReaction": {
       "tencent_status": "live",
@@ -1237,17 +1483,54 @@
         "live": [
           "连锁反应"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
+    },
+    "CrimsonCobalt": {
+      "tencent_status": "live",
+      "matchedNames": [
+        "深红钴蓝闪光"
+      ],
+      "matchedSections": {
+        "live": [
+          "深红钴蓝闪光"
+        ]
+      },
+      "patch": "26.21",
+      "source": "https://lol.qq.com/gicp/news/410/37099805.html"
     },
     "CritNCast": {
-      "tencent_status": null,
-      "matchedNames": [],
-      "matchedSections": {}
+      "tencent_status": "removed",
+      "matchedNames": [
+        "由暴生急"
+      ],
+      "matchedSections": {
+        "removed": [
+          "由暴生急"
+        ],
+        "live": [
+          "由暴生急"
+        ]
+      },
+      "patch": "26.21",
+      "source": "https://lol.qq.com/gicp/news/410/37099805.html"
     },
     "CriticalMissile": {
-      "tencent_status": null,
-      "matchedNames": [],
-      "matchedSections": {}
+      "tencent_status": "removed",
+      "matchedNames": [
+        "暴击飞弹"
+      ],
+      "matchedSections": {
+        "removed": [
+          "暴击飞弹"
+        ],
+        "live": [
+          "暴击飞弹"
+        ]
+      },
+      "patch": "26.21",
+      "source": "https://lol.qq.com/gicp/news/410/37099805.html"
     },
     "CriticalRhythm": {
       "tencent_status": null,
@@ -1263,18 +1546,25 @@
         "live": [
           "贪欲束缚"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
     "DimensionShift_Active": {
-      "tencent_status": "live",
+      "tencent_status": "removed",
       "matchedNames": [
         "位面转移"
       ],
       "matchedSections": {
+        "removed": [
+          "位面转移"
+        ],
         "live": [
           "位面转移"
         ]
-      }
+      },
+      "patch": "26.21",
+      "source": "https://lol.qq.com/gicp/news/410/37099805.html"
     },
     "DoOrDie": {
       "tencent_status": null,
@@ -1295,7 +1585,9 @@
         "live": [
           "别停止引导"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
     "DontStopCleavin": {
       "tencent_status": null,
@@ -1316,12 +1608,27 @@
         "live": [
           "加固护盾"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
     "DoubleStrike": {
       "tencent_status": null,
       "matchedNames": [],
       "matchedSections": {}
+    },
+    "DoubleTime": {
+      "tencent_status": "live",
+      "matchedNames": [
+        "翻倍时间"
+      ],
+      "matchedSections": {
+        "live": [
+          "翻倍时间"
+        ]
+      },
+      "patch": "26.21",
+      "source": "https://lol.qq.com/gicp/news/410/37099805.html"
     },
     "DrinkUp": {
       "tencent_status": null,
@@ -1343,6 +1650,19 @@
       "matchedNames": [],
       "matchedSections": {}
     },
+    "EnchantingButterflies": {
+      "tencent_status": "live",
+      "matchedNames": [
+        "迷人蝴蝶"
+      ],
+      "matchedSections": {
+        "live": [
+          "迷人蝴蝶"
+        ]
+      },
+      "patch": "26.21",
+      "source": "https://lol.qq.com/gicp/news/410/37099805.html"
+    },
     "EndlessDecimation": {
       "tencent_status": "live",
       "matchedNames": [
@@ -1352,18 +1672,25 @@
         "live": [
           "无尽大杀四方"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
     "Equilibrium": {
-      "tencent_status": "live",
+      "tencent_status": "removed",
       "matchedNames": [
         "我们的治疗"
       ],
       "matchedSections": {
+        "removed": [
+          "我们的治疗"
+        ],
         "live": [
           "我们的治疗"
         ]
-      }
+      },
+      "patch": "26.21",
+      "source": "https://lol.qq.com/gicp/news/410/37099805.html"
     },
     "EscapePlan": {
       "tencent_status": null,
@@ -1384,12 +1711,27 @@
         "live": [
           "鲨鱼诱饵"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
     "Flash2": {
       "tencent_status": null,
       "matchedNames": [],
       "matchedSections": {}
+    },
+    "FlowOfSpirit": {
+      "tencent_status": "live",
+      "matchedNames": [
+        "灵魂乐流"
+      ],
+      "matchedSections": {
+        "live": [
+          "灵魂乐流"
+        ]
+      },
+      "patch": "26.21",
+      "source": "https://lol.qq.com/gicp/news/410/37099805.html"
     },
     "ForgedByTheMaster": {
       "tencent_status": "live",
@@ -1400,7 +1742,22 @@
         "live": [
           "大师铸就"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
+    },
+    "Fruitify": {
+      "tencent_status": "live",
+      "matchedNames": [
+        "水果化"
+      ],
+      "matchedSections": {
+        "live": [
+          "水果化"
+        ]
+      },
+      "patch": "26.21",
+      "source": "https://lol.qq.com/gicp/news/410/37099805.html"
     },
     "FullyAutomated": {
       "tencent_status": null,
@@ -1421,7 +1778,27 @@
         "removed": [
           "砍伤"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
+    },
+    "GetJinxed": {
+      "tencent_status": null,
+      "matchedNames": [],
+      "matchedSections": {}
+    },
+    "GiftoftheDrowned": {
+      "tencent_status": "live",
+      "matchedNames": [
+        "溺水之赠礼"
+      ],
+      "matchedSections": {
+        "live": [
+          "溺水之赠礼"
+        ]
+      },
+      "patch": "26.21",
+      "source": "https://lol.qq.com/gicp/news/410/37099805.html"
     },
     "GlassCannon": {
       "tencent_status": null,
@@ -1447,7 +1824,22 @@
         "removed": [
           "祖母的辣椒油"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
+    },
+    "GroupHug": {
+      "tencent_status": "live",
+      "matchedNames": [
+        "一起抱抱"
+      ],
+      "matchedSections": {
+        "live": [
+          "一起抱抱"
+        ]
+      },
+      "patch": "26.21",
+      "source": "https://lol.qq.com/gicp/news/410/37099805.html"
     },
     "GrowthSpurt": {
       "tencent_status": null,
@@ -1458,6 +1850,19 @@
       "tencent_status": null,
       "matchedNames": [],
       "matchedSections": {}
+    },
+    "HandsOffTheTalent": {
+      "tencent_status": "live",
+      "matchedNames": [
+        "远射天资"
+      ],
+      "matchedSections": {
+        "live": [
+          "远射天资"
+        ]
+      },
+      "patch": "26.21",
+      "source": "https://lol.qq.com/gicp/news/410/37099805.html"
     },
     "HasteMakesWaste": {
       "tencent_status": null,
@@ -1474,7 +1879,22 @@
           "帽上加帽",
           "帽上加帽"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
+    },
+    "HeavyIsTheCrown": {
+      "tencent_status": "live",
+      "matchedNames": [
+        "王冠之重"
+      ],
+      "matchedSections": {
+        "live": [
+          "王冠之重"
+        ]
+      },
+      "patch": "26.21",
+      "source": "https://lol.qq.com/gicp/news/410/37099805.html"
     },
     "HextechSoul": {
       "tencent_status": null,
@@ -1495,7 +1915,22 @@
         "live": [
           "前进时间到"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
+    },
+    "JeweledBracelet": {
+      "tencent_status": "live",
+      "matchedNames": [
+        "珠光手镯"
+      ],
+      "matchedSections": {
+        "live": [
+          "珠光手镯"
+        ]
+      },
+      "patch": "26.21",
+      "source": "https://lol.qq.com/gicp/news/410/37099805.html"
     },
     "KeepGoing": {
       "tencent_status": null,
@@ -1521,7 +1956,22 @@
         "removed": [
           "激光治疗"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
+    },
+    "LichBrain": {
+      "tencent_status": "live",
+      "matchedNames": [
+        "巫妖大脑"
+      ],
+      "matchedSections": {
+        "live": [
+          "巫妖大脑"
+        ]
+      },
+      "patch": "26.21",
+      "source": "https://lol.qq.com/gicp/news/410/37099805.html"
     },
     "LittleExtraHelp": {
       "tencent_status": "live",
@@ -1532,7 +1982,23 @@
         "live": [
           "小小的额外帮助"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
+    },
+    "LonelyWarrior": {
+      "tencent_status": "live",
+      "matchedNames": [
+        "孤勇者"
+      ],
+      "matchedSections": {
+        "live": [
+          "孤勇者",
+          "孤勇者"
+        ]
+      },
+      "patch": "26.21",
+      "source": "https://lol.qq.com/gicp/news/410/37099805.html"
     },
     "MercysStrike": {
       "tencent_status": "live",
@@ -1543,7 +2009,9 @@
         "live": [
           "仁慈打击"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
     "MightyShield": {
       "tencent_status": null,
@@ -1559,7 +2027,22 @@
         "live": [
           "咒语裂变"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
+    },
+    "MoshMonster": {
+      "tencent_status": "live",
+      "matchedNames": [
+        "热舞怪兽"
+      ],
+      "matchedSections": {
+        "live": [
+          "热舞怪兽"
+        ]
+      },
+      "patch": "26.21",
+      "source": "https://lol.qq.com/gicp/news/410/37099805.html"
     },
     "NatureIsHealing": {
       "tencent_status": "live",
@@ -1570,12 +2053,27 @@
         "live": [
           "自然即是治愈"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
     "Nightstalking": {
       "tencent_status": null,
       "matchedNames": [],
       "matchedSections": {}
+    },
+    "NoManaNoProblem": {
+      "tencent_status": "live",
+      "matchedNames": [
+        "没法力，没问题"
+      ],
+      "matchedSections": {
+        "live": [
+          "没法力，没问题"
+        ]
+      },
+      "patch": "26.21",
+      "source": "https://lol.qq.com/gicp/news/410/37099805.html"
     },
     "OminousPact": {
       "tencent_status": null,
@@ -1591,7 +2089,9 @@
         "live": [
           "过量延伸者"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
     "Overkill": {
       "tencent_status": "live",
@@ -1602,7 +2102,9 @@
         "live": [
           "针插垫"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
     "Overloaded": {
       "tencent_status": "live",
@@ -1613,7 +2115,9 @@
         "live": [
           "超负荷"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
     "PatOnTheBack": {
       "tencent_status": "live",
@@ -1624,7 +2128,9 @@
         "live": [
           "轻拍背部"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
     "PinCushion": {
       "tencent_status": "live",
@@ -1635,7 +2141,9 @@
         "live": [
           "豪猪"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
     "PinballSnowball": {
       "tencent_status": null,
@@ -1647,17 +2155,6 @@
       "matchedNames": [],
       "matchedSections": {}
     },
-    "PoroCharge_Active": {
-      "tencent_status": "live",
-      "matchedNames": [
-        "魄罗蛮冲"
-      ],
-      "matchedSections": {
-        "live": [
-          "魄罗蛮冲"
-        ]
-      }
-    },
     "PressureCooker": {
       "tencent_status": "live",
       "matchedNames": [
@@ -1667,7 +2164,9 @@
         "live": [
           "高压锅"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
     "PromQueen": {
       "tencent_status": null,
@@ -1689,6 +2188,19 @@
       "matchedNames": [],
       "matchedSections": {}
     },
+    "Recoil": {
+      "tencent_status": "live",
+      "matchedNames": [
+        "反冲"
+      ],
+      "matchedSections": {
+        "live": [
+          "反冲"
+        ]
+      },
+      "patch": "26.21",
+      "source": "https://lol.qq.com/gicp/news/410/37099805.html"
+    },
     "RedEnvelopes": {
       "tencent_status": "removed",
       "matchedNames": [
@@ -1698,7 +2210,35 @@
         "removed": [
           "红包"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
+    },
+    "Salvation": {
+      "tencent_status": "live",
+      "matchedNames": [
+        "拯救"
+      ],
+      "matchedSections": {
+        "live": [
+          "拯救"
+        ]
+      },
+      "patch": "26.21",
+      "source": "https://lol.qq.com/gicp/news/410/37099805.html"
+    },
+    "SapMagic": {
+      "tencent_status": "live",
+      "matchedNames": [
+        "吸元秘术"
+      ],
+      "matchedSections": {
+        "live": [
+          "吸元秘术"
+        ]
+      },
+      "patch": "26.21",
+      "source": "https://lol.qq.com/gicp/news/410/37099805.html"
     },
     "SharkTempest": {
       "tencent_status": "live",
@@ -1709,7 +2249,9 @@
         "live": [
           "鲨鱼暴风"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
     "ShrinkEngine": {
       "tencent_status": null,
@@ -1717,15 +2259,20 @@
       "matchedSections": {}
     },
     "SkipTheBasics": {
-      "tencent_status": "live",
+      "tencent_status": "removed",
       "matchedNames": [
         "大招工具人"
       ],
       "matchedSections": {
+        "removed": [
+          "大招工具人"
+        ],
         "live": [
           "大招工具人"
         ]
-      }
+      },
+      "patch": "26.21",
+      "source": "https://lol.qq.com/gicp/news/410/37099805.html"
     },
     "SnapBack": {
       "tencent_status": null,
@@ -1741,7 +2288,9 @@
         "removed": [
           "雪球扭蛋机"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
     "SnowballUpgrade": {
       "tencent_status": null,
@@ -1759,7 +2308,9 @@
           "冰雪爆裂",
           "雪爆"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
     "Sonata": {
       "tencent_status": null,
@@ -1771,6 +2322,19 @@
       "matchedNames": [],
       "matchedSections": {}
     },
+    "Sound_Barrier": {
+      "tencent_status": "live",
+      "matchedNames": [
+        "音之屏障"
+      ],
+      "matchedSections": {
+        "live": [
+          "音之屏障"
+        ]
+      },
+      "patch": "26.21",
+      "source": "https://lol.qq.com/gicp/news/410/37099805.html"
+    },
     "SpecializedEmpowerment": {
       "tencent_status": "live",
       "matchedNames": [
@@ -1780,7 +2344,9 @@
         "live": [
           "威能之追求"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
     "SpellVolley": {
       "tencent_status": "live",
@@ -1791,7 +2357,9 @@
         "live": [
           "三重射击"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
     "SquishySlappyGrab": {
       "tencent_status": "live",
@@ -1802,12 +2370,27 @@
         "live": [
           "软弹啪叽抓"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
     "StabbyStabby": {
       "tencent_status": null,
       "matchedNames": [],
       "matchedSections": {}
+    },
+    "StillHere": {
+      "tencent_status": "live",
+      "matchedNames": [
+        "屹立不倒"
+      ],
+      "matchedSections": {
+        "live": [
+          "屹立不倒"
+        ]
+      },
+      "patch": "26.21",
+      "source": "https://lol.qq.com/gicp/news/410/37099805.html"
     },
     "SurgeField": {
       "tencent_status": "live",
@@ -1818,12 +2401,27 @@
         "live": [
           "电涌力场"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
     "SwiftAndSafe": {
       "tencent_status": null,
       "matchedNames": [],
       "matchedSections": {}
+    },
+    "TakeemDownDownDown": {
+      "tencent_status": "live",
+      "matchedNames": [
+        "将他们放倒倒倒"
+      ],
+      "matchedSections": {
+        "live": [
+          "将他们放倒倒倒"
+        ]
+      },
+      "patch": "26.21",
+      "source": "https://lol.qq.com/gicp/news/410/37099805.html"
     },
     "Terraind": {
       "tencent_status": "live",
@@ -1834,7 +2432,48 @@
         "live": [
           "地形专家"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
+    },
+    "TheBoomAndTheBass": {
+      "tencent_status": "live",
+      "matchedNames": [
+        "鼓声暴起 低音轰鸣"
+      ],
+      "matchedSections": {
+        "live": [
+          "鼓声暴起 低音轰鸣"
+        ]
+      },
+      "patch": "26.21",
+      "source": "https://lol.qq.com/gicp/news/410/37099805.html"
+    },
+    "ThirdTimesTheHarm": {
+      "tencent_status": "live",
+      "matchedNames": [
+        "伤不过三"
+      ],
+      "matchedSections": {
+        "live": [
+          "伤不过三"
+        ]
+      },
+      "patch": "26.21",
+      "source": "https://lol.qq.com/gicp/news/410/37099805.html"
+    },
+    "TickleMonster": {
+      "tencent_status": "live",
+      "matchedNames": [
+        "嗡嗡怪兽"
+      ],
+      "matchedSections": {
+        "live": [
+          "嗡嗡怪兽"
+        ]
+      },
+      "patch": "26.21",
+      "source": "https://lol.qq.com/gicp/news/410/37099805.html"
     },
     "TitansPulse": {
       "tencent_status": "live",
@@ -1845,7 +2484,22 @@
         "live": [
           "保持坚定"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
+    },
+    "Totentanz": {
+      "tencent_status": "live",
+      "matchedNames": [
+        "死之舞"
+      ],
+      "matchedSections": {
+        "live": [
+          "死之舞"
+        ]
+      },
+      "patch": "26.21",
+      "source": "https://lol.qq.com/gicp/news/410/37099805.html"
     },
     "TrainOfTheDead": {
       "tencent_status": null,
@@ -1862,7 +2516,9 @@
           "可靠武器",
           "可靠武器"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
     "Twinfire": {
       "tencent_status": null,
@@ -1873,6 +2529,19 @@
       "tencent_status": null,
       "matchedNames": [],
       "matchedSections": {}
+    },
+    "UltimateRecursion": {
+      "tencent_status": "live",
+      "matchedNames": [
+        "终极循环往复"
+      ],
+      "matchedSections": {
+        "live": [
+          "终极循环往复"
+        ]
+      },
+      "patch": "26.21",
+      "source": "https://lol.qq.com/gicp/news/410/37099805.html"
     },
     "Upgrade_DeathDance": {
       "tencent_status": null,
@@ -1899,6 +2568,19 @@
       "matchedNames": [],
       "matchedSections": {}
     },
+    "Upgrade_Stormsurge": {
+      "tencent_status": "live",
+      "matchedNames": [
+        "升级：风暴狂涌"
+      ],
+      "matchedSections": {
+        "live": [
+          "升级：风暴狂涌"
+        ]
+      },
+      "patch": "26.21",
+      "source": "https://lol.qq.com/gicp/news/410/37099805.html"
+    },
     "Upgrade_SunderedSky": {
       "tencent_status": null,
       "matchedNames": [],
@@ -1918,7 +2600,9 @@
         "removed": [
           "升级：荆棘之甲"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
     "Upgrade_ZzRotPortal": {
       "tencent_status": null,
@@ -1949,7 +2633,9 @@
         "live": [
           "虚空冲刺"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
     "WardingWeapon": {
       "tencent_status": "live",
@@ -1960,7 +2646,9 @@
         "live": [
           "自适应防护"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
     "WarlockJuicebox": {
       "tencent_status": "live",
@@ -1971,7 +2659,22 @@
         "live": [
           "术士果汁盒"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
+    },
+    "WeaponOfDestiny": {
+      "tencent_status": "live",
+      "matchedNames": [
+        "命运之武器"
+      ],
+      "matchedSections": {
+        "live": [
+          "命运之武器"
+        ]
+      },
+      "patch": "26.21",
+      "source": "https://lol.qq.com/gicp/news/410/37099805.html"
     },
     "WindBeneathBlade": {
       "tencent_status": "removed",
@@ -1982,7 +2685,9 @@
         "removed": [
           "刃下生风"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
     "YouSpinMeRightRound": {
       "tencent_status": "live",
@@ -1993,7 +2698,45 @@
         "live": [
           "转得我眩晕了"
         ]
-      }
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
+    },
+    "ARAM_HighRoller": {
+      "tencent_status": "removed",
+      "matchedNames": [
+        "掷骰狂人"
+      ],
+      "matchedSections": {
+        "removed": [
+          "掷骰狂人",
+          "掷骰狂人"
+        ],
+        "live": [
+          "掷骰狂人",
+          "掷骰狂人"
+        ]
+      },
+      "patch": "26.21",
+      "source": "https://lol.qq.com/gicp/news/410/37099805.html"
+    },
+    "PoroCharge_Active": {
+      "tencent_status": "removed",
+      "matchedNames": [
+        "魄罗蛮冲"
+      ],
+      "matchedSections": {
+        "removed": [
+          "魄罗蛮冲",
+          "魄罗蛮冲"
+        ],
+        "live": [
+          "魄罗蛮冲",
+          "魄罗蛮冲"
+        ]
+      },
+      "patch": "26.21",
+      "source": "https://lol.qq.com/gicp/news/410/37099805.html"
     },
     "mystery-augment": {
       "tencent_status": null,

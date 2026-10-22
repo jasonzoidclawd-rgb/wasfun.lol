@@ -2,12 +2,12 @@
   "identity_key": "CDragon augmentNameId",
   "normalization": "lowercase, strip non-alphanumerics, strip leading Quest: prefix",
   "counts": {
-    "cdragon": 277,
+    "cdragon": 312,
     "mapped_augmentIds": 277,
     "aliases": 1,
     "source_matches": {
       "internal_augments": 278,
-      "wiki": 222,
+      "wiki": 211,
       "arammayhem_win_rate": 210
     }
   },
@@ -1503,20 +1503,10 @@
             "slug": "dropbear",
             "rarity": "prismatic",
             "lifecycle": "removed",
-            "hasWikiDescription": true
+            "hasWikiDescription": false
           }
         ],
-        "wiki": [
-          {
-            "sourceKey": "DropBear",
-            "name": "DropBear",
-            "match": {
-              "method": "normalized",
-              "token": "dropbear"
-            },
-            "hasWikiDescription": true
-          }
-        ],
+        "wiki": [],
         "arammayhem_win_rate": [
           {
             "sourceKey": "dropbear",
@@ -1551,20 +1541,10 @@
             "slug": "dropkick",
             "rarity": "prismatic",
             "lifecycle": "removed",
-            "hasWikiDescription": true
+            "hasWikiDescription": false
           }
         ],
-        "wiki": [
-          {
-            "sourceKey": "Dropkick",
-            "name": "Dropkick",
-            "match": {
-              "method": "normalized",
-              "token": "dropkick"
-            },
-            "hasWikiDescription": true
-          }
-        ],
+        "wiki": [],
         "arammayhem_win_rate": [
           {
             "sourceKey": "dropkick",
@@ -1962,20 +1942,10 @@
             "slug": "fan-the-hammer",
             "rarity": "prismatic",
             "lifecycle": "removed",
-            "hasWikiDescription": true
+            "hasWikiDescription": false
           }
         ],
-        "wiki": [
-          {
-            "sourceKey": "Fan The Hammer",
-            "name": "Fan The Hammer",
-            "match": {
-              "method": "normalized",
-              "token": "fanthehammer"
-            },
-            "hasWikiDescription": true
-          }
-        ],
+        "wiki": [],
         "arammayhem_win_rate": [
           {
             "sourceKey": "fan-the-hammer",
@@ -5741,20 +5711,10 @@
             "slug": "spiritual-purification",
             "rarity": "gold",
             "lifecycle": "removed",
-            "hasWikiDescription": true
+            "hasWikiDescription": false
           }
         ],
-        "wiki": [
-          {
-            "sourceKey": "Spiritual Purification",
-            "name": "Spiritual Purification",
-            "match": {
-              "method": "normalized",
-              "token": "spiritualpurification"
-            },
-            "hasWikiDescription": true
-          }
-        ],
+        "wiki": [],
         "arammayhem_win_rate": [
           {
             "sourceKey": "spiritual-purification",
@@ -7680,20 +7640,10 @@
             "slug": "combusting-interest",
             "rarity": "gold",
             "lifecycle": "removed",
-            "hasWikiDescription": true
+            "hasWikiDescription": false
           }
         ],
-        "wiki": [
-          {
-            "sourceKey": "Combusting Interest",
-            "name": "Combusting Interest",
-            "match": {
-              "method": "normalized",
-              "token": "combustinginterest"
-            },
-            "hasWikiDescription": true
-          }
-        ],
+        "wiki": [],
         "arammayhem_win_rate": [
           {
             "sourceKey": "combusting-interest",
@@ -7776,20 +7726,10 @@
             "slug": "hide-on-bush",
             "rarity": "gold",
             "lifecycle": "removed",
-            "hasWikiDescription": true
+            "hasWikiDescription": false
           }
         ],
-        "wiki": [
-          {
-            "sourceKey": "Hide on Bush",
-            "name": "Hide on Bush",
-            "match": {
-              "method": "normalized",
-              "token": "hideonbush"
-            },
-            "hasWikiDescription": true
-          }
-        ],
+        "wiki": [],
         "arammayhem_win_rate": [
           {
             "sourceKey": "hide-on-bush",
@@ -7920,20 +7860,10 @@
             "slug": "crit-n-cast",
             "rarity": "silver",
             "lifecycle": "removed",
-            "hasWikiDescription": true
+            "hasWikiDescription": false
           }
         ],
-        "wiki": [
-          {
-            "sourceKey": "Crit 'n Cast",
-            "name": "Crit 'n Cast",
-            "match": {
-              "method": "normalized",
-              "token": "critncast"
-            },
-            "hasWikiDescription": true
-          }
-        ],
+        "wiki": [],
         "arammayhem_win_rate": [
           {
             "sourceKey": "crit-n-cast",
@@ -7968,20 +7898,10 @@
             "slug": "critical-missile",
             "rarity": "gold",
             "lifecycle": "removed",
-            "hasWikiDescription": true
+            "hasWikiDescription": false
           }
         ],
-        "wiki": [
-          {
-            "sourceKey": "Critical Missile",
-            "name": "Critical Missile",
-            "match": {
-              "method": "normalized",
-              "token": "criticalmissile"
-            },
-            "hasWikiDescription": true
-          }
-        ],
+        "wiki": [],
         "arammayhem_win_rate": [
           {
             "sourceKey": "critical-missile",
@@ -8112,20 +8032,10 @@
             "slug": "dimension-shift",
             "rarity": "prismatic",
             "lifecycle": "removed",
-            "hasWikiDescription": true
+            "hasWikiDescription": false
           }
         ],
-        "wiki": [
-          {
-            "sourceKey": "Dimension Shift",
-            "name": "Dimension Shift",
-            "match": {
-              "method": "normalized",
-              "token": "dimensionshift"
-            },
-            "hasWikiDescription": true
-          }
-        ],
+        "wiki": [],
         "arammayhem_win_rate": [
           {
             "sourceKey": "dimension-shift",
@@ -8599,20 +8509,10 @@
             "slug": "our-healing",
             "rarity": "gold",
             "lifecycle": "removed",
-            "hasWikiDescription": true
+            "hasWikiDescription": false
           }
         ],
-        "wiki": [
-          {
-            "sourceKey": "Our Healing",
-            "name": "Our Healing",
-            "match": {
-              "method": "normalized",
-              "token": "ourhealing"
-            },
-            "hasWikiDescription": true
-          }
-        ],
+        "wiki": [],
         "arammayhem_win_rate": [
           {
             "sourceKey": "our-healing",
@@ -10596,20 +10496,10 @@
             "slug": "ult-bot",
             "rarity": "prismatic",
             "lifecycle": "removed",
-            "hasWikiDescription": true
+            "hasWikiDescription": false
           }
         ],
-        "wiki": [
-          {
-            "sourceKey": "Ult Bot",
-            "name": "Ult Bot",
-            "match": {
-              "method": "normalized",
-              "token": "ultbot"
-            },
-            "hasWikiDescription": true
-          }
-        ],
+        "wiki": [],
         "arammayhem_win_rate": [
           {
             "sourceKey": "ult-bot",
