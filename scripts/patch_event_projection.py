@@ -356,7 +356,7 @@ def _metadata_patch(metadata: dict[str, Any]) -> dict[str, Any]:
     It starts unavailable with no summary: a card that never reaches the
     evidence check must not be able to publish a count by omission.
     """
-    return {
+    card = {
         "version": metadata.get("version", "unknown"),
         "title": metadata.get("articleTitle", ""),
         "released": str(metadata.get("publishedAt", ""))[:10],
@@ -367,6 +367,10 @@ def _metadata_patch(metadata: dict[str, Any]) -> dict[str, Any]:
         "structuredDiff": "unavailable",
         "sections": [],
     }
+    # What Riot's own article says about the mode, by name (never counted as changes).
+    if isinstance(metadata.get("modeNotes"), dict) and metadata["modeNotes"]:
+        card["modeNotes"] = copy.deepcopy(metadata["modeNotes"])
+    return card
 
 
 def _dated_events(

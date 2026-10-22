@@ -224,6 +224,24 @@ export interface PatchSection {
  */
 export type PatchStructuredDiffState = "available" | "unavailable";
 
+/**
+ * What Riot's own article says about a mode, by name. Facts only: no Riot
+ * sentence is kept, and none of it counts as a change (`summary` stays the
+ * game-file diff). `rarity` is null when the article's rarity word is unknown.
+ */
+export interface PatchMayhemNotes {
+  source: "riot-notes";
+  headliners: string[];
+  newAugments: { name: string; rarity: "silver" | "gold" | "prismatic" | null }[];
+  removedAugments: string[];
+  counts: {
+    headliners: number;
+    newAugments: number;
+    removedAugments: number;
+    newByRarity: Partial<Record<"silver" | "gold" | "prismatic", number>>;
+  };
+}
+
 export interface PatchNote {
   version: string;          // "26.8"
   title: string;            // raw card title from source
@@ -232,6 +250,8 @@ export interface PatchNote {
   publishedAt?: string;
   authors?: string[];
   intro?: string;
+  /** Present when Riot's article has an ARAM: Mayhem section listing augments or Headliners. */
+  modeNotes?: { mayhem?: PatchMayhemNotes };
   structuredDiff?: PatchStructuredDiffState;
   /** Present only when `structuredDiff` is "available". */
   summary?: {
