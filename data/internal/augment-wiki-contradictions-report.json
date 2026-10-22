@@ -4,7 +4,7 @@
   "source": "lol_wiki",
   "sourceUrl": "https://wiki.leagueoflegends.com/en-us/ARAM:_Mayhem/Augments",
   "counts": {
-    "existence": 54,
+    "existence": 65,
     "rarity": 2,
     "availability": 14
   },
@@ -40,9 +40,30 @@
     {
       "kind": "cdragon_only",
       "source": "cdragon",
+      "augmentId": "ARAM_DropBear",
+      "name": "DropBear",
+      "rarity": "prismatic"
+    },
+    {
+      "kind": "cdragon_only",
+      "source": "cdragon",
+      "augmentId": "ARAM_Dropkick",
+      "name": "Dropkick",
+      "rarity": "prismatic"
+    },
+    {
+      "kind": "cdragon_only",
+      "source": "cdragon",
       "augmentId": "ARAM_Executioner",
       "name": "Executioner",
       "rarity": "gold"
+    },
+    {
+      "kind": "cdragon_only",
+      "source": "cdragon",
+      "augmentId": "ARAM_FanTheHammer",
+      "name": "Fan The Hammer",
+      "rarity": "prismatic"
     },
     {
       "kind": "cdragon_only",
@@ -152,6 +173,13 @@
     {
       "kind": "cdragon_only",
       "source": "cdragon",
+      "augmentId": "ARAM_SpiritualPurification",
+      "name": "Spiritual Purification",
+      "rarity": "gold"
+    },
+    {
+      "kind": "cdragon_only",
+      "source": "cdragon",
       "augmentId": "ARAM_TheBrutalizer",
       "name": "The Brutalizer",
       "rarity": "silver"
@@ -215,6 +243,41 @@
     {
       "kind": "cdragon_only",
       "source": "cdragon",
+      "augmentId": "BloodMoneyBurn",
+      "name": "Combusting Interest",
+      "rarity": "gold"
+    },
+    {
+      "kind": "cdragon_only",
+      "source": "cdragon",
+      "augmentId": "BrushPower",
+      "name": "Hide on Bush",
+      "rarity": "gold"
+    },
+    {
+      "kind": "cdragon_only",
+      "source": "cdragon",
+      "augmentId": "CritNCast",
+      "name": "Crit 'n Cast",
+      "rarity": "silver"
+    },
+    {
+      "kind": "cdragon_only",
+      "source": "cdragon",
+      "augmentId": "CriticalMissile",
+      "name": "Critical Missile",
+      "rarity": "gold"
+    },
+    {
+      "kind": "cdragon_only",
+      "source": "cdragon",
+      "augmentId": "DimensionShift_Active",
+      "name": "Dimension Shift",
+      "rarity": "prismatic"
+    },
+    {
+      "kind": "cdragon_only",
+      "source": "cdragon",
       "augmentId": "DoOrDie",
       "name": "Do or Die",
       "rarity": "prismatic"
@@ -253,6 +316,13 @@
       "augmentId": "DustToDiamonds",
       "name": "Dust To Diamonds",
       "rarity": "silver"
+    },
+    {
+      "kind": "cdragon_only",
+      "source": "cdragon",
+      "augmentId": "Equilibrium",
+      "name": "Our Healing",
+      "rarity": "gold"
     },
     {
       "kind": "cdragon_only",
@@ -316,6 +386,13 @@
       "augmentId": "RedEnvelopes",
       "name": "Red Envelopes",
       "rarity": "gold"
+    },
+    {
+      "kind": "cdragon_only",
+      "source": "cdragon",
+      "augmentId": "SkipTheBasics",
+      "name": "Ult Bot",
+      "rarity": "prismatic"
     },
     {
       "kind": "cdragon_only",

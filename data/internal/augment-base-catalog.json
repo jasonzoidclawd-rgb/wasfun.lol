@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "identity_key": "CDragon augmentNameId",
-  "generated_at": "2026-10-21T15:32:31.126482+00:00",
+  "generated_at": "2026-10-22T03:54:27.793134+00:00",
   "source": "https://raw.communitydragon.org/latest",
   "sources": {
     "roster": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/cherry-augments.json",
@@ -58,21 +58,21 @@
     "Rows without an arenaApiName are registry/stringtable definitions with no rich arena dataValues/calculations in the fetched endpoint."
   ],
   "counts": {
-    "augments": 279,
+    "augments": 277,
     "richEndpointMatches": 118,
     "definitionPlaceholders": 1,
     "withIconLarge": 118,
-    "withIconSmall": 279,
-    "withRosterSmallIcon": 279,
+    "withIconSmall": 277,
+    "withRosterSmallIcon": 277,
     "withDataValues": 118,
     "withCalculations": 44,
-    "withTooltip": 252,
-    "withAllLocaleNames": 279,
+    "withTooltip": 251,
+    "withAllLocaleNames": 277,
     "kiwiDefinitionTokens": 270,
     "kiwiUnmatchedTokens": 15,
     "kiwiAmbiguousTokens": 0,
     "kiwiAliasedTokens": 9,
-    "wikiCorroboratedRows": 24
+    "wikiCorroboratedRows": 22
   },
   "reports": {
     "kiwiDefinitions": {
@@ -1398,11 +1398,6 @@
           "wikiName": "From Downtown"
         },
         {
-          "augmentNameId": "ARAM_HighRoller",
-          "rosterId": 2095,
-          "wikiName": "High Roller"
-        },
-        {
           "augmentNameId": "ItsGoTime",
           "rosterId": 2125,
           "wikiName": "It's Go Time"
@@ -1426,11 +1421,6 @@
           "augmentNameId": "PinCushion",
           "rosterId": 2139,
           "wikiName": "Porcupine"
-        },
-        {
-          "augmentNameId": "PoroCharge_Active",
-          "rosterId": 2046,
-          "wikiName": "Poro Stampede"
         },
         {
           "augmentNameId": "ARAM_SpecializedRecursion",
@@ -15764,198 +15754,6 @@
         },
         "dataValues": "",
         "calculations": ""
-      }
-    },
-    {
-      "augmentId": "ARAM_HighRoller",
-      "slug": "high-roller",
-      "cdragon": {
-        "rosterId": 2095,
-        "augmentNameId": "ARAM_HighRoller",
-        "arenaApiName": null,
-        "stringtableTokens": [
-          "highroller"
-        ],
-        "kiwi": {
-          "present": false,
-          "tokens": [],
-          "keys": [],
-          "kinds": []
-        },
-        "membership": {
-          "source": "lol_wiki",
-          "wikiName": "High Roller"
-        }
-      },
-      "name": "High Roller",
-      "names": {
-        "en": "High Roller",
-        "zh_tw": "土豪賭客",
-        "zh_cn": "掷骰狂人",
-        "ja": "ギャンブラー",
-        "ko": "도박꾼",
-        "es": "Derrochador",
-        "pt_br": "Experiente",
-        "de": "Würfelspieler",
-        "fr": "Flambeur",
-        "ru": "Азартный игрок",
-        "vi": "Tay Bạc",
-        "tr": "Talihli",
-        "pl": "Fart"
-      },
-      "rarity": "prismatic",
-      "icon": {
-        "large": "",
-        "small": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/HighRoller_small.png",
-        "rosterSmall": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/HighRoller_small.png"
-      },
-      "effectText": {
-        "desc": "Nearby enemies have a chance to drop Stat Anvils on death.",
-        "tooltip": "Nearby enemies have a chance to drop Stat Anvils on death."
-      },
-      "effectTextByLocale": {
-        "en": {
-          "desc": "Nearby enemies have a chance to drop Stat Anvils on death.",
-          "tooltip": "Nearby enemies have a chance to drop Stat Anvils on death."
-        },
-        "zh_tw": {
-          "desc": "鄰近敵軍在死亡時有機會掉落能力值鐵砧。",
-          "tooltip": "鄰近敵軍在死亡時有機會掉落能力值鐵砧。"
-        },
-        "zh_cn": {
-          "desc": "附近敌人在阵亡时有几率掉落【属性锻造器】。",
-          "tooltip": "附近敌人在阵亡时有几率掉落【属性锻造器】。"
-        },
-        "ja": {
-          "desc": "周囲の敵が倒された際に、一定の確率で「ステータスの金床」をドロップする。",
-          "tooltip": "周囲の敵が倒された際に、一定の確率で「ステータスの金床」をドロップする。"
-        },
-        "ko": {
-          "desc": "주변 적이 죽을 때 일정 확률로 능력치 모루를 떨어뜨립니다.",
-          "tooltip": "주변 적이 죽을 때 일정 확률로 능력치 모루를 떨어뜨립니다."
-        },
-        "es": {
-          "desc": "Los enemigos cercanos tienen una probabilidad de otorgar Yunques de Estadísticas al morir.",
-          "tooltip": "Los enemigos cercanos tienen una probabilidad de otorgar Yunques de Estadísticas al morir."
-        },
-        "pt_br": {
-          "desc": "Inimigos próximos têm a chance de gerar Bigornas de Atributo ao morrer.",
-          "tooltip": "Inimigos próximos têm a chance de gerar Bigornas de Atributo ao morrer."
-        },
-        "de": {
-          "desc": "Gegner in der Nähe haben eine Chance, bei ihrem Tod Werte-Schmieden zu hinterlassen.",
-          "tooltip": "Gegner in der Nähe haben eine Chance, bei ihrem Tod Werte-Schmieden zu hinterlassen."
-        },
-        "fr": {
-          "desc": "Les ennemis proches ont une chance de lâcher des Enclumes à stats à leur mort.",
-          "tooltip": "Les ennemis proches ont une chance de lâcher des Enclumes à stats à leur mort."
-        },
-        "ru": {
-          "desc": "Погибая, враги поблизости могут оставить после себя наковальни показателей.",
-          "tooltip": "Погибая, враги поблизости могут оставить после себя наковальни показателей."
-        },
-        "vi": {
-          "desc": "Kẻ địch ở gần có tỉ lệ rơi ra Gói Trang Bị Chỉ Số khi tử trận.",
-          "tooltip": "Kẻ địch ở gần có tỉ lệ rơi ra Gói Trang Bị Chỉ Số khi tử trận."
-        },
-        "tr": {
-          "desc": "Yakınındaki rakipler katledildiğinde belli bir ihtimalle ortaya nitelik örsü çıkarır.",
-          "tooltip": "Yakınındaki rakipler katledildiğinde belli bir ihtimalle ortaya nitelik örsü çıkarır."
-        },
-        "pl": {
-          "desc": "Pobliscy wrogowie po śmierci mogą upuścić Kowadła Statystyk.",
-          "tooltip": "Pobliscy wrogowie po śmierci mogą upuścić Kowadła Statystyk."
-        }
-      },
-      "dataValues": {},
-      "calculations": {},
-      "definitionPlaceholder": false,
-      "provenance": {
-        "definition": "cdragon",
-        "augmentId": "cdragon:cherry-augments.augmentNameId",
-        "name": "cdragon:cherry-augments.nameTRA",
-        "names": {
-          "en": "cdragon:cherry-augments.nameTRA",
-          "zh_tw": "cdragon:cherry-augments:zh_tw.nameTRA",
-          "zh_cn": "cdragon:cherry-augments:zh_cn.nameTRA",
-          "ja": "cdragon:cherry-augments:ja_jp.nameTRA",
-          "ko": "cdragon:cherry-augments:ko_kr.nameTRA",
-          "es": "cdragon:cherry-augments:es_mx.nameTRA",
-          "pt_br": "cdragon:cherry-augments:pt_br.nameTRA",
-          "de": "cdragon:cherry-augments:de_de.nameTRA",
-          "fr": "cdragon:cherry-augments:fr_fr.nameTRA",
-          "ru": "cdragon:cherry-augments:ru_ru.nameTRA",
-          "vi": "cdragon:cherry-augments:vi_vn.nameTRA",
-          "tr": "cdragon:cherry-augments:tr_tr.nameTRA",
-          "pl": "cdragon:cherry-augments:pl_pl.nameTRA"
-        },
-        "rarity": "cdragon:cherry-augments.rarity",
-        "icon": {
-          "large": "",
-          "small": "cdragon:cherry-augments.augmentSmallIconPath",
-          "rosterSmall": "cdragon:cherry-augments.augmentSmallIconPath"
-        },
-        "effectText": {
-          "desc": "cdragon:stringtable:kiwi_augment_highroller_summary",
-          "tooltip": "cdragon:stringtable:kiwi_augment_highroller_tooltip"
-        },
-        "effectTextByLocale": {
-          "en": {
-            "desc": "cdragon:stringtable:kiwi_augment_highroller_summary",
-            "tooltip": "cdragon:stringtable:kiwi_augment_highroller_tooltip"
-          },
-          "zh_tw": {
-            "desc": "cdragon:stringtable:kiwi_augment_highroller_summary",
-            "tooltip": "cdragon:stringtable:kiwi_augment_highroller_tooltip"
-          },
-          "zh_cn": {
-            "desc": "cdragon:stringtable:kiwi_augment_highroller_summary",
-            "tooltip": "cdragon:stringtable:kiwi_augment_highroller_tooltip"
-          },
-          "ja": {
-            "desc": "cdragon:stringtable:kiwi_augment_highroller_summary",
-            "tooltip": "cdragon:stringtable:kiwi_augment_highroller_tooltip"
-          },
-          "ko": {
-            "desc": "cdragon:stringtable:kiwi_augment_highroller_summary",
-            "tooltip": "cdragon:stringtable:kiwi_augment_highroller_tooltip"
-          },
-          "es": {
-            "desc": "cdragon:stringtable:kiwi_augment_highroller_summary",
-            "tooltip": "cdragon:stringtable:kiwi_augment_highroller_tooltip"
-          },
-          "pt_br": {
-            "desc": "cdragon:stringtable:kiwi_augment_highroller_summary",
-            "tooltip": "cdragon:stringtable:kiwi_augment_highroller_tooltip"
-          },
-          "de": {
-            "desc": "cdragon:stringtable:kiwi_augment_highroller_summary",
-            "tooltip": "cdragon:stringtable:kiwi_augment_highroller_tooltip"
-          },
-          "fr": {
-            "desc": "cdragon:stringtable:kiwi_augment_highroller_summary",
-            "tooltip": "cdragon:stringtable:kiwi_augment_highroller_tooltip"
-          },
-          "ru": {
-            "desc": "cdragon:stringtable:kiwi_augment_highroller_summary",
-            "tooltip": "cdragon:stringtable:kiwi_augment_highroller_tooltip"
-          },
-          "vi": {
-            "desc": "cdragon:stringtable:kiwi_augment_highroller_summary",
-            "tooltip": "cdragon:stringtable:kiwi_augment_highroller_tooltip"
-          },
-          "tr": {
-            "desc": "cdragon:stringtable:kiwi_augment_highroller_summary",
-            "tooltip": "cdragon:stringtable:kiwi_augment_highroller_tooltip"
-          },
-          "pl": {
-            "desc": "cdragon:stringtable:kiwi_augment_highroller_summary",
-            "tooltip": "cdragon:stringtable:kiwi_augment_highroller_tooltip"
-          }
-        },
-        "dataValues": "",
-        "calculations": "",
-        "membership": "lol_wiki:ARAM:_Mayhem/Augments"
       }
     },
     {
@@ -53477,199 +53275,6 @@
         },
         "dataValues": "",
         "calculations": ""
-      }
-    },
-    {
-      "augmentId": "PoroCharge_Active",
-      "slug": "poro-charge_-active",
-      "cdragon": {
-        "rosterId": 2046,
-        "augmentNameId": "PoroCharge_Active",
-        "arenaApiName": null,
-        "stringtableTokens": [
-          "porochargeactive",
-          "porostampede"
-        ],
-        "kiwi": {
-          "present": false,
-          "tokens": [],
-          "keys": [],
-          "kinds": []
-        },
-        "membership": {
-          "source": "lol_wiki",
-          "wikiName": "Poro Stampede"
-        }
-      },
-      "name": "Poro Stampede",
-      "names": {
-        "en": "Poro Stampede",
-        "zh_tw": "普羅衝鋒",
-        "zh_cn": "魄罗蛮冲",
-        "ja": "ポロの大群",
-        "ko": "포로 쇄도",
-        "es": "Poroestampida",
-        "pt_br": "Debandada de Poros",
-        "de": "Poro-Stampede",
-        "fr": "Ruée de Poros",
-        "ru": "Полчище поро",
-        "vi": "Poro Càn Quét",
-        "tr": "Poro Sürüsü",
-        "pl": "Pęd Poro"
-      },
-      "rarity": "prismatic",
-      "icon": {
-        "large": "",
-        "small": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/QuestPoroCharge_small.png",
-        "rosterSmall": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/QuestPoroCharge_small.png"
-      },
-      "effectText": {
-        "desc": "",
-        "tooltip": ""
-      },
-      "effectTextByLocale": {
-        "en": {
-          "desc": "",
-          "tooltip": ""
-        },
-        "zh_tw": {
-          "desc": "",
-          "tooltip": ""
-        },
-        "zh_cn": {
-          "desc": "",
-          "tooltip": ""
-        },
-        "ja": {
-          "desc": "",
-          "tooltip": ""
-        },
-        "ko": {
-          "desc": "",
-          "tooltip": ""
-        },
-        "es": {
-          "desc": "",
-          "tooltip": ""
-        },
-        "pt_br": {
-          "desc": "",
-          "tooltip": ""
-        },
-        "de": {
-          "desc": "",
-          "tooltip": ""
-        },
-        "fr": {
-          "desc": "",
-          "tooltip": ""
-        },
-        "ru": {
-          "desc": "",
-          "tooltip": ""
-        },
-        "vi": {
-          "desc": "",
-          "tooltip": ""
-        },
-        "tr": {
-          "desc": "",
-          "tooltip": ""
-        },
-        "pl": {
-          "desc": "",
-          "tooltip": ""
-        }
-      },
-      "dataValues": {},
-      "calculations": {},
-      "definitionPlaceholder": false,
-      "provenance": {
-        "definition": "cdragon",
-        "augmentId": "cdragon:cherry-augments.augmentNameId",
-        "name": "cdragon:cherry-augments.nameTRA",
-        "names": {
-          "en": "cdragon:cherry-augments.nameTRA",
-          "zh_tw": "cdragon:cherry-augments:zh_tw.nameTRA",
-          "zh_cn": "cdragon:cherry-augments:zh_cn.nameTRA",
-          "ja": "cdragon:cherry-augments:ja_jp.nameTRA",
-          "ko": "cdragon:cherry-augments:ko_kr.nameTRA",
-          "es": "cdragon:cherry-augments:es_mx.nameTRA",
-          "pt_br": "cdragon:cherry-augments:pt_br.nameTRA",
-          "de": "cdragon:cherry-augments:de_de.nameTRA",
-          "fr": "cdragon:cherry-augments:fr_fr.nameTRA",
-          "ru": "cdragon:cherry-augments:ru_ru.nameTRA",
-          "vi": "cdragon:cherry-augments:vi_vn.nameTRA",
-          "tr": "cdragon:cherry-augments:tr_tr.nameTRA",
-          "pl": "cdragon:cherry-augments:pl_pl.nameTRA"
-        },
-        "rarity": "cdragon:cherry-augments.rarity",
-        "icon": {
-          "large": "",
-          "small": "cdragon:cherry-augments.augmentSmallIconPath",
-          "rosterSmall": "cdragon:cherry-augments.augmentSmallIconPath"
-        },
-        "effectText": {
-          "desc": "",
-          "tooltip": ""
-        },
-        "effectTextByLocale": {
-          "en": {
-            "desc": "",
-            "tooltip": ""
-          },
-          "zh_tw": {
-            "desc": "",
-            "tooltip": ""
-          },
-          "zh_cn": {
-            "desc": "",
-            "tooltip": ""
-          },
-          "ja": {
-            "desc": "",
-            "tooltip": ""
-          },
-          "ko": {
-            "desc": "",
-            "tooltip": ""
-          },
-          "es": {
-            "desc": "",
-            "tooltip": ""
-          },
-          "pt_br": {
-            "desc": "",
-            "tooltip": ""
-          },
-          "de": {
-            "desc": "",
-            "tooltip": ""
-          },
-          "fr": {
-            "desc": "",
-            "tooltip": ""
-          },
-          "ru": {
-            "desc": "",
-            "tooltip": ""
-          },
-          "vi": {
-            "desc": "",
-            "tooltip": ""
-          },
-          "tr": {
-            "desc": "",
-            "tooltip": ""
-          },
-          "pl": {
-            "desc": "",
-            "tooltip": ""
-          }
-        },
-        "dataValues": "",
-        "calculations": "",
-        "membership": "lol_wiki:ARAM:_Mayhem/Augments"
       }
     },
     {

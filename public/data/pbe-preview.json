@@ -3,8 +3,8 @@
   "branch": "pbe",
   "lane": "preview",
   "status": "fresh",
-  "source_patch_label": "pbe-cycle-16.22.8301522+branch.main.content.beta",
-  "observed_at": "2026-10-21T21:15:27.185104Z",
+  "source_patch_label": "pbe-cycle-16.22.8306571+branch.main.content.beta",
+  "observed_at": "2026-10-22T10:57:47.624226Z",
   "events": [
     {
       "entity_type": "augment",
@@ -23,8 +23,8 @@
         "rarity": "gold",
         "tooltip": ""
       },
-      "detected_at": "2026-10-21T21:15:27.185104Z",
-      "source_patch_label": "pbe-cycle-16.22.8301522+branch.main.content.beta",
+      "detected_at": "2026-10-22T10:57:47.624226Z",
+      "source_patch_label": "pbe-cycle-16.22.8306571+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": false
@@ -46,8 +46,8 @@
         "rarity": "prismatic",
         "tooltip": ""
       },
-      "detected_at": "2026-10-21T21:15:27.185104Z",
-      "source_patch_label": "pbe-cycle-16.22.8301522+branch.main.content.beta",
+      "detected_at": "2026-10-22T10:57:47.624226Z",
+      "source_patch_label": "pbe-cycle-16.22.8306571+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": false
@@ -202,8 +202,8 @@
         "base_stats.health": 590.0,
         "base_stats.healthPerLevel": 107.0
       },
-      "detected_at": "2026-10-21T21:15:27.185104Z",
-      "source_patch_label": "pbe-cycle-16.22.8301522+branch.main.content.beta",
+      "detected_at": "2026-10-22T10:57:47.624226Z",
+      "source_patch_label": "pbe-cycle-16.22.8306571+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": true,

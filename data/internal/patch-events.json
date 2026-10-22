@@ -3,7 +3,7 @@
   "branch": "latest",
   "lane": "live",
   "current_open_cycle": "26.21",
-  "observed_at": "2026-10-21T15:48:18.828108Z",
+  "observed_at": "2026-10-22T04:07:36.024530Z",
   "status": "fresh",
   "comparisons": [
     {
@@ -215,6 +215,14 @@
       "target_version": "16.21.8298620+branch.releases-16-21.content.release"
     },
     {
+      "entity_type": "augment",
+      "source_patch_label": "26.21",
+      "base_branch": "latest",
+      "base_version": "16.21.8298620+branch.releases-16-21.content.release",
+      "target_branch": "latest",
+      "target_version": "16.21.8298620+branch.releases-16-21.content.release"
+    },
+    {
       "entity_type": "champion",
       "source_patch_label": "26.21",
       "base_branch": "latest",
@@ -231,6 +239,14 @@
       "target_version": "16.21.8298620+branch.releases-16-21.content.release"
     },
     {
+      "entity_type": "champion",
+      "source_patch_label": "26.21",
+      "base_branch": "latest",
+      "base_version": "16.21.8298620+branch.releases-16-21.content.release",
+      "target_branch": "latest",
+      "target_version": "16.21.8298620+branch.releases-16-21.content.release"
+    },
+    {
       "entity_type": "item",
       "source_patch_label": "26.21",
       "base_branch": "latest",
@@ -243,6 +259,14 @@
       "source_patch_label": "26.21",
       "base_branch": "latest",
       "base_version": "16.20.8248524+branch.releases-16-20.content.release",
+      "target_branch": "latest",
+      "target_version": "16.21.8298620+branch.releases-16-21.content.release"
+    },
+    {
+      "entity_type": "item",
+      "source_patch_label": "26.21",
+      "base_branch": "latest",
+      "base_version": "16.21.8298620+branch.releases-16-21.content.release",
       "target_branch": "latest",
       "target_version": "16.21.8298620+branch.releases-16-21.content.release"
     }
