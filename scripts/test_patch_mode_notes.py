@@ -319,6 +319,35 @@ class MayhemLeadTests(unittest.TestCase):
 
         self.assertEqual(lead, "Short invented opener.")
 
+    def test_a_language_whose_heading_has_no_id_is_found_by_its_title(self):
+        # Riot's zh-TW article prints the section title as a plain <h2> with no id (checked on the live page).
+        section = (
+            "<h2>隨機單中：大混戰</h2>"
+            '<div class="content-border"><div class="white-stone"><div>'
+            '<blockquote class="blockquote context"><p>歡迎來到測試版本。第二句。第三句。</p></blockquote>'
+            '<hr class="divider"><h4 class="change-detail-title">主秀英雄</h4><ul><li>K/DA</li></ul>'
+            "</div></div></div>"
+        )
+
+        self.assertEqual(scraper.extract_mayhem_lead(article(section)), "歡迎來到測試版本。第二句。")
+
+    def test_a_plain_heading_with_another_title_is_not_the_mayhem_section(self):
+        section = (
+            "<h2>經典模式</h2>"
+            '<div class="content-border"><div><blockquote class="blockquote context"><p>第一句。第二句。</p></blockquote></div></div>'
+        )
+
+        self.assertIsNone(scraper.extract_mayhem_lead(article(section)))
+
+    def test_a_passage_with_a_broken_character_is_not_quoted(self):
+        # Riot's Turkish article carries U+FFFD where its quote marks broke; a garbled quote is worse than none.
+        self.assertIsNone(self.lead("<p>Merhaba \ufffdTest Tur\ufffd yayında. İkinci cümle.</p>"))
+
+    def test_a_broken_character_after_the_quoted_sentences_does_not_matter(self):
+        lead = self.lead("<p>Bir. İki. Üç \ufffd kırık.</p>")
+
+        self.assertEqual(lead, "Bir. İki.")
+
     def test_the_lead_travels_with_the_notes_by_language(self):
         notes = scraper.extract_mayhem_notes(article(lead_section("<p>Hello invented world. Two.</p>")))
 

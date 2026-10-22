@@ -81,6 +81,8 @@ def patch_version(path_or_url: str) -> str:
 
 _VOID_TAGS = frozenset({"br", "hr", "img", "input", "meta", "link", "wbr"})
 _MAYHEM_HEADING_RE = re.compile(r'<h2\b[^>]*\bid="patch-aram:-mayhem"', re.IGNORECASE)
+# Riot's zh-TW article prints the section title as a plain <h2> with no id, so that language is found by its title.
+_MAYHEM_TITLE_HEADING_RE = re.compile(r"<h2\b[^>]*>\s*(?:隨機單中：大混戰)\s*</h2>", re.IGNORECASE)
 _NEXT_H2_RE = re.compile(r"<h2\b", re.IGNORECASE)
 _RARITIES = {"silver": "silver", "gold": "gold", "prismatic": "prismatic"}
 
@@ -129,8 +131,8 @@ class _TreeBuilder(HTMLParser):
 
 
 def _mayhem_section_html(html: str) -> str | None:
-    """Riot's ARAM: Mayhem section, from its h2 to the next h2 (the id is the same in every language)."""
-    start = _MAYHEM_HEADING_RE.search(html)
+    """Riot's ARAM: Mayhem section, from its h2 to the next h2 (the id is the same in every language but zh-TW)."""
+    start = _MAYHEM_HEADING_RE.search(html) or _MAYHEM_TITLE_HEADING_RE.search(html)
     if not start:
         return None
     after = _NEXT_H2_RE.search(html, start.end())
@@ -285,6 +287,9 @@ def extract_mayhem_lead(html: str) -> str | None:
         if len(candidate) > _MAX_LEAD_CHARS:
             break
         lead = candidate
+    # Riot's Turkish article carries U+FFFD where its quote marks broke: a garbled quote is worse than none.
+    if "\ufffd" in lead:
+        return None
     return lead or None
 
 
