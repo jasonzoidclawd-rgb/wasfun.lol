@@ -38,7 +38,6 @@ from pathlib import Path
 
 ARAMHEX = "https://raw.githubusercontent.com/czgreat/aramhex-data/main/patches/{patch}/normal/{file}"
 SITE = "https://wasfun.lol/data/{file}"
-BUNDLE_ID = "com.mayhem-oracle.overlay"
 MIN_GAMES = 400
 SOLID_GAMES = 2000
 POOL_GAMES = 100
@@ -52,8 +51,15 @@ def fetch_json(url: str) -> object:
         return json.loads(response.read().decode("utf-8-sig"))
 
 
+def bundle_id() -> str:
+    """The app's identifier, which names its data folder (tauri.conf.json)."""
+    conf = Path(__file__).resolve().parent.parent / "src-tauri" / "tauri.conf.json"
+    return json.loads(conf.read_text(encoding="utf-8"))["identifier"]
+
+
 def default_out() -> Path:
     home = Path.home()
+    BUNDLE_ID = bundle_id()
     if sys.platform == "darwin":
         return home / "Library" / "Application Support" / BUNDLE_ID / "aramhex-rates.json"
     if sys.platform.startswith("win"):
