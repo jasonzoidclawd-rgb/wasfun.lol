@@ -606,7 +606,13 @@
     "colRateShort": "Taxa",
     "noBuildRate": "Fora das melhores builds registradas",
     "standardCost": "Preço padrão {cost}",
-    "rateWithin": "Classificado entre {cls}"
+    "rateWithin": "Classificado entre {cls}",
+    "usageChampions": "Campeões que constroem este item",
+    "usageChampionsNote": "Maior taxa de vitória primeiro, só campeões com {min}+ partidas. O número verde ou vermelho compara o item com os outros itens completos do campeão. Somas da wasfun com dados do ARAMKit.",
+    "usageVs": "Pontos acima ou abaixo dos outros itens completos do campeão",
+    "usageAugments": "Aumentos que seus compradores carregam",
+    "usageAugmentsNote": "Todos os campeões somados, só {min}+ partidas. Ao lado da taxa de vitória está o ganho do ARAMKit.",
+    "usageLift": "Ganho do ARAMKit para este item com este aumento, em pontos"
   },
   "patchNotes": {
     "title": "Notas da Atualização",

@@ -606,7 +606,13 @@
     "colRateShort": "Oran",
     "noBuildRate": "Kayıtlı en iyi dizilimlerde yok",
     "standardCost": "Standart fiyat {cost}",
-    "rateWithin": "{cls} arasında sıralandı"
+    "rateWithin": "{cls} arasında sıralandı",
+    "usageChampions": "Bu eşyayı alan şampiyonlar",
+    "usageChampionsNote": "En yüksek kazanma oranı önce, yalnızca {min}+ maçı olan şampiyonlar. Yeşil veya kırmızı sayı eşyayı şampiyonun diğer tamamlanmış eşyalarıyla karşılaştırır. ARAMKit verilerinin wasfun toplamı.",
+    "usageVs": "Şampiyonun diğer tamamlanmış eşyalarının üstünde veya altında kalan puan",
+    "usageAugments": "Alıcılarının taşıdığı güçlendirmeler",
+    "usageAugmentsNote": "Tüm şampiyonlar toplandı, yalnızca {min}+ maç. Kazanma oranının yanında ARAMKit artışı var.",
+    "usageLift": "Bu güçlendirmeyle bu eşya için ARAMKit artışı, puan olarak"
   },
   "patchNotes": {
     "title": "Yama Notları",

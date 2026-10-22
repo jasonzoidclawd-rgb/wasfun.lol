@@ -606,7 +606,13 @@
     "colRateShort": "Taux",
     "noBuildRate": "Absent des meilleurs builds enregistrés",
     "standardCost": "Prix standard {cost}",
-    "rateWithin": "Classé parmi : {cls}"
+    "rateWithin": "Classé parmi : {cls}",
+    "usageChampions": "Champions qui le construisent",
+    "usageChampionsNote": "Meilleur taux de victoire d'abord, champions avec {min}+ parties seulement. Le nombre vert ou rouge compare l'objet aux autres objets terminés du champion. Sommes de wasfun à partir des données ARAMKit.",
+    "usageVs": "Points au-dessus ou en dessous des autres objets terminés du champion",
+    "usageAugments": "Augments de ses acheteurs",
+    "usageAugmentsNote": "Tous les champions additionnés, {min}+ parties seulement. À côté du taux de victoire : le gain selon ARAMKit.",
+    "usageLift": "Gain selon ARAMKit pour cet objet avec cet augment, en points"
   },
   "patchNotes": {
     "title": "Notes de patch",

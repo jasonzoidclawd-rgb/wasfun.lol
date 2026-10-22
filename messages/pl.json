@@ -606,7 +606,13 @@
     "colRateShort": "Wsk.",
     "noBuildRate": "Brak w zapisanych najlepszych buildach",
     "standardCost": "Standardowa cena {cost}",
-    "rateWithin": "Uszeregowane wśród: {cls}"
+    "rateWithin": "Uszeregowane wśród: {cls}",
+    "usageChampions": "Bohaterowie, którzy go budują",
+    "usageChampionsNote": "Najpierw najwyższy współczynnik zwycięstw, tylko bohaterowie z {min}+ grami. Zielona lub czerwona liczba porównuje przedmiot z innymi ukończonymi przedmiotami bohatera. Sumy wasfun z danych ARAMKit.",
+    "usageVs": "Punkty powyżej lub poniżej innych ukończonych przedmiotów bohatera",
+    "usageAugments": "Ulepszenia jego kupujących",
+    "usageAugmentsNote": "Wszyscy bohaterowie razem, tylko {min}+ gier. Obok współczynnika zwycięstw jest wzrost wg ARAMKit.",
+    "usageLift": "Wzrost wg ARAMKit dla tego przedmiotu z tym ulepszeniem, w punktach"
   },
   "patchNotes": {
     "title": "Opis patcha",
