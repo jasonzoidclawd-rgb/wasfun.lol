@@ -101,7 +101,7 @@
               },
               "kind": "changed",
               "detectedAt": "2026-10-21T15:48:18.828108Z",
-              "isHotfix": true,
+              "isHotfix": false,
               "landedFromPbe": false,
               "targets": [
                 {
@@ -251,68 +251,6 @@
                 "modelSignals": [],
                 "engineRefs": []
               }
-            },
-            {
-              "subject": {
-                "en": "Upgrade Immolate",
-                "zh-tw": "升級獻祭",
-                "zh-cn": "升级：献祭",
-                "ja-jp": "猛火 アップグレード",
-                "ko-kr": "불사르기 업그레이드",
-                "es-mx": "Mejorar Inmolar",
-                "pt-br": "Aprimorar Imolar",
-                "de-de": "Brennen aufwerten",
-                "fr-fr": "Immolation améliorée",
-                "ru-ru": "Улучшенное Изничтожение",
-                "vi-vn": "Nâng Cấp Hiến Tế",
-                "tr-tr": "Geliştirme: Alev Kusan",
-                "pl-pl": "Ulepszenie Pożogi"
-              },
-              "text": {
-                "en": "tooltip: Hollow Radiance and Sunfire Aegis grant Gold per target affected with Immolate. Gain 250 Gold . Gold Earned: → Hollow Radiance and Sunfire Aegis grant Gold per target affected with Immolate. Gain 250 Gold . Gold Earned:"
-              },
-              "kind": "changed",
-              "detectedAt": "2026-10-21T15:48:18.828108Z",
-              "isHotfix": true,
-              "landedFromPbe": false,
-              "targets": [
-                {
-                  "type": "augment",
-                  "slug": "upgrade_-immolate",
-                  "name": "Upgrade Immolate",
-                  "known": false,
-                  "names": {
-                    "zh-tw": "升級獻祭",
-                    "zh-cn": "升级：献祭",
-                    "ja-jp": "猛火 アップグレード",
-                    "ko-kr": "불사르기 업그레이드",
-                    "es-mx": "Mejorar Inmolar",
-                    "pt-br": "Aprimorar Imolar",
-                    "de-de": "Brennen aufwerten",
-                    "fr-fr": "Immolation améliorée",
-                    "ru-ru": "Улучшенное Изничтожение",
-                    "vi-vn": "Nâng Cấp Hiến Tế",
-                    "tr-tr": "Geliştirme: Alev Kusan",
-                    "pl-pl": "Ulepszenie Pożogi"
-                  }
-                }
-              ],
-              "relatedEntities": [],
-              "metrics": [
-                {
-                  "label": "tooltip",
-                  "before": "Hollow Radiance and Sunfire Aegis grant Gold per target affected with Immolate. Gain 250 Gold . Gold Earned:",
-                  "after": "Hollow Radiance and Sunfire Aegis grant Gold per target affected with Immolate. Gain 250 Gold . Gold Earned:"
-                }
-              ],
-              "labels": [
-                "tooltip"
-              ],
-              "impact": {
-                "damageRelevant": false,
-                "modelSignals": [],
-                "engineRefs": []
-              }
             }
           ]
         },
@@ -341,7 +279,7 @@
               },
               "kind": "changed",
               "detectedAt": "2026-10-21T15:48:18.828108Z",
-              "isHotfix": true,
+              "isHotfix": false,
               "landedFromPbe": false,
               "targets": [
                 {
@@ -404,7 +342,7 @@
               },
               "kind": "changed",
               "detectedAt": "2026-10-21T15:48:18.828108Z",
-              "isHotfix": true,
+              "isHotfix": false,
               "landedFromPbe": false,
               "targets": [
                 {
@@ -473,7 +411,7 @@
               },
               "kind": "changed",
               "detectedAt": "2026-10-21T15:48:18.828108Z",
-              "isHotfix": true,
+              "isHotfix": false,
               "landedFromPbe": false,
               "targets": [
                 {
@@ -536,7 +474,7 @@
               },
               "kind": "changed",
               "detectedAt": "2026-10-21T15:48:18.828108Z",
-              "isHotfix": true,
+              "isHotfix": false,
               "landedFromPbe": false,
               "targets": [
                 {
@@ -599,7 +537,7 @@
               },
               "kind": "changed",
               "detectedAt": "2026-10-21T15:48:18.828108Z",
-              "isHotfix": true,
+              "isHotfix": false,
               "landedFromPbe": false,
               "targets": [
                 {
@@ -643,87 +581,6 @@
             },
             {
               "subject": {
-                "en": "Orianna",
-                "zh-tw": "Orianna",
-                "zh-cn": "Orianna",
-                "ja-jp": "Orianna",
-                "ko-kr": "Orianna",
-                "es-mx": "Orianna",
-                "pt-br": "Orianna",
-                "de-de": "Orianna",
-                "fr-fr": "Orianna",
-                "ru-ru": "Orianna",
-                "vi-vn": "Orianna",
-                "tr-tr": "Orianna",
-                "pl-pl": "Orianna"
-              },
-              "text": {
-                "en": "abilities.Q.coefficients.coefficient1: 0.55 → 0.0; abilities.Q.effect_amounts.Effect1Amount: [30.0, 60.0, 90.0, 120.0, 150.0, 180.0, 210.0] → [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]; abilities.Q.effect_amounts.Effect2Amount: [30.0, 30.0, 30.0, 30.0, 30.0, 30.0, 30.0] → [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]; abilities.Q.effect_amounts.Effect3Amount: [70.0, 70.0, 70.0, 70.0, 70.0, 70.0, 70.0] → [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]"
-              },
-              "kind": "changed",
-              "detectedAt": "2026-10-21T15:48:18.828108Z",
-              "isHotfix": true,
-              "landedFromPbe": true,
-              "targets": [
-                {
-                  "type": "champion",
-                  "slug": "orianna",
-                  "name": "Orianna",
-                  "known": true,
-                  "names": {
-                    "zh-tw": "Orianna",
-                    "zh-cn": "Orianna",
-                    "ja-jp": "Orianna",
-                    "ko-kr": "Orianna",
-                    "es-mx": "Orianna",
-                    "pt-br": "Orianna",
-                    "de-de": "Orianna",
-                    "fr-fr": "Orianna",
-                    "ru-ru": "Orianna",
-                    "vi-vn": "Orianna",
-                    "tr-tr": "Orianna",
-                    "pl-pl": "Orianna"
-                  },
-                  "href": "/champions/orianna"
-                }
-              ],
-              "relatedEntities": [],
-              "metrics": [
-                {
-                  "label": "abilities.Q.coefficients.coefficient1",
-                  "before": "0.55",
-                  "after": "0.0"
-                },
-                {
-                  "label": "abilities.Q.effect_amounts.Effect1Amount",
-                  "before": "[30.0, 60.0, 90.0, 120.0, 150.0, 180.0, 210.0]",
-                  "after": "[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]"
-                },
-                {
-                  "label": "abilities.Q.effect_amounts.Effect2Amount",
-                  "before": "[30.0, 30.0, 30.0, 30.0, 30.0, 30.0, 30.0]",
-                  "after": "[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]"
-                },
-                {
-                  "label": "abilities.Q.effect_amounts.Effect3Amount",
-                  "before": "[70.0, 70.0, 70.0, 70.0, 70.0, 70.0, 70.0]",
-                  "after": "[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]"
-                }
-              ],
-              "labels": [
-                "abilities.Q.coefficients.coefficient1",
-                "abilities.Q.effect_amounts.Effect1Amount",
-                "abilities.Q.effect_amounts.Effect2Amount",
-                "abilities.Q.effect_amounts.Effect3Amount"
-              ],
-              "impact": {
-                "damageRelevant": false,
-                "modelSignals": [],
-                "engineRefs": []
-              }
-            },
-            {
-              "subject": {
                 "en": "Sion",
                 "zh-tw": "Sion",
                 "zh-cn": "Sion",
@@ -739,11 +596,11 @@
                 "pl-pl": "Sion"
               },
               "text": {
-                "en": "abilities.R.coefficients.coefficient1: 0.4 → 0.0; abilities.R.coefficients.coefficient2: 0.8 → 0.0; base_stats.healthPerLevel: 87.0 → 95.0"
+                "en": "base_stats.healthPerLevel: 87.0 → 95.0"
               },
               "kind": "changed",
               "detectedAt": "2026-10-21T15:48:18.828108Z",
-              "isHotfix": true,
+              "isHotfix": false,
               "landedFromPbe": true,
               "targets": [
                 {
@@ -771,154 +628,13 @@
               "relatedEntities": [],
               "metrics": [
                 {
-                  "label": "abilities.R.coefficients.coefficient1",
-                  "before": "0.4",
-                  "after": "0.0"
-                },
-                {
-                  "label": "abilities.R.coefficients.coefficient2",
-                  "before": "0.8",
-                  "after": "0.0"
-                },
-                {
                   "label": "base_stats.healthPerLevel",
                   "before": "87.0",
                   "after": "95.0"
                 }
               ],
               "labels": [
-                "abilities.R.coefficients.coefficient1",
-                "abilities.R.coefficients.coefficient2",
                 "base_stats.healthPerLevel"
-              ],
-              "impact": {
-                "damageRelevant": false,
-                "modelSignals": [],
-                "engineRefs": []
-              }
-            },
-            {
-              "subject": {
-                "en": "Varus",
-                "zh-tw": "Varus",
-                "zh-cn": "Varus",
-                "ja-jp": "Varus",
-                "ko-kr": "Varus",
-                "es-mx": "Varus",
-                "pt-br": "Varus",
-                "de-de": "Varus",
-                "fr-fr": "Varus",
-                "ru-ru": "Varus",
-                "vi-vn": "Varus",
-                "tr-tr": "Varus",
-                "pl-pl": "Varus"
-              },
-              "text": {
-                "en": "abilities.Q.coefficients.coefficient1: 1.0 → 0.0; abilities.Q.coefficients.coefficient2: 1.5 → 0.0; abilities.Q.effect_amounts.Effect3Amount: [0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15] → [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]; abilities.Q.effect_amounts.Effect4Amount: [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5] → [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]; abilities.Q.effect_amounts.Effect5Amount: [4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0] → [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]; abilities.Q.effect_amounts.Effect6Amount: [3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0] → [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]; abilities.Q.effect_amounts.Effect7Amount: [-0.2, -0.2, -0.2, -0.2, -0.2, -0.2, -0.2] → [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]; abilities.Q.effect_amounts.Effect9Amount: [0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33] → [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]; abilities.W.effect_amounts.Effect2Amount: [0.025, 0.03, 0.035, 0.04, 0.045, 0.05, 0.055] → [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]; abilities.W.effect_amounts.Effect3Amount: [6.0, 6.0, 6.0, 6.0, 6.0, 6.0, 6.0] → [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]; abilities.W.effect_amounts.Effect4Amount: [3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0] → [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]; abilities.W.effect_amounts.Effect5Amount: [120.0, 120.0, 120.0, 120.0, 120.0, 120.0, 120.0] → [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]"
-              },
-              "kind": "changed",
-              "detectedAt": "2026-10-21T15:48:18.828108Z",
-              "isHotfix": true,
-              "landedFromPbe": false,
-              "targets": [
-                {
-                  "type": "champion",
-                  "slug": "varus",
-                  "name": "Varus",
-                  "known": true,
-                  "names": {
-                    "zh-tw": "Varus",
-                    "zh-cn": "Varus",
-                    "ja-jp": "Varus",
-                    "ko-kr": "Varus",
-                    "es-mx": "Varus",
-                    "pt-br": "Varus",
-                    "de-de": "Varus",
-                    "fr-fr": "Varus",
-                    "ru-ru": "Varus",
-                    "vi-vn": "Varus",
-                    "tr-tr": "Varus",
-                    "pl-pl": "Varus"
-                  },
-                  "href": "/champions/varus"
-                }
-              ],
-              "relatedEntities": [],
-              "metrics": [
-                {
-                  "label": "abilities.Q.coefficients.coefficient1",
-                  "before": "1.0",
-                  "after": "0.0"
-                },
-                {
-                  "label": "abilities.Q.coefficients.coefficient2",
-                  "before": "1.5",
-                  "after": "0.0"
-                },
-                {
-                  "label": "abilities.Q.effect_amounts.Effect3Amount",
-                  "before": "[0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15]",
-                  "after": "[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]"
-                },
-                {
-                  "label": "abilities.Q.effect_amounts.Effect4Amount",
-                  "before": "[0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]",
-                  "after": "[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]"
-                },
-                {
-                  "label": "abilities.Q.effect_amounts.Effect5Amount",
-                  "before": "[4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0]",
-                  "after": "[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]"
-                },
-                {
-                  "label": "abilities.Q.effect_amounts.Effect6Amount",
-                  "before": "[3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0]",
-                  "after": "[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]"
-                },
-                {
-                  "label": "abilities.Q.effect_amounts.Effect7Amount",
-                  "before": "[-0.2, -0.2, -0.2, -0.2, -0.2, -0.2, -0.2]",
-                  "after": "[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]"
-                },
-                {
-                  "label": "abilities.Q.effect_amounts.Effect9Amount",
-                  "before": "[0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33]",
-                  "after": "[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]"
-                },
-                {
-                  "label": "abilities.W.effect_amounts.Effect2Amount",
-                  "before": "[0.025, 0.03, 0.035, 0.04, 0.045, 0.05, 0.055]",
-                  "after": "[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]"
-                },
-                {
-                  "label": "abilities.W.effect_amounts.Effect3Amount",
-                  "before": "[6.0, 6.0, 6.0, 6.0, 6.0, 6.0, 6.0]",
-                  "after": "[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]"
-                },
-                {
-                  "label": "abilities.W.effect_amounts.Effect4Amount",
-                  "before": "[3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0]",
-                  "after": "[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]"
-                },
-                {
-                  "label": "abilities.W.effect_amounts.Effect5Amount",
-                  "before": "[120.0, 120.0, 120.0, 120.0, 120.0, 120.0, 120.0]",
-                  "after": "[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]"
-                }
-              ],
-              "labels": [
-                "abilities.Q.coefficients.coefficient1",
-                "abilities.Q.coefficients.coefficient2",
-                "abilities.Q.effect_amounts.Effect3Amount",
-                "abilities.Q.effect_amounts.Effect4Amount",
-                "abilities.Q.effect_amounts.Effect5Amount",
-                "abilities.Q.effect_amounts.Effect6Amount",
-                "abilities.Q.effect_amounts.Effect7Amount",
-                "abilities.Q.effect_amounts.Effect9Amount",
-                "abilities.W.effect_amounts.Effect2Amount",
-                "abilities.W.effect_amounts.Effect3Amount",
-                "abilities.W.effect_amounts.Effect4Amount",
-                "abilities.W.effect_amounts.Effect5Amount"
               ],
               "impact": {
                 "damageRelevant": false,
@@ -947,7 +663,7 @@
               },
               "kind": "changed",
               "detectedAt": "2026-10-21T15:48:18.828108Z",
-              "isHotfix": true,
+              "isHotfix": false,
               "landedFromPbe": false,
               "targets": [
                 {
@@ -988,132 +704,6 @@
                 "modelSignals": [],
                 "engineRefs": []
               }
-            },
-            {
-              "subject": {
-                "en": "Xin Zhao",
-                "zh-tw": "Xin Zhao",
-                "zh-cn": "Xin Zhao",
-                "ja-jp": "Xin Zhao",
-                "ko-kr": "Xin Zhao",
-                "es-mx": "Xin Zhao",
-                "pt-br": "Xin Zhao",
-                "de-de": "Xin Zhao",
-                "fr-fr": "Xin Zhao",
-                "ru-ru": "Xin Zhao",
-                "vi-vn": "Xin Zhao",
-                "tr-tr": "Xin Zhao",
-                "pl-pl": "Xin Zhao"
-              },
-              "text": {
-                "en": "abilities.E.effect_amounts.Effect5Amount: [250.0, 250.0, 250.0, 250.0, 250.0, 250.0, 250.0] → [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]"
-              },
-              "kind": "changed",
-              "detectedAt": "2026-10-21T15:48:18.828108Z",
-              "isHotfix": true,
-              "landedFromPbe": false,
-              "targets": [
-                {
-                  "type": "champion",
-                  "slug": "xinzhao",
-                  "name": "Xin Zhao",
-                  "known": true,
-                  "names": {
-                    "zh-tw": "Xin Zhao",
-                    "zh-cn": "Xin Zhao",
-                    "ja-jp": "Xin Zhao",
-                    "ko-kr": "Xin Zhao",
-                    "es-mx": "Xin Zhao",
-                    "pt-br": "Xin Zhao",
-                    "de-de": "Xin Zhao",
-                    "fr-fr": "Xin Zhao",
-                    "ru-ru": "Xin Zhao",
-                    "vi-vn": "Xin Zhao",
-                    "tr-tr": "Xin Zhao",
-                    "pl-pl": "Xin Zhao"
-                  },
-                  "href": "/champions/xinzhao"
-                }
-              ],
-              "relatedEntities": [],
-              "metrics": [
-                {
-                  "label": "abilities.E.effect_amounts.Effect5Amount",
-                  "before": "[250.0, 250.0, 250.0, 250.0, 250.0, 250.0, 250.0]",
-                  "after": "[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]"
-                }
-              ],
-              "labels": [
-                "abilities.E.effect_amounts.Effect5Amount"
-              ],
-              "impact": {
-                "damageRelevant": false,
-                "modelSignals": [],
-                "engineRefs": []
-              }
-            },
-            {
-              "subject": {
-                "en": "Yuumi",
-                "zh-tw": "Yuumi",
-                "zh-cn": "Yuumi",
-                "ja-jp": "Yuumi",
-                "ko-kr": "Yuumi",
-                "es-mx": "Yuumi",
-                "pt-br": "Yuumi",
-                "de-de": "Yuumi",
-                "fr-fr": "Yuumi",
-                "ru-ru": "Yuumi",
-                "vi-vn": "Yuumi",
-                "tr-tr": "Yuumi",
-                "pl-pl": "Yuumi"
-              },
-              "text": {
-                "en": "abilities.E.range: [25000.0, 25000.0, 25000.0, 25000.0, 25000.0, 25000.0] → [500.0, 500.0, 500.0, 500.0, 500.0, 500.0]"
-              },
-              "kind": "changed",
-              "detectedAt": "2026-10-21T15:48:18.828108Z",
-              "isHotfix": true,
-              "landedFromPbe": false,
-              "targets": [
-                {
-                  "type": "champion",
-                  "slug": "yuumi",
-                  "name": "Yuumi",
-                  "known": true,
-                  "names": {
-                    "zh-tw": "Yuumi",
-                    "zh-cn": "Yuumi",
-                    "ja-jp": "Yuumi",
-                    "ko-kr": "Yuumi",
-                    "es-mx": "Yuumi",
-                    "pt-br": "Yuumi",
-                    "de-de": "Yuumi",
-                    "fr-fr": "Yuumi",
-                    "ru-ru": "Yuumi",
-                    "vi-vn": "Yuumi",
-                    "tr-tr": "Yuumi",
-                    "pl-pl": "Yuumi"
-                  },
-                  "href": "/champions/yuumi"
-                }
-              ],
-              "relatedEntities": [],
-              "metrics": [
-                {
-                  "label": "abilities.E.range",
-                  "before": "[25000.0, 25000.0, 25000.0, 25000.0, 25000.0, 25000.0]",
-                  "after": "[500.0, 500.0, 500.0, 500.0, 500.0, 500.0]"
-                }
-              ],
-              "labels": [
-                "abilities.E.range"
-              ],
-              "impact": {
-                "damageRelevant": false,
-                "modelSignals": [],
-                "engineRefs": []
-              }
             }
           ]
         },
@@ -1121,69 +711,6 @@
           "id": "new_items",
           "title": "New Items",
           "changes": [
-            {
-              "subject": {
-                "en": "Atma's Impaler",
-                "zh-tw": "Atma's Impaler",
-                "zh-cn": "Atma's Impaler",
-                "ja-jp": "Atma's Impaler",
-                "ko-kr": "Atma's Impaler",
-                "es-mx": "Atma's Impaler",
-                "pt-br": "Atma's Impaler",
-                "de-de": "Atma's Impaler",
-                "fr-fr": "Atma's Impaler",
-                "ru-ru": "Atma's Impaler",
-                "vi-vn": "Atma's Impaler",
-                "tr-tr": "Atma's Impaler",
-                "pl-pl": "Atma's Impaler"
-              },
-              "text": {
-                "en": "description: 45 Armor 15 of Maximum Health . → 45 Armor 18 of Maximum Health ."
-              },
-              "kind": "changed",
-              "detectedAt": "2026-10-21T15:48:18.828108Z",
-              "isHotfix": true,
-              "landedFromPbe": false,
-              "targets": [
-                {
-                  "type": "item",
-                  "slug": "atma-s-impaler",
-                  "name": "Atma's Impaler",
-                  "known": true,
-                  "names": {
-                    "zh-tw": "Atma's Impaler",
-                    "zh-cn": "Atma's Impaler",
-                    "ja-jp": "Atma's Impaler",
-                    "ko-kr": "Atma's Impaler",
-                    "es-mx": "Atma's Impaler",
-                    "pt-br": "Atma's Impaler",
-                    "de-de": "Atma's Impaler",
-                    "fr-fr": "Atma's Impaler",
-                    "ru-ru": "Atma's Impaler",
-                    "vi-vn": "Atma's Impaler",
-                    "tr-tr": "Atma's Impaler",
-                    "pl-pl": "Atma's Impaler"
-                  },
-                  "href": "/items/773005"
-                }
-              ],
-              "relatedEntities": [],
-              "metrics": [
-                {
-                  "label": "description",
-                  "before": "45 Armor 15 of Maximum Health .",
-                  "after": "45 Armor 18 of Maximum Health ."
-                }
-              ],
-              "labels": [
-                "description"
-              ],
-              "impact": {
-                "damageRelevant": false,
-                "modelSignals": [],
-                "engineRefs": []
-              }
-            },
             {
               "subject": {
                 "en": "Bastionbreaker",
@@ -1205,7 +732,7 @@
               },
               "kind": "changed",
               "detectedAt": "2026-10-21T15:48:18.828108Z",
-              "isHotfix": true,
+              "isHotfix": false,
               "landedFromPbe": false,
               "targets": [
                 {
@@ -1249,195 +776,6 @@
             },
             {
               "subject": {
-                "en": "Dawncore",
-                "zh-tw": "Dawncore",
-                "zh-cn": "Dawncore",
-                "ja-jp": "Dawncore",
-                "ko-kr": "Dawncore",
-                "es-mx": "Dawncore",
-                "pt-br": "Dawncore",
-                "de-de": "Dawncore",
-                "fr-fr": "Dawncore",
-                "ru-ru": "Dawncore",
-                "vi-vn": "Dawncore",
-                "tr-tr": "Dawncore",
-                "pl-pl": "Dawncore"
-              },
-              "text": {
-                "en": "description: 45 Ability Power 12 Base Mana Regen First Light Gain 3 Base Mana Regen . → 45 Ability Power 12 Base Mana Regen First Light Gain 3 Base Mana Regen ."
-              },
-              "kind": "changed",
-              "detectedAt": "2026-10-21T15:48:18.828108Z",
-              "isHotfix": true,
-              "landedFromPbe": false,
-              "targets": [
-                {
-                  "type": "item",
-                  "slug": "dawncore",
-                  "name": "Dawncore",
-                  "known": true,
-                  "names": {
-                    "zh-tw": "Dawncore",
-                    "zh-cn": "Dawncore",
-                    "ja-jp": "Dawncore",
-                    "ko-kr": "Dawncore",
-                    "es-mx": "Dawncore",
-                    "pt-br": "Dawncore",
-                    "de-de": "Dawncore",
-                    "fr-fr": "Dawncore",
-                    "ru-ru": "Dawncore",
-                    "vi-vn": "Dawncore",
-                    "tr-tr": "Dawncore",
-                    "pl-pl": "Dawncore"
-                  },
-                  "href": "/items/226621"
-                }
-              ],
-              "relatedEntities": [],
-              "metrics": [
-                {
-                  "label": "description",
-                  "before": "45 Ability Power 12 Base Mana Regen First Light Gain 3 Base Mana Regen .",
-                  "after": "45 Ability Power 12 Base Mana Regen First Light Gain 3 Base Mana Regen ."
-                }
-              ],
-              "labels": [
-                "description"
-              ],
-              "impact": {
-                "damageRelevant": false,
-                "modelSignals": [],
-                "engineRefs": []
-              }
-            },
-            {
-              "subject": {
-                "en": "Dawncore",
-                "zh-tw": "Dawncore",
-                "zh-cn": "Dawncore",
-                "ja-jp": "Dawncore",
-                "ko-kr": "Dawncore",
-                "es-mx": "Dawncore",
-                "pt-br": "Dawncore",
-                "de-de": "Dawncore",
-                "fr-fr": "Dawncore",
-                "ru-ru": "Dawncore",
-                "vi-vn": "Dawncore",
-                "tr-tr": "Dawncore",
-                "pl-pl": "Dawncore"
-              },
-              "text": {
-                "en": "description: 50 Ability Power 20 Base Mana Regen First Light Gain 2 Base Mana Regen. → 50 Ability Power 20 Base Mana Regen First Light Gain 2 Base Mana Regen."
-              },
-              "kind": "changed",
-              "detectedAt": "2026-10-21T15:48:18.828108Z",
-              "isHotfix": true,
-              "landedFromPbe": false,
-              "targets": [
-                {
-                  "type": "item",
-                  "slug": "dawncore",
-                  "name": "Dawncore",
-                  "known": true,
-                  "names": {
-                    "zh-tw": "Dawncore",
-                    "zh-cn": "Dawncore",
-                    "ja-jp": "Dawncore",
-                    "ko-kr": "Dawncore",
-                    "es-mx": "Dawncore",
-                    "pt-br": "Dawncore",
-                    "de-de": "Dawncore",
-                    "fr-fr": "Dawncore",
-                    "ru-ru": "Dawncore",
-                    "vi-vn": "Dawncore",
-                    "tr-tr": "Dawncore",
-                    "pl-pl": "Dawncore"
-                  },
-                  "href": "/items/326621"
-                }
-              ],
-              "relatedEntities": [],
-              "metrics": [
-                {
-                  "label": "description",
-                  "before": "50 Ability Power 20 Base Mana Regen First Light Gain 2 Base Mana Regen.",
-                  "after": "50 Ability Power 20 Base Mana Regen First Light Gain 2 Base Mana Regen."
-                }
-              ],
-              "labels": [
-                "description"
-              ],
-              "impact": {
-                "damageRelevant": false,
-                "modelSignals": [],
-                "engineRefs": []
-              }
-            },
-            {
-              "subject": {
-                "en": "Dawncore",
-                "zh-tw": "Dawncore",
-                "zh-cn": "Dawncore",
-                "ja-jp": "Dawncore",
-                "ko-kr": "Dawncore",
-                "es-mx": "Dawncore",
-                "pt-br": "Dawncore",
-                "de-de": "Dawncore",
-                "fr-fr": "Dawncore",
-                "ru-ru": "Dawncore",
-                "vi-vn": "Dawncore",
-                "tr-tr": "Dawncore",
-                "pl-pl": "Dawncore"
-              },
-              "text": {
-                "en": "description: 45 Ability Power 16 Base Mana Regen First Light Gain 2 Base Mana Regen. → 45 Ability Power 16 Base Mana Regen First Light Gain 2 Base Mana Regen."
-              },
-              "kind": "changed",
-              "detectedAt": "2026-10-21T15:48:18.828108Z",
-              "isHotfix": true,
-              "landedFromPbe": false,
-              "targets": [
-                {
-                  "type": "item",
-                  "slug": "dawncore",
-                  "name": "Dawncore",
-                  "known": true,
-                  "names": {
-                    "zh-tw": "Dawncore",
-                    "zh-cn": "Dawncore",
-                    "ja-jp": "Dawncore",
-                    "ko-kr": "Dawncore",
-                    "es-mx": "Dawncore",
-                    "pt-br": "Dawncore",
-                    "de-de": "Dawncore",
-                    "fr-fr": "Dawncore",
-                    "ru-ru": "Dawncore",
-                    "vi-vn": "Dawncore",
-                    "tr-tr": "Dawncore",
-                    "pl-pl": "Dawncore"
-                  },
-                  "href": "/items/6621"
-                }
-              ],
-              "relatedEntities": [],
-              "metrics": [
-                {
-                  "label": "description",
-                  "before": "45 Ability Power 16 Base Mana Regen First Light Gain 2 Base Mana Regen.",
-                  "after": "45 Ability Power 16 Base Mana Regen First Light Gain 2 Base Mana Regen."
-                }
-              ],
-              "labels": [
-                "description"
-              ],
-              "impact": {
-                "damageRelevant": false,
-                "modelSignals": [],
-                "engineRefs": []
-              }
-            },
-            {
-              "subject": {
                 "en": "Gluttonous Greaves",
                 "zh-tw": "Gluttonous Greaves",
                 "zh-cn": "Gluttonous Greaves",
@@ -1457,7 +795,7 @@
               },
               "kind": "changed",
               "detectedAt": "2026-10-21T15:48:18.828108Z",
-              "isHotfix": true,
+              "isHotfix": false,
               "landedFromPbe": false,
               "targets": [
                 {
@@ -1501,330 +839,6 @@
             },
             {
               "subject": {
-                "en": "Healthbar Cleanup: Reset Color",
-                "zh-tw": "Healthbar Cleanup: Reset Color",
-                "zh-cn": "Healthbar Cleanup: Reset Color",
-                "ja-jp": "Healthbar Cleanup: Reset Color",
-                "ko-kr": "Healthbar Cleanup: Reset Color",
-                "es-mx": "Healthbar Cleanup: Reset Color",
-                "pt-br": "Healthbar Cleanup: Reset Color",
-                "de-de": "Healthbar Cleanup: Reset Color",
-                "fr-fr": "Healthbar Cleanup: Reset Color",
-                "ru-ru": "Healthbar Cleanup: Reset Color",
-                "vi-vn": "Healthbar Cleanup: Reset Color",
-                "tr-tr": "Healthbar Cleanup: Reset Color",
-                "pl-pl": "Healthbar Cleanup: Reset Color"
-              },
-              "text": {
-                "en": "Removed in the CommunityDragon snapshot."
-              },
-              "kind": "removed",
-              "detectedAt": "2026-10-21T15:48:18.828108Z",
-              "isHotfix": false,
-              "landedFromPbe": false,
-              "targets": [
-                {
-                  "type": "item",
-                  "slug": "healthbar-cleanup-reset-color",
-                  "name": "Healthbar Cleanup: Reset Color",
-                  "known": false,
-                  "names": {
-                    "zh-tw": "Healthbar Cleanup: Reset Color",
-                    "zh-cn": "Healthbar Cleanup: Reset Color",
-                    "ja-jp": "Healthbar Cleanup: Reset Color",
-                    "ko-kr": "Healthbar Cleanup: Reset Color",
-                    "es-mx": "Healthbar Cleanup: Reset Color",
-                    "pt-br": "Healthbar Cleanup: Reset Color",
-                    "de-de": "Healthbar Cleanup: Reset Color",
-                    "fr-fr": "Healthbar Cleanup: Reset Color",
-                    "ru-ru": "Healthbar Cleanup: Reset Color",
-                    "vi-vn": "Healthbar Cleanup: Reset Color",
-                    "tr-tr": "Healthbar Cleanup: Reset Color",
-                    "pl-pl": "Healthbar Cleanup: Reset Color"
-                  }
-                }
-              ],
-              "relatedEntities": [],
-              "metrics": [],
-              "labels": [],
-              "impact": {
-                "damageRelevant": false,
-                "modelSignals": [],
-                "engineRefs": []
-              }
-            },
-            {
-              "subject": {
-                "en": "Healthbar Splash: Blue",
-                "zh-tw": "Healthbar Splash: Blue",
-                "zh-cn": "Healthbar Splash: Blue",
-                "ja-jp": "Healthbar Splash: Blue",
-                "ko-kr": "Healthbar Splash: Blue",
-                "es-mx": "Healthbar Splash: Blue",
-                "pt-br": "Healthbar Splash: Blue",
-                "de-de": "Healthbar Splash: Blue",
-                "fr-fr": "Healthbar Splash: Blue",
-                "ru-ru": "Healthbar Splash: Blue",
-                "vi-vn": "Healthbar Splash: Blue",
-                "tr-tr": "Healthbar Splash: Blue",
-                "pl-pl": "Healthbar Splash: Blue"
-              },
-              "text": {
-                "en": "Removed in the CommunityDragon snapshot."
-              },
-              "kind": "removed",
-              "detectedAt": "2026-10-21T15:48:18.828108Z",
-              "isHotfix": false,
-              "landedFromPbe": false,
-              "targets": [
-                {
-                  "type": "item",
-                  "slug": "healthbar-splash-blue",
-                  "name": "Healthbar Splash: Blue",
-                  "known": false,
-                  "names": {
-                    "zh-tw": "Healthbar Splash: Blue",
-                    "zh-cn": "Healthbar Splash: Blue",
-                    "ja-jp": "Healthbar Splash: Blue",
-                    "ko-kr": "Healthbar Splash: Blue",
-                    "es-mx": "Healthbar Splash: Blue",
-                    "pt-br": "Healthbar Splash: Blue",
-                    "de-de": "Healthbar Splash: Blue",
-                    "fr-fr": "Healthbar Splash: Blue",
-                    "ru-ru": "Healthbar Splash: Blue",
-                    "vi-vn": "Healthbar Splash: Blue",
-                    "tr-tr": "Healthbar Splash: Blue",
-                    "pl-pl": "Healthbar Splash: Blue"
-                  }
-                }
-              ],
-              "relatedEntities": [],
-              "metrics": [],
-              "labels": [],
-              "impact": {
-                "damageRelevant": false,
-                "modelSignals": [],
-                "engineRefs": []
-              }
-            },
-            {
-              "subject": {
-                "en": "Healthbar Splash: Green",
-                "zh-tw": "Healthbar Splash: Green",
-                "zh-cn": "Healthbar Splash: Green",
-                "ja-jp": "Healthbar Splash: Green",
-                "ko-kr": "Healthbar Splash: Green",
-                "es-mx": "Healthbar Splash: Green",
-                "pt-br": "Healthbar Splash: Green",
-                "de-de": "Healthbar Splash: Green",
-                "fr-fr": "Healthbar Splash: Green",
-                "ru-ru": "Healthbar Splash: Green",
-                "vi-vn": "Healthbar Splash: Green",
-                "tr-tr": "Healthbar Splash: Green",
-                "pl-pl": "Healthbar Splash: Green"
-              },
-              "text": {
-                "en": "Removed in the CommunityDragon snapshot."
-              },
-              "kind": "removed",
-              "detectedAt": "2026-10-21T15:48:18.828108Z",
-              "isHotfix": false,
-              "landedFromPbe": false,
-              "targets": [
-                {
-                  "type": "item",
-                  "slug": "healthbar-splash-green",
-                  "name": "Healthbar Splash: Green",
-                  "known": false,
-                  "names": {
-                    "zh-tw": "Healthbar Splash: Green",
-                    "zh-cn": "Healthbar Splash: Green",
-                    "ja-jp": "Healthbar Splash: Green",
-                    "ko-kr": "Healthbar Splash: Green",
-                    "es-mx": "Healthbar Splash: Green",
-                    "pt-br": "Healthbar Splash: Green",
-                    "de-de": "Healthbar Splash: Green",
-                    "fr-fr": "Healthbar Splash: Green",
-                    "ru-ru": "Healthbar Splash: Green",
-                    "vi-vn": "Healthbar Splash: Green",
-                    "tr-tr": "Healthbar Splash: Green",
-                    "pl-pl": "Healthbar Splash: Green"
-                  }
-                }
-              ],
-              "relatedEntities": [],
-              "metrics": [],
-              "labels": [],
-              "impact": {
-                "damageRelevant": false,
-                "modelSignals": [],
-                "engineRefs": []
-              }
-            },
-            {
-              "subject": {
-                "en": "Healthbar Splash: Orange",
-                "zh-tw": "Healthbar Splash: Orange",
-                "zh-cn": "Healthbar Splash: Orange",
-                "ja-jp": "Healthbar Splash: Orange",
-                "ko-kr": "Healthbar Splash: Orange",
-                "es-mx": "Healthbar Splash: Orange",
-                "pt-br": "Healthbar Splash: Orange",
-                "de-de": "Healthbar Splash: Orange",
-                "fr-fr": "Healthbar Splash: Orange",
-                "ru-ru": "Healthbar Splash: Orange",
-                "vi-vn": "Healthbar Splash: Orange",
-                "tr-tr": "Healthbar Splash: Orange",
-                "pl-pl": "Healthbar Splash: Orange"
-              },
-              "text": {
-                "en": "Removed in the CommunityDragon snapshot."
-              },
-              "kind": "removed",
-              "detectedAt": "2026-10-21T15:48:18.828108Z",
-              "isHotfix": false,
-              "landedFromPbe": false,
-              "targets": [
-                {
-                  "type": "item",
-                  "slug": "healthbar-splash-orange",
-                  "name": "Healthbar Splash: Orange",
-                  "known": false,
-                  "names": {
-                    "zh-tw": "Healthbar Splash: Orange",
-                    "zh-cn": "Healthbar Splash: Orange",
-                    "ja-jp": "Healthbar Splash: Orange",
-                    "ko-kr": "Healthbar Splash: Orange",
-                    "es-mx": "Healthbar Splash: Orange",
-                    "pt-br": "Healthbar Splash: Orange",
-                    "de-de": "Healthbar Splash: Orange",
-                    "fr-fr": "Healthbar Splash: Orange",
-                    "ru-ru": "Healthbar Splash: Orange",
-                    "vi-vn": "Healthbar Splash: Orange",
-                    "tr-tr": "Healthbar Splash: Orange",
-                    "pl-pl": "Healthbar Splash: Orange"
-                  }
-                }
-              ],
-              "relatedEntities": [],
-              "metrics": [],
-              "labels": [],
-              "impact": {
-                "damageRelevant": false,
-                "modelSignals": [],
-                "engineRefs": []
-              }
-            },
-            {
-              "subject": {
-                "en": "Healthbar Splash: Pink",
-                "zh-tw": "Healthbar Splash: Pink",
-                "zh-cn": "Healthbar Splash: Pink",
-                "ja-jp": "Healthbar Splash: Pink",
-                "ko-kr": "Healthbar Splash: Pink",
-                "es-mx": "Healthbar Splash: Pink",
-                "pt-br": "Healthbar Splash: Pink",
-                "de-de": "Healthbar Splash: Pink",
-                "fr-fr": "Healthbar Splash: Pink",
-                "ru-ru": "Healthbar Splash: Pink",
-                "vi-vn": "Healthbar Splash: Pink",
-                "tr-tr": "Healthbar Splash: Pink",
-                "pl-pl": "Healthbar Splash: Pink"
-              },
-              "text": {
-                "en": "Removed in the CommunityDragon snapshot."
-              },
-              "kind": "removed",
-              "detectedAt": "2026-10-21T15:48:18.828108Z",
-              "isHotfix": false,
-              "landedFromPbe": false,
-              "targets": [
-                {
-                  "type": "item",
-                  "slug": "healthbar-splash-pink",
-                  "name": "Healthbar Splash: Pink",
-                  "known": false,
-                  "names": {
-                    "zh-tw": "Healthbar Splash: Pink",
-                    "zh-cn": "Healthbar Splash: Pink",
-                    "ja-jp": "Healthbar Splash: Pink",
-                    "ko-kr": "Healthbar Splash: Pink",
-                    "es-mx": "Healthbar Splash: Pink",
-                    "pt-br": "Healthbar Splash: Pink",
-                    "de-de": "Healthbar Splash: Pink",
-                    "fr-fr": "Healthbar Splash: Pink",
-                    "ru-ru": "Healthbar Splash: Pink",
-                    "vi-vn": "Healthbar Splash: Pink",
-                    "tr-tr": "Healthbar Splash: Pink",
-                    "pl-pl": "Healthbar Splash: Pink"
-                  }
-                }
-              ],
-              "relatedEntities": [],
-              "metrics": [],
-              "labels": [],
-              "impact": {
-                "damageRelevant": false,
-                "modelSignals": [],
-                "engineRefs": []
-              }
-            },
-            {
-              "subject": {
-                "en": "Healthbar Splash: Rainbow",
-                "zh-tw": "Healthbar Splash: Rainbow",
-                "zh-cn": "Healthbar Splash: Rainbow",
-                "ja-jp": "Healthbar Splash: Rainbow",
-                "ko-kr": "Healthbar Splash: Rainbow",
-                "es-mx": "Healthbar Splash: Rainbow",
-                "pt-br": "Healthbar Splash: Rainbow",
-                "de-de": "Healthbar Splash: Rainbow",
-                "fr-fr": "Healthbar Splash: Rainbow",
-                "ru-ru": "Healthbar Splash: Rainbow",
-                "vi-vn": "Healthbar Splash: Rainbow",
-                "tr-tr": "Healthbar Splash: Rainbow",
-                "pl-pl": "Healthbar Splash: Rainbow"
-              },
-              "text": {
-                "en": "Removed in the CommunityDragon snapshot."
-              },
-              "kind": "removed",
-              "detectedAt": "2026-10-21T15:48:18.828108Z",
-              "isHotfix": false,
-              "landedFromPbe": false,
-              "targets": [
-                {
-                  "type": "item",
-                  "slug": "healthbar-splash-rainbow",
-                  "name": "Healthbar Splash: Rainbow",
-                  "known": false,
-                  "names": {
-                    "zh-tw": "Healthbar Splash: Rainbow",
-                    "zh-cn": "Healthbar Splash: Rainbow",
-                    "ja-jp": "Healthbar Splash: Rainbow",
-                    "ko-kr": "Healthbar Splash: Rainbow",
-                    "es-mx": "Healthbar Splash: Rainbow",
-                    "pt-br": "Healthbar Splash: Rainbow",
-                    "de-de": "Healthbar Splash: Rainbow",
-                    "fr-fr": "Healthbar Splash: Rainbow",
-                    "ru-ru": "Healthbar Splash: Rainbow",
-                    "vi-vn": "Healthbar Splash: Rainbow",
-                    "tr-tr": "Healthbar Splash: Rainbow",
-                    "pl-pl": "Healthbar Splash: Rainbow"
-                  }
-                }
-              ],
-              "relatedEntities": [],
-              "metrics": [],
-              "labels": [],
-              "impact": {
-                "damageRelevant": false,
-                "modelSignals": [],
-                "engineRefs": []
-              }
-            },
-            {
-              "subject": {
                 "en": "Hubris",
                 "zh-tw": "Hubris",
                 "zh-cn": "Hubris",
@@ -1844,7 +858,7 @@
               },
               "kind": "changed",
               "detectedAt": "2026-10-21T15:48:18.828108Z",
-              "isHotfix": true,
+              "isHotfix": false,
               "landedFromPbe": false,
               "targets": [
                 {
@@ -1888,69 +902,6 @@
             },
             {
               "subject": {
-                "en": "Hubris",
-                "zh-tw": "Hubris",
-                "zh-cn": "Hubris",
-                "ja-jp": "Hubris",
-                "ko-kr": "Hubris",
-                "es-mx": "Hubris",
-                "pt-br": "Hubris",
-                "de-de": "Hubris",
-                "fr-fr": "Hubris",
-                "ru-ru": "Hubris",
-                "vi-vn": "Hubris",
-                "tr-tr": "Hubris",
-                "pl-pl": "Hubris"
-              },
-              "text": {
-                "en": "description: 55 Attack Damage 18 Lethality 10 Ability Haste Eminence When a champion that you damaged within 3 seconds dies, gain 12 Attack Damage plus 3 per champion killed for 90 seconds. → 55 Attack Damage 18 Lethality 10 Ability Haste Eminence When a champion that you damaged within 3 seconds dies, gain Attack Damage plus per champion killed for 90 seconds."
-              },
-              "kind": "changed",
-              "detectedAt": "2026-10-21T15:48:18.828108Z",
-              "isHotfix": true,
-              "landedFromPbe": false,
-              "targets": [
-                {
-                  "type": "item",
-                  "slug": "hubris",
-                  "name": "Hubris",
-                  "known": true,
-                  "names": {
-                    "zh-tw": "Hubris",
-                    "zh-cn": "Hubris",
-                    "ja-jp": "Hubris",
-                    "ko-kr": "Hubris",
-                    "es-mx": "Hubris",
-                    "pt-br": "Hubris",
-                    "de-de": "Hubris",
-                    "fr-fr": "Hubris",
-                    "ru-ru": "Hubris",
-                    "vi-vn": "Hubris",
-                    "tr-tr": "Hubris",
-                    "pl-pl": "Hubris"
-                  },
-                  "href": "/items/6697"
-                }
-              ],
-              "relatedEntities": [],
-              "metrics": [
-                {
-                  "label": "description",
-                  "before": "55 Attack Damage 18 Lethality 10 Ability Haste Eminence When a champion that you damaged within 3 seconds dies, gain 12 Attack Damage plus 3 per champion killed for 90 seconds.",
-                  "after": "55 Attack Damage 18 Lethality 10 Ability Haste Eminence When a champion that you damaged within 3 seconds dies, gain Attack Damage plus per champion killed for 90 seconds."
-                }
-              ],
-              "labels": [
-                "description"
-              ],
-              "impact": {
-                "damageRelevant": false,
-                "modelSignals": [],
-                "engineRefs": []
-              }
-            },
-            {
-              "subject": {
                 "en": "Immortal Path",
                 "zh-tw": "Immortal Path",
                 "zh-cn": "Immortal Path",
@@ -1970,7 +921,7 @@
               },
               "kind": "changed",
               "detectedAt": "2026-10-21T15:48:18.828108Z",
-              "isHotfix": true,
+              "isHotfix": false,
               "landedFromPbe": false,
               "targets": [
                 {
@@ -2014,249 +965,6 @@
             },
             {
               "subject": {
-                "en": "Mirage Blade",
-                "zh-tw": "Mirage Blade",
-                "zh-cn": "Mirage Blade",
-                "ja-jp": "Mirage Blade",
-                "ko-kr": "Mirage Blade",
-                "es-mx": "Mirage Blade",
-                "pt-br": "Mirage Blade",
-                "de-de": "Mirage Blade",
-                "fr-fr": "Mirage Blade",
-                "ru-ru": "Mirage Blade",
-                "vi-vn": "Mirage Blade",
-                "tr-tr": "Mirage Blade",
-                "pl-pl": "Mirage Blade"
-              },
-              "text": {
-                "en": "description: 65 Adaptive Force 60 Move Speed Blur On-Hit reduce the remaining cooldowns of your Dash and Blink Abilities by 20 for Ultimates). → 65 Adaptive Force 60 Move Speed Blur On-Hit reduce the remaining cooldowns of your Dash and Blink Abilities by 15 for Ultimates)."
-              },
-              "kind": "changed",
-              "detectedAt": "2026-10-21T15:48:18.828108Z",
-              "isHotfix": true,
-              "landedFromPbe": false,
-              "targets": [
-                {
-                  "type": "item",
-                  "slug": "mirage-blade",
-                  "name": "Mirage Blade",
-                  "known": true,
-                  "names": {
-                    "zh-tw": "Mirage Blade",
-                    "zh-cn": "Mirage Blade",
-                    "ja-jp": "Mirage Blade",
-                    "ko-kr": "Mirage Blade",
-                    "es-mx": "Mirage Blade",
-                    "pt-br": "Mirage Blade",
-                    "de-de": "Mirage Blade",
-                    "fr-fr": "Mirage Blade",
-                    "ru-ru": "Mirage Blade",
-                    "vi-vn": "Mirage Blade",
-                    "tr-tr": "Mirage Blade",
-                    "pl-pl": "Mirage Blade"
-                  },
-                  "href": "/items/447100"
-                }
-              ],
-              "relatedEntities": [],
-              "metrics": [
-                {
-                  "label": "description",
-                  "before": "65 Adaptive Force 60 Move Speed Blur On-Hit reduce the remaining cooldowns of your Dash and Blink Abilities by 20 for Ultimates).",
-                  "after": "65 Adaptive Force 60 Move Speed Blur On-Hit reduce the remaining cooldowns of your Dash and Blink Abilities by 15 for Ultimates)."
-                }
-              ],
-              "labels": [
-                "description"
-              ],
-              "impact": {
-                "damageRelevant": false,
-                "modelSignals": [],
-                "engineRefs": []
-              }
-            },
-            {
-              "subject": {
-                "en": "Moonflair Spellblade",
-                "zh-tw": "Moonflair Spellblade",
-                "zh-cn": "Moonflair Spellblade",
-                "ja-jp": "Moonflair Spellblade",
-                "ko-kr": "Moonflair Spellblade",
-                "es-mx": "Moonflair Spellblade",
-                "pt-br": "Moonflair Spellblade",
-                "de-de": "Moonflair Spellblade",
-                "fr-fr": "Moonflair Spellblade",
-                "ru-ru": "Moonflair Spellblade",
-                "vi-vn": "Moonflair Spellblade",
-                "tr-tr": "Moonflair Spellblade",
-                "pl-pl": "Moonflair Spellblade"
-              },
-              "text": {
-                "en": "description: 85 Ability Power 400 Health 30 Attack Speed for your next 2 Attacks. When you Attack, reduce your non-Dash and Blink Abilities Ability Cooldowns by 0.5 seconds. → 85 Ability Power 400 Health 30 Attack Speed for your next 3 Attacks. When you Attack, reduce your non-Dash and Blink Abilities Ability Cooldowns by 0.3 seconds."
-              },
-              "kind": "changed",
-              "detectedAt": "2026-10-21T15:48:18.828108Z",
-              "isHotfix": true,
-              "landedFromPbe": false,
-              "targets": [
-                {
-                  "type": "item",
-                  "slug": "moonflair-spellblade",
-                  "name": "Moonflair Spellblade",
-                  "known": true,
-                  "names": {
-                    "zh-tw": "Moonflair Spellblade",
-                    "zh-cn": "Moonflair Spellblade",
-                    "ja-jp": "Moonflair Spellblade",
-                    "ko-kr": "Moonflair Spellblade",
-                    "es-mx": "Moonflair Spellblade",
-                    "pt-br": "Moonflair Spellblade",
-                    "de-de": "Moonflair Spellblade",
-                    "fr-fr": "Moonflair Spellblade",
-                    "ru-ru": "Moonflair Spellblade",
-                    "vi-vn": "Moonflair Spellblade",
-                    "tr-tr": "Moonflair Spellblade",
-                    "pl-pl": "Moonflair Spellblade"
-                  },
-                  "href": "/items/447110"
-                }
-              ],
-              "relatedEntities": [],
-              "metrics": [
-                {
-                  "label": "description",
-                  "before": "85 Ability Power 400 Health 30 Attack Speed for your next 2 Attacks. When you Attack, reduce your non-Dash and Blink Abilities Ability Cooldowns by 0.5 seconds.",
-                  "after": "85 Ability Power 400 Health 30 Attack Speed for your next 3 Attacks. When you Attack, reduce your non-Dash and Blink Abilities Ability Cooldowns by 0.3 seconds."
-                }
-              ],
-              "labels": [
-                "description"
-              ],
-              "impact": {
-                "damageRelevant": false,
-                "modelSignals": [],
-                "engineRefs": []
-              }
-            },
-            {
-              "subject": {
-                "en": "Night Harvester",
-                "zh-tw": "Night Harvester",
-                "zh-cn": "Night Harvester",
-                "ja-jp": "Night Harvester",
-                "ko-kr": "Night Harvester",
-                "es-mx": "Night Harvester",
-                "pt-br": "Night Harvester",
-                "de-de": "Night Harvester",
-                "fr-fr": "Night Harvester",
-                "ru-ru": "Night Harvester",
-                "vi-vn": "Night Harvester",
-                "tr-tr": "Night Harvester",
-                "pl-pl": "Night Harvester"
-              },
-              "text": {
-                "en": "description: 90 Ability Power 300 Health 25 Ability Haste Soulrend (0s) per champion Damaging a champion with Attacks or Abilities deals an additional magic damage and grants you 40% Move Speed for 1.5 seconds. Damaging a new champion will extend the duration of the Move Speed bonus. → 90 Ability Power 300 Health 25 Ability Haste Soulrend (0s) per champion Damaging a champion with Attacks or Abilities deals an additional magic damage and grants you 60% Move Speed for 1 seconds. Damaging a new champion will extend the duration of the Move Speed bonus."
-              },
-              "kind": "changed",
-              "detectedAt": "2026-10-21T15:48:18.828108Z",
-              "isHotfix": true,
-              "landedFromPbe": false,
-              "targets": [
-                {
-                  "type": "item",
-                  "slug": "night-harvester",
-                  "name": "Night Harvester",
-                  "known": true,
-                  "names": {
-                    "zh-tw": "Night Harvester",
-                    "zh-cn": "Night Harvester",
-                    "ja-jp": "Night Harvester",
-                    "ko-kr": "Night Harvester",
-                    "es-mx": "Night Harvester",
-                    "pt-br": "Night Harvester",
-                    "de-de": "Night Harvester",
-                    "fr-fr": "Night Harvester",
-                    "ru-ru": "Night Harvester",
-                    "vi-vn": "Night Harvester",
-                    "tr-tr": "Night Harvester",
-                    "pl-pl": "Night Harvester"
-                  },
-                  "href": "/items/444636"
-                }
-              ],
-              "relatedEntities": [],
-              "metrics": [
-                {
-                  "label": "description",
-                  "before": "90 Ability Power 300 Health 25 Ability Haste Soulrend (0s) per champion Damaging a champion with Attacks or Abilities deals an additional magic damage and grants you 40% Move Speed for 1.5 seconds. Damaging a new champion will extend the duration of the Move Speed bonus.",
-                  "after": "90 Ability Power 300 Health 25 Ability Haste Soulrend (0s) per champion Damaging a champion with Attacks or Abilities deals an additional magic damage and grants you 60% Move Speed for 1 seconds. Damaging a new champion will extend the duration of the Move Speed bonus."
-                }
-              ],
-              "labels": [
-                "description"
-              ],
-              "impact": {
-                "damageRelevant": false,
-                "modelSignals": [],
-                "engineRefs": []
-              }
-            },
-            {
-              "subject": {
-                "en": "Party Favor",
-                "zh-tw": "Party Favor",
-                "zh-cn": "Party Favor",
-                "ja-jp": "Party Favor",
-                "ko-kr": "Party Favor",
-                "es-mx": "Party Favor",
-                "pt-br": "Party Favor",
-                "de-de": "Party Favor",
-                "fr-fr": "Party Favor",
-                "ru-ru": "Party Favor",
-                "vi-vn": "Party Favor",
-                "tr-tr": "Party Favor",
-                "pl-pl": "Party Favor"
-              },
-              "text": {
-                "en": "Removed in the CommunityDragon snapshot."
-              },
-              "kind": "removed",
-              "detectedAt": "2026-10-21T15:48:18.828108Z",
-              "isHotfix": false,
-              "landedFromPbe": false,
-              "targets": [
-                {
-                  "type": "item",
-                  "slug": "party-favor",
-                  "name": "Party Favor",
-                  "known": false,
-                  "names": {
-                    "zh-tw": "Party Favor",
-                    "zh-cn": "Party Favor",
-                    "ja-jp": "Party Favor",
-                    "ko-kr": "Party Favor",
-                    "es-mx": "Party Favor",
-                    "pt-br": "Party Favor",
-                    "de-de": "Party Favor",
-                    "fr-fr": "Party Favor",
-                    "ru-ru": "Party Favor",
-                    "vi-vn": "Party Favor",
-                    "tr-tr": "Party Favor",
-                    "pl-pl": "Party Favor"
-                  }
-                }
-              ],
-              "relatedEntities": [],
-              "metrics": [],
-              "labels": [],
-              "impact": {
-                "damageRelevant": false,
-                "modelSignals": [],
-                "engineRefs": []
-              }
-            },
-            {
-              "subject": {
                 "en": "Poro-Snax",
                 "zh-tw": "Poro-Snax",
                 "zh-cn": "Poro-Snax",
@@ -2276,7 +984,7 @@
               },
               "kind": "changed",
               "detectedAt": "2026-10-21T15:48:18.828108Z",
-              "isHotfix": true,
+              "isHotfix": false,
               "landedFromPbe": false,
               "targets": [
                 {
@@ -2316,83 +1024,20 @@
                 "modelSignals": [],
                 "engineRefs": []
               }
-            },
-            {
-              "subject": {
-                "en": "Turbo Chemtank",
-                "zh-tw": "Turbo Chemtank",
-                "zh-cn": "Turbo Chemtank",
-                "ja-jp": "Turbo Chemtank",
-                "ko-kr": "Turbo Chemtank",
-                "es-mx": "Turbo Chemtank",
-                "pt-br": "Turbo Chemtank",
-                "de-de": "Turbo Chemtank",
-                "fr-fr": "Turbo Chemtank",
-                "ru-ru": "Turbo Chemtank",
-                "vi-vn": "Turbo Chemtank",
-                "tr-tr": "Turbo Chemtank",
-                "pl-pl": "Turbo Chemtank"
-              },
-              "text": {
-                "en": "description: 600 Health 80 Adaptive Force Ignore the next time you are Immobilized , instead dropping a chemical cannister nearby (s Cooldown). Picking up the cannister reduces the Cooldown by 15 seconds and restores 4% max Health . Enemies stepping on the cannister destroy it. → 600 Health 80 Adaptive Force Ignore the next time you are Immobilized , instead dropping a chemical cannister nearby (s Cooldown). Picking up the cannister reduces the Cooldown by 15 seconds and restores 20% max Health . Enemies stepping on the cannister destroy it."
-              },
-              "kind": "changed",
-              "detectedAt": "2026-10-21T15:48:18.828108Z",
-              "isHotfix": true,
-              "landedFromPbe": false,
-              "targets": [
-                {
-                  "type": "item",
-                  "slug": "turbo-chemtank",
-                  "name": "Turbo Chemtank",
-                  "known": true,
-                  "names": {
-                    "zh-tw": "Turbo Chemtank",
-                    "zh-cn": "Turbo Chemtank",
-                    "ja-jp": "Turbo Chemtank",
-                    "ko-kr": "Turbo Chemtank",
-                    "es-mx": "Turbo Chemtank",
-                    "pt-br": "Turbo Chemtank",
-                    "de-de": "Turbo Chemtank",
-                    "fr-fr": "Turbo Chemtank",
-                    "ru-ru": "Turbo Chemtank",
-                    "vi-vn": "Turbo Chemtank",
-                    "tr-tr": "Turbo Chemtank",
-                    "pl-pl": "Turbo Chemtank"
-                  },
-                  "href": "/items/443079"
-                }
-              ],
-              "relatedEntities": [],
-              "metrics": [
-                {
-                  "label": "description",
-                  "before": "600 Health 80 Adaptive Force Ignore the next time you are Immobilized , instead dropping a chemical cannister nearby (s Cooldown). Picking up the cannister reduces the Cooldown by 15 seconds and restores 4% max Health . Enemies stepping on the cannister destroy it.",
-                  "after": "600 Health 80 Adaptive Force Ignore the next time you are Immobilized , instead dropping a chemical cannister nearby (s Cooldown). Picking up the cannister reduces the Cooldown by 15 seconds and restores 20% max Health . Enemies stepping on the cannister destroy it."
-                }
-              ],
-              "labels": [
-                "description"
-              ],
-              "impact": {
-                "damageRelevant": false,
-                "modelSignals": [],
-                "engineRefs": []
-              }
             }
           ]
         }
       ],
       "summary": {
-        "totalChanges": 37,
+        "totalChanges": 16,
         "byKind": {
-          "removed": 10,
-          "changed": 27
+          "removed": 3,
+          "changed": 13
         },
         "byEntityType": {
-          "augment": 5,
-          "champion": 11,
-          "item": 21
+          "augment": 4,
+          "champion": 7,
+          "item": 5
         },
         "byLabel": {},
         "damageRelevant": 0
@@ -3029,132 +1674,6 @@
           "changes": [
             {
               "subject": {
-                "en": "Banshee's Veil",
-                "zh-tw": "Banshee's Veil",
-                "zh-cn": "Banshee's Veil",
-                "ja-jp": "Banshee's Veil",
-                "ko-kr": "Banshee's Veil",
-                "es-mx": "Banshee's Veil",
-                "pt-br": "Banshee's Veil",
-                "de-de": "Banshee's Veil",
-                "fr-fr": "Banshee's Veil",
-                "ru-ru": "Banshee's Veil",
-                "vi-vn": "Banshee's Veil",
-                "tr-tr": "Banshee's Veil",
-                "pl-pl": "Banshee's Veil"
-              },
-              "text": {
-                "en": "categories: ['SpellBlock', 'HealthRegen', 'SpellDamage'] → ['Health', 'SpellBlock', 'HealthRegen']"
-              },
-              "kind": "changed",
-              "detectedAt": "2026-10-08T22:29:46.567497Z",
-              "isHotfix": false,
-              "landedFromPbe": false,
-              "targets": [
-                {
-                  "type": "item",
-                  "slug": "banshee-s-veil",
-                  "name": "Banshee's Veil",
-                  "known": true,
-                  "names": {
-                    "zh-tw": "Banshee's Veil",
-                    "zh-cn": "Banshee's Veil",
-                    "ja-jp": "Banshee's Veil",
-                    "ko-kr": "Banshee's Veil",
-                    "es-mx": "Banshee's Veil",
-                    "pt-br": "Banshee's Veil",
-                    "de-de": "Banshee's Veil",
-                    "fr-fr": "Banshee's Veil",
-                    "ru-ru": "Banshee's Veil",
-                    "vi-vn": "Banshee's Veil",
-                    "tr-tr": "Banshee's Veil",
-                    "pl-pl": "Banshee's Veil"
-                  },
-                  "href": "/items/773102"
-                }
-              ],
-              "relatedEntities": [],
-              "metrics": [
-                {
-                  "label": "categories",
-                  "before": "['SpellBlock', 'HealthRegen', 'SpellDamage']",
-                  "after": "['Health', 'SpellBlock', 'HealthRegen']"
-                }
-              ],
-              "labels": [
-                "categories"
-              ],
-              "impact": {
-                "damageRelevant": false,
-                "modelSignals": [],
-                "engineRefs": []
-              }
-            },
-            {
-              "subject": {
-                "en": "Force of Nature",
-                "zh-tw": "Force of Nature",
-                "zh-cn": "Force of Nature",
-                "ja-jp": "Force of Nature",
-                "ko-kr": "Force of Nature",
-                "es-mx": "Force of Nature",
-                "pt-br": "Force of Nature",
-                "de-de": "Force of Nature",
-                "fr-fr": "Force of Nature",
-                "ru-ru": "Force of Nature",
-                "vi-vn": "Force of Nature",
-                "tr-tr": "Force of Nature",
-                "pl-pl": "Force of Nature"
-              },
-              "text": {
-                "en": "description: 76 Magic Resist 8% Move Speed 20 Health Regen per 5 seconds Steadfast : Regenerate an additional health per 5 seconds. → 76 Magic Resist 8% Move Speed 40 Health Regen per 5 seconds Steadfast : Regenerate an additional health per 5 seconds."
-              },
-              "kind": "changed",
-              "detectedAt": "2026-10-08T22:29:46.567497Z",
-              "isHotfix": false,
-              "landedFromPbe": false,
-              "targets": [
-                {
-                  "type": "item",
-                  "slug": "force-of-nature",
-                  "name": "Force of Nature",
-                  "known": true,
-                  "names": {
-                    "zh-tw": "Force of Nature",
-                    "zh-cn": "Force of Nature",
-                    "ja-jp": "Force of Nature",
-                    "ko-kr": "Force of Nature",
-                    "es-mx": "Force of Nature",
-                    "pt-br": "Force of Nature",
-                    "de-de": "Force of Nature",
-                    "fr-fr": "Force of Nature",
-                    "ru-ru": "Force of Nature",
-                    "vi-vn": "Force of Nature",
-                    "tr-tr": "Force of Nature",
-                    "pl-pl": "Force of Nature"
-                  },
-                  "href": "/items/773064"
-                }
-              ],
-              "relatedEntities": [],
-              "metrics": [
-                {
-                  "label": "description",
-                  "before": "76 Magic Resist 8% Move Speed 20 Health Regen per 5 seconds Steadfast : Regenerate an additional health per 5 seconds.",
-                  "after": "76 Magic Resist 8% Move Speed 40 Health Regen per 5 seconds Steadfast : Regenerate an additional health per 5 seconds."
-                }
-              ],
-              "labels": [
-                "description"
-              ],
-              "impact": {
-                "damageRelevant": false,
-                "modelSignals": [],
-                "engineRefs": []
-              }
-            },
-            {
-              "subject": {
                 "en": "Hextech Rocketbelt",
                 "zh-tw": "Hextech Rocketbelt",
                 "zh-cn": "Hextech Rocketbelt",
@@ -3205,132 +1724,6 @@
                   "label": "description",
                   "before": "95 Ability Power 400 Health 20 Ability Haste Active - Supersonic: Dash in target direction, unleashing an arc of magic missiles that deal damage.",
                   "after": "95 Ability Power 400 Health 10 Ability Haste Active - Supersonic: Dash in target direction, unleashing an arc of magic missiles that deal damage."
-                }
-              ],
-              "labels": [
-                "description"
-              ],
-              "impact": {
-                "damageRelevant": false,
-                "modelSignals": [],
-                "engineRefs": []
-              }
-            },
-            {
-              "subject": {
-                "en": "Hextech Rocketbelt",
-                "zh-tw": "Hextech Rocketbelt",
-                "zh-cn": "Hextech Rocketbelt",
-                "ja-jp": "Hextech Rocketbelt",
-                "ko-kr": "Hextech Rocketbelt",
-                "es-mx": "Hextech Rocketbelt",
-                "pt-br": "Hextech Rocketbelt",
-                "de-de": "Hextech Rocketbelt",
-                "fr-fr": "Hextech Rocketbelt",
-                "ru-ru": "Hextech Rocketbelt",
-                "vi-vn": "Hextech Rocketbelt",
-                "tr-tr": "Hextech Rocketbelt",
-                "pl-pl": "Hextech Rocketbelt"
-              },
-              "text": {
-                "en": "description: 60 Ability Power 350 Health 20 Ability Haste Supersonic Dash in target direction, unleashing missiles that deal magic damage . → 60 Ability Power 350 Health 10 Ability Haste Supersonic Dash in target direction, unleashing missiles that deal magic damage ."
-              },
-              "kind": "changed",
-              "detectedAt": "2026-10-08T22:29:46.567497Z",
-              "isHotfix": false,
-              "landedFromPbe": true,
-              "targets": [
-                {
-                  "type": "item",
-                  "slug": "hextech-rocketbelt",
-                  "name": "Hextech Rocketbelt",
-                  "known": true,
-                  "names": {
-                    "zh-tw": "Hextech Rocketbelt",
-                    "zh-cn": "Hextech Rocketbelt",
-                    "ja-jp": "Hextech Rocketbelt",
-                    "ko-kr": "Hextech Rocketbelt",
-                    "es-mx": "Hextech Rocketbelt",
-                    "pt-br": "Hextech Rocketbelt",
-                    "de-de": "Hextech Rocketbelt",
-                    "fr-fr": "Hextech Rocketbelt",
-                    "ru-ru": "Hextech Rocketbelt",
-                    "vi-vn": "Hextech Rocketbelt",
-                    "tr-tr": "Hextech Rocketbelt",
-                    "pl-pl": "Hextech Rocketbelt"
-                  },
-                  "href": "/items/3152"
-                }
-              ],
-              "relatedEntities": [],
-              "metrics": [
-                {
-                  "label": "description",
-                  "before": "60 Ability Power 350 Health 20 Ability Haste Supersonic Dash in target direction, unleashing missiles that deal magic damage .",
-                  "after": "60 Ability Power 350 Health 10 Ability Haste Supersonic Dash in target direction, unleashing missiles that deal magic damage ."
-                }
-              ],
-              "labels": [
-                "description"
-              ],
-              "impact": {
-                "damageRelevant": false,
-                "modelSignals": [],
-                "engineRefs": []
-              }
-            },
-            {
-              "subject": {
-                "en": "Spirit Visage",
-                "zh-tw": "Spirit Visage",
-                "zh-cn": "Spirit Visage",
-                "ja-jp": "Spirit Visage",
-                "ko-kr": "Spirit Visage",
-                "es-mx": "Spirit Visage",
-                "pt-br": "Spirit Visage",
-                "de-de": "Spirit Visage",
-                "fr-fr": "Spirit Visage",
-                "ru-ru": "Spirit Visage",
-                "vi-vn": "Spirit Visage",
-                "tr-tr": "Spirit Visage",
-                "pl-pl": "Spirit Visage"
-              },
-              "text": {
-                "en": "description: 400 Health 55 Magic Resist 4 Health Regen per 5 seconds 20 . → 400 Health 55 Magic Resist 20 Health Regen per 5 seconds 20 ."
-              },
-              "kind": "changed",
-              "detectedAt": "2026-10-08T22:29:46.567497Z",
-              "isHotfix": false,
-              "landedFromPbe": false,
-              "targets": [
-                {
-                  "type": "item",
-                  "slug": "spirit-visage",
-                  "name": "Spirit Visage",
-                  "known": true,
-                  "names": {
-                    "zh-tw": "Spirit Visage",
-                    "zh-cn": "Spirit Visage",
-                    "ja-jp": "Spirit Visage",
-                    "ko-kr": "Spirit Visage",
-                    "es-mx": "Spirit Visage",
-                    "pt-br": "Spirit Visage",
-                    "de-de": "Spirit Visage",
-                    "fr-fr": "Spirit Visage",
-                    "ru-ru": "Spirit Visage",
-                    "vi-vn": "Spirit Visage",
-                    "tr-tr": "Spirit Visage",
-                    "pl-pl": "Spirit Visage"
-                  },
-                  "href": "/items/773065"
-                }
-              ],
-              "relatedEntities": [],
-              "metrics": [
-                {
-                  "label": "description",
-                  "before": "400 Health 55 Magic Resist 4 Health Regen per 5 seconds 20 .",
-                  "after": "400 Health 55 Magic Resist 20 Health Regen per 5 seconds 20 ."
                 }
               ],
               "labels": [
@@ -3465,82 +1858,19 @@
                 "modelSignals": [],
                 "engineRefs": []
               }
-            },
-            {
-              "subject": {
-                "en": "Warmog's Armor",
-                "zh-tw": "Warmog's Armor",
-                "zh-cn": "Warmog's Armor",
-                "ja-jp": "Warmog's Armor",
-                "ko-kr": "Warmog's Armor",
-                "es-mx": "Warmog's Armor",
-                "pt-br": "Warmog's Armor",
-                "de-de": "Warmog's Armor",
-                "fr-fr": "Warmog's Armor",
-                "ru-ru": "Warmog's Armor",
-                "vi-vn": "Warmog's Armor",
-                "tr-tr": "Warmog's Armor",
-                "pl-pl": "Warmog's Armor"
-              },
-              "text": {
-                "en": "description: 920 Health 10 Health Regen per 5 seconds Passive: Permanently gain 3.5 Health and 0.1 Health Regen per 5 sec. per stack. 1 stack is gained per minion or monster kill and 10 stacks are gained per Takedown. Maximum bonuses: Health and Health Regen per 5 seconds. → 920 Health 30 Health Regen per 5 seconds Passive: Permanently gain 3.5 Health and 0.1 Health Regen per 5 sec. per stack. 1 stack is gained per minion or monster kill and 10 stacks are gained per Takedown. Maximum bonuses: Health and Health Regen per 5 seconds."
-              },
-              "kind": "changed",
-              "detectedAt": "2026-10-08T22:29:46.567497Z",
-              "isHotfix": false,
-              "landedFromPbe": false,
-              "targets": [
-                {
-                  "type": "item",
-                  "slug": "warmog-s-armor",
-                  "name": "Warmog's Armor",
-                  "known": true,
-                  "names": {
-                    "zh-tw": "Warmog's Armor",
-                    "zh-cn": "Warmog's Armor",
-                    "ja-jp": "Warmog's Armor",
-                    "ko-kr": "Warmog's Armor",
-                    "es-mx": "Warmog's Armor",
-                    "pt-br": "Warmog's Armor",
-                    "de-de": "Warmog's Armor",
-                    "fr-fr": "Warmog's Armor",
-                    "ru-ru": "Warmog's Armor",
-                    "vi-vn": "Warmog's Armor",
-                    "tr-tr": "Warmog's Armor",
-                    "pl-pl": "Warmog's Armor"
-                  },
-                  "href": "/items/773083"
-                }
-              ],
-              "relatedEntities": [],
-              "metrics": [
-                {
-                  "label": "description",
-                  "before": "920 Health 10 Health Regen per 5 seconds Passive: Permanently gain 3.5 Health and 0.1 Health Regen per 5 sec. per stack. 1 stack is gained per minion or monster kill and 10 stacks are gained per Takedown. Maximum bonuses: Health and Health Regen per 5 seconds.",
-                  "after": "920 Health 30 Health Regen per 5 seconds Passive: Permanently gain 3.5 Health and 0.1 Health Regen per 5 sec. per stack. 1 stack is gained per minion or monster kill and 10 stacks are gained per Takedown. Maximum bonuses: Health and Health Regen per 5 seconds."
-                }
-              ],
-              "labels": [
-                "description"
-              ],
-              "impact": {
-                "damageRelevant": false,
-                "modelSignals": [],
-                "engineRefs": []
-              }
             }
           ]
         }
       ],
       "summary": {
-        "totalChanges": 17,
+        "totalChanges": 12,
         "byKind": {
-          "changed": 17
+          "changed": 12
         },
         "byEntityType": {
           "augment": 2,
           "champion": 7,
-          "item": 8
+          "item": 3
         },
         "byLabel": {},
         "damageRelevant": 0
@@ -3585,7 +1915,7 @@
               },
               "kind": "changed",
               "detectedAt": "2026-09-27T21:58:53.977746Z",
-              "isHotfix": true,
+              "isHotfix": false,
               "landedFromPbe": true,
               "targets": [
                 {
@@ -3648,7 +1978,7 @@
               },
               "kind": "changed",
               "detectedAt": "2026-09-27T21:58:53.977746Z",
-              "isHotfix": true,
+              "isHotfix": false,
               "landedFromPbe": false,
               "targets": [
                 {
@@ -3826,7 +2156,7 @@
               },
               "kind": "changed",
               "detectedAt": "2026-09-27T21:58:53.977746Z",
-              "isHotfix": true,
+              "isHotfix": false,
               "landedFromPbe": false,
               "targets": [
                 {
@@ -3889,7 +2219,7 @@
               },
               "kind": "changed",
               "detectedAt": "2026-09-27T21:58:53.977746Z",
-              "isHotfix": true,
+              "isHotfix": false,
               "landedFromPbe": false,
               "targets": [
                 {
@@ -3952,7 +2282,7 @@
               },
               "kind": "changed",
               "detectedAt": "2026-09-27T21:58:53.977746Z",
-              "isHotfix": true,
+              "isHotfix": false,
               "landedFromPbe": false,
               "targets": [
                 {
@@ -4015,7 +2345,7 @@
               },
               "kind": "changed",
               "detectedAt": "2026-09-27T21:58:53.977746Z",
-              "isHotfix": true,
+              "isHotfix": false,
               "landedFromPbe": false,
               "targets": [
                 {
@@ -4084,7 +2414,7 @@
               },
               "kind": "changed",
               "detectedAt": "2026-09-27T21:58:53.977746Z",
-              "isHotfix": true,
+              "isHotfix": false,
               "landedFromPbe": false,
               "targets": [
                 {
@@ -4153,7 +2483,7 @@
               },
               "kind": "changed",
               "detectedAt": "2026-09-27T21:58:53.977746Z",
-              "isHotfix": true,
+              "isHotfix": false,
               "landedFromPbe": false,
               "targets": [
                 {
@@ -4216,7 +2546,7 @@
               },
               "kind": "changed",
               "detectedAt": "2026-09-27T21:58:53.977746Z",
-              "isHotfix": true,
+              "isHotfix": false,
               "landedFromPbe": false,
               "targets": [
                 {
@@ -4279,7 +2609,7 @@
               },
               "kind": "changed",
               "detectedAt": "2026-09-27T21:58:53.977746Z",
-              "isHotfix": true,
+              "isHotfix": false,
               "landedFromPbe": false,
               "targets": [
                 {
@@ -4348,7 +2678,7 @@
               },
               "kind": "changed",
               "detectedAt": "2026-09-27T21:58:53.977746Z",
-              "isHotfix": true,
+              "isHotfix": false,
               "landedFromPbe": false,
               "targets": [
                 {
@@ -4404,116 +2734,6 @@
           "changes": [
             {
               "subject": {
-                "en": "Cloak and Dagger",
-                "zh-tw": "Cloak and Dagger",
-                "zh-cn": "Cloak and Dagger",
-                "ja-jp": "Cloak and Dagger",
-                "ko-kr": "Cloak and Dagger",
-                "es-mx": "Cloak and Dagger",
-                "pt-br": "Cloak and Dagger",
-                "de-de": "Cloak and Dagger",
-                "fr-fr": "Cloak and Dagger",
-                "ru-ru": "Cloak and Dagger",
-                "vi-vn": "Cloak and Dagger",
-                "tr-tr": "Cloak and Dagger",
-                "pl-pl": "Cloak and Dagger"
-              },
-              "text": {
-                "en": "Added in the CommunityDragon snapshot."
-              },
-              "kind": "added",
-              "detectedAt": "2026-09-27T21:58:53.977746Z",
-              "isHotfix": false,
-              "landedFromPbe": false,
-              "targets": [
-                {
-                  "type": "item",
-                  "slug": "cloak-and-dagger",
-                  "name": "Cloak and Dagger",
-                  "known": true,
-                  "names": {
-                    "zh-tw": "Cloak and Dagger",
-                    "zh-cn": "Cloak and Dagger",
-                    "ja-jp": "Cloak and Dagger",
-                    "ko-kr": "Cloak and Dagger",
-                    "es-mx": "Cloak and Dagger",
-                    "pt-br": "Cloak and Dagger",
-                    "de-de": "Cloak and Dagger",
-                    "fr-fr": "Cloak and Dagger",
-                    "ru-ru": "Cloak and Dagger",
-                    "vi-vn": "Cloak and Dagger",
-                    "tr-tr": "Cloak and Dagger",
-                    "pl-pl": "Cloak and Dagger"
-                  },
-                  "href": "/items/773162"
-                }
-              ],
-              "relatedEntities": [],
-              "metrics": [],
-              "labels": [],
-              "impact": {
-                "damageRelevant": false,
-                "modelSignals": [],
-                "engineRefs": []
-              }
-            },
-            {
-              "subject": {
-                "en": "Moonflair Spellblade",
-                "zh-tw": "Moonflair Spellblade",
-                "zh-cn": "Moonflair Spellblade",
-                "ja-jp": "Moonflair Spellblade",
-                "ko-kr": "Moonflair Spellblade",
-                "es-mx": "Moonflair Spellblade",
-                "pt-br": "Moonflair Spellblade",
-                "de-de": "Moonflair Spellblade",
-                "fr-fr": "Moonflair Spellblade",
-                "ru-ru": "Moonflair Spellblade",
-                "vi-vn": "Moonflair Spellblade",
-                "tr-tr": "Moonflair Spellblade",
-                "pl-pl": "Moonflair Spellblade"
-              },
-              "text": {
-                "en": "Added in the CommunityDragon snapshot."
-              },
-              "kind": "added",
-              "detectedAt": "2026-09-27T21:58:53.977746Z",
-              "isHotfix": false,
-              "landedFromPbe": false,
-              "targets": [
-                {
-                  "type": "item",
-                  "slug": "moonflair-spellblade",
-                  "name": "Moonflair Spellblade",
-                  "known": true,
-                  "names": {
-                    "zh-tw": "Moonflair Spellblade",
-                    "zh-cn": "Moonflair Spellblade",
-                    "ja-jp": "Moonflair Spellblade",
-                    "ko-kr": "Moonflair Spellblade",
-                    "es-mx": "Moonflair Spellblade",
-                    "pt-br": "Moonflair Spellblade",
-                    "de-de": "Moonflair Spellblade",
-                    "fr-fr": "Moonflair Spellblade",
-                    "ru-ru": "Moonflair Spellblade",
-                    "vi-vn": "Moonflair Spellblade",
-                    "tr-tr": "Moonflair Spellblade",
-                    "pl-pl": "Moonflair Spellblade"
-                  },
-                  "href": "/items/773161"
-                }
-              ],
-              "relatedEntities": [],
-              "metrics": [],
-              "labels": [],
-              "impact": {
-                "damageRelevant": false,
-                "modelSignals": [],
-                "engineRefs": []
-              }
-            },
-            {
-              "subject": {
                 "en": "Runic Compass",
                 "zh-tw": "Runic Compass",
                 "zh-cn": "Runic Compass",
@@ -4533,7 +2753,7 @@
               },
               "kind": "changed",
               "detectedAt": "2026-09-27T21:58:53.977746Z",
-              "isHotfix": true,
+              "isHotfix": false,
               "landedFromPbe": false,
               "targets": [
                 {
@@ -4573,83 +2793,20 @@
                 "modelSignals": [],
                 "engineRefs": []
               }
-            },
-            {
-              "subject": {
-                "en": "Zz'Rot Portal",
-                "zh-tw": "Zz'Rot Portal",
-                "zh-cn": "Zz'Rot Portal",
-                "ja-jp": "Zz'Rot Portal",
-                "ko-kr": "Zz'Rot Portal",
-                "es-mx": "Zz'Rot Portal",
-                "pt-br": "Zz'Rot Portal",
-                "de-de": "Zz'Rot Portal",
-                "fr-fr": "Zz'Rot Portal",
-                "ru-ru": "Zz'Rot Portal",
-                "vi-vn": "Zz'Rot Portal",
-                "tr-tr": "Zz'Rot Portal",
-                "pl-pl": "Zz'Rot Portal"
-              },
-              "text": {
-                "en": "description: 50 Armor 50 Magic Resist 5 Health Regen per 5 seconds Point Runner: Grants +30 of your resistances. → 50 Armor 50 Magic Resist 5 Health Regen per 5 seconds Point Runner: Standing near turrets or Void Gates grants up to 30% Move Speed that builds up over 2 seconds. Active 150s Spawn a Void Gate at the target location for 150 seconds. Every 4 seconds the gate spawns a volatile Voidspawn that travels down the nearest lane."
-              },
-              "kind": "changed",
-              "detectedAt": "2026-09-27T21:58:53.977746Z",
-              "isHotfix": true,
-              "landedFromPbe": false,
-              "targets": [
-                {
-                  "type": "item",
-                  "slug": "zz-rot-portal",
-                  "name": "Zz'Rot Portal",
-                  "known": true,
-                  "names": {
-                    "zh-tw": "Zz'Rot Portal",
-                    "zh-cn": "Zz'Rot Portal",
-                    "ja-jp": "Zz'Rot Portal",
-                    "ko-kr": "Zz'Rot Portal",
-                    "es-mx": "Zz'Rot Portal",
-                    "pt-br": "Zz'Rot Portal",
-                    "de-de": "Zz'Rot Portal",
-                    "fr-fr": "Zz'Rot Portal",
-                    "ru-ru": "Zz'Rot Portal",
-                    "vi-vn": "Zz'Rot Portal",
-                    "tr-tr": "Zz'Rot Portal",
-                    "pl-pl": "Zz'Rot Portal"
-                  },
-                  "href": "/items/773512"
-                }
-              ],
-              "relatedEntities": [],
-              "metrics": [
-                {
-                  "label": "description",
-                  "before": "50 Armor 50 Magic Resist 5 Health Regen per 5 seconds Point Runner: Grants +30 of your resistances.",
-                  "after": "50 Armor 50 Magic Resist 5 Health Regen per 5 seconds Point Runner: Standing near turrets or Void Gates grants up to 30% Move Speed that builds up over 2 seconds. Active 150s Spawn a Void Gate at the target location for 150 seconds. Every 4 seconds the gate spawns a volatile Voidspawn that travels down the nearest lane."
-                }
-              ],
-              "labels": [
-                "description"
-              ],
-              "impact": {
-                "damageRelevant": false,
-                "modelSignals": [],
-                "engineRefs": []
-              }
             }
           ]
         }
       ],
       "summary": {
-        "totalChanges": 17,
+        "totalChanges": 14,
         "byKind": {
-          "changed": 13,
-          "added": 4
+          "changed": 12,
+          "added": 2
         },
         "byEntityType": {
           "augment": 4,
           "champion": 9,
-          "item": 4
+          "item": 1
         },
         "byLabel": {},
         "damageRelevant": 0
