@@ -1038,5 +1038,171 @@ class TruthfulRowsTests(unittest.TestCase):
         self.assertIsNone(comparison_is_within_one_client_patch(None))
 
 
+class ReadableTextRowsTests(unittest.TestCase):
+    """A text row prints only what Riot's files say, never a placeholder's debris.
+
+    The fixtures are the real 26.21 rows (Bastionbreaker, Hubris, Jeweled Gauntlet,
+    Multishot) that the page printed wrongly.
+    """
+
+    def project(self, events: list[dict], live_augments: set[str] | None = None) -> dict:
+        return build_patch_notes_projection(
+            {
+                "current_open_cycle": "26.13",
+                "observed_at": "2026-07-11T01:00:00Z",
+                "comparisons": comparisons(ADJACENT, "26.13"),
+                "events": events,
+            },
+            {"patches": [{"version": "26.13", "articleTitle": "Patch 26.13 Notes"}]},
+            live_augments=live_augments,
+        )["patches"][0]
+
+    def rows(self, card: dict) -> list[dict]:
+        return [change for section in card["sections"] for change in section["changes"]]
+
+    def item_text(self, slug: str, before: str, after: str, item_id: str = "226000") -> dict:
+        return event(
+            entity_type="item",
+            canonical_id=item_id,
+            slug=slug,
+            names={"en": slug.title()},
+            change_kind="text",
+            fields_changed=["description"],
+            before={"description": before},
+            after={"description": after},
+        )
+
+    def test_a_forever_stored_as_a_huge_number_reads_as_infinity_in_text(self):
+        bastion = self.item_text(
+            "bastionbreaker",
+            "<attention> 22</attention> Lethality<br>grants Sabotage for 90 seconds. Deals damage over 3 seconds.",
+            "<attention> 18</attention> Lethality<br>grants Sabotage for 25000 seconds. Deals damage over 3 seconds.",
+            item_id="2520",
+        )
+
+        (row,) = self.rows(self.project([bastion]))
+
+        (metric,) = row["metrics"]
+        self.assertEqual(metric["before"], "22 Lethality grants Sabotage for 90 seconds. Deals damage over 3 seconds.")
+        self.assertEqual(metric["after"], "18 Lethality grants Sabotage for ∞ seconds. Deals damage over 3 seconds.")
+        self.assertNotIn("25000", row["text"]["en"])
+
+    def test_a_large_number_without_a_time_or_distance_unit_is_left_alone(self):
+        item = self.item_text("rod", "Costs 3600 Gold.", "Costs 12000 Gold.", item_id="3089")
+
+        (row,) = self.rows(self.project([item]))
+
+        self.assertEqual(row["metrics"][0]["after"], "Costs 12000 Gold.")
+
+    def test_a_percent_sign_after_a_value_slot_does_not_swallow_the_tooltip(self):
+        gauntlet = event(
+            entity_type="augment",
+            canonical_id="JeweledGauntlet",
+            slug="jeweled-gauntlet",
+            names={"en": "Jeweled Gauntlet"},
+            change_kind="text",
+            fields_changed=["tooltip"],
+            before={
+                "tooltip": "Your Abilities can <crit>Critically Strike</crit> for @CritDamage*100@% total damage."
+                "<br><br>Gain <crit>%i:scaleCrit% @CritGranted@ Crit Chance</crit>.<br><br>Bonus Damage: @f2@",
+            },
+            after={
+                "tooltip": "Your Abilities can <crit>Critically Strike</crit> for @CritDamageTooltip@% increased damage."
+                "<br><br>Gain <crit>%i:scaleCrit% @CritGranted@ Crit Chance</crit>.<br><br>Damage Dealt to Champions: @f2@",
+            },
+        )
+
+        (row,) = self.rows(self.project([gauntlet]))
+
+        (metric,) = row["metrics"]
+        self.assertEqual(
+            metric["before"],
+            "Your Abilities can Critically Strike for total damage. Gain Crit Chance . Bonus Damage:",
+        )
+        self.assertEqual(
+            metric["after"],
+            "Your Abilities can Critically Strike for increased damage. Gain Crit Chance . Damage Dealt to Champions:",
+        )
+
+    def test_a_description_that_only_lost_its_numbers_is_not_a_change(self):
+        # CDragon left a value slot blank: "gain 15 Attack Damage" became "gain  Attack Damage".
+        hubris = self.item_text(
+            "hubris",
+            "gain <physicalDamage>15 Attack Damage</physicalDamage> for the round. "
+            "<physicalDamage>Attack Damage is permanently increased by 2</physicalDamage> each time.",
+            "gain <physicalDamage> Attack Damage</physicalDamage> for the round. "
+            "<physicalDamage>Attack Damage is permanently increased by </physicalDamage> each time.",
+        )
+
+        card = self.project([hubris])
+
+        self.assertEqual(self.rows(card), [])
+        self.assertEqual(card["summary"]["totalChanges"], 0)
+
+    def test_a_number_that_changed_beside_changed_words_is_still_a_change(self):
+        item = self.item_text(
+            "wording",
+            "Deals 40 damage over 3 seconds.",
+            "Deals 40 true damage.",
+        )
+
+        self.assertEqual(len(self.rows(self.project([item]))), 1)
+
+    def test_a_removal_the_catalog_contradicts_is_not_published(self):
+        def removed(slug: str, name: str) -> dict:
+            return event(
+                entity_type="augment",
+                canonical_id=name,
+                slug=slug,
+                names={"en": name},
+                change_kind="removed",
+                fields_changed=[],
+                before={"name": name},
+                after={},
+            )
+
+        card = self.project(
+            [removed("multishot", "Multishot"), removed("high-roller", "High Roller")],
+            live_augments={"multishot"},
+        )
+
+        self.assertEqual([row["targets"][0]["slug"] for row in self.rows(card)], ["high-roller"])
+        self.assertEqual(card["summary"]["byKind"], {"removed": 1})
+
+    def test_an_older_patch_keeps_a_removal_the_augment_later_returned_from(self):
+        removed = event(
+            entity_type="augment",
+            canonical_id="Multishot",
+            slug="multishot",
+            names={"en": "Multishot"},
+            change_kind="removed",
+            fields_changed=[],
+            before={"name": "Multishot"},
+            after={},
+            source_patch_label="26.17",
+            comparison=HistoricalPatchEvidenceTests.BOUNDARY_17,
+        )
+        projection = build_patch_notes_projection(
+            {
+                "observed_at": "2026-09-17T23:58:16Z",
+                "status": "fresh",
+                "current_open_cycle": "26.18",
+                "comparisons": [
+                    *comparisons(BOUNDARY_18, "26.18"),
+                    *comparisons(HistoricalPatchEvidenceTests.BOUNDARY_17, "26.17"),
+                ],
+                "events": [removed],
+            },
+            {"patches": [
+                {"version": "26.18", "articleTitle": "Patch 26.18 Notes"},
+                {"version": "26.17", "articleTitle": "Patch 26.17 Notes"},
+            ]},
+            live_augments={"multishot"},
+        )
+        cards = {card["version"]: card for card in projection["patches"]}
+
+        self.assertEqual(cards["26.17"]["summary"]["totalChanges"], 1)
+
+
 if __name__ == "__main__":
     unittest.main()

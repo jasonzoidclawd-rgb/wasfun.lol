@@ -193,6 +193,18 @@ def build_live_entity_lookup(internal_dir: Path) -> dict[str, set[str]]:
     }
 
 
+def build_live_augment_slugs(internal_dir: Path) -> set[str]:
+    """Augments the catalog lists as live today: a patch-notes "removed" row for
+    one of these is a gap in the game files, not a removal."""
+    return {
+        str(row["slug"])
+        for row in read_json(internal_dir / "augments.json").get("augments", [])
+        if isinstance(row, dict)
+        and row.get("slug")
+        and (row.get("availability") or {}).get("status") == "confirmed_live"
+    }
+
+
 def export_public_catalog(
     internal_dir: Path = INTERNAL_DATA_DIR,
     public_dir: Path = PUBLIC_DATA_DIR,
@@ -256,6 +268,7 @@ def export_public_catalog(
             patch_metadata,
             known=known_entities,
             pbe_archive=read_json(internal_dir / "pbe-preview.json"),
+            live_augments=build_live_augment_slugs(internal_dir),
         ),
     )
     pbe_archive = read_json(internal_dir / "pbe-preview.json")
