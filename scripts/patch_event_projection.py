@@ -28,7 +28,14 @@ SECTION_BY_ENTITY = {
 # silent tightening of every published patch card.
 REQUIRED_STRUCTURAL_LANES = frozenset({"augment", "champion", "item"})
 _TAG_RE = re.compile(r"<[^>]+>")
-_TOKEN_RE = re.compile(r"@[^@]+@|%[^%]+%")
+# Value slots (`@CritGranted@`, with the unit `%` it carries) and inline icon
+# markers (`%i:scaleCrit%`); the twin of TOKEN_RE in src/lib/patch-notes/pbe.ts.
+# Matching any `%...%` pair let the "%" after a slot pair with the next icon marker
+# and swallow the words between them.
+_TOKEN_RE = re.compile(r"@[^@]+@%?|%i:[^%\s]+%")
+_NUMBER_RE = re.compile(r"\d+(?:\.\d+)?")
+# "forever" written out in a description: "for 25000 seconds" (see _SENTINEL_AT_LEAST).
+_INFINITE_TEXT_RE = re.compile(r"\b\d{5,}(?:\.\d+)?(?=\s+(?:seconds?|secs?|units?)\b)", re.IGNORECASE)
 # CDragon reports "forever" as a huge number (a 90 s buff that became 25000 s, a
 # range of 25000): a sentinel, not a balance change. Only fields that measure
 # time, distance or an effect value can carry one.
@@ -75,7 +82,7 @@ def _display(value: Any) -> str:
                 html.unescape(value).replace("<br>", " ").replace("<br/>", " "),
             ),
         )
-        return re.sub(r"\s+", " ", text).strip()
+        return re.sub(r"\s+", " ", _INFINITE_TEXT_RE.sub("∞", text)).strip()
     return repr(value)
 
 
@@ -180,6 +187,25 @@ def _numbers(value: Any) -> list[float]:
     return []
 
 
+def _only_numbers_went_missing(before: Any, after: Any) -> bool:
+    """True when two texts match once their numbers are removed and one has fewer.
+
+    CDragon resolves a value slot in one snapshot and leaves it blank in the next
+    ("gain 15 Attack Damage" -> "gain  Attack Damage"). Riot changed nothing; the
+    file lost a number, and printing the pair would claim a rewrite.
+    """
+    if not (isinstance(before, str) and isinstance(after, str)):
+        return False
+    before_text, after_text = _display(before), _display(after)
+    if len(_NUMBER_RE.findall(before_text)) == len(_NUMBER_RE.findall(after_text)):
+        return False
+
+    def skeleton(text: str) -> str:
+        return re.sub(r"\s+", " ", _NUMBER_RE.sub("", text)).strip()
+
+    return skeleton(before_text) == skeleton(after_text)
+
+
 def _metric_is_publishable(field: str, before: Any, after: Any) -> bool:
     """False for a metric that would print something Riot never shipped.
 
@@ -188,9 +214,12 @@ def _metric_is_publishable(field: str, before: Any, after: Any) -> bool:
       a value zeroed   — CDragon stopped exposing an ability's numbers, so
                          "1.0 → 0.0" is a gap in the files. Ability data only: a
                          cost that really becomes 0 is a change;
-      a huge sentinel  — "forever" stored as 25000.
+      a huge sentinel  — "forever" stored as 25000;
+      a number gone    — a text that only lost the numbers its value slots held.
     """
     if _display(before) == _display(after):
+        return False
+    if _only_numbers_went_missing(before, after):
         return False
     before_numbers = _numbers(before)
     after_numbers = _numbers(after)
@@ -226,16 +255,26 @@ def _is_mayhem_item_id(item_id: int | None) -> bool:
     return item_id is not None and (item_id < 100_000 or _is_aram_item_variant(item_id))
 
 
-def _publishable_events(events: list[dict[str, Any]]) -> list[dict[str, Any]]:
+def _publishable_events(
+    events: list[dict[str, Any]],
+    live_augments: frozenset[str] = frozenset(),
+) -> list[dict[str, Any]]:
     """The events a reader may be shown: truthful numbers, this mode's items.
 
     The archive keeps every event; this narrows only the public list. A changed
     row keeps its readable fields and goes when none is left. When an item's base
     id and its ARAM variant both changed the same way, only the variant is shown,
-    as the item catalog does.
+    as the item catalog does. A removed augment the catalog lists as live is a
+    gap in the game files, not a removal (`live_augments` holds those slugs).
     """
     kept: list[dict[str, Any]] = []
     for event in events:
+        if (
+            event.get("entity_type") == "augment"
+            and event.get("change_kind") == "removed"
+            and str(event.get("slug")) in live_augments
+        ):
+            continue
         if event.get("entity_type") == "item" and event.get("canonical_id") is not None:
             item_id = _item_id(event)
             if item_id is not None and not _is_mayhem_item_id(item_id):
@@ -418,6 +457,7 @@ def _apply_structural_evidence(
     cycle: str,
     landed_preview_keys: set[tuple[Any, ...]],
     known: dict[str, set[str]],
+    live_augments: frozenset[str] = frozenset(),
 ) -> dict[str, Any]:
     """Attach sections and a summary to a card, but only with the evidence.
 
@@ -432,7 +472,9 @@ def _apply_structural_evidence(
         card.pop("summary", None)
         return card
 
-    events = _publishable_events(_dated_events(patch_events, cycle, landed_preview_keys))
+    events = _publishable_events(
+        _dated_events(patch_events, cycle, landed_preview_keys), live_augments,
+    )
     groups: dict[str, list[dict[str, Any]]] = {}
     for event in events:
         section = SECTION_BY_ENTITY.get(event.get("entity_type"), "general")
@@ -452,8 +494,14 @@ def build_patch_notes_projection(
     *,
     known: dict[str, set[str]] | None = None,
     pbe_archive: dict[str, Any] | None = None,
+    live_augments: set[str] | None = None,
 ) -> dict[str, Any]:
-    """Build legacy-compatible cards solely from current CDragon live events."""
+    """Build legacy-compatible cards solely from current CDragon live events.
+
+    `live_augments` (slugs the catalog lists as live today) applies to the open
+    patch only: an older patch's removal is a fact about that patch even when the
+    augment has since returned.
+    """
     patch_events = patch_events or {}
     metadata = metadata or {}
     known = known or {"champion": set(), "item": set(), "augment": set()}
@@ -482,6 +530,7 @@ def build_patch_notes_projection(
     })
     _apply_structural_evidence(
         current, patch_events, current_cycle, landed_preview_keys, known,
+        frozenset(live_augments or ()),
     )
     # A patch does not become unmeasured by scrolling off the top. The archive
     # keeps every comparison and event under its own patch label, so a patch

@@ -17,6 +17,7 @@ import {
 } from "@/lib/patch-notes/seo";
 import { patchLocaleChain } from "@/i18n/locales";
 import { patchDetailRoute } from "@/lib/patch-notes/routes";
+import { fileChangeKey } from "@/lib/patch-notes/file-change";
 import { formatPbeValue } from "@/lib/patch-notes/pbe";
 import type {
   PatchChange,
@@ -196,7 +197,8 @@ async function ChangeRow({
   const name = primary
     ? patchEntityName(info, primary.names, primary.name, locale)
     : subject;
-  const text = formatPbeValue(pickLocaleText(change.text, chain));
+  const fileKey = fileChangeKey(change);
+  const text = fileKey ? t(fileKey) : formatPbeValue(pickLocaleText(change.text, chain));
   const rarity = info?.rarity ?? primary?.rarity;
 
   return (

@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """Public catalog text sanitising: HTML and icon markers out, value/keyword slots kept."""
 
+import json
+import tempfile
 import unittest
+from pathlib import Path
 
-from export_public_catalog import sanitized_description
+from export_public_catalog import build_live_augment_slugs, sanitized_description
 
 
 class SanitizedDescriptionTests(unittest.TestCase):
@@ -22,6 +25,20 @@ class SanitizedDescriptionTests(unittest.TestCase):
         self.assertIsNone(sanitized_description(12))
         self.assertIsNone(sanitized_description("%i:scaleAD%"))
         self.assertIsNone(sanitized_description("  <br> "))
+
+
+class LiveAugmentSlugsTests(unittest.TestCase):
+    def test_only_augments_confirmed_live_count(self):
+        rows = [
+            {"slug": "multishot", "availability": {"status": "confirmed_live"}},
+            {"slug": "high-roller", "availability": {"status": "removed"}},
+            {"slug": "dimension-shift", "availability": {"status": "disabled"}},
+            {"slug": "no-availability"},
+            {"availability": {"status": "confirmed_live"}},
+        ]
+        with tempfile.TemporaryDirectory() as directory:
+            (Path(directory) / "augments.json").write_text(json.dumps({"augments": rows}))
+            self.assertEqual(build_live_augment_slugs(Path(directory)), {"multishot"})
 
 
 if __name__ == "__main__":
