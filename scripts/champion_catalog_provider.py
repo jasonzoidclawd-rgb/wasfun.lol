@@ -86,7 +86,9 @@ def switch_augment_win_rates(stats: dict, augments: dict, winrate_feed: dict,
                       else f"{provider}:augment-stats-feed:null"}
         rows.append({**row, "win_rate": win_rate, "provenance": provenance})
     covered = sum(1 for r in rows if r["win_rate"] is not None)
-    catalog = {**augments, "augments": rows,
+    # augments.json is assembled before this step from the previous meta.json, so it carries the previous
+    # patch; the provider's feed names the patch these win rates belong to
+    catalog = {**augments, "augments": rows, "patch": stats.get("patch") or augments.get("patch"),
                "counts": {**(augments.get("counts") or {}), "winRateCoverage": covered}}
     ids = {r.get("augmentId") for r in rows if r.get("augmentId")}
     feed = {
