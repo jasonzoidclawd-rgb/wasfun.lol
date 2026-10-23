@@ -148,6 +148,13 @@ rate), `champion-build-feed.json` (per-champion rows), `changed-augments.json`,
 copies of the global rate (`semantics` in the feed); never present them as a
 champion's own. Results: `docs/research/2026-09-24-statistics-feeds-phase0-results.md`.
 
+Patch-notes text per language: CDragon snapshots are English only, so optional
+lane `patch-text-locales` (`scripts/patch_text_locales.py`, step 13c) reads each
+changed item description from Data Dragon and each changed augment tooltip from
+CDragon's string tables into `data/internal/patch-text-locales.json`. A language
+gets a pair only when its numbers match the English change; otherwise the page
+folds the English text behind a label (`src/lib/patch-notes/locale-text.ts`).
+
 Kill switch: `WASFUN_AUGMENT_STATS=off` removes every augment statistic from
 pages, payloads and APIs after the next deploy (`src/lib/stats/kill-switch.ts`).
 Every server surface that returns augment statistics must check it; prove it

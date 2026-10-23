@@ -254,6 +254,12 @@ step "13b/19 CommunityDragon string tables  →  Headliner bands and rules (refe
 # labelled preview. A failed fetch keeps the previous file.
 run_lane headliners optional python3 scripts/build_headliners.py
 
+step "13c/19 Data Dragon + CommunityDragon  →  patch-note text in each language"
+# A changed item description in every language (Data Dragon keeps each patch's
+# files) and the game's own names for augments the catalog does not list yet.
+# A failed read keeps the previous file and the page shows the English text.
+run_lane patch-text-locales optional python3 scripts/patch_text_locales.py
+
 step "14/19 patch-note removed augment tombstones  →  augment resolver input"
 python3 scripts/apply_removed_augment_tombstones.py
 

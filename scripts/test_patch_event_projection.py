@@ -16,6 +16,7 @@ from patch_event_projection import (
     _dated_events,
     build_patch_notes_projection,
     build_preview_projection,
+    catalog_names,
     patch_boundary_lanes,
     whole_patch_diff_available,
 )
@@ -1202,6 +1203,171 @@ class ReadableTextRowsTests(unittest.TestCase):
         cards = {card["version"]: card for card in projection["patches"]}
 
         self.assertEqual(cards["26.17"]["summary"]["totalChanges"], 1)
+
+
+class LocalizedRowsTests(unittest.TestCase):
+    """A row reads in the reader's language when the files have it, in English when not.
+
+    The fixtures are the real 26.21 rows that printed English on every language:
+    Poro Stampede's name and Bastionbreaker's description.
+    """
+
+    def project(self, events: list[dict], **extra: object) -> list[dict]:
+        card = build_patch_notes_projection(
+            {
+                "current_open_cycle": "26.13",
+                "observed_at": "2026-07-11T01:00:00Z",
+                "comparisons": comparisons(ADJACENT, "26.13"),
+                "events": events,
+            },
+            {"patches": [{"version": "26.13", "articleTitle": "Patch 26.13 Notes"}]},
+            **extra,
+        )["patches"][0]
+        return [change for section in card["sections"] for change in section["changes"]]
+
+    def description_event(self, comparison: dict = ADJACENT) -> dict:
+        return event(
+            entity_type="item",
+            canonical_id="2520",
+            slug="bastionbreaker",
+            names={"en": "Bastionbreaker"},
+            change_kind="text",
+            fields_changed=["description"],
+            before={"description": "<attention> 22</attention> Lethality<br>Sabotage for 90 seconds."},
+            after={"description": "<attention> 18</attention> Lethality<br>Sabotage for 25000 seconds."},
+            comparison=comparison,
+        )
+
+    def locale_text(self, **pairs: dict) -> dict:
+        return {
+            "entries": [{
+                "entity_type": "item",
+                "canonical_id": "2520",
+                "field": "description",
+                "base_patch": "16.12",
+                "target_patch": "16.13",
+                "complete": True,
+                "text": pairs,
+            }],
+        }
+
+    def test_an_entity_the_event_names_in_english_only_takes_the_catalogs_names(self):
+        removed = event(
+            entity_type="augment",
+            canonical_id="PoroCharge_Active",
+            slug="poro-charge_-active",
+            names={"en": "Poro Stampede"},
+            change_kind="removed",
+            fields_changed=[],
+            before={"name": "Poro Stampede"},
+            after={},
+        )
+        catalog = {"augment": catalog_names(
+            [{"slug": "poro-stampede", "name": "Poro Stampede", "name_zh_TW": "普羅衝鋒", "name_de": "Poro-Stampede"}],
+            "slug",
+        )}
+
+        (row,) = self.project([removed], catalog=catalog)
+
+        self.assertEqual(row["subject"]["zh-tw"], "普羅衝鋒")
+        self.assertEqual(row["subject"]["de-de"], "Poro-Stampede")
+        self.assertEqual(row["targets"][0]["names"]["zh-tw"], "普羅衝鋒")
+        # No Korean name in the catalog: the row falls back to English, as before.
+        self.assertEqual(row["subject"]["ko-kr"], "Poro Stampede")
+
+    def test_a_name_the_event_already_has_wins_over_the_catalog(self):
+        brand = event(names={"en": "Brand", "zh-TW": "布蘭德"})
+        catalog = {"champion": catalog_names([{"slug": "brand", "name": "Brand", "name_zh_TW": "別的名字"}], "slug")}
+
+        (row,) = self.project([brand], catalog=catalog)
+
+        self.assertEqual(row["subject"]["zh-tw"], "布蘭德")
+
+    def test_an_augment_nothing_in_the_catalog_names_takes_the_names_read_from_the_game(self):
+        added = event(
+            entity_type="augment",
+            canonical_id="RISE",
+            slug="r-i-s-e",
+            names={"en": "RISE"},
+            change_kind="added",
+            fields_changed=[],
+            before={},
+            after={"name": "RISE"},
+        )
+        catalog = {"augment": {"RISE": {"zh-tw": "崛起"}}}
+
+        (row,) = self.project([added], catalog=catalog)
+
+        self.assertEqual(row["subject"]["zh-tw"], "崛起")
+
+    def test_the_preview_names_an_entity_in_the_languages_the_catalog_knows(self):
+        archive = {
+            "source_patch_label": "26.22",
+            "events": [{
+                "entity_type": "champion",
+                "canonical_id": "800",
+                "slug": "mel",
+                "names": {"en": "Mel"},
+                "source_patch_label": "26.22",
+                "change_kind": "changed",
+            }],
+        }
+        catalog = {"champion": catalog_names([{"slug": "mel", "name": "Mel", "name_zh_TW": "梅爾"}], "slug")}
+
+        (preview,) = build_preview_projection(archive, {}, catalog)["events"]
+
+        self.assertEqual(preview["names"], {"en": "Mel", "zh-TW": "梅爾"})
+
+    def test_a_text_change_carries_each_languages_own_before_and_after(self):
+        text = self.locale_text(**{
+            "zh-tw": {
+                "before": "<attention>22</attention>致命穿透<br>破壞持續90秒。",
+                "after": "<attention>18</attention>致命穿透<br>破壞持續25000秒。",
+            },
+        })
+
+        (row,) = self.project([self.description_event()], locale_text=text)
+
+        (metric,) = row["metrics"]
+        self.assertEqual(metric["after"], "18 Lethality Sabotage for ∞ seconds.")
+        self.assertEqual(
+            metric["byLocale"],
+            {"zh-tw": {"before": "22 致命穿透 破壞持續90秒。", "after": "18 致命穿透 破壞持續∞秒。"}},
+        )
+
+    def test_a_language_whose_texts_read_the_same_is_left_out(self):
+        text = self.locale_text(**{"ja-jp": {"before": "同じ <b>文</b>", "after": "同じ 文"}})
+
+        (row,) = self.project([self.description_event()], locale_text=text)
+
+        self.assertNotIn("byLocale", row["metrics"][0])
+
+    def test_a_change_inside_one_patch_has_no_per_language_text(self):
+        text = self.locale_text(**{"zh-tw": {"before": "舊", "after": "新"}})
+
+        (row,) = self.project([self.description_event(SAME_PATCH_18)], locale_text=text)
+
+        self.assertNotIn("byLocale", row["metrics"][0])
+
+    def test_a_number_field_never_takes_text_from_the_file(self):
+        cost = event(
+            entity_type="item",
+            canonical_id="2520",
+            fields_changed=["cost"],
+            before={"cost": 1000},
+            after={"cost": 1100},
+        )
+        text = self.locale_text(**{"zh-tw": {"before": "舊", "after": "新"}})
+
+        (row,) = self.project([cost], locale_text=text)
+
+        self.assertNotIn("byLocale", row["metrics"][0])
+
+    def test_an_unreadable_text_file_changes_nothing(self):
+        for broken in (None, {}, {"entries": "no"}, {"entries": [None, {"text": 3}]}):
+            with self.subTest(broken=broken):
+                (row,) = self.project([self.description_event()], locale_text=broken)
+                self.assertNotIn("byLocale", row["metrics"][0])
 
 
 if __name__ == "__main__":

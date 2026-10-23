@@ -8,9 +8,11 @@ import html
 import re
 from typing import Any
 
-from locale_registry import LOCALES
+from locale_registry import LOCALES, LOCALIZED
 from generate_pool_rules import (
+    _source_version_key,
     comparison_crosses_cycle_boundary,
+    comparison_crosses_patch_boundary,
     comparison_is_patch_adjacent,
     comparison_is_within_one_client_patch,
 )
@@ -41,6 +43,16 @@ _INFINITE_TEXT_RE = re.compile(r"\b\d{5,}(?:\.\d+)?(?=\s+(?:seconds?|secs?|units
 # time, distance or an effect value can carry one.
 _SENTINEL_FIELD_RE = re.compile(r"cooldown|duration|range|effect", re.IGNORECASE)
 _SENTINEL_AT_LEAST = 10_000
+# Fields whose value is a sentence. CommunityDragon's snapshots hold English only,
+# so a language reads one of these changes in its own words only when
+# `patch_text_locales.py` found the same change in that language's files.
+TEXT_FIELDS: dict[str, frozenset[str]] = {
+    "item": frozenset({"description"}),
+    "augment": frozenset({"tooltip"}),
+}
+# The "forever" sentinel (25000) with no English unit word beside it.
+# Not `\b`: Chinese and Japanese letters count as word characters, so "25000秒" has none.
+_LARGE_NUMBER_RE = re.compile(r"(?<![\d.])\d{5,}(?:\.\d+)?(?!\d)")
 PUBLIC_EVENT_FIELDS = (
     "entity_type",
     "canonical_id",
@@ -61,16 +73,88 @@ PUBLIC_EVENT_FIELDS = (
 )
 
 
-def _locale_names(names: dict[str, Any]) -> dict[str, str]:
-    """Patch-locale name map; each language falls back to English. Event name maps
-    may be keyed by site code (zh-TW), patch locale (zh-tw) or names-map key (ja)."""
+def english_key(name: Any) -> str:
+    return "name:" + re.sub(r"\s+", " ", str(name or "")).strip().casefold()
+
+
+def catalog_names(rows: Any, key_field: str) -> dict[str, dict[str, str]]:
+    """Catalog key -> {patch locale: localized name}, from each row's `name_<suffix>` fields.
+
+    An event stores the names its snapshot knew. An entity the catalog had not
+    listed yet when it was snapshotted (a removed augment, a new item) carries
+    English only, and every language then printed that one English name. Each
+    row is also indexed by its English name, because an event's slug is the
+    game's id ("poro-charge_-active") and the catalog's is the name's
+    ("poro-stampede"); the first row to claim a name keeps it.
+    """
+    lookup: dict[str, dict[str, str]] = {}
+    for row in rows or []:
+        if not isinstance(row, dict) or row.get(key_field) is None:
+            continue
+        names = {
+            language["patch"]: row[field].strip()
+            for language in LOCALIZED
+            if isinstance(row.get(field := f"name_{language['suffix']}"), str) and row[field].strip()
+        }
+        if not names:
+            continue
+        lookup[str(row[key_field])] = names
+        if row.get("name"):
+            lookup.setdefault(english_key(row["name"]), names)
+    return lookup
+
+
+def _catalog_entry(
+    catalog: dict[str, dict[str, dict[str, str]]] | None,
+    event: dict[str, Any],
+) -> dict[str, str] | None:
+    """The catalog's localized names for an event's entity: by id/slug, else by English name."""
+    by_key = (catalog or {}).get(str(event.get("entity_type")))
+    if not by_key:
+        return None
+    canonical_id = str(event.get("canonical_id") or "")
+    slug = str(event.get("slug") or "")
+    english = (event.get("names") or {}).get("en")
+    return (
+        by_key.get(canonical_id if event.get("entity_type") == "item" else slug)
+        or by_key.get(canonical_id)
+        or (by_key.get(english_key(english)) if english else None)
+    )
+
+
+def _locale_names(
+    names: dict[str, Any],
+    catalog: dict[str, str] | None = None,
+) -> dict[str, str]:
+    """Patch-locale name map; each language falls back to the catalog, then English.
+
+    Event name maps may be keyed by site code (zh-TW), patch locale (zh-tw) or
+    names-map key (ja). `catalog` is the entity's localized names from the live
+    catalog, used only for a language the event itself has no name in.
+    """
     english = str(names.get("en") or "")
+    catalog = catalog or {}
     return {
         row["patch"]: str(
-            names.get(row["code"]) or names.get(row["patch"]) or names.get(row["key"]) or english
+            names.get(row["code"])
+            or names.get(row["patch"])
+            or names.get(row["key"])
+            or catalog.get(row["patch"])
+            or english
         )
         for row in LOCALES
     }
+
+
+def _fill_names(names: dict[str, Any], catalog: dict[str, str]) -> dict[str, Any]:
+    """`names` plus the catalog's name for each language it has none in, written
+    under the site code the event's own keys use (zh-TW, ja, ...)."""
+    filled = dict(names)
+    for row in LOCALES:
+        if row["suffix"] and not (filled.get(row["code"]) or filled.get(row["patch"]) or filled.get(row["key"])):
+            if catalog.get(row["patch"]):
+                filled[row["code"]] = catalog[row["patch"]]
+    return filled
 
 
 def _display(value: Any) -> str:
@@ -84,6 +168,85 @@ def _display(value: Any) -> str:
         )
         return re.sub(r"\s+", " ", _INFINITE_TEXT_RE.sub("∞", text)).strip()
     return repr(value)
+
+
+def display_localized(value: Any) -> str:
+    """`_display` for text read from another language's files.
+
+    The English `_display` recognises "forever" by the English word beside it
+    ("for 25000 seconds"); no other language shares that word, so any number of
+    five digits or more reads as the sentinel here.
+    """
+    return _LARGE_NUMBER_RE.sub("∞", _display(value))
+
+
+def game_patch(version: Any) -> str | None:
+    """"16.21.8298620+branch.releases-16-21..." -> "16.21": the client patch, whose
+    numbering is Data Dragon's (Riot's notes call the same patch 26.21)."""
+    key = _source_version_key(version)
+    return f"{key[0]}.{key[1]}" if key else None
+
+
+LocaleTextKey = tuple[str, str, str, str, str]
+
+
+def locale_text_key(event: dict[str, Any], field: str) -> LocaleTextKey | None:
+    """What identifies one text change in `patch-text-locales.json`: the entity,
+    the field, and the two client patches it was diffed across. None for a change
+    inside one patch (a hotfix), which no per-patch file can show."""
+    comparison = event.get("comparison")
+    if field not in TEXT_FIELDS.get(str(event.get("entity_type")), frozenset()):
+        return None
+    if not comparison_crosses_patch_boundary(comparison):
+        return None
+    base = game_patch(comparison.get("base_version"))
+    target = game_patch(comparison.get("target_version"))
+    canonical_id = event.get("canonical_id")
+    if not base or not target or canonical_id is None:
+        return None
+    return (str(event["entity_type"]), str(canonical_id), field, base, target)
+
+
+def locale_text_index(document: Any) -> dict[LocaleTextKey, dict[str, dict[str, str]]]:
+    """`patch-text-locales.json` entries by `locale_text_key`; an unreadable file is empty."""
+    index: dict[LocaleTextKey, dict[str, dict[str, str]]] = {}
+    entries = document.get("entries") if isinstance(document, dict) else None
+    for entry in entries if isinstance(entries, list) else []:
+        if not isinstance(entry, dict) or not isinstance(entry.get("text"), dict):
+            continue
+        key = (
+            str(entry.get("entity_type")),
+            str(entry.get("canonical_id")),
+            str(entry.get("field")),
+            str(entry.get("base_patch")),
+            str(entry.get("target_patch")),
+        )
+        index[key] = entry["text"]
+    return index
+
+
+def _localized_metric_text(
+    event: dict[str, Any],
+    field: str,
+    index: dict[LocaleTextKey, dict[str, dict[str, str]]],
+) -> dict[str, dict[str, str]]:
+    """{patch locale: {before, after}} readable text for one text change.
+
+    A language is listed only when its two texts differ once printed: a pair that
+    reads the same is a change this language's files do not show.
+    """
+    key = locale_text_key(event, field)
+    if key is None:
+        return {}
+    texts: dict[str, dict[str, str]] = {}
+    for locale, pair in sorted(index.get(key, {}).items()):
+        if not isinstance(pair, dict):
+            continue
+        before = display_localized(pair.get("before"))
+        after = display_localized(pair.get("after"))
+        if before and after and before != after:
+            texts[locale] = {"before": before, "after": after}
+    return texts
 
 
 def _change_text(event: dict[str, Any]) -> str:
@@ -130,9 +293,14 @@ def _is_hotfix(event: dict[str, Any]) -> bool:
     return bool(event.get("is_hotfix")) if within is None else within
 
 
-def _event_to_change(event: dict[str, Any], known: dict[str, set[str]]) -> dict[str, Any]:
+def _event_to_change(
+    event: dict[str, Any],
+    known: dict[str, set[str]],
+    catalog: dict[str, dict[str, dict[str, str]]] | None = None,
+    locale_text: dict[LocaleTextKey, dict[str, dict[str, str]]] | None = None,
+) -> dict[str, Any]:
     entity_type = str(event.get("entity_type") or "unknown")
-    names = _locale_names(event.get("names", {}))
+    names = _locale_names(event.get("names", {}), _catalog_entry(catalog, event))
     is_known, href = _href(event, known)
     target = {
         "type": entity_type,
@@ -153,16 +321,28 @@ def _event_to_change(event: dict[str, Any], known: dict[str, set[str]]) -> dict[
         "targets": [target],
         "relatedEntities": [],
         "metrics": [
-            {
-                "label": field,
-                "before": _display(event.get("before", {}).get(field)),
-                "after": _display(event.get("after", {}).get(field)),
-            }
+            _metric(event, field, locale_text or {})
             for field in event.get("fields_changed", [])
         ],
         "labels": list(event.get("fields_changed", [])),
         "impact": {"damageRelevant": False, "modelSignals": [], "engineRefs": []},
     }
+
+
+def _metric(
+    event: dict[str, Any],
+    field: str,
+    locale_text: dict[LocaleTextKey, dict[str, dict[str, str]]],
+) -> dict[str, Any]:
+    metric: dict[str, Any] = {
+        "label": field,
+        "before": _display(event.get("before", {}).get(field)),
+        "after": _display(event.get("after", {}).get(field)),
+    }
+    by_locale = _localized_metric_text(event, field, locale_text)
+    if by_locale:
+        metric["byLocale"] = by_locale
+    return metric
 
 
 def _numbers(value: Any) -> list[float]:
@@ -458,6 +638,8 @@ def _apply_structural_evidence(
     landed_preview_keys: set[tuple[Any, ...]],
     known: dict[str, set[str]],
     live_augments: frozenset[str] = frozenset(),
+    catalog: dict[str, dict[str, dict[str, str]]] | None = None,
+    locale_text: dict[LocaleTextKey, dict[str, dict[str, str]]] | None = None,
 ) -> dict[str, Any]:
     """Attach sections and a summary to a card, but only with the evidence.
 
@@ -478,7 +660,7 @@ def _apply_structural_evidence(
     groups: dict[str, list[dict[str, Any]]] = {}
     for event in events:
         section = SECTION_BY_ENTITY.get(event.get("entity_type"), "general")
-        groups.setdefault(section, []).append(_event_to_change(event, known))
+        groups.setdefault(section, []).append(_event_to_change(event, known, catalog, locale_text))
     card["structuredDiff"] = "available"
     card["sections"] = [
         {"id": section, "title": section.replace("_", " ").title(), "changes": changes}
@@ -495,13 +677,19 @@ def build_patch_notes_projection(
     known: dict[str, set[str]] | None = None,
     pbe_archive: dict[str, Any] | None = None,
     live_augments: set[str] | None = None,
+    catalog: dict[str, dict[str, dict[str, str]]] | None = None,
+    locale_text: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Build legacy-compatible cards solely from current CDragon live events.
 
     `live_augments` (slugs the catalog lists as live today) applies to the open
     patch only: an older patch's removal is a fact about that patch even when the
-    augment has since returned.
+    augment has since returned. `catalog` ({entity type: {key: {patch locale:
+    name}}}, see `catalog_names`) names an entity in a language its event has no
+    name for; `locale_text` is the parsed `patch-text-locales.json`, the same
+    change's text in each language.
     """
+    text_index = locale_text_index(locale_text)
     patch_events = patch_events or {}
     metadata = metadata or {}
     known = known or {"champion": set(), "item": set(), "augment": set()}
@@ -530,7 +718,7 @@ def build_patch_notes_projection(
     })
     _apply_structural_evidence(
         current, patch_events, current_cycle, landed_preview_keys, known,
-        frozenset(live_augments or ()),
+        frozenset(live_augments or ()), catalog, text_index,
     )
     # A patch does not become unmeasured by scrolling off the top. The archive
     # keeps every comparison and event under its own patch label, so a patch
@@ -543,6 +731,8 @@ def build_patch_notes_projection(
             str(entry.get("version") or ""),
             landed_preview_keys,
             known,
+            catalog=catalog,
+            locale_text=text_index,
         )
         for entry in metadata.get("patches", [])
         if entry.get("version") != current_cycle
@@ -573,8 +763,13 @@ def build_patch_notes_projection(
 def build_preview_projection(
     archive: dict[str, Any] | None,
     known: dict[str, set[str]],
+    catalog: dict[str, dict[str, dict[str, str]]] | None = None,
 ) -> dict[str, Any]:
-    """Expose only active PBE entries, with links restricted to live entities."""
+    """Expose only active PBE entries, with links restricted to live entities.
+
+    An entity the live catalog already names in a language gets that name in the
+    preview too; an unreleased one keeps the names its snapshot carries.
+    """
     if not archive:
         return {"schema_version": 1, "branch": "pbe", "lane": "preview", "status": "unavailable", "events": []}
     events = []
@@ -584,6 +779,9 @@ def build_preview_projection(
         if event.get("source_patch_label") != archive.get("source_patch_label"):
             continue
         projection = {field: copy.deepcopy(event[field]) for field in PUBLIC_EVENT_FIELDS if field in event}
+        in_catalog = _catalog_entry(catalog, event)
+        if in_catalog and isinstance(projection.get("names"), dict):
+            projection["names"] = _fill_names(projection["names"], in_catalog)
         is_known, href = _href(event, known)
         projection["known"] = is_known
         if href:

@@ -18,6 +18,7 @@ import {
 import { patchLocaleChain } from "@/i18n/locales";
 import { patchDetailRoute } from "@/lib/patch-notes/routes";
 import { fileChangeKey } from "@/lib/patch-notes/file-change";
+import { pickMetricText } from "@/lib/patch-notes/locale-text";
 import { formatPbeValue } from "@/lib/patch-notes/pbe";
 import type {
   PatchChange,
@@ -27,6 +28,7 @@ import type {
   PatchSection,
 } from "@/lib/types";
 import { ChangeBadge } from "./ChangeBadge";
+import { EnglishOnly } from "./EnglishOnly";
 import { MetricValueDiff, metricLabelText } from "./MetricDiff";
 import { PatchEntityIcon } from "./PatchEntityIcon";
 
@@ -233,16 +235,26 @@ async function ChangeRow({
 
         {metrics.length ? (
           <dl className="mt-2.5 grid gap-x-5 gap-y-2 sm:grid-cols-[minmax(120px,190px)_minmax(0,1fr)]">
-            {metrics.map((metric) => (
-              <div key={`${metric.label}-${metric.before}-${metric.after}`} className="contents">
-                <dt className="bc-label pt-[3px] leading-[1.35] normal-case tracking-[.06em]">
-                  {metricLabelText(metric.label, t)}
-                </dt>
-                <dd className="min-w-0 break-words">
-                  <MetricValueDiff before={metric.before} after={metric.after} />
-                </dd>
-              </div>
-            ))}
+            {metrics.map((metric) => {
+              const shown = pickMetricText(metric, chain);
+              const diff = <MetricValueDiff before={shown.before} after={shown.after} />;
+              return (
+                <div key={`${metric.label}-${metric.before}-${metric.after}`} className="contents">
+                  <dt className="bc-label pt-[3px] leading-[1.35] normal-case tracking-[.06em]">
+                    {metricLabelText(metric.label, t)}
+                  </dt>
+                  <dd className="min-w-0 break-words">
+                    {shown.language === "english-only" ? (
+                      <EnglishOnly label={t("textEnglishOnly")} locale={locale}>
+                        {diff}
+                      </EnglishOnly>
+                    ) : (
+                      diff
+                    )}
+                  </dd>
+                </div>
+              );
+            })}
           </dl>
         ) : text ? (
           <p className="mt-2 text-[14px] leading-[1.55] text-[var(--color-text-secondary)]">{text}</p>
