@@ -12,7 +12,11 @@ from pathlib import Path
 
 from data_paths import INTERNAL_DATA_DIR, ROOT
 from locale_registry import DESCRIPTION_FIELD_BY_KEY
-from patch_event_projection import build_patch_notes_projection, build_preview_projection
+from patch_event_projection import (
+    build_patch_notes_projection,
+    build_preview_projection,
+    catalog_names,
+)
 
 PUBLIC_DATA_DIR = ROOT / "public" / "data"
 COPY_FILES = ("abilities.json", "champions.json", "meta.json")
@@ -205,6 +209,34 @@ def build_live_augment_slugs(internal_dir: Path) -> set[str]:
     }
 
 
+def build_catalog_names(
+    internal_dir: Path,
+    game_names: dict | None = None,
+) -> dict[str, dict[str, dict[str, str]]]:
+    """Every catalog entity's localized names, for the patch rows whose event
+    stored English only (a removed augment, an item added since its snapshot).
+
+    `game_names` is `patch-text-locales.json`'s `names.augment`: the game's own
+    names for an augment the catalog has not listed yet, by CommunityDragon id.
+    """
+    augments = catalog_names(read_json(internal_dir / "augments.json").get("augments"), "slug")
+    for canonical_id, names in ((game_names or {}).get("augment") or {}).items():
+        augments.setdefault(str(canonical_id), names)
+    return {
+        "augment": augments,
+        "champion": catalog_names(read_json(internal_dir / "champions.json").get("champions"), "slug"),
+        "item": catalog_names(read_json(internal_dir / "items.json").get("items"), "id"),
+    }
+
+
+def read_optional_json(path: Path) -> dict:
+    """A generated file that may not have been produced yet (an optional lane)."""
+    try:
+        return read_json(path)
+    except (FileNotFoundError, ValueError):
+        return {}
+
+
 def export_public_catalog(
     internal_dir: Path = INTERNAL_DATA_DIR,
     public_dir: Path = PUBLIC_DATA_DIR,
@@ -259,6 +291,8 @@ def export_public_catalog(
     # these bounded presentation files, never internal CDragon snapshots or
     # event-history/provenance archives.
     known_entities = build_live_entity_lookup(internal_dir)
+    locale_text = read_optional_json(internal_dir / "patch-text-locales.json")
+    catalog = build_catalog_names(internal_dir, locale_text.get("names"))
     patch_events = read_json(internal_dir / "patch-events.json")
     patch_metadata = read_json(internal_dir / "patch-metadata.json")
     write_json(
@@ -269,12 +303,14 @@ def export_public_catalog(
             known=known_entities,
             pbe_archive=read_json(internal_dir / "pbe-preview.json"),
             live_augments=build_live_augment_slugs(internal_dir),
+            catalog=catalog,
+            locale_text=locale_text,
         ),
     )
     pbe_archive = read_json(internal_dir / "pbe-preview.json")
     write_json(
         public_dir / "pbe-preview.json",
-        build_preview_projection(pbe_archive, known_entities),
+        build_preview_projection(pbe_archive, known_entities, catalog),
     )
 
     # Freemium combo teaser: publish a small slice of the headline S-tier

@@ -168,6 +168,11 @@ export interface PatchMetricChange {
   before: string;
   after: string;
   numericDirection?: "increase" | "decrease" | "flat";
+  /**
+   * A text change (item description, augment tooltip) in the languages whose
+   * game files show the same change. `before`/`after` above are English.
+   */
+  byLocale?: Partial<Record<PatchLocale, { before: string; after: string }>>;
 }
 
 export interface PatchImpact {
