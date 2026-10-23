@@ -20,6 +20,7 @@ const feed: ChampionRatesFeed = {
   semantics: { "augments[].winRate": { status: "champion-specific" } },
   champions: {
     garen: {
+      winRate: 52.34,
       augments: [
         {
           augmentId: "ARAM_TankEngine",
@@ -55,7 +56,10 @@ const route = (order: string[], games: number, winRate: number) => ({
     { item: "3047", games: 2000, share: 40, winRate: 50.04 },
     { item: "0", games: 1500, share: 30, winRate: 53.26 },
   ],
-  later: [],
+  later: [
+    { item: "3300", games: 900, share: 20, winRate: 55.04 },
+    { item: "3065", games: 120, share: 3, winRate: 70 },
+  ],
 });
 feed.champions.garen.builds = {
   variant: "filtered",
@@ -82,10 +86,18 @@ feed.champions.garen.builds = {
     ARAM_Thin: [{ item: "3078", games: 50, share: 1, winRate: 60, lift: 2 }],
   },
 };
-const item = (id: number, name: string, zh: string) => ({ id, name, name_zh_TW: zh, icon: `https://cdn.example/${id}.png` });
+const item = (id: number, name: string, zh: string, cost?: number) => ({
+  id,
+  name,
+  name_zh_TW: zh,
+  icon: `https://cdn.example/${id}.png`,
+  cost,
+});
 const itemsFile = {
   items: [
-    item(3078, "Trinity Force", "三相之力"),
+    item(3078, "Trinity Force", "三相之力", 3333),
+    item(223078, "Trinity Force", "三相之力", 3333),
+    item(3300, "Death's Dance", "死亡之舞", 3300),
     item(3053, "Sterak's Gage", "史特拉克的挑戰護手"),
     item(3065, "Spirit Visage", "振奮盔甲"),
     item(6631, "Stridebreaker", "破步者"),
@@ -128,9 +140,20 @@ describe("computeChampionRates", () => {
       patch: "26.20",
       dataDate: "2026-10-17",
       champion: "garen",
+      championWr: 52.3,
+      // Every row at any games, the catalog's or not: the champion's own average.
+      baselines: { all: 54.3, "1": 58.5, "2": 50, "4": 52 },
       augments: {
-        "tank-engine": { wr: 55.4, pr: 12.1, rarity: "gold", tier: 2, picks: { "1": 58.5, "4": 52 } },
-        deft: { wr: 47.1, pr: null, rarity: "silver", tier: null, picks: {} },
+        "tank-engine": {
+          wr: 55.4,
+          pr: 12.1,
+          rarity: "gold",
+          tier: 2,
+          picks: { "1": 58.5, "4": 52 },
+          conf: "solid",
+          pickConf: { "1": "solid", "4": "thin" },
+        },
+        deft: { wr: 47.1, pr: null, rarity: "silver", tier: null, picks: {}, conf: "thin", pickConf: {} },
       },
       // Tiers at any games, live augments only: the reroll pool.
       pool: { "tank-engine": 2, rare: 5 },
@@ -160,7 +183,10 @@ describe("computeChampionRates", () => {
         expect(rate.wr).toBeGreaterThan(0);
         expect(rate.wr).toBeLessThan(100);
         expect(rate.tier === null || (rate.tier >= 1 && rate.tier <= 5)).toBe(true);
+        expect(Object.keys(rate.pickConf)).toEqual(Object.keys(rate.picks));
       }
+      // The champion's own average sits near its win rate (rows weight each game's four picks alike).
+      expect(Math.abs(rates!.baselines.all - rates!.championWr!), champion).toBeLessThan(3);
       expect(rates?.live.length).toBeGreaterThan(150);
     }
   });
@@ -190,10 +216,19 @@ describe("computeOverlayBuilds", () => {
     expect(core.starters).toEqual([{ items: ["1055"], wr: 51, pr: 50 }]);
   });
 
+  test("keeps items bought after the core with enough games, with cost and every id the game reports", () => {
+    const [core] = builds.families[0].cores;
+    expect(core.later.map((l) => l.item)).toEqual(["3300"]);
+    expect(builds.items["3300"]).toMatchObject({ cost: 3300, ids: [3300] });
+    expect(builds.items["0"]).toMatchObject({ cost: null, ids: [] });
+  });
+
   test("names every item in the overlay's languages", () => {
     expect(builds.items["3078"]).toEqual({
       names: { en: "Trinity Force", "zh-TW": "三相之力", "zh-CN": "Trinity Force", ja: "Trinity Force", ko: "Trinity Force" },
       icon: "https://cdn.example/3078.png",
+      cost: 3333,
+      ids: [3078, 223078],
     });
     expect(builds.items["0"].names["zh-TW"]).toBe("不出鞋");
     expect(builds.items["3071"]).toBeUndefined();
@@ -235,10 +270,29 @@ describe("handleChampionRates", () => {
     expect(response.status).toBe(200);
     expect(response.headers.get("cache-control")).toBe("private, max-age=600");
     const body = await response.json();
-    expect(body.augments.deft).toEqual({ wr: 47.1, pr: null, rarity: "silver", tier: null, picks: {} });
+    expect(body.augments.deft).toEqual({
+      wr: 47.1,
+      pr: null,
+      rarity: "silver",
+      tier: null,
+      picks: {},
+      conf: "thin",
+      pickConf: {},
+    });
     expect(body.builds.families[0].cores[0].order).toEqual(["6631", "3065", "3053"]);
     expect(body.gamePatch).toBe("26.21");
     expect(body.pool).toEqual({ "tank-engine": 2, rare: 5 });
+  });
+
+  test("marks the release's new augments while the game is on that patch", async () => {
+    const additions = () => ({ patch: "26.21", augmentIds: ["ARAM_Deft"] });
+    const body = await handleChampionRates(get("?champion=garen"), deps({ additions })).json();
+    expect(body.live.filter((a: { newThisPatch?: true }) => a.newThisPatch).map((a: { slug: string }) => a.slug)).toEqual([
+      "deft",
+    ]);
+    resetRateLimits();
+    const later = await handleChampionRates(get("?champion=garen"), deps({ additions, gamePatch: () => "26.22" })).json();
+    expect(later.live.some((a: { newThisPatch?: true }) => a.newThisPatch)).toBe(false);
   });
 
   test("answers without builds when the item catalog cannot be read", async () => {

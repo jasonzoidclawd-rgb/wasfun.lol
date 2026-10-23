@@ -1306,6 +1306,7 @@
     "thisGameNext": "Suivant : niveau {level}",
     "thisGameEmpty": "Touchez « Pris » sous la carte que vous prenez. Les cartes s'effacent pour l'écran suivant.",
     "level": "Niv. {level}",
+    "extraScreen": "Bonus",
     "thisGameLine": "victoire {win}% tous champions · {offered} cartes proposées",
     "undoLast": "Annuler le dernier",
     "newGame": "Nouvelle partie",
@@ -1446,7 +1447,8 @@
     "savedEmpty": "Les parties que vous enregistrez sur l'écran de choix avec Cette partie apparaissent ici. Elles ne sont conservées que dans ce navigateur.",
     "savedGame": "{champion} · patch {patch}",
     "currentGame": "{champion} · cette partie",
-    "savedPick": "Niveau {level} : {augment}"
+    "savedPick": "Niveau {level} : {augment}",
+    "savedExtraPick": "Choix bonus : {augment}"
   },
   "tools": {
     "metaTitle": "Outils",

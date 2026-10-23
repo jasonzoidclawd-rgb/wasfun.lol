@@ -1306,6 +1306,7 @@
     "thisGameNext": "Próxima: nível {level}",
     "thisGameEmpty": "Toque em “Peguei esta” embaixo da carta que você pegar. As cartas são limpas para a próxima tela.",
     "level": "Nv {level}",
+    "extraScreen": "Extra",
     "thisGameLine": "vitória {win}% em todos os campeões · {offered} cartas oferecidas",
     "undoLast": "Desfazer última",
     "newGame": "Nova partida",
@@ -1446,7 +1447,8 @@
     "savedEmpty": "As partidas que você registrar na tela de Escolha com Esta partida aparecem aqui. Elas ficam salvas só neste navegador.",
     "savedGame": "{champion} · atualização {patch}",
     "currentGame": "{champion} · esta partida",
-    "savedPick": "Nível {level}: {augment}"
+    "savedPick": "Nível {level}: {augment}",
+    "savedExtraPick": "Escolha extra: {augment}"
   },
   "tools": {
     "metaTitle": "Ferramentas",

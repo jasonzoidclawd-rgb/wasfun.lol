@@ -28,18 +28,24 @@
  *    THRASH, DOOM at 18) whose choices are augment registry rows 3170–3173 plus
  *    a blank 3176. They are not augment cards, so they are dropped from the
  *    pick list before any test and counted on their own (`pentakillUpgrades`);
- *  - a K/DA game grants one extra, normal 3-card pick when the four photocards
- *    are collected, at no fixed level. A row holding exactly one more augment
- *    than its level opened on a Headliner patch is read as that grant
- *    (`extraPick === "kda-candidate"`): the position of the extra pick is not
- *    knowable from the payload, so the row leaves the rarity-sync and
- *    silver-silver tests like a Transmute holder, while the fill-shape test
- *    still applies. Before 26.21 the same shape stays an over-level failure.
+ *  - a K/DA game grants an extra, normal 3-card pick for each photocard
+ *    reward, at no fixed level; a player has seen six screens in one game
+ *    (four regular picks plus two extras). A row holding one or two more
+ *    augments than its level opened, and never more than six, on a Headliner
+ *    patch is read as that grant (`extraPick === "kda-candidate"`): the
+ *    position of an extra pick is not knowable from the payload, so the row
+ *    leaves the rarity-sync and silver-silver tests like a Transmute holder,
+ *    while the fill-shape test still applies. Before 26.21 the same shape
+ *    stays an over-level failure.
  * Whether Match-V5 names the band that headlined is unknown until live data
  * exists; `findHeadlinerFieldCandidates` lists any key that looks like it.
  */
 
 export const ROUND_LEVELS = [3, 7, 11, 15] as const;
+/** K/DA photocard rewards add at most this many picks beyond the level rounds */
+export const MAX_EXTRA_PICKS = 2;
+/** the most augment cards a Mayhem game holds: four level rounds plus two extras */
+export const MAX_PICKS = ROUND_LEVELS.length + MAX_EXTRA_PICKS;
 export const SLOT_KEY_PATTERN = /^playerAugment(\d+)$/;
 
 export type Rarity = "silver" | "gold" | "prismatic";
@@ -118,11 +124,12 @@ export type ParticipantSlots = {
   /** Pentakill ability-upgrade rows (3170–3173, 3176) found in the slots; never counted as picks */
   pentakillUpgrades: number[];
   /**
-   * "kda-candidate": one pick more than the level opened on a Headliner patch,
-   * read as the K/DA photocard grant; excluded from rarity-sync and silver-silver.
+   * "kda-candidate": one or two picks more than the level opened (at most six)
+   * on a Headliner patch, read as K/DA photocard grants; excluded from
+   * rarity-sync and silver-silver.
    */
   extraPick: "none" | "kda-candidate";
-  /** picks exceed what the level could open (plus one on a Headliner patch); clean rows only */
+  /** picks exceed what the level could open (plus two on a Headliner patch, six at most); clean rows only */
   overLevel: boolean;
 };
 
@@ -278,7 +285,8 @@ function analyzeParticipant(
   const extraGranters = augmentIds.filter((id): id is string => id !== null && EXTRA_AUGMENT_IDS.has(id));
   const opened = roundsOpenedAtLevel(champLevel);
   const clean = extraGranters.length === 0;
-  const kdaCandidate = clean && headlinerPatch && picks.length === opened + 1;
+  const allowed = Math.min(MAX_PICKS, opened + (headlinerPatch ? MAX_EXTRA_PICKS : 0));
+  const kdaCandidate = clean && headlinerPatch && picks.length > opened && picks.length <= allowed;
   return {
     participantId: num(p.participantId),
     championName: str(p.championName),
@@ -296,7 +304,7 @@ function analyzeParticipant(
     extraGranters,
     pentakillUpgrades,
     extraPick: kdaCandidate ? "kda-candidate" : "none",
-    overLevel: clean && picks.length > opened + (headlinerPatch ? 1 : 0),
+    overLevel: clean && picks.length > allowed,
   };
 }
 

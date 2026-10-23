@@ -138,7 +138,8 @@ export async function handleChampionMatrix(
   }
 
   let modelVersion = "";
-  const rounds = ([1, 2, 3, 4] as const).map((round) => ({
+  // rounds 5 and 6: the K/DA Headliner's photocard extra augments
+  const rounds = ([1, 2, 3, 4, 5, 6] as const).map((round) => ({
     round,
     rarities: (["silver", "gold", "prismatic"] as const).map((rarity): MatrixCell => {
       const result = evaluateDecision(

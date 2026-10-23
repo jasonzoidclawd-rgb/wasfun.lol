@@ -1306,6 +1306,7 @@
     "thisGameNext": "Nächste: Stufe {level}",
     "thisGameEmpty": "Tippe unter der Karte, die du nimmst, auf „Genommen“. Die Karten werden für den nächsten Bildschirm geleert.",
     "level": "St. {level}",
+    "extraScreen": "Extra",
     "thisGameLine": "Sieg {win} % über alle Champions · {offered} Karten angeboten",
     "undoLast": "Letzte rückgängig",
     "newGame": "Neues Spiel",
@@ -1446,7 +1447,8 @@
     "savedEmpty": "Spiele, die du auf dem Wahlbildschirm mit „Dieses Spiel“ erfasst, erscheinen hier. Sie werden nur in diesem Browser gespeichert.",
     "savedGame": "{champion} · Patch {patch}",
     "currentGame": "{champion} · dieses Spiel",
-    "savedPick": "Stufe {level}: {augment}"
+    "savedPick": "Stufe {level}: {augment}",
+    "savedExtraPick": "Extrawahl: {augment}"
   },
   "tools": {
     "metaTitle": "Tools",

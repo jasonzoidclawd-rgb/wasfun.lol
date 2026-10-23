@@ -563,8 +563,10 @@ def _validate_wins(wins: int | None, games: int | None, rate_pct: float | None, 
         raise BatchValidationError(f"{where}: wins/games disagrees with win_rate_pct")
 
 
-# augment picks per game: four level rounds, plus one granted pick (patch 26.21 K/DA)
-MAX_AUGMENT_STAGE = 5
+# augment picks per game: four level rounds, plus up to two granted picks (patch 26.21
+# K/DA photocard rewards; a player has seen six screens in one game). Normalizers drop
+# any stage past this one rather than fail the release.
+MAX_AUGMENT_STAGE = 6
 
 
 def _positive_int_or_none(value: object, where: str) -> None:

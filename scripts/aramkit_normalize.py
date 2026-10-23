@@ -169,7 +169,8 @@ def _available_stages(value: object, where: str) -> tuple[int, ...]:
         return ()
     if not isinstance(value, list) or any(isinstance(v, bool) or not isinstance(v, int) for v in value):
         raise BatchValidationError(f"{where}: availableStages {value!r} is not a list of pick numbers")
-    return tuple(sorted(set(value)))
+    # past the last K/DA extra pick nothing is known to exist; drop it rather than fail the release
+    return tuple(sorted({v for v in value if v <= MAX_AUGMENT_STAGE}))
 
 
 def _bracket(row: dict | None, where: str, games_all: int | None, unknown_tiers: list) -> NormalizedBracket | None:
@@ -545,7 +546,7 @@ class AramkitNormalizer:
             if not str(label).isdigit():
                 raise BatchValidationError(f"{where}: stage label is not a pick number")
             if int(label) > MAX_AUGMENT_STAGE:
-                # past the K/DA fifth pick nothing is known to exist; drop it rather than fail the release
+                # past the last K/DA extra pick nothing is known to exist; drop it rather than fail the release
                 found["stagesBeyondLastPick"].append([cid, label])
                 continue
             if not isinstance(rows, list):

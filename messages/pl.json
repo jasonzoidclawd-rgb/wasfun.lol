@@ -1306,6 +1306,7 @@
     "thisGameNext": "Dalej: poziom {level}",
     "thisGameEmpty": "Stuknij „Wziąłem to” pod kartą, którą bierzesz. Karty wyczyszczą się na następny ekran.",
     "level": "Poz. {level}",
+    "extraScreen": "Ekstra",
     "thisGameLine": "wygrane {win}% u wszystkich bohaterów · zaoferowane karty: {offered}",
     "undoLast": "Cofnij ostatnie",
     "newGame": "Nowa gra",
@@ -1446,7 +1447,8 @@
     "savedEmpty": "Tutaj pojawiają się gry zapisane na ekranie Wybór przyciskiem Ta gra. Są przechowywane tylko w tej przeglądarce.",
     "savedGame": "{champion} · patch {patch}",
     "currentGame": "{champion} · ta gra",
-    "savedPick": "Poziom {level}: {augment}"
+    "savedPick": "Poziom {level}: {augment}",
+    "savedExtraPick": "Dodatkowy wybór: {augment}"
   },
   "tools": {
     "metaTitle": "Narzędzia",

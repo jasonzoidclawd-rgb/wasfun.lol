@@ -1306,6 +1306,7 @@
     "thisGameNext": "Далее: уровень {level}",
     "thisGameEmpty": "Нажмите «Взял» под картой, которую берёте. Карты очистятся для следующего экрана.",
     "level": "Ур. {level}",
+    "extraScreen": "Доп.",
     "thisGameLine": "победы {win}% среди всех чемпионов · предложено карт: {offered}",
     "undoLast": "Отменить последнее",
     "newGame": "Новая игра",
@@ -1446,7 +1447,8 @@
     "savedEmpty": "Игры, записанные на экране выбора через «Эта игра», появятся здесь. Они хранятся только в этом браузере.",
     "savedGame": "{champion} · патч {patch}",
     "currentGame": "{champion} · эта игра",
-    "savedPick": "Уровень {level}: {augment}"
+    "savedPick": "Уровень {level}: {augment}",
+    "savedExtraPick": "Доп. выбор: {augment}"
   },
   "tools": {
     "metaTitle": "Инструменты",

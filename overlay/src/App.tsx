@@ -166,7 +166,7 @@ function App() {
   const [playerData, setPlayerData] = useState<LivePlayerData | null>(null);
   const [championSlug, setChampionSlug] = useState<string | null>(null);
   const [pickedAugments, setPickedAugments] = useState<string[]>([]);
-  const [extraPickSlug, setExtraPickSlug] = useState<string | null>(null);
+  const [extraPickSlugs, setExtraPickSlugs] = useState<string[]>([]);
   const [matchedCards, setMatchedCards] = useState<MatchedCard[]>([]);
   const [, setOcrActive] = useState(false);
   const phaseRef = useRef<Phase>("idle");
@@ -542,13 +542,13 @@ function App() {
     );
   }, [overlayData]);
 
-  // Current round (5 = the 26.21 K/DA Headliner extra augment)
+  // Current round (5 and 6 = the 26.21 K/DA Headliner extra augments)
   const currentRound = playerData
     ? augmentRoundFor({
         level: playerData.level,
         levels: AUGMENT_LEVELS,
         pickedAugments,
-        extraPickSlug,
+        extraPickSlugs,
         offeredSlugs: matchedCards.map((card) => card.augment.slug),
       })
     : null;
@@ -609,7 +609,7 @@ function App() {
     setChampionSlug(null);
     lastAugmentLevelRef.current = 0;
     setPickedAugments([]);
-    setExtraPickSlug(null);
+    setExtraPickSlugs([]);
     setMatchedCards([]);
     lastGameTimeRef.current = null;
     lastRecordedRoundRef.current = "";
@@ -660,7 +660,7 @@ function App() {
             level: playerData.level,
             levels: AUGMENT_LEVELS,
             pickedAugments,
-            extraPickSlug,
+            extraPickSlugs,
             offeredSlugs: matched.map((card) => card.augment.slug),
           })?.round ?? 0;
         const offeredAugmentSlugs = matched
@@ -691,7 +691,7 @@ function App() {
     }
   }, [
     collectorCaptureEnabled,
-    extraPickSlug,
+    extraPickSlugs,
     nameLookup,
     ocrKnownNames,
     pickedAugments,
@@ -778,7 +778,7 @@ function App() {
           ocrSelectionCompletedRef.current = true;
           lastAugmentLevelRef.current = 0;
           setPickedAugments([]);
-          setExtraPickSlug(null);
+          setExtraPickSlugs([]);
           setMatchedCards([]);
           lastRecordedRoundRef.current = "";
           stopOcr();
@@ -791,7 +791,7 @@ function App() {
           setChampionSlug(slug);
           lastAugmentLevelRef.current = 0;
           setPickedAugments([]);
-          setExtraPickSlug(null);
+          setExtraPickSlugs([]);
           stopOcr();
         }
 
@@ -885,8 +885,10 @@ function App() {
         confirmPickedAugment(current, offered, regionIndex),
       );
       const selectedAugmentSlug = offered[regionIndex];
-      if (selectedAugmentSlug && currentRound?.round === EXTRA_AUGMENT_ROUND) {
-        setExtraPickSlug(selectedAugmentSlug);
+      if (selectedAugmentSlug && currentRound && currentRound.round >= EXTRA_AUGMENT_ROUND) {
+        // the pick on extra screen N replaces any earlier pick logged for that screen
+        const extraIndex = currentRound.round - EXTRA_AUGMENT_ROUND;
+        setExtraPickSlugs((current) => [...current.slice(0, extraIndex), selectedAugmentSlug]);
       }
       if (selectedAugmentSlug && currentRound) {
         void invoke("confirm_contributor_round_selection", {

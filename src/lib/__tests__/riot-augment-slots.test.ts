@@ -201,6 +201,27 @@ describe("analyzeMatchSlots", () => {
     expect(before.silverSilverViolations).toBe(1);
   });
 
+  it("reads up to two picks beyond the level as K/DA extra picks on a Headliner patch, never more than six", () => {
+    const rows: Row[] = [
+      // a player saw six screens: four regular picks and two photocard rewards
+      { slots: [11, 21, 31, 22, 12, 21], level: 18 },
+      { slots: [11, 21, 31, 0, 0, 0], level: 9 },
+      // three beyond the level is a failure
+      { slots: [11, 21, 31, 22, 12, 0], level: 9 },
+    ];
+    const match = mayhemMatch("TW2_12", rows, HEADLINER_VERSION);
+    for (const p of match.info.participants as Array<Record<string, unknown>>) {
+      const row = rows[(p.participantId as number) - 1];
+      p.playerAugment5 = row.slots[4] ?? 0;
+      p.playerAugment6 = row.slots[5] ?? 0;
+    }
+    const a = analyzeMatchSlots(match, lookup);
+    expect(a.participants.map((p) => p.filled)).toEqual([6, 3, 5]);
+    expect(a.participants.map((p) => p.extraPick)).toEqual(["kda-candidate", "kda-candidate", "none"]);
+    expect(a.participants.map((p) => p.overLevel)).toEqual([false, false, true]);
+    expect(a.overLevelParticipants).toBe(1);
+  });
+
   it("knows which gameVersion numbering carries Headliners", () => {
     expect(isHeadlinerPatch("16.20.8248524.1")).toBe(false);
     expect(isHeadlinerPatch("16.21.8282428.1")).toBe(true);

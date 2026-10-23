@@ -1,4 +1,4 @@
-import type { DecisionContext, DecisionResult } from "../contracts/decision";
+import type { AugmentRound, DecisionContext, DecisionResult } from "../contracts/decision";
 
 export type DecisionClientResult =
   | { ok: true; result: DecisionResult }
@@ -14,7 +14,7 @@ export interface ChampionMatrix {
   championSlug: string;
   mode: DecisionContext["mode"];
   modelVersion: string;
-  rounds: Array<{ round: 1 | 2 | 3 | 4; rarities: ChampionMatrixCell[] }>;
+  rounds: Array<{ round: AugmentRound; rarities: ChampionMatrixCell[] }>;
 }
 
 export type MatrixClientResult =

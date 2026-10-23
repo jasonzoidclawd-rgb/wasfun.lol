@@ -1,7 +1,7 @@
 /**
  * This game (members, The math, sections 7 and 11): a log of one game's augment
  * screens. Each logged screen keeps the card taken, every card offered on it
- * (rerolled ones included) and its level. Pure, so it is testable without a DOM;
+ * (rerolled ones included) and its level (none for a K/DA extra screen). Pure, so it is testable without a DOM;
  * the Pick screen stores it in the browser only.
  *
  * What the log changes:
@@ -18,11 +18,17 @@ import type { Posterior } from "./verdict";
 /** Augment offers come at these levels, one screen each. */
 export const OFFER_LEVELS = [3, 7, 11, 15] as const;
 export type OfferLevel = (typeof OFFER_LEVELS)[number];
+/**
+ * The K/DA Headliner's photocard rewards add extra screens at no fixed level;
+ * a player has seen six screens in one game.
+ */
+export const MAX_SCREENS = 6;
 
 export const PANDORAS_BOX = "ARAM_PandorasBox";
 
 export interface LoggedScreen {
-  level: OfferLevel;
+  /** null for an extra screen past the four level screens */
+  level: OfferLevel | null;
   rarity: Rarity;
   /** the card taken */
   taken: string;
@@ -56,13 +62,13 @@ export function isLive(game: ThisGame | null, champion: string, patch: string, n
     !!game &&
     game.champion === champion &&
     game.patch === patch &&
-    nextLevel(game) !== null &&
+    game.screens.length < MAX_SCREENS &&
     typeof game.updatedAt === "number" &&
     now - game.updatedAt < GAME_IDLE_MS
   );
 }
 
-/** The level the next screen is at, or null once all four are logged. */
+/** The level the next screen is at, or null once all four level screens are logged. */
 export function nextLevel(game: ThisGame): OfferLevel | null {
   return OFFER_LEVELS[game.screens.length] ?? null;
 }
@@ -76,8 +82,8 @@ export function logScreen(
   screen: { rarity: Rarity; onScreen: string[]; rerolledAway: string[]; taken: string },
   now = Date.now(),
 ): ThisGame {
+  if (game.screens.length >= MAX_SCREENS || !screen.onScreen.includes(screen.taken)) return game;
   const level = nextLevel(game);
-  if (level === null || !screen.onScreen.includes(screen.taken)) return game;
   if (heldIds(game).includes(screen.taken)) return game;
   const offered = [...new Set([...screen.onScreen, ...screen.rerolledAway])];
   return { ...game, updatedAt: now, screens: [...game.screens, { level, rarity: screen.rarity, taken: screen.taken, offered }] };

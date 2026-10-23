@@ -27,6 +27,13 @@ import { checkRateLimit } from "./rate-limit";
  * augment the champion has a row for, whatever its games, with the game's
  * patch, so the overlay can tell whether that pool is the current patch's. Off with the augment-stats kill switch, builds included:
  * the overlay asks for everything in one request per game.
+ *
+ * So a badge can say how a card compares with the champion's own average
+ * (ARAMKit's letter ranks within the champion; a raw win rate does not), the
+ * answer carries the champion's win rate and its average at each pick
+ * (`baselines`), and each row a confidence class from its game counts
+ * (`conf`, `pickConf`); the counts themselves stay on the server. Augments
+ * new this patch are marked on `live[]` while the game is on that patch.
  */
 
 type Rarity = "silver" | "gold" | "prismatic";
@@ -45,7 +52,7 @@ export type ChampionRatesFeed = {
   dataDate?: string | null;
   provenance?: { provider?: unknown };
   semantics?: { "augments[].winRate"?: { status?: string } };
-  champions: Record<string, { augments?: FeedRow[]; builds?: FeedBuilds }>;
+  champions: Record<string, { winRate?: number | null; augments?: FeedRow[]; builds?: FeedBuilds }>;
 };
 export type CatalogRow = {
   slug: string;
@@ -55,8 +62,16 @@ export type CatalogRow = {
 } & Partial<Record<(typeof OVERLAY_NAME_FIELDS)[number], string | null>>;
 
 /**
+ * How far a win rate can be trusted from its games: `solid` at
+ * SOLID_MIN_GAMES or more (about ±2pp or better), `thin` from the
+ * RATES_MIN_GAMES floor up to that.
+ */
+export type Confidence = "solid" | "thin";
+
+/**
  * `tier`: ARAMKit's tier for the pair, 1 (S+) to 5 (C), as the champion page shows it.
  * `picks`: win rate by pick number ("1" to "4"), only picks with enough games.
+ * `conf` / `pickConf`: the confidence class of `wr` and of each `picks` entry.
  */
 export type AugmentRate = {
   wr: number;
@@ -64,18 +79,28 @@ export type AugmentRate = {
   rarity: Rarity;
   tier: number | null;
   picks: Record<string, number>;
+  conf: Confidence;
+  pickConf: Record<string, Confidence>;
 };
-export type LiveAugment = { slug: string; rarity: Rarity; names: string[] };
+/** `newThisPatch`: among the release manifest's additions while the game is on that patch. */
+export type LiveAugment = { slug: string; rarity: Rarity; names: string[]; newThisPatch?: true };
 /**
  * `pool`: ARAMKit's tier (1 to 5) for every live augment the champion has a row
  * for, at any number of games: the augments a reroll can bring. Tiers only, no
  * rates, so the 400-game floor for numbers still holds.
+ */
+/**
+ * `championWr`: the champion's own win rate. `baselines`: the games-weighted
+ * win rate of all its augment rows ("all") and of each pick's rows ("1" to
+ * "4"), what a card's win rate is compared with.
  */
 export type ChampionRates = {
   provider: string | null;
   patch: string | null;
   dataDate: string | null;
   champion: string;
+  championWr: number | null;
+  baselines: Record<string, number>;
   augments: Record<string, AugmentRate>;
   pool: Record<string, number>;
   live: LiveAugment[];
@@ -83,6 +108,8 @@ export type ChampionRates = {
 
 /** The champion pages' "not enough data" floor: fewer games than this, no rate. */
 export const RATES_MIN_GAMES = 400;
+/** Games for a `solid` win rate; between the floor and this it is `thin`. */
+export const SOLID_MIN_GAMES = 2000;
 /** Requests per address per window: one per game, plus room for restarts. */
 export const RATES_LIMIT = { limit: 20, windowMs: 10 * 60_000 };
 
@@ -91,6 +118,7 @@ const num = (value: unknown): value is number => typeof value === "number" && Nu
 const oneDecimal = (value: number) => Math.round(value * 10) / 10;
 const tierOf = (value: unknown) =>
   typeof value === "number" && Number.isInteger(value) && value >= 1 && value <= 5 ? value : null;
+const confidence = (games: number): Confidence => (games >= SOLID_MIN_GAMES ? "solid" : "thin");
 
 /** Null when the feed has no champion-specific rates or no row for `champion`. */
 export function computeChampionRates(
@@ -100,7 +128,8 @@ export function computeChampionRates(
   minGames = RATES_MIN_GAMES,
 ): ChampionRates | null {
   if (feed.semantics?.["augments[].winRate"]?.status !== "champion-specific") return null;
-  const rows = feed.champions[champion]?.augments;
+  const entry = feed.champions[champion];
+  const rows = entry?.augments;
   if (!rows) return null;
   const byId = new Map(catalog.filter((row) => row.augmentId).map((row) => [row.augmentId, row]));
   const augments: Record<string, AugmentRate> = {};
@@ -116,7 +145,8 @@ export function computeChampionRates(
       pr: num(row.appearanceRate) ? oneDecimal(row.appearanceRate) : null,
       rarity: known.rarity as Rarity,
       tier,
-      picks: pickRates(row.stages, minGames),
+      ...pickRates(row.stages, minGames),
+      conf: confidence(row.games),
     };
   }
   const provider = typeof feed.provenance?.provider === "string" ? feed.provenance.provider : null;
@@ -125,6 +155,8 @@ export function computeChampionRates(
     patch: feed.patch ?? null,
     dataDate: feed.dataDate ?? null,
     champion,
+    championWr: num(entry.winRate) ? oneDecimal(entry.winRate) : null,
+    baselines: baselines(rows),
     augments,
     pool,
     live: liveAugments(catalog),
@@ -133,26 +165,56 @@ export function computeChampionRates(
 
 const PICKS = ["1", "2", "3", "4"];
 
-/** Win rate at each pick with at least `minGames` games, to one decimal. */
-function pickRates(stages: FeedRow["stages"], minGames: number): Record<string, number> {
+/** Win rate at each pick with at least `minGames` games, to one decimal, with its class. */
+function pickRates(
+  stages: FeedRow["stages"],
+  minGames: number,
+): Pick<AugmentRate, "picks" | "pickConf"> {
   const picks: Record<string, number> = {};
+  const pickConf: Record<string, Confidence> = {};
   for (const pick of PICKS) {
     const stage = stages?.[pick];
     if (!stage || !num(stage.winRate) || !num(stage.games) || stage.games < minGames) continue;
     picks[pick] = oneDecimal(stage.winRate);
+    pickConf[pick] = confidence(stage.games);
   }
-  return picks;
+  return { picks, pickConf };
+}
+
+/**
+ * The games-weighted win rate of every augment row the champion has, all
+ * picks ("all") and per pick, at any number of games: the champion's own
+ * average that a card is compared with. A pick with no games is left out.
+ */
+export function baselines(rows: FeedRow[]): Record<string, number> {
+  const sums: Record<string, { wins: number; games: number }> = {};
+  const add = (key: string, winRate: unknown, games: unknown) => {
+    if (!num(winRate) || !num(games) || games <= 0) return;
+    const sum = (sums[key] ??= { wins: 0, games: 0 });
+    sum.wins += winRate * games;
+    sum.games += games;
+  };
+  for (const row of rows) {
+    add("all", row.winRate, row.games);
+    for (const pick of PICKS) add(pick, row.stages?.[pick]?.winRate, row.stages?.[pick]?.games);
+  }
+  return Object.fromEntries(
+    Object.entries(sums).map(([key, sum]) => [key, oneDecimal(sum.wins / sum.games)]),
+  );
 }
 
 /** Every augment offered this patch, with its names in the overlay's languages. */
-export function liveAugments(catalog: CatalogRow[]): LiveAugment[] {
+export function liveAugments(catalog: CatalogRow[], newIds: ReadonlySet<string> = new Set()): LiveAugment[] {
   const live: LiveAugment[] = [];
   for (const row of catalog) {
     if (row.availability?.status !== "confirmed_live" || !row.rarity || !RARITIES.has(row.rarity)) continue;
     const names = [
       ...new Set(OVERLAY_NAME_FIELDS.map((field) => row[field]).filter((name): name is string => !!name)),
     ];
-    if (names.length) live.push({ slug: row.slug, rarity: row.rarity as Rarity, names });
+    if (!names.length) continue;
+    const augment: LiveAugment = { slug: row.slug, rarity: row.rarity as Rarity, names };
+    if (row.augmentId && newIds.has(row.augmentId)) augment.newThisPatch = true;
+    live.push(augment);
   }
   return live;
 }
@@ -165,6 +227,8 @@ export interface ChampionRatesDeps {
   buildNames?: () => { items: ItemsFile; labels: OverlayBuildLabels } | null;
   /** The game's current patch (pipeline-status.json `structural.patch`). */
   gamePatch?: () => string | null;
+  /** The release manifest's added augments (augmentIds) and the patch they arrive in. */
+  additions?: () => { patch: string; augmentIds: string[] } | null;
   now?: () => number;
 }
 
@@ -199,6 +263,10 @@ export function handleChampionRates(request: Request, deps: ChampionRatesDeps): 
     ? computeOverlayBuilds(feed.champions[champion]?.builds, names.items, names.labels, RATES_MIN_GAMES)
     : null;
   const gamePatch = deps.gamePatch?.() ?? null;
+  const additions = deps.additions?.();
+  if (additions && gamePatch !== null && additions.patch === gamePatch) {
+    rates.live = liveAugments(deps.catalog(), new Set(additions.augmentIds));
+  }
   return Response.json({ ...rates, gamePatch, builds }, { headers });
 }
 
@@ -227,6 +295,16 @@ export function createChampionRatesDeps(): ChampionRatesDeps {
         readFileSync(path.join(process.cwd(), "public", "data", "pipeline-status.json"), "utf-8"),
       );
       return typeof status?.structural?.patch === "string" ? status.structural.patch : null;
+    },
+    additions: () => {
+      const manifest = parseOrNull<{ patch?: unknown; additions?: { rows?: { augmentId?: unknown }[] } }>(() =>
+        readFileSync(path.join(process.cwd(), "data", "internal", "augment-release-manifest.json"), "utf-8"),
+      );
+      if (typeof manifest?.patch !== "string") return null;
+      const augmentIds = (manifest.additions?.rows ?? [])
+        .map((row) => row.augmentId)
+        .filter((id): id is string => typeof id === "string");
+      return { patch: manifest.patch, augmentIds };
     },
     buildNames: () => {
       const items = parseOrNull<ItemsFile>(() =>

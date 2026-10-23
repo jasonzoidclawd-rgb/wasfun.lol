@@ -1306,6 +1306,7 @@
     "thisGameNext": "次：レベル {level}",
     "thisGameEmpty": "選んだカードの下の「これを選んだ」をタップ。次の画面に向けてカードがクリアされます。",
     "level": "Lv {level}",
+    "extraScreen": "追加",
     "thisGameLine": "全チャンピオンでの勝率 {win}% · 提示されたカード {offered} 枚",
     "undoLast": "直前を取り消す",
     "newGame": "新しい試合",
@@ -1446,7 +1447,8 @@
     "savedEmpty": "Pick 画面の「この試合」で記録した試合がここに表示されます。このブラウザにのみ保存されます。",
     "savedGame": "{champion} · パッチ {patch}",
     "currentGame": "{champion} · この試合",
-    "savedPick": "レベル {level}：{augment}"
+    "savedPick": "レベル {level}：{augment}",
+    "savedExtraPick": "追加の選択：{augment}"
   },
   "tools": {
     "metaTitle": "ツール",

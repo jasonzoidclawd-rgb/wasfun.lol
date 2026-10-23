@@ -20,6 +20,10 @@ import {
  * each augment (augmentNameId), the items this champion's players won most
  * with while holding it, for the overlay to show once it knows the card taken.
  * The answer is off with the augment-stats kill switch, so fits ride along.
+ * Each core also lists the items most bought after it (`later`), and each
+ * item its gold cost and every id the game may report it under (`ids`: the
+ * base item and its Mayhem copies), so the overlay can tell which items the
+ * player already holds and what to buy next.
  */
 
 /** The languages the overlay draws in, as message-file locale codes. */
@@ -38,6 +42,8 @@ export type OverlayCore = OverlayBuildRow & {
   mostPlayed: boolean;
   boots: (OverlayBuildRow & { item: string })[];
   starters: (OverlayBuildRow & { items: string[] })[];
+  /** Items bought after the core, best first. */
+  later: (OverlayBuildRow & { item: string })[];
 };
 export type OverlayFamily = OverlayBuildRow & { key: string; names: Names; cores: OverlayCore[] };
 /** `lift`: ARAMKit's lift for the item with the augment, in points. */
@@ -45,11 +51,14 @@ export type OverlayFit = { item: string; wr: number; lift: number };
 export type OverlayBuilds = {
   families: OverlayFamily[];
   fits: Record<string, OverlayFit[]>;
-  /** Every item id above ("0" = no boots), with its names and art. */
-  items: Record<string, { names: Names; icon: string | null }>;
+  /**
+   * Every item id above ("0" = no boots), with its names, art, gold cost and
+   * the ids the game can report it under.
+   */
+  items: Record<string, { names: Names; icon: string | null; cost: number | null; ids: number[] }>;
 };
 
-export const OVERLAY_BUILD_LIMITS = { families: 3, cores: 3, boots: 3, starters: 2, fits: 3 } as const;
+export const OVERLAY_BUILD_LIMITS = { families: 3, cores: 3, boots: 3, starters: 2, later: 3, fits: 3 } as const;
 
 const oneDecimal = (value: number) => Math.round(value * 10) / 10;
 const short = (r: BuildRow): OverlayBuildRow => ({ wr: oneDecimal(r.wr), pr: oneDecimal(r.share) });
@@ -82,6 +91,7 @@ export function computeOverlayBuilds(
         mostPlayed: core.mostBuilt,
         boots: solid(route.boots).slice(0, OVERLAY_BUILD_LIMITS.boots).map((b) => ({ ...short(b), item: b.item })),
         starters: solid(route.starters).slice(0, OVERLAY_BUILD_LIMITS.starters).map((s) => ({ ...short(s), items: s.items })),
+        later: solid(route.later).slice(0, OVERLAY_BUILD_LIMITS.later).map((l) => ({ ...short(l), item: l.item })),
       });
     }
     if (!cores.length) continue;
@@ -103,23 +113,36 @@ export function computeOverlayBuilds(
       c.order.forEach((id) => ids.add(id));
       c.boots.forEach((b) => ids.add(b.item));
       c.starters.forEach((s) => s.items.forEach((id) => ids.add(id)));
+      c.later.forEach((l) => ids.add(l.item));
     }
   }
   for (const list of Object.values(fits)) list.forEach((f) => ids.add(f.item));
   const perLocale = OVERLAY_LOCALES.map((locale) => resolveBuildItems([...ids], itemsFile, locale));
+  const catalog = [...itemsFile.items, ...itemsFile.mayhemExclusive].filter((it) => it.id != null);
+  const byId = new Map(catalog.map((it) => [it.id, it]));
   const items: OverlayBuilds["items"] = {};
   for (const id of ids) {
     if (id === NO_BOOTS) {
-      items[id] = { names: Object.fromEntries(OVERLAY_LOCALES.map((l) => [l, labels[l].noBoots])) as Names, icon: null };
+      items[id] = {
+        names: Object.fromEntries(OVERLAY_LOCALES.map((l) => [l, labels[l].noBoots])) as Names,
+        icon: null,
+        cost: null,
+        ids: [],
+      };
       continue;
     }
     const en = perLocale[0][id];
     // An id the catalog does not hold is left out, as on the Plan tab; the
     // overlay shows the row without that item's name rather than a guess.
     if (!en) continue;
+    const row = byId.get(Number(id));
+    const name = row?.name.toLowerCase();
     items[id] = {
       names: Object.fromEntries(OVERLAY_LOCALES.map((l, i) => [l, perLocale[i][id]?.name ?? en.name])) as Names,
       icon: en.icon,
+      cost: typeof row?.cost === "number" ? row.cost : null,
+      // The base item and its Mayhem copies share a name; the game reports any of them.
+      ids: [...new Set(catalog.filter((it) => it.name.toLowerCase() === name).map((it) => it.id as number))].sort((a, b) => a - b),
     };
   }
   return { families, fits, items };

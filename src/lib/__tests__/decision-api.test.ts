@@ -145,14 +145,14 @@ describe("handleEvaluate", () => {
 });
 
 describe("handleChampionMatrix", () => {
-  test("returns four rounds, each with three rarity cells", async () => {
+  test("returns six rounds (four level rounds, two K/DA extras), each with three rarity cells", async () => {
     const response = await handleChampionMatrix(
       post({ championSlug: "brand", mode: "competitive" }),
       decisionDeps({ requireEntitlement: () => memberGate("matrix-user") }),
     );
     expect(response.status).toBe(200);
     const matrix = await response.json();
-    expect(matrix.rounds).toHaveLength(4);
+    expect(matrix.rounds.map((round: { round: number }) => round.round)).toEqual([1, 2, 3, 4, 5, 6]);
     for (const round of matrix.rounds) {
       expect(round.rarities.map((cell: { rarity: string }) => cell.rarity)).toEqual([
         "silver",

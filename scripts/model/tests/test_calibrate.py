@@ -78,6 +78,21 @@ class CalibrateTests(unittest.TestCase):
             {key: value for key, value in baseline.items() if key != "roundValue"},
         )
 
+    def test_extra_k_da_rounds_leave_the_level_timed_round_effects_alone(self):
+        # Rounds 5 and 6 (photocard rewards) have no fixed level, so they say
+        # nothing about round timing; a choice there must not crash calibration.
+        changed = copy.deepcopy(self.training)
+        template = changed["contributor_round_choices"][0]
+        for round_number in (5, 6):
+            changed["contributor_round_choices"].append(
+                {**template, "round": round_number}
+            )
+
+        self.assertEqual(
+            self.candidate(changed)["roundValue"],
+            self.candidate()["roundValue"],
+        )
+
     def test_refuses_to_calibrate_without_participant_outcomes(self):
         empty = copy.deepcopy(self.training)
         empty["participants"] = []

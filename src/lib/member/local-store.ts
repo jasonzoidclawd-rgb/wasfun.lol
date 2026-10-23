@@ -33,7 +33,7 @@ const listeners = new Set<() => void>();
 
 function isScreen(x: unknown): boolean {
   const s = x as ThisGame["screens"][number];
-  return !!s && typeof s === "object" && typeof s.level === "number" && typeof s.taken === "string" && Array.isArray(s.offered);
+  return !!s && typeof s === "object" && (typeof s.level === "number" || s.level === null) && typeof s.taken === "string" && Array.isArray(s.offered);
 }
 
 function isGame(x: unknown): x is ThisGame {
