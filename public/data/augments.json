@@ -1,6 +1,6 @@
 {
   "patch": "26.20",
-  "scraped_at": "2026-10-22T14:47:22.120941+00:00",
+  "scraped_at": "2026-10-23T00:17:31.333383+00:00",
   "schemaVersion": "augment-truth-step5",
   "sources": {
     "definition": "data/internal/augment-base-catalog.json",
@@ -9047,7 +9047,7 @@
       "name_vi": "Quyết Tâm Bất Diệt",
       "name_tr": "Cehennem Gazabı",
       "name_pl": "Piekielna determinacja",
-      "wikiDescription": "Generate a stack of Revivemaxxing for each enemy champion you hit with basic attacks or abilities, lasting for 6 seconds, refreshing on subsequent hits, and stacking up to 10 times. At maximum stacks, you become Hellbent. Hellbent: Upon taking lethal damage, you enter resurrection for 4 seconds, during which you are invulnerable, untargetable, and unable to act. Afterwards, you revive with 35% – 75% (based on level) of your maximum health (90 second cooldown). Additionally, you become empowered for the next 15 seconds, granting you 15 – 120 (based on level) bonus Attack Damage or 25 – 200 (based on level) Ability Power (Adaptive), 20% – 40% (based on level) bonus movement speed while facing toward nearby enemy champions, and 15% – 30% (based on level) omnivamp for the duration.",
+      "wikiDescription": "Generate a stack of Revivemaxxing for each enemy champion you hit with basic attacks on-hit or abilities, lasting for 6 seconds, refreshing on subsequent hits, and stacking up to 10 times. At maximum stacks, you become Hellbent. Hellbent: Upon taking lethal damage, you enter resurrection for 4 seconds, during which you are invulnerable, untargetable, and unable to act. Afterwards, you revive with 35% – 75% (based on level) of your maximum health (90 second cooldown). Additionally, you become empowered for the next 15 seconds, granting you 15 – 120 (based on level) bonus Attack Damage or 25 – 200 (based on level) Ability Power (Adaptive), 20% – 40% (based on level) bonus movement speed while facing toward nearby enemy champions, and 15% – 30% (based on level) omnivamp for the duration.",
       "wikiRarity": "prismatic",
       "description_zh_TW": "透過普攻或技能傷害敵方英雄會賦予層數。滿層後，死亡時會重生並獲得強化。",
       "description_zh_CN": "用攻击或技能伤害敌方英雄时会提供层数。在满层时，你会在阵亡时进行复活强化。",
@@ -12671,7 +12671,7 @@
       "name_vi": "Găng Bảo Thạch",
       "name_tr": "Mücevherli Eldiven",
       "name_pl": "Brylantowa Rękawica",
-      "wikiDescription": "Your abilities can now critically strike for (145% + bonus critical damage) damage. Additionally, gain 25% (+ 4.5% per 100 AP) critical strike chance. If both Jeweled Gauntlet and Vulnerability are equipped, only rolls the critical strike chance of the augment that has the higher critical damage (or either if equal). The interaction between Jeweled Gauntlet and Vulnerability may behave incorrectly with persistent area damage effects.(bug)",
+      "wikiDescription": "Your abilities can now critically strike for (145% + bonus critical strike damage) damage. Additionally, gain 25% (+ 4.5% per 100 AP) critical strike chance. If both Jeweled Gauntlet and Vulnerability are equipped, only rolls the critical strike chance of the augment that has the higher critical damage (or either if equal). The interaction between Jeweled Gauntlet and Vulnerability may behave incorrectly with persistent area damage effects.(bug)",
       "wikiRarity": "prismatic",
       "description_zh_TW": "技能可以暴擊。 增加 @CritGranted@暴擊率。",
       "description_zh_CN": "你的技能可以造成暴击。 获得@CritGranted@%暴击几率。",
@@ -14711,7 +14711,7 @@
       "name_vi": "Yếu Điểm",
       "name_tr": "Zafiyet",
       "name_pl": "Wrażliwość",
-      "wikiDescription": "Damage dealt by items and damage over time effects can now critically strike for (145% + bonus critical damage) damage (5 second cooldown per cast instance). Additionally, gain 25% critical strike chance. If both Jeweled Gauntlet and Vulnerability are equipped, only rolls the critical strike chance of the augment that has the higher critical damage (or either if equal). The interaction between Jeweled Gauntlet and Vulnerability may behave incorrectly with persistent area damage effects.(bug)",
+      "wikiDescription": "Damage dealt by items and damage over time effects can now critically strike for (145% + bonus critical strike damage) damage (5 second cooldown per cast instance). Additionally, gain 25% critical strike chance. If both Jeweled Gauntlet and Vulnerability are equipped, only rolls the critical strike chance of the augment that has the higher critical damage (or either if equal). The interaction between Jeweled Gauntlet and Vulnerability may behave incorrectly with persistent area damage effects.(bug)",
       "wikiRarity": "gold",
       "description_zh_TW": "道具與持續傷害效果可以暴擊。 增加 @CritChance*100@%暴擊率。",
       "description_zh_CN": "你的装备效果和持续伤害效果可以暴击。 获得 @CritChance*100@%暴击几率。",
@@ -16362,7 +16362,9 @@
       "name_ru": "Мистическая аксиома",
       "name_vi": "Chân Lý Huyền Thuật",
       "name_tr": "Sihirli Aksiyom",
-      "name_pl": "Aksjomat Arkanów"
+      "name_pl": "Aksjomat Arkanów",
+      "wikiDescription": "Scoring a takedown against an enemy champion within 3 seconds of damaging them refunds 15% – 30% (based on level) of your ultimate ability's total cooldown.",
+      "wikiRarity": "gold"
     },
     {
       "augmentId": "ArmoredImpact",
@@ -16774,7 +16776,9 @@
       "name_ru": "Чарующие бабочки",
       "name_vi": "Bướm Phù Phép",
       "name_tr": "Büyüleyici Kelebekler",
-      "name_pl": "Czarujące Motyle"
+      "name_pl": "Czarujące Motyle",
+      "wikiDescription": "Healing or shielding an allied champion causes a Butterfly to gather around you, up to 7. After collecting 7 Butterflies, your next instance of damage against an enemy champion fires all of your Butterflies at them, with the first one dealing 50 – 100 (based on level) (+ 10% AP) (+ 1% bonus health) (+ 3 per 1% heal and shield power) magic damage and all subsequent Butterflies dealing「 75% damage, 」「 37.5 – 75 (based on level) (+ 7.5% AP) (+ 0.75% bonus health) (+ 2.25 per 1% heal and shield power) magic damage, 」for a total damage of 275 – 550 (based on level) (+ 55% AP) (+ 5.5% bonus health) (+ 16.5 per 1% heal and shield power). The Butteflies will orbit in a 150 radius around you.",
+      "wikiRarity": "gold"
     },
     {
       "augmentId": "FlowOfSpirit",
@@ -16864,7 +16868,9 @@
       "name_ru": "Фрутикус",
       "name_vi": "Hóa Trái Cây",
       "name_tr": "Meyveleştir",
-      "name_pl": "Owocowo"
+      "name_pl": "Owocowo",
+      "wikiDescription": "Enemy champions that you score a takedown against drop 3 / 4 / 5 / 6 (based on level) Honeyfruit at the location of their death for 10 seconds. You and allied champions can step over a Honeyfruit to consume it, healing for 6% of maximum health and restoring 6% of maximum mana as well as 10 energy and Fury (if applicable).",
+      "wikiRarity": "silver"
     },
     {
       "augmentId": "GetJinxed",
@@ -17000,7 +17006,9 @@
       "name_ru": "Групповые обнимашки",
       "name_vi": "Ôm Tập Thể",
       "name_tr": "Grup Kucaklaşması",
-      "name_pl": "Grupowy Przytulas"
+      "name_pl": "Grupowy Przytulas",
+      "wikiDescription": "Upgrades one of your champion's abilities that is unit-targeted, can target allied champions, and has a heal or shield effect, empowering the ability's cast to also target two of the closest allied champions within 500 units of the primary target.",
+      "wikiRarity": "prismatic"
     },
     {
       "augmentId": "HandsOffTheTalent",
@@ -17090,7 +17098,9 @@
       "name_ru": "Тяжел венец",
       "name_vi": "Heavy Is The Crown",
       "name_tr": "Bu Taç Ağır",
-      "name_pl": "Korona Zawsze Będzie Ciążyć"
+      "name_pl": "Korona Zawsze Będzie Ciążyć",
+      "wikiDescription": "Your total movement speed is now reduced by 5% after 1.5 seconds of entering combat. In return, you gain 10 bonus attack damage and 25 ability power, and your bonus attack damage, ability power, and total attack speed are increased by 10%. The movement speed reduction is removed after 7 seconds of being out of combat. Scoring a takedown against an enemy champion generates a stack of Burden. For each stack, the bonus attack damage, ability power, and total attack speed are increased by 5%, and the total movement speed reduction is increased by 2.5%. The movement speed reduction is capped at 50%. Lose 50% of stacks on death.",
+      "wikiRarity": "gold"
     },
     {
       "augmentId": "JeweledBracelet",
@@ -17134,7 +17144,9 @@
       "name_ru": "Драгоценный браслет",
       "name_vi": "Vòng Bảo Thạch",
       "name_tr": "Mücevherli Bileklik",
-      "name_pl": "Brylantowa Bransoleta"
+      "name_pl": "Brylantowa Bransoleta",
+      "wikiDescription": "Upgrades one of your champion's abilities, empowering its damage to be able to critically strike for (145% + bonus critical strike damage) damage. Additionally, gain 25% critical strike chance.",
+      "wikiRarity": "gold"
     },
     {
       "augmentId": "LichBrain",
@@ -17224,7 +17236,9 @@
       "name_ru": "Одинокий воин",
       "name_vi": "Chiến Binh Độc Hành",
       "name_tr": "Yalnız Savaşçı",
-      "name_pl": "Samotny Wojownik"
+      "name_pl": "Samotny Wojownik",
+      "wikiDescription": "For each enemy champion within 600 units of you, gain 15% bonus attack speed and 10 bonus armor and bonus magic resistance.",
+      "wikiRarity": "silver"
     },
     {
       "augmentId": "MoshMonster",
@@ -17452,7 +17466,9 @@
       "name_ru": "Вытягивание магии",
       "name_vi": "Ma Pháp Nhựa Cây",
       "name_tr": "Öz Büyüsü",
-      "name_pl": "Wyssanie Magii"
+      "name_pl": "Wyssanie Magii",
+      "wikiDescription": "Your next basic attack on-hit is empowered to deal 80 – 300 (based on level) (+ 5% bonus health) bonus physical damage and heal you for 50 – 250 (based on level) (+ 8% maximum health) (20 second cooldown). Casting an ability reduces the cooldown of this effect by 3 seconds.",
+      "wikiRarity": "gold"
     },
     {
       "augmentId": "Sound_Barrier",
@@ -17542,7 +17558,9 @@
       "name_ru": "Все еще здесь",
       "name_vi": "Vẫn Ở Đây",
       "name_tr": "Hâlâ Buradayım",
-      "name_pl": "Wciąż Tutaj"
+      "name_pl": "Wciąż Tutaj",
+      "wikiDescription": "Gain 0% – 200% (based on your missing health) bonus attack speed and 0% – 35% (based on your missing health) life steal.",
+      "wikiRarity": "gold"
     },
     {
       "augmentId": "TakeemDownDownDown",
@@ -17586,7 +17604,9 @@
       "name_ru": "Одолеть всех",
       "name_vi": "Take'em Down Down Down",
       "name_tr": "İndir İndir İndir Onları",
-      "name_pl": "Miażdż, Miażdż, Miażdż Ich"
+      "name_pl": "Miażdż, Miażdż, Miażdż Ich",
+      "wikiDescription": "Basic attacks on-hit and ability hits against enemy champions apply a stack for 5 seconds, refreshing on subsequent applications and stacking up to 5 times, and deal ( 5 – 30 / 2.5 – 15) (based on level) (+ ( 35% / 17.5%) bonus AD) (+ ( 15% / 7.5%) AP) bonus magic damage plus ( 1 – 6 / 0.5 – 3) (based on level) (+ ( 7% / 3.5%) bonus AD) (+ ( 3% / 1.5%) AP) additional magic damage per stack on the target. The fifth stack against a target consumes them all to deal additional magic damage equal to ( 15% / 7.5%) (+ ( 5% / 2.5%) total bonus attack speed) (+ ( 1.5% / 0.75%) per 10 ability haste) of the target's missing health and heal you for ( 67% / 33.5%) of the post-mitigation damage dealt.",
+      "wikiRarity": "gold"
     },
     {
       "augmentId": "TheBoomAndTheBass",
@@ -17860,7 +17880,9 @@
       "name_ru": "Улучшенный Штормовой прилив",
       "name_vi": "Nâng Cấp Quyền Trượng Bão Tố",
       "name_tr": "Geliştirme: Yıldırım Asası",
-      "name_pl": "Ulepsz Przepływ Burzy"
+      "name_pl": "Ulepsz Przepływ Burzy",
+      "wikiDescription": "Upgrades Stormsurge, empowering Squall to strike the area around the target with lightning (350 radius) after its delay, dealing magic damage equal to 10% (+ 2% per 100 AP) of the target's maximum health to enemies hit. Enemy champions hit by the blast are also inflicted with Squall, causing them to also be struck with the same lightning after the delay and apply Squall to other enemy champions hit by their blast that were not already afflicted. Additionally, gain 500. Squall's electric field from the target dying before the lightning strike also applies this augment's effects.",
+      "wikiRarity": "gold"
     },
     {
       "augmentId": "WeaponOfDestiny",
@@ -17905,7 +17927,7 @@
       "name_vi": "Vũ Khí Định Mệnh",
       "name_tr": "Kaderin Silahı",
       "name_pl": "Broń Przeznaczenia",
-      "wikiDescription": "Upon acquiring this augment, the first eligible Legendary item in your inventory is granted the Weapon of Destiny passive effect. Weapon of Destiny: Scoring a takedown against an enemy champion within 3 seconds of damaging them permanently increases the gold value of all upgradeable stats on this item by exactly 200, shared equally among them. This item can no longer be sold. Weapon of Destiny prioritizes upgrading the first Legendary item eligible for a upgrade based on its position in the inventory, detecting each slot until an eligible item is found. Statistics' gold value and eligible stats to be increased for the item: 40 per 1 point of ability haste. 50 per 1 point of ability power. 30 per 1 point of attack damage. 40 per 1% of attack speed. 50 per 1 point of armor. 50 per 1 point of magic resistance. 25 per 1% of critical strike chance. 6 per 1% of critical strike damage. 35 per 1 point of lethality. 25 per 1 point of flat magic penetration. 25 per 1% of percentage armor penetration. 15 per 1% of percentage magic penetration. 25 per 1% of life steal. 25 per 1% of omnivamp. 15 per 1% of percentage movement speed. 1 point of health has a variable gold value, based on the number of upgradeable stats that exist on the item: If health is the item's only upgradeable stat, it receives +375 health and health is valued at 2.6 per point. If the item has health and only one other upgradeable stat, it receives +185 health and health is valued at 2.702 per point. If the item has health and two other upgradeable stats, it receives +125 health and health is valued at 2.6 per point. If the item has health and three other upgradeable stats, it receives +90 health and health is valued at 2.7 per point. 1 point of mana has a variable gold value, based on the number of upgradeable stats that exist on the item: If mana is the item's only upgradeable stat, it receives +200 mana and mana is valued at 1 per point. If the item has mana and only one other upgradeable stat, it receives +100 mana and mana is valued at 2 per point. If the item has mana and two other upgradeable stats, it receives +67 mana and mana is valued at 3 per point. If the item has mana and three other upgradeable stats, it receives +50 mana and mana is valued at 4 per point. The stat increases are rounded down (any decimal values are lost).",
+      "wikiDescription": "Upon acquiring this augment, the first eligible Legendary item in your inventory is granted the Weapon of Destiny passive effect. Weapon of Destiny: Scoring a takedown against an enemy champion within 3 seconds of damaging them permanently increases the gold value of all upgradeable stats on this item by exactly 200, shared equally among them. This item can no longer be sold. Weapon of Destiny scans each item slot in your inventory (from slots 1-6) for an eligible Legendary item, granting the passive effect to the first eligible item that is found. Statistics' gold value and eligible stats to be increased for the item: 40 per 1 point of ability haste. 50 per 1 point of ability power. 30 per 1 point of attack damage. 40 per 1% of attack speed. 50 per 1 point of armor. 50 per 1 point of magic resistance. 25 per 1% of critical strike chance. 6 per 1% of critical strike damage. 35 per 1 point of lethality. 25 per 1 point of flat magic penetration. 25 per 1% of percentage armor penetration. 15 per 1% of percentage magic penetration. 25 per 1% of life steal. 25 per 1% of omnivamp. 15 per 1% of percentage movement speed. 1 point of health has a variable gold value, based on the number of upgradeable stats that exist on the item: If health is the item's only upgradeable stat, it receives +375 health and health is valued at 2.6 per point. If the item has health and only one other upgradeable stat, it receives +185 health and health is valued at 2.702 per point. If the item has health and two other upgradeable stats, it receives +125 health and health is valued at 2.6 per point. If the item has health and three other upgradeable stats, it receives +90 health and health is valued at 2.7 per point. 1 point of mana has a variable gold value, based on the number of upgradeable stats that exist on the item: If mana is the item's only upgradeable stat, it receives +200 mana and mana is valued at 1 per point. If the item has mana and only one other upgradeable stat, it receives +100 mana and mana is valued at 2 per point. If the item has mana and two other upgradeable stats, it receives +67 mana and mana is valued at 3 per point. If the item has mana and three other upgradeable stats, it receives +50 mana and mana is valued at 4 per point. The stat increases are rounded down (any decimal values are lost).",
       "wikiRarity": "gold"
     }
   ]

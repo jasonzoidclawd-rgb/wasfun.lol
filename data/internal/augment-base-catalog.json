@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "identity_key": "CDragon augmentNameId",
-  "generated_at": "2026-10-22T14:47:22.120941+00:00",
+  "generated_at": "2026-10-23T00:17:31.333383+00:00",
   "source": "https://raw.communitydragon.org/latest",
   "sources": {
     "roster": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/cherry-augments.json",
@@ -73,8 +73,8 @@
     "kiwiUnmatchedTokens": 15,
     "kiwiAmbiguousTokens": 0,
     "kiwiAliasedTokens": 9,
-    "wikiCorroboratedRows": 45,
-    "manifestListedRows": 12
+    "wikiCorroboratedRows": 56,
+    "manifestListedRows": 1
   },
   "reports": {
     "kiwiDefinitions": {
@@ -1380,6 +1380,11 @@
           "wikiName": "Adaptive Ward"
         },
         {
+          "augmentNameId": "ArcaneAxiom",
+          "rosterId": 3118,
+          "wikiName": "Arcane Axiom"
+        },
+        {
           "augmentNameId": "ArmoredImpact",
           "rosterId": 3049,
           "wikiName": "Armored Impact"
@@ -1430,6 +1435,11 @@
           "wikiName": "Double Time"
         },
         {
+          "augmentNameId": "EnchantingButterflies",
+          "rosterId": 3163,
+          "wikiName": "Enchanting Butterflies"
+        },
+        {
           "augmentNameId": "ForgedByTheMaster",
           "rosterId": 2127,
           "wikiName": "Forged By The Master"
@@ -1438,6 +1448,11 @@
           "augmentNameId": "ARAM_BangBang",
           "rosterId": 2103,
           "wikiName": "From Downtown"
+        },
+        {
+          "augmentNameId": "Fruitify",
+          "rosterId": 3121,
+          "wikiName": "Fruitify"
         },
         {
           "augmentNameId": "GetJinxed",
@@ -1450,9 +1465,19 @@
           "wikiName": "Gift of the Drowned"
         },
         {
+          "augmentNameId": "GroupHug",
+          "rosterId": 3149,
+          "wikiName": "Group Hug"
+        },
+        {
           "augmentNameId": "HandsOffTheTalent",
           "rosterId": 3052,
           "wikiName": "Hands off the Talent"
+        },
+        {
+          "augmentNameId": "HeavyIsTheCrown",
+          "rosterId": 3132,
+          "wikiName": "Heavy Is The Crown"
         },
         {
           "augmentNameId": "ItsGoTime",
@@ -1460,9 +1485,19 @@
           "wikiName": "It's Go Time"
         },
         {
+          "augmentNameId": "JeweledBracelet",
+          "rosterId": 3123,
+          "wikiName": "Jeweled Bracelet"
+        },
+        {
           "augmentNameId": "LichBrain",
           "rosterId": 3094,
           "wikiName": "Lich Brain"
+        },
+        {
+          "augmentNameId": "LonelyWarrior",
+          "rosterId": 3134,
+          "wikiName": "Lonely Warrior"
         },
         {
           "augmentNameId": "MoshMonster",
@@ -1520,6 +1555,11 @@
           "wikiName": "Salvation"
         },
         {
+          "augmentNameId": "SapMagic",
+          "rosterId": 3129,
+          "wikiName": "Sap Magic"
+        },
+        {
           "augmentNameId": "ARAM_SustainingStrike",
           "rosterId": 2073,
           "wikiName": "Siphon"
@@ -1533,6 +1573,16 @@
           "augmentNameId": "SquishySlappyGrab",
           "rosterId": 2115,
           "wikiName": "Squishy Slappy Grab"
+        },
+        {
+          "augmentNameId": "StillHere",
+          "rosterId": 3131,
+          "wikiName": "Still Here"
+        },
+        {
+          "augmentNameId": "TakeemDownDownDown",
+          "rosterId": 3116,
+          "wikiName": "Take'em Down Down Down"
         },
         {
           "augmentNameId": "Terraind",
@@ -1585,6 +1635,11 @@
           "wikiName": "Upgrade Ravenous Hydra"
         },
         {
+          "augmentNameId": "Upgrade_Stormsurge",
+          "rosterId": 3150,
+          "wikiName": "Upgrade Stormsurge"
+        },
+        {
           "augmentNameId": "Upgrade_SunderedSky",
           "rosterId": 2143,
           "wikiName": "Upgrade Sundered Sky"
@@ -1609,7 +1664,20 @@
           "cdragonRarity": "silver"
         }
       ],
-      "noRegistryRow": []
+      "noRegistryRow": [
+        {
+          "wikiName": "An icon for the ARAM: Mayhem augment Pentakill: DOOM Pentakill: DOOM"
+        },
+        {
+          "wikiName": "An icon for the ARAM: Mayhem augment Pentakill: HEAVY Pentakill: HEAVY"
+        },
+        {
+          "wikiName": "An icon for the ARAM: Mayhem augment Pentakill: POWER Pentakill: POWER"
+        },
+        {
+          "wikiName": "An icon for the ARAM: Mayhem augment Pentakill: THRASH Pentakill: THRASH"
+        }
+      ]
     },
     "releaseManifest": {
       "admitted": [
@@ -1617,61 +1685,6 @@
           "augmentNameId": "FlowOfSpirit",
           "rosterId": 3085,
           "listedName": "Flow of Spirit"
-        },
-        {
-          "augmentNameId": "TakeemDownDownDown",
-          "rosterId": 3116,
-          "listedName": "Take'em Down Down Down"
-        },
-        {
-          "augmentNameId": "ArcaneAxiom",
-          "rosterId": 3118,
-          "listedName": "Arcane Axiom"
-        },
-        {
-          "augmentNameId": "Fruitify",
-          "rosterId": 3121,
-          "listedName": "Fruitify"
-        },
-        {
-          "augmentNameId": "JeweledBracelet",
-          "rosterId": 3123,
-          "listedName": "Jeweled Bracelet"
-        },
-        {
-          "augmentNameId": "SapMagic",
-          "rosterId": 3129,
-          "listedName": "Sap Magic"
-        },
-        {
-          "augmentNameId": "StillHere",
-          "rosterId": 3131,
-          "listedName": "Still Here"
-        },
-        {
-          "augmentNameId": "HeavyIsTheCrown",
-          "rosterId": 3132,
-          "listedName": "Heavy Is The Crown"
-        },
-        {
-          "augmentNameId": "LonelyWarrior",
-          "rosterId": 3134,
-          "listedName": "Lonely Warrior"
-        },
-        {
-          "augmentNameId": "GroupHug",
-          "rosterId": 3149,
-          "listedName": "Group Hug"
-        },
-        {
-          "augmentNameId": "Upgrade_Stormsurge",
-          "rosterId": 3150,
-          "listedName": "Upgrade Stormsurge"
-        },
-        {
-          "augmentNameId": "EnchantingButterflies",
-          "rosterId": 3163,
-          "listedName": "Enchanting Butterflies"
         }
       ],
       "alreadyAdmitted": [
@@ -1697,7 +1710,18 @@
         "WeaponOfDestiny",
         "BEES",
         "CrimsonCobalt",
-        "LichBrain"
+        "LichBrain",
+        "TakeemDownDownDown",
+        "ArcaneAxiom",
+        "Fruitify",
+        "JeweledBracelet",
+        "SapMagic",
+        "StillHere",
+        "HeavyIsTheCrown",
+        "LonelyWarrior",
+        "GroupHug",
+        "Upgrade_Stormsurge",
+        "EnchantingButterflies"
       ],
       "noRegistryRow": [],
       "ambiguous": [],
@@ -41363,9 +41387,8 @@
           "kinds": []
         },
         "membership": {
-          "source": "release_manifest",
-          "patch": "26.21",
-          "listedName": "Arcane Axiom"
+          "source": "lol_wiki",
+          "wikiName": "Arcane Axiom"
         }
       },
       "name": "Arcane Axiom",
@@ -41536,7 +41559,7 @@
         },
         "dataValues": "",
         "calculations": "",
-        "membership": "release_manifest:augment-release-manifest.json"
+        "membership": "lol_wiki:ARAM:_Mayhem/Augments"
       }
     },
     {
@@ -47602,9 +47625,8 @@
           "kinds": []
         },
         "membership": {
-          "source": "release_manifest",
-          "patch": "26.21",
-          "listedName": "Enchanting Butterflies"
+          "source": "lol_wiki",
+          "wikiName": "Enchanting Butterflies"
         }
       },
       "name": "Enchanting Butterflies",
@@ -47775,7 +47797,7 @@
         },
         "dataValues": "",
         "calculations": "",
-        "membership": "release_manifest:augment-release-manifest.json"
+        "membership": "lol_wiki:ARAM:_Mayhem/Augments"
       }
     },
     {
@@ -49362,9 +49384,8 @@
           "kinds": []
         },
         "membership": {
-          "source": "release_manifest",
-          "patch": "26.21",
-          "listedName": "Fruitify"
+          "source": "lol_wiki",
+          "wikiName": "Fruitify"
         }
       },
       "name": "Fruitify",
@@ -49535,7 +49556,7 @@
         },
         "dataValues": "",
         "calculations": "",
-        "membership": "release_manifest:augment-release-manifest.json"
+        "membership": "lol_wiki:ARAM:_Mayhem/Augments"
       }
     },
     {
@@ -51315,9 +51336,8 @@
           "kinds": []
         },
         "membership": {
-          "source": "release_manifest",
-          "patch": "26.21",
-          "listedName": "Group Hug"
+          "source": "lol_wiki",
+          "wikiName": "Group Hug"
         }
       },
       "name": "Group Hug",
@@ -51488,7 +51508,7 @@
         },
         "dataValues": "",
         "calculations": "",
-        "membership": "release_manifest:augment-release-manifest.json"
+        "membership": "lol_wiki:ARAM:_Mayhem/Augments"
       }
     },
     {
@@ -52484,9 +52504,8 @@
           "kinds": []
         },
         "membership": {
-          "source": "release_manifest",
-          "patch": "26.21",
-          "listedName": "Heavy Is The Crown"
+          "source": "lol_wiki",
+          "wikiName": "Heavy Is The Crown"
         }
       },
       "name": "Heavy Is The Crown",
@@ -52657,7 +52676,7 @@
         },
         "dataValues": "",
         "calculations": "",
-        "membership": "release_manifest:augment-release-manifest.json"
+        "membership": "lol_wiki:ARAM:_Mayhem/Augments"
       }
     },
     {
@@ -53261,9 +53280,8 @@
           "kinds": []
         },
         "membership": {
-          "source": "release_manifest",
-          "patch": "26.21",
-          "listedName": "Jeweled Bracelet"
+          "source": "lol_wiki",
+          "wikiName": "Jeweled Bracelet"
         }
       },
       "name": "Jeweled Bracelet",
@@ -53434,7 +53452,7 @@
         },
         "dataValues": "",
         "calculations": "",
-        "membership": "release_manifest:augment-release-manifest.json"
+        "membership": "lol_wiki:ARAM:_Mayhem/Augments"
       }
     },
     {
@@ -54626,9 +54644,8 @@
           "kinds": []
         },
         "membership": {
-          "source": "release_manifest",
-          "patch": "26.21",
-          "listedName": "Lonely Warrior"
+          "source": "lol_wiki",
+          "wikiName": "Lonely Warrior"
         }
       },
       "name": "Lonely Warrior",
@@ -54799,7 +54816,7 @@
         },
         "dataValues": "",
         "calculations": "",
-        "membership": "release_manifest:augment-release-manifest.json"
+        "membership": "lol_wiki:ARAM:_Mayhem/Augments"
       }
     },
     {
@@ -59305,9 +59322,8 @@
           "kinds": []
         },
         "membership": {
-          "source": "release_manifest",
-          "patch": "26.21",
-          "listedName": "Sap Magic"
+          "source": "lol_wiki",
+          "wikiName": "Sap Magic"
         }
       },
       "name": "Sap Magic",
@@ -59478,7 +59494,7 @@
         },
         "dataValues": "",
         "calculations": "",
-        "membership": "release_manifest:augment-release-manifest.json"
+        "membership": "lol_wiki:ARAM:_Mayhem/Augments"
       }
     },
     {
@@ -62236,9 +62252,8 @@
           "kinds": []
         },
         "membership": {
-          "source": "release_manifest",
-          "patch": "26.21",
-          "listedName": "Still Here"
+          "source": "lol_wiki",
+          "wikiName": "Still Here"
         }
       },
       "name": "Still Here",
@@ -62409,7 +62424,7 @@
         },
         "dataValues": "",
         "calculations": "",
-        "membership": "release_manifest:augment-release-manifest.json"
+        "membership": "lol_wiki:ARAM:_Mayhem/Augments"
       }
     },
     {
@@ -62817,9 +62832,8 @@
           "kinds": []
         },
         "membership": {
-          "source": "release_manifest",
-          "patch": "26.21",
-          "listedName": "Take'em Down Down Down"
+          "source": "lol_wiki",
+          "wikiName": "Take'em Down Down Down"
         }
       },
       "name": "Take'em Down Down Down",
@@ -62990,7 +63004,7 @@
         },
         "dataValues": "",
         "calculations": "",
-        "membership": "release_manifest:augment-release-manifest.json"
+        "membership": "lol_wiki:ARAM:_Mayhem/Augments"
       }
     },
     {
@@ -66113,9 +66127,8 @@
           "kinds": []
         },
         "membership": {
-          "source": "release_manifest",
-          "patch": "26.21",
-          "listedName": "Upgrade Stormsurge"
+          "source": "lol_wiki",
+          "wikiName": "Upgrade Stormsurge"
         }
       },
       "name": "Upgrade Stormsurge",
@@ -66286,7 +66299,7 @@
         },
         "dataValues": "",
         "calculations": "",
-        "membership": "release_manifest:augment-release-manifest.json"
+        "membership": "lol_wiki:ARAM:_Mayhem/Augments"
       }
     },
     {

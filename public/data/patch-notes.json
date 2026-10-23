@@ -5,7 +5,7 @@
   "sourceKind": "cdragon-structured-diff-v1",
   "status": "fresh",
   "sourceUrl": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-21-notes",
-  "scraped_at": "2026-10-22T15:01:41.469075Z",
+  "scraped_at": "2026-10-23T00:32:05.818737Z",
   "patches": [
     {
       "version": "26.21",
@@ -97,7 +97,7 @@
                 "pl-pl": "Brylantowa Rękawica"
               },
               "text": {
-                "en": "tooltip: Your Abilities can Critically Strike for i:scaleCrit% Crit Chance . Bonus Damage: → Your Abilities can Critically Strike for i:scaleCrit% Crit Chance . Damage Dealt to Champions:"
+                "en": "tooltip: Your Abilities can Critically Strike for total damage. Gain Crit Chance . Bonus Damage: → Your Abilities can Critically Strike for increased damage. Gain Crit Chance . Damage Dealt to Champions:"
               },
               "kind": "changed",
               "detectedAt": "2026-10-21T15:48:18.828108Z",
@@ -130,68 +130,13 @@
               "metrics": [
                 {
                   "label": "tooltip",
-                  "before": "Your Abilities can Critically Strike for i:scaleCrit% Crit Chance . Bonus Damage:",
-                  "after": "Your Abilities can Critically Strike for i:scaleCrit% Crit Chance . Damage Dealt to Champions:"
+                  "before": "Your Abilities can Critically Strike for total damage. Gain Crit Chance . Bonus Damage:",
+                  "after": "Your Abilities can Critically Strike for increased damage. Gain Crit Chance . Damage Dealt to Champions:"
                 }
               ],
               "labels": [
                 "tooltip"
               ],
-              "impact": {
-                "damageRelevant": false,
-                "modelSignals": [],
-                "engineRefs": []
-              }
-            },
-            {
-              "subject": {
-                "en": "Multishot",
-                "zh-tw": "多重射擊",
-                "zh-cn": "多重射击",
-                "ja-jp": "マルチショット",
-                "ko-kr": "다중 공격",
-                "es-mx": "Multidisparo",
-                "pt-br": "Disparos Múltiplos",
-                "de-de": "Mehrfachschuss",
-                "fr-fr": "Multiples coups",
-                "ru-ru": "Град снарядов",
-                "vi-vn": "Bắn Liên Hoàn",
-                "tr-tr": "Çoklu Atış",
-                "pl-pl": "Wielostrzał"
-              },
-              "text": {
-                "en": "Removed in the CommunityDragon snapshot."
-              },
-              "kind": "removed",
-              "detectedAt": "2026-10-21T15:48:18.828108Z",
-              "isHotfix": false,
-              "landedFromPbe": false,
-              "targets": [
-                {
-                  "type": "augment",
-                  "slug": "multishot",
-                  "name": "Multishot",
-                  "known": true,
-                  "names": {
-                    "zh-tw": "多重射擊",
-                    "zh-cn": "多重射击",
-                    "ja-jp": "マルチショット",
-                    "ko-kr": "다중 공격",
-                    "es-mx": "Multidisparo",
-                    "pt-br": "Disparos Múltiplos",
-                    "de-de": "Mehrfachschuss",
-                    "fr-fr": "Multiples coups",
-                    "ru-ru": "Град снарядов",
-                    "vi-vn": "Bắn Liên Hoàn",
-                    "tr-tr": "Çoklu Atış",
-                    "pl-pl": "Wielostrzał"
-                  },
-                  "href": "/augments/multishot"
-                }
-              ],
-              "relatedEntities": [],
-              "metrics": [],
-              "labels": [],
               "impact": {
                 "damageRelevant": false,
                 "modelSignals": [],
@@ -728,7 +673,7 @@
                 "pl-pl": "Bastionbreaker"
               },
               "text": {
-                "en": "description: 55 Attack Damage 22 Lethality 15 Ability Haste Shaped Charge (0s) Dealing Ability damage to a Champion or Epic Monster deals an additional true damage . Sabotage Taking down a champion within 3 seconds of damaging them grants Sabotage for 90 seconds. While you have Sabotage, your next Attack against an Epic Monster or Turret deals an additional true damage over 3 seconds. → 55 Attack Damage 18 Lethality 15 Ability Haste Shaped Charge (0s) Dealing Ability damage to a Champion or Epic Monster deals an additional true damage . Sabotage Taking down a champion within 3 seconds of damaging them grants Sabotage for 25000 seconds. While you have Sabotage, your next Attack against an Epic Monster or Turret deals an additional true damage over 3 seconds."
+                "en": "description: 55 Attack Damage 22 Lethality 15 Ability Haste Shaped Charge (0s) Dealing Ability damage to a Champion or Epic Monster deals an additional true damage . Sabotage Taking down a champion within 3 seconds of damaging them grants Sabotage for 90 seconds. While you have Sabotage, your next Attack against an Epic Monster or Turret deals an additional true damage over 3 seconds. → 55 Attack Damage 18 Lethality 15 Ability Haste Shaped Charge (0s) Dealing Ability damage to a Champion or Epic Monster deals an additional true damage . Sabotage Taking down a champion within 3 seconds of damaging them grants Sabotage for ∞ seconds. While you have Sabotage, your next Attack against an Epic Monster or Turret deals an additional true damage over 3 seconds."
               },
               "kind": "changed",
               "detectedAt": "2026-10-21T15:48:18.828108Z",
@@ -762,7 +707,70 @@
                 {
                   "label": "description",
                   "before": "55 Attack Damage 22 Lethality 15 Ability Haste Shaped Charge (0s) Dealing Ability damage to a Champion or Epic Monster deals an additional true damage . Sabotage Taking down a champion within 3 seconds of damaging them grants Sabotage for 90 seconds. While you have Sabotage, your next Attack against an Epic Monster or Turret deals an additional true damage over 3 seconds.",
-                  "after": "55 Attack Damage 18 Lethality 15 Ability Haste Shaped Charge (0s) Dealing Ability damage to a Champion or Epic Monster deals an additional true damage . Sabotage Taking down a champion within 3 seconds of damaging them grants Sabotage for 25000 seconds. While you have Sabotage, your next Attack against an Epic Monster or Turret deals an additional true damage over 3 seconds."
+                  "after": "55 Attack Damage 18 Lethality 15 Ability Haste Shaped Charge (0s) Dealing Ability damage to a Champion or Epic Monster deals an additional true damage . Sabotage Taking down a champion within 3 seconds of damaging them grants Sabotage for ∞ seconds. While you have Sabotage, your next Attack against an Epic Monster or Turret deals an additional true damage over 3 seconds."
+                }
+              ],
+              "labels": [
+                "description"
+              ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            },
+            {
+              "subject": {
+                "en": "Dawncore",
+                "zh-tw": "Dawncore",
+                "zh-cn": "Dawncore",
+                "ja-jp": "Dawncore",
+                "ko-kr": "Dawncore",
+                "es-mx": "Dawncore",
+                "pt-br": "Dawncore",
+                "de-de": "Dawncore",
+                "fr-fr": "Dawncore",
+                "ru-ru": "Dawncore",
+                "vi-vn": "Dawncore",
+                "tr-tr": "Dawncore",
+                "pl-pl": "Dawncore"
+              },
+              "text": {
+                "en": "description: 45 Ability Power 12% Heal and Shield Power 200% Base Mana Regen First Light Gain 3% Heal and Shield Power and 10 Ability Power per 100% Base Mana Regen . → 45 Ability Power 12% Heal and Shield Power 200% Base Mana Regen First Light Gain 3% Heal and Shield Power and 15 Ability Power per 100% Base Mana Regen ."
+              },
+              "kind": "changed",
+              "detectedAt": "2026-10-21T15:48:18.828108Z",
+              "isHotfix": false,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "item",
+                  "slug": "dawncore",
+                  "name": "Dawncore",
+                  "known": true,
+                  "names": {
+                    "zh-tw": "Dawncore",
+                    "zh-cn": "Dawncore",
+                    "ja-jp": "Dawncore",
+                    "ko-kr": "Dawncore",
+                    "es-mx": "Dawncore",
+                    "pt-br": "Dawncore",
+                    "de-de": "Dawncore",
+                    "fr-fr": "Dawncore",
+                    "ru-ru": "Dawncore",
+                    "vi-vn": "Dawncore",
+                    "tr-tr": "Dawncore",
+                    "pl-pl": "Dawncore"
+                  },
+                  "href": "/items/226621"
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [
+                {
+                  "label": "description",
+                  "before": "45 Ability Power 12% Heal and Shield Power 200% Base Mana Regen First Light Gain 3% Heal and Shield Power and 10 Ability Power per 100% Base Mana Regen .",
+                  "after": "45 Ability Power 12% Heal and Shield Power 200% Base Mana Regen First Light Gain 3% Heal and Shield Power and 15 Ability Power per 100% Base Mana Regen ."
                 }
               ],
               "labels": [
@@ -830,69 +838,6 @@
               ],
               "labels": [
                 "cost"
-              ],
-              "impact": {
-                "damageRelevant": false,
-                "modelSignals": [],
-                "engineRefs": []
-              }
-            },
-            {
-              "subject": {
-                "en": "Hubris",
-                "zh-tw": "Hubris",
-                "zh-cn": "Hubris",
-                "ja-jp": "Hubris",
-                "ko-kr": "Hubris",
-                "es-mx": "Hubris",
-                "pt-br": "Hubris",
-                "de-de": "Hubris",
-                "fr-fr": "Hubris",
-                "ru-ru": "Hubris",
-                "vi-vn": "Hubris",
-                "tr-tr": "Hubris",
-                "pl-pl": "Hubris"
-              },
-              "text": {
-                "en": "description: 50 Attack Damage 18 Lethality 10 Ability Haste Eminence When a champion that you have damaged with the last 3 seconds dies, gain 15 Attack Damage for the rest of the round , or until slain. Eminence's Attack Damage is permanently increased by 2 each time this triggers. → 50 Attack Damage 18 Lethality 10 Ability Haste Eminence When a champion that you have damaged with the last 3 seconds dies, gain Attack Damage for the rest of the round , or until slain. Eminence's Attack Damage is permanently increased by each time this triggers."
-              },
-              "kind": "changed",
-              "detectedAt": "2026-10-21T15:48:18.828108Z",
-              "isHotfix": false,
-              "landedFromPbe": false,
-              "targets": [
-                {
-                  "type": "item",
-                  "slug": "hubris",
-                  "name": "Hubris",
-                  "known": true,
-                  "names": {
-                    "zh-tw": "Hubris",
-                    "zh-cn": "Hubris",
-                    "ja-jp": "Hubris",
-                    "ko-kr": "Hubris",
-                    "es-mx": "Hubris",
-                    "pt-br": "Hubris",
-                    "de-de": "Hubris",
-                    "fr-fr": "Hubris",
-                    "ru-ru": "Hubris",
-                    "vi-vn": "Hubris",
-                    "tr-tr": "Hubris",
-                    "pl-pl": "Hubris"
-                  },
-                  "href": "/items/226697"
-                }
-              ],
-              "relatedEntities": [],
-              "metrics": [
-                {
-                  "label": "description",
-                  "before": "50 Attack Damage 18 Lethality 10 Ability Haste Eminence When a champion that you have damaged with the last 3 seconds dies, gain 15 Attack Damage for the rest of the round , or until slain. Eminence's Attack Damage is permanently increased by 2 each time this triggers.",
-                  "after": "50 Attack Damage 18 Lethality 10 Ability Haste Eminence When a champion that you have damaged with the last 3 seconds dies, gain Attack Damage for the rest of the round , or until slain. Eminence's Attack Damage is permanently increased by each time this triggers."
-                }
-              ],
-              "labels": [
-                "description"
               ],
               "impact": {
                 "damageRelevant": false,
@@ -1207,17 +1152,30 @@
               "gold": 19,
               "prismatic": 6
             }
+          },
+          "lead": {
+            "en": "Welcome to the latest ARAM Mayhem release - “Journey to Stardom”. The stars have certainly come out to play as each game of Mayhem will now feature a Headliner performance that applies a unique twist to the rules of each game.",
+            "zh-tw": "歡迎來到最新的「隨機單中：大混戰」版本：星途璀璨。眾星雲集，閃耀登場！",
+            "ja-jp": "最新のランダムミッド：メイヘム「スターダムへの道」へようこそ。メイヘムの各ゲームでは、ヘッドライナーによるパフォーマンスが披露され、試合のルールにユニークなひねりが加えられます。",
+            "ko-kr": "무작위 총력전 아수라장에 새로 출시된 '스타덤을 향한 여정'에 오신 것을 환영합니다. 스타들이 실력을 뽐내러 무대에 올랐습니다.",
+            "es-mx": "Les damos la bienvenida al último lanzamiento de ARAM: Caos: ''Camino al Estrellato''. No cabe duda de que las estrellas salieron a jugar, ya que cada partida de Caos ahora contará con la presentación de un Artista Principal que le dará un giro único a las reglas de cada partida.",
+            "pt-br": "Boas-vindas ao mais recente lançamento do ARAM: Desordem: \"Jornada ao Estrelato\"! As estrelas com certeza vieram para brilhar, pois cada partida de Desordem agora terá um Headliner que traz uma reviravolta única para as regras de cada partida.",
+            "de-de": "Willkommen zur neuesten Version von „ARAM: Chaos“ – „Der Weg zum Ruhm“. Die Stars sind definitiv in Spiellaune, denn jede Chaos-Partie bietet jetzt einen Headliner-Auftritt, der den Regeln jedes Matches eine einzigartige Wendung verleiht.",
+            "fr-fr": "Bienvenue dans la dernière sortie d’ARAM du chaos : « Voyage vers la célébrité ». Les têtes d'affiche sont de sortie !",
+            "ru-ru": "Встречайте новый выпуск \"ARAM: Хаос\" – \"Путь к славе\". И славы точно хватит на всех – в каждом матче \"Хаоса\" подвиги игроков будут воспевать хэдлайнеры, добавляющие в матч уникальные аспекты.",
+            "vi-vn": "Chào mừng bạn đến với phiên bản ARAM Hỗn Loạn mới nhất mang tên \"Hành Trình Đến Với Danh Vọng\". Các vì sao chắc chắn đã tề tựu để khuấy động cuộc chơi khi mỗi trận đấu Hỗn Loạn giờ đây sẽ có một màn trình diễn của Nghệ Sĩ Chính, mang đến những biến tấu quy tắc độc đáo cho từng ván đấu.",
+            "pl-pl": "Witajcie w najnowszej odsłonie ARAM-u: Chaos — „Drodze do Sławy”. Gwiazdy z pewnością zeszły na ziemię, by się bawić, bo każda gra Chaosu będzie teraz zawierać występ gwiazdy wieczoru, który w unikalny sposób zmieni zasady każdej gry."
           }
         }
       },
       "summary": {
-        "totalChanges": 16,
+        "totalChanges": 15,
         "byKind": {
-          "removed": 3,
+          "removed": 2,
           "changed": 13
         },
         "byEntityType": {
-          "augment": 4,
+          "augment": 3,
           "champion": 7,
           "item": 5
         },
@@ -1319,7 +1277,7 @@
                 "pl-pl": "Sonic Boom"
               },
               "text": {
-                "en": "name: Buffing, healing , or Shielding your ally deals true damage and Slows enemies surrounding them by % for 2 seconds ( seconds Cooldown). Damage Dealt: → Sonic Boom"
+                "en": "name: Buffing, healing , or Shielding your ally deals true damage and Slows enemies surrounding them by for 2 seconds ( seconds Cooldown). Damage Dealt: → Sonic Boom"
               },
               "kind": "changed",
               "detectedAt": "2026-10-10T17:24:12.329142Z",
@@ -1352,7 +1310,7 @@
               "metrics": [
                 {
                   "label": "name",
-                  "before": "Buffing, healing , or Shielding your ally deals true damage and Slows enemies surrounding them by % for 2 seconds ( seconds Cooldown). Damage Dealt:",
+                  "before": "Buffing, healing , or Shielding your ally deals true damage and Slows enemies surrounding them by for 2 seconds ( seconds Cooldown). Damage Dealt:",
                   "after": "Sonic Boom"
                 }
               ],
@@ -2931,7 +2889,7 @@
                 "pl-pl": "Runic Compass"
               },
               "text": {
-                "en": "description: 100 Health 50 Base Mana Regen 5 Gold Per 10 Seconds Support Quest Earn 0 gold from this item to transform it into Bounty of Worlds . Shared Riches (0s, max 0 charges) While near an ally champion, damage enemy champions or kill minions to gain gold. Active (3 charges) Places an Invisible Stealth Ward that grants vision. → 60 Health 75 Base Mana Regen 5 Gold Per 10 Seconds Support Quest Earn 0 gold from this item to transform it into Bounty of Worlds . Shared Riches (0s, max 0 charges) While near an ally champion, damage enemy champions or kill minions to gain gold. Active (3 charges) Places an Invisible Stealth Ward that grants vision."
+                "en": "description: 100 Health 50% Base Health Regen 50% Base Mana Regen 5 Gold Per 10 Seconds Support Quest Earn 0 gold from this item to transform it into Bounty of Worlds . Shared Riches (0s, max 0 charges) While near an ally champion, damage enemy champions or kill minions to gain gold. Active (3 charges) Places an Invisible Stealth Ward that grants vision. → 60 Health 75% Base Health Regen 50% Base Mana Regen 5 Gold Per 10 Seconds Support Quest Earn 0 gold from this item to transform it into Bounty of Worlds . Shared Riches (0s, max 0 charges) While near an ally champion, damage enemy champions or kill minions to gain gold. Active (3 charges) Places an Invisible Stealth Ward that grants vision."
               },
               "kind": "changed",
               "detectedAt": "2026-09-27T21:58:53.977746Z",
@@ -2963,8 +2921,8 @@
               "metrics": [
                 {
                   "label": "description",
-                  "before": "100 Health 50 Base Mana Regen 5 Gold Per 10 Seconds Support Quest Earn 0 gold from this item to transform it into Bounty of Worlds . Shared Riches (0s, max 0 charges) While near an ally champion, damage enemy champions or kill minions to gain gold. Active (3 charges) Places an Invisible Stealth Ward that grants vision.",
-                  "after": "60 Health 75 Base Mana Regen 5 Gold Per 10 Seconds Support Quest Earn 0 gold from this item to transform it into Bounty of Worlds . Shared Riches (0s, max 0 charges) While near an ally champion, damage enemy champions or kill minions to gain gold. Active (3 charges) Places an Invisible Stealth Ward that grants vision."
+                  "before": "100 Health 50% Base Health Regen 50% Base Mana Regen 5 Gold Per 10 Seconds Support Quest Earn 0 gold from this item to transform it into Bounty of Worlds . Shared Riches (0s, max 0 charges) While near an ally champion, damage enemy champions or kill minions to gain gold. Active (3 charges) Places an Invisible Stealth Ward that grants vision.",
+                  "after": "60 Health 75% Base Health Regen 50% Base Mana Regen 5 Gold Per 10 Seconds Support Quest Earn 0 gold from this item to transform it into Bounty of Worlds . Shared Riches (0s, max 0 charges) While near an ally champion, damage enemy champions or kill minions to gain gold. Active (3 charges) Places an Invisible Stealth Ward that grants vision."
                 }
               ],
               "labels": [

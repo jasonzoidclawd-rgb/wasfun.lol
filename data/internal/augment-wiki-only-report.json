@@ -4,9 +4,62 @@
   "source": "lol_wiki",
   "sourceUrl": "https://wiki.leagueoflegends.com/en-us/ARAM:_Mayhem/Augments",
   "counts": {
-    "wikiOnlyRows": 0
+    "wikiOnlyRows": 4
   },
-  "wikiOnly": [],
+  "wikiOnly": [
+    {
+      "sourceKey": "An icon for the ARAM: Mayhem augment Pentakill: DOOM Pentakill: DOOM",
+      "name": "An icon for the ARAM: Mayhem augment Pentakill: DOOM Pentakill: DOOM",
+      "status": "unmatched",
+      "tokens": [
+        {
+          "field": "sourceKey",
+          "value": "An icon for the ARAM: Mayhem augment Pentakill: DOOM Pentakill: DOOM",
+          "token": "aniconforthearammayhemaugmentpentakilldoompentakilldoom"
+        }
+      ],
+      "wikiRarity": "gold"
+    },
+    {
+      "sourceKey": "An icon for the ARAM: Mayhem augment Pentakill: HEAVY Pentakill: HEAVY",
+      "name": "An icon for the ARAM: Mayhem augment Pentakill: HEAVY Pentakill: HEAVY",
+      "status": "unmatched",
+      "tokens": [
+        {
+          "field": "sourceKey",
+          "value": "An icon for the ARAM: Mayhem augment Pentakill: HEAVY Pentakill: HEAVY",
+          "token": "aniconforthearammayhemaugmentpentakillheavypentakillheavy"
+        }
+      ],
+      "wikiRarity": "gold"
+    },
+    {
+      "sourceKey": "An icon for the ARAM: Mayhem augment Pentakill: POWER Pentakill: POWER",
+      "name": "An icon for the ARAM: Mayhem augment Pentakill: POWER Pentakill: POWER",
+      "status": "unmatched",
+      "tokens": [
+        {
+          "field": "sourceKey",
+          "value": "An icon for the ARAM: Mayhem augment Pentakill: POWER Pentakill: POWER",
+          "token": "aniconforthearammayhemaugmentpentakillpowerpentakillpower"
+        }
+      ],
+      "wikiRarity": "gold"
+    },
+    {
+      "sourceKey": "An icon for the ARAM: Mayhem augment Pentakill: THRASH Pentakill: THRASH",
+      "name": "An icon for the ARAM: Mayhem augment Pentakill: THRASH Pentakill: THRASH",
+      "status": "unmatched",
+      "tokens": [
+        {
+          "field": "sourceKey",
+          "value": "An icon for the ARAM: Mayhem augment Pentakill: THRASH Pentakill: THRASH",
+          "token": "aniconforthearammayhemaugmentpentakillthrashpentakillthrash"
+        }
+      ],
+      "wikiRarity": "gold"
+    }
+  ],
   "notes": [
     "Wiki-only rows are report-only and are not added to the CDragon-keyed feed."
   ]
