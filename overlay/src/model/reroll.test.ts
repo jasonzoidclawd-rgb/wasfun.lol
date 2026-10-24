@@ -109,14 +109,6 @@ describe("parseChampionRates", () => {
     });
   });
 
-  it("marks the augments new this patch", () => {
-    const rates = parseChampionRates(
-      { ...body, live: [{ slug: "get-jinxed", rarity: "gold", names: ["Get Jinxed"], newThisPatch: true }] },
-      "garen",
-    );
-    expect(rates?.live).toEqual([{ slug: "get-jinxed", rarity: "gold", names: ["Get Jinxed"], newThisPatch: true }]);
-  });
-
   it("reads the tiers and live augment names when the site sends them", () => {
     const withTiers = {
       ...body,

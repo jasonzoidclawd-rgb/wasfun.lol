@@ -46,10 +46,6 @@ describe("localizedPending", () => {
     expect(localizedPending("fr-FR").word).toBe("Bientôt");
     expect(localizedPending("xx-YY")).toEqual(localizedPending("en-US"));
   });
-
-  it("says when the augment is new this patch", () => {
-    expect(localizedPending("zh-TW", true)).toEqual({ word: "新", note: "本版本新增 · 尚無資料" });
-  });
 });
 
 describe("badge languages", () => {

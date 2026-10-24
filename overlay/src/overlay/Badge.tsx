@@ -13,15 +13,13 @@ import { pickWinRate, type AugmentRate, type RerollOdds } from "../model/reroll"
  * champion's rates are known, its win rate at the pick on screen (the
  * all-picks average when that pick has too few games), and on the best card
  * of the screen the chance a reroll beats it. A card with no grade yet (`tier`
- * null) gets a grey frame saying data is being collected, or that the augment
- * is new this patch.
+ * null) gets a grey frame saying data is being collected.
  */
 export function Badge({
   tier,
   rate,
   reroll,
   pick,
-  newThisPatch = false,
   position,
 }: {
   tier: TierLetter | null;
@@ -29,11 +27,10 @@ export function Badge({
   reroll: RerollOdds | null;
   /** The augment pick on screen, 1 to 4, when known. */
   pick: number | null;
-  newThisPatch?: boolean;
   position: { left: string; top: string };
 }) {
   if (!tier) {
-    const pending = localizedPending(navigator.language, newThisPatch);
+    const pending = localizedPending(navigator.language);
     return (
       <div className="badge pending" style={{ left: position.left, top: position.top }}>
         <div className="badge-frame">

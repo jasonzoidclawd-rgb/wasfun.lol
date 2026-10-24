@@ -131,10 +131,6 @@ export default function Overlay() {
     () => new Map((fetched?.live ?? []).map((augment) => [augment.slug, augment.rarity])),
     [fetched],
   );
-  const newThisPatch = useMemo(
-    () => new Set((fetched?.live ?? []).filter((augment) => augment.newThisPatch).map((augment) => augment.slug)),
-    [fetched],
-  );
   const reroll = poolIsCurrent(fetched)
     ? rerollBeatsBest(
         scan.cards.map((card) => card.augment.slug),
@@ -164,7 +160,6 @@ export default function Overlay() {
               rate={rate}
               reroll={reroll?.best === index ? reroll : null}
               pick={pick?.stats ?? null}
-              newThisPatch={newThisPatch.has(card.augment.slug)}
               position={position}
             />
           );

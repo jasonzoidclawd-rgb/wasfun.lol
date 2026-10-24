@@ -196,25 +196,8 @@ const PENDING_LABELS: Record<BadgeLocale, { word: string; note: string }> = {
   pl: { word: "Wkrótce", note: "Zbieranie danych · ocena pojawi się sama" },
 };
 
-/** The same for an augment new in the patch being played: no data can exist yet. */
-const NEW_LABELS: Record<BadgeLocale, { word: string; note: string }> = {
-  en: { word: "New", note: "New this patch · no data yet" },
-  "zh-TW": { word: "新", note: "本版本新增 · 尚無資料" },
-  "zh-CN": { word: "新", note: "本版本新增 · 暂无数据" },
-  ja: { word: "新規", note: "今パッチで追加・データなし" },
-  ko: { word: "신규", note: "이번 패치 추가 · 데이터 없음" },
-  es: { word: "Nuevo", note: "Nuevo en este parche · aún sin datos" },
-  "pt-BR": { word: "Novo", note: "Novo neste patch · ainda sem dados" },
-  de: { word: "Neu", note: "Neu in diesem Patch · noch keine Daten" },
-  fr: { word: "Nouveau", note: "Nouveau ce patch · pas encore de données" },
-  ru: { word: "Новое", note: "Новое в патче · данных пока нет" },
-  vi: { word: "Mới", note: "Mới trong bản này · chưa có dữ liệu" },
-  tr: { word: "Yeni", note: "Bu yamada yeni · henüz veri yok" },
-  pl: { word: "Nowe", note: "Nowość w patchu · brak danych" },
-};
-
-export function localizedPending(locale: string, newThisPatch = false): { word: string; note: string } {
-  return (newThisPatch ? NEW_LABELS : PENDING_LABELS)[badgeLocale(locale)];
+export function localizedPending(locale: string): { word: string; note: string } {
+  return PENDING_LABELS[badgeLocale(locale)];
 }
 
 /** 54.25 → "54.3%". */
