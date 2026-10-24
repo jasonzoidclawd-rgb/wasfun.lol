@@ -613,6 +613,12 @@ def assemble_catalog(
                 (primary_slug is None and existing_augment_id == augment_id)
             )
         )
+        if base and not is_primary:
+            # A second internal row for an augment CDragon already defines is the same augment under an older
+            # name (arammayhem's "Rabble Rousing" is CDragon's "Rejuvenation", ARAM_RabbleRousing): retire it so
+            # the augment is listed, counted and scored once. If the primary row is missing from the catalog the
+            # pass over the base catalog below emits it.
+            continue
         wiki_row = wiki_by_id.get(augment_id) if augment_id else None
         has_win_rate = bool(augment_id in win_rates)
         win_rate = win_rates.get(augment_id) if augment_id else None

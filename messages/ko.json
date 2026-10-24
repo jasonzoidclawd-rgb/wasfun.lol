@@ -356,7 +356,7 @@
     "augTableShowLess": "접기",
     "augTableEmpty": "이 픽에는 아직 게임 데이터가 없습니다.",
     "augTableSort": "{column} 기준 정렬",
-    "augTableNote": "승률은 {champion} 자신의 수치이며 출처는 {source}입니다. 티어는 {source}가 {champion}에 매긴 등급입니다. 차이는 {champion}의 전체 게임 승률과의 차이일 뿐, 증강이 원인이라는 뜻은 아닙니다.",
+    "augTableNote": "승률은 {champion} 자신의 수치이며 출처는 {source}입니다. 티어는 {source}가 {champion}에 적용한 구간을 따릅니다. 차이는 {champion}의 전체 게임 승률과의 차이일 뿐, 증강이 원인이라는 뜻은 아닙니다.",
     "perfStat": {
       "kda": "KDA",
       "kills": "킬",
@@ -1536,6 +1536,7 @@
     "metaDisabled": "이번 패치 비활성 · 아수라장에서 제시되지 않음",
     "metaRetired": "삭제됨 · 아수라장에서 더 이상 제시되지 않음",
     "metaNoStats": "출처 통계에 아직 없음",
+    "metaThin": "{min}게임 미만 · 흐리게 표시, 맨 뒤 정렬",
     "type_quest": "퀘스트",
     "type_ability": "스킬",
     "anyChampion": "모든 챔피언",

@@ -23,9 +23,18 @@ describe("augment stats", () => {
     const today = { patch: "26.19", dataDate: "2026-09-25", rows: [{ augmentId: "A", winRate: 55.2, pickRate: 10, availability: "live" }, { augmentId: "B", winRate: 50, pickRate: 5, availability: "live" }] };
     const prev = { patch: "26.19", dataDate: "2026-09-24", rows: [{ augmentId: "A", winRate: 54.0, pickRate: 10.4, availability: "live" }] };
     const s = buildAugmentStats(today, prev, "2026-09-22T18:00:00Z");
-    expect(s.byId.get("A")).toEqual({ wr: 55.2, pr: 10, wrDay: 1.2, prDay: -0.4 });
-    expect(s.byId.get("B")).toEqual({ wr: 50, pr: 5, wrDay: null, prDay: null });
+    expect(s.byId.get("A")).toEqual({ wr: 55.2, pr: 10, wrDay: 1.2, prDay: -0.4, thin: false });
+    expect(s.byId.get("B")).toEqual({ wr: 50, pr: 5, wrDay: null, prDay: null, thin: false });
     expect(buildAugmentStats(today, null).byId.get("A")?.wrDay).toBeNull();
+  });
+
+  it("marks a rate measured on fewer than 400 games as thin, and never guesses when the games are unknown", () => {
+    const row = (augmentId: string, games?: number | null) => ({ augmentId, winRate: 50, pickRate: 1, availability: "live", games });
+    const s = buildAugmentStats({ patch: "26.21", rows: [row("T", 112), row("E", 400), row("N", null), row("U")] }, null);
+    expect(s.byId.get("T")?.thin).toBe(true);
+    expect(s.byId.get("E")?.thin).toBe(false);
+    expect(s.byId.get("N")?.thin).toBe(false);
+    expect(s.byId.get("U")?.thin).toBe(false);
   });
 
   it("draws no 24H change across a patch release even when the provider labels both days with the new patch", () => {

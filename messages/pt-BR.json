@@ -419,7 +419,7 @@
     "augTableShowLess": "Mostrar menos",
     "augTableEmpty": "Nenhum Aumento tem partidas aqui ainda.",
     "augTableSort": "Ordenar por {column}",
-    "augTableNote": "As taxas de vitória são de {champion}, segundo {source}; o tier é o de {source} para {champion}. O ganho é a diferença para a taxa de vitória de {champion} em todas as partidas, não prova que o Aumento a causou.",
+    "augTableNote": "As taxas de vitória são de {champion}, segundo {source}; o tier segue as faixas de {source} para {champion}. O ganho é a diferença para a taxa de vitória de {champion} em todas as partidas, não prova que o Aumento a causou.",
     "perfStat": {
       "kda": "KDA",
       "kills": "Abates",
@@ -1536,6 +1536,7 @@
     "metaDisabled": "Desativado nesta atualização · não é oferecido no Mayhem",
     "metaRetired": "Aposentado · não é mais oferecido no Mayhem",
     "metaNoStats": "Ainda não está no feed de estatísticas da fonte",
+    "metaThin": "Menos de {min} partidas · esmaecido, no fim",
     "type_quest": "Missão",
     "type_ability": "Habilidade",
     "anyChampion": "Qualquer campeão",

@@ -8,6 +8,7 @@ import { readPatchClocks } from "@/lib/data/clocks";
 import { readAugmentsFile } from "@/lib/data/read-public-file";
 import { isConfirmedLive, isDisabled } from "@/lib/augments/availability";
 import { loadAugmentStats, loadChanges } from "@/lib/augments/broadcast-stats";
+import { PICK_MIN_GAMES } from "@/lib/augments/pick-stages";
 import { loadAugmentTagIndex } from "@/lib/augments/tag-meta";
 import { patchDataState } from "@/lib/score/movers";
 import { patchStartOf } from "@/lib/data/patch-start";
@@ -89,6 +90,7 @@ export default async function AugmentsPage({
         pr: status === "live" ? (s?.pr ?? null) : null,
         wrDay: status === "live" ? (s?.wrDay ?? null) : null,
         prDay: status === "live" ? (s?.prDay ?? null) : null,
+        thin: status === "live" ? (s?.thin ?? false) : false,
         letter: status === "live" ? (tag?.letter ?? null) : null,
         outlined: status === "live" ? (tag?.outlined ?? false) : false,
         changes: (a.augmentId && changes.get(a.augmentId)) || [],
@@ -107,6 +109,7 @@ export default async function AugmentsPage({
     <BroadcastAugmentList
       rows={rows}
       patch={patch}
+      minGames={PICK_MIN_GAMES}
       statsOn={!!stats}
       header={
         <>

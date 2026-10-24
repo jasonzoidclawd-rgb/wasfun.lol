@@ -419,7 +419,7 @@
     "augTableShowLess": "Mostrar menos",
     "augTableEmpty": "Ningún aumento tiene partidas aquí todavía.",
     "augTableSort": "Ordenar por {column}",
-    "augTableNote": "Las tasas de victorias son las propias de {champion}, de {source}; el tier es el que {source} asigna para {champion}. La diferencia es la distancia respecto de la tasa de victorias de {champion} en todas las partidas, no una prueba de que el aumento la causó.",
+    "augTableNote": "Las tasas de victorias son las propias de {champion}, de {source}; el tier sigue las bandas de {source} para {champion}. La diferencia es la distancia respecto de la tasa de victorias de {champion} en todas las partidas, no una prueba de que el aumento la causó.",
     "perfStat": {
       "kda": "KDA",
       "kills": "Asesinatos",
@@ -1536,6 +1536,7 @@
     "metaDisabled": "Desactivado este parche · no se ofrece en Mayhem",
     "metaRetired": "Retirado · ya no se ofrece en Mayhem",
     "metaNoStats": "Todavía no está en las estadísticas de la fuente",
+    "metaThin": "Menos de {min} partidas · atenuado, al final",
     "type_quest": "Misión",
     "type_ability": "Habilidad",
     "anyChampion": "Cualquier campeón",

@@ -356,7 +356,7 @@
     "augTableShowLess": "閉じる",
     "augTableEmpty": "このピックにはまだ試合データがありません。",
     "augTableSort": "{column}で並べ替え",
-    "augTableNote": "勝率は {champion} 自身の値で、出典は {source} です。ティアは {source} による {champion} 向けの評価です。差は {champion} の全試合の勝率との差で、オーグメントが原因とは限りません。",
+    "augTableNote": "勝率は {champion} 自身の値で、出典は {source} です。ティアは {source} の {champion} 向けの区分に準拠しています。差は {champion} の全試合の勝率との差で、オーグメントが原因とは限りません。",
     "perfStat": {
       "kda": "KDA",
       "kills": "キル",
@@ -1536,6 +1536,7 @@
     "metaDisabled": "今パッチは無効 · Mayhem で提示されません",
     "metaRetired": "削除済み · Mayhem で提示されません",
     "metaNoStats": "ソースの統計にまだありません",
+    "metaThin": "{min} 試合未満 · 薄く表示、最下位",
     "type_quest": "クエスト",
     "type_ability": "スキル",
     "anyChampion": "全チャンピオン",

@@ -419,7 +419,7 @@
     "augTableShowLess": "Thu gọn",
     "augTableEmpty": "Chưa có Lõi Nâng Cấp nào có trận ở đây.",
     "augTableSort": "Sắp xếp theo {column}",
-    "augTableNote": "Tỉ lệ thắng là của riêng {champion}, theo {source}; bậc là của {source} cho {champion}. Chênh lệch là khoảng cách so với tỉ lệ thắng của {champion} trên mọi trận, không chứng minh Lõi Nâng Cấp là nguyên nhân.",
+    "augTableNote": "Tỉ lệ thắng là của riêng {champion}, theo {source}; bậc theo các dải của {source} cho {champion}. Chênh lệch là khoảng cách so với tỉ lệ thắng của {champion} trên mọi trận, không chứng minh Lõi Nâng Cấp là nguyên nhân.",
     "perfStat": {
       "kda": "KDA",
       "kills": "Hạ gục",
@@ -1536,6 +1536,7 @@
     "metaDisabled": "Vô hiệu ở bản này · không được đưa ra trong Mayhem",
     "metaRetired": "Đã ngừng · không còn được đưa ra trong Mayhem",
     "metaNoStats": "Chưa có trong dữ liệu số liệu của nguồn",
+    "metaThin": "Dưới {min} trận · làm mờ, xếp cuối",
     "type_quest": "Nhiệm vụ",
     "type_ability": "Kỹ năng",
     "anyChampion": "Mọi tướng",

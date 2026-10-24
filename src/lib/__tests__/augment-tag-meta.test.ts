@@ -12,8 +12,8 @@ const stats: AugmentStats = {
   patch: "26.20",
   dataDate: "2026-10-09",
   byId: new Map([
-    ["WarlockJuicebox", { wr: 59.73, pr: 44.0, wrDay: null, prDay: null }],
-    ["ARAM_Terror", { wr: 46.78, pr: 2.42, wrDay: null, prDay: null }],
+    ["WarlockJuicebox", { wr: 59.73, pr: 44.0, wrDay: null, prDay: null, thin: false }],
+    ["ARAM_Terror", { wr: 46.78, pr: 2.42, wrDay: null, prDay: null, thin: false }],
   ]),
 };
 

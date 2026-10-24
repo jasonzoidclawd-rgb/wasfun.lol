@@ -14,6 +14,7 @@ LEGACY = {"patch": "26.19", "scraped_at": "2026-10-06T00:00:00Z", "champions": [
     {"slug": "teemo", "name": "Teemo", "tier": "S+", "rank": 1, "win_rate": 53.4, "pick_rate": None, "kit_tags": ["poke"]},
     {"slug": "ahri", "name": "Ahri", "tier": "A", "rank": 2, "win_rate": 51.0, "pick_rate": None},
     {"slug": "zed", "name": "Zed", "tier": "C", "rank": 3, "win_rate": 48.0, "pick_rate": None},
+    {"slug": "lux", "name": "Lux", "tier": "B", "rank": 4, "win_rate": 50.0, "pick_rate": None},
 ]}
 AUGMENTS = {"patch": "26.19", "counts": {"augments": 2, "winRateCoverage": 2}, "augments": [
     {"slug": "tank-engine", "augmentId": "A1", "win_rate": 58.0, "provenance": {"win_rate": "arammayhem:augment-winrate-feed", "name": "wiki"}},
@@ -36,12 +37,12 @@ def stats(provider: str, patch: str = "26.19") -> dict:
             "rows": [{"augmentId": "A1", "winRate": 60.5}, {"augmentId": None, "winRate": 40.0}]}
 
 
-def run(provider: str, patch: str = "26.19"):
+def run(provider: str, patch: str = "26.19", build: dict | None = None):
     tmp = tempfile.TemporaryDirectory()
     data = Path(tmp.name)
     (data / "champions.json").write_text(json.dumps(LEGACY))
     (data / "meta.json").write_text(json.dumps(META))
-    (data / "champion-build-feed.json").write_text(json.dumps(feed(provider, patch)))
+    (data / "champion-build-feed.json").write_text(json.dumps(build or feed(provider, patch)))
     (data / "augment-stats-feed.json").write_text(json.dumps(stats(provider, patch)))
     (data / "augments.json").write_text(json.dumps(AUGMENTS))
     (data / "augment-winrate-feed.json").write_text(json.dumps(WINRATE))
@@ -89,6 +90,23 @@ class ChampionCatalogProviderTests(unittest.TestCase):
         aug = {r["slug"]: r for r in out["augments.json"]["augments"]}
         self.assertEqual(aug["tank-engine"]["provenance"]["win_rate"], "aramkit:augment-stats-feed")
         self.assertEqual(out["augment-winrate-feed.json"]["source"], "aramkit")
+
+    def test_rank_follows_the_providers_own_rank_when_the_feed_carries_it(self):
+        # ARAMKit ranks by a confidence-adjusted win rate, so a higher raw win rate on fewer games can sit
+        # below a lower one: ahri 54.0 raw is ranked 2nd, lux 52.0 raw is ranked 1st
+        build = feed("aramkit")
+        build["champions"]["ahri"]["sourceRank"] = 2
+        build["champions"]["lux"]["sourceRank"] = 1
+        build["champions"]["teemo"]["sourceRank"] = 3
+        _, out = run("aramkit", build=build)
+        rows = {r["slug"]: r for r in out["champions.json"]["champions"]}
+        self.assertEqual((rows["lux"]["rank"], rows["ahri"]["rank"], rows["teemo"]["rank"]), (1, 2, 3))
+        self.assertEqual((rows["ahri"]["tier"], rows["lux"]["tier"]), ("S+", "S+"), "tier is untouched")
+
+    def test_rank_falls_back_to_tier_then_win_rate_without_a_provider_rank(self):
+        _, out = run("aramkit")
+        rows = {r["slug"]: r for r in out["champions.json"]["champions"]}
+        self.assertEqual((rows["ahri"]["rank"], rows["lux"]["rank"], rows["teemo"]["rank"]), (1, 2, 3))
 
     def test_augments_follow_the_provider_onto_a_new_patch(self):
         # augments.json is assembled before this step, from the previous meta.json; when the provider
