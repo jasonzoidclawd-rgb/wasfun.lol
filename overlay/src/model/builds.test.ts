@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildStrip, parseBuilds, shopOpen, type OverlayBuilds } from "./builds";
+import { buildStrip, parseBuilds, shopOpen, stripMode, type OverlayBuilds } from "./builds";
 
 const names = (en: string, zh?: string) => (zh ? { en, "zh-TW": zh } : { en });
 const body = {
@@ -104,5 +104,25 @@ describe("shopOpen", () => {
 
   it("stays a moment after a respawn", () => {
     expect(shopOpen(live(false, 600), true)).toBe(true);
+  });
+});
+
+describe("stripMode", () => {
+  const next = { name: "Infinity Edge", cost: 3500 };
+
+  it("is the whole strip while the player can shop", () => {
+    expect(stripMode(true, next, 0)).toBe("full");
+  });
+
+  it("is the whole strip once the gold covers the next item", () => {
+    expect(stripMode(false, next, 3500)).toBe("full");
+    expect(stripMode(false, next, 5200)).toBe("full");
+  });
+
+  it("is the route alone otherwise, so the path stays on screen all game", () => {
+    expect(stripMode(false, next, 3499)).toBe("compact");
+    expect(stripMode(false, next, null)).toBe("compact");
+    expect(stripMode(false, { name: "Cloak", cost: null }, 9000)).toBe("compact");
+    expect(stripMode(false, null, 9000)).toBe("compact");
   });
 });

@@ -203,8 +203,9 @@ export const GAME_START_SECONDS = 60;
 export const AFTER_RESPAWN_MS = 5_000;
 
 /**
- * Whether the strip shows: only while the player can shop (ARAM's shop opens
- * at the start of the game and while dead), plus a moment after respawning.
+ * Whether the player can shop for sure: at the start of the game, while dead,
+ * and a moment after respawning. The Live Client API says nothing about the
+ * fountain, so a recall back to base is not seen here; `stripMode` covers it.
  */
 export function shopOpen(
   live: { is_dead: boolean; game_time: number } | null,
@@ -212,4 +213,18 @@ export function shopOpen(
 ): boolean {
   if (!live) return false;
   return live.is_dead || live.game_time < GAME_START_SECONDS || justRespawned;
+}
+
+/** The whole strip, or the core route and next item alone. */
+export type StripMode = "full" | "compact";
+
+/**
+ * How much of the strip to draw. The route stays on screen all game, because
+ * the game does not say when the shop is open (a recall mid-game is the usual
+ * time to buy); the whole strip shows when the player can shop for sure or
+ * the gold in hand pays for the next item.
+ */
+export function stripMode(shop: boolean, next: BuildStripView["next"], gold: number | null): StripMode {
+  if (shop) return "full";
+  return next && next.cost !== null && gold !== null && gold >= next.cost ? "full" : "compact";
 }

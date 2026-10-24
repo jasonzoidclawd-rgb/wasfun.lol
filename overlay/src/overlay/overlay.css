@@ -241,8 +241,9 @@ html, body, #root {
   color: #fbbf24;
 }
 
-/* While the shop is open (game start, dead): the core route, the next item
-   and the boots, at the left edge where the game draws nothing. */
+/* The core route and the next item all game; the whole strip (family, boots,
+   starters) at game start, when dead, or when the gold pays for the next item.
+   At the left edge where the game draws nothing. */
 .build-strip {
   position: absolute;
   left: 1.5vw;
@@ -258,6 +259,11 @@ html, body, #root {
   font-size: 13px;
   line-height: 1.45;
   z-index: 40;
+}
+.build-strip.compact {
+  padding: 5px 10px;
+  font-size: 12px;
+  opacity: 0.9;
 }
 .build-strip .strip-title {
   font-size: 12px;
