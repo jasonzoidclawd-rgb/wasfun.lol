@@ -1,10 +1,8 @@
 import { useEffect, useMemo } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { cardTier, tierLetter } from "../model/presentation";
-import { cardLift, screenTie } from "../model/lift";
 import { poolIsCurrent, rerollBeatsBest } from "../model/reroll";
 import { Badge } from "./Badge";
-import { BuildStrip } from "./BuildStrip";
 import { knownAugmentNames, makeChampionResolver, withLiveAugments } from "./engine";
 import {
   useCommandOnce,
@@ -16,7 +14,6 @@ import {
 } from "./hooks";
 import { LockOnFrame } from "./LockOnFrame";
 import { badgePositions } from "./placement";
-import { ScreenNote } from "./ScreenNote";
 import { useSelfUpdate } from "./selfUpdate";
 import { diagnosticLines, platformOf, statusLine } from "./status";
 import {
@@ -39,9 +36,8 @@ import "./overlay.css";
 /**
  * The whole in-game overlay: a transparent, click-through layer that sits on
  * the game window, reads the three cards while the game's pick button is up and
- * puts ARAMKit's tier for the champion above each, with how the card does
- * against the champion's own average; while the shop is open it shows the
- * champion's item build. Everything else (status, updates, exit) is in the tray.
+ * puts ARAMKit's tier for the champion above each, with its win rate at the
+ * pick on screen. Everything else (status, updates, exit) is in the tray.
  */
 export default function Overlay() {
   const { data, error: dataError } = useOverlayData();
@@ -139,16 +135,6 @@ export default function Overlay() {
     () => new Set((fetched?.live ?? []).filter((augment) => augment.newThisPatch).map((augment) => augment.slug)),
     [fetched],
   );
-  // Each card against the champion's own average at the pick on screen.
-  const lifts = scan.cards.map((card) => {
-    const rate = rates?.[card.augment.slug];
-    return rate && fetched ? cardLift(rate, pick?.stats ?? null, fetched.baselines, fetched.championWr) : null;
-  });
-  const tie = screenTie(lifts);
-  // ARAMKit's patch while it is not the one being played.
-  const stalePatch =
-    fetched?.patch && fetched.gamePatch && fetched.patch !== fetched.gamePatch ? fetched.patch : null;
-  const notePosition = positions[1] ?? positions[0];
   const reroll = poolIsCurrent(fetched)
     ? rerollBeatsBest(
         scan.cards.map((card) => card.augment.slug),
@@ -176,7 +162,6 @@ export default function Overlay() {
               key={card.augment.slug}
               tier={tier}
               rate={rate}
-              lift={lifts[index]}
               reroll={reroll?.best === index ? reroll : null}
               pick={pick?.stats ?? null}
               newThisPatch={newThisPatch.has(card.augment.slug)}
@@ -185,21 +170,12 @@ export default function Overlay() {
           );
         })}
 
-      {inFront && scan.cards.length > 0 && notePosition && (
-        <ScreenNote dataPatch={stalePatch} tie={tie} position={notePosition} />
-      )}
-
-      {inFront && mayhemLive && fetched?.builds && (
-        <BuildStrip builds={fetched.builds} live={live} dataPatch={fetched.patch} />
-      )}
-
       {inFront && graded && unknownPosition && (
         // A card whose name matched no augment: new since the last data refresh.
         <Badge
           key="unknown"
           tier={null}
           rate={null}
-          lift={null}
           reroll={null}
           pick={null}
           position={unknownPosition}

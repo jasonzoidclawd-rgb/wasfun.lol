@@ -126,15 +126,14 @@ function rateSource(state: RatesState): string {
     case "failed":
       return `not available (${state.error}), tiers only`;
     case "ready": {
-      const { provider, patch, dataDate, augments, live, gamePatch, baselines, builds } = state.rates;
+      const { provider, patch, dataDate, augments, live, gamePatch, builds } = state.rates;
       const reroll = poolIsCurrent(state.rates)
         ? "reroll on"
         : `reroll off (game ${gamePatch ?? "?"})`;
-      const average = baselines.all === undefined ? "no own avg" : `own avg ${baselines.all}`;
-      const strip = builds ? `${builds.families.length} build families` : "no builds";
+      const buildFamilies = builds ? `${builds.families.length} build families` : "no builds";
       return `${provider ?? "?"} ${patch ?? "?"} (${dataDate ?? "?"}), ${
         Object.keys(augments).length
-      } augments, ${live.length} live names, ${reroll}, ${average}, ${strip}`;
+      } augments, ${live.length} live names, ${reroll}, ${buildFamilies}`;
     }
   }
 }

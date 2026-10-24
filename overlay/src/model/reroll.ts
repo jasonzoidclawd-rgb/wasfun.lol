@@ -24,14 +24,7 @@ export interface AugmentRate {
   rarity: "silver" | "gold" | "prismatic";
   /** The win rate at each pick ("1" to "4") with enough games, when the site sends it. */
   picks: Record<string, number>;
-  /** How far `wr` can be trusted from its games (see Confidence), when the site sends it. */
-  conf?: Confidence;
-  /** The same per entry of `picks`. */
-  pickConf?: Record<string, Confidence>;
 }
-
-/** `solid`: 2,000+ games behind the rate (about ±1pp); `thin`: 400 to 1,999 (about ±2pp). */
-export type Confidence = "solid" | "thin";
 
 export interface RerollOdds {
   /** Chance a reroll brings a better tier than the best card on screen, 0 to 1. */
@@ -106,14 +99,6 @@ export interface ChampionRates {
   pool: Record<string, number> | null;
   /** The patch being played, when the site sends it; `patch` is the data's. */
   gamePatch: string | null;
-  /** The champion's own win rate, when the site sends it. */
-  championWr: number | null;
-  /**
-   * The champion's own average over its augment rows, "all" picks and per
-   * pick ("1" to "4"), that a card's win rate is compared with; empty when the
-   * site does not send it.
-   */
-  baselines: Record<string, number>;
   /** The champion's item builds (model/builds.ts), when the site sends them. */
   builds: OverlayBuilds | null;
 }
@@ -136,20 +121,16 @@ export function parseChampionRates(body: unknown, champion: string): ChampionRat
   let tiers: Record<string, number> | null = null;
   for (const [slug, row] of Object.entries(record.augments as Record<string, unknown>)) {
     if (typeof row !== "object" || row === null) continue;
-    const { wr, pr, rarity, tier, picks, conf, pickConf } = row as Record<string, unknown>;
+    const { wr, pr, rarity, tier, picks } = row as Record<string, unknown>;
     if ("tier" in row) tiers ??= {};
     if (isTier(tier)) (tiers ??= {})[slug] = tier;
     if (!isRate(wr) || typeof rarity !== "string" || !RARITIES.has(rarity)) continue;
-    const rate: AugmentRate = {
+    augments[slug] = {
       wr,
       pr: isRate(pr) ? pr : null,
       rarity: rarity as AugmentRate["rarity"],
       picks: parsePicks(picks),
     };
-    if (isConfidence(conf)) rate.conf = conf;
-    const confs = parsePickConf(pickConf);
-    if (confs) rate.pickConf = confs;
-    augments[slug] = rate;
   }
   return {
     provider: text(record.provider),
@@ -160,30 +141,8 @@ export function parseChampionRates(body: unknown, champion: string): ChampionRat
     live: parseLive(record.live),
     pool: parsePool(record.pool),
     gamePatch: text(record.gamePatch),
-    championWr: isRate(record.championWr) ? record.championWr : null,
-    baselines: parseBaselines(record.baselines),
     builds: parseBuilds(record.builds),
   };
-}
-
-const isConfidence = (value: unknown): value is Confidence => value === "solid" || value === "thin";
-
-function parsePickConf(value: unknown): Record<string, Confidence> | null {
-  if (typeof value !== "object" || value === null) return null;
-  const confs: Record<string, Confidence> = {};
-  for (const [pick, conf] of Object.entries(value)) {
-    if (/^[1-4]$/.test(pick) && isConfidence(conf)) confs[pick] = conf;
-  }
-  return confs;
-}
-
-function parseBaselines(value: unknown): Record<string, number> {
-  const baselines: Record<string, number> = {};
-  if (typeof value !== "object" || value === null) return baselines;
-  for (const [key, wr] of Object.entries(value)) {
-    if (/^(all|[1-4])$/.test(key) && isRate(wr)) baselines[key] = wr;
-  }
-  return baselines;
 }
 
 function parsePool(value: unknown): Record<string, number> | null {

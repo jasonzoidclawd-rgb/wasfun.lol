@@ -105,7 +105,7 @@ export function confirmPickedAugment(
   return [...pickedAugments, selected];
 }
 
-/** The site's 13 languages; the badges and the build strip speak all of them. */
+/** The site's 13 languages; the badges speak all of them. */
 export type BadgeLocale =
   | "en"
   | "zh-TW"
@@ -176,75 +176,6 @@ export function localizedWinRateLabel(locale: string, pick: number | null): stri
 }
 
 /**
- * The label before a card's lift over the champion's own average: `pick`
- * when the number is for the pick on screen, `allPicks` when it is the
- * all-picks number (that pick has too few games, or the screen is an extra
- * one), so the fallback is never silent.
- */
-const LIFT_LABELS: Record<BadgeLocale, { pick: string; allPicks: string }> = {
-  en: { pick: "vs own avg", allPicks: "All picks · vs own avg" },
-  "zh-TW": { pick: "vs 自己平均", allPicks: "全輪 vs 自己平均" },
-  "zh-CN": { pick: "vs 自身平均", allPicks: "全轮 vs 自身平均" },
-  ja: { pick: "自身平均比", allPicks: "全体・自身平均比" },
-  ko: { pick: "자기 평균 대비", allPicks: "전체 · 자기 평균 대비" },
-  es: { pick: "vs su media", allPicks: "Todas · vs su media" },
-  "pt-BR": { pick: "vs média própria", allPicks: "Todas · vs média própria" },
-  de: { pick: "vs. eigener Schnitt", allPicks: "Alle Picks · vs. eigener Schnitt" },
-  fr: { pick: "vs sa moyenne", allPicks: "Tous choix · vs sa moyenne" },
-  ru: { pick: "к своему среднему", allPicks: "Все выборы · к своему среднему" },
-  vi: { pick: "so với TB riêng", allPicks: "Mọi lượt · so với TB riêng" },
-  tr: { pick: "kendi ort. göre", allPicks: "Tüm seçimler · kendi ort. göre" },
-  pl: { pick: "vs własna średnia", allPicks: "Wszystkie · vs własna średnia" },
-};
-
-export function localizedLiftLabel(locale: string, allPicks: boolean): string {
-  const labels = LIFT_LABELS[badgeLocale(locale)];
-  return allPicks ? labels.allPicks : labels.pick;
-}
-
-/** When the two best cards are within noise: the data cannot name a winner. */
-const TIE_NOTES: Record<BadgeLocale, string> = {
-  en: "Top cards within noise",
-  "zh-TW": "差距在誤差內",
-  "zh-CN": "差距在误差内",
-  ja: "差は誤差の範囲",
-  ko: "차이는 오차 범위",
-  es: "Dentro del margen de error",
-  "pt-BR": "Dentro da margem de erro",
-  de: "Innerhalb der Fehlermarge",
-  fr: "Dans la marge d'erreur",
-  ru: "В пределах погрешности",
-  vi: "Chênh lệch trong sai số",
-  tr: "Fark hata payı içinde",
-  pl: "Różnica w granicach błędu",
-};
-
-export function localizedTieNote(locale: string): string {
-  return TIE_NOTES[badgeLocale(locale)];
-}
-
-/** Credits ARAMKit and names its patch, shown while that differs from the game's. */
-const DATA_PATCH: Record<BadgeLocale, (patch: string) => string> = {
-  en: (p) => `ARAMKit ${p} data`,
-  "zh-TW": (p) => `ARAMKit ${p} 資料`,
-  "zh-CN": (p) => `ARAMKit ${p} 数据`,
-  ja: (p) => `ARAMKit ${p} データ`,
-  ko: (p) => `ARAMKit ${p} 데이터`,
-  es: (p) => `Datos de ARAMKit ${p}`,
-  "pt-BR": (p) => `Dados do ARAMKit ${p}`,
-  de: (p) => `ARAMKit-Daten ${p}`,
-  fr: (p) => `Données ARAMKit ${p}`,
-  ru: (p) => `Данные ARAMKit ${p}`,
-  vi: (p) => `Dữ liệu ARAMKit ${p}`,
-  tr: (p) => `ARAMKit ${p} verisi`,
-  pl: (p) => `Dane ARAMKit ${p}`,
-};
-
-export function localizedDataPatch(locale: string, patch: string): string {
-  return DATA_PATCH[badgeLocale(locale)](patch);
-}
-
-/**
  * A card with no grade yet (new this patch, or under 400 games for the
  * champion): a short word for the frame and a line saying the grade comes on
  * its own once there is data, since the overlay fetches grades every game.
@@ -284,30 +215,6 @@ const NEW_LABELS: Record<BadgeLocale, { word: string; note: string }> = {
 
 export function localizedPending(locale: string, newThisPatch = false): { word: string; note: string } {
   return (newThisPatch ? NEW_LABELS : PENDING_LABELS)[badgeLocale(locale)];
-}
-
-/** The build strip's labels. */
-const STRIP_LABELS: Record<
-  BadgeLocale,
-  { core: string; next: string; boots: string; start: string; mostBuilt: string }
-> = {
-  en: { core: "Core build", next: "Next", boots: "Boots", start: "Start", mostBuilt: "Most built" },
-  "zh-TW": { core: "核心路線", next: "下一件", boots: "鞋子", start: "開局", mostBuilt: "最多人出" },
-  "zh-CN": { core: "核心路线", next: "下一件", boots: "鞋子", start: "开局", mostBuilt: "最多人出" },
-  ja: { core: "コアビルド", next: "次に買う", boots: "ブーツ", start: "初期", mostBuilt: "最多ビルド" },
-  ko: { core: "핵심 빌드", next: "다음 구매", boots: "신발", start: "시작", mostBuilt: "최다 빌드" },
-  es: { core: "Build principal", next: "Siguiente", boots: "Botas", start: "Inicio", mostBuilt: "Más usada" },
-  "pt-BR": { core: "Build principal", next: "Próximo", boots: "Botas", start: "Início", mostBuilt: "Mais usada" },
-  de: { core: "Kern-Build", next: "Als Nächstes", boots: "Stiefel", start: "Start", mostBuilt: "Meistgebaut" },
-  fr: { core: "Build principal", next: "Ensuite", boots: "Bottes", start: "Départ", mostBuilt: "Plus jouée" },
-  ru: { core: "Основная сборка", next: "Далее", boots: "Сапоги", start: "Старт", mostBuilt: "Чаще всего" },
-  vi: { core: "Lối lên đồ chính", next: "Tiếp theo", boots: "Giày", start: "Khởi đầu", mostBuilt: "Phổ biến nhất" },
-  tr: { core: "Ana dizilim", next: "Sıradaki", boots: "Botlar", start: "Başlangıç", mostBuilt: "En çok yapılan" },
-  pl: { core: "Główny build", next: "Następny", boots: "Buty", start: "Start", mostBuilt: "Najczęstszy" },
-};
-
-export function localizedStripLabels(locale: string) {
-  return STRIP_LABELS[badgeLocale(locale)];
 }
 
 /** 54.25 → "54.3%". */

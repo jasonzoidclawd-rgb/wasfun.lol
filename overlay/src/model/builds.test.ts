@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildStrip, parseBuilds, shopOpen, stripMode, type OverlayBuilds } from "./builds";
+import { parseBuilds, type OverlayBuilds } from "./builds";
 
 const names = (en: string, zh?: string) => (zh ? { en, "zh-TW": zh } : { en });
 const body = {
@@ -56,73 +56,5 @@ describe("parseBuilds", () => {
   it("is null without families", () => {
     expect(parseBuilds(null)).toBeNull();
     expect(parseBuilds({ families: [], items: {} })).toBeNull();
-  });
-});
-
-describe("buildStrip", () => {
-  it("starts with the best core of the most played family, its boots and starters", () => {
-    const view = buildStrip(builds, [], "zh-TW", true)!;
-    expect(view.family).toBe("暴擊");
-    expect(view.core.map((i) => i.name)).toEqual(["毀滅儀式", "殞落王者之劍", "無盡之刃"]);
-    expect(view.mostBuilt?.map((i) => i.id)).toEqual(["3031", "3046", "3036"]);
-    expect(view.next).toEqual({ name: "毀滅儀式", cost: 3000 });
-    expect(view.boots).toBe("狂戰士脛甲");
-    expect(view.starter).toEqual(["Cloak of Agility", "Amplifying Tome"]);
-  });
-
-  it("marks held items under any id the game reports, and moves to the next", () => {
-    // 223006 is the Mayhem copy of Berserker's Greaves.
-    const view = buildStrip(builds, [123430, 223153, 223006], "en-US", false)!;
-    expect(view.core.map((i) => i.held)).toEqual([true, true, false]);
-    expect(view.next).toEqual({ name: "Infinity Edge", cost: 3500 });
-    expect(view.boots).toBeNull();
-    expect(view.starter).toBeNull();
-  });
-
-  it("follows the core the player is already building", () => {
-    const view = buildStrip(builds, [3031, 3046], "en-US", false)!;
-    expect(view.core.map((i) => i.id)).toEqual(["3031", "3046", "3036"]);
-    expect(view.mostBuilt).toBeNull();
-    expect(view.next?.name).toBe("Lord Dominik's Regards");
-  });
-
-  it("goes on to the later items once the core is done", () => {
-    const view = buildStrip(builds, [123430, 3153, 3031], "en-US", false)!;
-    expect(view.next).toEqual({ name: "Death's Dance", cost: 3300 });
-  });
-});
-
-describe("shopOpen", () => {
-  const live = (is_dead: boolean, game_time: number) => ({ is_dead, game_time });
-
-  it("shows at the start of the game and while dead", () => {
-    expect(shopOpen(live(false, 20), false)).toBe(true);
-    expect(shopOpen(live(true, 600), false)).toBe(true);
-    expect(shopOpen(live(false, 600), false)).toBe(false);
-    expect(shopOpen(null, true)).toBe(false);
-  });
-
-  it("stays a moment after a respawn", () => {
-    expect(shopOpen(live(false, 600), true)).toBe(true);
-  });
-});
-
-describe("stripMode", () => {
-  const next = { name: "Infinity Edge", cost: 3500 };
-
-  it("is the whole strip while the player can shop", () => {
-    expect(stripMode(true, next, 0)).toBe("full");
-  });
-
-  it("is the whole strip once the gold covers the next item", () => {
-    expect(stripMode(false, next, 3500)).toBe("full");
-    expect(stripMode(false, next, 5200)).toBe("full");
-  });
-
-  it("is the route alone otherwise, so the path stays on screen all game", () => {
-    expect(stripMode(false, next, 3499)).toBe("compact");
-    expect(stripMode(false, next, null)).toBe("compact");
-    expect(stripMode(false, { name: "Cloak", cost: null }, 9000)).toBe("compact");
-    expect(stripMode(false, null, 9000)).toBe("compact");
   });
 });

@@ -26,9 +26,6 @@ pub struct LivePlayerData {
     pub is_dead: bool,
     pub game_time: f64,
     pub game_mode: String,
-    /// Item ids the local player holds (their own row of the Live Client API).
-    pub items: Vec<u32>,
-    pub current_gold: f64,
 }
 
 // ─── Tauri Commands ─────────────────────────────────────────────────────────
@@ -106,10 +103,6 @@ async fn get_live_player_data() -> Option<LivePlayerData> {
         .to_string();
 
     let level = active.get("level").and_then(|v| v.as_u64()).unwrap_or(1) as u32;
-    let current_gold = active
-        .get("currentGold")
-        .and_then(|v| v.as_f64())
-        .unwrap_or(0.0);
 
     // Get player list to find champion
     let players: Vec<serde_json::Value> = client
@@ -145,7 +138,6 @@ async fn get_live_player_data() -> Option<LivePlayerData> {
                 .to_string()
         });
     let is_dead = me.get("isDead").and_then(|v| v.as_bool()).unwrap_or(false);
-    let items = held_items(me);
 
     // Get game data for time and mode
     let game_data: serde_json::Value = client
@@ -174,24 +166,7 @@ async fn get_live_player_data() -> Option<LivePlayerData> {
         is_dead,
         game_time,
         game_mode,
-        items,
-        current_gold,
     })
-}
-
-/// The item ids in a Live Client API `playerlist` entry (`items[].itemID`).
-fn held_items(player: &serde_json::Value) -> Vec<u32> {
-    player
-        .get("items")
-        .and_then(|v| v.as_array())
-        .map(|items| {
-            items
-                .iter()
-                .filter_map(|item| item.get("itemID").and_then(|id| id.as_u64()))
-                .filter_map(|id| u32::try_from(id).ok())
-                .collect()
-        })
-        .unwrap_or_default()
 }
 
 // ─── OCR Types ──────────────────────────────────────────────────────────────
