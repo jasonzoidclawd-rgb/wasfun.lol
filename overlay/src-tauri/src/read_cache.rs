@@ -6,13 +6,19 @@
 
 use image::DynamicImage;
 
-/// A crop is reduced to this many cells of average brightness.
-const COLUMNS: u32 = 32;
-const ROWS: u32 = 8;
+/// A crop is reduced to this many cells of average brightness: about 4 pixels
+/// to a cell on a 1080p card name, so one character is some 5 cells square. A
+/// coarser grid (32 by 8) let two names that differ in a character or two, or
+/// whose characters are alike in ink, pass for the same picture, and the
+/// second name was shown with the first one's badge.
+const COLUMNS: u32 = 80;
+const ROWS: u32 = 20;
 const CELLS: usize = (COLUMNS * ROWS) as usize;
 /// Two crops show the same picture when their cells differ by at most this on
-/// average and no cell differs by more than `MAX_CELL_DIFF`. Different names
-/// differ by far more: whole letters land in different cells.
+/// average and no cell differs by more than `MAX_CELL_DIFF`. A different
+/// character moves some cell by far more than the limit (45 or more of 255
+/// between any two zh-TW names rendered in a CJK font); a card lit differently
+/// or a sparkle over the name only makes a miss, and a miss costs one read.
 const MAX_MEAN_DIFF: f64 = 3.0;
 const MAX_CELL_DIFF: u8 = 24;
 /// Reads kept; the oldest goes first. A game shows a few dozen names at most.
@@ -183,6 +189,54 @@ mod tests {
         assert_eq!(cache.get(&1, &other), None);
         let longer = Fingerprint::of(&crop(&[(20, 60), (80, 140), (160, 200)], 230)).unwrap();
         assert_eq!(cache.get(&1, &longer), None);
+    }
+
+    /// A card-name crop standing in for a real one: four glyphs of sixteen
+    /// strokes each, laid out by the glyph's seed. Every name is alike in size
+    /// and ink, as four characters of one font are; only where the strokes
+    /// fall differs, and names often share most of their characters.
+    fn name_crop(glyphs: [u64; 4]) -> DynamicImage {
+        let mut image = RgbaImage::from_pixel(330, 90, Rgba([22, 24, 30, 255]));
+        for (slot, seed) in glyphs.into_iter().enumerate() {
+            let mut state = seed.wrapping_mul(0x9E37_79B9_7F4A_7C15) | 1;
+            let mut next = move |bound: u32| {
+                state ^= state << 13;
+                state ^= state >> 7;
+                state ^= state << 17;
+                (state % u64::from(bound)) as u32
+            };
+            let left = 120 + slot as u32 * 24;
+            for _ in 0..16 {
+                let (w, h) = if next(2) == 0 { (6 + next(12), 2) } else { (2, 6 + next(14)) };
+                let (x, y) = (left + next(23 - w), 56 + next(25 - h));
+                for px in x..x + w {
+                    for py in y..y + h {
+                        image.put_pixel(px, py, Rgba([235, 235, 230, 255]));
+                    }
+                }
+            }
+        }
+        DynamicImage::ImageRgba8(image)
+    }
+
+    /// A name that was not read before must not be taken for another one: the
+    /// wrong read comes back as a card the player does not hold, badge and all.
+    /// Names that differ in one character ("Jeweled Gauntlet", "Jeweled
+    /// Bracelet") are the closest pairs.
+    #[test]
+    fn a_new_name_is_not_taken_for_another_name() {
+        for other in 0..60 {
+            let mut cache = ReadCache::new();
+            cache.put(1, Fingerprint::of(&name_crop([1, 2, 3, other])).unwrap(), Some("read".into()));
+            let new = Fingerprint::of(&name_crop([1, 2, 3, other + 1000])).unwrap();
+            assert_eq!(cache.get(&1, &new), None, "last character {other} matched another one");
+        }
+        for other in 0..60 {
+            let mut cache = ReadCache::new();
+            cache.put(1, Fingerprint::of(&name_crop([other, 2, 3, 4])).unwrap(), Some("read".into()));
+            let new = Fingerprint::of(&name_crop([other + 1000, 2, 3, 4])).unwrap();
+            assert_eq!(cache.get(&1, &new), None, "first character {other} matched another one");
+        }
     }
 
     #[test]
