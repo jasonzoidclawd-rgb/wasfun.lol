@@ -15,7 +15,7 @@ use serde_json::{json, Value};
 /// Starts the title of every set this overlay writes.
 pub const OWN_PREFIX: &str = "wasfun.lol: ";
 /// Howling Abyss, the map ARAM Mayhem is played on.
-pub const MAYHEM_MAP_ID: i64 = 12;
+pub const HOWLING_ABYSS_MAP_ID: i64 = 12;
 
 const MAX_SETS: usize = 4;
 const MAX_BLOCKS: usize = 12;
@@ -118,7 +118,7 @@ fn set_json(spec: &SetSpec, champion_id: u32, uid: String, sortrank: i64) -> Val
         "sortrank": sortrank,
         "startedFrom": "blank",
         "associatedChampions": [champion_id],
-        "associatedMaps": [MAYHEM_MAP_ID],
+        "associatedMaps": [HOWLING_ABYSS_MAP_ID],
         "preferredItemSlots": [],
         "blocks": blocks,
     })
