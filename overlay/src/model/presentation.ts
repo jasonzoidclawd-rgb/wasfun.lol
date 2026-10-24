@@ -200,5 +200,29 @@ export function localizedPending(locale: string): { word: string; note: string }
   return PENDING_LABELS[badgeLocale(locale)];
 }
 
+/** The block titles of the item set shown in the game's shop. */
+const ITEM_SET_LABELS: Record<
+  BadgeLocale,
+  { start: string; boots: string; core: string; mostBuilt: string; later: string }
+> = {
+  en: { start: "Start", boots: "Boots", core: "Core build", mostBuilt: "Most built", later: "Later" },
+  "zh-TW": { start: "開局", boots: "鞋子", core: "核心路線", mostBuilt: "最多人出", later: "後期" },
+  "zh-CN": { start: "开局", boots: "鞋子", core: "核心路线", mostBuilt: "最多人出", later: "后期" },
+  ja: { start: "初期", boots: "ブーツ", core: "コアビルド", mostBuilt: "最多ビルド", later: "後半" },
+  ko: { start: "시작", boots: "신발", core: "핵심 빌드", mostBuilt: "최다 빌드", later: "후반" },
+  es: { start: "Inicio", boots: "Botas", core: "Build principal", mostBuilt: "Más usada", later: "Después" },
+  "pt-BR": { start: "Início", boots: "Botas", core: "Build principal", mostBuilt: "Mais usada", later: "Depois" },
+  de: { start: "Start", boots: "Stiefel", core: "Kern-Build", mostBuilt: "Meistgebaut", later: "Später" },
+  fr: { start: "Départ", boots: "Bottes", core: "Build principal", mostBuilt: "Plus jouée", later: "Ensuite" },
+  ru: { start: "Старт", boots: "Сапоги", core: "Основная сборка", mostBuilt: "Чаще всего", later: "Позже" },
+  vi: { start: "Khởi đầu", boots: "Giày", core: "Lối lên đồ chính", mostBuilt: "Phổ biến nhất", later: "Về sau" },
+  tr: { start: "Başlangıç", boots: "Botlar", core: "Ana dizilim", mostBuilt: "En çok yapılan", later: "Sonra" },
+  pl: { start: "Start", boots: "Buty", core: "Główny build", mostBuilt: "Najczęstszy", later: "Później" },
+};
+
+export function localizedItemSetLabels(locale: string) {
+  return ITEM_SET_LABELS[badgeLocale(locale)];
+}
+
 /** 54.25 → "54.3%". */
 export const formatRate = (value: number) => `${value.toFixed(1)}%`;
