@@ -8,6 +8,7 @@ mod collector;
 pub mod detection;
 mod display_mode;
 mod game_window;
+mod item_sets;
 mod lcu;
 pub mod member;
 pub mod ocr;
