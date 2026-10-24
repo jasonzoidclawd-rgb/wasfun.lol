@@ -131,7 +131,8 @@ has returned wrong results for bare `diff` / `ls` / `find`.
 ## Data Pipeline
 
 `npm run update-data` (scheduled 22:00 + 10:00 UTC, `update-data.yml`; `patch-watch.yml`
-also starts it within the hour when Riot's notes or CDragon latest move):
+also starts it within the hour when Riot's notes or CDragon latest move,
+and within about three hours of a new ARAMKit statistics release):
 snapshot curated fields → scrape arammayhem + CDragon + DDragon + wiki →
 restore → classify (deterministic fallback keeps no-key CI reproducible;
 optional Groq/LiteLLM enrichment uses `CLASSIFIER_URL` / `CLASSIFIER_MODEL`) →
