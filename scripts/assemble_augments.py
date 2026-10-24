@@ -18,9 +18,10 @@ import re
 from collections import Counter
 from pathlib import Path
 
+from apply_removed_augment_tombstones import REMOVED_TOMBSTONES
 from data_paths import INTERNAL_DATA_DIR
 from locale_registry import NAME_FIELD_BY_KEY
-from release_manifest import RELEASE_MANIFEST_PATH, ReleaseManifest
+from release_manifest import RELEASE_MANIFEST_PATH, ReleaseManifest, provider_games as provider_games_on_patch
 
 
 AUGMENTS_PATH = INTERNAL_DATA_DIR / "augments.json"
@@ -162,6 +163,7 @@ def resolve_availability(
     release_signal: dict | None = None,
     diff_needs_second_source: bool = False,
     release_added: bool = False,
+    provider_games: int | None = None,
 ) -> dict:
     """Resolve availability.status according to the spec's ordering.
 
@@ -170,6 +172,12 @@ def resolve_availability(
     (release_manifest.py). `release_added` is a listed addition still inside its
     corroboration window or corroborated by real data: registry presence plus
     that listing is live evidence, like a kiwi key or the wiki table.
+
+    `provider_games` is the statistics provider's game count with the augment on
+    the patch being played (release_manifest.provider_games). It only releases
+    a tombstone that no current source backs: real play outranks a removal an
+    earlier run left behind (26.21: Pursuit of Power, Pat On The Back). An
+    official removal or disable still wins, and it makes no row live by itself.
     """
 
     wiki = wiki_signal(wiki_row, definition_placeholder)
@@ -211,6 +219,14 @@ def resolve_availability(
     # non-current source; wiki text alone does not keep an augment offerable.
     observed_live_sources = [s for s in live_sources if s == "telemetry"]
 
+    tombstone_released = (
+        provider_games is not None
+        and bool(stale_removed_sources)
+        and not (removed_sources or disabled_sources)
+    )
+    if tombstone_released:
+        live_sources.append("provider")
+
     if definition_placeholder:
         status = "candidate_registry_present"
     elif diff_removes:
@@ -221,7 +237,7 @@ def resolve_availability(
         status = "disabled"
     elif removed_sources:
         status = "removed"
-    elif stale_removed_sources:
+    elif stale_removed_sources and not tombstone_released:
         status = "removed"
     elif cdragon_present and (
         kiwi_present or wiki["status"] == "live" or tencent_status == "live" or "release_manifest" in live_sources
@@ -267,6 +283,8 @@ def resolve_availability(
     }
     if release_signal is not None:
         signals["release_manifest"] = release_signal
+    if tombstone_released:
+        signals["provider"] = {"games": provider_games, "releasedTombstone": True}
     return {"status": status, "signals": signals}
 
 
@@ -599,6 +617,13 @@ def assemble_catalog(
         has_win_rate = bool(augment_id in win_rates)
         win_rate = win_rates.get(augment_id) if augment_id else None
         release_kwargs = release.availability_kwargs(augment_id, slug)
+        # A tombstone-table entry is a removal on purpose, not a latch: provider
+        # games do not release it (the 26.21 sword upgrade, pinned removed).
+        release_kwargs["provider_games"] = (
+            None
+            if slug in REMOVED_TOMBSTONES
+            else provider_games_on_patch(stats_feed, augment_id, structural_patch)
+        )
         tombstone_removed = existing_removed_is_tombstone(
             existing_row,
             slug,

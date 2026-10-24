@@ -641,5 +641,132 @@ class AssembleCatalogTests(unittest.TestCase):
         self.assertEqual(output["patch"], "26.13")
 
 
+class ProviderGamesStaleTombstoneTests(unittest.TestCase):
+    """26.21: the catalog kept Pursuit of Power and Pat On The Back removed from a
+    tombstone left by an earlier run, while the statistics provider counted over
+    a million games with them on the patch being played (and a player was offered
+    Pursuit of Power). Games on the current patch release such a tombstone."""
+
+    def resolve(self, **overrides):
+        args = dict(
+            augment_id="SpecializedEmpowerment",
+            slug="pursuit-of-power",
+            cdragon_present=True,
+            wiki_row={"wikiDescription": "A current wiki row."},
+            definition_placeholder=False,
+            tombstone_removed=True,
+        )
+        args.update(overrides)
+        return resolve_availability(**args)
+
+    def test_provider_games_release_a_stale_tombstone(self):
+        availability = self.resolve(provider_games=1_618_425)
+
+        self.assertEqual(availability["status"], "confirmed_live")
+        self.assertEqual(lifecycle_for_availability(availability["status"]), "active")
+        self.assertEqual(
+            availability["signals"]["provider"], {"games": 1_618_425, "releasedTombstone": True}
+        )
+        self.assertEqual(availability["signals"]["resolution"]["liveSources"], ["wiki", "provider"])
+
+    def test_without_provider_games_the_tombstone_stands(self):
+        availability = self.resolve()
+
+        self.assertEqual(availability["status"], "removed")
+        self.assertNotIn("provider", availability["signals"])
+
+    def test_an_official_removal_beats_provider_games(self):
+        availability = self.resolve(tencent_status="removed", provider_games=5_000)
+
+        self.assertEqual(availability["status"], "removed")
+        self.assertNotIn("provider", availability["signals"])
+
+    def test_a_patch_removal_beats_provider_games(self):
+        availability = self.resolve(patch_removed=True, provider_games=5_000)
+
+        self.assertEqual(availability["status"], "removed")
+        self.assertNotIn("provider", availability["signals"])
+
+    def test_provider_games_alone_do_not_make_a_row_live(self):
+        availability = self.resolve(tombstone_removed=False, wiki_row=None, provider_games=5_000)
+
+        self.assertEqual(availability["status"], "candidate_registry_present")
+        self.assertNotIn("provider", availability["signals"])
+
+    def assemble(
+        self,
+        *,
+        existing=None,
+        stats_patch="26.21",
+        games=1_618_425,
+        structural="26.21",
+        augment_id="SpecializedEmpowerment",
+        slug="pursuit-of-power",
+        name="Pursuit of Power",
+    ):
+        base = base_row(augment_id, name)
+        existing = existing or {
+            "augments": [
+                {
+                    "augmentId": augment_id,
+                    "slug": slug,
+                    "name": name,
+                    "rarity": "gold",
+                    "flags": {"system_breaker": False, "lifecycle": "removed"},
+                    "availability": {"status": "removed", "signals": {"tombstone": {"removed": True}}},
+                    "type": "ability",
+                }
+            ]
+        }
+        return assemble_catalog(
+            existing_catalog=existing,
+            base_catalog={"generated_at": "2026-10-24T00:00:00+00:00", "augments": [base]},
+            wiki_feed={"augments": {augment_id: {"wikiDescription": "A quest."}}},
+            winrate_feed={"win_rates": {}},
+            identity_map={"mappings": []},
+            structural_patch=structural,
+            stats_feed={"patch": stats_patch, "rows": [{"augmentId": augment_id, "games": games}]},
+        )
+
+    def test_assembled_row_goes_live_and_stays_live_on_the_next_run(self):
+        output = self.assemble()
+        row = output["augments"][0]
+
+        self.assertEqual(row["availability"]["status"], "confirmed_live")
+        self.assertEqual(row["flags"]["lifecycle"], "active")
+        self.assertEqual(output["counts"]["availability"]["confirmed_live"], 1)
+
+        # The release clears the latch: the next run no longer sees a tombstone,
+        # even once the provider's games stop counting.
+        again = self.assemble(existing=output, games=0)["augments"][0]
+        self.assertEqual(again["availability"]["status"], "confirmed_live")
+        self.assertFalse(again["availability"]["signals"]["tombstone"]["removed"])
+
+    def test_statistics_one_patch_behind_release_nothing(self):
+        # While the provider lags, augments Riot just removed still have games.
+        row = self.assemble(stats_patch="26.20")["augments"][0]
+        self.assertEqual(row["availability"]["status"], "removed")
+
+    def test_a_handful_of_games_release_nothing(self):
+        row = self.assemble(games=999)["augments"][0]
+        self.assertEqual(row["availability"]["status"], "removed")
+
+    def test_without_a_structural_patch_nothing_is_released(self):
+        row = self.assemble(structural=None)["augments"][0]
+        self.assertEqual(row["availability"]["status"], "removed")
+
+    def test_a_curated_removal_tombstone_is_not_released(self):
+        # Upgrade Sword of Blossoming Dawn is removed on purpose (a tombstone
+        # table entry, pinned by data-integrity.test.ts), not by a latch.
+        row = self.assemble(
+            augment_id="Upgrade_SwordOfBlossom",
+            slug="upgrade-sword-of-blossoming-dawn",
+            name="Upgrade Sword of Blossoming Dawn",
+            games=70_540,
+        )["augments"][0]
+        self.assertEqual(row["availability"]["status"], "removed")
+        self.assertNotIn("provider", row["availability"]["signals"])
+
+
 if __name__ == "__main__":
     unittest.main()
