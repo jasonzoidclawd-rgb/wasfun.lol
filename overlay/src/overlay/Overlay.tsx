@@ -7,6 +7,7 @@ import {
   knownAugmentNames,
   makeChampionIdResolver,
   makeChampionResolver,
+  withGradedAugments,
   withLiveAugments,
 } from "./engine";
 import {
@@ -88,8 +89,12 @@ export default function Overlay() {
     pickedChampionId !== null && resolveChampionId ? resolveChampionId(pickedChampionId) : null;
   const ratesState = useChampionRates(championSlug ?? pickedSlug);
   // What wasfun.lol sent for this champion: rates, tiers and the live augment
-  // names, which also cover augments newer than this build.
-  const fetched = ratesState.status === "ready" ? ratesState.rates : null;
+  // names, which also cover augments newer than this build, plus the augments
+  // ARAMKit grades that the catalog wrongly lists as removed.
+  const fetched = useMemo(() => {
+    if (ratesState.status !== "ready") return null;
+    return data ? withGradedAugments(ratesState.rates, data.augments) : ratesState.rates;
+  }, [ratesState, data]);
   const itemSets = useItemSetImport(
     inChampSelect,
     pickedSlug ? pickedChampionId : null,

@@ -5,10 +5,10 @@ import {
   normalizeAugmentNameForLookup,
   type OverlayAugmentLookup,
 } from "../scoring/offer-lookup";
-import type { LiveAugment } from "../model/reroll";
+import type { ChampionRates, LiveAugment } from "../model/reroll";
 import { normalizeChampionName, resolveKnownChampionSlug } from "../championResolve";
 import type { DecisionEngineData } from "../decision/evaluate";
-import type { OverlayData } from "./data";
+import type { OverlayAugment, OverlayData } from "./data";
 
 /** Everything needed to read and grade one champion's augment offers. */
 export interface ChampionEngine {
@@ -76,6 +76,44 @@ export function withLiveAugments(
     }
   }
   return extended;
+}
+
+/**
+ * `rates` plus the augments ARAMKit grades for this champion that the site
+ * does not list as live. A grade is games played this patch, so such an
+ * augment is being offered: the catalog's "removed" on it is a stale tombstone
+ * (追求力量 has 1.6 million 26.21 games, and was a grey card with no grade).
+ * They join `live` with the names this build has, so their cards are read, and
+ * the reroll pool with their tier. Only while ARAMKit's data is for the patch
+ * being played: while it lags, augments Riot just removed still have rows.
+ */
+export function withGradedAugments(
+  rates: ChampionRates,
+  bundled: ReadonlyArray<OverlayAugment>,
+): ChampionRates {
+  if (!rates.patch || rates.patch !== rates.gamePatch) return rates;
+  const live = new Set(rates.live.map((augment) => augment.slug));
+  const bySlug = new Map(bundled.map((augment) => [augment.slug, augment]));
+  const added: LiveAugment[] = [];
+  for (const [slug, rate] of Object.entries(rates.augments)) {
+    const known = bySlug.get(slug);
+    if (live.has(slug) || !known) continue;
+    const names = [
+      ...new Set(
+        [known.name, known.name_zh_TW, known.name_zh_CN, known.name_ja, known.name_ko].filter(
+          (name): name is string => Boolean(name),
+        ),
+      ),
+    ];
+    if (names.length) added.push({ slug, rarity: rate.rarity, names });
+  }
+  if (!added.length) return rates;
+  const pool = rates.pool ? { ...rates.pool } : null;
+  for (const { slug } of added) {
+    const tier = rates.tiers?.[slug];
+    if (pool && tier !== undefined && !(slug in pool)) pool[slug] = tier;
+  }
+  return { ...rates, live: [...rates.live, ...added], pool };
 }
 
 /** Every augment name the OCR may see, to bias text recognition. */
