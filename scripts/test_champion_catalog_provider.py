@@ -23,26 +23,26 @@ WINRATE = {"schemaVersion": 1, "source": "arammayhem", "win_rates": {"A1": 58.0,
 META = {"patch": "26.19", "scraped_at": "2026-10-06T00:00:00Z", "source": "https://arammayhem.com"}
 
 
-def feed(provider: str) -> dict:
-    return {"patch": "26.19", "fetchedAt": "2026-10-07T22:00:00Z", "provenance": {"provider": provider}, "champions": {
+def feed(provider: str, patch: str = "26.19") -> dict:
+    return {"patch": patch, "fetchedAt": "2026-10-07T22:00:00Z", "provenance": {"provider": provider}, "champions": {
         "teemo": {"winRate": 49.0, "pickRate": 3.1, "sourceTier": 4},
         "ahri": {"winRate": 54.0, "pickRate": 6.0, "sourceTier": 1},
         "lux": {"winRate": 52.0, "pickRate": 5.0, "sourceTier": 1},
     }}
 
 
-def stats(provider: str) -> dict:
-    return {"patch": "26.19", "fetchedAt": "2026-10-07T22:00:00Z", "provenance": {"provider": provider},
+def stats(provider: str, patch: str = "26.19") -> dict:
+    return {"patch": patch, "fetchedAt": "2026-10-07T22:00:00Z", "provenance": {"provider": provider},
             "rows": [{"augmentId": "A1", "winRate": 60.5}, {"augmentId": None, "winRate": 40.0}]}
 
 
-def run(provider: str):
+def run(provider: str, patch: str = "26.19"):
     tmp = tempfile.TemporaryDirectory()
     data = Path(tmp.name)
     (data / "champions.json").write_text(json.dumps(LEGACY))
     (data / "meta.json").write_text(json.dumps(META))
-    (data / "champion-build-feed.json").write_text(json.dumps(feed(provider)))
-    (data / "augment-stats-feed.json").write_text(json.dumps(stats(provider)))
+    (data / "champion-build-feed.json").write_text(json.dumps(feed(provider, patch)))
+    (data / "augment-stats-feed.json").write_text(json.dumps(stats(provider, patch)))
     (data / "augments.json").write_text(json.dumps(AUGMENTS))
     (data / "augment-winrate-feed.json").write_text(json.dumps(WINRATE))
     result = subprocess.run([sys.executable, str(SCRIPT)], env={**os.environ, "DATA_DIR": str(data)},
@@ -89,6 +89,15 @@ class ChampionCatalogProviderTests(unittest.TestCase):
         aug = {r["slug"]: r for r in out["augments.json"]["augments"]}
         self.assertEqual(aug["tank-engine"]["provenance"]["win_rate"], "aramkit:augment-stats-feed")
         self.assertEqual(out["augment-winrate-feed.json"]["source"], "aramkit")
+
+    def test_augments_follow_the_provider_onto_a_new_patch(self):
+        # augments.json is assembled before this step, from the previous meta.json; when the provider
+        # publishes a newer patch, meta.json moves and augments.json must move with it (data-integrity gate)
+        result, out = run("aramkit", patch="26.21")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(out["meta.json"]["patch"], "26.21")
+        self.assertEqual(out["champions.json"]["patch"], "26.21")
+        self.assertEqual(out["augments.json"]["patch"], "26.21")
 
     def test_legacy_feed_leaves_the_catalog_alone(self):
         result, out = run("arammayhem.com")
