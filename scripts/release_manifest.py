@@ -63,6 +63,35 @@ def _as_date(value: object) -> date | None:
         return None
 
 
+def provider_games(
+    stats_feed: dict | None,
+    augment_id: str | None,
+    structural_patch: object,
+    *,
+    min_games: float = DEFAULT_PROVIDER_MIN_GAMES,
+) -> int | None:
+    """Games the statistics provider counts with an augment on the patch being played.
+
+    None unless the feed is for the structural patch or later (a provider a
+    patch behind still has games with what Riot just removed) and the row has at
+    least `min_games`. Real play on the current patch is the strongest evidence
+    an augment is offered, so it can undo a removal an earlier run left behind.
+    """
+
+    target = patch_key(structural_patch)
+    if not augment_id or target is None or not isinstance(stats_feed, dict):
+        return None
+    if not _at_or_after(stats_feed.get("patch"), target):
+        return None
+    for row in stats_feed.get("rows") or []:
+        if not isinstance(row, dict) or row.get("augmentId") != augment_id:
+            continue
+        games = row.get("games")
+        if isinstance(games, (int, float)) and not isinstance(games, bool) and games >= min_games:
+            return int(games)
+    return None
+
+
 def manifest_additions(manifest: dict | None) -> list[dict]:
     """The reviewed addition rows of a manifest (empty when it lists none)."""
     additions = (manifest or {}).get("additions") if isinstance(manifest, dict) else None

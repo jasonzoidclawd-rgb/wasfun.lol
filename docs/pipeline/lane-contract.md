@@ -68,6 +68,22 @@ site accurate but slightly behind on rates.
 its availability verdicts are derived from. Publishing a catalog without it
 would mean publishing augment availability for a patch we did not observe.
 
+### Games on the current patch release a stale removed tombstone
+
+`assemble_augments.py` reads the statistics provider's last published
+`augment-stats-feed.json` (one refresh behind, by design). A row that is
+`removed` only because an earlier run left a tombstone, with no current removal
+or disable source, goes `confirmed_live` when the feed is for the structural
+patch or later and counts at least 1,000 games with it
+(`release_manifest.provider_games`). Without it the tombstone latched for ever:
+26.21's Pursuit of Power and Pat On The Back stayed removed with 1.6 million and
+187 thousand provider games, and a player was offered Pursuit of Power. A
+provider a patch behind releases nothing, since it still has games with what
+Riot just removed. An official removal (CDragon diff, Tencent, the release
+manifest) still wins, and so does an entry of the tombstone table in
+`apply_removed_augment_tombstones.py` (Upgrade Sword of Blossoming Dawn: 70
+thousand provider games on 26.21, still pinned removed by data-integrity.test.ts).
+
 ### Non-playable source rows
 
 CommunityDragon's `champion-summary.json` includes derived champion variants
