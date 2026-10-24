@@ -7,7 +7,7 @@
     "aliases": 1,
     "source_matches": {
       "internal_augments": 313,
-      "wiki": 235,
+      "wiki": 246,
       "arammayhem_win_rate": 210
     }
   },
@@ -7565,10 +7565,20 @@
             "slug": "arcane-axiom",
             "rarity": "gold",
             "lifecycle": "active",
-            "hasWikiDescription": false
+            "hasWikiDescription": true
           }
         ],
-        "wiki": [],
+        "wiki": [
+          {
+            "sourceKey": "Arcane Axiom",
+            "name": "Arcane Axiom",
+            "match": {
+              "method": "normalized",
+              "token": "arcaneaxiom"
+            },
+            "hasWikiDescription": true
+          }
+        ],
         "arammayhem_win_rate": []
       }
     },
@@ -8784,10 +8794,20 @@
             "slug": "enchanting-butterflies",
             "rarity": "gold",
             "lifecycle": "active",
-            "hasWikiDescription": false
+            "hasWikiDescription": true
           }
         ],
-        "wiki": [],
+        "wiki": [
+          {
+            "sourceKey": "Enchanting Butterflies",
+            "name": "Enchanting Butterflies",
+            "match": {
+              "method": "normalized",
+              "token": "enchantingbutterflies"
+            },
+            "hasWikiDescription": true
+          }
+        ],
         "arammayhem_win_rate": []
       }
     },
@@ -9174,10 +9194,20 @@
             "slug": "fruitify",
             "rarity": "silver",
             "lifecycle": "active",
-            "hasWikiDescription": false
+            "hasWikiDescription": true
           }
         ],
-        "wiki": [],
+        "wiki": [
+          {
+            "sourceKey": "Fruitify",
+            "name": "Fruitify",
+            "match": {
+              "method": "normalized",
+              "token": "fruitify"
+            },
+            "hasWikiDescription": true
+          }
+        ],
         "arammayhem_win_rate": []
       }
     },
@@ -9527,10 +9557,20 @@
             "slug": "group-hug",
             "rarity": "prismatic",
             "lifecycle": "active",
-            "hasWikiDescription": false
+            "hasWikiDescription": true
           }
         ],
-        "wiki": [],
+        "wiki": [
+          {
+            "sourceKey": "Group Hug",
+            "name": "Group Hug",
+            "match": {
+              "method": "normalized",
+              "token": "grouphug"
+            },
+            "hasWikiDescription": true
+          }
+        ],
         "arammayhem_win_rate": []
       }
     },
@@ -9741,10 +9781,20 @@
             "slug": "heavy-is-the-crown",
             "rarity": "gold",
             "lifecycle": "active",
-            "hasWikiDescription": false
+            "hasWikiDescription": true
           }
         ],
-        "wiki": [],
+        "wiki": [
+          {
+            "sourceKey": "Heavy Is The Crown",
+            "name": "Heavy Is The Crown",
+            "match": {
+              "method": "normalized",
+              "token": "heavyisthecrown"
+            },
+            "hasWikiDescription": true
+          }
+        ],
         "arammayhem_win_rate": []
       }
     },
@@ -9912,10 +9962,20 @@
             "slug": "jeweled-bracelet",
             "rarity": "gold",
             "lifecycle": "active",
-            "hasWikiDescription": false
+            "hasWikiDescription": true
           }
         ],
-        "wiki": [],
+        "wiki": [
+          {
+            "sourceKey": "Jeweled Bracelet",
+            "name": "Jeweled Bracelet",
+            "match": {
+              "method": "normalized",
+              "token": "jeweledbracelet"
+            },
+            "hasWikiDescription": true
+          }
+        ],
         "arammayhem_win_rate": []
       }
     },
@@ -10184,10 +10244,20 @@
             "slug": "lonely-warrior",
             "rarity": "silver",
             "lifecycle": "active",
-            "hasWikiDescription": false
+            "hasWikiDescription": true
           }
         ],
-        "wiki": [],
+        "wiki": [
+          {
+            "sourceKey": "Lonely Warrior",
+            "name": "Lonely Warrior",
+            "match": {
+              "method": "normalized",
+              "token": "lonelywarrior"
+            },
+            "hasWikiDescription": true
+          }
+        ],
         "arammayhem_win_rate": []
       }
     },
@@ -11218,10 +11288,20 @@
             "slug": "sap-magic",
             "rarity": "gold",
             "lifecycle": "active",
-            "hasWikiDescription": false
+            "hasWikiDescription": true
           }
         ],
-        "wiki": [],
+        "wiki": [
+          {
+            "sourceKey": "Sap Magic",
+            "name": "Sap Magic",
+            "match": {
+              "method": "normalized",
+              "token": "sapmagic"
+            },
+            "hasWikiDescription": true
+          }
+        ],
         "arammayhem_win_rate": []
       }
     },
@@ -11832,10 +11912,20 @@
             "slug": "still-here",
             "rarity": "gold",
             "lifecycle": "active",
-            "hasWikiDescription": false
+            "hasWikiDescription": true
           }
         ],
-        "wiki": [],
+        "wiki": [
+          {
+            "sourceKey": "Still Here",
+            "name": "Still Here",
+            "match": {
+              "method": "normalized",
+              "token": "stillhere"
+            },
+            "hasWikiDescription": true
+          }
+        ],
         "arammayhem_win_rate": []
       }
     },
@@ -11955,10 +12045,20 @@
             "slug": "takeem-down-down-down",
             "rarity": "gold",
             "lifecycle": "active",
-            "hasWikiDescription": false
+            "hasWikiDescription": true
           }
         ],
-        "wiki": [],
+        "wiki": [
+          {
+            "sourceKey": "Take'em Down Down Down",
+            "name": "Take'em Down Down Down",
+            "match": {
+              "method": "normalized",
+              "token": "takeemdowndowndown"
+            },
+            "hasWikiDescription": true
+          }
+        ],
         "arammayhem_win_rate": []
       }
     },
@@ -12611,10 +12711,20 @@
             "slug": "upgrade-stormsurge",
             "rarity": "gold",
             "lifecycle": "active",
-            "hasWikiDescription": false
+            "hasWikiDescription": true
           }
         ],
-        "wiki": [],
+        "wiki": [
+          {
+            "sourceKey": "Upgrade Stormsurge",
+            "name": "Upgrade Stormsurge",
+            "match": {
+              "method": "normalized",
+              "token": "upgradestormsurge"
+            },
+            "hasWikiDescription": true
+          }
+        ],
         "arammayhem_win_rate": []
       }
     },

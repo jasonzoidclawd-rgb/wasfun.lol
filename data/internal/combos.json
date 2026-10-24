@@ -1,6 +1,6 @@
 {
   "patch": "26.20",
-  "scraped_at": "2026-10-23T00:17:37.583889+00:00",
+  "scraped_at": "2026-10-24T14:00:46.561313+00:00",
   "generated_from": "internal-pool-mechanics",
   "combos": [
     {
@@ -530,6 +530,13 @@
     },
     {
       "champion": "aatrox",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "aatrox",
       "augment": "CRIMSON COBALT",
       "augmentSlug": "crimson-cobalt",
       "tier": "C",
@@ -562,6 +569,13 @@
       "augmentSlug": "fruitify",
       "tier": "C",
       "ref": "mechanical:mana_scaling"
+    },
+    {
+      "champion": "aatrox",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
     },
     {
       "champion": "aatrox",
@@ -1146,6 +1160,13 @@
     },
     {
       "champion": "ahri",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "ahri",
       "augment": "CRIMSON COBALT",
       "augmentSlug": "crimson-cobalt",
       "tier": "C",
@@ -1220,6 +1241,13 @@
       "augmentSlug": "get-excited",
       "tier": "C",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "ahri",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
     },
     {
       "champion": "ahri",
@@ -2084,6 +2112,13 @@
     },
     {
       "champion": "akshan",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "akshan",
       "augment": "Clown College",
       "augmentSlug": "clown-college",
       "tier": "C",
@@ -2128,6 +2163,13 @@
       "champion": "akshan",
       "augment": "From Beginning To End",
       "augmentSlug": "from-beginning-to-end",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "akshan",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
       "tier": "C",
       "ref": "mechanical:ap_scaling"
     },
@@ -2420,6 +2462,13 @@
     },
     {
       "champion": "alistar",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
+    },
+    {
+      "champion": "alistar",
       "augment": "Twin Fire",
       "augmentSlug": "twin-fire",
       "tier": "A",
@@ -2595,6 +2644,13 @@
     },
     {
       "champion": "alistar",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "alistar",
       "augment": "Clown College",
       "augmentSlug": "clown-college",
       "tier": "C",
@@ -2632,6 +2688,13 @@
       "champion": "alistar",
       "augment": "From Beginning To End",
       "augmentSlug": "from-beginning-to-end",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "alistar",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -3281,6 +3344,13 @@
     },
     {
       "champion": "ambessa",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "ambessa",
       "augment": "CRIMSON COBALT",
       "augmentSlug": "crimson-cobalt",
       "tier": "C",
@@ -3311,6 +3381,13 @@
       "champion": "ambessa",
       "augment": "From Beginning To End",
       "augmentSlug": "from-beginning-to-end",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "ambessa",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
       "tier": "C",
       "ref": "mechanical:ap_scaling"
     },
@@ -4170,6 +4247,13 @@
     },
     {
       "champion": "annie",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
+    },
+    {
+      "champion": "annie",
       "augment": "Urf's Champion",
       "augmentSlug": "quest-urfs-champion",
       "tier": "A",
@@ -4282,6 +4366,13 @@
     },
     {
       "champion": "annie",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "annie",
       "augment": "Clown College",
       "augmentSlug": "clown-college",
       "tier": "C",
@@ -4354,6 +4445,13 @@
       "champion": "annie",
       "augment": "From Beginning To End",
       "augmentSlug": "from-beginning-to-end",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "annie",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -4968,6 +5066,13 @@
     },
     {
       "champion": "ashe",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
+    },
+    {
+      "champion": "ashe",
       "augment": "Twin Fire",
       "augmentSlug": "twin-fire",
       "tier": "A",
@@ -5444,6 +5549,13 @@
     },
     {
       "champion": "aurora",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
+    },
+    {
+      "champion": "aurora",
       "augment": "Twin Fire",
       "augmentSlug": "twin-fire",
       "tier": "A",
@@ -5584,6 +5696,13 @@
     },
     {
       "champion": "aurora",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "aurora",
       "augment": "Clown College",
       "augmentSlug": "clown-college",
       "tier": "C",
@@ -5672,6 +5791,13 @@
       "augmentSlug": "get-excited",
       "tier": "C",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "aurora",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
     },
     {
       "champion": "aurora",
@@ -6543,6 +6669,13 @@
     },
     {
       "champion": "bard",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
+    },
+    {
+      "champion": "bard",
       "augment": "Twin Fire",
       "augmentSlug": "twin-fire",
       "tier": "A",
@@ -6725,6 +6858,13 @@
     },
     {
       "champion": "bard",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "bard",
       "augment": "Clown College",
       "augmentSlug": "clown-college",
       "tier": "C",
@@ -6769,6 +6909,13 @@
       "champion": "bard",
       "augment": "From Beginning To End",
       "augmentSlug": "from-beginning-to-end",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "bard",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -7733,6 +7880,13 @@
     },
     {
       "champion": "blitzcrank",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
+    },
+    {
+      "champion": "blitzcrank",
       "augment": "Twin Fire",
       "augmentSlug": "twin-fire",
       "tier": "A",
@@ -8020,6 +8174,13 @@
     },
     {
       "champion": "brand",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
+    },
+    {
+      "champion": "brand",
       "augment": "Twin Fire",
       "augmentSlug": "twin-fire",
       "tier": "A",
@@ -8195,6 +8356,13 @@
     },
     {
       "champion": "brand",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "brand",
       "augment": "Clown College",
       "augmentSlug": "clown-college",
       "tier": "C",
@@ -8260,6 +8428,13 @@
       "champion": "brand",
       "augment": "From Beginning To End",
       "augmentSlug": "from-beginning-to-end",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "brand",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -9032,6 +9207,13 @@
       "augmentSlug": "tickle-monster",
       "tier": "A",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "briar",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
     },
     {
       "champion": "briar",
@@ -9483,6 +9665,13 @@
     },
     {
       "champion": "caitlyn",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
+    },
+    {
+      "champion": "caitlyn",
       "augment": "Twin Fire",
       "augmentSlug": "twin-fire",
       "tier": "A",
@@ -10169,6 +10358,13 @@
     },
     {
       "champion": "camille",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "camille",
       "augment": "CRIMSON COBALT",
       "augmentSlug": "crimson-cobalt",
       "tier": "C",
@@ -10192,6 +10388,13 @@
       "champion": "camille",
       "augment": "From Beginning To End",
       "augmentSlug": "from-beginning-to-end",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "camille",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
       "tier": "C",
       "ref": "mechanical:ap_scaling"
     },
@@ -10442,6 +10645,13 @@
     },
     {
       "champion": "cassiopeia",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
+    },
+    {
+      "champion": "cassiopeia",
       "augment": "Weapon of Destiny",
       "augmentSlug": "weapon-of-destiny",
       "tier": "A",
@@ -10596,6 +10806,13 @@
     },
     {
       "champion": "cassiopeia",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "cassiopeia",
       "augment": "Clown College",
       "augmentSlug": "clown-college",
       "tier": "C",
@@ -10668,6 +10885,13 @@
       "champion": "cassiopeia",
       "augment": "From Beginning To End",
       "augmentSlug": "from-beginning-to-end",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "cassiopeia",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -11093,6 +11317,13 @@
     },
     {
       "champion": "chogath",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
+    },
+    {
+      "champion": "chogath",
       "augment": "Twin Fire",
       "augmentSlug": "twin-fire",
       "tier": "A",
@@ -11268,6 +11499,13 @@
     },
     {
       "champion": "chogath",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "chogath",
       "augment": "Clown College",
       "augmentSlug": "clown-college",
       "tier": "C",
@@ -11333,6 +11571,13 @@
       "champion": "chogath",
       "augment": "From Beginning To End",
       "augmentSlug": "from-beginning-to-end",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "chogath",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -11881,6 +12126,13 @@
       "augmentSlug": "tickle-monster",
       "tier": "A",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "corki",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
     },
     {
       "champion": "corki",
@@ -12920,6 +13172,13 @@
     },
     {
       "champion": "diana",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "diana",
       "augment": "CRIMSON COBALT",
       "augmentSlug": "crimson-cobalt",
       "tier": "C",
@@ -12987,6 +13246,13 @@
       "augmentSlug": "get-excited",
       "tier": "C",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "diana",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
     },
     {
       "champion": "diana",
@@ -14026,6 +14292,13 @@
     },
     {
       "champion": "ekko",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
+    },
+    {
+      "champion": "ekko",
       "augment": "Triggered Inferno",
       "augmentSlug": "triggered-inferno",
       "tier": "A",
@@ -14264,6 +14537,13 @@
     },
     {
       "champion": "ekko",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "ekko",
       "augment": "Clown College",
       "augmentSlug": "clown-college",
       "tier": "C",
@@ -14301,6 +14581,13 @@
       "champion": "ekko",
       "augment": "From Beginning To End",
       "augmentSlug": "from-beginning-to-end",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "ekko",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -14656,6 +14943,13 @@
     },
     {
       "champion": "elise",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
+    },
+    {
+      "champion": "elise",
       "augment": "Twin Fire",
       "augmentSlug": "twin-fire",
       "tier": "A",
@@ -14929,6 +15223,13 @@
     },
     {
       "champion": "elise",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "elise",
       "augment": "Clown College",
       "augmentSlug": "clown-college",
       "tier": "C",
@@ -14973,6 +15274,13 @@
       "champion": "elise",
       "augment": "From Beginning To End",
       "augmentSlug": "from-beginning-to-end",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "elise",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -15314,6 +15622,13 @@
     },
     {
       "champion": "evelynn",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
+    },
+    {
+      "champion": "evelynn",
       "augment": "Ultimate Awakening",
       "augmentSlug": "ultimate-awakening",
       "tier": "A",
@@ -15573,6 +15888,13 @@
     },
     {
       "champion": "evelynn",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "evelynn",
       "augment": "Clown College",
       "augmentSlug": "clown-college",
       "tier": "C",
@@ -15610,6 +15932,13 @@
       "champion": "evelynn",
       "augment": "From Beginning To End",
       "augmentSlug": "from-beginning-to-end",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "evelynn",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -15927,6 +16256,13 @@
       "augmentSlug": "tickle-monster",
       "tier": "A",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "ezreal",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
     },
     {
       "champion": "ezreal",
@@ -16907,6 +17243,13 @@
       "augmentSlug": "tank-it-or-leave-it",
       "tier": "A",
       "ref": "mechanical:on_cast"
+    },
+    {
+      "champion": "fiora",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
     },
     {
       "champion": "fiora",
@@ -17593,6 +17936,13 @@
       "augmentSlug": "titans-resolve",
       "tier": "A",
       "ref": "mechanical:dot_synergy"
+    },
+    {
+      "champion": "galio",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
     },
     {
       "champion": "galio",
@@ -17799,6 +18149,13 @@
     },
     {
       "champion": "galio",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "galio",
       "augment": "Clown College",
       "augmentSlug": "clown-college",
       "tier": "C",
@@ -17843,6 +18200,13 @@
       "champion": "galio",
       "augment": "From Downtown",
       "augmentSlug": "from-downtown",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "galio",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -18055,6 +18419,13 @@
       "augmentSlug": "pressure-cooker",
       "tier": "A",
       "ref": "mechanical:dot_synergy"
+    },
+    {
+      "champion": "gangplank",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
     },
     {
       "champion": "gangplank",
@@ -18457,6 +18828,13 @@
     },
     {
       "champion": "garen",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
+    },
+    {
+      "champion": "garen",
       "augment": "Twin Fire",
       "augmentSlug": "twin-fire",
       "tier": "A",
@@ -18555,6 +18933,13 @@
     },
     {
       "champion": "garen",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "garen",
       "augment": "CRIMSON COBALT",
       "augmentSlug": "crimson-cobalt",
       "tier": "C",
@@ -18594,6 +18979,13 @@
       "augmentSlug": "fruitify",
       "tier": "C",
       "ref": "mechanical:mana_scaling"
+    },
+    {
+      "champion": "garen",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
     },
     {
       "champion": "garen",
@@ -18937,6 +19329,13 @@
       "augmentSlug": "tooth-fairy",
       "tier": "A",
       "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "gnar",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
     },
     {
       "champion": "gnar",
@@ -19511,6 +19910,13 @@
       "augmentSlug": "tooth-fairy",
       "tier": "A",
       "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "gragas",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
     },
     {
       "champion": "gragas",
@@ -19724,6 +20130,13 @@
     },
     {
       "champion": "gragas",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "gragas",
       "augment": "Clown College",
       "augmentSlug": "clown-college",
       "tier": "C",
@@ -19761,6 +20174,13 @@
       "champion": "gragas",
       "augment": "From Beginning To End",
       "augmentSlug": "from-beginning-to-end",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "gragas",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -21005,6 +21425,13 @@
     },
     {
       "champion": "hecarim",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
+    },
+    {
+      "champion": "hecarim",
       "augment": "Typhoon",
       "augmentSlug": "typhoon",
       "tier": "A",
@@ -21369,6 +21796,13 @@
     },
     {
       "champion": "heimerdinger",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
+    },
+    {
+      "champion": "heimerdinger",
       "augment": "Ultimate Awakening",
       "augmentSlug": "ultimate-awakening",
       "tier": "A",
@@ -21537,6 +21971,13 @@
     },
     {
       "champion": "heimerdinger",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "heimerdinger",
       "augment": "Clown College",
       "augmentSlug": "clown-college",
       "tier": "C",
@@ -21618,6 +22059,13 @@
       "augmentSlug": "get-excited",
       "tier": "C",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "heimerdinger",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
     },
     {
       "champion": "heimerdinger",
@@ -21873,6 +22321,13 @@
     },
     {
       "champion": "hwei",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
+    },
+    {
+      "champion": "hwei",
       "augment": "Weapon of Destiny",
       "augmentSlug": "weapon-of-destiny",
       "tier": "A",
@@ -21992,6 +22447,13 @@
     },
     {
       "champion": "hwei",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "hwei",
       "augment": "Clown College",
       "augmentSlug": "clown-college",
       "tier": "C",
@@ -22064,6 +22526,13 @@
       "champion": "hwei",
       "augment": "From Downtown",
       "augmentSlug": "from-downtown",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "hwei",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -22535,6 +23004,13 @@
       "augmentSlug": "tickle-monster",
       "tier": "A",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "illaoi",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
     },
     {
       "champion": "illaoi",
@@ -23707,6 +24183,13 @@
     },
     {
       "champion": "ivern",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "ivern",
       "augment": "CRIMSON COBALT",
       "augmentSlug": "crimson-cobalt",
       "tier": "C",
@@ -23781,6 +24264,13 @@
       "augmentSlug": "get-excited",
       "tier": "C",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "ivern",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
     },
     {
       "champion": "ivern",
@@ -24162,6 +24652,13 @@
     },
     {
       "champion": "janna",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
+    },
+    {
+      "champion": "janna",
       "augment": "Twin Fire",
       "augmentSlug": "twin-fire",
       "tier": "A",
@@ -24344,6 +24841,13 @@
     },
     {
       "champion": "janna",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "janna",
       "augment": "Clown College",
       "augmentSlug": "clown-college",
       "tier": "C",
@@ -24388,6 +24892,13 @@
       "champion": "janna",
       "augment": "From Beginning To End",
       "augmentSlug": "from-beginning-to-end",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "janna",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -24806,6 +25317,13 @@
     },
     {
       "champion": "jarvaniv",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
+    },
+    {
+      "champion": "jarvaniv",
       "augment": "Twin Fire",
       "augmentSlug": "twin-fire",
       "tier": "A",
@@ -25058,6 +25576,13 @@
     },
     {
       "champion": "jax",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
+    },
+    {
+      "champion": "jax",
       "augment": "Triggered Inferno",
       "augmentSlug": "triggered-inferno",
       "tier": "A",
@@ -25258,6 +25783,13 @@
       "augmentSlug": "tank-it-or-leave-it",
       "tier": "A",
       "ref": "mechanical:on_cast"
+    },
+    {
+      "champion": "jayce",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
     },
     {
       "champion": "jayce",
@@ -25905,6 +26437,13 @@
     },
     {
       "champion": "jhin",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
+    },
+    {
+      "champion": "jhin",
       "augment": "Typhoon",
       "augmentSlug": "typhoon",
       "tier": "A",
@@ -26378,6 +26917,13 @@
       "augmentSlug": "tickle-monster",
       "tier": "A",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "jinx",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
     },
     {
       "champion": "jinx",
@@ -28005,6 +28551,13 @@
     },
     {
       "champion": "karthus",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
+    },
+    {
+      "champion": "karthus",
       "augment": "Twin Fire",
       "augmentSlug": "twin-fire",
       "tier": "A",
@@ -28159,6 +28712,13 @@
     },
     {
       "champion": "karthus",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "karthus",
       "augment": "Clown College",
       "augmentSlug": "clown-college",
       "tier": "C",
@@ -28224,6 +28784,13 @@
       "champion": "karthus",
       "augment": "From Beginning To End",
       "augmentSlug": "from-beginning-to-end",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "karthus",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -28502,6 +29069,13 @@
     },
     {
       "champion": "kassadin",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
+    },
+    {
+      "champion": "kassadin",
       "augment": "Twin Fire",
       "augmentSlug": "twin-fire",
       "tier": "A",
@@ -28719,6 +29293,13 @@
     },
     {
       "champion": "kassadin",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "kassadin",
       "augment": "Clown College",
       "augmentSlug": "clown-college",
       "tier": "C",
@@ -28756,6 +29337,13 @@
       "champion": "kassadin",
       "augment": "From Beginning To End",
       "augmentSlug": "from-beginning-to-end",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "kassadin",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -29244,6 +29832,13 @@
     },
     {
       "champion": "kayle",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
+    },
+    {
+      "champion": "kayle",
       "augment": "Twin Fire",
       "augmentSlug": "twin-fire",
       "tier": "A",
@@ -29888,6 +30483,13 @@
     },
     {
       "champion": "kayn",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "kayn",
       "augment": "CRIMSON COBALT",
       "augmentSlug": "crimson-cobalt",
       "tier": "C",
@@ -29911,6 +30513,13 @@
       "champion": "kayn",
       "augment": "From Beginning To End",
       "augmentSlug": "from-beginning-to-end",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "kayn",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
       "tier": "C",
       "ref": "mechanical:ap_scaling"
     },
@@ -30238,6 +30847,13 @@
     },
     {
       "champion": "kennen",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
+    },
+    {
+      "champion": "kennen",
       "augment": "Twin Fire",
       "augmentSlug": "twin-fire",
       "tier": "A",
@@ -30406,6 +31022,13 @@
     },
     {
       "champion": "kennen",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "kennen",
       "augment": "Clown College",
       "augmentSlug": "clown-college",
       "tier": "C",
@@ -30487,6 +31110,13 @@
       "augmentSlug": "get-excited",
       "tier": "C",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "kennen",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
     },
     {
       "champion": "kennen",
@@ -31603,6 +32233,13 @@
     },
     {
       "champion": "kindred",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
+    },
+    {
+      "champion": "kindred",
       "augment": "Triggered Inferno",
       "augmentSlug": "triggered-inferno",
       "tier": "A",
@@ -32177,6 +32814,13 @@
     },
     {
       "champion": "kled",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "kled",
       "augment": "CRIMSON COBALT",
       "augmentSlug": "crimson-cobalt",
       "tier": "C",
@@ -32200,6 +32844,13 @@
       "champion": "kled",
       "augment": "From Beginning To End",
       "augmentSlug": "from-beginning-to-end",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "kled",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
       "tier": "C",
       "ref": "mechanical:ap_scaling"
     },
@@ -32398,6 +33049,13 @@
       "augmentSlug": "takeem-down-down-down",
       "tier": "A",
       "ref": "mechanical:on_cast"
+    },
+    {
+      "champion": "kogmaw",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
     },
     {
       "champion": "kogmaw",
@@ -33486,6 +34144,13 @@
     },
     {
       "champion": "leblanc",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "leblanc",
       "augment": "CRIMSON COBALT",
       "augmentSlug": "crimson-cobalt",
       "tier": "C",
@@ -33553,6 +34218,13 @@
       "augmentSlug": "get-excited",
       "tier": "C",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "leblanc",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
     },
     {
       "champion": "leblanc",
@@ -34669,6 +35341,13 @@
     },
     {
       "champion": "lillia",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
+    },
+    {
+      "champion": "lillia",
       "augment": "Twin Fire",
       "augmentSlug": "twin-fire",
       "tier": "A",
@@ -34872,6 +35551,13 @@
     },
     {
       "champion": "lillia",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "lillia",
       "augment": "Clown College",
       "augmentSlug": "clown-college",
       "tier": "C",
@@ -34946,6 +35632,13 @@
       "augmentSlug": "get-excited",
       "tier": "C",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "lillia",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
     },
     {
       "champion": "lillia",
@@ -35327,6 +36020,13 @@
     },
     {
       "champion": "lissandra",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
+    },
+    {
+      "champion": "lissandra",
       "augment": "Twin Fire",
       "augmentSlug": "twin-fire",
       "tier": "A",
@@ -35467,6 +36167,13 @@
     },
     {
       "champion": "lissandra",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "lissandra",
       "augment": "Clown College",
       "augmentSlug": "clown-college",
       "tier": "C",
@@ -35555,6 +36262,13 @@
       "augmentSlug": "get-excited",
       "tier": "C",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "lissandra",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
     },
     {
       "champion": "lissandra",
@@ -36699,6 +37413,13 @@
     },
     {
       "champion": "lulu",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
+    },
+    {
+      "champion": "lulu",
       "augment": "Twin Fire",
       "augmentSlug": "twin-fire",
       "tier": "A",
@@ -36839,6 +37560,13 @@
     },
     {
       "champion": "lulu",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "lulu",
       "augment": "Clown College",
       "augmentSlug": "clown-college",
       "tier": "C",
@@ -36911,6 +37639,13 @@
       "champion": "lulu",
       "augment": "From Beginning To End",
       "augmentSlug": "from-beginning-to-end",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "lulu",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -37245,6 +37980,13 @@
     },
     {
       "champion": "lux",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
+    },
+    {
+      "champion": "lux",
       "augment": "Twin Fire",
       "augmentSlug": "twin-fire",
       "tier": "A",
@@ -37455,6 +38197,13 @@
     },
     {
       "champion": "lux",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "lux",
       "augment": "Clown College",
       "augmentSlug": "clown-college",
       "tier": "C",
@@ -37485,6 +38234,13 @@
       "champion": "lux",
       "augment": "From Beginning To End",
       "augmentSlug": "from-beginning-to-end",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "lux",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -37837,6 +38593,13 @@
       "augmentSlug": "tank-it-or-leave-it",
       "tier": "A",
       "ref": "mechanical:on_cast"
+    },
+    {
+      "champion": "malphite",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
     },
     {
       "champion": "malphite",
@@ -38456,6 +39219,13 @@
     },
     {
       "champion": "malzahar",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
+    },
+    {
+      "champion": "malzahar",
       "augment": "Twin Fire",
       "augmentSlug": "twin-fire",
       "tier": "A",
@@ -38631,6 +39401,13 @@
     },
     {
       "champion": "malzahar",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "malzahar",
       "augment": "Clown College",
       "augmentSlug": "clown-college",
       "tier": "C",
@@ -38696,6 +39473,13 @@
       "champion": "malzahar",
       "augment": "From Beginning To End",
       "augmentSlug": "from-beginning-to-end",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "malzahar",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -39023,6 +39807,13 @@
     },
     {
       "champion": "maokai",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
+    },
+    {
+      "champion": "maokai",
       "augment": "Upgrade Ravenous Hydra",
       "augmentSlug": "upgrade-ravenous-hydra",
       "tier": "A",
@@ -39149,6 +39940,13 @@
     },
     {
       "champion": "maokai",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "maokai",
       "augment": "Clown College",
       "augmentSlug": "clown-college",
       "tier": "C",
@@ -39172,6 +39970,13 @@
       "champion": "maokai",
       "augment": "Flashbang",
       "augmentSlug": "flashbang",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "maokai",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -40213,6 +41018,13 @@
     },
     {
       "champion": "milio",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
+    },
+    {
+      "champion": "milio",
       "augment": "Twin Fire",
       "augmentSlug": "twin-fire",
       "tier": "A",
@@ -40388,6 +41200,13 @@
     },
     {
       "champion": "milio",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "milio",
       "augment": "Clown College",
       "augmentSlug": "clown-college",
       "tier": "C",
@@ -40425,6 +41244,13 @@
       "champion": "milio",
       "augment": "From Beginning To End",
       "augmentSlug": "from-beginning-to-end",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "milio",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -40889,6 +41715,13 @@
       "augmentSlug": "tickle-monster",
       "tier": "A",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "missfortune",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
     },
     {
       "champion": "missfortune",
@@ -41764,6 +42597,13 @@
       "augmentSlug": "slap-around",
       "tier": "A",
       "ref": "mechanical:dot_synergy"
+    },
+    {
+      "champion": "mordekaiser",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
     },
     {
       "champion": "mordekaiser",
@@ -42152,6 +42992,13 @@
     },
     {
       "champion": "morgana",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
+    },
+    {
+      "champion": "morgana",
       "augment": "Twin Fire",
       "augmentSlug": "twin-fire",
       "tier": "A",
@@ -42299,6 +43146,13 @@
     },
     {
       "champion": "morgana",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "morgana",
       "augment": "Clown College",
       "augmentSlug": "clown-college",
       "tier": "C",
@@ -42387,6 +43241,13 @@
       "augmentSlug": "get-excited",
       "tier": "C",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "morgana",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
     },
     {
       "champion": "morgana",
@@ -43041,6 +43902,13 @@
     },
     {
       "champion": "naafiri",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "naafiri",
       "augment": "CRIMSON COBALT",
       "augmentSlug": "crimson-cobalt",
       "tier": "C",
@@ -43064,6 +43932,13 @@
       "champion": "naafiri",
       "augment": "From Beginning To End",
       "augmentSlug": "from-beginning-to-end",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "naafiri",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
       "tier": "C",
       "ref": "mechanical:ap_scaling"
     },
@@ -43384,6 +44259,13 @@
     },
     {
       "champion": "nami",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
+    },
+    {
+      "champion": "nami",
       "augment": "Tripleshot",
       "augmentSlug": "tripleshot",
       "tier": "A",
@@ -43573,6 +44455,13 @@
     },
     {
       "champion": "nami",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "nami",
       "augment": "Clown College",
       "augmentSlug": "clown-college",
       "tier": "C",
@@ -43617,6 +44506,13 @@
       "champion": "nami",
       "augment": "From Beginning To End",
       "augmentSlug": "from-beginning-to-end",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "nami",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -44378,6 +45274,13 @@
     },
     {
       "champion": "nautilus",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
+    },
+    {
+      "champion": "nautilus",
       "augment": "Twin Fire",
       "augmentSlug": "twin-fire",
       "tier": "A",
@@ -44525,6 +45428,13 @@
     },
     {
       "champion": "nautilus",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "nautilus",
       "augment": "Clown College",
       "augmentSlug": "clown-college",
       "tier": "C",
@@ -44634,6 +45544,13 @@
       "augmentSlug": "get-excited",
       "tier": "C",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "nautilus",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
     },
     {
       "champion": "nautilus",
@@ -44973,6 +45890,13 @@
     },
     {
       "champion": "neeko",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
+    },
+    {
+      "champion": "neeko",
       "augment": "Adaptive Ward",
       "augmentSlug": "adaptive-ward",
       "tier": "B",
@@ -45162,6 +46086,13 @@
     },
     {
       "champion": "neeko",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "neeko",
       "augment": "Clown College",
       "augmentSlug": "clown-college",
       "tier": "C",
@@ -45192,6 +46123,13 @@
       "champion": "neeko",
       "augment": "From Beginning To End",
       "augmentSlug": "from-beginning-to-end",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "neeko",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -45481,6 +46419,13 @@
       "augmentSlug": "takeem-down-down-down",
       "tier": "A",
       "ref": "mechanical:on_cast"
+    },
+    {
+      "champion": "nidalee",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
     },
     {
       "champion": "nidalee",
@@ -46240,6 +47185,13 @@
     },
     {
       "champion": "nilah",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "nilah",
       "augment": "CRIMSON COBALT",
       "augmentSlug": "crimson-cobalt",
       "tier": "C",
@@ -46270,6 +47222,13 @@
       "champion": "nilah",
       "augment": "From Beginning To End",
       "augmentSlug": "from-beginning-to-end",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "nilah",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
       "tier": "C",
       "ref": "mechanical:ap_scaling"
     },
@@ -46716,6 +47675,13 @@
     },
     {
       "champion": "nocturne",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
+    },
+    {
+      "champion": "nocturne",
       "augment": "Twin Fire",
       "augmentSlug": "twin-fire",
       "tier": "A",
@@ -47129,6 +48095,13 @@
     },
     {
       "champion": "nunu",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
+    },
+    {
+      "champion": "nunu",
       "augment": "Twin Fire",
       "augmentSlug": "twin-fire",
       "tier": "A",
@@ -47318,6 +48291,13 @@
     },
     {
       "champion": "nunu",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "nunu",
       "augment": "Clown College",
       "augmentSlug": "clown-college",
       "tier": "C",
@@ -47355,6 +48335,13 @@
       "champion": "nunu",
       "augment": "From Beginning To End",
       "augmentSlug": "from-beginning-to-end",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "nunu",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -47661,6 +48648,13 @@
     },
     {
       "champion": "olaf",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
+    },
+    {
+      "champion": "olaf",
       "augment": "Twin Fire",
       "augmentSlug": "twin-fire",
       "tier": "A",
@@ -47885,6 +48879,13 @@
     },
     {
       "champion": "olaf",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "olaf",
       "augment": "Clown College",
       "augmentSlug": "clown-college",
       "tier": "C",
@@ -47936,6 +48937,13 @@
       "champion": "olaf",
       "augment": "From Beginning To End",
       "augmentSlug": "from-beginning-to-end",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "olaf",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
       "tier": "C",
       "ref": "mechanical:ap_scaling"
     },
@@ -48319,6 +49327,13 @@
     },
     {
       "champion": "orianna",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
+    },
+    {
+      "champion": "orianna",
       "augment": "Twin Fire",
       "augmentSlug": "twin-fire",
       "tier": "A",
@@ -48494,6 +49509,13 @@
     },
     {
       "champion": "orianna",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "orianna",
       "augment": "Clown College",
       "augmentSlug": "clown-college",
       "tier": "C",
@@ -48566,6 +49588,13 @@
       "champion": "orianna",
       "augment": "From Beginning To End",
       "augmentSlug": "from-beginning-to-end",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "orianna",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -48883,6 +49912,13 @@
       "augmentSlug": "tooth-fairy",
       "tier": "A",
       "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "ornn",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
     },
     {
       "champion": "ornn",
@@ -51420,6 +52456,13 @@
     },
     {
       "champion": "qiyana",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "qiyana",
       "augment": "CRIMSON COBALT",
       "augmentSlug": "crimson-cobalt",
       "tier": "C",
@@ -51443,6 +52486,13 @@
       "champion": "qiyana",
       "augment": "From Beginning To End",
       "augmentSlug": "from-beginning-to-end",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "qiyana",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
       "tier": "C",
       "ref": "mechanical:ap_scaling"
     },
@@ -52463,6 +53513,13 @@
     },
     {
       "champion": "rakan",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "rakan",
       "augment": "CRIMSON COBALT",
       "augmentSlug": "crimson-cobalt",
       "tier": "C",
@@ -52530,6 +53587,13 @@
       "augmentSlug": "get-excited",
       "tier": "C",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "rakan",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
     },
     {
       "champion": "rakan",
@@ -52876,6 +53940,13 @@
     },
     {
       "champion": "rammus",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
+    },
+    {
+      "champion": "rammus",
       "augment": "Twin Fire",
       "augmentSlug": "twin-fire",
       "tier": "A",
@@ -53009,6 +54080,13 @@
     },
     {
       "champion": "rammus",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "rammus",
       "augment": "Clown College",
       "augmentSlug": "clown-college",
       "tier": "C",
@@ -53083,6 +54161,13 @@
       "augmentSlug": "get-excited",
       "tier": "C",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "rammus",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
     },
     {
       "champion": "rammus",
@@ -55872,6 +56957,13 @@
     },
     {
       "champion": "riven",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
+    },
+    {
+      "champion": "riven",
       "augment": "Twin Fire",
       "augmentSlug": "twin-fire",
       "tier": "A",
@@ -55963,6 +57055,13 @@
     },
     {
       "champion": "riven",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "riven",
       "augment": "CRIMSON COBALT",
       "augmentSlug": "crimson-cobalt",
       "tier": "C",
@@ -56002,6 +57101,13 @@
       "augmentSlug": "fruitify",
       "tier": "C",
       "ref": "mechanical:mana_scaling"
+    },
+    {
+      "champion": "riven",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
     },
     {
       "champion": "riven",
@@ -56341,6 +57447,13 @@
     },
     {
       "champion": "rumble",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
+    },
+    {
+      "champion": "rumble",
       "augment": "Twin Fire",
       "augmentSlug": "twin-fire",
       "tier": "A",
@@ -56530,6 +57643,13 @@
     },
     {
       "champion": "rumble",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "rumble",
       "augment": "Clown College",
       "augmentSlug": "clown-college",
       "tier": "C",
@@ -56567,6 +57687,13 @@
       "champion": "rumble",
       "augment": "From Beginning To End",
       "augmentSlug": "from-beginning-to-end",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "rumble",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -56922,6 +58049,13 @@
     },
     {
       "champion": "ryze",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
+    },
+    {
+      "champion": "ryze",
       "augment": "Adaptive Ward",
       "augmentSlug": "adaptive-ward",
       "tier": "B",
@@ -57097,6 +58231,13 @@
     },
     {
       "champion": "ryze",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "ryze",
       "augment": "Clown College",
       "augmentSlug": "clown-college",
       "tier": "C",
@@ -57178,6 +58319,13 @@
       "augmentSlug": "get-excited",
       "tier": "C",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "ryze",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
     },
     {
       "champion": "ryze",
@@ -57776,6 +58924,13 @@
     },
     {
       "champion": "samira",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "samira",
       "augment": "CRIMSON COBALT",
       "augmentSlug": "crimson-cobalt",
       "tier": "C",
@@ -57792,6 +58947,13 @@
       "champion": "samira",
       "augment": "From Beginning To End",
       "augmentSlug": "from-beginning-to-end",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "samira",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
       "tier": "C",
       "ref": "mechanical:ap_scaling"
     },
@@ -58161,6 +59323,13 @@
     },
     {
       "champion": "sejuani",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
+    },
+    {
+      "champion": "sejuani",
       "augment": "Ultimate Awakening",
       "augmentSlug": "ultimate-awakening",
       "tier": "A",
@@ -58371,6 +59540,13 @@
     },
     {
       "champion": "sejuani",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "sejuani",
       "augment": "Clown College",
       "augmentSlug": "clown-college",
       "tier": "C",
@@ -58401,6 +59577,13 @@
       "champion": "sejuani",
       "augment": "From Beginning To End",
       "augmentSlug": "from-beginning-to-end",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "sejuani",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -58739,6 +59922,13 @@
       "augmentSlug": "tickle-monster",
       "tier": "A",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "senna",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
     },
     {
       "champion": "senna",
@@ -59631,6 +60821,13 @@
     },
     {
       "champion": "sett",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
+    },
+    {
+      "champion": "sett",
       "augment": "Twin Fire",
       "augmentSlug": "twin-fire",
       "tier": "A",
@@ -59750,6 +60947,13 @@
     },
     {
       "champion": "sett",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "sett",
       "augment": "CRIMSON COBALT",
       "augmentSlug": "crimson-cobalt",
       "tier": "C",
@@ -59796,6 +61000,13 @@
       "augmentSlug": "fruitify",
       "tier": "C",
       "ref": "mechanical:mana_scaling"
+    },
+    {
+      "champion": "sett",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
     },
     {
       "champion": "sett",
@@ -60303,6 +61514,13 @@
     },
     {
       "champion": "shaco",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
+    },
+    {
+      "champion": "shaco",
       "augment": "Triggered Inferno",
       "augmentSlug": "triggered-inferno",
       "tier": "A",
@@ -60688,6 +61906,13 @@
     },
     {
       "champion": "shen",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "shen",
       "augment": "CRIMSON COBALT",
       "augmentSlug": "crimson-cobalt",
       "tier": "C",
@@ -60762,6 +61987,13 @@
       "augmentSlug": "get-excited",
       "tier": "C",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "shen",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
     },
     {
       "champion": "shen",
@@ -61075,6 +62307,13 @@
       "champion": "shyvana",
       "augment": "Empowered By The Faithful",
       "augmentSlug": "empowered-by-the-faithful",
+      "tier": "A",
+      "ref": "mechanical:execute"
+    },
+    {
+      "champion": "shyvana",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
       "tier": "A",
       "ref": "mechanical:execute"
     },
@@ -61276,6 +62515,13 @@
     },
     {
       "champion": "shyvana",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "shyvana",
       "augment": "Clown College",
       "augmentSlug": "clown-college",
       "tier": "C",
@@ -61320,6 +62566,13 @@
       "champion": "shyvana",
       "augment": "From Downtown",
       "augmentSlug": "from-downtown",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "shyvana",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -61843,6 +63096,13 @@
     },
     {
       "champion": "sion",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
+    },
+    {
+      "champion": "sion",
       "augment": "Upgrade Ravenous Hydra",
       "augmentSlug": "upgrade-ravenous-hydra",
       "tier": "A",
@@ -62256,6 +63516,13 @@
     },
     {
       "champion": "sivir",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
+    },
+    {
+      "champion": "sivir",
       "augment": "Twin Fire",
       "augmentSlug": "twin-fire",
       "tier": "A",
@@ -62568,6 +63835,13 @@
       "augmentSlug": "titans-resolve",
       "tier": "A",
       "ref": "mechanical:dot_synergy"
+    },
+    {
+      "champion": "skarner",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
     },
     {
       "champion": "skarner",
@@ -63152,6 +64426,13 @@
     },
     {
       "champion": "smolder",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
+    },
+    {
+      "champion": "smolder",
       "augment": "Twin Fire",
       "augmentSlug": "twin-fire",
       "tier": "A",
@@ -63901,6 +65182,13 @@
     },
     {
       "champion": "soraka",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
+    },
+    {
+      "champion": "soraka",
       "augment": "Twin Fire",
       "augmentSlug": "twin-fire",
       "tier": "A",
@@ -64062,6 +65350,13 @@
     },
     {
       "champion": "soraka",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "soraka",
       "augment": "Clown College",
       "augmentSlug": "clown-college",
       "tier": "C",
@@ -64134,6 +65429,13 @@
       "champion": "soraka",
       "augment": "From Beginning To End",
       "augmentSlug": "from-beginning-to-end",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "soraka",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -65147,6 +66449,13 @@
     },
     {
       "champion": "sylas",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "sylas",
       "augment": "CRIMSON COBALT",
       "augmentSlug": "crimson-cobalt",
       "tier": "C",
@@ -65170,6 +66479,13 @@
       "champion": "sylas",
       "augment": "From Beginning To End",
       "augmentSlug": "from-beginning-to-end",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "sylas",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -65420,6 +66736,13 @@
     },
     {
       "champion": "syndra",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
+    },
+    {
+      "champion": "syndra",
       "augment": "Twin Fire",
       "augmentSlug": "twin-fire",
       "tier": "A",
@@ -65588,6 +66911,13 @@
     },
     {
       "champion": "syndra",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "syndra",
       "augment": "Clown College",
       "augmentSlug": "clown-college",
       "tier": "C",
@@ -65653,6 +66983,13 @@
       "champion": "syndra",
       "augment": "From Beginning To End",
       "augmentSlug": "from-beginning-to-end",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "syndra",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -66029,6 +67366,13 @@
     },
     {
       "champion": "tahmkench",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
+    },
+    {
+      "champion": "tahmkench",
       "augment": "Adaptive Ward",
       "augmentSlug": "adaptive-ward",
       "tier": "B",
@@ -66176,6 +67520,13 @@
     },
     {
       "champion": "tahmkench",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "tahmkench",
       "augment": "Clown College",
       "augmentSlug": "clown-college",
       "tier": "C",
@@ -66257,6 +67608,13 @@
       "augmentSlug": "get-excited",
       "tier": "C",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "tahmkench",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
     },
     {
       "champion": "tahmkench",
@@ -66827,6 +68185,13 @@
     },
     {
       "champion": "taliyah",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "taliyah",
       "augment": "CRIMSON COBALT",
       "augmentSlug": "crimson-cobalt",
       "tier": "C",
@@ -66894,6 +68259,13 @@
       "augmentSlug": "get-excited",
       "tier": "C",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "taliyah",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
     },
     {
       "champion": "taliyah",
@@ -68514,6 +69886,13 @@
     },
     {
       "champion": "thresh",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "thresh",
       "augment": "CRIMSON COBALT",
       "augmentSlug": "crimson-cobalt",
       "tier": "C",
@@ -68579,6 +69958,13 @@
       "champion": "thresh",
       "augment": "From Beginning To End",
       "augmentSlug": "from-beginning-to-end",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "thresh",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -68924,6 +70310,13 @@
       "augmentSlug": "tickle-monster",
       "tier": "A",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "tristana",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
     },
     {
       "champion": "tristana",
@@ -69648,6 +71041,13 @@
     },
     {
       "champion": "trundle",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "trundle",
       "augment": "Clown College",
       "augmentSlug": "clown-college",
       "tier": "C",
@@ -69699,6 +71099,13 @@
       "champion": "trundle",
       "augment": "From Beginning To End",
       "augmentSlug": "from-beginning-to-end",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "trundle",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
       "tier": "C",
       "ref": "mechanical:ap_scaling"
     },
@@ -69995,6 +71402,13 @@
       "augmentSlug": "tickle-monster",
       "tier": "A",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "tryndamere",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
     },
     {
       "champion": "tryndamere",
@@ -70674,6 +72088,13 @@
       "augmentSlug": "tickle-monster",
       "tier": "A",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "twistedfate",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
     },
     {
       "champion": "twistedfate",
@@ -71279,6 +72700,13 @@
     },
     {
       "champion": "twitch",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "twitch",
       "augment": "CRIMSON COBALT",
       "augmentSlug": "crimson-cobalt",
       "tier": "C",
@@ -71309,6 +72737,13 @@
       "champion": "twitch",
       "augment": "From Beginning To End",
       "augmentSlug": "from-beginning-to-end",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "twitch",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
       "tier": "C",
       "ref": "mechanical:ap_scaling"
     },
@@ -72161,6 +73596,13 @@
     },
     {
       "champion": "urgot",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
+    },
+    {
+      "champion": "urgot",
       "augment": "Triggered Inferno",
       "augmentSlug": "triggered-inferno",
       "tier": "A",
@@ -72245,6 +73687,13 @@
     },
     {
       "champion": "urgot",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "urgot",
       "augment": "CRIMSON COBALT",
       "augmentSlug": "crimson-cobalt",
       "tier": "C",
@@ -72282,6 +73731,13 @@
       "champion": "urgot",
       "augment": "From Beginning To End",
       "augmentSlug": "from-beginning-to-end",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "urgot",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
       "tier": "C",
       "ref": "mechanical:ap_scaling"
     },
@@ -72767,6 +74223,13 @@
       "augmentSlug": "searing-dawn",
       "tier": "A",
       "ref": "mechanical:on_cast"
+    },
+    {
+      "champion": "varus",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
     },
     {
       "champion": "varus",
@@ -73582,6 +75045,13 @@
     },
     {
       "champion": "veigar",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
+    },
+    {
+      "champion": "veigar",
       "augment": "Twin Fire",
       "augmentSlug": "twin-fire",
       "tier": "A",
@@ -73750,6 +75220,13 @@
     },
     {
       "champion": "veigar",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "veigar",
       "augment": "Clown College",
       "augmentSlug": "clown-college",
       "tier": "C",
@@ -73815,6 +75292,13 @@
       "champion": "veigar",
       "augment": "From Beginning To End",
       "augmentSlug": "from-beginning-to-end",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "veigar",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -74310,6 +75794,13 @@
     },
     {
       "champion": "velkoz",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
+    },
+    {
+      "champion": "velkoz",
       "augment": "Triggered Inferno",
       "augmentSlug": "triggered-inferno",
       "tier": "A",
@@ -74506,6 +75997,13 @@
     },
     {
       "champion": "velkoz",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "velkoz",
       "augment": "Clown College",
       "augmentSlug": "clown-college",
       "tier": "C",
@@ -74536,6 +76034,13 @@
       "champion": "velkoz",
       "augment": "From Beginning To End",
       "augmentSlug": "from-beginning-to-end",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "velkoz",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -74989,6 +76494,13 @@
     },
     {
       "champion": "vex",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "vex",
       "augment": "CRIMSON COBALT",
       "augmentSlug": "crimson-cobalt",
       "tier": "C",
@@ -75063,6 +76575,13 @@
       "augmentSlug": "get-excited",
       "tier": "C",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "vex",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
     },
     {
       "champion": "vex",
@@ -76239,6 +77758,13 @@
       "augmentSlug": "tooth-fairy",
       "tier": "A",
       "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "viego",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
     },
     {
       "champion": "viego",
@@ -76851,6 +78377,13 @@
     },
     {
       "champion": "vladimir",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
+    },
+    {
+      "champion": "vladimir",
       "augment": "Twin Fire",
       "augmentSlug": "twin-fire",
       "tier": "A",
@@ -77061,6 +78594,13 @@
     },
     {
       "champion": "vladimir",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "vladimir",
       "augment": "Clown College",
       "augmentSlug": "clown-college",
       "tier": "C",
@@ -77098,6 +78638,13 @@
       "champion": "vladimir",
       "augment": "From Beginning To End",
       "augmentSlug": "from-beginning-to-end",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "vladimir",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -77516,6 +79063,13 @@
     },
     {
       "champion": "volibear",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
+    },
+    {
+      "champion": "volibear",
       "augment": "Twin Fire",
       "augmentSlug": "twin-fire",
       "tier": "A",
@@ -78076,6 +79630,13 @@
     },
     {
       "champion": "warwick",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
+    },
+    {
+      "champion": "warwick",
       "augment": "Twin Fire",
       "augmentSlug": "twin-fire",
       "tier": "A",
@@ -78468,6 +80029,13 @@
     },
     {
       "champion": "xayah",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
+    },
+    {
+      "champion": "xayah",
       "augment": "Twin Fire",
       "augmentSlug": "twin-fire",
       "tier": "A",
@@ -78706,6 +80274,13 @@
     },
     {
       "champion": "xerath",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
+    },
+    {
+      "champion": "xerath",
       "augment": "Twin Fire",
       "augmentSlug": "twin-fire",
       "tier": "A",
@@ -78916,6 +80491,13 @@
     },
     {
       "champion": "xerath",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "xerath",
       "augment": "Clown College",
       "augmentSlug": "clown-college",
       "tier": "C",
@@ -78946,6 +80528,13 @@
       "champion": "xerath",
       "augment": "From Beginning To End",
       "augmentSlug": "from-beginning-to-end",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "xerath",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -79438,6 +81027,13 @@
       "augmentSlug": "tooth-fairy",
       "tier": "A",
       "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "xinzhao",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
     },
     {
       "champion": "xinzhao",
@@ -82889,6 +84485,13 @@
       "augmentSlug": "triggered-inferno",
       "tier": "B",
       "ref": "mechanical:lifesteal"
+    },
+    {
+      "champion": "zaahen",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
     },
     {
       "champion": "zaahen",
@@ -82922,6 +84525,13 @@
       "champion": "zaahen",
       "augment": "From Beginning To End",
       "augmentSlug": "from-beginning-to-end",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "zaahen",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
       "tier": "C",
       "ref": "mechanical:ap_scaling"
     },
@@ -83081,6 +84691,13 @@
     },
     {
       "champion": "zac",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
+    },
+    {
+      "champion": "zac",
       "augment": "Adaptive Ward",
       "augmentSlug": "adaptive-ward",
       "tier": "B",
@@ -83179,6 +84796,13 @@
     },
     {
       "champion": "zac",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "zac",
       "augment": "Clown College",
       "augmentSlug": "clown-college",
       "tier": "C",
@@ -83267,6 +84891,13 @@
       "augmentSlug": "get-excited",
       "tier": "C",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "zac",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
     },
     {
       "champion": "zac",
@@ -84502,6 +86133,13 @@
     },
     {
       "champion": "ziggs",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
+    },
+    {
+      "champion": "ziggs",
       "augment": "Twin Fire",
       "augmentSlug": "twin-fire",
       "tier": "A",
@@ -84719,6 +86357,13 @@
     },
     {
       "champion": "ziggs",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "ziggs",
       "augment": "Clown College",
       "augmentSlug": "clown-college",
       "tier": "C",
@@ -84756,6 +86401,13 @@
       "champion": "ziggs",
       "augment": "From Beginning To End",
       "augmentSlug": "from-beginning-to-end",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "ziggs",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -84999,6 +86651,13 @@
     },
     {
       "champion": "zilean",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
+    },
+    {
+      "champion": "zilean",
       "augment": "Twin Fire",
       "augmentSlug": "twin-fire",
       "tier": "A",
@@ -85174,6 +86833,13 @@
     },
     {
       "champion": "zilean",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "zilean",
       "augment": "Clown College",
       "augmentSlug": "clown-college",
       "tier": "C",
@@ -85255,6 +86921,13 @@
       "augmentSlug": "get-excited",
       "tier": "C",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "zilean",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
     },
     {
       "champion": "zilean",
@@ -85867,6 +87540,13 @@
     },
     {
       "champion": "zoe",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "zoe",
       "augment": "CRIMSON COBALT",
       "augmentSlug": "crimson-cobalt",
       "tier": "C",
@@ -85890,6 +87570,13 @@
       "champion": "zoe",
       "augment": "From Beginning To End",
       "augmentSlug": "from-beginning-to-end",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "zoe",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -86259,6 +87946,13 @@
     },
     {
       "champion": "zyra",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
+    },
+    {
+      "champion": "zyra",
       "augment": "Twin Fire",
       "augmentSlug": "twin-fire",
       "tier": "A",
@@ -86427,6 +88121,13 @@
     },
     {
       "champion": "zyra",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "zyra",
       "augment": "Clown College",
       "augmentSlug": "clown-college",
       "tier": "C",
@@ -86492,6 +88193,13 @@
       "champion": "zyra",
       "augment": "From Beginning To End",
       "augmentSlug": "from-beginning-to-end",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "zyra",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },

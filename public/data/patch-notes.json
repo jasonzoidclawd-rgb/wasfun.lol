@@ -5,7 +5,7 @@
   "sourceKind": "cdragon-structured-diff-v1",
   "status": "fresh",
   "sourceUrl": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-21-notes",
-  "scraped_at": "2026-10-23T00:32:05.818737Z",
+  "scraped_at": "2026-10-24T14:14:25.143052Z",
   "patches": [
     {
       "version": "26.21",
@@ -131,7 +131,57 @@
                 {
                   "label": "tooltip",
                   "before": "Your Abilities can Critically Strike for total damage. Gain Crit Chance . Bonus Damage:",
-                  "after": "Your Abilities can Critically Strike for increased damage. Gain Crit Chance . Damage Dealt to Champions:"
+                  "after": "Your Abilities can Critically Strike for increased damage. Gain Crit Chance . Damage Dealt to Champions:",
+                  "byLocale": {
+                    "de-de": {
+                      "before": "Deine Fähigkeiten können kritisch treffen und % Gesamtschaden verursachen. Du erhältst Chance auf kritische Treffer . Zusätzlicher Schaden:",
+                      "after": "Deine Fähigkeiten können kritisch treffen , um % erhöhten Schaden zu verursachen. Du erhältst Chance auf kritische Treffer . Verursachter Schaden an Champions:"
+                    },
+                    "es-mx": {
+                      "before": "Tus habilidades pueden asestar un golpe crítico que inflige un del daño total. Obtienes de Probabilidad de Golpe Crítico . Daño adicional:",
+                      "after": "Tus habilidades pueden asestar golpes críticos para infligir un de daño adicional. Obtienes de Probabilidad de Golpe Crítico . Daño infligido a campeones:"
+                    },
+                    "fr-fr": {
+                      "before": "Vos compétences peuvent infliger des coups critiques pour un total de de dégâts. Vous gagnez de chances de coup critique . Dégâts bonus : .",
+                      "after": "Vos compétences peuvent infliger des coups critiques pour de dégâts bonus. Vous gagnez de chances de coup critique . Dégâts infligés aux champions : ."
+                    },
+                    "ja-jp": {
+                      "before": "スキルに クリティカル 判定が付与され、クリティカル時に の合計ダメージを与える。 クリティカル率が 増加する。 追加ダメージ:",
+                      "after": "スキルが クリティカル判定 を持ち、 増加したダメージを与えられるようになる。 クリティカル率が 増加する。 チャンピオンに与えたダメージ量:"
+                    },
+                    "ko-kr": {
+                      "before": "스킬에 총 의 피해를 입히는 치명타 가 적용될 수 있습니다. 치명타 확률이 증가합니다. 추가 피해량:",
+                      "after": "스킬에 치명타 가 적용되어 증가한 피해를 입힐 수 있습니다. 치명타 확률 을 얻습니다. 챔피언에게 입힌 피해량:"
+                    },
+                    "pl-pl": {
+                      "before": "Twoje umiejętności mogą trafiać krytycznie , zadając obrażeń całkowitych. Zyskujesz szansy na trafienie krytyczne . Obrażenia dodatkowe: pkt.",
+                      "after": "Twoje umiejętności mogą trafić krytycznie , zadając zwiększonych obrażeń. Zyskujesz szansy na trafienie krytyczne . Obrażenia zadane bohaterom: pkt."
+                    },
+                    "pt-br": {
+                      "before": "Suas Habilidades podem causar Acerto Crítico de do dano total. Recebe de Chance de Crítico . Dano adicional:",
+                      "after": "Suas Habilidades podem provocar Acerto Crítico , causando a mais de dano. Recebe de Chance de Acerto Crítico . Dano causado a Campeões:"
+                    },
+                    "ru-ru": {
+                      "before": "Ваши умения могут наносить крит. урон ( урона всего). Вы получаете шанса крит. удара . Доп. урон:",
+                      "after": "Ваши умения могут наносить крит. урон (урон на выше). Вы получаете шанса крит. удара . Нанесенный чемпионам урон:"
+                    },
+                    "tr-tr": {
+                      "before": "Yeteneklerin kritik vuruş yaparak toplamda % Hasar verebilir. Kritik Vuruş İhtimali kazanırsın. İlave Hasar:",
+                      "after": "Yetenekler kritik vuruş yaparak % daha fazla hasar verebilir. Kritik Vuruş İhtimali kazanırsın. Şampiyonlara Verilen Hasar:"
+                    },
+                    "vi-vn": {
+                      "before": "Kỹ năng của bạn có thể Chí Mạng gây tổng cộng sát thương. Nhận Tỉ Lệ Chí Mạng . Sát Thương Cộng Thêm:",
+                      "after": "Kỹ Năng của bạn có thể Chí Mạng gây thêm sát thương. Nhận Tỉ Lệ Chí Mạng . Sát Thương Gây Lên Tướng:"
+                    },
+                    "zh-cn": {
+                      "before": "你的技能可以造成 暴击 ，造成 总伤害。 获得 暴击几率 。 额外伤害：",
+                      "after": "你的技能可可产生 暴击 以造成 额外伤害。 获得 暴击几率 。 已对英雄造成的伤害："
+                    },
+                    "zh-tw": {
+                      "before": "技能可造成 總傷害的 暴擊 。 增加 暴擊率 。 額外傷害：",
+                      "after": "你的技能可以 造成暴擊 ，造成 額外傷害。 增加 暴擊率 。 對英雄造成的傷害："
+                    }
+                  }
                 }
               ],
               "labels": [
@@ -770,7 +820,57 @@
                 {
                   "label": "description",
                   "before": "45 Ability Power 12% Heal and Shield Power 200% Base Mana Regen First Light Gain 3% Heal and Shield Power and 10 Ability Power per 100% Base Mana Regen .",
-                  "after": "45 Ability Power 12% Heal and Shield Power 200% Base Mana Regen First Light Gain 3% Heal and Shield Power and 15 Ability Power per 100% Base Mana Regen ."
+                  "after": "45 Ability Power 12% Heal and Shield Power 200% Base Mana Regen First Light Gain 3% Heal and Shield Power and 15 Ability Power per 100% Base Mana Regen .",
+                  "byLocale": {
+                    "de-de": {
+                      "before": "45 Fähigkeitsstärke 12 % Heil- und Schildkraft 200 % Grundwert für Manaregeneration Tagesanbruch Du erhältst 3 % Heil- und Schildkraft und 10 Fähigkeitsstärke pro 100 % des Grundwerts für Manaregeneration .",
+                      "after": "45 Fähigkeitsstärke 12 % Heil- und Schildkraft 200 % Grundwert für Manaregeneration Tagesanbruch Du erhältst 3 % Heil- und Schildkraft und 15 Fähigkeitsstärke pro 100 % des Grundwerts für Manaregeneration ."
+                    },
+                    "es-mx": {
+                      "before": "45 de Poder de Habilidad 12% de poder de curaciones y escudos 200% de Regen. de Maná Básica Primera Luz Obtienes un 3% de poder de curaciones y escudos y 10 de Poder de Habilidad por cada un 100% de Regen. de Maná básica .",
+                      "after": "45 de Poder de Habilidad 12% de poder de curaciones y escudos 200% de Regen. de Maná Básica Primera Luz Obtienes un 3% de poder de curaciones y escudos y 15 de Poder de Habilidad por cada un 100% de Regen. de Maná básica ."
+                    },
+                    "fr-fr": {
+                      "before": "+45 puissance +12% d'efficacité des soins et boucliers +200% de régénération de base du mana Première lumière Vous gagnez 3% d'efficacité des soins et boucliers et 10 puissance tous les 100% de régénération de base du mana .",
+                      "after": "+45 puissance +12% d'efficacité des soins et boucliers +200% de régénération de base du mana Première lumière Vous gagnez 3% d'efficacité des soins et boucliers et 15 puissance tous les 100% de régénération de base du mana ."
+                    },
+                    "ja-jp": {
+                      "before": "魔力 45 体力回復量とシールド量 12% 基本マナ自動回復 200% ファーストライト 基本マナ自動回復100% ごとに、 体力回復量およびシールド量が3% 、 魔力が10 増加する。",
+                      "after": "魔力 45 体力回復量とシールド量 12% 基本マナ自動回復 200% ファーストライト 基本マナ自動回復100% ごとに、 体力回復量およびシールド量が3% 、 魔力が15 増加する。"
+                    },
+                    "ko-kr": {
+                      "before": "주문력 45 체력 회복 및 보호막 12% 기본 마나 재생 200% 태초의 빛 기본 마나 재생 100% 당 체력 회복 및 보호막 효과가 3% , 주문력이 10 증가합니다.",
+                      "after": "주문력 45 체력 회복 및 보호막 12% 기본 마나 재생 200% 태초의 빛 기본 마나 재생 100% 당 체력 회복 및 보호막 효과가 3% , 주문력이 15 증가합니다."
+                    },
+                    "pl-pl": {
+                      "before": "45 pkt. mocy umiejętności 12% siły leczenia i tarcz 200% podstawowej regeneracji many Pierwsze Światło Zyskujesz 3% siły leczenia i tarcz oraz 10 pkt. mocy umiejętności za każde 100% podstawowej regeneracji many .",
+                      "after": "45 pkt. mocy umiejętności 12% siły leczenia i tarcz 200% podstawowej regeneracji many Pierwsze Światło Zyskujesz 3% siły leczenia i tarcz oraz 15 pkt. mocy umiejętności za każde 100% podstawowej regeneracji many ."
+                    },
+                    "pt-br": {
+                      "before": "45 de Poder de Habilidade 12% de Cura e Resistência do Escudo 200% de Regeneração de Mana base Primeira Luz Recebe 3% de cura e Resistência do Escudo e 10 de Poder de Habilidade a cada 100% de Regeneração de Mana base.",
+                      "after": "45 de Poder de Habilidade 12% de Cura e Resistência do Escudo 200% de Regeneração de Mana base Primeira Luz Recebe 3% de cura e Resistência do Escudo e 15 de Poder de Habilidade a cada 100% de Regeneração de Mana base."
+                    },
+                    "ru-ru": {
+                      "before": "45 силы умений 12% эффективности лечения и щитов 200% базового восстановления маны Первый луч Дает 3% эффективности лечения и щитов и 10 силы умений за каждые 100% баз. восст. маны .",
+                      "after": "45 силы умений 12% эффективности лечения и щитов 200% базового восстановления маны Первый луч Дает 3% эффективности лечения и щитов и 15 силы умений за каждые 100% баз. восст. маны ."
+                    },
+                    "tr-tr": {
+                      "before": "45 Yetenek Gücü %12 İyileştirme ve Kalkan Gücü %200 Taban Mana Yenilenmesi İlk Işık Her %100 Taban Mana Yenilenmesi başına %3 İyileştirme ve Kalkan Gücü ile 10 Yetenek Gücü kazandırır.",
+                      "after": "45 Yetenek Gücü %12 İyileştirme ve Kalkan Gücü %200 Taban Mana Yenilenmesi İlk Işık Her %100 Taban Mana Yenilenmesi başına %3 İyileştirme ve Kalkan Gücü ile 15 Yetenek Gücü kazandırır."
+                    },
+                    "vi-vn": {
+                      "before": "45 Sức Mạnh Phép Thuật 12% Sức Mạnh Lá Chắn và Hồi Máu 200% Hồi Năng Lượng Cơ Bản Nhất Quang Tăng 3% Sức Mạnh Hồi Máu & Tạo Lá Chắn và 10 Sức Mạnh Phép Thuật với mỗi 100% Hồi Năng Lượng Cơ Bản .",
+                      "after": "45 Sức Mạnh Phép Thuật 12% Sức Mạnh Lá Chắn và Hồi Máu 200% Hồi Năng Lượng Cơ Bản Nhất Quang Tăng 3% Sức Mạnh Hồi Máu & Tạo Lá Chắn và 15 Sức Mạnh Phép Thuật với mỗi 100% Hồi Năng Lượng Cơ Bản ."
+                    },
+                    "zh-cn": {
+                      "before": "45 法术强度 12% 治疗和护盾强度 200% 基础法力回复 最初之光 每 100%基础法力回复 获得 3%治疗和护盾强度 和 10法术强度 。",
+                      "after": "45 法术强度 12% 治疗和护盾强度 200% 基础法力回复 最初之光 每 100%基础法力回复 获得 3%治疗和护盾强度 和 15法术强度 。"
+                    },
+                    "zh-tw": {
+                      "before": "45 魔法攻擊 12% 治療及護盾強度 200% 基礎魔力回復 曙光 每有 100%基礎魔力回復 ，便增加 3%治療、護盾量 與 10魔攻 。",
+                      "after": "45 魔法攻擊 12% 治療及護盾強度 200% 基礎魔力回復 曙光 每有 100%基礎魔力回復 ，便增加 3%治療、護盾量 與 15魔攻 。"
+                    }
+                  }
                 }
               ],
               "labels": [
@@ -958,7 +1058,57 @@
                 {
                   "label": "description",
                   "before": "Active - Consume: Serves a scrumptious scoop to a nearby Poro, causing it to grow in size. This savory blend of Avarosan hen and Freljordian herbs—now finished with a touch of refined Demacian sugarcraft—contains the essential nutrients necessary to keep your Poro positively radiant. All proceeds will be donated towards the Cloudfield Youth Choir. Help a Demacian child afford an etwahl, today!",
-                  "after": "Active - Consume: Serves a scrumptious scoop to a nearby Poro, causing it to grow in size. This dazzling confection, coated in sugar crystals, contains all the essential ingredients to keep a Poro sparkling from every angle. Best served under a spotlight. Side effects may include spontaneous dancing, irresistible stage presence, and a fever for the dance floor!"
+                  "after": "Active - Consume: Serves a scrumptious scoop to a nearby Poro, causing it to grow in size. This dazzling confection, coated in sugar crystals, contains all the essential ingredients to keep a Poro sparkling from every angle. Best served under a spotlight. Side effects may include spontaneous dancing, irresistible stage presence, and a fever for the dance floor!",
+                  "byLocale": {
+                    "de-de": {
+                      "before": "Aktiv – Konsumieren: Dient einem Poro in der Nähe als Leckerchen, das ihn größer werden lässt. Diese schmackhafte Mischung aus Avarosa-Hühnchen und Kräutern aus Freljord – geschmacklich abgerundet von demacianischen Zuckerbäckern – enthält alle wichtigen Nährstoffe, die dein Poro braucht, um kerngesund bleiben. Der gesamte Erlös wird an den Wolkenfelder Jugendchor gespendet. Hilf noch heute einem Kind aus Demacia, sich ein Etwahl leisten zu können!",
+                      "after": "Aktiv – Konsumieren: Dient einem Poro in der Nähe als Leckerchen, das ihn größer werden lässt. Diese umwerfende, mit Zuckerkristallen überzogene Süßigkeit enthält alle wichtigen Zutaten, um einen Poro aus jedem Blickwinkel funkeln zu lassen. Wird am besten unter einem Scheinwerfer serviert. Nebenwirkungen können spontanes Tanzen, eine unwiderstehliche Bühnenpräsenz und Tanzflächenfieber sein!"
+                    },
+                    "es-mx": {
+                      "before": "Activa, Consumir: Le obsequia una deliciosa galletita a un poro cercano y lo hace crecer. Una sabrosa mezcla de carne de gallina avarosana y hierbas frescas de El Fréljord, ahora con un toque de fina repostería demaciana. Contiene los nutrientes esenciales para que tu poro esté siempre radiante. Todas las ganancias se donarán al Coro Juvenil de Cloudfield. ¡Ayuda a un niño demaciano a comprarse un etwahl hoy mismo!",
+                      "after": "Activa, Consumir: Le obsequia una deliciosa galletita a un poro cercano y lo hace crecer. Este deslumbrante dulce, espolvoreado con cristales de azúcar, contiene todos los ingredientes esenciales para hacer que un poro brille desde todos los ángulos. Se disfruta mejor bajo un reflector. Los efectos secundarios pueden incluir baile espontáneo, una presencia escénica irresistible, ¡y unas ganas irrefrenables de salir a bailar!"
+                    },
+                    "fr-fr": {
+                      "before": "Propriété active - Consommation : sert une bonne ration à un Poro proche, ce qui le fait grandir. Ce mélange savoureux de poule avarosane et d'herbes du Freljord, désormais sublimé par une touche raffinée de confiserie demacienne, contient les nutriments essentiels pour aider votre Poro à garder tout son éclat. L'intégralité des bénéfices sera reversée au Chœur des jeunes de Nimbechamp. Aidez un enfant demacien à s'offrir un etwahl, aujourd'hui !",
+                      "after": "Propriété active - Consommation : Une bonne ration est servie à un Poro proche, ce qui le fait grandir. Cette confiserie étincelante, enrobée de cristaux de sucre, contient tous les ingrédients indispensables pour qu'un Poro brille de mille feux. À savourer sous les projecteurs. Les effets secondaires peuvent inclure une envie irrésistible de danser, une présence scénique exceptionnelle et une véritable fièvre du dancefloor !"
+                    },
+                    "ja-jp": {
+                      "before": "発動効果 - 消費: 近くにいるポロに美味しいおやつを食べさせてサイズを大きくする。 アヴァローサ産の鶏肉とフレヨルド産ハーブをブレンドして、仕上げに洗練されたデマーシアのシュガークラフトが追加された風味豊かな一品は、ポロをポジティブに輝かせるために必要な栄養をしっかり含んでいます。 収益はすべて、クラウドフィールド少年合唱団に寄付されます。デマーシアの子供たちにエトワールを届ける活動を、今すぐ支援しましょう！",
+                      "after": "発動効果 - 消費: 近くにいるポロに美味しいおやつを食べさせてサイズを大きくする。 砂糖のクリスタルでコーティングされたこの眩しいお菓子には、ポロがどこから見てもキラキラ輝けるようにするための材料が含まれている。スポットライトの下で食べるのがおススメ。副作用: 衝動的なダンス、ステージにおける圧倒的な存在感、そしてダンスフロアに対する情熱！"
+                    },
+                    "ko-kr": {
+                      "before": "사용 시 - 소모: 근처에 있는 포로에게 맛있는 간식을 주세요. 간식을 받은 포로가 커집니다. 아바로사 암탉과 프렐요드산 허브로 맛있게 조리되어 데마시아 설탕 공예가가 마무리한 영양 만점 요리. 포로에게 먹이면 포로의 털에 윤기가 흐릅니다. 수익금은 전액 클라우드필드 청소년 합창단에 기부됩니다. 데마시아 어린이가 에트왈을 장만할 수 있도록 도와주세요!",
+                      "after": "사용 시 - 소모: 주변에 있는 포로에게 맛있는 간식을 주세요. 간식을 받은 포로가 커집니다. 설탕 결정으로 둘러싸인 이 눈부신 과자에는 포로를 어느 각도에서나 반짝이게 해 주는 핵심 성분이 모두 담겨 있습니다. 스포트라이트 아래에서 맛봐야 제맛입니다. 단, 저절로 나오는 춤, 거부할 수 없는 무대 존재감 그리고 무대를 향한 뜨거운 열정이라는 부작용이 나타날 수 있습니다!"
+                    },
+                    "pl-pl": {
+                      "before": "Użycie — Zużyj: Serwuje przepyszną porcję pobliskiemu Poro, zwiększając jego rozmiary. Ta smakowita mieszanka avarosańskich kur i freljordzkich ziół — teraz z dodatkiem wyrafinowanego demaciańskiego cukiernictwa — zawiera niezbędne składniki odżywcze, dzięki którym twój Poro będzie promienieć z radości. Cały dochód zostanie przekazany na rzecz Młodzieżowego Chóru z Chmurłanu. Pomóż demaciańskiemu dziecku kupić etwahl!",
+                      "after": "Użycie — Zużyj: Serwuje przepyszną porcję pobliskiemu Poro, zwiększając jego rozmiary. Ten olśniewający, posypany cukrem smakołyk zawiera wszystkie niezbędne składniki, dzięki którym Poro będzie lśnić. Najlepiej smakuje w blasku reflektorów. Efekty uboczne mogą obejmować spontaniczny taniec, charyzmę na scenie i gorączkę parkietu!"
+                    },
+                    "pt-br": {
+                      "before": "Ativo – Consumir: Serve uma porção generosa a um Poro próximo, fazendo com que ele aumente de tamanho. Finalizada com um toque de Docemancia demaciana, esta saborosa mistura de galinha avarosiana com ervas freljordanas contém os nutrientes essenciais para manter seu Poro positivamente radiante. Toda a renda será doada para o Coro Juvenil de Campinuvem. Ajude uma criança demaciana a comprar um etwahl hoje mesmo!",
+                      "after": "Ativo – Consumir: Serve uma porção generosa a um Poro próximo, fazendo com que ele aumente de tamanho. Esta guloseima deslumbrante, coberta de cristais de açúcar, contém todos os ingredientes essenciais para manter um Poro brilhando de todos os ângulos. Ideal para os holofotes. Os efeitos colaterais podem incluir dança espontânea, presença de palco irresistível e uma febre pela pista de dança!"
+                    },
+                    "ru-ru": {
+                      "before": "Активно – поглощение: Вы подбрасываете горсть восхитительного лакомства ближайшему поро – и он растет в размерах. Это пикантное сочетание мяса аваросских курочек и фрельйордских трав, приправленное изысканными демасийскими сладостями, содержит все основные питательные элементы, что помогут вашим поро лучиться радостью. Все вырученные средства будут переданы Молодежному хору Клаудфилда. Помогите демасийскому ребенку накопить на этваль!",
+                      "after": "Активно – поглощение: Вы подбрасываете горсть восхитительного лакомства ближайшему поро, и он растет в размерах. Это потрясающее лакомство, покрытое кристалликами сахара, содержит все необходимые вещества для того, чтобы поро сиял с любого ракурса. Рекомендуется подавать при свете софитов. Может появиться внезапное желание пуститься в пляс, неотразимость на сцене и тяга отжигать на танцполе!"
+                    },
+                    "tr-tr": {
+                      "before": "Aktif - Tüket: Yakındaki bir poroya bu leziz yemden bir kaşık vererek onun büyümesine sebep olur. Avarosa tavuğu ile Freljord otlarından oluşan ve rafine Demacia şekerleriyle süslenmiş bu lezzetli karışım, poronun ışıldamasını sağlamak için gerekli temel besin değerlerine sahip. Tüm gelir Bulutçayır Gençlik Korosu'na bağışlanacak. Bugün bir Demacia'lı çocuğun etwahl almasına yardım et!",
+                      "after": "Aktif - Tüket: Yakındaki bir poroya bu leziz yemden bir kaşık vererek onun büyümesine sebep olur. Şeker kristalleriyle kaplı bu göz kamaştırıcı şekerleme, bir poronun tepeden tırnağa ışıldaması için gereken her malzemeyi içerir. Spot ışıkları altında servis edilmesi önerilir. Yan etkileri arasında aniden dans etmeye başlamak, karşı konulamaz bir sahne karizması ve dans pistine doyamamak bulunabilir."
+                    },
+                    "vi-vn": {
+                      "before": "Kích Hoạt - Tiêu Thụ: Thiết đãi chú Poro bên cạnh một bữa ăn tuyệt hảo, khiến nó lớn hơn. Sự hòa quyện đậm vị giữa gà Avarosa và thảo mộc Freljord này - nay được hoàn thiện với điểm nhấn từ nghệ thuật đường tinh luyện Demacia - chứa đầy dưỡng chất thiết yếu giúp Poro của bạn luôn rạng rỡ ngời ngời. Toàn bộ số tiền thu được sẽ được quyên góp cho Dàn Hợp Xướng Thiếu Niên Cloudfield. Hãy chung tay giúp một đứa trẻ Demacia mua được một cây etwahl ngay hôm nay!",
+                      "after": "Kích Hoạt - Tiêu Thụ: Thiết đãi chú Poro bên cạnh một bữa ăn tuyệt hảo, khiến nó lớn hơn. Món bánh lấp lánh phủ đầy tinh thể đường này chứa đủ mọi nguyên liệu cần thiết để giúp Poro tỏa sáng từ mọi góc nhìn. Ngon nhất khi được thưởng thức dưới ánh đèn sân khấu. Tác dụng phụ có thể bao gồm: bất chợt nhảy múa, thần thái sân khấu không thể cưỡng lại và cơn cuồng nhiệt muốn quẩy tung sàn nhảy!"
+                    },
+                    "zh-cn": {
+                      "before": "主动 - 消耗： 用一勺美味来招待附近的一只魄罗，来让它体型长大。 这道由阿瓦罗萨鸡与弗雷尔卓德香草——再添上一抹精致的德玛西亚糖花工艺——所搭配的美味，包含了多种必备精华营养素，绝对能让你的魄罗保持容光焕发。 所有收入都将被捐献给云丛青年合唱团。今天就帮一个德玛西亚孩童买下一架叆华！",
+                      "after": "主动 - 消耗： 用一勺美味来招待附近的一只魄罗，来让它体型长大。 这道裹满糖晶、令人惊叹的甜点，包含了所有必备精华营养素，绝对能让你的魄罗无死角地保持容光焕发。最好在聚光灯下享用。副作用可能包括自发跳舞，无法抗拒的舞台表演，以及对舞池的狂热！"
+                    },
+                    "zh-tw": {
+                      "before": "主動─消耗： 將一勺美味的飼料餵給附近的普羅，讓他越長越大。 這種可口飼料的主要成分是艾伐洛森母雞以及弗雷爾卓德藥草，並透過蒂瑪西亞糖藝精心製作，其富含的必要營養素保證能讓普羅容光煥發。 所有收益將全數捐贈給雲之地青年合唱團。幫助蒂瑪西亞孩子購買星之琴，今天就開始行動吧！",
+                      "after": "主動─消耗： 將一匙美味食物餵給附近的普羅，讓牠越長越大。 這款裹滿糖粒的甜點絢麗奪目，蘊含讓普羅從各個角度看都閃閃發亮的所有必備成分。在聚光燈下享用效果最佳。副作用可能包括不自覺地跳舞、無法抗拒的舞台魅力，以及對舞池的狂熱！"
+                    }
+                  }
                 }
               ],
               "labels": [
@@ -1863,7 +2013,57 @@
                 {
                   "label": "description",
                   "before": "95 Ability Power 400 Health 20 Ability Haste Active - Supersonic: Dash in target direction, unleashing an arc of magic missiles that deal damage.",
-                  "after": "95 Ability Power 400 Health 10 Ability Haste Active - Supersonic: Dash in target direction, unleashing an arc of magic missiles that deal damage."
+                  "after": "95 Ability Power 400 Health 10 Ability Haste Active - Supersonic: Dash in target direction, unleashing an arc of magic missiles that deal damage.",
+                  "byLocale": {
+                    "de-de": {
+                      "before": "95 Fähigkeitsstärke 400 Leben 20 Fähigkeitstempo Aktiv – Überschall: Springe in Zielrichtung und feuere in einem bogenförmigen Bereich Magiegeschosse ab, die Schaden verursachen.",
+                      "after": "95 Fähigkeitsstärke 400 Leben 10 Fähigkeitstempo Aktiv – Überschall: Springe in Zielrichtung und feuere in einem bogenförmigen Bereich Magiegeschosse ab, die Schaden verursachen."
+                    },
+                    "es-mx": {
+                      "before": "95 de Poder de Habilidad 400 de Vida 20 de Aceleración de Habilidad Activa: Supersónico: Desplázate en la dirección objetivo y libera un arco de misiles mágicos que infligen daño.",
+                      "after": "95 de Poder de Habilidad 400 de Vida 10 de Aceleración de Habilidad Activa: Supersónico: Desplázate en la dirección objetivo y libera un arco de misiles mágicos que infligen daño."
+                    },
+                    "fr-fr": {
+                      "before": "+95 puissance +400 PV +20 accélération de compétence Propriété active - Supersonique : vous vous ruez dans la direction ciblée en lançant une vague de projectiles magiques qui infligent des dégâts.",
+                      "after": "+95 puissance +400 PV +10 accélération de compétence Propriété active - Supersonique : vous vous ruez dans la direction ciblée en lançant une vague de projectiles magiques qui infligent des dégâts."
+                    },
+                    "ja-jp": {
+                      "before": "魔力 95 体力 400 スキルヘイスト 20 発動効果 - 超音速: 指定方向にダッシュし、ダメージを与える魔弾を扇状に放つ。",
+                      "after": "魔力 95 体力 400 スキルヘイスト 10 発動効果 - 超音速: 指定方向にダッシュし、ダメージを与える魔弾を扇状に放つ。"
+                    },
+                    "ko-kr": {
+                      "before": "주문력 95 체력 400 스킬 가속 20 사용 시 - 초음속: 지정 방향으로 돌진하며 부채꼴 모양으로 피해를 입히는 마법 탄환을 발사합니다.",
+                      "after": "주문력 95 체력 400 스킬 가속 10 사용 시 - 초음속: 지정 방향으로 돌진하며 부채꼴 모양으로 피해를 입히는 마법 탄환을 발사합니다."
+                    },
+                    "pl-pl": {
+                      "before": "95 pkt. mocy umiejętności 400 pkt. zdrowia 20 jedn. przyspieszenia umiejętności Użycie — Ponaddźwiękowość: Doskakujesz w wybranym kierunku, wystrzeliwując łuk magicznych pocisków, które zadają obrażenia.",
+                      "after": "95 pkt. mocy umiejętności 400 pkt. zdrowia 10 jedn. przyspieszenia umiejętności Użycie — Ponaddźwiękowość: Doskakujesz w wybranym kierunku, wystrzeliwując łuk magicznych pocisków, które zadają obrażenia."
+                    },
+                    "pt-br": {
+                      "before": "95 de Poder de Habilidade 400 de Vida 20 de Aceleração de Habilidade Ativo – Supersônico: avança na direção-alvo, disparando um arco de projéteis mágicos que causa dano.",
+                      "after": "95 de Poder de Habilidade 400 de Vida 10 de Aceleração de Habilidade Ativo – Supersônico: avança na direção-alvo, disparando um arco de projéteis mágicos que causa dano."
+                    },
+                    "ru-ru": {
+                      "before": "95 силы умений 400 здоровья 20 ускорения умений Активно – Сверхзвуковая атака: вы совершаете рывок в выбранном направлении, выпуская перед собой веер ракет, которые наносят урон.",
+                      "after": "95 силы умений 400 здоровья 10 ускорения умений Активно – Сверхзвуковая атака: вы совершаете рывок в выбранном направлении, выпуская перед собой веер ракет, которые наносят урон."
+                    },
+                    "tr-tr": {
+                      "before": "95 Yetenek Gücü 400 Can 20 Yetenek Hızı Aktif - Ses Patlaması: Hedef yöne atılarak hasar veren büyü atışları fırlatırsın.",
+                      "after": "95 Yetenek Gücü 400 Can 10 Yetenek Hızı Aktif - Ses Patlaması: Hedef yöne atılarak hasar veren büyü atışları fırlatırsın."
+                    },
+                    "vi-vn": {
+                      "before": "95 Sức Mạnh Phép Thuật 400 Máu 20 Điểm Hồi Kỹ Năng Kích hoạt - Lướt Siêu Thanh: Lướt theo hướng chỉ định, bắn ra một loạt tia lửa ma thuật gây sát thương.",
+                      "after": "95 Sức Mạnh Phép Thuật 400 Máu 10 Điểm Hồi Kỹ Năng Kích hoạt - Lướt Siêu Thanh: Lướt theo hướng chỉ định, bắn ra một loạt tia lửa ma thuật gây sát thương."
+                    },
+                    "zh-cn": {
+                      "before": "95 法术强度 400 生命值 20 技能急速 主动 - 超音速： 朝着目标方向冲刺，释放一道魔法弹圆弧，造成魔法伤害。",
+                      "after": "95 法术强度 400 生命值 10 技能急速 主动 - 超音速： 朝着目标方向冲刺，释放一道魔法弹圆弧，造成魔法伤害。"
+                    },
+                    "zh-tw": {
+                      "before": "95 魔法攻擊 400 生命 20 技能加速 主動─ 超音速： 朝目標方向衝刺，釋放一波魔法飛彈造成傷害。",
+                      "after": "95 魔法攻擊 400 生命 10 技能加速 主動─ 超音速： 朝目標方向衝刺，釋放一波魔法飛彈造成傷害。"
+                    }
+                  }
                 }
               ],
               "labels": [
@@ -1925,7 +2125,53 @@
                 {
                   "label": "description",
                   "before": "Takedown champions, minions, towers, plates, and epic monsters to complete your quest. Earn points much faster in top lane! Rewards • Enhance your Teleport with a large max-health shield on use • Flat bonus experience, more experience from all sources, and increased level cap",
-                  "after": "Takedown champions, minions, towers, plates, and epic monsters to complete your quest. Earn points much faster in top lane! Rewards • Enhance your Teleport with a large max-health shield on use and reduced cooldown • Flat bonus experience, more experience from all sources, and increased level cap"
+                  "after": "Takedown champions, minions, towers, plates, and epic monsters to complete your quest. Earn points much faster in top lane! Rewards • Enhance your Teleport with a large max-health shield on use and reduced cooldown • Flat bonus experience, more experience from all sources, and increased level cap",
+                  "byLocale": {
+                    "de-de": {
+                      "before": "Schalte Champions, Vasallen, Türme, Panzerung und epische Monster aus, um deine Quest abzuschließen. Auf der oberen Lane erhältst du viel schneller Punkte! Belohnungen • Verbesserte Teleportation, die bei Benutzung einen starken Schild basierend auf dem max. Leben gewährt • Bonuserfahrung, mehr Erfahrung aus allen Quellen und Erhöhung der Stufenobergrenze",
+                      "after": "Schalte Champions, Vasallen, Türme, Panzerung und epische Monster aus, um deine Quest abzuschließen. Auf der oberen Lane erhältst du viel schneller Punkte! Belohnungen • Verbesserte Teleportation, die bei Benutzung einen starken Schild basierend auf dem max. Leben und verringerte Abklingzeit gewährt • Bonuserfahrung, mehr Erfahrung aus allen Quellen und Erhöhung der Stufenobergrenze"
+                    },
+                    "es-mx": {
+                      "before": "Derriba campeones y súbditos, destruye torretas y placas, y asesina monstruos épicos para completar tu misión. ¡Obtienes puntos mucho más rápido si lo haces en el carril superior! Recompensas • Teleportación se mejora y otorga un escudo que equivale a una gran cantidad de vida máxima • Experiencia adicional fija, más experiencia de todas las fuentes y un aumento del límite de nivel",
+                      "after": "Derriba campeones y súbditos, destruye torretas y placas, y asesina monstruos épicos para completar la misión. ¡Obtienes puntos mucho más rápido si lo haces en el carril superior! Recompensas • Teleportación se mejora y otorga un escudo que equivale a una gran cantidad de vida máxima y tiene menor enfriamiento • Experiencia adicional fija, más experiencia de todas las fuentes y un aumento del límite de nivel"
+                    },
+                    "fr-fr": {
+                      "before": "Éliminez des champions, des sbires, détruisez des tourelles, des plaques et anéantissez des monstres épiques pour terminer votre quête. La voie du haut vous permet de gagner des points plus rapidement. Récompenses • Amélioration de Téléportation : bouclier en fonction des PV max lorsque vous utilisez ce sort d'invocateur. • Bonus fixe d'XP, plus d'XP de toutes les sources et limite de niveau augmentée.",
+                      "after": "Éliminez des champions, des sbires, détruisez des tourelles, des plaques et anéantissez des monstres épiques pour terminer votre quête. La voie du haut vous permet de gagner des points plus rapidement. Récompenses • Amélioration de Téléportation avec un bouclier important en fonction des PV à l'utilisation, et délai de récupération réduit. • Gain d'un bonus fixe d'XP, gain d'XP bonus (toutes sources confondues) et votre limite de niveau est augmentée."
+                    },
+                    "ja-jp": {
+                      "before": "クエストを完了するには、チャンピオン、ミニオン、タワー、プレート、エピックモンスターのキルまたはアシストを獲得しよう。トップレーンで効率的にポイントを獲得しよう！ 報酬 • テレポート使用時、最大体力に応じた強力なシールドを獲得 • 追加の経験値(固定値)、すべてのソースからの獲得経験値増加、レベル上限の引き上げ",
+                      "after": "クエストを完了するには、チャンピオン、ミニオン、タワー、プレート、エピックモンスターのキルまたはアシストを獲得しよう。トップレーンで効率的にポイントを獲得しよう！ 報酬 • テレポート使用時、最大体力に応じた強力なシールドを獲得しクールダウンが短縮 • 追加の経験値(固定値)、すべてのソースからの獲得経験値増加、レベル上限の引き上げ"
+                    },
+                    "ko-kr": {
+                      "before": "챔피언, 미니언, 포탑, 포탑 방패, 에픽 몬스터 처치에 관여하면 퀘스트가 완료됩니다. 상단 공격로에서는 포인트를 훨씬 더 빠르게 획득합니다! 보상 • 순간이동이 강화되어 사용 시 대량의 최대 체력 비례 보호막 부여 • 고정 추가 경험치, 모든 요소로부터 얻는 경험치 증가, 레벨 제한 상승",
+                      "after": "챔피언, 미니언, 포탑, 포탑 방패, 에픽 몬스터 처치에 관여하면 퀘스트가 완료됩니다. 상단 공격로에서는 포인트를 훨씬 더 빠르게 획득합니다! 보상 • 순간이동이 강화되어 사용 시 대량의 최대 체력 비례 보호막 부여 및 재사용 대기시간 감소 • 고정 추가 경험치, 모든 요소로부터 얻는 경험치 증가, 레벨 제한 상승"
+                    },
+                    "pl-pl": {
+                      "before": "Bierz udział w zabójstwach bohaterów, zabijaj stwory, potężne potwory oraz niszcz wieże i płyty opancerzenia, aby ukończyć zadanie. Zdobywaj punkty w górnej alei znacznie szybciej! Nagrody • Teleportacja zapewnia tarczę skalującą się z maksymalnym zdrowiem po użyciu • Stałe dodatkowe doświadczenie, więcej doświadczenia ze wszystkich źródeł i podniesienie limitu poziomu",
+                      "after": "Aby ukończyć zadanie, bierz udział w zabójstwach bohaterów, zabijaj stwory, potężne potwory oraz niszcz wieże i płyty opancerzenia. Zdobywasz punkty znacznie szybciej w górnej alei! Nagrody • Teleportacja zapewnia po użyciu tarczę skalującą się z maksymalnym zdrowiem, a jej czas odnowienia zostaje skrócony • Stałe dodatkowe doświadczenie, więcej doświadczenia ze wszystkich źródeł i podniesienie limitu poziomu"
+                    },
+                    "pt-br": {
+                      "before": "Elimine Campeões, tropas, torres, barricadas e monstros épicos para cumprir sua missão. Ganhe pontos muito mais rápido na rota superior! Recompensas • Teleporte aprimorado com um grande Escudo de Vida máxima ao ser usado • EXP adicional fixa, mais EXP de todas as origens e limite de nível maior",
+                      "after": "Elimine Campeões, tropas, torres, barricadas e monstros épicos para cumprir sua missão. Ganhe pontos muito mais rápido na rota superior! Recompensas • Teleporte aprimorado com um grande Escudo que se baseia na Vida máxima ao ser usado e Tempo de Recarga reduzido • EXP adicional fixa, mais EXP de todas as origens e limite de nível aumentado"
+                    },
+                    "ru-ru": {
+                      "before": "Чтобы выполнить задание, участвуйте в убийстве чемпионов, добивайте миньонов, уничтожайте башни и пластины и участвуйте в убийстве эпических монстров. На верхней линии вы будете зарабатывать очки гораздо быстрее! Награды • Улучшение Телепорта – после его применения вы будете получать стойкий щит (прочность зависит от макс. здоровья) • Фиксированный доп. опыт, больше опыта из всех источников и увеличение макс. уровня",
+                      "after": "Чтобы выполнить задание, участвуйте в убийстве чемпионов, добивайте миньонов, уничтожайте башни и пластины и участвуйте в убийстве эпич. монстров. На верхней линии вы будете зарабатывать очки гораздо быстрее! Награды • Улучшение Телепорта – после его применения вы будете получать стойкий щит (прочность зависит от макс. здоровья), его перезарядка ниже • Фикс. доп. опыт, больше опыта из всех источников и увеличение макс. уровня"
+                    },
+                    "tr-tr": {
+                      "before": "Hedefini tamamlamak için şampiyon alt et, minyon biç, kulelerle barikatları yık ve destansı canavarları kes. Üst koridorda çok daha hızlı puan kazanırsın! Ödüller • Işınlan büyün kullandığında azami canına bağlı olarak büyük bir kalkan verecek şekilde gelişir • Sabit ilave XP, tüm kaynaklardan daha fazla XP ve seviye sınırı artışı",
+                      "after": "Hedefini tamamlamak için şampiyon alt et, minyon biç, kulelerle barikatları yık ve destansı canavarları kes. Üst koridorda çok daha hızlı puan kazanırsın! Ödüller • Işınlan büyün kullandığında azami canına bağlı olarak büyük bir kalkan verecek şekilde gelişir ve bekleme süresi azalır. • Sabit ilave XP, tüm kaynaklardan daha fazla XP ve seviye sınırı artışı"
+                    },
+                    "zh-cn": {
+                      "before": "参与击杀/摧毁英雄、小兵、防御塔、镀层和史诗级野怪，来完成你的任务。在上路时会更快赚取点数！ 奖励 • 强化你的传送技能，在使用时会获得一个最大生命值护盾。 • 固定额外经验，从所有来源获得更多的经验，以及等级上限提升。",
+                      "after": "参与击杀/摧毁英雄、小兵、防御塔、镀层和史诗级野怪，来完成你的任务。在上路时会更快赚取点数！ 奖励 • 强化你的传送技能，在使用时会获得一个最大生命值护盾，并缩短冷却时间。 • 固定额外经验，从所有来源获得更多的经验，以及等级上限提升。"
+                    },
+                    "zh-tw": {
+                      "before": "參與擊殺/摧毀英雄、士兵、防禦塔、塔皮和史詩級野怪來完成你的任務。加快在上路賺取積分的速度！ 獎勵 • 強化傳送，使用時獲得最大生命護盾 • 固定額外經驗值，從所有來源獲得更多經驗值，以及等級上限提升",
+                      "after": "參與擊殺/摧毀英雄、士兵、防禦塔、塔皮和史詩級野怪來完成你的任務。加快在上路賺取積分的速度！ 獎勵 • 強化傳送，使用時獲得冷卻時間縮短的最大生命護盾 • 固定額外經驗值，從所有來源獲得更多經驗值，以及等級上限提升"
+                    }
+                  }
                 }
               ],
               "labels": [
@@ -2922,7 +3168,57 @@
                 {
                   "label": "description",
                   "before": "100 Health 50% Base Health Regen 50% Base Mana Regen 5 Gold Per 10 Seconds Support Quest Earn 0 gold from this item to transform it into Bounty of Worlds . Shared Riches (0s, max 0 charges) While near an ally champion, damage enemy champions or kill minions to gain gold. Active (3 charges) Places an Invisible Stealth Ward that grants vision.",
-                  "after": "60 Health 75% Base Health Regen 50% Base Mana Regen 5 Gold Per 10 Seconds Support Quest Earn 0 gold from this item to transform it into Bounty of Worlds . Shared Riches (0s, max 0 charges) While near an ally champion, damage enemy champions or kill minions to gain gold. Active (3 charges) Places an Invisible Stealth Ward that grants vision."
+                  "after": "60 Health 75% Base Health Regen 50% Base Mana Regen 5 Gold Per 10 Seconds Support Quest Earn 0 gold from this item to transform it into Bounty of Worlds . Shared Riches (0s, max 0 charges) While near an ally champion, damage enemy champions or kill minions to gain gold. Active (3 charges) Places an Invisible Stealth Ward that grants vision.",
+                  "byLocale": {
+                    "de-de": {
+                      "before": "100 Leben 50 % Grundwert für Lebensregeneration 50 % Grundwert für Manaregeneration 5 Gold alle 10 Sekunden Supporter-Quest Verdiene mit diesem Gegenstand 0 Gold, um ihn in Schatz der Welten zu verwandeln. Geteilte Reichtümer (0 Sek., maximal 0 Ladungen) Füge in der Nähe eines verbündeten Champions gegnerischen Champions Schaden zu oder töte Vasallen, um Gold zu erhalten. Aktiv (3 Ladungen) Platziert ein unsichtbares getarntes Auge, das dir Sicht gewährt.",
+                      "after": "60 Leben 75 % Grundwert für Lebensregeneration 50 % Grundwert für Manaregeneration 5 Gold alle 10 Sekunden Supporter-Quest Verdiene mit diesem Gegenstand 0 Gold, um ihn in Schatz der Welten zu verwandeln. Geteilte Reichtümer (0 Sek., maximal 0 Ladungen) Füge in der Nähe eines verbündeten Champions gegnerischen Champions Schaden zu oder töte Vasallen, um Gold zu erhalten. Aktiv (3 Ladungen) Platziert ein unsichtbares getarntes Auge, das dir Sicht gewährt."
+                    },
+                    "es-mx": {
+                      "before": "100 de Vida 50% de Regen. de Vida Básica 50% de Regen. de Maná Básica 5 de oro cada 10 seg Misión de Soporte Obtienes 0 de oro de este objeto para transformarlo en Recompensa Mundial . Riquezas Compartidas (0 seg, máx. 0 cargas) Al estar cerca de un campeón aliado, infligir daño a campeones enemigos o matar súbditos te otorga oro. Activa (3 cargas) Coloca un Centinela Invisible que otorga visión.",
+                      "after": "60 de Vida 75% de Regen. de Vida Básica 50% de Regen. de Maná Básica 5 de oro cada 10 seg Misión de Soporte Obtienes 0 de oro de este objeto para transformarlo en Recompensa Mundial . Riquezas Compartidas (0 seg, máx. 0 cargas) Al estar cerca de un campeón aliado, infligir daño a campeones enemigos o matar súbditos te otorga oro. Activa (3 cargas) Coloca un Centinela Invisible que otorga visión."
+                    },
+                    "fr-fr": {
+                      "before": "+100 PV +50% de régénération de base des PV +50% de régénération de base du mana +5 PO toutes les 10 sec Quête de support Gagnez 0 PO grâce à cet objet pour le transformer en Trésor des mondes . Richesses partagées (0 sec, max 0 charges) Quand vous êtes à proximité d'un champion allié, infligez des dégâts à un champion ennemi ou tuez des sbires pour gagner des PO. Propriété active (3 charges) Pose une Balise camouflée invisible qui octroie de la vision.",
+                      "after": "+60 PV +75% de régénération de base des PV +50% de régénération de base du mana +5 PO toutes les 10 sec Quête de support Gagnez 0 PO grâce à cet objet pour le transformer en Trésor des mondes . Richesses partagées (0 sec, max 0 charges) Quand vous êtes à proximité d'un champion allié, infligez des dégâts à un champion ennemi ou tuez des sbires pour gagner des PO. Propriété active (3 charges) Pose une Balise camouflée invisible qui octroie de la vision."
+                    },
+                    "ja-jp": {
+                      "before": "体力 100 基本体力自動回復 50% 基本マナ自動回復 50% 獲得ゴールド(10秒毎) 5 サポートクエスト このアイテムで 0 ゴールドを獲得すると、 「世界の恵み」 にアップグレードされる。 富の共有 (0秒、最大0チャージ) 味方チャンピオンが近くにいると、敵チャンピオンにダメージを与えるかミニオンをキルするとゴールドを獲得する。 発動効果 (3チャージ) 視界を付与する インビジブル 状態の「ステルス ワード」を設置する。",
+                      "after": "体力 60 基本体力自動回復 75% 基本マナ自動回復 50% 獲得ゴールド(10秒毎) 5 サポートクエスト このアイテムで 0 ゴールドを獲得すると、 「世界の恵み」 にアップグレードされる。 富の共有 (0秒、最大0チャージ) 味方チャンピオンが近くにいると、敵チャンピオンにダメージを与えるかミニオンをキルするとゴールドを獲得する。 発動効果 (3チャージ) 視界を付与する インビジブル 状態の「ステルス ワード」を設置する。"
+                    },
+                    "ko-kr": {
+                      "before": "체력 100 기본 체력 재생 50% 기본 마나 재생 50% 10초당 골드 5 서포터 퀘스트 이 아이템으로 0 골드를 획득하면 세계의 결실 로 변합니다. 재물 공유 (0초, 최대 충전량 0회) 아군 챔피언 근처에서 적 챔피언에게 피해를 입히거나 미니언을 처치하면 골드를 획득합니다. 사용 시 (충전량 3회) 시야를 밝혀 주는 보이지 않는 투명 와드를 설치합니다.",
+                      "after": "체력 60 기본 체력 재생 75% 기본 마나 재생 50% 10초당 골드 5 서포터 퀘스트 이 아이템으로 0 골드를 획득하면 세계의 결실 로 변합니다. 재물 공유 (0초, 최대 충전량 0회) 아군 챔피언 근처에서 적 챔피언에게 피해를 입히거나 미니언을 처치하면 골드를 획득합니다. 사용 시 (충전량 3회) 시야를 밝혀 주는 보이지 않는 투명 와드를 설치합니다."
+                    },
+                    "pl-pl": {
+                      "before": "100 pkt. zdrowia 50% podstawowej regeneracji zdrowia 50% podstawowej regeneracji many 5 szt. złota co 10 sek. Zadanie wspierających: Zdobądź 0 szt. złota przy użyciu tego przedmiotu, by przemienić go w Bogactwo Światów . Wspólne Bogactwo (0 sek., maksymalna liczba ładunków: 0) Gdy jesteś w pobliżu sojuszniczego bohatera, zyskujesz złoto za zadawanie bohaterom obrażeń lub zabijanie stworów. Użycie (ładunki: 3) Umieszczasz niewidzialny Totem Ukrycia, który zapewnia wizję.",
+                      "after": "60 pkt. zdrowia 75% podstawowej regeneracji zdrowia 50% podstawowej regeneracji many 5 szt. złota co 10 sek. Zadanie wspierających: Zdobądź 0 szt. złota przy użyciu tego przedmiotu, by przemienić go w Bogactwo Światów . Wspólne Bogactwo (0 sek., maksymalna liczba ładunków: 0) Gdy jesteś w pobliżu sojuszniczego bohatera, zyskujesz złoto za zadawanie bohaterom obrażeń lub zabijanie stworów. Użycie (ładunki: 3) Umieszczasz niewidzialny Totem Ukrycia, który zapewnia wizję."
+                    },
+                    "pt-br": {
+                      "before": "100 de Vida 50% de Regeneração de Vida base 50% de Regeneração de Mana base 5 de ouro a cada 10s Missão de Suporte Consiga 0 de ouro com este item para transformá-lo em Dádiva dos Mundos . Riquezas Compartilhadas (0s, máximo de 0 cargas) Enquanto estiver perto de um Campeão aliado, cause dano a Campeões inimigos ou abata tropas para receber ouro. Ativo (3 cargas) Posiciona uma Sentinela Invisível que concede visão.",
+                      "after": "60 de Vida 75% de Regeneração de Vida base 50% de Regeneração de Mana base 5 de ouro a cada 10s Missão de Suporte Consiga 0 de ouro com este item para transformá-lo em Dádiva dos Mundos . Riquezas Compartilhadas (0s, máximo de 0 cargas) Enquanto estiver perto de um Campeão aliado, cause dano a Campeões inimigos ou abata tropas para receber ouro. Ativo (3 cargas) Posiciona uma Sentinela Invisível que concede visão."
+                    },
+                    "ru-ru": {
+                      "before": "100 здоровья 50% базового восстановления здоровья 50% базового восстановления маны 5 золота каждые 10 сек. Задание поддержки Заработайте 0 золота с помощью этого предмета, чтобы превратить его в Сокровище миров . Общие богатства (0 сек., максимум зарядов – 0) Когда рядом находится союзный чемпион, при нанесении урона вражеским чемпионам или убийстве миньонов вы получаете золото. Активно (3 заряда) Вы устанавливаете невидимый для врагов Скрытый тотем, который дает обзор.",
+                      "after": "60 здоровья 75% базового восстановления здоровья 50% базового восстановления маны 5 золота каждые 10 сек. Задание поддержки Заработайте 0 золота с помощью этого предмета, чтобы превратить его в Сокровище миров . Общие богатства (0 сек., максимум зарядов – 0) Когда рядом находится союзный чемпион, при нанесении урона вражеским чемпионам или убийстве миньонов вы получаете золото. Активно (3 заряда) Вы устанавливаете невидимый для врагов Скрытый тотем, который дает обзор."
+                    },
+                    "tr-tr": {
+                      "before": "100 Can %50 Taban Can Yenilenmesi %50 Taban Mana Yenilenmesi 10 saniyede bir 5 Altın Destek Hedefi Eşyayı Dünyaların Ganimeti 'ne geliştirmek için bu eşyayla 0 Altın kazan. Ortak Ganimetler (0 saniye, en fazla 0 yük) Bir takım arkadaşının yakınındayken rakip şampiyonlara hasar vermek ya da minyon biçmek altın kazandırır. Aktif Totem(3 yük) Görüş sağlayan ve rakiplere görünmeyen bir Görünmez Totem yerleştirirsin.",
+                      "after": "60 Can %75 Taban Can Yenilenmesi %50 Taban Mana Yenilenmesi 10 saniyede bir 5 Altın Destek Hedefi Eşyayı Dünyaların Ganimeti 'ne geliştirmek için bu eşyayla 0 Altın kazan. Ortak Ganimetler (0 saniye, en fazla 0 yük) Bir takım arkadaşının yakınındayken rakip şampiyonlara hasar vermek ya da minyon biçmek altın kazandırır. Aktif Totem(3 yük) Görüş sağlayan ve rakiplere görünmeyen bir Görünmez Totem yerleştirirsin."
+                    },
+                    "vi-vn": {
+                      "before": "100 Máu 50% Hồi Máu Cơ Bản 50% Hồi Năng Lượng Cơ Bản 5 Vàng mỗi 10 giây Nhiệm Vụ Hỗ Trợ Kiếm 0 vàng từ trang bị này để chuyển hóa thành Kho Báu Cửu Giới . Chia Tiền (0 giây, tối đa 0 tích trữ) Khi ở gần một tướng đồng minh, gây sát thương lên tướng địch hoặc tiêu diệt lính sẽ cho vàng. Kích Hoạt (3 tích trữ) Đặt một Mắt Xanh Vô Hình cho tầm nhìn xung quanh.",
+                      "after": "60 Máu 75% Hồi Máu Cơ Bản 50% Hồi Năng Lượng Cơ Bản 5 Vàng mỗi 10 giây Nhiệm Vụ Hỗ Trợ Kiếm 0 vàng từ trang bị này để chuyển hóa thành Kho Báu Cửu Giới . Chia Tiền (0 giây, tối đa 0 tích trữ) Khi ở gần một tướng đồng minh, gây sát thương lên tướng địch hoặc tiêu diệt lính sẽ cho vàng. Kích Hoạt (3 tích trữ) Đặt một Mắt Xanh Vô Hình cho tầm nhìn xung quanh."
+                    },
+                    "zh-cn": {
+                      "before": "100 生命值 50% 基础生命回复 50% 基础法力回复 5 金币/10秒 辅助任务 使用这个装备赚取 0 金币来将其转变为 异世珍藏 。 分享财富 (0秒，最大0层充能) 在一名友方英雄附近时，对敌方英雄造成伤害或者击杀小兵即可获得金币。 主动 (3层充能) 放置一个 隐形 的侦察守卫来提供视野。",
+                      "after": "60 生命值 75% 基础生命回复 50% 基础法力回复 5 金币/10秒 辅助任务 使用这个装备赚取 0 金币来将其转变为 异世珍藏 。 分享财富 (0秒，最大0层充能) 在一名友方英雄附近时，对敌方英雄造成伤害或者击杀小兵即可获得金币。 主动 (3层充能) 放置一个 隐形 的侦察守卫来提供视野。"
+                    },
+                    "zh-tw": {
+                      "before": "100 生命 50% 基礎生命回復 50% 基礎魔力回復 每 10 秒 + 5 金錢 輔助任務： 透過此道具取得 0 金錢可升級成 跨界獎賞 。 分享財富 (0秒，最多0次使用次數) 位於友方英雄附近時，傷害敵方英雄或擊殺士兵可獲得金錢。 主動 (3次使用次數) 設置一個 隱形 的潛行守衛，可賦予視野。",
+                      "after": "60 生命 75% 基礎生命回復 50% 基礎魔力回復 每 10 秒 + 5 金錢 輔助任務： 透過此道具取得 0 金錢可升級成 跨界獎賞 。 分享財富 (0秒，最多0次使用次數) 位於友方英雄附近時，傷害敵方英雄或擊殺士兵可獲得金錢。 主動 (3次使用次數) 設置一個 隱形 的潛行守衛，可賦予視野。"
+                    }
+                  }
                 }
               ],
               "labels": [

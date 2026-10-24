@@ -1,6 +1,6 @@
 {
-  "patch": "26.20",
-  "scraped_at": "2026-10-23T00:17:31.333383+00:00",
+  "patch": "26.21",
+  "scraped_at": "2026-10-24T14:00:34.362021+00:00",
   "schemaVersion": "augment-truth-step5",
   "sources": {
     "definition": "data/internal/augment-base-catalog.json",
@@ -17,7 +17,7 @@
       "unverified_legacy": 1,
       "conflict": 0
     },
-    "winRateCoverage": 212
+    "winRateCoverage": 227
   },
   "augments": [
     {
@@ -5475,7 +5475,7 @@
       "name_vi": "Lên Làm Vua",
       "name_tr": "Kral Benim",
       "name_pl": "Królowanie",
-      "wikiDescription": "Upon entering the enemy team's gate or Catapult for the first time, either of which are located near their spawn, you become Kinged, causing you to gain one random Prismatic-tier augment and the first eligible Legendary item in your inventory to be upgraded with improved stats. The gold value of all upgradeable stats on the item is increased by exactly 1000. King Me prioritize upgrading the first Legendary item eligible for a upgrade based on its position in the inventory, detecting each slot until an eligible item is found.",
+      "wikiDescription": "Upon entering the enemy team's gate or Catapult for the first time, either of which are located near their spawn, you become Kinged, causing you to gain one random Prismatic-tier augment and the first eligible Legendary item in your inventory to be upgraded with improved stats. The gold value of all upgradeable stats on the item is increased by exactly 1000. King Me scans each item slot in the champion's inventory (from slots 1-6) for an eligible Legendary item, upgrading the first eligible item that is found.",
       "wikiRarity": "prismatic"
     },
     {
@@ -9109,7 +9109,7 @@
       "name_vi": "Lựu Đạn Mù",
       "name_tr": "Sıçrayan Bomba",
       "name_pl": "Granat Błyskowy",
-      "wikiDescription": "Using Flash creates an explosion around the blink location that deals 70 – 240 (based on level) (+ 70% AD) (+ 60% AP) magic damage to nearby enemies and slows them by 35% for 1.25 seconds. Additionally, the cooldown of your Flash resets upon your death. If Flash is not equipped, you will be prompted to replace one of your summoner spells with Flash.",
+      "wikiDescription": "Using Flash creates an explosion around the blink location that deals 70 – 240 (based on level) (+ 70% AD) (+ 60% AP) magic damage to nearby enemies and slows them by 35% for 1.25 seconds. Additionally, the cooldown of your Flash resets upon your death. This augment cannot be rolled unless you have the Flashy augment. If Flash is not equipped, you will be prompted to replace one of your summoner spells with Flash.",
       "wikiRarity": "silver",
       "description_zh_TW": "閃現會觸發爆炸，造成傷害和緩速效果(死亡時重置)。",
       "description_zh_CN": "你的【闪现】会引发一次爆炸，造成伤害和减速（阵亡时重置）。",
@@ -16409,7 +16409,7 @@
       "name_vi": "Va Chạm Thiết Giáp",
       "name_tr": "Zırhlı Darbe",
       "name_pl": "Opancerzone Uderzenie",
-      "wikiDescription": "After casting an ability, your next basic attack is empowered to deal 50 – 125 (based on level) (+ 250% bonus armor) bonus physical damage to the target and surrounding enemies.",
+      "wikiDescription": "After casting an ability, your next basic attack within 10 seconds is empowered to deal 50 – 125 (based on level) (+ 250% bonus armor) bonus physical damage to the target and surrounding enemies.",
       "wikiRarity": "gold"
     },
     {
@@ -16455,7 +16455,7 @@
       "name_vi": "ONG KÌA!!!",
       "name_tr": "ARILAR!!!",
       "name_pl": "PSZCZOŁY!!!",
-      "wikiDescription": "Hitting an enemy champion with an ability causes you to toss a beehive at them, which upon arrival explodes in a 425 radius to swarm enemy champions hit with bees for 2 seconds (15 – 10 (based on level) second cooldown). While being swarmed, targets are dealt「 75 – 200 (based on level) (+ 150% bonus AD) (+ 70% AP) magic damage 」「 18.75 – 50 (based on level) (+ 37.5% bonus AD) (+ 17.5% AP) magic damage every 0.5 seconds 」over the duration and are slowed by 20%. The bees also apply on-hit effects at 40% effectiveness to each target once.",
+      "wikiDescription": "Hitting an enemy champion with an ability causes you to toss a beehive at them, which upon arrival explodes in a 425 radius to swarm enemy champions hit with bees for 2 seconds (15 – 10 (based on level) second cooldown). While being swarmed, targets are dealt「 75 – 200 (based on level) (+ 150% bonus AD) (+ 70% AP) magic damage 」「 18.75 – 50 (based on level) (+ 37.5% bonus AD) (+ 17.5% AP) magic damage every 0.5 seconds 」over the duration, applied on-hit effects at 40% effectiveness every 0.5 seconds (4 times total), and are slowed by 20%.",
       "wikiRarity": "gold"
     },
     {
@@ -16547,7 +16547,7 @@
       "name_vi": "Kết Giới Lam",
       "name_tr": "Mavi Bariyer",
       "name_pl": "Niebieska Bariera",
-      "wikiDescription": "Gain a shield equal to 200% – 450% (based on level) of mana spent for 1.5 seconds. Shields can stack between multiple triggers of this effect while refreshing the duration of all shields, but the total strength is capped at 300 – 800 (based on level).",
+      "wikiDescription": "Gain a shield equal to 200% – 450% (based on level) of mana spent for 1.5 seconds. Shields can stack between multiple triggers of this effect, though not refreshing the duration of previous shields. Each shield instance is capped at a strength of 300 – 800 (based on level).",
       "wikiRarity": "silver"
     },
     {
@@ -16593,7 +16593,7 @@
       "name_vi": "Bầy Ong Nảy Bật",
       "name_tr": "Sıçrayan Arılar",
       "name_pl": "Skacząca Pszczółka",
-      "wikiDescription": "After casting an ability, your next basic attack is empowered to bounce to the nearest enemy within 700 units of the primary target, dealing 50% – 100% (based on level) of the attack's damage. Additionally, you are assigned with quests that require you to bounce your attacks onto enemy champions. There are three quest tiers, and each completed tier rewards you with bonus attack damage and an additional bounce on the empowered attack that repeats from the new target with each bounce, forming a chain of attacks.",
+      "wikiDescription": "After casting an ability, your next basic attack is empowered to bounce a bee from the primary target to the nearest enemy champion within 700 units of them, dealing 50% – 100% (based on level) of the triggering attack's damage upon arrival. Additionally, you are assigned with quests that require you to bounce bees onto enemy champions a number of times. There are three quest tiers, and each completed tier rewards you with bonus attack damage and an additional bee bounce on the empowered attack that repeats from the new target with each bounce, forming a chain of bee attacks.",
       "wikiRarity": "prismatic"
     },
     {
@@ -16639,7 +16639,7 @@
       "name_vi": "Cú Thổi Chấn Động",
       "name_tr": "Zattıri Zort",
       "name_pl": "Mosiężny Wybuch",
-      "wikiDescription": "Replace a summoner spell with Brass Blast. Brass Blast:",
+      "wikiDescription": "Replace a summoner spell with Brass Blast. Brass Blast - Active: You summon a large trumpet in front of you and begin charging for a minimum of 0.25 seconds and up to 2.5 seconds to increase Brass Blast's range, damage, and knock back distance over the first 1.5 seconds of the channel. While charging, you are slowed by 10% and can reactivate the spell. The recast occurs automatically if the charge reaches its maximum duration or is interrupted. Recast: After a 0.5-second delay, blow into the trumpet, unleashing a blast of sound in a cone in the target direction that deals between 120 – 140 (based on level) (+ 70% bonus AD) (+ 50% AP) to 200 – 600 (based on level) (+ 115% bonus AD) (+ 80% AP) magic damage to enemies hit and knocks them back up to 500 units over 0.75 seconds. If the charge is interrupted, 50% of the cooldown is refunded. Brass Blast uses quick casting by default, which requires the active to be held and the recast to occur on release. The cone has an initial radius of 700 units. Knock back speed is 1300.",
       "wikiRarity": "gold"
     },
     {
@@ -16915,7 +16915,7 @@
       "name_vi": "Get Jinxed",
       "name_tr": "Jinx'lendin",
       "name_pl": "Jinxuj Się",
-      "wikiDescription": "Replace a summoner spell with Get Jinxed!. Get Jinxed!:",
+      "wikiDescription": "Replace a summoner spell with Get Jinxed!. Get Jinxed!: Summon a rocket from beneath you that immediately winds up over 1.5 seconds. Afterwards, it propels forward in the direction you targeted at the time of cast, causing you to ride the rocket for up to 15 seconds. The rocket automatically navigates your movement along the way and you are able to steer its trajectory in the direction of your cursor, with a slow turn rate that increases over time. After being in flight for 2 seconds, the rocket decelerates to a very slow speed for 0.6 seconds before receiving a massive boost in speed, maintaining its increased speed for the remainder of the flight. Upon colliding with an enemy champion or terrain, the rocket explodes in a 400 radius, ending the ride and dealing 20 – 80 (based on level) (+ 12% bonus AD) (+ 8% AP) (+ 3% of target's missing health) physical damage to enemies hit (including turrets). This damage is increased by 0% – 700% (based on distance the rocket travelled), up to 160 – 640 (based on level) (+ 96% bonus AD) (+ 64% AP) (+ 24% of target's missing health) physical damage. During the initial windup and while riding the rocket, you become ghosted and are invulnerable, untargetable, and unable to act. The rocket has a collision radius of 50 units on terrain and 150 units against champions. Once propelled, the rocket travels at an initial speed of 250 for the first 0.5 seconds, before accelerating to 750. After another 1.5 seconds, it decelerates to a near halt at a speed of 50 for 0.6 seconds, then instantly accelerates to 1400 for the remainder of its flight.",
       "wikiRarity": "gold"
     },
     {
@@ -17007,7 +17007,7 @@
       "name_vi": "Ôm Tập Thể",
       "name_tr": "Grup Kucaklaşması",
       "name_pl": "Grupowy Przytulas",
-      "wikiDescription": "Upgrades one of your champion's abilities that is unit-targeted, can target allied champions, and has a heal or shield effect, empowering the ability's cast to also target two of the closest allied champions within 500 units of the primary target.",
+      "wikiDescription": "Upgrades one of your champion's abilities that can target allied champions and has a heal or shield effect, empowering the ability's cast to also target two of the closest allied champions within 500 units of the primary target.",
       "wikiRarity": "prismatic"
     },
     {
@@ -17283,7 +17283,7 @@
       "name_vi": "Quái Quẩy",
       "name_tr": "Yık Geç",
       "name_pl": "Tańczący Potwór",
-      "wikiDescription": "Upgrades one of your champion's abilities that has a duration-based effect, empowering the ability to grant you 300 – 750 (based on level) bonus health on-cast and slow enemies within 350 units of you by 50% while it is active. Additionally, scoring a takedown against an enemy champion permanently increases the bonus health gained by 15 – 30 (based on level) and expands the radius of the slow, tripled if the takedown was scored while the upgraded ability was active.",
+      "wikiDescription": "Casting your ultimate ability grants you 300 – 750 (based on level) bonus health on-cast and slows enemies within 350 units of you by 50% while it is active. Additionally, scoring a takedown against an enemy champion permanently increases the bonus health gained by 15 – 30 (based on level) and expands the radius of the slow, tripled if the takedown was scored while your ultimate was active.",
       "wikiRarity": "prismatic"
     },
     {
@@ -17789,7 +17789,7 @@
       "name_vi": "Khúc Vũ Tử Thần",
       "name_tr": "Ölüm Dansı",
       "name_pl": "Taniec Śmierci",
-      "wikiDescription": "Replace a summoner spell with A Dance with Death. A Dance with Death: After a brief channel, You dash forward and leave your body behind. This body is Untargetable. For 5 seconds, You become Invulnerable. Scoring a takedown during A Dance with Death's duration brings you back to your starting position and heals you. When the duration expires without scoring a takedown, you die.",
+      "wikiDescription": "Replace a summoner spell with A Dance with Death. A Dance with Death: Enter a contract with death for 6 seconds, opening a rift to the underworld beneath you and chaining you to it for the duration, during which you are also invulnerable and gain a minimum health threshold equal to 25 health. Over the first second, you become displacement immune and unable to act, and afterwards blink in the target direction. For the remaining duration, you are inflicted with a health threshold equal to 100% – 1% (based on seconds elapsed) of your maximum health. If your current health is above the threshold at each interval, it is reduced to the maximum health ratio of the threshold. If you score a takedown against a champion within 3 seconds of damaging them before the end of the duration, your contract is fulfilled and this effect ends. The health threshold is removed, you are healed for 250 – 1000 (based on level) (+ 10 per 1 lethality) (+ 10 per 1 flat magic penetration), you blink back to the rift's location, the rift closes, and A Dance with Death's current cooldown is reduced by 20 seconds. Otherwise, if the duration expires, you fail your contract and are dragged into the rift, where you are executed upon arrival. The health threshold cannot be modified nor exceeded by any means. The pull towards the rift is a forced displacement. While being pulled into the rift, the champion is rendered untargetable and unable to act.",
       "wikiRarity": "prismatic"
     },
     {
@@ -17927,7 +17927,7 @@
       "name_vi": "Vũ Khí Định Mệnh",
       "name_tr": "Kaderin Silahı",
       "name_pl": "Broń Przeznaczenia",
-      "wikiDescription": "Upon acquiring this augment, the first eligible Legendary item in your inventory is granted the Weapon of Destiny passive effect. Weapon of Destiny: Scoring a takedown against an enemy champion within 3 seconds of damaging them permanently increases the gold value of all upgradeable stats on this item by exactly 200, shared equally among them. This item can no longer be sold. Weapon of Destiny scans each item slot in your inventory (from slots 1-6) for an eligible Legendary item, granting the passive effect to the first eligible item that is found. Statistics' gold value and eligible stats to be increased for the item: 40 per 1 point of ability haste. 50 per 1 point of ability power. 30 per 1 point of attack damage. 40 per 1% of attack speed. 50 per 1 point of armor. 50 per 1 point of magic resistance. 25 per 1% of critical strike chance. 6 per 1% of critical strike damage. 35 per 1 point of lethality. 25 per 1 point of flat magic penetration. 25 per 1% of percentage armor penetration. 15 per 1% of percentage magic penetration. 25 per 1% of life steal. 25 per 1% of omnivamp. 15 per 1% of percentage movement speed. 1 point of health has a variable gold value, based on the number of upgradeable stats that exist on the item: If health is the item's only upgradeable stat, it receives +375 health and health is valued at 2.6 per point. If the item has health and only one other upgradeable stat, it receives +185 health and health is valued at 2.702 per point. If the item has health and two other upgradeable stats, it receives +125 health and health is valued at 2.6 per point. If the item has health and three other upgradeable stats, it receives +90 health and health is valued at 2.7 per point. 1 point of mana has a variable gold value, based on the number of upgradeable stats that exist on the item: If mana is the item's only upgradeable stat, it receives +200 mana and mana is valued at 1 per point. If the item has mana and only one other upgradeable stat, it receives +100 mana and mana is valued at 2 per point. If the item has mana and two other upgradeable stats, it receives +67 mana and mana is valued at 3 per point. If the item has mana and three other upgradeable stats, it receives +50 mana and mana is valued at 4 per point. The stat increases are rounded down (any decimal values are lost).",
+      "wikiDescription": "Upon acquiring this augment, the first eligible Legendary item in your inventory is granted the Weapon of Destiny passive effect. Weapon of Destiny: Scoring a takedown against an enemy champion within 3 seconds of damaging them permanently increases the gold value of all upgradeable stats on this item by exactly 200, shared equally among them. This item can no longer be sold. Weapon of Destiny scans each item slot in your inventory (from slots 1-6) for an eligible Legendary item, granting the passive effect to the first eligible item that is found. Statistics' gold value and eligible stats to be increased for the item: 40 per 1 point of ability haste. 50 per 1 point of ability power. 30 per 1 point of attack damage. 40 per 1% of attack speed. 50 per 1 point of armor. 50 per 1 point of magic resistance. 25 per 1% of critical strike chance. 165 per 1% of critical strike damage. 35 per 1 point of lethality. 25 per 1 point of flat magic penetration. 25 per 1% of percentage armor penetration. 15 per 1% of percentage magic penetration. 25 per 1% of life steal. 25 per 1% of omnivamp. 15 per 1% of percentage movement speed. 20 per 1% of heal and shield power. 1 point of health has a variable gold value, based on the number of upgradeable stats that exist on the item: If health is the item's only upgradeable stat, it receives +375 health and health is valued at 2.6 per point. If the item has health and only one other upgradeable stat, it receives +185 health and health is valued at 2.702 per point. If the item has health and two other upgradeable stats, it receives +125 health and health is valued at 2.6 per point. If the item has health and three other upgradeable stats, it receives +90 health and health is valued at 2.7 per point. 1 point of mana has a variable gold value, based on the number of upgradeable stats that exist on the item: If mana is the item's only upgradeable stat, it receives +200 mana and mana is valued at 1 per point. If the item has mana and only one other upgradeable stat, it receives +100 mana and mana is valued at 2 per point. If the item has mana and two other upgradeable stats, it receives +67 mana and mana is valued at 3 per point. If the item has mana and three other upgradeable stats, it receives +50 mana and mana is valued at 4 per point. The stat increases are rounded down (any decimal values are lost).",
       "wikiRarity": "gold"
     }
   ]

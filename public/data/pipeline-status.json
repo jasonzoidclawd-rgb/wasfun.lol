@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-23T00:33:26.066992Z",
+  "generated_at": "2026-10-24T14:26:00.377196Z",
   "overall": "ok",
   "degraded_lanes": [],
   "structural_lane": {
@@ -14,13 +14,13 @@
     "source": "riot_patch_notes"
   },
   "statistics": {
-    "patch": "26.20",
-    "observed_at": "2026-10-21T15:49:54.212543+00:00",
+    "patch": "26.21",
+    "observed_at": "2026-10-24T14:19:37.747798+00:00",
     "source": "https://aramkit.com",
     "augment_stats": {
       "provider": "aramkit",
-      "patch": "26.20",
-      "data_date": "2026-10-20"
+      "patch": "26.21",
+      "data_date": "2026-10-24"
     }
   }
 }
