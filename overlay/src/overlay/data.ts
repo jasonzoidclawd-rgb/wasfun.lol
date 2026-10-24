@@ -32,6 +32,8 @@ export interface OverlayAugment {
 
 export interface OverlayChampion {
   slug: string;
+  /** Riot's champion key, the number the League client uses, as text. */
+  id?: string;
   name: string;
   name_zh_TW?: string;
   name_zh_CN?: string;

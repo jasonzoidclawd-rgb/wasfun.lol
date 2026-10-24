@@ -9,6 +9,7 @@ pub mod detection;
 mod display_mode;
 mod game_window;
 mod item_sets;
+mod item_sets_lcu;
 mod lcu;
 pub mod member;
 pub mod ocr;
@@ -586,6 +587,8 @@ pub fn run() {
             member::member_bootstrap,
             member::member_game_start,
             detection::get_game_detection,
+            item_sets_lcu::get_champ_select_champion,
+            item_sets_lcu::import_item_sets,
             settings::get_settings,
             settings::set_settings,
         ])

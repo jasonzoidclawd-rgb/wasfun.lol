@@ -1,20 +1,26 @@
-//! Plans the League client's item-set list once this overlay's own sets are
-//! added to it. Pure: it reads and writes no files and talks to no client.
+//! Puts this overlay's build paths into the League client as item sets, which
+//! the game's shop shows on its 建議 (Recommended) tab.
 //!
-//! The client keeps the player's item sets as one list that a write replaces
-//! as a whole. Every set that is not ours is therefore carried over as the raw
-//! JSON the client gave, in its place, and the plan is refused when the list
-//! could not be read, so a failed read can never turn into a write that wipes
-//! the player's sets. Only sets titled `wasfun.lol: …` are ever dropped or
-//! replaced.
-#![allow(dead_code)] // Wired to the client in the next change.
+//! This is the one thing the overlay ever writes to the client, and only in
+//! ARAM Mayhem champion select. The client keeps the player's item sets as one
+//! list that a write replaces as a whole, so the plan is built to never cost
+//! the player a set: every set that is not ours is carried over as the raw JSON
+//! the client gave, in its place; nothing is written when the list could not be
+//! read; the list is read again after the write and the original is put back if
+//! any of the player's sets went missing. Only sets titled `wasfun.lol: …` are
+//! ever dropped or replaced.
+//!
+//! `plan_item_sets` and the checks around it are pure. `import_with` is the
+//! sequence of requests, written against `ItemSetClient` so the tests can fake
+//! the client; `item_sets_lcu.rs` has the real one and the commands.
 
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 
 /// Starts the title of every set this overlay writes.
 pub const OWN_PREFIX: &str = "wasfun.lol: ";
-/// Howling Abyss, the map ARAM Mayhem is played on.
+/// Howling Abyss, the map ARAM Mayhem is played on; used when the client's
+/// game session does not name the map.
 pub const HOWLING_ABYSS_MAP_ID: i64 = 12;
 
 const MAX_SETS: usize = 4;
@@ -91,7 +97,7 @@ pub fn check_specs(specs: &[SetSpec]) -> Result<(), PlanError> {
     Ok(())
 }
 
-fn set_json(spec: &SetSpec, champion_id: u32, uid: String, sortrank: i64) -> Value {
+fn set_json(spec: &SetSpec, champion_id: u32, map_id: i64, uid: String, sortrank: i64) -> Value {
     let blocks: Vec<Value> = spec
         .blocks
         .iter()
@@ -118,19 +124,20 @@ fn set_json(spec: &SetSpec, champion_id: u32, uid: String, sortrank: i64) -> Val
         "sortrank": sortrank,
         "startedFrom": "blank",
         "associatedChampions": [champion_id],
-        "associatedMaps": [HOWLING_ABYSS_MAP_ID],
+        "associatedMaps": [map_id],
         "preferredItemSlots": [],
         "blocks": blocks,
     })
 }
 
 /// The list to write back: every set that is not ours exactly as the client
-/// gave it, then our sets for `champion_id`. A set of ours with the same title
+/// gave it, then our sets for `champion_id` on `map_id`. A set of ours with the same title
 /// as before keeps its `uid` and `sortrank`; `new_uid` supplies the others.
 /// Everything else in the list object is carried over untouched.
 pub fn plan_item_sets(
     current: &Value,
     champion_id: u32,
+    map_id: i64,
     specs: &[SetSpec],
     mut new_uid: impl FnMut() -> String,
 ) -> Result<Value, PlanError> {
@@ -153,7 +160,7 @@ pub fn plan_item_sets(
         let sortrank = before
             .and_then(|set| set.get("sortrank").and_then(Value::as_i64))
             .unwrap_or(index as i64);
-        planned.push(set_json(spec, champion_id, uid, sortrank));
+        planned.push(set_json(spec, champion_id, map_id, uid, sortrank));
     }
 
     let mut body = current.clone();
@@ -198,24 +205,146 @@ pub fn random_uid() -> String {
     )
 }
 
-/// The champion the local player has in champion select, from a
-/// `/lol-champ-select/v1/session` document; None until one is assigned.
-pub fn local_champion_id(session: &Value) -> Option<u32> {
+/// The local player in a `/lol-champ-select/v1/session` document.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct ChampSelectPlayer {
+    /// 0 until a champion is assigned.
+    pub champion_id: u32,
+    pub summoner_id: u64,
+}
+
+pub fn champ_select_player(session: &Value) -> Option<ChampSelectPlayer> {
     let cell = session.get("localPlayerCellId")?.as_i64()?;
     let mine = session
         .get("myTeam")?
         .as_array()?
         .iter()
         .find(|player| player.get("cellId").and_then(Value::as_i64) == Some(cell))?;
-    mine.get("championId")
-        .and_then(Value::as_u64)
-        .and_then(|id| u32::try_from(id).ok())
+    Some(ChampSelectPlayer {
+        champion_id: mine
+            .get("championId")
+            .and_then(Value::as_u64)
+            .and_then(|id| u32::try_from(id).ok())
+            .unwrap_or(0),
+        summoner_id: mine.get("summonerId").and_then(Value::as_u64).unwrap_or(0),
+    })
+}
+
+/// The champion the local player has in champion select; None until one is
+/// assigned.
+pub fn local_champion_id(session: &Value) -> Option<u32> {
+    champ_select_player(session)
+        .map(|player| player.champion_id)
         .filter(|id| *id > 0)
+}
+
+/// The map of the game being queued for, from a `/lol-gameflow/v1/session`
+/// document.
+pub fn session_map_id(gameflow_session: &Value) -> i64 {
+    gameflow_session
+        .pointer("/gameData/queue/mapId")
+        .or_else(|| gameflow_session.pointer("/map/id"))
+        .and_then(Value::as_i64)
+        .filter(|id| *id > 0)
+        .unwrap_or(HOWLING_ABYSS_MAP_ID)
+}
+
+/// What an import came to; the frontend decides from it whether to try again.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub enum ImportOutcome {
+    /// Our sets for this champion are in the client's list.
+    Written,
+    /// They already were, exactly.
+    Unchanged,
+    /// A set of the player's went missing in the write; their original list was
+    /// put back and nothing of ours is in it.
+    Restored,
+    /// Written, but the list could not be read again to check it.
+    Unverified,
+    /// Switched off in the tray.
+    Disabled,
+    NotInChampSelect,
+    NoChampion,
+    /// The player is on another champion than the one asked for.
+    ChampionChanged,
+    NoSummoner,
+    ClientUnavailable,
+    /// The client's list could not be read, so nothing was written.
+    ListUnreadable,
+    WriteFailed,
+    BadRequest,
+}
+
+/// The requests an import makes of the client.
+pub(crate) trait ItemSetClient {
+    async fn champ_select_session(&self) -> Result<Value, String>;
+    async fn gameflow_session(&self) -> Result<Value, String>;
+    async fn read_item_sets(&self, summoner_id: u64) -> Result<Value, String>;
+    async fn write_item_sets(&self, summoner_id: u64, list: &Value) -> Result<(), String>;
+}
+
+/// Adds our sets for `champion_id` to the local player's list, and checks the
+/// player's own sets are all still there afterwards.
+pub(crate) async fn import_with(
+    client: &impl ItemSetClient,
+    champion_id: u32,
+    specs: &[SetSpec],
+) -> ImportOutcome {
+    if champion_id == 0 || check_specs(specs).is_err() {
+        return ImportOutcome::BadRequest;
+    }
+    let Ok(session) = client.champ_select_session().await else {
+        return ImportOutcome::NotInChampSelect;
+    };
+    let Some(player) = champ_select_player(&session) else {
+        return ImportOutcome::NotInChampSelect;
+    };
+    if player.champion_id == 0 {
+        return ImportOutcome::NoChampion;
+    }
+    if player.champion_id != champion_id {
+        return ImportOutcome::ChampionChanged;
+    }
+    if player.summoner_id == 0 {
+        return ImportOutcome::NoSummoner;
+    }
+    let map_id = match client.gameflow_session().await {
+        Ok(gameflow) => session_map_id(&gameflow),
+        Err(_) => HOWLING_ABYSS_MAP_ID,
+    };
+
+    let Ok(current) = client.read_item_sets(player.summoner_id).await else {
+        return ImportOutcome::ListUnreadable;
+    };
+    let planned = match plan_item_sets(&current, champion_id, map_id, specs, random_uid) {
+        Ok(planned) => planned,
+        Err(PlanError::ListUnreadable) => return ImportOutcome::ListUnreadable,
+        Err(PlanError::BadSet(_)) => return ImportOutcome::BadRequest,
+    };
+    if planned == current {
+        return ImportOutcome::Unchanged;
+    }
+    if client.write_item_sets(player.summoner_id, &planned).await.is_err() {
+        return ImportOutcome::WriteFailed;
+    }
+
+    match client.read_item_sets(player.summoner_id).await {
+        Err(_) => ImportOutcome::Unverified,
+        Ok(after) if players_sets_survived(&current, &after) => ImportOutcome::Written,
+        Ok(_) => {
+            // The client dropped one of the player's sets: give back the list
+            // exactly as it was.
+            let _ = client.write_item_sets(player.summoner_id, &current).await;
+            ImportOutcome::Restored
+        }
+    }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::sync::Mutex;
 
     fn spec(title: &str) -> SetSpec {
         SetSpec {
@@ -250,7 +379,7 @@ mod tests {
     #[test]
     fn keeps_the_players_sets_untouched_and_adds_ours() {
         let current = list(vec![players_set("a"), players_set("b")]);
-        let planned = plan_item_sets(&current, 901, &[spec("wasfun.lol: Crit")], uids()).unwrap();
+        let planned = plan_item_sets(&current, 901, 12, &[spec("wasfun.lol: Crit")], uids()).unwrap();
         let sets = planned["itemSets"].as_array().unwrap();
         assert_eq!(sets.len(), 3);
         assert_eq!(sets[0], players_set("a"));
@@ -269,7 +398,7 @@ mod tests {
         let earlier = json!({ "uid": "keep-me", "title": "wasfun.lol: Crit", "sortrank": 3, "blocks": [] });
         let other_champion = json!({ "uid": "old", "title": "wasfun.lol: Bruiser", "blocks": [] });
         let current = list(vec![earlier, players_set("a"), other_champion]);
-        let planned = plan_item_sets(&current, 901, &[spec("wasfun.lol: Crit")], uids()).unwrap();
+        let planned = plan_item_sets(&current, 901, 12, &[spec("wasfun.lol: Crit")], uids()).unwrap();
         let sets = planned["itemSets"].as_array().unwrap();
         assert_eq!(sets.len(), 2);
         assert_eq!(sets[0], players_set("a"));
@@ -280,15 +409,15 @@ mod tests {
     #[test]
     fn refuses_a_list_it_cannot_read() {
         let spec = [spec("wasfun.lol: Crit")];
-        assert_eq!(plan_item_sets(&json!({}), 1, &spec, uids()), Err(PlanError::ListUnreadable));
-        assert_eq!(plan_item_sets(&json!({ "itemSets": "x" }), 1, &spec, uids()), Err(PlanError::ListUnreadable));
-        assert_eq!(plan_item_sets(&Value::Null, 1, &spec, uids()), Err(PlanError::ListUnreadable));
+        assert_eq!(plan_item_sets(&json!({}), 1, 12, &spec, uids()), Err(PlanError::ListUnreadable));
+        assert_eq!(plan_item_sets(&json!({ "itemSets": "x" }), 1, 12, &spec, uids()), Err(PlanError::ListUnreadable));
+        assert_eq!(plan_item_sets(&Value::Null, 1, 12, &spec, uids()), Err(PlanError::ListUnreadable));
     }
 
     #[test]
     fn refuses_sets_that_are_not_plainly_ours() {
         let current = list(vec![]);
-        assert!(plan_item_sets(&current, 1, &[spec("Crit")], uids()).is_err());
+        assert!(plan_item_sets(&current, 1, 12, &[spec("Crit")], uids()).is_err());
 
         let mut bad_item = spec("wasfun.lol: Crit");
         bad_item.blocks[0].items[0].id = "22x508".to_string();
@@ -320,17 +449,207 @@ mod tests {
     }
 
     #[test]
-    fn reads_the_local_players_champion_from_champion_select() {
+    fn reads_the_local_players_champion_and_summoner_from_champion_select() {
         let session = json!({
             "localPlayerCellId": 2,
             "myTeam": [
-                { "cellId": 0, "championId": 11 },
-                { "cellId": 2, "championId": 901 },
+                { "cellId": 0, "championId": 11, "summonerId": 7 },
+                { "cellId": 2, "championId": 901, "summonerId": 4242 },
             ],
         });
         assert_eq!(local_champion_id(&session), Some(901));
+        assert_eq!(
+            champ_select_player(&session),
+            Some(ChampSelectPlayer { champion_id: 901, summoner_id: 4242 })
+        );
         let unassigned = json!({ "localPlayerCellId": 2, "myTeam": [{ "cellId": 2, "championId": 0 }] });
         assert_eq!(local_champion_id(&unassigned), None);
         assert_eq!(local_champion_id(&json!({ "myTeam": [] })), None);
+    }
+
+    #[test]
+    fn takes_the_map_from_the_game_session_and_falls_back_to_howling_abyss() {
+        assert_eq!(session_map_id(&json!({ "gameData": { "queue": { "mapId": 30 } } })), 30);
+        assert_eq!(session_map_id(&json!({ "map": { "id": 11 } })), 11);
+        assert_eq!(session_map_id(&json!({})), HOWLING_ABYSS_MAP_ID);
+        assert_eq!(session_map_id(&json!({ "gameData": { "queue": { "mapId": 0 } } })), HOWLING_ABYSS_MAP_ID);
+    }
+
+    /// A client with canned answers that records what it was asked.
+    struct FakeClient {
+        session: Result<Value, String>,
+        gameflow: Result<Value, String>,
+        reads: Mutex<Vec<Result<Value, String>>>,
+        write_ok: bool,
+        calls: Mutex<Vec<&'static str>>,
+        writes: Mutex<Vec<Value>>,
+    }
+
+    impl FakeClient {
+        fn new(reads: Vec<Result<Value, String>>) -> Self {
+            Self {
+                session: Ok(json!({
+                    "localPlayerCellId": 1,
+                    "myTeam": [{ "cellId": 1, "championId": 901, "summonerId": 4242 }],
+                })),
+                gameflow: Ok(json!({ "gameData": { "queue": { "mapId": 12 } } })),
+                reads: Mutex::new(reads),
+                write_ok: true,
+                calls: Mutex::new(Vec::new()),
+                writes: Mutex::new(Vec::new()),
+            }
+        }
+
+        fn calls(&self) -> Vec<&'static str> {
+            self.calls.lock().unwrap().clone()
+        }
+
+        fn writes(&self) -> Vec<Value> {
+            self.writes.lock().unwrap().clone()
+        }
+    }
+
+    impl ItemSetClient for FakeClient {
+        async fn champ_select_session(&self) -> Result<Value, String> {
+            self.calls.lock().unwrap().push("session");
+            self.session.clone()
+        }
+
+        async fn gameflow_session(&self) -> Result<Value, String> {
+            self.calls.lock().unwrap().push("gameflow");
+            self.gameflow.clone()
+        }
+
+        async fn read_item_sets(&self, summoner_id: u64) -> Result<Value, String> {
+            assert_eq!(summoner_id, 4242);
+            self.calls.lock().unwrap().push("read");
+            let mut reads = self.reads.lock().unwrap();
+            if reads.is_empty() { Err("no more answers".to_string()) } else { reads.remove(0) }
+        }
+
+        async fn write_item_sets(&self, summoner_id: u64, list: &Value) -> Result<(), String> {
+            assert_eq!(summoner_id, 4242);
+            self.calls.lock().unwrap().push("write");
+            self.writes.lock().unwrap().push(list.clone());
+            if self.write_ok { Ok(()) } else { Err("refused".to_string()) }
+        }
+    }
+
+    fn import(client: &FakeClient) -> ImportOutcome {
+        tokio::runtime::Builder::new_current_thread()
+            .build()
+            .unwrap()
+            .block_on(import_with(client, 901, &[spec("wasfun.lol: Crit")]))
+    }
+
+    #[test]
+    fn writes_our_sets_beside_the_players_and_checks_them_afterwards() {
+        let before = list(vec![players_set("a")]);
+        let client = FakeClient::new(vec![Ok(before.clone()), Ok(before.clone())]);
+
+        assert_eq!(import(&client), ImportOutcome::Written);
+
+        assert_eq!(client.calls(), ["session", "gameflow", "read", "write", "read"]);
+        let written = &client.writes()[0];
+        assert_eq!(written["itemSets"][0], players_set("a"));
+        assert_eq!(written["itemSets"][1]["title"], "wasfun.lol: Crit");
+        assert_eq!(written["itemSets"][1]["associatedMaps"], json!([12]));
+    }
+
+    #[test]
+    fn writes_nothing_when_the_list_cannot_be_read() {
+        for answer in [Err("down".to_string()), Ok(json!({})), Ok(json!({ "itemSets": null }))] {
+            let client = FakeClient::new(vec![answer]);
+            assert_eq!(import(&client), ImportOutcome::ListUnreadable);
+            assert!(client.writes().is_empty());
+        }
+    }
+
+    #[test]
+    fn leaves_a_list_that_already_has_our_sets_alone() {
+        let current = list(vec![players_set("a")]);
+        let planned = plan_item_sets(&current, 901, 12, &[spec("wasfun.lol: Crit")], uids()).unwrap();
+        let client = FakeClient::new(vec![Ok(planned)]);
+
+        assert_eq!(import(&client), ImportOutcome::Unchanged);
+        assert!(client.writes().is_empty());
+    }
+
+    #[test]
+    fn puts_the_original_list_back_when_a_players_set_went_missing() {
+        let before = list(vec![players_set("a"), players_set("b")]);
+        let client = FakeClient::new(vec![Ok(before.clone()), Ok(list(vec![players_set("a")]))]);
+
+        assert_eq!(import(&client), ImportOutcome::Restored);
+
+        let writes = client.writes();
+        assert_eq!(writes.len(), 2);
+        assert_eq!(writes[1], before);
+    }
+
+    #[test]
+    fn does_not_touch_the_list_again_when_it_cannot_be_checked() {
+        let before = list(vec![players_set("a")]);
+        let client = FakeClient::new(vec![Ok(before), Err("down".to_string())]);
+
+        assert_eq!(import(&client), ImportOutcome::Unverified);
+        assert_eq!(client.writes().len(), 1);
+    }
+
+    #[test]
+    fn reports_a_refused_write() {
+        let mut client = FakeClient::new(vec![Ok(list(vec![]))]);
+        client.write_ok = false;
+
+        assert_eq!(import(&client), ImportOutcome::WriteFailed);
+    }
+
+    #[test]
+    fn writes_only_for_the_champion_the_player_has() {
+        let mut client = FakeClient::new(vec![Ok(list(vec![]))]);
+        client.session = Ok(json!({
+            "localPlayerCellId": 1,
+            "myTeam": [{ "cellId": 1, "championId": 11, "summonerId": 4242 }],
+        }));
+        assert_eq!(import(&client), ImportOutcome::ChampionChanged);
+
+        client.session = Ok(json!({
+            "localPlayerCellId": 1,
+            "myTeam": [{ "cellId": 1, "championId": 0, "summonerId": 4242 }],
+        }));
+        assert_eq!(import(&client), ImportOutcome::NoChampion);
+
+        client.session = Ok(json!({
+            "localPlayerCellId": 1,
+            "myTeam": [{ "cellId": 1, "championId": 901 }],
+        }));
+        assert_eq!(import(&client), ImportOutcome::NoSummoner);
+
+        client.session = Err("404".to_string());
+        assert_eq!(import(&client), ImportOutcome::NotInChampSelect);
+
+        assert!(client.writes().is_empty());
+        assert!(!client.calls().contains(&"read"));
+    }
+
+    #[test]
+    fn uses_the_map_the_client_names() {
+        let mut client = FakeClient::new(vec![Ok(list(vec![])), Ok(list(vec![]))]);
+        client.gameflow = Ok(json!({ "gameData": { "queue": { "mapId": 30 } } }));
+
+        assert_eq!(import(&client), ImportOutcome::Written);
+        assert_eq!(client.writes()[0]["itemSets"][0]["associatedMaps"], json!([30]));
+    }
+
+    #[test]
+    fn refuses_a_request_that_is_not_ours() {
+        let client = FakeClient::new(vec![Ok(list(vec![]))]);
+        let outcome = tokio::runtime::Builder::new_current_thread()
+            .build()
+            .unwrap()
+            .block_on(import_with(&client, 901, &[spec("My own build")]));
+
+        assert_eq!(outcome, ImportOutcome::BadRequest);
+        assert!(client.calls().is_empty());
     }
 }

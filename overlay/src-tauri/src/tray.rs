@@ -2,16 +2,18 @@
 //!
 //! The menu shows one status line (what the overlay is doing, or what blocks
 //! it) and has three actions: toggle the on-screen diagnostics, check for
-//! updates and exit. On macOS it also opens the Screen Recording settings,
+//! updates and exit, plus the switch for adding builds to the game's shop. On macOS it also opens the Screen Recording settings,
 //! because a missing grant hides the overlay along with its status. The frontend writes the status line; the icon tooltip
 //! repeats it.
 
-use tauri::menu::{Menu, MenuItem, PredefinedMenuItem};
+use crate::settings::SettingsState;
+use tauri::menu::{CheckMenuItem, Menu, MenuItem, PredefinedMenuItem};
 use tauri::tray::{TrayIcon, TrayIconBuilder};
 use tauri::{AppHandle, Emitter, Manager, Wry};
 
 pub const TRAY_STATUS: &str = "status";
 pub const TRAY_DIAGNOSTICS: &str = "diagnostics";
+pub const TRAY_ITEM_SETS: &str = "item-sets";
 pub const TRAY_CHECK_UPDATES: &str = "check-updates";
 pub const TRAY_QUIT: &str = "quit";
 #[cfg(target_os = "macos")]
@@ -28,6 +30,9 @@ pub const TOGGLE_DIAGNOSTICS_EVENT: &str = "toggle-diagnostics";
 /// Windows cuts a tray tooltip at 127 UTF-16 units; leave room for the title.
 const MAX_STATUS_CHARS: usize = 90;
 const IDLE_STATUS: &str = "Starting…";
+
+/// The tray's item-set check mark, kept to show the setting after a click.
+struct ItemSetsSwitch(CheckMenuItem<Wry>);
 
 /// The pieces of the tray the frontend updates after startup.
 pub struct TrayHandles {
@@ -56,6 +61,14 @@ pub fn build(app: &AppHandle) -> tauri::Result<()> {
         true,
         None::<&str>,
     )?;
+    let item_sets = CheckMenuItem::with_id(
+        app,
+        TRAY_ITEM_SETS,
+        "Add builds to the in-game shop",
+        true,
+        app.state::<SettingsState>().get().import_item_sets,
+        None::<&str>,
+    )?;
     let updates = MenuItem::with_id(
         app,
         TRAY_CHECK_UPDATES,
@@ -64,7 +77,10 @@ pub fn build(app: &AppHandle) -> tauri::Result<()> {
         None::<&str>,
     )?;
     let quit = MenuItem::with_id(app, TRAY_QUIT, "Exit", true, None::<&str>)?;
-    let menu = Menu::with_items(app, &[&status, &separator, &diagnostics, &updates, &quit])?;
+    let menu = Menu::with_items(
+        app,
+        &[&status, &separator, &diagnostics, &item_sets, &updates, &quit],
+    )?;
     #[cfg(target_os = "macos")]
     menu.insert(
         &MenuItem::with_id(
@@ -87,6 +103,7 @@ pub fn build(app: &AppHandle) -> tauri::Result<()> {
     let icon = builder.build(app)?;
 
     app.manage(TrayHandles { status, icon });
+    app.manage(ItemSetsSwitch(item_sets));
     Ok(())
 }
 
@@ -101,6 +118,20 @@ fn handle_menu_event(app: &AppHandle, id: &str) {
         }
         TRAY_CHECK_UPDATES => {
             let _ = app.emit(CHECK_FOR_UPDATES_EVENT, ());
+        }
+        TRAY_ITEM_SETS => {
+            // The menu flips the check mark itself; the setting follows it, and
+            // goes back if it cannot be saved.
+            let switch = app.state::<ItemSetsSwitch>();
+            let state = app.state::<SettingsState>();
+            let wanted = switch.0.is_checked().unwrap_or(true);
+            let saved = state.set(crate::settings::Settings {
+                import_item_sets: wanted,
+                ..state.get()
+            });
+            if saved.is_err() {
+                let _ = switch.0.set_checked(!wanted);
+            }
         }
         TRAY_QUIT => app.exit(0),
         #[cfg(target_os = "macos")]

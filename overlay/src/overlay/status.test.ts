@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { diagnosticLines, platformOf, statusLine, type StatusInput } from "./status";
 import type { GameDetection } from "./types";
+import type { ItemSetImportState } from "../model/itemSet";
 import type { RatesState } from "./useChampionRates";
 
 const detection = (overrides: Partial<GameDetection> = {}): GameDetection => ({
@@ -88,6 +89,26 @@ describe("statusLine", () => {
     );
   });
 
+  it("tells in champion select what became of the builds for the shop", () => {
+    const select = detection({ phase: "champSelect" });
+    const line = (itemSets: ItemSetImportState) => statusLine({ ...base, detection: select, itemSets });
+    expect(line({ step: "idle" })).toBe("Champion select · waiting for your champion's builds");
+    expect(line({ step: "waiting" })).toBe("Champion select · waiting for your champion's builds");
+    expect(line({ step: "working", attempt: 1 })).toBe("Champion select · adding builds to the shop");
+    expect(line({ step: "answered", outcome: "written", sets: 2 })).toBe(
+      "Champion select · 2 builds added to the shop's Recommended tab",
+    );
+    expect(line({ step: "answered", outcome: "unchanged", sets: 1 })).toBe(
+      "Champion select · 1 build is in the shop's Recommended tab",
+    );
+    expect(line({ step: "answered", outcome: "disabled", sets: 2 })).toBe(
+      "Champion select · builds for the shop are off in the tray",
+    );
+    expect(line({ step: "answered", outcome: "listUnreadable", sets: 2 })).toBe(
+      "Champion select · builds not added yet (listUnreadable)",
+    );
+  });
+
   it("stays idle in other game modes", () => {
     expect(
       statusLine({ ...base, detection: detection({ is_mayhem: false, queue_id: 450 }) }),
@@ -124,6 +145,7 @@ describe("diagnosticLines", () => {
       dataDate: "2026-10-17",
       champions: { garen: { deft: 2, goliath: 4 } },
     },
+    itemSets: { step: "answered", outcome: "written", sets: 2 } as ItemSetImportState,
     scanning: true,
     lastFrame: {
       read: [
@@ -145,6 +167,13 @@ describe("diagnosticLines", () => {
     expect(lines.join("\n")).toContain(
       "badge delay: 320 ms at most after the button (capture 6 ms, reading 180 ms)",
     );
+  });
+
+  it("says what became of the item sets", () => {
+    expect(diagnosticLines(input).join("\n")).toContain("item sets: 2 sets written");
+    expect(
+      diagnosticLines({ ...input, itemSets: { step: "idle" } }).join("\n"),
+    ).toContain("item sets: not in champion select");
   });
 
   it("names the site as the grade source once its tiers arrive", () => {

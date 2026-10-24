@@ -15,6 +15,10 @@ export const ITEM_SET_PREFIX = "wasfun.lol";
 const MIN_FAMILY_PICK_RATE = 5;
 const MAX_BOOTS = 3;
 const MAX_LATER = 6;
+// What the app's side of the client accepts (item_sets.rs): sets per champion,
+// and with start, boots and later the blocks of one set.
+const MAX_SETS = 4;
+const MAX_CORES = 6;
 
 export interface ItemSetBlock {
   /** The heading the shop shows above the block. */
@@ -75,7 +79,7 @@ function familySet(builds: OverlayBuilds, family: BuildFamily, locale: string): 
     blocks.push({ type: labels.boots, items: fold(boots.slice(0, MAX_BOOTS).map((row) => id(row.item))) });
   }
 
-  family.cores.forEach((core, index) => {
+  family.cores.slice(0, MAX_CORES).forEach((core, index) => {
     const marker = core.mostPlayed ? ` · ${labels.mostBuilt}` : "";
     blocks.push({
       type: `${labels.core} ${index + 1} · ${formatRate(core.wr)} WR${marker}`,
@@ -97,6 +101,85 @@ export function buildItemSets(builds: OverlayBuilds | null, locale: string): Ite
   if (!builds) return [];
   const byPlay = [...builds.families].sort((a, b) => b.pr - a.pr);
   const played = byPlay.filter((family) => family.pr >= MIN_FAMILY_PICK_RATE);
-  const chosen = played.length ? played : byPlay.slice(0, 1);
+  const chosen = (played.length ? played : byPlay.slice(0, 1)).slice(0, MAX_SETS);
   return chosen.map((family) => familySet(builds, family, locale));
+}
+
+/** What the app answers when asked to put the sets into the client (item_sets.rs). */
+export type ImportOutcome =
+  | "written"
+  | "unchanged"
+  | "restored"
+  | "unverified"
+  | "disabled"
+  | "notInChampSelect"
+  | "noChampion"
+  | "championChanged"
+  | "noSummoner"
+  | "clientUnavailable"
+  | "listUnreadable"
+  | "writeFailed"
+  | "badRequest";
+
+/**
+ * What to do after an answer: `done` (the sets are in, or the player switched
+ * it off), `retry` (the client may be ready a moment later), or `stop` (asking
+ * again cannot help, or would only repeat something that went wrong).
+ */
+export function importFollowUp(outcome: ImportOutcome): "done" | "retry" | "stop" {
+  switch (outcome) {
+    case "written":
+    case "unchanged":
+    case "unverified":
+    case "disabled":
+      return "done";
+    case "notInChampSelect":
+    case "noChampion":
+    case "clientUnavailable":
+    case "listUnreadable":
+    case "writeFailed":
+      return "retry";
+    default:
+      return "stop";
+  }
+}
+
+/** Names one champion and the exact sets for it: the same key means nothing new to write. */
+export function importKey(championId: number, sets: ItemSetSpec[]): string {
+  return `${championId}|${JSON.stringify(sets)}`;
+}
+
+export type ItemSetImportState =
+  | { step: "idle" }
+  | { step: "waiting" }
+  | { step: "working"; attempt: number }
+  | { step: "answered"; outcome: ImportOutcome; sets: number };
+
+const plural = (count: number) => `${count} ${count === 1 ? "set" : "sets"}`;
+
+/** One line for the diagnostics panel. */
+export function describeItemSetImport(state: ItemSetImportState): string {
+  switch (state.step) {
+    case "idle":
+      return "not in champion select";
+    case "waiting":
+      return "waiting for the champion's builds";
+    case "working":
+      return `writing (try ${state.attempt})`;
+    case "answered":
+      switch (state.outcome) {
+        case "written":
+          return `${plural(state.sets)} written`;
+        case "unchanged":
+          return `${plural(state.sets)} already there`;
+        case "unverified":
+          return `${plural(state.sets)} written, not checked`;
+        case "restored":
+          return "the client dropped one of your sets, your list was put back";
+        case "disabled":
+          return "off in the tray";
+        default:
+          return state.outcome;
+      }
+  }
 }

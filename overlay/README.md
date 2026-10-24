@@ -13,9 +13,15 @@ the site's champion pages show; `champion-tiers.json`, built by
 `scripts/sync-data.mjs` with letters only and a 400-game floor). Once the button
 is gone it clears and waits for the next one. On Windows
 League must be in Borderless or Windowed (Exclusive Fullscreen cannot be drawn
-over); on macOS the overlay also sits above Fullscreen. The tray menu shows what
-the overlay is doing or what blocks it, can toggle an on-screen diagnostics
-panel, checks for updates and exits. There is no other window.
+over); on macOS the overlay also sits above Fullscreen. In champion select it
+also adds your champion's ARAMKit builds to the game's own shop, as item sets on
+its 建議 (Recommended) tab: one `wasfun.lol: …` set per build family, written
+through the League client's item-set list. Your own sets are never touched (the
+list is read fresh, only `wasfun.lol: …` sets are replaced, and it is checked
+and put back if anything of yours went missing); the tray item "Add builds to
+the in-game shop" turns it off. The tray menu shows what the overlay is doing or
+what blocks it, can toggle an on-screen diagnostics panel, checks for updates
+and exits. There is no other window.
 
 On macOS (10.15 or later; a local build, no published installer) the app asks
 once for Screen Recording, which it needs to read window titles and the cards.

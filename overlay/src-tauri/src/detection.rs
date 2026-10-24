@@ -4,7 +4,9 @@
 //! same file-only discovery and read-only gameflow client the rest of the
 //! overlay uses (`lcu.rs`). It never lists processes, reads another process'
 //! memory, injects into the client or sends anything to it: it reads
-//! `/lol-gameflow/v1/session` and nothing else.
+//! `/lol-gameflow/v1/session` and nothing else. (The overlay's one write to the
+//! client, the item sets in `item_sets.rs`, is a separate, user-switchable
+//! step the frontend asks for in Mayhem champion select.)
 
 use crate::lcu::{self, NormalizedGameflowPhase};
 use serde::{Deserialize, Serialize};

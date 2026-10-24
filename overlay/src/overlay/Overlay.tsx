@@ -3,7 +3,12 @@ import { invoke } from "@tauri-apps/api/core";
 import { cardTier, tierLetter } from "../model/presentation";
 import { poolIsCurrent, rerollBeatsBest } from "../model/reroll";
 import { Badge } from "./Badge";
-import { knownAugmentNames, makeChampionResolver, withLiveAugments } from "./engine";
+import {
+  knownAugmentNames,
+  makeChampionIdResolver,
+  makeChampionResolver,
+  withLiveAugments,
+} from "./engine";
 import {
   useCommandOnce,
   useOverlayData,
@@ -30,6 +35,7 @@ import {
 import { useAugmentScan } from "./useAugmentScan";
 import { useChampionEngine } from "./useChampionEngine";
 import { useChampionRates } from "./useChampionRates";
+import { useItemSetImport } from "./useItemSetImport";
 import { usePickNumber } from "./usePickNumber";
 import "./overlay.css";
 
@@ -37,7 +43,9 @@ import "./overlay.css";
  * The whole in-game overlay: a transparent, click-through layer that sits on
  * the game window, reads the three cards while the game's pick button is up and
  * puts ARAMKit's tier for the champion above each, with its win rate at the
- * pick on screen. Everything else (status, updates, exit) is in the tray.
+ * pick on screen. In champion select it also adds the champion's builds to the
+ * game's shop (useItemSetImport). Everything else (status, updates, exit) is in
+ * the tray.
  */
 export default function Overlay() {
   const { data, error: dataError } = useOverlayData();
@@ -69,10 +77,24 @@ export default function Overlay() {
   const resolveChampion = useMemo(() => (data ? makeChampionResolver(data) : null), [data]);
   const championSlug = live && resolveChampion ? resolveChampion(live.champion) : null;
   const engine = useChampionEngine(data, championSlug);
-  const ratesState = useChampionRates(championSlug);
+
+  // In champion select the game is not running yet, so the champion comes from
+  // the client. Its rates are fetched then, which also gives the builds to put
+  // into the game's shop; the same answer serves the game once it starts.
+  const inChampSelect = detection?.is_mayhem === true && detection.phase === "champSelect";
+  const pickedChampionId = usePolledCommand<number>("get_champ_select_champion", 2000, inChampSelect);
+  const resolveChampionId = useMemo(() => (data ? makeChampionIdResolver(data) : null), [data]);
+  const pickedSlug =
+    pickedChampionId !== null && resolveChampionId ? resolveChampionId(pickedChampionId) : null;
+  const ratesState = useChampionRates(championSlug ?? pickedSlug);
   // What wasfun.lol sent for this champion: rates, tiers and the live augment
   // names, which also cover augments newer than this build.
   const fetched = ratesState.status === "ready" ? ratesState.rates : null;
+  const itemSets = useItemSetImport(
+    inChampSelect,
+    pickedSlug ? pickedChampionId : null,
+    fetched?.builds ?? null,
+  );
   const nameLookup = useMemo(() => {
     if (!engine) return null;
     return fetched ? withLiveAugments(engine.nameLookup, fetched.live) : engine.nameLookup;
@@ -111,6 +133,7 @@ export default function Overlay() {
     ocrReady,
     dataError,
     update,
+    itemSets,
   };
   const trayText = statusLine(status);
   useEffect(() => {
@@ -189,6 +212,7 @@ export default function Overlay() {
             grades: data?.tiers ?? null,
             latency: scan.latency,
             rates: ratesState,
+            itemSets,
             lastFrame: scan.lastFrame,
             scanning,
           }).join("\n")}

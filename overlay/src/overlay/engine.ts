@@ -36,6 +36,15 @@ export function makeChampionResolver(data: OverlayData): (name: string) => strin
   return (name) => resolveKnownChampionSlug(name, slugByName, knownSlugs);
 }
 
+/** The League client's champion id (champion select) to a catalog slug. */
+export function makeChampionIdResolver(data: OverlayData): (id: number) => string | null {
+  const slugById = new Map<string, string>();
+  for (const champion of data.champions) {
+    if (champion.id) slugById.set(champion.id, champion.slug);
+  }
+  return (id) => slugById.get(String(id)) ?? null;
+}
+
 /**
  * `lookup` plus the live augments wasfun.lol lists that this build does not
  * know (new since it was built), so their cards can be read and graded. Names

@@ -1,6 +1,14 @@
 import { describe, expect, it } from "vitest";
 import { parseBuilds, type OverlayBuilds } from "./builds";
-import { ITEM_SET_PREFIX, buildItemSets, mayhemItemId } from "./itemSet";
+import {
+  ITEM_SET_PREFIX,
+  buildItemSets,
+  describeItemSetImport,
+  importFollowUp,
+  importKey,
+  mayhemItemId,
+  type ImportOutcome,
+} from "./itemSet";
 
 const names = (en: string, zh?: string) => (zh ? { en, "zh-TW": zh } : { en });
 const row = (item: string, wr: number, pr: number) => ({ item, wr, pr });
@@ -122,5 +130,90 @@ describe("buildItemSets", () => {
 
   it("is empty without builds", () => {
     expect(buildItemSets(null, "en-US")).toEqual([]);
+  });
+});
+
+describe("buildItemSets limits", () => {
+  const family = (key: string, pr: number, cores = 1) => ({
+    key,
+    wr: 50,
+    pr,
+    names: names(key),
+    cores: Array.from({ length: cores }, (_, index) => ({
+      wr: 50,
+      pr: 10,
+      order: ["3508", "3031", "3036"],
+      mostPlayed: index === 0,
+      boots: [],
+      starters: [],
+      later: [],
+    })),
+  });
+
+  it("writes at most four sets, the most played", () => {
+    const many = parseBuilds({
+      ...body,
+      families: ["a", "b", "c", "d", "e", "f"].map((key, index) => family(key, 40 - index * 5)),
+    }) as OverlayBuilds;
+    expect(buildItemSets(many, "en-US").map((set) => set.title)).toEqual(
+      ["a", "b", "c", "d"].map((key) => `${ITEM_SET_PREFIX}: ${key}`),
+    );
+  });
+
+  it("keeps the blocks of a set within what the client takes", () => {
+    const deep = parseBuilds({ ...body, families: [family("deep", 60, 15)] }) as OverlayBuilds;
+    const [set] = buildItemSets(deep, "en-US");
+    expect(set.blocks).toHaveLength(6);
+  });
+});
+
+describe("importFollowUp", () => {
+  const outcomes: Record<ImportOutcome, "done" | "retry" | "stop"> = {
+    written: "done",
+    unchanged: "done",
+    unverified: "done",
+    disabled: "done",
+    restored: "stop",
+    championChanged: "stop",
+    noSummoner: "stop",
+    badRequest: "stop",
+    notInChampSelect: "retry",
+    noChampion: "retry",
+    clientUnavailable: "retry",
+    listUnreadable: "retry",
+    writeFailed: "retry",
+  };
+
+  it("is done once the sets are in or the player turned it off, stops where trying again cannot help, and retries the rest", () => {
+    for (const [outcome, expected] of Object.entries(outcomes)) {
+      expect(importFollowUp(outcome as ImportOutcome)).toBe(expected);
+    }
+  });
+
+  it("stops on an answer it does not know", () => {
+    expect(importFollowUp("somethingNew" as ImportOutcome)).toBe("stop");
+  });
+});
+
+describe("importKey", () => {
+  const sets = buildItemSets(builds, "en-US");
+
+  it("is the same for the same champion and sets, and differs for either changing", () => {
+    expect(importKey(901, sets)).toBe(importKey(901, buildItemSets(builds, "en-US")));
+    expect(importKey(902, sets)).not.toBe(importKey(901, sets));
+    expect(importKey(901, sets)).not.toBe(importKey(901, buildItemSets(builds, "zh-TW")));
+  });
+});
+
+describe("describeItemSetImport", () => {
+  it("says what is happening in a line for the diagnostics", () => {
+    expect(describeItemSetImport({ step: "idle" })).toBe("not in champion select");
+    expect(describeItemSetImport({ step: "waiting" })).toBe("waiting for the champion's builds");
+    expect(describeItemSetImport({ step: "working", attempt: 2 })).toBe("writing (try 2)");
+    expect(describeItemSetImport({ step: "answered", outcome: "written", sets: 2 })).toBe("2 sets written");
+    expect(describeItemSetImport({ step: "answered", outcome: "unchanged", sets: 1 })).toBe("1 set already there");
+    expect(describeItemSetImport({ step: "answered", outcome: "restored", sets: 2 })).toContain("put back");
+    expect(describeItemSetImport({ step: "answered", outcome: "disabled", sets: 2 })).toBe("off in the tray");
+    expect(describeItemSetImport({ step: "answered", outcome: "listUnreadable", sets: 2 })).toBe("listUnreadable");
   });
 });

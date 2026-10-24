@@ -1,5 +1,6 @@
 // Plain-language status for the tray menu and the diagnostics panel. Pure.
 
+import { describeItemSetImport, type ItemSetImportState } from "../model/itemSet";
 import type { ChampionTiers } from "../model/presentation";
 import { poolIsCurrent } from "../model/reroll";
 import type { PickLatency } from "./offer";
@@ -40,6 +41,34 @@ export interface StatusInput {
   ocrReady: boolean | null;
   dataError: string | null;
   update: UpdateState;
+  /** Where the builds for the game's shop stand in champion select. */
+  itemSets?: ItemSetImportState;
+}
+
+const builds = (count: number) => `${count} ${count === 1 ? "build" : "builds"}`;
+
+/** The champion-select line: what became of the builds for the game's shop. */
+function champSelectLine(state: ItemSetImportState): string {
+  const prefix = "Champion select · ";
+  switch (state.step) {
+    case "idle":
+    case "waiting":
+      return `${prefix}waiting for your champion's builds`;
+    case "working":
+      return `${prefix}adding builds to the shop`;
+    case "answered":
+      switch (state.outcome) {
+        case "written":
+        case "unverified":
+          return `${prefix}${builds(state.sets)} added to the shop's Recommended tab`;
+        case "unchanged":
+          return `${prefix}${builds(state.sets)} ${state.sets === 1 ? "is" : "are"} in the shop's Recommended tab`;
+        case "disabled":
+          return `${prefix}builds for the shop are off in the tray`;
+        default:
+          return `${prefix}builds not added yet (${state.outcome})`;
+      }
+  }
 }
 
 /** One line for the tray menu: what the overlay is doing, or what blocks it. */
@@ -69,6 +98,9 @@ export function statusLine(input: StatusInput): string {
   }
   if (isPlaying(detection)) return "In a game that is not ARAM: Mayhem · idle";
 
+  if (detection.is_mayhem && detection.phase === "champSelect" && input.itemSets) {
+    return champSelectLine(input.itemSets);
+  }
   return detection.is_mayhem
     ? "Mayhem queue · waiting for the game to load"
     : "League is open · waiting for an ARAM: Mayhem game";
@@ -91,6 +123,8 @@ export interface DiagnosticsInput extends StatusInput {
   grades: ChampionTiers | null;
   /** The champion's win and pick rates, fetched from wasfun.lol. */
   rates: RatesState;
+  /** Whether the champion's builds have been put into the game's shop tab. */
+  itemSets: ItemSetImportState;
   /** How fast the badges followed the button on the last pick. */
   latency: PickLatency | null;
   /** What the last OCR pass read, per card slot, and what it matched. */
@@ -166,6 +200,7 @@ export function diagnosticLines(input: DiagnosticsInput): string[] {
     }`,
     `grades: ${gradeSource(input.grades, input.championSlug, input.rates)}`,
     `rates: ${rateSource(input.rates)}`,
+    `item sets: ${describeItemSetImport(input.itemSets)}`,
     `badge delay: ${
       input.latency
         ? `${input.latency.badgesMs} ms at most after the button (capture ${input.latency.captureMs} ms, reading ${input.latency.ocrMs} ms)`

@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { matchAugmentName, type OverlayAugmentLookup } from "../scoring/offer-lookup";
 import type { PoolAugment } from "../scoring";
-import { withLiveAugments } from "./engine";
+import type { OverlayData } from "./data";
+import { makeChampionIdResolver, withLiveAugments } from "./engine";
 
 const sniper = {
   slug: "skilled-sniper",
@@ -33,5 +34,26 @@ describe("withLiveAugments", () => {
       { slug: "skilled-sniper", rarity: "gold", names: ["Skilled Sniper", "老練狙擊手"] },
     ]);
     expect(lookup).toBe(bundled);
+  });
+});
+
+describe("makeChampionIdResolver", () => {
+  const data = {
+    champions: [
+      { slug: "smolder", name: "Smolder", id: "901" },
+      { slug: "twistedfate", name: "Twisted Fate", id: "4" },
+      { slug: "no-key", name: "No Key" },
+    ],
+  } as OverlayData;
+  const slugOf = makeChampionIdResolver(data);
+
+  it("turns the client's champion id into the catalog slug", () => {
+    expect(slugOf(901)).toBe("smolder");
+    expect(slugOf(4)).toBe("twistedfate");
+  });
+
+  it("knows nothing about an id the catalog lacks", () => {
+    expect(slugOf(99999)).toBeNull();
+    expect(slugOf(0)).toBeNull();
   });
 });
