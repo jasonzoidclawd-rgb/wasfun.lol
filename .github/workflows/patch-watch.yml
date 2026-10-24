@@ -1,9 +1,10 @@
 name: Patch Watch
 
-# Starts the full data refresh as soon as Riot ships, instead of waiting for
-# the next scheduled run. Hourly, a one-minute read of two version stamps (no
-# data is written here): Riot's newest patch-notes article and CommunityDragon
-# latest's game build, compared with what main published. Update Data owns
+# Starts the full data refresh as soon as Riot or ARAMKit ships, instead of
+# waiting for the next scheduled run. Hourly, a one-minute read of version
+# stamps (no data is written here): Riot's newest patch-notes article and
+# CommunityDragon latest's game build, plus every third hour ARAMKit's newest
+# statistics release, compared with what main published. Update Data owns
 # everything after that, including its own checks before it pushes.
 on:
   schedule:
@@ -29,7 +30,7 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Compare Riot and CommunityDragon with the published data
+      - name: Compare Riot, CommunityDragon and ARAMKit with the published data
         id: check
         run: |
           python3 scripts/check_upstream_change.py > upstream.json
@@ -42,7 +43,7 @@ jobs:
       # change that keeps differing (a refresh that fails, a build the pipeline
       # rejects) cannot queue a 30-minute job on the Mac every hour, while a
       # new change (the game files rolling after Riot's notes) never waits.
-      - name: Start Update Data when Riot or CommunityDragon moved
+      - name: Start Update Data when Riot, CommunityDragon or ARAMKit moved
         if: steps.check.outputs.refresh == 'yes'
         env:
           GH_TOKEN: ${{ github.token }}
