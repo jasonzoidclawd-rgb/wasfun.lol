@@ -1,5 +1,6 @@
 import {
   TIER_CLASS,
+  formatChance,
   formatRate,
   localizedPending,
   localizedRerollLabel,
@@ -64,7 +65,7 @@ export function Badge({
           {reroll && (
             <span className="stat reroll">
               <span className="stat-label">{localizedRerollLabel(navigator.language)}</span>{" "}
-              {Math.round(reroll.up * 100)}%
+              {formatChance(reroll.up)}
             </span>
           )}
         </div>

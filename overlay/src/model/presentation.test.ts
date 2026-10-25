@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   badgeLocale,
   cardTier,
+  formatChance,
   localizedPending,
   localizedWinRateLabel,
   tierLetter,
@@ -60,5 +61,21 @@ describe("localizedWinRateLabel", () => {
     expect(localizedWinRateLabel("zh-TW", 2)).toBe("第2輪 WR");
     expect(localizedWinRateLabel("en-US", 4)).toBe("Pick 4 WR");
     expect(localizedWinRateLabel("zh-TW", null)).toBe("WR");
+  });
+});
+
+describe("formatChance", () => {
+  it("keeps a small chance from reading as zero", () => {
+    // Smolder's silver pool: one better card among 30 is 3.3%, which a whole number turned into "3%",
+    // and anything under half a percent into "0%"
+    expect(formatChance(1 / 30)).toBe("3.3%");
+    expect(formatChance(0.004)).toBe("0.4%");
+    expect(formatChance(0.25)).toBe("25.0%");
+    expect(formatChance(0.5)).toBe("50.0%");
+  });
+
+  it("says plain 0% only when nothing can beat the best card", () => {
+    expect(formatChance(0)).toBe("0%");
+    expect(formatChance(1)).toBe("100%");
   });
 });

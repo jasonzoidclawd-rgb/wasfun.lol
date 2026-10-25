@@ -226,3 +226,11 @@ export function localizedItemSetLabels(locale: string) {
 
 /** 54.25 → "54.3%". */
 export const formatRate = (value: number) => `${value.toFixed(1)}%`;
+
+/**
+ * A chance from 0 to 1 as a percent with one decimal, like the win rate beside it: the reroll chance moves in
+ * steps of one card in the pool (1 of 30 is 3.3%), so a whole number read 3.3% as "3%" and a rarer one as "0%".
+ * Only a chance of exactly 0 or 1 (nothing can beat the best card, or everything does) is plain.
+ */
+export const formatChance = (chance: number) =>
+  chance === 0 ? "0%" : chance === 1 ? "100%" : `${(chance * 100).toFixed(1)}%`;
