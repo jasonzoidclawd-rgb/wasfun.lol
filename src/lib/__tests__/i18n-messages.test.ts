@@ -140,4 +140,14 @@ describe("i18n messages", () => {
       expect(untranslated, locale).toEqual([]);
     }
   });
+
+  test("the augment list's thin-row caption states no game count", () => {
+    // scripts/lint_rendered_html.py fails any visible "<number> games" outside the champion sections that carry
+    // data-provider-counts, and the public augments list is not one of them (the ja and ko forms fail it too)
+    for (const locale of locales) {
+      const text = getByPath(readMessages(locale), "augList.metaThin");
+      expect(text, `${locale}:augList.metaThin`).toEqual(expect.any(String));
+      expect(text, `${locale}:augList.metaThin`).not.toMatch(/\d|\{[^}]*\}/);
+    }
+  });
 });
