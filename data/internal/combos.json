@@ -1,6 +1,6 @@
 {
   "patch": "26.20",
-  "scraped_at": "2026-10-24T14:00:46.561313+00:00",
+  "scraped_at": "2026-10-24T23:54:50.518793+00:00",
   "generated_from": "internal-pool-mechanics",
   "combos": [
     {
@@ -1083,6 +1083,13 @@
     },
     {
       "champion": "ahri",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "ahri",
       "augment": "Siphon",
       "augmentSlug": "siphon",
       "tier": "B",
@@ -1722,6 +1729,13 @@
       "champion": "akali",
       "augment": "Pursuit of Haste",
       "augmentSlug": "pursuit-of-haste",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "akali",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
     },
@@ -2541,6 +2555,13 @@
       "champion": "alistar",
       "augment": "Overloaded",
       "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E"
+    },
+    {
+      "champion": "alistar",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
       "tier": "B",
       "ref": "ability-fit:Q/W/E"
     },
@@ -3897,6 +3918,13 @@
     },
     {
       "champion": "anivia",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "anivia",
       "augment": "Siphon",
       "augmentSlug": "siphon",
       "tier": "B",
@@ -4291,6 +4319,13 @@
       "champion": "annie",
       "augment": "Overloaded",
       "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "annie",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
     },
@@ -5402,6 +5437,13 @@
     },
     {
       "champion": "aurelionsol",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
+      "tier": "B",
+      "ref": "ability-fit:Q/E/R"
+    },
+    {
+      "champion": "aurelionsol",
       "augment": "Quickstep",
       "augmentSlug": "quickstep",
       "tier": "B",
@@ -5614,6 +5656,13 @@
       "champion": "aurora",
       "augment": "Pursuit of Haste",
       "augmentSlug": "pursuit-of-haste",
+      "tier": "B",
+      "ref": "ability-fit:Q/E/R"
+    },
+    {
+      "champion": "aurora",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
       "tier": "B",
       "ref": "ability-fit:Q/E/R"
     },
@@ -6396,6 +6445,13 @@
     },
     {
       "champion": "azir",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "azir",
       "augment": "Siphon",
       "augmentSlug": "siphon",
       "tier": "B",
@@ -6748,6 +6804,13 @@
       "champion": "bard",
       "augment": "Overloaded",
       "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E"
+    },
+    {
+      "champion": "bard",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
       "tier": "B",
       "ref": "ability-fit:Q/W/E"
     },
@@ -7574,6 +7637,13 @@
       "champion": "belveth",
       "augment": "Pursuit of Haste",
       "augmentSlug": "pursuit-of-haste",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/R"
+    },
+    {
+      "champion": "belveth",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
       "tier": "B",
       "ref": "ability-fit:Q/W/R"
     },
@@ -7985,6 +8055,13 @@
     },
     {
       "champion": "blitzcrank",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
+      "tier": "B",
+      "ref": "ability-fit:Q/E/R"
+    },
+    {
+      "champion": "blitzcrank",
       "augment": "Siphon",
       "augmentSlug": "siphon",
       "tier": "B",
@@ -8267,6 +8344,13 @@
       "champion": "brand",
       "augment": "Pursuit of Haste",
       "augmentSlug": "pursuit-of-haste",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "brand",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
     },
@@ -9289,6 +9373,13 @@
       "champion": "briar",
       "augment": "Pin Cushion",
       "augmentSlug": "pin-cushion",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "briar",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
     },
@@ -10722,6 +10813,13 @@
     },
     {
       "champion": "cassiopeia",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/R"
+    },
+    {
+      "champion": "cassiopeia",
       "augment": "Siphon",
       "augmentSlug": "siphon",
       "tier": "B",
@@ -11410,6 +11508,13 @@
       "champion": "chogath",
       "augment": "Overloaded",
       "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "chogath",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
     },
@@ -12262,6 +12367,13 @@
     },
     {
       "champion": "corki",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "corki",
       "augment": "Quickstep",
       "augmentSlug": "quickstep",
       "tier": "B",
@@ -13104,6 +13216,13 @@
       "champion": "diana",
       "augment": "Overloaded",
       "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "diana",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
     },
@@ -14439,6 +14558,13 @@
     },
     {
       "champion": "ekko",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "ekko",
       "augment": "Quickstep",
       "augmentSlug": "quickstep",
       "tier": "B",
@@ -15092,6 +15218,13 @@
       "champion": "elise",
       "augment": "Overloaded",
       "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "elise",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
     },
@@ -15757,6 +15890,13 @@
       "champion": "evelynn",
       "augment": "Overloaded",
       "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "evelynn",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
     },
@@ -16483,6 +16623,13 @@
     },
     {
       "champion": "ezreal",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "ezreal",
       "augment": "Quickstep",
       "augmentSlug": "quickstep",
       "tier": "B",
@@ -16828,6 +16975,13 @@
       "champion": "fiddlesticks",
       "augment": "Pursuit of Haste",
       "augmentSlug": "pursuit-of-haste",
+      "tier": "B",
+      "ref": "ability-fit:W/E/R"
+    },
+    {
+      "champion": "fiddlesticks",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
       "tier": "B",
       "ref": "ability-fit:W/E/R"
     },
@@ -18025,6 +18179,13 @@
       "champion": "galio",
       "augment": "Pursuit of Haste",
       "augmentSlug": "pursuit-of-haste",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "galio",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
     },
@@ -19528,6 +19689,13 @@
     },
     {
       "champion": "gnar",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "gnar",
       "augment": "Quickstep",
       "augmentSlug": "quickstep",
       "tier": "B",
@@ -20013,6 +20181,13 @@
       "champion": "gragas",
       "augment": "Overloaded",
       "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "gragas",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
     },
@@ -21880,6 +22055,13 @@
     },
     {
       "champion": "heimerdinger",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "heimerdinger",
       "augment": "Quickstep",
       "augmentSlug": "quickstep",
       "tier": "B",
@@ -22372,6 +22554,13 @@
       "champion": "hwei",
       "augment": "Pursuit of Haste",
       "augmentSlug": "pursuit-of-haste",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "hwei",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
     },
@@ -23714,6 +23903,13 @@
     },
     {
       "champion": "irelia",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "irelia",
       "augment": "Siphon",
       "augmentSlug": "siphon",
       "tier": "B",
@@ -24115,6 +24311,13 @@
       "champion": "ivern",
       "augment": "Overloaded",
       "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "ivern",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
     },
@@ -24731,6 +24934,13 @@
       "champion": "janna",
       "augment": "Overloaded",
       "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:W/E/R"
+    },
+    {
+      "champion": "janna",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
       "tier": "B",
       "ref": "ability-fit:W/E/R"
     },
@@ -26570,6 +26780,13 @@
     },
     {
       "champion": "jhin",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "jhin",
       "augment": "Siphon",
       "augmentSlug": "siphon",
       "tier": "B",
@@ -27655,6 +27872,13 @@
     },
     {
       "champion": "kaisa",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "kaisa",
       "augment": "Siphon",
       "augmentSlug": "siphon",
       "tier": "B",
@@ -28390,6 +28614,13 @@
     },
     {
       "champion": "karma",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/R"
+    },
+    {
+      "champion": "karma",
       "augment": "Siphon",
       "augmentSlug": "siphon",
       "tier": "B",
@@ -28637,6 +28868,13 @@
       "champion": "karthus",
       "augment": "Pursuit of Haste",
       "augmentSlug": "pursuit-of-haste",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "karthus",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
     },
@@ -29183,6 +29421,13 @@
       "champion": "kassadin",
       "augment": "Pursuit of Haste",
       "augmentSlug": "pursuit-of-haste",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "kassadin",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
     },
@@ -29650,6 +29895,13 @@
     },
     {
       "champion": "katarina",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "katarina",
       "augment": "Quickstep",
       "augmentSlug": "quickstep",
       "tier": "B",
@@ -29967,6 +30219,13 @@
       "champion": "kayle",
       "augment": "Pursuit of Haste",
       "augmentSlug": "pursuit-of-haste",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "kayle",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
     },
@@ -30945,6 +31204,13 @@
     },
     {
       "champion": "kennen",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "kennen",
       "augment": "Quickstep",
       "augmentSlug": "quickstep",
       "tier": "B",
@@ -31850,6 +32116,13 @@
       "champion": "khazix",
       "augment": "Pin Cushion",
       "augmentSlug": "pin-cushion",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E"
+    },
+    {
+      "champion": "khazix",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
       "tier": "B",
       "ref": "ability-fit:Q/W/E"
     },
@@ -33187,6 +33460,13 @@
       "champion": "kogmaw",
       "augment": "Pursuit of Haste",
       "augmentSlug": "pursuit-of-haste",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "kogmaw",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
     },
@@ -34081,6 +34361,13 @@
     },
     {
       "champion": "leblanc",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "leblanc",
       "augment": "Siphon",
       "augmentSlug": "siphon",
       "tier": "B",
@@ -35460,6 +35747,13 @@
     },
     {
       "champion": "lillia",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "lillia",
       "augment": "Quickstep",
       "augmentSlug": "quickstep",
       "tier": "B",
@@ -36090,6 +36384,13 @@
     },
     {
       "champion": "lissandra",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "lissandra",
       "augment": "Quickstep",
       "augmentSlug": "quickstep",
       "tier": "B",
@@ -36645,6 +36946,13 @@
       "champion": "locke",
       "augment": "Pursuit of Haste",
       "augmentSlug": "pursuit-of-haste",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "locke",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
     },
@@ -37490,6 +37798,13 @@
     },
     {
       "champion": "lulu",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "lulu",
       "augment": "Siphon",
       "augmentSlug": "siphon",
       "tier": "B",
@@ -38080,6 +38395,13 @@
       "champion": "lux",
       "augment": "Pursuit of Haste",
       "augmentSlug": "pursuit-of-haste",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "lux",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
     },
@@ -38703,6 +39025,13 @@
       "champion": "malphite",
       "augment": "Pin Cushion",
       "augmentSlug": "pin-cushion",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "malphite",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
     },
@@ -39312,6 +39641,13 @@
       "champion": "malzahar",
       "augment": "Overloaded",
       "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "malzahar",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
     },
@@ -40759,6 +41095,13 @@
     },
     {
       "champion": "mel",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "mel",
       "augment": "Siphon",
       "augmentSlug": "siphon",
       "tier": "B",
@@ -41104,6 +41447,13 @@
       "champion": "milio",
       "augment": "Overloaded",
       "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/E/R"
+    },
+    {
+      "champion": "milio",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
       "tier": "B",
       "ref": "ability-fit:Q/E/R"
     },
@@ -41830,6 +42180,13 @@
     },
     {
       "champion": "missfortune",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
+      "tier": "B",
+      "ref": "ability-fit:Q/E/R"
+    },
+    {
+      "champion": "missfortune",
       "augment": "Quickstep",
       "augmentSlug": "quickstep",
       "tier": "B",
@@ -42474,6 +42831,13 @@
     },
     {
       "champion": "monkeyking",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
+      "tier": "B",
+      "ref": "ability-fit:Q/E/R"
+    },
+    {
+      "champion": "monkeyking",
       "augment": "Siphon",
       "augmentSlug": "siphon",
       "tier": "B",
@@ -42714,6 +43078,13 @@
       "champion": "mordekaiser",
       "augment": "Pursuit of Haste",
       "augmentSlug": "pursuit-of-haste",
+      "tier": "B",
+      "ref": "ability-fit:Q/E"
+    },
+    {
+      "champion": "mordekaiser",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
       "tier": "B",
       "ref": "ability-fit:Q/E"
     },
@@ -43069,6 +43440,13 @@
     },
     {
       "champion": "morgana",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "morgana",
       "augment": "Quickstep",
       "augmentSlug": "quickstep",
       "tier": "B",
@@ -44350,6 +44728,13 @@
     },
     {
       "champion": "nami",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "nami",
       "augment": "Quickstep",
       "augmentSlug": "quickstep",
       "tier": "B",
@@ -45344,6 +45729,13 @@
     },
     {
       "champion": "nautilus",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "nautilus",
       "augment": "Siphon",
       "augmentSlug": "siphon",
       "tier": "B",
@@ -45988,6 +46380,13 @@
     },
     {
       "champion": "neeko",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "neeko",
       "augment": "Siphon",
       "augmentSlug": "siphon",
       "tier": "B",
@@ -46571,6 +46970,13 @@
       "champion": "nidalee",
       "augment": "Pursuit of Haste",
       "augmentSlug": "pursuit-of-haste",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "nidalee",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
     },
@@ -47808,6 +48214,13 @@
     },
     {
       "champion": "nocturne",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "nocturne",
       "augment": "Quickstep",
       "augmentSlug": "quickstep",
       "tier": "B",
@@ -48181,6 +48594,13 @@
       "champion": "nunu",
       "augment": "Pursuit of Haste",
       "augmentSlug": "pursuit-of-haste",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "nunu",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
     },
@@ -49425,6 +49845,13 @@
     },
     {
       "champion": "orianna",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "orianna",
       "augment": "Siphon",
       "augmentSlug": "siphon",
       "tier": "B",
@@ -50603,6 +51030,13 @@
       "champion": "pantheon",
       "augment": "Pin Cushion",
       "augmentSlug": "pin-cushion",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "pantheon",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
     },
@@ -51828,6 +52262,13 @@
       "champion": "pyke",
       "augment": "Pin Cushion",
       "augmentSlug": "pin-cushion",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "pyke",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
     },
@@ -53450,6 +53891,13 @@
     },
     {
       "champion": "rakan",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "rakan",
       "augment": "Siphon",
       "augmentSlug": "siphon",
       "tier": "B",
@@ -53998,6 +54446,13 @@
       "champion": "rammus",
       "augment": "Overloaded",
       "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/E/R"
+    },
+    {
+      "champion": "rammus",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
       "tier": "B",
       "ref": "ability-fit:Q/E/R"
     },
@@ -55494,6 +55949,13 @@
     },
     {
       "champion": "renata",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E"
+    },
+    {
+      "champion": "renata",
       "augment": "Siphon",
       "augmentSlug": "siphon",
       "tier": "B",
@@ -57552,6 +58014,13 @@
     },
     {
       "champion": "rumble",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "rumble",
       "augment": "Siphon",
       "augmentSlug": "siphon",
       "tier": "B",
@@ -58135,6 +58604,13 @@
       "champion": "ryze",
       "augment": "Overloaded",
       "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "ryze",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
     },
@@ -59442,6 +59918,13 @@
     },
     {
       "champion": "sejuani",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "sejuani",
       "augment": "Quickstep",
       "augmentSlug": "quickstep",
       "tier": "B",
@@ -60459,6 +60942,13 @@
       "champion": "seraphine",
       "augment": "Pursuit of Haste",
       "augmentSlug": "pursuit-of-haste",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "seraphine",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
     },
@@ -61822,6 +62312,13 @@
     },
     {
       "champion": "shen",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "shen",
       "augment": "Siphon",
       "augmentSlug": "siphon",
       "tier": "B",
@@ -62384,6 +62881,13 @@
       "champion": "shyvana",
       "augment": "Overloaded",
       "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "shyvana",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
     },
@@ -64650,6 +65154,13 @@
     },
     {
       "champion": "smolder",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "smolder",
       "augment": "Reload",
       "augmentSlug": "reload",
       "tier": "B",
@@ -65007,6 +65518,13 @@
     },
     {
       "champion": "sona",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
+      "tier": "B",
+      "ref": "ability-fit:Q/R"
+    },
+    {
+      "champion": "sona",
       "augment": "Siphon",
       "augmentSlug": "siphon",
       "tier": "B",
@@ -65261,6 +65779,13 @@
       "champion": "soraka",
       "augment": "Overloaded",
       "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "soraka",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
     },
@@ -65910,6 +66435,13 @@
     },
     {
       "champion": "swain",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/R"
+    },
+    {
+      "champion": "swain",
       "augment": "Siphon",
       "augmentSlug": "siphon",
       "tier": "B",
@@ -66325,6 +66857,13 @@
       "champion": "sylas",
       "augment": "Pursuit of Haste",
       "augmentSlug": "pursuit-of-haste",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E"
+    },
+    {
+      "champion": "sylas",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
       "tier": "B",
       "ref": "ability-fit:Q/W/E"
     },
@@ -66822,6 +67361,13 @@
       "champion": "syndra",
       "augment": "Pursuit of Haste",
       "augmentSlug": "pursuit-of-haste",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "syndra",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
     },
@@ -67438,6 +67984,13 @@
       "champion": "tahmkench",
       "augment": "Overloaded",
       "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/R"
+    },
+    {
+      "champion": "tahmkench",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
       "tier": "B",
       "ref": "ability-fit:Q/W/R"
     },
@@ -68117,6 +68670,13 @@
       "champion": "taliyah",
       "augment": "Pursuit of Haste",
       "augmentSlug": "pursuit-of-haste",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "taliyah",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
     },
@@ -69417,6 +69977,13 @@
     },
     {
       "champion": "teemo",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
+      "tier": "B",
+      "ref": "ability-fit:Q/E/R"
+    },
+    {
+      "champion": "teemo",
       "augment": "Quickstep",
       "augmentSlug": "quickstep",
       "tier": "B",
@@ -69818,6 +70385,13 @@
       "champion": "thresh",
       "augment": "Overloaded",
       "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "thresh",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
     },
@@ -72238,6 +72812,13 @@
     },
     {
       "champion": "twistedfate",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "twistedfate",
       "augment": "Quickstep",
       "augmentSlug": "quickstep",
       "tier": "B",
@@ -74359,6 +74940,13 @@
     },
     {
       "champion": "varus",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
+      "tier": "B",
+      "ref": "ability-fit:Q/E/R"
+    },
+    {
+      "champion": "varus",
       "augment": "Siphon",
       "augmentSlug": "siphon",
       "tier": "B",
@@ -75131,6 +75719,13 @@
       "champion": "veigar",
       "augment": "Pursuit of Haste",
       "augmentSlug": "pursuit-of-haste",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "veigar",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
     },
@@ -75906,6 +76501,13 @@
     },
     {
       "champion": "velkoz",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "velkoz",
       "augment": "Siphon",
       "augmentSlug": "siphon",
       "tier": "B",
@@ -76426,6 +77028,13 @@
       "champion": "vex",
       "augment": "Pursuit of Haste",
       "augmentSlug": "pursuit-of-haste",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "vex",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
     },
@@ -78195,6 +78804,13 @@
     },
     {
       "champion": "viktor",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
+      "tier": "B",
+      "ref": "ability-fit:Q/E/R"
+    },
+    {
+      "champion": "viktor",
       "augment": "Siphon",
       "augmentSlug": "siphon",
       "tier": "B",
@@ -78491,6 +79107,13 @@
       "champion": "vladimir",
       "augment": "Pursuit of Haste",
       "augmentSlug": "pursuit-of-haste",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "vladimir",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
     },
@@ -80379,6 +81002,13 @@
     },
     {
       "champion": "xerath",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "xerath",
       "augment": "Siphon",
       "augmentSlug": "siphon",
       "tier": "B",
@@ -81270,6 +81900,13 @@
       "champion": "xinzhao",
       "augment": "Pin Cushion",
       "augmentSlug": "pin-cushion",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "xinzhao",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
     },
@@ -83881,6 +84518,13 @@
       "champion": "yuumi",
       "augment": "Pin Cushion",
       "augmentSlug": "pin-cushion",
+      "tier": "B",
+      "ref": "ability-fit:Q/E/R"
+    },
+    {
+      "champion": "yuumi",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
       "tier": "B",
       "ref": "ability-fit:Q/E/R"
     },
@@ -86238,6 +86882,13 @@
     },
     {
       "champion": "ziggs",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "ziggs",
       "augment": "Quickstep",
       "augmentSlug": "quickstep",
       "tier": "B",
@@ -86737,6 +87388,13 @@
       "champion": "zilean",
       "augment": "Pursuit of Haste",
       "augmentSlug": "pursuit-of-haste",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "zilean",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
     },
@@ -87437,6 +88095,13 @@
       "champion": "zoe",
       "augment": "Pursuit of Haste",
       "augmentSlug": "pursuit-of-haste",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "zoe",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
     },
@@ -88046,6 +88711,13 @@
       "champion": "zyra",
       "augment": "Overloaded",
       "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "zyra",
+      "augment": "Pursuit of Power",
+      "augmentSlug": "pursuit-of-power",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
     },

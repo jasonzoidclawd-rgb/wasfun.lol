@@ -44,10 +44,10 @@
       "conflict"
     ],
     "byStatus": {
-      "confirmed_live": 252,
+      "confirmed_live": 254,
       "candidate_registry_present": 1,
       "disabled": 8,
-      "removed": 57,
+      "removed": 55,
       "unverified_legacy": 1,
       "conflict": 0
     },
@@ -2373,7 +2373,7 @@
     ]
   },
   "removed": {
-    "count": 57,
+    "count": 55,
     "augments": [
       {
         "slug": "bounce-of-the-poro-king",
@@ -4116,54 +4116,6 @@
         }
       },
       {
-        "slug": "pat-on-the-back",
-        "augmentId": null,
-        "name": "Pat On The Back",
-        "signals": {
-          "cdragon_registry": {
-            "present": false,
-            "augmentId": null,
-            "definitionPlaceholder": false
-          },
-          "kiwi": {
-            "present": false,
-            "keys": [],
-            "tokens": []
-          },
-          "wiki": {
-            "present": false,
-            "status": "absent",
-            "availabilityNotes": [],
-            "hasDescription": false,
-            "hasNotes": false,
-            "wikiFetchedAt": null
-          },
-          "tencent": {
-            "status": null
-          },
-          "telemetry": {
-            "status": null
-          },
-          "cdragon_diff": {
-            "removed": false
-          },
-          "tombstone": {
-            "removed": true
-          },
-          "existing_catalog": {
-            "slug": "pat-on-the-back",
-            "lifecycle": "removed"
-          },
-          "resolution": {
-            "liveSources": [],
-            "disabledSources": [],
-            "removedSources": [
-              "tombstone"
-            ]
-          }
-        }
-      },
-      {
         "slug": "poro-blaster",
         "augmentId": "ARAM_Poro_Blast",
         "name": "Poro Blaster",
@@ -4271,54 +4223,6 @@
             "patch": "26.21",
             "listed": true,
             "undoneBy": []
-          }
-        }
-      },
-      {
-        "slug": "pursuit-of-power",
-        "augmentId": null,
-        "name": "Pursuit of Power",
-        "signals": {
-          "cdragon_registry": {
-            "present": false,
-            "augmentId": null,
-            "definitionPlaceholder": false
-          },
-          "kiwi": {
-            "present": false,
-            "keys": [],
-            "tokens": []
-          },
-          "wiki": {
-            "present": false,
-            "status": "absent",
-            "availabilityNotes": [],
-            "hasDescription": false,
-            "hasNotes": false,
-            "wikiFetchedAt": null
-          },
-          "tencent": {
-            "status": null
-          },
-          "telemetry": {
-            "status": null
-          },
-          "cdragon_diff": {
-            "removed": false
-          },
-          "tombstone": {
-            "removed": true
-          },
-          "existing_catalog": {
-            "slug": "pursuit-of-power",
-            "lifecycle": "removed"
-          },
-          "resolution": {
-            "liveSources": [],
-            "disabledSources": [],
-            "removedSources": [
-              "tombstone"
-            ]
           }
         }
       },

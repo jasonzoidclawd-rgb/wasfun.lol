@@ -4,7 +4,7 @@
     "cdragon": 0,
     "internal_augments": 6,
     "wiki": 5,
-    "arammayhem_win_rate": 2
+    "arammayhem_win_rate": 0
   },
   "sources": {
     "cdragon": [],
@@ -167,36 +167,7 @@
         "hasWikiDescription": true
       }
     ],
-    "arammayhem_win_rate": [
-      {
-        "sourceKey": "high-roller",
-        "name": "High Roller",
-        "status": "unmatched",
-        "tokens": [
-          {
-            "field": "name",
-            "value": "High Roller",
-            "token": "highroller"
-          }
-        ],
-        "slug": "high-roller",
-        "win_rate": 52.32
-      },
-      {
-        "sourceKey": "poro-stampede",
-        "name": "Poro Stampede",
-        "status": "unmatched",
-        "tokens": [
-          {
-            "field": "name",
-            "value": "Poro Stampede",
-            "token": "porostampede"
-          }
-        ],
-        "slug": "poro-stampede",
-        "win_rate": 42.67
-      }
-    ]
+    "arammayhem_win_rate": []
   },
   "notes": [
     "arammayhem_win_rate is best-effort only; unmatched rows do not block identity resolution.",

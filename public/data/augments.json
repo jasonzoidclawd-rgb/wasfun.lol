@@ -1,6 +1,6 @@
 {
   "patch": "26.21",
-  "scraped_at": "2026-10-24T14:00:34.362021+00:00",
+  "scraped_at": "2026-10-24T23:54:43.544458+00:00",
   "schemaVersion": "augment-truth-step5",
   "sources": {
     "definition": "data/internal/augment-base-catalog.json",
@@ -10,10 +10,10 @@
   "counts": {
     "augments": 319,
     "availability": {
-      "confirmed_live": 252,
+      "confirmed_live": 254,
       "candidate_registry_present": 1,
       "disabled": 8,
-      "removed": 57,
+      "removed": 55,
       "unverified_legacy": 1,
       "conflict": 0
     },
@@ -12969,11 +12969,11 @@
       ],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "removed"
+        "lifecycle": "active"
       },
       "type": "standalone",
       "availability": {
-        "status": "removed"
+        "status": "confirmed_live"
       },
       "name_zh_TW": "拍拍鼓勵",
       "name_zh_CN": "轻拍背部",
@@ -13138,11 +13138,11 @@
       ],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "removed"
+        "lifecycle": "active"
       },
       "type": "ability",
       "availability": {
-        "status": "removed"
+        "status": "confirmed_live"
       },
       "name_zh_TW": "追求力量",
       "name_zh_CN": "威能之追求",
