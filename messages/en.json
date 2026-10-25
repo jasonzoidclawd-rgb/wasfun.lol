@@ -419,7 +419,7 @@
     "augTableShowLess": "Show fewer",
     "augTableEmpty": "No augment has games here yet.",
     "augTableSort": "Sort by {column}",
-    "augTableNote": "Win rates are {champion}’s own, from {source}; tier is {source}’s for {champion}. Lift is the gap to {champion}’s win rate in all games, not proof the augment caused it.",
+    "augTableNote": "Win rates are {champion}’s own, from {source}; tier follows {source}’s bands for {champion}. Lift is the gap to {champion}’s win rate in all games, not proof the augment caused it.",
     "perfStat": {
       "kda": "KDA",
       "kills": "Kills",
@@ -1536,6 +1536,7 @@
     "metaDisabled": "Disabled this patch · not offered in Mayhem",
     "metaRetired": "Retired · no longer offered in Mayhem",
     "metaNoStats": "Not in the source’s stats feed yet",
+    "metaThin": "Under {min} games · dimmed, ranked last",
     "type_quest": "Quest",
     "type_ability": "Ability",
     "anyChampion": "Any champion",

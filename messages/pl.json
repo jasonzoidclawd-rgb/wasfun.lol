@@ -419,7 +419,7 @@
     "augTableShowLess": "Pokaż mniej",
     "augTableEmpty": "Żadne ulepszenie nie ma tu jeszcze gier.",
     "augTableSort": "Sortuj według: {column}",
-    "augTableNote": "Współczynniki zwycięstw to własne wartości bohatera {champion}, ze źródła {source}; poziom to ocena {source} dla bohatera {champion}. Różnica to odstęp od współczynnika zwycięstw bohatera {champion} we wszystkich grach, a nie dowód, że spowodowało ją ulepszenie.",
+    "augTableNote": "Współczynniki zwycięstw to własne wartości bohatera {champion}, ze źródła {source}; poziom wynika z przedziałów {source} dla bohatera {champion}. Różnica to odstęp od współczynnika zwycięstw bohatera {champion} we wszystkich grach, a nie dowód, że spowodowało ją ulepszenie.",
     "perfStat": {
       "kda": "KDA",
       "kills": "Zabójstwa",
@@ -1536,6 +1536,7 @@
     "metaDisabled": "Wyłączone w tym patchu · nieoferowane w Mayhem",
     "metaRetired": "Wycofane · już nieoferowane w Mayhem",
     "metaNoStats": "Jeszcze nie ma go w statystykach źródła",
+    "metaThin": "Poniżej {min} gier · przyciemnione, na końcu",
     "type_quest": "Zadanie",
     "type_ability": "Umiejętność",
     "anyChampion": "Dowolny bohater",

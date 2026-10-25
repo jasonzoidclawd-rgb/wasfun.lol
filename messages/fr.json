@@ -419,7 +419,7 @@
     "augTableShowLess": "Afficher moins",
     "augTableEmpty": "Aucun augment n'a encore de parties ici.",
     "augTableSort": "Trier par {column}",
-    "augTableNote": "Taux de victoire propres à {champion}, d'après {source} ; le palier est celui de {source} pour {champion}. L'écart est la différence avec le taux de victoire de {champion} sur toutes les parties, pas la preuve que l'augment en est la cause.",
+    "augTableNote": "Taux de victoire propres à {champion}, d'après {source} ; le palier suit les tranches de {source} pour {champion}. L'écart est la différence avec le taux de victoire de {champion} sur toutes les parties, pas la preuve que l'augment en est la cause.",
     "perfStat": {
       "kda": "KDA",
       "kills": "Éliminations",
@@ -1536,6 +1536,7 @@
     "metaDisabled": "Désactivé ce patch · non proposé en Mayhem",
     "metaRetired": "Retiré · n'est plus proposé en Mayhem",
     "metaNoStats": "Pas encore dans le flux de stats de la source",
+    "metaThin": "Moins de {min} parties · estompé, classé en dernier",
     "type_quest": "Quête",
     "type_ability": "Compétence",
     "anyChampion": "N'importe quel champion",

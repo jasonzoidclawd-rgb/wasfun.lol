@@ -10,7 +10,9 @@ ARAMGG does not list gets null statistics, not arammayhem's.
 
 The provider's champion tier is 1 (strongest) to 5 (weakest) in the feed
 (ARAMGG's own numbers; ARAMKit's S..D letters, in order); it maps in order onto
-the catalog's five letters. Rank orders by that tier, then win rate.
+the catalog's five letters. Rank is the provider's own (`sourceRank`; ARAMKit orders by a confidence-adjusted
+win rate, so a thin sample sits lower than its raw win rate suggests). A feed without it falls back to tier,
+then win rate.
 
 The same holds for the catalog's augment win rates (augments.json, read by the
 Oracle score and the damage sim): with ARAMGG's augment feed promoted, every
@@ -59,6 +61,10 @@ def switch_catalog(build: dict, catalog: dict) -> dict:
         key=lambda slug: (feed[slug]["sourceTier"], -(feed[slug].get("winRate") or 0), slug),
     )
     rank = {slug: i for i, slug in enumerate(ranked, start=1)}
+    # the provider's own rank wins whenever the whole feed carries one; a partial set would collide with the fallback
+    own = {slug: feed[slug].get("sourceRank") for slug in ranked}
+    if all(isinstance(r, int) and not isinstance(r, bool) for r in own.values()) and len(set(own.values())) == len(own):
+        rank = own
     rows = []
     for row in catalog.get("champions", []):
         c = feed.get(row.get("slug"))

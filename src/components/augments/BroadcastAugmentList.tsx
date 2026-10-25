@@ -9,6 +9,7 @@ import { SynergyPanel } from "@/components/augments/SynergyPanel";
 import { Delta } from "@/components/ui/broadcast";
 import { LetterChip } from "@/components/grades/LetterChip";
 import type { AugmentChange } from "@/lib/augments/broadcast-stats";
+import { byRate } from "@/lib/augments/list-order";
 import type { Letter } from "@/lib/score/grade";
 
 export type AugmentListRow = {
@@ -27,6 +28,8 @@ export type AugmentListRow = {
   pr: number | null;
   wrDay: number | null;
   prDay: number | null;
+  /** measured on fewer games than the "not enough data" floor: dimmed and ranked last */
+  thin: boolean;
   /** the tier list's letter across all champions (tag metadata); null when ungraded or not live */
   letter: Letter | null;
   outlined: boolean;
@@ -64,12 +67,15 @@ export function StatCell({ value, day, big = true }: { value: number | null; day
 export function BroadcastAugmentList({
   rows,
   patch,
+  minGames,
   statsOn,
   header,
   fresh,
   ad,
 }: {
   rows: AugmentListRow[];
+  /** rows under this many games are dimmed and ranked last */
+  minGames: number;
   patch: string | null;
   statsOn: boolean;
   header: React.ReactNode;
@@ -104,7 +110,7 @@ export function BroadcastAugmentList({
     const key = sort === "pr" ? "pr" : "wr";
     return rows
       .filter((r) => inTab(r) && (!s || `${r.name} ${r.en}`.toLowerCase().includes(s)))
-      .sort(sort === "name" || tab === "retired" ? byName : (a, b) => (b[key] ?? -1) - (a[key] ?? -1) || byName(a, b));
+      .sort(sort === "name" || tab === "retired" ? byName : (a, b) => byRate(key)(a, b) || byName(a, b));
   }, [rows, tab, sort, q, locale]);
 
   const rarityLabel = (r: string) => (RARITIES.has(r) ? tb(`rarity.${r}`) : r);
@@ -210,14 +216,16 @@ export function BroadcastAugmentList({
               : t("metaRetired")
             : statsOn && r.wr == null
               ? t("metaNoStats")
-              : [r.type ? t(`type_${r.type}`) : null, kitText(r.kit) || t("anyChampion")].filter(Boolean).join(" · ");
+              : statsOn && r.thin
+                ? t("metaThin", { min: minGames })
+                : [r.type ? t(`type_${r.type}`) : null, kitText(r.kit) || t("anyChampion")].filter(Boolean).join(" · ");
           return (
             <div key={r.slug} className="aug-row border-b border-[var(--color-border-row)]">
               <button
                 type="button"
                 aria-expanded={isOpen}
                 onClick={() => setOpen(isOpen ? null : r.slug)}
-                className={`grid min-h-[60px] w-full items-center py-2 text-left hover:bg-[var(--color-bg-card)] ${grid} ${isOpen ? "bg-[var(--color-bg-card)]" : ""}`}
+                className={`grid min-h-[60px] w-full items-center py-2 text-left hover:bg-[var(--color-bg-card)] ${grid} ${isOpen ? "bg-[var(--color-bg-card)]" : ""} ${statsOn && r.thin ? "opacity-50" : ""}`}
               >
                 <span className="md:hidden">
                   <AugmentIcon src={r.icon} name={r.name} rarity={r.rarity} label={rarityLabel(r.rarity)} retired={retired} size={30}

@@ -356,7 +356,7 @@
     "augTableShowLess": "收合",
     "augTableEmpty": "這一輪還沒有強化的對戰資料。",
     "augTableSort": "依{column}排序",
-    "augTableNote": "勝率為 {champion} 自身的數據，來自 {source}；評級為 {source} 針對 {champion} 的評級。差距是與 {champion} 全部對戰勝率的差，不代表是強化造成的。",
+    "augTableNote": "勝率為 {champion} 自身的數據，來自 {source}；評級依循 {source} 針對 {champion} 的級距。差距是與 {champion} 全部對戰勝率的差，不代表是強化造成的。",
     "perfStat": {
       "kda": "KDA",
       "kills": "擊殺",
@@ -1536,6 +1536,7 @@
     "metaDisabled": "本版本停用 · 大混戰不會出現",
     "metaRetired": "已移除 · 大混戰不再出現",
     "metaNoStats": "來源數據尚未收錄",
+    "metaThin": "不足 {min} 場 · 已淡化，排在最後",
     "type_quest": "任務",
     "type_ability": "技能",
     "anyChampion": "任何英雄",

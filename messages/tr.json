@@ -419,7 +419,7 @@
     "augTableShowLess": "Daha az göster",
     "augTableEmpty": "Burada henüz maçı olan güçlendirme yok.",
     "augTableSort": "Sırala: {column}",
-    "augTableNote": "Kazanma oranları {champion} şampiyonunun kendi oranlarıdır, kaynak: {source}; kademe, {source} kaynağının {champion} için verdiği kademedir. Fark, {champion} şampiyonunun tüm maçlardaki kazanma oranına olan uzaklıktır; güçlendirmenin buna yol açtığının kanıtı değildir.",
+    "augTableNote": "Kazanma oranları {champion} şampiyonunun kendi oranlarıdır, kaynak: {source}; kademe, {source} kaynağının {champion} için belirlediği aralıkları izler. Fark, {champion} şampiyonunun tüm maçlardaki kazanma oranına olan uzaklıktır; güçlendirmenin buna yol açtığının kanıtı değildir.",
     "perfStat": {
       "kda": "KDA",
       "kills": "Öldürmeler",
@@ -1536,6 +1536,7 @@
     "metaDisabled": "Bu yamada devre dışı · Mayhem'de sunulmuyor",
     "metaRetired": "Kaldırıldı · artık Mayhem'de sunulmuyor",
     "metaNoStats": "Henüz kaynağın istatistik akışında yok",
+    "metaThin": "{min} maçtan az · soluk, en sonda",
     "type_quest": "Görev",
     "type_ability": "Yetenek",
     "anyChampion": "Her şampiyon",

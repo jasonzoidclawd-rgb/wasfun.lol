@@ -609,6 +609,46 @@ class AssembleCatalogTests(unittest.TestCase):
         self.assertEqual(row["provenance"]["win_rate"], "arammayhem:augment-winrate-feed")
         self.assertEqual(row["provenance"]["wikiDescription"], "wiki:augment-wiki-feed")
 
+    DUPLICATE_IDENTITY = {"mappings": [{
+        "augmentId": "ARAM_RabbleRousing",
+        "cdragon": {"name": "Rejuvenation", "slug": "rabble-rousing", "rarity": "gold"},
+        "sources": {"internal_augments": [
+            {"slug": "rabble-rousing", "name": "Rabble Rousing", "lifecycle": "active"},
+            {"slug": "rejuvenation", "name": "Rejuvenation", "lifecycle": "active"},
+        ]},
+    }]}
+
+    def _duplicate_catalog(self, existing_slugs):
+        base = base_row("ARAM_RabbleRousing", "Rejuvenation")
+        base["cdragon"]["kiwi"] = {"present": True, "keys": ["kiwi_rabblerousing_name"], "tokens": ["rabblerousing"]}
+        names = {"rabble-rousing": "Rabble Rousing", "rejuvenation": "Rejuvenation"}
+        existing = {"augments": [
+            {"slug": slug, "name": names[slug], "rarity": "gold", "augmentId": "ARAM_RabbleRousing",
+             "flags": {"lifecycle": "active"}, "availability": {"status": "confirmed_live"}}
+            for slug in existing_slugs
+        ]}
+        return existing, {"augments": [base]}
+
+    def test_a_second_row_for_one_augment_id_is_retired(self):
+        # arammayhem calls ARAM_RabbleRousing "Rabble Rousing", CDragon "Rejuvenation": one augment, listed twice
+        existing, base_catalog = self._duplicate_catalog(["rabble-rousing", "rejuvenation"])
+        output = assemble_catalog(existing_catalog=existing, base_catalog=base_catalog, wiki_feed={"augments": {}},
+                                  winrate_feed={"win_rates": {}}, identity_map=self.DUPLICATE_IDENTITY)
+        rows = [r for r in output["augments"] if r.get("augmentId") == "ARAM_RabbleRousing"]
+        self.assertEqual([r["slug"] for r in rows], ["rejuvenation"])
+        self.assertEqual(rows[0]["availability"]["status"], "confirmed_live")
+        self.assertEqual(output["counts"]["augments"], 1)
+        again = assemble_catalog(existing_catalog=output, base_catalog=base_catalog, wiki_feed={"augments": {}},
+                                 winrate_feed={"win_rates": {}}, identity_map=self.DUPLICATE_IDENTITY)
+        self.assertEqual([r["slug"] for r in again["augments"]], ["rejuvenation"], "stable on the next run")
+
+    def test_a_retired_duplicate_alone_does_not_hide_the_augment(self):
+        existing, base_catalog = self._duplicate_catalog(["rabble-rousing"])
+        output = assemble_catalog(existing_catalog=existing, base_catalog=base_catalog, wiki_feed={"augments": {}},
+                                  winrate_feed={"win_rates": {}}, identity_map=self.DUPLICATE_IDENTITY)
+        self.assertEqual([(r["slug"], r["availability"]["status"]) for r in output["augments"]],
+                         [("rejuvenation", "confirmed_live")])
+
     def test_repaired_name_replaces_poisoned_prior_display_name(self):
         base = base_row("ARAM_SonicBoom", "Sonic Boom")
         old = {"name": "Buffing <healing>healing</healing> deals @Damage@ damage"}

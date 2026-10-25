@@ -419,7 +419,7 @@
     "augTableShowLess": "Weniger anzeigen",
     "augTableEmpty": "Hier hat noch keine Verstärkung Spiele.",
     "augTableSort": "Nach {column} sortieren",
-    "augTableNote": "Siegesraten sind die von {champion}, von {source}; das Tier ist das von {source} für {champion}. Die Abweichung ist der Abstand zur Siegesrate von {champion} in allen Spielen, kein Beweis, dass die Verstärkung sie verursacht hat.",
+    "augTableNote": "Siegesraten sind die von {champion}, von {source}; das Tier folgt der Einteilung von {source} für {champion}. Die Abweichung ist der Abstand zur Siegesrate von {champion} in allen Spielen, kein Beweis, dass die Verstärkung sie verursacht hat.",
     "perfStat": {
       "kda": "KDA",
       "kills": "Kills",
@@ -1536,6 +1536,7 @@
     "metaDisabled": "In diesem Patch deaktiviert · in Mayhem nicht angeboten",
     "metaRetired": "Ausgemustert · in Mayhem nicht mehr angeboten",
     "metaNoStats": "Noch nicht im Statistik-Feed der Quelle",
+    "metaThin": "Unter {min} Spielen · abgedunkelt, zuletzt gereiht",
     "type_quest": "Quest",
     "type_ability": "Fähigkeit",
     "anyChampion": "Beliebiger Champion",

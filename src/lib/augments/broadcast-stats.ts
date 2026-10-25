@@ -24,10 +24,11 @@ import { gunzipSync } from "node:zlib";
 import { augmentStatsEnabled } from "@/lib/stats/kill-switch";
 import { criticalZ, patchDataState } from "@/lib/score/movers";
 import { sameRelease } from "@/lib/patch";
+import { PICK_MIN_GAMES } from "@/lib/augments/pick-stages";
 
 const DATA = path.join(process.cwd(), "data", "internal");
 
-type StatsRow = { augmentId?: string; sourceSlug?: string; name?: string; winRate: number | null; pickRate: number | null; availability?: string };
+type StatsRow = { augmentId?: string; sourceSlug?: string; name?: string; winRate: number | null; pickRate: number | null; availability?: string; games?: number | null };
 type StatsFeed = { dataDate?: string; patch?: string; provenance?: { provider?: string }; rows: StatsRow[] };
 
 export type AugmentStat = {
@@ -38,6 +39,8 @@ export type AugmentStat = {
   /** change since the previous day's snapshot, points; null when unmeasured */
   wrDay: number | null;
   prDay: number | null;
+  /** measured on fewer games than the "not enough data" floor; unknown games are never thin */
+  thin: boolean;
 };
 
 export type AugmentStats = {
@@ -94,7 +97,13 @@ export function buildAugmentStats(feed: StatsFeed, previous: StatsFeed | null, p
     if (r.availability !== "live") continue;
     const p = prev.get(r.augmentId);
     const diff = (a: number | null, b: number | null | undefined) => (a != null && b != null ? round1(a - b) : null);
-    byId.set(r.augmentId, { wr: r.winRate, pr: r.pickRate, wrDay: diff(r.winRate, p?.winRate), prDay: diff(r.pickRate, p?.pickRate) });
+    byId.set(r.augmentId, {
+      wr: r.winRate,
+      pr: r.pickRate,
+      wrDay: diff(r.winRate, p?.winRate),
+      prDay: diff(r.pickRate, p?.pickRate),
+      thin: typeof r.games === "number" && r.games < PICK_MIN_GAMES,
+    });
   }
   return { patch: feed.patch ?? null, dataDate: feed.dataDate ?? null, byId };
 }
