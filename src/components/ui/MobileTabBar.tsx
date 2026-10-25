@@ -9,7 +9,8 @@ const TABS = [
   { href: "/", key: "home", match: [] as string[] },
   { href: "/champions", key: "champions", match: ["/champions", "/tier-list"] },
   { href: "/plan", key: "plan", match: ["/plan", "/pick", "/plans", PLAN_TAB] },
-  { href: "/augments", key: "augments", match: ["/augments"] },
+  // Short label: the full section name overflows a fifth of a phone screen in some languages.
+  { href: "/augments", key: "augments", label: "augmentsTab", match: ["/augments"] },
 ] as const;
 
 // Routes that don't fit the five-slot tab bar; reachable via the More sheet.
@@ -76,7 +77,7 @@ export function MobileTabBar() {
           return (
             <Link key={tab.key} href={tab.href} aria-current={on ? "page" : undefined} className={tabClass(on)}>
               {dot(on)}
-              {t(tab.key)}
+              {t("label" in tab ? tab.label : tab.key)}
             </Link>
           );
         })}
