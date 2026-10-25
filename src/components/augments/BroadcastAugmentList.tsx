@@ -67,15 +67,12 @@ export function StatCell({ value, day, big = true }: { value: number | null; day
 export function BroadcastAugmentList({
   rows,
   patch,
-  minGames,
   statsOn,
   header,
   fresh,
   ad,
 }: {
   rows: AugmentListRow[];
-  /** rows under this many games are dimmed and ranked last */
-  minGames: number;
   patch: string | null;
   statsOn: boolean;
   header: React.ReactNode;
@@ -217,7 +214,7 @@ export function BroadcastAugmentList({
             : statsOn && r.wr == null
               ? t("metaNoStats")
               : statsOn && r.thin
-                ? t("metaThin", { min: minGames })
+                ? t("metaThin")
                 : [r.type ? t(`type_${r.type}`) : null, kitText(r.kit) || t("anyChampion")].filter(Boolean).join(" · ");
           return (
             <div key={r.slug} className="aug-row border-b border-[var(--color-border-row)]">

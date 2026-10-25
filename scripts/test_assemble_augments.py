@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 
 import unittest
+from unittest import mock
 
+from apply_removed_augment_tombstones import REMOVED_TOMBSTONES
 from assemble_augments import (
     assemble_catalog,
     build_cdragon_row,
@@ -796,16 +798,25 @@ class ProviderGamesStaleTombstoneTests(unittest.TestCase):
         self.assertEqual(row["availability"]["status"], "removed")
 
     def test_a_curated_removal_tombstone_is_not_released(self):
-        # Upgrade Sword of Blossoming Dawn is removed on purpose (a tombstone
-        # table entry, pinned by data-integrity.test.ts), not by a latch.
+        # An entry of the tombstone table is a removal on purpose, not a latch:
+        # provider games do not release it.
+        with mock.patch.dict(REMOVED_TOMBSTONES, {"pursuit-of-power": {"slug": "pursuit-of-power"}}):
+            row = self.assemble()["augments"][0]
+        self.assertEqual(row["availability"]["status"], "removed")
+        self.assertNotIn("provider", row["availability"]["signals"])
+
+    def test_the_sword_upgrade_is_not_pinned_removed(self):
+        # Its only removal was a June player report about the sword item, never a Riot notice. On 26.21 the
+        # game files, the wiki and 70,540 provider games all carry it, so the latch releases like any other.
+        self.assertNotIn("upgrade-sword-of-blossoming-dawn", REMOVED_TOMBSTONES)
         row = self.assemble(
             augment_id="Upgrade_SwordOfBlossom",
             slug="upgrade-sword-of-blossoming-dawn",
             name="Upgrade Sword of Blossoming Dawn",
             games=70_540,
         )["augments"][0]
-        self.assertEqual(row["availability"]["status"], "removed")
-        self.assertNotIn("provider", row["availability"]["signals"])
+        self.assertEqual(row["availability"]["status"], "confirmed_live")
+        self.assertEqual(row["availability"]["signals"]["provider"], {"games": 70_540, "releasedTombstone": True})
 
 
 if __name__ == "__main__":

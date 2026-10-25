@@ -187,7 +187,7 @@ describe("data integrity", () => {
     }
   });
 
-  test("Upgrade Sword of Blossoming Dawn stays disabled and out of computed pools", () => {
+  test("Upgrade Sword of Blossoming Dawn keeps its own name and follows its resolved availability", () => {
     const upgradeSword = augmentsData.augments.find(
       (augment) => augment.slug === "upgrade-sword-of-blossoming-dawn",
     );
@@ -195,26 +195,19 @@ describe("data integrity", () => {
       (augment) => augment.slug === "upgrade-mikaels-blessing",
     );
 
-    expect(upgradeSword, "removed augment tombstone should exist for OCR/history").toBeTruthy();
-    expect(upgradeSword?.flags.lifecycle).toBe("removed");
-    expect(upgradeSword?.availability?.status).toBe("removed");
-    expect(upgradeSword?.name_zh_TW).toBe("升級：破曉綻放之劍");
-    expect(upgradeMikaels?.name_zh_TW).not.toBe("升級：破曉綻放之劍");
-    // No dated removal event exists for this tombstone, so it must carry no
-    // removal patch at all. This previously asserted the generation patch,
-    // which is how every non-offerable augment ended up stamped with whatever
-    // patch happened to be current when the pipeline last ran.
-    const removedDates = poolRules.lifecycle.removed as Record<string, string>;
-    expect(removedDates["upgrade-sword-of-blossoming-dawn"]).toBeUndefined();
-    expect(
-      (upgradeSword?.flags as Record<string, unknown> | undefined)?.lifecycle_patch,
-    ).toBeUndefined();
-
-    for (const combo of combosData.combos) {
-      expect(
-        combo.augmentSlug,
-        `${combo.champion}:${combo.augment} should not use removed upgrade sword`,
-      ).not.toBe("upgrade-sword-of-blossoming-dawn");
+    expect(upgradeSword, "the row should exist for OCR/history").toBeTruthy();
+    // the game's own zh-TW name has no colon ("升級破曉綻放之劍"); the June tombstone carried one
+    expect(upgradeSword?.name_zh_TW).toContain("破曉綻放之劍");
+    expect(upgradeMikaels?.name_zh_TW).not.toContain("破曉綻放之劍");
+    // Not pinned (26.21: the game files, the wiki and 70,540 provider games carry it), so whatever the
+    // pipeline resolves is what pools and combos must follow.
+    if (upgradeSword?.availability?.status !== "confirmed_live") {
+      for (const combo of combosData.combos) {
+        expect(
+          combo.augmentSlug,
+          `${combo.champion}:${combo.augment} should not use a non-offerable upgrade sword`,
+        ).not.toBe("upgrade-sword-of-blossoming-dawn");
+      }
     }
   });
 

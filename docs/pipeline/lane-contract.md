@@ -81,8 +81,10 @@ patch or later and counts at least 1,000 games with it
 provider a patch behind releases nothing, since it still has games with what
 Riot just removed. An official removal (CDragon diff, Tencent, the release
 manifest) still wins, and so does an entry of the tombstone table in
-`apply_removed_augment_tombstones.py` (Upgrade Sword of Blossoming Dawn: 70
-thousand provider games on 26.21, still pinned removed by data-integrity.test.ts).
+`apply_removed_augment_tombstones.py`. That table has been empty since
+2026-10-25: its one entry, Upgrade Sword of Blossoming Dawn, rested on a June
+player report about the sword item and was contradicted on 26.21 by the game
+files, the wiki and 70 thousand provider games, so this rule released it.
 
 ### Non-playable source rows
 
