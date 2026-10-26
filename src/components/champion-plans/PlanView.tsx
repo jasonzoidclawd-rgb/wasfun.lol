@@ -149,7 +149,11 @@ export function PlanView({ slug, champion, plan, provider }: { slug: string; cha
       <div className="grid gap-x-8 gap-y-5 [grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr))]">
         {columns.map((col) => {
           const r = RARITY_EDGE[col.rarity];
-          const rows = col.rows;
+          // An augment without a number (never seen on this champion, or at
+          // this pick) stays in the pool but folds below the ranked rows: on
+          // champion scope that is about two in five rows on every champion.
+          const rows = col.rows.filter((x) => x.wr != null);
+          const unseen = col.rows.filter((x) => x.wr == null);
           return (
             <div key={col.rarity} className="min-w-0">
               {/* A column runs to dozens of rows, so its rarity and size stay
@@ -162,7 +166,7 @@ export function PlanView({ slug, champion, plan, provider }: { slug: string; cha
                   {tb(`rarity.${col.rarity}`)}
                 </span>
                 <span className="flex flex-wrap items-baseline gap-x-2.5 font-display text-xs font-semibold uppercase leading-none tracking-[.1em] text-[var(--color-text-muted)]">
-                  <span>{t("offered", { count: rows.length })}</span>
+                  <span>{t("offered", { count: col.rows.length })}</span>
                   <span className="hidden md:inline">{t(own ? "colHeadOwn" : "colHead")}</span>
                 </span>
               </div>
@@ -213,17 +217,11 @@ export function PlanView({ slug, champion, plan, provider }: { slug: string; cha
                     <span className="col-start-3 mt-2 flex flex-wrap items-baseline gap-x-2.5 gap-y-1 md:col-start-4 md:mt-0 md:grid md:grid-cols-[26px_minmax(0,1fr)_40px] md:gap-x-1.5 md:gap-y-1.5">
                       <span className="font-display text-[11px] font-bold uppercase tracking-[.08em] text-[var(--color-text-muted)]">{tb("wr")}</span>
                       <span className="text-right font-display text-[22px] font-extrabold leading-none tabular text-[var(--color-text-primary)]">
-                        {wr != null ? (
+                        {wr != null && (
                           <>
                             {wr.toFixed(1)}
                             <span className="text-[13px] text-[var(--color-text-muted)]">%</span>
                           </>
-                        ) : (
-                          // An unmeasured augment keeps its row: the pool is the
-                          // product, the statistic is an attribute of it.
-                          <span className="text-[var(--color-text-muted)]" aria-label="—">
-                            —
-                          </span>
                         )}
                       </span>
                       <Delta value={a.wrDay} className="text-[13px]" />
@@ -243,6 +241,24 @@ export function PlanView({ slug, champion, plan, provider }: { slug: string; cha
                   </Link>
                 );
               })}
+              {unseen.length > 0 && (
+                <details className="group border-b border-[var(--color-border-row)] py-3">
+                  <summary className="cursor-pointer list-none text-[13.5px] font-medium leading-[1.4] text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] [&::-webkit-details-marker]:hidden">
+                    <span className="mr-1.5 inline-block transition-transform group-open:rotate-90" aria-hidden>›</span>
+                    {own ? t("unseenOwn", { count: unseen.length, champion, source: provider.name }) : t("unseenGlobal", { count: unseen.length })}
+                  </summary>
+                  <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2.5">
+                    {unseen.map(({ r: a }) => (
+                      <li key={a.augmentId}>
+                        <Link href={`/augments/${a.slug}`} className="inline-flex items-center gap-2 text-[13.5px] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]">
+                          <AugmentIcon src={a.icon} name={a.name} rarity={a.rarity} label={tb(`rarity.${col.rarity}`)} size={24} />
+                          {a.name}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              )}
             </div>
           );
         })}

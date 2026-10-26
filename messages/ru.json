@@ -1607,6 +1607,8 @@
     "openedToday": "Открыт сегодня",
     "filterChamps": "Фильтр чемпионов",
     "offered": "Предлагается: {count}",
+    "unseenOwn": "Ещё {count} · у {source} нет данных по {champion}",
+    "unseenGlobal": "Ещё {count} · статистики пока нет",
     "poolUnavailable": "Данные о доступности усилений для этого чемпиона сейчас недоступны."
   },
   "memberPage": {

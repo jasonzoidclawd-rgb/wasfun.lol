@@ -1607,6 +1607,8 @@
     "openedToday": "今日已開啟",
     "filterChamps": "篩選英雄",
     "offered": "{count} 個可選",
+    "unseenOwn": "另外 {count} 個 · {source} 沒有 {champion} 的數據",
+    "unseenGlobal": "另外 {count} 個 · 尚無數據",
     "poolUnavailable": "目前無法取得此英雄的增強可用性資料。"
   },
   "memberPage": {
