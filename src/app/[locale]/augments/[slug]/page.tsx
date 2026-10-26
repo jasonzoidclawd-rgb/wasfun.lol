@@ -6,7 +6,7 @@ import { Link } from "@/i18n/navigation";
 import { JsonLd } from "@/components/seo/JsonLd";
 import type { Locale } from "@/i18n/routing";
 import { PRERENDERED_LOCALES } from "@/i18n/locales";
-import { localizedDescription, localizedName, type LocalizedDescriptionRecord } from "@/lib/i18n/localized-name";
+import { localizedName, nativeDescription, type LocalizedDescriptionRecord } from "@/lib/i18n/localized-name";
 import { localizedUrl } from "@/lib/site";
 import { buildAugmentDetailJsonLd } from "@/lib/seo/augment-detail";
 import { buildPatchSummary } from "@/lib/seo/patch-summary";
@@ -178,9 +178,10 @@ export default async function AugmentDetailPage({
     url: pageUrl,
     homeUrl: localizedUrl("/", locale as Locale),
     name: augmentName,
-    // The wiki text is English; other locales use the client's own description.
+    // The wiki text is English; other locales use the client's own description
+    // and never fall back to English prose.
     description:
-      (locale === "en" ? augment.wikiDescription : localizedDescription(augment, locale)) ||
+      (locale === "en" ? augment.wikiDescription : nativeDescription(augment, locale)) ||
       t("metaDetailDescription", {
         name: augmentName,
         rarity: rarityLabel[augment.rarity],
@@ -233,7 +234,7 @@ export default async function AugmentDetailPage({
   const stat = live && statId ? (stats?.byId.get(statId) ?? null) : null;
   const changes = (statId && loadChanges(augments).get(statId)) || [];
   const currentChange = changes.find((c) => c.patch === clocks.structuralPatch) ?? null;
-  const description = localizedDescription(augment, locale);
+  const description = nativeDescription(augment, locale);
   const statsDate = stats?.dataDate
     ? new Date(`${stats.dataDate}T12:00:00Z`).toLocaleDateString(locale, { month: "short", day: "numeric", timeZone: "UTC" })
     : null;
@@ -356,6 +357,10 @@ export default async function AugmentDetailPage({
               {description ? (
                 <p data-game-text className="mt-4 max-w-[68ch] text-[17px] leading-[1.6] text-[#dcd8e4]">
                   <GameText text={description} />
+                </p>
+              ) : locale !== "en" && augment.wikiDescription ? (
+                <p className="mt-4 max-w-[68ch] text-[15px] leading-[1.55] text-[var(--color-text-secondary)]">
+                  {t("detailNoLocalText")}
                 </p>
               ) : null}
               {locale !== "en" && augment.wikiDescription && augment.wikiDescription !== description && (
