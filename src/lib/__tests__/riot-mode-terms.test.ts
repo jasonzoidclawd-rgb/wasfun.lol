@@ -34,6 +34,42 @@ const ALLOWED_KEYS = new Set([
   "damageSim.fxAmpTotal",
 ]);
 
+// The words players type into a search box, which are not Riot's: TW players say
+// 大亂鬥 or 海斗 for the mode, mainland players 海斗 (Jason, 2026-10-26; zh-CN
+// guides write "海克斯大乱斗（简称海斗）"). They may appear only in parentheses
+// right after Riot's name, so the official name always leads, and every
+// search-facing title plus the footer line on every page must carry them.
+const SEARCH_ALIASES: Record<string, { form: RegExp; keys: string[] }> = {
+  "zh-TW": {
+    form: /大混戰（大亂鬥、海斗[^）]*）/g,
+    keys: [
+      "metadata.title",
+      "metadata.description",
+      "champion.metaTitle",
+      "champion.metaDetailTitle",
+      "planMeter.metaTitle",
+      "augments.metaTitle",
+      "augments.metaDetailDescription",
+      "items.metaDetailDescription",
+      "footer.tagline",
+    ],
+  },
+  "zh-CN": {
+    form: /海克斯大乱斗（海斗[^）]*）/g,
+    keys: [
+      "metadata.title",
+      "metadata.description",
+      "champion.metaTitle",
+      "champion.metaDetailTitle",
+      "planMeter.metaTitle",
+      "augments.metaTitle",
+      "augments.metaDetailDescription",
+      "items.metaDetailDescription",
+      "footer.tagline",
+    ],
+  },
+};
+
 function strings(value: unknown, prefix = ""): [string, string][] {
   if (typeof value === "string") return [[prefix, value]];
   if (value && typeof value === "object") {
@@ -46,11 +82,22 @@ describe("Riot's mode and augment words", () => {
   for (const [locale, patterns] of Object.entries(FORBIDDEN)) {
     test(`${locale} uses Riot's words`, () => {
       const messages = JSON.parse(readFileSync(path.join(process.cwd(), "messages", `${locale}.json`), "utf8"));
+      const alias = SEARCH_ALIASES[locale]?.form;
       const offenders = strings(messages)
         .filter(([key]) => !ALLOWED_KEYS.has(key))
+        .map(([key, text]): [string, string] => [key, alias ? text.replace(alias, "") : text])
         .filter(([, text]) => patterns.some((pattern) => pattern.test(text)))
         .map(([key, text]) => `${key}: ${text}`);
       expect(offenders).toEqual([]);
+    });
+  }
+
+  for (const [locale, { form, keys }] of Object.entries(SEARCH_ALIASES)) {
+    test(`${locale} titles carry the words players search`, () => {
+      const messages = JSON.parse(readFileSync(path.join(process.cwd(), "messages", `${locale}.json`), "utf8"));
+      const byKey = new Map(strings(messages));
+      const missing = keys.filter((key) => !new RegExp(form.source).test(byKey.get(key) ?? ""));
+      expect(missing).toEqual([]);
     });
   }
 });

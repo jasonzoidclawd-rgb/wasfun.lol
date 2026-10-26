@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "title": "隨機單中：大混戰增幅裝置強度榜與出裝",
-    "description": "英雄聯盟隨機單中：大混戰（ARAM Mayhem）的增幅裝置強度榜、每位英雄各選擇輪的增幅裝置勝率、出裝與版本更新。"
+    "title": "隨機單中：大混戰（大亂鬥、海斗）增幅裝置強度榜與出裝",
+    "description": "英雄聯盟隨機單中：大混戰（大亂鬥、海斗、ARAM Mayhem）的增幅裝置強度榜、每位英雄各選擇輪的增幅裝置勝率、出裝與版本更新。"
   },
   "nav": {
     "home": "首頁",
@@ -177,11 +177,11 @@
   "champion": {
     "indexTitle": "英雄",
     "indexSubtitle": "{count} 名英雄 — 點擊查看為該英雄排序的增幅裝置",
-    "metaTitle": "隨機單中：大混戰英雄",
+    "metaTitle": "隨機單中：大混戰（大亂鬥、海斗）英雄",
     "metaDescription": "瀏覽所有隨機單中：大混戰英雄的即時階級、勝率、選用率與在地化英雄數據。",
     "metaDescriptionNoPickRate": "瀏覽所有隨機單中：大混戰英雄的即時階級、勝率與在地化英雄數據。",
     "metaDescriptionPartialPickRate": "瀏覽所有隨機單中：大混戰英雄的即時階級、勝率、可取得的選用率與在地化英雄數據。",
-    "metaDetailTitle": "{name} 大混戰攻略：增幅裝置、鞋子與出裝",
+    "metaDetailTitle": "{name} 大混戰（大亂鬥、海斗）攻略：增幅裝置與出裝",
     "metaDetailDescription": "{name} 在隨機單中：大混戰 {patch} 版本：增幅裝置評級、鞋子與出裝順序，以及對局用的選擇畫面。",
     "augments": "最佳增幅裝置",
     "builds": "推薦出裝",
@@ -383,10 +383,10 @@
   "augments": {
     "title": "增幅裝置",
     "subtitle": "{count} 個可用增幅裝置 · 版本 {patch}",
-    "metaTitle": "隨機單中：大混戰增幅裝置",
+    "metaTitle": "隨機單中：大混戰（大亂鬥、海斗）增幅裝置",
     "metaDescription": "隨機單中：大混戰所有增幅裝置的全英雄勝率與選取率、稀有度、版本變更與已移除的增幅裝置。",
     "metaDetailTitle": "{name} 增幅裝置攻略",
-    "metaDetailDescription": "{name} 是隨機單中：大混戰的{rarity}增幅裝置。查看效果脈絡、版本狀態與公開英雄強力組合。",
+    "metaDetailDescription": "{name} 是隨機單中：大混戰（大亂鬥、海斗）的{rarity}增幅裝置。查看效果脈絡、版本狀態與公開英雄強力組合。",
     "search": "搜尋名稱、套組或效果...",
     "sortWinRate": "排序：勝率",
     "sortName": "排序：名稱",
@@ -449,7 +449,7 @@
     "title": "隨機單中：大混戰裝備",
     "subtitle": "大混戰專屬裝備與調整裝備數據",
     "metaDetailTitle": "{name} 隨機單中：大混戰裝備",
-    "metaDetailDescription": "查看 {name} 的裝備屬性、價格、效果、合成路線與隨機單中：大混戰調整。",
+    "metaDetailDescription": "查看 {name} 的裝備屬性、價格、效果、合成路線與隨機單中：大混戰（大亂鬥、海斗）調整。",
     "patchSummaryTitle": "版本摘要",
     "patchSummaryBody": "本頁的 {name} 裝備內容反映 {patch} 版本的隨機單中：大混戰公開資料。",
     "tierStarter": "入門",
@@ -1093,7 +1093,7 @@
     "errorRetry": "再試一次"
   },
   "footer": {
-    "tagline": "你的隨機單中：大混戰決策引擎。",
+    "tagline": "你的隨機單中：大混戰（大亂鬥、海斗）決策引擎。",
     "exploreTitle": "探索",
     "accountTitle": "帳號",
     "legalTitle": "法律",
@@ -1600,7 +1600,7 @@
     "footnoteChampion": "勝率與選用率是 {champion} 自身搭配每個增幅裝置的數據，來自 {source}；選擇某一次選取時只顯示該次的數據。少於 {min} 場的列會變暗並排在最後。搭配理由來自我們的評分引擎。",
     "wrNote_globalCopy": "來源的分英雄增幅裝置 WR 只是整體 WR 的複製值。",
     "wrNote_championSpecific": "{source} 公布各英雄專屬的增幅裝置勝率，但此表只顯示每個增幅裝置在所有英雄合計的數值。",
-    "metaTitle": "{champion} 大混戰攻略：該選的增幅裝置",
+    "metaTitle": "{champion} 大混戰（大亂鬥、海斗）攻略：該選的增幅裝置",
     "metaDescription": "列出 {champion} 所有可用增幅裝置，顯示 {champion} 自身的勝率與選用率，包含整體與每一次選取。",
     "unavailable": "攻略目前無法使用。",
     "pickerTitle": "英雄攻略",
