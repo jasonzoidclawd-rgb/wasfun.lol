@@ -5,7 +5,7 @@
   "lane": "preview",
   "source_version": "16.22.8316254+branch.main.content.beta",
   "source_patch_label": "pbe-cycle-16.22.8316254+branch.main.content.beta",
-  "observed_at": "2026-10-25T23:58:13.933616Z",
+  "observed_at": "2026-10-26T02:37:27.719351Z",
   "source_url": "",
   "entities": [
     {
@@ -2380,11 +2380,7 @@
       },
       "id": "ARAM_RabbleRousing",
       "names": {
-        "en": "Rejuvenation",
-        "ja": "扇動者",
-        "ko": "선동",
-        "zh-CN": "古式佳酿",
-        "zh-TW": "煽動群眾"
+        "en": "Rejuvenation"
       },
       "slug": "rabble-rousing"
     },
