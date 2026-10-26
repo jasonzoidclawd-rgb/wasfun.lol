@@ -29,6 +29,9 @@ WHITESPACE_RE = re.compile(r"\s+")
 # renderer (src/lib/augments/game-text.ts): numbers cannot be filled from Arena data values
 # and keywords need the visitor's locale.
 ICON_RE = re.compile(r"%i:[^%\s]+%")
+# In-game stat trackers ("Damage Dealt to Champions: @f1.0@") count during a match
+# and have no value on a page; rules prose without an @f…@ tracker stays.
+TRACKER_RULES_RE = re.compile(r"<rules>[^<@]*@f[\d.]*@[^<@]*</rules>", re.IGNORECASE)
 SPACE_BEFORE_PUNCT_RE = re.compile(r"\s+([.,;:!?\u3002\uff0c\u3001\uff1b\uff1a\uff01\uff1f])")
 
 
@@ -73,7 +76,8 @@ def strip_keys(value, forbidden: set[str]):
 def sanitized_description(value: object) -> str | None:
     if not isinstance(value, str):
         return None
-    text = BR_RE.sub(" ", value)
+    text = TRACKER_RULES_RE.sub("", value)
+    text = BR_RE.sub(" ", text)
     text = TAG_RE.sub("", text)
     text = html.unescape(text)
     text = ICON_RE.sub("", text)

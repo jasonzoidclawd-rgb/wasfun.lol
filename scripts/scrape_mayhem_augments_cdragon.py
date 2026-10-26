@@ -44,6 +44,7 @@ from cdragon_snapshot_diff import build_snapshot, compare_snapshots
 from data_paths import INTERNAL_DATA_DIR
 from locale_registry import CDRAGON_BY_KEY, NAME_FIELD_BY_CODE
 from release_manifest import RELEASE_MANIFEST_PATH, manifest_additions
+from riot_stringtable_hash import stringtable_key_hash
 from safe_http import read_limited_response
 
 CDRAGON = "https://raw.communitydragon.org/latest"
@@ -52,6 +53,18 @@ ROSTER_URL_TEMPLATE = f"{CDRAGON}/plugins/rcp-be-lol-game-data/global/{{locale}}
 STRINGTABLE_URL = f"{CDRAGON}/game/en_us/data/menu/en_us/lol.stringtable.json"
 ARENA_URL_TEMPLATE = f"{CDRAGON}/cdragon/arena/{{locale}}.json"
 STRINGTABLE_URL_TEMPLATE = f"{CDRAGON}/game/{{locale}}/data/menu/en_us/lol.stringtable.json"
+# Game bins whose AugmentData rows name each augment's stringtable keys
+# (NameTra / DescriptionTra / AugmentTooltipTra), joined to the roster by
+# AugmentPlatformId == roster id. Earlier files win when a row repeats. 26.21:
+# 77 live augments had text only under these keys (hashed, or readable in
+# shapes like augment_warlockjuicebox_tooltip that the kiwi_/cherry_ token join
+# never matches).
+AUGMENT_BIN_URLS = (
+    f"{CDRAGON}/game/maps/modespecificdata/kiwi.bin.json",
+    f"{CDRAGON}/game/maps/modespecificdata/kiwi_jade.bin.json",
+    f"{CDRAGON}/game/maps/modespecificdata/cherry.bin.json",
+    f"{CDRAGON}/game/data/maps/shipping/map30/map30.bin.json",
+)
 
 HEADERS = {"User-Agent": "wasfunlol/1.0 (data pipeline)"}
 
@@ -199,6 +212,67 @@ def _stringtable_indexes(payloads: dict[str, dict | list]) -> dict[str, dict[str
         locale: build_stringtable_definition_index(_locale_payload(payloads, locale))
         for locale in CDRAGON_LOCALES
     }
+
+
+def augment_text_keys_from_bins(bins: list[dict | list]) -> dict[str, dict[str, str]]:
+    """Roster id → the stringtable keys its AugmentData row names, first bin wins."""
+    keys: dict[str, dict[str, str]] = {}
+    for payload in bins:
+        if not isinstance(payload, dict):
+            continue
+        for row in payload.values():
+            if not isinstance(row, dict) or row.get("__type") != "AugmentData":
+                continue
+            platform_id = row.get("AugmentPlatformId")
+            if platform_id is None:
+                continue
+            fields = {
+                kind: row[field]
+                for kind, field in (("name", "NameTra"), ("desc", "DescriptionTra"), ("tooltip", "AugmentTooltipTra"))
+                if isinstance(row.get(field), str) and row[field]
+            }
+            if fields:
+                keys.setdefault(str(platform_id), fields)
+    return keys
+
+
+def stringtable_value(stringtable: dict | list | None, key: str) -> str | None:
+    """A stringtable entry by its readable key, else by the hashed form CDragon prints."""
+    entries = stringtable.get("entries", stringtable) if isinstance(stringtable, dict) else None
+    if not isinstance(entries, dict) or not key:
+        return None
+    for candidate in (key.lower(), key, stringtable_key_hash(key)):
+        value = entries.get(candidate)
+        if isinstance(value, str) and value.strip():
+            return value.strip()
+    return None
+
+
+def _fill_effect_from_bin_keys(
+    localized: dict[str, dict[str, str]],
+    provenance: dict[str, dict[str, str]],
+    bin_keys: dict[str, str] | None,
+    stringtables_by_locale: dict[str, dict | list],
+) -> None:
+    """Fill the empty desc/tooltip of each non-English locale from the bin-named keys.
+
+    English stays on its current sources: its effect text feeds kit tags, and the
+    English page reads the wiki text.
+    """
+    if not bin_keys:
+        return
+    for locale in CDRAGON_LOCALES:
+        if locale == "en":
+            continue
+        table = _locale_payload(stringtables_by_locale, locale)
+        for kind in ("desc", "tooltip"):
+            if localized[locale].get(kind):
+                continue
+            key = bin_keys.get(kind) or bin_keys.get("tooltip" if kind == "desc" else "desc")
+            value = stringtable_value(table, key) if key else None
+            if value:
+                localized[locale][kind] = value
+                provenance[locale][kind] = f"cdragon:stringtable:{key}(augment-bin)"
 
 
 def _kiwi_definition_index(stringtable: dict | list) -> dict[str, dict]:
@@ -556,6 +630,14 @@ def _catalog_counts(augments: list[dict]) -> dict:
         "withDataValues": sum(1 for augment in augments if bool(augment.get("dataValues"))),
         "withCalculations": sum(1 for augment in augments if bool(augment.get("calculations"))),
         "withTooltip": sum(1 for augment in augments if bool(augment["effectText"].get("tooltip"))),
+        "withAllLocaleEffectText": sum(
+            1 for augment in augments
+            if all(
+                (augment["effectTextByLocale"].get(locale) or {}).get("desc")
+                for locale in CDRAGON_LOCALES
+                if locale != "en"
+            )
+        ),
         "withAllLocaleNames": sum(
             1 for augment in augments
             if all(augment["names"].get(locale) for locale in CDRAGON_LOCALES)
@@ -731,6 +813,8 @@ def _base_row(
     arena_by_token: dict[str, list[dict]],
     arena_by_locale: dict[str, dict | list],
     roster_names_by_locale: dict[str, dict[str, str]],
+    stringtables_by_locale: dict[str, dict | list] | None = None,
+    augment_text_keys: dict[str, dict[str, str]] | None = None,
 ) -> dict:
     augment_id = roster_row["augmentNameId"]
     tokens = _roster_tokens(roster_row, stringtable_indexes["en"], kiwi_definition)
@@ -741,6 +825,12 @@ def _base_row(
     effect, effect_provenance = _effect_text(arena_row, stringtable_indexes["en"], tokens)
     localized_effect, localized_effect_provenance = _localized_effect_text(
         arena_row, arena_by_locale, stringtable_indexes, tokens
+    )
+    _fill_effect_from_bin_keys(
+        localized_effect,
+        localized_effect_provenance,
+        (augment_text_keys or {}).get(str(roster_row.get("id"))),
+        stringtables_by_locale or {},
     )
 
     data_values = arena_row.get("dataValues") if arena_row else {}
@@ -823,6 +913,7 @@ def build_base_catalog(
     wiki_rows: list[dict] | None = None,
     rosters_by_locale: dict[str, dict | list] | None = None,
     release_manifest: dict | None = None,
+    augment_bins: list[dict | list] | None = None,
 ) -> dict:
     """Build the Step 2 CDragon authoritative base catalog.
 
@@ -844,6 +935,8 @@ def build_base_catalog(
         "arena_by_token": arena_by_token,
         "arena_by_locale": arena_by_locale,
         "roster_names_by_locale": roster_names_by_locale,
+        "stringtables_by_locale": stringtables_by_locale,
+        "augment_text_keys": augment_text_keys_from_bins(augment_bins or []),
     }
     augments = [
         _base_row(roster_row, kiwi_definition, membership=None, **row_inputs)
@@ -882,6 +975,7 @@ def build_base_catalog(
                 for locale, cdragon_locale in CDRAGON_LOCALES.items()
             },
             "wikiMembership": WIKI_PAGE_URL,
+            "augmentTextKeys": list(AUGMENT_BIN_URLS),
         },
         "notes": [
             "CDragon registry presence is definition only; this catalog does not set live availability.",
@@ -915,6 +1009,17 @@ def fetch_roster_names_by_locale() -> dict[str, dict | list]:
         except (OSError, ValueError) as exc:
             print(f"  [WARN] {cdragon_locale} roster names unavailable ({exc}); English nameTRA fallback")
     return rosters
+
+
+def fetch_augment_bins() -> list[dict | list]:
+    """AugmentData bins; text keys only, so a failed file just leaves its rows unfilled."""
+    bins: list[dict | list] = []
+    for url in AUGMENT_BIN_URLS:
+        try:
+            bins.append(fetch_json(url))
+        except (OSError, ValueError) as exc:
+            print(f"  [WARN] augment bin unavailable ({url}: {exc}); its text keys are skipped")
+    return bins
 
 
 def fetch_wiki_membership_rows(previous_catalog: dict | None) -> list[dict]:
@@ -970,6 +1075,7 @@ def write_base_catalog(path: Path = BASE_CATALOG_PATH) -> dict:
         wiki_rows=fetch_wiki_membership_rows(load_json(path)),
         rosters_by_locale=fetch_roster_names_by_locale(),
         release_manifest=load_json(RELEASE_MANIFEST_PATH) if RELEASE_MANIFEST_PATH.exists() else None,
+        augment_bins=fetch_augment_bins(),
     )
     path.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     manifest_report = catalog["reports"]["releaseManifest"]
@@ -978,6 +1084,7 @@ def write_base_catalog(path: Path = BASE_CATALOG_PATH) -> dict:
         f"  Mayhem base catalog: {catalog['counts']['augments']} augments; "
         f"{catalog['counts']['richEndpointMatches']} rich endpoint matches; "
         f"{catalog['counts']['withTooltip']} with tooltip; "
+        f"{catalog['counts']['withAllLocaleEffectText']} with effect text in every language; "
         f"{catalog['counts']['wikiCorroboratedRows']} admitted by wiki name (no readable kiwi key); "
         f"{catalog['counts']['manifestListedRows']} admitted by release manifest"
         + (f" (not admitted: {rejected})" if rejected else "")
