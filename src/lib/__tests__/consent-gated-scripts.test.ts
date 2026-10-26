@@ -79,3 +79,15 @@ describe("Vercel Web Analytics", () => {
     expect(importers).toEqual(["src/app/[locale]/layout.tsx"]);
   });
 });
+
+describe("Microsoft Clarity", () => {
+  // Session recordings load only through the analytics wrapper, which keeps
+  // them off until NEXT_PUBLIC_CLARITY_PROJECT_ID is set and honours "denied".
+  test("is loaded only by src/lib/analytics.ts", () => {
+    const importers = execFileSync("git", ["grep", "-l", "clarity.ms", "--", "src"], { encoding: "utf8" })
+      .trim()
+      .split("\n")
+      .filter((f) => !f.includes("__tests__"));
+    expect(importers).toEqual(["src/lib/analytics.ts"]);
+  });
+});
