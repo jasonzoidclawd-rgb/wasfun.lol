@@ -1,6 +1,6 @@
 {
   "patch": "26.20",
-  "scraped_at": "2026-10-24T23:54:50.518793+00:00",
+  "scraped_at": "2026-10-25T23:43:49.531159+00:00",
   "generated_from": "internal-pool-mechanics",
   "combos": [
     {
@@ -439,6 +439,13 @@
     },
     {
       "champion": "aatrox",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "aatrox",
       "augment": "Urf's Champion",
       "augmentSlug": "quest-urfs-champion",
       "tier": "A",
@@ -1426,6 +1433,13 @@
     },
     {
       "champion": "ahri",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "C",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "ahri",
       "augment": "Urf's Champion",
       "augmentSlug": "quest-urfs-champion",
       "tier": "C",
@@ -1946,6 +1960,13 @@
       "champion": "akshan",
       "augment": "Tickle Monster",
       "augmentSlug": "tickle-monster",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "akshan",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
       "tier": "A",
       "ref": "mechanical:attack_speed"
     },
@@ -3246,6 +3267,13 @@
     },
     {
       "champion": "ambessa",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "ambessa",
       "augment": "Urf's Champion",
       "augmentSlug": "quest-urfs-champion",
       "tier": "A",
@@ -4667,6 +4695,13 @@
     },
     {
       "champion": "annie",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "C",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "annie",
       "augment": "Warlock Juicebox",
       "augmentSlug": "warlock-juicebox",
       "tier": "C",
@@ -4923,6 +4958,13 @@
       "augmentSlug": "typhoon",
       "tier": "S",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "aphelios",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "S",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "aphelios",
@@ -6032,6 +6074,13 @@
     },
     {
       "champion": "aurora",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "C",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "aurora",
       "augment": "Urf's Champion",
       "augmentSlug": "quest-urfs-champion",
       "tier": "C",
@@ -7429,6 +7478,13 @@
       "augmentSlug": "totentanz",
       "tier": "A",
       "ref": "mechanical:dash_synergy"
+    },
+    {
+      "champion": "belveth",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "belveth",
@@ -9305,6 +9361,13 @@
       "augmentSlug": "typhoon",
       "tier": "A",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "briar",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "briar",
@@ -9784,6 +9847,13 @@
     },
     {
       "champion": "caitlyn",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "caitlyn",
       "augment": "Urf's Champion",
       "augmentSlug": "quest-urfs-champion",
       "tier": "A",
@@ -10187,6 +10257,13 @@
       "augmentSlug": "typhoon",
       "tier": "S",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "camille",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "S",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "camille",
@@ -11177,6 +11254,13 @@
     },
     {
       "champion": "cassiopeia",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "C",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "cassiopeia",
       "augment": "Warlock Juicebox",
       "augmentSlug": "warlock-juicebox",
       "tier": "C",
@@ -12262,6 +12346,13 @@
     },
     {
       "champion": "corki",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "corki",
       "augment": "Weapon of Destiny",
       "augmentSlug": "weapon-of-destiny",
       "tier": "A",
@@ -12763,6 +12854,13 @@
       "augmentSlug": "upgrade-ravenous-hydra",
       "tier": "A",
       "ref": "mechanical:on_cast"
+    },
+    {
+      "champion": "darius",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "darius",
@@ -13529,6 +13627,13 @@
     },
     {
       "champion": "diana",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "C",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "diana",
       "augment": "Urf's Champion",
       "augmentSlug": "quest-urfs-champion",
       "tier": "C",
@@ -13967,6 +14072,13 @@
       "augmentSlug": "upgrade-ravenous-hydra",
       "tier": "A",
       "ref": "mechanical:on_cast"
+    },
+    {
+      "champion": "draven",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "draven",
@@ -16417,6 +16529,13 @@
       "augmentSlug": "upgrade-ravenous-hydra",
       "tier": "A",
       "ref": "mechanical:on_cast"
+    },
+    {
+      "champion": "ezreal",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "ezreal",
@@ -17306,6 +17425,13 @@
       "augmentSlug": "typhoon",
       "tier": "S",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "fiora",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "S",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "fiora",
@@ -19017,6 +19143,13 @@
     },
     {
       "champion": "garen",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "garen",
       "augment": "Urf's Champion",
       "augmentSlug": "quest-urfs-champion",
       "tier": "A",
@@ -19511,6 +19644,13 @@
       "augmentSlug": "upgrade-ravenous-hydra",
       "tier": "A",
       "ref": "mechanical:on_cast"
+    },
+    {
+      "champion": "gnar",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "gnar",
@@ -20893,6 +21033,13 @@
     },
     {
       "champion": "graves",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "graves",
       "augment": "Urf's Champion",
       "augmentSlug": "quest-urfs-champion",
       "tier": "A",
@@ -21614,6 +21761,13 @@
     },
     {
       "champion": "hecarim",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "hecarim",
       "augment": "Urf's Champion",
       "augmentSlug": "quest-urfs-champion",
       "tier": "A",
@@ -23210,6 +23364,13 @@
     },
     {
       "champion": "illaoi",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "illaoi",
       "augment": "Urf's Champion",
       "augmentSlug": "quest-urfs-champion",
       "tier": "A",
@@ -23620,6 +23781,13 @@
       "augmentSlug": "typhoon",
       "tier": "S",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "irelia",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "S",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "irelia",
@@ -24635,6 +24803,13 @@
       "augmentSlug": "upgrade-sheen",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "ivern",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "C",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "ivern",
@@ -25552,6 +25727,13 @@
       "augmentSlug": "upgrade-ravenous-hydra",
       "tier": "A",
       "ref": "mechanical:on_cast"
+    },
+    {
+      "champion": "jarvaniv",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "jarvaniv",
@@ -26661,6 +26843,13 @@
     },
     {
       "champion": "jhin",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "jhin",
       "augment": "Urf's Champion",
       "augmentSlug": "quest-urfs-champion",
       "tier": "A",
@@ -27165,6 +27354,13 @@
     },
     {
       "champion": "jinx",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "jinx",
       "augment": "Urf's Champion",
       "augmentSlug": "quest-urfs-champion",
       "tier": "A",
@@ -27589,6 +27785,13 @@
       "augmentSlug": "typhoon",
       "tier": "S",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "kaisa",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "S",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "kaisa",
@@ -28282,6 +28485,13 @@
       "augmentSlug": "upgrade-ravenous-hydra",
       "tier": "A",
       "ref": "mechanical:on_cast"
+    },
+    {
+      "champion": "kalista",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "kalista",
@@ -30585,6 +30795,13 @@
       "augmentSlug": "totentanz",
       "tier": "A",
       "ref": "mechanical:dash_synergy"
+    },
+    {
+      "champion": "kayn",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "kayn",
@@ -31911,6 +32128,13 @@
     },
     {
       "champion": "khazix",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "S",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "khazix",
       "augment": "Urf's Champion",
       "augmentSlug": "quest-urfs-champion",
       "tier": "S",
@@ -32443,6 +32667,13 @@
     },
     {
       "champion": "kindred",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "S",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "kindred",
       "augment": "Urf's Champion",
       "augmentSlug": "quest-urfs-champion",
       "tier": "S",
@@ -32902,6 +33133,13 @@
       "augmentSlug": "totentanz",
       "tier": "A",
       "ref": "mechanical:dash_synergy"
+    },
+    {
+      "champion": "kled",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "kled",
@@ -33833,6 +34071,13 @@
       "augmentSlug": "upgrade-ravenous-hydra",
       "tier": "S",
       "ref": "mechanical:on_cast"
+    },
+    {
+      "champion": "ksante",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "S",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "ksante",
@@ -35096,6 +35341,13 @@
     },
     {
       "champion": "leesin",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "leesin",
       "augment": "Urf's Champion",
       "augmentSlug": "quest-urfs-champion",
       "tier": "A",
@@ -36748,6 +37000,13 @@
     },
     {
       "champion": "lissandra",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "C",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "lissandra",
       "augment": "Urf's Champion",
       "augmentSlug": "quest-urfs-champion",
       "tier": "C",
@@ -37389,6 +37648,13 @@
       "augmentSlug": "typhoon",
       "tier": "A",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "lucian",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "lucian",
@@ -38138,6 +38404,13 @@
       "augmentSlug": "upgrade-sheen",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "lulu",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "C",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "lulu",
@@ -39293,6 +39566,13 @@
       "augmentSlug": "triggered-inferno",
       "tier": "C",
       "ref": "mechanical:lifesteal"
+    },
+    {
+      "champion": "malphite",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "C",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "malphite",
@@ -40689,6 +40969,13 @@
     },
     {
       "champion": "masteryi",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "S",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "masteryi",
       "augment": "Urf's Champion",
       "augmentSlug": "quest-urfs-champion",
       "tier": "S",
@@ -42096,6 +42383,13 @@
     },
     {
       "champion": "missfortune",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "missfortune",
       "augment": "Urf's Champion",
       "augmentSlug": "quest-urfs-champion",
       "tier": "A",
@@ -42695,6 +42989,13 @@
       "augmentSlug": "upgrade-ravenous-hydra",
       "tier": "A",
       "ref": "mechanical:on_cast"
+    },
+    {
+      "champion": "monkeyking",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "monkeyking",
@@ -43804,6 +44105,13 @@
     },
     {
       "champion": "morgana",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "C",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "morgana",
       "augment": "Warlock Juicebox",
       "augmentSlug": "warlock-juicebox",
       "tier": "C",
@@ -44088,6 +44396,13 @@
       "augmentSlug": "totentanz",
       "tier": "A",
       "ref": "mechanical:dash_synergy"
+    },
+    {
+      "champion": "naafiri",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "naafiri",
@@ -45239,6 +45554,13 @@
     },
     {
       "champion": "nasus",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "nasus",
       "augment": "Weapon of Destiny",
       "augmentSlug": "weapon-of-destiny",
       "tier": "A",
@@ -46167,6 +46489,13 @@
       "augmentSlug": "upgrade-sheen",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "nautilus",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "C",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "nautilus",
@@ -47374,6 +47703,13 @@
     },
     {
       "champion": "nilah",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "nilah",
       "augment": "Urf's Champion",
       "augmentSlug": "quest-urfs-champion",
       "tier": "A",
@@ -48106,6 +48442,13 @@
       "augmentSlug": "upgrade-ravenous-hydra",
       "tier": "A",
       "ref": "mechanical:on_cast"
+    },
+    {
+      "champion": "nocturne",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "nocturne",
@@ -49086,6 +49429,13 @@
       "augmentSlug": "upgrade-ravenous-hydra",
       "tier": "A",
       "ref": "mechanical:on_cast"
+    },
+    {
+      "champion": "olaf",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "olaf",
@@ -50209,6 +50559,13 @@
     },
     {
       "champion": "orianna",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "C",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "orianna",
       "augment": "Urf's Champion",
       "augmentSlug": "quest-urfs-champion",
       "tier": "C",
@@ -50860,6 +51217,13 @@
     },
     {
       "champion": "pantheon",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "pantheon",
       "augment": "Urf's Champion",
       "augmentSlug": "quest-urfs-champion",
       "tier": "A",
@@ -51497,6 +51861,13 @@
     },
     {
       "champion": "poppy",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "poppy",
       "augment": "Urf's Champion",
       "augmentSlug": "quest-urfs-champion",
       "tier": "A",
@@ -52110,6 +52481,13 @@
       "augmentSlug": "totentanz",
       "tier": "A",
       "ref": "mechanical:dash_synergy"
+    },
+    {
+      "champion": "pyke",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "pyke",
@@ -52806,6 +53184,13 @@
     },
     {
       "champion": "qiyana",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "qiyana",
       "augment": "Urf's Champion",
       "augmentSlug": "quest-urfs-champion",
       "tier": "A",
@@ -53405,6 +53790,13 @@
       "augmentSlug": "upgrade-ravenous-hydra",
       "tier": "A",
       "ref": "mechanical:on_cast"
+    },
+    {
+      "champion": "quinn",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "quinn",
@@ -54210,6 +54602,13 @@
       "augmentSlug": "upgrade-sheen",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "rakan",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "C",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "rakan",
@@ -55155,6 +55554,13 @@
       "augmentSlug": "upgrade-ravenous-hydra",
       "tier": "S",
       "ref": "mechanical:on_cast"
+    },
+    {
+      "champion": "reksai",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "S",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "reksai",
@@ -56327,6 +56733,13 @@
     },
     {
       "champion": "renekton",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "renekton",
       "augment": "Urf's Champion",
       "augmentSlug": "quest-urfs-champion",
       "tier": "A",
@@ -56856,6 +57269,13 @@
       "augmentSlug": "typhoon",
       "tier": "S",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "rengar",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "S",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "rengar",
@@ -57444,6 +57864,13 @@
       "augmentSlug": "upgrade-ravenous-hydra",
       "tier": "A",
       "ref": "mechanical:on_cast"
+    },
+    {
+      "champion": "riven",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "riven",
@@ -59225,6 +59652,13 @@
     },
     {
       "champion": "samira",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "samira",
       "augment": "Urf's Champion",
       "augmentSlug": "quest-urfs-champion",
       "tier": "A",
@@ -60429,6 +60863,13 @@
     },
     {
       "champion": "senna",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "senna",
       "augment": "Urf's Champion",
       "augmentSlug": "quest-urfs-champion",
       "tier": "A",
@@ -61339,6 +61780,13 @@
     },
     {
       "champion": "sett",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "sett",
       "augment": "Urf's Champion",
       "augmentSlug": "quest-urfs-champion",
       "tier": "A",
@@ -61882,6 +62330,13 @@
       "augmentSlug": "typhoon",
       "tier": "S",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "shaco",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "S",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "shaco",
@@ -62722,6 +63177,13 @@
       "augmentSlug": "upgrade-sheen",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "shen",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "C",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "shen",
@@ -63614,6 +64076,13 @@
     },
     {
       "champion": "sion",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "sion",
       "augment": "Urf's Champion",
       "augmentSlug": "quest-urfs-champion",
       "tier": "A",
@@ -64048,6 +64517,13 @@
     },
     {
       "champion": "sivir",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "sivir",
       "augment": "Urf's Champion",
       "augmentSlug": "quest-urfs-champion",
       "tier": "A",
@@ -64346,6 +64822,13 @@
       "augmentSlug": "totentanz",
       "tier": "A",
       "ref": "mechanical:execute"
+    },
+    {
+      "champion": "skarner",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "skarner",
@@ -64948,6 +65431,13 @@
       "augmentSlug": "upgrade-ravenous-hydra",
       "tier": "A",
       "ref": "mechanical:on_cast"
+    },
+    {
+      "champion": "smolder",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "smolder",
@@ -66145,6 +66635,13 @@
       "augmentSlug": "upgrade-sheen",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "soraka",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "C",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "soraka",
@@ -68360,6 +68857,13 @@
     },
     {
       "champion": "tahmkench",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "C",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "tahmkench",
       "augment": "Urf's Champion",
       "augmentSlug": "quest-urfs-champion",
       "tier": "C",
@@ -69316,6 +69820,13 @@
       "augmentSlug": "upgrade-ravenous-hydra",
       "tier": "A",
       "ref": "mechanical:on_cast"
+    },
+    {
+      "champion": "talon",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "talon",
@@ -70712,6 +71223,13 @@
     },
     {
       "champion": "thresh",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "C",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "thresh",
       "augment": "Urf's Champion",
       "augmentSlug": "quest-urfs-champion",
       "tier": "C",
@@ -70905,6 +71423,13 @@
       "augmentSlug": "upgrade-ravenous-hydra",
       "tier": "A",
       "ref": "mechanical:on_cast"
+    },
+    {
+      "champion": "tristana",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "tristana",
@@ -71374,6 +71899,13 @@
       "augmentSlug": "titans-resolve",
       "tier": "A",
       "ref": "mechanical:dot_synergy"
+    },
+    {
+      "champion": "trundle",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "trundle",
@@ -71997,6 +72529,13 @@
       "augmentSlug": "upgrade-ravenous-hydra",
       "tier": "A",
       "ref": "mechanical:on_cast"
+    },
+    {
+      "champion": "tryndamere",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "tryndamere",
@@ -72693,6 +73232,13 @@
     },
     {
       "champion": "twistedfate",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "twistedfate",
       "augment": "Urf's Champion",
       "augmentSlug": "quest-urfs-champion",
       "tier": "A",
@@ -73208,6 +73754,13 @@
       "augmentSlug": "upgrade-ravenous-hydra",
       "tier": "A",
       "ref": "mechanical:on_cast"
+    },
+    {
+      "champion": "twitch",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "twitch",
@@ -73526,6 +74079,13 @@
     },
     {
       "champion": "udyr",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "udyr",
       "augment": "Urf's Champion",
       "augmentSlug": "quest-urfs-champion",
       "tier": "A",
@@ -74041,6 +74601,13 @@
       "augmentSlug": "typhoon",
       "tier": "S",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "urgot",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "S",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "urgot",
@@ -74737,6 +75304,13 @@
     },
     {
       "champion": "varus",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "S",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "varus",
       "augment": "Urf's Champion",
       "augmentSlug": "quest-urfs-champion",
       "tier": "S",
@@ -75392,6 +75966,13 @@
       "augmentSlug": "upgrade-ravenous-hydra",
       "tier": "A",
       "ref": "mechanical:on_cast"
+    },
+    {
+      "champion": "vayne",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "vayne",
@@ -77390,6 +77971,13 @@
     },
     {
       "champion": "vex",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "C",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "vex",
       "augment": "Urf's Champion",
       "augmentSlug": "quest-urfs-champion",
       "tier": "C",
@@ -77884,6 +78472,13 @@
       "augmentSlug": "typhoon",
       "tier": "A",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "vi",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "vi",
@@ -78395,6 +78990,13 @@
       "augmentSlug": "upgrade-ravenous-hydra",
       "tier": "A",
       "ref": "mechanical:on_cast"
+    },
+    {
+      "champion": "viego",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "viego",
@@ -79714,6 +80316,13 @@
     },
     {
       "champion": "volibear",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "volibear",
       "augment": "Urf's Champion",
       "augmentSlug": "quest-urfs-champion",
       "tier": "A",
@@ -80281,6 +80890,13 @@
     },
     {
       "champion": "warwick",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "warwick",
       "augment": "Urf's Champion",
       "augmentSlug": "quest-urfs-champion",
       "tier": "A",
@@ -80677,6 +81293,13 @@
       "augmentSlug": "upgrade-ravenous-hydra",
       "tier": "A",
       "ref": "mechanical:on_cast"
+    },
+    {
+      "champion": "xayah",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "xayah",
@@ -81688,6 +82311,13 @@
     },
     {
       "champion": "xinzhao",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "xinzhao",
       "augment": "Urf's Champion",
       "augmentSlug": "quest-urfs-champion",
       "tier": "A",
@@ -82423,6 +83053,13 @@
     },
     {
       "champion": "yasuo",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "yasuo",
       "augment": "Urf's Champion",
       "augmentSlug": "quest-urfs-champion",
       "tier": "A",
@@ -82969,6 +83606,13 @@
     },
     {
       "champion": "yone",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "yone",
       "augment": "Urf's Champion",
       "augmentSlug": "quest-urfs-champion",
       "tier": "A",
@@ -83337,6 +83981,13 @@
       "augmentSlug": "typhoon",
       "tier": "A",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "yorick",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "yorick",
@@ -83918,6 +84569,13 @@
       "augmentSlug": "upgrade-ravenous-hydra",
       "tier": "A",
       "ref": "mechanical:on_cast"
+    },
+    {
+      "champion": "yunara",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "yunara",
@@ -85003,6 +85661,13 @@
       "augmentSlug": "upgrade-ravenous-hydra",
       "tier": "A",
       "ref": "mechanical:on_cast"
+    },
+    {
+      "champion": "zaahen",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "zaahen",
@@ -85762,6 +86427,13 @@
     },
     {
       "champion": "zac",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "C",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "zac",
       "augment": "Urf's Champion",
       "augmentSlug": "quest-urfs-champion",
       "tier": "C",
@@ -86137,6 +86809,13 @@
       "augmentSlug": "upgrade-ravenous-hydra",
       "tier": "A",
       "ref": "mechanical:on_cast"
+    },
+    {
+      "champion": "zed",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "zed",
@@ -86578,6 +87257,13 @@
       "augmentSlug": "upgrade-ravenous-hydra",
       "tier": "A",
       "ref": "mechanical:on_cast"
+    },
+    {
+      "champion": "zeri",
+      "augment": "Upgrade Sword of Blossoming Dawn",
+      "augmentSlug": "upgrade-sword-of-blossoming-dawn",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "zeri",

@@ -47,7 +47,7 @@
       "confirmed_live": 254,
       "candidate_registry_present": 1,
       "disabled": 8,
-      "removed": 55,
+      "removed": 54,
       "unverified_legacy": 1,
       "conflict": 0
     },
@@ -2373,7 +2373,7 @@
     ]
   },
   "removed": {
-    "count": 55,
+    "count": 54,
     "augments": [
       {
         "slug": "bounce-of-the-poro-king",
@@ -5145,62 +5145,6 @@
             "disabledSources": [],
             "removedSources": [
               "tencent",
-              "tombstone"
-            ]
-          }
-        }
-      },
-      {
-        "slug": "upgrade-sword-of-blossoming-dawn",
-        "augmentId": "Upgrade_SwordOfBlossom",
-        "name": "Upgrade Sword of Blossoming Dawn",
-        "signals": {
-          "cdragon_registry": {
-            "present": true,
-            "augmentId": "Upgrade_SwordOfBlossom",
-            "definitionPlaceholder": false
-          },
-          "kiwi": {
-            "present": true,
-            "keys": [
-              "kiwi_upgrade_swordofblossom_name",
-              "kiwi_upgrade_swordofblossom_summary",
-              "kiwi_upgrade_swordofblossom_tooltip"
-            ],
-            "tokens": [
-              "upgradeswordofblossom"
-            ]
-          },
-          "wiki": {
-            "present": true,
-            "status": "live",
-            "availabilityNotes": [],
-            "hasDescription": true,
-            "hasNotes": false,
-            "wikiFetchedAt": "2026-09-10T09:00:15+00:00"
-          },
-          "tencent": {
-            "status": null
-          },
-          "telemetry": {
-            "status": null
-          },
-          "cdragon_diff": {
-            "removed": false
-          },
-          "tombstone": {
-            "removed": true
-          },
-          "existing_catalog": {
-            "slug": "upgrade-sword-of-blossoming-dawn",
-            "lifecycle": "removed"
-          },
-          "resolution": {
-            "liveSources": [
-              "wiki"
-            ],
-            "disabledSources": [],
-            "removedSources": [
               "tombstone"
             ]
           }

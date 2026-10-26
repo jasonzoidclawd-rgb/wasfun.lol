@@ -1,6 +1,6 @@
 {
   "patch": "26.21",
-  "scraped_at": "2026-10-24T23:54:43.544458+00:00",
+  "scraped_at": "2026-10-25T23:42:48.452879+00:00",
   "schemaVersion": "augment-truth-step5",
   "sources": {
     "definition": "data/internal/augment-base-catalog.json",
@@ -8,16 +8,16 @@
     "preserved": "data/internal/augments.json@pre-step5"
   },
   "counts": {
-    "augments": 319,
+    "augments": 318,
     "availability": {
       "confirmed_live": 254,
       "candidate_registry_present": 1,
       "disabled": 8,
-      "removed": 55,
+      "removed": 54,
       "unverified_legacy": 1,
       "conflict": 0
     },
-    "winRateCoverage": 227
+    "winRateCoverage": 226
   },
   "augments": [
     {
@@ -5524,7 +5524,7 @@
       "name_vi": "Xoay Là Thắng",
       "name_tr": "Dön Kazan",
       "name_pl": "Młyniec",
-      "wikiDescription": "Your spinning abilities deal 30% increased damage and have their cooldown reduced equivalent to 30 ability haste. The damage amplifier is increased to 50% for ultimate abilities. Eligible Abilities: Ahri's Fox-Fire and Spirit Rush, Amumu's Tantrum, Ambessa's Lacerate, Darius' Decimate, Draven's Spinning Axe, Stand Aside, and Whirling Death, Garen's Judgment, Hecarim's Rampage, Jax's Counter Strike, Katarina's Voracity and Death Lotus, Kayn's Reaping Slash, Lillia's Blooming Blows, Nocturne's Umbra Blades, Rammus' Powerball, Renekton's Cull the Meek and Slice and Dice, Rek'Sai's Queen's Wrath, Riven's Broken Wings, Samira's Blade Whirl and Inferno Trigger, Sylas' Petricite Burst, Wukong's Cyclone, Tryndamere's Spinning Slash, Xin Zhao's Crescent Guard, Zed's Shadow Slash PENDING FOR TEST:: Akshan's Avengerang and Heroic Swing, Lillia's Watch Out! Eep! and Swirlseed, Poppy's Keeper's Verdict, etc.",
+      "wikiDescription": "Your spinning abilities deal 30% increased damage and have their cooldown reduced equivalent to 30 ability haste. The damage amplifier is increased to 50% for ultimate abilities. Eligible Abilities: Ahri's Fox-Fire and Spirit Rush, Amumu's Tantrum, Ambessa's Lacerate, Darius' Decimate, Draven's Spinning Axe, Stand Aside, and Whirling Death, Garen's Judgment, Hecarim's Rampage, Jax's Counter Strike, Katarina's Voracity and Death Lotus, Kayn's Reaping Slash, Lillia's Blooming Blows, Naafiri's Eviscerate, Nocturne's Umbra Blades, Rammus' Powerball, Renekton's Cull the Meek and Slice and Dice, Rek'Sai's Queen's Wrath, Riven's Broken Wings, Samira's Blade Whirl and Inferno Trigger, Sylas' Petricite Burst, Wukong's Cyclone, Tryndamere's Spinning Slash, Xin Zhao's Crescent Guard, Zed's Shadow Slash PENDING FOR TEST:: Akshan's Avengerang and Heroic Swing, Lillia's Watch Out! Eep! and Swirlseed, Poppy's Keeper's Verdict, etc.",
       "wikiRarity": "silver",
       "description_zh_TW": "旋轉技能增加@SpinHaste@技能加速，並額外造成@SpinDamageAmp@傷害，大絕額外造成@SpinDamageAmp_Ult@傷害。",
       "description_zh_CN": "你的旋转类技能获得@SpinHaste@技能急速并且造成@SpinDamageAmp@额外伤害，对于终极技能，该额外伤害提升至@SpinDamageAmp_Ult@。",
@@ -13244,30 +13244,6 @@
       }
     },
     {
-      "slug": "rabble-rousing",
-      "name": "Rabble Rousing",
-      "rarity": "gold",
-      "icon": "https://arammayhem.com/augments/Rabble_Rousing_mayhem_augment.webp",
-      "name_zh_CN": "古式佳酿",
-      "name_zh_TW": "煽動群眾",
-      "name_ja": "扇動者",
-      "name_ko": "선동",
-      "wikiDescription": "Casting an ability heals you for 5 – 60 (based on level) (+ 1% maximum health) . Toggled abilities will not trigger this augment as they do not count as ability activations for the purposes of on-cast effects.",
-      "kit_tags": [
-        "ability",
-        "heal_shield"
-      ],
-      "flags": {
-        "system_breaker": false,
-        "lifecycle": "active"
-      },
-      "type": "standalone",
-      "augmentId": "ARAM_RabbleRousing",
-      "availability": {
-        "status": "confirmed_live"
-      }
-    },
-    {
       "augmentId": "RedEnvelopes",
       "slug": "red-envelopes",
       "name": "Red Envelopes",
@@ -14935,16 +14911,16 @@
       ],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "removed"
+        "lifecycle": "active"
       },
       "type": "standalone",
       "availability": {
-        "status": "removed"
+        "status": "confirmed_live"
       },
-      "name_zh_TW": "升級：破曉綻放之劍",
-      "name_zh_CN": "升级：破晓绽放之剑",
+      "name_zh_TW": "升級破曉綻放之劍",
+      "name_zh_CN": "升级：花晓之剑",
       "name_ja": "花咲く夜明けの剣 アップグレード",
-      "name_ko": "Upgrade Sword of Blossoming Dawn",
+      "name_ko": "꽃피는 새벽의 검 업그레이드",
       "name_es": "Mejora: Espada del Amanecer Floreciente",
       "name_pt_BR": "Aprimorar Espada da Alvorada Florescente",
       "name_de": "Aufwertung von „Schwert des aufblühenden Morgens“",
