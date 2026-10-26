@@ -9,6 +9,7 @@ import { Delta } from "@/components/ui/broadcast";
 import { useChampionPlanMeter } from "@/lib/champion-plans/useMeter";
 import { SIGN_IN_BONUS } from "@/lib/champion-plans/meter";
 import { comparePlanRows, type ChampionPlan, type PlanRow } from "@/lib/champion-plans/build";
+import { compactCount } from "@/lib/stats/compact-count";
 
 const RARITY_EDGE: Record<string, { bg: string; fg: string; edge: string }> = {
   prismatic: { bg: "rgba(200,150,255,0.15)", fg: "#c896ff", edge: "rgba(200,150,255,0.4)" },
@@ -16,7 +17,7 @@ const RARITY_EDGE: Record<string, { bg: string; fg: string; edge: string }> = {
   silver: { bg: "rgba(148,163,184,0.15)", fg: "#94a3b8", edge: "rgba(148,163,184,0.4)" },
 };
 const KIT = new Set(["attack", "ability", "cc", "crit", "dot", "haste", "heal_shield", "movement", "on_hit", "tank", "mana"]);
-const k = (n: number) => (n >= 1000 ? `${(n / 1000).toFixed(n >= 10000 ? 0 : 1)}k` : String(n));
+const k = compactCount;
 
 /**
  * A champion's plan. WR/PR stay public for every offered augment: the

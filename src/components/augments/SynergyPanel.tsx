@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { EntityFrame, frameGrade } from "@/components/entities/EntityFrame";
 import type { SynergyResponse } from "@/lib/api/synergy";
+import { compactCount } from "@/lib/stats/compact-count";
 
 const COLS = "grid grid-cols-[minmax(0,1fr)_60px_58px_52px] gap-x-2.5";
 
@@ -17,7 +18,7 @@ function Lock() {
   );
 }
 
-const k = (n: number) => (n >= 1000 ? `${(n / 1000).toFixed(n >= 10000 ? 0 : 1)}k` : String(n));
+const k = compactCount;
 
 /**
  * Synergy (members): the champions that win significantly more with this

@@ -6,6 +6,7 @@ import { EntityFrame } from "@/components/entities/EntityFrame";
 import { AugmentIcon } from "@/components/augments/AugmentIcon";
 import { Delta } from "@/components/ui/broadcast";
 import type { ChampionLoadout as Loadout, LoadoutRow, SpellInfo } from "@/lib/champions/champion-loadout";
+import { compactCount } from "@/lib/stats/compact-count";
 
 export type LoadoutAbility = { name: string; icon: string | null };
 export type LoadoutAugment = { slug: string; name: string; icon: string | null; rarity: string };
@@ -16,7 +17,7 @@ const pct = (v: number) => (
     <span className="text-[0.6em] text-[var(--color-text-muted)]">%</span>
   </>
 );
-const k = (n: number) => (n >= 1000 ? `${(n / 1000).toFixed(n >= 10000 ? 0 : 1)}k` : String(n));
+const k = compactCount;
 const SUB = "font-display text-[11px] font-bold uppercase leading-none tracking-[.1em] text-[var(--color-text-muted)]";
 
 /**
