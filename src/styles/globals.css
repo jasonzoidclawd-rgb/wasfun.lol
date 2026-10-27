@@ -113,6 +113,11 @@ body {
 
 /* Underlined tab strip (role filters, rarity tabs, champion page tabs). */
 .bc-tabs { display: flex; flex-wrap: wrap; column-gap: 24px; border-bottom: 1px solid var(--color-border-default); }
+/* one scrolling line on narrow screens (a wrapped tab strip orphans its last tab); the bar's own rule moves to the filter row from md up */
+.bc-tabs-scroll { column-gap: 20px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; border-bottom: 0; box-shadow: inset 0 -1px 0 var(--color-border-default); }
+.bc-tabs-scroll::-webkit-scrollbar { display: none; }
+.bc-tabs-scroll .bc-tab { flex: none; }
+@media (min-width: 768px) { .bc-tabs-scroll { column-gap: 24px; box-shadow: none; overflow-x: visible; } }
 .bc-tab { height: 44px; padding: 0; border: 0; background: transparent; cursor: pointer; box-shadow: inset 0 -3px 0 transparent;
   font: 700 15px/1 var(--font-display); letter-spacing: .08em; text-transform: uppercase; color: var(--color-text-muted); }
 .bc-tab:hover { color: var(--color-text-primary); }
