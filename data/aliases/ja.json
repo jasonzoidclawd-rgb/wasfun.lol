@@ -1,6 +1,317 @@
 {
-  "$comment": "Curated aliases for this language: other names players search a champion, augment or item by. Every row needs kind (abbrev, nickname, hero-name, cross-region, english) and source: a URL where the alias is seen in use, tencent:…, riot:…, owner:YYYY-MM-DD, or draft (search only, never shown). scripts/build_entity_aliases.py merges these with names derived from Riot and Tencent data into public/data/aliases/.",
-  "champions": {},
+  "$comment": "Curated aliases for this language: other names players search a champion, augment or item by. Every row needs kind (abbrev, nickname, hero-name, cross-region, english) and source: a URL where the alias is seen in use, tencent:…, riot:…, owner:YYYY-MM-DD, or draft (search only, never shown). \"show\": false keeps a sourced row search-only (a misspelling, a name several champions share, a nickname not fit for the page). Items may be keyed by id or by English name (every item id with that name). English short forms in en.json also reach the other languages. scripts/build_entity_aliases.py merges these with names derived from Riot and Tencent data into public/data/aliases/.",
+  "champions": {
+    "corki": [
+      {
+        "alias": "コルキ",
+        "kind": "nickname",
+        "source": "https://lolsyoshinsya.hatenablog.com/entry/championryaku",
+        "show": false
+      }
+    ],
+    "gangplank": [
+      {
+        "alias": "GP",
+        "kind": "abbrev",
+        "source": "https://lolsyoshinsya.hatenablog.com/entry/championryaku"
+      }
+    ],
+    "graves": [
+      {
+        "alias": "グブ",
+        "kind": "abbrev",
+        "source": "https://lolsyoshinsya.hatenablog.com/entry/championryaku"
+      }
+    ],
+    "jarvaniv": [
+      {
+        "alias": "J4",
+        "kind": "abbrev",
+        "source": "https://lolsyoshinsya.hatenablog.com/entry/championryaku"
+      }
+    ],
+    "leblanc": [
+      {
+        "alias": "LB",
+        "kind": "abbrev",
+        "source": "https://lolsyoshinsya.hatenablog.com/entry/championryaku"
+      }
+    ],
+    "missfortune": [
+      {
+        "alias": "MF",
+        "kind": "abbrev",
+        "source": "https://lolsyoshinsya.hatenablog.com/entry/championryaku"
+      }
+    ],
+    "twistedfate": [
+      {
+        "alias": "TF",
+        "kind": "abbrev",
+        "source": "https://lolsyoshinsya.hatenablog.com/entry/championryaku"
+      }
+    ],
+    "vladimir": [
+      {
+        "alias": "ブラジ",
+        "kind": "abbrev",
+        "source": "https://lolsyoshinsya.hatenablog.com/entry/championryaku"
+      }
+    ],
+    "warwick": [
+      {
+        "alias": "WW",
+        "kind": "abbrev",
+        "source": "https://lolsyoshinsya.hatenablog.com/entry/championryaku"
+      }
+    ]
+  },
   "augments": {},
-  "items": {}
+  "items": {
+    "Black Cleaver": [
+      {
+        "alias": "黒斧",
+        "kind": "nickname",
+        "source": "https://lolsyoshinsya.hatenablog.com/entry/itemacronym"
+      },
+      {
+        "alias": "ブラクリ",
+        "kind": "abbrev",
+        "source": "https://lolsyoshinsya.hatenablog.com/entry/itemacronym"
+      },
+      {
+        "alias": "BC",
+        "kind": "abbrev",
+        "source": "https://lolsyoshinsya.hatenablog.com/entry/itemacronym"
+      }
+    ],
+    "Blade of The Ruined King": [
+      {
+        "alias": "王剣",
+        "kind": "nickname",
+        "source": "https://lolsyoshinsya.hatenablog.com/entry/itemacronym"
+      }
+    ],
+    "Boots of Mobility": [
+      {
+        "alias": "5靴",
+        "kind": "nickname",
+        "source": "https://lolsyoshinsya.hatenablog.com/entry/itemacronym"
+      }
+    ],
+    "Boots of Swiftness": [
+      {
+        "alias": "羽靴",
+        "kind": "nickname",
+        "source": "https://lolsyoshinsya.hatenablog.com/entry/itemacronym"
+      }
+    ],
+    "Control Ward": [
+      {
+        "alias": "ピンクワード",
+        "kind": "nickname",
+        "source": "https://lolsyoshinsya.hatenablog.com/entry/itemacronym"
+      }
+    ],
+    "Crown of the Shattered Queen": [
+      {
+        "alias": "王冠",
+        "kind": "nickname",
+        "source": "https://lolsyoshinsya.hatenablog.com/entry/itemacronym"
+      }
+    ],
+    "Doran's Blade": [
+      {
+        "alias": "ドラ剣",
+        "kind": "abbrev",
+        "source": "https://lolsyoshinsya.hatenablog.com/entry/itemacronym"
+      }
+    ],
+    "Doran's Ring": [
+      {
+        "alias": "ドラリン",
+        "kind": "abbrev",
+        "source": "https://lolsyoshinsya.hatenablog.com/entry/itemacronym"
+      }
+    ],
+    "Doran's Shield": [
+      {
+        "alias": "ドラシ",
+        "kind": "abbrev",
+        "source": "https://lolsyoshinsya.hatenablog.com/entry/itemacronym"
+      }
+    ],
+    "Essence Reaver": [
+      {
+        "alias": "青鎌",
+        "kind": "nickname",
+        "source": "https://lolsyoshinsya.hatenablog.com/entry/itemacronym"
+      },
+      {
+        "alias": "ER",
+        "kind": "abbrev",
+        "source": "https://lolsyoshinsya.hatenablog.com/entry/itemacronym"
+      }
+    ],
+    "Guardian Angel": [
+      {
+        "alias": "GA",
+        "kind": "abbrev",
+        "source": "https://lolsyoshinsya.hatenablog.com/entry/itemacronym"
+      }
+    ],
+    "Hextech Rocketbelt": [
+      {
+        "alias": "HR",
+        "kind": "abbrev",
+        "source": "https://lolsyoshinsya.hatenablog.com/entry/itemacronym"
+      }
+    ],
+    "Iceborn Gauntlet": [
+      {
+        "alias": "ガントレ",
+        "kind": "abbrev",
+        "source": "https://lolsyoshinsya.hatenablog.com/entry/itemacronym"
+      },
+      {
+        "alias": "IG",
+        "kind": "abbrev",
+        "source": "https://lolsyoshinsya.hatenablog.com/entry/itemacronym"
+      }
+    ],
+    "Immortal Shieldbow": [
+      {
+        "alias": "イモシ",
+        "kind": "abbrev",
+        "source": "https://lolsyoshinsya.hatenablog.com/entry/itemacronym"
+      }
+    ],
+    "Infinity Edge": [
+      {
+        "alias": "IE",
+        "kind": "abbrev",
+        "source": "https://lolsyoshinsya.hatenablog.com/entry/itemacronym"
+      }
+    ],
+    "Ionian Boots of Lucidity": [
+      {
+        "alias": "CD靴",
+        "kind": "nickname",
+        "source": "https://lolsyoshinsya.hatenablog.com/entry/itemacronym"
+      }
+    ],
+    "Last Whisper": [
+      {
+        "alias": "LW",
+        "kind": "abbrev",
+        "source": "https://lolsyoshinsya.hatenablog.com/entry/itemacronym"
+      },
+      {
+        "alias": "アマペネ",
+        "kind": "nickname",
+        "source": "https://lolsyoshinsya.hatenablog.com/entry/itemacronym",
+        "show": false
+      }
+    ],
+    "Liandry's Anguish": [
+      {
+        "alias": "苦悶",
+        "kind": "abbrev",
+        "source": "https://lolsyoshinsya.hatenablog.com/entry/itemacronym"
+      },
+      {
+        "alias": "仮面",
+        "kind": "nickname",
+        "source": "https://lolsyoshinsya.hatenablog.com/entry/itemacronym"
+      }
+    ],
+    "Liandry's Torment": [
+      {
+        "alias": "苦悶",
+        "kind": "abbrev",
+        "source": "https://lolsyoshinsya.hatenablog.com/entry/itemacronym"
+      },
+      {
+        "alias": "仮面",
+        "kind": "nickname",
+        "source": "https://lolsyoshinsya.hatenablog.com/entry/itemacronym"
+      }
+    ],
+    "Phantom Dancer": [
+      {
+        "alias": "PD",
+        "kind": "abbrev",
+        "source": "https://lolsyoshinsya.hatenablog.com/entry/itemacronym"
+      }
+    ],
+    "Plated Steelcaps": [
+      {
+        "alias": "忍足袋",
+        "kind": "nickname",
+        "source": "https://lolsyoshinsya.hatenablog.com/entry/itemacronym"
+      },
+      {
+        "alias": "足袋",
+        "kind": "nickname",
+        "source": "https://lolsyoshinsya.hatenablog.com/entry/itemacronym"
+      }
+    ],
+    "Quicksilver Sash": [
+      {
+        "alias": "サッシュ",
+        "kind": "abbrev",
+        "source": "https://lolsyoshinsya.hatenablog.com/entry/itemacronym"
+      },
+      {
+        "alias": "QSS",
+        "kind": "abbrev",
+        "source": "https://lolsyoshinsya.hatenablog.com/entry/itemacronym"
+      }
+    ],
+    "Rabadon's Deathcap": [
+      {
+        "alias": "帽子",
+        "kind": "nickname",
+        "source": "https://lolsyoshinsya.hatenablog.com/entry/itemacronym"
+      }
+    ],
+    "Rapid Firecannon": [
+      {
+        "alias": "ラピファ",
+        "kind": "abbrev",
+        "source": "https://lolsyoshinsya.hatenablog.com/entry/itemacronym"
+      },
+      {
+        "alias": "RFC",
+        "kind": "abbrev",
+        "source": "https://lolsyoshinsya.hatenablog.com/entry/itemacronym"
+      }
+    ],
+    "Rylai's Crystal Scepter": [
+      {
+        "alias": "クリセプ",
+        "kind": "abbrev",
+        "source": "https://lolsyoshinsya.hatenablog.com/entry/itemacronym"
+      }
+    ],
+    "Stormrazor": [
+      {
+        "alias": "SR",
+        "kind": "abbrev",
+        "source": "https://lolsyoshinsya.hatenablog.com/entry/itemacronym"
+      }
+    ],
+    "Trinity Force": [
+      {
+        "alias": "トリフォ",
+        "kind": "abbrev",
+        "source": "https://lolsyoshinsya.hatenablog.com/entry/itemacronym"
+      },
+      {
+        "alias": "TF",
+        "kind": "abbrev",
+        "source": "https://lolsyoshinsya.hatenablog.com/entry/itemacronym"
+      }
+    ]
+  }
 }

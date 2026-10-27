@@ -96,6 +96,20 @@ class CuratedAliasTest(unittest.TestCase):
         self.assertEqual(names(build_with("ko"), shown_only=True), ["Yasuo"])  # Korean client names differ
         self.assertIn("Yas", names(build_with("ko")))  # still answers a search
 
+    def test_a_sourced_row_can_stay_search_only(self):
+        curated = {"champions": {"yasuo": [{"alias": "Yasou", "kind": "abbrev", "source": "https://example.org/x", "show": False}]}}
+        self.assertEqual(names(build("en", curated)), ["Yasou"])
+        self.assertEqual(names(build("en", curated), shown_only=True), [])
+        self.assertEqual(len(aliases.validate_curated("en", {"champions": {"yasuo": [
+            {"alias": "Yasou", "kind": "abbrev", "source": "draft", "show": "no"}]}})), 1)
+
+    def test_an_item_keyed_by_english_name_covers_every_id_with_it(self):
+        items = {"items": [{"id": 3157, "name": "Zhonya's Hourglass"}, {"id": 223157, "name": "Zhonya's Hourglass"}],
+                 "mayhemExclusive": []}
+        curated = {"items": {"Zhonya's Hourglass": [{"alias": "Zhonya", "kind": "abbrev", "source": "https://example.org/z"}]}}
+        out = aliases.build_locale("en", rows(items=items), curated, {}, S2T, T2S)
+        self.assertEqual(sorted(out["items"]), ["223157", "3157"])
+
     def test_fold_matches_site_search(self):
         self.assertEqual(aliases.fold("Señor Kai'Sa"), "senorkaisa")
         self.assertEqual(aliases.fold("ヤスオ"), aliases.fold("やすお"))

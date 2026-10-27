@@ -153,9 +153,26 @@ def validate_curated(code: str, curated: dict) -> list[str]:
                     problems.append(f"{where}: alias {alias!r} is longer than {MAX_ALIAS_LENGTH}")
                 if row.get("kind") not in ALIAS_KINDS:
                     problems.append(f"{where}: {alias!r} has kind {row.get('kind')!r}")
+                if "show" in row and not isinstance(row["show"], bool):
+                    problems.append(f"{where}: {alias!r} has a non-boolean show")
                 if not SOURCE_RE.match(str(row.get("source") or "")):
                     problems.append(f"{where}: {alias!r} needs a source (URL, tencent:, riot:, owner:<date> or draft)")
     return problems
+
+
+def shows(row: dict) -> bool:
+    """A sourced row shows unless it says `"show": false` (a misspelling, a
+    name for several champions, a nickname too rude for the page)."""
+    return row.get("source") != "draft" and row.get("show", True) is not False
+
+
+def curated_rows(curated_kind: dict, key: str, record: dict, kind: str) -> list[dict]:
+    """Rows for one entity. An item may also be keyed by its English name,
+    which covers every item id sharing it (the Mayhem and Arena variants)."""
+    rows = list(curated_kind.get(key, []))
+    if kind == "items" and record["name"] != key:
+        rows += curated_kind.get(record["name"], [])
+    return rows
 
 
 def build_locale(code: str, rows: dict[str, dict[str, dict]], curated: dict,
@@ -167,7 +184,8 @@ def build_locale(code: str, rows: dict[str, dict[str, dict]], curated: dict,
         by_key: dict[str, list[dict]] = {}
         curated_kind = curated.get(kind) or {}
         english_kind = (english or {}).get(kind) or {} if code != "en" else {}
-        english_shows = code in SHARES_ENGLISH_SHORT_FORMS
+        # Item names are translated in every client, so only champion short forms carry over.
+        english_shows = code in SHARES_ENGLISH_SHORT_FORMS and kind == "champions"
         for key, record in rows[kind].items():
             official = record.get(field) or record["name"]
             seen = {fold(official)}
@@ -175,9 +193,9 @@ def build_locale(code: str, rows: dict[str, dict[str, dict]], curated: dict,
             by_fold: dict[str, dict] = {}
             hero = tencent.get(str(record.get("id"))) if kind == "champions" else None
             candidates = [
-                *({**row, "show": row.get("source") != "draft"} for row in curated_kind.get(key, [])),
-                *({**row, "show": english_shows and row.get("source") != "draft"}
-                  for row in english_kind.get(key, []) if row.get("kind") in ("abbrev", "nickname")),
+                *({**row, "show": shows(row)} for row in curated_rows(curated_kind, key, record, kind)),
+                *({**row, "show": english_shows and shows(row)}
+                  for row in curated_rows(english_kind, key, record, kind) if row.get("kind") in ("abbrev", "nickname")),
                 *({"show": True, **row} for row in _derived(code, kind, record, hero, s2t, t2s)),
             ]
             for row in candidates:
@@ -218,9 +236,10 @@ def build_all(public_dir: Path = PUBLIC_DIR, curated_dir: Path = CURATED_DIR,
         code = row["code"]
         curated = load_json(curated_dir / f"{code}.json") or {}
         problems += validate_curated(code, curated)
+        item_names = {r["name"] for r in rows["items"].values()}
         for kind in ENTITY_KINDS:
             for key in (curated.get(kind) or {}):
-                if key not in rows[kind]:
+                if key not in rows[kind] and not (kind == "items" and key in item_names):
                     problems.append(f"{code} {kind}.{key}: no such {kind[:-1]} in the public catalog")
         result[code] = build_locale(code, rows, curated, tencent, s2t, t2s, english)
     if problems:

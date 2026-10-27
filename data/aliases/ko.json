@@ -1,6 +1,385 @@
 {
-  "$comment": "Curated aliases for this language: other names players search a champion, augment or item by. Every row needs kind (abbrev, nickname, hero-name, cross-region, english) and source: a URL where the alias is seen in use, tencent:…, riot:…, owner:YYYY-MM-DD, or draft (search only, never shown). scripts/build_entity_aliases.py merges these with names derived from Riot and Tencent data into public/data/aliases/.",
-  "champions": {},
+  "$comment": "Curated aliases for this language: other names players search a champion, augment or item by. Every row needs kind (abbrev, nickname, hero-name, cross-region, english) and source: a URL where the alias is seen in use, tencent:…, riot:…, owner:YYYY-MM-DD, or draft (search only, never shown). \"show\": false keeps a sourced row search-only (a misspelling, a name several champions share, a nickname not fit for the page). Items may be keyed by id or by English name (every item id with that name). English short forms in en.json also reach the other languages. scripts/build_entity_aliases.py merges these with names derived from Riot and Tencent data into public/data/aliases/.",
+  "champions": {
+    "anivia": [
+      {
+        "alias": "얼닭",
+        "kind": "nickname",
+        "source": "https://www.inven.co.kr/board/lol/3369/1018368"
+      }
+    ],
+    "blitzcrank": [
+      {
+        "alias": "블츠",
+        "kind": "abbrev",
+        "source": "https://www.inven.co.kr/board/lol/3369/1018368"
+      },
+      {
+        "alias": "블크",
+        "kind": "abbrev",
+        "source": "https://www.inven.co.kr/board/lol/3369/1018368"
+      }
+    ],
+    "cassiopeia": [
+      {
+        "alias": "카시",
+        "kind": "abbrev",
+        "source": "https://www.inven.co.kr/board/lol/3369/1018368"
+      }
+    ],
+    "graves": [
+      {
+        "alias": "그브",
+        "kind": "abbrev",
+        "source": "https://www.inven.co.kr/board/lol/3369/1018368"
+      },
+      {
+        "alias": "무덤",
+        "kind": "nickname",
+        "source": "https://www.inven.co.kr/board/lol/3369/1018368",
+        "show": false
+      }
+    ],
+    "kogmaw": [
+      {
+        "alias": "고구마",
+        "kind": "nickname",
+        "source": "https://www.inven.co.kr/board/lol/3369/1018368"
+      }
+    ],
+    "malphite": [
+      {
+        "alias": "말핏",
+        "kind": "abbrev",
+        "source": "https://www.inven.co.kr/board/lol/3369/1018368"
+      }
+    ],
+    "masteryi": [
+      {
+        "alias": "마이",
+        "kind": "abbrev",
+        "source": "https://www.inven.co.kr/board/lol/3369/1018368"
+      }
+    ],
+    "missfortune": [
+      {
+        "alias": "미포",
+        "kind": "abbrev",
+        "source": "https://www.inven.co.kr/board/lol/3369/1018368"
+      }
+    ],
+    "pantheon": [
+      {
+        "alias": "빵테",
+        "kind": "nickname",
+        "source": "https://www.inven.co.kr/board/lol/3369/1018368"
+      }
+    ],
+    "rammus": [
+      {
+        "alias": "람머르기니",
+        "kind": "nickname",
+        "source": "https://www.inven.co.kr/board/lol/3369/1018368"
+      }
+    ],
+    "singed": [
+      {
+        "alias": "싱드",
+        "kind": "nickname",
+        "source": "https://www.inven.co.kr/board/lol/3369/1018368",
+        "show": false
+      }
+    ],
+    "sion": [
+      {
+        "alias": "시온",
+        "kind": "nickname",
+        "source": "https://www.inven.co.kr/board/lol/3369/1018368",
+        "show": false
+      }
+    ],
+    "swain": [
+      {
+        "alias": "장웨인",
+        "kind": "nickname",
+        "source": "https://www.inven.co.kr/board/lol/3369/1018368"
+      }
+    ],
+    "tristana": [
+      {
+        "alias": "트리",
+        "kind": "abbrev",
+        "source": "https://www.inven.co.kr/board/lol/3369/1018368"
+      }
+    ],
+    "tryndamere": [
+      {
+        "alias": "트린",
+        "kind": "abbrev",
+        "source": "https://www.inven.co.kr/board/lol/3369/1018368"
+      },
+      {
+        "alias": "트란",
+        "kind": "abbrev",
+        "source": "https://www.inven.co.kr/board/lol/3369/1018368",
+        "show": false
+      }
+    ],
+    "twistedfate": [
+      {
+        "alias": "트페",
+        "kind": "abbrev",
+        "source": "https://www.inven.co.kr/board/lol/3369/1018368"
+      }
+    ],
+    "vayne": [
+      {
+        "alias": "베할못",
+        "kind": "nickname",
+        "source": "https://www.inven.co.kr/board/lol/3369/1018368",
+        "show": false
+      }
+    ],
+    "vladimir": [
+      {
+        "alias": "모기",
+        "kind": "nickname",
+        "source": "https://www.inven.co.kr/board/lol/3369/1018368"
+      }
+    ],
+    "volibear": [
+      {
+        "alias": "볼베",
+        "kind": "abbrev",
+        "source": "https://www.inven.co.kr/board/lol/3369/1018368"
+      }
+    ]
+  },
   "augments": {},
-  "items": {}
+  "items": {
+    "Archangel's Staff": [
+      {
+        "alias": "아크엔젤",
+        "kind": "abbrev",
+        "source": "https://www.inven.co.kr/board/lol/3369/1018368"
+      }
+    ],
+    "Banshee's Veil": [
+      {
+        "alias": "밴쉬",
+        "kind": "abbrev",
+        "source": "https://www.inven.co.kr/board/lol/3369/1018368"
+      }
+    ],
+    "Berserker's Greaves": [
+      {
+        "alias": "버서커",
+        "kind": "abbrev",
+        "source": "https://www.inven.co.kr/board/lol/3369/1018368"
+      }
+    ],
+    "Black Cleaver": [
+      {
+        "alias": "블클",
+        "kind": "abbrev",
+        "source": "https://www.inven.co.kr/board/lol/3369/1018368"
+      }
+    ],
+    "Bloodthirster": [
+      {
+        "alias": "블써",
+        "kind": "abbrev",
+        "source": "https://www.inven.co.kr/board/lol/3369/1018368"
+      }
+    ],
+    "Boots of Mobility": [
+      {
+        "alias": "모빌",
+        "kind": "abbrev",
+        "source": "https://www.inven.co.kr/board/lol/3369/1018368"
+      }
+    ],
+    "Chain Vest": [
+      {
+        "alias": "700갑",
+        "kind": "nickname",
+        "source": "https://www.inven.co.kr/board/lol/3369/1018368",
+        "show": false
+      }
+    ],
+    "Cloth Armor": [
+      {
+        "alias": "난닝구",
+        "kind": "nickname",
+        "source": "https://www.inven.co.kr/board/lol/3369/1018368",
+        "show": false
+      }
+    ],
+    "Frozen Mallet": [
+      {
+        "alias": "얼망",
+        "kind": "abbrev",
+        "source": "https://www.inven.co.kr/board/lol/3369/1018368"
+      },
+      {
+        "alias": "말렛",
+        "kind": "abbrev",
+        "source": "https://www.inven.co.kr/board/lol/3369/1018368"
+      }
+    ],
+    "Giant's Belt": [
+      {
+        "alias": "자벨",
+        "kind": "abbrev",
+        "source": "https://www.inven.co.kr/board/lol/3369/1018368"
+      }
+    ],
+    "Guardian Angel": [
+      {
+        "alias": "가엔",
+        "kind": "abbrev",
+        "source": "https://www.inven.co.kr/board/lol/3369/1018368"
+      }
+    ],
+    "Hextech Gunblade": [
+      {
+        "alias": "건블",
+        "kind": "abbrev",
+        "source": "https://www.inven.co.kr/board/lol/3369/1018368"
+      }
+    ],
+    "Infinity Edge": [
+      {
+        "alias": "인피",
+        "kind": "abbrev",
+        "source": "https://www.inven.co.kr/board/lol/3369/1018368"
+      }
+    ],
+    "Last Whisper": [
+      {
+        "alias": "라위",
+        "kind": "abbrev",
+        "source": "https://www.inven.co.kr/board/lol/3369/1018368"
+      }
+    ],
+    "Mejai's Soulstealer": [
+      {
+        "alias": "메자이",
+        "kind": "abbrev",
+        "source": "https://www.inven.co.kr/board/lol/3369/1018368"
+      }
+    ],
+    "Mercury's Treads": [
+      {
+        "alias": "머큐리",
+        "kind": "abbrev",
+        "source": "https://www.inven.co.kr/board/lol/3369/1018368"
+      }
+    ],
+    "Negatron Cloak": [
+      {
+        "alias": "조개",
+        "kind": "nickname",
+        "source": "https://www.inven.co.kr/board/lol/3369/1018368",
+        "show": false
+      }
+    ],
+    "Quicksilver Sash": [
+      {
+        "alias": "퀵실버",
+        "kind": "abbrev",
+        "source": "https://www.inven.co.kr/board/lol/3369/1018368"
+      }
+    ],
+    "Rabadon's Deathcap": [
+      {
+        "alias": "데캡",
+        "kind": "abbrev",
+        "source": "https://www.inven.co.kr/board/lol/3369/1018368"
+      }
+    ],
+    "Rod of Ages": [
+      {
+        "alias": "로아",
+        "kind": "abbrev",
+        "source": "https://www.inven.co.kr/board/lol/3369/1018368"
+      }
+    ],
+    "Sheen": [
+      {
+        "alias": "쉰",
+        "kind": "abbrev",
+        "source": "https://www.inven.co.kr/board/lol/3369/1018368"
+      }
+    ],
+    "Spirit Visage": [
+      {
+        "alias": "비사지",
+        "kind": "abbrev",
+        "source": "https://www.inven.co.kr/board/lol/3369/1018368"
+      }
+    ],
+    "Sunfire Aegis": [
+      {
+        "alias": "썬파",
+        "kind": "abbrev",
+        "source": "https://www.inven.co.kr/board/lol/3369/1018368",
+        "show": false
+      },
+      {
+        "alias": "선파",
+        "kind": "abbrev",
+        "source": "https://www.inven.co.kr/board/lol/3369/1018368",
+        "show": false
+      }
+    ],
+    "Tear of the Goddess": [
+      {
+        "alias": "여눈",
+        "kind": "abbrev",
+        "source": "https://www.inven.co.kr/board/lol/3369/1018368"
+      }
+    ],
+    "Thornmail": [
+      {
+        "alias": "쏜메일",
+        "kind": "abbrev",
+        "source": "https://www.inven.co.kr/board/lol/3369/1018368"
+      },
+      {
+        "alias": "쏜멜",
+        "kind": "abbrev",
+        "source": "https://www.inven.co.kr/board/lol/3369/1018368"
+      }
+    ],
+    "Trinity Force": [
+      {
+        "alias": "트포",
+        "kind": "abbrev",
+        "source": "https://www.inven.co.kr/board/lol/3369/1018368"
+      }
+    ],
+    "Void Staff": [
+      {
+        "alias": "보이드",
+        "kind": "abbrev",
+        "source": "https://www.inven.co.kr/board/lol/3369/1018368"
+      }
+    ],
+    "Zeal": [
+      {
+        "alias": "질",
+        "kind": "abbrev",
+        "source": "https://www.inven.co.kr/board/lol/3369/1018368",
+        "show": false
+      }
+    ],
+    "Zhonya's Hourglass": [
+      {
+        "alias": "존야",
+        "kind": "abbrev",
+        "source": "https://www.inven.co.kr/board/lol/3369/1018368"
+      }
+    ]
+  }
 }
