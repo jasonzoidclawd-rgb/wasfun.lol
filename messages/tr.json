@@ -1217,7 +1217,7 @@
     "lastUpdated": "Son güncelleme: {date}",
     "intro": "Bu politika, wasfun.lol'un neleri, neden topladığını ve sahip olduğun seçenekleri açıklar. Mümkün olduğunca az veri toplarız.",
     "s1Title": "Neleri topluyoruz",
-    "s1Body": "Giriş yaparsan hesap e-posta adresini (Google ile giriş üzerinden) ve kayıtlı karar geçmişini saklarız. Hizmet'i geliştirmek için temel, toplu kullanım analizleri toplarız.",
+    "s1Body": "Giriş yaparsan hesap e-posta adresini (Google ile giriş üzerinden) ve kayıtlı karar geçmişini saklarız. Ziyaretçilerin siteyi nasıl kullandığını görmek için Microsoft Clarity kullanırız: kullanım istatistikleri, ısı haritaları ve yazılan metnin gizlendiği oturum kayıtları. Clarity çerez kullanır; AEA, Birleşik Krallık ve İsviçre'de ise onayın olmadan çerez kullanmaz.",
     "s2Title": "İsteğe bağlı masaüstü toplayıcı",
     "s2Body": "İsteğe bağlı masaüstü toplayıcıyı yüklersen, yalnızca kimliksizleştirilmiş maç verilerini yükler; Riot ID'ni, adını veya sohbetini asla yüklemez.",
     "s3Title": "Reklamlar",
@@ -1227,7 +1227,7 @@
     "s5Title": "Veri saklama",
     "s5Body": "Toplayıcıdan gelen ham yüklemeler 30 gün sonra silinir; uzun vadede yalnızca kimliksizleştirilmiş toplu veriler saklanır. Hesap verilerinin silinmesini istediğin zaman talep edebilirsin.",
     "s6Title": "Kimlerle paylaşıyoruz",
-    "s6Body": "Hizmet sağlayıcı olarak Google'ı (giriş ve reklamlar), Supabase'i (kimlik doğrulama ve depolama) ve Stripe'ı (abone olan üyeler için ödemeler) kullanırız. Kart bilgileri Stripe'a gider ve asla sunucularımıza ulaşmaz; yalnızca Stripe müşteri ve abonelik kimliklerini ve bunların durumunu saklarız. Kişisel verilerini satmayız.",
+    "s6Body": "Hizmet sağlayıcı olarak Google'ı (giriş ve reklamlar), Microsoft'u (Clarity ile kullanım analizi), Supabase'i (kimlik doğrulama ve depolama) ve Stripe'ı (abone olan üyeler için ödemeler) kullanırız. Kart bilgileri Stripe'a gider ve asla sunucularımıza ulaşmaz; yalnızca Stripe müşteri ve abonelik kimliklerini ve bunların durumunu saklarız. Kişisel verilerini satmayız.",
     "s7Title": "Seçeneklerin",
     "s7Body": "Reklam tercihlerinizi Google'ın izin mesajında (AEA, Birleşik Krallık ve İsviçre) veya Google Reklam Merkezim'de (myadcenter.google.com) değiştirebilir ya da verilerinize erişmek veya silmek için bize ulaşabilirsiniz.",
     "s8Title": "İletişim",
@@ -1610,6 +1610,8 @@
     "openedToday": "Bugün açıldı",
     "filterChamps": "Şampiyonları filtrele",
     "offered": "{count} sunuldu",
+    "unseenOwn": "{count} tane daha · {source} verisinde {champion} yok",
+    "unseenGlobal": "{count} tane daha · henüz istatistik yok",
     "poolUnavailable": "Bu şampiyon için eklenti mevcudiyeti verisi şu anda kullanılamıyor."
   },
   "memberPage": {

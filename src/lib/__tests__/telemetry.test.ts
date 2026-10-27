@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import { gzipSync } from "node:zlib";
 import { describe, expect, test } from "vitest";
 import { parseBatch } from "../telemetry/validate";
 import {
@@ -236,6 +237,56 @@ describe("telemetry upload handler", () => {
 
     const response = await handleTelemetryUpload(request, deps());
     expect(response.status).toBe(200);
+  });
+
+  // The overlay's upload queue (overlay/src-tauri/src/upload_queue.rs) sends
+  // a gzip body with Content-Encoding: gzip and a {schemaVersion, matches}
+  // envelope; every such upload used to fail JSON.parse with a 400.
+  test("accepts the overlay's gzip envelope batch", async () => {
+    const envelope = JSON.stringify({ schemaVersion: 1, matches: [validMatch()] });
+    const request = new Request("http://test.local", {
+      method: "POST",
+      headers: {
+        authorization: "Bearer good-token",
+        "content-encoding": "gzip",
+        "x-mayhem-schema-version": "1",
+      },
+      body: gzipSync(envelope),
+    });
+    const response = await handleTelemetryUpload(request, deps());
+    expect(response.status).toBe(200);
+    expect((await response.json()).accepted).toBe(1);
+  });
+
+  test("caps the decompressed size of a gzip upload (413)", async () => {
+    const bomb = gzipSync(" ".repeat(5_000_001));
+    const request = new Request("http://test.local", {
+      method: "POST",
+      headers: { authorization: "Bearer good-token", "content-encoding": "gzip" },
+      body: bomb,
+    });
+    const response = await handleTelemetryUpload(request, deps());
+    expect(response.status).toBe(413);
+  });
+
+  test("rejects a corrupt gzip body (400)", async () => {
+    const request = new Request("http://test.local", {
+      method: "POST",
+      headers: { authorization: "Bearer good-token", "content-encoding": "gzip" },
+      body: "not gzip at all",
+    });
+    const response = await handleTelemetryUpload(request, deps());
+    expect(response.status).toBe(400);
+  });
+
+  test("rejects an envelope with an unknown schema version", async () => {
+    const request = new Request("http://test.local", {
+      method: "POST",
+      headers: { authorization: "Bearer good-token" },
+      body: JSON.stringify({ schemaVersion: 2, matches: [validMatch()] }),
+    });
+    const response = await handleTelemetryUpload(request, deps());
+    expect(response.status).toBe(400);
   });
 });
 

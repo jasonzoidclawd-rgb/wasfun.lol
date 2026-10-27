@@ -1149,7 +1149,7 @@
     "lastUpdated": "最後更新於 {date}",
     "intro": "本政策說明 wasfun.lol 蒐集哪些資料、原因，以及你擁有的選擇。我們盡可能減少蒐集。",
     "s1Title": "我們蒐集的資料",
-    "s1Body": "若你登入，我們會儲存你的帳號電子郵件（透過 Google 登入）與你儲存的決策紀錄。我們蒐集基本的彙整使用分析以改善服務。",
+    "s1Body": "若你登入，我們會儲存你的帳號電子郵件（透過 Google 登入）與你儲存的決策紀錄。我們使用 Microsoft Clarity 了解訪客如何使用本站，包括使用統計、熱點圖與工作階段錄影（輸入的文字會被遮蔽）。Clarity 會設定 Cookie；在歐洲經濟區、英國與瑞士，未經你同意不會設定。",
     "s2Title": "選用的桌面收集器",
     "s2Body": "若你安裝選用的桌面收集器，它僅上傳去識別化的對戰資料 — 絕不包含你的 Riot ID、名稱或聊天內容。",
     "s3Title": "廣告",
@@ -1159,7 +1159,7 @@
     "s5Title": "資料保留",
     "s5Body": "原始收集器上傳資料於 30 天後刪除；僅長期保留去識別化的彙整資料。你可隨時要求刪除帳號資料。",
     "s6Title": "資料分享對象",
-    "s6Body": "我們使用 Google（登入與廣告）、Supabase（驗證與儲存）與 Stripe（付款，僅限訂閱會員）作為服務供應商。卡片資料直接交由 Stripe，不會經過我們的伺服器；我們僅儲存 Stripe 客戶與訂閱編號及其狀態。我們不會販售你的個人資料。",
+    "s6Body": "我們使用 Google（登入與廣告）、Microsoft（Clarity 使用分析）、Supabase（驗證與儲存）與 Stripe（付款，僅限訂閱會員）作為服務供應商。卡片資料直接交由 Stripe，不會經過我們的伺服器；我們僅儲存 Stripe 客戶與訂閱編號及其狀態。我們不會販售你的個人資料。",
     "s7Title": "你的選擇",
     "s7Body": "可在 Google 的同意訊息（歐洲經濟區、英國與瑞士）或 Google「我的廣告中心」（myadcenter.google.com）變更廣告選擇，或聯絡我們以存取或刪除你的資料。",
     "s8Title": "聯絡方式",
@@ -1610,6 +1610,8 @@
     "openedToday": "今日已開啟",
     "filterChamps": "篩選英雄",
     "offered": "{count} 個可選",
+    "unseenOwn": "另外 {count} 個 · {source} 沒有 {champion} 的數據",
+    "unseenGlobal": "另外 {count} 個 · 尚無數據",
     "poolUnavailable": "目前無法取得此英雄的增幅裝置可用性資料。"
   },
   "memberPage": {

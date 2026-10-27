@@ -1217,7 +1217,7 @@
     "lastUpdated": "Cập nhật lần cuối {date}",
     "intro": "Chính sách này giải thích wasfun.lol thu thập những gì, vì sao, và các lựa chọn của bạn. Chúng tôi thu thập ít nhất có thể.",
     "s1Title": "Chúng tôi thu thập gì",
-    "s1Body": "Nếu bạn đăng nhập, chúng tôi lưu email tài khoản của bạn (qua đăng nhập Google) và lịch sử lựa chọn bạn đã lưu. Chúng tôi thu thập số liệu sử dụng cơ bản, dạng tổng hợp để cải thiện Dịch vụ.",
+    "s1Body": "Nếu bạn đăng nhập, chúng tôi lưu email tài khoản của bạn (qua đăng nhập Google) và lịch sử lựa chọn bạn đã lưu. Chúng tôi dùng Microsoft Clarity để hiểu cách khách truy cập sử dụng trang, qua số liệu sử dụng, bản đồ nhiệt và bản ghi phiên (văn bản bạn nhập được che). Clarity đặt cookie, trừ ở EEA, Vương quốc Anh và Thụy Sĩ, nơi nó không đặt cookie nếu bạn chưa đồng ý.",
     "s2Title": "Trình thu thập tùy chọn trên máy tính",
     "s2Body": "Nếu bạn cài trình thu thập tùy chọn trên máy tính, nó chỉ tải lên dữ liệu trận đấu đã ẩn danh — không bao giờ có Riot ID, tên hay nội dung trò chuyện của bạn.",
     "s3Title": "Quảng cáo",
@@ -1227,7 +1227,7 @@
     "s5Title": "Lưu giữ dữ liệu",
     "s5Body": "Dữ liệu thô do trình thu thập tải lên bị xóa sau 30 ngày; chỉ dữ liệu tổng hợp đã ẩn danh được lưu lâu dài. Bạn có thể yêu cầu xóa dữ liệu tài khoản bất cứ lúc nào.",
     "s6Title": "Chúng tôi chia sẻ với ai",
-    "s6Body": "Chúng tôi sử dụng Google (đăng nhập và quảng cáo), Supabase (xác thực và lưu trữ) và Stripe (thanh toán, cho thành viên đăng ký trả phí) làm nhà cung cấp dịch vụ. Thông tin thẻ được gửi đến Stripe và không bao giờ đến máy chủ của chúng tôi; chúng tôi chỉ lưu mã khách hàng và mã gói đăng ký Stripe cùng trạng thái của chúng. Chúng tôi không bán dữ liệu cá nhân của bạn.",
+    "s6Body": "Chúng tôi sử dụng Google (đăng nhập và quảng cáo), Microsoft (phân tích sử dụng bằng Clarity), Supabase (xác thực và lưu trữ) và Stripe (thanh toán, cho thành viên đăng ký trả phí) làm nhà cung cấp dịch vụ. Thông tin thẻ được gửi đến Stripe và không bao giờ đến máy chủ của chúng tôi; chúng tôi chỉ lưu mã khách hàng và mã gói đăng ký Stripe cùng trạng thái của chúng. Chúng tôi không bán dữ liệu cá nhân của bạn.",
     "s7Title": "Lựa chọn của bạn",
     "s7Body": "Đổi lựa chọn quảng cáo trong thông báo đồng ý của Google (EEA, Vương quốc Anh và Thụy Sĩ) hoặc trong Trung tâm quảng cáo của tôi của Google (myadcenter.google.com), hoặc liên hệ với chúng tôi để xem hay xóa dữ liệu của bạn.",
     "s8Title": "Liên hệ",
@@ -1610,6 +1610,8 @@
     "openedToday": "Đã mở hôm nay",
     "filterChamps": "Lọc tướng",
     "offered": "{count} được đưa ra",
+    "unseenOwn": "Thêm {count} · {source} chưa có dữ liệu cho {champion}",
+    "unseenGlobal": "Thêm {count} · chưa có số liệu",
     "poolUnavailable": "Hiện chưa có dữ liệu Lõi Nâng Cấp khả dụng cho tướng này."
   },
   "memberPage": {

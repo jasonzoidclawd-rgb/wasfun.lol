@@ -128,7 +128,12 @@ describe("champion plan full public WR/PR", () => {
     const page = readFileSync(path.join(ROOT, "src/app/[locale]/champions/[slug]/plan/page.tsx"), "utf8");
     const build = readFileSync(path.join(ROOT, "src/lib/champion-plans/build.ts"), "utf8");
 
-    expect(view).toContain("const rows = col.rows;");
+    // Every offered augment is listed: measured rows ranked, the rest folded
+    // under one line per column (bug report 2026-10-26: ~40% of each
+    // champion's rows were bare dashes), and the column count is the whole pool.
+    expect(view).toContain("const rows = col.rows.filter((x) => x.wr != null);");
+    expect(view).toContain("const unseen = col.rows.filter((x) => x.wr == null);");
+    expect(view).toContain('t("offered", { count: col.rows.length })');
     expect(view).not.toContain("col.rows.slice(0, 1)");
     expect(view).toContain("pr.toFixed(1)");
     expect(view).toContain("wr.toFixed(1)");

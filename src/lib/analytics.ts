@@ -17,33 +17,41 @@ export type AnalyticsEvent = (typeof ANALYTICS_EVENTS)[number];
 type AnalyticsProperties = Record<string, string | number>;
 type AnalyticsSender = (event: AnalyticsEvent, properties?: AnalyticsProperties) => void;
 
-type PlausibleOptions = {
-  props?: AnalyticsProperties;
-};
-
-type PlausibleFunction = ((event: string, options?: PlausibleOptions) => void) & {
+type ClarityFunction = ((command: string, ...args: unknown[]) => void) & {
   q?: unknown[];
 };
 
 declare global {
   interface Window {
-    plausible?: PlausibleFunction;
+    clarity?: ClarityFunction;
   }
 }
 
-const PLAUSIBLE_SCRIPT_ID = "plausible-analytics-script";
-const PLAUSIBLE_SCRIPT_SRC = "https://plausible.io/js/script.manual.js";
-const PLAUSIBLE_DOMAIN = process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN || "wasfun.lol";
+const CLARITY_SCRIPT_ID = "clarity-analytics-script";
 
 let senderOverride: AnalyticsSender | null = null;
 
-function hasGrantedConsent(): boolean {
-  if (typeof window === "undefined") return false;
+/**
+ * Microsoft Clarity project id (owner decision 2026-10-26). Unset or malformed
+ * means analytics stays off, so the script never loads before it is configured.
+ */
+function clarityProjectId(): string | null {
+  const id = process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID;
+  return id && /^[a-z0-9]{6,20}$/i.test(id) ? id : null;
+}
+
+/**
+ * The site shows no consent banner, so only an explicit stored "denied" opts a
+ * visitor out. In the EEA, the UK and Switzerland, Clarity's own Consent Mode
+ * keeps cookies off because the site never sends it a consent signal.
+ */
+export function analyticsAllowed(): boolean {
+  if (typeof window === "undefined" || !clarityProjectId()) return false;
 
   try {
-    return parseStoredConsent(window.localStorage.getItem(CONSENT_STORAGE_KEY)) === "granted";
+    return parseStoredConsent(window.localStorage.getItem(CONSENT_STORAGE_KEY)) !== "denied";
   } catch {
-    return false;
+    return true;
   }
 }
 
@@ -72,44 +80,43 @@ function normalizeProperties(
     return typeof slot === "string" && /^[a-zA-Z0-9_-]+$/.test(slot) ? { slot } : undefined;
   }
 
-  // page_view and CTA/auth events carry no custom properties. Plausible still
-  // receives the current route as its event URL without receiving form data,
-  // query text, or any other user-controlled value from this wrapper.
+  // page_view and CTA/auth events carry no custom properties, so form data,
+  // query text and other user-controlled values never reach Clarity from here.
   return undefined;
 }
 
-function ensurePlausibleLoaded(): void {
+function ensureClarityLoaded(projectId: string): void {
   if (typeof window === "undefined" || typeof document === "undefined") return;
 
-  if (!window.plausible) {
-    const queued = ((event: string, options?: PlausibleOptions) => {
+  if (!window.clarity) {
+    const queued = ((...args: unknown[]) => {
       queued.q = queued.q || [];
-      queued.q.push([event, options]);
-    }) as PlausibleFunction;
+      queued.q.push(args);
+    }) as ClarityFunction;
     queued.q = [];
-    window.plausible = queued;
+    window.clarity = queued;
   }
 
-  if (document.getElementById(PLAUSIBLE_SCRIPT_ID)) return;
+  if (document.getElementById(CLARITY_SCRIPT_ID)) return;
 
   const script = document.createElement("script");
-  script.id = PLAUSIBLE_SCRIPT_ID;
-  script.defer = true;
-  script.dataset.domain = PLAUSIBLE_DOMAIN;
-  script.src = PLAUSIBLE_SCRIPT_SRC;
+  script.id = CLARITY_SCRIPT_ID;
+  script.async = true;
+  script.src = `https://www.clarity.ms/tag/${projectId}`;
   document.head.appendChild(script);
 }
 
-/** Load the manual Plausible script only after the existing consent decision. */
+/** Load Clarity once a project id is configured, unless the visitor opted out. */
 export function enableAnalytics(): boolean {
-  if (!hasGrantedConsent()) return false;
-  ensurePlausibleLoaded();
+  const projectId = clarityProjectId();
+  if (!projectId || !analyticsAllowed()) return false;
+  if (!senderOverride) ensureClarityLoaded(projectId);
   return true;
 }
 
-/** Send one of the eight allowlisted events, gated by the existing consent key. */
+/** Send one of the eight allowlisted events as a Clarity custom event. */
 export function track(event: AnalyticsEvent, properties?: Record<string, unknown>): boolean {
-  if (!hasGrantedConsent()) return false;
+  if (!analyticsAllowed()) return false;
 
   const normalizedProperties = normalizeProperties(event, properties);
   if (senderOverride) {
@@ -118,12 +125,12 @@ export function track(event: AnalyticsEvent, properties?: Record<string, unknown
     return true;
   }
 
-  ensurePlausibleLoaded();
-  if (!window.plausible) return false;
-  window.plausible(
-    event,
-    normalizedProperties ? { props: normalizedProperties } : undefined,
-  );
+  if (!enableAnalytics() || !window.clarity) return false;
+  // Clarity events carry no properties; values become session tags instead.
+  for (const [key, value] of Object.entries(normalizedProperties ?? {})) {
+    window.clarity("set", key, String(value));
+  }
+  window.clarity("event", event);
   return true;
 }
 
@@ -132,7 +139,7 @@ export function setAnalyticsSenderForTests(sender: AnalyticsSender): void {
   senderOverride = sender;
 }
 
-/** Test-only cleanup for the consent-gating unit tests. */
+/** Test-only cleanup for the gating unit tests. */
 export function resetAnalyticsSenderForTests(): void {
   senderOverride = null;
 }
