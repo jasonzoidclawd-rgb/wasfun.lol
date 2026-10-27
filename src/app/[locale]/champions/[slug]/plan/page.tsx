@@ -12,6 +12,7 @@ import { readAbilitiesFile, readAugmentsFile, readChampionsFile, readItemsFile }
 import { localizedName } from "@/lib/i18n/localized-name";
 import { loadAugmentStats } from "@/lib/augments/broadcast-stats";
 import { buildChampionPlan } from "@/lib/champion-plans/build";
+import { planReasons } from "@/lib/champion-plans/reasons-flag";
 import { loadChampionStatsDetail, loadSummonerSpells } from "@/lib/champions/champion-stats-detail";
 import { resolveSpells } from "@/lib/champions/champion-loadout";
 import type { AbilityProfile } from "@/lib/types";
@@ -101,6 +102,7 @@ export default async function ChampionPlanPage({ params }: { params: Promise<{ l
           champion: detail.augments,
           minGames: PICK_MIN_GAMES,
           locale,
+          reasons: planReasons(),
         }),
         patch,
       }
