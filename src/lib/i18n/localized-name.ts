@@ -35,6 +35,15 @@ export function localizedName(record: LocalizedNameRecord, locale: string): stri
 }
 
 export function localizedDescription(record: LocalizedDescriptionRecord, locale: string): string {
-  const fallback = record.description || record.wikiDescription || "";
-  return localizedField(record, "description", locale) || fallback;
+  return nativeDescription(record, locale) || record.description || record.wikiDescription || "";
+}
+
+/**
+ * The description in the page's own language only: English pages get the
+ * English text, every other locale gets its description_<suffix> field or "".
+ * Use it where English prose must not stand in for a missing translation.
+ */
+export function nativeDescription(record: LocalizedDescriptionRecord, locale: string): string {
+  if (!localeMeta(locale)?.suffix) return record.description || record.wikiDescription || "";
+  return localizedField(record, "description", locale) || "";
 }
