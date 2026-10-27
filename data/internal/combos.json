@@ -1,6 +1,6 @@
 {
   "patch": "26.20",
-  "scraped_at": "2026-10-27T06:23:58.258199+00:00",
+  "scraped_at": "2026-10-27T15:39:24.893938+00:00",
   "generated_from": "internal-pool-mechanics",
   "combos": [
     {
@@ -453,6 +453,13 @@
     },
     {
       "champion": "aatrox",
+      "augment": "Weapon of Destiny",
+      "augmentSlug": "weapon-of-destiny",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "aatrox",
       "augment": "Zealot",
       "augmentSlug": "zealot",
       "tier": "A",
@@ -667,13 +674,6 @@
       "augmentSlug": "warlock-juicebox",
       "tier": "C",
       "ref": "mechanical:ap_scaling"
-    },
-    {
-      "champion": "aatrox",
-      "augment": "Weapon of Destiny",
-      "augmentSlug": "weapon-of-destiny",
-      "tier": "C",
-      "ref": "mechanical:mana_scaling"
     },
     {
       "champion": "ahri",
@@ -2518,13 +2518,6 @@
     },
     {
       "champion": "alistar",
-      "augment": "Weapon of Destiny",
-      "augmentSlug": "weapon-of-destiny",
-      "tier": "A",
-      "ref": "mechanical:mana_scaling"
-    },
-    {
-      "champion": "alistar",
       "augment": "Adaptive Ward",
       "augmentSlug": "adaptive-ward",
       "tier": "B",
@@ -2870,6 +2863,13 @@
       "champion": "alistar",
       "augment": "Upgrade Sheen",
       "augmentSlug": "upgrade-sheen",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "alistar",
+      "augment": "Weapon of Destiny",
+      "augmentSlug": "weapon-of-destiny",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -3866,13 +3866,6 @@
       "augmentSlug": "quest-urfs-champion",
       "tier": "A",
       "ref": "mechanical:dot_synergy"
-    },
-    {
-      "champion": "anivia",
-      "augment": "Weapon of Destiny",
-      "augmentSlug": "weapon-of-destiny",
-      "tier": "A",
-      "ref": "mechanical:mana_scaling"
     },
     {
       "champion": "anivia",
@@ -5423,13 +5416,6 @@
     },
     {
       "champion": "aurelionsol",
-      "augment": "Weapon of Destiny",
-      "augmentSlug": "weapon-of-destiny",
-      "tier": "A",
-      "ref": "mechanical:mana_scaling"
-    },
-    {
-      "champion": "aurelionsol",
       "augment": "Adaptive Ward",
       "augmentSlug": "adaptive-ward",
       "tier": "B",
@@ -5651,13 +5637,6 @@
       "augmentSlug": "upgrade-ravenous-hydra",
       "tier": "A",
       "ref": "mechanical:on_cast"
-    },
-    {
-      "champion": "aurora",
-      "augment": "Weapon of Destiny",
-      "augmentSlug": "weapon-of-destiny",
-      "tier": "A",
-      "ref": "mechanical:mana_scaling"
     },
     {
       "champion": "aurora",
@@ -6095,6 +6074,13 @@
     },
     {
       "champion": "aurora",
+      "augment": "Weapon of Destiny",
+      "augmentSlug": "weapon-of-destiny",
+      "tier": "C",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "aurora",
       "augment": "Zealot",
       "augmentSlug": "zealot",
       "tier": "C",
@@ -6368,13 +6354,6 @@
     },
     {
       "champion": "azir",
-      "augment": "Weapon of Destiny",
-      "augmentSlug": "weapon-of-destiny",
-      "tier": "A",
-      "ref": "mechanical:mana_scaling"
-    },
-    {
-      "champion": "azir",
       "augment": "Adaptive Ward",
       "augmentSlug": "adaptive-ward",
       "tier": "B",
@@ -6580,6 +6559,13 @@
       "champion": "azir",
       "augment": "Warlock Juicebox",
       "augmentSlug": "warlock-juicebox",
+      "tier": "B",
+      "ref": "mechanical:lifesteal"
+    },
+    {
+      "champion": "azir",
+      "augment": "Weapon of Destiny",
+      "augmentSlug": "weapon-of-destiny",
       "tier": "B",
       "ref": "mechanical:lifesteal"
     },
@@ -6792,13 +6778,6 @@
       "augmentSlug": "upgrade-ravenous-hydra",
       "tier": "A",
       "ref": "mechanical:on_cast"
-    },
-    {
-      "champion": "bard",
-      "augment": "Weapon of Destiny",
-      "augmentSlug": "weapon-of-destiny",
-      "tier": "A",
-      "ref": "mechanical:mana_scaling"
     },
     {
       "champion": "bard",
@@ -7147,6 +7126,13 @@
       "champion": "bard",
       "augment": "Upgrade Sheen",
       "augmentSlug": "upgrade-sheen",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "bard",
+      "augment": "Weapon of Destiny",
+      "augmentSlug": "weapon-of-destiny",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -8027,13 +8013,6 @@
     },
     {
       "champion": "blitzcrank",
-      "augment": "Weapon of Destiny",
-      "augmentSlug": "weapon-of-destiny",
-      "tier": "A",
-      "ref": "mechanical:mana_scaling"
-    },
-    {
-      "champion": "blitzcrank",
       "augment": "Adaptive Ward",
       "augmentSlug": "adaptive-ward",
       "tier": "B",
@@ -8176,6 +8155,13 @@
       "champion": "blitzcrank",
       "augment": "Warlock Juicebox",
       "augmentSlug": "warlock-juicebox",
+      "tier": "B",
+      "ref": "mechanical:lifesteal"
+    },
+    {
+      "champion": "blitzcrank",
+      "augment": "Weapon of Destiny",
+      "augmentSlug": "weapon-of-destiny",
       "tier": "B",
       "ref": "mechanical:lifesteal"
     },
@@ -8332,13 +8318,6 @@
       "augmentSlug": "quest-urfs-champion",
       "tier": "A",
       "ref": "mechanical:dot_synergy"
-    },
-    {
-      "champion": "brand",
-      "augment": "Weapon of Destiny",
-      "augmentSlug": "weapon-of-destiny",
-      "tier": "A",
-      "ref": "mechanical:mana_scaling"
     },
     {
       "champion": "brand",
@@ -8752,6 +8731,13 @@
       "augmentSlug": "upgrade-sheen",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "brand",
+      "augment": "Weapon of Destiny",
+      "augmentSlug": "weapon-of-destiny",
+      "tier": "C",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "brand",
@@ -9373,6 +9359,13 @@
       "champion": "briar",
       "augment": "Urf's Champion",
       "augmentSlug": "quest-urfs-champion",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "briar",
+      "augment": "Weapon of Destiny",
+      "augmentSlug": "weapon-of-destiny",
       "tier": "A",
       "ref": "mechanical:attack_speed"
     },
@@ -9531,13 +9524,6 @@
       "ref": "mechanical:mana_scaling"
     },
     {
-      "champion": "briar",
-      "augment": "Weapon of Destiny",
-      "augmentSlug": "weapon-of-destiny",
-      "tier": "C",
-      "ref": "mechanical:mana_scaling"
-    },
-    {
       "champion": "caitlyn",
       "augment": "BEES!!!",
       "augmentSlug": "bees",
@@ -10820,13 +10806,6 @@
     },
     {
       "champion": "cassiopeia",
-      "augment": "Weapon of Destiny",
-      "augmentSlug": "weapon-of-destiny",
-      "tier": "A",
-      "ref": "mechanical:mana_scaling"
-    },
-    {
-      "champion": "cassiopeia",
       "augment": "Adaptive Ward",
       "augmentSlug": "adaptive-ward",
       "tier": "B",
@@ -11265,6 +11244,13 @@
       "augmentSlug": "warlock-juicebox",
       "tier": "C",
       "ref": "mechanical:lifesteal"
+    },
+    {
+      "champion": "cassiopeia",
+      "augment": "Weapon of Destiny",
+      "augmentSlug": "weapon-of-destiny",
+      "tier": "C",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "cassiopeia",
@@ -14375,13 +14361,6 @@
       "ref": "mechanical:mana_scaling"
     },
     {
-      "champion": "drmundo",
-      "augment": "Weapon of Destiny",
-      "augmentSlug": "weapon-of-destiny",
-      "tier": "C",
-      "ref": "mechanical:mana_scaling"
-    },
-    {
       "champion": "ekko",
       "augment": "Bolstered",
       "augmentSlug": "double-defense",
@@ -17019,13 +16998,6 @@
       "augmentSlug": "upgrade-ravenous-hydra",
       "tier": "A",
       "ref": "mechanical:on_cast"
-    },
-    {
-      "champion": "fiddlesticks",
-      "augment": "Weapon of Destiny",
-      "augmentSlug": "weapon-of-destiny",
-      "tier": "A",
-      "ref": "mechanical:mana_scaling"
     },
     {
       "champion": "fiddlesticks",
@@ -18233,13 +18205,6 @@
     },
     {
       "champion": "galio",
-      "augment": "Weapon of Destiny",
-      "augmentSlug": "weapon-of-destiny",
-      "tier": "A",
-      "ref": "mechanical:mana_scaling"
-    },
-    {
-      "champion": "galio",
       "augment": "Adaptive Ward",
       "augmentSlug": "adaptive-ward",
       "tier": "B",
@@ -18652,6 +18617,13 @@
       "ref": "mechanical:ad_scaling"
     },
     {
+      "champion": "galio",
+      "augment": "Weapon of Destiny",
+      "augmentSlug": "weapon-of-destiny",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
       "champion": "gangplank",
       "augment": "Bolstered",
       "augmentSlug": "double-defense",
@@ -18797,13 +18769,6 @@
       "augmentSlug": "terror",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
-    },
-    {
-      "champion": "gangplank",
-      "augment": "Weapon of Destiny",
-      "augmentSlug": "weapon-of-destiny",
-      "tier": "B",
-      "ref": "mechanical:mana_scaling"
     },
     {
       "champion": "garen",
@@ -19157,6 +19122,13 @@
     },
     {
       "champion": "garen",
+      "augment": "Weapon of Destiny",
+      "augmentSlug": "weapon-of-destiny",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "garen",
       "augment": "Zealot",
       "augmentSlug": "zealot",
       "tier": "A",
@@ -19371,13 +19343,6 @@
       "augmentSlug": "warlock-juicebox",
       "tier": "C",
       "ref": "mechanical:ap_scaling"
-    },
-    {
-      "champion": "garen",
-      "augment": "Weapon of Destiny",
-      "augmentSlug": "weapon-of-destiny",
-      "tier": "C",
-      "ref": "mechanical:mana_scaling"
     },
     {
       "champion": "gnar",
@@ -22664,13 +22629,6 @@
     },
     {
       "champion": "hwei",
-      "augment": "Weapon of Destiny",
-      "augmentSlug": "weapon-of-destiny",
-      "tier": "A",
-      "ref": "mechanical:mana_scaling"
-    },
-    {
-      "champion": "hwei",
       "augment": "Adaptive Ward",
       "augmentSlug": "adaptive-ward",
       "tier": "B",
@@ -23072,6 +23030,13 @@
       "champion": "hwei",
       "augment": "Urf's Champion",
       "augmentSlug": "quest-urfs-champion",
+      "tier": "C",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "hwei",
+      "augment": "Weapon of Destiny",
+      "augmentSlug": "weapon-of-destiny",
       "tier": "C",
       "ref": "mechanical:attack_speed"
     },
@@ -24442,13 +24407,6 @@
     },
     {
       "champion": "ivern",
-      "augment": "Weapon of Destiny",
-      "augmentSlug": "weapon-of-destiny",
-      "tier": "A",
-      "ref": "mechanical:mana_scaling"
-    },
-    {
-      "champion": "ivern",
       "augment": "Adaptive Ward",
       "augmentSlug": "adaptive-ward",
       "tier": "B",
@@ -24827,6 +24785,13 @@
     },
     {
       "champion": "ivern",
+      "augment": "Weapon of Destiny",
+      "augmentSlug": "weapon-of-destiny",
+      "tier": "C",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "ivern",
       "augment": "Zealot",
       "augmentSlug": "zealot",
       "tier": "C",
@@ -25048,13 +25013,6 @@
       "augmentSlug": "upgrade-ravenous-hydra",
       "tier": "A",
       "ref": "mechanical:on_cast"
-    },
-    {
-      "champion": "janna",
-      "augment": "Weapon of Destiny",
-      "augmentSlug": "weapon-of-destiny",
-      "tier": "A",
-      "ref": "mechanical:mana_scaling"
     },
     {
       "champion": "janna",
@@ -25403,6 +25361,13 @@
       "champion": "janna",
       "augment": "Upgrade Sheen",
       "augmentSlug": "upgrade-sheen",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "janna",
+      "augment": "Weapon of Destiny",
+      "augmentSlug": "weapon-of-destiny",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -30163,13 +30128,6 @@
       "champion": "katarina",
       "augment": "Fruitify",
       "augmentSlug": "fruitify",
-      "tier": "C",
-      "ref": "mechanical:mana_scaling"
-    },
-    {
-      "champion": "katarina",
-      "augment": "Weapon of Destiny",
-      "augmentSlug": "weapon-of-destiny",
       "tier": "C",
       "ref": "mechanical:mana_scaling"
     },
@@ -36587,13 +36545,6 @@
     },
     {
       "champion": "lissandra",
-      "augment": "Weapon of Destiny",
-      "augmentSlug": "weapon-of-destiny",
-      "tier": "A",
-      "ref": "mechanical:mana_scaling"
-    },
-    {
-      "champion": "lissandra",
       "augment": "Adaptive Ward",
       "augmentSlug": "adaptive-ward",
       "tier": "B",
@@ -37021,6 +36972,13 @@
     },
     {
       "champion": "lissandra",
+      "augment": "Weapon of Destiny",
+      "augmentSlug": "weapon-of-destiny",
+      "tier": "C",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "lissandra",
       "augment": "Zealot",
       "augmentSlug": "zealot",
       "tier": "C",
@@ -37114,13 +37072,6 @@
       "champion": "locke",
       "augment": "Overflow",
       "augmentSlug": "overflow",
-      "tier": "A",
-      "ref": "mechanical:mana_scaling"
-    },
-    {
-      "champion": "locke",
-      "augment": "Weapon of Destiny",
-      "augmentSlug": "weapon-of-destiny",
       "tier": "A",
       "ref": "mechanical:mana_scaling"
     },
@@ -37289,6 +37240,13 @@
       "champion": "locke",
       "augment": "Warlock Juicebox",
       "augmentSlug": "warlock-juicebox",
+      "tier": "B",
+      "ref": "mechanical:lifesteal"
+    },
+    {
+      "champion": "locke",
+      "augment": "Weapon of Destiny",
+      "augmentSlug": "weapon-of-destiny",
       "tier": "B",
       "ref": "mechanical:lifesteal"
     },
@@ -38015,13 +37973,6 @@
     },
     {
       "champion": "lulu",
-      "augment": "Weapon of Destiny",
-      "augmentSlug": "weapon-of-destiny",
-      "tier": "A",
-      "ref": "mechanical:mana_scaling"
-    },
-    {
-      "champion": "lulu",
       "augment": "Adaptive Ward",
       "augmentSlug": "adaptive-ward",
       "tier": "B",
@@ -38421,6 +38372,13 @@
     },
     {
       "champion": "lulu",
+      "augment": "Weapon of Destiny",
+      "augmentSlug": "weapon-of-destiny",
+      "tier": "C",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "lulu",
       "augment": "Zealot",
       "augmentSlug": "zealot",
       "tier": "C",
@@ -38586,13 +38544,6 @@
       "augmentSlug": "upgrade-ravenous-hydra",
       "tier": "A",
       "ref": "mechanical:on_cast"
-    },
-    {
-      "champion": "lux",
-      "augment": "Weapon of Destiny",
-      "augmentSlug": "weapon-of-destiny",
-      "tier": "A",
-      "ref": "mechanical:mana_scaling"
     },
     {
       "champion": "lux",
@@ -38962,6 +38913,13 @@
       "champion": "lux",
       "augment": "Upgrade Sheen",
       "augmentSlug": "upgrade-sheen",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "lux",
+      "augment": "Weapon of Destiny",
+      "augmentSlug": "weapon-of-destiny",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -40444,13 +40402,6 @@
     },
     {
       "champion": "maokai",
-      "augment": "Weapon of Destiny",
-      "augmentSlug": "weapon-of-destiny",
-      "tier": "A",
-      "ref": "mechanical:mana_scaling"
-    },
-    {
-      "champion": "maokai",
       "augment": "Adaptive Ward",
       "augmentSlug": "adaptive-ward",
       "tier": "B",
@@ -40705,6 +40656,13 @@
       "champion": "maokai",
       "augment": "Upgrade Sheen",
       "augmentSlug": "upgrade-sheen",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "maokai",
+      "augment": "Weapon of Destiny",
+      "augmentSlug": "weapon-of-destiny",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -41270,13 +41228,6 @@
     },
     {
       "champion": "mel",
-      "augment": "Weapon of Destiny",
-      "augmentSlug": "weapon-of-destiny",
-      "tier": "A",
-      "ref": "mechanical:mana_scaling"
-    },
-    {
-      "champion": "mel",
       "augment": "Adaptive Ward",
       "augmentSlug": "adaptive-ward",
       "tier": "B",
@@ -41468,6 +41419,13 @@
       "champion": "mel",
       "augment": "Warlock Juicebox",
       "augmentSlug": "warlock-juicebox",
+      "tier": "B",
+      "ref": "mechanical:lifesteal"
+    },
+    {
+      "champion": "mel",
+      "augment": "Weapon of Destiny",
+      "augmentSlug": "weapon-of-destiny",
       "tier": "B",
       "ref": "mechanical:lifesteal"
     },
@@ -41673,13 +41631,6 @@
       "augmentSlug": "quest-urfs-champion",
       "tier": "A",
       "ref": "mechanical:dot_synergy"
-    },
-    {
-      "champion": "milio",
-      "augment": "Weapon of Destiny",
-      "augmentSlug": "weapon-of-destiny",
-      "tier": "A",
-      "ref": "mechanical:mana_scaling"
     },
     {
       "champion": "milio",
@@ -42000,6 +41951,13 @@
       "champion": "milio",
       "augment": "Upgrade Sheen",
       "augmentSlug": "upgrade-sheen",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "milio",
+      "augment": "Weapon of Destiny",
+      "augmentSlug": "weapon-of-destiny",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -43444,13 +43402,6 @@
       "augmentSlug": "trusty-weapon",
       "tier": "B",
       "ref": "ability-fit:Q/E"
-    },
-    {
-      "champion": "mordekaiser",
-      "augment": "Weapon of Destiny",
-      "augmentSlug": "weapon-of-destiny",
-      "tier": "B",
-      "ref": "mechanical:mana_scaling"
     },
     {
       "champion": "mordekaiser",
@@ -43692,13 +43643,6 @@
     },
     {
       "champion": "morgana",
-      "augment": "Weapon of Destiny",
-      "augmentSlug": "weapon-of-destiny",
-      "tier": "A",
-      "ref": "mechanical:mana_scaling"
-    },
-    {
-      "champion": "morgana",
       "augment": "Adaptive Ward",
       "augmentSlug": "adaptive-ward",
       "tier": "B",
@@ -44116,6 +44060,13 @@
       "augmentSlug": "warlock-juicebox",
       "tier": "C",
       "ref": "mechanical:lifesteal"
+    },
+    {
+      "champion": "morgana",
+      "augment": "Weapon of Destiny",
+      "augmentSlug": "weapon-of-destiny",
+      "tier": "C",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "morgana",
@@ -44980,13 +44931,6 @@
     },
     {
       "champion": "nami",
-      "augment": "Weapon of Destiny",
-      "augmentSlug": "weapon-of-destiny",
-      "tier": "A",
-      "ref": "mechanical:mana_scaling"
-    },
-    {
-      "champion": "nami",
       "augment": "Adaptive Ward",
       "augmentSlug": "adaptive-ward",
       "tier": "B",
@@ -45332,6 +45276,13 @@
       "champion": "nami",
       "augment": "Upgrade Sheen",
       "augmentSlug": "upgrade-sheen",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "nami",
+      "augment": "Weapon of Destiny",
+      "augmentSlug": "weapon-of-destiny",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -46009,13 +45960,6 @@
     },
     {
       "champion": "nautilus",
-      "augment": "Weapon of Destiny",
-      "augmentSlug": "weapon-of-destiny",
-      "tier": "A",
-      "ref": "mechanical:mana_scaling"
-    },
-    {
-      "champion": "nautilus",
       "augment": "Adaptive Ward",
       "augmentSlug": "adaptive-ward",
       "tier": "B",
@@ -46503,6 +46447,13 @@
       "augmentSlug": "warlock-juicebox",
       "tier": "C",
       "ref": "mechanical:lifesteal"
+    },
+    {
+      "champion": "nautilus",
+      "augment": "Weapon of Destiny",
+      "augmentSlug": "weapon-of-destiny",
+      "tier": "C",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "nautilus",
@@ -48872,13 +48823,6 @@
     },
     {
       "champion": "nunu",
-      "augment": "Weapon of Destiny",
-      "augmentSlug": "weapon-of-destiny",
-      "tier": "A",
-      "ref": "mechanical:mana_scaling"
-    },
-    {
-      "champion": "nunu",
       "augment": "Adaptive Ward",
       "augmentSlug": "adaptive-ward",
       "tier": "B",
@@ -49245,6 +49189,13 @@
       "champion": "nunu",
       "augment": "Upgrade Sheen",
       "augmentSlug": "upgrade-sheen",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "nunu",
+      "augment": "Weapon of Destiny",
+      "augmentSlug": "weapon-of-destiny",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -50822,13 +50773,6 @@
       "augmentSlug": "terror",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
-    },
-    {
-      "champion": "ornn",
-      "augment": "Weapon of Destiny",
-      "augmentSlug": "weapon-of-destiny",
-      "tier": "B",
-      "ref": "mechanical:mana_scaling"
     },
     {
       "champion": "pantheon",
@@ -54808,13 +54752,6 @@
     },
     {
       "champion": "rammus",
-      "augment": "Weapon of Destiny",
-      "augmentSlug": "weapon-of-destiny",
-      "tier": "A",
-      "ref": "mechanical:mana_scaling"
-    },
-    {
-      "champion": "rammus",
       "augment": "Adaptive Ward",
       "augmentSlug": "adaptive-ward",
       "tier": "B",
@@ -55202,6 +55139,13 @@
       "champion": "rammus",
       "augment": "Urf's Champion",
       "augmentSlug": "quest-urfs-champion",
+      "tier": "C",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "rammus",
+      "augment": "Weapon of Destiny",
+      "augmentSlug": "weapon-of-destiny",
       "tier": "C",
       "ref": "mechanical:attack_speed"
     },
@@ -56296,13 +56240,6 @@
       "augmentSlug": "quest-urfs-champion",
       "tier": "A",
       "ref": "mechanical:dot_synergy"
-    },
-    {
-      "champion": "renata",
-      "augment": "Weapon of Destiny",
-      "augmentSlug": "weapon-of-destiny",
-      "tier": "A",
-      "ref": "mechanical:mana_scaling"
     },
     {
       "champion": "renata",
@@ -57881,6 +57818,13 @@
     },
     {
       "champion": "riven",
+      "augment": "Weapon of Destiny",
+      "augmentSlug": "weapon-of-destiny",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "riven",
       "augment": "Zealot",
       "augmentSlug": "zealot",
       "tier": "A",
@@ -58067,13 +58011,6 @@
       "augmentSlug": "upgrade-stormsurge",
       "tier": "C",
       "ref": "mechanical:ap_scaling"
-    },
-    {
-      "champion": "riven",
-      "augment": "Weapon of Destiny",
-      "augmentSlug": "weapon-of-destiny",
-      "tier": "C",
-      "ref": "mechanical:mana_scaling"
     },
     {
       "champion": "rumble",
@@ -61794,6 +61731,13 @@
     },
     {
       "champion": "sett",
+      "augment": "Weapon of Destiny",
+      "augmentSlug": "weapon-of-destiny",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "sett",
       "augment": "Zealot",
       "augmentSlug": "zealot",
       "tier": "A",
@@ -62043,13 +61987,6 @@
       "augmentSlug": "warlock-juicebox",
       "tier": "C",
       "ref": "mechanical:ap_scaling"
-    },
-    {
-      "champion": "sett",
-      "augment": "Weapon of Destiny",
-      "augmentSlug": "weapon-of-destiny",
-      "tier": "C",
-      "ref": "mechanical:mana_scaling"
     },
     {
       "champion": "shaco",
@@ -62704,13 +62641,6 @@
     },
     {
       "champion": "shen",
-      "augment": "Weapon of Destiny",
-      "augmentSlug": "weapon-of-destiny",
-      "tier": "A",
-      "ref": "mechanical:mana_scaling"
-    },
-    {
-      "champion": "shen",
       "augment": "Adaptive Ward",
       "augmentSlug": "adaptive-ward",
       "tier": "B",
@@ -63198,6 +63128,13 @@
       "augmentSlug": "warlock-juicebox",
       "tier": "C",
       "ref": "mechanical:lifesteal"
+    },
+    {
+      "champion": "shen",
+      "augment": "Weapon of Destiny",
+      "augmentSlug": "weapon-of-destiny",
+      "tier": "C",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "shen",
@@ -63921,13 +63858,6 @@
       "ref": "ability-fit:Q/E"
     },
     {
-      "champion": "singed",
-      "augment": "Weapon of Destiny",
-      "augmentSlug": "weapon-of-destiny",
-      "tier": "B",
-      "ref": "mechanical:mana_scaling"
-    },
-    {
       "champion": "sion",
       "augment": "Bolstered",
       "augmentSlug": "double-defense",
@@ -66211,13 +66141,6 @@
     },
     {
       "champion": "soraka",
-      "augment": "Weapon of Destiny",
-      "augmentSlug": "weapon-of-destiny",
-      "tier": "A",
-      "ref": "mechanical:mana_scaling"
-    },
-    {
-      "champion": "soraka",
       "augment": "Adaptive Ward",
       "augmentSlug": "adaptive-ward",
       "tier": "B",
@@ -66659,6 +66582,13 @@
     },
     {
       "champion": "soraka",
+      "augment": "Weapon of Destiny",
+      "augmentSlug": "weapon-of-destiny",
+      "tier": "C",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "soraka",
       "augment": "Zealot",
       "augmentSlug": "zealot",
       "tier": "C",
@@ -66852,13 +66782,6 @@
       "augmentSlug": "quest-urfs-champion",
       "tier": "A",
       "ref": "mechanical:dot_synergy"
-    },
-    {
-      "champion": "swain",
-      "augment": "Weapon of Destiny",
-      "augmentSlug": "weapon-of-destiny",
-      "tier": "A",
-      "ref": "mechanical:mana_scaling"
     },
     {
       "champion": "swain",
@@ -67793,13 +67716,6 @@
     },
     {
       "champion": "syndra",
-      "augment": "Weapon of Destiny",
-      "augmentSlug": "weapon-of-destiny",
-      "tier": "A",
-      "ref": "mechanical:mana_scaling"
-    },
-    {
-      "champion": "syndra",
       "augment": "Adaptive Ward",
       "augmentSlug": "adaptive-ward",
       "tier": "B",
@@ -68222,6 +68138,13 @@
       "champion": "syndra",
       "augment": "Urf's Champion",
       "augmentSlug": "quest-urfs-champion",
+      "tier": "C",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "syndra",
+      "augment": "Weapon of Destiny",
+      "augmentSlug": "weapon-of-destiny",
       "tier": "C",
       "ref": "mechanical:attack_speed"
     },
@@ -69130,13 +69053,6 @@
     },
     {
       "champion": "taliyah",
-      "augment": "Weapon of Destiny",
-      "augmentSlug": "weapon-of-destiny",
-      "tier": "A",
-      "ref": "mechanical:mana_scaling"
-    },
-    {
-      "champion": "taliyah",
       "augment": "Adaptive Ward",
       "augmentSlug": "adaptive-ward",
       "tier": "B",
@@ -69517,6 +69433,13 @@
       "champion": "taliyah",
       "augment": "Urf's Champion",
       "augmentSlug": "quest-urfs-champion",
+      "tier": "C",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "taliyah",
+      "augment": "Weapon of Destiny",
+      "augmentSlug": "weapon-of-destiny",
       "tier": "C",
       "ref": "mechanical:attack_speed"
     },
@@ -70124,13 +70047,6 @@
     },
     {
       "champion": "taric",
-      "augment": "Weapon of Destiny",
-      "augmentSlug": "weapon-of-destiny",
-      "tier": "A",
-      "ref": "mechanical:mana_scaling"
-    },
-    {
-      "champion": "taric",
       "augment": "Adaptive Ward",
       "augmentSlug": "adaptive-ward",
       "tier": "B",
@@ -70245,6 +70161,13 @@
       "champion": "taric",
       "augment": "Warlock Juicebox",
       "augmentSlug": "warlock-juicebox",
+      "tier": "B",
+      "ref": "mechanical:lifesteal"
+    },
+    {
+      "champion": "taric",
+      "augment": "Weapon of Destiny",
+      "augmentSlug": "weapon-of-destiny",
       "tier": "B",
       "ref": "mechanical:lifesteal"
     },
@@ -70859,13 +70782,6 @@
     },
     {
       "champion": "thresh",
-      "augment": "Weapon of Destiny",
-      "augmentSlug": "weapon-of-destiny",
-      "tier": "A",
-      "ref": "mechanical:mana_scaling"
-    },
-    {
-      "champion": "thresh",
       "augment": "Adaptive Ward",
       "augmentSlug": "adaptive-ward",
       "tier": "B",
@@ -71241,6 +71157,13 @@
       "augmentSlug": "warlock-juicebox",
       "tier": "C",
       "ref": "mechanical:lifesteal"
+    },
+    {
+      "champion": "thresh",
+      "augment": "Weapon of Destiny",
+      "augmentSlug": "weapon-of-destiny",
+      "tier": "C",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "thresh",
@@ -76235,13 +76158,6 @@
     },
     {
       "champion": "veigar",
-      "augment": "Weapon of Destiny",
-      "augmentSlug": "weapon-of-destiny",
-      "tier": "A",
-      "ref": "mechanical:mana_scaling"
-    },
-    {
-      "champion": "veigar",
       "augment": "Adaptive Ward",
       "augmentSlug": "adaptive-ward",
       "tier": "B",
@@ -76664,6 +76580,13 @@
       "champion": "veigar",
       "augment": "Urf's Champion",
       "augmentSlug": "quest-urfs-champion",
+      "tier": "C",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "veigar",
+      "augment": "Weapon of Destiny",
+      "augmentSlug": "weapon-of-destiny",
       "tier": "C",
       "ref": "mechanical:attack_speed"
     },
@@ -77565,13 +77488,6 @@
     },
     {
       "champion": "vex",
-      "augment": "Weapon of Destiny",
-      "augmentSlug": "weapon-of-destiny",
-      "tier": "A",
-      "ref": "mechanical:mana_scaling"
-    },
-    {
-      "champion": "vex",
       "augment": "Adaptive Ward",
       "augmentSlug": "adaptive-ward",
       "tier": "B",
@@ -77989,6 +77905,13 @@
       "augmentSlug": "warlock-juicebox",
       "tier": "C",
       "ref": "mechanical:lifesteal"
+    },
+    {
+      "champion": "vex",
+      "augment": "Weapon of Destiny",
+      "augmentSlug": "weapon-of-destiny",
+      "tier": "C",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "vex",
@@ -79301,13 +79224,6 @@
     },
     {
       "champion": "viktor",
-      "augment": "Weapon of Destiny",
-      "augmentSlug": "weapon-of-destiny",
-      "tier": "A",
-      "ref": "mechanical:mana_scaling"
-    },
-    {
-      "champion": "viktor",
       "augment": "Adaptive Ward",
       "augmentSlug": "adaptive-ward",
       "tier": "B",
@@ -79485,6 +79401,13 @@
       "champion": "viktor",
       "augment": "Warlock Juicebox",
       "augmentSlug": "warlock-juicebox",
+      "tier": "B",
+      "ref": "mechanical:lifesteal"
+    },
+    {
+      "champion": "viktor",
+      "augment": "Weapon of Destiny",
+      "augmentSlug": "weapon-of-destiny",
       "tier": "B",
       "ref": "mechanical:lifesteal"
     },
@@ -81541,13 +81464,6 @@
     },
     {
       "champion": "xerath",
-      "augment": "Weapon of Destiny",
-      "augmentSlug": "weapon-of-destiny",
-      "tier": "A",
-      "ref": "mechanical:mana_scaling"
-    },
-    {
-      "champion": "xerath",
       "augment": "Adaptive Ward",
       "augmentSlug": "adaptive-ward",
       "tier": "B",
@@ -81914,6 +81830,13 @@
       "champion": "xerath",
       "augment": "Upgrade Sheen",
       "augmentSlug": "upgrade-sheen",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "xerath",
+      "augment": "Weapon of Destiny",
+      "augmentSlug": "weapon-of-destiny",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -86451,7 +86374,7 @@
       "augment": "Weapon of Destiny",
       "augmentSlug": "weapon-of-destiny",
       "tier": "C",
-      "ref": "mechanical:mana_scaling"
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "zac",
@@ -87484,13 +87407,6 @@
     },
     {
       "champion": "ziggs",
-      "augment": "Weapon of Destiny",
-      "augmentSlug": "weapon-of-destiny",
-      "tier": "A",
-      "ref": "mechanical:mana_scaling"
-    },
-    {
-      "champion": "ziggs",
       "augment": "Adaptive Ward",
       "augmentSlug": "adaptive-ward",
       "tier": "B",
@@ -87875,6 +87791,13 @@
       "ref": "mechanical:ad_scaling"
     },
     {
+      "champion": "ziggs",
+      "augment": "Weapon of Destiny",
+      "augmentSlug": "weapon-of-destiny",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
       "champion": "zilean",
       "augment": "Jeweled Gauntlet",
       "augmentSlug": "jeweled-gauntlet",
@@ -88006,13 +87929,6 @@
       "augmentSlug": "upgrade-ravenous-hydra",
       "tier": "A",
       "ref": "mechanical:on_cast"
-    },
-    {
-      "champion": "zilean",
-      "augment": "Weapon of Destiny",
-      "augmentSlug": "weapon-of-destiny",
-      "tier": "A",
-      "ref": "mechanical:mana_scaling"
     },
     {
       "champion": "zilean",
@@ -88459,6 +88375,13 @@
       "champion": "zilean",
       "augment": "Urf's Champion",
       "augmentSlug": "quest-urfs-champion",
+      "tier": "C",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "zilean",
+      "augment": "Weapon of Destiny",
+      "augmentSlug": "weapon-of-destiny",
       "tier": "C",
       "ref": "mechanical:attack_speed"
     },
