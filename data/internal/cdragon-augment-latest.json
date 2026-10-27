@@ -5,7 +5,7 @@
   "lane": "live",
   "source_version": "16.21.8298620+branch.releases-16-21.content.release",
   "source_patch_label": "26.21",
-  "observed_at": "2026-10-25T23:58:04.956630Z",
+  "observed_at": "2026-10-27T06:41:08.170338Z",
   "source_url": "",
   "entities": [
     {
@@ -2380,11 +2380,7 @@
       },
       "id": "ARAM_RabbleRousing",
       "names": {
-        "en": "Rejuvenation",
-        "ja": "扇動者",
-        "ko": "선동",
-        "zh-CN": "古式佳酿",
-        "zh-TW": "煽動群眾"
+        "en": "Rejuvenation"
       },
       "slug": "rabble-rousing"
     },

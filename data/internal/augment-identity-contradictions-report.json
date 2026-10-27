@@ -4,7 +4,7 @@
     "identity": 0,
     "existence": 11,
     "rarity": 0,
-    "availability": 59
+    "availability": 58
   },
   "identity": [],
   "existence": [
@@ -481,13 +481,6 @@
       "source": "internal_augments",
       "augmentNameId": "WindBeneathBlade",
       "name": "Wind Beneath Blade",
-      "signal": "internal_removed_but_cdragon_registry_present",
-      "note": "Registry presence is definition only; this is reported, not resolved."
-    },
-    {
-      "source": "internal_augments",
-      "augmentNameId": "Upgrade_SwordOfBlossom",
-      "name": "Upgrade Sword of Blossoming Dawn",
       "signal": "internal_removed_but_cdragon_registry_present",
       "note": "Registry presence is definition only; this is reported, not resolved."
     },
