@@ -39,6 +39,7 @@ import gzip
 import hashlib
 import json
 import os
+import random
 import secrets
 import sqlite3
 import ssl
@@ -66,6 +67,10 @@ DEFAULT_ENDPOINT = "https://wasfun.lol/api/telemetry/upload"
 DEFAULT_STATE_DIR = Path.home() / ".wasfun-crawler"
 HISTORY_PAGE = 20  # the LCU keeps about the last 20 games per player
 REVISIT_MS = 24 * 3600 * 1000  # a player's next ~20 games take about a day
+# A page with no current-patch Mayhem game (an SR or ARAM regular) costs a
+# request and feeds nothing, so that player waits a week.
+IDLE_REVISIT_MS = 7 * 24 * 3600 * 1000
+JITTER = 0.3  # +-30% on the request interval
 SERVER_BATCH_LIMIT = 100  # parseBatch rejects bigger batches
 
 
@@ -79,11 +84,18 @@ def parse_lockfile(text: str) -> tuple[int, str]:
 
 
 def client_patch(version: object) -> str | None:
-    """LCU build string "16.21.712.1234" -> "16.21" (the overlay keeps this form too)."""
+    """LCU build string "16.21.712.1234" -> "16.21", the client's own numbering."""
     parts = str(version or "").split(".")
     if len(parts) < 2 or not parts[0].isdigit() or not parts[1].isdigit():
         return None
     return f"{int(parts[0])}.{int(parts[1])}"
+
+
+def site_patch(client: str) -> str:
+    """Client "16.21" -> the year-based "26.21" that pipeline-status, ARAMKit and
+    the telemetry loader use (client major + 10, as in aramgg_normalize)."""
+    major, minor = client.split(".")
+    return f"{int(major) + 10}.{minor}"
 
 
 def game_hash(game_id: object) -> str:
@@ -107,16 +119,22 @@ def queue_id(game: dict) -> int:
     return MODE_TO_QUEUE.get(str(game.get("gameMode", "")), -1)
 
 
-def mayhem_game_ids(history: object, patch: str | None) -> list[str]:
-    """Mayhem games in a history page, on the current patch when one is known."""
-    ids = []
+def mayhem_games(history: object, patch: str | None) -> list[tuple[str, int]]:
+    """(gameId, gameCreation ms) of the Mayhem games in a history page, on the
+    current client patch when one is known."""
+    games = []
     for game in history_games(history):
         if queue_id(game) != ARAM_MAYHEM_QUEUE or game.get("gameId") is None:
             continue
         if patch is not None and client_patch(game.get("gameVersion")) != patch:
             continue
-        ids.append(str(game["gameId"]))
-    return ids
+        created = game.get("gameCreation")
+        games.append((str(game["gameId"]), created if isinstance(created, int) and created > 0 else 0))
+    return games
+
+
+def mayhem_game_ids(history: object, patch: str | None) -> list[str]:
+    return [game_id for game_id, _ in mayhem_games(history, patch)]
 
 
 def participant_puuids(detail: dict) -> list[str]:
@@ -148,8 +166,8 @@ def sanitize_game(
         raise ValueError(f"not a Mayhem game (queue {detail.get('queueId')})")
     if detail.get("gameId") is None:
         raise ValueError("game is missing gameId")
-    patch = client_patch(detail.get("gameVersion"))
-    if patch is None:
+    client = client_patch(detail.get("gameVersion"))
+    if client is None:
         raise ValueError("game is missing a valid gameVersion")
     duration = detail.get("gameDuration")
     if not isinstance(duration, int) or duration <= 0:
@@ -188,7 +206,7 @@ def sanitize_game(
     return {
         "schemaVersion": 1,
         "gameHash": game_hash(detail["gameId"]),
-        "patch": patch,
+        "patch": site_patch(client),
         "queueId": ARAM_MAYHEM_QUEUE,
         "durationSeconds": duration,
         "collectedAt": collected_at,
@@ -223,18 +241,31 @@ def now_ms() -> int:
 
 # ── local state: crawl frontier and upload spool ────────────────────────────
 class State:
-    """SQLite on the crawling machine. Holds PUUIDs, so it never leaves it."""
+    """SQLite on the crawling machine. Holds PUUIDs, so it never leaves it.
+
+    game_players and the created_ms columns stay local too: they let the
+    aggregator measure how concentrated the crawl is (games per player) and cut
+    by game time, which the exported rows cannot carry."""
 
     def __init__(self, path: Path | str):
         self.db = sqlite3.connect(str(path))
         self.db.executescript(
             """
             CREATE TABLE IF NOT EXISTS players (puuid TEXT PRIMARY KEY, next_visit_ms INTEGER NOT NULL);
-            CREATE TABLE IF NOT EXISTS games (game_id TEXT PRIMARY KEY, source TEXT NOT NULL, done INTEGER NOT NULL DEFAULT 0);
+            CREATE TABLE IF NOT EXISTS games (game_id TEXT PRIMARY KEY, source TEXT NOT NULL, done INTEGER NOT NULL DEFAULT 0,
+                                              created_ms INTEGER NOT NULL DEFAULT 0);
             CREATE TABLE IF NOT EXISTS matches (game_hash TEXT PRIMARY KEY, patch TEXT NOT NULL,
-                                                body TEXT NOT NULL, uploaded INTEGER NOT NULL DEFAULT 0);
+                                                body TEXT NOT NULL, uploaded INTEGER NOT NULL DEFAULT 0,
+                                                created_ms INTEGER NOT NULL DEFAULT 0);
+            CREATE TABLE IF NOT EXISTS game_players (game_hash TEXT NOT NULL, puuid TEXT NOT NULL,
+                                                     PRIMARY KEY (game_hash, puuid));
             """
         )
+        for table in ("games", "matches"):  # databases from before created_ms
+            columns = {row[1] for row in self.db.execute(f"PRAGMA table_info({table})")}
+            if "created_ms" not in columns:
+                self.db.execute(f"ALTER TABLE {table} ADD COLUMN created_ms INTEGER NOT NULL DEFAULT 0")
+        self.db.commit()
 
     def close(self) -> None:
         self.db.close()
@@ -249,22 +280,29 @@ class State:
         ).fetchone()
         return row[0] if row else None
 
-    def visited(self, puuid: str, at_ms: int) -> None:
-        self.db.execute("UPDATE players SET next_visit_ms = ? WHERE puuid = ?", (at_ms + REVISIT_MS, puuid))
+    def visited(self, puuid: str, at_ms: int, found: bool = True) -> None:
+        wait = REVISIT_MS if found else IDLE_REVISIT_MS
+        self.db.execute("UPDATE players SET next_visit_ms = ? WHERE puuid = ?", (at_ms + wait, puuid))
         self.db.commit()
 
-    def add_game(self, game_id: str, source: str) -> None:
-        self.db.execute("INSERT OR IGNORE INTO games (game_id, source) VALUES (?, ?)", (game_id, source))
+    def add_game(self, game_id: str, source: str, created_ms: int = 0) -> None:
+        self.db.execute("INSERT OR IGNORE INTO games (game_id, source, created_ms) VALUES (?, ?, ?)",
+                        (game_id, source, created_ms))
         self.db.commit()
 
     def pending_game(self) -> tuple[str, str] | None:
-        row = self.db.execute("SELECT game_id, source FROM games WHERE done = 0 LIMIT 1").fetchone()
+        """Newest game first, so a patch's sample is not front-loaded."""
+        row = self.db.execute(
+            "SELECT game_id, source FROM games WHERE done = 0 ORDER BY created_ms DESC LIMIT 1"
+        ).fetchone()
         return (row[0], row[1]) if row else None
 
-    def finish_game(self, game_id: str, export: dict | None) -> None:
+    def finish_game(self, game_id: str, export: dict | None, puuids: list[str] = (), created_ms: int = 0) -> None:
         if export is not None:
-            self.db.execute("INSERT OR IGNORE INTO matches (game_hash, patch, body) VALUES (?, ?, ?)",
-                            (export["gameHash"], export["patch"], json.dumps(export)))
+            self.db.execute("INSERT OR IGNORE INTO matches (game_hash, patch, body, created_ms) VALUES (?, ?, ?, ?)",
+                            (export["gameHash"], export["patch"], json.dumps(export), created_ms))
+            self.db.executemany("INSERT OR IGNORE INTO game_players VALUES (?, ?)",
+                                [(export["gameHash"], puuid) for puuid in puuids])
         self.db.execute("UPDATE games SET done = 1 WHERE game_id = ?", (game_id,))
         self.db.commit()
 
@@ -385,10 +423,14 @@ class Crawler:
                                        datetime.now(timezone.utc).isoformat())
             except ValueError as error:
                 self.log(f"skip game: {error}")
-            if export is not None and export["patch"] == self.patch:
-                for puuid in participant_puuids(detail):
+            if export is not None and self.patch is not None and export["patch"] == site_patch(self.patch):
+                puuids = participant_puuids(detail)
+                for puuid in puuids:
                     self.state.add_player(puuid)
-            self.state.finish_game(game_id, export if export and export["patch"] == self.patch else None)
+                created = detail.get("gameCreation")
+                self.state.finish_game(game_id, export, puuids, created if isinstance(created, int) else 0)
+            else:
+                self.state.finish_game(game_id, None)
             return "game"
 
         puuid = self.state.due_player(self.clock())
@@ -405,9 +447,10 @@ class Crawler:
                 raise
             history = {}
         source = "owned-history" if puuid == self.own_puuid else "snowball"
-        for game_id in mayhem_game_ids(history, self.patch):
-            self.state.add_game(game_id, source)
-        self.state.visited(puuid, self.clock())
+        games = mayhem_games(history, self.patch)
+        for game_id, created_ms in games:
+            self.state.add_game(game_id, source, created_ms)
+        self.state.visited(puuid, self.clock(), found=bool(games))
         return "history"
 
 
@@ -487,7 +530,7 @@ def main(argv: list[str] | None = None) -> int:
         if time.monotonic() - last_report > 600:
             print(json.dumps({"at": datetime.now(timezone.utc).isoformat(), **state.counts()}), flush=True)
             last_report = time.monotonic()
-        time.sleep(args.interval if outcome != "idle" else 60)
+        time.sleep(args.interval * random.uniform(1 - JITTER, 1 + JITTER) if outcome != "idle" else 60)
     return 0
 
 

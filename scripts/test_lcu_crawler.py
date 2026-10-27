@@ -80,6 +80,11 @@ class PureHelpers(unittest.TestCase):
         self.assertIsNone(crawler.client_patch(""))
         self.assertIsNone(crawler.client_patch("Version 26.21"))
 
+    def test_site_patch_is_year_based(self):
+        # pipeline-status / ARAMKit / the telemetry loader say 26.21 for client 16.21
+        self.assertEqual(crawler.site_patch("16.21"), "26.21")
+        self.assertEqual(sanitize()["patch"], "26.21")
+
     def test_history_keeps_current_patch_mayhem_and_kiwi_without_queue(self):
         self.assertEqual(crawler.mayhem_game_ids(HISTORY, "16.21"), ["7012345678", "7012345000"])
         self.assertEqual(crawler.mayhem_game_ids(HISTORY, None), ["7012345678", "7012345000", "7011111111"])
@@ -167,11 +172,60 @@ class Crawl(unittest.TestCase):
         self.assertEqual(self.state.spooled(10)[0][1]["source"], "owned-history")
 
     def test_visited_players_wait_a_day(self):
+        lcu = FakeLcu(games={"9": game_with(9, [f"p{i}" for i in range(10)])},
+                      histories={"me": {"games": {"games": [{"gameId": 9, "queueId": 2400, "gameVersion": "16.21.1"}]}}})
+        c, _ = self.crawl(lcu, 2)
+        self.state.db.execute("UPDATE players SET next_visit_ms = 0 WHERE puuid != 'me'")  # only "me" is under test
+        self.state.db.execute("DELETE FROM players WHERE puuid != 'me'")
+        self.assertEqual(c.step(), "idle")
+        self.clock[0] += crawler.REVISIT_MS
+        self.assertEqual(c.step(), "history")
+
+    def test_a_page_without_mayhem_waits_a_week(self):
         lcu = FakeLcu(games={}, histories={})
-        _, outcomes = self.crawl(lcu, 2)
+        c, outcomes = self.crawl(lcu, 2)
         self.assertEqual(outcomes, ["history", "idle"])
         self.clock[0] += crawler.REVISIT_MS
-        self.assertEqual(crawler.Crawler(lcu, self.state, CHAMPIONS, AUGMENTS, clock=lambda: self.clock[0]).step(), "history")
+        self.assertEqual(c.step(), "idle")
+        self.clock[0] += crawler.IDLE_REVISIT_MS - crawler.REVISIT_MS
+        self.assertEqual(c.step(), "history")
+
+    def test_newest_game_is_read_first_and_players_stay_local(self):
+        history = {"games": {"games": [
+            {"gameId": 700, "queueId": 2400, "gameVersion": "16.21.1", "gameCreation": 1000},
+            {"gameId": 701, "queueId": 2400, "gameVersion": "16.21.1", "gameCreation": 5000},
+        ]}}
+        lcu = FakeLcu(games={"700": game_with(700, [f"a{i}" for i in range(10)]),
+                             "701": game_with(701, [f"player-b{i}" for i in range(10)])},
+                      histories={"me": history})
+        self.crawl(lcu, 2)
+        games_read = [call for call in lcu.calls if call.startswith("/lol-match-history/v1/games/")]
+        self.assertEqual(games_read, ["/lol-match-history/v1/games/701"])
+        hash_701 = crawler.game_hash(701)
+        self.assertEqual(
+            sorted(row[0] for row in self.state.db.execute("SELECT puuid FROM game_players WHERE game_hash = ?", (hash_701,))),
+            [f"player-b{i}" for i in range(10)],
+        )
+        self.assertEqual(self.state.db.execute("SELECT created_ms FROM matches").fetchone()[0],
+                         game_with(701, [])["gameCreation"])
+        # the exported body still carries no identity
+        self.assertNotIn("player-b", json.dumps(self.state.spooled(1)[0][1]))
+
+    def test_older_databases_gain_the_new_columns(self):
+        import sqlite3
+        import tempfile
+        path = Path(tempfile.mkdtemp()) / "old.sqlite"
+        db = sqlite3.connect(path)
+        db.executescript("""
+            CREATE TABLE games (game_id TEXT PRIMARY KEY, source TEXT NOT NULL, done INTEGER NOT NULL DEFAULT 0);
+            CREATE TABLE matches (game_hash TEXT PRIMARY KEY, patch TEXT NOT NULL, body TEXT NOT NULL,
+                                  uploaded INTEGER NOT NULL DEFAULT 0);
+        """)
+        db.close()
+        state = crawler.State(path)
+        self.addCleanup(state.close)
+        state.add_game("1", "snowball", 42)
+        self.assertEqual(state.pending_game(), ("1", "snowball"))
 
     def test_a_game_the_client_no_longer_has_is_skipped_once(self):
         lcu = FakeLcu(games={}, histories={"me": {"games": {"games": [{"gameId": 9, "queueId": 2400, "gameVersion": "16.21.1"}]}}})
