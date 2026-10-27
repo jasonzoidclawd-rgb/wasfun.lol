@@ -1,0 +1,204 @@
+{
+ "schemaVersion": 1,
+ "gameHash": "8ab49137b78adf6bf058f3502c8143a260b510b9c17527da94b08594215441bf",
+ "patch": "16.21",
+ "queueId": 2400,
+ "durationSeconds": 1180,
+ "collectedAt": "2026-10-27T07:30:00+00:00",
+ "source": "snowball",
+ "participants": [
+  {
+   "slot": "s",
+   "team": 100,
+   "championSlug": "yasuo",
+   "augmentSlugs": [
+    "weapon-of-destiny",
+    "mystic-punch",
+    "esc-a-p-a-de"
+   ],
+   "itemIds": [
+    "3078",
+    "3153",
+    "3364"
+   ],
+   "won": true,
+   "stats": {
+    "kills": 0,
+    "deaths": 2,
+    "assists": 7,
+    "damageToChampions": 20000
+   }
+  },
+  {
+   "slot": "s",
+   "team": 100,
+   "championSlug": "ahri",
+   "augmentSlugs": [
+    "mad-scientist"
+   ],
+   "itemIds": [
+    "3153",
+    "3364"
+   ],
+   "won": true,
+   "stats": {
+    "kills": 1,
+    "deaths": 2,
+    "assists": 7,
+    "damageToChampions": 20001
+   }
+  },
+  {
+   "slot": "s",
+   "team": 100,
+   "championSlug": "garen",
+   "augmentSlugs": [
+    "the-boom-and-the-bass",
+    "a-d-a-pt"
+   ],
+   "itemIds": [
+    "3153",
+    "3364"
+   ],
+   "won": true,
+   "stats": {
+    "kills": 2,
+    "deaths": 2,
+    "assists": 7,
+    "damageToChampions": 20002
+   }
+  },
+  {
+   "slot": "s",
+   "team": 100,
+   "championSlug": "ashe",
+   "augmentSlugs": [],
+   "itemIds": [
+    "3153",
+    "3364"
+   ],
+   "won": true,
+   "stats": {
+    "kills": 3,
+    "deaths": 2,
+    "assists": 7,
+    "damageToChampions": 20003
+   }
+  },
+  {
+   "slot": "s",
+   "team": 100,
+   "championSlug": "thresh",
+   "augmentSlugs": [
+    "a-d-a-pt"
+   ],
+   "itemIds": [
+    "3153",
+    "3364"
+   ],
+   "won": true,
+   "stats": {
+    "kills": 4,
+    "deaths": 2,
+    "assists": 7,
+    "damageToChampions": 20004
+   }
+  },
+  {
+   "slot": "s",
+   "team": 200,
+   "championSlug": "teemo",
+   "augmentSlugs": [
+    "weapon-of-destiny"
+   ],
+   "itemIds": [
+    "3153",
+    "3364"
+   ],
+   "won": false,
+   "stats": {
+    "kills": 5,
+    "deaths": 2,
+    "assists": 7,
+    "damageToChampions": 20005
+   }
+  },
+  {
+   "slot": "s",
+   "team": 200,
+   "championSlug": "malphite",
+   "augmentSlugs": [
+    "mystic-punch"
+   ],
+   "itemIds": [
+    "3153",
+    "3364"
+   ],
+   "won": false,
+   "stats": {
+    "kills": 6,
+    "deaths": 2,
+    "assists": 7,
+    "damageToChampions": 20006
+   }
+  },
+  {
+   "slot": "s",
+   "team": 200,
+   "championSlug": "lux",
+   "augmentSlugs": [
+    "esc-a-p-a-de"
+   ],
+   "itemIds": [
+    "3153",
+    "3364"
+   ],
+   "won": false,
+   "stats": {
+    "kills": 7,
+    "deaths": 2,
+    "assists": 7,
+    "damageToChampions": 20007
+   }
+  },
+  {
+   "slot": "s",
+   "team": 200,
+   "championSlug": "annie",
+   "augmentSlugs": [
+    "mad-scientist"
+   ],
+   "itemIds": [
+    "3153",
+    "3364"
+   ],
+   "won": false,
+   "stats": {
+    "kills": 8,
+    "deaths": 2,
+    "assists": 7,
+    "damageToChampions": 20008
+   }
+  },
+  {
+   "slot": "s",
+   "team": 200,
+   "championSlug": "pyke",
+   "augmentSlugs": [
+    "the-boom-and-the-bass",
+    "roster-99999"
+   ],
+   "itemIds": [
+    "3153",
+    "3364"
+   ],
+   "won": false,
+   "stats": {
+    "kills": 9,
+    "deaths": 2,
+    "assists": 7,
+    "damageToChampions": 20009
+   }
+  }
+ ]
+}
