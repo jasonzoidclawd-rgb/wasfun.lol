@@ -9,6 +9,7 @@ import { PlanTabMeta } from "@/components/champion-plans/PlanTabMeta";
 import { loadChampionChanges } from "@/lib/champions/broadcast-rows";
 import { hasPickRateCoverage } from "@/lib/champions/pick-rate-coverage";
 import { localizedName, type LocalizedNameRecord } from "@/lib/i18n/localized-name";
+import { AlsoCalled } from "@/components/entities/AlsoCalled";
 import { memberExtrasEnabled } from "@/lib/plans/flags";
 import { loadChampionHistory, loadChampionLetters, loadPatchState } from "@/lib/score/pack";
 
@@ -94,6 +95,7 @@ export async function ChampionHeader({
             <div className="mt-2 text-[15px] font-medium leading-[1.3] text-[var(--color-text-secondary)]">
               {(champ.tags ?? []).map(roleLabel).join(" · ")}
             </div>
+            <AlsoCalled kind="champions" entityKey={slug} locale={locale} />
             {memberExtrasEnabled() && (
               <ChampionHistoryLine
                 history={loadChampionHistory()?.get(slug) ?? null}

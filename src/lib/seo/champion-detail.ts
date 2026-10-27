@@ -1,6 +1,8 @@
 import type { ChampionDetailChampion } from "@/lib/champions/detail-data";
 
 type ChampionDetailJsonLdOptions = {
+  /** Other names players search it by (public/data/aliases, shown aliases only). */
+  alternateNames?: string[];
   url: string;
   homeUrl: string;
   championsUrl: string;
@@ -96,6 +98,7 @@ export function buildChampionDetailJsonLd(
         "@id": championId,
         name: options.name,
         identifier: champion.slug,
+        ...(options.alternateNames?.length ? { alternateName: options.alternateNames } : {}),
         description,
         inLanguage: locale,
         ...(champion.title ? { additionalName: champion.title } : {}),

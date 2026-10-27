@@ -1,5 +1,7 @@
 "use client";
 
+import { useEntityAliases } from "@/lib/aliases/use-aliases";
+import { searchMatches } from "@/lib/aliases/entity-aliases";
 import { useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
@@ -15,11 +17,12 @@ export function PlanPicker({ champions }: { champions: PickerChampion[] }) {
   const locale = useLocale();
   const m = useChampionPlanMeter();
   const [q, setQ] = useState("");
+  const aliases = useEntityAliases(q.trim() !== "");
   const bySlug = useMemo(() => new Map(champions.map((c) => [c.slug, c])), [champions]);
   const tiles = useMemo(() => {
     const s = q.trim().toLowerCase();
-    return champions.filter((c) => !s || `${c.name} ${c.en}`.toLowerCase().includes(s)).sort((a, b) => a.name.localeCompare(b.name, locale));
-  }, [champions, q, locale]);
+    return champions.filter((c) => !s || searchMatches(s, [c.name, c.en], aliases.champions[c.slug])).sort((a, b) => a.name.localeCompare(b.name, locale));
+  }, [champions, q, locale, aliases.champions]);
   const gradeLabel = (tier?: string | null) => {
     const grade = frameGrade(tier);
     return grade ? tb("tierGrade", { grade }) : undefined;

@@ -4,6 +4,8 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Link } from "@/i18n/navigation";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { AlsoCalled } from "@/components/entities/AlsoCalled";
+import { aliasesForPage } from "@/lib/aliases/load-aliases";
 import type { Locale } from "@/i18n/routing";
 import { PRERENDERED_LOCALES } from "@/i18n/locales";
 import { localizedName, nativeDescription, type LocalizedDescriptionRecord } from "@/lib/i18n/localized-name";
@@ -32,7 +34,7 @@ import { SynergyReveal } from "@/components/augments/SynergyReveal";
 import { Delta } from "@/components/ui/broadcast";
 import { StatsFreshLine } from "@/components/ui/StatsFreshLine";
 import { loadAugmentStats, loadChanges } from "@/lib/augments/broadcast-stats";
-import { pageMetadata } from "@/lib/seo/page-metadata";
+import { pageMetadata, withAliases } from "@/lib/seo/page-metadata";
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -120,8 +122,9 @@ export async function generateMetadata({
     silver: tChamp("silver"),
   }[augment.rarity];
   const route = `/augments/${augment.slug}`;
+  const tc = await getTranslations({ locale, namespace: "common" });
   const title = t("metaDetailTitle", { name, rarity });
-  const description = t("metaDetailDescription", { name, rarity });
+  const description = withAliases(t("metaDetailDescription", { name, rarity }), aliasesForPage("augments", augment.slug, locale).description, tc);
   return pageMetadata({ locale, path: route, title, description });
 }
 
@@ -176,6 +179,7 @@ export default async function AugmentDetailPage({
   const pageUrl = localizedUrl(route, locale as Locale);
   const augmentJsonLd = buildAugmentDetailJsonLd(augment, locale, {
     url: pageUrl,
+    alternateNames: aliasesForPage("augments", augment.slug, locale).alternateNames,
     homeUrl: localizedUrl("/", locale as Locale),
     name: augmentName,
     // The wiki text is English; other locales use the client's own description
@@ -295,6 +299,7 @@ export default async function AugmentDetailPage({
                   <span className="sr-only">{t("detailKitSynergy")}: </span>
                   {kitLine}
                 </div>
+                <AlsoCalled kind="augments" entityKey={augment.slug} locale={locale} />
               </div>
             </div>
             <div className="flex flex-col items-start gap-2.5">

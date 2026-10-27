@@ -1,0 +1,2956 @@
+{
+  "$comment": "Curated aliases for this language: other names players search a champion, augment or item by. Every row needs kind (abbrev, nickname, hero-name, cross-region, english) and source: a URL where the alias is seen in use, tencent:…, riot:…, owner:YYYY-MM-DD, or draft (search only, never shown). \"show\": false keeps a sourced row search-only (a misspelling, a name several champions share, a nickname not fit for the page). Items may be keyed by id or by English name (every item id with that name). English short forms in en.json also reach the other languages. scripts/build_entity_aliases.py merges these with names derived from Riot and Tencent data into public/data/aliases/.",
+  "champions": {
+    "aatrox": [
+      {
+        "alias": "伊利丹",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      },
+      {
+        "alias": "劍魔",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      },
+      {
+        "alias": "阿戳師",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html"
+      }
+    ],
+    "ahri": [
+      {
+        "alias": "九尾",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html",
+        "show": false
+      },
+      {
+        "alias": "九尾狐",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html",
+        "show": false
+      },
+      {
+        "alias": "狐女",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      },
+      {
+        "alias": "狐狸",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html"
+      }
+    ],
+    "akali": [
+      {
+        "alias": "護士",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html",
+        "show": false
+      },
+      {
+        "alias": "阿卡",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html",
+        "show": false
+      }
+    ],
+    "alistar": [
+      {
+        "alias": "牛",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1420970355.A.E32.html",
+        "show": false
+      }
+    ],
+    "amumu": [
+      {
+        "alias": "mumu",
+        "kind": "abbrev",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html",
+        "show": false
+      },
+      {
+        "alias": "哭哭",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      },
+      {
+        "alias": "姆姆",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html"
+      },
+      {
+        "alias": "木乃伊",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html",
+        "show": false
+      }
+    ],
+    "anivia": [
+      {
+        "alias": "冰鳥",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1420970355.A.E32.html"
+      }
+    ],
+    "annie": [
+      {
+        "alias": "熊女",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      }
+    ],
+    "ashe": [
+      {
+        "alias": "人妻",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html",
+        "show": false
+      },
+      {
+        "alias": "太太",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html",
+        "show": false
+      },
+      {
+        "alias": "艾C",
+        "kind": "abbrev",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      }
+    ],
+    "azir": [
+      {
+        "alias": "沙皇",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html"
+      },
+      {
+        "alias": "砂皇",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html",
+        "show": false
+      }
+    ],
+    "blitzcrank": [
+      {
+        "alias": "Blitz",
+        "kind": "abbrev",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html",
+        "show": false
+      },
+      {
+        "alias": "GG人",
+        "kind": "abbrev",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html",
+        "show": false
+      },
+      {
+        "alias": "機器人",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1420970355.A.E32.html"
+      }
+    ],
+    "brand": [
+      {
+        "alias": "火人",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1420970355.A.E32.html"
+      }
+    ],
+    "braum": [
+      {
+        "alias": "翹鬍子",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html",
+        "show": false
+      }
+    ],
+    "caitlyn": [
+      {
+        "alias": "Cait",
+        "kind": "abbrev",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html",
+        "show": false
+      },
+      {
+        "alias": "凱特",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1420970355.A.E32.html"
+      },
+      {
+        "alias": "女警",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html"
+      },
+      {
+        "alias": "警長",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html"
+      }
+    ],
+    "cassiopeia": [
+      {
+        "alias": "Cass",
+        "kind": "abbrev",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      },
+      {
+        "alias": "蛇女",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1420970355.A.E32.html"
+      }
+    ],
+    "chogath": [
+      {
+        "alias": "Cho",
+        "kind": "abbrev",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html",
+        "show": false
+      },
+      {
+        "alias": "大蝦",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      },
+      {
+        "alias": "大蟲",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      }
+    ],
+    "corki": [
+      {
+        "alias": "飛機",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1420970355.A.E32.html"
+      }
+    ],
+    "darius": [
+      {
+        "alias": "大流士",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      },
+      {
+        "alias": "諾手",
+        "kind": "cross-region",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      },
+      {
+        "alias": "達叔",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html"
+      }
+    ],
+    "diana": [
+      {
+        "alias": "月女",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html"
+      },
+      {
+        "alias": "皎月",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html"
+      }
+    ],
+    "draven": [
+      {
+        "alias": "瑞文",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      }
+    ],
+    "drmundo": [
+      {
+        "alias": "Mundo",
+        "kind": "abbrev",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html",
+        "show": false
+      },
+      {
+        "alias": "菜刀",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      },
+      {
+        "alias": "蒙多",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1420970355.A.E32.html"
+      }
+    ],
+    "elise": [
+      {
+        "alias": "蜘蛛",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1420970355.A.E32.html"
+      }
+    ],
+    "evelynn": [
+      {
+        "alias": "Eve",
+        "kind": "abbrev",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html",
+        "show": false
+      },
+      {
+        "alias": "寡婦",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      }
+    ],
+    "ezreal": [
+      {
+        "alias": "EZ",
+        "kind": "abbrev",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1420970355.A.E32.html",
+        "show": false
+      },
+      {
+        "alias": "Ez",
+        "kind": "abbrev",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html",
+        "show": false
+      },
+      {
+        "alias": "伊澤",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html"
+      },
+      {
+        "alias": "小水槍",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html",
+        "show": false
+      }
+    ],
+    "fiddlesticks": [
+      {
+        "alias": "Fiddle",
+        "kind": "abbrev",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html",
+        "show": false
+      },
+      {
+        "alias": "稻草人",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1420970355.A.E32.html"
+      },
+      {
+        "alias": "草人",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html"
+      }
+    ],
+    "fiora": [
+      {
+        "alias": "劍女",
+        "kind": "cross-region",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      },
+      {
+        "alias": "劍姬",
+        "kind": "cross-region",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      }
+    ],
+    "fizz": [
+      {
+        "alias": "史迪奇",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      },
+      {
+        "alias": "小魚人",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      },
+      {
+        "alias": "漁夫",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      },
+      {
+        "alias": "調皮小飛",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html",
+        "show": false
+      },
+      {
+        "alias": "魚人",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html",
+        "show": false
+      }
+    ],
+    "galio": [
+      {
+        "alias": "杜蘭德石像",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html",
+        "show": false
+      }
+    ],
+    "gangplank": [
+      {
+        "alias": "GP",
+        "kind": "abbrev",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html",
+        "show": false
+      },
+      {
+        "alias": "剛普",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1420970355.A.E32.html"
+      },
+      {
+        "alias": "海盜",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html"
+      },
+      {
+        "alias": "船長",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html"
+      }
+    ],
+    "gragas": [
+      {
+        "alias": "酒桶",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1420970355.A.E32.html"
+      }
+    ],
+    "graves": [
+      {
+        "alias": "大叔",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html",
+        "show": false
+      },
+      {
+        "alias": "男槍",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html"
+      }
+    ],
+    "hecarim": [
+      {
+        "alias": "人馬",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1420970355.A.E32.html"
+      },
+      {
+        "alias": "小馬",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      }
+    ],
+    "heimerdinger": [
+      {
+        "alias": "Heimer",
+        "kind": "abbrev",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      },
+      {
+        "alias": "泡麵",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1420970355.A.E32.html"
+      },
+      {
+        "alias": "泡麵頭",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html"
+      }
+    ],
+    "irelia": [
+      {
+        "alias": "IRE",
+        "kind": "abbrev",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1420970355.A.E32.html",
+        "show": false
+      },
+      {
+        "alias": "Ire",
+        "kind": "abbrev",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html",
+        "show": false
+      },
+      {
+        "alias": "伊瑞",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1522172446.A.0EF.html",
+        "show": false
+      },
+      {
+        "alias": "刀女",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1522172446.A.0EF.html",
+        "show": false
+      },
+      {
+        "alias": "刀妹",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html"
+      },
+      {
+        "alias": "刀鋒",
+        "kind": "cross-region",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      },
+      {
+        "alias": "女刀",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1522172446.A.0EF.html",
+        "show": false
+      }
+    ],
+    "janna": [
+      {
+        "alias": "風女",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html"
+      }
+    ],
+    "jarvaniv": [
+      {
+        "alias": "J4",
+        "kind": "abbrev",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1420970355.A.E32.html",
+        "show": false
+      },
+      {
+        "alias": "呂布",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      },
+      {
+        "alias": "嘉文",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html"
+      },
+      {
+        "alias": "王子",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      },
+      {
+        "alias": "皇子",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html"
+      }
+    ],
+    "jax": [
+      {
+        "alias": "武器大師",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      },
+      {
+        "alias": "身上有眼",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      }
+    ],
+    "jayce": [
+      {
+        "alias": "JC",
+        "kind": "abbrev",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html",
+        "show": false
+      },
+      {
+        "alias": "好男人",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      }
+    ],
+    "jinx": [
+      {
+        "alias": "病嬌",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html",
+        "show": false
+      },
+      {
+        "alias": "金克斯",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      }
+    ],
+    "karma": [
+      {
+        "alias": "大嬸",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      }
+    ],
+    "karthus": [
+      {
+        "alias": "死哥",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1420970355.A.E32.html"
+      },
+      {
+        "alias": "死歌",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1420970355.A.E32.html"
+      }
+    ],
+    "kassadin": [
+      {
+        "alias": "Kass",
+        "kind": "abbrev",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html",
+        "show": false
+      },
+      {
+        "alias": "卡丁丁",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html"
+      }
+    ],
+    "katarina": [
+      {
+        "alias": "Kata",
+        "kind": "abbrev",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html",
+        "show": false
+      },
+      {
+        "alias": "卡特",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1420970355.A.E32.html"
+      },
+      {
+        "alias": "女刀",
+        "kind": "cross-region",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      }
+    ],
+    "kayle": [
+      {
+        "alias": "天使",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html",
+        "show": false
+      }
+    ],
+    "kennen": [
+      {
+        "alias": "凱南",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      },
+      {
+        "alias": "松鼠",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      },
+      {
+        "alias": "皮卡丘",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html",
+        "show": false
+      },
+      {
+        "alias": "電耗子",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      }
+    ],
+    "khazix": [
+      {
+        "alias": "螳螂",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html"
+      },
+      {
+        "alias": "蟑螂",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html"
+      },
+      {
+        "alias": "飛天螳螂",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html"
+      }
+    ],
+    "kogmaw": [
+      {
+        "alias": "Kog",
+        "kind": "abbrev",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html",
+        "show": false
+      },
+      {
+        "alias": "大嘴",
+        "kind": "cross-region",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      },
+      {
+        "alias": "摳毛",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      }
+    ],
+    "leblanc": [
+      {
+        "alias": "LB",
+        "kind": "abbrev",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      },
+      {
+        "alias": "Lb",
+        "kind": "abbrev",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html",
+        "show": false
+      },
+      {
+        "alias": "Leb",
+        "kind": "abbrev",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html",
+        "show": false
+      },
+      {
+        "alias": "詐欺師",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html",
+        "show": false
+      },
+      {
+        "alias": "詭術妖姬",
+        "kind": "cross-region",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      }
+    ],
+    "leesin": [
+      {
+        "alias": "LEE",
+        "kind": "abbrev",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1420970355.A.E32.html",
+        "show": false
+      },
+      {
+        "alias": "Lee",
+        "kind": "abbrev",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html",
+        "show": false
+      },
+      {
+        "alias": "盲僧",
+        "kind": "cross-region",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      },
+      {
+        "alias": "給酷",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      }
+    ],
+    "leona": [
+      {
+        "alias": "女坦",
+        "kind": "cross-region",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      },
+      {
+        "alias": "日女",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      }
+    ],
+    "lissandra": [
+      {
+        "alias": "Liss",
+        "kind": "abbrev",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      },
+      {
+        "alias": "冰女",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html"
+      },
+      {
+        "alias": "李三爪",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      },
+      {
+        "alias": "梨山爪",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      },
+      {
+        "alias": "里三爪",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html",
+        "show": false
+      },
+      {
+        "alias": "阿麗",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html",
+        "show": false
+      }
+    ],
+    "lux": [
+      {
+        "alias": "光女",
+        "kind": "cross-region",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      }
+    ],
+    "malphite": [
+      {
+        "alias": "Malph",
+        "kind": "abbrev",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html",
+        "show": false
+      },
+      {
+        "alias": "石頭人",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1420970355.A.E32.html"
+      },
+      {
+        "alias": "馬肥",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html",
+        "show": false
+      }
+    ],
+    "malzahar": [
+      {
+        "alias": "Malz",
+        "kind": "abbrev",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      },
+      {
+        "alias": "馬扎",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      },
+      {
+        "alias": "馬爾哈哈",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html",
+        "show": false
+      }
+    ],
+    "maokai": [
+      {
+        "alias": "樹人",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1420970355.A.E32.html"
+      },
+      {
+        "alias": "神木",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html",
+        "show": false
+      }
+    ],
+    "masteryi": [
+      {
+        "alias": "Yi",
+        "kind": "abbrev",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html",
+        "show": false
+      },
+      {
+        "alias": "劍聖",
+        "kind": "cross-region",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      },
+      {
+        "alias": "易大",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html",
+        "show": false
+      }
+    ],
+    "missfortune": [
+      {
+        "alias": "MF",
+        "kind": "abbrev",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html",
+        "show": false
+      },
+      {
+        "alias": "好運",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html",
+        "show": false
+      }
+    ],
+    "monkeyking": [
+      {
+        "alias": "猴子",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1420970355.A.E32.html"
+      }
+    ],
+    "mordekaiser": [
+      {
+        "alias": "Mord",
+        "kind": "abbrev",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html",
+        "show": false
+      },
+      {
+        "alias": "Morde",
+        "kind": "abbrev",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      },
+      {
+        "alias": "金屬大師",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      },
+      {
+        "alias": "鋼鐵人",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      },
+      {
+        "alias": "魔鬥",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html"
+      }
+    ],
+    "morgana": [
+      {
+        "alias": "Morg",
+        "kind": "abbrev",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html",
+        "show": false
+      }
+    ],
+    "nami": [
+      {
+        "alias": "人魚",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html"
+      },
+      {
+        "alias": "海女",
+        "kind": "cross-region",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      },
+      {
+        "alias": "魚",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      }
+    ],
+    "nasus": [
+      {
+        "alias": "狗頭",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html"
+      },
+      {
+        "alias": "狗頭人",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      }
+    ],
+    "nautilus": [
+      {
+        "alias": "Naut",
+        "kind": "abbrev",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      },
+      {
+        "alias": "Nauti",
+        "kind": "abbrev",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      },
+      {
+        "alias": "海巨人",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html"
+      },
+      {
+        "alias": "潛水人",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      },
+      {
+        "alias": "鸚鵡螺",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html"
+      }
+    ],
+    "nidalee": [
+      {
+        "alias": "Nid",
+        "kind": "abbrev",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html",
+        "show": false
+      },
+      {
+        "alias": "豹女",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html"
+      },
+      {
+        "alias": "貓女",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      }
+    ],
+    "nocturne": [
+      {
+        "alias": "Noc",
+        "kind": "abbrev",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html",
+        "show": false
+      },
+      {
+        "alias": "夢魘",
+        "kind": "cross-region",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      }
+    ],
+    "nunu": [
+      {
+        "alias": "奴奴",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      },
+      {
+        "alias": "雪人",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html"
+      },
+      {
+        "alias": "雪球",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      }
+    ],
+    "olaf": [
+      {
+        "alias": "40趴",
+        "kind": "abbrev",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      }
+    ],
+    "orianna": [
+      {
+        "alias": "Ori",
+        "kind": "abbrev",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      },
+      {
+        "alias": "球女",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1420970355.A.E32.html",
+        "show": false
+      },
+      {
+        "alias": "發條",
+        "kind": "cross-region",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      }
+    ],
+    "pantheon": [
+      {
+        "alias": "斯巴達",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html"
+      }
+    ],
+    "poppy": [
+      {
+        "alias": "毒饅頭",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      }
+    ],
+    "quinn": [
+      {
+        "alias": "QN",
+        "kind": "abbrev",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html",
+        "show": false
+      }
+    ],
+    "rammus": [
+      {
+        "alias": "OK",
+        "kind": "abbrev",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html",
+        "show": false
+      },
+      {
+        "alias": "歐給",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html",
+        "show": false
+      },
+      {
+        "alias": "烏龜",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1420970355.A.E32.html"
+      },
+      {
+        "alias": "犰狳",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html"
+      }
+    ],
+    "reksai": [
+      {
+        "alias": "雷克薩",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html",
+        "show": false
+      }
+    ],
+    "renekton": [
+      {
+        "alias": "Rene",
+        "kind": "abbrev",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      },
+      {
+        "alias": "鱷魚",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1420970355.A.E32.html"
+      }
+    ],
+    "rengar": [
+      {
+        "alias": "奶油獅",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html"
+      },
+      {
+        "alias": "獅子",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1420970355.A.E32.html"
+      }
+    ],
+    "riven": [
+      {
+        "alias": "兔女郎",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      },
+      {
+        "alias": "瑞文",
+        "kind": "cross-region",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      }
+    ],
+    "rumble": [
+      {
+        "alias": "藍博",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      }
+    ],
+    "ryze": [
+      {
+        "alias": "光頭",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html",
+        "show": false
+      },
+      {
+        "alias": "瑞茲",
+        "kind": "cross-region",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      }
+    ],
+    "sejuani": [
+      {
+        "alias": "豬仔子",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1516276905.A.819.html",
+        "show": false
+      },
+      {
+        "alias": "豬女",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1420970355.A.E32.html"
+      },
+      {
+        "alias": "豬妹",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1516276905.A.819.html",
+        "show": false
+      },
+      {
+        "alias": "賽豬阿妮",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      },
+      {
+        "alias": "野豬妹",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html",
+        "show": false
+      }
+    ],
+    "shaco": [
+      {
+        "alias": "小丑",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1420970355.A.E32.html"
+      },
+      {
+        "alias": "蝦口",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html",
+        "show": false
+      }
+    ],
+    "shyvana": [
+      {
+        "alias": "龍女",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1420970355.A.E32.html"
+      }
+    ],
+    "singed": [
+      {
+        "alias": "光頭",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      },
+      {
+        "alias": "慢跑伯",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html",
+        "show": false
+      }
+    ],
+    "sion": [
+      {
+        "alias": "小火車",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html",
+        "show": false
+      },
+      {
+        "alias": "火車",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html",
+        "show": false
+      }
+    ],
+    "sivir": [
+      {
+        "alias": "輪子大媽",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      }
+    ],
+    "skarner": [
+      {
+        "alias": "蠍子",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1420970355.A.E32.html"
+      }
+    ],
+    "sona": [
+      {
+        "alias": "初音",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      },
+      {
+        "alias": "琴仙",
+        "kind": "cross-region",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      },
+      {
+        "alias": "琴女",
+        "kind": "cross-region",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      }
+    ],
+    "soraka": [
+      {
+        "alias": "奶媽",
+        "kind": "cross-region",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html",
+        "show": false
+      },
+      {
+        "alias": "捐血機",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html",
+        "show": false
+      },
+      {
+        "alias": "救護車",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html",
+        "show": false
+      }
+    ],
+    "swain": [
+      {
+        "alias": "烏鴉",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html"
+      }
+    ],
+    "syndra": [
+      {
+        "alias": "元首",
+        "kind": "cross-region",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      },
+      {
+        "alias": "球女",
+        "kind": "cross-region",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      }
+    ],
+    "tahmkench": [
+      {
+        "alias": "蛤罵",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1516276905.A.819.html",
+        "show": false
+      },
+      {
+        "alias": "蟾蜍",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1516276905.A.819.html",
+        "show": false
+      },
+      {
+        "alias": "青蛙",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1516276905.A.819.html",
+        "show": false
+      }
+    ],
+    "taliyah": [
+      {
+        "alias": "岩雀",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1516276905.A.819.html",
+        "show": false
+      }
+    ],
+    "talon": [
+      {
+        "alias": "男刀",
+        "kind": "cross-region",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      }
+    ],
+    "taric": [
+      {
+        "alias": "寶石",
+        "kind": "cross-region",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      }
+    ],
+    "teemo": [
+      {
+        "alias": "T毛",
+        "kind": "abbrev",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html",
+        "show": false
+      },
+      {
+        "alias": "剔毛",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      },
+      {
+        "alias": "踢毛",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      }
+    ],
+    "thresh": [
+      {
+        "alias": "燈籠",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      },
+      {
+        "alias": "錘石",
+        "kind": "cross-region",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      },
+      {
+        "alias": "雷西",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html"
+      }
+    ],
+    "tristana": [
+      {
+        "alias": "Tris",
+        "kind": "abbrev",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html",
+        "show": false
+      },
+      {
+        "alias": "小炮",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html",
+        "show": false
+      },
+      {
+        "alias": "小砲",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html"
+      },
+      {
+        "alias": "泡娘",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1420970355.A.E32.html",
+        "show": false
+      },
+      {
+        "alias": "炮娘",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1420970355.A.E32.html",
+        "show": false
+      },
+      {
+        "alias": "砲娘",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1420970355.A.E32.html"
+      }
+    ],
+    "trundle": [
+      {
+        "alias": "Troll",
+        "kind": "abbrev",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      },
+      {
+        "alias": "山怪",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      },
+      {
+        "alias": "巨魔",
+        "kind": "cross-region",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      }
+    ],
+    "tryndamere": [
+      {
+        "alias": "Tryn",
+        "kind": "abbrev",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html",
+        "show": false
+      },
+      {
+        "alias": "蠻王",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1420970355.A.E32.html"
+      }
+    ],
+    "twistedfate": [
+      {
+        "alias": "TF",
+        "kind": "abbrev",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html",
+        "show": false
+      },
+      {
+        "alias": "卡牌",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1420970355.A.E32.html"
+      }
+    ],
+    "twitch": [
+      {
+        "alias": "老鼠",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1420970355.A.E32.html"
+      }
+    ],
+    "udyr": [
+      {
+        "alias": "無敵兒",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html",
+        "show": false
+      }
+    ],
+    "urgot": [
+      {
+        "alias": "螃蟹",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html"
+      },
+      {
+        "alias": "蟹老闆",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      }
+    ],
+    "varus": [
+      {
+        "alias": "維魯斯",
+        "kind": "cross-region",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      }
+    ],
+    "vayne": [
+      {
+        "alias": "薇恩",
+        "kind": "cross-region",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      }
+    ],
+    "veigar": [
+      {
+        "alias": "小法",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html"
+      },
+      {
+        "alias": "小法師",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html"
+      }
+    ],
+    "velkoz": [
+      {
+        "alias": "觸手",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html"
+      }
+    ],
+    "vi": [
+      {
+        "alias": "六姐",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html"
+      }
+    ],
+    "viktor": [
+      {
+        "alias": "瘋狂假面",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      }
+    ],
+    "vladimir": [
+      {
+        "alias": "Vlad",
+        "kind": "abbrev",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html",
+        "show": false
+      },
+      {
+        "alias": "吸血鬼",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1420970355.A.E32.html"
+      }
+    ],
+    "volibear": [
+      {
+        "alias": "熊",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1420970355.A.E32.html",
+        "show": false
+      }
+    ],
+    "warwick": [
+      {
+        "alias": "WW",
+        "kind": "abbrev",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      },
+      {
+        "alias": "ww",
+        "kind": "abbrev",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1420970355.A.E32.html",
+        "show": false
+      },
+      {
+        "alias": "狼人",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1420970355.A.E32.html"
+      }
+    ],
+    "xerath": [
+      {
+        "alias": "三角飯糰",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      },
+      {
+        "alias": "元太",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      },
+      {
+        "alias": "棺材",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      },
+      {
+        "alias": "澤拉斯",
+        "kind": "cross-region",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      },
+      {
+        "alias": "飯糰頭",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      }
+    ],
+    "xinzhao": [
+      {
+        "alias": "總管",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html"
+      }
+    ],
+    "yorick": [
+      {
+        "alias": "掘墓",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html"
+      }
+    ],
+    "zac": [
+      {
+        "alias": "綠色怪物",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      }
+    ],
+    "ziggs": [
+      {
+        "alias": "炸彈魔",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html"
+      }
+    ],
+    "zilean": [
+      {
+        "alias": "時光",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1385397646.A.13F.html",
+        "show": false
+      },
+      {
+        "alias": "時鐘",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html"
+      },
+      {
+        "alias": "時鐘老頭",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html",
+        "show": false
+      },
+      {
+        "alias": "老頭",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html",
+        "show": false
+      }
+    ],
+    "zyra": [
+      {
+        "alias": "花女",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1421032146.A.E51.html"
+      }
+    ]
+  },
+  "augments": {
+    "biggest-snowball-ever": [
+      {
+        "alias": "超大雪球",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1784099256.A.C34.html"
+      }
+    ],
+    "critical-missile": [
+      {
+        "alias": "爆擊沖天炮",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1784099256.A.C34.html",
+        "show": false
+      },
+      {
+        "alias": "爆擊飛彈",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1784099256.A.C34.html"
+      }
+    ],
+    "dropkick": [
+      {
+        "alias": "奪命",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1784055463.A.411.html",
+        "show": false
+      },
+      {
+        "alias": "飛踢",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1784099256.A.C34.html"
+      }
+    ],
+    "fan-the-hammer": [
+      {
+        "alias": "旋風錘",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1784099256.A.C34.html"
+      }
+    ],
+    "grandmas-chili-oil": [
+      {
+        "alias": "辣椒油",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1776830656.A.252.html"
+      },
+      {
+        "alias": "辣油",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1776830656.A.252.html"
+      },
+      {
+        "alias": "阿北的辣油",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1776830656.A.252.html",
+        "show": false
+      },
+      {
+        "alias": "阿嬤的配方",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1776830656.A.252.html",
+        "show": false
+      }
+    ],
+    "high-roller": [
+      {
+        "alias": "豪氣賭客",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1784055463.A.411.html"
+      },
+      {
+        "alias": "賭客",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1784055463.A.411.html",
+        "show": false
+      }
+    ],
+    "pressure-cooker": [
+      {
+        "alias": "壓力火鍋",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1783778389.A.33C.html",
+        "show": false
+      },
+      {
+        "alias": "火鍋",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1783778389.A.33C.html"
+      },
+      {
+        "alias": "高壓鍋",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1784055463.A.411.html"
+      }
+    ],
+    "slow-cooker": [
+      {
+        "alias": "慢燉",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1783778389.A.33C.html"
+      }
+    ],
+    "stackosaurusrex": [
+      {
+        "alias": "堆疊暴龍",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1784055463.A.411.html",
+        "show": false
+      },
+      {
+        "alias": "疊層暴龍",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1784055463.A.411.html"
+      },
+      {
+        "alias": "疊角龍",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1784055463.A.411.html",
+        "show": false
+      }
+    ],
+    "transmute-prismatic": [
+      {
+        "alias": "質變稜鏡",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1776830656.A.252.html"
+      }
+    ],
+    "upgrade-infinity-edge": [
+      {
+        "alias": "強化無盡",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1784099256.A.C34.html"
+      }
+    ]
+  },
+  "items": {
+    "Abyssal Scepter": [
+      {
+        "alias": "深淵杖",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      },
+      {
+        "alias": "骷髏杖",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      },
+      {
+        "alias": "魔抗杖",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      }
+    ],
+    "Aegis of the Legion": [
+      {
+        "alias": "軍團盾",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      }
+    ],
+    "Amplifying Tome": [
+      {
+        "alias": "20AP書",
+        "kind": "abbrev",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html",
+        "show": false
+      },
+      {
+        "alias": "435AP書",
+        "kind": "abbrev",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html",
+        "show": false
+      }
+    ],
+    "Archangel's Staff": [
+      {
+        "alias": "大天使",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      }
+    ],
+    "Atma's Impaler": [
+      {
+        "alias": "阿它馬",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      }
+    ],
+    "B. F. Sword": [
+      {
+        "alias": "BF",
+        "kind": "abbrev",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html",
+        "show": false
+      }
+    ],
+    "Banshee's Veil": [
+      {
+        "alias": "十字架",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html",
+        "show": false
+      },
+      {
+        "alias": "女妖",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      },
+      {
+        "alias": "護身符",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html",
+        "show": false
+      }
+    ],
+    "Berserker's Greaves": [
+      {
+        "alias": "攻速鞋",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      }
+    ],
+    "Bilgewater Cutlass": [
+      {
+        "alias": "母災",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html",
+        "show": false
+      }
+    ],
+    "Black Cleaver": [
+      {
+        "alias": "破防斧",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      }
+    ],
+    "Blasting Wand": [
+      {
+        "alias": "40AP杖",
+        "kind": "abbrev",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html",
+        "show": false
+      },
+      {
+        "alias": "860AP杖",
+        "kind": "abbrev",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html",
+        "show": false
+      }
+    ],
+    "Bloodthirster": [
+      {
+        "alias": "吸血劍",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      }
+    ],
+    "Boots of Mobility": [
+      {
+        "alias": "2/5鞋",
+        "kind": "abbrev",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html",
+        "show": false
+      }
+    ],
+    "Boots of Speed": [
+      {
+        "alias": "1速鞋",
+        "kind": "abbrev",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html",
+        "show": false
+      },
+      {
+        "alias": "350鞋",
+        "kind": "abbrev",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html",
+        "show": false
+      }
+    ],
+    "Boots of Swiftness": [
+      {
+        "alias": "3速鞋",
+        "kind": "abbrev",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html",
+        "show": false
+      }
+    ],
+    "Bramble Vest": [
+      {
+        "alias": "父親背心",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1677648154.A.9BD.html",
+        "show": false
+      }
+    ],
+    "Brawler's Gloves": [
+      {
+        "alias": "爆擊拳套",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      }
+    ],
+    "Catalyst the Protector": [
+      {
+        "alias": "便當盒",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html",
+        "show": false
+      }
+    ],
+    "Chain Vest": [
+      {
+        "alias": "700甲",
+        "kind": "abbrev",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      }
+    ],
+    "Chalice of Harmony": [
+      {
+        "alias": "聖杯",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html",
+        "show": false
+      },
+      {
+        "alias": "酒杯",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html",
+        "show": false
+      }
+    ],
+    "Cloak of Agility": [
+      {
+        "alias": "爆擊披風",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      }
+    ],
+    "Cloth Armor": [
+      {
+        "alias": "300甲",
+        "kind": "abbrev",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      }
+    ],
+    "Dagger": [
+      {
+        "alias": "攻速小刀",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html",
+        "show": false
+      }
+    ],
+    "Death's Dance": [
+      {
+        "alias": "分期付款",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1677648154.A.9BD.html"
+      }
+    ],
+    "Deathfire Grasp": [
+      {
+        "alias": "冥火",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      },
+      {
+        "alias": "死火",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      }
+    ],
+    "Doran's Blade": [
+      {
+        "alias": "多蘭劍",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      }
+    ],
+    "Doran's Ring": [
+      {
+        "alias": "多蘭戒",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      }
+    ],
+    "Doran's Shield": [
+      {
+        "alias": "多蘭盾",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      }
+    ],
+    "Elixir of Agility": [
+      {
+        "alias": "大綠精煉",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      }
+    ],
+    "Elixir of Brilliance": [
+      {
+        "alias": "大藍精煉",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      }
+    ],
+    "Elixir of Fortitude": [
+      {
+        "alias": "大紅精煉",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      }
+    ],
+    "Executioner's Calling": [
+      {
+        "alias": "800",
+        "kind": "abbrev",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1677648154.A.9BD.html",
+        "show": false
+      },
+      {
+        "alias": "劊子手",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      }
+    ],
+    "Faerie Charm": [
+      {
+        "alias": "母災",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html",
+        "show": false
+      }
+    ],
+    "Force of Nature": [
+      {
+        "alias": "自然之力",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      }
+    ],
+    "Frozen Heart": [
+      {
+        "alias": "冰心",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      }
+    ],
+    "Frozen Mallet": [
+      {
+        "alias": "冰槌",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      }
+    ],
+    "Giant's Belt": [
+      {
+        "alias": "1110腰帶",
+        "kind": "abbrev",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html",
+        "show": false
+      },
+      {
+        "alias": "巨人腰帶",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html",
+        "show": false
+      },
+      {
+        "alias": "腰帶",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html",
+        "show": false
+      }
+    ],
+    "Glacial Shroud": [
+      {
+        "alias": "壽衣",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      }
+    ],
+    "Guardian Angel": [
+      {
+        "alias": "天使甲",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      },
+      {
+        "alias": "復活甲",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      }
+    ],
+    "Guinsoo's Rageblade": [
+      {
+        "alias": "羊刀",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1689506494.A.4B0.html"
+      },
+      {
+        "alias": "鋼索",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      },
+      {
+        "alias": "鬼索",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1689506494.A.4B0.html"
+      }
+    ],
+    "Health Potion": [
+      {
+        "alias": "小紅",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      },
+      {
+        "alias": "紅水",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      }
+    ],
+    "Heart of Gold": [
+      {
+        "alias": "龜殼",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html",
+        "show": false
+      }
+    ],
+    "Hextech Gunblade": [
+      {
+        "alias": "槍刀",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html",
+        "show": false
+      }
+    ],
+    "Hextech Revolver": [
+      {
+        "alias": "手槍",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html",
+        "show": false
+      }
+    ],
+    "Infinity Edge": [
+      {
+        "alias": "無限",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      },
+      {
+        "alias": "無限劍",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      }
+    ],
+    "Ionian Boots of Lucidity": [
+      {
+        "alias": "-CD鞋",
+        "kind": "abbrev",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html",
+        "show": false
+      }
+    ],
+    "Kraken Slayer": [
+      {
+        "alias": "魚叉",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1677648154.A.9BD.html",
+        "show": false
+      }
+    ],
+    "Last Whisper": [
+      {
+        "alias": "1450",
+        "kind": "abbrev",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1677648154.A.9BD.html",
+        "show": false
+      },
+      {
+        "alias": "破防弓",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html",
+        "show": false
+      },
+      {
+        "alias": "耳語",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html",
+        "show": false
+      }
+    ],
+    "Leviathan": [
+      {
+        "alias": "疊甲",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html",
+        "show": false
+      },
+      {
+        "alias": "魂甲",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html",
+        "show": false
+      }
+    ],
+    "Long Sword": [
+      {
+        "alias": "長劍",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html",
+        "show": false
+      }
+    ],
+    "Madred's Bloodrazor": [
+      {
+        "alias": "綠爪",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      },
+      {
+        "alias": "血手",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      },
+      {
+        "alias": "鬼手",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      },
+      {
+        "alias": "鬼爪",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      }
+    ],
+    "Madred's Razors": [
+      {
+        "alias": "CP爪",
+        "kind": "abbrev",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html",
+        "show": false
+      },
+      {
+        "alias": "紅爪",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      }
+    ],
+    "Malady": [
+      {
+        "alias": "病毒刀",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      },
+      {
+        "alias": "病毒利刃",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      }
+    ],
+    "Mana Manipulator": [
+      {
+        "alias": "燈泡",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      }
+    ],
+    "Mana Potion": [
+      {
+        "alias": "小藍",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      },
+      {
+        "alias": "藍水",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      }
+    ],
+    "Manamune": [
+      {
+        "alias": "+魔刀",
+        "kind": "abbrev",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html",
+        "show": false
+      },
+      {
+        "alias": "水滴刀",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html",
+        "show": false
+      }
+    ],
+    "Mejai's Soulstealer": [
+      {
+        "alias": "梅甲",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1677648154.A.9BD.html",
+        "show": false
+      },
+      {
+        "alias": "梅賈",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1677648154.A.9BD.html"
+      },
+      {
+        "alias": "疊書",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      },
+      {
+        "alias": "美甲",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1677648154.A.9BD.html",
+        "show": false
+      },
+      {
+        "alias": "魂書",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      }
+    ],
+    "Mercury's Treads": [
+      {
+        "alias": "水銀鞋",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      },
+      {
+        "alias": "魔防鞋",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      }
+    ],
+    "Nashor's Tooth": [
+      {
+        "alias": "巴龍牙",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      }
+    ],
+    "Needlessly Large Rod": [
+      {
+        "alias": "烏龜杖",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html",
+        "show": false
+      },
+      {
+        "alias": "無用杖",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      }
+    ],
+    "Negatron Cloak": [
+      {
+        "alias": "魔防披風",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html",
+        "show": false
+      }
+    ],
+    "Null-Magic Mantle": [
+      {
+        "alias": "小斗篷",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html",
+        "show": false
+      }
+    ],
+    "Oracle's Elixir": [
+      {
+        "alias": "Oracle",
+        "kind": "abbrev",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html",
+        "show": false
+      },
+      {
+        "alias": "隱形藥水",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      }
+    ],
+    "Phage": [
+      {
+        "alias": "小鎚",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html",
+        "show": false
+      },
+      {
+        "alias": "木槌",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html",
+        "show": false
+      }
+    ],
+    "Phantom Dancer": [
+      {
+        "alias": "紅雙刀",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html",
+        "show": false
+      },
+      {
+        "alias": "鬼舞者",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html",
+        "show": false
+      }
+    ],
+    "Philosopher's Stone": [
+      {
+        "alias": "賢者之石",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      },
+      {
+        "alias": "跳錢石",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      }
+    ],
+    "Pickaxe": [
+      {
+        "alias": "鋤頭",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html",
+        "show": false
+      }
+    ],
+    "Plated Steelcaps": [
+      {
+        "alias": "忍者鞋",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html",
+        "show": false
+      },
+      {
+        "alias": "閃避鞋",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html",
+        "show": false
+      }
+    ],
+    "Quicksilver Sash": [
+      {
+        "alias": "頭巾",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      }
+    ],
+    "Randuin's Omen": [
+      {
+        "alias": "Omen",
+        "kind": "abbrev",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html",
+        "show": false
+      },
+      {
+        "alias": "新盾",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html",
+        "show": false
+      }
+    ],
+    "Recurve Bow": [
+      {
+        "alias": "攻速弓",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      }
+    ],
+    "Rod of Ages": [
+      {
+        "alias": "ROA",
+        "kind": "abbrev",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html",
+        "show": false
+      },
+      {
+        "alias": "時光杖",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      }
+    ],
+    "Ruby Crystal": [
+      {
+        "alias": "紅寶石",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html",
+        "show": false
+      }
+    ],
+    "Rylai's Crystal Scepter": [
+      {
+        "alias": "冰杖",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      }
+    ],
+    "Sapphire Crystal": [
+      {
+        "alias": "藍寶石",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html",
+        "show": false
+      }
+    ],
+    "Sheen": [
+      {
+        "alias": "Sheen",
+        "kind": "abbrev",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html",
+        "show": false
+      }
+    ],
+    "Shurelya's Reverie": [
+      {
+        "alias": "孫子",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html",
+        "show": false
+      }
+    ],
+    "Sorcerer's Shoes": [
+      {
+        "alias": "魔穿鞋",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      }
+    ],
+    "Soul Shroud": [
+      {
+        "alias": "黃金甲",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      }
+    ],
+    "Spirit Visage": [
+      {
+        "alias": "SV",
+        "kind": "abbrev",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html",
+        "show": false
+      }
+    ],
+    "Stinger": [
+      {
+        "alias": "刺針",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      }
+    ],
+    "Sunfire Aegis": [
+      {
+        "alias": "日炎",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      },
+      {
+        "alias": "火斗",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html",
+        "show": false
+      }
+    ],
+    "Sword of the Divine": [
+      {
+        "alias": "SOD",
+        "kind": "abbrev",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html",
+        "show": false
+      },
+      {
+        "alias": "SOTD",
+        "kind": "abbrev",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html",
+        "show": false
+      }
+    ],
+    "Sword of the Occult": [
+      {
+        "alias": "疊刀",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      },
+      {
+        "alias": "魂刀",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      }
+    ],
+    "Tear of the Goddess": [
+      {
+        "alias": "水滴",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      },
+      {
+        "alias": "眼淚",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      }
+    ],
+    "The Brutalizer": [
+      {
+        "alias": "1337",
+        "kind": "abbrev",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1689506494.A.4B0.html",
+        "show": false
+      },
+      {
+        "alias": "布魯托",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      },
+      {
+        "alias": "物穿杖",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      },
+      {
+        "alias": "狗骨頭",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1677648154.A.9BD.html",
+        "show": false
+      },
+      {
+        "alias": "骨頭杖",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      }
+    ],
+    "Thornmail": [
+      {
+        "alias": "反彈甲",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      },
+      {
+        "alias": "爺爺反甲",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1677648154.A.9BD.html"
+      },
+      {
+        "alias": "爺爺背心",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1677648154.A.9BD.html",
+        "show": false
+      }
+    ],
+    "Tiamat": [
+      {
+        "alias": "擴散斧",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html",
+        "show": false
+      }
+    ],
+    "Trinity Force": [
+      {
+        "alias": "三向",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html",
+        "show": false
+      }
+    ],
+    "Vampiric Scepter": [
+      {
+        "alias": "吸血鐮刀",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html",
+        "show": false
+      }
+    ],
+    "Vision Ward": [
+      {
+        "alias": "紫眼",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      },
+      {
+        "alias": "隱形眼",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      }
+    ],
+    "Void Staff": [
+      {
+        "alias": "魔穿棒",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      },
+      {
+        "alias": "魔穿罐",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html",
+        "show": false
+      }
+    ],
+    "Warmog's Armor": [
+      {
+        "alias": "好戰者",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html",
+        "show": false
+      }
+    ],
+    "Will of the Ancients": [
+      {
+        "alias": "吸血書",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      }
+    ],
+    "Wit's End": [
+      {
+        "alias": "吸魔刀",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      },
+      {
+        "alias": "抽魔刀",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      }
+    ],
+    "Wriggle's Lantern": [
+      {
+        "alias": "燈籠",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html",
+        "show": false
+      }
+    ],
+    "Youmuu's Ghostblade": [
+      {
+        "alias": "妖刀",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      },
+      {
+        "alias": "幽冥刀",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      },
+      {
+        "alias": "鬼刀",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      }
+    ],
+    "Zeal": [
+      {
+        "alias": "黃雙刀",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html",
+        "show": false
+      }
+    ],
+    "Zhonya's Hourglass": [
+      {
+        "alias": "小金人",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      },
+      {
+        "alias": "龍牙",
+        "kind": "nickname",
+        "source": "https://www.ptt.cc/bbs/LoL/M.1299386874.A.CD6.html"
+      }
+    ]
+  }
+}

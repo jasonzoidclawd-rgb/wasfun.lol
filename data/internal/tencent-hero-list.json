@@ -1,0 +1,2940 @@
+{
+ "fetchedAt": "2026-10-27T04:05:00Z",
+ "source": "https://game.gtimg.cn/images/lol/act/img/js/heroList/hero_list.js",
+ "version": "16.21",
+ "fileTime": "2026-10-21 15:57:56",
+ "heroes": [
+  {
+   "heroId": "1",
+   "alias": "Annie",
+   "name": "黑暗之女",
+   "title": "安妮",
+   "keywords": [
+    "安妮",
+    "黑暗之女",
+    "火女",
+    "Annie",
+    "anni",
+    "heianzhinv",
+    "huonv",
+    "an",
+    "hazn",
+    "hn"
+   ]
+  },
+  {
+   "heroId": "2",
+   "alias": "Olaf",
+   "name": "狂战士",
+   "title": "奥拉夫",
+   "keywords": [
+    "狂战士",
+    "奥拉夫",
+    "kzs",
+    "alf",
+    "Olaf",
+    "kuangzhanshi",
+    "aolafu"
+   ]
+  },
+  {
+   "heroId": "3",
+   "alias": "Galio",
+   "name": "正义巨像",
+   "title": "加里奥",
+   "keywords": [
+    "正义巨像",
+    "加里奥",
+    "Galio",
+    "jla",
+    "zyjx",
+    "zhengyijuxiang",
+    "jialiao"
+   ]
+  },
+  {
+   "heroId": "4",
+   "alias": "TwistedFate",
+   "name": "卡牌大师",
+   "title": "崔斯特",
+   "keywords": [
+    "卡牌大师",
+    "崔斯特",
+    "卡牌",
+    "TwistedFate",
+    "kp",
+    "cst",
+    "kpds",
+    "kapaidashi",
+    "cuisite",
+    "kapai"
+   ]
+  },
+  {
+   "heroId": "5",
+   "alias": "XinZhao",
+   "name": "德邦总管",
+   "title": "赵信",
+   "keywords": [
+    "德邦总管",
+    "德邦",
+    "赵信",
+    "XinZhao",
+    "db",
+    "dbzg",
+    "zx",
+    "debangzongguan",
+    "debang",
+    "zhaoxin"
+   ]
+  },
+  {
+   "heroId": "6",
+   "alias": "Urgot",
+   "name": "无畏战车",
+   "title": "厄加特",
+   "keywords": [
+    "无畏战车",
+    "厄加特",
+    "ejt",
+    "wwzc",
+    "Urgot",
+    "wuweizhanche",
+    "ejiate"
+   ]
+  },
+  {
+   "heroId": "7",
+   "alias": "Leblanc",
+   "name": "诡术妖姬",
+   "title": "乐芙兰",
+   "keywords": [
+    "诡术妖姬",
+    "妖姬",
+    "乐芙兰",
+    "Leblanc",
+    "lfl",
+    "yj",
+    "gsyj",
+    "guishuyaoji",
+    "yaoji",
+    "lefulan"
+   ]
+  },
+  {
+   "heroId": "8",
+   "alias": "Vladimir",
+   "name": "猩红收割者",
+   "title": "弗拉基米尔",
+   "keywords": [
+    "猩红收割者",
+    "吸血鬼",
+    "弗拉基米尔",
+    "fljme",
+    "xxg",
+    "xhsgz",
+    "Vladimir",
+    "xinghongshougezhe",
+    "xixiegui",
+    "fulajimier"
+   ]
+  },
+  {
+   "heroId": "9",
+   "alias": "FiddleSticks",
+   "name": "远古恐惧",
+   "title": "费德提克",
+   "keywords": [
+    "远古恐惧",
+    "费德提克",
+    "稻草人",
+    "FiddleSticks",
+    "yuangukongju",
+    "feidetike",
+    "daocaoren",
+    "dcr",
+    "fdtk",
+    "ygkj"
+   ]
+  },
+  {
+   "heroId": "10",
+   "alias": "Kayle",
+   "name": "正义天使",
+   "title": "凯尔",
+   "keywords": [
+    "正义天使",
+    "凯尔",
+    "天使",
+    "ts",
+    "zyts",
+    "ke",
+    "Kayle",
+    "zhengyitianshi",
+    "kaier",
+    "tianshi"
+   ]
+  },
+  {
+   "heroId": "11",
+   "alias": "MasterYi",
+   "name": "无极剑圣",
+   "title": "易",
+   "keywords": [
+    "无极剑圣",
+    "易",
+    "剑圣",
+    "js",
+    "y",
+    "wjjs",
+    "MasterYi",
+    "wujijiansheng",
+    "yi",
+    "jiansheng"
+   ]
+  },
+  {
+   "heroId": "12",
+   "alias": "Alistar",
+   "name": "牛头酋长",
+   "title": "阿利斯塔",
+   "keywords": [
+    "阿利斯塔",
+    "牛头",
+    "牛头酋长",
+    "酋长",
+    "alisita",
+    "niutou",
+    "niutouqiuzhang",
+    "qiuzhang",
+    "Alistar",
+    "alst",
+    "nt",
+    "ntqz",
+    "qz"
+   ]
+  },
+  {
+   "heroId": "13",
+   "alias": "Ryze",
+   "name": "符文法师",
+   "title": "瑞兹",
+   "keywords": [
+    "符文法师",
+    "瑞兹",
+    "Ryze",
+    "光头",
+    "rz",
+    "fwfs",
+    "gt",
+    "fuwenfashi",
+    "ruizi",
+    "guangtou"
+   ]
+  },
+  {
+   "heroId": "14",
+   "alias": "Sion",
+   "name": "亡灵战神",
+   "title": "赛恩",
+   "keywords": [
+    "亡灵战神",
+    "塞恩",
+    "赛恩",
+    "se",
+    "wlzs",
+    "Sion",
+    "wanglingzhanshen",
+    "saien"
+   ]
+  },
+  {
+   "heroId": "15",
+   "alias": "Sivir",
+   "name": "战争女神",
+   "title": "希维尔",
+   "keywords": [
+    "战争女神",
+    "轮子妈",
+    "希维尔",
+    "lzm",
+    "xwe",
+    "zzns",
+    "Sivir",
+    "zhanzhengnvshen",
+    "lunzima",
+    "xiweier"
+   ]
+  },
+  {
+   "heroId": "16",
+   "alias": "Soraka",
+   "name": "众星之子",
+   "title": "索拉卡",
+   "keywords": [
+    "众星之子",
+    "索拉卡",
+    "星妈",
+    "奶妈",
+    "xm",
+    "nm",
+    "slk",
+    "zxzz",
+    "Soraka",
+    "zhongxingzhizi",
+    "suolaka",
+    "xingma",
+    "naima"
+   ]
+  },
+  {
+   "heroId": "17",
+   "alias": "Teemo",
+   "name": "迅捷斥候",
+   "title": "提莫",
+   "keywords": [
+    "迅捷斥候",
+    "提莫",
+    "timo",
+    "Teemo",
+    "tm",
+    "xjch",
+    "xunjiechihou"
+   ]
+  },
+  {
+   "heroId": "18",
+   "alias": "Tristana",
+   "name": "麦林炮手",
+   "title": "崔丝塔娜",
+   "keywords": [
+    "麦林炮手",
+    "小炮",
+    "崔丝塔娜",
+    "xp",
+    "cstn",
+    "mlps",
+    "Tristana",
+    "mailinpaoshou",
+    "xiaopao",
+    "cuisitana"
+   ]
+  },
+  {
+   "heroId": "19",
+   "alias": "Warwick",
+   "name": "祖安怒兽",
+   "title": "沃里克",
+   "keywords": [
+    "祖安怒兽",
+    "沃里克",
+    "狼人",
+    "lr",
+    "wlk",
+    "zans",
+    "Warwick",
+    "zuannushou",
+    "wolike",
+    "langren"
+   ]
+  },
+  {
+   "heroId": "20",
+   "alias": "Nunu",
+   "name": "雪原双子",
+   "title": "努努和威朗普",
+   "keywords": [
+    "雪原双子",
+    "努努和威朗普",
+    "努努",
+    "雪人",
+    "Nunu",
+    "nn",
+    "xr",
+    "xysz",
+    "mmhwlp",
+    "xueyuanshuangzi",
+    "nunuheweilangpu",
+    "nunu",
+    "xueren"
+   ]
+  },
+  {
+   "heroId": "21",
+   "alias": "MissFortune",
+   "name": "赏金猎人",
+   "title": "厄运小姐",
+   "keywords": [
+    "赏金猎人",
+    "赏金",
+    "厄运小姐",
+    "MF",
+    "MissFortune",
+    "sj",
+    "sjlr",
+    "eyxj",
+    "shangjinlieren",
+    "shangjin",
+    "eyunxiaojie"
+   ]
+  },
+  {
+   "heroId": "22",
+   "alias": "Ashe",
+   "name": "寒冰射手",
+   "title": "艾希",
+   "keywords": [
+    "艾希",
+    "寒冰",
+    "爱射",
+    "艾射",
+    "冰弓",
+    "Ashe",
+    "aixi",
+    "hanbing",
+    "aishe",
+    "binggong",
+    "ax",
+    "hb",
+    "as",
+    "bg"
+   ]
+  },
+  {
+   "heroId": "23",
+   "alias": "Tryndamere",
+   "name": "蛮族之王",
+   "title": "泰达米尔",
+   "keywords": [
+    "蛮族之王",
+    "蛮王",
+    "泰达米尔",
+    "Tryndamere",
+    "tdme",
+    "mw",
+    "mzzw",
+    "manzuzhiwang",
+    "manwang",
+    "taidamier"
+   ]
+  },
+  {
+   "heroId": "24",
+   "alias": "Jax",
+   "name": "武器大师",
+   "title": "贾克斯",
+   "keywords": [
+    "武器大师",
+    "贾克斯",
+    "武器",
+    "Jax",
+    "wq",
+    "jks",
+    "wqds",
+    "wuqidashi",
+    "jiakesi",
+    "wuqi"
+   ]
+  },
+  {
+   "heroId": "25",
+   "alias": "Morgana",
+   "name": "堕落天使",
+   "title": "莫甘娜",
+   "keywords": [
+    "堕落天使",
+    "莫甘娜",
+    "MGN",
+    "dlts",
+    "Morgana",
+    "duoluotianshi",
+    "moganna"
+   ]
+  },
+  {
+   "heroId": "26",
+   "alias": "Zilean",
+   "name": "时光守护者",
+   "title": "基兰",
+   "keywords": [
+    "时光守护者",
+    "基兰",
+    "Zilean",
+    "jl",
+    "sgshz",
+    "时光老人",
+    "时光老头",
+    "shiguangshouhuzhe",
+    "jilan",
+    "shiguanglaoren",
+    "shiguanglaotou"
+   ]
+  },
+  {
+   "heroId": "27",
+   "alias": "Singed",
+   "name": "炼金术士",
+   "title": "辛吉德",
+   "keywords": [
+    "炼金术士",
+    "辛吉德",
+    "炼金",
+    "lj",
+    "xjd",
+    "ljss",
+    "Singed",
+    "lianjinshushi",
+    "xinjide",
+    "lianjin"
+   ]
+  },
+  {
+   "heroId": "28",
+   "alias": "Evelynn",
+   "name": "痛苦之拥",
+   "title": "伊芙琳",
+   "keywords": [
+    "痛苦之拥",
+    "伊芙琳",
+    "寡妇",
+    "Evelynn",
+    "tongkuzhiyong",
+    "yifulin",
+    "guafu",
+    "gf",
+    "tkzy",
+    "yfl"
+   ]
+  },
+  {
+   "heroId": "29",
+   "alias": "Twitch",
+   "name": "瘟疫之源",
+   "title": "图奇",
+   "keywords": [
+    "瘟疫之源",
+    "图奇",
+    "老鼠",
+    "Twitch",
+    "ls",
+    "tq",
+    "wyzy",
+    "wenyizhiyuan",
+    "tuqi",
+    "laoshu"
+   ]
+  },
+  {
+   "heroId": "30",
+   "alias": "Karthus",
+   "name": "死亡颂唱者",
+   "title": "卡尔萨斯",
+   "keywords": [
+    "死亡颂唱者",
+    "卡尔萨斯",
+    "死歌",
+    "Karthus",
+    "sg",
+    "kess",
+    "swscz",
+    "siwangsongchangzhe",
+    "kaersasi",
+    "sige"
+   ]
+  },
+  {
+   "heroId": "31",
+   "alias": "Chogath",
+   "name": "虚空恐惧",
+   "title": "科加斯",
+   "keywords": [
+    "虚空恐惧",
+    "科加斯",
+    "大虫子",
+    "虫子",
+    "Chogath",
+    "xukongkongju",
+    "kejiasi",
+    "dachongzi",
+    "chongzi",
+    "xkkj",
+    "kjs",
+    "dcz",
+    "cz"
+   ]
+  },
+  {
+   "heroId": "32",
+   "alias": "Amumu",
+   "name": "殇之木乃伊",
+   "title": "阿木木",
+   "keywords": [
+    "阿木木",
+    "木乃伊",
+    "分头",
+    "殇之木乃伊",
+    "木木",
+    "伤之木乃伊",
+    "amumu",
+    "munaiyi",
+    "fentou",
+    "shangzhimunaiyi",
+    "amm",
+    "szmny",
+    "mny",
+    "ft",
+    "mm",
+    "mumu"
+   ]
+  },
+  {
+   "heroId": "33",
+   "alias": "Rammus",
+   "name": "披甲龙龟",
+   "title": "拉莫斯",
+   "keywords": [
+    "披甲龙龟",
+    "拉莫斯",
+    "龙龟",
+    "lg",
+    "pjlg",
+    "lms",
+    "Rammus",
+    "pijialonggui",
+    "lamosi",
+    "longgui"
+   ]
+  },
+  {
+   "heroId": "34",
+   "alias": "Anivia",
+   "name": "冰晶凤凰",
+   "title": "艾尼维亚",
+   "keywords": [
+    "凤凰",
+    "冰晶凤凰",
+    "艾尼维亚",
+    "Anivia",
+    "fenghuang",
+    "bingjingfenghuang",
+    "ainiweiya",
+    "anwy",
+    "bjfh",
+    "fh"
+   ]
+  },
+  {
+   "heroId": "35",
+   "alias": "Shaco",
+   "name": "恶魔小丑",
+   "title": "萨科",
+   "keywords": [
+    "恶魔小丑",
+    "小丑",
+    "沙扣",
+    "沙口",
+    "萨科",
+    "xc",
+    "emxc",
+    "sk",
+    "emoxiaochou",
+    "xiaochou",
+    "sake",
+    "Shaco"
+   ]
+  },
+  {
+   "heroId": "36",
+   "alias": "DrMundo",
+   "name": "祖安狂人",
+   "title": "蒙多医生",
+   "keywords": [
+    "祖安狂人",
+    "蒙多医生",
+    "蒙多",
+    "DrMundo",
+    "zuankuangren",
+    "mengduoyisheng",
+    "mengduo",
+    "md",
+    "mdys",
+    "zakr"
+   ]
+  },
+  {
+   "heroId": "37",
+   "alias": "Sona",
+   "name": "琴瑟仙女",
+   "title": "娑娜",
+   "keywords": [
+    "琴瑟仙女",
+    "琴女",
+    "娑娜",
+    "sn",
+    "qn",
+    "qsxn",
+    "Sona",
+    "qinsexiannv",
+    "qinnv",
+    "suona"
+   ]
+  },
+  {
+   "heroId": "38",
+   "alias": "Kassadin",
+   "name": "虚空行者",
+   "title": "卡萨丁",
+   "keywords": [
+    "虚空行者",
+    "卡萨丁",
+    "ksd",
+    "xkxz",
+    "Kassadin",
+    "xukongxingzhe",
+    "kasading"
+   ]
+  },
+  {
+   "heroId": "39",
+   "alias": "Irelia",
+   "name": "刀锋舞者",
+   "title": "艾瑞莉娅",
+   "keywords": [
+    "刀锋舞者",
+    "艾瑞莉娅",
+    "女刀",
+    "女刀锋",
+    "Irelia",
+    "nd",
+    "ndf",
+    "dfwz",
+    "arly",
+    "daofengwuzhe",
+    "airuiliya",
+    "nvdao",
+    "nvdaofeng"
+   ]
+  },
+  {
+   "heroId": "40",
+   "alias": "Janna",
+   "name": "风暴之怒",
+   "title": "迦娜",
+   "keywords": [
+    "风暴之怒",
+    "迦娜",
+    "风女",
+    "fn",
+    "jn",
+    "fbzn",
+    "Janna",
+    "fengbaozhinu",
+    "jiana",
+    "fengnv"
+   ]
+  },
+  {
+   "heroId": "41",
+   "alias": "Gangplank",
+   "name": "海洋之灾",
+   "title": "普朗克",
+   "keywords": [
+    "海洋之灾",
+    "普朗克",
+    "船长",
+    "plk",
+    "cz",
+    "hyzz",
+    "Gangplank",
+    "haiyangzhizai",
+    "pulangke",
+    "chuanzhang"
+   ]
+  },
+  {
+   "heroId": "42",
+   "alias": "Corki",
+   "name": "英勇投弹手",
+   "title": "库奇",
+   "keywords": [
+    "英勇投弹手",
+    "库奇",
+    "飞机",
+    "Corki",
+    "yingyongtoudanshou",
+    "kuqi",
+    "feiji",
+    "fj",
+    "kq",
+    "yytds"
+   ]
+  },
+  {
+   "heroId": "43",
+   "alias": "Karma",
+   "name": "天启者",
+   "title": "卡尔玛",
+   "keywords": [
+    "天启者",
+    "卡尔玛",
+    "扇子妈",
+    "Karma",
+    "szm",
+    "kem",
+    "tqz",
+    "tianqizhe",
+    "kaerma",
+    "shanzima"
+   ]
+  },
+  {
+   "heroId": "44",
+   "alias": "Taric",
+   "name": "瓦洛兰之盾",
+   "title": "塔里克",
+   "keywords": [
+    "瓦洛兰之盾",
+    "塔里克",
+    "宝石",
+    "bs",
+    "tlk",
+    "wllzd",
+    "Taric",
+    "waluolanzhidun",
+    "talike",
+    "baoshi"
+   ]
+  },
+  {
+   "heroId": "45",
+   "alias": "Veigar",
+   "name": "邪恶小法师",
+   "title": "维迦",
+   "keywords": [
+    "邪恶小法师",
+    "小法师",
+    "维迦",
+    "xfs",
+    "xexfs",
+    "wj",
+    "Veigar",
+    "xieexiaofashi",
+    "xiaofashi",
+    "weijia"
+   ]
+  },
+  {
+   "heroId": "48",
+   "alias": "Trundle",
+   "name": "巨魔之王",
+   "title": "特朗德尔",
+   "keywords": [
+    "巨魔之王",
+    "巨魔",
+    "特朗德尔",
+    "Trundle",
+    "jm",
+    "jmzw",
+    "tlde",
+    "jumozhiwang",
+    "jumo",
+    "telangdeer"
+   ]
+  },
+  {
+   "heroId": "50",
+   "alias": "Swain",
+   "name": "诺克萨斯统领",
+   "title": "斯维因",
+   "keywords": [
+    "诺克萨斯统领",
+    "乌鸦",
+    "斯维因",
+    "swy",
+    "wy",
+    "nksstl",
+    "Swain",
+    "nuokesasitongling",
+    "wuya",
+    "siweiyin"
+   ]
+  },
+  {
+   "heroId": "51",
+   "alias": "Caitlyn",
+   "name": "皮城女警",
+   "title": "凯特琳",
+   "keywords": [
+    "皮城女警",
+    "凯特琳",
+    "女警",
+    "皮城",
+    "Caitlyn",
+    "pichengnvjing",
+    "kaitelin",
+    "nvjing",
+    "picheng",
+    "pc",
+    "nj",
+    "pcnj",
+    "ctl"
+   ]
+  },
+  {
+   "heroId": "53",
+   "alias": "Blitzcrank",
+   "name": "蒸汽机器人",
+   "title": "布里茨",
+   "keywords": [
+    "蒸汽机器人",
+    "布里茨",
+    "机器人",
+    "Blitzcrank",
+    "zhengqijiqiren",
+    "bulici",
+    "jiqiren",
+    "zqjqr",
+    "jqr",
+    "blc"
+   ]
+  },
+  {
+   "heroId": "54",
+   "alias": "Malphite",
+   "name": "熔岩巨兽",
+   "title": "墨菲特",
+   "keywords": [
+    "熔岩巨兽",
+    "墨菲特",
+    "石头人",
+    "Malphite",
+    "str",
+    "mft",
+    "ryjs",
+    "rongyanjushou",
+    "mofeite",
+    "shitouren"
+   ]
+  },
+  {
+   "heroId": "55",
+   "alias": "Katarina",
+   "name": "不祥之刃",
+   "title": "卡特琳娜",
+   "keywords": [
+    "不祥之刃",
+    "卡特琳娜",
+    "卡特",
+    "kt",
+    "ktln",
+    "bxzr",
+    "不详",
+    "bx",
+    "Katarina",
+    "buxiangzhiren",
+    "katelinna",
+    "kate",
+    "buxiang"
+   ]
+  },
+  {
+   "heroId": "56",
+   "alias": "Nocturne",
+   "name": "永恒梦魇",
+   "title": "魔腾",
+   "keywords": [
+    "永恒梦魇",
+    "魔腾",
+    "noc",
+    "Nocturne",
+    "梦魇",
+    "my",
+    "yhmy",
+    "mt",
+    "yonghengmengyan",
+    "moteng",
+    "mengyan"
+   ]
+  },
+  {
+   "heroId": "57",
+   "alias": "Maokai",
+   "name": "扭曲树精",
+   "title": "茂凯",
+   "keywords": [
+    "扭曲树精",
+    "茂凯",
+    "大树",
+    "ds",
+    "mk",
+    "nqsj",
+    "Maokai",
+    "niuqushujing",
+    "maokai",
+    "dashu"
+   ]
+  },
+  {
+   "heroId": "58",
+   "alias": "Renekton",
+   "name": "荒漠屠夫",
+   "title": "雷克顿",
+   "keywords": [
+    "荒漠屠夫",
+    "鳄鱼",
+    "雷克顿",
+    "ey",
+    "lkd",
+    "mmtf",
+    "huangmotufu",
+    "eyu",
+    "leikedun"
+   ]
+  },
+  {
+   "heroId": "59",
+   "alias": "JarvanIV",
+   "name": "德玛西亚皇子",
+   "title": "嘉文四世",
+   "keywords": [
+    "德玛西亚皇子",
+    "嘉文四世",
+    "皇子",
+    "嘉文",
+    "JarvanIV",
+    "jw",
+    "hz",
+    "dmxyhz",
+    "jwss",
+    "demaxiyahuangzi",
+    "jiawensishi",
+    "huangzi",
+    "jiawen"
+   ]
+  },
+  {
+   "heroId": "60",
+   "alias": "Elise",
+   "name": "蜘蛛女皇",
+   "title": "伊莉丝",
+   "keywords": [
+    "蜘蛛女皇",
+    "伊莉丝",
+    "蜘蛛",
+    "Elise",
+    "zz",
+    "zznh",
+    "yls",
+    "zhizhunvhuang",
+    "yilisi",
+    "zhizhu"
+   ]
+  },
+  {
+   "heroId": "61",
+   "alias": "Orianna",
+   "name": "发条魔灵",
+   "title": "奥莉安娜",
+   "keywords": [
+    "发条魔灵",
+    "奥莉安娜",
+    "发条",
+    "Orianna",
+    "ftml",
+    "ft",
+    "alan",
+    "fatiaomoling",
+    "aolianna",
+    "fatiao"
+   ]
+  },
+  {
+   "heroId": "62",
+   "alias": "MonkeyKing",
+   "name": "齐天大圣",
+   "title": "孙悟空",
+   "keywords": [
+    "齐天大圣",
+    "孙悟空",
+    "MonkeyKing",
+    "猴子",
+    "hz",
+    "qtds",
+    "swk",
+    "qitiandasheng",
+    "sunwukong",
+    "houzi"
+   ]
+  },
+  {
+   "heroId": "63",
+   "alias": "Brand",
+   "name": "复仇焰魂",
+   "title": "布兰德",
+   "keywords": [
+    "复仇焰魂",
+    "布兰德",
+    "火男",
+    "Brand",
+    "fuchouyanhun",
+    "bulande",
+    "huonan",
+    "cfyh",
+    "bld",
+    "hn"
+   ]
+  },
+  {
+   "heroId": "64",
+   "alias": "LeeSin",
+   "name": "盲僧",
+   "title": "李青",
+   "keywords": [
+    "盲僧",
+    "瞎子",
+    "李青",
+    "lq",
+    "xz",
+    "ms",
+    "LeeSin",
+    "mangseng",
+    "xiazi",
+    "liqing"
+   ]
+  },
+  {
+   "heroId": "67",
+   "alias": "Vayne",
+   "name": "暗夜猎手",
+   "title": "薇恩",
+   "keywords": [
+    "暗夜猎手",
+    "薇恩",
+    "vn",
+    "Vayne",
+    "ve",
+    "ayls",
+    "anyelieshou",
+    "weien"
+   ]
+  },
+  {
+   "heroId": "68",
+   "alias": "Rumble",
+   "name": "机械公敌",
+   "title": "兰博",
+   "keywords": [
+    "机械公敌",
+    "兰博",
+    "Rumble",
+    "lb",
+    "jxgd",
+    "jixiegongdi",
+    "lanbo"
+   ]
+  },
+  {
+   "heroId": "69",
+   "alias": "Cassiopeia",
+   "name": "魔蛇之拥",
+   "title": "卡西奥佩娅",
+   "keywords": [
+    "魔蛇之拥",
+    "卡西奥佩娅",
+    "蛇女",
+    "Cassiopeia",
+    "moshezhiyong",
+    "kaxiaopeiya",
+    "shenv",
+    "mszy",
+    "kxapy",
+    "sn"
+   ]
+  },
+  {
+   "heroId": "72",
+   "alias": "Skarner",
+   "name": "上古领主",
+   "title": "斯卡纳",
+   "keywords": [
+    "水晶先锋",
+    "斯卡纳",
+    "skn",
+    "sjxf",
+    "蝎子",
+    "xz",
+    "Skarner",
+    "shuijingxianfeng",
+    "sikana",
+    "xiezi"
+   ]
+  },
+  {
+   "heroId": "74",
+   "alias": "Heimerdinger",
+   "name": "大发明家",
+   "title": "黑默丁格",
+   "keywords": [
+    "大发明家",
+    "黑默丁格",
+    "大头",
+    "Heimerdinger",
+    "dt",
+    "dfmj",
+    "hmdg",
+    "dafamingjia",
+    "heimodingge",
+    "datou"
+   ]
+  },
+  {
+   "heroId": "75",
+   "alias": "Nasus",
+   "name": "沙漠死神",
+   "title": "内瑟斯",
+   "keywords": [
+    "沙漠死神",
+    "内瑟斯",
+    "狗头",
+    "gt",
+    "nss",
+    "smss",
+    "Nasus",
+    "shamosishen",
+    "neisesi",
+    "goutou"
+   ]
+  },
+  {
+   "heroId": "76",
+   "alias": "Nidalee",
+   "name": "狂野女猎手",
+   "title": "奈德丽",
+   "keywords": [
+    "狂野女猎手",
+    "奈德丽",
+    "豹女",
+    "bn",
+    "ndl",
+    "kynls",
+    "Nidalee",
+    "kuangyenvlieshou",
+    "naideli",
+    "baonv"
+   ]
+  },
+  {
+   "heroId": "77",
+   "alias": "Udyr",
+   "name": "兽灵行者",
+   "title": "乌迪尔",
+   "keywords": [
+    "兽灵行者",
+    "乌迪尔",
+    "Udyr",
+    "wde",
+    "slxz",
+    "UD",
+    "shoulingxingzhe",
+    "wudier"
+   ]
+  },
+  {
+   "heroId": "78",
+   "alias": "Poppy",
+   "name": "圣锤之毅",
+   "title": "波比",
+   "keywords": [
+    "圣锤之毅",
+    "波比",
+    "bb",
+    "sczy",
+    "Poppy",
+    "shengchuizhiyi",
+    "bobi"
+   ]
+  },
+  {
+   "heroId": "79",
+   "alias": "Gragas",
+   "name": "酒桶",
+   "title": "古拉加斯",
+   "keywords": [
+    "酒桶",
+    "古拉加斯",
+    "啤酒人",
+    "肉蛋葱鸡",
+    "Gragas",
+    "pjr",
+    "jt",
+    "gljs",
+    "rdcj",
+    "jiutong",
+    "gulajiasi",
+    "pijiuren",
+    "roudancongji"
+   ]
+  },
+  {
+   "heroId": "80",
+   "alias": "Pantheon",
+   "name": "不屈之枪",
+   "title": "潘森",
+   "keywords": [
+    "不屈之枪",
+    "潘森",
+    "Pantheon",
+    "PS",
+    "bqzq",
+    "buquzhiqiang",
+    "pansen"
+   ]
+  },
+  {
+   "heroId": "81",
+   "alias": "Ezreal",
+   "name": "探险家",
+   "title": "伊泽瑞尔",
+   "keywords": [
+    "探险家",
+    "伊泽瑞尔",
+    "ez",
+    "Ezreal",
+    "tanxianjia",
+    "yizeruier",
+    "txj",
+    "yzrr"
+   ]
+  },
+  {
+   "heroId": "82",
+   "alias": "Mordekaiser",
+   "name": "铁铠冥魂",
+   "title": "莫德凯撒",
+   "keywords": [
+    "铁铠冥魂",
+    "莫德凯撒",
+    "铁男",
+    "Mordekaiser",
+    "tn",
+    "mdks",
+    "tkmh",
+    "tiekaiminghun",
+    "modekaisa",
+    "tienan"
+   ]
+  },
+  {
+   "heroId": "83",
+   "alias": "Yorick",
+   "name": "牧魂人",
+   "title": "约里克",
+   "keywords": [
+    "牧魂人",
+    "约里克",
+    "掘墓人",
+    "jmr",
+    "mhr",
+    "ylk",
+    "Yorick",
+    "muhunren",
+    "yuelike",
+    "juemuren"
+   ]
+  },
+  {
+   "heroId": "84",
+   "alias": "Akali",
+   "name": "离群之刺",
+   "title": "阿卡丽",
+   "keywords": [
+    "阿卡丽",
+    "离群之刺",
+    "akali",
+    "liqunzhici",
+    "akl",
+    "lqzc"
+   ]
+  },
+  {
+   "heroId": "85",
+   "alias": "Kennen",
+   "name": "狂暴之心",
+   "title": "凯南",
+   "keywords": [
+    "狂暴之心",
+    "凯南",
+    "kn",
+    "kbzx",
+    "Kennen",
+    "kuangbaozhixin",
+    "kainan"
+   ]
+  },
+  {
+   "heroId": "86",
+   "alias": "Garen",
+   "name": "德玛西亚之力",
+   "title": "盖伦",
+   "keywords": [
+    "德玛西亚之力",
+    "盖伦",
+    "大宝剑",
+    "Garen",
+    "dbj",
+    "gl",
+    "dmxyzl",
+    "demaxiyazhili",
+    "gailun",
+    "dabaojian"
+   ]
+  },
+  {
+   "heroId": "89",
+   "alias": "Leona",
+   "name": "曙光女神",
+   "title": "蕾欧娜",
+   "keywords": [
+    "曙光女神",
+    "蕾欧娜",
+    "日女",
+    "曙光",
+    "女坦",
+    "nt",
+    "rn",
+    "sg",
+    "lon",
+    "sgns",
+    "shuguangnvshen",
+    "leiouna",
+    "rinv",
+    "shuguang",
+    "Leona",
+    "nvtan"
+   ]
+  },
+  {
+   "heroId": "90",
+   "alias": "Malzahar",
+   "name": "虚空先知",
+   "title": "玛尔扎哈",
+   "keywords": [
+    "虚空先知",
+    "玛尔扎哈",
+    "蚂蚱",
+    "马尔扎哈",
+    "Malzahar",
+    "mz",
+    "mezh",
+    "xkxz",
+    "xukongxianzhi",
+    "maerzhaha",
+    "mazha"
+   ]
+  },
+  {
+   "heroId": "91",
+   "alias": "Talon",
+   "name": "刀锋之影",
+   "title": "泰隆",
+   "keywords": [
+    "刀锋之影",
+    "男刀",
+    "泰隆",
+    "tl",
+    "nd",
+    "dfzy",
+    "Talon",
+    "daofengzhiying",
+    "nandao",
+    "tailong"
+   ]
+  },
+  {
+   "heroId": "92",
+   "alias": "Riven",
+   "name": "放逐之刃",
+   "title": "锐雯",
+   "keywords": [
+    "放逐之刃",
+    "锐雯",
+    "Riven",
+    "rw",
+    "fzzr",
+    "fangzhuzhiren",
+    "ruiwen"
+   ]
+  },
+  {
+   "heroId": "96",
+   "alias": "KogMaw",
+   "name": "深渊巨口",
+   "title": "克格莫",
+   "keywords": [
+    "深渊巨口",
+    "克格莫",
+    "大嘴",
+    "KogMaw",
+    "dz",
+    "kgm",
+    "syjk",
+    "shenyuanjukou",
+    "kegemo",
+    "dazui"
+   ]
+  },
+  {
+   "heroId": "98",
+   "alias": "Shen",
+   "name": "暮光之眼",
+   "title": "慎",
+   "keywords": [
+    "暮光之眼",
+    "慎",
+    "yaozi",
+    "s",
+    "mgzy",
+    "Shen",
+    "muguangzhiyan",
+    "shen"
+   ]
+  },
+  {
+   "heroId": "99",
+   "alias": "Lux",
+   "name": "光辉女郎",
+   "title": "拉克丝",
+   "keywords": [
+    "光辉女郎",
+    "拉克丝",
+    "光辉",
+    "lux",
+    "lks",
+    "gh",
+    "ghnl",
+    "guanghuinvlang",
+    "lakesi",
+    "guanghui"
+   ]
+  },
+  {
+   "heroId": "101",
+   "alias": "Xerath",
+   "name": "远古巫灵",
+   "title": "泽拉斯",
+   "keywords": [
+    "远古巫灵",
+    "泽拉斯",
+    "guancaiban",
+    "gbc",
+    "zls",
+    "ygwl",
+    "Xerath",
+    "yuanguwuling",
+    "zelasi"
+   ]
+  },
+  {
+   "heroId": "102",
+   "alias": "Shyvana",
+   "name": "龙血武姬",
+   "title": "希瓦娜",
+   "keywords": [
+    "龙血武姬",
+    "龙女",
+    "希瓦娜",
+    "ln",
+    "xwn",
+    "lxwj",
+    "Shyvana",
+    "longxuewuji",
+    "longnv",
+    "xiwana"
+   ]
+  },
+  {
+   "heroId": "103",
+   "alias": "Ahri",
+   "name": "九尾妖狐",
+   "title": "阿狸",
+   "keywords": [
+    "九尾",
+    "九尾妖狐",
+    "狐狸",
+    "阿狸",
+    "jiuwei",
+    "jiuweiyaohu",
+    "huli",
+    "ali",
+    "ahri",
+    "jwyh",
+    "al",
+    "hl",
+    "jw"
+   ]
+  },
+  {
+   "heroId": "104",
+   "alias": "Graves",
+   "name": "法外狂徒",
+   "title": "格雷福斯",
+   "keywords": [
+    "法外狂徒",
+    "格雷福斯",
+    "男枪",
+    "Graves",
+    "nq",
+    "glfs",
+    "fwkt",
+    "fawaikuangtu",
+    "geleifusi",
+    "nanqiang"
+   ]
+  },
+  {
+   "heroId": "105",
+   "alias": "Fizz",
+   "name": "潮汐海灵",
+   "title": "菲兹",
+   "keywords": [
+    "潮汐海灵",
+    "菲兹",
+    "小鱼人",
+    "Fizz",
+    "fz",
+    "xyr",
+    "cxhl",
+    "chaoxihailing",
+    "feizi",
+    "xiaoyuren"
+   ]
+  },
+  {
+   "heroId": "106",
+   "alias": "Volibear",
+   "name": "不灭狂雷",
+   "title": "沃利贝尔",
+   "keywords": [
+    "不灭狂雷",
+    "沃利贝尔",
+    "Volibear",
+    "狗熊",
+    "gx",
+    "wlbe",
+    "bmkl",
+    "bumiekuanglei",
+    "wolibeier",
+    "gouxiong"
+   ]
+  },
+  {
+   "heroId": "107",
+   "alias": "Rengar",
+   "name": "傲之追猎者",
+   "title": "雷恩加尔",
+   "keywords": [
+    "傲之追猎者",
+    "狮子狗",
+    "雷恩加尔",
+    "szg",
+    "leje",
+    "azzlz",
+    "Rengar",
+    "aozhizhuiliezhe",
+    "shizigou",
+    "leienjiaer"
+   ]
+  },
+  {
+   "heroId": "110",
+   "alias": "Varus",
+   "name": "惩戒之箭",
+   "title": "韦鲁斯",
+   "keywords": [
+    "惩戒之箭",
+    "韦鲁斯",
+    "维鲁斯",
+    "wls",
+    "cjzj",
+    "Varus",
+    "chengjiezhijian",
+    "weilusi"
+   ]
+  },
+  {
+   "heroId": "111",
+   "alias": "Nautilus",
+   "name": "深海泰坦",
+   "title": "诺提勒斯",
+   "keywords": [
+    "深海泰坦",
+    "诺提勒斯",
+    "泰坦",
+    "Nautilus",
+    "tt",
+    "ntls",
+    "shtt",
+    "shenhaitaitan",
+    "nuotileisi",
+    "taitan"
+   ]
+  },
+  {
+   "heroId": "112",
+   "alias": "Viktor",
+   "name": "奥术先驱",
+   "title": "维克托",
+   "keywords": [
+    "机械先驱",
+    "维克托",
+    "三只手",
+    "szs",
+    "wkt",
+    "jxxq",
+    "Viktor",
+    "jixiexianqu",
+    "weiketuo",
+    "sanzhishou"
+   ]
+  },
+  {
+   "heroId": "113",
+   "alias": "Sejuani",
+   "name": "北地之怒",
+   "title": "瑟庄妮",
+   "keywords": [
+    "北地之怒",
+    "猪妹",
+    "瑟庄妮",
+    "zm",
+    "szn",
+    "bdzn",
+    "Sejuani",
+    "beidizhinu",
+    "zhumei",
+    "sezhuangni"
+   ]
+  },
+  {
+   "heroId": "114",
+   "alias": "Fiora",
+   "name": "无双剑姬",
+   "title": "菲奥娜",
+   "keywords": [
+    "无双剑姬",
+    "菲奥娜",
+    "剑姬",
+    "Fiora",
+    "jj",
+    "wsjj",
+    "fan",
+    "wushuangjianji",
+    "feiaona",
+    "jianji"
+   ]
+  },
+  {
+   "heroId": "115",
+   "alias": "Ziggs",
+   "name": "爆破鬼才",
+   "title": "吉格斯",
+   "keywords": [
+    "爆破鬼才",
+    "炸弹人",
+    "吉格斯",
+    "Ziggs",
+    "jgs",
+    "zdr",
+    "bpgc",
+    "baopoguicai",
+    "zhadanren",
+    "jigesi"
+   ]
+  },
+  {
+   "heroId": "117",
+   "alias": "Lulu",
+   "name": "仙灵女巫",
+   "title": "璐璐",
+   "keywords": [
+    "仙灵女巫",
+    "璐璐",
+    "ll",
+    "xlnw",
+    "Lulu",
+    "xianlingnvwu",
+    "lulu"
+   ]
+  },
+  {
+   "heroId": "119",
+   "alias": "Draven",
+   "name": "荣耀行刑官",
+   "title": "德莱文",
+   "keywords": [
+    "荣耀行刑官",
+    "德莱文",
+    "Draven",
+    "rongyaoxingxingguan",
+    "delaiwen",
+    "ryxxg",
+    "dlw"
+   ]
+  },
+  {
+   "heroId": "120",
+   "alias": "Hecarim",
+   "name": "战争之影",
+   "title": "赫卡里姆",
+   "keywords": [
+    "战争之影",
+    "赫卡里姆",
+    "人马",
+    "Hecarim",
+    "rm",
+    "zzzy",
+    "hlkm",
+    "zhanzhengzhiying",
+    "hekalimu",
+    "renma"
+   ]
+  },
+  {
+   "heroId": "121",
+   "alias": "Khazix",
+   "name": "虚空掠夺者",
+   "title": "卡兹克",
+   "keywords": [
+    "虚空掠夺者",
+    "螳螂",
+    "卡兹克",
+    "kzk",
+    "tl",
+    "xkldz",
+    "Khazix",
+    "xukonglueduozhe",
+    "tanglang",
+    "kazike"
+   ]
+  },
+  {
+   "heroId": "122",
+   "alias": "Darius",
+   "name": "诺克萨斯之手",
+   "title": "德莱厄斯",
+   "keywords": [
+    "诺克萨斯之手",
+    "德莱厄斯",
+    "诺手",
+    "Darius",
+    "nuokesasizhishou",
+    "delaiesi",
+    "nuoshou",
+    "nksszs",
+    "ns",
+    "dles"
+   ]
+  },
+  {
+   "heroId": "126",
+   "alias": "Jayce",
+   "name": "未来守护者",
+   "title": "杰斯",
+   "keywords": [
+    "未来守护者",
+    "杰斯",
+    "Jayce",
+    "js",
+    "wlshz",
+    "weilaishouhuzhe",
+    "jiesi"
+   ]
+  },
+  {
+   "heroId": "127",
+   "alias": "Lissandra",
+   "name": "冰霜女巫",
+   "title": "丽桑卓",
+   "keywords": [
+    "冰霜女巫",
+    "冰女",
+    "丽桑卓",
+    "Lissandra",
+    "bn",
+    "lsz",
+    "bsnw",
+    "bingshuangnvwu",
+    "bingnv",
+    "lisangzhuo"
+   ]
+  },
+  {
+   "heroId": "131",
+   "alias": "Diana",
+   "name": "皎月女神",
+   "title": "黛安娜",
+   "keywords": [
+    "皎月女神",
+    "黛安娜",
+    "皎月",
+    "Diana",
+    "jiaoyuenvshen",
+    "daianna",
+    "jiaoyue",
+    "jy",
+    "dan",
+    "jyns"
+   ]
+  },
+  {
+   "heroId": "133",
+   "alias": "Quinn",
+   "name": "德玛西亚之翼",
+   "title": "奎因",
+   "keywords": [
+    "德玛西亚之翼",
+    "奎因",
+    "鸟人",
+    "ky",
+    "dmxyzz",
+    "Quinn",
+    "nr",
+    "demaxiyazhiyi",
+    "kuiyin",
+    "niaoren"
+   ]
+  },
+  {
+   "heroId": "134",
+   "alias": "Syndra",
+   "name": "暗黑元首",
+   "title": "辛德拉",
+   "keywords": [
+    "暗黑元首",
+    "球女",
+    "辛德拉",
+    "qn",
+    "xdl",
+    "ahyy",
+    "Syndra",
+    "anheiyuanshou",
+    "qiunv",
+    "xindela"
+   ]
+  },
+  {
+   "heroId": "136",
+   "alias": "AurelionSol",
+   "name": "铸星龙王",
+   "title": "奥瑞利安索尔",
+   "keywords": [
+    "铸星龙王",
+    "奥瑞利安索尔",
+    "索尔",
+    "龙王",
+    "AurelionSol",
+    "zhuxinglongwang",
+    "aoruiliansuoer",
+    "suoer",
+    "longwang",
+    "zxlw",
+    "lw",
+    "se",
+    "arlasr"
+   ]
+  },
+  {
+   "heroId": "141",
+   "alias": "Kayn",
+   "name": "影流之镰",
+   "title": "凯隐",
+   "keywords": [
+    "影流之镰",
+    "凯隐",
+    "ky",
+    "ylzl",
+    "Kayn",
+    "yingliuzhilian",
+    "kaiyin"
+   ]
+  },
+  {
+   "heroId": "142",
+   "alias": "Zoe",
+   "name": "暮光星灵",
+   "title": "佐伊",
+   "keywords": [
+    "暮光星灵",
+    "佐伊",
+    "zy",
+    "mgxl",
+    "Zoe",
+    "muguangxingling",
+    "zuoyi"
+   ]
+  },
+  {
+   "heroId": "143",
+   "alias": "Zyra",
+   "name": "荆棘之兴",
+   "title": "婕拉",
+   "keywords": [
+    "荆棘之兴",
+    "婕拉",
+    "jl",
+    "jjzx",
+    "Zyra",
+    "jingjizhixing",
+    "jiela"
+   ]
+  },
+  {
+   "heroId": "145",
+   "alias": "Kaisa",
+   "name": "虚空之女",
+   "title": "卡莎",
+   "keywords": [
+    "虚空之女",
+    "卡莎",
+    "ks",
+    "xkzn",
+    "Kaisa",
+    "xukongzhinv",
+    "kasha"
+   ]
+  },
+  {
+   "heroId": "147",
+   "alias": "Seraphine",
+   "name": "星籁歌姬",
+   "title": "萨勒芬妮",
+   "keywords": [
+    "萨勒芬妮",
+    "星籁歌姬",
+    "Seraphine",
+    "saleifenni",
+    "xinglaigeji"
+   ]
+  },
+  {
+   "heroId": "150",
+   "alias": "Gnar",
+   "name": "迷失之牙",
+   "title": "纳尔",
+   "keywords": [
+    "迷失之牙",
+    "纳尔",
+    "Gnar",
+    "ne",
+    "mszy",
+    "mishizhiya",
+    "naer"
+   ]
+  },
+  {
+   "heroId": "154",
+   "alias": "Zac",
+   "name": "生化魔人",
+   "title": "扎克",
+   "keywords": [
+    "生化魔人",
+    "扎克",
+    "Zac",
+    "shenghuamoren",
+    "zhake",
+    "zk",
+    "shmr"
+   ]
+  },
+  {
+   "heroId": "157",
+   "alias": "Yasuo",
+   "name": "疾风剑豪",
+   "title": "亚索",
+   "keywords": [
+    "疾风剑豪",
+    "剑豪",
+    "亚索",
+    "Yasuo",
+    "ys",
+    "jh",
+    "jfjh",
+    "jifengjianhao",
+    "jianhao",
+    "yasuo"
+   ]
+  },
+  {
+   "heroId": "161",
+   "alias": "Velkoz",
+   "name": "虚空之眼",
+   "title": "维克兹",
+   "keywords": [
+    "虚空之眼",
+    "大眼",
+    "维克兹",
+    "wkz",
+    "dy",
+    "xkzy",
+    "Velkoz",
+    "xukongzhiyan",
+    "dayan",
+    "weikezi"
+   ]
+  },
+  {
+   "heroId": "163",
+   "alias": "Taliyah",
+   "name": "岩雀",
+   "title": "塔莉垭",
+   "keywords": [
+    "岩雀",
+    "小鸟",
+    "塔莉垭",
+    "tly",
+    "xn",
+    "yq",
+    "Taliyah",
+    "yanque",
+    "xiaoniao",
+    "taliya"
+   ]
+  },
+  {
+   "heroId": "164",
+   "alias": "Camille",
+   "name": "青钢影",
+   "title": "卡蜜尔",
+   "keywords": [
+    "青钢影",
+    "卡蜜尔",
+    "卡密尔",
+    "Camille",
+    "腿女",
+    "qinggangying",
+    "kamier",
+    "tuinv",
+    "qgy",
+    "kme",
+    "tn"
+   ]
+  },
+  {
+   "heroId": "166",
+   "alias": "Akshan",
+   "name": "影哨",
+   "title": "阿克尚",
+   "keywords": [
+    "影哨",
+    "阿克尚",
+    "阿克",
+    "阿",
+    "yingshao",
+    "akeshang",
+    "ake",
+    "a"
+   ]
+  },
+  {
+   "heroId": "200",
+   "alias": "Belveth",
+   "name": "虚空女皇",
+   "title": "卑尔维斯",
+   "keywords": [
+    "虚空女皇",
+    "Belveth",
+    "卑尔维斯",
+    "xukongnvhuang",
+    "beierweisi"
+   ]
+  },
+  {
+   "heroId": "201",
+   "alias": "Braum",
+   "name": "弗雷尔卓德之心",
+   "title": "布隆",
+   "keywords": [
+    "弗雷尔卓德之心",
+    "布隆",
+    "bl",
+    "Braum",
+    "flezdzx",
+    "fuleierzhuodezhixin",
+    "bulong"
+   ]
+  },
+  {
+   "heroId": "202",
+   "alias": "Jhin",
+   "name": "戏命师",
+   "title": "烬",
+   "keywords": [
+    "戏命师",
+    "烬",
+    "Jhin",
+    "j",
+    "xms",
+    "ximingshi",
+    "jin"
+   ]
+  },
+  {
+   "heroId": "203",
+   "alias": "Kindred",
+   "name": "永猎双子",
+   "title": "千珏",
+   "keywords": [
+    "永猎双子",
+    "千珏",
+    "Kindred",
+    "qj",
+    "ylsz",
+    "yonglieshuangzi",
+    "qianjue"
+   ]
+  },
+  {
+   "heroId": "221",
+   "alias": "Zeri",
+   "name": "祖安花火",
+   "title": "泽丽",
+   "keywords": [
+    "祖安花火",
+    "泽丽",
+    "zeri",
+    "Zeri",
+    "zuanhuahuo",
+    "zeli"
+   ]
+  },
+  {
+   "heroId": "222",
+   "alias": "Jinx",
+   "name": "暴走萝莉",
+   "title": "金克丝",
+   "keywords": [
+    "暴走萝莉",
+    "萝莉",
+    "金克丝",
+    "Jinx",
+    "jks",
+    "ll",
+    "bzll",
+    "baozouluoli",
+    "luoli",
+    "jinkesi"
+   ]
+  },
+  {
+   "heroId": "223",
+   "alias": "TahmKench",
+   "name": "河流之王",
+   "title": "塔姆",
+   "keywords": [
+    "河流之王",
+    "hama",
+    "塔姆",
+    "tm",
+    "hlzw",
+    "TahmKench",
+    "heliuzhiwang",
+    "tamu"
+   ]
+  },
+  {
+   "heroId": "233",
+   "alias": "Briar",
+   "name": "狂厄蔷薇",
+   "title": "贝蕾亚",
+   "keywords": [
+    "贝蕾亚",
+    "beileiya",
+    "狂",
+    "蔷薇"
+   ]
+  },
+  {
+   "heroId": "234",
+   "alias": "Viego",
+   "name": "破败之王",
+   "title": "佛耶戈",
+   "keywords": [
+    "破败之王",
+    "佛耶戈",
+    "破败",
+    "佛",
+    "pobaizhiwang",
+    "fuyege",
+    "pobai",
+    "fu"
+   ]
+  },
+  {
+   "heroId": "235",
+   "alias": "Senna",
+   "name": "涤魂圣枪",
+   "title": "赛娜",
+   "keywords": [
+    "涤魂圣枪",
+    "赛娜",
+    "奶枪",
+    "Senna",
+    "nq",
+    "sn",
+    "qhsq",
+    "dihunshengqiang",
+    "saina",
+    "naiqiang"
+   ]
+  },
+  {
+   "heroId": "236",
+   "alias": "Lucian",
+   "name": "圣枪游侠",
+   "title": "卢锡安",
+   "keywords": [
+    "圣枪游侠",
+    "卢锡安",
+    "奥巴马",
+    "Lucian",
+    "abm",
+    "lxa",
+    "sqyx",
+    "shengqiangyouxia",
+    "luxian",
+    "aobama"
+   ]
+  },
+  {
+   "heroId": "238",
+   "alias": "Zed",
+   "name": "影流之主",
+   "title": "劫",
+   "keywords": [
+    "影流之主",
+    "劫",
+    "j",
+    "ylzz",
+    "Zed",
+    "yingliuzhizhu",
+    "jie"
+   ]
+  },
+  {
+   "heroId": "240",
+   "alias": "Kled",
+   "name": "暴怒骑士",
+   "title": "克烈",
+   "keywords": [
+    "暴怒骑士",
+    "克烈",
+    "kl",
+    "bnqs",
+    "baonuqishi",
+    "kelie"
+   ]
+  },
+  {
+   "heroId": "245",
+   "alias": "Ekko",
+   "name": "时间刺客",
+   "title": "艾克",
+   "keywords": [
+    "时间刺客",
+    "艾克",
+    "Ekko",
+    "shijiancike",
+    "aike",
+    "ak",
+    "sjck"
+   ]
+  },
+  {
+   "heroId": "246",
+   "alias": "Qiyana",
+   "name": "元素女皇",
+   "title": "奇亚娜",
+   "keywords": [
+    "元素女皇",
+    "奇亚娜",
+    "qyn",
+    "ysnh",
+    "Qiyana",
+    "yuansunvhuang",
+    "qiyana"
+   ]
+  },
+  {
+   "heroId": "254",
+   "alias": "Vi",
+   "name": "皮城执法官",
+   "title": "蔚",
+   "keywords": [
+    "皮城执法官",
+    "拳女",
+    "蔚",
+    "v",
+    "qv",
+    "pczfg",
+    "Vi",
+    "pichengzhifaguan",
+    "quannv",
+    "wei"
+   ]
+  },
+  {
+   "heroId": "266",
+   "alias": "Aatrox",
+   "name": "暗裔剑魔",
+   "title": "亚托克斯",
+   "keywords": [
+    "剑魔",
+    "亚托克斯",
+    "暗裔剑魔",
+    "jianmo",
+    "yatuokesi",
+    "anyijianmo",
+    "Aatrox",
+    "jm",
+    "ayjm",
+    "ytks"
+   ]
+  },
+  {
+   "heroId": "267",
+   "alias": "Nami",
+   "name": "唤潮鲛姬",
+   "title": "娜美",
+   "keywords": [
+    "唤潮鲛姬",
+    "鲛姬",
+    "娜美",
+    "nm",
+    "jj",
+    "hcjj",
+    "Nami",
+    "huanchaojiaoji",
+    "jiaoji",
+    "namei"
+   ]
+  },
+  {
+   "heroId": "268",
+   "alias": "Azir",
+   "name": "沙漠皇帝",
+   "title": "阿兹尔",
+   "keywords": [
+    "沙漠皇帝",
+    "阿兹尔",
+    "沙皇",
+    "Azir",
+    "shamohuangdi",
+    "azier",
+    "shahuang",
+    "smhd",
+    "aze",
+    "sh"
+   ]
+  },
+  {
+   "heroId": "350",
+   "alias": "Yuumi",
+   "name": "魔法猫咪",
+   "title": "悠米",
+   "keywords": [
+    "魔法猫咪",
+    "猫",
+    "猫咪",
+    "悠米",
+    "cat",
+    "m",
+    "mm",
+    "mfmm",
+    "ym",
+    "Yuumi",
+    "mofamaomi",
+    "mao",
+    "maomi",
+    "youmi"
+   ]
+  },
+  {
+   "heroId": "360",
+   "alias": "Samira",
+   "name": "沙漠玫瑰",
+   "title": "莎弥拉",
+   "keywords": [
+    "莎弥拉",
+    "沙漠玫瑰",
+    "Samira",
+    "sml",
+    "smmg",
+    "shamila",
+    "shamomeigui"
+   ]
+  },
+  {
+   "heroId": "412",
+   "alias": "Thresh",
+   "name": "魂锁典狱长",
+   "title": "锤石",
+   "keywords": [
+    "魂锁典狱长",
+    "锤石",
+    "Thresh",
+    "cs",
+    "hsdyz",
+    "hunsuodianyuzhang",
+    "chuishi"
+   ]
+  },
+  {
+   "heroId": "420",
+   "alias": "Illaoi",
+   "name": "海兽祭司",
+   "title": "俄洛伊",
+   "keywords": [
+    "海兽祭司",
+    "俄洛伊",
+    "触手妈",
+    "Illaoi",
+    "csm",
+    "ely",
+    "hsjs",
+    "haishoujisi",
+    "eluoyi",
+    "chushouma"
+   ]
+  },
+  {
+   "heroId": "421",
+   "alias": "RekSai",
+   "name": "虚空遁地兽",
+   "title": "雷克塞",
+   "keywords": [
+    "虚空遁地兽",
+    "挖掘机",
+    "雷克赛",
+    "雷克塞",
+    "lks",
+    "wjj",
+    "xkdds",
+    "RekSai",
+    "xukongdundishou",
+    "wajueji",
+    "leikesai"
+   ]
+  },
+  {
+   "heroId": "427",
+   "alias": "Ivern",
+   "name": "翠神",
+   "title": "艾翁",
+   "keywords": [
+    "翠神",
+    "艾翁",
+    "小菊",
+    "Ivern",
+    "xj",
+    "cs",
+    "aw",
+    "cuishen",
+    "aiweng",
+    "xiaoju"
+   ]
+  },
+  {
+   "heroId": "429",
+   "alias": "Kalista",
+   "name": "复仇之矛",
+   "title": "卡莉丝塔",
+   "keywords": [
+    "复仇之矛",
+    "卡莉丝塔",
+    "Kalista",
+    "fczm",
+    "klst",
+    "fuchouzhimao",
+    "kalisita"
+   ]
+  },
+  {
+   "heroId": "432",
+   "alias": "Bard",
+   "name": "星界游神",
+   "title": "巴德",
+   "keywords": [
+    "星界游神",
+    "巴德",
+    "Bard",
+    "xingjieyoushen",
+    "bade",
+    "xjys",
+    "bd"
+   ]
+  },
+  {
+   "heroId": "497",
+   "alias": "Rakan",
+   "name": "幻翎",
+   "title": "洛",
+   "keywords": [
+    "幻翎",
+    "洛",
+    "l",
+    "hl",
+    "Rakan",
+    "huanling",
+    "luo"
+   ]
+  },
+  {
+   "heroId": "498",
+   "alias": "Xayah",
+   "name": "逆羽",
+   "title": "霞",
+   "keywords": [
+    "逆羽",
+    "霞",
+    "x",
+    "ny",
+    "Xayah",
+    "niyu",
+    "xia"
+   ]
+  },
+  {
+   "heroId": "516",
+   "alias": "Ornn",
+   "name": "山隐之焰",
+   "title": "奥恩",
+   "keywords": [
+    "山隐之焰",
+    "奥恩",
+    "Ornn",
+    "an",
+    "syzy",
+    "shanyinzhiyan",
+    "aoen"
+   ]
+  },
+  {
+   "heroId": "517",
+   "alias": "Sylas",
+   "name": "解脱者",
+   "title": "塞拉斯",
+   "keywords": [
+    "解脱者",
+    "塞拉斯",
+    "sls",
+    "suannan",
+    "sn",
+    "jtz",
+    "Sylas",
+    "jietuozhe",
+    "sailasi"
+   ]
+  },
+  {
+   "heroId": "518",
+   "alias": "Neeko",
+   "name": "万花通灵",
+   "title": "妮蔻",
+   "keywords": [
+    "万花通灵",
+    "妮蔻",
+    "neeko",
+    "nk",
+    "whtl",
+    "wanhuatongling",
+    "nikou"
+   ]
+  },
+  {
+   "heroId": "523",
+   "alias": "Aphelios",
+   "name": "残月之肃",
+   "title": "厄斐琉斯",
+   "keywords": [
+    "残月之肃",
+    "厄斐琉斯",
+    "Aphelios",
+    "efls",
+    "cyzs",
+    "canyuezhisu",
+    "efeiliusi"
+   ]
+  },
+  {
+   "heroId": "526",
+   "alias": "Rell",
+   "name": "镕铁少女",
+   "title": "芮尔",
+   "keywords": [
+    "镕铁少女",
+    "芮尔",
+    "镕铁",
+    "rongtieshaonv",
+    "ruier",
+    "rongtie"
+   ]
+  },
+  {
+   "heroId": "555",
+   "alias": "Pyke",
+   "name": "血港鬼影",
+   "title": "派克",
+   "keywords": [
+    "血港鬼影",
+    "派克",
+    "pk",
+    "xggy",
+    "Pyke",
+    "xuegangguiying",
+    "paike"
+   ]
+  },
+  {
+   "heroId": "711",
+   "alias": "Vex",
+   "name": "愁云使者",
+   "title": "薇古丝",
+   "keywords": [
+    "薇古丝",
+    "愁云使者",
+    "熬夜波比",
+    "weigusi",
+    "chouyunshizhe",
+    "aoyebobi"
+   ]
+  },
+  {
+   "heroId": "777",
+   "alias": "Yone",
+   "name": "封魔剑魂",
+   "title": "永恩",
+   "keywords": [
+    "永恩",
+    "封魔剑魂",
+    "ye",
+    "fmjh",
+    "Yone",
+    "yongen",
+    "fengmojianhun"
+   ]
+  },
+  {
+   "heroId": "799",
+   "alias": "Ambessa",
+   "name": "铁血狼母",
+   "title": "安蓓萨",
+   "keywords": [
+    "安蓓萨",
+    "铁血狼母",
+    "anbeisa",
+    "tiexuelangmu"
+   ]
+  },
+  {
+   "heroId": "800",
+   "alias": "Mel",
+   "name": "流光镜影",
+   "title": "梅尔",
+   "keywords": [
+    "流光镜影",
+    "梅尔",
+    "liuguangjingying",
+    "meier"
+   ]
+  },
+  {
+   "heroId": "804",
+   "alias": "Yunara",
+   "name": "不破之誓",
+   "title": "芸阿娜",
+   "keywords": [
+    "芸阿娜",
+    "不破之誓",
+    "yunana",
+    "bupozhishi"
+   ]
+  },
+  {
+   "heroId": "805",
+   "alias": "Locke",
+   "name": "灰烬驱魔人",
+   "title": "洛克",
+   "keywords": [
+    "灰烬驱魔人",
+    "洛克",
+    "huijinqumoren",
+    "luoke"
+   ]
+  },
+  {
+   "heroId": "875",
+   "alias": "Sett",
+   "name": "腕豪",
+   "title": "瑟提",
+   "keywords": [
+    "腕豪",
+    "瑟提",
+    "jinfu",
+    "jf",
+    "Sett",
+    "st",
+    "wh",
+    "wanhao",
+    "seti"
+   ]
+  },
+  {
+   "heroId": "876",
+   "alias": "Lillia",
+   "name": "含羞蓓蕾",
+   "title": "莉莉娅",
+   "keywords": [
+    "含羞蓓蕾",
+    "莉莉娅",
+    "小鹿",
+    "lly",
+    "hxbl",
+    "Lillia",
+    "hanxiubeilei",
+    "liliya",
+    "xiaolu"
+   ]
+  },
+  {
+   "heroId": "887",
+   "alias": "Gwen",
+   "name": "灵罗娃娃",
+   "title": "格温",
+   "keywords": [
+    "灵罗娃娃",
+    "格温",
+    "灵",
+    "娃wa",
+    "gw",
+    "Gw",
+    "lingluowawa",
+    "gewen",
+    "ling",
+    "wa"
+   ]
+  },
+  {
+   "heroId": "888",
+   "alias": "Renata",
+   "name": "炼金男爵",
+   "title": "烈娜塔 · 戈拉斯克",
+   "keywords": [
+    "烈娜塔",
+    "烈娜塔戈拉斯克",
+    "Renata",
+    "renata",
+    "炼金男爵",
+    "lienata",
+    "lienatagelasike",
+    "lianjinnanjue"
+   ]
+  },
+  {
+   "heroId": "893",
+   "alias": "Aurora",
+   "name": "双界灵兔",
+   "title": "阿萝拉",
+   "keywords": [
+    "阿萝拉",
+    "双界灵兔",
+    "aluola",
+    "shuangjielingtu"
+   ]
+  },
+  {
+   "heroId": "895",
+   "alias": "Nilah",
+   "name": "不羁之悦",
+   "title": "尼菈",
+   "keywords": [
+    "尼菈",
+    "不羁之悦",
+    "Nilah",
+    "nila",
+    "bujizhiyue"
+   ]
+  },
+  {
+   "heroId": "897",
+   "alias": "KSante",
+   "name": "纳祖芒荣耀",
+   "title": "奎桑提",
+   "keywords": [
+    "奎桑提",
+    "纳祖芒荣耀",
+    "kuisangti",
+    "nazumangrongyao"
+   ]
+  },
+  {
+   "heroId": "901",
+   "alias": "Smolder",
+   "name": "炽炎雏龙",
+   "title": "斯莫德",
+   "keywords": [
+    "炽炎雏龙",
+    "斯莫德",
+    "chiyanchulong",
+    "simode"
+   ]
+  },
+  {
+   "heroId": "902",
+   "alias": "Milio",
+   "name": "明烛",
+   "title": "米利欧",
+   "keywords": [
+    "明烛",
+    "米利欧",
+    "mingzhu",
+    "miliou"
+   ]
+  },
+  {
+   "heroId": "904",
+   "alias": "Zaahen",
+   "name": "不落魔锋",
+   "title": "亚恒",
+   "keywords": [
+    "亚恒",
+    "不落魔锋",
+    "yaheng",
+    "bulamofeng"
+   ]
+  },
+  {
+   "heroId": "910",
+   "alias": "Hwei",
+   "name": "异画师",
+   "title": "彗",
+   "keywords": [
+    "异画师",
+    "彗",
+    "yihuashi",
+    "hui"
+   ]
+  },
+  {
+   "heroId": "950",
+   "alias": "Naafiri",
+   "name": "百裂冥犬",
+   "title": "纳亚菲利",
+   "keywords": [
+    "百裂冥犬",
+    "纳亚菲利",
+    "bailiemingquan",
+    "nayafeili"
+   ]
+  }
+ ]
+}
