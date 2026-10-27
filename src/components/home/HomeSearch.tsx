@@ -1,7 +1,7 @@
 "use client";
 
 import { useEntityAliases } from "@/lib/aliases/use-aliases";
-import { aliasMatches } from "@/lib/aliases/entity-aliases";
+import { searchMatches } from "@/lib/aliases/entity-aliases";
 import { useState, useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
@@ -32,7 +32,7 @@ export function HomeSearch({ champions }: { champions: HomeChampion[] }) {
   const bySlug = new Map(champions.map((c) => [c.slug, c]));
   const recent = recentKey ? recentKey.split(",").map((s) => bySlug.get(s)).filter((c): c is HomeChampion => !!c) : [];
   const q = query.trim().toLowerCase();
-  const matches = q ? champions.filter((c) => c.name.toLowerCase().includes(q) || c.slug.includes(q) || aliasMatches(aliases.champions[c.slug], q)).slice(0, 8) : [];
+  const matches = q ? champions.filter((c) => searchMatches(q, [c.name, c.slug], aliases.champions[c.slug])).slice(0, 8) : [];
   const chip = (c: HomeChampion) =>
     c.grade ? <LetterChip kind="champion" letter={c.grade} thin={c.outlined} label={tl("letterLabel", { letter: c.grade })} /> : null;
 

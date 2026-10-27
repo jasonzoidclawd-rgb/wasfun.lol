@@ -13,7 +13,7 @@ import {
 import type { PatchNotesData } from "@/lib/types";
 import { tierBadgeClass } from "@/components/dashboard/tier-style";
 import { isConfirmedLive } from "@/lib/augments/availability";
-import { aliasMatches, type AliasFile } from "@/lib/aliases/entity-aliases";
+import { searchMatches, type AliasFile } from "@/lib/aliases/entity-aliases";
 import { fetchAliases } from "@/lib/aliases/use-aliases";
 
 type Champ = LocalizedNameRecord & { slug: string; icon?: string; tier?: string; win_rate?: number | null; rank?: number };
@@ -99,7 +99,7 @@ export function CmdKSearch() {
     if (!q || !corpus) return null;
     // A champion or augment also answers to its other names in this language (TF, 亞索).
     const hit = (kind: "champions" | "augments") => (r: LocalizedNameRecord & { slug: string }) =>
-      `${localizedName(r, locale)} ${r.name}`.toLowerCase().includes(q) || aliasMatches(corpus.aliases[kind][r.slug], q);
+      searchMatches(q, [localizedName(r, locale), r.name], corpus.aliases[kind][r.slug]);
     const starts = (r: LocalizedNameRecord) => (localizedName(r, locale).toLowerCase().startsWith(q) ? 0 : 1);
     const champs = corpus.champs
       .filter(hit("champions"))

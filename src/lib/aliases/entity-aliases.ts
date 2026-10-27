@@ -54,14 +54,47 @@ export function titleAlias(list: readonly EntityAlias[] | undefined): string | u
   )[0];
 }
 
-/** Search comparison key: width, case, spaces and name punctuation never matter (mirrors fold() in the generator). */
+// Hangul syllable → its initial consonant, as NFKC writes a typed ㅌ (U+1110).
+const syllableInitial = (ch: string) => String.fromCharCode(0x1100 + Math.floor((ch.charCodeAt(0) - 0xac00) / 588));
+
+/**
+ * Search comparison key (mirrors fold() in the generator): width, case,
+ * spaces, name punctuation, Latin accents and katakana vs hiragana never
+ * matter, so "kaisa" finds Kai'Sa, "senor" finds Señor and やすお finds ヤスオ.
+ */
 export function searchKey(text: string): string {
-  return text.normalize("NFKC").replace(/[\s·・'’.\-:：]+/g, "").toLowerCase();
+  return text
+    .normalize("NFKC")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .normalize("NFC")
+    .replace(/[\s·・'’.\-:：]+/g, "")
+    .toLowerCase()
+    .replace(/[\u30a1-\u30f6]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0x60));
+}
+
+/**
+ * True when the query matches any of an entity's names or aliases (shown or
+ * search-only). A query of Korean initial consonants alone (ㅌㅍ, the way
+ * Korean players search) matches by each syllable's initial.
+ */
+export function searchMatches(
+  query: string,
+  names: readonly (string | null | undefined)[],
+  aliases?: readonly EntityAlias[],
+): boolean {
+  const q = searchKey(query);
+  if (!q) return false;
+  const initialsOnly = /^[\u1100-\u1112]+$/.test(q);
+  const hit = (text: string | null | undefined) => {
+    if (!text) return false;
+    const key = searchKey(text);
+    return key.includes(q) || (initialsOnly && key.replace(/[\uac00-\ud7a3]/g, syllableInitial).includes(q));
+  };
+  return names.some(hit) || (aliases ?? []).some((a) => hit(a.alias));
 }
 
 /** True when the query matches any alias, shown or search-only. */
 export function aliasMatches(list: readonly EntityAlias[] | undefined, query: string): boolean {
-  const q = searchKey(query);
-  if (!q || !list) return false;
-  return list.some((a) => searchKey(a.alias).includes(q));
+  return searchMatches(query, [], list);
 }

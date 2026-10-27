@@ -7,7 +7,7 @@
  * values are the champions' own win rates, so no champion-specific spread is added.
  */
 import { useEntityAliases } from "@/lib/aliases/use-aliases";
-import { aliasMatches } from "@/lib/aliases/entity-aliases";
+import { searchMatches } from "@/lib/aliases/entity-aliases";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { LetterChip } from "@/components/grades/LetterChip";
@@ -33,7 +33,7 @@ export function SwapCheck({ champions }: { champions: SwapChampion[] }) {
   const aliases = useEntityAliases(query.trim() !== "");
   const bySlug = new Map(champions.map((c) => [c.slug, c]));
   const q = query.trim().toLowerCase();
-  const matches = q ? champions.filter((c) => !chosen.includes(c.slug) && (c.name.toLowerCase().includes(q) || aliasMatches(aliases.champions[c.slug], q))).slice(0, 6) : [];
+  const matches = q ? champions.filter((c) => !chosen.includes(c.slug) && searchMatches(q, [c.name, c.slug], aliases.champions[c.slug])).slice(0, 6) : [];
   const entered = chosen.map((s) => bySlug.get(s)!).filter(Boolean);
   // your champion (entered first) against the best of the bench
   const mine = entered[0];

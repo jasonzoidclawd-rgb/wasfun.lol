@@ -1,7 +1,7 @@
 "use client";
 
 import { useEntityAliases } from "@/lib/aliases/use-aliases";
-import { aliasMatches } from "@/lib/aliases/entity-aliases";
+import { searchMatches } from "@/lib/aliases/entity-aliases";
 import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
@@ -52,7 +52,7 @@ export function BroadcastTierList({
   const groups = useMemo(() => {
     const s = q.trim().toLowerCase();
     const list = rows
-      .filter((c) => (role === "all" || c.tags.includes(role)) && (!s || `${c.name} ${c.en}`.toLowerCase().includes(s) || aliasMatches(aliases.champions[c.slug], s)))
+      .filter((c) => (role === "all" || c.tags.includes(role)) && (!s || searchMatches(s, [c.name, c.en], aliases.champions[c.slug])))
       .sort((a, b) => a.rank - b.rank);
     return TIERS.map((tier) => ({ tier, rows: list.filter((c) => (TIERS.includes(c.tier as never) ? c.tier : "C") === tier) })).filter(
       (g) => g.rows.length,

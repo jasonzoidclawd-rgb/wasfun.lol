@@ -1,7 +1,7 @@
 "use client";
 
 import { useEntityAliases } from "@/lib/aliases/use-aliases";
-import { aliasMatches } from "@/lib/aliases/entity-aliases";
+import { searchMatches } from "@/lib/aliases/entity-aliases";
 import { useState, useMemo } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
@@ -95,12 +95,9 @@ export function ChampionsIndex({
       const q = search.toLowerCase();
       const nameMatch =
         !search ||
-        c.name.toLowerCase().includes(q) ||
-        localizedName(c, locale).toLowerCase().includes(q) ||
-        (c.title ?? "").toLowerCase().includes(q) ||
+        searchMatches(search, [c.name, localizedName(c, locale), c.title], aliases.champions[c.slug]) ||
         c.tags.some((t) => t.toLowerCase().includes(q)) ||
-        (c.classes ?? []).some((cl) => cl.toLowerCase().includes(q)) ||
-        aliasMatches(aliases.champions[c.slug], search);
+        (c.classes ?? []).some((cl) => cl.toLowerCase().includes(q));
       const classMatch =
         activeClass === "all" || (c.classes ?? []).includes(activeClass);
       return nameMatch && classMatch;

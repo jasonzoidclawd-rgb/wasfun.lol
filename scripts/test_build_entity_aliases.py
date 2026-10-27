@@ -85,6 +85,21 @@ class CuratedAliasTest(unittest.TestCase):
         self.assertEqual(names(out), ["Yas", "Windboi"])
         self.assertEqual(names(out, shown_only=True), ["Yas"])
 
+    def test_english_short_forms_show_where_the_client_uses_english_names(self):
+        english = {"champions": {"yasuo": [
+            {"alias": "Yas", "kind": "abbrev", "source": "https://example.org/yas"},
+            {"alias": "Windboi", "kind": "nickname", "source": "draft"},
+        ]}}
+        build_with = lambda code: aliases.build_locale(code, rows(), {}, {}, S2T, T2S, english)
+        self.assertEqual(names(build_with("de"), shown_only=True), ["Yas"])
+        self.assertEqual(names(build_with("de")), ["Yas", "Windboi"])
+        self.assertEqual(names(build_with("ko"), shown_only=True), ["Yasuo"])  # Korean client names differ
+        self.assertIn("Yas", names(build_with("ko")))  # still answers a search
+
+    def test_fold_matches_site_search(self):
+        self.assertEqual(aliases.fold("Señor Kai'Sa"), "senorkaisa")
+        self.assertEqual(aliases.fold("ヤスオ"), aliases.fold("やすお"))
+
     def test_every_curated_alias_needs_kind_and_source(self):
         problems = aliases.validate_curated("en", {"champions": {"yasuo": [
             {"alias": "Yas", "kind": "abbrev"},

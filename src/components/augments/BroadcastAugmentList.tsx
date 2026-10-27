@@ -1,7 +1,7 @@
 "use client";
 
 import { useEntityAliases } from "@/lib/aliases/use-aliases";
-import { aliasMatches } from "@/lib/aliases/entity-aliases";
+import { searchMatches } from "@/lib/aliases/entity-aliases";
 import { useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
@@ -109,7 +109,7 @@ export function BroadcastAugmentList({
     const byName = (a: AugmentListRow, b: AugmentListRow) => a.name.localeCompare(b.name, locale);
     const key = sort === "pr" ? "pr" : "wr";
     return rows
-      .filter((r) => inTab(r) && (!s || `${r.name} ${r.en}`.toLowerCase().includes(s) || aliasMatches(aliases.augments[r.slug], s)))
+      .filter((r) => inTab(r) && (!s || searchMatches(s, [r.name, r.en], aliases.augments[r.slug])))
       .sort(sort === "name" || tab === "retired" ? byName : (a, b) => byRate(key)(a, b) || byName(a, b));
   }, [rows, tab, sort, q, locale, aliases.augments]);
 

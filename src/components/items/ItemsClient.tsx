@@ -1,7 +1,7 @@
 "use client";
 
 import { useEntityAliases } from "@/lib/aliases/use-aliases";
-import { aliasMatches } from "@/lib/aliases/entity-aliases";
+import { searchMatches } from "@/lib/aliases/entity-aliases";
 import { useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
@@ -99,7 +99,7 @@ export function ItemsClient({ rows, header }: { rows: ItemListRow[]; header: Rea
         (r) =>
           (tab === "all" || (tab === "mayhem" ? r.tag != null : r.cls === tab)) &&
           (!aliases || r.categories.some((c) => aliases.includes(c))) &&
-          (!s || `${r.name} ${r.en}`.toLowerCase().includes(s) || aliasMatches(entityAliases.items[r.ident], s)),
+          (!s || searchMatches(s, [r.name, r.en], entityAliases.items[r.ident])),
       )
       .sort(
         sort === "name"

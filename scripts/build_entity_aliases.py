@@ -20,8 +20,11 @@ Three inputs, each alias keeping where it came from (`source`):
 2. Tencent's LoL China hero list (data/internal/tencent-hero-list.json, from
    fetch_tencent_hero_list.py): the hero name players say (亚索, where Data
    Dragon's zh_CN name is the title 疾风剑豪) and Tencent's own search keywords.
-3. Curated rows in data/aliases/<locale>.json. Each needs a source: a URL
-   where the alias is seen in use, "tencent:…", "riot:…" or "owner:<date>".
+3. Curated rows in data/aliases/<locale>.json. English short forms ("TF")
+   also apply to every other language: shown where the client uses English
+   champion names (SHARES_ENGLISH_SHORT_FORMS), search-only elsewhere. Each
+   row needs a source: a URL where the alias is seen in use, "tencent:…",
+   "riot:…" or "owner:<date>".
    A row whose source is "draft" is used by site search only (`show: false`)
    and never shown or published to search engines until someone verifies it.
 
@@ -52,13 +55,22 @@ SOURCE_RE = re.compile(r"^(https?://\S+|tencent:\S.*|riot:\S.*|owner:\d{4}-\d{2}
 CJK_RE = re.compile(r"[\u3400-\u9fff]")
 PURE_CJK_RE = re.compile(r"^[\u3400-\u9fff\u00b7]+$")
 MAX_ALIAS_LENGTH = 40
+# Languages whose clients use the English champion names: their players use
+# the English short forms too ("TF", "J4"), so data/aliases/en.json's short
+# forms show there. Elsewhere they still answer a search, never shown.
+SHARES_ENGLISH_SHORT_FORMS = frozenset({"es", "pt-BR", "de", "fr", "pl", "tr", "vi"})
 
 Convert = Callable[[str], str]
 
 
 def fold(text: str) -> str:
-    """Comparison key: case, width and spacing never make two aliases different."""
-    return re.sub(r"[\s·・'’.\-:：]+", "", unicodedata.normalize("NFKC", text)).casefold()
+    """Comparison key, as site search compares (searchKey in entity-aliases.ts):
+    case, width, spacing, name punctuation, Latin accents and katakana vs
+    hiragana never make two aliases different."""
+    text = unicodedata.normalize("NFD", unicodedata.normalize("NFKC", text))
+    text = unicodedata.normalize("NFC", re.sub("[\u0300-\u036f]", "", text))
+    text = re.sub(r"[\s·・'’.\-:：]+", "", text).casefold()
+    return re.sub("[\u30a1-\u30f6]", lambda m: chr(ord(m.group()) - 0x60), text)
 
 
 def _converter(config: str) -> Convert:
@@ -147,12 +159,15 @@ def validate_curated(code: str, curated: dict) -> list[str]:
 
 
 def build_locale(code: str, rows: dict[str, dict[str, dict]], curated: dict,
-                 tencent: dict[str, dict], s2t: Convert, t2s: Convert) -> dict:
+                 tencent: dict[str, dict], s2t: Convert, t2s: Convert,
+                 english: dict | None = None) -> dict:
     field = name_field(code)
     out: dict = {"locale": code}
     for kind in ENTITY_KINDS:
         by_key: dict[str, list[dict]] = {}
         curated_kind = curated.get(kind) or {}
+        english_kind = (english or {}).get(kind) or {} if code != "en" else {}
+        english_shows = code in SHARES_ENGLISH_SHORT_FORMS
         for key, record in rows[kind].items():
             official = record.get(field) or record["name"]
             seen = {fold(official)}
@@ -161,6 +176,8 @@ def build_locale(code: str, rows: dict[str, dict[str, dict]], curated: dict,
             hero = tencent.get(str(record.get("id"))) if kind == "champions" else None
             candidates = [
                 *({**row, "show": row.get("source") != "draft"} for row in curated_kind.get(key, [])),
+                *({**row, "show": english_shows and row.get("source") != "draft"}
+                  for row in english_kind.get(key, []) if row.get("kind") in ("abbrev", "nickname")),
                 *({"show": True, **row} for row in _derived(code, kind, record, hero, s2t, t2s)),
             ]
             for row in candidates:
@@ -196,6 +213,7 @@ def build_all(public_dir: Path = PUBLIC_DIR, curated_dir: Path = CURATED_DIR,
     s2t, t2s = _converter("s2t"), _converter("t2s")
     problems: list[str] = []
     result: dict[str, dict] = {}
+    english = load_json(curated_dir / "en.json") or {}
     for row in LOCALES:
         code = row["code"]
         curated = load_json(curated_dir / f"{code}.json") or {}
@@ -204,7 +222,7 @@ def build_all(public_dir: Path = PUBLIC_DIR, curated_dir: Path = CURATED_DIR,
             for key in (curated.get(kind) or {}):
                 if key not in rows[kind]:
                     problems.append(f"{code} {kind}.{key}: no such {kind[:-1]} in the public catalog")
-        result[code] = build_locale(code, rows, curated, tencent, s2t, t2s)
+        result[code] = build_locale(code, rows, curated, tencent, s2t, t2s, english)
     if problems:
         raise SystemExit("data/aliases has problems:\n  " + "\n  ".join(problems))
     return result

@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, test } from "vitest";
-import { aliasMatches, searchKey, shownAliases, titleAlias, type AliasFile, type EntityAlias } from "@/lib/aliases/entity-aliases";
+import { aliasMatches, searchKey, searchMatches, shownAliases, titleAlias, type AliasFile, type EntityAlias } from "@/lib/aliases/entity-aliases";
 import { aliasesForPage } from "@/lib/aliases/load-aliases";
 import { routing } from "@/i18n/routing";
 
@@ -33,6 +33,16 @@ describe("entity alias display rules", () => {
     expect(aliasMatches([row("ys", "nickname", false)], "YS")).toBe(true);
     expect(aliasMatches([row("TF", "abbrev")], " ")).toBe(false);
     expect(aliasMatches(undefined, "tf")).toBe(false);
+  });
+
+  test("names match without accents, in either kana, and by Korean initials", () => {
+    expect(searchMatches("senor", ["Señor Porro"])).toBe(true);
+    expect(searchMatches("やすお", ["ヤスオ"])).toBe(true);
+    expect(searchMatches("ㅇㅅㅇ", ["야스오"])).toBe(true);
+    expect(searchMatches("ㅌㅍ", ["트위스티드 페이트"], [row("트페", "abbrev")])).toBe(true);
+    expect(searchMatches("ㅌㅍ", ["야스오"])).toBe(false);
+    expect(searchMatches("drmundo", ["Dr. Mundo"])).toBe(true);
+    expect(searchMatches("", ["Dr. Mundo"])).toBe(false);
   });
 });
 
