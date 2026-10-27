@@ -54,10 +54,10 @@ ROOT = Path(__file__).resolve().parent.parent
 CHAMPIONS_PATH = ROOT / "public" / "data" / "champions.json"
 AUGMENT_CATALOG_PATH = ROOT / "data" / "internal" / "augment-base-catalog.json"
 
-MAYHEM_QUEUE = 2400
+ARAM_MAYHEM_QUEUE = 2400
 # A history row without queueId is guessed from gameMode; KIWI is both 2400 and
 # the rarer 2450, so it maps to 2400 (arammeta makes the same call).
-MODE_TO_QUEUE = {"KIWI": MAYHEM_QUEUE}
+MODE_TO_QUEUE = {"KIWI": ARAM_MAYHEM_QUEUE}
 LOCKFILE_PATHS = (
     Path("/Applications/League of Legends.app/Contents/LoL/lockfile"),
     Path(r"C:\Riot Games\League of Legends\lockfile"),
@@ -111,7 +111,7 @@ def mayhem_game_ids(history: object, patch: str | None) -> list[str]:
     """Mayhem games in a history page, on the current patch when one is known."""
     ids = []
     for game in history_games(history):
-        if queue_id(game) != MAYHEM_QUEUE or game.get("gameId") is None:
+        if queue_id(game) != ARAM_MAYHEM_QUEUE or game.get("gameId") is None:
             continue
         if patch is not None and client_patch(game.get("gameVersion")) != patch:
             continue
@@ -144,7 +144,7 @@ def sanitize_game(
 ) -> dict:
     """Build the allowlisted SafeMatchExport from an LCU game; raise ValueError
     when the game is not a usable Mayhem game."""
-    if queue_id(detail) != MAYHEM_QUEUE:
+    if queue_id(detail) != ARAM_MAYHEM_QUEUE:
         raise ValueError(f"not a Mayhem game (queue {detail.get('queueId')})")
     if detail.get("gameId") is None:
         raise ValueError("game is missing gameId")
@@ -189,7 +189,7 @@ def sanitize_game(
         "schemaVersion": 1,
         "gameHash": game_hash(detail["gameId"]),
         "patch": patch,
-        "queueId": MAYHEM_QUEUE,
+        "queueId": ARAM_MAYHEM_QUEUE,
         "durationSeconds": duration,
         "collectedAt": collected_at,
         "source": source,
