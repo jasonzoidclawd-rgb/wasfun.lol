@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-10-27T06:40:00Z",
+ "fetchedAt": "2026-10-27T23:26:57Z",
  "source": "https://game.gtimg.cn/images/lol/act/img/js/items/items.js",
  "version": "16.21",
  "fileTime": "2026-10-21 15:57:59",
@@ -215,6 +215,31 @@
    ]
   },
   {
+   "itemId": "1090",
+   "name": "任务：上路",
+   "keywords": []
+  },
+  {
+   "itemId": "1091",
+   "name": "任务：中路",
+   "keywords": []
+  },
+  {
+   "itemId": "1092",
+   "name": "任务：下路",
+   "keywords": []
+  },
+  {
+   "itemId": "1093",
+   "name": "任务：辅助",
+   "keywords": []
+  },
+  {
+   "itemId": "1094",
+   "name": "任务：打野",
+   "keywords": []
+  },
+  {
    "itemId": "1101",
    "name": "焰爪猫幼崽",
    "keywords": [
@@ -237,6 +262,21 @@
     "踏苔蜥",
     "tataixi"
    ]
+  },
+  {
+   "itemId": "1105",
+   "name": "踏苔蜥幼苗",
+   "keywords": []
+  },
+  {
+   "itemId": "1106",
+   "name": "风行狐幼体",
+   "keywords": []
+  },
+  {
+   "itemId": "1107",
+   "name": "焰爪猫幼崽",
+   "keywords": []
   },
   {
    "itemId": "1120",
@@ -389,6 +429,26 @@
     "急速饮品",
     "jisuyinpin"
    ]
+  },
+  {
+   "itemId": "2147",
+   "name": "强化符文等级",
+   "keywords": []
+  },
+  {
+   "itemId": "2161",
+   "name": "班德尔威能饮品",
+   "keywords": []
+  },
+  {
+   "itemId": "2162",
+   "name": "班德尔活力饮品",
+   "keywords": []
+  },
+  {
+   "itemId": "2163",
+   "name": "班德尔急速饮品",
+   "keywords": []
   },
   {
    "itemId": "2420",
@@ -1679,6 +1739,41 @@
    ]
   },
   {
+   "itemId": "5000",
+   "name": "幸运阿福雕像",
+   "keywords": []
+  },
+  {
+   "itemId": "5001",
+   "name": "黄金之心",
+   "keywords": []
+  },
+  {
+   "itemId": "5002",
+   "name": "凯奇的幸运手",
+   "keywords": []
+  },
+  {
+   "itemId": "5003",
+   "name": "贪婪之刃",
+   "keywords": []
+  },
+  {
+   "itemId": "5004",
+   "name": "贤者之石",
+   "keywords": []
+  },
+  {
+   "itemId": "5005",
+   "name": "多彩之药水",
+   "keywords": []
+  },
+  {
+   "itemId": "5006",
+   "name": "贪婪之“药水？”",
+   "keywords": []
+  },
+  {
    "itemId": "6032",
    "name": "属性加成",
    "keywords": [
@@ -2431,6 +2526,11 @@
     "棱彩装备",
     "lengcaizhuangbei"
    ]
+  },
+  {
+   "itemId": "221038",
+   "name": "暴风之剑",
+   "keywords": []
   },
   {
    "itemId": "222051",
@@ -3463,6 +3563,11 @@
    ]
   },
   {
+   "itemId": "322526",
+   "name": "耳语头环",
+   "keywords": []
+  },
+  {
    "itemId": "323003",
    "name": "大天使之杖",
    "keywords": [
@@ -3999,6 +4104,51 @@
    ]
   },
   {
+   "itemId": "550001",
+   "name": "生命条色块：蓝色",
+   "keywords": []
+  },
+  {
+   "itemId": "550002",
+   "name": "生命条色块：橙色",
+   "keywords": []
+  },
+  {
+   "itemId": "550003",
+   "name": "生命条色块：绿色",
+   "keywords": []
+  },
+  {
+   "itemId": "550004",
+   "name": "生命条色块：粉色",
+   "keywords": []
+  },
+  {
+   "itemId": "550005",
+   "name": "生命条清理：重置颜色",
+   "keywords": []
+  },
+  {
+   "itemId": "550006",
+   "name": "生命条色块：多彩",
+   "keywords": []
+  },
+  {
+   "itemId": "550007",
+   "name": "派对礼品",
+   "keywords": []
+  },
+  {
+   "itemId": "663039",
+   "name": "阿塔玛的清算",
+   "keywords": []
+  },
+  {
+   "itemId": "663056",
+   "name": "魔王之冕",
+   "keywords": []
+  },
+  {
    "itemId": "663058",
    "name": "熔石之盾",
    "keywords": [
@@ -4013,6 +4163,16 @@
     "星夜斗篷",
     "xingyedoupeng"
    ]
+  },
+  {
+   "itemId": "663060",
+   "name": "神圣之剑",
+   "keywords": []
+  },
+  {
+   "itemId": "663064",
+   "name": "维迦的飞升护符",
+   "keywords": []
   },
   {
    "itemId": "663146",
@@ -4030,12 +4190,57 @@
    ]
   },
   {
+   "itemId": "663193",
+   "name": "石像鬼石板甲",
+   "keywords": []
+  },
+  {
    "itemId": "664011",
    "name": "花晓之剑",
    "keywords": [
     "花晓之剑",
     "huaxiaozhijian"
    ]
+  },
+  {
+   "itemId": "664644",
+   "name": "破碎王后之冕",
+   "keywords": []
+  },
+  {
+   "itemId": "667101",
+   "name": "投机者之刃",
+   "keywords": []
+  },
+  {
+   "itemId": "667109",
+   "name": "残忍",
+   "keywords": []
+  },
+  {
+   "itemId": "667112",
+   "name": "食肉斧剑",
+   "keywords": []
+  },
+  {
+   "itemId": "667666",
+   "name": "收集者",
+   "keywords": []
+  },
+  {
+   "itemId": "771001",
+   "name": "速度之靴",
+   "keywords": []
+  },
+  {
+   "itemId": "771004",
+   "name": "仙女护符",
+   "keywords": []
+  },
+  {
+   "itemId": "771006",
+   "name": "治疗宝珠",
+   "keywords": []
   },
   {
    "itemId": "771011",
@@ -4055,6 +4260,741 @@
   {
    "itemId": "771027",
    "name": "蓝水晶",
+   "keywords": []
+  },
+  {
+   "itemId": "771028",
+   "name": "红水晶",
+   "keywords": []
+  },
+  {
+   "itemId": "771029",
+   "name": "布甲",
+   "keywords": []
+  },
+  {
+   "itemId": "771031",
+   "name": "锁子甲",
+   "keywords": []
+  },
+  {
+   "itemId": "771033",
+   "name": "抗魔斗篷",
+   "keywords": []
+  },
+  {
+   "itemId": "771036",
+   "name": "长剑",
+   "keywords": []
+  },
+  {
+   "itemId": "771037",
+   "name": "十字镐",
+   "keywords": []
+  },
+  {
+   "itemId": "771038",
+   "name": "暴风之剑",
+   "keywords": []
+  },
+  {
+   "itemId": "771039",
+   "name": "猎人的宽刃刀",
+   "keywords": []
+  },
+  {
+   "itemId": "771042",
+   "name": "短剑",
+   "keywords": []
+  },
+  {
+   "itemId": "771043",
+   "name": "反曲之弓",
+   "keywords": []
+  },
+  {
+   "itemId": "771051",
+   "name": "格斗手套",
+   "keywords": []
+  },
+  {
+   "itemId": "771052",
+   "name": "增幅典籍",
+   "keywords": []
+  },
+  {
+   "itemId": "771053",
+   "name": "吸血鬼节杖",
+   "keywords": []
+  },
+  {
+   "itemId": "771054",
+   "name": "多兰之盾",
+   "keywords": []
+  },
+  {
+   "itemId": "771055",
+   "name": "多兰之刃",
+   "keywords": []
+  },
+  {
+   "itemId": "771056",
+   "name": "多兰之戒",
+   "keywords": []
+  },
+  {
+   "itemId": "771057",
+   "name": "负极斗篷",
+   "keywords": []
+  },
+  {
+   "itemId": "771058",
+   "name": "无用大棒",
+   "keywords": []
+  },
+  {
+   "itemId": "771080",
+   "name": "精魄之石",
+   "keywords": []
+  },
+  {
+   "itemId": "772003",
+   "name": "生命药水",
+   "keywords": []
+  },
+  {
+   "itemId": "772004",
+   "name": "法力药水",
+   "keywords": []
+  },
+  {
+   "itemId": "772037",
+   "name": "坚韧合剂",
+   "keywords": []
+  },
+  {
+   "itemId": "772038",
+   "name": "灵巧合剂",
+   "keywords": []
+  },
+  {
+   "itemId": "772039",
+   "name": "智慧合剂",
+   "keywords": []
+  },
+  {
+   "itemId": "772041",
+   "name": "水晶瓶",
+   "keywords": []
+  },
+  {
+   "itemId": "772042",
+   "name": "先知药剂",
+   "keywords": []
+  },
+  {
+   "itemId": "772043",
+   "name": "真视守卫",
+   "keywords": []
+  },
+  {
+   "itemId": "772044",
+   "name": "侦查守卫",
+   "keywords": []
+  },
+  {
+   "itemId": "772045",
+   "name": "洞察红宝石",
+   "keywords": []
+  },
+  {
+   "itemId": "772049",
+   "name": "洞察之石",
+   "keywords": []
+  },
+  {
+   "itemId": "772139",
+   "name": "AP Rune Replacer",
+   "keywords": []
+  },
+  {
+   "itemId": "772140",
+   "name": "AD Rune Replacer",
+   "keywords": []
+  },
+  {
+   "itemId": "773001",
+   "name": "深渊权杖",
+   "keywords": []
+  },
+  {
+   "itemId": "773003",
+   "name": "大天使之杖",
+   "keywords": []
+  },
+  {
+   "itemId": "773004",
+   "name": "魔宗",
+   "keywords": []
+  },
+  {
+   "itemId": "773005",
+   "name": "阿塔玛之戟",
+   "keywords": []
+  },
+  {
+   "itemId": "773006",
+   "name": "狂战士胫甲",
+   "keywords": []
+  },
+  {
+   "itemId": "773009",
+   "name": "轻灵之靴",
+   "keywords": []
+  },
+  {
+   "itemId": "773010",
+   "name": "催化神石",
+   "keywords": []
+  },
+  {
+   "itemId": "773020",
+   "name": "法师之靴",
+   "keywords": []
+  },
+  {
+   "itemId": "773022",
+   "name": "冰霜之锤",
+   "keywords": []
+  },
+  {
+   "itemId": "773023",
+   "name": "双生暗影",
+   "keywords": []
+  },
+  {
+   "itemId": "773024",
+   "name": "冰川护甲",
+   "keywords": []
+  },
+  {
+   "itemId": "773025",
+   "name": "冰脉护手",
+   "keywords": []
+  },
+  {
+   "itemId": "773026",
+   "name": "守护天使",
+   "keywords": []
+  },
+  {
+   "itemId": "773027",
+   "name": "时光之杖",
+   "keywords": []
+  },
+  {
+   "itemId": "773028",
+   "name": "和谐圣杯",
+   "keywords": []
+  },
+  {
+   "itemId": "773031",
+   "name": "无尽之刃",
+   "keywords": []
+  },
+  {
+   "itemId": "773035",
+   "name": "最后的轻语",
+   "keywords": []
+  },
+  {
+   "itemId": "773037",
+   "name": "御魔之器",
+   "keywords": []
+  },
+  {
+   "itemId": "773041",
+   "name": "梅贾的窃魂卷",
+   "keywords": []
+  },
+  {
+   "itemId": "773044",
+   "name": "净蚀",
+   "keywords": []
+  },
+  {
+   "itemId": "773046",
+   "name": "幻影之舞",
+   "keywords": []
+  },
+  {
+   "itemId": "773047",
+   "name": "忍者足具",
+   "keywords": []
+  },
+  {
+   "itemId": "773050",
+   "name": "斯塔克的狂热",
+   "keywords": []
+  },
+  {
+   "itemId": "773052",
+   "name": "英勇纹章",
+   "keywords": []
+  },
+  {
+   "itemId": "773056",
+   "name": "干扰水晶",
+   "keywords": []
+  },
+  {
+   "itemId": "773057",
+   "name": "耀光",
+   "keywords": []
+  },
+  {
+   "itemId": "773060",
+   "name": "号令之旗",
+   "keywords": []
+  },
+  {
+   "itemId": "773063",
+   "name": "灵魂法衣",
+   "keywords": []
+  },
+  {
+   "itemId": "773064",
+   "name": "自然之力",
+   "keywords": []
+  },
+  {
+   "itemId": "773065",
+   "name": "振奋盔甲",
+   "keywords": []
+  },
+  {
+   "itemId": "773067",
+   "name": "燃烧宝石",
+   "keywords": []
+  },
+  {
+   "itemId": "773068",
+   "name": "日炎斗篷",
+   "keywords": []
+  },
+  {
+   "itemId": "773069",
+   "name": "舒瑞娅的狂想曲",
+   "keywords": []
+  },
+  {
+   "itemId": "773070",
+   "name": "女神之泪",
+   "keywords": []
+  },
+  {
+   "itemId": "773071",
+   "name": "黑色切割者",
+   "keywords": []
+  },
+  {
+   "itemId": "773072",
+   "name": "饮血剑",
+   "keywords": []
+  },
+  {
+   "itemId": "773073",
+   "name": "日炎斗篷之堆叠",
+   "keywords": []
+  },
+  {
+   "itemId": "773074",
+   "name": "贪欲九头蛇",
+   "keywords": []
+  },
+  {
+   "itemId": "773075",
+   "name": "荆棘之甲",
+   "keywords": []
+  },
+  {
+   "itemId": "773077",
+   "name": "提亚马特",
+   "keywords": []
+  },
+  {
+   "itemId": "773078",
+   "name": "三相之力",
+   "keywords": []
+  },
+  {
+   "itemId": "773082",
+   "name": "守望者铠甲",
+   "keywords": []
+  },
+  {
+   "itemId": "773083",
+   "name": "狂徒铠甲",
+   "keywords": []
+  },
+  {
+   "itemId": "773084",
+   "name": "激发之匣",
+   "keywords": []
+  },
+  {
+   "itemId": "773085",
+   "name": "卢安娜的飓风",
+   "keywords": []
+  },
+  {
+   "itemId": "773086",
+   "name": "狂热",
+   "keywords": []
+  },
+  {
+   "itemId": "773087",
+   "name": "斯塔缇克电刃",
+   "keywords": []
+  },
+  {
+   "itemId": "773089",
+   "name": "灭世者的死亡之帽",
+   "keywords": []
+  },
+  {
+   "itemId": "773091",
+   "name": "智慧末刃",
+   "keywords": []
+  },
+  {
+   "itemId": "773092",
+   "name": "极冰碎片",
+   "keywords": []
+  },
+  {
+   "itemId": "773093",
+   "name": "贪婪之刃",
+   "keywords": []
+  },
+  {
+   "itemId": "773096",
+   "name": "贤者之石",
+   "keywords": []
+  },
+  {
+   "itemId": "773098",
+   "name": "幸运手",
+   "keywords": []
+  },
+  {
+   "itemId": "773100",
+   "name": "巫妖之祸",
+   "keywords": []
+  },
+  {
+   "itemId": "773101",
+   "name": "蜂刺",
+   "keywords": []
+  },
+  {
+   "itemId": "773102",
+   "name": "女妖面纱",
+   "keywords": []
+  },
+  {
+   "itemId": "773105",
+   "name": "军团圣盾",
+   "keywords": []
+  },
+  {
+   "itemId": "773106",
+   "name": "麦瑞德之爪",
+   "keywords": []
+  },
+  {
+   "itemId": "773107",
+   "name": "符文壁垒",
+   "keywords": []
+  },
+  {
+   "itemId": "773108",
+   "name": "恶魔法典",
+   "keywords": []
+  },
+  {
+   "itemId": "773109",
+   "name": "麦瑞德裂血手套",
+   "keywords": []
+  },
+  {
+   "itemId": "773110",
+   "name": "冰霜之心",
+   "keywords": []
+  },
+  {
+   "itemId": "773111",
+   "name": "水银之靴",
+   "keywords": []
+  },
+  {
+   "itemId": "773114",
+   "name": "腐蚀之刃",
+   "keywords": []
+  },
+  {
+   "itemId": "773115",
+   "name": "纳什之牙",
+   "keywords": []
+  },
+  {
+   "itemId": "773116",
+   "name": "瑞莱的冰晶节杖",
+   "keywords": []
+  },
+  {
+   "itemId": "773117",
+   "name": "疾行之靴",
+   "keywords": []
+  },
+  {
+   "itemId": "773123",
+   "name": "死刑宣告",
+   "keywords": []
+  },
+  {
+   "itemId": "773124",
+   "name": "鬼索的狂暴之刃",
+   "keywords": []
+  },
+  {
+   "itemId": "773128",
+   "name": "冥火之拥",
+   "keywords": []
+  },
+  {
+   "itemId": "773131",
+   "name": "神圣之剑",
+   "keywords": []
+  },
+  {
+   "itemId": "773132",
+   "name": "黄金之心",
+   "keywords": []
+  },
+  {
+   "itemId": "773134",
+   "name": "残暴之力",
+   "keywords": []
+  },
+  {
+   "itemId": "773135",
+   "name": "虚空之杖",
+   "keywords": []
+  },
+  {
+   "itemId": "773136",
+   "name": "幽魂面具",
+   "keywords": []
+  },
+  {
+   "itemId": "773138",
+   "name": "利维坦之甲",
+   "keywords": []
+  },
+  {
+   "itemId": "773139",
+   "name": "水银弯刀",
+   "keywords": []
+  },
+  {
+   "itemId": "773140",
+   "name": "水银饰带",
+   "keywords": []
+  },
+  {
+   "itemId": "773141",
+   "name": "神秘之剑",
+   "keywords": []
+  },
+  {
+   "itemId": "773142",
+   "name": "幽梦之灵",
+   "keywords": []
+  },
+  {
+   "itemId": "773143",
+   "name": "兰顿之兆",
+   "keywords": []
+  },
+  {
+   "itemId": "773144",
+   "name": "比尔吉沃特弯刀",
+   "keywords": []
+  },
+  {
+   "itemId": "773145",
+   "name": "海克斯科技左轮枪",
+   "keywords": []
+  },
+  {
+   "itemId": "773146",
+   "name": "海克斯科技枪刃",
+   "keywords": []
+  },
+  {
+   "itemId": "773151",
+   "name": "兰德里的折磨",
+   "keywords": []
+  },
+  {
+   "itemId": "773152",
+   "name": "远古意志",
+   "keywords": []
+  },
+  {
+   "itemId": "773153",
+   "name": "破败王者之刃",
+   "keywords": []
+  },
+  {
+   "itemId": "773154",
+   "name": "瑞格之灯",
+   "keywords": []
+  },
+  {
+   "itemId": "773155",
+   "name": "海克斯饮魔刀",
+   "keywords": []
+  },
+  {
+   "itemId": "773156",
+   "name": "玛莫提乌斯之噬",
+   "keywords": []
+  },
+  {
+   "itemId": "773157",
+   "name": "中娅沙漏",
+   "keywords": []
+  },
+  {
+   "itemId": "773158",
+   "name": "明朗之靴",
+   "keywords": []
+  },
+  {
+   "itemId": "773161",
+   "name": "月华咒刃",
+   "keywords": []
+  },
+  {
+   "itemId": "773162",
+   "name": "斗篷与短剑",
+   "keywords": []
+  },
+  {
+   "itemId": "773165",
+   "name": "莫雷洛秘典",
+   "keywords": []
+  },
+  {
+   "itemId": "773172",
+   "name": "灵风",
+   "keywords": []
+  },
+  {
+   "itemId": "773173",
+   "name": "艾莉莎的奇迹",
+   "keywords": []
+  },
+  {
+   "itemId": "773174",
+   "name": "Shushei的法力壶",
+   "keywords": []
+  },
+  {
+   "itemId": "773178",
+   "name": "离子火花",
+   "keywords": []
+  },
+  {
+   "itemId": "773190",
+   "name": "钢铁烈阳之匣",
+   "keywords": []
+  },
+  {
+   "itemId": "773191",
+   "name": "探索者的护臂",
+   "keywords": []
+  },
+  {
+   "itemId": "773206",
+   "name": "破碎幽灵之精魄",
+   "keywords": []
+  },
+  {
+   "itemId": "773207",
+   "name": "远古魔像之精魄",
+   "keywords": []
+  },
+  {
+   "itemId": "773209",
+   "name": "蜥蜴长老之精魄",
+   "keywords": []
+  },
+  {
+   "itemId": "773211",
+   "name": "幽魂斗篷",
+   "keywords": []
+  },
+  {
+   "itemId": "773222",
+   "name": "米凯尔的坩埚",
+   "keywords": []
+  },
+  {
+   "itemId": "773340",
+   "name": "黄色饰品",
+   "keywords": []
+  },
+  {
+   "itemId": "773348",
+   "name": "红色饰品",
+   "keywords": []
+  },
+  {
+   "itemId": "773504",
+   "name": "炽热香炉",
+   "keywords": []
+  },
+  {
+   "itemId": "773512",
+   "name": "兹若特传送门",
+   "keywords": []
+  },
+  {
+   "itemId": "773513",
+   "name": "海克斯核心原型",
+   "keywords": []
+  },
+  {
+   "itemId": "773514",
+   "name": "海克斯核心mk-1型",
+   "keywords": []
+  },
+  {
+   "itemId": "773515",
+   "name": "海克斯核心mk-2型",
+   "keywords": []
+  },
+  {
+   "itemId": "773516",
+   "name": "完美海克斯核心",
+   "keywords": []
+  },
+  {
+   "itemId": "773521",
+   "name": "生命药水",
    "keywords": []
   },
   {
