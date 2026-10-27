@@ -107,8 +107,24 @@ export function snapshotHistories(provider: string | undefined, dir = path.join(
   return out;
 }
 
-/** slug → measured changes. Empty when the internal feed is absent. */
+/**
+ * slug → measured changes. Empty when the internal feed is absent.
+ *
+ * The feed is 45 MB and the snapshots add ten more files, and this runs for
+ * every champion, home and list page: uncached it is ~1.5 s a call, which
+ * pushed the production build past Vercel's 45-minute limit (7,489 pages).
+ * The data cannot change inside one build or one server process, so a
+ * production process computes it once. Dev and tests recompute.
+ */
+let cached: Map<string, ChampionChange> | null = null;
 export function loadChampionChanges(): Map<string, ChampionChange> {
+  if (cached) return cached;
+  const changes = computeChampionChanges();
+  if (process.env.NODE_ENV === "production") cached = changes;
+  return changes;
+}
+
+function computeChampionChanges(): Map<string, ChampionChange> {
   const feed = readJson<BuildFeed & { provenance?: { provider?: string } }>("champion-build-feed.json");
   if (!feed) return new Map();
   const start = patchStart(feed.patch);
