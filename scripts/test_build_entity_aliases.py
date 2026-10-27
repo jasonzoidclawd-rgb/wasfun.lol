@@ -157,6 +157,9 @@ class CuratedAliasTest(unittest.TestCase):
     def test_fold_matches_site_search(self):
         self.assertEqual(aliases.fold("Señor Kai'Sa"), "senorkaisa")
         self.assertEqual(aliases.fold("ヤスオ"), aliases.fold("やすお"))
+        for text, key in [("Nunu & Willump", "nunuwillump"), ("Łódź", "lodz"), ("Đỡ Đòn", "dodon"),
+                          ("Straße", "strasse"), ("İstek", "istek"), ("Kılıç", "kilic"), ("Cœur", "coeur")]:
+            self.assertEqual(aliases.fold(text), key)
 
     def test_every_curated_alias_needs_kind_and_source(self):
         problems = aliases.validate_curated("en", {"champions": {"yasuo": [

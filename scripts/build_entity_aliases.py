@@ -68,15 +68,19 @@ MAX_ALIAS_LENGTH = 40
 SHARES_ENGLISH_SHORT_FORMS = frozenset({"es", "pt-BR", "de", "fr", "pl", "tr", "vi"})
 
 Convert = Callable[[str], str]
+# Letters without a combining mark to strip; same table as LETTER_FOLDS in entity-aliases.ts.
+LETTER_FOLDS = {"ł": "l", "đ": "d", "ø": "o", "ß": "ss", "æ": "ae", "œ": "oe", "ı": "i"}
 
 
 def fold(text: str) -> str:
     """Comparison key, as site search compares (searchKey in entity-aliases.ts):
     case, width, spacing, name punctuation, Latin accents and katakana vs
     hiragana never make two aliases different."""
-    text = unicodedata.normalize("NFD", unicodedata.normalize("NFKC", text))
+    # lower(), not casefold(): JavaScript's toLowerCase() is what the site uses.
+    text = unicodedata.normalize("NFD", unicodedata.normalize("NFKC", text).lower())
     text = unicodedata.normalize("NFC", re.sub("[\u0300-\u036f]", "", text))
-    text = re.sub(r"[\s·・'’.\-:：]+", "", text).casefold()
+    text = re.sub("[łđøßæœı]", lambda m: LETTER_FOLDS[m.group()], text)
+    text = re.sub(r"[\s·・'’.\-:：&,!()]+", "", text)
     return re.sub("[\u30a1-\u30f6]", lambda m: chr(ord(m.group()) - 0x60), text)
 
 

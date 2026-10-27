@@ -44,6 +44,16 @@ describe("entity alias display rules", () => {
     expect(searchMatches("drmundo", ["Dr. Mundo"])).toBe(true);
     expect(searchMatches("", ["Dr. Mundo"])).toBe(false);
   });
+
+  test("letters accents cannot strip and joining marks never block a match", () => {
+    expect(searchMatches("nunu willump", ["Nunu & Willump"])).toBe(true);
+    expect(searchMatches("lodz", ["Łódź"])).toBe(true);
+    expect(searchMatches("dong co", ["Động Cơ Đỡ Đòn"])).toBe(true);
+    expect(searchMatches("strasse", ["Straße"])).toBe(true);
+    expect(searchMatches("istek", ["İstek"])).toBe(true);
+    expect(searchMatches("kilic", ["Kılıç"])).toBe(true);
+    expect(searchMatches("coeur", ["Cœur"])).toBe(true);
+  });
 });
 
 describe("published alias matrix", () => {

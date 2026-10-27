@@ -57,6 +57,10 @@ export function titleAlias(list: readonly EntityAlias[] | undefined): string | u
 // Hangul syllable → its initial consonant, as NFKC writes a typed ㅌ (U+1110).
 const syllableInitial = (ch: string) => String.fromCharCode(0x1100 + Math.floor((ch.charCodeAt(0) - 0xac00) / 588));
 
+// Letters that carry no combining mark to strip (Polish ł, Vietnamese đ,
+// German ß, Turkish dotless ı), folded the way players type them.
+const LETTER_FOLDS: Record<string, string> = { ł: "l", đ: "d", ø: "o", ß: "ss", æ: "ae", œ: "oe", ı: "i" };
+
 /**
  * Search comparison key (mirrors fold() in the generator): width, case,
  * spaces, name punctuation, Latin accents and katakana vs hiragana never
@@ -65,11 +69,12 @@ const syllableInitial = (ch: string) => String.fromCharCode(0x1100 + Math.floor(
 export function searchKey(text: string): string {
   return text
     .normalize("NFKC")
+    .toLowerCase()
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .normalize("NFC")
-    .replace(/[\s·・'’.\-:：]+/g, "")
-    .toLowerCase()
+    .replace(/[łđøßæœı]/g, (ch) => LETTER_FOLDS[ch])
+    .replace(/[\s·・'’.\-:：&,!()]+/g, "")
     .replace(/[\u30a1-\u30f6]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0x60));
 }
 
