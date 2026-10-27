@@ -50,7 +50,12 @@ async function readTextWithLimit(
 
   if (!request.body) return { ok: true, text: "" };
 
-  const reader = request.body.getReader();
+  // The overlay gzips its batches; the byte cap below then counts
+  // decompressed bytes, so a small compressed body cannot expand past it.
+  const encoding = request.headers.get("content-encoding")?.trim().toLowerCase();
+  const stream =
+    encoding === "gzip" ? request.body.pipeThrough(new DecompressionStream("gzip")) : request.body;
+  const reader = stream.getReader();
   const decoder = new TextDecoder();
   let bytes = 0;
   let text = "";
@@ -124,6 +129,16 @@ export async function handleDeviceExchange(request: Request, deps: TelemetryDeps
   return json({ deviceToken: result.deviceToken }, 200);
 }
 
+// The overlay sends {schemaVersion: 1, matches: [...]}; older callers send
+// the bare array. Anything else falls through to parseBatch's array check.
+function unwrapEnvelope(raw: unknown): unknown {
+  if (raw && typeof raw === "object" && !Array.isArray(raw)) {
+    const envelope = raw as Record<string, unknown>;
+    if (envelope.schemaVersion === 1 && Array.isArray(envelope.matches)) return envelope.matches;
+  }
+  return raw;
+}
+
 export async function handleTelemetryUpload(request: Request, deps: TelemetryDeps): Promise<Response> {
   const auth = request.headers.get("authorization") ?? "";
   const token = auth.startsWith("Bearer ") ? auth.slice(7) : "";
@@ -140,7 +155,7 @@ export async function handleTelemetryUpload(request: Request, deps: TelemetryDep
     return json({ error: "invalid JSON body" }, 400);
   }
 
-  const parsed = parseBatch(raw);
+  const parsed = parseBatch(unwrapEnvelope(raw));
   if (!parsed.ok) {
     // Identity leakage is a hard 422 (the collector should never send it).
     const status = parsed.error === "identity field present" ? 422 : 400;
