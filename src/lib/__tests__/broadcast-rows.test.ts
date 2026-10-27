@@ -1,5 +1,9 @@
+import { mkdtempSync, mkdirSync, writeFileSync } from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { gzipSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
-import { changeFor } from "@/lib/champions/broadcast-rows";
+import { changeFor, snapshotHistories } from "@/lib/champions/broadcast-rows";
 
 const feed = { patch: "26.19", dataDate: "2026-09-22" };
 // a release well before the snapshots used for 24H
@@ -48,5 +52,38 @@ describe("changeFor", () => {
       day: null,
     });
     expect(changeFor(undefined, feed, false)).toEqual({ sincePatch: null, fromPatch: null, day: null });
+  });
+});
+
+describe("snapshotHistories", () => {
+  const write = (dir: string, day: string, provider: string, patch: string, winRate: number) => {
+    mkdirSync(path.join(dir, day), { recursive: true });
+    const doc = { snapshotDate: day, patch, provenance: { provider }, champions: { yasuo: { winRate, pickRate: 11 } } };
+    writeFileSync(path.join(dir, day, "champion-build-feed.json.gz"), gzipSync(JSON.stringify(doc)));
+  };
+
+  it("rebuilds the arrows for a provider whose feed carries no history, from its own snapshots only", () => {
+    const dir = mkdtempSync(path.join(os.tmpdir(), "snaps-"));
+    write(dir, "2026-10-11", "arammayhem.com", "26.20", 56.94);
+    write(dir, "2026-10-20", "aramkit", "26.20", 57.9);
+    write(dir, "2026-10-24", "aramkit", "26.21", 58.48);
+    write(dir, "2026-10-25", "aramkit", "26.21", 58.46);
+    const history = snapshotHistories("aramkit", dir).get("yasuo");
+    expect(history?.map((h) => h.date)).toEqual(["2026-10-20", "2026-10-24", "2026-10-25"]);
+    const feed = { patch: "26.21", dataDate: "2026-10-25" };
+    expect(changeFor({ winRate: 58.46, history }, feed, false, "2026-10-20T18:00:00Z")).toEqual({
+      sincePatch: 0.6,
+      fromPatch: "26.20",
+      day: -0.0,
+    });
+  });
+
+  it("returns nothing for an unknown provider, a missing folder or a corrupt snapshot", () => {
+    const dir = mkdtempSync(path.join(os.tmpdir(), "snaps-"));
+    mkdirSync(path.join(dir, "2026-10-25"));
+    writeFileSync(path.join(dir, "2026-10-25", "champion-build-feed.json.gz"), "not gzip");
+    expect(snapshotHistories("aramkit", dir).size).toBe(0);
+    expect(snapshotHistories(undefined, dir).size).toBe(0);
+    expect(snapshotHistories("aramkit", path.join(dir, "missing")).size).toBe(0);
   });
 });

@@ -6,6 +6,7 @@ import { Link } from "@/i18n/navigation";
 import { AugmentIcon } from "@/components/augments/AugmentIcon";
 import { Delta, TierMini } from "@/components/ui/broadcast";
 import type { ChampionAugmentRow } from "@/lib/champions/champion-stats-detail";
+import { compactCount } from "@/lib/stats/compact-count";
 
 export type AugmentTableMeta = { augmentId: string; slug: string; name: string; icon?: string | null; rarity: string };
 
@@ -17,7 +18,7 @@ const COLS_TIER = "grid-cols-[30px_minmax(0,1fr)_64px_56px] sm:grid-cols-[30px_m
 const COLS_HIGH = "grid-cols-[30px_minmax(0,1fr)_64px_56px] sm:grid-cols-[30px_minmax(0,1fr)_72px_64px_64px_64px_72px]";
 const COLS_TIER_HIGH = "grid-cols-[30px_minmax(0,1fr)_64px_56px] sm:grid-cols-[30px_minmax(0,1fr)_72px_64px_64px_64px_44px_72px]";
 
-const k = (n: number) => (n >= 1000 ? `${(n / 1000).toFixed(n >= 10000 ? 0 : 1)}k` : String(n));
+const k = compactCount;
 
 /**
  * Every augment the champion took, with the champion's own numbers (the

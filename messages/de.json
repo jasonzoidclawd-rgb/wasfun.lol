@@ -1215,7 +1215,7 @@
     "lastUpdated": "Zuletzt aktualisiert am {date}",
     "intro": "Diese Richtlinie erklärt, was wasfun.lol erhebt, warum, und welche Wahlmöglichkeiten du hast. Wir erheben so wenig wie möglich.",
     "s1Title": "Was wir erheben",
-    "s1Body": "Wenn du dich anmeldest, speichern wir die E-Mail-Adresse deines Kontos (über die Google-Anmeldung) und deinen gespeicherten Entscheidungsverlauf. Wir erheben einfache, aggregierte Nutzungsanalysen, um den Dienst zu verbessern.",
+    "s1Body": "Wenn du dich anmeldest, speichern wir die E-Mail-Adresse deines Kontos (über die Google-Anmeldung) und deinen gespeicherten Entscheidungsverlauf. Wir nutzen Microsoft Clarity, um zu sehen, wie die Seite genutzt wird: Nutzungsstatistiken, Heatmaps und Sitzungsaufzeichnungen, in denen eingegebener Text verdeckt ist. Clarity setzt Cookies, außer im EWR, im Vereinigten Königreich und in der Schweiz, wo es ohne deine Einwilligung keine setzt.",
     "s2Title": "Optionaler Desktop-Collector",
     "s2Body": "Wenn du den optionalen Desktop-Collector installierst, lädt er nur anonymisierte Matchdaten hoch – niemals deine Riot ID, deinen Namen oder Chat.",
     "s3Title": "Werbung",
@@ -1225,7 +1225,7 @@
     "s5Title": "Speicherdauer",
     "s5Body": "Rohe Collector-Uploads werden nach 30 Tagen gelöscht; langfristig bleiben nur anonymisierte Aggregate gespeichert. Du kannst jederzeit die Löschung deiner Kontodaten beantragen.",
     "s6Title": "Mit wem wir Daten teilen",
-    "s6Body": "Wir nutzen Google (Anmeldung und Werbung), Supabase (Authentifizierung und Speicherung) und Stripe (Zahlungen, für Mitglieder mit Abonnement) als Dienstleister. Kartendaten gehen an Stripe und erreichen nie unsere Server; wir speichern nur die Kunden- und Abonnement-IDs von Stripe und deren Status. Wir verkaufen deine personenbezogenen Daten nicht.",
+    "s6Body": "Wir nutzen Google (Anmeldung und Werbung), Microsoft (Nutzungsanalyse mit Clarity), Supabase (Authentifizierung und Speicherung) und Stripe (Zahlungen, für Mitglieder mit Abonnement) als Dienstleister. Kartendaten gehen an Stripe und erreichen nie unsere Server; wir speichern nur die Kunden- und Abonnement-IDs von Stripe und deren Status. Wir verkaufen deine personenbezogenen Daten nicht.",
     "s7Title": "Deine Wahlmöglichkeiten",
     "s7Body": "Ändere deine Anzeigeneinstellungen in Googles Einwilligungsmeldung (EWR, Vereinigtes Königreich und Schweiz) oder in Googles „Mein Werbecenter“ (myadcenter.google.com), oder kontaktiere uns, um deine Daten einzusehen oder zu löschen.",
     "s8Title": "Kontakt",
@@ -1608,6 +1608,8 @@
     "openedToday": "Heute geöffnet",
     "filterChamps": "Champions filtern",
     "offered": "{count} angeboten",
+    "unseenOwn": "{count} weitere · keine {source}-Daten für {champion}",
+    "unseenGlobal": "{count} weitere · noch keine Statistiken",
     "poolUnavailable": "Daten zur Verfügbarkeit von Augmentierungen sind für diesen Champion derzeit nicht verfügbar."
   },
   "memberPage": {
