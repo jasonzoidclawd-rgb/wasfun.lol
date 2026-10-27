@@ -5,7 +5,7 @@ import { useLocale } from "next-intl";
 import { usePathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { useAdConsent } from "@/lib/ads/useAdConsent";
-import { enableAnalytics, track } from "@/lib/analytics";
+import { analyticsAllowed, enableAnalytics, track } from "@/lib/analytics";
 import { useEffect, useRef } from "react";
 
 type EntityDetail = {
@@ -68,7 +68,7 @@ export function AnalyticsRuntime() {
   const trackedEntity = useRef<string | null>(null);
 
   useEffect(() => {
-    if (consent !== "granted") return;
+    if (consent === "denied" || !analyticsAllowed()) return;
 
     const pageKey = `${locale}:${pathname}`;
     if (lastPageView.current === pageKey) return;
@@ -78,7 +78,7 @@ export function AnalyticsRuntime() {
   }, [consent, locale, pathname]);
 
   useEffect(() => {
-    if (consent !== "granted") return;
+    if (consent === "denied" || !analyticsAllowed()) return;
     const detail = detailFromPath(pathname);
     if (!detail) return;
 
@@ -110,7 +110,7 @@ export function AnalyticsRuntime() {
   }, [consent, locale, pathname]);
 
   useEffect(() => {
-    if (consent !== "granted") return;
+    if (consent === "denied" || !analyticsAllowed()) return;
 
     let searchTimer: number | null = null;
     const onInput = (event: Event) => {
@@ -151,7 +151,7 @@ export function AnalyticsRuntime() {
     };
   }, [consent]);
 
-  // Real-user Core Web Vitals (Vercel Speed Insights) sit behind the same
-  // consent decision as every other analytics provider.
+  // Real-user Core Web Vitals (Vercel Speed Insights) still wait for a stored
+  // "granted" choice, which nothing on the site records yet.
   return consent === "granted" ? <SpeedInsights /> : null;
 }

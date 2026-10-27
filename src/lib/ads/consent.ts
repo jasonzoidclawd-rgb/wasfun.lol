@@ -1,7 +1,8 @@
 export type AdConsent = "granted" | "denied" | null;
 
 /**
- * Stored analytics consent (Plausible, Speed Insights). Ads no longer read it:
+ * Stored analytics choice: "granted" mounts Speed Insights, "denied" also keeps
+ * Microsoft Clarity off. No banner records it yet. Ads no longer read it:
  * Google's certified consent message, served with the AdSense tag, asks
  * visitors where Google requires consent (EEA, UK, Switzerland).
  */
