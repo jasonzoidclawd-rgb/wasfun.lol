@@ -1,5 +1,6 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
+import { gunzipSync } from "node:zlib";
 import { comparePatch, patchDataState } from "@/lib/score/movers";
 
 /**
@@ -15,6 +16,13 @@ import { comparePatch, patchDataState } from "@/lib/score/movers";
  *   - day: current minus the snapshot exactly one UTC day before the latest. The
  *     pipeline snapshots every few days today, so this is usually null until
  *     the twice-daily refresh lands.
+ *
+ * History comes from the feed row itself when the provider ships one (the
+ * arammayhem scrape did). ARAMKit and ARAMGG feeds carry none, so the arrows
+ * went missing on 2026-10-14 when ARAMKit became production; for those the
+ * history is rebuilt from our own daily snapshots (stats-snapshots/), using only
+ * snapshots from the SAME provider as the current feed, because providers'
+ * numbers are never mixed.
  */
 
 type HistoryRow = { snapshot: string; date: string; patch: string; winRate: number | null; pickRate?: number | null };
@@ -66,11 +74,50 @@ export function changeFor(c: FeedChampion | undefined, feed: Pick<BuildFeed, "pa
   return { sincePatch, fromPatch: previous?.patch ?? null, day };
 }
 
+type SnapshotDoc = {
+  snapshotDate?: string;
+  patch?: string;
+  provenance?: { provider?: string };
+  champions?: Record<string, { winRate?: number | null; pickRate?: number | null }>;
+};
+
+/**
+ * slug → history rebuilt from the daily statistics snapshots, newest first
+ * after changeFor sorts. Unreadable snapshots and other providers' snapshots
+ * are skipped, never repaired or blended.
+ */
+export function snapshotHistories(provider: string | undefined, dir = path.join(DATA, "stats-snapshots")): Map<string, HistoryRow[]> {
+  const out = new Map<string, HistoryRow[]>();
+  if (!provider || !existsSync(dir)) return out;
+  for (const day of readdirSync(dir).sort()) {
+    let doc: SnapshotDoc;
+    try {
+      doc = JSON.parse(gunzipSync(readFileSync(path.join(dir, day, "champion-build-feed.json.gz"))).toString("utf-8")) as SnapshotDoc;
+    } catch {
+      continue;
+    }
+    if (doc.provenance?.provider !== provider || !doc.patch || !doc.champions) continue;
+    for (const [slug, c] of Object.entries(doc.champions)) {
+      if (c.winRate == null) continue;
+      const rows = out.get(slug) ?? [];
+      rows.push({ snapshot: day, date: doc.snapshotDate ?? day, patch: doc.patch, winRate: c.winRate, pickRate: c.pickRate ?? null });
+      out.set(slug, rows);
+    }
+  }
+  return out;
+}
+
 /** slug → measured changes. Empty when the internal feed is absent. */
 export function loadChampionChanges(): Map<string, ChampionChange> {
-  const feed = readJson<BuildFeed>("champion-build-feed.json");
+  const feed = readJson<BuildFeed & { provenance?: { provider?: string } }>("champion-build-feed.json");
   if (!feed) return new Map();
   const start = patchStart(feed.patch);
   const { predates } = patchDataState(feed.dataDate, start);
-  return new Map(Object.entries(feed.champions).map(([slug, c]) => [slug, changeFor(c, feed, predates, start)]));
+  const snapshots = snapshotHistories(feed.provenance?.provider);
+  return new Map(
+    Object.entries(feed.champions).map(([slug, c]) => {
+      const history = c.history?.length ? c.history : snapshots.get(slug) ?? [];
+      return [slug, changeFor({ ...c, history }, feed, predates, start)];
+    }),
+  );
 }
