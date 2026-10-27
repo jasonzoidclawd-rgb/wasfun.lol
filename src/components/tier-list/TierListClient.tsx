@@ -1,5 +1,7 @@
 "use client";
 
+import { useEntityAliases } from "@/lib/aliases/use-aliases";
+import { aliasMatches } from "@/lib/aliases/entity-aliases";
 import { useState, useMemo } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import { Link } from "@/i18n/navigation";
@@ -67,6 +69,7 @@ export function TierListClient({ champions }: { champions: ChampionData[] }) {
   const locale = useLocale();
   const [activeRole, setActiveRole] = useState<Role>("all");
   const [search, setSearch] = useState("");
+  const aliases = useEntityAliases(search.trim() !== "");
 
   const filtered = useMemo(() => {
     const q = search.toLowerCase();
@@ -75,10 +78,11 @@ export function TierListClient({ champions }: { champions: ChampionData[] }) {
       const searchMatch =
         !q ||
         c.name.toLowerCase().includes(q) ||
-        localizedName(c, locale).toLowerCase().includes(q);
+        localizedName(c, locale).toLowerCase().includes(q) ||
+        aliasMatches(aliases.champions[c.slug], q);
       return roleMatch && searchMatch;
     });
-  }, [champions, activeRole, search, locale]);
+  }, [champions, activeRole, search, locale, aliases.champions]);
 
   const grouped = useMemo(() => {
     const groups: Partial<Record<Tier, ChampionData[]>> = {};

@@ -1,5 +1,7 @@
 "use client";
 
+import { useEntityAliases } from "@/lib/aliases/use-aliases";
+import { aliasMatches } from "@/lib/aliases/entity-aliases";
 import { useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
@@ -79,6 +81,7 @@ export function ItemsClient({ rows, header }: { rows: ItemListRow[]; header: Rea
   const [sort, setSort] = useState<(typeof SORTS)[number]>("rate");
   const [stat, setStat] = useState<string | null>(null);
   const [q, setQ] = useState("");
+  const entityAliases = useEntityAliases(q.trim() !== "");
 
   const counts = useMemo(() => {
     const c: Record<string, number> = { all: rows.length, mayhem: rows.filter((r) => r.tag).length };
@@ -96,7 +99,7 @@ export function ItemsClient({ rows, header }: { rows: ItemListRow[]; header: Rea
         (r) =>
           (tab === "all" || (tab === "mayhem" ? r.tag != null : r.cls === tab)) &&
           (!aliases || r.categories.some((c) => aliases.includes(c))) &&
-          (!s || `${r.name} ${r.en}`.toLowerCase().includes(s)),
+          (!s || `${r.name} ${r.en}`.toLowerCase().includes(s) || aliasMatches(entityAliases.items[r.ident], s)),
       )
       .sort(
         sort === "name"
@@ -105,7 +108,7 @@ export function ItemsClient({ rows, header }: { rows: ItemListRow[]; header: Rea
             ? (a, b) => b.cost - a.cost || byName(a, b)
             : (a, b) => rank(a) - rank(b) || b.cost - a.cost || byName(a, b),
       );
-  }, [rows, tab, sort, stat, q, locale]);
+  }, [rows, tab, sort, stat, q, locale, entityAliases.items]);
 
   const tabLabel = (k: (typeof TABS)[number]) =>
     k === "all" ? t("filterAll") : k === "mayhem" ? t("tabMayhem") : k === "consumable" ? t("tabConsumables") : t(CLASS_LABEL_KEY[k]);

@@ -1,0 +1,236 @@
+"""
+wasfun.lol — the entity/alias matrix: every name a player might search for
+=========================================================================
+Players search a champion, augment or item by more than Riot's name in their
+language: a short form ("TF"), a nickname ("快乐风男"), the name another
+region's client uses ("亞索" on the TW server, "犽宿" on the CN one) or the
+English name. This step builds, for each of the site's languages, one file
+listing those aliases per entity:
+
+    public/data/aliases/<locale>.json
+      { "locale", "champions": {slug: [alias]}, "augments": {slug: [alias]},
+        "items": {id: [alias]} }
+      alias = { "alias", "kind", "source", "show" }
+
+Three inputs, each alias keeping where it came from (`source`):
+
+1. Riot names already in the public catalogs (derived, never hand-written):
+   the English name on every other language, and on the two Chinese sites the
+   other region's official name converted to this site's script.
+2. Tencent's LoL China hero list (data/internal/tencent-hero-list.json, from
+   fetch_tencent_hero_list.py): the hero name players say (亚索, where Data
+   Dragon's zh_CN name is the title 疾风剑豪) and Tencent's own search keywords.
+3. Curated rows in data/aliases/<locale>.json. Each needs a source: a URL
+   where the alias is seen in use, "tencent:…", "riot:…" or "owner:<date>".
+   A row whose source is "draft" is used by site search only (`show: false`)
+   and never shown or published to search engines until someone verifies it.
+
+`show` aliases appear on the page ("Also called …"), in JSON-LD alternateName
+and in meta descriptions; every alias feeds the site's search boxes.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import sys
+import unicodedata
+from pathlib import Path
+from typing import Callable
+
+from data_paths import INTERNAL_DATA_DIR, ROOT
+from locale_registry import LOCALES
+
+PUBLIC_DIR = ROOT / "public" / "data"
+CURATED_DIR = ROOT / "data" / "aliases"
+OUT_DIR = PUBLIC_DIR / "aliases"
+TENCENT_PATH = INTERNAL_DATA_DIR / "tencent-hero-list.json"
+
+ENTITY_KINDS = ("champions", "augments", "items")
+ALIAS_KINDS = ("hero-name", "nickname", "abbrev", "cross-region", "english")
+SOURCE_RE = re.compile(r"^(https?://\S+|tencent:\S.*|riot:\S.*|owner:\d{4}-\d{2}-\d{2}.*|draft)$")
+CJK_RE = re.compile(r"[\u3400-\u9fff]")
+PURE_CJK_RE = re.compile(r"^[\u3400-\u9fff\u00b7]+$")
+MAX_ALIAS_LENGTH = 40
+
+Convert = Callable[[str], str]
+
+
+def fold(text: str) -> str:
+    """Comparison key: case, width and spacing never make two aliases different."""
+    return re.sub(r"[\s·・'’.\-:：]+", "", unicodedata.normalize("NFKC", text)).casefold()
+
+
+def _converter(config: str) -> Convert:
+    try:
+        from opencc import OpenCC  # opencc-python-reimplemented
+    except ImportError as exc:  # pragma: no cover - surfaced as a step failure
+        raise SystemExit("build_entity_aliases needs `pip install opencc-python-reimplemented`") from exc
+    return OpenCC(config).convert
+
+
+def name_field(code: str) -> str:
+    row = next(r for r in LOCALES if r["code"] == code)
+    return f"name_{row['suffix']}" if row["suffix"] else "name"
+
+
+def entity_rows(champions: list[dict], augments: list[dict], items: dict) -> dict[str, dict[str, dict]]:
+    """Entity kind → key → record. Items are keyed by id, Mayhem-only items by slug (their page URLs)."""
+    rows: dict[str, dict[str, dict]] = {
+        "champions": {c["slug"]: c for c in champions if c.get("slug") and c.get("name")},
+        "augments": {a["slug"]: a for a in augments if a.get("slug") and a.get("name")},
+        "items": {},
+    }
+    for item in items.get("items", []):
+        if item.get("id") is not None and item.get("name"):
+            rows["items"][str(item["id"])] = item
+    for item in items.get("mayhemExclusive", []):
+        if item.get("slug") and item.get("name"):
+            rows["items"][item["slug"]] = item
+    return rows
+
+
+def tencent_by_hero_id(tencent: dict | None) -> dict[str, dict]:
+    if not tencent:
+        return {}
+    return {str(h["heroId"]): h for h in tencent.get("heroes", []) if h.get("heroId") is not None}
+
+
+def _derived(code: str, kind: str, record: dict, tencent_hero: dict | None,
+             s2t: Convert, t2s: Convert) -> list[dict]:
+    """Aliases that follow from Riot's and Tencent's own names; nothing invented."""
+    out: list[dict] = []
+    if code in ("zh-TW", "zh-CN") and kind == "champions" and tencent_hero:
+        # Tencent's client, like Data Dragon zh_CN, shows the title as the
+        # name; `title` holds the hero name players actually say (亚索).
+        hero = (tencent_hero.get("title") or "").strip()
+        if hero:
+            text = s2t(hero) if code == "zh-TW" else hero
+            out.append({"alias": text, "kind": "hero-name",
+                        "source": "tencent:hero_list title" + (" (s2t)" if code == "zh-TW" else "")})
+        for keyword in tencent_hero.get("keywords", []):
+            # Keywords mix the hero's names, nicknames and pinyin shorthands
+            # (ys, jfjh). Only whole Chinese names of two or more characters
+            # read as names on a page; the rest (single characters, pinyin,
+            # "娃wa") still help someone typing them into the site search.
+            readable = bool(PURE_CJK_RE.match(keyword)) and len(keyword) >= 2
+            text = s2t(keyword) if code == "zh-TW" and CJK_RE.search(keyword) else keyword
+            out.append({"alias": text, "kind": "nickname", "show": readable,
+                        "source": "tencent:hero_list keywords" + (" (s2t)" if code == "zh-TW" else "")})
+    if code == "zh-TW" and record.get("name_zh_CN"):
+        out.append({"alias": s2t(record["name_zh_CN"]), "kind": "cross-region", "source": "riot:name_zh_CN (s2t)"})
+    if code == "zh-CN" and record.get("name_zh_TW"):
+        out.append({"alias": t2s(record["name_zh_TW"]), "kind": "cross-region", "source": "riot:name_zh_TW (t2s)"})
+    if code != "en":
+        out.append({"alias": record["name"], "kind": "english", "source": "riot:name"})
+    return out
+
+
+def validate_curated(code: str, curated: dict) -> list[str]:
+    """Problems in one data/aliases/<locale>.json; empty when it is usable."""
+    problems: list[str] = []
+    for kind in ENTITY_KINDS:
+        for key, aliases in (curated.get(kind) or {}).items():
+            for row in aliases:
+                where = f"{code} {kind}.{key}"
+                alias = row.get("alias")
+                if not isinstance(alias, str) or not alias.strip():
+                    problems.append(f"{where}: empty alias")
+                    continue
+                if len(alias) > MAX_ALIAS_LENGTH:
+                    problems.append(f"{where}: alias {alias!r} is longer than {MAX_ALIAS_LENGTH}")
+                if row.get("kind") not in ALIAS_KINDS:
+                    problems.append(f"{where}: {alias!r} has kind {row.get('kind')!r}")
+                if not SOURCE_RE.match(str(row.get("source") or "")):
+                    problems.append(f"{where}: {alias!r} needs a source (URL, tencent:, riot:, owner:<date> or draft)")
+    return problems
+
+
+def build_locale(code: str, rows: dict[str, dict[str, dict]], curated: dict,
+                 tencent: dict[str, dict], s2t: Convert, t2s: Convert) -> dict:
+    field = name_field(code)
+    out: dict = {"locale": code}
+    for kind in ENTITY_KINDS:
+        by_key: dict[str, list[dict]] = {}
+        curated_kind = curated.get(kind) or {}
+        for key, record in rows[kind].items():
+            official = record.get(field) or record["name"]
+            seen = {fold(official)}
+            aliases: list[dict] = []
+            by_fold: dict[str, dict] = {}
+            hero = tencent.get(str(record.get("id"))) if kind == "champions" else None
+            candidates = [
+                *({**row, "show": row.get("source") != "draft"} for row in curated_kind.get(key, [])),
+                *({"show": True, **row} for row in _derived(code, kind, record, hero, s2t, t2s)),
+            ]
+            for row in candidates:
+                text = unicodedata.normalize("NFKC", row["alias"]).strip()
+                if len(fold(text)) < 2 or len(text) > MAX_ALIAS_LENGTH:
+                    continue
+                if fold(text) in seen:
+                    # The same name from a second source: shown if either source shows it.
+                    if row["show"] and fold(text) in by_fold:
+                        by_fold[fold(text)]["show"] = True
+                    continue
+                seen.add(fold(text))
+                entry = {"alias": text, "kind": row["kind"], "source": row["source"], "show": row["show"]}
+                by_fold[fold(text)] = entry
+                aliases.append(entry)
+            if aliases:
+                by_key[key] = aliases
+        out[kind] = dict(sorted(by_key.items()))
+    return out
+
+
+def load_json(path: Path) -> dict | list | None:
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+
+
+def build_all(public_dir: Path = PUBLIC_DIR, curated_dir: Path = CURATED_DIR,
+              tencent_path: Path = TENCENT_PATH) -> dict[str, dict]:
+    champions = (load_json(public_dir / "champions.json") or {}).get("champions", [])
+    augments = (load_json(public_dir / "augments.json") or {}).get("augments", [])
+    items = load_json(public_dir / "items.json") or {}
+    rows = entity_rows(champions, augments, items)
+    tencent = tencent_by_hero_id(load_json(tencent_path))
+    s2t, t2s = _converter("s2t"), _converter("t2s")
+    problems: list[str] = []
+    result: dict[str, dict] = {}
+    for row in LOCALES:
+        code = row["code"]
+        curated = load_json(curated_dir / f"{code}.json") or {}
+        problems += validate_curated(code, curated)
+        for kind in ENTITY_KINDS:
+            for key in (curated.get(kind) or {}):
+                if key not in rows[kind]:
+                    problems.append(f"{code} {kind}.{key}: no such {kind[:-1]} in the public catalog")
+        result[code] = build_locale(code, rows, curated, tencent, s2t, t2s)
+    if problems:
+        raise SystemExit("data/aliases has problems:\n  " + "\n  ".join(problems))
+    return result
+
+
+def render(payload: dict) -> str:
+    # One entity per line: compact for the search boxes that fetch it, still diffable.
+    lines = [f'{{"locale": {json.dumps(payload["locale"])},']
+    for i, kind in enumerate(ENTITY_KINDS):
+        entries = [f"  {json.dumps(key, ensure_ascii=False)}: {json.dumps(aliases, ensure_ascii=False, separators=(',', ':'))}"
+                   for key, aliases in payload[kind].items()]
+        body = ",\n".join(entries)
+        lines.append(f' "{kind}": {{\n{body}\n }}' + ("," if i < len(ENTITY_KINDS) - 1 else "") if entries
+                     else f' "{kind}": {{}}' + ("," if i < len(ENTITY_KINDS) - 1 else ""))
+    lines.append("}")
+    return "\n".join(lines) + "\n"
+
+
+def main() -> None:
+    result = build_all()
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    for code, payload in result.items():
+        (OUT_DIR / f"{code}.json").write_text(render(payload), encoding="utf-8")
+        counts = {kind: sum(len(v) for v in payload[kind].values()) for kind in ENTITY_KINDS}
+        print(f"  aliases/{code}.json: " + ", ".join(f"{n} {kind}" for kind, n in counts.items()))
+
+
+if __name__ == "__main__":
+    sys.exit(main())

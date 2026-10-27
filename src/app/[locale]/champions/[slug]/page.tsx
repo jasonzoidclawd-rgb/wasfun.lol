@@ -40,6 +40,7 @@ import {
 } from "@/components/champions/PoolConstructionSection";
 import type { DecisionGrade } from "@/lib/contracts/decision";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { aliasesForPage } from "@/lib/aliases/load-aliases";
 import { RememberChampion } from "@/components/home/RememberChampion";
 import { loadAugmentStats } from "@/lib/augments/broadcast-stats";
 import { loadAugmentTagIndex, metaFor, type AugmentTagMeta } from "@/lib/augments/tag-meta";
@@ -56,7 +57,7 @@ import { PICK_MIN_GAMES } from "@/lib/augments/pick-stages";
 import { FollowButton } from "@/components/member/FollowButton";
 import { localizedUrl } from "@/lib/site";
 import { Link } from "@/i18n/navigation";
-import { pageMetadata } from "@/lib/seo/page-metadata";
+import { pageMetadata, withAliases } from "@/lib/seo/page-metadata";
 
 type ChampionData = ChampionDetailChampion;
 type AugmentData = ChampionDetailAugment;
@@ -108,9 +109,11 @@ export async function generateMetadata({
 
   const name = localizedName(champ, locale);
   const route = `/champions/${champ.slug}`;
+  const tc = await getTranslations({ locale, namespace: "common" });
+  const aliases = aliasesForPage("champions", champ.slug, locale);
   // no upstream tier in the title: the page's letter is ours
-  const title = t("metaDetailTitle", { name, patch: data.patch });
-  const description = t("metaDetailDescription", { name, patch: data.patch });
+  const title = t("metaDetailTitle", { name: aliases.title ? tc("nameWithAlias", { name, alias: aliases.title }) : name, patch: data.patch });
+  const description = withAliases(t("metaDetailDescription", { name, patch: data.patch }), aliases.description, tc);
   return pageMetadata({ locale, path: route, title, description });
 }
 
@@ -514,6 +517,7 @@ export default async function ChampionPage({
     // Classes exist only in English (the scraper's labels), so other locales omit them.
     classLabels: locale === "en" ? champ.classes : undefined,
     kitTagLabels: champ.kit_tags?.map(kitLabel),
+    alternateNames: aliasesForPage("champions", champ.slug, locale).alternateNames,
   });
 
   return (

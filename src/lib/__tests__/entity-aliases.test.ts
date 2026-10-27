@@ -1,0 +1,63 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { describe, expect, test } from "vitest";
+import { aliasMatches, searchKey, shownAliases, titleAlias, type AliasFile, type EntityAlias } from "@/lib/aliases/entity-aliases";
+import { aliasesForPage } from "@/lib/aliases/load-aliases";
+import { routing } from "@/i18n/routing";
+
+const row = (alias: string, kind: EntityAlias["kind"], show = true): EntityAlias => ({ alias, kind, source: "test", show });
+
+describe("entity alias display rules", () => {
+  const list = [
+    row("Yasuo", "english"),
+    row("疾風劍豪", "cross-region"),
+    row("ys", "nickname", false),
+    row("劍豪", "nickname"),
+    row("亞索", "hero-name"),
+  ];
+
+  test("shows the name players say first, English last, and never search-only rows", () => {
+    expect(shownAliases(list)).toEqual(["亞索", "劍豪", "疾風劍豪", "Yasuo"]);
+    expect(shownAliases(list, 2)).toEqual(["亞索", "劍豪"]);
+  });
+
+  test("a title carries at most one alias, never an English or epithet stand-in", () => {
+    expect(titleAlias(list)).toBe("亞索");
+    expect(titleAlias([row("Yasuo", "english"), row("疾風劍豪", "cross-region")])).toBeUndefined();
+  });
+
+  test("search ignores case, width, spacing and name punctuation", () => {
+    expect(searchKey("Ｔｗｉｓｔｅｄ Fate")).toBe("twistedfate");
+    expect(aliasMatches([row("TF", "abbrev")], "tf")).toBe(true);
+    expect(aliasMatches([row("Kai'Sa", "english")], "kaisa")).toBe(true);
+    expect(aliasMatches([row("ys", "nickname", false)], "YS")).toBe(true);
+    expect(aliasMatches([row("TF", "abbrev")], " ")).toBe(false);
+    expect(aliasMatches(undefined, "tf")).toBe(false);
+  });
+});
+
+describe("published alias matrix", () => {
+  const read = (locale: string) =>
+    JSON.parse(readFileSync(path.join(process.cwd(), "public", "data", "aliases", `${locale}.json`), "utf8")) as AliasFile;
+
+  test("every site language has an alias file", () => {
+    for (const code of routing.locales) expect(read(code).locale).toBe(code);
+  });
+
+  test("Chinese pages carry the hero names each region's players say", () => {
+    expect(aliasesForPage("champions", "yasuo", "zh-CN").title).toBe("亚索");
+    expect(aliasesForPage("champions", "yasuo", "zh-TW").title).toBe("亞索");
+    expect(shownAliases(read("zh-CN").champions.yasuo)).toContain("犽宿");
+  });
+
+  test("metadata stays inside its caps", () => {
+    for (const code of routing.locales) {
+      const file = read(code);
+      for (const key of Object.keys(file.champions)) {
+        const page = aliasesForPage("champions", key, code);
+        expect(page.description.length).toBeLessThanOrEqual(3);
+        expect(page.alternateNames.length).toBeLessThanOrEqual(8);
+      }
+    }
+  });
+});

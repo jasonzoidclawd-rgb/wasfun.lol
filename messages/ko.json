@@ -707,7 +707,9 @@
     "notAffiliated": "Riot Games와 무관합니다",
     "patchLabel": "패치 {patch}",
     "lastUpdated": "업데이트 {date}",
-    "methodology": "챔피언 티어와 승률은 표시된 통계 패치에 대해 통계 출처가 관측한 값이며, 출처는 표본 수를 공개하지 않습니다. 증강 제공 여부와 효과는 Riot 게임 데이터에서 가져옵니다. 증강 승률은 공개 페이지에 게시하지 않습니다."
+    "methodology": "챔피언 티어와 승률은 표시된 통계 패치에 대해 통계 출처가 관측한 값이며, 출처는 표본 수를 공개하지 않습니다. 증강 제공 여부와 효과는 Riot 게임 데이터에서 가져옵니다. 증강 승률은 공개 페이지에 게시하지 않습니다.",
+    "alsoCalled": "다른 이름: {names}",
+    "nameWithAlias": "{name}({alias})"
   },
   "advisor": {
     "title": "아수라장 어드바이저",

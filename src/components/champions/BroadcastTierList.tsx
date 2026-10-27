@@ -1,5 +1,7 @@
 "use client";
 
+import { useEntityAliases } from "@/lib/aliases/use-aliases";
+import { aliasMatches } from "@/lib/aliases/entity-aliases";
 import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
@@ -44,17 +46,18 @@ export function BroadcastTierList({
   const tb = useTranslations("bc");
   const [role, setRole] = useState<(typeof ROLES)[number]>("all");
   const [q, setQ] = useState("");
+  const aliases = useEntityAliases(q.trim() !== "");
   const deltaTitle = fromPatch ? tb("sincePatch", { patch: fromPatch }) : undefined;
 
   const groups = useMemo(() => {
     const s = q.trim().toLowerCase();
     const list = rows
-      .filter((c) => (role === "all" || c.tags.includes(role)) && (!s || `${c.name} ${c.en}`.toLowerCase().includes(s)))
+      .filter((c) => (role === "all" || c.tags.includes(role)) && (!s || `${c.name} ${c.en}`.toLowerCase().includes(s) || aliasMatches(aliases.champions[c.slug], s)))
       .sort((a, b) => a.rank - b.rank);
     return TIERS.map((tier) => ({ tier, rows: list.filter((c) => (TIERS.includes(c.tier as never) ? c.tier : "C") === tier) })).filter(
       (g) => g.rows.length,
     );
-  }, [rows, role, q]);
+  }, [rows, role, q, aliases.champions]);
 
   const roles = (tags: string[]) => tags.map((r) => ((ROLES as readonly string[]).includes(r) ? t(`filters.${r}`) : r)).join(" · ");
   const top = groups.find((g) => g.tier === "S+");

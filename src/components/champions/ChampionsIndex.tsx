@@ -1,5 +1,7 @@
 "use client";
 
+import { useEntityAliases } from "@/lib/aliases/use-aliases";
+import { aliasMatches } from "@/lib/aliases/entity-aliases";
 import { useState, useMemo } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
@@ -69,6 +71,7 @@ export function ChampionsIndex({
   const tTier = useTranslations("tierList");
   const [view, setView] = useState<ViewMode>("tier");
   const [search, setSearch] = useState("");
+  const aliases = useEntityAliases(search.trim() !== "");
   const [activeClass, setActiveClass] = useState<string>("all");
   const [sortBy, setSortBy] = useState<SortKey>("winrate");
   const [level, setLevel] = useState(11);
@@ -96,12 +99,13 @@ export function ChampionsIndex({
         localizedName(c, locale).toLowerCase().includes(q) ||
         (c.title ?? "").toLowerCase().includes(q) ||
         c.tags.some((t) => t.toLowerCase().includes(q)) ||
-        (c.classes ?? []).some((cl) => cl.toLowerCase().includes(q));
+        (c.classes ?? []).some((cl) => cl.toLowerCase().includes(q)) ||
+        aliasMatches(aliases.champions[c.slug], search);
       const classMatch =
         activeClass === "all" || (c.classes ?? []).includes(activeClass);
       return nameMatch && classMatch;
     });
-  }, [champions, search, activeClass, locale]);
+  }, [champions, search, activeClass, locale, aliases.champions]);
 
   // Sort (drives Grid + Table views)
   const sorted = useMemo(() => {

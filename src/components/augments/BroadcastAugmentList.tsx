@@ -1,5 +1,7 @@
 "use client";
 
+import { useEntityAliases } from "@/lib/aliases/use-aliases";
+import { aliasMatches } from "@/lib/aliases/entity-aliases";
 import { useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
@@ -86,6 +88,7 @@ export function BroadcastAugmentList({
   const [tab, setTab] = useState<(typeof TABS)[number]>("all");
   const [sort, setSort] = useState<(typeof SORTS)[number]>(statsOn ? "wr" : "name");
   const [q, setQ] = useState("");
+  const aliases = useEntityAliases(q.trim() !== "");
   const [open, setOpen] = useState<string | null>(null);
 
   const counts = useMemo(() => {
@@ -106,9 +109,9 @@ export function BroadcastAugmentList({
     const byName = (a: AugmentListRow, b: AugmentListRow) => a.name.localeCompare(b.name, locale);
     const key = sort === "pr" ? "pr" : "wr";
     return rows
-      .filter((r) => inTab(r) && (!s || `${r.name} ${r.en}`.toLowerCase().includes(s)))
+      .filter((r) => inTab(r) && (!s || `${r.name} ${r.en}`.toLowerCase().includes(s) || aliasMatches(aliases.augments[r.slug], s)))
       .sort(sort === "name" || tab === "retired" ? byName : (a, b) => byRate(key)(a, b) || byName(a, b));
-  }, [rows, tab, sort, q, locale]);
+  }, [rows, tab, sort, q, locale, aliases.augments]);
 
   const rarityLabel = (r: string) => (RARITIES.has(r) ? tb(`rarity.${r}`) : r);
   const kitText = (kit: string[]) => kit.map((k) => (KIT.has(k) ? tb(`kitTag.${k}`) : k)).join(" · ");

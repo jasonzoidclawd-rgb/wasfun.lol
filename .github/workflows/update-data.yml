@@ -50,6 +50,11 @@ jobs:
       - name: Install Node deps
         run: npm ci
 
+      # opencc converts names between simplified and traditional Chinese for
+      # the entity alias matrix (scripts/build_entity_aliases.py).
+      - name: Install pipeline Python dependencies
+        run: python3 -m pip install opencc-python-reimplemented
+
       - name: Regenerate internal data and export public catalogs
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
@@ -131,7 +136,7 @@ jobs:
 
       - name: Install Python test dependencies
         if: steps.stage.outputs.publish == 'true'
-        run: python3 -m pip install pytest numpy
+        run: python3 -m pip install pytest numpy opencc-python-reimplemented
 
       - name: Run script unit tests
         if: steps.stage.outputs.publish == 'true'
