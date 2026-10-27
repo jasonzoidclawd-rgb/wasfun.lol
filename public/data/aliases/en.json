@@ -83,7 +83,10 @@
   "zaahen": [{"alias":"Zaheen","kind":"abbrev","source":"https://wiki.leagueoflegends.com/en-us/Terminology","show":false}],
   "zilean": [{"alias":"Zil","kind":"abbrev","source":"https://wiki.leagueoflegends.com/en-us/Terminology","show":true}]
  },
- "augments": {},
+ "augments": {
+  "double-defense": [{"alias":"Double Defense","kind":"nickname","source":"riot:augmentNameId DoubleDefense (its earlier name)","show":true}],
+  "void-immolation": [{"alias":"Void Immolation","kind":"nickname","source":"riot:augmentNameId ARAM_Quest_VoidImmolation (its earlier name)","show":true}]
+ },
  "items": {
   "1038": [{"alias":"BF","kind":"abbrev","source":"https://wiki.leagueoflegends.com/en-us/Terminology","show":true},{"alias":"BFS","kind":"abbrev","source":"https://wiki.leagueoflegends.com/en-us/Terminology","show":true}],
   "2003": [{"alias":"Pot","kind":"abbrev","source":"https://wiki.leagueoflegends.com/en-us/Terminology","show":true}],

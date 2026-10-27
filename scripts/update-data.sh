@@ -208,6 +208,10 @@ step "5b/19 Tencent hero list  →  hero names + search keywords (entity aliases
 # matrix (step 19b) only loses the Tencent rows it would have refreshed.
 run_lane tencent-hero-list optional python3 scripts/fetch_tencent_hero_list.py
 
+step "5c/19 Item and augment name sources  →  Tencent item/augment lists, Spain-Spanish names (entity aliases)"
+# Optional, per source: a source that fails keeps its previous file.
+run_lane alias-sources optional python3 scripts/fetch_alias_sources.py
+
 step "6/19  arammayhem.com  →  internal champions/augment win-rate feed/combos/meta"
 # Statistics run on their own clock; a stats-provider outage must not block
 # publishing current structural truth.

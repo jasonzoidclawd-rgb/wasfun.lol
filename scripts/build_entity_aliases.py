@@ -12,14 +12,17 @@ listing those aliases per entity:
         "items": {id: [alias]} }
       alias = { "alias", "kind", "source", "show" }
 
-Three inputs, each alias keeping where it came from (`source`):
+Three kinds of input, each alias keeping where it came from (`source`):
 
-1. Riot names already in the public catalogs (derived, never hand-written):
-   the English name on every other language, and on the two Chinese sites the
-   other region's official name converted to this site's script.
-2. Tencent's LoL China hero list (data/internal/tencent-hero-list.json, from
-   fetch_tencent_hero_list.py): the hero name players say (亚索, where Data
-   Dragon's zh_CN name is the title 疾风剑豪) and Tencent's own search keywords.
+1. Riot names (derived, never hand-written): the English name on every other
+   language; on the two Chinese sites the other region's official name
+   converted to this site's script; on Spanish pages Spain's client names
+   (data/internal/regional-names.json, from fetch_alias_sources.py).
+2. Tencent's LoL China data: the hero list (tencent-hero-list.json, from
+   fetch_tencent_hero_list.py) gives the hero name players say (亚索, where
+   Data Dragon's zh_CN name is the title 疾风剑豪) and Tencent's own search
+   keywords; the item list (tencent-item-list.json) gives item keywords (金身);
+   the augment list and patch notes give the client's augment names.
 3. Curated rows in data/aliases/<locale>.json. English short forms ("TF")
    also apply to every other language: shown where the client uses English
    champion names (SHARES_ENGLISH_SHORT_FORMS), search-only elsewhere. Each
@@ -48,6 +51,10 @@ PUBLIC_DIR = ROOT / "public" / "data"
 CURATED_DIR = ROOT / "data" / "aliases"
 OUT_DIR = PUBLIC_DIR / "aliases"
 TENCENT_PATH = INTERNAL_DATA_DIR / "tencent-hero-list.json"
+TENCENT_AUGMENTS_PATH = INTERNAL_DATA_DIR / "augment-tencent-feed.json"
+TENCENT_ITEM_LIST_PATH = INTERNAL_DATA_DIR / "tencent-item-list.json"
+TENCENT_AUGMENT_LIST_PATH = INTERNAL_DATA_DIR / "tencent-augment-list.json"
+REGIONAL_NAMES_PATH = INTERNAL_DATA_DIR / "regional-names.json"
 
 ENTITY_KINDS = ("champions", "augments", "items")
 ALIAS_KINDS = ("hero-name", "nickname", "abbrev", "cross-region", "english")
@@ -105,22 +112,59 @@ def entity_rows(champions: list[dict], augments: list[dict], items: dict) -> dic
 def tencent_by_hero_id(tencent: dict | None) -> dict[str, dict]:
     if not tencent:
         return {}
-    return {str(h["heroId"]): h for h in tencent.get("heroes", []) if h.get("heroId") is not None}
+    return {str(h["heroId"]): {**h, "source": "tencent:hero_list"}
+            for h in tencent.get("heroes", []) if h.get("heroId") is not None}
 
 
-def _derived(code: str, kind: str, record: dict, tencent_hero: dict | None,
-             s2t: Convert, t2s: Convert) -> list[dict]:
+def tencent_augment_names(feed: dict | None, augment_list: dict | None = None) -> dict[str, list[dict]]:
+    """Augment names on Tencent's client (kiwi_augments.json) and the short
+    names its patch notes use (作弊 for 作弊：我能回城！)."""
+    out: dict[str, list[dict]] = {}
+    for row in (augment_list or {}).get("augments") or []:
+        if row.get("augmentId") and row.get("name"):
+            out.setdefault(row["augmentId"], []).append({"keywords": [row["name"]], "source": "tencent:kiwi_augments"})
+    for augment_id, row in ((feed or {}).get("augments") or {}).items():
+        names = [n for n in row.get("matchedNames") or [] if isinstance(n, str) and n.strip()]
+        if names:
+            out.setdefault(augment_id, []).append({"keywords": names, "source": "tencent:patch notes"})
+    return out
+
+
+def tencent_item_names(item_list: dict | None) -> dict[str, dict]:
+    """Item names on Tencent's client plus Tencent's search keywords (金身, 羊刀, pinyin)."""
+    return {str(row["itemId"]): {"keywords": [row["name"], *row.get("keywords", [])], "source": "tencent:items"}
+            for row in (item_list or {}).get("items") or [] if row.get("itemId") and row.get("name")}
+
+
+def regional_lookup(regional: dict | None, code: str) -> dict | None:
+    """Riot's names in the other regional client of this language (es → es_ES), by entity kind."""
+    return ((regional or {}).get("locales") or {}).get(code)
+
+
+def tencent_lookup_key(kind: str, record: dict) -> str | None:
+    """How Tencent's data names an entity: champion id, augment id, item id."""
+    if kind == "champions":
+        return str(record.get("id"))
+    if kind == "augments":
+        return record.get("augmentId")
+    return str(record["id"]) if record.get("id") is not None else None
+
+
+def _derived(code: str, kind: str, record: dict, tencent_entry: dict | list | None,
+             s2t: Convert, t2s: Convert, regional: dict | None = None) -> list[dict]:
     """Aliases that follow from Riot's and Tencent's own names; nothing invented."""
     out: list[dict] = []
-    if code in ("zh-TW", "zh-CN") and kind == "champions" and tencent_hero:
-        # Tencent's client, like Data Dragon zh_CN, shows the title as the
-        # name; `title` holds the hero name players actually say (亚索).
-        hero = (tencent_hero.get("title") or "").strip()
+    entries = tencent_entry if isinstance(tencent_entry, list) else [tencent_entry] if tencent_entry else []
+    for tencent_entry in entries if code in ("zh-TW", "zh-CN") else []:
+        source = tencent_entry["source"]
+        converted = " (s2t)" if code == "zh-TW" else ""
+        # Tencent's client, like Data Dragon zh_CN, shows a champion's title
+        # as the name; `title` holds the hero name players actually say (亚索).
+        hero = (tencent_entry.get("title") or "").strip() if kind == "champions" else ""
         if hero:
             text = s2t(hero) if code == "zh-TW" else hero
-            out.append({"alias": text, "kind": "hero-name",
-                        "source": "tencent:hero_list title" + (" (s2t)" if code == "zh-TW" else "")})
-        for keyword in tencent_hero.get("keywords", []):
+            out.append({"alias": text, "kind": "hero-name", "source": f"{source} title{converted}"})
+        for keyword in tencent_entry.get("keywords", []):
             # Keywords mix the hero's names, nicknames and pinyin shorthands
             # (ys, jfjh). Only whole Chinese names of two or more characters
             # read as names on a page; the rest (single characters, pinyin,
@@ -128,7 +172,11 @@ def _derived(code: str, kind: str, record: dict, tencent_hero: dict | None,
             readable = bool(PURE_CJK_RE.match(keyword)) and len(keyword) >= 2
             text = s2t(keyword) if code == "zh-TW" and CJK_RE.search(keyword) else keyword
             out.append({"alias": text, "kind": "nickname", "show": readable,
-                        "source": "tencent:hero_list keywords" + (" (s2t)" if code == "zh-TW" else "")})
+                        "source": f"{source} keywords{converted}"})
+    key = tencent_lookup_key(kind, record)
+    regional_name = ((regional or {}).get(kind) or {}).get(key or "")
+    if regional_name:
+        out.append({"alias": regional_name, "kind": "cross-region", "source": f"riot:{regional['riotLocale']} name"})
     if code == "zh-TW" and record.get("name_zh_CN"):
         out.append({"alias": s2t(record["name_zh_CN"]), "kind": "cross-region", "source": "riot:name_zh_CN (s2t)"})
     if code == "zh-CN" and record.get("name_zh_TW"):
@@ -176,8 +224,8 @@ def curated_rows(curated_kind: dict, key: str, record: dict, kind: str) -> list[
 
 
 def build_locale(code: str, rows: dict[str, dict[str, dict]], curated: dict,
-                 tencent: dict[str, dict], s2t: Convert, t2s: Convert,
-                 english: dict | None = None) -> dict:
+                 tencent: dict[str, dict[str, dict]], s2t: Convert, t2s: Convert,
+                 english: dict | None = None, regional: dict | None = None) -> dict:
     field = name_field(code)
     out: dict = {"locale": code}
     for kind in ENTITY_KINDS:
@@ -191,12 +239,12 @@ def build_locale(code: str, rows: dict[str, dict[str, dict]], curated: dict,
             seen = {fold(official)}
             aliases: list[dict] = []
             by_fold: dict[str, dict] = {}
-            hero = tencent.get(str(record.get("id"))) if kind == "champions" else None
+            tencent_entry = (tencent.get(kind) or {}).get(tencent_lookup_key(kind, record) or "")
             candidates = [
                 *({**row, "show": shows(row)} for row in curated_rows(curated_kind, key, record, kind)),
                 *({**row, "show": english_shows and shows(row)}
                   for row in curated_rows(english_kind, key, record, kind) if row.get("kind") in ("abbrev", "nickname")),
-                *({"show": True, **row} for row in _derived(code, kind, record, hero, s2t, t2s)),
+                *({"show": True, **row} for row in _derived(code, kind, record, tencent_entry, s2t, t2s, regional_lookup(regional, code))),
             ]
             for row in candidates:
                 text = unicodedata.normalize("NFKC", row["alias"]).strip()
@@ -222,12 +270,18 @@ def load_json(path: Path) -> dict | list | None:
 
 
 def build_all(public_dir: Path = PUBLIC_DIR, curated_dir: Path = CURATED_DIR,
-              tencent_path: Path = TENCENT_PATH) -> dict[str, dict]:
+              tencent_path: Path = TENCENT_PATH,
+              tencent_augments_path: Path = TENCENT_AUGMENTS_PATH) -> dict[str, dict]:
     champions = (load_json(public_dir / "champions.json") or {}).get("champions", [])
     augments = (load_json(public_dir / "augments.json") or {}).get("augments", [])
     items = load_json(public_dir / "items.json") or {}
     rows = entity_rows(champions, augments, items)
-    tencent = tencent_by_hero_id(load_json(tencent_path))
+    internal = tencent_path.parent  # the other first-party name files sit beside the hero list
+    tencent = {"champions": tencent_by_hero_id(load_json(tencent_path)),
+               "augments": tencent_augment_names(load_json(tencent_augments_path),
+                                                 load_json(internal / TENCENT_AUGMENT_LIST_PATH.name)),
+               "items": tencent_item_names(load_json(internal / TENCENT_ITEM_LIST_PATH.name))}
+    regional = load_json(internal / REGIONAL_NAMES_PATH.name)
     s2t, t2s = _converter("s2t"), _converter("t2s")
     problems: list[str] = []
     result: dict[str, dict] = {}
@@ -241,7 +295,7 @@ def build_all(public_dir: Path = PUBLIC_DIR, curated_dir: Path = CURATED_DIR,
             for key in (curated.get(kind) or {}):
                 if key not in rows[kind] and not (kind == "items" and key in item_names):
                     problems.append(f"{code} {kind}.{key}: no such {kind[:-1]} in the public catalog")
-        result[code] = build_locale(code, rows, curated, tencent, s2t, t2s, english)
+        result[code] = build_locale(code, rows, curated, tencent, s2t, t2s, english, regional)
     if problems:
         raise SystemExit("data/aliases has problems:\n  " + "\n  ".join(problems))
     return result

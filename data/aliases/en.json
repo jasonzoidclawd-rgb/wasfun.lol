@@ -888,7 +888,22 @@
       }
     ]
   },
-  "augments": {},
+  "augments": {
+    "double-defense": [
+      {
+        "alias": "Double Defense",
+        "kind": "nickname",
+        "source": "riot:augmentNameId DoubleDefense (its earlier name)"
+      }
+    ],
+    "void-immolation": [
+      {
+        "alias": "Void Immolation",
+        "kind": "nickname",
+        "source": "riot:augmentNameId ARAM_Quest_VoidImmolation (its earlier name)"
+      }
+    ]
+  },
   "items": {
     "Archangel's Staff": [
       {

@@ -8,6 +8,7 @@ import unittest
 from pathlib import Path
 
 import build_entity_aliases as aliases
+import fetch_alias_sources as sources
 from fetch_tencent_hero_list import normalize
 from locale_registry import CODES
 
@@ -24,7 +25,7 @@ def rows(champions=(YASUO,), augments=(), items=None):
 
 
 def build(code, curated=None, tencent=None):
-    return aliases.build_locale(code, rows(), curated or {}, aliases.tencent_by_hero_id(tencent), S2T, T2S)
+    return aliases.build_locale(code, rows(), curated or {}, {"champions": aliases.tencent_by_hero_id(tencent)}, S2T, T2S)
 
 
 def names(payload, kind="champions", key="yasuo", shown_only=False):
@@ -40,6 +41,38 @@ class TencentHeroListTest(unittest.TestCase):
         self.assertEqual(out["heroes"][0]["keywords"], ["疾风剑豪", "剑豪", "亚索"])
         with self.assertRaises(ValueError):
             normalize({"hero": raw["hero"][:10]}, "t")
+
+
+class AliasSourcesTest(unittest.TestCase):
+    def test_tencent_items_keep_names_and_keywords_but_not_bare_ids(self):
+        raw = {"version": "16.21", "items": [{"itemId": "3157", "name": "中娅沙漏", "keywords": "中娅沙漏,金身,zhongyashalou"},
+                                             {"itemId": "771011", "name": "巨人腰带", "keywords": "771011"}] * 150}
+        out = sources.normalize_tencent_items(raw, "t")
+        self.assertEqual(out["items"][0], {"itemId": "3157", "name": "中娅沙漏", "keywords": ["中娅沙漏", "金身", "zhongyashalou"]})
+        self.assertEqual(out["items"][1]["keywords"], [])
+        with self.assertRaises(ValueError):
+            sources.normalize_tencent_items({"items": raw["items"][:5]}, "t")
+
+    def test_tencent_augments_map_codename_to_chinese_name(self):
+        raw = [{"name_en": "ARAM_Recall", "name_cn": "作弊：我能回城！", "mode": "KIWI"}] * 120
+        self.assertEqual(sources.normalize_tencent_augments(raw, "t")["augments"][0],
+                         {"augmentId": "ARAM_Recall", "name": "作弊：我能回城！", "mode": "KIWI"})
+
+    def test_regional_names_strip_markup_and_refuse_a_short_list(self):
+        def fetch(url):
+            if url.endswith("versions.json"):
+                return ["16.21.1"]
+            if url.endswith("item.json"):
+                return {"data": {str(i): {"name": "<rarityLegendary>Filo infinito</rarityLegendary>"} for i in range(400)}}
+            if url.endswith("champion.json"):
+                return {"data": {"Yasuo": {"key": "157", "name": "Yasuo"}}}
+            return [{"augmentNameId": f"A{i}", "nameTRA": "Zumito de brujo"} for i in range(250)]
+        out = sources.regional_names(fetch, "t")
+        self.assertEqual(out["locales"]["es"]["items"]["3"], "Filo infinito")
+        self.assertEqual(out["locales"]["es"]["riotLocale"], "es_ES")
+        short = lambda url: [] if "cherry" in url else fetch(url)
+        with self.assertRaises(ValueError):
+            sources.regional_names(short, "t")
 
 
 class DerivedAliasTest(unittest.TestCase):
@@ -68,6 +101,17 @@ class DerivedAliasTest(unittest.TestCase):
         out = build("zh-CN", tencent={"heroes": [HERO]})
         self.assertEqual(sum(1 for a in out["champions"]["yasuo"] if a["alias"] == "Yasuo"), 1)
         self.assertTrue(next(a for a in out["champions"]["yasuo"] if a["alias"] == "Yasuo")["show"])
+
+    def test_tencent_item_keywords_and_spain_names(self):
+        items = {"items": [{"id": 3157, "name": "Zhonya's Hourglass", "name_zh_CN": "中娅沙漏", "name_es": "Reloj de Arena de Zhonya"},
+                           {"id": 3031, "name": "Infinity Edge", "name_es": "Filo del Infinito"}], "mayhemExclusive": []}
+        tencent = {"items": aliases.tencent_item_names({"items": [{"itemId": "3157", "name": "中娅沙漏", "keywords": ["金身", "zysl"]}]})}
+        zh = aliases.build_locale("zh-CN", rows(items=items), {}, tencent, S2T, T2S)
+        self.assertEqual([(a["alias"], a["show"]) for a in zh["items"]["3157"][:2]], [("金身", True), ("zysl", False)])
+        regional = {"locales": {"es": {"riotLocale": "es_ES", "items": {"3031": "Filo infinito", "3157": "Reloj de arena de Zhonya"}}}}
+        es = aliases.build_locale("es", rows(items=items), {}, {}, S2T, T2S, None, regional)
+        self.assertEqual(es["items"]["3031"][0], {"alias": "Filo infinito", "kind": "cross-region", "source": "riot:es_ES name", "show": True})
+        self.assertNotIn("Reloj de arena de Zhonya", names(es, "items", "3157"))  # differs only in case
 
     def test_no_alias_repeats_the_official_name(self):
         self.assertEqual(build("de")["champions"], {})  # German name is the English name
