@@ -1,10 +1,11 @@
 import { Link } from "@/i18n/navigation";
 import { EntityFrame } from "@/components/entities/EntityFrame";
 import { NO_BOOTS, type BuildItemInfo } from "@/lib/champions/champion-builds";
+import { compactCount } from "@/lib/stats/compact-count";
 
 /** Pieces shared by the item build sections (Plan tab, Pick screen). */
 
-export const k = (n: number) => (n >= 1000 ? `${(n / 1000).toFixed(n >= 10000 ? 0 : 1)}k` : String(n));
+export const k = compactCount;
 export const pct = (v: number) => (
   <>
     {v.toFixed(1)}

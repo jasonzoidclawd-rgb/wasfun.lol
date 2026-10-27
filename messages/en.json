@@ -1607,6 +1607,8 @@
     "openedToday": "Opened today",
     "filterChamps": "Filter champions",
     "offered": "{count} offered",
+    "unseenOwn": "{count} more · no {source} data for {champion}",
+    "unseenGlobal": "{count} more · no stats yet",
     "poolUnavailable": "Augment availability data is currently unavailable for this champion."
   },
   "memberPage": {

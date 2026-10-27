@@ -1607,6 +1607,8 @@
     "openedToday": "Ouvert aujourd'hui",
     "filterChamps": "Filtrer les champions",
     "offered": "{count} proposés",
+    "unseenOwn": "{count} de plus · aucune donnée {source} pour {champion}",
+    "unseenGlobal": "{count} de plus · pas encore de statistiques",
     "poolUnavailable": "Les données de disponibilité des augments sont actuellement indisponibles pour ce champion."
   },
   "memberPage": {

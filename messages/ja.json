@@ -1607,6 +1607,8 @@
     "openedToday": "本日開いた",
     "filterChamps": "チャンピオンを絞り込み",
     "offered": "{count} 件",
+    "unseenOwn": "ほか {count} 件 · {source} に {champion} のデータなし",
+    "unseenGlobal": "ほか {count} 件 · データなし",
     "poolUnavailable": "このチャンピオンのオーグメント提供データを現在取得できません。"
   },
   "memberPage": {

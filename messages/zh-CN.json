@@ -1607,6 +1607,8 @@
     "openedToday": "今日已打开",
     "filterChamps": "筛选英雄",
     "offered": "{count} 个可选",
+    "unseenOwn": "另外 {count} 个 · {source} 没有 {champion} 的数据",
+    "unseenGlobal": "另外 {count} 个 · 暂无数据",
     "poolUnavailable": "目前无法获取此英雄的强化可用性数据。"
   },
   "memberPage": {

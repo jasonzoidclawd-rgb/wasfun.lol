@@ -2,10 +2,11 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { AugmentIcon } from "@/components/augments/AugmentIcon";
 import { PICK_MIN_GAMES, type PickStage } from "@/lib/augments/pick-stages";
+import { compactCount } from "@/lib/stats/compact-count";
 
 export type PickStageAugment = { slug: string; name: string; icon?: string | null; rarity: string };
 
-const k = (n: number) => (n >= 1000 ? `${(n / 1000).toFixed(n >= 10000 ? 0 : 1)}k` : String(n));
+const k = compactCount;
 
 
 /**
