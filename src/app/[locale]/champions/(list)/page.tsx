@@ -118,7 +118,7 @@ export default async function ChampionsIndexPage({
         <>
           {statsPatch && <div className="bc-kicker">{t("kicker", { patch: statsPatch })}</div>}
           <h1 className="bc-h1">{t("pageTitle")}</h1>
-          <p className="mt-3.5 max-w-[560px] text-[15.5px] leading-normal text-[var(--color-text-secondary)]">
+          <p className="mt-7 max-w-[560px] text-[15.5px] leading-normal text-[var(--color-text-secondary)]">
             {t(providerMessageKey("lead", getStatsProvider()))}
             {fromPatch && <> {t("changeNote", { patch: fromPatch })}</>}
           </p>
