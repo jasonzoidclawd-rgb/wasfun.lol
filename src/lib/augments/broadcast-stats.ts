@@ -9,16 +9,19 @@
  * pages render no stat column).
  *
  * Measured values only:
- *   - `wrDay` / `prDay` compare the current feed with the snapshot of the day
- *     before its data date (data/internal/stats-snapshots). No snapshot, no
- *     arrow.
+ *   - `wrDay` / `prDay` compare the current feed with the newest earlier
+ *     snapshot of the same provider and patch (data/internal/stats-snapshots),
+ *     at most a week back. ARAMKit publishes one release every one to three
+ *     days and a snapshot is keyed by that release's date, so "the day before"
+ *     is usually absent while an earlier release is not. `previousDate` says
+ *     which release the change is measured against. No snapshot, no arrow.
  *   - synergy (champions with a significantly higher WR on an augment) needs a
  *     champion's OWN denominator-backed win rate on the augment. The feed
  *     semantics are the gate: only "champion-specific" rows with games can be
  *     tested; global-copy, mixed, unknown and unpublished rows stay unavailable.
  */
 import { randomBytes } from "node:crypto";
-import { existsSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { gunzipSync } from "node:zlib";
 import { augmentStatsEnabled } from "@/lib/stats/kill-switch";
@@ -46,6 +49,8 @@ export type AugmentStat = {
 export type AugmentStats = {
   patch: string | null;
   dataDate: string | null;
+  /** the release the changes are measured against; null when none was comparable */
+  previousDate: string | null;
   byId: Map<string, AugmentStat>;
 };
 
@@ -69,10 +74,34 @@ function readSnapshot(day: string): StatsFeed | null {
   }
 }
 
+/** How far back a change may reach: a stale comparison is not "the last update". */
+export const MAX_COMPARE_GAP_DAYS = 7;
+
+/**
+ * The newest snapshot day strictly before the feed's data date and within
+ * MAX_COMPARE_GAP_DAYS of it. Pure, so the choice is tested without the disk.
+ */
+export function previousSnapshotDays(days: string[], dataDate: string): string[] {
+  const floor = new Date(Date.parse(`${dataDate}T00:00:00Z`) - MAX_COMPARE_GAP_DAYS * 864e5).toISOString().slice(0, 10);
+  return days
+    .filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d) && d < dataDate && d >= floor)
+    .sort()
+    .reverse();
+}
+
+/** The newest readable earlier snapshot, or null. */
+function readPreviousSnapshot(dataDate: string): StatsFeed | null {
+  const dir = path.join(DATA, "stats-snapshots");
+  if (!existsSync(dir)) return null;
+  for (const day of previousSnapshotDays(readdirSync(dir), dataDate)) {
+    const snap = readSnapshot(day);
+    if (snap) return snap;
+  }
+  return null;
+}
+
 /** A fresh salt per call: teaser picks carry no stable order to infer from. */
 export const requestSalt = (): string => randomBytes(8).toString("hex");
-
-const dayBefore = (day: string) => new Date(Date.parse(`${day}T00:00:00Z`) - 864e5).toISOString().slice(0, 10);
 
 /**
  * Pure: join a feed with an optional previous-day feed. Only rows the source
@@ -105,7 +134,7 @@ export function buildAugmentStats(feed: StatsFeed, previous: StatsFeed | null, p
       thin: typeof r.games === "number" && r.games < PICK_MIN_GAMES,
     });
   }
-  return { patch: feed.patch ?? null, dataDate: feed.dataDate ?? null, byId };
+  return { patch: feed.patch ?? null, dataDate: feed.dataDate ?? null, previousDate: samePatch ? (previous!.dataDate ?? null) : null, byId };
 }
 
 let cached: { mtime: number; stats: AugmentStats | null } | undefined;
@@ -132,7 +161,7 @@ export function loadAugmentStats(): AugmentStats | null {
   const start = feed?.patch
     ? readJson<{ patches?: { version: string; publishedAt?: string }[] }>("patch-metadata.json")?.patches?.find((p) => p.version === feed.patch)?.publishedAt
     : undefined;
-  const stats = feed ? buildAugmentStats(feed, feed.dataDate ? readSnapshot(dayBefore(feed.dataDate)) : null, start) : null;
+  const stats = feed ? buildAugmentStats(feed, feed.dataDate ? readPreviousSnapshot(feed.dataDate) : null, start) : null;
   cached = { mtime, stats };
   return stats;
 }
