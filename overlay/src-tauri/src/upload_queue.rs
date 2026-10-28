@@ -103,12 +103,14 @@ impl UploadQueue {
                 .body(body)
                 .send()
                 .await;
-            match result {
-                Ok(response) if response.status().is_success() => {
+            match result.map(|response| upload_verdict(response.status().as_u16())) {
+                Ok(UploadVerdict::Accepted) => {
                     self.mark_success(&path)?;
                     uploaded += 1;
                 }
-                _ => self.mark_failure(&path, now_epoch_seconds)?,
+                // The server will never take this batch; retrying only repeats the refusal.
+                Ok(UploadVerdict::Rejected) => self.mark_success(&path)?,
+                Ok(UploadVerdict::Retry) | Err(_) => self.mark_failure(&path, now_epoch_seconds)?,
             }
         }
         Ok(uploaded)
@@ -167,6 +169,23 @@ fn metadata_path(batch_path: &Path) -> PathBuf {
     PathBuf::from(format!("{}.meta.json", batch_path.display()))
 }
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum UploadVerdict {
+    Accepted,
+    /// Malformed, too large or carrying an identity field (400, 413, 422).
+    Rejected,
+    /// The token (401), rate limits (429) or the server (5xx): try again later.
+    Retry,
+}
+
+pub fn upload_verdict(status: u16) -> UploadVerdict {
+    match status {
+        200..=299 => UploadVerdict::Accepted,
+        400 | 413 | 422 => UploadVerdict::Rejected,
+        _ => UploadVerdict::Retry,
+    }
+}
+
 pub fn retry_delay_seconds(attempt: u32) -> u64 {
     30_u64
         .saturating_mul(2_u64.saturating_pow(attempt))
@@ -181,15 +200,21 @@ mod tests {
     use serde_json::Value;
 
     use super::*;
-    use crate::sanitize::{sanitize_match, MatchSource};
+    use crate::sanitize::{sanitize_match, MatchCatalog, MatchSource};
 
     #[test]
     fn queues_a_gzip_batch_containing_only_safe_exports() {
         let temp = tempfile::tempdir().unwrap();
         let queue = UploadQueue::new(temp.path().to_path_buf()).unwrap();
         let raw: Value =
-            serde_json::from_str(include_str!("../fixtures/lcu_match_2400.json")).unwrap();
-        let safe = sanitize_match(&raw, MatchSource::OwnedHistory, None).unwrap();
+            serde_json::from_str(include_str!("../fixtures/lcu_match_mayhem.json")).unwrap();
+        let safe = sanitize_match(
+            &raw,
+            &MatchCatalog::default(),
+            MatchSource::OwnedHistory,
+            None,
+        )
+        .unwrap();
 
         let batch_path = queue.enqueue_batch(&[safe]).unwrap();
         if let Ok(destination) = std::env::var("M3A_FIXTURE_PATH") {
@@ -213,6 +238,16 @@ mod tests {
     }
 
     #[test]
+    fn only_a_refusal_for_the_batch_itself_drops_it() {
+        assert_eq!(upload_verdict(200), UploadVerdict::Accepted);
+        assert_eq!(upload_verdict(422), UploadVerdict::Rejected);
+        assert_eq!(upload_verdict(400), UploadVerdict::Rejected);
+        assert_eq!(upload_verdict(401), UploadVerdict::Retry);
+        assert_eq!(upload_verdict(429), UploadVerdict::Retry);
+        assert_eq!(upload_verdict(503), UploadVerdict::Retry);
+    }
+
+    #[test]
     fn retry_delay_uses_bounded_exponential_backoff() {
         assert_eq!(retry_delay_seconds(0), 30);
         assert_eq!(retry_delay_seconds(1), 60);
@@ -225,8 +260,14 @@ mod tests {
         let temp = tempfile::tempdir().unwrap();
         let queue = UploadQueue::new(temp.path().to_path_buf()).unwrap();
         let raw: Value =
-            serde_json::from_str(include_str!("../fixtures/lcu_match_2400.json")).unwrap();
-        let safe = sanitize_match(&raw, MatchSource::OwnedHistory, None).unwrap();
+            serde_json::from_str(include_str!("../fixtures/lcu_match_mayhem.json")).unwrap();
+        let safe = sanitize_match(
+            &raw,
+            &MatchCatalog::default(),
+            MatchSource::OwnedHistory,
+            None,
+        )
+        .unwrap();
         let batch_path = queue.enqueue_batch(&[safe]).unwrap();
 
         queue.mark_failure(&batch_path, 1_000).unwrap();

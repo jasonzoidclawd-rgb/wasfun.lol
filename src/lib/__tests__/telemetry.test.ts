@@ -1,11 +1,14 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import { gzipSync } from "node:zlib";
 import { describe, expect, test } from "vitest";
 import { parseBatch } from "../telemetry/validate";
 import {
+  ANONYMOUS_DAILY_GAMES,
   handleDeviceCode,
   handleDeviceExchange,
   handleDeviceLink,
+  handleDeviceRegister,
   handleTelemetryUpload,
   type TelemetryDeps,
 } from "../api/telemetry";
@@ -82,8 +85,8 @@ describe("parseBatch (server-side allowlist re-validation)", () => {
   test("accepts contributor rounds and drops ambiguous selections", () => {
     const withRounds = validMatch({
       contributorRounds: [
-        { round: 1, offeredAugmentSlugs: ["a", "b", "c"], selectedAugmentSlug: "b", ocrConfidence: 0.9 },
-        { round: 2, offeredAugmentSlugs: ["d", "e", "f"], ocrConfidence: 0.4 },
+        { round: 1, offeredAugmentSlugs: ["a", "b", "c"], selectedAugmentSlug: "b", offsetSeconds: 180, ocrConfidence: 0.9 },
+        { round: 2, offeredAugmentSlugs: ["d", "e", "f"], offsetSeconds: 420, ocrConfidence: 0.4 },
       ],
     });
     const result = parseBatch([withRounds]);
@@ -93,6 +96,111 @@ describe("parseBatch (server-side allowlist re-validation)", () => {
       expect(rounds[0].selectedAugmentSlug).toBe("b");
       expect(rounds[1].selectedAugmentSlug).toBeUndefined();
     }
+  });
+
+  test("accepts a fifth contributor round (26.21 K/DA Headliner extra augment)", () => {
+    const withFifth = validMatch({
+      contributorRounds: [1, 2, 3, 4, 5].map((round) => ({
+        round,
+        offeredAugmentSlugs: ["a", "b", "c"],
+        selectedAugmentSlug: "a",
+        offsetSeconds: round * 120,
+        ocrConfidence: 0.9,
+      })),
+    });
+    const result = parseBatch([withFifth]);
+    expect(result.ok).toBe(true);
+    if (result.ok) {
+      expect(result.matches[0].contributorRounds!.map((r) => r.round)).toEqual([1, 2, 3, 4, 5]);
+    }
+    const seventh = validMatch({
+      contributorRounds: [{ round: 7, offeredAugmentSlugs: ["a", "b", "c"], offsetSeconds: 900, ocrConfidence: 0.9 }],
+    });
+    expect(parseBatch([seventh]).ok).toBe(false);
+  });
+
+  test("accepts a sixth contributor round (a second photocard reward screen)", () => {
+    const withSixth = validMatch({
+      contributorRounds: [1, 2, 3, 4, 5, 6].map((round) => ({
+        round,
+        offeredAugmentSlugs: ["a", "b", "c"],
+        selectedAugmentSlug: "a",
+        offsetSeconds: round * 120,
+        ocrConfidence: 0.9,
+      })),
+    });
+    const result = parseBatch([withSixth]);
+    expect(result.ok).toBe(true);
+    if (result.ok) {
+      expect(result.matches[0].contributorRounds!.map((r) => r.round)).toEqual([1, 2, 3, 4, 5, 6]);
+    }
+  });
+
+  test("rejects a game that could not have been played", () => {
+    const nine = validMatch();
+    nine.participants.pop();
+    const lopsided = validMatch();
+    lopsided.participants[5].team = 100;
+    const nobodyWon = validMatch();
+    nobodyWon.participants.forEach((p) => (p.won = false));
+    const mixed = validMatch();
+    mixed.participants[0].won = false;
+    const sameSlot = validMatch();
+    sameSlot.participants[1].slot = sameSlot.participants[0].slot;
+    const absurd = validMatch();
+    absurd.participants[0].stats.kills = 5000;
+    const tooLong = validMatch({ durationSeconds: 3 * 3600 });
+    for (const match of [nine, lopsided, nobodyWon, mixed, sameSlot, absurd, tooLong]) {
+      expect(parseBatch([match]).ok).toBe(false);
+    }
+  });
+
+  test("keeps the overlay's card order, one unread card, rerolls and the contributor's slot", () => {
+    const withRounds = validMatch({
+      contributorSlot: "s0",
+      contributorRounds: [
+        {
+          round: 1,
+          offeredAugmentSlugs: ["a", null, "c"],
+          rerolledFrom: [["a", "b", "c"]],
+          selectedAugmentSlug: "a",
+          offsetSeconds: 180,
+          ocrConfidence: 0.67,
+        },
+      ],
+    });
+    const result = parseBatch([withRounds]);
+    expect(result.ok).toBe(true);
+    if (result.ok) {
+      expect(result.matches[0].contributorSlot).toBe("s0");
+      expect(result.matches[0].contributorRounds![0]).toEqual({
+        round: 1,
+        offeredAugmentSlugs: ["a", null, "c"],
+        rerolledFrom: [["a", "b", "c"]],
+        selectedAugmentSlug: "a",
+        offsetSeconds: 180,
+        ocrConfidence: 0.67,
+      });
+    }
+  });
+
+  test("rejects rounds that do not fit the game", () => {
+    const round = { round: 1, offeredAugmentSlugs: ["a", "b", "c"], offsetSeconds: 180, ocrConfidence: 0.9 };
+    const bad = [
+      { ...round, offeredAugmentSlugs: ["a", null, null] },
+      { ...round, offeredAugmentSlugs: ["a", "b"] },
+      { ...round, selectedAugmentSlug: "z" },
+      { ...round, offsetSeconds: 99_999 },
+      { ...round, ocrConfidence: 2 },
+      { ...round, rerolledFrom: [["a", "b"]] },
+    ];
+    for (const entry of bad) {
+      expect(parseBatch([validMatch({ contributorRounds: [entry] })]).ok, JSON.stringify(entry)).toBe(false);
+    }
+    expect(parseBatch([validMatch({ contributorRounds: [round, round] })]).ok).toBe(false);
+    // A contributor slot needs rounds, and must be one of the game's rows.
+    expect(parseBatch([validMatch({ contributorSlot: "s0" })]).ok).toBe(false);
+    expect(parseBatch([validMatch({ contributorSlot: "nobody", contributorRounds: [round] })]).ok).toBe(false);
   });
 
   test("rejects empty and oversized batches", () => {
@@ -114,6 +222,8 @@ describe("telemetry upload handler", () => {
         stored.push(key);
       },
       recordBatch: async () => {},
+      registerDevice: async () => ({ deviceToken: "anonymous-token" }),
+      gamesInLastDay: async () => 0,
       createDeviceCode: async () => ({ code: "WXYZ-1234", expiresInSeconds: 600 }),
       linkDevice: async () => ({ approved: true }),
       exchangeDeviceCode: async () => ({ status: "issued", deviceToken: "issued-token" }),
@@ -172,6 +282,36 @@ describe("telemetry upload handler", () => {
     expect(body.duplicates).toBe(1);
   });
 
+  test("stores a batch under its device, not an account", async () => {
+    const keys: string[] = [];
+    const request = new Request("http://test.local", {
+      method: "POST",
+      headers: { authorization: "Bearer good-token" },
+      body: JSON.stringify([validMatch()]),
+    });
+    await handleTelemetryUpload(request, deps({ putBatch: async (key) => void keys.push(key) }));
+    expect(keys[0]).toMatch(/^batches\/d1\//);
+  });
+
+  test("holds an anonymous install to its daily game limit", async () => {
+    const anonymous = (gamesInLastDay: number) =>
+      deps({
+        resolveDeviceToken: async () => ({ deviceId: "anon-1", userId: null }),
+        gamesInLastDay: async () => gamesInLastDay,
+      });
+    const upload = (token = "anonymous-token") =>
+      new Request("http://test.local", {
+        method: "POST",
+        headers: { authorization: `Bearer ${token}` },
+        body: JSON.stringify([validMatch()]),
+      });
+    expect((await handleTelemetryUpload(upload(), anonymous(ANONYMOUS_DAILY_GAMES - 1))).status).toBe(200);
+    expect((await handleTelemetryUpload(upload(), anonymous(ANONYMOUS_DAILY_GAMES))).status).toBe(429);
+    // A linked device (the TW crawler's alt) is not held to it.
+    const linked = deps({ gamesInLastDay: async () => 10_000 });
+    expect((await handleTelemetryUpload(upload("good-token"), linked)).status).toBe(200);
+  });
+
   test("rejects an oversized body (413)", async () => {
     const huge = "x".repeat(5_000_001);
     const request = new Request("http://test.local", {
@@ -201,6 +341,56 @@ describe("telemetry upload handler", () => {
     const response = await handleTelemetryUpload(request, deps());
     expect(response.status).toBe(200);
   });
+
+  // The overlay's upload queue (overlay/src-tauri/src/upload_queue.rs) sends
+  // a gzip body with Content-Encoding: gzip and a {schemaVersion, matches}
+  // envelope; every such upload used to fail JSON.parse with a 400.
+  test("accepts the overlay's gzip envelope batch", async () => {
+    const envelope = JSON.stringify({ schemaVersion: 1, matches: [validMatch()] });
+    const request = new Request("http://test.local", {
+      method: "POST",
+      headers: {
+        authorization: "Bearer good-token",
+        "content-encoding": "gzip",
+        "x-mayhem-schema-version": "1",
+      },
+      body: gzipSync(envelope),
+    });
+    const response = await handleTelemetryUpload(request, deps());
+    expect(response.status).toBe(200);
+    expect((await response.json()).accepted).toBe(1);
+  });
+
+  test("caps the decompressed size of a gzip upload (413)", async () => {
+    const bomb = gzipSync(" ".repeat(5_000_001));
+    const request = new Request("http://test.local", {
+      method: "POST",
+      headers: { authorization: "Bearer good-token", "content-encoding": "gzip" },
+      body: bomb,
+    });
+    const response = await handleTelemetryUpload(request, deps());
+    expect(response.status).toBe(413);
+  });
+
+  test("rejects a corrupt gzip body (400)", async () => {
+    const request = new Request("http://test.local", {
+      method: "POST",
+      headers: { authorization: "Bearer good-token", "content-encoding": "gzip" },
+      body: "not gzip at all",
+    });
+    const response = await handleTelemetryUpload(request, deps());
+    expect(response.status).toBe(400);
+  });
+
+  test("rejects an envelope with an unknown schema version", async () => {
+    const request = new Request("http://test.local", {
+      method: "POST",
+      headers: { authorization: "Bearer good-token" },
+      body: JSON.stringify({ schemaVersion: 2, matches: [validMatch()] }),
+    });
+    const response = await handleTelemetryUpload(request, deps());
+    expect(response.status).toBe(400);
+  });
 });
 
 describe("device code + link handlers", () => {
@@ -210,6 +400,8 @@ describe("device code + link handlers", () => {
       knownGameHashes: async () => new Set(),
       putBatch: async () => {},
       recordBatch: async () => {},
+      registerDevice: async () => ({ deviceToken: "anonymous-token" }),
+      gamesInLastDay: async () => 0,
       createDeviceCode: async () => ({ code: "WXYZ-1234", expiresInSeconds: 600 }),
       linkDevice: async (code) => (code === "WXYZ-1234" ? { approved: true } : null),
       exchangeDeviceCode: async (code) =>
@@ -218,6 +410,34 @@ describe("device code + link handlers", () => {
       ...overrides,
     };
   }
+
+  test("device/register mints an anonymous key without sign-in", async () => {
+    const seen: unknown[] = [];
+    const register = (body: unknown) =>
+      handleDeviceRegister(
+        new Request("http://test.local", { method: "POST", body: JSON.stringify(body) }),
+        deps({
+          getUserId: async () => null,
+          registerDevice: async (input) => {
+            seen.push(input);
+            return { deviceToken: "anonymous-token" };
+          },
+        }),
+      );
+    const ok = await register({ platform: "windows", overlayVersion: "0.3.0", consentVersion: 1 });
+    expect(ok.status).toBe(200);
+    expect(await ok.json()).toEqual({ deviceToken: "anonymous-token" });
+    expect(seen).toEqual([{ platform: "windows", overlayVersion: "0.3.0", consentVersion: 1 }]);
+    for (const bad of [
+      { platform: "linux", overlayVersion: "0.3.0", consentVersion: 1 },
+      { platform: "windows", overlayVersion: "<script>", consentVersion: 1 },
+      { platform: "windows", overlayVersion: "0.3.0", consentVersion: 0 },
+      { platform: "windows", overlayVersion: "0.3.0" },
+    ]) {
+      expect((await register(bad)).status, JSON.stringify(bad)).toBe(400);
+    }
+    expect(seen).toHaveLength(1);
+  });
 
   test("device/code issues a short-lived code without auth", async () => {
     const request = new Request("http://test.local", {

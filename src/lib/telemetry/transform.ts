@@ -136,7 +136,8 @@ export function transformBatch(
       result.rounds.push({
         game_hash: match.gameHash,
         round: round.round,
-        offered_augment_slugs: round.offeredAugmentSlugs,
+        // BigQuery arrays hold no NULL: an unread card is "".
+        offered_augment_slugs: round.offeredAugmentSlugs.map((slug) => slug ?? ""),
         selected_augment_slug: round.selectedAugmentSlug,
         ocr_confidence: round.ocrConfidence,
         patch: match.patch,

@@ -33,8 +33,25 @@ grant to that exact build, so every rebuild needs the grant again:
 reopen the app, allow it. The game window is found in the system window list
 by its title (`game_window/macos.rs`); nothing reads the game process.
 
-Member sign-in and the contribution collector are parked: their Rust modules
-still compile, but nothing calls them.
+Member sign-in is parked: its Rust module still compiles, but nothing calls it.
+
+**Game sharing** (`src-tauri/src/collector.rs`, opt-in, off by default). After
+the first finished game the overlay opens the sharing page once
+(`src/sharing/`, five languages); the tray's "Share my Mayhem games…" opens it
+again, or pauses and resumes sharing once the player said yes. While sharing,
+the collector looks at the client every minute, never during champion select
+or a game, and reads only the player's own match history and those games'
+details (`CLIENT_READS`, GETs, pinned by a test); it never reads other players'
+histories. Each new Mayhem game becomes the de-identified `SafeMatchExport`
+(`sanitize.rs`: champion id and `stats.playerAugmentN` to slugs through the
+bundled lists, client patch 16.x as 26.x, 5v5 games only), at most 40 a day,
+each sent once. The augment screens the overlay read in that game ride along
+as contributor rounds: cards left to right, rerolls, seconds from game start,
+and the card taken when the final augments say so. Uploads go to
+`https://wasfun.lol/api/telemetry/upload` with the install's anonymous key
+from `/api/device/register` (`MAYHEM_TELEMETRY_ENDPOINT` and
+`MAYHEM_DEVICE_TOKEN` override both for development). Change the sharing
+page's lists and bump `CONSENT_VERSION` whenever the export gains a field.
 
 ## Runtime configuration
 

@@ -54,9 +54,9 @@ describe("transformBatch quarantine rules", () => {
   test("keeps a confident contributor round and quarantines an ambiguous one", () => {
     const withRounds = match({
       contributorRounds: [
-        { round: 1, offeredAugmentSlugs: ["a", "b", "c"], selectedAugmentSlug: "b", ocrConfidence: 0.95 },
-        { round: 2, offeredAugmentSlugs: ["d", "e", "f"], selectedAugmentSlug: "e", ocrConfidence: 0.3 },
-        { round: 3, offeredAugmentSlugs: ["g", "h", "i"], ocrConfidence: 0.9 },
+        { round: 1, offeredAugmentSlugs: ["a", "b", "c"], selectedAugmentSlug: "b", offsetSeconds: 180, ocrConfidence: 0.95 },
+        { round: 2, offeredAugmentSlugs: ["d", "e", "f"], selectedAugmentSlug: "e", offsetSeconds: 400, ocrConfidence: 0.3 },
+        { round: 3, offeredAugmentSlugs: ["g", "h", "i"], offsetSeconds: 700, ocrConfidence: 0.9 },
       ],
     });
     const result = transformBatch([withRounds], opts);
@@ -67,10 +67,20 @@ describe("transformBatch quarantine rules", () => {
     expect(ocr).toHaveLength(2);
   });
 
+  test("an unread card becomes an empty string, since BigQuery arrays hold no NULL", () => {
+    const withUnread = match({
+      contributorRounds: [
+        { round: 1, offeredAugmentSlugs: ["a", null, "c"], selectedAugmentSlug: "a", offsetSeconds: 180, ocrConfidence: 0.67 },
+      ],
+    });
+    const result = transformBatch([withUnread], opts);
+    expect(result.rounds[0].offered_augment_slugs).toEqual(["a", "", "c"]);
+  });
+
   test("the match still loads even when its rounds are ambiguous", () => {
     const withBadRounds = match({
       contributorRounds: [
-        { round: 1, offeredAugmentSlugs: ["a", "b"], ocrConfidence: 0.1 },
+        { round: 1, offeredAugmentSlugs: ["a", "b", null], offsetSeconds: 180, ocrConfidence: 0.1 },
       ],
     });
     const result = transformBatch([withBadRounds], opts);

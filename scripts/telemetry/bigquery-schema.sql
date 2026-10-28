@@ -43,8 +43,8 @@ CLUSTER BY champion_slug, patch;
 -- present for the uploader's own games (OCR offers + matched final pick).
 CREATE TABLE IF NOT EXISTS `mayhem_telemetry.contributor_round_choices` (
   game_hash             STRING NOT NULL,
-  round                 INT64 NOT NULL,       -- 1..4
-  offered_augment_slugs ARRAY<STRING>,
+  round                 INT64 NOT NULL,       -- 1..6, screen order in the game
+  offered_augment_slugs ARRAY<STRING>,         -- left to right; "" = unread card
   selected_augment_slug STRING,               -- nullable: omitted on ambiguous OCR
   ocr_confidence        FLOAT64,
   patch                 STRING NOT NULL,

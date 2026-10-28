@@ -11,6 +11,8 @@ import type { ChampionTiers } from "../model/presentation";
 
 export interface OverlayAugment extends LocalizedNames {
   slug: string;
+  /** CDragon's roster id, the client's number for the augment in match history. */
+  rosterId?: number;
   name: string;
   rarity: "silver" | "gold" | "prismatic";
   win_rate: number | null;

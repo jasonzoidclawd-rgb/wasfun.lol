@@ -3,8 +3,8 @@ import ReactDOM from "react-dom/client";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 
 // One bundle serves every window: the transparent overlay over the game, the
-// champion select panel over the League client and the setup guide. Each
-// loads only its own code and styles.
+// champion select panel over the League client, the setup guide and the
+// game-sharing page. Each loads only its own code and styles.
 function windowLabel(): string {
   try {
     return getCurrentWindow().label;
@@ -16,6 +16,7 @@ function windowLabel(): string {
 const VIEWS: Record<string, () => Promise<{ default: React.ComponentType }>> = {
   setup: () => import("./setup/SetupGuide"),
   champselect: () => import("./champselect/ChampSelectPanel"),
+  sharing: () => import("./sharing/Sharing"),
 };
 const root = (VIEWS[windowLabel()] ?? (() => import("./overlay/Overlay")))();
 
