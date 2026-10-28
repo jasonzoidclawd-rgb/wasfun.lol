@@ -8,7 +8,8 @@ const SECTIONS = ["sources", "estimand", "letters", "pick", "patch", "cannot"] a
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "method" });
-  return pageMetadata({ locale, path: "/method", title: t("title"), description: t("lead") });
+  // Not shown anywhere (owner, 2026-10-28): no link, no sitemap entry, and search engines are told to leave it out.
+  return { ...pageMetadata({ locale, path: "/method", title: t("title"), description: t("lead") }), robots: { index: false, follow: true } };
 }
 
 /** How we rank: the estimand, the data source and its limits, and what a letter means. */

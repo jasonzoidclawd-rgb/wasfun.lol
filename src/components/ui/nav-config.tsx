@@ -11,8 +11,9 @@ export const PLAN_TAB = /^\/champions\/[^/]+\/plan$/;
 // Broadcast nav: the five sections of the site. Advisor, Items and the damage
 // sim stay reachable from Tools, the footer and the phone More sheet.
 export const NAV_ITEMS = [
-  { href: "/champions", key: "champions", match: ["/champions", "/tier-list"] },
-  { href: "/augments", key: "augments", match: ["/augments"] },
+  { href: "/champions", key: "champions", match: ["/champions"] },
+  // the tier lists rank augments, so they sit under Augments
+  { href: "/augments", key: "augments", match: ["/augments", "/tier-list"] },
   { href: "/plan", key: "plan", match: ["/plan", "/pick", "/plans", PLAN_TAB] },
   { href: "/patch-notes", key: "patch", match: ["/patch-notes"] },
   { href: "/tools", key: "tools", match: ["/tools", "/items", "/damage-sim", "/overlay", "/feedback"] },

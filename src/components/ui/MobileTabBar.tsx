@@ -9,10 +9,10 @@ import { useSessionHint } from "@/lib/auth/useSessionHint";
 
 const TABS = [
   { href: "/", key: "home", match: [] as string[] },
-  { href: "/champions", key: "champions", match: ["/champions", "/tier-list"] },
+  { href: "/champions", key: "champions", match: ["/champions"] },
   { href: "/plan", key: "plan", match: ["/plan", "/pick", "/plans", PLAN_TAB] },
   // Short label: the full section name overflows a fifth of a phone screen in some languages.
-  { href: "/augments", key: "augments", label: "augmentsTab", match: ["/augments"] },
+  { href: "/augments", key: "augments", label: "augmentsTab", match: ["/augments", "/tier-list"] },
 ] as const;
 
 // Routes that don't fit the five-slot tab bar; reachable via the More sheet.

@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AugmentTierRows } from "@/components/tiers/AugmentTierRows";
 import { Link } from "@/i18n/navigation";
+import { loadAugmentStats } from "@/lib/augments/broadcast-stats";
+import { readAugmentsFile } from "@/lib/data/read-public-file";
 import { loadIconIndex } from "@/lib/score/assets";
 import { RARITIES } from "@/lib/score/engine";
-import { loadScorePack } from "@/lib/score/pack";
-import { tierRows } from "@/lib/score/tier-rows";
+import { tierRows, type TierCatalogAugment } from "@/lib/score/tier-rows";
 import { pageMetadata } from "@/lib/seo/page-metadata";
 import { statisticsPatchTitle } from "@/lib/seo/patch-title";
 
@@ -16,22 +17,23 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return pageMetadata({ locale, path: route, title: await statisticsPatchTitle(locale, t("indexTitle")), description: t("indexLead") });
 }
 
-/** The augment tier lists' index: the top of each rarity, and a link to the full list. */
+/** The augment tier lists' index: the top of each rarity (the source's S+ to C tiers), and a link to the full list. */
 export default async function TierListIndex({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("tiers");
   const tp = await getTranslations("pick");
-  const pack = loadScorePack();
+  const stats = loadAugmentStats();
+  const { augments } = await readAugmentsFile<{ augments: TierCatalogAugment[] }>();
   const icons = loadIconIndex();
   return (
     <div className="mx-auto max-w-3xl px-4 py-6">
       <h1 className="text-2xl font-bold">{t("indexTitle")}</h1>
       <p className="mt-1 text-[var(--color-text-secondary)]">{t("indexLead")}</p>
-      {!pack && <p className="glass-card mt-4 p-4 text-[var(--color-text-secondary)]">{t("unavailable")}</p>}
-      {pack &&
+      {!stats && <p className="glass-card mt-4 p-4 text-[var(--color-text-secondary)]">{t("unavailable")}</p>}
+      {stats &&
         RARITIES.map((r) => {
-          const rows = tierRows(pack, r, locale, icons);
+          const rows = tierRows(stats, augments, r, locale, icons);
           const name = tp(`rarity_${r}`);
           return (
             <section key={r} className="glass-card mt-4 p-4" aria-labelledby={`tl-${r}`}>
@@ -43,9 +45,6 @@ export default async function TierListIndex({ params }: { params: Promise<{ loca
             </section>
           );
         })}
-      <p className="mt-3 text-sm">
-        <Link href="/method" className="inline-flex min-h-11 items-center underline">{t("howWeRank")}</Link>
-      </p>
     </div>
   );
 }
