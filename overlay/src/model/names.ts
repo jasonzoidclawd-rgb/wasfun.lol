@@ -34,6 +34,12 @@ export const nameLanguageOf = (code: string): NameLanguage | null => {
   return (NAME_LANGUAGES as readonly string[]).includes(suffix) ? (suffix as NameLanguage) : null;
 };
 
+/** The row's name in the language of site locale `code`, English when the data has none for it. */
+export function displayName(row: { name: string } & LocalizedNames, code: string): string {
+  const language = nameLanguageOf(code);
+  return (language && row[`name_${language}`]) || row.name;
+}
+
 /** Every name a row has, in every language, without repeats. */
 export function allNames(row: { name: string } & LocalizedNames): string[] {
   return [...new Set(NAME_FIELDS.map((field) => row[field]).filter((name): name is string => Boolean(name)))];

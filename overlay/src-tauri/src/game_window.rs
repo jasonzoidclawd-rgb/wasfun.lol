@@ -89,6 +89,23 @@ pub fn find() -> Option<GameWindow> {
     None
 }
 
+/// The League client's window right now (champion select is drawn there), or
+/// `None` when it is absent, hidden or minimised.
+#[cfg(target_os = "windows")]
+pub fn find_client() -> Option<GameWindow> {
+    win32::find_client_window()
+}
+
+#[cfg(target_os = "macos")]
+pub fn find_client() -> Option<GameWindow> {
+    macos::find_client_window()
+}
+
+#[cfg(not(any(target_os = "windows", target_os = "macos")))]
+pub fn find_client() -> Option<GameWindow> {
+    None
+}
+
 /// The game window right now. `None` where the window is not followed, so the
 /// frontend falls back to asking whether League is in front.
 #[tauri::command]
@@ -113,7 +130,7 @@ pub fn start_follow_loop(app: tauri::AppHandle) {
 pub fn start_follow_loop(_app: tauri::AppHandle) {}
 
 #[cfg(target_os = "windows")]
-fn place(window: &tauri::WebviewWindow, rect: &Rect) -> Result<(), String> {
+pub(crate) fn place(window: &tauri::WebviewWindow, rect: &Rect) -> Result<(), String> {
     window
         .hwnd()
         .map_err(|error| error.to_string())
@@ -121,7 +138,7 @@ fn place(window: &tauri::WebviewWindow, rect: &Rect) -> Result<(), String> {
 }
 
 #[cfg(target_os = "macos")]
-fn place(window: &tauri::WebviewWindow, rect: &Rect) -> Result<(), String> {
+pub(crate) fn place(window: &tauri::WebviewWindow, rect: &Rect) -> Result<(), String> {
     macos::place_overlay(window, rect)
 }
 

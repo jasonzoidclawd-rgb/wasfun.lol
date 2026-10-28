@@ -1,0 +1,161 @@
+/*
+ * The champion select panel: a column on the right of the League client's
+ * window, which the app sizes the transparent window to. Everything is in em
+ * from one font size that follows the window, so it keeps its shape when the
+ * client is resized.
+ */
+.cs-stage {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  pointer-events: none;
+  font-size: min(1.15vw, 2.05vh);
+}
+
+.cs-column {
+  position: absolute;
+  right: 1.4%;
+  top: 11%;
+  width: 25%;
+  min-width: 15em;
+  max-height: 86%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55em;
+  overflow: hidden;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #e5e7eb;
+}
+
+.cs-card {
+  padding: 0.55em 0.75em 0.6em;
+  border-radius: 0.6em;
+  border: 1px solid rgba(200, 170, 110, 0.5);
+  background: rgba(10, 9, 16, 0.88);
+  box-shadow: 0 0.4em 1.1em rgba(0, 0, 0, 0.5);
+}
+
+.cs-card h3,
+.cs-build h4 {
+  margin-bottom: 0.35em;
+  font-size: 0.78em;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #c8aa6e;
+}
+
+.cs-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  min-height: 1.9em;
+  white-space: nowrap;
+}
+
+.cs-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 600;
+  font-size: 0.95em;
+}
+
+.cs-wr,
+.cs-team-wr {
+  font-family: "Oswald", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-weight: 500;
+  font-size: 1.05em;
+}
+.cs-team-wr {
+  font-size: 1.5em;
+}
+
+.cs-pr {
+  font-size: 0.78em;
+  font-weight: 600;
+  color: #9ca3af;
+}
+
+.cs-gap {
+  font-size: 0.85em;
+}
+
+.cs-tier {
+  flex: none;
+  width: 1.9em;
+  height: 1.5em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.35em;
+  border: 2px solid var(--t, #4b5563);
+  background: rgba(255, 255, 255, 0.04);
+  font-family: "Oswald", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 0.95em;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--t-ink, #9ca3af);
+}
+.cs-tier.g-splus {
+  --t: #ff4655;
+  --t-ink: #ff6b77;
+}
+.cs-tier.g-s {
+  --t: #ff8c00;
+  --t-ink: #ffa733;
+}
+.cs-tier.g-a {
+  --t: #3b82f6;
+  --t-ink: #6ea4ff;
+}
+.cs-tier.g-b {
+  --t: #22c55e;
+  --t-ink: #4ade80;
+}
+.cs-tier.g-c {
+  --t: #6b7280;
+  --t-ink: #9ca3af;
+}
+
+.cs-note {
+  margin-top: 0.15em;
+  font-size: 0.72em;
+  color: #9ca3af;
+}
+
+/* Label and text in two columns, so every row lines up whatever the language's labels are. */
+.cs-build {
+  margin-top: 0.5em;
+  padding-top: 0.5em;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  column-gap: 0.7em;
+  row-gap: 0.3em;
+  font-size: 0.82em;
+  line-height: 1.4;
+}
+.cs-build h4 {
+  grid-column: 1 / -1;
+  font-size: 0.95em;
+}
+.cs-label {
+  font-weight: 700;
+  color: #9ca3af;
+}
+.cs-text {
+  color: #d1d5db;
+  white-space: normal;
+}
+
+.cs-warn {
+  padding: 0.35em 0.7em;
+  border-radius: 999px;
+  border: 1px solid rgba(251, 191, 36, 0.55);
+  background: rgba(10, 9, 16, 0.92);
+  font-size: 0.78em;
+  font-weight: 600;
+  color: #fcd34d;
+}

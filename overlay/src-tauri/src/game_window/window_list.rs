@@ -9,6 +9,10 @@ use crate::calibration::Rect;
 /// permission, which card reading needs anyway.
 const GAME_TITLE_PREFIX: &str = "League of Legends (TM)";
 
+/// The League client's window, where champion select is drawn; its title is
+/// exactly this, which no other League window has.
+const CLIENT_TITLE: &str = "League of Legends";
+
 /// Windows this small (tooltips, invisible helper windows) never count as the
 /// window in front of the game.
 const MIN_BLOCKING_SIDE: u32 = 64;
@@ -43,19 +47,46 @@ fn can_cover_game(window: &ListedWindow, own_pid: i32) -> bool {
         && window.rect.height >= MIN_BLOCKING_SIDE
 }
 
+/// Whether no other app's ordinary window lies above `windows[index]`: it is
+/// in front. `windows` is ordered front to back; system layers (menu bar,
+/// Dock, notifications) and our overlay are ignored.
+fn in_front(windows: &[ListedWindow], index: usize, own_pid: i32) -> bool {
+    let pid = windows[index].owner_pid;
+    !windows[..index]
+        .iter()
+        .any(|window| window.owner_pid != pid && can_cover_game(window, own_pid))
+}
+
 /// The game window and whether it is in front. `windows` is ordered front to
-/// back. The game is in front when no other app's ordinary window lies above
-/// it; system layers (menu bar, Dock, notifications) and our overlay are ignored.
+/// back.
 pub fn pick_game_window(windows: &[ListedWindow], own_pid: i32) -> Option<GameWindow> {
     let game = windows.iter().position(is_game)?;
-    let game_pid = windows[game].owner_pid;
-    let foreground = !windows[..game]
-        .iter()
-        .any(|window| window.owner_pid != game_pid && can_cover_game(window, own_pid));
-
     Some(GameWindow {
         rect: windows[game].rect.clone(),
-        foreground,
+        foreground: in_front(windows, game, own_pid),
+    })
+}
+
+fn is_client(window: &ListedWindow) -> bool {
+    window.title == CLIENT_TITLE
+        && window.layer == 0
+        && window.alpha > 0.0
+        && window.rect.width >= MIN_BLOCKING_SIDE
+        && window.rect.height >= MIN_BLOCKING_SIDE
+}
+
+/// The League client's window and whether it is in front. The client has
+/// helper windows of the same title; the biggest one is the client.
+pub fn pick_client_window(windows: &[ListedWindow], own_pid: i32) -> Option<GameWindow> {
+    let client = windows
+        .iter()
+        .enumerate()
+        .filter(|(_, window)| is_client(window))
+        .max_by_key(|(_, window)| u64::from(window.rect.width) * u64::from(window.rect.height))?
+        .0;
+    Some(GameWindow {
+        rect: windows[client].rect.clone(),
+        foreground: in_front(windows, client, own_pid),
     })
 }
 
@@ -114,6 +145,41 @@ mod tests {
         let found = pick_game_window(&[fullscreen.clone()], OWN).unwrap();
         assert_eq!(found.rect, fullscreen.rect);
         assert!(found.foreground);
+    }
+
+    #[test]
+    fn finds_the_client_by_its_exact_title_and_never_takes_it_for_the_game() {
+        let client = listed(LEAGUE + 1, "League of Legends", 0, 1280, 720);
+        let windows = [
+            listed(OWN, "wasfun.lol", 2_147_483_639, 1280, 720),
+            client.clone(),
+            listed(LEAGUE + 1, "League of Legends", 0, 300, 200),
+            game(),
+        ];
+        let found = pick_client_window(&windows, OWN).unwrap();
+        assert_eq!(found.rect, client.rect, "the biggest window of that title");
+        assert!(found.foreground);
+        assert_eq!(pick_game_window(&windows, OWN).unwrap().rect, game().rect);
+    }
+
+    #[test]
+    fn the_client_is_behind_when_another_app_window_is_above_it() {
+        let windows = [
+            listed(30, "Safari", 0, 1200, 800),
+            listed(LEAGUE + 1, "League of Legends", 0, 1280, 720),
+        ];
+        assert!(!pick_client_window(&windows, OWN).unwrap().foreground);
+    }
+
+    #[test]
+    fn no_client_when_only_the_game_or_untitled_windows_are_listed() {
+        let windows = [
+            game(),
+            listed(LEAGUE + 1, "", 0, 1280, 720),
+            listed(LEAGUE + 1, "League of Legends", 24, 1280, 720),
+            listed(LEAGUE + 1, "Riot Client", 0, 1280, 720),
+        ];
+        assert_eq!(pick_client_window(&windows, OWN), None);
     }
 
     #[test]

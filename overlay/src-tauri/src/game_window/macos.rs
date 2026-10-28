@@ -6,7 +6,7 @@
 //! window of our own, raised above League (Fullscreen included) without ever
 //! taking focus or the mouse.
 
-use super::window_list::{pick_game_window, ListedWindow};
+use super::window_list::{pick_client_window, pick_game_window, ListedWindow};
 use super::GameWindow;
 use crate::calibration::Rect;
 use objc2::rc::Retained;
@@ -97,6 +97,11 @@ fn on_screen_windows() -> Vec<ListedWindow> {
 /// The in-game window right now, in screen points (top-left origin).
 pub fn find_game_window() -> Option<GameWindow> {
     pick_game_window(&on_screen_windows(), std::process::id() as i32)
+}
+
+/// The League client's window (champion select), in screen points (top-left origin).
+pub fn find_client_window() -> Option<GameWindow> {
+    pick_client_window(&on_screen_windows(), std::process::id() as i32)
 }
 
 /// Whether screen capture is allowed. Without it the window titles and the

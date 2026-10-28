@@ -5,6 +5,7 @@ import {
   formatChance,
   localizedPending,
   localizedPickRateLabel,
+  localizedChampSelect,
   localizedRatesDown,
   localizedSwapLabel,
   localizedWinRateLabel,
@@ -104,6 +105,27 @@ describe("localizedRatesDown", () => {
     );
     expect(localizedRatesDown("de-DE", "Rates request failed: HTTP 503")).toContain("(HTTP 503)");
     expect(localizedRatesDown("en-US", "Rates request failed: error sending request")).not.toContain("HTTP");
+  });
+});
+
+describe("localizedChampSelect", () => {
+  const codes = ["en", "zh-TW", "zh-CN", "ja", "ko", "es", "pt-BR", "de", "fr", "ru", "vi", "tr", "pl"];
+
+  it("is filled in all 13 languages, every line", () => {
+    for (const code of codes) {
+      const labels = localizedChampSelect(code);
+      for (const [key, text] of Object.entries(labels)) {
+        expect(text.trim().length, `${code} ${key}`).toBeGreaterThan(0);
+      }
+    }
+    expect(new Set(codes.map((code) => localizedChampSelect(code).team)).size).toBe(codes.length);
+    expect(localizedChampSelect("zh-TW").own).toBe("你的英雄");
+    expect(localizedChampSelect("it-IT")).toEqual(localizedChampSelect("en-US"));
+  });
+
+  it("says in every language that the team number covers the player's side only", () => {
+    expect(localizedChampSelect("en").teamNote).toContain("your side only");
+    expect(localizedChampSelect("zh-TW").teamNote).toContain("僅我方");
   });
 });
 

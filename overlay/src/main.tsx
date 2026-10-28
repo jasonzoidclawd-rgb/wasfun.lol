@@ -2,8 +2,9 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 
-// One bundle serves both windows: the transparent overlay over the game and
-// the setup guide. Each loads only its own code and styles.
+// One bundle serves every window: the transparent overlay over the game, the
+// champion select panel over the League client and the setup guide. Each
+// loads only its own code and styles.
 function windowLabel(): string {
   try {
     return getCurrentWindow().label;
@@ -12,7 +13,11 @@ function windowLabel(): string {
   }
 }
 
-const root = windowLabel() === "setup" ? import("./setup/SetupGuide") : import("./overlay/Overlay");
+const VIEWS: Record<string, () => Promise<{ default: React.ComponentType }>> = {
+  setup: () => import("./setup/SetupGuide"),
+  champselect: () => import("./champselect/ChampSelectPanel"),
+};
+const root = (VIEWS[windowLabel()] ?? (() => import("./overlay/Overlay")))();
 
 root.then(({ default: View }) => {
   ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(

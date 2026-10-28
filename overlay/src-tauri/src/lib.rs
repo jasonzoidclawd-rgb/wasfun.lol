@@ -4,6 +4,8 @@ use serde::{Deserialize, Serialize};
 #[cfg(feature = "aramhex-test")]
 mod aramhex;
 pub mod calibration;
+mod champ_select;
+mod champ_select_window;
 mod collector;
 pub mod detection;
 mod display_mode;
@@ -439,6 +441,39 @@ fn set_ocr_words(names: Vec<String>) {
 /// sends nothing, and the host's bot screen treats that as a script.
 pub const USER_AGENT: &str = concat!("wasfun-overlay/", env!("CARGO_PKG_VERSION"));
 
+/// GET `path` on wasfun.lol's overlay API and pass the body through for the
+/// frontend to check. `what` names the request in the error it returns.
+async fn get_overlay_json(
+    path: &str,
+    query: &[(&str, &str)],
+    what: &str,
+) -> Result<serde_json::Value, String> {
+    let base = member::resolve_api_base(std::env::var("MAYHEM_API_BASE").ok().as_deref())?;
+    let mut url = base
+        .join(path)
+        .map_err(|e| format!("Bad {} URL: {}", what, e))?;
+    if !query.is_empty() {
+        url.query_pairs_mut().extend_pairs(query);
+    }
+    let response = reqwest::Client::builder()
+        .user_agent(USER_AGENT)
+        .timeout(std::time::Duration::from_secs(8))
+        .build()
+        .map_err(|e| format!("HTTP client failed: {}", e))?
+        .get(url)
+        .send()
+        .await
+        .map_err(|e| format!("{} request failed: {}", what, e))?;
+    let status = response.status();
+    if !status.is_success() {
+        return Err(format!("{} request failed: HTTP {}", what, status.as_u16()));
+    }
+    response
+        .json()
+        .await
+        .map_err(|e| format!("{} response unreadable: {}", what, e))
+}
+
 /// The champion's augment win and pick rates from wasfun.lol, fetched once a
 /// game so the installer carries no statistics. The body is passed through for
 /// the frontend to check; any failure leaves the badges with their tier only.
@@ -457,28 +492,12 @@ async fn fetch_champion_rates(
     {
         return Err(format!("Bad champion: {}", champion));
     }
-    let base = member::resolve_api_base(std::env::var("MAYHEM_API_BASE").ok().as_deref())?;
-    let mut url = base
-        .join("/api/overlay/champion-rates")
-        .map_err(|e| format!("Bad rates URL: {}", e))?;
-    url.query_pairs_mut().append_pair("champion", &champion);
-    let response = reqwest::Client::builder()
-        .user_agent(USER_AGENT)
-        .timeout(std::time::Duration::from_secs(8))
-        .build()
-        .map_err(|e| format!("HTTP client failed: {}", e))?
-        .get(url)
-        .send()
-        .await
-        .map_err(|e| format!("Rates request failed: {}", e))?;
-    let status = response.status();
-    if !status.is_success() {
-        return Err(format!("Rates request failed: HTTP {}", status.as_u16()));
-    }
-    let body: serde_json::Value = response
-        .json()
-        .await
-        .map_err(|e| format!("Rates response unreadable: {}", e))?;
+    let body = get_overlay_json(
+        "/api/overlay/champion-rates",
+        &[("champion", &champion)],
+        "Rates",
+    )
+    .await?;
     #[cfg(feature = "aramhex-test")]
     let body = {
         use tauri::Manager;
@@ -490,6 +509,13 @@ async fn fetch_champion_rates(
     #[cfg(not(feature = "aramhex-test"))]
     let _ = &app;
     Ok(body)
+}
+
+/// Every champion's tier, win rate and pick rate, for the champion select
+/// panel (see `champ_select.rs`); passed through for the frontend to check.
+#[tauri::command]
+async fn fetch_champion_strength() -> Result<serde_json::Value, String> {
+    get_overlay_json("/api/overlay/champion-strength", &[], "Champion strength").await
 }
 
 // ─── API Probe (check if augment data available via Live Client) ────────────
@@ -597,6 +623,8 @@ pub fn run() {
             scan_pick_screen,
             set_ocr_words,
             fetch_champion_rates,
+            fetch_champion_strength,
+            item_sets_lcu::get_champ_select_view,
             probe_augment_api,
             is_league_foreground,
             get_capture_access,
@@ -639,6 +667,7 @@ pub fn run() {
             // Have the card reader ready before the first pick of the first game.
             std::thread::spawn(ocr::warm_up);
             game_window::start_follow_loop(app.handle().clone());
+            champ_select_window::start_follow_loop(app.handle().clone());
 
             // macOS: no Dock icon or app menu, and ask once for the Screen
             // Recording permission card reading needs.
