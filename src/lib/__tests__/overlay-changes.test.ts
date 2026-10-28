@@ -5,7 +5,6 @@ import path from "node:path";
 import { gzipSync } from "node:zlib";
 import { afterEach, describe, expect, test } from "vitest";
 import {
-  CHANGE_MIN_POINTS,
   PAIR_GAMES_SHARE_FLOOR,
   championChanges,
   computeOverlayChanges,
@@ -33,14 +32,14 @@ const before = (rows: Row[], over: Partial<ChangeFeed> = {}, championGames?: num
   feed("2026-10-25", rows, over, championGames);
 
 describe("computeOverlayChanges", () => {
-  test("is the win-rate gap in points, one decimal, signed", () => {
+  test("is the win-rate gap in points, one decimal, and the pick-rate gap, two decimals, signed", () => {
     const result = computeOverlayChanges(
       now([
-        { augmentId: "A", winRate: 53.04, appearanceRate: 5 },
-        { augmentId: "B", winRate: 49.1, appearanceRate: 5 },
+        { augmentId: "A", winRate: 53.04, appearanceRate: 5.37 },
+        { augmentId: "B", winRate: 49.1, appearanceRate: 4.9 },
       ]),
       before([
-        { augmentId: "A", winRate: 51.8, appearanceRate: 5 },
+        { augmentId: "A", winRate: 51.8, appearanceRate: 5.1 },
         { augmentId: "B", winRate: 50.37, appearanceRate: 5 },
       ]),
       START,
@@ -49,24 +48,35 @@ describe("computeOverlayChanges", () => {
       patch: "26.21",
       dataDate: "2026-10-27",
       since: "2026-10-25",
-      changes: { garen: { A: 1.2, B: -1.3 } },
+      changes: { garen: { A: { wr: 1.2, pr: 0.27 }, B: { wr: -1.3, pr: -0.1 } } },
     });
   });
 
-  test("hides moves under half a point, and keeps exactly half", () => {
-    expect(CHANGE_MIN_POINTS).toBe(0.5);
+  test("sends every measured move, whatever its size, and never a negative zero", () => {
     const result = computeOverlayChanges(
       now([
-        { augmentId: "Small", winRate: 50.49, appearanceRate: 5 },
-        { augmentId: "Half", winRate: 50.5, appearanceRate: 5 },
+        { augmentId: "Small", winRate: 50.49, appearanceRate: 5.001 },
+        { augmentId: "Flat", winRate: 49.96, appearanceRate: 4.999 },
       ]),
       before([
         { augmentId: "Small", winRate: 50, appearanceRate: 5 },
-        { augmentId: "Half", winRate: 50, appearanceRate: 5 },
+        { augmentId: "Flat", winRate: 50, appearanceRate: 5 },
       ]),
       START,
     );
-    expect(result?.changes.garen).toEqual({ Half: 0.5 });
+    const { Small, Flat } = result!.changes.garen;
+    expect(Small).toEqual({ wr: 0.5, pr: 0 });
+    expect(Object.is(Flat.wr, 0)).toBe(true);
+    expect(Object.is(Flat.pr, 0)).toBe(true);
+  });
+
+  test("leaves the pick-rate move out when the row has no pick rate now", () => {
+    const result = computeOverlayChanges(
+      now([{ augmentId: "A", winRate: 53, appearanceRate: null as unknown as number }]),
+      before([{ augmentId: "A", winRate: 50, appearanceRate: 5 }]),
+      START,
+    );
+    expect(result?.changes.garen).toEqual({ A: { wr: 3 } });
   });
 
   test("needs the games floor now and, bounded from the pick rate, at the earlier release", () => {
@@ -91,7 +101,7 @@ describe("computeOverlayChanges", () => {
       ),
       START,
     );
-    expect(result?.changes.garen).toEqual({ Ok: 3 });
+    expect(result?.changes.garen).toEqual({ Ok: { wr: 3, pr: 0 } });
   });
 
   test("skips pairs the earlier release did not have or could not measure", () => {
@@ -111,7 +121,7 @@ describe("computeOverlayChanges", () => {
     const older = [{ augmentId: "A", winRate: 50, appearanceRate: 5 }];
     expect(computeOverlayChanges(now(rows), before(older, { provenance: { provider: "aramgg" } }), START)).toBeNull();
     expect(computeOverlayChanges(now(rows), before(older, { patch: "26.20" }), START)).toBeNull();
-    expect(computeOverlayChanges(now(rows), before(older, { patch: "26.21.1" }), START)?.changes.garen).toEqual({ A: 3 });
+    expect(computeOverlayChanges(now(rows), before(older, { patch: "26.21.1" }), START)?.changes.garen).toEqual({ A: { wr: 3, pr: 0 } });
   });
 
   test("never reaches across the patch's release, and needs its start date", () => {
@@ -134,13 +144,13 @@ describe("championChanges", () => {
     patch: "26.21",
     dataDate: "2026-10-27",
     since: "2026-10-25",
-    changes: { garen: { A: 1.2 } },
+    changes: { garen: { A: { wr: 1.2, pr: -0.1 } } },
   };
 
   test("gives one champion's slice with the release it is measured against", () => {
     expect(championChanges(file, { patch: "26.21", dataDate: "2026-10-27" }, "garen")).toEqual({
       since: "2026-10-25",
-      byAugmentId: { A: 1.2 },
+      byAugmentId: { A: { wr: 1.2, pr: -0.1 } },
     });
     expect(championChanges(file, { patch: "26.21", dataDate: "2026-10-27" }, "teemo")).toBeNull();
   });
@@ -189,7 +199,7 @@ describe("scripts/build-overlay-changes.ts", () => {
     }
     expect(run(root)).toContain("1 changes across 1 champions since 2026-10-25");
     const written = JSON.parse(readFileSync(path.join(internal, "champion-augment-changes.json"), "utf-8"));
-    expect(written.changes).toEqual({ garen: { A: 2 } });
+    expect(written.changes).toEqual({ garen: { A: { wr: 2, pr: 0 } } });
   });
 
   test("writes nothing, removes a stale file and still exits cleanly without snapshots or data", () => {
