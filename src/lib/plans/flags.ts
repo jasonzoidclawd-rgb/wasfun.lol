@@ -9,9 +9,6 @@ const on = (value: string | undefined): boolean => value === "on";
 /** The Plans page (/plans) and the one quiet plan line on Home. */
 export const plansEnabled = (): boolean => on(process.env.NEXT_PUBLIC_WASFUN_PLANS);
 
-/** The v3 ad placements outside the Pick screen (the ads themselves also need NEXT_PUBLIC_ADS_ENABLED and consent). */
-export const v3AdsEnabled = (): boolean => on(process.env.NEXT_PUBLIC_WASFUN_V3_ADS);
-
 /** The overlay download link on /overlay. */
 export const overlayDownloadEnabled = (): boolean => on(process.env.NEXT_PUBLIC_WASFUN_OVERLAY_DOWNLOAD);
 

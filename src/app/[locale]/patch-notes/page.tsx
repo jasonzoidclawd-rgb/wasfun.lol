@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { AdSlot } from "@/components/ads/AdSlot";
+import { V3AdSlot } from "@/components/ads/V3AdSlot";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { HeadlinerStrip } from "@/components/patch-notes/HeadlinerStrip";
 import { MayhemAugments } from "@/components/patch-notes/MayhemAugments";
@@ -183,7 +183,6 @@ export default async function PatchNotesPage({
           ) : null}
         </div>
       </header>
-      <AdSlot slot="public-patch-notes" />
       {data ? (
         <PatchNotesView
           data={data}
@@ -207,6 +206,8 @@ export default async function PatchNotesPage({
                 patch={current?.version ?? data.patch}
                 sourceUrl={sourceUrl}
               />
+              {/* Layout B: the one in-flow break follows the Mayhem answer. */}
+              <V3AdSlot slot="v3-patch-notes" />
             </>
           }
           preview={<PbePreview data={pbePreview} locale={locale} entities={entities} />}

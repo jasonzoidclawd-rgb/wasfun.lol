@@ -25,13 +25,13 @@ vi.mock("@/lib/entitlements/server", () => ({ requireActiveEntitlement: vi.fn() 
 import { AdSlot } from "@/components/ads/AdSlot";
 import { requireActiveEntitlement } from "@/lib/entitlements/server";
 import { planCatalog, parsePrice } from "@/lib/plans/config";
-import { memberPickEnabled, overlayDownloadEnabled, plansEnabled, v3AdsEnabled } from "@/lib/plans/flags";
+import { memberPickEnabled, overlayDownloadEnabled, plansEnabled } from "@/lib/plans/flags";
 import { planFromEntitlement } from "@/lib/plans/plan";
 import { GET as planApi } from "@/app/api/me/plan/route";
 import PlansPage from "@/app/[locale]/plans/page";
 import OverlayPage from "@/app/[locale]/overlay/page";
 
-const FLAGS = ["NEXT_PUBLIC_WASFUN_PLANS", "NEXT_PUBLIC_WASFUN_V3_ADS", "NEXT_PUBLIC_WASFUN_OVERLAY_DOWNLOAD", "NEXT_PUBLIC_WASFUN_MEMBER_PICK"];
+const FLAGS = ["NEXT_PUBLIC_WASFUN_PLANS", "NEXT_PUBLIC_WASFUN_OVERLAY_DOWNLOAD", "NEXT_PUBLIC_WASFUN_MEMBER_PICK"];
 const params = Promise.resolve({ locale: "en" });
 
 afterEach(() => {
@@ -50,11 +50,11 @@ function files(dir: string): string[] {
 describe("flags: off unless exactly \"on\"", () => {
   test("every money flag is off when unset, and only \"on\" turns it on", () => {
     for (const f of FLAGS) vi.stubEnv(f, undefined as unknown as string);
-    expect([plansEnabled(), v3AdsEnabled(), overlayDownloadEnabled(), memberPickEnabled()]).toEqual([false, false, false, false]);
+    expect([plansEnabled(), overlayDownloadEnabled(), memberPickEnabled()]).toEqual([false, false, false]);
     for (const f of FLAGS) vi.stubEnv(f, "true");
-    expect([plansEnabled(), v3AdsEnabled(), overlayDownloadEnabled(), memberPickEnabled()]).toEqual([false, false, false, false]);
+    expect([plansEnabled(), overlayDownloadEnabled(), memberPickEnabled()]).toEqual([false, false, false]);
     for (const f of FLAGS) vi.stubEnv(f, "on");
-    expect([plansEnabled(), v3AdsEnabled(), overlayDownloadEnabled(), memberPickEnabled()]).toEqual([true, true, true, true]);
+    expect([plansEnabled(), overlayDownloadEnabled(), memberPickEnabled()]).toEqual([true, true, true]);
   });
 });
 
@@ -77,41 +77,80 @@ describe("prices are configuration", () => {
 });
 
 describe("ads", () => {
-  // AdSlot reads the ads build flag and client id at import, so each build
-  // shape gets a fresh module.
-  async function slots(adsOn: boolean) {
+  // AdSlot reads the ads build flag, client id and unit id at import, so each
+  // build shape gets a fresh module.
+  async function slots(env: Record<string, string>) {
     vi.resetModules();
-    if (adsOn) {
-      vi.stubEnv("NEXT_PUBLIC_ADS_ENABLED", "true");
-      vi.stubEnv("NEXT_PUBLIC_ADSENSE_CLIENT", "ca-pub-1234567890123456");
-    }
+    for (const [k, v] of Object.entries(env)) vi.stubEnv(k, v);
     return {
       Slot: (await import("@/components/ads/AdSlot")).AdSlot,
       V3Slot: (await import("@/components/ads/V3AdSlot")).V3AdSlot,
+      Frame: (await import("@/components/ads/AdRailFrame")).AdRailFrame,
     };
   }
+  const LIVE = {
+    NEXT_PUBLIC_ADS_ENABLED: "true",
+    NEXT_PUBLIC_ADSENSE_CLIENT: "ca-pub-1234567890123456",
+    NEXT_PUBLIC_ADSENSE_SLOT: "1234567890",
+  };
 
   test("members see no ad slot at all; free visitors keep the reserved space", async () => {
-    const { Slot } = await slots(true);
+    const { Slot } = await slots(LIVE);
     plan.current = "member";
-    expect(renderToStaticMarkup(createElement(Slot, { slot: "x" }))).toBe("");
+    expect(renderToStaticMarkup(createElement(Slot, { placement: "x" }))).toBe("");
     plan.current = "vip";
-    expect(renderToStaticMarkup(createElement(Slot, { slot: "x" }))).toBe("");
+    expect(renderToStaticMarkup(createElement(Slot, { placement: "x" }))).toBe("");
     plan.current = "free";
-    expect(renderToStaticMarkup(createElement(Slot, { slot: "x" }))).toContain("min-height");
+    expect(renderToStaticMarkup(createElement(Slot, { placement: "x" }))).toContain("min-height");
   });
 
   test("a build with ads switched off leaves no empty box", () => {
-    expect(renderToStaticMarkup(createElement(AdSlot, { slot: "x" }))).toBe("");
+    expect(renderToStaticMarkup(createElement(AdSlot, { placement: "x" }))).toBe("");
   });
 
-  test("v3 placements render nothing while their flag is off, and never on the Pick screen", async () => {
-    const { V3Slot } = await slots(true);
-    expect(renderToStaticMarkup(createElement(V3Slot, { slot: "v3-home" }))).toBe("");
-    vi.stubEnv("NEXT_PUBLIC_WASFUN_V3_ADS", "on");
+  test("ads need all three: the switch, a publisher id and a numeric ad unit", async () => {
+    for (const missing of Object.keys(LIVE)) {
+      const { Slot } = await slots({ ...LIVE, [missing]: "" });
+      expect(renderToStaticMarkup(createElement(Slot, { placement: "x" })), missing).toBe("");
+    }
+    // a placement name is not an ad unit
+    const { Slot } = await slots({ ...LIVE, NEXT_PUBLIC_ADSENSE_SLOT: "v3-home" });
+    expect(renderToStaticMarkup(createElement(Slot, { placement: "x" }))).toBe("");
+  });
+
+  test("the unit carries the AdSense unit id, not the placement name", async () => {
+    const { Slot } = await slots(LIVE);
+    plan.current = "free";
+    const inline = renderToStaticMarkup(createElement(Slot, { placement: "v3-home" }));
+    expect(inline).toContain('data-ad-slot="1234567890"');
+    expect(inline).not.toContain("v3-home");
+    const rail = renderToStaticMarkup(createElement(Slot, { placement: "rail", variant: "rail" }));
+    expect(rail).toContain("width:300px;height:600px");
+    expect(rail).not.toContain("data-ad-format");
+  });
+
+  test("in-flow placements render with the switch on, and never on the Pick screen", async () => {
+    const { V3Slot } = await slots(LIVE);
     expect(renderToStaticMarkup(createElement(V3Slot, { slot: "v3-home" }))).toContain("min-height");
     route.pathname = "/pick/yasuo";
     expect(renderToStaticMarkup(createElement(V3Slot, { slot: "v3-home" }))).toBe("");
+  });
+
+  test("the side rail: public pages for free visitors only, nothing while ads are off", async () => {
+    const page = createElement("p", null, "page");
+    let { Frame } = await slots({});
+    expect(renderToStaticMarkup(createElement(Frame, null, page))).not.toMatch(/1760px|width:300px/);
+    ({ Frame } = await slots(LIVE));
+    plan.current = "free";
+    route.pathname = "/augments";
+    expect(renderToStaticMarkup(createElement(Frame, null, page))).toContain("width:300px");
+    for (const p of ["/pick/yasuo", "/plan", "/advisor", "/account", "/membership", "/overlay", "/admin", "/feedback"]) {
+      route.pathname = p;
+      expect(renderToStaticMarkup(createElement(Frame, null, page)), p).not.toMatch(/1760px|width:300px/);
+    }
+    route.pathname = "/champions/yasuo";
+    plan.current = "member";
+    expect(renderToStaticMarkup(createElement(Frame, null, page))).not.toMatch(/1760px|width:300px/);
   });
 
   test("nothing on the Pick route or in the Pick components imports an ad or a plan prompt", () => {

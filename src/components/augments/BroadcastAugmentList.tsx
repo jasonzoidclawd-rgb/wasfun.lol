@@ -42,6 +42,8 @@ export type AugmentListRow = {
 
 const TABS = ["all", "prismatic", "gold", "silver", "retired"] as const;
 const SORTS = ["wr", "pr", "name"] as const;
+/** The in-flow ad break follows this many rows (layout B). */
+const AD_AFTER_ROWS = 24;
 const RARITIES = new Set(["prismatic", "gold", "silver"]);
 const KIT = new Set(["attack", "ability", "cc", "crit", "dot", "haste", "heal_shield", "movement", "on_hit", "tank", "mana"]);
 
@@ -180,8 +182,6 @@ export function BroadcastAugmentList({
         </div>
       </div>
 
-      <div className="mx-auto max-w-[970px] pb-1 pt-7">{ad}</div>
-
       <section className="pb-[72px] pt-4">
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 pb-3.5 pt-2">
           <span className="font-display text-[13px] font-semibold uppercase leading-[1.3] tracking-[.1em] text-[var(--color-text-muted)]">
@@ -212,96 +212,102 @@ export function BroadcastAugmentList({
 
         {list.length === 0 && <p className="py-10 text-base text-[var(--color-text-muted)]">{t("noMatch")}</p>}
 
-        {list.map((r) => {
-          const isOpen = open === r.slug;
-          const change = currentChange(r);
-          const retired = r.status !== "live";
-          const meta = retired
-            ? r.status === "disabled" // availability.status, derived per patch
-              ? t("metaDisabled")
-              : t("metaRetired")
-            : statsOn && r.wr == null
-              ? t("metaNoStats")
-              : statsOn && r.thin
-                ? t("metaThin")
-                : [r.type ? t(`type_${r.type}`) : null, [kitText(r.kit), r.onlyFor ? t("onlyChampions", { count: r.onlyFor }) : ""].filter(Boolean).join(" · ") || t("anyChampion")].filter(Boolean).join(" · ");
-          return (
-            <div key={r.slug} className="aug-row border-b border-[var(--color-border-row)]">
-              <button
-                type="button"
-                aria-expanded={isOpen}
-                onClick={() => setOpen(isOpen ? null : r.slug)}
-                className={`grid min-h-[60px] w-full items-center py-2 text-left hover:bg-[var(--color-bg-card)] ${grid} ${isOpen ? "bg-[var(--color-bg-card)]" : ""} ${statsOn && r.thin ? "opacity-50" : ""}`}
-              >
-                <span className="md:hidden">
-                  <AugmentIcon src={r.icon} name={r.name} rarity={r.rarity} label={rarityLabel(r.rarity)} retired={retired} size={30}
-                    note={change ? tb("changedNote", { kind: tb(`kind.${change.kind}`), patch: change.patch }) : null} />
-                </span>
-                <span className="hidden md:block">
-                  <AugmentIcon src={r.icon} name={r.name} rarity={r.rarity} label={rarityLabel(r.rarity)} retired={retired} size={40}
-                    note={change ? tb("changedNote", { kind: tb(`kind.${change.kind}`), patch: change.patch }) : null} />
-                </span>
-                <span className="min-w-0">
-                  <span className="flex flex-wrap items-center gap-2">
-                    {statsOn && !retired && r.letter && (
-                      <LetterChip
-                        letter={r.letter}
-                        thin={r.outlined}
-                        size="sm"
-                        label={tp(r.outlined ? "gradeLabelThin" : "gradeLabel", { letter: r.letter })}
-                      />
-                    )}
-                    <span className="bc-name">{r.name}</span>
-                    {change && !retired && (
-                      <ChangeBadge kind={change.kind}>
-                        {change.patch} {tb(`kind.${change.kind}`)}
-                      </ChangeBadge>
-                    )}
-                  </span>
-                  <span className={`mt-[3px] block text-[12.5px] font-medium leading-[1.25] ${statsOn && !retired && r.wr == null ? "text-[var(--color-text-secondary)]" : "text-[var(--color-text-muted)]"}`}>
-                    {meta}
-                  </span>
-                </span>
-                {statsOn && (
-                  <>
-                    <StatCell value={r.wr} day={r.wrDay} title={deltaTitle} />
-                    <StatCell value={r.pr} day={r.prDay} big={false} title={deltaTitle} />
-                  </>
-                )}
-              </button>
-
-              {isOpen && (
-                <div className="flex flex-wrap gap-x-10 gap-y-4 pb-5 pt-1.5 md:pl-14">
-                  <div className="flex min-w-0 flex-[1_1_360px] flex-col gap-4">
-                    {r.desc && (
-                      <p className="text-[15.5px] leading-[1.55] text-[#dcd8e4]">
-                        <GameText text={r.desc} />
-                      </p>
-                    )}
-                    {r.changes.map((c) => (
-                      <ChangeCard key={`${c.patch}-${c.kind}`} c={c} locale={locale} />
-                    ))}
-                    <Link href={`/augments/${r.slug}`} className="bc-link text-[13px]">
-                      {t("details")}
-                    </Link>
-                  </div>
-                  <div className="min-w-0 flex-[1_1_320px]">
-                    {!retired && statsOn && r.augmentId ? (
-                      <SynergyPanel augmentId={r.augmentId} name={r.name} wr={r.wr} />
-                    ) : (
-                      <p className="text-[14.5px] leading-normal text-[var(--color-text-secondary)]">
-                        {retired ? t("synRetired") : t("synNoStats")}
-                      </p>
-                    )}
-                  </div>
-                </div>
-              )}
-            </div>
-          );
-        })}
+        {list.slice(0, AD_AFTER_ROWS).map((r) => row(r))}
+        {/* Layout B: the break follows the first rows, never above the list, and
+            sits outside the row arrays so re-sorting never reloads it. */}
+        {list.length > 0 && <div className="mx-auto max-w-[970px] py-4">{ad}</div>}
+        {list.slice(AD_AFTER_ROWS).map((r) => row(r))}
       </section>
     </>
   );
+
+  function row(r: (typeof list)[number]) {
+    const isOpen = open === r.slug;
+    const change = currentChange(r);
+    const retired = r.status !== "live";
+    const meta = retired
+      ? r.status === "disabled" // availability.status, derived per patch
+        ? t("metaDisabled")
+        : t("metaRetired")
+      : statsOn && r.wr == null
+        ? t("metaNoStats")
+        : statsOn && r.thin
+          ? t("metaThin")
+          : [r.type ? t(`type_${r.type}`) : null, [kitText(r.kit), r.onlyFor ? t("onlyChampions", { count: r.onlyFor }) : ""].filter(Boolean).join(" · ") || t("anyChampion")].filter(Boolean).join(" · ");
+    return (
+      <div key={r.slug} className="aug-row border-b border-[var(--color-border-row)]">
+        <button
+          type="button"
+          aria-expanded={isOpen}
+          onClick={() => setOpen(isOpen ? null : r.slug)}
+          className={`grid min-h-[60px] w-full items-center py-2 text-left hover:bg-[var(--color-bg-card)] ${grid} ${isOpen ? "bg-[var(--color-bg-card)]" : ""} ${statsOn && r.thin ? "opacity-50" : ""}`}
+        >
+          <span className="md:hidden">
+            <AugmentIcon src={r.icon} name={r.name} rarity={r.rarity} label={rarityLabel(r.rarity)} retired={retired} size={30}
+              note={change ? tb("changedNote", { kind: tb(`kind.${change.kind}`), patch: change.patch }) : null} />
+          </span>
+          <span className="hidden md:block">
+            <AugmentIcon src={r.icon} name={r.name} rarity={r.rarity} label={rarityLabel(r.rarity)} retired={retired} size={40}
+              note={change ? tb("changedNote", { kind: tb(`kind.${change.kind}`), patch: change.patch }) : null} />
+          </span>
+          <span className="min-w-0">
+            <span className="flex flex-wrap items-center gap-2">
+              {statsOn && !retired && r.letter && (
+                <LetterChip
+                  letter={r.letter}
+                  thin={r.outlined}
+                  size="sm"
+                  label={tp(r.outlined ? "gradeLabelThin" : "gradeLabel", { letter: r.letter })}
+                />
+              )}
+              <span className="bc-name">{r.name}</span>
+              {change && !retired && (
+                <ChangeBadge kind={change.kind}>
+                  {change.patch} {tb(`kind.${change.kind}`)}
+                </ChangeBadge>
+              )}
+            </span>
+            <span className={`mt-[3px] block text-[12.5px] font-medium leading-[1.25] ${statsOn && !retired && r.wr == null ? "text-[var(--color-text-secondary)]" : "text-[var(--color-text-muted)]"}`}>
+              {meta}
+            </span>
+          </span>
+          {statsOn && (
+            <>
+              <StatCell value={r.wr} day={r.wrDay} title={deltaTitle} />
+              <StatCell value={r.pr} day={r.prDay} big={false} title={deltaTitle} />
+            </>
+          )}
+        </button>
+
+        {isOpen && (
+          <div className="flex flex-wrap gap-x-10 gap-y-4 pb-5 pt-1.5 md:pl-14">
+            <div className="flex min-w-0 flex-[1_1_360px] flex-col gap-4">
+              {r.desc && (
+                <p className="text-[15.5px] leading-[1.55] text-[#dcd8e4]">
+                  <GameText text={r.desc} />
+                </p>
+              )}
+              {r.changes.map((c) => (
+                <ChangeCard key={`${c.patch}-${c.kind}`} c={c} locale={locale} />
+              ))}
+              <Link href={`/augments/${r.slug}`} className="bc-link text-[13px]">
+                {t("details")}
+              </Link>
+            </div>
+            <div className="min-w-0 flex-[1_1_320px]">
+              {!retired && statsOn && r.augmentId ? (
+                <SynergyPanel augmentId={r.augmentId} name={r.name} wr={r.wr} />
+              ) : (
+                <p className="text-[14.5px] leading-normal text-[var(--color-text-secondary)]">
+                  {retired ? t("synRetired") : t("synNoStats")}
+                </p>
+              )}
+            </div>
+          </div>
+        )}
+      </div>
+    );
+  }
 }
 
 
