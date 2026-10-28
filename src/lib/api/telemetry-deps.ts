@@ -27,6 +27,32 @@ export function createTelemetryDeps(): TelemetryDeps {
   return {
     resolveDeviceToken: resolveDevice,
 
+    registerDevice: async ({ platform, overlayVersion, consentVersion }) => {
+      const service = createServiceClient();
+      const deviceToken = randomBytes(32).toString("base64url");
+      const { error } = await service.from("devices").insert({
+        user_id: null,
+        device_token_hash: sha256(deviceToken),
+        platform,
+        kind: "anonymous",
+        overlay_version: overlayVersion,
+        consent_version: consentVersion,
+      });
+      if (error) throw new Error(`device register failed: ${error.message}`);
+      return { deviceToken };
+    },
+
+    gamesInLastDay: async (deviceId) => {
+      const service = createServiceClient();
+      const since = new Date(Date.now() - 24 * 3600_000).toISOString();
+      const { data } = await service
+        .from("telemetry_batches")
+        .select("game_count")
+        .eq("device_id", deviceId)
+        .gte("created_at", since);
+      return (data ?? []).reduce((sum, row) => sum + ((row.game_count as number) ?? 0), 0);
+    },
+
     knownGameHashes: async (gameHashes) => {
       const service = createServiceClient();
       const { data } = await service
