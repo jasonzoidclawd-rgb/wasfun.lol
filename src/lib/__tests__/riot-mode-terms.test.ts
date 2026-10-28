@@ -25,7 +25,6 @@ const ALLOWED_KEYS = new Set([
   "champDetail.balance.source",
   "champion.buffed",
   "patchNotes.kinds.buffed",
-  "champion.mechanicUltPower",
   "nav.augmentsTab",
   "damageSim.tagDmgAmp",
   "damageSim.damageAmplification",

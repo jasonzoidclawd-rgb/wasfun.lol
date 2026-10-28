@@ -2,40 +2,8 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, test } from "vitest";
 import { abilityView, rankCount, stripIconSlots } from "@/lib/champions/ability-view";
-import { kitKin } from "@/lib/champions/kit-kin";
 import { abilityChangesByKey, abilityKeyFor, balanceRows, formatDelta, type ModeBalanceFile } from "@/lib/champions/mode-balance";
-import { buildScalingTable, growthAt, rankAt, valueAt } from "@/lib/champions/scaling";
-import type { AbilityEntry, ChampionBaseStats } from "@/lib/types";
-
-const stats = (over: Partial<ChampionBaseStats> = {}): ChampionBaseStats => ({
-  baseHP: 600, hpGrowth: 100, baseArmor: 30, armorGrowth: 4, baseMR: 30, mrGrowth: 1.3, baseAD: 60, adGrowth: 3,
-  baseAS: 0.65, asGrowth: 2.5, attackRange: 550, moveSpeed: 330, baseMP: 300, mpGrowth: 25, baseHPRegen: 5, hpRegenGrowth: 0.5,
-  ...over,
-});
-
-describe("level explorer", () => {
-  test("follows Riot's per-level growth curve", () => {
-    expect(growthAt(100, 1)).toBe(0);
-    // Teemo: 615 health + 104 per level is 2383 at 18, as the old @18 column showed
-    expect(Math.round(valueAt([615, 104], 18))).toBe(2383);
-    // attack speed grows as a percentage of base
-    expect(valueAt([0.69, 3.38], 18, true)).toBeCloseTo(0.69 * (1 + growthAt(3.38, 18) / 100), 6);
-  });
-
-  test("ranks 1 = highest with ties sharing the better rank", () => {
-    const self = stats({ baseHP: 600 });
-    const table = buildScalingTable(self, [self, stats({ baseHP: 700 }), stats({ baseHP: 600 }), stats({ baseHP: 500 })]);
-    const health = table.find((r) => r.key === "health")!;
-    expect(rankAt(health, 1)).toMatchObject({ value: 600, rank: 2, count: 4 });
-  });
-
-  test("compares mana only between real mana pools", () => {
-    const energy = stats({ baseMP: 200, mpGrowth: 0 });
-    const table = buildScalingTable(stats(), [stats(), energy]);
-    expect(table.find((r) => r.key === "mana")!.field).toHaveLength(1);
-    expect(buildScalingTable(energy, [energy]).some((r) => r.key === "mana")).toBe(false);
-  });
-});
+import type { AbilityEntry } from "@/lib/types";
 
 describe("ability rows", () => {
   const ability = (key: AbilityEntry["key"], s: AbilityEntry["stats"]): AbilityEntry => ({ key, name: "x", icon: "", description: "", stats: s });
@@ -65,29 +33,22 @@ describe("ability rows", () => {
   });
 });
 
-describe("same-kit champions", () => {
-  test("orders by kit overlap, then shared role, then rank", () => {
-    const self = { slug: "a", kit_tags: ["ability", "dot", "haste"], tags: ["mage"] };
-    const kin = kitKin(self, [
-      self,
-      { slug: "b", kit_tags: ["ability", "dot", "haste"], tags: ["tank"], rank: 50 },
-      { slug: "c", kit_tags: ["ability", "dot", "haste"], tags: ["mage"], rank: 90 },
-      { slug: "d", kit_tags: ["ability", "dot"], tags: ["mage"], rank: 1 },
-      { slug: "e", kit_tags: ["tank"], tags: ["mage"], rank: 2 },
-    ]);
-    expect(kin.map((k) => k.champion.slug)).toEqual(["c", "b", "d"]);
-    expect(kin[2]).toMatchObject({ shared: ["ability", "dot"], extra: [] });
-  });
-});
-
 describe("champion page below the Overview", () => {
   const page = readFileSync(path.join(process.cwd(), "src/app/[locale]/champions/[slug]/page.tsx"), "utf8");
   test("uses the Broadcast sections, not the legacy cards", () => {
     expect(page).toContain("<ChampionAbilities");
-    expect(page).toContain("<ChampionScaling");
-    expect(page).toContain("<ChampionKin");
     expect(page).not.toContain("glass-card");
     expect(page).not.toContain("BaseStatsTable");
+  });
+
+  // Owner decision 2026-10-28: the champion's own provider statistics (Overview,
+  // per-pick rows, augment table) and the Plan tab carry the page; these four
+  // sections repeated them with our own scores, English reason lines and a
+  // round matrix whose every cell read the same.
+  test("drops the oracle ranking, round matrix, mechanics list, level explorer and same-kit list", () => {
+    for (const legacy of ["champion-ranked", "ChampionMatrixClient", "champion-mechanics", "analyzeInteractions", "ChampionScaling", "ChampionKin"]) {
+      expect(page).not.toContain(legacy);
+    }
   });
 });
 

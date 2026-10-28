@@ -3,28 +3,20 @@ import { ChampionHeader } from "@/components/champions/ChampionHeader";
 import { ChampionOverview, type ChampionOverviewAugment, type ChampionOverviewStat } from "@/components/champions/ChampionOverview";
 import { V3AdSlot } from "@/components/ads/V3AdSlot";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { AugmentIcon } from "@/components/augments/AugmentIcon";
 import { requireActiveEntitlement } from "@/lib/entitlements/server";
 import { notFound } from "next/navigation";
 import { computeOracleScore, hasMeasuredWinRate, type ComboTier } from "@/lib/scoring/oracle-score";
 import type { AbilityProfile } from "@/lib/types";
-import { Tooltip } from "@/components/ui/Tooltip";
 import { buildPoolProfile } from "@/lib/scoring/augment-tailoring";
 import { getChampionAugmentPool } from "@/lib/scoring/pool-orchestrator";
-import { analyzeInteractions, type MechanicalInteraction, type AugmentMechanic } from "@/lib/scoring/augment-interactions";
 import { localizedDescription, localizedName } from "@/lib/i18n/localized-name";
 import { shortMonthDay } from "@/lib/i18n/short-date";
 import { buildComboTierLookup, resolveChampionCombos } from "@/lib/data/combo-lookup";
 import { readChampionsFile } from "@/lib/data/read-public-file";
 import type { Locale } from "@/i18n/routing";
 import { PRERENDERED_LOCALES } from "@/i18n/locales";
-import { ChampionMatrixClient } from "@/components/champions/ChampionMatrixClient";
 import { ChampionAbilities } from "@/components/champions/ChampionAbilities";
-import { ChampionScaling } from "@/components/champions/ChampionScaling";
-import { ChampionKin } from "@/components/champions/ChampionKin";
 import { ChampionModeBalance } from "@/components/champions/ChampionModeBalance";
-import { buildScalingTable } from "@/lib/champions/scaling";
-import { kitKin } from "@/lib/champions/kit-kin";
 import { abilityChangesByKey, loadModeBalance } from "@/lib/champions/mode-balance";
 import {
   loadChampionDetailData,
@@ -39,15 +31,12 @@ import {
   type PoolRaritySummary,
   type TailoredHighlight,
 } from "@/components/champions/PoolConstructionSection";
-import type { DecisionGrade } from "@/lib/contracts/decision";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { aliasesForPage } from "@/lib/aliases/load-aliases";
 import { RememberChampion } from "@/components/home/RememberChampion";
 import { loadAugmentStats } from "@/lib/augments/broadcast-stats";
-import { loadAugmentTagIndex, metaFor, type AugmentTagMeta } from "@/lib/augments/tag-meta";
+import { loadAugmentTagIndex, metaFor } from "@/lib/augments/tag-meta";
 import { keywordLabels, plainGameText } from "@/lib/augments/game-text";
-import { GameText } from "@/components/augments/GameText";
-import { AugmentMeta } from "@/components/augments/AugmentMeta";
 import { loadPickStages } from "@/lib/augments/pick-stages";
 import { ChampionPickStages, type PickStageAugment } from "@/components/champions/ChampionPickStages";
 import { getStatsProvider } from "@/lib/data/stats-provider";
@@ -57,24 +46,10 @@ import { ChampionAugmentTable, type AugmentTableMeta } from "@/components/champi
 import { PICK_MIN_GAMES } from "@/lib/augments/pick-stages";
 import { FollowButton } from "@/components/member/FollowButton";
 import { localizedUrl } from "@/lib/site";
-import { Link } from "@/i18n/navigation";
 import { pageMetadata, withAliases } from "@/lib/seo/page-metadata";
 
 type ChampionData = ChampionDetailChampion;
 type AugmentData = ChampionDetailAugment;
-
-type PillLabels = {
-  tier: string;
-  combo: string;
-  trap: string;
-  rarity: string;
-  dmgType: string;
-  atkType: string;
-  cc: string;
-  mismatch: string;
-};
-
-type MechanicLabels = Record<AugmentMechanic, string>;
 
 const ROLE_TAGS = ["assassin", "fighter", "mage", "marksman", "support", "tank"] as const;
 type RoleTag = (typeof ROLE_TAGS)[number];
@@ -130,10 +105,7 @@ export default async function ChampionPage({
   const t = await getTranslations("champion");
   const tb = await getTranslations("bc");
   const tFilters = await getTranslations("tierList.filters");
-  const tm = await getTranslations("membership");
-  const tg = await getTranslations("grades");
   const gameTextKeywords = keywordLabels(await getTranslations("gameText"));
-  const rarityLabels: Record<string, string> = { prismatic: t("prismatic"), gold: t("gold"), silver: t("silver") };
 
   // Existence is decided from static public data before any cookie is read, so
   // an unknown slug 404s without touching the entitlement gate and the
@@ -204,8 +176,7 @@ export default async function ChampionPage({
   // Oracle scoring consumes champion WIN RATE only (`computeOracleScore` has no
   // pick-rate input), so a missing pick rate must not empty the ranking.
   // An augment with no measured win rate is left out of the order rather than
-  // ranked on a placeholder (26.21 plan P9); the section says how many.
-  const unrankedNoDataCount = poolAugments.filter((aug) => !hasMeasuredWinRate(aug)).length;
+  // ranked on a placeholder (26.21 plan P9).
   const scoredAugments = champWr !== null
     ? poolAugments
       .filter((aug) => hasMeasuredWinRate(aug))
@@ -337,38 +308,6 @@ export default async function ChampionPage({
   }));
 
 
-  // ── Mechanical Interaction Analysis ──
-  let mechanicalSynergies: MechanicalInteraction[] = [];
-  let mechanicalTraps: MechanicalInteraction[] = [];
-
-  if (isMember && abilityProfile && activeChamp.baseStats) {
-    const allInteractions = analyzeInteractions(
-      {
-        name: localizedName(activeChamp, locale),
-        slug: activeChamp.slug,
-        baseStats: activeChamp.baseStats,
-        abilityProfile,
-      },
-      poolAugments.map((a) => ({
-        slug: a.slug,
-        name: localizedName(a, locale),
-        description: localizedAugmentDescription(a),
-        wikiDescription: localizedAugmentDescription(a),
-      })),
-    );
-    // Show strength 3 always, top strength 2 (capped at 8 each), skip strength 1
-    const synAll = allInteractions.filter((i) => i.type === "synergy");
-    const trapAll = allInteractions.filter((i) => i.type === "trap");
-    const pickTop = (arr: MechanicalInteraction[], limit: number) => {
-      const s3 = arr.filter((i) => i.strength === 3);
-      const s2 = arr.filter((i) => i.strength === 2);
-      return [...s3, ...s2].slice(0, limit);
-    };
-    mechanicalSynergies = pickTop(synAll, 12);
-    mechanicalTraps = pickTop(trapAll, 8);
-  }
-
-  // Top augments — show top 20 from filtered pool
   const augmentStats = loadAugmentStats();
   // Per-pick rows are champion-specific and public (owner decision 2026-10-13, "Everyone").
   const pickStages = loadPickStages(slug);
@@ -383,20 +322,6 @@ export default async function ChampionPage({
   const tableAugments: AugmentTableMeta[] = [...pickStageAugments.entries()]
     .filter(([id]) => tableAugmentIds.has(id))
     .map(([augmentId, a]) => ({ augmentId, slug: a.slug, name: a.name, icon: a.icon ?? null, rarity: a.rarity }));
-  const topAugments = scoredAugments.slice(0, 20);
-
-  // Pre-compute translated pill labels
-  const pillLabels: PillLabels = {
-    tier:     t("pillTier"),
-    combo:    t("pillCombo"),
-    trap:     t("pillTrap"),
-    rarity:   t("pillRarity"),
-    dmgType:  t("pillDmgType"),
-    atkType:  t("pillAtkType"),
-    cc:       t("pillCC"),
-    mismatch: t("pillMismatch"),
-  };
-
   const baseStatsCopy = {
     title: t("baseStatsTitle"),
     stat: t("baseStatsStat"),
@@ -470,38 +395,6 @@ export default async function ChampionPage({
       ];
     });
 
-  const mechanicLabels: MechanicLabels = {
-    ABILITY_CRIT: t("mechanicAbilityCrit"),
-    ON_HIT: t("mechanicOnHit"),
-    ATTACK_SPEED: t("mechanicAttackSpeed"),
-    DOT_SYNERGY: t("mechanicDotSynergy"),
-    ULT_POWER: t("mechanicUltPower"),
-    ULT_SEALED: t("mechanicUltSealed"),
-    ABILITY_HASTE: t("mechanicAbilityHaste"),
-    ON_CAST: t("mechanicOnCast"),
-    DASH_SYNERGY: t("mechanicDash"),
-    EXECUTE: t("mechanicExecute"),
-    LIFESTEAL: t("mechanicLifesteal"),
-    TRUE_DAMAGE: t("mechanicTrueDamage"),
-    MANA_SCALING: t("mechanicManaScaling"),
-    SIZE_CHANGE: t("mechanicSizeChange"),
-    SHIELD: t("mechanicShield"),
-    SUMMON_REPLACE: t("mechanicSummoner"),
-    MELEE_CONVERT: t("mechanicMeleeConvert"),
-    AD_SCALING: t("mechanicAdScaling"),
-    AP_SCALING: t("mechanicApScaling"),
-    IMMOBILIZE_TRIGGER: t("mechanicImmobilize"),
-  };
-
-  // Level explorer: every champion's base stats, so each of this champion's
-  // stats can be ranked at any level in the browser.
-  const scalingTable = champ.baseStats
-    ? buildScalingTable(
-        champ.baseStats,
-        champions.flatMap((c) => (c.baseStats ? [c.baseStats] : [])),
-      )
-    : [];
-  const kin = kitKin(champ, champions);
   // ARAM: Mayhem's per-champion balance layer (game balance, not statistics).
   const modeBalance = loadModeBalance()?.champions[slug] ?? null;
 
@@ -587,12 +480,6 @@ export default async function ChampionPage({
         />
       )}
 
-      {scalingTable.length > 0 && (
-        <ChampionScaling table={scalingTable} name={champName} />
-      )}
-
-      <ChampionKin championName={champName} kin={kin} locale={locale} />
-
       <PoolConstructionSection
         title={t("poolConstruction")}
         subtitle={t("poolConstructionSubtitle", {
@@ -624,301 +511,7 @@ export default async function ChampionPage({
         }) : undefined}
       />
 
-      {/* ─── Mechanical Interactions (member) ─── */}
-      {(mechanicalSynergies.length > 0 || mechanicalTraps.length > 0) && (
-        <section aria-labelledby="champion-mechanics" className="border-t border-[var(--color-border-default)] py-10">
-          <h2 id="champion-mechanics" className="bc-h2">{t("mechanicalAnalysis")}</h2>
-          <p className="mt-2 text-[14.5px] text-[var(--color-text-muted)]">
-            {t("mechanicalCounts", {
-              synergies: mechanicalSynergies.length,
-              traps: mechanicalTraps.length,
-            })}
-          </p>
-          <div className="mt-6 grid gap-x-12 gap-y-8 lg:grid-cols-2">
-            {mechanicalSynergies.length > 0 && (
-              <div>
-                <h3 className="bc-label text-[var(--color-wr-high)]">{t("mechanicalSynergies")}</h3>
-                <ul className="mt-3 border-t border-[var(--color-border-hover)]">
-                  {mechanicalSynergies.map((ix, i) => (
-                    <InteractionRow key={`syn-${i}`} ix={ix} augments={augments} locale={locale} mechanicLabels={mechanicLabels} rarityLabels={rarityLabels} meta={tagIndex ? metaFor(tagIndex, { slug: ix.augmentSlug }) : undefined} />
-                  ))}
-                </ul>
-              </div>
-            )}
-            {mechanicalTraps.length > 0 && (
-              <div>
-                <h3 className="bc-label text-[var(--color-wr-low)]">{t("mechanicalTraps")}</h3>
-                <ul className="mt-3 border-t border-[var(--color-border-hover)]">
-                  {mechanicalTraps.map((ix, i) => (
-                    <InteractionRow key={`trap-${i}`} ix={ix} augments={augments} locale={locale} mechanicLabels={mechanicLabels} rarityLabels={rarityLabels} meta={tagIndex ? metaFor(tagIndex, { slug: ix.augmentSlug }) : undefined} />
-                  ))}
-                </ul>
-              </div>
-            )}
-          </div>
-        </section>
-      )}
-
-      {isMember && (
-        <section className="border-t border-[var(--color-border-default)] py-10">
-          <ChampionMatrixClient
-            championSlug={champ.slug}
-            augmentNames={Object.fromEntries(augments.map((a) => [a.slug, localizedName(a, locale)]))}
-            copy={{
-              title: tm("matrixTitle"),
-              subtitle: tm("matrixSubtitle"),
-              loading: tm("matrixLoading"),
-              error: tm("matrixError"),
-              round: tm("matrixRoundN"),
-              topPick: tm("matrixTopPick"),
-              modeCompetitive: tm("advModeCompetitive"),
-              modeExploration: tm("advModeExploration"),
-              raritySilver: tm("advRaritySilver"),
-              rarityGold: tm("advRarityGold"),
-              rarityPrismatic: tm("advRarityPrismatic"),
-              gradeLabels: {
-                hot: tg("hot"),
-                strong: tg("strong"),
-                steady: tg("steady"),
-                average: tg("average"),
-                weak: tg("weak"),
-                "no-data": tg("noData"),
-              } as Record<DecisionGrade, string>,
-              lockedTitle: tm("lockedTitle"),
-              lockedBody: tm("lockedBody"),
-              lockedCta: tm("lockedCta"),
-            }}
-          />
-        </section>
-      )}
-
-      {/* ─── Augment Rankings (member-gated: scores + breakdowns) ─── */}
-      {isMember && (
-        <section aria-labelledby="champion-ranked" className="border-t border-[var(--color-border-default)] py-10">
-          <h2 id="champion-ranked" className="bc-h2">
-            {t("augments")} · {t("oracleRanked")}
-          </h2>
-          <>
-              <p className="mt-2 mb-5 text-[14.5px] text-[var(--color-text-muted)]">
-                <span className="font-medium text-[var(--color-text-primary)]">N={pool?.total ?? 0}</span>
-                <span> {t("poolKnownTotal", { total: augments.length })}</span>
-                {poolProfile.resource !== "mana" && (
-                  <span>
-                    {" · "}
-                    {poolProfile.resource === "none"
-                      ? t("resourceNone")
-                      : poolProfile.resource === "energy"
-                        ? t("resourceEnergy")
-                        : t("resourceMana")}
-                  </span>
-                )}
-                {abilityProfile && (
-                  <span> · {attackTypeLabel[abilityProfile.attackType] ?? abilityProfile.attackType}</span>
-                )}
-              </p>
-
-              <ol className="border-t border-[var(--color-border-hover)]">
-                {topAugments.map(({ aug, score, breakdown }, i) => (
-                  <AugmentRow
-                    key={aug.slug}
-                    rank={i + 1}
-                    aug={aug}
-                    meta={tagIndex ? metaFor(tagIndex, aug) : undefined}
-                    score={score}
-                    breakdown={breakdown}
-                    pillLabels={pillLabels}
-                    rarityLabels={rarityLabels}
-                    locale={locale}
-                  />
-                ))}
-              </ol>
-              {unrankedNoDataCount > 0 && (
-                <p className="mt-3 text-[13px] text-[var(--color-text-muted)]">
-                  {t("rankedNoDataNote", { count: unrankedNoDataCount })}
-                </p>
-              )}
-            </>
-        </section>
-      )}
       </div>
     </div>
-  );
-}
-
-// ─── Sub-components ───────────────────────────────────────────────────────────
-
-const SCORE_COLOR = (score: number) => {
-  if (score >= 80) return "text-amber-300";
-  if (score >= 70) return "text-yellow-400";
-  if (score >= 60) return "text-green-400";
-  return "text-slate-400";
-};
-
-function AugmentRow({
-  rank,
-  aug,
-  score,
-  breakdown,
-  pillLabels,
-  rarityLabels,
-  locale,
-  meta,
-}: {
-  rank: number;
-  aug: AugmentData;
-  /** letter, WR and PR across all champions from the same feed as /augments; undefined with the kill switch off */
-  meta: AugmentTagMeta | null | undefined;
-  score: number;
-  breakdown: ReturnType<typeof computeOracleScore>["breakdown"];
-  pillLabels: PillLabels;
-  rarityLabels: Record<string, string>;
-  locale: string;
-}) {
-  const augName = localizedName(aug, locale);
-  const augDescription = localizedDescription(aug, locale);
-
-  return (
-    <li className="border-b border-[var(--color-border-row)]">
-    <Tooltip content={augDescription ? <GameText text={augDescription} /> : null}>
-      <Link href={`/augments/${aug.slug}`} className="flex min-h-14 items-center gap-3 py-2 hover:bg-[var(--color-bg-card)] sm:gap-4">
-        {/* Rank */}
-        <span className="w-6 shrink-0 text-right font-display text-[15px] font-bold text-[var(--color-text-dim)] tabular">
-          {rank}
-        </span>
-
-        <AugmentIcon src={aug.icon} name={augName} rarity={aug.rarity} label={rarityLabels[aug.rarity] ?? aug.rarity} size={36} />
-
-        {/* Name + metadata */}
-        <div className="flex-1 min-w-0">
-          <div className="flex items-center gap-1.5">
-            <span className="truncate font-display text-[17px] font-bold uppercase leading-[1.1]">{augName}</span>
-          </div>
-          <AugmentMeta meta={meta} className="mt-1" />
-          {/* Score breakdown pills — hidden on mobile for compact view */}
-          <div className="hidden sm:flex gap-1.5 mt-0.5 flex-wrap">
-            {breakdown.tierBonus > 0 && (
-              <ScorePill label={pillLabels.tier} value={breakdown.tierBonus} />
-            )}
-            {breakdown.comboBonus > 0 && (
-              <ScorePill label={pillLabels.combo} value={breakdown.comboBonus} positive />
-            )}
-            {breakdown.trapPenalty < 0 && (
-              <ScorePill label={pillLabels.trap} value={breakdown.trapPenalty} negative />
-            )}
-            {breakdown.rarityBonus > 0 && (
-              <ScorePill label={pillLabels.rarity} value={breakdown.rarityBonus} />
-            )}
-            {breakdown.abilityTypeSynergy > 0 && (
-              <ScorePill label={pillLabels.dmgType} value={breakdown.abilityTypeSynergy} positive />
-            )}
-            {breakdown.attackTypeSynergy > 0 && (
-              <ScorePill label={pillLabels.atkType} value={breakdown.attackTypeSynergy} positive />
-            )}
-            {breakdown.ccSynergy > 0 && (
-              <ScorePill label={pillLabels.cc} value={breakdown.ccSynergy} positive />
-            )}
-            {breakdown.tagMismatch < 0 && (
-              <ScorePill label={pillLabels.mismatch} value={breakdown.tagMismatch} negative />
-            )}
-          </div>
-        </div>
-
-        {/* Oracle Score */}
-        <span className={`w-10 shrink-0 text-right font-display text-[22px] font-extrabold tabular sm:w-12 ${SCORE_COLOR(score)}`}>
-          {Math.round(score)}
-        </span>
-      </Link>
-    </Tooltip>
-    </li>
-  );
-}
-
-function ScorePill({
-  label,
-  value,
-  positive,
-  negative,
-}: {
-  label: string;
-  value: number;
-  positive?: boolean;
-  negative?: boolean;
-}) {
-  const color = negative
-    ? "text-red-400/80"
-    : positive
-      ? "text-green-400/80"
-      : "text-[var(--color-text-muted)]";
-  return (
-    <span className={`text-[11.5px] font-medium ${color}`}>
-      {label}:{value > 0 ? "+" : ""}{value}
-    </span>
-  );
-}
-
-// ─── Mechanical Interaction Components ────────────────────────────────────────
-
-const STRENGTH_DOTS = (strength: 1 | 2 | 3, isTrap: boolean) => {
-  const color = isTrap ? "bg-red-400" : "bg-green-400";
-  const dim = isTrap ? "bg-red-400/20" : "bg-green-400/20";
-  return (
-    <span className="inline-flex gap-0.5 ml-1">
-      {[1, 2, 3].map((n) => (
-        <span key={n} className={`w-1.5 h-1.5 rounded-full ${n <= strength ? color : dim}`} />
-      ))}
-    </span>
-  );
-};
-
-function InteractionRow({
-  ix,
-  augments,
-  locale,
-  mechanicLabels,
-  rarityLabels,
-  meta,
-}: {
-  ix: MechanicalInteraction;
-  /** letter, WR and PR across all champions; undefined with the kill switch off */
-  meta: AugmentTagMeta | null | undefined;
-  augments: AugmentData[];
-  locale: string;
-  mechanicLabels: MechanicLabels;
-  rarityLabels: Record<string, string>;
-}) {
-  const aug = augments.find((a) => a.slug === ix.augmentSlug);
-  const augName = aug ? localizedName(aug, locale) : ix.augmentName;
-  const isTrap = ix.type === "trap";
-  return (
-    <li className="border-b border-[var(--color-border-row)]">
-    <Tooltip content={ix.reason}>
-      <Link href={`/augments/${ix.augmentSlug}`} className="flex min-h-12 items-center gap-3 py-2 hover:bg-[var(--color-bg-card)]">
-        {aug && <AugmentIcon src={aug.icon} name={augName} rarity={aug.rarity} label={rarityLabels[aug.rarity] ?? aug.rarity} size={32} />}
-        <div className="flex-1 min-w-0">
-          <div className="flex items-center gap-1.5 flex-wrap">
-            <span className="truncate font-display text-[16px] font-bold uppercase leading-[1.1]">{augName}</span>
-            {STRENGTH_DOTS(ix.strength, isTrap)}
-            <span className={`border px-1.5 py-0.5 font-display text-[11px] font-bold uppercase tracking-[.06em]
-              ${isTrap
-                ? "border-[var(--color-wr-low)]/40 text-[var(--color-wr-low)]"
-                : "border-[var(--color-wr-high)]/40 text-[var(--color-wr-high)]"
-              }`}
-            >
-              {mechanicLabels[ix.mechanic]}
-            </span>
-            {ix.abilities.length > 0 && (
-              <span className="text-[12px] text-[var(--color-text-muted)]">
-                {ix.abilities.join(", ")}
-              </span>
-            )}
-          </div>
-          <AugmentMeta meta={meta} className="mt-1" />
-          <p className="mt-0.5 hidden text-[12.5px] text-[var(--color-text-muted)] line-clamp-1 sm:block">
-            {ix.reason}
-          </p>
-        </div>
-      </Link>
-    </Tooltip>
-    </li>
   );
 }
