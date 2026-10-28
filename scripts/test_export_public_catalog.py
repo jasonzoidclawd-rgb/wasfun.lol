@@ -6,7 +6,12 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from export_public_catalog import build_live_augment_slugs, sanitized_description
+from export_public_catalog import (
+    build_augment_introductions,
+    build_live_augment_slugs,
+    build_shipped_augment_ids,
+    sanitized_description,
+)
 
 
 class SanitizedDescriptionTests(unittest.TestCase):
@@ -47,6 +52,36 @@ class LiveAugmentSlugsTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             (Path(directory) / "augments.json").write_text(json.dumps({"augments": rows}))
             self.assertEqual(build_live_augment_slugs(Path(directory)), {"multishot"})
+
+    def test_shipped_augment_ids_are_the_community_dragon_ids_of_every_played_augment(self):
+        rows = [
+            {"augmentId": "BEES", "slug": "bees", "availability": {"status": "confirmed_live"}},
+            {"augmentId": "PoroCharge_Active", "slug": "poro-stampede", "availability": {"status": "removed"}},
+            {"augmentId": "ARAM_Overloaded", "availability": {"status": "candidate_registry_present"}},
+            {"slug": "mystery-augment", "availability": {"status": "confirmed_live"}},
+        ]
+        with tempfile.TemporaryDirectory() as directory:
+            (Path(directory) / "augments.json").write_text(json.dumps({"augments": rows}))
+            self.assertEqual(build_shipped_augment_ids(Path(directory)), {"BEES", "PoroCharge_Active"})
+
+
+class AugmentIntroductionsTests(unittest.TestCase):
+    def test_each_manifest_addition_is_dated_to_the_manifest_patch(self):
+        manifest = {
+            "patch": "26.21",
+            "additions": {"rows": [{"augmentId": "BEES"}, {"augmentId": "Sound_Barrier"}, {"name": "no id"}]},
+            "removals": [{"slug": "poro-stampede"}],
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            (Path(directory) / "augment-release-manifest.json").write_text(json.dumps(manifest))
+            self.assertEqual(
+                build_augment_introductions(Path(directory)),
+                {"BEES": "26.21", "Sound_Barrier": "26.21"},
+            )
+
+    def test_no_manifest_dates_nothing(self):
+        with tempfile.TemporaryDirectory() as directory:
+            self.assertEqual(build_augment_introductions(Path(directory)), {})
 
 
 if __name__ == "__main__":

@@ -1039,6 +1039,94 @@ class TruthfulRowsTests(unittest.TestCase):
         self.assertIsNone(comparison_is_within_one_client_patch(None))
 
 
+class AugmentAlreadyLiveTests(unittest.TestCase):
+    """An augment that is already live is never listed as new in a later patch.
+
+    The fixtures are the real 26.22 case: CommunityDragon's live 26.21 files had no
+    readable name for 26.21's 35 new augments (the catalog admits them from Riot's
+    list), so the PBE diff listed all 35 as "added" beside the two that are new.
+    """
+
+    @staticmethod
+    def added(canonical_id: str, slug: str, name: str, label: str, **overrides: object) -> dict:
+        return event(
+            entity_type="augment",
+            canonical_id=canonical_id,
+            slug=slug,
+            names={"en": name},
+            change_kind="added",
+            fields_changed=[],
+            before={},
+            after={"name": name},
+            source_patch_label=label,
+            **overrides,
+        )
+
+    def test_the_pbe_preview_drops_an_addition_the_game_already_shipped(self):
+        label = "pbe-cycle-16.22.8326211+branch.main.content.beta"
+        archive = {
+            "status": "fresh",
+            "source_patch_label": label,
+            "events": [
+                self.added("BEES", "b-e-e-s", "BEES!!!", label, branch="pbe", lane="preview"),
+                self.added("PoroCharge_Active", "poro-charge_-active", "Poro Stampede", label),
+                self.added("RISE", "r-i-s-e", "RISE", label, branch="pbe", lane="preview"),
+            ],
+        }
+
+        projection = build_preview_projection(
+            archive, {"augment": {"bees"}}, shipped_augment_ids={"BEES", "PoroCharge_Active", "Sound_Barrier"},
+        )
+
+        self.assertEqual([row["canonical_id"] for row in projection["events"]], ["RISE"])
+
+    def test_without_shipped_ids_the_preview_keeps_every_addition(self):
+        label = "pbe-cycle-16.22"
+        archive = {"source_patch_label": label, "events": [self.added("BEES", "b-e-e-s", "BEES!!!", label)]}
+
+        self.assertEqual(len(build_preview_projection(archive, {})["events"]), 1)
+
+    def test_the_live_patch_card_drops_an_augment_an_earlier_release_added(self):
+        boundary_22 = {
+            "base_branch": "latest",
+            "base_version": "16.21.8298620+branch.releases-16-21.content.release",
+            "target_branch": "latest",
+            "target_version": "16.22.8400000+branch.releases-16-22.content.release",
+        }
+        projection = build_patch_notes_projection(
+            {
+                "current_open_cycle": "26.22",
+                "observed_at": "2026-11-04T23:00:00Z",
+                "comparisons": comparisons(boundary_22, "26.22"),
+                "events": [
+                    self.added("BEES", "b-e-e-s", "BEES!!!", "26.22", comparison=boundary_22),
+                    self.added("RISE", "r-i-s-e", "RISE", "26.22", comparison=boundary_22),
+                ],
+            },
+            {"patches": [{"version": "26.22", "articleTitle": "Patch 26.22 Notes"}]},
+            augment_introductions={"BEES": "26.21", "RISE": "26.22"},
+        )
+        (card,) = projection["patches"]
+
+        slugs = [change["targets"][0]["slug"] for section in card["sections"] for change in section["changes"]]
+        self.assertEqual(slugs, ["r-i-s-e"])
+        self.assertEqual(card["summary"]["byKind"], {"added": 1})
+
+    def test_the_release_patch_itself_keeps_its_own_additions(self):
+        projection = build_patch_notes_projection(
+            {
+                "current_open_cycle": "26.13",
+                "observed_at": "2026-07-11T01:00:00Z",
+                "comparisons": comparisons(ADJACENT, "26.13"),
+                "events": [self.added("BEES", "bees", "BEES!!!", "26.13")],
+            },
+            {"patches": [{"version": "26.13", "articleTitle": "Patch 26.13 Notes"}]},
+            augment_introductions={"BEES": "26.13"},
+        )
+
+        self.assertEqual(projection["patches"][0]["summary"]["byKind"], {"added": 1})
+
+
 class ReadableTextRowsTests(unittest.TestCase):
     """A text row prints only what Riot's files say, never a placeholder's debris.
 

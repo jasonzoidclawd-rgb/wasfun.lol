@@ -9,6 +9,7 @@ import re
 from typing import Any
 
 from locale_registry import LOCALES, LOCALIZED
+from release_manifest import patch_key
 from generate_pool_rules import (
     _source_version_key,
     comparison_crosses_cycle_boundary,
@@ -438,6 +439,7 @@ def _is_mayhem_item_id(item_id: int | None) -> bool:
 def _publishable_events(
     events: list[dict[str, Any]],
     live_augments: frozenset[str] = frozenset(),
+    introduced_earlier: frozenset[str] = frozenset(),
 ) -> list[dict[str, Any]]:
     """The events a reader may be shown: truthful numbers, this mode's items.
 
@@ -446,6 +448,10 @@ def _publishable_events(
     id and its ARAM variant both changed the same way, only the variant is shown,
     as the item catalog does. A removed augment the catalog lists as live is a
     gap in the game files, not a removal (`live_augments` holds those slugs).
+    Likewise an augment a release already added in an earlier patch is not new
+    in this one when its name key first resolves here (`introduced_earlier`
+    holds those CommunityDragon ids; 26.21's 35 were live a patch before the
+    live files could name them).
     """
     kept: list[dict[str, Any]] = []
     for event in events:
@@ -453,6 +459,12 @@ def _publishable_events(
             event.get("entity_type") == "augment"
             and event.get("change_kind") == "removed"
             and str(event.get("slug")) in live_augments
+        ):
+            continue
+        if (
+            event.get("entity_type") == "augment"
+            and event.get("change_kind") == "added"
+            and str(event.get("canonical_id")) in introduced_earlier
         ):
             continue
         if event.get("entity_type") == "item" and event.get("canonical_id") is not None:
@@ -640,6 +652,7 @@ def _apply_structural_evidence(
     live_augments: frozenset[str] = frozenset(),
     catalog: dict[str, dict[str, dict[str, str]]] | None = None,
     locale_text: dict[LocaleTextKey, dict[str, dict[str, str]]] | None = None,
+    augment_introductions: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     """Attach sections and a summary to a card, but only with the evidence.
 
@@ -655,7 +668,9 @@ def _apply_structural_evidence(
         return card
 
     events = _publishable_events(
-        _dated_events(patch_events, cycle, landed_preview_keys), live_augments,
+        _dated_events(patch_events, cycle, landed_preview_keys),
+        live_augments,
+        _introduced_before(augment_introductions, cycle),
     )
     groups: dict[str, list[dict[str, Any]]] = {}
     for event in events:
@@ -670,6 +685,18 @@ def _apply_structural_evidence(
     return card
 
 
+def _introduced_before(introductions: dict[str, str] | None, cycle: str) -> frozenset[str]:
+    """Augment ids a release added in a patch older than `cycle`."""
+    target = patch_key(cycle)
+    if target is None:
+        return frozenset()
+    return frozenset(
+        augment_id
+        for augment_id, patch in (introductions or {}).items()
+        if (key := patch_key(patch)) is not None and key < target
+    )
+
+
 def build_patch_notes_projection(
     patch_events: dict[str, Any] | None,
     metadata: dict[str, Any] | None,
@@ -679,6 +706,7 @@ def build_patch_notes_projection(
     live_augments: set[str] | None = None,
     catalog: dict[str, dict[str, dict[str, str]]] | None = None,
     locale_text: dict[str, Any] | None = None,
+    augment_introductions: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     """Build legacy-compatible cards solely from current CDragon live events.
 
@@ -687,7 +715,9 @@ def build_patch_notes_projection(
     augment has since returned. `catalog` ({entity type: {key: {patch locale:
     name}}}, see `catalog_names`) names an entity in a language its event has no
     name for; `locale_text` is the parsed `patch-text-locales.json`, the same
-    change's text in each language.
+    change's text in each language. `augment_introductions` ({CommunityDragon
+    id: patch}, the release manifest's additions) keeps an augment off a later
+    patch's "added" list.
     """
     text_index = locale_text_index(locale_text)
     patch_events = patch_events or {}
@@ -718,7 +748,7 @@ def build_patch_notes_projection(
     })
     _apply_structural_evidence(
         current, patch_events, current_cycle, landed_preview_keys, known,
-        frozenset(live_augments or ()), catalog, text_index,
+        frozenset(live_augments or ()), catalog, text_index, augment_introductions,
     )
     # A patch does not become unmeasured by scrolling off the top. The archive
     # keeps every comparison and event under its own patch label, so a patch
@@ -733,6 +763,7 @@ def build_patch_notes_projection(
             known,
             catalog=catalog,
             locale_text=text_index,
+            augment_introductions=augment_introductions,
         )
         for entry in metadata.get("patches", [])
         if entry.get("version") != current_cycle
@@ -764,11 +795,18 @@ def build_preview_projection(
     archive: dict[str, Any] | None,
     known: dict[str, set[str]],
     catalog: dict[str, dict[str, dict[str, str]]] | None = None,
+    shipped_augment_ids: set[str] | frozenset[str] = frozenset(),
 ) -> dict[str, Any]:
     """Expose only active PBE entries, with links restricted to live entities.
 
     An entity the live catalog already names in a language gets that name in the
     preview too; an unreleased one keeps the names its snapshot carries.
+
+    The PBE diff runs against the live CommunityDragon files, which can lag the
+    game: 26.21's 35 augments are live, but the live files still had no readable
+    name for them, so the 26.22 PBE listed all 35 as "added". An augment the
+    game has already shipped (`shipped_augment_ids`, CommunityDragon ids of the
+    catalog's live, disabled and removed rows) is not an upcoming addition.
     """
     if not archive:
         return {"schema_version": 1, "branch": "pbe", "lane": "preview", "status": "unavailable", "events": []}
@@ -777,6 +815,12 @@ def build_preview_projection(
         if not isinstance(event, dict) or event.get("landed") or event.get("lifecycle") in {"landed", "aged_out"}:
             continue
         if event.get("source_patch_label") != archive.get("source_patch_label"):
+            continue
+        if (
+            event.get("entity_type") == "augment"
+            and event.get("change_kind") == "added"
+            and str(event.get("canonical_id")) in shipped_augment_ids
+        ):
             continue
         projection = {field: copy.deepcopy(event[field]) for field in PUBLIC_EVENT_FIELDS if field in event}
         in_catalog = _catalog_entry(catalog, event)
