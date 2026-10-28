@@ -5,8 +5,12 @@ import { problemKey, problemsOf, setupChecks, type SetupFacts } from "./checks";
 const reading = (state: CardReading["state"], language: string | null = "zh-TW"): CardReading => ({
   state,
   game_language: language,
+  client_locale: language ? language.replace("-", "_") : null,
   installed: ["en-US"],
 });
+
+/** A client whose language the overlay has no card names for. */
+const german: CardReading = { state: "ready", game_language: null, client_locale: "de_DE", installed: ["de-DE"] };
 
 const facts = (overrides: Partial<SetupFacts> = {}): SetupFacts => ({
   platform: "windows",
@@ -21,6 +25,7 @@ describe("setupChecks", () => {
     const checks = setupChecks(facts());
     expect(checks.map((check) => [check.id, check.ok])).toEqual([
       ["window-mode", true],
+      ["client-language", true],
       ["ocr-language", true],
     ]);
     expect(problemsOf(checks)).toEqual([]);
@@ -44,15 +49,24 @@ describe("setupChecks", () => {
     expect(none[0].language).toBeNull();
   });
 
+  it("flags a League language the overlay cannot match, and names it", () => {
+    const problems = problemsOf(setupChecks(facts({ cardReading: german })));
+    expect(problems).toEqual([{ id: "client-language", ok: false, language: "de_DE" }]);
+    // A client language that cannot be read is not a fault.
+    const unread = setupChecks(facts({ cardReading: { ...german, client_locale: null } }));
+    expect(problemsOf(unread)).toEqual([]);
+  });
+
   it("does not guess before the card reader has answered", () => {
     const checks = setupChecks(facts({ cardReading: null }));
-    expect(checks[1]).toEqual({ id: "ocr-language", ok: null, language: null });
+    expect(checks[1]).toEqual({ id: "client-language", ok: null, language: null });
+    expect(checks[2]).toEqual({ id: "ocr-language", ok: null, language: null });
     expect(problemsOf(checks)).toEqual([]);
   });
 
   it("checks Screen Recording on a Mac, where Fullscreen is no problem", () => {
     const mac = setupChecks(facts({ platform: "macos", displayMode: "fullscreen", captureAllowed: false }));
-    expect(mac.map((check) => check.id)).toEqual(["screen-recording", "ocr-language"]);
+    expect(mac.map((check) => check.id)).toEqual(["screen-recording", "client-language", "ocr-language"]);
     expect(problemsOf(mac).map((check) => check.id)).toEqual(["screen-recording"]);
     expect(problemsOf(setupChecks(facts({ platform: "macos", captureAllowed: true })))).toEqual([]);
   });
@@ -70,6 +84,7 @@ describe("problemKey", () => {
       setupChecks(facts({ displayMode: "fullscreen", cardReading: reading("missing-language") })),
     );
     expect(problemKey(fullscreen)).toBe("window-mode");
+    expect(problemKey(problemsOf(setupChecks(facts({ cardReading: german }))))).toBe("client-language:de_DE");
     expect(problemKey(both)).toBe("window-mode|ocr-language:zh-TW");
     expect(problemKey(problemsOf(setupChecks(facts({ cardReading: reading("missing-language", "ja") }))))).toBe(
       "ocr-language:ja",

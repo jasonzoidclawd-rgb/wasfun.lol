@@ -92,6 +92,9 @@ export function statusLine(input: StatusInput): string {
   if (input.cardReading?.state === "missing-language") {
     return `Card reading needs the ${languageName(input.cardReading.game_language)} OCR language pack`;
   }
+  if (input.cardReading?.client_locale && !input.cardReading.game_language) {
+    return `League's language (${input.cardReading.client_locale}) is not supported: use English, zh-TW, zh-CN, ja or ko`;
+  }
 
   if (isMayhemInProgress(detection)) {
     // On macOS the overlay sits above League's Fullscreen level.
@@ -133,7 +136,10 @@ function cardReadingLine(input: StatusInput): string {
   }
   const state = input.ocrReady === null ? "checking" : input.ocrReady ? "ready" : "unavailable";
   if (!reading || reading.installed.length === 0) return state;
-  return `${state} (game language ${reading.game_language ?? "unknown"}, installed: ${reading.installed.join(", ")})`;
+  const language =
+    reading.game_language ??
+    (reading.client_locale ? `${reading.client_locale}, not supported` : "unknown");
+  return `${state} (game language ${language}, installed: ${reading.installed.join(", ")})`;
 }
 
 /** The queue's own type and mode, so a queue id nobody has listed yet can be told apart. */

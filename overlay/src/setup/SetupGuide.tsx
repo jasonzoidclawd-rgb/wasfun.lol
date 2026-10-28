@@ -47,13 +47,22 @@ function CheckCard({ check, strings }: { check: SetupCheck; strings: GuideString
       ? strings.windowMode
       : check.id === "screen-recording"
         ? strings.screenRecording
-        : strings.ocr;
+        : check.id === "client-language"
+          ? strings.clientLanguage
+          : strings.ocr;
   const language =
     check.language && CARD_LANGUAGES.includes(check.language)
       ? strings.languages[check.language as CardLanguage]
       : null;
   const state = check.ok === false ? "bad" : check.ok === true ? "good" : "unknown";
-  const failing = check.id === "ocr-language" ? (language ? withLanguage(strings.ocr.title, language) : strings.ocr.titleAny) : block.title;
+  const failing =
+    check.id === "ocr-language"
+      ? language
+        ? withLanguage(strings.ocr.title, language)
+        : strings.ocr.titleAny
+      : check.id === "client-language"
+        ? withLanguage(strings.clientLanguage.title, check.language ?? "")
+        : block.title;
   const title = state === "bad" ? failing : state === "good" ? block.ok : block.name;
   const steps =
     check.id === "ocr-language"

@@ -32,8 +32,10 @@ export interface GameDetection {
  */
 export interface CardReading {
   state: "ready" | "missing-language" | "unavailable";
-  /** The client's language as a site locale code; null until known. */
+  /** The client's language as a site locale code; null until known and for a language the overlay has no card names for. */
   game_language: string | null;
+  /** The client's own language tag (de_DE); null when its settings cannot be read. */
+  client_locale: string | null;
   /** The OCR languages Windows has installed; empty on macOS. */
   installed: string[];
 }

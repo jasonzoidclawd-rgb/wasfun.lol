@@ -33,21 +33,26 @@ impl GameLocale {
 /// before they are read again; it changes only when the player switches
 /// language, and the files are slow to read on every look.
 const LOCALE_REFRESH: Duration = Duration::from_secs(30);
-static LOCALE: Mutex<Option<(Instant, Option<GameLocale>)>> = Mutex::new(None);
+static LOCALE: Mutex<Option<(Instant, Option<String>)>> = Mutex::new(None);
 
-/// Pick OCR languages from the League client's language setting, read from
-/// its settings files (see `lcu::detect_client_locale`), never from the game
-/// process.
-pub fn detect_game_locale() -> Option<GameLocale> {
+/// The League client's language tag (such as `zh_TW`), read from its settings
+/// files (see `lcu::detect_client_locale`), never from the game process.
+fn client_locale_tag() -> Option<String> {
     let mut cached = LOCALE.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
-    if let Some((read_at, locale)) = *cached {
+    if let Some((read_at, tag)) = cached.as_ref() {
         if read_at.elapsed() < LOCALE_REFRESH {
-            return locale;
+            return tag.clone();
         }
     }
-    let locale = crate::lcu::detect_client_locale().and_then(|tag| game_locale_from_tag(&tag));
-    *cached = Some((Instant::now(), locale));
-    locale
+    let tag = crate::lcu::detect_client_locale();
+    *cached = Some((Instant::now(), tag.clone()));
+    tag
+}
+
+/// Pick OCR languages from the League client's language setting. `None` for
+/// a language the overlay has no card names for, as well as for an unreadable one.
+pub fn detect_game_locale() -> Option<GameLocale> {
+    client_locale_tag().and_then(|tag| game_locale_from_tag(&tag))
 }
 
 fn script_of(locale: Option<GameLocale>) -> Option<Script> {
@@ -174,8 +179,11 @@ pub enum CardReadingState {
 #[derive(Clone, Debug, PartialEq, Eq, Serialize)]
 pub struct CardReading {
     pub state: CardReadingState,
-    /// The client's language as a site locale code; `None` until it is known.
+    /// The client's language as a site locale code; `None` until it is known,
+    /// and for a language the overlay has no card names for.
     pub game_language: Option<&'static str>,
+    /// The client's own language tag (`de_DE`), so such a language can be named.
+    pub client_locale: Option<String>,
     /// The OCR languages Windows has installed (empty on macOS), for the panel.
     pub installed: Vec<String>,
 }
@@ -184,7 +192,11 @@ pub struct CardReading {
 /// unknown client language cannot be judged, so any engine passes. English
 /// cards are Latin text, which an engine for another language can still read,
 /// so only the other languages need their own pack.
-fn assess_card_reading(game: Option<GameLocale>, installed: Vec<String>) -> CardReading {
+fn assess_card_reading(
+    game: Option<GameLocale>,
+    client_locale: Option<String>,
+    installed: Vec<String>,
+) -> CardReading {
     let state = if installed.is_empty() {
         CardReadingState::Unavailable
     } else {
@@ -201,15 +213,17 @@ fn assess_card_reading(game: Option<GameLocale>, installed: Vec<String>) -> Card
     CardReading {
         state,
         game_language: game.map(GameLocale::code),
+        client_locale,
         installed,
     }
 }
 
 /// The card reader's state for the client's current language.
 pub fn card_reading() -> CardReading {
-    let game = detect_game_locale();
+    let client_locale = client_locale_tag();
+    let game = client_locale.as_deref().and_then(game_locale_from_tag);
     match backend::installed_languages() {
-        Some(installed) => assess_card_reading(game, installed),
+        Some(installed) => assess_card_reading(game, client_locale, installed),
         None => CardReading {
             state: if backend::is_available() {
                 CardReadingState::Ready
@@ -217,6 +231,7 @@ pub fn card_reading() -> CardReading {
                 CardReadingState::Unavailable
             },
             game_language: game.map(GameLocale::code),
+            client_locale,
             installed: Vec::new(),
         },
     }
@@ -473,7 +488,7 @@ mod tests {
 
     #[test]
     fn a_pack_for_the_game_language_is_ready() {
-        let reading = assess_card_reading(Some(GameLocale::ZhTw), installed(&["en-US", "zh-Hant-TW"]));
+        let reading = assess_card_reading(Some(GameLocale::ZhTw), None, installed(&["en-US", "zh-Hant-TW"]));
         assert_eq!(reading.state, CardReadingState::Ready);
         assert_eq!(reading.game_language, Some("zh-TW"));
         assert_eq!(reading.installed, installed(&["en-US", "zh-Hant-TW"]));
@@ -481,39 +496,47 @@ mod tests {
 
     #[test]
     fn an_english_only_pc_cannot_read_chinese_cards() {
-        let reading = assess_card_reading(Some(GameLocale::ZhTw), installed(&["en-US"]));
+        let reading = assess_card_reading(Some(GameLocale::ZhTw), None, installed(&["en-US"]));
         assert_eq!(reading.state, CardReadingState::MissingLanguage);
         // Simplified and Traditional are different packs.
-        let simplified = assess_card_reading(Some(GameLocale::ZhTw), installed(&["zh-Hans-CN"]));
+        let simplified = assess_card_reading(Some(GameLocale::ZhTw), None, installed(&["zh-Hans-CN"]));
         assert_eq!(simplified.state, CardReadingState::MissingLanguage);
-        let ja = assess_card_reading(Some(GameLocale::Ja), installed(&["ko-KR"]));
+        let ja = assess_card_reading(Some(GameLocale::Ja), None, installed(&["ko-KR"]));
         assert_eq!(ja.state, CardReadingState::MissingLanguage);
     }
 
     #[test]
     fn english_cards_read_with_any_engine() {
-        let reading = assess_card_reading(Some(GameLocale::En), installed(&["ja-JP"]));
+        let reading = assess_card_reading(Some(GameLocale::En), None, installed(&["ja-JP"]));
         assert_eq!(reading.state, CardReadingState::Ready);
     }
 
     #[test]
     fn no_engine_is_unavailable_and_an_unknown_language_is_not_judged() {
-        let none = assess_card_reading(Some(GameLocale::Ko), Vec::new());
+        let none = assess_card_reading(Some(GameLocale::Ko), None, Vec::new());
         assert_eq!(none.state, CardReadingState::Unavailable);
-        let unknown = assess_card_reading(None, installed(&["en-US"]));
+        let unknown = assess_card_reading(None, None, installed(&["en-US"]));
         assert_eq!(unknown.state, CardReadingState::Ready);
         assert_eq!(unknown.game_language, None);
+
+        // A client language with no card names keeps its tag, so it can be named.
+        let german = assess_card_reading(None, Some("de_DE".to_string()), installed(&["de-DE"]));
+        assert_eq!(german.state, CardReadingState::Ready);
+        assert_eq!(german.game_language, None);
+        assert_eq!(german.client_locale.as_deref(), Some("de_DE"));
     }
 
     #[test]
     fn serializes_for_the_frontend() {
         let json = serde_json::to_value(assess_card_reading(
             Some(GameLocale::Ko),
+            Some("ko_KR".to_string()),
             installed(&["en-US"]),
         ))
         .unwrap();
         assert_eq!(json["state"], "missing-language");
         assert_eq!(json["game_language"], "ko");
+        assert_eq!(json["client_locale"], "ko_KR");
         assert_eq!(json["installed"], serde_json::json!(["en-US"]));
     }
 }

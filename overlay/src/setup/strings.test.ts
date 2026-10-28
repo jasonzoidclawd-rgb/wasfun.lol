@@ -26,8 +26,10 @@ describe("guide strings", () => {
     for (const language of GUIDE_LANGUAGES) {
       const strings = STRINGS[language];
       expect(strings.windowMode.steps.length, language).toBe(STRINGS.en.windowMode.steps.length);
+      expect(strings.clientLanguage.steps.length, language).toBe(STRINGS.en.clientLanguage.steps.length);
       expect(strings.ocr.steps.length, language).toBe(STRINGS.en.ocr.steps.length);
       expect(strings.screenRecording.steps.length, language).toBe(STRINGS.en.screenRecording.steps.length);
+      expect(strings.clientLanguage.title, language).toContain("{language}");
       expect(strings.ocr.title, language).toContain("{language}");
       expect(strings.ocr.steps.join(" "), language).toContain("{language}");
       expect(strings.ocr.titleAny, language).not.toContain("{language}");

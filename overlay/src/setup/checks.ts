@@ -4,7 +4,7 @@
 import type { Platform } from "../overlay/status";
 import type { CardReading, DisplayMode } from "../overlay/types";
 
-export type CheckId = "window-mode" | "ocr-language" | "screen-recording";
+export type CheckId = "window-mode" | "client-language" | "ocr-language" | "screen-recording";
 
 export interface SetupFacts {
   platform: Platform;
@@ -18,13 +18,22 @@ export interface SetupCheck {
   id: CheckId;
   /** false: needs fixing. null: not known yet. */
   ok: boolean | null;
-  /** ocr-language: the client's language (a site locale code) whose pack is needed; null: not known. */
+  /**
+   * ocr-language: the client's language (a site locale code) whose pack is needed; null: not known.
+   * client-language: the client's own tag (de_DE) that the overlay cannot read.
+   */
   language: string | null;
 }
 
 /** The checks that apply on this platform, in the order to fix them. */
 export function setupChecks(facts: SetupFacts): SetupCheck[] {
   const { platform, displayMode, cardReading, captureAllowed } = facts;
+  // League shows the cards in its own language; the overlay knows the names in five.
+  const clientLanguage: SetupCheck = {
+    id: "client-language",
+    ok: cardReading === null ? null : !(cardReading.client_locale && !cardReading.game_language),
+    language: cardReading?.client_locale ?? null,
+  };
   const ocr: SetupCheck = {
     id: "ocr-language",
     ok: cardReading === null ? null : cardReading.state === "ready",
@@ -39,10 +48,11 @@ export function setupChecks(facts: SetupFacts): SetupCheck[] {
           ok: displayMode === null || displayMode === "unknown" ? null : displayMode !== "fullscreen",
           language: null,
         },
+        clientLanguage,
         ocr,
       ];
     case "macos":
-      return [{ id: "screen-recording", ok: captureAllowed, language: null }, ocr];
+      return [{ id: "screen-recording", ok: captureAllowed, language: null }, clientLanguage, ocr];
     default:
       return [];
   }

@@ -21,6 +21,8 @@ export interface GuideStrings {
   languages: Record<CardLanguage, string>;
   /** Per check: `name` before it is known, `ok` once it passes, `title` and the rest while it fails. */
   windowMode: { name: string; ok: string; title: string; why: string; steps: string[]; unknown: string };
+  /** `{language}` stands for the client's own tag, such as de_DE. */
+  clientLanguage: { name: string; ok: string; title: string; why: string; steps: string[] };
   /** `{language}` stands for one of `languages`. */
   ocr: { name: string; ok: string; title: string; titleAny: string; why: string; steps: string[]; open: string };
   screenRecording: { name: string; ok: string; title: string; why: string; steps: string[] };
@@ -51,6 +53,16 @@ export const STRINGS: Record<GuideLanguage, GuideStrings> = {
         "Set Window Mode to Borderless.",
       ],
       unknown: "Start League once so its screen mode can be read.",
+    },
+    clientLanguage: {
+      name: "League language",
+      ok: "League's language is one the overlay reads",
+      title: "League's language ({language}) is not supported yet",
+      why: "Augment names are matched in English, 繁體中文, 简体中文, 日本語 and 한국어 only.",
+      steps: [
+        "Open the League client's settings (gear icon), then General.",
+        "Set Language to English, or one of the others above. League restarts.",
+      ],
     },
     ocr: {
       name: "Text recognition",
@@ -101,6 +113,16 @@ export const STRINGS: Record<GuideLanguage, GuideStrings> = {
       ],
       unknown: "請先啟動一次英雄聯盟，才能讀取畫面模式。",
     },
+    clientLanguage: {
+      name: "英雄聯盟語言",
+      ok: "英雄聯盟的語言可以使用",
+      title: "英雄聯盟的語言（{language}）目前尚未支援",
+      why: "增幅裝置名稱目前只能比對英文、繁體中文、簡體中文、日文與韓文。",
+      steps: [
+        "開啟英雄聯盟用戶端的設定（齒輪圖示），進入「一般」。",
+        "把「語言」改成英文，或上述其他語言。英雄聯盟會重新啟動。",
+      ],
+    },
     ocr: {
       name: "文字辨識",
       ok: "文字辨識已可用於遊戲語言",
@@ -149,6 +171,16 @@ export const STRINGS: Record<GuideLanguage, GuideStrings> = {
         "把“窗口模式”改为“无边框”。",
       ],
       unknown: "请先启动一次英雄联盟，才能读取屏幕模式。",
+    },
+    clientLanguage: {
+      name: "英雄联盟语言",
+      ok: "英雄联盟的语言可以使用",
+      title: "英雄联盟的语言（{language}）暂不支持",
+      why: "强化名称目前只能匹配英文、繁体中文、简体中文、日文和韩文。",
+      steps: [
+        "打开英雄联盟客户端的设置（齿轮图标），进入“通用”。",
+        "把“语言”改为英文，或上述其他语言。英雄联盟会重新启动。",
+      ],
     },
     ocr: {
       name: "文字识别",
@@ -199,6 +231,16 @@ export const STRINGS: Record<GuideLanguage, GuideStrings> = {
       ],
       unknown: "画面モードを読み取るため、一度 League を起動してください。",
     },
+    clientLanguage: {
+      name: "League の言語",
+      ok: "League の言語はオーバーレイに対応しています",
+      title: "League の言語（{language}）にはまだ対応していません",
+      why: "オーグメント名の照合は、英語・繁体字中国語・簡体字中国語・日本語・韓国語にのみ対応しています。",
+      steps: [
+        "League クライアントの設定（歯車アイコン）から「一般」を開きます。",
+        "「言語」を英語、または上記のいずれかにします。League が再起動します。",
+      ],
+    },
     ocr: {
       name: "文字認識",
       ok: "ゲームの言語の文字認識が使えます",
@@ -247,6 +289,16 @@ export const STRINGS: Record<GuideLanguage, GuideStrings> = {
         "'창 모드'를 '테두리 없음'으로 바꿉니다.",
       ],
       unknown: "화면 모드를 읽을 수 있도록 리그 오브 레전드를 한 번 실행해 주세요.",
+    },
+    clientLanguage: {
+      name: "리그 오브 레전드 언어",
+      ok: "리그 오브 레전드의 언어를 사용할 수 있습니다",
+      title: "리그 오브 레전드의 언어({language})는 아직 지원하지 않습니다",
+      why: "증강 이름은 영어, 중국어(번체·간체), 일본어, 한국어만 비교할 수 있습니다.",
+      steps: [
+        "리그 오브 레전드 클라이언트의 설정(톱니바퀴 아이콘)에서 '일반'을 엽니다.",
+        "'언어'를 영어 또는 위의 다른 언어로 바꿉니다. 클라이언트가 다시 시작됩니다.",
+      ],
     },
     ocr: {
       name: "문자 인식",
