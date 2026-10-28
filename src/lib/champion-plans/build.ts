@@ -17,10 +17,47 @@
  */
 import type { PickPayload } from "@/lib/score/pick-payload";
 import type { AugmentStats } from "@/lib/augments/broadcast-stats";
-import type { ChampionAugmentTable } from "@/lib/champions/champion-stats-detail";
+import type { ChampionAugmentRow, ChampionAugmentTable } from "@/lib/champions/champion-stats-detail";
 
 export const PLAN_RARITIES = ["prismatic", "gold", "silver"] as const;
-export type PlanWhy = { kind: "fits"; tags: string[] } | { kind: "any" } | { kind: "strong" };
+export type PlanWhy =
+  | { kind: "fits"; tags: string[] }
+  | { kind: "any" }
+  | { kind: "strong" }
+  // empirical: from the champion's own numbers against the augment's usual edge
+  | { kind: "better" }
+  | { kind: "worse" }
+  | { kind: "par" }
+  | { kind: "rare" }
+  | { kind: "bestPick"; pick: string };
+
+/** Points a row must sit from the augment's usual edge, or a pick from the others, to be called out. */
+export const REASON_GAP = 2;
+
+/**
+ * The reason a measured row earns from numbers alone. "Relative lift" is the
+ * champion's lift with the augment (its WR with it minus its WR overall) less
+ * the augment's usual edge (its all-champion WR minus 50), so an augment that
+ * wins everywhere is not credited to this champion. Fable review 2026-10-27:
+ * across 38,110 Plan rows a kit-tag match moved this by ~0.3 points, while a
+ * third of measured rows sit 2+ points from zero.
+ */
+export function empiricalWhy(
+  mine: Pick<ChampionAugmentRow, "lift" | "games" | "stages">,
+  globalWr: number | null,
+  minGames: number,
+): PlanWhy | null {
+  if (mine.lift === null || globalWr === null) return null;
+  if (mine.games < minGames) return { kind: "rare" };
+  const rel = mine.lift - (globalWr - 50);
+  if (rel >= REASON_GAP) return { kind: "better" };
+  if (rel <= -REASON_GAP) return { kind: "worse" };
+  const picks = Object.entries(mine.stages)
+    .filter(([, s]) => s.games >= minGames)
+    .sort((a, b) => b[1].wr - a[1].wr);
+  if (picks.length >= 2 && picks[0][1].wr - picks[1][1].wr >= REASON_GAP) return { kind: "bestPick", pick: picks[0][0] };
+  return { kind: "par" };
+}
 
 export type PlanRow = {
   n: number;
@@ -51,6 +88,8 @@ export type ChampionPlan = {
   /** picks with a per-pick split (scope "champion"), ascending */
   picks: string[];
   minGames: number;
+  /** where each row's reason comes from: kit tags, or the champion's own numbers (champion scope only) */
+  reasons: "kit" | "empirical";
   columns: { rarity: (typeof PLAN_RARITIES)[number]; rows: PlanRow[] }[];
 };
 
@@ -82,8 +121,11 @@ export function buildChampionPlan(opts: {
   minGames?: number;
   /** used only for the display-name tie-break, so ordering is stable per locale */
   locale?: string;
+  /** "empirical" takes each measured row's reason from its numbers; kit tags remain the fallback */
+  reasons?: "kit" | "empirical";
 }): ChampionPlan {
   const { payload, championKit, catalog, stats, champion, locale, minGames = 0 } = opts;
+  const reasons = opts.reasons === "empirical" && champion ? "empirical" : "kit";
   const byId = new Map(catalog.filter((a) => a.augmentId).map((a) => [a.augmentId as string, a]));
   const kit = new Set(championKit);
   const collator = new Intl.Collator(locale || "en");
@@ -126,10 +168,12 @@ export function buildChampionPlan(opts: {
           stages: mine?.stages ?? {},
           // champion scope: PR is already the champion's own appearance rate
           seen: own ? null : card.pick,
-          why: hits.length ? { kind: "fits", tags: hits } : tags.length ? { kind: "strong" } : { kind: "any" },
+          why:
+            (reasons === "empirical" && mine ? empiricalWhy(mine, stats?.byId.get(card.id)?.wr ?? null, minGames) : null) ??
+            (hits.length ? { kind: "fits", tags: hits } : tags.length ? { kind: "strong" } : { kind: "any" }),
         };
       }),
   }));
   const picks = own ? [...new Set(champion!.rows.flatMap((r) => Object.keys(r.stages)))].sort((a, b) => Number(a) - Number(b)) : [];
-  return { patch: payload.meta.patch, scope: own ? "champion" : "global", picks, minGames, columns };
+  return { patch: payload.meta.patch, scope: own ? "champion" : "global", picks, minGames, reasons, columns };
 }

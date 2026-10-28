@@ -129,8 +129,27 @@ export function loadScorePack(): ScorePack | null {
   return cached;
 }
 
+type FeedAugmentRow = Feeds["augmentRows"][number] & { games?: number | null };
+
+/**
+ * ARAMKit publishes pick rate to two decimals, so an augment with a few
+ * thousand games reads 0% and the grader (pickRate > 0) drops it from every
+ * pool, even on champions the provider lists it for (Sound Barrier, Oct 26).
+ * Such a row gets its rate back from its game count, at the median
+ * rate-per-game of the rows that publish both.
+ */
+export function restoreRoundedPickRates<T extends FeedAugmentRow>(rows: T[]): T[] {
+  const ratios = rows
+    .filter((r) => r.pickRate > 0 && (r.games ?? 0) > 0)
+    .map((r) => r.pickRate / (r.games as number))
+    .sort((a, b) => a - b);
+  if (!ratios.length) return rows;
+  const perGame = ratios[Math.floor(ratios.length / 2)];
+  return rows.map((r) => (r.pickRate === 0 && (r.games ?? 0) > 0 ? { ...r, pickRate: (r.games as number) * perGame } : r));
+}
+
 function buildScorePack(): ScorePack | null {
-  const statsFeed = read<{ rows: Feeds["augmentRows"]; dataDate?: string }>("augment-stats-feed.json");
+  const statsFeed = read<{ rows: FeedAugmentRow[]; dataDate?: string }>("augment-stats-feed.json");
   const buildFeed = read<{
     patch: string;
     dataDate: string;
@@ -139,7 +158,7 @@ function buildScorePack(): ScorePack | null {
     provenance?: { provider?: string };
   }>("champion-build-feed.json");
   const feeds: Feeds = {
-    augmentRows: statsFeed.rows,
+    augmentRows: restoreRoundedPickRates(statsFeed.rows),
     champions: buildFeed.champions,
     championWinRates: buildFeed.semantics?.["augments[].winRate"]?.status ?? "unknown",
   };

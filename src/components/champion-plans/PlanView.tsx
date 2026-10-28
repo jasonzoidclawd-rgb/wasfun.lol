@@ -85,15 +85,29 @@ export function PlanView({ slug, champion, plan, provider }: { slug: string; cha
         ? t("wrNote_championSpecific", { source: provider.name })
         : "";
   const footnote = own
-    ? t("footnoteChampion", { champion, source: provider.name, min: plan.minGames })
+    ? t(plan.reasons === "empirical" ? "footnoteChampionEmpirical" : "footnoteChampion", { champion, source: provider.name, min: plan.minGames })
     : t(providerMessageKey("footnote", provider), { champion, wrNote }).replace(/ {2,}/g, " ");
 
-  const why = (r: PlanRow) =>
-    r.why.kind === "fits"
-      ? t("whyFits", { tags: r.why.tags.map((k) => (KIT.has(k) ? tb(`kitTag.${k}`) : k)).join(", ") })
-      : r.why.kind === "strong"
-        ? t("whyStrong")
-        : t("whyAny");
+  const why = ({ why: w }: PlanRow) => {
+    switch (w.kind) {
+      case "fits":
+        return t("whyFits", { tags: w.tags.map((k) => (KIT.has(k) ? tb(`kitTag.${k}`) : k)).join(", ") });
+      case "strong":
+        return t("whyStrong");
+      case "any":
+        return t("whyAny");
+      case "bestPick":
+        return t("whyBestPick", { champion, pick: w.pick });
+      case "better":
+        return t("whyBetter", { champion });
+      case "worse":
+        return t("whyWorse", { champion });
+      case "par":
+        return t("whyPar", { champion });
+      case "rare":
+        return t("whyRare", { champion });
+    }
+  };
 
   const status =
     m.viewer === "member"
