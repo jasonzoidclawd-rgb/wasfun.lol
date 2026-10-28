@@ -19,6 +19,7 @@ set -euo pipefail
 cd "$HOME"
 
 TARGET=x86_64-pc-windows-msvc
+unset CARGO_HOME RUSTUP_HOME
 export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:/opt/homebrew/opt/llvm/bin:/opt/homebrew/opt/lld/bin:$PATH"
 
 echo "user: $(id -un)"
@@ -31,18 +32,28 @@ if [ -n "$missing" ]; then
   exit 1
 fi
 
-if ! command -v rustup >/dev/null; then
-  echo "installing rustup for $(id -un)"
-  curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --no-modify-path
+# The release workflow only looks in ~/.cargo/bin, so a rustup or cargo-xwin
+# found elsewhere on PATH does not count (on Oct 28 one did, and the release
+# then found no Rust at all).
+for tool in rustup cargo-xwin; do
+  found="$(command -v "$tool" || true)"
+  [ -n "$found" ] && [ "$found" != "$HOME/.cargo/bin/$tool" ] && echo "note: ignoring $tool at $found"
+done
+if [ ! -x "$HOME/.cargo/bin/rustup" ]; then
+  echo "installing rustup for $(id -un) into $HOME/.cargo"
+  curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs |
+    env -u CARGO_HOME -u RUSTUP_HOME sh -s -- -y --profile minimal --no-modify-path
 fi
-rustup toolchain install stable --profile minimal
-rustup target add "$TARGET"
+"$HOME/.cargo/bin/rustup" toolchain install stable --profile minimal
+"$HOME/.cargo/bin/rustup" target add "$TARGET"
 
-if ! command -v cargo-xwin >/dev/null; then
-  cargo install --locked cargo-xwin
+if [ ! -x "$HOME/.cargo/bin/cargo-xwin" ]; then
+  "$HOME/.cargo/bin/cargo" install --locked cargo-xwin
 fi
 
 echo "ready:"
+ls "$HOME/.cargo/bin/rustup" "$HOME/.cargo/bin/cargo-xwin"
+"$HOME/.cargo/bin/rustup" target list --installed | grep -x "$TARGET"
 rustc --version
 cargo xwin --version
 makensis -VERSION
