@@ -18,10 +18,21 @@
 #      Losing the private key means shipped installs can never update again,
 #      so back it up outside GitHub. Never commit it.
 #
-# Release flow: bump the version in overlay/src-tauri/tauri.conf.json,
-# overlay/src-tauri/Cargo.toml and overlay/package.json, then push a tag
-# `overlay-v<version>` (e.g. `overlay-v0.2.0`). The tag's version is written
-# into the build, so the installed app, the installer and latest.json agree.
+# Builds on the self-hosted Mac mini runner: GitHub's Windows runners need
+# paid minutes, so the Windows installer is cross-compiled with cargo-xwin
+# (Tauri's "Windows from macOS" path). One-time runner setup, as the `ci`
+# user: scripts/setup-overlay-cross-build.sh.
+#
+# When it releases (overlay/scripts/release-plan.mjs):
+#   - after every successful Update Data run on main (only while the repo
+#     variable OVERLAY_AUTO_RELEASE is "on"), only when the game patch
+#     in public/data/pipeline-status.json differs from the one the last
+#     release carried (its latest.json notes end "· data <patch>"); version =
+#     last release + 1 patch, or tauri.conf.json's version when that is ahead;
+#   - a pushed tag `overlay-v<version>` releases exactly that version;
+#   - "Run workflow" always releases, past the last release.
+# The version is written into the build, so the installed app, the installer
+# and latest.json agree. Nothing is committed back to this repo.
 
 name: Release Overlay
 
@@ -29,92 +40,114 @@ on:
   push:
     tags:
       - "overlay-v*"
+  workflow_run:
+    workflows: ["Update Data"]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: release-overlay
+  cancel-in-progress: false
+
 jobs:
   release-windows-overlay:
     name: Build, sign and publish Windows overlay
-    runs-on: windows-latest
+    runs-on: [self-hosted, macOS, wasfun-ci]
+    # Data-triggered releases stay off until the owner sets the repo variable
+    # OVERLAY_AUTO_RELEASE to "on" (main still holds the pre-#124 overlay).
+    if: >-
+      github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.conclusion == 'success' && vars.OVERLAY_AUTO_RELEASE == 'on')
+    timeout-minutes: 90
+    env:
+      WINDOWS_TARGET: x86_64-pc-windows-msvc
+      # makensis aborts with std::bad_alloc under the C locale the runner
+      # service starts with.
+      LANG: en_US.UTF-8
+      LC_ALL: en_US.UTF-8
 
     steps:
       - name: Check out repository
         uses: actions/checkout@v5.0.1
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v5.0.0
         with:
-          node-version: "22"
-          cache: "npm"
-          cache-dependency-path: |
-            package-lock.json
-            overlay/package-lock.json
+          # After a data refresh, build what main holds now (the refresh's own
+          # data commit), not the commit the refresh started from.
+          ref: ${{ github.event_name == 'workflow_run' && 'main' || github.ref }}
 
-      - name: Set up Rust
-        shell: pwsh
-        run: |
-          rustup toolchain install stable --profile minimal
-          rustup default stable
-          rustc --version
-          cargo --version
-
-      - name: Install NSIS
-        shell: pwsh
-        run: choco install nsis -y --no-progress
-
-      - name: Install root dependencies
-        run: npm ci
-
-      - name: Install overlay dependencies
-        working-directory: overlay
-        run: npm ci
-
-      - name: Run overlay tests
-        working-directory: overlay
-        run: npm test
-
-      - name: Build overlay renderer
-        working-directory: overlay
-        run: npm run build
-
-      - name: Run Rust tests
-        working-directory: overlay/src-tauri
-        run: cargo test
-
-      - name: Audit renderer artifacts
-        working-directory: overlay
-        run: npm run audit:windows-artifact
-
-      - name: Resolve release tag and version
+      - name: Decide whether to release
         id: release
         shell: bash
         env:
+          EVENT: ${{ github.event_name }}
           REF_NAME: ${{ github.ref_name }}
           REF_TYPE: ${{ github.ref_type }}
         run: |
           set -euo pipefail
-          if [ "$REF_TYPE" = "tag" ]; then
-            tag="$REF_NAME"
-          else
-            # Manual run: release the version the config already carries.
-            version="$(node -p "require('./overlay/src-tauri/tauri.conf.json').version")"
-            tag="overlay-v${version}"
-          fi
-          case "$tag" in
-            overlay-v*) ;;
-            *) echo "Tag '$tag' must start with overlay-v" >&2; exit 1 ;;
+          case "$EVENT" in
+            push) [ "$REF_TYPE" = "tag" ] || { echo "push without a tag" >&2; exit 1; }; trigger=tag ;;
+            workflow_run) trigger=data ;;
+            *) trigger=manual ;;
           esac
-          version="${tag#overlay-v}"
-          if ! printf '%s' "$version" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+([-+][0-9A-Za-z.-]+)?$'; then
-            echo "Tag '$tag' does not carry a semver version" >&2
+          node overlay/scripts/release-plan.mjs "$trigger" "$REF_NAME"
+          grep -q '^release=true$' "$GITHUB_OUTPUT" || echo "::notice title=No overlay release::$(sed -n 's/^reason=//p' "$GITHUB_OUTPUT")"
+
+      - name: Check cross-build toolchain
+        if: steps.release.outputs.release == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          # The runner's launchd service has a bare PATH; add the ci user's
+          # rustup/cargo and Homebrew's LLVM (clang-cl, lld-link, llvm-rc).
+          # Homebrew's llvm is keg-only and ships no lld-link; lld is its own formula.
+          for dir in "$HOME/.cargo/bin" /opt/homebrew/bin /opt/homebrew/opt/llvm/bin /opt/homebrew/opt/lld/bin; do
+            [ -d "$dir" ] && echo "$dir" >> "$GITHUB_PATH" && export PATH="$dir:$PATH"
+          done
+          missing=""
+          for tool in node npm cargo rustup cargo-xwin makensis clang-cl lld-link; do
+            command -v "$tool" >/dev/null || missing="$missing $tool"
+          done
+          rustup target list --installed | grep -qx "$WINDOWS_TARGET" || missing="$missing rust-target:$WINDOWS_TARGET"
+          if [ -n "$missing" ]; then
+            echo "::error title=Cross-build toolchain::missing:$missing. Run scripts/setup-overlay-cross-build.sh as the ci user on the Mac mini."
             exit 1
           fi
-          echo "tag=$tag" >> "$GITHUB_OUTPUT"
-          echo "version=$version" >> "$GITHUB_OUTPUT"
+          node --version; cargo --version; cargo xwin --version; makensis -VERSION
+
+      - name: Install root dependencies
+        if: steps.release.outputs.release == 'true'
+        run: npm ci
+
+      - name: Install overlay dependencies
+        if: steps.release.outputs.release == 'true'
+        working-directory: overlay
+        run: npm ci
+
+      - name: Run overlay tests
+        if: steps.release.outputs.release == 'true'
+        working-directory: overlay
+        run: npm test
+
+      - name: Build overlay renderer
+        if: steps.release.outputs.release == 'true'
+        working-directory: overlay
+        run: npm run build
+
+      - name: Run Rust tests
+        if: steps.release.outputs.release == 'true'
+        working-directory: overlay/src-tauri
+        run: cargo test
+
+      - name: Audit renderer artifacts
+        if: steps.release.outputs.release == 'true'
+        working-directory: overlay
+        run: npm run audit:windows-artifact
 
       - name: Check updater signing configuration
+        if: steps.release.outputs.release == 'true'
         shell: bash
         env:
           TAURI_UPDATER_PUBKEY: ${{ vars.TAURI_UPDATER_PUBKEY }}
@@ -130,6 +163,7 @@ jobs:
       # the public key are malformed. Errors are raised as annotations so they
       # show on the run summary; nothing secret is echoed (lengths only).
       - name: Check updater signing key
+        if: steps.release.outputs.release == 'true'
         working-directory: overlay
         shell: bash
         env:
@@ -147,7 +181,7 @@ jobs:
           fi
           # Non-secret fingerprints so the owner can compare with the local files:
           #   shasum -a 256 ~/.tauri/<name>.key | cut -c1-8
-          key_fp="$(printf '%s' "$TAURI_SIGNING_PRIVATE_KEY" | tr -d '\r\n ' | sha256sum | cut -c1-8)"
+          key_fp="$(printf '%s' "$TAURI_SIGNING_PRIVATE_KEY" | tr -d '\r\n ' | shasum -a 256 | cut -c1-8)"
           pw_trim="$(printf '%s' "$TAURI_SIGNING_PRIVATE_KEY_PASSWORD" | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//')"
           pw_ws="no"; [ "$pw_trim" != "$TAURI_SIGNING_PRIVATE_KEY_PASSWORD" ] && pw_ws="yes"
           echo "::notice title=Signing inputs::private key sha256 prefix ${key_fp}, ${#TAURI_SIGNING_PRIVATE_KEY} chars; password ${#TAURI_SIGNING_PRIVATE_KEY_PASSWORD} chars, surrounding whitespace: ${pw_ws}; pubkey ${#TAURI_UPDATER_PUBKEY} chars"
@@ -164,6 +198,7 @@ jobs:
           exit "$fail"
 
       - name: Build signed Windows installer
+        if: steps.release.outputs.release == 'true'
         working-directory: overlay
         shell: bash
         env:
@@ -174,28 +209,34 @@ jobs:
         run: |
           set -euo pipefail
           config="$(node -e '
+            // On a macOS host the CLI refuses `--bundles nsis`; the bundle
+            // target is set here instead.
             const override = {
               version: process.env.RELEASE_VERSION,
+              bundle: { targets: ["nsis"] },
               plugins: { updater: { pubkey: process.env.TAURI_UPDATER_PUBKEY } },
             };
             process.stdout.write(JSON.stringify(override));
           ')"
-          if ! npx tauri build --bundles nsis --config "$config" 2>&1 | tee tauri-build.log; then
+          if ! npx tauri build --runner cargo-xwin --target "$WINDOWS_TARGET" --config "$config" 2>&1 | tee tauri-build.log; then
             echo "::error title=tauri build failed::$(grep -v '^\s*$' tauri-build.log | tail -n 1 | tr -d '\r')"
             grep -v '^\s*$' tauri-build.log | tail -n 40 | tr -d '\r' | while IFS= read -r line; do echo "::error::$line"; done
             exit 1
           fi
 
       - name: Audit packaged artifacts
+        if: steps.release.outputs.release == 'true'
         working-directory: overlay
         run: npm run audit:windows-artifact
 
       - name: Write latest.json
+        if: steps.release.outputs.release == 'true'
         id: manifest
         shell: bash
         env:
           RELEASE_TAG: ${{ steps.release.outputs.tag }}
           RELEASE_VERSION: ${{ steps.release.outputs.version }}
+          RELEASE_NOTES: ${{ steps.release.outputs.notes }}
         run: |
           set -euo pipefail
           node <<'NODE'
@@ -204,7 +245,7 @@ jobs:
 
           const tag = process.env.RELEASE_TAG;
           const version = process.env.RELEASE_VERSION;
-          const nsisDir = path.join("overlay", "src-tauri", "target", "release", "bundle", "nsis");
+          const nsisDir = path.join("overlay", "src-tauri", "target", process.env.WINDOWS_TARGET, "release", "bundle", "nsis");
           const installers = fs.readdirSync(nsisDir).filter((name) => name.endsWith("-setup.exe"));
           if (installers.length !== 1) {
             throw new Error(`expected exactly one NSIS installer, found: ${installers.join(", ") || "none"}`);
@@ -226,7 +267,7 @@ jobs:
 
           const manifest = {
             version,
-            notes: `wasfun.lol overlay ${version}`,
+            notes: process.env.RELEASE_NOTES,
             pub_date: new Date().toISOString(),
             platforms: {
               "windows-x86_64": {
@@ -241,6 +282,7 @@ jobs:
           NODE
 
       - name: Publish to wasfun.lol-releases
+        if: steps.release.outputs.release == 'true'
         uses: softprops/action-gh-release@v2
         with:
           repository: jasonzoidclawd-rgb/wasfun.lol-releases
