@@ -1,0 +1,333 @@
+{
+  "schemaVersion": 1,
+  "source": "Riot patch notes (patch-metadata.json modeNotes.mayhem) matched to CommunityDragon cherry-augments.json",
+  "manifests": [
+    {
+      "schemaVersion": 1,
+      "patch": "26.21",
+      "source": "riot-notes",
+      "sourceUrl": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-21-notes",
+      "cdragonDiffNeedsSecondSource": true,
+      "undo": {
+        "providerMinGames": 1000
+      },
+      "additions": {
+        "listedAt": "2026-10-20",
+        "corroborationWindowDays": 14,
+        "rows": [
+          {
+            "augmentId": "BlueBarrier",
+            "rosterId": 3051,
+            "name": "Blue Barrier",
+            "rarity": "silver",
+            "listedName": "Blue Barrier"
+          },
+          {
+            "augmentId": "FlowOfSpirit",
+            "rosterId": 3085,
+            "name": "Flow of Spirit",
+            "rarity": "silver",
+            "listedName": "Flow of Spirit"
+          },
+          {
+            "augmentId": "Fruitify",
+            "rosterId": 3121,
+            "name": "Fruitify",
+            "rarity": "silver",
+            "listedName": "Fruitify"
+          },
+          {
+            "augmentId": "GiftoftheDrowned",
+            "rosterId": 3063,
+            "name": "Gift of the Drowned",
+            "rarity": "silver",
+            "listedName": "Gift of the Drowned"
+          },
+          {
+            "augmentId": "HandsOffTheTalent",
+            "rosterId": 3052,
+            "name": "Hands off the Talent",
+            "rarity": "silver",
+            "listedName": "Hands Off The Talent"
+          },
+          {
+            "augmentId": "LichBrain",
+            "rosterId": 3094,
+            "name": "Lich Brain",
+            "rarity": "silver",
+            "listedName": "Lich Brain"
+          },
+          {
+            "augmentId": "LonelyWarrior",
+            "rosterId": 3134,
+            "name": "Lonely Warrior",
+            "rarity": "silver",
+            "listedName": "Lonely Warrior"
+          },
+          {
+            "augmentId": "NoManaNoProblem",
+            "rosterId": 3059,
+            "name": "No Mana, No Problem",
+            "rarity": "silver",
+            "listedName": "No Mana, No Problem"
+          },
+          {
+            "augmentId": "Sound_Barrier",
+            "rosterId": 3025,
+            "name": "Sound Barrier",
+            "rarity": "silver",
+            "listedName": "Sound Barrier"
+          },
+          {
+            "augmentId": "UltimateRecursion",
+            "rosterId": 3055,
+            "name": "Ultimate Recursion",
+            "rarity": "silver",
+            "listedName": "Ultimate Recursion"
+          },
+          {
+            "augmentId": "ArcaneAxiom",
+            "rosterId": 3118,
+            "name": "Arcane Axiom",
+            "rarity": "gold",
+            "listedName": "Arcane Axiom"
+          },
+          {
+            "augmentId": "ArmoredImpact",
+            "rosterId": 3049,
+            "name": "Armored Impact",
+            "rarity": "gold",
+            "listedName": "Armored Impact"
+          },
+          {
+            "augmentId": "BEES",
+            "rosterId": 3086,
+            "name": "BEES!!!",
+            "rarity": "gold",
+            "listedName": "BEES!!!"
+          },
+          {
+            "augmentId": "BrassBlast",
+            "rosterId": 3071,
+            "name": "Brass Blast",
+            "rarity": "gold",
+            "listedName": "Brass Blast"
+          },
+          {
+            "augmentId": "CrimsonCobalt",
+            "rosterId": 3088,
+            "name": "CRIMSON COBALT",
+            "rarity": "gold",
+            "listedName": "CRIMSON COBALT"
+          },
+          {
+            "augmentId": "DoubleTime",
+            "rosterId": 3036,
+            "name": "Double Time",
+            "rarity": "gold",
+            "listedName": "Double Time"
+          },
+          {
+            "augmentId": "EnchantingButterflies",
+            "rosterId": 3163,
+            "name": "Enchanting Butterflies",
+            "rarity": "gold",
+            "listedName": "Enchanting Butterflies"
+          },
+          {
+            "augmentId": "GetJinxed",
+            "rosterId": 3004,
+            "name": "Get Jinxed",
+            "rarity": "gold",
+            "listedName": "Get Jinxed"
+          },
+          {
+            "augmentId": "HeavyIsTheCrown",
+            "rosterId": 3132,
+            "name": "Heavy Is The Crown",
+            "rarity": "gold",
+            "listedName": "Heavy Is The Crown"
+          },
+          {
+            "augmentId": "JeweledBracelet",
+            "rosterId": 3123,
+            "name": "Jeweled Bracelet",
+            "rarity": "gold",
+            "listedName": "Jeweled Bracelet"
+          },
+          {
+            "augmentId": "Recoil",
+            "rosterId": 3075,
+            "name": "Recoil",
+            "rarity": "gold",
+            "listedName": "Recoil"
+          },
+          {
+            "augmentId": "Salvation",
+            "rosterId": 3039,
+            "name": "Salvation",
+            "rarity": "gold",
+            "listedName": "Salvation"
+          },
+          {
+            "augmentId": "SapMagic",
+            "rosterId": 3129,
+            "name": "Sap Magic",
+            "rarity": "gold",
+            "listedName": "Sap Magic"
+          },
+          {
+            "augmentId": "StillHere",
+            "rosterId": 3131,
+            "name": "Still Here",
+            "rarity": "gold",
+            "listedName": "Still Here"
+          },
+          {
+            "augmentId": "TakeemDownDownDown",
+            "rosterId": 3116,
+            "name": "Take'em Down Down Down",
+            "rarity": "gold",
+            "listedName": "Take’em Down Down Down"
+          },
+          {
+            "augmentId": "TheBoomAndTheBass",
+            "rosterId": 3078,
+            "name": "The Boom and the Bass",
+            "rarity": "gold",
+            "listedName": "The Boom and the Bass"
+          },
+          {
+            "augmentId": "TickleMonster",
+            "rosterId": 3058,
+            "name": "Tickle Monster",
+            "rarity": "gold",
+            "listedName": "Tickle Monster"
+          },
+          {
+            "augmentId": "Upgrade_Stormsurge",
+            "rosterId": 3150,
+            "name": "Upgrade Stormsurge",
+            "rarity": "gold",
+            "listedName": "Upgrade: Stormsurge"
+          },
+          {
+            "augmentId": "WeaponOfDestiny",
+            "rosterId": 3081,
+            "name": "Weapon of Destiny",
+            "rarity": "gold",
+            "listedName": "Weapon Of Destiny"
+          },
+          {
+            "augmentId": "BigShot",
+            "rosterId": 3018,
+            "name": "Big Shot",
+            "rarity": "prismatic",
+            "listedName": "Big Shot"
+          },
+          {
+            "augmentId": "BouncingBees",
+            "rosterId": 3048,
+            "name": "Bouncing Bees",
+            "rarity": "prismatic",
+            "listedName": "Bouncing Bees"
+          },
+          {
+            "augmentId": "GroupHug",
+            "rosterId": 3149,
+            "name": "Group Hug",
+            "rarity": "prismatic",
+            "listedName": "Group Hug"
+          },
+          {
+            "augmentId": "MoshMonster",
+            "rosterId": 3053,
+            "name": "Mosh Monster",
+            "rarity": "prismatic",
+            "listedName": "Mosh Monster"
+          },
+          {
+            "augmentId": "ThirdTimesTheHarm",
+            "rosterId": 3016,
+            "name": "Third Times the Harm",
+            "rarity": "prismatic",
+            "listedName": "Third Times The Harm"
+          },
+          {
+            "augmentId": "Totentanz",
+            "rosterId": 3079,
+            "name": "Totentanz",
+            "rarity": "prismatic",
+            "listedName": "Totentanz"
+          }
+        ]
+      },
+      "removals": [
+        {
+          "augmentId": "BloodMoneyBurn",
+          "listedName": "Combusting Interest"
+        },
+        {
+          "augmentId": "CritNCast",
+          "listedName": "Crit 'n Cast"
+        },
+        {
+          "augmentId": "CriticalMissile",
+          "listedName": "Critical Missile"
+        },
+        {
+          "augmentId": "DimensionShift_Active",
+          "listedName": "Dimension Shift"
+        },
+        {
+          "augmentId": "ARAM_DropBear",
+          "listedName": "DropBear"
+        },
+        {
+          "augmentId": "ARAM_Dropkick",
+          "listedName": "Dropkick"
+        },
+        {
+          "augmentId": "BrushPower",
+          "listedName": "Hide on Bush"
+        },
+        {
+          "augmentId": "ARAM_HighRoller",
+          "listedName": "High Roller"
+        },
+        {
+          "augmentId": "Equilibrium",
+          "listedName": "Our Healing"
+        },
+        {
+          "augmentId": "PoroCharge_Active",
+          "listedName": "Poro Stampede"
+        },
+        {
+          "augmentId": "ARAM_SpiritualPurification",
+          "listedName": "Spiritual Purification"
+        },
+        {
+          "augmentId": "SkipTheBasics",
+          "listedName": "Ult Bot"
+        }
+      ]
+    }
+  ],
+  "report": {
+    "26.21": {
+      "additions": 35,
+      "removals": 12,
+      "unmatched": [
+        {
+          "kind": "removed",
+          "name": "Fan the Hammer",
+          "registryIds": [
+            "ARAM_FanTheHammer",
+            "FanTheHammer"
+          ]
+        }
+      ]
+    }
+  }
+}
