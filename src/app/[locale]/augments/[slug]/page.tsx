@@ -307,10 +307,10 @@ export default async function AugmentDetailPage({
                 <AlsoCalled kind="augments" entityKey={augment.slug} locale={locale} />
               </div>
             </div>
-            <div className="flex flex-col items-start gap-2.5">
+            <div className="flex flex-col items-start gap-2.5 max-md:w-full">
               {stat && (stat.wr != null || stat.pr != null) && (
-                <div className="bc-stats [&>*]:flex-auto">
-                  {/* On a narrow phone the grade wraps under the rates; each part then fills its row instead of leaving an empty cell. */}
+                <div className="bc-stats max-md:w-full [&>*]:flex-auto">
+                  {/* Phones: the box spans the content width, and if the grade wraps under the rates each part fills its row (no empty cell). */}
                   <div className="px-4 pb-3.5 pt-3 sm:px-5">
                     <div className="flex items-baseline gap-2">
                       <span className="font-display text-[44px] font-extrabold leading-none text-[var(--color-text-primary)] tabular">
