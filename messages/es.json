@@ -1148,8 +1148,7 @@
     "privacyRetention": "Los datos subidos sin procesar se eliminan después de 30 días; a largo plazo solo se conservan agregados anonimizados.",
     "historyRow": "Ronda {round} · {mode} · {date}",
     "overlayTitle": "Superposición",
-    "overlayHasAccess": "Tu acceso incluye la superposición para Windows.",
-    "overlayNoAccess": "La superposición para Windows está abierta a probadores. Un código de probador desbloquea la descarga.",
+    "overlayHasAccess": "Tu cuenta puede descargar la superposición para Windows.",
     "overlayOpen": "Ir a la superposición"
   },
   "companion": {
@@ -1444,13 +1443,9 @@
     "notYet": "Aún no está disponible.",
     "getTitle": "Consigue la superposición",
     "stepSignIn": "Inicia sesión",
-    "stepCode": "Código de probador",
     "stepDownload": "Descarga",
-    "signInBody": "La superposición está en pruebas. Inicia sesión con Google y luego introduce tu código de probador.",
-    "codeBody": "Los probadores usan la superposición gratis. Introduce el código que recibiste.",
-    "requestCode": "¿Aún no tienes código? Pide uno →",
+    "signInBody": "La superposición es gratis mientras está en pruebas. Inicia sesión con Google para descargarla.",
     "readyBody": "Ya tienes acceso. Descarga el instalador y ejecútalo.",
-    "accessUntil": "Acceso hasta el {date}.",
     "setupTitle": "Antes de tu primera partida",
     "setupBorderless": "En la configuración de video de League, pon el Modo de ventana en Sin bordes. En pantalla completa la superposición no se ve.",
     "setupFront": "La superposición solo se dibuja mientras League es la ventana en primer plano.",
@@ -1489,7 +1484,7 @@
     "headlinersTitle": "Artistas principales",
     "headlinersBody": "Cada banda de ARAM: Caos y la regla que añade a la partida.",
     "overlayTitle": "Superposición",
-    "overlayBody": "Notas en tus cartas de aumento durante la partida, para Windows. Por ahora solo para probadores."
+    "overlayBody": "Notas en tus cartas de aumento durante la partida, para Windows. Gratis mientras está en pruebas."
   },
   "bc": {
     "rarity": {

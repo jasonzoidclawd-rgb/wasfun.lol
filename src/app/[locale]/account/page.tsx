@@ -5,7 +5,6 @@ import { GoogleSignInButton } from "@/components/auth/GoogleSignInButton";
 import { Link } from "@/i18n/navigation";
 import {
   pickActiveEntitlement,
-  pickActiveOverlayDownloadEntitlement,
   type EntitlementRow,
 } from "@/lib/entitlements/core";
 import { createClient } from "@/lib/supabase/server";
@@ -114,7 +113,6 @@ export default async function AccountPage({
   const rows = (entitlementRows as EntitlementRow[]) ?? [];
   const now = new Date();
   const verdict = pickActiveEntitlement(rows, now);
-  const downloadVerdict = pickActiveOverlayDownloadEntitlement(rows, now);
   const activeRow = verdict.active
     ? rows.find((row) => row.kind === verdict.entitlement.kind && row.status === "active")
     : undefined;
@@ -171,7 +169,7 @@ export default async function AccountPage({
       <section className="bc-card p-5">
         <h2 className="bc-label">{t("overlayTitle")}</h2>
         <p className="mt-2.5 text-[15px] text-[var(--color-text-secondary)]">
-          {downloadVerdict.active ? t("overlayHasAccess") : t("overlayNoAccess")}
+          {t("overlayHasAccess")}
         </p>
         <Link href="/overlay" className="bc-link mt-3.5 inline-block text-[13px]">
           {t("overlayOpen")} →

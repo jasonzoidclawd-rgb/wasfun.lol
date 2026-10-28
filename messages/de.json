@@ -1148,8 +1148,7 @@
     "privacyRetention": "Rohe Uploads werden nach 30 Tagen gelöscht; langfristig bleiben nur anonymisierte Aggregate.",
     "historyRow": "Runde {round} · {mode} · {date}",
     "overlayTitle": "Overlay",
-    "overlayHasAccess": "Dein Zugang umfasst das Windows-Overlay.",
-    "overlayNoAccess": "Das Windows-Overlay ist für Tester offen. Ein Tester-Code schaltet den Download frei.",
+    "overlayHasAccess": "Mit deinem Konto kannst du das Windows-Overlay herunterladen.",
     "overlayOpen": "Zum Overlay"
   },
   "companion": {
@@ -1444,13 +1443,9 @@
     "notYet": "Noch nicht verfügbar.",
     "getTitle": "Overlay holen",
     "stepSignIn": "Anmelden",
-    "stepCode": "Tester-Code",
     "stepDownload": "Herunterladen",
-    "signInBody": "Das Overlay ist in der Testphase. Melde dich mit Google an und gib dann deinen Tester-Code ein.",
-    "codeBody": "Tester nutzen das Overlay kostenlos. Gib den Code ein, den du erhalten hast.",
-    "requestCode": "Noch keinen Code? Frag nach einem →",
+    "signInBody": "Das Overlay ist während der Testphase kostenlos. Melde dich mit Google an, um es herunterzuladen.",
     "readyBody": "Du bist dabei. Lade den Installer herunter und starte ihn.",
-    "accessUntil": "Zugang bis {date}.",
     "setupTitle": "Vor deinem ersten Spiel",
     "setupBorderless": "Stelle in den Videoeinstellungen von League den Fenstermodus auf „Rahmenlos“. Im Vollbild ist das Overlay nicht sichtbar.",
     "setupFront": "Das Overlay zeichnet nur, solange League das Fenster im Vordergrund ist.",
@@ -1489,7 +1484,7 @@
     "headlinersTitle": "Headliner",
     "headlinersBody": "Jede Chaos-Band und die Regel, die sie einem Spiel hinzufügt.",
     "overlayTitle": "Overlay",
-    "overlayBody": "Bewertungen auf deinen Augmentierungskarten im Spiel, für Windows. Vorerst nur für Tester."
+    "overlayBody": "Bewertungen auf deinen Augmentierungskarten im Spiel, für Windows. Kostenlos während der Testphase."
   },
   "bc": {
     "rarity": {

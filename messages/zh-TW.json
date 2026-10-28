@@ -1067,8 +1067,7 @@
     "signInCta": "使用 Google 登入",
     "historyRow": "第 {round} 回合 · {mode} · {date}",
     "overlayTitle": "覆蓋層",
-    "overlayHasAccess": "你的權限包含 Windows 覆蓋層。",
-    "overlayNoAccess": "Windows 覆蓋層目前開放給測試者。輸入測試碼即可下載。",
+    "overlayHasAccess": "你的帳號可以下載 Windows 覆蓋層。",
     "overlayOpen": "前往覆蓋層"
   },
   "companion": {
@@ -1444,13 +1443,9 @@
     "notYet": "尚未提供。",
     "getTitle": "取得覆蓋層",
     "stepSignIn": "登入",
-    "stepCode": "測試碼",
     "stepDownload": "下載",
-    "signInBody": "覆蓋層正在測試中。請先用 Google 登入，再輸入測試碼。",
-    "codeBody": "測試者可免費使用覆蓋層。請輸入你收到的代碼。",
-    "requestCode": "還沒有代碼？申請一個 →",
+    "signInBody": "覆蓋層在測試期間免費。用 Google 登入即可下載。",
     "readyBody": "準備就緒。下載安裝程式並執行。",
-    "accessUntil": "可使用至 {date}。",
     "setupTitle": "第一場之前",
     "setupBorderless": "在英雄聯盟的影像設定中，把視窗模式設為「無邊框」。全螢幕模式下覆蓋層不會顯示。",
     "setupFront": "只有當英雄聯盟是最前面的視窗時，覆蓋層才會顯示。",
@@ -1489,7 +1484,7 @@
     "headlinersTitle": "主秀英雄",
     "headlinersBody": "每個隨機單中：大混戰樂團，以及它為對局加入的規則。",
     "overlayTitle": "覆蓋層",
-    "overlayBody": "在遊戲中的增幅裝置卡上顯示評級，適用於 Windows。目前僅限測試者。"
+    "overlayBody": "在遊戲中的增幅裝置卡上顯示評級，適用於 Windows。測試期間免費。"
   },
   "bc": {
     "rarity": {

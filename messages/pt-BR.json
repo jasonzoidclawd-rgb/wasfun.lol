@@ -1148,8 +1148,7 @@
     "privacyRetention": "Os envios brutos são excluídos após 30 dias; só agregados sem identificação são mantidos a longo prazo.",
     "historyRow": "Rodada {round} · {mode} · {date}",
     "overlayTitle": "Overlay",
-    "overlayHasAccess": "Seu acesso inclui o overlay para Windows.",
-    "overlayNoAccess": "O overlay para Windows está aberto a testadores. Um código de testador libera o download.",
+    "overlayHasAccess": "Sua conta pode baixar o overlay para Windows.",
     "overlayOpen": "Ir para o overlay"
   },
   "companion": {
@@ -1444,13 +1443,9 @@
     "notYet": "Ainda não disponível.",
     "getTitle": "Baixe o overlay",
     "stepSignIn": "Entrar",
-    "stepCode": "Código de testador",
     "stepDownload": "Baixar",
-    "signInBody": "O overlay está em teste. Entre com o Google e depois digite seu código de testador.",
-    "codeBody": "Testadores usam o overlay de graça. Digite o código que você recebeu.",
-    "requestCode": "Ainda sem código? Peça um →",
+    "signInBody": "O overlay é gratuito enquanto está em teste. Entre com o Google para baixá-lo.",
     "readyBody": "Tudo certo. Baixe o instalador e execute-o.",
-    "accessUntil": "Acesso até {date}.",
     "setupTitle": "Antes da sua primeira partida",
     "setupBorderless": "Nas configurações de vídeo do League, defina o Modo de janela como Sem bordas. Em tela cheia o overlay fica oculto.",
     "setupFront": "O overlay só aparece enquanto o League é a janela em primeiro plano.",
@@ -1489,7 +1484,7 @@
     "headlinersTitle": "Headliners",
     "headlinersBody": "Cada banda do ARAM: Desordem e a regra que ela adiciona à partida.",
     "overlayTitle": "Overlay",
-    "overlayBody": "Notas nas suas cartas de Aprimoramento durante a partida, para Windows. Por enquanto, só para testadores."
+    "overlayBody": "Notas nas suas cartas de Aprimoramento durante a partida, para Windows. Grátis enquanto está em teste."
   },
   "bc": {
     "rarity": {

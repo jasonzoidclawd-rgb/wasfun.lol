@@ -1148,8 +1148,7 @@
     "privacyRetention": "Dữ liệu tải lên thô bị xóa sau 30 ngày; chỉ dữ liệu tổng hợp đã ẩn danh được lưu lâu dài.",
     "historyRow": "Vòng {round} · {mode} · {date}",
     "overlayTitle": "Overlay",
-    "overlayHasAccess": "Quyền truy cập của bạn có overlay cho Windows.",
-    "overlayNoAccess": "Overlay cho Windows đang mở cho người thử nghiệm. Mã thử nghiệm sẽ mở khóa bản tải.",
+    "overlayHasAccess": "Tài khoản của bạn có thể tải overlay cho Windows.",
     "overlayOpen": "Đến trang overlay"
   },
   "companion": {
@@ -1444,13 +1443,9 @@
     "notYet": "Chưa có.",
     "getTitle": "Tải overlay",
     "stepSignIn": "Đăng nhập",
-    "stepCode": "Mã thử nghiệm",
     "stepDownload": "Tải xuống",
-    "signInBody": "Overlay đang thử nghiệm. Đăng nhập bằng Google, rồi nhập mã thử nghiệm của bạn.",
-    "codeBody": "Người thử nghiệm dùng overlay miễn phí. Nhập mã bạn đã nhận.",
-    "requestCode": "Chưa có mã? Xin mã →",
+    "signInBody": "Overlay miễn phí trong thời gian thử nghiệm. Đăng nhập bằng Google để tải về.",
     "readyBody": "Xong. Tải trình cài đặt và chạy nó.",
-    "accessUntil": "Truy cập đến {date}.",
     "setupTitle": "Trước trận đầu tiên",
     "setupBorderless": "Trong cài đặt hình ảnh của Liên Minh, đặt Chế độ cửa sổ thành Không viền. Ở chế độ toàn màn hình overlay sẽ bị ẩn.",
     "setupFront": "Overlay chỉ hiển thị khi Liên Minh là cửa sổ ở phía trước.",
@@ -1489,7 +1484,7 @@
     "headlinersTitle": "Nghệ Sĩ Chính",
     "headlinersBody": "Mọi ban nhạc trong Mayhem và luật nó thêm vào trận đấu.",
     "overlayTitle": "Overlay",
-    "overlayBody": "Điểm xếp hạng trên thẻ Lõi Nâng Cấp ngay trong trận, cho Windows. Hiện chỉ dành cho người thử nghiệm."
+    "overlayBody": "Điểm xếp hạng trên thẻ Lõi Nâng Cấp ngay trong trận, cho Windows. Miễn phí trong thời gian thử nghiệm."
   },
   "bc": {
     "rarity": {

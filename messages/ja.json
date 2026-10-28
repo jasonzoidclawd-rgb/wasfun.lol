@@ -1067,8 +1067,7 @@
     "signInCta": "Google でサインイン",
     "historyRow": "ラウンド {round} · {mode} · {date}",
     "overlayTitle": "オーバーレイ",
-    "overlayHasAccess": "あなたの権限には Windows 用オーバーレイが含まれます。",
-    "overlayNoAccess": "Windows 用オーバーレイはテスターに公開中です。テスターコードでダウンロードできるようになります。",
+    "overlayHasAccess": "このアカウントで Windows 用オーバーレイをダウンロードできます。",
     "overlayOpen": "オーバーレイへ"
   },
   "companion": {
@@ -1444,13 +1443,9 @@
     "notYet": "まだ提供していません。",
     "getTitle": "オーバーレイを入手",
     "stepSignIn": "サインイン",
-    "stepCode": "テスターコード",
     "stepDownload": "ダウンロード",
-    "signInBody": "オーバーレイはテスト中です。Google でサインインしてから、テスターコードを入力してください。",
-    "codeBody": "テスターはオーバーレイを無料で使えます。届いたコードを入力してください。",
-    "requestCode": "コードをお持ちでない方はこちらから依頼 →",
+    "signInBody": "オーバーレイはテスト期間中無料です。Google でサインインするとダウンロードできます。",
     "readyBody": "準備完了です。インストーラーをダウンロードして実行してください。",
-    "accessUntil": "{date} まで利用できます。",
     "setupTitle": "最初の試合の前に",
     "setupBorderless": "League のビデオ設定でウィンドウモードを「ボーダーレス」にしてください。フルスクリーンではオーバーレイが表示されません。",
     "setupFront": "オーバーレイは League が最前面のウィンドウのときだけ表示されます。",
@@ -1489,7 +1484,7 @@
     "headlinersTitle": "ヘッドライナー",
     "headlinersBody": "メイヘムの各バンドと、試合に加わるルール。",
     "overlayTitle": "オーバーレイ",
-    "overlayBody": "ゲーム中のオーグメントカードに評価を表示。Windows 用。現在はテスター限定です。"
+    "overlayBody": "ゲーム中のオーグメントカードに評価を表示。Windows 用。テスト期間中は無料です。"
   },
   "bc": {
     "rarity": {

@@ -1148,8 +1148,7 @@
     "privacyRetention": "Les envois bruts sont supprimés au bout de 30 jours ; seuls les agrégats anonymisés sont conservés à long terme.",
     "historyRow": "Manche {round} · {mode} · {date}",
     "overlayTitle": "Overlay",
-    "overlayHasAccess": "Votre accès comprend l'overlay Windows.",
-    "overlayNoAccess": "L'overlay Windows est ouvert aux testeurs. Un code testeur débloque le téléchargement.",
+    "overlayHasAccess": "Votre compte peut télécharger l'overlay Windows.",
     "overlayOpen": "Aller à l'overlay"
   },
   "companion": {
@@ -1444,13 +1443,9 @@
     "notYet": "Pas encore disponible.",
     "getTitle": "Obtenir l'overlay",
     "stepSignIn": "Connexion",
-    "stepCode": "Code testeur",
     "stepDownload": "Téléchargement",
-    "signInBody": "L'overlay est en test. Connectez-vous avec Google, puis saisissez votre code testeur.",
-    "codeBody": "Les testeurs utilisent l'overlay gratuitement. Saisissez le code que vous avez reçu.",
-    "requestCode": "Pas encore de code ? Demandez-en un →",
+    "signInBody": "L'overlay est gratuit pendant la phase de test. Connectez-vous avec Google pour le télécharger.",
     "readyBody": "C'est bon. Téléchargez l'installateur et lancez-le.",
-    "accessUntil": "Accès jusqu'au {date}.",
     "setupTitle": "Avant votre première partie",
     "setupBorderless": "Dans les paramètres vidéo de League, réglez le Mode fenêtré sur Sans bordure. En plein écran, l'overlay est masqué.",
     "setupFront": "L'overlay ne s'affiche que lorsque League est la fenêtre au premier plan.",
@@ -1489,7 +1484,7 @@
     "headlinersTitle": "Têtes d'affiche",
     "headlinersBody": "Chaque groupe de Mayhem et la règle qu'il ajoute à la partie.",
     "overlayTitle": "Overlay",
-    "overlayBody": "Des notes sur vos cartes d'augment en jeu, pour Windows. Réservé aux testeurs pour l'instant."
+    "overlayBody": "Des notes sur vos cartes d'augment en jeu, pour Windows. Gratuit pendant la phase de test."
   },
   "bc": {
     "rarity": {

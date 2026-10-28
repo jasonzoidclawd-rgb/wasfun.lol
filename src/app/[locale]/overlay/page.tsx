@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { GoogleSignInButton } from "@/components/auth/GoogleSignInButton";
-import { LinkDeviceForm, RedeemForm } from "@/components/membership/AccountClient";
+import { LinkDeviceForm } from "@/components/membership/AccountClient";
 import { Link } from "@/i18n/navigation";
 import { createOverlayDownloadDeps } from "@/lib/api/deps";
 import { availableOverlayPlatforms } from "@/lib/api/downloads";
-import { pickActiveOverlayDownloadEntitlement, type EntitlementRow } from "@/lib/entitlements/core";
 import { deviceLinkEnabled, overlayDownloadEnabled } from "@/lib/plans/flags";
-import { CONTACT_EMAIL } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo/page-metadata";
 import { createClient } from "@/lib/supabase/server";
 
@@ -24,32 +22,23 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   };
 }
 
-/** anon: sign in first · locked: signed in without a code · ready: may download · unknown: lookup failed, the route still gates. */
-type OverlayViewer = { step: "anon" | "locked" | "ready" | "unknown"; expiresAt: string | null };
-
-async function readOverlayViewer(): Promise<OverlayViewer> {
+/** null: the session lookup failed; the page then offers the download and the route still asks for sign-in. */
+async function readSignedIn(): Promise<boolean | null> {
   try {
     const supabase = await createClient();
     const {
       data: { user },
     } = await supabase.auth.getUser();
-    if (!user) return { step: "anon", expiresAt: null };
-    const { data, error } = await supabase.from("entitlements").select("kind,status,starts_at,expires_at").eq("user_id", user.id);
-    if (error) return { step: "unknown", expiresAt: null };
-    const rows = (data as EntitlementRow[]) ?? [];
-    const verdict = pickActiveOverlayDownloadEntitlement(rows, new Date());
-    if (!verdict.active) return { step: "locked", expiresAt: null };
-    const row = rows.find((r) => r.kind === verdict.entitlement.kind && r.status === "active");
-    return { step: "ready", expiresAt: row?.expires_at ?? null };
+    return !!user;
   } catch {
-    return { step: "unknown", expiresAt: null };
+    return null;
   }
 }
 
 /**
- * The overlay (v3): what it does, and the one path to it. While the overlay is
- * tester-only the path is sign in → tester code → download; the download route
- * still checks the entitlement, and its refusals land back here.
+ * The overlay (v3): what it does, and the one path to it: sign in → download.
+ * Any signed-in account may download (owner decision 2026-10-28); the download
+ * route checks the sign-in again, and its refusals land back here.
  */
 export default async function OverlayPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -59,11 +48,10 @@ export default async function OverlayPage({ params }: { params: Promise<{ locale
   const tn = await getTranslations("nav");
   const features = ["letters", "topOutlined", "closeCall", "hide"] as const;
   const open = overlayDownloadEnabled();
-  const { step, expiresAt } = open ? await readOverlayViewer() : { step: "anon" as const, expiresAt: null };
+  const signedIn = open ? await readSignedIn() : false;
   const platforms = availableOverlayPlatforms(createOverlayDownloadDeps().artifactUrl);
-  const requestHref = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("wasfun.lol overlay tester code")}`;
-  const current = step === "anon" ? 0 : step === "locked" ? 1 : 2;
-  const steps = [t("stepSignIn"), t("stepCode"), t("stepDownload")];
+  const steps = [t("stepSignIn"), t("stepDownload")];
+  const current = signedIn === false ? 0 : 1;
 
   return (
     <div className="mx-auto max-w-[1100px] pb-[72px] pt-[clamp(32px,5vw,52px)]">
@@ -78,9 +66,9 @@ export default async function OverlayPage({ params }: { params: Promise<{ locale
             <p className="mt-4 text-[15.5px] text-[var(--color-text-secondary)]">{t("notYet")}</p>
           ) : (
             <>
-              <ol className="mt-5 grid grid-cols-3 gap-px border border-[var(--color-border-default)] bg-[var(--color-border-default)]">
+              <ol className="mt-5 grid grid-cols-2 gap-px border border-[var(--color-border-default)] bg-[var(--color-border-default)]">
                 {steps.map((label, i) => {
-                  const state = step === "unknown" ? "todo" : i < current ? "done" : i === current ? "now" : "todo";
+                  const state = i < current ? "done" : i === current ? "now" : "todo";
                   return (
                     <li
                       key={label}
@@ -102,44 +90,14 @@ export default async function OverlayPage({ params }: { params: Promise<{ locale
                 })}
               </ol>
 
-              {step === "anon" && (
+              {signedIn === false ? (
                 <div className="mt-5 flex flex-col items-start gap-3">
                   <p className="text-[15.5px] leading-normal text-[var(--color-text-secondary)]">{t("signInBody")}</p>
                   <GoogleSignInButton next="/overlay" label={tm("signInCta")} />
                 </div>
-              )}
-
-              {step === "locked" && (
-                <div className="mt-5 flex flex-col gap-3">
-                  <p className="text-[15.5px] leading-normal text-[var(--color-text-secondary)]">{t("codeBody")}</p>
-                  <RedeemForm
-                    copy={{
-                      redeemTitle: "",
-                      redeemPlaceholder: tm("redeemPlaceholder"),
-                      redeemButton: tm("redeemButton"),
-                      redeemSuccess: tm("redeemSuccess"),
-                      redeemError: tm("redeemError"),
-                      redeemInvalidExpired: tm("redeemInvalidExpired"),
-                      redeemAlreadyUsed: tm("redeemAlreadyUsed"),
-                      redeemNeedsDevice: tm("redeemNeedsDevice"),
-                    }}
-                  />
-                  <a href={requestHref} className="bc-link text-[13px]">
-                    {t("requestCode")}
-                  </a>
-                </div>
-              )}
-
-              {(step === "ready" || step === "unknown") && (
+              ) : (
                 <div className="mt-5 flex flex-col items-start gap-3">
-                  {step === "ready" && (
-                    <p className="text-[15.5px] leading-normal text-[var(--color-text-secondary)]">
-                      {t("readyBody")}{" "}
-                      {expiresAt
-                        ? t("accessUntil", { date: new Date(expiresAt).toLocaleDateString(locale, { timeZone: "UTC" }) })
-                        : null}
-                    </p>
-                  )}
+                  <p className="text-[15.5px] leading-normal text-[var(--color-text-secondary)]">{t("readyBody")}</p>
                   {platforms.length === 0 ? (
                     <p className="text-[15.5px] text-[var(--color-text-secondary)]">{tm("downloadUnavailable")}</p>
                   ) : (
@@ -158,11 +116,10 @@ export default async function OverlayPage({ params }: { params: Promise<{ locale
                       )}
                     </div>
                   )}
-                  <p className="text-[13px] leading-normal text-[var(--color-text-muted)]">{tm("alphaWarningTesterOnly")}</p>
                 </div>
               )}
 
-              {step !== "anon" && deviceLinkEnabled() && (
+              {signedIn !== false && deviceLinkEnabled() && (
                 <div className="mt-6 border-t border-[var(--color-border-default)] pt-5">
                   <LinkDeviceForm
                     copy={{
@@ -178,7 +135,7 @@ export default async function OverlayPage({ params }: { params: Promise<{ locale
                 </div>
               )}
 
-              {step !== "anon" && (
+              {signedIn !== false && (
                 <Link href="/account" className="bc-link mt-6 inline-block text-[13px]">
                   {t("accountLink")}
                 </Link>

@@ -65,15 +65,6 @@ export function createOverlayDownloadDeps(): OverlayDownloadApiDeps {
       } = await client.auth.getUser();
       return user ? { id: user.id } : null;
     },
-    listEntitlements: async (userId) => {
-      const client = await createClient();
-      const { data, error } = await client
-        .from("entitlements")
-        .select("kind,status,starts_at,expires_at")
-        .eq("user_id", userId);
-      if (error) throw new Error(error.message);
-      return data ?? [];
-    },
     artifactUrl: (platform: OverlayPlatform) => {
       if (platform === "windows") return process.env.MAYHEM_OVERLAY_WINDOWS_URL || null;
       return process.env.MAYHEM_OVERLAY_MAC_URL || null;

@@ -1067,8 +1067,7 @@
     "signInCta": "使用 Google 登录",
     "historyRow": "第 {round} 回合 · {mode} · {date}",
     "overlayTitle": "覆盖层",
-    "overlayHasAccess": "你的权限包含 Windows 覆盖层。",
-    "overlayNoAccess": "Windows 覆盖层目前开放给测试者。输入测试码即可下载。",
+    "overlayHasAccess": "你的账号可以下载 Windows 覆盖层。",
     "overlayOpen": "前往覆盖层"
   },
   "companion": {
@@ -1444,13 +1443,9 @@
     "notYet": "尚未提供。",
     "getTitle": "获取覆盖层",
     "stepSignIn": "登录",
-    "stepCode": "测试码",
     "stepDownload": "下载",
-    "signInBody": "覆盖层正在测试中。请先用 Google 登录，再输入测试码。",
-    "codeBody": "测试者可免费使用覆盖层。请输入你收到的代码。",
-    "requestCode": "还没有代码？申请一个 →",
+    "signInBody": "覆盖层在测试期间免费。用 Google 登录即可下载。",
     "readyBody": "准备就绪。下载安装程序并运行。",
-    "accessUntil": "可使用至 {date}。",
     "setupTitle": "第一局之前",
     "setupBorderless": "在英雄联盟的视频设置中，把窗口模式设为“无边框”。全屏模式下覆盖层不会显示。",
     "setupFront": "只有当英雄联盟是最前面的窗口时，覆盖层才会显示。",
@@ -1489,7 +1484,7 @@
     "headlinersTitle": "赛季之星",
     "headlinersBody": "每支海克斯大乱斗乐队，以及它为对局加入的规则。",
     "overlayTitle": "覆盖层",
-    "overlayBody": "在游戏中的强化卡上显示评级，适用于 Windows。目前仅限测试者。"
+    "overlayBody": "在游戏中的强化卡上显示评级，适用于 Windows。测试期间免费。"
   },
   "bc": {
     "rarity": {

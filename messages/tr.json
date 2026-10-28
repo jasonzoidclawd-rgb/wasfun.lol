@@ -1148,8 +1148,7 @@
     "privacyRetention": "Ham yüklemeler 30 gün sonra silinir; uzun vadede yalnızca kimliksizleştirilmiş toplu veriler saklanır.",
     "historyRow": "{round}. Tur · {mode} · {date}",
     "overlayTitle": "Katman",
-    "overlayHasAccess": "Erişimin Windows katmanını kapsıyor.",
-    "overlayNoAccess": "Windows katmanı test kullanıcılarına açık. Test kodu indirmeyi açar.",
+    "overlayHasAccess": "Hesabınla Windows katmanını indirebilirsin.",
     "overlayOpen": "Katmana git"
   },
   "companion": {
@@ -1444,13 +1443,9 @@
     "notYet": "Henüz kullanılamıyor.",
     "getTitle": "Katmanı edin",
     "stepSignIn": "Giriş yap",
-    "stepCode": "Test kodu",
     "stepDownload": "İndir",
-    "signInBody": "Katman test aşamasında. Google ile giriş yap, ardından test kodunu gir.",
-    "codeBody": "Test kullanıcıları katmanı ücretsiz kullanır. Sana gönderilen kodu gir.",
-    "requestCode": "Henüz kodun yok mu? İste →",
+    "signInBody": "Katman test aşamasında ücretsiz. İndirmek için Google ile giriş yap.",
     "readyBody": "Hazırsın. Yükleyiciyi indir ve çalıştır.",
-    "accessUntil": "Erişim {date} tarihine kadar.",
     "setupTitle": "İlk oyunundan önce",
     "setupBorderless": "League'in görüntü ayarlarında Pencere Modu'nu Kenarlıksız yap. Tam ekranda katman görünmez.",
     "setupFront": "Katman yalnızca League öndeki pencereyken çizilir.",
@@ -1489,7 +1484,7 @@
     "headlinersTitle": "Assolistler",
     "headlinersBody": "Şamata'daki her grup ve maça eklediği kural.",
     "overlayTitle": "Katman",
-    "overlayBody": "Oyun içinde eklenti kartlarında notlar, Windows için. Şimdilik yalnızca test kullanıcılarına açık."
+    "overlayBody": "Oyun içinde eklenti kartlarında notlar, Windows için. Test aşamasında ücretsiz."
   },
   "bc": {
     "rarity": {

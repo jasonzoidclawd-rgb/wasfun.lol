@@ -1148,8 +1148,7 @@
     "privacyRetention": "Raw uploads are deleted after 30 days; only de-identified aggregates are kept long-term.",
     "historyRow": "Round {round} · {mode} · {date}",
     "overlayTitle": "Overlay",
-    "overlayHasAccess": "Your access includes the Windows overlay.",
-    "overlayNoAccess": "The Windows overlay is open to testers. A tester code unlocks the download.",
+    "overlayHasAccess": "Your account can download the Windows overlay.",
     "overlayOpen": "Go to the overlay"
   },
   "companion": {
@@ -1444,13 +1443,9 @@
     "notYet": "Not available yet.",
     "getTitle": "Get the overlay",
     "stepSignIn": "Sign in",
-    "stepCode": "Tester code",
     "stepDownload": "Download",
-    "signInBody": "The overlay is in testing. Sign in with Google, then enter your tester code.",
-    "codeBody": "Testers use the overlay free. Enter the code you were sent.",
-    "requestCode": "No code yet? Ask for one →",
+    "signInBody": "The overlay is free while it's in testing. Sign in with Google to download it.",
     "readyBody": "You're in. Download the installer and run it.",
-    "accessUntil": "Access until {date}.",
     "setupTitle": "Before your first game",
     "setupBorderless": "In League's video settings, set Window Mode to Borderless. Fullscreen hides the overlay.",
     "setupFront": "The overlay draws only while League is the window in front.",
@@ -1489,7 +1484,7 @@
     "headlinersTitle": "Headliners",
     "headlinersBody": "Every Mayhem band and the rule it adds to a game.",
     "overlayTitle": "Overlay",
-    "overlayBody": "Grades on your augment cards in game, for Windows. Testers only for now."
+    "overlayBody": "Grades on your augment cards in game, for Windows. Free while in testing."
   },
   "bc": {
     "rarity": {
