@@ -8,9 +8,15 @@ const ROOT = process.cwd();
 const read = (p: string) => JSON.parse(readFileSync(path.join(ROOT, p), "utf-8"));
 const LOCALES = ["en", "ja", "ko", "zh-CN", "zh-TW"];
 /** how each provider id must appear in user-facing source copy */
-const COPY_TOKEN: Record<string, RegExp> = { "arammayhem.com": /arammayhem\.com/i, aramgg: /aramgg/i };
+const COPY_TOKEN: Record<string, RegExp> = { "arammayhem.com": /arammayhem\.com/i, aramgg: /aramgg/i, aramkit: /aramkit/i };
 /** the host each provider id publishes from (the catalog's meta.json names a URL, the feeds an id) */
-const PROVIDER_HOST: Record<string, string> = { "arammayhem.com": "arammayhem.com", aramgg: "aramgg.com" };
+const PROVIDER_HOST: Record<string, string> = {
+  "arammayhem.com": "arammayhem.com",
+  aramgg: "aramgg.com",
+  aramkit: "aramkit.com",
+};
+/** provider id → the message-key suffix the selector (providerMessageKey) picks */
+const VARIANT: Record<string, string> = { "arammayhem.com": "arammayhem", aramgg: "aramgg", aramkit: "aramkit" };
 const host = (source: string) => source.replace(/^https?:\/\//, "").replace(/\/.*$/, "");
 
 describe("one statistics provider, named consistently", () => {
@@ -30,14 +36,14 @@ describe("one statistics provider, named consistently", () => {
   });
 
   it("the source copy for each provider names that provider and never the other, in every locale", () => {
-    // every key whose wording depends on the provider ships as _aramgg / _arammayhem variants; the
+    // every key whose wording depends on the provider ships as _aramkit / _aramgg / _arammayhem variants; the
     // selector (src/lib/data/stats-provider-shared.ts) picks one, so no un-variant key may hardcode a provider
     const KEYS = [["common", "dataSource"], ["home", "lead"], ["tierList", "lead"], ["augList", "lead"]];
     for (const locale of LOCALES) {
       const m = read(`messages/${locale}.json`);
       for (const [ns, key] of KEYS) {
         expect(m[ns][key], `${locale} ${ns}.${key} must be variant-only`).toBeUndefined();
-        for (const [id, variant] of [["arammayhem.com", "arammayhem"], ["aramgg", "aramgg"]]) {
+        for (const [id, variant] of Object.entries(VARIANT)) {
           const text = m[ns][`${key}_${variant}`];
           expect(text, `${locale} ${ns}.${key}_${variant}`).toMatch(COPY_TOKEN[id]);
           for (const [other, re] of Object.entries(COPY_TOKEN)) {
@@ -49,7 +55,7 @@ describe("one statistics provider, named consistently", () => {
   });
   it("the selected variant for the current feed provider names that provider", () => {
     const token = COPY_TOKEN[provider];
-    const variant = provider === "aramgg" ? "aramgg" : "arammayhem";
+    const variant = VARIANT[provider] ?? "arammayhem";
     for (const locale of LOCALES) {
       const m = read(`messages/${locale}.json`);
       for (const [ns, key] of [["common", "dataSource"], ["home", "lead"], ["tierList", "lead"], ["augList", "lead"]]) {

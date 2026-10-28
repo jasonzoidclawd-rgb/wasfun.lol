@@ -23,7 +23,6 @@ vi.mock("next-intl/server", () => ({
 vi.mock("@/lib/entitlements/server", () => ({ requireActiveEntitlement: vi.fn() }));
 
 import { AdSlot } from "@/components/ads/AdSlot";
-import { V3AdSlot } from "@/components/ads/V3AdSlot";
 import { requireActiveEntitlement } from "@/lib/entitlements/server";
 import { planCatalog, parsePrice } from "@/lib/plans/config";
 import { memberPickEnabled, overlayDownloadEnabled, plansEnabled, v3AdsEnabled } from "@/lib/plans/flags";
@@ -78,21 +77,41 @@ describe("prices are configuration", () => {
 });
 
 describe("ads", () => {
-  test("members see no ad slot at all; free visitors keep the reserved space", () => {
+  // AdSlot reads the ads build flag and client id at import, so each build
+  // shape gets a fresh module.
+  async function slots(adsOn: boolean) {
+    vi.resetModules();
+    if (adsOn) {
+      vi.stubEnv("NEXT_PUBLIC_ADS_ENABLED", "true");
+      vi.stubEnv("NEXT_PUBLIC_ADSENSE_CLIENT", "ca-pub-1234567890123456");
+    }
+    return {
+      Slot: (await import("@/components/ads/AdSlot")).AdSlot,
+      V3Slot: (await import("@/components/ads/V3AdSlot")).V3AdSlot,
+    };
+  }
+
+  test("members see no ad slot at all; free visitors keep the reserved space", async () => {
+    const { Slot } = await slots(true);
     plan.current = "member";
-    expect(renderToStaticMarkup(createElement(AdSlot, { slot: "x" }))).toBe("");
+    expect(renderToStaticMarkup(createElement(Slot, { slot: "x" }))).toBe("");
     plan.current = "vip";
-    expect(renderToStaticMarkup(createElement(AdSlot, { slot: "x" }))).toBe("");
+    expect(renderToStaticMarkup(createElement(Slot, { slot: "x" }))).toBe("");
     plan.current = "free";
-    expect(renderToStaticMarkup(createElement(AdSlot, { slot: "x" }))).toContain("min-height");
+    expect(renderToStaticMarkup(createElement(Slot, { slot: "x" }))).toContain("min-height");
   });
 
-  test("v3 placements render nothing while their flag is off, and never on the Pick screen", () => {
-    expect(renderToStaticMarkup(createElement(V3AdSlot, { slot: "v3-home" }))).toBe("");
+  test("a build with ads switched off leaves no empty box", () => {
+    expect(renderToStaticMarkup(createElement(AdSlot, { slot: "x" }))).toBe("");
+  });
+
+  test("v3 placements render nothing while their flag is off, and never on the Pick screen", async () => {
+    const { V3Slot } = await slots(true);
+    expect(renderToStaticMarkup(createElement(V3Slot, { slot: "v3-home" }))).toBe("");
     vi.stubEnv("NEXT_PUBLIC_WASFUN_V3_ADS", "on");
-    expect(renderToStaticMarkup(createElement(V3AdSlot, { slot: "v3-home" }))).toContain("min-height");
+    expect(renderToStaticMarkup(createElement(V3Slot, { slot: "v3-home" }))).toContain("min-height");
     route.pathname = "/pick/yasuo";
-    expect(renderToStaticMarkup(createElement(V3AdSlot, { slot: "v3-home" }))).toBe("");
+    expect(renderToStaticMarkup(createElement(V3Slot, { slot: "v3-home" }))).toBe("");
   });
 
   test("nothing on the Pick route or in the Pick components imports an ad or a plan prompt", () => {
@@ -118,6 +137,8 @@ describe("pages behind flags", () => {
   test("/overlay has no download link while its flag is off", async () => {
     expect(renderToStaticMarkup(await OverlayPage({ params }))).not.toContain("/api/downloads/overlay");
     vi.stubEnv("NEXT_PUBLIC_WASFUN_OVERLAY_DOWNLOAD", "on");
+    vi.stubEnv("MAYHEM_OVERLAY_WINDOWS_URL", "https://example.test/setup.exe");
+    // No session store here, so the viewer is unknown: the page offers the link and the route still gates it.
     expect(renderToStaticMarkup(await OverlayPage({ params }))).toContain("/api/downloads/overlay?platform=windows");
   });
 });

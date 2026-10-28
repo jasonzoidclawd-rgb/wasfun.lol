@@ -4,6 +4,7 @@ import { useState, useMemo, useRef, useEffect } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import type { ChampionBaseStats, ItemStats } from "@/lib/types";
+import { EntityFrame, frameGrade, type FrameGrade } from "@/components/entities/EntityFrame";
 import {
   statsAtLevel,
   combineStats,
@@ -19,6 +20,7 @@ export interface CalcChampion {
   name: string;
   searchName?: string;
   icon: string;
+  tier?: string | null;
   attackType: "melee" | "ranged";
   damageType: "physical" | "magic" | "mixed";
   playstyle: { damage: number; durability: number; crowdControl: number; mobility: number; utility: number };
@@ -31,6 +33,8 @@ export interface CalcItem {
   name: string;
   searchName?: string;
   icon: string;
+  /** Build-rate letter (popularity across top builds), not strength. */
+  grade?: FrameGrade | null;
   stats: ItemStats;
 }
 
@@ -242,7 +246,7 @@ export default function DamageCalculator({
           <DamageCard title={t("physicalDamage")} accent={STAT_COLORS.physical}>
             <StatLine label={t("totalAD")} value={combined.totalAD.toFixed(1)} color={STAT_COLORS.ad} />
             <StatLine
-              label={`Armor ${damage.targetArmor.toFixed(0)} → ${damage.effectiveArmor.toFixed(1)}`}
+              label={t("armorChange", { from: damage.targetArmor.toFixed(0), to: damage.effectiveArmor.toFixed(1) })}
               value={`${(damage.armorMult * 100).toFixed(1)}%`}
               small
             />
@@ -305,7 +309,7 @@ export default function DamageCalculator({
                 color="text-rose-300"
               />
             )}
-            <StatLine label={t("attackSpeed")} value={`${combined.attackSpeed.toFixed(3)}/s`} color={STAT_COLORS.as} />
+            <StatLine label={t("attackSpeed")} value={t("perSecond", { value: combined.attackSpeed.toFixed(3) })} color={STAT_COLORS.as} />
             {combined.critChance > 0 && (
               <StatLine
                 label={t("critChance")}
@@ -350,6 +354,8 @@ function ChampionPanel({
   combined?: { totalAD: number; totalAP: number; attackSpeed: number } | null;
 }) {
   const t = useTranslations("damageSim");
+  const tb = useTranslations("bc");
+  const grade = frameGrade(champion?.tier);
   const [search, setSearch] = useState("");
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -397,20 +403,19 @@ function ChampionPanel({
       <div className="p-4">
         <div className="flex items-start gap-3">
           {/* Icon */}
-          <div className="w-16 h-16 rounded-lg border border-[var(--color-border-default)] bg-[var(--color-bg-card)] flex items-center justify-center shrink-0 overflow-hidden">
-            {champion ? (
-              <Image
-                src={champion.icon}
-                alt={champion.name}
-                width={64}
-                height={64}
-                className="rounded-lg"
-                unoptimized
-              />
-            ) : (
+          {champion ? (
+            <EntityFrame
+              src={champion.icon}
+              name={champion.name}
+              grade={grade}
+              label={grade ? tb("tierGrade", { grade }) : undefined}
+              size={64}
+            />
+          ) : (
+            <div className="w-16 h-16 rounded-lg border border-[var(--color-border-default)] bg-[var(--color-bg-card)] flex items-center justify-center shrink-0 overflow-hidden">
               <span className="text-2xl text-[var(--color-text-muted)]">?</span>
-            )}
-          </div>
+            </div>
+          )}
 
           <div className="flex-1 min-w-0">
             {/* Search dropdown */}
@@ -445,14 +450,7 @@ function ChampionPanel({
                         setOpen(false);
                       }}
                     >
-                      <Image
-                        src={c.icon}
-                        alt={c.name}
-                        width={20}
-                        height={20}
-                        className="rounded-sm"
-                        unoptimized
-                      />
+                      <EntityFrame src={c.icon} name={c.name} grade={frameGrade(c.tier)} size={20} decorative />
                       <span>{c.name}</span>
                       <span className="ml-auto text-[10px] text-[var(--color-text-muted)]">
                         {t(c.attackType)} · {t(c.damageType)}
@@ -491,7 +489,7 @@ function ChampionPanel({
           <div className="grid grid-cols-4 gap-x-3 gap-y-1 mt-3 text-xs">
             <StatCell icon="♥" label="HP" value={stats.hp.toFixed(0)} color={STAT_COLORS.hp} />
             <StatCell icon="⚔" label="AD" value={(combined?.totalAD ?? stats.ad).toFixed(1)} color={STAT_COLORS.ad} highlight={!!combined && (combined.totalAD > stats.ad)} />
-            <StatCell icon="🛡" label="Armor" value={stats.armor.toFixed(1)} color={STAT_COLORS.armor} />
+            <StatCell icon="🛡" label={t("armorShort")} value={stats.armor.toFixed(1)} color={STAT_COLORS.armor} />
             <StatCell icon="✦" label="MR" value={stats.mr.toFixed(1)} color={STAT_COLORS.mr} />
             <StatCell icon="⚡" label="AS" value={(combined?.attackSpeed ?? stats.attackSpeed).toFixed(3)} color={STAT_COLORS.as} highlight={!!combined && (combined.attackSpeed > stats.attackSpeed)} />
             <StatCell icon="✧" label="AP" value={(combined?.totalAP ?? 0).toFixed(0)} color={STAT_COLORS.ap} highlight={!!combined && combined.totalAP > 0} />
@@ -544,6 +542,7 @@ function ItemSlot({
   onSelect: (id: number | null) => void;
 }) {
   const t = useTranslations("damageSim");
+  const tb = useTranslations("bc");
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState("");
   const ref = useRef<HTMLDivElement>(null);
@@ -582,7 +581,13 @@ function ItemSlot({
         className="flex items-center gap-1 px-1.5 py-1 rounded-lg border border-[var(--color-border-default)] bg-[var(--color-bg-card)]/60 hover:border-red-400/50 transition-colors group"
         title={item.name}
       >
-        <Image src={item.icon} alt={item.name} width={24} height={24} className="rounded-sm" unoptimized />
+        <EntityFrame
+          src={item.icon}
+          name={item.name}
+          grade={item.grade ?? null}
+          label={item.grade ? tb("buildRateGrade", { grade: item.grade }) : undefined}
+          size={24}
+        />
         <span className="text-[10px] text-[var(--color-text-muted)] group-hover:text-red-400">×</span>
       </button>
     );
@@ -616,7 +621,7 @@ function ItemSlot({
                 setSearch("");
               }}
             >
-              <Image src={it.icon} alt={it.name} width={18} height={18} className="rounded-sm" unoptimized />
+              <EntityFrame src={it.icon} name={it.name} grade={it.grade ?? null} size={18} decorative />
               <span className="truncate">{it.name}</span>
             </button>
           ))}

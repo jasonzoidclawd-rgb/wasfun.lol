@@ -30,6 +30,13 @@ Four selection rounds, triggered by **level thresholds**:
 | 3     | 11    | **Yes**         | Queued until next death |
 | 4     | 15    | **Yes**         | Queued until next death |
 
+**Extra screens (patch 26.21+) [VERIFIED 2026-10-22 player report; ENCODED IN CODE
+src/lib/contracts/decision.ts `AugmentRound`]:** a game holds up to six augments
+(K/DA photocard rewards add extra screens). Each reward is an ordinary 3-card
+screen at no fixed level; a player saw six screens in one game (four level
+rounds plus two extras). Extra picks are rounds 5 and 6 in decisions and
+telemetry.
+
 **Shop-gate mechanic** (official wiki): Selection screens only appear when
 **the shop is enabled** — which means the player is either:
 - **Dead** (waiting to respawn), OR
@@ -244,7 +251,7 @@ The scoring algorithm should have a **qualitative multiplier** for these:
 | Summoner spells      | Selectable          | Flash mandatory, Exhaust disabled |
 | Tier sync            | Per round            | Per round (all 10 players) |
 | Reroll style         | Different            | 3-slot independent reroll |
-| 5th augment slot     | N/A                 | **Yes** (via select special augments) |
+| 5th/6th augment slot | N/A                 | **Yes** (via select special augments; up to six augments with K/DA photocard rewards) |
 
 ### Augment Sets (9 Named Sets, Patch 26.3–26.11) [HISTORICAL 26.3–26.11]
 

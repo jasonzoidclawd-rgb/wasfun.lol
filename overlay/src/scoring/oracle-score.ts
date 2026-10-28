@@ -121,6 +121,17 @@ function detectAugmentProfile(description: string): {
   };
 }
 
+/**
+ * Whether the augment carries a measured win rate. Missing or non-finite rates,
+ * and the 0/null a newly added augment launches with (26.12 preview neutrality),
+ * mean "no data yet", not "loses every game". Ranking surfaces keep such an
+ * augment out of the order instead of scoring a placeholder (26.21 plan P9).
+ */
+export function hasMeasuredWinRate(augment: Pick<ScoredAugment, "win_rate" | "flags">): boolean {
+  if (typeof augment.win_rate !== "number" || !Number.isFinite(augment.win_rate)) return false;
+  return !(augment.flags?.lifecycle === "added" && augment.win_rate === 0);
+}
+
 export function computeOracleScore(input: OracleScoreInput): OracleScoreResult {
   const {
     augment,
@@ -149,18 +160,9 @@ export function computeOracleScore(input: OracleScoreInput): OracleScoreResult {
       : undefined;
 
   // Use augment's own win rate as base (not champion WR which is constant per champ).
-  // Reject NaN/Infinity from malformed data so they can't propagate into total scores.
-  // 26.12 preview neutrality: newly added augments launch without telemetry —
-  // their 0/null win_rate means "no data", not "loses every game".
-  const isPreviewWinRate =
-    augment.flags?.lifecycle === "added" &&
-    (augment.win_rate === 0 || augment.win_rate === null);
-  const baseScore =
-    !isPreviewWinRate &&
-    typeof augment.win_rate === "number" &&
-    Number.isFinite(augment.win_rate)
-      ? augment.win_rate
-      : 50;
+  // The 50 fallback keeps the breakdown total defined; ranking surfaces must not
+  // order an unmeasured augment by it (see hasMeasuredWinRate).
+  const baseScore = hasMeasuredWinRate(augment) ? (augment.win_rate as number) : 50;
   // Champion WR as minor adjustment: +-2 pts max around 50% baseline
   const wr = typeof championWinRate === "number" && Number.isFinite(championWinRate) ? championWinRate : 50;
   const championAdj = (wr - 50) * 0.1;

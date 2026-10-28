@@ -1,14 +1,15 @@
-import Image from "next/image";
 import { readStatsMeasuredOn } from "@/lib/data/stats-measured";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { Delta, TierLabel } from "@/components/ui/broadcast";
 import { StatsFreshLine } from "@/components/ui/StatsFreshLine";
+import { EntityFrame, frameGrade } from "@/components/entities/EntityFrame";
 import { ChampionHistoryLine } from "@/components/member/ChampionHistoryLine";
 import { PlanTabMeta } from "@/components/champion-plans/PlanTabMeta";
 import { loadChampionChanges } from "@/lib/champions/broadcast-rows";
 import { hasPickRateCoverage } from "@/lib/champions/pick-rate-coverage";
 import { localizedName, type LocalizedNameRecord } from "@/lib/i18n/localized-name";
+import { AlsoCalled } from "@/components/entities/AlsoCalled";
 import { memberExtrasEnabled } from "@/lib/plans/flags";
 import { loadChampionHistory, loadChampionLetters, loadPatchState } from "@/lib/score/pack";
 
@@ -50,6 +51,7 @@ export async function ChampionHeader({
   const tf = await getTranslations("tierList.filters");
   const champName = localizedName(champ, locale);
   const slug = champ.slug;
+  const grade = frameGrade(champ.tier);
 
   // Statistical fields are independently available: a field we do not have
   // must never suppress a field we do.
@@ -71,13 +73,13 @@ export async function ChampionHeader({
       </Link>
       <div className="mt-[22px] flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
         <div className="flex flex-wrap items-end gap-[22px]">
-          <Image
+          <EntityFrame
             src={champ.icon}
-            alt={champName}
-            width={104}
-            height={104}
+            name={champName}
+            grade={grade}
+            label={grade ? tb("tierGrade", { grade }) : undefined}
+            size={104}
             priority
-            className="h-[104px] w-[104px] border border-[var(--color-border-hover)] bg-[#1f1b2a]"
           />
           <div>
             {champ.tier && TIER_KEY[champ.tier] && <TierLabel tier={champ.tier}>{tt(TIER_KEY[champ.tier])}</TierLabel>}
@@ -93,6 +95,7 @@ export async function ChampionHeader({
             <div className="mt-2 text-[15px] font-medium leading-[1.3] text-[var(--color-text-secondary)]">
               {(champ.tags ?? []).map(roleLabel).join(" · ")}
             </div>
+            <AlsoCalled kind="champions" entityKey={slug} locale={locale} />
             {memberExtrasEnabled() && (
               <ChampionHistoryLine
                 history={loadChampionHistory()?.get(slug) ?? null}

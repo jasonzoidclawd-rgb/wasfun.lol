@@ -1,3 +1,4 @@
+import { patchLocaleChain, siteLocaleFor } from "@/i18n/locales";
 import { localizedName, type LocalizedNameRecord } from "@/lib/i18n/localized-name";
 import type { PatchEntityRef } from "@/lib/types";
 
@@ -14,6 +15,8 @@ export type PatchEntityKind = "champion" | "item" | "augment";
 export interface PatchEntityInfo extends LocalizedNameRecord {
   icon?: string;
   rarity?: string;
+  /** Champion tier (S+..C); item catalog rows use the field for their class. */
+  tier?: string | null;
 }
 
 export interface PatchEntityIndex {
@@ -27,17 +30,19 @@ type CatalogRow = LocalizedNameRecord & {
   id?: string | number;
   icon?: string;
   rarity?: string;
+  tier?: string | null;
 };
 
 function pick(row: CatalogRow): PatchEntityInfo {
+  const localizedNames = Object.fromEntries(
+    Object.entries(row).filter(([key]) => key.startsWith("name_")),
+  );
   return {
+    ...localizedNames,
     name: row.name,
-    name_zh_TW: row.name_zh_TW,
-    name_zh_CN: row.name_zh_CN,
-    name_ja: row.name_ja,
-    name_ko: row.name_ko,
     icon: row.icon,
     rarity: row.rarity,
+    tier: row.tier,
   };
 }
 
@@ -87,13 +92,15 @@ export function lookupPatchEntity(
   return null;
 }
 
-const ROW_LOCALE: Record<string, string[]> = {
-  en: ["en"],
-  "zh-TW": ["zh-tw", "zh-TW", "zh-cn", "zh-CN"],
-  "zh-CN": ["zh-cn", "zh-CN"],
-  ja: ["ja-jp", "ja"],
-  ko: ["ko-kr", "ko"],
-};
+// Row name maps are keyed by patch locale (zh-tw) or, in older rows, by site
+// locale (zh-TW); a zh-TW row may borrow the zh-CN name.
+function rowLocaleKeys(locale: string): string[] {
+  if (locale === "en") return ["en"];
+  return patchLocaleChain(locale)
+    .filter((key) => key !== "en")
+    .flatMap((key) => [key, siteLocaleFor(key)])
+    .filter((key): key is string => Boolean(key));
+}
 
 /**
  * Display name for a patch row's entity: the catalog's localized name when it
@@ -109,7 +116,7 @@ export function patchEntityName(
     const name = localizedName(info, locale);
     if (locale === "en" || name !== info.name) return name;
   }
-  for (const key of ROW_LOCALE[locale] ?? []) {
+  for (const key of rowLocaleKeys(locale)) {
     const name = rowNames?.[key];
     // CDragon fills untranslated slots with the English name; skip those.
     if (name && (locale === "en" || name !== englishName)) return name;

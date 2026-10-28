@@ -128,13 +128,16 @@ def calibrate_round_effects(
     contributor_choices: list[dict],
     augment_archetypes: dict[str, str],
 ) -> None:
+    # Only the four level-timed rounds (levels 3/7/11/15) carry timing signal.
+    # Rounds 5 and 6, the K/DA photocard extra picks, come at no fixed level and
+    # stay neutral in the model, so their choices are left out here.
     counts: dict[str, dict[int, int]] = {
         archetype: {round_number: 0 for round_number in range(1, 5)}
         for archetype in ("scaling", "immediate", "neutral")
     }
     for choice in contributor_choices:
         selected = choice["selected_augment_slug"]
-        if not selected:
+        if not selected or choice["round"] not in counts["neutral"]:
             continue
         archetype = augment_archetypes.get(selected, "neutral")
         counts[archetype][choice["round"]] += 1

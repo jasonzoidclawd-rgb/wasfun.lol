@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   ingest:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, macOS, wasfun-ci]
     # Skip on forks / when secrets are absent so the workflow never fails red
     # before the user has provisioned R2 + BigQuery.
     if: ${{ github.repository_owner == 'jasonzoidclawd-rgb' }}

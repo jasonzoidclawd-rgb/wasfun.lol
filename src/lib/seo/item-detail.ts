@@ -1,6 +1,8 @@
 import type { Item } from "@/lib/types";
 
 type ItemDetailJsonLdOptions = {
+  /** Other names players search it by (public/data/aliases, shown aliases only). */
+  alternateNames?: string[];
   url: string;
   homeUrl: string;
   itemsUrl: string;
@@ -29,7 +31,7 @@ export function buildItemDetailJsonLd(
   const description =
     options.description?.trim() ||
     item.description?.trim() ||
-    `${options.name} item details for League of Legends Arena Mayhem.`;
+    `${options.name} item details for League of Legends ARAM: Mayhem.`;
   const itemId = `${options.url}#item`;
   const properties = [
     item.cost > 0 ? propertyValue("Gold cost", String(item.cost)) : null,
@@ -89,6 +91,7 @@ export function buildItemDetailJsonLd(
         "@id": itemId,
         name: options.name,
         identifier: options.identifier,
+        ...(options.alternateNames?.length ? { alternateName: options.alternateNames } : {}),
         description,
         inLanguage: locale,
         ...(properties.length ? { additionalProperty: properties } : {}),

@@ -1,5 +1,4 @@
-import { readFileSync } from "node:fs";
-import path from "node:path";
+import { loadBuildFeed } from "@/lib/data/build-feed";
 
 /**
  * Day the provider measured the statistics (the champion build feed's
@@ -7,12 +6,8 @@ import path from "node:path";
  * patch-notes routes read the clocks and must not trace data/internal.
  */
 export function readStatsMeasuredOn(): string | null {
-  try {
-    const feed = JSON.parse(readFileSync(path.join(process.cwd(), "data", "internal", "champion-build-feed.json"), "utf-8")) as { dataDate?: unknown };
-    return typeof feed.dataDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(feed.dataDate) ? feed.dataDate : null;
-  } catch {
-    return null;
-  }
+  const feed = loadBuildFeed<{ dataDate?: unknown }>();
+  return typeof feed?.dataDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(feed.dataDate) ? feed.dataDate : null;
 }
 
 /** The server's clock when a page is rendered (at build time for prerendered pages). */

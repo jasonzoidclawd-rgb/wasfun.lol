@@ -3,9 +3,9 @@
   "entity_type": "item",
   "branch": "pbe",
   "lane": "preview",
-  "source_version": "16.21.8268295+branch.main.content.beta",
-  "source_patch_label": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-  "observed_at": "2026-10-10T18:32:58.602904Z",
+  "source_version": "16.22.8326211+branch.main.content.beta",
+  "source_patch_label": "pbe-cycle-16.22.8326211+branch.main.content.beta",
+  "observed_at": "2026-10-28T11:56:26.438990Z",
   "source_url": "",
   "entities": [
     {
@@ -4309,7 +4309,7 @@
           "ManaRegen"
         ],
         "cost": 2500,
-        "description": "<mainText><stats><attention> 45</attention> Ability Power<br><attention> 12%</attention> Heal and Shield Power<br><attention> 200%</attention> Base Mana Regen</stats><br><br><passive>First Light</passive><br>Gain <healing>3% Heal and Shield Power</healing> and <scaleAP>10 Ability Power</scaleAP> per <scaleMana>100% Base Mana Regen</scaleMana>.</mainText>"
+        "description": "<mainText><stats><attention> 45</attention> Ability Power<br><attention> 12%</attention> Heal and Shield Power<br><attention> 200%</attention> Base Mana Regen</stats><br><br><passive>First Light</passive><br>Gain <healing>3% Heal and Shield Power</healing> and <scaleAP>15 Ability Power</scaleAP> per <scaleMana>100% Base Mana Regen</scaleMana>.</mainText>"
       },
       "id": "226621",
       "names": {
@@ -4764,7 +4764,7 @@
           "AbilityHaste"
         ],
         "cost": 2500,
-        "description": "<mainText><stats><attention> 50</attention> Attack Damage<br><attention> 18</attention> Lethality<br><attention> 10</attention> Ability Haste</stats><br><br><passive>Eminence</passive><br>When a champion that you have damaged with the last 3 seconds dies, gain <physicalDamage>15 Attack Damage</physicalDamage> <buffedStat>for the rest of the round</buffedStat>, or until slain. Eminence's <physicalDamage>Attack Damage is permanently increased by 2</physicalDamage> each time this triggers.</mainText>"
+        "description": "<mainText><stats><attention> 50</attention> Attack Damage<br><attention> 18</attention> Lethality<br><attention> 10</attention> Ability Haste</stats><br><br><passive>Eminence</passive><br>When a champion that you have damaged with the last 3 seconds dies, gain <physicalDamage> Attack Damage</physicalDamage> <buffedStat>for the rest of the round</buffedStat>, or until slain. Eminence's <physicalDamage>Attack Damage is permanently increased by </physicalDamage> each time this triggers.</mainText>"
       },
       "id": "226697",
       "names": {
@@ -5199,7 +5199,7 @@
           "AbilityHaste"
         ],
         "cost": 3000,
-        "description": "<mainText><stats><attention> 55</attention> Attack Damage<br><attention> 22</attention> Lethality<br><attention> 15</attention> Ability Haste</stats><br><br><passive>Shaped Charge</passive>  (0s)<br>Dealing Ability damage to a Champion or Epic Monster deals an additional <trueDamage> true damage</trueDamage>.<br><br><passive>Sabotage</passive><br>Taking down a champion within 3 seconds of damaging them grants Sabotage for 90 seconds. While you have Sabotage, your next Attack against an Epic Monster or Turret deals an additional <trueDamage> true damage</trueDamage> over 3 seconds. </mainText>"
+        "description": "<mainText><stats><attention> 55</attention> Attack Damage<br><attention> 18</attention> Lethality<br><attention> 15</attention> Ability Haste</stats><br><br><passive>Shaped Charge</passive>  (0s)<br>Dealing Ability damage to a Champion or Epic Monster deals an additional <trueDamage> true damage</trueDamage>.<br><br><passive>Sabotage</passive><br>Taking down a champion within 3 seconds of damaging them grants Sabotage for 25000 seconds. While you have Sabotage, your next Attack against an Epic Monster or Turret deals an additional <trueDamage> true damage</trueDamage> over 3 seconds. </mainText>"
       },
       "id": "2520",
       "names": {
@@ -5423,7 +5423,7 @@
           "SpellVamp",
           "Boots"
         ],
-        "cost": 1000,
+        "cost": 1100,
         "description": "<mainText><stats><attention> 45</attention> Move Speed<br><attention> 4%</attention> Omnivamp</stats><br><br><passive>Slay</passive><br>Gain 0.6% Omnivamp on Champion takedown, stacking up to 10 times.</mainText>"
       },
       "id": "3008",
@@ -6958,7 +6958,7 @@
           "SpellVamp",
           "Boots"
         ],
-        "cost": 1000,
+        "cost": 1100,
         "description": "<mainText><stats><attention> 45</attention> Move Speed<br><attention> 4%</attention> Omnivamp</stats><br><br><passive>Slay</passive><br>Gain 0.6% Omnivamp on Champion takedown, stacking up to 10 times.<br><br><passive>Now and Forever</passive><br>While above half Health, deal 4% increased damage. <br><br>While below half Health, gain 12% increased healing, shielding, and regeneration.</mainText>"
       },
       "id": "3168",
@@ -7656,7 +7656,7 @@
           "ManaRegen"
         ],
         "cost": 2900,
-        "description": "<mainText><stats><attention> 50</attention> Ability Power<br><attention> 20%</attention> Heal and Shield Power<br><attention> 150%</attention> Base Mana Regen</stats><br><br><passive>First Light</passive><br>Gain <healing>2% Heal and Shield Power</healing> and <scaleAP>10 Ability Power</scaleAP> per 100% Base Mana Regen.</mainText>"
+        "description": "<mainText><stats><attention> 50</attention> Ability Power<br><attention> 20%</attention> Heal and Shield Power<br><attention> 150%</attention> Base Mana Regen</stats><br><br><passive>First Light</passive><br>Gain <healing>2% Heal and Shield Power</healing> and <scaleAP>15 Ability Power</scaleAP> per 100% Base Mana Regen.</mainText>"
       },
       "id": "326621",
       "names": {
@@ -8995,7 +8995,7 @@
           "NonbootsMovement"
         ],
         "cost": 2750,
-        "description": "<mainText><stats><attention> 600</attention> Health<br><attention> 80</attention> Adaptive Force</stats><br><br>Ignore the next time you are <status>Immobilized</status>, instead dropping a chemical cannister nearby (s Cooldown). Picking up the cannister reduces the Cooldown by 15 seconds and restores <scaleHealth>4% max Health</scaleHealth>. Enemies stepping on the cannister destroy it.</mainText>"
+        "description": "<mainText><stats><attention> 600</attention> Health<br><attention> 80</attention> Adaptive Force</stats><br><br>Ignore the next time you are <status>Immobilized</status>, instead dropping a chemical cannister nearby (s Cooldown). Picking up the cannister reduces the Cooldown by 15 seconds and restores <scaleHealth>20% max Health</scaleHealth>. Enemies stepping on the cannister destroy it.</mainText>"
       },
       "id": "443079",
       "names": {
@@ -9107,7 +9107,7 @@
           "AbilityHaste"
         ],
         "cost": 2750,
-        "description": "<mainText><stats><attention> 90</attention> Ability Power<br><attention> 300</attention> Health<br><attention> 25</attention> Ability Haste</stats><br><br><passive>Soulrend</passive>  (0s) per champion<br>Damaging a champion with Attacks or Abilities deals an additional <magicDamage> magic damage</magicDamage> and grants you <speed>40% Move Speed</speed> for 1.5 seconds.<br><br><rules>Damaging a new champion will extend the duration of the Move Speed bonus.</rules></mainText>"
+        "description": "<mainText><stats><attention> 90</attention> Ability Power<br><attention> 300</attention> Health<br><attention> 25</attention> Ability Haste</stats><br><br><passive>Soulrend</passive>  (0s) per champion<br>Damaging a champion with Attacks or Abilities deals an additional <magicDamage> magic damage</magicDamage> and grants you <speed>60% Move Speed</speed> for 1 seconds.<br><br><rules>Damaging a new champion will extend the duration of the Move Speed bonus.</rules></mainText>"
       },
       "id": "444636",
       "names": {
@@ -9279,7 +9279,7 @@
           "AbilityHaste"
         ],
         "cost": 2750,
-        "description": "<mainText><stats><attention> 65</attention> Adaptive Force<br><attention> 60%</attention> Attack Speed<br><attention> 6%</attention> Move Speed</stats><br><br><passive>Blur</passive><br> <OnHit>On-Hit</OnHit> reduce the remaining cooldowns of your Dash and Blink Abilities by 20% (reduced to 5% for Ultimates).</mainText>"
+        "description": "<mainText><stats><attention> 65</attention> Adaptive Force<br><attention> 60%</attention> Attack Speed<br><attention> 6%</attention> Move Speed</stats><br><br><passive>Blur</passive><br> <OnHit>On-Hit</OnHit> reduce the remaining cooldowns of your Dash and Blink Abilities by 15% (reduced to 5% for Ultimates).</mainText>"
       },
       "id": "447100",
       "names": {
@@ -9453,7 +9453,7 @@
           "Tenacity"
         ],
         "cost": 2750,
-        "description": "<mainText><stats><attention> 85</attention> Ability Power<br><attention> 400</attention> Health<br><attention> 30%</attention> Tenacity</stats><br><br><passive>Relentless</passive><br>When you use an Ability, reset your auto attack timer and gain <attackSpeed>90% Attack Speed</attackSpeed> for your next 2 Attacks.<br><br>When you Attack, reduce your non-Dash and Blink Abilities Ability Cooldowns by 0.5 seconds.</mainText>"
+        "description": "<mainText><stats><attention> 85</attention> Ability Power<br><attention> 400</attention> Health<br><attention> 30%</attention> Tenacity</stats><br><br><passive>Relentless</passive><br>When you use an Ability, reset your auto attack timer and gain <attackSpeed>90% Attack Speed</attackSpeed> for your next 3 Attacks.<br><br>When you Attack, reduce your non-Dash and Blink Abilities Ability Cooldowns by 0.3 seconds.</mainText>"
       },
       "id": "447110",
       "names": {
@@ -10126,7 +10126,7 @@
           "ManaRegen"
         ],
         "cost": 2500,
-        "description": "<mainText><stats><attention> 45</attention> Ability Power<br><attention> 16%</attention> Heal and Shield Power<br><attention> 100%</attention> Base Mana Regen</stats><br><br><passive>First Light</passive><br>Gain <healing>2% Heal and Shield Power</healing> and <scaleAP>10 Ability Power</scaleAP> per 100% Base Mana Regen.</mainText>"
+        "description": "<mainText><stats><attention> 45</attention> Ability Power<br><attention> 16%</attention> Heal and Shield Power<br><attention> 100%</attention> Base Mana Regen</stats><br><br><passive>First Light</passive><br>Gain <healing>2% Heal and Shield Power</healing> and <scaleAP>15 Ability Power</scaleAP> per 100% Base Mana Regen.</mainText>"
       },
       "id": "6621",
       "names": {
@@ -10907,7 +10907,7 @@
           "AbilityHaste"
         ],
         "cost": 2800,
-        "description": "<mainText><stats><attention> 55</attention> Attack Damage<br><attention> 18</attention> Lethality<br><attention> 10</attention> Ability Haste</stats><br><br><passive>Eminence</passive><br>When a champion that you damaged within 3 seconds dies, gain <physicalDamage>12 Attack Damage plus 3 per champion killed</physicalDamage> for 90 seconds.</mainText>"
+        "description": "<mainText><stats><attention> 55</attention> Attack Damage<br><attention> 18</attention> Lethality<br><attention> 10</attention> Ability Haste</stats><br><br><passive>Eminence</passive><br>When a champion that you damaged within 3 seconds dies, gain <physicalDamage> Attack Damage plus  per champion killed</physicalDamage> for 90 seconds.</mainText>"
       },
       "id": "6697",
       "names": {
@@ -11772,7 +11772,7 @@
           "CriticalStrike"
         ],
         "cost": 2300,
-        "description": "<mainText><stats><attention> 45</attention> Armor<br><attention> 15%</attention> Critical Strike Chance</stats><br><br><jadeUnique>Impact:</jadeUnique> Grants bonus <physicalDamage>Attack Damage</physicalDamage> equal to <physicalDamage>1.5%</physicalDamage> of <scaleHealth>Maximum Health</scaleHealth>.</mainText>"
+        "description": "<mainText><stats><attention> 45</attention> Armor<br><attention> 18%</attention> Critical Strike Chance</stats><br><br><jadeUnique>Impact:</jadeUnique> Grants bonus <physicalDamage>Attack Damage</physicalDamage> equal to <physicalDamage>2%</physicalDamage> of <scaleHealth>Maximum Health</scaleHealth>.</mainText>"
       },
       "id": "773005",
       "names": {

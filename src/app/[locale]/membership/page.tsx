@@ -8,8 +8,9 @@ import { checkoutEnabled, displayPrices, TRIAL_DAYS } from "@/lib/billing/config
 import { FREE_PLANS_ANON, SIGN_IN_BONUS } from "@/lib/champion-plans/meter";
 import { pickActiveMemberEntitlement, type EntitlementRow } from "@/lib/entitlements/core";
 import { createClient } from "@/lib/supabase/server";
-import { CONTACT_EMAIL, languageAlternates, localizedUrl } from "@/lib/site";
-import type { Locale } from "@/i18n/routing";
+import { isAuthRetryableFetchError } from "@supabase/supabase-js";
+import { CONTACT_EMAIL } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 
 export const dynamic = "force-dynamic";
 
@@ -20,14 +21,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "memberPage" });
-  return {
-    title: t("metaTitle"),
-    description: t("metaDescription"),
-    alternates: {
-      canonical: localizedUrl("/membership", locale as Locale),
-      languages: languageAlternates("/membership"),
-    },
-  };
+  return pageMetadata({ locale, path: "/membership", title: t("metaTitle"), description: t("metaDescription") });
 }
 
 type ViewerInfo = {
@@ -44,8 +38,10 @@ async function readViewer(): Promise<ViewerInfo> {
     const supabase = await createClient();
     const {
       data: { user },
+      error,
     } = await supabase.auth.getUser();
-    if (!user) return none;
+    // Slow or unreachable auth is unknown, not signed out: a member must not be asked to sign in.
+    if (!user) return isAuthRetryableFetchError(error) ? { ...none, viewer: "unknown" } : none;
     const [ents, customer, subs] = await Promise.all([
       supabase.from("entitlements").select("kind,status,starts_at,expires_at").eq("user_id", user.id),
       supabase.from("billing_customers").select("user_id").eq("user_id", user.id).maybeSingle(),
@@ -115,7 +111,8 @@ export default async function MembershipPage({
 
       <section className="mx-auto max-w-[1100px] pt-[clamp(36px,6vw,72px)] text-center">
         <div className="bc-kicker">{t("kicker")}</div>
-        <h1 className="mt-3 font-display text-[clamp(56px,9vw,116px)] font-extrabold uppercase leading-[.86] text-[var(--color-text-primary)]">
+        {/* CJK: break at the comma, not mid-phrase (keep-all), and never overflow a narrow phone (anywhere). */}
+        <h1 className="mt-3 text-balance font-display text-[clamp(44px,9vw,116px)] font-extrabold uppercase leading-none [overflow-wrap:anywhere] text-[var(--color-text-primary)] [&:is(:lang(zh),:lang(ja),:lang(ko))]:leading-[1.08] [&:is(:lang(zh),:lang(ja),:lang(ko))]:[word-break:keep-all]">
           {t("title")}
         </h1>
         <p className="bc-lead mx-auto mt-[18px] max-w-[600px]">{t("lead", { free: FREE_PLANS_ANON, signed })}</p>
@@ -147,7 +144,7 @@ export default async function MembershipPage({
               {viewer !== "anon" ? (
                 <RedeemForm
                   copy={{
-                    redeemTitle: tm("redeemTitle"),
+                    redeemTitle: "",
                     redeemPlaceholder: tm("redeemPlaceholder"),
                     redeemButton: tm("redeemButton"),
                     redeemSuccess: tm("redeemSuccess"),

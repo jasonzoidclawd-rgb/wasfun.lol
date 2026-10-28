@@ -4,278 +4,57 @@
   "source": "lol_wiki",
   "sourceUrl": "https://wiki.leagueoflegends.com/en-us/ARAM:_Mayhem/Augments",
   "counts": {
-    "wikiOnlyRows": 21
+    "wikiOnlyRows": 4
   },
   "wikiOnly": [
     {
-      "sourceKey": "Adaptive Ward",
-      "name": "Adaptive Ward",
+      "sourceKey": "Pentakill: DOOM",
+      "name": "Pentakill: DOOM",
       "status": "unmatched",
       "tokens": [
         {
           "field": "sourceKey",
-          "value": "Adaptive Ward",
-          "token": "adaptiveward"
-        }
-      ],
-      "wikiRarity": "silver"
-    },
-    {
-      "sourceKey": "Don't Change the Channel",
-      "name": "Don't Change the Channel",
-      "status": "unmatched",
-      "tokens": [
-        {
-          "field": "sourceKey",
-          "value": "Don't Change the Channel",
-          "token": "dontchangethechannel"
-        }
-      ],
-      "wikiRarity": "silver"
-    },
-    {
-      "sourceKey": "Double Strike",
-      "name": "Double Strike",
-      "status": "unmatched",
-      "tokens": [
-        {
-          "field": "sourceKey",
-          "value": "Double Strike",
-          "token": "doublestrike"
-        }
-      ],
-      "wikiRarity": "silver"
-    },
-    {
-      "sourceKey": "Forged By The Master",
-      "name": "Forged By The Master",
-      "status": "unmatched",
-      "tokens": [
-        {
-          "field": "sourceKey",
-          "value": "Forged By The Master",
-          "token": "forgedbythemaster"
-        }
-      ],
-      "wikiRarity": "silver"
-    },
-    {
-      "sourceKey": "From Downtown",
-      "name": "From Downtown",
-      "status": "unmatched",
-      "tokens": [
-        {
-          "field": "sourceKey",
-          "value": "From Downtown",
-          "token": "fromdowntown"
+          "value": "Pentakill: DOOM",
+          "token": "pentakilldoom"
         }
       ],
       "wikiRarity": "gold"
     },
     {
-      "sourceKey": "It's Go Time",
-      "name": "It's Go Time",
+      "sourceKey": "Pentakill: HEAVY",
+      "name": "Pentakill: HEAVY",
       "status": "unmatched",
       "tokens": [
         {
           "field": "sourceKey",
-          "value": "It's Go Time",
-          "token": "itsgotime"
-        }
-      ],
-      "wikiRarity": "silver"
-    },
-    {
-      "sourceKey": "Pat On The Back",
-      "name": "Pat On The Back",
-      "status": "unmatched",
-      "tokens": [
-        {
-          "field": "sourceKey",
-          "value": "Pat On The Back",
-          "token": "patontheback"
+          "value": "Pentakill: HEAVY",
+          "token": "pentakillheavy"
         }
       ],
       "wikiRarity": "gold"
     },
     {
-      "sourceKey": "Pin Cushion",
-      "name": "Pin Cushion",
+      "sourceKey": "Pentakill: POWER",
+      "name": "Pentakill: POWER",
       "status": "unmatched",
       "tokens": [
         {
           "field": "sourceKey",
-          "value": "Pin Cushion",
-          "token": "pincushion"
-        }
-      ],
-      "wikiRarity": "prismatic"
-    },
-    {
-      "sourceKey": "Porcupine",
-      "name": "Porcupine",
-      "status": "unmatched",
-      "tokens": [
-        {
-          "field": "sourceKey",
-          "value": "Porcupine",
-          "token": "porcupine"
+          "value": "Pentakill: POWER",
+          "token": "pentakillpower"
         }
       ],
       "wikiRarity": "gold"
     },
     {
-      "sourceKey": "Pursuit of Haste",
-      "name": "Pursuit of Haste",
+      "sourceKey": "Pentakill: THRASH",
+      "name": "Pentakill: THRASH",
       "status": "unmatched",
       "tokens": [
         {
           "field": "sourceKey",
-          "value": "Pursuit of Haste",
-          "token": "pursuitofhaste"
-        }
-      ],
-      "wikiRarity": "gold"
-    },
-    {
-      "sourceKey": "Pursuit of Power",
-      "name": "Pursuit of Power",
-      "status": "unmatched",
-      "tokens": [
-        {
-          "field": "sourceKey",
-          "value": "Pursuit of Power",
-          "token": "pursuitofpower"
-        }
-      ],
-      "wikiRarity": "gold"
-    },
-    {
-      "sourceKey": "Reload",
-      "name": "Reload",
-      "status": "unmatched",
-      "tokens": [
-        {
-          "field": "sourceKey",
-          "value": "Reload",
-          "token": "reload"
-        }
-      ],
-      "wikiRarity": "gold"
-    },
-    {
-      "sourceKey": "Siphon",
-      "name": "Siphon",
-      "status": "unmatched",
-      "tokens": [
-        {
-          "field": "sourceKey",
-          "value": "Siphon",
-          "token": "siphon"
-        }
-      ],
-      "wikiRarity": "silver"
-    },
-    {
-      "sourceKey": "Squishy Slappy Grab",
-      "name": "Squishy Slappy Grab",
-      "status": "unmatched",
-      "tokens": [
-        {
-          "field": "sourceKey",
-          "value": "Squishy Slappy Grab",
-          "token": "squishyslappygrab"
-        }
-      ],
-      "wikiRarity": "prismatic"
-    },
-    {
-      "sourceKey": "Terrain'd",
-      "name": "Terrain'd",
-      "status": "unmatched",
-      "tokens": [
-        {
-          "field": "sourceKey",
-          "value": "Terrain'd",
-          "token": "terraind"
-        }
-      ],
-      "wikiRarity": "gold"
-    },
-    {
-      "sourceKey": "Trusty Weapon",
-      "name": "Trusty Weapon",
-      "status": "unmatched",
-      "tokens": [
-        {
-          "field": "sourceKey",
-          "value": "Trusty Weapon",
-          "token": "trustyweapon"
-        }
-      ],
-      "wikiRarity": "silver"
-    },
-    {
-      "sourceKey": "Ultra Hydra",
-      "name": "Ultra Hydra",
-      "status": "unmatched",
-      "tokens": [
-        {
-          "field": "sourceKey",
-          "value": "Ultra Hydra",
-          "token": "ultrahydra"
-        }
-      ],
-      "wikiRarity": "prismatic"
-    },
-    {
-      "sourceKey": "Upgrade Death's Dance",
-      "name": "Upgrade Death's Dance",
-      "status": "unmatched",
-      "tokens": [
-        {
-          "field": "sourceKey",
-          "value": "Upgrade Death's Dance",
-          "token": "upgradedeathsdance"
-        }
-      ],
-      "wikiRarity": "silver"
-    },
-    {
-      "sourceKey": "Upgrade Ravenous Hydra",
-      "name": "Upgrade Ravenous Hydra",
-      "status": "unmatched",
-      "tokens": [
-        {
-          "field": "sourceKey",
-          "value": "Upgrade Ravenous Hydra",
-          "token": "upgraderavenoushydra"
-        }
-      ],
-      "wikiRarity": "gold"
-    },
-    {
-      "sourceKey": "Upgrade Sundered Sky",
-      "name": "Upgrade Sundered Sky",
-      "status": "unmatched",
-      "tokens": [
-        {
-          "field": "sourceKey",
-          "value": "Upgrade Sundered Sky",
-          "token": "upgradesunderedsky"
-        }
-      ],
-      "wikiRarity": "gold"
-    },
-    {
-      "sourceKey": "Warlock Juicebox",
-      "name": "Warlock Juicebox",
-      "status": "unmatched",
-      "tokens": [
-        {
-          "field": "sourceKey",
-          "value": "Warlock Juicebox",
-          "token": "warlockjuicebox"
+          "value": "Pentakill: THRASH",
+          "token": "pentakillthrash"
         }
       ],
       "wikiRarity": "gold"

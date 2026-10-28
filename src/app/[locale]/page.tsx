@@ -17,9 +17,11 @@ import { loadChampionChanges } from "@/lib/champions/broadcast-rows";
 import { HomeHeroActions } from "@/components/home/HomeHeroActions";
 import { PodiumCard } from "@/components/champions/PodiumCard";
 import { AugmentIcon } from "@/components/augments/AugmentIcon";
-import { StatCell } from "@/components/augments/BroadcastAugmentList";
+import { AugmentMeta } from "@/components/augments/AugmentMeta";
+import { loadAugmentTagIndex, metaFor } from "@/lib/augments/tag-meta";
 import { loadAugmentStats } from "@/lib/augments/broadcast-stats";
-import { TierLabel } from "@/components/ui/broadcast";
+import { DeltaHead, TierLabel } from "@/components/ui/broadcast";
+import { shortMonthDay } from "@/lib/i18n/short-date";
 import { isConfirmedLive } from "@/lib/augments/availability";
 import { championMovers, patchDataState, type Mover } from "@/lib/score/movers";
 import { estimateVolume } from "@/lib/score/volume";
@@ -136,6 +138,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const byId = new Map(augmentsFile.augments.filter((a) => a.augmentId).map((a) => [a.augmentId as string, a]));
   const changeList = readChanged(patch);
   const augStats = loadAugmentStats();
+  const deltaTitle = augStats?.previousDate ? tb("deltaSince", { date: shortMonthDay(augStats.previousDate, locale) }) : null;
+  // each changed augment's tag carries its letter, WR and PR (null: stats off)
+  const tagIndex = loadAugmentTagIndex();
   // Stats observed before the patch went live can't describe the changed augments yet.
   const statsPredatePatch = !!augStats?.dataDate && !!patch && patchDataState(augStats.dataDate, patchStartOf(patch)).predates;
   const changed = changeList.changed
@@ -162,7 +167,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           <h1 className="bc-h1-hero">{t("title")}</h1>
           <p className="bc-lead mt-[18px] max-w-[560px]">{t(providerMessageKey("lead", getStatsProvider()))}</p>
           <HomeHeroActions
-            champions={champions.map((c) => ({ slug: c.slug, name: localizedName(c, locale), icon: c.icon }))}
+            champions={champions.map((c) => ({ slug: c.slug, name: localizedName(c, locale), icon: c.icon, tier: c.tier }))}
             labels={{ search: t("searchChamps", { count: champions.length }), browse: t("browseTiers"), recent: t("recent") }}
           />
         </div>
@@ -201,7 +206,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </div>
           <div className="grid gap-3 [grid-template-columns:repeat(auto-fill,minmax(164px,1fr))]">
             {podium.map((c) => (
-              <PodiumCard key={c.slug} c={c} openPlan={tb("openPlan")} deltaTitle={fromPatch ? tb("sincePatch", { patch: fromPatch }) : undefined} />
+              <PodiumCard
+                key={c.slug}
+                c={c}
+                openPlan={tb("openPlan")}
+                deltaTitle={fromPatch ? tb("sincePatch", { patch: fromPatch }) : undefined}
+                gradeLabel={tb("tierGrade", { grade: "S+" })}
+              />
             ))}
           </div>
         </section>
@@ -227,7 +238,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               <span />
               <span className="bc-label grid grid-cols-[minmax(0,1fr)_38px] gap-x-2 md:grid-cols-[minmax(0,1fr)_48px]">
                 <span className="text-right text-[var(--color-text-primary)]">{tb("wr")}</span>
-                <span>{tb("day")}</span>
+                <DeltaHead title={deltaTitle} />
               </span>
             </div>
           )}
@@ -241,7 +252,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 <Link
                   key={a.slug}
                   href={`/augments/${a.slug}`}
-                  className={`bc-row bc-row-hover grid min-h-[58px] items-center gap-x-3.5 py-2 ${augStats ? "grid-cols-[36px_minmax(0,1fr)_96px] md:grid-cols-[36px_minmax(0,1fr)_120px]" : "grid-cols-[36px_minmax(0,1fr)]"}`}
+                  className="bc-row bc-row-hover grid min-h-[58px] grid-cols-[36px_minmax(0,1fr)] items-center gap-x-3.5 py-2"
                 >
                   <AugmentIcon
                     src={a.icon}
@@ -254,8 +265,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                   <span className="min-w-0">
                     <span className="bc-name block">{name}</span>
                     <span className="mt-[3px] block text-[13px] font-medium leading-[1.2] text-[var(--color-text-muted)]">{kindLabel}</span>
+                    <AugmentMeta meta={tagIndex ? metaFor(tagIndex, a) : undefined} className="mt-1" />
                   </span>
-                  {augStats && <StatCell value={augStats.byId.get(a.augmentId ?? "")?.wr ?? null} day={augStats.byId.get(a.augmentId ?? "")?.wrDay ?? null} />}
                 </Link>
               );
             })

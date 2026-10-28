@@ -209,8 +209,8 @@ export function AdvisorMemberClient({
       <div className="grid grid-cols-2 gap-4">
         <div className="flex flex-col gap-2">
           <span className="text-sm text-white/60">{copy.round}</span>
-          <div className="flex gap-1.5">
-            {([1, 2, 3, 4] as const).map((value) => (
+          <div className="flex flex-wrap gap-1.5">
+            {([1, 2, 3, 4, 5, 6] as const).map((value) => (
               <button
                 key={value}
                 onClick={() => setRound(value)}

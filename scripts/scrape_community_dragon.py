@@ -362,6 +362,60 @@ MAYHEM_PRICE_OVERRIDES: dict[int, int] = {
 }
 
 
+# Riot's refreshed item art is named `<id>_<class>_t<tier>_<name>.png`. Variant
+# rows are separate catalog rows (today the 77xxxx ids, which the patch page
+# links to) whose iconPath still points at the pre-refresh file
+# (`<id>_<name>.png`, `*.project_jade.png`), so they render old art beside the
+# refreshed base item.
+CURRENT_ITEM_ICON_RE = re.compile(r"/\d+_[a-z]+_t\d+_[a-z0-9_]+\.png$")
+
+
+def has_current_item_icon(icon: str | None) -> bool:
+    return bool(icon and CURRENT_ITEM_ICON_RE.search(icon))
+
+
+def prefer_current_item_icons(rows: list[dict]) -> list[dict]:
+    """Give a variant row the refreshed art of the item it is a variant of.
+
+    A row with pre-refresh art takes the icon of its same-name siblings when
+    they carry refreshed art. Deliberately narrow, so it can never cross items:
+    the name must match exactly, the lowest-id row of a name (the base item)
+    keeps whatever Riot ships, and siblings that disagree on the refreshed art
+    leave the row alone. Only the icon changes; the result is a new list in the
+    same order, and applying it twice changes nothing.
+    """
+    by_name: dict[str, list[int]] = {}
+    for index, row in enumerate(rows):
+        by_name.setdefault(row.get("name") or "", []).append(index)
+
+    result = list(rows)
+    for name, indexes in by_name.items():
+        if not name or len(indexes) < 2:
+            continue
+        current_icons = {
+            rows[i]["icon"] for i in indexes if has_current_item_icon(rows[i].get("icon"))
+        }
+        if len(current_icons) != 1:
+            continue
+        (current_icon,) = current_icons
+        base_id = min(
+            (rows[i]["id"] for i in indexes if isinstance(rows[i].get("id"), int)),
+            default=None,
+        )
+        for i in indexes:
+            row = rows[i]
+            row_id = row.get("id")
+            if (
+                row.get("icon")
+                and not has_current_item_icon(row["icon"])
+                and isinstance(row_id, int)
+                and base_id is not None
+                and row_id > base_id
+            ):
+                result[i] = {**row, "icon": current_icon}
+    return result
+
+
 def build_items() -> tuple[list[dict], list[dict]]:
     print("  Fetching items catalog...")
     raw_items: list[dict] = fetch_json(CDN_BASE + "v1/items.json")
@@ -402,6 +456,8 @@ def build_items() -> tuple[list[dict], list[dict]]:
             "categories":  item.get("categories", []),
             "description": description,
         })
+
+    catalog = prefer_current_item_icons(catalog)
 
     # Sort by cost descending (completed items first)
     catalog.sort(key=lambda x: x["cost"], reverse=True)

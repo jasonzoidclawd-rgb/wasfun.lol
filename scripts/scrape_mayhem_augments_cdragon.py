@@ -14,6 +14,9 @@ augment and writes the base catalog used by the normalizer.
 Sources (CommunityDragon `latest`):
     roster + rarity : plugins/rcp-be-lol-game-data/global/default/v1/cherry-augments.json
                       (match kiwi stringtable definition tokens to augmentNameId)
+    roster names    : plugins/rcp-be-lol-game-data/global/<locale>/v1/cherry-augments.json
+    wiki membership : LoL Wiki ARAM: Mayhem/Augments (registry rows whose kiwi
+                      name key CDragon has not unhashed yet)
     Riot tooltips   : game/en_us/data/menu/en_us/lol.stringtable.json
                       (keys matching kiwi_*_tooltip / _desc / _name)
 
@@ -33,31 +36,53 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
 
+from augment_identity_resolver import normalize_identity_key
+from augment_wiki_feed import WIKI_PAGE_URL, extract_wiki_augments, fetch_wiki_html
+from mayhem_non_cards import is_non_card_roster_row
 from cdragon_entity_adapters import normalize_augment_entities
 from cdragon_snapshot_diff import build_snapshot, compare_snapshots
 from data_paths import INTERNAL_DATA_DIR
+from locale_registry import CDRAGON_BY_KEY, NAME_FIELD_BY_CODE
+from release_manifest import (
+    RELEASE_MANIFEST_PATH,
+    RIOT_RELEASES_PATH,
+    as_manifest_list,
+    manifest_additions,
+    riot_release_manifests,
+)
+from riot_stringtable_hash import stringtable_key_hash
 from safe_http import read_limited_response
 
 CDRAGON = "https://raw.communitydragon.org/latest"
 ROSTER_URL = f"{CDRAGON}/plugins/rcp-be-lol-game-data/global/default/v1/cherry-augments.json"
+ROSTER_URL_TEMPLATE = f"{CDRAGON}/plugins/rcp-be-lol-game-data/global/{{locale}}/v1/cherry-augments.json"
 STRINGTABLE_URL = f"{CDRAGON}/game/en_us/data/menu/en_us/lol.stringtable.json"
 ARENA_URL_TEMPLATE = f"{CDRAGON}/cdragon/arena/{{locale}}.json"
 STRINGTABLE_URL_TEMPLATE = f"{CDRAGON}/game/{{locale}}/data/menu/en_us/lol.stringtable.json"
+# Game bins whose AugmentData rows name each augment's stringtable keys
+# (NameTra / DescriptionTra / AugmentTooltipTra), joined to the roster by
+# AugmentPlatformId == roster id. Earlier files win when a row repeats. 26.21:
+# 77 live augments had text only under these keys (hashed, or readable in
+# shapes like augment_warlockjuicebox_tooltip that the kiwi_/cherry_ token join
+# never matches).
+AUGMENT_BIN_URLS = (
+    f"{CDRAGON}/game/maps/modespecificdata/kiwi.bin.json",
+    f"{CDRAGON}/game/maps/modespecificdata/kiwi_jade.bin.json",
+    f"{CDRAGON}/game/maps/modespecificdata/cherry.bin.json",
+    f"{CDRAGON}/game/data/maps/shipping/map30/map30.bin.json",
+)
 
 HEADERS = {"User-Agent": "wasfunlol/1.0 (data pipeline)"}
 
 RARITY_MAP = {"kSilver": "silver", "kGold": "gold", "kPrismatic": "prismatic"}
 ARENA_RARITY_MAP = {0: "silver", 1: "gold", 2: "prismatic"}
-CDRAGON_LOCALES = {
-    "en": "en_us",
-    "zh_cn": "zh_cn",
-    "zh_tw": "zh_tw",
-    "ja": "ja_jp",
-    "ko": "ko_kr",
-}
+# augment names-map key → CommunityDragon locale, one per site language
+# (src/i18n/locales.json).
+CDRAGON_LOCALES = dict(CDRAGON_BY_KEY)
 
 BASE_CATALOG_PATH = INTERNAL_DATA_DIR / "augment-base-catalog.json"
 IDENTITY_ALIAS_PATH = INTERNAL_DATA_DIR / "augment-identity-aliases.json"
+PATCH_METADATA_PATH = INTERNAL_DATA_DIR / "patch-metadata.json"
 
 _NONALNUM = re.compile(r"[^a-z0-9]")
 # stringtable key noise stripped before matching to an augment nameId. Mayhem
@@ -196,6 +221,67 @@ def _stringtable_indexes(payloads: dict[str, dict | list]) -> dict[str, dict[str
     }
 
 
+def augment_text_keys_from_bins(bins: list[dict | list]) -> dict[str, dict[str, str]]:
+    """Roster id → the stringtable keys its AugmentData row names, first bin wins."""
+    keys: dict[str, dict[str, str]] = {}
+    for payload in bins:
+        if not isinstance(payload, dict):
+            continue
+        for row in payload.values():
+            if not isinstance(row, dict) or row.get("__type") != "AugmentData":
+                continue
+            platform_id = row.get("AugmentPlatformId")
+            if platform_id is None:
+                continue
+            fields = {
+                kind: row[field]
+                for kind, field in (("name", "NameTra"), ("desc", "DescriptionTra"), ("tooltip", "AugmentTooltipTra"))
+                if isinstance(row.get(field), str) and row[field]
+            }
+            if fields:
+                keys.setdefault(str(platform_id), fields)
+    return keys
+
+
+def stringtable_value(stringtable: dict | list | None, key: str) -> str | None:
+    """A stringtable entry by its readable key, else by the hashed form CDragon prints."""
+    entries = stringtable.get("entries", stringtable) if isinstance(stringtable, dict) else None
+    if not isinstance(entries, dict) or not key:
+        return None
+    for candidate in (key.lower(), key, stringtable_key_hash(key)):
+        value = entries.get(candidate)
+        if isinstance(value, str) and value.strip():
+            return value.strip()
+    return None
+
+
+def _fill_effect_from_bin_keys(
+    localized: dict[str, dict[str, str]],
+    provenance: dict[str, dict[str, str]],
+    bin_keys: dict[str, str] | None,
+    stringtables_by_locale: dict[str, dict | list],
+) -> None:
+    """Fill the empty desc/tooltip of each non-English locale from the bin-named keys.
+
+    English stays on its current sources: its effect text feeds kit tags, and the
+    English page reads the wiki text.
+    """
+    if not bin_keys:
+        return
+    for locale in CDRAGON_LOCALES:
+        if locale == "en":
+            continue
+        table = _locale_payload(stringtables_by_locale, locale)
+        for kind in ("desc", "tooltip"):
+            if localized[locale].get(kind):
+                continue
+            key = bin_keys.get(kind) or bin_keys.get("tooltip" if kind == "desc" else "desc")
+            value = stringtable_value(table, key) if key else None
+            if value:
+                localized[locale][kind] = value
+                provenance[locale][kind] = f"cdragon:stringtable:{key}(augment-bin)"
+
+
 def _kiwi_definition_index(stringtable: dict | list) -> dict[str, dict]:
     entries = stringtable.get("entries", stringtable) if isinstance(stringtable, dict) else {}
     if not isinstance(entries, dict):
@@ -237,10 +323,15 @@ def _arena_index(arena_en: dict | list) -> dict[str, list[dict]]:
 
 
 def _roster_rows(roster: dict | list) -> list[dict]:
+    """Registry rows that can be Mayhem cards; Headliner upgrade rows never are."""
     augments = roster.get("augments", roster) if isinstance(roster, dict) else roster
     if not isinstance(augments, list):
         return []
-    return [augment for augment in augments if isinstance(augment, dict) and augment.get("augmentNameId")]
+    return [
+        augment
+        for augment in augments
+        if isinstance(augment, dict) and augment.get("augmentNameId") and not is_non_card_roster_row(augment)
+    ]
 
 
 def _mayhem_roster_augments(
@@ -428,6 +519,7 @@ def _localized_names(
     arena_by_locale: dict[str, dict | list],
     stringtable_indexes: dict[str, dict[str, dict[str, dict]]],
     tokens: list[str],
+    roster_names_by_locale: dict[str, dict[str, str]] | None = None,
 ) -> tuple[dict[str, str], dict[str, str]]:
     names: dict[str, str] = {}
     provenance: dict[str, str] = {}
@@ -446,6 +538,12 @@ def _localized_names(
         if localized_row and localized_row.get("name"):
             names[locale] = localized_row["name"]
             provenance[locale] = f"cdragon:arena:{CDRAGON_LOCALES[locale]}.name"
+            continue
+
+        roster_name = ((roster_names_by_locale or {}).get(locale) or {}).get(augment.get("augmentNameId", ""))
+        if roster_name and not set(roster_name) <= {"?"}:
+            names[locale] = roster_name
+            provenance[locale] = f"cdragon:cherry-augments:{CDRAGON_LOCALES[locale]}.nameTRA"
             continue
 
         names[locale] = augment.get("nameTRA") or augment.get("augmentNameId", "").removeprefix("ARAM_")
@@ -539,10 +637,281 @@ def _catalog_counts(augments: list[dict]) -> dict:
         "withDataValues": sum(1 for augment in augments if bool(augment.get("dataValues"))),
         "withCalculations": sum(1 for augment in augments if bool(augment.get("calculations"))),
         "withTooltip": sum(1 for augment in augments if bool(augment["effectText"].get("tooltip"))),
+        "withAllLocaleEffectText": sum(
+            1 for augment in augments
+            if all(
+                (augment["effectTextByLocale"].get(locale) or {}).get("desc")
+                for locale in CDRAGON_LOCALES
+                if locale != "en"
+            )
+        ),
         "withAllLocaleNames": sum(
             1 for augment in augments
             if all(augment["names"].get(locale) for locale in CDRAGON_LOCALES)
         ),
+    }
+
+
+def _roster_names_by_locale(rosters_by_locale: dict[str, dict | list] | None) -> dict[str, dict[str, str]]:
+    """{locale: {augmentNameId: nameTRA}} from CDragon's per-locale roster files."""
+    out: dict[str, dict[str, str]] = {}
+    for locale in CDRAGON_LOCALES:
+        payload = _locale_payload(rosters_by_locale or {}, locale)
+        names = {
+            str(row["augmentNameId"]): str(row.get("nameTRA") or "").strip()
+            for row in _roster_rows(payload)
+            if str(row.get("nameTRA") or "").strip()
+        }
+        if names:
+            out[locale] = names
+    return out
+
+
+def _wiki_corroborated_roster_augments(
+    roster: dict | list,
+    admitted: list[dict],
+    wiki_rows: list[dict],
+) -> tuple[list[tuple[dict, dict]], dict]:
+    """Registry rows the kiwi gate cannot see but the LoL Wiki lists as Mayhem augments.
+
+    CommunityDragon publishes registry rows (id, nameTRA, rarity) long before its
+    hash list resolves their `kiwi_<token>_name` keys; augments added since ~26.17
+    (Ultra Hydra, Warlock Juicebox, ...) stayed outside the catalog for weeks. A
+    registry row joins when the wiki's Mayhem augment table names it by display
+    name, exactly once, at the same rarity. Internal ids are never used to match:
+    they lie (`PinCushion` is Porcupine, `Overkill` is Pin Cushion). Membership
+    only: availability is still resolved downstream from every signal.
+    """
+    admitted_ids = {augment["augmentId"] for augment in admitted}
+    admitted_names = {
+        normalize_identity_key(name)
+        for augment in admitted
+        for name in [augment.get("name"), *(augment.get("names") or {}).values()]
+        if normalize_identity_key(name)
+    }
+    candidates: dict[str, list[dict]] = {}
+    for row in _roster_rows(roster):
+        name = str(row.get("nameTRA") or "").strip()
+        token = normalize_identity_key(name)
+        if row["augmentNameId"] in admitted_ids or not token or set(name) <= {"?"}:
+            continue
+        candidates.setdefault(token, []).append(row)
+
+    matched: dict[str, tuple[dict, dict]] = {}
+    report: dict[str, list] = {"admitted": [], "ambiguous": [], "rarityMismatch": [], "noRegistryRow": []}
+    for wiki_row in wiki_rows:
+        name = str(wiki_row.get("name") or "").strip()
+        token = normalize_identity_key(name)
+        if not token or token in admitted_names:
+            continue
+        rows = candidates.get(token, [])
+        if len(rows) > 1:
+            aram_rows = [row for row in rows if str(row["augmentNameId"]).startswith("ARAM_")]
+            rows = aram_rows if len(aram_rows) == 1 else rows
+        if not rows:
+            report["noRegistryRow"].append({"wikiName": name})
+            continue
+        if len(rows) > 1:
+            report["ambiguous"].append({
+                "wikiName": name,
+                "augmentNameIds": sorted(str(row["augmentNameId"]) for row in rows),
+            })
+            continue
+        row = rows[0]
+        wiki_rarity = wiki_row.get("wikiRarity")
+        rarity = _normalize_rarity(row.get("rarity"))
+        if wiki_rarity and wiki_rarity != rarity:
+            report["rarityMismatch"].append({
+                "wikiName": name,
+                "augmentNameId": row["augmentNameId"],
+                "wikiRarity": wiki_rarity,
+                "cdragonRarity": rarity,
+            })
+            continue
+        augment_id = str(row["augmentNameId"])
+        if augment_id in matched:
+            continue
+        matched[augment_id] = (row, {"source": "lol_wiki", "wikiName": name})
+        report["admitted"].append({"augmentNameId": augment_id, "rosterId": row.get("id"), "wikiName": name})
+
+    return sorted(matched.values(), key=lambda item: item[0]["augmentNameId"]), report
+
+
+def _manifest_listed_roster_augments(
+    roster: dict | list,
+    admitted: list[dict],
+    release_manifest: dict | None,
+) -> tuple[list[tuple[dict, dict]], dict]:
+    """Registry rows a reviewed release manifest lists as added (owner decision 2026-10-21).
+
+    26.21: Riot's notes added 35 augments; CDragon's registry carried all of them
+    but with no kiwi name key, the wiki named none, and the same registry also
+    carried 15 rows Riot never shipped (ids 7001-7015). So a listed row joins
+    only when the manifest's augmentId, rosterId, display name and rarity all
+    match one registry row that the kiwi gate and the wiki did not already
+    admit. Every rejection is reported, never guessed around. Membership only:
+    availability is resolved downstream, where the listing is one live source
+    until its corroboration window closes (release_manifest.py).
+    """
+    rows = manifest_additions(release_manifest)
+    patch = str((release_manifest or {}).get("patch") or "")
+    admitted_ids = {augment["augmentId"] for augment in admitted}
+    admitted_names = {
+        normalize_identity_key(name)
+        for augment in admitted
+        for name in [augment.get("name"), *(augment.get("names") or {}).values()]
+        if normalize_identity_key(name)
+    }
+    registry_by_id: dict[str, list[dict]] = {}
+    for row in _roster_rows(roster):
+        registry_by_id.setdefault(str(row["augmentNameId"]), []).append(row)
+
+    matched: dict[str, tuple[dict, dict]] = {}
+    report: dict[str, list] = {
+        "admitted": [],
+        "alreadyAdmitted": [],
+        "noRegistryRow": [],
+        "ambiguous": [],
+        "nameMismatch": [],
+        "rarityMismatch": [],
+    }
+    for listed in rows:
+        augment_id = str(listed["augmentId"])
+        name = str(listed.get("name") or "").strip()
+        token = normalize_identity_key(name)
+        if augment_id in admitted_ids or (token and token in admitted_names):
+            report["alreadyAdmitted"].append(augment_id)
+            continue
+        candidates = registry_by_id.get(augment_id, [])
+        roster_id = listed.get("rosterId")
+        if roster_id is not None:
+            candidates = [row for row in candidates if str(row.get("id")) == str(roster_id)]
+        if not candidates:
+            report["noRegistryRow"].append({"augmentNameId": augment_id})
+            continue
+        if len(candidates) > 1:
+            report["ambiguous"].append({"augmentNameId": augment_id, "rosterIds": [row.get("id") for row in candidates]})
+            continue
+        row = candidates[0]
+        registry_name = str(row.get("nameTRA") or "").strip()
+        if not token or normalize_identity_key(registry_name) != token:
+            report["nameMismatch"].append({"augmentNameId": augment_id, "listedName": name, "registryName": registry_name})
+            continue
+        rarity = _normalize_rarity(row.get("rarity"))
+        if listed.get("rarity") != rarity:
+            report["rarityMismatch"].append({
+                "augmentNameId": augment_id,
+                "listedRarity": listed.get("rarity"),
+                "cdragonRarity": rarity,
+            })
+            continue
+        matched[augment_id] = (row, {
+            "source": "release_manifest",
+            "patch": patch,
+            "listedName": name,
+            **({"list": "riot-notes"} if (release_manifest or {}).get("source") == "riot-notes" else {}),
+        })
+        report["admitted"].append({"augmentNameId": augment_id, "rosterId": row.get("id"), "listedName": name})
+
+    return sorted(matched.values(), key=lambda item: item[0]["augmentNameId"]), report
+
+
+def _base_row(
+    roster_row: dict,
+    kiwi_definition: dict | None,
+    *,
+    membership: dict | None,
+    stringtable_indexes: dict[str, dict[str, dict[str, dict]]],
+    arena_by_token: dict[str, list[dict]],
+    arena_by_locale: dict[str, dict | list],
+    roster_names_by_locale: dict[str, dict[str, str]],
+    stringtables_by_locale: dict[str, dict | list] | None = None,
+    augment_text_keys: dict[str, dict[str, str]] | None = None,
+) -> dict:
+    augment_id = roster_row["augmentNameId"]
+    tokens = _roster_tokens(roster_row, stringtable_indexes["en"], kiwi_definition)
+    arena_row = _match_arena_row(roster_row, arena_by_token, tokens)
+    names, names_provenance = _localized_names(
+        roster_row, arena_row, arena_by_locale, stringtable_indexes, tokens, roster_names_by_locale
+    )
+    effect, effect_provenance = _effect_text(arena_row, stringtable_indexes["en"], tokens)
+    localized_effect, localized_effect_provenance = _localized_effect_text(
+        arena_row, arena_by_locale, stringtable_indexes, tokens
+    )
+    _fill_effect_from_bin_keys(
+        localized_effect,
+        localized_effect_provenance,
+        (augment_text_keys or {}).get(str(roster_row.get("id"))),
+        stringtables_by_locale or {},
+    )
+
+    data_values = arena_row.get("dataValues") if arena_row else {}
+    calculations = arena_row.get("calculations") if arena_row else {}
+    data_values = data_values if isinstance(data_values, dict) else {}
+    calculations = calculations if isinstance(calculations, dict) else {}
+
+    icon_large = arena_row.get("iconLarge", "") if arena_row else ""
+    icon_small = arena_row.get("iconSmall", "") if arena_row else ""
+    roster_small = roster_row.get("augmentSmallIconPath", "")
+    if not icon_small:
+        icon_small = roster_small
+    slug = _slug_from_name_id(augment_id)
+
+    cdragon = {
+        "rosterId": roster_row.get("id"),
+        "augmentNameId": augment_id,
+        "arenaApiName": arena_row.get("apiName") if arena_row else None,
+        "stringtableTokens": tokens,
+        "kiwi": _kiwi_metadata(kiwi_definition),
+    }
+    provenance = {
+        "definition": "cdragon",
+        "augmentId": "cdragon:cherry-augments.augmentNameId",
+        "name": names_provenance.get("en", ""),
+        "names": names_provenance,
+        "rarity": "cdragon:cherry-augments.rarity",
+        "icon": {
+            "large": "cdragon:arena:en_us.iconLarge" if icon_large else "",
+            "small": (
+                "cdragon:arena:en_us.iconSmall"
+                if arena_row and arena_row.get("iconSmall")
+                else "cdragon:cherry-augments.augmentSmallIconPath"
+            ),
+            "rosterSmall": "cdragon:cherry-augments.augmentSmallIconPath",
+        },
+        "effectText": effect_provenance,
+        "effectTextByLocale": localized_effect_provenance,
+        "dataValues": "cdragon:arena:en_us.dataValues" if arena_row else "",
+        "calculations": "cdragon:arena:en_us.calculations" if arena_row else "",
+    }
+    if membership:
+        cdragon["membership"] = membership
+        provenance["membership"] = (
+            "release_manifest:augment-release-manifest.json"
+            if membership.get("source") == "release_manifest"
+            else "lol_wiki:ARAM:_Mayhem/Augments"
+        )
+
+    return {
+        "augmentId": augment_id,
+        "slug": slug,
+        "cdragon": cdragon,
+        "name": names.get("en") or roster_row.get("nameTRA", ""),
+        "names": names,
+        "rarity": _normalize_rarity(
+            roster_row.get("rarity"), arena_row.get("rarity") if arena_row else None
+        ),
+        "icon": {
+            "large": icon_large,
+            "small": icon_small,
+            "rosterSmall": roster_small,
+        },
+        "effectText": effect,
+        "effectTextByLocale": localized_effect,
+        "dataValues": data_values,
+        "calculations": calculations,
+        "definitionPlaceholder": _is_placeholder(augment_id, names, effect, arena_row),
+        "provenance": provenance,
     }
 
 
@@ -553,8 +922,15 @@ def build_base_catalog(
     registry_token_aliases: dict[str, str] | None = None,
     fetched_at: str | None = None,
     source: str = CDRAGON,
+    wiki_rows: list[dict] | None = None,
+    rosters_by_locale: dict[str, dict | list] | None = None,
+    release_manifest: dict | list | None = None,
+    augment_bins: list[dict | list] | None = None,
 ) -> dict:
     """Build the Step 2 CDragon authoritative base catalog.
+
+    `release_manifest` is the reviewed manifest, or a list of manifests (the
+    reviewed one, then Riot's own lists); each admits its listed rows in turn.
 
     This function is deliberately pure so unit tests can pass committed fixtures
     and never fetch live CommunityDragon.
@@ -562,84 +938,41 @@ def build_base_catalog(
     stringtable_indexes = _stringtable_indexes(stringtables_by_locale)
     arena_en = _locale_payload(arena_by_locale, "en")
     arena_by_token = _arena_index(arena_en)
+    roster_names_by_locale = _roster_names_by_locale(rosters_by_locale)
     kiwi_definitions = _kiwi_definition_index(_locale_payload(stringtables_by_locale, "en"))
     mayhem_roster, kiwi_report = _mayhem_roster_augments(
         roster,
         kiwi_definitions,
         registry_token_aliases=registry_token_aliases,
     )
-    augments: list[dict] = []
-
-    for roster_row, kiwi_definition in mayhem_roster:
-        augment_id = roster_row["augmentNameId"]
-        tokens = _roster_tokens(roster_row, stringtable_indexes["en"], kiwi_definition)
-        arena_row = _match_arena_row(roster_row, arena_by_token, tokens)
-        names, names_provenance = _localized_names(
-            roster_row, arena_row, arena_by_locale, stringtable_indexes, tokens
+    row_inputs = {
+        "stringtable_indexes": stringtable_indexes,
+        "arena_by_token": arena_by_token,
+        "arena_by_locale": arena_by_locale,
+        "roster_names_by_locale": roster_names_by_locale,
+        "stringtables_by_locale": stringtables_by_locale,
+        "augment_text_keys": augment_text_keys_from_bins(augment_bins or []),
+    }
+    augments = [
+        _base_row(roster_row, kiwi_definition, membership=None, **row_inputs)
+        for roster_row, kiwi_definition in mayhem_roster
+    ]
+    wiki_roster, wiki_report = _wiki_corroborated_roster_augments(roster, augments, wiki_rows or [])
+    augments.extend(
+        _base_row(roster_row, None, membership=membership, **row_inputs)
+        for roster_row, membership in wiki_roster
+    )
+    manifest_report: dict[str, list] = {}
+    for manifest in as_manifest_list(release_manifest):
+        manifest_roster, report = _manifest_listed_roster_augments(roster, augments, manifest)
+        augments.extend(
+            _base_row(roster_row, None, membership=membership, **row_inputs)
+            for roster_row, membership in manifest_roster
         )
-        effect, effect_provenance = _effect_text(arena_row, stringtable_indexes["en"], tokens)
-        localized_effect, localized_effect_provenance = _localized_effect_text(
-            arena_row, arena_by_locale, stringtable_indexes, tokens
-        )
-
-        data_values = arena_row.get("dataValues") if arena_row else {}
-        calculations = arena_row.get("calculations") if arena_row else {}
-        data_values = data_values if isinstance(data_values, dict) else {}
-        calculations = calculations if isinstance(calculations, dict) else {}
-
-        icon_large = arena_row.get("iconLarge", "") if arena_row else ""
-        icon_small = arena_row.get("iconSmall", "") if arena_row else ""
-        roster_small = roster_row.get("augmentSmallIconPath", "")
-        if not icon_small:
-            icon_small = roster_small
-        slug = _slug_from_name_id(augment_id)
-
-        augments.append({
-            "augmentId": augment_id,
-            "slug": slug,
-            "cdragon": {
-                "rosterId": roster_row.get("id"),
-                "augmentNameId": augment_id,
-                "arenaApiName": arena_row.get("apiName") if arena_row else None,
-                "stringtableTokens": tokens,
-                "kiwi": _kiwi_metadata(kiwi_definition),
-            },
-            "name": names.get("en") or roster_row.get("nameTRA", ""),
-            "names": names,
-            "rarity": _normalize_rarity(
-                roster_row.get("rarity"), arena_row.get("rarity") if arena_row else None
-            ),
-            "icon": {
-                "large": icon_large,
-                "small": icon_small,
-                "rosterSmall": roster_small,
-            },
-            "effectText": effect,
-            "effectTextByLocale": localized_effect,
-            "dataValues": data_values,
-            "calculations": calculations,
-            "definitionPlaceholder": _is_placeholder(augment_id, names, effect, arena_row),
-            "provenance": {
-                "definition": "cdragon",
-                "augmentId": "cdragon:cherry-augments.augmentNameId",
-                "name": names_provenance.get("en", ""),
-                "names": names_provenance,
-                "rarity": "cdragon:cherry-augments.rarity",
-                "icon": {
-                    "large": "cdragon:arena:en_us.iconLarge" if icon_large else "",
-                    "small": (
-                        "cdragon:arena:en_us.iconSmall"
-                        if arena_row and arena_row.get("iconSmall")
-                        else "cdragon:cherry-augments.augmentSmallIconPath"
-                    ),
-                    "rosterSmall": "cdragon:cherry-augments.augmentSmallIconPath",
-                },
-                "effectText": effect_provenance,
-                "effectTextByLocale": localized_effect_provenance,
-                "dataValues": "cdragon:arena:en_us.dataValues" if arena_row else "",
-                "calculations": "cdragon:arena:en_us.calculations" if arena_row else "",
-            },
-        })
+        for key, rows in report.items():
+            manifest_report.setdefault(key, []).extend(rows)
+    if not manifest_report:
+        manifest_report = _manifest_listed_roster_augments(roster, augments, None)[1]
 
     augments.sort(key=lambda augment: augment["augmentId"])
     return {
@@ -649,6 +982,11 @@ def build_base_catalog(
         "source": source,
         "sources": {
             "roster": ROSTER_URL,
+            "rosterNames": {
+                locale: ROSTER_URL_TEMPLATE.format(locale=cdragon_locale)
+                for locale, cdragon_locale in CDRAGON_LOCALES.items()
+                if locale != "en"
+            },
             "arena": {
                 locale: ARENA_URL_TEMPLATE.format(locale=cdragon_locale)
                 for locale, cdragon_locale in CDRAGON_LOCALES.items()
@@ -657,10 +995,14 @@ def build_base_catalog(
                 locale: STRINGTABLE_URL_TEMPLATE.format(locale=cdragon_locale)
                 for locale, cdragon_locale in CDRAGON_LOCALES.items()
             },
+            "wikiMembership": WIKI_PAGE_URL,
+            "augmentTextKeys": list(AUGMENT_BIN_URLS),
         },
         "notes": [
             "CDragon registry presence is definition only; this catalog does not set live availability.",
             "Rows are matched from kiwi stringtable definition tokens to CDragon augmentNameId; kiwi presence is Mayhem definition evidence only.",
+            "Rows with cdragon.membership come from registry rows without a readable kiwi name key that the LoL Wiki's Mayhem augment table names by display name and rarity.",
+            "Rows with cdragon.membership.source release_manifest are registry rows the reviewed release manifest lists as added (Riot's notes), matched by augmentNameId, roster id, display name and rarity.",
             "Rows without an arenaApiName are registry/stringtable definitions with no rich arena dataValues/calculations in the fetched endpoint.",
         ],
         "counts": {
@@ -669,10 +1011,50 @@ def build_base_catalog(
             "kiwiUnmatchedTokens": len(kiwi_report["unmatchedTokens"]),
             "kiwiAmbiguousTokens": len(kiwi_report["ambiguousTokens"]),
             "kiwiAliasedTokens": len(kiwi_report["aliasedTokens"]),
+            "wikiCorroboratedRows": len(wiki_report["admitted"]),
+            "manifestListedRows": len(manifest_report["admitted"]),
         },
-        "reports": {"kiwiDefinitions": kiwi_report},
+        "reports": {"kiwiDefinitions": kiwi_report, "wikiMembership": wiki_report, "releaseManifest": manifest_report},
         "augments": augments,
     }
+
+
+def fetch_roster_names_by_locale() -> dict[str, dict | list]:
+    """Localized roster files; names only, so a failed locale falls back to English."""
+    rosters: dict[str, dict | list] = {}
+    for locale, cdragon_locale in CDRAGON_LOCALES.items():
+        if locale == "en":
+            continue
+        try:
+            rosters[locale] = fetch_json(ROSTER_URL_TEMPLATE.format(locale=cdragon_locale))
+        except (OSError, ValueError) as exc:
+            print(f"  [WARN] {cdragon_locale} roster names unavailable ({exc}); English nameTRA fallback")
+    return rosters
+
+
+def fetch_augment_bins() -> list[dict | list]:
+    """AugmentData bins; text keys only, so a failed file just leaves its rows unfilled."""
+    bins: list[dict | list] = []
+    for url in AUGMENT_BIN_URLS:
+        try:
+            bins.append(fetch_json(url))
+        except (OSError, ValueError) as exc:
+            print(f"  [WARN] augment bin unavailable ({url}: {exc}); its text keys are skipped")
+    return bins
+
+
+def fetch_wiki_membership_rows(previous_catalog: dict | None) -> list[dict]:
+    """Wiki Mayhem augment rows; on a failed fetch, the names the last catalog admitted."""
+    try:
+        return extract_wiki_augments(fetch_wiki_html())
+    except (RuntimeError, OSError, ValueError) as exc:
+        carried = [
+            {"name": augment["cdragon"]["membership"]["wikiName"], "wikiRarity": augment.get("rarity")}
+            for augment in (previous_catalog or {}).get("augments", [])
+            if isinstance((augment.get("cdragon") or {}).get("membership"), dict)
+        ]
+        print(f"  [WARN] wiki membership unavailable ({exc}); carrying forward {len(carried)} admitted name(s)")
+        return carried
 
 
 def fetch_base_catalog_inputs() -> tuple[dict | list, dict[str, dict | list], dict[str, dict | list]]:
@@ -703,28 +1085,74 @@ def registry_token_aliases_from_table(alias_table: dict | None) -> dict[str, str
     return aliases
 
 
+def registry_rows_for_release_lists(roster: dict | list) -> list[dict]:
+    """Roster rows as `riot_release_manifests` matches them: id, name, rarity."""
+    return [
+        {
+            "augmentNameId": str(row["augmentNameId"]),
+            "id": row.get("id"),
+            "name": str(row.get("nameTRA") or "").strip(),
+            "rarity": _normalize_rarity(row.get("rarity")),
+        }
+        for row in _roster_rows(roster)
+    ]
+
+
+def write_riot_releases(roster: dict | list, path: Path = RIOT_RELEASES_PATH) -> list[dict]:
+    """Riot's own Mayhem lists, per patch, as release manifests (release_manifest.py)."""
+    manifests, report = riot_release_manifests(
+        load_json(PATCH_METADATA_PATH) or {},
+        registry_rows_for_release_lists(roster),
+    )
+    payload = {
+        "schemaVersion": 1,
+        "source": "Riot patch notes (patch-metadata.json modeNotes.mayhem) matched to CommunityDragon cherry-augments.json",
+        "manifests": manifests,
+        "report": report,
+    }
+    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    for patch, row in sorted(report.items()):
+        unmatched = row.get("unmatched") or []
+        print(
+            f"  Riot {patch} Mayhem list: {row.get('additions', 0)} added, {row.get('removals', 0)} removed"
+            + (f"; not matched to one registry row: {[item['name'] for item in unmatched]}" if unmatched else "")
+        )
+    return manifests
+
+
 def write_base_catalog(path: Path = BASE_CATALOG_PATH) -> dict:
     roster, arena_by_locale, stringtables_by_locale = fetch_base_catalog_inputs()
     alias_table = load_json(IDENTITY_ALIAS_PATH) or {}
+    reviewed = load_json(RELEASE_MANIFEST_PATH) if RELEASE_MANIFEST_PATH.exists() else None
+    manifests = [*([reviewed] if reviewed else []), *write_riot_releases(roster)]
     catalog = build_base_catalog(
         roster,
         arena_by_locale,
         stringtables_by_locale,
         registry_token_aliases=registry_token_aliases_from_table(alias_table),
+        wiki_rows=fetch_wiki_membership_rows(load_json(path)),
+        rosters_by_locale=fetch_roster_names_by_locale(),
+        release_manifest=manifests,
+        augment_bins=fetch_augment_bins(),
     )
     path.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    manifest_report = catalog["reports"]["releaseManifest"]
+    rejected = {key: len(rows) for key, rows in manifest_report.items() if key != "admitted" and rows}
     print(
         f"  Mayhem base catalog: {catalog['counts']['augments']} augments; "
         f"{catalog['counts']['richEndpointMatches']} rich endpoint matches; "
-        f"{catalog['counts']['withTooltip']} with tooltip"
+        f"{catalog['counts']['withTooltip']} with tooltip; "
+        f"{catalog['counts']['withAllLocaleEffectText']} with effect text in every language; "
+        f"{catalog['counts']['wikiCorroboratedRows']} admitted by wiki name (no readable kiwi key); "
+        f"{catalog['counts']['manifestListedRows']} admitted by release manifest"
+        + (f" (not admitted: {rejected})" if rejected else "")
     )
     print(f"  → {path.name} written")
     return catalog
 
 
 # UI locale key → augments.json localized-name field.
-_NAME_FIELDS = {"en": "name", "zh-TW": "name_zh_TW", "zh-CN": "name_zh_CN",
-                "ja": "name_ja", "ko": "name_ko"}
+_NAME_FIELDS = dict(NAME_FIELD_BY_CODE)
 
 
 def localized_name_index() -> dict[str, dict[str, str]]:

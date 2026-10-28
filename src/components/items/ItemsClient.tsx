@@ -1,20 +1,30 @@
 "use client";
 
-import Image from "next/image";
-import { useState, useMemo } from "react";
-import { useTranslations, useLocale } from "next-intl";
+import { useEntityAliases } from "@/lib/aliases/use-aliases";
+import { searchMatches } from "@/lib/aliases/entity-aliases";
+import { useMemo, useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import type { Item } from "@/lib/types";
-import { Tooltip } from "@/components/ui/Tooltip";
-import { localizedName } from "@/lib/i18n/localized-name";
+import { EntityFrame, type FrameGrade } from "@/components/entities/EntityFrame";
+import { TierMini } from "@/components/ui/broadcast";
+import type { ItemClass } from "@/lib/items/catalog";
+import { CLASS_LABEL_KEY, TAG_CHIP, TAG_LABEL_KEY } from "@/components/items/item-labels";
 
-const MAYHEM_TAG_STYLES: Record<string, string> = {
-  exclusive:      "rarity-prismatic",
-  modified:       "text-blue-300 bg-blue-400/15 border-blue-400/30",
-  "quest-reward": "rarity-gold",
+/** One shop row, built on the server from the Mayhem catalog (items/page.tsx). */
+export type ItemListRow = {
+  ident: string;
+  name: string;
+  en: string;
+  icon: string;
+  cost: number;
+  cls: ItemClass;
+  tag: "exclusive" | "modified" | "quest-reward" | null;
+  categories: string[];
+  /** Build-rate letter (lib/items/build-rate); only the letter reaches the page. */
+  grade: FrameGrade | null;
 };
 
-// Internal category ID → translation key in items namespace (for filter chips and badges)
+// Internal category ID → translation key in items namespace (for filter chips and meta lines)
 export const CATEGORY_LABEL_KEY: Record<string, string> = {
   Damage:            "catDamage",
   SpellDamage:       "catSpellDamage",
@@ -43,431 +53,186 @@ export const CATEGORY_LABEL_KEY: Record<string, string> = {
   Slow:              "catSlow",
   Vision:            "catVision",
   Stealth:           "catStealth",
-  Bilgewater:        "catBilgewater",
-  Consumable:        "catConsumable",
-  Trinket:           "catTrinket",
-  Jungle:            "catJungle",
-  Lane:              "catLane",
 };
 
-// Some filters cover multiple legacy API names (SpellBlock = MagicResist, etc.)
-const FILTER_ALIASES: Record<string, string[]> = {
-  MagicResist: ["MagicResist", "SpellBlock"],
+// Some filters cover several API names (SpellBlock = MagicResist, CooldownReduction = AbilityHaste)
+const STAT_FILTERS: Record<string, string[]> = {
+  Damage: ["Damage"],
+  SpellDamage: ["SpellDamage"],
   AttackSpeed: ["AttackSpeed"],
+  CriticalStrike: ["CriticalStrike"],
+  AbilityHaste: ["AbilityHaste", "CooldownReduction"],
+  Health: ["Health"],
+  Armor: ["Armor"],
+  MagicResist: ["MagicResist", "SpellBlock"],
+  LifeSteal: ["LifeSteal"],
+  Mana: ["Mana"],
 };
 
-// Summoner's Rift support-quest items (World Atlas → Wardstone evolution chain)
-const SR_SUPPORT_QUEST_IDS = new Set([
-  3865, 3869, 3870, 3871, 3876, 3877,   // World Atlas and evolutions
-  4638, 4643,                            // Watchful / Vigilant Wardstone
-]);
+const TABS = ["all", "mayhem", "legendary", "boots", "component", "consumable"] as const;
+const SORTS = ["rate", "cost", "name"] as const;
+const GRADE_RANK: Record<FrameGrade, number> = { "S+": 0, S: 1, A: 2, B: 3, C: 4 };
 
-// Arena mode (2v2v2v2) exclusive items — not available in ARAM Mayhem
-const ARENA_ITEM_IDS = new Set([4012, 4013, 4015, 4016, 4017]);
-
-// Shop-mechanic "items" — in-client UI elements, not real equipment.
-// The selection consumables (Prismatic Item, Legendary Fighter Item, etc.) are
-// all in the 220 000–221 999 range AND carry a "Consumable" category.
-// Real Mayhem-modified components (e.g. 221 038 B. F. Sword) share the same
-// ID range but are NOT consumables, so we gate on both conditions.
-function isShopMechanic(item: Item): boolean {
-  const id = item.id ?? 0;
-  return (
-    id >= 220_000 &&
-    id < 222_000 &&
-    (item.categories?.includes("Consumable") ?? false)
-  );
-}
-
-// Specific non-Mayhem items by ID
-const NON_MAYHEM_IDS = new Set([
-  // SR only
-  2055,               // Control Ward
-  // Event consumables
-  2161, 2162, 2163,   // Bandle Juice
-  2142, 2143, 2144,   // Juice of Power/Vitality/Haste
-  222141,             // Cappa Juice
-  // Test/placeholder items
-  6032, 550007,
-  // Removed-from-game base items
-  3128,               // Deathfire Grasp (removed patch 5.11)
-  2020,               // The Brutalizer (removed, merged into Black Cleaver)
-  2019,               // Steel Sigil (Arena item)
-  2021,               // Tunneler (Arena item)
-  // Arena-modified items that slipped through cost check
-  663064,             // Veigar's Talisman of Ascension (modified Arena item, $900)
-  226676,             // Duplicate Collector entry ($2500 Arena price, deduped by page.tsx)
-  220007,             // Prismatic Item shop UI (also caught by isShopMechanic)
-  994403,             // "Golden Spatula" — duplicate of "The Golden Spatula" in mayhemExclusive
-]);
-
-/** Items that don't belong in the ARAM Mayhem pool. */
-function isOtherModeItem(item: Item): boolean {
-  const id = item.id ?? 0;
-  if (id >= 5000 && id < 6000) return true;                              // URF items
-  if (SR_SUPPORT_QUEST_IDS.has(id)) return true;                        // SR/Wardstone items
-  if (ARENA_ITEM_IDS.has(id)) return true;                              // Arena (4xxx) items
-  if (isShopMechanic(item)) return true;                                 // in-shop UI consumables
-  if (NON_MAYHEM_IDS.has(id)) return true;                              // specific non-Mayhem items
-
-  // Mayhem-modified Arena Prismatic items: base id is 440 000–449 999 (Arena range),
-  // giving ids 663xxx/664xxx/667xxx with mayhemTag="modified".
-  // "exclusive"-tagged siblings (e.g. 667 666 The Collector) have no Arena base → kept.
-  if (id >= 660_000 && item.mayhemTag === "modified") return true;
-
-  // All id >= 200 000 items priced at exactly $1 000 are Arena or removed items.
-  // Confirmed Mayhem-modified items cost $1 300+ (e.g. B.F. Sword $1 300, boots $500).
-  if (id >= 200_000 && item.cost === 1000) return true;
-
-  if (
-    item.categories?.includes("Jungle") &&
-    !item.categories?.includes("Consumable")
-  ) return true;                                                          // SR Jungle items
-  return false;
-}
-
-// Category filter values must exactly match the keys in item.categories[]
-const CATEGORY_FILTERS = [
-  "All",
-  "Damage",
-  "SpellDamage",
-  "Health",
-  "Armor",
-  "MagicResist",
-  "AttackSpeed",
-  "Mana",
-  "LifeSteal",
-  "Boots",
-];
-
-/** Returns the URL identifier for an item: slug for mayhem items, numeric id otherwise */
-function itemIdentifier(item: Item): string | null {
-  if (item.mayhemTag && item.slug) return item.slug;
-  if (item.id != null) return String(item.id);
-  return null;
-}
-
-export function ItemsClient({
-  mayhemExclusive,
-  items,
-}: {
-  mayhemExclusive: Item[];
-  items: Item[];
-}) {
+export function ItemsClient({ rows, header }: { rows: ItemListRow[]; header: React.ReactNode }) {
   const t = useTranslations("items");
+  const tb = useTranslations("bc");
   const locale = useLocale();
-  const [tab, setTab] = useState<"mayhem" | "all">(
-    mayhemExclusive.length > 0 ? "mayhem" : "all"
-  );
-  const [search, setSearch] = useState("");
-  const [category, setCategory] = useState("All");
+  const [tab, setTab] = useState<(typeof TABS)[number]>("all");
+  const [sort, setSort] = useState<(typeof SORTS)[number]>("rate");
+  const [stat, setStat] = useState<string | null>(null);
+  const [q, setQ] = useState("");
+  const entityAliases = useEntityAliases(q.trim() !== "");
 
-  const filteredItems = useMemo(() => {
-    let list = items;
-    if (search.trim()) {
-      const q = search.toLowerCase();
-      list = list.filter(
-        (item) =>
-          item.name.toLowerCase().includes(q) ||
-          localizedName(item, locale).toLowerCase().includes(q),
+  const counts = useMemo(() => {
+    const c: Record<string, number> = { all: rows.length, mayhem: rows.filter((r) => r.tag).length };
+    for (const r of rows) c[r.cls] = (c[r.cls] ?? 0) + 1;
+    return c;
+  }, [rows]);
+
+  const list = useMemo(() => {
+    const s = q.trim().toLowerCase();
+    const aliases = stat ? STAT_FILTERS[stat] : null;
+    const byName = (a: ItemListRow, b: ItemListRow) => a.name.localeCompare(b.name, locale);
+    const rank = (r: ItemListRow) => (r.grade ? GRADE_RANK[r.grade] : 9);
+    return rows
+      .filter(
+        (r) =>
+          (tab === "all" || (tab === "mayhem" ? r.tag != null : r.cls === tab)) &&
+          (!aliases || r.categories.some((c) => aliases.includes(c))) &&
+          (!s || searchMatches(s, [r.name, r.en], entityAliases.items[r.ident])),
+      )
+      .sort(
+        sort === "name"
+          ? byName
+          : sort === "cost"
+            ? (a, b) => b.cost - a.cost || byName(a, b)
+            : (a, b) => rank(a) - rank(b) || b.cost - a.cost || byName(a, b),
       );
-    }
-    if (category !== "All") {
-      const aliases = FILTER_ALIASES[category] ?? [category];
-      list = list.filter((item) => item.categories?.some((c) => aliases.includes(c)));
-    }
-    return list;
-  }, [items, search, category, locale]);
+  }, [rows, tab, sort, stat, q, locale, entityAliases.items]);
+
+  const tabLabel = (k: (typeof TABS)[number]) =>
+    k === "all" ? t("filterAll") : k === "mayhem" ? t("tabMayhem") : k === "consumable" ? t("tabConsumables") : t(CLASS_LABEL_KEY[k]);
+  const catLabels = (r: ItemListRow) => [
+    ...new Set(r.categories.map((c) => CATEGORY_LABEL_KEY[c]).filter(Boolean).map((k) => t(k))),
+  ];
+  const chip = (on: boolean) =>
+    `h-[30px] border px-2.5 font-display text-[13px] font-bold uppercase leading-none tracking-[.08em] ${
+      on
+        ? "border-[var(--color-neon-primary)] bg-[var(--color-neon-primary)] text-[#0b0a10]"
+        : "border-[var(--color-border-hover)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"
+    }`;
+  const grid = "grid-cols-[30px_minmax(0,1fr)_58px_44px] gap-x-2.5 md:grid-cols-[40px_minmax(0,1fr)_110px_110px] md:gap-x-4";
 
   return (
-    <div>
-      {/* Tab toggle */}
-      <div className="flex gap-2 mb-6">
-        {(["mayhem", "all"] as const).map((tab_) => (
-          <button
-            key={tab_}
-            onClick={() => setTab(tab_)}
-            className={`px-4 py-2 rounded-lg text-sm font-medium border transition-colors
-              ${tab === tab_
-                ? "border-[var(--color-neon-primary)] text-[var(--color-neon-primary)] bg-[var(--color-neon-primary)]/10"
-                : "border-[var(--color-border-default)] text-[var(--color-text-secondary)] hover:border-[var(--color-border-hover)]"
-              }`}
-          >
-            {tab_ === "mayhem" ? t("mayhemExclusive") : t("allItems")}
-          </button>
-        ))}
-      </div>
-
-      {tab === "mayhem" ? (
-        <MayhemExclusiveTab items={mayhemExclusive} />
-      ) : (
-        <AllItemsTab
-          items={filteredItems}
-          search={search}
-          setSearch={setSearch}
-          category={category}
-          setCategory={setCategory}
-        />
-      )}
-    </div>
-  );
-}
-
-function MayhemExclusiveTab({ items }: { items: Item[] }) {
-  const t = useTranslations("items");
-
-  const groups: Record<string, Item[]> = {
-    exclusive:      items.filter((i) => i.mayhemTag === "exclusive"),
-    modified:       items.filter((i) => i.mayhemTag === "modified"),
-    "quest-reward": items.filter((i) => i.mayhemTag === "quest-reward"),
-  };
-
-  const groupLabels: Record<string, string> = {
-    exclusive:      t("modeExclusive"),
-    modified:       t("modifiedItems"),
-    "quest-reward": t("questRewardItems"),
-  };
-
-  const tagLabels: Record<string, string> = {
-    exclusive:      t("exclusive"),
-    modified:       t("modified"),
-    "quest-reward": t("questReward"),
-  };
-
-  return (
-    <div className="space-y-10">
-      {Object.entries(groups).map(([tag, tagItems]) => {
-        if (tagItems.length === 0) return null;
-        return (
-          <section key={tag}>
-            <h2 className="text-base font-semibold mb-4 text-[var(--color-text-secondary)]">
-              {groupLabels[tag]}
-            </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {tagItems.map((item) => (
-                <MayhemItemCard
-                  key={item.slug}
-                  item={item}
-                  tagLabel={tagLabels[item.mayhemTag ?? "exclusive"]}
-                />
-              ))}
-            </div>
-          </section>
-        );
-      })}
-    </div>
-  );
-}
-
-function MayhemItemCard({ item, tagLabel }: { item: Item; tagLabel: string }) {
-  const locale = useLocale();
-  const name = localizedName(item, locale);
-  const t = useTranslations("items");
-  const tagStyle = MAYHEM_TAG_STYLES[item.mayhemTag ?? "exclusive"];
-  const ident = itemIdentifier(item);
-
-  const cardContent = (
-    <div className="flex flex-col gap-3 p-4 rounded-xl border border-[var(--color-border-default)] bg-[var(--color-bg-card)]/60 hover:border-[var(--color-border-hover)] transition-colors">
-      <div className="flex items-start gap-3">
-        {item.icon ? (
-          <div className="relative w-12 h-12 rounded-lg overflow-hidden shrink-0 border border-[var(--color-border-default)]">
-            <Image src={item.icon} alt={name} fill className="object-contain" sizes="48px" unoptimized />
-          </div>
-        ) : (
-          <div className="w-12 h-12 rounded-lg shrink-0 bg-[var(--color-bg-card)] border border-[var(--color-border-default)] flex items-center justify-center text-[var(--color-text-muted)] text-xs">?</div>
-        )}
-        <div className="flex-1 min-w-0">
-          <div className="flex items-center gap-2 flex-wrap">
-            <span className="font-semibold text-sm leading-tight">{name}</span>
-            <span className={`text-[10px] font-medium px-1.5 py-0.5 rounded border ${tagStyle}`}>{tagLabel}</span>
-          </div>
-          {item.cost > 0 && (
-            <div className="text-xs text-amber-400 mt-0.5 font-medium">
-              {item.cost.toLocaleString()} {t("goldUnit")}
-            </div>
-          )}
-        </div>
-      </div>
-
-      {item.stats && (
-        <div className="text-xs text-[var(--color-text-secondary)] leading-relaxed">
-          <span className="text-[var(--color-text-muted)] mr-1">{t("stats")}:</span>
-          {item.stats}
-        </div>
-      )}
-
-      {item.recipe && item.recipe.length > 0 && (
-        <div className="text-xs text-[var(--color-text-muted)]">
-          <span className="mr-1">{t("recipe")}:</span>
-          {item.recipe.join(" + ")}
-        </div>
-      )}
-
-      {item.description && (
-        <p className="text-xs text-[var(--color-text-secondary)] leading-relaxed border-t border-[var(--color-border-default)] pt-3">
-          {item.description}
-        </p>
-      )}
-    </div>
-  );
-
-  if (ident) {
-    return <Link href={`/items/${ident}`}>{cardContent}</Link>;
-  }
-  return cardContent;
-}
-
-function AllItemsTab({
-  items,
-  search,
-  setSearch,
-  category,
-  setCategory,
-}: {
-  items: Item[];
-  search: string;
-  setSearch: (s: string) => void;
-  category: string;
-  setCategory: (c: string) => void;
-}) {
-  const t = useTranslations("items");
-  const [otherOpen, setOtherOpen] = useState(false);
-
-  const mainItems  = items.filter((i) => !isOtherModeItem(i));
-  const otherItems = items.filter((i) =>  isOtherModeItem(i));
-
-  return (
-    <div>
-      {/* Search */}
-      <div className="flex flex-col sm:flex-row gap-3 mb-6">
+    <>
+      <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-6 pb-6 pt-[clamp(32px,5vw,52px)]">
+        <div>{header}</div>
         <input
-          type="text"
+          type="search"
+          value={q}
+          onChange={(e) => setQ(e.target.value)}
           placeholder={t("search")}
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          className="flex-1 px-3 py-2 text-sm rounded-lg border border-[var(--color-border-default)]
-                     bg-[var(--color-bg-card)] text-[var(--color-text-primary)]
-                     placeholder:text-[var(--color-text-muted)]
-                     focus:outline-none focus:border-[var(--color-neon-primary)]"
+          aria-label={t("search")}
+          className="bc-input w-[260px] max-w-full"
         />
       </div>
 
-      {/* Category filter chips */}
-      <div className="flex gap-2 flex-wrap mb-6">
-        {CATEGORY_FILTERS.map((cat) => (
-          <button
-            key={cat}
-            onClick={() => setCategory(cat)}
-            className={`px-3 py-1 rounded-full text-xs font-medium border transition-colors
-              ${category === cat
-                ? "border-[var(--color-neon-primary)] text-[var(--color-neon-primary)] bg-[var(--color-neon-primary)]/10"
-                : "border-[var(--color-border-default)] text-[var(--color-text-secondary)] hover:border-[var(--color-border-hover)]"
-              }`}
-          >
-            {cat === "All" ? t("filterAll") : t(CATEGORY_LABEL_KEY[cat] ?? cat)}
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-b border-[var(--color-border-default)]">
+        <div className="flex flex-wrap gap-x-6" role="group" aria-label={t("allItems")}>
+          {TABS.map((k) => (
+            <button key={k} type="button" aria-pressed={tab === k} onClick={() => setTab(k)} className="bc-tab">
+              {tabLabel(k)} {counts[k] ?? 0}
+            </button>
+          ))}
+        </div>
+        <div className="flex items-center gap-1 py-1.5">
+          <span className="mr-1.5 font-display text-[13px] font-bold uppercase tracking-[.1em] text-[var(--color-text-muted)]">{t("sort")}</span>
+          {SORTS.map((k) => (
+            <button key={k} type="button" aria-pressed={sort === k} onClick={() => setSort(k)} className={chip(sort === k)}>
+              {k === "rate" ? t("sortRate") : k === "cost" ? t("cost") : t("sortName")}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="flex flex-wrap gap-1.5 pt-4" role="group" aria-label={t("statFilter")}>
+        <button type="button" aria-pressed={stat == null} onClick={() => setStat(null)} className={chip(stat == null)}>
+          {t("statAll")}
+        </button>
+        {Object.keys(STAT_FILTERS).map((k) => (
+          <button key={k} type="button" aria-pressed={stat === k} onClick={() => setStat(stat === k ? null : k)} className={chip(stat === k)}>
+            {t(CATEGORY_LABEL_KEY[k])}
           </button>
         ))}
       </div>
 
-      <p className="text-xs text-[var(--color-text-muted)] mb-4">
-        {t("itemCount", { count: mainItems.length })}
-      </p>
-
-      {/* Main items grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-        {mainItems.map((item) => (
-          <CatalogItemCard key={item.id ?? item.name} item={item} />
-        ))}
-      </div>
-
-      {mainItems.length === 0 && otherItems.length === 0 && (
-        <div className="text-center py-16 text-[var(--color-text-muted)]">
-          {t("noResults")}
+      <section className="pb-[72px] pt-4">
+        <div className="pb-3.5 pt-2">
+          <span className="font-display text-[13px] font-semibold uppercase leading-[1.3] tracking-[.1em] text-[var(--color-text-muted)]">
+            {t("itemCount", { count: list.length })}
+          </span>
         </div>
-      )}
 
-      {/* ── Other Game Modes collapsible ── */}
-      {otherItems.length > 0 && (
-        <div className="mt-8">
-          <button
-            onClick={() => setOtherOpen((o) => !o)}
-            className="w-full flex items-center justify-between px-4 py-3 rounded-xl border border-[var(--color-border-default)] bg-[var(--color-bg-card)]/40 hover:border-[var(--color-border-hover)] transition-colors text-left"
-          >
-            <span className="flex items-center gap-2">
-              <span className="text-sm font-medium text-[var(--color-text-secondary)]">
-                {t("otherModes")}
-              </span>
-              <span className="text-xs text-[var(--color-text-muted)] bg-[var(--color-bg-elevated)] px-2 py-0.5 rounded-full">
-                {otherItems.length}
-              </span>
-            </span>
-            <svg
-              className={`w-4 h-4 text-[var(--color-text-muted)] transition-transform duration-200 ${otherOpen ? "rotate-180" : ""}`}
-              fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}
+        <div className={`sticky top-[60px] z-[5] grid items-end border-b border-[var(--color-border-hover)] bg-[var(--color-bg-primary)] pb-[9px] pt-2.5 ${grid}`}>
+          <span />
+          <span className="bc-label">{t("colItem")}</span>
+          <span className="bc-label text-right">{t("cost")}</span>
+          <span className="bc-label text-center" title={t("buildRateNote")}>
+            <span className="md:hidden">{t("colRateShort")}</span>
+            <span className="hidden md:inline">{t("sortRate")}</span>
+          </span>
+        </div>
+
+        {list.length === 0 && <p className="py-10 text-base text-[var(--color-text-muted)]">{t("noResults")}</p>}
+
+        {list.map((r) => {
+          const label = r.grade ? tb("buildRateGrade", { grade: r.grade }) : undefined;
+          const cls = t(CLASS_LABEL_KEY[r.cls]);
+          const meta = [cls, ...catLabels(r).filter((c) => c !== cls).slice(0, 3)].join(" · ");
+          return (
+            <Link
+              key={r.ident}
+              href={`/items/${r.ident}`}
+              className={`grid min-h-[60px] items-center border-b border-[var(--color-border-row)] py-2 hover:bg-[var(--color-bg-card)] ${grid}`}
             >
-              <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
-            </svg>
-          </button>
-
-          {otherOpen && (
-            <div className="mt-3">
-              <p className="text-xs text-[var(--color-text-muted)] mb-3 px-1">
-                {t("otherModesNote")}
-              </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                {otherItems.map((item) => (
-                  <CatalogItemCard key={item.id ?? item.name} item={item} />
-                ))}
-              </div>
-            </div>
-          )}
-        </div>
-      )}
-    </div>
-  );
-}
-
-function CatalogItemCard({ item }: { item: Item }) {
-  const t = useTranslations("items");
-  const locale = useLocale();
-  const name = localizedName(item, locale);
-  const ident = itemIdentifier(item);
-
-  const tooltipContent = item.description
-    ? <p>{item.description}</p>
-    : undefined;
-
-  const cardInner = (
-    <div className="flex items-start gap-3 p-3 rounded-lg border border-[var(--color-border-default)] bg-[var(--color-bg-card)]/40 hover:border-[var(--color-border-hover)] transition-colors cursor-pointer">
-      {item.icon ? (
-        <div className="relative w-10 h-10 rounded shrink-0">
-          <Image src={item.icon} alt={name} fill className="object-contain" sizes="40px" unoptimized />
-        </div>
-      ) : (
-        <div className="w-10 h-10 rounded shrink-0 bg-[var(--color-bg-card)] border border-[var(--color-border-default)]" />
-      )}
-      <div className="flex-1 min-w-0">
-        <div className="text-sm font-medium truncate">{name}</div>
-        <div className="text-xs text-amber-400/80 mt-0.5">
-          {item.cost.toLocaleString()} {t("goldUnit")}
-        </div>
-        {item.categories && item.categories.length > 0 && (
-          <div className="flex gap-1 mt-1 flex-wrap">
-            {[...new Set(item.categories.map((c) => {
-              const key = CATEGORY_LABEL_KEY[c];
-              return key ? t(key) : c;
-            }))].slice(0, 3).map((label) => (
-              <span key={label} className="text-[9px] px-1 py-0.5 rounded border border-[var(--color-border-default)] text-[var(--color-text-muted)]">
-                {label}
+              <span className="md:hidden">
+                <EntityFrame src={r.icon} name={r.name} grade={r.grade} label={label} size={30} decorative />
               </span>
-            ))}
-          </div>
-        )}
-      </div>
-    </div>
+              <span className="hidden md:block">
+                <EntityFrame src={r.icon} name={r.name} grade={r.grade} label={label} size={40} decorative />
+              </span>
+              <span className="min-w-0">
+                <span className="flex flex-wrap items-center gap-2">
+                  <span className="bc-name">{r.name}</span>
+                  {r.tag && (
+                    <span className={`border px-1.5 py-0.5 font-display text-[11px] font-bold uppercase leading-none tracking-[.08em] ${TAG_CHIP[r.tag]}`}>
+                      {t(TAG_LABEL_KEY[r.tag])}
+                    </span>
+                  )}
+                </span>
+                <span className="mt-[3px] block truncate text-[12.5px] font-medium leading-[1.25] text-[var(--color-text-muted)]">{meta}</span>
+              </span>
+              <span className="text-right font-display text-[19px] font-bold leading-none text-[#f5c451] tabular">
+                {r.cost > 0 ? r.cost.toLocaleString(locale) : "—"}
+                {r.cost > 0 && <span className="ml-0.5 hidden text-[13px] text-[var(--color-text-muted)] md:inline">{t("goldUnit")}</span>}
+              </span>
+              <span className="text-center" title={label ?? t("noBuildRate")}>
+                {r.grade ? (
+                  <>
+                    <span className="sr-only">{label}</span>
+                    <span aria-hidden="true"><TierMini tier={r.grade} /></span>
+                  </>
+                ) : (
+                  <span className="text-[var(--color-text-muted)]">
+                    <span aria-hidden="true">—</span>
+                    <span className="sr-only">{t("noBuildRate")}</span>
+                  </span>
+                )}
+              </span>
+            </Link>
+          );
+        })}
+      </section>
+    </>
   );
-
-  const wrapped = ident ? <Link href={`/items/${ident}`}>{cardInner}</Link> : cardInner;
-
-  return <Tooltip content={tooltipContent}>{wrapped}</Tooltip>;
 }

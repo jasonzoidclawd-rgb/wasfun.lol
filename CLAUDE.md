@@ -56,6 +56,13 @@ so a checked-in snapshot only drifts.
   accepted-risk interpretation, not a licence: no raw or bulk ARAMGG data, no API
   resale through membership. Model C (`scripts/aramgg_present.py`) is offline
   tooling, not a provider.
+- ARAMKit lane (owner decision "Switch now", 2026-10-13; an owner-accepted
+  terms risk, not a licence: `scripts/aramkit_contract.py` `rights.basis`):
+  `scripts/fetch_aramkit_stats.py` (`WASFUN_ARAMKIT_LANE`) runs before ARAMGG
+  in `update-data.sh` and reads ARAMKit's public files once per release. Once
+  ARAMKit has promoted, ARAMGG is not called and step 18b follows ARAMKit;
+  providers are never mixed. Its build feed carries per-pick rows
+  (`augments[].stages`). Evidence: `docs/research/2026-10-13-aramkit-lane.md`.
 - Membership is live via invite code (`/membership`). Stripe checkout is built
   but flag-off (`src/lib/billing/config.ts`). `/plans` + VIP are dark
   placeholders (`src/lib/plans/flags.ts`); their fate is an owner decision.
@@ -81,7 +88,16 @@ so a checked-in snapshot only drifts.
   `public-data-boundary.test.ts`; see AGENTS.md "Data Ladder & Anti-Scraping".
   Augment win/pick rates across all champions render on public pages
   (owner decision 2026-09-27) via `src/lib/augments/broadcast-stats.ts`,
-  never in `public/data/`; synergy stays member-gated.
+  never in `public/data/`; synergy stays member-gated. A champion's own
+  augment win rates by pick (`augments[].stages`) are public on champion pages
+  (owner decision 2026-10-13, `src/lib/augments/pick-stages.ts`); so are its full
+  augment table and the provider's champion profile (`src/lib/champions/champion-stats-detail.ts`).
+- Augment wiki text per language: curated `data/augment-wiki-translations/<code>.json`,
+  each entry bound to a hash of the English wiki text and number-checked
+  (`scripts/augment_wiki_translations.py`: `status`, `check-draft`, `import-draft`).
+  The export writes `public/data/augment-wiki-text.json` (not `augments.json`,
+  which the browser's search fetches) with current entries only; a wiki change
+  drops an augment back to Riot's card text until re-translated.
 - Localization is data architecture: language-agnostic slugs/ids, per-locale
   display fields resolved through `src/lib/i18n/localized-name.ts`. Raw
   `.name`/`.description` renders and hardcoded `en_US` in shared paths are
@@ -120,7 +136,9 @@ has returned wrong results for bare `diff` / `ls` / `find`.
 
 ## Data Pipeline
 
-`npm run update-data` (scheduled 22:00 + 10:00 UTC, `update-data.yml`):
+`npm run update-data` (scheduled 22:00 + 10:00 UTC, `update-data.yml`; `patch-watch.yml`
+also starts it within the hour when Riot's notes or CDragon latest move,
+and within about three hours of a new ARAMKit statistics release):
 snapshot curated fields → scrape arammayhem + CDragon + DDragon + wiki →
 restore → classify (deterministic fallback keeps no-key CI reproducible;
 optional Groq/LiteLLM enrichment uses `CLASSIFIER_URL` / `CLASSIFIER_MODEL`) →
@@ -136,6 +154,13 @@ rate), `champion-build-feed.json` (per-champion rows), `changed-augments.json`,
 `scripts/validate_stats_feeds.py`. Provider per-champion augment win rates are
 copies of the global rate (`semantics` in the feed); never present them as a
 champion's own. Results: `docs/research/2026-09-24-statistics-feeds-phase0-results.md`.
+
+Patch-notes text per language: CDragon snapshots are English only, so optional
+lane `patch-text-locales` (`scripts/patch_text_locales.py`, step 13c) reads each
+changed item description from Data Dragon and each changed augment tooltip from
+CDragon's string tables into `data/internal/patch-text-locales.json`. A language
+gets a pair only when its numbers match the English change; otherwise the page
+folds the English text behind a label (`src/lib/patch-notes/locale-text.ts`).
 
 Kill switch: `WASFUN_AUGMENT_STATS=off` removes every augment statistic from
 pages, payloads and APIs after the next deploy (`src/lib/stats/kill-switch.ts`).

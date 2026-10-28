@@ -10,9 +10,8 @@ import { localizedName } from "@/lib/i18n/localized-name";
 import { BroadcastTierList, type TierRow } from "@/components/champions/BroadcastTierList";
 import { loadChampionChanges } from "@/lib/champions/broadcast-rows";
 import { readPatchClocks } from "@/lib/data/clocks";
-import type { Locale } from "@/i18n/routing";
 import { pickRateCoverageLevel } from "@/lib/champions/pick-rate-coverage";
-import { languageAlternates, localizedUrl } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 
 export type ChampionEntry = {
   slug: string;
@@ -78,18 +77,7 @@ export async function generateMetadata({
     partial: t("metaDescriptionPartialPickRate"),
     full: t("metaDescription"),
   }[pickRateCoverageLevel(champions)];
-  const url = localizedUrl(route, locale as Locale);
-
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: url,
-      languages: languageAlternates(route),
-    },
-    openGraph: { title, description, url, locale },
-    twitter: { card: "summary_large_image", title, description },
-  };
+  return pageMetadata({ locale, path: route, title, description });
 }
 
 export default async function ChampionsIndexPage({
@@ -130,7 +118,7 @@ export default async function ChampionsIndexPage({
         <>
           {statsPatch && <div className="bc-kicker">{t("kicker", { patch: statsPatch })}</div>}
           <h1 className="bc-h1">{t("pageTitle")}</h1>
-          <p className="mt-3.5 max-w-[560px] text-[15.5px] leading-normal text-[var(--color-text-secondary)]">
+          <p className="mt-7 max-w-[560px] text-[15.5px] leading-normal text-[var(--color-text-secondary)]">
             {t(providerMessageKey("lead", getStatsProvider()))}
             {fromPatch && <> {t("changeNote", { patch: fromPatch })}</>}
           </p>

@@ -173,6 +173,267 @@ class AugmentBaseCatalogTests(unittest.TestCase):
         self.assertTrue(codename["cdragon"]["kiwi"]["present"])
         self.assertIn("kiwi_chainreaction_name", codename["cdragon"]["kiwi"]["keys"])
 
+    def test_wiki_named_registry_rows_join_without_a_readable_kiwi_key(self):
+        # 26.20: CDragon had not unhashed the kiwi name keys of augments added
+        # since ~26.17, so Ultra Hydra and 20 others never reached the catalog.
+        roster = [
+            {"id": 2123, "augmentNameId": "Overloaded", "nameTRA": "Overloaded", "rarity": "kPrismatic"},
+            {"id": 2141, "augmentNameId": "Quest_UltraHydra", "nameTRA": "Ultra Hydra", "rarity": "kPrismatic",
+             "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/UltraHydra_small.png"},
+            # internal ids lie: PinCushion is Porcupine, Overkill is Pin Cushion
+            {"id": 2139, "augmentNameId": "PinCushion", "nameTRA": "Porcupine", "rarity": "kGold"},
+            {"id": 2135, "augmentNameId": "Overkill", "nameTRA": "Pin Cushion", "rarity": "kPrismatic"},
+            {"id": 2108, "augmentNameId": "SupportMain", "nameTRA": "Support Main", "rarity": "kSilver"},
+            {"id": 15, "augmentNameId": "CircleofDeath", "nameTRA": "Circle of Death", "rarity": "kPrismatic"},
+            {"id": 1015, "augmentNameId": "CircleofDeath", "nameTRA": "Circle of Death", "rarity": "kPrismatic"},
+            {"id": 2065, "augmentNameId": "ARAM_Terror", "nameTRA": "Terror", "rarity": "kSilver"},
+            {"id": 1424, "augmentNameId": "ARAM_MissingPingAugment", "nameTRA": "???", "rarity": "kPrismatic"},
+        ]
+        stringtables_by_locale = {"en": {"entries": {"kiwi_overloaded_name": "Overloaded"}}}
+        rosters_by_locale = {
+            "zh_tw": [
+                {"augmentNameId": "Quest_UltraHydra", "nameTRA": "究極九頭蛇"},
+                {"augmentNameId": "Overkill", "nameTRA": "針插"},
+            ],
+        }
+        wiki_rows = [
+            {"name": "Overloaded", "wikiRarity": "prismatic"},
+            {"name": "Ultra Hydra", "wikiRarity": "prismatic"},
+            {"name": "Pin Cushion", "wikiRarity": "prismatic"},
+            {"name": "Porcupine", "wikiRarity": "gold"},
+            {"name": "Circle of Death", "wikiRarity": "prismatic"},
+            {"name": "Terror", "wikiRarity": "gold"},
+            {"name": "Not In The Registry", "wikiRarity": "silver"},
+            {"name": "???", "wikiRarity": "prismatic"},
+        ]
+
+        catalog = build_base_catalog(
+            roster=roster,
+            arena_by_locale={"en": {"augments": []}},
+            stringtables_by_locale=stringtables_by_locale,
+            fetched_at="2026-10-11T00:00:00+00:00",
+            wiki_rows=wiki_rows,
+            rosters_by_locale=rosters_by_locale,
+        )
+
+        by_id = {augment["augmentId"]: augment for augment in catalog["augments"]}
+        self.assertEqual(set(by_id), {"Overloaded", "Quest_UltraHydra", "PinCushion", "Overkill"})
+        self.assertEqual(catalog["counts"]["wikiCorroboratedRows"], 3)
+        self.assertNotIn("membership", by_id["Overloaded"]["cdragon"])
+
+        hydra = by_id["Quest_UltraHydra"]
+        self.assertEqual(hydra["name"], "Ultra Hydra")
+        self.assertEqual(hydra["rarity"], "prismatic")
+        self.assertEqual(hydra["names"]["zh_tw"], "究極九頭蛇")
+        self.assertEqual(hydra["provenance"]["names"]["zh_tw"], "cdragon:cherry-augments:zh_tw.nameTRA")
+        self.assertEqual(hydra["names"]["ko"], "Ultra Hydra")
+        self.assertFalse(hydra["cdragon"]["kiwi"]["present"])
+        self.assertEqual(hydra["cdragon"]["membership"], {"source": "lol_wiki", "wikiName": "Ultra Hydra"})
+        self.assertFalse(hydra["definitionPlaceholder"])
+        self.assertTrue(hydra["icon"]["small"].endswith("UltraHydra_small.png"))
+
+        self.assertEqual(by_id["Overkill"]["name"], "Pin Cushion")
+        self.assertEqual(by_id["PinCushion"]["name"], "Porcupine")
+
+        report = catalog["reports"]["wikiMembership"]
+        self.assertEqual(report["ambiguous"], [
+            {"wikiName": "Circle of Death", "augmentNameIds": ["CircleofDeath", "CircleofDeath"]},
+        ])
+        self.assertEqual(report["rarityMismatch"][0]["augmentNameId"], "ARAM_Terror")
+        self.assertEqual(report["noRegistryRow"], [{"wikiName": "Not In The Registry"}])
+
+    def test_augment_bin_keys_fill_localized_effect_text(self):
+        # 26.21: 77 live augments had their text only under the keys their game-bin
+        # AugmentData row names, half of them hashed in the stringtable, so every
+        # non-English page showed the English wiki text instead.
+        roster = [
+            {"id": 3123, "augmentNameId": "JeweledBracelet", "nameTRA": "Jeweled Bracelet", "rarity": "kGold"},
+            {"id": 2132, "augmentNameId": "WarlockJuicebox", "nameTRA": "Warlock Juicebox", "rarity": "kGold"},
+        ]
+        bins = [
+            {
+                "{bf14bda8}": {
+                    "__type": "AugmentData",
+                    "AugmentNameId": "JeweledBracelet",
+                    "AugmentPlatformId": 3123,
+                    "NameTra": "Kiwi_Augment_JeweledBracelet_Name",
+                    "DescriptionTra": "Kiwi_Augment_JeweledBracelet_Description",
+                    "AugmentTooltipTra": "Kiwi_Augment_JeweledBracelet_Tooltip",
+                },
+                "{8e4dc695}": {"__type": "SpellObject"},
+            },
+            {
+                "Maps/ModeSpecificData/Augments/WarlockJuicebox": {
+                    "__type": "AugmentData",
+                    "AugmentPlatformId": 2132,
+                    "DescriptionTra": "Augment_WarlockJuicebox_Summary",
+                    "AugmentTooltipTra": "Augment_WarlockJuicebox_Tooltip",
+                },
+                # a repeat in a later bin never overrides the first
+                "Maps/ModeSpecificData/Augments/JeweledBracelet": {
+                    "__type": "AugmentData",
+                    "AugmentPlatformId": 3123,
+                    "DescriptionTra": "Wrong_Key",
+                },
+            },
+        ]
+        stringtables_by_locale = {
+            "en": {"entries": {}},
+            "ko": {"entries": {
+                # hashed keys: xxh3-64 of the lower-cased key, low 38 bits
+                "{128c13b714}": "{{SpellName}} 스킬에 <crit>치명타</crit>가 적용됩니다.",
+                "{024ba82c76}": "{{SpellName}} 스킬에 <crit>치명타</crit>가 적용되어 @CritDamageTooltip@% 증가한 피해를 입힐 수 있습니다.",
+                # readable keys outside the kiwi_/cherry_ shapes
+                "augment_warlockjuicebox_summary": "흑마법사 주스 상자 요약",
+                "augment_warlockjuicebox_tooltip": "흑마법사 주스 상자 툴팁",
+            }},
+            "zh_tw": {"entries": {"{128c13b714}": "{{SpellName}}可以造成暴擊。"}},
+        }
+        wiki_rows = [
+            {"name": "Jeweled Bracelet", "wikiRarity": "gold"},
+            {"name": "Warlock Juicebox", "wikiRarity": "gold"},
+        ]
+
+        catalog = build_base_catalog(
+            roster=roster,
+            arena_by_locale={"en": {"augments": []}},
+            stringtables_by_locale=stringtables_by_locale,
+            fetched_at="2026-10-26T00:00:00+00:00",
+            wiki_rows=wiki_rows,
+            augment_bins=bins,
+        )
+
+        by_id = {augment["augmentId"]: augment for augment in catalog["augments"]}
+        bracelet = by_id["JeweledBracelet"]
+        self.assertEqual(bracelet["effectTextByLocale"]["ko"]["desc"], "{{SpellName}} 스킬에 <crit>치명타</crit>가 적용됩니다.")
+        self.assertIn("@CritDamageTooltip@", bracelet["effectTextByLocale"]["ko"]["tooltip"])
+        self.assertEqual(
+            bracelet["provenance"]["effectTextByLocale"]["ko"]["desc"],
+            "cdragon:stringtable:Kiwi_Augment_JeweledBracelet_Description(augment-bin)",
+        )
+        self.assertEqual(bracelet["effectTextByLocale"]["zh_tw"]["desc"], "{{SpellName}}可以造成暴擊。")
+        # a locale without the entry stays empty rather than borrowing another language
+        self.assertEqual(bracelet["effectTextByLocale"]["ja"], {"desc": "", "tooltip": ""})
+        # English keeps its own sources (wiki text on the page, kit tags from effectText)
+        self.assertEqual(bracelet["effectTextByLocale"]["en"], {"desc": "", "tooltip": ""})
+
+        juicebox = by_id["WarlockJuicebox"]
+        self.assertEqual(juicebox["effectTextByLocale"]["ko"]["desc"], "흑마법사 주스 상자 요약")
+        self.assertEqual(juicebox["effectTextByLocale"]["ko"]["tooltip"], "흑마법사 주스 상자 툴팁")
+
+    def test_pentakill_headliner_upgrades_never_enter_the_catalog(self):
+        # 26.21: Pentakill's HEAVY/POWER/THRASH/DOOM screen lives in the augment registry
+        # (ids 3170-3173, blank 3176) but offers ability upgrades, not cards. Neither a kiwi
+        # name key nor a wiki row may admit them.
+        roster = [
+            {"id": 3170, "augmentNameId": "GoH_PentakillAug_Q", "nameTRA": "HEAVY", "rarity": "kGold"},
+            {"id": 3171, "augmentNameId": "GoH_PentakillAug_W", "nameTRA": "POWER", "rarity": "kGold"},
+            {"id": 3176, "augmentNameId": "Renamed_Later", "nameTRA": "THRASH", "rarity": "kGold"},
+            {"id": 2123, "augmentNameId": "Overloaded", "nameTRA": "Overloaded", "rarity": "kPrismatic"},
+        ]
+        catalog = build_base_catalog(
+            roster=roster,
+            arena_by_locale={"en": {"augments": []}},
+            stringtables_by_locale={"en": {"entries": {
+                "kiwi_GoH_PentakillAug_Q_name": "HEAVY",
+                "kiwi_overloaded_name": "Overloaded",
+            }}},
+            fetched_at="2026-10-21T00:00:00+00:00",
+            wiki_rows=[{"name": "POWER", "wikiRarity": "gold"}, {"name": "THRASH", "wikiRarity": "gold"}],
+        )
+
+        self.assertEqual([augment["augmentId"] for augment in catalog["augments"]], ["Overloaded"])
+        self.assertEqual(
+            [row["nameId"] for row in extract_augments(roster, {}, {}, stringtable={"entries": {
+                "kiwi_GoH_PentakillAug_Q_name": "HEAVY",
+            }})],
+            [],
+        )
+
+    def test_release_manifest_listed_registry_rows_join_by_id_name_and_rarity(self):
+        # 26.21: Riot's notes added 35 augments; CDragon had no kiwi key for any
+        # and the wiki named none, so a reviewed manifest lists them. The registry
+        # also carries unshipped rows (7001-7015) that no list names.
+        roster = [
+            {"id": 3118, "augmentNameId": "ArcaneAxiom", "nameTRA": "Arcane Axiom", "rarity": "kGold",
+             "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/ArcaneAxiom_small.png"},
+            {"id": 3051, "augmentNameId": "BlueBarrier", "nameTRA": "Blue Barrier", "rarity": "kSilver"},
+            {"id": 3150, "augmentNameId": "Upgrade_Stormsurge", "nameTRA": "Upgrade Stormsurge", "rarity": "kGold"},
+            {"id": 7014, "augmentNameId": "DipDiveDodge", "nameTRA": "Ragebait", "rarity": "kSilver"},
+            {"id": 3170, "augmentNameId": "GoH_PentakillAug_Q", "nameTRA": "HEAVY", "rarity": "kGold"},
+            {"id": 2141, "augmentNameId": "Quest_UltraHydra", "nameTRA": "Ultra Hydra", "rarity": "kPrismatic"},
+        ]
+        manifest = {
+            "patch": "26.21",
+            "additions": {
+                "listedAt": "2026-10-21",
+                "rows": [
+                    {"augmentId": "ArcaneAxiom", "rosterId": 3118, "name": "Arcane Axiom", "rarity": "gold"},
+                    {"augmentId": "BlueBarrier", "rosterId": 3051, "name": "Blue Barrier", "rarity": "prismatic"},
+                    {"augmentId": "Upgrade_Stormsurge", "rosterId": 3150, "name": "Upgrade: Stormsurge", "rarity": "gold"},
+                    {"augmentId": "GoH_PentakillAug_Q", "rosterId": 3170, "name": "HEAVY", "rarity": "gold"},
+                    {"augmentId": "Quest_UltraHydra", "rosterId": 2141, "name": "Ultra Hydra", "rarity": "prismatic"},
+                    {"augmentId": "NotInRegistry", "rosterId": 9999, "name": "Not In Registry", "rarity": "gold"},
+                ],
+            },
+        }
+        rosters_by_locale = {"zh_tw": [{"augmentNameId": "ArcaneAxiom", "nameTRA": "奧術公理"}]}
+
+        catalog = build_base_catalog(
+            roster=roster,
+            arena_by_locale={"en": {"augments": []}},
+            stringtables_by_locale={"en": {"entries": {}}},
+            fetched_at="2026-10-21T00:00:00+00:00",
+            wiki_rows=[{"name": "Ultra Hydra", "wikiRarity": "prismatic"}],
+            rosters_by_locale=rosters_by_locale,
+            release_manifest=manifest,
+        )
+
+        by_id = {augment["augmentId"]: augment for augment in catalog["augments"]}
+        # Riot's punctuation differs from the registry's; the normalized name still matches
+        self.assertEqual(sorted(by_id), ["ArcaneAxiom", "Quest_UltraHydra", "Upgrade_Stormsurge"])
+        axiom = by_id["ArcaneAxiom"]
+        self.assertEqual(axiom["cdragon"]["membership"], {"source": "release_manifest", "patch": "26.21", "listedName": "Arcane Axiom"})
+        self.assertEqual(axiom["provenance"]["membership"], "release_manifest:augment-release-manifest.json")
+        self.assertEqual(axiom["names"]["zh_tw"], "奧術公理")
+        self.assertEqual(axiom["rarity"], "gold")
+        self.assertFalse(axiom["cdragon"]["kiwi"]["present"])
+        # the wiki admitted Ultra Hydra first; the manifest does not re-admit it
+        self.assertEqual(by_id["Quest_UltraHydra"]["cdragon"]["membership"]["source"], "lol_wiki")
+        report = catalog["reports"]["releaseManifest"]
+        self.assertEqual([row["augmentNameId"] for row in report["admitted"]], ["ArcaneAxiom", "Upgrade_Stormsurge"])
+        self.assertEqual(report["rarityMismatch"][0]["augmentNameId"], "BlueBarrier")
+        self.assertEqual(report["noRegistryRow"], [{"augmentNameId": "GoH_PentakillAug_Q"}, {"augmentNameId": "NotInRegistry"}])
+        self.assertEqual(report["alreadyAdmitted"], ["Quest_UltraHydra"])
+        self.assertEqual(catalog["counts"]["manifestListedRows"], 2)
+        self.assertNotIn("DipDiveDodge", by_id)
+
+    def test_manifest_rows_whose_registry_name_differs_are_not_admitted(self):
+        roster = [{"id": 3118, "augmentNameId": "ArcaneAxiom", "nameTRA": "Something Else", "rarity": "kGold"}]
+        manifest = {"patch": "26.21", "additions": {"rows": [
+            {"augmentId": "ArcaneAxiom", "rosterId": 3118, "name": "Arcane Axiom", "rarity": "gold"},
+        ]}}
+        catalog = build_base_catalog(
+            roster=roster,
+            arena_by_locale={"en": {"augments": []}},
+            stringtables_by_locale={"en": {"entries": {}}},
+            fetched_at="2026-10-21T00:00:00+00:00",
+            release_manifest=manifest,
+        )
+        self.assertEqual(catalog["augments"], [])
+        self.assertEqual(catalog["reports"]["releaseManifest"]["nameMismatch"][0]["augmentNameId"], "ArcaneAxiom")
+
+    def test_without_wiki_rows_the_kiwi_gate_alone_decides(self):
+        catalog = build_base_catalog(
+            roster=[{"augmentNameId": "Quest_UltraHydra", "nameTRA": "Ultra Hydra", "rarity": "kPrismatic"}],
+            arena_by_locale={"en": {"augments": []}},
+            stringtables_by_locale={"en": {"entries": {}}},
+            fetched_at="2026-10-11T00:00:00+00:00",
+        )
+
+        self.assertEqual(catalog["augments"], [])
+        self.assertEqual(catalog["counts"]["wikiCorroboratedRows"], 0)
+
     def test_hotfix_snapshot_uses_same_kiwi_definition_set_as_base_catalog(self):
         roster = [
             {

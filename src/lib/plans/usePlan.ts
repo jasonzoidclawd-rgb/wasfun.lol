@@ -24,9 +24,32 @@ function load(): void {
   } catch {
     // storage blocked: ask the server
   }
+  ask(true);
+}
+
+/**
+ * Ask the server again after signing in: the header stays mounted across the
+ * client-side navigation that follows, so the first answer ("signed out")
+ * would otherwise stand until a full reload.
+ */
+export function refreshPlan(): void {
+  if (typeof window === "undefined") return;
+  started = true;
+  ask(true);
+}
+
+type PlanAnswer = { plan?: string | null; signedIn?: boolean | null };
+
+function ask(retry: boolean): void {
   fetch("/api/me/plan", { credentials: "same-origin" })
     .then((r) => (r.ok ? r.json() : { plan: null, signedIn: null }))
-    .then((body: { plan?: string | null; signedIn?: boolean | null }) => {
+    .then((body: PlanAnswer) => {
+      // Signed in but the plan lookup timed out (a cold server far from the
+      // database): ask once more, warm, before settling on "unknown".
+      if (retry && body.signedIn === true && body.plan == null) {
+        setTimeout(() => ask(false), 1200);
+        return;
+      }
       // null (a failed answer) stays unknown: a member is never metered as signed out
       signedIn = typeof body.signedIn === "boolean" ? body.signedIn : null;
       // an unknown plan (failed lookup) stays null: no ads, nothing unlocked

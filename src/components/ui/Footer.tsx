@@ -22,8 +22,9 @@ export async function Footer() {
       title: t("accountTitle"),
       links: [
         { href: "/membership", label: t("membership") },
+        { href: "/overlay", label: tn("overlay") },
         { href: "/advisor", label: tn("advisor") },
-        { href: "/account", label: t("signIn") },
+        { href: "/account", label: tn("account") },
       ],
     },
     {
@@ -33,6 +34,7 @@ export async function Footer() {
         { href: "/privacy", label: t("privacy") },
         { href: "/terms", label: t("terms") },
         { href: "/contact", label: t("contact") },
+        { href: "/feedback", label: tn("feedback") },
       ],
     },
   ];
@@ -42,6 +44,7 @@ export async function Footer() {
       <div className="mx-auto flex max-w-[1400px] flex-wrap justify-between gap-8">
         <div className="max-w-[420px] flex-[1_1_280px]">
           <Logo size={22} />
+          <p className="mt-3.5 text-[13px] leading-[1.55] text-[var(--color-text-secondary)]">{t("tagline")}</p>
           <p className="mt-3.5 text-[13px] leading-[1.55] text-[var(--color-text-muted)]">{t("riotDisclaimer")}</p>
           <p className="mt-2.5 text-[13px] leading-[1.55] text-[var(--color-text-muted)]">
             <a href={provider.url} target="_blank" rel="noopener noreferrer" className="hover:text-[var(--color-text-primary)]">

@@ -3,15 +3,27 @@
   "branch": "pbe",
   "lane": "preview",
   "status": "fresh",
-  "source_patch_label": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-  "observed_at": "2026-10-10T18:32:58.602904Z",
+  "source_patch_label": "pbe-cycle-16.22.8326211+branch.main.content.beta",
+  "observed_at": "2026-10-28T11:56:26.438990Z",
   "events": [
     {
       "entity_type": "augment",
-      "canonical_id": "ArcaneAxiom",
-      "slug": "arcane-axiom",
+      "canonical_id": "OneHitWonder",
+      "slug": "one-hit-wonder",
       "names": {
-        "en": "Arcane Axiom"
+        "en": "One Hit Wonder",
+        "zh-TW": "一片歌手",
+        "zh-CN": "单曲红人",
+        "ja": "一発屋",
+        "ko": "원 히트 원더",
+        "es": "Artista de un solo éxito",
+        "pt-BR": "Estrela de Um Sucesso Só",
+        "de": "One-Hit-Wonder",
+        "fr": "Tube unique",
+        "ru": "Группа одного хита",
+        "vi": "Một Bài Nổi Luôn",
+        "tr": "Tek Kişilik Dev Kadro",
+        "pl": "Artysta Jednego Hitu"
       },
       "branch": "pbe",
       "lane": "preview",
@@ -19,22 +31,31 @@
       "fields_changed": [],
       "before": {},
       "after": {
-        "name": "Arcane Axiom",
+        "name": "One Hit Wonder",
         "rarity": "gold",
         "tooltip": ""
       },
-      "detected_at": "2026-10-10T18:32:58.602904Z",
-      "source_patch_label": "pbe-cycle-16.21.8268295+branch.main.content.beta",
+      "detected_at": "2026-10-28T11:56:26.438990Z",
+      "source_patch_label": "pbe-cycle-16.22.8326211+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": false
     },
     {
       "entity_type": "augment",
-      "canonical_id": "ArmoredImpact",
-      "slug": "armored-impact",
+      "canonical_id": "RISE",
+      "slug": "r-i-s-e",
       "names": {
-        "en": "Armored Impact"
+        "en": "RISE",
+        "zh-TW": "崛起",
+        "zh-CN": "登峰造极境",
+        "ja": "昇れ",
+        "es": "ASCIENDE",
+        "pt-BR": "ASCENDA",
+        "fr": "ASCENSION",
+        "ru": "ВОСХОЖДЕНИЕ",
+        "tr": "YÜKSEL",
+        "pl": "POWSTAŃ"
       },
       "branch": "pbe",
       "lane": "preview",
@@ -42,1688 +63,343 @@
       "fields_changed": [],
       "before": {},
       "after": {
-        "name": "Armored Impact",
-        "rarity": "gold",
-        "tooltip": ""
-      },
-      "detected_at": "2026-10-10T18:32:58.602904Z",
-      "source_patch_label": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "landed": false,
-      "is_hotfix": false,
-      "known": false
-    },
-    {
-      "entity_type": "augment",
-      "canonical_id": "BEES",
-      "slug": "b-e-e-s",
-      "names": {
-        "en": "BEES!!!"
-      },
-      "branch": "pbe",
-      "lane": "preview",
-      "change_kind": "added",
-      "fields_changed": [],
-      "before": {},
-      "after": {
-        "name": "BEES!!!",
-        "rarity": "gold",
-        "tooltip": ""
-      },
-      "detected_at": "2026-10-10T18:32:58.602904Z",
-      "source_patch_label": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "landed": false,
-      "is_hotfix": false,
-      "known": false
-    },
-    {
-      "entity_type": "augment",
-      "canonical_id": "BigShot",
-      "slug": "big-shot",
-      "names": {
-        "en": "Big Shot"
-      },
-      "branch": "pbe",
-      "lane": "preview",
-      "change_kind": "added",
-      "fields_changed": [],
-      "before": {},
-      "after": {
-        "name": "Big Shot",
+        "name": "RISE",
         "rarity": "prismatic",
         "tooltip": ""
       },
-      "detected_at": "2026-10-10T18:32:58.602904Z",
-      "source_patch_label": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "landed": false,
-      "is_hotfix": false,
-      "known": false
-    },
-    {
-      "entity_type": "augment",
-      "canonical_id": "BlueBarrier",
-      "slug": "blue-barrier",
-      "names": {
-        "en": "Blue Barrier"
-      },
-      "branch": "pbe",
-      "lane": "preview",
-      "change_kind": "added",
-      "fields_changed": [],
-      "before": {},
-      "after": {
-        "name": "Blue Barrier",
-        "rarity": "silver",
-        "tooltip": ""
-      },
-      "detected_at": "2026-10-10T18:32:58.602904Z",
-      "source_patch_label": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "landed": false,
-      "is_hotfix": false,
-      "known": false
-    },
-    {
-      "entity_type": "augment",
-      "canonical_id": "BouncingBees",
-      "slug": "bouncing-bees",
-      "names": {
-        "en": "Bouncing Bees"
-      },
-      "branch": "pbe",
-      "lane": "preview",
-      "change_kind": "added",
-      "fields_changed": [],
-      "before": {},
-      "after": {
-        "name": "Bouncing Bees",
-        "rarity": "prismatic",
-        "tooltip": ""
-      },
-      "detected_at": "2026-10-10T18:32:58.602904Z",
-      "source_patch_label": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "landed": false,
-      "is_hotfix": false,
-      "known": false
-    },
-    {
-      "entity_type": "augment",
-      "canonical_id": "BrassBlast",
-      "slug": "brass-blast",
-      "names": {
-        "en": "Brass Blast"
-      },
-      "branch": "pbe",
-      "lane": "preview",
-      "change_kind": "added",
-      "fields_changed": [],
-      "before": {},
-      "after": {
-        "name": "Brass Blast",
-        "rarity": "gold",
-        "tooltip": ""
-      },
-      "detected_at": "2026-10-10T18:32:58.602904Z",
-      "source_patch_label": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "landed": false,
-      "is_hotfix": false,
-      "known": false
-    },
-    {
-      "entity_type": "augment",
-      "canonical_id": "CrimsonCobalt",
-      "slug": "crimson-cobalt",
-      "names": {
-        "en": "CRIMSON COBALT"
-      },
-      "branch": "pbe",
-      "lane": "preview",
-      "change_kind": "added",
-      "fields_changed": [],
-      "before": {},
-      "after": {
-        "name": "CRIMSON COBALT",
-        "rarity": "gold",
-        "tooltip": ""
-      },
-      "detected_at": "2026-10-10T18:32:58.602904Z",
-      "source_patch_label": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "landed": false,
-      "is_hotfix": false,
-      "known": false
-    },
-    {
-      "entity_type": "augment",
-      "canonical_id": "DoubleTime",
-      "slug": "double-time",
-      "names": {
-        "en": "Double Time"
-      },
-      "branch": "pbe",
-      "lane": "preview",
-      "change_kind": "added",
-      "fields_changed": [],
-      "before": {},
-      "after": {
-        "name": "Double Time",
-        "rarity": "gold",
-        "tooltip": ""
-      },
-      "detected_at": "2026-10-10T18:32:58.602904Z",
-      "source_patch_label": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "landed": false,
-      "is_hotfix": false,
-      "known": false
-    },
-    {
-      "entity_type": "augment",
-      "canonical_id": "EnchantingButterflies",
-      "slug": "enchanting-butterflies",
-      "names": {
-        "en": "Enchanting Butterflies"
-      },
-      "branch": "pbe",
-      "lane": "preview",
-      "change_kind": "added",
-      "fields_changed": [],
-      "before": {},
-      "after": {
-        "name": "Enchanting Butterflies",
-        "rarity": "gold",
-        "tooltip": ""
-      },
-      "detected_at": "2026-10-10T18:32:58.602904Z",
-      "source_patch_label": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "landed": false,
-      "is_hotfix": false,
-      "known": false
-    },
-    {
-      "entity_type": "augment",
-      "canonical_id": "FlowOfSpirit",
-      "slug": "flow-of-spirit",
-      "names": {
-        "en": "Flow of Spirit"
-      },
-      "branch": "pbe",
-      "lane": "preview",
-      "change_kind": "added",
-      "fields_changed": [],
-      "before": {},
-      "after": {
-        "name": "Flow of Spirit",
-        "rarity": "silver",
-        "tooltip": ""
-      },
-      "detected_at": "2026-10-10T18:32:58.602904Z",
-      "source_patch_label": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "landed": false,
-      "is_hotfix": false,
-      "known": false
-    },
-    {
-      "entity_type": "augment",
-      "canonical_id": "Fruitify",
-      "slug": "fruitify",
-      "names": {
-        "en": "Fruitify"
-      },
-      "branch": "pbe",
-      "lane": "preview",
-      "change_kind": "added",
-      "fields_changed": [],
-      "before": {},
-      "after": {
-        "name": "Fruitify",
-        "rarity": "silver",
-        "tooltip": ""
-      },
-      "detected_at": "2026-10-10T18:32:58.602904Z",
-      "source_patch_label": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "landed": false,
-      "is_hotfix": false,
-      "known": false
-    },
-    {
-      "entity_type": "augment",
-      "canonical_id": "GetJinxed",
-      "slug": "get-jinxed",
-      "names": {
-        "en": "Get Jinxed"
-      },
-      "branch": "pbe",
-      "lane": "preview",
-      "change_kind": "added",
-      "fields_changed": [],
-      "before": {},
-      "after": {
-        "name": "Get Jinxed",
-        "rarity": "gold",
-        "tooltip": ""
-      },
-      "detected_at": "2026-10-10T18:32:58.602904Z",
-      "source_patch_label": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "landed": false,
-      "is_hotfix": false,
-      "known": false
-    },
-    {
-      "entity_type": "augment",
-      "canonical_id": "GiftoftheDrowned",
-      "slug": "giftofthe-drowned",
-      "names": {
-        "en": "Gift of the Drowned"
-      },
-      "branch": "pbe",
-      "lane": "preview",
-      "change_kind": "added",
-      "fields_changed": [],
-      "before": {},
-      "after": {
-        "name": "Gift of the Drowned",
-        "rarity": "silver",
-        "tooltip": ""
-      },
-      "detected_at": "2026-10-10T18:32:58.602904Z",
-      "source_patch_label": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "landed": false,
-      "is_hotfix": false,
-      "known": false
-    },
-    {
-      "entity_type": "augment",
-      "canonical_id": "GoH_PentakillAug_E",
-      "slug": "go-h_-pentakill-aug_-e",
-      "names": {
-        "en": "THRASH"
-      },
-      "branch": "pbe",
-      "lane": "preview",
-      "change_kind": "added",
-      "fields_changed": [],
-      "before": {},
-      "after": {
-        "name": "THRASH",
-        "rarity": "gold",
-        "tooltip": ""
-      },
-      "detected_at": "2026-10-10T18:32:58.602904Z",
-      "source_patch_label": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "landed": false,
-      "is_hotfix": false,
-      "known": false
-    },
-    {
-      "entity_type": "augment",
-      "canonical_id": "GoH_PentakillAug_Q",
-      "slug": "go-h_-pentakill-aug_-q",
-      "names": {
-        "en": "HEAVY"
-      },
-      "branch": "pbe",
-      "lane": "preview",
-      "change_kind": "added",
-      "fields_changed": [],
-      "before": {},
-      "after": {
-        "name": "HEAVY",
-        "rarity": "gold",
-        "tooltip": ""
-      },
-      "detected_at": "2026-10-10T18:32:58.602904Z",
-      "source_patch_label": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "landed": false,
-      "is_hotfix": false,
-      "known": false
-    },
-    {
-      "entity_type": "augment",
-      "canonical_id": "GoH_PentakillAug_R",
-      "slug": "go-h_-pentakill-aug_-r",
-      "names": {
-        "en": "DOOM"
-      },
-      "branch": "pbe",
-      "lane": "preview",
-      "change_kind": "added",
-      "fields_changed": [],
-      "before": {},
-      "after": {
-        "name": "DOOM",
-        "rarity": "gold",
-        "tooltip": ""
-      },
-      "detected_at": "2026-10-10T18:32:58.602904Z",
-      "source_patch_label": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "landed": false,
-      "is_hotfix": false,
-      "known": false
-    },
-    {
-      "entity_type": "augment",
-      "canonical_id": "GoH_PentakillAug_W",
-      "slug": "go-h_-pentakill-aug_-w",
-      "names": {
-        "en": "POWER"
-      },
-      "branch": "pbe",
-      "lane": "preview",
-      "change_kind": "added",
-      "fields_changed": [],
-      "before": {},
-      "after": {
-        "name": "POWER",
-        "rarity": "gold",
-        "tooltip": ""
-      },
-      "detected_at": "2026-10-10T18:32:58.602904Z",
-      "source_patch_label": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "landed": false,
-      "is_hotfix": false,
-      "known": false
-    },
-    {
-      "entity_type": "augment",
-      "canonical_id": "GroupHug",
-      "slug": "group-hug",
-      "names": {
-        "en": "Group Hug"
-      },
-      "branch": "pbe",
-      "lane": "preview",
-      "change_kind": "added",
-      "fields_changed": [],
-      "before": {},
-      "after": {
-        "name": "Group Hug",
-        "rarity": "prismatic",
-        "tooltip": ""
-      },
-      "detected_at": "2026-10-10T18:32:58.602904Z",
-      "source_patch_label": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "landed": false,
-      "is_hotfix": false,
-      "known": false
-    },
-    {
-      "entity_type": "augment",
-      "canonical_id": "HandsOffTheTalent",
-      "slug": "hands-off-the-talent",
-      "names": {
-        "en": "Hands off the Talent"
-      },
-      "branch": "pbe",
-      "lane": "preview",
-      "change_kind": "added",
-      "fields_changed": [],
-      "before": {},
-      "after": {
-        "name": "Hands off the Talent",
-        "rarity": "silver",
-        "tooltip": ""
-      },
-      "detected_at": "2026-10-10T18:32:58.602904Z",
-      "source_patch_label": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "landed": false,
-      "is_hotfix": false,
-      "known": false
-    },
-    {
-      "entity_type": "augment",
-      "canonical_id": "HeavyIsTheCrown",
-      "slug": "heavy-is-the-crown",
-      "names": {
-        "en": "Heavy Is The Crown"
-      },
-      "branch": "pbe",
-      "lane": "preview",
-      "change_kind": "added",
-      "fields_changed": [],
-      "before": {},
-      "after": {
-        "name": "Heavy Is The Crown",
-        "rarity": "gold",
-        "tooltip": ""
-      },
-      "detected_at": "2026-10-10T18:32:58.602904Z",
-      "source_patch_label": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "landed": false,
-      "is_hotfix": false,
-      "known": false
-    },
-    {
-      "entity_type": "augment",
-      "canonical_id": "ARAM_HighRoller",
-      "slug": "high-roller",
-      "names": {
-        "en": "High Roller",
-        "ja": "ギャンブラー",
-        "ko": "도박꾼",
-        "zh-CN": "掷骰狂人",
-        "zh-TW": "土豪賭客"
-      },
-      "branch": "pbe",
-      "lane": "preview",
-      "change_kind": "removed",
-      "fields_changed": [],
-      "before": {
-        "name": "High Roller",
-        "rarity": "prismatic",
-        "tooltip": "Nearby enemies have a chance to drop Stat Anvils on death."
-      },
-      "after": {},
-      "detected_at": "2026-10-10T18:32:58.602904Z",
-      "source_patch_label": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "landed": false,
-      "is_hotfix": false,
-      "known": true,
-      "href": "/augments/high-roller"
-    },
-    {
-      "entity_type": "augment",
-      "canonical_id": "JeweledBracelet",
-      "slug": "jeweled-bracelet",
-      "names": {
-        "en": "Jeweled Bracelet"
-      },
-      "branch": "pbe",
-      "lane": "preview",
-      "change_kind": "added",
-      "fields_changed": [],
-      "before": {},
-      "after": {
-        "name": "Jeweled Bracelet",
-        "rarity": "gold",
-        "tooltip": ""
-      },
-      "detected_at": "2026-10-10T18:32:58.602904Z",
-      "source_patch_label": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "landed": false,
-      "is_hotfix": false,
-      "known": false
-    },
-    {
-      "entity_type": "augment",
-      "canonical_id": "ARAM_JeweledGauntlet",
-      "slug": "jeweled-gauntlet",
-      "names": {
-        "en": "Jeweled Gauntlet",
-        "ja": "ジュエル ガントレット",
-        "ko": "보석 건틀릿",
-        "zh-CN": "珠光护手",
-        "zh-TW": "寶石手套"
-      },
-      "branch": "pbe",
-      "lane": "preview",
-      "change_kind": "text",
-      "fields_changed": [
-        "tooltip"
-      ],
-      "before": {
-        "tooltip": "Your Abilities can <crit>Critically Strike</crit> for @CritDamage*100@% total damage.<br><br>Gain <crit>%i:scaleCrit% @CritGranted@ Crit Chance</crit>.<br><br>Bonus Damage: @f2@"
-      },
-      "after": {
-        "tooltip": "Your Abilities can <crit>Critically Strike</crit> for @CritDamageTooltip@% increased damage.<br><br>Gain <crit>%i:scaleCrit% @CritGranted@ Crit Chance</crit>.<br><br>Damage Dealt to Champions: @f2@"
-      },
-      "detected_at": "2026-10-10T18:32:58.602904Z",
-      "source_patch_label": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "landed": false,
-      "is_hotfix": false,
-      "known": true,
-      "href": "/augments/jeweled-gauntlet"
-    },
-    {
-      "entity_type": "augment",
-      "canonical_id": "LichBrain",
-      "slug": "lich-brain",
-      "names": {
-        "en": "Lich Brain"
-      },
-      "branch": "pbe",
-      "lane": "preview",
-      "change_kind": "added",
-      "fields_changed": [],
-      "before": {},
-      "after": {
-        "name": "Lich Brain",
-        "rarity": "silver",
-        "tooltip": ""
-      },
-      "detected_at": "2026-10-10T18:32:58.602904Z",
-      "source_patch_label": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "landed": false,
-      "is_hotfix": false,
-      "known": false
-    },
-    {
-      "entity_type": "augment",
-      "canonical_id": "LonelyWarrior",
-      "slug": "lonely-warrior",
-      "names": {
-        "en": "Lonely Warrior"
-      },
-      "branch": "pbe",
-      "lane": "preview",
-      "change_kind": "added",
-      "fields_changed": [],
-      "before": {},
-      "after": {
-        "name": "Lonely Warrior",
-        "rarity": "silver",
-        "tooltip": ""
-      },
-      "detected_at": "2026-10-10T18:32:58.602904Z",
-      "source_patch_label": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "landed": false,
-      "is_hotfix": false,
-      "known": false
-    },
-    {
-      "entity_type": "augment",
-      "canonical_id": "MoshMonster",
-      "slug": "mosh-monster",
-      "names": {
-        "en": "Mosh Monster"
-      },
-      "branch": "pbe",
-      "lane": "preview",
-      "change_kind": "added",
-      "fields_changed": [],
-      "before": {},
-      "after": {
-        "name": "Mosh Monster",
-        "rarity": "prismatic",
-        "tooltip": ""
-      },
-      "detected_at": "2026-10-10T18:32:58.602904Z",
-      "source_patch_label": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "landed": false,
-      "is_hotfix": false,
-      "known": false
-    },
-    {
-      "entity_type": "augment",
-      "canonical_id": "ARAM_Multishot",
-      "slug": "multishot",
-      "names": {
-        "en": "Multishot",
-        "ja": "マルチショット",
-        "ko": "다중 공격",
-        "zh-CN": "多重射击",
-        "zh-TW": "多重射擊"
-      },
-      "branch": "pbe",
-      "lane": "preview",
-      "change_kind": "removed",
-      "fields_changed": [],
-      "before": {
-        "name": "Multishot",
-        "rarity": "prismatic",
-        "tooltip": ""
-      },
-      "after": {},
-      "detected_at": "2026-10-10T18:32:58.602904Z",
-      "source_patch_label": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "landed": false,
-      "is_hotfix": false,
-      "known": true,
-      "href": "/augments/multishot"
-    },
-    {
-      "entity_type": "augment",
-      "canonical_id": "NoManaNoProblem",
-      "slug": "no-mana-no-problem",
-      "names": {
-        "en": "No Mana, No Problem"
-      },
-      "branch": "pbe",
-      "lane": "preview",
-      "change_kind": "added",
-      "fields_changed": [],
-      "before": {},
-      "after": {
-        "name": "No Mana, No Problem",
-        "rarity": "silver",
-        "tooltip": ""
-      },
-      "detected_at": "2026-10-10T18:32:58.602904Z",
-      "source_patch_label": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "landed": false,
-      "is_hotfix": false,
-      "known": false
-    },
-    {
-      "entity_type": "augment",
-      "canonical_id": "PoroCharge_Active",
-      "slug": "poro-charge_-active",
-      "names": {
-        "en": "Poro Stampede"
-      },
-      "branch": "pbe",
-      "lane": "preview",
-      "change_kind": "removed",
-      "fields_changed": [],
-      "before": {
-        "name": "Poro Stampede",
-        "rarity": "prismatic",
-        "tooltip": ""
-      },
-      "after": {},
-      "detected_at": "2026-10-10T18:32:58.602904Z",
-      "source_patch_label": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "landed": false,
-      "is_hotfix": false,
-      "known": false
-    },
-    {
-      "entity_type": "augment",
-      "canonical_id": "Recoil",
-      "slug": "recoil",
-      "names": {
-        "en": "Recoil"
-      },
-      "branch": "pbe",
-      "lane": "preview",
-      "change_kind": "added",
-      "fields_changed": [],
-      "before": {},
-      "after": {
-        "name": "Recoil",
-        "rarity": "gold",
-        "tooltip": ""
-      },
-      "detected_at": "2026-10-10T18:32:58.602904Z",
-      "source_patch_label": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "landed": false,
-      "is_hotfix": false,
-      "known": false
-    },
-    {
-      "entity_type": "augment",
-      "canonical_id": "Salvation",
-      "slug": "salvation",
-      "names": {
-        "en": "Salvation"
-      },
-      "branch": "pbe",
-      "lane": "preview",
-      "change_kind": "added",
-      "fields_changed": [],
-      "before": {},
-      "after": {
-        "name": "Salvation",
-        "rarity": "gold",
-        "tooltip": ""
-      },
-      "detected_at": "2026-10-10T18:32:58.602904Z",
-      "source_patch_label": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "landed": false,
-      "is_hotfix": false,
-      "known": false
-    },
-    {
-      "entity_type": "augment",
-      "canonical_id": "SapMagic",
-      "slug": "sap-magic",
-      "names": {
-        "en": "Sap Magic"
-      },
-      "branch": "pbe",
-      "lane": "preview",
-      "change_kind": "added",
-      "fields_changed": [],
-      "before": {},
-      "after": {
-        "name": "Sap Magic",
-        "rarity": "gold",
-        "tooltip": ""
-      },
-      "detected_at": "2026-10-10T18:32:58.602904Z",
-      "source_patch_label": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "landed": false,
-      "is_hotfix": false,
-      "known": false
-    },
-    {
-      "entity_type": "augment",
-      "canonical_id": "Sound_Barrier",
-      "slug": "sound_-barrier",
-      "names": {
-        "en": "Sound Barrier"
-      },
-      "branch": "pbe",
-      "lane": "preview",
-      "change_kind": "added",
-      "fields_changed": [],
-      "before": {},
-      "after": {
-        "name": "Sound Barrier",
-        "rarity": "silver",
-        "tooltip": ""
-      },
-      "detected_at": "2026-10-10T18:32:58.602904Z",
-      "source_patch_label": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "landed": false,
-      "is_hotfix": false,
-      "known": false
-    },
-    {
-      "entity_type": "augment",
-      "canonical_id": "StillHere",
-      "slug": "still-here",
-      "names": {
-        "en": "Still Here"
-      },
-      "branch": "pbe",
-      "lane": "preview",
-      "change_kind": "added",
-      "fields_changed": [],
-      "before": {},
-      "after": {
-        "name": "Still Here",
-        "rarity": "gold",
-        "tooltip": ""
-      },
-      "detected_at": "2026-10-10T18:32:58.602904Z",
-      "source_patch_label": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "landed": false,
-      "is_hotfix": false,
-      "known": false
-    },
-    {
-      "entity_type": "augment",
-      "canonical_id": "TakeemDownDownDown",
-      "slug": "takeem-down-down-down",
-      "names": {
-        "en": "Take'em Down Down Down"
-      },
-      "branch": "pbe",
-      "lane": "preview",
-      "change_kind": "added",
-      "fields_changed": [],
-      "before": {},
-      "after": {
-        "name": "Take'em Down Down Down",
-        "rarity": "gold",
-        "tooltip": ""
-      },
-      "detected_at": "2026-10-10T18:32:58.602904Z",
-      "source_patch_label": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "landed": false,
-      "is_hotfix": false,
-      "known": false
-    },
-    {
-      "entity_type": "augment",
-      "canonical_id": "TheBoomAndTheBass",
-      "slug": "the-boom-and-the-bass",
-      "names": {
-        "en": "The Boom and the Bass"
-      },
-      "branch": "pbe",
-      "lane": "preview",
-      "change_kind": "added",
-      "fields_changed": [],
-      "before": {},
-      "after": {
-        "name": "The Boom and the Bass",
-        "rarity": "gold",
-        "tooltip": ""
-      },
-      "detected_at": "2026-10-10T18:32:58.602904Z",
-      "source_patch_label": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "landed": false,
-      "is_hotfix": false,
-      "known": false
-    },
-    {
-      "entity_type": "augment",
-      "canonical_id": "ThirdTimesTheHarm",
-      "slug": "third-times-the-harm",
-      "names": {
-        "en": "Third Times the Harm"
-      },
-      "branch": "pbe",
-      "lane": "preview",
-      "change_kind": "added",
-      "fields_changed": [],
-      "before": {},
-      "after": {
-        "name": "Third Times the Harm",
-        "rarity": "prismatic",
-        "tooltip": ""
-      },
-      "detected_at": "2026-10-10T18:32:58.602904Z",
-      "source_patch_label": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "landed": false,
-      "is_hotfix": false,
-      "known": false
-    },
-    {
-      "entity_type": "augment",
-      "canonical_id": "TickleMonster",
-      "slug": "tickle-monster",
-      "names": {
-        "en": "Tickle Monster"
-      },
-      "branch": "pbe",
-      "lane": "preview",
-      "change_kind": "added",
-      "fields_changed": [],
-      "before": {},
-      "after": {
-        "name": "Tickle Monster",
-        "rarity": "gold",
-        "tooltip": ""
-      },
-      "detected_at": "2026-10-10T18:32:58.602904Z",
-      "source_patch_label": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "landed": false,
-      "is_hotfix": false,
-      "known": false
-    },
-    {
-      "entity_type": "augment",
-      "canonical_id": "Totentanz",
-      "slug": "totentanz",
-      "names": {
-        "en": "Totentanz"
-      },
-      "branch": "pbe",
-      "lane": "preview",
-      "change_kind": "added",
-      "fields_changed": [],
-      "before": {},
-      "after": {
-        "name": "Totentanz",
-        "rarity": "prismatic",
-        "tooltip": ""
-      },
-      "detected_at": "2026-10-10T18:32:58.602904Z",
-      "source_patch_label": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "landed": false,
-      "is_hotfix": false,
-      "known": false
-    },
-    {
-      "entity_type": "augment",
-      "canonical_id": "UltimateRecursion",
-      "slug": "ultimate-recursion",
-      "names": {
-        "en": "Ultimate Recursion"
-      },
-      "branch": "pbe",
-      "lane": "preview",
-      "change_kind": "added",
-      "fields_changed": [],
-      "before": {},
-      "after": {
-        "name": "Ultimate Recursion",
-        "rarity": "silver",
-        "tooltip": ""
-      },
-      "detected_at": "2026-10-10T18:32:58.602904Z",
-      "source_patch_label": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "landed": false,
-      "is_hotfix": false,
-      "known": false
-    },
-    {
-      "entity_type": "augment",
-      "canonical_id": "ARAM_Upgrade_Immolate",
-      "slug": "upgrade_-immolate",
-      "names": {
-        "en": "Upgrade Immolate",
-        "ja": "猛火 アップグレード",
-        "ko": "불사르기 업그레이드",
-        "zh-CN": "升级：献祭",
-        "zh-TW": "升級獻祭"
-      },
-      "branch": "pbe",
-      "lane": "preview",
-      "change_kind": "text",
-      "fields_changed": [
-        "tooltip"
-      ],
-      "before": {
-        "tooltip": "<attention>Hollow Radiance</attention> and <attention>Sunfire Aegis</attention> grant <gold>@GoldPerTick@ Gold</gold> per target affected with Immolate.  Gain <gold>250 Gold</gold>.<br><br>Gold Earned: @f1@"
-      },
-      "after": {
-        "tooltip": "<attention>Hollow Radiance</attention> and <attention>Sunfire Aegis</attention> grant <gold>@GoldPerTick@ Gold</gold> per target affected with Immolate. Gain <gold>250 Gold</gold>.<br><br>Gold Earned: @f1@"
-      },
-      "detected_at": "2026-10-10T18:32:58.602904Z",
-      "source_patch_label": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "landed": false,
-      "is_hotfix": false,
-      "known": false
-    },
-    {
-      "entity_type": "augment",
-      "canonical_id": "Upgrade_Stormsurge",
-      "slug": "upgrade_-stormsurge",
-      "names": {
-        "en": "Upgrade Stormsurge"
-      },
-      "branch": "pbe",
-      "lane": "preview",
-      "change_kind": "added",
-      "fields_changed": [],
-      "before": {},
-      "after": {
-        "name": "Upgrade Stormsurge",
-        "rarity": "gold",
-        "tooltip": ""
-      },
-      "detected_at": "2026-10-10T18:32:58.602904Z",
-      "source_patch_label": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "landed": false,
-      "is_hotfix": false,
-      "known": false
-    },
-    {
-      "entity_type": "augment",
-      "canonical_id": "WeaponOfDestiny",
-      "slug": "weapon-of-destiny",
-      "names": {
-        "en": "Weapon of Destiny"
-      },
-      "branch": "pbe",
-      "lane": "preview",
-      "change_kind": "added",
-      "fields_changed": [],
-      "before": {},
-      "after": {
-        "name": "Weapon of Destiny",
-        "rarity": "gold",
-        "tooltip": ""
-      },
-      "detected_at": "2026-10-10T18:32:58.602904Z",
-      "source_patch_label": "pbe-cycle-16.21.8268295+branch.main.content.beta",
+      "detected_at": "2026-10-28T11:56:26.438990Z",
+      "source_patch_label": "pbe-cycle-16.22.8326211+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": false
     },
     {
       "entity_type": "champion",
-      "canonical_id": "110",
-      "slug": "varus",
+      "canonical_id": "10",
+      "slug": "kayle",
       "names": {
-        "en": "Varus"
+        "en": "Kayle",
+        "zh-TW": "凱爾",
+        "zh-CN": "正义天使",
+        "ja": "ケイル",
+        "ko": "케일",
+        "es": "Kayle",
+        "pt-BR": "Kayle",
+        "de": "Kayle",
+        "fr": "Kayle",
+        "ru": "Кейл",
+        "vi": "Kayle",
+        "tr": "Kayle",
+        "pl": "Kayle"
       },
       "branch": "pbe",
       "lane": "preview",
       "change_kind": "numeric",
       "fields_changed": [
-        "abilities.Q.coefficients.coefficient1",
-        "abilities.Q.coefficients.coefficient2",
-        "abilities.Q.effect_amounts.Effect3Amount",
-        "abilities.Q.effect_amounts.Effect4Amount",
-        "abilities.Q.effect_amounts.Effect5Amount",
-        "abilities.Q.effect_amounts.Effect6Amount",
-        "abilities.Q.effect_amounts.Effect7Amount",
-        "abilities.Q.effect_amounts.Effect9Amount",
-        "abilities.W.effect_amounts.Effect2Amount",
-        "abilities.W.effect_amounts.Effect3Amount",
-        "abilities.W.effect_amounts.Effect4Amount",
-        "abilities.W.effect_amounts.Effect5Amount"
+        "abilities.Q.cooldown_coefficients",
+        "abilities.R.cooldown_coefficients"
       ],
       "before": {
-        "abilities.Q.coefficients.coefficient1": 1.0,
-        "abilities.Q.coefficients.coefficient2": 1.5,
-        "abilities.Q.effect_amounts.Effect3Amount": [
-          0.15,
-          0.15,
-          0.15,
-          0.15,
-          0.15,
-          0.15,
-          0.15
+        "abilities.Q.cooldown_coefficients": [
+          12.0,
+          11.0,
+          10.0,
+          9.0,
+          8.0,
+          7.0
         ],
-        "abilities.Q.effect_amounts.Effect4Amount": [
-          0.5,
-          0.5,
-          0.5,
-          0.5,
-          0.5,
-          0.5,
-          0.5
+        "abilities.R.cooldown_coefficients": [
+          160.0,
+          120.0,
+          80.0,
+          80.0,
+          80.0,
+          80.0
+        ]
+      },
+      "after": {
+        "abilities.Q.cooldown_coefficients": [
+          10.0,
+          9.5,
+          9.0,
+          8.5,
+          8.0,
+          8.0
         ],
-        "abilities.Q.effect_amounts.Effect5Amount": [
-          4.0,
-          4.0,
-          4.0,
-          4.0,
-          4.0,
-          4.0,
-          4.0
+        "abilities.R.cooldown_coefficients": [
+          140.0,
+          110.0,
+          80.0,
+          80.0,
+          80.0,
+          80.0
+        ]
+      },
+      "detected_at": "2026-10-28T11:56:26.438990Z",
+      "source_patch_label": "pbe-cycle-16.22.8326211+branch.main.content.beta",
+      "landed": false,
+      "is_hotfix": false,
+      "known": true,
+      "href": "/champions/kayle"
+    },
+    {
+      "entity_type": "champion",
+      "canonical_id": "800",
+      "slug": "mel",
+      "names": {
+        "en": "Mel",
+        "zh-TW": "梅爾",
+        "zh-CN": "流光镜影",
+        "ja": "メル",
+        "ko": "멜",
+        "es": "Mel",
+        "pt-BR": "Mel",
+        "de": "Mel",
+        "fr": "Mel",
+        "ru": "Мэл",
+        "vi": "Mel",
+        "tr": "Mel",
+        "pl": "Mel"
+      },
+      "branch": "pbe",
+      "lane": "preview",
+      "change_kind": "numeric",
+      "fields_changed": [
+        "abilities.E.cost_coefficients",
+        "abilities.Q.cooldown_coefficients",
+        "abilities.Q.cost_coefficients",
+        "abilities.R.cooldown_coefficients",
+        "abilities.W.cooldown_coefficients",
+        "abilities.W.cost_coefficients",
+        "abilities.W.range",
+        "base_stats.armorPerLevel",
+        "base_stats.attackDamage",
+        "base_stats.attackSpeedPerLevel",
+        "base_stats.health",
+        "base_stats.healthPerLevel"
+      ],
+      "before": {
+        "abilities.E.cost_coefficients": [
+          50.0,
+          60.0,
+          70.0,
+          80.0,
+          90.0,
+          90.0
         ],
-        "abilities.Q.effect_amounts.Effect6Amount": [
-          3.0,
-          3.0,
-          3.0,
-          3.0,
-          3.0,
-          3.0,
-          3.0
-        ],
-        "abilities.Q.effect_amounts.Effect7Amount": [
-          -0.2,
-          -0.2,
-          -0.2,
-          -0.2,
-          -0.2,
-          -0.2,
-          -0.2
-        ],
-        "abilities.Q.effect_amounts.Effect9Amount": [
-          0.33,
-          0.33,
-          0.33,
-          0.33,
-          0.33,
-          0.33,
-          0.33
-        ],
-        "abilities.W.effect_amounts.Effect2Amount": [
-          0.025,
-          0.03,
-          0.035,
-          0.04,
-          0.045,
-          0.05,
-          0.055
-        ],
-        "abilities.W.effect_amounts.Effect3Amount": [
-          6.0,
-          6.0,
-          6.0,
-          6.0,
-          6.0,
+        "abilities.Q.cooldown_coefficients": [
+          10.0,
+          9.0,
+          8.0,
+          7.0,
           6.0,
           6.0
         ],
-        "abilities.W.effect_amounts.Effect4Amount": [
-          3.0,
-          3.0,
-          3.0,
-          3.0,
-          3.0,
-          3.0,
-          3.0
+        "abilities.Q.cost_coefficients": [
+          70.0,
+          75.0,
+          80.0,
+          85.0,
+          90.0,
+          90.0
         ],
-        "abilities.W.effect_amounts.Effect5Amount": [
+        "abilities.R.cooldown_coefficients": [
           120.0,
-          120.0,
-          120.0,
-          120.0,
-          120.0,
-          120.0,
-          120.0
-        ]
+          100.0,
+          80.0,
+          80.0,
+          80.0,
+          60.0
+        ],
+        "abilities.W.cooldown_coefficients": [
+          38.0,
+          35.0,
+          33.0,
+          29.0,
+          26.0,
+          26.0
+        ],
+        "abilities.W.cost_coefficients": [
+          80.0,
+          60.0,
+          40.0,
+          20.0,
+          0.0,
+          0.0
+        ],
+        "abilities.W.range": [
+          250.0,
+          250.0,
+          250.0,
+          250.0,
+          250.0,
+          250.0
+        ],
+        "base_stats.armorPerLevel": 5.199999809265137,
+        "base_stats.attackDamage": 54.0,
+        "base_stats.attackSpeedPerLevel": 2.5,
+        "base_stats.health": 630.0,
+        "base_stats.healthPerLevel": 99.0
       },
       "after": {
-        "abilities.Q.coefficients.coefficient1": 0.0,
-        "abilities.Q.coefficients.coefficient2": 0.0,
-        "abilities.Q.effect_amounts.Effect3Amount": [
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
+        "abilities.E.cost_coefficients": [
+          40.0,
+          50.0,
+          60.0,
+          70.0,
+          80.0,
+          90.0
+        ],
+        "abilities.Q.cooldown_coefficients": [
+          10.0,
+          9.0,
+          8.0,
+          7.0,
+          6.0,
+          5.0
+        ],
+        "abilities.Q.cost_coefficients": [
+          60.0,
+          65.0,
+          70.0,
+          75.0,
+          80.0,
+          85.0
+        ],
+        "abilities.R.cooldown_coefficients": [
+          120.0,
+          90.0,
+          60.0,
+          30.0,
+          15.0,
+          10.0
+        ],
+        "abilities.W.cooldown_coefficients": [
+          30.0,
+          28.5,
+          27.0,
+          25.5,
+          24.0,
+          22.5
+        ],
+        "abilities.W.cost_coefficients": [
+          100.0,
+          75.0,
+          50.0,
+          25.0,
           0.0,
           0.0
         ],
-        "abilities.Q.effect_amounts.Effect4Amount": [
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0
+        "abilities.W.range": [
+          400.0,
+          400.0,
+          400.0,
+          400.0,
+          400.0,
+          400.0
         ],
-        "abilities.Q.effect_amounts.Effect5Amount": [
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0
-        ],
-        "abilities.Q.effect_amounts.Effect6Amount": [
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0
-        ],
-        "abilities.Q.effect_amounts.Effect7Amount": [
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0
-        ],
-        "abilities.Q.effect_amounts.Effect9Amount": [
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0
-        ],
-        "abilities.W.effect_amounts.Effect2Amount": [
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0
-        ],
-        "abilities.W.effect_amounts.Effect3Amount": [
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0
-        ],
-        "abilities.W.effect_amounts.Effect4Amount": [
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0
-        ],
-        "abilities.W.effect_amounts.Effect5Amount": [
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0
-        ]
+        "base_stats.armorPerLevel": 5.400000095367432,
+        "base_stats.attackDamage": 52.0,
+        "base_stats.attackSpeedPerLevel": 2.75,
+        "base_stats.health": 590.0,
+        "base_stats.healthPerLevel": 107.0
       },
-      "detected_at": "2026-10-10T18:32:58.602904Z",
-      "source_patch_label": "pbe-cycle-16.21.8268295+branch.main.content.beta",
+      "detected_at": "2026-10-28T11:56:26.438990Z",
+      "source_patch_label": "pbe-cycle-16.22.8326211+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": true,
-      "href": "/champions/varus"
+      "href": "/champions/mel"
     },
     {
       "entity_type": "champion",
-      "canonical_id": "350",
-      "slug": "yuumi",
+      "canonical_id": "112",
+      "slug": "viktor",
       "names": {
-        "en": "Yuumi"
+        "en": "Viktor",
+        "zh-TW": "維克特",
+        "zh-CN": "奥术先驱",
+        "ja": "ビクター",
+        "ko": "빅토르",
+        "es": "Viktor",
+        "pt-BR": "Viktor",
+        "de": "Viktor",
+        "fr": "Viktor",
+        "ru": "Виктор",
+        "vi": "Viktor",
+        "tr": "Viktor",
+        "pl": "Viktor"
       },
       "branch": "pbe",
       "lane": "preview",
       "change_kind": "numeric",
       "fields_changed": [
-        "abilities.E.range"
+        "base_stats.healthPerLevel"
       ],
       "before": {
-        "abilities.E.range": [
-          25000.0,
-          25000.0,
-          25000.0,
-          25000.0,
-          25000.0,
-          25000.0
-        ]
+        "base_stats.healthPerLevel": 100.0
       },
       "after": {
-        "abilities.E.range": [
-          500.0,
-          500.0,
-          500.0,
-          500.0,
-          500.0,
-          500.0
-        ]
+        "base_stats.healthPerLevel": 105.0
       },
-      "detected_at": "2026-10-10T18:32:58.602904Z",
-      "source_patch_label": "pbe-cycle-16.21.8268295+branch.main.content.beta",
+      "detected_at": "2026-10-28T11:56:26.438990Z",
+      "source_patch_label": "pbe-cycle-16.22.8326211+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": true,
-      "href": "/champions/yuumi"
+      "href": "/champions/viktor"
     },
     {
-      "entity_type": "item",
-      "canonical_id": "550005",
-      "slug": "healthbar-cleanup-reset-color",
+      "entity_type": "champion",
+      "canonical_id": "904",
+      "slug": "zaahen",
       "names": {
-        "en": "Healthbar Cleanup: Reset Color"
+        "en": "Zaahen",
+        "zh-TW": "薩亨",
+        "zh-CN": "不落魔锋",
+        "ja": "ザーヘン",
+        "ko": "자헨",
+        "es": "Zaahen",
+        "pt-BR": "Zaahen",
+        "de": "Zaahen",
+        "fr": "Zaahen",
+        "ru": "Заахен",
+        "vi": "Zaahen",
+        "tr": "Zaahen",
+        "pl": "Zaahen"
       },
       "branch": "pbe",
       "lane": "preview",
-      "change_kind": "removed",
-      "fields_changed": [],
-      "before": {
-        "active_effects": true,
-        "categories": [
-          "Health",
-          "SpellBlock",
-          "HealthRegen",
-          "Armor",
-          "Damage",
-          "CriticalStrike",
-          "AttackSpeed",
-          "LifeSteal",
-          "SpellDamage",
-          "Mana",
-          "ManaRegen",
-          "Consumable",
-          "Aura",
-          "Vision",
-          "Trinket",
-          "Stealth",
-          "Active",
-          "GoldPer",
-          "CooldownReduction",
-          "Slow",
-          "SpellVamp",
-          "OnHit",
-          "Boots",
-          "NonbootsMovement",
-          "Tenacity",
-          "MagicPenetration",
-          "ArmorPenetration",
-          "Lane",
-          "Jungle",
-          "Bilgewater",
-          "MagicResist",
-          "AbilityHaste"
-        ],
-        "cost": 0,
-        "description": "GeneratedTip_Item_550005_ExternalDescription"
-      },
-      "after": {},
-      "detected_at": "2026-10-10T18:32:58.602904Z",
-      "source_patch_label": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "landed": false,
-      "is_hotfix": false,
-      "known": false
-    },
-    {
-      "entity_type": "item",
-      "canonical_id": "550001",
-      "slug": "healthbar-splash-blue",
-      "names": {
-        "en": "Healthbar Splash: Blue"
-      },
-      "branch": "pbe",
-      "lane": "preview",
-      "change_kind": "removed",
-      "fields_changed": [],
-      "before": {
-        "active_effects": true,
-        "categories": [
-          "Health",
-          "SpellBlock",
-          "HealthRegen",
-          "Armor",
-          "Damage",
-          "CriticalStrike",
-          "AttackSpeed",
-          "LifeSteal",
-          "SpellDamage",
-          "Mana",
-          "ManaRegen",
-          "Consumable",
-          "Aura",
-          "Vision",
-          "Trinket",
-          "Stealth",
-          "Active",
-          "GoldPer",
-          "CooldownReduction",
-          "Slow",
-          "SpellVamp",
-          "OnHit",
-          "Boots",
-          "NonbootsMovement",
-          "Tenacity",
-          "MagicPenetration",
-          "ArmorPenetration",
-          "Lane",
-          "Jungle",
-          "Bilgewater",
-          "MagicResist",
-          "AbilityHaste"
-        ],
-        "cost": 0,
-        "description": "GeneratedTip_Item_550001_ExternalDescription"
-      },
-      "after": {},
-      "detected_at": "2026-10-10T18:32:58.602904Z",
-      "source_patch_label": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "landed": false,
-      "is_hotfix": false,
-      "known": false
-    },
-    {
-      "entity_type": "item",
-      "canonical_id": "550003",
-      "slug": "healthbar-splash-green",
-      "names": {
-        "en": "Healthbar Splash: Green"
-      },
-      "branch": "pbe",
-      "lane": "preview",
-      "change_kind": "removed",
-      "fields_changed": [],
-      "before": {
-        "active_effects": true,
-        "categories": [
-          "Health",
-          "SpellBlock",
-          "HealthRegen",
-          "Armor",
-          "Damage",
-          "CriticalStrike",
-          "AttackSpeed",
-          "LifeSteal",
-          "SpellDamage",
-          "Mana",
-          "ManaRegen",
-          "Consumable",
-          "Aura",
-          "Vision",
-          "Trinket",
-          "Stealth",
-          "Active",
-          "GoldPer",
-          "CooldownReduction",
-          "Slow",
-          "SpellVamp",
-          "OnHit",
-          "Boots",
-          "NonbootsMovement",
-          "Tenacity",
-          "MagicPenetration",
-          "ArmorPenetration",
-          "Lane",
-          "Jungle",
-          "Bilgewater",
-          "MagicResist",
-          "AbilityHaste"
-        ],
-        "cost": 0,
-        "description": "GeneratedTip_Item_550003_ExternalDescription"
-      },
-      "after": {},
-      "detected_at": "2026-10-10T18:32:58.602904Z",
-      "source_patch_label": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "landed": false,
-      "is_hotfix": false,
-      "known": false
-    },
-    {
-      "entity_type": "item",
-      "canonical_id": "550002",
-      "slug": "healthbar-splash-orange",
-      "names": {
-        "en": "Healthbar Splash: Orange"
-      },
-      "branch": "pbe",
-      "lane": "preview",
-      "change_kind": "removed",
-      "fields_changed": [],
-      "before": {
-        "active_effects": true,
-        "categories": [
-          "Health",
-          "SpellBlock",
-          "HealthRegen",
-          "Armor",
-          "Damage",
-          "CriticalStrike",
-          "AttackSpeed",
-          "LifeSteal",
-          "SpellDamage",
-          "Mana",
-          "ManaRegen",
-          "Consumable",
-          "Aura",
-          "Vision",
-          "Trinket",
-          "Stealth",
-          "Active",
-          "GoldPer",
-          "CooldownReduction",
-          "Slow",
-          "SpellVamp",
-          "OnHit",
-          "Boots",
-          "NonbootsMovement",
-          "Tenacity",
-          "MagicPenetration",
-          "ArmorPenetration",
-          "Lane",
-          "Jungle",
-          "Bilgewater",
-          "MagicResist",
-          "AbilityHaste"
-        ],
-        "cost": 0,
-        "description": "GeneratedTip_Item_550002_ExternalDescription"
-      },
-      "after": {},
-      "detected_at": "2026-10-10T18:32:58.602904Z",
-      "source_patch_label": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "landed": false,
-      "is_hotfix": false,
-      "known": false
-    },
-    {
-      "entity_type": "item",
-      "canonical_id": "550004",
-      "slug": "healthbar-splash-pink",
-      "names": {
-        "en": "Healthbar Splash: Pink"
-      },
-      "branch": "pbe",
-      "lane": "preview",
-      "change_kind": "removed",
-      "fields_changed": [],
-      "before": {
-        "active_effects": true,
-        "categories": [
-          "Health",
-          "SpellBlock",
-          "HealthRegen",
-          "Armor",
-          "Damage",
-          "CriticalStrike",
-          "AttackSpeed",
-          "LifeSteal",
-          "SpellDamage",
-          "Mana",
-          "ManaRegen",
-          "Consumable",
-          "Aura",
-          "Vision",
-          "Trinket",
-          "Stealth",
-          "Active",
-          "GoldPer",
-          "CooldownReduction",
-          "Slow",
-          "SpellVamp",
-          "OnHit",
-          "Boots",
-          "NonbootsMovement",
-          "Tenacity",
-          "MagicPenetration",
-          "ArmorPenetration",
-          "Lane",
-          "Jungle",
-          "Bilgewater",
-          "MagicResist",
-          "AbilityHaste"
-        ],
-        "cost": 0,
-        "description": "GeneratedTip_Item_550004_ExternalDescription"
-      },
-      "after": {},
-      "detected_at": "2026-10-10T18:32:58.602904Z",
-      "source_patch_label": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "landed": false,
-      "is_hotfix": false,
-      "known": false
-    },
-    {
-      "entity_type": "item",
-      "canonical_id": "550006",
-      "slug": "healthbar-splash-rainbow",
-      "names": {
-        "en": "Healthbar Splash: Rainbow"
-      },
-      "branch": "pbe",
-      "lane": "preview",
-      "change_kind": "removed",
-      "fields_changed": [],
-      "before": {
-        "active_effects": true,
-        "categories": [
-          "Health",
-          "SpellBlock",
-          "HealthRegen",
-          "Armor",
-          "Damage",
-          "CriticalStrike",
-          "AttackSpeed",
-          "LifeSteal",
-          "SpellDamage",
-          "Mana",
-          "ManaRegen",
-          "Consumable",
-          "Aura",
-          "Vision",
-          "Trinket",
-          "Stealth",
-          "Active",
-          "GoldPer",
-          "CooldownReduction",
-          "Slow",
-          "SpellVamp",
-          "OnHit",
-          "Boots",
-          "NonbootsMovement",
-          "Tenacity",
-          "MagicPenetration",
-          "ArmorPenetration",
-          "Lane",
-          "Jungle",
-          "Bilgewater",
-          "MagicResist",
-          "AbilityHaste"
-        ],
-        "cost": 0,
-        "description": "GeneratedTip_Item_550006_ExternalDescription"
-      },
-      "after": {},
-      "detected_at": "2026-10-10T18:32:58.602904Z",
-      "source_patch_label": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "landed": false,
-      "is_hotfix": false,
-      "known": false
-    },
-    {
-      "entity_type": "item",
-      "canonical_id": "550007",
-      "slug": "party-favor",
-      "names": {
-        "en": "Party Favor"
-      },
-      "branch": "pbe",
-      "lane": "preview",
-      "change_kind": "removed",
-      "fields_changed": [],
-      "before": {
-        "active_effects": true,
-        "categories": [
-          "Health",
-          "SpellBlock",
-          "HealthRegen",
-          "Armor",
-          "Damage",
-          "CriticalStrike",
-          "AttackSpeed",
-          "LifeSteal",
-          "SpellDamage",
-          "Mana",
-          "ManaRegen",
-          "Consumable",
-          "Aura",
-          "Vision",
-          "Trinket",
-          "Stealth",
-          "Active",
-          "GoldPer",
-          "CooldownReduction",
-          "Slow",
-          "SpellVamp",
-          "OnHit",
-          "Boots",
-          "NonbootsMovement",
-          "Tenacity",
-          "MagicPenetration",
-          "ArmorPenetration",
-          "Lane",
-          "Jungle",
-          "Bilgewater",
-          "MagicResist",
-          "AbilityHaste"
-        ],
-        "cost": 10,
-        "description": "GeneratedTip_Item_550007_ExternalDescription"
-      },
-      "after": {},
-      "detected_at": "2026-10-10T18:32:58.602904Z",
-      "source_patch_label": "pbe-cycle-16.21.8268295+branch.main.content.beta",
-      "landed": false,
-      "is_hotfix": false,
-      "known": true,
-      "href": "/items/550007"
-    },
-    {
-      "entity_type": "item",
-      "canonical_id": "220013",
-      "slug": "poro-snax",
-      "names": {
-        "en": "Poro-Snax"
-      },
-      "branch": "pbe",
-      "lane": "preview",
-      "change_kind": "text",
+      "change_kind": "numeric",
       "fields_changed": [
-        "description"
+        "abilities.Q.cooldown_coefficients"
       ],
       "before": {
-        "description": "<mainText><stats></stats><br><br> <active>Active - Consume:</active> Serves a scrumptious scoop to a nearby Poro, causing it to grow in size.<br><br><flavorText>This savory blend of Avarosan hen and Freljordian herbs—now finished with a touch of refined Demacian sugarcraft—contains the essential nutrients necessary to keep your Poro positively radiant.<br><br>All proceeds will be donated towards the Cloudfield Youth Choir. Help a Demacian child afford an etwahl, today!</flavorText></mainText>"
+        "abilities.Q.cooldown_coefficients": [
+          10.0,
+          9.0,
+          8.0,
+          7.0,
+          6.0,
+          5.0
+        ]
       },
       "after": {
-        "description": "<mainText><stats></stats><br><br> <active>Active - Consume:</active> Serves a scrumptious scoop to a nearby Poro, causing it to grow in size.<br><br><flavorText>This dazzling confection, coated in sugar crystals, contains all the essential ingredients to keep a Poro sparkling from every angle. Best served under a spotlight. Side effects may include spontaneous dancing, irresistible stage presence, and a fever for the dance floor!</flavorText></mainText>"
+        "abilities.Q.cooldown_coefficients": [
+          8.0,
+          7.5,
+          7.0,
+          6.5,
+          6.0,
+          6.0
+        ]
       },
-      "detected_at": "2026-10-10T18:32:58.602904Z",
-      "source_patch_label": "pbe-cycle-16.21.8268295+branch.main.content.beta",
+      "detected_at": "2026-10-28T11:56:26.438990Z",
+      "source_patch_label": "pbe-cycle-16.22.8326211+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
-      "known": false
+      "known": true,
+      "href": "/champions/zaahen"
     }
   ]
 }

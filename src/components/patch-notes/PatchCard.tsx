@@ -15,27 +15,24 @@ import {
   patchNoteAnchor,
   patchNoteSectionAnchor,
 } from "@/lib/patch-notes/seo";
+import { patchLocaleChain } from "@/i18n/locales";
 import { patchDetailRoute } from "@/lib/patch-notes/routes";
+import { fileChangeKey } from "@/lib/patch-notes/file-change";
+import { pickMetricText } from "@/lib/patch-notes/locale-text";
 import { formatPbeValue } from "@/lib/patch-notes/pbe";
 import type {
   PatchChange,
   PatchEntityRef,
+  PatchLocale,
   PatchNote,
   PatchSection,
 } from "@/lib/types";
 import { ChangeBadge } from "./ChangeBadge";
+import { EnglishOnly } from "./EnglishOnly";
 import { MetricValueDiff, metricLabelText } from "./MetricDiff";
 import { PatchEntityIcon } from "./PatchEntityIcon";
 
-type DataLocale = "en" | "zh-tw" | "zh-cn" | "ja-jp" | "ko-kr";
-
-const LOCALE_CHAIN: Record<string, DataLocale[]> = {
-  en: ["en"],
-  "zh-CN": ["zh-cn", "en"],
-  "zh-TW": ["zh-tw", "zh-cn", "en"],
-  ja: ["ja-jp", "en"],
-  ko: ["ko-kr", "en"],
-};
+type DataLocale = PatchLocale;
 
 function pickLocaleText(
   field: PatchChange["text"] | PatchChange["subject"],
@@ -69,7 +66,7 @@ export async function PatchCard({
   explainEmpty?: boolean;
 }) {
   const t = await getTranslations("patchNotes");
-  const chain: DataLocale[] = LOCALE_CHAIN[locale] ?? ["en"];
+  const chain = patchLocaleChain(locale) as DataLocale[];
   const sections = patch.sections.filter((section) => section.changes.length > 0);
 
   return (
@@ -202,7 +199,8 @@ async function ChangeRow({
   const name = primary
     ? patchEntityName(info, primary.names, primary.name, locale)
     : subject;
-  const text = formatPbeValue(pickLocaleText(change.text, chain));
+  const fileKey = fileChangeKey(change);
+  const text = fileKey ? t(fileKey) : formatPbeValue(pickLocaleText(change.text, chain));
   const rarity = info?.rarity ?? primary?.rarity;
 
   return (
@@ -237,16 +235,26 @@ async function ChangeRow({
 
         {metrics.length ? (
           <dl className="mt-2.5 grid gap-x-5 gap-y-2 sm:grid-cols-[minmax(120px,190px)_minmax(0,1fr)]">
-            {metrics.map((metric) => (
-              <div key={`${metric.label}-${metric.before}-${metric.after}`} className="contents">
-                <dt className="bc-label pt-[3px] leading-[1.35] normal-case tracking-[.06em]">
-                  {metricLabelText(metric.label, t)}
-                </dt>
-                <dd className="min-w-0 break-words">
-                  <MetricValueDiff before={metric.before} after={metric.after} />
-                </dd>
-              </div>
-            ))}
+            {metrics.map((metric) => {
+              const shown = pickMetricText(metric, chain);
+              const diff = <MetricValueDiff before={shown.before} after={shown.after} />;
+              return (
+                <div key={`${metric.label}-${metric.before}-${metric.after}`} className="contents">
+                  <dt className="bc-label pt-[3px] leading-[1.35] normal-case tracking-[.06em]">
+                    {metricLabelText(metric.label, t)}
+                  </dt>
+                  <dd className="min-w-0 break-words">
+                    {shown.language === "english-only" ? (
+                      <EnglishOnly label={t("textEnglishOnly")} locale={locale}>
+                        {diff}
+                      </EnglishOnly>
+                    ) : (
+                      diff
+                    )}
+                  </dd>
+                </div>
+              );
+            })}
           </dl>
         ) : text ? (
           <p className="mt-2 text-[14px] leading-[1.55] text-[var(--color-text-secondary)]">{text}</p>
@@ -287,17 +295,28 @@ function EntityChip({
   typeLabel: (type: string) => string;
 }) {
   const info = lookupPatchEntity(entities, refLookup(entity));
-  const label = `${typeLabel(entity.type)}: ${patchEntityName(info, entity.names, entity.name, locale)}`;
+  const name = patchEntityName(info, entity.names, entity.name, locale);
+  const label = `${typeLabel(entity.type)}: ${name}`;
+  const rarity = info?.rarity ?? entity.rarity;
+  // An entity tag: its art (augments in their chrome rarity ring) before the name.
   const className =
-    "inline-flex min-h-8 items-center border border-[var(--color-border-hover)] px-2 text-[12.5px] text-[var(--color-text-secondary)]";
+    "inline-flex min-h-8 items-center gap-1.5 border border-[var(--color-border-hover)] py-1 pl-1 pr-2 text-[12.5px] text-[var(--color-text-secondary)]";
+  const content = (
+    <>
+      <span aria-hidden="true">
+        <PatchEntityIcon type={entity.type} info={info ?? (rarity ? { name, rarity } : null)} name={name || "?"} size={20} />
+      </span>
+      {label}
+    </>
+  );
 
   if (entity.href && entity.known) {
     return (
       <Link href={entity.href} className={`${className} hover:border-[var(--color-neon-primary)] hover:text-[var(--color-text-primary)]`}>
-        {label}
+        {content}
       </Link>
     );
   }
 
-  return <span className={className}>{label}</span>;
+  return <span className={className}>{content}</span>;
 }

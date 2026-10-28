@@ -5,12 +5,17 @@
  * is loaded it works with no network. No ads and no upgrade prompts render
  * here, for anyone: a mis-tap during a death timer costs a real decision.
  */
-import { useEffect, useMemo, useReducer, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useReducer, useState, useSyncExternalStore } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { AugmentIcon } from "@/components/augments/AugmentIcon";
+import { EntityFrame, frameGrade } from "@/components/entities/EntityFrame";
 import { LetterChip } from "@/components/grades/LetterChip";
 import type { Rarity } from "@/lib/score/engine";
+import type { LocalizedHeadliner } from "@/lib/headliners";
 import type { PickCard, PickPayload } from "@/lib/score/pick-payload";
+import type { BuildItemInfo, ChampionBuilds } from "@/lib/champions/champion-builds";
+import { PickItemBuild } from "./PickItemBuild";
 import { rememberChampion } from "@/lib/recent-champions";
 import { memberPickEnabled } from "@/lib/plans/flags";
 import { usePlan } from "@/lib/plans/usePlan";
@@ -20,20 +25,22 @@ import { heldIds, isLive, logScreen, newGame, nextLevel, PANDORAS_BOX, seenIds, 
 import { saveGame, setThisGame, useThisGame } from "@/lib/member/local-store";
 
 const RARITIES: Rarity[] = ["prismatic", "gold", "silver"];
-const RARITY_RING: Record<Rarity, string> = {
-  prismatic: "border-[var(--color-rarity-prismatic)]",
-  gold: "border-[var(--color-rarity-gold)]",
-  silver: "border-[var(--color-rarity-silver)]",
-};
 export const LAST_CHAMPION_KEY = "wasfun:pick:champion";
 
 type Card = PickCard & { rarity: Rarity };
 
 function Icon({ src, rarity, size = 40 }: { src: string | null; rarity?: Rarity; size?: number }) {
-  const ring = rarity ? `border-2 ${RARITY_RING[rarity]}` : "border border-[var(--color-border-default)]";
+  // Augments wear the same chrome rarity ring as everywhere else; the name sits next to the icon.
+  if (rarity) {
+    return (
+      <span aria-hidden="true" className="shrink-0">
+        <AugmentIcon src={src} name="" rarity={rarity} label="" size={size} />
+      </span>
+    );
+  }
   return (
     <span
-      className={`inline-flex shrink-0 items-center justify-center overflow-hidden rounded-lg bg-[var(--color-bg-elevated)] ${ring}`}
+      className="inline-flex shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[var(--color-border-default)] bg-[var(--color-bg-elevated)]"
       style={{ width: size, height: size }}
       aria-hidden="true"
     >
@@ -47,14 +54,29 @@ function Icon({ src, rarity, size = 40 }: { src: string | null; rarity?: Rarity;
   );
 }
 
-export function PickScreen({ payload }: { payload: PickPayload }) {
+export type PickBuilds = { builds: ChampionBuilds; items: Record<string, BuildItemInfo>; source: string; minGames: number };
+
+export function PickScreen({
+  payload,
+  championTier = null,
+  headliners = null,
+  builds = null,
+}: {
+  payload: PickPayload;
+  championTier?: string | null;
+  headliners?: LocalizedHeadliner[] | null;
+  /** The champion's ARAMKit item builds, when the provider publishes them. */
+  builds?: PickBuilds | null;
+}) {
   // Member extras stay off unless their flag is on; the plan is only asked for then.
   const memberExtras = memberPickEnabled();
   const plan = usePlan(memberExtras);
   const member = memberExtras && (plan === "member" || plan === "vip");
   const showOdds = member;
   const t = useTranslations("pick");
+  const tb = useTranslations("bc");
   const champion = payload.champion.name;
+  const championGrade = frameGrade(championTier);
   const cards = useMemo(() => {
     const map = new Map<string, Card>();
     for (const r of RARITIES) for (const c of payload.rarities[r]) map.set(c.id, { ...c, rarity: r });
@@ -67,14 +89,23 @@ export function PickScreen({ payload }: { payload: PickPayload }) {
   // when the next one starts, and never applied to this screen.
   const stored = useThisGame();
   const now = useSyncExternalStore(noSubscribe, minuteNow, () => 0);
-  const game = member && isLive(stored, payload.champion.slug, payload.meta.patch, now) ? stored : null;
+  const live = isLive(stored, payload.champion.slug, payload.meta.patch, now) ? stored : null;
+  const game = member ? live : null;
+  // Anyone can say which card they took, for the items that fit their augments;
+  // the log then also shapes the grades, the odds and "This game", for members only.
+  const fitsShown = !!builds && Object.keys(builds.builds.fits).length > 0;
+  const canTake = member || fitsShown;
+  // a just-finished game's augments still pick the items until the next game starts
+  const finished = stored && stored.champion === payload.champion.slug && stored.patch === payload.meta.patch && nextLevel(stored) === null ? stored : null;
+  const lastGame = live ?? finished;
+  const held = lastGame ? heldIds(lastGame) : [];
   // a just-finished game stays on show until the next one starts
-  const shown = game ?? (member && stored && stored.champion === payload.champion.slug && stored.patch === payload.meta.patch && nextLevel(stored) === null ? stored : null);
+  const shown = member ? lastGame : null;
   const reading = readScreen(state, cards, payload.meta.tau, game ? { seen: seenIds(game), held: heldIds(game) } : null);
   const takeCard = (id: string) => {
-    const current = game ?? newGame(payload.champion.slug, payload.meta.patch);
-    // a finished game, or another champion's, is saved before a new one starts
-    if (stored && stored !== game) saveGame(stored, stored.patch ?? payload.meta.patch);
+    const current = live ?? newGame(payload.champion.slug, payload.meta.patch);
+    // a finished game, or another champion's, is saved before a new one starts (members keep saved games)
+    if (member && stored && stored !== live) saveGame(stored, stored.patch ?? payload.meta.patch);
     const logged = logScreen(current, {
       rarity: cards.get(id)!.rarity,
       onScreen: state.slots.map((s) => s.id),
@@ -167,7 +198,7 @@ export function PickScreen({ payload }: { payload: PickPayload }) {
                   ) : (
                     <p className="mt-1 text-xs text-[var(--color-text-secondary)]">{t("pandoraDepends")}</p>
                   ))}
-                {member && state.slots.length === SCREEN_SIZE && (
+                {canTake && state.slots.length === SCREEN_SIZE && (
                   <button
                     type="button"
                     onClick={() => takeCard(c.id)}
@@ -243,11 +274,13 @@ export function PickScreen({ payload }: { payload: PickPayload }) {
         <p className="text-sm text-[var(--color-text-secondary)]">{t("thisGameEmpty")}</p>
       ) : (
         <ol className="space-y-2">
-          {shown.screens.map((screen) => {
+          {shown.screens.map((screen, i) => {
             const c = cards.get(screen.taken);
             return (
-              <li key={screen.level} className="flex items-center gap-3">
-                <span className="w-10 shrink-0 text-xs text-[var(--color-text-muted)]">{t("level", { level: screen.level })}</span>
+              <li key={i} className="flex items-center gap-3">
+                <span className="w-10 shrink-0 text-xs text-[var(--color-text-muted)]">
+                  {screen.level === null ? t("extraScreen") : t("level", { level: screen.level })}
+                </span>
                 <Icon src={c?.icon ?? null} rarity={screen.rarity} size={28} />
                 <div className="min-w-0 flex-1">
                   <div className="text-sm font-semibold">{c?.name ?? screen.taken}</div>
@@ -329,65 +362,32 @@ export function PickScreen({ payload }: { payload: PickPayload }) {
     </section>
   );
 
-  const bestBoots = payload.boots[0];
-  const items = (
-    <section aria-labelledby="pick-items" className="rounded-[var(--radius-card)] border border-[var(--color-border-default)] bg-[var(--color-bg-card)] p-4">
-      <h2 id="pick-items" className="mb-2 text-xs font-bold uppercase tracking-wider text-[var(--color-text-secondary)]">{t("items")}</h2>
-      {bestBoots && (
-        <div className="mb-3 flex items-center gap-3">
-          <Icon src={bestBoots.icons[0]} size={32} />
-          <div className="min-w-0 flex-1">
-            <div className="font-semibold">{bestBoots.names[0]}</div>
-            <div className="text-xs text-[var(--color-text-secondary)]">
-              {t("bootsLine", { win: bestBoots.winRate.toFixed(1), pick: bestBoots.pickRate.toFixed(1) })}
-            </div>
-          </div>
-          <LetterChip letter={bestBoots.letter} thin={bestBoots.outlined} label={t("gradeLabelOwn", { letter: bestBoots.letter })} />
-        </div>
-      )}
-      <h3 className="mb-1 text-xs font-bold uppercase tracking-wider text-[var(--color-text-secondary)]">{t("buildOrderHeading")}</h3>
-      {payload.builds.length === 0 ? (
-        <p className="text-sm text-[var(--color-text-secondary)]">{t("noBuilds")}</p>
-      ) : (
-        <ol className="divide-y divide-[var(--color-border-default)]">
-          {payload.builds.slice(0, 3).map((b) => (
-            <li key={b.id} className="flex gap-3 py-2">
-              <span className="w-5 text-lg font-bold">{b.rank}</span>
-              <div className="min-w-0 flex-1">
-                <div className="flex items-center gap-1" aria-hidden="true">
-                  {b.icons.map((src, i) => (
-                    <span key={i} className="flex items-center gap-1">
-                      {i > 0 && <span className="text-[var(--color-text-muted)]">›</span>}
-                      <Icon src={src} size={24} />
-                    </span>
-                  ))}
-                </div>
-                <div className="mt-1 text-sm">{b.names.join(" › ")}</div>
-                {b.mostBuilt && <span className="mt-1 inline-block rounded border border-[var(--color-border-hover)] px-1 text-[11px]">{t("mostBuilt")}</span>}
-              </div>
-              <div className="shrink-0 text-right text-sm">
-                <div className="font-bold">{t("winShort", { win: b.winRate.toFixed(1) })}</div>
-                <div className="text-xs text-[var(--color-text-secondary)]">{t("pickShort", { pick: b.pickRate.toFixed(1) })}</div>
-              </div>
-            </li>
-          ))}
-        </ol>
-      )}
-      {payload.builds.slice(1, 3).map((b) =>
-        b.closeCallWithAbove ? (
-          <p key={b.id} className="mt-2 rounded-lg border border-[var(--color-border-hover)] p-2 text-sm font-semibold">
-            {t("buildCloseCall", { a: b.rank - 1, b: b.rank })}
-          </p>
-        ) : null,
-      )}
-      <p className="mt-2 text-[11px] leading-snug text-[var(--color-text-muted)]">{t("buildCaveat", { champion })}</p>
-    </section>
+  const items = builds && (
+    <PickItemBuild
+      slug={payload.champion.slug}
+      builds={builds.builds}
+      items={builds.items}
+      source={builds.source}
+      minGames={builds.minGames}
+      held={held.flatMap((id) => {
+        const c = cards.get(id);
+        return c ? [{ id, name: c.name, icon: c.icon, rarity: c.rarity }] : [];
+      })}
+      // members clear their log under "This game"
+      onClearHeld={member ? null : () => setThisGame(null)}
+    />
   );
 
   return (
     <div className="mx-auto max-w-6xl px-4 pb-8 pt-4" data-pick-screen>
       <header className="mb-4 flex items-center gap-3">
-        <Icon src={payload.champion.icon} size={48} />
+        <EntityFrame
+          src={payload.champion.icon}
+          name={champion}
+          grade={championGrade}
+          label={championGrade ? tb("tierGrade", { grade: championGrade }) : undefined}
+          size={48}
+        />
         <div>
           <h1 className="text-2xl font-bold">{champion}</h1>
           <Link href="/pick?change=1" className="inline-flex min-h-11 items-center text-sm text-[var(--color-text-secondary)] underline">
@@ -400,6 +400,7 @@ export function PickScreen({ payload }: { payload: PickPayload }) {
         <div className="order-1 min-w-0 space-y-4 lg:order-2">
           {takePanel}
           {thisGame}
+          {headliners && headliners.length > 0 && <HeadlinerNote bands={headliners} />}
           <div className="hidden lg:block">{items}</div>
         </div>
         <div className="order-3 min-w-0 lg:hidden">{items}</div>
@@ -407,6 +408,46 @@ export function PickScreen({ payload }: { payload: PickPayload }) {
       <FreshnessLine patch={payload.meta.patch} dataDate={payload.meta.dataDate} provider={payload.meta.provider} />
       <p className="mt-1 text-xs text-[var(--color-text-muted)]">{t("noAds")}</p>
     </div>
+  );
+}
+
+/** The band headlining this game, as Riot states its rule. It changes no grade on this screen. */
+function HeadlinerNote({ bands }: { bands: LocalizedHeadliner[] }) {
+  const t = useTranslations("pick");
+  const [chosen, setChosen] = useState<string | null>(null);
+  const band = bands.find((b) => b.id === chosen) ?? null;
+  return (
+    <section aria-labelledby="pick-headliner" className="rounded-[var(--radius-card)] border border-[var(--color-border-default)] bg-[var(--color-bg-card)] p-4">
+      <h2 id="pick-headliner" className="mb-2 text-xs font-bold uppercase tracking-wider text-[var(--color-text-secondary)]">
+        {t("headliner")}
+      </h2>
+      <p className="mb-2 text-sm text-[var(--color-text-secondary)]">{t("headlinerPrompt")}</p>
+      <div className="flex flex-wrap gap-2">
+        {bands.map((b) => (
+          <button
+            key={b.id}
+            type="button"
+            onClick={() => setChosen(chosen === b.id ? null : b.id)}
+            aria-pressed={chosen === b.id}
+            className={`min-h-11 rounded-lg border px-3 text-sm font-semibold ${chosen === b.id ? "border-[var(--color-text-primary)]" : "border-[var(--color-border-hover)] text-[var(--color-text-secondary)]"}`}
+          >
+            {b.title}
+          </button>
+        ))}
+      </div>
+      {band && (
+        <div className="mt-3" aria-live="polite">
+          <p className="text-sm font-semibold">{band.rule}</p>
+          {band.details && band.details !== band.rule && <p className="mt-1 text-sm text-[var(--color-text-secondary)]">{band.details}</p>}
+        </div>
+      )}
+      <p className="mt-3 text-[11px] leading-snug text-[var(--color-text-muted)]">
+        {t("headlinerNoEffect")}{" "}
+        <Link href="/headliners" className="underline">
+          {t("headlinerAll")}
+        </Link>
+      </p>
+    </section>
   );
 }
 

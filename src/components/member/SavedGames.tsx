@@ -37,8 +37,12 @@ function Inner({ names }: { names: Record<string, string> }) {
                 {g.savedAt ? t("savedGame", { champion: names[g.champion] ?? g.champion, patch: g.patch ?? "" }) : t("currentGame", { champion: names[g.champion] ?? g.champion })}
               </div>
               <ul className="mt-1 text-sm text-[var(--color-text-secondary)]">
-                {g.screens.map((s) => (
-                  <li key={s.level}>{t("savedPick", { level: s.level, augment: names[s.taken] ?? s.taken })}</li>
+                {g.screens.map((s, i) => (
+                  <li key={i}>
+                    {s.level === null
+                      ? t("savedExtraPick", { augment: names[s.taken] ?? s.taken })
+                      : t("savedPick", { level: s.level, augment: names[s.taken] ?? s.taken })}
+                  </li>
                 ))}
               </ul>
             </li>

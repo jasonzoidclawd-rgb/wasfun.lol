@@ -2,6 +2,8 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslations, useLocale } from "next-intl";
+import { AugmentIcon } from "@/components/augments/AugmentIcon";
+import { EntityFrame, frameGrade } from "@/components/entities/EntityFrame";
 import { useRouter } from "@/i18n/navigation";
 import { localizedName, type LocalizedNameRecord } from "@/lib/i18n/localized-name";
 import {
@@ -11,10 +13,12 @@ import {
 import type { PatchNotesData } from "@/lib/types";
 import { tierBadgeClass } from "@/components/dashboard/tier-style";
 import { isConfirmedLive } from "@/lib/augments/availability";
+import { searchMatches, type AliasFile } from "@/lib/aliases/entity-aliases";
+import { fetchAliases } from "@/lib/aliases/use-aliases";
 
 type Champ = LocalizedNameRecord & { slug: string; icon?: string; tier?: string; win_rate?: number | null; rank?: number };
-type Aug = LocalizedNameRecord & { slug: string; icon?: string };
-type Corpus = { champs: Champ[]; augs: Aug[]; notes: PatchNoteSearchItem[] };
+type Aug = LocalizedNameRecord & { slug: string; icon?: string; rarity?: string };
+type Corpus = { champs: Champ[]; augs: Aug[]; notes: PatchNoteSearchItem[]; aliases: AliasFile };
 
 /**
  * Header search (Broadcast): an inline field with a results dropdown of
@@ -26,6 +30,7 @@ export function CmdKSearch() {
   const t = useTranslations("dashboard");
   const tNav = useTranslations("nav");
   const tPatch = useTranslations("patchNotes");
+  const tb = useTranslations("bc");
   const locale = useLocale();
   const router = useRouter();
   const [query, setQuery] = useState("");
@@ -48,13 +53,16 @@ export function CmdKSearch() {
       fetch("/data/patch-notes.json")
         .then((r) => (r.ok ? r.json() : null))
         .catch(() => null),
-    ]).then(([champData, augData, patchData]) => {
+      fetchAliases(locale),
+    ]).then(([champData, augData, patchData, aliases]) => {
       setCorpus({
         champs: champData.champions as Champ[],
         augs: (augData.augments as (Aug & { availability?: { status?: string } })[]).filter(isConfirmedLive),
         notes: buildPatchNoteSearchItems(patchData as PatchNotesData | null, locale, {
           patchLabel: (patch) => tPatch("patchLabel", { patch }),
+          sectionLabel: (id) => (tPatch.has(`sections.${id}`) ? tPatch(`sections.${id}` as "sections.augments") : undefined),
         }),
+        aliases,
       });
     }).catch(() => setFailed(true));
   }, [open, corpus, failed, locale, tPatch]);
@@ -89,14 +97,15 @@ export function CmdKSearch() {
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q || !corpus) return null;
-    const hit = (r: LocalizedNameRecord) =>
-      `${localizedName(r, locale)} ${r.name}`.toLowerCase().includes(q);
+    // A champion or augment also answers to its other names in this language (TF, 亞索).
+    const hit = (kind: "champions" | "augments") => (r: LocalizedNameRecord & { slug: string }) =>
+      searchMatches(q, [localizedName(r, locale), r.name], corpus.aliases[kind][r.slug]);
     const starts = (r: LocalizedNameRecord) => (localizedName(r, locale).toLowerCase().startsWith(q) ? 0 : 1);
     const champs = corpus.champs
-      .filter(hit)
+      .filter(hit("champions"))
       .sort((a, b) => starts(a) - starts(b) || (a.rank ?? 999) - (b.rank ?? 999))
       .slice(0, 6);
-    const augs = corpus.augs.filter(hit).slice(0, 4);
+    const augs = corpus.augs.filter(hit("augments")).slice(0, 4);
     const notes = corpus.notes
       .filter((n) => (n.searchText ?? localizedName(n, locale)).toLowerCase().includes(q))
       .slice(0, 3);
@@ -150,7 +159,7 @@ export function CmdKSearch() {
         }}
         aria-label={t("searchTriggerLabel")}
         aria-expanded={mobileOpen}
-        className="ml-auto flex h-9 w-9 items-center justify-center border border-[var(--color-border-hover)] md:hidden"
+        className="order-1 flex h-9 w-9 shrink-0 items-center justify-center border border-[var(--color-border-hover)] md:hidden"
       >
         <svg aria-hidden="true" viewBox="0 0 20 20" className="h-4 w-4" fill="none">
           <path d="M8.5 14.5a6 6 0 1 1 4.24-1.76L17 17" stroke="currentColor" strokeWidth="2" strokeLinecap="square" />
@@ -207,8 +216,7 @@ export function CmdKSearch() {
                     onClick={() => go(`/champions/${c.slug}`)}
                     className={optionClass(i, "flex items-center gap-3")}
                   >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={c.icon} alt="" width={30} height={30} className="h-[30px] w-[30px] bg-[#1f1b2a]" loading="lazy" />
+                    <EntityFrame src={c.icon} name={localizedName(c, locale)} grade={frameGrade(c.tier)} size={30} decorative />
                     <span className="bc-name flex-1 text-[17px]">{localizedName(c, locale)}</span>
                     {c.win_rate != null && (
                       <span className="text-[13px] font-medium text-[var(--color-text-secondary)]">{c.win_rate.toFixed(1)}% WR</span>
@@ -231,8 +239,13 @@ export function CmdKSearch() {
                     onClick={() => go(`/augments/${a.slug}`)}
                     className={optionClass(results.champs.length + j, "flex items-center gap-3")}
                   >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={a.icon} alt="" width={28} height={28} className="h-7 w-7 rounded-md bg-black object-cover grayscale" loading="lazy" />
+                    <AugmentIcon
+                      src={a.icon}
+                      name={localizedName(a, locale)}
+                      rarity={a.rarity ?? "silver"}
+                      label={a.rarity === "prismatic" || a.rarity === "gold" || a.rarity === "silver" ? tb(`rarity.${a.rarity}`) : ""}
+                      size={28}
+                    />
                     <span className="flex-1 text-[15px] font-semibold text-[var(--color-text-primary)]">{localizedName(a, locale)}</span>
                   </div>
                 ))}

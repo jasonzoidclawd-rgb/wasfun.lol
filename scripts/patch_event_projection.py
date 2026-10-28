@@ -8,9 +8,14 @@ import html
 import re
 from typing import Any
 
+from locale_registry import LOCALES, LOCALIZED
+from release_manifest import patch_key
 from generate_pool_rules import (
+    _source_version_key,
     comparison_crosses_cycle_boundary,
+    comparison_crosses_patch_boundary,
     comparison_is_patch_adjacent,
+    comparison_is_within_one_client_patch,
 )
 
 
@@ -26,7 +31,29 @@ SECTION_BY_ENTITY = {
 # silent tightening of every published patch card.
 REQUIRED_STRUCTURAL_LANES = frozenset({"augment", "champion", "item"})
 _TAG_RE = re.compile(r"<[^>]+>")
-_TOKEN_RE = re.compile(r"@[^@]+@|%[^%]+%")
+# Value slots (`@CritGranted@`, with the unit `%` it carries) and inline icon
+# markers (`%i:scaleCrit%`); the twin of TOKEN_RE in src/lib/patch-notes/pbe.ts.
+# Matching any `%...%` pair let the "%" after a slot pair with the next icon marker
+# and swallow the words between them.
+_TOKEN_RE = re.compile(r"@[^@]+@%?|%i:[^%\s]+%")
+_NUMBER_RE = re.compile(r"\d+(?:\.\d+)?")
+# "forever" written out in a description: "for 25000 seconds" (see _SENTINEL_AT_LEAST).
+_INFINITE_TEXT_RE = re.compile(r"\b\d{5,}(?:\.\d+)?(?=\s+(?:seconds?|secs?|units?)\b)", re.IGNORECASE)
+# CDragon reports "forever" as a huge number (a 90 s buff that became 25000 s, a
+# range of 25000): a sentinel, not a balance change. Only fields that measure
+# time, distance or an effect value can carry one.
+_SENTINEL_FIELD_RE = re.compile(r"cooldown|duration|range|effect", re.IGNORECASE)
+_SENTINEL_AT_LEAST = 10_000
+# Fields whose value is a sentence. CommunityDragon's snapshots hold English only,
+# so a language reads one of these changes in its own words only when
+# `patch_text_locales.py` found the same change in that language's files.
+TEXT_FIELDS: dict[str, frozenset[str]] = {
+    "item": frozenset({"description"}),
+    "augment": frozenset({"tooltip"}),
+}
+# The "forever" sentinel (25000) with no English unit word beside it.
+# Not `\b`: Chinese and Japanese letters count as word characters, so "25000秒" has none.
+_LARGE_NUMBER_RE = re.compile(r"(?<![\d.])\d{5,}(?:\.\d+)?(?!\d)")
 PUBLIC_EVENT_FIELDS = (
     "entity_type",
     "canonical_id",
@@ -47,14 +74,88 @@ PUBLIC_EVENT_FIELDS = (
 )
 
 
-def _locale_names(names: dict[str, Any]) -> dict[str, str]:
+def english_key(name: Any) -> str:
+    return "name:" + re.sub(r"\s+", " ", str(name or "")).strip().casefold()
+
+
+def catalog_names(rows: Any, key_field: str) -> dict[str, dict[str, str]]:
+    """Catalog key -> {patch locale: localized name}, from each row's `name_<suffix>` fields.
+
+    An event stores the names its snapshot knew. An entity the catalog had not
+    listed yet when it was snapshotted (a removed augment, a new item) carries
+    English only, and every language then printed that one English name. Each
+    row is also indexed by its English name, because an event's slug is the
+    game's id ("poro-charge_-active") and the catalog's is the name's
+    ("poro-stampede"); the first row to claim a name keeps it.
+    """
+    lookup: dict[str, dict[str, str]] = {}
+    for row in rows or []:
+        if not isinstance(row, dict) or row.get(key_field) is None:
+            continue
+        names = {
+            language["patch"]: row[field].strip()
+            for language in LOCALIZED
+            if isinstance(row.get(field := f"name_{language['suffix']}"), str) and row[field].strip()
+        }
+        if not names:
+            continue
+        lookup[str(row[key_field])] = names
+        if row.get("name"):
+            lookup.setdefault(english_key(row["name"]), names)
+    return lookup
+
+
+def _catalog_entry(
+    catalog: dict[str, dict[str, dict[str, str]]] | None,
+    event: dict[str, Any],
+) -> dict[str, str] | None:
+    """The catalog's localized names for an event's entity: by id/slug, else by English name."""
+    by_key = (catalog or {}).get(str(event.get("entity_type")))
+    if not by_key:
+        return None
+    canonical_id = str(event.get("canonical_id") or "")
+    slug = str(event.get("slug") or "")
+    english = (event.get("names") or {}).get("en")
+    return (
+        by_key.get(canonical_id if event.get("entity_type") == "item" else slug)
+        or by_key.get(canonical_id)
+        or (by_key.get(english_key(english)) if english else None)
+    )
+
+
+def _locale_names(
+    names: dict[str, Any],
+    catalog: dict[str, str] | None = None,
+) -> dict[str, str]:
+    """Patch-locale name map; each language falls back to the catalog, then English.
+
+    Event name maps may be keyed by site code (zh-TW), patch locale (zh-tw) or
+    names-map key (ja). `catalog` is the entity's localized names from the live
+    catalog, used only for a language the event itself has no name in.
+    """
+    english = str(names.get("en") or "")
+    catalog = catalog or {}
     return {
-        "en": str(names.get("en") or ""),
-        "zh-tw": str(names.get("zh-TW") or names.get("zh-tw") or names.get("en") or ""),
-        "zh-cn": str(names.get("zh-CN") or names.get("zh-cn") or names.get("en") or ""),
-        "ja-jp": str(names.get("ja") or names.get("ja-jp") or names.get("en") or ""),
-        "ko-kr": str(names.get("ko") or names.get("ko-kr") or names.get("en") or ""),
+        row["patch"]: str(
+            names.get(row["code"])
+            or names.get(row["patch"])
+            or names.get(row["key"])
+            or catalog.get(row["patch"])
+            or english
+        )
+        for row in LOCALES
     }
+
+
+def _fill_names(names: dict[str, Any], catalog: dict[str, str]) -> dict[str, Any]:
+    """`names` plus the catalog's name for each language it has none in, written
+    under the site code the event's own keys use (zh-TW, ja, ...)."""
+    filled = dict(names)
+    for row in LOCALES:
+        if row["suffix"] and not (filled.get(row["code"]) or filled.get(row["patch"]) or filled.get(row["key"])):
+            if catalog.get(row["patch"]):
+                filled[row["code"]] = catalog[row["patch"]]
+    return filled
 
 
 def _display(value: Any) -> str:
@@ -66,8 +167,87 @@ def _display(value: Any) -> str:
                 html.unescape(value).replace("<br>", " ").replace("<br/>", " "),
             ),
         )
-        return re.sub(r"\s+", " ", text).strip()
+        return re.sub(r"\s+", " ", _INFINITE_TEXT_RE.sub("∞", text)).strip()
     return repr(value)
+
+
+def display_localized(value: Any) -> str:
+    """`_display` for text read from another language's files.
+
+    The English `_display` recognises "forever" by the English word beside it
+    ("for 25000 seconds"); no other language shares that word, so any number of
+    five digits or more reads as the sentinel here.
+    """
+    return _LARGE_NUMBER_RE.sub("∞", _display(value))
+
+
+def game_patch(version: Any) -> str | None:
+    """"16.21.8298620+branch.releases-16-21..." -> "16.21": the client patch, whose
+    numbering is Data Dragon's (Riot's notes call the same patch 26.21)."""
+    key = _source_version_key(version)
+    return f"{key[0]}.{key[1]}" if key else None
+
+
+LocaleTextKey = tuple[str, str, str, str, str]
+
+
+def locale_text_key(event: dict[str, Any], field: str) -> LocaleTextKey | None:
+    """What identifies one text change in `patch-text-locales.json`: the entity,
+    the field, and the two client patches it was diffed across. None for a change
+    inside one patch (a hotfix), which no per-patch file can show."""
+    comparison = event.get("comparison")
+    if field not in TEXT_FIELDS.get(str(event.get("entity_type")), frozenset()):
+        return None
+    if not comparison_crosses_patch_boundary(comparison):
+        return None
+    base = game_patch(comparison.get("base_version"))
+    target = game_patch(comparison.get("target_version"))
+    canonical_id = event.get("canonical_id")
+    if not base or not target or canonical_id is None:
+        return None
+    return (str(event["entity_type"]), str(canonical_id), field, base, target)
+
+
+def locale_text_index(document: Any) -> dict[LocaleTextKey, dict[str, dict[str, str]]]:
+    """`patch-text-locales.json` entries by `locale_text_key`; an unreadable file is empty."""
+    index: dict[LocaleTextKey, dict[str, dict[str, str]]] = {}
+    entries = document.get("entries") if isinstance(document, dict) else None
+    for entry in entries if isinstance(entries, list) else []:
+        if not isinstance(entry, dict) or not isinstance(entry.get("text"), dict):
+            continue
+        key = (
+            str(entry.get("entity_type")),
+            str(entry.get("canonical_id")),
+            str(entry.get("field")),
+            str(entry.get("base_patch")),
+            str(entry.get("target_patch")),
+        )
+        index[key] = entry["text"]
+    return index
+
+
+def _localized_metric_text(
+    event: dict[str, Any],
+    field: str,
+    index: dict[LocaleTextKey, dict[str, dict[str, str]]],
+) -> dict[str, dict[str, str]]:
+    """{patch locale: {before, after}} readable text for one text change.
+
+    A language is listed only when its two texts differ once printed: a pair that
+    reads the same is a change this language's files do not show.
+    """
+    key = locale_text_key(event, field)
+    if key is None:
+        return {}
+    texts: dict[str, dict[str, str]] = {}
+    for locale, pair in sorted(index.get(key, {}).items()):
+        if not isinstance(pair, dict):
+            continue
+        before = display_localized(pair.get("before"))
+        after = display_localized(pair.get("after"))
+        if before and after and before != after:
+            texts[locale] = {"before": before, "after": after}
+    return texts
 
 
 def _change_text(event: dict[str, Any]) -> str:
@@ -102,9 +282,26 @@ def _href(event: dict[str, Any], known: dict[str, set[str]]) -> tuple[bool, str 
     return (True, f"/{route}/{key}") if route else (False, None)
 
 
-def _event_to_change(event: dict[str, Any], known: dict[str, set[str]]) -> dict[str, Any]:
+def _is_hotfix(event: dict[str, Any]) -> bool:
+    """Hotfix by the client versions the event was diffed across.
+
+    Archived events carry a flag computed from the patch label, which marked the
+    patch's own changes as hotfixes whenever the previous snapshot had been
+    relabelled early. The comparison record decides; the stored flag is only the
+    answer for an event with no versions.
+    """
+    within = comparison_is_within_one_client_patch(event.get("comparison"))
+    return bool(event.get("is_hotfix")) if within is None else within
+
+
+def _event_to_change(
+    event: dict[str, Any],
+    known: dict[str, set[str]],
+    catalog: dict[str, dict[str, dict[str, str]]] | None = None,
+    locale_text: dict[LocaleTextKey, dict[str, dict[str, str]]] | None = None,
+) -> dict[str, Any]:
     entity_type = str(event.get("entity_type") or "unknown")
-    names = _locale_names(event.get("names", {}))
+    names = _locale_names(event.get("names", {}), _catalog_entry(catalog, event))
     is_known, href = _href(event, known)
     target = {
         "type": entity_type,
@@ -120,21 +317,189 @@ def _event_to_change(event: dict[str, Any], known: dict[str, set[str]]) -> dict[
         "text": {"en": _change_text(event)},
         "kind": _kind(event),
         "detectedAt": event.get("detected_at"),
-        "isHotfix": bool(event.get("is_hotfix")),
+        "isHotfix": _is_hotfix(event),
         "landedFromPbe": bool(event.get("landed_from_pbe")),
         "targets": [target],
         "relatedEntities": [],
         "metrics": [
-            {
-                "label": field,
-                "before": _display(event.get("before", {}).get(field)),
-                "after": _display(event.get("after", {}).get(field)),
-            }
+            _metric(event, field, locale_text or {})
             for field in event.get("fields_changed", [])
         ],
         "labels": list(event.get("fields_changed", [])),
         "impact": {"damageRelevant": False, "modelSignals": [], "engineRefs": []},
     }
+
+
+def _metric(
+    event: dict[str, Any],
+    field: str,
+    locale_text: dict[LocaleTextKey, dict[str, dict[str, str]]],
+) -> dict[str, Any]:
+    metric: dict[str, Any] = {
+        "label": field,
+        "before": _display(event.get("before", {}).get(field)),
+        "after": _display(event.get("after", {}).get(field)),
+    }
+    by_locale = _localized_metric_text(event, field, locale_text)
+    if by_locale:
+        metric["byLocale"] = by_locale
+    return metric
+
+
+def _numbers(value: Any) -> list[float]:
+    """Every number in a stored field value, however it is nested.
+
+    Strings count only when the whole string is a number, so a tooltip that
+    mentions "250 Gold" contributes nothing.
+    """
+    if isinstance(value, bool):
+        return []
+    if isinstance(value, (int, float)):
+        return [float(value)]
+    if isinstance(value, str):
+        try:
+            return [float(value)]
+        except ValueError:
+            return []
+    if isinstance(value, (list, tuple)):
+        return [number for item in value for number in _numbers(item)]
+    if isinstance(value, dict):
+        return [number for item in value.values() for number in _numbers(item)]
+    return []
+
+
+def _only_numbers_went_missing(before: Any, after: Any) -> bool:
+    """True when two texts match once their numbers are removed and one has fewer.
+
+    CDragon resolves a value slot in one snapshot and leaves it blank in the next
+    ("gain 15 Attack Damage" -> "gain  Attack Damage"). Riot changed nothing; the
+    file lost a number, and printing the pair would claim a rewrite.
+    """
+    if not (isinstance(before, str) and isinstance(after, str)):
+        return False
+    before_text, after_text = _display(before), _display(after)
+    if len(_NUMBER_RE.findall(before_text)) == len(_NUMBER_RE.findall(after_text)):
+        return False
+
+    def skeleton(text: str) -> str:
+        return re.sub(r"\s+", " ", _NUMBER_RE.sub("", text)).strip()
+
+    return skeleton(before_text) == skeleton(after_text)
+
+
+def _metric_is_publishable(field: str, before: Any, after: Any) -> bool:
+    """False for a metric that would print something Riot never shipped.
+
+    Three ways the snapshots lie, none of them a balance change:
+      identical text   — the change lived in a @token@ the display strips;
+      a value zeroed   — CDragon stopped exposing an ability's numbers, so
+                         "1.0 → 0.0" is a gap in the files. Ability data only: a
+                         cost that really becomes 0 is a change;
+      a huge sentinel  — "forever" stored as 25000;
+      a number gone    — a text that only lost the numbers its value slots held.
+    """
+    if _display(before) == _display(after):
+        return False
+    if _only_numbers_went_missing(before, after):
+        return False
+    before_numbers = _numbers(before)
+    after_numbers = _numbers(after)
+    if (
+        field.startswith("abilities.")
+        and any(before_numbers)
+        and after_numbers
+        and not any(after_numbers)
+    ):
+        return False
+    if _SENTINEL_FIELD_RE.search(field) and any(
+        abs(number) >= _SENTINEL_AT_LEAST for number in before_numbers + after_numbers
+    ):
+        return False
+    return True
+
+
+def _item_id(event: dict[str, Any]) -> int | None:
+    try:
+        return int(str(event.get("canonical_id")))
+    except ValueError:
+        return None
+
+
+def _is_aram_item_variant(item_id: int | None) -> bool:
+    return item_id is not None and 220_000 <= item_id < 230_000
+
+
+def _is_mayhem_item_id(item_id: int | None) -> bool:
+    """Mirror of `isMayhemItemId` in src/lib/items/catalog.ts: base items and
+    their ARAM variants. Every other range is another mode (32xxxx, 44xxxx Arena,
+    55xxxx test items, 77xxxx, ...)."""
+    return item_id is not None and (item_id < 100_000 or _is_aram_item_variant(item_id))
+
+
+def _publishable_events(
+    events: list[dict[str, Any]],
+    live_augments: frozenset[str] = frozenset(),
+    introduced_earlier: frozenset[str] = frozenset(),
+) -> list[dict[str, Any]]:
+    """The events a reader may be shown: truthful numbers, this mode's items.
+
+    The archive keeps every event; this narrows only the public list. A changed
+    row keeps its readable fields and goes when none is left. When an item's base
+    id and its ARAM variant both changed the same way, only the variant is shown,
+    as the item catalog does. A removed augment the catalog lists as live is a
+    gap in the game files, not a removal (`live_augments` holds those slugs).
+    Likewise an augment a release already added in an earlier patch is not new
+    in this one when its name key first resolves here (`introduced_earlier`
+    holds those CommunityDragon ids; 26.21's 35 were live a patch before the
+    live files could name them).
+    """
+    kept: list[dict[str, Any]] = []
+    for event in events:
+        if (
+            event.get("entity_type") == "augment"
+            and event.get("change_kind") == "removed"
+            and str(event.get("slug")) in live_augments
+        ):
+            continue
+        if (
+            event.get("entity_type") == "augment"
+            and event.get("change_kind") == "added"
+            and str(event.get("canonical_id")) in introduced_earlier
+        ):
+            continue
+        if event.get("entity_type") == "item" and event.get("canonical_id") is not None:
+            item_id = _item_id(event)
+            if item_id is not None and not _is_mayhem_item_id(item_id):
+                continue
+        if event.get("change_kind") in {"added", "removed"}:
+            kept.append(event)
+            continue
+        before = event.get("before", {})
+        after = event.get("after", {})
+        fields = [
+            field
+            for field in event.get("fields_changed", [])
+            if _metric_is_publishable(field, before.get(field), after.get(field))
+        ]
+        if fields:
+            kept.append({**event, "fields_changed": fields})
+
+    variants = {
+        (event.get("slug"), event.get("change_kind"), tuple(event.get("fields_changed", [])))
+        for event in kept
+        if event.get("entity_type") == "item" and _is_aram_item_variant(_item_id(event))
+    }
+    return [
+        event
+        for event in kept
+        if not (
+            event.get("entity_type") == "item"
+            and (item_id := _item_id(event)) is not None
+            and item_id < 100_000
+            and (event.get("slug"), event.get("change_kind"), tuple(event.get("fields_changed", [])))
+            in variants
+        )
+    ]
 
 
 def _empty_summary() -> dict[str, Any]:
@@ -222,7 +587,7 @@ def _metadata_patch(metadata: dict[str, Any]) -> dict[str, Any]:
     It starts unavailable with no summary: a card that never reaches the
     evidence check must not be able to publish a count by omission.
     """
-    return {
+    card = {
         "version": metadata.get("version", "unknown"),
         "title": metadata.get("articleTitle", ""),
         "released": str(metadata.get("publishedAt", ""))[:10],
@@ -233,6 +598,10 @@ def _metadata_patch(metadata: dict[str, Any]) -> dict[str, Any]:
         "structuredDiff": "unavailable",
         "sections": [],
     }
+    # What Riot's own article says about the mode, by name (never counted as changes).
+    if isinstance(metadata.get("modeNotes"), dict) and metadata["modeNotes"]:
+        card["modeNotes"] = copy.deepcopy(metadata["modeNotes"])
+    return card
 
 
 def _dated_events(
@@ -280,6 +649,10 @@ def _apply_structural_evidence(
     cycle: str,
     landed_preview_keys: set[tuple[Any, ...]],
     known: dict[str, set[str]],
+    live_augments: frozenset[str] = frozenset(),
+    catalog: dict[str, dict[str, dict[str, str]]] | None = None,
+    locale_text: dict[LocaleTextKey, dict[str, dict[str, str]]] | None = None,
+    augment_introductions: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     """Attach sections and a summary to a card, but only with the evidence.
 
@@ -294,11 +667,18 @@ def _apply_structural_evidence(
         card.pop("summary", None)
         return card
 
-    events = _dated_events(patch_events, cycle, landed_preview_keys)
+    events = _without_riot_listed_augments(
+        _publishable_events(
+            _dated_events(patch_events, cycle, landed_preview_keys),
+            live_augments,
+            _introduced_before(augment_introductions, cycle),
+        ),
+        card.get("modeNotes"),
+    )
     groups: dict[str, list[dict[str, Any]]] = {}
     for event in events:
         section = SECTION_BY_ENTITY.get(event.get("entity_type"), "general")
-        groups.setdefault(section, []).append(_event_to_change(event, known))
+        groups.setdefault(section, []).append(_event_to_change(event, known, catalog, locale_text))
     card["structuredDiff"] = "available"
     card["sections"] = [
         {"id": section, "title": section.replace("_", " ").title(), "changes": changes}
@@ -308,14 +688,82 @@ def _apply_structural_evidence(
     return card
 
 
+def _name_token(value: object) -> str:
+    return re.sub(r"[^0-9a-z]+", "", str(value or "").lower())
+
+
+def _without_riot_listed_augments(
+    events: list[dict[str, Any]],
+    mode_notes: object,
+) -> list[dict[str, Any]]:
+    """Drop the augment additions and removals Riot's own Mayhem list already names.
+
+    The page prints Riot's lists (`modeNotes.mayhem`) above the file changes, with
+    Riot as their source. Counting the same augments again from the game files
+    put "2 removed" under Riot's "13 removed" (26.21: the files kept 11 of them)
+    and listed High Roller twice. The file rows that remain are what Riot's
+    list does not say: changed augments, and any addition or removal it omits.
+    """
+    mayhem = (mode_notes or {}).get("mayhem") if isinstance(mode_notes, dict) else None
+    if not isinstance(mayhem, dict):
+        return events
+    listed = {
+        "added": {
+            _name_token(row.get("name") if isinstance(row, dict) else row)
+            for row in mayhem.get("newAugments") or []
+        },
+        "removed": {
+            _name_token(row.get("name") if isinstance(row, dict) else row)
+            for row in mayhem.get("removedAugments") or []
+        },
+    }
+    kept = []
+    for event in events:
+        kind = event.get("change_kind")
+        if event.get("entity_type") == "augment" and kind in listed:
+            names = event.get("names") if isinstance(event.get("names"), dict) else {}
+            name = names.get("en") or (event.get("before") or {}).get("name") or (event.get("after") or {}).get("name")
+            if _name_token(name) in listed[kind] - {""}:
+                continue
+        kept.append(event)
+    return kept
+
+
+def _introduced_before(introductions: dict[str, str] | None, cycle: str) -> frozenset[str]:
+    """Augment ids a release added in a patch older than `cycle`."""
+    target = patch_key(cycle)
+    if target is None:
+        return frozenset()
+    return frozenset(
+        augment_id
+        for augment_id, patch in (introductions or {}).items()
+        if (key := patch_key(patch)) is not None and key < target
+    )
+
+
 def build_patch_notes_projection(
     patch_events: dict[str, Any] | None,
     metadata: dict[str, Any] | None,
     *,
     known: dict[str, set[str]] | None = None,
     pbe_archive: dict[str, Any] | None = None,
+    live_augments: set[str] | None = None,
+    catalog: dict[str, dict[str, dict[str, str]]] | None = None,
+    locale_text: dict[str, Any] | None = None,
+    augment_introductions: dict[str, str] | None = None,
 ) -> dict[str, Any]:
-    """Build legacy-compatible cards solely from current CDragon live events."""
+    """Build legacy-compatible cards solely from current CDragon live events.
+
+    `live_augments` (slugs the catalog lists as live today) applies to the open
+    patch only: an older patch's removal is a fact about that patch even when the
+    augment has since returned. `catalog` ({entity type: {key: {patch locale:
+    name}}}, see `catalog_names`) names an entity in a language its event has no
+    name for; `locale_text` is the parsed `patch-text-locales.json`, the same
+    change's text in each language. `augment_introductions` ({CommunityDragon
+    id: patch}, the release manifest's additions) keeps an augment off a later
+    patch's "added" list.
+    """
+    text_index = locale_text_index(locale_text)
     patch_events = patch_events or {}
     metadata = metadata or {}
     known = known or {"champion": set(), "item": set(), "augment": set()}
@@ -344,6 +792,7 @@ def build_patch_notes_projection(
     })
     _apply_structural_evidence(
         current, patch_events, current_cycle, landed_preview_keys, known,
+        frozenset(live_augments or ()), catalog, text_index, augment_introductions,
     )
     # A patch does not become unmeasured by scrolling off the top. The archive
     # keeps every comparison and event under its own patch label, so a patch
@@ -356,6 +805,9 @@ def build_patch_notes_projection(
             str(entry.get("version") or ""),
             landed_preview_keys,
             known,
+            catalog=catalog,
+            locale_text=text_index,
+            augment_introductions=augment_introductions,
         )
         for entry in metadata.get("patches", [])
         if entry.get("version") != current_cycle
@@ -386,8 +838,20 @@ def build_patch_notes_projection(
 def build_preview_projection(
     archive: dict[str, Any] | None,
     known: dict[str, set[str]],
+    catalog: dict[str, dict[str, dict[str, str]]] | None = None,
+    shipped_augment_ids: set[str] | frozenset[str] = frozenset(),
 ) -> dict[str, Any]:
-    """Expose only active PBE entries, with links restricted to live entities."""
+    """Expose only active PBE entries, with links restricted to live entities.
+
+    An entity the live catalog already names in a language gets that name in the
+    preview too; an unreleased one keeps the names its snapshot carries.
+
+    The PBE diff runs against the live CommunityDragon files, which can lag the
+    game: 26.21's 35 augments are live, but the live files still had no readable
+    name for them, so the 26.22 PBE listed all 35 as "added". An augment the
+    game has already shipped (`shipped_augment_ids`, CommunityDragon ids of the
+    catalog's live, disabled and removed rows) is not an upcoming addition.
+    """
     if not archive:
         return {"schema_version": 1, "branch": "pbe", "lane": "preview", "status": "unavailable", "events": []}
     events = []
@@ -396,7 +860,16 @@ def build_preview_projection(
             continue
         if event.get("source_patch_label") != archive.get("source_patch_label"):
             continue
+        if (
+            event.get("entity_type") == "augment"
+            and event.get("change_kind") == "added"
+            and str(event.get("canonical_id")) in shipped_augment_ids
+        ):
+            continue
         projection = {field: copy.deepcopy(event[field]) for field in PUBLIC_EVENT_FIELDS if field in event}
+        in_catalog = _catalog_entry(catalog, event)
+        if in_catalog and isinstance(projection.get("names"), dict):
+            projection["names"] = _fill_names(projection["names"], in_catalog)
         is_known, href = _href(event, known)
         projection["known"] = is_known
         if href:

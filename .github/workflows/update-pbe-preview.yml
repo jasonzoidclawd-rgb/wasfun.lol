@@ -13,12 +13,16 @@ concurrency:
 
 jobs:
   update-pbe-preview:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, macOS, wasfun-ci]
     permissions:
       contents: write
 
     steps:
+      # The branch head, not the commit that queued this run: the other data
+      # publisher or a merge may have moved it while this run waited.
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
 
       - uses: actions/setup-python@v5
         with:
@@ -101,7 +105,7 @@ jobs:
 
       - name: Install Python test dependencies
         if: steps.stage.outputs.publish == 'true'
-        run: python3 -m pip install pytest numpy
+        run: python3 -m pip install pytest numpy opencc-python-reimplemented
 
       - name: Run script unit tests
         if: steps.stage.outputs.publish == 'true'
@@ -116,5 +120,4 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git commit -m "data: update PBE preview $(date -u +%Y-%m-%dT%H:%MZ)"
-          git push
+          bash scripts/push_data_commit.sh "data: update PBE preview $(date -u +%Y-%m-%dT%H:%MZ)"

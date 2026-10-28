@@ -2,105 +2,25 @@
   "identity_key": "CDragon augmentNameId",
   "counts": {
     "identity": 0,
-    "existence": 37,
+    "existence": 11,
     "rarity": 0,
-    "availability": 48
+    "availability": 58
   },
   "identity": [],
   "existence": [
     {
       "kind": "source_only",
       "source": "internal_augments",
-      "sourceKey": "warlock-juicebox",
-      "name": "Warlock Juicebox",
-      "rarity": "gold",
+      "sourceKey": "high-roller",
+      "name": "High Roller",
+      "rarity": "prismatic",
       "status": "unmatched"
     },
     {
       "kind": "source_only",
       "source": "internal_augments",
-      "sourceKey": "pursuit-of-haste",
-      "name": "Pursuit of Haste",
-      "rarity": "gold",
-      "status": "unmatched"
-    },
-    {
-      "kind": "source_only",
-      "source": "internal_augments",
-      "sourceKey": "forged-by-the-master",
-      "name": "Forged By The Master",
-      "rarity": "silver",
-      "status": "unmatched"
-    },
-    {
-      "kind": "source_only",
-      "source": "internal_augments",
-      "sourceKey": "siphon",
-      "name": "Siphon",
-      "rarity": "silver",
-      "status": "unmatched"
-    },
-    {
-      "kind": "source_only",
-      "source": "internal_augments",
-      "sourceKey": "terraind",
-      "name": "Terrain'd",
-      "rarity": "gold",
-      "status": "unmatched"
-    },
-    {
-      "kind": "source_only",
-      "source": "internal_augments",
-      "sourceKey": "from-downtown",
-      "name": "From Downtown",
-      "rarity": "gold",
-      "status": "unmatched"
-    },
-    {
-      "kind": "source_only",
-      "source": "internal_augments",
-      "sourceKey": "dont-change-the-channel",
-      "name": "Don't Change the Channel",
-      "rarity": "silver",
-      "status": "unmatched"
-    },
-    {
-      "kind": "source_only",
-      "source": "internal_augments",
-      "sourceKey": "its-go-time",
-      "name": "It's Go Time",
-      "rarity": "silver",
-      "status": "unmatched"
-    },
-    {
-      "kind": "source_only",
-      "source": "internal_augments",
-      "sourceKey": "trusty-weapon",
-      "name": "Trusty Weapon",
-      "rarity": "silver",
-      "status": "unmatched"
-    },
-    {
-      "kind": "source_only",
-      "source": "internal_augments",
-      "sourceKey": "adaptive-ward",
-      "name": "Adaptive Ward",
-      "rarity": "silver",
-      "status": "unmatched"
-    },
-    {
-      "kind": "source_only",
-      "source": "internal_augments",
-      "sourceKey": "porcupine",
-      "name": "Porcupine",
-      "rarity": "gold",
-      "status": "unmatched"
-    },
-    {
-      "kind": "source_only",
-      "source": "internal_augments",
-      "sourceKey": "pin-cushion",
-      "name": "Pin Cushion",
+      "sourceKey": "poro-stampede",
+      "name": "Poro Stampede",
       "rarity": "prismatic",
       "status": "unmatched"
     },
@@ -123,33 +43,9 @@
     {
       "kind": "source_only",
       "source": "internal_augments",
-      "sourceKey": "pat-on-the-back",
-      "name": "Pat On The Back",
-      "rarity": "gold",
-      "status": "unmatched"
-    },
-    {
-      "kind": "source_only",
-      "source": "internal_augments",
-      "sourceKey": "pursuit-of-power",
-      "name": "Pursuit of Power",
-      "rarity": "silver",
-      "status": "unmatched"
-    },
-    {
-      "kind": "source_only",
-      "source": "internal_augments",
       "sourceKey": "support-main",
       "name": "Quest: Support Main",
       "rarity": "silver",
-      "status": "unmatched"
-    },
-    {
-      "kind": "source_only",
-      "source": "internal_augments",
-      "sourceKey": "squishy-slappy-grab",
-      "name": "Squishy Slappy Grab",
-      "rarity": "prismatic",
       "status": "unmatched"
     },
     {
@@ -163,96 +59,16 @@
     {
       "kind": "source_only",
       "source": "wiki",
-      "sourceKey": "Warlock Juicebox",
-      "name": "Warlock Juicebox",
+      "sourceKey": "High Roller",
+      "name": "High Roller",
       "rarity": "",
       "status": "unmatched"
     },
     {
       "kind": "source_only",
       "source": "wiki",
-      "sourceKey": "Pursuit of Haste",
-      "name": "Pursuit of Haste",
-      "rarity": "",
-      "status": "unmatched"
-    },
-    {
-      "kind": "source_only",
-      "source": "wiki",
-      "sourceKey": "Forged By The Master",
-      "name": "Forged By The Master",
-      "rarity": "",
-      "status": "unmatched"
-    },
-    {
-      "kind": "source_only",
-      "source": "wiki",
-      "sourceKey": "Siphon",
-      "name": "Siphon",
-      "rarity": "",
-      "status": "unmatched"
-    },
-    {
-      "kind": "source_only",
-      "source": "wiki",
-      "sourceKey": "Terrain'd",
-      "name": "Terrain'd",
-      "rarity": "",
-      "status": "unmatched"
-    },
-    {
-      "kind": "source_only",
-      "source": "wiki",
-      "sourceKey": "From Downtown",
-      "name": "From Downtown",
-      "rarity": "",
-      "status": "unmatched"
-    },
-    {
-      "kind": "source_only",
-      "source": "wiki",
-      "sourceKey": "Don't Change the Channel",
-      "name": "Don't Change the Channel",
-      "rarity": "",
-      "status": "unmatched"
-    },
-    {
-      "kind": "source_only",
-      "source": "wiki",
-      "sourceKey": "It's Go Time",
-      "name": "It's Go Time",
-      "rarity": "",
-      "status": "unmatched"
-    },
-    {
-      "kind": "source_only",
-      "source": "wiki",
-      "sourceKey": "Trusty Weapon",
-      "name": "Trusty Weapon",
-      "rarity": "",
-      "status": "unmatched"
-    },
-    {
-      "kind": "source_only",
-      "source": "wiki",
-      "sourceKey": "Adaptive Ward",
-      "name": "Adaptive Ward",
-      "rarity": "",
-      "status": "unmatched"
-    },
-    {
-      "kind": "source_only",
-      "source": "wiki",
-      "sourceKey": "Porcupine",
-      "name": "Porcupine",
-      "rarity": "",
-      "status": "unmatched"
-    },
-    {
-      "kind": "source_only",
-      "source": "wiki",
-      "sourceKey": "Pin Cushion",
-      "name": "Pin Cushion",
+      "sourceKey": "Poro Stampede",
+      "name": "Poro Stampede",
       "rarity": "",
       "status": "unmatched"
     },
@@ -275,38 +91,70 @@
     {
       "kind": "source_only",
       "source": "wiki",
-      "sourceKey": "Pat On The Back",
-      "name": "Pat On The Back",
-      "rarity": "",
-      "status": "unmatched"
-    },
-    {
-      "kind": "source_only",
-      "source": "wiki",
-      "sourceKey": "Pursuit of Power",
-      "name": "Pursuit of Power",
-      "rarity": "",
-      "status": "unmatched"
-    },
-    {
-      "kind": "source_only",
-      "source": "wiki",
       "sourceKey": "Quest: Support Main",
       "name": "Quest: Support Main",
-      "rarity": "",
-      "status": "unmatched"
-    },
-    {
-      "kind": "source_only",
-      "source": "wiki",
-      "sourceKey": "Squishy Slappy Grab",
-      "name": "Squishy Slappy Grab",
       "rarity": "",
       "status": "unmatched"
     }
   ],
   "rarity": [],
   "availability": [
+    {
+      "source": "internal_augments",
+      "augmentNameId": "ARAM_Dropkick",
+      "name": "Dropkick",
+      "signal": "internal_removed_but_cdragon_registry_present",
+      "note": "Registry presence is definition only; this is reported, not resolved."
+    },
+    {
+      "source": "internal_augments",
+      "augmentNameId": "BloodMoneyBurn",
+      "name": "Combusting Interest",
+      "signal": "internal_removed_but_cdragon_registry_present",
+      "note": "Registry presence is definition only; this is reported, not resolved."
+    },
+    {
+      "source": "internal_augments",
+      "augmentNameId": "ARAM_FanTheHammer",
+      "name": "Fan The Hammer",
+      "signal": "internal_removed_but_cdragon_registry_present",
+      "note": "Registry presence is definition only; this is reported, not resolved."
+    },
+    {
+      "source": "internal_augments",
+      "augmentNameId": "ARAM_DropBear",
+      "name": "DropBear",
+      "signal": "internal_removed_but_cdragon_registry_present",
+      "note": "Registry presence is definition only; this is reported, not resolved."
+    },
+    {
+      "source": "internal_augments",
+      "augmentNameId": "ARAM_SpiritualPurification",
+      "name": "Spiritual Purification",
+      "signal": "internal_removed_but_cdragon_registry_present",
+      "note": "Registry presence is definition only; this is reported, not resolved."
+    },
+    {
+      "source": "internal_augments",
+      "augmentNameId": "BrushPower",
+      "name": "Hide on Bush",
+      "signal": "internal_removed_but_cdragon_registry_present",
+      "note": "Registry presence is definition only; this is reported, not resolved."
+    },
+    {
+      "source": "internal_augments",
+      "augmentNameId": "Equilibrium",
+      "name": "Our Healing",
+      "signal": "internal_removed_but_cdragon_registry_present",
+      "note": "Registry presence is definition only; this is reported, not resolved."
+    },
+    {
+      "source": "internal_augments",
+      "augmentNameId": "DimensionShift_Active",
+      "name": "Dimension Shift",
+      "signal": "internal_removed_but_cdragon_registry_present",
+      "note": "Registry presence is definition only; this is reported, not resolved."
+    },
     {
       "source": "internal_augments",
       "augmentNameId": "Adamant",
@@ -346,6 +194,20 @@
       "source": "internal_augments",
       "augmentNameId": "ARAM_CrackOpenThatEgg",
       "name": "Crack Open That Egg",
+      "signal": "internal_removed_but_cdragon_registry_present",
+      "note": "Registry presence is definition only; this is reported, not resolved."
+    },
+    {
+      "source": "internal_augments",
+      "augmentNameId": "CritNCast",
+      "name": "Crit 'n Cast",
+      "signal": "internal_removed_but_cdragon_registry_present",
+      "note": "Registry presence is definition only; this is reported, not resolved."
+    },
+    {
+      "source": "internal_augments",
+      "augmentNameId": "CriticalMissile",
+      "name": "Critical Missile",
       "signal": "internal_removed_but_cdragon_registry_present",
       "note": "Registry presence is definition only; this is reported, not resolved."
     },
@@ -624,13 +486,6 @@
     },
     {
       "source": "internal_augments",
-      "augmentNameId": "Upgrade_SwordOfBlossom",
-      "name": "Upgrade Sword of Blossoming Dawn",
-      "signal": "internal_removed_but_cdragon_registry_present",
-      "note": "Registry presence is definition only; this is reported, not resolved."
-    },
-    {
-      "source": "internal_augments",
       "augmentNameId": "ARAM_MissingPingAugment",
       "name": "???",
       "signal": "internal_removed_but_cdragon_registry_present",
@@ -640,6 +495,13 @@
       "source": "internal_augments",
       "augmentNameId": "Quest_Sneakerhead",
       "name": "Sneakerhead",
+      "signal": "internal_removed_but_cdragon_registry_present",
+      "note": "Registry presence is definition only; this is reported, not resolved."
+    },
+    {
+      "source": "internal_augments",
+      "augmentNameId": "SkipTheBasics",
+      "name": "Ult Bot",
       "signal": "internal_removed_but_cdragon_registry_present",
       "note": "Registry presence is definition only; this is reported, not resolved."
     }

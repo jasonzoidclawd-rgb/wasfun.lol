@@ -130,7 +130,10 @@ export type PatchSectionId =
   | "bugfixes"
   | string; // unknown locale-only ids tolerated
 
-export type PatchLocale = "en" | "zh-tw" | "zh-cn" | "ja-jp" | "ko-kr";
+// The `patch` codes in src/i18n/locales.json.
+export type PatchLocale =
+  | "en" | "zh-tw" | "zh-cn" | "ja-jp" | "ko-kr"
+  | "es-mx" | "pt-br" | "de-de" | "fr-fr" | "ru-ru" | "vi-vn" | "tr-tr" | "pl-pl";
 
 export type PatchSourceStatus = "fresh" | "stale" | "unavailable" | "not_yet_confirmed";
 
@@ -165,6 +168,11 @@ export interface PatchMetricChange {
   before: string;
   after: string;
   numericDirection?: "increase" | "decrease" | "flat";
+  /**
+   * A text change (item description, augment tooltip) in the languages whose
+   * game files show the same change. `before`/`after` above are English.
+   */
+  byLocale?: Partial<Record<PatchLocale, { before: string; after: string }>>;
 }
 
 export interface PatchImpact {
@@ -221,6 +229,28 @@ export interface PatchSection {
  */
 export type PatchStructuredDiffState = "available" | "unavailable";
 
+/**
+ * What Riot's own article says about a mode, by name. Facts only, and none of
+ * it counts as a change (`summary` stays the game-file diff). The one Riot
+ * passage kept is `lead`: the first two sentences of the section, per patch-notes
+ * locale (owner decision 2026-10-22), quoted with a link. `rarity` is null when
+ * the article's rarity word is unknown.
+ */
+export interface PatchMayhemNotes {
+  source: "riot-notes";
+  /** Riot's opening sentences by patch-notes locale ("en", "zh-tw", "ja-jp", ...). */
+  lead?: Record<string, string>;
+  headliners: string[];
+  newAugments: { name: string; rarity: "silver" | "gold" | "prismatic" | null }[];
+  removedAugments: string[];
+  counts: {
+    headliners: number;
+    newAugments: number;
+    removedAugments: number;
+    newByRarity: Partial<Record<"silver" | "gold" | "prismatic", number>>;
+  };
+}
+
 export interface PatchNote {
   version: string;          // "26.8"
   title: string;            // raw card title from source
@@ -229,6 +259,8 @@ export interface PatchNote {
   publishedAt?: string;
   authors?: string[];
   intro?: string;
+  /** Present when Riot's article has an ARAM: Mayhem section listing augments or Headliners. */
+  modeNotes?: { mayhem?: PatchMayhemNotes };
   structuredDiff?: PatchStructuredDiffState;
   /** Present only when `structuredDiff` is "available". */
   summary?: {

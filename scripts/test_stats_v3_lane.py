@@ -11,18 +11,25 @@ from pathlib import Path
 SCRIPT = Path(__file__).with_name("update-data.sh").read_text(encoding="utf-8")
 FUNCTION = re.search(r"run_stats_v3\(\) \{.*?\n\}\n", SCRIPT, re.S).group(0)
 FILES = ("augment-stats-feed.json", "champion-build-feed.json", "changed-augments.json", "augment-kit-tags.json")
+ARAMKIT = "scripts/fetch_aramkit_stats.py"
 
 
 # what the ARAMGG lane also promotes on success: today's snapshot
 SNAPSHOTTING_ARAMGG = 'mkdir -p "$DATA_DIR/stats-snapshots/2026-09-26"; echo new > "$DATA_DIR/stats-snapshots/2026-09-26/x.json.gz"'
 
 
-def run_lane(data: Path, fail_at: str, aramgg_exit: int = 2, aramgg_extra: str = "") -> subprocess.CompletedProcess:
+def run_lane(data: Path, fail_at: str, aramgg_exit: int = 2, aramgg_extra: str = "",
+             aramkit_exit: int = 2) -> subprocess.CompletedProcess:
     """Stub python3: every step 'writes' its outputs; the step named fail_at exits 1.
-    The ARAMGG step exits `aramgg_exit` (2 = not configured) and writes only on 0.
+    The ARAMKit and ARAMGG steps exit `aramkit_exit` / `aramgg_exit` (2 = not
+    enabled) and write their provider's feeds only on 0.
     Every invocation is logged to $DATA_DIR/../calls."""
     stub = f"""#!/usr/bin/env bash
 echo "$1" >> "$DATA_DIR/../calls"
+case "$1" in *fetch_aramkit_stats*)
+  [ {aramkit_exit} -eq 0 ] && for f in augment-stats-feed.json champion-build-feed.json; do echo '"provider": "aramkit"' > "$DATA_DIR/$f"; done
+  exit {aramkit_exit};;
+esac
 case "$1" in *fetch_aramgg_stats*)
   [ {aramgg_exit} -eq 0 ] && for f in augment-stats-feed.json champion-build-feed.json; do echo aramgg > "$DATA_DIR/$f"; done
   [ {aramgg_exit} -eq 0 ] && {{ {aramgg_extra or ':'}; }}
@@ -63,9 +70,6 @@ class StatsLaneRollbackTests(unittest.TestCase):
             self.assertEqual((data / FILES[0]).read_text().strip(), "new")
 
 
-if __name__ == "__main__":
-    unittest.main()
-
 
 class AramggRoutingTests(unittest.TestCase):
     """ARAMGG first; the legacy scrape only while ARAMGG isn't configured; never both."""
@@ -96,7 +100,7 @@ class AramggRoutingTests(unittest.TestCase):
         # owner decision 17B: arammayhem stays the automatic fallback until ARAMGG's retirement gates pass
         result, calls, files = self.lane(3)
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertEqual(calls[:2], ["scripts/fetch_aramgg_stats.py", "scripts/scrape_mayhem_stats.py"])
+        self.assertEqual(calls[:3], [ARAMKIT, "scripts/fetch_aramgg_stats.py", "scripts/scrape_mayhem_stats.py"])
         self.assertEqual(files[FILES[0]], "new")
         self.assertIn("falling back to the legacy scrape", result.stderr)
 
@@ -112,7 +116,7 @@ class AramggRoutingTests(unittest.TestCase):
                 result = run_lane(data, "nothing-fails", code)
                 calls = (Path(tmp.name) / "calls").read_text().split()
                 self.assertEqual(result.returncode, 1)
-                self.assertEqual(calls, ["scripts/fetch_aramgg_stats.py"])
+                self.assertEqual(calls, [ARAMKIT, "scripts/fetch_aramgg_stats.py"])
                 self.assertEqual((data / FILES[1]).read_text(), aramgg_feed)
 
     def test_legacy_scrape_never_replaces_promoted_aramgg_feeds(self):
@@ -140,3 +144,60 @@ class AramggRoutingTests(unittest.TestCase):
         result = run_lane(data, "changed_augments", 0, aramgg_extra=stub)
         self.assertEqual(result.returncode, 1)
         self.assertEqual(sorted(p.name for p in (data / "stats-snapshots").iterdir()), ["2026-09-25"])
+
+
+class AramkitRoutingTests(unittest.TestCase):
+    """ARAMKit first (owner decision 2026-10-13); ARAMGG and the legacy scrape only
+    while ARAMKit is off or has never promoted; one provider's feeds, never mixed."""
+
+    def lane(self, aramkit_exit: int, aramgg_exit: int = 2, feed: str | None = None):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        data = Path(tmp.name) / "data"
+        data.mkdir()
+        for f in FILES:
+            (data / f).write_text("old")
+        if feed is not None:
+            (data / FILES[1]).write_text(feed)
+        result = run_lane(data, "nothing-fails", aramgg_exit, aramkit_exit=aramkit_exit)
+        calls = (Path(tmp.name) / "calls").read_text().split()
+        return result, calls, {f: (data / f).read_text().strip() for f in FILES}
+
+    def test_promoted_aramkit_calls_neither_aramgg_nor_the_legacy_scrape(self):
+        result, calls, files = self.lane(0)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(calls[0], ARAMKIT)
+        self.assertNotIn("scripts/fetch_aramgg_stats.py", calls)
+        self.assertNotIn("scripts/scrape_mayhem_stats.py", calls)
+
+    def test_failed_aramkit_keeps_promoted_aramkit_feeds(self):
+        feed = '{"provenance": {"provider": "aramkit"}}'
+        result, calls, files = self.lane(3, aramgg_exit=0, feed=feed)
+        self.assertEqual(result.returncode, 1)
+        self.assertEqual(calls, [ARAMKIT])
+        self.assertEqual(files[FILES[1]], feed)
+
+    def test_failed_aramkit_before_any_promotion_tries_aramgg(self):
+        result, calls, files = self.lane(3, aramgg_exit=0)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(calls[:2], [ARAMKIT, "scripts/fetch_aramgg_stats.py"])
+        self.assertNotIn("scripts/scrape_mayhem_stats.py", calls)
+        self.assertIn("trying ARAMGG", result.stderr)
+
+    def test_aramkit_switched_off_hands_its_feeds_to_aramgg_as_a_whole(self):
+        feed = '{"provenance": {"provider": "aramkit"}}'
+        result, calls, files = self.lane(2, aramgg_exit=0, feed=feed)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(calls[:2], [ARAMKIT, "scripts/fetch_aramgg_stats.py"])
+        self.assertNotIn("scripts/scrape_mayhem_stats.py", calls)
+
+    def test_legacy_scrape_never_replaces_promoted_aramkit_feeds(self):
+        feed = '{"provenance": {"provider": "aramkit"}}'
+        result, calls, files = self.lane(2, aramgg_exit=2, feed=feed)
+        self.assertEqual(result.returncode, 1)
+        self.assertNotIn("scripts/scrape_mayhem_stats.py", calls)
+        self.assertEqual(files[FILES[1]], feed)
+
+
+if __name__ == "__main__":
+    unittest.main()

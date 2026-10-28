@@ -52,6 +52,7 @@ const GRADE_LABELS: Record<string, Record<DecisionGrade, string>> = {
     steady: "Steady",
     average: "Average",
     weak: "Warning",
+    "no-data": "No data yet",
   },
   "zh-TW": {
     hot: "極佳",
@@ -59,6 +60,7 @@ const GRADE_LABELS: Record<string, Record<DecisionGrade, string>> = {
     steady: "穩定",
     average: "普通",
     weak: "警示",
+    "no-data": "尚無數據",
   },
   "zh-CN": {
     hot: "极佳",
@@ -66,6 +68,7 @@ const GRADE_LABELS: Record<string, Record<DecisionGrade, string>> = {
     steady: "稳定",
     average: "普通",
     weak: "警示",
+    "no-data": "暂无数据",
   },
   ja: {
     hot: "最適",
@@ -73,6 +76,7 @@ const GRADE_LABELS: Record<string, Record<DecisionGrade, string>> = {
     steady: "安定",
     average: "平均",
     weak: "警告",
+    "no-data": "データ未集計",
   },
   ko: {
     hot: "최상",
@@ -80,6 +84,7 @@ const GRADE_LABELS: Record<string, Record<DecisionGrade, string>> = {
     steady: "안정",
     average: "보통",
     weak: "경고",
+    "no-data": "데이터 없음",
   },
 };
 

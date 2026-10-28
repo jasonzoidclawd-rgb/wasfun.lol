@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { routing, type Locale } from "@/i18n/routing";
+import type { Locale } from "@/i18n/routing";
+import { PRERENDERED_LOCALES } from "@/i18n/locales";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { PatchCard } from "@/components/patch-notes/PatchCard";
 import { formatPatchDate } from "@/lib/patch-notes/chrome";
@@ -16,11 +17,15 @@ import {
 import {
   buildPatchDetailJsonLd,
   buildPatchDetailMetadataText,
+  withLocaleTitle,
 } from "@/lib/patch-notes/seo";
-import { languageAlternates, localizedUrl } from "@/lib/site";
+import { localizedUrl } from "@/lib/site";
 import type { PatchNotesData } from "@/lib/types";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 
-export const dynamicParams = false;
+// Languages outside PRERENDERED_LOCALES render on first visit; unknown
+// params still 404 through the page's own notFound().
+export const dynamicParams = true;
 
 async function loadPatchNotes(): Promise<PatchNotesData> {
   return readPatchNotesFile<PatchNotesData>();
@@ -29,7 +34,7 @@ async function loadPatchNotes(): Promise<PatchNotesData> {
 export async function generateStaticParams() {
   try {
     const data = await loadPatchNotes();
-    return buildPatchDetailStaticParams(data, routing.locales);
+    return buildPatchDetailStaticParams(data, PRERENDERED_LOCALES);
   } catch {
     return [];
   }
@@ -45,8 +50,9 @@ export async function generateMetadata({
     getTranslations({ locale, namespace: "patchNotes" }),
     loadPatchNotes(),
   ]);
-  const note = findPatchByVersion(data, decodeURIComponent(patch));
-  if (!note) notFound();
+  const found = findPatchByVersion(data, decodeURIComponent(patch));
+  if (!found) notFound();
+  const note = withLocaleTitle(found, locale);
 
   const route = patchDetailRoute(note.version);
   const { title, description } = buildPatchDetailMetadataText(note, {
@@ -54,18 +60,7 @@ export async function generateMetadata({
     subtitle: t("subtitle"),
     patchLabel: (patchVersion) => t("patchLabel", { patch: patchVersion }),
   });
-  const url = localizedUrl(route, locale as Locale);
-
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: url,
-      languages: languageAlternates(route),
-    },
-    openGraph: { title, description, url, locale },
-    twitter: { card: "summary_large_image", title, description },
-  };
+  return pageMetadata({ locale, path: route, title, description });
 }
 
 export default async function PatchDetailPage({
@@ -80,8 +75,9 @@ export default async function PatchDetailPage({
     loadPatchNotes(),
     loadPatchEntityIndex(),
   ]);
-  const note = findPatchByVersion(data, decodeURIComponent(patch));
-  if (!note) notFound();
+  const found = findPatchByVersion(data, decodeURIComponent(patch));
+  if (!found) notFound();
+  const note = withLocaleTitle(found, locale);
 
   const route = patchDetailRoute(note.version);
   const url = localizedUrl(route, locale as Locale);

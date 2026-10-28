@@ -1,4 +1,7 @@
 name: Update Data
+# Patch Watch passes the upstream change it saw; the title lets it tell a
+# repeat of the same change from a new one.
+run-name: Update Data${{ inputs.reason && format(' ({0})', inputs.reason) || '' }}
 
 on:
   # A source-of-truth pipeline workflow change can trigger its own full,
@@ -11,6 +14,11 @@ on:
     - cron: '0 22 * * *'   # 22:00 UTC = 06:00 Taipei
     - cron: '0 10 * * *'   # second daily refresh (also guards against a dropped schedule event)
   workflow_dispatch:
+    inputs:
+      reason:
+        description: 'Why this run started (set by Patch Watch)'
+        required: false
+        default: ''
 
 concurrency:
   group: data-pipeline-${{ github.ref }}
@@ -18,13 +26,17 @@ concurrency:
 
 jobs:
   update:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, macOS, wasfun-ci]
     permissions:
       contents: write
       issues: write
 
     steps:
+      # The branch head, not the commit that queued this run: the other data
+      # publisher or a merge may have moved it while this run waited.
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
 
       - uses: actions/setup-python@v5
         with:
@@ -38,6 +50,11 @@ jobs:
       - name: Install Node deps
         run: npm ci
 
+      # opencc converts names between simplified and traditional Chinese for
+      # the entity alias matrix (scripts/build_entity_aliases.py).
+      - name: Install pipeline Python dependencies
+        run: python3 -m pip install opencc-python-reimplemented
+
       - name: Regenerate internal data and export public catalogs
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
@@ -47,6 +64,12 @@ jobs:
           # snapshot is never replaced by another provider. Set the lane to
           # anything but "on" to stop calling ARAMGG.
           WASFUN_ARAMGG_LANE: "on"
+          # ARAMKit public statistics files: tried before ARAMGG (owner decision
+          # "Switch now", 2026-10-13, an owner-accepted terms risk recorded in
+          # scripts/aramkit_contract.py, not a licence). Once ARAMKit has
+          # promoted, ARAMGG is not called. Set to anything but "on" to hand the
+          # feeds back to ARAMGG.
+          WASFUN_ARAMKIT_LANE: "on"
           ARAMGG_DATA_API_KEY: ${{ secrets.ARAMGG_DATA_API_KEY }}
         run: ./scripts/update-data.sh
 
@@ -113,7 +136,7 @@ jobs:
 
       - name: Install Python test dependencies
         if: steps.stage.outputs.publish == 'true'
-        run: python3 -m pip install pytest numpy
+        run: python3 -m pip install pytest numpy opencc-python-reimplemented
 
       - name: Run script unit tests
         if: steps.stage.outputs.publish == 'true'
@@ -132,8 +155,15 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git commit -m "data: auto-update $(date -u +%Y-%m-%d)"
-          git push
+          # Rebuilds the commit on the new head when main moved during the
+          # run; the PBE preview files keep main's copy (that publisher owns them).
+          bash scripts/push_data_commit.sh "data: auto-update $(date -u +%Y-%m-%d)" \
+            data/internal/cdragon-augment-pbe.json \
+            data/internal/cdragon-champion-pbe.json \
+            data/internal/cdragon-item-pbe.json \
+            data/internal/pbe-preview.json \
+            public/data/pbe-preview.json \
+            public/data/patch-notes.json
 
       # Reporting only, and after publishing. Statistics trailing the live
       # game by a patch is the normal steady state for this mode and no longer

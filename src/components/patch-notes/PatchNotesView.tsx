@@ -40,6 +40,7 @@ export async function PatchNotesView({
   locale,
   removedAugments,
   entities = null,
+  mayhem = null,
   preview = null,
   hotfixEventCount = 0,
 }: {
@@ -47,6 +48,8 @@ export async function PatchNotesView({
   locale: string;
   removedAugments: RemovedPatchAugment[];
   entities?: PatchEntityIndex | null;
+  /** The mode's own facts (Headliners, Riot's augment lists), ahead of the file diff. */
+  mayhem?: ReactNode;
   /** The PBE preview card, rendered at the top of the rail. */
   preview?: ReactNode;
   hotfixEventCount?: number;
@@ -65,6 +68,7 @@ export async function PatchNotesView({
 
   return (
     <div className="space-y-8">
+      {mayhem}
       <PatchSummary patch={current} hotfixEventCount={hotfixEventCount} />
       <div className="grid items-start gap-x-10 gap-y-10 lg:grid-cols-[minmax(0,1fr)_360px]">
         <div className="min-w-0 space-y-12">

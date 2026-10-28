@@ -85,6 +85,14 @@ export function resolvePatchNotePublishedDate(
   return validDate(note.publishedAt) ?? validDate(note.released);
 }
 
+/**
+ * Riot's patch title ("League of Legends Patch 26.20 Notes") is scraped in
+ * English only, so other locales drop it and fall back to their own labels.
+ */
+export function withLocaleTitle(note: PatchNote, locale: string): PatchNote {
+  return locale === "en" || !note.title ? note : { ...note, title: "" };
+}
+
 export function buildPatchDetailMetadataText(
   note: PatchNote,
   options: PatchDetailMetadataOptions,

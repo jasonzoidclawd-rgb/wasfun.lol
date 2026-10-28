@@ -9,7 +9,7 @@ on:
       - "overlay/**"
   push:
     branches:
-      - "**"
+      - main
     paths:
       - ".github/workflows/windows-overlay.yml"
       - "data/internal/**"

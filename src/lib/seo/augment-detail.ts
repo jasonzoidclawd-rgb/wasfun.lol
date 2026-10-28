@@ -7,6 +7,8 @@ type PublicAugmentSeoRecord = {
 };
 
 type AugmentDetailJsonLdOptions = {
+  /** Other names players search it by (public/data/aliases, shown aliases only). */
+  alternateNames?: string[];
   url: string;
   homeUrl: string;
   name: string;
@@ -32,7 +34,7 @@ export function buildAugmentDetailJsonLd(
   const description =
     options.description?.trim() ||
     augment.wikiDescription?.trim() ||
-    `${options.name} augment details for League of Legends Arena Mayhem.`;
+    `${options.name} augment details for League of Legends ARAM: Mayhem.`;
   const termId = `${options.url}#augment`;
   const properties = [
     options.rarityLabel ? propertyValue("Rarity", options.rarityLabel) : null,
@@ -84,11 +86,12 @@ export function buildAugmentDetailJsonLd(
         "@id": termId,
         name: options.name,
         termCode: augment.slug,
+        ...(options.alternateNames?.length ? { alternateName: options.alternateNames } : {}),
         description,
         inLanguage: locale,
         inDefinedTermSet: {
           "@type": "DefinedTermSet",
-          name: "League of Legends Arena Mayhem Augments",
+          name: "League of Legends ARAM: Mayhem Augments",
         },
         ...(properties.length ? { additionalProperty: properties } : {}),
       },

@@ -1,12 +1,1228 @@
 {
   "schema_version": 3,
-  "patch": "26.20",
+  "patch": "26.21",
   "source": "CommunityDragon snapshot diffs",
   "sourceKind": "cdragon-structured-diff-v1",
   "status": "fresh",
-  "sourceUrl": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-20-notes",
-  "scraped_at": "2026-10-10T18:32:32.837844Z",
+  "sourceUrl": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-21-notes",
+  "scraped_at": "2026-10-28T01:05:51.605901Z",
   "patches": [
+    {
+      "version": "26.21",
+      "title": "League of Legends Patch 26.21 Notes",
+      "released": "2026-10-20",
+      "sourceUrl": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-21-notes",
+      "publishedAt": "2026-10-20T18:00:00.000Z",
+      "authors": [
+        "Riot wroadie",
+        "Riot Cashmiir",
+        "sternest"
+      ],
+      "intro": "Worlds has begun, but time still passes for the rest of us non-professional mortals, so here we’ve got 26.21. This is a pretty chunky patch, with changes to some chunks like Rammus, Sion, Nunu (& Willump), as well as to a bunch of other champions across roles who’ve been on top of the game, either in presence in their role or in power. Others can have a bit more breathing room with the Worlds patch locked in, like Azir, Orianna, and Ryze. Finally, we’ve been seeing Gluttonous Greaves & Hubris overperform on ranged characters in particular, so those are getting nerfed a bit, and maybe Dawncore can work its way into some more builds with buffs. Looking for more information on all things League of Legends? Check out our community-run wiki here ! Wrong patch notes? You can find the TFT patch notes here !",
+      "structuredDiff": "available",
+      "sections": [
+        {
+          "id": "augments",
+          "title": "Augments",
+          "changes": [
+            {
+              "subject": {
+                "en": "Jeweled Gauntlet",
+                "zh-tw": "寶石手套",
+                "zh-cn": "珠光护手",
+                "ja-jp": "ジュエル ガントレット",
+                "ko-kr": "보석 건틀릿",
+                "es-mx": "Guantelete Deslumbrante",
+                "pt-br": "Manopla Adornada",
+                "de-de": "Juwelenbesetzter Handschuh",
+                "fr-fr": "Gantelet précieux",
+                "ru-ru": "Драгоценная перчатка",
+                "vi-vn": "Găng Bảo Thạch",
+                "tr-tr": "Mücevherli Eldiven",
+                "pl-pl": "Brylantowa Rękawica"
+              },
+              "text": {
+                "en": "tooltip: Your Abilities can Critically Strike for total damage. Gain Crit Chance . Bonus Damage: → Your Abilities can Critically Strike for increased damage. Gain Crit Chance . Damage Dealt to Champions:"
+              },
+              "kind": "changed",
+              "detectedAt": "2026-10-21T15:48:18.828108Z",
+              "isHotfix": false,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "augment",
+                  "slug": "jeweled-gauntlet",
+                  "name": "Jeweled Gauntlet",
+                  "known": true,
+                  "names": {
+                    "zh-tw": "寶石手套",
+                    "zh-cn": "珠光护手",
+                    "ja-jp": "ジュエル ガントレット",
+                    "ko-kr": "보석 건틀릿",
+                    "es-mx": "Guantelete Deslumbrante",
+                    "pt-br": "Manopla Adornada",
+                    "de-de": "Juwelenbesetzter Handschuh",
+                    "fr-fr": "Gantelet précieux",
+                    "ru-ru": "Драгоценная перчатка",
+                    "vi-vn": "Găng Bảo Thạch",
+                    "tr-tr": "Mücevherli Eldiven",
+                    "pl-pl": "Brylantowa Rękawica"
+                  },
+                  "href": "/augments/jeweled-gauntlet"
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [
+                {
+                  "label": "tooltip",
+                  "before": "Your Abilities can Critically Strike for total damage. Gain Crit Chance . Bonus Damage:",
+                  "after": "Your Abilities can Critically Strike for increased damage. Gain Crit Chance . Damage Dealt to Champions:",
+                  "byLocale": {
+                    "de-de": {
+                      "before": "Deine Fähigkeiten können kritisch treffen und % Gesamtschaden verursachen. Du erhältst Chance auf kritische Treffer . Zusätzlicher Schaden:",
+                      "after": "Deine Fähigkeiten können kritisch treffen , um % erhöhten Schaden zu verursachen. Du erhältst Chance auf kritische Treffer . Verursachter Schaden an Champions:"
+                    },
+                    "es-mx": {
+                      "before": "Tus habilidades pueden asestar un golpe crítico que inflige un del daño total. Obtienes de Probabilidad de Golpe Crítico . Daño adicional:",
+                      "after": "Tus habilidades pueden asestar golpes críticos para infligir un de daño adicional. Obtienes de Probabilidad de Golpe Crítico . Daño infligido a campeones:"
+                    },
+                    "fr-fr": {
+                      "before": "Vos compétences peuvent infliger des coups critiques pour un total de de dégâts. Vous gagnez de chances de coup critique . Dégâts bonus : .",
+                      "after": "Vos compétences peuvent infliger des coups critiques pour de dégâts bonus. Vous gagnez de chances de coup critique . Dégâts infligés aux champions : ."
+                    },
+                    "ja-jp": {
+                      "before": "スキルに クリティカル 判定が付与され、クリティカル時に の合計ダメージを与える。 クリティカル率が 増加する。 追加ダメージ:",
+                      "after": "スキルが クリティカル判定 を持ち、 増加したダメージを与えられるようになる。 クリティカル率が 増加する。 チャンピオンに与えたダメージ量:"
+                    },
+                    "ko-kr": {
+                      "before": "스킬에 총 의 피해를 입히는 치명타 가 적용될 수 있습니다. 치명타 확률이 증가합니다. 추가 피해량:",
+                      "after": "스킬에 치명타 가 적용되어 증가한 피해를 입힐 수 있습니다. 치명타 확률 을 얻습니다. 챔피언에게 입힌 피해량:"
+                    },
+                    "pl-pl": {
+                      "before": "Twoje umiejętności mogą trafiać krytycznie , zadając obrażeń całkowitych. Zyskujesz szansy na trafienie krytyczne . Obrażenia dodatkowe: pkt.",
+                      "after": "Twoje umiejętności mogą trafić krytycznie , zadając zwiększonych obrażeń. Zyskujesz szansy na trafienie krytyczne . Obrażenia zadane bohaterom: pkt."
+                    },
+                    "pt-br": {
+                      "before": "Suas Habilidades podem causar Acerto Crítico de do dano total. Recebe de Chance de Crítico . Dano adicional:",
+                      "after": "Suas Habilidades podem provocar Acerto Crítico , causando a mais de dano. Recebe de Chance de Acerto Crítico . Dano causado a Campeões:"
+                    },
+                    "ru-ru": {
+                      "before": "Ваши умения могут наносить крит. урон ( урона всего). Вы получаете шанса крит. удара . Доп. урон:",
+                      "after": "Ваши умения могут наносить крит. урон (урон на выше). Вы получаете шанса крит. удара . Нанесенный чемпионам урон:"
+                    },
+                    "tr-tr": {
+                      "before": "Yeteneklerin kritik vuruş yaparak toplamda % Hasar verebilir. Kritik Vuruş İhtimali kazanırsın. İlave Hasar:",
+                      "after": "Yetenekler kritik vuruş yaparak % daha fazla hasar verebilir. Kritik Vuruş İhtimali kazanırsın. Şampiyonlara Verilen Hasar:"
+                    },
+                    "vi-vn": {
+                      "before": "Kỹ năng của bạn có thể Chí Mạng gây tổng cộng sát thương. Nhận Tỉ Lệ Chí Mạng . Sát Thương Cộng Thêm:",
+                      "after": "Kỹ Năng của bạn có thể Chí Mạng gây thêm sát thương. Nhận Tỉ Lệ Chí Mạng . Sát Thương Gây Lên Tướng:"
+                    },
+                    "zh-cn": {
+                      "before": "你的技能可以造成 暴击 ，造成 总伤害。 获得 暴击几率 。 额外伤害：",
+                      "after": "你的技能可可产生 暴击 以造成 额外伤害。 获得 暴击几率 。 已对英雄造成的伤害："
+                    },
+                    "zh-tw": {
+                      "before": "技能可造成 總傷害的 暴擊 。 增加 暴擊率 。 額外傷害：",
+                      "after": "你的技能可以 造成暴擊 ，造成 額外傷害。 增加 暴擊率 。 對英雄造成的傷害："
+                    }
+                  }
+                }
+              ],
+              "labels": [
+                "tooltip"
+              ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "champions",
+          "title": "Champions",
+          "changes": [
+            {
+              "subject": {
+                "en": "Darius",
+                "zh-tw": "達瑞斯",
+                "zh-cn": "诺克萨斯之手",
+                "ja-jp": "ダリウス",
+                "ko-kr": "다리우스",
+                "es-mx": "Darius",
+                "pt-br": "Darius",
+                "de-de": "Darius",
+                "fr-fr": "Darius",
+                "ru-ru": "Дариус",
+                "vi-vn": "Darius",
+                "tr-tr": "Darius",
+                "pl-pl": "Darius"
+              },
+              "text": {
+                "en": "abilities.Q.cooldown_coefficients: [9.0, 8.0, 7.0, 6.0, 5.0, 5.0] → [9.0, 7.75, 6.5, 5.25, 4.0, 2.75]"
+              },
+              "kind": "changed",
+              "detectedAt": "2026-10-21T15:48:18.828108Z",
+              "isHotfix": false,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "champion",
+                  "slug": "darius",
+                  "name": "Darius",
+                  "known": true,
+                  "names": {
+                    "zh-tw": "達瑞斯",
+                    "zh-cn": "诺克萨斯之手",
+                    "ja-jp": "ダリウス",
+                    "ko-kr": "다리우스",
+                    "es-mx": "Darius",
+                    "pt-br": "Darius",
+                    "de-de": "Darius",
+                    "fr-fr": "Darius",
+                    "ru-ru": "Дариус",
+                    "vi-vn": "Darius",
+                    "tr-tr": "Darius",
+                    "pl-pl": "Darius"
+                  },
+                  "href": "/champions/darius"
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [
+                {
+                  "label": "abilities.Q.cooldown_coefficients",
+                  "before": "[9.0, 8.0, 7.0, 6.0, 5.0, 5.0]",
+                  "after": "[9.0, 7.75, 6.5, 5.25, 4.0, 2.75]"
+                }
+              ],
+              "labels": [
+                "abilities.Q.cooldown_coefficients"
+              ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            },
+            {
+              "subject": {
+                "en": "Jinx",
+                "zh-tw": "吉茵珂絲",
+                "zh-cn": "暴走萝莉",
+                "ja-jp": "ジンクス",
+                "ko-kr": "징크스",
+                "es-mx": "Jinx",
+                "pt-br": "Jinx",
+                "de-de": "Jinx",
+                "fr-fr": "Jinx",
+                "ru-ru": "Джинкс",
+                "vi-vn": "Jinx",
+                "tr-tr": "Jinx",
+                "pl-pl": "Jinx"
+              },
+              "text": {
+                "en": "base_stats.attackDamagePerLevel: 3.25 → 3.0; base_stats.health: 630.0 → 610.0"
+              },
+              "kind": "changed",
+              "detectedAt": "2026-10-21T15:48:18.828108Z",
+              "isHotfix": false,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "champion",
+                  "slug": "jinx",
+                  "name": "Jinx",
+                  "known": true,
+                  "names": {
+                    "zh-tw": "吉茵珂絲",
+                    "zh-cn": "暴走萝莉",
+                    "ja-jp": "ジンクス",
+                    "ko-kr": "징크스",
+                    "es-mx": "Jinx",
+                    "pt-br": "Jinx",
+                    "de-de": "Jinx",
+                    "fr-fr": "Jinx",
+                    "ru-ru": "Джинкс",
+                    "vi-vn": "Jinx",
+                    "tr-tr": "Jinx",
+                    "pl-pl": "Jinx"
+                  },
+                  "href": "/champions/jinx"
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [
+                {
+                  "label": "base_stats.attackDamagePerLevel",
+                  "before": "3.25",
+                  "after": "3.0"
+                },
+                {
+                  "label": "base_stats.health",
+                  "before": "630.0",
+                  "after": "610.0"
+                }
+              ],
+              "labels": [
+                "base_stats.attackDamagePerLevel",
+                "base_stats.health"
+              ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            },
+            {
+              "subject": {
+                "en": "Lee Sin",
+                "zh-tw": "李星",
+                "zh-cn": "盲僧",
+                "ja-jp": "リー・シン",
+                "ko-kr": "리 신",
+                "es-mx": "Lee Sin",
+                "pt-br": "Lee Sin",
+                "de-de": "Lee Sin",
+                "fr-fr": "Lee Sin",
+                "ru-ru": "Ли Син",
+                "vi-vn": "Lee Sin",
+                "tr-tr": "Lee Sin",
+                "pl-pl": "Lee Sin"
+              },
+              "text": {
+                "en": "abilities.W.cooldown_coefficients: [7.0, 7.0, 7.0, 7.0, 7.0, 7.0] → [8.0, 8.0, 8.0, 8.0, 8.0, 8.0]"
+              },
+              "kind": "changed",
+              "detectedAt": "2026-10-21T15:48:18.828108Z",
+              "isHotfix": false,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "champion",
+                  "slug": "leesin",
+                  "name": "Lee Sin",
+                  "known": true,
+                  "names": {
+                    "zh-tw": "李星",
+                    "zh-cn": "盲僧",
+                    "ja-jp": "リー・シン",
+                    "ko-kr": "리 신",
+                    "es-mx": "Lee Sin",
+                    "pt-br": "Lee Sin",
+                    "de-de": "Lee Sin",
+                    "fr-fr": "Lee Sin",
+                    "ru-ru": "Ли Син",
+                    "vi-vn": "Lee Sin",
+                    "tr-tr": "Lee Sin",
+                    "pl-pl": "Lee Sin"
+                  },
+                  "href": "/champions/leesin"
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [
+                {
+                  "label": "abilities.W.cooldown_coefficients",
+                  "before": "[7.0, 7.0, 7.0, 7.0, 7.0, 7.0]",
+                  "after": "[8.0, 8.0, 8.0, 8.0, 8.0, 8.0]"
+                }
+              ],
+              "labels": [
+                "abilities.W.cooldown_coefficients"
+              ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            },
+            {
+              "subject": {
+                "en": "Locke",
+                "zh-tw": "洛克",
+                "zh-cn": "灰烬驱魔人",
+                "ja-jp": "ロック",
+                "ko-kr": "로크",
+                "es-mx": "Locke",
+                "pt-br": "Locke",
+                "de-de": "Locke",
+                "fr-fr": "Locke",
+                "ru-ru": "Локк",
+                "vi-vn": "Locke",
+                "tr-tr": "Locke",
+                "pl-pl": "Locke"
+              },
+              "text": {
+                "en": "abilities.W.cost_coefficients: [50.0, 55.0, 60.0, 65.0, 70.0, 75.0] → [60.0, 65.0, 70.0, 75.0, 80.0, 85.0]"
+              },
+              "kind": "changed",
+              "detectedAt": "2026-10-21T15:48:18.828108Z",
+              "isHotfix": false,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "champion",
+                  "slug": "locke",
+                  "name": "Locke",
+                  "known": true,
+                  "names": {
+                    "zh-tw": "洛克",
+                    "zh-cn": "灰烬驱魔人",
+                    "ja-jp": "ロック",
+                    "ko-kr": "로크",
+                    "es-mx": "Locke",
+                    "pt-br": "Locke",
+                    "de-de": "Locke",
+                    "fr-fr": "Locke",
+                    "ru-ru": "Локк",
+                    "vi-vn": "Locke",
+                    "tr-tr": "Locke",
+                    "pl-pl": "Locke"
+                  },
+                  "href": "/champions/locke"
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [
+                {
+                  "label": "abilities.W.cost_coefficients",
+                  "before": "[50.0, 55.0, 60.0, 65.0, 70.0, 75.0]",
+                  "after": "[60.0, 65.0, 70.0, 75.0, 80.0, 85.0]"
+                }
+              ],
+              "labels": [
+                "abilities.W.cost_coefficients"
+              ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            },
+            {
+              "subject": {
+                "en": "Wukong",
+                "zh-tw": "悟空",
+                "zh-cn": "齐天大圣",
+                "ja-jp": "ウーコン",
+                "ko-kr": "오공",
+                "es-mx": "Wukong",
+                "pt-br": "Wukong",
+                "de-de": "Wukong",
+                "fr-fr": "Wukong",
+                "ru-ru": "Вуконг",
+                "vi-vn": "Ngộ Không",
+                "tr-tr": "Wukong",
+                "pl-pl": "Wukong"
+              },
+              "text": {
+                "en": "base_stats.healthRegen: 0.699999988079071 → 1.100000023841858"
+              },
+              "kind": "changed",
+              "detectedAt": "2026-10-21T15:48:18.828108Z",
+              "isHotfix": false,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "champion",
+                  "slug": "monkeyking",
+                  "name": "Wukong",
+                  "known": true,
+                  "names": {
+                    "zh-tw": "悟空",
+                    "zh-cn": "齐天大圣",
+                    "ja-jp": "ウーコン",
+                    "ko-kr": "오공",
+                    "es-mx": "Wukong",
+                    "pt-br": "Wukong",
+                    "de-de": "Wukong",
+                    "fr-fr": "Wukong",
+                    "ru-ru": "Вуконг",
+                    "vi-vn": "Ngộ Không",
+                    "tr-tr": "Wukong",
+                    "pl-pl": "Wukong"
+                  },
+                  "href": "/champions/monkeyking"
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [
+                {
+                  "label": "base_stats.healthRegen",
+                  "before": "0.699999988079071",
+                  "after": "1.100000023841858"
+                }
+              ],
+              "labels": [
+                "base_stats.healthRegen"
+              ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            },
+            {
+              "subject": {
+                "en": "Sion",
+                "zh-tw": "賽恩",
+                "zh-cn": "亡灵战神",
+                "ja-jp": "サイオン",
+                "ko-kr": "사이온",
+                "es-mx": "Sion",
+                "pt-br": "Sion",
+                "de-de": "Sion",
+                "fr-fr": "Sion",
+                "ru-ru": "Сион",
+                "vi-vn": "Sion",
+                "tr-tr": "Sion",
+                "pl-pl": "Sion"
+              },
+              "text": {
+                "en": "base_stats.healthPerLevel: 87.0 → 95.0"
+              },
+              "kind": "changed",
+              "detectedAt": "2026-10-21T15:48:18.828108Z",
+              "isHotfix": false,
+              "landedFromPbe": true,
+              "targets": [
+                {
+                  "type": "champion",
+                  "slug": "sion",
+                  "name": "Sion",
+                  "known": true,
+                  "names": {
+                    "zh-tw": "賽恩",
+                    "zh-cn": "亡灵战神",
+                    "ja-jp": "サイオン",
+                    "ko-kr": "사이온",
+                    "es-mx": "Sion",
+                    "pt-br": "Sion",
+                    "de-de": "Sion",
+                    "fr-fr": "Sion",
+                    "ru-ru": "Сион",
+                    "vi-vn": "Sion",
+                    "tr-tr": "Sion",
+                    "pl-pl": "Sion"
+                  },
+                  "href": "/champions/sion"
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [
+                {
+                  "label": "base_stats.healthPerLevel",
+                  "before": "87.0",
+                  "after": "95.0"
+                }
+              ],
+              "labels": [
+                "base_stats.healthPerLevel"
+              ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            },
+            {
+              "subject": {
+                "en": "Viktor",
+                "zh-tw": "維克特",
+                "zh-cn": "奥术先驱",
+                "ja-jp": "ビクター",
+                "ko-kr": "빅토르",
+                "es-mx": "Viktor",
+                "pt-br": "Viktor",
+                "de-de": "Viktor",
+                "fr-fr": "Viktor",
+                "ru-ru": "Виктор",
+                "vi-vn": "Viktor",
+                "tr-tr": "Viktor",
+                "pl-pl": "Viktor"
+              },
+              "text": {
+                "en": "base_stats.moveSpeed: 335.0 → 330.0"
+              },
+              "kind": "changed",
+              "detectedAt": "2026-10-21T15:48:18.828108Z",
+              "isHotfix": false,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "champion",
+                  "slug": "viktor",
+                  "name": "Viktor",
+                  "known": true,
+                  "names": {
+                    "zh-tw": "維克特",
+                    "zh-cn": "奥术先驱",
+                    "ja-jp": "ビクター",
+                    "ko-kr": "빅토르",
+                    "es-mx": "Viktor",
+                    "pt-br": "Viktor",
+                    "de-de": "Viktor",
+                    "fr-fr": "Viktor",
+                    "ru-ru": "Виктор",
+                    "vi-vn": "Viktor",
+                    "tr-tr": "Viktor",
+                    "pl-pl": "Viktor"
+                  },
+                  "href": "/champions/viktor"
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [
+                {
+                  "label": "base_stats.moveSpeed",
+                  "before": "335.0",
+                  "after": "330.0"
+                }
+              ],
+              "labels": [
+                "base_stats.moveSpeed"
+              ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "new_items",
+          "title": "New Items",
+          "changes": [
+            {
+              "subject": {
+                "en": "Bastionbreaker",
+                "zh-tw": "破堡者",
+                "zh-cn": "破垒者",
+                "ja-jp": "バスティオンブレイカー",
+                "ko-kr": "요새파괴자",
+                "es-mx": "Rompebastiones",
+                "pt-br": "Quebra-Bastião",
+                "de-de": "Bastionsbrecher",
+                "fr-fr": "Briseur de bastion",
+                "ru-ru": "Гроза укреплений",
+                "vi-vn": "Lưỡi Hái Công Phá",
+                "tr-tr": "Hisaryıkan",
+                "pl-pl": "Łamacz Bastionów"
+              },
+              "text": {
+                "en": "description: 55 Attack Damage 22 Lethality 15 Ability Haste Shaped Charge (0s) Dealing Ability damage to a Champion or Epic Monster deals an additional true damage . Sabotage Taking down a champion within 3 seconds of damaging them grants Sabotage for 90 seconds. While you have Sabotage, your next Attack against an Epic Monster or Turret deals an additional true damage over 3 seconds. → 55 Attack Damage 18 Lethality 15 Ability Haste Shaped Charge (0s) Dealing Ability damage to a Champion or Epic Monster deals an additional true damage . Sabotage Taking down a champion within 3 seconds of damaging them grants Sabotage for ∞ seconds. While you have Sabotage, your next Attack against an Epic Monster or Turret deals an additional true damage over 3 seconds."
+              },
+              "kind": "changed",
+              "detectedAt": "2026-10-21T15:48:18.828108Z",
+              "isHotfix": false,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "item",
+                  "slug": "bastionbreaker",
+                  "name": "Bastionbreaker",
+                  "known": true,
+                  "names": {
+                    "zh-tw": "破堡者",
+                    "zh-cn": "破垒者",
+                    "ja-jp": "バスティオンブレイカー",
+                    "ko-kr": "요새파괴자",
+                    "es-mx": "Rompebastiones",
+                    "pt-br": "Quebra-Bastião",
+                    "de-de": "Bastionsbrecher",
+                    "fr-fr": "Briseur de bastion",
+                    "ru-ru": "Гроза укреплений",
+                    "vi-vn": "Lưỡi Hái Công Phá",
+                    "tr-tr": "Hisaryıkan",
+                    "pl-pl": "Łamacz Bastionów"
+                  },
+                  "href": "/items/2520"
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [
+                {
+                  "label": "description",
+                  "before": "55 Attack Damage 22 Lethality 15 Ability Haste Shaped Charge (0s) Dealing Ability damage to a Champion or Epic Monster deals an additional true damage . Sabotage Taking down a champion within 3 seconds of damaging them grants Sabotage for 90 seconds. While you have Sabotage, your next Attack against an Epic Monster or Turret deals an additional true damage over 3 seconds.",
+                  "after": "55 Attack Damage 18 Lethality 15 Ability Haste Shaped Charge (0s) Dealing Ability damage to a Champion or Epic Monster deals an additional true damage . Sabotage Taking down a champion within 3 seconds of damaging them grants Sabotage for ∞ seconds. While you have Sabotage, your next Attack against an Epic Monster or Turret deals an additional true damage over 3 seconds."
+                }
+              ],
+              "labels": [
+                "description"
+              ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            },
+            {
+              "subject": {
+                "en": "Dawncore",
+                "zh-tw": "破曉之核",
+                "zh-cn": "黎明核心",
+                "ja-jp": "ドーンコア",
+                "ko-kr": "새벽심장",
+                "es-mx": "Esfera del Amanecer",
+                "pt-br": "Auronúcleo",
+                "de-de": "Dämmerkern",
+                "fr-fr": "Cœur de l'aube",
+                "ru-ru": "Ядро рассвета",
+                "vi-vn": "Lõi Bình Minh",
+                "tr-tr": "Şafağın Özü",
+                "pl-pl": "Rdzeń Świtu"
+              },
+              "text": {
+                "en": "description: 45 Ability Power 12% Heal and Shield Power 200% Base Mana Regen First Light Gain 3% Heal and Shield Power and 10 Ability Power per 100% Base Mana Regen . → 45 Ability Power 12% Heal and Shield Power 200% Base Mana Regen First Light Gain 3% Heal and Shield Power and 15 Ability Power per 100% Base Mana Regen ."
+              },
+              "kind": "changed",
+              "detectedAt": "2026-10-21T15:48:18.828108Z",
+              "isHotfix": false,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "item",
+                  "slug": "dawncore",
+                  "name": "Dawncore",
+                  "known": true,
+                  "names": {
+                    "zh-tw": "破曉之核",
+                    "zh-cn": "黎明核心",
+                    "ja-jp": "ドーンコア",
+                    "ko-kr": "새벽심장",
+                    "es-mx": "Esfera del Amanecer",
+                    "pt-br": "Auronúcleo",
+                    "de-de": "Dämmerkern",
+                    "fr-fr": "Cœur de l'aube",
+                    "ru-ru": "Ядро рассвета",
+                    "vi-vn": "Lõi Bình Minh",
+                    "tr-tr": "Şafağın Özü",
+                    "pl-pl": "Rdzeń Świtu"
+                  },
+                  "href": "/items/226621"
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [
+                {
+                  "label": "description",
+                  "before": "45 Ability Power 12% Heal and Shield Power 200% Base Mana Regen First Light Gain 3% Heal and Shield Power and 10 Ability Power per 100% Base Mana Regen .",
+                  "after": "45 Ability Power 12% Heal and Shield Power 200% Base Mana Regen First Light Gain 3% Heal and Shield Power and 15 Ability Power per 100% Base Mana Regen .",
+                  "byLocale": {
+                    "de-de": {
+                      "before": "45 Fähigkeitsstärke 12 % Heil- und Schildkraft 200 % Grundwert für Manaregeneration Tagesanbruch Du erhältst 3 % Heil- und Schildkraft und 10 Fähigkeitsstärke pro 100 % des Grundwerts für Manaregeneration .",
+                      "after": "45 Fähigkeitsstärke 12 % Heil- und Schildkraft 200 % Grundwert für Manaregeneration Tagesanbruch Du erhältst 3 % Heil- und Schildkraft und 15 Fähigkeitsstärke pro 100 % des Grundwerts für Manaregeneration ."
+                    },
+                    "es-mx": {
+                      "before": "45 de Poder de Habilidad 12% de poder de curaciones y escudos 200% de Regen. de Maná Básica Primera Luz Obtienes un 3% de poder de curaciones y escudos y 10 de Poder de Habilidad por cada un 100% de Regen. de Maná básica .",
+                      "after": "45 de Poder de Habilidad 12% de poder de curaciones y escudos 200% de Regen. de Maná Básica Primera Luz Obtienes un 3% de poder de curaciones y escudos y 15 de Poder de Habilidad por cada un 100% de Regen. de Maná básica ."
+                    },
+                    "fr-fr": {
+                      "before": "+45 puissance +12% d'efficacité des soins et boucliers +200% de régénération de base du mana Première lumière Vous gagnez 3% d'efficacité des soins et boucliers et 10 puissance tous les 100% de régénération de base du mana .",
+                      "after": "+45 puissance +12% d'efficacité des soins et boucliers +200% de régénération de base du mana Première lumière Vous gagnez 3% d'efficacité des soins et boucliers et 15 puissance tous les 100% de régénération de base du mana ."
+                    },
+                    "ja-jp": {
+                      "before": "魔力 45 体力回復量とシールド量 12% 基本マナ自動回復 200% ファーストライト 基本マナ自動回復100% ごとに、 体力回復量およびシールド量が3% 、 魔力が10 増加する。",
+                      "after": "魔力 45 体力回復量とシールド量 12% 基本マナ自動回復 200% ファーストライト 基本マナ自動回復100% ごとに、 体力回復量およびシールド量が3% 、 魔力が15 増加する。"
+                    },
+                    "ko-kr": {
+                      "before": "주문력 45 체력 회복 및 보호막 12% 기본 마나 재생 200% 태초의 빛 기본 마나 재생 100% 당 체력 회복 및 보호막 효과가 3% , 주문력이 10 증가합니다.",
+                      "after": "주문력 45 체력 회복 및 보호막 12% 기본 마나 재생 200% 태초의 빛 기본 마나 재생 100% 당 체력 회복 및 보호막 효과가 3% , 주문력이 15 증가합니다."
+                    },
+                    "pl-pl": {
+                      "before": "45 pkt. mocy umiejętności 12% siły leczenia i tarcz 200% podstawowej regeneracji many Pierwsze Światło Zyskujesz 3% siły leczenia i tarcz oraz 10 pkt. mocy umiejętności za każde 100% podstawowej regeneracji many .",
+                      "after": "45 pkt. mocy umiejętności 12% siły leczenia i tarcz 200% podstawowej regeneracji many Pierwsze Światło Zyskujesz 3% siły leczenia i tarcz oraz 15 pkt. mocy umiejętności za każde 100% podstawowej regeneracji many ."
+                    },
+                    "pt-br": {
+                      "before": "45 de Poder de Habilidade 12% de Cura e Resistência do Escudo 200% de Regeneração de Mana base Primeira Luz Recebe 3% de cura e Resistência do Escudo e 10 de Poder de Habilidade a cada 100% de Regeneração de Mana base.",
+                      "after": "45 de Poder de Habilidade 12% de Cura e Resistência do Escudo 200% de Regeneração de Mana base Primeira Luz Recebe 3% de cura e Resistência do Escudo e 15 de Poder de Habilidade a cada 100% de Regeneração de Mana base."
+                    },
+                    "ru-ru": {
+                      "before": "45 силы умений 12% эффективности лечения и щитов 200% базового восстановления маны Первый луч Дает 3% эффективности лечения и щитов и 10 силы умений за каждые 100% баз. восст. маны .",
+                      "after": "45 силы умений 12% эффективности лечения и щитов 200% базового восстановления маны Первый луч Дает 3% эффективности лечения и щитов и 15 силы умений за каждые 100% баз. восст. маны ."
+                    },
+                    "tr-tr": {
+                      "before": "45 Yetenek Gücü %12 İyileştirme ve Kalkan Gücü %200 Taban Mana Yenilenmesi İlk Işık Her %100 Taban Mana Yenilenmesi başına %3 İyileştirme ve Kalkan Gücü ile 10 Yetenek Gücü kazandırır.",
+                      "after": "45 Yetenek Gücü %12 İyileştirme ve Kalkan Gücü %200 Taban Mana Yenilenmesi İlk Işık Her %100 Taban Mana Yenilenmesi başına %3 İyileştirme ve Kalkan Gücü ile 15 Yetenek Gücü kazandırır."
+                    },
+                    "vi-vn": {
+                      "before": "45 Sức Mạnh Phép Thuật 12% Sức Mạnh Lá Chắn và Hồi Máu 200% Hồi Năng Lượng Cơ Bản Nhất Quang Tăng 3% Sức Mạnh Hồi Máu & Tạo Lá Chắn và 10 Sức Mạnh Phép Thuật với mỗi 100% Hồi Năng Lượng Cơ Bản .",
+                      "after": "45 Sức Mạnh Phép Thuật 12% Sức Mạnh Lá Chắn và Hồi Máu 200% Hồi Năng Lượng Cơ Bản Nhất Quang Tăng 3% Sức Mạnh Hồi Máu & Tạo Lá Chắn và 15 Sức Mạnh Phép Thuật với mỗi 100% Hồi Năng Lượng Cơ Bản ."
+                    },
+                    "zh-cn": {
+                      "before": "45 法术强度 12% 治疗和护盾强度 200% 基础法力回复 最初之光 每 100%基础法力回复 获得 3%治疗和护盾强度 和 10法术强度 。",
+                      "after": "45 法术强度 12% 治疗和护盾强度 200% 基础法力回复 最初之光 每 100%基础法力回复 获得 3%治疗和护盾强度 和 15法术强度 。"
+                    },
+                    "zh-tw": {
+                      "before": "45 魔法攻擊 12% 治療及護盾強度 200% 基礎魔力回復 曙光 每有 100%基礎魔力回復 ，便增加 3%治療、護盾量 與 10魔攻 。",
+                      "after": "45 魔法攻擊 12% 治療及護盾強度 200% 基礎魔力回復 曙光 每有 100%基礎魔力回復 ，便增加 3%治療、護盾量 與 15魔攻 。"
+                    }
+                  }
+                }
+              ],
+              "labels": [
+                "description"
+              ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            },
+            {
+              "subject": {
+                "en": "Gluttonous Greaves",
+                "zh-tw": "貪婪護脛",
+                "zh-cn": "暴食胫甲",
+                "ja-jp": "グラトナス ブーツ",
+                "ko-kr": "탐욕의 군화",
+                "es-mx": "Grebas Glotonas",
+                "pt-br": "Grevas Vorazes",
+                "de-de": "Unersättliche Beinschienen",
+                "fr-fr": "Jambières gloutonnes",
+                "ru-ru": "Алчные наголенники",
+                "vi-vn": "Giày Phàm Ăn",
+                "tr-tr": "Açgözlü Çizmeleri",
+                "pl-pl": "Nagolenniki Pasibrzucha"
+              },
+              "text": {
+                "en": "cost: 1000 → 1100"
+              },
+              "kind": "changed",
+              "detectedAt": "2026-10-21T15:48:18.828108Z",
+              "isHotfix": false,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "item",
+                  "slug": "gluttonous-greaves",
+                  "name": "Gluttonous Greaves",
+                  "known": true,
+                  "names": {
+                    "zh-tw": "貪婪護脛",
+                    "zh-cn": "暴食胫甲",
+                    "ja-jp": "グラトナス ブーツ",
+                    "ko-kr": "탐욕의 군화",
+                    "es-mx": "Grebas Glotonas",
+                    "pt-br": "Grevas Vorazes",
+                    "de-de": "Unersättliche Beinschienen",
+                    "fr-fr": "Jambières gloutonnes",
+                    "ru-ru": "Алчные наголенники",
+                    "vi-vn": "Giày Phàm Ăn",
+                    "tr-tr": "Açgözlü Çizmeleri",
+                    "pl-pl": "Nagolenniki Pasibrzucha"
+                  },
+                  "href": "/items/3008"
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [
+                {
+                  "label": "cost",
+                  "before": "1000",
+                  "after": "1100"
+                }
+              ],
+              "labels": [
+                "cost"
+              ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            },
+            {
+              "subject": {
+                "en": "Immortal Path",
+                "zh-tw": "不朽之道",
+                "zh-cn": "不朽之路",
+                "ja-jp": "不滅の道",
+                "ko-kr": "불멸의 길",
+                "es-mx": "Camino Inmortal",
+                "pt-br": "Caminho Imortal",
+                "de-de": "Unsterblicher Pfad",
+                "fr-fr": "Voie immortelle",
+                "ru-ru": "Путь бессмертного",
+                "vi-vn": "Giày Bất Tử",
+                "tr-tr": "Ebedi Yol",
+                "pl-pl": "Nieśmiertelna Ścieżka"
+              },
+              "text": {
+                "en": "cost: 1000 → 1100"
+              },
+              "kind": "changed",
+              "detectedAt": "2026-10-21T15:48:18.828108Z",
+              "isHotfix": false,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "item",
+                  "slug": "immortal-path",
+                  "name": "Immortal Path",
+                  "known": true,
+                  "names": {
+                    "zh-tw": "不朽之道",
+                    "zh-cn": "不朽之路",
+                    "ja-jp": "不滅の道",
+                    "ko-kr": "불멸의 길",
+                    "es-mx": "Camino Inmortal",
+                    "pt-br": "Caminho Imortal",
+                    "de-de": "Unsterblicher Pfad",
+                    "fr-fr": "Voie immortelle",
+                    "ru-ru": "Путь бессмертного",
+                    "vi-vn": "Giày Bất Tử",
+                    "tr-tr": "Ebedi Yol",
+                    "pl-pl": "Nieśmiertelna Ścieżka"
+                  },
+                  "href": "/items/3168"
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [
+                {
+                  "label": "cost",
+                  "before": "1000",
+                  "after": "1100"
+                }
+              ],
+              "labels": [
+                "cost"
+              ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            },
+            {
+              "subject": {
+                "en": "Poro-Snax",
+                "zh-tw": "Poro-Snax",
+                "zh-cn": "Poro-Snax",
+                "ja-jp": "Poro-Snax",
+                "ko-kr": "Poro-Snax",
+                "es-mx": "Poro-Snax",
+                "pt-br": "Poro-Snax",
+                "de-de": "Poro-Snax",
+                "fr-fr": "Poro-Snax",
+                "ru-ru": "Poro-Snax",
+                "vi-vn": "Poro-Snax",
+                "tr-tr": "Poro-Snax",
+                "pl-pl": "Poro-Snax"
+              },
+              "text": {
+                "en": "description: Active - Consume: Serves a scrumptious scoop to a nearby Poro, causing it to grow in size. This savory blend of Avarosan hen and Freljordian herbs—now finished with a touch of refined Demacian sugarcraft—contains the essential nutrients necessary to keep your Poro positively radiant. All proceeds will be donated towards the Cloudfield Youth Choir. Help a Demacian child afford an etwahl, today! → Active - Consume: Serves a scrumptious scoop to a nearby Poro, causing it to grow in size. This dazzling confection, coated in sugar crystals, contains all the essential ingredients to keep a Poro sparkling from every angle. Best served under a spotlight. Side effects may include spontaneous dancing, irresistible stage presence, and a fever for the dance floor!"
+              },
+              "kind": "changed",
+              "detectedAt": "2026-10-21T15:48:18.828108Z",
+              "isHotfix": false,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "item",
+                  "slug": "poro-snax",
+                  "name": "Poro-Snax",
+                  "known": false,
+                  "names": {
+                    "zh-tw": "Poro-Snax",
+                    "zh-cn": "Poro-Snax",
+                    "ja-jp": "Poro-Snax",
+                    "ko-kr": "Poro-Snax",
+                    "es-mx": "Poro-Snax",
+                    "pt-br": "Poro-Snax",
+                    "de-de": "Poro-Snax",
+                    "fr-fr": "Poro-Snax",
+                    "ru-ru": "Poro-Snax",
+                    "vi-vn": "Poro-Snax",
+                    "tr-tr": "Poro-Snax",
+                    "pl-pl": "Poro-Snax"
+                  }
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [
+                {
+                  "label": "description",
+                  "before": "Active - Consume: Serves a scrumptious scoop to a nearby Poro, causing it to grow in size. This savory blend of Avarosan hen and Freljordian herbs—now finished with a touch of refined Demacian sugarcraft—contains the essential nutrients necessary to keep your Poro positively radiant. All proceeds will be donated towards the Cloudfield Youth Choir. Help a Demacian child afford an etwahl, today!",
+                  "after": "Active - Consume: Serves a scrumptious scoop to a nearby Poro, causing it to grow in size. This dazzling confection, coated in sugar crystals, contains all the essential ingredients to keep a Poro sparkling from every angle. Best served under a spotlight. Side effects may include spontaneous dancing, irresistible stage presence, and a fever for the dance floor!",
+                  "byLocale": {
+                    "de-de": {
+                      "before": "Aktiv – Konsumieren: Dient einem Poro in der Nähe als Leckerchen, das ihn größer werden lässt. Diese schmackhafte Mischung aus Avarosa-Hühnchen und Kräutern aus Freljord – geschmacklich abgerundet von demacianischen Zuckerbäckern – enthält alle wichtigen Nährstoffe, die dein Poro braucht, um kerngesund bleiben. Der gesamte Erlös wird an den Wolkenfelder Jugendchor gespendet. Hilf noch heute einem Kind aus Demacia, sich ein Etwahl leisten zu können!",
+                      "after": "Aktiv – Konsumieren: Dient einem Poro in der Nähe als Leckerchen, das ihn größer werden lässt. Diese umwerfende, mit Zuckerkristallen überzogene Süßigkeit enthält alle wichtigen Zutaten, um einen Poro aus jedem Blickwinkel funkeln zu lassen. Wird am besten unter einem Scheinwerfer serviert. Nebenwirkungen können spontanes Tanzen, eine unwiderstehliche Bühnenpräsenz und Tanzflächenfieber sein!"
+                    },
+                    "es-mx": {
+                      "before": "Activa, Consumir: Le obsequia una deliciosa galletita a un poro cercano y lo hace crecer. Una sabrosa mezcla de carne de gallina avarosana y hierbas frescas de El Fréljord, ahora con un toque de fina repostería demaciana. Contiene los nutrientes esenciales para que tu poro esté siempre radiante. Todas las ganancias se donarán al Coro Juvenil de Cloudfield. ¡Ayuda a un niño demaciano a comprarse un etwahl hoy mismo!",
+                      "after": "Activa, Consumir: Le obsequia una deliciosa galletita a un poro cercano y lo hace crecer. Este deslumbrante dulce, espolvoreado con cristales de azúcar, contiene todos los ingredientes esenciales para hacer que un poro brille desde todos los ángulos. Se disfruta mejor bajo un reflector. Los efectos secundarios pueden incluir baile espontáneo, una presencia escénica irresistible, ¡y unas ganas irrefrenables de salir a bailar!"
+                    },
+                    "fr-fr": {
+                      "before": "Propriété active - Consommation : sert une bonne ration à un Poro proche, ce qui le fait grandir. Ce mélange savoureux de poule avarosane et d'herbes du Freljord, désormais sublimé par une touche raffinée de confiserie demacienne, contient les nutriments essentiels pour aider votre Poro à garder tout son éclat. L'intégralité des bénéfices sera reversée au Chœur des jeunes de Nimbechamp. Aidez un enfant demacien à s'offrir un etwahl, aujourd'hui !",
+                      "after": "Propriété active - Consommation : Une bonne ration est servie à un Poro proche, ce qui le fait grandir. Cette confiserie étincelante, enrobée de cristaux de sucre, contient tous les ingrédients indispensables pour qu'un Poro brille de mille feux. À savourer sous les projecteurs. Les effets secondaires peuvent inclure une envie irrésistible de danser, une présence scénique exceptionnelle et une véritable fièvre du dancefloor !"
+                    },
+                    "ja-jp": {
+                      "before": "発動効果 - 消費: 近くにいるポロに美味しいおやつを食べさせてサイズを大きくする。 アヴァローサ産の鶏肉とフレヨルド産ハーブをブレンドして、仕上げに洗練されたデマーシアのシュガークラフトが追加された風味豊かな一品は、ポロをポジティブに輝かせるために必要な栄養をしっかり含んでいます。 収益はすべて、クラウドフィールド少年合唱団に寄付されます。デマーシアの子供たちにエトワールを届ける活動を、今すぐ支援しましょう！",
+                      "after": "発動効果 - 消費: 近くにいるポロに美味しいおやつを食べさせてサイズを大きくする。 砂糖のクリスタルでコーティングされたこの眩しいお菓子には、ポロがどこから見てもキラキラ輝けるようにするための材料が含まれている。スポットライトの下で食べるのがおススメ。副作用: 衝動的なダンス、ステージにおける圧倒的な存在感、そしてダンスフロアに対する情熱！"
+                    },
+                    "ko-kr": {
+                      "before": "사용 시 - 소모: 근처에 있는 포로에게 맛있는 간식을 주세요. 간식을 받은 포로가 커집니다. 아바로사 암탉과 프렐요드산 허브로 맛있게 조리되어 데마시아 설탕 공예가가 마무리한 영양 만점 요리. 포로에게 먹이면 포로의 털에 윤기가 흐릅니다. 수익금은 전액 클라우드필드 청소년 합창단에 기부됩니다. 데마시아 어린이가 에트왈을 장만할 수 있도록 도와주세요!",
+                      "after": "사용 시 - 소모: 주변에 있는 포로에게 맛있는 간식을 주세요. 간식을 받은 포로가 커집니다. 설탕 결정으로 둘러싸인 이 눈부신 과자에는 포로를 어느 각도에서나 반짝이게 해 주는 핵심 성분이 모두 담겨 있습니다. 스포트라이트 아래에서 맛봐야 제맛입니다. 단, 저절로 나오는 춤, 거부할 수 없는 무대 존재감 그리고 무대를 향한 뜨거운 열정이라는 부작용이 나타날 수 있습니다!"
+                    },
+                    "pl-pl": {
+                      "before": "Użycie — Zużyj: Serwuje przepyszną porcję pobliskiemu Poro, zwiększając jego rozmiary. Ta smakowita mieszanka avarosańskich kur i freljordzkich ziół — teraz z dodatkiem wyrafinowanego demaciańskiego cukiernictwa — zawiera niezbędne składniki odżywcze, dzięki którym twój Poro będzie promienieć z radości. Cały dochód zostanie przekazany na rzecz Młodzieżowego Chóru z Chmurłanu. Pomóż demaciańskiemu dziecku kupić etwahl!",
+                      "after": "Użycie — Zużyj: Serwuje przepyszną porcję pobliskiemu Poro, zwiększając jego rozmiary. Ten olśniewający, posypany cukrem smakołyk zawiera wszystkie niezbędne składniki, dzięki którym Poro będzie lśnić. Najlepiej smakuje w blasku reflektorów. Efekty uboczne mogą obejmować spontaniczny taniec, charyzmę na scenie i gorączkę parkietu!"
+                    },
+                    "pt-br": {
+                      "before": "Ativo – Consumir: Serve uma porção generosa a um Poro próximo, fazendo com que ele aumente de tamanho. Finalizada com um toque de Docemancia demaciana, esta saborosa mistura de galinha avarosiana com ervas freljordanas contém os nutrientes essenciais para manter seu Poro positivamente radiante. Toda a renda será doada para o Coro Juvenil de Campinuvem. Ajude uma criança demaciana a comprar um etwahl hoje mesmo!",
+                      "after": "Ativo – Consumir: Serve uma porção generosa a um Poro próximo, fazendo com que ele aumente de tamanho. Esta guloseima deslumbrante, coberta de cristais de açúcar, contém todos os ingredientes essenciais para manter um Poro brilhando de todos os ângulos. Ideal para os holofotes. Os efeitos colaterais podem incluir dança espontânea, presença de palco irresistível e uma febre pela pista de dança!"
+                    },
+                    "ru-ru": {
+                      "before": "Активно – поглощение: Вы подбрасываете горсть восхитительного лакомства ближайшему поро – и он растет в размерах. Это пикантное сочетание мяса аваросских курочек и фрельйордских трав, приправленное изысканными демасийскими сладостями, содержит все основные питательные элементы, что помогут вашим поро лучиться радостью. Все вырученные средства будут переданы Молодежному хору Клаудфилда. Помогите демасийскому ребенку накопить на этваль!",
+                      "after": "Активно – поглощение: Вы подбрасываете горсть восхитительного лакомства ближайшему поро, и он растет в размерах. Это потрясающее лакомство, покрытое кристалликами сахара, содержит все необходимые вещества для того, чтобы поро сиял с любого ракурса. Рекомендуется подавать при свете софитов. Может появиться внезапное желание пуститься в пляс, неотразимость на сцене и тяга отжигать на танцполе!"
+                    },
+                    "tr-tr": {
+                      "before": "Aktif - Tüket: Yakındaki bir poroya bu leziz yemden bir kaşık vererek onun büyümesine sebep olur. Avarosa tavuğu ile Freljord otlarından oluşan ve rafine Demacia şekerleriyle süslenmiş bu lezzetli karışım, poronun ışıldamasını sağlamak için gerekli temel besin değerlerine sahip. Tüm gelir Bulutçayır Gençlik Korosu'na bağışlanacak. Bugün bir Demacia'lı çocuğun etwahl almasına yardım et!",
+                      "after": "Aktif - Tüket: Yakındaki bir poroya bu leziz yemden bir kaşık vererek onun büyümesine sebep olur. Şeker kristalleriyle kaplı bu göz kamaştırıcı şekerleme, bir poronun tepeden tırnağa ışıldaması için gereken her malzemeyi içerir. Spot ışıkları altında servis edilmesi önerilir. Yan etkileri arasında aniden dans etmeye başlamak, karşı konulamaz bir sahne karizması ve dans pistine doyamamak bulunabilir."
+                    },
+                    "vi-vn": {
+                      "before": "Kích Hoạt - Tiêu Thụ: Thiết đãi chú Poro bên cạnh một bữa ăn tuyệt hảo, khiến nó lớn hơn. Sự hòa quyện đậm vị giữa gà Avarosa và thảo mộc Freljord này - nay được hoàn thiện với điểm nhấn từ nghệ thuật đường tinh luyện Demacia - chứa đầy dưỡng chất thiết yếu giúp Poro của bạn luôn rạng rỡ ngời ngời. Toàn bộ số tiền thu được sẽ được quyên góp cho Dàn Hợp Xướng Thiếu Niên Cloudfield. Hãy chung tay giúp một đứa trẻ Demacia mua được một cây etwahl ngay hôm nay!",
+                      "after": "Kích Hoạt - Tiêu Thụ: Thiết đãi chú Poro bên cạnh một bữa ăn tuyệt hảo, khiến nó lớn hơn. Món bánh lấp lánh phủ đầy tinh thể đường này chứa đủ mọi nguyên liệu cần thiết để giúp Poro tỏa sáng từ mọi góc nhìn. Ngon nhất khi được thưởng thức dưới ánh đèn sân khấu. Tác dụng phụ có thể bao gồm: bất chợt nhảy múa, thần thái sân khấu không thể cưỡng lại và cơn cuồng nhiệt muốn quẩy tung sàn nhảy!"
+                    },
+                    "zh-cn": {
+                      "before": "主动 - 消耗： 用一勺美味来招待附近的一只魄罗，来让它体型长大。 这道由阿瓦罗萨鸡与弗雷尔卓德香草——再添上一抹精致的德玛西亚糖花工艺——所搭配的美味，包含了多种必备精华营养素，绝对能让你的魄罗保持容光焕发。 所有收入都将被捐献给云丛青年合唱团。今天就帮一个德玛西亚孩童买下一架叆华！",
+                      "after": "主动 - 消耗： 用一勺美味来招待附近的一只魄罗，来让它体型长大。 这道裹满糖晶、令人惊叹的甜点，包含了所有必备精华营养素，绝对能让你的魄罗无死角地保持容光焕发。最好在聚光灯下享用。副作用可能包括自发跳舞，无法抗拒的舞台表演，以及对舞池的狂热！"
+                    },
+                    "zh-tw": {
+                      "before": "主動─消耗： 將一勺美味的飼料餵給附近的普羅，讓他越長越大。 這種可口飼料的主要成分是艾伐洛森母雞以及弗雷爾卓德藥草，並透過蒂瑪西亞糖藝精心製作，其富含的必要營養素保證能讓普羅容光煥發。 所有收益將全數捐贈給雲之地青年合唱團。幫助蒂瑪西亞孩子購買星之琴，今天就開始行動吧！",
+                      "after": "主動─消耗： 將一匙美味食物餵給附近的普羅，讓牠越長越大。 這款裹滿糖粒的甜點絢麗奪目，蘊含讓普羅從各個角度看都閃閃發亮的所有必備成分。在聚光燈下享用效果最佳。副作用可能包括不自覺地跳舞、無法抗拒的舞台魅力，以及對舞池的狂熱！"
+                    }
+                  }
+                }
+              ],
+              "labels": [
+                "description"
+              ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            }
+          ]
+        }
+      ],
+      "modeNotes": {
+        "mayhem": {
+          "source": "riot-notes",
+          "headliners": [
+            "K/DA",
+            "HEARTSTEEL",
+            "True Damage",
+            "Pentakill",
+            "Disco",
+            "Cafe Cuties",
+            "Bees",
+            "Command Line"
+          ],
+          "newAugments": [
+            {
+              "name": "Blue Barrier",
+              "rarity": "silver"
+            },
+            {
+              "name": "Flow of Spirit",
+              "rarity": "silver"
+            },
+            {
+              "name": "Fruitify",
+              "rarity": "silver"
+            },
+            {
+              "name": "Gift of the Drowned",
+              "rarity": "silver"
+            },
+            {
+              "name": "Hands Off The Talent",
+              "rarity": "silver"
+            },
+            {
+              "name": "Lich Brain",
+              "rarity": "silver"
+            },
+            {
+              "name": "Lonely Warrior",
+              "rarity": "silver"
+            },
+            {
+              "name": "No Mana, No Problem",
+              "rarity": "silver"
+            },
+            {
+              "name": "Sound Barrier",
+              "rarity": "silver"
+            },
+            {
+              "name": "Ultimate Recursion",
+              "rarity": "silver"
+            },
+            {
+              "name": "Arcane Axiom",
+              "rarity": "gold"
+            },
+            {
+              "name": "Armored Impact",
+              "rarity": "gold"
+            },
+            {
+              "name": "BEES!!!",
+              "rarity": "gold"
+            },
+            {
+              "name": "Brass Blast",
+              "rarity": "gold"
+            },
+            {
+              "name": "CRIMSON COBALT",
+              "rarity": "gold"
+            },
+            {
+              "name": "Double Time",
+              "rarity": "gold"
+            },
+            {
+              "name": "Enchanting Butterflies",
+              "rarity": "gold"
+            },
+            {
+              "name": "Get Jinxed",
+              "rarity": "gold"
+            },
+            {
+              "name": "Heavy Is The Crown",
+              "rarity": "gold"
+            },
+            {
+              "name": "Jeweled Bracelet",
+              "rarity": "gold"
+            },
+            {
+              "name": "Recoil",
+              "rarity": "gold"
+            },
+            {
+              "name": "Salvation",
+              "rarity": "gold"
+            },
+            {
+              "name": "Sap Magic",
+              "rarity": "gold"
+            },
+            {
+              "name": "Still Here",
+              "rarity": "gold"
+            },
+            {
+              "name": "Take’em Down Down Down",
+              "rarity": "gold"
+            },
+            {
+              "name": "The Boom and the Bass",
+              "rarity": "gold"
+            },
+            {
+              "name": "Tickle Monster",
+              "rarity": "gold"
+            },
+            {
+              "name": "Upgrade: Stormsurge",
+              "rarity": "gold"
+            },
+            {
+              "name": "Weapon Of Destiny",
+              "rarity": "gold"
+            },
+            {
+              "name": "Big Shot",
+              "rarity": "prismatic"
+            },
+            {
+              "name": "Bouncing Bees",
+              "rarity": "prismatic"
+            },
+            {
+              "name": "Group Hug",
+              "rarity": "prismatic"
+            },
+            {
+              "name": "Mosh Monster",
+              "rarity": "prismatic"
+            },
+            {
+              "name": "Third Times The Harm",
+              "rarity": "prismatic"
+            },
+            {
+              "name": "Totentanz",
+              "rarity": "prismatic"
+            }
+          ],
+          "removedAugments": [
+            "Combusting Interest",
+            "Crit 'n Cast",
+            "Critical Missile",
+            "Dimension Shift",
+            "DropBear",
+            "Dropkick",
+            "Fan the Hammer",
+            "Hide on Bush",
+            "High Roller",
+            "Our Healing",
+            "Poro Stampede",
+            "Spiritual Purification",
+            "Ult Bot"
+          ],
+          "counts": {
+            "headliners": 8,
+            "newAugments": 35,
+            "removedAugments": 13,
+            "newByRarity": {
+              "silver": 10,
+              "gold": 19,
+              "prismatic": 6
+            }
+          },
+          "lead": {
+            "en": "Welcome to the latest ARAM Mayhem release - “Journey to Stardom”. The stars have certainly come out to play as each game of Mayhem will now feature a Headliner performance that applies a unique twist to the rules of each game.",
+            "zh-tw": "歡迎來到最新的「隨機單中：大混戰」版本：星途璀璨。眾星雲集，閃耀登場！",
+            "ja-jp": "最新のランダムミッド：メイヘム「スターダムへの道」へようこそ。メイヘムの各ゲームでは、ヘッドライナーによるパフォーマンスが披露され、試合のルールにユニークなひねりが加えられます。",
+            "ko-kr": "무작위 총력전 아수라장에 새로 출시된 '스타덤을 향한 여정'에 오신 것을 환영합니다. 스타들이 실력을 뽐내러 무대에 올랐습니다.",
+            "es-mx": "Les damos la bienvenida al último lanzamiento de ARAM: Caos: ''Camino al Estrellato''. No cabe duda de que las estrellas salieron a jugar, ya que cada partida de Caos ahora contará con la presentación de un Artista Principal que le dará un giro único a las reglas de cada partida.",
+            "pt-br": "Boas-vindas ao mais recente lançamento do ARAM: Desordem: \"Jornada ao Estrelato\"! As estrelas com certeza vieram para brilhar, pois cada partida de Desordem agora terá um Headliner que traz uma reviravolta única para as regras de cada partida.",
+            "de-de": "Willkommen zur neuesten Version von „ARAM: Chaos“ – „Der Weg zum Ruhm“. Die Stars sind definitiv in Spiellaune, denn jede Chaos-Partie bietet jetzt einen Headliner-Auftritt, der den Regeln jedes Matches eine einzigartige Wendung verleiht.",
+            "fr-fr": "Bienvenue dans la dernière sortie d’ARAM du chaos : « Voyage vers la célébrité ». Les têtes d'affiche sont de sortie !",
+            "ru-ru": "Встречайте новый выпуск \"ARAM: Хаос\" – \"Путь к славе\". И славы точно хватит на всех – в каждом матче \"Хаоса\" подвиги игроков будут воспевать хэдлайнеры, добавляющие в матч уникальные аспекты.",
+            "vi-vn": "Chào mừng bạn đến với phiên bản ARAM Hỗn Loạn mới nhất mang tên \"Hành Trình Đến Với Danh Vọng\". Các vì sao chắc chắn đã tề tựu để khuấy động cuộc chơi khi mỗi trận đấu Hỗn Loạn giờ đây sẽ có một màn trình diễn của Nghệ Sĩ Chính, mang đến những biến tấu quy tắc độc đáo cho từng ván đấu.",
+            "pl-pl": "Witajcie w najnowszej odsłonie ARAM-u: Chaos — „Drodze do Sławy”. Gwiazdy z pewnością zeszły na ziemię, by się bawić, bo każda gra Chaosu będzie teraz zawierać występ gwiazdy wieczoru, który w unikalny sposób zmieni zasady każdej gry."
+          }
+        }
+      },
+      "summary": {
+        "totalChanges": 13,
+        "byKind": {
+          "changed": 13
+        },
+        "byEntityType": {
+          "augment": 1,
+          "champion": 7,
+          "item": 5
+        },
+        "byLabel": {},
+        "damageRelevant": 0
+      }
+    },
     {
       "version": "26.20",
       "title": "League of Legends Patch 26.20 Notes",
@@ -27,7 +1243,15 @@
                 "zh-tw": "強化攻擊",
                 "zh-cn": "注魔",
                 "ja-jp": "パワーアップ",
-                "ko-kr": "도취"
+                "ko-kr": "도취",
+                "es-mx": "A Tope",
+                "pt-br": "Incremento",
+                "de-de": "Aufgetankt",
+                "fr-fr": "À plein gaz",
+                "ru-ru": "Прилив сил",
+                "vi-vn": "Tăng Lực",
+                "tr-tr": "Doping",
+                "pl-pl": "Pompa"
               },
               "text": {
                 "en": "tooltip: On-Hit consume Mana to deal magic damage , this damage can Critically Strike . Damage Dealt: Mana Consumed: → On-Hit deal magic damage , this damage can Critically Strike . Damage Dealt:"
@@ -46,7 +1270,15 @@
                     "zh-tw": "強化攻擊",
                     "zh-cn": "注魔",
                     "ja-jp": "パワーアップ",
-                    "ko-kr": "도취"
+                    "ko-kr": "도취",
+                    "es-mx": "A Tope",
+                    "pt-br": "Incremento",
+                    "de-de": "Aufgetankt",
+                    "fr-fr": "À plein gaz",
+                    "ru-ru": "Прилив сил",
+                    "vi-vn": "Tăng Lực",
+                    "tr-tr": "Doping",
+                    "pl-pl": "Pompa"
                   },
                   "href": "/augments/juiced"
                 }
@@ -71,13 +1303,21 @@
             {
               "subject": {
                 "en": "Sonic Boom",
-                "zh-tw": "Sonic Boom",
-                "zh-cn": "Sonic Boom",
-                "ja-jp": "Sonic Boom",
-                "ko-kr": "Sonic Boom"
+                "zh-tw": "餘音震盪",
+                "zh-cn": "天音爆",
+                "ja-jp": "ソニックブーム",
+                "ko-kr": "음속 폭발",
+                "es-mx": "Explosión Sónica",
+                "pt-br": "Explosão Sônica",
+                "de-de": "Schallexplosion",
+                "fr-fr": "Protections létales",
+                "ru-ru": "Звуковой удар",
+                "vi-vn": "Vụ Nổ Siêu Thanh",
+                "tr-tr": "Ses Patlaması",
+                "pl-pl": "Grom Dźwiękowy"
               },
               "text": {
-                "en": "name: Buffing, healing , or Shielding your ally deals true damage and Slows enemies surrounding them by % for 2 seconds ( seconds Cooldown). Damage Dealt: → Sonic Boom"
+                "en": "name: Buffing, healing , or Shielding your ally deals true damage and Slows enemies surrounding them by for 2 seconds ( seconds Cooldown). Damage Dealt: → Sonic Boom"
               },
               "kind": "changed",
               "detectedAt": "2026-10-10T17:24:12.329142Z",
@@ -90,10 +1330,18 @@
                   "name": "Sonic Boom",
                   "known": true,
                   "names": {
-                    "zh-tw": "Sonic Boom",
-                    "zh-cn": "Sonic Boom",
-                    "ja-jp": "Sonic Boom",
-                    "ko-kr": "Sonic Boom"
+                    "zh-tw": "餘音震盪",
+                    "zh-cn": "天音爆",
+                    "ja-jp": "ソニックブーム",
+                    "ko-kr": "음속 폭발",
+                    "es-mx": "Explosión Sónica",
+                    "pt-br": "Explosão Sônica",
+                    "de-de": "Schallexplosion",
+                    "fr-fr": "Protections létales",
+                    "ru-ru": "Звуковой удар",
+                    "vi-vn": "Vụ Nổ Siêu Thanh",
+                    "tr-tr": "Ses Patlaması",
+                    "pl-pl": "Grom Dźwiękowy"
                   },
                   "href": "/augments/sonic-boom"
                 }
@@ -102,7 +1350,7 @@
               "metrics": [
                 {
                   "label": "name",
-                  "before": "Buffing, healing , or Shielding your ally deals true damage and Slows enemies surrounding them by % for 2 seconds ( seconds Cooldown). Damage Dealt:",
+                  "before": "Buffing, healing , or Shielding your ally deals true damage and Slows enemies surrounding them by for 2 seconds ( seconds Cooldown). Damage Dealt:",
                   "after": "Sonic Boom"
                 }
               ],
@@ -124,10 +1372,18 @@
             {
               "subject": {
                 "en": "Ashe",
-                "zh-tw": "Ashe",
-                "zh-cn": "Ashe",
-                "ja-jp": "Ashe",
-                "ko-kr": "Ashe"
+                "zh-tw": "艾希",
+                "zh-cn": "寒冰射手",
+                "ja-jp": "アッシュ",
+                "ko-kr": "애쉬",
+                "es-mx": "Ashe",
+                "pt-br": "Ashe",
+                "de-de": "Ashe",
+                "fr-fr": "Ashe",
+                "ru-ru": "Эш",
+                "vi-vn": "Ashe",
+                "tr-tr": "Ashe",
+                "pl-pl": "Ashe"
               },
               "text": {
                 "en": "base_stats.attackDamagePerLevel: 3.5 → 3.0"
@@ -143,10 +1399,18 @@
                   "name": "Ashe",
                   "known": true,
                   "names": {
-                    "zh-tw": "Ashe",
-                    "zh-cn": "Ashe",
-                    "ja-jp": "Ashe",
-                    "ko-kr": "Ashe"
+                    "zh-tw": "艾希",
+                    "zh-cn": "寒冰射手",
+                    "ja-jp": "アッシュ",
+                    "ko-kr": "애쉬",
+                    "es-mx": "Ashe",
+                    "pt-br": "Ashe",
+                    "de-de": "Ashe",
+                    "fr-fr": "Ashe",
+                    "ru-ru": "Эш",
+                    "vi-vn": "Ashe",
+                    "tr-tr": "Ashe",
+                    "pl-pl": "Ashe"
                   },
                   "href": "/champions/ashe"
                 }
@@ -171,10 +1435,18 @@
             {
               "subject": {
                 "en": "Cassiopeia",
-                "zh-tw": "Cassiopeia",
-                "zh-cn": "Cassiopeia",
-                "ja-jp": "Cassiopeia",
-                "ko-kr": "Cassiopeia"
+                "zh-tw": "卡莎碧雅",
+                "zh-cn": "魔蛇之拥",
+                "ja-jp": "カシオペア",
+                "ko-kr": "카시오페아",
+                "es-mx": "Cassiopeia",
+                "pt-br": "Cassiopeia",
+                "de-de": "Cassiopeia",
+                "fr-fr": "Cassiopeia",
+                "ru-ru": "Кассиопея",
+                "vi-vn": "Cassiopeia",
+                "tr-tr": "Cassiopeia",
+                "pl-pl": "Cassiopeia"
               },
               "text": {
                 "en": "abilities.W.cooldown_coefficients: [24.0, 22.0, 20.0, 18.0, 16.0, 14.0] → [24.0, 22.0, 20.0, 18.0, 16.0, 16.0]; base_stats.health: 630.0 → 610.0"
@@ -190,10 +1462,18 @@
                   "name": "Cassiopeia",
                   "known": true,
                   "names": {
-                    "zh-tw": "Cassiopeia",
-                    "zh-cn": "Cassiopeia",
-                    "ja-jp": "Cassiopeia",
-                    "ko-kr": "Cassiopeia"
+                    "zh-tw": "卡莎碧雅",
+                    "zh-cn": "魔蛇之拥",
+                    "ja-jp": "カシオペア",
+                    "ko-kr": "카시오페아",
+                    "es-mx": "Cassiopeia",
+                    "pt-br": "Cassiopeia",
+                    "de-de": "Cassiopeia",
+                    "fr-fr": "Cassiopeia",
+                    "ru-ru": "Кассиопея",
+                    "vi-vn": "Cassiopeia",
+                    "tr-tr": "Cassiopeia",
+                    "pl-pl": "Cassiopeia"
                   },
                   "href": "/champions/cassiopeia"
                 }
@@ -224,10 +1504,18 @@
             {
               "subject": {
                 "en": "K'Sante",
-                "zh-tw": "K'Sante",
-                "zh-cn": "K'Sante",
-                "ja-jp": "K'Sante",
-                "ko-kr": "K'Sante"
+                "zh-tw": "卡桑帝",
+                "zh-cn": "纳祖芒荣耀",
+                "ja-jp": "カ・サンテ",
+                "ko-kr": "크산테",
+                "es-mx": "K'Sante",
+                "pt-br": "K'Sante",
+                "de-de": "K'Sante",
+                "fr-fr": "K'Santé",
+                "ru-ru": "К'Санте",
+                "vi-vn": "K'Sante",
+                "tr-tr": "K'Sante",
+                "pl-pl": "K'Sante"
               },
               "text": {
                 "en": "abilities.W.cost_coefficients: [40.0, 45.0, 50.0, 55.0, 60.0, 65.0] → [45.0, 50.0, 55.0, 60.0, 65.0, 70.0]"
@@ -243,10 +1531,18 @@
                   "name": "K'Sante",
                   "known": true,
                   "names": {
-                    "zh-tw": "K'Sante",
-                    "zh-cn": "K'Sante",
-                    "ja-jp": "K'Sante",
-                    "ko-kr": "K'Sante"
+                    "zh-tw": "卡桑帝",
+                    "zh-cn": "纳祖芒荣耀",
+                    "ja-jp": "カ・サンテ",
+                    "ko-kr": "크산테",
+                    "es-mx": "K'Sante",
+                    "pt-br": "K'Sante",
+                    "de-de": "K'Sante",
+                    "fr-fr": "K'Santé",
+                    "ru-ru": "К'Санте",
+                    "vi-vn": "K'Sante",
+                    "tr-tr": "K'Sante",
+                    "pl-pl": "K'Sante"
                   },
                   "href": "/champions/ksante"
                 }
@@ -271,10 +1567,18 @@
             {
               "subject": {
                 "en": "Lucian",
-                "zh-tw": "Lucian",
-                "zh-cn": "Lucian",
-                "ja-jp": "Lucian",
-                "ko-kr": "Lucian"
+                "zh-tw": "路西恩",
+                "zh-cn": "圣枪游侠",
+                "ja-jp": "ルシアン",
+                "ko-kr": "루시안",
+                "es-mx": "Lucian",
+                "pt-br": "Lucian",
+                "de-de": "Lucian",
+                "fr-fr": "Lucian",
+                "ru-ru": "Люциан",
+                "vi-vn": "Lucian",
+                "tr-tr": "Lucian",
+                "pl-pl": "Lucian"
               },
               "text": {
                 "en": "base_stats.attackDamagePerLevel: 2.5 → 2.9000000953674316"
@@ -290,10 +1594,18 @@
                   "name": "Lucian",
                   "known": true,
                   "names": {
-                    "zh-tw": "Lucian",
-                    "zh-cn": "Lucian",
-                    "ja-jp": "Lucian",
-                    "ko-kr": "Lucian"
+                    "zh-tw": "路西恩",
+                    "zh-cn": "圣枪游侠",
+                    "ja-jp": "ルシアン",
+                    "ko-kr": "루시안",
+                    "es-mx": "Lucian",
+                    "pt-br": "Lucian",
+                    "de-de": "Lucian",
+                    "fr-fr": "Lucian",
+                    "ru-ru": "Люциан",
+                    "vi-vn": "Lucian",
+                    "tr-tr": "Lucian",
+                    "pl-pl": "Lucian"
                   },
                   "href": "/champions/lucian"
                 }
@@ -318,10 +1630,18 @@
             {
               "subject": {
                 "en": "Mordekaiser",
-                "zh-tw": "Mordekaiser",
-                "zh-cn": "Mordekaiser",
-                "ja-jp": "Mordekaiser",
-                "ko-kr": "Mordekaiser"
+                "zh-tw": "魔鬥凱薩",
+                "zh-cn": "铁铠冥魂",
+                "ja-jp": "モルデカイザー",
+                "ko-kr": "모데카이저",
+                "es-mx": "Mordekaiser",
+                "pt-br": "Mordekaiser",
+                "de-de": "Mordekaiser",
+                "fr-fr": "Mordekaiser",
+                "ru-ru": "Мордекайзер",
+                "vi-vn": "Mordekaiser",
+                "tr-tr": "Mordekaiser",
+                "pl-pl": "Mordekaiser"
               },
               "text": {
                 "en": "abilities.R.cooldown_coefficients: [140.0, 120.0, 100.0, 90.0, 80.0, 8.0] → [120.0, 110.0, 100.0, 100.0, 100.0, 100.0]"
@@ -337,10 +1657,18 @@
                   "name": "Mordekaiser",
                   "known": true,
                   "names": {
-                    "zh-tw": "Mordekaiser",
-                    "zh-cn": "Mordekaiser",
-                    "ja-jp": "Mordekaiser",
-                    "ko-kr": "Mordekaiser"
+                    "zh-tw": "魔鬥凱薩",
+                    "zh-cn": "铁铠冥魂",
+                    "ja-jp": "モルデカイザー",
+                    "ko-kr": "모데카이저",
+                    "es-mx": "Mordekaiser",
+                    "pt-br": "Mordekaiser",
+                    "de-de": "Mordekaiser",
+                    "fr-fr": "Mordekaiser",
+                    "ru-ru": "Мордекайзер",
+                    "vi-vn": "Mordekaiser",
+                    "tr-tr": "Mordekaiser",
+                    "pl-pl": "Mordekaiser"
                   },
                   "href": "/champions/mordekaiser"
                 }
@@ -365,10 +1693,18 @@
             {
               "subject": {
                 "en": "Swain",
-                "zh-tw": "Swain",
-                "zh-cn": "Swain",
-                "ja-jp": "Swain",
-                "ko-kr": "Swain"
+                "zh-tw": "斯溫",
+                "zh-cn": "诺克萨斯统领",
+                "ja-jp": "スウェイン",
+                "ko-kr": "스웨인",
+                "es-mx": "Swain",
+                "pt-br": "Swain",
+                "de-de": "Swain",
+                "fr-fr": "Swain",
+                "ru-ru": "Свейн",
+                "vi-vn": "Swain",
+                "tr-tr": "Swain",
+                "pl-pl": "Swain"
               },
               "text": {
                 "en": "abilities.W.cooldown_coefficients: [22.0, 21.0, 20.0, 19.0, 18.0, 18.0] → [20.0, 19.0, 18.0, 17.0, 16.0, 15.0]; abilities.W.range: [5500.0, 6000.0, 6500.0, 7000.0, 7500.0, 7500.0] → [5500.0, 6000.0, 6500.0, 7000.0, 7500.0, 8000.0]; base_stats.armor: 25.0 → 23.0; base_stats.magicResistance: 31.0 → 34.0"
@@ -384,10 +1720,18 @@
                   "name": "Swain",
                   "known": true,
                   "names": {
-                    "zh-tw": "Swain",
-                    "zh-cn": "Swain",
-                    "ja-jp": "Swain",
-                    "ko-kr": "Swain"
+                    "zh-tw": "斯溫",
+                    "zh-cn": "诺克萨斯统领",
+                    "ja-jp": "スウェイン",
+                    "ko-kr": "스웨인",
+                    "es-mx": "Swain",
+                    "pt-br": "Swain",
+                    "de-de": "Swain",
+                    "fr-fr": "Swain",
+                    "ru-ru": "Свейн",
+                    "vi-vn": "Swain",
+                    "tr-tr": "Swain",
+                    "pl-pl": "Swain"
                   },
                   "href": "/champions/swain"
                 }
@@ -430,10 +1774,18 @@
             {
               "subject": {
                 "en": "Vayne",
-                "zh-tw": "Vayne",
-                "zh-cn": "Vayne",
-                "ja-jp": "Vayne",
-                "ko-kr": "Vayne"
+                "zh-tw": "汎",
+                "zh-cn": "暗夜猎手",
+                "ja-jp": "ヴェイン",
+                "ko-kr": "베인",
+                "es-mx": "Vayne",
+                "pt-br": "Vayne",
+                "de-de": "Vayne",
+                "fr-fr": "Vayne",
+                "ru-ru": "Вейн",
+                "vi-vn": "Vayne",
+                "tr-tr": "Vayne",
+                "pl-pl": "Vayne"
               },
               "text": {
                 "en": "abilities.Q.cost_coefficients: [46.0, 42.0, 38.0, 34.0, 30.0, 26.0] → [30.0, 30.0, 30.0, 30.0, 30.0, 30.0]; base_stats.healthRegen: 0.800000011920929 → 1.100000023841858; base_stats.healthRegenPerLevel: 0.10000000149011612 → 0.07999999821186066"
@@ -449,10 +1801,18 @@
                   "name": "Vayne",
                   "known": true,
                   "names": {
-                    "zh-tw": "Vayne",
-                    "zh-cn": "Vayne",
-                    "ja-jp": "Vayne",
-                    "ko-kr": "Vayne"
+                    "zh-tw": "汎",
+                    "zh-cn": "暗夜猎手",
+                    "ja-jp": "ヴェイン",
+                    "ko-kr": "베인",
+                    "es-mx": "Vayne",
+                    "pt-br": "Vayne",
+                    "de-de": "Vayne",
+                    "fr-fr": "Vayne",
+                    "ru-ru": "Вейн",
+                    "vi-vn": "Vayne",
+                    "tr-tr": "Vayne",
+                    "pl-pl": "Vayne"
                   },
                   "href": "/champions/vayne"
                 }
@@ -494,105 +1854,19 @@
           "changes": [
             {
               "subject": {
-                "en": "Banshee's Veil",
-                "zh-tw": "Banshee's Veil",
-                "zh-cn": "Banshee's Veil",
-                "ja-jp": "Banshee's Veil",
-                "ko-kr": "Banshee's Veil"
-              },
-              "text": {
-                "en": "categories: ['SpellBlock', 'HealthRegen', 'SpellDamage'] → ['Health', 'SpellBlock', 'HealthRegen']"
-              },
-              "kind": "changed",
-              "detectedAt": "2026-10-08T22:29:46.567497Z",
-              "isHotfix": false,
-              "landedFromPbe": false,
-              "targets": [
-                {
-                  "type": "item",
-                  "slug": "banshee-s-veil",
-                  "name": "Banshee's Veil",
-                  "known": true,
-                  "names": {
-                    "zh-tw": "Banshee's Veil",
-                    "zh-cn": "Banshee's Veil",
-                    "ja-jp": "Banshee's Veil",
-                    "ko-kr": "Banshee's Veil"
-                  },
-                  "href": "/items/773102"
-                }
-              ],
-              "relatedEntities": [],
-              "metrics": [
-                {
-                  "label": "categories",
-                  "before": "['SpellBlock', 'HealthRegen', 'SpellDamage']",
-                  "after": "['Health', 'SpellBlock', 'HealthRegen']"
-                }
-              ],
-              "labels": [
-                "categories"
-              ],
-              "impact": {
-                "damageRelevant": false,
-                "modelSignals": [],
-                "engineRefs": []
-              }
-            },
-            {
-              "subject": {
-                "en": "Force of Nature",
-                "zh-tw": "Force of Nature",
-                "zh-cn": "Force of Nature",
-                "ja-jp": "Force of Nature",
-                "ko-kr": "Force of Nature"
-              },
-              "text": {
-                "en": "description: 76 Magic Resist 8% Move Speed 20 Health Regen per 5 seconds Steadfast : Regenerate an additional health per 5 seconds. → 76 Magic Resist 8% Move Speed 40 Health Regen per 5 seconds Steadfast : Regenerate an additional health per 5 seconds."
-              },
-              "kind": "changed",
-              "detectedAt": "2026-10-08T22:29:46.567497Z",
-              "isHotfix": false,
-              "landedFromPbe": false,
-              "targets": [
-                {
-                  "type": "item",
-                  "slug": "force-of-nature",
-                  "name": "Force of Nature",
-                  "known": true,
-                  "names": {
-                    "zh-tw": "Force of Nature",
-                    "zh-cn": "Force of Nature",
-                    "ja-jp": "Force of Nature",
-                    "ko-kr": "Force of Nature"
-                  },
-                  "href": "/items/773064"
-                }
-              ],
-              "relatedEntities": [],
-              "metrics": [
-                {
-                  "label": "description",
-                  "before": "76 Magic Resist 8% Move Speed 20 Health Regen per 5 seconds Steadfast : Regenerate an additional health per 5 seconds.",
-                  "after": "76 Magic Resist 8% Move Speed 40 Health Regen per 5 seconds Steadfast : Regenerate an additional health per 5 seconds."
-                }
-              ],
-              "labels": [
-                "description"
-              ],
-              "impact": {
-                "damageRelevant": false,
-                "modelSignals": [],
-                "engineRefs": []
-              }
-            },
-            {
-              "subject": {
                 "en": "Hextech Rocketbelt",
-                "zh-tw": "Hextech Rocketbelt",
-                "zh-cn": "Hextech Rocketbelt",
-                "ja-jp": "Hextech Rocketbelt",
-                "ko-kr": "Hextech Rocketbelt"
+                "zh-tw": "海克斯科技火箭腰帶",
+                "zh-cn": "海克斯科技火箭腰带",
+                "ja-jp": "ヘクステック ロケットベルト",
+                "ko-kr": "마법공학 로켓 벨트",
+                "es-mx": "Cinturón Cohete Hextech",
+                "pt-br": "Explocinturão Hextec",
+                "de-de": "Hextech-Raketengürtel",
+                "fr-fr": "Ceinture-roquette Hextech",
+                "ru-ru": "Хекстековый ракетный ремень",
+                "vi-vn": "Đai Tên Lửa Hextech",
+                "tr-tr": "Hextech Füzekemer",
+                "pl-pl": "Hextechowy Pas Rakietowy"
               },
               "text": {
                 "en": "description: 95 Ability Power 400 Health 20 Ability Haste Active - Supersonic: Dash in target direction, unleashing an arc of magic missiles that deal damage. → 95 Ability Power 400 Health 10 Ability Haste Active - Supersonic: Dash in target direction, unleashing an arc of magic missiles that deal damage."
@@ -608,10 +1882,18 @@
                   "name": "Hextech Rocketbelt",
                   "known": true,
                   "names": {
-                    "zh-tw": "Hextech Rocketbelt",
-                    "zh-cn": "Hextech Rocketbelt",
-                    "ja-jp": "Hextech Rocketbelt",
-                    "ko-kr": "Hextech Rocketbelt"
+                    "zh-tw": "海克斯科技火箭腰帶",
+                    "zh-cn": "海克斯科技火箭腰带",
+                    "ja-jp": "ヘクステック ロケットベルト",
+                    "ko-kr": "마법공학 로켓 벨트",
+                    "es-mx": "Cinturón Cohete Hextech",
+                    "pt-br": "Explocinturão Hextec",
+                    "de-de": "Hextech-Raketengürtel",
+                    "fr-fr": "Ceinture-roquette Hextech",
+                    "ru-ru": "Хекстековый ракетный ремень",
+                    "vi-vn": "Đai Tên Lửa Hextech",
+                    "tr-tr": "Hextech Füzekemer",
+                    "pl-pl": "Hextechowy Pas Rakietowy"
                   },
                   "href": "/items/223152"
                 }
@@ -621,101 +1903,57 @@
                 {
                   "label": "description",
                   "before": "95 Ability Power 400 Health 20 Ability Haste Active - Supersonic: Dash in target direction, unleashing an arc of magic missiles that deal damage.",
-                  "after": "95 Ability Power 400 Health 10 Ability Haste Active - Supersonic: Dash in target direction, unleashing an arc of magic missiles that deal damage."
-                }
-              ],
-              "labels": [
-                "description"
-              ],
-              "impact": {
-                "damageRelevant": false,
-                "modelSignals": [],
-                "engineRefs": []
-              }
-            },
-            {
-              "subject": {
-                "en": "Hextech Rocketbelt",
-                "zh-tw": "Hextech Rocketbelt",
-                "zh-cn": "Hextech Rocketbelt",
-                "ja-jp": "Hextech Rocketbelt",
-                "ko-kr": "Hextech Rocketbelt"
-              },
-              "text": {
-                "en": "description: 60 Ability Power 350 Health 20 Ability Haste Supersonic Dash in target direction, unleashing missiles that deal magic damage . → 60 Ability Power 350 Health 10 Ability Haste Supersonic Dash in target direction, unleashing missiles that deal magic damage ."
-              },
-              "kind": "changed",
-              "detectedAt": "2026-10-08T22:29:46.567497Z",
-              "isHotfix": false,
-              "landedFromPbe": true,
-              "targets": [
-                {
-                  "type": "item",
-                  "slug": "hextech-rocketbelt",
-                  "name": "Hextech Rocketbelt",
-                  "known": true,
-                  "names": {
-                    "zh-tw": "Hextech Rocketbelt",
-                    "zh-cn": "Hextech Rocketbelt",
-                    "ja-jp": "Hextech Rocketbelt",
-                    "ko-kr": "Hextech Rocketbelt"
-                  },
-                  "href": "/items/3152"
-                }
-              ],
-              "relatedEntities": [],
-              "metrics": [
-                {
-                  "label": "description",
-                  "before": "60 Ability Power 350 Health 20 Ability Haste Supersonic Dash in target direction, unleashing missiles that deal magic damage .",
-                  "after": "60 Ability Power 350 Health 10 Ability Haste Supersonic Dash in target direction, unleashing missiles that deal magic damage ."
-                }
-              ],
-              "labels": [
-                "description"
-              ],
-              "impact": {
-                "damageRelevant": false,
-                "modelSignals": [],
-                "engineRefs": []
-              }
-            },
-            {
-              "subject": {
-                "en": "Spirit Visage",
-                "zh-tw": "Spirit Visage",
-                "zh-cn": "Spirit Visage",
-                "ja-jp": "Spirit Visage",
-                "ko-kr": "Spirit Visage"
-              },
-              "text": {
-                "en": "description: 400 Health 55 Magic Resist 4 Health Regen per 5 seconds 20 . → 400 Health 55 Magic Resist 20 Health Regen per 5 seconds 20 ."
-              },
-              "kind": "changed",
-              "detectedAt": "2026-10-08T22:29:46.567497Z",
-              "isHotfix": false,
-              "landedFromPbe": false,
-              "targets": [
-                {
-                  "type": "item",
-                  "slug": "spirit-visage",
-                  "name": "Spirit Visage",
-                  "known": true,
-                  "names": {
-                    "zh-tw": "Spirit Visage",
-                    "zh-cn": "Spirit Visage",
-                    "ja-jp": "Spirit Visage",
-                    "ko-kr": "Spirit Visage"
-                  },
-                  "href": "/items/773065"
-                }
-              ],
-              "relatedEntities": [],
-              "metrics": [
-                {
-                  "label": "description",
-                  "before": "400 Health 55 Magic Resist 4 Health Regen per 5 seconds 20 .",
-                  "after": "400 Health 55 Magic Resist 20 Health Regen per 5 seconds 20 ."
+                  "after": "95 Ability Power 400 Health 10 Ability Haste Active - Supersonic: Dash in target direction, unleashing an arc of magic missiles that deal damage.",
+                  "byLocale": {
+                    "de-de": {
+                      "before": "95 Fähigkeitsstärke 400 Leben 20 Fähigkeitstempo Aktiv – Überschall: Springe in Zielrichtung und feuere in einem bogenförmigen Bereich Magiegeschosse ab, die Schaden verursachen.",
+                      "after": "95 Fähigkeitsstärke 400 Leben 10 Fähigkeitstempo Aktiv – Überschall: Springe in Zielrichtung und feuere in einem bogenförmigen Bereich Magiegeschosse ab, die Schaden verursachen."
+                    },
+                    "es-mx": {
+                      "before": "95 de Poder de Habilidad 400 de Vida 20 de Aceleración de Habilidad Activa: Supersónico: Desplázate en la dirección objetivo y libera un arco de misiles mágicos que infligen daño.",
+                      "after": "95 de Poder de Habilidad 400 de Vida 10 de Aceleración de Habilidad Activa: Supersónico: Desplázate en la dirección objetivo y libera un arco de misiles mágicos que infligen daño."
+                    },
+                    "fr-fr": {
+                      "before": "+95 puissance +400 PV +20 accélération de compétence Propriété active - Supersonique : vous vous ruez dans la direction ciblée en lançant une vague de projectiles magiques qui infligent des dégâts.",
+                      "after": "+95 puissance +400 PV +10 accélération de compétence Propriété active - Supersonique : vous vous ruez dans la direction ciblée en lançant une vague de projectiles magiques qui infligent des dégâts."
+                    },
+                    "ja-jp": {
+                      "before": "魔力 95 体力 400 スキルヘイスト 20 発動効果 - 超音速: 指定方向にダッシュし、ダメージを与える魔弾を扇状に放つ。",
+                      "after": "魔力 95 体力 400 スキルヘイスト 10 発動効果 - 超音速: 指定方向にダッシュし、ダメージを与える魔弾を扇状に放つ。"
+                    },
+                    "ko-kr": {
+                      "before": "주문력 95 체력 400 스킬 가속 20 사용 시 - 초음속: 지정 방향으로 돌진하며 부채꼴 모양으로 피해를 입히는 마법 탄환을 발사합니다.",
+                      "after": "주문력 95 체력 400 스킬 가속 10 사용 시 - 초음속: 지정 방향으로 돌진하며 부채꼴 모양으로 피해를 입히는 마법 탄환을 발사합니다."
+                    },
+                    "pl-pl": {
+                      "before": "95 pkt. mocy umiejętności 400 pkt. zdrowia 20 jedn. przyspieszenia umiejętności Użycie — Ponaddźwiękowość: Doskakujesz w wybranym kierunku, wystrzeliwując łuk magicznych pocisków, które zadają obrażenia.",
+                      "after": "95 pkt. mocy umiejętności 400 pkt. zdrowia 10 jedn. przyspieszenia umiejętności Użycie — Ponaddźwiękowość: Doskakujesz w wybranym kierunku, wystrzeliwując łuk magicznych pocisków, które zadają obrażenia."
+                    },
+                    "pt-br": {
+                      "before": "95 de Poder de Habilidade 400 de Vida 20 de Aceleração de Habilidade Ativo – Supersônico: avança na direção-alvo, disparando um arco de projéteis mágicos que causa dano.",
+                      "after": "95 de Poder de Habilidade 400 de Vida 10 de Aceleração de Habilidade Ativo – Supersônico: avança na direção-alvo, disparando um arco de projéteis mágicos que causa dano."
+                    },
+                    "ru-ru": {
+                      "before": "95 силы умений 400 здоровья 20 ускорения умений Активно – Сверхзвуковая атака: вы совершаете рывок в выбранном направлении, выпуская перед собой веер ракет, которые наносят урон.",
+                      "after": "95 силы умений 400 здоровья 10 ускорения умений Активно – Сверхзвуковая атака: вы совершаете рывок в выбранном направлении, выпуская перед собой веер ракет, которые наносят урон."
+                    },
+                    "tr-tr": {
+                      "before": "95 Yetenek Gücü 400 Can 20 Yetenek Hızı Aktif - Ses Patlaması: Hedef yöne atılarak hasar veren büyü atışları fırlatırsın.",
+                      "after": "95 Yetenek Gücü 400 Can 10 Yetenek Hızı Aktif - Ses Patlaması: Hedef yöne atılarak hasar veren büyü atışları fırlatırsın."
+                    },
+                    "vi-vn": {
+                      "before": "95 Sức Mạnh Phép Thuật 400 Máu 20 Điểm Hồi Kỹ Năng Kích hoạt - Lướt Siêu Thanh: Lướt theo hướng chỉ định, bắn ra một loạt tia lửa ma thuật gây sát thương.",
+                      "after": "95 Sức Mạnh Phép Thuật 400 Máu 10 Điểm Hồi Kỹ Năng Kích hoạt - Lướt Siêu Thanh: Lướt theo hướng chỉ định, bắn ra một loạt tia lửa ma thuật gây sát thương."
+                    },
+                    "zh-cn": {
+                      "before": "95 法术强度 400 生命值 20 技能急速 主动 - 超音速： 朝着目标方向冲刺，释放一道魔法弹圆弧，造成魔法伤害。",
+                      "after": "95 法术强度 400 生命值 10 技能急速 主动 - 超音速： 朝着目标方向冲刺，释放一道魔法弹圆弧，造成魔法伤害。"
+                    },
+                    "zh-tw": {
+                      "before": "95 魔法攻擊 400 生命 20 技能加速 主動─ 超音速： 朝目標方向衝刺，釋放一波魔法飛彈造成傷害。",
+                      "after": "95 魔法攻擊 400 生命 10 技能加速 主動─ 超音速： 朝目標方向衝刺，釋放一波魔法飛彈造成傷害。"
+                    }
+                  }
                 }
               ],
               "labels": [
@@ -733,7 +1971,15 @@
                 "zh-tw": "Top Lane Quest",
                 "zh-cn": "Top Lane Quest",
                 "ja-jp": "Top Lane Quest",
-                "ko-kr": "Top Lane Quest"
+                "ko-kr": "Top Lane Quest",
+                "es-mx": "Top Lane Quest",
+                "pt-br": "Top Lane Quest",
+                "de-de": "Top Lane Quest",
+                "fr-fr": "Top Lane Quest",
+                "ru-ru": "Top Lane Quest",
+                "vi-vn": "Top Lane Quest",
+                "tr-tr": "Top Lane Quest",
+                "pl-pl": "Top Lane Quest"
               },
               "text": {
                 "en": "description: Takedown champions, minions, towers, plates, and epic monsters to complete your quest. Earn points much faster in top lane! Rewards • Enhance your Teleport with a large max-health shield on use • Flat bonus experience, more experience from all sources, and increased level cap → Takedown champions, minions, towers, plates, and epic monsters to complete your quest. Earn points much faster in top lane! Rewards • Enhance your Teleport with a large max-health shield on use and reduced cooldown • Flat bonus experience, more experience from all sources, and increased level cap"
@@ -752,7 +1998,15 @@
                     "zh-tw": "Top Lane Quest",
                     "zh-cn": "Top Lane Quest",
                     "ja-jp": "Top Lane Quest",
-                    "ko-kr": "Top Lane Quest"
+                    "ko-kr": "Top Lane Quest",
+                    "es-mx": "Top Lane Quest",
+                    "pt-br": "Top Lane Quest",
+                    "de-de": "Top Lane Quest",
+                    "fr-fr": "Top Lane Quest",
+                    "ru-ru": "Top Lane Quest",
+                    "vi-vn": "Top Lane Quest",
+                    "tr-tr": "Top Lane Quest",
+                    "pl-pl": "Top Lane Quest"
                   }
                 }
               ],
@@ -761,7 +2015,53 @@
                 {
                   "label": "description",
                   "before": "Takedown champions, minions, towers, plates, and epic monsters to complete your quest. Earn points much faster in top lane! Rewards • Enhance your Teleport with a large max-health shield on use • Flat bonus experience, more experience from all sources, and increased level cap",
-                  "after": "Takedown champions, minions, towers, plates, and epic monsters to complete your quest. Earn points much faster in top lane! Rewards • Enhance your Teleport with a large max-health shield on use and reduced cooldown • Flat bonus experience, more experience from all sources, and increased level cap"
+                  "after": "Takedown champions, minions, towers, plates, and epic monsters to complete your quest. Earn points much faster in top lane! Rewards • Enhance your Teleport with a large max-health shield on use and reduced cooldown • Flat bonus experience, more experience from all sources, and increased level cap",
+                  "byLocale": {
+                    "de-de": {
+                      "before": "Schalte Champions, Vasallen, Türme, Panzerung und epische Monster aus, um deine Quest abzuschließen. Auf der oberen Lane erhältst du viel schneller Punkte! Belohnungen • Verbesserte Teleportation, die bei Benutzung einen starken Schild basierend auf dem max. Leben gewährt • Bonuserfahrung, mehr Erfahrung aus allen Quellen und Erhöhung der Stufenobergrenze",
+                      "after": "Schalte Champions, Vasallen, Türme, Panzerung und epische Monster aus, um deine Quest abzuschließen. Auf der oberen Lane erhältst du viel schneller Punkte! Belohnungen • Verbesserte Teleportation, die bei Benutzung einen starken Schild basierend auf dem max. Leben und verringerte Abklingzeit gewährt • Bonuserfahrung, mehr Erfahrung aus allen Quellen und Erhöhung der Stufenobergrenze"
+                    },
+                    "es-mx": {
+                      "before": "Derriba campeones y súbditos, destruye torretas y placas, y asesina monstruos épicos para completar tu misión. ¡Obtienes puntos mucho más rápido si lo haces en el carril superior! Recompensas • Teleportación se mejora y otorga un escudo que equivale a una gran cantidad de vida máxima • Experiencia adicional fija, más experiencia de todas las fuentes y un aumento del límite de nivel",
+                      "after": "Derriba campeones y súbditos, destruye torretas y placas, y asesina monstruos épicos para completar la misión. ¡Obtienes puntos mucho más rápido si lo haces en el carril superior! Recompensas • Teleportación se mejora y otorga un escudo que equivale a una gran cantidad de vida máxima y tiene menor enfriamiento • Experiencia adicional fija, más experiencia de todas las fuentes y un aumento del límite de nivel"
+                    },
+                    "fr-fr": {
+                      "before": "Éliminez des champions, des sbires, détruisez des tourelles, des plaques et anéantissez des monstres épiques pour terminer votre quête. La voie du haut vous permet de gagner des points plus rapidement. Récompenses • Amélioration de Téléportation : bouclier en fonction des PV max lorsque vous utilisez ce sort d'invocateur. • Bonus fixe d'XP, plus d'XP de toutes les sources et limite de niveau augmentée.",
+                      "after": "Éliminez des champions, des sbires, détruisez des tourelles, des plaques et anéantissez des monstres épiques pour terminer votre quête. La voie du haut vous permet de gagner des points plus rapidement. Récompenses • Amélioration de Téléportation avec un bouclier important en fonction des PV à l'utilisation, et délai de récupération réduit. • Gain d'un bonus fixe d'XP, gain d'XP bonus (toutes sources confondues) et votre limite de niveau est augmentée."
+                    },
+                    "ja-jp": {
+                      "before": "クエストを完了するには、チャンピオン、ミニオン、タワー、プレート、エピックモンスターのキルまたはアシストを獲得しよう。トップレーンで効率的にポイントを獲得しよう！ 報酬 • テレポート使用時、最大体力に応じた強力なシールドを獲得 • 追加の経験値(固定値)、すべてのソースからの獲得経験値増加、レベル上限の引き上げ",
+                      "after": "クエストを完了するには、チャンピオン、ミニオン、タワー、プレート、エピックモンスターのキルまたはアシストを獲得しよう。トップレーンで効率的にポイントを獲得しよう！ 報酬 • テレポート使用時、最大体力に応じた強力なシールドを獲得しクールダウンが短縮 • 追加の経験値(固定値)、すべてのソースからの獲得経験値増加、レベル上限の引き上げ"
+                    },
+                    "ko-kr": {
+                      "before": "챔피언, 미니언, 포탑, 포탑 방패, 에픽 몬스터 처치에 관여하면 퀘스트가 완료됩니다. 상단 공격로에서는 포인트를 훨씬 더 빠르게 획득합니다! 보상 • 순간이동이 강화되어 사용 시 대량의 최대 체력 비례 보호막 부여 • 고정 추가 경험치, 모든 요소로부터 얻는 경험치 증가, 레벨 제한 상승",
+                      "after": "챔피언, 미니언, 포탑, 포탑 방패, 에픽 몬스터 처치에 관여하면 퀘스트가 완료됩니다. 상단 공격로에서는 포인트를 훨씬 더 빠르게 획득합니다! 보상 • 순간이동이 강화되어 사용 시 대량의 최대 체력 비례 보호막 부여 및 재사용 대기시간 감소 • 고정 추가 경험치, 모든 요소로부터 얻는 경험치 증가, 레벨 제한 상승"
+                    },
+                    "pl-pl": {
+                      "before": "Bierz udział w zabójstwach bohaterów, zabijaj stwory, potężne potwory oraz niszcz wieże i płyty opancerzenia, aby ukończyć zadanie. Zdobywaj punkty w górnej alei znacznie szybciej! Nagrody • Teleportacja zapewnia tarczę skalującą się z maksymalnym zdrowiem po użyciu • Stałe dodatkowe doświadczenie, więcej doświadczenia ze wszystkich źródeł i podniesienie limitu poziomu",
+                      "after": "Aby ukończyć zadanie, bierz udział w zabójstwach bohaterów, zabijaj stwory, potężne potwory oraz niszcz wieże i płyty opancerzenia. Zdobywasz punkty znacznie szybciej w górnej alei! Nagrody • Teleportacja zapewnia po użyciu tarczę skalującą się z maksymalnym zdrowiem, a jej czas odnowienia zostaje skrócony • Stałe dodatkowe doświadczenie, więcej doświadczenia ze wszystkich źródeł i podniesienie limitu poziomu"
+                    },
+                    "pt-br": {
+                      "before": "Elimine Campeões, tropas, torres, barricadas e monstros épicos para cumprir sua missão. Ganhe pontos muito mais rápido na rota superior! Recompensas • Teleporte aprimorado com um grande Escudo de Vida máxima ao ser usado • EXP adicional fixa, mais EXP de todas as origens e limite de nível maior",
+                      "after": "Elimine Campeões, tropas, torres, barricadas e monstros épicos para cumprir sua missão. Ganhe pontos muito mais rápido na rota superior! Recompensas • Teleporte aprimorado com um grande Escudo que se baseia na Vida máxima ao ser usado e Tempo de Recarga reduzido • EXP adicional fixa, mais EXP de todas as origens e limite de nível aumentado"
+                    },
+                    "ru-ru": {
+                      "before": "Чтобы выполнить задание, участвуйте в убийстве чемпионов, добивайте миньонов, уничтожайте башни и пластины и участвуйте в убийстве эпических монстров. На верхней линии вы будете зарабатывать очки гораздо быстрее! Награды • Улучшение Телепорта – после его применения вы будете получать стойкий щит (прочность зависит от макс. здоровья) • Фиксированный доп. опыт, больше опыта из всех источников и увеличение макс. уровня",
+                      "after": "Чтобы выполнить задание, участвуйте в убийстве чемпионов, добивайте миньонов, уничтожайте башни и пластины и участвуйте в убийстве эпич. монстров. На верхней линии вы будете зарабатывать очки гораздо быстрее! Награды • Улучшение Телепорта – после его применения вы будете получать стойкий щит (прочность зависит от макс. здоровья), его перезарядка ниже • Фикс. доп. опыт, больше опыта из всех источников и увеличение макс. уровня"
+                    },
+                    "tr-tr": {
+                      "before": "Hedefini tamamlamak için şampiyon alt et, minyon biç, kulelerle barikatları yık ve destansı canavarları kes. Üst koridorda çok daha hızlı puan kazanırsın! Ödüller • Işınlan büyün kullandığında azami canına bağlı olarak büyük bir kalkan verecek şekilde gelişir • Sabit ilave XP, tüm kaynaklardan daha fazla XP ve seviye sınırı artışı",
+                      "after": "Hedefini tamamlamak için şampiyon alt et, minyon biç, kulelerle barikatları yık ve destansı canavarları kes. Üst koridorda çok daha hızlı puan kazanırsın! Ödüller • Işınlan büyün kullandığında azami canına bağlı olarak büyük bir kalkan verecek şekilde gelişir ve bekleme süresi azalır. • Sabit ilave XP, tüm kaynaklardan daha fazla XP ve seviye sınırı artışı"
+                    },
+                    "zh-cn": {
+                      "before": "参与击杀/摧毁英雄、小兵、防御塔、镀层和史诗级野怪，来完成你的任务。在上路时会更快赚取点数！ 奖励 • 强化你的传送技能，在使用时会获得一个最大生命值护盾。 • 固定额外经验，从所有来源获得更多的经验，以及等级上限提升。",
+                      "after": "参与击杀/摧毁英雄、小兵、防御塔、镀层和史诗级野怪，来完成你的任务。在上路时会更快赚取点数！ 奖励 • 强化你的传送技能，在使用时会获得一个最大生命值护盾，并缩短冷却时间。 • 固定额外经验，从所有来源获得更多的经验，以及等级上限提升。"
+                    },
+                    "zh-tw": {
+                      "before": "參與擊殺/摧毀英雄、士兵、防禦塔、塔皮和史詩級野怪來完成你的任務。加快在上路賺取積分的速度！ 獎勵 • 強化傳送，使用時獲得最大生命護盾 • 固定額外經驗值，從所有來源獲得更多經驗值，以及等級上限提升",
+                      "after": "參與擊殺/摧毀英雄、士兵、防禦塔、塔皮和史詩級野怪來完成你的任務。加快在上路賺取積分的速度！ 獎勵 • 強化傳送，使用時獲得冷卻時間縮短的最大生命護盾 • 固定額外經驗值，從所有來源獲得更多經驗值，以及等級上限提升"
+                    }
+                  }
                 }
               ],
               "labels": [
@@ -779,7 +2079,15 @@
                 "zh-tw": "Top Lane Quest Reward",
                 "zh-cn": "Top Lane Quest Reward",
                 "ja-jp": "Top Lane Quest Reward",
-                "ko-kr": "Top Lane Quest Reward"
+                "ko-kr": "Top Lane Quest Reward",
+                "es-mx": "Top Lane Quest Reward",
+                "pt-br": "Top Lane Quest Reward",
+                "de-de": "Top Lane Quest Reward",
+                "fr-fr": "Top Lane Quest Reward",
+                "ru-ru": "Top Lane Quest Reward",
+                "vi-vn": "Top Lane Quest Reward",
+                "tr-tr": "Top Lane Quest Reward",
+                "pl-pl": "Top Lane Quest Reward"
               },
               "text": {
                 "en": "description: Rewards • Enhance your Teleport with a large max-health shield on use • Flat bonus experience, more experience from all sources, and an increased level cap → Rewards • Enhance your Teleport with a shield for 10s on use and 30s reduced cooldown • Flat bonus experience, more experience from all sources, and an increased level cap"
@@ -798,7 +2106,15 @@
                     "zh-tw": "Top Lane Quest Reward",
                     "zh-cn": "Top Lane Quest Reward",
                     "ja-jp": "Top Lane Quest Reward",
-                    "ko-kr": "Top Lane Quest Reward"
+                    "ko-kr": "Top Lane Quest Reward",
+                    "es-mx": "Top Lane Quest Reward",
+                    "pt-br": "Top Lane Quest Reward",
+                    "de-de": "Top Lane Quest Reward",
+                    "fr-fr": "Top Lane Quest Reward",
+                    "ru-ru": "Top Lane Quest Reward",
+                    "vi-vn": "Top Lane Quest Reward",
+                    "tr-tr": "Top Lane Quest Reward",
+                    "pl-pl": "Top Lane Quest Reward"
                   }
                 }
               ],
@@ -818,66 +2134,19 @@
                 "modelSignals": [],
                 "engineRefs": []
               }
-            },
-            {
-              "subject": {
-                "en": "Warmog's Armor",
-                "zh-tw": "Warmog's Armor",
-                "zh-cn": "Warmog's Armor",
-                "ja-jp": "Warmog's Armor",
-                "ko-kr": "Warmog's Armor"
-              },
-              "text": {
-                "en": "description: 920 Health 10 Health Regen per 5 seconds Passive: Permanently gain 3.5 Health and 0.1 Health Regen per 5 sec. per stack. 1 stack is gained per minion or monster kill and 10 stacks are gained per Takedown. Maximum bonuses: Health and Health Regen per 5 seconds. → 920 Health 30 Health Regen per 5 seconds Passive: Permanently gain 3.5 Health and 0.1 Health Regen per 5 sec. per stack. 1 stack is gained per minion or monster kill and 10 stacks are gained per Takedown. Maximum bonuses: Health and Health Regen per 5 seconds."
-              },
-              "kind": "changed",
-              "detectedAt": "2026-10-08T22:29:46.567497Z",
-              "isHotfix": false,
-              "landedFromPbe": false,
-              "targets": [
-                {
-                  "type": "item",
-                  "slug": "warmog-s-armor",
-                  "name": "Warmog's Armor",
-                  "known": true,
-                  "names": {
-                    "zh-tw": "Warmog's Armor",
-                    "zh-cn": "Warmog's Armor",
-                    "ja-jp": "Warmog's Armor",
-                    "ko-kr": "Warmog's Armor"
-                  },
-                  "href": "/items/773083"
-                }
-              ],
-              "relatedEntities": [],
-              "metrics": [
-                {
-                  "label": "description",
-                  "before": "920 Health 10 Health Regen per 5 seconds Passive: Permanently gain 3.5 Health and 0.1 Health Regen per 5 sec. per stack. 1 stack is gained per minion or monster kill and 10 stacks are gained per Takedown. Maximum bonuses: Health and Health Regen per 5 seconds.",
-                  "after": "920 Health 30 Health Regen per 5 seconds Passive: Permanently gain 3.5 Health and 0.1 Health Regen per 5 sec. per stack. 1 stack is gained per minion or monster kill and 10 stacks are gained per Takedown. Maximum bonuses: Health and Health Regen per 5 seconds."
-                }
-              ],
-              "labels": [
-                "description"
-              ],
-              "impact": {
-                "damageRelevant": false,
-                "modelSignals": [],
-                "engineRefs": []
-              }
             }
           ]
         }
       ],
       "summary": {
-        "totalChanges": 17,
+        "totalChanges": 12,
         "byKind": {
-          "changed": 17
+          "changed": 12
         },
         "byEntityType": {
           "augment": 2,
           "champion": 7,
-          "item": 8
+          "item": 3
         },
         "byLabel": {},
         "damageRelevant": 0
@@ -907,14 +2176,22 @@
                 "zh-tw": "小丑學院",
                 "zh-cn": "小丑学院",
                 "ja-jp": "ピエロ大学",
-                "ko-kr": "광대 대학"
+                "ko-kr": "광대 대학",
+                "es-mx": "Universidad de Payasos",
+                "pt-br": "Faculdade de Palhaço",
+                "de-de": "Clown-Hochschule",
+                "fr-fr": "Université des clowns",
+                "ru-ru": "Цирковое искусство",
+                "vi-vn": "Học Thuật Làm Hề",
+                "tr-tr": "Palyaço Koleji",
+                "pl-pl": "Wyższa Szkoła Błaznowania"
               },
               "text": {
                 "en": "tooltip: Gain Deceive Summoner Spell. Gain Backstab Passive. When you die, spawn an exploding box that deals a large amount of true damage and Fear nearby enemies. → Gain Deceive Summoner Spell. Gain Backstab Passive. When you die, deal a large amount of true damage and Fear nearby enemies."
               },
               "kind": "changed",
               "detectedAt": "2026-09-27T21:58:53.977746Z",
-              "isHotfix": true,
+              "isHotfix": false,
               "landedFromPbe": true,
               "targets": [
                 {
@@ -926,7 +2203,15 @@
                     "zh-tw": "小丑學院",
                     "zh-cn": "小丑学院",
                     "ja-jp": "ピエロ大学",
-                    "ko-kr": "광대 대학"
+                    "ko-kr": "광대 대학",
+                    "es-mx": "Universidad de Payasos",
+                    "pt-br": "Faculdade de Palhaço",
+                    "de-de": "Clown-Hochschule",
+                    "fr-fr": "Université des clowns",
+                    "ru-ru": "Цирковое искусство",
+                    "vi-vn": "Học Thuật Làm Hề",
+                    "tr-tr": "Palyaço Koleji",
+                    "pl-pl": "Wyższa Szkoła Błaznowania"
                   },
                   "href": "/augments/clown-college"
                 }
@@ -951,17 +2236,25 @@
             {
               "subject": {
                 "en": "Titan's Resolve",
-                "zh-tw": "Titan's Resolve",
-                "zh-cn": "Titan's Resolve",
-                "ja-jp": "Titan's Resolve",
-                "ko-kr": "Titan's Resolve"
+                "zh-tw": "泰坦的決意",
+                "zh-cn": "泰坦的坚决",
+                "ja-jp": "巨人の誓い",
+                "ko-kr": "거인의 결의",
+                "es-mx": "Valor del Titán",
+                "pt-br": "Determinação Titânica",
+                "de-de": "Entschlossenheit des Titanen",
+                "fr-fr": "Détermination du titan",
+                "ru-ru": "Решимость титана",
+                "vi-vn": "Quyền Năng Khổng Lồ",
+                "tr-tr": "Titanın Azmi",
+                "pl-pl": "Determinacja Kolosa"
               },
               "text": {
                 "en": "tooltip: Dealing and receiving champion damage grants you a stack of Juggernauting for seconds. For every stacks of Juggernauting you gain Adaptive Force , Armor , Magic Resist , Size , and Tenacity . Stacks fall off faster the more you have. Maximum Juggernauting Level: → Dealing and receiving champion damage grants you stack of Juggernauting for seconds. For every stacks of Juggernauting you gain Adaptive Force , Armor , Magic Resist , Size , and Tenacity . Stacks fall off faster the more you have. Maximum Juggernauting Level:"
               },
               "kind": "changed",
               "detectedAt": "2026-09-27T21:58:53.977746Z",
-              "isHotfix": true,
+              "isHotfix": false,
               "landedFromPbe": false,
               "targets": [
                 {
@@ -970,10 +2263,18 @@
                   "name": "Titan's Resolve",
                   "known": false,
                   "names": {
-                    "zh-tw": "Titan's Resolve",
-                    "zh-cn": "Titan's Resolve",
-                    "ja-jp": "Titan's Resolve",
-                    "ko-kr": "Titan's Resolve"
+                    "zh-tw": "泰坦的決意",
+                    "zh-cn": "泰坦的坚决",
+                    "ja-jp": "巨人の誓い",
+                    "ko-kr": "거인의 결의",
+                    "es-mx": "Valor del Titán",
+                    "pt-br": "Determinação Titânica",
+                    "de-de": "Entschlossenheit des Titanen",
+                    "fr-fr": "Détermination du titan",
+                    "ru-ru": "Решимость титана",
+                    "vi-vn": "Quyền Năng Khổng Lồ",
+                    "tr-tr": "Titanın Azmi",
+                    "pl-pl": "Determinacja Kolosa"
                   }
                 }
               ],
@@ -1000,7 +2301,15 @@
                 "zh-tw": "輸出超負荷",
                 "zh-cn": "超负荷",
                 "ja-jp": "オーバーロード",
-                "ko-kr": "과충전"
+                "ko-kr": "과충전",
+                "es-mx": "Sobrecargado",
+                "pt-br": "Sobrecarga",
+                "de-de": "Überladen",
+                "fr-fr": "Réinitialisation",
+                "ru-ru": "Подзарядка",
+                "vi-vn": "Quá Tải Sát Thương",
+                "tr-tr": "Aşırı Yüklü",
+                "pl-pl": "Przeciążenie"
               },
               "text": {
                 "en": "Added in the CommunityDragon snapshot."
@@ -1019,7 +2328,15 @@
                     "zh-tw": "輸出超負荷",
                     "zh-cn": "超负荷",
                     "ja-jp": "オーバーロード",
-                    "ko-kr": "과충전"
+                    "ko-kr": "과충전",
+                    "es-mx": "Sobrecargado",
+                    "pt-br": "Sobrecarga",
+                    "de-de": "Überladen",
+                    "fr-fr": "Réinitialisation",
+                    "ru-ru": "Подзарядка",
+                    "vi-vn": "Quá Tải Sát Thương",
+                    "tr-tr": "Aşırı Yüklü",
+                    "pl-pl": "Przeciążenie"
                   },
                   "href": "/augments/overloaded"
                 }
@@ -1039,7 +2356,15 @@
                 "zh-tw": "高能量場域",
                 "zh-cn": "电涌力场",
                 "ja-jp": "サージフィールド",
-                "ko-kr": "방출 역장"
+                "ko-kr": "방출 역장",
+                "es-mx": "Campo de Sobrecarga",
+                "pt-br": "Campo de Impulso",
+                "de-de": "Wogenfeld",
+                "fr-fr": "Champ de surcharge",
+                "ru-ru": "Разрядное поле",
+                "vi-vn": "Trường Năng Lượng",
+                "tr-tr": "Akım Bölgesi",
+                "pl-pl": "Pole Przypływu"
               },
               "text": {
                 "en": "Added in the CommunityDragon snapshot."
@@ -1058,7 +2383,15 @@
                     "zh-tw": "高能量場域",
                     "zh-cn": "电涌力场",
                     "ja-jp": "サージフィールド",
-                    "ko-kr": "방출 역장"
+                    "ko-kr": "방출 역장",
+                    "es-mx": "Campo de Sobrecarga",
+                    "pt-br": "Campo de Impulso",
+                    "de-de": "Wogenfeld",
+                    "fr-fr": "Champ de surcharge",
+                    "ru-ru": "Разрядное поле",
+                    "vi-vn": "Trường Năng Lượng",
+                    "tr-tr": "Akım Bölgesi",
+                    "pl-pl": "Pole Przypływu"
                   },
                   "href": "/augments/surge-field"
                 }
@@ -1081,17 +2414,25 @@
             {
               "subject": {
                 "en": "Aatrox",
-                "zh-tw": "Aatrox",
-                "zh-cn": "Aatrox",
-                "ja-jp": "Aatrox",
-                "ko-kr": "Aatrox"
+                "zh-tw": "厄薩斯",
+                "zh-cn": "暗裔剑魔",
+                "ja-jp": "エイトロックス",
+                "ko-kr": "아트록스",
+                "es-mx": "Aatrox",
+                "pt-br": "Aatrox",
+                "de-de": "Aatrox",
+                "fr-fr": "Aatrox",
+                "ru-ru": "Атрокс",
+                "vi-vn": "Aatrox",
+                "tr-tr": "Aatrox",
+                "pl-pl": "Aatrox"
               },
               "text": {
                 "en": "abilities.W.cooldown_coefficients: [20.0, 18.0, 16.0, 14.0, 12.0, 12.0] → [18.0, 16.5, 15.0, 13.5, 12.0, 12.0]"
               },
               "kind": "changed",
               "detectedAt": "2026-09-27T21:58:53.977746Z",
-              "isHotfix": true,
+              "isHotfix": false,
               "landedFromPbe": false,
               "targets": [
                 {
@@ -1100,10 +2441,18 @@
                   "name": "Aatrox",
                   "known": true,
                   "names": {
-                    "zh-tw": "Aatrox",
-                    "zh-cn": "Aatrox",
-                    "ja-jp": "Aatrox",
-                    "ko-kr": "Aatrox"
+                    "zh-tw": "厄薩斯",
+                    "zh-cn": "暗裔剑魔",
+                    "ja-jp": "エイトロックス",
+                    "ko-kr": "아트록스",
+                    "es-mx": "Aatrox",
+                    "pt-br": "Aatrox",
+                    "de-de": "Aatrox",
+                    "fr-fr": "Aatrox",
+                    "ru-ru": "Атрокс",
+                    "vi-vn": "Aatrox",
+                    "tr-tr": "Aatrox",
+                    "pl-pl": "Aatrox"
                   },
                   "href": "/champions/aatrox"
                 }
@@ -1128,17 +2477,25 @@
             {
               "subject": {
                 "en": "Draven",
-                "zh-tw": "Draven",
-                "zh-cn": "Draven",
-                "ja-jp": "Draven",
-                "ko-kr": "Draven"
+                "zh-tw": "達瑞文",
+                "zh-cn": "荣耀行刑官",
+                "ja-jp": "ドレイヴン",
+                "ko-kr": "드레이븐",
+                "es-mx": "Draven",
+                "pt-br": "Draven",
+                "de-de": "Draven",
+                "fr-fr": "Draven",
+                "ru-ru": "Дрейвен",
+                "vi-vn": "Draven",
+                "tr-tr": "Draven",
+                "pl-pl": "Draven"
               },
               "text": {
                 "en": "base_stats.attackDamage: 62.0 → 64.0"
               },
               "kind": "changed",
               "detectedAt": "2026-09-27T21:58:53.977746Z",
-              "isHotfix": true,
+              "isHotfix": false,
               "landedFromPbe": false,
               "targets": [
                 {
@@ -1147,10 +2504,18 @@
                   "name": "Draven",
                   "known": true,
                   "names": {
-                    "zh-tw": "Draven",
-                    "zh-cn": "Draven",
-                    "ja-jp": "Draven",
-                    "ko-kr": "Draven"
+                    "zh-tw": "達瑞文",
+                    "zh-cn": "荣耀行刑官",
+                    "ja-jp": "ドレイヴン",
+                    "ko-kr": "드레이븐",
+                    "es-mx": "Draven",
+                    "pt-br": "Draven",
+                    "de-de": "Draven",
+                    "fr-fr": "Draven",
+                    "ru-ru": "Дрейвен",
+                    "vi-vn": "Draven",
+                    "tr-tr": "Draven",
+                    "pl-pl": "Draven"
                   },
                   "href": "/champions/draven"
                 }
@@ -1175,17 +2540,25 @@
             {
               "subject": {
                 "en": "Elise",
-                "zh-tw": "Elise",
-                "zh-cn": "Elise",
-                "ja-jp": "Elise",
-                "ko-kr": "Elise"
+                "zh-tw": "伊莉絲",
+                "zh-cn": "蜘蛛女皇",
+                "ja-jp": "エリス",
+                "ko-kr": "엘리스",
+                "es-mx": "Elise",
+                "pt-br": "Elise",
+                "de-de": "Elise",
+                "fr-fr": "Elise",
+                "ru-ru": "Элиза",
+                "vi-vn": "Elise",
+                "tr-tr": "Elise",
+                "pl-pl": "Elise"
               },
               "text": {
                 "en": "abilities.R.effect_amounts.Effect2Amount: [0.0, 12.0, 22.0, 32.0, 42.0, 0.0, 0.0] → [0.0, 14.0, 24.0, 34.0, 44.0, 0.0, 0.0]"
               },
               "kind": "changed",
               "detectedAt": "2026-09-27T21:58:53.977746Z",
-              "isHotfix": true,
+              "isHotfix": false,
               "landedFromPbe": false,
               "targets": [
                 {
@@ -1194,10 +2567,18 @@
                   "name": "Elise",
                   "known": true,
                   "names": {
-                    "zh-tw": "Elise",
-                    "zh-cn": "Elise",
-                    "ja-jp": "Elise",
-                    "ko-kr": "Elise"
+                    "zh-tw": "伊莉絲",
+                    "zh-cn": "蜘蛛女皇",
+                    "ja-jp": "エリス",
+                    "ko-kr": "엘리스",
+                    "es-mx": "Elise",
+                    "pt-br": "Elise",
+                    "de-de": "Elise",
+                    "fr-fr": "Elise",
+                    "ru-ru": "Элиза",
+                    "vi-vn": "Elise",
+                    "tr-tr": "Elise",
+                    "pl-pl": "Elise"
                   },
                   "href": "/champions/elise"
                 }
@@ -1222,17 +2603,25 @@
             {
               "subject": {
                 "en": "Fiora",
-                "zh-tw": "Fiora",
-                "zh-cn": "Fiora",
-                "ja-jp": "Fiora",
-                "ko-kr": "Fiora"
+                "zh-tw": "菲歐拉",
+                "zh-cn": "无双剑姬",
+                "ja-jp": "フィオラ",
+                "ko-kr": "피오라",
+                "es-mx": "Fiora",
+                "pt-br": "Fiora",
+                "de-de": "Fiora",
+                "fr-fr": "Fiora",
+                "ru-ru": "Фиора",
+                "vi-vn": "Fiora",
+                "tr-tr": "Fiora",
+                "pl-pl": "Fiora"
               },
               "text": {
                 "en": "abilities.R.coefficients.coefficient1: 0.6 → 0.7; base_stats.healthPerLevel: 99.0 → 105.0"
               },
               "kind": "changed",
               "detectedAt": "2026-09-27T21:58:53.977746Z",
-              "isHotfix": true,
+              "isHotfix": false,
               "landedFromPbe": false,
               "targets": [
                 {
@@ -1241,10 +2630,18 @@
                   "name": "Fiora",
                   "known": true,
                   "names": {
-                    "zh-tw": "Fiora",
-                    "zh-cn": "Fiora",
-                    "ja-jp": "Fiora",
-                    "ko-kr": "Fiora"
+                    "zh-tw": "菲歐拉",
+                    "zh-cn": "无双剑姬",
+                    "ja-jp": "フィオラ",
+                    "ko-kr": "피오라",
+                    "es-mx": "Fiora",
+                    "pt-br": "Fiora",
+                    "de-de": "Fiora",
+                    "fr-fr": "Fiora",
+                    "ru-ru": "Фиора",
+                    "vi-vn": "Fiora",
+                    "tr-tr": "Fiora",
+                    "pl-pl": "Fiora"
                   },
                   "href": "/champions/fiora"
                 }
@@ -1275,17 +2672,25 @@
             {
               "subject": {
                 "en": "Kha'Zix",
-                "zh-tw": "Kha'Zix",
-                "zh-cn": "Kha'Zix",
-                "ja-jp": "Kha'Zix",
-                "ko-kr": "Kha'Zix"
+                "zh-tw": "卡力斯",
+                "zh-cn": "虚空掠夺者",
+                "ja-jp": "カ＝ジックス",
+                "ko-kr": "카직스",
+                "es-mx": "Kha'Zix",
+                "pt-br": "Kha'Zix",
+                "de-de": "Kha'Zix",
+                "fr-fr": "Kha'Zix",
+                "ru-ru": "Ка'Зикс",
+                "vi-vn": "Kha'Zix",
+                "tr-tr": "Kha'Zix",
+                "pl-pl": "Kha'Zix"
               },
               "text": {
                 "en": "abilities.W.effect_amounts.Effect4Amount: [2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0] → [2.25, 2.25, 2.25, 2.25, 2.25, 2.25, 2.25]; abilities.W.effect_amounts.Effect6Amount: [2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0] → [2.25, 2.25, 2.25, 2.25, 2.25, 2.25, 2.25]"
               },
               "kind": "changed",
               "detectedAt": "2026-09-27T21:58:53.977746Z",
-              "isHotfix": true,
+              "isHotfix": false,
               "landedFromPbe": false,
               "targets": [
                 {
@@ -1294,10 +2699,18 @@
                   "name": "Kha'Zix",
                   "known": true,
                   "names": {
-                    "zh-tw": "Kha'Zix",
-                    "zh-cn": "Kha'Zix",
-                    "ja-jp": "Kha'Zix",
-                    "ko-kr": "Kha'Zix"
+                    "zh-tw": "卡力斯",
+                    "zh-cn": "虚空掠夺者",
+                    "ja-jp": "カ＝ジックス",
+                    "ko-kr": "카직스",
+                    "es-mx": "Kha'Zix",
+                    "pt-br": "Kha'Zix",
+                    "de-de": "Kha'Zix",
+                    "fr-fr": "Kha'Zix",
+                    "ru-ru": "Ка'Зикс",
+                    "vi-vn": "Kha'Zix",
+                    "tr-tr": "Kha'Zix",
+                    "pl-pl": "Kha'Zix"
                   },
                   "href": "/champions/khazix"
                 }
@@ -1328,17 +2741,25 @@
             {
               "subject": {
                 "en": "Lillia",
-                "zh-tw": "Lillia",
-                "zh-cn": "Lillia",
-                "ja-jp": "Lillia",
-                "ko-kr": "Lillia"
+                "zh-tw": "莉莉亞",
+                "zh-cn": "含羞蓓蕾",
+                "ja-jp": "リリア",
+                "ko-kr": "릴리아",
+                "es-mx": "Lillia",
+                "pt-br": "Lillia",
+                "de-de": "Lillia",
+                "fr-fr": "Lillia",
+                "ru-ru": "Лиллия",
+                "vi-vn": "Lillia",
+                "tr-tr": "Lillia",
+                "pl-pl": "Lillia"
               },
               "text": {
                 "en": "base_stats.armor: 22.0 → 24.0"
               },
               "kind": "changed",
               "detectedAt": "2026-09-27T21:58:53.977746Z",
-              "isHotfix": true,
+              "isHotfix": false,
               "landedFromPbe": false,
               "targets": [
                 {
@@ -1347,10 +2768,18 @@
                   "name": "Lillia",
                   "known": true,
                   "names": {
-                    "zh-tw": "Lillia",
-                    "zh-cn": "Lillia",
-                    "ja-jp": "Lillia",
-                    "ko-kr": "Lillia"
+                    "zh-tw": "莉莉亞",
+                    "zh-cn": "含羞蓓蕾",
+                    "ja-jp": "リリア",
+                    "ko-kr": "릴리아",
+                    "es-mx": "Lillia",
+                    "pt-br": "Lillia",
+                    "de-de": "Lillia",
+                    "fr-fr": "Lillia",
+                    "ru-ru": "Лиллия",
+                    "vi-vn": "Lillia",
+                    "tr-tr": "Lillia",
+                    "pl-pl": "Lillia"
                   },
                   "href": "/champions/lillia"
                 }
@@ -1375,17 +2804,25 @@
             {
               "subject": {
                 "en": "Nocturne",
-                "zh-tw": "Nocturne",
-                "zh-cn": "Nocturne",
-                "ja-jp": "Nocturne",
-                "ko-kr": "Nocturne"
+                "zh-tw": "夜曲",
+                "zh-cn": "永恒梦魇",
+                "ja-jp": "ノクターン",
+                "ko-kr": "녹턴",
+                "es-mx": "Nocturne",
+                "pt-br": "Nocturne",
+                "de-de": "Nocturne",
+                "fr-fr": "Nocturne",
+                "ru-ru": "Ноктюрн",
+                "vi-vn": "Nocturne",
+                "tr-tr": "Nocturne",
+                "pl-pl": "Nocturne"
               },
               "text": {
                 "en": "abilities.R.cooldown_coefficients: [140.0, 115.0, 90.0, 90.0, 90.0, 90.0] → [160.0, 130.0, 100.0, 100.0, 100.0, 100.0]"
               },
               "kind": "changed",
               "detectedAt": "2026-09-27T21:58:53.977746Z",
-              "isHotfix": true,
+              "isHotfix": false,
               "landedFromPbe": false,
               "targets": [
                 {
@@ -1394,10 +2831,18 @@
                   "name": "Nocturne",
                   "known": true,
                   "names": {
-                    "zh-tw": "Nocturne",
-                    "zh-cn": "Nocturne",
-                    "ja-jp": "Nocturne",
-                    "ko-kr": "Nocturne"
+                    "zh-tw": "夜曲",
+                    "zh-cn": "永恒梦魇",
+                    "ja-jp": "ノクターン",
+                    "ko-kr": "녹턴",
+                    "es-mx": "Nocturne",
+                    "pt-br": "Nocturne",
+                    "de-de": "Nocturne",
+                    "fr-fr": "Nocturne",
+                    "ru-ru": "Ноктюрн",
+                    "vi-vn": "Nocturne",
+                    "tr-tr": "Nocturne",
+                    "pl-pl": "Nocturne"
                   },
                   "href": "/champions/nocturne"
                 }
@@ -1422,17 +2867,25 @@
             {
               "subject": {
                 "en": "Ryze",
-                "zh-tw": "Ryze",
-                "zh-cn": "Ryze",
-                "ja-jp": "Ryze",
-                "ko-kr": "Ryze"
+                "zh-tw": "雷茲",
+                "zh-cn": "符文法师",
+                "ja-jp": "ライズ",
+                "ko-kr": "라이즈",
+                "es-mx": "Ryze",
+                "pt-br": "Ryze",
+                "de-de": "Ryze",
+                "fr-fr": "Ryze",
+                "ru-ru": "Райз",
+                "vi-vn": "Ryze",
+                "tr-tr": "Ryze",
+                "pl-pl": "Ryze"
               },
               "text": {
                 "en": "abilities.E.cost_coefficients: [35.0, 45.0, 55.0, 65.0, 75.0, 85.0] → [40.0, 50.0, 60.0, 70.0, 80.0, 90.0]; base_stats.armorPerLevel: 4.199999809265137 → 4.699999809265137"
               },
               "kind": "changed",
               "detectedAt": "2026-09-27T21:58:53.977746Z",
-              "isHotfix": true,
+              "isHotfix": false,
               "landedFromPbe": false,
               "targets": [
                 {
@@ -1441,10 +2894,18 @@
                   "name": "Ryze",
                   "known": true,
                   "names": {
-                    "zh-tw": "Ryze",
-                    "zh-cn": "Ryze",
-                    "ja-jp": "Ryze",
-                    "ko-kr": "Ryze"
+                    "zh-tw": "雷茲",
+                    "zh-cn": "符文法师",
+                    "ja-jp": "ライズ",
+                    "ko-kr": "라이즈",
+                    "es-mx": "Ryze",
+                    "pt-br": "Ryze",
+                    "de-de": "Ryze",
+                    "fr-fr": "Ryze",
+                    "ru-ru": "Райз",
+                    "vi-vn": "Ryze",
+                    "tr-tr": "Ryze",
+                    "pl-pl": "Ryze"
                   },
                   "href": "/champions/ryze"
                 }
@@ -1475,17 +2936,25 @@
             {
               "subject": {
                 "en": "Vi",
-                "zh-tw": "Vi",
-                "zh-cn": "Vi",
-                "ja-jp": "Vi",
-                "ko-kr": "Vi"
+                "zh-tw": "菲艾",
+                "zh-cn": "皮城执法官",
+                "ja-jp": "ヴァイ",
+                "ko-kr": "바이",
+                "es-mx": "Vi",
+                "pt-br": "Vi",
+                "de-de": "Vi",
+                "fr-fr": "Vi",
+                "ru-ru": "Вай",
+                "vi-vn": "Vi",
+                "tr-tr": "Vi",
+                "pl-pl": "Vi"
               },
               "text": {
                 "en": "base_stats.attackDamage: 63.0 → 61.0; base_stats.attackDamagePerLevel: 3.5 → 3.9000000953674316"
               },
               "kind": "changed",
               "detectedAt": "2026-09-27T21:58:53.977746Z",
-              "isHotfix": true,
+              "isHotfix": false,
               "landedFromPbe": false,
               "targets": [
                 {
@@ -1494,10 +2963,18 @@
                   "name": "Vi",
                   "known": true,
                   "names": {
-                    "zh-tw": "Vi",
-                    "zh-cn": "Vi",
-                    "ja-jp": "Vi",
-                    "ko-kr": "Vi"
+                    "zh-tw": "菲艾",
+                    "zh-cn": "皮城执法官",
+                    "ja-jp": "ヴァイ",
+                    "ko-kr": "바이",
+                    "es-mx": "Vi",
+                    "pt-br": "Vi",
+                    "de-de": "Vi",
+                    "fr-fr": "Vi",
+                    "ru-ru": "Вай",
+                    "vi-vn": "Vi",
+                    "tr-tr": "Vi",
+                    "pl-pl": "Vi"
                   },
                   "href": "/champions/vi"
                 }
@@ -1533,96 +3010,26 @@
           "changes": [
             {
               "subject": {
-                "en": "Cloak and Dagger",
-                "zh-tw": "Cloak and Dagger",
-                "zh-cn": "Cloak and Dagger",
-                "ja-jp": "Cloak and Dagger",
-                "ko-kr": "Cloak and Dagger"
-              },
-              "text": {
-                "en": "Added in the CommunityDragon snapshot."
-              },
-              "kind": "added",
-              "detectedAt": "2026-09-27T21:58:53.977746Z",
-              "isHotfix": false,
-              "landedFromPbe": false,
-              "targets": [
-                {
-                  "type": "item",
-                  "slug": "cloak-and-dagger",
-                  "name": "Cloak and Dagger",
-                  "known": true,
-                  "names": {
-                    "zh-tw": "Cloak and Dagger",
-                    "zh-cn": "Cloak and Dagger",
-                    "ja-jp": "Cloak and Dagger",
-                    "ko-kr": "Cloak and Dagger"
-                  },
-                  "href": "/items/773162"
-                }
-              ],
-              "relatedEntities": [],
-              "metrics": [],
-              "labels": [],
-              "impact": {
-                "damageRelevant": false,
-                "modelSignals": [],
-                "engineRefs": []
-              }
-            },
-            {
-              "subject": {
-                "en": "Moonflair Spellblade",
-                "zh-tw": "Moonflair Spellblade",
-                "zh-cn": "Moonflair Spellblade",
-                "ja-jp": "Moonflair Spellblade",
-                "ko-kr": "Moonflair Spellblade"
-              },
-              "text": {
-                "en": "Added in the CommunityDragon snapshot."
-              },
-              "kind": "added",
-              "detectedAt": "2026-09-27T21:58:53.977746Z",
-              "isHotfix": false,
-              "landedFromPbe": false,
-              "targets": [
-                {
-                  "type": "item",
-                  "slug": "moonflair-spellblade",
-                  "name": "Moonflair Spellblade",
-                  "known": true,
-                  "names": {
-                    "zh-tw": "Moonflair Spellblade",
-                    "zh-cn": "Moonflair Spellblade",
-                    "ja-jp": "Moonflair Spellblade",
-                    "ko-kr": "Moonflair Spellblade"
-                  },
-                  "href": "/items/773161"
-                }
-              ],
-              "relatedEntities": [],
-              "metrics": [],
-              "labels": [],
-              "impact": {
-                "damageRelevant": false,
-                "modelSignals": [],
-                "engineRefs": []
-              }
-            },
-            {
-              "subject": {
                 "en": "Runic Compass",
                 "zh-tw": "Runic Compass",
                 "zh-cn": "Runic Compass",
                 "ja-jp": "Runic Compass",
-                "ko-kr": "Runic Compass"
+                "ko-kr": "Runic Compass",
+                "es-mx": "Runic Compass",
+                "pt-br": "Runic Compass",
+                "de-de": "Runic Compass",
+                "fr-fr": "Runic Compass",
+                "ru-ru": "Runic Compass",
+                "vi-vn": "Runic Compass",
+                "tr-tr": "Runic Compass",
+                "pl-pl": "Runic Compass"
               },
               "text": {
-                "en": "description: 100 Health 50 Base Mana Regen 5 Gold Per 10 Seconds Support Quest Earn 0 gold from this item to transform it into Bounty of Worlds . Shared Riches (0s, max 0 charges) While near an ally champion, damage enemy champions or kill minions to gain gold. Active (3 charges) Places an Invisible Stealth Ward that grants vision. → 60 Health 75 Base Mana Regen 5 Gold Per 10 Seconds Support Quest Earn 0 gold from this item to transform it into Bounty of Worlds . Shared Riches (0s, max 0 charges) While near an ally champion, damage enemy champions or kill minions to gain gold. Active (3 charges) Places an Invisible Stealth Ward that grants vision."
+                "en": "description: 100 Health 50% Base Health Regen 50% Base Mana Regen 5 Gold Per 10 Seconds Support Quest Earn 0 gold from this item to transform it into Bounty of Worlds . Shared Riches (0s, max 0 charges) While near an ally champion, damage enemy champions or kill minions to gain gold. Active (3 charges) Places an Invisible Stealth Ward that grants vision. → 60 Health 75% Base Health Regen 50% Base Mana Regen 5 Gold Per 10 Seconds Support Quest Earn 0 gold from this item to transform it into Bounty of Worlds . Shared Riches (0s, max 0 charges) While near an ally champion, damage enemy champions or kill minions to gain gold. Active (3 charges) Places an Invisible Stealth Ward that grants vision."
               },
               "kind": "changed",
               "detectedAt": "2026-09-27T21:58:53.977746Z",
-              "isHotfix": true,
+              "isHotfix": false,
               "landedFromPbe": false,
               "targets": [
                 {
@@ -1634,7 +3041,15 @@
                     "zh-tw": "Runic Compass",
                     "zh-cn": "Runic Compass",
                     "ja-jp": "Runic Compass",
-                    "ko-kr": "Runic Compass"
+                    "ko-kr": "Runic Compass",
+                    "es-mx": "Runic Compass",
+                    "pt-br": "Runic Compass",
+                    "de-de": "Runic Compass",
+                    "fr-fr": "Runic Compass",
+                    "ru-ru": "Runic Compass",
+                    "vi-vn": "Runic Compass",
+                    "tr-tr": "Runic Compass",
+                    "pl-pl": "Runic Compass"
                   }
                 }
               ],
@@ -1642,55 +3057,58 @@
               "metrics": [
                 {
                   "label": "description",
-                  "before": "100 Health 50 Base Mana Regen 5 Gold Per 10 Seconds Support Quest Earn 0 gold from this item to transform it into Bounty of Worlds . Shared Riches (0s, max 0 charges) While near an ally champion, damage enemy champions or kill minions to gain gold. Active (3 charges) Places an Invisible Stealth Ward that grants vision.",
-                  "after": "60 Health 75 Base Mana Regen 5 Gold Per 10 Seconds Support Quest Earn 0 gold from this item to transform it into Bounty of Worlds . Shared Riches (0s, max 0 charges) While near an ally champion, damage enemy champions or kill minions to gain gold. Active (3 charges) Places an Invisible Stealth Ward that grants vision."
-                }
-              ],
-              "labels": [
-                "description"
-              ],
-              "impact": {
-                "damageRelevant": false,
-                "modelSignals": [],
-                "engineRefs": []
-              }
-            },
-            {
-              "subject": {
-                "en": "Zz'Rot Portal",
-                "zh-tw": "Zz'Rot Portal",
-                "zh-cn": "Zz'Rot Portal",
-                "ja-jp": "Zz'Rot Portal",
-                "ko-kr": "Zz'Rot Portal"
-              },
-              "text": {
-                "en": "description: 50 Armor 50 Magic Resist 5 Health Regen per 5 seconds Point Runner: Grants +30 of your resistances. → 50 Armor 50 Magic Resist 5 Health Regen per 5 seconds Point Runner: Standing near turrets or Void Gates grants up to 30% Move Speed that builds up over 2 seconds. Active 150s Spawn a Void Gate at the target location for 150 seconds. Every 4 seconds the gate spawns a volatile Voidspawn that travels down the nearest lane."
-              },
-              "kind": "changed",
-              "detectedAt": "2026-09-27T21:58:53.977746Z",
-              "isHotfix": true,
-              "landedFromPbe": false,
-              "targets": [
-                {
-                  "type": "item",
-                  "slug": "zz-rot-portal",
-                  "name": "Zz'Rot Portal",
-                  "known": true,
-                  "names": {
-                    "zh-tw": "Zz'Rot Portal",
-                    "zh-cn": "Zz'Rot Portal",
-                    "ja-jp": "Zz'Rot Portal",
-                    "ko-kr": "Zz'Rot Portal"
-                  },
-                  "href": "/items/773512"
-                }
-              ],
-              "relatedEntities": [],
-              "metrics": [
-                {
-                  "label": "description",
-                  "before": "50 Armor 50 Magic Resist 5 Health Regen per 5 seconds Point Runner: Grants +30 of your resistances.",
-                  "after": "50 Armor 50 Magic Resist 5 Health Regen per 5 seconds Point Runner: Standing near turrets or Void Gates grants up to 30% Move Speed that builds up over 2 seconds. Active 150s Spawn a Void Gate at the target location for 150 seconds. Every 4 seconds the gate spawns a volatile Voidspawn that travels down the nearest lane."
+                  "before": "100 Health 50% Base Health Regen 50% Base Mana Regen 5 Gold Per 10 Seconds Support Quest Earn 0 gold from this item to transform it into Bounty of Worlds . Shared Riches (0s, max 0 charges) While near an ally champion, damage enemy champions or kill minions to gain gold. Active (3 charges) Places an Invisible Stealth Ward that grants vision.",
+                  "after": "60 Health 75% Base Health Regen 50% Base Mana Regen 5 Gold Per 10 Seconds Support Quest Earn 0 gold from this item to transform it into Bounty of Worlds . Shared Riches (0s, max 0 charges) While near an ally champion, damage enemy champions or kill minions to gain gold. Active (3 charges) Places an Invisible Stealth Ward that grants vision.",
+                  "byLocale": {
+                    "de-de": {
+                      "before": "100 Leben 50 % Grundwert für Lebensregeneration 50 % Grundwert für Manaregeneration 5 Gold alle 10 Sekunden Supporter-Quest Verdiene mit diesem Gegenstand 0 Gold, um ihn in Schatz der Welten zu verwandeln. Geteilte Reichtümer (0 Sek., maximal 0 Ladungen) Füge in der Nähe eines verbündeten Champions gegnerischen Champions Schaden zu oder töte Vasallen, um Gold zu erhalten. Aktiv (3 Ladungen) Platziert ein unsichtbares getarntes Auge, das dir Sicht gewährt.",
+                      "after": "60 Leben 75 % Grundwert für Lebensregeneration 50 % Grundwert für Manaregeneration 5 Gold alle 10 Sekunden Supporter-Quest Verdiene mit diesem Gegenstand 0 Gold, um ihn in Schatz der Welten zu verwandeln. Geteilte Reichtümer (0 Sek., maximal 0 Ladungen) Füge in der Nähe eines verbündeten Champions gegnerischen Champions Schaden zu oder töte Vasallen, um Gold zu erhalten. Aktiv (3 Ladungen) Platziert ein unsichtbares getarntes Auge, das dir Sicht gewährt."
+                    },
+                    "es-mx": {
+                      "before": "100 de Vida 50% de Regen. de Vida Básica 50% de Regen. de Maná Básica 5 de oro cada 10 seg Misión de Soporte Obtienes 0 de oro de este objeto para transformarlo en Recompensa Mundial . Riquezas Compartidas (0 seg, máx. 0 cargas) Al estar cerca de un campeón aliado, infligir daño a campeones enemigos o matar súbditos te otorga oro. Activa (3 cargas) Coloca un Centinela Invisible que otorga visión.",
+                      "after": "60 de Vida 75% de Regen. de Vida Básica 50% de Regen. de Maná Básica 5 de oro cada 10 seg Misión de Soporte Obtienes 0 de oro de este objeto para transformarlo en Recompensa Mundial . Riquezas Compartidas (0 seg, máx. 0 cargas) Al estar cerca de un campeón aliado, infligir daño a campeones enemigos o matar súbditos te otorga oro. Activa (3 cargas) Coloca un Centinela Invisible que otorga visión."
+                    },
+                    "fr-fr": {
+                      "before": "+100 PV +50% de régénération de base des PV +50% de régénération de base du mana +5 PO toutes les 10 sec Quête de support Gagnez 0 PO grâce à cet objet pour le transformer en Trésor des mondes . Richesses partagées (0 sec, max 0 charges) Quand vous êtes à proximité d'un champion allié, infligez des dégâts à un champion ennemi ou tuez des sbires pour gagner des PO. Propriété active (3 charges) Pose une Balise camouflée invisible qui octroie de la vision.",
+                      "after": "+60 PV +75% de régénération de base des PV +50% de régénération de base du mana +5 PO toutes les 10 sec Quête de support Gagnez 0 PO grâce à cet objet pour le transformer en Trésor des mondes . Richesses partagées (0 sec, max 0 charges) Quand vous êtes à proximité d'un champion allié, infligez des dégâts à un champion ennemi ou tuez des sbires pour gagner des PO. Propriété active (3 charges) Pose une Balise camouflée invisible qui octroie de la vision."
+                    },
+                    "ja-jp": {
+                      "before": "体力 100 基本体力自動回復 50% 基本マナ自動回復 50% 獲得ゴールド(10秒毎) 5 サポートクエスト このアイテムで 0 ゴールドを獲得すると、 「世界の恵み」 にアップグレードされる。 富の共有 (0秒、最大0チャージ) 味方チャンピオンが近くにいると、敵チャンピオンにダメージを与えるかミニオンをキルするとゴールドを獲得する。 発動効果 (3チャージ) 視界を付与する インビジブル 状態の「ステルス ワード」を設置する。",
+                      "after": "体力 60 基本体力自動回復 75% 基本マナ自動回復 50% 獲得ゴールド(10秒毎) 5 サポートクエスト このアイテムで 0 ゴールドを獲得すると、 「世界の恵み」 にアップグレードされる。 富の共有 (0秒、最大0チャージ) 味方チャンピオンが近くにいると、敵チャンピオンにダメージを与えるかミニオンをキルするとゴールドを獲得する。 発動効果 (3チャージ) 視界を付与する インビジブル 状態の「ステルス ワード」を設置する。"
+                    },
+                    "ko-kr": {
+                      "before": "체력 100 기본 체력 재생 50% 기본 마나 재생 50% 10초당 골드 5 서포터 퀘스트 이 아이템으로 0 골드를 획득하면 세계의 결실 로 변합니다. 재물 공유 (0초, 최대 충전량 0회) 아군 챔피언 근처에서 적 챔피언에게 피해를 입히거나 미니언을 처치하면 골드를 획득합니다. 사용 시 (충전량 3회) 시야를 밝혀 주는 보이지 않는 투명 와드를 설치합니다.",
+                      "after": "체력 60 기본 체력 재생 75% 기본 마나 재생 50% 10초당 골드 5 서포터 퀘스트 이 아이템으로 0 골드를 획득하면 세계의 결실 로 변합니다. 재물 공유 (0초, 최대 충전량 0회) 아군 챔피언 근처에서 적 챔피언에게 피해를 입히거나 미니언을 처치하면 골드를 획득합니다. 사용 시 (충전량 3회) 시야를 밝혀 주는 보이지 않는 투명 와드를 설치합니다."
+                    },
+                    "pl-pl": {
+                      "before": "100 pkt. zdrowia 50% podstawowej regeneracji zdrowia 50% podstawowej regeneracji many 5 szt. złota co 10 sek. Zadanie wspierających: Zdobądź 0 szt. złota przy użyciu tego przedmiotu, by przemienić go w Bogactwo Światów . Wspólne Bogactwo (0 sek., maksymalna liczba ładunków: 0) Gdy jesteś w pobliżu sojuszniczego bohatera, zyskujesz złoto za zadawanie bohaterom obrażeń lub zabijanie stworów. Użycie (ładunki: 3) Umieszczasz niewidzialny Totem Ukrycia, który zapewnia wizję.",
+                      "after": "60 pkt. zdrowia 75% podstawowej regeneracji zdrowia 50% podstawowej regeneracji many 5 szt. złota co 10 sek. Zadanie wspierających: Zdobądź 0 szt. złota przy użyciu tego przedmiotu, by przemienić go w Bogactwo Światów . Wspólne Bogactwo (0 sek., maksymalna liczba ładunków: 0) Gdy jesteś w pobliżu sojuszniczego bohatera, zyskujesz złoto za zadawanie bohaterom obrażeń lub zabijanie stworów. Użycie (ładunki: 3) Umieszczasz niewidzialny Totem Ukrycia, który zapewnia wizję."
+                    },
+                    "pt-br": {
+                      "before": "100 de Vida 50% de Regeneração de Vida base 50% de Regeneração de Mana base 5 de ouro a cada 10s Missão de Suporte Consiga 0 de ouro com este item para transformá-lo em Dádiva dos Mundos . Riquezas Compartilhadas (0s, máximo de 0 cargas) Enquanto estiver perto de um Campeão aliado, cause dano a Campeões inimigos ou abata tropas para receber ouro. Ativo (3 cargas) Posiciona uma Sentinela Invisível que concede visão.",
+                      "after": "60 de Vida 75% de Regeneração de Vida base 50% de Regeneração de Mana base 5 de ouro a cada 10s Missão de Suporte Consiga 0 de ouro com este item para transformá-lo em Dádiva dos Mundos . Riquezas Compartilhadas (0s, máximo de 0 cargas) Enquanto estiver perto de um Campeão aliado, cause dano a Campeões inimigos ou abata tropas para receber ouro. Ativo (3 cargas) Posiciona uma Sentinela Invisível que concede visão."
+                    },
+                    "ru-ru": {
+                      "before": "100 здоровья 50% базового восстановления здоровья 50% базового восстановления маны 5 золота каждые 10 сек. Задание поддержки Заработайте 0 золота с помощью этого предмета, чтобы превратить его в Сокровище миров . Общие богатства (0 сек., максимум зарядов – 0) Когда рядом находится союзный чемпион, при нанесении урона вражеским чемпионам или убийстве миньонов вы получаете золото. Активно (3 заряда) Вы устанавливаете невидимый для врагов Скрытый тотем, который дает обзор.",
+                      "after": "60 здоровья 75% базового восстановления здоровья 50% базового восстановления маны 5 золота каждые 10 сек. Задание поддержки Заработайте 0 золота с помощью этого предмета, чтобы превратить его в Сокровище миров . Общие богатства (0 сек., максимум зарядов – 0) Когда рядом находится союзный чемпион, при нанесении урона вражеским чемпионам или убийстве миньонов вы получаете золото. Активно (3 заряда) Вы устанавливаете невидимый для врагов Скрытый тотем, который дает обзор."
+                    },
+                    "tr-tr": {
+                      "before": "100 Can %50 Taban Can Yenilenmesi %50 Taban Mana Yenilenmesi 10 saniyede bir 5 Altın Destek Hedefi Eşyayı Dünyaların Ganimeti 'ne geliştirmek için bu eşyayla 0 Altın kazan. Ortak Ganimetler (0 saniye, en fazla 0 yük) Bir takım arkadaşının yakınındayken rakip şampiyonlara hasar vermek ya da minyon biçmek altın kazandırır. Aktif Totem(3 yük) Görüş sağlayan ve rakiplere görünmeyen bir Görünmez Totem yerleştirirsin.",
+                      "after": "60 Can %75 Taban Can Yenilenmesi %50 Taban Mana Yenilenmesi 10 saniyede bir 5 Altın Destek Hedefi Eşyayı Dünyaların Ganimeti 'ne geliştirmek için bu eşyayla 0 Altın kazan. Ortak Ganimetler (0 saniye, en fazla 0 yük) Bir takım arkadaşının yakınındayken rakip şampiyonlara hasar vermek ya da minyon biçmek altın kazandırır. Aktif Totem(3 yük) Görüş sağlayan ve rakiplere görünmeyen bir Görünmez Totem yerleştirirsin."
+                    },
+                    "vi-vn": {
+                      "before": "100 Máu 50% Hồi Máu Cơ Bản 50% Hồi Năng Lượng Cơ Bản 5 Vàng mỗi 10 giây Nhiệm Vụ Hỗ Trợ Kiếm 0 vàng từ trang bị này để chuyển hóa thành Kho Báu Cửu Giới . Chia Tiền (0 giây, tối đa 0 tích trữ) Khi ở gần một tướng đồng minh, gây sát thương lên tướng địch hoặc tiêu diệt lính sẽ cho vàng. Kích Hoạt (3 tích trữ) Đặt một Mắt Xanh Vô Hình cho tầm nhìn xung quanh.",
+                      "after": "60 Máu 75% Hồi Máu Cơ Bản 50% Hồi Năng Lượng Cơ Bản 5 Vàng mỗi 10 giây Nhiệm Vụ Hỗ Trợ Kiếm 0 vàng từ trang bị này để chuyển hóa thành Kho Báu Cửu Giới . Chia Tiền (0 giây, tối đa 0 tích trữ) Khi ở gần một tướng đồng minh, gây sát thương lên tướng địch hoặc tiêu diệt lính sẽ cho vàng. Kích Hoạt (3 tích trữ) Đặt một Mắt Xanh Vô Hình cho tầm nhìn xung quanh."
+                    },
+                    "zh-cn": {
+                      "before": "100 生命值 50% 基础生命回复 50% 基础法力回复 5 金币/10秒 辅助任务 使用这个装备赚取 0 金币来将其转变为 异世珍藏 。 分享财富 (0秒，最大0层充能) 在一名友方英雄附近时，对敌方英雄造成伤害或者击杀小兵即可获得金币。 主动 (3层充能) 放置一个 隐形 的侦察守卫来提供视野。",
+                      "after": "60 生命值 75% 基础生命回复 50% 基础法力回复 5 金币/10秒 辅助任务 使用这个装备赚取 0 金币来将其转变为 异世珍藏 。 分享财富 (0秒，最大0层充能) 在一名友方英雄附近时，对敌方英雄造成伤害或者击杀小兵即可获得金币。 主动 (3层充能) 放置一个 隐形 的侦察守卫来提供视野。"
+                    },
+                    "zh-tw": {
+                      "before": "100 生命 50% 基礎生命回復 50% 基礎魔力回復 每 10 秒 + 5 金錢 輔助任務： 透過此道具取得 0 金錢可升級成 跨界獎賞 。 分享財富 (0秒，最多0次使用次數) 位於友方英雄附近時，傷害敵方英雄或擊殺士兵可獲得金錢。 主動 (3次使用次數) 設置一個 隱形 的潛行守衛，可賦予視野。",
+                      "after": "60 生命 75% 基礎生命回復 50% 基礎魔力回復 每 10 秒 + 5 金錢 輔助任務： 透過此道具取得 0 金錢可升級成 跨界獎賞 。 分享財富 (0秒，最多0次使用次數) 位於友方英雄附近時，傷害敵方英雄或擊殺士兵可獲得金錢。 主動 (3次使用次數) 設置一個 隱形 的潛行守衛，可賦予視野。"
+                    }
+                  }
                 }
               ],
               "labels": [
@@ -1706,15 +3124,15 @@
         }
       ],
       "summary": {
-        "totalChanges": 17,
+        "totalChanges": 14,
         "byKind": {
-          "changed": 13,
-          "added": 4
+          "changed": 12,
+          "added": 2
         },
         "byEntityType": {
           "augment": 4,
           "champion": 9,
-          "item": 4
+          "item": 1
         },
         "byLabel": {},
         "damageRelevant": 0

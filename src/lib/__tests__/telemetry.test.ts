@@ -382,6 +382,27 @@ describe("telemetry upload handler", () => {
     expect(response.status).toBe(400);
   });
 
+  // scripts/lcu_crawler.py builds this file from an LCU-shaped game
+  // (scripts/test_lcu_crawler.py pins it), so the crawler and the server agree.
+  test("accepts the LCU crawler's export", async () => {
+    const exported = JSON.parse(
+      readFileSync(path.join(process.cwd(), "scripts/fixtures/lcu/expected-export.json"), "utf8"),
+    );
+    // The fixture pins every slot to one letter so the crawler's test is repeatable;
+    // the crawler really draws a random slot per player, and the server wants ten different ones.
+    exported.participants.forEach((player: { slot: string }, index: number) => {
+      player.slot = `crawler-slot-${index}`;
+    });
+    expect(parseBatch([exported]).ok).toBe(true);
+    const request = new Request("http://test.local", {
+      method: "POST",
+      headers: { authorization: "Bearer good-token", "content-encoding": "gzip" },
+      body: gzipSync(JSON.stringify({ schemaVersion: 1, matches: [exported] })),
+    });
+    const response = await handleTelemetryUpload(request, deps());
+    expect((await response.json()).accepted).toBe(1);
+  });
+
   test("rejects an envelope with an unknown schema version", async () => {
     const request = new Request("http://test.local", {
       method: "POST",

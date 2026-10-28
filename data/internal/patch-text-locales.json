@@ -1,0 +1,1089 @@
+{
+  "schema_version": 1,
+  "guard_version": 1,
+  "entries": [
+    {
+      "entity_type": "augment",
+      "canonical_id": "ARAM_ClownCollege",
+      "field": "tooltip",
+      "base_patch": "16.18",
+      "target_patch": "16.19",
+      "complete": true,
+      "text": {},
+      "dropped": {
+        "*": "older patch, not read"
+      }
+    },
+    {
+      "entity_type": "augment",
+      "canonical_id": "ARAM_ImTheJuggernaut",
+      "field": "tooltip",
+      "base_patch": "16.18",
+      "target_patch": "16.19",
+      "complete": true,
+      "text": {},
+      "dropped": {
+        "*": "older patch, not read"
+      }
+    },
+    {
+      "entity_type": "augment",
+      "canonical_id": "ARAM_JeweledGauntlet",
+      "field": "tooltip",
+      "base_patch": "16.20",
+      "target_patch": "16.21",
+      "complete": true,
+      "text": {
+        "zh-tw": {
+          "before": "技能可造成@CritDamage*100@%總傷害的<crit>暴擊</crit>。<br><br>增加<crit>%i:scaleCrit% @CritGranted@暴擊率</crit>。<br><br>額外傷害：@f2@",
+          "after": "你的技能可以<crit>造成暴擊</crit>，造成@CritDamageTooltip@%額外傷害。<br><br>增加<crit>%i:scaleCrit% @CritGranted@暴擊率</crit>。<br><br>對英雄造成的傷害：@f2@"
+        },
+        "zh-cn": {
+          "before": "你的技能可以造成<crit>暴击</crit>，造成@CritDamage*100@%总伤害。<br><br>获得<crit>%i:scaleCrit% @CritGranted@暴击几率</crit>。<br><br>额外伤害：@f2@",
+          "after": "你的技能可可产生<crit>暴击</crit>以造成@CritDamageTooltip@%额外伤害。<br><br>获得<crit>%i:scaleCrit%@CritGranted@%暴击几率</crit>。<br><br>已对英雄造成的伤害：@f2@"
+        },
+        "ja-jp": {
+          "before": "スキルに<crit>クリティカル</crit>判定が付与され、クリティカル時に@CritDamage*100@%の合計ダメージを与える。<br><br><crit>%i:scaleCrit%クリティカル率が@CritGranted@</crit>増加する。<br><br>追加ダメージ: @f2@",
+          "after": "スキルが<crit>クリティカル判定</crit>を持ち、@CritDamageTooltip@%増加したダメージを与えられるようになる。<br><br><crit>%i:scaleCrit%クリティカル率が@CritGranted@</crit>増加する。<br><br>チャンピオンに与えたダメージ量: @f2@"
+        },
+        "ko-kr": {
+          "before": "스킬에 총 @CritDamage*100@%의 피해를 입히는 <crit>치명타</crit>가 적용될 수 있습니다.<br><br><crit>%i:scaleCrit% 치명타 확률이 @CritGranted@</crit> 증가합니다.<br><br>추가 피해량: @f2@",
+          "after": "스킬에 <crit>치명타</crit>가 적용되어 @CritDamageTooltip@% 증가한 피해를 입힐 수 있습니다.<br><br><crit>치명타 확률%i:scaleCrit%을 @CritGranted@</crit> 얻습니다.<br><br>챔피언에게 입힌 피해량: @f2@"
+        },
+        "es-mx": {
+          "before": "Tus habilidades pueden <crit>asestar un golpe crítico</crit> que inflige un @CritDamage*100@% del daño total.<br><br>Obtienes <crit>%i:scaleCrit% de @CritGranted@ Probabilidad de Golpe Crítico</crit>.<br><br>Daño adicional: @f2@",
+          "after": "Tus habilidades pueden asestar <crit>golpes críticos</crit> para infligir un @CritDamageTooltip@% de daño adicional.<br><br>Obtienes <crit>%i:scaleCrit% @CritGranted@ de Probabilidad de Golpe Crítico</crit>.<br><br>Daño infligido a campeones: @f2@"
+        },
+        "pt-br": {
+          "before": "Suas Habilidades podem causar <crit>Acerto Crítico</crit> de @CritDamage*100@% do dano total.<br><br>Recebe <crit>%i:scaleCrit% @CritGranted@ de Chance de Crítico</crit>.<br><br>Dano adicional: @f2@",
+          "after": "Suas Habilidades podem provocar <crit>Acerto Crítico</crit>, causando @CritDamageTooltip@% a mais de dano.<br><br>Recebe <crit>%i:scaleCrit% @CritGranted@ de Chance de Acerto Crítico</crit>.<br><br>Dano causado a Campeões: @f2@"
+        },
+        "de-de": {
+          "before": "Deine Fähigkeiten können <crit>kritisch treffen</crit> und @CritDamage*100@ % Gesamtschaden verursachen.<br><br>Du erhältst <crit>%i:scaleCrit% @CritGranted@ Chance auf kritische Treffer</crit>.<br><br>Zusätzlicher Schaden: @f2@",
+          "after": "Deine Fähigkeiten können <crit>kritisch treffen</crit>, um @CritDamageTooltip@ % erhöhten Schaden zu verursachen.<br><br>Du erhältst <crit>%i:scaleCrit% @CritGranted@ Chance auf kritische Treffer</crit>.<br><br>Verursachter Schaden an Champions: @f2@"
+        },
+        "fr-fr": {
+          "before": "Vos compétences peuvent infliger des <crit>coups critiques</crit> pour un total de @CritDamage*100@% de dégâts.<br><br>Vous gagnez <crit>%i:scaleCrit% @CritGranted@ de chances de coup critique</crit>.<br><br>Dégâts bonus : @f2@.",
+          "after": "Vos compétences peuvent infliger des <crit>coups critiques</crit> pour @CritDamageTooltip@% de dégâts bonus.<br><br>Vous gagnez <crit>%i:scaleCrit% @CritGranted@ de chances de coup critique</crit>.<br><br>Dégâts infligés aux champions : @f2@."
+        },
+        "ru-ru": {
+          "before": "Ваши умения могут наносить <crit>крит. урон</crit> (@CritDamage*100@% урона всего).<br><br>Вы получаете <crit>%i:scaleCrit% @CritGranted@ шанса крит. удара</crit>.<br><br>Доп. урон: @f2@",
+          "after": "Ваши умения могут наносить <crit>крит. урон</crit> (урон на @CritDamageTooltip@% выше).<br><br>Вы получаете <crit>%i:scaleCrit% @CritGranted@ шанса крит. удара</crit>.<br><br>Нанесенный чемпионам урон: @f2@"
+        },
+        "vi-vn": {
+          "before": "Kỹ năng của bạn có thể <crit>Chí Mạng</crit> gây tổng cộng @CritDamage*100@% sát thương.<br><br>Nhận <crit>%i:scaleCrit% @CritGranted@ Tỉ Lệ Chí Mạng</crit>.<br><br>Sát Thương Cộng Thêm: @f2@",
+          "after": "Kỹ Năng của bạn có thể <crit>Chí Mạng</crit> gây thêm @CritDamageTooltip@% sát thương.<br><br>Nhận <crit>%i:scaleCrit% @CritGranted@ Tỉ Lệ Chí Mạng</crit>.<br><br>Sát Thương Gây Lên Tướng: @f2@"
+        },
+        "tr-tr": {
+          "before": "Yeteneklerin <crit>kritik vuruş</crit> yaparak toplamda %@CritDamage*100@ Hasar verebilir.<br><br><crit>@CritGranted@ Kritik Vuruş İhtimali %i:scaleCrit%</crit> kazanırsın.<br><br>İlave Hasar: @f2@",
+          "after": "Yetenekler <crit>kritik vuruş</crit> yaparak %@CritDamageTooltip@ daha fazla hasar verebilir.<br><br><crit>@CritGranted@ Kritik Vuruş İhtimali %i:scaleCrit%</crit> kazanırsın.<br><br>Şampiyonlara Verilen Hasar: @f2@"
+        },
+        "pl-pl": {
+          "before": "Twoje umiejętności mogą <crit>trafiać krytycznie</crit>, zadając @CritDamage*100@% obrażeń całkowitych.<br><br>Zyskujesz <crit>%i:scaleCrit% @CritGranted@ szansy na trafienie krytyczne</crit>.<br><br>Obrażenia dodatkowe: @f2@ pkt.",
+          "after": "Twoje umiejętności mogą <crit>trafić krytycznie</crit>, zadając @CritDamageTooltip@% zwiększonych obrażeń.<br><br>Zyskujesz <crit>%i:scaleCrit% @CritGranted@ szansy na trafienie krytyczne</crit>.<br><br>Obrażenia zadane bohaterom: @f2@ pkt."
+        }
+      }
+    },
+    {
+      "entity_type": "augment",
+      "canonical_id": "ARAM_Juiced",
+      "field": "tooltip",
+      "base_patch": "16.19",
+      "target_patch": "16.20",
+      "complete": true,
+      "text": {},
+      "dropped": {
+        "*": "older patch, not read"
+      }
+    },
+    {
+      "entity_type": "augment",
+      "canonical_id": "ARAM_Upgrade_Immolate",
+      "field": "tooltip",
+      "base_patch": "16.20",
+      "target_patch": "16.21",
+      "complete": true,
+      "text": {
+        "zh-cn": {
+          "before": "<attention>【璀璨回响】</attention>和<attention>【日炎圣盾】</attention>每当有目标受到【献祭】效果影响时，提供<gold>@GoldPerTick@ 金币</gold> 。获得<gold>250金币</gold>。<br><br>已赚得金币：@f1@",
+          "after": "<attention>【璀璨回响】</attention>和<attention>【日炎圣盾】</attention>每当有目标受到【献祭】效果影响时，提供<gold>@GoldPerTick@金币</gold>。获得<gold>250金币</gold>。<br><br>已赚取的金币：@f1@"
+        },
+        "pt-br": {
+          "before": "<attention>Resplendor Vazio</attention> e <attention>Égide de Fogo Solar</attention> concedem <gold>@GoldPerTick@ de ouro</gold> por alvo afetado por Imolar.  Recebe <gold>250 de ouro</gold>.<br><br>Ouro recebido: @f1@",
+          "after": "<attention>Resplendor Vazio</attention> e <attention>Égide de Fogo Solar</attention> concedem <gold>@GoldPerTick@ de Ouro</gold> por alvo afetado por Imolar. Recebe <gold>250 de Ouro</gold>.<br><br>Ouro recebido: @f1@"
+        }
+      },
+      "dropped": {
+        "zh-tw": "text did not change in this language",
+        "ja-jp": "numbers differ from the English change",
+        "ko-kr": "text did not change in this language",
+        "es-mx": "text did not change in this language",
+        "de-de": "text did not change in this language",
+        "fr-fr": "text did not change in this language",
+        "ru-ru": "text did not change in this language",
+        "vi-vn": "text did not change in this language",
+        "tr-tr": "text did not change in this language",
+        "pl-pl": "text did not change in this language"
+      }
+    },
+    {
+      "entity_type": "item",
+      "canonical_id": "1221",
+      "field": "description",
+      "base_patch": "16.19",
+      "target_patch": "16.20",
+      "complete": true,
+      "text": {},
+      "dropped": {
+        "zh-tw": "numbers differ from the English change",
+        "zh-cn": "numbers differ from the English change",
+        "ja-jp": "numbers differ from the English change",
+        "ko-kr": "numbers differ from the English change",
+        "es-mx": "numbers differ from the English change",
+        "pt-br": "numbers differ from the English change",
+        "de-de": "numbers differ from the English change",
+        "fr-fr": "numbers differ from the English change",
+        "ru-ru": "numbers differ from the English change",
+        "vi-vn": "numbers differ from the English change",
+        "tr-tr": "numbers differ from the English change",
+        "pl-pl": "numbers differ from the English change"
+      }
+    },
+    {
+      "entity_type": "item",
+      "canonical_id": "1222",
+      "field": "description",
+      "base_patch": "16.19",
+      "target_patch": "16.20",
+      "complete": true,
+      "text": {
+        "zh-tw": {
+          "before": "<mainText><stats></stats><br><br>參與擊殺/摧毀英雄、士兵、防禦塔、塔皮和史詩級野怪來完成你的任務。加快在上路賺取積分的速度！<br><br><font color = '#00FF00'>獎勵</font><br>• 強化傳送，使用時獲得最大生命護盾<br>• 固定額外經驗值，從所有來源獲得更多經驗值，以及等級上限提升</mainText>",
+          "after": "<mainText><stats></stats><br><br>參與擊殺/摧毀英雄、士兵、防禦塔、塔皮和史詩級野怪來完成你的任務。加快在上路賺取積分的速度！<br><br><font color = '#00FF00'>獎勵</font><br>• 強化傳送，使用時獲得冷卻時間縮短的最大生命護盾<br>• 固定額外經驗值，從所有來源獲得更多經驗值，以及等級上限提升</mainText>"
+        },
+        "zh-cn": {
+          "before": "<mainText><stats></stats><br><br>参与击杀/摧毁英雄、小兵、防御塔、镀层和史诗级野怪，来完成你的任务。在上路时会更快赚取点数！<br><br><font color = '#00FF00'>奖励</font><br>• 强化你的传送技能，在使用时会获得一个最大生命值护盾。<br>• 固定额外经验，从所有来源获得更多的经验，以及等级上限提升。</mainText>",
+          "after": "<mainText><stats></stats><br><br>参与击杀/摧毁英雄、小兵、防御塔、镀层和史诗级野怪，来完成你的任务。在上路时会更快赚取点数！<br><br><font color = '#00FF00'>奖励</font><br>• 强化你的传送技能，在使用时会获得一个最大生命值护盾，并缩短冷却时间。<br>• 固定额外经验，从所有来源获得更多的经验，以及等级上限提升。</mainText>"
+        },
+        "ja-jp": {
+          "before": "<mainText><stats></stats><br><br>クエストを完了するには、チャンピオン、ミニオン、タワー、プレート、エピックモンスターのキルまたはアシストを獲得しよう。トップレーンで効率的にポイントを獲得しよう！<br><br><font color = '#00FF00'>報酬</font><br>• テレポート使用時、最大体力に応じた強力なシールドを獲得<br>• 追加の経験値(固定値)、すべてのソースからの獲得経験値増加、レベル上限の引き上げ</mainText>",
+          "after": "<mainText><stats></stats><br><br>クエストを完了するには、チャンピオン、ミニオン、タワー、プレート、エピックモンスターのキルまたはアシストを獲得しよう。トップレーンで効率的にポイントを獲得しよう！<br><br><font color = '#00FF00'>報酬</font><br>• テレポート使用時、最大体力に応じた強力なシールドを獲得しクールダウンが短縮<br>• 追加の経験値(固定値)、すべてのソースからの獲得経験値増加、レベル上限の引き上げ</mainText>"
+        },
+        "ko-kr": {
+          "before": "<mainText><stats></stats><br><br>챔피언, 미니언, 포탑, 포탑 방패, 에픽 몬스터 처치에 관여하면 퀘스트가 완료됩니다. 상단 공격로에서는 포인트를 훨씬 더 빠르게 획득합니다!<br><br><font color = '#00FF00'>보상</font><br>• 순간이동이 강화되어 사용 시 대량의 최대 체력 비례 보호막 부여<br>• 고정 추가 경험치, 모든 요소로부터 얻는 경험치 증가, 레벨 제한 상승</mainText>",
+          "after": "<mainText><stats></stats><br><br>챔피언, 미니언, 포탑, 포탑 방패, 에픽 몬스터 처치에 관여하면 퀘스트가 완료됩니다. 상단 공격로에서는 포인트를 훨씬 더 빠르게 획득합니다!<br><br><font color = '#00FF00'>보상</font><br>• 순간이동이 강화되어 사용 시 대량의 최대 체력 비례 보호막 부여 및 재사용 대기시간 감소<br>• 고정 추가 경험치, 모든 요소로부터 얻는 경험치 증가, 레벨 제한 상승</mainText>"
+        },
+        "es-mx": {
+          "before": "<mainText><stats></stats><br><br>Derriba campeones y súbditos, destruye torretas y placas, y asesina monstruos épicos para completar tu misión. ¡Obtienes puntos mucho más rápido si lo haces en el carril superior!<br><br><font color = '#00FF00'>Recompensas</font><br>• Teleportación se mejora y otorga un escudo que equivale a una gran cantidad de vida máxima<br>• Experiencia adicional fija, más experiencia de todas las fuentes y un aumento del límite de nivel</mainText>",
+          "after": "<mainText><stats></stats><br><br>Derriba campeones y súbditos, destruye torretas y placas, y asesina monstruos épicos para completar la misión. ¡Obtienes puntos mucho más rápido si lo haces en el carril superior!<br><br><font color = '#00FF00'>Recompensas</font><br>• Teleportación se mejora y otorga un escudo que equivale a una gran cantidad de vida máxima y tiene menor enfriamiento<br>• Experiencia adicional fija, más experiencia de todas las fuentes y un aumento del límite de nivel</mainText>"
+        },
+        "pt-br": {
+          "before": "<mainText><stats></stats><br><br>Elimine Campeões, tropas, torres, barricadas e monstros épicos para cumprir sua missão. Ganhe pontos muito mais rápido na rota superior!<br><br><font color = '#00FF00'>Recompensas</font><br>• Teleporte aprimorado com um grande Escudo de Vida máxima ao ser usado<br>• EXP adicional fixa, mais EXP de todas as origens e limite de nível maior</mainText>",
+          "after": "<mainText><stats></stats><br><br>Elimine Campeões, tropas, torres, barricadas e monstros épicos para cumprir sua missão. Ganhe pontos muito mais rápido na rota superior!<br><br><font color = '#00FF00'>Recompensas</font><br>• Teleporte aprimorado com um grande Escudo que se baseia na Vida máxima ao ser usado e Tempo de Recarga reduzido<br>• EXP adicional fixa, mais EXP de todas as origens e limite de nível aumentado</mainText>"
+        },
+        "de-de": {
+          "before": "<mainText><stats></stats><br><br>Schalte Champions, Vasallen, Türme, Panzerung und epische Monster aus, um deine Quest abzuschließen. Auf der oberen Lane erhältst du viel schneller Punkte!<br><br><font color = '#00FF00'>Belohnungen</font><br>• Verbesserte Teleportation, die bei Benutzung einen starken Schild basierend auf dem max. Leben gewährt<br>• Bonuserfahrung, mehr Erfahrung aus allen Quellen und Erhöhung der Stufenobergrenze</mainText>",
+          "after": "<mainText><stats></stats><br><br>Schalte Champions, Vasallen, Türme, Panzerung und epische Monster aus, um deine Quest abzuschließen. Auf der oberen Lane erhältst du viel schneller Punkte!<br><br><font color = '#00FF00'>Belohnungen</font><br>• Verbesserte Teleportation, die bei Benutzung einen starken Schild basierend auf dem max. Leben und verringerte Abklingzeit gewährt<br>• Bonuserfahrung, mehr Erfahrung aus allen Quellen und Erhöhung der Stufenobergrenze</mainText>"
+        },
+        "fr-fr": {
+          "before": "<mainText><stats></stats><br><br>Éliminez des champions, des sbires, détruisez des tourelles, des plaques et anéantissez des monstres épiques pour terminer votre quête. La voie du haut vous permet de gagner des points plus rapidement.<br><br><font color = '#00FF00'>Récompenses</font><br>• Amélioration de Téléportation : bouclier en fonction des PV max lorsque vous utilisez ce sort d'invocateur.<br>• Bonus fixe d'XP, plus d'XP de toutes les sources et limite de niveau augmentée.</mainText>",
+          "after": "<mainText><stats></stats><br><br>Éliminez des champions, des sbires, détruisez des tourelles, des plaques et anéantissez des monstres épiques pour terminer votre quête. La voie du haut vous permet de gagner des points plus rapidement.<br><br><font color = '#00FF00'>Récompenses</font><br>• Amélioration de Téléportation avec un bouclier important en fonction des PV à l'utilisation, et délai de récupération réduit.<br>• Gain d'un bonus fixe d'XP, gain d'XP bonus (toutes sources confondues) et votre limite de niveau est augmentée.</mainText>"
+        },
+        "ru-ru": {
+          "before": "<mainText><stats></stats><br><br>Чтобы выполнить задание, участвуйте в убийстве чемпионов, добивайте миньонов, уничтожайте башни и пластины и участвуйте в убийстве эпических монстров. На верхней линии вы будете зарабатывать очки гораздо быстрее!<br><br><font color = '#00FF00'>Награды</font><br>• Улучшение Телепорта – после его применения вы будете получать стойкий щит (прочность зависит от макс. здоровья)<br>• Фиксированный доп. опыт, больше опыта из всех источников и увеличение макс. уровня</mainText>",
+          "after": "<mainText><stats></stats><br><br>Чтобы выполнить задание, участвуйте в убийстве чемпионов, добивайте миньонов, уничтожайте башни и пластины и участвуйте в убийстве эпич. монстров. На верхней линии вы будете зарабатывать очки гораздо быстрее!<br><br><font color = '#00FF00'>Награды</font><br>• Улучшение Телепорта – после его применения вы будете получать стойкий щит (прочность зависит от макс. здоровья), его перезарядка ниже<br>• Фикс. доп. опыт, больше опыта из всех источников и увеличение макс. уровня</mainText>"
+        },
+        "tr-tr": {
+          "before": "<mainText><stats></stats><br><br>Hedefini tamamlamak için şampiyon alt et, minyon biç, kulelerle barikatları yık ve destansı canavarları kes. Üst koridorda çok daha hızlı puan kazanırsın!<br><br><font color = '#00FF00'>Ödüller</font><br>• Işınlan büyün kullandığında azami canına bağlı olarak büyük bir kalkan verecek şekilde gelişir<br>• Sabit ilave XP, tüm kaynaklardan daha fazla XP ve seviye sınırı artışı</mainText>",
+          "after": "<mainText><stats></stats><br><br>Hedefini tamamlamak için şampiyon alt et, minyon biç, kulelerle barikatları yık ve destansı canavarları kes. Üst koridorda çok daha hızlı puan kazanırsın!<br><br><font color = '#00FF00'>Ödüller</font><br>• Işınlan büyün kullandığında azami canına bağlı olarak büyük bir kalkan verecek şekilde gelişir ve bekleme süresi azalır.<br>• Sabit ilave XP, tüm kaynaklardan daha fazla XP ve seviye sınırı artışı</mainText>"
+        },
+        "pl-pl": {
+          "before": "<mainText><stats></stats><br><br>Bierz udział w zabójstwach bohaterów, zabijaj stwory, potężne potwory oraz niszcz wieże i płyty opancerzenia, aby ukończyć zadanie. Zdobywaj punkty w górnej alei znacznie szybciej!<br><br><font color = '#00FF00'>Nagrody</font><br>• Teleportacja zapewnia tarczę skalującą się z maksymalnym zdrowiem po użyciu<br>• Stałe dodatkowe doświadczenie, więcej doświadczenia ze wszystkich źródeł i podniesienie limitu poziomu</mainText>",
+          "after": "<mainText><stats></stats><br><br>Aby ukończyć zadanie, bierz udział w zabójstwach bohaterów, zabijaj stwory, potężne potwory oraz niszcz wieże i płyty opancerzenia. Zdobywasz punkty znacznie szybciej w górnej alei!<br><br><font color = '#00FF00'>Nagrody</font><br>• Teleportacja zapewnia po użyciu tarczę skalującą się z maksymalnym zdrowiem, a jej czas odnowienia zostaje skrócony<br>• Stałe dodatkowe doświadczenie, więcej doświadczenia ze wszystkich źródeł i podniesienie limitu poziomu</mainText>"
+        }
+      },
+      "dropped": {
+        "vi-vn": "text did not change in this language"
+      }
+    },
+    {
+      "entity_type": "item",
+      "canonical_id": "220013",
+      "field": "description",
+      "base_patch": "16.20",
+      "target_patch": "16.21",
+      "complete": true,
+      "text": {
+        "zh-tw": {
+          "before": "<mainText><stats></stats><br><br><active>主動─消耗：</active>將一勺美味的飼料餵給附近的普羅，讓他越長越大。<br><br><flavorText>這種可口飼料的主要成分是艾伐洛森母雞以及弗雷爾卓德藥草，並透過蒂瑪西亞糖藝精心製作，其富含的必要營養素保證能讓普羅容光煥發。<br><br>所有收益將全數捐贈給雲之地青年合唱團。幫助蒂瑪西亞孩子購買星之琴，今天就開始行動吧！</flavorText></mainText>",
+          "after": "<mainText><stats></stats><br><br><active>主動─消耗：</active>將一匙美味食物餵給附近的普羅，讓牠越長越大。<br><br><flavorText>這款裹滿糖粒的甜點絢麗奪目，蘊含讓普羅從各個角度看都閃閃發亮的所有必備成分。在聚光燈下享用效果最佳。副作用可能包括不自覺地跳舞、無法抗拒的舞台魅力，以及對舞池的狂熱！</flavorText></mainText>"
+        },
+        "zh-cn": {
+          "before": "<mainText><stats></stats><br><br><active>主动 - 消耗：</active>用一勺美味来招待附近的一只魄罗，来让它体型长大。<br><br><flavorText>这道由阿瓦罗萨鸡与弗雷尔卓德香草——再添上一抹精致的德玛西亚糖花工艺——所搭配的美味，包含了多种必备精华营养素，绝对能让你的魄罗保持容光焕发。<br><br>所有收入都将被捐献给云丛青年合唱团。今天就帮一个德玛西亚孩童买下一架叆华！</flavorText></mainText>",
+          "after": "<mainText><stats></stats><br><br><active>主动 - 消耗：</active>用一勺美味来招待附近的一只魄罗，来让它体型长大。<br><br><flavorText>这道裹满糖晶、令人惊叹的甜点，包含了所有必备精华营养素，绝对能让你的魄罗无死角地保持容光焕发。最好在聚光灯下享用。副作用可能包括自发跳舞，无法抗拒的舞台表演，以及对舞池的狂热！</flavorText></mainText>"
+        },
+        "ja-jp": {
+          "before": "<mainText><stats></stats><br><br><active>発動効果 - 消費:</active> 近くにいるポロに美味しいおやつを食べさせてサイズを大きくする。<br><br><flavorText>アヴァローサ産の鶏肉とフレヨルド産ハーブをブレンドして、仕上げに洗練されたデマーシアのシュガークラフトが追加された風味豊かな一品は、ポロをポジティブに輝かせるために必要な栄養をしっかり含んでいます。<br><br>収益はすべて、クラウドフィールド少年合唱団に寄付されます。デマーシアの子供たちにエトワールを届ける活動を、今すぐ支援しましょう！</flavorText></mainText>",
+          "after": "<mainText><stats></stats><br><br><active>発動効果 - 消費:</active> 近くにいるポロに美味しいおやつを食べさせてサイズを大きくする。<br><br><flavorText>砂糖のクリスタルでコーティングされたこの眩しいお菓子には、ポロがどこから見てもキラキラ輝けるようにするための材料が含まれている。スポットライトの下で食べるのがおススメ。副作用: 衝動的なダンス、ステージにおける圧倒的な存在感、そしてダンスフロアに対する情熱！</flavorText></mainText>"
+        },
+        "ko-kr": {
+          "before": "<mainText><stats></stats><br><br><active>사용 시 - 소모:</active> 근처에 있는 포로에게 맛있는 간식을 주세요. 간식을 받은 포로가 커집니다.<br><br><flavorText>아바로사 암탉과 프렐요드산 허브로 맛있게 조리되어 데마시아 설탕 공예가가 마무리한 영양 만점 요리. 포로에게 먹이면 포로의 털에 윤기가 흐릅니다.<br><br>수익금은 전액 클라우드필드 청소년 합창단에 기부됩니다. 데마시아 어린이가 에트왈을 장만할 수 있도록 도와주세요!</flavorText></mainText>",
+          "after": "<mainText><stats></stats><br><br><active>사용 시 - 소모:</active> 주변에 있는 포로에게 맛있는 간식을 주세요. 간식을 받은 포로가 커집니다.<br><br><flavorText>설탕 결정으로 둘러싸인 이 눈부신 과자에는 포로를 어느 각도에서나 반짝이게 해 주는 핵심 성분이 모두 담겨 있습니다. 스포트라이트 아래에서 맛봐야 제맛입니다. 단, 저절로 나오는 춤, 거부할 수 없는 무대 존재감 그리고 무대를 향한 뜨거운 열정이라는 부작용이 나타날 수 있습니다!</flavorText></mainText>"
+        },
+        "es-mx": {
+          "before": "<mainText><stats></stats><br><br><active>Activa, Consumir:</active> Le obsequia una deliciosa galletita a un poro cercano y lo hace crecer.<br><br><flavorText>Una sabrosa mezcla de carne de gallina avarosana y hierbas frescas de El Fréljord, ahora con un toque de fina repostería demaciana. Contiene los nutrientes esenciales para que tu poro esté siempre radiante.<br><br>Todas las ganancias se donarán al Coro Juvenil de Cloudfield. ¡Ayuda a un niño demaciano a comprarse un etwahl hoy mismo!</flavorText></mainText>",
+          "after": "<mainText><stats></stats><br><br><active>Activa, Consumir:</active> Le obsequia una deliciosa galletita a un poro cercano y lo hace crecer.<br><br><flavorText>Este deslumbrante dulce, espolvoreado con cristales de azúcar, contiene todos los ingredientes esenciales para hacer que un poro brille desde todos los ángulos. Se disfruta mejor bajo un reflector. Los efectos secundarios pueden incluir baile espontáneo, una presencia escénica irresistible, ¡y unas ganas irrefrenables de salir a bailar!</flavorText></mainText>"
+        },
+        "pt-br": {
+          "before": "<mainText><stats></stats><br><br><active>Ativo – Consumir:</active> Serve uma porção generosa a um Poro próximo, fazendo com que ele aumente de tamanho.<br><br><flavorText>Finalizada com um toque de Docemancia demaciana, esta saborosa mistura de galinha avarosiana com ervas freljordanas contém os nutrientes essenciais para manter seu Poro positivamente radiante.<br><br>Toda a renda será doada para o Coro Juvenil de Campinuvem. Ajude uma criança demaciana a comprar um etwahl hoje mesmo!</flavorText></mainText>",
+          "after": "<mainText><stats></stats><br><br><active>Ativo – Consumir:</active> Serve uma porção generosa a um Poro próximo, fazendo com que ele aumente de tamanho.<br><br><flavorText>Esta guloseima deslumbrante, coberta de cristais de açúcar, contém todos os ingredientes essenciais para manter um Poro brilhando de todos os ângulos. Ideal para os holofotes. Os efeitos colaterais podem incluir dança espontânea, presença de palco irresistível e uma febre pela pista de dança!</flavorText></mainText>"
+        },
+        "de-de": {
+          "before": "<mainText><stats></stats><br><br><active>Aktiv&nbsp;– Konsumieren:</active> Dient einem Poro in der Nähe als Leckerchen, das ihn größer werden lässt.<br><br><flavorText>Diese schmackhafte Mischung aus Avarosa-Hühnchen und Kräutern aus Freljord – geschmacklich abgerundet von demacianischen Zuckerbäckern – enthält alle wichtigen Nährstoffe, die dein Poro braucht, um kerngesund bleiben.<br><br>Der gesamte Erlös wird an den Wolkenfelder Jugendchor gespendet. Hilf noch heute einem Kind aus Demacia, sich ein Etwahl leisten zu können!</flavorText></mainText>",
+          "after": "<mainText><stats></stats><br><br><active>Aktiv&nbsp;– Konsumieren:</active> Dient einem Poro in der Nähe als Leckerchen, das ihn größer werden lässt.<br><br><flavorText>Diese umwerfende, mit Zuckerkristallen überzogene Süßigkeit enthält alle wichtigen Zutaten, um einen Poro aus jedem Blickwinkel funkeln zu lassen. Wird am besten unter einem Scheinwerfer serviert. Nebenwirkungen können spontanes Tanzen, eine unwiderstehliche Bühnenpräsenz und Tanzflächenfieber sein!</flavorText></mainText>"
+        },
+        "fr-fr": {
+          "before": "<mainText><stats></stats><br><br><active>Propriété active - Consommation :</active> sert une bonne ration à un Poro proche, ce qui le fait grandir.<br><br><flavorText>Ce mélange savoureux de poule avarosane et d'herbes du Freljord, désormais sublimé par une touche raffinée de confiserie demacienne, contient les nutriments essentiels pour aider votre Poro à garder tout son éclat.<br><br>L'intégralité des bénéfices sera reversée au Chœur des jeunes de Nimbechamp. Aidez un enfant demacien à s'offrir un etwahl, aujourd'hui !</flavorText></mainText>",
+          "after": "<mainText><stats></stats><br><br><active>Propriété active - Consommation :</active> Une bonne ration est servie à un Poro proche, ce qui le fait grandir.<br><br><flavorText>Cette confiserie étincelante, enrobée de cristaux de sucre, contient tous les ingrédients indispensables pour qu'un Poro brille de mille feux. À savourer sous les projecteurs. Les effets secondaires peuvent inclure une envie irrésistible de danser, une présence scénique exceptionnelle et une véritable fièvre du dancefloor !</flavorText></mainText>"
+        },
+        "ru-ru": {
+          "before": "<mainText><stats></stats><br><br><active>Активно – поглощение:</active> Вы подбрасываете горсть восхитительного лакомства ближайшему поро – и он растет в размерах.<br><br><flavorText>Это пикантное сочетание мяса аваросских курочек и фрельйордских трав, приправленное изысканными демасийскими сладостями, содержит все основные питательные элементы, что помогут вашим поро лучиться радостью.<br><br>Все вырученные средства будут переданы Молодежному хору Клаудфилда. Помогите демасийскому ребенку накопить на этваль!</flavorText></mainText>",
+          "after": "<mainText><stats></stats><br><br><active>Активно – поглощение:</active> Вы подбрасываете горсть восхитительного лакомства ближайшему поро, и он растет в размерах.<br><br><flavorText>Это потрясающее лакомство, покрытое кристалликами сахара, содержит все необходимые вещества для того, чтобы поро сиял с любого ракурса. Рекомендуется подавать при свете софитов. Может появиться внезапное желание пуститься в пляс, неотразимость на сцене и тяга отжигать на танцполе!</flavorText></mainText>"
+        },
+        "vi-vn": {
+          "before": "<mainText><stats></stats><br><br><active>Kích Hoạt - Tiêu Thụ:</active> Thiết đãi chú Poro bên cạnh một bữa ăn tuyệt hảo, khiến nó lớn hơn.<br><br><flavorText>Sự hòa quyện đậm vị giữa gà Avarosa và thảo mộc Freljord này - nay được hoàn thiện với điểm nhấn từ nghệ thuật đường tinh luyện Demacia - chứa đầy dưỡng chất thiết yếu giúp Poro của bạn luôn rạng rỡ ngời ngời.<br><br>Toàn bộ số tiền thu được sẽ được quyên góp cho Dàn Hợp Xướng Thiếu Niên Cloudfield. Hãy chung tay giúp một đứa trẻ Demacia mua được một cây etwahl ngay hôm nay!</flavorText></mainText>",
+          "after": "<mainText><stats></stats><br><br><active>Kích Hoạt - Tiêu Thụ:</active> Thiết đãi chú Poro bên cạnh một bữa ăn tuyệt hảo, khiến nó lớn hơn.<br><br><flavorText>Món bánh lấp lánh phủ đầy tinh thể đường này chứa đủ mọi nguyên liệu cần thiết để giúp Poro tỏa sáng từ mọi góc nhìn. Ngon nhất khi được thưởng thức dưới ánh đèn sân khấu. Tác dụng phụ có thể bao gồm: bất chợt nhảy múa, thần thái sân khấu không thể cưỡng lại và cơn cuồng nhiệt muốn quẩy tung sàn nhảy!</flavorText></mainText>"
+        },
+        "tr-tr": {
+          "before": "<mainText><stats></stats><br><br><active>Aktif - Tüket:</active> Yakındaki bir poroya bu leziz yemden bir kaşık vererek onun büyümesine sebep olur.<br><br><flavorText>Avarosa tavuğu ile Freljord otlarından oluşan ve rafine Demacia şekerleriyle süslenmiş bu lezzetli karışım, poronun ışıldamasını sağlamak için gerekli temel besin değerlerine sahip.<br><br>Tüm gelir Bulutçayır Gençlik Korosu'na bağışlanacak. Bugün bir Demacia'lı çocuğun etwahl almasına yardım et!</flavorText></mainText>",
+          "after": "<mainText><stats></stats><br><br><active>Aktif - Tüket:</active> Yakındaki bir poroya bu leziz yemden bir kaşık vererek onun büyümesine sebep olur.<br><br><flavorText>Şeker kristalleriyle kaplı bu göz kamaştırıcı şekerleme, bir poronun tepeden tırnağa ışıldaması için gereken her malzemeyi içerir. Spot ışıkları altında servis edilmesi önerilir. Yan etkileri arasında aniden dans etmeye başlamak, karşı konulamaz bir sahne karizması ve dans pistine doyamamak bulunabilir.</flavorText></mainText>"
+        },
+        "pl-pl": {
+          "before": "<mainText><stats></stats><br><br><active>Użycie — Zużyj:</active> Serwuje przepyszną porcję pobliskiemu Poro, zwiększając jego rozmiary.<br><br><flavorText>Ta smakowita mieszanka avarosańskich kur i freljordzkich ziół — teraz z dodatkiem wyrafinowanego demaciańskiego cukiernictwa — zawiera niezbędne składniki odżywcze, dzięki którym twój Poro będzie promienieć z radości.<br><br>Cały dochód zostanie przekazany na rzecz Młodzieżowego Chóru z Chmurłanu. Pomóż demaciańskiemu dziecku kupić etwahl!</flavorText></mainText>",
+          "after": "<mainText><stats></stats><br><br><active>Użycie — Zużyj:</active> Serwuje przepyszną porcję pobliskiemu Poro, zwiększając jego rozmiary.<br><br><flavorText>Ten olśniewający, posypany cukrem smakołyk zawiera wszystkie niezbędne składniki, dzięki którym Poro będzie lśnić. Najlepiej smakuje w blasku reflektorów. Efekty uboczne mogą obejmować spontaniczny taniec, charyzmę na scenie i gorączkę parkietu!</flavorText></mainText>"
+        }
+      }
+    },
+    {
+      "entity_type": "item",
+      "canonical_id": "223152",
+      "field": "description",
+      "base_patch": "16.19",
+      "target_patch": "16.20",
+      "complete": true,
+      "text": {
+        "zh-tw": {
+          "before": "<mainText><stats><attention>95</attention> 魔法攻擊<br><attention>400</attention> 生命<br><attention>20</attention> 技能加速</stats><br><br><active>主動─</active><active>超音速：</active>朝目標方向衝刺，釋放一波魔法飛彈造成傷害。</mainText>",
+          "after": "<mainText><stats><attention>95</attention> 魔法攻擊<br><attention>400</attention> 生命<br><attention>10</attention> 技能加速</stats><br><br><active>主動─</active><active>超音速：</active>朝目標方向衝刺，釋放一波魔法飛彈造成傷害。</mainText>"
+        },
+        "zh-cn": {
+          "before": "<mainText><stats><attention>95</attention>法术强度<br><attention>400</attention>生命值<br><attention>20</attention>技能急速</stats><br><br><active>主动 - </active> <active>超音速：</active>朝着目标方向冲刺，释放一道魔法弹圆弧，造成魔法伤害。</mainText>",
+          "after": "<mainText><stats><attention>95</attention>法术强度<br><attention>400</attention>生命值<br><attention>10</attention>技能急速</stats><br><br><active>主动 - </active> <active>超音速：</active>朝着目标方向冲刺，释放一道魔法弹圆弧，造成魔法伤害。</mainText>"
+        },
+        "ja-jp": {
+          "before": "<mainText><stats>魔力<attention>95</attention><br>体力<attention>400</attention><br>スキルヘイスト<attention>20</attention></stats><br><br><active>発動効果 -</active> <active>超音速:</active> 指定方向にダッシュし、ダメージを与える魔弾を扇状に放つ。</mainText>",
+          "after": "<mainText><stats>魔力<attention>95</attention><br>体力<attention>400</attention><br>スキルヘイスト<attention>10</attention></stats><br><br><active>発動効果 -</active> <active>超音速:</active> 指定方向にダッシュし、ダメージを与える魔弾を扇状に放つ。</mainText>"
+        },
+        "ko-kr": {
+          "before": "<mainText><stats>주문력 <attention>95</attention><br>체력 <attention>400</attention><br>스킬 가속 <attention>20</attention></stats><br><br><active>사용 시 -</active> <active>초음속:</active> 지정 방향으로 돌진하며 부채꼴 모양으로 피해를 입히는 마법 탄환을 발사합니다.</mainText>",
+          "after": "<mainText><stats>주문력 <attention>95</attention><br>체력 <attention>400</attention><br>스킬 가속 <attention>10</attention></stats><br><br><active>사용 시 -</active> <active>초음속:</active> 지정 방향으로 돌진하며 부채꼴 모양으로 피해를 입히는 마법 탄환을 발사합니다.</mainText>"
+        },
+        "es-mx": {
+          "before": "<mainText><stats><attention>95</attention> de Poder de Habilidad<br><attention>400</attention> de Vida<br><attention>20</attention> de Aceleración de Habilidad</stats><br><br><active>Activa:</active> <active>Supersónico:</active> Desplázate en la dirección objetivo y libera un arco de misiles mágicos que infligen daño.</mainText>",
+          "after": "<mainText><stats><attention>95</attention> de Poder de Habilidad<br><attention>400</attention> de Vida<br><attention>10</attention> de Aceleración de Habilidad</stats><br><br><active>Activa:</active> <active>Supersónico:</active> Desplázate en la dirección objetivo y libera un arco de misiles mágicos que infligen daño.</mainText>"
+        },
+        "pt-br": {
+          "before": "<mainText><stats><attention>95</attention> de Poder de Habilidade<br><attention>400</attention> de Vida<br><attention>20</attention> de Aceleração de Habilidade</stats><br><br><active>Ativo –</active> <active>Supersônico:</active> avança na direção-alvo, disparando um arco de projéteis mágicos que causa dano.</mainText>",
+          "after": "<mainText><stats><attention>95</attention> de Poder de Habilidade<br><attention>400</attention> de Vida<br><attention>10</attention> de Aceleração de Habilidade</stats><br><br><active>Ativo –</active> <active>Supersônico:</active> avança na direção-alvo, disparando um arco de projéteis mágicos que causa dano.</mainText>"
+        },
+        "de-de": {
+          "before": "<mainText><stats><attention>95</attention>&nbsp;Fähigkeitsstärke<br><attention>400</attention>&nbsp;Leben<br><attention>20</attention>&nbsp;Fähigkeitstempo</stats><br><br><active>Aktiv&nbsp;–</active> <active>Überschall:</active> Springe in Zielrichtung und feuere in einem bogenförmigen Bereich Magiegeschosse ab, die Schaden verursachen.</mainText>",
+          "after": "<mainText><stats><attention>95</attention>&nbsp;Fähigkeitsstärke<br><attention>400</attention>&nbsp;Leben<br><attention>10</attention>&nbsp;Fähigkeitstempo</stats><br><br><active>Aktiv&nbsp;–</active> <active>Überschall:</active> Springe in Zielrichtung und feuere in einem bogenförmigen Bereich Magiegeschosse ab, die Schaden verursachen.</mainText>"
+        },
+        "fr-fr": {
+          "before": "<mainText><stats><attention>+95</attention> puissance<br><attention>+400</attention> PV<br><attention>+20</attention> accélération de compétence</stats><br><br><active>Propriété active -</active> <active>Supersonique :</active> vous vous ruez dans la direction ciblée en lançant une vague de projectiles magiques qui infligent des dégâts.</mainText>",
+          "after": "<mainText><stats><attention>+95</attention> puissance<br><attention>+400</attention> PV<br><attention>+10</attention> accélération de compétence</stats><br><br><active>Propriété active -</active> <active>Supersonique :</active> vous vous ruez dans la direction ciblée en lançant une vague de projectiles magiques qui infligent des dégâts.</mainText>"
+        },
+        "ru-ru": {
+          "before": "<mainText><stats><attention>95</attention> силы умений<br><attention>400</attention> здоровья<br><attention>20</attention> ускорения умений</stats><br><br><active>Активно –</active> <active>Сверхзвуковая атака:</active> вы совершаете рывок в выбранном направлении, выпуская перед собой веер ракет, которые наносят урон.</mainText>",
+          "after": "<mainText><stats><attention>95</attention> силы умений<br><attention>400</attention> здоровья<br><attention>10</attention> ускорения умений</stats><br><br><active>Активно –</active> <active>Сверхзвуковая атака:</active> вы совершаете рывок в выбранном направлении, выпуская перед собой веер ракет, которые наносят урон.</mainText>"
+        },
+        "vi-vn": {
+          "before": "<mainText><stats><attention>95</attention> Sức Mạnh Phép Thuật<br><attention>400</attention> Máu<br><attention>20</attention> Điểm Hồi Kỹ Năng</stats><br><br><active>Kích hoạt -</active> <active>Lướt Siêu Thanh:</active> Lướt theo hướng chỉ định, bắn ra một loạt tia lửa ma thuật gây sát thương.</mainText>",
+          "after": "<mainText><stats><attention>95</attention> Sức Mạnh Phép Thuật<br><attention>400</attention> Máu<br><attention>10</attention> Điểm Hồi Kỹ Năng</stats><br><br><active>Kích hoạt -</active> <active>Lướt Siêu Thanh:</active> Lướt theo hướng chỉ định, bắn ra một loạt tia lửa ma thuật gây sát thương.</mainText>"
+        },
+        "tr-tr": {
+          "before": "<mainText><stats><attention>95</attention> Yetenek Gücü<br><attention>400</attention> Can<br><attention>20</attention> Yetenek Hızı</stats><br><br><active>Aktif -</active> <active>Ses Patlaması:</active> Hedef yöne atılarak hasar veren büyü atışları fırlatırsın.</mainText>",
+          "after": "<mainText><stats><attention>95</attention> Yetenek Gücü<br><attention>400</attention> Can<br><attention>10</attention> Yetenek Hızı</stats><br><br><active>Aktif -</active> <active>Ses Patlaması:</active> Hedef yöne atılarak hasar veren büyü atışları fırlatırsın.</mainText>"
+        },
+        "pl-pl": {
+          "before": "<mainText><stats><attention>95 pkt.</attention> mocy umiejętności<br><attention>400 pkt.</attention> zdrowia<br><attention>20 jedn.</attention> przyspieszenia umiejętności</stats><br><br><active>Użycie —</active> <active>Ponaddźwiękowość:</active> Doskakujesz w wybranym kierunku, wystrzeliwując łuk magicznych pocisków, które zadają obrażenia.</mainText>",
+          "after": "<mainText><stats><attention>95 pkt.</attention> mocy umiejętności<br><attention>400 pkt.</attention> zdrowia<br><attention>10 jedn.</attention> przyspieszenia umiejętności</stats><br><br><active>Użycie —</active> <active>Ponaddźwiękowość:</active> Doskakujesz w wybranym kierunku, wystrzeliwując łuk magicznych pocisków, które zadają obrażenia.</mainText>"
+        }
+      }
+    },
+    {
+      "entity_type": "item",
+      "canonical_id": "226621",
+      "field": "description",
+      "base_patch": "16.20",
+      "target_patch": "16.21",
+      "complete": true,
+      "text": {
+        "zh-tw": {
+          "before": "<mainText><stats><attention>45</attention> 魔法攻擊<br><attention>12%</attention> 治療及護盾強度<br><attention>200%</attention> 基礎魔力回復</stats><br><br><passive>曙光</passive><br>每有<scaleMana>100%基礎魔力回復</scaleMana>，便增加<healing>3%治療、護盾量</healing>與<scaleAP>10魔攻</scaleAP>。</mainText>",
+          "after": "<mainText><stats><attention>45</attention> 魔法攻擊<br><attention>12%</attention> 治療及護盾強度<br><attention>200%</attention> 基礎魔力回復</stats><br><br><passive>曙光</passive><br>每有<scaleMana>100%基礎魔力回復</scaleMana>，便增加<healing>3%治療、護盾量</healing>與<scaleAP>15魔攻</scaleAP>。</mainText>"
+        },
+        "zh-cn": {
+          "before": "<mainText><stats><attention>45</attention>法术强度<br><attention>12%</attention>治疗和护盾强度<br><attention>200%</attention>基础法力回复</stats><br><br><passive>最初之光</passive><br>每<scaleMana>100%基础法力回复</scaleMana>获得<healing>3%治疗和护盾强度</healing>和<scaleAP>10法术强度</scaleAP>。</mainText>",
+          "after": "<mainText><stats><attention>45</attention>法术强度<br><attention>12%</attention>治疗和护盾强度<br><attention>200%</attention>基础法力回复</stats><br><br><passive>最初之光</passive><br>每<scaleMana>100%基础法力回复</scaleMana>获得<healing>3%治疗和护盾强度</healing>和<scaleAP>15法术强度</scaleAP>。</mainText>"
+        },
+        "ja-jp": {
+          "before": "<mainText><stats>魔力<attention>45</attention><br>体力回復量とシールド量<attention>12%</attention><br>基本マナ自動回復<attention>200%</attention></stats><br><br><passive>ファーストライト</passive><br><scaleMana>基本マナ自動回復100%</scaleMana>ごとに、<healing>体力回復量およびシールド量が3%</healing>、<scaleAP>魔力が10</scaleAP>増加する。</mainText>",
+          "after": "<mainText><stats>魔力<attention>45</attention><br>体力回復量とシールド量<attention>12%</attention><br>基本マナ自動回復<attention>200%</attention></stats><br><br><passive>ファーストライト</passive><br><scaleMana>基本マナ自動回復100%</scaleMana>ごとに、<healing>体力回復量およびシールド量が3%</healing>、<scaleAP>魔力が15</scaleAP>増加する。</mainText>"
+        },
+        "ko-kr": {
+          "before": "<mainText><stats>주문력 <attention>45</attention><br>체력 회복 및 보호막 <attention>12%</attention><br>기본 마나 재생 <attention>200%</attention></stats><br><br><passive>태초의 빛</passive><br><scaleMana>기본 마나 재생 100%</scaleMana>당 <healing>체력 회복 및 보호막 효과가 3%</healing>, <scaleAP>주문력이 10</scaleAP> 증가합니다.</mainText>",
+          "after": "<mainText><stats>주문력 <attention>45</attention><br>체력 회복 및 보호막 <attention>12%</attention><br>기본 마나 재생 <attention>200%</attention></stats><br><br><passive>태초의 빛</passive><br><scaleMana>기본 마나 재생 100%</scaleMana>당 <healing>체력 회복 및 보호막 효과가 3%</healing>, <scaleAP>주문력이 15</scaleAP> 증가합니다.</mainText>"
+        },
+        "es-mx": {
+          "before": "<mainText><stats><attention>45</attention> de Poder de Habilidad<br><attention>12%</attention> de poder de curaciones y escudos<br><attention>200%</attention> de Regen. de Maná Básica</stats><br><br><passive>Primera Luz</passive><br>Obtienes un <healing>3% de poder de curaciones y escudos</healing> y <scaleAP>10 de Poder de Habilidad</scaleAP> por cada un <scaleMana>100% de Regen. de Maná básica</scaleMana>.</mainText>",
+          "after": "<mainText><stats><attention>45</attention> de Poder de Habilidad<br><attention>12%</attention> de poder de curaciones y escudos<br><attention>200%</attention> de Regen. de Maná Básica</stats><br><br><passive>Primera Luz</passive><br>Obtienes un <healing>3% de poder de curaciones y escudos</healing> y <scaleAP>15 de Poder de Habilidad</scaleAP> por cada un <scaleMana>100% de Regen. de Maná básica</scaleMana>.</mainText>"
+        },
+        "pt-br": {
+          "before": "<mainText><stats><attention>45</attention> de Poder de Habilidade<br><attention>12%</attention> de Cura e Resistência do Escudo<br><attention>200%</attention> de Regeneração de Mana base</stats><br><br><passive>Primeira Luz</passive><br>Recebe <healing>3% de cura e Resistência do Escudo</healing> e <scaleAP>10 de Poder de Habilidade</scaleAP> a cada 100% de <scaleMana>Regeneração de Mana</scaleMana> base.</mainText>",
+          "after": "<mainText><stats><attention>45</attention> de Poder de Habilidade<br><attention>12%</attention> de Cura e Resistência do Escudo<br><attention>200%</attention> de Regeneração de Mana base</stats><br><br><passive>Primeira Luz</passive><br>Recebe <healing>3% de cura e Resistência do Escudo</healing> e <scaleAP>15 de Poder de Habilidade</scaleAP> a cada 100% de <scaleMana>Regeneração de Mana</scaleMana> base.</mainText>"
+        },
+        "de-de": {
+          "before": "<mainText><stats><attention>45</attention>&nbsp;Fähigkeitsstärke<br><attention>12&nbsp;%</attention> Heil- und Schildkraft<br><attention>200&nbsp;%</attention> Grundwert für Manaregeneration</stats><br><br><passive>Tagesanbruch</passive><br>Du erhältst <healing>3&nbsp;% Heil- und Schildkraft</healing> und <scaleAP>10&nbsp;Fähigkeitsstärke</scaleAP> pro <scaleMana>100&nbsp;% des Grundwerts für Manaregeneration</scaleMana>.</mainText>",
+          "after": "<mainText><stats><attention>45</attention>&nbsp;Fähigkeitsstärke<br><attention>12&nbsp;%</attention> Heil- und Schildkraft<br><attention>200&nbsp;%</attention> Grundwert für Manaregeneration</stats><br><br><passive>Tagesanbruch</passive><br>Du erhältst <healing>3&nbsp;% Heil- und Schildkraft</healing> und <scaleAP>15&nbsp;Fähigkeitsstärke</scaleAP> pro <scaleMana>100&nbsp;% des Grundwerts für Manaregeneration</scaleMana>.</mainText>"
+        },
+        "fr-fr": {
+          "before": "<mainText><stats><attention>+45</attention> puissance<br><attention>+12%</attention> d'efficacité des soins et boucliers<br><attention>+200%</attention> de régénération de base du mana</stats><br><br><passive>Première lumière</passive><br>Vous gagnez <healing>3% d'efficacité des soins et boucliers</healing> et <scaleAP>10 puissance</scaleAP> tous les <scaleMana>100% de régénération de base du mana</scaleMana>.</mainText>",
+          "after": "<mainText><stats><attention>+45</attention> puissance<br><attention>+12%</attention> d'efficacité des soins et boucliers<br><attention>+200%</attention> de régénération de base du mana</stats><br><br><passive>Première lumière</passive><br>Vous gagnez <healing>3% d'efficacité des soins et boucliers</healing> et <scaleAP>15 puissance</scaleAP> tous les <scaleMana>100% de régénération de base du mana</scaleMana>.</mainText>"
+        },
+        "ru-ru": {
+          "before": "<mainText><stats><attention>45</attention> силы умений<br><attention>12%</attention> эффективности лечения и щитов<br><attention>200%</attention> базового восстановления маны</stats><br><br><passive>Первый луч</passive><br>Дает <healing>3% эффективности лечения и щитов</healing> и <scaleAP>10 силы умений</scaleAP> за каждые <scaleMana>100% баз. восст. маны</scaleMana>.</mainText>",
+          "after": "<mainText><stats><attention>45</attention> силы умений<br><attention>12%</attention> эффективности лечения и щитов<br><attention>200%</attention> базового восстановления маны</stats><br><br><passive>Первый луч</passive><br>Дает <healing>3% эффективности лечения и щитов</healing> и <scaleAP>15 силы умений</scaleAP> за каждые <scaleMana>100% баз. восст. маны</scaleMana>.</mainText>"
+        },
+        "vi-vn": {
+          "before": "<mainText><stats><attention>45</attention> Sức Mạnh Phép Thuật<br><attention>12%</attention> Sức Mạnh Lá Chắn và Hồi Máu<br><attention>200%</attention> Hồi Năng Lượng Cơ Bản</stats><br><br><passive>Nhất Quang</passive><br>Tăng <healing>3% Sức Mạnh Hồi Máu & Tạo Lá Chắn</healing> và <scaleAP>10 Sức Mạnh Phép Thuật</scaleAP> với mỗi <scaleMana>100% Hồi Năng Lượng Cơ Bản</scaleMana>.</mainText>",
+          "after": "<mainText><stats><attention>45</attention> Sức Mạnh Phép Thuật<br><attention>12%</attention> Sức Mạnh Lá Chắn và Hồi Máu<br><attention>200%</attention> Hồi Năng Lượng Cơ Bản</stats><br><br><passive>Nhất Quang</passive><br>Tăng <healing>3% Sức Mạnh Hồi Máu & Tạo Lá Chắn</healing> và <scaleAP>15 Sức Mạnh Phép Thuật</scaleAP> với mỗi <scaleMana>100% Hồi Năng Lượng Cơ Bản</scaleMana>.</mainText>"
+        },
+        "tr-tr": {
+          "before": "<mainText><stats><attention>45</attention> Yetenek Gücü<br><attention>%12</attention> İyileştirme ve Kalkan Gücü<br><attention>%200</attention> Taban Mana Yenilenmesi</stats><br><br><passive>İlk Işık</passive><br>Her <scaleMana>%100 Taban Mana Yenilenmesi</scaleMana> başına <healing>%3 İyileştirme ve Kalkan Gücü</healing> ile <scaleAP>10 Yetenek Gücü</scaleAP> kazandırır.</mainText>",
+          "after": "<mainText><stats><attention>45</attention> Yetenek Gücü<br><attention>%12</attention> İyileştirme ve Kalkan Gücü<br><attention>%200</attention> Taban Mana Yenilenmesi</stats><br><br><passive>İlk Işık</passive><br>Her <scaleMana>%100 Taban Mana Yenilenmesi</scaleMana> başına <healing>%3 İyileştirme ve Kalkan Gücü</healing> ile <scaleAP>15 Yetenek Gücü</scaleAP> kazandırır.</mainText>"
+        },
+        "pl-pl": {
+          "before": "<mainText><stats><attention>45 pkt.</attention> mocy umiejętności<br><attention>12%</attention> siły leczenia i tarcz<br><attention>200%</attention> podstawowej regeneracji many</stats><br><br><passive>Pierwsze Światło</passive><br>Zyskujesz <healing>3% siły leczenia i tarcz</healing> oraz <scaleAP>10 pkt. mocy umiejętności</scaleAP> za każde <scaleMana>100% podstawowej regeneracji many</scaleMana>.</mainText>",
+          "after": "<mainText><stats><attention>45 pkt.</attention> mocy umiejętności<br><attention>12%</attention> siły leczenia i tarcz<br><attention>200%</attention> podstawowej regeneracji many</stats><br><br><passive>Pierwsze Światło</passive><br>Zyskujesz <healing>3% siły leczenia i tarcz</healing> oraz <scaleAP>15 pkt. mocy umiejętności</scaleAP> za każde <scaleMana>100% podstawowej regeneracji many</scaleMana>.</mainText>"
+        }
+      }
+    },
+    {
+      "entity_type": "item",
+      "canonical_id": "226697",
+      "field": "description",
+      "base_patch": "16.20",
+      "target_patch": "16.21",
+      "complete": true,
+      "text": {},
+      "dropped": {
+        "zh-tw": "numbers differ from the English change",
+        "zh-cn": "numbers differ from the English change",
+        "ja-jp": "numbers differ from the English change",
+        "ko-kr": "numbers differ from the English change",
+        "es-mx": "numbers differ from the English change",
+        "pt-br": "numbers differ from the English change",
+        "de-de": "numbers differ from the English change",
+        "fr-fr": "numbers differ from the English change",
+        "ru-ru": "numbers differ from the English change",
+        "vi-vn": "numbers differ from the English change",
+        "tr-tr": "numbers differ from the English change",
+        "pl-pl": "numbers differ from the English change"
+      }
+    },
+    {
+      "entity_type": "item",
+      "canonical_id": "2520",
+      "field": "description",
+      "base_patch": "16.20",
+      "target_patch": "16.21",
+      "complete": true,
+      "text": {},
+      "dropped": {
+        "zh-tw": "numbers differ from the English change",
+        "zh-cn": "numbers differ from the English change",
+        "ja-jp": "numbers differ from the English change",
+        "ko-kr": "numbers differ from the English change",
+        "es-mx": "numbers differ from the English change",
+        "pt-br": "numbers differ from the English change",
+        "de-de": "numbers differ from the English change",
+        "fr-fr": "numbers differ from the English change",
+        "ru-ru": "numbers differ from the English change",
+        "vi-vn": "numbers differ from the English change",
+        "tr-tr": "numbers differ from the English change",
+        "pl-pl": "numbers differ from the English change"
+      }
+    },
+    {
+      "entity_type": "item",
+      "canonical_id": "3152",
+      "field": "description",
+      "base_patch": "16.19",
+      "target_patch": "16.20",
+      "complete": true,
+      "text": {
+        "zh-tw": {
+          "before": "<mainText><stats><attention>60</attention> 魔法攻擊<br><attention>350</attention> 生命<br><attention>20</attention> 技能加速</stats><br><br><active>超音速</active><br>朝目標方向衝刺，釋放飛彈並造成<magicDamage>魔法傷害</magicDamage>。</mainText>",
+          "after": "<mainText><stats><attention>60</attention> 魔法攻擊<br><attention>350</attention> 生命<br><attention>10</attention> 技能加速</stats><br><br><active>超音速</active><br>朝目標方向衝刺，釋放飛彈並造成<magicDamage>魔法傷害</magicDamage>。</mainText>"
+        },
+        "zh-cn": {
+          "before": "<mainText><stats><attention>60</attention>法术强度<br><attention>350</attention>生命值<br><attention>20</attention>技能急速</stats><br><br><active>超音速</active><br>朝着目标方向冲刺，释放多颗魔法弹，魔法弹造成<magicDamage>魔法伤害</magicDamage>。</mainText>",
+          "after": "<mainText><stats><attention>60</attention>法术强度<br><attention>350</attention>生命值<br><attention>10</attention>技能急速</stats><br><br><active>超音速</active><br>朝着目标方向冲刺，释放多颗魔法弹，魔法弹造成<magicDamage>魔法伤害</magicDamage>。</mainText>"
+        },
+        "ja-jp": {
+          "before": "<mainText><stats>魔力<attention>60</attention><br>体力<attention>350</attention><br>スキルヘイスト<attention>20</attention></stats><br><br><active>超音速</active><br>指定方向にダッシュして複数の魔弾を放ち、<magicDamage>魔法ダメージ</magicDamage>を与える。</mainText>",
+          "after": "<mainText><stats>魔力<attention>60</attention><br>体力<attention>350</attention><br>スキルヘイスト<attention>10</attention></stats><br><br><active>超音速</active><br>指定方向にダッシュして複数の魔弾を放ち、<magicDamage>魔法ダメージ</magicDamage>を与える。</mainText>"
+        },
+        "ko-kr": {
+          "before": "<mainText><stats>주문력 <attention>60</attention><br>체력 <attention>350</attention><br>스킬 가속 <attention>20</attention></stats><br><br><active>초음속</active><br>지정 방향으로 돌진하며 <magicDamage>마법 피해</magicDamage>를 입히는 탄환을 발사합니다.</mainText>",
+          "after": "<mainText><stats>주문력 <attention>60</attention><br>체력 <attention>350</attention><br>스킬 가속 <attention>10</attention></stats><br><br><active>초음속</active><br>지정 방향으로 돌진하며 <magicDamage>마법 피해</magicDamage>를 입히는 탄환을 발사합니다.</mainText>"
+        },
+        "es-mx": {
+          "before": "<mainText><stats><attention>60</attention> de Poder de Habilidad<br><attention>350</attention> de Vida<br><attention>20</attention> de Aceleración de Habilidad</stats><br><br><active>Supersónico</active><br>Te desplazas en la dirección objetivo y liberas misiles que infligen <magicDamage>daño mágico</magicDamage>.</mainText>",
+          "after": "<mainText><stats><attention>60</attention> de Poder de Habilidad<br><attention>350</attention> de Vida<br><attention>10</attention> de Aceleración de Habilidad</stats><br><br><active>Supersónico</active><br>Te desplazas en la dirección objetivo y liberas misiles que infligen <magicDamage>daño mágico</magicDamage>.</mainText>"
+        },
+        "pt-br": {
+          "before": "<mainText><stats><attention>60</attention> de Poder de Habilidade<br><attention>350</attention> de Vida<br><attention>20</attention> de Aceleração de Habilidade</stats><br><br><active>Supersônico</active><br>Avança na direção-alvo, disparando projéteis que causam <magicDamage>Dano Mágico</magicDamage>.</mainText>",
+          "after": "<mainText><stats><attention>60</attention> de Poder de Habilidade<br><attention>350</attention> de Vida<br><attention>10</attention> de Aceleração de Habilidade</stats><br><br><active>Supersônico</active><br>Avança na direção-alvo, disparando projéteis que causam <magicDamage>Dano Mágico</magicDamage>.</mainText>"
+        },
+        "de-de": {
+          "before": "<mainText><stats><attention>60</attention>&nbsp;Fähigkeitsstärke<br><attention>350</attention>&nbsp;Leben<br><attention>20</attention>&nbsp;Fähigkeitstempo</stats><br><br><active>Überschall</active> <br>Du springst in Zielrichtung und feuerst Geschosse ab, die <magicDamage>magischen Schaden</magicDamage> verursachen.</mainText>",
+          "after": "<mainText><stats><attention>60</attention>&nbsp;Fähigkeitsstärke<br><attention>350</attention>&nbsp;Leben<br><attention>10</attention>&nbsp;Fähigkeitstempo</stats><br><br><active>Überschall</active> <br>Du springst in Zielrichtung und feuerst Geschosse ab, die <magicDamage>magischen Schaden</magicDamage> verursachen.</mainText>"
+        },
+        "fr-fr": {
+          "before": "<mainText><stats><attention>+60</attention> puissance<br><attention>+350</attention> PV<br><attention>+20</attention> accélération de compétence</stats><br><br><active>Supersonique</active><br>Vous vous ruez dans la direction ciblée en lançant des projectiles qui infligent des <magicDamage>dégâts magiques</magicDamage>.</mainText>",
+          "after": "<mainText><stats><attention>+60</attention> puissance<br><attention>+350</attention> PV<br><attention>+10</attention> accélération de compétence</stats><br><br><active>Supersonique</active><br>Vous vous ruez dans la direction ciblée en lançant des projectiles qui infligent des <magicDamage>dégâts magiques</magicDamage>.</mainText>"
+        },
+        "ru-ru": {
+          "before": "<mainText><stats><attention>60</attention> силы умений<br><attention>350</attention> здоровья<br><attention>20</attention> ускорения умений</stats><br><br><active>Сверхзвуковая атака</active><br>Вы совершаете рывок в выбранном направлении, выпуская ракеты, которые наносят <magicDamage>магический урон</magicDamage>.</mainText>",
+          "after": "<mainText><stats><attention>60</attention> силы умений<br><attention>350</attention> здоровья<br><attention>10</attention> ускорения умений</stats><br><br><active>Сверхзвуковая атака</active><br>Вы совершаете рывок в выбранном направлении, выпуская ракеты, которые наносят <magicDamage>магический урон</magicDamage>.</mainText>"
+        },
+        "vi-vn": {
+          "before": "<mainText><stats><attention>60</attention> Sức Mạnh Phép Thuật<br><attention>350</attention> Máu<br><attention>20</attention> Điểm Hồi Kỹ Năng</stats><br><br><active>Lướt Siêu Thanh</active><br>Lướt về hướng chỉ định, bắn ra loạt tia lửa gây <magicDamage>sát thương phép</magicDamage>.</mainText>",
+          "after": "<mainText><stats><attention>60</attention> Sức Mạnh Phép Thuật<br><attention>350</attention> Máu<br><attention>10</attention> Điểm Hồi Kỹ Năng</stats><br><br><active>Lướt Siêu Thanh</active><br>Lướt về hướng chỉ định, bắn ra loạt tia lửa gây <magicDamage>sát thương phép</magicDamage>.</mainText>"
+        },
+        "tr-tr": {
+          "before": "<mainText><stats><attention>60</attention> Yetenek Gücü<br><attention>350</attention> Can<br><attention>20</attention> Yetenek Hızı</stats><br><br><active>Ses Patlaması</active><br>Hedef yöne atılarak <magicDamage>büyü hasarı</magicDamage> veren atışlar fırlatırsın.</mainText>",
+          "after": "<mainText><stats><attention>60</attention> Yetenek Gücü<br><attention>350</attention> Can<br><attention>10</attention> Yetenek Hızı</stats><br><br><active>Ses Patlaması</active><br>Hedef yöne atılarak <magicDamage>büyü hasarı</magicDamage> veren atışlar fırlatırsın.</mainText>"
+        },
+        "pl-pl": {
+          "before": "<mainText><stats><attention>60 pkt.</attention> mocy umiejętności<br><attention>350 pkt.</attention> zdrowia<br><attention>20 jedn.</attention> przyspieszenia umiejętności</stats><br><br><active>Ponaddźwiękowość</active><br>Doskakujesz w wybranym kierunku, wystrzeliwując pociski, które zadają <magicDamage>obrażenia magiczne</magicDamage>.</mainText>",
+          "after": "<mainText><stats><attention>60 pkt.</attention> mocy umiejętności<br><attention>350 pkt.</attention> zdrowia<br><attention>10 jedn.</attention> przyspieszenia umiejętności</stats><br><br><active>Ponaddźwiękowość</active><br>Doskakujesz w wybranym kierunku, wystrzeliwując pociski, które zadają <magicDamage>obrażenia magiczne</magicDamage>.</mainText>"
+        }
+      }
+    },
+    {
+      "entity_type": "item",
+      "canonical_id": "326621",
+      "field": "description",
+      "base_patch": "16.20",
+      "target_patch": "16.21",
+      "complete": true,
+      "text": {
+        "zh-tw": {
+          "before": "<mainText><stats><attention>50</attention> 魔法攻擊<br><attention>20%</attention> 治療及護盾強度<br><attention>150%</attention> 基礎魔力回復</stats><br><br><passive>曙光</passive><br>每有100%基礎魔力回復，便會增加<healing>2%治療、護盾量</healing>與<scaleAP>10魔法攻擊</scaleAP>。</mainText>",
+          "after": "<mainText><stats><attention>50</attention> 魔法攻擊<br><attention>20%</attention> 治療及護盾強度<br><attention>150%</attention> 基礎魔力回復</stats><br><br><passive>曙光</passive><br>每有100%基礎魔力回復，便會增加<healing>2%治療、護盾量</healing>與<scaleAP>15魔法攻擊</scaleAP>。</mainText>"
+        },
+        "zh-cn": {
+          "before": "<mainText><stats><attention>50</attention>法术强度<br><attention>20%</attention>治疗和护盾强度<br><attention>150%</attention>基础法力回复</stats><br><br><passive>最初之光</passive><br>每100%基础法力回复获得<healing>2%治疗和护盾强度</healing>和<scaleAP>10法术强度</scaleAP>。</mainText>",
+          "after": "<mainText><stats><attention>50</attention>法术强度<br><attention>20%</attention>治疗和护盾强度<br><attention>150%</attention>基础法力回复</stats><br><br><passive>最初之光</passive><br>每100%基础法力回复获得<healing>2%治疗和护盾强度</healing>和<scaleAP>15法术强度</scaleAP>。</mainText>"
+        },
+        "ja-jp": {
+          "before": "<mainText><stats>魔力<attention>50</attention><br>体力回復量とシールド量<attention>20%</attention><br>基本マナ自動回復<attention>150%</attention></stats><br><br><passive>ファーストライト</passive><br>基本マナ自動回復100%ごとに、<healing>体力回復量とシールド量が2%</healing>、<scaleAP>魔力が10</scaleAP>増加する。</mainText>",
+          "after": "<mainText><stats>魔力<attention>50</attention><br>体力回復量とシールド量<attention>20%</attention><br>基本マナ自動回復<attention>150%</attention></stats><br><br><passive>ファーストライト</passive><br>基本マナ自動回復100%ごとに、<healing>体力回復量とシールド量が2%</healing>、<scaleAP>魔力が15</scaleAP>増加する。</mainText>"
+        },
+        "ko-kr": {
+          "before": "<mainText><stats>주문력 <attention>50</attention><br>체력 회복 및 보호막 <attention>20%</attention><br>기본 마나 재생 <attention>150%</attention></stats><br><br><passive>태초의 빛</passive><br>기본 마나 재생 100%당 <healing>체력 회복 및 보호막 효과가 2%</healing>, <scaleAP>주문력이 10</scaleAP> 증가합니다.</mainText>",
+          "after": "<mainText><stats>주문력 <attention>50</attention><br>체력 회복 및 보호막 <attention>20%</attention><br>기본 마나 재생 <attention>150%</attention></stats><br><br><passive>태초의 빛</passive><br>기본 마나 재생 100%당 <healing>체력 회복 및 보호막 효과가 2%</healing>, <scaleAP>주문력이 15</scaleAP> 증가합니다.</mainText>"
+        },
+        "es-mx": {
+          "before": "<mainText><stats><attention>50</attention> de Poder de Habilidad<br><attention>20%</attention> de poder de curaciones y escudos<br><attention>150%</attention> de Regen. de Maná Básica</stats><br><br><passive>Primera Luz</passive><br>Obtienes un <healing>2% de Curación y Poder de Escudo</healing> y <scaleAP>10 de Poder de Habilidad</scaleAP> por cada 100% de Regeneración de Maná Básica.</mainText>",
+          "after": "<mainText><stats><attention>50</attention> de Poder de Habilidad<br><attention>20%</attention> de poder de curaciones y escudos<br><attention>150%</attention> de Regen. de Maná Básica</stats><br><br><passive>Primera Luz</passive><br>Obtienes un <healing>2% de Curación y Poder de Escudo</healing> y <scaleAP>15 de Poder de Habilidad</scaleAP> por cada 100% de Regeneración de Maná Básica.</mainText>"
+        },
+        "pt-br": {
+          "before": "<mainText><stats><attention>50</attention> de Poder de Habilidade<br><attention>20%</attention> de Cura e Resistência do Escudo<br><attention>150%</attention> de Regeneração de Mana base</stats><br><br><passive>Primeira Luz</passive><br>Recebe <healing>2% de cura e Resistência do Escudo</healing> e <scaleAP>10 de Poder de Habilidade</scaleAP> a cada 100% de Regeneração de Mana base.</mainText>",
+          "after": "<mainText><stats><attention>50</attention> de Poder de Habilidade<br><attention>20%</attention> de Cura e Resistência do Escudo<br><attention>150%</attention> de Regeneração de Mana base</stats><br><br><passive>Primeira Luz</passive><br>Recebe <healing>2% de cura e Resistência do Escudo</healing> e <scaleAP>15 de Poder de Habilidade</scaleAP> a cada 100% de Regeneração de Mana base.</mainText>"
+        },
+        "de-de": {
+          "before": "<mainText><stats><attention>50</attention>&nbsp;Fähigkeitsstärke<br><attention>20&nbsp;%</attention> Heil- und Schildkraft<br><attention>150&nbsp;%</attention> Grundwert für Manaregeneration</stats><br><br><passive>Tagesanbruch</passive><br>Du erhältst <healing>2&nbsp;% Heil- und Schildkraft</healing> und <scaleAP>10&nbsp;Fähigkeitsstärke</scaleAP> pro 100&nbsp;% des Grundwerts für Manaregeneration.</mainText>",
+          "after": "<mainText><stats><attention>50</attention>&nbsp;Fähigkeitsstärke<br><attention>20&nbsp;%</attention> Heil- und Schildkraft<br><attention>150&nbsp;%</attention> Grundwert für Manaregeneration</stats><br><br><passive>Tagesanbruch</passive><br>Du erhältst <healing>2&nbsp;% Heil- und Schildkraft</healing> und <scaleAP>15&nbsp;Fähigkeitsstärke</scaleAP> pro 100&nbsp;% des Grundwerts für Manaregeneration.</mainText>"
+        },
+        "fr-fr": {
+          "before": "<mainText><stats><attention>+50</attention> puissance<br><attention>+20%</attention> d'efficacité des soins et boucliers<br><attention>+150%</attention> de régénération de base du mana</stats><br><br><passive>Première lumière</passive><br>Vous gagnez <healing>+2% d'efficacité des soins et boucliers</healing> et <scaleAP>+10 puissance</scaleAP> tous les 100% de régénération de base du mana.</mainText>",
+          "after": "<mainText><stats><attention>+50</attention> puissance<br><attention>+20%</attention> d'efficacité des soins et boucliers<br><attention>+150%</attention> de régénération de base du mana</stats><br><br><passive>Première lumière</passive><br>Vous gagnez <healing>+2% d'efficacité des soins et boucliers</healing> et <scaleAP>+15 puissance</scaleAP> tous les 100% de régénération de base du mana.</mainText>"
+        },
+        "ru-ru": {
+          "before": "<mainText><stats><attention>50</attention> силы умений<br><attention>20%</attention> эффективности лечения и щитов<br><attention>150%</attention> базового восстановления маны</stats><br><br><passive>Первый луч</passive><br>Увеличивает <healing>эффективность лечения и щитов на 2%</healing> и <scaleAP>силу умений на 10</scaleAP> за каждые 100% базового восстановления маны.</mainText>",
+          "after": "<mainText><stats><attention>50</attention> силы умений<br><attention>20%</attention> эффективности лечения и щитов<br><attention>150%</attention> базового восстановления маны</stats><br><br><passive>Первый луч</passive><br>Увеличивает <healing>эффективность лечения и щитов на 2%</healing> и <scaleAP>силу умений на 15</scaleAP> за каждые 100% базового восстановления маны.</mainText>"
+        },
+        "vi-vn": {
+          "before": "<mainText><stats><attention>50</attention> Sức Mạnh Phép Thuật<br><attention>20%</attention> Sức Mạnh Lá Chắn và Hồi Máu<br><attention>150%</attention> Hồi Năng Lượng Cơ Bản</stats><br><br><passive>Nhất Quang</passive><br>Tăng <healing>2% Sức Mạnh Hồi Máu & Tạo Lá Chắn</healing> và <scaleAP>10 Sức Mạnh Phép Thuật</scaleAP> với mỗi 100% Hồi Năng Lượng Cơ Bản.</mainText>",
+          "after": "<mainText><stats><attention>50</attention> Sức Mạnh Phép Thuật<br><attention>20%</attention> Sức Mạnh Lá Chắn và Hồi Máu<br><attention>150%</attention> Hồi Năng Lượng Cơ Bản</stats><br><br><passive>Nhất Quang</passive><br>Tăng <healing>2% Sức Mạnh Hồi Máu & Tạo Lá Chắn</healing> và <scaleAP>15 Sức Mạnh Phép Thuật</scaleAP> với mỗi 100% Hồi Năng Lượng Cơ Bản.</mainText>"
+        },
+        "tr-tr": {
+          "before": "<mainText><stats><attention>50</attention> Yetenek Gücü<br><attention>%20</attention> İyileştirme ve Kalkan Gücü<br><attention>%150</attention> Taban Mana Yenilenmesi</stats><br><br><passive>İlk Işık</passive><br>Her %100 Taban Mana Yenilenmesi başına <healing>%2 İyileştirme ve Kalkan Gücü</healing> ile <scaleAP>10 Yetenek Gücü</scaleAP> kazandırır.</mainText>",
+          "after": "<mainText><stats><attention>50</attention> Yetenek Gücü<br><attention>%20</attention> İyileştirme ve Kalkan Gücü<br><attention>%150</attention> Taban Mana Yenilenmesi</stats><br><br><passive>İlk Işık</passive><br>Her %100 Taban Mana Yenilenmesi başına <healing>%2 İyileştirme ve Kalkan Gücü</healing> ile <scaleAP>15 Yetenek Gücü</scaleAP> kazandırır.</mainText>"
+        },
+        "pl-pl": {
+          "before": "<mainText><stats><attention>50 pkt.</attention> mocy umiejętności<br><attention>20%</attention> siły leczenia i tarcz<br><attention>150%</attention> podstawowej regeneracji many</stats><br><br><passive>Pierwsze Światło</passive><br>Zyskujesz <healing>2% siły leczenia i tarcz</healing> oraz <scaleAP>10 pkt. mocy umiejętności</scaleAP> za każde 100% podstawowej regeneracji many.</mainText>",
+          "after": "<mainText><stats><attention>50 pkt.</attention> mocy umiejętności<br><attention>20%</attention> siły leczenia i tarcz<br><attention>150%</attention> podstawowej regeneracji many</stats><br><br><passive>Pierwsze Światło</passive><br>Zyskujesz <healing>2% siły leczenia i tarcz</healing> oraz <scaleAP>15 pkt. mocy umiejętności</scaleAP> za każde 100% podstawowej regeneracji many.</mainText>"
+        }
+      }
+    },
+    {
+      "entity_type": "item",
+      "canonical_id": "3866",
+      "field": "description",
+      "base_patch": "16.18",
+      "target_patch": "16.19",
+      "complete": true,
+      "text": {
+        "zh-tw": {
+          "before": "<mainText><stats><attention>100</attention> 生命<br><attention>50%</attention> 基礎生命回復<br><attention>50%</attention> 基礎魔力回復<br>每 10 秒 + <attention>5</attention> 金錢</stats><br><br><passive>輔助任務：</passive><br>透過此道具取得<keywordMajor>0</keywordMajor>金錢可升級成<rarityGeneric>跨界獎賞</rarityGeneric>。<br><br><passive>分享財富</passive>(0秒，最多0次使用次數)<br>位於友方英雄附近時，傷害敵方英雄或擊殺士兵可獲得金錢。<active>主動</active>(3次使用次數)<br>設置一個<keyword>隱形</keyword>的潛行守衛，可賦予視野。</mainText>",
+          "after": "<mainText><stats><attention>60</attention> 生命<br><attention>75%</attention> 基礎生命回復<br><attention>50%</attention> 基礎魔力回復<br>每 10 秒 + <attention>5</attention> 金錢</stats><br><br><passive>輔助任務：</passive><br>透過此道具取得<keywordMajor>0</keywordMajor>金錢可升級成<rarityGeneric>跨界獎賞</rarityGeneric>。<br><br><passive>分享財富</passive>(0秒，最多0次使用次數)<br>位於友方英雄附近時，傷害敵方英雄或擊殺士兵可獲得金錢。<active>主動</active>(3次使用次數)<br>設置一個<keyword>隱形</keyword>的潛行守衛，可賦予視野。</mainText>"
+        },
+        "zh-cn": {
+          "before": "<mainText><stats><attention>100</attention>生命值<br><attention>50%</attention>基础生命回复<br><attention>50%</attention>基础法力回复<br><attention>5</attention>金币/10秒</stats><br><br><passive>辅助任务</passive> <br>使用这个装备赚取<keywordMajor>0</keywordMajor>金币来将其转变为<rarityGeneric>异世珍藏</rarityGeneric>。<br><br><passive>分享财富</passive> (0秒，最大0层充能)<br>在一名友方英雄附近时，对敌方英雄造成伤害或者击杀小兵即可获得金币。<active>主动</active> (3层充能)<br>放置一个<keyword>隐形</keyword>的侦察守卫来提供视野。</mainText>",
+          "after": "<mainText><stats><attention>60</attention>生命值<br><attention>75%</attention>基础生命回复<br><attention>50%</attention>基础法力回复<br><attention>5</attention>金币/10秒</stats><br><br><passive>辅助任务</passive> <br>使用这个装备赚取<keywordMajor>0</keywordMajor>金币来将其转变为<rarityGeneric>异世珍藏</rarityGeneric>。<br><br><passive>分享财富</passive> (0秒，最大0层充能)<br>在一名友方英雄附近时，对敌方英雄造成伤害或者击杀小兵即可获得金币。<active>主动</active> (3层充能)<br>放置一个<keyword>隐形</keyword>的侦察守卫来提供视野。</mainText>"
+        },
+        "ja-jp": {
+          "before": "<mainText><stats>体力<attention>100</attention><br>基本体力自動回復<attention>50%</attention><br>基本マナ自動回復<attention>50%</attention><br>獲得ゴールド(10秒毎)<attention>5</attention></stats><br><br><passive>サポートクエスト</passive><br>このアイテムで<keywordMajor>0</keywordMajor>ゴールドを獲得すると、<rarityGeneric>「世界の恵み」</rarityGeneric>にアップグレードされる。<br><br><passive>富の共有</passive> (0秒、最大0チャージ)<br>味方チャンピオンが近くにいると、敵チャンピオンにダメージを与えるかミニオンをキルするとゴールドを獲得する。<active>発動効果</active> (3チャージ)<br>視界を付与する<keyword>インビジブル</keyword>状態の「ステルス ワード」を設置する。</mainText>",
+          "after": "<mainText><stats>体力<attention>60</attention><br>基本体力自動回復<attention>75%</attention><br>基本マナ自動回復<attention>50%</attention><br>獲得ゴールド(10秒毎)<attention>5</attention></stats><br><br><passive>サポートクエスト</passive><br>このアイテムで<keywordMajor>0</keywordMajor>ゴールドを獲得すると、<rarityGeneric>「世界の恵み」</rarityGeneric>にアップグレードされる。<br><br><passive>富の共有</passive> (0秒、最大0チャージ)<br>味方チャンピオンが近くにいると、敵チャンピオンにダメージを与えるかミニオンをキルするとゴールドを獲得する。<active>発動効果</active> (3チャージ)<br>視界を付与する<keyword>インビジブル</keyword>状態の「ステルス ワード」を設置する。</mainText>"
+        },
+        "ko-kr": {
+          "before": "<mainText><stats>체력 <attention>100</attention><br>기본 체력 재생 <attention>50%</attention><br>기본 마나 재생 <attention>50%</attention><br>10초당 골드 <attention>5</attention></stats><br><br><passive>서포터 퀘스트</passive><br>이 아이템으로 <keywordMajor>0</keywordMajor>골드를 획득하면 <rarityGeneric>세계의 결실</rarityGeneric>로 변합니다. <br><br><passive>재물 공유</passive> (0초, 최대 충전량 0회)<br>아군 챔피언 근처에서 적 챔피언에게 피해를 입히거나 미니언을 처치하면 골드를 획득합니다.<active>사용 시</active> (충전량 3회)<br>시야를 밝혀 주는 <keyword>보이지 않는</keyword> 투명 와드를 설치합니다.</mainText>",
+          "after": "<mainText><stats>체력 <attention>60</attention><br>기본 체력 재생 <attention>75%</attention><br>기본 마나 재생 <attention>50%</attention><br>10초당 골드 <attention>5</attention></stats><br><br><passive>서포터 퀘스트</passive><br>이 아이템으로 <keywordMajor>0</keywordMajor>골드를 획득하면 <rarityGeneric>세계의 결실</rarityGeneric>로 변합니다. <br><br><passive>재물 공유</passive> (0초, 최대 충전량 0회)<br>아군 챔피언 근처에서 적 챔피언에게 피해를 입히거나 미니언을 처치하면 골드를 획득합니다.<active>사용 시</active> (충전량 3회)<br>시야를 밝혀 주는 <keyword>보이지 않는</keyword> 투명 와드를 설치합니다.</mainText>"
+        },
+        "es-mx": {
+          "before": "<mainText><stats><attention>100</attention> de Vida<br><attention>50%</attention> de Regen. de Vida Básica<br><attention>50%</attention> de Regen. de Maná Básica<br><attention>5</attention> de oro cada 10 seg</stats><br><br><passive>Misión de Soporte</passive><br>Obtienes <keywordMajor>0</keywordMajor> de oro de este objeto para transformarlo en <rarityGeneric>Recompensa Mundial</rarityGeneric>. <br><br><passive>Riquezas Compartidas</passive> (0 seg, máx. 0 cargas)<br>Al estar cerca de un campeón aliado, infligir daño a campeones enemigos o matar súbditos te otorga oro.<active>Activa</active> (3 cargas)<br>Coloca un Centinela <keyword>Invisible</keyword> que otorga visión.</mainText>",
+          "after": "<mainText><stats><attention>60</attention> de Vida<br><attention>75%</attention> de Regen. de Vida Básica<br><attention>50%</attention> de Regen. de Maná Básica<br><attention>5</attention> de oro cada 10 seg</stats><br><br><passive>Misión de Soporte</passive><br>Obtienes <keywordMajor>0</keywordMajor> de oro de este objeto para transformarlo en <rarityGeneric>Recompensa Mundial</rarityGeneric>. <br><br><passive>Riquezas Compartidas</passive> (0 seg, máx. 0 cargas)<br>Al estar cerca de un campeón aliado, infligir daño a campeones enemigos o matar súbditos te otorga oro.<active>Activa</active> (3 cargas)<br>Coloca un Centinela <keyword>Invisible</keyword> que otorga visión.</mainText>"
+        },
+        "pt-br": {
+          "before": "<mainText><stats><attention>100</attention> de Vida<br><attention>50%</attention> de Regeneração de Vida base<br><attention>50%</attention> de Regeneração de Mana base<br><attention>5</attention> de ouro a cada 10s</stats><br><br><passive>Missão de Suporte</passive> <br>Consiga <keywordMajor>0</keywordMajor> de ouro com este item para transformá-lo em <rarityGeneric>Dádiva dos Mundos</rarityGeneric>. <br><br><passive>Riquezas Compartilhadas</passive> (0s, máximo de 0 cargas)<br>Enquanto estiver perto de um Campeão aliado, cause dano a Campeões inimigos ou abata tropas para receber ouro.<active>Ativo</active> (3 cargas)<br>Posiciona uma <keyword>Sentinela Invisível</keyword> que concede visão.</mainText>",
+          "after": "<mainText><stats><attention>60</attention> de Vida<br><attention>75%</attention> de Regeneração de Vida base<br><attention>50%</attention> de Regeneração de Mana base<br><attention>5</attention> de ouro a cada 10s</stats><br><br><passive>Missão de Suporte</passive> <br>Consiga <keywordMajor>0</keywordMajor> de ouro com este item para transformá-lo em <rarityGeneric>Dádiva dos Mundos</rarityGeneric>. <br><br><passive>Riquezas Compartilhadas</passive> (0s, máximo de 0 cargas)<br>Enquanto estiver perto de um Campeão aliado, cause dano a Campeões inimigos ou abata tropas para receber ouro.<active>Ativo</active> (3 cargas)<br>Posiciona uma <keyword>Sentinela Invisível</keyword> que concede visão.</mainText>"
+        },
+        "de-de": {
+          "before": "<mainText><stats><attention>100</attention>&nbsp;Leben<br><attention>50&nbsp;%</attention> Grundwert für Lebensregeneration<br><attention>50&nbsp;%</attention> Grundwert für Manaregeneration<br><attention>5</attention>&nbsp;Gold alle 10 Sekunden</stats><br><br><passive>Supporter-Quest</passive><br>Verdiene mit diesem Gegenstand <keywordMajor>0</keywordMajor>&nbsp;Gold, um ihn in <rarityGeneric>Schatz der Welten</rarityGeneric> zu verwandeln. <br><br><passive>Geteilte Reichtümer</passive> (0&nbsp;Sek., maximal 0&nbsp;Ladungen)<br>Füge in der Nähe eines verbündeten Champions gegnerischen Champions Schaden zu oder töte Vasallen, um Gold zu erhalten.<active>Aktiv</active> (3&nbsp;Ladungen)<br>Platziert ein <keyword>unsichtbares</keyword> getarntes Auge, das dir Sicht gewährt.</mainText>",
+          "after": "<mainText><stats><attention>60</attention>&nbsp;Leben<br><attention>75&nbsp;%</attention> Grundwert für Lebensregeneration<br><attention>50&nbsp;%</attention> Grundwert für Manaregeneration<br><attention>5</attention>&nbsp;Gold alle 10 Sekunden</stats><br><br><passive>Supporter-Quest</passive><br>Verdiene mit diesem Gegenstand <keywordMajor>0</keywordMajor>&nbsp;Gold, um ihn in <rarityGeneric>Schatz der Welten</rarityGeneric> zu verwandeln. <br><br><passive>Geteilte Reichtümer</passive> (0&nbsp;Sek., maximal 0&nbsp;Ladungen)<br>Füge in der Nähe eines verbündeten Champions gegnerischen Champions Schaden zu oder töte Vasallen, um Gold zu erhalten.<active>Aktiv</active> (3&nbsp;Ladungen)<br>Platziert ein <keyword>unsichtbares</keyword> getarntes Auge, das dir Sicht gewährt.</mainText>"
+        },
+        "fr-fr": {
+          "before": "<mainText><stats><attention>+100</attention> PV<br><attention>+50%</attention> de régénération de base des PV<br><attention>+50%</attention> de régénération de base du mana<br><attention>+5</attention> PO toutes les 10 sec</stats><br><br><passive>Quête de support</passive><br>Gagnez <keywordMajor>0</keywordMajor> PO grâce à cet objet pour le transformer en <rarityGeneric>Trésor des mondes</rarityGeneric>. <br><br><passive>Richesses partagées</passive> (0 sec, max 0 charges)<br>Quand vous êtes à proximité d'un champion allié, infligez des dégâts à un champion ennemi ou tuez des sbires pour gagner des PO.<active>Propriété active</active> (3 charges)<br>Pose une Balise camouflée <keyword>invisible</keyword> qui octroie de la vision.</mainText>",
+          "after": "<mainText><stats><attention>+60</attention> PV<br><attention>+75%</attention> de régénération de base des PV<br><attention>+50%</attention> de régénération de base du mana<br><attention>+5</attention> PO toutes les 10 sec</stats><br><br><passive>Quête de support</passive><br>Gagnez <keywordMajor>0</keywordMajor> PO grâce à cet objet pour le transformer en <rarityGeneric>Trésor des mondes</rarityGeneric>. <br><br><passive>Richesses partagées</passive> (0 sec, max 0 charges)<br>Quand vous êtes à proximité d'un champion allié, infligez des dégâts à un champion ennemi ou tuez des sbires pour gagner des PO.<active>Propriété active</active> (3 charges)<br>Pose une Balise camouflée <keyword>invisible</keyword> qui octroie de la vision.</mainText>"
+        },
+        "ru-ru": {
+          "before": "<mainText><stats><attention>100</attention> здоровья<br><attention>50%</attention> базового восстановления здоровья<br><attention>50%</attention> базового восстановления маны<br><attention>5</attention> золота каждые 10 сек.</stats><br><br><passive>Задание поддержки</passive><br>Заработайте <keywordMajor>0</keywordMajor> золота с помощью этого предмета, чтобы превратить его в <rarityGeneric>Сокровище миров</rarityGeneric>. <br><br><passive>Общие богатства</passive> (0 сек., максимум зарядов – 0)<br>Когда рядом находится союзный чемпион, при нанесении урона вражеским чемпионам или убийстве миньонов вы получаете золото.<active>Активно</active> (3 заряда)<br>Вы устанавливаете <keyword>невидимый</keyword> для врагов Скрытый тотем, который дает обзор.</mainText>",
+          "after": "<mainText><stats><attention>60</attention> здоровья<br><attention>75%</attention> базового восстановления здоровья<br><attention>50%</attention> базового восстановления маны<br><attention>5</attention> золота каждые 10 сек.</stats><br><br><passive>Задание поддержки</passive><br>Заработайте <keywordMajor>0</keywordMajor> золота с помощью этого предмета, чтобы превратить его в <rarityGeneric>Сокровище миров</rarityGeneric>. <br><br><passive>Общие богатства</passive> (0 сек., максимум зарядов – 0)<br>Когда рядом находится союзный чемпион, при нанесении урона вражеским чемпионам или убийстве миньонов вы получаете золото.<active>Активно</active> (3 заряда)<br>Вы устанавливаете <keyword>невидимый</keyword> для врагов Скрытый тотем, который дает обзор.</mainText>"
+        },
+        "vi-vn": {
+          "before": "<mainText><stats><attention>100</attention> Máu<br><attention>50%</attention> Hồi Máu Cơ Bản<br><attention>50%</attention> Hồi Năng Lượng Cơ Bản<br><attention>5</attention> Vàng mỗi 10 giây</stats><br><br><passive>Nhiệm Vụ Hỗ Trợ</passive><br>Kiếm <keywordMajor>0</keywordMajor> vàng từ trang bị này để chuyển hóa thành <rarityGeneric>Kho Báu Cửu Giới</rarityGeneric>. <br><br><passive>Chia Tiền</passive> (0 giây, tối đa 0 tích trữ)<br>Khi ở gần một tướng đồng minh, gây sát thương lên tướng địch hoặc tiêu diệt lính sẽ cho vàng.<active>Kích Hoạt</active> (3 tích trữ)<br>Đặt một Mắt Xanh <keyword>Vô Hình</keyword> cho tầm nhìn xung quanh.</mainText>",
+          "after": "<mainText><stats><attention>60</attention> Máu<br><attention>75%</attention> Hồi Máu Cơ Bản<br><attention>50%</attention> Hồi Năng Lượng Cơ Bản<br><attention>5</attention> Vàng mỗi 10 giây</stats><br><br><passive>Nhiệm Vụ Hỗ Trợ</passive><br>Kiếm <keywordMajor>0</keywordMajor> vàng từ trang bị này để chuyển hóa thành <rarityGeneric>Kho Báu Cửu Giới</rarityGeneric>. <br><br><passive>Chia Tiền</passive> (0 giây, tối đa 0 tích trữ)<br>Khi ở gần một tướng đồng minh, gây sát thương lên tướng địch hoặc tiêu diệt lính sẽ cho vàng.<active>Kích Hoạt</active> (3 tích trữ)<br>Đặt một Mắt Xanh <keyword>Vô Hình</keyword> cho tầm nhìn xung quanh.</mainText>"
+        },
+        "tr-tr": {
+          "before": "<mainText><stats><attention>100</attention> Can<br><attention>%50</attention> Taban Can Yenilenmesi<br><attention>%50</attention> Taban Mana Yenilenmesi<br>10 saniyede bir <attention>5</attention> Altın</stats><br><br><passive>Destek Hedefi</passive><br>Eşyayı <rarityGeneric>Dünyaların Ganimeti</rarityGeneric>'ne geliştirmek için bu eşyayla <keywordMajor>0</keywordMajor> Altın kazan. <br><br><passive>Ortak Ganimetler</passive> (0 saniye, en fazla 0 yük)<br>Bir takım arkadaşının yakınındayken rakip şampiyonlara hasar vermek ya da minyon biçmek altın kazandırır.<active>Aktif</active> Totem(3 yük)<br>Görüş sağlayan ve rakiplere <keyword>görünmeyen</keyword> bir Görünmez Totem yerleştirirsin.</mainText>",
+          "after": "<mainText><stats><attention>60</attention> Can<br><attention>%75</attention> Taban Can Yenilenmesi<br><attention>%50</attention> Taban Mana Yenilenmesi<br>10 saniyede bir <attention>5</attention> Altın</stats><br><br><passive>Destek Hedefi</passive><br>Eşyayı <rarityGeneric>Dünyaların Ganimeti</rarityGeneric>'ne geliştirmek için bu eşyayla <keywordMajor>0</keywordMajor> Altın kazan. <br><br><passive>Ortak Ganimetler</passive> (0 saniye, en fazla 0 yük)<br>Bir takım arkadaşının yakınındayken rakip şampiyonlara hasar vermek ya da minyon biçmek altın kazandırır.<active>Aktif</active> Totem(3 yük)<br>Görüş sağlayan ve rakiplere <keyword>görünmeyen</keyword> bir Görünmez Totem yerleştirirsin.</mainText>"
+        },
+        "pl-pl": {
+          "before": "<mainText><stats><attention>100 pkt.</attention> zdrowia<br><attention>50%</attention> podstawowej regeneracji zdrowia<br><attention>50%</attention> podstawowej regeneracji many<br><attention>5 szt.</attention> złota co 10 sek.</stats><br><br><passive>Zadanie wspierających:</passive><br>Zdobądź <keywordMajor>0</keywordMajor> szt. złota przy użyciu tego przedmiotu, by przemienić go w <rarityGeneric>Bogactwo Światów</rarityGeneric>. <br><br><passive>Wspólne Bogactwo</passive> (0 sek., maksymalna liczba ładunków: 0)<br>Gdy jesteś w pobliżu sojuszniczego bohatera, zyskujesz złoto za zadawanie bohaterom obrażeń lub zabijanie stworów.<active>Użycie</active> (ładunki: 3)<br>Umieszczasz <keyword>niewidzialny</keyword> Totem Ukrycia, który zapewnia wizję.</mainText>",
+          "after": "<mainText><stats><attention>60 pkt.</attention> zdrowia<br><attention>75%</attention> podstawowej regeneracji zdrowia<br><attention>50%</attention> podstawowej regeneracji many<br><attention>5 szt.</attention> złota co 10 sek.</stats><br><br><passive>Zadanie wspierających:</passive><br>Zdobądź <keywordMajor>0</keywordMajor> szt. złota przy użyciu tego przedmiotu, by przemienić go w <rarityGeneric>Bogactwo Światów</rarityGeneric>. <br><br><passive>Wspólne Bogactwo</passive> (0 sek., maksymalna liczba ładunków: 0)<br>Gdy jesteś w pobliżu sojuszniczego bohatera, zyskujesz złoto za zadawanie bohaterom obrażeń lub zabijanie stworów.<active>Użycie</active> (ładunki: 3)<br>Umieszczasz <keyword>niewidzialny</keyword> Totem Ukrycia, który zapewnia wizję.</mainText>"
+        }
+      }
+    },
+    {
+      "entity_type": "item",
+      "canonical_id": "443079",
+      "field": "description",
+      "base_patch": "16.20",
+      "target_patch": "16.21",
+      "complete": true,
+      "text": {},
+      "dropped": {
+        "zh-tw": "numbers differ from the English change",
+        "zh-cn": "numbers differ from the English change",
+        "ja-jp": "numbers differ from the English change",
+        "ko-kr": "numbers differ from the English change",
+        "es-mx": "numbers differ from the English change",
+        "pt-br": "numbers differ from the English change",
+        "de-de": "numbers differ from the English change",
+        "fr-fr": "numbers differ from the English change",
+        "ru-ru": "numbers differ from the English change",
+        "vi-vn": "numbers differ from the English change",
+        "tr-tr": "numbers differ from the English change",
+        "pl-pl": "numbers differ from the English change"
+      }
+    },
+    {
+      "entity_type": "item",
+      "canonical_id": "444636",
+      "field": "description",
+      "base_patch": "16.20",
+      "target_patch": "16.21",
+      "complete": true,
+      "text": {},
+      "dropped": {
+        "zh-tw": "numbers differ from the English change",
+        "zh-cn": "numbers differ from the English change",
+        "ja-jp": "numbers differ from the English change",
+        "ko-kr": "numbers differ from the English change",
+        "es-mx": "numbers differ from the English change",
+        "pt-br": "numbers differ from the English change",
+        "de-de": "numbers differ from the English change",
+        "fr-fr": "numbers differ from the English change",
+        "ru-ru": "numbers differ from the English change",
+        "vi-vn": "numbers differ from the English change",
+        "tr-tr": "numbers differ from the English change",
+        "pl-pl": "numbers differ from the English change"
+      }
+    },
+    {
+      "entity_type": "item",
+      "canonical_id": "447100",
+      "field": "description",
+      "base_patch": "16.20",
+      "target_patch": "16.21",
+      "complete": true,
+      "text": {
+        "zh-tw": {
+          "before": "<mainText><stats><attention>65 </attention>適性之力<br><attention>60%</attention> 攻擊速度<br><attention>6%</attention> 跑速</stats><br><br><passive>模糊</passive><br><OnHit>命中效果</OnHit>會使衝刺和瞬移技能剩餘的冷卻時間縮短20%(大絕則縮短為5%)。</mainText>",
+          "after": "<mainText><stats><attention>65 </attention>適性之力<br><attention>60%</attention> 攻擊速度<br><attention>6%</attention> 跑速</stats><br><br><passive>模糊</passive><br><OnHit>命中效果</OnHit>會使衝刺和瞬移技能剩餘的冷卻時間縮短15%(大絕則縮短為5%)。</mainText>"
+        },
+        "zh-cn": {
+          "before": "<mainText><stats><attention>65</attention>适应之力<br><attention>60%</attention>攻击速度<br><attention>6%</attention>移动速度</stats><br><br><passive>模糊</passive><br><OnHit>攻击特效</OnHit>会使你的冲刺和闪烁技能的冷却时间缩短20%(对终极技能来说，降低至5%)。</mainText>",
+          "after": "<mainText><stats><attention>65</attention>适应之力<br><attention>60%</attention>攻击速度<br><attention>6%</attention>移动速度</stats><br><br><passive>模糊</passive><br><OnHit>攻击特效</OnHit>会使你的冲刺和闪烁技能的冷却时间缩短15%(对终极技能来说，降低至5%)。</mainText>"
+        },
+        "ja-jp": {
+          "before": "<mainText><stats>アダプティブフォース<attention>65</attention><br>攻撃速度<attention>60%</attention><br>移動速度<attention>6%</attention></stats><br><br><passive>ブラー</passive><br><OnHit>通常攻撃時効果</OnHit>で、ダッシュおよびブリンクスキルの残りクールダウンが20%短縮される(アルティメットスキルは5%まで短縮)。</mainText>",
+          "after": "<mainText><stats>アダプティブフォース<attention>65</attention><br>攻撃速度<attention>60%</attention><br>移動速度<attention>6%</attention></stats><br><br><passive>ブラー</passive><br><OnHit>通常攻撃時効果</OnHit>で、ダッシュおよびブリンクスキルの残りクールダウンが15%短縮される(アルティメットスキルは5%まで短縮)。</mainText>"
+        },
+        "ko-kr": {
+          "before": "<mainText><stats>적응형 능력치 <attention>65</attention><br>공격 속도 <attention>60%</attention><br>이동 속도 <attention>6%</attention></stats><br><br><passive>흐릿한 형체</passive><br><OnHit>적중 시</OnHit> 돌진과 순간이동 스킬의 남은 재사용 대기시간이 20% 감소합니다. (궁극기는 5%까지 감소)</mainText>",
+          "after": "<mainText><stats>적응형 능력치 <attention>65</attention><br>공격 속도 <attention>60%</attention><br>이동 속도 <attention>6%</attention></stats><br><br><passive>흐릿한 형체</passive><br><OnHit>적중 시</OnHit> 돌진과 순간이동 스킬의 남은 재사용 대기시간이 15% 감소합니다. (궁극기는 5%까지 감소)</mainText>"
+        },
+        "es-mx": {
+          "before": "<mainText><stats><attention>65</attention> de fuerza adaptable<br><attention>60%</attention> de Velocidad de Ataque<br><attention>6%</attention> de Velocidad de Movimiento</stats><br><br><passive>Borrón</passive><br><OnHit>al impacto</OnHit> reduce los enfriamientos de tus habilidades de desplazamiento y salto en un 20% (para las definitivas se reduce en un 5%).</mainText>",
+          "after": "<mainText><stats><attention>65</attention> de fuerza adaptable<br><attention>60%</attention> de Velocidad de Ataque<br><attention>6%</attention> de Velocidad de Movimiento</stats><br><br><passive>Borrón</passive><br><OnHit>al impacto</OnHit> reduce los enfriamientos de tus habilidades de desplazamiento y salto en un 15% (para las definitivas se reduce en un 5%).</mainText>"
+        },
+        "pt-br": {
+          "before": "<mainText><stats><attention>65</attention> de Força Adaptativa<br><attention>60%</attention> de Velocidade de Ataque<br><attention>6%</attention> de Velocidade de Movimento</stats><br><br><passive>Borrão</passive><br><OnHit>ao contato</OnHit> reduz o Tempo de Recarga restante das suas habilidades de avanço e teleporte em 20% (redução de 5% para ultimates).</mainText>",
+          "after": "<mainText><stats><attention>65</attention> de Força Adaptativa<br><attention>60%</attention> de Velocidade de Ataque<br><attention>6%</attention> de Velocidade de Movimento</stats><br><br><passive>Borrão</passive><br><OnHit>ao contato</OnHit> reduz o Tempo de Recarga restante das suas habilidades de avanço e teleporte em 15% (redução de 5% para ultimates).</mainText>"
+        },
+        "de-de": {
+          "before": "<mainText><stats><attention>65</attention> adaptive Kraft<br><attention>60&nbsp;%</attention> Angriffstempo<br><attention>6&nbsp;%</attention> Lauftempo</stats><br><br><passive>Verschwimmen</passive><br><OnHit>bei Treffern</OnHit> verringern die verbleibenden Abklingzeiten deiner Sprint- und Sprungfähigkeiten um 20&nbsp;% (für ultimative Fähigkeiten verringert auf 5&nbsp;%).</mainText>",
+          "after": "<mainText><stats><attention>65</attention> adaptive Kraft<br><attention>60&nbsp;%</attention> Angriffstempo<br><attention>6&nbsp;%</attention> Lauftempo</stats><br><br><passive>Verschwimmen</passive><br><OnHit>bei Treffern</OnHit> verringern die verbleibenden Abklingzeiten deiner Sprint- und Sprungfähigkeiten um 15&nbsp;% (für ultimative Fähigkeiten verringert auf 5&nbsp;%).</mainText>"
+        },
+        "fr-fr": {
+          "before": "<mainText><stats><attention>65</attention> force adaptative<br><attention>+60%</attention> de vitesse d'attaque<br><attention>+6%</attention> de vitesse de déplacement</stats><br><br><passive>Mirage</passive><br><OnHit>à l'impact</OnHit>, réduisez le délai de récupération de vos compétences de ruée et de saut instantané de 20% (réduit à 5% pour les compétences ultimes).</mainText>",
+          "after": "<mainText><stats><attention>65</attention> force adaptative<br><attention>+60%</attention> de vitesse d'attaque<br><attention>+6%</attention> de vitesse de déplacement</stats><br><br><passive>Mirage</passive><br><OnHit>à l'impact</OnHit>, réduisez le délai de récupération de vos compétences de ruée et de saut instantané de 15% (réduit à 5% pour les compétences ultimes).</mainText>"
+        },
+        "ru-ru": {
+          "before": "<mainText><stats><attention>65</attention> адаптивной силы<br><attention>60%</attention> скорости атаки<br><attention>6%</attention> скорости передвижения</stats><br><br><passive>Размытие</passive><br>Эффекты <OnHit>при попадании</OnHit> сокращают оставшуюся перезарядку ваших умений с рывками и телепортацией на 20% (на 5% для абс. умений).</mainText>",
+          "after": "<mainText><stats><attention>65</attention> адаптивной силы<br><attention>60%</attention> скорости атаки<br><attention>6%</attention> скорости передвижения</stats><br><br><passive>Размытие</passive><br>Эффекты <OnHit>при попадании</OnHit> сокращают оставшуюся перезарядку ваших умений с рывками и телепортацией на 15% (на 5% для абс. умений).</mainText>"
+        },
+        "vi-vn": {
+          "before": "<mainText><stats><attention>65</attention> Sức Mạnh Thích Ứng<br><attention>60%</attention> Tốc Độ Đánh<br><attention>6%</attention> Tốc Độ Di Chuyển</stats><br><br><passive>Vết Mờ</passive><br><OnHit>Khi Đánh Trúng</OnHit> giảm thời gian hồi chiêu còn lại cho những Kỹ Năng Lướt và Dịch Chuyển của bạn đi 20% (giảm còn 5% cho Chiêu Cuối).</mainText>",
+          "after": "<mainText><stats><attention>65</attention> Sức Mạnh Thích Ứng<br><attention>60%</attention> Tốc Độ Đánh<br><attention>6%</attention> Tốc Độ Di Chuyển</stats><br><br><passive>Vết Mờ</passive><br><OnHit>Khi Đánh Trúng</OnHit> giảm thời gian hồi chiêu còn lại cho những Kỹ Năng Lướt và Dịch Chuyển của bạn đi 15% (giảm còn 5% cho Chiêu Cuối).</mainText>"
+        },
+        "tr-tr": {
+          "before": "<mainText><stats><attention>65</attention> Değişken Kuvvet<br><attention>%60</attention> Saldırı Hızı<br><attention>%6</attention> Hareket Hızı</stats><br><br><passive>Karartı</passive><br>Atılma ve ışınlanma yeteneklerinin kalan bekleme sürelerini <OnHit>isabet halinde</OnHit> %20 azaltır. Bu oran ultiler için azalarak %5 olur.</mainText>",
+          "after": "<mainText><stats><attention>65</attention> Değişken Kuvvet<br><attention>%60</attention> Saldırı Hızı<br><attention>%6</attention> Hareket Hızı</stats><br><br><passive>Karartı</passive><br>Atılma ve ışınlanma yeteneklerinin kalan bekleme sürelerini <OnHit>isabet halinde</OnHit> %15 azaltır. Bu oran ultiler için azalarak %5 olur.</mainText>"
+        },
+        "pl-pl": {
+          "before": "<mainText><stats><attention>65 pkt.</attention> siły adaptacyjnej<br><attention>60%</attention> prędkości ataku<br><attention>6%</attention> prędkości ruchu</stats><br><br><passive>Rozmycie</passive><br><OnHit>przy trafieniu</OnHit> skraca pozostały czas odnowienia umiejętności z doskokiem i mignięciem o 20% (do 5% w przypadku superumiejętności).</mainText>",
+          "after": "<mainText><stats><attention>65 pkt.</attention> siły adaptacyjnej<br><attention>60%</attention> prędkości ataku<br><attention>6%</attention> prędkości ruchu</stats><br><br><passive>Rozmycie</passive><br><OnHit>przy trafieniu</OnHit> skraca pozostały czas odnowienia umiejętności z doskokiem i mignięciem o 15% (do 5% w przypadku superumiejętności).</mainText>"
+        }
+      }
+    },
+    {
+      "entity_type": "item",
+      "canonical_id": "447110",
+      "field": "description",
+      "base_patch": "16.20",
+      "target_patch": "16.21",
+      "complete": true,
+      "text": {
+        "zh-tw": {
+          "before": "<mainText><stats><attention>85</attention> 魔法攻擊<br><attention>400</attention> 生命<br><attention>30%</attention> 韌性</stats><br><br><passive>無情殺手：</passive><br>使用技能時，重置普攻且接下來2次普攻提升<attackSpeed>90%攻速</attackSpeed>。<br><br>當你普攻時，你的非衝刺與非瞬移技能冷卻時間縮短0.5秒。</mainText>",
+          "after": "<mainText><stats><attention>85</attention> 魔法攻擊<br><attention>400</attention> 生命<br><attention>30%</attention> 韌性</stats><br><br><passive>無情殺手：</passive><br>使用技能時，重置普攻且接下來3次普攻提升<attackSpeed>90%攻速</attackSpeed>。<br><br>當你普攻時，你的非衝刺與非瞬移技能冷卻時間縮短0.3秒。</mainText>"
+        },
+        "zh-cn": {
+          "before": "<mainText><stats><attention>85</attention>法术强度<br><attention>400</attention>生命值<br><attention>30%</attention>韧性</stats><br><br><passive>无情</passive><br>在你使用一次技能时，重置你的普攻计时器并且你接下来的2次攻击获得<attackSpeed>90%攻击速度</attackSpeed>。<br><br>在你攻击时，你的非冲刺和非闪烁技能的冷却时间缩短0.5秒。</mainText>",
+          "after": "<mainText><stats><attention>85</attention>法术强度<br><attention>400</attention>生命值<br><attention>30%</attention>韧性</stats><br><br><passive>无情</passive><br>在你使用一次技能时，重置你的普攻计时器并且你接下来的3次攻击获得<attackSpeed>90%攻击速度</attackSpeed>。<br><br>在你攻击时，你的非冲刺和非闪烁技能的冷却时间缩短0.3秒。</mainText>"
+        },
+        "ja-jp": {
+          "before": "<mainText><stats>魔力<attention>85</attention><br>体力<attention>400</attention><br>行動妨害耐性<attention>30%</attention></stats><br><br><passive>執拗:</passive><br>スキルを使用すると通常攻撃のタイマーがリセットされて、次の2回の通常攻撃の<attackSpeed>攻撃速度が90%</attackSpeed>増加する。<br><br>通常攻撃を行うと、ダッシュとブリンク以外のスキルのクールダウンが0.5秒短縮される。</mainText>",
+          "after": "<mainText><stats>魔力<attention>85</attention><br>体力<attention>400</attention><br>行動妨害耐性<attention>30%</attention></stats><br><br><passive>執拗:</passive><br>スキルを使用すると通常攻撃のタイマーがリセットされて、次の3回の通常攻撃の<attackSpeed>攻撃速度が90%</attackSpeed>増加する。<br><br>通常攻撃を行うと、ダッシュとブリンク以外のスキルのクールダウンが0.3秒短縮される。</mainText>"
+        },
+        "ko-kr": {
+          "before": "<mainText><stats>주문력 <attention>85</attention><br>체력 <attention>400</attention><br>강인함 <attention>30%</attention></stats><br><br><passive>무자비</passive><br>스킬 사용 시 기본 공격 대기시간을 초기화하고 다음 2회의 기본 공격 시 <attackSpeed>공격 속도가 90%</attackSpeed> 증가합니다.<br><br>기본 공격 시 돌진 및 순간이동 스킬을 제외한 스킬의 재사용 대기시간이 0.5초 감소합니다.</mainText>",
+          "after": "<mainText><stats>주문력 <attention>85</attention><br>체력 <attention>400</attention><br>강인함 <attention>30%</attention></stats><br><br><passive>무자비</passive><br>스킬 사용 시 기본 공격 대기시간을 초기화하고 다음 3회의 기본 공격 시 <attackSpeed>공격 속도가 90%</attackSpeed> 증가합니다.<br><br>기본 공격 시 돌진 및 순간이동 스킬을 제외한 스킬의 재사용 대기시간이 0.3초 감소합니다.</mainText>"
+        },
+        "es-mx": {
+          "before": "<mainText><stats><attention>85</attention> de Poder de Habilidad<br><attention>400</attention> de Vida<br><attention>30%</attention> de Tenacidad</stats><br><br><passive>Implacable</passive><br>: Cuando usas una habilidad, se restablece el tiempo de tus autoataques y obtienes un <attackSpeed>90% de Velocidad de Ataque</attackSpeed> para tus próximos 2 ataques.<br><br>Al atacar, el enfriamiento de las habilidades que no sean de desplazamiento o de salto se reduce en 0.5 seg.</mainText>",
+          "after": "<mainText><stats><attention>85</attention> de Poder de Habilidad<br><attention>400</attention> de Vida<br><attention>30%</attention> de Tenacidad</stats><br><br><passive>Implacable</passive><br>: Cuando usas una habilidad, se restablece el tiempo de tus autoataques y obtienes un <attackSpeed>90% de Velocidad de Ataque</attackSpeed> para tus próximos 3 ataques.<br><br>Al atacar, el enfriamiento de las habilidades que no sean de desplazamiento o de salto se reduce en 0.3 seg.</mainText>"
+        },
+        "pt-br": {
+          "before": "<mainText><stats><attention>85</attention> de Poder de Habilidade<br><attention>400</attention> de Vida<br><attention>30%</attention> de Tenacidade</stats><br><br><passive>Implacável</passive><br>Ao usar uma Habilidade, redefine seu temporizador de ataque básico e recebe <attackSpeed>90% de Velocidade de Ataque</attackSpeed> nos próximos 2 ataques.<br><br>Ao Atacar, reduz o Tempo de Recarga das suas Habilidades que não sejam de avanço ou teleporte em 0.5s.</mainText>",
+          "after": "<mainText><stats><attention>85</attention> de Poder de Habilidade<br><attention>400</attention> de Vida<br><attention>30%</attention> de Tenacidade</stats><br><br><passive>Implacável</passive><br>Ao usar uma Habilidade, redefine seu temporizador de ataque básico e recebe <attackSpeed>90% de Velocidade de Ataque</attackSpeed> nos próximos 3 ataques.<br><br>Ao Atacar, reduz o Tempo de Recarga das suas Habilidades que não sejam de avanço ou teleporte em 0.3s.</mainText>"
+        },
+        "de-de": {
+          "before": "<mainText><stats><attention>85</attention>&nbsp;Fähigkeitsstärke<br><attention>400</attention>&nbsp;Leben<br><attention>30&nbsp;%</attention> Zähigkeit</stats><br><br><passive>Erbarmungslos:</passive><br>Nach dem Einsatz einer Fähigkeit wird dein Timer für normale Angriffe zurückgesetzt und du erhältst <attackSpeed>90&nbsp;% Angriffstempo</attackSpeed> für deine nächsten 2&nbsp;Angriffe.<br><br>Wenn du angreifst, werden die Abklingzeiten deiner Fähigkeiten, die keine Sprints oder Sprünge sind, um 0.5&nbsp;Sekunden verringert.</mainText>",
+          "after": "<mainText><stats><attention>85</attention>&nbsp;Fähigkeitsstärke<br><attention>400</attention>&nbsp;Leben<br><attention>30&nbsp;%</attention> Zähigkeit</stats><br><br><passive>Erbarmungslos:</passive><br>Nach dem Einsatz einer Fähigkeit wird dein Timer für normale Angriffe zurückgesetzt und du erhältst <attackSpeed>90&nbsp;% Angriffstempo</attackSpeed> für deine nächsten 3&nbsp;Angriffe.<br><br>Wenn du angreifst, werden die Abklingzeiten deiner Fähigkeiten, die keine Sprints oder Sprünge sind, um 0.3&nbsp;Sekunden verringert.</mainText>"
+        },
+        "fr-fr": {
+          "before": "<mainText><stats><attention>+85</attention> puissance<br><attention>+400</attention> PV<br><attention>+30%</attention> de ténacité</stats><br><br><passive>Implacable</passive><br>Quand vous utilisez une compétence, vous réinitialisez votre délai d'attaque et gagnez <attackSpeed>90% de vitesse d'attaque</attackSpeed> pour vos 2 prochaines attaques.<br><br>Lorsque vous attaquez, vous réduisez les délais de récupération de vos compétences (à part les compétences de ruée et de téléportation) de 0.5 sec.</mainText>",
+          "after": "<mainText><stats><attention>+85</attention> puissance<br><attention>+400</attention> PV<br><attention>+30%</attention> de ténacité</stats><br><br><passive>Implacable</passive><br>Quand vous utilisez une compétence, vous réinitialisez votre délai d'attaque et gagnez <attackSpeed>90% de vitesse d'attaque</attackSpeed> pour vos 3 prochaines attaques.<br><br>Lorsque vous attaquez, vous réduisez les délais de récupération de vos compétences (à part les compétences de ruée et de téléportation) de 0.3 sec.</mainText>"
+        },
+        "ru-ru": {
+          "before": "<mainText><stats><attention>85</attention> силы умений<br><attention>400</attention> здоровья<br><attention>30%</attention> стойкости</stats><br><br><passive>Безжалостность</passive><br>Применяя умение, вы сбрасываете таймер автоатаки и получаете <attackSpeed>90% скорости атаки</attackSpeed> на несколько (2) следующих автоатак.<br><br>Автоатаки сокращают перезарядку ваших умений (кроме рывков и телепортации) на 0.5 сек.</mainText>",
+          "after": "<mainText><stats><attention>85</attention> силы умений<br><attention>400</attention> здоровья<br><attention>30%</attention> стойкости</stats><br><br><passive>Безжалостность</passive><br>Применяя умение, вы сбрасываете таймер автоатаки и получаете <attackSpeed>90% скорости атаки</attackSpeed> на несколько (3) следующих автоатак.<br><br>Автоатаки сокращают перезарядку ваших умений (кроме рывков и телепортации) на 0.3 сек.</mainText>"
+        },
+        "vi-vn": {
+          "before": "<mainText><stats><attention>85</attention> Sức Mạnh Phép Thuật<br><attention>400</attention> Máu<br><attention>30%</attention> Kháng Hiệu Ứng</stats><br><br><passive>Tàn Nhẫn</passive><br>Khi sử dụng Kỹ Năng, đặt lại thời gian tung đòn đánh tự động và nhận <attackSpeed>90% Tốc Độ Đánh</attackSpeed> trong 2 Đòn Đánh tiếp theo.<br><br>Khi bạn Tấn Công, giảm Thời Gian Hồi Chiêu của các Kỹ Năng không phải Lướt và Dịch Chuyển đi 0.5 giây.</mainText>",
+          "after": "<mainText><stats><attention>85</attention> Sức Mạnh Phép Thuật<br><attention>400</attention> Máu<br><attention>30%</attention> Kháng Hiệu Ứng</stats><br><br><passive>Tàn Nhẫn</passive><br>Khi sử dụng Kỹ Năng, đặt lại thời gian tung đòn đánh tự động và nhận <attackSpeed>90% Tốc Độ Đánh</attackSpeed> trong 3 Đòn Đánh tiếp theo.<br><br>Khi bạn Tấn Công, giảm Thời Gian Hồi Chiêu của các Kỹ Năng không phải Lướt và Dịch Chuyển đi 0.3 giây.</mainText>"
+        },
+        "tr-tr": {
+          "before": "<mainText><stats><attention>85</attention> Yetenek Gücü<br><attention>400</attention> Can<br><attention>%30</attention> Sıvışma</stats><br><br><passive>Amansız</passive><br>Bir yetenek kullandığında normal saldırını sıfırlarsın ve sonraki 2 saldırın <attackSpeed>%90 Saldırı Hızı</attackSpeed> kazanır.<br><br>Saldırdığında, atılma veya ışınlanma haricindeki yeteneklerinin bekleme sürelerini 0.5 saniye azaltırsın.</mainText>",
+          "after": "<mainText><stats><attention>85</attention> Yetenek Gücü<br><attention>400</attention> Can<br><attention>%30</attention> Sıvışma</stats><br><br><passive>Amansız</passive><br>Bir yetenek kullandığında normal saldırını sıfırlarsın ve sonraki 3 saldırın <attackSpeed>%90 Saldırı Hızı</attackSpeed> kazanır.<br><br>Saldırdığında, atılma veya ışınlanma haricindeki yeteneklerinin bekleme sürelerini 0.3 saniye azaltırsın.</mainText>"
+        },
+        "pl-pl": {
+          "before": "<mainText><stats><attention>85 pkt.</attention> mocy umiejętności<br><attention>400 pkt.</attention> zdrowia<br><attention>30%</attention> nieustępliwości</stats><br><br><passive>Bezwzględność</passive><br>: Użycie umiejętności resetuje czas ataku podstawowego i przyznaje ci <attackSpeed>90% prędkości ataku</attackSpeed> na kolejne ataki (2).<br><br>Gdy atakujesz, skróć czasy odnowienia swoich umiejętności, które nie są doskokami ani mignięciami, o 0.5 sek.</mainText>",
+          "after": "<mainText><stats><attention>85 pkt.</attention> mocy umiejętności<br><attention>400 pkt.</attention> zdrowia<br><attention>30%</attention> nieustępliwości</stats><br><br><passive>Bezwzględność</passive><br>: Użycie umiejętności resetuje czas ataku podstawowego i przyznaje ci <attackSpeed>90% prędkości ataku</attackSpeed> na kolejne ataki (3).<br><br>Gdy atakujesz, skróć czasy odnowienia swoich umiejętności, które nie są doskokami ani mignięciami, o 0.3 sek.</mainText>"
+        }
+      }
+    },
+    {
+      "entity_type": "item",
+      "canonical_id": "6621",
+      "field": "description",
+      "base_patch": "16.20",
+      "target_patch": "16.21",
+      "complete": true,
+      "text": {
+        "zh-tw": {
+          "before": "<mainText><stats><attention>45</attention> 魔法攻擊<br><attention>16%</attention> 治療及護盾強度<br><attention>100%</attention> 基礎魔力回復</stats><br><br><passive>曙光</passive><br>每有100%基礎魔力回復，便會增加<healing>2%治療、護盾量</healing>與<scaleAP>10魔法攻擊</scaleAP>。</mainText>",
+          "after": "<mainText><stats><attention>45</attention> 魔法攻擊<br><attention>16%</attention> 治療及護盾強度<br><attention>100%</attention> 基礎魔力回復</stats><br><br><passive>曙光</passive><br>每有100%基礎魔力回復，便會增加<healing>2%治療、護盾量</healing>與<scaleAP>15魔法攻擊</scaleAP>。</mainText>"
+        },
+        "zh-cn": {
+          "before": "<mainText><stats><attention>45</attention>法术强度<br><attention>16%</attention>治疗和护盾强度<br><attention>100%</attention>基础法力回复</stats><br><br><passive>最初之光</passive><br>每100%基础法力回复获得<healing>2%治疗和护盾强度</healing>和<scaleAP>10法术强度</scaleAP>。</mainText>",
+          "after": "<mainText><stats><attention>45</attention>法术强度<br><attention>16%</attention>治疗和护盾强度<br><attention>100%</attention>基础法力回复</stats><br><br><passive>最初之光</passive><br>每100%基础法力回复获得<healing>2%治疗和护盾强度</healing>和<scaleAP>15法术强度</scaleAP>。</mainText>"
+        },
+        "ja-jp": {
+          "before": "<mainText><stats>魔力<attention>45</attention><br>体力回復量とシールド量<attention>16%</attention><br>基本マナ自動回復<attention>100%</attention></stats><br><br><passive>ファーストライト</passive><br>基本マナ自動回復100%ごとに、<healing>体力回復量とシールド量が2%</healing>、<scaleAP>魔力が10</scaleAP>増加する。</mainText>",
+          "after": "<mainText><stats>魔力<attention>45</attention><br>体力回復量とシールド量<attention>16%</attention><br>基本マナ自動回復<attention>100%</attention></stats><br><br><passive>ファーストライト</passive><br>基本マナ自動回復100%ごとに、<healing>体力回復量とシールド量が2%</healing>、<scaleAP>魔力が15</scaleAP>増加する。</mainText>"
+        },
+        "ko-kr": {
+          "before": "<mainText><stats>주문력 <attention>45</attention><br>체력 회복 및 보호막 <attention>16%</attention><br>기본 마나 재생 <attention>100%</attention></stats><br><br><passive>태초의 빛</passive><br>기본 마나 재생 100%당 <healing>체력 회복 및 보호막 효과가 2%</healing>, <scaleAP>주문력이 10</scaleAP> 증가합니다.</mainText>",
+          "after": "<mainText><stats>주문력 <attention>45</attention><br>체력 회복 및 보호막 <attention>16%</attention><br>기본 마나 재생 <attention>100%</attention></stats><br><br><passive>태초의 빛</passive><br>기본 마나 재생 100%당 <healing>체력 회복 및 보호막 효과가 2%</healing>, <scaleAP>주문력이 15</scaleAP> 증가합니다.</mainText>"
+        },
+        "es-mx": {
+          "before": "<mainText><stats><attention>45</attention> de Poder de Habilidad<br><attention>16%</attention> de poder de curaciones y escudos<br><attention>100%</attention> de Regen. de Maná Básica</stats><br><br><passive>Primera Luz</passive><br>Obtienes un <healing>2% de Curación y Poder de Escudo</healing> y <scaleAP>10 de Poder de Habilidad</scaleAP> por cada 100% de Regeneración de Maná Básica.</mainText>",
+          "after": "<mainText><stats><attention>45</attention> de Poder de Habilidad<br><attention>16%</attention> de poder de curaciones y escudos<br><attention>100%</attention> de Regen. de Maná Básica</stats><br><br><passive>Primera Luz</passive><br>Obtienes un <healing>2% de Curación y Poder de Escudo</healing> y <scaleAP>15 de Poder de Habilidad</scaleAP> por cada 100% de Regeneración de Maná Básica.</mainText>"
+        },
+        "pt-br": {
+          "before": "<mainText><stats><attention>45</attention> de Poder de Habilidade<br><attention>16%</attention> de Cura e Resistência do Escudo<br><attention>100%</attention> de Regeneração de Mana base</stats><br><br><passive>Primeira Luz</passive><br>Recebe <healing>2% de cura e Resistência do Escudo</healing> e <scaleAP>10 de Poder de Habilidade</scaleAP> a cada 100% de Regeneração de Mana base.</mainText>",
+          "after": "<mainText><stats><attention>45</attention> de Poder de Habilidade<br><attention>16%</attention> de Cura e Resistência do Escudo<br><attention>100%</attention> de Regeneração de Mana base</stats><br><br><passive>Primeira Luz</passive><br>Recebe <healing>2% de cura e Resistência do Escudo</healing> e <scaleAP>15 de Poder de Habilidade</scaleAP> a cada 100% de Regeneração de Mana base.</mainText>"
+        },
+        "de-de": {
+          "before": "<mainText><stats><attention>45</attention>&nbsp;Fähigkeitsstärke<br><attention>16&nbsp;%</attention> Heil- und Schildkraft<br><attention>100&nbsp;%</attention> Grundwert für Manaregeneration</stats><br><br><passive>Tagesanbruch</passive><br>Du erhältst <healing>2&nbsp;% Heil- und Schildkraft</healing> und <scaleAP>10&nbsp;Fähigkeitsstärke</scaleAP> pro 100&nbsp;% des Grundwerts für Manaregeneration.</mainText>",
+          "after": "<mainText><stats><attention>45</attention>&nbsp;Fähigkeitsstärke<br><attention>16&nbsp;%</attention> Heil- und Schildkraft<br><attention>100&nbsp;%</attention> Grundwert für Manaregeneration</stats><br><br><passive>Tagesanbruch</passive><br>Du erhältst <healing>2&nbsp;% Heil- und Schildkraft</healing> und <scaleAP>15&nbsp;Fähigkeitsstärke</scaleAP> pro 100&nbsp;% des Grundwerts für Manaregeneration.</mainText>"
+        },
+        "fr-fr": {
+          "before": "<mainText><stats><attention>+45</attention> puissance<br><attention>+16%</attention> d'efficacité des soins et boucliers<br><attention>+100%</attention> de régénération de base du mana</stats><br><br><passive>Première lumière</passive><br>Vous gagnez <healing>+2% d'efficacité des soins et boucliers</healing> et <scaleAP>+10 puissance</scaleAP> tous les 100% de régénération de base du mana.</mainText>",
+          "after": "<mainText><stats><attention>+45</attention> puissance<br><attention>+16%</attention> d'efficacité des soins et boucliers<br><attention>+100%</attention> de régénération de base du mana</stats><br><br><passive>Première lumière</passive><br>Vous gagnez <healing>+2% d'efficacité des soins et boucliers</healing> et <scaleAP>+15 puissance</scaleAP> tous les 100% de régénération de base du mana.</mainText>"
+        },
+        "ru-ru": {
+          "before": "<mainText><stats><attention>45</attention> силы умений<br><attention>16%</attention> эффективности лечения и щитов<br><attention>100%</attention> базового восстановления маны</stats><br><br><passive>Первый луч</passive><br>Увеличивает <healing>эффективность лечения и щитов на 2%</healing> и <scaleAP>силу умений на 10</scaleAP> за каждые 100% базового восстановления маны.</mainText>",
+          "after": "<mainText><stats><attention>45</attention> силы умений<br><attention>16%</attention> эффективности лечения и щитов<br><attention>100%</attention> базового восстановления маны</stats><br><br><passive>Первый луч</passive><br>Увеличивает <healing>эффективность лечения и щитов на 2%</healing> и <scaleAP>силу умений на 15</scaleAP> за каждые 100% базового восстановления маны.</mainText>"
+        },
+        "vi-vn": {
+          "before": "<mainText><stats><attention>45</attention> Sức Mạnh Phép Thuật<br><attention>16%</attention> Sức Mạnh Lá Chắn và Hồi Máu<br><attention>100%</attention> Hồi Năng Lượng Cơ Bản</stats><br><br><passive>Nhất Quang</passive><br>Tăng <healing>2% Sức Mạnh Hồi Máu & Tạo Lá Chắn</healing> và <scaleAP>10 Sức Mạnh Phép Thuật</scaleAP> với mỗi 100% Hồi Năng Lượng Cơ Bản.</mainText>",
+          "after": "<mainText><stats><attention>45</attention> Sức Mạnh Phép Thuật<br><attention>16%</attention> Sức Mạnh Lá Chắn và Hồi Máu<br><attention>100%</attention> Hồi Năng Lượng Cơ Bản</stats><br><br><passive>Nhất Quang</passive><br>Tăng <healing>2% Sức Mạnh Hồi Máu & Tạo Lá Chắn</healing> và <scaleAP>15 Sức Mạnh Phép Thuật</scaleAP> với mỗi 100% Hồi Năng Lượng Cơ Bản.</mainText>"
+        },
+        "tr-tr": {
+          "before": "<mainText><stats><attention>45</attention> Yetenek Gücü<br><attention>%16</attention> İyileştirme ve Kalkan Gücü<br><attention>%100</attention> Taban Mana Yenilenmesi</stats><br><br><passive>İlk Işık</passive><br>Her %100 Taban Mana Yenilenmesi başına <healing>%2 İyileştirme ve Kalkan Gücü</healing> ile <scaleAP>10 Yetenek Gücü</scaleAP> kazandırır.</mainText>",
+          "after": "<mainText><stats><attention>45</attention> Yetenek Gücü<br><attention>%16</attention> İyileştirme ve Kalkan Gücü<br><attention>%100</attention> Taban Mana Yenilenmesi</stats><br><br><passive>İlk Işık</passive><br>Her %100 Taban Mana Yenilenmesi başına <healing>%2 İyileştirme ve Kalkan Gücü</healing> ile <scaleAP>15 Yetenek Gücü</scaleAP> kazandırır.</mainText>"
+        },
+        "pl-pl": {
+          "before": "<mainText><stats><attention>45 pkt.</attention> mocy umiejętności<br><attention>16%</attention> siły leczenia i tarcz<br><attention>100%</attention> podstawowej regeneracji many</stats><br><br><passive>Pierwsze Światło</passive><br>Zyskujesz <healing>2% siły leczenia i tarcz</healing> oraz <scaleAP>10 pkt. mocy umiejętności</scaleAP> za każde 100% podstawowej regeneracji many.</mainText>",
+          "after": "<mainText><stats><attention>45 pkt.</attention> mocy umiejętności<br><attention>16%</attention> siły leczenia i tarcz<br><attention>100%</attention> podstawowej regeneracji many</stats><br><br><passive>Pierwsze Światło</passive><br>Zyskujesz <healing>2% siły leczenia i tarcz</healing> oraz <scaleAP>15 pkt. mocy umiejętności</scaleAP> za każde 100% podstawowej regeneracji many.</mainText>"
+        }
+      }
+    },
+    {
+      "entity_type": "item",
+      "canonical_id": "6697",
+      "field": "description",
+      "base_patch": "16.20",
+      "target_patch": "16.21",
+      "complete": true,
+      "text": {},
+      "dropped": {
+        "zh-tw": "numbers differ from the English change",
+        "zh-cn": "numbers differ from the English change",
+        "ja-jp": "numbers differ from the English change",
+        "ko-kr": "numbers differ from the English change",
+        "es-mx": "numbers differ from the English change",
+        "pt-br": "numbers differ from the English change",
+        "de-de": "numbers differ from the English change",
+        "fr-fr": "numbers differ from the English change",
+        "ru-ru": "numbers differ from the English change",
+        "vi-vn": "numbers differ from the English change",
+        "tr-tr": "numbers differ from the English change",
+        "pl-pl": "numbers differ from the English change"
+      }
+    },
+    {
+      "entity_type": "item",
+      "canonical_id": "773005",
+      "field": "description",
+      "base_patch": "16.20",
+      "target_patch": "16.21",
+      "complete": true,
+      "text": {
+        "zh-tw": {
+          "before": "<mainText><stats><attention>45</attention> 物理防禦<br><attention>15%</attention> 暴擊率</stats><br><br><jadeUnique>衝擊：</jadeUnique>獲得額外<physicalDamage>物攻</physicalDamage>，數值等同於<scaleHealth>最大生命</scaleHealth>的<physicalDamage>1.5%</physicalDamage>。</mainText>",
+          "after": "<mainText><stats><attention>45</attention> 物理防禦<br><attention>18%</attention> 暴擊率</stats><br><br><jadeUnique>衝擊：</jadeUnique>獲得額外<physicalDamage>物攻</physicalDamage>，數值等同於<scaleHealth>最大生命</scaleHealth>的<physicalDamage>2%</physicalDamage>。</mainText>"
+        },
+        "zh-cn": {
+          "before": "<mainText><stats><attention>45</attention>护甲<br><attention>15%</attention>暴击几率</stats><br><br><jadeUnique>冲击：</jadeUnique>获得相当于<physicalDamage>1.5%</physicalDamage><scaleHealth>最大生命值</scaleHealth>的额外<physicalDamage>攻击力</physicalDamage>。</mainText>",
+          "after": "<mainText><stats><attention>45</attention>护甲<br><attention>18%</attention>暴击几率</stats><br><br><jadeUnique>冲击：</jadeUnique>获得相当于<physicalDamage>2%</physicalDamage><scaleHealth>最大生命值</scaleHealth>的额外<physicalDamage>攻击力</physicalDamage>。</mainText>"
+        },
+        "ja-jp": {
+          "before": "<mainText><stats>物理防御 <attention>45</attention><br>クリティカル率<attention>15%</attention></stats><br><br><jadeUnique>インパクト:</jadeUnique> <scaleHealth>最大体力</scaleHealth>の<physicalDamage>1.5%</physicalDamage>にあたる増加<physicalDamage>攻撃力</physicalDamage>を獲得する。</mainText>",
+          "after": "<mainText><stats>物理防御 <attention>45</attention><br>クリティカル率<attention>18%</attention></stats><br><br><jadeUnique>インパクト:</jadeUnique> <scaleHealth>最大体力</scaleHealth>の<physicalDamage>2%</physicalDamage>にあたる増加<physicalDamage>攻撃力</physicalDamage>を獲得する。</mainText>"
+        },
+        "ko-kr": {
+          "before": "<mainText><stats>방어력 <attention>45</attention><br>치명타 확률 <attention>15%</attention></stats><br><br><jadeUnique>영향력:</jadeUnique> <scaleHealth>최대 체력</scaleHealth>의 <physicalDamage>1.5%</physicalDamage>에 해당하는 추가 <physicalDamage>공격력</physicalDamage>을 얻습니다.</mainText>",
+          "after": "<mainText><stats>방어력 <attention>45</attention><br>치명타 확률 <attention>18%</attention></stats><br><br><jadeUnique>영향력:</jadeUnique> <scaleHealth>최대 체력</scaleHealth>의 <physicalDamage>2%</physicalDamage>에 해당하는 추가 <physicalDamage>공격력</physicalDamage>을 얻습니다.</mainText>"
+        },
+        "es-mx": {
+          "before": "<mainText><stats><attention>45</attention> de Armadura<br><attention>15%</attention> de Probabilidad de Golpe Crítico</stats><br><br><jadeUnique>Impacto:</jadeUnique> Otorga <physicalDamage>Daño de Ataque</physicalDamage> adicional equivalente al <physicalDamage>1.5%</physicalDamage> de la <scaleHealth>Vida Máxima</scaleHealth>.</mainText>",
+          "after": "<mainText><stats><attention>45</attention> de Armadura<br><attention>18%</attention> de Probabilidad de Golpe Crítico</stats><br><br><jadeUnique>Impacto:</jadeUnique> Otorga <physicalDamage>Daño de Ataque</physicalDamage> adicional equivalente al <physicalDamage>2%</physicalDamage> de la <scaleHealth>Vida Máxima</scaleHealth>.</mainText>"
+        },
+        "pt-br": {
+          "before": "<mainText><stats><attention>45</attention> de Armadura<br><attention>15%</attention> de Chance de Acerto Crítico</stats><br><br><jadeUnique>Impacto:</jadeUnique> concede <physicalDamage>Dano de Ataque</physicalDamage> adicional equivalente a <physicalDamage>1.5%</physicalDamage> da <scaleHealth>Vida máxima</scaleHealth>.</mainText>",
+          "after": "<mainText><stats><attention>45</attention> de Armadura<br><attention>18%</attention> de Chance de Acerto Crítico</stats><br><br><jadeUnique>Impacto:</jadeUnique> concede <physicalDamage>Dano de Ataque</physicalDamage> adicional equivalente a <physicalDamage>2%</physicalDamage> da <scaleHealth>Vida máxima</scaleHealth>.</mainText>"
+        },
+        "de-de": {
+          "before": "<mainText><stats><attention>45</attention>&nbsp;Rüstung<br><attention>15&nbsp;%</attention> Chance auf kritische Treffer</stats><br><br><jadeUnique>Einschlag:</jadeUnique> Gewährt zusätzlichen <physicalDamage>Angriffsschaden</physicalDamage> in Höhe von <physicalDamage>1.5 %</physicalDamage> des <scaleHealth>maximalen Lebens</scaleHealth>.</mainText>",
+          "after": "<mainText><stats><attention>45</attention>&nbsp;Rüstung<br><attention>18&nbsp;%</attention> Chance auf kritische Treffer</stats><br><br><jadeUnique>Einschlag:</jadeUnique> Gewährt zusätzlichen <physicalDamage>Angriffsschaden</physicalDamage> in Höhe von <physicalDamage>2 %</physicalDamage> des <scaleHealth>maximalen Lebens</scaleHealth>.</mainText>"
+        },
+        "fr-fr": {
+          "before": "<mainText><stats><attention>+45</attention> armure<br><attention>+15%</attention> de chances de coup critique</stats><br><br><jadeUnique>Impact :</jadeUnique> octroie des <physicalDamage>dégâts d'attaque</physicalDamage> bonus équivalents à <physicalDamage>1.5%</physicalDamage> des <scaleHealth>PV max</scaleHealth>.</mainText>",
+          "after": "<mainText><stats><attention>+45</attention> armure<br><attention>+18%</attention> de chances de coup critique</stats><br><br><jadeUnique>Impact :</jadeUnique> octroie des <physicalDamage>dégâts d'attaque</physicalDamage> bonus équivalents à <physicalDamage>2%</physicalDamage> des <scaleHealth>PV max</scaleHealth>.</mainText>"
+        },
+        "ru-ru": {
+          "before": "<mainText><stats><attention>45</attention> брони<br><attention>15%</attention> шанса критического удара</stats><br><br><jadeUnique>Удар:</jadeUnique> дает доп. <physicalDamage>силу атаки</physicalDamage> в размере <physicalDamage>1.5%</physicalDamage> от <scaleHealth>макс. здоровья</scaleHealth>.</mainText>",
+          "after": "<mainText><stats><attention>45</attention> брони<br><attention>18%</attention> шанса критического удара</stats><br><br><jadeUnique>Удар:</jadeUnique> дает доп. <physicalDamage>силу атаки</physicalDamage> в размере <physicalDamage>2%</physicalDamage> от <scaleHealth>макс. здоровья</scaleHealth>.</mainText>"
+        },
+        "vi-vn": {
+          "before": "<mainText><stats><attention>45</attention> Giáp<br><attention>15%</attention> Tỉ Lệ Chí Mạng</stats><br><br><jadeUnique>Tác Động:</jadeUnique> Nhận thêm <physicalDamage>Sức Mạnh Công Kích</physicalDamage> bằng <physicalDamage>1.5%</physicalDamage> <scaleHealth>Máu Tối Đa</scaleHealth>.</mainText>",
+          "after": "<mainText><stats><attention>45</attention> Giáp<br><attention>18%</attention> Tỉ Lệ Chí Mạng</stats><br><br><jadeUnique>Tác Động:</jadeUnique> Nhận thêm <physicalDamage>Sức Mạnh Công Kích</physicalDamage> bằng <physicalDamage>2%</physicalDamage> <scaleHealth>Máu Tối Đa</scaleHealth>.</mainText>"
+        },
+        "tr-tr": {
+          "before": "<mainText><stats><attention>45</attention> Zırh<br><attention>%15</attention> Kritik Vuruş İhtimali</stats><br><br><jadeUnique>Etki:</jadeUnique> <scaleHealth>Azami canın</scaleHealth> <physicalDamage>%1.5</physicalDamage> kadarına eşdeğer miktarda ilave <physicalDamage>saldırı gücü</physicalDamage> kazandırır.</mainText>",
+          "after": "<mainText><stats><attention>45</attention> Zırh<br><attention>%18</attention> Kritik Vuruş İhtimali</stats><br><br><jadeUnique>Etki:</jadeUnique> <scaleHealth>Azami canın</scaleHealth> <physicalDamage>%2</physicalDamage> kadarına eşdeğer miktarda ilave <physicalDamage>saldırı gücü</physicalDamage> kazandırır.</mainText>"
+        },
+        "pl-pl": {
+          "before": "<mainText><stats><attention>45 pkt.</attention> pancerza<br><attention>15%</attention> szansy na trafienie krytyczne</stats><br><br><jadeUnique>Uderzenie:</jadeUnique> Zapewnia dodatkowe <physicalDamage>obrażenia od ataku</physicalDamage> równe <physicalDamage>1.5%</physicalDamage> <scaleHealth>maksymalnego zdrowia</scaleHealth>.</mainText>",
+          "after": "<mainText><stats><attention>45 pkt.</attention> pancerza<br><attention>18%</attention> szansy na trafienie krytyczne</stats><br><br><jadeUnique>Uderzenie:</jadeUnique> Zapewnia dodatkowe <physicalDamage>obrażenia od ataku</physicalDamage> równe <physicalDamage>2%</physicalDamage> <scaleHealth>maksymalnego zdrowia</scaleHealth>.</mainText>"
+        }
+      }
+    },
+    {
+      "entity_type": "item",
+      "canonical_id": "773064",
+      "field": "description",
+      "base_patch": "16.19",
+      "target_patch": "16.20",
+      "complete": true,
+      "text": {},
+      "dropped": {
+        "zh-tw": "numbers differ from the English change",
+        "zh-cn": "numbers differ from the English change",
+        "ja-jp": "numbers differ from the English change",
+        "ko-kr": "numbers differ from the English change",
+        "es-mx": "numbers differ from the English change",
+        "pt-br": "numbers differ from the English change",
+        "de-de": "numbers differ from the English change",
+        "fr-fr": "numbers differ from the English change",
+        "ru-ru": "numbers differ from the English change",
+        "vi-vn": "numbers differ from the English change",
+        "tr-tr": "numbers differ from the English change",
+        "pl-pl": "numbers differ from the English change"
+      }
+    },
+    {
+      "entity_type": "item",
+      "canonical_id": "773065",
+      "field": "description",
+      "base_patch": "16.19",
+      "target_patch": "16.20",
+      "complete": true,
+      "text": {
+        "zh-tw": {
+          "before": "<mainText><stats><attention>400</attention> 生命<br><attention>55</attention> 魔法防禦<br><attention>每5秒4</attention>生命回復<br><attention>20%</attention>冷卻時間減免</stats><br><br><jadeUnique>生命力：</jadeUnique>使<healing>自我治療</healing>、<healing>生命回復</healing>、<lifeSteal>普攻吸血</lifeSteal>、<lifeSteal>技能吸血</lifeSteal>提升20%。</mainText>",
+          "after": "<mainText><stats><attention>400</attention> 生命<br><attention>55</attention> 魔法防禦<br><attention>每5秒20</attention>生命回復<br><attention>20%</attention>冷卻時間減免</stats><br><br><jadeUnique>生命力：</jadeUnique>使<healing>自我治療</healing>、<healing>生命回復</healing>、<lifeSteal>普攻吸血</lifeSteal>、<lifeSteal>技能吸血</lifeSteal>提升20%。</mainText>"
+        },
+        "zh-cn": {
+          "before": "<mainText><stats><attention>400</attention>生命值<br><attention>55</attention>魔法抗性<br><attention>4</attention>生命回复/5秒<br><attention>20%</attention>冷却缩减</stats><br><br><jadeUnique>生命之力：</jadeUnique><healing>自我治疗</healing>、<healing>生命回复</healing>、<lifeSteal>生命偷取</lifeSteal>和<lifeSteal>法术吸血</lifeSteal>效果提高20%。</mainText>",
+          "after": "<mainText><stats><attention>400</attention>生命值<br><attention>55</attention>魔法抗性<br><attention>20</attention>生命回复/5秒<br><attention>20%</attention>冷却缩减</stats><br><br><jadeUnique>生命之力：</jadeUnique><healing>自我治疗</healing>、<healing>生命回复</healing>、<lifeSteal>生命偷取</lifeSteal>和<lifeSteal>法术吸血</lifeSteal>效果提高20%。</mainText>"
+        },
+        "ja-jp": {
+          "before": "<mainText><stats>体力<attention>400</attention><br>魔法防御<attention>55</attention><br><attention>体力自動回復(5秒毎)+4</attention><br><attention>クールダウン短縮20%</attention></stats><br><br><jadeUnique>ライフフォース:</jadeUnique> <healing>自身への回復効果</healing>、<healing>体力自動回復</healing>、<lifeSteal>ライフスティール</lifeSteal>、<lifeSteal>スペルヴァンプ</lifeSteal>の効果が20%増加する。</mainText>",
+          "after": "<mainText><stats>体力<attention>400</attention><br>魔法防御<attention>55</attention><br><attention>体力自動回復(5秒毎)+20</attention><br><attention>クールダウン短縮20%</attention></stats><br><br><jadeUnique>ライフフォース:</jadeUnique> <healing>自身への回復効果</healing>、<healing>体力自動回復</healing>、<lifeSteal>ライフスティール</lifeSteal>、<lifeSteal>スペルヴァンプ</lifeSteal>の効果が20%増加する。</mainText>"
+        },
+        "ko-kr": {
+          "before": "<mainText><stats>체력 <attention>400</attention><br>마법 저항력 <attention>55</attention><br>5초당 체력 재생 <attention>4</attention><br>재사용 대기시간 감소 <attention>20%</attention></stats><br><br><jadeUnique>생명력:</jadeUnique> <healing>자가 체력 회복</healing>, <healing>체력 재생</healing>, <lifeSteal>생명력 흡수</lifeSteal>, <lifeSteal>주문 흡혈</lifeSteal> 효과가 20% 증가합니다.</mainText>",
+          "after": "<mainText><stats>체력 <attention>400</attention><br>마법 저항력 <attention>55</attention><br>5초당 체력 재생 <attention>20</attention><br>재사용 대기시간 감소 <attention>20%</attention></stats><br><br><jadeUnique>생명력:</jadeUnique> <healing>자가 체력 회복</healing>, <healing>체력 재생</healing>, <lifeSteal>생명력 흡수</lifeSteal>, <lifeSteal>주문 흡혈</lifeSteal> 효과가 20% 증가합니다.</mainText>"
+        },
+        "es-mx": {
+          "before": "<mainText><stats><attention>400</attention> de Vida<br><attention>55</attention> de Resistencia Mágica<br>Otorga <attention>4</attention> de Regeneración de Vida cada 5 seg.<br>Otorga un <attention>20%</attention> de Reducción de Enfriamiento .</stats><br><br><jadeUnique>Fuerza Vital:</jadeUnique> Aumenta los efectos de <healing>autocuración</healing>, <healing>Regeneración de Vida</healing>, <lifeSteal>Robo de Vida</lifeSteal> y <lifeSteal>Vampirismo de Hechizo</lifeSteal> en un 20%.</mainText>",
+          "after": "<mainText><stats><attention>400</attention> de Vida<br><attention>55</attention> de Resistencia Mágica<br>Otorga <attention>20</attention> de Regeneración de Vida cada 5 seg.<br>Otorga un <attention>20%</attention> de Reducción de Enfriamiento .</stats><br><br><jadeUnique>Fuerza Vital:</jadeUnique> Aumenta los efectos de <healing>autocuración</healing>, <healing>Regeneración de Vida</healing>, <lifeSteal>Robo de Vida</lifeSteal> y <lifeSteal>Vampirismo de Hechizo</lifeSteal> en un 20%.</mainText>"
+        },
+        "pt-br": {
+          "before": "<mainText><stats><attention>400</attention> de Vida<br><attention>55</attention> de Resistência Mágica<br><attention>4</attention> de Regeneração de Vida a cada 5s<br><attention>20%</attention> de Redução do Tempo de Recarga</stats><br><br><jadeUnique>Força Vital:</jadeUnique> aumenta os efeitos de <healing>autocura</healing>, <healing>Regeneração de Vida</healing>, <lifeSteal>Roubo de Vida</lifeSteal> e <lifeSteal>Vampirismo Mágico</lifeSteal> em 20%.</mainText>",
+          "after": "<mainText><stats><attention>400</attention> de Vida<br><attention>55</attention> de Resistência Mágica<br><attention>20</attention> de Regeneração de Vida a cada 5s<br><attention>20%</attention> de Redução do Tempo de Recarga</stats><br><br><jadeUnique>Força Vital:</jadeUnique> aumenta os efeitos de <healing>autocura</healing>, <healing>Regeneração de Vida</healing>, <lifeSteal>Roubo de Vida</lifeSteal> e <lifeSteal>Vampirismo Mágico</lifeSteal> em 20%.</mainText>"
+        },
+        "de-de": {
+          "before": "<mainText><stats><attention>400</attention>&nbsp;Leben<br><attention>55</attention>&nbsp;Magieresistenz<br><attention>4</attention> Lebensregeneration alle 5 Sek.<br><attention>20 %</attention> Abklingzeitverringerung</stats><br><br><jadeUnique>Lebenskraft:</jadeUnique> Erhöht Effekte von <healing>Selbstheilung</healing>, <healing>Lebensregeneration</healing>, <lifeSteal>Lebensraub</lifeSteal> und <lifeSteal>Zaubervampir</lifeSteal> um 20 %.</mainText>",
+          "after": "<mainText><stats><attention>400</attention>&nbsp;Leben<br><attention>55</attention>&nbsp;Magieresistenz<br><attention>20</attention> Lebensregeneration alle 5 Sek.<br><attention>20 %</attention> Abklingzeitverringerung</stats><br><br><jadeUnique>Lebenskraft:</jadeUnique> Erhöht Effekte von <healing>Selbstheilung</healing>, <healing>Lebensregeneration</healing>, <lifeSteal>Lebensraub</lifeSteal> und <lifeSteal>Zaubervampir</lifeSteal> um 20 %.</mainText>"
+        },
+        "fr-fr": {
+          "before": "<mainText><stats><attention>+400</attention> PV<br><attention>+55</attention> résistance magique<br><attention>4</attention> régénération des PV toutes les 5 secondes<br><attention>20%</attention> de réduction des délais de récupération.</stats><br><br><jadeUnique>Force vitale :</jadeUnique> augmente les effets de <healing>soins personnels</healing>, de <healing>régénération des PV</healing>, de <lifeSteal>vol de vie</lifeSteal> et de <lifeSteal>sort vampirique</lifeSteal> de 20%.</mainText>",
+          "after": "<mainText><stats><attention>+400</attention> PV<br><attention>+55</attention> résistance magique<br><attention>20</attention> régénération des PV toutes les 5 secondes<br><attention>20%</attention> de réduction des délais de récupération.</stats><br><br><jadeUnique>Force vitale :</jadeUnique> augmente les effets de <healing>soins personnels</healing>, de <healing>régénération des PV</healing>, de <lifeSteal>vol de vie</lifeSteal> et de <lifeSteal>sort vampirique</lifeSteal> de 20%.</mainText>"
+        },
+        "ru-ru": {
+          "before": "<mainText><stats><attention>400</attention> здоровья<br><attention>55</attention> сопротивления магии<br><attention>4</attention> восст. здоровья раз в 5 сек.<br><attention>20%</attention> сокращения перезарядки</stats><br><br><jadeUnique>Сила жизни:</jadeUnique> повышает <healing>самолечение</healing>, <healing>восст. здоровья</healing>, <lifeSteal>вампиризм</lifeSteal> и <lifeSteal>маг. вампиризм</lifeSteal> на 20%.</mainText>",
+          "after": "<mainText><stats><attention>400</attention> здоровья<br><attention>55</attention> сопротивления магии<br><attention>20</attention> восст. здоровья раз в 5 сек.<br><attention>20%</attention> сокращения перезарядки</stats><br><br><jadeUnique>Сила жизни:</jadeUnique> повышает <healing>самолечение</healing>, <healing>восст. здоровья</healing>, <lifeSteal>вампиризм</lifeSteal> и <lifeSteal>маг. вампиризм</lifeSteal> на 20%.</mainText>"
+        },
+        "vi-vn": {
+          "before": "<mainText><stats><attention>400</attention> Máu<br><attention>55</attention> Kháng Phép<br><attention>4</attention> Hồi Máu mỗi 5 giây<br><attention>20%</attention> Giảm Hồi Chiêu</stats><br><br><jadeUnique>Sinh Lực:</jadeUnique> Tăng hiệu quả <healing>tự hồi phục</healing>, <healing>Hồi Máu</healing>, <lifeSteal>Hút Máu</lifeSteal> và <lifeSteal>Hút Máu Phép</lifeSteal> thêm 20%.</mainText>",
+          "after": "<mainText><stats><attention>400</attention> Máu<br><attention>55</attention> Kháng Phép<br><attention>20</attention> Hồi Máu mỗi 5 giây<br><attention>20%</attention> Giảm Hồi Chiêu</stats><br><br><jadeUnique>Sinh Lực:</jadeUnique> Tăng hiệu quả <healing>tự hồi phục</healing>, <healing>Hồi Máu</healing>, <lifeSteal>Hút Máu</lifeSteal> và <lifeSteal>Hút Máu Phép</lifeSteal> thêm 20%.</mainText>"
+        },
+        "tr-tr": {
+          "before": "<mainText><stats><attention>400</attention> Can<br><attention>55</attention> Büyü Direnci<br>5 saniyede bir <attention>4</attention> Can Yenilenmesi<br>Bekleme Süresinde <attention>%20</attention> Azalma</stats><br><br><jadeUnique>Yaşam Gücü:</jadeUnique> <healing>Kendine uyguladığın iyileştirme</healing>, <healing>can yenileme</healing>, <lifeSteal>can çalma</lifeSteal> ve <lifeSteal>can emme</lifeSteal> etkilerini %20 arttırır.</mainText>",
+          "after": "<mainText><stats><attention>400</attention> Can<br><attention>55</attention> Büyü Direnci<br>5 saniyede bir <attention>20</attention> Can Yenilenmesi<br>Bekleme Süresinde <attention>%20</attention> Azalma</stats><br><br><jadeUnique>Yaşam Gücü:</jadeUnique> <healing>Kendine uyguladığın iyileştirme</healing>, <healing>can yenileme</healing>, <lifeSteal>can çalma</lifeSteal> ve <lifeSteal>can emme</lifeSteal> etkilerini %20 arttırır.</mainText>"
+        },
+        "pl-pl": {
+          "before": "<mainText><stats><attention>400 pkt.</attention> zdrowia<br><attention>55 pkt.</attention> odporności na magię<br><attention>4</attention> pkt. regeneracji zdrowia / 5 sek.<br><attention>20%</attention> skrócenia czasu odnowienia</stats><br><br><jadeUnique>Siła Życiowa:</jadeUnique> Zwiększa efekty <healing>samoleczenia</healing>, <healing>regeneracji zdrowia</healing>, <lifeSteal>kradzieży życia</lifeSteal> i <lifeSteal>wampiryzmu zaklęć</lifeSteal> o 20%.</mainText>",
+          "after": "<mainText><stats><attention>400 pkt.</attention> zdrowia<br><attention>55 pkt.</attention> odporności na magię<br><attention>20</attention> pkt. regeneracji zdrowia / 5 sek.<br><attention>20%</attention> skrócenia czasu odnowienia</stats><br><br><jadeUnique>Siła Życiowa:</jadeUnique> Zwiększa efekty <healing>samoleczenia</healing>, <healing>regeneracji zdrowia</healing>, <lifeSteal>kradzieży życia</lifeSteal> i <lifeSteal>wampiryzmu zaklęć</lifeSteal> o 20%.</mainText>"
+        }
+      }
+    },
+    {
+      "entity_type": "item",
+      "canonical_id": "773083",
+      "field": "description",
+      "base_patch": "16.19",
+      "target_patch": "16.20",
+      "complete": true,
+      "text": {},
+      "dropped": {
+        "zh-tw": "numbers differ from the English change",
+        "zh-cn": "numbers differ from the English change",
+        "ja-jp": "numbers differ from the English change",
+        "ko-kr": "numbers differ from the English change",
+        "es-mx": "numbers differ from the English change",
+        "pt-br": "numbers differ from the English change",
+        "de-de": "numbers differ from the English change",
+        "fr-fr": "numbers differ from the English change",
+        "ru-ru": "numbers differ from the English change",
+        "vi-vn": "numbers differ from the English change",
+        "tr-tr": "numbers differ from the English change",
+        "pl-pl": "numbers differ from the English change"
+      }
+    },
+    {
+      "entity_type": "item",
+      "canonical_id": "773512",
+      "field": "description",
+      "base_patch": "16.18",
+      "target_patch": "16.19",
+      "complete": true,
+      "text": {
+        "zh-cn": {
+          "before": "<mainText><stats><attention>50</attention>护甲<br><attention>50</attention>魔法抗性<br><attention>5</attention>生命回复/5秒</stats><br><br><jadeUnique>据点冲刺：</jadeUnique>靠近防御塔或虚空之门时，2秒内逐步获得<speed>+30%额外移动速度</speed>。<jadeUnique>主动</jadeUnique>150秒<br>在目标位置生成一扇门，持续150秒(无法在防御塔附近放置)。每隔4秒，这扇门会生成一个自爆<keywordMajor>虚灵</keywordMajor>，沿着相距最近的那条路线前进。<br><br>4秒后，<keywordMajor>虚灵</keywordMajor>的生命值会迅速降为0。第四个<keywordMajor>虚灵</keywordMajor>及之后的每个<keywordMajor>虚灵</keywordMajor>都会造成等同于你50%双抗的额外伤害。</mainText>",
+          "after": "<mainText><stats><attention>50</attention>护甲<br><attention>50</attention>魔法抗性<br><attention>5</attention>生命回复/5秒</stats><br><br><jadeUnique>据点冲刺：</jadeUnique>站在防御塔或<keywordMajor>虚空之门</keywordMajor>附近时，在2秒内逐步提供至多<speed>30%移动速度</speed>。<jadeUnique>主动</jadeUnique> 150秒<br>在目标位置生成一扇持续150秒的<keywordMajor>虚空之门</keywordMajor>。每过4秒， 这扇门就会产生一个会自爆的<keywordMajor>虚灵</keywordMajor>，沿着相距最近的那条路线前进。</mainText>"
+        },
+        "ko-kr": {
+          "before": "<mainText><stats>방어력 <attention>50</attention><br>마법 저항력 <attention>50</attention><br>5초당 체력 재생 <attention>5</attention></stats><br><br><jadeUnique>단거리 주자:</jadeUnique> 포탑이나 공허의 문 근처에 있을 때 2초에 걸쳐 <speed>30%까지 증가하는 추가 이동 속도</speed>를 얻습니다.<jadeUnique>사용 시</jadeUnique> 150초<br>지정한 위치에 150초 동안 유지되는 관문을 소환합니다. (포탑 근처에는 소환 불가) 관문은 4초마다 불안정한 <keywordMajor>공허 생물</keywordMajor>을 생성해 가장 가까운 공격로로 보냅니다.<br><br><keywordMajor>공허 생물</keywordMajor>의 체력은 4초가 지나면 빠르게 0으로 감소합니다. 네 번째 <keywordMajor>공허 생물</keywordMajor>과 그 뒤의 모든 <keywordMajor>공허 생물</keywordMajor>은 시전자 방어력 및 마법 저항력의 50%에 해당하는 추가 피해를 입힙니다.</mainText>",
+          "after": "<mainText><stats>방어력 <attention>50</attention><br>마법 저항력 <attention>50</attention><br>5초당 체력 재생 <attention>5</attention></stats><br><br><jadeUnique>단거리 주자:</jadeUnique> 포탑이나 <keywordMajor>공허의 문</keywordMajor> 근처에 있을 때 2초에 걸쳐 <speed>30%까지 증가하는 이동 속도</speed>를 얻습니다.<jadeUnique>사용 시</jadeUnique> 150초<br>지정한 위치에 150초 동안 <keywordMajor>공허의 문</keywordMajor>을 생성합니다. 문은 4초마다 불안정한 <keywordMajor>공허 생물</keywordMajor>을 생성해 가장 가까운 공격로로 보냅니다.</mainText>"
+        },
+        "es-mx": {
+          "before": "<mainText><stats><attention>50</attention> de Armadura<br><attention>50</attention> de Resistencia Mágica<br>Otorga <attention>5</attention> de Regeneración de Vida cada 5 seg.</stats><br><br><jadeUnique>Velocista de Élite:</jadeUnique> Al estar cerca de torretas o puertas del Vacío, otorga un <speed>30% de Velocidad de Movimiento adicional</speed> que se acumula a lo largo de 2 seg.<jadeUnique>Activa</jadeUnique> 150 seg<br>Genera un portal en la ubicación objetivo durante 150 seg (no se puede colocar cerca de torretas). Cada 4 seg, el portal genera un <keywordMajor>Engendro del Vacío</keywordMajor> volátil que avanza por el carril más cercano. <br>Después de 4 seg, la Vida de un <keywordMajor>Engendro del Vacío</keywordMajor> decae rápidamente hasta llegar a 0. El cuarto <keywordMajor>Engendro del Vacío</keywordMajor> y todos los <keywordMajor>Engendros del Vacío</keywordMajor> posteriores infligen daño adicional equivalente al 50% de tus resistencias.</mainText>",
+          "after": "<mainText><stats><attention>50</attention> de Armadura<br><attention>50</attention> de Resistencia Mágica<br>Otorga <attention>5</attention> de Regeneración de Vida cada 5 seg.</stats><br><br><jadeUnique>Velocista de Élite:</jadeUnique> Al estar cerca de torretas o <keywordMajor>Puertas del Vacío</keywordMajor>, otorga hasta un <speed>30% de Velocidad de Movimiento</speed> que se acumula a lo largo de 2 seg.<jadeUnique>Activa</jadeUnique> 150 seg<br>Genera una <keywordMajor>Puerta del Vacío</keywordMajor> en la ubicación objetivo durante 150 seg. Cada 4 seg, la puerta genera un <keywordMajor>Engendro del Vacío</keywordMajor> volátil que avanza por el carril más cercano.</mainText>"
+        },
+        "pt-br": {
+          "before": "<mainText><stats><attention>50</attention> de Armadura<br><attention>50</attention> de Resistência Mágica<br><attention>5</attention> de Regeneração de Vida a cada 5s</stats><br><br><jadeUnique>Maratonista:</jadeUnique> concede <speed>+30% de Velocidade de Movimento adicional</speed> que aumenta ao longo de 2s quando está perto de torres ou Portais do Vazio.<jadeUnique>Ativo</jadeUnique> 150s:<br>Faz surgir um portal no local-alvo por 150s (não pode ser posicionado próximo a torres). A cada 4s, o portal gera uma <keywordMajor>Criatura do Vazio</keywordMajor> instável que vai até a rota mais próxima. <br><br>Após 4s, a Vida de uma <keywordMajor>Criatura do Vazio</keywordMajor> começa a diminuir rapidamente até chegar a 0. A quarta <keywordMajor>Criatura do Vazio</keywordMajor> e todas as <keywordMajor>Criaturas do Vazio</keywordMajor> seguintes causam dano adicional igual a 50% da resistências que você tiver.</mainText>",
+          "after": "<mainText><stats><attention>50</attention> de Armadura<br><attention>50</attention> de Resistência Mágica<br><attention>5</attention> de Regeneração de Vida a cada 5s</stats><br><br><jadeUnique>Maratonista:</jadeUnique> ficar perto de torres ou <keywordMajor>Portais do Vazio</keywordMajor> concede até <speed>30% de Velocidade de Movimento</speed>, que aumenta ao longo de 2s.<jadeUnique>Ativo</jadeUnique> 150s:<br> Faz surgir um <keywordMajor>Portal do Vazio</keywordMajor> no local-alvo por 150s. A cada 4s, o portal gera uma <keywordMajor>Criatura do Vazio</keywordMajor> instável que vai até a rota mais próxima.</mainText>"
+        },
+        "de-de": {
+          "before": "<mainText><stats><attention>50</attention>&nbsp;Rüstung<br><attention>50</attention>&nbsp;Magieresistenz<br><attention>5</attention> Lebensregeneration alle 5 Sek.</stats><br><br><jadeUnique>Zielläufer:</jadeUnique> Gewährt <speed>+30 % zusätzliches Lauftempo</speed>, das sich über 2 Sekunden aufbaut, wenn du dich in der Nähe von Türmen oder Leerenportalen befindest.<jadeUnique>Aktiv</jadeUnique> 150 Sek.<br>Erschafft am Zielort für 150 Sekunden ein Portal (kann nicht in der Nähe von Türmen platziert werden). Alle 4 Sekunden lässt das Portal eine instabile <keywordMajor>Leerenbrut</keywordMajor> erscheinen, die sich die nächste Lane entlangbewegt. <br><br>Nach 4 Sekunden fällt das Leben einer <keywordMajor>Leerenbrut</keywordMajor> rasch auf 0 ab. Die vierte <keywordMajor>Leerenbrut</keywordMajor> und jede weitere <keywordMajor>Leerenbrut</keywordMajor> verursacht zusätzlichen Schaden in Höhe von 50 % deiner Resistenzen.</mainText>",
+          "after": "<mainText><stats><attention>50</attention>&nbsp;Rüstung<br><attention>50</attention>&nbsp;Magieresistenz<br><attention>5</attention> Lebensregeneration alle 5 Sek.</stats><br><br><jadeUnique>Zielläufer:</jadeUnique> Wenn du dich in der Nähe von Türmen oder <keywordMajor>Leerenportalen</keywordMajor> befindest, erhältst du bis zu <speed>30 % Lauftempo</speed>, das sich über 2 Sekunden aufbaut.<jadeUnique>Aktiv</jadeUnique> 150 Sek.<br>Erschafft 150 Sekunden lang ein <keywordMajor>Leerenportal</keywordMajor> am Zielort. Alle 4 Sekunden lässt das Portal eine instabile <keywordMajor>Leerenbrut</keywordMajor> erscheinen, die sich die nächste Lane entlangbewegt.</mainText>"
+        },
+        "fr-fr": {
+          "before": "<mainText><stats><attention>+50</attention> armure<br><attention>+50</attention> résistance magique<br><attention>5</attention> régénération des PV toutes les 5 secondes</stats><br><br><jadeUnique>Coureur :</jadeUnique> confère <speed>30% de vitesse de déplacement bonus</speed> en 2 sec lorsque vous êtes à proximité des tourelles ou des portails du Néant.<jadeUnique>Actif</jadeUnique> 150 sec<br>Invoque un portail à l'emplacement ciblé pendant 150 sec (le portail ne peut pas être placé à proximité des tourelles). Toutes les 4 sec, le portail génère une <keywordMajor>engeance du Néant</keywordMajor> instable qui se déplace vers la voie la plus proche. <br><br>Après 4 sec, les PV de l'<keywordMajor>engeance du Néant</keywordMajor> diminueront rapidement jusqu'à atteindre 0. La quatrième <keywordMajor>engeance du Néant</keywordMajor> et toutes les <keywordMajor>engeances du Néant</keywordMajor> suivantes infligeront des dégâts bonus équivalents à 50% de vos résistances.</mainText>",
+          "after": "<mainText><stats><attention>+50</attention> armure<br><attention>+50</attention> résistance magique<br><attention>5</attention> régénération des PV toutes les 5 secondes</stats><br><br><jadeUnique>Coureur :</jadeUnique> rester près des tourelles ou des <keywordMajor>Portails du Néant</keywordMajor> vous octroie jusqu'à <speed>30% de vitesse de déplacement</speed>, cumulable sur 2 sec.<jadeUnique>Actif</jadeUnique> 150 sec<br>Vous invoquez un <keywordMajor>Portail du Néant</keywordMajor> à l'emplacement ciblé pendant 150 sec. Toutes les 4 sec, le portail génère une <keywordMajor>engeance du Néant</keywordMajor> instable qui se déplace vers la voie la plus proche.</mainText>"
+        },
+        "vi-vn": {
+          "before": "<mainText><stats><attention>50</attention> Giáp<br><attention>50</attention> Kháng Phép<br><attention>5</attention> Hồi Máu mỗi 5 giây</stats><br><br><jadeUnique>Tăng Tốc Địa Hình:</jadeUnique> Nhận thêm <speed>30% Tốc Độ Di Chuyển</speed>, tăng dần trong 2 giây khi ở gần trụ hoặc cổng hư không.<jadeUnique>Kích hoạt</jadeUnique> 150 giây<br>Triệu hồi một cổng tại vị trí chỉ định trong 150 giây (Không thể đặt gần trụ). Cứ mỗi 4 giây, cổng sẽ tạo ra một <keywordMajor>Bọ Hư Không</keywordMajor> bất ổn di chuyển xuống đường gần nhất. <br><br>Sau 4 giây, máu của một <keywordMajor>Bọ Hư Không</keywordMajor> sẽ nhanh chóng giảm về 0. <keywordMajor>Bọ Hư Không</keywordMajor> thứ tư và mỗi <keywordMajor>Bọ Hư Không</keywordMajor> sau đó sẽ gây thêm sát thương bằng 50% chống chịu của bạn.</mainText>",
+          "after": "<mainText><stats><attention>50</attention> Giáp<br><attention>50</attention> Kháng Phép<br><attention>5</attention> Hồi Máu mỗi 5 giây</stats><br><br><jadeUnique>Tăng Tốc Địa Hình:</jadeUnique> Khi ở gần trụ hoặc <keywordMajor>Cổng Hư Không</keywordMajor>, nhận tối đa <speed>30% Tốc Độ Di Chuyển</speed> tăng dần trong vòng 2 giây.<jadeUnique>Kích Hoạt</jadeUnique> 150 giây<br>Triệu hồi một <keywordMajor>Cổng Hư Không</keywordMajor> tại vị trí chỉ định trong 150 giây. Cứ mỗi 4 giây, cổng sẽ tạo ra một <keywordMajor>Bọ Hư Không</keywordMajor> bất ổn di chuyển xuống đường gần nhất.</mainText>"
+        },
+        "tr-tr": {
+          "before": "<mainText><stats><attention>50</attention> Zırh<br><attention>50</attention> Büyü Direnci<br>5 saniyede bir <attention>5</attention> Can Yenilenmesi</stats><br><br><jadeUnique>Akıncı:</jadeUnique> Kulelerin veya Hiçlik Kapılarının yakınındayken 2 saniye içinde artacak şekilde <speed>%30 İlave Hareket Hızı</speed> kazandırır.<jadeUnique>Aktif</jadeUnique> 150 sn.<br>Hedef konumda 150 saniyeliğine bir kapı oluşturur. (Kulelerin yakınına yerleştirilemez.) Her 4 saniyede bir kapı, en yakın koridorda ilerleyen patlayıcı bir <keywordMajor>Hiçlik Haşeresi</keywordMajor> ortaya çıkarır. <br><br>4 saniye sonra <keywordMajor>Hiçlik Haşeresi</keywordMajor>'nin canı hızla azalarak 0'a düşer. Dördüncü <keywordMajor>Hiçlik Haşeresi</keywordMajor> ve sonrasında ortaya çıkan her <keywordMajor>Hiçlik Haşeresi</keywordMajor>, dirençlerinin %50'sine eşdeğer miktarda ilave hasar verir.</mainText>",
+          "after": "<mainText><stats><attention>50</attention> Zırh<br><attention>50</attention> Büyü Direnci<br>5 saniyede bir <attention>5</attention> Can Yenilenmesi</stats><br><br><jadeUnique>Akıncı:</jadeUnique> Kulelerin veya <keywordMajor>Hiçlik Kapılarının</keywordMajor> yakınındayken 2 saniye içinde artacak şekilde en fazla <speed>%30 Hareket Hızı</speed> kazandırır.<jadeUnique>Aktif</jadeUnique> 150 sn.<br>Hedef konumda 150 saniyeliğine bir <keywordMajor>Hiçlik Kapısı</keywordMajor> oluşturur. Her 4 saniyede bir kapı, en yakın koridorda ilerleyen patlayıcı bir <keywordMajor>Hiçlik Haşeresi</keywordMajor> ortaya çıkarır.</mainText>"
+        },
+        "pl-pl": {
+          "before": "<mainText><stats><attention>50 pkt.</attention> pancerza<br><attention>50 pkt.</attention> odporności na magię<br><attention>5</attention> pkt. regeneracji zdrowia / 5 sek.</stats><br><br><jadeUnique>Szybkonogi:</jadeUnique> Zapewnia <speed>+30% dodatkowej prędkości ruchu</speed>, która narasta przez 2 sek., gdy znajdujesz się w pobliżu wież lub Bram Pustki.<jadeUnique>Użycie</jadeUnique> 150 sek.<br>Tworzy w wybranym miejscu bramę na 150 sek. (Bramy nie można umieścić w pobliżu wież). Co 4 sek. z bramy wychodzi niestabilny <keywordMajor>Pomiot Pustki</keywordMajor>, który zaczyna wędrować najbliższą aleją.<br><br>Po 4 sek. zdrowie <keywordMajor>Pomiotu Pustki</keywordMajor> zacznie gwałtownie spadać do 0. Czwarty i każdy kolejny <keywordMajor>Pomiot Pustki</keywordMajor> będą zadawać dodatkowe obrażenia równe 50% twojego pancerza i odporności na magię.</mainText>",
+          "after": "<mainText><stats><attention>50 pkt.</attention> pancerza<br><attention>50 pkt.</attention> odporności na magię<br><attention>5</attention> pkt. regeneracji zdrowia / 5 sek.</stats><br><br><jadeUnique>Szybkonogi:</jadeUnique> Przebywanie w pobliżu wież lub <keywordMajor>Bram Pustki</keywordMajor> zapewnia do <speed>30% prędkości ruchu</speed>, kumulującej się w ciągu 2 sek.<jadeUnique>Użycie</jadeUnique> 150 sek.<br>Tworzy <keywordMajor>Bramę Pustki</keywordMajor> w wybranym miejscu na 150 sek. Co 4 sek. z bramy wychodzi niestabilny <keywordMajor>Pomiot Pustki</keywordMajor>, który zaczyna wędrować najbliższą aleją.</mainText>"
+        }
+      },
+      "dropped": {
+        "zh-tw": "numbers differ from the English change",
+        "ja-jp": "numbers differ from the English change",
+        "ru-ru": "numbers differ from the English change"
+      }
+    }
+  ],
+  "names": {
+    "augment": {
+      "OneHitWonder": {
+        "zh-tw": "一片歌手",
+        "zh-cn": "单曲红人",
+        "ja-jp": "一発屋",
+        "ko-kr": "원 히트 원더",
+        "es-mx": "Artista de un solo éxito",
+        "pt-br": "Estrela de Um Sucesso Só",
+        "de-de": "One-Hit-Wonder",
+        "fr-fr": "Tube unique",
+        "ru-ru": "Группа одного хита",
+        "vi-vn": "Một Bài Nổi Luôn",
+        "tr-tr": "Tek Kişilik Dev Kadro",
+        "pl-pl": "Artysta Jednego Hitu"
+      },
+      "RISE": {
+        "zh-tw": "崛起",
+        "zh-cn": "登峰造极境",
+        "ja-jp": "昇れ",
+        "es-mx": "ASCIENDE",
+        "pt-br": "ASCENDA",
+        "fr-fr": "ASCENSION",
+        "ru-ru": "ВОСХОЖДЕНИЕ",
+        "tr-tr": "YÜKSEL",
+        "pl-pl": "POWSTAŃ"
+      }
+    }
+  }
+}

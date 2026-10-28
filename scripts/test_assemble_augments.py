@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
 
 import unittest
+from unittest import mock
 
+from apply_removed_augment_tombstones import REMOVED_TOMBSTONES
 from assemble_augments import (
     assemble_catalog,
     build_cdragon_row,
+    is_patch_removed,
     lifecycle_for_availability,
     preferred_icon_url,
+    removed_snapshot_event_slugs,
     resolve_availability,
 )
 
@@ -436,6 +440,53 @@ class AvailabilityResolverTests(unittest.TestCase):
         self.assertTrue(row["availability"]["signals"]["tombstone"]["removed"])
 
 
+class RemovalEventKeyTests(unittest.TestCase):
+    """26.21 dry run: Poro Stampede's removal event carries the registry slug
+    `poro-charge_-active`, the catalog row the display slug `poro-stampede`."""
+
+    PATCH_EVENTS = {
+        "events": [
+            {"entity_type": "augment", "change_kind": "removed", "slug": "poro-charge_-active", "canonical_id": "PoroCharge_Active"},
+            {"entity_type": "augment", "change_kind": "removed", "slug": "high-roller", "canonical_id": "ARAM_HighRoller"},
+            {"entity_type": "augment", "change_kind": "text", "slug": "jeweled-gauntlet", "canonical_id": "ARAM_JeweledGauntlet"},
+            {"entity_type": "item", "change_kind": "removed", "slug": "some-item", "canonical_id": "223069"},
+        ]
+    }
+
+    def test_removal_keys_carry_slug_and_registry_id_for_augments_only(self):
+        keys = removed_snapshot_event_slugs(self.PATCH_EVENTS)
+        self.assertEqual(keys, {"poro-charge_-active", "PoroCharge_Active", "high-roller", "ARAM_HighRoller"})
+
+    def test_row_with_display_slug_is_removed_through_its_registry_id(self):
+        keys = removed_snapshot_event_slugs(self.PATCH_EVENTS)
+        self.assertTrue(is_patch_removed("poro-stampede", "PoroCharge_Active", keys))
+        self.assertTrue(is_patch_removed("high-roller", None, keys))
+        self.assertFalse(is_patch_removed("jeweled-gauntlet", "ARAM_JeweledGauntlet", keys))
+        self.assertFalse(is_patch_removed(None, None, keys))
+
+    def test_assembled_catalog_removes_a_row_whose_slug_differs_from_the_event_slug(self):
+        base = base_row("PoroCharge_Active", "Poro Stampede")
+        base["cdragon"]["kiwi"] = {"present": True, "keys": ["kiwi_porocharge_name"], "tokens": ["porocharge"]}
+        existing = {"augments": [{"augmentId": "PoroCharge_Active", "slug": "poro-stampede", "name": "Poro Stampede",
+                                   "rarity": "prismatic", "flags": {"lifecycle": "active"},
+                                   "availability": {"status": "confirmed_live", "signals": {"tombstone": {"removed": False}}}}]}
+        identity_map = {"rows": [{"augmentId": "PoroCharge_Active", "slug": "poro-stampede", "name": "Poro Stampede", "lifecycle": "active"}]}
+        wiki = {"augments": {"PoroCharge_Active": {"name": "Poro Stampede", "status": "live", "description": "Poros."}}}
+        output = assemble_catalog(
+            existing_catalog=existing,
+            base_catalog={"augments": [base]},
+            wiki_feed=wiki,
+            winrate_feed={"win_rates": {}},
+            identity_map=identity_map,
+            removed_slugs=removed_snapshot_event_slugs(self.PATCH_EVENTS),
+        )
+        row = next(r for r in output["augments"] if r["augmentId"] == "PoroCharge_Active")
+        self.assertEqual(row["slug"], "poro-stampede")
+        self.assertEqual(row["availability"]["status"], "removed")
+        self.assertIn("cdragon_diff", row["availability"]["signals"]["resolution"]["removedSources"])
+        self.assertEqual(row["flags"]["lifecycle"], "removed")
+
+
 class PreferredIconUrlTests(unittest.TestCase):
     CDN = "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/"
 
@@ -560,6 +611,46 @@ class AssembleCatalogTests(unittest.TestCase):
         self.assertEqual(row["provenance"]["win_rate"], "arammayhem:augment-winrate-feed")
         self.assertEqual(row["provenance"]["wikiDescription"], "wiki:augment-wiki-feed")
 
+    DUPLICATE_IDENTITY = {"mappings": [{
+        "augmentId": "ARAM_RabbleRousing",
+        "cdragon": {"name": "Rejuvenation", "slug": "rabble-rousing", "rarity": "gold"},
+        "sources": {"internal_augments": [
+            {"slug": "rabble-rousing", "name": "Rabble Rousing", "lifecycle": "active"},
+            {"slug": "rejuvenation", "name": "Rejuvenation", "lifecycle": "active"},
+        ]},
+    }]}
+
+    def _duplicate_catalog(self, existing_slugs):
+        base = base_row("ARAM_RabbleRousing", "Rejuvenation")
+        base["cdragon"]["kiwi"] = {"present": True, "keys": ["kiwi_rabblerousing_name"], "tokens": ["rabblerousing"]}
+        names = {"rabble-rousing": "Rabble Rousing", "rejuvenation": "Rejuvenation"}
+        existing = {"augments": [
+            {"slug": slug, "name": names[slug], "rarity": "gold", "augmentId": "ARAM_RabbleRousing",
+             "flags": {"lifecycle": "active"}, "availability": {"status": "confirmed_live"}}
+            for slug in existing_slugs
+        ]}
+        return existing, {"augments": [base]}
+
+    def test_a_second_row_for_one_augment_id_is_retired(self):
+        # arammayhem calls ARAM_RabbleRousing "Rabble Rousing", CDragon "Rejuvenation": one augment, listed twice
+        existing, base_catalog = self._duplicate_catalog(["rabble-rousing", "rejuvenation"])
+        output = assemble_catalog(existing_catalog=existing, base_catalog=base_catalog, wiki_feed={"augments": {}},
+                                  winrate_feed={"win_rates": {}}, identity_map=self.DUPLICATE_IDENTITY)
+        rows = [r for r in output["augments"] if r.get("augmentId") == "ARAM_RabbleRousing"]
+        self.assertEqual([r["slug"] for r in rows], ["rejuvenation"])
+        self.assertEqual(rows[0]["availability"]["status"], "confirmed_live")
+        self.assertEqual(output["counts"]["augments"], 1)
+        again = assemble_catalog(existing_catalog=output, base_catalog=base_catalog, wiki_feed={"augments": {}},
+                                 winrate_feed={"win_rates": {}}, identity_map=self.DUPLICATE_IDENTITY)
+        self.assertEqual([r["slug"] for r in again["augments"]], ["rejuvenation"], "stable on the next run")
+
+    def test_a_retired_duplicate_alone_does_not_hide_the_augment(self):
+        existing, base_catalog = self._duplicate_catalog(["rabble-rousing"])
+        output = assemble_catalog(existing_catalog=existing, base_catalog=base_catalog, wiki_feed={"augments": {}},
+                                  winrate_feed={"win_rates": {}}, identity_map=self.DUPLICATE_IDENTITY)
+        self.assertEqual([(r["slug"], r["availability"]["status"]) for r in output["augments"]],
+                         [("rejuvenation", "confirmed_live")])
+
     def test_repaired_name_replaces_poisoned_prior_display_name(self):
         base = base_row("ARAM_SonicBoom", "Sonic Boom")
         old = {"name": "Buffing <healing>healing</healing> deals @Damage@ damage"}
@@ -590,6 +681,142 @@ class AssembleCatalogTests(unittest.TestCase):
         )
 
         self.assertEqual(output["patch"], "26.13")
+
+
+class ProviderGamesStaleTombstoneTests(unittest.TestCase):
+    """26.21: the catalog kept Pursuit of Power and Pat On The Back removed from a
+    tombstone left by an earlier run, while the statistics provider counted over
+    a million games with them on the patch being played (and a player was offered
+    Pursuit of Power). Games on the current patch release such a tombstone."""
+
+    def resolve(self, **overrides):
+        args = dict(
+            augment_id="SpecializedEmpowerment",
+            slug="pursuit-of-power",
+            cdragon_present=True,
+            wiki_row={"wikiDescription": "A current wiki row."},
+            definition_placeholder=False,
+            tombstone_removed=True,
+        )
+        args.update(overrides)
+        return resolve_availability(**args)
+
+    def test_provider_games_release_a_stale_tombstone(self):
+        availability = self.resolve(provider_games=1_618_425)
+
+        self.assertEqual(availability["status"], "confirmed_live")
+        self.assertEqual(lifecycle_for_availability(availability["status"]), "active")
+        self.assertEqual(
+            availability["signals"]["provider"], {"games": 1_618_425, "releasedTombstone": True}
+        )
+        self.assertEqual(availability["signals"]["resolution"]["liveSources"], ["wiki", "provider"])
+
+    def test_without_provider_games_the_tombstone_stands(self):
+        availability = self.resolve()
+
+        self.assertEqual(availability["status"], "removed")
+        self.assertNotIn("provider", availability["signals"])
+
+    def test_an_official_removal_beats_provider_games(self):
+        availability = self.resolve(tencent_status="removed", provider_games=5_000)
+
+        self.assertEqual(availability["status"], "removed")
+        self.assertNotIn("provider", availability["signals"])
+
+    def test_a_patch_removal_beats_provider_games(self):
+        availability = self.resolve(patch_removed=True, provider_games=5_000)
+
+        self.assertEqual(availability["status"], "removed")
+        self.assertNotIn("provider", availability["signals"])
+
+    def test_provider_games_alone_do_not_make_a_row_live(self):
+        availability = self.resolve(tombstone_removed=False, wiki_row=None, provider_games=5_000)
+
+        self.assertEqual(availability["status"], "candidate_registry_present")
+        self.assertNotIn("provider", availability["signals"])
+
+    def assemble(
+        self,
+        *,
+        existing=None,
+        stats_patch="26.21",
+        games=1_618_425,
+        structural="26.21",
+        augment_id="SpecializedEmpowerment",
+        slug="pursuit-of-power",
+        name="Pursuit of Power",
+    ):
+        base = base_row(augment_id, name)
+        existing = existing or {
+            "augments": [
+                {
+                    "augmentId": augment_id,
+                    "slug": slug,
+                    "name": name,
+                    "rarity": "gold",
+                    "flags": {"system_breaker": False, "lifecycle": "removed"},
+                    "availability": {"status": "removed", "signals": {"tombstone": {"removed": True}}},
+                    "type": "ability",
+                }
+            ]
+        }
+        return assemble_catalog(
+            existing_catalog=existing,
+            base_catalog={"generated_at": "2026-10-24T00:00:00+00:00", "augments": [base]},
+            wiki_feed={"augments": {augment_id: {"wikiDescription": "A quest."}}},
+            winrate_feed={"win_rates": {}},
+            identity_map={"mappings": []},
+            structural_patch=structural,
+            stats_feed={"patch": stats_patch, "rows": [{"augmentId": augment_id, "games": games}]},
+        )
+
+    def test_assembled_row_goes_live_and_stays_live_on_the_next_run(self):
+        output = self.assemble()
+        row = output["augments"][0]
+
+        self.assertEqual(row["availability"]["status"], "confirmed_live")
+        self.assertEqual(row["flags"]["lifecycle"], "active")
+        self.assertEqual(output["counts"]["availability"]["confirmed_live"], 1)
+
+        # The release clears the latch: the next run no longer sees a tombstone,
+        # even once the provider's games stop counting.
+        again = self.assemble(existing=output, games=0)["augments"][0]
+        self.assertEqual(again["availability"]["status"], "confirmed_live")
+        self.assertFalse(again["availability"]["signals"]["tombstone"]["removed"])
+
+    def test_statistics_one_patch_behind_release_nothing(self):
+        # While the provider lags, augments Riot just removed still have games.
+        row = self.assemble(stats_patch="26.20")["augments"][0]
+        self.assertEqual(row["availability"]["status"], "removed")
+
+    def test_a_handful_of_games_release_nothing(self):
+        row = self.assemble(games=999)["augments"][0]
+        self.assertEqual(row["availability"]["status"], "removed")
+
+    def test_without_a_structural_patch_nothing_is_released(self):
+        row = self.assemble(structural=None)["augments"][0]
+        self.assertEqual(row["availability"]["status"], "removed")
+
+    def test_a_curated_removal_tombstone_is_not_released(self):
+        # An entry of the tombstone table is a removal on purpose, not a latch:
+        # provider games do not release it.
+        with mock.patch.dict(REMOVED_TOMBSTONES, {"pursuit-of-power": {"slug": "pursuit-of-power"}}):
+            row = self.assemble()["augments"][0]
+        self.assertEqual(row["availability"]["status"], "removed")
+        self.assertNotIn("provider", row["availability"]["signals"])
+
+    def test_the_sword_upgrade_is_not_pinned_removed(self):
+        # Its only removal was a June player report about the sword item, never a Riot notice. On 26.21 the
+        # game files, the wiki and 70,540 provider games all carry it, so the latch releases like any other.
+        self.assertNotIn("upgrade-sword-of-blossoming-dawn", REMOVED_TOMBSTONES)
+        row = self.assemble(
+            augment_id="Upgrade_SwordOfBlossom",
+            slug="upgrade-sword-of-blossoming-dawn",
+            name="Upgrade Sword of Blossoming Dawn",
+            games=70_540,
+        )["augments"][0]
+        self.assertEqual(row["availability"]["status"], "confirmed_live")
+        self.assertEqual(row["availability"]["signals"]["provider"], {"games": 70_540, "releasedTombstone": True})
 
 
 if __name__ == "__main__":

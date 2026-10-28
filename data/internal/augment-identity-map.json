@@ -2,13 +2,13 @@
   "identity_key": "CDragon augmentNameId",
   "normalization": "lowercase, strip non-alphanumerics, strip leading Quest: prefix",
   "counts": {
-    "cdragon": 258,
-    "mapped_augmentIds": 258,
+    "cdragon": 312,
+    "mapped_augmentIds": 312,
     "aliases": 1,
     "source_matches": {
-      "internal_augments": 259,
-      "wiki": 203,
-      "arammayhem_win_rate": 118
+      "internal_augments": 312,
+      "wiki": 245,
+      "arammayhem_win_rate": 226
     }
   },
   "alias_entries": [
@@ -74,7 +74,7 @@
               "token": "adapt"
             },
             "slug": "adapt",
-            "win_rate": 55.85
+            "win_rate": 48.82
           }
         ]
       }
@@ -122,7 +122,7 @@
               "token": "allforyou"
             },
             "slug": "all-for-you",
-            "win_rate": 50.35
+            "win_rate": 49.32
           }
         ]
       }
@@ -170,7 +170,7 @@
               "token": "apexinventor"
             },
             "slug": "apex-inventor",
-            "win_rate": 50.03
+            "win_rate": 47.3
           }
         ]
       }
@@ -218,7 +218,7 @@
               "token": "archmage"
             },
             "slug": "archmage",
-            "win_rate": 52.78
+            "win_rate": 47.57
           }
         ]
       }
@@ -266,7 +266,55 @@
               "token": "backtobasics"
             },
             "slug": "back-to-basics",
-            "win_rate": 57.9
+            "win_rate": 53.15
+          }
+        ]
+      }
+    },
+    {
+      "augmentId": "ARAM_BangBang",
+      "cdragon": {
+        "augmentNameId": "ARAM_BangBang",
+        "name": "From Downtown",
+        "slug": "bang-bang",
+        "rarity": "gold"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "from-downtown",
+            "name": "From Downtown",
+            "match": {
+              "method": "normalized",
+              "token": "fromdowntown"
+            },
+            "slug": "from-downtown",
+            "rarity": "gold",
+            "lifecycle": "active",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "From Downtown",
+            "name": "From Downtown",
+            "match": {
+              "method": "normalized",
+              "token": "fromdowntown"
+            },
+            "hasWikiDescription": true
+          }
+        ],
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "from-downtown",
+            "name": "From Downtown",
+            "match": {
+              "method": "normalized",
+              "token": "fromdowntown"
+            },
+            "slug": "from-downtown",
+            "win_rate": 49.18
           }
         ]
       }
@@ -314,7 +362,7 @@
               "token": "bigbrain"
             },
             "slug": "big-brain",
-            "win_rate": 52.78
+            "win_rate": 50.21
           }
         ]
       }
@@ -362,7 +410,7 @@
               "token": "bladewaltz"
             },
             "slug": "blade-waltz",
-            "win_rate": 50.17
+            "win_rate": 50.01
           }
         ]
       }
@@ -410,7 +458,7 @@
               "token": "bluntforce"
             },
             "slug": "blunt-force",
-            "win_rate": 58.39
+            "win_rate": 51.28
           }
         ]
       }
@@ -458,7 +506,7 @@
               "token": "breadandbutter"
             },
             "slug": "bread-and-butter",
-            "win_rate": 52.75
+            "win_rate": 47.36
           }
         ]
       }
@@ -506,7 +554,7 @@
               "token": "breadandcheese"
             },
             "slug": "bread-and-cheese",
-            "win_rate": 51.77
+            "win_rate": 47.4
           }
         ]
       }
@@ -554,7 +602,7 @@
               "token": "breadandjam"
             },
             "slug": "bread-and-jam",
-            "win_rate": 49.95
+            "win_rate": 46.79
           }
         ]
       }
@@ -629,7 +677,7 @@
               "token": "canttouchthis"
             },
             "slug": "cant-touch-this",
-            "win_rate": 48.37
+            "win_rate": 48.08
           }
         ]
       }
@@ -677,7 +725,7 @@
               "token": "celestialbody"
             },
             "slug": "celestial-body",
-            "win_rate": 54.64
+            "win_rate": 49.4
           }
         ]
       }
@@ -752,7 +800,7 @@
               "token": "circleofdeath"
             },
             "slug": "circle-of-death",
-            "win_rate": 52.91
+            "win_rate": 51.32
           }
         ]
       }
@@ -791,7 +839,18 @@
             "hasWikiDescription": true
           }
         ],
-        "arammayhem_win_rate": []
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "clown-college",
+            "name": "Clown College",
+            "match": {
+              "method": "normalized",
+              "token": "clowncollege"
+            },
+            "slug": "clown-college",
+            "win_rate": 52.32
+          }
+        ]
       }
     },
     {
@@ -837,7 +896,7 @@
               "token": "courageofthecolossus"
             },
             "slug": "courage-of-the-colossus",
-            "win_rate": 50.54
+            "win_rate": 49.3
           }
         ]
       }
@@ -903,7 +962,18 @@
             "hasWikiDescription": true
           }
         ],
-        "arammayhem_win_rate": []
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "critical-healing",
+            "name": "Critical Healing",
+            "match": {
+              "method": "normalized",
+              "token": "criticalhealing"
+            },
+            "slug": "critical-healing",
+            "win_rate": 48.75
+          }
+        ]
       }
     },
     {
@@ -949,7 +1019,7 @@
               "token": "cruelty"
             },
             "slug": "cruelty",
-            "win_rate": 50.65
+            "win_rate": 48.82
           }
         ]
       }
@@ -997,7 +1067,7 @@
               "token": "dashing"
             },
             "slug": "dashing",
-            "win_rate": 50.34
+            "win_rate": 49.13
           }
         ]
       }
@@ -1045,7 +1115,7 @@
               "token": "dawnbringersresolve"
             },
             "slug": "dawnbringers-resolve",
-            "win_rate": 52.24
+            "win_rate": 49.2
           }
         ]
       }
@@ -1093,7 +1163,7 @@
               "token": "deft"
             },
             "slug": "deft",
-            "win_rate": 55.59
+            "win_rate": 50.28
           }
         ]
       }
@@ -1168,7 +1238,7 @@
               "token": "divebomber"
             },
             "slug": "dive-bomber",
-            "win_rate": 53.18
+            "win_rate": 48.56
           }
         ]
       }
@@ -1207,7 +1277,18 @@
             "hasWikiDescription": true
           }
         ],
-        "arammayhem_win_rate": []
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "rite-of-ascension",
+            "name": "Rite of Ascension",
+            "match": {
+              "method": "normalized",
+              "token": "riteofascension"
+            },
+            "slug": "rite-of-ascension",
+            "win_rate": 47.96
+          }
+        ]
       }
     },
     {
@@ -1253,7 +1334,7 @@
               "token": "divineintervention"
             },
             "slug": "divine-intervention",
-            "win_rate": 49.21
+            "win_rate": 47.13
           }
         ]
       }
@@ -1301,7 +1382,7 @@
               "token": "dontblink"
             },
             "slug": "dont-blink",
-            "win_rate": 52.37
+            "win_rate": 51.35
           }
         ]
       }
@@ -1340,7 +1421,18 @@
             "hasWikiDescription": true
           }
         ],
-        "arammayhem_win_rate": []
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "double-tap",
+            "name": "Double Tap",
+            "match": {
+              "method": "normalized",
+              "token": "doubletap"
+            },
+            "slug": "double-tap",
+            "win_rate": 48.04
+          }
+        ]
       }
     },
     {
@@ -1386,7 +1478,7 @@
               "token": "drawyoursword"
             },
             "slug": "draw-your-sword",
-            "win_rate": 61.06
+            "win_rate": 57.62
           }
         ]
       }
@@ -1410,33 +1502,12 @@
             },
             "slug": "dropbear",
             "rarity": "prismatic",
-            "lifecycle": "active",
-            "hasWikiDescription": true
+            "lifecycle": "removed",
+            "hasWikiDescription": false
           }
         ],
-        "wiki": [
-          {
-            "sourceKey": "DropBear",
-            "name": "DropBear",
-            "match": {
-              "method": "normalized",
-              "token": "dropbear"
-            },
-            "hasWikiDescription": true
-          }
-        ],
-        "arammayhem_win_rate": [
-          {
-            "sourceKey": "dropbear",
-            "name": "DropBear",
-            "match": {
-              "method": "normalized",
-              "token": "dropbear"
-            },
-            "slug": "dropbear",
-            "win_rate": 56.64
-          }
-        ]
+        "wiki": [],
+        "arammayhem_win_rate": []
       }
     },
     {
@@ -1458,33 +1529,12 @@
             },
             "slug": "dropkick",
             "rarity": "prismatic",
-            "lifecycle": "active",
-            "hasWikiDescription": true
+            "lifecycle": "removed",
+            "hasWikiDescription": false
           }
         ],
-        "wiki": [
-          {
-            "sourceKey": "Dropkick",
-            "name": "Dropkick",
-            "match": {
-              "method": "normalized",
-              "token": "dropkick"
-            },
-            "hasWikiDescription": true
-          }
-        ],
-        "arammayhem_win_rate": [
-          {
-            "sourceKey": "dropkick",
-            "name": "Dropkick",
-            "match": {
-              "method": "normalized",
-              "token": "dropkick"
-            },
-            "slug": "dropkick",
-            "win_rate": 56.32
-          }
-        ]
+        "wiki": [],
+        "arammayhem_win_rate": []
       }
     },
     {
@@ -1530,7 +1580,7 @@
               "token": "dualwield"
             },
             "slug": "dual-wield",
-            "win_rate": 56.4
+            "win_rate": 51.64
           }
         ]
       }
@@ -1569,7 +1619,18 @@
             "hasWikiDescription": true
           }
         ],
-        "arammayhem_win_rate": []
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "earthwake",
+            "name": "Earthwake",
+            "match": {
+              "method": "normalized",
+              "token": "earthwake"
+            },
+            "slug": "earthwake",
+            "win_rate": 49.87
+          }
+        ]
       }
     },
     {
@@ -1615,7 +1676,7 @@
               "token": "empoweredbythefaithful"
             },
             "slug": "empowered-by-the-faithful",
-            "win_rate": 48.95
+            "win_rate": 48.15
           }
         ]
       }
@@ -1663,7 +1724,7 @@
               "token": "enpassant"
             },
             "slug": "en-passant",
-            "win_rate": 51.63
+            "win_rate": 50.67
           }
         ]
       }
@@ -1711,7 +1772,7 @@
               "token": "erosion"
             },
             "slug": "erosion",
-            "win_rate": 53.39
+            "win_rate": 50.59
           }
         ]
       }
@@ -1759,7 +1820,7 @@
               "token": "etherealweapon"
             },
             "slug": "ethereal-weapon",
-            "win_rate": 58.1
+            "win_rate": 50.91
           }
         ]
       }
@@ -1807,7 +1868,7 @@
               "token": "eureka"
             },
             "slug": "eureka",
-            "win_rate": 58.25
+            "win_rate": 50.65
           }
         ]
       }
@@ -1858,33 +1919,12 @@
             },
             "slug": "fan-the-hammer",
             "rarity": "prismatic",
-            "lifecycle": "active",
-            "hasWikiDescription": true
+            "lifecycle": "removed",
+            "hasWikiDescription": false
           }
         ],
-        "wiki": [
-          {
-            "sourceKey": "Fan The Hammer",
-            "name": "Fan The Hammer",
-            "match": {
-              "method": "normalized",
-              "token": "fanthehammer"
-            },
-            "hasWikiDescription": true
-          }
-        ],
-        "arammayhem_win_rate": [
-          {
-            "sourceKey": "fan-the-hammer",
-            "name": "Fan The Hammer",
-            "match": {
-              "method": "normalized",
-              "token": "fanthehammer"
-            },
-            "slug": "fan-the-hammer",
-            "win_rate": 52.5
-          }
-        ]
+        "wiki": [],
+        "arammayhem_win_rate": []
       }
     },
     {
@@ -1957,7 +1997,7 @@
               "token": "feymagic"
             },
             "slug": "fey-magic",
-            "win_rate": 48.82
+            "win_rate": 47.43
           }
         ]
       }
@@ -2005,7 +2045,7 @@
               "token": "firebrand"
             },
             "slug": "firebrand",
-            "win_rate": 50.68
+            "win_rate": 47.95
           }
         ]
       }
@@ -2053,7 +2093,7 @@
               "token": "firefox"
             },
             "slug": "firefox",
-            "win_rate": 50.34
+            "win_rate": 49.22
           }
         ]
       }
@@ -2101,7 +2141,7 @@
               "token": "firstaidkit"
             },
             "slug": "first-aid-kit",
-            "win_rate": 51.25
+            "win_rate": 50.29
           }
         ]
       }
@@ -2149,7 +2189,7 @@
               "token": "flashbang"
             },
             "slug": "flashbang",
-            "win_rate": 47.9
+            "win_rate": 48.35
           }
         ]
       }
@@ -2188,7 +2228,18 @@
             "hasWikiDescription": true
           }
         ],
-        "arammayhem_win_rate": []
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "flashy",
+            "name": "Flashy",
+            "match": {
+              "method": "normalized",
+              "token": "flashy"
+            },
+            "slug": "flashy",
+            "win_rate": 49.17
+          }
+        ]
       }
     },
     {
@@ -2234,7 +2285,7 @@
               "token": "frombeginningtoend"
             },
             "slug": "from-beginning-to-end",
-            "win_rate": 57.71
+            "win_rate": 50.98
           }
         ]
       }
@@ -2309,7 +2360,7 @@
               "token": "getexcited"
             },
             "slug": "get-excited",
-            "win_rate": 52.55
+            "win_rate": 49.05
           }
         ]
       }
@@ -2357,7 +2408,7 @@
               "token": "giantslayer"
             },
             "slug": "giant-slayer",
-            "win_rate": 56.52
+            "win_rate": 52.04
           }
         ]
       }
@@ -2405,7 +2456,7 @@
               "token": "goliath"
             },
             "slug": "goliath",
-            "win_rate": 57.46
+            "win_rate": 51.69
           }
         ]
       }
@@ -2453,7 +2504,7 @@
               "token": "goredrink"
             },
             "slug": "goredrink",
-            "win_rate": 55.99
+            "win_rate": 50.24
           }
         ]
       }
@@ -2538,7 +2589,7 @@
               "token": "heavyhitter"
             },
             "slug": "heavy-hitter",
-            "win_rate": 57.96
+            "win_rate": 51.19
           }
         ]
       }
@@ -2586,55 +2637,7 @@
               "token": "hellbent"
             },
             "slug": "hellbent",
-            "win_rate": 49.55
-          }
-        ]
-      }
-    },
-    {
-      "augmentId": "ARAM_HighRoller",
-      "cdragon": {
-        "augmentNameId": "ARAM_HighRoller",
-        "name": "High Roller",
-        "slug": "high-roller",
-        "rarity": "prismatic"
-      },
-      "sources": {
-        "internal_augments": [
-          {
-            "sourceKey": "high-roller",
-            "name": "High Roller",
-            "match": {
-              "method": "normalized",
-              "token": "highroller"
-            },
-            "slug": "high-roller",
-            "rarity": "prismatic",
-            "lifecycle": "active",
-            "hasWikiDescription": true
-          }
-        ],
-        "wiki": [
-          {
-            "sourceKey": "High Roller",
-            "name": "High Roller",
-            "match": {
-              "method": "normalized",
-              "token": "highroller"
-            },
-            "hasWikiDescription": true
-          }
-        ],
-        "arammayhem_win_rate": [
-          {
-            "sourceKey": "high-roller",
-            "name": "High Roller",
-            "match": {
-              "method": "normalized",
-              "token": "highroller"
-            },
-            "slug": "high-roller",
-            "win_rate": 52.44
+            "win_rate": 50.12
           }
         ]
       }
@@ -2709,7 +2712,7 @@
               "token": "homeguard"
             },
             "slug": "homeguard",
-            "win_rate": 55.73
+            "win_rate": 51.29
           }
         ]
       }
@@ -2757,7 +2760,7 @@
               "token": "icecold"
             },
             "slug": "ice-cold",
-            "win_rate": 53.12
+            "win_rate": 47.98
           }
         ]
       }
@@ -2805,7 +2808,7 @@
               "token": "titansresolve"
             },
             "slug": "titans-resolve",
-            "win_rate": 48.04
+            "win_rate": 48.05
           }
         ]
       }
@@ -2853,7 +2856,7 @@
               "token": "impassable"
             },
             "slug": "impassable",
-            "win_rate": 48.48
+            "win_rate": 48.14
           }
         ]
       }
@@ -2901,7 +2904,7 @@
               "token": "infernalconduit"
             },
             "slug": "infernal-conduit",
-            "win_rate": 57.38
+            "win_rate": 50.85
           }
         ]
       }
@@ -2949,7 +2952,7 @@
               "token": "infernalsoul"
             },
             "slug": "infernal-soul",
-            "win_rate": 50.08
+            "win_rate": 48.04
           }
         ]
       }
@@ -2997,7 +3000,7 @@
               "token": "triggeredinferno"
             },
             "slug": "triggered-inferno",
-            "win_rate": 49.31
+            "win_rate": 48.13
           }
         ]
       }
@@ -3036,7 +3039,18 @@
             "hasWikiDescription": true
           }
         ],
-        "arammayhem_win_rate": []
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "its-critical",
+            "name": "It's Critical",
+            "match": {
+              "method": "normalized",
+              "token": "itscritical"
+            },
+            "slug": "its-critical",
+            "win_rate": 48.63
+          }
+        ]
       }
     },
     {
@@ -3082,7 +3096,7 @@
               "token": "itskillingtime"
             },
             "slug": "its-killing-time",
-            "win_rate": 50.03
+            "win_rate": 47.13
           }
         ]
       }
@@ -3121,7 +3135,18 @@
             "hasWikiDescription": true
           }
         ],
-        "arammayhem_win_rate": []
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "jeweled-gauntlet",
+            "name": "Jeweled Gauntlet",
+            "match": {
+              "method": "normalized",
+              "token": "jeweledgauntlet"
+            },
+            "slug": "jeweled-gauntlet",
+            "win_rate": 48.98
+          }
+        ]
       }
     },
     {
@@ -3167,7 +3192,7 @@
               "token": "juiced"
             },
             "slug": "juiced",
-            "win_rate": 48.99
+            "win_rate": 48.28
           }
         ]
       }
@@ -3242,7 +3267,7 @@
               "token": "legday"
             },
             "slug": "leg-day",
-            "win_rate": 53.67
+            "win_rate": 50.52
           }
         ]
       }
@@ -3290,7 +3315,7 @@
               "token": "lightemup"
             },
             "slug": "light-em-up",
-            "win_rate": 50.25
+            "win_rate": 48.26
           }
         ]
       }
@@ -3402,7 +3427,7 @@
               "token": "madscientist"
             },
             "slug": "mad-scientist",
-            "win_rate": 57.75
+            "win_rate": 53.08
           }
         ]
       }
@@ -3450,7 +3475,7 @@
               "token": "magicmissile"
             },
             "slug": "magic-missile",
-            "win_rate": 54.49
+            "win_rate": 48.03
           }
         ]
       }
@@ -3498,7 +3523,7 @@
               "token": "marksmage"
             },
             "slug": "marksmage",
-            "win_rate": 52.98
+            "win_rate": 49.79
           }
         ]
       }
@@ -3546,7 +3571,7 @@
               "token": "masterofduality"
             },
             "slug": "master-of-duality",
-            "win_rate": 50.13
+            "win_rate": 48.95
           }
         ]
       }
@@ -3594,7 +3619,7 @@
               "token": "mindtomatter"
             },
             "slug": "mind-to-matter",
-            "win_rate": 53.02
+            "win_rate": 50.83
           }
         ]
       }
@@ -3642,7 +3667,7 @@
               "token": "minionmancer"
             },
             "slug": "minionmancer",
-            "win_rate": 50.44
+            "win_rate": 49.12
           }
         ]
       }
@@ -3717,7 +3742,7 @@
               "token": "mountainsoul"
             },
             "slug": "mountainsoul",
-            "win_rate": 48.12
+            "win_rate": 48.15
           }
         ]
       }
@@ -3765,7 +3790,7 @@
               "token": "multishot"
             },
             "slug": "multishot",
-            "win_rate": 46.25
+            "win_rate": 45.94
           }
         ]
       }
@@ -3813,7 +3838,7 @@
               "token": "mysticpunch"
             },
             "slug": "mystic-punch",
-            "win_rate": 55.5
+            "win_rate": 52.22
           }
         ]
       }
@@ -3861,7 +3886,7 @@
               "token": "oceansoul"
             },
             "slug": "ocean-soul",
-            "win_rate": 53.58
+            "win_rate": 50.0
           }
         ]
       }
@@ -3909,7 +3934,7 @@
               "token": "okboomerang"
             },
             "slug": "ok-boomerang",
-            "win_rate": 50.93
+            "win_rate": 48.88
           }
         ]
       }
@@ -3957,7 +3982,7 @@
               "token": "omnisoul"
             },
             "slug": "omni-soul",
-            "win_rate": 53.05
+            "win_rate": 51.54
           }
         ]
       }
@@ -4032,7 +4057,7 @@
               "token": "outlawsgrit"
             },
             "slug": "outlaws-grit",
-            "win_rate": 53.83
+            "win_rate": 52.45
           }
         ]
       }
@@ -4080,7 +4105,7 @@
               "token": "overflow"
             },
             "slug": "overflow",
-            "win_rate": 51.76
+            "win_rate": 50.19
           }
         ]
       }
@@ -4128,7 +4153,7 @@
               "token": "pandorasbox"
             },
             "slug": "pandorasbox",
-            "win_rate": 49.87
+            "win_rate": 46.03
           }
         ]
       }
@@ -4213,7 +4238,7 @@
               "token": "phenomenalevil"
             },
             "slug": "phenomenal-evil",
-            "win_rate": 58.35
+            "win_rate": 50.35
           }
         ]
       }
@@ -4315,7 +4340,7 @@
               "token": "proteinshake"
             },
             "slug": "protein-shake",
-            "win_rate": 49.84
+            "win_rate": 50.69
           }
         ]
       }
@@ -4363,7 +4388,7 @@
               "token": "puristcaster"
             },
             "slug": "purist-caster",
-            "win_rate": 54.1
+            "win_rate": 48.4
           }
         ]
       }
@@ -4448,7 +4473,7 @@
               "token": "queststeelyourheart"
             },
             "slug": "quest-steel-your-heart",
-            "win_rate": 59.53
+            "win_rate": 51.84
           }
         ]
       }
@@ -4496,7 +4521,7 @@
               "token": "questurfschampion"
             },
             "slug": "quest-urfs-champion",
-            "win_rate": 53.63
+            "win_rate": 50.92
           }
         ]
       }
@@ -4581,7 +4606,7 @@
               "token": "questwoogletswitchcap"
             },
             "slug": "quest-wooglets-witchcap",
-            "win_rate": 55.08
+            "win_rate": 51.41
           }
         ]
       }
@@ -4629,7 +4654,7 @@
               "token": "quickstep"
             },
             "slug": "quickstep",
-            "win_rate": 48.03
+            "win_rate": 47.2
           }
         ]
       }
@@ -4645,18 +4670,6 @@
       "sources": {
         "internal_augments": [
           {
-            "sourceKey": "rabble-rousing",
-            "name": "Rabble Rousing",
-            "match": {
-              "method": "normalized",
-              "token": "rabblerousing"
-            },
-            "slug": "rabble-rousing",
-            "rarity": "gold",
-            "lifecycle": "active",
-            "hasWikiDescription": true
-          },
-          {
             "sourceKey": "rejuvenation",
             "name": "Rejuvenation",
             "match": {
@@ -4671,15 +4684,6 @@
         ],
         "wiki": [
           {
-            "sourceKey": "Rabble Rousing",
-            "name": "Rabble Rousing",
-            "match": {
-              "method": "normalized",
-              "token": "rabblerousing"
-            },
-            "hasWikiDescription": true
-          },
-          {
             "sourceKey": "Rejuvenation",
             "name": "Rejuvenation",
             "match": {
@@ -4689,7 +4693,18 @@
             "hasWikiDescription": true
           }
         ],
-        "arammayhem_win_rate": []
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "rejuvenation",
+            "name": "Rejuvenation",
+            "match": {
+              "method": "normalized",
+              "token": "rejuvenation"
+            },
+            "slug": "rejuvenation",
+            "win_rate": 47.9
+          }
+        ]
       }
     },
     {
@@ -4762,7 +4777,7 @@
               "token": "recursion"
             },
             "slug": "recursion",
-            "win_rate": 61.19
+            "win_rate": 48.92
           }
         ]
       }
@@ -4864,7 +4879,7 @@
               "token": "scopedweapons"
             },
             "slug": "scoped-weapons",
-            "win_rate": 51.08
+            "win_rate": 48.3
           }
         ]
       }
@@ -4912,7 +4927,7 @@
               "token": "scopierweapons"
             },
             "slug": "scopier-weapons",
-            "win_rate": 55.29
+            "win_rate": 49.5
           }
         ]
       }
@@ -4960,7 +4975,7 @@
               "token": "scopiestweapons"
             },
             "slug": "scopiest-weapons",
-            "win_rate": 52.77
+            "win_rate": 49.63
           }
         ]
       }
@@ -5008,7 +5023,7 @@
               "token": "searingdawn"
             },
             "slug": "searing-dawn",
-            "win_rate": 49.26
+            "win_rate": 47.63
           }
         ]
       }
@@ -5083,7 +5098,7 @@
               "token": "shadowrunner"
             },
             "slug": "shadow-runner",
-            "win_rate": 55.11
+            "win_rate": 52.5
           }
         ]
       }
@@ -5131,7 +5146,7 @@
               "token": "shrinkray"
             },
             "slug": "shrink-ray",
-            "win_rate": 48.17
+            "win_rate": 45.99
           }
         ]
       }
@@ -5179,7 +5194,7 @@
               "token": "skilledsniper"
             },
             "slug": "skilled-sniper",
-            "win_rate": 53.08
+            "win_rate": 47.17
           }
         ]
       }
@@ -5227,7 +5242,7 @@
               "token": "slaparound"
             },
             "slug": "slap-around",
-            "win_rate": 52.13
+            "win_rate": 49.04
           }
         ]
       }
@@ -5329,7 +5344,7 @@
               "token": "snowday"
             },
             "slug": "snowday",
-            "win_rate": 47.8
+            "win_rate": 47.28
           }
         ]
       }
@@ -5377,7 +5392,7 @@
               "token": "sonicboom"
             },
             "slug": "sonic-boom",
-            "win_rate": 51.21
+            "win_rate": 50.03
           }
         ]
       }
@@ -5416,7 +5431,66 @@
             "hasWikiDescription": true
           }
         ],
-        "arammayhem_win_rate": []
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "soul-siphon",
+            "name": "Soul Siphon",
+            "match": {
+              "method": "normalized",
+              "token": "soulsiphon"
+            },
+            "slug": "soul-siphon",
+            "win_rate": 50.87
+          }
+        ]
+      }
+    },
+    {
+      "augmentId": "ARAM_SpecializedRecursion",
+      "cdragon": {
+        "augmentNameId": "ARAM_SpecializedRecursion",
+        "name": "Pursuit of Haste",
+        "slug": "specialized-recursion",
+        "rarity": "gold"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "pursuit-of-haste",
+            "name": "Pursuit of Haste",
+            "match": {
+              "method": "normalized",
+              "token": "pursuitofhaste"
+            },
+            "slug": "pursuit-of-haste",
+            "rarity": "gold",
+            "lifecycle": "active",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "Pursuit of Haste",
+            "name": "Pursuit of Haste",
+            "match": {
+              "method": "normalized",
+              "token": "pursuitofhaste"
+            },
+            "hasWikiDescription": true
+          }
+        ],
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "pursuit-of-haste",
+            "name": "Pursuit of Haste",
+            "match": {
+              "method": "normalized",
+              "token": "pursuitofhaste"
+            },
+            "slug": "pursuit-of-haste",
+            "win_rate": 47.41
+          }
+        ]
       }
     },
     {
@@ -5489,7 +5563,7 @@
               "token": "spintowin"
             },
             "slug": "spin-to-win",
-            "win_rate": 54.47
+            "win_rate": 51.64
           }
         ]
       }
@@ -5537,7 +5611,7 @@
               "token": "spiritbomb"
             },
             "slug": "spirit-bomb",
-            "win_rate": 53.33
+            "win_rate": 52.65
           }
         ]
       }
@@ -5561,33 +5635,12 @@
             },
             "slug": "spiritual-purification",
             "rarity": "gold",
-            "lifecycle": "active",
-            "hasWikiDescription": true
+            "lifecycle": "removed",
+            "hasWikiDescription": false
           }
         ],
-        "wiki": [
-          {
-            "sourceKey": "Spiritual Purification",
-            "name": "Spiritual Purification",
-            "match": {
-              "method": "normalized",
-              "token": "spiritualpurification"
-            },
-            "hasWikiDescription": true
-          }
-        ],
-        "arammayhem_win_rate": [
-          {
-            "sourceKey": "spiritual-purification",
-            "name": "Spiritual Purification",
-            "match": {
-              "method": "normalized",
-              "token": "spiritualpurification"
-            },
-            "slug": "spiritual-purification",
-            "win_rate": 48.31
-          }
-        ]
+        "wiki": [],
+        "arammayhem_win_rate": []
       }
     },
     {
@@ -5633,7 +5686,7 @@
               "token": "stackosaurusrex"
             },
             "slug": "stackosaurusrex",
-            "win_rate": 56.29
+            "win_rate": 52.59
           }
         ]
       }
@@ -5681,7 +5734,7 @@
               "token": "stats"
             },
             "slug": "stats",
-            "win_rate": 49.17
+            "win_rate": 48.87
           }
         ]
       }
@@ -5729,7 +5782,7 @@
               "token": "statsonstats"
             },
             "slug": "stats-on-stats",
-            "win_rate": 53.45
+            "win_rate": 50.23
           }
         ]
       }
@@ -5777,7 +5830,7 @@
               "token": "statsonstatsonstats"
             },
             "slug": "stats-on-stats-on-stats",
-            "win_rate": 50.97
+            "win_rate": 49.69
           }
         ]
       }
@@ -5825,7 +5878,55 @@
               "token": "stuckinherewithme"
             },
             "slug": "stuck-in-here-with-me",
-            "win_rate": 48.26
+            "win_rate": 48.35
+          }
+        ]
+      }
+    },
+    {
+      "augmentId": "ARAM_SustainingStrike",
+      "cdragon": {
+        "augmentNameId": "ARAM_SustainingStrike",
+        "name": "Siphon",
+        "slug": "sustaining-strike",
+        "rarity": "silver"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "siphon",
+            "name": "Siphon",
+            "match": {
+              "method": "normalized",
+              "token": "siphon"
+            },
+            "slug": "siphon",
+            "rarity": "silver",
+            "lifecycle": "active",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "Siphon",
+            "name": "Siphon",
+            "match": {
+              "method": "normalized",
+              "token": "siphon"
+            },
+            "hasWikiDescription": true
+          }
+        ],
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "siphon",
+            "name": "Siphon",
+            "match": {
+              "method": "normalized",
+              "token": "siphon"
+            },
+            "slug": "siphon",
+            "win_rate": 48.8
           }
         ]
       }
@@ -5873,7 +5974,7 @@
               "token": "symphonyofwar"
             },
             "slug": "symphony-of-war",
-            "win_rate": 50.98
+            "win_rate": 49.4
           }
         ]
       }
@@ -5921,7 +6022,7 @@
               "token": "tankengine"
             },
             "slug": "tank-engine",
-            "win_rate": 60.08
+            "win_rate": 50.31
           }
         ]
       }
@@ -5960,7 +6061,18 @@
             "hasWikiDescription": true
           }
         ],
-        "arammayhem_win_rate": []
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "tank-it-or-leave-it",
+            "name": "Tank It Or Leave It",
+            "match": {
+              "method": "normalized",
+              "token": "tankitorleaveit"
+            },
+            "slug": "tank-it-or-leave-it",
+            "win_rate": 51.69
+          }
+        ]
       }
     },
     {
@@ -6006,7 +6118,7 @@
               "token": "tapdancer"
             },
             "slug": "tap-dancer",
-            "win_rate": 52.06
+            "win_rate": 49.23
           }
         ]
       }
@@ -6054,7 +6166,7 @@
               "token": "terror"
             },
             "slug": "terror",
-            "win_rate": 46.78
+            "win_rate": 47.77
           }
         ]
       }
@@ -6129,7 +6241,7 @@
               "token": "threadtheneedle"
             },
             "slug": "thread-the-needle",
-            "win_rate": 52.1
+            "win_rate": 47.14
           }
         ]
       }
@@ -6204,7 +6316,7 @@
               "token": "transmutechaos"
             },
             "slug": "transmute-chaos",
-            "win_rate": 54.18
+            "win_rate": 49.66
           }
         ]
       }
@@ -6243,7 +6355,18 @@
             "hasWikiDescription": true
           }
         ],
-        "arammayhem_win_rate": []
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "transmute-gold",
+            "name": "Transmute: Gold",
+            "match": {
+              "method": "normalized",
+              "token": "transmutegold"
+            },
+            "slug": "transmute-gold",
+            "win_rate": 48.83
+          }
+        ]
       }
     },
     {
@@ -6289,7 +6412,7 @@
               "token": "transmuteprismatic"
             },
             "slug": "transmute-prismatic",
-            "win_rate": 65.38
+            "win_rate": 49.75
           }
         ]
       }
@@ -6391,7 +6514,7 @@
               "token": "typhoon"
             },
             "slug": "typhoon",
-            "win_rate": 50.72
+            "win_rate": 48.25
           }
         ]
       }
@@ -6439,7 +6562,7 @@
               "token": "ultimaterevolution"
             },
             "slug": "ultimate-revolution",
-            "win_rate": 48.82
+            "win_rate": 46.69
           }
         ]
       }
@@ -6487,7 +6610,7 @@
               "token": "ultimateunstoppable"
             },
             "slug": "ultimate-unstoppable",
-            "win_rate": 48.28
+            "win_rate": 47.26
           }
         ]
       }
@@ -6535,7 +6658,7 @@
               "token": "upgradecollector"
             },
             "slug": "upgrade-collector",
-            "win_rate": 53.62
+            "win_rate": 48.09
           }
         ]
       }
@@ -6637,7 +6760,7 @@
               "token": "upgradeinfinityedge"
             },
             "slug": "upgrade-infinity-edge",
-            "win_rate": 57.12
+            "win_rate": 48.86
           }
         ]
       }
@@ -6685,7 +6808,7 @@
               "token": "upgradeimmolate"
             },
             "slug": "upgrade-immolate",
-            "win_rate": 55.97
+            "win_rate": 51.19
           }
         ]
       }
@@ -6733,7 +6856,7 @@
               "token": "upgradesheen"
             },
             "slug": "upgrade-sheen",
-            "win_rate": 51.88
+            "win_rate": 49.15
           }
         ]
       }
@@ -6781,7 +6904,7 @@
               "token": "upgradezhonyas"
             },
             "slug": "upgrade-zhonyas",
-            "win_rate": 52.82
+            "win_rate": 48.88
           }
         ]
       }
@@ -6847,7 +6970,18 @@
             "hasWikiDescription": true
           }
         ],
-        "arammayhem_win_rate": []
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "vulnerability",
+            "name": "Vulnerability",
+            "match": {
+              "method": "normalized",
+              "token": "vulnerability"
+            },
+            "slug": "vulnerability",
+            "win_rate": 49.52
+          }
+        ]
       }
     },
     {
@@ -6920,7 +7054,7 @@
               "token": "weewooweewoo"
             },
             "slug": "wee-woo-wee-woo",
-            "win_rate": 55.25
+            "win_rate": 52.98
           }
         ]
       }
@@ -6995,7 +7129,7 @@
               "token": "windspeakersblessing"
             },
             "slug": "windspeakers-blessing",
-            "win_rate": 53.76
+            "win_rate": 56.77
           }
         ]
       }
@@ -7043,7 +7177,7 @@
               "token": "witchfulthinking"
             },
             "slug": "witchful-thinking",
-            "win_rate": 52.68
+            "win_rate": 48.49
           }
         ]
       }
@@ -7091,7 +7225,7 @@
               "token": "withhaste"
             },
             "slug": "with-haste",
-            "win_rate": 52.98
+            "win_rate": 49.88
           }
         ]
       }
@@ -7130,18 +7264,7 @@
             "hasWikiDescription": true
           }
         ],
-        "arammayhem_win_rate": [
-          {
-            "sourceKey": "yowch-my-coins",
-            "name": "Yowch, My Coins!",
-            "match": {
-              "method": "normalized",
-              "token": "yowchmycoins"
-            },
-            "slug": "yowch-my-coins",
-            "win_rate": 50.43
-          }
-        ]
+        "arammayhem_win_rate": []
       }
     },
     {
@@ -7178,7 +7301,18 @@
             "hasWikiDescription": true
           }
         ],
-        "arammayhem_win_rate": []
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "zealot",
+            "name": "Zealot",
+            "match": {
+              "method": "normalized",
+              "token": "zealot"
+            },
+            "slug": "zealot",
+            "win_rate": 50.69
+          }
+        ]
       }
     },
     {
@@ -7224,7 +7358,7 @@
               "token": "escapade"
             },
             "slug": "escapade",
-            "win_rate": 53.4
+            "win_rate": 51.17
           }
         ]
       }
@@ -7263,7 +7397,18 @@
             "hasWikiDescription": true
           }
         ],
-        "arammayhem_win_rate": []
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "echo-cast",
+            "name": "Echo Cast",
+            "match": {
+              "method": "normalized",
+              "token": "echocast"
+            },
+            "slug": "echo-cast",
+            "win_rate": 51.05
+          }
+        ]
       }
     },
     {
@@ -7304,6 +7449,150 @@
       }
     },
     {
+      "augmentId": "ArcaneAxiom",
+      "cdragon": {
+        "augmentNameId": "ArcaneAxiom",
+        "name": "Arcane Axiom",
+        "slug": "arcane-axiom",
+        "rarity": "gold"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "arcane-axiom",
+            "name": "Arcane Axiom",
+            "match": {
+              "method": "normalized",
+              "token": "arcaneaxiom"
+            },
+            "slug": "arcane-axiom",
+            "rarity": "gold",
+            "lifecycle": "active",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "Arcane Axiom",
+            "name": "Arcane Axiom",
+            "match": {
+              "method": "normalized",
+              "token": "arcaneaxiom"
+            },
+            "hasWikiDescription": true
+          }
+        ],
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "arcane-axiom",
+            "name": "Arcane Axiom",
+            "match": {
+              "method": "normalized",
+              "token": "arcaneaxiom"
+            },
+            "slug": "arcane-axiom",
+            "win_rate": 47.31
+          }
+        ]
+      }
+    },
+    {
+      "augmentId": "ArmoredImpact",
+      "cdragon": {
+        "augmentNameId": "ArmoredImpact",
+        "name": "Armored Impact",
+        "slug": "armored-impact",
+        "rarity": "gold"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "armored-impact",
+            "name": "Armored Impact",
+            "match": {
+              "method": "normalized",
+              "token": "armoredimpact"
+            },
+            "slug": "armored-impact",
+            "rarity": "gold",
+            "lifecycle": "active",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "Armored Impact",
+            "name": "Armored Impact",
+            "match": {
+              "method": "normalized",
+              "token": "armoredimpact"
+            },
+            "hasWikiDescription": true
+          }
+        ],
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "armored-impact",
+            "name": "Armored Impact",
+            "match": {
+              "method": "normalized",
+              "token": "armoredimpact"
+            },
+            "slug": "armored-impact",
+            "win_rate": 53.61
+          }
+        ]
+      }
+    },
+    {
+      "augmentId": "BEES",
+      "cdragon": {
+        "augmentNameId": "BEES",
+        "name": "BEES!!!",
+        "slug": "b-e-e-s",
+        "rarity": "gold"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "bees",
+            "name": "BEES!!!",
+            "match": {
+              "method": "normalized",
+              "token": "bees"
+            },
+            "slug": "bees",
+            "rarity": "gold",
+            "lifecycle": "active",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "BEES!!!",
+            "name": "BEES!!!",
+            "match": {
+              "method": "normalized",
+              "token": "bees"
+            },
+            "hasWikiDescription": true
+          }
+        ],
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "bees",
+            "name": "BEES!!!",
+            "match": {
+              "method": "normalized",
+              "token": "bees"
+            },
+            "slug": "bees",
+            "win_rate": 51.67
+          }
+        ]
+      }
+    },
+    {
       "augmentId": "BabyKitty",
       "cdragon": {
         "augmentNameId": "BabyKitty",
@@ -7328,6 +7617,54 @@
         ],
         "wiki": [],
         "arammayhem_win_rate": []
+      }
+    },
+    {
+      "augmentId": "BigShot",
+      "cdragon": {
+        "augmentNameId": "BigShot",
+        "name": "Big Shot",
+        "slug": "big-shot",
+        "rarity": "prismatic"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "big-shot",
+            "name": "Big Shot",
+            "match": {
+              "method": "normalized",
+              "token": "bigshot"
+            },
+            "slug": "big-shot",
+            "rarity": "prismatic",
+            "lifecycle": "active",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "Big Shot",
+            "name": "Big Shot",
+            "match": {
+              "method": "normalized",
+              "token": "bigshot"
+            },
+            "hasWikiDescription": true
+          }
+        ],
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "big-shot",
+            "name": "Big Shot",
+            "match": {
+              "method": "normalized",
+              "token": "bigshot"
+            },
+            "slug": "big-shot",
+            "win_rate": 47.27
+          }
+        ]
       }
     },
     {
@@ -7364,7 +7701,18 @@
             "hasWikiDescription": true
           }
         ],
-        "arammayhem_win_rate": []
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "biggest-snowball-ever",
+            "name": "Biggest Snowball Ever",
+            "match": {
+              "method": "normalized",
+              "token": "biggestsnowballever"
+            },
+            "slug": "biggest-snowball-ever",
+            "win_rate": 49.22
+          }
+        ]
       }
     },
     {
@@ -7386,22 +7734,60 @@
             },
             "slug": "combusting-interest",
             "rarity": "gold",
+            "lifecycle": "removed",
+            "hasWikiDescription": false
+          }
+        ],
+        "wiki": [],
+        "arammayhem_win_rate": []
+      }
+    },
+    {
+      "augmentId": "BlueBarrier",
+      "cdragon": {
+        "augmentNameId": "BlueBarrier",
+        "name": "Blue Barrier",
+        "slug": "blue-barrier",
+        "rarity": "silver"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "blue-barrier",
+            "name": "Blue Barrier",
+            "match": {
+              "method": "normalized",
+              "token": "bluebarrier"
+            },
+            "slug": "blue-barrier",
+            "rarity": "silver",
             "lifecycle": "active",
             "hasWikiDescription": true
           }
         ],
         "wiki": [
           {
-            "sourceKey": "Combusting Interest",
-            "name": "Combusting Interest",
+            "sourceKey": "Blue Barrier",
+            "name": "Blue Barrier",
             "match": {
               "method": "normalized",
-              "token": "combustinginterest"
+              "token": "bluebarrier"
             },
             "hasWikiDescription": true
           }
         ],
-        "arammayhem_win_rate": []
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "blue-barrier",
+            "name": "Blue Barrier",
+            "match": {
+              "method": "normalized",
+              "token": "bluebarrier"
+            },
+            "slug": "blue-barrier",
+            "win_rate": 52.68
+          }
+        ]
       }
     },
     {
@@ -7438,7 +7824,103 @@
             "hasWikiDescription": true
           }
         ],
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "bonk",
+            "name": "BONK!",
+            "match": {
+              "method": "normalized",
+              "token": "bonk"
+            },
+            "slug": "bonk",
+            "win_rate": 51.26
+          }
+        ]
+      }
+    },
+    {
+      "augmentId": "BouncingBees",
+      "cdragon": {
+        "augmentNameId": "BouncingBees",
+        "name": "Bouncing Bees",
+        "slug": "bouncing-bees",
+        "rarity": "prismatic"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "bouncing-bees",
+            "name": "Bouncing Bees",
+            "match": {
+              "method": "normalized",
+              "token": "bouncingbees"
+            },
+            "slug": "bouncing-bees",
+            "rarity": "prismatic",
+            "lifecycle": "active",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "Bouncing Bees",
+            "name": "Bouncing Bees",
+            "match": {
+              "method": "normalized",
+              "token": "bouncingbees"
+            },
+            "hasWikiDescription": true
+          }
+        ],
         "arammayhem_win_rate": []
+      }
+    },
+    {
+      "augmentId": "BrassBlast",
+      "cdragon": {
+        "augmentNameId": "BrassBlast",
+        "name": "Brass Blast",
+        "slug": "brass-blast",
+        "rarity": "gold"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "brass-blast",
+            "name": "Brass Blast",
+            "match": {
+              "method": "normalized",
+              "token": "brassblast"
+            },
+            "slug": "brass-blast",
+            "rarity": "gold",
+            "lifecycle": "active",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "Brass Blast",
+            "name": "Brass Blast",
+            "match": {
+              "method": "normalized",
+              "token": "brassblast"
+            },
+            "hasWikiDescription": true
+          }
+        ],
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "brass-blast",
+            "name": "Brass Blast",
+            "match": {
+              "method": "normalized",
+              "token": "brassblast"
+            },
+            "slug": "brass-blast",
+            "win_rate": 44.79
+          }
+        ]
       }
     },
     {
@@ -7460,21 +7942,11 @@
             },
             "slug": "hide-on-bush",
             "rarity": "gold",
-            "lifecycle": "active",
-            "hasWikiDescription": true
+            "lifecycle": "removed",
+            "hasWikiDescription": false
           }
         ],
-        "wiki": [
-          {
-            "sourceKey": "Hide on Bush",
-            "name": "Hide on Bush",
-            "match": {
-              "method": "normalized",
-              "token": "hideonbush"
-            },
-            "hasWikiDescription": true
-          }
-        ],
+        "wiki": [],
         "arammayhem_win_rate": []
       }
     },
@@ -7512,7 +7984,18 @@
             "hasWikiDescription": true
           }
         ],
-        "arammayhem_win_rate": []
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "tooth-fairy",
+            "name": "Tooth Fairy",
+            "match": {
+              "method": "normalized",
+              "token": "toothfairy"
+            },
+            "slug": "tooth-fairy",
+            "win_rate": 51.27
+          }
+        ]
       }
     },
     {
@@ -7549,7 +8032,66 @@
             "hasWikiDescription": true
           }
         ],
-        "arammayhem_win_rate": []
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "chain-reaction",
+            "name": "Chain Reaction",
+            "match": {
+              "method": "normalized",
+              "token": "chainreaction"
+            },
+            "slug": "chain-reaction",
+            "win_rate": 46.11
+          }
+        ]
+      }
+    },
+    {
+      "augmentId": "CrimsonCobalt",
+      "cdragon": {
+        "augmentNameId": "CrimsonCobalt",
+        "name": "CRIMSON COBALT",
+        "slug": "crimson-cobalt",
+        "rarity": "gold"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "crimson-cobalt",
+            "name": "CRIMSON COBALT",
+            "match": {
+              "method": "normalized",
+              "token": "crimsoncobalt"
+            },
+            "slug": "crimson-cobalt",
+            "rarity": "gold",
+            "lifecycle": "active",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "CRIMSON COBALT",
+            "name": "CRIMSON COBALT",
+            "match": {
+              "method": "normalized",
+              "token": "crimsoncobalt"
+            },
+            "hasWikiDescription": true
+          }
+        ],
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "crimson-cobalt",
+            "name": "CRIMSON COBALT",
+            "match": {
+              "method": "normalized",
+              "token": "crimsoncobalt"
+            },
+            "slug": "crimson-cobalt",
+            "win_rate": 47.41
+          }
+        ]
       }
     },
     {
@@ -7571,21 +8113,11 @@
             },
             "slug": "crit-n-cast",
             "rarity": "silver",
-            "lifecycle": "active",
-            "hasWikiDescription": true
+            "lifecycle": "removed",
+            "hasWikiDescription": false
           }
         ],
-        "wiki": [
-          {
-            "sourceKey": "Crit 'n Cast",
-            "name": "Crit 'n Cast",
-            "match": {
-              "method": "normalized",
-              "token": "critncast"
-            },
-            "hasWikiDescription": true
-          }
-        ],
+        "wiki": [],
         "arammayhem_win_rate": []
       }
     },
@@ -7608,21 +8140,11 @@
             },
             "slug": "critical-missile",
             "rarity": "gold",
-            "lifecycle": "active",
-            "hasWikiDescription": true
+            "lifecycle": "removed",
+            "hasWikiDescription": false
           }
         ],
-        "wiki": [
-          {
-            "sourceKey": "Critical Missile",
-            "name": "Critical Missile",
-            "match": {
-              "method": "normalized",
-              "token": "criticalmissile"
-            },
-            "hasWikiDescription": true
-          }
-        ],
+        "wiki": [],
         "arammayhem_win_rate": []
       }
     },
@@ -7660,7 +8182,18 @@
             "hasWikiDescription": true
           }
         ],
-        "arammayhem_win_rate": []
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "critical-rhythm",
+            "name": "Critical Rhythm",
+            "match": {
+              "method": "normalized",
+              "token": "criticalrhythm"
+            },
+            "slug": "critical-rhythm",
+            "win_rate": 48.69
+          }
+        ]
       }
     },
     {
@@ -7697,7 +8230,18 @@
             "hasWikiDescription": true
           }
         ],
-        "arammayhem_win_rate": []
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "ravenous-bind",
+            "name": "Ravenous Bind",
+            "match": {
+              "method": "normalized",
+              "token": "ravenousbind"
+            },
+            "slug": "ravenous-bind",
+            "win_rate": 48.12
+          }
+        ]
       }
     },
     {
@@ -7719,21 +8263,11 @@
             },
             "slug": "dimension-shift",
             "rarity": "prismatic",
-            "lifecycle": "active",
-            "hasWikiDescription": true
+            "lifecycle": "removed",
+            "hasWikiDescription": false
           }
         ],
-        "wiki": [
-          {
-            "sourceKey": "Dimension Shift",
-            "name": "Dimension Shift",
-            "match": {
-              "method": "normalized",
-              "token": "dimensionshift"
-            },
-            "hasWikiDescription": true
-          }
-        ],
+        "wiki": [],
         "arammayhem_win_rate": []
       }
     },
@@ -7798,7 +8332,66 @@
             "hasWikiDescription": true
           }
         ],
-        "arammayhem_win_rate": []
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "donation",
+            "name": "Donation",
+            "match": {
+              "method": "normalized",
+              "token": "donation"
+            },
+            "slug": "donation",
+            "win_rate": 50.1
+          }
+        ]
+      }
+    },
+    {
+      "augmentId": "DontChangeTheChannel",
+      "cdragon": {
+        "augmentNameId": "DontChangeTheChannel",
+        "name": "Don't Change the Channel",
+        "slug": "dont-change-the-channel",
+        "rarity": "silver"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "dont-change-the-channel",
+            "name": "Don't Change the Channel",
+            "match": {
+              "method": "normalized",
+              "token": "dontchangethechannel"
+            },
+            "slug": "dont-change-the-channel",
+            "rarity": "silver",
+            "lifecycle": "active",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "Don't Change the Channel",
+            "name": "Don't Change the Channel",
+            "match": {
+              "method": "normalized",
+              "token": "dontchangethechannel"
+            },
+            "hasWikiDescription": true
+          }
+        ],
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "dont-change-the-channel",
+            "name": "Don't Change the Channel",
+            "match": {
+              "method": "normalized",
+              "token": "dontchangethechannel"
+            },
+            "slug": "dont-change-the-channel",
+            "win_rate": 50.19
+          }
+        ]
       }
     },
     {
@@ -7889,7 +8482,103 @@
             "hasWikiDescription": true
           }
         ],
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "double-defense",
+            "name": "Bolstered",
+            "match": {
+              "method": "normalized",
+              "token": "doubledefense"
+            },
+            "slug": "double-defense",
+            "win_rate": 47.87
+          }
+        ]
+      }
+    },
+    {
+      "augmentId": "DoubleStrike",
+      "cdragon": {
+        "augmentNameId": "DoubleStrike",
+        "name": "Double Strike",
+        "slug": "double-strike",
+        "rarity": "silver"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "double-strike",
+            "name": "Double Strike",
+            "match": {
+              "method": "normalized",
+              "token": "doublestrike"
+            },
+            "slug": "double-strike",
+            "rarity": "silver",
+            "lifecycle": "active",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "Double Strike",
+            "name": "Double Strike",
+            "match": {
+              "method": "normalized",
+              "token": "doublestrike"
+            },
+            "hasWikiDescription": true
+          }
+        ],
         "arammayhem_win_rate": []
+      }
+    },
+    {
+      "augmentId": "DoubleTime",
+      "cdragon": {
+        "augmentNameId": "DoubleTime",
+        "name": "Double Time",
+        "slug": "double-time",
+        "rarity": "gold"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "double-time",
+            "name": "Double Time",
+            "match": {
+              "method": "normalized",
+              "token": "doubletime"
+            },
+            "slug": "double-time",
+            "rarity": "gold",
+            "lifecycle": "active",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "Double Time",
+            "name": "Double Time",
+            "match": {
+              "method": "normalized",
+              "token": "doubletime"
+            },
+            "hasWikiDescription": true
+          }
+        ],
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "double-time",
+            "name": "Double Time",
+            "match": {
+              "method": "normalized",
+              "token": "doubletime"
+            },
+            "slug": "double-time",
+            "win_rate": 48.54
+          }
+        ]
       }
     },
     {
@@ -8007,7 +8696,66 @@
             "hasWikiDescription": true
           }
         ],
-        "arammayhem_win_rate": []
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "empyrean-promise",
+            "name": "Empyrean Promise",
+            "match": {
+              "method": "normalized",
+              "token": "empyreanpromise"
+            },
+            "slug": "empyrean-promise",
+            "win_rate": 50.25
+          }
+        ]
+      }
+    },
+    {
+      "augmentId": "EnchantingButterflies",
+      "cdragon": {
+        "augmentNameId": "EnchantingButterflies",
+        "name": "Enchanting Butterflies",
+        "slug": "enchanting-butterflies",
+        "rarity": "gold"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "enchanting-butterflies",
+            "name": "Enchanting Butterflies",
+            "match": {
+              "method": "normalized",
+              "token": "enchantingbutterflies"
+            },
+            "slug": "enchanting-butterflies",
+            "rarity": "gold",
+            "lifecycle": "active",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "Enchanting Butterflies",
+            "name": "Enchanting Butterflies",
+            "match": {
+              "method": "normalized",
+              "token": "enchantingbutterflies"
+            },
+            "hasWikiDescription": true
+          }
+        ],
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "enchanting-butterflies",
+            "name": "Enchanting Butterflies",
+            "match": {
+              "method": "normalized",
+              "token": "enchantingbutterflies"
+            },
+            "slug": "enchanting-butterflies",
+            "win_rate": 52.62
+          }
+        ]
       }
     },
     {
@@ -8044,7 +8792,18 @@
             "hasWikiDescription": true
           }
         ],
-        "arammayhem_win_rate": []
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "endless-decimation",
+            "name": "Endless Decimation",
+            "match": {
+              "method": "normalized",
+              "token": "endlessdecimation"
+            },
+            "slug": "endless-decimation",
+            "win_rate": 48.36
+          }
+        ]
       }
     },
     {
@@ -8066,21 +8825,11 @@
             },
             "slug": "our-healing",
             "rarity": "gold",
-            "lifecycle": "active",
-            "hasWikiDescription": true
+            "lifecycle": "removed",
+            "hasWikiDescription": false
           }
         ],
-        "wiki": [
-          {
-            "sourceKey": "Our Healing",
-            "name": "Our Healing",
-            "match": {
-              "method": "normalized",
-              "token": "ourhealing"
-            },
-            "hasWikiDescription": true
-          }
-        ],
+        "wiki": [],
         "arammayhem_win_rate": []
       }
     },
@@ -8118,7 +8867,18 @@
             "hasWikiDescription": true
           }
         ],
-        "arammayhem_win_rate": []
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "escape-plan",
+            "name": "Escape Plan",
+            "match": {
+              "method": "normalized",
+              "token": "escapeplan"
+            },
+            "slug": "escape-plan",
+            "win_rate": 52.42
+          }
+        ]
       }
     },
     {
@@ -8155,7 +8915,18 @@
             "hasWikiDescription": true
           }
         ],
-        "arammayhem_win_rate": []
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "final-form",
+            "name": "Final Form",
+            "match": {
+              "method": "normalized",
+              "token": "finalform"
+            },
+            "slug": "final-form",
+            "win_rate": 51.0
+          }
+        ]
       }
     },
     {
@@ -8192,7 +8963,18 @@
             "hasWikiDescription": true
           }
         ],
-        "arammayhem_win_rate": []
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "shark-bait",
+            "name": "Shark Bait",
+            "match": {
+              "method": "normalized",
+              "token": "sharkbait"
+            },
+            "slug": "shark-bait",
+            "win_rate": 48.83
+          }
+        ]
       }
     },
     {
@@ -8229,7 +9011,162 @@
             "hasWikiDescription": true
           }
         ],
-        "arammayhem_win_rate": []
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "flash-2",
+            "name": "Flash 2",
+            "match": {
+              "method": "normalized",
+              "token": "flash2"
+            },
+            "slug": "flash-2",
+            "win_rate": 47.56
+          }
+        ]
+      }
+    },
+    {
+      "augmentId": "FlowOfSpirit",
+      "cdragon": {
+        "augmentNameId": "FlowOfSpirit",
+        "name": "Flow of Spirit",
+        "slug": "flow-of-spirit",
+        "rarity": "silver"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "flow-of-spirit",
+            "name": "Flow of Spirit",
+            "match": {
+              "method": "normalized",
+              "token": "flowofspirit"
+            },
+            "slug": "flow-of-spirit",
+            "rarity": "silver",
+            "lifecycle": "active",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "Flow of Spirit",
+            "name": "Flow of Spirit",
+            "match": {
+              "method": "normalized",
+              "token": "flowofspirit"
+            },
+            "hasWikiDescription": true
+          }
+        ],
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "flow-of-spirit",
+            "name": "Flow of Spirit",
+            "match": {
+              "method": "normalized",
+              "token": "flowofspirit"
+            },
+            "slug": "flow-of-spirit",
+            "win_rate": 51.82
+          }
+        ]
+      }
+    },
+    {
+      "augmentId": "ForgedByTheMaster",
+      "cdragon": {
+        "augmentNameId": "ForgedByTheMaster",
+        "name": "Forged By The Master",
+        "slug": "forged-by-the-master",
+        "rarity": "silver"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "forged-by-the-master",
+            "name": "Forged By The Master",
+            "match": {
+              "method": "normalized",
+              "token": "forgedbythemaster"
+            },
+            "slug": "forged-by-the-master",
+            "rarity": "silver",
+            "lifecycle": "active",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "Forged By The Master",
+            "name": "Forged By The Master",
+            "match": {
+              "method": "normalized",
+              "token": "forgedbythemaster"
+            },
+            "hasWikiDescription": true
+          }
+        ],
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "forged-by-the-master",
+            "name": "Forged By The Master",
+            "match": {
+              "method": "normalized",
+              "token": "forgedbythemaster"
+            },
+            "slug": "forged-by-the-master",
+            "win_rate": 50.39
+          }
+        ]
+      }
+    },
+    {
+      "augmentId": "Fruitify",
+      "cdragon": {
+        "augmentNameId": "Fruitify",
+        "name": "Fruitify",
+        "slug": "fruitify",
+        "rarity": "silver"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "fruitify",
+            "name": "Fruitify",
+            "match": {
+              "method": "normalized",
+              "token": "fruitify"
+            },
+            "slug": "fruitify",
+            "rarity": "silver",
+            "lifecycle": "active",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "Fruitify",
+            "name": "Fruitify",
+            "match": {
+              "method": "normalized",
+              "token": "fruitify"
+            },
+            "hasWikiDescription": true
+          }
+        ],
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "fruitify",
+            "name": "Fruitify",
+            "match": {
+              "method": "normalized",
+              "token": "fruitify"
+            },
+            "slug": "fruitify",
+            "win_rate": 50.67
+          }
+        ]
       }
     },
     {
@@ -8314,6 +9251,102 @@
       }
     },
     {
+      "augmentId": "GetJinxed",
+      "cdragon": {
+        "augmentNameId": "GetJinxed",
+        "name": "Get Jinxed",
+        "slug": "get-jinxed",
+        "rarity": "gold"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "get-jinxed",
+            "name": "Get Jinxed",
+            "match": {
+              "method": "normalized",
+              "token": "getjinxed"
+            },
+            "slug": "get-jinxed",
+            "rarity": "gold",
+            "lifecycle": "active",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "Get Jinxed",
+            "name": "Get Jinxed",
+            "match": {
+              "method": "normalized",
+              "token": "getjinxed"
+            },
+            "hasWikiDescription": true
+          }
+        ],
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "get-jinxed",
+            "name": "Get Jinxed",
+            "match": {
+              "method": "normalized",
+              "token": "getjinxed"
+            },
+            "slug": "get-jinxed",
+            "win_rate": 48.83
+          }
+        ]
+      }
+    },
+    {
+      "augmentId": "GiftoftheDrowned",
+      "cdragon": {
+        "augmentNameId": "GiftoftheDrowned",
+        "name": "Gift of the Drowned",
+        "slug": "giftofthe-drowned",
+        "rarity": "silver"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "gift-of-the-drowned",
+            "name": "Gift of the Drowned",
+            "match": {
+              "method": "normalized",
+              "token": "giftofthedrowned"
+            },
+            "slug": "gift-of-the-drowned",
+            "rarity": "silver",
+            "lifecycle": "active",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "Gift of the Drowned",
+            "name": "Gift of the Drowned",
+            "match": {
+              "method": "normalized",
+              "token": "giftofthedrowned"
+            },
+            "hasWikiDescription": true
+          }
+        ],
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "gift-of-the-drowned",
+            "name": "Gift of the Drowned",
+            "match": {
+              "method": "normalized",
+              "token": "giftofthedrowned"
+            },
+            "slug": "gift-of-the-drowned",
+            "win_rate": 46.47
+          }
+        ]
+      }
+    },
+    {
       "augmentId": "GlassCannon",
       "cdragon": {
         "augmentNameId": "GlassCannon",
@@ -8347,7 +9380,18 @@
             "hasWikiDescription": true
           }
         ],
-        "arammayhem_win_rate": []
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "glass-cannon",
+            "name": "Glass Cannon",
+            "match": {
+              "method": "normalized",
+              "token": "glasscannon"
+            },
+            "slug": "glass-cannon",
+            "win_rate": 44.28
+          }
+        ]
       }
     },
     {
@@ -8384,7 +9428,18 @@
             "hasWikiDescription": true
           }
         ],
-        "arammayhem_win_rate": []
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "holy-snowball",
+            "name": "Holy Snowball",
+            "match": {
+              "method": "normalized",
+              "token": "holysnowball"
+            },
+            "slug": "holy-snowball",
+            "win_rate": 46.86
+          }
+        ]
       }
     },
     {
@@ -8421,7 +9476,18 @@
             "hasWikiDescription": true
           }
         ],
-        "arammayhem_win_rate": []
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "goldrend",
+            "name": "Goldrend",
+            "match": {
+              "method": "normalized",
+              "token": "goldrend"
+            },
+            "slug": "goldrend",
+            "win_rate": 50.08
+          }
+        ]
       }
     },
     {
@@ -8449,6 +9515,54 @@
         ],
         "wiki": [],
         "arammayhem_win_rate": []
+      }
+    },
+    {
+      "augmentId": "GroupHug",
+      "cdragon": {
+        "augmentNameId": "GroupHug",
+        "name": "Group Hug",
+        "slug": "group-hug",
+        "rarity": "prismatic"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "group-hug",
+            "name": "Group Hug",
+            "match": {
+              "method": "normalized",
+              "token": "grouphug"
+            },
+            "slug": "group-hug",
+            "rarity": "prismatic",
+            "lifecycle": "active",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "Group Hug",
+            "name": "Group Hug",
+            "match": {
+              "method": "normalized",
+              "token": "grouphug"
+            },
+            "hasWikiDescription": true
+          }
+        ],
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "group-hug",
+            "name": "Group Hug",
+            "match": {
+              "method": "normalized",
+              "token": "grouphug"
+            },
+            "slug": "group-hug",
+            "win_rate": 50.57
+          }
+        ]
       }
     },
     {
@@ -8485,7 +9599,18 @@
             "hasWikiDescription": true
           }
         ],
-        "arammayhem_win_rate": []
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "growth-spurt",
+            "name": "Growth Spurt",
+            "match": {
+              "method": "normalized",
+              "token": "growthspurt"
+            },
+            "slug": "growth-spurt",
+            "win_rate": 49.65
+          }
+        ]
       }
     },
     {
@@ -8522,7 +9647,66 @@
             "hasWikiDescription": true
           }
         ],
-        "arammayhem_win_rate": []
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "hand-of-baron",
+            "name": "Hand of Baron",
+            "match": {
+              "method": "normalized",
+              "token": "handofbaron"
+            },
+            "slug": "hand-of-baron",
+            "win_rate": 52.99
+          }
+        ]
+      }
+    },
+    {
+      "augmentId": "HandsOffTheTalent",
+      "cdragon": {
+        "augmentNameId": "HandsOffTheTalent",
+        "name": "Hands off the Talent",
+        "slug": "hands-off-the-talent",
+        "rarity": "silver"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "hands-off-the-talent",
+            "name": "Hands off the Talent",
+            "match": {
+              "method": "normalized",
+              "token": "handsoffthetalent"
+            },
+            "slug": "hands-off-the-talent",
+            "rarity": "silver",
+            "lifecycle": "active",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "Hands off the Talent",
+            "name": "Hands off the Talent",
+            "match": {
+              "method": "normalized",
+              "token": "handsoffthetalent"
+            },
+            "hasWikiDescription": true
+          }
+        ],
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "hands-off-the-talent",
+            "name": "Hands off the Talent",
+            "match": {
+              "method": "normalized",
+              "token": "handsoffthetalent"
+            },
+            "slug": "hands-off-the-talent",
+            "win_rate": 45.68
+          }
+        ]
       }
     },
     {
@@ -8580,6 +9764,54 @@
       }
     },
     {
+      "augmentId": "HeavyIsTheCrown",
+      "cdragon": {
+        "augmentNameId": "HeavyIsTheCrown",
+        "name": "Heavy Is The Crown",
+        "slug": "heavy-is-the-crown",
+        "rarity": "gold"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "heavy-is-the-crown",
+            "name": "Heavy Is The Crown",
+            "match": {
+              "method": "normalized",
+              "token": "heavyisthecrown"
+            },
+            "slug": "heavy-is-the-crown",
+            "rarity": "gold",
+            "lifecycle": "active",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "Heavy Is The Crown",
+            "name": "Heavy Is The Crown",
+            "match": {
+              "method": "normalized",
+              "token": "heavyisthecrown"
+            },
+            "hasWikiDescription": true
+          }
+        ],
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "heavy-is-the-crown",
+            "name": "Heavy Is The Crown",
+            "match": {
+              "method": "normalized",
+              "token": "heavyisthecrown"
+            },
+            "slug": "heavy-is-the-crown",
+            "win_rate": 49.87
+          }
+        ]
+      }
+    },
+    {
       "augmentId": "HextechSoul",
       "cdragon": {
         "augmentNameId": "HextechSoul",
@@ -8613,7 +9845,18 @@
             "hasWikiDescription": true
           }
         ],
-        "arammayhem_win_rate": []
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "hextech-soul",
+            "name": "Hextech Soul",
+            "match": {
+              "method": "normalized",
+              "token": "hextechsoul"
+            },
+            "slug": "hextech-soul",
+            "win_rate": 47.85
+          }
+        ]
       }
     },
     {
@@ -8646,6 +9889,150 @@
             "match": {
               "method": "normalized",
               "token": "infiniterecursion"
+            },
+            "hasWikiDescription": true
+          }
+        ],
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "infinite-recursion",
+            "name": "Infinite Recursion",
+            "match": {
+              "method": "normalized",
+              "token": "infiniterecursion"
+            },
+            "slug": "infinite-recursion",
+            "win_rate": 51.4
+          }
+        ]
+      }
+    },
+    {
+      "augmentId": "ItsGoTime",
+      "cdragon": {
+        "augmentNameId": "ItsGoTime",
+        "name": "It's Go Time",
+        "slug": "its-go-time",
+        "rarity": "silver"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "its-go-time",
+            "name": "It's Go Time",
+            "match": {
+              "method": "normalized",
+              "token": "itsgotime"
+            },
+            "slug": "its-go-time",
+            "rarity": "silver",
+            "lifecycle": "active",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "It's Go Time",
+            "name": "It's Go Time",
+            "match": {
+              "method": "normalized",
+              "token": "itsgotime"
+            },
+            "hasWikiDescription": true
+          }
+        ],
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "its-go-time",
+            "name": "It's Go Time",
+            "match": {
+              "method": "normalized",
+              "token": "itsgotime"
+            },
+            "slug": "its-go-time",
+            "win_rate": 48.89
+          }
+        ]
+      }
+    },
+    {
+      "augmentId": "JeweledBracelet",
+      "cdragon": {
+        "augmentNameId": "JeweledBracelet",
+        "name": "Jeweled Bracelet",
+        "slug": "jeweled-bracelet",
+        "rarity": "gold"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "jeweled-bracelet",
+            "name": "Jeweled Bracelet",
+            "match": {
+              "method": "normalized",
+              "token": "jeweledbracelet"
+            },
+            "slug": "jeweled-bracelet",
+            "rarity": "gold",
+            "lifecycle": "active",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "Jeweled Bracelet",
+            "name": "Jeweled Bracelet",
+            "match": {
+              "method": "normalized",
+              "token": "jeweledbracelet"
+            },
+            "hasWikiDescription": true
+          }
+        ],
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "jeweled-bracelet",
+            "name": "Jeweled Bracelet",
+            "match": {
+              "method": "normalized",
+              "token": "jeweledbracelet"
+            },
+            "slug": "jeweled-bracelet",
+            "win_rate": 49.86
+          }
+        ]
+      }
+    },
+    {
+      "augmentId": "KeepGoing",
+      "cdragon": {
+        "augmentNameId": "KeepGoing",
+        "name": "Reload",
+        "slug": "keep-going",
+        "rarity": "gold"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "reload",
+            "name": "Reload",
+            "match": {
+              "method": "normalized",
+              "token": "reload"
+            },
+            "slug": "reload",
+            "rarity": "gold",
+            "lifecycle": "active",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "Reload",
+            "name": "Reload",
+            "match": {
+              "method": "normalized",
+              "token": "reload"
             },
             "hasWikiDescription": true
           }
@@ -8687,7 +10074,18 @@
             "hasWikiDescription": true
           }
         ],
-        "arammayhem_win_rate": []
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "kill-secured",
+            "name": "Kill Secured",
+            "match": {
+              "method": "normalized",
+              "token": "killsecured"
+            },
+            "slug": "kill-secured",
+            "win_rate": 49.33
+          }
+        ]
       }
     },
     {
@@ -8724,7 +10122,18 @@
             "hasWikiDescription": true
           }
         ],
-        "arammayhem_win_rate": []
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "king-me",
+            "name": "King Me",
+            "match": {
+              "method": "normalized",
+              "token": "kingme"
+            },
+            "slug": "king-me",
+            "win_rate": 35.1
+          }
+        ]
       }
     },
     {
@@ -8752,6 +10161,54 @@
         ],
         "wiki": [],
         "arammayhem_win_rate": []
+      }
+    },
+    {
+      "augmentId": "LichBrain",
+      "cdragon": {
+        "augmentNameId": "LichBrain",
+        "name": "Lich Brain",
+        "slug": "lich-brain",
+        "rarity": "silver"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "lich-brain",
+            "name": "Lich Brain",
+            "match": {
+              "method": "normalized",
+              "token": "lichbrain"
+            },
+            "slug": "lich-brain",
+            "rarity": "silver",
+            "lifecycle": "active",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "Lich Brain",
+            "name": "Lich Brain",
+            "match": {
+              "method": "normalized",
+              "token": "lichbrain"
+            },
+            "hasWikiDescription": true
+          }
+        ],
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "lich-brain",
+            "name": "Lich Brain",
+            "match": {
+              "method": "normalized",
+              "token": "lichbrain"
+            },
+            "slug": "lich-brain",
+            "win_rate": 50.53
+          }
+        ]
       }
     },
     {
@@ -8788,7 +10245,66 @@
             "hasWikiDescription": true
           }
         ],
-        "arammayhem_win_rate": []
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "lil-extra-help",
+            "name": "Lil' Extra Help",
+            "match": {
+              "method": "normalized",
+              "token": "lilextrahelp"
+            },
+            "slug": "lil-extra-help",
+            "win_rate": 49.11
+          }
+        ]
+      }
+    },
+    {
+      "augmentId": "LonelyWarrior",
+      "cdragon": {
+        "augmentNameId": "LonelyWarrior",
+        "name": "Lonely Warrior",
+        "slug": "lonely-warrior",
+        "rarity": "silver"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "lonely-warrior",
+            "name": "Lonely Warrior",
+            "match": {
+              "method": "normalized",
+              "token": "lonelywarrior"
+            },
+            "slug": "lonely-warrior",
+            "rarity": "silver",
+            "lifecycle": "active",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "Lonely Warrior",
+            "name": "Lonely Warrior",
+            "match": {
+              "method": "normalized",
+              "token": "lonelywarrior"
+            },
+            "hasWikiDescription": true
+          }
+        ],
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "lonely-warrior",
+            "name": "Lonely Warrior",
+            "match": {
+              "method": "normalized",
+              "token": "lonelywarrior"
+            },
+            "slug": "lonely-warrior",
+            "win_rate": 50.32
+          }
+        ]
       }
     },
     {
@@ -8825,7 +10341,18 @@
             "hasWikiDescription": true
           }
         ],
-        "arammayhem_win_rate": []
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "mercys-strike",
+            "name": "Mercy's Strike",
+            "match": {
+              "method": "normalized",
+              "token": "mercysstrike"
+            },
+            "slug": "mercys-strike",
+            "win_rate": 48.23
+          }
+        ]
       }
     },
     {
@@ -8862,7 +10389,18 @@
             "hasWikiDescription": true
           }
         ],
-        "arammayhem_win_rate": []
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "mighty-shield",
+            "name": "Mighty Shield",
+            "match": {
+              "method": "normalized",
+              "token": "mightyshield"
+            },
+            "slug": "mighty-shield",
+            "win_rate": 49.09
+          }
+        ]
       }
     },
     {
@@ -8899,7 +10437,66 @@
             "hasWikiDescription": true
           }
         ],
-        "arammayhem_win_rate": []
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "spell-split",
+            "name": "Spell Split",
+            "match": {
+              "method": "normalized",
+              "token": "spellsplit"
+            },
+            "slug": "spell-split",
+            "win_rate": 48.25
+          }
+        ]
+      }
+    },
+    {
+      "augmentId": "MoshMonster",
+      "cdragon": {
+        "augmentNameId": "MoshMonster",
+        "name": "Mosh Monster",
+        "slug": "mosh-monster",
+        "rarity": "prismatic"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "mosh-monster",
+            "name": "Mosh Monster",
+            "match": {
+              "method": "normalized",
+              "token": "moshmonster"
+            },
+            "slug": "mosh-monster",
+            "rarity": "prismatic",
+            "lifecycle": "active",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "Mosh Monster",
+            "name": "Mosh Monster",
+            "match": {
+              "method": "normalized",
+              "token": "moshmonster"
+            },
+            "hasWikiDescription": true
+          }
+        ],
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "mosh-monster",
+            "name": "Mosh Monster",
+            "match": {
+              "method": "normalized",
+              "token": "moshmonster"
+            },
+            "slug": "mosh-monster",
+            "win_rate": 49.2
+          }
+        ]
       }
     },
     {
@@ -8936,7 +10533,18 @@
             "hasWikiDescription": true
           }
         ],
-        "arammayhem_win_rate": []
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "nature-is-healing",
+            "name": "Nature is Healing",
+            "match": {
+              "method": "normalized",
+              "token": "natureishealing"
+            },
+            "slug": "nature-is-healing",
+            "win_rate": 47.63
+          }
+        ]
       }
     },
     {
@@ -8969,6 +10577,54 @@
             "match": {
               "method": "normalized",
               "token": "nightstalking"
+            },
+            "hasWikiDescription": true
+          }
+        ],
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "nightstalking",
+            "name": "Nightstalking",
+            "match": {
+              "method": "normalized",
+              "token": "nightstalking"
+            },
+            "slug": "nightstalking",
+            "win_rate": 47.5
+          }
+        ]
+      }
+    },
+    {
+      "augmentId": "NoManaNoProblem",
+      "cdragon": {
+        "augmentNameId": "NoManaNoProblem",
+        "name": "No Mana, No Problem",
+        "slug": "no-mana-no-problem",
+        "rarity": "silver"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "no-mana-no-problem",
+            "name": "No Mana, No Problem",
+            "match": {
+              "method": "normalized",
+              "token": "nomananoproblem"
+            },
+            "slug": "no-mana-no-problem",
+            "rarity": "silver",
+            "lifecycle": "active",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "No Mana, No Problem",
+            "name": "No Mana, No Problem",
+            "match": {
+              "method": "normalized",
+              "token": "nomananoproblem"
             },
             "hasWikiDescription": true
           }
@@ -9010,7 +10666,18 @@
             "hasWikiDescription": true
           }
         ],
-        "arammayhem_win_rate": []
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "ominous-pact",
+            "name": "Ominous Pact",
+            "match": {
+              "method": "normalized",
+              "token": "ominouspact"
+            },
+            "slug": "ominous-pact",
+            "win_rate": 49.01
+          }
+        ]
       }
     },
     {
@@ -9051,6 +10718,54 @@
       }
     },
     {
+      "augmentId": "Overkill",
+      "cdragon": {
+        "augmentNameId": "Overkill",
+        "name": "Pin Cushion",
+        "slug": "overkill",
+        "rarity": "prismatic"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "pin-cushion",
+            "name": "Pin Cushion",
+            "match": {
+              "method": "display_name",
+              "token": "pincushion"
+            },
+            "slug": "pin-cushion",
+            "rarity": "prismatic",
+            "lifecycle": "active",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "Pin Cushion",
+            "name": "Pin Cushion",
+            "match": {
+              "method": "display_name",
+              "token": "pincushion"
+            },
+            "hasWikiDescription": true
+          }
+        ],
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "pin-cushion",
+            "name": "Pin Cushion",
+            "match": {
+              "method": "display_name",
+              "token": "pincushion"
+            },
+            "slug": "pin-cushion",
+            "win_rate": 46.25
+          }
+        ]
+      }
+    },
+    {
       "augmentId": "Overloaded",
       "cdragon": {
         "augmentNameId": "Overloaded",
@@ -9084,7 +10799,114 @@
             "hasWikiDescription": true
           }
         ],
-        "arammayhem_win_rate": []
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "overloaded",
+            "name": "Overloaded",
+            "match": {
+              "method": "normalized",
+              "token": "overloaded"
+            },
+            "slug": "overloaded",
+            "win_rate": 47.2
+          }
+        ]
+      }
+    },
+    {
+      "augmentId": "PatOnTheBack",
+      "cdragon": {
+        "augmentNameId": "PatOnTheBack",
+        "name": "Pat On The Back",
+        "slug": "pat-on-the-back",
+        "rarity": "gold"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "pat-on-the-back",
+            "name": "Pat On The Back",
+            "match": {
+              "method": "normalized",
+              "token": "patontheback"
+            },
+            "slug": "pat-on-the-back",
+            "rarity": "gold",
+            "lifecycle": "active",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "Pat On The Back",
+            "name": "Pat On The Back",
+            "match": {
+              "method": "normalized",
+              "token": "patontheback"
+            },
+            "hasWikiDescription": true
+          }
+        ],
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "pat-on-the-back",
+            "name": "Pat On The Back",
+            "match": {
+              "method": "normalized",
+              "token": "patontheback"
+            },
+            "slug": "pat-on-the-back",
+            "win_rate": 47.87
+          }
+        ]
+      }
+    },
+    {
+      "augmentId": "PinCushion",
+      "cdragon": {
+        "augmentNameId": "PinCushion",
+        "name": "Porcupine",
+        "slug": "pin-cushion",
+        "rarity": "gold"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "porcupine",
+            "name": "Porcupine",
+            "match": {
+              "method": "normalized",
+              "token": "porcupine"
+            },
+            "slug": "porcupine",
+            "rarity": "gold",
+            "lifecycle": "active",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "Porcupine",
+            "name": "Porcupine",
+            "match": {
+              "method": "normalized",
+              "token": "porcupine"
+            },
+            "hasWikiDescription": true
+          }
+        ],
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "porcupine",
+            "name": "Porcupine",
+            "match": {
+              "method": "normalized",
+              "token": "porcupine"
+            },
+            "slug": "porcupine",
+            "win_rate": 48.8
+          }
+        ]
       }
     },
     {
@@ -9121,7 +10943,18 @@
             "hasWikiDescription": true
           }
         ],
-        "arammayhem_win_rate": []
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "pinball",
+            "name": "Pinball",
+            "match": {
+              "method": "normalized",
+              "token": "pinball"
+            },
+            "slug": "pinball",
+            "win_rate": 47.08
+          }
+        ]
       }
     },
     {
@@ -9158,44 +10991,18 @@
             "hasWikiDescription": true
           }
         ],
-        "arammayhem_win_rate": []
-      }
-    },
-    {
-      "augmentId": "PoroCharge_Active",
-      "cdragon": {
-        "augmentNameId": "PoroCharge_Active",
-        "name": "Poro Stampede",
-        "slug": "poro-charge_-active",
-        "rarity": "prismatic"
-      },
-      "sources": {
-        "internal_augments": [
+        "arammayhem_win_rate": [
           {
-            "sourceKey": "poro-stampede",
-            "name": "Poro Stampede",
+            "sourceKey": "poltergeist",
+            "name": "Poltergeist",
             "match": {
               "method": "normalized",
-              "token": "porostampede"
+              "token": "poltergeist"
             },
-            "slug": "poro-stampede",
-            "rarity": "prismatic",
-            "lifecycle": "active",
-            "hasWikiDescription": true
+            "slug": "poltergeist",
+            "win_rate": 47.29
           }
-        ],
-        "wiki": [
-          {
-            "sourceKey": "Poro Stampede",
-            "name": "Poro Stampede",
-            "match": {
-              "method": "normalized",
-              "token": "porostampede"
-            },
-            "hasWikiDescription": true
-          }
-        ],
-        "arammayhem_win_rate": []
+        ]
       }
     },
     {
@@ -9232,7 +11039,18 @@
             "hasWikiDescription": true
           }
         ],
-        "arammayhem_win_rate": []
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "pressure-cooker",
+            "name": "Pressure Cooker",
+            "match": {
+              "method": "normalized",
+              "token": "pressurecooker"
+            },
+            "slug": "pressure-cooker",
+            "win_rate": 50.05
+          }
+        ]
       }
     },
     {
@@ -9269,7 +11087,18 @@
             "hasWikiDescription": true
           }
         ],
-        "arammayhem_win_rate": []
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "prom-queen",
+            "name": "Prom Queen",
+            "match": {
+              "method": "normalized",
+              "token": "promqueen"
+            },
+            "slug": "prom-queen",
+            "win_rate": 48.4
+          }
+        ]
       }
     },
     {
@@ -9310,6 +11139,54 @@
       }
     },
     {
+      "augmentId": "Quest_UltraHydra",
+      "cdragon": {
+        "augmentNameId": "Quest_UltraHydra",
+        "name": "Ultra Hydra",
+        "slug": "quest_-ultra-hydra",
+        "rarity": "prismatic"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "ultra-hydra",
+            "name": "Ultra Hydra",
+            "match": {
+              "method": "normalized",
+              "token": "ultrahydra"
+            },
+            "slug": "ultra-hydra",
+            "rarity": "prismatic",
+            "lifecycle": "active",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "Ultra Hydra",
+            "name": "Ultra Hydra",
+            "match": {
+              "method": "normalized",
+              "token": "ultrahydra"
+            },
+            "hasWikiDescription": true
+          }
+        ],
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "ultra-hydra",
+            "name": "Ultra Hydra",
+            "match": {
+              "method": "normalized",
+              "token": "ultrahydra"
+            },
+            "slug": "ultra-hydra",
+            "win_rate": 53.04
+          }
+        ]
+      }
+    },
+    {
       "augmentId": "ReEnergize",
       "cdragon": {
         "augmentNameId": "ReEnergize",
@@ -9337,6 +11214,54 @@
       }
     },
     {
+      "augmentId": "Recoil",
+      "cdragon": {
+        "augmentNameId": "Recoil",
+        "name": "Recoil",
+        "slug": "recoil",
+        "rarity": "gold"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "recoil",
+            "name": "Recoil",
+            "match": {
+              "method": "normalized",
+              "token": "recoil"
+            },
+            "slug": "recoil",
+            "rarity": "gold",
+            "lifecycle": "active",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "Recoil",
+            "name": "Recoil",
+            "match": {
+              "method": "normalized",
+              "token": "recoil"
+            },
+            "hasWikiDescription": true
+          }
+        ],
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "recoil",
+            "name": "Recoil",
+            "match": {
+              "method": "normalized",
+              "token": "recoil"
+            },
+            "slug": "recoil",
+            "win_rate": 48.78
+          }
+        ]
+      }
+    },
+    {
       "augmentId": "RedEnvelopes",
       "cdragon": {
         "augmentNameId": "RedEnvelopes",
@@ -9361,6 +11286,91 @@
         ],
         "wiki": [],
         "arammayhem_win_rate": []
+      }
+    },
+    {
+      "augmentId": "Salvation",
+      "cdragon": {
+        "augmentNameId": "Salvation",
+        "name": "Salvation",
+        "slug": "salvation",
+        "rarity": "gold"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "salvation",
+            "name": "Salvation",
+            "match": {
+              "method": "normalized",
+              "token": "salvation"
+            },
+            "slug": "salvation",
+            "rarity": "gold",
+            "lifecycle": "active",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "Salvation",
+            "name": "Salvation",
+            "match": {
+              "method": "normalized",
+              "token": "salvation"
+            },
+            "hasWikiDescription": true
+          }
+        ],
+        "arammayhem_win_rate": []
+      }
+    },
+    {
+      "augmentId": "SapMagic",
+      "cdragon": {
+        "augmentNameId": "SapMagic",
+        "name": "Sap Magic",
+        "slug": "sap-magic",
+        "rarity": "gold"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "sap-magic",
+            "name": "Sap Magic",
+            "match": {
+              "method": "normalized",
+              "token": "sapmagic"
+            },
+            "slug": "sap-magic",
+            "rarity": "gold",
+            "lifecycle": "active",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "Sap Magic",
+            "name": "Sap Magic",
+            "match": {
+              "method": "normalized",
+              "token": "sapmagic"
+            },
+            "hasWikiDescription": true
+          }
+        ],
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "sap-magic",
+            "name": "Sap Magic",
+            "match": {
+              "method": "normalized",
+              "token": "sapmagic"
+            },
+            "slug": "sap-magic",
+            "win_rate": 51.74
+          }
+        ]
       }
     },
     {
@@ -9397,7 +11407,18 @@
             "hasWikiDescription": true
           }
         ],
-        "arammayhem_win_rate": []
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "shark-tempest",
+            "name": "Shark Tempest",
+            "match": {
+              "method": "normalized",
+              "token": "sharktempest"
+            },
+            "slug": "shark-tempest",
+            "win_rate": 48.13
+          }
+        ]
       }
     },
     {
@@ -9434,7 +11455,18 @@
             "hasWikiDescription": true
           }
         ],
-        "arammayhem_win_rate": []
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "shrink-engine",
+            "name": "Shrink Engine",
+            "match": {
+              "method": "normalized",
+              "token": "shrinkengine"
+            },
+            "slug": "shrink-engine",
+            "win_rate": 49.79
+          }
+        ]
       }
     },
     {
@@ -9456,21 +11488,11 @@
             },
             "slug": "ult-bot",
             "rarity": "prismatic",
-            "lifecycle": "active",
-            "hasWikiDescription": true
+            "lifecycle": "removed",
+            "hasWikiDescription": false
           }
         ],
-        "wiki": [
-          {
-            "sourceKey": "Ult Bot",
-            "name": "Ult Bot",
-            "match": {
-              "method": "normalized",
-              "token": "ultbot"
-            },
-            "hasWikiDescription": true
-          }
-        ],
+        "wiki": [],
         "arammayhem_win_rate": []
       }
     },
@@ -9609,7 +11631,18 @@
             "hasWikiDescription": true
           }
         ],
-        "arammayhem_win_rate": []
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "snowblast",
+            "name": "Snowblast",
+            "match": {
+              "method": "normalized",
+              "token": "snowblast"
+            },
+            "slug": "snowblast",
+            "win_rate": 45.46
+          }
+        ]
       }
     },
     {
@@ -9646,7 +11679,18 @@
             "hasWikiDescription": true
           }
         ],
-        "arammayhem_win_rate": []
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "sonata",
+            "name": "Sonata",
+            "match": {
+              "method": "normalized",
+              "token": "sonata"
+            },
+            "slug": "sonata",
+            "win_rate": 52.39
+          }
+        ]
       }
     },
     {
@@ -9683,7 +11727,114 @@
             "hasWikiDescription": true
           }
         ],
-        "arammayhem_win_rate": []
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "soul-eater",
+            "name": "Soul Eater",
+            "match": {
+              "method": "normalized",
+              "token": "souleater"
+            },
+            "slug": "soul-eater",
+            "win_rate": 49.24
+          }
+        ]
+      }
+    },
+    {
+      "augmentId": "Sound_Barrier",
+      "cdragon": {
+        "augmentNameId": "Sound_Barrier",
+        "name": "Sound Barrier",
+        "slug": "sound_-barrier",
+        "rarity": "silver"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "sound-barrier",
+            "name": "Sound Barrier",
+            "match": {
+              "method": "normalized",
+              "token": "soundbarrier"
+            },
+            "slug": "sound-barrier",
+            "rarity": "silver",
+            "lifecycle": "active",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "Sound Barrier",
+            "name": "Sound Barrier",
+            "match": {
+              "method": "normalized",
+              "token": "soundbarrier"
+            },
+            "hasWikiDescription": true
+          }
+        ],
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "sound-barrier",
+            "name": "Sound Barrier",
+            "match": {
+              "method": "normalized",
+              "token": "soundbarrier"
+            },
+            "slug": "sound-barrier",
+            "win_rate": 50.66
+          }
+        ]
+      }
+    },
+    {
+      "augmentId": "SpecializedEmpowerment",
+      "cdragon": {
+        "augmentNameId": "SpecializedEmpowerment",
+        "name": "Pursuit of Power",
+        "slug": "specialized-empowerment",
+        "rarity": "gold"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "pursuit-of-power",
+            "name": "Pursuit of Power",
+            "match": {
+              "method": "normalized",
+              "token": "pursuitofpower"
+            },
+            "slug": "pursuit-of-power",
+            "rarity": "gold",
+            "lifecycle": "active",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "Pursuit of Power",
+            "name": "Pursuit of Power",
+            "match": {
+              "method": "normalized",
+              "token": "pursuitofpower"
+            },
+            "hasWikiDescription": true
+          }
+        ],
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "pursuit-of-power",
+            "name": "Pursuit of Power",
+            "match": {
+              "method": "normalized",
+              "token": "pursuitofpower"
+            },
+            "slug": "pursuit-of-power",
+            "win_rate": 47.2
+          }
+        ]
       }
     },
     {
@@ -9720,7 +11871,66 @@
             "hasWikiDescription": true
           }
         ],
-        "arammayhem_win_rate": []
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "tripleshot",
+            "name": "Tripleshot",
+            "match": {
+              "method": "normalized",
+              "token": "tripleshot"
+            },
+            "slug": "tripleshot",
+            "win_rate": 48.56
+          }
+        ]
+      }
+    },
+    {
+      "augmentId": "SquishySlappyGrab",
+      "cdragon": {
+        "augmentNameId": "SquishySlappyGrab",
+        "name": "Squishy Slappy Grab",
+        "slug": "squishy-slappy-grab",
+        "rarity": "prismatic"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "squishy-slappy-grab",
+            "name": "Squishy Slappy Grab",
+            "match": {
+              "method": "normalized",
+              "token": "squishyslappygrab"
+            },
+            "slug": "squishy-slappy-grab",
+            "rarity": "prismatic",
+            "lifecycle": "active",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "Squishy Slappy Grab",
+            "name": "Squishy Slappy Grab",
+            "match": {
+              "method": "normalized",
+              "token": "squishyslappygrab"
+            },
+            "hasWikiDescription": true
+          }
+        ],
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "squishy-slappy-grab",
+            "name": "Squishy Slappy Grab",
+            "match": {
+              "method": "normalized",
+              "token": "squishyslappygrab"
+            },
+            "slug": "squishy-slappy-grab",
+            "win_rate": 48.29
+          }
+        ]
       }
     },
     {
@@ -9748,6 +11958,54 @@
         ],
         "wiki": [],
         "arammayhem_win_rate": []
+      }
+    },
+    {
+      "augmentId": "StillHere",
+      "cdragon": {
+        "augmentNameId": "StillHere",
+        "name": "Still Here",
+        "slug": "still-here",
+        "rarity": "gold"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "still-here",
+            "name": "Still Here",
+            "match": {
+              "method": "normalized",
+              "token": "stillhere"
+            },
+            "slug": "still-here",
+            "rarity": "gold",
+            "lifecycle": "active",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "Still Here",
+            "name": "Still Here",
+            "match": {
+              "method": "normalized",
+              "token": "stillhere"
+            },
+            "hasWikiDescription": true
+          }
+        ],
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "still-here",
+            "name": "Still Here",
+            "match": {
+              "method": "normalized",
+              "token": "stillhere"
+            },
+            "slug": "still-here",
+            "win_rate": 52.51
+          }
+        ]
       }
     },
     {
@@ -9784,7 +12042,18 @@
             "hasWikiDescription": true
           }
         ],
-        "arammayhem_win_rate": []
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "surge-field",
+            "name": "Surge Field",
+            "match": {
+              "method": "normalized",
+              "token": "surgefield"
+            },
+            "slug": "surge-field",
+            "win_rate": 46.88
+          }
+        ]
       }
     },
     {
@@ -9817,6 +12086,246 @@
             "match": {
               "method": "normalized",
               "token": "swiftandsafe"
+            },
+            "hasWikiDescription": true
+          }
+        ],
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "swift-and-safe",
+            "name": "Swift and Safe",
+            "match": {
+              "method": "normalized",
+              "token": "swiftandsafe"
+            },
+            "slug": "swift-and-safe",
+            "win_rate": 52.32
+          }
+        ]
+      }
+    },
+    {
+      "augmentId": "TakeemDownDownDown",
+      "cdragon": {
+        "augmentNameId": "TakeemDownDownDown",
+        "name": "Take'em Down Down Down",
+        "slug": "takeem-down-down-down",
+        "rarity": "gold"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "takeem-down-down-down",
+            "name": "Take'em Down Down Down",
+            "match": {
+              "method": "normalized",
+              "token": "takeemdowndowndown"
+            },
+            "slug": "takeem-down-down-down",
+            "rarity": "gold",
+            "lifecycle": "active",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "Take'em Down Down Down",
+            "name": "Take'em Down Down Down",
+            "match": {
+              "method": "normalized",
+              "token": "takeemdowndowndown"
+            },
+            "hasWikiDescription": true
+          }
+        ],
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "takeem-down-down-down",
+            "name": "Take'em Down Down Down",
+            "match": {
+              "method": "normalized",
+              "token": "takeemdowndowndown"
+            },
+            "slug": "takeem-down-down-down",
+            "win_rate": 51.48
+          }
+        ]
+      }
+    },
+    {
+      "augmentId": "Terraind",
+      "cdragon": {
+        "augmentNameId": "Terraind",
+        "name": "Terrain'd",
+        "slug": "terraind",
+        "rarity": "gold"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "terraind",
+            "name": "Terrain'd",
+            "match": {
+              "method": "normalized",
+              "token": "terraind"
+            },
+            "slug": "terraind",
+            "rarity": "gold",
+            "lifecycle": "active",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "Terrain'd",
+            "name": "Terrain'd",
+            "match": {
+              "method": "normalized",
+              "token": "terraind"
+            },
+            "hasWikiDescription": true
+          }
+        ],
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "terraind",
+            "name": "Terrain'd",
+            "match": {
+              "method": "normalized",
+              "token": "terraind"
+            },
+            "slug": "terraind",
+            "win_rate": 50.18
+          }
+        ]
+      }
+    },
+    {
+      "augmentId": "TheBoomAndTheBass",
+      "cdragon": {
+        "augmentNameId": "TheBoomAndTheBass",
+        "name": "The Boom and the Bass",
+        "slug": "the-boom-and-the-bass",
+        "rarity": "gold"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "the-boom-and-the-bass",
+            "name": "The Boom and the Bass",
+            "match": {
+              "method": "normalized",
+              "token": "theboomandthebass"
+            },
+            "slug": "the-boom-and-the-bass",
+            "rarity": "gold",
+            "lifecycle": "active",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "The Boom and the Bass",
+            "name": "The Boom and the Bass",
+            "match": {
+              "method": "normalized",
+              "token": "theboomandthebass"
+            },
+            "hasWikiDescription": true
+          }
+        ],
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "the-boom-and-the-bass",
+            "name": "The Boom and the Bass",
+            "match": {
+              "method": "normalized",
+              "token": "theboomandthebass"
+            },
+            "slug": "the-boom-and-the-bass",
+            "win_rate": 54.11
+          }
+        ]
+      }
+    },
+    {
+      "augmentId": "ThirdTimesTheHarm",
+      "cdragon": {
+        "augmentNameId": "ThirdTimesTheHarm",
+        "name": "Third Times the Harm",
+        "slug": "third-times-the-harm",
+        "rarity": "prismatic"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "third-times-the-harm",
+            "name": "Third Times the Harm",
+            "match": {
+              "method": "normalized",
+              "token": "thirdtimestheharm"
+            },
+            "slug": "third-times-the-harm",
+            "rarity": "prismatic",
+            "lifecycle": "active",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "Third Times the Harm",
+            "name": "Third Times the Harm",
+            "match": {
+              "method": "normalized",
+              "token": "thirdtimestheharm"
+            },
+            "hasWikiDescription": true
+          }
+        ],
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "third-times-the-harm",
+            "name": "Third Times the Harm",
+            "match": {
+              "method": "normalized",
+              "token": "thirdtimestheharm"
+            },
+            "slug": "third-times-the-harm",
+            "win_rate": 48.18
+          }
+        ]
+      }
+    },
+    {
+      "augmentId": "TickleMonster",
+      "cdragon": {
+        "augmentNameId": "TickleMonster",
+        "name": "Tickle Monster",
+        "slug": "tickle-monster",
+        "rarity": "gold"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "tickle-monster",
+            "name": "Tickle Monster",
+            "match": {
+              "method": "normalized",
+              "token": "ticklemonster"
+            },
+            "slug": "tickle-monster",
+            "rarity": "gold",
+            "lifecycle": "active",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "Tickle Monster",
+            "name": "Tickle Monster",
+            "match": {
+              "method": "normalized",
+              "token": "ticklemonster"
             },
             "hasWikiDescription": true
           }
@@ -9858,7 +12367,66 @@
             "hasWikiDescription": true
           }
         ],
-        "arammayhem_win_rate": []
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "stay-resolute",
+            "name": "Stay Resolute",
+            "match": {
+              "method": "normalized",
+              "token": "stayresolute"
+            },
+            "slug": "stay-resolute",
+            "win_rate": 52.05
+          }
+        ]
+      }
+    },
+    {
+      "augmentId": "Totentanz",
+      "cdragon": {
+        "augmentNameId": "Totentanz",
+        "name": "Totentanz",
+        "slug": "totentanz",
+        "rarity": "prismatic"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "totentanz",
+            "name": "Totentanz",
+            "match": {
+              "method": "normalized",
+              "token": "totentanz"
+            },
+            "slug": "totentanz",
+            "rarity": "prismatic",
+            "lifecycle": "active",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "Totentanz",
+            "name": "Totentanz",
+            "match": {
+              "method": "normalized",
+              "token": "totentanz"
+            },
+            "hasWikiDescription": true
+          }
+        ],
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "totentanz",
+            "name": "Totentanz",
+            "match": {
+              "method": "normalized",
+              "token": "totentanz"
+            },
+            "slug": "totentanz",
+            "win_rate": 49.7
+          }
+        ]
       }
     },
     {
@@ -9886,6 +12454,54 @@
         ],
         "wiki": [],
         "arammayhem_win_rate": []
+      }
+    },
+    {
+      "augmentId": "TrustyWeapon",
+      "cdragon": {
+        "augmentNameId": "TrustyWeapon",
+        "name": "Trusty Weapon",
+        "slug": "trusty-weapon",
+        "rarity": "silver"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "trusty-weapon",
+            "name": "Trusty Weapon",
+            "match": {
+              "method": "normalized",
+              "token": "trustyweapon"
+            },
+            "slug": "trusty-weapon",
+            "rarity": "silver",
+            "lifecycle": "active",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "Trusty Weapon",
+            "name": "Trusty Weapon",
+            "match": {
+              "method": "normalized",
+              "token": "trustyweapon"
+            },
+            "hasWikiDescription": true
+          }
+        ],
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "trusty-weapon",
+            "name": "Trusty Weapon",
+            "match": {
+              "method": "normalized",
+              "token": "trustyweapon"
+            },
+            "slug": "trusty-weapon",
+            "win_rate": 47.91
+          }
+        ]
       }
     },
     {
@@ -9922,7 +12538,18 @@
             "hasWikiDescription": true
           }
         ],
-        "arammayhem_win_rate": []
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "twin-fire",
+            "name": "Twin Fire",
+            "match": {
+              "method": "normalized",
+              "token": "twinfire"
+            },
+            "slug": "twin-fire",
+            "win_rate": 48.73
+          }
+        ]
       }
     },
     {
@@ -9959,7 +12586,114 @@
             "hasWikiDescription": true
           }
         ],
-        "arammayhem_win_rate": []
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "ultimate-awakening",
+            "name": "Ultimate Awakening",
+            "match": {
+              "method": "normalized",
+              "token": "ultimateawakening"
+            },
+            "slug": "ultimate-awakening",
+            "win_rate": 48.81
+          }
+        ]
+      }
+    },
+    {
+      "augmentId": "UltimateRecursion",
+      "cdragon": {
+        "augmentNameId": "UltimateRecursion",
+        "name": "Ultimate Recursion",
+        "slug": "ultimate-recursion",
+        "rarity": "silver"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "ultimate-recursion",
+            "name": "Ultimate Recursion",
+            "match": {
+              "method": "normalized",
+              "token": "ultimaterecursion"
+            },
+            "slug": "ultimate-recursion",
+            "rarity": "silver",
+            "lifecycle": "active",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "Ultimate Recursion",
+            "name": "Ultimate Recursion",
+            "match": {
+              "method": "normalized",
+              "token": "ultimaterecursion"
+            },
+            "hasWikiDescription": true
+          }
+        ],
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "ultimate-recursion",
+            "name": "Ultimate Recursion",
+            "match": {
+              "method": "normalized",
+              "token": "ultimaterecursion"
+            },
+            "slug": "ultimate-recursion",
+            "win_rate": 46.77
+          }
+        ]
+      }
+    },
+    {
+      "augmentId": "Upgrade_DeathDance",
+      "cdragon": {
+        "augmentNameId": "Upgrade_DeathDance",
+        "name": "Upgrade Death's Dance",
+        "slug": "upgrade_-death-dance",
+        "rarity": "silver"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "upgrade-deaths-dance",
+            "name": "Upgrade Death's Dance",
+            "match": {
+              "method": "normalized",
+              "token": "upgradedeathsdance"
+            },
+            "slug": "upgrade-deaths-dance",
+            "rarity": "silver",
+            "lifecycle": "active",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "Upgrade Death's Dance",
+            "name": "Upgrade Death's Dance",
+            "match": {
+              "method": "normalized",
+              "token": "upgradedeathsdance"
+            },
+            "hasWikiDescription": true
+          }
+        ],
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "upgrade-deaths-dance",
+            "name": "Upgrade Death's Dance",
+            "match": {
+              "method": "normalized",
+              "token": "upgradedeathsdance"
+            },
+            "slug": "upgrade-deaths-dance",
+            "win_rate": 50.77
+          }
+        ]
       }
     },
     {
@@ -10044,6 +12778,150 @@
       }
     },
     {
+      "augmentId": "Upgrade_Ravenous",
+      "cdragon": {
+        "augmentNameId": "Upgrade_Ravenous",
+        "name": "Upgrade Ravenous Hydra",
+        "slug": "upgrade_-ravenous",
+        "rarity": "gold"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "upgrade-ravenous-hydra",
+            "name": "Upgrade Ravenous Hydra",
+            "match": {
+              "method": "normalized",
+              "token": "upgraderavenoushydra"
+            },
+            "slug": "upgrade-ravenous-hydra",
+            "rarity": "gold",
+            "lifecycle": "active",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "Upgrade Ravenous Hydra",
+            "name": "Upgrade Ravenous Hydra",
+            "match": {
+              "method": "normalized",
+              "token": "upgraderavenoushydra"
+            },
+            "hasWikiDescription": true
+          }
+        ],
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "upgrade-ravenous-hydra",
+            "name": "Upgrade Ravenous Hydra",
+            "match": {
+              "method": "normalized",
+              "token": "upgraderavenoushydra"
+            },
+            "slug": "upgrade-ravenous-hydra",
+            "win_rate": 49.96
+          }
+        ]
+      }
+    },
+    {
+      "augmentId": "Upgrade_Stormsurge",
+      "cdragon": {
+        "augmentNameId": "Upgrade_Stormsurge",
+        "name": "Upgrade Stormsurge",
+        "slug": "upgrade_-stormsurge",
+        "rarity": "gold"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "upgrade-stormsurge",
+            "name": "Upgrade Stormsurge",
+            "match": {
+              "method": "normalized",
+              "token": "upgradestormsurge"
+            },
+            "slug": "upgrade-stormsurge",
+            "rarity": "gold",
+            "lifecycle": "active",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "Upgrade Stormsurge",
+            "name": "Upgrade Stormsurge",
+            "match": {
+              "method": "normalized",
+              "token": "upgradestormsurge"
+            },
+            "hasWikiDescription": true
+          }
+        ],
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "upgrade-stormsurge",
+            "name": "Upgrade Stormsurge",
+            "match": {
+              "method": "normalized",
+              "token": "upgradestormsurge"
+            },
+            "slug": "upgrade-stormsurge",
+            "win_rate": 49.42
+          }
+        ]
+      }
+    },
+    {
+      "augmentId": "Upgrade_SunderedSky",
+      "cdragon": {
+        "augmentNameId": "Upgrade_SunderedSky",
+        "name": "Upgrade Sundered Sky",
+        "slug": "upgrade_-sundered-sky",
+        "rarity": "gold"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "upgrade-sundered-sky",
+            "name": "Upgrade Sundered Sky",
+            "match": {
+              "method": "normalized",
+              "token": "upgradesunderedsky"
+            },
+            "slug": "upgrade-sundered-sky",
+            "rarity": "gold",
+            "lifecycle": "active",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "Upgrade Sundered Sky",
+            "name": "Upgrade Sundered Sky",
+            "match": {
+              "method": "normalized",
+              "token": "upgradesunderedsky"
+            },
+            "hasWikiDescription": true
+          }
+        ],
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "upgrade-sundered-sky",
+            "name": "Upgrade Sundered Sky",
+            "match": {
+              "method": "normalized",
+              "token": "upgradesunderedsky"
+            },
+            "slug": "upgrade-sundered-sky",
+            "win_rate": 45.91
+          }
+        ]
+      }
+    },
+    {
       "augmentId": "Upgrade_SwordOfBlossom",
       "cdragon": {
         "augmentNameId": "Upgrade_SwordOfBlossom",
@@ -10062,7 +12940,7 @@
             },
             "slug": "upgrade-sword-of-blossoming-dawn",
             "rarity": "prismatic",
-            "lifecycle": "removed",
+            "lifecycle": "active",
             "hasWikiDescription": true
           }
         ],
@@ -10077,7 +12955,18 @@
             "hasWikiDescription": true
           }
         ],
-        "arammayhem_win_rate": []
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "upgrade-sword-of-blossoming-dawn",
+            "name": "Upgrade Sword of Blossoming Dawn",
+            "match": {
+              "method": "normalized",
+              "token": "upgradeswordofblossomingdawn"
+            },
+            "slug": "upgrade-sword-of-blossoming-dawn",
+            "win_rate": 48.49
+          }
+        ]
       }
     },
     {
@@ -10205,7 +13094,18 @@
             "hasWikiDescription": true
           }
         ],
-        "arammayhem_win_rate": []
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "veil-of-warding",
+            "name": "Veil of Warding",
+            "match": {
+              "method": "normalized",
+              "token": "veilofwarding"
+            },
+            "slug": "veil-of-warding",
+            "win_rate": 49.73
+          }
+        ]
       }
     },
     {
@@ -10273,6 +13173,150 @@
       }
     },
     {
+      "augmentId": "WardingWeapon",
+      "cdragon": {
+        "augmentNameId": "WardingWeapon",
+        "name": "Adaptive Ward",
+        "slug": "warding-weapon",
+        "rarity": "silver"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "adaptive-ward",
+            "name": "Adaptive Ward",
+            "match": {
+              "method": "normalized",
+              "token": "adaptiveward"
+            },
+            "slug": "adaptive-ward",
+            "rarity": "silver",
+            "lifecycle": "active",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "Adaptive Ward",
+            "name": "Adaptive Ward",
+            "match": {
+              "method": "normalized",
+              "token": "adaptiveward"
+            },
+            "hasWikiDescription": true
+          }
+        ],
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "adaptive-ward",
+            "name": "Adaptive Ward",
+            "match": {
+              "method": "normalized",
+              "token": "adaptiveward"
+            },
+            "slug": "adaptive-ward",
+            "win_rate": 48.57
+          }
+        ]
+      }
+    },
+    {
+      "augmentId": "WarlockJuicebox",
+      "cdragon": {
+        "augmentNameId": "WarlockJuicebox",
+        "name": "Warlock Juicebox",
+        "slug": "warlock-juicebox",
+        "rarity": "gold"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "warlock-juicebox",
+            "name": "Warlock Juicebox",
+            "match": {
+              "method": "normalized",
+              "token": "warlockjuicebox"
+            },
+            "slug": "warlock-juicebox",
+            "rarity": "gold",
+            "lifecycle": "active",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "Warlock Juicebox",
+            "name": "Warlock Juicebox",
+            "match": {
+              "method": "normalized",
+              "token": "warlockjuicebox"
+            },
+            "hasWikiDescription": true
+          }
+        ],
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "warlock-juicebox",
+            "name": "Warlock Juicebox",
+            "match": {
+              "method": "normalized",
+              "token": "warlockjuicebox"
+            },
+            "slug": "warlock-juicebox",
+            "win_rate": 50.71
+          }
+        ]
+      }
+    },
+    {
+      "augmentId": "WeaponOfDestiny",
+      "cdragon": {
+        "augmentNameId": "WeaponOfDestiny",
+        "name": "Weapon of Destiny",
+        "slug": "weapon-of-destiny",
+        "rarity": "gold"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "weapon-of-destiny",
+            "name": "Weapon of Destiny",
+            "match": {
+              "method": "normalized",
+              "token": "weaponofdestiny"
+            },
+            "slug": "weapon-of-destiny",
+            "rarity": "gold",
+            "lifecycle": "active",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "Weapon of Destiny",
+            "name": "Weapon of Destiny",
+            "match": {
+              "method": "normalized",
+              "token": "weaponofdestiny"
+            },
+            "hasWikiDescription": true
+          }
+        ],
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "weapon-of-destiny",
+            "name": "Weapon of Destiny",
+            "match": {
+              "method": "normalized",
+              "token": "weaponofdestiny"
+            },
+            "slug": "weapon-of-destiny",
+            "win_rate": 53.24
+          }
+        ]
+      }
+    },
+    {
       "augmentId": "WindBeneathBlade",
       "cdragon": {
         "augmentNameId": "WindBeneathBlade",
@@ -10333,7 +13377,18 @@
             "hasWikiDescription": true
           }
         ],
-        "arammayhem_win_rate": []
+        "arammayhem_win_rate": [
+          {
+            "sourceKey": "spin-me-right-round",
+            "name": "Spin Me Right Round",
+            "match": {
+              "method": "normalized",
+              "token": "spinmerightround"
+            },
+            "slug": "spin-me-right-round",
+            "win_rate": 45.84
+          }
+        ]
       }
     }
   ]

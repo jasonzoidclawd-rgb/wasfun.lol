@@ -18,7 +18,16 @@ import re
 from collections import Counter
 from pathlib import Path
 
+from apply_removed_augment_tombstones import REMOVED_TOMBSTONES
 from data_paths import INTERNAL_DATA_DIR
+from locale_registry import NAME_FIELD_BY_KEY
+from release_manifest import (
+    RELEASE_MANIFEST_PATH,
+    RIOT_RELEASES_PATH,
+    ReleaseManifests,
+    as_manifest_list,
+    provider_games as provider_games_on_patch,
+)
 
 
 AUGMENTS_PATH = INTERNAL_DATA_DIR / "augments.json"
@@ -29,6 +38,8 @@ TENCENT_FEED_PATH = INTERNAL_DATA_DIR / "augment-tencent-feed.json"
 IDENTITY_MAP_PATH = INTERNAL_DATA_DIR / "augment-identity-map.json"
 PATCH_EVENTS_PATH = INTERNAL_DATA_DIR / "patch-events.json"
 META_PATH = INTERNAL_DATA_DIR / "meta.json"
+PATCH_METADATA_PATH = INTERNAL_DATA_DIR / "patch-metadata.json"
+STATS_FEED_PATH = INTERNAL_DATA_DIR / "augment-stats-feed.json"
 
 CDRAGON_CDN_BASE = (
     "https://raw.communitydragon.org/latest/plugins/"
@@ -53,12 +64,7 @@ AVAILABILITY_STATUS_ORDER = [
     "conflict",
 ]
 
-LOCALE_FIELDS = {
-    "zh_cn": "name_zh_CN",
-    "zh_tw": "name_zh_TW",
-    "ja": "name_ja",
-    "ko": "name_ko",
-}
+LOCALE_FIELDS = dict(NAME_FIELD_BY_KEY)
 
 
 def read_json(path: Path) -> dict:
@@ -159,8 +165,26 @@ def resolve_availability(
     tencent_status: str | None = None,
     telemetry_status: str | None = None,
     existing_lifecycle: str | None = None,
+    release_removed: bool = False,
+    release_signal: dict | None = None,
+    diff_needs_second_source: bool = False,
+    release_added: bool = False,
+    provider_games: int | None = None,
 ) -> dict:
-    """Resolve availability.status according to the spec's ordering."""
+    """Resolve availability.status according to the spec's ordering.
+
+    `release_removed` / `release_added` / `release_signal` /
+    `diff_needs_second_source` come from an active release manifest
+    (release_manifest.py). `release_added` is a listed addition still inside its
+    corroboration window or corroborated by real data: registry presence plus
+    that listing is live evidence, like a kiwi key or the wiki table.
+
+    `provider_games` is the statistics provider's game count with the augment on
+    the patch being played (release_manifest.provider_games). It only releases
+    a tombstone that no current source backs: real play outranks a removal an
+    earlier run left behind (26.21: Pursuit of Power, Pat On The Back). An
+    official removal or disable still wins, and it makes no row live by itself.
+    """
 
     wiki = wiki_signal(wiki_row, definition_placeholder)
     live_sources: list[str] = []
@@ -170,8 +194,15 @@ def resolve_availability(
 
     if tombstone_removed:
         stale_removed_sources.append("tombstone")
-    if patch_removed:
+    # While a release manifest is active, a name-key removal it does not list
+    # needs a second removed/disabled source (26.21: Multishot).
+    diff_removes = patch_removed and not diff_needs_second_source
+    if diff_removes:
         removed_sources.append("cdragon_diff")
+    if release_removed:
+        removed_sources.append("release_manifest")
+    elif release_added:
+        live_sources.append("release_manifest")
     if wiki["status"] == "disabled":
         disabled_sources.append("wiki")
     elif wiki["status"] == "live":
@@ -194,9 +225,17 @@ def resolve_availability(
     # non-current source; wiki text alone does not keep an augment offerable.
     observed_live_sources = [s for s in live_sources if s == "telemetry"]
 
+    tombstone_released = (
+        provider_games is not None
+        and bool(stale_removed_sources)
+        and not (removed_sources or disabled_sources)
+    )
+    if tombstone_released:
+        live_sources.append("provider")
+
     if definition_placeholder:
         status = "candidate_registry_present"
-    elif patch_removed:
+    elif diff_removes:
         status = "removed"
     elif (disabled_sources or removed_sources) and observed_live_sources:
         status = "conflict"
@@ -204,13 +243,15 @@ def resolve_availability(
         status = "disabled"
     elif removed_sources:
         status = "removed"
-    elif stale_removed_sources:
+    elif stale_removed_sources and not tombstone_released:
         status = "removed"
-    elif cdragon_present and (kiwi_present or wiki["status"] == "live" or tencent_status == "live"):
+    elif cdragon_present and (
+        kiwi_present or wiki["status"] == "live" or tencent_status == "live" or "release_manifest" in live_sources
+    ):
         # CDragon-primary: first-party registry presence plus a Mayhem kiwi
-        # stringtable entry is sufficient live evidence. Wiki/Tencent remain
-        # additive corroboration signals and every removal/disable/tombstone
-        # branch above still wins.
+        # stringtable entry is sufficient live evidence. Wiki/Tencent and a
+        # reviewed manifest addition remain additive corroboration signals and
+        # every removal/disable/tombstone branch above still wins.
         status = "confirmed_live"
     elif cdragon_present:
         status = "candidate_registry_present"
@@ -233,7 +274,11 @@ def resolve_availability(
         "wiki": wiki,
         "tencent": {"status": tencent_status},
         "telemetry": {"status": telemetry_status},
-        "cdragon_diff": {"removed": patch_removed},
+        "cdragon_diff": (
+            {"removed": patch_removed, "heldForSecondSource": True}
+            if patch_removed and not diff_removes
+            else {"removed": patch_removed}
+        ),
         "tombstone": {"removed": tombstone_removed},
         "existing_catalog": {"slug": slug, "lifecycle": existing_lifecycle},
         "resolution": {
@@ -242,6 +287,10 @@ def resolve_availability(
             "removedSources": removed_sources + stale_removed_sources,
         },
     }
+    if release_signal is not None:
+        signals["release_manifest"] = release_signal
+    if tombstone_released:
+        signals["provider"] = {"games": provider_games, "releasedTombstone": True}
     return {"status": status, "signals": signals}
 
 
@@ -290,13 +339,25 @@ def build_identity_indexes(identity_map: dict) -> tuple[dict[str, str], dict[str
 
 
 def removed_snapshot_event_slugs(patch_events: dict) -> set[str]:
-    slugs: set[str] = set()
+    """Keys of CDragon removal events: the event slug AND the registry id.
+
+    A diff event's slug is derived from the registry id (`PoroCharge_Active` →
+    `poro-charge_-active`), while the catalog row keeps its display slug
+    (`poro-stampede`). Matching on the slug alone silently dropped such
+    removals (26.21 dry run, 2026-10-12), so the registry id is a key too and
+    callers test both the row's slug and its augmentId.
+    """
+    keys: set[str] = set()
     for event in patch_events.get("events", []):
         if event.get("entity_type") == "augment" and event.get("change_kind") == "removed":
-            slug = event.get("slug")
-            if slug:
-                slugs.add(slug)
-    return slugs
+            for key in (event.get("slug"), event.get("canonical_id")):
+                if key:
+                    keys.add(key)
+    return keys
+
+
+def is_patch_removed(slug: str | None, augment_id: str | None, removed_keys: set[str]) -> bool:
+    return bool((slug and slug in removed_keys) or (augment_id and augment_id in removed_keys))
 
 
 def preserved_flags(existing_row: dict | None, lifecycle: str) -> dict:
@@ -314,10 +375,42 @@ def preserved_flags(existing_row: dict | None, lifecycle: str) -> dict:
     return existing_flags
 
 
-def existing_removed_is_tombstone(existing_row: dict | None, slug: str, removed_slugs: set[str], wiki_row: dict | None) -> bool:
-    """Treat old removed lifecycle as tombstone evidence unless wiki now says disabled."""
+def tombstone_came_from_a_held_diff(existing_signals: dict | None) -> bool:
+    """A tombstone an earlier run wrote while the CDragon diff was held.
 
-    if slug in removed_slugs:
+    Before 2026-10-21 a held name-key removal still counted as a tombstone for
+    an existing row, so main published Multishot as removed by the tombstone
+    alone. Such a tombstone is the held diff itself, not a second source.
+    """
+
+    if not isinstance(existing_signals, dict):
+        return False
+    diff = existing_signals.get("cdragon_diff")
+    resolution = existing_signals.get("resolution")
+    return (
+        isinstance(diff, dict)
+        and diff.get("heldForSecondSource") is True
+        and isinstance(resolution, dict)
+        and resolution.get("removedSources") == ["tombstone"]
+    )
+
+
+def existing_removed_is_tombstone(
+    existing_row: dict | None,
+    slug: str,
+    removed_slugs: set[str],
+    wiki_row: dict | None,
+    *,
+    diff_needs_second_source: bool = False,
+) -> bool:
+    """Treat old removed lifecycle as tombstone evidence unless wiki now says disabled.
+
+    A current-patch name-key removal is tombstone evidence only when the diff
+    may remove on its own; while a release manifest holds it for a second
+    source, the row's own history decides.
+    """
+
+    if is_patch_removed(slug, (existing_row or {}).get("augmentId"), removed_slugs) and not diff_needs_second_source:
         return True
     if not existing_row:
         return False
@@ -326,6 +419,8 @@ def existing_removed_is_tombstone(existing_row: dict | None, slug: str, removed_
     existing_tombstone = existing_signals.get("tombstone") if isinstance(existing_signals, dict) else None
     if isinstance(existing_tombstone, dict) and isinstance(existing_tombstone.get("removed"), bool):
         if not existing_tombstone["removed"]:
+            return False
+        if tombstone_came_from_a_held_diff(existing_signals):
             return False
         return existing_availability.get("status") in {"removed", "disabled"}
     if existing_row.get("flags", {}).get("lifecycle") != "removed":
@@ -482,8 +577,18 @@ def assemble_catalog(
     removed_slugs: set[str] | None = None,
     tencent_feed: dict | None = None,
     patch: str | None = None,
+    release_manifest: dict | list | None = None,
+    structural_patch: str | None = None,
+    stats_feed: dict | None = None,
 ) -> dict:
     removed_slugs = removed_slugs or set()
+    release = ReleaseManifests(
+        release_manifest,
+        structural_patch=structural_patch,
+        tencent_feed=tencent_feed,
+        stats_feed=stats_feed,
+        as_of=base_catalog.get("generated_at"),
+    )
     base_by_id = {row["augmentId"]: row for row in base_catalog.get("augments", [])}
     wiki_by_id = wiki_feed.get("augments", {})
     win_rates = winrate_feed.get("win_rates", {})
@@ -514,10 +619,30 @@ def assemble_catalog(
                 (primary_slug is None and existing_augment_id == augment_id)
             )
         )
+        if base and not is_primary:
+            # A second internal row for an augment CDragon already defines is the same augment under an older
+            # name (arammayhem's "Rabble Rousing" is CDragon's "Rejuvenation", ARAM_RabbleRousing): retire it so
+            # the augment is listed, counted and scored once. If the primary row is missing from the catalog the
+            # pass over the base catalog below emits it.
+            continue
         wiki_row = wiki_by_id.get(augment_id) if augment_id else None
         has_win_rate = bool(augment_id in win_rates)
         win_rate = win_rates.get(augment_id) if augment_id else None
-        tombstone_removed = existing_removed_is_tombstone(existing_row, slug, removed_slugs, wiki_row)
+        release_kwargs = release.availability_kwargs(augment_id, slug)
+        # A tombstone-table entry is a removal on purpose, not a latch: provider
+        # games do not release it (the 26.21 sword upgrade, pinned removed).
+        release_kwargs["provider_games"] = (
+            None
+            if slug in REMOVED_TOMBSTONES
+            else provider_games_on_patch(stats_feed, augment_id, structural_patch)
+        )
+        tombstone_removed = existing_removed_is_tombstone(
+            existing_row,
+            slug,
+            removed_slugs,
+            wiki_row,
+            diff_needs_second_source=bool(release_kwargs.get("diff_needs_second_source")),
+        )
 
         if base and is_primary:
             kiwi_signal = kiwi_signal_from_base(base)
@@ -531,9 +656,10 @@ def assemble_catalog(
                 wiki_row=wiki_row,
                 definition_placeholder=bool(base.get("definitionPlaceholder")),
                 tombstone_removed=tombstone_removed,
-                patch_removed=slug in removed_slugs,
+                patch_removed=is_patch_removed(slug, augment_id, removed_slugs),
                 existing_lifecycle=existing_row.get("flags", {}).get("lifecycle"),
                 tencent_status=tencent_status_for(augment_id, slug),
+                **release_kwargs,
             )
             rows.append(build_cdragon_row(
                 base=base,
@@ -558,8 +684,9 @@ def assemble_catalog(
             wiki_row=wiki_row,
             definition_placeholder=bool(base.get("definitionPlaceholder")) if base else False,
             tombstone_removed=tombstone_removed,
-            patch_removed=slug in removed_slugs,
+            patch_removed=is_patch_removed(slug, augment_id, removed_slugs),
             existing_lifecycle=existing_row.get("flags", {}).get("lifecycle"),
+            **release_kwargs,
         )
         rows.append(build_legacy_row(
             existing_row=existing_row,
@@ -592,8 +719,9 @@ def assemble_catalog(
             wiki_row=wiki_row,
             definition_placeholder=bool(base.get("definitionPlaceholder")),
             tombstone_removed=False,
-            patch_removed=slug in removed_slugs,
+            patch_removed=is_patch_removed(slug, augment_id, removed_slugs),
             tencent_status=tencent_status_for(augment_id, slug),
+            **release.availability_kwargs(augment_id, slug),
         )
         rows.append(build_cdragon_row(
             base=base,
@@ -639,6 +767,12 @@ def main() -> None:
     identity_map = read_json(IDENTITY_MAP_PATH)
     tencent_feed = read_json(TENCENT_FEED_PATH) if TENCENT_FEED_PATH.exists() else {}
     meta = read_json(META_PATH) if META_PATH.exists() else {}
+    patch_metadata = read_json(PATCH_METADATA_PATH) if PATCH_METADATA_PATH.exists() else {}
+    release_manifest = [
+        *(as_manifest_list(read_json(RELEASE_MANIFEST_PATH)) if RELEASE_MANIFEST_PATH.exists() else []),
+        *(as_manifest_list(read_json(RIOT_RELEASES_PATH)) if RIOT_RELEASES_PATH.exists() else []),
+    ]
+    stats_feed = read_json(STATS_FEED_PATH) if STATS_FEED_PATH.exists() else None
     removed_slugs = (
         removed_snapshot_event_slugs(read_json(PATCH_EVENTS_PATH))
         if PATCH_EVENTS_PATH.exists()
@@ -654,6 +788,9 @@ def main() -> None:
         removed_slugs=removed_slugs,
         tencent_feed=tencent_feed,
         patch=meta.get("patch"),
+        release_manifest=release_manifest,
+        structural_patch=patch_metadata.get("patch"),
+        stats_feed=stats_feed,
     )
     write_json(args.output, output)
 

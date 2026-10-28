@@ -1,0 +1,1253 @@
+{
+  "$comment": "Curated aliases for this language: other names players search a champion, augment or item by. Every row needs kind (abbrev, nickname, hero-name, cross-region, english) and source: a URL where the alias is seen in use, tencent:…, riot:…, owner:YYYY-MM-DD, or draft (search only, never shown). \"show\": false keeps a sourced row search-only (a misspelling, a name several champions share, a nickname not fit for the page). Items may be keyed by id or by English name (every item id with that name). English short forms in en.json also reach the other languages. scripts/build_entity_aliases.py merges these with names derived from Riot and Tencent data into public/data/aliases/.",
+  "champions": {
+    "aatrox": [
+      {
+        "alias": "8rox",
+        "kind": "nickname",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology",
+        "show": false
+      }
+    ],
+    "alistar": [
+      {
+        "alias": "Ali",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      },
+      {
+        "alias": "Cow",
+        "kind": "nickname",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology",
+        "show": false
+      }
+    ],
+    "amumu": [
+      {
+        "alias": "Mumu",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      },
+      {
+        "alias": "Mummy",
+        "kind": "nickname",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology",
+        "show": false
+      }
+    ],
+    "anivia": [
+      {
+        "alias": "Ani",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      },
+      {
+        "alias": "Aniv",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      },
+      {
+        "alias": "Eggnivia",
+        "kind": "nickname",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology",
+        "show": false
+      }
+    ],
+    "aurelionsol": [
+      {
+        "alias": "Asol",
+        "kind": "abbrev",
+        "source": "draft"
+      }
+    ],
+    "blitzcrank": [
+      {
+        "alias": "Blitz",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "caitlyn": [
+      {
+        "alias": "Cait",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      },
+      {
+        "alias": "Cupcake",
+        "kind": "nickname",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology",
+        "show": false
+      }
+    ],
+    "cassiopeia": [
+      {
+        "alias": "Cass",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      },
+      {
+        "alias": "Cassio",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      },
+      {
+        "alias": "Snake",
+        "kind": "nickname",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology",
+        "show": false
+      }
+    ],
+    "chogath": [
+      {
+        "alias": "Cho",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "darius": [
+      {
+        "alias": "Dar",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "drmundo": [
+      {
+        "alias": "Mundo",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "evelynn": [
+      {
+        "alias": "Eve",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "ezreal": [
+      {
+        "alias": "Ez",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "fiddlesticks": [
+      {
+        "alias": "Fiddle",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      },
+      {
+        "alias": "Fid",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      },
+      {
+        "alias": "FS",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "fizz": [
+      {
+        "alias": "Fish",
+        "kind": "nickname",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology",
+        "show": false
+      }
+    ],
+    "gangplank": [
+      {
+        "alias": "GP",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "gragas": [
+      {
+        "alias": "Grag",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "hecarim": [
+      {
+        "alias": "Hec",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      },
+      {
+        "alias": "Heca",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      },
+      {
+        "alias": "Horse",
+        "kind": "nickname",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology",
+        "show": false
+      }
+    ],
+    "heimerdinger": [
+      {
+        "alias": "Heimer",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      },
+      {
+        "alias": "Heim",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      },
+      {
+        "alias": "Donger",
+        "kind": "nickname",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "irelia": [
+      {
+        "alias": "Ire",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      },
+      {
+        "alias": "Irel",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "jarvaniv": [
+      {
+        "alias": "J4",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      },
+      {
+        "alias": "Jarv",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      },
+      {
+        "alias": "Jar",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology",
+        "show": false
+      }
+    ],
+    "jayce": [
+      {
+        "alias": "Jay",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "karthus": [
+      {
+        "alias": "Karth",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      },
+      {
+        "alias": "Kar",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "kassadin": [
+      {
+        "alias": "Kass",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "katarina": [
+      {
+        "alias": "Kat",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      },
+      {
+        "alias": "Rina",
+        "kind": "nickname",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology",
+        "show": false
+      }
+    ],
+    "kayle": [
+      {
+        "alias": "Kay",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology",
+        "show": false
+      }
+    ],
+    "kayn": [
+      {
+        "alias": "Kay",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology",
+        "show": false
+      }
+    ],
+    "kennen": [
+      {
+        "alias": "Ken",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "khazix": [
+      {
+        "alias": "Kha",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      },
+      {
+        "alias": "K6",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology",
+        "show": false
+      },
+      {
+        "alias": "Bug",
+        "kind": "nickname",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology",
+        "show": false
+      }
+    ],
+    "kogmaw": [
+      {
+        "alias": "Kog",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "leblanc": [
+      {
+        "alias": "LB",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "leesin": [
+      {
+        "alias": "LS",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "leona": [
+      {
+        "alias": "Leo",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "lissandra": [
+      {
+        "alias": "Liss",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "malphite": [
+      {
+        "alias": "Malph",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      },
+      {
+        "alias": "Malp",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      },
+      {
+        "alias": "Mal",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology",
+        "show": false
+      }
+    ],
+    "malzahar": [
+      {
+        "alias": "Malz",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      },
+      {
+        "alias": "Mal",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology",
+        "show": false
+      }
+    ],
+    "maokai": [
+      {
+        "alias": "Mao",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      },
+      {
+        "alias": "Tree",
+        "kind": "nickname",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology",
+        "show": false
+      }
+    ],
+    "masteryi": [
+      {
+        "alias": "Yi",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "missfortune": [
+      {
+        "alias": "MF",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      },
+      {
+        "alias": "Sarah",
+        "kind": "nickname",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology",
+        "show": false
+      },
+      {
+        "alias": "GGMF",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology",
+        "show": false
+      }
+    ],
+    "monkeyking": [
+      {
+        "alias": "Wu",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      },
+      {
+        "alias": "Wuk",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      },
+      {
+        "alias": "Monkey",
+        "kind": "nickname",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology",
+        "show": false
+      },
+      {
+        "alias": "MonkeyKing",
+        "kind": "nickname",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology",
+        "show": false
+      }
+    ],
+    "mordekaiser": [
+      {
+        "alias": "Morde",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      },
+      {
+        "alias": "Mord",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "morgana": [
+      {
+        "alias": "Morg",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "naafiri": [
+      {
+        "alias": "Doge",
+        "kind": "nickname",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology",
+        "show": false
+      },
+      {
+        "alias": "Dog",
+        "kind": "nickname",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology",
+        "show": false
+      }
+    ],
+    "nami": [
+      {
+        "alias": "Mermaid",
+        "kind": "nickname",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology",
+        "show": false
+      },
+      {
+        "alias": "Fish",
+        "kind": "nickname",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology",
+        "show": false
+      }
+    ],
+    "nasus": [
+      {
+        "alias": "Doge",
+        "kind": "nickname",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology",
+        "show": false
+      },
+      {
+        "alias": "Dog",
+        "kind": "nickname",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology",
+        "show": false
+      }
+    ],
+    "nautilus": [
+      {
+        "alias": "Naut",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      },
+      {
+        "alias": "Nauti",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "nidalee": [
+      {
+        "alias": "Nid",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      },
+      {
+        "alias": "Nida",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      },
+      {
+        "alias": "Cat",
+        "kind": "nickname",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology",
+        "show": false
+      }
+    ],
+    "nocturne": [
+      {
+        "alias": "Noc",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      },
+      {
+        "alias": "Noct",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "nunu": [
+      {
+        "alias": "Nunu",
+        "kind": "abbrev",
+        "source": "riot:Data Dragon champion id Nunu"
+      }
+    ],
+    "orianna": [
+      {
+        "alias": "Ori",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "pantheon": [
+      {
+        "alias": "Panth",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      },
+      {
+        "alias": "Pant",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "rakan": [
+      {
+        "alias": "Raka",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology",
+        "show": false
+      }
+    ],
+    "reksai": [
+      {
+        "alias": "Bug",
+        "kind": "nickname",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology",
+        "show": false
+      }
+    ],
+    "renata": [
+      {
+        "alias": "Renata",
+        "kind": "abbrev",
+        "source": "riot:Data Dragon champion id Renata"
+      }
+    ],
+    "renekton": [
+      {
+        "alias": "Renek",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      },
+      {
+        "alias": "Rene",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      },
+      {
+        "alias": "Ren",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology",
+        "show": false
+      }
+    ],
+    "rengar": [
+      {
+        "alias": "Rengo",
+        "kind": "nickname",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      },
+      {
+        "alias": "Ren",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology",
+        "show": false
+      },
+      {
+        "alias": "Cat",
+        "kind": "nickname",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology",
+        "show": false
+      }
+    ],
+    "samira": [
+      {
+        "alias": "Sami",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "sejuani": [
+      {
+        "alias": "Sej",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      },
+      {
+        "alias": "Seju",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "seraphine": [
+      {
+        "alias": "Sera",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "shyvana": [
+      {
+        "alias": "Shyv",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "sivir": [
+      {
+        "alias": "Siv",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "skarner": [
+      {
+        "alias": "Skar",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      },
+      {
+        "alias": "Bug",
+        "kind": "nickname",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology",
+        "show": false
+      }
+    ],
+    "soraka": [
+      {
+        "alias": "Raka",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      },
+      {
+        "alias": "Sora",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "tahmkench": [
+      {
+        "alias": "Tahm",
+        "kind": "abbrev",
+        "source": "draft"
+      },
+      {
+        "alias": "TK",
+        "kind": "abbrev",
+        "source": "draft"
+      }
+    ],
+    "teemo": [
+      {
+        "alias": "Teeto",
+        "kind": "nickname",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology",
+        "show": false
+      }
+    ],
+    "tristana": [
+      {
+        "alias": "Trist",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      },
+      {
+        "alias": "Tris",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "tryndamere": [
+      {
+        "alias": "Trynd",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      },
+      {
+        "alias": "Tryn",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      },
+      {
+        "alias": "Trynda",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "twistedfate": [
+      {
+        "alias": "TF",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "twitch": [
+      {
+        "alias": "Rat",
+        "kind": "nickname",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology",
+        "show": false
+      }
+    ],
+    "udyr": [
+      {
+        "alias": "ManBearPig",
+        "kind": "nickname",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology",
+        "show": false
+      }
+    ],
+    "varus": [
+      {
+        "alias": "Var",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "veigar": [
+      {
+        "alias": "Veig",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "velkoz": [
+      {
+        "alias": "Vel",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "viktor": [
+      {
+        "alias": "Vik",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "vladimir": [
+      {
+        "alias": "Vlad",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "volibear": [
+      {
+        "alias": "Voli",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      },
+      {
+        "alias": "Bear",
+        "kind": "nickname",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology",
+        "show": false
+      }
+    ],
+    "warwick": [
+      {
+        "alias": "WW",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      },
+      {
+        "alias": "Dog",
+        "kind": "nickname",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology",
+        "show": false
+      }
+    ],
+    "xerath": [
+      {
+        "alias": "Xer",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "xinzhao": [
+      {
+        "alias": "Xin",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      },
+      {
+        "alias": "XZ",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "yasuo": [
+      {
+        "alias": "Yas",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      },
+      {
+        "alias": "YS",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      },
+      {
+        "alias": "Yasou",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology",
+        "show": false
+      }
+    ],
+    "yorick": [
+      {
+        "alias": "Yor",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "yuumi": [
+      {
+        "alias": "Cat",
+        "kind": "nickname",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology",
+        "show": false
+      }
+    ],
+    "zaahen": [
+      {
+        "alias": "Zaheen",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology",
+        "show": false
+      }
+    ],
+    "zilean": [
+      {
+        "alias": "Zil",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ]
+  },
+  "augments": {
+    "double-defense": [
+      {
+        "alias": "Double Defense",
+        "kind": "nickname",
+        "source": "riot:augmentNameId DoubleDefense (its earlier name)"
+      }
+    ],
+    "void-immolation": [
+      {
+        "alias": "Void Immolation",
+        "kind": "nickname",
+        "source": "riot:augmentNameId ARAM_Quest_VoidImmolation (its earlier name)"
+      }
+    ]
+  },
+  "items": {
+    "Archangel's Staff": [
+      {
+        "alias": "AAS",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "B. F. Sword": [
+      {
+        "alias": "BF",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      },
+      {
+        "alias": "BFS",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "Banshee's Veil": [
+      {
+        "alias": "BV",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "Berserker's Greaves": [
+      {
+        "alias": "Zerks",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      },
+      {
+        "alias": "Zerkers",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "Black Cleaver": [
+      {
+        "alias": "BC",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "Blackfire Torch": [
+      {
+        "alias": "BFT",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "Blade of The Ruined King": [
+      {
+        "alias": "BotRK",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      },
+      {
+        "alias": "BRK",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "Bloodthirster": [
+      {
+        "alias": "BT",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "Boots of Mobility": [
+      {
+        "alias": "Mobis",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      },
+      {
+        "alias": "Mobi",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "Boots of Swiftness": [
+      {
+        "alias": "Swifties",
+        "kind": "nickname",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "Control Ward": [
+      {
+        "alias": "Pink",
+        "kind": "nickname",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      },
+      {
+        "alias": "Red ward",
+        "kind": "nickname",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology",
+        "show": false
+      }
+    ],
+    "Crown of the Shattered Queen": [
+      {
+        "alias": "Crown",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "Echoes of Helia": [
+      {
+        "alias": "Helia",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "Essence Reaver": [
+      {
+        "alias": "ER",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "Executioner's Calling": [
+      {
+        "alias": "EC",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "Force of Nature": [
+      {
+        "alias": "FoN",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "Frozen Mallet": [
+      {
+        "alias": "FM",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "Guardian Angel": [
+      {
+        "alias": "GA",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "Health Potion": [
+      {
+        "alias": "Pot",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "Iceborn Gauntlet": [
+      {
+        "alias": "IBG",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      },
+      {
+        "alias": "Gauntlet",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "Infinity Edge": [
+      {
+        "alias": "IE",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "Ionian Boots of Lucidity": [
+      {
+        "alias": "CDR boots",
+        "kind": "nickname",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "Last Whisper": [
+      {
+        "alias": "LW",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "Lich Bane": [
+      {
+        "alias": "LB",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "Lord Dominik's Regards": [
+      {
+        "alias": "LDR",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "Mercurial Scimitar": [
+      {
+        "alias": "Merc Scim",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      },
+      {
+        "alias": "Scim",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "Mercury's Treads": [
+      {
+        "alias": "Mercs",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "Phantom Dancer": [
+      {
+        "alias": "PD",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "Plated Steelcaps": [
+      {
+        "alias": "Tabi",
+        "kind": "nickname",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      },
+      {
+        "alias": "Tabis",
+        "kind": "nickname",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "Quicksilver Sash": [
+      {
+        "alias": "QSS",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "Rabadon's Deathcap": [
+      {
+        "alias": "Cap",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      },
+      {
+        "alias": "Hat",
+        "kind": "nickname",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology",
+        "show": false
+      }
+    ],
+    "Rapid Firecannon": [
+      {
+        "alias": "RFC",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "Rod of Ages": [
+      {
+        "alias": "RoA",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "Rylai's Crystal Scepter": [
+      {
+        "alias": "Rylai",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "Sorcerer's Shoes": [
+      {
+        "alias": "Sorcs",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "Spirit Visage": [
+      {
+        "alias": "SV",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "Trinity Force": [
+      {
+        "alias": "TF",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      },
+      {
+        "alias": "Triforce",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "Zeke's Convergence": [
+      {
+        "alias": "Zeke",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ],
+    "Zhonya's Hourglass": [
+      {
+        "alias": "Zhonya",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      },
+      {
+        "alias": "Hourglass",
+        "kind": "abbrev",
+        "source": "https://wiki.leagueoflegends.com/en-us/Terminology"
+      }
+    ]
+  }
+}

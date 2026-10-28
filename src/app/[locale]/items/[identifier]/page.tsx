@@ -1,17 +1,32 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import Image from "next/image";
 import { notFound } from "next/navigation";
-import { Link } from "@/i18n/navigation";
+import { Link, permanentRedirect } from "@/i18n/navigation";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { routing, type Locale } from "@/i18n/routing";
+import { AlsoCalled } from "@/components/entities/AlsoCalled";
+import { aliasesForPage } from "@/lib/aliases/load-aliases";
+import { EntityFrame, frameGrade } from "@/components/entities/EntityFrame";
+import { AugmentIcon } from "@/components/augments/AugmentIcon";
+import { Delta } from "@/components/ui/broadcast";
+import { pct } from "@/components/champion-plans/build-parts";
+import { loadItemUsage } from "@/lib/items/item-usage";
+import { PICK_MIN_GAMES } from "@/lib/augments/pick-stages";
+import { augmentStatsEnabled } from "@/lib/stats/kill-switch";
+import type { LocalizedNameRecord } from "@/lib/i18n/localized-name";
+import { itemGrade } from "@/lib/items/build-rate";
+import { itemClass, itemIdentifier, mayhemCatalog, mayhemCounterpart } from "@/lib/items/catalog";
+import { CLASS_LABEL_KEY, TAG_CHIP } from "@/components/items/item-labels";
+import type { Locale } from "@/i18n/routing";
+import { PRERENDERED_LOCALES } from "@/i18n/locales";
 import type { Item } from "@/lib/types";
 import { localizedName } from "@/lib/i18n/localized-name";
 import { buildItemDetailJsonLd } from "@/lib/seo/item-detail";
 import { buildPatchSummary } from "@/lib/seo/patch-summary";
 import { readItemsFile } from "@/lib/data/read-public-file";
+import { readAugmentsFile, readChampionsFile } from "@/lib/data/read-public-file";
 import { readPatchClocks } from "@/lib/data/clocks";
-import { languageAlternates, localizedUrl } from "@/lib/site";
+import { localizedUrl } from "@/lib/site";
+import { pageMetadata, withAliases } from "@/lib/seo/page-metadata";
 
 // Raw Riot API category identifier → translation key in items namespace.
 const CATEGORY_LABEL_KEY: Record<string, string> = {
@@ -85,20 +100,13 @@ function findBaseItem(data: ItemsData, item: Item): Item | undefined {
 }
 
 /**
- * Build a name → Item lookup for linking recipe components.
- * When multiple items share a name (base id + Mayhem id), prefer the
- * Mayhem-modified version (higher id) so links go to the Mayhem page.
+ * Build a name → Item lookup for linking recipe components, over the Mayhem
+ * catalog only (lib/items/catalog), so links never land on another mode's
+ * copy of a component.
  */
-function buildNameToItemMap(items: Item[]): Map<string, Item> {
-  const map = new Map<string, Item>();
-  for (const item of items) {
-    const key = item.name.toLowerCase();
-    const prev = map.get(key);
-    if (!prev || (item.id ?? 0) > (prev.id ?? 0)) {
-      map.set(key, item);
-    }
-  }
-  return map;
+function buildNameToItemMap(data: ItemsData): Map<string, Item> {
+  const { exclusive, items } = mayhemCatalog(data);
+  return new Map([...items, ...exclusive].map((item) => [item.name.toLowerCase(), item]));
 }
 
 /**
@@ -159,13 +167,15 @@ function parseDescription(raw: string): ParsedDescription {
 
 // ─── Static params ────────────────────────────────────────────────────────────
 
-export const dynamicParams = false;
+// Languages outside PRERENDERED_LOCALES render on first visit; unknown
+// params still 404 through the page's own notFound().
+export const dynamicParams = true;
 
 export async function generateStaticParams() {
-  // No try/catch: with dynamicParams=false a data read failure must fail the
+  // No try/catch: a data read failure must fail the
   // build loudly instead of publishing a site with zero item pages.
   const data = await loadItemsData();
-  return routing.locales.flatMap((locale) => [
+  return PRERENDERED_LOCALES.flatMap((locale) => [
     ...data.mayhemExclusive.map((item) => ({
       locale,
       identifier: item.slug,
@@ -192,36 +202,17 @@ export async function generateMetadata({
 
   const name = localizedName(item, locale);
   const route = `/items/${identifier}`;
+  const tc = await getTranslations({ locale, namespace: "common" });
   const title = t("metaDetailTitle", { name });
-  const description = t("metaDetailDescription", { name });
-  const url = localizedUrl(route, locale as Locale);
-
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: url,
-      languages: languageAlternates(route),
-    },
-    openGraph: { title, description, url, locale },
-    twitter: { card: "summary_large_image", title, description },
-  };
+  const description = withAliases(t("metaDetailDescription", { name }), aliasesForPage("items", item.slug ?? String(item.id), locale).description, tc);
+  return pageMetadata({ locale, path: route, title, description });
 }
 
 // ─── Styles ───────────────────────────────────────────────────────────────────
 
-const MAYHEM_TAG_STYLES: Record<string, string> = {
-  exclusive:      "text-purple-300 bg-purple-400/15 border-purple-400/30",
-  modified:       "text-blue-300 bg-blue-400/15 border-blue-400/30",
-  "quest-reward": "text-amber-300 bg-amber-400/15 border-amber-400/30",
-};
-
-const TIER_BADGE_STYLES: Record<string, string> = {
-  starter:   "text-gray-300 bg-gray-400/10 border-gray-400/20",
-  basic:     "text-slate-300 bg-slate-400/10 border-slate-400/20",
-  epic:      "text-violet-300 bg-violet-400/10 border-violet-400/20",
-  legendary: "text-amber-300 bg-amber-400/10 border-amber-400/20",
-  boots:     "text-teal-300 bg-teal-400/10 border-teal-400/20",
+// The build-rate letter in the frame palette (globals.css .ent.g-*).
+const GRADE_TEXT: Record<string, string> = {
+  "S+": "text-[#ff4655]", S: "text-[#ff8c00]", A: "text-[#60a5fa]", B: "text-[#4ade80]", C: "text-[#9ca3af]",
 };
 
 const TIER_LABEL_KEY: Record<string, string> = {
@@ -229,7 +220,15 @@ const TIER_LABEL_KEY: Record<string, string> = {
   legendary: "tierLegendary", boots: "tierBoots",
 };
 
+// Rows shown in the "who builds it" sections.
+const USAGE_CHAMPIONS = 10;
+const USAGE_AUGMENTS = 6;
+
+type ChampionRow = LocalizedNameRecord & { slug: string; icon?: string | null; tier?: string | null };
+type AugmentRow = LocalizedNameRecord & { augmentId: string; slug: string; icon?: string | null; rarity: string };
+
 // ─── Page ─────────────────────────────────────────────────────────────────────
+
 
 export default async function ItemDetailPage({
   params,
@@ -243,9 +242,18 @@ export default async function ItemDetailPage({
   const data = await loadItemsData();
   const item = findItem(data, identifier);
   if (!item) notFound();
+  // Another mode's copy (patch notes link 77xxxx rows) lands on the Mayhem item.
+  const counterpart = mayhemCounterpart(data, item);
+  const counterpartIdent = counterpart ? itemIdentifier(counterpart) : null;
+  if (counterpartIdent) permanentRedirect({ href: `/items/${counterpartIdent}`, locale });
   const itemName = localizedName(item, locale);
+  // public/data/aliases keys items the way their pages are addressed.
+  const itemAliasKey = item.slug ?? String(item.id);
+  const tb = await getTranslations("bc");
+  const grade = itemGrade(item.name);
+  const gradeLabel = grade ? tb("buildRateGrade", { grade }) : undefined;
 
-  const nameToItem = buildNameToItemMap(data.items);
+  const nameToItem = buildNameToItemMap(data);
 
   // For Mayhem-modified items, also load the base item for comparison
   const baseItem = findBaseItem(data, item);
@@ -263,9 +271,13 @@ export default async function ItemDetailPage({
   // (e.g. Rabadon's wiki says 130 AP; Mayhem version has 65 AP).
   // Only use wikiStats for exclusive items that don't have a modified base.
   const useWikiStats  = !isModified && !!(item.wikiStats?.length);
-  const hasWikiData   = !!(useWikiStats || item.wikiPassives?.length);
   const hasCleanStats = !!(item.stats && item.stats.trim());
   const { statLines, effectBlocks } = parseDescription(item.description ?? "");
+  const stats = useWikiStats
+    ? item.wikiStats!
+    : hasCleanStats
+    ? item.stats!.split(",").map((s) => s.trim())
+    : statLines;
 
   // Deduplicate category labels (SpellBlock and MagicResist both share the same localized label)
   const categoryLabels = [
@@ -285,6 +297,7 @@ export default async function ItemDetailPage({
     "quest-reward": t("questReward"),
   };
   const tierLabel = item.tier ? t(TIER_LABEL_KEY[item.tier]) : undefined;
+  const classLabel = tierLabel ?? t(CLASS_LABEL_KEY[itemClass(item)]);
 
   // Wiki URL: spaces → underscores, apostrophes encoded
   const wikiUrl = `https://wiki.leagueoflegends.com/en-us/${encodeURIComponent(item.name.replace(/ /g, "_"))}`;
@@ -301,6 +314,7 @@ export default async function ItemDetailPage({
   );
   const itemJsonLd = buildItemDetailJsonLd(item, locale, {
     url: localizedUrl(route, locale as Locale),
+    alternateNames: aliasesForPage("items", itemAliasKey, locale).alternateNames,
     homeUrl: localizedUrl("/", locale as Locale),
     itemsUrl: localizedUrl("/items", locale as Locale),
     itemsLabel: t("title"),
@@ -312,226 +326,276 @@ export default async function ItemDetailPage({
     categoryLabels,
   });
 
+  // Who builds it and with which augments: wasfun's sums of the provider's per-champion rows.
+  const usage = loadItemUsage(item.name, data, PICK_MIN_GAMES);
+  const usageChampions = (usage?.champions ?? []).slice(0, USAGE_CHAMPIONS);
+  const usageAugments = augmentStatsEnabled() ? (usage?.augments ?? []).slice(0, USAGE_AUGMENTS) : [];
+  const championRows = usageChampions.length
+    ? new Map(
+        (await readChampionsFile<{ champions: ChampionRow[] }>()).champions.map((c) => [c.slug, c] as const),
+      )
+    : new Map<string, ChampionRow>();
+  const augmentRows = usageAugments.length
+    ? new Map((await readAugmentsFile<{ augments: AugmentRow[] }>()).augments.map((a) => [a.augmentId, a] as const))
+    : new Map<string, AugmentRow>();
+  const shownChampions = usageChampions.filter((r) => championRows.has(r.slug));
+  const shownAugments = usageAugments.filter((r) => augmentRows.has(r.augmentId));
+
+  const chipBase = "font-display inline-flex h-[22px] items-center border px-2 text-[12px] font-bold uppercase leading-none tracking-[.1em]";
+  const showNotes = !!item.wikiNotes?.length && (!isModified || effectBlocks.length > 0);
+
   return (
     <>
       <JsonLd data={itemJsonLd} />
-      <div className="py-8 max-w-3xl">
-        {/* Back link + wiki link */}
-        <div className="flex items-center justify-between mb-6">
-          <Link
-            href="/items"
-            className="inline-flex items-center gap-1.5 text-sm text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] transition-colors"
-          >
-            {t("backToItems")}
-          </Link>
-          <a
-            href={wikiUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-xs text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] transition-colors"
-          >
-            <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-            </svg>
-            LoL Wiki
-          </a>
-        </div>
-
-      {/* ─── Header ─── */}
-      <div className="flex items-start gap-6 mb-8">
-        {item.icon && (
-          <div className="relative w-20 h-20 rounded-xl overflow-hidden border-2 border-[var(--color-border-hover)] shrink-0 bg-[var(--color-bg-card)]">
-            <Image
-              src={item.icon}
-              alt={itemName}
-              fill
-              className="object-contain p-1"
-              sizes="80px"
-              unoptimized
-            />
+      <div className="pb-[72px]">
+        {/* ─── Header (Broadcast): chrome build-rate frame, name, the price box ─── */}
+        <section className="pt-6">
+          <div className="flex items-center justify-between gap-4">
+            <Link
+              href="/items"
+              className="font-display text-sm font-bold uppercase leading-none tracking-[.1em] text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)]"
+            >
+              {t("backToItems")}
+            </Link>
+            <a href={wikiUrl} target="_blank" rel="noopener noreferrer" className="bc-link text-[13px]">
+              LoL Wiki ↗
+            </a>
           </div>
-        )}
-        <div className="flex-1 min-w-0">
-          <div className="flex items-center gap-3 flex-wrap">
-            <h1 className="text-3xl font-bold">{itemName}</h1>
-            {effectiveTag && (
-              <span
-                className={`text-xs font-semibold px-2.5 py-1 rounded-md border ${MAYHEM_TAG_STYLES[effectiveTag]}`}
-              >
-                {mayhemTagLabel[effectiveTag]}
-              </span>
-            )}
-            {item.tier && (
-              <span className={`text-xs font-medium px-2 py-0.5 rounded border ${TIER_BADGE_STYLES[item.tier]}`}>
-                {tierLabel}
-              </span>
-            )}
-          </div>
-
-          <div className="flex items-center gap-3 mt-1.5 flex-wrap">
-            {item.cost > 0 && (
-              <p className="text-amber-400 font-semibold text-lg">
-                {item.cost.toLocaleString()} {t("goldUnit")}
-              </p>
-            )}
-            {isModified && baseItem && baseItem.cost !== item.cost && (
-              <p className="text-[var(--color-text-muted)] text-sm line-through">
-                {baseItem.cost.toLocaleString()} {t("goldUnit")}
-              </p>
-            )}
-          </div>
-
-          {categoryLabels.length > 0 && (
-            <div className="flex gap-1.5 mt-2.5 flex-wrap">
-              {categoryLabels.map((label) => (
-                <span
-                  key={label}
-                  className="text-[10px] px-2 py-0.5 rounded border border-[var(--color-border-default)] text-[var(--color-text-muted)]"
-                >
-                  {label}
-                </span>
-              ))}
-            </div>
-          )}
-        </div>
-      </div>
-
-      {patchSummary && (
-        <section className="glass-card p-4 mb-6" aria-labelledby="patch-summary-heading">
-          <h2 id="patch-summary-heading" className="text-sm font-semibold mb-2">
-            {patchSummary.title}
-          </h2>
-          <div className="space-y-1.5">
-            {patchSummary.lines.map((line, index) => (
-              <p key={index} className="text-sm text-[var(--color-text-secondary)] leading-relaxed">
-                {line}
-              </p>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {/* ─── Stats ─── */}
-      {(hasWikiData || hasCleanStats || statLines.length > 0) && (
-        <section data-game-text className="mb-6">
-          <SectionHeading>{t("stats")}</SectionHeading>
-          <div className="p-4 rounded-xl border border-[var(--color-border-default)] bg-[var(--color-bg-card)]/60 space-y-2">
-            {useWikiStats
-              ? item.wikiStats!.map((s, i) => <StatLine key={i} text={s} />)
-              : hasCleanStats
-              ? item.stats!.split(",").map((s, i) => <StatLine key={i} text={s.trim()} />)
-              : statLines.map((s, i) => <StatLine key={i} text={s} />)}
-
-          </div>
-        </section>
-      )}
-
-      {/* ─── Effect blocks ─────────────────────────────────────────────────────
-           Priority order:
-           1. effectBlocks parsed from Mayhem description (authoritative — Riot data)
-           2. wikiPassives from standard wiki (only if Mayhem description has passives,
-              meaning the mechanic exists in Mayhem even if numbers differ)
-           For modified items with no effectBlocks, the passive doesn't exist in
-           Mayhem — hiding wikiPassives prevents showing standard-mode-only passives.
-      ─── */}
-      {effectBlocks.length > 0 && (
-        <section data-game-text className="mb-6">
-          <SectionHeading>{t("effect")}</SectionHeading>
-          <div className="space-y-3">
-            {item.wikiPassives?.length
-              ? <>
-                  {item.wikiPassives.map((block, i) => (
-                    <div
-                      key={i}
-                      className="p-4 rounded-xl border border-[var(--color-border-default)] bg-[var(--color-bg-card)]/40"
-                    >
-                      <p className="text-sm font-bold text-[var(--color-neon-primary)] mb-1.5">
-                        {block.label}
-                      </p>
-                      <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed">
-                        {block.text}
-                      </p>
-                    </div>
-                  ))}
-                  {isModified && (
-                    <p className="text-[11px] text-[var(--color-text-muted)] pl-1">
-                      ⚠ {t("passiveStandardModeNote")}
-                    </p>
-                  )}
+          <div className="mt-[22px] flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
+            <div className="flex min-w-0 flex-wrap items-end gap-[22px]">
+              {item.icon && (
+                <>
+                  <span className="md:hidden">
+                    <EntityFrame src={item.icon} name={itemName} grade={grade} label={gradeLabel} size={76} priority />
+                  </span>
+                  <span className="hidden md:block">
+                    <EntityFrame src={item.icon} name={itemName} grade={grade} label={gradeLabel} size={104} priority />
+                  </span>
                 </>
-              : effectBlocks.map((block, i) => (
-                  <div
-                    key={i}
-                    className="p-4 rounded-xl border border-[var(--color-border-default)] bg-[var(--color-bg-card)]/40"
-                  >
+              )}
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-2">
+                  {effectiveTag && <span className={`${chipBase} ${TAG_CHIP[effectiveTag]}`}>{mayhemTagLabel[effectiveTag]}</span>}
+                  <span className={`${chipBase} border-[var(--color-border-hover)] text-[var(--color-text-secondary)]`}>{classLabel}</span>
+                </div>
+                <h1 className="mt-3 break-words font-display text-[clamp(40px,7vw,92px)] font-extrabold uppercase leading-[.9] text-[var(--color-text-primary)]">
+                  {itemName}
+                </h1>
+                {categoryLabels.some((c) => c !== classLabel) && (
+                  <div className="mt-3 text-[15px] font-medium leading-[1.3] text-[var(--color-text-secondary)]">
+                    {categoryLabels.filter((c) => c !== classLabel).join(" · ")}
+                  </div>
+                )}
+                <AlsoCalled kind="items" entityKey={itemAliasKey} locale={locale} />
+              </div>
+            </div>
+
+            <div className="bc-stats">
+              <div className="flex-[1_1_auto] px-5 pb-3.5 pt-3">
+                <div className="flex items-baseline gap-2">
+                  <span className="font-display text-[44px] font-extrabold leading-none text-[#f5c451] tabular">
+                    {item.cost > 0 ? item.cost.toLocaleString(locale) : "—"}
+                    {item.cost > 0 && <span className="text-[22px] text-[var(--color-text-muted)]">{t("goldUnit")}</span>}
+                  </span>
+                  <span className="font-display text-sm font-bold uppercase leading-none tracking-[.1em] text-[var(--color-text-muted)]">{t("cost")}</span>
+                </div>
+                {isModified && baseItem && baseItem.cost !== item.cost && (
+                  <div className="mt-3 font-display text-[13px] font-bold uppercase leading-none tracking-[.06em] text-[var(--color-text-muted)] tabular">
+                    {t("standardCost", { cost: baseItem.cost.toLocaleString(locale) })}
+                  </div>
+                )}
+              </div>
+              <div className="flex flex-[1_1_auto] flex-col justify-between px-5 pb-3.5 pt-3" title={t("buildRateNote")}>
+                <div className="flex items-baseline gap-2">
+                  <span className={`font-display text-[44px] font-extrabold leading-none ${grade ? GRADE_TEXT[grade] : "text-[var(--color-text-muted)]"}`}>
+                    {grade ?? "—"}
+                  </span>
+                  <span className="font-display text-sm font-bold uppercase leading-none tracking-[.1em] text-[var(--color-text-muted)]">{t("sortRate")}</span>
+                </div>
+                <div className="mt-3 font-display text-[13px] font-bold uppercase leading-none tracking-[.06em] text-[var(--color-text-muted)]">
+                  {grade ? t("rateWithin", { cls: classLabel }) : t("noBuildRate")}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div className="mt-8 flex flex-wrap gap-x-12 gap-y-10 border-t border-[var(--color-border-default)] pt-8">
+          <div className="flex min-w-0 flex-[1_1_520px] flex-col gap-10">
+            {/* ─── Stats ─── */}
+            {stats.length > 0 && (
+              <section data-game-text aria-labelledby="item-stats" className="flex flex-col gap-4">
+                <h2 id="item-stats" className="bc-h2">{t("stats")}</h2>
+                <div className="bc-stats">
+                  {stats.map((s, i) => <StatCell key={i} text={s} />)}
+                </div>
+              </section>
+            )}
+
+            {/* ─── Champions that build it (provider rows summed by wasfun; rates only, no game counts) ─── */}
+            {shownChampions.length > 0 && (
+              // The note names the games floor; no game counts are shown (rendered-HTML lint exception).
+              <section data-provider-counts="" aria-labelledby="item-champions" className="flex flex-col gap-3">
+                <h2 id="item-champions" className="bc-h2">{t("usageChampions")}</h2>
+                <ol className="border-t border-[var(--color-border-row)]">
+                  {shownChampions.map((r) => {
+                    const c = championRows.get(r.slug)!;
+                    const name = localizedName(c, locale);
+                    return (
+                      <li key={r.slug}>
+                        <Link
+                          href={`/champions/${r.slug}`}
+                          className="flex min-h-[52px] items-center gap-3 border-b border-[var(--color-border-row)] py-2 hover:bg-[var(--color-bg-card)]"
+                        >
+                          <EntityFrame src={c.icon} name={name} grade={frameGrade(c.tier)} size={36} decorative />
+                          <span className="bc-name min-w-0 flex-1 truncate text-[15px]">{name}</span>
+                          <span className="flex shrink-0 flex-col items-end gap-1 tabular">
+                            <span className="flex items-baseline gap-x-1.5">
+                              <span className="font-display text-[17px] font-bold leading-none text-[var(--color-text-primary)]">{pct(r.wr)}</span>
+                              <Delta value={r.vs} className="text-[12px]" title={t("usageVs")} />
+                            </span>
+                            <span className="font-display text-[12px] font-semibold leading-none text-[var(--color-text-muted)]">
+                              {tb("pr")} {r.pr.toFixed(1)}%
+                            </span>
+                          </span>
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ol>
+                <p className="text-[12.5px] leading-snug text-[var(--color-text-muted)]">{t("usageChampionsNote", { min: PICK_MIN_GAMES })}</p>
+              </section>
+            )}
+
+            {/* ─── Effect blocks ─────────────────────────────────────────────────
+                 Priority order:
+                 1. effectBlocks parsed from Mayhem description (authoritative — Riot data)
+                 2. wikiPassives from standard wiki (only if Mayhem description has passives,
+                    meaning the mechanic exists in Mayhem even if numbers differ)
+                 For modified items with no effectBlocks, the passive doesn't exist in
+                 Mayhem — hiding wikiPassives prevents showing standard-mode-only passives.
+            ─── */}
+            {effectBlocks.length > 0 && (
+              <section data-game-text aria-labelledby="item-effect" className="flex flex-col gap-5">
+                <h2 id="item-effect" className="bc-h2">{t("effect")}</h2>
+                {(item.wikiPassives?.length
+                  ? item.wikiPassives.map((b) => ({ name: b.label, text: b.text }))
+                  : effectBlocks
+                ).map((block, i) => (
+                  <div key={i} className="max-w-[68ch] border-l-2 border-[var(--color-neon-primary)] pl-4">
                     {block.name && (
-                      <p className="text-sm font-bold text-[var(--color-neon-primary)] mb-1.5">
+                      <p className="font-display text-[15px] font-bold uppercase leading-none tracking-[.08em] text-[var(--color-neon-primary)]">
                         {block.name}
                       </p>
                     )}
-                    {block.text && (
-                      <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed">
-                        {block.text}
-                      </p>
-                    )}
+                    {block.text && <p className="mt-2 text-[16px] leading-[1.6] text-[#dcd8e4]">{block.text}</p>}
                   </div>
                 ))}
-          </div>
-        </section>
-      )}
+                {item.wikiPassives?.length && isModified ? (
+                  <p className="text-[12.5px] text-[var(--color-text-muted)]">⚠ {t("passiveStandardModeNote")}</p>
+                ) : null}
+              </section>
+            )}
 
-      {/* ─── Gameplay Notes (from wiki) — only shown when the item has a passive in Mayhem ─── */}
-      {item.wikiNotes && item.wikiNotes.length > 0 && (!isModified || effectBlocks.length > 0) && (
-        <section data-game-text className="mb-6">
-          <SectionHeading>{t("gameplayNotes")}</SectionHeading>
-          <ul className="space-y-2">
-            {item.wikiNotes.map((note, i) => (
-              <li
-                key={i}
-                className="flex gap-3 p-3 rounded-xl border border-[var(--color-border-default)] bg-[var(--color-bg-card)]/40"
-              >
-                <span className="text-[var(--color-neon-primary)] shrink-0 mt-0.5">•</span>
-                <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed">{note}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+            {/* ─── Gameplay Notes (from wiki) — only shown when the item has a passive in Mayhem ─── */}
+            {showNotes && (
+              <section data-game-text aria-labelledby="item-notes" className="flex flex-col gap-4">
+                <h2 id="item-notes" className="bc-h2">{t("gameplayNotes")}</h2>
+                <ul className="max-w-[68ch] divide-y divide-[var(--color-border-row)] border-y border-[var(--color-border-row)]">
+                  {item.wikiNotes!.map((note, i) => (
+                    <li key={i} className="py-3 text-[15px] leading-[1.55] text-[var(--color-text-secondary)]">{note}</li>
+                  ))}
+                </ul>
+              </section>
+            )}
 
-      {/* ─── Recipe ─── */}
-      {item.recipe && item.recipe.length > 0 && (
-        <section className="mb-6">
-          <SectionHeading>{t("recipe")}</SectionHeading>
-          <div className="flex flex-wrap items-center gap-2">
-            {item.recipe.flatMap((component, i) => {
-              const compItem = nameToItem.get(component.toLowerCase());
-              const identifier = compItem?.id ?? compItem?.slug;
-              const badge = (
-                <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-[var(--color-border-default)] bg-[var(--color-bg-card)]/60 text-sm text-[var(--color-text-secondary)] hover:border-[var(--color-border-hover)] transition-colors">
-                  {compItem?.icon && (
-                    <div className="relative w-5 h-5 shrink-0">
-                      <Image src={compItem.icon} alt={component} fill className="object-contain" sizes="20px" unoptimized />
-                    </div>
-                  )}
-                  <span>{component}</span>
-                  {compItem && (
-                    <span className="text-amber-400/70 text-xs">{compItem.cost.toLocaleString()}g</span>
-                  )}
+            {patchSummary && (
+              <section aria-labelledby="patch-summary-heading" className="max-w-[68ch]">
+                <h2 id="patch-summary-heading" className="bc-label">
+                  {patchSummary.title}
+                </h2>
+                <div className="mt-2.5 space-y-1.5">
+                  {patchSummary.lines.map((line, index) => (
+                    <p key={index} className="text-[14.5px] leading-relaxed text-[var(--color-text-secondary)]">
+                      {line}
+                    </p>
+                  ))}
                 </div>
-              );
-              const linked = identifier
-                ? <Link key={`comp-${i}`} href={`/items/${identifier}`}>{badge}</Link>
-                : <div key={`comp-${i}`}>{badge}</div>;
-              return i === 0
-                ? [linked]
-                : [<span key={`plus-${i}`} className="text-[var(--color-text-muted)] select-none">+</span>, linked];
-            })}
+              </section>
+            )}
           </div>
-          <p className="text-[10px] text-[var(--color-text-muted)] mt-1.5 pl-1">
-            {t("recipeNote")}
-          </p>
-        </section>
-      )}
+
+          <aside className="flex min-w-0 flex-[1_1_340px] flex-col gap-10">
+            {/* ─── Recipe ─── */}
+            {item.recipe && item.recipe.length > 0 && (
+              <section aria-labelledby="item-recipe">
+                <h2 id="item-recipe" className="bc-label">{t("recipe")}</h2>
+                <div className="mt-3 border-t border-[var(--color-border-row)]">
+                  {item.recipe.map((component, i) => {
+                    const compItem = nameToItem.get(component.toLowerCase());
+                    const compIdent = compItem ? itemIdentifier(compItem) : null;
+                    const compName = compItem ? localizedName(compItem, locale) : component;
+                    const row = (
+                      <>
+                        <EntityFrame src={compItem?.icon} name={compName} grade={compItem ? itemGrade(compItem.name) : null} size={36} decorative />
+                        <span className="bc-name min-w-0 flex-1 text-[15px]">{compName}</span>
+                        {compItem && compItem.cost > 0 && (
+                          <span className="font-display text-[15px] font-bold text-[#f5c451] tabular">
+                            {compItem.cost.toLocaleString(locale)}
+                            <span className="text-[12px] text-[var(--color-text-muted)]">{t("goldUnit")}</span>
+                          </span>
+                        )}
+                      </>
+                    );
+                    const cls = "flex min-h-[52px] items-center gap-3 border-b border-[var(--color-border-row)] py-2";
+                    return compIdent ? (
+                      <Link key={i} href={`/items/${compIdent}`} className={`${cls} hover:bg-[var(--color-bg-card)]`}>{row}</Link>
+                    ) : (
+                      <div key={i} className={cls}>{row}</div>
+                    );
+                  })}
+                </div>
+                <p className="mt-2 text-[12.5px] text-[var(--color-text-muted)]">{t("recipeNote")}</p>
+              </section>
+            )}
+
+            {/* ─── Augments its buyers held (augment statistics: off with the kill switch) ─── */}
+            {shownAugments.length > 0 && (
+              <section data-provider-counts="" aria-labelledby="item-augments">
+                <h2 id="item-augments" className="bc-label">{t("usageAugments")}</h2>
+                <ol className="mt-3 border-t border-[var(--color-border-row)]">
+                  {shownAugments.map((r) => {
+                    const a = augmentRows.get(r.augmentId)!;
+                    const name = localizedName(a, locale);
+                    return (
+                      <li key={r.augmentId}>
+                        <Link
+                          href={`/augments/${a.slug}`}
+                          className="flex min-h-[52px] items-center gap-3 border-b border-[var(--color-border-row)] py-2 hover:bg-[var(--color-bg-card)]"
+                        >
+                          <span aria-hidden="true" className="shrink-0">
+                            <AugmentIcon src={a.icon} name="" rarity={a.rarity} label="" size={36} />
+                          </span>
+                          <span className="bc-name min-w-0 flex-1 truncate text-[15px]">{name}</span>
+                          <span className="flex shrink-0 items-baseline gap-x-1.5 tabular">
+                            <span className="font-display text-[17px] font-bold leading-none text-[var(--color-text-primary)]">{pct(r.wr)}</span>
+                            <Delta value={r.lift} className="text-[12px]" title={t("usageLift")} />
+                          </span>
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ol>
+                <p className="mt-2 text-[12.5px] leading-snug text-[var(--color-text-muted)]">{t("usageAugmentsNote", { min: PICK_MIN_GAMES })}</p>
+              </section>
+            )}
+
+            <section aria-labelledby="item-rate">
+              <h2 id="item-rate" className="bc-label">{t("sortRate")}</h2>
+              <p className="mt-2.5 text-[13.5px] leading-normal text-[var(--color-text-muted)]">{t("buildRateNote")}</p>
+            </section>
+          </aside>
+        </div>
       </div>
     </>
   );
@@ -539,26 +603,16 @@ export default async function ItemDetailPage({
 
 // ─── Sub-components ───────────────────────────────────────────────────────────
 
-function SectionHeading({ children }: { children: React.ReactNode }) {
-  return (
-    <h2 className="text-xs font-bold uppercase tracking-widest text-[var(--color-text-muted)] mb-3">
-      {children}
-    </h2>
-  );
-}
-
-function StatLine({ text }: { text: string }) {
+function StatCell({ text }: { text: string }) {
   // Separate the value (e.g. "45", "12%") from the stat name
   const match = text.match(/^(\d+(?:\.\d+)?%?)\s+(.+)$/);
   if (match) {
     return (
-      <div className="flex items-baseline gap-3">
-        <span className="text-base font-bold text-[var(--color-text-primary)] w-14 text-right shrink-0 tabular-nums">
-          {match[1]}
-        </span>
-        <span className="text-sm text-[var(--color-text-secondary)]">{match[2]}</span>
+      <div className="flex-[1_1_150px] px-4 py-3">
+        <div className="font-display text-[26px] font-extrabold leading-none text-[var(--color-text-primary)] tabular">{match[1]}</div>
+        <div className="mt-1.5 text-[13px] font-medium leading-tight text-[var(--color-text-secondary)]">{match[2]}</div>
       </div>
     );
   }
-  return <p className="text-sm text-[var(--color-text-secondary)] pl-1">{text}</p>;
+  return <p className="flex-[1_1_100%] px-4 py-3 text-[14px] text-[var(--color-text-secondary)]">{text}</p>;
 }

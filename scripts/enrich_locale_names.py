@@ -17,7 +17,7 @@ Usage:
     python3 scripts/enrich_locale_names.py
 
 Output (in place):
-    data/internal/champions.json   – name_zh_TW / name_zh_CN / name_ja / name_ko
+    data/internal/champions.json   – name_<suffix> for every language in src/i18n/locales.json
     data/internal/abilities.json   – localized ability names/descriptions
     data/internal/items.json       – same, for catalog items
 """
@@ -30,16 +30,17 @@ import re
 from urllib.request import Request, urlopen
 
 from data_paths import INTERNAL_DATA_DIR
+from locale_registry import SUFFIX_BY_DDRAGON
 
 DDRAGON = "https://ddragon.leagueoflegends.com"
 HEADERS = {"User-Agent": "wasfunlol/1.0 (data pipeline)"}
 
-# Our locale field suffix → Data Dragon locale code. en is the existing `name`.
-LOCALES = {"zh_TW": "name_zh_TW", "zh_CN": "name_zh_CN",
-           "ja_JP": "name_ja", "ko_KR": "name_ko"}
+# Data Dragon locale → our field suffix (name_<suffix> / description_<suffix>),
+# one per site language in src/i18n/locales.json. en is the existing `name`.
+LOCALE_SUFFIX = dict(SUFFIX_BY_DDRAGON)
 
-# Data Dragon locale → our field suffix (for abilities: name_<suffix> / description_<suffix>).
-LOCALE_SUFFIX = {"zh_TW": "zh_TW", "zh_CN": "zh_CN", "ja_JP": "ja", "ko_KR": "ko"}
+# Data Dragon locale → our localized name field.
+LOCALES = {dd_locale: f"name_{suffix}" for dd_locale, suffix in LOCALE_SUFFIX.items()}
 
 # Our ability key → index into Data Dragon's spells[] (passive is separate).
 SPELL_INDEX = {"Q": 0, "W": 1, "E": 2, "R": 3}

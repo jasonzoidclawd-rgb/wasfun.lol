@@ -11,19 +11,30 @@ import shutil
 from pathlib import Path
 
 from data_paths import INTERNAL_DATA_DIR, ROOT
-from patch_event_projection import build_patch_notes_projection, build_preview_projection
+from locale_registry import DESCRIPTION_FIELD_BY_KEY
+from release_manifest import as_manifest_list, manifest_introductions
+from augment_wiki_translations import build_public_wiki_text
+from patch_event_projection import (
+    build_patch_notes_projection,
+    build_preview_projection,
+    catalog_names,
+)
 
 PUBLIC_DATA_DIR = ROOT / "public" / "data"
 COPY_FILES = ("abilities.json", "champions.json", "meta.json")
-LOCALIZED_AUGMENT_DESCRIPTION_FIELDS = {
-    "zh_tw": "description_zh_TW",
-    "zh_cn": "description_zh_CN",
-    "ja": "description_ja",
-    "ko": "description_ko",
-}
+LOCALIZED_AUGMENT_DESCRIPTION_FIELDS = dict(DESCRIPTION_FIELD_BY_KEY)
 TAG_RE = re.compile(r"<[^>]+>")
 BR_RE = re.compile(r"<br\s*/?>", re.IGNORECASE)
 WHITESPACE_RE = re.compile(r"\s+")
+# Inline icon markers from the client stringtable (`%i:scaleCooldown%`): no text meaning.
+# Value slots (`@Haste@`) and keyword slots (`{{ Item_Keyword_OnHit }}`) stay for the
+# renderer (src/lib/augments/game-text.ts): numbers cannot be filled from Arena data values
+# and keywords need the visitor's locale.
+ICON_RE = re.compile(r"%i:[^%\s]+%")
+# In-game stat trackers ("Damage Dealt to Champions: @f1.0@") count during a match
+# and have no value on a page; rules prose without an @f…@ tracker stays.
+TRACKER_RULES_RE = re.compile(r"<rules>[^<@]*@f[\d.]*@[^<@]*</rules>", re.IGNORECASE)
+SPACE_BEFORE_PUNCT_RE = re.compile(r"\s+([.,;:!?\u3002\uff0c\u3001\uff1b\uff1a\uff01\uff1f])")
 
 
 def read_json(path: Path) -> dict:
@@ -67,10 +78,13 @@ def strip_keys(value, forbidden: set[str]):
 def sanitized_description(value: object) -> str | None:
     if not isinstance(value, str):
         return None
-    text = BR_RE.sub(" ", value)
+    text = TRACKER_RULES_RE.sub("", value)
+    text = BR_RE.sub(" ", text)
     text = TAG_RE.sub("", text)
     text = html.unescape(text)
-    text = WHITESPACE_RE.sub(" ", text).strip()
+    text = ICON_RE.sub("", text)
+    text = WHITESPACE_RE.sub(" ", text)
+    text = SPACE_BEFORE_PUNCT_RE.sub(r"\1", text).strip()
     return text or None
 
 
@@ -189,12 +203,87 @@ def build_live_entity_lookup(internal_dir: Path) -> dict[str, set[str]]:
     }
 
 
+def build_live_augment_slugs(internal_dir: Path) -> set[str]:
+    """Augments the catalog lists as live today: a patch-notes "removed" row for
+    one of these is a gap in the game files, not a removal."""
+    return {
+        str(row["slug"])
+        for row in read_json(internal_dir / "augments.json").get("augments", [])
+        if isinstance(row, dict)
+        and row.get("slug")
+        and (row.get("availability") or {}).get("status") == "confirmed_live"
+    }
+
+
+# Catalog states that mean the game has already shipped the augment.
+SHIPPED_AUGMENT_STATUSES = frozenset({"confirmed_live", "disabled", "removed"})
+
+
+def build_shipped_augment_ids(internal_dir: Path) -> set[str]:
+    """CommunityDragon ids of the augments the game is playing or has played: a
+    PBE "added" row for one of these is the live files lacking a readable name
+    (26.21's 35, live since Oct 21; Poro Stampede, whose roster row is the same
+    on live), not a new augment. A registry candidate never shipped, so it stays."""
+    return {
+        str(row["augmentId"])
+        for row in read_json(internal_dir / "augments.json").get("augments", [])
+        if isinstance(row, dict)
+        and row.get("augmentId")
+        and (row.get("availability") or {}).get("status") in SHIPPED_AUGMENT_STATUSES
+    }
+
+
+def build_augment_introductions(internal_dir: Path) -> dict[str, str]:
+    """{CommunityDragon id: patch} for the augments a release manifest adds:
+    the reviewed manifest and Riot's own lists (`augment-riot-releases.json`)."""
+    manifests = [
+        *as_manifest_list(read_optional_json(internal_dir / "augment-release-manifest.json") or None),
+        *as_manifest_list(read_optional_json(internal_dir / "augment-riot-releases.json") or None),
+    ]
+    return manifest_introductions(manifests)
+
+
+def build_catalog_names(
+    internal_dir: Path,
+    game_names: dict | None = None,
+) -> dict[str, dict[str, dict[str, str]]]:
+    """Every catalog entity's localized names, for the patch rows whose event
+    stored English only (a removed augment, an item added since its snapshot).
+
+    `game_names` is `patch-text-locales.json`'s `names.augment`: the game's own
+    names for an augment the catalog has not listed yet, by CommunityDragon id.
+    """
+    augments = catalog_names(read_json(internal_dir / "augments.json").get("augments"), "slug")
+    for canonical_id, names in ((game_names or {}).get("augment") or {}).items():
+        augments.setdefault(str(canonical_id), names)
+    return {
+        "augment": augments,
+        "champion": catalog_names(read_json(internal_dir / "champions.json").get("champions"), "slug"),
+        "item": catalog_names(read_json(internal_dir / "items.json").get("items"), "id"),
+    }
+
+
+def read_optional_json(path: Path) -> dict:
+    """A generated file that may not have been produced yet (an optional lane)."""
+    try:
+        return read_json(path)
+    except (FileNotFoundError, ValueError):
+        return {}
+
+
 def export_public_catalog(
     internal_dir: Path = INTERNAL_DATA_DIR,
     public_dir: Path = PUBLIC_DATA_DIR,
 ) -> None:
     for filename in COPY_FILES:
         copy_json(internal_dir / filename, public_dir / filename)
+    # Per-champion ARAM / Mayhem balance: game balance from the LoL Wiki, not a
+    # statistic. Its optional lane may not have produced a file yet.
+    if (internal_dir / "champion-mode-balance.json").exists():
+        copy_json(internal_dir / "champion-mode-balance.json", public_dir / "champion-mode-balance.json")
+    # Headliner bands and rules: Riot's client text, not a statistic (optional lane).
+    if (internal_dir / "headliners.json").exists():
+        copy_json(internal_dir / "headliners.json", public_dir / "headliners.json")
 
     forbidden_telemetry = {
         "win_rate",
@@ -223,10 +312,11 @@ def export_public_catalog(
         "legacyCatalogRow",
     }
     forbidden_augment_telemetry = forbidden_telemetry | {"wikiNotes"}
-    write_json(
-        public_dir / "augments.json",
-        build_public_augments(internal_dir, forbidden_augment_telemetry),
-    )
+    public_augments = build_public_augments(internal_dir, forbidden_augment_telemetry)
+    write_json(public_dir / "augments.json", public_augments)
+    # The wiki text in each site language, only while its translation still
+    # matches the current English wiki text (scripts/augment_wiki_translations.py).
+    write_json(public_dir / "augment-wiki-text.json", build_public_wiki_text(public_augments["augments"]))
     write_sanitized_json(
         internal_dir / "items.json",
         public_dir / "items.json",
@@ -236,6 +326,8 @@ def export_public_catalog(
     # these bounded presentation files, never internal CDragon snapshots or
     # event-history/provenance archives.
     known_entities = build_live_entity_lookup(internal_dir)
+    locale_text = read_optional_json(internal_dir / "patch-text-locales.json")
+    catalog = build_catalog_names(internal_dir, locale_text.get("names"))
     patch_events = read_json(internal_dir / "patch-events.json")
     patch_metadata = read_json(internal_dir / "patch-metadata.json")
     write_json(
@@ -245,12 +337,18 @@ def export_public_catalog(
             patch_metadata,
             known=known_entities,
             pbe_archive=read_json(internal_dir / "pbe-preview.json"),
+            live_augments=build_live_augment_slugs(internal_dir),
+            catalog=catalog,
+            locale_text=locale_text,
+            augment_introductions=build_augment_introductions(internal_dir),
         ),
     )
     pbe_archive = read_json(internal_dir / "pbe-preview.json")
     write_json(
         public_dir / "pbe-preview.json",
-        build_preview_projection(pbe_archive, known_entities),
+        build_preview_projection(
+            pbe_archive, known_entities, catalog, build_shipped_augment_ids(internal_dir),
+        ),
     )
 
     # Freemium combo teaser: publish a small slice of the headline S-tier

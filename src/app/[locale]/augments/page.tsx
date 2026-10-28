@@ -8,11 +8,12 @@ import { readPatchClocks } from "@/lib/data/clocks";
 import { readAugmentsFile } from "@/lib/data/read-public-file";
 import { isConfirmedLive, isDisabled } from "@/lib/augments/availability";
 import { loadAugmentStats, loadChanges } from "@/lib/augments/broadcast-stats";
+import { loadAugmentTagIndex } from "@/lib/augments/tag-meta";
 import { patchDataState } from "@/lib/score/movers";
 import { patchStartOf } from "@/lib/data/patch-start";
 import { localizedDescription, localizedName, type LocalizedDescriptionRecord, type LocalizedNameRecord } from "@/lib/i18n/localized-name";
-import type { Locale } from "@/i18n/routing";
-import { languageAlternates, localizedUrl } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo/page-metadata";
+import { shortMonthDay } from "@/lib/i18n/short-date";
 
 type CatalogAugment = LocalizedNameRecord &
   LocalizedDescriptionRecord & {
@@ -36,23 +37,12 @@ export async function generateMetadata({
   const route = "/augments";
   const title = t("metaTitle");
   const description = t("metaDescription");
-  const url = localizedUrl(route, locale as Locale);
-
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: url,
-      languages: languageAlternates(route),
-    },
-    openGraph: { title, description, url, locale },
-    twitter: { card: "summary_large_image", title, description },
-  };
+  return pageMetadata({ locale, path: route, title, description });
 }
 
 /**
  * Augments (Broadcast): every live augment with its win and pick rate across
- * all champions and 24H change, rarity tabs plus a Retired tab, sorting, and
+ * all champions and their change since the previous update, rarity tabs plus a Retired tab, sorting, and
  * an expandable row with the effect, this patch's change cards and the
  * members' synergy panel. Statistics come from the internal feed when the
  * page is built and vanish from the next build/deploy with the kill switch;
@@ -66,12 +56,15 @@ export default async function AugmentsPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("augList");
+  const tb = await getTranslations("bc");
 
   const [{ augments }, clocks] = await Promise.all([
     readAugmentsFile<{ augments: CatalogAugment[] }>(),
     readPatchClocks(),
   ]);
   const stats = loadAugmentStats();
+  // the tier list's letter joins each row as tag metadata (null: stats off)
+  const tagIndex = loadAugmentTagIndex();
   const changes = loadChanges(augments);
   const patch = clocks.structuralPatch;
 
@@ -81,6 +74,7 @@ export default async function AugmentsPage({
     .filter((a) => isConfirmedLive(a) || isDisabled(a) || a.availability?.status === "removed")
     .map((a) => {
       const s = a.augmentId ? stats?.byId.get(a.augmentId) : undefined;
+      const tag = a.augmentId ? tagIndex?.byId.get(a.augmentId) : undefined;
       const status = isConfirmedLive(a) ? "live" : isDisabled(a) ? "disabled" : "retired";
       return {
         slug: a.slug,
@@ -97,6 +91,9 @@ export default async function AugmentsPage({
         pr: status === "live" ? (s?.pr ?? null) : null,
         wrDay: status === "live" ? (s?.wrDay ?? null) : null,
         prDay: status === "live" ? (s?.prDay ?? null) : null,
+        thin: status === "live" ? (s?.thin ?? false) : false,
+        letter: status === "live" ? (tag?.letter ?? null) : null,
+        outlined: status === "live" ? (tag?.outlined ?? false) : false,
         changes: (a.augmentId && changes.get(a.augmentId)) || [],
       };
     });
@@ -105,15 +102,16 @@ export default async function AugmentsPage({
   const tHome = await getTranslations("home");
   // Same rule as Home: were these rates measured before the live patch (whose changes the badges show)?
   const predates = !!stats?.dataDate && !!patch && patchDataState(stats.dataDate, patchStartOf(patch)).predates;
-  const statsDate = stats?.dataDate
-    ? new Date(`${stats.dataDate}T12:00:00Z`).toLocaleDateString(locale, { month: "short", day: "numeric", timeZone: "UTC" })
-    : null;
+  const statsDate = stats?.dataDate ? shortMonthDay(stats.dataDate, locale) : null;
+  // the 24H-style change is against the previous update, which may be a few days back
+  const deltaTitle = stats?.previousDate ? tb("deltaSince", { date: shortMonthDay(stats.previousDate, locale) }) : null;
 
   return (
     <BroadcastAugmentList
       rows={rows}
       patch={patch}
       statsOn={!!stats}
+      deltaTitle={deltaTitle}
       header={
         <>
           <div className="bc-kicker">
@@ -123,6 +121,7 @@ export default async function AugmentsPage({
           <p className="mt-3.5 max-w-[560px] text-[15.5px] leading-normal text-[var(--color-text-secondary)]">
             {stats ? t(providerMessageKey("lead", getStatsProvider())) : t("leadNoStats")}
           </p>
+          {deltaTitle && <p className="mt-2 max-w-[560px] text-[13.5px] leading-normal text-[var(--color-text-muted)]">▲▼ {deltaTitle}</p>}
           {/* the patch-change badges below are this patch's; say when the rates were measured before it */}
           {predates && stats?.dataDate && patch && (
             <p className="mt-2 max-w-[560px] text-[13.5px] leading-normal text-[var(--color-text-muted)]">

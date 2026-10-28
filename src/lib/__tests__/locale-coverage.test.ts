@@ -1,7 +1,9 @@
 import { describe, expect, test } from "vitest";
 import championsData from "../../../public/data/champions.json";
 import augmentsData from "../../../public/data/augments.json";
-import { routing, type Locale } from "@/i18n/routing";
+import releaseManifest from "../../../data/internal/augment-release-manifest.json";
+import { routing } from "@/i18n/routing";
+import { LOCALE_META } from "@/i18n/locales";
 import { localizedDescription, localizedName } from "@/lib/i18n/localized-name";
 import { loadChampionDetailData } from "@/lib/champions/detail-data";
 
@@ -12,15 +14,23 @@ type LocalizedRecord = Record<string, unknown> & {
   wikiDescription?: string;
 };
 
-const localeSuffix: Record<Exclude<Locale, "en">, string> = {
-  "zh-TW": "zh_TW",
-  "zh-CN": "zh_CN",
-  ja: "ja",
-  ko: "ko",
-};
-
 function hasText(value: unknown): value is string {
   return typeof value === "string" && value.trim().length > 0;
+}
+
+// Release-manifest additions join from Riot's list before any source has text for
+// them (owner decision 2026-10-21: no descriptions until the wiki fills). Until one
+// gains a description in some locale it is not a translation gap, so it stays out
+// of the description denominator; names still count.
+const pendingAdditionIds = new Set(
+  (releaseManifest.additions?.rows ?? []).map((row: { augmentId: string }) => row.augmentId),
+);
+
+function awaitingSourceText(record: LocalizedRecord): boolean {
+  return (
+    pendingAdditionIds.has(String(record.augmentId)) &&
+    !Object.keys(record).some((key) => key.startsWith("description_") && hasText(record[key]))
+  );
 }
 
 function coverage(records: LocalizedRecord[], field: string): number {
@@ -34,11 +44,14 @@ describe("locale coverage", () => {
   test("public catalogs keep localized name and augment description coverage above fallback thresholds", () => {
     for (const locale of routing.locales) {
       if (locale === "en") continue;
-      const suffix = localeSuffix[locale];
+      const suffix = LOCALE_META[locale].suffix;
 
       expect(coverage(champions, `name_${suffix}`), `${locale} champion name coverage`).toBeGreaterThanOrEqual(0.9);
       expect(coverage(augments, `name_${suffix}`), `${locale} augment name coverage`).toBeGreaterThanOrEqual(0.8);
-      expect(coverage(augments, `description_${suffix}`), `${locale} augment description coverage`).toBeGreaterThanOrEqual(0.8);
+      expect(
+        coverage(augments.filter((augment) => !awaitingSourceText(augment)), `description_${suffix}`),
+        `${locale} augment description coverage`,
+      ).toBeGreaterThanOrEqual(0.8);
     }
   });
 

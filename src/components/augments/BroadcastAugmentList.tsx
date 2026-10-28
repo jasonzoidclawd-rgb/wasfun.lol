@@ -1,12 +1,18 @@
 "use client";
 
+import { useEntityAliases } from "@/lib/aliases/use-aliases";
+import { searchMatches } from "@/lib/aliases/entity-aliases";
 import { useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { AugmentIcon } from "@/components/augments/AugmentIcon";
+import { GameText } from "@/components/augments/GameText";
 import { SynergyPanel } from "@/components/augments/SynergyPanel";
-import { Delta } from "@/components/ui/broadcast";
+import { ChangeBadge, Delta, DeltaHead } from "@/components/ui/broadcast";
+import { LetterChip } from "@/components/grades/LetterChip";
 import type { AugmentChange } from "@/lib/augments/broadcast-stats";
+import { byRate } from "@/lib/augments/list-order";
+import type { TierLetter } from "@/lib/stats/tier-letter";
 
 export type AugmentListRow = {
   slug: string;
@@ -24,6 +30,11 @@ export type AugmentListRow = {
   pr: number | null;
   wrDay: number | null;
   prDay: number | null;
+  /** measured on fewer games than the "not enough data" floor: dimmed and ranked last */
+  thin: boolean;
+  /** the provider's tier across all champions, S+ to C (tag metadata); null when it gave none or the row is not live */
+  letter: TierLetter | null;
+  outlined: boolean;
   changes: AugmentChange[];
 };
 
@@ -32,8 +43,8 @@ const SORTS = ["wr", "pr", "name"] as const;
 const RARITIES = new Set(["prismatic", "gold", "silver"]);
 const KIT = new Set(["attack", "ability", "cc", "crit", "dot", "haste", "heal_shield", "movement", "on_hit", "tank", "mana"]);
 
-/** A rate and its 24H change in fixed columns. */
-export function StatCell({ value, day, big = true }: { value: number | null; day: number | null; big?: boolean }) {
+/** A rate and its change since the previous update in fixed columns. */
+export function StatCell({ value, day, big = true, title }: { value: number | null; day: number | null; big?: boolean; title?: string | null }) {
   return (
     <span className="grid grid-cols-[minmax(0,1fr)_38px] items-baseline gap-x-2 md:grid-cols-[minmax(0,1fr)_48px]">
       <span
@@ -49,7 +60,7 @@ export function StatCell({ value, day, big = true }: { value: number | null; day
         )}
       </span>
       <span>
-        <Delta value={day} />
+        <Delta value={day} title={title ?? undefined} />
       </span>
     </span>
   );
@@ -59,6 +70,7 @@ export function BroadcastAugmentList({
   rows,
   patch,
   statsOn,
+  deltaTitle,
   header,
   fresh,
   ad,
@@ -66,16 +78,21 @@ export function BroadcastAugmentList({
   rows: AugmentListRow[];
   patch: string | null;
   statsOn: boolean;
+  /** "Change since the previous update, Oct 25"; null when no change was measured */
+  deltaTitle: string | null;
+
   header: React.ReactNode;
   fresh: React.ReactNode;
   ad: React.ReactNode;
 }) {
   const t = useTranslations("augList");
   const tb = useTranslations("bc");
+  const tp = useTranslations("pick");
   const locale = useLocale();
   const [tab, setTab] = useState<(typeof TABS)[number]>("all");
   const [sort, setSort] = useState<(typeof SORTS)[number]>(statsOn ? "wr" : "name");
   const [q, setQ] = useState("");
+  const aliases = useEntityAliases(q.trim() !== "");
   const [open, setOpen] = useState<string | null>(null);
 
   const counts = useMemo(() => {
@@ -96,9 +113,9 @@ export function BroadcastAugmentList({
     const byName = (a: AugmentListRow, b: AugmentListRow) => a.name.localeCompare(b.name, locale);
     const key = sort === "pr" ? "pr" : "wr";
     return rows
-      .filter((r) => inTab(r) && (!s || `${r.name} ${r.en}`.toLowerCase().includes(s)))
-      .sort(sort === "name" || tab === "retired" ? byName : (a, b) => (b[key] ?? -1) - (a[key] ?? -1) || byName(a, b));
-  }, [rows, tab, sort, q, locale]);
+      .filter((r) => inTab(r) && (!s || searchMatches(s, [r.name, r.en], aliases.augments[r.slug])))
+      .sort(sort === "name" || tab === "retired" ? byName : (a, b) => byRate(key)(a, b) || byName(a, b));
+  }, [rows, tab, sort, q, locale, aliases.augments]);
 
   const rarityLabel = (r: string) => (RARITIES.has(r) ? tb(`rarity.${r}`) : r);
   const kitText = (kit: string[]) => kit.map((k) => (KIT.has(k) ? tb(`kitTag.${k}`) : k)).join(" · ");
@@ -181,11 +198,11 @@ export function BroadcastAugmentList({
             <>
               <span className="bc-label grid grid-cols-[minmax(0,1fr)_38px] gap-x-2 md:grid-cols-[minmax(0,1fr)_48px]">
                 <span className="text-right text-[var(--color-text-primary)]">{tb("wr")}</span>
-                <span>{tb("day")}</span>
+                <DeltaHead title={deltaTitle} />
               </span>
               <span className="bc-label grid grid-cols-[minmax(0,1fr)_38px] gap-x-2 md:grid-cols-[minmax(0,1fr)_48px]">
                 <span className="text-right text-[var(--color-text-primary)]">{tb("pr")}</span>
-                <span>{tb("day")}</span>
+                <DeltaHead title={deltaTitle} />
               </span>
             </>
           )}
@@ -203,14 +220,16 @@ export function BroadcastAugmentList({
               : t("metaRetired")
             : statsOn && r.wr == null
               ? t("metaNoStats")
-              : [r.type ? t(`type_${r.type}`) : null, kitText(r.kit) || t("anyChampion")].filter(Boolean).join(" · ");
+              : statsOn && r.thin
+                ? t("metaThin")
+                : [r.type ? t(`type_${r.type}`) : null, kitText(r.kit) || t("anyChampion")].filter(Boolean).join(" · ");
           return (
             <div key={r.slug} className="aug-row border-b border-[var(--color-border-row)]">
               <button
                 type="button"
                 aria-expanded={isOpen}
                 onClick={() => setOpen(isOpen ? null : r.slug)}
-                className={`grid min-h-[60px] w-full items-center py-2 text-left hover:bg-[var(--color-bg-card)] ${grid} ${isOpen ? "bg-[var(--color-bg-card)]" : ""}`}
+                className={`grid min-h-[60px] w-full items-center py-2 text-left hover:bg-[var(--color-bg-card)] ${grid} ${isOpen ? "bg-[var(--color-bg-card)]" : ""} ${statsOn && r.thin ? "opacity-50" : ""}`}
               >
                 <span className="md:hidden">
                   <AugmentIcon src={r.icon} name={r.name} rarity={r.rarity} label={rarityLabel(r.rarity)} retired={retired} size={30}
@@ -222,11 +241,19 @@ export function BroadcastAugmentList({
                 </span>
                 <span className="min-w-0">
                   <span className="flex flex-wrap items-center gap-2">
+                    {statsOn && !retired && r.letter && (
+                      <LetterChip
+                        letter={r.letter}
+                        thin={r.outlined}
+                        size="sm"
+                        label={tp(r.outlined ? "gradeLabelThin" : "gradeLabel", { letter: r.letter })}
+                      />
+                    )}
                     <span className="bc-name">{r.name}</span>
                     {change && !retired && (
-                      <span className="border border-[oklch(0.74_0.19_295_/_0.6)] px-1.5 py-0.5 font-display text-[11px] font-bold uppercase leading-none tracking-[.08em] text-[var(--color-neon-primary)]">
+                      <ChangeBadge kind={change.kind}>
                         {change.patch} {tb(`kind.${change.kind}`)}
-                      </span>
+                      </ChangeBadge>
                     )}
                   </span>
                   <span className={`mt-[3px] block text-[12.5px] font-medium leading-[1.25] ${statsOn && !retired && r.wr == null ? "text-[var(--color-text-secondary)]" : "text-[var(--color-text-muted)]"}`}>
@@ -235,8 +262,8 @@ export function BroadcastAugmentList({
                 </span>
                 {statsOn && (
                   <>
-                    <StatCell value={r.wr} day={r.wrDay} />
-                    <StatCell value={r.pr} day={r.prDay} big={false} />
+                    <StatCell value={r.wr} day={r.wrDay} title={deltaTitle} />
+                    <StatCell value={r.pr} day={r.prDay} big={false} title={deltaTitle} />
                   </>
                 )}
               </button>
@@ -244,7 +271,11 @@ export function BroadcastAugmentList({
               {isOpen && (
                 <div className="flex flex-wrap gap-x-10 gap-y-4 pb-5 pt-1.5 md:pl-14">
                   <div className="flex min-w-0 flex-[1_1_360px] flex-col gap-4">
-                    {r.desc && <p className="text-[15.5px] leading-[1.55] text-[#dcd8e4]">{r.desc}</p>}
+                    {r.desc && (
+                      <p className="text-[15.5px] leading-[1.55] text-[#dcd8e4]">
+                        <GameText text={r.desc} />
+                      </p>
+                    )}
                     {r.changes.map((c) => (
                       <ChangeCard key={`${c.patch}-${c.kind}`} c={c} locale={locale} />
                     ))}
@@ -271,26 +302,19 @@ export function BroadcastAugmentList({
   );
 }
 
-const KIND_STYLE: Record<string, { fg: string; edge: string }> = {
-  balance: { fg: "var(--color-neon-primary)", edge: "oklch(0.74 0.19 295 / 0.6)" },
-  bugfix: { fg: "#dcd8e4", edge: "#5d566b" },
-  hotfix: { fg: "#ff8c00", edge: "rgba(255,140,0,0.5)" },
-  update: { fg: "#b9b3c6", edge: "#3a3448" },
-};
 
-function ChangeCard({ c, locale }: { c: AugmentChange; locale: string }) {
+export function ChangeCard({ c, locale }: { c: AugmentChange; locale: string }) {
   const t = useTranslations("augList");
   const tb = useTranslations("bc");
-  const k = KIND_STYLE[c.kind] ?? KIND_STYLE.update;
   const date = c.date
     ? new Date(`${c.date}T12:00:00Z`).toLocaleDateString(locale, { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })
     : null;
   return (
     <div className="border border-[var(--color-border-hover)] bg-[var(--color-bg-secondary)]">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-[var(--color-border-default)] px-3 py-[9px]">
-        <span className="border px-[7px] py-[3px] font-display text-[11.5px] font-bold uppercase leading-none tracking-[.1em]" style={{ color: k.fg, borderColor: k.edge }}>
+        <ChangeBadge kind={c.kind}>
           {c.patch} · {tb(`kind.${c.kind}`)}
-        </span>
+        </ChangeBadge>
         <span className="text-[13px] font-medium text-[var(--color-text-muted)]">{date ? t("released", { date }) : t("patchN", { patch: c.patch })}</span>
         {c.url && (
           <a href={c.url} target="_blank" rel="noopener noreferrer" className="bc-link ml-auto text-[12.5px]">

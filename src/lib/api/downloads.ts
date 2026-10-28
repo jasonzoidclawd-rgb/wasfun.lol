@@ -1,17 +1,10 @@
-import {
-  pickActiveOverlayDownloadEntitlement,
-  type EntitlementRow,
-} from "../entitlements/core";
-
 export type OverlayPlatform = "windows" | "mac";
 
 export const OVERLAY_PLATFORMS: readonly OverlayPlatform[] = ["windows", "mac"];
 
 export interface OverlayDownloadApiDeps {
   getUser(): Promise<{ id: string } | null>;
-  listEntitlements(userId: string): Promise<EntitlementRow[]>;
   artifactUrl(platform: OverlayPlatform): string | null;
-  now?(): Date;
 }
 
 /** Platforms that have an installer configured: the only ones a page should offer. */
@@ -22,14 +15,13 @@ export function availableOverlayPlatforms(
 }
 
 /**
- * Where a browser lands when the route refuses. A person who clicked a
- * download button gets a page they can act on (sign in, get a code) instead
- * of a raw JSON body; programmatic callers still get the JSON.
+ * Where a browser lands when the route refuses: the overlay page, whose
+ * "Get the overlay" steps say what is missing (signing in) instead of a raw
+ * JSON body; programmatic callers still get the JSON.
  */
 const REFUSAL_PAGES: Record<number, string> = {
-  401: "/account",
-  403: "/membership#code",
-  503: "/account",
+  401: "/overlay#get",
+  503: "/overlay#get",
 };
 
 function wantsHtml(request: Request): boolean {
@@ -57,18 +49,10 @@ export async function handleOverlayDownload(
   const platform = parsePlatform(request);
   if (!platform) return refuse(request, "invalid-platform", 400);
 
+  // Any signed-in account may download (owner decision 2026-10-28, "Sign-in only,
+  // no code"): no entitlement or invite code, but every install has an account.
   const user = await deps.getUser();
   if (!user) return refuse(request, "unauthenticated", 401);
-
-  let rows: EntitlementRow[];
-  try {
-    rows = await deps.listEntitlements(user.id);
-  } catch {
-    return refuse(request, "lookup-failed", 403);
-  }
-
-  const verdict = pickActiveOverlayDownloadEntitlement(rows, deps.now?.() ?? new Date());
-  if (!verdict.active) return refuse(request, verdict.reason, 403);
 
   const artifactUrl = deps.artifactUrl(platform);
   if (!artifactUrl) return refuse(request, "download-unavailable", 503);

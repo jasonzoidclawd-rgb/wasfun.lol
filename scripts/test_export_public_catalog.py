@@ -1,0 +1,88 @@
+#!/usr/bin/env python3
+"""Public catalog text sanitising: HTML and icon markers out, value/keyword slots kept."""
+
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from export_public_catalog import (
+    build_augment_introductions,
+    build_live_augment_slugs,
+    build_shipped_augment_ids,
+    sanitized_description,
+)
+
+
+class SanitizedDescriptionTests(unittest.TestCase):
+    def test_strips_tags_and_icon_markers_and_keeps_value_and_keyword_slots(self):
+        text = "{{ Item_Keyword_OnHit }}會縮短技能冷卻時間@CooldownRefund@秒%i:scaleCooldown%。"
+        self.assertEqual(sanitized_description(text), "{{ Item_Keyword_OnHit }}會縮短技能冷卻時間@CooldownRefund@秒。")
+
+        english = "{{ Item_Keyword_OnHit }} reduce the cooldown by @CooldownRefund@ seconds %i:scaleCooldown%."
+        self.assertEqual(sanitized_description(english), "{{ Item_Keyword_OnHit }} reduce the cooldown by @CooldownRefund@ seconds.")
+
+        rich = "增加<attackSpeed>@AttackSpeed*100@%總攻速</attackSpeed>。<br><br>獲得 %i:scaleAD% 攻擊力。"
+        self.assertEqual(sanitized_description(rich), "增加@AttackSpeed*100@%總攻速。 獲得 攻擊力。")
+
+    def test_drops_in_game_stat_trackers_but_keeps_rules_prose(self):
+        # Jeweled Bracelet, ko_kr: the tracker counts damage during a game and has
+        # no value outside one, so it would only ever render as "?".
+        tooltip = "<crit>치명타</crit>가 적용됩니다.<br><br><rules>챔피언에게 입힌 피해량: @f1.0@</rules>"
+        self.assertEqual(sanitized_description(tooltip), "치명타가 적용됩니다.")
+        prose = "자동 사용합니다.<br><br><rules><spellName>인내의 아리아</spellName>는 체력을 회복시킵니다.</rules>"
+        self.assertEqual(sanitized_description(prose), "자동 사용합니다. 인내의 아리아는 체력을 회복시킵니다.")
+
+    def test_non_strings_and_marker_only_text_become_none(self):
+        self.assertIsNone(sanitized_description(None))
+        self.assertIsNone(sanitized_description(12))
+        self.assertIsNone(sanitized_description("%i:scaleAD%"))
+        self.assertIsNone(sanitized_description("  <br> "))
+
+
+class LiveAugmentSlugsTests(unittest.TestCase):
+    def test_only_augments_confirmed_live_count(self):
+        rows = [
+            {"slug": "multishot", "availability": {"status": "confirmed_live"}},
+            {"slug": "high-roller", "availability": {"status": "removed"}},
+            {"slug": "dimension-shift", "availability": {"status": "disabled"}},
+            {"slug": "no-availability"},
+            {"availability": {"status": "confirmed_live"}},
+        ]
+        with tempfile.TemporaryDirectory() as directory:
+            (Path(directory) / "augments.json").write_text(json.dumps({"augments": rows}))
+            self.assertEqual(build_live_augment_slugs(Path(directory)), {"multishot"})
+
+    def test_shipped_augment_ids_are_the_community_dragon_ids_of_every_played_augment(self):
+        rows = [
+            {"augmentId": "BEES", "slug": "bees", "availability": {"status": "confirmed_live"}},
+            {"augmentId": "PoroCharge_Active", "slug": "poro-stampede", "availability": {"status": "removed"}},
+            {"augmentId": "ARAM_Overloaded", "availability": {"status": "candidate_registry_present"}},
+            {"slug": "mystery-augment", "availability": {"status": "confirmed_live"}},
+        ]
+        with tempfile.TemporaryDirectory() as directory:
+            (Path(directory) / "augments.json").write_text(json.dumps({"augments": rows}))
+            self.assertEqual(build_shipped_augment_ids(Path(directory)), {"BEES", "PoroCharge_Active"})
+
+
+class AugmentIntroductionsTests(unittest.TestCase):
+    def test_each_manifest_addition_is_dated_to_the_manifest_patch(self):
+        manifest = {
+            "patch": "26.21",
+            "additions": {"rows": [{"augmentId": "BEES"}, {"augmentId": "Sound_Barrier"}, {"name": "no id"}]},
+            "removals": [{"slug": "poro-stampede"}],
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            (Path(directory) / "augment-release-manifest.json").write_text(json.dumps(manifest))
+            self.assertEqual(
+                build_augment_introductions(Path(directory)),
+                {"BEES": "26.21", "Sound_Barrier": "26.21"},
+            )
+
+    def test_no_manifest_dates_nothing(self):
+        with tempfile.TemporaryDirectory() as directory:
+            self.assertEqual(build_augment_introductions(Path(directory)), {})
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -13,11 +13,12 @@ export function PlanCounter() {
   return (
     <Link
       href={member ? "/plan" : "/membership"}
-      className="flex items-center gap-2 font-display text-sm font-bold uppercase leading-none tracking-[.08em] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"
+      // Members have nothing to count; on phones the account badge already says who is signed in.
+      className={`${member ? "hidden md:flex" : "flex"} items-center gap-2 font-display text-sm font-bold uppercase leading-none tracking-[.08em] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]`}
     >
       <span aria-hidden="true" className={`h-2 w-2 ${member || m.left > 0 ? "bg-[var(--color-neon-primary)]" : "bg-[#ff4655]"}`} />
-      <span className="hidden lg:inline">{member ? t("member") : t("counter", { left: m.left, limit: m.limit ?? 0 })}</span>
-      <span className="lg:hidden">{member ? t("memberShort") : `${m.left}/${m.limit}`}</span>
+      <span className="hidden 2xl:inline">{member ? t("member") : t("counter", { left: m.left, limit: m.limit ?? 0 })}</span>
+      <span className="2xl:hidden">{member ? t("memberShort") : `${m.left}/${m.limit}`}</span>
     </Link>
   );
 }

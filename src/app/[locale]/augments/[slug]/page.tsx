@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
 import { V3AdSlot } from "@/components/ads/V3AdSlot";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Link } from "@/i18n/navigation";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { routing, type Locale } from "@/i18n/routing";
-import { localizedName } from "@/lib/i18n/localized-name";
-import { languageAlternates, localizedUrl } from "@/lib/site";
+import { AlsoCalled } from "@/components/entities/AlsoCalled";
+import { aliasesForPage } from "@/lib/aliases/load-aliases";
+import type { Locale } from "@/i18n/routing";
+import { PRERENDERED_LOCALES } from "@/i18n/locales";
+import { localizedName, nativeDescription, type LocalizedDescriptionRecord } from "@/lib/i18n/localized-name";
+import { translatedWikiText } from "@/lib/augments/wiki-text";
+import { localizedUrl } from "@/lib/site";
 import { buildAugmentDetailJsonLd } from "@/lib/seo/augment-detail";
 import { buildPatchSummary } from "@/lib/seo/patch-summary";
 import { readPatchClocks } from "@/lib/data/clocks";
@@ -24,10 +27,21 @@ import { readAugmentsFile } from "@/lib/data/read-public-file";
 import type { AugmentRarity, AugmentType } from "@/lib/types";
 import { LetterChip } from "@/components/grades/LetterChip";
 import { loadScorePack } from "@/lib/score/pack";
+import { AugmentIcon } from "@/components/augments/AugmentIcon";
+import { ChangeCard } from "@/components/augments/BroadcastAugmentList";
+import { GameText, hasUnfilledValues } from "@/components/augments/GameText";
+import { keywordLabels } from "@/lib/augments/game-text";
+import { SynergyReveal } from "@/components/augments/SynergyReveal";
+import { Delta } from "@/components/ui/broadcast";
+import { shortMonthDay } from "@/lib/i18n/short-date";
+import { StatsFreshLine } from "@/components/ui/StatsFreshLine";
+import { loadAugmentStats, loadChanges } from "@/lib/augments/broadcast-stats";
+import { pageMetadata, withAliases } from "@/lib/seo/page-metadata";
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
-interface AugmentRecord {
+interface AugmentRecord extends LocalizedDescriptionRecord {
+  augmentId?: string;
   slug: string;
   name: string;
   rarity: AugmentRarity;
@@ -66,23 +80,26 @@ async function loadAugments(): Promise<AugmentRecord[]> {
 
 // ─── Styles ───────────────────────────────────────────────────────────────────
 
+// Square Broadcast chip in the rarity's own color, matching the icon's ring.
 const RARITY_BADGE: Record<AugmentRarity, string> = {
-  prismatic: "rarity-prismatic border-current",
-  gold: "rarity-gold border-current",
-  silver: "rarity-silver border-current",
+  prismatic: "border-[var(--color-rarity-prismatic)]/55 bg-[var(--color-rarity-prismatic)]/10 text-[var(--color-rarity-prismatic)]",
+  gold: "border-[var(--color-rarity-gold)]/50 bg-[var(--color-rarity-gold)]/10 text-[var(--color-rarity-gold)]",
+  silver: "border-[var(--color-rarity-silver)]/55 bg-[var(--color-rarity-silver)]/10 text-[var(--color-rarity-silver)]",
 };
 
 const KIT_TAGS = new Set(["attack", "ability", "cc", "crit", "dot", "haste", "heal_shield", "movement", "on_hit", "tank", "mana"]);
 
 // ─── Static params ────────────────────────────────────────────────────────────
 
-export const dynamicParams = false;
+// Languages outside PRERENDERED_LOCALES render on first visit; unknown
+// params still 404 through the page's own notFound().
+export const dynamicParams = true;
 
 export async function generateStaticParams() {
-  // No try/catch: with dynamicParams=false a data read failure must fail the
+  // No try/catch: a data read failure must fail the
   // build loudly instead of publishing a site with zero augment pages.
   const augments = await loadAugments();
-  return routing.locales.flatMap((locale) =>
+  return PRERENDERED_LOCALES.flatMap((locale) =>
     augments.map((augment) => ({ locale, slug: augment.slug })),
   );
 }
@@ -107,20 +124,10 @@ export async function generateMetadata({
     silver: tChamp("silver"),
   }[augment.rarity];
   const route = `/augments/${augment.slug}`;
+  const tc = await getTranslations({ locale, namespace: "common" });
   const title = t("metaDetailTitle", { name, rarity });
-  const description = t("metaDetailDescription", { name, rarity });
-  const url = localizedUrl(route, locale as Locale);
-
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: url,
-      languages: languageAlternates(route),
-    },
-    openGraph: { title, description, url, locale },
-    twitter: { card: "summary_large_image", title, description },
-  };
+  const description = withAliases(t("metaDetailDescription", { name, rarity }), aliasesForPage("augments", augment.slug, locale).description, tc);
+  return pageMetadata({ locale, path: route, title, description });
 }
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
@@ -134,6 +141,7 @@ export default async function AugmentDetailPage({
   setRequestLocale(locale);
   const t = await getTranslations("augments");
   const tChamp = await getTranslations("champion");
+  const gameTextKeywords = keywordLabels(await getTranslations("gameText"));
 
   const augmentsData = await loadAugmentsData();
   const augments = augmentsData.augments;
@@ -163,6 +171,7 @@ export default async function AugmentDetailPage({
   const tt = await getTranslations("tiers");
   const tp = await getTranslations("pick");
   const tb = await getTranslations("bc");
+  const tl = await getTranslations("augList");
   const kitTagLabel = (tag: string) => (KIT_TAGS.has(tag) ? tb(`kitTag.${tag}`) : tag);
 
   const wikiUrl = `https://wiki.leagueoflegends.com/en-us/${encodeURIComponent(
@@ -172,10 +181,14 @@ export default async function AugmentDetailPage({
   const pageUrl = localizedUrl(route, locale as Locale);
   const augmentJsonLd = buildAugmentDetailJsonLd(augment, locale, {
     url: pageUrl,
+    alternateNames: aliasesForPage("augments", augment.slug, locale).alternateNames,
     homeUrl: localizedUrl("/", locale as Locale),
     name: augmentName,
+    // The wiki text in the page's language, else the client's own description;
+    // never English prose on another locale.
     description:
-      augment.wikiDescription ??
+      (locale === "en" ? augment.wikiDescription : translatedWikiText(augment.slug, locale)) ||
+      nativeDescription(augment, locale) ||
       t("metaDetailDescription", {
         name: augmentName,
         rarity: rarityLabel[augment.rarity],
@@ -222,138 +235,225 @@ export default async function AugmentDetailPage({
     },
   );
 
+  const live = augment.availability?.status === "confirmed_live";
+  const stats = loadAugmentStats();
+  const statId = augment.augmentId ?? augmentId;
+  const stat = live && statId ? (stats?.byId.get(statId) ?? null) : null;
+  const changes = (statId && loadChanges(augments).get(statId)) || [];
+  const currentChange = changes.find((c) => c.patch === clocks.structuralPatch) ?? null;
+  // The wiki's full text translated into this language, when a current
+  // translation exists; otherwise Riot's in-game card text.
+  const wikiTranslation = translatedWikiText(augment.slug, locale);
+  const description = wikiTranslation || nativeDescription(augment, locale);
+  const statsDate = stats?.dataDate ? shortMonthDay(stats.dataDate, locale) : null;
+  const deltaTitle = stats?.previousDate ? tb("deltaSince", { date: shortMonthDay(stats.previousDate, locale) }) : null;
+  const iconNote = currentChange
+    ? tb("changedNote", { kind: tb(`kind.${currentChange.kind}`), patch: currentChange.patch })
+    : null;
+  const kitLine = augment.kit_tags?.length ? augment.kit_tags.map(kitTagLabel).join(" · ") : tl("anyChampion");
+  const lift = graded ? Math.round(graded.m) : 0;
+
   return (
     <>
       <JsonLd data={augmentJsonLd} />
-      <div className="py-8 max-w-3xl">
-        {/* Back link + wiki link */}
-        <div className="flex items-center justify-between mb-6">
-          <Link
-            href="/augments"
-            className="inline-flex items-center gap-1.5 text-sm text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] transition-colors"
-          >
-            {t("detailBack")}
-          </Link>
-          <a
-            href={wikiUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-xs text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] transition-colors"
-          >
-            <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-            </svg>
-            LoL Wiki
-          </a>
-        </div>
-
-        {/* ─── Header ─── */}
-        <div className="flex items-start gap-6 mb-8">
-          {augment.icon && (
-            <div className="relative w-20 h-20 rounded-xl overflow-hidden border-2 border-[var(--color-border-hover)] shrink-0 bg-[var(--color-bg-card)]">
-              <Image
-                src={augment.icon}
-                alt={augmentName}
-                fill
-                className="object-contain p-1"
-                sizes="80px"
-                unoptimized
-              />
-            </div>
-          )}
-          <div className="flex-1 min-w-0">
-            <div className="flex items-center gap-3 flex-wrap">
-              <h1 className="text-3xl font-bold">{augmentName}</h1>
-              <span
-                className={`text-xs font-semibold px-2.5 py-1 rounded-md border ${RARITY_BADGE[augment.rarity]}`}
-              >
-                {rarityLabel[augment.rarity]}
+      <div className="pb-[72px]">
+        {/* ─── Header (Broadcast): chrome rarity icon, name, kit, the stat box ─── */}
+        <section className="pt-6">
+          <div className="flex items-center justify-between gap-4">
+            <Link
+              href="/augments"
+              className="font-display text-sm font-bold uppercase leading-none tracking-[.1em] text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)]"
+            >
+              ← {t("detailBack")}
+            </Link>
+            <a href={wikiUrl} target="_blank" rel="noopener noreferrer" data-track="augment_wiki_link" className="bc-link text-[13px]">
+              LoL Wiki ↗
+            </a>
+          </div>
+          {/* Both columns start on one line; the icon centres on the name block; the stat column keeps one right edge. */}
+          <div className="mt-[22px] flex flex-wrap items-start justify-between gap-x-10 gap-y-6">
+            <div className="flex min-w-0 flex-wrap items-center gap-[22px]">
+              <span className="md:hidden">
+                <AugmentIcon src={augment.icon} name={augmentName} rarity={augment.rarity} label={rarityLabel[augment.rarity]} note={iconNote} retired={!live} size={76} />
               </span>
-              {typeBadgeKey && (
-                <span className="text-xs font-medium px-2 py-0.5 rounded border border-[var(--color-border)] text-[var(--color-text-secondary)]">
-                  {t(typeBadgeKey)}
-                </span>
-              )}
-              {augment.availability?.status &&
-                augment.availability.status !== "confirmed_live" && (
-                  <span className="text-xs font-medium px-2 py-0.5 rounded border border-rose-400/30 bg-rose-400/10 text-rose-300">
-                    {t(
-                      `availability_${augment.availability.status}` as never,
-                    )}
-                  </span>
-                )}
+              <span className="hidden md:block">
+                <AugmentIcon src={augment.icon} name={augmentName} rarity={augment.rarity} label={rarityLabel[augment.rarity]} note={iconNote} retired={!live} size={104} />
+              </span>
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className={`font-display inline-flex h-[22px] items-center border px-2 text-[12px] font-bold uppercase leading-none tracking-[.1em] ${RARITY_BADGE[augment.rarity]}`}>{rarityLabel[augment.rarity]}</span>
+                  {typeBadgeKey && (
+                    <span className="font-display inline-flex h-[22px] items-center border border-[var(--color-border-hover)] px-2 text-[12px] font-bold uppercase leading-none tracking-[.1em] text-[var(--color-text-secondary)]">
+                      {t(typeBadgeKey)}
+                    </span>
+                  )}
+                  {currentChange && live && (
+                    <span className="font-display inline-flex h-[22px] items-center border border-[oklch(0.74_0.19_295_/_0.6)] px-2 text-[12px] font-bold uppercase leading-none tracking-[.1em] text-[var(--color-neon-primary)]">
+                      {currentChange.patch} {tb(`kind.${currentChange.kind}`)}
+                    </span>
+                  )}
+                  {augment.availability?.status && !live && (
+                    <span className="font-display inline-flex h-[22px] items-center border border-[var(--color-accent-god)]/50 bg-[var(--color-accent-god)]/10 px-2 text-[12px] font-bold uppercase leading-none tracking-[.1em] text-[var(--color-accent-god)]">
+                      {t(`availability_${augment.availability.status}` as never)}
+                    </span>
+                  )}
+                </div>
+                <h1 className="mt-3 break-words font-display text-[clamp(40px,7vw,92px)] font-extrabold uppercase leading-[.9] text-[var(--color-text-primary)]">
+                  {augmentName}
+                </h1>
+                <div className="mt-3 text-[15px] font-medium leading-[1.3] text-[var(--color-text-secondary)]">
+                  <span className="sr-only">{t("detailKitSynergy")}: </span>
+                  {kitLine}
+                </div>
+                <AlsoCalled kind="augments" entityKey={augment.slug} locale={locale} />
+              </div>
             </div>
+            <div className="flex flex-col items-start gap-2.5 max-md:w-full md:items-end">
+              {stat && (stat.wr != null || stat.pr != null) && (
+                <div className="bc-stats max-md:w-full [&>*]:flex-auto">
+                  {/* Phones: the box spans the content width, and if the grade wraps under the rates each part fills its row (no empty cell). */}
+                  <div className="px-4 pb-3.5 pt-3 sm:px-5">
+                    <div className="flex items-baseline gap-2">
+                      <span className="font-display text-[44px] font-extrabold leading-none text-[var(--color-text-primary)] tabular">
+                        {stat.wr != null ? stat.wr.toFixed(1) : "—"}
+                        {stat.wr != null && <span className="text-[22px] text-[var(--color-text-muted)]">%</span>}
+                      </span>
+                      <span className="font-display text-sm font-bold leading-none tracking-[.1em] text-[var(--color-text-muted)]">{tb("wr")}</span>
+                      {/* The win-rate change sits beside the rate it belongs to; the pick-rate row below carries its own. */}
+                      {stat.wrDay != null && (
+                        <span className="font-display text-[13px] font-bold leading-none tracking-[.06em]">
+                          <Delta value={stat.wrDay} className="text-[13px]" title={deltaTitle ?? undefined} />
+                          {deltaTitle && <span className="sr-only">{deltaTitle}</span>}
+                        </span>
+                      )}
+                    </div>
+                    {stat.pr != null && (
+                      <div className="mt-3 flex items-baseline gap-2 font-display text-[13px] font-bold uppercase leading-none tracking-[.06em]">
+                        <span className="text-[var(--color-text-muted)]">{tb("pr")}</span>
+                        <span className="text-[var(--color-text-secondary)] tabular">{stat.pr.toFixed(1)}%</span>
+                        <Delta value={stat.prDay} className="text-[13px]" title={deltaTitle ?? undefined} />
+                      </div>
+                    )}
+                  </div>
+                  {(stat.tier || graded) && (
+                    <div className="flex flex-col justify-between px-4 pb-3.5 pt-3 sm:px-5">
+                      {stat.tier && (
+                        <LetterChip
+                          letter={stat.tier}
+                          thin={stat.thin}
+                          size="lg"
+                          label={tp(stat.thin ? "gradeLabelThin" : "gradeLabel", { letter: stat.tier })}
+                        />
+                      )}
+                      {graded && (
+                        <div className="mt-3 font-display text-[13px] font-bold uppercase leading-none tracking-[.06em] text-[var(--color-text-secondary)] tabular">
+                          {`${lift > 0 ? "+" : lift < 0 ? "−" : ""}${Math.abs(lift)}`}{" "}
+                          <span className="text-[var(--color-text-muted)]">{t("detailVsRarity", { rarity: rarityLabel[augment.rarity] })}</span>
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
+              )}
+              <StatsFreshLine measuredOn={stat ? (stats?.dataDate ?? null) : null}>
+                {clocks.structuralPatch && tChamp("patchLabel", { patch: clocks.structuralPatch })}
+                {stat && statsDate && <>{clocks.structuralPatch && " · "}{tb("statsUpdated", { date: statsDate })}</>}
+              </StatsFreshLine>
+              {stat && <p className="text-[12.5px] font-medium text-[var(--color-text-muted)] md:text-right">{tl("acrossAll")}</p>}
+            </div>
+          </div>
+        </section>
 
-            {augment.wikiDescription && (
-              <p data-game-text className="mt-3 text-[var(--color-text-secondary)] leading-relaxed">
-                {augment.wikiDescription}
-              </p>
+        <div className="mt-8 flex flex-wrap gap-x-12 gap-y-10 border-t border-[var(--color-border-default)] pt-8">
+          <div className="flex min-w-0 flex-[1_1_520px] flex-col gap-10">
+            {/* ─── Effect: the localized text, with Riot's full English wiki text one tap away ─── */}
+            <section aria-labelledby="augment-effect">
+              <h2 id="augment-effect" className="bc-h2">{t("detailEffect")}</h2>
+              {wikiTranslation ? (
+                <>
+                  <p data-game-text className="mt-4 max-w-[68ch] text-[17px] leading-[1.6] text-[#dcd8e4]">{wikiTranslation}</p>
+                  <p className="mt-2 text-[12.5px] font-medium text-[var(--color-text-muted)]">{t("detailWikiTranslated")}</p>
+                </>
+              ) : description ? (
+                <p data-game-text className="mt-4 max-w-[68ch] text-[17px] leading-[1.6] text-[#dcd8e4]">
+                  <GameText text={description} />
+                </p>
+              ) : locale !== "en" && augment.wikiDescription ? (
+                <p className="mt-4 max-w-[68ch] text-[15px] leading-[1.55] text-[var(--color-text-secondary)]">
+                  {t("detailNoLocalText")}
+                </p>
+              ) : null}
+              {locale !== "en" && augment.wikiDescription && augment.wikiDescription !== description && (
+                <details className="mt-4 max-w-[68ch] border border-[var(--color-border-default)] bg-[var(--color-bg-card)]">
+                  <summary data-track="augment_wiki_text_open" className="bc-label flex min-h-11 cursor-pointer items-center px-3.5">
+                    {hasUnfilledValues(description, gameTextKeywords) ? t("detailWikiNumbers") : t("detailWikiFull")}
+                  </summary>
+                  <p data-game-text lang="en" className="px-3.5 pb-3.5 text-[14.5px] leading-[1.55] text-[var(--color-text-secondary)]">
+                    {augment.wikiDescription}
+                  </p>
+                </details>
+              )}
+            </section>
+
+            {changes.length > 0 && (
+              <section aria-labelledby="augment-changes" className="flex flex-col gap-4">
+                <h2 id="augment-changes" className="bc-h2">{t("detailChanges")}</h2>
+                {changes.map((c) => (
+                  <ChangeCard key={`${c.patch}-${c.kind}`} c={c} locale={locale} />
+                ))}
+              </section>
             )}
 
-            {augment.kit_tags && augment.kit_tags.length > 0 && (
-              <div className="mt-4">
-                <div className="text-xs uppercase tracking-wider text-[var(--color-text-muted)] mb-1.5">
-                  {t("detailKitSynergy")}
-                </div>
-                <div className="flex flex-wrap gap-1.5">
-                  {augment.kit_tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="text-[11px] px-2 py-0.5 rounded border border-[var(--color-border)] bg-[var(--color-bg-card)] text-[var(--color-text-secondary)]"
-                    >
-                      {kitTagLabel(tag)}
-                    </span>
+            {patchSummary && (
+              <section aria-labelledby="patch-summary-heading" className="max-w-[68ch]">
+                <h2 id="patch-summary-heading" className="bc-label">
+                  {patchSummary.title}
+                </h2>
+                <div className="mt-2.5 space-y-1.5">
+                  {patchSummary.lines.map((line, index) => (
+                    <p key={index} className="text-[14.5px] leading-relaxed text-[var(--color-text-secondary)]">
+                      {line}
+                    </p>
                   ))}
                 </div>
-              </div>
+              </section>
             )}
           </div>
+
+          <aside className="flex min-w-0 flex-[1_1_340px] flex-col gap-10">
+            <div>
+              {stat && statId ? (
+                <SynergyReveal augmentId={statId} name={augmentName} wr={stat.wr} />
+              ) : (
+                <p className="text-[14.5px] leading-normal text-[var(--color-text-secondary)]">{live ? tl("synNoStats") : tl("synRetired")}</p>
+              )}
+            </div>
+
+            {/* ─── v3: the augment's letter across all champions ─── */}
+            <section aria-labelledby="augment-grade">
+              <h2 id="augment-grade" className="bc-label">{tt("detailHeading")}</h2>
+              {graded ? (
+                <>
+                  <p className="mt-2.5 text-[14.5px] font-medium leading-normal text-[var(--color-text-primary)]">
+                    {tt("detailLift", { lift: `${lift > 0 ? "+" : lift < 0 ? "−" : ""}${Math.abs(lift)}`, rarity: rarityLabel[augment.rarity] })}
+                  </p>
+                  <p className="mt-1 text-[13px] text-[var(--color-text-secondary)]">
+                    {tt("rowLine", { win: graded.winRate.toFixed(1), pick: graded.pickRate.toFixed(1) })}
+                  </p>
+                  <p className="mt-2.5 text-[12.5px] leading-normal text-[var(--color-text-muted)]">{tt("detailNote")}</p>
+                  <Link href={`/tier-list/${augment.rarity}`} className="bc-link mt-1 inline-flex min-h-11 items-center text-[13px]">
+                    {tt("detailSeeList", { rarity: rarityLabel[augment.rarity] })}
+                  </Link>
+                </>
+              ) : (
+                <p className="mt-2.5 text-[14.5px] text-[var(--color-text-secondary)]">{pack ? tt("detailUngraded") : tt("unavailable")}</p>
+              )}
+            </section>
+          </aside>
         </div>
-
-        {patchSummary && (
-          <section className="glass-card p-4 mb-6" aria-labelledby="patch-summary-heading">
-            <h2 id="patch-summary-heading" className="text-sm font-semibold mb-2">
-              {patchSummary.title}
-            </h2>
-            <div className="space-y-1.5">
-              {patchSummary.lines.map((line, index) => (
-                <p key={index} className="text-sm text-[var(--color-text-secondary)] leading-relaxed">
-                  {line}
-                </p>
-              ))}
-            </div>
-          </section>
-        )}
-
-        {/* ─── v3: the augment's letter across all champions ─── */}
-        {graded ? (
-          <section className="glass-card p-5" aria-labelledby="augment-grade">
-            <h2 id="augment-grade" className="text-lg font-semibold mb-3">{tt("detailHeading")}</h2>
-            <div className="flex items-center gap-3">
-              <LetterChip
-                letter={graded.letter}
-                thin={graded.outlined}
-                size="lg"
-                label={tp(graded.outlined ? "gradeLabelThin" : "gradeLabel", { letter: graded.letter })}
-              />
-              <div className="text-sm">
-                <div className="font-semibold">
-                  {tt("detailLift", { lift: `${Math.round(graded.m) > 0 ? "+" : Math.round(graded.m) < 0 ? "−" : ""}${Math.abs(Math.round(graded.m))}`, rarity: rarityLabel[augment.rarity] })}
-                </div>
-                <div className="text-[var(--color-text-secondary)]">
-                  {tt("rowLine", { win: graded.winRate.toFixed(1), pick: graded.pickRate.toFixed(1) })}
-                </div>
-              </div>
-            </div>
-            <p className="mt-3 text-[11px] text-[var(--color-text-muted)]">{tt("detailNote")}</p>
-            <Link href={`/tier-list/${augment.rarity}`} className="mt-2 inline-flex min-h-11 items-center text-sm underline">
-              {tt("detailSeeList", { rarity: rarityLabel[augment.rarity] })}
-            </Link>
-          </section>
-        ) : (
-          <p className="glass-card p-4 text-sm text-[var(--color-text-secondary)]">{pack ? tt("detailUngraded") : tt("unavailable")}</p>
-        )}
-        <V3AdSlot slot="v3-augment" />
+        <div className="mt-10">
+          <V3AdSlot slot="v3-augment" />
+        </div>
       </div>
     </>
   );

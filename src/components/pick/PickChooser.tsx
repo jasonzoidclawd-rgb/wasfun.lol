@@ -1,14 +1,19 @@
 "use client";
 
+import { useEntityAliases } from "@/lib/aliases/use-aliases";
+import { searchMatches } from "@/lib/aliases/entity-aliases";
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link, useRouter } from "@/i18n/navigation";
+import { EntityFrame, frameGrade } from "@/components/entities/EntityFrame";
 import { LAST_CHAMPION_KEY } from "./PickScreen";
 
-export function PickChooser({ champions }: { champions: { slug: string; name: string; icon: string | null }[] }) {
+export function PickChooser({ champions }: { champions: { slug: string; name: string; icon: string | null; tier?: string | null }[] }) {
   const t = useTranslations("pick");
+  const tb = useTranslations("bc");
   const router = useRouter();
   const [query, setQuery] = useState("");
+  const aliases = useEntityAliases(query.trim() !== "");
 
   useEffect(() => {
     // Pick opens on the remembered champion.
@@ -22,8 +27,12 @@ export function PickChooser({ champions }: { champions: { slug: string; name: st
     }
   }, [champions, router]);
 
+  const gradeLabel = (tier?: string | null) => {
+    const grade = frameGrade(tier);
+    return grade ? tb("tierGrade", { grade }) : undefined;
+  };
   const q = query.trim().toLowerCase();
-  const shown = q ? champions.filter((c) => c.name.toLowerCase().includes(q) || c.slug.includes(q)) : champions;
+  const shown = q ? champions.filter((c) => searchMatches(q, [c.name, c.slug], aliases.champions[c.slug])) : champions;
   return (
     <div className="mx-auto max-w-5xl px-4 py-6">
       <h1 className="text-2xl font-bold">{t("chooseTitle")}</h1>
@@ -40,12 +49,13 @@ export function PickChooser({ champions }: { champions: { slug: string; name: st
         {shown.map((c) => (
           <li key={c.slug} className="min-w-0">
             <Link href={`/pick/${c.slug}`} className="flex min-h-[88px] flex-col items-center gap-1 rounded-xl p-1.5 text-center">
-              {c.icon ? (
-                // eslint-disable-next-line @next/next/no-img-element -- build-time local asset
-                <img src={c.icon} alt="" width={48} height={48} className="rounded-lg" loading="lazy" />
-              ) : (
-                <span className="h-12 w-12 rounded-lg bg-[var(--color-bg-elevated)]" aria-hidden="true" />
-              )}
+              <EntityFrame
+                src={c.icon}
+                name={c.name}
+                grade={frameGrade(c.tier)}
+                label={gradeLabel(c.tier)}
+                size={48}
+              />
               <span className="text-[11px] leading-tight">{c.name}</span>
             </Link>
           </li>

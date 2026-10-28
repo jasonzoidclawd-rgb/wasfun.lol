@@ -44,11 +44,11 @@
       "conflict"
     ],
     "byStatus": {
-      "confirmed_live": 211,
+      "confirmed_live": 254,
       "candidate_registry_present": 1,
       "disabled": 8,
-      "removed": 44,
-      "unverified_legacy": 14,
+      "removed": 54,
+      "unverified_legacy": 1,
       "conflict": 0
     },
     "conflicts": [],
@@ -1799,238 +1799,8 @@
     }
   ],
   "unverifiedLegacy": {
-    "count": 14,
+    "count": 1,
     "augments": [
-      {
-        "slug": "adaptive-ward",
-        "augmentId": null,
-        "name": "Adaptive Ward",
-        "signals": {
-          "cdragon_registry": {
-            "present": false,
-            "augmentId": null,
-            "definitionPlaceholder": false
-          },
-          "kiwi": {
-            "present": false,
-            "keys": [],
-            "tokens": []
-          },
-          "wiki": {
-            "present": false,
-            "status": "absent",
-            "availabilityNotes": [],
-            "hasDescription": false,
-            "hasNotes": false,
-            "wikiFetchedAt": null
-          },
-          "tencent": {
-            "status": null
-          },
-          "telemetry": {
-            "status": null
-          },
-          "cdragon_diff": {
-            "removed": false
-          },
-          "tombstone": {
-            "removed": false
-          },
-          "existing_catalog": {
-            "slug": "adaptive-ward",
-            "lifecycle": "removed"
-          },
-          "resolution": {
-            "liveSources": [],
-            "disabledSources": [],
-            "removedSources": []
-          }
-        }
-      },
-      {
-        "slug": "dont-change-the-channel",
-        "augmentId": null,
-        "name": "Don't Change the Channel",
-        "signals": {
-          "cdragon_registry": {
-            "present": false,
-            "augmentId": null,
-            "definitionPlaceholder": false
-          },
-          "kiwi": {
-            "present": false,
-            "keys": [],
-            "tokens": []
-          },
-          "wiki": {
-            "present": false,
-            "status": "absent",
-            "availabilityNotes": [],
-            "hasDescription": false,
-            "hasNotes": false,
-            "wikiFetchedAt": null
-          },
-          "tencent": {
-            "status": null
-          },
-          "telemetry": {
-            "status": null
-          },
-          "cdragon_diff": {
-            "removed": false
-          },
-          "tombstone": {
-            "removed": false
-          },
-          "existing_catalog": {
-            "slug": "dont-change-the-channel",
-            "lifecycle": "removed"
-          },
-          "resolution": {
-            "liveSources": [],
-            "disabledSources": [],
-            "removedSources": []
-          }
-        }
-      },
-      {
-        "slug": "forged-by-the-master",
-        "augmentId": null,
-        "name": "Forged By The Master",
-        "signals": {
-          "cdragon_registry": {
-            "present": false,
-            "augmentId": null,
-            "definitionPlaceholder": false
-          },
-          "kiwi": {
-            "present": false,
-            "keys": [],
-            "tokens": []
-          },
-          "wiki": {
-            "present": false,
-            "status": "absent",
-            "availabilityNotes": [],
-            "hasDescription": false,
-            "hasNotes": false,
-            "wikiFetchedAt": null
-          },
-          "tencent": {
-            "status": null
-          },
-          "telemetry": {
-            "status": null
-          },
-          "cdragon_diff": {
-            "removed": false
-          },
-          "tombstone": {
-            "removed": false
-          },
-          "existing_catalog": {
-            "slug": "forged-by-the-master",
-            "lifecycle": "removed"
-          },
-          "resolution": {
-            "liveSources": [],
-            "disabledSources": [],
-            "removedSources": []
-          }
-        }
-      },
-      {
-        "slug": "from-downtown",
-        "augmentId": "ARAM_BangBang",
-        "name": "From Downtown",
-        "signals": {
-          "cdragon_registry": {
-            "present": false,
-            "augmentId": null,
-            "definitionPlaceholder": false
-          },
-          "kiwi": {
-            "present": false,
-            "keys": [],
-            "tokens": []
-          },
-          "wiki": {
-            "present": false,
-            "status": "absent",
-            "availabilityNotes": [],
-            "hasDescription": false,
-            "hasNotes": false,
-            "wikiFetchedAt": null
-          },
-          "tencent": {
-            "status": null
-          },
-          "telemetry": {
-            "status": null
-          },
-          "cdragon_diff": {
-            "removed": false
-          },
-          "tombstone": {
-            "removed": false
-          },
-          "existing_catalog": {
-            "slug": "from-downtown",
-            "lifecycle": "removed"
-          },
-          "resolution": {
-            "liveSources": [],
-            "disabledSources": [],
-            "removedSources": []
-          }
-        }
-      },
-      {
-        "slug": "its-go-time",
-        "augmentId": null,
-        "name": "It's Go Time",
-        "signals": {
-          "cdragon_registry": {
-            "present": false,
-            "augmentId": null,
-            "definitionPlaceholder": false
-          },
-          "kiwi": {
-            "present": false,
-            "keys": [],
-            "tokens": []
-          },
-          "wiki": {
-            "present": false,
-            "status": "absent",
-            "availabilityNotes": [],
-            "hasDescription": false,
-            "hasNotes": false,
-            "wikiFetchedAt": null
-          },
-          "tencent": {
-            "status": null
-          },
-          "telemetry": {
-            "status": null
-          },
-          "cdragon_diff": {
-            "removed": false
-          },
-          "tombstone": {
-            "removed": false
-          },
-          "existing_catalog": {
-            "slug": "its-go-time",
-            "lifecycle": "removed"
-          },
-          "resolution": {
-            "liveSources": [],
-            "disabledSources": [],
-            "removedSources": []
-          }
-        }
-      },
       {
         "slug": "one-trick-pony",
         "augmentId": null,
@@ -2068,374 +1838,6 @@
           },
           "existing_catalog": {
             "slug": "one-trick-pony",
-            "lifecycle": "removed"
-          },
-          "resolution": {
-            "liveSources": [],
-            "disabledSources": [],
-            "removedSources": []
-          }
-        }
-      },
-      {
-        "slug": "pin-cushion",
-        "augmentId": null,
-        "name": "Pin Cushion",
-        "signals": {
-          "cdragon_registry": {
-            "present": false,
-            "augmentId": null,
-            "definitionPlaceholder": false
-          },
-          "kiwi": {
-            "present": false,
-            "keys": [],
-            "tokens": []
-          },
-          "wiki": {
-            "present": false,
-            "status": "absent",
-            "availabilityNotes": [],
-            "hasDescription": false,
-            "hasNotes": false,
-            "wikiFetchedAt": null
-          },
-          "tencent": {
-            "status": null
-          },
-          "telemetry": {
-            "status": null
-          },
-          "cdragon_diff": {
-            "removed": false
-          },
-          "tombstone": {
-            "removed": false
-          },
-          "existing_catalog": {
-            "slug": "pin-cushion",
-            "lifecycle": "removed"
-          },
-          "resolution": {
-            "liveSources": [],
-            "disabledSources": [],
-            "removedSources": []
-          }
-        }
-      },
-      {
-        "slug": "porcupine",
-        "augmentId": null,
-        "name": "Porcupine",
-        "signals": {
-          "cdragon_registry": {
-            "present": false,
-            "augmentId": null,
-            "definitionPlaceholder": false
-          },
-          "kiwi": {
-            "present": false,
-            "keys": [],
-            "tokens": []
-          },
-          "wiki": {
-            "present": false,
-            "status": "absent",
-            "availabilityNotes": [],
-            "hasDescription": false,
-            "hasNotes": false,
-            "wikiFetchedAt": null
-          },
-          "tencent": {
-            "status": null
-          },
-          "telemetry": {
-            "status": null
-          },
-          "cdragon_diff": {
-            "removed": false
-          },
-          "tombstone": {
-            "removed": false
-          },
-          "existing_catalog": {
-            "slug": "porcupine",
-            "lifecycle": "removed"
-          },
-          "resolution": {
-            "liveSources": [],
-            "disabledSources": [],
-            "removedSources": []
-          }
-        }
-      },
-      {
-        "slug": "pursuit-of-haste",
-        "augmentId": "ARAM_SpecializedRecursion",
-        "name": "Pursuit of Haste",
-        "signals": {
-          "cdragon_registry": {
-            "present": false,
-            "augmentId": null,
-            "definitionPlaceholder": false
-          },
-          "kiwi": {
-            "present": false,
-            "keys": [],
-            "tokens": []
-          },
-          "wiki": {
-            "present": false,
-            "status": "absent",
-            "availabilityNotes": [],
-            "hasDescription": false,
-            "hasNotes": false,
-            "wikiFetchedAt": null
-          },
-          "tencent": {
-            "status": null
-          },
-          "telemetry": {
-            "status": null
-          },
-          "cdragon_diff": {
-            "removed": false
-          },
-          "tombstone": {
-            "removed": false
-          },
-          "existing_catalog": {
-            "slug": "pursuit-of-haste",
-            "lifecycle": "removed"
-          },
-          "resolution": {
-            "liveSources": [],
-            "disabledSources": [],
-            "removedSources": []
-          }
-        }
-      },
-      {
-        "slug": "siphon",
-        "augmentId": "ARAM_SustainingStrike",
-        "name": "Siphon",
-        "signals": {
-          "cdragon_registry": {
-            "present": false,
-            "augmentId": null,
-            "definitionPlaceholder": false
-          },
-          "kiwi": {
-            "present": false,
-            "keys": [],
-            "tokens": []
-          },
-          "wiki": {
-            "present": false,
-            "status": "absent",
-            "availabilityNotes": [],
-            "hasDescription": false,
-            "hasNotes": false,
-            "wikiFetchedAt": null
-          },
-          "tencent": {
-            "status": null
-          },
-          "telemetry": {
-            "status": null
-          },
-          "cdragon_diff": {
-            "removed": false
-          },
-          "tombstone": {
-            "removed": false
-          },
-          "existing_catalog": {
-            "slug": "siphon",
-            "lifecycle": "removed"
-          },
-          "resolution": {
-            "liveSources": [],
-            "disabledSources": [],
-            "removedSources": []
-          }
-        }
-      },
-      {
-        "slug": "squishy-slappy-grab",
-        "augmentId": null,
-        "name": "Squishy Slappy Grab",
-        "signals": {
-          "cdragon_registry": {
-            "present": false,
-            "augmentId": null,
-            "definitionPlaceholder": false
-          },
-          "kiwi": {
-            "present": false,
-            "keys": [],
-            "tokens": []
-          },
-          "wiki": {
-            "present": false,
-            "status": "absent",
-            "availabilityNotes": [],
-            "hasDescription": false,
-            "hasNotes": false,
-            "wikiFetchedAt": null
-          },
-          "tencent": {
-            "status": null
-          },
-          "telemetry": {
-            "status": null
-          },
-          "cdragon_diff": {
-            "removed": false
-          },
-          "tombstone": {
-            "removed": false
-          },
-          "existing_catalog": {
-            "slug": "squishy-slappy-grab",
-            "lifecycle": "removed"
-          },
-          "resolution": {
-            "liveSources": [],
-            "disabledSources": [],
-            "removedSources": []
-          }
-        }
-      },
-      {
-        "slug": "terraind",
-        "augmentId": null,
-        "name": "Terrain'd",
-        "signals": {
-          "cdragon_registry": {
-            "present": false,
-            "augmentId": null,
-            "definitionPlaceholder": false
-          },
-          "kiwi": {
-            "present": false,
-            "keys": [],
-            "tokens": []
-          },
-          "wiki": {
-            "present": false,
-            "status": "absent",
-            "availabilityNotes": [],
-            "hasDescription": false,
-            "hasNotes": false,
-            "wikiFetchedAt": null
-          },
-          "tencent": {
-            "status": null
-          },
-          "telemetry": {
-            "status": null
-          },
-          "cdragon_diff": {
-            "removed": false
-          },
-          "tombstone": {
-            "removed": false
-          },
-          "existing_catalog": {
-            "slug": "terraind",
-            "lifecycle": "removed"
-          },
-          "resolution": {
-            "liveSources": [],
-            "disabledSources": [],
-            "removedSources": []
-          }
-        }
-      },
-      {
-        "slug": "trusty-weapon",
-        "augmentId": null,
-        "name": "Trusty Weapon",
-        "signals": {
-          "cdragon_registry": {
-            "present": false,
-            "augmentId": null,
-            "definitionPlaceholder": false
-          },
-          "kiwi": {
-            "present": false,
-            "keys": [],
-            "tokens": []
-          },
-          "wiki": {
-            "present": false,
-            "status": "absent",
-            "availabilityNotes": [],
-            "hasDescription": false,
-            "hasNotes": false,
-            "wikiFetchedAt": null
-          },
-          "tencent": {
-            "status": null
-          },
-          "telemetry": {
-            "status": null
-          },
-          "cdragon_diff": {
-            "removed": false
-          },
-          "tombstone": {
-            "removed": false
-          },
-          "existing_catalog": {
-            "slug": "trusty-weapon",
-            "lifecycle": "removed"
-          },
-          "resolution": {
-            "liveSources": [],
-            "disabledSources": [],
-            "removedSources": []
-          }
-        }
-      },
-      {
-        "slug": "warlock-juicebox",
-        "augmentId": null,
-        "name": "Warlock Juicebox",
-        "signals": {
-          "cdragon_registry": {
-            "present": false,
-            "augmentId": null,
-            "definitionPlaceholder": false
-          },
-          "kiwi": {
-            "present": false,
-            "keys": [],
-            "tokens": []
-          },
-          "wiki": {
-            "present": false,
-            "status": "absent",
-            "availabilityNotes": [],
-            "hasDescription": false,
-            "hasNotes": false,
-            "wikiFetchedAt": null
-          },
-          "tencent": {
-            "status": null
-          },
-          "telemetry": {
-            "status": null
-          },
-          "cdragon_diff": {
-            "removed": false
-          },
-          "tombstone": {
-            "removed": false
-          },
-          "existing_catalog": {
-            "slug": "warlock-juicebox",
             "lifecycle": "removed"
           },
           "resolution": {
@@ -2971,7 +2373,7 @@
     ]
   },
   "removed": {
-    "count": 44,
+    "count": 54,
     "augments": [
       {
         "slug": "bounce-of-the-poro-king",
@@ -3188,6 +2590,66 @@
         }
       },
       {
+        "slug": "combusting-interest",
+        "augmentId": "BloodMoneyBurn",
+        "name": "Combusting Interest",
+        "signals": {
+          "cdragon_registry": {
+            "present": true,
+            "augmentId": "BloodMoneyBurn",
+            "definitionPlaceholder": false
+          },
+          "kiwi": {
+            "present": true,
+            "keys": [
+              "kiwi_bloodmoney_name"
+            ],
+            "tokens": [
+              "bloodmoney"
+            ]
+          },
+          "wiki": {
+            "present": true,
+            "status": "live",
+            "availabilityNotes": [],
+            "hasDescription": true,
+            "hasNotes": false,
+            "wikiFetchedAt": "2026-10-21T15:32:33+00:00"
+          },
+          "tencent": {
+            "status": "live"
+          },
+          "telemetry": {
+            "status": null
+          },
+          "cdragon_diff": {
+            "removed": false
+          },
+          "tombstone": {
+            "removed": false
+          },
+          "existing_catalog": {
+            "slug": "combusting-interest",
+            "lifecycle": "active"
+          },
+          "resolution": {
+            "liveSources": [
+              "wiki",
+              "tencent"
+            ],
+            "disabledSources": [],
+            "removedSources": [
+              "release_manifest"
+            ]
+          },
+          "release_manifest": {
+            "patch": "26.21",
+            "listed": true,
+            "undoneBy": []
+          }
+        }
+      },
+      {
         "slug": "crack-open-that-egg",
         "augmentId": "ARAM_CrackOpenThatEgg",
         "name": "Crack Open That Egg",
@@ -3243,6 +2705,128 @@
         }
       },
       {
+        "slug": "crit-n-cast",
+        "augmentId": "CritNCast",
+        "name": "Crit 'n Cast",
+        "signals": {
+          "cdragon_registry": {
+            "present": true,
+            "augmentId": "CritNCast",
+            "definitionPlaceholder": false
+          },
+          "kiwi": {
+            "present": true,
+            "keys": [
+              "kiwi_critncast_name",
+              "kiwi_critncast_summary",
+              "kiwi_critncast_tooltip"
+            ],
+            "tokens": [
+              "critncast"
+            ]
+          },
+          "wiki": {
+            "present": true,
+            "status": "live",
+            "availabilityNotes": [],
+            "hasDescription": true,
+            "hasNotes": false,
+            "wikiFetchedAt": "2026-10-21T15:32:33+00:00"
+          },
+          "tencent": {
+            "status": null
+          },
+          "telemetry": {
+            "status": null
+          },
+          "cdragon_diff": {
+            "removed": false
+          },
+          "tombstone": {
+            "removed": false
+          },
+          "existing_catalog": {
+            "slug": "crit-n-cast",
+            "lifecycle": "active"
+          },
+          "resolution": {
+            "liveSources": [
+              "wiki"
+            ],
+            "disabledSources": [],
+            "removedSources": [
+              "release_manifest"
+            ]
+          },
+          "release_manifest": {
+            "patch": "26.21",
+            "listed": true,
+            "undoneBy": []
+          }
+        }
+      },
+      {
+        "slug": "critical-missile",
+        "augmentId": "CriticalMissile",
+        "name": "Critical Missile",
+        "signals": {
+          "cdragon_registry": {
+            "present": true,
+            "augmentId": "CriticalMissile",
+            "definitionPlaceholder": false
+          },
+          "kiwi": {
+            "present": true,
+            "keys": [
+              "kiwi_criticalmissile_name",
+              "kiwi_criticalmissile_summary",
+              "kiwi_criticalmissile_tooltip"
+            ],
+            "tokens": [
+              "criticalmissile"
+            ]
+          },
+          "wiki": {
+            "present": true,
+            "status": "live",
+            "availabilityNotes": [],
+            "hasDescription": true,
+            "hasNotes": false,
+            "wikiFetchedAt": "2026-10-21T15:32:33+00:00"
+          },
+          "tencent": {
+            "status": null
+          },
+          "telemetry": {
+            "status": null
+          },
+          "cdragon_diff": {
+            "removed": false
+          },
+          "tombstone": {
+            "removed": false
+          },
+          "existing_catalog": {
+            "slug": "critical-missile",
+            "lifecycle": "active"
+          },
+          "resolution": {
+            "liveSources": [
+              "wiki"
+            ],
+            "disabledSources": [],
+            "removedSources": [
+              "release_manifest"
+            ]
+          },
+          "release_manifest": {
+            "patch": "26.21",
+            "listed": true,
+            "undoneBy": []
+          }
+        }
+      },
+      {
         "slug": "demons-dance",
         "augmentId": "ARAM_DemonsDance",
         "name": "Demon's Dance",
@@ -3293,6 +2877,191 @@
               "tencent",
               "tombstone"
             ]
+          }
+        }
+      },
+      {
+        "slug": "dimension-shift",
+        "augmentId": "DimensionShift_Active",
+        "name": "Dimension Shift",
+        "signals": {
+          "cdragon_registry": {
+            "present": true,
+            "augmentId": "DimensionShift_Active",
+            "definitionPlaceholder": false
+          },
+          "kiwi": {
+            "present": true,
+            "keys": [
+              "kiwi_augment_dimensionshift_name",
+              "kiwi_augment_dimensionshift_summary",
+              "kiwi_augment_dimensionshift_tooltip"
+            ],
+            "tokens": [
+              "dimensionshift"
+            ]
+          },
+          "wiki": {
+            "present": true,
+            "status": "live",
+            "availabilityNotes": [],
+            "hasDescription": true,
+            "hasNotes": false,
+            "wikiFetchedAt": "2026-10-21T15:32:33+00:00"
+          },
+          "tencent": {
+            "status": "live"
+          },
+          "telemetry": {
+            "status": null
+          },
+          "cdragon_diff": {
+            "removed": false
+          },
+          "tombstone": {
+            "removed": false
+          },
+          "existing_catalog": {
+            "slug": "dimension-shift",
+            "lifecycle": "active"
+          },
+          "resolution": {
+            "liveSources": [
+              "wiki",
+              "tencent"
+            ],
+            "disabledSources": [],
+            "removedSources": [
+              "release_manifest"
+            ]
+          },
+          "release_manifest": {
+            "patch": "26.21",
+            "listed": true,
+            "undoneBy": []
+          }
+        }
+      },
+      {
+        "slug": "dropbear",
+        "augmentId": "ARAM_DropBear",
+        "name": "DropBear",
+        "signals": {
+          "cdragon_registry": {
+            "present": true,
+            "augmentId": "ARAM_DropBear",
+            "definitionPlaceholder": false
+          },
+          "kiwi": {
+            "present": true,
+            "keys": [
+              "kiwi_dropbear_name",
+              "kiwi_dropbear_summary",
+              "kiwi_dropbear_tooltip"
+            ],
+            "tokens": [
+              "dropbear"
+            ]
+          },
+          "wiki": {
+            "present": true,
+            "status": "live",
+            "availabilityNotes": [],
+            "hasDescription": true,
+            "hasNotes": false,
+            "wikiFetchedAt": "2026-10-21T15:32:33+00:00"
+          },
+          "tencent": {
+            "status": "live"
+          },
+          "telemetry": {
+            "status": null
+          },
+          "cdragon_diff": {
+            "removed": false
+          },
+          "tombstone": {
+            "removed": false
+          },
+          "existing_catalog": {
+            "slug": "dropbear",
+            "lifecycle": "active"
+          },
+          "resolution": {
+            "liveSources": [
+              "wiki",
+              "tencent"
+            ],
+            "disabledSources": [],
+            "removedSources": [
+              "release_manifest"
+            ]
+          },
+          "release_manifest": {
+            "patch": "26.21",
+            "listed": true,
+            "undoneBy": []
+          }
+        }
+      },
+      {
+        "slug": "dropkick",
+        "augmentId": "ARAM_Dropkick",
+        "name": "Dropkick",
+        "signals": {
+          "cdragon_registry": {
+            "present": true,
+            "augmentId": "ARAM_Dropkick",
+            "definitionPlaceholder": false
+          },
+          "kiwi": {
+            "present": true,
+            "keys": [
+              "kiwi_aram_dropkick_name",
+              "kiwi_augment_dropkick_summary",
+              "kiwi_augment_dropkick_tooltip"
+            ],
+            "tokens": [
+              "dropkick"
+            ]
+          },
+          "wiki": {
+            "present": true,
+            "status": "live",
+            "availabilityNotes": [],
+            "hasDescription": true,
+            "hasNotes": false,
+            "wikiFetchedAt": "2026-10-21T15:32:33+00:00"
+          },
+          "tencent": {
+            "status": null
+          },
+          "telemetry": {
+            "status": null
+          },
+          "cdragon_diff": {
+            "removed": false
+          },
+          "tombstone": {
+            "removed": false
+          },
+          "existing_catalog": {
+            "slug": "dropkick",
+            "lifecycle": "active"
+          },
+          "resolution": {
+            "liveSources": [
+              "wiki"
+            ],
+            "disabledSources": [],
+            "removedSources": [
+              "release_manifest"
+            ]
+          },
+          "release_manifest": {
+            "patch": "26.21",
+            "listed": true,
+            "undoneBy": []
           }
         }
       },
@@ -3400,6 +3169,67 @@
               "tencent",
               "tombstone"
             ]
+          }
+        }
+      },
+      {
+        "slug": "fan-the-hammer",
+        "augmentId": "ARAM_FanTheHammer",
+        "name": "Fan The Hammer",
+        "signals": {
+          "cdragon_registry": {
+            "present": true,
+            "augmentId": "ARAM_FanTheHammer",
+            "definitionPlaceholder": false
+          },
+          "kiwi": {
+            "present": true,
+            "keys": [
+              "kiwi_aram_fanthehammer_name",
+              "kiwi_fanthehammer_summary",
+              "kiwi_fanthehammer_tooltip"
+            ],
+            "tokens": [
+              "fanthehammer"
+            ]
+          },
+          "wiki": {
+            "present": true,
+            "status": "live",
+            "availabilityNotes": [],
+            "hasDescription": true,
+            "hasNotes": false,
+            "wikiFetchedAt": "2026-10-21T15:32:33+00:00"
+          },
+          "tencent": {
+            "status": null
+          },
+          "telemetry": {
+            "status": null
+          },
+          "cdragon_diff": {
+            "removed": false
+          },
+          "tombstone": {
+            "removed": false
+          },
+          "existing_catalog": {
+            "slug": "fan-the-hammer",
+            "lifecycle": "active"
+          },
+          "resolution": {
+            "liveSources": [
+              "wiki"
+            ],
+            "disabledSources": [],
+            "removedSources": [
+              "release_manifest"
+            ]
+          },
+          "release_manifest": {
+            "patch": "26.21",
+            "listed": true,
+            "undoneBy": []
           }
         }
       },
@@ -3785,6 +3615,126 @@
         }
       },
       {
+        "slug": "hide-on-bush",
+        "augmentId": "BrushPower",
+        "name": "Hide on Bush",
+        "signals": {
+          "cdragon_registry": {
+            "present": true,
+            "augmentId": "BrushPower",
+            "definitionPlaceholder": false
+          },
+          "kiwi": {
+            "present": true,
+            "keys": [
+              "kiwi_augment_brushpower_name",
+              "kiwi_augment_brushpower_summary",
+              "kiwi_augment_brushpower_tooltip"
+            ],
+            "tokens": [
+              "brushpower"
+            ]
+          },
+          "wiki": {
+            "present": true,
+            "status": "live",
+            "availabilityNotes": [],
+            "hasDescription": true,
+            "hasNotes": false,
+            "wikiFetchedAt": "2026-10-21T15:32:33+00:00"
+          },
+          "tencent": {
+            "status": "live"
+          },
+          "telemetry": {
+            "status": null
+          },
+          "cdragon_diff": {
+            "removed": false
+          },
+          "tombstone": {
+            "removed": false
+          },
+          "existing_catalog": {
+            "slug": "hide-on-bush",
+            "lifecycle": "active"
+          },
+          "resolution": {
+            "liveSources": [
+              "wiki",
+              "tencent"
+            ],
+            "disabledSources": [],
+            "removedSources": [
+              "release_manifest"
+            ]
+          },
+          "release_manifest": {
+            "patch": "26.21",
+            "listed": true,
+            "undoneBy": []
+          }
+        }
+      },
+      {
+        "slug": "high-roller",
+        "augmentId": "ARAM_HighRoller",
+        "name": "High Roller",
+        "signals": {
+          "cdragon_registry": {
+            "present": true,
+            "augmentId": "ARAM_HighRoller",
+            "definitionPlaceholder": false
+          },
+          "kiwi": {
+            "present": false,
+            "keys": [],
+            "tokens": []
+          },
+          "wiki": {
+            "present": true,
+            "status": "live",
+            "availabilityNotes": [],
+            "hasDescription": true,
+            "hasNotes": false,
+            "wikiFetchedAt": "2026-10-21T15:32:33+00:00"
+          },
+          "tencent": {
+            "status": "live"
+          },
+          "telemetry": {
+            "status": null
+          },
+          "cdragon_diff": {
+            "removed": true
+          },
+          "tombstone": {
+            "removed": true
+          },
+          "existing_catalog": {
+            "slug": "high-roller",
+            "lifecycle": "active"
+          },
+          "resolution": {
+            "liveSources": [
+              "wiki",
+              "tencent"
+            ],
+            "disabledSources": [],
+            "removedSources": [
+              "cdragon_diff",
+              "release_manifest",
+              "tombstone"
+            ]
+          },
+          "release_manifest": {
+            "patch": "26.21",
+            "listed": true,
+            "undoneBy": []
+          }
+        }
+      },
+      {
         "slug": "holy-fire",
         "augmentId": "ARAM_HolyFire",
         "name": "Holy Fire",
@@ -4104,30 +4054,36 @@
         }
       },
       {
-        "slug": "pat-on-the-back",
-        "augmentId": null,
-        "name": "Pat On The Back",
+        "slug": "our-healing",
+        "augmentId": "Equilibrium",
+        "name": "Our Healing",
         "signals": {
           "cdragon_registry": {
-            "present": false,
-            "augmentId": null,
+            "present": true,
+            "augmentId": "Equilibrium",
             "definitionPlaceholder": false
           },
           "kiwi": {
-            "present": false,
-            "keys": [],
-            "tokens": []
+            "present": true,
+            "keys": [
+              "kiwi_augment_equilibrium_name",
+              "kiwi_augment_equilibrium_summary",
+              "kiwi_augment_equilibrium_tooltip"
+            ],
+            "tokens": [
+              "equilibrium"
+            ]
           },
           "wiki": {
-            "present": false,
-            "status": "absent",
+            "present": true,
+            "status": "live",
             "availabilityNotes": [],
-            "hasDescription": false,
+            "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": null
+            "wikiFetchedAt": "2026-10-21T15:32:33+00:00"
           },
           "tencent": {
-            "status": null
+            "status": "live"
           },
           "telemetry": {
             "status": null
@@ -4136,18 +4092,26 @@
             "removed": false
           },
           "tombstone": {
-            "removed": true
+            "removed": false
           },
           "existing_catalog": {
-            "slug": "pat-on-the-back",
-            "lifecycle": "removed"
+            "slug": "our-healing",
+            "lifecycle": "active"
           },
           "resolution": {
-            "liveSources": [],
+            "liveSources": [
+              "wiki",
+              "tencent"
+            ],
             "disabledSources": [],
             "removedSources": [
-              "tombstone"
+              "release_manifest"
             ]
+          },
+          "release_manifest": {
+            "patch": "26.21",
+            "listed": true,
+            "undoneBy": []
           }
         }
       },
@@ -4207,13 +4171,13 @@
         }
       },
       {
-        "slug": "pursuit-of-power",
-        "augmentId": null,
-        "name": "Pursuit of Power",
+        "slug": "poro-stampede",
+        "augmentId": "PoroCharge_Active",
+        "name": "Poro Stampede",
         "signals": {
           "cdragon_registry": {
-            "present": false,
-            "augmentId": null,
+            "present": true,
+            "augmentId": "PoroCharge_Active",
             "definitionPlaceholder": false
           },
           "kiwi": {
@@ -4222,15 +4186,15 @@
             "tokens": []
           },
           "wiki": {
-            "present": false,
-            "status": "absent",
+            "present": true,
+            "status": "live",
             "availabilityNotes": [],
-            "hasDescription": false,
+            "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": null
+            "wikiFetchedAt": "2026-10-21T15:32:33+00:00"
           },
           "tencent": {
-            "status": null
+            "status": "live"
           },
           "telemetry": {
             "status": null
@@ -4239,18 +4203,26 @@
             "removed": false
           },
           "tombstone": {
-            "removed": true
+            "removed": false
           },
           "existing_catalog": {
-            "slug": "pursuit-of-power",
-            "lifecycle": "removed"
+            "slug": "poro-stampede",
+            "lifecycle": "active"
           },
           "resolution": {
-            "liveSources": [],
+            "liveSources": [
+              "wiki",
+              "tencent"
+            ],
             "disabledSources": [],
             "removedSources": [
-              "tombstone"
+              "release_manifest"
             ]
+          },
+          "release_manifest": {
+            "patch": "26.21",
+            "listed": true,
+            "undoneBy": []
           }
         }
       },
@@ -4635,6 +4607,67 @@
         }
       },
       {
+        "slug": "spiritual-purification",
+        "augmentId": "ARAM_SpiritualPurification",
+        "name": "Spiritual Purification",
+        "signals": {
+          "cdragon_registry": {
+            "present": true,
+            "augmentId": "ARAM_SpiritualPurification",
+            "definitionPlaceholder": false
+          },
+          "kiwi": {
+            "present": true,
+            "keys": [
+              "kiwi_aram_spiritualpurification_name",
+              "kiwi_spiritualpurification_summary",
+              "kiwi_spiritualpurification_tooltip"
+            ],
+            "tokens": [
+              "spiritualpurification"
+            ]
+          },
+          "wiki": {
+            "present": true,
+            "status": "live",
+            "availabilityNotes": [],
+            "hasDescription": true,
+            "hasNotes": false,
+            "wikiFetchedAt": "2026-10-21T15:32:33+00:00"
+          },
+          "tencent": {
+            "status": null
+          },
+          "telemetry": {
+            "status": null
+          },
+          "cdragon_diff": {
+            "removed": false
+          },
+          "tombstone": {
+            "removed": false
+          },
+          "existing_catalog": {
+            "slug": "spiritual-purification",
+            "lifecycle": "active"
+          },
+          "resolution": {
+            "liveSources": [
+              "wiki"
+            ],
+            "disabledSources": [],
+            "removedSources": [
+              "release_manifest"
+            ]
+          },
+          "release_manifest": {
+            "patch": "26.21",
+            "listed": true,
+            "undoneBy": []
+          }
+        }
+      },
+      {
         "slug": "support-main",
         "augmentId": null,
         "name": "Quest: Support Main",
@@ -4947,6 +4980,67 @@
         }
       },
       {
+        "slug": "ult-bot",
+        "augmentId": "SkipTheBasics",
+        "name": "Ult Bot",
+        "signals": {
+          "cdragon_registry": {
+            "present": true,
+            "augmentId": "SkipTheBasics",
+            "definitionPlaceholder": false
+          },
+          "kiwi": {
+            "present": true,
+            "keys": [
+              "kiwi_aram_skipthebasics_name",
+              "kiwi_aram_skipthebasics_tooltip"
+            ],
+            "tokens": [
+              "skipthebasics"
+            ]
+          },
+          "wiki": {
+            "present": true,
+            "status": "live",
+            "availabilityNotes": [],
+            "hasDescription": true,
+            "hasNotes": false,
+            "wikiFetchedAt": "2026-10-21T15:32:33+00:00"
+          },
+          "tencent": {
+            "status": "live"
+          },
+          "telemetry": {
+            "status": null
+          },
+          "cdragon_diff": {
+            "removed": false
+          },
+          "tombstone": {
+            "removed": false
+          },
+          "existing_catalog": {
+            "slug": "ult-bot",
+            "lifecycle": "active"
+          },
+          "resolution": {
+            "liveSources": [
+              "wiki",
+              "tencent"
+            ],
+            "disabledSources": [],
+            "removedSources": [
+              "release_manifest"
+            ]
+          },
+          "release_manifest": {
+            "patch": "26.21",
+            "listed": true,
+            "undoneBy": []
+          }
+        }
+      },
+      {
         "slug": "upgrade-cutlass",
         "augmentId": "ARAM_Upgrade_Cutlass",
         "name": "Upgrade Cutlass",
@@ -5051,62 +5145,6 @@
             "disabledSources": [],
             "removedSources": [
               "tencent",
-              "tombstone"
-            ]
-          }
-        }
-      },
-      {
-        "slug": "upgrade-sword-of-blossoming-dawn",
-        "augmentId": "Upgrade_SwordOfBlossom",
-        "name": "Upgrade Sword of Blossoming Dawn",
-        "signals": {
-          "cdragon_registry": {
-            "present": true,
-            "augmentId": "Upgrade_SwordOfBlossom",
-            "definitionPlaceholder": false
-          },
-          "kiwi": {
-            "present": true,
-            "keys": [
-              "kiwi_upgrade_swordofblossom_name",
-              "kiwi_upgrade_swordofblossom_summary",
-              "kiwi_upgrade_swordofblossom_tooltip"
-            ],
-            "tokens": [
-              "upgradeswordofblossom"
-            ]
-          },
-          "wiki": {
-            "present": true,
-            "status": "live",
-            "availabilityNotes": [],
-            "hasDescription": true,
-            "hasNotes": false,
-            "wikiFetchedAt": "2026-09-10T09:00:15+00:00"
-          },
-          "tencent": {
-            "status": null
-          },
-          "telemetry": {
-            "status": null
-          },
-          "cdragon_diff": {
-            "removed": false
-          },
-          "tombstone": {
-            "removed": true
-          },
-          "existing_catalog": {
-            "slug": "upgrade-sword-of-blossoming-dawn",
-            "lifecycle": "removed"
-          },
-          "resolution": {
-            "liveSources": [
-              "wiki"
-            ],
-            "disabledSources": [],
-            "removedSources": [
               "tombstone"
             ]
           }

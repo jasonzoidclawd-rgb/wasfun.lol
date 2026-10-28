@@ -27,7 +27,8 @@ ROOT = Path(__file__).resolve().parent.parent
 SCRIPT = ROOT / "scripts" / "update-data.sh"
 LOCALE_STEP = "scripts/enrich_locale_names.py"
 PUBLISH_STEP = "scripts/export_public_catalog.py"
-LOCALES = ("zh_TW", "zh_CN", "ja", "ko")
+sys.path.insert(0, str(ROOT / "scripts"))
+from locale_registry import SUFFIXES as LOCALES  # noqa: E402
 BREAKERS = (
     "draw-your-sword", "jeweled-gauntlet", "master-of-duality", "mystic-punch",
     "tap-dancer", "marksmage", "slow-and-steady", "vulnerability",
@@ -60,6 +61,11 @@ class LocaleEnrichmentRequiredTests(unittest.TestCase):
             sandbox = Path(tmp)
             (sandbox / "scripts").mkdir()
             shutil.copy(SCRIPT, sandbox / "scripts" / "update-data.sh")
+            # The inline coverage gate reads the language list from the registry.
+            for helper in ("locale_registry.py", "data_paths.py"):
+                shutil.copy(ROOT / "scripts" / helper, sandbox / "scripts" / helper)
+            (sandbox / "src" / "i18n").mkdir(parents=True)
+            shutil.copy(ROOT / "src" / "i18n" / "locales.json", sandbox / "src" / "i18n" / "locales.json")
             bin_dir = sandbox / "bin"
             bin_dir.mkdir()
             for name, body in (("python3", PYTHON_STUB), ("npx", NPX_STUB)):

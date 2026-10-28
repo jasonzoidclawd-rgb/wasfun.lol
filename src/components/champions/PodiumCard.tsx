@@ -1,5 +1,6 @@
 import { Link } from "@/i18n/navigation";
 import { Delta } from "@/components/ui/broadcast";
+import { EntityFrame } from "@/components/entities/EntityFrame";
 
 export type PodiumChampion = {
   slug: string;
@@ -12,26 +13,37 @@ export type PodiumChampion = {
 };
 
 /** S+ card (Broadcast): big rank watermark, icon, name, roles, WR with change, and a plan link. */
-export function PodiumCard({ c, openPlan, deltaTitle }: { c: PodiumChampion; openPlan: string; deltaTitle?: string }) {
+export function PodiumCard({
+  c,
+  openPlan,
+  deltaTitle,
+  gradeLabel,
+}: {
+  c: PodiumChampion;
+  openPlan: string;
+  deltaTitle?: string;
+  gradeLabel?: string;
+}) {
   return (
     <div className="bc-card bc-card-hover flex flex-col">
-      <Link href={`/champions/${c.slug}`} className="relative flex flex-col gap-3.5 overflow-hidden px-4 pb-3 pt-4 text-left">
+      <Link href={`/champions/${c.slug}`} className="relative flex flex-1 flex-col gap-3.5 overflow-hidden px-4 pb-3 pt-4 text-left">
         <span aria-hidden="true" className="absolute right-3.5 top-2.5 font-display text-[54px] font-extrabold leading-none text-[#2a2537]">
           {c.rank}
         </span>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={c.icon} alt="" width={60} height={60} className="relative h-[60px] w-[60px] bg-[#1f1b2a]" />
+        <EntityFrame src={c.icon} name={c.name} grade="S+" label={gradeLabel} size={60} />
         <span className="relative block">
           <span className="block font-display text-[21px] font-bold uppercase leading-[1.05] text-[var(--color-text-primary)]">{c.name}</span>
           <span className="mt-[5px] block text-[13px] font-medium leading-[1.3] text-[var(--color-text-muted)]">{c.roles}</span>
         </span>
         {c.winRate != null && (
-          <span className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+          <span className="flex flex-col items-start gap-1.5">
             <span className="flex items-baseline gap-1">
               <span className="font-display text-4xl font-extrabold leading-none text-[var(--color-text-primary)]">{c.winRate.toFixed(1)}</span>
               <span className="font-display text-[13px] font-bold uppercase leading-none tracking-[.08em] text-[var(--color-text-muted)]">% WR</span>
             </span>
-            <Delta value={c.delta} className="text-base" title={deltaTitle} />
+            <span className="block min-h-4">
+              <Delta value={c.delta} className="text-base" title={deltaTitle} />
+            </span>
           </span>
         )}
       </Link>

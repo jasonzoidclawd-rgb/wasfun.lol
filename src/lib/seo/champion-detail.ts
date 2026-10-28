@@ -1,6 +1,8 @@
 import type { ChampionDetailChampion } from "@/lib/champions/detail-data";
 
 type ChampionDetailJsonLdOptions = {
+  /** Other names players search it by (public/data/aliases, shown aliases only). */
+  alternateNames?: string[];
   url: string;
   homeUrl: string;
   championsUrl: string;
@@ -33,7 +35,7 @@ export function buildChampionDetailJsonLd(
 ): Record<string, unknown> {
   const description =
     options.description?.trim() ||
-    `${options.name} champion details for League of Legends Arena Mayhem.`;
+    `${options.name} champion details for League of Legends ARAM: Mayhem.`;
   const championId = `${options.url}#champion`;
   const winRate = formatRate(champion.win_rate);
   const pickRate = formatRate(champion.pick_rate);
@@ -96,6 +98,7 @@ export function buildChampionDetailJsonLd(
         "@id": championId,
         name: options.name,
         identifier: champion.slug,
+        ...(options.alternateNames?.length ? { alternateName: options.alternateNames } : {}),
         description,
         inLanguage: locale,
         ...(champion.title ? { additionalName: champion.title } : {}),

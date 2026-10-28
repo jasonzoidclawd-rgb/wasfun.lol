@@ -23,30 +23,11 @@ PATCH_EVENTS_PATH = INTERNAL_DATA_DIR / "patch-events.json"
 CDRAGON_SNAPSHOT_PATH = INTERNAL_DATA_DIR / "cdragon-augment-latest.json"
 
 
-REMOVED_TOMBSTONES = {
-    "upgrade-sword-of-blossoming-dawn": {
-        "slug": "upgrade-sword-of-blossoming-dawn",
-        "name": "Upgrade Sword of Blossoming Dawn",
-        "rarity": "prismatic",
-        "win_rate": None,
-        "icon": "https://arammayhem.com/augments/Upgrade_Sword_of_Blossoming_Dawn_mayhem_augment.webp",
-        "name_zh_CN": "升级：破晓绽放之剑",
-        "name_zh_TW": "升級：破曉綻放之劍",
-        "name_ja": "花咲く夜明けの剣 アップグレード",
-        "name_ko": "Upgrade Sword of Blossoming Dawn",
-        "wikiDescription": (
-            "Gain 100% Attack Speed. When you have Sword of Blossoming Dawn, "
-            "your attacks against champions deal 50% damage but increase "
-            "Sword of Blossoming Dawn's healing by 250%."
-        ),
-        "kit_tags": ["attack", "on_hit", "heal_shield"],
-        "flags": {
-            "system_breaker": False,
-            "lifecycle": "removed",
-        },
-        "type": "standalone",
-    },
-}
+# Removals kept on purpose, not by a latch: an entry here is never released by provider games. Empty since
+# 2026-10-25: its only entry, Upgrade Sword of Blossoming Dawn, came from a June player report about the sword
+# item (never a Riot notice) and was contradicted on 26.21 by the game files, the wiki and 70,540 provider games.
+# Add an entry only for a removal a Riot source states and a current source still contradicts.
+REMOVED_TOMBSTONES: dict[str, dict] = {}
 
 
 LOCALIZED_NAME_FIXES = {

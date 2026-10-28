@@ -1,7 +1,9 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { AugmentIcon } from "@/components/augments/AugmentIcon";
-import { Delta } from "@/components/ui/broadcast";
+import { LetterChip } from "@/components/grades/LetterChip";
+import { Delta, DeltaHead } from "@/components/ui/broadcast";
+import type { TierLetter } from "@/lib/stats/tier-letter";
 
 const KIT_TAGS = new Set([
   "attack",
@@ -30,6 +32,9 @@ export type ChampionOverviewAugment = {
   pr: number | null;
   wrDay: number | null;
   prDay: number | null;
+  /** the provider's tier across all champions, S+ to C (tag metadata); absent when it gave none */
+  letter?: TierLetter | null;
+  outlined?: boolean;
 };
 
 export type ChampionOverviewStat = {
@@ -72,9 +77,9 @@ function StatCell({
 /**
  * Champion Overview from the canonical standalone prototype:
  * curated kit-fit augments on the left, Kit + Base stats on the right, and a
- * single route into the dedicated Plan surface. Global augment WR/PR stays
- * public only while its kill switch is on; champion-specific synergy remains
- * outside this component and member-gated.
+ * single route into the dedicated Plan surface. Augment WR/PR stay public
+ * only while their kill switch is on; they are the champion's own when
+ * `ownStats` (champion-specific provider rows), else all-champion values.
  */
 export async function ChampionOverview({
   championName,
@@ -83,6 +88,8 @@ export async function ChampionOverview({
   stats,
   augments,
   statsOn,
+  ownStats = false,
+  deltaTitle = null,
 }: {
   championName: string;
   championSlug: string;
@@ -90,10 +97,14 @@ export async function ChampionOverview({
   stats: ChampionOverviewStat[];
   augments: ChampionOverviewAugment[];
   statsOn: boolean;
+  ownStats?: boolean;
+  /** "Change since the previous update, Oct 25"; null when no change was measured */
+  deltaTitle?: string | null;
 }) {
   const t = await getTranslations("champion");
   const tb = await getTranslations("bc");
   const ta = await getTranslations("augList");
+  const tp = await getTranslations("pick");
 
   const kitLabel = (tag: string) => (KIT_TAGS.has(tag) ? tb(`kitTag.${tag}`) : tag);
   const rarityLabel = (rarity: string) => (RARITIES.has(rarity) ? tb(`rarity.${rarity}`) : rarity);
@@ -116,7 +127,7 @@ export async function ChampionOverview({
           {t("overviewSynergyTitle")}
         </h2>
         <p className="mb-2.5 mt-1.5 text-[14.5px] leading-[1.5] text-[var(--color-text-muted)]">
-          {t("overviewSynergyLead")}
+          {ownStats ? t("overviewSynergyLeadOwn", { champion: championName }) : t("overviewSynergyLead")}
         </p>
 
         {statsOn && augments.length > 0 && (
@@ -125,11 +136,11 @@ export async function ChampionOverview({
             <span />
             <span className="grid grid-cols-[minmax(0,1fr)_38px] gap-x-2 md:grid-cols-[minmax(0,1fr)_46px]">
               <span className="text-right text-[var(--color-text-primary)]">{tb("wr")}</span>
-              <span>{tb("day")}</span>
+              {ownStats ? <span /> : <DeltaHead title={deltaTitle} />}
             </span>
             <span className="grid grid-cols-[minmax(0,1fr)_38px] gap-x-2 md:grid-cols-[minmax(0,1fr)_46px]">
               <span className="text-right text-[var(--color-text-primary)]">{tb("pr")}</span>
-              <span>{tb("day")}</span>
+              {ownStats ? <span /> : <DeltaHead title={deltaTitle} />}
             </span>
           </div>
         )}
@@ -149,8 +160,18 @@ export async function ChampionOverview({
                     <AugmentIcon src={a.icon} name={a.name} rarity={a.rarity} label={rarityLabel(a.rarity)} size={44} />
                   </span>
                   <span className="min-w-0">
-                    <span className="block truncate font-display text-[19px] font-bold uppercase leading-[1.1] text-[var(--color-text-primary)]">
-                      {a.name}
+                    <span className="flex items-center gap-2">
+                      {statsOn && a.letter && (
+                        <LetterChip
+                          letter={a.letter}
+                          thin={!!a.outlined}
+                          size="sm"
+                          label={tp(a.outlined ? "gradeLabelThin" : "gradeLabel", { letter: a.letter })}
+                        />
+                      )}
+                      <span className="block truncate font-display text-[19px] font-bold uppercase leading-[1.1] text-[var(--color-text-primary)]">
+                        {a.name}
+                      </span>
                     </span>
                     <span className="mt-[3px] block truncate text-[13px] font-medium leading-[1.3] text-[var(--color-text-muted)]">
                       {augmentMeta(a)}
@@ -168,7 +189,7 @@ export async function ChampionOverview({
           </ol>
         ) : (
           <p className="mt-2 text-[15px] font-medium leading-[1.5] text-[var(--color-text-secondary)]">
-            {t("overviewNoSynergy", { champion: championName })}
+            {t(ownStats ? "overviewNoSynergyOwn" : "overviewNoSynergy", { champion: championName })}
           </p>
         )}
 

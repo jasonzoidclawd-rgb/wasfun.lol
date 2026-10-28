@@ -22,7 +22,7 @@ export const CONTACT_EMAIL =
  * "Last updated" stamp shown on Terms and Privacy. Bump when the operator
  * reviews and revises the legal copy. ISO date, rendered per-locale.
  */
-export const LEGAL_LAST_UPDATED = "2026-06-20";
+export const LEGAL_LAST_UPDATED = "2026-10-26";
 
 import { routing, type Locale } from "@/i18n/routing";
 
@@ -38,10 +38,35 @@ export function localizedUrl(path: string, locale: Locale = routing.defaultLocal
 
 /**
  * hreflang alternates map for a path across every supported locale, for use in
- * Next.js `alternates.languages` and sitemap entries.
+ * Next.js `alternates.languages` and sitemap entries. x-default (the page for
+ * searchers whose language the site lacks) is the unprefixed English URL.
  */
 export function languageAlternates(path: string): Record<string, string> {
-  return Object.fromEntries(
-    routing.locales.map((locale) => [locale, localizedUrl(path, locale)]),
-  );
+  return {
+    ...Object.fromEntries(
+      routing.locales.map((locale) => [locale, localizedUrl(path, locale)]),
+    ),
+    "x-default": localizedUrl(path, routing.defaultLocale),
+  };
+}
+
+/**
+ * Search-engine ownership tokens (Google Search Console, Bing Webmaster Tools,
+ * Naver Search Advisor, Yandex Webmaster), set in the Vercel environment once
+ * the owner registers the site. Unset ones add no tag. Google can also be
+ * verified with a DNS TXT record instead, which needs no deploy.
+ */
+export function searchVerification(): {
+  google?: string;
+  yandex?: string;
+  other?: Record<string, string>;
+} {
+  const other: Record<string, string> = {};
+  if (process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION) other["msvalidate.01"] = process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION;
+  if (process.env.NEXT_PUBLIC_NAVER_SITE_VERIFICATION) other["naver-site-verification"] = process.env.NEXT_PUBLIC_NAVER_SITE_VERIFICATION;
+  return {
+    ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } : {}),
+    ...(process.env.NEXT_PUBLIC_YANDEX_VERIFICATION ? { yandex: process.env.NEXT_PUBLIC_YANDEX_VERIFICATION } : {}),
+    ...(Object.keys(other).length ? { other } : {}),
+  };
 }

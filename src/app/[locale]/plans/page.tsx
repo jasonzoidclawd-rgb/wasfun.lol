@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import type { Locale } from "@/i18n/routing";
 import { PLAN_FEATURES, planCatalog, type PlanTier } from "@/lib/plans/config";
 import { plansEnabled } from "@/lib/plans/flags";
-import { languageAlternates, localizedUrl } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 
 // Rendered per request so the flag and prices are read at runtime, not baked in.
 export const dynamic = "force-dynamic";
@@ -12,11 +11,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "plans" });
-  return {
-    title: t("title"),
-    description: t("lead"),
-    alternates: { canonical: localizedUrl("/plans", locale as Locale), languages: languageAlternates("/plans") },
-  };
+  return pageMetadata({ locale, path: "/plans", title: t("title"), description: t("lead") });
 }
 
 /**
