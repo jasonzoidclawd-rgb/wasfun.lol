@@ -11,9 +11,11 @@ afterEach(() => {
 const stats: AugmentStats = {
   patch: "26.20",
   dataDate: "2026-10-09",
+  previousDate: null,
   byId: new Map([
-    ["WarlockJuicebox", { wr: 59.73, pr: 44.0, wrDay: null, prDay: null, thin: false }],
-    ["ARAM_Terror", { wr: 46.78, pr: 2.42, wrDay: null, prDay: null, thin: false }],
+    ["WarlockJuicebox", { wr: 59.73, pr: 44.0, wrDay: null, prDay: null, thin: false, tier: "S+" }],
+    ["ARAM_Terror", { wr: 46.78, pr: 2.42, wrDay: null, prDay: null, thin: false, tier: null }],
+    ["ARAM_Few", { wr: 51.0, pr: 0.3, wrDay: null, prDay: null, thin: true, tier: "S" }],
   ]),
 };
 
@@ -35,30 +37,39 @@ const pack: Pick<ScorePack, "tierLists" | "catalog"> = {
 };
 
 describe("buildAugmentTagIndex", () => {
-  test("a graded augment carries its letter and the feed's own rates", () => {
+  test("an augment carries the provider's tier (S+ to C, as on champion pages) and the feed's own rates", () => {
     const index = buildAugmentTagIndex(stats, pack)!;
     expect(index.patch).toBe("26.20");
     expect(index.dataDate).toBe("2026-10-09");
-    expect(index.byId.get("WarlockJuicebox")).toEqual({ letter: "S", outlined: false, wr: 59.73, pr: 44.0 });
+    expect(index.byId.get("WarlockJuicebox")).toEqual({ letter: "S+", outlined: false, wr: 59.73, pr: 44.0 });
     expect(index.bySlug.get("warlock-juicebox")).toBe(index.byId.get("WarlockJuicebox"));
   });
 
-  test("rates without a letter are still metadata; a letter without a stats row keeps the option's numbers", () => {
+  test("the site's own model grade never reaches the tag: its S to D letters are another scale", () => {
+    // pack grades WarlockJuicebox "S"; the tag shows the provider's "S+"
+    expect(buildAugmentTagIndex(stats, pack)!.byId.get("WarlockJuicebox")?.letter).toBe("S+");
+  });
+
+  test("a tier on too few games is outlined", () => {
+    expect(buildAugmentTagIndex(stats, null)!.byId.get("ARAM_Few")).toEqual({ letter: "S", outlined: true, wr: 51.0, pr: 0.3 });
+  });
+
+  test("rates without a tier are still metadata; an option without a stats row keeps its numbers and gets no letter", () => {
     const index = buildAugmentTagIndex(stats, pack)!;
     expect(index.byId.get("ARAM_Terror")).toEqual({ letter: null, outlined: false, wr: 46.78, pr: 2.42 });
-    expect(index.byId.get("DoubleStrike")).toEqual({ letter: "B", outlined: true, wr: 52.1, pr: 3.0 });
+    expect(index.byId.get("DoubleStrike")).toEqual({ letter: null, outlined: false, wr: 52.1, pr: 3.0 });
   });
 
   test("an augment in neither source has no metadata, which reads as 'no games measured yet'", () => {
     const index = buildAugmentTagIndex(stats, pack)!;
     expect(metaFor(index, { augmentId: "Quest_UltraHydra", slug: "ultra-hydra" })).toBeNull();
-    expect(metaFor(index, { slug: "warlock-juicebox" })?.letter).toBe("S");
+    expect(metaFor(index, { slug: "warlock-juicebox" })?.letter).toBe("S+");
     expect(metaFor(index, { augmentId: "ARAM_Terror" })?.wr).toBe(46.78);
   });
 
   test("works from the stats feed alone when no pack is built", () => {
     const index = buildAugmentTagIndex(stats, null)!;
-    expect(index.byId.get("WarlockJuicebox")).toEqual({ letter: null, outlined: false, wr: 59.73, pr: 44.0 });
+    expect(index.byId.get("WarlockJuicebox")).toEqual({ letter: "S+", outlined: false, wr: 59.73, pr: 44.0 });
     expect(index.bySlug.size).toBe(0);
     expect(buildAugmentTagIndex(null, null)).toBeNull();
   });

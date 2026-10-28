@@ -37,7 +37,7 @@ const pct = (name: string, scope: string): number => {
 };
 
 describe("letter chip contrast", () => {
-  const GRADE_CLASS = ["tier-strong", "tier-good", "tier-avg", "tier-weak"];
+  const GRADE_CLASS = ["tier-god", "tier-strong", "tier-good", "tier-avg", "tier-weak"];
   // the chip's fill is the grade colour at 14% over the card (.tier-* --tier-fill)
   for (const [theme, scope, inkMix, cardBg] of [
     ["dark", ":root {\n  --font-tier", "#ffffff", "#13111b"],
@@ -56,7 +56,9 @@ describe("letter chip contrast", () => {
   }
 
   test("one palette per letter: the chip wears the champion tier badge for its letter", () => {
-    const html = (letter: "S" | "A" | "B" | "C" | "D") => renderToStaticMarkup(createElement(LetterChip, { letter, label: letter }));
+    const html = (letter: "S+" | "S" | "A" | "B" | "C" | "D") => renderToStaticMarkup(createElement(LetterChip, { letter, label: letter }));
+    expect(html("S+")).toMatch(/class="grade-chip tier-god /);
+    expect(html("S+")).toContain(">S+<");
     expect(html("S")).toMatch(/class="grade-chip tier-strong /);
     expect(html("A")).toMatch(/class="grade-chip tier-good /);
     expect(html("B")).toMatch(/class="grade-chip tier-avg /);

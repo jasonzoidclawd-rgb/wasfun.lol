@@ -24,8 +24,8 @@ describe("augment stats", () => {
     const today = { patch: "26.19", dataDate: "2026-09-25", rows: [{ augmentId: "A", winRate: 55.2, pickRate: 10, availability: "live" }, { augmentId: "B", winRate: 50, pickRate: 5, availability: "live" }] };
     const prev = { patch: "26.19", dataDate: "2026-09-24", rows: [{ augmentId: "A", winRate: 54.0, pickRate: 10.4, availability: "live" }] };
     const s = buildAugmentStats(today, prev, "2026-09-22T18:00:00Z");
-    expect(s.byId.get("A")).toEqual({ wr: 55.2, pr: 10, wrDay: 1.2, prDay: -0.4, thin: false });
-    expect(s.byId.get("B")).toEqual({ wr: 50, pr: 5, wrDay: null, prDay: null, thin: false });
+    expect(s.byId.get("A")).toEqual({ wr: 55.2, pr: 10, wrDay: 1.2, prDay: -0.4, thin: false, tier: null });
+    expect(s.byId.get("B")).toEqual({ wr: 50, pr: 5, wrDay: null, prDay: null, thin: false, tier: null });
     expect(buildAugmentStats(today, null).byId.get("A")?.wrDay).toBeNull();
   });
 
@@ -49,6 +49,14 @@ describe("augment stats", () => {
     // the feed's own day and later days are never a comparison
     expect(previousSnapshotDays(days, "2026-10-25")).toEqual(["2026-10-24", "2026-10-20", "2026-10-19"]);
     expect(previousSnapshotDays(["2026-10-07"], "2026-10-27")).toEqual([]);
+  });
+
+  it("carries the provider's tier 1 to 5 as the champion pages' S+ to C, and no letter for a tier it does not know", () => {
+    const row = (augmentId: string, sourceTier?: number | null) => ({ augmentId, winRate: 50, pickRate: 1, availability: "live", sourceTier });
+    const rows = [row("T1", 1), row("T2", 2), row("T3", 3), row("T4", 4), row("T5", 5), row("T0", 0), row("T6", 6), row("TN", null), row("TU")];
+    const s = buildAugmentStats({ patch: "26.21", rows }, null);
+    expect(["T1", "T2", "T3", "T4", "T5"].map((id) => s.byId.get(id)?.tier)).toEqual(["S+", "S", "A", "B", "C"]);
+    for (const id of ["T0", "T6", "TN", "TU"]) expect(s.byId.get(id)?.tier, id).toBeNull();
   });
 
   it("marks a rate measured on fewer than 400 games as thin, and never guesses when the games are unknown", () => {

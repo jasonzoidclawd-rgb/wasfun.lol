@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { loadBuildFeed } from "@/lib/data/build-feed";
 import { augmentStatsEnabled } from "@/lib/stats/kill-switch";
+import { tierLetter } from "@/lib/stats/tier-letter";
 import { PICK_MIN_GAMES } from "@/lib/augments/pick-stages";
 import { computeChampionBuilds, type ChampionBuilds, type FeedBuilds } from "@/lib/champions/champion-builds";
 import { computeChampionLoadout, type ChampionLoadout, type FeedLoadout, type SpellCatalogRow } from "@/lib/champions/champion-loadout";
@@ -59,9 +60,7 @@ export type ChampionStatsFeed = {
   champions: Record<string, FeedChampion>;
 };
 
-/** Provider tier 1..5 as our grade letters (scripts/champion_catalog_provider.py TIER_BY_SOURCE_TIER). */
-const TIER_LETTER: Record<number, string> = { 1: "S+", 2: "S", 3: "A", 4: "B", 5: "C" };
-export const tierLetter = (tier: number | null | undefined) => (tier != null ? (TIER_LETTER[tier] ?? null) : null);
+export { tierLetter };
 
 /** Display order; a field the feed lacks is skipped, a field not listed here is not shown. */
 export const PROFILE_ORDER = [

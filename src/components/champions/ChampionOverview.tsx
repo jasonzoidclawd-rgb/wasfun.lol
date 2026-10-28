@@ -3,7 +3,7 @@ import { Link } from "@/i18n/navigation";
 import { AugmentIcon } from "@/components/augments/AugmentIcon";
 import { LetterChip } from "@/components/grades/LetterChip";
 import { Delta, DeltaHead } from "@/components/ui/broadcast";
-import type { Letter } from "@/lib/score/grade";
+import type { TierLetter } from "@/lib/stats/tier-letter";
 
 const KIT_TAGS = new Set([
   "attack",
@@ -32,8 +32,8 @@ export type ChampionOverviewAugment = {
   pr: number | null;
   wrDay: number | null;
   prDay: number | null;
-  /** the tier list's letter across all champions (tag metadata); absent when ungraded */
-  letter?: Letter | null;
+  /** the provider's tier across all champions, S+ to C (tag metadata); absent when it gave none */
+  letter?: TierLetter | null;
   outlined?: boolean;
 };
 

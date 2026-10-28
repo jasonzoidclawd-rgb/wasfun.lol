@@ -45,10 +45,11 @@ describe("champion plan full public WR/PR", () => {
     const stats: AugmentStats = {
       patch: "26.19",
       dataDate: "2026-09-25",
+      previousDate: null,
       byId: new Map(
         payload.rarities.prismatic.map((card, i) => [
           card.id,
-          { wr: 55 + i, pr: 20 + i, wrDay: 0.1, prDay: -0.1, thin: false },
+          { wr: 55 + i, pr: 20 + i, wrDay: 0.1, prDay: -0.1, thin: false, tier: null },
         ]),
       ),
     };
@@ -83,9 +84,10 @@ describe("champion plan full public WR/PR", () => {
     const stats: AugmentStats = {
       patch: "26.19",
       dataDate: "2026-09-25",
+      previousDate: null,
       byId: new Map([
-        ["A0", { wr: 58, pr: 31, wrDay: null, prDay: null, thin: false }],
-        ["A1", { wr: 57, pr: 29, wrDay: null, prDay: null, thin: false }],
+        ["A0", { wr: 58, pr: 31, wrDay: null, prDay: null, thin: false, tier: null }],
+        ["A1", { wr: 57, pr: 29, wrDay: null, prDay: null, thin: false, tier: null }],
       ]),
     };
 
@@ -100,7 +102,8 @@ describe("champion plan full public WR/PR", () => {
     const stats: AugmentStats = {
       patch: "26.19",
       dataDate: "2026-09-25",
-      byId: new Map(payload.rarities.prismatic.map((card) => [card.id, { wr: 99, pr: 99, wrDay: 1, prDay: 1, thin: false }])),
+      previousDate: null,
+      byId: new Map(payload.rarities.prismatic.map((card) => [card.id, { wr: 99, pr: 99, wrDay: 1, prDay: 1, thin: false, tier: null }])),
     };
     const row = (augmentId: string, wr: number, games: number, stages: Record<string, { wr: number; pr: number | null; games: number }> = {}) => ({
       augmentId, wr, pr: 2, games, lift: null, tier: null, picks: [], highWr: null, highGames: null, stages,

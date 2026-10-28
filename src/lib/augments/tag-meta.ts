@@ -1,8 +1,10 @@
 /**
  * The metadata an augment mention carries wherever it appears (owner,
- * 2026-10-11: "entities as metadata"): its letter across all champions, its win
- * rate and its pick rate, all from the same feed and grading as /augments and
- * the tier lists, so a tag never disagrees with the page it links to.
+ * 2026-10-11: "entities as metadata"): its tier across all champions, its win
+ * rate and its pick rate, all from the same feed as /augments, so a tag never
+ * disagrees with the page it links to. The tier is the provider's, S+ to C, the
+ * scale champion pages use (owner, 2026-10-28: /zh-TW/augments showed S to D);
+ * a feed without tiers gives no letter rather than a letter on another scale.
  *
  * Server-only: reads data/internal through the memoized stats and score-pack
  * loaders. The `WASFUN_AUGMENT_STATS=off` kill switch makes the index null, and
@@ -11,14 +13,14 @@
  */
 import { loadAugmentStats, type AugmentStats } from "@/lib/augments/broadcast-stats";
 import { RARITIES } from "@/lib/score/engine";
-import type { Letter } from "@/lib/score/grade";
 import { loadScorePack, type ScorePack } from "@/lib/score/pack";
 import { augmentStatsEnabled } from "@/lib/stats/kill-switch";
+import type { TierLetter } from "@/lib/stats/tier-letter";
 
 export type AugmentTagMeta = {
-  /** the tier list's letter across all champions; null when the augment is not graded */
-  letter: Letter | null;
-  /** the letter is thin or unit-sensitive: shown outlined */
+  /** the provider's tier across all champions; null when the feed gives none */
+  letter: TierLetter | null;
+  /** measured on too few games: the letter is shown outlined */
   outlined: boolean;
   /** win rate across all champions, percent */
   wr: number | null;
@@ -36,24 +38,24 @@ export type AugmentTagIndex = {
 type PackSlice = Pick<ScorePack, "tierLists" | "catalog">;
 
 /**
- * Pure: join the all-champion rates with the graded tier lists. A row with
- * rates but no letter is still metadata (thin or ungraded augments keep their
- * numbers); an augment in neither is absent, which AugmentMeta reads as "no
- * games measured yet".
+ * Pure: join the all-champion rates and tiers with the score pack's catalog and
+ * option numbers. A row with rates but no letter is still metadata (the
+ * provider gave it no tier); an augment in neither is absent, which AugmentMeta
+ * reads as "no games measured yet".
  */
 export function buildAugmentTagIndex(stats: AugmentStats | null, pack: PackSlice | null): AugmentTagIndex | null {
   if (!stats && !pack) return null;
   const byId = new Map<string, AugmentTagMeta>();
   if (stats) {
-    for (const [id, s] of stats.byId) byId.set(id, { letter: null, outlined: false, wr: s.wr, pr: s.pr });
+    for (const [id, s] of stats.byId) byId.set(id, { letter: s.tier, outlined: s.tier != null && s.thin, wr: s.wr, pr: s.pr });
   }
   if (pack) {
     for (const rarity of RARITIES) {
       for (const o of pack.tierLists[rarity] ?? []) {
         const prev = byId.get(o.id);
         byId.set(o.id, {
-          letter: o.letter,
-          outlined: o.outlined,
+          letter: prev?.letter ?? null,
+          outlined: prev?.outlined ?? false,
           wr: prev?.wr ?? o.winRate ?? null,
           pr: prev?.pr ?? o.pickRate ?? null,
         });
