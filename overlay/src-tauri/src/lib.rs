@@ -9,6 +9,8 @@ mod champ_select_window;
 mod collector;
 pub mod detection;
 mod display_mode;
+#[cfg(target_os = "windows")]
+mod fast_capture;
 mod game_window;
 mod item_sets;
 mod item_sets_lcu;
@@ -215,7 +217,7 @@ fn monitor_info_from_xcap(monitor: &xcap::Monitor) -> Result<calibration::Monito
     })
 }
 
-fn monitor_snapshots() -> Result<Vec<MonitorSnapshot>, String> {
+fn list_monitors() -> Result<Vec<MonitorSnapshot>, String> {
     let monitors = xcap::Monitor::all().map_err(|e| format!("Failed to list monitors: {}", e))?;
     let mut snapshots = Vec::with_capacity(monitors.len());
 
@@ -229,6 +231,39 @@ fn monitor_snapshots() -> Result<Vec<MonitorSnapshot>, String> {
     }
 
     Ok(snapshots)
+}
+
+/// The monitor list, shared between looks.
+struct SharedMonitors(std::sync::Arc<Vec<MonitorSnapshot>>);
+
+// SAFETY: a monitor is a system handle (an HMONITOR, a display id): a number
+// that names the display, not something tied to the thread that listed it. The
+// capture crate only reads through it.
+unsafe impl Send for SharedMonitors {}
+
+/// How long a monitor list is trusted. Listing takes several system calls per
+/// monitor, too many to repeat at every look (a few dozen a second); a monitor
+/// moved or resized mid-game is picked up within this.
+const MONITORS_KEPT: std::time::Duration = std::time::Duration::from_secs(3);
+
+static MONITORS: std::sync::Mutex<Option<(std::time::Instant, SharedMonitors)>> =
+    std::sync::Mutex::new(None);
+
+fn monitor_snapshots() -> Result<std::sync::Arc<Vec<MonitorSnapshot>>, String> {
+    let mut kept = MONITORS.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
+    if let Some((at, monitors)) = kept.as_ref() {
+        if at.elapsed() < MONITORS_KEPT {
+            return Ok(monitors.0.clone());
+        }
+    }
+    let monitors = std::sync::Arc::new(list_monitors()?);
+    *kept = Some((std::time::Instant::now(), SharedMonitors(monitors.clone())));
+    Ok(monitors)
+}
+
+/// Forgets the monitor list, so the next look lists them again.
+fn forget_monitors() {
+    *MONITORS.lock().unwrap_or_else(|poisoned| poisoned.into_inner()) = None;
 }
 
 fn selected_monitor_index(
@@ -261,14 +296,23 @@ fn capture_area(
     rect: &calibration::Rect,
 ) -> Result<(image::RgbaImage, calibration::MonitorInfo), String> {
     if let Some((x, y, width, height)) = calibration::region_on_monitor(rect, &monitor.info) {
+        // The screen area a region capture shows is the region itself.
+        let area = calibration::MonitorInfo {
+            x: rect.x,
+            y: rect.y,
+            width: rect.width,
+            height: rect.height,
+            scale_factor: monitor.info.scale_factor,
+        };
+        // On Windows the copy is made without asking the system about the
+        // monitor again (see `fast_capture`); the capture crate is the fallback.
+        #[cfg(target_os = "windows")]
+        if let Ok(image) =
+            fast_capture::region(monitor.info.x + x as i32, monitor.info.y + y as i32, width, height)
+        {
+            return Ok((image, area));
+        }
         if let Ok(image) = monitor.monitor.capture_region(x, y, width, height) {
-            let area = calibration::MonitorInfo {
-                x: rect.x,
-                y: rect.y,
-                width: rect.width,
-                height: rect.height,
-                scale_factor: monitor.info.scale_factor,
-            };
             return Ok((image, area));
         }
     }
@@ -279,6 +323,19 @@ fn capture_area(
     Ok((image, monitor.info.clone()))
 }
 
+/// What one look at the screen found, and where its time went.
+struct Looked {
+    button: bool,
+    crops: Vec<(usize, image::DynamicImage)>,
+    monitors_ms: f32,
+    button_ms: f32,
+    names_ms: f32,
+}
+
+fn since_ms(started: std::time::Instant) -> f32 {
+    started.elapsed().as_secs_f32() * 1000.0
+}
+
 /// One look at the screen: whether the pick button is up, and the card-name
 /// crops when it is or when `read_cards` asks for them anyway. Only the button
 /// and the band of card names are captured, not the whole screen, so a look
@@ -286,11 +343,26 @@ fn capture_area(
 fn capture_pick_screen(
     game_window: Option<&calibration::Rect>,
     read_cards: bool,
-) -> Result<(bool, Vec<(usize, image::DynamicImage)>), String> {
+) -> Result<Looked, String> {
+    let looked = look_at_pick_screen(game_window, read_cards);
+    if looked.is_err() {
+        // A display that changed is the likeliest reason; list them again.
+        forget_monitors();
+    }
+    looked
+}
+
+fn look_at_pick_screen(
+    game_window: Option<&calibration::Rect>,
+    read_cards: bool,
+) -> Result<Looked, String> {
+    let started = std::time::Instant::now();
     let monitors = monitor_snapshots()?;
     let monitor = &monitors[selected_monitor_index(&monitors, game_window)];
     let viewport = calibration::select_viewport(&monitor.info, game_window).viewport;
+    let monitors_ms = since_ms(started);
 
+    let started = std::time::Instant::now();
     let button_rect = calibration::physical_rect_for_region(&calibration::PICK_BUTTON_REGION, &viewport);
     let (image, area) = capture_area(monitor, &button_rect)?;
     let button = calibration::rect_in_capture(&button_rect, &area, image.width(), image.height())
@@ -300,13 +372,27 @@ fn capture_pick_screen(
                 [r, g, b]
             })
         });
+    let button_ms = since_ms(started);
     if !button && !read_cards {
-        return Ok((false, Vec::new()));
+        return Ok(Looked {
+            button: false,
+            crops: Vec::new(),
+            monitors_ms,
+            button_ms,
+            names_ms: 0.0,
+        });
     }
 
+    let started = std::time::Instant::now();
     let name_rects = calibration::physical_card_rects(&viewport);
     let Some(band) = calibration::bounding_rect(&name_rects) else {
-        return Ok((button, Vec::new()));
+        return Ok(Looked {
+            button,
+            crops: Vec::new(),
+            monitors_ms,
+            button_ms,
+            names_ms: since_ms(started),
+        });
     };
     let (image, area) = capture_area(monitor, &band)?;
     let mut crops = Vec::with_capacity(name_rects.len());
@@ -325,7 +411,35 @@ fn capture_pick_screen(
         ));
     }
 
-    Ok((button, crops))
+    Ok(Looked {
+        button,
+        crops,
+        monitors_ms,
+        button_ms,
+        names_ms: since_ms(started),
+    })
+}
+
+/// Where the time of one look went, in milliseconds, for the diagnostics. The
+/// card figures are the slowest card's: the three are read side by side.
+#[derive(Serialize, Clone, Debug, Default)]
+pub struct ScanStages {
+    /// Finding the game window.
+    pub window_ms: f32,
+    /// Getting the monitor list (kept for a few seconds, so mostly nothing).
+    pub monitors_ms: f32,
+    /// Copying the button's pixels and checking them.
+    pub button_ms: f32,
+    /// Copying the band of card names and cutting out the three names.
+    pub names_ms: f32,
+    /// Enlarging a crop for the recognizer.
+    pub upscale_ms: f32,
+    /// Converting the picture and recognizing it, without waiting for a recognizer.
+    pub read_ms: f32,
+    /// Cards whose picture was read before and not read again.
+    pub cards_remembered: u32,
+    /// The whole command in Rust, from finding the window to the answer.
+    pub total_ms: f32,
 }
 
 #[derive(Serialize, Clone, Debug)]
@@ -339,6 +453,7 @@ pub struct PickScreenScan {
     /// Of `ocr_ms`, the longest a card waited for its recognizer to be built
     /// (Windows builds one when none is kept; 0 once they are).
     pub engine_ms: u32,
+    pub stages: ScanStages,
 }
 
 /// Looks for the pick button and reads the card names while it is up. With
@@ -352,6 +467,7 @@ async fn scan_pick_screen(
     known_names: Option<Vec<String>>,
     read_cards: Option<bool>,
 ) -> Result<PickScreenScan, String> {
+    let whole = std::time::Instant::now();
     let game = game_window::find();
     #[cfg(any(target_os = "macos", target_os = "windows"))]
     if !game.as_ref().is_some_and(|game| game.foreground) {
@@ -360,18 +476,29 @@ async fn scan_pick_screen(
     if let Some(names) = known_names {
         ocr::set_known_names(names);
     }
+    let window_ms = since_ms(whole);
 
     let started = std::time::Instant::now();
-    let (button, crops) =
+    let looked =
         capture_pick_screen(game.as_ref().map(|game| &game.rect), read_cards.unwrap_or(false))?;
     let capture_ms = started.elapsed().as_millis() as u32;
+    let mut stages = ScanStages {
+        window_ms,
+        monitors_ms: looked.monitors_ms,
+        button_ms: looked.button_ms,
+        names_ms: looked.names_ms,
+        ..ScanStages::default()
+    };
+    let (button, crops) = (looked.button, looked.crops);
     if crops.is_empty() {
+        stages.total_ms = since_ms(whole);
         return Ok(PickScreenScan {
             button,
             cards: Vec::new(),
             capture_ms,
             ocr_ms: 0,
             engine_ms: 0,
+            stages,
         });
     }
     let started = std::time::Instant::now();
@@ -385,6 +512,7 @@ async fn scan_pick_screen(
     for (i, crop) in crops {
         let (print, remembered) = ocr::remembered_read(&crop, locale);
         if let Some(text) = remembered {
+            stages.cards_remembered += 1;
             cards.extend(text.map(|text| DetectedAugment {
                 text,
                 region_index: i,
@@ -403,6 +531,8 @@ async fn scan_pick_screen(
                     region_index: i,
                 }),
                 read.engine_ms,
+                read.upscale_ms,
+                read.read_ms,
             ))
         }));
     }
@@ -410,21 +540,25 @@ async fn scan_pick_screen(
     let mut engine_ms = 0;
     for handle in handles {
         match handle.await {
-            Ok(Ok((card, waited))) => {
+            Ok(Ok((card, waited, upscale_ms, read_ms))) => {
                 cards.extend(card);
                 engine_ms = engine_ms.max(waited);
+                stages.upscale_ms = stages.upscale_ms.max(upscale_ms);
+                stages.read_ms = stages.read_ms.max(read_ms);
             }
             Ok(Err(error)) => return Err(error),
             Err(error) => return Err(format!("OCR worker failed: {}", error)),
         }
     }
     cards.sort_by_key(|card| card.region_index);
+    stages.total_ms = since_ms(whole);
     Ok(PickScreenScan {
         button,
         cards,
         capture_ms,
         ocr_ms: started.elapsed().as_millis() as u32,
         engine_ms,
+        stages,
     })
 }
 

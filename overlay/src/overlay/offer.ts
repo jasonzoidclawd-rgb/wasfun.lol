@@ -1,6 +1,8 @@
 // Pure rules for when a pick screen is up and when an offer counts as really
 // on screen. No I/O here; the scan loop in useAugmentScan feeds it.
 
+import type { ScanStages } from "./types";
+
 /**
  * Whether a pick screen is up. The blue button under the cards opens it; the
  * screen counts as closed once the button and every card of the offer have
@@ -207,13 +209,16 @@ export function nextShownSlots(
 }
 
 /**
- * Badges must follow the button within 0.2 s, and go when the pick does. The
- * backend reuses the read of any name picture it has read before, so a look
+ * Our own work, from the moment a card's name can be read on screen to its
+ * badge being drawn, has this budget (the game's reveal animation is not ours).
+ * The backend reuses the read of any name picture it has read before, so a look
  * costs little unless a new name is on screen: it looks for the button every
- * 50 ms, reads the cards back to back until an offer shows, then keeps
- * looking every 50 ms to catch a reroll or the pick ending.
+ * 33 ms (two frames of a 60 Hz game), reads the cards back to back until an
+ * offer shows, then keeps looking every 50 ms to catch a reroll or the pick
+ * ending.
  */
-export const WATCH_INTERVAL_MS = 50;
+export const OWN_WORK_BUDGET_MS = 100;
+export const WATCH_INTERVAL_MS = 33;
 export const SETTLE_INTERVAL_MS = 0;
 export const OFFER_INTERVAL_MS = 50;
 /**
@@ -237,7 +242,8 @@ export function scanDelay(pick: PickScreen, showing: boolean, openForMs: number)
 
 /**
  * How long badges took to follow the button, at most: from the last look that
- * did not see it (the button came up after that) to the badges showing.
+ * did not see it (the button came up after that) to the badges showing, and
+ * where that time went.
  */
 export interface PickLatency {
   badgesMs: number;
@@ -245,4 +251,26 @@ export interface PickLatency {
   ocrMs: number;
   /** Of `ocrMs`, the wait for a recognizer to be built. */
   engineMs: number;
+  /** Looks made from the button to the badges. */
+  looks: number;
+  /**
+   * From the same start to the start of the first look that read any card
+   * text: what comes before it is the game still revealing the cards.
+   */
+  firstTextMs: number;
+  /** The look that decided the offer, from sending the command to the decision. */
+  lookMs: number;
+  /** Of that look, the backend's share by stage. */
+  stages: ScanStages;
+  /** Of that look, the time spent crossing between the page and the backend. */
+  ipcMs: number;
+  /** Of that look, matching the names to augments and deciding the offer. */
+  matchMs: number;
+  /** When the offer was decided, on the page clock, to time the drawing from. */
+  decidedAt: number;
+}
+
+/** Our own work for a pick, at most: from the first card text read to the badges drawn. */
+export function ownWorkMs(latency: PickLatency, paintMs: number | null): number {
+  return latency.badgesMs - latency.firstTextMs + (paintMs ?? 0);
 }

@@ -24,12 +24,20 @@ import {
   type PickLatency,
   type PickScreen,
 } from "./offer";
-import type { DetectedAugment, PickScreenScan } from "./types";
+import type { DetectedAugment, PickScreenScan, ScanStages } from "./types";
 
 export interface ScanFrame {
   read: DetectedAugment[];
   matched: string[];
+  /** Where the time of that look went in the backend. */
+  stages: ScanStages;
+  /** That look from the page: sending the command to the cards matched. */
+  lookMs: number;
 }
+
+/** Whether a read has a name in it, as opposed to nothing or a stray mark. */
+const hasText = (read: DetectedAugment[]) =>
+  read.some((entry) => entry.text.replace(/\s/g, "").length >= 2);
 
 export interface AugmentScan {
   /**
@@ -102,6 +110,9 @@ export function useAugmentScan(options: ScanOptions): AugmentScan {
     let lastClosedLook: number | null = null;
     // While a pick waits for its badges: when the button can first have shown.
     let pickSince: number | null = null;
+    // Of that pick: looks made so far, and when the first look that read any card text began.
+    let looks = 0;
+    let firstTextAt: number | null = null;
     let openedAt = 0;
     const nextDelay = () => scanDelay(pick, shown.length > 0, performance.now() - openedAt);
 
@@ -112,6 +123,7 @@ export function useAugmentScan(options: ScanOptions): AugmentScan {
         // While a pick is up the cards are read even when a tooltip covers the button.
         const scan = await invoke<PickScreenScan>("scan_pick_screen", { readCards: pick.open });
         if (cancelled) return;
+        const received = performance.now();
         setOcrBlocked(false);
 
         const read = scan.cards;
@@ -126,6 +138,12 @@ export function useAugmentScan(options: ScanOptions): AugmentScan {
         } else if (!wasOpen) {
           pickSince = lastClosedLook ?? started;
           openedAt = started;
+          looks = 0;
+          firstTextAt = null;
+        }
+        if (pick.open) {
+          looks += 1;
+          if (firstTextAt === null && hasText(read)) firstTextAt = started;
         }
         // The pick is over: forget its offer and wait for the next button.
         tracker = pick.open ? trackOffer(tracker, matched, unmatched) : EMPTY_TRACKER;
@@ -149,11 +167,19 @@ export function useAugmentScan(options: ScanOptions): AugmentScan {
         shownSlots = slots;
         if (!sameOffer(next, shown)) {
           if (next.length && !shown.length && pickSince !== null) {
+            const decidedAt = performance.now();
             setLatency({
-              badgesMs: Math.round(performance.now() - pickSince),
+              badgesMs: Math.round(decidedAt - pickSince),
               captureMs: scan.capture_ms,
               ocrMs: scan.ocr_ms,
               engineMs: scan.engine_ms,
+              looks,
+              firstTextMs: Math.round((firstTextAt ?? started) - pickSince),
+              lookMs: Math.round(decidedAt - started),
+              stages: scan.stages,
+              ipcMs: Math.max(0, Math.round(received - started - scan.stages.total_ms)),
+              matchMs: Math.round(decidedAt - received),
+              decidedAt,
             });
             pickSince = null;
           }
@@ -165,7 +191,12 @@ export function useAugmentScan(options: ScanOptions): AugmentScan {
         }
 
         if (captureFrames.current) {
-          setLastFrame({ read, matched: matched.map((card) => card.augment.slug) });
+          setLastFrame({
+            read,
+            matched: matched.map((card) => card.augment.slug),
+            stages: scan.stages,
+            lookMs: Math.round(performance.now() - started),
+          });
         }
         delay = nextDelay();
       } catch (error) {

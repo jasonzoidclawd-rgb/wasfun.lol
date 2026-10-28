@@ -414,6 +414,9 @@ pub(crate) struct Recognized {
     /// Milliseconds spent getting a recognizer ready for it: building one on
     /// Windows when none was kept, nothing where there is none to build.
     pub engine_ms: u32,
+    /// Milliseconds the recognizing itself took, once it had a recognizer:
+    /// the picture's conversion and the system call, without the wait above.
+    pub read_ms: f32,
 }
 
 /// A card name as read, and what getting the recognizer cost (see `Recognized`).
@@ -421,6 +424,9 @@ pub struct CardRead {
     /// `None` when no text was found.
     pub text: Option<String>,
     pub engine_ms: u32,
+    /// Milliseconds spent enlarging the crop, and recognizing it (see `Recognized`).
+    pub upscale_ms: f32,
+    pub read_ms: f32,
 }
 
 /// Gets the recognizers ready for the language the client is set to, so the
@@ -440,12 +446,14 @@ pub fn read_card_text(
     locale: Option<GameLocale>,
     known_names: &[String],
 ) -> Result<CardRead, String> {
+    let started = std::time::Instant::now();
     let scaled = image::imageops::resize(
         crop,
         crop.width() * 2,
         crop.height() * 2,
         image::imageops::FilterType::Lanczos3,
     );
+    let upscale_ms = started.elapsed().as_secs_f32() * 1000.0;
     let read = backend::recognize(
         &image::DynamicImage::ImageRgba8(scaled),
         locale,
@@ -455,6 +463,8 @@ pub fn read_card_text(
     Ok(CardRead {
         text: (!text.is_empty()).then_some(text),
         engine_ms: read.engine_ms,
+        upscale_ms,
+        read_ms: read.read_ms,
     })
 }
 
@@ -534,6 +544,7 @@ mod backend {
         locale: Option<GameLocale>,
         known_names: &[String],
     ) -> Result<Recognized, String> {
+        let started = std::time::Instant::now();
         // Fast compression: the PNG only carries the pixels to Vision, and
         // the default level costs more time than the bytes it saves.
         let rgba = image.to_rgba8();
@@ -559,7 +570,11 @@ mod backend {
             Err(_) if latin && languages != ["en-US"] => perform(&png, &["en-US"], known_names),
             result => result,
         }
-        .map(|text| Recognized { text, engine_ms: 0 })
+        .map(|text| Recognized {
+            text,
+            engine_ms: 0,
+            read_ms: started.elapsed().as_secs_f32() * 1000.0,
+        })
     }
 
     fn perform(png: &[u8], languages: &[&str], known_names: &[String]) -> Result<String, String> {
@@ -771,14 +786,17 @@ mod backend {
         // downstream in the frontend.
         _known_names: &[String],
     ) -> Result<Recognized, String> {
-        let bitmap = bitmap_of(image)?;
         let started = Instant::now();
+        let bitmap = bitmap_of(image)?;
+        let converted = started.elapsed();
         let (engine, generation) = checkout(locale)?;
-        let engine_ms = started.elapsed().as_millis() as u32;
+        let engine_ms = (started.elapsed() - converted).as_millis() as u32;
+        let reading = Instant::now();
         let text = read(&engine, &bitmap)?;
+        let read_ms = (converted + reading.elapsed()).as_secs_f32() * 1000.0;
         // An engine that failed a read is dropped, not kept.
         give_back(locale, engine, generation);
-        Ok(Recognized { text, engine_ms })
+        Ok(Recognized { text, engine_ms, read_ms })
     }
 }
 

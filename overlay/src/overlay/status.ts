@@ -3,7 +3,7 @@
 import { describeItemSetImport, type ItemSetImportState } from "../model/itemSet";
 import type { ChampionTiers } from "../model/presentation";
 import { poolIsCurrent } from "../model/reroll";
-import type { PickLatency } from "./offer";
+import { OWN_WORK_BUDGET_MS, ownWorkMs, type PickLatency } from "./offer";
 import type { PickOnScreen } from "./pickCount";
 import type { RatesState } from "./useChampionRates";
 import {
@@ -15,6 +15,7 @@ import {
   type GameDetection,
   type GameWindowState,
   type LivePlayerData,
+  type ScanStages,
 } from "./types";
 
 export type UpdateState = "idle" | "installing";
@@ -183,12 +184,54 @@ export interface DiagnosticsInput extends StatusInput {
   itemSets: ItemSetImportState;
   /** How fast the badges followed the button on the last pick. */
   latency: PickLatency | null;
-  /** What the last OCR pass read, per card slot, and what it matched. */
-  lastFrame: { read: DetectedAugment[]; matched: string[] } | null;
+  /** From the badges being decided to the frame that showed them; null until drawn. */
+  paintMs: number | null;
+  /** What the last OCR pass read, per card slot, and what it matched, and its timing. */
+  lastFrame: {
+    read: DetectedAugment[];
+    matched: string[];
+    stages: ScanStages;
+    lookMs: number;
+  } | null;
   scanning: boolean;
 }
 
 const yesNo = (value: boolean) => (value ? "yes" : "no");
+
+/** Milliseconds for reading off a screenshot: whole numbers, one decimal under 10. */
+const ms = (value: number) => (value >= 10 ? Math.round(value) : Math.round(value * 10) / 10);
+
+/** Where a look's time went, stage by stage; the stages are what the backend timed. */
+function stageSplit(stages: ScanStages): string {
+  return [
+    `window ${ms(stages.window_ms)}`,
+    `screen list ${ms(stages.monitors_ms)}`,
+    `button ${ms(stages.button_ms)}`,
+    `names ${ms(stages.names_ms)}`,
+    `enlarge ${ms(stages.upscale_ms)}`,
+    `recognize ${ms(stages.read_ms)}`,
+  ].join(" + ");
+}
+
+function latencyLines(latency: PickLatency | null, paintMs: number | null): string[] {
+  if (!latency) return [];
+  const own = ownWorkMs(latency, paintMs);
+  const verdict = own <= OWN_WORK_BUDGET_MS ? "met" : "over";
+  return [
+    `pick timeline: first card text read at ${latency.firstTextMs} ms, badges decided at ${latency.badgesMs} ms, ${latency.looks} ${
+      latency.looks === 1 ? "look" : "looks"
+    } (clock starts at the last look without the button; until the first text it is mostly the game revealing the cards)`,
+    `our work: ${own} ms from the first card text read to the badges ${
+      paintMs === null ? "decided (not drawn yet)" : "drawn"
+    }, budget ${OWN_WORK_BUDGET_MS} ms: ${verdict}`,
+    `deciding look: ${latency.lookMs} ms = ${stageSplit(latency.stages)} (backend ${ms(
+      latency.stages.total_ms,
+    )}, ${latency.stages.cards_remembered} of 3 cards remembered) + page and backend ${ms(
+      latency.ipcMs,
+    )} + matching ${ms(latency.matchMs)}`,
+    `drawing: ${paintMs === null ? "not measured yet" : `${paintMs} ms from decided to the frame that shows the badges`}`,
+  ];
+}
 
 function gradeSource(
   tiers: ChampionTiers | null,
@@ -266,6 +309,7 @@ export function diagnosticLines(input: DiagnosticsInput): string[] {
           })`
         : "no pick yet"
     }`,
+    ...latencyLines(input.latency, input.paintMs),
   ];
 
   if (lastFrame) {
@@ -274,6 +318,11 @@ export function diagnosticLines(input: DiagnosticsInput): string[] {
       return `${slot + 1}: ${read ? `"${read}"` : "(nothing)"}`;
     });
     lines.push(`last read  ${slots.join("  ")}`);
+    lines.push(
+      `last look  ${lastFrame.lookMs} ms (${stageSplit(lastFrame.stages)}; backend ${ms(
+        lastFrame.stages.total_ms,
+      )})`,
+    );
     lines.push(`matched    ${lastFrame.matched.length ? lastFrame.matched.join(", ") : "(none)"}`);
   } else {
     lines.push("last read  (no pass yet)");

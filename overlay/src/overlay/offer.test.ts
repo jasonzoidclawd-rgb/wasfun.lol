@@ -19,6 +19,7 @@ import {
   unmatchedRegions,
   PICK_GONE_FRAMES,
   scanDelay,
+  ownWorkMs,
   trackOffer,
   trackPickScreen,
 } from "./offer";
@@ -284,10 +285,48 @@ describe("scanDelay", () => {
     expect(OFFER_INTERVAL_MS).toBeLessThanOrEqual(50);
   });
 
+  it("looks for the button at least every two frames of a 60 Hz game", () => {
+    expect(WATCH_INTERVAL_MS).toBeLessThanOrEqual(34);
+  });
+
   it("looks again at once when the button and cards are gone", () => {
     const fading = trackPickScreen(open, false, false);
     expect(fading.open).toBe(true);
     expect(scanDelay(fading, true, 5000)).toBe(SETTLE_INTERVAL_MS);
     expect(trackPickScreen(fading, false, false).open).toBe(false);
+  });
+});
+
+describe("ownWorkMs", () => {
+  const stages = {
+    window_ms: 0,
+    monitors_ms: 0,
+    button_ms: 0,
+    names_ms: 0,
+    upscale_ms: 0,
+    read_ms: 0,
+    cards_remembered: 0,
+    total_ms: 0,
+  };
+  const latency = {
+    badgesMs: 640,
+    captureMs: 0,
+    ocrMs: 0,
+    engineMs: 0,
+    looks: 4,
+    firstTextMs: 560,
+    lookMs: 70,
+    stages,
+    ipcMs: 0,
+    matchMs: 0,
+    decidedAt: 1,
+  };
+
+  it("counts from the first card text read, not from the button", () => {
+    expect(ownWorkMs(latency, null)).toBe(80);
+  });
+
+  it("adds the time to draw once it is known", () => {
+    expect(ownWorkMs(latency, 12)).toBe(92);
   });
 });

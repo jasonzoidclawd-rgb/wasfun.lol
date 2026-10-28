@@ -170,6 +170,31 @@ describe("statusLine", () => {
   });
 });
 
+const stages = {
+  window_ms: 1.2,
+  monitors_ms: 0.1,
+  button_ms: 3.4,
+  names_ms: 4.6,
+  upscale_ms: 5.1,
+  read_ms: 61.8,
+  cards_remembered: 1,
+  total_ms: 76.4,
+};
+
+const latency = {
+  badgesMs: 640,
+  captureMs: 8,
+  ocrMs: 68,
+  engineMs: 0,
+  looks: 9,
+  firstTextMs: 560,
+  lookMs: 82,
+  stages,
+  ipcMs: 3.2,
+  matchMs: 0.6,
+  decidedAt: 123456,
+};
+
 describe("diagnosticLines", () => {
   const input = {
     ...base,
@@ -178,7 +203,8 @@ describe("diagnosticLines", () => {
     championSlug: "garen",
     pickOpen: true,
     pick: { screen: 2, stats: 2 },
-    latency: { badgesMs: 320, captureMs: 6, ocrMs: 180, engineMs: 0 },
+    latency: { ...latency, badgesMs: 320, captureMs: 6, ocrMs: 180, firstTextMs: 240 },
+    paintMs: 7,
     rates: {
       status: "ready",
       rates: {
@@ -210,6 +236,8 @@ describe("diagnosticLines", () => {
         { text: "Goliath", region_index: 2 },
       ],
       matched: ["sonic-boom", "goliath"],
+      stages,
+      lookMs: 79,
     },
   };
 
@@ -226,10 +254,38 @@ describe("diagnosticLines", () => {
     );
   });
 
+  it("splits a pick into the game's reveal and our own work, stage by stage", () => {
+    const text = diagnosticLines({ ...input, latency, paintMs: 9 }).join("\n");
+    expect(text).toContain(
+      "pick timeline: first card text read at 560 ms, badges decided at 640 ms, 9 looks",
+    );
+    // 640 - 560 + 9: from the first text to the frame that shows the badges.
+    expect(text).toContain(
+      "our work: 89 ms from the first card text read to the badges drawn, budget 100 ms: met",
+    );
+    expect(text).toContain(
+      "deciding look: 82 ms = window 1.2 + screen list 0.1 + button 3.4 + names 4.6 + enlarge 5.1 + recognize 62 (backend 76, 1 of 3 cards remembered) + page and backend 3.2 + matching 0.6",
+    );
+    expect(text).toContain("drawing: 9 ms from decided to the frame that shows the badges");
+    expect(text).toContain("last look  79 ms (window 1.2 + screen list 0.1 + button 3.4 + names 4.6");
+  });
+
+  it("says the budget is missed, and that drawing is not measured yet, when so", () => {
+    const text = diagnosticLines({
+      ...input,
+      latency: { ...latency, badgesMs: 900, firstTextMs: 500 },
+      paintMs: null,
+    }).join("\n");
+    expect(text).toContain(
+      "our work: 400 ms from the first card text read to the badges decided (not drawn yet), budget 100 ms: over",
+    );
+    expect(text).toContain("drawing: not measured yet");
+  });
+
   it("says how much of the reading was the reader being built, when any was", () => {
     const text = diagnosticLines({
       ...input,
-      latency: { badgesMs: 3400, captureMs: 40, ocrMs: 2900, engineMs: 2600 },
+      latency: { ...latency, badgesMs: 3400, captureMs: 40, ocrMs: 2900, engineMs: 2600 },
     }).join("\n");
     expect(text).toContain(
       "badge delay: 3400 ms at most after the button (capture 40 ms, reading 2900 ms, of it 2600 ms building the reader)",
@@ -319,6 +375,7 @@ describe("diagnosticLines", () => {
       pickOpen: false,
       pick: null,
       latency: null,
+      paintMs: null,
       rates: { status: "failed", error: "Rates request failed: HTTP 503" },
       grades: null,
       scanning: false,
@@ -332,6 +389,7 @@ describe("diagnosticLines", () => {
     expect(text).toContain("pick screen: not up, scanning no");
     expect(text).toContain("grades: none bundled");
     expect(text).toContain("badge delay: no pick yet");
+    expect(text).not.toContain("pick timeline");
     expect(text).toContain("rates: not available (Rates request failed: HTTP 503), tiers only");
     expect(text).toContain("card reading: checking");
     expect(text).toContain("(no pass yet)");

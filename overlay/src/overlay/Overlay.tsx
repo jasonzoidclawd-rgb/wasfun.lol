@@ -18,6 +18,7 @@ import {
   useClock,
   useCommandOnce,
   useOverlayData,
+  usePaintTime,
   usePolledCommand,
   useTauriEvent,
   useToggleOnEvent,
@@ -135,6 +136,7 @@ export default function Overlay() {
     knownNames,
     captureFrames: showDiagnostics,
   });
+  const paintMs = usePaintTime(scan.latency?.decidedAt ?? 0);
   const swaps = useCardSwaps(scan.cards, scan.cardsAt);
   // A reroll is news for a few seconds; the clock only runs while one is on screen.
   const swapped = [...swaps.values()].some((badge) => badge.from !== null);
@@ -287,6 +289,7 @@ export default function Overlay() {
             pick,
             grades: data?.tiers ?? null,
             latency: scan.latency,
+            paintMs,
             rates: ratesState,
             itemSets,
             lastFrame: scan.lastFrame,
