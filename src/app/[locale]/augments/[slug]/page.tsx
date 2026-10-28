@@ -32,7 +32,7 @@ import { ChangeCard } from "@/components/augments/BroadcastAugmentList";
 import { GameText, hasUnfilledValues } from "@/components/augments/GameText";
 import { keywordLabels } from "@/lib/augments/game-text";
 import { AugmentChampions, type AugmentChampionMeta } from "@/components/augments/AugmentChampions";
-import { loadAugmentChampions } from "@/lib/augments/augment-champions";
+import { loadAugmentChampions, loadOfferedCounts, restrictedTo } from "@/lib/augments/augment-champions";
 import { Delta } from "@/components/ui/broadcast";
 import { shortMonthDay } from "@/lib/i18n/short-date";
 import { StatsFreshLine } from "@/components/ui/StatsFreshLine";
@@ -261,7 +261,11 @@ export default async function AugmentDetailPage({
   const iconNote = currentChange
     ? tb("changedNote", { kind: tb(`kind.${currentChange.kind}`), patch: currentChange.patch })
     : null;
-  const kitLine = augment.kit_tags?.length ? augment.kit_tags.map(kitTagLabel).join(" · ") : tl("anyChampion");
+  // a champion-restricted augment says how many champions get it, never "Any champion"
+  const onlyFor = restrictedTo(loadOfferedCounts(), statId, stat?.thin ?? true);
+  const kitLine =
+    [...(augment.kit_tags ?? []).map(kitTagLabel), onlyFor ? tl("onlyChampions", { count: onlyFor }) : null].filter(Boolean).join(" · ") ||
+    tl("anyChampion");
   const lift = graded ? Math.round(graded.m) : 0;
 
   return (
