@@ -4,6 +4,7 @@
 import unittest
 
 from build_headliners import BANDS, KEY_HASHES, build_headliners, clean, has_bands, validate
+from riot_stringtable_hash import stringtable_key_hash
 
 TITLES = {
     "Kiwi_GoH_KDA": "K/DA",
@@ -63,6 +64,33 @@ class BuildHeadlinersTests(unittest.TestCase):
             self.assertTrue(has_bands(table))
         else:
             self.assertFalse(has_bands(table))
+
+    def test_a_band_a_later_patch_adds_is_published_after_the_first_eight(self):
+        table = en_table()
+        # hashed, as CommunityDragon prints a key it has not resolved yet
+        table["entries"][stringtable_key_hash("Kiwi_GoH_Worlds_Title")] = "Superfans"
+        table["entries"][stringtable_key_hash("Kiwi_GoH_Worlds_Short_Desc")] = "Extra Augment at Level 21!"
+        table["entries"][stringtable_key_hash("Kiwi_GoH_Worlds_Long_Desc")] = "Reach level 21 for an extra augment."
+        data = build_headliners({"en": table}, channel="pbe", fetched_at="x")
+        self.assertEqual(validate(data), [])
+        self.assertEqual([band["id"] for band in data["bands"]][-1], "superfans")
+        self.assertEqual(data["bands"][-1]["rule"], {"en": "Extra Augment at Level 21!"})
+
+    def test_a_readable_band_key_the_list_does_not_name_is_picked_up(self):
+        table = en_table()
+        table["entries"].update({
+            "Kiwi_GoH_Encore_Title": "Encore",
+            "Kiwi_GoH_Encore_Short_Desc": "Play it again.",
+            "Kiwi_GoH_Encore_Long_Desc": "Every band plays twice.",
+            "Kiwi_GoH_Finale_Title": "Finale",
+        })
+        data = build_headliners({"en": table}, channel="pbe", fetched_at="x")
+        self.assertEqual(len(data["bands"]), len(BANDS) + 1)
+        self.assertEqual(data["bands"][-1]["id"], "encore")  # Finale has no rule text: not a band yet
+
+    def test_without_a_later_band_the_file_keeps_the_eight(self):
+        data = build_headliners({"en": en_table()}, channel="latest", fetched_at="x")
+        self.assertEqual(len(data["bands"]), len(BANDS))
 
     def test_clean_drops_markup_and_refuses_placeholders(self):
         self.assertEqual(clean("Gain <gold>25 gold</gold>.<br>Heal"), "Gain 25 gold. Heal")

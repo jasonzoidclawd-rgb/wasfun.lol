@@ -12,6 +12,7 @@ from pathlib import Path
 
 from data_paths import INTERNAL_DATA_DIR, ROOT
 from locale_registry import DESCRIPTION_FIELD_BY_KEY
+from release_manifest import manifest_additions
 from patch_event_projection import (
     build_patch_notes_projection,
     build_preview_projection,
@@ -213,6 +214,33 @@ def build_live_augment_slugs(internal_dir: Path) -> set[str]:
     }
 
 
+# Catalog states that mean the game has already shipped the augment.
+SHIPPED_AUGMENT_STATUSES = frozenset({"confirmed_live", "disabled", "removed"})
+
+
+def build_shipped_augment_ids(internal_dir: Path) -> set[str]:
+    """CommunityDragon ids of the augments the game is playing or has played: a
+    PBE "added" row for one of these is the live files lacking a readable name
+    (26.21's 35, live since Oct 21; Poro Stampede, whose roster row is the same
+    on live), not a new augment. A registry candidate never shipped, so it stays."""
+    return {
+        str(row["augmentId"])
+        for row in read_json(internal_dir / "augments.json").get("augments", [])
+        if isinstance(row, dict)
+        and row.get("augmentId")
+        and (row.get("availability") or {}).get("status") in SHIPPED_AUGMENT_STATUSES
+    }
+
+
+def build_augment_introductions(internal_dir: Path) -> dict[str, str]:
+    """{CommunityDragon id: patch} for the augments the release manifest adds."""
+    manifest = read_optional_json(internal_dir / "augment-release-manifest.json")
+    patch = str(manifest.get("patch") or "")
+    if not patch:
+        return {}
+    return {str(row["augmentId"]): patch for row in manifest_additions(manifest)}
+
+
 def build_catalog_names(
     internal_dir: Path,
     game_names: dict | None = None,
@@ -309,12 +337,15 @@ def export_public_catalog(
             live_augments=build_live_augment_slugs(internal_dir),
             catalog=catalog,
             locale_text=locale_text,
+            augment_introductions=build_augment_introductions(internal_dir),
         ),
     )
     pbe_archive = read_json(internal_dir / "pbe-preview.json")
     write_json(
         public_dir / "pbe-preview.json",
-        build_preview_projection(pbe_archive, known_entities, catalog),
+        build_preview_projection(
+            pbe_archive, known_entities, catalog, build_shipped_augment_ids(internal_dir),
+        ),
     )
 
     # Freemium combo teaser: publish a small slice of the headline S-tier

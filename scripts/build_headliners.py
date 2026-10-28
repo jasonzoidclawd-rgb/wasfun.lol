@@ -27,6 +27,7 @@ from pathlib import Path
 
 from data_paths import INTERNAL_DATA_DIR
 from locale_registry import LOCALES as SITE_LOCALES
+from riot_stringtable_hash import stringtable_key_hash
 
 HEADLINERS_PATH = INTERNAL_DATA_DIR / "headliners.json"
 CDRAGON_ROOT = "https://raw.communitydragon.org"
@@ -46,8 +47,18 @@ BANDS = (
     ("space-groove", "Kiwi_GoH_Disco"),
     ("bee-band", "Kiwi_GoH_Bees"),
 )
+# Bands a later patch adds. Unlike BANDS they are optional: one is published
+# only when the client carries its English title, rule and details, so a band
+# still on PBE publishes nothing from the live table. Any other band whose
+# readable `Kiwi_GoH_<Name>_Title` key the table carries is picked up the same way.
+# 26.22 PBE (read 2026-10-28): Kiwi_GoH_Worlds_Title = "Superfans", "Extra
+# Augment at Level 21!" (level cap 21, an extra augment at level 21).
+LATER_BANDS = (
+    ("superfans", "Kiwi_GoH_Worlds"),
+)
 FIELDS = (("title", "_Title"), ("rule", "_Short_Desc"), ("details", "_Long_Desc"))
-TRACKS = (1, 2, 3, 4)
+_BAND_TITLE_KEY = re.compile(r"^(kiwi_goh_[a-z0-9]+)_title$", re.IGNORECASE)
+TRACKS = (1, 2, 3, 4, 5)
 TRACK_REWARDS = (1, 2, 3)
 INTRO_KEY = "{17fe9a3513}"
 
@@ -122,7 +133,7 @@ def _entries(table: object) -> dict:
 
 
 def lookup(entries: dict, name: str) -> str | None:
-    for key in (name, name.lower(), KEY_HASHES.get(name)):
+    for key in (name, name.lower(), KEY_HASHES.get(name) or stringtable_key_hash(name)):
         if key and key in entries:
             return clean(entries[key])
     return None
@@ -142,6 +153,32 @@ def has_bands(en_table: object) -> bool:
     return all(lookup(entries, f"{prefix}_Title") for _, prefix in BANDS)
 
 
+def _band_id(prefix: str) -> str:
+    """`Kiwi_GoH_SuperFans` -> `super-fans`: the site id of a band the client added."""
+    token = prefix.split("_", 2)[-1]
+    return re.sub(r"(?<=[a-z0-9])(?=[A-Z])", "-", token).lower()
+
+
+def later_bands(en_entries: dict) -> list[tuple[str, str]]:
+    """Bands beyond BANDS that the English table names in full."""
+    taken = {prefix.lower() for _, prefix in BANDS}
+    listed = {prefix.lower(): band_id for band_id, prefix in LATER_BANDS}
+    candidates = list(LATER_BANDS)
+    for key in sorted(en_entries):
+        match = _BAND_TITLE_KEY.match(str(key))
+        if match:
+            prefix = match.group(1)
+            candidates.append((listed.get(prefix.lower()) or _band_id(prefix), prefix))
+    found: list[tuple[str, str]] = []
+    for band_id, prefix in candidates:
+        if prefix.lower() in taken:
+            continue
+        if all(lookup(en_entries, prefix + suffix) for _, suffix in FIELDS):
+            found.append((band_id, prefix))
+            taken.add(prefix.lower())
+    return found
+
+
 def _track_owner(name_tag: str | None, titles: dict[str, str]) -> str | None:
     """The band whose English title opens a track's name-tag reward ("Pentakill Name Tag")."""
     if not name_tag:
@@ -156,7 +193,7 @@ def build_headliners(tables: dict[str, object], *, channel: str, fetched_at: str
     """`tables` maps site locale -> raw string table payload."""
     entries = {locale: _entries(tables.get(locale)) for locale in LOCALES}
     bands = []
-    for band_id, prefix in BANDS:
+    for band_id, prefix in (*BANDS, *later_bands(entries["en"])):
         band = {"id": band_id, "key": prefix}
         for field, suffix in FIELDS:
             band[field] = _localized(entries, prefix + suffix)
@@ -192,7 +229,8 @@ def validate(data: dict) -> list[str]:
         for field, _ in FIELDS:
             if not band.get(field, {}).get("en"):
                 problems.append(f"{band['id']}: no English {field}")
-    if len(data.get("bands", [])) != len(BANDS):
+    ids = [band.get("id") for band in data.get("bands", [])]
+    if ids[: len(BANDS)] != [band_id for band_id, _ in BANDS]:
         problems.append("band count changed")
     return problems
 
