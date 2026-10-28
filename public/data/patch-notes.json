@@ -27,61 +27,6 @@
           "changes": [
             {
               "subject": {
-                "en": "High Roller",
-                "zh-tw": "土豪賭客",
-                "zh-cn": "掷骰狂人",
-                "ja-jp": "ギャンブラー",
-                "ko-kr": "도박꾼",
-                "es-mx": "Derrochador",
-                "pt-br": "Experiente",
-                "de-de": "Würfelspieler",
-                "fr-fr": "Flambeur",
-                "ru-ru": "Азартный игрок",
-                "vi-vn": "Tay Bạc",
-                "tr-tr": "Talihli",
-                "pl-pl": "Fart"
-              },
-              "text": {
-                "en": "Removed in the CommunityDragon snapshot."
-              },
-              "kind": "removed",
-              "detectedAt": "2026-10-21T15:48:18.828108Z",
-              "isHotfix": false,
-              "landedFromPbe": false,
-              "targets": [
-                {
-                  "type": "augment",
-                  "slug": "high-roller",
-                  "name": "High Roller",
-                  "known": true,
-                  "names": {
-                    "zh-tw": "土豪賭客",
-                    "zh-cn": "掷骰狂人",
-                    "ja-jp": "ギャンブラー",
-                    "ko-kr": "도박꾼",
-                    "es-mx": "Derrochador",
-                    "pt-br": "Experiente",
-                    "de-de": "Würfelspieler",
-                    "fr-fr": "Flambeur",
-                    "ru-ru": "Азартный игрок",
-                    "vi-vn": "Tay Bạc",
-                    "tr-tr": "Talihli",
-                    "pl-pl": "Fart"
-                  },
-                  "href": "/augments/high-roller"
-                }
-              ],
-              "relatedEntities": [],
-              "metrics": [],
-              "labels": [],
-              "impact": {
-                "damageRelevant": false,
-                "modelSignals": [],
-                "engineRefs": []
-              }
-            },
-            {
-              "subject": {
                 "en": "Jeweled Gauntlet",
                 "zh-tw": "寶石手套",
                 "zh-cn": "珠光护手",
@@ -187,60 +132,6 @@
               "labels": [
                 "tooltip"
               ],
-              "impact": {
-                "damageRelevant": false,
-                "modelSignals": [],
-                "engineRefs": []
-              }
-            },
-            {
-              "subject": {
-                "en": "Poro Stampede",
-                "zh-tw": "普羅衝鋒",
-                "zh-cn": "魄罗蛮冲",
-                "ja-jp": "ポロの大群",
-                "ko-kr": "포로 쇄도",
-                "es-mx": "Poroestampida",
-                "pt-br": "Debandada de Poros",
-                "de-de": "Poro-Stampede",
-                "fr-fr": "Ruée de Poros",
-                "ru-ru": "Полчище поро",
-                "vi-vn": "Poro Càn Quét",
-                "tr-tr": "Poro Sürüsü",
-                "pl-pl": "Pęd Poro"
-              },
-              "text": {
-                "en": "Removed in the CommunityDragon snapshot."
-              },
-              "kind": "removed",
-              "detectedAt": "2026-10-21T15:48:18.828108Z",
-              "isHotfix": false,
-              "landedFromPbe": false,
-              "targets": [
-                {
-                  "type": "augment",
-                  "slug": "poro-charge_-active",
-                  "name": "Poro Stampede",
-                  "known": false,
-                  "names": {
-                    "zh-tw": "普羅衝鋒",
-                    "zh-cn": "魄罗蛮冲",
-                    "ja-jp": "ポロの大群",
-                    "ko-kr": "포로 쇄도",
-                    "es-mx": "Poroestampida",
-                    "pt-br": "Debandada de Poros",
-                    "de-de": "Poro-Stampede",
-                    "fr-fr": "Ruée de Poros",
-                    "ru-ru": "Полчище поро",
-                    "vi-vn": "Poro Càn Quét",
-                    "tr-tr": "Poro Sürüsü",
-                    "pl-pl": "Pęd Poro"
-                  }
-                }
-              ],
-              "relatedEntities": [],
-              "metrics": [],
-              "labels": [],
               "impact": {
                 "damageRelevant": false,
                 "modelSignals": [],
@@ -1319,13 +1210,12 @@
         }
       },
       "summary": {
-        "totalChanges": 15,
+        "totalChanges": 13,
         "byKind": {
-          "removed": 2,
           "changed": 13
         },
         "byEntityType": {
-          "augment": 3,
+          "augment": 1,
           "champion": 7,
           "item": 5
         },
