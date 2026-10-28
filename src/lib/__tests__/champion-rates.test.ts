@@ -3,6 +3,7 @@ import path from "node:path";
 import { beforeEach, describe, expect, test } from "vitest";
 import {
   computeChampionRates,
+  liveAugments,
   handleChampionRates,
   RATES_LIMIT,
   type CatalogRow,
@@ -166,6 +167,33 @@ describe("computeChampionRates", () => {
       ],
       changeSince: null,
     });
+  });
+
+  test("lists each live augment's names in all 13 languages, once", () => {
+    const names = {
+      name: "Jeweled Gauntlet",
+      name_zh_TW: "寶石手套",
+      name_zh_CN: "珠光护手",
+      name_ja: "ジュエル ガントレット",
+      name_ko: "보석 건틀릿",
+      name_es: "Guantelete Deslumbrante",
+      name_pt_BR: "Manopla Adornada",
+      name_de: "Juwelenbesetzter Handschuh",
+      name_fr: "Gantelet précieux",
+      name_ru: "Драгоценная перчатка",
+      name_vi: "Găng Bảo Thạch",
+      name_tr: "Mücevherli Eldiven",
+      name_pl: "Brylantowa Rękawica",
+    };
+    const [augment] = liveAugments([
+      { slug: "jeweled-gauntlet", rarity: "prismatic", ...names, ...live },
+    ]);
+    expect(augment.names).toEqual(Object.values(names));
+    // A name the same in two languages is listed once.
+    const [same] = liveAugments([
+      { slug: "stats", rarity: "gold", name: "Stats", name_de: "Stats", name_fr: "Stats", name_es: "Estadísticas", ...live },
+    ]);
+    expect(same.names).toEqual(["Stats", "Estadísticas"]);
   });
 
   test("gives each row the move of its win rate since the previous release, when measured", () => {
