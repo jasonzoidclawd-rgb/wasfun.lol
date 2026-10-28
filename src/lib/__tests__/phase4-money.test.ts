@@ -137,6 +137,8 @@ describe("pages behind flags", () => {
   test("/overlay has no download link while its flag is off", async () => {
     expect(renderToStaticMarkup(await OverlayPage({ params }))).not.toContain("/api/downloads/overlay");
     vi.stubEnv("NEXT_PUBLIC_WASFUN_OVERLAY_DOWNLOAD", "on");
+    vi.stubEnv("MAYHEM_OVERLAY_WINDOWS_URL", "https://example.test/setup.exe");
+    // No session store here, so the viewer is unknown: the page offers the link and the route still gates it.
     expect(renderToStaticMarkup(await OverlayPage({ params }))).toContain("/api/downloads/overlay?platform=windows");
   });
 });

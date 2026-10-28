@@ -24,7 +24,9 @@
     "more": "더보기",
     "closeMore": "메뉴 닫기",
     "mainNav": "주 메뉴",
-    "sectionsNav": "섹션"
+    "sectionsNav": "섹션",
+    "overlay": "오버레이",
+    "signIn": "로그인"
   },
   "home": {
     "hero": "wasfun.lol",
@@ -1063,7 +1065,10 @@
     "privacyCollector": "선택적 데스크톱 수집기는 Riot ID·이름·채팅을 제외한 비식별 대전 데이터만 업로드합니다.",
     "privacyRetention": "원본 업로드는 30일 후 삭제되며, 비식별 집계만 장기 보관합니다.",
     "signInCta": "Google로 로그인",
-    "historyRow": "{round}라운드 · {mode} · {date}"
+    "historyRow": "{round}라운드 · {mode} · {date}",
+    "overlayTitle": "오버레이",
+    "overlayHasAccess": "내 계정으로 Windows 오버레이를 다운로드할 수 있습니다.",
+    "overlayOpen": "오버레이로 이동"
   },
   "companion": {
     "title": "컴패니언",
@@ -1101,7 +1106,6 @@
     "accountTitle": "계정",
     "legalTitle": "약관",
     "membership": "멤버십",
-    "signIn": "로그인",
     "about": "소개",
     "privacy": "개인정보",
     "terms": "이용약관",
@@ -1436,7 +1440,17 @@
     "free_hide": "Alt + O로 숨기기",
     "rules": "오버레이는 자체 패널만 그리고, 게임 중에 광고나 업그레이드 안내를 표시하지 않으며, 등급을 강조할 뿐 대신 선택하지 않습니다.",
     "download": "Windows용 다운로드",
-    "notYet": "아직 제공하지 않습니다."
+    "notYet": "아직 제공하지 않습니다.",
+    "getTitle": "오버레이 받기",
+    "stepSignIn": "로그인",
+    "stepDownload": "다운로드",
+    "signInBody": "오버레이는 테스트 기간 동안 무료입니다. Google로 로그인하면 다운로드할 수 있습니다.",
+    "readyBody": "준비됐습니다. 설치 파일을 받아 실행하세요.",
+    "setupTitle": "첫 게임 전에",
+    "setupBorderless": "리그 오브 레전드 비디오 설정에서 창 모드를 '테두리 없음'으로 바꾸세요. 전체 화면에서는 오버레이가 보이지 않습니다.",
+    "setupFront": "오버레이는 리그 오브 레전드가 맨 앞 창일 때만 표시됩니다.",
+    "setupSmartScreen": "Windows SmartScreen이 설치 파일을 경고하면 '추가 정보'를 누른 뒤 '실행'을 선택하세요.",
+    "accountLink": "내 계정 →"
   },
   "member": {
     "seePlans": "요금제 보기",
@@ -1468,7 +1482,9 @@
     "advisorBody": "챔피언과 라운드에 맞춰 제시된 증강 세 개를 평가합니다. 멤버 전용.",
     "open": "열기 →",
     "headlinersTitle": "헤드라이너",
-    "headlinersBody": "아수라장의 모든 밴드와 각 밴드가 게임에 더하는 규칙."
+    "headlinersBody": "아수라장의 모든 밴드와 각 밴드가 게임에 더하는 규칙.",
+    "overlayTitle": "오버레이",
+    "overlayBody": "게임 중 증강 카드에 등급을 표시합니다. Windows용, 테스트 기간 동안 무료입니다."
   },
   "bc": {
     "rarity": {

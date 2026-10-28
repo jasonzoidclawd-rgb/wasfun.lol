@@ -3,6 +3,7 @@
 import { useState } from "react";
 
 interface RedeemCopy {
+  /** Empty when the surrounding section already names the form. */
   redeemTitle: string;
   redeemPlaceholder: string;
   redeemButton: string;
@@ -67,7 +68,7 @@ export function RedeemForm({ copy }: { copy: RedeemCopy }) {
 
   return (
     <form onSubmit={submit} className="flex flex-col gap-3">
-      <h2 className="text-lg font-semibold">{copy.redeemTitle}</h2>
+      {copy.redeemTitle ? <h2 className="bc-name">{copy.redeemTitle}</h2> : null}
       <div className="flex flex-col gap-2 sm:flex-row">
         <input
           value={code}
@@ -76,12 +77,12 @@ export function RedeemForm({ copy }: { copy: RedeemCopy }) {
           autoCapitalize="characters"
           autoComplete="off"
           spellCheck={false}
-          className="flex-1 rounded-lg border border-white/15 bg-black/30 px-4 py-3 font-mono tracking-wider outline-none focus:border-amber-400/60"
+          className="bc-input h-[46px] w-full min-w-0 font-mono tracking-wider sm:w-auto sm:flex-1"
         />
         <button
           type="submit"
           disabled={state === "pending" || code.trim().length < 6}
-          className="rounded-lg bg-amber-400/90 px-5 py-3 font-semibold text-black transition hover:bg-amber-300 disabled:opacity-40"
+          className="bc-btn bc-btn-primary disabled:cursor-default disabled:opacity-40"
         >
           {copy.redeemButton}
         </button>
@@ -89,7 +90,7 @@ export function RedeemForm({ copy }: { copy: RedeemCopy }) {
       {message ? (
         <p
           role="status"
-          className={state === "error" ? "text-sm text-rose-300" : "text-sm text-emerald-300"}
+          className={state === "error" ? "text-sm text-[var(--color-wr-low)]" : "text-sm text-[var(--color-wr-high)]"}
         >
           {message}
         </p>
@@ -162,8 +163,8 @@ export function LinkDeviceForm({
 
   return (
     <form onSubmit={submit} className="flex flex-col gap-3">
-      <h2 className="text-lg font-semibold">{copy.linkDeviceTitle}</h2>
-      <p className="text-sm text-white/60">{copy.linkDeviceHelp}</p>
+      <h2 className="bc-name">{copy.linkDeviceTitle}</h2>
+      <p className="text-sm text-[var(--color-text-secondary)]">{copy.linkDeviceHelp}</p>
       <div className="flex flex-col gap-2 sm:flex-row">
         <input
           value={code}
@@ -172,12 +173,12 @@ export function LinkDeviceForm({
           autoCapitalize="characters"
           autoComplete="off"
           spellCheck={false}
-          className="flex-1 rounded-lg border border-white/15 bg-black/30 px-4 py-3 font-mono tracking-wider outline-none focus:border-amber-400/60"
+          className="bc-input h-[46px] w-full min-w-0 font-mono tracking-wider sm:w-auto sm:flex-1"
         />
         <button
           type="submit"
           disabled={state === "pending" || code.trim().length < 4}
-          className="rounded-lg bg-amber-400/90 px-5 py-3 font-semibold text-black transition hover:bg-amber-300 disabled:opacity-40"
+          className="bc-btn bc-btn-primary disabled:cursor-default disabled:opacity-40"
         >
           {copy.linkDeviceButton}
         </button>
@@ -185,7 +186,7 @@ export function LinkDeviceForm({
       {message ? (
         <p
           role="status"
-          className={state === "error" ? "text-sm text-rose-300" : "text-sm text-emerald-300"}
+          className={state === "error" ? "text-sm text-[var(--color-wr-low)]" : "text-sm text-[var(--color-wr-high)]"}
         >
           {message}
         </p>

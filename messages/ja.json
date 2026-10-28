@@ -24,7 +24,9 @@
     "more": "その他",
     "closeMore": "メニューを閉じる",
     "mainNav": "メイン",
-    "sectionsNav": "セクション"
+    "sectionsNav": "セクション",
+    "overlay": "オーバーレイ",
+    "signIn": "サインイン"
   },
   "home": {
     "hero": "wasfun.lol",
@@ -1063,7 +1065,10 @@
     "privacyCollector": "任意のデスクトップコレクターは、Riot ID・名前・チャットを含まない匿名化された対戦データのみをアップロードします。",
     "privacyRetention": "生データは30日後に削除され、匿名化された集計のみを長期保持します。",
     "signInCta": "Google でサインイン",
-    "historyRow": "ラウンド {round} · {mode} · {date}"
+    "historyRow": "ラウンド {round} · {mode} · {date}",
+    "overlayTitle": "オーバーレイ",
+    "overlayHasAccess": "このアカウントで Windows 用オーバーレイをダウンロードできます。",
+    "overlayOpen": "オーバーレイへ"
   },
   "companion": {
     "title": "コンパニオン",
@@ -1101,7 +1106,6 @@
     "accountTitle": "アカウント",
     "legalTitle": "規約",
     "membership": "メンバーシップ",
-    "signIn": "サインイン",
     "about": "このサイトについて",
     "privacy": "プライバシー",
     "terms": "利用規約",
@@ -1436,7 +1440,17 @@
     "free_hide": "Alt + O で非表示",
     "rules": "オーバーレイは独自のパネルだけを描画し、ゲーム中に広告やアップグレードの案内を表示せず、評価を示すだけで選択はしません。",
     "download": "Windows 版をダウンロード",
-    "notYet": "まだ提供していません。"
+    "notYet": "まだ提供していません。",
+    "getTitle": "オーバーレイを入手",
+    "stepSignIn": "サインイン",
+    "stepDownload": "ダウンロード",
+    "signInBody": "オーバーレイはテスト期間中無料です。Google でサインインするとダウンロードできます。",
+    "readyBody": "準備完了です。インストーラーをダウンロードして実行してください。",
+    "setupTitle": "最初の試合の前に",
+    "setupBorderless": "League のビデオ設定でウィンドウモードを「ボーダーレス」にしてください。フルスクリーンではオーバーレイが表示されません。",
+    "setupFront": "オーバーレイは League が最前面のウィンドウのときだけ表示されます。",
+    "setupSmartScreen": "Windows SmartScreen がインストーラーについて警告した場合は、「詳細情報」→「実行」を選んでください。",
+    "accountLink": "アカウント →"
   },
   "member": {
     "seePlans": "プランを見る",
@@ -1468,7 +1482,9 @@
     "advisorBody": "提示された3つのオーグメントを、チャンピオンとラウンドに合わせて採点。メンバー限定。",
     "open": "開く →",
     "headlinersTitle": "ヘッドライナー",
-    "headlinersBody": "メイヘムの各バンドと、試合に加わるルール。"
+    "headlinersBody": "メイヘムの各バンドと、試合に加わるルール。",
+    "overlayTitle": "オーバーレイ",
+    "overlayBody": "ゲーム中のオーグメントカードに評価を表示。Windows 用。テスト期間中は無料です。"
   },
   "bc": {
     "rarity": {
