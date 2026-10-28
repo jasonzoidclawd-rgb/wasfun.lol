@@ -117,3 +117,42 @@ export function loadAugmentChampions(augmentId: string, globalWr: number | null,
   if (!feed) return { available: false, reason: "no-stats" };
   return computeAugmentChampions(feed, augmentId, globalWr, shown ? { best: shown, worst: shown } : {});
 }
+
+export type OfferedCounts = { roster: number; byId: Map<string, number> };
+
+/** How many champions have a row for each augment, out of the champions the feed covers. */
+export function offeredCounts(feed: AugmentChampionsFeed): OfferedCounts | null {
+  if (feed.semantics?.["augments[].winRate"]?.status !== "champion-specific") return null;
+  const byId = new Map<string, number>();
+  const champions = Object.values(feed.champions);
+  for (const champion of champions) {
+    for (const row of champion.augments ?? []) {
+      if (row.augmentId) byId.set(row.augmentId, (byId.get(row.augmentId) ?? 0) + 1);
+    }
+  }
+  return { roster: champions.length, byId };
+}
+
+/**
+ * The number of champions a champion-restricted augment goes to (Jeweled
+ * Bracelet: 26 of 173), shown where the page would otherwise say "Any
+ * champion". Only when at most half the champions get it: just under the full
+ * roster (BEES!!!: 171) can be a champion short on games, and saying so would
+ * label most augments. Null too when the augment has too few games overall for
+ * a missing row to mean "not offered".
+ */
+export function restrictedTo(counts: OfferedCounts | null, augmentId: string | null | undefined, thin: boolean): number | null {
+  if (!counts || !augmentId || thin) return null;
+  const n = counts.byId.get(augmentId);
+  return n && n * 2 <= counts.roster ? n : null;
+}
+
+let offeredCache: { feed: unknown; counts: OfferedCounts | null } | null = null;
+
+export function loadOfferedCounts(): OfferedCounts | null {
+  if (!augmentStatsEnabled()) return null;
+  const feed = loadBuildFeed<AugmentChampionsFeed>();
+  if (!feed) return null;
+  if (offeredCache?.feed !== feed) offeredCache = { feed, counts: offeredCounts(feed) };
+  return offeredCache.counts;
+}

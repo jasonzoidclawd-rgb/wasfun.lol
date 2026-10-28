@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { computeAugmentChampions, type AugmentChampionsFeed } from "@/lib/augments/augment-champions";
+import { computeAugmentChampions, offeredCounts, restrictedTo, type AugmentChampionsFeed } from "@/lib/augments/augment-champions";
 
 const feed = (rows: Record<string, { winRate: number; games: number; stages?: Record<string, { winRate: number; games: number }> }>): AugmentChampionsFeed => ({
   semantics: { "augments[].winRate": { status: "champion-specific" } },
@@ -52,5 +52,21 @@ describe("who should take an augment", () => {
     f.semantics = { "augments[].winRate": { status: "global-copy" } };
     expect(computeAugmentChampions(f, "Aug", 50)).toEqual({ available: false, reason: "no-champion-rates" });
     expect(computeAugmentChampions(feed({ a: { winRate: 60, games: 5000 } }), "Missing", 50)).toEqual({ available: false, reason: "no-pairs" });
+  });
+
+  test("says how many champions a restricted augment goes to, instead of any champion", () => {
+    const f = feed({ a: { winRate: 50, games: 900 }, b: { winRate: 50, games: 900 } }); // "Other" goes to every champion
+    for (const slug of ["c", "d", "e"]) f.champions[slug] = { augments: [{ augmentId: "Other", winRate: 50, games: 900 }] };
+    f.champions.f = { augments: [] };
+    const counts = offeredCounts(f);
+    expect(restrictedTo(counts, "Aug", false)).toBe(2); // 2 of 6 champions
+    f.champions.a.augments = [{ augmentId: "Rare", winRate: 50, games: 900 }];
+    for (const slug of ["b", "c", "d"]) f.champions[slug].augments!.push({ augmentId: "Rare", winRate: 50, games: 900 });
+    expect(restrictedTo(offeredCounts(f), "Rare", false)).toBeNull(); // 4 of 6: more than half, not labelled
+    expect(restrictedTo(counts, "Other", false)).toBeNull(); // 5 of 6
+    expect(restrictedTo(counts, "Aug", true)).toBeNull(); // too few games to read a missing row as "not offered"
+    expect(restrictedTo(counts, "Missing", false)).toBeNull();
+    f.semantics = { "augments[].winRate": { status: "global-copy" } };
+    expect(offeredCounts(f)).toBeNull();
   });
 });

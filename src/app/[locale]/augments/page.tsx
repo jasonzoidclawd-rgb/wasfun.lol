@@ -8,6 +8,7 @@ import { readPatchClocks } from "@/lib/data/clocks";
 import { readAugmentsFile } from "@/lib/data/read-public-file";
 import { isConfirmedLive, isDisabled } from "@/lib/augments/availability";
 import { loadAugmentStats, loadChanges } from "@/lib/augments/broadcast-stats";
+import { loadOfferedCounts, restrictedTo } from "@/lib/augments/augment-champions";
 import { loadAugmentTagIndex } from "@/lib/augments/tag-meta";
 import { patchDataState } from "@/lib/score/movers";
 import { patchStartOf } from "@/lib/data/patch-start";
@@ -66,6 +67,7 @@ export default async function AugmentsPage({
   // the tier list's letter joins each row as tag metadata (null: stats off)
   const tagIndex = loadAugmentTagIndex();
   const changes = loadChanges(augments);
+  const offered = loadOfferedCounts();
   const patch = clocks.structuralPatch;
 
   // Retired = withdrawn from Mayhem (removed) or switched off this patch
@@ -85,6 +87,7 @@ export default async function AugmentsPage({
         rarity: a.rarity,
         type: a.type && a.type !== "standalone" ? a.type : null,
         kit: a.kit_tags ?? [],
+        onlyFor: status === "live" ? restrictedTo(offered, a.augmentId, s?.thin ?? true) : null,
         desc: localizedDescription(a, locale),
         status,
         wr: status === "live" ? (s?.wr ?? null) : null,

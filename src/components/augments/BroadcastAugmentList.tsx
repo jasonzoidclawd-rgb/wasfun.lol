@@ -23,6 +23,8 @@ export type AugmentListRow = {
   rarity: string;
   type: string | null;
   kit: string[];
+  /** champions a champion-restricted augment goes to; null when any champion gets it */
+  onlyFor: number | null;
   desc: string;
   /** derived from availability.status on the server (augments/page.tsx) */
   status: "live" | "disabled" | "retired"; // availability.status
@@ -222,7 +224,7 @@ export function BroadcastAugmentList({
               ? t("metaNoStats")
               : statsOn && r.thin
                 ? t("metaThin")
-                : [r.type ? t(`type_${r.type}`) : null, kitText(r.kit) || t("anyChampion")].filter(Boolean).join(" · ");
+                : [r.type ? t(`type_${r.type}`) : null, [kitText(r.kit), r.onlyFor ? t("onlyChampions", { count: r.onlyFor }) : ""].filter(Boolean).join(" · ") || t("anyChampion")].filter(Boolean).join(" · ");
           return (
             <div key={r.slug} className="aug-row border-b border-[var(--color-border-row)]">
               <button
