@@ -9,6 +9,7 @@ const rate = (wr: number, picks: Record<string, number> = {}): AugmentRate => ({
   picks,
   prPicks: {},
   wrChange: null,
+  prChange: null,
 });
 
 describe("directionOf", () => {

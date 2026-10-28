@@ -153,6 +153,7 @@ export function useAugmentScan(options: ScanOptions): AugmentScan {
               badgesMs: Math.round(performance.now() - pickSince),
               captureMs: scan.capture_ms,
               ocrMs: scan.ocr_ms,
+              engineMs: scan.engine_ms,
             });
             pickSince = null;
           }

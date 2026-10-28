@@ -23,6 +23,7 @@ import {
   useViewport,
 } from "./hooks";
 import { LockOnFrame } from "./LockOnFrame";
+import { RatesNote } from "./RatesNote";
 import { badgePositions } from "./placement";
 import { useSelfUpdate } from "./selfUpdate";
 import { freshSwap, useCardSwaps } from "./swaps";
@@ -241,6 +242,10 @@ export default function Overlay() {
             />
           );
         })}
+
+      {inFront && ratesState.status === "failed" && scan.cards.length > 0 && positions[1] && (
+        <RatesNote error={ratesState.error} position={positions[1]} />
+      )}
 
       {inFront && graded && unknownPosition && (
         // A card whose name matched no augment: new since the last data refresh.

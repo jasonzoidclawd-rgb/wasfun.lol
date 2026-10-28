@@ -5,6 +5,7 @@ import {
   formatChance,
   localizedPending,
   localizedPickRateLabel,
+  localizedRatesDown,
   localizedSwapLabel,
   localizedWinRateLabel,
   tierLetter,
@@ -83,6 +84,26 @@ describe("localizedSwapLabel", () => {
     expect(new Set(labels).size).toBe(12);
     expect(localizedSwapLabel("zh-TW")).toBe("較上一張");
     expect(localizedSwapLabel("it-IT")).toBe(localizedSwapLabel("en-US"));
+  });
+});
+
+describe("localizedRatesDown", () => {
+  const codes = ["en", "zh-TW", "zh-CN", "ja", "ko", "es", "pt-BR", "de", "fr", "ru", "vi", "tr", "pl"];
+
+  it("says the rates are missing and what is still shown, in all 13 languages", () => {
+    const lines = codes.map((code) => localizedRatesDown(code, "Rates request failed: network"));
+    expect(lines.every((line) => line.includes(" · "))).toBe(true);
+    expect(new Set(lines).size).toBe(codes.length);
+    expect(localizedRatesDown("zh-TW", "x")).toBe("即時勝率暫時無法取得 · 僅顯示評級");
+    expect(localizedRatesDown("it-IT", "x")).toBe(localizedRatesDown("en-US", "x"));
+  });
+
+  it("names the HTTP status when the backend reported one", () => {
+    expect(localizedRatesDown("en-US", "Rates request failed: HTTP 429")).toBe(
+      "Live rates unavailable (HTTP 429) · grades only",
+    );
+    expect(localizedRatesDown("de-DE", "Rates request failed: HTTP 503")).toContain("(HTTP 503)");
+    expect(localizedRatesDown("en-US", "Rates request failed: error sending request")).not.toContain("HTTP");
   });
 });
 

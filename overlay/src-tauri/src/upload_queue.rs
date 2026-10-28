@@ -87,6 +87,7 @@ impl UploadQueue {
         now_epoch_seconds: i64,
     ) -> Result<usize, String> {
         let client = reqwest::Client::builder()
+            .user_agent(crate::USER_AGENT)
             .timeout(std::time::Duration::from_secs(15))
             .build()
             .map_err(|error| error.to_string())?;

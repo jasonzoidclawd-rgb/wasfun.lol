@@ -251,19 +251,37 @@ html, body, #root {
   border-radius: 1px;
 }
 
-/* How this champion's win rate with the card moved since the previous release, on the frame's top corner. */
-.badge-trend {
+/* Live rates could not be fetched: said once above the middle badge, which then carries the grade alone. */
+.rates-note {
   position: absolute;
-  left: 42px;
-  top: -9px;
-  transform: translateX(-50%);
-  z-index: 2;
-  padding: 2px 7px;
-  font-size: 13px;
+  transform: translate(-50%, calc(-100% - 78px));
+  z-index: 49;
+  padding: 5px 12px;
   border-radius: 999px;
-  border: 1px solid currentColor;
-  background: rgba(10, 9, 16, 0.94);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(251, 191, 36, 0.55);
+  background: rgba(10, 9, 16, 0.92);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  color: #fcd34d;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* A move too small to read as a change: still drawn, in grey. */
+.chg.quiet {
+  color: #9ca3af;
+  opacity: 0.85;
+}
+
+/* The move since the previous release, after the win rate and after the pick rate. */
+.stat-change {
+  margin-left: 8px;
+  font-size: 13px;
+  vertical-align: 1px;
+}
+.badge-stats .pr .stat-change {
+  font-size: 12px;
 }
 
 /*

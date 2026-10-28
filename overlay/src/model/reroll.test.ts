@@ -100,8 +100,8 @@ describe("parseChampionRates", () => {
       patch: "26.20",
       dataDate: "2026-10-17",
       augments: {
-        "tank-engine": { wr: 55.4, pr: 12.1, rarity: "gold", picks: {}, prPicks: {}, wrChange: null },
-        deft: { wr: 47.1, pr: null, rarity: "silver", picks: {}, prPicks: {}, wrChange: null },
+        "tank-engine": { wr: 55.4, pr: 12.1, rarity: "gold", picks: {}, prPicks: {}, wrChange: null, prChange: null },
+        deft: { wr: 47.1, pr: null, rarity: "silver", picks: {}, prPicks: {}, wrChange: null, prChange: null },
       },
       tiers: null,
       live: [],
@@ -178,6 +178,7 @@ describe("pick win rates", () => {
       picks: { "1": 58.5 },
       prPicks: {},
       wrChange: null,
+      prChange: null,
     };
     expect(pickWinRate(rate, 2)).toEqual({ wr: 54.7, pick: null });
     expect(pickWinRate(rate, null)).toEqual({ wr: 54.7, pick: null });
@@ -197,9 +198,10 @@ describe("pick rates and the win rate's change", () => {
         picks: { "1": 58.5 },
         prPicks: { "1": 14.2, "3": 9.9, "7": 50, "2": "5" },
         wrChange: -0.8,
+        prChange: 0.35,
       },
       "plain-row": { wr: 50, pr: null, rarity: "silver", tier: 3 },
-      "bad-change": { wr: 50, pr: 4, rarity: "silver", tier: 3, wrChange: "up" },
+      "bad-change": { wr: 50, pr: 4, rarity: "silver", tier: 3, wrChange: "up", prChange: "down" },
     },
   };
   const rates = parseChampionRates(body, "brand")!;
@@ -208,13 +210,16 @@ describe("pick rates and the win rate's change", () => {
     const rate = rates.augments["combusting-interest"];
     expect(rate.prPicks).toEqual({ "1": 14.2, "3": 9.9 });
     expect(rate.wrChange).toBe(-0.8);
+    expect(rate.prChange).toBe(0.35);
     expect(rates.changeSince).toBe("2026-10-25");
   });
 
   it("leaves both empty when the site sends neither", () => {
     expect(rates.augments["plain-row"].prPicks).toEqual({});
     expect(rates.augments["plain-row"].wrChange).toBeNull();
+    expect(rates.augments["plain-row"].prChange).toBeNull();
     expect(rates.augments["bad-change"].wrChange).toBeNull();
+    expect(rates.augments["bad-change"].prChange).toBeNull();
     expect(parseChampionRates({ champion: "brand", augments: {} }, "brand")!.changeSince).toBeNull();
   });
 

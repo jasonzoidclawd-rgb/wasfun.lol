@@ -243,4 +243,6 @@ export interface PickLatency {
   badgesMs: number;
   captureMs: number;
   ocrMs: number;
+  /** Of `ocrMs`, the wait for a recognizer to be built. */
+  engineMs: number;
 }

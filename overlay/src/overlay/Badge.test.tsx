@@ -10,6 +10,7 @@ const rate = (over: Partial<AugmentRate> = {}): AugmentRate => ({
   picks: { "2": 54.1 },
   prPicks: { "2": 9.4 },
   wrChange: null,
+  prChange: null,
   ...over,
 });
 
@@ -39,12 +40,44 @@ describe("Badge", () => {
     expect(html({ rate: rate({ prPicks: {}, pr: null }) })).not.toContain("PR");
   });
 
-  it("draws the change arrow only when the win rate moved", () => {
-    expect(html()).not.toContain("badge-trend");
+  it("draws no change arrow without a comparable release", () => {
+    expect(html()).not.toContain("stat-change");
+  });
+
+  it("shows the win rate's move next to the win rate, coloured when it is big enough to read", () => {
     const up = html({ rate: rate({ wrChange: 1.2 }) });
-    expect(up).toMatch(/chg up badge-trend/);
+    expect(up).toMatch(/chg up stat-change/);
     expect(up).toContain(">1.2<");
-    expect(html({ rate: rate({ wrChange: -0.6 }) })).toMatch(/chg down badge-trend/);
+    expect(html({ rate: rate({ wrChange: -0.6 }) })).toMatch(/chg down stat-change/);
+    expect(html({ rate: rate({ wrChange: -0.6 }) })).not.toContain("quiet");
+  });
+
+  it("greys a small move instead of hiding it", () => {
+    const small = html({ rate: rate({ wrChange: 0.3 }) });
+    expect(small).toMatch(/chg up quiet stat-change/);
+    expect(small).toContain(">0.3<");
+    expect(html({ rate: rate({ wrChange: -0.4 }) })).toMatch(/chg down quiet stat-change/);
+    expect(html({ rate: rate({ wrChange: 0.02 }) })).toMatch(/chg flat quiet stat-change/);
+  });
+
+  it("shows the pick rate's move next to the pick rate, with its own bar for what is small", () => {
+    const markup = html({ rate: rate({ prChange: 0.4 }) });
+    expect(markup).toMatch(/PR<\/span> 9\.4%<span class="chg up stat-change">/);
+    expect(markup).not.toContain("quiet");
+    expect(html({ rate: rate({ prChange: -0.06 }) })).toMatch(/chg flat quiet stat-change/);
+    expect(html({ rate: rate({ prChange: -0.1 }) })).toMatch(/chg down quiet stat-change/);
+  });
+
+  it("shows both moves side by side", () => {
+    const markup = html({ rate: rate({ wrChange: -1.1, prChange: 2.3 }) });
+    expect(markup.match(/stat-change/g)).toHaveLength(2);
+    expect(markup).toMatch(/chg down stat-change/);
+    expect(markup).toMatch(/chg up stat-change/);
+  });
+
+  it("leaves the pick rate's arrow off when the pick rate is not shown", () => {
+    const markup = html({ rate: rate({ prPicks: {}, pr: null, prChange: 1 }) });
+    expect(markup).not.toContain("stat-change");
   });
 
   it("has no reroll effects unless a card was just swapped in", () => {

@@ -178,7 +178,7 @@ describe("diagnosticLines", () => {
     championSlug: "garen",
     pickOpen: true,
     pick: { screen: 2, stats: 2 },
-    latency: { badgesMs: 320, captureMs: 6, ocrMs: 180 },
+    latency: { badgesMs: 320, captureMs: 6, ocrMs: 180, engineMs: 0 },
     rates: {
       status: "ready",
       rates: {
@@ -186,7 +186,7 @@ describe("diagnosticLines", () => {
         patch: "26.20",
         dataDate: "2026-10-17",
         augments: {
-          deft: { wr: 47.1, pr: null, rarity: "silver", picks: {}, prPicks: {}, wrChange: null },
+          deft: { wr: 47.1, pr: null, rarity: "silver", picks: {}, prPicks: {}, wrChange: null, prChange: null },
         },
         tiers: null,
         live: [{ slug: "deft", rarity: "silver", names: ["Deft"] }],
@@ -220,10 +220,37 @@ describe("diagnosticLines", () => {
     expect(lines.join("\n")).toContain("Garen level 7 (garen)");
     expect(lines.join("\n")).toContain("pick screen: up, scanning yes, augment pick 2");
     expect(lines.join("\n")).toContain("grades: aramkit 26.20 (2026-10-17), 2 augments for garen");
-    expect(lines.join("\n")).toContain("rates: aramkit 26.20 (2026-10-17), 1 augments, 1 live names, reroll off (game 26.21), no builds");
+    expect(lines.join("\n")).toContain("rates: aramkit 26.20 (2026-10-17), 1 augments, 1 live names, no moves, reroll off (game 26.21), no builds");
     expect(lines.join("\n")).toContain(
       "badge delay: 320 ms at most after the button (capture 6 ms, reading 180 ms)",
     );
+  });
+
+  it("says how much of the reading was the reader being built, when any was", () => {
+    const text = diagnosticLines({
+      ...input,
+      latency: { badgesMs: 3400, captureMs: 40, ocrMs: 2900, engineMs: 2600 },
+    }).join("\n");
+    expect(text).toContain(
+      "badge delay: 3400 ms at most after the button (capture 40 ms, reading 2900 ms, of it 2600 ms building the reader)",
+    );
+  });
+
+  it("counts the win rates that have a move since the previous release", () => {
+    const ready = input.rates as Extract<RatesState, { status: "ready" }>;
+    const rate = { ...ready.rates.augments.deft, wrChange: 0.2, prChange: -0.1 };
+    const text = diagnosticLines({
+      ...input,
+      rates: {
+        ...ready,
+        rates: {
+          ...ready.rates,
+          changeSince: "2026-10-26",
+          augments: { deft: rate, other: { ...rate, wrChange: null, prChange: null } },
+        },
+      },
+    }).join("\n");
+    expect(text).toContain("2 augments, 1 live names, 1 moves since 2026-10-26,");
   });
 
   it("shows the queue record beside the queue id, so an unlisted queue can be told apart", () => {

@@ -71,6 +71,8 @@ export interface PickScreenScan {
   /** Time spent capturing the screen and reading the names. */
   capture_ms: number;
   ocr_ms: number;
+  /** Of `ocr_ms`, the longest a card waited for its recognizer to be built (0 once they are kept ready). */
+  engine_ms: number;
 }
 
 export const GAME_DETECTION_EVENT = "game-detection";

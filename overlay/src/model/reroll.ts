@@ -28,10 +28,12 @@ export interface AugmentRate {
   prPicks: Record<string, number>;
   /**
    * How the champion's own win rate with the augment (all picks) moved since
-   * the previous release, in points; null when it moved less than the site's
-   * floor, or there was no comparable release.
+   * the previous release, in points, however small; null when there was no
+   * comparable release (too few games then or now, another patch).
    */
   wrChange: number | null;
+  /** The same for the pick rate (all picks), in points. */
+  prChange: number | null;
 }
 
 export interface RerollOdds {
@@ -131,7 +133,7 @@ export function parseChampionRates(body: unknown, champion: string): ChampionRat
   let tiers: Record<string, number> | null = null;
   for (const [slug, row] of Object.entries(record.augments as Record<string, unknown>)) {
     if (typeof row !== "object" || row === null) continue;
-    const { wr, pr, rarity, tier, picks, prPicks, wrChange } = row as Record<string, unknown>;
+    const { wr, pr, rarity, tier, picks, prPicks, wrChange, prChange } = row as Record<string, unknown>;
     if ("tier" in row) tiers ??= {};
     if (isTier(tier)) (tiers ??= {})[slug] = tier;
     if (!isRate(wr) || typeof rarity !== "string" || !RARITIES.has(rarity)) continue;
@@ -142,6 +144,7 @@ export function parseChampionRates(body: unknown, champion: string): ChampionRat
       picks: parsePicks(picks),
       prPicks: parsePicks(prPicks),
       wrChange: isChange(wrChange) ? wrChange : null,
+      prChange: isChange(prChange) ? prChange : null,
     };
   }
   return {

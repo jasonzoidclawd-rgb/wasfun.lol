@@ -230,6 +230,34 @@ export function localizedPending(locale: string): { word: string; note: string }
   return PENDING_LABELS[badgeLocale(locale)];
 }
 
+/**
+ * When the champion's live rates could not be fetched the badges carry the
+ * grade alone; this says so, so a missing win rate is not taken for a bug.
+ * `tail` is what the badges still show.
+ */
+const RATES_DOWN_LABELS: Record<BadgeLocale, { head: string; tail: string }> = {
+  en: { head: "Live rates unavailable", tail: "grades only" },
+  "zh-TW": { head: "即時勝率暫時無法取得", tail: "僅顯示評級" },
+  "zh-CN": { head: "实时胜率暂时无法获取", tail: "仅显示评级" },
+  ja: { head: "リアルタイムの勝率を取得できません", tail: "評価のみ表示" },
+  ko: { head: "실시간 승률을 불러오지 못했어요", tail: "등급만 표시" },
+  es: { head: "Tasas en vivo no disponibles", tail: "solo notas" },
+  "pt-BR": { head: "Taxas ao vivo indisponíveis", tail: "só as notas" },
+  de: { head: "Live-Raten nicht verfügbar", tail: "nur Noten" },
+  fr: { head: "Taux en direct indisponibles", tail: "notes seules" },
+  ru: { head: "Живые показатели недоступны", tail: "только оценки" },
+  vi: { head: "Chưa có tỉ lệ trực tiếp", tail: "chỉ hiện hạng" },
+  tr: { head: "Canlı oranlar alınamadı", tail: "yalnızca notlar" },
+  pl: { head: "Dane na żywo niedostępne", tail: "tylko oceny" },
+};
+
+/** The line for a failed rates fetch; `error` is the backend's text, whose HTTP status is shown when it has one. */
+export function localizedRatesDown(locale: string, error: string): string {
+  const { head, tail } = RATES_DOWN_LABELS[badgeLocale(locale)];
+  const status = /\bHTTP \d{3}\b/.exec(error)?.[0];
+  return `${head}${status ? ` (${status})` : ""} · ${tail}`;
+}
+
 /** The block titles of the item set shown in the game's shop. */
 const ITEM_SET_LABELS: Record<
   BadgeLocale,

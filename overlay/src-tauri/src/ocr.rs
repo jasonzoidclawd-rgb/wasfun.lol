@@ -4,6 +4,7 @@
 
 use crate::read_cache::{names_in_script, Fingerprint, ReadCache, Script};
 use serde::Serialize;
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
@@ -68,15 +69,24 @@ impl GameLocale {
 /// language, and the files are slow to read on every look.
 const LOCALE_REFRESH: Duration = Duration::from_secs(30);
 static LOCALE: Mutex<Option<(Instant, Option<String>)>> = Mutex::new(None);
+static LOCALE_REFRESHING: AtomicBool = AtomicBool::new(false);
 
 /// The League client's language tag (such as `zh_TW`), read from its settings
-/// files (see `lcu::detect_client_locale`), never from the game process.
+/// files (see `lcu::detect_client_locale`), never from the game process. Past
+/// its refresh time the last answer is given and the files are read again on
+/// another thread, so a look at a pick screen never waits for them.
 fn client_locale_tag() -> Option<String> {
     let mut cached = LOCALE.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
     if let Some((read_at, tag)) = cached.as_ref() {
-        if read_at.elapsed() < LOCALE_REFRESH {
-            return tag.clone();
+        if read_at.elapsed() >= LOCALE_REFRESH && !LOCALE_REFRESHING.swap(true, Ordering::AcqRel) {
+            std::thread::spawn(|| {
+                let tag = crate::lcu::detect_client_locale();
+                *LOCALE.lock().unwrap_or_else(|poisoned| poisoned.into_inner()) =
+                    Some((Instant::now(), tag));
+                LOCALE_REFRESHING.store(false, Ordering::Release);
+            });
         }
+        return tag.clone();
     }
     let tag = crate::lcu::detect_client_locale();
     *cached = Some((Instant::now(), tag.clone()));
@@ -331,33 +341,136 @@ pub fn card_reading() -> CardReading {
     }
 }
 
+/// Recognizers kept ready per game language: a pick reads its three cards at once.
+#[cfg_attr(not(target_os = "windows"), allow(dead_code))]
+const ENGINES_KEPT: usize = 3;
+
+/// Recognizers built and not in use. Building one loads the language's model
+/// and took the better part of a second on a slow PC, which every card paid on
+/// every look until they were kept. A recognizer is held by one read at a
+/// time, so reads that run together never share one.
+#[cfg_attr(not(target_os = "windows"), allow(dead_code))]
+struct EnginePool<E> {
+    /// The OCR languages Windows had when the engines were built.
+    installed: Vec<String>,
+    /// Bumped when `installed` changes: an engine built before is not kept.
+    generation: u32,
+    ready: Vec<(Option<GameLocale>, Vec<E>)>,
+}
+
+#[cfg_attr(not(target_os = "windows"), allow(dead_code))]
+impl<E> EnginePool<E> {
+    const fn new() -> Self {
+        Self {
+            installed: Vec::new(),
+            generation: 0,
+            ready: Vec::new(),
+        }
+    }
+
+    /// Notes the OCR languages installed now; a change (a pack added or
+    /// removed) drops every kept engine, since the right one may differ.
+    fn note_installed(&mut self, now: Vec<String>) {
+        if now != self.installed {
+            self.installed = now;
+            self.generation = self.generation.wrapping_add(1);
+            self.ready.clear();
+        }
+    }
+
+    fn free(&self, locale: Option<GameLocale>) -> usize {
+        self.ready
+            .iter()
+            .find(|(kept_for, _)| *kept_for == locale)
+            .map_or(0, |(_, engines)| engines.len())
+    }
+
+    fn take(&mut self, locale: Option<GameLocale>) -> Option<E> {
+        self.ready
+            .iter_mut()
+            .find(|(kept_for, _)| *kept_for == locale)?
+            .1
+            .pop()
+    }
+
+    /// Keeps an engine built under `generation` when it is still current and
+    /// there is room; true when it was kept.
+    fn keep(&mut self, locale: Option<GameLocale>, engine: E, generation: u32) -> bool {
+        if generation != self.generation {
+            return false;
+        }
+        match self.ready.iter_mut().find(|(kept_for, _)| *kept_for == locale) {
+            Some((_, engines)) if engines.len() < ENGINES_KEPT => engines.push(engine),
+            Some(_) => return false,
+            None => self.ready.push((locale, vec![engine])),
+        }
+        true
+    }
+}
+
+/// What a backend read from a picture.
+pub(crate) struct Recognized {
+    pub text: String,
+    /// Milliseconds spent getting a recognizer ready for it: building one on
+    /// Windows when none was kept, nothing where there is none to build.
+    pub engine_ms: u32,
+}
+
+/// A card name as read, and what getting the recognizer cost (see `Recognized`).
+pub struct CardRead {
+    /// `None` when no text was found.
+    pub text: Option<String>,
+    pub engine_ms: u32,
+}
+
+/// Gets the recognizers ready for the language the client is set to, so the
+/// first pick of a game does not wait for them (Windows builds one per card
+/// read at once, which was seconds on a slow PC). Safe to call again: it only
+/// builds what is missing. Blocks, so run it off the main thread.
+pub fn warm_up() {
+    backend::warm_up(detect_game_locale());
+}
+
 /// OCR one card-name crop: 2x Lanczos upscale (parity with the old pipeline;
 /// helps small glyphs) then native recognition. Whitespace is stripped to
-/// match what the frontend matcher was tuned against. Returns `Ok(None)` when
-/// no text was found.
+/// match what the frontend matcher was tuned against. The text is `None` when
+/// none was found.
 pub fn read_card_text(
     crop: &image::DynamicImage,
     locale: Option<GameLocale>,
     known_names: &[String],
-) -> Result<Option<String>, String> {
+) -> Result<CardRead, String> {
     let scaled = image::imageops::resize(
         crop,
         crop.width() * 2,
         crop.height() * 2,
         image::imageops::FilterType::Lanczos3,
     );
-    let text = backend::recognize(
+    let read = backend::recognize(
         &image::DynamicImage::ImageRgba8(scaled),
         locale,
         known_names,
     )?;
-    let text: String = text.chars().filter(|c| !c.is_whitespace()).collect();
-    Ok((!text.is_empty()).then_some(text))
+    let text: String = read.text.chars().filter(|c| !c.is_whitespace()).collect();
+    Ok(CardRead {
+        text: (!text.is_empty()).then_some(text),
+        engine_ms: read.engine_ms,
+    })
+}
+
+/// A white picture the size of a card name, to run a recognizer once before it is needed.
+#[cfg(any(target_os = "macos", target_os = "windows"))]
+fn blank_card() -> image::DynamicImage {
+    image::DynamicImage::ImageRgba8(image::RgbaImage::from_pixel(
+        240,
+        48,
+        image::Rgba([255, 255, 255, 255]),
+    ))
 }
 
 #[cfg(target_os = "macos")]
 mod backend {
-    use super::{GameLocale, Script};
+    use super::{GameLocale, Recognized, Script};
     use image::codecs::png::{CompressionType, FilterType as PngFilter, PngEncoder};
     use image::ImageEncoder;
     use objc2::rc::autoreleasepool;
@@ -367,6 +480,7 @@ mod backend {
     use objc2_vision::{
         VNImageRequestHandler, VNRecognizeTextRequest, VNRequest, VNRequestTextRecognitionLevel,
     };
+    use std::sync::Mutex;
 
     pub fn is_available() -> bool {
         AnyClass::get(c"VNRecognizeTextRequest").is_some()
@@ -401,11 +515,25 @@ mod backend {
         NSArray::from_retained_slice(&strings)
     }
 
+    /// Vision loads its model for a language the first time a request uses it;
+    /// one pass over a blank picture, once per language, moves that off the first pick.
+    pub fn warm_up(locale: Option<GameLocale>) {
+        static WARMED: Mutex<Vec<Option<GameLocale>>> = Mutex::new(Vec::new());
+        {
+            let mut warmed = WARMED.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
+            if warmed.contains(&locale) {
+                return;
+            }
+            warmed.push(locale);
+        }
+        let _ = recognize(&super::blank_card(), locale, &[]);
+    }
+
     pub fn recognize(
         image: &image::DynamicImage,
         locale: Option<GameLocale>,
         known_names: &[String],
-    ) -> Result<String, String> {
+    ) -> Result<Recognized, String> {
         // Fast compression: the PNG only carries the pixels to Vision, and
         // the default level costs more time than the bytes it saves.
         let rgba = image.to_rgba8();
@@ -431,6 +559,7 @@ mod backend {
             Err(_) if latin && languages != ["en-US"] => perform(&png, &["en-US"], known_names),
             result => result,
         }
+        .map(|text| Recognized { text, engine_ms: 0 })
     }
 
     fn perform(png: &[u8], languages: &[&str], known_names: &[String]) -> Result<String, String> {
@@ -468,7 +597,9 @@ mod backend {
 
 #[cfg(target_os = "windows")]
 mod backend {
-    use super::{pack_order, GameLocale};
+    use super::{pack_order, EnginePool, GameLocale, Recognized, ENGINES_KEPT};
+    use std::sync::{Mutex, MutexGuard};
+    use std::time::{Duration, Instant};
     use windows::Graphics::Imaging::{BitmapPixelFormat, SoftwareBitmap};
     use windows::Media::Ocr::OcrEngine;
     use windows::Storage::Streams::DataWriter;
@@ -490,6 +621,36 @@ mod backend {
                 .map(|tag| tag.to_string())
                 .collect(),
         )
+    }
+
+    /// How long the installed OCR languages are trusted before they are listed
+    /// again; a pack the player has just installed is picked up within this.
+    const PACKS_REFRESH: Duration = Duration::from_secs(30);
+
+    struct Pool {
+        checked: Option<Instant>,
+        engines: EnginePool<OcrEngine>,
+    }
+
+    static POOL: Mutex<Pool> = Mutex::new(Pool {
+        checked: None,
+        engines: EnginePool::new(),
+    });
+
+    fn pool() -> MutexGuard<'static, Pool> {
+        POOL.lock().unwrap_or_else(|poisoned| poisoned.into_inner())
+    }
+
+    impl Pool {
+        /// Lists the installed languages again when it has been a while.
+        fn refresh(&mut self) {
+            if self.checked.is_some_and(|at| at.elapsed() < PACKS_REFRESH) {
+                return;
+            }
+            self.checked = Some(Instant::now());
+            self.engines
+                .note_installed(installed_languages().unwrap_or_default());
+        }
     }
 
     /// Prefer an installed OCR language that reads the game locale (see
@@ -521,13 +682,26 @@ mod backend {
         })
     }
 
-    pub fn recognize(
-        image: &image::DynamicImage,
-        locale: Option<GameLocale>,
-        // Windows.Media.Ocr has no custom-words hook; fuzzy matching happens
-        // downstream in the frontend.
-        _known_names: &[String],
-    ) -> Result<String, String> {
+    /// A recognizer for `locale`, with the pool generation it belongs to: one
+    /// that is kept, else a new one. Each read holds its own, so reads that
+    /// run together never share one.
+    fn checkout(locale: Option<GameLocale>) -> Result<(OcrEngine, u32), String> {
+        let generation = {
+            let mut pool = pool();
+            pool.refresh();
+            if let Some(engine) = pool.engines.take(locale) {
+                return Ok((engine, pool.engines.generation));
+            }
+            pool.engines.generation
+        };
+        Ok((create_engine(locale)?, generation))
+    }
+
+    fn give_back(locale: Option<GameLocale>, engine: OcrEngine, generation: u32) {
+        pool().engines.keep(locale, engine, generation);
+    }
+
+    fn bitmap_of(image: &image::DynamicImage) -> Result<SoftwareBitmap, String> {
         let rgba = image.to_rgba8();
         let (width, height) = rgba.dimensions();
         let mut bgra = rgba.into_raw();
@@ -543,30 +717,74 @@ mod backend {
             .DetachBuffer()
             .map_err(|e| format!("OCR failed: {}", e))?;
 
-        let bitmap = SoftwareBitmap::CreateCopyFromBuffer(
+        SoftwareBitmap::CreateCopyFromBuffer(
             &buffer,
             BitmapPixelFormat::Bgra8,
             width as i32,
             height as i32,
         )
-        .map_err(|e| format!("OCR failed: {}", e))?;
+        .map_err(|e| format!("OCR failed: {}", e))
+    }
 
-        let engine = create_engine(locale)?;
+    fn read(engine: &OcrEngine, bitmap: &SoftwareBitmap) -> Result<String, String> {
         let result = engine
-            .RecognizeAsync(&bitmap)
+            .RecognizeAsync(bitmap)
             .and_then(|operation| operation.get())
             .map_err(|e| format!("OCR failed: {}", e))?;
-
         result
             .Text()
             .map(|text| text.to_string())
             .map_err(|e| format!("OCR failed: {}", e))
     }
+
+    /// Fills the pool for `locale`: builds the recognizers it lacks, side by
+    /// side, and runs each once on a blank picture so the first real read does
+    /// not pay for the model's first use either.
+    pub fn warm_up(locale: Option<GameLocale>) {
+        let (missing, generation) = {
+            let mut pool = pool();
+            pool.refresh();
+            (
+                ENGINES_KEPT.saturating_sub(pool.engines.free(locale)),
+                pool.engines.generation,
+            )
+        };
+        let Ok(blank) = bitmap_of(&super::blank_card()) else {
+            return;
+        };
+        std::thread::scope(|scope| {
+            for _ in 0..missing {
+                scope.spawn(|| {
+                    if let Ok(engine) = create_engine(locale) {
+                        let _ = read(&engine, &blank);
+                        give_back(locale, engine, generation);
+                    }
+                });
+            }
+        });
+    }
+
+    pub fn recognize(
+        image: &image::DynamicImage,
+        locale: Option<GameLocale>,
+        // Windows.Media.Ocr has no custom-words hook; fuzzy matching happens
+        // downstream in the frontend.
+        _known_names: &[String],
+    ) -> Result<Recognized, String> {
+        let bitmap = bitmap_of(image)?;
+        let started = Instant::now();
+        let (engine, generation) = checkout(locale)?;
+        let engine_ms = started.elapsed().as_millis() as u32;
+        let text = read(&engine, &bitmap)?;
+        // An engine that failed a read is dropped, not kept.
+        give_back(locale, engine, generation);
+        Ok(Recognized { text, engine_ms })
+    }
 }
 
 #[cfg(not(any(target_os = "macos", target_os = "windows")))]
 mod backend {
-    use super::GameLocale;
+    use super::{GameLocale, Recognized};
 
     pub fn is_available() -> bool {
         false
@@ -576,11 +794,13 @@ mod backend {
         Some(Vec::new())
     }
 
+    pub fn warm_up(_locale: Option<GameLocale>) {}
+
     pub fn recognize(
         _image: &image::DynamicImage,
         _locale: Option<GameLocale>,
         _known_names: &[String],
-    ) -> Result<String, String> {
+    ) -> Result<Recognized, String> {
         Err("OCR unavailable: unsupported platform".to_string())
     }
 }
@@ -721,5 +941,45 @@ mod tests {
         assert_eq!(json["game_language"], "ko");
         assert_eq!(json["client_locale"], "ko_KR");
         assert_eq!(json["installed"], serde_json::json!(["en-US"]));
+    }
+
+    #[test]
+    fn a_recognizer_kept_is_handed_out_once_and_to_its_own_language() {
+        let mut pool = EnginePool::new();
+        assert!(pool.keep(Some(GameLocale::ZhTw), "zh-1", 0));
+        assert!(pool.keep(Some(GameLocale::En), "en-1", 0));
+        assert_eq!(pool.free(Some(GameLocale::ZhTw)), 1);
+        assert_eq!(pool.take(Some(GameLocale::Ko)), None);
+        assert_eq!(pool.take(Some(GameLocale::ZhTw)), Some("zh-1"));
+        assert_eq!(pool.take(Some(GameLocale::ZhTw)), None);
+        assert_eq!(pool.take(None), None);
+        assert_eq!(pool.free(Some(GameLocale::En)), 1);
+    }
+
+    #[test]
+    fn a_language_keeps_enough_for_the_three_cards_and_no_more() {
+        let mut pool = EnginePool::new();
+        for engine in 0..ENGINES_KEPT {
+            assert!(pool.keep(None, engine, 0), "engine {engine}");
+        }
+        assert!(!pool.keep(None, 99, 0));
+        assert_eq!(pool.free(None), ENGINES_KEPT);
+    }
+
+    #[test]
+    fn installing_a_language_pack_drops_what_was_built_before_it() {
+        let mut pool = EnginePool::new();
+        pool.note_installed(installed(&["en-US"]));
+        let before = pool.generation;
+        assert!(pool.keep(Some(GameLocale::De), "english-only", before));
+        pool.note_installed(installed(&["en-US"]));
+        assert_eq!(pool.free(Some(GameLocale::De)), 1, "same packs keep them");
+
+        pool.note_installed(installed(&["en-US", "de-DE"]));
+        assert_eq!(pool.free(Some(GameLocale::De)), 0);
+        // A recognizer built from the old list, still in use when the list changed, is not kept.
+        assert!(!pool.keep(Some(GameLocale::De), "late", before));
+        assert!(pool.keep(Some(GameLocale::De), "german", pool.generation));
+        assert_eq!(pool.take(Some(GameLocale::De)), Some("german"));
     }
 }

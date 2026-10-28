@@ -100,6 +100,7 @@ fn vision_reads_corpus_card_names() {
             let crop = image::open(&crop_path).expect("open crop");
             let text = read_card_text(&crop, Some(GameLocale::ZhTw), &[])
                 .expect("vision ocr")
+                .text
                 .unwrap_or_default();
 
             total += 1;
