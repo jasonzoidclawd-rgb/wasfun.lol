@@ -113,6 +113,20 @@ class DerivedAliasTest(unittest.TestCase):
         self.assertEqual(es["items"]["3031"][0], {"alias": "Filo infinito", "kind": "cross-region", "source": "riot:es_ES name", "show": True})
         self.assertNotIn("Reloj de arena de Zhonya", names(es, "items", "3157"))  # differs only in case
 
+    def test_tencent_official_names_are_cross_region_not_nicknames(self):
+        # Tencent's client names are mainland China's official names: on a
+        # zh-TW page they belong with the other region's names, never in the
+        # title slot that nicknames hold.
+        augment = {"slug": "adapt", "augmentId": "ARAM_Adapt", "name": "ADAPt", "name_zh_TW": "適應力", "name_zh_CN": "物理转魔法"}
+        items = {"items": [{"id": 3157, "name": "Zhonya's Hourglass", "name_zh_TW": "時光之杖", "name_zh_CN": "中娅沙漏"}], "mayhemExclusive": []}
+        tencent = {"augments": aliases.tencent_augment_names(None, {"augments": [{"augmentId": "ARAM_Adapt", "name": "物理转魔法"}]}),
+                   "items": aliases.tencent_item_names({"items": [{"itemId": "3157", "name": "中娅沙漏", "keywords": ["中娅沙漏", "金身"]}]})}
+        tw = aliases.build_locale("zh-TW", rows(augments=[augment], items=items), {}, tencent, S2T, T2S)
+        kinds = {a["alias"]: a["kind"] for kind in ("augments", "items") for rows_ in tw[kind].values() for a in rows_}
+        self.assertEqual(kinds["物理轉魔法"], "cross-region")
+        self.assertEqual(kinds["中婭沙漏"], "cross-region")
+        self.assertEqual(kinds["金身"], "nickname")
+
     def test_no_alias_repeats_the_official_name(self):
         self.assertEqual(build("de")["champions"], {})  # German name is the English name
         self.assertEqual(names(build("ko")), ["Yasuo"])
