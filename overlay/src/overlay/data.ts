@@ -10,6 +10,8 @@ import type { ChampionTiers } from "../model/presentation";
 
 export interface OverlayAugment {
   slug: string;
+  /** CDragon's roster id, the client's number for the augment in match history. */
+  rosterId?: number;
   name: string;
   name_zh_CN?: string;
   name_zh_TW?: string;

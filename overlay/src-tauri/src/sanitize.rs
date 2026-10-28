@@ -1,4 +1,6 @@
 use serde::{Deserialize, Serialize};
+use std::collections::HashMap;
+
 use sha2::{Digest, Sha256};
 
 #[derive(Clone, Debug, Deserialize, Serialize)]
@@ -14,13 +16,18 @@ pub struct SafeMatchExport {
     pub participants: Vec<SafeParticipant>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub contributor_rounds: Option<Vec<ContributorRound>>,
+    /// The `slot` of the participant who contributed the rounds, so a round
+    /// joins to that player's row. Only set alongside `contributor_rounds`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub contributor_slot: Option<String>,
 }
 
 #[derive(Clone, Copy, Debug, Deserialize, Serialize)]
 #[serde(rename_all = "kebab-case")]
 pub enum MatchSource {
+    /// The contributor's own games. The overlay never reads other players'
+    /// histories (`snowball` is the TW crawler's lane, on an alt account only).
     OwnedHistory,
-    Snowball,
 }
 
 #[derive(Clone, Debug, Deserialize, Serialize)]
@@ -44,34 +51,83 @@ pub struct SafeStats {
     pub damage_to_champions: u64,
 }
 
+/// One augment screen the contributor saw, as the overlay read it. Only the
+/// contributor's own screen is read, so this is never hidden information.
 #[derive(Clone, Debug, Deserialize, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ContributorRound {
+    /// The screen's place in the game, 1 to 6, in the order the overlay saw
+    /// them (extra Headliner screens included). The client's augment slot
+    /// order is not trusted to be the pick order.
     pub round: u8,
-    pub offered_augment_slugs: Vec<String>,
+    /// The three cards left to right on the last screen of this pick; `null`
+    /// for a card whose name matched no augment (at most one).
+    pub offered_augment_slugs: Vec<Option<String>>,
+    /// The screens of this pick before rerolls replaced them, oldest first.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub rerolled_from: Vec<Vec<Option<String>>>,
+    /// The card taken, when exactly one offered card is among the augments the
+    /// contributor ended the game with and no earlier screen claimed it.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub selected_augment_slug: Option<String>,
+    /// Seconds from the game's start to the first sight of this screen.
+    pub offset_seconds: u32,
     pub ocr_confidence: f64,
 }
 
+/// What turns the client's numeric ids into the site's slugs: champion id to
+/// champion slug, and CDragon roster id (the client's `playerAugmentN`) to
+/// augment slug. The frontend fills it from the bundled lists. An id it does
+/// not know exports as `champion-<id>` / `roster-<id>`, as the TW crawler does,
+/// so a champion or augment newer than the build is kept, not dropped.
+#[derive(Clone, Debug, Default)]
+pub struct MatchCatalog {
+    pub champions: HashMap<i64, String>,
+    pub augments: HashMap<i64, String>,
+}
+
+impl MatchCatalog {
+    fn champion(&self, id: i64) -> String {
+        self.champions
+            .get(&id)
+            .cloned()
+            .unwrap_or_else(|| format!("champion-{id}"))
+    }
+
+    fn augment(&self, id: i64) -> String {
+        self.augments
+            .get(&id)
+            .cloned()
+            .unwrap_or_else(|| format!("roster-{id}"))
+    }
+}
+
+/// A Mayhem game has five players a side.
+const PLAYERS_PER_GAME: usize = 10;
+/// `playerAugment1` to `playerAugment6`: four regular picks plus extra screens.
+const AUGMENT_SLOTS: u8 = 6;
+
+/// Builds the allowlisted export from one `/lol-match-history/v1/games/{id}`
+/// answer, or says why the game is not a usable Mayhem game. Nothing outside
+/// the allowlist (names, Riot ids, PUUIDs, participant ids) is copied.
 pub fn sanitize_match(
     raw: &serde_json::Value,
+    catalog: &MatchCatalog,
     source: MatchSource,
     contributor_rounds: Option<Vec<ContributorRound>>,
 ) -> Result<SafeMatchExport, String> {
-    let queue_id = raw
-        .get("queueId")
-        .and_then(serde_json::Value::as_i64)
-        .ok_or("match is missing queueId")?;
-    if !crate::detection::is_mayhem_queue(queue_id) {
-        return Err(format!("unsupported queueId {queue_id}"));
+    if !is_mayhem_game(raw) {
+        return Err(format!(
+            "not a Mayhem game (queue {})",
+            raw.get("queueId").unwrap_or(&serde_json::Value::Null)
+        ));
     }
 
     let game_id = raw
         .get("gameId")
         .and_then(value_as_string)
         .ok_or("match is missing gameId")?;
-    let game_hash = hex::encode(Sha256::digest(game_id.as_bytes()));
+    let game_hash = game_hash(&game_id);
     let patch = raw
         .get("gameVersion")
         .and_then(serde_json::Value::as_str)
@@ -80,14 +136,29 @@ pub fn sanitize_match(
     let duration_seconds = raw
         .get("gameDuration")
         .and_then(serde_json::Value::as_u64)
+        .filter(|seconds| *seconds > 0)
         .ok_or("match is missing gameDuration")?;
-    let participants = raw
+    let raw_participants = raw
         .get("participants")
         .and_then(serde_json::Value::as_array)
-        .ok_or("match is missing participants")?
+        .ok_or("match is missing participants")?;
+    if raw_participants.len() != PLAYERS_PER_GAME {
+        return Err(format!(
+            "match has {} participants, not {PLAYERS_PER_GAME}",
+            raw_participants.len()
+        ));
+    }
+    let participants = raw_participants
         .iter()
-        .map(sanitize_participant)
+        .map(|participant| sanitize_participant(participant, catalog))
         .collect::<Result<Vec<_>, _>>()?;
+    let teams = participants
+        .iter()
+        .map(|participant| participant.team)
+        .collect::<std::collections::BTreeSet<_>>();
+    if teams.len() != 2 {
+        return Err("match does not have two teams".to_string());
+    }
 
     Ok(SafeMatchExport {
         schema_version: 1,
@@ -100,10 +171,41 @@ pub fn sanitize_match(
         source,
         participants,
         contributor_rounds,
+        contributor_slot: None,
     })
 }
 
-fn sanitize_participant(raw: &serde_json::Value) -> Result<SafeParticipant, String> {
+/// The SHA-256 the export carries for a game id; the same digest as the TW
+/// crawler's, so overlay and crawler uploads of one game dedupe together.
+pub fn game_hash(game_id: &str) -> String {
+    hex::encode(Sha256::digest(game_id.as_bytes()))
+}
+
+/// A match-history row or game is Mayhem by its queue id, or by the `KIWI`
+/// game mode when the row has no queue id.
+pub fn is_mayhem_game(raw: &serde_json::Value) -> bool {
+    match raw.get("queueId").and_then(serde_json::Value::as_i64) {
+        Some(queue_id) if queue_id >= 0 => crate::detection::is_mayhem_queue(queue_id),
+        _ => raw.get("gameMode").and_then(serde_json::Value::as_str) == Some("KIWI"),
+    }
+}
+
+/// The augments one participant ended the game with, in slot order, as slugs.
+pub fn participant_augments(raw: &serde_json::Value, catalog: &MatchCatalog) -> Vec<String> {
+    let Some(stats) = raw.get("stats") else {
+        return Vec::new();
+    };
+    (1..=AUGMENT_SLOTS)
+        .map(|slot| i64_field(stats, &format!("playerAugment{slot}")))
+        .filter(|id| *id > 0)
+        .map(|id| catalog.augment(id))
+        .collect()
+}
+
+fn sanitize_participant(
+    raw: &serde_json::Value,
+    catalog: &MatchCatalog,
+) -> Result<SafeParticipant, String> {
     let team = raw
         .get("teamId")
         .and_then(serde_json::Value::as_u64)
@@ -111,22 +213,23 @@ fn sanitize_participant(raw: &serde_json::Value) -> Result<SafeParticipant, Stri
     if team != 100 && team != 200 {
         return Err(format!("unsupported participant team {team}"));
     }
-
-    let champion_slug = raw
-        .get("championSlug")
-        .or_else(|| raw.get("championName"))
-        .and_then(serde_json::Value::as_str)
-        .map(slugify)
-        .filter(|value| !value.is_empty())
-        .ok_or("participant is missing champion")?;
+    let champion_id = raw
+        .get("championId")
+        .and_then(serde_json::Value::as_i64)
+        .filter(|id| *id > 0)
+        .ok_or("participant is missing championId")?;
     let stats = raw.get("stats").ok_or("participant is missing stats")?;
 
     Ok(SafeParticipant {
         slot: random_slot(),
         team: team as u16,
-        champion_slug,
-        augment_slugs: string_array(raw.get("augmentSlugs").or_else(|| raw.get("augments"))),
-        item_ids: item_ids(raw, stats),
+        champion_slug: catalog.champion(champion_id),
+        augment_slugs: participant_augments(raw, catalog),
+        item_ids: (0..=6)
+            .map(|index| i64_field(stats, &format!("item{index}")))
+            .filter(|item| *item > 0)
+            .map(|item| item.to_string())
+            .collect(),
         won: stats
             .get("win")
             .and_then(serde_json::Value::as_bool)
@@ -147,54 +250,22 @@ fn value_as_string(value: &serde_json::Value) -> Option<String> {
         .or_else(|| value.as_u64().map(|number| number.to_string()))
 }
 
-fn patch_from_version(version: &str) -> Option<String> {
+/// The client's build string ("16.21.712.1234") as the year-based patch the
+/// site, ARAMKit and the TW crawler use ("26.21"): the client's major number
+/// runs ten behind. A major already on the year scale is kept.
+pub fn patch_from_version(version: &str) -> Option<String> {
     let mut parts = version.split('.');
-    Some(format!("{}.{}", parts.next()?, parts.next()?))
+    let major = parts.next()?.parse::<u32>().ok()?;
+    let minor = parts.next()?.parse::<u32>().ok()?;
+    let major = if major < 20 { major + 10 } else { major };
+    Some(format!("{major}.{minor}"))
 }
 
-fn slugify(value: &str) -> String {
+fn i64_field(value: &serde_json::Value, field: &str) -> i64 {
     value
-        .chars()
-        .flat_map(char::to_lowercase)
-        .map(|character| {
-            if character.is_ascii_alphanumeric() {
-                character
-            } else {
-                '-'
-            }
-        })
-        .collect::<String>()
-        .split('-')
-        .filter(|part| !part.is_empty())
-        .collect::<Vec<_>>()
-        .join("-")
-}
-
-fn string_array(value: Option<&serde_json::Value>) -> Vec<String> {
-    value
-        .and_then(serde_json::Value::as_array)
-        .into_iter()
-        .flatten()
-        .filter_map(serde_json::Value::as_str)
-        .map(slugify)
-        .filter(|value| !value.is_empty())
-        .collect()
-}
-
-fn item_ids(raw: &serde_json::Value, stats: &serde_json::Value) -> Vec<String> {
-    if let Some(items) = raw.get("itemIds").and_then(serde_json::Value::as_array) {
-        return items
-            .iter()
-            .filter_map(value_as_string)
-            .filter(|item| item != "0")
-            .collect();
-    }
-
-    (0..=6)
-        .filter_map(|index| stats.get(format!("item{index}")))
-        .filter_map(value_as_string)
-        .filter(|item| item != "0")
-        .collect()
+        .get(field)
+        .and_then(serde_json::Value::as_i64)
+        .unwrap_or(0)
 }
 
 fn u64_field(value: &serde_json::Value, field: &str) -> u64 {
@@ -219,13 +290,28 @@ mod tests {
     use super::*;
     use serde_json::{json, Value};
 
+    /// A Mayhem game in the shape `/lol-match-history/v1/games/{id}` answers
+    /// (championId, stats.playerAugment1..6, participantIdentities[].player).
     fn mayhem_match() -> Value {
-        serde_json::from_str(include_str!("../fixtures/lcu_match_2400.json")).unwrap()
+        serde_json::from_str(include_str!("../fixtures/lcu_match_mayhem.json")).unwrap()
+    }
+
+    fn catalog() -> MatchCatalog {
+        MatchCatalog {
+            champions: HashMap::from([(4, "twistedfate".to_string()), (17, "teemo".to_string())]),
+            augments: HashMap::from([
+                (1353, "tank-engine".to_string()),
+                (1152, "quest-steel-your-heart".to_string()),
+                (1181, "heavy-hitter".to_string()),
+                (1336, "upgrade-infinity-edge".to_string()),
+            ]),
+        }
     }
 
     #[test]
     fn sanitizer_outputs_only_safe_match_export_fields() {
-        let safe = sanitize_match(&mayhem_match(), MatchSource::OwnedHistory, None).unwrap();
+        let safe =
+            sanitize_match(&mayhem_match(), &catalog(), MatchSource::OwnedHistory, None).unwrap();
         let serialized = serde_json::to_value(safe).unwrap();
 
         assert_eq!(
@@ -252,9 +338,10 @@ mod tests {
             "participantIdentities",
             "puuid",
             "summonerName",
-            "riotId",
-            "chat",
+            "gameName",
             "Forbidden",
+            "TW2",
+            "991240001",
         ] {
             assert!(
                 !text.contains(forbidden),
@@ -262,31 +349,73 @@ mod tests {
             );
         }
 
+        assert_eq!(serialized["participants"].as_array().unwrap().len(), 10);
         assert_eq!(
             serialized["participants"][0],
             json!({
                 "slot": serialized["participants"][0]["slot"],
                 "team": 100,
-                "championSlug": "aatrox",
-                "augmentSlugs": ["deathtouch", "mad-scientist"],
-                "itemIds": ["3071", "3111"],
+                "championSlug": "twistedfate",
+                "augmentSlugs": [
+                    "tank-engine",
+                    "quest-steel-your-heart",
+                    "heavy-hitter",
+                    "upgrade-infinity-edge"
+                ],
+                "itemIds": ["3071", "3111", "6655", "3020", "3340"],
                 "won": true,
                 "stats": {
-                    "kills": 12,
-                    "deaths": 7,
-                    "assists": 18,
-                    "damageToChampions": 34567
+                    "kills": 6,
+                    "deaths": 9,
+                    "assists": 13,
+                    "damageToChampions": 21111
                 }
             })
         );
     }
 
     #[test]
+    fn ids_this_build_does_not_know_are_kept_under_a_placeholder() {
+        let safe =
+            sanitize_match(&mayhem_match(), &catalog(), MatchSource::OwnedHistory, None).unwrap();
+
+        // Yasuo (157) is not in the test catalog, nor roster id 99999.
+        assert_eq!(safe.participants[2].champion_slug, "champion-157");
+        assert!(safe.participants[9]
+            .augment_slugs
+            .contains(&"roster-99999".to_string()));
+        // An empty slot (0) is no augment.
+        assert_eq!(safe.participants[1].augment_slugs.len(), 3);
+    }
+
+    #[test]
+    fn the_client_patch_is_exported_on_the_year_scale() {
+        let safe =
+            sanitize_match(&mayhem_match(), &catalog(), MatchSource::OwnedHistory, None).unwrap();
+
+        assert_eq!(safe.patch, "26.21");
+        assert_eq!(patch_from_version("16.22.1.2").as_deref(), Some("26.22"));
+        assert_eq!(patch_from_version("26.22.1.2").as_deref(), Some("26.22"));
+        assert_eq!(patch_from_version("garbage"), None);
+    }
+
+    #[test]
+    fn the_hash_is_the_crawlers_digest_of_the_game_id() {
+        let safe =
+            sanitize_match(&mayhem_match(), &catalog(), MatchSource::OwnedHistory, None).unwrap();
+
+        assert_eq!(safe.game_hash, game_hash("991240001"));
+        assert_eq!(safe.game_hash.len(), 64);
+    }
+
+    #[test]
     fn participant_slots_are_random_per_match() {
-        let first = sanitize_match(&mayhem_match(), MatchSource::OwnedHistory, None).unwrap();
+        let first =
+            sanitize_match(&mayhem_match(), &catalog(), MatchSource::OwnedHistory, None).unwrap();
         let mut next_match = mayhem_match();
         next_match["gameId"] = json!(991240002);
-        let second = sanitize_match(&next_match, MatchSource::Snowball, None).unwrap();
+        let second =
+            sanitize_match(&next_match, &catalog(), MatchSource::OwnedHistory, None).unwrap();
 
         assert_ne!(first.participants[0].slot, second.participants[0].slot);
         assert!(!first.participants[0].slot.contains('1'));
@@ -295,13 +424,22 @@ mod tests {
 
     #[test]
     fn a_game_on_the_other_mayhem_queue_exports_under_the_canonical_id() {
-        let mut raw: Value =
-            serde_json::from_str(include_str!("../fixtures/lcu_match_2400.json")).unwrap();
-        raw["queueId"] = serde_json::json!(3270);
+        let mut raw = mayhem_match();
+        raw["queueId"] = json!(3270);
 
-        let export = sanitize_match(&raw, MatchSource::OwnedHistory, None).unwrap();
+        let export = sanitize_match(&raw, &catalog(), MatchSource::OwnedHistory, None).unwrap();
 
         assert_eq!(export.queue_id, 2400);
+    }
+
+    #[test]
+    fn a_row_without_a_queue_id_is_mayhem_by_its_game_mode() {
+        let mut raw = mayhem_match();
+        raw.as_object_mut().unwrap().remove("queueId");
+        assert!(is_mayhem_game(&raw));
+
+        raw["gameMode"] = json!("ARAM");
+        assert!(!is_mayhem_game(&raw));
     }
 
     #[test]
@@ -309,6 +447,23 @@ mod tests {
         let raw: Value =
             serde_json::from_str(include_str!("../fixtures/lcu_match_non_mayhem.json")).unwrap();
 
-        assert!(sanitize_match(&raw, MatchSource::OwnedHistory, None).is_err());
+        assert!(sanitize_match(&raw, &catalog(), MatchSource::OwnedHistory, None).is_err());
+    }
+
+    #[test]
+    fn rejects_a_game_that_is_not_five_against_five() {
+        let mut short = mayhem_match();
+        short["participants"].as_array_mut().unwrap().pop();
+        assert!(sanitize_match(&short, &catalog(), MatchSource::OwnedHistory, None).is_err());
+
+        let mut one_side = mayhem_match();
+        for participant in one_side["participants"].as_array_mut().unwrap() {
+            participant["teamId"] = json!(100);
+        }
+        assert!(sanitize_match(&one_side, &catalog(), MatchSource::OwnedHistory, None).is_err());
+
+        let mut remake = mayhem_match();
+        remake["gameDuration"] = json!(0);
+        assert!(sanitize_match(&remake, &catalog(), MatchSource::OwnedHistory, None).is_err());
     }
 }

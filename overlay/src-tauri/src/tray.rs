@@ -2,8 +2,8 @@
 //!
 //! The menu shows one status line (what the overlay is doing, or what blocks
 //! it) and has these actions: open the setup guide, toggle the on-screen
-//! diagnostics, check for updates and exit, plus the switch for adding builds
-//! to the game's shop. On macOS it also opens the Screen Recording settings,
+//! diagnostics, check for updates and exit, plus the switches for adding builds
+//! to the game's shop and for sharing the player's games. On macOS it also opens the Screen Recording settings,
 //! because a missing grant hides the overlay along with its status. The
 //! frontend writes the status line; the icon tooltip repeats it.
 
@@ -16,6 +16,7 @@ pub const TRAY_STATUS: &str = "status";
 pub const TRAY_SETUP: &str = "setup";
 pub const TRAY_DIAGNOSTICS: &str = "diagnostics";
 pub const TRAY_ITEM_SETS: &str = "item-sets";
+pub const TRAY_SHARING: &str = "sharing";
 pub const TRAY_CHECK_UPDATES: &str = "check-updates";
 pub const TRAY_QUIT: &str = "quit";
 #[cfg(target_os = "macos")]
@@ -35,6 +36,9 @@ const IDLE_STATUS: &str = "Starting…";
 
 /// The tray's item-set check mark, kept to show the setting after a click.
 struct ItemSetsSwitch(CheckMenuItem<Wry>);
+
+/// The tray's game-sharing check mark: on while the player shares games.
+struct SharingSwitch(CheckMenuItem<Wry>);
 
 /// The pieces of the tray the frontend updates after startup.
 pub struct TrayHandles {
@@ -72,6 +76,14 @@ pub fn build(app: &AppHandle) -> tauri::Result<()> {
         app.state::<SettingsState>().get().import_item_sets,
         None::<&str>,
     )?;
+    let sharing = CheckMenuItem::with_id(
+        app,
+        TRAY_SHARING,
+        "Share my Mayhem games…",
+        true,
+        app.state::<crate::collector::CollectorState>().sharing(),
+        None::<&str>,
+    )?;
     let updates = MenuItem::with_id(
         app,
         TRAY_CHECK_UPDATES,
@@ -82,7 +94,16 @@ pub fn build(app: &AppHandle) -> tauri::Result<()> {
     let quit = MenuItem::with_id(app, TRAY_QUIT, "Exit", true, None::<&str>)?;
     let menu = Menu::with_items(
         app,
-        &[&status, &separator, &setup, &diagnostics, &item_sets, &updates, &quit],
+        &[
+            &status,
+            &separator,
+            &setup,
+            &diagnostics,
+            &item_sets,
+            &sharing,
+            &updates,
+            &quit,
+        ],
     )?;
     #[cfg(target_os = "macos")]
     menu.insert(
@@ -107,7 +128,15 @@ pub fn build(app: &AppHandle) -> tauri::Result<()> {
 
     app.manage(TrayHandles { status, icon });
     app.manage(ItemSetsSwitch(item_sets));
+    app.manage(SharingSwitch(sharing));
     Ok(())
+}
+
+/// Shows whether games are shared, after the player answered or paused.
+pub fn set_sharing(app: &AppHandle, sharing: bool) {
+    if let Some(switch) = app.try_state::<SharingSwitch>() {
+        let _ = switch.0.set_checked(sharing);
+    }
 }
 
 fn tooltip(status: &str) -> String {
@@ -141,6 +170,22 @@ fn handle_menu_event(app: &AppHandle, id: &str) {
             });
             if saved.is_err() {
                 let _ = switch.0.set_checked(!wanted);
+            }
+        }
+        TRAY_SHARING => {
+            // Before the player has said yes, the switch opens the page that
+            // says what is sent; after that it pauses and resumes sharing.
+            let collector = app.state::<crate::collector::CollectorState>();
+            let wanted = app.state::<SharingSwitch>().0.is_checked().unwrap_or(false);
+            if collector.consented() {
+                let _ = collector.set_paused(!wanted);
+                set_sharing(app, collector.sharing());
+            } else {
+                set_sharing(app, false);
+                let app = app.clone();
+                tauri::async_runtime::spawn(async move {
+                    let _ = crate::setup_window::open_sharing(&app);
+                });
             }
         }
         TRAY_QUIT => app.exit(0),

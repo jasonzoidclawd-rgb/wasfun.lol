@@ -80,6 +80,9 @@ function compactChampion(champion) {
 function compactAugment(augment) {
   return {
     slug: augment.slug,
+    // CDragon's roster id: the number the client's match history gives for
+    // the augment (stats.playerAugmentN), which the collector turns into a slug.
+    rosterId: augment.cdragon?.rosterId ?? undefined,
     name: augment.name,
     icon: augment.icon,
     name_zh_CN: augment.name_zh_CN,

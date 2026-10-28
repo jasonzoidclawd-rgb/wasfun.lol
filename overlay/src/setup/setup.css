@@ -141,3 +141,30 @@ body,
   display: flex;
   justify-content: flex-end;
 }
+
+/* The game-sharing page (sharing/Sharing.tsx) shares the guide's frame. */
+.sharing-list h2 {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 14px 0 6px;
+}
+
+.sharing-list h2:first-child {
+  margin-top: 0;
+}
+
+.sharing-list ul {
+  padding-left: 20px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #c4c8d4;
+}
+
+.guide footer {
+  gap: 10px;
+  align-items: center;
+}
+
+.guide footer .action {
+  margin-top: 0;
+}

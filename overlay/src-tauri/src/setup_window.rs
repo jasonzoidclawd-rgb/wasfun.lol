@@ -6,18 +6,29 @@
 use tauri::{AppHandle, Manager, WebviewUrl, WebviewWindowBuilder};
 
 pub const SETUP_WINDOW: &str = "setup";
+/// The page that asks whether to share games, and says what is sent.
+pub const SHARING_WINDOW: &str = "sharing";
 
 /// Shows the guide, creating its window on first use.
 pub fn open(app: &AppHandle) -> tauri::Result<()> {
-    if let Some(window) = app.get_webview_window(SETUP_WINDOW) {
+    open_window(app, SETUP_WINDOW, 640.0)
+}
+
+/// Shows the game-sharing page, creating its window on first use.
+pub fn open_sharing(app: &AppHandle) -> tauri::Result<()> {
+    open_window(app, SHARING_WINDOW, 600.0)
+}
+
+fn open_window(app: &AppHandle, label: &str, height: f64) -> tauri::Result<()> {
+    if let Some(window) = app.get_webview_window(label) {
         window.show()?;
         window.unminimize()?;
         window.set_focus()?;
         return Ok(());
     }
-    WebviewWindowBuilder::new(app, SETUP_WINDOW, WebviewUrl::App("index.html".into()))
+    WebviewWindowBuilder::new(app, label, WebviewUrl::App("index.html".into()))
         .title("wasfun.lol")
-        .inner_size(480.0, 640.0)
+        .inner_size(480.0, height)
         .min_inner_size(400.0, 460.0)
         .center()
         .focused(true)
@@ -35,6 +46,13 @@ pub async fn open_setup_guide(app: AppHandle) -> Result<(), String> {
 #[tauri::command]
 pub fn close_setup_guide(app: AppHandle) {
     if let Some(window) = app.get_webview_window(SETUP_WINDOW) {
+        let _ = window.close();
+    }
+}
+
+#[tauri::command]
+pub fn close_sharing(app: AppHandle) {
+    if let Some(window) = app.get_webview_window(SHARING_WINDOW) {
         let _ = window.close();
     }
 }

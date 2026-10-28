@@ -4,6 +4,7 @@ import { cardTier, tierLetter } from "../model/presentation";
 import { poolIsCurrent, rerollBeatsBest } from "../model/reroll";
 import { problemKey, problemsOf, setupChecks } from "../setup/checks";
 import { Badge } from "./Badge";
+import { collectorCatalog, collectorOffer, offerConfidence } from "./contribution";
 import {
   knownAugmentNames,
   makeChampionIdResolver,
@@ -47,8 +48,9 @@ import "./overlay.css";
  * the game window, reads the three cards while the game's pick button is up and
  * puts ARAMKit's tier for the champion above each, with its win rate at the
  * pick on screen. In champion select it also adds the champion's builds to the
- * game's shop (useItemSetImport). Everything else (status, updates, exit) is in
- * the tray.
+ * game's shop (useItemSetImport). When the player shares games, it hands each
+ * augment screen to the collector. Everything else (status, updates, exit) is
+ * in the tray.
  */
 export default function Overlay() {
   const { data, error: dataError } = useOverlayData();
@@ -129,6 +131,21 @@ export default function Overlay() {
     live,
   );
   const ocrReady = ocrChecked === null ? null : ocrChecked && !scan.ocrBlocked;
+
+  // Game sharing (collector.rs): the lists that turn the client's numbers into
+  // slugs, then every augment screen read, rerolls included. The collector
+  // drops the screens unless the player shares games.
+  useEffect(() => {
+    if (data) invoke("set_collector_catalog", { ...collectorCatalog(data) }).catch(() => {});
+  }, [data]);
+  const offer = pick ? collectorOffer(scan.cards, scan.unknownRegion) : null;
+  const offerScreen =
+    offer && pick
+      ? JSON.stringify({ screen: pick.screen, augmentSlugs: offer, ocrConfidence: offerConfidence(offer) })
+      : null;
+  useEffect(() => {
+    if (offerScreen) invoke("record_offer_screen", JSON.parse(offerScreen)).catch(() => {});
+  }, [offerScreen]);
 
   const update = useSelfUpdate(isPlaying(detection) || windowState?.found === true);
 

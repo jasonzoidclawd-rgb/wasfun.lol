@@ -589,13 +589,14 @@ pub fn run() {
             tray::set_tray_status,
             setup_window::open_setup_guide,
             setup_window::close_setup_guide,
+            setup_window::close_sharing,
             setup_window::open_language_settings,
             collector::get_collector_status,
             collector::set_collector_consent,
             collector::set_collector_paused,
-            collector::record_contributor_round,
-            collector::confirm_contributor_round_selection,
-            collector::collector_tick,
+            collector::set_collector_catalog,
+            collector::record_offer_screen,
+            collector::dismiss_collector_ask,
             member::member_bootstrap,
             member::member_game_start,
             detection::get_game_detection,
@@ -621,6 +622,7 @@ pub fn run() {
             tray::build(app.handle())?;
             detection::start_detection_loop(app.handle().clone());
             game_window::start_follow_loop(app.handle().clone());
+            collector::start_collection_loop(app.handle().clone());
 
             // macOS: no Dock icon or app menu, and ask once for the Screen
             // Recording permission card reading needs.

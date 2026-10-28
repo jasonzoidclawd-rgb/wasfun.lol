@@ -1,0 +1,29 @@
+import { describe, expect, it } from "vitest";
+import { GUIDE_LANGUAGES } from "../setup/strings";
+import { SHARING_STRINGS } from "./strings";
+
+describe("sharing strings", () => {
+  it("says the same things, filled, in every language", () => {
+    const english = SHARING_STRINGS.en;
+    for (const language of GUIDE_LANGUAGES) {
+      const strings = SHARING_STRINGS[language];
+      expect(Object.keys(strings), language).toEqual(Object.keys(english));
+      expect(strings.sent.length, language).toBe(english.sent.length);
+      expect(strings.never.length, language).toBe(english.never.length);
+      const all = Object.values(strings).flat();
+      expect(all.every((text) => text.trim().length > 0), language).toBe(true);
+    }
+  });
+
+  it("states the daily cap collector.rs enforces", () => {
+    for (const language of GUIDE_LANGUAGES) {
+      expect(SHARING_STRINGS[language].how, language).toContain("40");
+    }
+  });
+
+  it("points at the tray switch by the name the tray shows", () => {
+    for (const language of GUIDE_LANGUAGES) {
+      expect(SHARING_STRINGS[language].stop, language).toContain("Share my Mayhem games");
+    }
+  });
+});
