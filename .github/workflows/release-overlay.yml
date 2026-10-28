@@ -264,6 +264,10 @@ jobs:
           fs.mkdirSync(releaseDir, { recursive: true });
           fs.copyFileSync(path.join(nsisDir, installer), path.join(releaseDir, installer));
           fs.copyFileSync(signaturePath, path.join(releaseDir, `${installer}.sig`));
+          // Same installer under a name without the version, so the website's
+          // download link can point at releases/latest/download/<this name> once
+          // and follow every release.
+          fs.copyFileSync(path.join(nsisDir, installer), path.join(releaseDir, "wasfun.lol_x64-setup.exe"));
 
           const manifest = {
             version,
@@ -294,4 +298,5 @@ jobs:
           files: |
             release-assets/${{ steps.manifest.outputs.installer }}
             release-assets/${{ steps.manifest.outputs.installer }}.sig
+            release-assets/wasfun.lol_x64-setup.exe
             release-assets/latest.json
