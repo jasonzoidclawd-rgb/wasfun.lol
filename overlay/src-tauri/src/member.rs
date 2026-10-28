@@ -108,6 +108,7 @@ impl MemberState {
         let api_base_env = std::env::var("MAYHEM_API_BASE").ok();
         let api_base = resolve_api_base(api_base_env.as_deref())?;
         let client = Client::builder()
+            .user_agent(crate::USER_AGENT)
             .timeout(std::time::Duration::from_secs(20))
             .build()
             .map_err(|error| error.to_string())?;

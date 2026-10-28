@@ -183,6 +183,10 @@ pub fn start_detection_loop(app: AppHandle) {
                 apply_observation(&state, next)
             };
             for event in events {
+                if event == DETECTED_MAYHEM_GAME_EVENT {
+                    // The client's language may have changed since the overlay started.
+                    std::thread::spawn(crate::ocr::warm_up);
+                }
                 let _ = app.emit(event, payload.clone());
             }
             tokio::time::sleep(POLL_INTERVAL).await;

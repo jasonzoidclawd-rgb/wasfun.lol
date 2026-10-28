@@ -10,7 +10,13 @@ import {
   type TierLetter,
 } from "../model/presentation";
 import { pickPickRate, pickWinRate, type AugmentRate, type RerollOdds } from "../model/reroll";
-import { directionOf, type Direction, type SwapChange } from "../model/swap";
+import {
+  NOTABLE_PR_MOVE,
+  NOTABLE_WR_MOVE,
+  directionOf,
+  type Direction,
+  type SwapChange,
+} from "../model/swap";
 
 /** A reroll just put this card where another was: what to show for it. */
 export interface BadgeSwap {
@@ -19,10 +25,23 @@ export interface BadgeSwap {
   change: SwapChange | null;
 }
 
-/** The site's change arrow: a triangle up (green) or down (red), or a bar when flat, then the points. */
-function Change({ direction, points, className }: { direction: Direction; points: number | null; className: string }) {
+/**
+ * The site's change arrow: a triangle up (green) or down (red), or a bar when
+ * flat, then the points. `quiet` greys a move too small to read as a change.
+ */
+function Change({
+  direction,
+  points,
+  className,
+  quiet = false,
+}: {
+  direction: Direction;
+  points: number | null;
+  className: string;
+  quiet?: boolean;
+}) {
   return (
-    <span className={`chg ${direction} ${className}`}>
+    <span className={`chg ${direction}${quiet ? " quiet" : ""} ${className}`}>
       <span className="glyph" aria-hidden="true" />
       {points !== null && <span className="points">{Math.abs(points).toFixed(1)}</span>}
     </span>
@@ -32,9 +51,9 @@ function Change({ direction, points, className }: { direction: Direction; points
 /**
  * One card's badge: the tier in the site's grade frame and, when the
  * champion's rates are known, its win rate and pick rate at the pick on screen
- * (the all-picks figures when that pick has too few games), the way the
- * win rate has moved since the previous release, and on the best card of the
- * screen the chance a reroll beats it. A card with no grade yet (`tier` null)
+ * (the all-picks figures when that pick has too few games), each with the way
+ * it has moved since the previous release (the all-picks move, in grey when
+ * small), and on the best card of the screen the chance a reroll beats it. A card with no grade yet (`tier` null)
  * gets a grey frame saying data is being collected. A card a reroll has just
  * brought pops in, rolls its letter over and says whether it beats the card it
  * replaced (`swap`).
@@ -73,7 +92,8 @@ export function Badge({
   }
   const shown = rate ? pickWinRate(rate, pick) : null;
   const shownPr = rate ? pickPickRate(rate, pick) : null;
-  const trend = rate?.wrChange ?? null;
+  const wrMove = rate?.wrChange ?? null;
+  const prMove = rate?.prChange ?? null;
   return (
     <div
       className={`badge ${TIER_CLASS[tier]}${swap ? " swapped" : ""}`}
@@ -92,7 +112,6 @@ export function Badge({
         {(tier === "S+" || tier === "S") && <span className="sheen" aria-hidden="true" />}
         {swap && <span className="flash" aria-hidden="true" />}
       </div>
-      {trend !== null && <Change direction={directionOf(trend)} points={trend} className="badge-trend" />}
       {swap?.change && (
         <span className="badge-swap">
           <Change direction={swap.change.direction} points={swap.change.points} className="badge-swap-change" />
@@ -104,11 +123,27 @@ export function Badge({
           <span className="stat">
             <span className="stat-label">{localizedWinRateLabel(navigator.language, shown.pick)}</span>{" "}
             {formatRate(shown.wr)}
+            {wrMove !== null && (
+              <Change
+                direction={directionOf(wrMove)}
+                points={wrMove}
+                quiet={Math.abs(wrMove) < NOTABLE_WR_MOVE}
+                className="stat-change"
+              />
+            )}
           </span>
           {shownPr && (
             <span className="stat pr">
               <span className="stat-label">{localizedPickRateLabel(navigator.language, shownPr.pick)}</span>{" "}
               {formatRate(shownPr.pr)}
+              {prMove !== null && (
+                <Change
+                  direction={directionOf(prMove)}
+                  points={prMove}
+                  quiet={Math.abs(prMove) < NOTABLE_PR_MOVE}
+                  className="stat-change"
+                />
+              )}
             </span>
           )}
           {reroll && (

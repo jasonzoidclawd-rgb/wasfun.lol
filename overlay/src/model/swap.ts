@@ -20,6 +20,14 @@ export interface SwapChange {
 /** A gap smaller than this reads as none, as the site's change arrows round it. */
 export const FLAT_BELOW = 0.1;
 
+/**
+ * A move of the champion's win rate or pick rate with an augment since the
+ * previous release (points) that is worth reading as a change. Smaller ones
+ * are mostly sampling noise: the badge still shows them, in grey.
+ */
+export const NOTABLE_WR_MOVE = 0.5;
+export const NOTABLE_PR_MOVE = 0.1;
+
 const round1 = (value: number) => Math.round(value * 10) / 10 || 0;
 
 /** Up, down or flat for a change in points, rounded the way the site's arrows are. */

@@ -145,6 +145,7 @@ describe("withGradedAugments", () => {
     picks: {},
     prPicks: {},
     wrChange: null,
+    prChange: null,
   });
   const rates = (over: Partial<ChampionRates> = {}): ChampionRates => ({
     provider: "aramkit",

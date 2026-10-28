@@ -216,14 +216,16 @@ function rateSource(state: RatesState): string {
     case "failed":
       return `not available (${state.error}), tiers only`;
     case "ready": {
-      const { provider, patch, dataDate, augments, live, gamePatch, builds } = state.rates;
+      const { provider, patch, dataDate, augments, live, gamePatch, builds, changeSince } = state.rates;
       const reroll = poolIsCurrent(state.rates)
         ? "reroll on"
         : `reroll off (game ${gamePatch ?? "?"})`;
       const buildFamilies = builds ? `${builds.families.length} build families` : "no builds";
+      const moved = Object.values(augments).filter((rate) => rate.wrChange !== null).length;
+      const changes = changeSince ? `${moved} moves since ${changeSince}` : "no moves";
       return `${provider ?? "?"} ${patch ?? "?"} (${dataDate ?? "?"}), ${
         Object.keys(augments).length
-      } augments, ${live.length} live names, ${reroll}, ${buildFamilies}`;
+      } augments, ${live.length} live names, ${changes}, ${reroll}, ${buildFamilies}`;
     }
   }
 }
@@ -259,7 +261,9 @@ export function diagnosticLines(input: DiagnosticsInput): string[] {
     `item sets: ${describeItemSetImport(input.itemSets)}`,
     `badge delay: ${
       input.latency
-        ? `${input.latency.badgesMs} ms at most after the button (capture ${input.latency.captureMs} ms, reading ${input.latency.ocrMs} ms)`
+        ? `${input.latency.badgesMs} ms at most after the button (capture ${input.latency.captureMs} ms, reading ${input.latency.ocrMs} ms${
+            input.latency.engineMs > 0 ? `, of it ${input.latency.engineMs} ms building the reader` : ""
+          })`
         : "no pick yet"
     }`,
   ];

@@ -334,6 +334,9 @@ pub struct PickScreenScan {
     /// Time spent capturing the screen and reading the names, for diagnostics.
     pub capture_ms: u32,
     pub ocr_ms: u32,
+    /// Of `ocr_ms`, the longest a card waited for its recognizer to be built
+    /// (Windows builds one when none is kept; 0 once they are).
+    pub engine_ms: u32,
 }
 
 /// Looks for the pick button and reads the card names while it is up. With
@@ -366,6 +369,7 @@ async fn scan_pick_screen(
             cards: Vec::new(),
             capture_ms,
             ocr_ms: 0,
+            engine_ms: 0,
         });
     }
     let started = std::time::Instant::now();
@@ -387,21 +391,27 @@ async fn scan_pick_screen(
         }
         let known_names = known_names.clone();
         handles.push(tokio::task::spawn_blocking(move || {
-            let text = ocr::read_card_text(&crop, locale, &known_names)?;
+            let read = ocr::read_card_text(&crop, locale, &known_names)?;
             if let Some(print) = print {
-                ocr::remember_read(print, locale, text.clone());
+                ocr::remember_read(print, locale, read.text.clone());
             }
-            Ok::<_, String>(text.map(|text| DetectedAugment {
-                text,
-                region_index: i,
-            }))
+            Ok::<_, String>((
+                read.text.map(|text| DetectedAugment {
+                    text,
+                    region_index: i,
+                }),
+                read.engine_ms,
+            ))
         }));
     }
 
+    let mut engine_ms = 0;
     for handle in handles {
         match handle.await {
-            Ok(Ok(Some(result))) => cards.push(result),
-            Ok(Ok(None)) => {}
+            Ok(Ok((card, waited))) => {
+                cards.extend(card);
+                engine_ms = engine_ms.max(waited);
+            }
             Ok(Err(error)) => return Err(error),
             Err(error) => return Err(format!("OCR worker failed: {}", error)),
         }
@@ -412,6 +422,7 @@ async fn scan_pick_screen(
         cards,
         capture_ms,
         ocr_ms: started.elapsed().as_millis() as u32,
+        engine_ms,
     })
 }
 
@@ -423,6 +434,10 @@ fn set_ocr_words(names: Vec<String>) {
 }
 
 // ─── Champion rates ─────────────────────────────────────────────────────────
+
+/// What the overlay calls itself to wasfun.lol. Without one the HTTP client
+/// sends nothing, and the host's bot screen treats that as a script.
+pub const USER_AGENT: &str = concat!("wasfun-overlay/", env!("CARGO_PKG_VERSION"));
 
 /// The champion's augment win and pick rates from wasfun.lol, fetched once a
 /// game so the installer carries no statistics. The body is passed through for
@@ -448,6 +463,7 @@ async fn fetch_champion_rates(
         .map_err(|e| format!("Bad rates URL: {}", e))?;
     url.query_pairs_mut().append_pair("champion", &champion);
     let response = reqwest::Client::builder()
+        .user_agent(USER_AGENT)
         .timeout(std::time::Duration::from_secs(8))
         .build()
         .map_err(|e| format!("HTTP client failed: {}", e))?
@@ -621,6 +637,8 @@ pub fn run() {
             // The tray is the only interface besides the overlay itself.
             tray::build(app.handle())?;
             detection::start_detection_loop(app.handle().clone());
+            // Have the card reader ready before the first pick of the first game.
+            std::thread::spawn(ocr::warm_up);
             game_window::start_follow_loop(app.handle().clone());
             collector::start_collection_loop(app.handle().clone());
 
