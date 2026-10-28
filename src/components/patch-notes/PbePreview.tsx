@@ -165,6 +165,24 @@ function PreviewRow({
   const showValues = fields.length <= MAX_FIELD_ROWS;
   // Preview text exists in English only: another language's page folds it away.
   const readsEnglish = patchLocaleChain(locale)[0] === "en";
+  const values = (
+    <dl className="mt-2 space-y-1.5">
+      {fields.map((field) => (
+        <div key={field}>
+          <dt className="bc-label text-[11px] normal-case tracking-[.06em]">{metricLabelText(field, t)}</dt>
+          <dd className="mt-0.5 break-words">
+            {isTextMetric(field) && !readsEnglish ? (
+              <EnglishOnly label={t("textEnglishOnly")} locale={locale}>
+                <MetricValueDiff before={event.before[field]} after={event.after[field]} />
+              </EnglishOnly>
+            ) : (
+              <MetricValueDiff before={event.before[field]} after={event.after[field]} />
+            )}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
 
   return (
     <li className="bc-row grid grid-cols-[32px_minmax(0,1fr)] gap-x-3 py-3.5 last:border-b-0">
@@ -191,26 +209,15 @@ function PreviewRow({
           <span className="bc-label text-[10.5px]">{t(`objectTypes.${event.entity_type}`)}</span>
         </div>
         {fields.length && showValues ? (
-          <dl className="mt-2 space-y-1.5">
-            {fields.map((field) => (
-              <div key={field}>
-                <dt className="bc-label text-[11px] normal-case tracking-[.06em]">{metricLabelText(field, t)}</dt>
-                <dd className="mt-0.5 break-words">
-                  {isTextMetric(field) && !readsEnglish ? (
-                    <EnglishOnly label={t("textEnglishOnly")} locale={locale}>
-                      <MetricValueDiff before={event.before[field]} after={event.after[field]} />
-                    </EnglishOnly>
-                  ) : (
-                    <MetricValueDiff before={event.before[field]} after={event.after[field]} />
-                  )}
-                </dd>
-              </div>
-            ))}
-          </dl>
+          values
         ) : fields.length ? (
-          <p className="mt-1.5 text-[13px] leading-normal text-[var(--color-text-muted)]">
-            {[...new Set(fields.map((field) => metricLabelText(field, t)))].join(" · ")}
-          </p>
+          // A long row (a rework) folds its numbers behind the list of what changed.
+          <details className="mt-1.5">
+            <summary className="cursor-pointer text-[13px] leading-normal text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)]">
+              {[...new Set(fields.map((field) => metricLabelText(field, t)))].join(" · ")}
+            </summary>
+            {values}
+          </details>
         ) : kind === "added" && typeof event.after.tooltip === "string" && event.after.tooltip ? (
           <p className="mt-1.5 text-[13px] leading-normal text-[var(--color-text-secondary)]">
             {readsEnglish ? (

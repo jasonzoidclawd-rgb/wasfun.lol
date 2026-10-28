@@ -12,7 +12,7 @@ from pathlib import Path
 
 from data_paths import INTERNAL_DATA_DIR, ROOT
 from locale_registry import DESCRIPTION_FIELD_BY_KEY
-from release_manifest import manifest_additions
+from release_manifest import as_manifest_list, manifest_introductions
 from augment_wiki_translations import build_public_wiki_text
 from patch_event_projection import (
     build_patch_notes_projection,
@@ -234,12 +234,13 @@ def build_shipped_augment_ids(internal_dir: Path) -> set[str]:
 
 
 def build_augment_introductions(internal_dir: Path) -> dict[str, str]:
-    """{CommunityDragon id: patch} for the augments the release manifest adds."""
-    manifest = read_optional_json(internal_dir / "augment-release-manifest.json")
-    patch = str(manifest.get("patch") or "")
-    if not patch:
-        return {}
-    return {str(row["augmentId"]): patch for row in manifest_additions(manifest)}
+    """{CommunityDragon id: patch} for the augments a release manifest adds:
+    the reviewed manifest and Riot's own lists (`augment-riot-releases.json`)."""
+    manifests = [
+        *as_manifest_list(read_optional_json(internal_dir / "augment-release-manifest.json") or None),
+        *as_manifest_list(read_optional_json(internal_dir / "augment-riot-releases.json") or None),
+    ]
+    return manifest_introductions(manifests)
 
 
 def build_catalog_names(

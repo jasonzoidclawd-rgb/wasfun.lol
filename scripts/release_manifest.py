@@ -26,6 +26,16 @@ corroborates (provider games, Tencent live, a kiwi key or the wiki) within
 and parks as a registry candidate, mirroring the removals' auto-undo.
 
 The manifest is reviewed data in `data/internal/augment-release-manifest.json`.
+
+Riot's own lists: every patch whose notes carry a Mayhem section
+(`patch-metadata.json` `modeNotes.mayhem`, scraped from Riot's article) also
+yields a manifest in the same shape, so a patch's new and removed augments
+need no hand-made list (`riot_release_manifests`). A Riot name becomes a row
+only when exactly one registry row carries that display name (and, for an
+addition, that rarity); anything else is reported, never guessed. The
+base-catalog scraper writes them to `augment-riot-releases.json`;
+`ReleaseManifests` reads the reviewed manifest and those together, the newest
+patch that lists an augment deciding for it.
 """
 
 from __future__ import annotations
@@ -36,6 +46,7 @@ from datetime import date, datetime, timedelta
 from data_paths import INTERNAL_DATA_DIR
 
 RELEASE_MANIFEST_PATH = INTERNAL_DATA_DIR / "augment-release-manifest.json"
+RIOT_RELEASES_PATH = INTERNAL_DATA_DIR / "augment-riot-releases.json"
 DEFAULT_PROVIDER_MIN_GAMES = 1000
 DEFAULT_ADDITION_WINDOW_DAYS = 14
 
@@ -195,3 +206,141 @@ class ReleaseManifest:
                 "expiresOn": expires_on.isoformat() if expires_on else None,
             }
         return kwargs
+
+
+def _name_key(value: object) -> str:
+    return re.sub(r"[^0-9a-z]+", "", str(value or "").lower())
+
+
+def riot_release_manifests(
+    patch_metadata: dict | None,
+    registry_rows: list[dict],
+) -> tuple[list[dict], dict]:
+    """One manifest per patch whose Riot notes list Mayhem augments.
+
+    `registry_rows` are CommunityDragon roster rows reduced to
+    {"augmentNameId", "id", "name", "rarity"} (rarity already normalized).
+    Returns (manifests, report); the report names every listed augment that
+    found no single registry row, so a gap is visible rather than guessed.
+    """
+    by_name: dict[str, list[dict]] = {}
+    for row in registry_rows:
+        key = _name_key(row.get("name"))
+        if key and row.get("augmentNameId"):
+            by_name.setdefault(key, []).append(row)
+
+    manifests: list[dict] = []
+    report: dict[str, dict] = {}
+    for entry in (patch_metadata or {}).get("patches") or []:
+        if not isinstance(entry, dict):
+            continue
+        mayhem = ((entry.get("modeNotes") or {}).get("mayhem")) if isinstance(entry.get("modeNotes"), dict) else None
+        patch = str(entry.get("version") or "")
+        if not isinstance(mayhem, dict) or patch_key(patch) is None:
+            continue
+        unmatched: list[dict] = []
+        additions: list[dict] = []
+        for listed in mayhem.get("newAugments") or []:
+            name = listed.get("name") if isinstance(listed, dict) else listed
+            rarity = listed.get("rarity") if isinstance(listed, dict) else None
+            candidates = [row for row in by_name.get(_name_key(name), []) if row.get("rarity") == rarity]
+            ids = {str(row["augmentNameId"]) for row in candidates}
+            if len(candidates) != 1 or len(ids) != 1:
+                unmatched.append({"kind": "added", "name": name, "rarity": rarity, "registryRows": len(candidates)})
+                continue
+            row = candidates[0]
+            additions.append({
+                "augmentId": str(row["augmentNameId"]),
+                "rosterId": row.get("id"),
+                "name": str(row.get("name") or ""),
+                "rarity": rarity,
+                "listedName": name,
+            })
+        removals: list[dict] = []
+        for listed in mayhem.get("removedAugments") or []:
+            name = listed.get("name") if isinstance(listed, dict) else listed
+            ids = {str(row["augmentNameId"]) for row in by_name.get(_name_key(name), [])}
+            if len(ids) != 1:
+                unmatched.append({"kind": "removed", "name": name, "registryIds": sorted(ids)})
+                continue
+            removals.append({"augmentId": ids.pop(), "listedName": name})
+        if not additions and not removals:
+            if unmatched:
+                report[patch] = {"unmatched": unmatched}
+            continue
+        listed_at = _as_date(entry.get("publishedAt"))
+        manifests.append({
+            "schemaVersion": 1,
+            "patch": patch,
+            "source": "riot-notes",
+            "sourceUrl": entry.get("sourceUrl") or "",
+            "cdragonDiffNeedsSecondSource": True,
+            "undo": {"providerMinGames": DEFAULT_PROVIDER_MIN_GAMES},
+            "additions": {
+                "listedAt": listed_at.isoformat() if listed_at else None,
+                "corroborationWindowDays": DEFAULT_ADDITION_WINDOW_DAYS,
+                "rows": additions,
+            },
+            "removals": removals,
+        })
+        report[patch] = {"additions": len(additions), "removals": len(removals), "unmatched": unmatched}
+    manifests.sort(key=lambda manifest: patch_key(manifest["patch"]) or (0, 0))
+    return manifests, report
+
+
+def as_manifest_list(manifests: dict | list | None) -> list[dict]:
+    """A single manifest, a list of them, or the scraper's riot-releases file, as a list."""
+    if isinstance(manifests, dict):
+        if isinstance(manifests.get("manifests"), list):
+            return [m for m in manifests["manifests"] if isinstance(m, dict)]
+        return [manifests]
+    return [m for m in manifests or [] if isinstance(m, dict)]
+
+
+def manifest_introductions(manifests: dict | list | None) -> dict[str, str]:
+    """{augment id: the earliest patch a manifest lists it as added}."""
+    introduced: dict[str, str] = {}
+    for manifest in as_manifest_list(manifests):
+        patch = str(manifest.get("patch") or "")
+        key = patch_key(patch)
+        if key is None:
+            continue
+        for row in manifest_additions(manifest):
+            augment_id = str(row["augmentId"])
+            current = introduced.get(augment_id)
+            if current is None or key < (patch_key(current) or key):
+                introduced[augment_id] = patch
+    return introduced
+
+
+class ReleaseManifests:
+    """Several release manifests read together (the reviewed one and Riot's lists).
+
+    For one augment, the newest active manifest that lists it decides (a patch
+    that adds back what an older one removed wins). A CDragon-diff removal
+    needs a second source while any active manifest asks for it.
+    """
+
+    def __init__(self, manifests: dict | list | None, **kwargs: object) -> None:
+        self._manifests = sorted(
+            (ReleaseManifest(manifest, **kwargs) for manifest in as_manifest_list(manifests)),
+            key=lambda manifest: manifest._target or (0, 0),
+            reverse=True,
+        )
+
+    @property
+    def active(self) -> bool:
+        return any(manifest.active for manifest in self._manifests)
+
+    def availability_kwargs(self, augment_id: str | None, slug: str | None) -> dict:
+        active = [manifest for manifest in self._manifests if manifest.active]
+        if not active:
+            return {}
+        needs_second = any(manifest._diff_needs_second_source for manifest in active)
+        for manifest in active:
+            kwargs = manifest.availability_kwargs(augment_id, slug)
+            if "release_signal" in kwargs:
+                if "diff_needs_second_source" in kwargs:
+                    kwargs["diff_needs_second_source"] = needs_second
+                return kwargs
+        return {"diff_needs_second_source": needs_second}

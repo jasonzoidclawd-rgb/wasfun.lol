@@ -667,10 +667,13 @@ def _apply_structural_evidence(
         card.pop("summary", None)
         return card
 
-    events = _publishable_events(
-        _dated_events(patch_events, cycle, landed_preview_keys),
-        live_augments,
-        _introduced_before(augment_introductions, cycle),
+    events = _without_riot_listed_augments(
+        _publishable_events(
+            _dated_events(patch_events, cycle, landed_preview_keys),
+            live_augments,
+            _introduced_before(augment_introductions, cycle),
+        ),
+        card.get("modeNotes"),
     )
     groups: dict[str, list[dict[str, Any]]] = {}
     for event in events:
@@ -683,6 +686,47 @@ def _apply_structural_evidence(
     ]
     card["summary"] = _summary(events)
     return card
+
+
+def _name_token(value: object) -> str:
+    return re.sub(r"[^0-9a-z]+", "", str(value or "").lower())
+
+
+def _without_riot_listed_augments(
+    events: list[dict[str, Any]],
+    mode_notes: object,
+) -> list[dict[str, Any]]:
+    """Drop the augment additions and removals Riot's own Mayhem list already names.
+
+    The page prints Riot's lists (`modeNotes.mayhem`) above the file changes, with
+    Riot as their source. Counting the same augments again from the game files
+    put "2 removed" under Riot's "13 removed" (26.21: the files kept 11 of them)
+    and listed High Roller twice. The file rows that remain are what Riot's
+    list does not say: changed augments, and any addition or removal it omits.
+    """
+    mayhem = (mode_notes or {}).get("mayhem") if isinstance(mode_notes, dict) else None
+    if not isinstance(mayhem, dict):
+        return events
+    listed = {
+        "added": {
+            _name_token(row.get("name") if isinstance(row, dict) else row)
+            for row in mayhem.get("newAugments") or []
+        },
+        "removed": {
+            _name_token(row.get("name") if isinstance(row, dict) else row)
+            for row in mayhem.get("removedAugments") or []
+        },
+    }
+    kept = []
+    for event in events:
+        kind = event.get("change_kind")
+        if event.get("entity_type") == "augment" and kind in listed:
+            names = event.get("names") if isinstance(event.get("names"), dict) else {}
+            name = names.get("en") or (event.get("before") or {}).get("name") or (event.get("after") or {}).get("name")
+            if _name_token(name) in listed[kind] - {""}:
+                continue
+        kept.append(event)
+    return kept
 
 
 def _introduced_before(introductions: dict[str, str] | None, cycle: str) -> frozenset[str]:
