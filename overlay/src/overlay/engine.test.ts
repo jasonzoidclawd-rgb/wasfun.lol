@@ -75,7 +75,14 @@ describe("withGradedAugments", () => {
     rarity: "gold",
     flags: { lifecycle: "active" },
   } as OverlayAugment;
-  const row = (wr: number) => ({ wr, pr: null, rarity: "gold" as const, picks: {} });
+  const row = (wr: number) => ({
+    wr,
+    pr: null,
+    rarity: "gold" as const,
+    picks: {},
+    prPicks: {},
+    wrChange: null,
+  });
   const rates = (over: Partial<ChampionRates> = {}): ChampionRates => ({
     provider: "aramkit",
     patch: "26.21",
@@ -84,6 +91,7 @@ describe("withGradedAugments", () => {
     tiers: { "pursuit-of-power": 2, "still-here": 2 },
     live: [{ slug: "still-here", rarity: "gold", names: ["Still Here", "屹立不退"] }],
     pool: { "still-here": 2, flashy: 3 },
+    changeSince: null,
     gamePatch: "26.21",
     builds: null,
     ...over,

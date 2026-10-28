@@ -154,25 +154,55 @@ export function localizedRerollLabel(locale: string): string {
   return REROLL_LABELS[badgeLocale(locale)];
 }
 
-const PICK_WR: Record<BadgeLocale, (pick: number) => string> = {
-  en: (n) => `Pick ${n} WR`,
-  "zh-TW": (n) => `第${n}輪 WR`,
-  "zh-CN": (n) => `第${n}轮 WR`,
-  ja: (n) => `${n}回目 WR`,
-  ko: (n) => `${n}번째 WR`,
-  es: (n) => `Elección ${n} WR`,
-  "pt-BR": (n) => `Escolha ${n} WR`,
-  de: (n) => `Pick ${n} WR`,
-  fr: (n) => `Choix ${n} WR`,
-  ru: (n) => `Выбор ${n} WR`,
-  vi: (n) => `Lượt ${n} WR`,
-  tr: (n) => `${n}. seçim WR`,
-  pl: (n) => `Wybór ${n} WR`,
+/** "Pick 2", before the metric: the round a rate is for. */
+const PICK_PREFIX: Record<BadgeLocale, (pick: number) => string> = {
+  en: (n) => `Pick ${n}`,
+  "zh-TW": (n) => `第${n}輪`,
+  "zh-CN": (n) => `第${n}轮`,
+  ja: (n) => `${n}回目`,
+  ko: (n) => `${n}번째`,
+  es: (n) => `Elección ${n}`,
+  "pt-BR": (n) => `Escolha ${n}`,
+  de: (n) => `Pick ${n}`,
+  fr: (n) => `Choix ${n}`,
+  ru: (n) => `Выбор ${n}`,
+  vi: (n) => `Lượt ${n}`,
+  tr: (n) => `${n}. seçim`,
+  pl: (n) => `Wybór ${n}`,
 };
+
+const rateLabel = (locale: string, pick: number | null, metric: string) =>
+  pick === null ? metric : `${PICK_PREFIX[badgeLocale(locale)](pick)} ${metric}`;
 
 /** The win rate's label: for pick `pick` when it is that pick's number, else plain. */
 export function localizedWinRateLabel(locale: string, pick: number | null): string {
-  return pick === null ? "WR" : PICK_WR[badgeLocale(locale)](pick);
+  return rateLabel(locale, pick, "WR");
+}
+
+/** The pick rate's label, the same way. */
+export function localizedPickRateLabel(locale: string, pick: number | null): string {
+  return rateLabel(locale, pick, "PR");
+}
+
+/** What the chip after a reroll compares the new card with. */
+const SWAP_LABELS: Record<BadgeLocale, string> = {
+  en: "vs previous card",
+  "zh-TW": "較上一張",
+  "zh-CN": "较上一张",
+  ja: "前のカードとの差",
+  ko: "이전 카드 대비",
+  es: "vs carta anterior",
+  "pt-BR": "vs carta anterior",
+  de: "ggü. vorheriger Karte",
+  fr: "vs carte précédente",
+  ru: "к прежней карте",
+  vi: "so với thẻ trước",
+  tr: "önceki karta göre",
+  pl: "wobec poprzedniej karty",
+};
+
+export function localizedSwapLabel(locale: string): string {
+  return SWAP_LABELS[badgeLocale(locale)];
 }
 
 /**

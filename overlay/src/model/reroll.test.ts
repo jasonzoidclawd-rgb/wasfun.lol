@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   parseChampionRates,
+  pickPickRate,
   pickWinRate,
   poolIsCurrent,
   rerollBeatsBest,
@@ -66,6 +67,7 @@ describe("poolIsCurrent", () => {
     live: [],
     pool: withPool ? { a: 1 } : null,
     gamePatch,
+    changeSince: null,
     builds: null,
   });
 
@@ -98,13 +100,14 @@ describe("parseChampionRates", () => {
       patch: "26.20",
       dataDate: "2026-10-17",
       augments: {
-        "tank-engine": { wr: 55.4, pr: 12.1, rarity: "gold", picks: {} },
-        deft: { wr: 47.1, pr: null, rarity: "silver", picks: {} },
+        "tank-engine": { wr: 55.4, pr: 12.1, rarity: "gold", picks: {}, prPicks: {}, wrChange: null },
+        deft: { wr: 47.1, pr: null, rarity: "silver", picks: {}, prPicks: {}, wrChange: null },
       },
       tiers: null,
       live: [],
       pool: null,
       gamePatch: null,
+      changeSince: null,
       builds: null,
     });
   });
@@ -168,8 +171,58 @@ describe("pick win rates", () => {
   });
 
   it("falls back to the all-picks average", () => {
-    const rate: AugmentRate = { wr: 54.7, pr: null, rarity: "gold", picks: { "1": 58.5 } };
+    const rate: AugmentRate = {
+      wr: 54.7,
+      pr: null,
+      rarity: "gold",
+      picks: { "1": 58.5 },
+      prPicks: {},
+      wrChange: null,
+    };
     expect(pickWinRate(rate, 2)).toEqual({ wr: 54.7, pick: null });
     expect(pickWinRate(rate, null)).toEqual({ wr: 54.7, pick: null });
+  });
+});
+
+describe("pick rates and the win rate's change", () => {
+  const body = {
+    champion: "brand",
+    changeSince: "2026-10-25",
+    augments: {
+      "combusting-interest": {
+        wr: 54.7,
+        pr: 30.1,
+        rarity: "gold",
+        tier: 1,
+        picks: { "1": 58.5 },
+        prPicks: { "1": 14.2, "3": 9.9, "7": 50, "2": "5" },
+        wrChange: -0.8,
+      },
+      "plain-row": { wr: 50, pr: null, rarity: "silver", tier: 3 },
+      "bad-change": { wr: 50, pr: 4, rarity: "silver", tier: 3, wrChange: "up" },
+    },
+  };
+  const rates = parseChampionRates(body, "brand")!;
+
+  it("reads each pick's pick rate, the change and the release it is measured against", () => {
+    const rate = rates.augments["combusting-interest"];
+    expect(rate.prPicks).toEqual({ "1": 14.2, "3": 9.9 });
+    expect(rate.wrChange).toBe(-0.8);
+    expect(rates.changeSince).toBe("2026-10-25");
+  });
+
+  it("leaves both empty when the site sends neither", () => {
+    expect(rates.augments["plain-row"].prPicks).toEqual({});
+    expect(rates.augments["plain-row"].wrChange).toBeNull();
+    expect(rates.augments["bad-change"].wrChange).toBeNull();
+    expect(parseChampionRates({ champion: "brand", augments: {} }, "brand")!.changeSince).toBeNull();
+  });
+
+  it("takes the pick's rate when there is one, else the overall pick rate", () => {
+    const rate = rates.augments["combusting-interest"];
+    expect(pickPickRate(rate, 1)).toEqual({ pr: 14.2, pick: 1 });
+    expect(pickPickRate(rate, 2)).toEqual({ pr: 30.1, pick: null });
+    expect(pickPickRate(rate, null)).toEqual({ pr: 30.1, pick: null });
+    expect(pickPickRate(rates.augments["plain-row"], 1)).toBeNull();
   });
 });

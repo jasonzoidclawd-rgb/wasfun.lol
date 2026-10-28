@@ -24,6 +24,14 @@ export interface AugmentRate {
   rarity: "silver" | "gold" | "prismatic";
   /** The win rate at each pick ("1" to "4") with enough games, when the site sends it. */
   picks: Record<string, number>;
+  /** The pick rate at each pick, under the same rule as `picks`. */
+  prPicks: Record<string, number>;
+  /**
+   * How the champion's own win rate with the augment (all picks) moved since
+   * the previous release, in points; null when it moved less than the site's
+   * floor, or there was no comparable release.
+   */
+  wrChange: number | null;
 }
 
 export interface RerollOdds {
@@ -97,6 +105,8 @@ export interface ChampionRates {
   pool: Record<string, number> | null;
   /** The patch being played, when the site sends it; `patch` is the data's. */
   gamePatch: string | null;
+  /** The date of the release `wrChange` is measured against, when the site sends it. */
+  changeSince: string | null;
   /** The champion's item builds (model/builds.ts), when the site sends them. */
   builds: OverlayBuilds | null;
 }
@@ -104,6 +114,8 @@ export interface ChampionRates {
 const RARITIES = new Set(["silver", "gold", "prismatic"]);
 const isRate = (value: unknown): value is number =>
   typeof value === "number" && Number.isFinite(value) && value >= 0 && value <= 100;
+const isChange = (value: unknown): value is number =>
+  typeof value === "number" && Number.isFinite(value) && Math.abs(value) <= 100;
 const text = (value: unknown) => (typeof value === "string" ? value : null);
 
 /**
@@ -119,7 +131,7 @@ export function parseChampionRates(body: unknown, champion: string): ChampionRat
   let tiers: Record<string, number> | null = null;
   for (const [slug, row] of Object.entries(record.augments as Record<string, unknown>)) {
     if (typeof row !== "object" || row === null) continue;
-    const { wr, pr, rarity, tier, picks } = row as Record<string, unknown>;
+    const { wr, pr, rarity, tier, picks, prPicks, wrChange } = row as Record<string, unknown>;
     if ("tier" in row) tiers ??= {};
     if (isTier(tier)) (tiers ??= {})[slug] = tier;
     if (!isRate(wr) || typeof rarity !== "string" || !RARITIES.has(rarity)) continue;
@@ -128,6 +140,8 @@ export function parseChampionRates(body: unknown, champion: string): ChampionRat
       pr: isRate(pr) ? pr : null,
       rarity: rarity as AugmentRate["rarity"],
       picks: parsePicks(picks),
+      prPicks: parsePicks(prPicks),
+      wrChange: isChange(wrChange) ? wrChange : null,
     };
   }
   return {
@@ -139,6 +153,7 @@ export function parseChampionRates(body: unknown, champion: string): ChampionRat
     live: parseLive(record.live),
     pool: parsePool(record.pool),
     gamePatch: text(record.gamePatch),
+    changeSince: text(record.changeSince),
     builds: parseBuilds(record.builds),
   };
 }
@@ -168,6 +183,13 @@ function parsePicks(value: unknown): Record<string, number> {
 export function pickWinRate(rate: AugmentRate, pick: number | null): { wr: number; pick: number | null } {
   const forPick = pick === null ? undefined : rate.picks[String(pick)];
   return forPick === undefined ? { wr: rate.wr, pick: null } : { wr: forPick, pick };
+}
+
+/** The pick rate for pick `pick` when there is one, else the all-picks rate; null when neither is known. */
+export function pickPickRate(rate: AugmentRate, pick: number | null): { pr: number; pick: number | null } | null {
+  const forPick = pick === null ? undefined : rate.prPicks[String(pick)];
+  if (forPick !== undefined) return { pr: forPick, pick };
+  return rate.pr === null ? null : { pr: rate.pr, pick: null };
 }
 
 function parseLive(value: unknown): LiveAugment[] {

@@ -4,6 +4,8 @@ import {
   cardTier,
   formatChance,
   localizedPending,
+  localizedPickRateLabel,
+  localizedSwapLabel,
   localizedWinRateLabel,
   tierLetter,
   type ChampionTiers,
@@ -61,6 +63,26 @@ describe("localizedWinRateLabel", () => {
     expect(localizedWinRateLabel("zh-TW", 2)).toBe("第2輪 WR");
     expect(localizedWinRateLabel("en-US", 4)).toBe("Pick 4 WR");
     expect(localizedWinRateLabel("zh-TW", null)).toBe("WR");
+  });
+});
+
+describe("localizedPickRateLabel", () => {
+  it("names the pick the way the win rate's label does", () => {
+    expect(localizedPickRateLabel("zh-TW", 2)).toBe("第2輪 PR");
+    expect(localizedPickRateLabel("ko-KR", 3)).toBe("3번째 PR");
+    expect(localizedPickRateLabel("en-US", null)).toBe("PR");
+  });
+});
+
+describe("localizedSwapLabel", () => {
+  it("is filled in all 13 languages and falls back to English", () => {
+    const codes = ["en", "zh-TW", "zh-CN", "ja", "ko", "es", "pt-BR", "de", "fr", "ru", "vi", "tr", "pl"];
+    const labels = codes.map(localizedSwapLabel);
+    expect(labels.every((label) => label.trim().length > 0)).toBe(true);
+    // Spanish and Portuguese share their words; no other language reuses another's.
+    expect(new Set(labels).size).toBe(12);
+    expect(localizedSwapLabel("zh-TW")).toBe("較上一張");
+    expect(localizedSwapLabel("it-IT")).toBe(localizedSwapLabel("en-US"));
   });
 });
 

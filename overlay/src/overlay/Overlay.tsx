@@ -2,8 +2,9 @@ import { useEffect, useMemo, useRef } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { cardTier, tierLetter } from "../model/presentation";
 import { poolIsCurrent, rerollBeatsBest } from "../model/reroll";
+import { compareSwap } from "../model/swap";
 import { problemKey, problemsOf, setupChecks } from "../setup/checks";
-import { Badge } from "./Badge";
+import { Badge, type BadgeSwap } from "./Badge";
 import { collectorCatalog, collectorOffer, offerConfidence } from "./contribution";
 import {
   knownAugmentNames,
@@ -23,6 +24,7 @@ import {
 import { LockOnFrame } from "./LockOnFrame";
 import { badgePositions } from "./placement";
 import { useSelfUpdate } from "./selfUpdate";
+import { freshSwap, useCardSwaps } from "./swaps";
 import { diagnosticLines, platformOf, statusLine } from "./status";
 import {
   GAME_DETECTION_EVENT,
@@ -124,6 +126,7 @@ export default function Overlay() {
     knownNames,
     captureFrames: showDiagnostics,
   });
+  const swaps = useCardSwaps(scan.cards);
   const pick = usePickNumber(
     mayhemLive ? championSlug : null,
     scan.pickOpen,
@@ -201,6 +204,13 @@ export default function Overlay() {
       )
     : null;
 
+  // The site's current tiers once fetched; the ones bundled at build time until then.
+  const tierOf = (slug: string) =>
+    fetched?.tiers
+      ? tierLetter(fetched.tiers[slug])
+      : cardTier(data?.tiers ?? null, championSlug, slug);
+  const now = Date.now();
+
   return (
     <div className="overlay-root">
       <LockOnFrame state={windowState} />
@@ -208,12 +218,24 @@ export default function Overlay() {
       {inFront &&
         scan.cards.map((card, index) => {
           const position = positions[card.regionIndex];
-          // The site's current tiers once fetched; the ones bundled at build time until then.
-          const tier = fetched?.tiers
-            ? tierLetter(fetched.tiers[card.augment.slug])
-            : cardTier(data?.tiers ?? null, championSlug, card.augment.slug);
+          const tier = tierOf(card.augment.slug);
           if (!position || (!tier && !graded)) return null;
           const rate = rates?.[card.augment.slug] ?? null;
+          // A card a reroll just brought: how it compares with the one it replaced.
+          const rerolled = freshSwap(swaps.get(card.regionIndex), now);
+          const swap: BadgeSwap | null =
+            rerolled && tier
+              ? {
+                  fromTier: tierOf(rerolled.from),
+                  change: compareSwap({
+                    before: rates?.[rerolled.from] ?? null,
+                    after: rate,
+                    pick: pick?.stats ?? null,
+                    beforeTier: tierOf(rerolled.from),
+                    afterTier: tier,
+                  }),
+                }
+              : null;
           return (
             <Badge
               key={card.augment.slug}
@@ -221,6 +243,7 @@ export default function Overlay() {
               rate={rate}
               reroll={reroll?.best === index ? reroll : null}
               pick={pick?.stats ?? null}
+              swap={swap}
               position={position}
             />
           );
