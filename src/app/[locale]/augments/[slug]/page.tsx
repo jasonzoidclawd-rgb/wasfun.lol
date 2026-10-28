@@ -9,6 +9,7 @@ import { aliasesForPage } from "@/lib/aliases/load-aliases";
 import type { Locale } from "@/i18n/routing";
 import { PRERENDERED_LOCALES } from "@/i18n/locales";
 import { localizedName, nativeDescription, type LocalizedDescriptionRecord } from "@/lib/i18n/localized-name";
+import { translatedWikiText } from "@/lib/augments/wiki-text";
 import { localizedUrl } from "@/lib/site";
 import { buildAugmentDetailJsonLd } from "@/lib/seo/augment-detail";
 import { buildPatchSummary } from "@/lib/seo/patch-summary";
@@ -183,10 +184,11 @@ export default async function AugmentDetailPage({
     alternateNames: aliasesForPage("augments", augment.slug, locale).alternateNames,
     homeUrl: localizedUrl("/", locale as Locale),
     name: augmentName,
-    // The wiki text is English; other locales use the client's own description
-    // and never fall back to English prose.
+    // The wiki text in the page's language, else the client's own description;
+    // never English prose on another locale.
     description:
-      (locale === "en" ? augment.wikiDescription : nativeDescription(augment, locale)) ||
+      (locale === "en" ? augment.wikiDescription : translatedWikiText(augment.slug, locale)) ||
+      nativeDescription(augment, locale) ||
       t("metaDetailDescription", {
         name: augmentName,
         rarity: rarityLabel[augment.rarity],
@@ -239,7 +241,10 @@ export default async function AugmentDetailPage({
   const stat = live && statId ? (stats?.byId.get(statId) ?? null) : null;
   const changes = (statId && loadChanges(augments).get(statId)) || [];
   const currentChange = changes.find((c) => c.patch === clocks.structuralPatch) ?? null;
-  const description = nativeDescription(augment, locale);
+  // The wiki's full text translated into this language, when a current
+  // translation exists; otherwise Riot's in-game card text.
+  const wikiTranslation = translatedWikiText(augment.slug, locale);
+  const description = wikiTranslation || nativeDescription(augment, locale);
   const statsDate = stats?.dataDate ? shortMonthDay(stats.dataDate, locale) : null;
   const deltaTitle = stats?.previousDate ? tb("deltaSince", { date: shortMonthDay(stats.previousDate, locale) }) : null;
   const iconNote = currentChange
@@ -361,7 +366,12 @@ export default async function AugmentDetailPage({
             {/* ─── Effect: the localized text, with Riot's full English wiki text one tap away ─── */}
             <section aria-labelledby="augment-effect">
               <h2 id="augment-effect" className="bc-h2">{t("detailEffect")}</h2>
-              {description ? (
+              {wikiTranslation ? (
+                <>
+                  <p data-game-text className="mt-4 max-w-[68ch] text-[17px] leading-[1.6] text-[#dcd8e4]">{wikiTranslation}</p>
+                  <p className="mt-2 text-[12.5px] font-medium text-[var(--color-text-muted)]">{t("detailWikiTranslated")}</p>
+                </>
+              ) : description ? (
                 <p data-game-text className="mt-4 max-w-[68ch] text-[17px] leading-[1.6] text-[#dcd8e4]">
                   <GameText text={description} />
                 </p>

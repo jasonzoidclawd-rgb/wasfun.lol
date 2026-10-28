@@ -92,6 +92,12 @@ so a checked-in snapshot only drifts.
   augment win rates by pick (`augments[].stages`) are public on champion pages
   (owner decision 2026-10-13, `src/lib/augments/pick-stages.ts`); so are its full
   augment table and the provider's champion profile (`src/lib/champions/champion-stats-detail.ts`).
+- Augment wiki text per language: curated `data/augment-wiki-translations/<code>.json`,
+  each entry bound to a hash of the English wiki text and number-checked
+  (`scripts/augment_wiki_translations.py`: `status`, `check-draft`, `import-draft`).
+  The export writes `public/data/augment-wiki-text.json` (not `augments.json`,
+  which the browser's search fetches) with current entries only; a wiki change
+  drops an augment back to Riot's card text until re-translated.
 - Localization is data architecture: language-agnostic slugs/ids, per-locale
   display fields resolved through `src/lib/i18n/localized-name.ts`. Raw
   `.name`/`.description` renders and hardcoded `en_US` in shared paths are
