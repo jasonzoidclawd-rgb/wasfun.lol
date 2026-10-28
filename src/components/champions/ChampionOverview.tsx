@@ -2,7 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { AugmentIcon } from "@/components/augments/AugmentIcon";
 import { LetterChip } from "@/components/grades/LetterChip";
-import { Delta } from "@/components/ui/broadcast";
+import { Delta, DeltaHead } from "@/components/ui/broadcast";
 import type { Letter } from "@/lib/score/grade";
 
 const KIT_TAGS = new Set([
@@ -89,6 +89,7 @@ export async function ChampionOverview({
   augments,
   statsOn,
   ownStats = false,
+  deltaTitle = null,
 }: {
   championName: string;
   championSlug: string;
@@ -97,6 +98,8 @@ export async function ChampionOverview({
   augments: ChampionOverviewAugment[];
   statsOn: boolean;
   ownStats?: boolean;
+  /** "Change since the previous update, Oct 25"; null when no change was measured */
+  deltaTitle?: string | null;
 }) {
   const t = await getTranslations("champion");
   const tb = await getTranslations("bc");
@@ -133,11 +136,11 @@ export async function ChampionOverview({
             <span />
             <span className="grid grid-cols-[minmax(0,1fr)_38px] gap-x-2 md:grid-cols-[minmax(0,1fr)_46px]">
               <span className="text-right text-[var(--color-text-primary)]">{tb("wr")}</span>
-              <span>{ownStats ? null : tb("day")}</span>
+              {ownStats ? <span /> : <DeltaHead title={deltaTitle} />}
             </span>
             <span className="grid grid-cols-[minmax(0,1fr)_38px] gap-x-2 md:grid-cols-[minmax(0,1fr)_46px]">
               <span className="text-right text-[var(--color-text-primary)]">{tb("pr")}</span>
-              <span>{ownStats ? null : tb("day")}</span>
+              {ownStats ? <span /> : <DeltaHead title={deltaTitle} />}
             </span>
           </div>
         )}

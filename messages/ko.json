@@ -1487,6 +1487,7 @@
     "wr": "WR",
     "pr": "PR",
     "day": "24H",
+    "deltaSince": "이전 업데이트({date}) 대비 변화",
     "sincePatch": "{patch} 대비",
     "changeLegend": "{patch} 대비 변화",
     "openPlan": "플랜 열기 →",

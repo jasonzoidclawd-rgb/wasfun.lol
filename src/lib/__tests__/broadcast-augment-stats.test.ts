@@ -8,6 +8,7 @@ import {
   computeSynergy,
   loadAugmentStats,
   loadSynergy,
+  previousSnapshotDays,
   resetAugmentStats,
   splitChangeLine,
 } from "@/lib/augments/broadcast-stats";
@@ -26,6 +27,28 @@ describe("augment stats", () => {
     expect(s.byId.get("A")).toEqual({ wr: 55.2, pr: 10, wrDay: 1.2, prDay: -0.4, thin: false });
     expect(s.byId.get("B")).toEqual({ wr: 50, pr: 5, wrDay: null, prDay: null, thin: false });
     expect(buildAugmentStats(today, null).byId.get("A")?.wrDay).toBeNull();
+  });
+
+  it("measures against an earlier release when the day before has no snapshot, and says which one", () => {
+    const today = { patch: "26.21", dataDate: "2026-10-27", provenance: { provider: "aramkit" }, rows: [{ augmentId: "A", winRate: 57.6, pickRate: 1.4, availability: "live" }] };
+    const prev = { patch: "26.21", dataDate: "2026-10-25", provenance: { provider: "aramkit" }, rows: [{ augmentId: "A", winRate: 57.1, pickRate: 1.5, availability: "live" }] };
+    const s = buildAugmentStats(today, prev, "2026-10-21T18:00:00Z");
+    expect(s.byId.get("A")).toMatchObject({ wrDay: 0.5, prDay: -0.1 });
+    expect(s.previousDate).toBe("2026-10-25");
+    // not comparable (another provider, or the previous patch): no change and no date
+    const other = buildAugmentStats(today, { ...prev, provenance: { provider: "aramgg" } }, "2026-10-21T18:00:00Z");
+    expect(other.byId.get("A")?.wrDay).toBeNull();
+    expect(other.previousDate).toBeNull();
+    expect(buildAugmentStats(today, { ...prev, patch: "26.20" }, "2026-10-21T18:00:00Z").previousDate).toBeNull();
+    expect(buildAugmentStats(today, null).previousDate).toBeNull();
+  });
+
+  it("picks the newest earlier snapshot day within a week, newest first", () => {
+    const days = ["2026-10-07", "2026-10-20", "2026-10-24", "2026-10-25", "2026-10-27", "2026-10-28", "latest", "2026-10-19"];
+    expect(previousSnapshotDays(days, "2026-10-27")).toEqual(["2026-10-25", "2026-10-24", "2026-10-20"]);
+    // the feed's own day and later days are never a comparison
+    expect(previousSnapshotDays(days, "2026-10-25")).toEqual(["2026-10-24", "2026-10-20", "2026-10-19"]);
+    expect(previousSnapshotDays(["2026-10-07"], "2026-10-27")).toEqual([]);
   });
 
   it("marks a rate measured on fewer than 400 games as thin, and never guesses when the games are unknown", () => {
