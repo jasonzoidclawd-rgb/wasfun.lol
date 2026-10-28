@@ -9,7 +9,8 @@ import type { FeedbackDeps, FeedbackImage } from "./report";
  *
  * Screenshots go to the `feedback-uploads` branch, which holds nothing else
  * (made on first use with no history), so they stay as private as the
- * repository and never touch main: no deploy, no CI. A github.com image link
+ * repository and never touch main; the branch's own vercel.json turns Vercel
+ * deploys off for it, and CI runs only on main. A github.com image link
  * loads with the viewer's own sign-in, so it shows in the issue for anyone who
  * can open the repository and for nobody else.
  */
@@ -51,7 +52,13 @@ async function createUploadBranch(repo: string): Promise<void> {
   const tree = await ok<{ sha: string }>(
     await github(`/repos/${repo}/git/trees`, {
       method: "POST",
-      body: JSON.stringify({ tree: [{ path: "README.md", mode: "100644", type: "blob", content: readme }] }),
+      body: JSON.stringify({
+        tree: [
+          { path: "README.md", mode: "100644", type: "blob", content: readme },
+          // Vercel reads this from each pushed commit: no deploy queues behind a screenshot.
+          { path: "vercel.json", mode: "100644", type: "blob", content: '{ "git": { "deploymentEnabled": false } }\n' },
+        ],
+      }),
     }),
     "upload tree",
   );
