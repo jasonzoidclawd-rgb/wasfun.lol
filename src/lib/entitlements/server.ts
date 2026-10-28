@@ -1,4 +1,4 @@
-import { createClient as createSupabaseJsClient } from "@supabase/supabase-js";
+import { createClient as createSupabaseJsClient, isAuthRetryableFetchError } from "@supabase/supabase-js";
 import { createClient } from "../supabase/server";
 import {
   pickActiveMemberEntitlement,
@@ -9,7 +9,7 @@ import {
 // Minimal client surface so the guard is testable without a live Supabase.
 export interface EntitlementClient {
   auth: {
-    getUser(): Promise<{ data: { user: { id: string; email?: string } | null } }>;
+    getUser(): Promise<{ data: { user: { id: string; email?: string } | null }; error?: unknown }>;
   };
   from(table: string): {
     select(columns: string): {
@@ -61,7 +61,13 @@ export async function requireActiveEntitlement(deps?: {
     client = deps?.client ?? ((await createClient()) as unknown as EntitlementClient);
     const {
       data: { user },
+      error: authError,
     } = await client.auth.getUser();
+    // Supabase slow or unreachable (the auth deadline in ../supabase/server, or a
+    // network failure) is not "signed out": a visitor with a session would
+    // otherwise be shown the signed-out header. No session at all fails fast
+    // with a different error and stays "unauthenticated".
+    if (!user && isAuthRetryableFetchError(authError)) return { ok: false, status: 403, reason: "lookup-failed" };
     if (!user) return { ok: false, status: 401, reason: "unauthenticated" };
     userId = user.id;
     userEmail = user.email;
