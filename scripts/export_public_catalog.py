@@ -13,6 +13,7 @@ from pathlib import Path
 from data_paths import INTERNAL_DATA_DIR, ROOT
 from locale_registry import DESCRIPTION_FIELD_BY_KEY
 from release_manifest import manifest_additions
+from augment_wiki_translations import build_public_wiki_text
 from patch_event_projection import (
     build_patch_notes_projection,
     build_preview_projection,
@@ -310,10 +311,11 @@ def export_public_catalog(
         "legacyCatalogRow",
     }
     forbidden_augment_telemetry = forbidden_telemetry | {"wikiNotes"}
-    write_json(
-        public_dir / "augments.json",
-        build_public_augments(internal_dir, forbidden_augment_telemetry),
-    )
+    public_augments = build_public_augments(internal_dir, forbidden_augment_telemetry)
+    write_json(public_dir / "augments.json", public_augments)
+    # The wiki text in each site language, only while its translation still
+    # matches the current English wiki text (scripts/augment_wiki_translations.py).
+    write_json(public_dir / "augment-wiki-text.json", build_public_wiki_text(public_augments["augments"]))
     write_sanitized_json(
         internal_dir / "items.json",
         public_dir / "items.json",
