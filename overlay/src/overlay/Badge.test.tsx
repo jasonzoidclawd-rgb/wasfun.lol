@@ -64,8 +64,10 @@ describe("Badge", () => {
     const markup = html({ rate: rate({ prChange: 0.4 }) });
     expect(markup).toMatch(/PR<\/span> 9\.4%<span class="chg up stat-change">/);
     expect(markup).not.toContain("quiet");
-    expect(html({ rate: rate({ prChange: -0.06 }) })).toMatch(/chg flat quiet stat-change/);
-    expect(html({ rate: rate({ prChange: -0.1 }) })).toMatch(/chg down quiet stat-change/);
+    expect(html({ rate: rate({ prChange: -0.04 }) })).toMatch(/chg flat quiet stat-change/);
+    // Rounds to 0.1, as the number beside the arrow reads, yet is under the 0.1 line, so grey.
+    expect(html({ rate: rate({ prChange: -0.06 }) })).toMatch(/chg down quiet stat-change/);
+    expect(html({ rate: rate({ prChange: -0.1 }) })).toMatch(/chg down stat-change/);
   });
 
   it("shows both moves side by side", () => {
