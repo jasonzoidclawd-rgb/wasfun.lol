@@ -66,6 +66,19 @@ describe("statusLine", () => {
     expect(statusLine({ ...mac, captureAllowed: true })).toBe("Mayhem game · reading the augment screen");
   });
 
+  it("names the missing OCR language pack when engines run but none reads the game's language", () => {
+    const missing = { state: "missing-language" as const, game_language: "zh-TW", installed: ["en-US"] };
+    expect(statusLine({ ...base, cardReading: missing })).toBe(
+      "Card reading needs the Traditional Chinese OCR language pack",
+    );
+    // Not running League is still the first thing to say.
+    expect(
+      statusLine({ ...base, cardReading: missing, detection: { ...detection(), client_found: false } }),
+    ).toBe("League is not running");
+    const ready = { state: "ready" as const, game_language: "zh-TW", installed: ["zh-Hant-TW"] };
+    expect(statusLine({ ...base, cardReading: ready })).not.toContain("OCR");
+  });
+
   it("names the Mac's own OCR blocker and never asks it to leave Fullscreen", () => {
     const mac = { ...base, platform: "macos" as const, captureAllowed: true };
     expect(statusLine({ ...mac, ocrReady: false })).toContain("macOS 10.15");
@@ -181,6 +194,19 @@ describe("diagnosticLines", () => {
     );
     const bare = detection({ queue_type: null, queue_mode: null });
     expect(diagnosticLines({ ...input, detection: bare }).join("\n")).toMatch(/queue 2400$/m);
+  });
+
+  it("lists the installed OCR languages beside the game's language", () => {
+    const text = (cardReading: StatusInput["cardReading"]) =>
+      diagnosticLines({ ...input, cardReading }).join("\n");
+    expect(text({ state: "ready", game_language: "zh-TW", installed: ["en-US", "zh-Hant-TW"] })).toContain(
+      "card reading: ready (game language zh-TW, installed: en-US, zh-Hant-TW)",
+    );
+    expect(text({ state: "missing-language", game_language: "zh-TW", installed: ["en-US"] })).toContain(
+      "card reading: missing the zh-TW pack (installed: en-US)",
+    );
+    expect(text({ state: "ready", game_language: "zh-TW", installed: [] })).toContain("card reading: ready\n");
+    expect(text(null)).toMatch(/card reading: ready$/m);
   });
 
   it("says what became of the item sets", () => {

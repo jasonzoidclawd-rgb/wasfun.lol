@@ -26,6 +26,18 @@ export interface GameDetection {
   game_id: string | null;
 }
 
+/**
+ * Whether the card reader can read the language the client is set to:
+ * `missing-language` means engines run but none reads that language.
+ */
+export interface CardReading {
+  state: "ready" | "missing-language" | "unavailable";
+  /** The client's language as a site locale code; null until known. */
+  game_language: string | null;
+  /** The OCR languages Windows has installed; empty on macOS. */
+  installed: string[];
+}
+
 /** `game-window` payload: the in-game window, from top-level window queries. */
 export interface GameWindowState {
   found: boolean;

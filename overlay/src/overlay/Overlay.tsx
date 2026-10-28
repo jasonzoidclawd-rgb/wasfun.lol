@@ -28,6 +28,7 @@ import {
   TOGGLE_DIAGNOSTICS_EVENT,
   isMayhemInProgress,
   isPlaying,
+  type CardReading,
   type DisplayMode,
   type GameDetection,
   type GameWindowState,
@@ -68,6 +69,8 @@ export default function Overlay() {
     detection?.client_found === true,
   );
   const ocrChecked = useCommandOnce<boolean>("check_ocr");
+  // The player can change the client's language, or install a pack, any time.
+  const cardReading = usePolledCommand<CardReading>("get_card_reading", 10_000);
   const platform = useMemo(() => platformOf(navigator.userAgent), []);
   // macOS only: Screen Recording, without which no card can be read.
   const captureAllowed = usePolledCommand<boolean>("get_capture_access", 5000, platform === "macos");
@@ -136,6 +139,7 @@ export default function Overlay() {
     inFront,
     displayMode,
     ocrReady,
+    cardReading,
     dataError,
     update,
     itemSets,

@@ -186,6 +186,13 @@ fn check_ocr() -> bool {
     ocr::is_available()
 }
 
+/// Whether the card reader can read the language the client is set to, and
+/// which OCR languages Windows has; the setup guide and the panel use it.
+#[tauri::command]
+fn get_card_reading() -> ocr::CardReading {
+    ocr::card_reading()
+}
+
 struct MonitorSnapshot {
     monitor: xcap::Monitor,
     info: calibration::MonitorInfo,
@@ -569,6 +576,7 @@ pub fn run() {
             get_game_hash,
             get_live_player_data,
             check_ocr,
+            get_card_reading,
             scan_pick_screen,
             set_ocr_words,
             fetch_champion_rates,

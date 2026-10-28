@@ -11,6 +11,7 @@ import {
   isPlaying,
   type DetectedAugment,
   type DisplayMode,
+  type CardReading,
   type GameDetection,
   type GameWindowState,
   type LivePlayerData,
@@ -39,6 +40,8 @@ export interface StatusInput {
   displayMode: DisplayMode | null;
   /** null while the check is still running. */
   ocrReady: boolean | null;
+  /** The card reader against the client's language; null until it answers. */
+  cardReading?: CardReading | null;
   dataError: string | null;
   update: UpdateState;
   /** Where the builds for the game's shop stand in champion select. */
@@ -86,6 +89,9 @@ export function statusLine(input: StatusInput): string {
 
   const { detection } = input;
   if (!detection?.client_found) return "League is not running";
+  if (input.cardReading?.state === "missing-language") {
+    return `Card reading needs the ${languageName(input.cardReading.game_language)} OCR language pack`;
+  }
 
   if (isMayhemInProgress(detection)) {
     // On macOS the overlay sits above League's Fullscreen level.
@@ -104,6 +110,30 @@ export function statusLine(input: StatusInput): string {
   return detection.is_mayhem
     ? "Mayhem queue · waiting for the game to load"
     : "League is open · waiting for an ARAM: Mayhem game";
+}
+
+const LANGUAGE_NAMES: Record<string, string> = {
+  "zh-TW": "Traditional Chinese",
+  "zh-CN": "Simplified Chinese",
+  ja: "Japanese",
+  ko: "Korean",
+  en: "English",
+};
+
+/** The language to install, as Windows' language list names it. */
+export const languageName = (code: string | null) =>
+  (code && LANGUAGE_NAMES[code]) || "game-language";
+
+/** The card reader's state and, when known, the languages behind it. */
+function cardReadingLine(input: StatusInput): string {
+  const reading = input.cardReading;
+  if (reading?.state === "missing-language") {
+    const installed = reading.installed.join(", ") || "none";
+    return `missing the ${reading.game_language} pack (installed: ${installed})`;
+  }
+  const state = input.ocrReady === null ? "checking" : input.ocrReady ? "ready" : "unavailable";
+  if (!reading || reading.installed.length === 0) return state;
+  return `${state} (game language ${reading.game_language ?? "unknown"}, installed: ${reading.installed.join(", ")})`;
 }
 
 /** The queue's own type and mode, so a queue id nobody has listed yet can be told apart. */
@@ -195,7 +225,7 @@ export function diagnosticLines(input: DiagnosticsInput): string[] {
     `client: ${detection?.client_found ? "found" : "not found"}, phase ${
       detection?.phase ?? "unknown"
     }, queue ${detection?.queue_id ?? "none"}${queueRecord(detection)}`,
-    `card reading: ${input.ocrReady === null ? "checking" : input.ocrReady ? "ready" : "unavailable"}`,
+    `card reading: ${cardReadingLine(input)}`,
     `player: ${live ? `${live.champion} level ${live.level}` : "no live data"}${
       input.championSlug ? ` (${input.championSlug})` : ""
     }`,
