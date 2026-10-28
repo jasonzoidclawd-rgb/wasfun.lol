@@ -8,6 +8,7 @@ import { availableOverlayPlatforms } from "@/lib/api/downloads";
 import { deviceLinkEnabled, overlayDownloadEnabled } from "@/lib/plans/flags";
 import { pageMetadata } from "@/lib/seo/page-metadata";
 import { createClient } from "@/lib/supabase/server";
+import { isAuthRetryableFetchError } from "@supabase/supabase-js";
 
 // The download step depends on who is signed in, so the page renders per request.
 export const dynamic = "force-dynamic";
@@ -28,8 +29,9 @@ async function readSignedIn(): Promise<boolean | null> {
     const supabase = await createClient();
     const {
       data: { user },
+      error,
     } = await supabase.auth.getUser();
-    return !!user;
+    return user ? true : isAuthRetryableFetchError(error) ? null : false;
   } catch {
     return null;
   }

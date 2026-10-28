@@ -8,6 +8,7 @@ import {
   type EntitlementRow,
 } from "@/lib/entitlements/core";
 import { createClient } from "@/lib/supabase/server";
+import { isAuthRetryableFetchError } from "@supabase/supabase-js";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { SavedGames } from "@/components/member/SavedGames";
 import { memberExtrasEnabled } from "@/lib/plans/flags";
@@ -53,7 +54,18 @@ export default async function AccountPage({
   const supabase = await createClient();
   const {
     data: { user },
+    error: authError,
   } = await supabase.auth.getUser();
+
+  // Auth too slow to answer: say so instead of asking a signed-in player to sign in again.
+  if (!user && isAuthRetryableFetchError(authError)) {
+    return (
+      <div className="mx-auto max-w-[760px] pb-[72px] pt-[clamp(32px,5vw,52px)]">
+        <h1 className="bc-h1">{tn("account")}</h1>
+        <p role="status" className="bc-lead mt-4">{t("accountSlow")}</p>
+      </div>
+    );
+  }
 
   if (!user) {
     return (

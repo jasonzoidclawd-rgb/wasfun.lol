@@ -405,6 +405,16 @@ describe("requireActiveEntitlement", () => {
     expect(result).toMatchObject({ ok: false, status: 403, reason: "none" });
   });
 
+  test("auth that times out is a failed lookup, not a signed-out visitor", async () => {
+    const { AuthRetryableFetchError, AuthSessionMissingError } = await import("@supabase/supabase-js");
+    const slow = fakeClient({ user: null });
+    slow.auth.getUser = async () => ({ data: { user: null }, error: new AuthRetryableFetchError("deadline", 0) });
+    expect(await requireActiveEntitlement({ client: slow })).toMatchObject({ ok: false, status: 403, reason: "lookup-failed" });
+    const none = fakeClient({ user: null });
+    none.auth.getUser = async () => ({ data: { user: null }, error: new AuthSessionMissingError() });
+    expect(await requireActiveEntitlement({ client: none })).toMatchObject({ ok: false, status: 401, reason: "unauthenticated" });
+  });
+
   test("lookup failures fail closed with 403", async () => {
     const result = await requireActiveEntitlement({
       client: fakeClient({ user: { id: "u1" }, error: { message: "boom" } }),
