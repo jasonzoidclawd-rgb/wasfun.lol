@@ -11,7 +11,6 @@ import {
   GRADE_TOKENS,
   gradeToken,
 } from "../membership/grade-tokens";
-import { redeemFailureMessage } from "@/components/membership/AccountClient";
 
 const CONTEXT: DecisionContext = {
   championSlug: "brand",
@@ -59,52 +58,23 @@ describe("grade tokens", () => {
   });
 });
 
-describe("redeemFailureMessage", () => {
-  const copy = {
-    redeemTitle: "Redeem",
-    redeemPlaceholder: "MAYHEM-XXXX-XXXX",
-    redeemButton: "Redeem",
-    redeemSuccess: "Code redeemed.",
-    redeemError: "Could not redeem that code.",
-    redeemInvalidExpired: "Invalid or expired code.",
-    redeemAlreadyUsed: "This account already used that code.",
-    redeemNeedsDevice: "Trial codes are redeemed in the desktop app, not here.",
-  };
+describe("account and membership are one page (owner decision 2026-10-28)", () => {
+  const read = (file: string) => readFileSync(path.join(process.cwd(), file), "utf8");
 
-  test("maps invalid, expired, exhausted and revoked codes to localized copy", () => {
-    for (const error of [
-      "invalid invite code",
-      "invite code expired",
-      "invite code exhausted",
-      "invite code revoked",
-    ]) {
-      expect(redeemFailureMessage(error, copy), error).toBe(copy.redeemInvalidExpired);
-    }
+  test("/membership redirects to /account and keeps the query (Stripe returns carry ?checkout=)", () => {
+    const source = read("src/app/[locale]/membership/page.tsx");
+    expect(source).toContain('permanentRedirect({ href: { pathname: "/account", query }, locale })');
   });
 
-  test("a second redemption and a web-side trial code each get their own explanation", () => {
-    expect(redeemFailureMessage("invite already redeemed", copy)).toBe(copy.redeemAlreadyUsed);
-    expect(redeemFailureMessage("trial codes require a linked device", copy)).toBe(copy.redeemNeedsDevice);
-    expect(redeemFailureMessage("device not linked to this account", copy)).toBe(copy.redeemNeedsDevice);
+  test("no invite-code flow is left on the page", () => {
+    const source = read("src/app/[locale]/account/page.tsx") + read("src/components/membership/MembershipPricing.tsx");
+    expect(source).not.toMatch(/RedeemForm|haveCode|#code|requestInvite/);
   });
 
-  test("falls back to generic localized copy for unknown failures", () => {
-    expect(redeemFailureMessage("redemption failed", copy)).toBe(copy.redeemError);
-    expect(redeemFailureMessage(undefined, copy)).toBe(copy.redeemError);
-  });
-});
-
-describe("membership page code section", () => {
-  const source = readFileSync(path.join(process.cwd(), "src/app/[locale]/membership/page.tsx"), "utf8");
-
-  test("exists for everyone who is not a member, so the Member card's #code link never dangles", () => {
-    expect(source).toContain('viewer !== "member" && viewer !== "unknown"');
-    expect(source).not.toContain('(viewer === "free" || viewer === "anon")');
-  });
-
-  test("signed-in non-members, trial holders included, get the redeem form", () => {
-    expect(source).toContain('viewer !== "anon" ? (');
-    expect(source).toContain("redeemNeedsDevice: tm(");
+  test("the header has one way in: sign in (back to this page) or the account badge, no Membership button", () => {
+    const source = read("src/components/ui/Navbar.tsx");
+    expect(source).not.toContain("/membership");
+    expect(source).toContain('{ pathname: "/account", query: { next: pathname } }');
   });
 });
 

@@ -124,11 +124,14 @@ describe("pool gate copy matches the gate", () => {
     expect(en.poolGateDescription.toLowerCase()).toContain("membership");
   });
 
-  test("the signed-in non-member state points at activating membership", () => {
+  test("the signed-in non-member state points at membership, not at a code", () => {
     const en = readMessages("en").champion;
 
-    expect(en.poolGateMemberDescription.toLowerCase()).toMatch(/invite|trial|code/);
-    expect(en.poolGateMemberCta.toLowerCase()).toMatch(/code/);
+    // No invite codes any more (owner decision 2026-10-28): the gate says membership opens soon
+    // and points at what it includes, never at a code to redeem.
+    expect(en.poolGateMemberDescription.toLowerCase()).toMatch(/membership/);
+    expect(en.poolGateMemberDescription.toLowerCase()).not.toMatch(/invite|redeem|code/);
+    expect(en.poolGateMemberCta.toLowerCase()).not.toMatch(/code/);
   });
 
   test("signed-out copy does not tell a returning member to redeem a code", () => {

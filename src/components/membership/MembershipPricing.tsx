@@ -63,7 +63,7 @@ export function ManageBillingButton({ label, errorLabel }: { label: string; erro
  * Member cards, and the one call to action that fits the visitor — sign in,
  * start the trial (Stripe Checkout), or manage an existing membership.
  * Prices come from the environment; with checkout off the Member card says
- * paid membership opens soon and invite codes are the way in.
+ * paid membership opens soon and offers nothing to press.
  */
 export function MembershipPricing({
   prices,
@@ -73,6 +73,7 @@ export function MembershipPricing({
   trialEligible,
   freePlans,
   signedInPlans,
+  signInNext = "/account",
 }: {
   prices: DisplayPrices;
   checkout: boolean;
@@ -82,6 +83,8 @@ export function MembershipPricing({
   trialEligible: boolean;
   freePlans: number;
   signedInPlans: number;
+  /** where signing in from the Member card returns to */
+  signInNext?: string;
 }) {
   const t = useTranslations("memberPage");
   const locale = useLocale();
@@ -134,7 +137,14 @@ export function MembershipPricing({
 
       <section className="mx-auto grid max-w-[1100px] gap-4 pt-8 [grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr))]">
         <div className="flex flex-col border border-[var(--color-border-default)] bg-[var(--color-bg-secondary)] p-7">
-          <div className="font-display text-[15px] font-bold uppercase leading-none tracking-[.12em] text-[var(--color-text-secondary)]">{t("freeTitle")}</div>
+          <div className="flex items-center justify-between">
+            <span className="font-display text-[15px] font-bold uppercase leading-none tracking-[.12em] text-[var(--color-text-secondary)]">{t("freeTitle")}</span>
+            {viewer === "free" && (
+              <span className="border border-[var(--color-border-hover)] px-2 py-1 font-display text-[13px] font-bold uppercase leading-none tracking-[.1em] text-[var(--color-text-primary)]">
+                {t("freeCurrent")}
+              </span>
+            )}
+          </div>
           <div className="mt-3.5 font-display text-[64px] font-extrabold leading-none text-[var(--color-text-primary)]">{money(0)}</div>
           <div className="mt-1.5 text-sm text-[var(--color-text-muted)]">{t("freeNote")}</div>
           <ul className="mt-6 flex flex-col gap-3 border-t border-[var(--color-border-default)] pt-5 text-[15.5px] font-medium leading-[1.4] text-[#dcd8e4]">
@@ -190,18 +200,14 @@ export function MembershipPricing({
               <p className="text-[14.5px] leading-normal text-[var(--color-text-secondary)]">{t("unknownViewer")}</p>
             ) : priced && viewer === "anon" ? (
               <div className="flex flex-col items-start gap-2">
-                <GoogleSignInButton next="/membership" label={t("signInToStart")} />
+                <GoogleSignInButton next={signInNext} label={t("signInToStart")} />
                 <p className="text-[13px] text-[var(--color-text-muted)]">{t("signInWhy")}</p>
               </div>
             ) : priced ? (
               <button type="button" disabled={busy} onClick={start} className="bc-btn bc-btn-primary h-[50px] w-full text-lg disabled:opacity-60">
                 {busy ? t("starting") : trialEligible ? t("startTrial", { days: trialDays }) : t("subscribe")}
               </button>
-            ) : (
-              <a href="#code" className="bc-btn bc-btn-ghost w-full">
-                {t("haveCode")}
-              </a>
-            )}
+            ) : null}
             {error && <p className="mt-2 text-sm text-[#ff8a94]">{error}</p>}
           </div>
           {viewer === "trial" && priced && <p className="mt-3 text-[13px] leading-normal text-[var(--color-text-secondary)]">{t("trialHolder")}</p>}

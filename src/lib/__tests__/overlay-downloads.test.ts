@@ -105,7 +105,9 @@ describe("overlay page is the one path to the download", () => {
     expect(account).toMatch(/href="\/overlay"/);
     expect(account).not.toContain("/api/downloads/overlay");
     expect(account).not.toMatch(/href="\/advisor"/);
-    expect(account).toMatch(/href="\/membership"[\s\S]*lockedCta/);
+    // Membership lives on the account page itself now (owner decision 2026-10-28).
+    expect(account).not.toContain('href="/membership"');
+    expect(account).toContain('id="plans"');
   });
 
   test("does not render direct artifact environment variables in page HTML", () => {

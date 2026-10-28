@@ -107,7 +107,6 @@ describe("Google Identity Services auth", () => {
       "src/app/api/auth/signin/route.ts",
       "src/app/[locale]/account/page.tsx",
       "src/app/[locale]/advisor/page.tsx",
-      "src/app/[locale]/membership/page.tsx",
       "src/app/[locale]/champions/[slug]/page.tsx",
       "src/components/champions/PoolConstructionSection.tsx",
     ];
@@ -127,7 +126,6 @@ describe("Google Identity Services auth", () => {
     const files = [
       "src/app/[locale]/account/page.tsx",
       "src/app/[locale]/advisor/page.tsx",
-      "src/app/[locale]/membership/page.tsx",
       "src/app/[locale]/champions/[slug]/page.tsx",
     ];
     const combined = (
@@ -137,9 +135,10 @@ describe("Google Identity Services auth", () => {
     expect(combined).not.toMatch(/GoogleSignInButton[\s\S]{0,120}next=\{`\/\$\{locale\}/);
     expect(combined).not.toContain('signInNextPath={!isAuthenticated ? `/${locale');
     expect(combined).not.toContain('signInUrl={`/${locale}/account`}');
-    expect(combined).toContain('<GoogleSignInButton next="/account"');
+    // Account signs in back to ?next=, run through safeNextPath (unprefixed), else to itself.
+    expect(combined).toContain('<GoogleSignInButton next={afterSignIn}');
+    expect(combined).toContain('typeof next === "string" ? safeNextPath(next) : "/account"');
     expect(combined).toContain('<GoogleSignInButton next="/advisor"');
-    expect(combined).toContain('<GoogleSignInButton next="/membership"');
     expect(combined).toContain('signInNextPath={!isAuthenticated ? `/champions/${slug}` : undefined}');
   });
 
