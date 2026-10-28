@@ -493,7 +493,15 @@
     "detailWikiTranslated": "Traduit par wasfun.lol depuis le texte anglais du LoL Wiki.",
     "detailNoLocalText": "Nous n'avons pas encore le texte en jeu en français de cet augment. Vous pouvez ouvrir ci-dessous le texte anglais du LoL Wiki.",
     "detailChanges": "Modifications de patch",
-    "detailVsRarity": "vs moyenne {rarity}"
+    "detailVsRarity": "vs moyenne {rarity}",
+    "whoTitle": "Qui devrait prendre {name}",
+    "whoLead": "Champions qui prennent {name} ({count} au total), classés par leur WR réel (tous champions : {wr}%).",
+    "whoNone": "Aucun champion ne gagne encore nettement plus avec {name} que son WR de {wr}% tous champions confondus.",
+    "whoStrong": "Fort avec",
+    "whoWeak": "Faible avec",
+    "whoRounds": "Quand il est choisi",
+    "whoRoundsNote": "Part des choix de {name} à chaque choix, et le WR à ce moment.",
+    "whoNote": "WR propre de chaque champion avec {name}. Les champions avec trop peu de données sont exclus."
   },
   "items": {
     "title": "Objets ARAM : Chaos",
