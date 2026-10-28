@@ -41,6 +41,21 @@ export function useTauriEvent<T>(event: string, seedCommand?: string): T | null 
 }
 
 /**
+ * The time (ms since the epoch), refreshed every `everyMs` while `running`.
+ * Read in an interval, not while drawing, so a render stays repeatable; it is
+ * 0 until the first tick and then stays at the last one.
+ */
+export function useClock(running: boolean, everyMs = 500): number {
+  const [now, setNow] = useState(0);
+  useEffect(() => {
+    if (!running) return;
+    const timer = window.setInterval(() => setNow(Date.now()), everyMs);
+    return () => window.clearInterval(timer);
+  }, [running, everyMs]);
+  return now;
+}
+
+/**
  * Result of a Tauri command, called now and then while `enabled`. null while
  * disabled, before the first answer, and whenever the call fails or has nothing.
  */

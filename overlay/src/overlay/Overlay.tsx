@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef } from "react";
 import { invoke } from "@tauri-apps/api/core";
+import { allNames } from "../model/names";
 import { cardTier, tierLetter } from "../model/presentation";
 import { poolIsCurrent, rerollBeatsBest } from "../model/reroll";
 import { compareSwap } from "../model/swap";
@@ -14,6 +15,7 @@ import {
   withLiveAugments,
 } from "./engine";
 import {
+  useClock,
   useCommandOnce,
   useOverlayData,
   usePolledCommand,
@@ -112,11 +114,17 @@ export default function Overlay() {
     if (!engine) return null;
     return fetched ? withLiveAugments(engine.nameLookup, fetched.live) : engine.nameLookup;
   }, [engine, fetched]);
+  const gameLanguage = cardReading?.game_language ?? null;
   const knownNames = useMemo(() => {
     if (!data) return [];
-    const liveNames = (fetched?.live ?? []).flatMap((augment) => augment.names);
-    return [...new Set([...knownAugmentNames(data), ...liveNames])];
-  }, [data, fetched]);
+    // The site's names this build lacks (new augments, renames, languages the
+    // build was made without); the ones it has are already in the list.
+    const bundled = new Set(data.augments.flatMap(allNames));
+    const liveNames = (fetched?.live ?? [])
+      .flatMap((augment) => augment.names)
+      .filter((name) => !bundled.has(name));
+    return [...new Set([...knownAugmentNames(data, gameLanguage), ...liveNames])];
+  }, [data, fetched, gameLanguage]);
 
   const scanning =
     ocrChecked !== false && captureAllowed !== false && mayhemLive && inFront && engine !== null;
@@ -126,7 +134,10 @@ export default function Overlay() {
     knownNames,
     captureFrames: showDiagnostics,
   });
-  const swaps = useCardSwaps(scan.cards);
+  const swaps = useCardSwaps(scan.cards, scan.cardsAt);
+  // A reroll is news for a few seconds; the clock only runs while one is on screen.
+  const swapped = [...swaps.values()].some((badge) => badge.from !== null);
+  const now = useClock(swapped);
   const pick = usePickNumber(
     mayhemLive ? championSlug : null,
     scan.pickOpen,
@@ -209,7 +220,6 @@ export default function Overlay() {
     fetched?.tiers
       ? tierLetter(fetched.tiers[slug])
       : cardTier(data?.tiers ?? null, championSlug, slug);
-  const now = Date.now();
 
   return (
     <div className="overlay-root">

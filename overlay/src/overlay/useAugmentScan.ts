@@ -37,6 +37,8 @@ export interface AugmentScan {
    * or two when the third card's name matched no augment.
    */
   cards: MatchedAugmentCard[];
+  /** When `cards` last changed, in ms since the epoch; 0 before any did. */
+  cardsAt: number;
   /** The slot of that unmatched third card, or null. */
   unknownRegion: number | null;
   /** What the latest pass read and matched, kept only for the diagnostics panel. */
@@ -71,6 +73,8 @@ const sameOffer = (a: MatchedAugmentCard[], b: MatchedAugmentCard[]) =>
 export function useAugmentScan(options: ScanOptions): AugmentScan {
   const { enabled, nameLookup, knownNames } = options;
   const [cards, setCards] = useState<MatchedAugmentCard[]>([]);
+  // When `cards` last changed (ms); the clock is read where the frame arrives, not while drawing.
+  const [cardsAt, setCardsAt] = useState(0);
   const [unknownRegion, setUnknownRegion] = useState<number | null>(null);
   const [lastFrame, setLastFrame] = useState<ScanFrame | null>(null);
   const [ocrBlocked, setOcrBlocked] = useState(false);
@@ -154,6 +158,7 @@ export function useAugmentScan(options: ScanOptions): AugmentScan {
           }
           shown = next;
           setCards(next);
+          setCardsAt(Date.now());
           const unknown = slots ? slots.indexOf(null) : -1;
           setUnknownRegion(unknown < 0 ? null : unknown);
         }
@@ -180,5 +185,5 @@ export function useAugmentScan(options: ScanOptions): AugmentScan {
     };
   }, [enabled, nameLookup, captureFrames]);
 
-  return { cards, unknownRegion, lastFrame, ocrBlocked, pickOpen, latency };
+  return { cards, cardsAt, unknownRegion, lastFrame, ocrBlocked, pickOpen, latency };
 }

@@ -90,12 +90,32 @@ describe("statusLine", () => {
   });
 
   it("says so when League's language has no card names the overlay can match", () => {
-    const german = { state: "ready" as const, game_language: null, client_locale: "de_DE", installed: ["de-DE"] };
-    expect(statusLine({ ...base, cardReading: german })).toBe(
-      "League's language (de_DE) is not supported: use English, zh-TW, zh-CN, ja or ko",
+    const italian = { state: "ready" as const, game_language: null, client_locale: "it_IT", installed: ["it-IT"] };
+    expect(statusLine({ ...base, cardReading: italian })).toBe(
+      "League's language (it_IT) has no card names yet: switch League to English or another of our 13 languages",
     );
     // An unreadable client language is not a fault.
-    expect(statusLine({ ...base, cardReading: { ...german, client_locale: null } })).not.toContain("language");
+    expect(statusLine({ ...base, cardReading: { ...italian, client_locale: null } })).not.toContain("language");
+  });
+
+  it("asks Vietnamese players for the English pack, which Windows has instead of a Vietnamese one", () => {
+    const vietnamese = {
+      state: "missing-language" as const,
+      game_language: "vi",
+      client_locale: "vi_VN",
+      installed: ["zh-Hant-TW"],
+    };
+    expect(statusLine({ ...base, cardReading: vietnamese })).toBe(
+      "Card reading needs the English OCR language pack",
+    );
+    const russian = { ...vietnamese, game_language: "ru", client_locale: "ru_RU" };
+    expect(statusLine({ ...base, cardReading: russian })).toBe(
+      "Card reading needs the Russian OCR language pack",
+    );
+    const german = { ...vietnamese, game_language: "de", client_locale: "de_DE" };
+    expect(statusLine({ ...base, cardReading: german })).toBe(
+      "Card reading needs the German OCR language pack",
+    );
   });
 
   it("names the Mac's own OCR blocker and never asks it to leave Fullscreen", () => {
@@ -234,8 +254,8 @@ describe("diagnosticLines", () => {
       "card reading: missing the zh-TW pack (installed: en-US)",
     );
     expect(text(reading("ready", "zh-TW", "zh_TW", []))).toContain("card reading: ready\n");
-    expect(text(reading("ready", null, "de_DE", ["de-DE"]))).toContain(
-      "card reading: ready (game language de_DE, not supported, installed: de-DE)",
+    expect(text(reading("ready", null, "it_IT", ["it-IT"]))).toContain(
+      "card reading: ready (game language it_IT, not supported, installed: it-IT)",
     );
     expect(text(null)).toMatch(/card reading: ready$/m);
   });

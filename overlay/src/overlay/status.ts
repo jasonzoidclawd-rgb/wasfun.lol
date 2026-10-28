@@ -90,10 +90,10 @@ export function statusLine(input: StatusInput): string {
   const { detection } = input;
   if (!detection?.client_found) return "League is not running";
   if (input.cardReading?.state === "missing-language") {
-    return `Card reading needs the ${languageName(input.cardReading.game_language)} OCR language pack`;
+    return `Card reading needs the ${languageName(ocrPackLanguage(input.cardReading.game_language))} OCR language pack`;
   }
   if (input.cardReading?.client_locale && !input.cardReading.game_language) {
-    return `League's language (${input.cardReading.client_locale}) is not supported: use English, zh-TW, zh-CN, ja or ko`;
+    return `League's language (${input.cardReading.client_locale}) has no card names yet: switch League to English or another of our 13 languages`;
   }
 
   if (isMayhemInProgress(detection)) {
@@ -121,7 +121,21 @@ const LANGUAGE_NAMES: Record<string, string> = {
   ja: "Japanese",
   ko: "Korean",
   en: "English",
+  es: "Spanish",
+  "pt-BR": "Portuguese (Brazil)",
+  de: "German",
+  fr: "French",
+  ru: "Russian",
+  vi: "Vietnamese",
+  tr: "Turkish",
+  pl: "Polish",
 };
+
+/**
+ * The text-recognition pack to install for a game language. Windows has none
+ * for Vietnamese; the English one reads its Latin letters.
+ */
+export const ocrPackLanguage = (code: string | null): string | null => (code === "vi" ? "en" : code);
 
 /** The language to install, as Windows' language list names it. */
 export const languageName = (code: string | null) =>

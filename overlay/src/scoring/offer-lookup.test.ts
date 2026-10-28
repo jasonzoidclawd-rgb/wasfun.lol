@@ -53,3 +53,55 @@ describe("matchAugmentName", () => {
     expect(matchAugmentName("Virtuous Cyc1e", lookup)?.slug).toBe("virtuous-cycle");
   });
 });
+
+describe("cards in the other languages", () => {
+  // Names as League shows them in each language (the 26.21 catalog).
+  const names = lookupOf([
+    ["jeweled-gauntlet", "Jeweled Gauntlet", "Juwelenbesetzter Handschuh", "Gantelet précieux", "Găng Bảo Thạch", "Mücevherli Eldiven", "Brylantowa Rękawica", "Драгоценная перчатка", "Manopla Adornada"],
+    ["overheal", "Overheal", "Überheilung", "Soin excédentaire", "Hồi Máu Thừa", "Fazla İyileştirme", "Nadmierne leczenie"],
+    ["stats-on-stats", "Stats on Stats", "¡Estadísticas sobre estadísticas!"],
+  ]);
+
+  it.each([
+    ["Juwelenbesetzter Handschuh", "jeweled-gauntlet"],
+    ["Gantelet précieux", "jeweled-gauntlet"],
+    ["Găng Bảo Thạch", "jeweled-gauntlet"],
+    ["Mücevherli Eldiven", "jeweled-gauntlet"],
+    ["Brylantowa Rękawica", "jeweled-gauntlet"],
+    ["Драгоценная перчатка", "jeweled-gauntlet"],
+    ["Manopla Adornada", "jeweled-gauntlet"],
+  ])("reads %s", (card, slug) => {
+    expect(matchAugmentName(card, names)?.slug).toBe(slug);
+  });
+
+  it("reads a name whose accents the recognizer lost or added", () => {
+    // An English-language engine tends to return plain letters for these.
+    expect(matchAugmentName("Uberheilung", names)?.slug).toBe("overheal");
+    expect(matchAugmentName("Gantelet precieux", names)?.slug).toBe("jeweled-gauntlet");
+    expect(matchAugmentName("Gang Bao Thach", names)?.slug).toBe("jeweled-gauntlet");
+    expect(matchAugmentName("Hoi May Thua", names)?.slug).toBe("overheal");
+    expect(matchAugmentName("Fazla Iyilestirme", names)?.slug).toBe("overheal");
+    expect(matchAugmentName("Nadmierne leczenie", names)?.slug).toBe("overheal");
+    expect(matchAugmentName("Brylantowa Rekawica", names)?.slug).toBe("jeweled-gauntlet");
+  });
+
+  it("reads a Turkish capital İ and dotless ı as plain letters", () => {
+    expect(normalizeAugmentNameForLookup("İyileştirme")).toBe("iyilestirme");
+    expect(normalizeAugmentNameForLookup("Fazla Iyilestirme")).toBe("fazlaiyilestirme");
+    expect(normalizeAugmentNameForLookup("ISIK ışık")).toBe("isikisik");
+  });
+
+  it("drops the Spanish opening marks the card prints and the recognizer misses", () => {
+    expect(matchAugmentName("Estadisticas sobre estadisticas", names)?.slug).toBe("stats-on-stats");
+  });
+
+  it("leaves Japanese and Korean names with their marks", () => {
+    expect(normalizeAugmentNameForLookup("ジュエル ガントレット")).toBe("ジュエルガントレット");
+    expect(normalizeAugmentNameForLookup("バ")).toBe("バ");
+    expect(normalizeAugmentNameForLookup("보석 건틀릿")).toBe("보석건틀릿");
+  });
+
+  it("does not match across languages by accident", () => {
+    expect(matchAugmentName("Quebrar o Gelo", names)).toBeNull();
+  });
+});

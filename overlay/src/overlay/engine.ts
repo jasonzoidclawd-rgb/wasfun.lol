@@ -5,6 +5,7 @@ import {
   normalizeAugmentNameForLookup,
   type OverlayAugmentLookup,
 } from "../scoring/offer-lookup";
+import { allNames, namesFor } from "../model/names";
 import type { ChampionRates, LiveAugment } from "../model/reroll";
 import { normalizeChampionName, resolveKnownChampionSlug } from "../championResolve";
 import type { DecisionEngineData } from "../decision/evaluate";
@@ -23,14 +24,7 @@ export function makeChampionResolver(data: OverlayData): (name: string) => strin
   for (const champion of data.champions) {
     slugByName.set(champion.name.toLowerCase(), champion.slug);
     slugByName.set(normalizeChampionName(champion.name), champion.slug);
-    for (const localized of [
-      champion.name_zh_TW,
-      champion.name_zh_CN,
-      champion.name_ja,
-      champion.name_ko,
-    ]) {
-      if (localized) slugByName.set(localized, champion.slug);
-    }
+    for (const localized of allNames(champion)) slugByName.set(localized, champion.slug);
   }
   const knownSlugs = new Set(data.champions.map((champion) => champion.slug));
   return (name) => resolveKnownChampionSlug(name, slugByName, knownSlugs);
@@ -46,21 +40,20 @@ export function makeChampionIdResolver(data: OverlayData): (id: number) => strin
 }
 
 /**
- * `lookup` plus the live augments wasfun.lol lists that this build does not
- * know (new since it was built), so their cards can be read and graded. Names
- * this build already has keep their augment. The added entries carry no model
- * score: the badges grade by ARAMKit tier alone.
+ * `lookup` plus what wasfun.lol lists as live that this build lacks: augments
+ * new since it was built, and the names an augment has in languages the build
+ * was made without. Names this build already has keep their augment. The
+ * entries added for a new augment carry no model score: the badges grade by
+ * ARAMKit tier alone.
  */
 export function withLiveAugments(
   lookup: OverlayAugmentLookup,
   live: ReadonlyArray<LiveAugment>,
 ): OverlayAugmentLookup {
-  const known = new Set([...lookup.values()].map((augment) => augment.slug));
-  const added = live.filter((augment) => !known.has(augment.slug));
-  if (!added.length) return lookup;
-  const extended: OverlayAugmentLookup = new Map(lookup);
-  for (const augment of added) {
-    const entry = {
+  const bySlug = new Map([...lookup.values()].map((augment) => [augment.slug, augment]));
+  let extended: OverlayAugmentLookup | null = null;
+  for (const augment of live) {
+    const entry = bySlug.get(augment.slug) ?? {
       slug: augment.slug,
       name: augment.names[0],
       rarity: augment.rarity,
@@ -72,10 +65,12 @@ export function withLiveAugments(
     };
     for (const name of augment.names) {
       const key = normalizeAugmentNameForLookup(name);
-      if (key && !extended.has(key)) extended.set(key, entry);
+      if (!key || lookup.has(key) || extended?.has(key)) continue;
+      extended ??= new Map(lookup);
+      extended.set(key, entry);
     }
   }
-  return extended;
+  return extended ?? lookup;
 }
 
 /**
@@ -98,13 +93,7 @@ export function withGradedAugments(
   for (const [slug, rate] of Object.entries(rates.augments)) {
     const known = bySlug.get(slug);
     if (live.has(slug) || !known) continue;
-    const names = [
-      ...new Set(
-        [known.name, known.name_zh_TW, known.name_zh_CN, known.name_ja, known.name_ko].filter(
-          (name): name is string => Boolean(name),
-        ),
-      ),
-    ];
+    const names = allNames(known);
     if (names.length) added.push({ slug, rarity: rate.rarity, names });
   }
   if (!added.length) return rates;
@@ -116,17 +105,12 @@ export function withGradedAugments(
   return { ...rates, live: [...rates.live, ...added], pool };
 }
 
-/** Every augment name the OCR may see, to bias text recognition. */
-export function knownAugmentNames(data: OverlayData): string[] {
-  return data.augments.flatMap((augment) =>
-    [
-      augment.name,
-      augment.name_zh_TW,
-      augment.name_zh_CN,
-      augment.name_ja,
-      augment.name_ko,
-    ].filter((name): name is string => Boolean(name)),
-  );
+/**
+ * The augment names the OCR may see, to bias text recognition: the client's
+ * language and English, or every language while it is not known.
+ */
+export function knownAugmentNames(data: OverlayData, language: string | null = null): string[] {
+  return data.augments.flatMap((augment) => namesFor(augment, language));
 }
 
 /**

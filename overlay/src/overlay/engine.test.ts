@@ -3,7 +3,13 @@ import { matchAugmentName, type OverlayAugmentLookup } from "../scoring/offer-lo
 import type { PoolAugment } from "../scoring";
 import { rerollBeatsBest, type ChampionRates } from "../model/reroll";
 import type { OverlayAugment, OverlayData } from "./data";
-import { makeChampionIdResolver, withGradedAugments, withLiveAugments } from "./engine";
+import {
+  knownAugmentNames,
+  makeChampionIdResolver,
+  makeChampionResolver,
+  withGradedAugments,
+  withLiveAugments,
+} from "./engine";
 
 const sniper = {
   slug: "skilled-sniper",
@@ -35,6 +41,63 @@ describe("withLiveAugments", () => {
       { slug: "skilled-sniper", rarity: "gold", names: ["Skilled Sniper", "老練狙擊手"] },
     ]);
     expect(lookup).toBe(bundled);
+  });
+});
+
+describe("withLiveAugments and languages the build lacks", () => {
+  it("reads a card in a language the build was made without, as the augment it already has", () => {
+    const lookup = withLiveAugments(bundled, [
+      { slug: "skilled-sniper", rarity: "gold", names: ["Skilled Sniper", "老練狙擊手", "Geschickter Scharfschütze"] },
+    ]);
+    expect(lookup).not.toBe(bundled);
+    expect(matchAugmentName("Geschickter Scharfschütze", lookup)).toBe(sniper);
+    // Plain letters, as an English-language text engine returns them.
+    expect(matchAugmentName("Geschickter Scharfschutze", lookup)).toBe(sniper);
+    // The bundle is not changed.
+    expect(matchAugmentName("Geschickter Scharfschütze", bundled)).toBeNull();
+  });
+
+  it("keeps the bundled augment when the site lists a name another augment has", () => {
+    const other = { ...sniper, slug: "other" } as PoolAugment;
+    const lookup = withLiveAugments(new Map([...bundled, ["andere", other]]), [
+      { slug: "skilled-sniper", rarity: "gold", names: ["Andere"] },
+    ]);
+    expect(matchAugmentName("Andere", lookup)?.slug).toBe("other");
+  });
+});
+
+describe("makeChampionResolver", () => {
+  const data = {
+    champions: [
+      { slug: "nunu", name: "Nunu & Willump", name_de: "Nunu und Willump", name_ru: "Нуну и Виллумп", name_vi: "Nunu & Willump" },
+      { slug: "kaisa", name: "Kai'Sa", name_tr: "Kai'Sa", name_pl: "Kai'Sa" },
+    ],
+  } as unknown as OverlayData;
+  const slugOf = makeChampionResolver(data);
+
+  it("knows a champion by the name the client shows in any language", () => {
+    expect(slugOf("Nunu und Willump")).toBe("nunu");
+    expect(slugOf("Нуну и Виллумп")).toBe("nunu");
+    expect(slugOf("Kai'Sa")).toBe("kaisa");
+  });
+});
+
+describe("knownAugmentNames", () => {
+  const data = {
+    augments: [
+      { slug: "a", name: "Overheal", name_zh_TW: "過量治療", name_de: "Überheilung", name_fr: "Soin excédentaire" },
+    ],
+  } as unknown as OverlayData;
+
+  it("expects English and the client's language for a Latin-script client", () => {
+    expect(knownAugmentNames(data, "de")).toEqual(["Overheal", "Überheilung"]);
+    expect(knownAugmentNames(data, "fr")).toEqual(["Overheal", "Soin excédentaire"]);
+    expect(knownAugmentNames(data, "en")).toEqual(["Overheal"]);
+  });
+
+  it("gives the recognizer every name until the language is known, and for Chinese", () => {
+    expect(knownAugmentNames(data, null)).toHaveLength(4);
+    expect(knownAugmentNames(data, "zh-TW")).toHaveLength(4);
   });
 });
 

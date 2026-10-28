@@ -1,13 +1,33 @@
 // The setup guide's words, in the languages the client reads cards in. Each
 // language sits in one block so a native speaker can check it in one read.
-// zh-TW is read by the owner; zh-CN, ja and ko are machine-written and wait
-// for a native read.
+// zh-TW is read by the owner; every other language is machine-written and
+// waits for a native read.
 
-export const GUIDE_LANGUAGES = ["en", "zh-TW", "zh-CN", "ja", "ko"] as const;
+import { badgeLocale } from "../model/presentation";
+
+export const GUIDE_LANGUAGES = [
+  "en",
+  "zh-TW",
+  "zh-CN",
+  "ja",
+  "ko",
+  "es",
+  "pt-BR",
+  "de",
+  "fr",
+  "ru",
+  "vi",
+  "tr",
+  "pl",
+] as const;
 export type GuideLanguage = (typeof GUIDE_LANGUAGES)[number];
 
-/** The languages the card reader tells apart (the keys of `languages`). */
-export type CardLanguage = "zh-TW" | "zh-CN" | "ja" | "ko" | "en";
+/** The languages the card reader tells apart: the same 13 codes. */
+export type CardLanguage = GuideLanguage;
+
+/** Each language in its own words, for the languages League's cards can be read in. */
+export const NATIVE_LANGUAGE_NAMES =
+  "English, 繁體中文, 简体中文, 日本語, 한국어, Español, Português, Deutsch, Français, Русский, Tiếng Việt, Türkçe, Polski";
 
 export interface GuideStrings {
   title: string;
@@ -17,11 +37,14 @@ export interface GuideStrings {
   close: string;
   /** Stands for `{language}` when the client's language is not known. */
   anyLanguage: string;
-  /** The names Windows' language list shows for the card languages. */
-  languages: Record<CardLanguage, string>;
+  /**
+   * The names Windows' language list shows, where this block spells them out;
+   * the rest come from the browser's own language names (`languageLabel`).
+   */
+  languages?: Partial<Record<CardLanguage, string>>;
   /** Per check: `name` before it is known, `ok` once it passes, `title` and the rest while it fails. */
   windowMode: { name: string; ok: string; title: string; why: string; steps: string[]; unknown: string };
-  /** `{language}` stands for the client's own tag, such as de_DE. */
+  /** `{language}` stands for the client's own tag, such as it_IT; `{languages}` for `NATIVE_LANGUAGE_NAMES`. */
   clientLanguage: { name: string; ok: string; title: string; why: string; steps: string[] };
   /** `{language}` stands for one of `languages`. */
   ocr: { name: string; ok: string; title: string; titleAny: string; why: string; steps: string[]; open: string };
@@ -58,7 +81,7 @@ export const STRINGS: Record<GuideLanguage, GuideStrings> = {
       name: "League language",
       ok: "League's language is one the overlay reads",
       title: "League's language ({language}) is not supported yet",
-      why: "Augment names are matched in English, 繁體中文, 简体中文, 日本語 and 한국어 only.",
+      why: "Augment names are matched in 13 languages: {languages}.",
       steps: [
         "Open the League client's settings (gear icon), then General.",
         "Set Language to English, or one of the others above. League restarts.",
@@ -117,7 +140,7 @@ export const STRINGS: Record<GuideLanguage, GuideStrings> = {
       name: "英雄聯盟語言",
       ok: "英雄聯盟的語言可以使用",
       title: "英雄聯盟的語言（{language}）目前尚未支援",
-      why: "增幅裝置名稱目前只能比對英文、繁體中文、簡體中文、日文與韓文。",
+      why: "增幅裝置名稱目前可比對 13 種語言：{languages}。",
       steps: [
         "開啟英雄聯盟用戶端的設定（齒輪圖示），進入「一般」。",
         "把「語言」改成英文，或上述其他語言。英雄聯盟會重新啟動。",
@@ -176,7 +199,7 @@ export const STRINGS: Record<GuideLanguage, GuideStrings> = {
       name: "英雄联盟语言",
       ok: "英雄联盟的语言可以使用",
       title: "英雄联盟的语言（{language}）暂不支持",
-      why: "强化名称目前只能匹配英文、繁体中文、简体中文、日文和韩文。",
+      why: "强化名称目前可匹配 13 种语言：{languages}。",
       steps: [
         "打开英雄联盟客户端的设置（齿轮图标），进入“通用”。",
         "把“语言”改为英文，或上述其他语言。英雄联盟会重新启动。",
@@ -235,7 +258,7 @@ export const STRINGS: Record<GuideLanguage, GuideStrings> = {
       name: "League の言語",
       ok: "League の言語はオーバーレイに対応しています",
       title: "League の言語（{language}）にはまだ対応していません",
-      why: "オーグメント名の照合は、英語・繁体字中国語・簡体字中国語・日本語・韓国語にのみ対応しています。",
+      why: "オーグメント名の照合は、次の13言語に対応しています：{languages}。",
       steps: [
         "League クライアントの設定（歯車アイコン）から「一般」を開きます。",
         "「言語」を英語、または上記のいずれかにします。League が再起動します。",
@@ -294,7 +317,7 @@ export const STRINGS: Record<GuideLanguage, GuideStrings> = {
       name: "리그 오브 레전드 언어",
       ok: "리그 오브 레전드의 언어를 사용할 수 있습니다",
       title: "리그 오브 레전드의 언어({language})는 아직 지원하지 않습니다",
-      why: "증강 이름은 영어, 중국어(번체·간체), 일본어, 한국어만 비교할 수 있습니다.",
+      why: "증강 이름은 다음 13개 언어로 비교할 수 있습니다: {languages}.",
       steps: [
         "리그 오브 레전드 클라이언트의 설정(톱니바퀴 아이콘)에서 '일반'을 엽니다.",
         "'언어'를 영어 또는 위의 다른 언어로 바꿉니다. 클라이언트가 다시 시작됩니다.",
@@ -324,6 +347,422 @@ export const STRINGS: Record<GuideLanguage, GuideStrings> = {
       ],
     },
   },
+  es: {
+    title: "Prepara wasfun.lol",
+    allSet: "Todo listo. Empieza una partida y las calificaciones aparecerán en la pantalla de aumentos.",
+    fixThese: "Corrige los elementos marcados abajo. Esta lista se actualiza sola.",
+    checking: "Comprobando…",
+    close: "Cerrar",
+    anyLanguage: "el mismo que usa League",
+    windowMode: {
+      name: "Modo de pantalla de League",
+      ok: "El modo de pantalla de League funciona con la superposición",
+      title: "League está en pantalla completa",
+      why: "La superposición solo puede mostrarse sobre el modo sin bordes o en ventana.",
+      steps: [
+        "En el cliente de League, pulsa el engranaje y abre Juego. (En una partida: pulsa Esc y abre Vídeo.)",
+        "Cambia el Modo de ventana a Sin bordes.",
+      ],
+      unknown: "Abre League una vez para poder leer su modo de pantalla.",
+    },
+    clientLanguage: {
+      name: "Idioma de League",
+      ok: "El idioma de League es uno que la superposición lee",
+      title: "El idioma de League ({language}) aún no es compatible",
+      why: "Los nombres de los aumentos se reconocen en 13 idiomas: {languages}.",
+      steps: [
+        "Abre los ajustes del cliente de League (engranaje) y entra en General.",
+        "Cambia el Idioma a inglés o a uno de los de arriba. League se reiniciará.",
+      ],
+    },
+    ocr: {
+      name: "Reconocimiento de texto",
+      ok: "El reconocimiento de texto funciona para el idioma del juego",
+      title: "Windows necesita el paquete de reconocimiento de texto de {language}",
+      titleAny: "Windows necesita un paquete de idioma de reconocimiento de texto",
+      why: "La superposición lee las cartas de aumento de la pantalla, y Windows solo reconoce texto en los idiomas que tiene instalados.",
+      steps: [
+        "Pulsa «Abrir ajustes de idioma» más abajo.",
+        "Añade el idioma: {language} (ábrelo si ya está en la lista) y espera a que termine de instalarse (hace falta internet).",
+        "Si aparece una opción de reconocimiento de texto (OCR), déjala marcada.",
+      ],
+      open: "Abrir ajustes de idioma",
+    },
+    screenRecording: {
+      name: "Grabación de pantalla",
+      ok: "La grabación de pantalla está activada",
+      title: "La grabación de pantalla está desactivada",
+      why: "Sin ella, la superposición no puede leer las cartas de aumento.",
+      steps: [
+        "Abre Ajustes del Sistema, luego Privacidad y seguridad y Grabación de pantalla.",
+        "Activa wasfun.lol y vuelve a abrir la aplicación.",
+      ],
+    },
+  },
+  "pt-BR": {
+    title: "Prepare o wasfun.lol",
+    allSet: "Tudo certo. Comece uma partida e as notas aparecerão na tela de aprimoramentos.",
+    fixThese: "Corrija os itens marcados abaixo. Esta lista se atualiza sozinha.",
+    checking: "Verificando…",
+    close: "Fechar",
+    anyLanguage: "o mesmo idioma do League",
+    windowMode: {
+      name: "Modo de tela do League",
+      ok: "O modo de tela do League funciona com a sobreposição",
+      title: "O League está em tela cheia",
+      why: "A sobreposição só pode aparecer sobre os modos sem bordas ou em janela.",
+      steps: [
+        "No cliente do League, clique na engrenagem e abra Jogo. (Durante a partida: aperte Esc e abra Vídeo.)",
+        "Mude o Modo de janela para Sem bordas.",
+      ],
+      unknown: "Abra o League uma vez para que o modo de tela possa ser lido.",
+    },
+    clientLanguage: {
+      name: "Idioma do League",
+      ok: "O idioma do League é um dos que a sobreposição lê",
+      title: "O idioma do League ({language}) ainda não é compatível",
+      why: "Os nomes dos aprimoramentos são reconhecidos em 13 idiomas: {languages}.",
+      steps: [
+        "Abra as configurações do cliente do League (engrenagem) e vá em Geral.",
+        "Mude o Idioma para inglês ou outro da lista acima. O League será reiniciado.",
+      ],
+    },
+    ocr: {
+      name: "Reconhecimento de texto",
+      ok: "O reconhecimento de texto funciona para o idioma do jogo",
+      title: "O Windows precisa do pacote de reconhecimento de texto para {language}",
+      titleAny: "O Windows precisa de um pacote de idioma de reconhecimento de texto",
+      why: "A sobreposição lê as cartas de aprimoramento na tela, e o Windows só reconhece texto nos idiomas instalados.",
+      steps: [
+        "Clique em “Abrir configurações de idioma” abaixo.",
+        "Adicione o idioma: {language} (ou abra-o, se já estiver na lista) e espere a instalação terminar (é preciso ter internet).",
+        "Se aparecer uma opção de reconhecimento de texto (OCR), deixe-a marcada.",
+      ],
+      open: "Abrir configurações de idioma",
+    },
+    screenRecording: {
+      name: "Gravação de tela",
+      ok: "A gravação de tela está ativada",
+      title: "A gravação de tela está desativada",
+      why: "Sem ela, a sobreposição não consegue ler as cartas de aprimoramento.",
+      steps: [
+        "Abra Ajustes do Sistema, depois Privacidade e Segurança e Gravação de Tela.",
+        "Ative o wasfun.lol e abra o app de novo.",
+      ],
+    },
+  },
+  de: {
+    title: "wasfun.lol einrichten",
+    allSet: "Alles bereit. Starte ein Spiel, dann erscheinen die Bewertungen auf dem Augment-Bildschirm.",
+    fixThese: "Behebe die unten markierten Punkte. Die Liste aktualisiert sich von selbst.",
+    checking: "Prüfe…",
+    close: "Schließen",
+    anyLanguage: "die Sprache, auf die League eingestellt ist",
+    windowMode: {
+      name: "Bildschirmmodus von League",
+      ok: "Der Bildschirmmodus von League funktioniert mit dem Overlay",
+      title: "League läuft im Vollbildmodus",
+      why: "Das Overlay kann nur über dem Modus „Rahmenlos“ oder „Fenster“ angezeigt werden.",
+      steps: [
+        "Klicke im League-Client auf das Zahnrad und öffne „Spiel“. (Im Spiel: Esc drücken und „Video“ öffnen.)",
+        "Stelle den Fenstermodus auf „Rahmenlos“.",
+      ],
+      unknown: "Starte League einmal, damit der Bildschirmmodus gelesen werden kann.",
+    },
+    clientLanguage: {
+      name: "Sprache von League",
+      ok: "Die Sprache von League wird vom Overlay gelesen",
+      title: "Die Sprache von League ({language}) wird noch nicht unterstützt",
+      why: "Augment-Namen werden in 13 Sprachen erkannt: {languages}.",
+      steps: [
+        "Öffne die Einstellungen des League-Clients (Zahnrad) und dann „Allgemein“.",
+        "Stelle die Sprache auf Englisch oder eine der oben genannten ein. League startet neu.",
+      ],
+    },
+    ocr: {
+      name: "Texterkennung",
+      ok: "Die Texterkennung funktioniert für die Spielsprache",
+      title: "Windows braucht das Texterkennungs-Sprachpaket für {language}",
+      titleAny: "Windows braucht ein Sprachpaket für die Texterkennung",
+      why: "Das Overlay liest die Augment-Karten vom Bildschirm, und Windows erkennt nur Text in installierten Sprachen.",
+      steps: [
+        "Klicke unten auf „Spracheinstellungen öffnen“.",
+        "Füge {language} hinzu (oder öffne es, falls es schon in der Liste steht) und warte, bis die Installation fertig ist (Internet nötig).",
+        "Wird eine Option für Texterkennung (OCR) angezeigt, lass sie angehakt.",
+      ],
+      open: "Spracheinstellungen öffnen",
+    },
+    screenRecording: {
+      name: "Bildschirmaufnahme",
+      ok: "Die Bildschirmaufnahme ist aktiviert",
+      title: "Die Bildschirmaufnahme ist deaktiviert",
+      why: "Ohne sie kann das Overlay die Augment-Karten nicht lesen.",
+      steps: [
+        "Öffne die Systemeinstellungen, dann „Datenschutz & Sicherheit“ und „Bildschirmaufnahme“.",
+        "Aktiviere wasfun.lol und öffne die App erneut.",
+      ],
+    },
+  },
+  fr: {
+    title: "Préparer wasfun.lol",
+    allSet: "Tout est prêt. Lance une partie et les notes s'afficheront sur l'écran des augments.",
+    fixThese: "Corrige les éléments marqués ci-dessous. Cette liste se met à jour toute seule.",
+    checking: "Vérification…",
+    close: "Fermer",
+    anyLanguage: "celle que League utilise",
+    windowMode: {
+      name: "Mode d'affichage de League",
+      ok: "Le mode d'affichage de League fonctionne avec l'overlay",
+      title: "League est en plein écran",
+      why: "L'overlay ne peut s'afficher que par-dessus le mode « Sans bordure » ou « Fenêtré ».",
+      steps: [
+        "Dans le client League, clique sur la roue dentée et ouvre « Jeu ». (En partie : appuie sur Échap et ouvre « Vidéo ».)",
+        "Règle le mode de fenêtre sur « Sans bordure ».",
+      ],
+      unknown: "Lance League une fois pour que le mode d'affichage puisse être lu.",
+    },
+    clientLanguage: {
+      name: "Langue de League",
+      ok: "La langue de League est lue par l'overlay",
+      title: "La langue de League ({language}) n'est pas encore prise en charge",
+      why: "Les noms d'augments sont reconnus en 13 langues : {languages}.",
+      steps: [
+        "Ouvre les paramètres du client League (roue dentée), puis « Général ».",
+        "Choisis l'anglais ou l'une des langues ci-dessus. League redémarre.",
+      ],
+    },
+    ocr: {
+      name: "Reconnaissance de texte",
+      ok: "La reconnaissance de texte fonctionne pour la langue du jeu",
+      title: "Windows a besoin du pack de reconnaissance de texte ({language})",
+      titleAny: "Windows a besoin d'un pack de langue pour la reconnaissance de texte",
+      why: "L'overlay lit les cartes d'augment à l'écran, et Windows ne reconnaît le texte que dans les langues installées.",
+      steps: [
+        "Clique sur « Ouvrir les paramètres de langue » ci-dessous.",
+        "Ajoute la langue : {language} (ouvre-la si elle est déjà dans la liste) et attends la fin de l'installation (connexion internet requise).",
+        "Si une option de reconnaissance de texte (OCR) est proposée, laisse-la cochée.",
+      ],
+      open: "Ouvrir les paramètres de langue",
+    },
+    screenRecording: {
+      name: "Enregistrement de l'écran",
+      ok: "L'enregistrement de l'écran est activé",
+      title: "L'enregistrement de l'écran est désactivé",
+      why: "Sans lui, l'overlay ne peut pas lire les cartes d'augment.",
+      steps: [
+        "Ouvre Réglages Système, puis « Confidentialité et sécurité » et « Enregistrement de l'écran ».",
+        "Active wasfun.lol, puis rouvre l'application.",
+      ],
+    },
+  },
+  ru: {
+    title: "Настройка wasfun.lol",
+    allSet: "Всё готово. Начните игру, и оценки появятся на экране выбора усилений.",
+    fixThese: "Исправьте отмеченные ниже пункты. Список обновляется сам.",
+    checking: "Проверка…",
+    close: "Закрыть",
+    anyLanguage: "тот, что выбран в League",
+    windowMode: {
+      name: "Режим экрана League",
+      ok: "Режим экрана League подходит для оверлея",
+      title: "League в полноэкранном режиме",
+      why: "Оверлей отображается только поверх режима «Без рамки» или «В окне».",
+      steps: [
+        "В клиенте League нажмите на шестерёнку и откройте «Игра». (В игре: нажмите Esc и откройте «Видео».)",
+        "Установите «Режим окна» на «Без рамки».",
+      ],
+      unknown: "Запустите League один раз, чтобы можно было считать режим экрана.",
+    },
+    clientLanguage: {
+      name: "Язык League",
+      ok: "Язык League поддерживается оверлеем",
+      title: "Язык League ({language}) пока не поддерживается",
+      why: "Названия усилений распознаются на 13 языках: {languages}.",
+      steps: [
+        "Откройте настройки клиента League (шестерёнка) и раздел «Общие».",
+        "Выберите английский или один из языков выше. League перезапустится.",
+      ],
+    },
+    ocr: {
+      name: "Распознавание текста",
+      ok: "Распознавание текста работает для языка игры",
+      title: "Windows нужен языковой пакет распознавания текста: {language}",
+      titleAny: "Windows нужен языковой пакет для распознавания текста",
+      why: "Оверлей считывает карточки усилений с экрана, а Windows распознаёт текст только на установленных языках.",
+      steps: [
+        "Нажмите «Открыть языковые параметры» ниже.",
+        "Добавьте язык: {language} (если он уже в списке, откройте его) и дождитесь окончания установки (нужен интернет).",
+        "Если для него есть пункт распознавания текста (OCR), оставьте его отмеченным.",
+      ],
+      open: "Открыть языковые параметры",
+    },
+    screenRecording: {
+      name: "Запись экрана",
+      ok: "Запись экрана включена",
+      title: "Запись экрана выключена",
+      why: "Без неё оверлей не сможет считывать карточки усилений.",
+      steps: [
+        "Откройте «Системные настройки», затем «Конфиденциальность и безопасность» и «Запись экрана».",
+        "Включите wasfun.lol и снова откройте приложение.",
+      ],
+    },
+  },
+  vi: {
+    title: "Chuẩn bị wasfun.lol",
+    allSet: "Mọi thứ đã sẵn sàng. Hãy vào một trận, điểm đánh giá sẽ hiện trên màn hình chọn Augment.",
+    fixThese: "Hãy sửa các mục được đánh dấu bên dưới. Danh sách tự cập nhật.",
+    checking: "Đang kiểm tra…",
+    close: "Đóng",
+    anyLanguage: "ngôn ngữ League đang dùng",
+    windowMode: {
+      name: "Chế độ màn hình của League",
+      ok: "Chế độ màn hình của League dùng được với lớp phủ",
+      title: "League đang ở chế độ toàn màn hình",
+      why: "Lớp phủ chỉ hiển thị được trên chế độ “Không viền” hoặc “Cửa sổ”.",
+      steps: [
+        "Trong ứng dụng League, bấm biểu tượng bánh răng và mở “Trò chơi”. (Trong trận: nhấn Esc và mở “Video”.)",
+        "Đặt “Chế độ cửa sổ” thành “Không viền”.",
+      ],
+      unknown: "Hãy mở League một lần để đọc được chế độ màn hình.",
+    },
+    clientLanguage: {
+      name: "Ngôn ngữ của League",
+      ok: "Ngôn ngữ của League được lớp phủ hỗ trợ",
+      title: "Ngôn ngữ của League ({language}) chưa được hỗ trợ",
+      why: "Tên augment được nhận dạng trong 13 ngôn ngữ: {languages}.",
+      steps: [
+        "Mở cài đặt của ứng dụng League (biểu tượng bánh răng), chọn “Chung”.",
+        "Đổi Ngôn ngữ sang tiếng Anh hoặc một ngôn ngữ ở trên. League sẽ khởi động lại.",
+      ],
+    },
+    ocr: {
+      name: "Nhận dạng văn bản",
+      ok: "Nhận dạng văn bản hoạt động với ngôn ngữ của trò chơi",
+      title: "Windows cần gói nhận dạng văn bản cho {language}",
+      titleAny: "Windows cần một gói ngôn ngữ nhận dạng văn bản",
+      why: "Lớp phủ đọc các thẻ augment từ màn hình, còn Windows chỉ nhận dạng chữ ở những ngôn ngữ đã cài.",
+      steps: [
+        "Bấm “Mở cài đặt ngôn ngữ” bên dưới.",
+        "Thêm {language} (hoặc mở nó nếu đã có trong danh sách) và chờ cài xong (cần internet).",
+        "Nếu có tùy chọn nhận dạng văn bản (OCR), hãy giữ nguyên dấu chọn.",
+      ],
+      open: "Mở cài đặt ngôn ngữ",
+    },
+    screenRecording: {
+      name: "Ghi màn hình",
+      ok: "Ghi màn hình đã bật",
+      title: "Ghi màn hình đang tắt",
+      why: "Không có quyền này, lớp phủ không đọc được các thẻ augment.",
+      steps: [
+        "Mở Cài đặt hệ thống, chọn “Quyền riêng tư & Bảo mật”, rồi “Ghi màn hình”.",
+        "Bật wasfun.lol rồi mở lại ứng dụng.",
+      ],
+    },
+  },
+  tr: {
+    title: "wasfun.lol'u hazırla",
+    allSet: "Her şey hazır. Bir oyun başlat, notlar güçlendirme ekranında görünecek.",
+    fixThese: "Aşağıda işaretli maddeleri düzelt. Bu liste kendiliğinden güncellenir.",
+    checking: "Denetleniyor…",
+    close: "Kapat",
+    anyLanguage: "League'in ayarlı olduğu dil",
+    windowMode: {
+      name: "League ekran modu",
+      ok: "League'in ekran modu bindirmeyle çalışıyor",
+      title: "League tam ekranda",
+      why: "Bindirme yalnızca “Çerçevesiz” veya “Pencere” modunun üzerinde gösterilebilir.",
+      steps: [
+        "League istemcisinde dişli simgesine tıklayıp “Oyun” bölümünü aç. (Oyun içinde: Esc'ye bas ve “Video”yu aç.)",
+        "Pencere Modu'nu “Çerçevesiz” yap.",
+      ],
+      unknown: "Ekran modunun okunabilmesi için League'i bir kez başlat.",
+    },
+    clientLanguage: {
+      name: "League dili",
+      ok: "League'in dili bindirme tarafından okunuyor",
+      title: "League'in dili ({language}) henüz desteklenmiyor",
+      why: "Güçlendirme adları 13 dilde tanınır: {languages}.",
+      steps: [
+        "League istemcisinin ayarlarını (dişli simgesi) aç ve “Genel”e git.",
+        "Dili İngilizce veya yukarıdakilerden biri yap. League yeniden başlar.",
+      ],
+    },
+    ocr: {
+      name: "Metin tanıma",
+      ok: "Metin tanıma oyunun dili için çalışıyor",
+      title: "Windows'un {language} metin tanıma dil paketine ihtiyacı var",
+      titleAny: "Windows'un bir metin tanıma dil paketine ihtiyacı var",
+      why: "Bindirme güçlendirme kartlarını ekrandan okur; Windows ise yalnızca yüklü dillerdeki metni tanır.",
+      steps: [
+        "Aşağıdaki “Dil ayarlarını aç” düğmesine tıkla.",
+        "Şu dili ekle (listede varsa aç): {language}. Kurulumun bitmesini bekle (internet gerekir).",
+        "Metin tanıma (OCR) seçeneği listeleniyorsa işaretli bırak.",
+      ],
+      open: "Dil ayarlarını aç",
+    },
+    screenRecording: {
+      name: "Ekran kaydı",
+      ok: "Ekran kaydı açık",
+      title: "Ekran kaydı kapalı",
+      why: "Bu izin olmadan bindirme güçlendirme kartlarını okuyamaz.",
+      steps: [
+        "Sistem Ayarları'nı, sonra Gizlilik ve Güvenlik'i ve Ekran Kaydı'nı aç.",
+        "wasfun.lol'u aç, sonra uygulamayı yeniden başlat.",
+      ],
+    },
+  },
+  pl: {
+    title: "Przygotuj wasfun.lol",
+    allSet: "Wszystko gotowe. Zacznij grę, a oceny pojawią się na ekranie wzmocnień.",
+    fixThese: "Napraw zaznaczone poniżej pozycje. Lista aktualizuje się sama.",
+    checking: "Sprawdzanie…",
+    close: "Zamknij",
+    anyLanguage: "ten, na który ustawiono League",
+    windowMode: {
+      name: "Tryb ekranu League",
+      ok: "Tryb ekranu League działa z nakładką",
+      title: "League działa na pełnym ekranie",
+      why: "Nakładka może się wyświetlać tylko nad trybem „Bez ramki” lub „W oknie”.",
+      steps: [
+        "W kliencie League kliknij ikonę zębatki i otwórz „Gra”. (W grze: naciśnij Esc i otwórz „Wideo”.)",
+        "Ustaw „Tryb okna” na „Bez ramki”.",
+      ],
+      unknown: "Uruchom League raz, aby można było odczytać tryb ekranu.",
+    },
+    clientLanguage: {
+      name: "Język League",
+      ok: "Język League jest obsługiwany przez nakładkę",
+      title: "Język League ({language}) nie jest jeszcze obsługiwany",
+      why: "Nazwy wzmocnień są rozpoznawane w 13 językach: {languages}.",
+      steps: [
+        "Otwórz ustawienia klienta League (zębatka) i wybierz „Ogólne”.",
+        "Zmień język na angielski lub jeden z wymienionych wyżej. League uruchomi się ponownie.",
+      ],
+    },
+    ocr: {
+      name: "Rozpoznawanie tekstu",
+      ok: "Rozpoznawanie tekstu działa dla języka gry",
+      title: "Windows potrzebuje pakietu rozpoznawania tekstu dla języka: {language}",
+      titleAny: "Windows potrzebuje pakietu językowego do rozpoznawania tekstu",
+      why: "Nakładka odczytuje karty wzmocnień z ekranu, a Windows rozpoznaje tekst tylko w zainstalowanych językach.",
+      steps: [
+        "Kliknij poniżej „Otwórz ustawienia języka”.",
+        "Dodaj język: {language} (jeśli jest już na liście, otwórz go) i poczekaj na koniec instalacji (wymaga internetu).",
+        "Jeśli widać opcję rozpoznawania tekstu (OCR), zostaw ją zaznaczoną.",
+      ],
+      open: "Otwórz ustawienia języka",
+    },
+    screenRecording: {
+      name: "Nagrywanie ekranu",
+      ok: "Nagrywanie ekranu jest włączone",
+      title: "Nagrywanie ekranu jest wyłączone",
+      why: "Bez tego uprawnienia nakładka nie odczyta kart wzmocnień.",
+      steps: [
+        "Otwórz Ustawienia systemowe, potem Prywatność i ochrona oraz Nagrywanie ekranu.",
+        "Włącz wasfun.lol i otwórz aplikację ponownie.",
+      ],
+    },
+  },
 };
 
 const isGuideLanguage = (code: string): code is GuideLanguage =>
@@ -336,18 +775,52 @@ const isGuideLanguage = (code: string): code is GuideLanguage =>
  */
 export function pickLanguage(clientLanguage: string | null, systemTag: string): GuideLanguage {
   if (clientLanguage && isGuideLanguage(clientLanguage)) return clientLanguage;
-  const tag = systemTag.toLowerCase();
-  if (tag.startsWith("zh")) {
-    return tag.includes("hant") || tag.endsWith("-tw") || tag.endsWith("-hk") || tag.endsWith("-mo")
-      ? "zh-TW"
-      : "zh-CN";
-  }
-  if (tag.startsWith("ja")) return "ja";
-  if (tag.startsWith("ko")) return "ko";
-  return "en";
+  return badgeLocale(systemTag);
 }
 
 /** Fills `{language}` with the language's name as Windows lists it. */
 export function withLanguage(text: string, name: string): string {
   return text.split("{language}").join(name);
+}
+
+/** Fills `{languages}` with the languages the card names can be read in. */
+export function withLanguages(text: string): string {
+  return text.split("{languages}").join(NATIVE_LANGUAGE_NAMES);
+}
+
+// The tags the browser's language names are asked for.
+const DISPLAY_TAGS: Record<GuideLanguage, string> = {
+  en: "en",
+  "zh-TW": "zh-Hant-TW",
+  "zh-CN": "zh-Hans-CN",
+  ja: "ja",
+  ko: "ko",
+  es: "es",
+  "pt-BR": "pt-BR",
+  de: "de",
+  fr: "fr",
+  ru: "ru",
+  vi: "vi",
+  tr: "tr",
+  pl: "pl",
+};
+
+/**
+ * A card language's name in the guide's language, as Windows' language list
+ * spells it: this block's own when it has one, else the browser's. Null for a
+ * language the guide does not know.
+ */
+export function languageLabel(guide: GuideLanguage, code: string | null): string | null {
+  if (!code || !isGuideLanguage(code)) return null;
+  const own = STRINGS[guide].languages?.[code];
+  if (own) return own;
+  try {
+    const names = new Intl.DisplayNames([DISPLAY_TAGS[guide]], {
+      type: "language",
+      languageDisplay: "standard",
+    });
+    return names.of(DISPLAY_TAGS[code]) ?? null;
+  } catch {
+    return null;
+  }
 }

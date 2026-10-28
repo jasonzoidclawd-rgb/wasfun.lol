@@ -3,20 +3,17 @@ import type {
   ChampionTag,
   PoolRules,
 } from "../scoring";
+import type { LocalizedNames } from "../model/names";
 import type { ChampionTiers } from "../model/presentation";
 
 // The data the installer ships (`overlay/public/data`, copied from the site's
 // generated `public/data` by scripts/sync-data.mjs).
 
-export interface OverlayAugment {
+export interface OverlayAugment extends LocalizedNames {
   slug: string;
   /** CDragon's roster id, the client's number for the augment in match history. */
   rosterId?: number;
   name: string;
-  name_zh_CN?: string;
-  name_zh_TW?: string;
-  name_ja?: string;
-  name_ko?: string;
   rarity: "silver" | "gold" | "prismatic";
   win_rate: number | null;
   icon: string;
@@ -32,15 +29,11 @@ export interface OverlayAugment {
   };
 }
 
-export interface OverlayChampion {
+export interface OverlayChampion extends LocalizedNames {
   slug: string;
   /** Riot's champion key, the number the League client uses, as text. */
   id?: string;
   name: string;
-  name_zh_TW?: string;
-  name_zh_CN?: string;
-  name_ja?: string;
-  name_ko?: string;
   win_rate: number | null;
   tags: string[];
   kit_tags?: ChampionTag[];
