@@ -432,9 +432,11 @@ export default async function AugmentDetailPage({
           </div>
 
           <aside className="flex min-w-0 flex-[1_1_340px] flex-col gap-10">
-            {who?.available ? (
+            {who?.available && statId ? (
               <AugmentChampions
+                augmentId={statId}
                 name={augmentName}
+                more={who.strongCount > who.best.length || who.weakCount > who.worst.length}
                 baseline={who.baseline}
                 offered={who.offered}
                 best={who.best}
@@ -444,7 +446,7 @@ export default async function AugmentDetailPage({
               />
             ) : (
               <p className="text-[14.5px] leading-normal text-[var(--color-text-secondary)]">
-                {!live ? tl("synRetired") : who?.reason === "no-champion-rates" ? tl("synNoChampionRates") : tl("synNoStats")}
+                {!live ? tl("synRetired") : who && !who.available && who.reason === "no-champion-rates" ? tl("synNoChampionRates") : tl("synNoStats")}
               </p>
             )}
 
