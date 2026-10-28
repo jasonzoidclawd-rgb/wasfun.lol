@@ -35,6 +35,7 @@ const STATIC_PATHS = [
   "/privacy",
   "/terms",
   "/contact",
+  "/feedback",
 ] as const;
 
 async function championSlugs(): Promise<string[]> {

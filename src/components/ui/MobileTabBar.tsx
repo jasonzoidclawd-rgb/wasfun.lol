@@ -22,6 +22,7 @@ const MORE_LINKS = [
   { href: "/advisor", key: "advisor" },
   { href: "/membership", key: "membership" },
   { href: "/account", key: "account" },
+  { href: "/feedback", key: "feedback" },
 ] as const;
 
 /** Phone bottom bar (Broadcast): four sections plus a More sheet, below md. */

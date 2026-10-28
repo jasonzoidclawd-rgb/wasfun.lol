@@ -26,6 +26,7 @@
     "mainNav": "Principal",
     "sectionsNav": "Secciones",
     "overlay": "Superposición",
+    "feedback": "Ayúdanos a mejorar",
     "signIn": "Iniciar sesión"
   },
   "footer": {
@@ -1484,7 +1485,9 @@
     "headlinersTitle": "Artistas principales",
     "headlinersBody": "Cada banda de ARAM: Caos y la regla que añade a la partida.",
     "overlayTitle": "Superposición",
-    "overlayBody": "Notas en tus cartas de aumento durante la partida, para Windows. Gratis mientras está en pruebas."
+    "overlayBody": "Notas en tus cartas de aumento durante la partida, para Windows. Gratis mientras está en pruebas.",
+    "feedbackTitle": "Ayúdanos a mejorar",
+    "feedbackBody": "Reporta un error o sugiere una idea, con capturas si quieres."
   },
   "bc": {
     "rarity": {
@@ -1866,5 +1869,34 @@
   },
   "gameText": {
     "keywordOnHit": "Al impactar"
+  },
+  "feedback": {
+    "title": "Ayúdanos a mejorar",
+    "lead": "¿Encontraste un error o tienes una idea? Cuéntanos aquí. Leemos cada reporte.",
+    "unavailable": "El formulario aún no está abierto. Por ahora, escríbenos por correo:",
+    "kindLabel": "¿De qué se trata?",
+    "kind_bug": "Algo no funciona",
+    "kind_idea": "Una idea",
+    "kind_other": "Otra cosa",
+    "messageLabel": "Tu reporte",
+    "messagePlaceholder": "Qué hiciste, qué esperabas y qué pasó en su lugar.",
+    "imagesLabel": "Capturas (opcional)",
+    "imagesHelp": "Hasta {count} imágenes de {size} MB cada una. PNG, JPEG o WebP.",
+    "addImages": "Añadir imágenes",
+    "removeImage": "Quitar",
+    "imageAlt": "Captura {n}",
+    "privacyNote": "No incluyas contraseñas ni datos personales. Solo el equipo de wasfun.lol ve los reportes y las capturas.",
+    "submit": "Enviar reporte",
+    "sending": "Enviando…",
+    "errorTooShort": "Escribe al menos {min} caracteres.",
+    "errorImageType": "Solo se pueden añadir imágenes PNG, JPEG o WebP.",
+    "errorImageSize": "Cada imagen debe pesar {size} MB o menos.",
+    "errorTooMany": "Puedes añadir hasta {count} imágenes.",
+    "errorRateLimited": "Demasiados reportes por ahora. Inténtalo más tarde.",
+    "errorGeneric": "Tu reporte no se envió. Inténtalo de nuevo o escribe a {email}.",
+    "thanksTitle": "Gracias por tu reporte",
+    "thanksBody": "Leemos cada reporte y lo usamos para mejorar wasfun.lol.",
+    "thanksHome": "Volver al inicio",
+    "thanksAnother": "Enviar otro reporte"
   }
 }

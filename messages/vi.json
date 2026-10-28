@@ -26,6 +26,7 @@
     "mainNav": "Chính",
     "sectionsNav": "Mục",
     "overlay": "Overlay",
+    "feedback": "Giúp chúng tôi cải thiện",
     "signIn": "Đăng nhập"
   },
   "footer": {
@@ -1484,7 +1485,9 @@
     "headlinersTitle": "Nghệ Sĩ Chính",
     "headlinersBody": "Mọi ban nhạc trong Mayhem và luật nó thêm vào trận đấu.",
     "overlayTitle": "Overlay",
-    "overlayBody": "Điểm xếp hạng trên thẻ Lõi Nâng Cấp ngay trong trận, cho Windows. Miễn phí trong thời gian thử nghiệm."
+    "overlayBody": "Điểm xếp hạng trên thẻ Lõi Nâng Cấp ngay trong trận, cho Windows. Miễn phí trong thời gian thử nghiệm.",
+    "feedbackTitle": "Giúp chúng tôi cải thiện",
+    "feedbackBody": "Báo lỗi hoặc góp ý tưởng, có thể kèm ảnh chụp màn hình."
   },
   "bc": {
     "rarity": {
@@ -1866,5 +1869,34 @@
   },
   "gameText": {
     "keywordOnHit": "Trên đòn đánh"
+  },
+  "feedback": {
+    "title": "Giúp chúng tôi cải thiện",
+    "lead": "Bạn tìm thấy lỗi hay có ý tưởng? Hãy cho chúng tôi biết ở đây. Chúng tôi đọc mọi góp ý.",
+    "unavailable": "Biểu mẫu chưa mở. Vui lòng gửi email cho chúng tôi:",
+    "kindLabel": "Nội dung về gì?",
+    "kind_bug": "Có gì đó bị lỗi",
+    "kind_idea": "Ý tưởng",
+    "kind_other": "Khác",
+    "messageLabel": "Nội dung góp ý",
+    "messagePlaceholder": "Bạn đã làm gì, bạn mong đợi điều gì và điều gì đã xảy ra.",
+    "imagesLabel": "Ảnh chụp màn hình (không bắt buộc)",
+    "imagesHelp": "Tối đa {count} ảnh, mỗi ảnh {size} MB. PNG, JPEG hoặc WebP.",
+    "addImages": "Thêm ảnh",
+    "removeImage": "Xóa",
+    "imageAlt": "Ảnh chụp {n}",
+    "privacyNote": "Vui lòng không ghi mật khẩu hay thông tin cá nhân. Chỉ đội ngũ wasfun.lol xem được góp ý và ảnh chụp.",
+    "submit": "Gửi góp ý",
+    "sending": "Đang gửi…",
+    "errorTooShort": "Vui lòng viết ít nhất {min} ký tự.",
+    "errorImageType": "Chỉ có thể thêm ảnh PNG, JPEG hoặc WebP.",
+    "errorImageSize": "Mỗi ảnh tối đa {size} MB.",
+    "errorTooMany": "Bạn có thể thêm tối đa {count} ảnh.",
+    "errorRateLimited": "Hiện có quá nhiều góp ý. Vui lòng thử lại sau.",
+    "errorGeneric": "Góp ý chưa được gửi. Vui lòng thử lại hoặc gửi email tới {email}.",
+    "thanksTitle": "Cảm ơn góp ý của bạn",
+    "thanksBody": "Chúng tôi đọc mọi góp ý và dùng chúng để làm wasfun.lol tốt hơn.",
+    "thanksHome": "Về trang chủ",
+    "thanksAnother": "Gửi góp ý khác"
   }
 }
