@@ -38,9 +38,9 @@ export type AugmentChampions =
       rounds: PickRound[];
     };
 
-/** Champions listed as "strong with" and "weak with" (a short list, Jason 2026-10-28). */
-export const BEST_SHOWN = 3;
-export const WORST_SHOWN = 3;
+/** Champions listed as "strong with" and "weak with" to everyone (a short list, Jason 2026-10-28; 5 per side so search visitors get a fuller page). */
+export const BEST_SHOWN = 5;
+export const WORST_SHOWN = 5;
 /** Rows per side once a visitor signs in. */
 export const SIGNED_IN_SHOWN = 10;
 

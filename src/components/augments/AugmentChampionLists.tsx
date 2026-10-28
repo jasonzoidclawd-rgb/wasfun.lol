@@ -87,12 +87,15 @@ export function AugmentChampionLists({
 
   return (
     <>
-      {lists.strong.length ? (
-        rows(lists.strong, t("whoStrong"))
-      ) : (
-        <p className="text-[14.5px] leading-normal text-[var(--color-text-secondary)]">{t("whoNone", { name, wr })}</p>
-      )}
-      {lists.weak.length > 0 && rows(lists.weak, t("whoWeak"))}
+      {/* side by side from tablet width up, so a longer signed-in list grows both columns evenly */}
+      <div className="grid gap-x-12 gap-y-6 md:grid-cols-2">
+        {lists.strong.length ? (
+          rows(lists.strong, t("whoStrong"))
+        ) : (
+          <p className="text-[14.5px] leading-normal text-[var(--color-text-secondary)]">{t("whoNone", { name, wr })}</p>
+        )}
+        {lists.weak.length > 0 && rows(lists.weak, t("whoWeak"))}
+      </div>
       {offerSignIn && (
         <div className="flex flex-col items-start gap-3 border border-[oklch(0.74_0.19_295_/_0.4)] bg-[linear-gradient(100deg,oklch(0.74_0.19_295_/_0.14),oklch(0.74_0.19_295_/_0.02)_70%)] px-4 py-3.5">
           <p className="text-[14.5px] font-medium leading-[1.4] text-[#dcd8e4]">{t("whoMoreLead", { name })}</p>
