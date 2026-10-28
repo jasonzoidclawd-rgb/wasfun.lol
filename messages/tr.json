@@ -26,6 +26,7 @@
     "mainNav": "Ana menü",
     "sectionsNav": "Bölümler",
     "overlay": "Katman",
+    "feedback": "Gelişmemize yardım et",
     "signIn": "Giriş yap"
   },
   "footer": {
@@ -1484,7 +1485,9 @@
     "headlinersTitle": "Assolistler",
     "headlinersBody": "Şamata'daki her grup ve maça eklediği kural.",
     "overlayTitle": "Katman",
-    "overlayBody": "Oyun içinde eklenti kartlarında notlar, Windows için. Test aşamasında ücretsiz."
+    "overlayBody": "Oyun içinde eklenti kartlarında notlar, Windows için. Test aşamasında ücretsiz.",
+    "feedbackTitle": "Gelişmemize yardım et",
+    "feedbackBody": "Bir hata bildir ya da fikir öner, istersen ekran görüntüsüyle."
   },
   "bc": {
     "rarity": {
@@ -1866,5 +1869,34 @@
   },
   "gameText": {
     "keywordOnHit": "İsabet Etkisi"
+  },
+  "feedback": {
+    "title": "Gelişmemize yardım et",
+    "lead": "Bir hata mı buldun ya da bir fikrin mi var? Buradan bize yaz. Her bildirimi okuyoruz.",
+    "unavailable": "Bildirim formu henüz açık değil. Lütfen bunun yerine bize e-posta gönder:",
+    "kindLabel": "Ne hakkında?",
+    "kind_bug": "Bir şey bozuk",
+    "kind_idea": "Bir fikir",
+    "kind_other": "Başka bir şey",
+    "messageLabel": "Bildirimin",
+    "messagePlaceholder": "Ne yaptın, ne bekledin ve bunun yerine ne oldu.",
+    "imagesLabel": "Ekran görüntüleri (isteğe bağlı)",
+    "imagesHelp": "En fazla {count} görsel, her biri {size} MB. PNG, JPEG veya WebP.",
+    "addImages": "Görsel ekle",
+    "removeImage": "Kaldır",
+    "imageAlt": "Ekran görüntüsü {n}",
+    "privacyNote": "Lütfen şifre ve kişisel bilgi yazma. Bildirimleri ve ekran görüntülerini yalnızca wasfun.lol ekibi görür.",
+    "submit": "Bildirimi gönder",
+    "sending": "Gönderiliyor…",
+    "errorTooShort": "Lütfen en az {min} karakter yaz.",
+    "errorImageType": "Yalnızca PNG, JPEG veya WebP görseller eklenebilir.",
+    "errorImageSize": "Her görsel en fazla {size} MB olmalı.",
+    "errorTooMany": "En fazla {count} görsel ekleyebilirsin.",
+    "errorRateLimited": "Şu anda çok fazla bildirim var. Lütfen daha sonra tekrar dene.",
+    "errorGeneric": "Bildirimin gönderilemedi. Tekrar dene ya da {email} adresine yaz.",
+    "thanksTitle": "Bildirimin için teşekkürler",
+    "thanksBody": "Her bildirimi okuyor ve wasfun.lol'u daha iyi yapmak için kullanıyoruz.",
+    "thanksHome": "Ana sayfaya dön",
+    "thanksAnother": "Başka bir bildirim gönder"
   }
 }

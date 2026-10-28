@@ -34,6 +34,7 @@ export async function Footer() {
         { href: "/privacy", label: t("privacy") },
         { href: "/terms", label: t("terms") },
         { href: "/contact", label: t("contact") },
+        { href: "/feedback", label: tn("feedback") },
       ],
     },
   ];
