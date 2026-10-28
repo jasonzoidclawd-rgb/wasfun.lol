@@ -71,6 +71,9 @@ REVISIT_MS = 24 * 3600 * 1000  # a player's next ~20 games take about a day
 # request and feeds nothing, so that player waits a week.
 IDLE_REVISIT_MS = 7 * 24 * 3600 * 1000
 JITTER = 0.3  # +-30% on the request interval
+# The frontier rarely runs dry, so the client patch is re-read on a timer as
+# well as when idle; otherwise a client update would filter out new games.
+PATCH_CHECK_MS = 10 * 60 * 1000
 SERVER_BATCH_LIMIT = 100  # parseBatch rejects bigger batches
 
 
@@ -379,6 +382,8 @@ def post_batch(endpoint: str, token: str, matches: list[dict]) -> int:
             return response.status
     except urllib.error.HTTPError as error:
         return error.code
+    except (urllib.error.URLError, OSError) as error:  # DNS, refused, timeout: keep the spool
+        raise UploadError(f"upload failed ({error})") from error
 
 
 # ── the crawl ───────────────────────────────────────────────────────────────
@@ -388,10 +393,15 @@ class Crawler:
         self.lcu, self.state, self.champions, self.augments = lcu, state, champions, augments
         self.clock, self.log = clock, log
         self.patch: str | None = None
+        self.patch_checked_ms = 0
         self.own_puuid: str | None = None
 
+    def refresh_patch(self) -> None:
+        self.patch = client_patch(self.lcu.get("/lol-patch/v1/game-version")) or self.patch
+        self.patch_checked_ms = self.clock()
+
     def start(self) -> None:
-        self.patch = client_patch(self.lcu.get("/lol-patch/v1/game-version"))
+        self.refresh_patch()
         summoner = self.lcu.get("/lol-summoner/v1/current-summoner")
         self.own_puuid = summoner.get("puuid") if isinstance(summoner, dict) else None
         if not self.own_puuid:
@@ -407,6 +417,9 @@ class Crawler:
 
     def step(self) -> str:
         """One client request. Games first (they feed the frontier), then a due player."""
+        if self.clock() - self.patch_checked_ms >= PATCH_CHECK_MS:
+            self.refresh_patch()
+            return "patch"
         pending = self.state.pending_game()
         if pending:
             game_id, source = pending
@@ -436,7 +449,7 @@ class Crawler:
         puuid = self.state.due_player(self.clock())
         if puuid is None:
             # Nothing due: pick up a new patch if the client updated meanwhile.
-            self.patch = client_patch(self.lcu.get("/lol-patch/v1/game-version")) or self.patch
+            self.refresh_patch()
             return "idle"
         try:
             history = self.lcu.get(

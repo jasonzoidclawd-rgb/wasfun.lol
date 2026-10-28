@@ -11,6 +11,7 @@ import re
 import unittest
 import urllib.error
 from pathlib import Path
+from unittest import mock
 
 import lcu_crawler as crawler
 
@@ -43,11 +44,12 @@ class FakeLcu:
     def __init__(self, games, histories, friends=(), own="me"):
         self.games, self.histories, self.friends, self.own = games, histories, list(friends), own
         self.calls = []
+        self.version = "16.21.716.4521"
 
     def get(self, path):
         self.calls.append(path)
         if path == "/lol-patch/v1/game-version":
-            return "16.21.716.4521"
+            return self.version
         if path == "/lol-summoner/v1/current-summoner":
             return {"puuid": self.own, "gameName": "alt"}
         if path == "/lol-chat/v1/friends":
@@ -179,16 +181,28 @@ class Crawl(unittest.TestCase):
         self.state.db.execute("DELETE FROM players WHERE puuid != 'me'")
         self.assertEqual(c.step(), "idle")
         self.clock[0] += crawler.REVISIT_MS
-        self.assertEqual(c.step(), "history")
+        self.assertEqual([c.step(), c.step()], ["patch", "history"])
 
     def test_a_page_without_mayhem_waits_a_week(self):
         lcu = FakeLcu(games={}, histories={})
         c, outcomes = self.crawl(lcu, 2)
         self.assertEqual(outcomes, ["history", "idle"])
         self.clock[0] += crawler.REVISIT_MS
-        self.assertEqual(c.step(), "idle")
+        self.assertEqual([c.step(), c.step()], ["patch", "idle"])
         self.clock[0] += crawler.IDLE_REVISIT_MS - crawler.REVISIT_MS
-        self.assertEqual(c.step(), "history")
+        self.assertEqual([c.step(), c.step()], ["patch", "history"])
+
+    def test_a_client_update_is_seen_while_players_are_still_due(self):
+        # Codex review: the patch was re-read only when the frontier ran dry
+        lcu = FakeLcu(games={}, histories={})
+        lcu.friends = [f"f{i}" for i in range(5)]
+        c, _ = self.crawl(lcu, 1)
+        self.assertEqual(c.patch, "16.21")
+        lcu.version = "16.22.1.1"
+        self.clock[0] += crawler.PATCH_CHECK_MS
+        self.assertEqual(c.step(), "patch")
+        self.assertEqual(c.patch, "16.22")
+        self.assertIsNotNone(self.state.due_player(self.clock[0]))  # the frontier was not empty
 
     def test_newest_game_is_read_first_and_players_stay_local(self):
         history = {"games": {"games": [
@@ -266,6 +280,14 @@ class Flush(unittest.TestCase):
         with self.assertRaises(crawler.UploadError):
             crawler.flush(self.state, lambda batch: 503, 50, lambda _: None)
         self.assertEqual(self.state.counts()["spooled"], 120)
+
+    def test_a_network_failure_is_an_upload_error_not_a_crash(self):
+        # Codex review: URLError / timeouts escaped the crawl loop
+        for failure in (urllib.error.URLError("dns"), TimeoutError("timed out"), ConnectionResetError()):
+            with self.subTest(failure=failure), \
+                    mock.patch.object(crawler.urllib.request, "urlopen", side_effect=failure), \
+                    self.assertRaises(crawler.UploadError):
+                crawler.post_batch("https://wasfun.lol/api/telemetry/upload", "token", [EXPECTED])
 
     def test_rejected_batches_are_dropped(self):
         self.assertTrue(crawler.flush(self.state, lambda batch: 422, 50, lambda _: None))
