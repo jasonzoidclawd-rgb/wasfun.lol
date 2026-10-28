@@ -1127,6 +1127,64 @@ class AugmentAlreadyLiveTests(unittest.TestCase):
         self.assertEqual(projection["patches"][0]["summary"]["byKind"], {"added": 1})
 
 
+class RiotListedAugmentTests(unittest.TestCase):
+    """The file rows never repeat or contradict the augment lists Riot's notes give.
+
+    26.21: Riot lists 13 removed and 35 new; the files removed only High Roller
+    and Poro Stampede, so the page said "2 removed" under "13 removed".
+    """
+
+    def project(self, events: list[dict], mode_notes: dict | None) -> dict:
+        metadata = {"version": "26.13", "articleTitle": "Patch 26.13 Notes"}
+        if mode_notes:
+            metadata["modeNotes"] = mode_notes
+        return build_patch_notes_projection(
+            {
+                "current_open_cycle": "26.13",
+                "observed_at": "2026-07-11T01:00:00Z",
+                "comparisons": comparisons(ADJACENT, "26.13"),
+                "events": events,
+            },
+            {"patches": [metadata]},
+        )["patches"][0]
+
+    @staticmethod
+    def augment(slug: str, name: str, kind: str) -> dict:
+        return event(
+            entity_type="augment",
+            canonical_id=name,
+            slug=slug,
+            names={"en": name},
+            change_kind=kind,
+            fields_changed=[],
+            before={"name": name} if kind == "removed" else {},
+            after={"name": name} if kind == "added" else {},
+        )
+
+    def test_riots_listed_additions_and_removals_leave_the_file_rows(self):
+        events = [
+            self.augment("high-roller", "High Roller", "removed"),
+            self.augment("upgrade_-stormsurge", "Upgrade Stormsurge", "added"),
+            self.augment("mystery", "Mystery Augment", "removed"),
+            event(),
+        ]
+        notes = {"mayhem": {
+            "removedAugments": ["High Roller", "Poro Stampede"],
+            "newAugments": [{"name": "Upgrade: Stormsurge", "rarity": "gold"}],
+        }}
+
+        card = self.project(events, notes)
+
+        slugs = [c["targets"][0]["slug"] for section in card["sections"] for c in section["changes"]]
+        self.assertEqual(sorted(slugs), ["brand", "mystery"])
+        self.assertEqual(card["summary"]["byKind"].get("removed"), 1)
+
+    def test_without_riots_list_every_file_row_stays(self):
+        card = self.project([self.augment("high-roller", "High Roller", "removed")], None)
+
+        self.assertEqual(card["summary"]["byKind"], {"removed": 1})
+
+
 class ReadableTextRowsTests(unittest.TestCase):
     """A text row prints only what Riot's files say, never a placeholder's debris.
 
