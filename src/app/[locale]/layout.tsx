@@ -8,6 +8,7 @@ import { isSupportedLocale } from "@/i18n/routing";
 import { PRERENDERED_LOCALES } from "@/i18n/locales";
 import { SITE_NAME, SITE_URL, searchVerification } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo/page-metadata";
+import { AdRailFrame } from "@/components/ads/AdRailFrame";
 import { adsenseAccountMeta } from "@/lib/ads/adsense";
 import { Navbar } from "@/components/ui/Navbar";
 import { MobileTabBar } from "@/components/ui/MobileTabBar";
@@ -221,9 +222,7 @@ export default async function LocaleLayout({
           <NavigationProgress />
           <RegisterServiceWorker />
           <Navbar />
-          <main className="mx-auto max-w-[1400px] px-[clamp(16px,4vw,28px)] pb-[calc(84px+env(safe-area-inset-bottom))] md:pb-0">
-            {children}
-          </main>
+          <AdRailFrame>{children}</AdRailFrame>
           <Footer />
           <MobileTabBar />
           <AnalyticsRuntime />
