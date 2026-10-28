@@ -28,6 +28,7 @@ import { augmentStatsEnabled } from "@/lib/stats/kill-switch";
 import { criticalZ, patchDataState } from "@/lib/score/movers";
 import { sameRelease } from "@/lib/patch";
 import { PICK_MIN_GAMES } from "@/lib/augments/pick-stages";
+import { MAX_COMPARE_GAP_DAYS, previousSnapshotDays } from "@/lib/stats/snapshot-days";
 
 const DATA = path.join(process.cwd(), "data", "internal");
 
@@ -74,20 +75,7 @@ function readSnapshot(day: string): StatsFeed | null {
   }
 }
 
-/** How far back a change may reach: a stale comparison is not "the last update". */
-export const MAX_COMPARE_GAP_DAYS = 7;
-
-/**
- * The newest snapshot day strictly before the feed's data date and within
- * MAX_COMPARE_GAP_DAYS of it. Pure, so the choice is tested without the disk.
- */
-export function previousSnapshotDays(days: string[], dataDate: string): string[] {
-  const floor = new Date(Date.parse(`${dataDate}T00:00:00Z`) - MAX_COMPARE_GAP_DAYS * 864e5).toISOString().slice(0, 10);
-  return days
-    .filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d) && d < dataDate && d >= floor)
-    .sort()
-    .reverse();
-}
+export { MAX_COMPARE_GAP_DAYS, previousSnapshotDays };
 
 /** The newest readable earlier snapshot, or null. */
 function readPreviousSnapshot(dataDate: string): StatsFeed | null {

@@ -17,7 +17,7 @@
     "update-data": "./scripts/update-data.sh",
     "overlay:dev": "MAYHEM_API_BASE=${MAYHEM_API_BASE:-https://wasfun.lol} npm --prefix overlay run tauri -- dev",
     "overlay:test": "npm --prefix overlay run test",
-    "prebuild": "node scripts/fetch-icons.mjs"
+    "prebuild": "node scripts/fetch-icons.mjs && jiti scripts/build-overlay-changes.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.10.3",

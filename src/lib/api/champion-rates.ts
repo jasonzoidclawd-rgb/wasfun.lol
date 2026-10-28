@@ -9,6 +9,7 @@ import zhCN from "../../../messages/zh-CN.json";
 import ja from "../../../messages/ja.json";
 import ko from "../../../messages/ko.json";
 import { computeOverlayBuilds, type OverlayBuildLabels, type OverlayBuilds } from "./overlay-builds";
+import { championChanges, type ChampionChanges, type OverlayChanges } from "./overlay-changes";
 import { checkRateLimit } from "./rate-limit";
 
 /**
@@ -34,6 +35,13 @@ import { checkRateLimit } from "./rate-limit";
  * (`baselines`), and each row a confidence class from its game counts
  * (`conf`, `pickConf`); the counts themselves stay on the server. Augments
  * new this patch are marked on `live[]` while the game is on that patch.
+ *
+ * For the badge's pick-rate line each row also carries the pick rate at each
+ * pick (`prPicks`, under the same games floor as `picks`), and, when the
+ * champion's own win rate with the augment has moved by half a point or more
+ * since the previous release of the same provider and patch, that move in
+ * points (`wrChange`, overlay-changes.ts) with the release's date on
+ * `changeSince`.
  */
 
 type Rarity = "silver" | "gold" | "prismatic";
@@ -45,7 +53,7 @@ type FeedRow = {
   appearanceRate?: number | null;
   games?: number | null;
   sourceTier?: number | null;
-  stages?: Record<string, { winRate?: number | null; games?: number | null }> | null;
+  stages?: Record<string, { winRate?: number | null; pickRate?: number | null; games?: number | null }> | null;
 };
 export type ChampionRatesFeed = {
   patch?: string | null;
@@ -70,8 +78,11 @@ export type Confidence = "solid" | "thin";
 
 /**
  * `tier`: ARAMKit's tier for the pair, 1 (S+) to 5 (C), as the champion page shows it.
- * `picks`: win rate by pick number ("1" to "4"), only picks with enough games.
+ * `picks`: win rate by pick number ("1" to "4"), only picks with enough games;
+ * `prPicks`: the pick rate at each of those picks, under the same floor.
  * `conf` / `pickConf`: the confidence class of `wr` and of each `picks` entry.
+ * `wrChange`: points the win rate moved since the previous release, when measured
+ * and at least CHANGE_MIN_POINTS (overlay-changes.ts); absent otherwise.
  */
 export type AugmentRate = {
   wr: number;
@@ -79,8 +90,10 @@ export type AugmentRate = {
   rarity: Rarity;
   tier: number | null;
   picks: Record<string, number>;
+  prPicks: Record<string, number>;
   conf: Confidence;
   pickConf: Record<string, Confidence>;
+  wrChange?: number;
 };
 /** `newThisPatch`: among the release manifest's additions while the game is on that patch. */
 export type LiveAugment = { slug: string; rarity: Rarity; names: string[]; newThisPatch?: true };
@@ -104,6 +117,8 @@ export type ChampionRates = {
   augments: Record<string, AugmentRate>;
   pool: Record<string, number>;
   live: LiveAugment[];
+  /** The data date of the release `wrChange` is measured against; null when none is. */
+  changeSince: string | null;
 };
 
 /** The champion pages' "not enough data" floor: fewer games than this, no rate. */
@@ -126,6 +141,7 @@ export function computeChampionRates(
   catalog: CatalogRow[],
   champion: string,
   minGames = RATES_MIN_GAMES,
+  changes: ChampionChanges | null = null,
 ): ChampionRates | null {
   if (feed.semantics?.["augments[].winRate"]?.status !== "champion-specific") return null;
   const entry = feed.champions[champion];
@@ -148,6 +164,8 @@ export function computeChampionRates(
       ...pickRates(row.stages, minGames),
       conf: confidence(row.games),
     };
+    const moved = row.augmentId ? changes?.byAugmentId[row.augmentId] : undefined;
+    if (num(moved)) augments[known.slug].wrChange = moved;
   }
   const provider = typeof feed.provenance?.provider === "string" ? feed.provenance.provider : null;
   return {
@@ -160,25 +178,33 @@ export function computeChampionRates(
     augments,
     pool,
     live: liveAugments(catalog),
+    changeSince: changes?.since ?? null,
   };
 }
 
 const PICKS = ["1", "2", "3", "4"];
 
-/** Win rate at each pick with at least `minGames` games, to one decimal, with its class. */
+/**
+ * Win rate and pick rate at each pick with at least `minGames` games, to one
+ * decimal, with the win rate's class. The pick rate is the stage's own, as the
+ * champion page's per-pick table shows it.
+ */
 function pickRates(
   stages: FeedRow["stages"],
   minGames: number,
-): Pick<AugmentRate, "picks" | "pickConf"> {
+): Pick<AugmentRate, "picks" | "prPicks" | "pickConf"> {
   const picks: Record<string, number> = {};
+  const prPicks: Record<string, number> = {};
   const pickConf: Record<string, Confidence> = {};
   for (const pick of PICKS) {
     const stage = stages?.[pick];
-    if (!stage || !num(stage.winRate) || !num(stage.games) || stage.games < minGames) continue;
+    if (!stage || !num(stage.games) || stage.games < minGames) continue;
+    if (num(stage.pickRate)) prPicks[pick] = oneDecimal(stage.pickRate);
+    if (!num(stage.winRate)) continue;
     picks[pick] = oneDecimal(stage.winRate);
     pickConf[pick] = confidence(stage.games);
   }
-  return { picks, pickConf };
+  return { picks, prPicks, pickConf };
 }
 
 /**
@@ -229,6 +255,8 @@ export interface ChampionRatesDeps {
   gamePatch?: () => string | null;
   /** The release manifest's added augments (augmentIds) and the patch they arrive in. */
   additions?: () => { patch: string; augmentIds: string[] } | null;
+  /** The build-time file of win-rate changes since the previous release (overlay-changes.ts). */
+  changes?: () => OverlayChanges | null;
   now?: () => number;
 }
 
@@ -256,7 +284,8 @@ export function handleChampionRates(request: Request, deps: ChampionRatesDeps): 
 
   const feed = deps.feed();
   if (!feed) return Response.json({ error: "no-stats" }, { status: 503, headers: { "Cache-Control": "no-store" } });
-  const rates = computeChampionRates(feed, deps.catalog(), champion);
+  const changes = championChanges(deps.changes?.() ?? null, feed, champion);
+  const rates = computeChampionRates(feed, deps.catalog(), champion, RATES_MIN_GAMES, changes);
   if (!rates) return Response.json({ error: "unknown-champion" }, { status: 404, headers });
   const names = deps.buildNames?.();
   const builds: OverlayBuilds | null = names
@@ -290,6 +319,10 @@ export function createChampionRatesDeps(): ChampionRatesDeps {
       parseOrNull<{ augments: CatalogRow[] }>(() =>
         readFileSync(path.join(process.cwd(), "public", "data", "augments.json"), "utf-8"),
       )?.augments ?? [],
+    changes: () =>
+      parseOrNull<OverlayChanges>(() =>
+        readFileSync(path.join(process.cwd(), "data", "internal", "champion-augment-changes.json"), "utf-8"),
+      ),
     gamePatch: () => {
       const status = parseOrNull<{ structural?: { patch?: unknown } }>(() =>
         readFileSync(path.join(process.cwd(), "public", "data", "pipeline-status.json"), "utf-8"),
