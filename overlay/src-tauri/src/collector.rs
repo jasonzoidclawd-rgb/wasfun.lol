@@ -397,9 +397,8 @@ pub fn extract_mayhem_match_ids(history: &serde_json::Value) -> Vec<String> {
         .flatten()
         .filter(|game| {
             game.get("queueId")
-                .and_then(serde_json::Value::as_u64)
-                .map(|queue| queue == 2400)
-                .unwrap_or(false)
+                .and_then(serde_json::Value::as_i64)
+                .is_some_and(crate::detection::is_mayhem_queue)
         })
         .filter_map(|game| game.get("gameId"))
         .filter_map(|game_id| {
@@ -727,12 +726,16 @@ mod tests {
             "games": {
                 "games": [
                     { "gameId": 991240001, "queueId": 2400 },
-                    { "gameId": 991420001, "queueId": 420 }
+                    { "gameId": 991420001, "queueId": 420 },
+                    { "gameId": 991240003, "queueId": 3270 }
                 ]
             }
         });
 
-        assert_eq!(extract_mayhem_match_ids(&history), vec!["991240001"]);
+        assert_eq!(
+            extract_mayhem_match_ids(&history),
+            vec!["991240001", "991240003"]
+        );
         assert_eq!(
             extract_participant_puuids(&detail),
             vec!["forbidden-puuid-1", "forbidden-puuid-2"]

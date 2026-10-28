@@ -14,8 +14,10 @@ use std::sync::Mutex;
 use std::time::Duration;
 use tauri::{AppHandle, Emitter, Manager};
 
-/// The ARAM Mayhem queue id (same value `collector.rs` filters match history by).
-pub const ARAM_MAYHEM_QUEUE_ID: i64 = 2400;
+/// The queue ids ARAM Mayhem runs under. Riot's list has 2400; a Taiwan client
+/// ran a Mayhem game (augment picks on screen) as 3270 on 2026-10-28, patch
+/// 26.21. `collector.rs` and `sanitize.rs` accept the same set.
+pub const ARAM_MAYHEM_QUEUE_IDS: [i64; 2] = [2400, 3270];
 pub const POLL_INTERVAL: Duration = Duration::from_secs(2);
 pub const GAME_DETECTION_EVENT: &str = "game-detection";
 pub const DETECTED_MAYHEM_GAME_EVENT: &str = "mayhem-game-detected";
@@ -52,6 +54,10 @@ impl GameDetection {
     }
 }
 
+pub fn is_mayhem_queue(queue_id: i64) -> bool {
+    ARAM_MAYHEM_QUEUE_IDS.contains(&queue_id)
+}
+
 /// Derives the detection from a `/lol-gameflow/v1/session` document.
 pub fn detection_from_session(session: &serde_json::Value) -> GameDetection {
     let raw_phase = session.get("phase").and_then(serde_json::Value::as_str);
@@ -73,7 +79,7 @@ pub fn detection_from_session(session: &serde_json::Value) -> GameDetection {
     GameDetection {
         client_found: true,
         phase,
-        is_mayhem: queue_id == Some(ARAM_MAYHEM_QUEUE_ID),
+        is_mayhem: queue_id.is_some_and(is_mayhem_queue),
         queue_id,
         game_id,
     }
@@ -201,6 +207,21 @@ mod tests {
         assert_eq!(detection.queue_id, Some(450));
         assert!(!detection.is_mayhem);
         assert_eq!(detection.phase, NormalizedGameflowPhase::InProgress);
+    }
+
+    #[test]
+    fn every_known_mayhem_queue_id_is_mayhem() {
+        for id in ARAM_MAYHEM_QUEUE_IDS {
+            let mut session = mayhem_session();
+            session["gameData"]["queue"]["id"] = serde_json::json!(id);
+            session["phase"] = serde_json::json!("InProgress");
+
+            let detection = detection_from_session(&session);
+
+            assert!(detection.is_mayhem, "queue {id}");
+            assert_eq!(detection.queue_id, Some(id));
+        }
+        assert!(!is_mayhem_queue(450));
     }
 
     #[test]

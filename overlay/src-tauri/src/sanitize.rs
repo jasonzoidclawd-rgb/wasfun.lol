@@ -61,9 +61,9 @@ pub fn sanitize_match(
 ) -> Result<SafeMatchExport, String> {
     let queue_id = raw
         .get("queueId")
-        .and_then(serde_json::Value::as_u64)
+        .and_then(serde_json::Value::as_i64)
         .ok_or("match is missing queueId")?;
-    if queue_id != 2400 {
+    if !crate::detection::is_mayhem_queue(queue_id) {
         return Err(format!("unsupported queueId {queue_id}"));
     }
 
@@ -93,6 +93,7 @@ pub fn sanitize_match(
         schema_version: 1,
         game_hash,
         patch,
+        // Every Mayhem queue id exports as the id the server accepts.
         queue_id: 2400,
         duration_seconds,
         collected_at: chrono::Utc::now().to_rfc3339(),
@@ -290,6 +291,17 @@ mod tests {
         assert_ne!(first.participants[0].slot, second.participants[0].slot);
         assert!(!first.participants[0].slot.contains('1'));
         assert!(!second.participants[0].slot.contains('1'));
+    }
+
+    #[test]
+    fn a_game_on_the_other_mayhem_queue_exports_under_the_canonical_id() {
+        let mut raw: Value =
+            serde_json::from_str(include_str!("../fixtures/lcu_match_2400.json")).unwrap();
+        raw["queueId"] = serde_json::json!(3270);
+
+        let export = sanitize_match(&raw, MatchSource::OwnedHistory, None).unwrap();
+
+        assert_eq!(export.queue_id, 2400);
     }
 
     #[test]
