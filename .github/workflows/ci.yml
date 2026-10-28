@@ -8,7 +8,7 @@ on:
 
 jobs:
   test-and-lint:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, macOS, wasfun-ci]
 
     steps:
       - name: Check out repository
@@ -47,7 +47,7 @@ jobs:
         run: npm run build
 
   python-pipeline-tests:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, macOS, wasfun-ci]
 
     steps:
       - name: Check out repository

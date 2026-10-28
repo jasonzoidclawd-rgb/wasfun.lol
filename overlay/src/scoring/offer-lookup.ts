@@ -1,3 +1,4 @@
+import { NAME_FIELDS } from "../model/names";
 import { abilityAugmentFit } from "./ability-augment-fit";
 import { computeOracleScore, type ComboTier, type ScoredAugment } from "./oracle-score";
 import {
@@ -78,12 +79,40 @@ function matchCjkTextWindow(
   return ambiguous ? null : bestMatch;
 }
 
-export function normalizeAugmentNameForLookup(value: string): string {
+// Letters the decomposition below leaves whole.
+const LETTER_FOLDS: Record<string, string> = {
+  ß: "ss",
+  æ: "ae",
+  œ: "oe",
+  ø: "o",
+  ł: "l",
+  đ: "d",
+  ı: "i",
+  þ: "th",
+  ð: "d",
+};
+
+/**
+ * Latin letters without their accents: the recognizer drops or adds them (an
+ * English-language engine reading "Überladung" or a Vietnamese "ă"), and a
+ * name keeps its meaning without them. Only the Latin blocks are touched, so
+ * kana and Hangul keep their marks.
+ */
+function foldAccents(value: string): string {
   return value
-    .normalize("NFKC")
-    .toLowerCase()
-    .replace(/[’‘`]/g, "'")
-    .replace(/[\s:：'".,!！?？-]/g, "");
+    .replace(/[ßæœøłđıþð]/g, (letter) => LETTER_FOLDS[letter])
+    .replace(/[\u00C0-\u024F\u1E00-\u1EFF]+/g, (run) => run.normalize("NFD").replace(/\p{M}/gu, ""))
+    .replace(/([a-z])\p{M}+/gu, "$1"); // the dot a Turkish İ leaves after lowercasing
+}
+
+export function normalizeAugmentNameForLookup(value: string): string {
+  return foldAccents(
+    value
+      .normalize("NFKC")
+      .toLowerCase()
+      .replace(/[’‘`]/g, "'")
+      .replace(/[\s:：'".,!！?？¡¿-]/g, ""),
+  );
 }
 
 function addName(
@@ -183,11 +212,7 @@ export function buildOverlayAugmentLookup(args: {
       rarityTotal: counts[augment.rarity],
     });
 
-    addName(lookup, augment.name, scored);
-    addName(lookup, augment.name_zh_TW, scored);
-    addName(lookup, augment.name_zh_CN, scored);
-    addName(lookup, augment.name_ja, scored);
-    addName(lookup, augment.name_ko, scored);
+    for (const field of NAME_FIELDS) addName(lookup, augment[field], scored);
   }
 
   return lookup;
@@ -212,17 +237,25 @@ export function matchAugmentName(
 
   const cjkTitleMatch = matchCjkTextWindow(cleaned, lookup);
   if (cjkTitleMatch) return cjkTitleMatch;
+  // A Han character is a word: two edits in a four-character title make another
+  // name, and the window match above already forgives one misread character.
+  if (isHanText(cleaned)) return null;
 
   let bestMatch: PoolAugment | null = null;
   let bestDist = Infinity;
+  let ambiguous = false;
   for (const [name, augment] of lookup) {
     const dist = levenshtein(cleaned, name);
     const threshold = Math.ceil(Math.min(cleaned.length, name.length) * 0.3);
-    if (dist <= threshold && dist < bestDist) {
+    if (dist > threshold) continue;
+    if (dist < bestDist) {
       bestDist = dist;
       bestMatch = augment;
+      ambiguous = false;
+    } else if (dist === bestDist && bestMatch?.slug !== augment.slug) {
+      ambiguous = true;
     }
   }
 
-  return bestMatch;
+  return ambiguous ? null : bestMatch;
 }

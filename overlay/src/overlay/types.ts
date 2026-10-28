@@ -19,8 +19,25 @@ export interface GameDetection {
   client_found: boolean;
   phase: GamePhase;
   queue_id: number | null;
+  /** The queue record's `type` and `gameMode`, for the diagnostics panel. */
+  queue_type: string | null;
+  queue_mode: string | null;
   is_mayhem: boolean;
   game_id: string | null;
+}
+
+/**
+ * Whether the card reader can read the language the client is set to:
+ * `missing-language` means engines run but none reads that language.
+ */
+export interface CardReading {
+  state: "ready" | "missing-language" | "unavailable";
+  /** The client's language as a site locale code; null until known and for a language the overlay has no card names for. */
+  game_language: string | null;
+  /** The client's own language tag (de_DE); null when its settings cannot be read. */
+  client_locale: string | null;
+  /** The OCR languages Windows has installed; empty on macOS. */
+  installed: string[];
 }
 
 /** `game-window` payload: the in-game window, from top-level window queries. */
@@ -45,6 +62,38 @@ export interface LivePlayerData {
 export interface DetectedAugment {
   text: string;
   region_index: number;
+}
+
+/** Where the time of one look went in the backend, in milliseconds. */
+export interface ScanStages {
+  /** Finding the game window. */
+  window_ms: number;
+  /** Getting the monitor list (kept for a few seconds, so mostly nothing). */
+  monitors_ms: number;
+  /** Copying the button's pixels and checking them. */
+  button_ms: number;
+  /** Copying the band of card names and cutting out the three names. */
+  names_ms: number;
+  /** Enlarging a name picture for the recognizer (the slowest of the cards read). */
+  upscale_ms: number;
+  /** Converting and recognizing a picture, without waiting for a recognizer (the slowest card). */
+  read_ms: number;
+  /** Cards whose picture was read before and not read again. */
+  cards_remembered: number;
+  /** The whole command in Rust, from finding the window to the answer. */
+  total_ms: number;
+}
+
+/** One look at the screen: the pick button, and the card names when they were read. */
+export interface PickScreenScan {
+  button: boolean;
+  cards: DetectedAugment[];
+  /** Time spent capturing the screen and reading the names. */
+  capture_ms: number;
+  ocr_ms: number;
+  /** Of `ocr_ms`, the longest a card waited for its recognizer to be built (0 once they are kept ready). */
+  engine_ms: number;
+  stages: ScanStages;
 }
 
 export const GAME_DETECTION_EVENT = "game-detection";

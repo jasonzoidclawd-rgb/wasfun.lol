@@ -1,5 +1,7 @@
 use wasfun_overlay_lib::calibration::{
-    content_box, physical_card_rects, physical_to_logical_rect, select_viewport, MonitorInfo, Rect,
+    bounding_rect, content_box, is_pick_button_fill, physical_card_rects, physical_rect_for_region,
+    physical_to_logical_rect, pick_button_visible, rect_in_capture, region_on_monitor,
+    select_viewport, MonitorInfo, Rect, PICK_BUTTON_REGION,
 };
 
 fn monitor(width: u32, height: u32, scale_factor: f64) -> MonitorInfo {
@@ -104,4 +106,117 @@ fn ultrawide_cards_match_the_16_9_layout_shifted_to_the_centre() {
         assert_eq!(wide.x - normal.x, 320);
         assert_eq!((wide.y, wide.width, wide.height), (normal.y, normal.width, normal.height));
     }
+}
+
+#[test]
+fn crops_at_the_same_place_when_capture_and_screen_share_units() {
+    let monitor = MonitorInfo { x: 1920, y: 0, width: 1920, height: 1080, scale_factor: 1.0 };
+    let card = Rect { x: 1920 + 420, y: 375, width: 330, height: 90 };
+
+    assert_eq!(
+        rect_in_capture(&card, &monitor, 1920, 1080),
+        Some(Rect { x: 420, y: 375, width: 330, height: 90 })
+    );
+}
+
+#[test]
+fn scales_point_rects_into_a_retina_capture() {
+    // macOS reports the screen in points; the capture comes back in pixels.
+    let monitor = MonitorInfo { x: 0, y: 0, width: 1512, height: 982, scale_factor: 2.0 };
+    let card = Rect { x: 331, y: 341, width: 260, height: 82 };
+
+    assert_eq!(
+        rect_in_capture(&card, &monitor, 3024, 1964),
+        Some(Rect { x: 662, y: 682, width: 520, height: 164 })
+    );
+}
+
+#[test]
+fn skips_rects_outside_the_capture() {
+    let monitor = MonitorInfo { x: 0, y: 0, width: 1920, height: 1080, scale_factor: 1.0 };
+
+    assert_eq!(rect_in_capture(&Rect { x: -10, y: 0, width: 100, height: 50 }, &monitor, 1920, 1080), None);
+    assert_eq!(rect_in_capture(&Rect { x: 1900, y: 0, width: 100, height: 50 }, &monitor, 1920, 1080), None);
+}
+
+#[test]
+fn the_three_card_names_share_one_band() {
+    let band = bounding_rect(&physical_card_rects(&window(1920, 1080))).unwrap();
+    assert_eq!(band, Rect { x: 420, y: 375, width: 1079, height: 90 });
+    assert_eq!(bounding_rect(&[]), None);
+}
+
+#[test]
+fn regions_are_captured_relative_to_their_monitor() {
+    // A second monitor to the right, reported in points as macOS does.
+    let monitor = MonitorInfo { x: 1512, y: 0, width: 1512, height: 982, scale_factor: 2.0 };
+
+    assert_eq!(
+        region_on_monitor(&Rect { x: 1512 + 331, y: 341, width: 260, height: 82 }, &monitor),
+        Some((331, 341, 260, 82))
+    );
+    assert_eq!(region_on_monitor(&Rect { x: 1500, y: 341, width: 260, height: 82 }, &monitor), None);
+    assert_eq!(region_on_monitor(&Rect { x: 2900, y: 341, width: 260, height: 82 }, &monitor), None);
+    assert_eq!(region_on_monitor(&Rect { x: 1600, y: 341, width: 0, height: 82 }, &monitor), None);
+}
+
+/// Bottom-middle crops of 1920x1080 zh-TW captures from 2026-10-21, taken at
+/// (768, 756) in the full frame.
+fn pick_button_in_corpus_frame(name: &str) -> bool {
+    let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("../corpus/pick-button")
+        .join(name);
+    let crop = image::open(&path)
+        .unwrap_or_else(|error| panic!("{}: {}", path.display(), error))
+        .to_rgb8();
+    let rect = physical_rect_for_region(&PICK_BUTTON_REGION, &window(1920, 1080));
+    pick_button_visible(&rect, |x, y| crop.get_pixel(x - 768, y - 756).0)
+}
+
+#[test]
+fn pick_button_is_found_on_every_kind_of_pick_screen() {
+    assert!(pick_button_in_corpus_frame("shown-silver.png"));
+    assert!(pick_button_in_corpus_frame("shown-gold.png"));
+    assert!(pick_button_in_corpus_frame("shown-pentakill.png"));
+}
+
+#[test]
+fn pick_button_covered_by_a_tooltip_is_not_seen() {
+    assert!(!pick_button_in_corpus_frame("covered-by-tooltip.png"));
+    assert!(!pick_button_in_corpus_frame("covered-by-card-tooltip.png"));
+}
+
+#[test]
+fn pick_button_fill_is_the_dark_teal_only() {
+    assert!(is_pick_button_fill([9, 81, 99]));
+    assert!(is_pick_button_fill([8, 62, 76]));
+    assert!(is_pick_button_fill([10, 114, 139]));
+    // Gold frame, cyan border, tooltip black, mana bar green, map ice.
+    assert!(!is_pick_button_fill([155, 127, 78]));
+    assert!(!is_pick_button_fill([114, 186, 214]));
+    assert!(!is_pick_button_fill([8, 12, 16]));
+    assert!(!is_pick_button_fill([0, 89, 11]));
+    assert!(!is_pick_button_fill([120, 160, 190]));
+}
+
+#[test]
+fn pick_button_needs_most_of_its_area() {
+    let rect = Rect {
+        x: 10,
+        y: 10,
+        width: 100,
+        height: 20,
+    };
+    assert!(pick_button_visible(&rect, |_, _| [9, 81, 99]));
+    // Half the button under something else is not enough.
+    assert!(!pick_button_visible(&rect, |x, _| if x < 60 {
+        [9, 81, 99]
+    } else {
+        [8, 12, 16]
+    }));
+    let empty = Rect {
+        width: 0,
+        ..rect
+    };
+    assert!(!pick_button_visible(&empty, |_, _| [9, 81, 99]));
 }

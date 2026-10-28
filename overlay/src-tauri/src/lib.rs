@@ -1,25 +1,28 @@
-#![allow(unexpected_cfgs)] // objc 0.2 macros emit cfg(cargo-clippy) on current rustc.
-
 use image::GenericImageView;
 use serde::{Deserialize, Serialize};
-use std::sync::Arc;
 
+#[cfg(feature = "aramhex-test")]
+mod aramhex;
 pub mod calibration;
+mod champ_select;
+mod champ_select_window;
 mod collector;
 pub mod detection;
 mod display_mode;
+#[cfg(target_os = "windows")]
+mod fast_capture;
 mod game_window;
+mod item_sets;
+mod item_sets_lcu;
 mod lcu;
 pub mod member;
 pub mod ocr;
+mod read_cache;
 mod sanitize;
 pub mod settings;
+mod setup_window;
 mod tray;
 mod upload_queue;
-
-#[cfg(target_os = "macos")]
-#[macro_use]
-extern crate objc;
 
 // ─── Types ──────────────────────────────────────────────────────────────────
 
@@ -188,6 +191,13 @@ fn check_ocr() -> bool {
     ocr::is_available()
 }
 
+/// Whether the card reader can read the language the client is set to, and
+/// which OCR languages Windows has; the setup guide and the panel use it.
+#[tauri::command]
+fn get_card_reading() -> ocr::CardReading {
+    ocr::card_reading()
+}
+
 struct MonitorSnapshot {
     monitor: xcap::Monitor,
     info: calibration::MonitorInfo,
@@ -207,7 +217,7 @@ fn monitor_info_from_xcap(monitor: &xcap::Monitor) -> Result<calibration::Monito
     })
 }
 
-fn monitor_snapshots() -> Result<Vec<MonitorSnapshot>, String> {
+fn list_monitors() -> Result<Vec<MonitorSnapshot>, String> {
     let monitors = xcap::Monitor::all().map_err(|e| format!("Failed to list monitors: {}", e))?;
     let mut snapshots = Vec::with_capacity(monitors.len());
 
@@ -223,82 +233,37 @@ fn monitor_snapshots() -> Result<Vec<MonitorSnapshot>, String> {
     Ok(snapshots)
 }
 
-/// Windows: the in-game window by class and title. The lobby client is not a
-/// match, and no process is opened.
-#[cfg(target_os = "windows")]
-fn find_league_window() -> Option<calibration::Rect> {
-    game_window::find().map(|game| game.rect)
-}
+/// The monitor list, shared between looks.
+struct SharedMonitors(std::sync::Arc<Vec<MonitorSnapshot>>);
 
-#[cfg(not(target_os = "windows"))]
-fn find_league_window() -> Option<calibration::Rect> {
-    let windows = xcap::Window::all().ok()?;
-    let mut candidates: Vec<(u64, calibration::Rect)> = Vec::new();
+// SAFETY: a monitor is a system handle (an HMONITOR, a display id): a number
+// that names the display, not something tied to the thread that listed it. The
+// capture crate only reads through it.
+unsafe impl Send for SharedMonitors {}
 
-    for window in windows {
-        if window.is_minimized().unwrap_or(false) {
-            continue;
+/// How long a monitor list is trusted. Listing takes several system calls per
+/// monitor, too many to repeat at every look (a few dozen a second); a monitor
+/// moved or resized mid-game is picked up within this.
+const MONITORS_KEPT: std::time::Duration = std::time::Duration::from_secs(3);
+
+static MONITORS: std::sync::Mutex<Option<(std::time::Instant, SharedMonitors)>> =
+    std::sync::Mutex::new(None);
+
+fn monitor_snapshots() -> Result<std::sync::Arc<Vec<MonitorSnapshot>>, String> {
+    let mut kept = MONITORS.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
+    if let Some((at, monitors)) = kept.as_ref() {
+        if at.elapsed() < MONITORS_KEPT {
+            return Ok(monitors.0.clone());
         }
-
-        let title = window.title().unwrap_or_default();
-        if !looks_like_league_window(&window_owner_name(&window), &title) {
-            continue;
-        }
-
-        let (Ok(x), Ok(y), Ok(width), Ok(height)) = (
-            window.x(),
-            window.y(),
-            window.width(),
-            window.height(),
-        ) else {
-            continue;
-        };
-        let rect = calibration::Rect {
-            x,
-            y,
-            width,
-            height,
-        };
-
-        if rect.width < 640 || rect.height < 480 {
-            continue;
-        }
-
-        let area = rect.width as u64 * rect.height as u64;
-        let focus_bonus = if window.is_focused().unwrap_or(false) {
-            area / 2
-        } else {
-            0
-        };
-        candidates.push((area + focus_bonus, rect));
     }
-
-    candidates
-        .into_iter()
-        .max_by_key(|(score, _)| *score)
-        .map(|(_, rect)| rect)
+    let monitors = std::sync::Arc::new(list_monitors()?);
+    *kept = Some((std::time::Instant::now(), SharedMonitors(monitors.clone())));
+    Ok(monitors)
 }
 
-/// The owning app's name, where it costs nothing: macOS reads it from the
-/// window list. xcap names a Windows window's app by opening its process, the
-/// game's included, so Windows matches on the title alone.
-#[cfg(target_os = "macos")]
-fn window_owner_name(window: &xcap::Window) -> String {
-    window.app_name().unwrap_or_default()
-}
-
-#[cfg(all(not(target_os = "macos"), not(target_os = "windows")))]
-fn window_owner_name(_window: &xcap::Window) -> String {
-    String::new()
-}
-
-#[cfg(not(target_os = "windows"))]
-fn looks_like_league_window(app_name: &str, title: &str) -> bool {
-    let haystack = format!("{} {}", app_name, title)
-        .to_lowercase()
-        .replace(' ', "");
-
-    haystack.contains("leagueoflegends") || haystack.contains("leagueclient")
+/// Forgets the monitor list, so the next look lists them again.
+fn forget_monitors() {
+    *MONITORS.lock().unwrap_or_else(|poisoned| poisoned.into_inner()) = None;
 }
 
 fn selected_monitor_index(
@@ -323,91 +288,368 @@ fn selected_monitor_index(
         .unwrap_or(0)
 }
 
-fn capture_card_name_crops() -> Result<Vec<(usize, image::DynamicImage)>, String> {
-    let monitors = monitor_snapshots()?;
-    let game_window = find_league_window();
-    let monitor_index = selected_monitor_index(&monitors, game_window.as_ref());
-    let monitor = &monitors[monitor_index];
-    let calibration = calibration::select_viewport(&monitor.info, game_window.as_ref());
-    let screenshot = monitor
+/// Captures `rect`, in screen units, from `monitor`: just that region when the
+/// capture API takes it, else the whole monitor. Returns the image and the
+/// screen area it shows.
+fn capture_area(
+    monitor: &MonitorSnapshot,
+    rect: &calibration::Rect,
+) -> Result<(image::RgbaImage, calibration::MonitorInfo), String> {
+    if let Some((x, y, width, height)) = calibration::region_on_monitor(rect, &monitor.info) {
+        // The screen area a region capture shows is the region itself.
+        let area = calibration::MonitorInfo {
+            x: rect.x,
+            y: rect.y,
+            width: rect.width,
+            height: rect.height,
+            scale_factor: monitor.info.scale_factor,
+        };
+        // On Windows the copy is made without asking the system about the
+        // monitor again (see `fast_capture`); the capture crate is the fallback.
+        #[cfg(target_os = "windows")]
+        if let Ok(image) =
+            fast_capture::region(monitor.info.x + x as i32, monitor.info.y + y as i32, width, height)
+        {
+            return Ok((image, area));
+        }
+        if let Ok(image) = monitor.monitor.capture_region(x, y, width, height) {
+            return Ok((image, area));
+        }
+    }
+    let image = monitor
         .monitor
         .capture_image()
         .map_err(|e| format!("Capture failed: {}", e))?;
+    Ok((image, monitor.info.clone()))
+}
 
-    let mut crops = Vec::with_capacity(calibration::CARD_NAME_REGIONS.len());
+/// What one look at the screen found, and where its time went.
+struct Looked {
+    button: bool,
+    crops: Vec<(usize, image::DynamicImage)>,
+    monitors_ms: f32,
+    button_ms: f32,
+    names_ms: f32,
+}
 
-    for (i, region) in calibration::CARD_NAME_REGIONS.iter().enumerate() {
-        let rect = calibration::physical_rect_for_region(region, &calibration.viewport);
-        let px = rect.x - monitor.info.x;
-        let py = rect.y - monitor.info.y;
+fn since_ms(started: std::time::Instant) -> f32 {
+    started.elapsed().as_secs_f32() * 1000.0
+}
 
-        if px < 0 || py < 0 {
+/// One look at the screen: whether the pick button is up, and the card-name
+/// crops when it is or when `read_cards` asks for them anyway. Only the button
+/// and the band of card names are captured, not the whole screen, so a look
+/// that finds no pick costs a few milliseconds.
+fn capture_pick_screen(
+    game_window: Option<&calibration::Rect>,
+    read_cards: bool,
+) -> Result<Looked, String> {
+    let looked = look_at_pick_screen(game_window, read_cards);
+    if looked.is_err() {
+        // A display that changed is the likeliest reason; list them again.
+        forget_monitors();
+    }
+    looked
+}
+
+fn look_at_pick_screen(
+    game_window: Option<&calibration::Rect>,
+    read_cards: bool,
+) -> Result<Looked, String> {
+    let started = std::time::Instant::now();
+    let monitors = monitor_snapshots()?;
+    let monitor = &monitors[selected_monitor_index(&monitors, game_window)];
+    let viewport = calibration::select_viewport(&monitor.info, game_window).viewport;
+    let monitors_ms = since_ms(started);
+
+    let started = std::time::Instant::now();
+    let button_rect = calibration::physical_rect_for_region(&calibration::PICK_BUTTON_REGION, &viewport);
+    let (image, area) = capture_area(monitor, &button_rect)?;
+    let button = calibration::rect_in_capture(&button_rect, &area, image.width(), image.height())
+        .is_some_and(|rect| {
+            calibration::pick_button_visible(&rect, |x, y| {
+                let [r, g, b, _] = image.get_pixel(x, y).0;
+                [r, g, b]
+            })
+        });
+    let button_ms = since_ms(started);
+    if !button && !read_cards {
+        return Ok(Looked {
+            button: false,
+            crops: Vec::new(),
+            monitors_ms,
+            button_ms,
+            names_ms: 0.0,
+        });
+    }
+
+    let started = std::time::Instant::now();
+    let name_rects = calibration::physical_card_rects(&viewport);
+    let Some(band) = calibration::bounding_rect(&name_rects) else {
+        return Ok(Looked {
+            button,
+            crops: Vec::new(),
+            monitors_ms,
+            button_ms,
+            names_ms: since_ms(started),
+        });
+    };
+    let (image, area) = capture_area(monitor, &band)?;
+    let mut crops = Vec::with_capacity(name_rects.len());
+    for (i, rect) in name_rects.iter().enumerate() {
+        let Some(crop) = calibration::rect_in_capture(rect, &area, image.width(), image.height())
+        else {
             continue;
-        }
-
-        let px = px as u32;
-        let py = py as u32;
-        let pw = rect.width;
-        let ph = rect.height;
-
-        if px + pw > screenshot.width() || py + ph > screenshot.height() {
-            continue;
-        }
-
+        };
         crops.push((
             i,
-            image::DynamicImage::ImageRgba8(screenshot.view(px, py, pw, ph).to_image()),
+            image::DynamicImage::ImageRgba8(
+                image
+                    .view(crop.x as u32, crop.y as u32, crop.width, crop.height)
+                    .to_image(),
+            ),
         ));
     }
 
-    Ok(crops)
+    Ok(Looked {
+        button,
+        crops,
+        monitors_ms,
+        button_ms,
+        names_ms: since_ms(started),
+    })
 }
 
+/// Where the time of one look went, in milliseconds, for the diagnostics. The
+/// card figures are the slowest card's: the three are read side by side.
+#[derive(Serialize, Clone, Debug, Default)]
+pub struct ScanStages {
+    /// Finding the game window.
+    pub window_ms: f32,
+    /// Getting the monitor list (kept for a few seconds, so mostly nothing).
+    pub monitors_ms: f32,
+    /// Copying the button's pixels and checking them.
+    pub button_ms: f32,
+    /// Copying the band of card names and cutting out the three names.
+    pub names_ms: f32,
+    /// Enlarging a crop for the recognizer.
+    pub upscale_ms: f32,
+    /// Converting the picture and recognizing it, without waiting for a recognizer.
+    pub read_ms: f32,
+    /// Cards whose picture was read before and not read again.
+    pub cards_remembered: u32,
+    /// The whole command in Rust, from finding the window to the answer.
+    pub total_ms: f32,
+}
+
+#[derive(Serialize, Clone, Debug)]
+pub struct PickScreenScan {
+    /// The blue button under the cards is on screen: a pick is open.
+    pub button: bool,
+    pub cards: Vec<DetectedAugment>,
+    /// Time spent capturing the screen and reading the names, for diagnostics.
+    pub capture_ms: u32,
+    pub ocr_ms: u32,
+    /// Of `ocr_ms`, the longest a card waited for its recognizer to be built
+    /// (Windows builds one when none is kept; 0 once they are).
+    pub engine_ms: u32,
+    pub stages: ScanStages,
+}
+
+/// Looks for the pick button and reads the card names while it is up. With
+/// `read_cards` the names are read even without the button, so a pick whose
+/// button sits under a tooltip is not taken for a finished one. A name whose
+/// picture was read before is not read again (see `read_cache`), so looking
+/// often while a pick is up costs little. `known_names` replaces the names
+/// the recognizer expects when given; `set_ocr_words` does the same once.
 #[tauri::command]
-async fn detect_augment_names(
+async fn scan_pick_screen(
     known_names: Option<Vec<String>>,
-) -> Result<Vec<DetectedAugment>, String> {
-    if !is_league_foreground() {
+    read_cards: Option<bool>,
+) -> Result<PickScreenScan, String> {
+    let whole = std::time::Instant::now();
+    let game = game_window::find();
+    #[cfg(any(target_os = "macos", target_os = "windows"))]
+    if !game.as_ref().is_some_and(|game| game.foreground) {
         return Err("League of Legends is not the foreground application".to_string());
     }
+    if let Some(names) = known_names {
+        ocr::set_known_names(names);
+    }
+    let window_ms = since_ms(whole);
 
-    let crops = capture_card_name_crops()?;
+    let started = std::time::Instant::now();
+    let looked =
+        capture_pick_screen(game.as_ref().map(|game| &game.rect), read_cards.unwrap_or(false))?;
+    let capture_ms = started.elapsed().as_millis() as u32;
+    let mut stages = ScanStages {
+        window_ms,
+        monitors_ms: looked.monitors_ms,
+        button_ms: looked.button_ms,
+        names_ms: looked.names_ms,
+        ..ScanStages::default()
+    };
+    let (button, crops) = (looked.button, looked.crops);
+    if crops.is_empty() {
+        stages.total_ms = since_ms(whole);
+        return Ok(PickScreenScan {
+            button,
+            cards: Vec::new(),
+            capture_ms,
+            ocr_ms: 0,
+            engine_ms: 0,
+            stages,
+        });
+    }
+    let started = std::time::Instant::now();
     let locale = ocr::detect_game_locale();
-
     // Vision biases language correction toward these names; the Windows
     // backend ignores them (fuzzy matching happens in the frontend).
-    let known_names: Arc<Vec<String>> = Arc::new(
-        known_names
-            .unwrap_or_default()
-            .into_iter()
-            .map(|name| name.trim().to_string())
-            .filter(|name| !name.is_empty())
-            .collect(),
-    );
+    let known_names = ocr::known_names_for(locale);
 
+    let mut cards = Vec::with_capacity(crops.len());
     let mut handles = Vec::with_capacity(crops.len());
     for (i, crop) in crops {
+        let (print, remembered) = ocr::remembered_read(&crop, locale);
+        if let Some(text) = remembered {
+            stages.cards_remembered += 1;
+            cards.extend(text.map(|text| DetectedAugment {
+                text,
+                region_index: i,
+            }));
+            continue;
+        }
         let known_names = known_names.clone();
         handles.push(tokio::task::spawn_blocking(move || {
-            ocr::read_card_text(&crop, locale, &known_names).map(|text| {
-                text.map(|text| DetectedAugment {
+            let read = ocr::read_card_text(&crop, locale, &known_names)?;
+            if let Some(print) = print {
+                ocr::remember_read(print, locale, read.text.clone());
+            }
+            Ok::<_, String>((
+                read.text.map(|text| DetectedAugment {
                     text,
                     region_index: i,
-                })
-            })
+                }),
+                read.engine_ms,
+                read.upscale_ms,
+                read.read_ms,
+            ))
         }));
     }
 
-    let mut results = Vec::with_capacity(handles.len());
+    let mut engine_ms = 0;
     for handle in handles {
         match handle.await {
-            Ok(Ok(Some(result))) => results.push(result),
-            Ok(Ok(None)) => {}
+            Ok(Ok((card, waited, upscale_ms, read_ms))) => {
+                cards.extend(card);
+                engine_ms = engine_ms.max(waited);
+                stages.upscale_ms = stages.upscale_ms.max(upscale_ms);
+                stages.read_ms = stages.read_ms.max(read_ms);
+            }
             Ok(Err(error)) => return Err(error),
             Err(error) => return Err(format!("OCR worker failed: {}", error)),
         }
     }
-    Ok(results)
+    cards.sort_by_key(|card| card.region_index);
+    stages.total_ms = since_ms(whole);
+    Ok(PickScreenScan {
+        button,
+        cards,
+        capture_ms,
+        ocr_ms: started.elapsed().as_millis() as u32,
+        engine_ms,
+        stages,
+    })
+}
+
+/// The augment names the card reader should expect, in every language; the
+/// overlay sends them when the champion's list changes.
+#[tauri::command]
+fn set_ocr_words(names: Vec<String>) {
+    ocr::set_known_names(names);
+}
+
+// ─── Champion rates ─────────────────────────────────────────────────────────
+
+/// What the overlay calls itself to wasfun.lol. Without one the HTTP client
+/// sends nothing, and the host's bot screen treats that as a script.
+pub const USER_AGENT: &str = concat!("wasfun-overlay/", env!("CARGO_PKG_VERSION"));
+
+/// GET `path` on wasfun.lol's overlay API and pass the body through for the
+/// frontend to check. `what` names the request in the error it returns.
+async fn get_overlay_json(
+    path: &str,
+    query: &[(&str, &str)],
+    what: &str,
+) -> Result<serde_json::Value, String> {
+    let base = member::resolve_api_base(std::env::var("MAYHEM_API_BASE").ok().as_deref())?;
+    let mut url = base
+        .join(path)
+        .map_err(|e| format!("Bad {} URL: {}", what, e))?;
+    if !query.is_empty() {
+        url.query_pairs_mut().extend_pairs(query);
+    }
+    let response = reqwest::Client::builder()
+        .user_agent(USER_AGENT)
+        .timeout(std::time::Duration::from_secs(8))
+        .build()
+        .map_err(|e| format!("HTTP client failed: {}", e))?
+        .get(url)
+        .send()
+        .await
+        .map_err(|e| format!("{} request failed: {}", what, e))?;
+    let status = response.status();
+    if !status.is_success() {
+        return Err(format!("{} request failed: HTTP {}", what, status.as_u16()));
+    }
+    response
+        .json()
+        .await
+        .map_err(|e| format!("{} response unreadable: {}", what, e))
+}
+
+/// The champion's augment win and pick rates from wasfun.lol, fetched once a
+/// game so the installer carries no statistics. The body is passed through for
+/// the frontend to check; any failure leaves the badges with their tier only.
+/// A local test build (`--features aramhex-test`, never released) swaps in
+/// aramhex's numbers from the app's data folder (aramhex.rs).
+#[tauri::command]
+async fn fetch_champion_rates(
+    app: tauri::AppHandle,
+    champion: String,
+) -> Result<serde_json::Value, String> {
+    if champion.is_empty()
+        || champion.len() > 40
+        || !champion
+            .chars()
+            .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-')
+    {
+        return Err(format!("Bad champion: {}", champion));
+    }
+    let body = get_overlay_json(
+        "/api/overlay/champion-rates",
+        &[("champion", &champion)],
+        "Rates",
+    )
+    .await?;
+    #[cfg(feature = "aramhex-test")]
+    let body = {
+        use tauri::Manager;
+        match app.path().app_data_dir() {
+            Ok(dir) => aramhex::overlay(body, &dir.join("aramhex-rates.json"), &champion),
+            Err(_) => body,
+        }
+    };
+    #[cfg(not(feature = "aramhex-test"))]
+    let _ = &app;
+    Ok(body)
+}
+
+/// Every champion's tier, win rate and pick rate, for the champion select
+/// panel (see `champ_select.rs`); passed through for the frontend to check.
+#[tauri::command]
+async fn fetch_champion_strength() -> Result<serde_json::Value, String> {
+    get_overlay_json("/api/overlay/champion-strength", &[], "Champion strength").await
 }
 
 // ─── API Probe (check if augment data available via Live Client) ────────────
@@ -469,36 +711,30 @@ fn get_display_mode() -> display_mode::DisplayMode {
     display_mode::read_display_mode(&lcu::league_install_directories())
 }
 
-/// Returns true if League of Legends is the frontmost application
+/// Returns true if the League game window is in front.
 #[tauri::command]
 fn is_league_foreground() -> bool {
-    #[cfg(target_os = "macos")]
-    unsafe {
-        use std::ffi::CStr;
-        let workspace: cocoa::base::id =
-            objc::msg_send![objc::class!(NSWorkspace), sharedWorkspace];
-        let frontmost: cocoa::base::id = objc::msg_send![workspace, frontmostApplication];
-        if frontmost.is_null() {
-            return false;
-        }
-        let bundle_id: cocoa::base::id = objc::msg_send![frontmost, bundleIdentifier];
-        if bundle_id.is_null() {
-            return false;
-        }
-        let ptr = cocoa::foundation::NSString::UTF8String(bundle_id);
-        if ptr.is_null() {
-            return false;
-        }
-        let s = CStr::from_ptr(ptr).to_str().unwrap_or("").to_lowercase();
-        s.replace(' ', "").contains("leagueoflegends")
-    }
-    #[cfg(target_os = "windows")]
+    #[cfg(any(target_os = "macos", target_os = "windows"))]
     {
         game_window::find().is_some_and(|game| game.foreground)
     }
-    #[cfg(all(not(target_os = "macos"), not(target_os = "windows")))]
+    #[cfg(not(any(target_os = "macos", target_os = "windows")))]
     {
         true
+    }
+}
+
+/// macOS: whether Screen Recording is allowed, without which nothing can be
+/// read. `None` where no such permission exists.
+#[tauri::command]
+fn get_capture_access() -> Option<bool> {
+    #[cfg(target_os = "macos")]
+    {
+        Some(game_window::has_capture_access())
+    }
+    #[cfg(not(target_os = "macos"))]
+    {
+        None
     }
 }
 
@@ -517,21 +753,33 @@ pub fn run() {
             get_game_hash,
             get_live_player_data,
             check_ocr,
-            detect_augment_names,
+            get_card_reading,
+            scan_pick_screen,
+            set_ocr_words,
+            fetch_champion_rates,
+            fetch_champion_strength,
+            item_sets_lcu::get_champ_select_view,
             probe_augment_api,
             is_league_foreground,
+            get_capture_access,
             get_display_mode,
             game_window::get_game_window_state,
             tray::set_tray_status,
+            setup_window::open_setup_guide,
+            setup_window::close_setup_guide,
+            setup_window::close_sharing,
+            setup_window::open_language_settings,
             collector::get_collector_status,
             collector::set_collector_consent,
             collector::set_collector_paused,
-            collector::record_contributor_round,
-            collector::confirm_contributor_round_selection,
-            collector::collector_tick,
+            collector::set_collector_catalog,
+            collector::record_offer_screen,
+            collector::dismiss_collector_ask,
             member::member_bootstrap,
             member::member_game_start,
             detection::get_game_detection,
+            item_sets_lcu::get_champ_select_champion,
+            item_sets_lcu::import_item_sets,
             settings::get_settings,
             settings::set_settings,
         ])
@@ -551,67 +799,18 @@ pub fn run() {
             // The tray is the only interface besides the overlay itself.
             tray::build(app.handle())?;
             detection::start_detection_loop(app.handle().clone());
+            // Have the card reader ready before the first pick of the first game.
+            std::thread::spawn(ocr::warm_up);
             game_window::start_follow_loop(app.handle().clone());
+            champ_select_window::start_follow_loop(app.handle().clone());
+            collector::start_collection_loop(app.handle().clone());
 
+            // macOS: no Dock icon or app menu, and ask once for the Screen
+            // Recording permission card reading needs.
             #[cfg(target_os = "macos")]
             {
-                use tauri::Manager;
-                let window = app.get_webview_window("overlay")
-                    .expect("overlay window not found");
-
-                let ns_win_ptr = window.ns_window().unwrap();
-
-                // Hide from Dock — make this a pure background overlay
-                unsafe {
-                    use cocoa::appkit::NSApplicationActivationPolicy;
-                    let app_ptr: cocoa::base::id = objc::msg_send![objc::class!(NSApplication), sharedApplication];
-                    let _: () = objc::msg_send![app_ptr, setActivationPolicy: NSApplicationActivationPolicy::NSApplicationActivationPolicyAccessory];
-                }
-
-                // Initial setup — overlay covering full screen
-                unsafe {
-                    use cocoa::appkit::{NSWindow, NSWindowCollectionBehavior};
-                    let ns_win = ns_win_ptr as cocoa::base::id;
-
-                    // Cover the full screen without native fullscreen
-                    let main_screen: cocoa::base::id = msg_send![objc::class!(NSScreen), mainScreen];
-                    let frame: cocoa::foundation::NSRect = msg_send![main_screen, frame];
-                    ns_win.setFrame_display_(frame, cocoa::base::YES);
-
-                    // 2147483639 = INT32_MAX - 8; 10 above League fullscreen level (2147483629)
-                    // Required for true macOS fullscreen — borderless windowed only needs 1500
-                    ns_win.setLevel_(2147483639);
-                    ns_win.setCollectionBehavior_(
-                        NSWindowCollectionBehavior::NSWindowCollectionBehaviorCanJoinAllSpaces
-                            | NSWindowCollectionBehavior::NSWindowCollectionBehaviorStationary
-                            | NSWindowCollectionBehavior::NSWindowCollectionBehaviorFullScreenAuxiliary
-                            | NSWindowCollectionBehavior::NSWindowCollectionBehaviorIgnoresCycle,
-                    );
-                    ns_win.setIgnoresMouseEvents_(cocoa::base::YES);
-                    ns_win.setHidesOnDeactivate_(cocoa::base::NO);
-                }
-
-                // Re-assert level every 5s — game windows can temporarily jump above us
-                // during mode switches. Fetches ns_window fresh on main thread each time
-                // to avoid retaining a stale raw pointer across the thread boundary.
-                let win = app.get_webview_window("overlay").unwrap();
-                std::thread::spawn(move || {
-                    loop {
-                        std::thread::sleep(std::time::Duration::from_secs(5));
-                        let win_ref = win.clone();
-                        let _ = win.run_on_main_thread(move || {
-                            if let Ok(ptr) = win_ref.ns_window() {
-                                unsafe {
-                                    use cocoa::appkit::NSWindow;
-                                    let ns_win = ptr as cocoa::base::id;
-                                    ns_win.setLevel_(2147483639);
-                                    let _: () = objc::msg_send![ns_win, orderFrontRegardless];
-                                }
-                            }
-                        });
-                    }
-                });
-
+                app.set_activation_policy(tauri::ActivationPolicy::Accessory);
+                game_window::request_capture_access();
             }
 
             Ok(())

@@ -1,0 +1,186 @@
+//! macOS window queries for the League game window, and placing the overlay
+//! over it.
+//!
+//! The game is found in the system window list (owner, title, layer and
+//! bounds); nothing opens or reads the game process. The overlay is a normal
+//! window of our own, raised above League (Fullscreen included) without ever
+//! taking focus or the mouse.
+
+use super::window_list::{pick_client_window, pick_game_window, ListedWindow};
+use super::GameWindow;
+use crate::calibration::Rect;
+use objc2::rc::Retained;
+use objc2::runtime::AnyObject;
+use objc2::MainThreadMarker;
+use objc2_app_kit::{NSScreen, NSWindow, NSWindowCollectionBehavior};
+use objc2_core_foundation::CFString;
+use objc2_core_graphics::{
+    kCGNullWindowID, kCGWindowAlpha, kCGWindowBounds, kCGWindowLayer, kCGWindowName,
+    kCGWindowOwnerPID, CGPreflightScreenCaptureAccess, CGRequestScreenCaptureAccess,
+    CGWindowListCopyWindowInfo, CGWindowListOption,
+};
+use objc2_foundation::{NSArray, NSDictionary, NSNumber, NSPoint, NSRect, NSSize, NSString};
+
+/// INT32_MAX - 8: above the shielding level League uses in Fullscreen
+/// (2147483629), so the grades show there too. Windowed and Borderless would
+/// only need the floating level.
+const OVERLAY_LEVEL: isize = 2_147_483_639;
+
+type WindowInfo = NSDictionary<NSString, AnyObject>;
+
+/// CFString keys are toll-free bridged to NSString.
+fn key(name: &CFString) -> &NSString {
+    // SAFETY: CFString and NSString are the same object (toll-free bridged).
+    unsafe { &*(name as *const CFString).cast::<NSString>() }
+}
+
+fn number(info: &WindowInfo, name: &NSString) -> Option<Retained<NSNumber>> {
+    info.objectForKey(name)?.downcast::<NSNumber>().ok()
+}
+
+fn bounds(info: &WindowInfo) -> Option<Rect> {
+    // SAFETY: the key is a constant CFString exported by CoreGraphics.
+    let bounds = info.objectForKey(key(unsafe { kCGWindowBounds }))?;
+    let bounds = bounds.downcast::<NSDictionary>().ok()?;
+    // SAFETY: the window list stores bounds as numbers keyed by "X", "Y",
+    // "Width" and "Height".
+    let bounds: Retained<WindowInfo> = unsafe { Retained::cast_unchecked(bounds) };
+    let side = |name: &str| number(&bounds, &NSString::from_str(name)).map(|n| n.doubleValue());
+    let (x, y, width, height) = (side("X")?, side("Y")?, side("Width")?, side("Height")?);
+    Some(Rect {
+        x: x.round() as i32,
+        y: y.round() as i32,
+        width: width.max(0.0).round() as u32,
+        height: height.max(0.0).round() as u32,
+    })
+}
+
+/// Every on-screen window, front to back.
+fn on_screen_windows() -> Vec<ListedWindow> {
+    let Some(list) = CGWindowListCopyWindowInfo(
+        CGWindowListOption::OptionOnScreenOnly | CGWindowListOption::ExcludeDesktopElements,
+        kCGNullWindowID,
+    ) else {
+        return Vec::new();
+    };
+    // SAFETY: CFArray is toll-free bridged to NSArray, and the window list is
+    // an array of dictionaries keyed by strings.
+    let list: &NSArray<WindowInfo> = unsafe { &*(&*list as *const _ as *const NSArray<WindowInfo>) };
+
+    // SAFETY: the keys are constant CFStrings exported by CoreGraphics.
+    let (pid_key, name_key, layer_key, alpha_key) = unsafe {
+        (
+            key(kCGWindowOwnerPID),
+            key(kCGWindowName),
+            key(kCGWindowLayer),
+            key(kCGWindowAlpha),
+        )
+    };
+
+    list.iter()
+        .filter_map(|info| {
+            Some(ListedWindow {
+                owner_pid: number(&info, pid_key)?.intValue(),
+                title: info
+                    .objectForKey(name_key)
+                    .and_then(|name| name.downcast::<NSString>().ok())
+                    .map(|name| name.to_string())
+                    .unwrap_or_default(),
+                layer: number(&info, layer_key).map_or(0, |n| n.intValue()),
+                alpha: number(&info, alpha_key).map_or(1.0, |n| n.doubleValue()),
+                rect: bounds(&info)?,
+            })
+        })
+        .collect()
+}
+
+/// The in-game window right now, in screen points (top-left origin).
+pub fn find_game_window() -> Option<GameWindow> {
+    pick_game_window(&on_screen_windows(), std::process::id() as i32)
+}
+
+/// The League client's window (champion select), in screen points (top-left origin).
+pub fn find_client_window() -> Option<GameWindow> {
+    pick_client_window(&on_screen_windows(), std::process::id() as i32)
+}
+
+/// Whether screen capture is allowed. Without it the window titles and the
+/// card pixels are unreadable, so nothing can be graded.
+pub fn has_capture_access() -> bool {
+    CGPreflightScreenCaptureAccess()
+}
+
+/// Asks once for Screen Recording; macOS shows its own prompt and lists the
+/// app under System Settings. Takes effect after the app restarts.
+pub fn request_capture_access() {
+    if !CGPreflightScreenCaptureAccess() {
+        CGRequestScreenCaptureAccess();
+    }
+}
+
+/// AppKit frame for a top-left-origin rect: AppKit counts y up from the bottom
+/// of the primary screen.
+fn appkit_frame(rect: &Rect, primary_height: f64) -> NSRect {
+    NSRect::new(
+        NSPoint::new(
+            rect.x as f64,
+            primary_height - rect.y as f64 - rect.height as f64,
+        ),
+        NSSize::new(rect.width as f64, rect.height as f64),
+    )
+}
+
+/// Puts the overlay over `rect` and above League, without activating it.
+/// Safe to call every second.
+pub fn place_overlay(window: &tauri::WebviewWindow, rect: &Rect) -> Result<(), String> {
+    let rect = rect.clone();
+    let handle = window.clone();
+    window
+        .run_on_main_thread(move || {
+            let Some(mtm) = MainThreadMarker::new() else {
+                return;
+            };
+            let Ok(pointer) = handle.ns_window() else {
+                return;
+            };
+            // SAFETY: `ns_window` is this app's own NSWindow, used on the main thread.
+            let ns_window: &NSWindow = unsafe { &*pointer.cast::<NSWindow>() };
+
+            let screens = NSScreen::screens(mtm);
+            let Some(primary) = screens.firstObject() else {
+                return;
+            };
+            let frame = appkit_frame(&rect, primary.frame().size.height);
+            if ns_window.frame() != frame {
+                ns_window.setFrame_display(frame, false);
+            }
+
+            ns_window.setLevel(OVERLAY_LEVEL);
+            ns_window.setCollectionBehavior(
+                NSWindowCollectionBehavior::CanJoinAllSpaces
+                    | NSWindowCollectionBehavior::Stationary
+                    | NSWindowCollectionBehavior::FullScreenAuxiliary
+                    | NSWindowCollectionBehavior::IgnoresCycle,
+            );
+            ns_window.setIgnoresMouseEvents(true);
+            ns_window.setHidesOnDeactivate(false);
+            // Shows the window without making it key or activating the app.
+            ns_window.orderFrontRegardless();
+        })
+        .map_err(|error| format!("Overlay placement failed: {error}"))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn flips_y_to_the_appkit_origin() {
+        let rect = Rect { x: 100, y: 50, width: 1280, height: 720 };
+        let frame = appkit_frame(&rect, 1080.0);
+        assert_eq!(frame.origin.x, 100.0);
+        assert_eq!(frame.origin.y, 1080.0 - 50.0 - 720.0);
+        assert_eq!(frame.size.width, 1280.0);
+        assert_eq!(frame.size.height, 720.0);
+    }
+}

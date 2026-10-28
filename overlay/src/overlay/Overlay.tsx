@@ -1,30 +1,42 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { invoke } from "@tauri-apps/api/core";
-import type { DecisionResult } from "../contracts/decision";
-import { DEFAULT_MODEL_CONFIG } from "../decision/model-config";
-import { GRADE_TOKENS, runLocalInference } from "../model/inference";
-import { localizedGrade } from "../model/presentation";
-import { knownAugmentNames, makeChampionResolver } from "./engine";
+import { allNames } from "../model/names";
+import { cardTier, tierLetter } from "../model/presentation";
+import { poolIsCurrent, rerollBeatsBest } from "../model/reroll";
+import { compareSwap } from "../model/swap";
+import { problemKey, problemsOf, setupChecks } from "../setup/checks";
+import { Badge, type BadgeSwap } from "./Badge";
+import { collectorCatalog, collectorOffer, offerConfidence } from "./contribution";
 import {
+  knownAugmentNames,
+  makeChampionIdResolver,
+  makeChampionResolver,
+  withGradedAugments,
+  withLiveAugments,
+} from "./engine";
+import {
+  useClock,
   useCommandOnce,
-  useLatest,
   useOverlayData,
+  usePaintTime,
   usePolledCommand,
   useTauriEvent,
   useToggleOnEvent,
   useViewport,
 } from "./hooks";
 import { LockOnFrame } from "./LockOnFrame";
-import { pendingThreshold, roundForThreshold } from "./offer";
+import { RatesNote } from "./RatesNote";
 import { badgePositions } from "./placement";
 import { useSelfUpdate } from "./selfUpdate";
-import { diagnosticLines, statusLine } from "./status";
+import { freshSwap, useCardSwaps } from "./swaps";
+import { diagnosticLines, platformOf, statusLine } from "./status";
 import {
   GAME_DETECTION_EVENT,
   GAME_WINDOW_EVENT,
   TOGGLE_DIAGNOSTICS_EVENT,
   isMayhemInProgress,
   isPlaying,
+  type CardReading,
   type DisplayMode,
   type GameDetection,
   type GameWindowState,
@@ -32,17 +44,24 @@ import {
 } from "./types";
 import { useAugmentScan } from "./useAugmentScan";
 import { useChampionEngine } from "./useChampionEngine";
+import { useChampionRates } from "./useChampionRates";
+import { useItemSetImport } from "./useItemSetImport";
+import { usePickNumber } from "./usePickNumber";
 import "./overlay.css";
 
 /**
  * The whole in-game overlay: a transparent, click-through layer that sits on
- * the game window, reads the three augment cards when a pick is due and puts a
- * grade under each. Everything else (status, updates, exit) is in the tray.
+ * the game window, reads the three cards while the game's pick button is up and
+ * puts ARAMKit's tier for the champion above each, with its win rate at the
+ * pick on screen. In champion select it also adds the champion's builds to the
+ * game's shop (useItemSetImport). When the player shares games, it hands each
+ * augment screen to the collector. Everything else (status, updates, exit) is
+ * in the tray.
  */
 export default function Overlay() {
   const { data, error: dataError } = useOverlayData();
   const detection = useTauriEvent<GameDetection>(GAME_DETECTION_EVENT, "get_game_detection");
-  // Windows pushes this from the window-following loop; elsewhere it stays null.
+  // Windows and macOS push this from the window-following loop; elsewhere it stays null.
   const windowState = useTauriEvent<GameWindowState>(GAME_WINDOW_EVENT, "get_game_window_state");
   const showDiagnostics = useToggleOnEvent(TOGGLE_DIAGNOSTICS_EVENT);
   const viewport = useViewport();
@@ -59,6 +78,11 @@ export default function Overlay() {
     detection?.client_found === true,
   );
   const ocrChecked = useCommandOnce<boolean>("check_ocr");
+  // The player can change the client's language, or install a pack, any time.
+  const cardReading = usePolledCommand<CardReading>("get_card_reading", 10_000);
+  const platform = useMemo(() => platformOf(navigator.userAgent), []);
+  // macOS only: Screen Recording, without which no card can be read.
+  const captureAllowed = usePolledCommand<boolean>("get_capture_access", 5000, platform === "macos");
 
   const mayhemLive = isMayhemInProgress(detection);
   const live = usePolledCommand<LivePlayerData>("get_live_player_data", 2000, mayhemLive);
@@ -66,109 +90,193 @@ export default function Overlay() {
   const resolveChampion = useMemo(() => (data ? makeChampionResolver(data) : null), [data]);
   const championSlug = live && resolveChampion ? resolveChampion(live.champion) : null;
   const engine = useChampionEngine(data, championSlug);
-  const knownNames = useMemo(() => (data ? knownAugmentNames(data) : []), [data]);
 
-  // The highest augment level whose offer is done, for the game it was done in.
-  const gameId = detection?.game_id ?? null;
-  const [done, setDone] = useState<{ gameId: string | null; level: number }>({
-    gameId: null,
-    level: 0,
-  });
-  const handled = done.gameId === gameId ? done.level : 0;
-
-  const pending = live ? pendingThreshold(live.level, handled) : null;
-  const pendingRef = useLatest(pending);
-  const gameIdRef = useLatest(gameId);
-  const markOfferDone = useCallback(
-    () =>
-      setDone((current) => {
-        const game = gameIdRef.current;
-        const before = current.gameId === game ? current.level : 0;
-        return { gameId: game, level: Math.max(before, pendingRef.current ?? 0) };
-      }),
-    [gameIdRef, pendingRef],
+  // In champion select the game is not running yet, so the champion comes from
+  // the client. Its rates are fetched then, which also gives the builds to put
+  // into the game's shop; the same answer serves the game once it starts.
+  const inChampSelect = detection?.is_mayhem === true && detection.phase === "champSelect";
+  const pickedChampionId = usePolledCommand<number>("get_champ_select_champion", 2000, inChampSelect);
+  const resolveChampionId = useMemo(() => (data ? makeChampionIdResolver(data) : null), [data]);
+  const pickedSlug =
+    pickedChampionId !== null && resolveChampionId ? resolveChampionId(pickedChampionId) : null;
+  const ratesState = useChampionRates(championSlug ?? pickedSlug);
+  // What wasfun.lol sent for this champion: rates, tiers and the live augment
+  // names, which also cover augments newer than this build, plus the augments
+  // ARAMKit grades that the catalog wrongly lists as removed.
+  const fetched = useMemo(() => {
+    if (ratesState.status !== "ready") return null;
+    return data ? withGradedAugments(ratesState.rates, data.augments) : ratesState.rates;
+  }, [ratesState, data]);
+  const itemSets = useItemSetImport(
+    inChampSelect,
+    pickedSlug ? pickedChampionId : null,
+    fetched?.builds ?? null,
   );
+  const nameLookup = useMemo(() => {
+    if (!engine) return null;
+    return fetched ? withLiveAugments(engine.nameLookup, fetched.live) : engine.nameLookup;
+  }, [engine, fetched]);
+  const gameLanguage = cardReading?.game_language ?? null;
+  const knownNames = useMemo(() => {
+    if (!data) return [];
+    // The site's names this build lacks (new augments, renames, languages the
+    // build was made without); the ones it has are already in the list.
+    const bundled = new Set(data.augments.flatMap(allNames));
+    const liveNames = (fetched?.live ?? [])
+      .flatMap((augment) => augment.names)
+      .filter((name) => !bundled.has(name));
+    return [...new Set([...knownAugmentNames(data, gameLanguage), ...liveNames])];
+  }, [data, fetched, gameLanguage]);
 
   const scanning =
-    ocrChecked !== false && mayhemLive && inFront && pending !== null && engine !== null;
+    ocrChecked !== false && captureAllowed !== false && mayhemLive && inFront && engine !== null;
   const scan = useAugmentScan({
     enabled: scanning,
-    nameLookup: engine?.nameLookup ?? null,
+    nameLookup,
     knownNames,
     captureFrames: showDiagnostics,
-    onOfferDone: markOfferDone,
   });
+  const paintMs = usePaintTime(scan.latency?.decidedAt ?? 0);
+  const swaps = useCardSwaps(scan.cards, scan.cardsAt);
+  // A reroll is news for a few seconds; the clock only runs while one is on screen.
+  const swapped = [...swaps.values()].some((badge) => badge.from !== null);
+  const now = useClock(swapped);
+  const pick = usePickNumber(
+    mayhemLive ? championSlug : null,
+    scan.pickOpen,
+    scan.cards.length > 0,
+    live,
+  );
   const ocrReady = ocrChecked === null ? null : ocrChecked && !scan.ocrBlocked;
 
-  const decision = useMemo((): DecisionResult | null => {
-    if (!engine || scan.cards.length !== 3 || pending === null) return null;
-    return runLocalInference(
-      {
-        championSlug: engine.decisionData.champion.slug,
-        round: roundForThreshold(pending),
-        screenRarity: scan.cards[0].augment.rarity,
-        mode: "competitive",
-        ownedAugmentSlugs: [],
-        currentItemIds: [],
-        plannedItemIds: [],
-        offeredAugmentSlugs: scan.cards.map((card) => card.augment.slug),
-        rerollsRemaining: 1,
-        goldenRerollAvailable: false,
-      },
-      engine.decisionData,
-      DEFAULT_MODEL_CONFIG,
-    );
-  }, [engine, scan.cards, pending]);
+  // Game sharing (collector.rs): the lists that turn the client's numbers into
+  // slugs, then every augment screen read, rerolls included. The collector
+  // drops the screens unless the player shares games.
+  useEffect(() => {
+    if (data) invoke("set_collector_catalog", { ...collectorCatalog(data) }).catch(() => {});
+  }, [data]);
+  const offer = pick ? collectorOffer(scan.cards, scan.unknownRegion) : null;
+  const offerScreen =
+    offer && pick
+      ? JSON.stringify({ screen: pick.screen, augmentSlugs: offer, ocrConfidence: offerConfidence(offer) })
+      : null;
+  useEffect(() => {
+    if (offerScreen) invoke("record_offer_screen", JSON.parse(offerScreen)).catch(() => {});
+  }, [offerScreen]);
 
   const update = useSelfUpdate(isPlaying(detection) || windowState?.found === true);
 
   const status = {
+    platform,
+    captureAllowed,
     detection,
     windowState,
     inFront,
     displayMode,
     ocrReady,
+    cardReading,
     dataError,
     update,
+    itemSets,
   };
+  // Open the setup guide once per set of problems, never during a game.
+  const problems = problemKey(
+    problemsOf(setupChecks({ platform, displayMode, cardReading, captureAllowed })),
+  );
+  const guided = useRef(new Set<string>());
+  const inGame = windowState?.found === true || isPlaying(detection);
+  useEffect(() => {
+    if (!problems || inGame || guided.current.has(problems)) return;
+    guided.current.add(problems);
+    invoke("open_setup_guide").catch(() => {});
+  }, [problems, inGame]);
   const trayText = statusLine(status);
   useEffect(() => {
     invoke("set_tray_status", { text: trayText }).catch(() => {});
   }, [trayText]);
 
   const positions = useMemo(() => badgePositions(viewport), [viewport]);
+  const rates = fetched?.augments ?? null;
+  // Grades exist for this champion at all (not off, not loading), so a card
+  // without one is a card without data yet, and says so.
+  const graded = Boolean(
+    fetched?.tiers ?? (championSlug && data?.tiers?.champions[championSlug]),
+  );
+  const unknownPosition = scan.unknownRegion === null ? null : positions[scan.unknownRegion];
+  // One reroll number per screen, on the best card, and only while ARAMKit's
+  // data is for the patch being played.
+  const rarityOf = useMemo(
+    () => new Map((fetched?.live ?? []).map((augment) => [augment.slug, augment.rarity])),
+    [fetched],
+  );
+  const reroll = poolIsCurrent(fetched)
+    ? rerollBeatsBest(
+        scan.cards.map((card) => card.augment.slug),
+        scan.cards.map((card) => fetched.tiers?.[card.augment.slug] ?? null),
+        fetched.pool,
+        rarityOf,
+      )
+    : null;
+
+  // The site's current tiers once fetched; the ones bundled at build time until then.
+  const tierOf = (slug: string) =>
+    fetched?.tiers
+      ? tierLetter(fetched.tiers[slug])
+      : cardTier(data?.tiers ?? null, championSlug, slug);
 
   return (
     <div className="overlay-root">
       <LockOnFrame state={windowState} />
 
-      {inFront && decision &&
-        scan.cards.map((card) => {
+      {inFront &&
+        scan.cards.map((card, index) => {
           const position = positions[card.regionIndex];
-          const candidate = decision.candidates.find(
-            (entry) => entry.augmentSlug === card.augment.slug,
-          );
-          if (!position || !candidate) return null;
-          const grade = GRADE_TOKENS[candidate.grade];
+          const tier = tierOf(card.augment.slug);
+          if (!position || (!tier && !graded)) return null;
+          const rate = rates?.[card.augment.slug] ?? null;
+          // A card a reroll just brought: how it compares with the one it replaced.
+          const rerolled = freshSwap(swaps.get(card.regionIndex), now);
+          const swap: BadgeSwap | null =
+            rerolled && tier
+              ? {
+                  fromTier: tierOf(rerolled.from),
+                  change: compareSwap({
+                    before: rates?.[rerolled.from] ?? null,
+                    after: rate,
+                    pick: pick?.stats ?? null,
+                    beforeTier: tierOf(rerolled.from),
+                    afterTier: tier,
+                  }),
+                }
+              : null;
           return (
-            <div
-              className="badge"
+            <Badge
               key={card.augment.slug}
-              style={{ left: position.left, top: position.top, borderColor: grade.color }}
-            >
-              {card.augment.lifecycle === "added" && <span className="badge-new">NEW</span>}
-              <span className="badge-grade" style={{ color: grade.color }}>
-                {localizedGrade(candidate.grade, navigator.language)}
-              </span>
-              <span className="badge-prob">
-                P:{Math.round(candidate.probability.withNormalRerolls * 100)}%
-              </span>
-              {candidate.warnings.includes("hard-incompatible") && (
-                <strong className="badge-warning">Hard warning</strong>
-              )}
-            </div>
+              tier={tier}
+              rate={rate}
+              reroll={reroll?.best === index ? reroll : null}
+              pick={pick?.stats ?? null}
+              swap={swap}
+              position={position}
+            />
           );
         })}
+
+      {inFront && ratesState.status === "failed" && scan.cards.length > 0 && positions[1] && (
+        <RatesNote error={ratesState.error} position={positions[1]} />
+      )}
+
+      {inFront && graded && unknownPosition && (
+        // A card whose name matched no augment: new since the last data refresh.
+        <Badge
+          key="unknown"
+          tier={null}
+          rate={null}
+          reroll={null}
+          pick={null}
+          position={unknownPosition}
+        />
+      )}
 
       {showDiagnostics && (
         <pre className="diagnostics">
@@ -177,7 +285,13 @@ export default function Overlay() {
             viewport,
             live,
             championSlug,
-            pendingLevel: pending,
+            pickOpen: scan.pickOpen,
+            pick,
+            grades: data?.tiers ?? null,
+            latency: scan.latency,
+            paintMs,
+            rates: ratesState,
+            itemSets,
             lastFrame: scan.lastFrame,
             scanning,
           }).join("\n")}

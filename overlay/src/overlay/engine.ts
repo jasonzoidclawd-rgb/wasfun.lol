@@ -2,11 +2,14 @@ import { buildChampionPool } from "../scoring";
 import type { AbilityProfile, ComboTier } from "../scoring";
 import {
   buildOverlayAugmentLookup,
+  normalizeAugmentNameForLookup,
   type OverlayAugmentLookup,
 } from "../scoring/offer-lookup";
+import { allNames, namesFor } from "../model/names";
+import type { ChampionRates, LiveAugment } from "../model/reroll";
 import { normalizeChampionName, resolveKnownChampionSlug } from "../championResolve";
 import type { DecisionEngineData } from "../decision/evaluate";
-import type { OverlayData } from "./data";
+import type { OverlayAugment, OverlayData } from "./data";
 
 /** Everything needed to read and grade one champion's augment offers. */
 export interface ChampionEngine {
@@ -21,30 +24,93 @@ export function makeChampionResolver(data: OverlayData): (name: string) => strin
   for (const champion of data.champions) {
     slugByName.set(champion.name.toLowerCase(), champion.slug);
     slugByName.set(normalizeChampionName(champion.name), champion.slug);
-    for (const localized of [
-      champion.name_zh_TW,
-      champion.name_zh_CN,
-      champion.name_ja,
-      champion.name_ko,
-    ]) {
-      if (localized) slugByName.set(localized, champion.slug);
-    }
+    for (const localized of allNames(champion)) slugByName.set(localized, champion.slug);
   }
   const knownSlugs = new Set(data.champions.map((champion) => champion.slug));
   return (name) => resolveKnownChampionSlug(name, slugByName, knownSlugs);
 }
 
-/** Every augment name the OCR may see, to bias text recognition. */
-export function knownAugmentNames(data: OverlayData): string[] {
-  return data.augments.flatMap((augment) =>
-    [
-      augment.name,
-      augment.name_zh_TW,
-      augment.name_zh_CN,
-      augment.name_ja,
-      augment.name_ko,
-    ].filter((name): name is string => Boolean(name)),
-  );
+/** The League client's champion id (champion select) to a catalog slug. */
+export function makeChampionIdResolver(data: OverlayData): (id: number) => string | null {
+  const slugById = new Map<string, string>();
+  for (const champion of data.champions) {
+    if (champion.id) slugById.set(champion.id, champion.slug);
+  }
+  return (id) => slugById.get(String(id)) ?? null;
+}
+
+/**
+ * `lookup` plus what wasfun.lol lists as live that this build lacks: augments
+ * new since it was built, and the names an augment has in languages the build
+ * was made without. Names this build already has keep their augment. The
+ * entries added for a new augment carry no model score: the badges grade by
+ * ARAMKit tier alone.
+ */
+export function withLiveAugments(
+  lookup: OverlayAugmentLookup,
+  live: ReadonlyArray<LiveAugment>,
+): OverlayAugmentLookup {
+  const bySlug = new Map([...lookup.values()].map((augment) => [augment.slug, augment]));
+  let extended: OverlayAugmentLookup | null = null;
+  for (const augment of live) {
+    const entry = bySlug.get(augment.slug) ?? {
+      slug: augment.slug,
+      name: augment.names[0],
+      rarity: augment.rarity,
+      win_rate: 50,
+      score: 0,
+      tier: "C" as const,
+      probability: 0,
+      probabilityWithReroll: 0,
+    };
+    for (const name of augment.names) {
+      const key = normalizeAugmentNameForLookup(name);
+      if (!key || lookup.has(key) || extended?.has(key)) continue;
+      extended ??= new Map(lookup);
+      extended.set(key, entry);
+    }
+  }
+  return extended ?? lookup;
+}
+
+/**
+ * `rates` plus the augments ARAMKit grades for this champion that the site
+ * does not list as live. A grade is games played this patch, so such an
+ * augment is being offered: the catalog's "removed" on it is a stale tombstone
+ * (追求力量 has 1.6 million 26.21 games, and was a grey card with no grade).
+ * They join `live` with the names this build has, so their cards are read, and
+ * the reroll pool with their tier. Only while ARAMKit's data is for the patch
+ * being played: while it lags, augments Riot just removed still have rows.
+ */
+export function withGradedAugments(
+  rates: ChampionRates,
+  bundled: ReadonlyArray<OverlayAugment>,
+): ChampionRates {
+  if (!rates.patch || rates.patch !== rates.gamePatch) return rates;
+  const live = new Set(rates.live.map((augment) => augment.slug));
+  const bySlug = new Map(bundled.map((augment) => [augment.slug, augment]));
+  const added: LiveAugment[] = [];
+  for (const [slug, rate] of Object.entries(rates.augments)) {
+    const known = bySlug.get(slug);
+    if (live.has(slug) || !known) continue;
+    const names = allNames(known);
+    if (names.length) added.push({ slug, rarity: rate.rarity, names });
+  }
+  if (!added.length) return rates;
+  const pool = rates.pool ? { ...rates.pool } : null;
+  for (const { slug } of added) {
+    const tier = rates.tiers?.[slug];
+    if (pool && tier !== undefined && !(slug in pool)) pool[slug] = tier;
+  }
+  return { ...rates, live: [...rates.live, ...added], pool };
+}
+
+/**
+ * The augment names the OCR may see, to bias text recognition: the client's
+ * language and English, or every language while it is not known.
+ */
+export function knownAugmentNames(data: OverlayData, language: string | null = null): string[] {
+  return data.augments.flatMap((augment) => namesFor(augment, language));
 }
 
 /**

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 import { loadOverlayData, type OverlayData } from "./data";
@@ -38,6 +38,49 @@ export function useTauriEvent<T>(event: string, seedCommand?: string): T | null 
   }, [event, seedCommand]);
 
   return value;
+}
+
+/**
+ * The time (ms since the epoch), refreshed every `everyMs` while `running`.
+ * Read in an interval, not while drawing, so a render stays repeatable; it is
+ * 0 until the first tick and then stays at the last one.
+ */
+export function useClock(running: boolean, everyMs = 500): number {
+  const [now, setNow] = useState(0);
+  useEffect(() => {
+    if (!running) return;
+    const timer = window.setInterval(() => setNow(Date.now()), everyMs);
+    return () => window.clearInterval(timer);
+  }, [running, everyMs]);
+  return now;
+}
+
+/**
+ * How long after `decidedAt` (a `performance.now()` reading taken where the
+ * state was set) the frame showing that state had been produced, in ms; null
+ * until then, and for 0 (nothing decided). The frame callback is queued while
+ * the change is committed, so it runs just before that frame is drawn, and the
+ * task queued from it runs right after.
+ */
+export function usePaintTime(decidedAt: number): number | null {
+  const [painted, setPainted] = useState<{ decidedAt: number; ms: number } | null>(null);
+  useLayoutEffect(() => {
+    if (!decidedAt) return;
+    let channel: MessageChannel | undefined;
+    const frame = requestAnimationFrame(() => {
+      channel = new MessageChannel();
+      channel.port1.onmessage = () => {
+        setPainted({ decidedAt, ms: Math.max(0, Math.round(performance.now() - decidedAt)) });
+        channel?.port1.close();
+      };
+      channel.port2.postMessage(null);
+    });
+    return () => {
+      cancelAnimationFrame(frame);
+      channel?.port1.close();
+    };
+  }, [decidedAt]);
+  return painted && painted.decidedAt === decidedAt ? painted.ms : null;
 }
 
 /**

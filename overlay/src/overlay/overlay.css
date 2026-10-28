@@ -1,3 +1,13 @@
+/* Grade words use the site's display face (Oswald, bundled; Latin only, so
+   CJK grades fall back to the system face). Body text stays the system UI font. */
+@font-face {
+  font-family: "Oswald";
+  src: url("../assets/fonts/oswald-latin-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: block;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -9,7 +19,7 @@ html, body, #root {
   height: 100%;
   background: transparent;
   overflow: hidden;
-  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -21,52 +31,439 @@ html, body, #root {
   pointer-events: none;
 }
 
-/* Grade badge under an augment card. */
+/*
+ * Grade badge above a card, in the site's grade frame (globals.css `.ent`): a
+ * chrome ring coloured by tier that turns slowly for S+ and S, a dark face with
+ * the letter in Oswald, and a glow in the tier's colour. Its bottom middle sits
+ * on the anchor.
+ */
 .badge {
+  --g: #4b5563;
+  --g-hi: #9ca3af;
+  --g-lo: #374151;
+  --g-glow: rgba(0, 0, 0, 0);
+  --g-ink: #9ca3af;
+  --g-face: rgba(75, 85, 99, 0.18);
+  --b: 3px;
   position: absolute;
-  transform: translate(-50%, 0);
-  background: rgba(8, 12, 20, 0.92);
-  backdrop-filter: blur(12px);
-  border: 1.5px solid rgba(100, 116, 139, 0.3);
-  border-radius: 8px;
-  padding: 6px 14px;
+  transform: translate(-50%, -100%);
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  min-width: 100px;
+  align-items: stretch;
+  gap: 6px;
   z-index: 50;
 }
 
-.badge-grade {
+.badge-frame {
+  position: relative;
+  flex: none;
+  width: 84px;
+  height: 66px;
+  border-radius: 12px;
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow:
+    0 0 18px var(--g-glow),
+    0 6px 16px rgba(0, 0, 0, 0.55);
+}
+
+.badge.g-splus {
+  --g: #ff4655;
+  --g-hi: #ffd36b;
+  --g-lo: #8a1020;
+  --g-glow: rgba(255, 70, 85, 0.55);
+  --g-ink: #ff6b77;
+  --g-face: rgba(255, 70, 85, 0.2);
+  --b: 4px;
+}
+.badge.g-s {
+  --g: #ff8c00;
+  --g-hi: #ffe0b0;
+  --g-lo: #8a4a00;
+  --g-glow: rgba(255, 140, 0, 0.42);
+  --g-ink: #ffa733;
+  --g-face: rgba(255, 140, 0, 0.18);
+}
+.badge.g-a {
+  --g: #3b82f6;
+  --g-hi: #dbeafe;
+  --g-lo: #1e3a8a;
+  --g-glow: rgba(59, 130, 246, 0.3);
+  --g-ink: #6ea4ff;
+  --g-face: rgba(59, 130, 246, 0.16);
+}
+.badge.g-b {
+  --g: #22c55e;
+  --g-hi: #dcfce7;
+  --g-lo: #14532d;
+  --g-glow: rgba(34, 197, 94, 0.22);
+  --g-ink: #4ade80;
+  --g-face: rgba(34, 197, 94, 0.14);
+}
+
+.badge.pending {
+  --g: #374151;
+  --g-face: rgba(156, 163, 175, 0.12);
+}
+
+.badge-frame > .ring {
+  position: absolute;
+  left: -50%;
+  top: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(
+    from 0deg,
+    var(--g-hi),
+    var(--g),
+    var(--g-lo),
+    var(--g),
+    var(--g-hi),
+    var(--g-lo),
+    var(--g-hi)
+  );
+}
+.badge.g-c .ring,
+.badge.pending .ring {
+  background: var(--g);
+}
+.badge.g-splus .ring {
+  animation: badge-spin 5s linear infinite;
+}
+.badge.g-s .ring {
+  animation: badge-spin 9s linear infinite;
+}
+
+.badge-frame > .face {
+  position: absolute;
+  inset: var(--b);
+  border-radius: calc(12px - var(--b));
+  background:
+    radial-gradient(120% 90% at 50% 0%, var(--g-face), rgba(0, 0, 0, 0) 70%),
+    #0d0b14;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.badge-tier {
+  font-family: "Oswald", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--g-ink);
+  text-shadow: 0 0 16px var(--g-glow);
+}
+
+.badge-frame > .sheen {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 60%;
+  pointer-events: none;
+  transform: translateX(-140%) skewX(-20deg);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0));
+  animation: badge-sheen 4.4s ease-in-out infinite;
+}
+
+/* A card with no grade yet: a quiet word in the frame, no letter. */
+.badge-pending {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: 18px;
-  font-weight: 900;
-  line-height: 1.1;
-  text-shadow: 0 0 16px currentColor;
+  font-weight: 600;
+  color: #9ca3af;
 }
 
-.badge-prob {
-  font-size: 9px;
-  color: #64748b;
+/* Win rate and the reroll estimate, beside the frame. */
+.badge-stats {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  padding: 4px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--g-face);
+  background: rgba(10, 9, 16, 0.86);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
+  font-family: "Oswald", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 17px;
   font-weight: 500;
+  line-height: 1.15;
+  color: #e5e7eb;
+  white-space: nowrap;
+}
+.badge-stats .stat-label {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #9ca3af;
+}
+.badge-stats .pending-note {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: #9ca3af;
+}
+.badge-stats .pr {
+  font-size: 14px;
+  color: #cbd5e1;
+}
+.badge-stats .reroll {
+  font-size: 14px;
 }
 
-.badge-new {
-  font-size: 8px;
-  font-weight: 800;
+/*
+ * The site's change arrow (components/ui/broadcast.tsx Delta): a triangle,
+ * green up, red down, grey bar when flat, then the points.
+ */
+.chg {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: "Oswald", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+.chg.up {
   color: #4ade80;
-  border: 1px solid rgba(74, 222, 128, 0.4);
-  border-radius: 3px;
-  padding: 0 3px;
-  margin-bottom: 2px;
-  letter-spacing: 0.5px;
+}
+.chg.down {
+  color: #f87171;
+}
+.chg.flat {
+  color: #9ca3af;
+}
+.chg .glyph {
+  width: 0.7em;
+  height: 0.6em;
+  background: currentColor;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.chg.down .glyph {
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.chg.flat .glyph {
+  height: 0.16em;
+  clip-path: none;
+  border-radius: 1px;
 }
 
-.badge-warning {
-  color: #fb7185;
-  font-size: 9px;
-  font-weight: 800;
-  text-transform: uppercase;
+/* Live rates could not be fetched: said once above the middle badge, which then carries the grade alone. */
+.rates-note {
+  position: absolute;
+  transform: translate(-50%, calc(-100% - 78px));
+  z-index: 49;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(251, 191, 36, 0.55);
+  background: rgba(10, 9, 16, 0.92);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  color: #fcd34d;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* A move too small to read as a change: still drawn, in grey. */
+.chg.quiet {
+  color: #9ca3af;
+  opacity: 0.85;
+}
+
+/* The move since the previous release, after the win rate and after the pick rate. */
+.stat-change {
+  margin-left: 8px;
+  font-size: 13px;
+  vertical-align: 1px;
+}
+.badge-stats .pr .stat-change {
+  font-size: 12px;
+}
+
+/*
+ * A confirmed reroll put this card here: the frame pops with a flash, the old
+ * letter rolls out and the new one rolls in, the stats flash once, and a chip
+ * above says whether the new card beats the old. Nothing waits: the badge is
+ * readable from the first frame.
+ */
+.badge.swapped .badge-frame {
+  animation: badge-pop 440ms cubic-bezier(0.2, 0.9, 0.25, 1.2) both;
+}
+.badge-frame > .flash {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0));
+  animation: badge-flash 340ms ease-out both;
+}
+.badge.swapped .badge-tier:not(.badge-tier-old) {
+  animation: badge-roll-in 360ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+.badge-tier-old {
+  position: absolute;
+  color: #9ca3af;
+  text-shadow: none;
+  animation: badge-roll-out 280ms ease-in both;
+}
+.badge.swapped .badge-stats {
+  animation: badge-stats-flash 900ms ease-out both;
+}
+.badge-swap {
+  position: absolute;
+  left: 42px;
+  bottom: calc(100% + 14px);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 11px 4px 10px;
+  border-radius: 999px;
+  background: rgba(10, 9, 16, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55);
+  white-space: nowrap;
+  transform: translateX(-50%);
+  animation: badge-swap-chip 3.8s ease-out both;
+}
+.badge-swap-change {
+  font-size: 17px;
+}
+.badge-swap-label {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #9ca3af;
+}
+
+@keyframes badge-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes badge-sheen {
+  0%,
+  55% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  82%,
+  100% {
+    transform: translateX(180%) skewX(-20deg);
+  }
+}
+@keyframes badge-pop {
+  0% {
+    transform: scale(0.8);
+    filter: brightness(1.4);
+    box-shadow:
+      0 0 0 0 var(--g-glow),
+      0 6px 16px rgba(0, 0, 0, 0.55);
+  }
+  45% {
+    transform: scale(1.1);
+    filter: brightness(1.2);
+    box-shadow:
+      0 0 36px 8px var(--g-glow),
+      0 6px 16px rgba(0, 0, 0, 0.55);
+  }
+  100% {
+    transform: scale(1);
+    filter: none;
+    box-shadow:
+      0 0 18px var(--g-glow),
+      0 6px 16px rgba(0, 0, 0, 0.55);
+  }
+}
+@keyframes badge-flash {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes badge-roll-in {
+  from {
+    transform: translateY(70%);
+    opacity: 0.3;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+@keyframes badge-roll-out {
+  from {
+    transform: translateY(0);
+    opacity: 0.9;
+  }
+  to {
+    transform: translateY(-110%);
+    opacity: 0;
+  }
+}
+@keyframes badge-stats-flash {
+  0% {
+    border-color: var(--g);
+    background: rgba(38, 34, 54, 0.95);
+  }
+  100% {
+    border-color: var(--g-face);
+    background: rgba(10, 9, 16, 0.86);
+  }
+}
+@keyframes badge-swap-chip {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(8px) scale(0.9);
+  }
+  4% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) scale(1.08);
+  }
+  9% {
+    transform: translateX(-50%) translateY(0) scale(1);
+  }
+  82% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-4px) scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .badge-frame > .ring {
+    animation: none !important;
+  }
+  .badge-frame > .sheen {
+    display: none;
+  }
+  /* The swap still shows (the chip fades in, the old letter is gone), but nothing moves. */
+  .badge.swapped .badge-frame,
+  .badge.swapped .badge-tier:not(.badge-tier-old),
+  .badge.swapped .badge-stats {
+    animation: none;
+  }
+  .badge-frame > .flash,
+  .badge-tier-old {
+    display: none;
+  }
+  .badge-swap {
+    animation-name: badge-swap-fade;
+  }
+}
+@keyframes badge-swap-fade {
+  0%,
+  82% {
+    opacity: 1;
+    transform: translateX(-50%);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-50%);
+  }
 }
 
 /* Tray > Show diagnostics: the facts needed to see why nothing shows. */
@@ -77,7 +474,7 @@ html, body, #root {
   max-width: min(640px, calc(100vw - 16px));
   padding: 8px 10px;
   color: #cbd5e1;
-  font: 11px/1.45 ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font: 11px/1.45 ui-monospace, "SF Mono", Menlo, "Cascadia Mono", Consolas, monospace;
   white-space: pre-wrap;
   background: rgba(8, 12, 20, 0.86);
   border: 1px solid rgba(56, 189, 248, 0.3);

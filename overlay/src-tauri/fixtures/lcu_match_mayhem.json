@@ -1,0 +1,486 @@
+{
+ "gameId": 991240001,
+ "queueId": 2400,
+ "gameMode": "KIWI",
+ "gameType": "MATCHED_GAME",
+ "mapId": 12,
+ "platformId": "TW2",
+ "gameVersion": "16.21.712.1234",
+ "gameCreation": 1793100000000,
+ "gameDuration": 1265,
+ "seasonId": 16,
+ "participants": [
+  {
+   "participantId": 1,
+   "teamId": 100,
+   "championId": 4,
+   "spell1Id": 32,
+   "spell2Id": 4,
+   "stats": {
+    "win": true,
+    "kills": 6,
+    "deaths": 9,
+    "assists": 13,
+    "totalDamageDealtToChampions": 21111,
+    "goldEarned": 15000,
+    "largestMultiKill": 2,
+    "playerSubteamId": 0,
+    "item0": 3071,
+    "item1": 3111,
+    "item2": 6655,
+    "item3": 3020,
+    "item4": 0,
+    "item5": 0,
+    "item6": 3340,
+    "playerAugment1": 1353,
+    "playerAugment2": 1152,
+    "playerAugment3": 1181,
+    "playerAugment4": 1336,
+    "playerAugment5": 0,
+    "playerAugment6": 0
+   },
+   "timeline": {
+    "participantId": 1,
+    "lane": "MIDDLE"
+   }
+  },
+  {
+   "participantId": 2,
+   "teamId": 100,
+   "championId": 17,
+   "spell1Id": 32,
+   "spell2Id": 4,
+   "stats": {
+    "win": true,
+    "kills": 7,
+    "deaths": 8,
+    "assists": 14,
+    "totalDamageDealtToChampions": 22222,
+    "goldEarned": 15000,
+    "largestMultiKill": 2,
+    "playerSubteamId": 0,
+    "item0": 3071,
+    "item1": 3111,
+    "item2": 6655,
+    "item3": 3020,
+    "item4": 0,
+    "item5": 0,
+    "item6": 3340,
+    "playerAugment1": 1134,
+    "playerAugment2": 1388,
+    "playerAugment3": 2006,
+    "playerAugment4": 0,
+    "playerAugment5": 0,
+    "playerAugment6": 0
+   },
+   "timeline": {
+    "participantId": 2,
+    "lane": "MIDDLE"
+   }
+  },
+  {
+   "participantId": 3,
+   "teamId": 100,
+   "championId": 157,
+   "spell1Id": 32,
+   "spell2Id": 4,
+   "stats": {
+    "win": true,
+    "kills": 8,
+    "deaths": 7,
+    "assists": 15,
+    "totalDamageDealtToChampions": 23333,
+    "goldEarned": 15000,
+    "largestMultiKill": 2,
+    "playerSubteamId": 0,
+    "item0": 3071,
+    "item1": 3111,
+    "item2": 6655,
+    "item3": 3020,
+    "item4": 0,
+    "item5": 0,
+    "item6": 3340,
+    "playerAugment1": 1390,
+    "playerAugment2": 2102,
+    "playerAugment3": 1361,
+    "playerAugment4": 1041,
+    "playerAugment5": 0,
+    "playerAugment6": 0
+   },
+   "timeline": {
+    "participantId": 3,
+    "lane": "MIDDLE"
+   }
+  },
+  {
+   "participantId": 4,
+   "teamId": 100,
+   "championId": 120,
+   "spell1Id": 32,
+   "spell2Id": 4,
+   "stats": {
+    "win": true,
+    "kills": 9,
+    "deaths": 6,
+    "assists": 16,
+    "totalDamageDealtToChampions": 24444,
+    "goldEarned": 15000,
+    "largestMultiKill": 2,
+    "playerSubteamId": 0,
+    "item0": 3071,
+    "item1": 3111,
+    "item2": 6655,
+    "item3": 3020,
+    "item4": 0,
+    "item5": 0,
+    "item6": 3340,
+    "playerAugment1": 2128,
+    "playerAugment2": 1133,
+    "playerAugment3": 1030,
+    "playerAugment4": 1353,
+    "playerAugment5": 0,
+    "playerAugment6": 0
+   },
+   "timeline": {
+    "participantId": 4,
+    "lane": "MIDDLE"
+   }
+  },
+  {
+   "participantId": 5,
+   "teamId": 100,
+   "championId": 51,
+   "spell1Id": 32,
+   "spell2Id": 4,
+   "stats": {
+    "win": true,
+    "kills": 10,
+    "deaths": 5,
+    "assists": 17,
+    "totalDamageDealtToChampions": 25555,
+    "goldEarned": 15000,
+    "largestMultiKill": 2,
+    "playerSubteamId": 0,
+    "item0": 3071,
+    "item1": 3111,
+    "item2": 6655,
+    "item3": 3020,
+    "item4": 0,
+    "item5": 0,
+    "item6": 3340,
+    "playerAugment1": 1152,
+    "playerAugment2": 1181,
+    "playerAugment3": 0,
+    "playerAugment4": 0,
+    "playerAugment5": 0,
+    "playerAugment6": 0
+   },
+   "timeline": {
+    "participantId": 5,
+    "lane": "MIDDLE"
+   }
+  },
+  {
+   "participantId": 6,
+   "teamId": 200,
+   "championId": 11,
+   "spell1Id": 32,
+   "spell2Id": 4,
+   "stats": {
+    "win": false,
+    "kills": 11,
+    "deaths": 4,
+    "assists": 18,
+    "totalDamageDealtToChampions": 26666,
+    "goldEarned": 15000,
+    "largestMultiKill": 2,
+    "playerSubteamId": 0,
+    "item0": 3071,
+    "item1": 3111,
+    "item2": 6655,
+    "item3": 3020,
+    "item4": 0,
+    "item5": 0,
+    "item6": 3340,
+    "playerAugment1": 1336,
+    "playerAugment2": 1134,
+    "playerAugment3": 1388,
+    "playerAugment4": 2006,
+    "playerAugment5": 0,
+    "playerAugment6": 0
+   },
+   "timeline": {
+    "participantId": 6,
+    "lane": "MIDDLE"
+   }
+  },
+  {
+   "participantId": 7,
+   "teamId": 200,
+   "championId": 136,
+   "spell1Id": 32,
+   "spell2Id": 4,
+   "stats": {
+    "win": false,
+    "kills": 12,
+    "deaths": 3,
+    "assists": 19,
+    "totalDamageDealtToChampions": 27777,
+    "goldEarned": 15000,
+    "largestMultiKill": 2,
+    "playerSubteamId": 0,
+    "item0": 3071,
+    "item1": 3111,
+    "item2": 6655,
+    "item3": 3020,
+    "item4": 0,
+    "item5": 0,
+    "item6": 3340,
+    "playerAugment1": 1390,
+    "playerAugment2": 2102,
+    "playerAugment3": 1361,
+    "playerAugment4": 1041,
+    "playerAugment5": 0,
+    "playerAugment6": 0
+   },
+   "timeline": {
+    "participantId": 7,
+    "lane": "MIDDLE"
+   }
+  },
+  {
+   "participantId": 8,
+   "teamId": 200,
+   "championId": 876,
+   "spell1Id": 32,
+   "spell2Id": 4,
+   "stats": {
+    "win": false,
+    "kills": 13,
+    "deaths": 2,
+    "assists": 20,
+    "totalDamageDealtToChampions": 28888,
+    "goldEarned": 15000,
+    "largestMultiKill": 2,
+    "playerSubteamId": 0,
+    "item0": 3071,
+    "item1": 3111,
+    "item2": 6655,
+    "item3": 3020,
+    "item4": 0,
+    "item5": 0,
+    "item6": 3340,
+    "playerAugment1": 2128,
+    "playerAugment2": 1133,
+    "playerAugment3": 1030,
+    "playerAugment4": 1152,
+    "playerAugment5": 0,
+    "playerAugment6": 0
+   },
+   "timeline": {
+    "participantId": 8,
+    "lane": "MIDDLE"
+   }
+  },
+  {
+   "participantId": 9,
+   "teamId": 200,
+   "championId": 25,
+   "spell1Id": 32,
+   "spell2Id": 4,
+   "stats": {
+    "win": false,
+    "kills": 14,
+    "deaths": 1,
+    "assists": 21,
+    "totalDamageDealtToChampions": 29999,
+    "goldEarned": 15000,
+    "largestMultiKill": 2,
+    "playerSubteamId": 0,
+    "item0": 3071,
+    "item1": 3111,
+    "item2": 6655,
+    "item3": 3020,
+    "item4": 0,
+    "item5": 0,
+    "item6": 3340,
+    "playerAugment1": 1181,
+    "playerAugment2": 1336,
+    "playerAugment3": 1134,
+    "playerAugment4": 1388,
+    "playerAugment5": 0,
+    "playerAugment6": 0
+   },
+   "timeline": {
+    "participantId": 9,
+    "lane": "MIDDLE"
+   }
+  },
+  {
+   "participantId": 10,
+   "teamId": 200,
+   "championId": 223,
+   "spell1Id": 32,
+   "spell2Id": 4,
+   "stats": {
+    "win": false,
+    "kills": 15,
+    "deaths": 1,
+    "assists": 22,
+    "totalDamageDealtToChampions": 31110,
+    "goldEarned": 15000,
+    "largestMultiKill": 2,
+    "playerSubteamId": 0,
+    "item0": 3071,
+    "item1": 3111,
+    "item2": 6655,
+    "item3": 3020,
+    "item4": 0,
+    "item5": 0,
+    "item6": 3340,
+    "playerAugment1": 2006,
+    "playerAugment2": 1390,
+    "playerAugment3": 2102,
+    "playerAugment4": 99999,
+    "playerAugment5": 0,
+    "playerAugment6": 0
+   },
+   "timeline": {
+    "participantId": 10,
+    "lane": "MIDDLE"
+   }
+  }
+ ],
+ "participantIdentities": [
+  {
+   "participantId": 1,
+   "player": {
+    "puuid": "forbidden-puuid-1",
+    "gameName": "Forbidden Riot 1",
+    "tagLine": "TW2",
+    "summonerName": "Forbidden Summoner 1",
+    "summonerId": 1001,
+    "accountId": 2001,
+    "platformId": "TW2"
+   }
+  },
+  {
+   "participantId": 2,
+   "player": {
+    "puuid": "forbidden-puuid-2",
+    "gameName": "Forbidden Riot 2",
+    "tagLine": "TW2",
+    "summonerName": "Forbidden Summoner 2",
+    "summonerId": 1002,
+    "accountId": 2002,
+    "platformId": "TW2"
+   }
+  },
+  {
+   "participantId": 3,
+   "player": {
+    "puuid": "forbidden-puuid-3",
+    "gameName": "Forbidden Riot 3",
+    "tagLine": "TW2",
+    "summonerName": "Forbidden Summoner 3",
+    "summonerId": 1003,
+    "accountId": 2003,
+    "platformId": "TW2"
+   }
+  },
+  {
+   "participantId": 4,
+   "player": {
+    "puuid": "forbidden-puuid-4",
+    "gameName": "Forbidden Riot 4",
+    "tagLine": "TW2",
+    "summonerName": "Forbidden Summoner 4",
+    "summonerId": 1004,
+    "accountId": 2004,
+    "platformId": "TW2"
+   }
+  },
+  {
+   "participantId": 5,
+   "player": {
+    "puuid": "forbidden-puuid-5",
+    "gameName": "Forbidden Riot 5",
+    "tagLine": "TW2",
+    "summonerName": "Forbidden Summoner 5",
+    "summonerId": 1005,
+    "accountId": 2005,
+    "platformId": "TW2"
+   }
+  },
+  {
+   "participantId": 6,
+   "player": {
+    "puuid": "forbidden-puuid-6",
+    "gameName": "Forbidden Riot 6",
+    "tagLine": "TW2",
+    "summonerName": "Forbidden Summoner 6",
+    "summonerId": 1006,
+    "accountId": 2006,
+    "platformId": "TW2"
+   }
+  },
+  {
+   "participantId": 7,
+   "player": {
+    "puuid": "forbidden-puuid-7",
+    "gameName": "Forbidden Riot 7",
+    "tagLine": "TW2",
+    "summonerName": "Forbidden Summoner 7",
+    "summonerId": 1007,
+    "accountId": 2007,
+    "platformId": "TW2"
+   }
+  },
+  {
+   "participantId": 8,
+   "player": {
+    "puuid": "forbidden-puuid-8",
+    "gameName": "Forbidden Riot 8",
+    "tagLine": "TW2",
+    "summonerName": "Forbidden Summoner 8",
+    "summonerId": 1008,
+    "accountId": 2008,
+    "platformId": "TW2"
+   }
+  },
+  {
+   "participantId": 9,
+   "player": {
+    "puuid": "forbidden-puuid-9",
+    "gameName": "Forbidden Riot 9",
+    "tagLine": "TW2",
+    "summonerName": "Forbidden Summoner 9",
+    "summonerId": 1009,
+    "accountId": 2009,
+    "platformId": "TW2"
+   }
+  },
+  {
+   "participantId": 10,
+   "player": {
+    "puuid": "forbidden-puuid-10",
+    "gameName": "Forbidden Riot 10",
+    "tagLine": "TW2",
+    "summonerName": "Forbidden Summoner 10",
+    "summonerId": 1010,
+    "accountId": 2010,
+    "platformId": "TW2"
+   }
+  }
+ ],
+ "teams": [
+  {
+   "teamId": 100,
+   "win": "Win"
+  },
+  {
+   "teamId": 200,
+   "win": "Fail"
+  }
+ ]
+}

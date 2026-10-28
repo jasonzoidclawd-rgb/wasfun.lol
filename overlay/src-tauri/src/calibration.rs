@@ -59,6 +59,53 @@ pub const CARD_NAME_REGIONS: [CardRegion; 3] = [
     },
 ];
 
+/// The inside of the blue button under the cards (the one that hides and shows
+/// them). The game shows it for every pick: augments, Pentakill ability
+/// upgrades and stat anvils, and takes it away once the pick is made. Kept a
+/// little inside the button so a slightly different scale still lands on it.
+pub const PICK_BUTTON_REGION: CardRegion = CardRegion {
+    x: 0.465,
+    y: 0.784,
+    w: 0.07,
+    h: 0.02,
+};
+
+/// Share of sampled points that must be the button's teal for it to count.
+const PICK_BUTTON_MIN_FILL: f64 = 0.75;
+const PICK_BUTTON_SAMPLES_X: u32 = 24;
+const PICK_BUTTON_SAMPLES_Y: u32 = 5;
+
+/// The button's fill: a dark teal, (9, 81, 99) at its middle, shading from
+/// (8, 62, 76) at the top to (10, 114, 139) at the bottom.
+pub fn is_pick_button_fill([r, g, b]: [u8; 3]) -> bool {
+    let (r, g, b) = (r as i32, g as i32, b as i32);
+    r <= 40
+        && (45..=150).contains(&g)
+        && (60..=175).contains(&b)
+        && b >= g
+        && g - r >= 35
+        && b - r >= 50
+}
+
+/// Whether the pick button fills `rect`, a rect in capture pixels; `pixel`
+/// reads one RGB pixel of the capture.
+pub fn pick_button_visible(rect: &Rect, pixel: impl Fn(u32, u32) -> [u8; 3]) -> bool {
+    if rect.width == 0 || rect.height == 0 || rect.x < 0 || rect.y < 0 {
+        return false;
+    }
+    let mut hits = 0;
+    for row in 0..PICK_BUTTON_SAMPLES_Y {
+        let y = rect.y as u32 + (rect.height * (2 * row + 1)) / (2 * PICK_BUTTON_SAMPLES_Y);
+        for column in 0..PICK_BUTTON_SAMPLES_X {
+            let x = rect.x as u32 + (rect.width * (2 * column + 1)) / (2 * PICK_BUTTON_SAMPLES_X);
+            if is_pick_button_fill(pixel(x, y)) {
+                hits += 1;
+            }
+        }
+    }
+    hits as f64 >= PICK_BUTTON_MIN_FILL * (PICK_BUTTON_SAMPLES_X * PICK_BUTTON_SAMPLES_Y) as f64
+}
+
 const FULLSCREEN_TOLERANCE_PX: i32 = 24;
 const FULLSCREEN_TOLERANCE_RATIO: f64 = 0.02;
 
@@ -151,6 +198,73 @@ pub fn physical_to_logical_rect(rect: &Rect, scale_factor: f64) -> Rect {
         width: (rect.width as f64 / divisor).round() as u32,
         height: (rect.height as f64 / divisor).round() as u32,
     }
+}
+
+/// Where a screen rect lies inside a capture of `monitor`, in capture pixels.
+/// Screen coordinates are points on macOS while a Retina capture is in pixels,
+/// so the capture's own size sets the scale (1 on Windows). `None` when the
+/// rect does not fit inside the capture.
+pub fn rect_in_capture(
+    rect: &Rect,
+    monitor: &MonitorInfo,
+    capture_width: u32,
+    capture_height: u32,
+) -> Option<Rect> {
+    if monitor.width == 0 || monitor.height == 0 {
+        return None;
+    }
+    let scale_x = capture_width as f64 / monitor.width as f64;
+    let scale_y = capture_height as f64 / monitor.height as f64;
+
+    let x = ((rect.x - monitor.x) as f64 * scale_x).round() as i64;
+    let y = ((rect.y - monitor.y) as f64 * scale_y).round() as i64;
+    let width = (rect.width as f64 * scale_x).round() as i64;
+    let height = (rect.height as f64 * scale_y).round() as i64;
+
+    let fits = x >= 0
+        && y >= 0
+        && x + width <= capture_width as i64
+        && y + height <= capture_height as i64;
+    fits.then_some(Rect {
+        x: x as i32,
+        y: y as i32,
+        width: width as u32,
+        height: height as u32,
+    })
+}
+
+/// The smallest rect holding every rect in `rects`; `None` for none.
+pub fn bounding_rect(rects: &[Rect]) -> Option<Rect> {
+    let first = rects.first()?;
+    let (mut left, mut top) = (first.x, first.y);
+    let (mut right, mut bottom) = (right_rect(first), bottom_rect(first));
+    for rect in &rects[1..] {
+        left = left.min(rect.x);
+        top = top.min(rect.y);
+        right = right.max(right_rect(rect));
+        bottom = bottom.max(bottom_rect(rect));
+    }
+    Some(Rect {
+        x: left,
+        y: top,
+        width: (right - left) as u32,
+        height: (bottom - top) as u32,
+    })
+}
+
+/// `rect` relative to the monitor's top-left corner, as a region capture takes
+/// it: (x, y, width, height). `None` when it is empty or not wholly on the
+/// monitor.
+pub fn region_on_monitor(rect: &Rect, monitor: &MonitorInfo) -> Option<(u32, u32, u32, u32)> {
+    let x = rect.x as i64 - monitor.x as i64;
+    let y = rect.y as i64 - monitor.y as i64;
+    let fits = rect.width > 0
+        && rect.height > 0
+        && x >= 0
+        && y >= 0
+        && x + rect.width as i64 <= monitor.width as i64
+        && y + rect.height as i64 <= monitor.height as i64;
+    fits.then_some((x as u32, y as u32, rect.width, rect.height))
 }
 
 pub fn overlap_area(left: &Rect, right: &MonitorInfo) -> u64 {

@@ -1,9 +1,12 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
-  "description": "Capability for the overlay window",
+  "description": "Capability for the overlay, setup guide, champion select panel and game-sharing windows",
   "windows": [
-    "overlay"
+    "overlay",
+    "setup",
+    "champselect",
+    "sharing"
   ],
   "permissions": [
     "core:default",
