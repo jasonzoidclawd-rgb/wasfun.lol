@@ -177,6 +177,8 @@ async function artifactRoots(overlayRoot) {
     path.join(overlayRoot, "dist"),
     path.join(overlayRoot, "src-tauri", "capabilities"),
     path.join(overlayRoot, "src-tauri", "target", "release", "bundle"),
+    // Cross-compiled on the Mac runner (cargo-xwin), see release-overlay.yml.
+    path.join(overlayRoot, "src-tauri", "target", "x86_64-pc-windows-msvc", "release", "bundle"),
   ];
 
   const roots = [];
