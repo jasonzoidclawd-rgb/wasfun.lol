@@ -14,7 +14,7 @@ export function SynergyReveal({ augmentId, name, wr }: { augmentId: string; name
   const [open, setOpen] = useState(false);
   if (open) return <SynergyPanel augmentId={augmentId} name={name} wr={wr} />;
   return (
-    <button type="button" onClick={() => setOpen(true)} className="bc-btn bc-btn-ghost gap-2.5">
+    <button type="button" onClick={() => setOpen(true)} data-track="augment_synergy_open" className="bc-btn bc-btn-ghost gap-2.5">
       {t("synTitle")}
       <span className="border border-[oklch(0.74_0.19_295_/_0.6)] px-1.5 py-0.5 font-display text-[11px] font-bold uppercase leading-none tracking-[.08em] text-[var(--color-neon-primary)]">
         {t("synMembers")}

@@ -266,7 +266,7 @@ export default async function AugmentDetailPage({
             >
               ← {t("detailBack")}
             </Link>
-            <a href={wikiUrl} target="_blank" rel="noopener noreferrer" className="bc-link text-[13px]">
+            <a href={wikiUrl} target="_blank" rel="noopener noreferrer" data-track="augment_wiki_link" className="bc-link text-[13px]">
               LoL Wiki ↗
             </a>
           </div>
@@ -385,7 +385,7 @@ export default async function AugmentDetailPage({
               ) : null}
               {locale !== "en" && augment.wikiDescription && augment.wikiDescription !== description && (
                 <details className="mt-4 max-w-[68ch] border border-[var(--color-border-default)] bg-[var(--color-bg-card)]">
-                  <summary className="bc-label flex min-h-11 cursor-pointer items-center px-3.5">
+                  <summary data-track="augment_wiki_text_open" className="bc-label flex min-h-11 cursor-pointer items-center px-3.5">
                     {hasUnfilledValues(description, gameTextKeywords) ? t("detailWikiNumbers") : t("detailWikiFull")}
                   </summary>
                   <p data-game-text lang="en" className="px-3.5 pb-3.5 text-[14.5px] leading-[1.55] text-[var(--color-text-secondary)]">

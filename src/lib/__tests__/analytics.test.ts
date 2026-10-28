@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import {
   ANALYTICS_EVENTS,
+  isClickEvent,
   enableAnalytics,
   resetAnalyticsSenderForTests,
   setAnalyticsSenderForTests,
@@ -69,6 +70,18 @@ describe("analytics gate (Microsoft Clarity)", () => {
     expect(sender).toHaveBeenCalledWith("augment_open");
   });
 
+  test("keeps only the first path segment of an augment page's internal link", () => {
+    const sender = vi.fn();
+    setAnalyticsSenderForTests(sender);
+
+    expect(track("augment_internal_link", { to: "champions" })).toBe(true);
+    expect(track("augment_internal_link", { to: "/champions/ahri?x=1" })).toBe(true);
+    expect(sender.mock.calls).toEqual([["augment_internal_link", { to: "champions" }], ["augment_internal_link"]]);
+    expect(isClickEvent("augment_synergy_open")).toBe(true);
+    expect(isClickEvent("signup_complete")).toBe(false);
+    expect(isClickEvent(undefined)).toBe(false);
+  });
+
   test("loads the Clarity tag once and queues events with their tags", () => {
     const appended: { id?: string; src?: string; async?: boolean }[] = [];
     vi.stubGlobal("document", {
@@ -100,6 +113,10 @@ describe("analytics gate (Microsoft Clarity)", () => {
       "signup_start",
       "signup_complete",
       "ad_slot_viewable",
+      "augment_synergy_open",
+      "augment_wiki_text_open",
+      "augment_wiki_link",
+      "augment_internal_link",
     ]);
   });
 });
