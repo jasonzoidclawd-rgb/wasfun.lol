@@ -32,6 +32,7 @@ import { GameText, hasUnfilledValues } from "@/components/augments/GameText";
 import { keywordLabels } from "@/lib/augments/game-text";
 import { SynergyReveal } from "@/components/augments/SynergyReveal";
 import { Delta } from "@/components/ui/broadcast";
+import { shortMonthDay } from "@/lib/i18n/short-date";
 import { StatsFreshLine } from "@/components/ui/StatsFreshLine";
 import { loadAugmentStats, loadChanges } from "@/lib/augments/broadcast-stats";
 import { pageMetadata, withAliases } from "@/lib/seo/page-metadata";
@@ -239,9 +240,8 @@ export default async function AugmentDetailPage({
   const changes = (statId && loadChanges(augments).get(statId)) || [];
   const currentChange = changes.find((c) => c.patch === clocks.structuralPatch) ?? null;
   const description = nativeDescription(augment, locale);
-  const statsDate = stats?.dataDate
-    ? new Date(`${stats.dataDate}T12:00:00Z`).toLocaleDateString(locale, { month: "short", day: "numeric", timeZone: "UTC" })
-    : null;
+  const statsDate = stats?.dataDate ? shortMonthDay(stats.dataDate, locale) : null;
+  const deltaTitle = stats?.previousDate ? tb("deltaSince", { date: shortMonthDay(stats.previousDate, locale) }) : null;
   const iconNote = currentChange
     ? tb("changedNote", { kind: tb(`kind.${currentChange.kind}`), patch: currentChange.patch })
     : null;
@@ -316,8 +316,10 @@ export default async function AugmentDetailPage({
                     <div className="mt-3 flex flex-col gap-[7px] font-display text-[13px] font-bold uppercase leading-none tracking-[.06em]">
                       {stat.wrDay != null && (
                         <span className="flex items-center gap-2">
-                          <span className="min-w-[56px] text-[var(--color-text-muted)]">{tb("day")}</span>
-                          <Delta value={stat.wrDay} className="text-[13px]" />
+                          <span className="min-w-[56px] text-[var(--color-text-muted)]" title={deltaTitle ?? undefined}>
+                            Δ<span className="sr-only">{deltaTitle}</span>
+                          </span>
+                          <Delta value={stat.wrDay} className="text-[13px]" title={deltaTitle ?? undefined} />
                         </span>
                       )}
                       {stat.pr != null && (

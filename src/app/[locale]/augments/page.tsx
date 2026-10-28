@@ -13,6 +13,7 @@ import { patchDataState } from "@/lib/score/movers";
 import { patchStartOf } from "@/lib/data/patch-start";
 import { localizedDescription, localizedName, type LocalizedDescriptionRecord, type LocalizedNameRecord } from "@/lib/i18n/localized-name";
 import { pageMetadata } from "@/lib/seo/page-metadata";
+import { shortMonthDay } from "@/lib/i18n/short-date";
 
 type CatalogAugment = LocalizedNameRecord &
   LocalizedDescriptionRecord & {
@@ -41,7 +42,7 @@ export async function generateMetadata({
 
 /**
  * Augments (Broadcast): every live augment with its win and pick rate across
- * all champions and 24H change, rarity tabs plus a Retired tab, sorting, and
+ * all champions and their change since the previous update, rarity tabs plus a Retired tab, sorting, and
  * an expandable row with the effect, this patch's change cards and the
  * members' synergy panel. Statistics come from the internal feed when the
  * page is built and vanish from the next build/deploy with the kill switch;
@@ -55,6 +56,7 @@ export default async function AugmentsPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("augList");
+  const tb = await getTranslations("bc");
 
   const [{ augments }, clocks] = await Promise.all([
     readAugmentsFile<{ augments: CatalogAugment[] }>(),
@@ -100,15 +102,16 @@ export default async function AugmentsPage({
   const tHome = await getTranslations("home");
   // Same rule as Home: were these rates measured before the live patch (whose changes the badges show)?
   const predates = !!stats?.dataDate && !!patch && patchDataState(stats.dataDate, patchStartOf(patch)).predates;
-  const statsDate = stats?.dataDate
-    ? new Date(`${stats.dataDate}T12:00:00Z`).toLocaleDateString(locale, { month: "short", day: "numeric", timeZone: "UTC" })
-    : null;
+  const statsDate = stats?.dataDate ? shortMonthDay(stats.dataDate, locale) : null;
+  // the 24H-style change is against the previous update, which may be a few days back
+  const deltaTitle = stats?.previousDate ? tb("deltaSince", { date: shortMonthDay(stats.previousDate, locale) }) : null;
 
   return (
     <BroadcastAugmentList
       rows={rows}
       patch={patch}
       statsOn={!!stats}
+      deltaTitle={deltaTitle}
       header={
         <>
           <div className="bc-kicker">
@@ -118,6 +121,7 @@ export default async function AugmentsPage({
           <p className="mt-3.5 max-w-[560px] text-[15.5px] leading-normal text-[var(--color-text-secondary)]">
             {stats ? t(providerMessageKey("lead", getStatsProvider())) : t("leadNoStats")}
           </p>
+          {deltaTitle && <p className="mt-2 max-w-[560px] text-[13.5px] leading-normal text-[var(--color-text-muted)]">▲▼ {deltaTitle}</p>}
           {/* the patch-change badges below are this patch's; say when the rates were measured before it */}
           {predates && stats?.dataDate && patch && (
             <p className="mt-2 max-w-[560px] text-[13.5px] leading-normal text-[var(--color-text-muted)]">

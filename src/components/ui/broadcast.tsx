@@ -22,9 +22,33 @@ export function Delta({ value, className = "", title }: { value: number | null |
   );
 }
 
+/**
+ * Head of a change column. The change is measured against the previous data
+ * update, which is not always a day back, so the head says Δ and the tooltip
+ * (and screen readers) name the date. Empty when nothing was comparable.
+ */
+export function DeltaHead({ title }: { title?: string | null }) {
+  if (!title) return <span />;
+  return (
+    <span title={title}>
+      <span aria-hidden="true">Δ</span>
+      <span className="sr-only">{title}</span>
+    </span>
+  );
+}
+
 /** Tier group label ("God Tier / S+" …): Barlow Condensed 800, uppercase, tinted. */
 export function TierLabel({ tier, children }: { tier: string; children: React.ReactNode }) {
   return <span className={`tier-label ${tierBadgeClass(tier)}`}>{children}</span>;
+}
+
+/**
+ * A patch-change badge ("26.21 Balance"): Oswald like the tier badges, tinted
+ * by what changed (balance violet, hotfix orange, bug fix and update gray).
+ * The augment list row and its change card wear the same one.
+ */
+export function ChangeBadge({ kind, children }: { kind: string; children: React.ReactNode }) {
+  return <span className={`chg-badge chg-${["balance", "hotfix", "bugfix"].includes(kind) ? kind : "update"}`}>{children}</span>;
 }
 
 /** Mini tier badge ("S+"). */
