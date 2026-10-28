@@ -24,7 +24,9 @@
     "more": "Thêm",
     "closeMore": "Đóng menu",
     "mainNav": "Chính",
-    "sectionsNav": "Mục"
+    "sectionsNav": "Mục",
+    "overlay": "Overlay",
+    "signIn": "Đăng nhập"
   },
   "footer": {
     "tagline": "Bộ não ra quyết định ARAM Mayhem của bạn.",
@@ -32,7 +34,6 @@
     "accountTitle": "Tài khoản",
     "legalTitle": "Pháp lý",
     "membership": "Thành viên",
-    "signIn": "Đăng nhập",
     "about": "Giới thiệu",
     "privacy": "Quyền riêng tư",
     "terms": "Điều khoản",
@@ -1145,7 +1146,11 @@
     "privacyAds": "Các trang công khai có thể hiển thị quảng cáo Google AdSense, tùy theo lựa chọn đồng ý của bạn.",
     "privacyCollector": "Trình thu thập tùy chọn trên máy tính chỉ tải lên dữ liệu trận đấu đã ẩn danh — không bao giờ có Riot ID, tên hay nội dung trò chuyện của bạn.",
     "privacyRetention": "Dữ liệu tải lên thô bị xóa sau 30 ngày; chỉ dữ liệu tổng hợp đã ẩn danh được lưu lâu dài.",
-    "historyRow": "Vòng {round} · {mode} · {date}"
+    "historyRow": "Vòng {round} · {mode} · {date}",
+    "overlayTitle": "Overlay",
+    "overlayHasAccess": "Quyền truy cập của bạn có overlay cho Windows.",
+    "overlayNoAccess": "Overlay cho Windows đang mở cho người thử nghiệm. Mã thử nghiệm sẽ mở khóa bản tải.",
+    "overlayOpen": "Đến trang overlay"
   },
   "companion": {
     "title": "Đồng hành",
@@ -1436,7 +1441,21 @@
     "free_hide": "Alt + O để ẩn",
     "rules": "Overlay chỉ vẽ khung riêng của nó, không hiện quảng cáo hay lời mời nâng cấp trong trận, và chỉ làm nổi bật hạng chứ không chọn thay bạn.",
     "download": "Tải cho Windows",
-    "notYet": "Chưa có."
+    "notYet": "Chưa có.",
+    "getTitle": "Tải overlay",
+    "stepSignIn": "Đăng nhập",
+    "stepCode": "Mã thử nghiệm",
+    "stepDownload": "Tải xuống",
+    "signInBody": "Overlay đang thử nghiệm. Đăng nhập bằng Google, rồi nhập mã thử nghiệm của bạn.",
+    "codeBody": "Người thử nghiệm dùng overlay miễn phí. Nhập mã bạn đã nhận.",
+    "requestCode": "Chưa có mã? Xin mã →",
+    "readyBody": "Xong. Tải trình cài đặt và chạy nó.",
+    "accessUntil": "Truy cập đến {date}.",
+    "setupTitle": "Trước trận đầu tiên",
+    "setupBorderless": "Trong cài đặt hình ảnh của Liên Minh, đặt Chế độ cửa sổ thành Không viền. Ở chế độ toàn màn hình overlay sẽ bị ẩn.",
+    "setupFront": "Overlay chỉ hiển thị khi Liên Minh là cửa sổ ở phía trước.",
+    "setupSmartScreen": "Nếu Windows SmartScreen cảnh báo về trình cài đặt, chọn Thông tin thêm, rồi Vẫn chạy.",
+    "accountLink": "Tài khoản của bạn →"
   },
   "member": {
     "seePlans": "xem các gói",
@@ -1468,7 +1487,9 @@
     "advisorBody": "Chấm điểm ba Lõi Nâng Cấp được đưa ra, theo tướng và vòng của bạn. Chỉ dành cho thành viên.",
     "open": "Mở →",
     "headlinersTitle": "Nghệ Sĩ Chính",
-    "headlinersBody": "Mọi ban nhạc trong Mayhem và luật nó thêm vào trận đấu."
+    "headlinersBody": "Mọi ban nhạc trong Mayhem và luật nó thêm vào trận đấu.",
+    "overlayTitle": "Overlay",
+    "overlayBody": "Điểm xếp hạng trên thẻ Lõi Nâng Cấp ngay trong trận, cho Windows. Hiện chỉ dành cho người thử nghiệm."
   },
   "bc": {
     "rarity": {

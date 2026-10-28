@@ -24,7 +24,9 @@
     "more": "更多",
     "closeMore": "關閉選單",
     "mainNav": "主要導覽",
-    "sectionsNav": "分區"
+    "sectionsNav": "分區",
+    "overlay": "覆蓋層",
+    "signIn": "登入"
   },
   "home": {
     "hero": "wasfun.lol",
@@ -1063,7 +1065,11 @@
     "privacyCollector": "選用的桌面採集器只上傳去識別化的對局資料，絕不含你的 Riot ID、名稱或聊天。",
     "privacyRetention": "原始上傳於 30 天後刪除；僅長期保留去識別化的彙整資料。",
     "signInCta": "使用 Google 登入",
-    "historyRow": "第 {round} 回合 · {mode} · {date}"
+    "historyRow": "第 {round} 回合 · {mode} · {date}",
+    "overlayTitle": "覆蓋層",
+    "overlayHasAccess": "你的權限包含 Windows 覆蓋層。",
+    "overlayNoAccess": "Windows 覆蓋層目前開放給測試者。輸入測試碼即可下載。",
+    "overlayOpen": "前往覆蓋層"
   },
   "companion": {
     "title": "夥伴",
@@ -1101,7 +1107,6 @@
     "accountTitle": "帳號",
     "legalTitle": "法律",
     "membership": "會員",
-    "signIn": "登入",
     "about": "關於",
     "privacy": "隱私權",
     "terms": "服務條款",
@@ -1436,7 +1441,21 @@
     "free_hide": "Alt + O 隱藏",
     "rules": "覆蓋層只繪製自己的面板，遊戲中不顯示廣告或升級提示，只標示評級、不替你選擇。",
     "download": "下載 Windows 版",
-    "notYet": "尚未提供。"
+    "notYet": "尚未提供。",
+    "getTitle": "取得覆蓋層",
+    "stepSignIn": "登入",
+    "stepCode": "測試碼",
+    "stepDownload": "下載",
+    "signInBody": "覆蓋層正在測試中。請先用 Google 登入，再輸入測試碼。",
+    "codeBody": "測試者可免費使用覆蓋層。請輸入你收到的代碼。",
+    "requestCode": "還沒有代碼？申請一個 →",
+    "readyBody": "準備就緒。下載安裝程式並執行。",
+    "accessUntil": "可使用至 {date}。",
+    "setupTitle": "第一場之前",
+    "setupBorderless": "在英雄聯盟的影像設定中，把視窗模式設為「無邊框」。全螢幕模式下覆蓋層不會顯示。",
+    "setupFront": "只有當英雄聯盟是最前面的視窗時，覆蓋層才會顯示。",
+    "setupSmartScreen": "如果 Windows SmartScreen 對安裝程式發出警告，請選擇「其他資訊」，再選「仍要執行」。",
+    "accountLink": "你的帳號 →"
   },
   "member": {
     "seePlans": "查看方案",
@@ -1468,7 +1487,9 @@
     "advisorBody": "依你的英雄與回合，為三個增幅裝置選項評分。會員限定。",
     "open": "開啟 →",
     "headlinersTitle": "主秀英雄",
-    "headlinersBody": "每個隨機單中：大混戰樂團，以及它為對局加入的規則。"
+    "headlinersBody": "每個隨機單中：大混戰樂團，以及它為對局加入的規則。",
+    "overlayTitle": "覆蓋層",
+    "overlayBody": "在遊戲中的增幅裝置卡上顯示評級，適用於 Windows。目前僅限測試者。"
   },
   "bc": {
     "rarity": {

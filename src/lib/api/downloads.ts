@@ -22,14 +22,14 @@ export function availableOverlayPlatforms(
 }
 
 /**
- * Where a browser lands when the route refuses. A person who clicked a
- * download button gets a page they can act on (sign in, get a code) instead
+ * Where a browser lands when the route refuses: the overlay page, whose
+ * "Get the overlay" steps say what is missing (sign in, a tester code) instead
  * of a raw JSON body; programmatic callers still get the JSON.
  */
 const REFUSAL_PAGES: Record<number, string> = {
-  401: "/account",
-  403: "/membership#code",
-  503: "/account",
+  401: "/overlay#get",
+  403: "/overlay#get",
+  503: "/overlay#get",
 };
 
 function wantsHtml(request: Request): boolean {

@@ -24,7 +24,9 @@
     "more": "Plus",
     "closeMore": "Fermer le menu",
     "mainNav": "Principal",
-    "sectionsNav": "Rubriques"
+    "sectionsNav": "Rubriques",
+    "overlay": "Overlay",
+    "signIn": "Se connecter"
   },
   "footer": {
     "tagline": "Votre moteur de décision pour ARAM Mayhem.",
@@ -32,7 +34,6 @@
     "accountTitle": "Compte",
     "legalTitle": "Mentions légales",
     "membership": "Adhésion",
-    "signIn": "Se connecter",
     "about": "À propos",
     "privacy": "Confidentialité",
     "terms": "Conditions",
@@ -1145,7 +1146,11 @@
     "privacyAds": "Les pages publiques peuvent afficher des publicités Google AdSense, selon votre choix de consentement.",
     "privacyCollector": "Le collecteur de bureau facultatif n'envoie que des données de partie anonymisées, jamais votre Riot ID, votre nom ni votre chat.",
     "privacyRetention": "Les envois bruts sont supprimés au bout de 30 jours ; seuls les agrégats anonymisés sont conservés à long terme.",
-    "historyRow": "Manche {round} · {mode} · {date}"
+    "historyRow": "Manche {round} · {mode} · {date}",
+    "overlayTitle": "Overlay",
+    "overlayHasAccess": "Votre accès comprend l'overlay Windows.",
+    "overlayNoAccess": "L'overlay Windows est ouvert aux testeurs. Un code testeur débloque le téléchargement.",
+    "overlayOpen": "Aller à l'overlay"
   },
   "companion": {
     "title": "Compagnon",
@@ -1436,7 +1441,21 @@
     "free_hide": "Alt + O pour le masquer",
     "rules": "L'overlay n'affiche que ses propres panneaux, ne montre ni publicité ni incitation à passer à une offre supérieure en jeu, et met en avant les notes sans choisir à votre place.",
     "download": "Télécharger pour Windows",
-    "notYet": "Pas encore disponible."
+    "notYet": "Pas encore disponible.",
+    "getTitle": "Obtenir l'overlay",
+    "stepSignIn": "Connexion",
+    "stepCode": "Code testeur",
+    "stepDownload": "Téléchargement",
+    "signInBody": "L'overlay est en test. Connectez-vous avec Google, puis saisissez votre code testeur.",
+    "codeBody": "Les testeurs utilisent l'overlay gratuitement. Saisissez le code que vous avez reçu.",
+    "requestCode": "Pas encore de code ? Demandez-en un →",
+    "readyBody": "C'est bon. Téléchargez l'installateur et lancez-le.",
+    "accessUntil": "Accès jusqu'au {date}.",
+    "setupTitle": "Avant votre première partie",
+    "setupBorderless": "Dans les paramètres vidéo de League, réglez le Mode fenêtré sur Sans bordure. En plein écran, l'overlay est masqué.",
+    "setupFront": "L'overlay ne s'affiche que lorsque League est la fenêtre au premier plan.",
+    "setupSmartScreen": "Si Windows SmartScreen avertit au sujet de l'installateur, choisissez Informations complémentaires, puis Exécuter quand même.",
+    "accountLink": "Votre compte →"
   },
   "member": {
     "seePlans": "voir les offres",
@@ -1468,7 +1487,9 @@
     "advisorBody": "Évaluez les trois augments proposés, pour votre champion et votre manche. Réservé aux membres.",
     "open": "Ouvrir →",
     "headlinersTitle": "Têtes d'affiche",
-    "headlinersBody": "Chaque groupe de Mayhem et la règle qu'il ajoute à la partie."
+    "headlinersBody": "Chaque groupe de Mayhem et la règle qu'il ajoute à la partie.",
+    "overlayTitle": "Overlay",
+    "overlayBody": "Des notes sur vos cartes d'augment en jeu, pour Windows. Réservé aux testeurs pour l'instant."
   },
   "bc": {
     "rarity": {

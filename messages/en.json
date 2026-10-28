@@ -24,7 +24,9 @@
     "more": "More",
     "closeMore": "Close menu",
     "mainNav": "Main",
-    "sectionsNav": "Sections"
+    "sectionsNav": "Sections",
+    "overlay": "Overlay",
+    "signIn": "Sign in"
   },
   "footer": {
     "tagline": "Your ARAM Mayhem decision engine.",
@@ -32,7 +34,6 @@
     "accountTitle": "Account",
     "legalTitle": "Legal",
     "membership": "Membership",
-    "signIn": "Sign in",
     "about": "About",
     "privacy": "Privacy",
     "terms": "Terms",
@@ -1145,7 +1146,11 @@
     "privacyAds": "Public pages may show Google AdSense ads, gated behind your consent choice.",
     "privacyCollector": "The optional desktop collector uploads only de-identified match data — never your Riot ID, name, or chat.",
     "privacyRetention": "Raw uploads are deleted after 30 days; only de-identified aggregates are kept long-term.",
-    "historyRow": "Round {round} · {mode} · {date}"
+    "historyRow": "Round {round} · {mode} · {date}",
+    "overlayTitle": "Overlay",
+    "overlayHasAccess": "Your access includes the Windows overlay.",
+    "overlayNoAccess": "The Windows overlay is open to testers. A tester code unlocks the download.",
+    "overlayOpen": "Go to the overlay"
   },
   "companion": {
     "title": "Companion",
@@ -1436,7 +1441,21 @@
     "free_hide": "Alt + O hides it",
     "rules": "The overlay draws only its own panels, shows no ads or upgrade prompts in game, and highlights grades without choosing for you.",
     "download": "Download for Windows",
-    "notYet": "Not available yet."
+    "notYet": "Not available yet.",
+    "getTitle": "Get the overlay",
+    "stepSignIn": "Sign in",
+    "stepCode": "Tester code",
+    "stepDownload": "Download",
+    "signInBody": "The overlay is in testing. Sign in with Google, then enter your tester code.",
+    "codeBody": "Testers use the overlay free. Enter the code you were sent.",
+    "requestCode": "No code yet? Ask for one →",
+    "readyBody": "You're in. Download the installer and run it.",
+    "accessUntil": "Access until {date}.",
+    "setupTitle": "Before your first game",
+    "setupBorderless": "In League's video settings, set Window Mode to Borderless. Fullscreen hides the overlay.",
+    "setupFront": "The overlay draws only while League is the window in front.",
+    "setupSmartScreen": "If Windows SmartScreen warns about the installer, choose More info, then Run anyway.",
+    "accountLink": "Your account →"
   },
   "member": {
     "seePlans": "see plans",
@@ -1468,7 +1487,9 @@
     "advisorBody": "Score the three augments you are offered, for your champion and round. Members only.",
     "open": "Open →",
     "headlinersTitle": "Headliners",
-    "headlinersBody": "Every Mayhem band and the rule it adds to a game."
+    "headlinersBody": "Every Mayhem band and the rule it adds to a game.",
+    "overlayTitle": "Overlay",
+    "overlayBody": "Grades on your augment cards in game, for Windows. Testers only for now."
   },
   "bc": {
     "rarity": {

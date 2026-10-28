@@ -24,7 +24,9 @@
     "more": "Daha fazla",
     "closeMore": "Menüyü kapat",
     "mainNav": "Ana menü",
-    "sectionsNav": "Bölümler"
+    "sectionsNav": "Bölümler",
+    "overlay": "Katman",
+    "signIn": "Giriş yap"
   },
   "footer": {
     "tagline": "ARAM: Şamata karar motorun.",
@@ -32,7 +34,6 @@
     "accountTitle": "Hesap",
     "legalTitle": "Yasal",
     "membership": "Üyelik",
-    "signIn": "Giriş yap",
     "about": "Hakkında",
     "privacy": "Gizlilik",
     "terms": "Koşullar",
@@ -1145,7 +1146,11 @@
     "privacyAds": "Herkese açık sayfalar, onay tercihine bağlı olarak Google AdSense reklamları gösterebilir.",
     "privacyCollector": "İsteğe bağlı masaüstü toplayıcı yalnızca kimliksizleştirilmiş maç verilerini yükler; Riot ID'ni, adını veya sohbetini asla yüklemez.",
     "privacyRetention": "Ham yüklemeler 30 gün sonra silinir; uzun vadede yalnızca kimliksizleştirilmiş toplu veriler saklanır.",
-    "historyRow": "{round}. Tur · {mode} · {date}"
+    "historyRow": "{round}. Tur · {mode} · {date}",
+    "overlayTitle": "Katman",
+    "overlayHasAccess": "Erişimin Windows katmanını kapsıyor.",
+    "overlayNoAccess": "Windows katmanı test kullanıcılarına açık. Test kodu indirmeyi açar.",
+    "overlayOpen": "Katmana git"
   },
   "companion": {
     "title": "Yardımcı",
@@ -1436,7 +1441,21 @@
     "free_hide": "Alt + O ile gizlenir",
     "rules": "Katman yalnızca kendi panellerini çizer, oyun içinde reklam veya yükseltme teklifi göstermez ve senin yerine seçim yapmadan notları vurgular.",
     "download": "Windows için indir",
-    "notYet": "Henüz kullanılamıyor."
+    "notYet": "Henüz kullanılamıyor.",
+    "getTitle": "Katmanı edin",
+    "stepSignIn": "Giriş yap",
+    "stepCode": "Test kodu",
+    "stepDownload": "İndir",
+    "signInBody": "Katman test aşamasında. Google ile giriş yap, ardından test kodunu gir.",
+    "codeBody": "Test kullanıcıları katmanı ücretsiz kullanır. Sana gönderilen kodu gir.",
+    "requestCode": "Henüz kodun yok mu? İste →",
+    "readyBody": "Hazırsın. Yükleyiciyi indir ve çalıştır.",
+    "accessUntil": "Erişim {date} tarihine kadar.",
+    "setupTitle": "İlk oyunundan önce",
+    "setupBorderless": "League'in görüntü ayarlarında Pencere Modu'nu Kenarlıksız yap. Tam ekranda katman görünmez.",
+    "setupFront": "Katman yalnızca League öndeki pencereyken çizilir.",
+    "setupSmartScreen": "Windows SmartScreen yükleyici için uyarırsa Daha fazla bilgi'yi, ardından Yine de çalıştır'ı seç.",
+    "accountLink": "Hesabın →"
   },
   "member": {
     "seePlans": "planları gör",
@@ -1468,7 +1487,9 @@
     "advisorBody": "Sana sunulan üç eklentiyi şampiyonuna ve turuna göre puanla. Yalnızca üyeler.",
     "open": "Aç →",
     "headlinersTitle": "Assolistler",
-    "headlinersBody": "Şamata'daki her grup ve maça eklediği kural."
+    "headlinersBody": "Şamata'daki her grup ve maça eklediği kural.",
+    "overlayTitle": "Katman",
+    "overlayBody": "Oyun içinde eklenti kartlarında notlar, Windows için. Şimdilik yalnızca test kullanıcılarına açık."
   },
   "bc": {
     "rarity": {

@@ -15,7 +15,7 @@ export const NAV_ITEMS = [
   { href: "/augments", key: "augments", match: ["/augments"] },
   { href: "/plan", key: "plan", match: ["/plan", "/pick", "/plans", PLAN_TAB] },
   { href: "/patch-notes", key: "patch", match: ["/patch-notes"] },
-  { href: "/tools", key: "tools", match: ["/tools", "/items", "/damage-sim"] },
+  { href: "/tools", key: "tools", match: ["/tools", "/items", "/damage-sim", "/overlay"] },
 ] as const;
 
 export function isNavActive(pathname: string, match: readonly (string | RegExp)[]): boolean {

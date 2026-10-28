@@ -24,7 +24,9 @@
     "more": "Mais",
     "closeMore": "Fechar menu",
     "mainNav": "Principal",
-    "sectionsNav": "Seções"
+    "sectionsNav": "Seções",
+    "overlay": "Overlay",
+    "signIn": "Entrar"
   },
   "footer": {
     "tagline": "Seu motor de decisões para o ARAM: Desordem.",
@@ -32,7 +34,6 @@
     "accountTitle": "Conta",
     "legalTitle": "Jurídico",
     "membership": "Assinatura",
-    "signIn": "Entrar",
     "about": "Sobre",
     "privacy": "Privacidade",
     "terms": "Termos",
@@ -1145,7 +1146,11 @@
     "privacyAds": "As páginas públicas podem exibir anúncios do Google AdSense, conforme a sua escolha de consentimento.",
     "privacyCollector": "O coletor opcional para computador envia só dados de partidas sem identificação — nunca seu Riot ID, nome ou chat.",
     "privacyRetention": "Os envios brutos são excluídos após 30 dias; só agregados sem identificação são mantidos a longo prazo.",
-    "historyRow": "Rodada {round} · {mode} · {date}"
+    "historyRow": "Rodada {round} · {mode} · {date}",
+    "overlayTitle": "Overlay",
+    "overlayHasAccess": "Seu acesso inclui o overlay para Windows.",
+    "overlayNoAccess": "O overlay para Windows está aberto a testadores. Um código de testador libera o download.",
+    "overlayOpen": "Ir para o overlay"
   },
   "companion": {
     "title": "Companheiro",
@@ -1436,7 +1441,21 @@
     "free_hide": "Alt + O oculta o overlay",
     "rules": "O overlay exibe só os próprios painéis, não mostra anúncios nem pedidos de upgrade no jogo e destaca notas sem escolher por você.",
     "download": "Baixar para Windows",
-    "notYet": "Ainda não disponível."
+    "notYet": "Ainda não disponível.",
+    "getTitle": "Baixe o overlay",
+    "stepSignIn": "Entrar",
+    "stepCode": "Código de testador",
+    "stepDownload": "Baixar",
+    "signInBody": "O overlay está em teste. Entre com o Google e depois digite seu código de testador.",
+    "codeBody": "Testadores usam o overlay de graça. Digite o código que você recebeu.",
+    "requestCode": "Ainda sem código? Peça um →",
+    "readyBody": "Tudo certo. Baixe o instalador e execute-o.",
+    "accessUntil": "Acesso até {date}.",
+    "setupTitle": "Antes da sua primeira partida",
+    "setupBorderless": "Nas configurações de vídeo do League, defina o Modo de janela como Sem bordas. Em tela cheia o overlay fica oculto.",
+    "setupFront": "O overlay só aparece enquanto o League é a janela em primeiro plano.",
+    "setupSmartScreen": "Se o Windows SmartScreen avisar sobre o instalador, escolha Mais informações e depois Executar assim mesmo.",
+    "accountLink": "Sua conta →"
   },
   "member": {
     "seePlans": "ver planos",
@@ -1468,7 +1487,9 @@
     "advisorBody": "Avalie os três Aprimoramentos oferecidos a você, para o seu campeão e a sua rodada. Só para assinantes.",
     "open": "Abrir →",
     "headlinersTitle": "Headliners",
-    "headlinersBody": "Cada banda do ARAM: Desordem e a regra que ela adiciona à partida."
+    "headlinersBody": "Cada banda do ARAM: Desordem e a regra que ela adiciona à partida.",
+    "overlayTitle": "Overlay",
+    "overlayBody": "Notas nas suas cartas de Aprimoramento durante a partida, para Windows. Por enquanto, só para testadores."
   },
   "bc": {
     "rarity": {

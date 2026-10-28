@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { usePathname, Link } from "@/i18n/navigation";
 import { PLAN_TAB, isNavActive } from "@/components/ui/nav-config";
+import { useSignedIn } from "@/lib/plans/usePlan";
 
 const TABS = [
   { href: "/", key: "home", match: [] as string[] },
@@ -17,6 +18,7 @@ const TABS = [
 const MORE_LINKS = [
   { href: "/patch-notes", key: "patchNotes" },
   { href: "/tools", key: "tools" },
+  { href: "/overlay", key: "overlay" },
   { href: "/advisor", key: "advisor" },
   { href: "/membership", key: "membership" },
   { href: "/account", key: "account" },
@@ -27,6 +29,9 @@ export function MobileTabBar() {
   const t = useTranslations("nav");
   const pathname = usePathname();
   const [moreOpen, setMoreOpen] = useState(false);
+  const signedIn = useSignedIn();
+  // A page that lives in the More sheet lights the More tab, so the bar never shows nothing selected.
+  const inMore = MORE_LINKS.some((item) => isNavActive(pathname, [item.href]));
 
   const isActive = (href: string, match: readonly (string | RegExp)[]) =>
     href === "/" ? pathname === "/" : isNavActive(pathname, match);
@@ -53,16 +58,22 @@ export function MobileTabBar() {
             aria-label={t("more")}
             className="fixed inset-x-0 bottom-[calc(64px+env(safe-area-inset-bottom))] z-[51] border-t border-[var(--color-border-hover)] bg-[var(--color-bg-card)] px-4 pb-3 pt-1.5 md:hidden"
           >
-            {MORE_LINKS.map((item) => (
-              <Link
-                key={item.key}
-                href={item.href}
-                onClick={() => setMoreOpen(false)}
-                className="flex h-[54px] items-center justify-between border-b border-[var(--color-border-default)] font-display text-[19px] font-bold uppercase leading-none tracking-[.06em] text-[var(--color-text-primary)]"
-              >
-                {t(item.key)}
-              </Link>
-            ))}
+            {MORE_LINKS.map((item) => {
+              const here = isNavActive(pathname, [item.href]);
+              return (
+                <Link
+                  key={item.key}
+                  href={item.href}
+                  aria-current={here ? "page" : undefined}
+                  onClick={() => setMoreOpen(false)}
+                  className="flex h-[54px] items-center justify-between border-b border-[var(--color-border-default)] font-display text-[19px] font-bold uppercase leading-none tracking-[.06em] text-[var(--color-text-primary)]"
+                >
+                  {/* Signed out, the account row is where you sign in: say so. */}
+                  {item.key === "account" && signedIn === false ? t("signIn") : t(item.key)}
+                  {here && <span aria-hidden="true" className="h-1.5 w-1.5 bg-[var(--color-neon-primary)]" />}
+                </Link>
+              );
+            })}
           </div>
         </>
       )}
@@ -81,8 +92,8 @@ export function MobileTabBar() {
             </Link>
           );
         })}
-        <button type="button" aria-expanded={moreOpen} onClick={() => setMoreOpen((v) => !v)} className={tabClass(moreOpen)}>
-          {dot(moreOpen)}
+        <button type="button" aria-expanded={moreOpen} onClick={() => setMoreOpen((v) => !v)} className={tabClass(moreOpen || inMore)}>
+          {dot(moreOpen || inMore)}
           {t("more")}
         </button>
       </nav>

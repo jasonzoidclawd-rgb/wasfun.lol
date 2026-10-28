@@ -24,7 +24,9 @@
     "more": "Más",
     "closeMore": "Cerrar menú",
     "mainNav": "Principal",
-    "sectionsNav": "Secciones"
+    "sectionsNav": "Secciones",
+    "overlay": "Superposición",
+    "signIn": "Iniciar sesión"
   },
   "footer": {
     "tagline": "Tu motor de decisiones para ARAM: Caos.",
@@ -32,7 +34,6 @@
     "accountTitle": "Cuenta",
     "legalTitle": "Legal",
     "membership": "Membresía",
-    "signIn": "Iniciar sesión",
     "about": "Acerca de",
     "privacy": "Privacidad",
     "terms": "Términos",
@@ -1145,7 +1146,11 @@
     "privacyAds": "Las páginas públicas pueden mostrar anuncios de Google AdSense, sujetos a tu elección de consentimiento.",
     "privacyCollector": "El recolector de escritorio opcional solo sube datos de partidas anonimizados; nunca tu Riot ID, tu nombre ni tu chat.",
     "privacyRetention": "Los datos subidos sin procesar se eliminan después de 30 días; a largo plazo solo se conservan agregados anonimizados.",
-    "historyRow": "Ronda {round} · {mode} · {date}"
+    "historyRow": "Ronda {round} · {mode} · {date}",
+    "overlayTitle": "Superposición",
+    "overlayHasAccess": "Tu acceso incluye la superposición para Windows.",
+    "overlayNoAccess": "La superposición para Windows está abierta a probadores. Un código de probador desbloquea la descarga.",
+    "overlayOpen": "Ir a la superposición"
   },
   "companion": {
     "title": "Compañero",
@@ -1436,7 +1441,21 @@
     "free_hide": "Alt + O la oculta",
     "rules": "La superposición solo dibuja sus propios paneles, no muestra anuncios ni avisos para mejorar tu plan durante la partida, y resalta las letras sin elegir por ti.",
     "download": "Descargar para Windows",
-    "notYet": "Aún no está disponible."
+    "notYet": "Aún no está disponible.",
+    "getTitle": "Consigue la superposición",
+    "stepSignIn": "Inicia sesión",
+    "stepCode": "Código de probador",
+    "stepDownload": "Descarga",
+    "signInBody": "La superposición está en pruebas. Inicia sesión con Google y luego introduce tu código de probador.",
+    "codeBody": "Los probadores usan la superposición gratis. Introduce el código que recibiste.",
+    "requestCode": "¿Aún no tienes código? Pide uno →",
+    "readyBody": "Ya tienes acceso. Descarga el instalador y ejecútalo.",
+    "accessUntil": "Acceso hasta el {date}.",
+    "setupTitle": "Antes de tu primera partida",
+    "setupBorderless": "En la configuración de video de League, pon el Modo de ventana en Sin bordes. En pantalla completa la superposición no se ve.",
+    "setupFront": "La superposición solo se dibuja mientras League es la ventana en primer plano.",
+    "setupSmartScreen": "Si Windows SmartScreen avisa sobre el instalador, elige Más información y luego Ejecutar de todas formas.",
+    "accountLink": "Tu cuenta →"
   },
   "member": {
     "seePlans": "ver planes",
@@ -1468,7 +1487,9 @@
     "advisorBody": "Evalúa los tres aumentos que te ofrecen, para tu campeón y tu ronda. Solo miembros.",
     "open": "Abrir →",
     "headlinersTitle": "Artistas principales",
-    "headlinersBody": "Cada banda de ARAM: Caos y la regla que añade a la partida."
+    "headlinersBody": "Cada banda de ARAM: Caos y la regla que añade a la partida.",
+    "overlayTitle": "Superposición",
+    "overlayBody": "Notas en tus cartas de aumento durante la partida, para Windows. Por ahora solo para probadores."
   },
   "bc": {
     "rarity": {

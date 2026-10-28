@@ -7,10 +7,17 @@ import { routing, type Locale } from "@/i18n/routing";
 import { CmdKSearch } from "@/components/dashboard/CmdKSearch";
 import { PlanCounter } from "@/components/champion-plans/PlanCounter";
 import { LOCALE_LABELS, Logo, NAV_ITEMS, isNavActive } from "@/components/ui/nav-config";
+import { usePlan, useSignedIn } from "@/lib/plans/usePlan";
 
 export function Navbar() {
   const t = useTranslations("nav");
   const pathname = usePathname();
+  // Same answer the plan counter already asked for: no extra request.
+  const signedIn = useSignedIn();
+  const plan = usePlan();
+  const member = plan === "member" || plan === "vip";
+  const onAccount = isNavActive(pathname, ["/account"]);
+  const onMembership = isNavActive(pathname, ["/membership"]);
 
   return (
     <header className="sticky top-0 z-30 flex min-h-[60px] flex-wrap items-center gap-x-6 border-b border-[var(--color-border-default)] bg-[rgba(11,10,16,0.96)] px-[clamp(16px,3vw,28px)] backdrop-blur-[10px]">
@@ -45,13 +52,23 @@ export function Navbar() {
         <LanguageMenu />
         <Link
           href="/account"
-          className="hidden font-display text-[15px] font-bold uppercase leading-none tracking-[.07em] text-[var(--color-text-primary)] hover:text-[var(--color-neon-primary)] md:flex"
+          aria-current={onAccount ? "page" : undefined}
+          className={`hidden h-full items-center font-display text-[15px] font-bold uppercase leading-none tracking-[.07em] text-[var(--color-text-primary)] hover:text-[var(--color-neon-primary)] md:flex ${
+            onAccount ? "shadow-[inset_0_-3px_0_var(--color-neon-primary)]" : ""
+          }`}
         >
-          {t("account")}
+          {signedIn === false ? t("signIn") : t("account")}
         </Link>
-        <Link href="/membership" className="bc-btn bc-btn-primary hidden h-9 px-4 text-[15px] md:inline-flex">
-          {t("membership")}
-        </Link>
+        {/* Members already have it: the call to action would only send them to a page that says so. */}
+        {!member && (
+          <Link
+            href="/membership"
+            aria-current={onMembership ? "page" : undefined}
+            className="bc-btn bc-btn-primary hidden h-9 px-4 text-[15px] md:inline-flex"
+          >
+            {t("membership")}
+          </Link>
+        )}
       </div>
     </header>
   );

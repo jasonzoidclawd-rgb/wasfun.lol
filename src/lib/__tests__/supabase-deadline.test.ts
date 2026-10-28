@@ -38,7 +38,7 @@ describe("withDeadline", () => {
 });
 
 describe("only pages that read the session refresh it", () => {
-  test.each(["/account", "/zh-TW/account", "/admin", "/membership", "/ko/membership", "/advisor", "/champions/ahri", "/ja/champions/ahri"])(
+  test.each(["/account", "/zh-TW/account", "/admin", "/membership", "/ko/membership", "/advisor", "/overlay", "/zh-TW/overlay", "/champions/ahri", "/ja/champions/ahri"])(
     "%s reads the session",
     (path) => expect(readsSession(path)).toBe(true),
   );

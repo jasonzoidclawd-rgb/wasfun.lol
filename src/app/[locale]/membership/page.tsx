@@ -140,7 +140,7 @@ export default async function MembershipPage({
               {viewer !== "anon" ? (
                 <RedeemForm
                   copy={{
-                    redeemTitle: tm("redeemTitle"),
+                    redeemTitle: "",
                     redeemPlaceholder: tm("redeemPlaceholder"),
                     redeemButton: tm("redeemButton"),
                     redeemSuccess: tm("redeemSuccess"),

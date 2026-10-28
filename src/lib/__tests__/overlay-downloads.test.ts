@@ -108,38 +108,44 @@ describe("handleOverlayDownload", () => {
   });
 });
 
-describe("account page overlay download wiring", () => {
-  const source = readFileSync(
-    path.join(process.cwd(), "src/app/[locale]/account/page.tsx"),
-    "utf8",
-  );
+describe("overlay page is the one path to the download", () => {
+  const source = readFileSync(path.join(process.cwd(), "src/app/[locale]/overlay/page.tsx"), "utf8");
+  const account = readFileSync(path.join(process.cwd(), "src/app/[locale]/account/page.tsx"), "utf8");
 
   test("renders download buttons only behind active overlay download entitlement", () => {
     expect(source).toContain("pickActiveOverlayDownloadEntitlement");
-    expect(source).toContain("downloadVerdict.active");
-    expect(source).toContain("/api/downloads/overlay?platform=windows");
+    expect(source).toMatch(/step === "ready" \|\| step === "unknown"[\s\S]*\/api\/downloads\/overlay\?platform=windows/);
     expect(source).toContain("/api/downloads/overlay?platform=mac");
+  });
+
+  test("walks a signed-out visitor to sign-in and a signed-in one without access to the code form", () => {
+    expect(source).toMatch(/step === "anon"[\s\S]*<GoogleSignInButton next="\/overlay"/);
+    expect(source).toMatch(/step === "locked"[\s\S]*<RedeemForm/);
   });
 
   test("offers a platform only when its installer is configured, and says so when none is", () => {
     expect(source).toContain("availableOverlayPlatforms(");
     expect(source).toContain('platforms.includes("windows")');
     expect(source).toContain('platforms.includes("mac")');
-    expect(source).toContain('t("downloadUnavailable")');
+    expect(source).toContain('tm("downloadUnavailable")');
   });
 
   test("the device-link form waits for an overlay build that shows a code", () => {
     expect(source).toContain("deviceLinkEnabled() &&");
   });
 
-  test("the not-a-member link goes to the Membership page, not the gated Advisor", () => {
-    expect(source).not.toMatch(/href="\/advisor"/);
-    expect(source).toMatch(/href="\/membership"[\s\S]*lockedCta/);
+  test("the account page points at the overlay page instead of a second download block", () => {
+    expect(account).toMatch(/href="\/overlay"/);
+    expect(account).not.toContain("/api/downloads/overlay");
+    expect(account).not.toMatch(/href="\/advisor"/);
+    expect(account).toMatch(/href="\/membership"[\s\S]*lockedCta/);
   });
 
-  test("does not render direct artifact environment variables in account HTML", () => {
-    expect(source).not.toContain("MAYHEM_OVERLAY_WINDOWS_URL");
-    expect(source).not.toContain("MAYHEM_OVERLAY_MAC_URL");
+  test("does not render direct artifact environment variables in page HTML", () => {
+    for (const page of [source, account]) {
+      expect(page).not.toContain("MAYHEM_OVERLAY_WINDOWS_URL");
+      expect(page).not.toContain("MAYHEM_OVERLAY_MAC_URL");
+    }
   });
 });
 
@@ -157,22 +163,22 @@ describe("browser refusals land on a page", () => {
       headers: { accept: "text/html,application/xhtml+xml" },
     });
 
-  test("a signed-out click goes to the Account page to sign in", async () => {
+  test("a signed-out click goes to the overlay page's sign-in step", async () => {
     const response = await handleOverlayDownload(html("windows"), deps({ getUser: async () => null }));
     expect(response.status).toBe(303);
-    expect(response.headers.get("location")).toBe("https://wasfun.lol/account");
+    expect(response.headers.get("location")).toBe("https://wasfun.lol/overlay#get");
   });
 
-  test("a click without access goes to the code section of the Membership page", async () => {
+  test("a click without access goes to the overlay page's code step", async () => {
     const response = await handleOverlayDownload(html("windows"), deps({ listEntitlements: async () => [] }));
     expect(response.status).toBe(303);
-    expect(response.headers.get("location")).toBe("https://wasfun.lol/membership#code");
+    expect(response.headers.get("location")).toBe("https://wasfun.lol/overlay#get");
   });
 
-  test("an unconfigured installer sends the browser back to the Account page", async () => {
+  test("an unconfigured installer sends the browser back to the overlay page", async () => {
     const response = await handleOverlayDownload(html("mac"), deps({ artifactUrl: () => null }));
     expect(response.status).toBe(303);
-    expect(response.headers.get("location")).toBe("https://wasfun.lol/account");
+    expect(response.headers.get("location")).toBe("https://wasfun.lol/overlay#get");
   });
 
   test("a bad platform is still a JSON 400 even for a browser", async () => {
