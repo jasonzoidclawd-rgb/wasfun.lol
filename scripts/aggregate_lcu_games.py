@@ -273,7 +273,7 @@ def aggregate(matches: list[dict], patch: str) -> dict:
         "provenance": {
             "provider": "wasfun-tw-lcu",
             "lane": "internal shadow lane: never under public/, never blended row by row with ARAMKit",
-            "population": {"region": "TW", "queue": 2400},
+            "population": {"region": "TW", "queue": "ARAM: Mayhem (LCU queue 2400 or 3270, exported as 2400)"},
             "sampling": "snowball from one TW alt account's own history and friends list (scripts/lcu_crawler.py)",
         },
         "semantics": {

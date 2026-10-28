@@ -91,6 +91,19 @@ class PureHelpers(unittest.TestCase):
         self.assertEqual(crawler.mayhem_game_ids(HISTORY, "16.21"), ["7012345678", "7012345000"])
         self.assertEqual(crawler.mayhem_game_ids(HISTORY, None), ["7012345678", "7012345000", "7011111111"])
 
+    def test_queue_3270_is_mayhem_too(self):
+        # Jason's TW client reported Mayhem as queue 3270 on 2026-10-28
+        history = {"games": {"games": [
+            {"gameId": 1, "queueId": 3270, "gameVersion": "16.21.1"},
+            {"gameId": 2, "queueId": 2400, "gameVersion": "16.21.1"},
+            {"gameId": 3, "queueId": 450, "gameVersion": "16.21.1"},
+        ]}}
+        self.assertEqual(crawler.mayhem_game_ids(history, "16.21"), ["1", "2"])
+        export = sanitize({**GAME, "queueId": 3270})
+        self.assertEqual(export["queueId"], 2400)  # the contract's id for the mode
+        self.assertEqual({k: v for k, v in export.items() if k != "queueId"},
+                         {k: v for k, v in EXPECTED.items() if k != "queueId"})
+
     def test_game_hash_matches_the_overlay(self):
         # sanitize.rs: hex(sha256(gameId as a decimal string))
         self.assertEqual(crawler.game_hash(7012345678), hashlib.sha256(b"7012345678").hexdigest())
