@@ -20,10 +20,21 @@ export interface SafeMatchExport {
       damageToChampions: number;
     };
   }>;
+  /**
+   * The augment screens the uploader saw (overlay only, src-tauri/src/collector.rs).
+   * `round` is the screen's place in the game, not the client's slot order.
+   */
   contributorRounds?: Array<{
     round: 1 | 2 | 3 | 4 | 5 | 6;
-    offeredAugmentSlugs: string[];
+    /** Three cards left to right on the last screen; null for the one unread card. */
+    offeredAugmentSlugs: (string | null)[];
+    /** Earlier screens of this pick that rerolls replaced, oldest first. */
+    rerolledFrom?: (string | null)[][];
     selectedAugmentSlug?: string;
+    /** Seconds from the game's start to the first sight of the screen. */
+    offsetSeconds: number;
     ocrConfidence: number;
   }>;
+  /** The `slot` of the uploader's row; only alongside `contributorRounds`. */
+  contributorSlot?: string;
 }

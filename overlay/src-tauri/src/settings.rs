@@ -16,6 +16,9 @@ pub struct Settings {
     pub show_popup_on_detection: bool,
     pub overlay_enabled: bool,
     pub auto_check_updates: bool,
+    /// Add the champion's build paths to the game's shop 建議 tab as item sets
+    /// (`item_sets.rs`). The tray has the switch.
+    pub import_item_sets: bool,
 }
 
 impl Default for Settings {
@@ -24,6 +27,7 @@ impl Default for Settings {
             show_popup_on_detection: true,
             overlay_enabled: true,
             auto_check_updates: true,
+            import_item_sets: true,
         }
     }
 }
@@ -101,6 +105,7 @@ mod tests {
         assert!(settings.show_popup_on_detection);
         assert!(settings.overlay_enabled);
         assert!(settings.auto_check_updates);
+        assert!(settings.import_item_sets);
     }
 
     #[test]
@@ -118,6 +123,7 @@ mod tests {
             show_popup_on_detection: false,
             overlay_enabled: true,
             auto_check_updates: false,
+            import_item_sets: false,
         };
 
         let saved = state.set(wanted.clone()).unwrap();
@@ -133,6 +139,7 @@ mod tests {
         assert_eq!(on_disk["show_popup_on_detection"], false);
         assert_eq!(on_disk["overlay_enabled"], true);
         assert_eq!(on_disk["auto_check_updates"], false);
+        assert_eq!(on_disk["import_item_sets"], false);
     }
 
     #[test]
@@ -141,6 +148,7 @@ mod tests {
         assert!(!settings.overlay_enabled);
         assert!(settings.show_popup_on_detection);
         assert!(settings.auto_check_updates);
+        assert!(settings.import_item_sets);
     }
 
     #[test]

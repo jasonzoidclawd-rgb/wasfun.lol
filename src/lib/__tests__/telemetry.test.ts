@@ -4,9 +4,11 @@ import { gzipSync } from "node:zlib";
 import { describe, expect, test } from "vitest";
 import { parseBatch } from "../telemetry/validate";
 import {
+  ANONYMOUS_DAILY_GAMES,
   handleDeviceCode,
   handleDeviceExchange,
   handleDeviceLink,
+  handleDeviceRegister,
   handleTelemetryUpload,
   type TelemetryDeps,
 } from "../api/telemetry";
@@ -83,8 +85,8 @@ describe("parseBatch (server-side allowlist re-validation)", () => {
   test("accepts contributor rounds and drops ambiguous selections", () => {
     const withRounds = validMatch({
       contributorRounds: [
-        { round: 1, offeredAugmentSlugs: ["a", "b", "c"], selectedAugmentSlug: "b", ocrConfidence: 0.9 },
-        { round: 2, offeredAugmentSlugs: ["d", "e", "f"], ocrConfidence: 0.4 },
+        { round: 1, offeredAugmentSlugs: ["a", "b", "c"], selectedAugmentSlug: "b", offsetSeconds: 180, ocrConfidence: 0.9 },
+        { round: 2, offeredAugmentSlugs: ["d", "e", "f"], offsetSeconds: 420, ocrConfidence: 0.4 },
       ],
     });
     const result = parseBatch([withRounds]);
@@ -102,6 +104,7 @@ describe("parseBatch (server-side allowlist re-validation)", () => {
         round,
         offeredAugmentSlugs: ["a", "b", "c"],
         selectedAugmentSlug: "a",
+        offsetSeconds: round * 120,
         ocrConfidence: 0.9,
       })),
     });
@@ -111,7 +114,7 @@ describe("parseBatch (server-side allowlist re-validation)", () => {
       expect(result.matches[0].contributorRounds!.map((r) => r.round)).toEqual([1, 2, 3, 4, 5]);
     }
     const seventh = validMatch({
-      contributorRounds: [{ round: 7, offeredAugmentSlugs: ["a", "b", "c"], ocrConfidence: 0.9 }],
+      contributorRounds: [{ round: 7, offeredAugmentSlugs: ["a", "b", "c"], offsetSeconds: 900, ocrConfidence: 0.9 }],
     });
     expect(parseBatch([seventh]).ok).toBe(false);
   });
@@ -122,6 +125,7 @@ describe("parseBatch (server-side allowlist re-validation)", () => {
         round,
         offeredAugmentSlugs: ["a", "b", "c"],
         selectedAugmentSlug: "a",
+        offsetSeconds: round * 120,
         ocrConfidence: 0.9,
       })),
     });
@@ -130,6 +134,73 @@ describe("parseBatch (server-side allowlist re-validation)", () => {
     if (result.ok) {
       expect(result.matches[0].contributorRounds!.map((r) => r.round)).toEqual([1, 2, 3, 4, 5, 6]);
     }
+  });
+
+  test("rejects a game that could not have been played", () => {
+    const nine = validMatch();
+    nine.participants.pop();
+    const lopsided = validMatch();
+    lopsided.participants[5].team = 100;
+    const nobodyWon = validMatch();
+    nobodyWon.participants.forEach((p) => (p.won = false));
+    const mixed = validMatch();
+    mixed.participants[0].won = false;
+    const sameSlot = validMatch();
+    sameSlot.participants[1].slot = sameSlot.participants[0].slot;
+    const absurd = validMatch();
+    absurd.participants[0].stats.kills = 5000;
+    const tooLong = validMatch({ durationSeconds: 3 * 3600 });
+    for (const match of [nine, lopsided, nobodyWon, mixed, sameSlot, absurd, tooLong]) {
+      expect(parseBatch([match]).ok).toBe(false);
+    }
+  });
+
+  test("keeps the overlay's card order, one unread card, rerolls and the contributor's slot", () => {
+    const withRounds = validMatch({
+      contributorSlot: "s0",
+      contributorRounds: [
+        {
+          round: 1,
+          offeredAugmentSlugs: ["a", null, "c"],
+          rerolledFrom: [["a", "b", "c"]],
+          selectedAugmentSlug: "a",
+          offsetSeconds: 180,
+          ocrConfidence: 0.67,
+        },
+      ],
+    });
+    const result = parseBatch([withRounds]);
+    expect(result.ok).toBe(true);
+    if (result.ok) {
+      expect(result.matches[0].contributorSlot).toBe("s0");
+      expect(result.matches[0].contributorRounds![0]).toEqual({
+        round: 1,
+        offeredAugmentSlugs: ["a", null, "c"],
+        rerolledFrom: [["a", "b", "c"]],
+        selectedAugmentSlug: "a",
+        offsetSeconds: 180,
+        ocrConfidence: 0.67,
+      });
+    }
+  });
+
+  test("rejects rounds that do not fit the game", () => {
+    const round = { round: 1, offeredAugmentSlugs: ["a", "b", "c"], offsetSeconds: 180, ocrConfidence: 0.9 };
+    const bad = [
+      { ...round, offeredAugmentSlugs: ["a", null, null] },
+      { ...round, offeredAugmentSlugs: ["a", "b"] },
+      { ...round, selectedAugmentSlug: "z" },
+      { ...round, offsetSeconds: 99_999 },
+      { ...round, ocrConfidence: 2 },
+      { ...round, rerolledFrom: [["a", "b"]] },
+    ];
+    for (const entry of bad) {
+      expect(parseBatch([validMatch({ contributorRounds: [entry] })]).ok, JSON.stringify(entry)).toBe(false);
+    }
+    expect(parseBatch([validMatch({ contributorRounds: [round, round] })]).ok).toBe(false);
+    // A contributor slot needs rounds, and must be one of the game's rows.
+    expect(parseBatch([validMatch({ contributorSlot: "s0" })]).ok).toBe(false);
+    expect(parseBatch([validMatch({ contributorSlot: "nobody", contributorRounds: [round] })]).ok).toBe(false);
   });
 
   test("rejects empty and oversized batches", () => {
@@ -151,6 +222,8 @@ describe("telemetry upload handler", () => {
         stored.push(key);
       },
       recordBatch: async () => {},
+      registerDevice: async () => ({ deviceToken: "anonymous-token" }),
+      gamesInLastDay: async () => 0,
       createDeviceCode: async () => ({ code: "WXYZ-1234", expiresInSeconds: 600 }),
       linkDevice: async () => ({ approved: true }),
       exchangeDeviceCode: async () => ({ status: "issued", deviceToken: "issued-token" }),
@@ -207,6 +280,36 @@ describe("telemetry upload handler", () => {
     const body = await response.json();
     expect(body.accepted).toBe(0);
     expect(body.duplicates).toBe(1);
+  });
+
+  test("stores a batch under its device, not an account", async () => {
+    const keys: string[] = [];
+    const request = new Request("http://test.local", {
+      method: "POST",
+      headers: { authorization: "Bearer good-token" },
+      body: JSON.stringify([validMatch()]),
+    });
+    await handleTelemetryUpload(request, deps({ putBatch: async (key) => void keys.push(key) }));
+    expect(keys[0]).toMatch(/^batches\/d1\//);
+  });
+
+  test("holds an anonymous install to its daily game limit", async () => {
+    const anonymous = (gamesInLastDay: number) =>
+      deps({
+        resolveDeviceToken: async () => ({ deviceId: "anon-1", userId: null }),
+        gamesInLastDay: async () => gamesInLastDay,
+      });
+    const upload = (token = "anonymous-token") =>
+      new Request("http://test.local", {
+        method: "POST",
+        headers: { authorization: `Bearer ${token}` },
+        body: JSON.stringify([validMatch()]),
+      });
+    expect((await handleTelemetryUpload(upload(), anonymous(ANONYMOUS_DAILY_GAMES - 1))).status).toBe(200);
+    expect((await handleTelemetryUpload(upload(), anonymous(ANONYMOUS_DAILY_GAMES))).status).toBe(429);
+    // A linked device (the TW crawler's alt) is not held to it.
+    const linked = deps({ gamesInLastDay: async () => 10_000 });
+    expect((await handleTelemetryUpload(upload("good-token"), linked)).status).toBe(200);
   });
 
   test("rejects an oversized body (413)", async () => {
@@ -285,6 +388,11 @@ describe("telemetry upload handler", () => {
     const exported = JSON.parse(
       readFileSync(path.join(process.cwd(), "scripts/fixtures/lcu/expected-export.json"), "utf8"),
     );
+    // The fixture pins every slot to one letter so the crawler's test is repeatable;
+    // the crawler really draws a random slot per player, and the server wants ten different ones.
+    exported.participants.forEach((player: { slot: string }, index: number) => {
+      player.slot = `crawler-slot-${index}`;
+    });
     expect(parseBatch([exported]).ok).toBe(true);
     const request = new Request("http://test.local", {
       method: "POST",
@@ -313,6 +421,8 @@ describe("device code + link handlers", () => {
       knownGameHashes: async () => new Set(),
       putBatch: async () => {},
       recordBatch: async () => {},
+      registerDevice: async () => ({ deviceToken: "anonymous-token" }),
+      gamesInLastDay: async () => 0,
       createDeviceCode: async () => ({ code: "WXYZ-1234", expiresInSeconds: 600 }),
       linkDevice: async (code) => (code === "WXYZ-1234" ? { approved: true } : null),
       exchangeDeviceCode: async (code) =>
@@ -321,6 +431,34 @@ describe("device code + link handlers", () => {
       ...overrides,
     };
   }
+
+  test("device/register mints an anonymous key without sign-in", async () => {
+    const seen: unknown[] = [];
+    const register = (body: unknown) =>
+      handleDeviceRegister(
+        new Request("http://test.local", { method: "POST", body: JSON.stringify(body) }),
+        deps({
+          getUserId: async () => null,
+          registerDevice: async (input) => {
+            seen.push(input);
+            return { deviceToken: "anonymous-token" };
+          },
+        }),
+      );
+    const ok = await register({ platform: "windows", overlayVersion: "0.3.0", consentVersion: 1 });
+    expect(ok.status).toBe(200);
+    expect(await ok.json()).toEqual({ deviceToken: "anonymous-token" });
+    expect(seen).toEqual([{ platform: "windows", overlayVersion: "0.3.0", consentVersion: 1 }]);
+    for (const bad of [
+      { platform: "linux", overlayVersion: "0.3.0", consentVersion: 1 },
+      { platform: "windows", overlayVersion: "<script>", consentVersion: 1 },
+      { platform: "windows", overlayVersion: "0.3.0", consentVersion: 0 },
+      { platform: "windows", overlayVersion: "0.3.0" },
+    ]) {
+      expect((await register(bad)).status, JSON.stringify(bad)).toBe(400);
+    }
+    expect(seen).toHaveLength(1);
+  });
 
   test("device/code issues a short-lived code without auth", async () => {
     const request = new Request("http://test.local", {

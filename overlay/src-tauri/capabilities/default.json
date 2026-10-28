@@ -1,23 +1,16 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
-  "description": "Capability for the main window",
+  "description": "Capability for the overlay, setup guide, champion select panel and game-sharing windows",
   "windows": [
     "overlay",
-    "consent",
-    "collector-controls",
-    "main",
-    "popup"
+    "setup",
+    "champselect",
+    "sharing"
   ],
   "permissions": [
     "core:default",
-    "core:webview:allow-create-webview-window",
-    "core:window:allow-close",
     "updater:default",
-    "process:default",
-    "core:window:allow-current-monitor",
-    "core:window:allow-primary-monitor",
-    "core:event:default",
-    "opener:allow-open-url"
+    "process:allow-restart"
   ]
 }

@@ -1,0 +1,170 @@
+/* The setup guide is an ordinary window, unlike the transparent overlay. */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  background: #14161c;
+  color: #e8eaf0;
+  font-family: system-ui, -apple-system, "Segoe UI", "Microsoft JhengHei", "Microsoft YaHei", "Yu Gothic UI", "Malgun Gothic", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.guide {
+  /* Korean and Chinese wrap between words and characters, not inside a word. */
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 100%;
+  padding: 24px 24px 20px;
+}
+
+.guide h1 {
+  font-size: 20px;
+  font-weight: 650;
+}
+
+.guide .summary {
+  color: #aab0c0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.checks {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  list-style: none;
+}
+
+.check {
+  border: 1px solid #2a2e3a;
+  border-radius: 10px;
+  background: #1b1e27;
+  padding: 12px 14px;
+}
+
+.check.bad {
+  border-color: #d7a13a;
+  background: #221f17;
+}
+
+.check .head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.check h2 {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.check .mark {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  background: #2a2e3a;
+  color: #aab0c0;
+}
+
+.check.good .mark {
+  background: #1f3a2a;
+  color: #5fd48a;
+}
+
+.check.bad .mark {
+  background: #d7a13a;
+  color: #1b1405;
+}
+
+.check .why {
+  margin-top: 8px;
+  color: #aab0c0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.check ol {
+  margin: 8px 0 0 20px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.check ol li + li {
+  margin-top: 4px;
+}
+
+.guide button {
+  font: inherit;
+  font-size: 14px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid #3a4052;
+  background: #232734;
+  color: #e8eaf0;
+  cursor: pointer;
+}
+
+.guide button:hover {
+  background: #2b3040;
+}
+
+.guide .action {
+  margin-top: 12px;
+  border-color: #d7a13a;
+  background: #d7a13a;
+  color: #1b1405;
+  font-weight: 600;
+}
+
+.guide .action:hover {
+  background: #e6b24a;
+}
+
+.guide footer {
+  margin-top: auto;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* The game-sharing page (sharing/Sharing.tsx) shares the guide's frame. */
+.sharing-list h2 {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 14px 0 6px;
+}
+
+.sharing-list h2:first-child {
+  margin-top: 0;
+}
+
+.sharing-list ul {
+  padding-left: 20px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #c4c8d4;
+}
+
+.guide footer {
+  gap: 10px;
+  align-items: center;
+}
+
+.guide footer .action {
+  margin-top: 0;
+}

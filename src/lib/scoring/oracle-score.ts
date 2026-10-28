@@ -29,6 +29,14 @@ export interface ScoredAugment {
   name_zh_TW?: string;
   name_ja?: string;
   name_ko?: string;
+  name_es?: string;
+  name_pt_BR?: string;
+  name_de?: string;
+  name_fr?: string;
+  name_ru?: string;
+  name_vi?: string;
+  name_tr?: string;
+  name_pl?: string;
   rarity: AugmentRarity;
   win_rate: number | null;
   icon: string;

@@ -1,8 +1,22 @@
 import { parseBatch } from "../telemetry/validate";
 
 export interface TelemetryDeps {
-  /** Resolve a device bearer token to its device + owner, or null. */
-  resolveDeviceToken(token: string): Promise<{ deviceId: string; userId: string } | null>;
+  /**
+   * Resolve a device bearer token to its device and owner, or null. An
+   * anonymous overlay install has no owner (userId null).
+   */
+  resolveDeviceToken(token: string): Promise<{ deviceId: string; userId: string | null } | null>;
+  /**
+   * Mint an anonymous device for an overlay install that opted in to sharing
+   * games; returns the bearer token, whose hash alone is stored.
+   */
+  registerDevice(input: {
+    platform: "windows" | "macos";
+    overlayVersion: string;
+    consentVersion: number;
+  }): Promise<{ deviceToken: string }>;
+  /** Games this device had accepted in the last 24 hours. */
+  gamesInLastDay(deviceId: string): Promise<number>;
   /** Game hashes already ingested (for idempotent dedupe). */
   knownGameHashes(gameHashes: string[]): Promise<Set<string>>;
   /** Persist the compressed safe batch to object storage (R2). */
@@ -10,7 +24,7 @@ export interface TelemetryDeps {
   /** Record batch metadata + accepted game hashes in Supabase. */
   recordBatch(meta: {
     deviceId: string;
-    userId: string;
+    userId: string | null;
     r2Key: string;
     gameHashes: string[];
   }): Promise<void>;
@@ -34,6 +48,12 @@ export interface TelemetryDeps {
 }
 
 const MAX_BODY_BYTES = 5_000_000;
+/**
+ * Games one device may add per day. The overlay stops at 40 (collector.rs
+ * DAILY_EXPORT_LIMIT); a linked TW crawler on an alt sends more, so only
+ * anonymous devices are held to it.
+ */
+export const ANONYMOUS_DAILY_GAMES = 40;
 
 function json(body: unknown, status: number): Response {
   return Response.json(body, { status });
@@ -91,6 +111,31 @@ export async function handleDeviceCode(request: Request, deps: TelemetryDeps): P
   }
   const result = await deps.createDeviceCode(platform);
   return json(result, 200);
+}
+
+/**
+ * An overlay install that opted in to sharing games asks for its anonymous
+ * upload key. No sign-in: the key identifies the install, never a person.
+ */
+export async function handleDeviceRegister(request: Request, deps: TelemetryDeps): Promise<Response> {
+  let body: unknown;
+  try {
+    body = await request.json();
+  } catch {
+    return json({ error: "invalid JSON body" }, 400);
+  }
+  const { platform, overlayVersion, consentVersion } = (body ?? {}) as Record<string, unknown>;
+  if (platform !== "windows" && platform !== "macos") {
+    return json({ error: "platform must be windows|macos" }, 400);
+  }
+  if (typeof overlayVersion !== "string" || !/^[0-9A-Za-z.+-]{1,32}$/.test(overlayVersion)) {
+    return json({ error: "overlayVersion is required" }, 400);
+  }
+  if (typeof consentVersion !== "number" || !Number.isInteger(consentVersion) || consentVersion < 1) {
+    return json({ error: "consentVersion is required" }, 400);
+  }
+  const { deviceToken } = await deps.registerDevice({ platform, overlayVersion, consentVersion });
+  return json({ deviceToken }, 200);
 }
 
 export async function handleDeviceLink(request: Request, deps: TelemetryDeps): Promise<Response> {
@@ -167,8 +212,16 @@ export async function handleTelemetryUpload(request: Request, deps: TelemetryDep
   const fresh = parsed.matches.filter((match) => !seen.has(match.gameHash));
   const duplicates = parsed.matches.length - fresh.length;
 
+  if (fresh.length > 0 && device.userId === null) {
+    const today = await deps.gamesInLastDay(device.deviceId);
+    if (today + fresh.length > ANONYMOUS_DAILY_GAMES) {
+      return json({ error: "daily game limit reached" }, 429);
+    }
+  }
+
   if (fresh.length > 0) {
-    const r2Key = `batches/${device.userId}/${Date.now()}-${fresh[0].gameHash}.json`;
+    // Keyed by device, so one install's uploads can be found and removed.
+    const r2Key = `batches/${device.deviceId}/${Date.now()}-${fresh[0].gameHash}.json`;
     await deps.putBatch(r2Key, JSON.stringify(fresh));
     await deps.recordBatch({
       deviceId: device.deviceId,

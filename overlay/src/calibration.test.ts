@@ -2,6 +2,7 @@ import { describe, expect, test } from "vitest";
 import {
   BADGE_ANCHORS,
   CARD_NAME_REGIONS,
+  contentBox,
   cssPointFromNormalizedAnchor,
   cssRectFromPhysicalRect,
   physicalPointFromCssPoint,
@@ -68,6 +69,67 @@ describe("overlay calibration", () => {
       1.25,
     );
 
-    expect(middle).toEqual({ left: "1024px", top: "714px" });
+    expect(middle).toEqual({ left: "1024px", top: "194px" });
+  });
+
+  test("uses the whole viewport at 16:9 and narrower", () => {
+    for (const [width, height] of [[1280, 720], [1920, 1080], [3840, 2160], [1920, 1200], [1280, 1024]]) {
+      const viewport = { x: 10, y: 20, width, height };
+      expect(contentBox(viewport)).toEqual(viewport);
+    }
+  });
+
+  test("centres a 16:9 box in ultrawide windows", () => {
+    expect(contentBox({ x: 0, y: 0, width: 2560, height: 1080 })).toEqual({
+      x: 320,
+      y: 0,
+      width: 1920,
+      height: 1080,
+    });
+    expect(contentBox({ x: 100, y: 50, width: 3440, height: 1440 })).toEqual({
+      x: 540,
+      y: 50,
+      width: 2560,
+      height: 1440,
+    });
+  });
+
+  test("keeps the three cards centred and in the same place relative to the height", () => {
+    for (const [width, height] of [[1280, 720], [1920, 1080], [2560, 1080], [3440, 1440], [1920, 1200]]) {
+      const viewport = { x: 0, y: 0, width, height };
+      const [left, , rightCard] = CARD_NAME_REGIONS.map((region) =>
+        physicalRectForNormalizedRegion(region, viewport),
+      );
+
+      const leftMargin = left.x;
+      const rightMargin = width - (rightCard.x + rightCard.width);
+      expect(Math.abs(leftMargin - rightMargin)).toBeLessThanOrEqual(2);
+      expect(left.y).toBe(Math.round(0.347 * height));
+    }
+
+    const ultrawide = physicalRectForNormalizedRegion(CARD_NAME_REGIONS[0], {
+      x: 0,
+      y: 0,
+      width: 2560,
+      height: 1080,
+    });
+    const standard = physicalRectForNormalizedRegion(CARD_NAME_REGIONS[0], {
+      x: 0,
+      y: 0,
+      width: 1920,
+      height: 1080,
+    });
+    expect(ultrawide.x - standard.x).toBe(320);
+    expect(ultrawide.width).toBe(standard.width);
+  });
+
+  test("places badge anchors inside the centred box on ultrawide", () => {
+    const middle = cssPointFromNormalizedAnchor(
+      BADGE_ANCHORS[1],
+      { x: 0, y: 0, width: 3440, height: 1440 },
+      1,
+    );
+
+    expect(middle).toEqual({ left: "1720px", top: "242px" });
   });
 });

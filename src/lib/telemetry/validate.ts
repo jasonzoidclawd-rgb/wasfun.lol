@@ -73,35 +73,96 @@ function parseParticipant(raw: unknown): SafeMatchExport["participants"][number]
   };
 }
 
-function parseContributorRounds(raw: unknown): SafeMatchExport["contributorRounds"] | null {
+type ContributorRound = NonNullable<SafeMatchExport["contributorRounds"]>[number];
+type Offer = ContributorRound["offeredAugmentSlugs"];
+
+// Plausibility bounds for one participant: a real game never comes near them.
+const MAX_ITEMS = 7;
+const MAX_AUGMENTS = 6;
+const MAX_COUNT_STAT = 200;
+const MAX_DAMAGE = 2_000_000;
+const MAX_DURATION_SECONDS = 2 * 3600;
+// The screens one pick can show: the first plus rerolls.
+const MAX_REROLLED_SCREENS = 8;
+
+/** Three cards left to right; null for the one card the overlay could not match. */
+function parseOffer(raw: unknown): Offer | null {
+  if (!Array.isArray(raw) || raw.length !== 3) return null;
+  if (!raw.every((card) => card === null || (typeof card === "string" && card.length > 0))) return null;
+  if (raw.filter((card) => card === null).length > 1) return null;
+  return raw as Offer;
+}
+
+function parseContributorRounds(raw: unknown, durationSeconds: number): SafeMatchExport["contributorRounds"] | null {
   if (raw === undefined) return undefined;
   if (!Array.isArray(raw)) return null;
   // A real Mayhem game has at most 6 picks (4 rounds plus up to two 26.21 K/DA
   // Headliner photocard extra augments); cap length to prevent a single
   // upload inflating BqRoundRow output (amplification/DoS surface).
-  if (raw.length > 8) return null;
-  const rounds: NonNullable<SafeMatchExport["contributorRounds"]> = [];
+  if (raw.length > 6) return null;
+  const rounds: ContributorRound[] = [];
+  const seen = new Set<number>();
   for (const entry of raw) {
     if (!entry || typeof entry !== "object") return null;
     const r = entry as Record<string, unknown>;
+    const offered = parseOffer(r.offeredAugmentSlugs);
+    const rerolled = r.rerolledFrom === undefined ? [] : r.rerolledFrom;
     if (
       ![1, 2, 3, 4, 5, 6].includes(r.round as number) ||
-      !isStringArray(r.offeredAugmentSlugs) ||
-      (r.selectedAugmentSlug !== undefined && typeof r.selectedAugmentSlug !== "string") ||
-      !finiteInt(r.ocrConfidence)
+      seen.has(r.round as number) ||
+      !offered ||
+      !Array.isArray(rerolled) ||
+      rerolled.length > MAX_REROLLED_SCREENS ||
+      (r.selectedAugmentSlug !== undefined &&
+        (typeof r.selectedAugmentSlug !== "string" || !offered.includes(r.selectedAugmentSlug))) ||
+      !finiteInt(r.offsetSeconds) ||
+      (r.offsetSeconds as number) < 0 ||
+      (r.offsetSeconds as number) > durationSeconds ||
+      !finiteInt(r.ocrConfidence) ||
+      (r.ocrConfidence as number) < 0 ||
+      (r.ocrConfidence as number) > 1
     ) {
       return null;
     }
+    const rerolledFrom = rerolled.map(parseOffer);
+    if (rerolledFrom.some((screen) => screen === null)) return null;
+    seen.add(r.round as number);
     rounds.push({
-      round: r.round as 1 | 2 | 3 | 4 | 5 | 6,
-      offeredAugmentSlugs: r.offeredAugmentSlugs,
+      round: r.round as ContributorRound["round"],
+      offeredAugmentSlugs: offered,
+      ...(rerolledFrom.length > 0 ? { rerolledFrom: rerolledFrom as Offer[] } : {}),
       ...(typeof r.selectedAugmentSlug === "string"
         ? { selectedAugmentSlug: r.selectedAugmentSlug }
         : {}),
+      offsetSeconds: r.offsetSeconds as number,
       ocrConfidence: r.ocrConfidence as number,
     });
   }
   return rounds;
+}
+
+/**
+ * A game as it can really end: five players a side, one side winning, and
+ * nothing out of range. Anything else is a broken or forged upload.
+ */
+function plausibleGame(match: SafeMatchExport): boolean {
+  const { participants } = match;
+  if (participants.length !== 10) return false;
+  const blue = participants.filter((p) => p.team === 100);
+  const red = participants.filter((p) => p.team === 200);
+  if (blue.length !== 5 || red.length !== 5) return false;
+  const blueWon = blue.every((p) => p.won);
+  const redWon = red.every((p) => p.won);
+  if (blueWon === redWon || !(blueWon ? red : blue).every((p) => !p.won)) return false;
+  if (new Set(participants.map((p) => p.slot)).size !== 10) return false;
+  return participants.every(
+    (p) =>
+      p.itemIds.length <= MAX_ITEMS &&
+      p.augmentSlugs.length <= MAX_AUGMENTS &&
+      [p.stats.kills, p.stats.deaths, p.stats.assists].every((n) => n >= 0 && n <= MAX_COUNT_STAT) &&
+      p.stats.damageToChampions >= 0 &&
+      p.stats.damageToChampions <= MAX_DAMAGE,
+  );
 }
 
 function parseMatch(raw: unknown): SafeMatchExport | null {
@@ -114,6 +175,8 @@ function parseMatch(raw: unknown): SafeMatchExport | null {
     m.gameHash.length < 8 ||
     typeof m.patch !== "string" ||
     !finiteInt(m.durationSeconds) ||
+    m.durationSeconds <= 0 ||
+    m.durationSeconds > MAX_DURATION_SECONDS ||
     typeof m.collectedAt !== "string" ||
     (m.source !== "owned-history" && m.source !== "snowball") ||
     !Array.isArray(m.participants)
@@ -122,10 +185,18 @@ function parseMatch(raw: unknown): SafeMatchExport | null {
   }
   const participants = m.participants.map(parseParticipant);
   if (participants.some((p) => p === null)) return null;
-  const contributorRounds = parseContributorRounds(m.contributorRounds);
+  const contributorRounds = parseContributorRounds(m.contributorRounds, m.durationSeconds);
   if (contributorRounds === null) return null;
+  // The rounds' player, by the random slot of their row; only with rounds.
+  const slots = (participants as SafeMatchExport["participants"]).map((p) => p.slot);
+  if (
+    m.contributorSlot !== undefined &&
+    (typeof m.contributorSlot !== "string" || !contributorRounds || !slots.includes(m.contributorSlot))
+  ) {
+    return null;
+  }
 
-  return {
+  const match: SafeMatchExport = {
     schemaVersion: 1,
     gameHash: m.gameHash,
     patch: m.patch,
@@ -135,7 +206,9 @@ function parseMatch(raw: unknown): SafeMatchExport | null {
     source: m.source,
     participants: participants as SafeMatchExport["participants"],
     ...(contributorRounds ? { contributorRounds } : {}),
+    ...(typeof m.contributorSlot === "string" ? { contributorSlot: m.contributorSlot } : {}),
   };
+  return plausibleGame(match) ? match : null;
 }
 
 export function parseBatch(raw: unknown): BatchParse {

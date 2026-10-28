@@ -19,6 +19,8 @@
         "decorations": false,
         "alwaysOnTop": true,
         "skipTaskbar": true,
+        "focus": false,
+        "shadow": false,
         "visible": true
       }
     ],
@@ -36,7 +38,14 @@
       "icons/icon.icns",
       "icons/icon.ico"
     ],
-    "createUpdaterArtifacts": true
+    "createUpdaterArtifacts": true,
+    "windows": {
+      "webviewInstallMode": { "type": "embedBootstrapper", "silent": true }
+    },
+    "macOS": {
+      "minimumSystemVersion": "10.15",
+      "signingIdentity": "-"
+    }
   },
   "plugins": {
     "updater": {

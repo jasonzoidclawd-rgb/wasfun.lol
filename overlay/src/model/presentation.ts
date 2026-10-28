@@ -1,5 +1,50 @@
 import type { DecisionGrade } from "../contracts/decision";
 
+/** The site's tier scale: ARAMKit tier 1 … 5 (champion-tiers.json) as S+ … C. */
+export type TierLetter = "S+" | "S" | "A" | "B" | "C";
+
+const TIER_LETTERS: Record<number, TierLetter> = { 1: "S+", 2: "S", 3: "A", 4: "B", 5: "C" };
+
+/** Class suffix per letter, the same names as the site's grade frames (`.ent.g-*`). */
+export const TIER_CLASS: Record<TierLetter, string> = {
+  "S+": "g-splus",
+  S: "g-s",
+  A: "g-a",
+  B: "g-b",
+  C: "g-c",
+};
+
+export interface ChampionTiers {
+  provider: string | null;
+  patch: string | null;
+  dataDate: string | null;
+  /** champion slug → augment slug → ARAMKit tier (1 best … 5). */
+  champions: Record<string, Record<string, number>>;
+}
+
+/**
+ * The card's grade for this champion: ARAMKit's own tier for the pair, as on
+ * the site's champion pages. Null when ARAMKit has no tier for it (a new
+ * augment, or fewer than 400 games): the card then gets no badge.
+ */
+export function cardTier(
+  tiers: ChampionTiers | null,
+  championSlug: string | null,
+  augmentSlug: string,
+): TierLetter | null {
+  if (!tiers || !championSlug) return null;
+  return tierLetter(tiers.champions[championSlug]?.[augmentSlug]);
+}
+
+/** ARAMKit tier 1 … 5 as its letter; null for anything else. */
+export function tierLetter(tier: number | null | undefined): TierLetter | null {
+  return TIER_LETTERS[tier ?? 0] ?? null;
+}
+
+/**
+ * The decision model's grade words. The in-game badges show ARAMKit tiers
+ * instead; these stay for the member coach and its parity tests.
+ */
 const GRADE_LABELS: Record<string, Record<DecisionGrade, string>> = {
   en: {
     hot: "Hot",
@@ -43,7 +88,7 @@ const GRADE_LABELS: Record<string, Record<DecisionGrade, string>> = {
   },
 };
 
-function supportedLocale(locale: string): keyof typeof GRADE_LABELS {
+function labelLocale(locale: string): keyof typeof GRADE_LABELS {
   if (locale.toLowerCase().startsWith("zh-tw")) return "zh-TW";
   if (locale.toLowerCase().startsWith("zh-cn")) return "zh-CN";
   if (locale.toLowerCase().startsWith("ja")) return "ja";
@@ -52,7 +97,7 @@ function supportedLocale(locale: string): keyof typeof GRADE_LABELS {
 }
 
 export function localizedGrade(grade: DecisionGrade, locale: string): string {
-  return GRADE_LABELS[supportedLocale(locale)][grade];
+  return GRADE_LABELS[labelLocale(locale)][grade];
 }
 
 export function confirmPickedAugment(
@@ -64,3 +109,315 @@ export function confirmPickedAugment(
   if (!selected || pickedAugments.includes(selected)) return pickedAugments;
   return [...pickedAugments, selected];
 }
+
+/** The site's 13 languages; the badges speak all of them. */
+export type BadgeLocale =
+  | "en"
+  | "zh-TW"
+  | "zh-CN"
+  | "ja"
+  | "ko"
+  | "es"
+  | "pt-BR"
+  | "de"
+  | "fr"
+  | "ru"
+  | "vi"
+  | "tr"
+  | "pl";
+
+/** The webview's language (the system's) as one of the site's languages, English otherwise. */
+export function badgeLocale(locale: string): BadgeLocale {
+  const lower = locale.toLowerCase();
+  if (lower.startsWith("zh-tw") || lower.startsWith("zh-hant") || lower.startsWith("zh-hk")) return "zh-TW";
+  if (lower.startsWith("zh")) return "zh-CN";
+  if (lower.startsWith("pt")) return "pt-BR";
+  for (const code of ["ja", "ko", "es", "de", "fr", "ru", "vi", "tr", "pl"] as const) {
+    if (lower.startsWith(code)) return code;
+  }
+  return "en";
+}
+
+/** Before the chance a reroll beats the best card on screen. */
+const REROLL_LABELS: Record<BadgeLocale, string> = {
+  en: "Reroll beats best",
+  "zh-TW": "重骰勝過最佳",
+  "zh-CN": "重掷胜过最佳",
+  ja: "リロールで最良超え",
+  ko: "리롤로 최고 초과",
+  es: "Reroll supera al mejor",
+  "pt-BR": "Reroll supera o melhor",
+  de: "Reroll schlägt Bestes",
+  fr: "Relance bat le meilleur",
+  ru: "Реролл лучше лучшего",
+  vi: "Đổi vượt thẻ tốt nhất",
+  tr: "Yenileme en iyiyi geçer",
+  pl: "Losowanie bije najlepszą",
+};
+
+export function localizedRerollLabel(locale: string): string {
+  return REROLL_LABELS[badgeLocale(locale)];
+}
+
+/** "Pick 2", before the metric: the round a rate is for. */
+const PICK_PREFIX: Record<BadgeLocale, (pick: number) => string> = {
+  en: (n) => `Pick ${n}`,
+  "zh-TW": (n) => `第${n}輪`,
+  "zh-CN": (n) => `第${n}轮`,
+  ja: (n) => `${n}回目`,
+  ko: (n) => `${n}번째`,
+  es: (n) => `Elección ${n}`,
+  "pt-BR": (n) => `Escolha ${n}`,
+  de: (n) => `Pick ${n}`,
+  fr: (n) => `Choix ${n}`,
+  ru: (n) => `Выбор ${n}`,
+  vi: (n) => `Lượt ${n}`,
+  tr: (n) => `${n}. seçim`,
+  pl: (n) => `Wybór ${n}`,
+};
+
+const rateLabel = (locale: string, pick: number | null, metric: string) =>
+  pick === null ? metric : `${PICK_PREFIX[badgeLocale(locale)](pick)} ${metric}`;
+
+/** The win rate's label: for pick `pick` when it is that pick's number, else plain. */
+export function localizedWinRateLabel(locale: string, pick: number | null): string {
+  return rateLabel(locale, pick, "WR");
+}
+
+/** The pick rate's label, the same way. */
+export function localizedPickRateLabel(locale: string, pick: number | null): string {
+  return rateLabel(locale, pick, "PR");
+}
+
+/** What the chip after a reroll compares the new card with. */
+const SWAP_LABELS: Record<BadgeLocale, string> = {
+  en: "vs previous card",
+  "zh-TW": "較上一張",
+  "zh-CN": "较上一张",
+  ja: "前のカードとの差",
+  ko: "이전 카드 대비",
+  es: "vs carta anterior",
+  "pt-BR": "vs carta anterior",
+  de: "ggü. vorheriger Karte",
+  fr: "vs carte précédente",
+  ru: "к прежней карте",
+  vi: "so với thẻ trước",
+  tr: "önceki karta göre",
+  pl: "wobec poprzedniej karty",
+};
+
+export function localizedSwapLabel(locale: string): string {
+  return SWAP_LABELS[badgeLocale(locale)];
+}
+
+/**
+ * A card with no grade yet (new this patch, or under 400 games for the
+ * champion): a short word for the frame and a line saying the grade comes on
+ * its own once there is data, since the overlay fetches grades every game.
+ */
+const PENDING_LABELS: Record<BadgeLocale, { word: string; note: string }> = {
+  en: { word: "Soon", note: "Collecting data · grade shows once it's in" },
+  "zh-TW": { word: "收集中", note: "資料收集中，有資料後自動顯示評級" },
+  "zh-CN": { word: "收集中", note: "数据收集中，有数据后自动显示评级" },
+  ja: { word: "収集中", note: "データ収集中・揃い次第評価を表示" },
+  ko: { word: "수집 중", note: "데이터 수집 중 · 준비되면 등급 표시" },
+  es: { word: "Pronto", note: "Reuniendo datos · la nota aparecerá sola" },
+  "pt-BR": { word: "Em breve", note: "Coletando dados · a nota aparece sozinha" },
+  de: { word: "Bald", note: "Daten werden gesammelt · Note folgt automatisch" },
+  fr: { word: "Bientôt", note: "Collecte en cours · la note s'affichera seule" },
+  ru: { word: "Скоро", note: "Сбор данных · оценка появится сама" },
+  vi: { word: "Sắp có", note: "Đang thu thập · hạng sẽ tự hiện khi đủ dữ liệu" },
+  tr: { word: "Yakında", note: "Veri toplanıyor · not kendiliğinden gelir" },
+  pl: { word: "Wkrótce", note: "Zbieranie danych · ocena pojawi się sama" },
+};
+
+export function localizedPending(locale: string): { word: string; note: string } {
+  return PENDING_LABELS[badgeLocale(locale)];
+}
+
+/**
+ * When the champion's live rates could not be fetched the badges carry the
+ * grade alone; this says so, so a missing win rate is not taken for a bug.
+ * `tail` is what the badges still show.
+ */
+const RATES_DOWN_LABELS: Record<BadgeLocale, { head: string; tail: string }> = {
+  en: { head: "Live rates unavailable", tail: "grades only" },
+  "zh-TW": { head: "即時勝率暫時無法取得", tail: "僅顯示評級" },
+  "zh-CN": { head: "实时胜率暂时无法获取", tail: "仅显示评级" },
+  ja: { head: "リアルタイムの勝率を取得できません", tail: "評価のみ表示" },
+  ko: { head: "실시간 승률을 불러오지 못했어요", tail: "등급만 표시" },
+  es: { head: "Tasas en vivo no disponibles", tail: "solo notas" },
+  "pt-BR": { head: "Taxas ao vivo indisponíveis", tail: "só as notas" },
+  de: { head: "Live-Raten nicht verfügbar", tail: "nur Noten" },
+  fr: { head: "Taux en direct indisponibles", tail: "notes seules" },
+  ru: { head: "Живые показатели недоступны", tail: "только оценки" },
+  vi: { head: "Chưa có tỉ lệ trực tiếp", tail: "chỉ hiện hạng" },
+  tr: { head: "Canlı oranlar alınamadı", tail: "yalnızca notlar" },
+  pl: { head: "Dane na żywo niedostępne", tail: "tylko oceny" },
+};
+
+/** The line for a failed rates fetch; `error` is the backend's text, whose HTTP status is shown when it has one. */
+export function localizedRatesDown(locale: string, error: string): string {
+  const { head, tail } = RATES_DOWN_LABELS[badgeLocale(locale)];
+  const status = /\bHTTP \d{3}\b/.exec(error)?.[0];
+  return `${head}${status ? ` (${status})` : ""} · ${tail}`;
+}
+
+/** The champion select panel's words. */
+interface ChampSelectLabels {
+  own: string;
+  /** The bench's heading, saying the numbers beside it are against the player's own champion. */
+  bench: string;
+  team: string;
+  /** What the team's number is, and that it is the player's side only. */
+  teamNote: string;
+  build: string;
+  /** When the site's champion numbers could not be fetched. */
+  unavailable: string;
+}
+
+const CHAMP_SELECT_LABELS: Record<BadgeLocale, ChampSelectLabels> = {
+  en: {
+    own: "Your champion",
+    bench: "Bench (vs yours)",
+    team: "Your team",
+    teamNote: "average champion WR · your side only",
+    build: "Build path",
+    unavailable: "Champion strength unavailable",
+  },
+  "zh-TW": {
+    own: "你的英雄",
+    bench: "可使用的英雄（與你相比）",
+    team: "我方隊伍",
+    teamNote: "英雄平均勝率・僅我方",
+    build: "出裝路線",
+    unavailable: "英雄強度暫時無法取得",
+  },
+  "zh-CN": {
+    own: "你的英雄",
+    bench: "可用英雄（与你相比）",
+    team: "我方队伍",
+    teamNote: "英雄平均胜率・仅我方",
+    build: "出装路线",
+    unavailable: "英雄强度暂时无法获取",
+  },
+  ja: {
+    own: "あなたのチャンピオン",
+    bench: "ベンチ（比較）",
+    team: "味方チーム",
+    teamNote: "チャンピオン平均勝率・味方のみ",
+    build: "ビルドの順番",
+    unavailable: "チャンピオンの強さを取得できません",
+  },
+  ko: {
+    own: "내 챔피언",
+    bench: "벤치 (내 챔피언 대비)",
+    team: "우리 팀",
+    teamNote: "챔피언 평균 승률 · 아군만",
+    build: "빌드 순서",
+    unavailable: "챔피언 강도를 불러오지 못했어요",
+  },
+  es: {
+    own: "Tu campeón",
+    bench: "Banquillo (vs el tuyo)",
+    team: "Tu equipo",
+    teamNote: "WR medio de campeones · solo tu bando",
+    build: "Orden de build",
+    unavailable: "Fuerza de campeones no disponible",
+  },
+  "pt-BR": {
+    own: "Seu campeão",
+    bench: "Banco (vs o seu)",
+    team: "Seu time",
+    teamNote: "WR médio dos campeões · só seu lado",
+    build: "Ordem da build",
+    unavailable: "Força dos campeões indisponível",
+  },
+  de: {
+    own: "Dein Champion",
+    bench: "Bank (ggü. deinem)",
+    team: "Dein Team",
+    teamNote: "Ø Champion-WR · nur dein Team",
+    build: "Build-Reihenfolge",
+    unavailable: "Champion-Stärke nicht verfügbar",
+  },
+  fr: {
+    own: "Ton champion",
+    bench: "Banc (vs le tien)",
+    team: "Ton équipe",
+    teamNote: "WR moyen des champions · ton camp seul",
+    build: "Ordre de build",
+    unavailable: "Force des champions indisponible",
+  },
+  ru: {
+    own: "Твой чемпион",
+    bench: "Запас (к твоему)",
+    team: "Твоя команда",
+    teamNote: "средний WR чемпионов · только союзники",
+    build: "Порядок сборки",
+    unavailable: "Сила чемпионов недоступна",
+  },
+  vi: {
+    own: "Tướng của bạn",
+    bench: "Dự bị (so với bạn)",
+    team: "Đội của bạn",
+    teamNote: "WR trung bình của tướng · chỉ đội bạn",
+    build: "Lối lên đồ",
+    unavailable: "Chưa có sức mạnh tướng",
+  },
+  tr: {
+    own: "Şampiyonun",
+    bench: "Yedek (seninkine göre)",
+    team: "Takımın",
+    teamNote: "şampiyon ort. WR · yalnızca takımın",
+    build: "Eşya sırası",
+    unavailable: "Şampiyon gücü alınamadı",
+  },
+  pl: {
+    own: "Twój bohater",
+    bench: "Ławka (wobec twojego)",
+    team: "Twoja drużyna",
+    teamNote: "średni WR bohaterów · tylko twoja strona",
+    build: "Kolejność przedmiotów",
+    unavailable: "Siła bohaterów niedostępna",
+  },
+};
+
+export function localizedChampSelect(locale: string): ChampSelectLabels {
+  return CHAMP_SELECT_LABELS[badgeLocale(locale)];
+}
+
+/** The block titles of the item set shown in the game's shop. */
+const ITEM_SET_LABELS: Record<
+  BadgeLocale,
+  { start: string; boots: string; core: string; mostBuilt: string; later: string }
+> = {
+  en: { start: "Start", boots: "Boots", core: "Core build", mostBuilt: "Most built", later: "Later" },
+  "zh-TW": { start: "開局", boots: "鞋子", core: "核心路線", mostBuilt: "最多人出", later: "後期" },
+  "zh-CN": { start: "开局", boots: "鞋子", core: "核心路线", mostBuilt: "最多人出", later: "后期" },
+  ja: { start: "初期", boots: "ブーツ", core: "コアビルド", mostBuilt: "最多ビルド", later: "後半" },
+  ko: { start: "시작", boots: "신발", core: "핵심 빌드", mostBuilt: "최다 빌드", later: "후반" },
+  es: { start: "Inicio", boots: "Botas", core: "Build principal", mostBuilt: "Más usada", later: "Después" },
+  "pt-BR": { start: "Início", boots: "Botas", core: "Build principal", mostBuilt: "Mais usada", later: "Depois" },
+  de: { start: "Start", boots: "Stiefel", core: "Kern-Build", mostBuilt: "Meistgebaut", later: "Später" },
+  fr: { start: "Départ", boots: "Bottes", core: "Build principal", mostBuilt: "Plus jouée", later: "Ensuite" },
+  ru: { start: "Старт", boots: "Сапоги", core: "Основная сборка", mostBuilt: "Чаще всего", later: "Позже" },
+  vi: { start: "Khởi đầu", boots: "Giày", core: "Lối lên đồ chính", mostBuilt: "Phổ biến nhất", later: "Về sau" },
+  tr: { start: "Başlangıç", boots: "Botlar", core: "Ana dizilim", mostBuilt: "En çok yapılan", later: "Sonra" },
+  pl: { start: "Start", boots: "Buty", core: "Główny build", mostBuilt: "Najczęstszy", later: "Później" },
+};
+
+export function localizedItemSetLabels(locale: string) {
+  return ITEM_SET_LABELS[badgeLocale(locale)];
+}
+
+/** 54.25 → "54.3%". */
+export const formatRate = (value: number) => `${value.toFixed(1)}%`;
+
+/**
+ * A chance from 0 to 1 as a percent with one decimal, like the win rate beside it: the reroll chance moves in
+ * steps of one card in the pool (1 of 30 is 3.3%), so a whole number read 3.3% as "3%" and a rarer one as "0%".
+ * Only a chance of exactly 0 or 1 (nothing can beat the best card, or everything does) is plain.
+ */
+export const formatChance = (chance: number) =>
+  chance === 0 ? "0%" : chance === 1 ? "100%" : `${(chance * 100).toFixed(1)}%`;

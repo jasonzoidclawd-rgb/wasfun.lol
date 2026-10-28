@@ -1,53 +1,29 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
-import App from "./App";
-import {
-  CollectorConsentWindow,
-  CollectorControlsWindow,
-} from "./collector/CollectorStatus";
-import {
-  COLLECTOR_CONTROLS_WINDOW_LABEL,
-  CONSENT_WINDOW_LABEL,
-  currentWindowLabel,
-} from "./collector/collectorWindows";
-import { MainWindow } from "./app/MainWindowView";
-import { PopupWindow } from "./app/PopupWindow";
-import { POPUP_WINDOW_LABEL } from "./app/popup";
+import { getCurrentWindow } from "@tauri-apps/api/window";
 
-const MAIN_WINDOW_LABEL = "main";
-
-function windowFromQuery(): string | null {
+// One bundle serves every window: the transparent overlay over the game, the
+// champion select panel over the League client, the setup guide and the
+// game-sharing page. Each loads only its own code and styles.
+function windowLabel(): string {
   try {
-    return new URLSearchParams(window.location.search).get("window");
+    return getCurrentWindow().label;
   } catch {
-    return null;
+    return "overlay"; // a plain browser, as in `vite dev`
   }
 }
 
-function Root() {
-  const label = windowFromQuery() ?? currentWindowLabel();
+const VIEWS: Record<string, () => Promise<{ default: React.ComponentType }>> = {
+  setup: () => import("./setup/SetupGuide"),
+  champselect: () => import("./champselect/ChampSelectPanel"),
+  sharing: () => import("./sharing/Sharing"),
+};
+const root = (VIEWS[windowLabel()] ?? (() => import("./overlay/Overlay")))();
 
-  if (label === MAIN_WINDOW_LABEL) {
-    return <MainWindow />;
-  }
-
-  if (label === POPUP_WINDOW_LABEL) {
-    return <PopupWindow />;
-  }
-
-  if (label === CONSENT_WINDOW_LABEL) {
-    return <CollectorConsentWindow />;
-  }
-
-  if (label === COLLECTOR_CONTROLS_WINDOW_LABEL) {
-    return <CollectorControlsWindow />;
-  }
-
-  return <App />;
-}
-
-ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
-  <React.StrictMode>
-    <Root />
-  </React.StrictMode>,
-);
+root.then(({ default: View }) => {
+  ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
+    <React.StrictMode>
+      <View />
+    </React.StrictMode>,
+  );
+});

@@ -306,6 +306,13 @@ pub(crate) fn is_allowed_gameflow_path(path: &str) -> bool {
     READONLY_GAMEFLOW_PATHS.contains(&path)
 }
 
+/// The local player's item-set list. The one place the overlay writes to the
+/// client (`item_sets.rs`); `summoner_id` is a number, so nothing else can be
+/// put in the path.
+pub(crate) fn item_sets_path(summoner_id: u64) -> String {
+    format!("/lol-item-sets/v1/item-sets/{summoner_id}/sets")
+}
+
 pub(crate) async fn read_gameflow_state(
     credentials: &LeagueClientCredentials,
 ) -> Result<GameflowState, String> {
@@ -335,6 +342,59 @@ pub(crate) async fn get_allowed_lcu_json(
         .json()
         .await
         .map_err(|error| error.to_string())
+}
+
+fn item_sets_request(
+    credentials: &LeagueClientCredentials,
+    method: reqwest::Method,
+    summoner_id: u64,
+) -> Result<reqwest::RequestBuilder, String> {
+    Ok(reqwest::Client::builder()
+        .danger_accept_invalid_certs(true)
+        .timeout(std::time::Duration::from_secs(5))
+        .build()
+        .map_err(|error| error.to_string())?
+        .request(
+            method,
+            format!(
+                "https://127.0.0.1:{}{}",
+                credentials.port,
+                item_sets_path(summoner_id)
+            ),
+        )
+        .basic_auth("riot", Some(&credentials.auth_token)))
+}
+
+/// The player's item-set list as the client keeps it.
+pub(crate) async fn get_item_sets(
+    credentials: &LeagueClientCredentials,
+    summoner_id: u64,
+) -> Result<serde_json::Value, String> {
+    item_sets_request(credentials, reqwest::Method::GET, summoner_id)?
+        .send()
+        .await
+        .map_err(|error| error.to_string())?
+        .error_for_status()
+        .map_err(|error| error.to_string())?
+        .json()
+        .await
+        .map_err(|error| error.to_string())
+}
+
+/// Replaces the player's whole item-set list with `list`.
+pub(crate) async fn put_item_sets(
+    credentials: &LeagueClientCredentials,
+    summoner_id: u64,
+    list: &serde_json::Value,
+) -> Result<(), String> {
+    item_sets_request(credentials, reqwest::Method::PUT, summoner_id)?
+        .json(list)
+        .send()
+        .await
+        .map_err(|error| error.to_string())?
+        .error_for_status()
+        .map_err(|error| error.to_string())?;
+    Ok(())
 }
 
 fn default_lcu_directories() -> Vec<PathBuf> {
@@ -743,8 +803,9 @@ mod tests {
         assert!(!unknown.live_capture_allowed);
     }
 
-    /// Compliance pin: the overlay reads these three read-only LCU paths and
-    /// nothing else. Any change here is a Riot-compliance review, not a refactor.
+    /// Compliance pin: apart from the item-set list pinned below, the overlay
+    /// reads these three read-only LCU paths and nothing else. Any change here
+    /// is a Riot-compliance review, not a refactor.
     #[test]
     fn readonly_lcu_path_list_is_unchanged() {
         assert_eq!(
@@ -756,6 +817,14 @@ mod tests {
             ]
         );
         assert_eq!(READONLY_GAMEFLOW_PATHS.len(), 3);
+    }
+
+    /// Compliance pin: the one thing the overlay writes to the client is the
+    /// local player's item-set list, and the read-only gate never opens it.
+    #[test]
+    fn the_only_client_write_is_the_item_set_list() {
+        assert_eq!(item_sets_path(4242), "/lol-item-sets/v1/item-sets/4242/sets");
+        assert!(!is_allowed_gameflow_path(&item_sets_path(4242)));
     }
 
     #[test]

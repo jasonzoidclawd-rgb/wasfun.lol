@@ -1,10 +1,11 @@
 use std::collections::BTreeSet;
 use std::io::Read;
-use std::path::{Path, PathBuf};
-use std::process::Command;
+use std::path::PathBuf;
 use std::sync::Mutex;
 
 use base64::Engine;
+use ed25519_dalek::pkcs8::DecodePublicKey;
+use ed25519_dalek::{Signature, VerifyingKey};
 use flate2::read::GzDecoder;
 use reqwest::{Client, Url};
 use serde::{Deserialize, Serialize};
@@ -107,6 +108,7 @@ impl MemberState {
         let api_base_env = std::env::var("MAYHEM_API_BASE").ok();
         let api_base = resolve_api_base(api_base_env.as_deref())?;
         let client = Client::builder()
+            .user_agent(crate::USER_AGENT)
             .timeout(std::time::Duration::from_secs(20))
             .build()
             .map_err(|error| error.to_string())?;
@@ -272,51 +274,15 @@ fn canonical_value(value: &Value) -> Value {
     }
 }
 
-fn resolve_openssl() -> Result<String, String> {
-    for candidate in ["/opt/homebrew/bin/openssl", "/usr/local/bin/openssl", "openssl"] {
-        if candidate.starts_with('/') && !Path::new(candidate).is_file() {
-            continue;
-        }
-        if Command::new(candidate)
-            .arg("version")
-            .output()
-            .map(|output| output.status.success() && output.stdout.starts_with(b"OpenSSL 3."))
-            .unwrap_or(false)
-        {
-            return Ok(candidate.to_string());
-        }
-    }
-    Err("OpenSSL 3.x is required for model verification".to_string())
-}
-
+/// Verifies in-process so a Windows install, which ships no OpenSSL, can load
+/// the member model.
 fn verify_ed25519(data: &[u8], signature: &[u8], public_key_pem: &str) -> Result<(), String> {
-    let directory = tempfile::tempdir().map_err(|error| error.to_string())?;
-    let public_key_path = directory.path().join("public.pem");
-    let data_path = directory.path().join("manifest.bin");
-    let signature_path = directory.path().join("signature.bin");
-    std::fs::write(&public_key_path, public_key_pem).map_err(|error| error.to_string())?;
-    std::fs::write(&data_path, data).map_err(|error| error.to_string())?;
-    std::fs::write(&signature_path, signature).map_err(|error| error.to_string())?;
-    let output = Command::new(resolve_openssl()?)
-        .args([
-            "pkeyutl",
-            "-verify",
-            "-rawin",
-            "-pubin",
-            "-inkey",
-        ])
-        .arg(public_key_path)
-        .arg("-in")
-        .arg(data_path)
-        .arg("-sigfile")
-        .arg(signature_path)
-        .output()
-        .map_err(|error| error.to_string())?;
-    if output.status.success() {
-        Ok(())
-    } else {
-        Err("model-signature-invalid".to_string())
-    }
+    let key = VerifyingKey::from_public_key_pem(public_key_pem.trim())
+        .map_err(|error| format!("model-public-key-invalid: {error}"))?;
+    let signature =
+        Signature::from_slice(signature).map_err(|_| "model-signature-invalid".to_string())?;
+    key.verify_strict(data, &signature)
+        .map_err(|_| "model-signature-invalid".to_string())
 }
 
 pub fn verify_manifest(

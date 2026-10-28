@@ -35,10 +35,14 @@ export const CARD_NAME_REGIONS: NormalizedRegion[] = [
   { x: 0.609, y: 0.347, w: 0.172, h: 0.083 },
 ];
 
+/**
+ * Bottom middle of each grade badge: just above the top edge of each card
+ * (y 0.179), so the badge never covers the card's name or text.
+ */
 export const BADGE_ANCHORS: NormalizedAnchor[] = [
-  { x: 0.305, y: 0.62 },
-  { x: 0.5, y: 0.62 },
-  { x: 0.695, y: 0.62 },
+  { x: 0.305, y: 0.168 },
+  { x: 0.5, y: 0.168 },
+  { x: 0.695, y: 0.168 },
 ];
 
 const FULLSCREEN_TOLERANCE_PX = 24;
@@ -106,14 +110,32 @@ export function selectOverlayViewport(
   };
 }
 
+/**
+ * League lays its centred screens out in a 16:9 box scaled to the window
+ * height. In a window wider than 16:9 (ultrawide) that box sits in the middle;
+ * otherwise the whole viewport is used. Twin of `content_box` in calibration.rs.
+ */
+export function contentBox(viewport: PhysicalRect): PhysicalRect {
+  if (viewport.width * 9 <= viewport.height * 16) return viewport;
+
+  const width = Math.round((viewport.height * 16) / 9);
+  return {
+    x: viewport.x + Math.floor((viewport.width - width) / 2),
+    y: viewport.y,
+    width,
+    height: viewport.height,
+  };
+}
+
 export function physicalRectForNormalizedRegion(
   region: NormalizedRegion,
   viewport: PhysicalRect,
 ): PhysicalRect {
-  const x = viewport.x + Math.round(region.x * viewport.width);
-  const y = viewport.y + Math.round(region.y * viewport.height);
-  const width = Math.round(region.w * viewport.width);
-  const height = Math.round(region.h * viewport.height);
+  const content = contentBox(viewport);
+  const x = content.x + Math.round(region.x * content.width);
+  const y = content.y + Math.round(region.y * content.height);
+  const width = Math.round(region.w * content.width);
+  const height = Math.round(region.h * content.height);
 
   return {
     x,
@@ -155,10 +177,13 @@ export function cssPointFromNormalizedAnchor(
   scaleFactor: number,
 ): { left: string; top: string } {
   const divisor = safeScaleFactor(scaleFactor);
+  const content = contentBox(viewport);
+  const offsetX = content.x - viewport.x;
+  const offsetY = content.y - viewport.y;
 
   return {
-    left: `${Math.round((anchor.x * viewport.width) / divisor)}px`,
-    top: `${Math.round((anchor.y * viewport.height) / divisor)}px`,
+    left: `${Math.round((offsetX + anchor.x * content.width) / divisor)}px`,
+    top: `${Math.round((offsetY + anchor.y * content.height) / divisor)}px`,
   };
 }
 

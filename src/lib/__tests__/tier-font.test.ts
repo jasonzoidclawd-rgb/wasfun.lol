@@ -26,21 +26,19 @@ describe("tier and grade typography", () => {
   });
 
   test("overlay grade badges use the bundled tier font", () => {
-    const app = read("overlay/src/App.css");
-    const fonts = read("overlay/src/fonts.css");
-    expect(app).not.toContain('"Inter"');
-    expect(fonts).toMatch(/@font-face\s*\{[^}]*"Oswald"[^}]*700/);
-    expect(app).toContain('@import "./fonts.css"');
-    expect(read("overlay/src/app/main.css")).toContain('@import "../fonts.css"');
-    for (const selector of [".badge-tier", ".badge-grade"]) {
-      expect(app.match(new RegExp(`\\${selector}\\s*\\{[^}]*\\}`))?.[0]).toContain("var(--mw-font-tier)");
-    }
+    // The lean overlay (overlay/src/overlay) carries its own Latin Oswald file.
+    const overlay = read("overlay/src/overlay/overlay.css");
+    expect(overlay).not.toContain('"Inter"');
+    expect(overlay).toMatch(/@font-face\s*\{[^}]*"Oswald"[^}]*oswald-latin-600\.woff2/);
+    expect(overlay.match(/\.badge-tier\s*\{[^}]*\}/)?.[0]).toContain('"Oswald"');
   });
 
   test("tier badges wear the augment chrome ring, still under reduced motion", () => {
     expect(css).toMatch(/@property --tier-spin/);
     expect(css).toMatch(/conic-gradient\(from var\(--tier-spin\)[^;]*border-box/);
     expect(css).toMatch(/prefers-reduced-motion: reduce\)\s*\{\s*\.tier-god, \.tier-strong \{ animation: none; \}/);
-    expect(read("overlay/src/App.css")).toMatch(/conic-gradient\(from var\(--tier-spin\)/);
+    const overlay = read("overlay/src/overlay/overlay.css");
+    expect(overlay).toMatch(/\.badge-frame > \.ring\s*\{[^}]*conic-gradient\(/);
+    expect(overlay).toMatch(/prefers-reduced-motion: reduce\)\s*\{\s*\.badge-frame > \.ring \{\s*animation: none/);
   });
 });
