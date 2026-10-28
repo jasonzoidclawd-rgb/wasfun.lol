@@ -523,6 +523,7 @@
     "detailEffect": "Hiệu ứng",
     "detailWikiNumbers": "Giá trị chính xác (LoL Wiki, tiếng Anh)",
     "detailWikiFull": "Toàn văn wiki (tiếng Anh)",
+    "detailNoLocalText": "Chúng tôi chưa có mô tả trong game bằng tiếng Việt cho lõi nâng cấp này. Bạn có thể mở bản tiếng Anh từ LoL Wiki bên dưới.",
     "detailChanges": "Thay đổi theo phiên bản",
     "detailVsRarity": "so với TB {rarity}"
   },
@@ -788,7 +789,9 @@
     "notAffiliated": "Không liên kết với Riot Games",
     "patchLabel": "Phiên bản {patch}",
     "lastUpdated": "Cập nhật {date}",
-    "methodology": "Bậc và tỉ lệ thắng của tướng do nguồn số liệu của chúng tôi ghi nhận cho phiên bản số liệu được hiển thị; nguồn không công bố cỡ mẫu. Tình trạng và hiệu ứng của Lõi Nâng Cấp lấy từ dữ liệu game của Riot. Tỉ lệ thắng Lõi Nâng Cấp không được công bố trên các trang công khai."
+    "methodology": "Bậc và tỉ lệ thắng của tướng do nguồn số liệu của chúng tôi ghi nhận cho phiên bản số liệu được hiển thị; nguồn không công bố cỡ mẫu. Tình trạng và hiệu ứng của Lõi Nâng Cấp lấy từ dữ liệu game của Riot. Tỉ lệ thắng Lõi Nâng Cấp không được công bố trên các trang công khai.",
+    "alsoCalled": "Tên khác: {names}",
+    "nameWithAlias": "{name} ({alias})"
   },
   "advisor": {
     "title": "Cố vấn Mayhem",

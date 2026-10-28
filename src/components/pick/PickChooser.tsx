@@ -1,5 +1,7 @@
 "use client";
 
+import { useEntityAliases } from "@/lib/aliases/use-aliases";
+import { searchMatches } from "@/lib/aliases/entity-aliases";
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link, useRouter } from "@/i18n/navigation";
@@ -11,6 +13,7 @@ export function PickChooser({ champions }: { champions: { slug: string; name: st
   const tb = useTranslations("bc");
   const router = useRouter();
   const [query, setQuery] = useState("");
+  const aliases = useEntityAliases(query.trim() !== "");
 
   useEffect(() => {
     // Pick opens on the remembered champion.
@@ -29,7 +32,7 @@ export function PickChooser({ champions }: { champions: { slug: string; name: st
     return grade ? tb("tierGrade", { grade }) : undefined;
   };
   const q = query.trim().toLowerCase();
-  const shown = q ? champions.filter((c) => c.name.toLowerCase().includes(q) || c.slug.includes(q)) : champions;
+  const shown = q ? champions.filter((c) => searchMatches(q, [c.name, c.slug], aliases.champions[c.slug])) : champions;
   return (
     <div className="mx-auto max-w-5xl px-4 py-6">
       <h1 className="text-2xl font-bold">{t("chooseTitle")}</h1>

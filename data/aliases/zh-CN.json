@@ -1,0 +1,6 @@
+{
+  "$comment": "Curated aliases for this language: other names players search a champion, augment or item by. Every row needs kind (abbrev, nickname, hero-name, cross-region, english) and source: a URL where the alias is seen in use, tencent:…, riot:…, owner:YYYY-MM-DD, or draft (search only, never shown). \"show\": false keeps a sourced row search-only (a misspelling, a name several champions share, a nickname not fit for the page). Items may be keyed by id or by English name (every item id with that name). English short forms in en.json also reach the other languages. scripts/build_entity_aliases.py merges these with names derived from Riot and Tencent data into public/data/aliases/.",
+  "champions": {},
+  "augments": {},
+  "items": {}
+}

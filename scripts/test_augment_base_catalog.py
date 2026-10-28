@@ -242,6 +242,85 @@ class AugmentBaseCatalogTests(unittest.TestCase):
         self.assertEqual(report["rarityMismatch"][0]["augmentNameId"], "ARAM_Terror")
         self.assertEqual(report["noRegistryRow"], [{"wikiName": "Not In The Registry"}])
 
+    def test_augment_bin_keys_fill_localized_effect_text(self):
+        # 26.21: 77 live augments had their text only under the keys their game-bin
+        # AugmentData row names, half of them hashed in the stringtable, so every
+        # non-English page showed the English wiki text instead.
+        roster = [
+            {"id": 3123, "augmentNameId": "JeweledBracelet", "nameTRA": "Jeweled Bracelet", "rarity": "kGold"},
+            {"id": 2132, "augmentNameId": "WarlockJuicebox", "nameTRA": "Warlock Juicebox", "rarity": "kGold"},
+        ]
+        bins = [
+            {
+                "{bf14bda8}": {
+                    "__type": "AugmentData",
+                    "AugmentNameId": "JeweledBracelet",
+                    "AugmentPlatformId": 3123,
+                    "NameTra": "Kiwi_Augment_JeweledBracelet_Name",
+                    "DescriptionTra": "Kiwi_Augment_JeweledBracelet_Description",
+                    "AugmentTooltipTra": "Kiwi_Augment_JeweledBracelet_Tooltip",
+                },
+                "{8e4dc695}": {"__type": "SpellObject"},
+            },
+            {
+                "Maps/ModeSpecificData/Augments/WarlockJuicebox": {
+                    "__type": "AugmentData",
+                    "AugmentPlatformId": 2132,
+                    "DescriptionTra": "Augment_WarlockJuicebox_Summary",
+                    "AugmentTooltipTra": "Augment_WarlockJuicebox_Tooltip",
+                },
+                # a repeat in a later bin never overrides the first
+                "Maps/ModeSpecificData/Augments/JeweledBracelet": {
+                    "__type": "AugmentData",
+                    "AugmentPlatformId": 3123,
+                    "DescriptionTra": "Wrong_Key",
+                },
+            },
+        ]
+        stringtables_by_locale = {
+            "en": {"entries": {}},
+            "ko": {"entries": {
+                # hashed keys: xxh3-64 of the lower-cased key, low 38 bits
+                "{128c13b714}": "{{SpellName}} 스킬에 <crit>치명타</crit>가 적용됩니다.",
+                "{024ba82c76}": "{{SpellName}} 스킬에 <crit>치명타</crit>가 적용되어 @CritDamageTooltip@% 증가한 피해를 입힐 수 있습니다.",
+                # readable keys outside the kiwi_/cherry_ shapes
+                "augment_warlockjuicebox_summary": "흑마법사 주스 상자 요약",
+                "augment_warlockjuicebox_tooltip": "흑마법사 주스 상자 툴팁",
+            }},
+            "zh_tw": {"entries": {"{128c13b714}": "{{SpellName}}可以造成暴擊。"}},
+        }
+        wiki_rows = [
+            {"name": "Jeweled Bracelet", "wikiRarity": "gold"},
+            {"name": "Warlock Juicebox", "wikiRarity": "gold"},
+        ]
+
+        catalog = build_base_catalog(
+            roster=roster,
+            arena_by_locale={"en": {"augments": []}},
+            stringtables_by_locale=stringtables_by_locale,
+            fetched_at="2026-10-26T00:00:00+00:00",
+            wiki_rows=wiki_rows,
+            augment_bins=bins,
+        )
+
+        by_id = {augment["augmentId"]: augment for augment in catalog["augments"]}
+        bracelet = by_id["JeweledBracelet"]
+        self.assertEqual(bracelet["effectTextByLocale"]["ko"]["desc"], "{{SpellName}} 스킬에 <crit>치명타</crit>가 적용됩니다.")
+        self.assertIn("@CritDamageTooltip@", bracelet["effectTextByLocale"]["ko"]["tooltip"])
+        self.assertEqual(
+            bracelet["provenance"]["effectTextByLocale"]["ko"]["desc"],
+            "cdragon:stringtable:Kiwi_Augment_JeweledBracelet_Description(augment-bin)",
+        )
+        self.assertEqual(bracelet["effectTextByLocale"]["zh_tw"]["desc"], "{{SpellName}}可以造成暴擊。")
+        # a locale without the entry stays empty rather than borrowing another language
+        self.assertEqual(bracelet["effectTextByLocale"]["ja"], {"desc": "", "tooltip": ""})
+        # English keeps its own sources (wiki text on the page, kit tags from effectText)
+        self.assertEqual(bracelet["effectTextByLocale"]["en"], {"desc": "", "tooltip": ""})
+
+        juicebox = by_id["WarlockJuicebox"]
+        self.assertEqual(juicebox["effectTextByLocale"]["ko"]["desc"], "흑마법사 주스 상자 요약")
+        self.assertEqual(juicebox["effectTextByLocale"]["ko"]["tooltip"], "흑마법사 주스 상자 툴팁")
+
     def test_pentakill_headliner_upgrades_never_enter_the_catalog(self):
         # 26.21: Pentakill's HEAVY/POWER/THRASH/DOOM screen lives in the augment registry
         # (ids 3170-3173, blank 3176) but offers ability upgrades, not cards. Neither a kiwi

@@ -3,6 +3,8 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Link, permanentRedirect } from "@/i18n/navigation";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { AlsoCalled } from "@/components/entities/AlsoCalled";
+import { aliasesForPage } from "@/lib/aliases/load-aliases";
 import { EntityFrame, frameGrade } from "@/components/entities/EntityFrame";
 import { AugmentIcon } from "@/components/augments/AugmentIcon";
 import { Delta } from "@/components/ui/broadcast";
@@ -24,7 +26,7 @@ import { readItemsFile } from "@/lib/data/read-public-file";
 import { readAugmentsFile, readChampionsFile } from "@/lib/data/read-public-file";
 import { readPatchClocks } from "@/lib/data/clocks";
 import { localizedUrl } from "@/lib/site";
-import { pageMetadata } from "@/lib/seo/page-metadata";
+import { pageMetadata, withAliases } from "@/lib/seo/page-metadata";
 
 // Raw Riot API category identifier → translation key in items namespace.
 const CATEGORY_LABEL_KEY: Record<string, string> = {
@@ -200,8 +202,9 @@ export async function generateMetadata({
 
   const name = localizedName(item, locale);
   const route = `/items/${identifier}`;
+  const tc = await getTranslations({ locale, namespace: "common" });
   const title = t("metaDetailTitle", { name });
-  const description = t("metaDetailDescription", { name });
+  const description = withAliases(t("metaDetailDescription", { name }), aliasesForPage("items", item.slug ?? String(item.id), locale).description, tc);
   return pageMetadata({ locale, path: route, title, description });
 }
 
@@ -244,6 +247,8 @@ export default async function ItemDetailPage({
   const counterpartIdent = counterpart ? itemIdentifier(counterpart) : null;
   if (counterpartIdent) permanentRedirect({ href: `/items/${counterpartIdent}`, locale });
   const itemName = localizedName(item, locale);
+  // public/data/aliases keys items the way their pages are addressed.
+  const itemAliasKey = item.slug ?? String(item.id);
   const tb = await getTranslations("bc");
   const grade = itemGrade(item.name);
   const gradeLabel = grade ? tb("buildRateGrade", { grade }) : undefined;
@@ -309,6 +314,7 @@ export default async function ItemDetailPage({
   );
   const itemJsonLd = buildItemDetailJsonLd(item, locale, {
     url: localizedUrl(route, locale as Locale),
+    alternateNames: aliasesForPage("items", itemAliasKey, locale).alternateNames,
     homeUrl: localizedUrl("/", locale as Locale),
     itemsUrl: localizedUrl("/items", locale as Locale),
     itemsLabel: t("title"),
@@ -380,6 +386,7 @@ export default async function ItemDetailPage({
                     {categoryLabels.filter((c) => c !== classLabel).join(" · ")}
                   </div>
                 )}
+                <AlsoCalled kind="items" entityKey={itemAliasKey} locale={locale} />
               </div>
             </div>
 

@@ -523,6 +523,7 @@
     "detailEffect": "Efekt",
     "detailWikiNumbers": "Dokładne wartości (LoL Wiki, po angielsku)",
     "detailWikiFull": "Pełny tekst z wiki (po angielsku)",
+    "detailNoLocalText": "Nie mamy jeszcze polskiego tekstu z gry dla tego ulepszenia. Poniżej możesz otworzyć angielski tekst z LoL Wiki.",
     "detailChanges": "Zmiany w patchach",
     "detailVsRarity": "wobec średniej: {rarity}"
   },
@@ -788,7 +789,9 @@
     "notAffiliated": "Niepowiązany z Riot Games",
     "patchLabel": "Patch {patch}",
     "lastUpdated": "Aktualizacja: {date}",
-    "methodology": "Poziomy i współczynniki zwycięstw bohaterów pochodzą z obserwacji naszego źródła statystyk dla pokazanego patcha statystyk; źródło nie publikuje wielkości prób. Dostępność i efekty ulepszeń pochodzą z danych gry od Riot. Współczynniki zwycięstw ulepszeń nie są publikowane na stronach publicznych."
+    "methodology": "Poziomy i współczynniki zwycięstw bohaterów pochodzą z obserwacji naszego źródła statystyk dla pokazanego patcha statystyk; źródło nie publikuje wielkości prób. Dostępność i efekty ulepszeń pochodzą z danych gry od Riot. Współczynniki zwycięstw ulepszeń nie są publikowane na stronach publicznych.",
+    "alsoCalled": "Inne nazwy: {names}",
+    "nameWithAlias": "{name} ({alias})"
   },
   "advisor": {
     "title": "Doradca ARAM: Chaos",

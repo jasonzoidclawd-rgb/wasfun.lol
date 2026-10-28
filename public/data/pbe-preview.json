@@ -3,8 +3,8 @@
   "branch": "pbe",
   "lane": "preview",
   "status": "fresh",
-  "source_patch_label": "pbe-cycle-16.22.8321601+branch.main.content.beta",
-  "observed_at": "2026-10-27T06:41:42.545882Z",
+  "source_patch_label": "pbe-cycle-16.22.8326211+branch.main.content.beta",
+  "observed_at": "2026-10-27T23:40:53.399325Z",
   "events": [
     {
       "entity_type": "augment",
@@ -35,8 +35,8 @@
         "rarity": "gold",
         "tooltip": "When a champion that you damaged within @ResetWindow@ seconds dies, refund @UltimateRefund@ of your Ultimate Ability's total cooldown."
       },
-      "detected_at": "2026-10-27T06:41:42.545882Z",
-      "source_patch_label": "pbe-cycle-16.22.8321601+branch.main.content.beta",
+      "detected_at": "2026-10-27T23:40:53.399325Z",
+      "source_patch_label": "pbe-cycle-16.22.8326211+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -71,8 +71,8 @@
         "rarity": "gold",
         "tooltip": "After casting an Ability, your next Attack deals @ArmorDamage@ bonus physical damage to nearby enemies."
       },
-      "detected_at": "2026-10-27T06:41:42.545882Z",
-      "source_patch_label": "pbe-cycle-16.22.8321601+branch.main.content.beta",
+      "detected_at": "2026-10-27T23:40:53.399325Z",
+      "source_patch_label": "pbe-cycle-16.22.8326211+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -107,8 +107,8 @@
         "rarity": "gold",
         "tooltip": "Every @Calc_Cooldown@ seconds, your next Ability hit against an enemy champion throws a beehive at the target. Upon arriving, the hive explodes and <keyword>Bees</keyword> swarm to all nearby enemy champions, <status>Slowing</status> them by @Calc_Slow@ and dealing <magicDamage>@Calc_Damage@ magic damage</magicDamage> over @Damage_Duration@ seconds.<br><br><rules><keyword>Bees</keyword> apply <OnHit>%i:OnHit% On-Hit</OnHit> effects at @Calc_OnHit_Efficacy@ effectiveness.<br><br>Enemies Bee'd: @f3@<br><br><flavorText>According to all known laws of aviation, there is no way a bee should be able to fly...</flavorText></rules>"
       },
-      "detected_at": "2026-10-27T06:41:42.545882Z",
-      "source_patch_label": "pbe-cycle-16.22.8321601+branch.main.content.beta",
+      "detected_at": "2026-10-27T23:40:53.399325Z",
+      "source_patch_label": "pbe-cycle-16.22.8326211+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": false
@@ -142,8 +142,8 @@
         "rarity": "prismatic",
         "tooltip": "Gain <crit>@Calc_Bonus_Crit_Damage@ Critical Strike Damage</crit> and <scaleAD>@Calc_Bonus_AD@ bonus Attack Damage</scaleAD>.<br><br><attackSpeed>@Calc_Percent_AS_To_Convert@ of your Attack Speed</attackSpeed> is converted into <crit>Critical Strike Damage</crit>.<br>(<attackSpeed>@Calc_AS_To_Crit_Damage@ Attack Speed</attackSpeed> to <crit>@Calc_Crit_Damage_Per_AS@ Critical Strike Damage</crit>)<br><br><rules>Current bonus Critical Strike Damage: @f1.1@%</rules>"
       },
-      "detected_at": "2026-10-27T06:41:42.545882Z",
-      "source_patch_label": "pbe-cycle-16.22.8321601+branch.main.content.beta",
+      "detected_at": "2026-10-27T23:40:53.399325Z",
+      "source_patch_label": "pbe-cycle-16.22.8326211+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -178,8 +178,8 @@
         "rarity": "silver",
         "tooltip": "{{Kiwi_Augment_BlueBarrier_Description}}<br><br><rules>Shields up to @ShieldMax@</rules>"
       },
-      "detected_at": "2026-10-27T06:41:42.545882Z",
-      "source_patch_label": "pbe-cycle-16.22.8321601+branch.main.content.beta",
+      "detected_at": "2026-10-27T23:40:53.399325Z",
+      "source_patch_label": "pbe-cycle-16.22.8326211+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -214,8 +214,8 @@
         "rarity": "gold",
         "tooltip": "Replace a Summoner Spell with <spellName>Brass Blast</spellName>.<br><br><charge>Begin Charging</charge>: Charge up a large trumpet for up to @ChargeTimeTT@ seconds.<br><br><release>Release: Blow the trumpet, </release> <status>Knock Back</status> and deal between <magicDamage>@BrassBlastDamage_Min@ to @BrassBlastDamage_Max@ magic damage</magicDamage> based on charge time. <br><br><rules>Minimum Charge Time: @MinChargeTimeTT@ seconds</rules>"
       },
-      "detected_at": "2026-10-27T06:41:42.545882Z",
-      "source_patch_label": "pbe-cycle-16.22.8321601+branch.main.content.beta",
+      "detected_at": "2026-10-27T23:40:53.399325Z",
+      "source_patch_label": "pbe-cycle-16.22.8326211+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -250,8 +250,8 @@
         "rarity": "gold",
         "tooltip": "Enemy champions damaged by {{SpellName}} are marked for @Debuff_Duration@ seconds. Attacking a marked enemy consumes the mark to deal <magicDamage>@Calc_Damage@ magic damage</magicDamage> and reduce the cooldown of {{SpellName}} by @Calc_Cooldown_Refund@.<br><br><rules>Damage Dealt: @f1@<br>Marks Consumed: @f3@</rules>"
       },
-      "detected_at": "2026-10-27T06:41:42.545882Z",
-      "source_patch_label": "pbe-cycle-16.22.8321601+branch.main.content.beta",
+      "detected_at": "2026-10-27T23:40:53.399325Z",
+      "source_patch_label": "pbe-cycle-16.22.8326211+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -286,8 +286,8 @@
         "rarity": "gold",
         "tooltip": "Damaging an enemy champion with 2 separate Abilities within @DamageWindowSeconds@ seconds deals <magicDamage>@PercentOfManaDamage@ magic damage</magicDamage> and grants <scaleMana>@ManaGain@ %i:scaleMana% max Mana</scaleMana>.<br><br><rules>Mana Gained: @f1@<br><br>@ManaGainCD@ second Cooldown Per Target</rules>"
       },
-      "detected_at": "2026-10-27T06:41:42.545882Z",
-      "source_patch_label": "pbe-cycle-16.22.8321601+branch.main.content.beta",
+      "detected_at": "2026-10-27T23:40:53.399325Z",
+      "source_patch_label": "pbe-cycle-16.22.8326211+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -322,8 +322,8 @@
         "rarity": "gold",
         "tooltip": "<healing>Healing</healing> or <shield>Shielding</shield> allied champions gathers <keyword>Butterflies</keyword> around you. <br><br>After collecting @MaxButterfly@ <keyword>Butterflies</keyword>, damaging an enemy champion fires all of them each dealing <magicDamage>@SingleFireDamage@ Magic damage</magicDamage> with subsequent hits dealing @RepeatDamageMod@ damage.<br><br><rules>Damage Dealt: @f1@</rules>"
       },
-      "detected_at": "2026-10-27T06:41:42.545882Z",
-      "source_patch_label": "pbe-cycle-16.22.8321601+branch.main.content.beta",
+      "detected_at": "2026-10-27T23:40:53.399325Z",
+      "source_patch_label": "pbe-cycle-16.22.8326211+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -358,8 +358,8 @@
         "rarity": "silver",
         "tooltip": "Casting {{SpellName}} grants you <attackSpeed>@Calc_Attack_Speed@ %i:scaleAS% Attack Speed</attackSpeed> for @Buff_Duration@ seconds.<br><br><rules>Attacks Launched: @f2@</rules>"
       },
-      "detected_at": "2026-10-27T06:41:42.545882Z",
-      "source_patch_label": "pbe-cycle-16.22.8321601+branch.main.content.beta",
+      "detected_at": "2026-10-27T23:40:53.399325Z",
+      "source_patch_label": "pbe-cycle-16.22.8326211+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -394,8 +394,8 @@
         "rarity": "silver",
         "tooltip": "Scoring a Takedown causes the slain champion to explode into @FruitsPerTakedown@ <keyword>Fruit</keyword>.<br><keyword>Fruit</keyword> <healing>restores @HealingPerFruit@ of your maximum health</healing> and restores <scaleMana>@ManaPerFruit@ of your maximum Mana</scaleMana>.<br><br><rules><keyword>Fruit</keyword> also grant @WeirdResourcePerFruit@ <energy>Energy</energy>, <energy>Fury</energy>, <energy>Rage</energy>, <energy>Dragonfury</energy>, and <energy>Courage</energy>.<br><br>Fruit Generated: @f1@</rules>"
       },
-      "detected_at": "2026-10-27T06:41:42.545882Z",
-      "source_patch_label": "pbe-cycle-16.22.8321601+branch.main.content.beta",
+      "detected_at": "2026-10-27T23:40:53.399325Z",
+      "source_patch_label": "pbe-cycle-16.22.8326211+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -430,8 +430,8 @@
         "rarity": "gold",
         "tooltip": "Replace a Summoner Spell with <spellName>Get Jinxed!</spellName><br><br><spellName>Get Jinxed!</spellName>: {{Kiwi_Augment_GetJinxed_Spell_Tooltip}}<br><br><rules>{{Kiwi_Augment_GetJinxed_Tracker}}<br><br><flavorText>\"Aww, c'mon. What's the worst that could happen?\" — Jinx, the Loose Cannon</flavorText></rules>"
       },
-      "detected_at": "2026-10-27T06:41:42.545882Z",
-      "source_patch_label": "pbe-cycle-16.22.8321601+branch.main.content.beta",
+      "detected_at": "2026-10-27T23:40:53.399325Z",
+      "source_patch_label": "pbe-cycle-16.22.8326211+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -466,8 +466,8 @@
         "rarity": "silver",
         "tooltip": "<scaleHealth>%i:scaleHealth% Bonus Health</scaleHealth> is converted into <scaleLethality>%i:scaleAPen% Lethality</scaleLethality>.<br>(<scaleHealth>@Calc_HPtoLethality@ Health</scaleHealth> to <scaleLethality>@Calc_LethalitytoHP@ Lethality</scaleLethality>)<br><br>Gain <scaleLethality>@Calc_BonusLethality@ Lethality</scaleLethality>.<br><br><rules>Bonus Lethality: @f1.1@</rules>"
       },
-      "detected_at": "2026-10-27T06:41:42.545882Z",
-      "source_patch_label": "pbe-cycle-16.22.8321601+branch.main.content.beta",
+      "detected_at": "2026-10-27T23:40:53.399325Z",
+      "source_patch_label": "pbe-cycle-16.22.8326211+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": false
@@ -501,8 +501,8 @@
         "rarity": "prismatic",
         "tooltip": "<healing>Healing</healing> or <shield>Shielding</shield> an allied champion with {{SpellName}} casts that spell again on @TargetToPick@ other nearby allied champions.<br><br><rules>Heals and Shields are @Efficiency_Heal@ effective.<br><flavorText>The power of friendship!</flavorText></rules>"
       },
-      "detected_at": "2026-10-27T06:41:42.545882Z",
-      "source_patch_label": "pbe-cycle-16.22.8321601+branch.main.content.beta",
+      "detected_at": "2026-10-27T23:40:53.399325Z",
+      "source_patch_label": "pbe-cycle-16.22.8326211+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -537,8 +537,8 @@
         "rarity": "silver",
         "tooltip": "Attacks fired at more than @MaxDistanceProximityTooltip@ of max Attack Range deal bonus <physicalDamage>@AdditionalDamage@ physical damage</physicalDamage> {{ Item_Keyword_OnHit }}.<br><br><rules>Long Range Attacks Fired: @f1@</rules><br>"
       },
-      "detected_at": "2026-10-27T06:41:42.545882Z",
-      "source_patch_label": "pbe-cycle-16.22.8321601+branch.main.content.beta",
+      "detected_at": "2026-10-27T23:40:53.399325Z",
+      "source_patch_label": "pbe-cycle-16.22.8326211+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -573,8 +573,8 @@
         "rarity": "gold",
         "tooltip": "Gain %i:scaleAD% <scaleAD>@InitialFlatAD@ Attack Damage</scaleAD>, %i:scaleAP% <scaleAP>@InitialFlatAP@ Ability Power</scaleAP>, and increase your <scaleAD>Bonus Attack Damage</scaleAD>, <scaleAP>Bonus Ability Power</scaleAP>, and <attackSpeed>Total Attack Speed</attackSpeed> by @InitialStatIncrease*100@%. <danger>Decrease your total</danger> <speed>Move Speed </speed>by @InitialMSDecrease*-100@% in combat.<br><br>Getting a takedown grants you a stack of Burden, increasing your <scaleAD>Bonus Attack Damage</scaleAD>, <scaleAP>Bonus Ability Power</scaleAP>, and <attackSpeed>Total Attack Speed</attackSpeed> by @StatIncreasePercentPerTakedown*100@%, while further decreasing your <speed>Move Speed</speed> by @MSDecreasePerTakedown*-100@% per stack to a minimum of 50%.<br><br>Lose @PercentStackLostOnDeath*100@% of your stacks on death.<br><br><rules>Percent Stat Increase: @f1@%<br>Movement Speed Decrease: @f2@% </rules><br><br><flavorText>This is what you asked for...</flavorText>"
       },
-      "detected_at": "2026-10-27T06:41:42.545882Z",
-      "source_patch_label": "pbe-cycle-16.22.8321601+branch.main.content.beta",
+      "detected_at": "2026-10-27T23:40:53.399325Z",
+      "source_patch_label": "pbe-cycle-16.22.8326211+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -609,8 +609,8 @@
         "rarity": "gold",
         "tooltip": "{{SpellName}} can <crit>Critically Strike</crit> for @CritDamageTooltip@% increased damage.<br><br>Gain %i:scaleCrit% <crit>@CritChance@ Critical Strike Chance</crit>.<br><br><rules>Damage Dealt to Champions: @f1.0@</rules>"
       },
-      "detected_at": "2026-10-27T06:41:42.545882Z",
-      "source_patch_label": "pbe-cycle-16.22.8321601+branch.main.content.beta",
+      "detected_at": "2026-10-27T23:40:53.399325Z",
+      "source_patch_label": "pbe-cycle-16.22.8326211+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -645,8 +645,8 @@
         "rarity": "silver",
         "tooltip": "Gain <scaleAP>@Calc_AP@ Ability Power</scaleAP>."
       },
-      "detected_at": "2026-10-27T06:41:42.545882Z",
-      "source_patch_label": "pbe-cycle-16.22.8321601+branch.main.content.beta",
+      "detected_at": "2026-10-27T23:40:53.399325Z",
+      "source_patch_label": "pbe-cycle-16.22.8326211+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -681,8 +681,8 @@
         "rarity": "silver",
         "tooltip": "Gain <attackSpeed>@ASPerEnemyTooltip@ Attack Speed</attackSpeed>, <scaleArmor>@ArmorPerEnemy@ Armor</scaleArmor>, and <scaleMR>@MRPerEnemy@ Magic Resist</scaleMR> for each nearby enemy champion within @ProximityRange@ Range."
       },
-      "detected_at": "2026-10-27T06:41:42.545882Z",
-      "source_patch_label": "pbe-cycle-16.22.8321601+branch.main.content.beta",
+      "detected_at": "2026-10-27T23:40:53.399325Z",
+      "source_patch_label": "pbe-cycle-16.22.8326211+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -717,8 +717,8 @@
         "rarity": "prismatic",
         "tooltip": "Casting {{SpellName}} grants <scaleHealth>@InitialHPGain@ bonus Health</scaleHealth> and <status>Slows</status> nearby enemies by @SlowAmount@ for the duration of {{SpellName}}<br><br>Getting takedowns permanently increases the Health gained by @HPIncreasePerTakedown@ and increases the area of the slow zone.<br><br><rules>Takedowns earned while using {{SpellName}} are worth <attention>triple</attention>.</rules>"
       },
-      "detected_at": "2026-10-27T06:41:42.545882Z",
-      "source_patch_label": "pbe-cycle-16.22.8321601+branch.main.content.beta",
+      "detected_at": "2026-10-27T23:40:53.399325Z",
+      "source_patch_label": "pbe-cycle-16.22.8326211+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -753,8 +753,8 @@
         "rarity": "prismatic",
         "tooltip": ""
       },
-      "detected_at": "2026-10-27T06:41:42.545882Z",
-      "source_patch_label": "pbe-cycle-16.22.8321601+branch.main.content.beta",
+      "detected_at": "2026-10-27T23:40:53.399325Z",
+      "source_patch_label": "pbe-cycle-16.22.8326211+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -789,8 +789,8 @@
         "rarity": "silver",
         "tooltip": "<scaleMana>%i:scaleMana% Mana</scaleMana> from your items is converted into <scaleAP>%i:scaleAP% Ability Power</scaleAP>.<br>(<scaleMana>@Calc_ManaToAP@ Mana</scaleMana> to <scaleAP>@Calc_APPerMana@ Ability Power</scaleAP>)<br><br>Increase your total <scaleAP>Ability Power by @APAmp*100@%</scaleAP>.<br><br><rules>Bonus Ability Power: @f1.1@</rules>"
       },
-      "detected_at": "2026-10-27T06:41:42.545882Z",
-      "source_patch_label": "pbe-cycle-16.22.8321601+branch.main.content.beta",
+      "detected_at": "2026-10-27T23:40:53.399325Z",
+      "source_patch_label": "pbe-cycle-16.22.8326211+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -825,8 +825,8 @@
         "rarity": "gold",
         "tooltip": ""
       },
-      "detected_at": "2026-10-27T06:41:42.545882Z",
-      "source_patch_label": "pbe-cycle-16.22.8321601+branch.main.content.beta",
+      "detected_at": "2026-10-27T23:40:53.399325Z",
+      "source_patch_label": "pbe-cycle-16.22.8326211+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": false
@@ -860,8 +860,8 @@
         "rarity": "prismatic",
         "tooltip": ""
       },
-      "detected_at": "2026-10-27T06:41:42.545882Z",
-      "source_patch_label": "pbe-cycle-16.22.8321601+branch.main.content.beta",
+      "detected_at": "2026-10-27T23:40:53.399325Z",
+      "source_patch_label": "pbe-cycle-16.22.8326211+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": false
@@ -892,8 +892,8 @@
         "rarity": "prismatic",
         "tooltip": ""
       },
-      "detected_at": "2026-10-27T06:41:42.545882Z",
-      "source_patch_label": "pbe-cycle-16.22.8321601+branch.main.content.beta",
+      "detected_at": "2026-10-27T23:40:53.399325Z",
+      "source_patch_label": "pbe-cycle-16.22.8326211+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": false
@@ -927,8 +927,8 @@
         "rarity": "gold",
         "tooltip": "Taking damage that would reduce your Health below <scaleHealth>@HealthThresholdTooltipPercent@%</scaleHealth> releases a shockwave which deals <magicDamage>@Damage@ magic damage</magicDamage> and <Status>Knocks Back</Status> enemy champions while <healing>restoring @TotalHeal@ health to all allied champions</healing> hit."
       },
-      "detected_at": "2026-10-27T06:41:42.545882Z",
-      "source_patch_label": "pbe-cycle-16.22.8321601+branch.main.content.beta",
+      "detected_at": "2026-10-27T23:40:53.399325Z",
+      "source_patch_label": "pbe-cycle-16.22.8326211+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -963,8 +963,8 @@
         "rarity": "gold",
         "tooltip": "Every @TimeLockout@ seconds, your next Attack deals <physicalDamage>@CalcDamage@ bonus physical damage</physicalDamage> and restores <healing>@CalcHeal@ Health </healing>{{ Item_Keyword_OnHit }}.<br><br>Casting an Ability reduces this effect's cooldown by <attention>@TimeRefund@ seconds</attention>.<br><br><rules>Health Restored: @f2@</rules>"
       },
-      "detected_at": "2026-10-27T06:41:42.545882Z",
-      "source_patch_label": "pbe-cycle-16.22.8321601+branch.main.content.beta",
+      "detected_at": "2026-10-27T23:40:53.399325Z",
+      "source_patch_label": "pbe-cycle-16.22.8326211+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -999,8 +999,8 @@
         "rarity": "silver",
         "tooltip": "<shield>Shielding</shield> an ally grants @SpeedPercent@ <speed>Move Speed</speed> and <status>Ghost</status> decaying over @BurstDecayDuration@ seconds.<br><br><rules>Cooldown per target: @PerTargetCooldown@ seconds.</rules>"
       },
-      "detected_at": "2026-10-27T06:41:42.545882Z",
-      "source_patch_label": "pbe-cycle-16.22.8321601+branch.main.content.beta",
+      "detected_at": "2026-10-27T23:40:53.399325Z",
+      "source_patch_label": "pbe-cycle-16.22.8326211+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": false
@@ -1034,8 +1034,8 @@
         "rarity": "gold",
         "tooltip": "Gain <attackSpeed>%i:scaleAS% @ASPerMissingPercentHP*100@% Attack Speed</attackSpeed> and <lifeSteal>%i:scaleLS% @OmnivampPerMissingPercentHP*100@% Lifesteal</lifeSteal> for each 1% of missing <scaleHealth>%i:scaleHealth% Health</scaleHealth>."
       },
-      "detected_at": "2026-10-27T06:41:42.545882Z",
-      "source_patch_label": "pbe-cycle-16.22.8321601+branch.main.content.beta",
+      "detected_at": "2026-10-27T23:40:53.399325Z",
+      "source_patch_label": "pbe-cycle-16.22.8326211+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -1070,8 +1070,8 @@
         "rarity": "gold",
         "tooltip": "Attacks and Abilities apply a stack to enemy champions for @Stack_Duration@ seconds and deal <magicDamage>@Calc_Damage_Hit@ magic damage</magicDamage> + <magicDamage>@Calc_Damage_Per_Previous_Stack@ magic damage per stack</magicDamage>.<br><br>Damaging an enemy that has @Stacks_Max@ stacks consumes them to deal <magicDamage>@Calc_Damage_Consume@ missing Health magic damage</magicDamage> and <healing>you restore health equal to @Calc_Healing@ of the damage dealt</healing>.<br><br><rules>Times Triggered: @f1@<br>Damage Dealt: @f2@<br>Healing: @f3@</rules>"
       },
-      "detected_at": "2026-10-27T06:41:42.545882Z",
-      "source_patch_label": "pbe-cycle-16.22.8321601+branch.main.content.beta",
+      "detected_at": "2026-10-27T23:40:53.399325Z",
+      "source_patch_label": "pbe-cycle-16.22.8326211+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -1106,8 +1106,8 @@
         "rarity": "gold",
         "tooltip": "After casting an Ability, your next Attack within @Charge_Duration@ seconds is faster, deals <magicDamage>@Calc_Damage@ magic damage</magicDamage> <OnHit>%i:OnHit% On-Hit</OnHit>, and grants you <speed>@Calc_Move_Speed@ Move Speed</speed> decaying over @Move_Speed_Duration@ seconds.<br><br><rules>Attacks Empowered: @f1@<br>Damage Dealt: @f2@</rules>"
       },
-      "detected_at": "2026-10-27T06:41:42.545882Z",
-      "source_patch_label": "pbe-cycle-16.22.8321601+branch.main.content.beta",
+      "detected_at": "2026-10-27T23:40:53.399325Z",
+      "source_patch_label": "pbe-cycle-16.22.8326211+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -1142,8 +1142,8 @@
         "rarity": "prismatic",
         "tooltip": "Every third consecutive Attack against an enemy champion within @Mark_Duration@ seconds grants you a stack and deals <trueDamage>@Calc_Damage@ max Health true damage + @f2@ true damage</trueDamage> (<trueDamage>@Calc_Damage_Per_Stack@</trueDamage> damage per stack).<br><br><rules>Stacks: @f1.0@<br>Damage Dealt: @f3@</rules>"
       },
-      "detected_at": "2026-10-27T06:41:42.545882Z",
-      "source_patch_label": "pbe-cycle-16.22.8321601+branch.main.content.beta",
+      "detected_at": "2026-10-27T23:40:53.399325Z",
+      "source_patch_label": "pbe-cycle-16.22.8326211+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -1178,8 +1178,8 @@
         "rarity": "gold",
         "tooltip": "<scaleAD>%i:scaleAD% Attack Damage</scaleAD> is converted into <attackSpeed>%i:scaleAS% Attack Speed</attackSpeed>.<br>(<scaleAD>@Calc_ADtoAS@ Attack Damage</scaleAD> to <attackSpeed>@Calc_ASPerAD@ Attack Speed</attackSpeed>)<br><br>Attacks deal <magicDamage>@Calc_OnHitDamage@ bonus magic damage</magicDamage> <OnHit>%i:OnHit% On-Hit</OnHit>.<br><br><rules>Bonus Attack Speed: @f1.1*100@%</rules>"
       },
-      "detected_at": "2026-10-27T06:41:42.545882Z",
-      "source_patch_label": "pbe-cycle-16.22.8321601+branch.main.content.beta",
+      "detected_at": "2026-10-27T23:40:53.399325Z",
+      "source_patch_label": "pbe-cycle-16.22.8326211+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -1214,8 +1214,8 @@
         "rarity": "prismatic",
         "tooltip": "Replace a Summoner Spell with <spellName>{{Kiwi_Augment_Totentanz_Summoner_Name}}</spellName>.<br><br><spellName>{{Kiwi_Augment_Totentanz_Summoner_Name}}</spellName>: {{Kiwi_Augment_Totentanz_Summoner_Tooltip}}<br><br><rules>Deaths Defied: @f1@<br>Lives Forfeited: @f3@<br><br><flavorText>\"You all die, why not choose how?\" — Karthus, the Deathsinger</flavorText></rules>"
       },
-      "detected_at": "2026-10-27T06:41:42.545882Z",
-      "source_patch_label": "pbe-cycle-16.22.8321601+branch.main.content.beta",
+      "detected_at": "2026-10-27T23:40:53.399325Z",
+      "source_patch_label": "pbe-cycle-16.22.8326211+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -1250,8 +1250,8 @@
         "rarity": "silver",
         "tooltip": "Gain @UltimateHaste@ Ultimate Ability Haste."
       },
-      "detected_at": "2026-10-27T06:41:42.545882Z",
-      "source_patch_label": "pbe-cycle-16.22.8321601+branch.main.content.beta",
+      "detected_at": "2026-10-27T23:40:53.399325Z",
+      "source_patch_label": "pbe-cycle-16.22.8326211+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -1286,8 +1286,8 @@
         "rarity": "gold",
         "tooltip": "<passive>Stormsurge's Squall</passive> now always detonates in an area, dealing <magicDamage>@PercentHealthDamage@ maximum Health magic damage</magicDamage> to all nearby enemies.<br><br>Enemy champions caught in the initial blast are marked by <passive>Squall</passive>.<br><br>Gain<gold> %i:goldCoins% @Gold@ Gold</gold>.<br>"
       },
-      "detected_at": "2026-10-27T06:41:42.545882Z",
-      "source_patch_label": "pbe-cycle-16.22.8321601+branch.main.content.beta",
+      "detected_at": "2026-10-27T23:40:53.399325Z",
+      "source_patch_label": "pbe-cycle-16.22.8326211+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": false
@@ -1321,12 +1321,81 @@
         "rarity": "gold",
         "tooltip": "Your first Legendary Item becomes the <prismatic>Weapon of Destiny</prismatic>. When a champion you damaged within the last 3 seconds dies, increase the <prismatic>Weapon of Destiny's</prismatic> stats.<br><br><rules>The <prismatic>Weapon of Destiny</prismatic> cannot be sold.<br>Upgrades: @f1@</rules>"
       },
-      "detected_at": "2026-10-27T06:41:42.545882Z",
-      "source_patch_label": "pbe-cycle-16.22.8321601+branch.main.content.beta",
+      "detected_at": "2026-10-27T23:40:53.399325Z",
+      "source_patch_label": "pbe-cycle-16.22.8326211+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": true,
       "href": "/augments/weapon-of-destiny"
+    },
+    {
+      "entity_type": "champion",
+      "canonical_id": "10",
+      "slug": "kayle",
+      "names": {
+        "en": "Kayle",
+        "zh-TW": "凱爾",
+        "zh-CN": "正义天使",
+        "ja": "ケイル",
+        "ko": "케일",
+        "es": "Kayle",
+        "pt-BR": "Kayle",
+        "de": "Kayle",
+        "fr": "Kayle",
+        "ru": "Кейл",
+        "vi": "Kayle",
+        "tr": "Kayle",
+        "pl": "Kayle"
+      },
+      "branch": "pbe",
+      "lane": "preview",
+      "change_kind": "numeric",
+      "fields_changed": [
+        "abilities.Q.cooldown_coefficients",
+        "abilities.R.cooldown_coefficients"
+      ],
+      "before": {
+        "abilities.Q.cooldown_coefficients": [
+          12.0,
+          11.0,
+          10.0,
+          9.0,
+          8.0,
+          7.0
+        ],
+        "abilities.R.cooldown_coefficients": [
+          160.0,
+          120.0,
+          80.0,
+          80.0,
+          80.0,
+          80.0
+        ]
+      },
+      "after": {
+        "abilities.Q.cooldown_coefficients": [
+          10.0,
+          9.5,
+          9.0,
+          8.5,
+          8.0,
+          8.0
+        ],
+        "abilities.R.cooldown_coefficients": [
+          140.0,
+          110.0,
+          80.0,
+          80.0,
+          80.0,
+          80.0
+        ]
+      },
+      "detected_at": "2026-10-27T23:40:53.399325Z",
+      "source_patch_label": "pbe-cycle-16.22.8326211+branch.main.content.beta",
+      "landed": false,
+      "is_hotfix": false,
+      "known": true,
+      "href": "/champions/kayle"
     },
     {
       "entity_type": "champion",
@@ -1490,12 +1559,102 @@
         "base_stats.health": 590.0,
         "base_stats.healthPerLevel": 107.0
       },
-      "detected_at": "2026-10-27T06:41:42.545882Z",
-      "source_patch_label": "pbe-cycle-16.22.8321601+branch.main.content.beta",
+      "detected_at": "2026-10-27T23:40:53.399325Z",
+      "source_patch_label": "pbe-cycle-16.22.8326211+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": true,
       "href": "/champions/mel"
+    },
+    {
+      "entity_type": "champion",
+      "canonical_id": "112",
+      "slug": "viktor",
+      "names": {
+        "en": "Viktor",
+        "zh-TW": "維克特",
+        "zh-CN": "奥术先驱",
+        "ja": "ビクター",
+        "ko": "빅토르",
+        "es": "Viktor",
+        "pt-BR": "Viktor",
+        "de": "Viktor",
+        "fr": "Viktor",
+        "ru": "Виктор",
+        "vi": "Viktor",
+        "tr": "Viktor",
+        "pl": "Viktor"
+      },
+      "branch": "pbe",
+      "lane": "preview",
+      "change_kind": "numeric",
+      "fields_changed": [
+        "base_stats.healthPerLevel"
+      ],
+      "before": {
+        "base_stats.healthPerLevel": 100.0
+      },
+      "after": {
+        "base_stats.healthPerLevel": 105.0
+      },
+      "detected_at": "2026-10-27T23:40:53.399325Z",
+      "source_patch_label": "pbe-cycle-16.22.8326211+branch.main.content.beta",
+      "landed": false,
+      "is_hotfix": false,
+      "known": true,
+      "href": "/champions/viktor"
+    },
+    {
+      "entity_type": "champion",
+      "canonical_id": "904",
+      "slug": "zaahen",
+      "names": {
+        "en": "Zaahen",
+        "zh-TW": "薩亨",
+        "zh-CN": "不落魔锋",
+        "ja": "ザーヘン",
+        "ko": "자헨",
+        "es": "Zaahen",
+        "pt-BR": "Zaahen",
+        "de": "Zaahen",
+        "fr": "Zaahen",
+        "ru": "Заахен",
+        "vi": "Zaahen",
+        "tr": "Zaahen",
+        "pl": "Zaahen"
+      },
+      "branch": "pbe",
+      "lane": "preview",
+      "change_kind": "numeric",
+      "fields_changed": [
+        "abilities.Q.cooldown_coefficients"
+      ],
+      "before": {
+        "abilities.Q.cooldown_coefficients": [
+          10.0,
+          9.0,
+          8.0,
+          7.0,
+          6.0,
+          5.0
+        ]
+      },
+      "after": {
+        "abilities.Q.cooldown_coefficients": [
+          8.0,
+          7.5,
+          7.0,
+          6.5,
+          6.0,
+          6.0
+        ]
+      },
+      "detected_at": "2026-10-27T23:40:53.399325Z",
+      "source_patch_label": "pbe-cycle-16.22.8326211+branch.main.content.beta",
+      "landed": false,
+      "is_hotfix": false,
+      "known": true,
+      "href": "/champions/zaahen"
     }
   ]
 }

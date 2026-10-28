@@ -1,5 +1,4 @@
-import { readFileSync } from "node:fs";
-import path from "node:path";
+import { loadBuildFeed } from "@/lib/data/build-feed";
 import { augmentStatsEnabled } from "@/lib/stats/kill-switch";
 
 /**
@@ -61,11 +60,7 @@ export function computePickStages(
 
 export function loadPickStages(championSlug: string): PickStages {
   if (!augmentStatsEnabled()) return { available: false, reason: "kill-switch" };
-  let feed: PickStagesFeed;
-  try {
-    feed = JSON.parse(readFileSync(path.join(process.cwd(), "data", "internal", "champion-build-feed.json"), "utf-8"));
-  } catch {
-    return { available: false, reason: "no-stats" };
-  }
+  const feed = loadBuildFeed<PickStagesFeed>();
+  if (!feed) return { available: false, reason: "no-stats" };
   return computePickStages(feed, championSlug);
 }

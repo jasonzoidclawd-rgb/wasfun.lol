@@ -197,7 +197,11 @@ describe("public data boundary", () => {
     expect(collectForbiddenKeys(champions, perChampion)).toEqual([]);
 
     const detail = readFileSync(path.join(ROOT, "src/lib/champions/champion-stats-detail.ts"), "utf-8");
-    expect(detail).toContain('path.join(process.cwd(), "data", "internal", "champion-build-feed.json")');
+    // one memoized reader of the internal feed (build-feed.ts keeps the literal path for the file tracer)
+    expect(detail).toContain("loadBuildFeed<ChampionStatsFeed>()");
+    expect(readFileSync(path.join(ROOT, "src/lib/data/build-feed.ts"), "utf-8")).toContain(
+      'path.join(process.cwd(), "data", "internal", "champion-build-feed.json")',
+    );
     expect(detail).toContain("augments: augmentStatsEnabled() ? computeChampionAugmentTable(feed, slug) : null");
     // a provider that copies the global rate into champion rows never shows as the champion's own
     expect(detail).toContain('status !== "champion-specific") return null');

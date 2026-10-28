@@ -26,7 +26,7 @@ export function PodiumCard({
 }) {
   return (
     <div className="bc-card bc-card-hover flex flex-col">
-      <Link href={`/champions/${c.slug}`} className="relative flex flex-col gap-3.5 overflow-hidden px-4 pb-3 pt-4 text-left">
+      <Link href={`/champions/${c.slug}`} className="relative flex flex-1 flex-col gap-3.5 overflow-hidden px-4 pb-3 pt-4 text-left">
         <span aria-hidden="true" className="absolute right-3.5 top-2.5 font-display text-[54px] font-extrabold leading-none text-[#2a2537]">
           {c.rank}
         </span>
@@ -36,12 +36,14 @@ export function PodiumCard({
           <span className="mt-[5px] block text-[13px] font-medium leading-[1.3] text-[var(--color-text-muted)]">{c.roles}</span>
         </span>
         {c.winRate != null && (
-          <span className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+          <span className="flex flex-col items-start gap-1.5">
             <span className="flex items-baseline gap-1">
               <span className="font-display text-4xl font-extrabold leading-none text-[var(--color-text-primary)]">{c.winRate.toFixed(1)}</span>
               <span className="font-display text-[13px] font-bold uppercase leading-none tracking-[.08em] text-[var(--color-text-muted)]">% WR</span>
             </span>
-            <Delta value={c.delta} className="text-base" title={deltaTitle} />
+            <span className="block min-h-4">
+              <Delta value={c.delta} className="text-base" title={deltaTitle} />
+            </span>
           </span>
         )}
       </Link>

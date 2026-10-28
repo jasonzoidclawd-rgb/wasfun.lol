@@ -65,3 +65,12 @@ export function pageMetadata({ locale, path, title, description, type = "website
     },
   };
 }
+
+/** A meta description followed by the entity's other names ("Also called: …"), when it has any. */
+export function withAliases(
+  description: string,
+  names: readonly string[],
+  tc: (key: "alsoCalled", values: { names: string }) => string,
+): string {
+  return names.length ? `${description} ${tc("alsoCalled", { names: names.join(" · ") })}` : description;
+}

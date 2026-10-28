@@ -12,11 +12,9 @@
  *   but have augmentId = null and therefore cannot masquerade as another card;
  * - the augment-statistics kill switch removes the whole surface.
  */
-import { readFileSync } from "node:fs";
-import path from "node:path";
+import { loadBuildFeed } from "@/lib/data/build-feed";
 import { augmentStatsEnabled } from "@/lib/stats/kill-switch";
 
-const DATA = path.join(process.cwd(), "data", "internal");
 const RATE_TOLERANCE_PCT = 0.06;
 
 type PairRow = {
@@ -131,13 +129,7 @@ export function buildChampionAugmentPairStats(
 }
 
 function readFeed(): ChampionPairFeed | null {
-  try {
-    return JSON.parse(
-      readFileSync(path.join(DATA, "champion-build-feed.json"), "utf-8"),
-    ) as ChampionPairFeed;
-  } catch {
-    return null;
-  }
+  return loadBuildFeed<ChampionPairFeed>();
 }
 
 /** Server-side reader for Champion/member surfaces. */

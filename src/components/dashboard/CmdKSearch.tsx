@@ -13,10 +13,12 @@ import {
 import type { PatchNotesData } from "@/lib/types";
 import { tierBadgeClass } from "@/components/dashboard/tier-style";
 import { isConfirmedLive } from "@/lib/augments/availability";
+import { searchMatches, type AliasFile } from "@/lib/aliases/entity-aliases";
+import { fetchAliases } from "@/lib/aliases/use-aliases";
 
 type Champ = LocalizedNameRecord & { slug: string; icon?: string; tier?: string; win_rate?: number | null; rank?: number };
 type Aug = LocalizedNameRecord & { slug: string; icon?: string; rarity?: string };
-type Corpus = { champs: Champ[]; augs: Aug[]; notes: PatchNoteSearchItem[] };
+type Corpus = { champs: Champ[]; augs: Aug[]; notes: PatchNoteSearchItem[]; aliases: AliasFile };
 
 /**
  * Header search (Broadcast): an inline field with a results dropdown of
@@ -51,7 +53,8 @@ export function CmdKSearch() {
       fetch("/data/patch-notes.json")
         .then((r) => (r.ok ? r.json() : null))
         .catch(() => null),
-    ]).then(([champData, augData, patchData]) => {
+      fetchAliases(locale),
+    ]).then(([champData, augData, patchData, aliases]) => {
       setCorpus({
         champs: champData.champions as Champ[],
         augs: (augData.augments as (Aug & { availability?: { status?: string } })[]).filter(isConfirmedLive),
@@ -59,6 +62,7 @@ export function CmdKSearch() {
           patchLabel: (patch) => tPatch("patchLabel", { patch }),
           sectionLabel: (id) => (tPatch.has(`sections.${id}`) ? tPatch(`sections.${id}` as "sections.augments") : undefined),
         }),
+        aliases,
       });
     }).catch(() => setFailed(true));
   }, [open, corpus, failed, locale, tPatch]);
@@ -93,14 +97,15 @@ export function CmdKSearch() {
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q || !corpus) return null;
-    const hit = (r: LocalizedNameRecord) =>
-      `${localizedName(r, locale)} ${r.name}`.toLowerCase().includes(q);
+    // A champion or augment also answers to its other names in this language (TF, 亞索).
+    const hit = (kind: "champions" | "augments") => (r: LocalizedNameRecord & { slug: string }) =>
+      searchMatches(q, [localizedName(r, locale), r.name], corpus.aliases[kind][r.slug]);
     const starts = (r: LocalizedNameRecord) => (localizedName(r, locale).toLowerCase().startsWith(q) ? 0 : 1);
     const champs = corpus.champs
-      .filter(hit)
+      .filter(hit("champions"))
       .sort((a, b) => starts(a) - starts(b) || (a.rank ?? 999) - (b.rank ?? 999))
       .slice(0, 6);
-    const augs = corpus.augs.filter(hit).slice(0, 4);
+    const augs = corpus.augs.filter(hit("augments")).slice(0, 4);
     const notes = corpus.notes
       .filter((n) => (n.searchText ?? localizedName(n, locale)).toLowerCase().includes(q))
       .slice(0, 3);

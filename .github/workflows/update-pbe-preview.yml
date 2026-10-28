@@ -105,7 +105,7 @@ jobs:
 
       - name: Install Python test dependencies
         if: steps.stage.outputs.publish == 'true'
-        run: python3 -m pip install pytest numpy
+        run: python3 -m pip install pytest numpy opencc-python-reimplemented
 
       - name: Run script unit tests
         if: steps.stage.outputs.publish == 'true'

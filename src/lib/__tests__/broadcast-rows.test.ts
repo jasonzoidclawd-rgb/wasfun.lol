@@ -2,8 +2,8 @@ import { mkdtempSync, mkdirSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { gzipSync } from "node:zlib";
-import { describe, expect, it } from "vitest";
-import { changeFor, snapshotHistories } from "@/lib/champions/broadcast-rows";
+import { describe, expect, it, vi } from "vitest";
+import { changeFor, loadChampionChanges, snapshotHistories } from "@/lib/champions/broadcast-rows";
 
 const feed = { patch: "26.19", dataDate: "2026-09-22" };
 // a release well before the snapshots used for 24H
@@ -86,4 +86,17 @@ describe("snapshotHistories", () => {
     expect(snapshotHistories(undefined, dir).size).toBe(0);
     expect(snapshotHistories("aramkit", path.join(dir, "missing")).size).toBe(0);
   });
+});
+
+describe("loadChampionChanges", () => {
+  it("is computed once per production process, not once per page render", () => {
+    vi.stubEnv("NODE_ENV", "production");
+    try {
+      const first = loadChampionChanges();
+      expect(first.size).toBeGreaterThan(0);
+      expect(loadChampionChanges()).toBe(first);
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  }, 30000);
 });

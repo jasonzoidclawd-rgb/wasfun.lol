@@ -203,6 +203,15 @@ python3 scripts/augment_wiki_feed.py
 step "5/19  Tencent current patch notes  →  augment-tencent-feed"
 python3 scripts/build_tencent_feed.py
 
+step "5b/19 Tencent hero list  →  hero names + search keywords (entity aliases)"
+# Optional: a failure keeps the previous tencent-hero-list.json, and the alias
+# matrix (step 19b) only loses the Tencent rows it would have refreshed.
+run_lane tencent-hero-list optional python3 scripts/fetch_tencent_hero_list.py
+
+step "5c/19 Item and augment name sources  →  Tencent item/augment lists, Spain-Spanish names (entity aliases)"
+# Optional, per source: a source that fails keeps its previous file.
+run_lane alias-sources optional python3 scripts/fetch_alias_sources.py
+
 step "6/19  arammayhem.com  →  internal champions/augment win-rate feed/combos/meta"
 # Statistics run on their own clock; a stats-provider outage must not block
 # publishing current structural truth.
@@ -466,6 +475,11 @@ python3 scripts/champion_catalog_provider.py
 
 step "19/19 export bounded public catalogs + patch/PBE presentation projections"
 python3 scripts/export_public_catalog.py
+
+step "19b/19 entity aliases  →  public/data/aliases/<locale>.json (names players search)"
+# Reads the catalogs step 19 just exported, data/aliases/ and the Tencent hero
+# list. Optional: on failure the previous alias files stay published.
+run_lane entity-aliases optional python3 scripts/build_entity_aliases.py
 
 step "20/20 Data Dragon  →  active champion roster coverage gate"
 python3 scripts/check_roster_coverage.py

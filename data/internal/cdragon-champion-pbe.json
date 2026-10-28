@@ -3,9 +3,9 @@
   "entity_type": "champion",
   "branch": "pbe",
   "lane": "preview",
-  "source_version": "16.22.8321601+branch.main.content.beta",
-  "source_patch_label": "pbe-cycle-16.22.8321601+branch.main.content.beta",
-  "observed_at": "2026-10-27T06:41:42.545882Z",
+  "source_version": "16.22.8326211+branch.main.content.beta",
+  "source_patch_label": "pbe-cycle-16.22.8326211+branch.main.content.beta",
+  "observed_at": "2026-10-27T23:40:53.399325Z",
   "source_url": "",
   "entities": [
     {
@@ -665,12 +665,12 @@
             },
             "cooldown": "@Cooldown@s %i:cooldown%",
             "cooldown_coefficients": [
-              12.0,
-              11.0,
               10.0,
+              9.5,
               9.0,
+              8.5,
               8.0,
-              7.0
+              8.0
             ],
             "cost": "@Cost@ @AbilityResourceName@",
             "cost_coefficients": [
@@ -789,8 +789,8 @@
             },
             "cooldown": "@Cooldown@s %i:cooldown%",
             "cooldown_coefficients": [
-              160.0,
-              120.0,
+              140.0,
+              110.0,
               80.0,
               80.0,
               80.0,
@@ -6793,7 +6793,7 @@
           "attackSpeedPerLevel": 2.109999895095825,
           "attackSpeedRatio": 0.6579999923706055,
           "health": 600.0,
-          "healthPerLevel": 100.0,
+          "healthPerLevel": 105.0,
           "healthRegen": 1.600000023841858,
           "healthRegenPerLevel": 0.12999999523162842,
           "magicResistance": 30.0,
@@ -86424,12 +86424,12 @@
             },
             "cooldown": "@Cooldown@s %i:cooldown%",
             "cooldown_coefficients": [
-              10.0,
-              9.0,
               8.0,
+              7.5,
               7.0,
+              6.5,
               6.0,
-              5.0
+              6.0
             ],
             "cost": "@Cost@ @AbilityResourceName@",
             "cost_coefficients": [

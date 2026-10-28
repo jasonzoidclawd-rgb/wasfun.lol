@@ -1,0 +1,1191 @@
+{
+ "fetchedAt": "2026-10-27T23:26:57Z",
+ "source": "https://game.gtimg.cn/images/lol/act/img/js/kiwi/kiwi_augments.json",
+ "augments": [
+  {
+   "augmentId": "ARAM_ImTheJuggernaut",
+   "name": "泰坦的坚决",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_ApexInventor",
+   "name": "尖端发明家",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_BacktoBasics",
+   "name": "回归基本功",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "ARAM_WeeWooWeeWoo",
+   "name": "喂呜喂呜",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_BladeWaltz",
+   "name": "利刃华尔兹",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_BluntForce",
+   "name": "大力",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_CantTouchThis",
+   "name": "你摸不到",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_CelestialBody",
+   "name": "星界躯体",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_CircleofDeath",
+   "name": "死亡之环",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_CourageoftheColossus",
+   "name": "巨像的勇气",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_Dashing",
+   "name": "全凭身法",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "ARAM_DawnbringersResolve",
+   "name": "黎明使者的坚决",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_Deft",
+   "name": "灵巧",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_DiveBomber",
+   "name": "俯冲轰炸",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_DontBlink",
+   "name": "唯快不破",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_Earthwake",
+   "name": "大地苏醒",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_Erosion",
+   "name": "侵蚀",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_EtherealWeapon",
+   "name": "虚幻武器",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_Eureka",
+   "name": "尤里卡",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "VeilOfWarding",
+   "name": "防护面纱",
+   "mode": "CHERRY, KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_Firebrand",
+   "name": "火上浇油",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_FirstAidKit",
+   "name": "急救用具",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_FromBeginningToEnd",
+   "name": "有始有终",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "ARAM_Goliath",
+   "name": "歌利亚巨人",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_IceCold",
+   "name": "冰寒",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_InfernalConduit",
+   "name": "炼狱导管",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_InfernalSoul",
+   "name": "炼狱龙魂",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "ARAM_ItsCritical",
+   "name": "关键暴击",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_JeweledGauntlet",
+   "name": "珠光护手",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_LightemUp",
+   "name": "点亮他们！",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_MadScientist",
+   "name": "科学狂人",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "ARAM_MasterofDuality",
+   "name": "物法皆修",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_MindtoMatter",
+   "name": "由心及物",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_MountainSoul",
+   "name": "山脉龙魂",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "ARAM_MysticPunch",
+   "name": "秘术冲拳",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_OceanSoul",
+   "name": "海洋龙魂",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "ARAM_OkBoomerang",
+   "name": "回力OK镖",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_OmniSoul",
+   "name": "全能龙魂",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "ARAM_OutlawsGrit",
+   "name": "狂徒豪气",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_RabbleRousing",
+   "name": "活力焕发",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_Recursion",
+   "name": "循环往复",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "ARAM_ScopierWeapons",
+   "name": "更万用的瞄准镜",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_SearingDawn",
+   "name": "炽烈黎明",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_ShadowRunner",
+   "name": "暗影疾奔",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_ShrinkRay",
+   "name": "缩小射线",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_SonicBoom",
+   "name": "天音爆",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_SoulSiphon",
+   "name": "灵魂虹吸",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_SymphonyofWar",
+   "name": "战争交响乐",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "ARAM_TankItOrLeaveIt",
+   "name": "会心防御",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_TapDancer",
+   "name": "踢踏舞",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_ThreadtheNeedle",
+   "name": "穿针引线",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_Typhoon",
+   "name": "台风",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_UltimateRevolution",
+   "name": "终极刷新",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_Vulnerability",
+   "name": "易损",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_WindspeakersBlessing",
+   "name": "风语者的祝福",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_WitchfulThinking",
+   "name": "巫师式思考",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_WithHaste",
+   "name": "急急小子",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "ARAM_BreadAndButter",
+   "name": "面包和黄油",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "ARAM_Minionmancer",
+   "name": "仆从大师",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_Homeguard",
+   "name": "家园卫士",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "ARAM_UltimateUnstoppable",
+   "name": "终极不可阻挡",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_SkilledSniper",
+   "name": "老练狙神",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_ScopiestWeapons",
+   "name": "最万用的瞄准镜",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_Flashy",
+   "name": "闪现向前",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_CriticalHealing",
+   "name": "会心治疗",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_Marksmage",
+   "name": "神射法师",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_MagicMissile",
+   "name": "魔法飞弹",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_DrawYourSword",
+   "name": "亮出你的剑",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_SlapAround",
+   "name": "扇巴掌",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_Goredrink",
+   "name": "渴血",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_AllForYou",
+   "name": "全心为你",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_Impassable",
+   "name": "不动如山",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "ARAM_BreadAndJam",
+   "name": "面包和果酱",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "ARAM_BreadAndCheese",
+   "name": "面包和奶酪",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "ARAM_Quest_SteelYourHeart",
+   "name": "钢化你心",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "ARAM_Quest_UrfsChampion",
+   "name": "海牛阿福的勇士",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "ARAM_Quest_WoogletsWitchcap",
+   "name": "沃格勒特的巫师帽",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "ARAM_ScopedWeapons",
+   "name": "万用瞄准镜",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_BigBrain",
+   "name": "超强大脑",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_HeavyHitter",
+   "name": "重量级打击手",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_Flashbang",
+   "name": "闪光弹",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_FeyMagic",
+   "name": "精怪魔法",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_GiantSlayer",
+   "name": "巨人杀手",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_StackosaurusRex",
+   "name": "叠角龙",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_ADAPt",
+   "name": "物理转魔法",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_escAPADe",
+   "name": "魔法转物理",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_ItsKillingTime",
+   "name": "杀戮时间到了",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_SpinToWin",
+   "name": "旋转至胜",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "ARAM_DualWield",
+   "name": "双刀流",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_TransmuteGold",
+   "name": "质变：黄金阶",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_TransmutePrismatic",
+   "name": "质变：棱彩阶",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_TransmuteChaos",
+   "name": "质变：混沌",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_DivineIntervention",
+   "name": "神圣干预",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_LegDay",
+   "name": "练腿日",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_Firefox",
+   "name": "火狐",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_ClownCollege",
+   "name": "小丑学院",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_Overflow",
+   "name": "溢流",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "MightyShield",
+   "name": "强力护盾",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "SwiftAndSafe",
+   "name": "快中求稳",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_Upgrade_ZH",
+   "name": "升级：中娅",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "ARAM_Upgrade_Immolate",
+   "name": "升级：献祭",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "ARAM_Upgrade_Collector",
+   "name": "升级：收集者",
+   "mode": "CHERRY, KIWI"
+  },
+  {
+   "augmentId": "ARAM_GetExcited",
+   "name": "罪恶快感",
+   "mode": "CHERRY, KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_Cruelty",
+   "name": "残忍",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_ProteinShake",
+   "name": "蛋白粉奶昔",
+   "mode": "CHERRY, KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "GlassCannon",
+   "name": "玻璃大炮",
+   "mode": "CHERRY, KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "Nightstalking",
+   "name": "夜狩",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "CriticalRhythm",
+   "name": "暴击律动",
+   "mode": "CHERRY, KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "BiggestSnowballEver",
+   "name": "史上最大雪球",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "EmpyreanPromise",
+   "name": "至高天诺言",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "OminousPact",
+   "name": "不祥契约",
+   "mode": "CHERRY, KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "EscapePlan",
+   "name": "逃跑计划",
+   "mode": "CHERRY, KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "Goldrend",
+   "name": "夺金",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_Upgrade_IE",
+   "name": "升级：无尽之刃",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "KingMe",
+   "name": "尊我为王",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "FinalForm",
+   "name": "最终形态",
+   "mode": "CHERRY, KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "Poltergeist",
+   "name": "吵闹鬼",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "Flash2",
+   "name": "闪闪现现",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "UltimateAwakening",
+   "name": "终极唤醒",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "ARAM_TankEngine",
+   "name": "坦克引擎",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "PinballSnowball",
+   "name": "弹球",
+   "mode": "CHERRY, KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ShrinkEngine",
+   "name": "缩小引擎",
+   "mode": "CHERRY, KIWI"
+  },
+  {
+   "augmentId": "SoulEater",
+   "name": "吞噬灵魂",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "Upgrade_SwordOfBlossom",
+   "name": "升级：花晓之剑",
+   "mode": "CHERRY, KIWI"
+  },
+  {
+   "augmentId": "Donation",
+   "name": "捐赠",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "YouSpinMeRightRound",
+   "name": "转得我眩晕了",
+   "mode": "CHERRY, KIWI"
+  },
+  {
+   "augmentId": "InfiniteRecursion",
+   "name": "无限循环往复",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "HandOfBaron",
+   "name": "男爵之手",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "ARAM_PhenomenalEvil",
+   "name": "超凡邪恶",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "GoldenSnowball",
+   "name": "神圣雪球",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "GrowthSpurt",
+   "name": "生机迸发",
+   "mode": "CHERRY, KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_StatsOnStatsOnStats",
+   "name": "属性叠属性叠属性！",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "ARAM_StatsOnStats",
+   "name": "属性叠属性！",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "ARAM_Stats",
+   "name": "属性！",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "ARAM_StuckInHereWithMe",
+   "name": "和我一起困在这里",
+   "mode": "CHERRY, KIWI"
+  },
+  {
+   "augmentId": "Twinfire",
+   "name": "双生火焰",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "HextechSoul",
+   "name": "海克斯科技龙魂",
+   "mode": "CHERRY, KIWI"
+  },
+  {
+   "augmentId": "Sonata",
+   "name": "咏叹奏鸣",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "PromQueen",
+   "name": "舞会女王",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_Upgrade_Sheen",
+   "name": "升级：耀光",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "ARAM_EmpoweredByTheFaithful",
+   "name": "信念者的强化",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_InfernoTriggered",
+   "name": "扳机炼狱",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_Zealot",
+   "name": "狂热者",
+   "mode": "CHERRY, KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_DoubleTap",
+   "name": "双发快射",
+   "mode": "CHERRY, KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_Juiced",
+   "name": "注魔",
+   "mode": "CHERRY, KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_Purist_Caster",
+   "name": "纯粹主义者 - 术师",
+   "mode": "CHERRY, KIWI"
+  },
+  {
+   "augmentId": "KillSecured",
+   "name": "杀意翻涌",
+   "mode": "CHERRY, KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "FishBait",
+   "name": "鲨鱼诱饵",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "SharkTempest",
+   "name": "鲨鱼暴风",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "NatureIsHealing",
+   "name": "自然即是治愈",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "SpellVolley",
+   "name": "三重射击",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_Multishot",
+   "name": "多重射击",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "Ability_SelfAOE_DoubleCast",
+   "name": "回响施放",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_Quickstep",
+   "name": "快步",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_Terror",
+   "name": "惊惧",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "Missile_Split",
+   "name": "咒语裂变",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_SustainingStrike",
+   "name": "虹吸",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "TitansPulse",
+   "name": "保持坚定",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "DarkWind",
+   "name": "贪欲束缚",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ChainReaction",
+   "name": "连锁反应",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "Snowbomb",
+   "name": "冰雪爆裂",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "BurstingTeeth",
+   "name": "牙仙子",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_Archmage",
+   "name": "大法师",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_Snowday",
+   "name": "下雪天",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "EndlessDecimation",
+   "name": "无尽大杀四方",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "LittleExtraHelp",
+   "name": "小小的额外帮助",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_EndlessHunt",
+   "name": "吃过路兵",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_DivineDomain",
+   "name": "飞升仪式",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_SpecializedRecursion",
+   "name": "急速之追求",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "PressureCooker",
+   "name": "高压锅",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_BangBang",
+   "name": "狙神飞星",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_SpiritBomb",
+   "name": "灵魄炸弹",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ARAM_Hellbent",
+   "name": "濒死悟道",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "Bonk",
+   "name": "邦！",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "SquishySlappyGrab",
+   "name": "软弹啪叽抓",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "SpecializedEmpowerment",
+   "name": "威能之追求",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "Overloaded",
+   "name": "超负荷",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ItsGoTime",
+   "name": "前进时间到",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "ForgedByTheMaster",
+   "name": "大师铸就",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "Terraind",
+   "name": "地形专家",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "DontChangeTheChannel",
+   "name": "别停止引导",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "WarlockJuicebox",
+   "name": "术士果汁盒",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "MercysStrike",
+   "name": "仁慈打击",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "SurgeField",
+   "name": "电涌力场",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "Overkill",
+   "name": "针插垫",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "TrustyWeapon",
+   "name": "可靠武器",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "PatOnTheBack",
+   "name": "轻拍背部",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "WardingWeapon",
+   "name": "自适应防护",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "PinCushion",
+   "name": "豪猪",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "Upgrade_Ravenous",
+   "name": "升级：贪欲九头蛇",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "Quest_UltraHydra",
+   "name": "终极九头蛇",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "Upgrade_SunderedSky",
+   "name": "升级：焚天",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "DoubleDefense",
+   "name": "加固护盾",
+   "mode": "KIWI, KIWI_JADE"
+  },
+  {
+   "augmentId": "Upgrade_DeathDance",
+   "name": "升级：死亡之舞",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "GetJinxed",
+   "name": "罪恶快感！",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "ThirdTimesTheHarm",
+   "name": "伤不过三",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "BigShot",
+   "name": "大腕",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "Sound_Barrier",
+   "name": "音之屏障",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "DoubleTime",
+   "name": "翻倍时间",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "Salvation",
+   "name": "拯救",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "BouncingBees",
+   "name": "弹跳蜜蜂",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "ArmoredImpact",
+   "name": "装甲冲击",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "BlueBarrier",
+   "name": "蓝色屏障",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "HandsOffTheTalent",
+   "name": "远射天资",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "MoshMonster",
+   "name": "热舞怪兽",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "UltimateRecursion",
+   "name": "终极循环往复",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "TickleMonster",
+   "name": "嗡嗡怪兽",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "NoManaNoProblem",
+   "name": "没法力，没问题",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "OneHitWonder",
+   "name": "单曲红人",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "GiftoftheDrowned",
+   "name": "溺水之赠礼",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "BrassBlast",
+   "name": "黄铜爆音",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "Recoil",
+   "name": "反冲",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "TheBoomAndTheBass",
+   "name": "鼓声暴起 低音轰鸣",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "Totentanz",
+   "name": "死之舞",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "WeaponOfDestiny",
+   "name": "命运之武器",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "FlowOfSpirit",
+   "name": "灵魂乐流",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "BEES",
+   "name": "小蜜蜂！！！",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "CrimsonCobalt",
+   "name": "深红钴蓝闪光",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "LichBrain",
+   "name": "巫妖大脑",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "TakeemDownDownDown",
+   "name": "将他们放倒倒倒",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "ArcaneAxiom",
+   "name": "奥术公理",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "Fruitify",
+   "name": "水果化",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "JeweledBracelet",
+   "name": "珠光手镯",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "SapMagic",
+   "name": "吸元秘术",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "StillHere",
+   "name": "屹立不倒",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "HeavyIsTheCrown",
+   "name": "王冠之重",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "LonelyWarrior",
+   "name": "孤勇者",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "GroupHug",
+   "name": "一起抱抱",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "Upgrade_Stormsurge",
+   "name": "升级：风暴狂涌",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "RISE",
+   "name": "登峰造极境",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "EnchantingButterflies",
+   "name": "迷人蝴蝶",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "GoH_PentakillAug_Q",
+   "name": "重型",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "GoH_PentakillAug_W",
+   "name": "力量",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "GoH_PentakillAug_E",
+   "name": "鞭挞",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "GoH_PentakillAug_R",
+   "name": "厄运",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "GoH_PentakillAug_Generic",
+   "name": "赛季之星:五杀摇滚",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "ARAM_PandorasBox",
+   "name": "潘朵拉的盒子",
+   "mode": "KIWI"
+  }
+ ]
+}

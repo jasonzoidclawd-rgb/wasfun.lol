@@ -7,6 +7,8 @@ type PublicAugmentSeoRecord = {
 };
 
 type AugmentDetailJsonLdOptions = {
+  /** Other names players search it by (public/data/aliases, shown aliases only). */
+  alternateNames?: string[];
   url: string;
   homeUrl: string;
   name: string;
@@ -84,6 +86,7 @@ export function buildAugmentDetailJsonLd(
         "@id": termId,
         name: options.name,
         termCode: augment.slug,
+        ...(options.alternateNames?.length ? { alternateName: options.alternateNames } : {}),
         description,
         inLanguage: locale,
         inDefinedTermSet: {
