@@ -135,7 +135,7 @@ export function PlanView({ slug, champion, plan, provider }: { slug: string; cha
                 {t("signInFor", { bonus: SIGN_IN_BONUS })}
               </Link>
             )}
-            <Link href="/membership" className="bc-btn bc-btn-primary">
+            <Link href="/account#plans" className="bc-btn bc-btn-primary">
               {t("goUnlimited")}
             </Link>
           </div>

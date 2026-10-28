@@ -53,8 +53,6 @@ const requiredKeys = [
   "membership.downloadMac",
   "membership.downloadUnavailable",
   "membership.downloadExpires",
-  "membership.redeemTestCode",
-  "membership.redeemInvalidExpired",
   "membership.alphaWarningTitle",
   "membership.alphaWarningUnsigned",
   "membership.alphaWarningSmartScreen",

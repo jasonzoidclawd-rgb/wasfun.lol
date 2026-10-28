@@ -12,7 +12,7 @@ export function PlanCounter() {
   const member = m.viewer === "member";
   return (
     <Link
-      href={member ? "/plan" : "/membership"}
+      href={member ? "/plan" : "/account#plans"}
       // Members have nothing to count; on phones the account badge already says who is signed in.
       className={`${member ? "hidden md:flex" : "flex"} items-center gap-2 font-display text-sm font-bold uppercase leading-none tracking-[.08em] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]`}
     >

@@ -21,7 +21,6 @@ const MORE_LINKS = [
   { href: "/tools", key: "tools" },
   { href: "/overlay", key: "overlay" },
   { href: "/advisor", key: "advisor" },
-  { href: "/membership", key: "membership" },
   { href: "/account", key: "account" },
   { href: "/feedback", key: "feedback" },
 ] as const;

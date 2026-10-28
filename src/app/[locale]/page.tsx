@@ -293,7 +293,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             <Link href="/plan" className="bc-btn bc-btn-primary">
               {t("openAPlan")}
             </Link>
-            <Link href="/membership" className="bc-btn bc-btn-ghost">
+            <Link href="/account#plans" className="bc-btn bc-btn-ghost">
               {t("membershipCta")}
             </Link>
           </div>

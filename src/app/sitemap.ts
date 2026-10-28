@@ -30,7 +30,6 @@ const STATIC_PATHS = [
   "/damage-sim",
   "/tools",
   "/plan",
-  "/membership",
   "/about",
   "/privacy",
   "/terms",

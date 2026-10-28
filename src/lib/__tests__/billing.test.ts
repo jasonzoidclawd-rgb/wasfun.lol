@@ -223,7 +223,7 @@ describe("checkout", () => {
       line_items: [{ price: "price_y", quantity: 1 }],
       subscription_data: { metadata: { user_id: "u1" }, trial_period_days: TRIAL_DAYS },
       locale: "zh",
-      success_url: "https://wasfun.lol/zh-CN/membership?checkout=success",
+      success_url: "https://wasfun.lol/zh-CN/account?checkout=success",
     });
     expect(mem.s.customers.get("u1")).toBe("cus_new");
   });

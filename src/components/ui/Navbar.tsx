@@ -7,7 +7,7 @@ import { routing, type Locale } from "@/i18n/routing";
 import { CmdKSearch } from "@/components/dashboard/CmdKSearch";
 import { PlanCounter } from "@/components/champion-plans/PlanCounter";
 import { LOCALE_LABELS, Logo, NAV_ITEMS, isNavActive } from "@/components/ui/nav-config";
-import { usePlan, useSignedIn } from "@/lib/plans/usePlan";
+import { useSignedIn } from "@/lib/plans/usePlan";
 import { useSessionHint } from "@/lib/auth/useSessionHint";
 
 export function Navbar() {
@@ -16,16 +16,13 @@ export function Navbar() {
   // Same answer the plan counter already asked for: no extra request.
   const serverSignedIn = useSignedIn();
   // The session cookie answers at once and survives a slow server lookup; the
-  // server's answer still decides membership.
+  // server's answer still decides membership. No auth cookie at all is signed out at once.
   const hint = useSessionHint();
-  const signedIn = hint?.signedIn || serverSignedIn === true ? true : serverSignedIn === false && hint ? false : null;
-  const plan = usePlan();
-  const member = plan === "member" || plan === "vip";
+  const signedIn = hint?.signedIn || serverSignedIn === true ? true : hint ? false : null;
   const onAccount = isNavActive(pathname, ["/account"]);
-  const onMembership = isNavActive(pathname, ["/membership"]);
 
   return (
-    <header className="sticky top-0 z-30 flex min-h-[60px] flex-wrap items-center gap-x-3 md:gap-x-6 border-b border-[var(--color-border-default)] bg-[rgba(11,10,16,0.96)] px-[clamp(16px,3vw,28px)] backdrop-blur-[10px]">
+    <header className="sticky top-0 z-30 flex min-h-[60px] flex-wrap items-center gap-x-2 min-[400px]:gap-x-3 md:gap-x-6 border-b border-[var(--color-border-default)] bg-[rgba(11,10,16,0.96)] px-[clamp(16px,3vw,28px)] backdrop-blur-[10px]">
       {/* Phones get a smaller wordmark so the logo, account, language and search share one row. */}
       <Link href="/" aria-label="wasfun.lol" className="flex h-[60px] items-center text-[21px] min-[400px]:text-[25px]">
         <Logo size="1em" />
@@ -75,25 +72,31 @@ export function Navbar() {
             </span>
             <span className="hidden md:inline">{t("account")}</span>
           </Link>
+        ) : signedIn === false ? (
+          // Signed out: one way in, on every width; signing in comes back to this page. Phones get
+          // the same purple square the signed-in badge uses, with a person in it: a word does not
+          // fit beside the logo, plan counter, language and search in every language at 360 px.
+          <Link
+            href={onAccount ? "/account" : { pathname: "/account", query: { next: pathname } }}
+            aria-label={t("signIn")}
+            aria-current={onAccount ? "page" : undefined}
+            className="flex h-full items-center"
+          >
+            <span aria-hidden="true" className="flex h-8 w-8 items-center justify-center bg-[var(--color-neon-primary)] text-[#0b0a10] md:hidden">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M4.5 21c.8-4 3.8-6.5 7.5-6.5s6.7 2.5 7.5 6.5" />
+              </svg>
+            </span>
+            <span className="bc-btn bc-btn-primary hidden h-9 px-4 text-[15px] md:inline-flex">{t("signIn")}</span>
+          </Link>
         ) : (
           <Link
             href="/account"
             aria-current={onAccount ? "page" : undefined}
-            className={`hidden h-full items-center font-display text-[15px] font-bold uppercase leading-none tracking-[.07em] text-[var(--color-text-primary)] hover:text-[var(--color-neon-primary)] md:flex ${
-              onAccount ? "shadow-[inset_0_-3px_0_var(--color-neon-primary)]" : ""
-            }`}
+            className="hidden h-full items-center font-display text-[15px] font-bold uppercase leading-none tracking-[.07em] text-[var(--color-text-primary)] hover:text-[var(--color-neon-primary)] md:flex"
           >
-            {signedIn === false ? t("signIn") : t("account")}
-          </Link>
-        )}
-        {/* Members already have it: the call to action would only send them to a page that says so. */}
-        {!member && (
-          <Link
-            href="/membership"
-            aria-current={onMembership ? "page" : undefined}
-            className="bc-btn bc-btn-primary hidden h-9 px-4 text-[15px] md:inline-flex"
-          >
-            {t("membership")}
+            {t("account")}
           </Link>
         )}
       </div>
@@ -136,7 +139,8 @@ function LanguageMenu() {
         }`}
       >
         {LOCALE_LABELS[locale].short}
-        <span aria-hidden="true" className="h-0 w-0 border-x-4 border-t-[5px] border-x-transparent border-t-[var(--color-text-muted)]" />
+        {/* The caret gives way on the narrowest phones so 日本語 / 한국어 keep the header on one row. */}
+        <span aria-hidden="true" className="h-0 w-0 border-x-4 border-t-[5px] border-x-transparent border-t-[var(--color-text-muted)] max-[399px]:hidden" />
       </button>
       {open && (
         <div id="language-list" className="absolute right-0 top-11 z-[45] max-h-[min(75vh,600px)] w-[230px] overflow-y-auto border border-[var(--color-border-hover)] bg-[var(--color-bg-card)] py-1.5 shadow-[0_18px_44px_rgba(0,0,0,0.55)]">

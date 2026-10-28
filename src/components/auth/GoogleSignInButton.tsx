@@ -1,7 +1,7 @@
 "use client";
 
 import Script from "next/script";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "@/i18n/navigation";
 import { safeNextPath } from "@/lib/auth/redirects";
@@ -34,6 +34,7 @@ export function GoogleSignInButton({
   deferScript = false,
 }: GoogleSignInButtonProps) {
   const t = useTranslations("auth");
+  const locale = useLocale();
   const router = useRouter();
   const buttonRef = useRef<HTMLDivElement | null>(null);
   const [scriptReady, setScriptReady] = useState(false);
@@ -101,16 +102,19 @@ export function GoogleSignInButton({
       cancel_on_tap_outside: true,
       ...(noncePair !== "unsupported" ? { nonce: noncePair.hashedNonce } : {}),
     });
+    // Google's current dark pill: it sits on the dark site instead of a white box,
+    // and shows the visitor's own Google account ("Continue as …") when it knows it.
     window.google.accounts.id.renderButton(buttonRef.current, {
       type: "standard",
-      theme: "outline",
+      theme: "filled_black",
       size,
-      text: "signin_with",
-      shape: "rectangular",
+      text: "continue_with",
+      shape: "pill",
       logo_alignment: "left",
-      width: size === "large" ? 260 : 220,
+      width: size === "large" ? 300 : 240,
+      locale,
     });
-  }, [clientId, handleCredential, noncePair, scriptReady, size]);
+  }, [clientId, handleCredential, locale, noncePair, scriptReady, size]);
 
   useEffect(() => {
     renderGoogleButton();

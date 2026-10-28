@@ -10,6 +10,8 @@ type GoogleIdentityButtonConfig = {
   shape?: "rectangular" | "pill" | "circle" | "square";
   logo_alignment?: "left" | "center";
   width?: string | number;
+  /** BCP 47 tag for the button text, e.g. "zh-TW"; default is the browser or Google account language */
+  locale?: string;
 };
 
 type GoogleIdentityInitializeConfig = {

@@ -21,7 +21,6 @@ export async function Footer() {
     {
       title: t("accountTitle"),
       links: [
-        { href: "/membership", label: t("membership") },
         { href: "/overlay", label: tn("overlay") },
         { href: "/advisor", label: tn("advisor") },
         { href: "/account", label: tn("account") },

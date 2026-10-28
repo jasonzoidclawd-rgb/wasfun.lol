@@ -19,10 +19,11 @@ const render = (checkout: boolean, viewer: Viewer, month: number | null = 3, yea
   );
 
 describe("membership pricing", () => {
-  test("with checkout off nothing can be bought: no price, no trial, codes instead", () => {
+  test("with checkout off nothing can be bought: no price, no trial, no code", () => {
     const html = render(false, "free");
     expect(html).toContain("soonTitle");
-    expect(html).toContain("haveCode");
+    expect(html).toContain("freeCurrent");
+    expect(html).not.toMatch(/haveCode|#code/);
     expect(html).not.toMatch(/startTrial|\$3|\$20|trialChip/);
   });
 

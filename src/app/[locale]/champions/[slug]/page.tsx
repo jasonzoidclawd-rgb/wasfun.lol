@@ -498,7 +498,7 @@ export default async function ChampionPage({
         highlights={tailoredHighlights}
         totalAugments={augments.length}
         gated={!isMember}
-        signInUrl="/account"
+        signInUrl="/account#plans"
         signInNextPath={!isAuthenticated ? `/champions/${slug}` : undefined}
         gateCopy={!isMember ? (isAuthenticated ? {
           title: t("poolGateMemberTitle"),

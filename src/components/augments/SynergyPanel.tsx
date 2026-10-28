@@ -124,7 +124,7 @@ export function SynergyPanel({ augmentId, name, wr }: { augmentId: string; name:
                 <span className="font-display text-[38px] font-extrabold leading-[.9] tabular text-[var(--color-text-primary)]">{data.count}</span>
                 <span className="text-[14.5px] font-medium leading-[1.35] text-[#dcd8e4]">{t("synLockText", { count: data.count, name })}</span>
               </div>
-              <Link href="/membership" className="bc-btn bc-btn-primary h-10 px-4 text-[14.5px]">
+              <Link href="/account#plans" className="bc-btn bc-btn-primary h-10 px-4 text-[14.5px]">
                 {t("synUnlock")}
               </Link>
             </div>
