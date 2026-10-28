@@ -270,8 +270,9 @@ export default async function AugmentDetailPage({
               LoL Wiki ↗
             </a>
           </div>
-          <div className="mt-[22px] flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
-            <div className="flex min-w-0 flex-wrap items-end gap-[22px]">
+          {/* Both columns start on one line; the icon centres on the name block; the stat column keeps one right edge. */}
+          <div className="mt-[22px] flex flex-wrap items-start justify-between gap-x-10 gap-y-6">
+            <div className="flex min-w-0 flex-wrap items-center gap-[22px]">
               <span className="md:hidden">
                 <AugmentIcon src={augment.icon} name={augmentName} rarity={augment.rarity} label={rarityLabel[augment.rarity]} note={iconNote} retired={!live} size={76} />
               </span>
@@ -307,7 +308,7 @@ export default async function AugmentDetailPage({
                 <AlsoCalled kind="augments" entityKey={augment.slug} locale={locale} />
               </div>
             </div>
-            <div className="flex flex-col items-start gap-2.5 max-md:w-full">
+            <div className="flex flex-col items-start gap-2.5 max-md:w-full md:items-end">
               {stat && (stat.wr != null || stat.pr != null) && (
                 <div className="bc-stats max-md:w-full [&>*]:flex-auto">
                   {/* Phones: the box spans the content width, and if the grade wraps under the rates each part fills its row (no empty cell). */}
@@ -354,7 +355,7 @@ export default async function AugmentDetailPage({
                 {clocks.structuralPatch && tChamp("patchLabel", { patch: clocks.structuralPatch })}
                 {stat && statsDate && <>{clocks.structuralPatch && " · "}{tb("statsUpdated", { date: statsDate })}</>}
               </StatsFreshLine>
-              {stat && <p className="text-[12.5px] font-medium text-[var(--color-text-muted)]">{tl("acrossAll")}</p>}
+              {stat && <p className="text-[12.5px] font-medium text-[var(--color-text-muted)] md:text-right">{tl("acrossAll")}</p>}
             </div>
           </div>
         </section>
