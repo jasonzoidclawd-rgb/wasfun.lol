@@ -387,7 +387,7 @@
       "id": 773031,
       "name": "Infinity Edge",
       "cost": 3800,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/773031_infinity_edge.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3031_marksman_t3_infinityedge.png",
       "categories": [
         "Damage",
         "CriticalStrike"
@@ -462,7 +462,7 @@
       "id": 773139,
       "name": "Mercurial Scimitar",
       "cost": 3700,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3139_mercurial_scimitar.project_jade.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3139_marksman_t3_mercurialscimitar.png",
       "categories": [
         "SpellBlock",
         "Damage",
@@ -501,7 +501,7 @@
       "id": 773078,
       "name": "Trinity Force",
       "cost": 3628,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/773078_trinity_force.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3078_fighter_t4_trinityforce.png",
       "categories": [
         "Health",
         "Damage",
@@ -1307,7 +1307,7 @@
       "id": 773074,
       "name": "Ravenous Hydra",
       "cost": 3300,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3074_ravenous_hydra.project_jade.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3074_fighter_t3_ravenoushydra.png",
       "categories": [
         "HealthRegen",
         "Damage",
@@ -1362,7 +1362,7 @@
       "id": 773089,
       "name": "Rabadon's Deathcap",
       "cost": 3300,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/773089_rabadons_deathcap.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3089_mage_t3_deathcap.png",
       "categories": [
         "SpellDamage"
       ],
@@ -1400,7 +1400,7 @@
       "id": 773157,
       "name": "Zhonya's Hourglass",
       "cost": 3260,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/773157_zhonyas_hourglass.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3157_mage_t3_zhonyashourglass.png",
       "categories": [
         "Armor",
         "SpellDamage"
@@ -1509,7 +1509,7 @@
       "id": 773025,
       "name": "Iceborn Gauntlet",
       "cost": 3250,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3025_frozen_fist.project_jade.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6662_tank_t3_iceborngauntlet.png",
       "categories": [
         "Armor",
         "SpellDamage",
@@ -1996,7 +1996,7 @@
       "id": 773153,
       "name": "Blade of The Ruined King",
       "cost": 3200,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3153_blade_of_the_ruined_king.project_jade.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3153_fighter_t3_bladeoftheruinedking.png",
       "categories": [
         "Damage",
         "AttackSpeed",
@@ -2036,7 +2036,7 @@
       "id": 773156,
       "name": "Maw of Malmortius",
       "cost": 3200,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3156_phaseblade.project_jade.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3156_fighter_t3_mawofmalmortius.png",
       "categories": [
         "SpellBlock",
         "Damage"
@@ -2074,7 +2074,7 @@
       "id": 773143,
       "name": "Randuin's Omen",
       "cost": 3125,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3143_randuins_omen.project_jade.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3143_tank_t3_randuinsomen.png",
       "categories": [
         "Health",
         "Armor"
@@ -4423,7 +4423,7 @@
       "id": 773083,
       "name": "Warmog's Armor",
       "cost": 3000,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3083_warmog_the_living_armor.project_jade.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3083_tank_t3_warmogs.png",
       "categories": [
         "Health",
         "HealthRegen"
@@ -4467,7 +4467,7 @@
       "id": 773100,
       "name": "Lich Bane",
       "cost": 3000,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/773100_lichbane.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3100_mage_t3_lichbane.png",
       "categories": [
         "SpellDamage",
         "Mana",
@@ -5605,7 +5605,7 @@
       "id": 773110,
       "name": "Frozen Heart",
       "cost": 2900,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/122_frozen_heart.project_jade.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3110_tank_t3_frozenheart.png",
       "categories": [
         "Armor",
         "Mana",
@@ -5642,7 +5642,7 @@
       "id": 773116,
       "name": "Rylai's Crystal Scepter",
       "cost": 2900,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3116_rylais_sceptre.project_jade.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3116_mage_t3_rylajscrystalscepter.png",
       "categories": [
         "Health",
         "SpellDamage",
@@ -5681,7 +5681,7 @@
       "id": 773151,
       "name": "Liandry's Torment",
       "cost": 2900,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3151_liandrys_lament.project_jade.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6653_mage_t4_liandrysanguish.png",
       "categories": [
         "Health",
         "SpellDamage",
@@ -6834,7 +6834,7 @@
       "id": 773027,
       "name": "Rod of Ages",
       "cost": 2800,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3027_guinsoos_rod_of_oblivion.project_jade.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6657_mage_t4_rodofages.png",
       "categories": [
         "Health",
         "SpellDamage",
@@ -6876,7 +6876,7 @@
       "id": 773046,
       "name": "Phantom Dancer",
       "cost": 2800,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/773046_phantom_dancer.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3046_marksman_t3_phantomdancer.png",
       "categories": [
         "CriticalStrike",
         "AttackSpeed",
@@ -8868,7 +8868,7 @@
       "id": 773026,
       "name": "Guardian Angel",
       "cost": 2750,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3026_guardian_angel.project_jade.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3026_fighter_t3_guardianangel.png",
       "categories": [
         "SpellBlock",
         "Armor"
@@ -8911,7 +8911,7 @@
       "id": 773065,
       "name": "Spirit Visage",
       "cost": 2750,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3065_spirit_visage.project_jade.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3065_tank_t3_spiritvisage.png",
       "categories": [
         "Health",
         "SpellBlock",
@@ -8956,7 +8956,7 @@
       "id": 773102,
       "name": "Banshee's Veil",
       "cost": 2750,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/773102_bansheesveil.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3102_mage_t3_bansheesveil.png",
       "categories": [
         "Health",
         "SpellBlock",
@@ -9460,7 +9460,7 @@
       "id": 773003,
       "name": "Archangel's Staff",
       "cost": 2700,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/773003_archangels_staff.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3003_mage_t3_archangelstaff.png",
       "categories": [
         "SpellDamage",
         "Mana",
@@ -9506,7 +9506,7 @@
       "id": 773142,
       "name": "Youmuu's Ghostblade",
       "cost": 2700,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3142_youmus_spectral_blade.project_jade.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3142_assassin_t3_youmuusghostblade.png",
       "categories": [
         "Damage",
         "CriticalStrike",
@@ -10177,7 +10177,7 @@
       "id": 773064,
       "name": "Force of Nature",
       "cost": 2610,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/124_gladiators_pride.project_jade.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/4401_tank_t3_forceofnature.png",
       "categories": [
         "SpellBlock",
         "HealthRegen",
@@ -10652,7 +10652,7 @@
       "id": 773124,
       "name": "Guinsoo's Rageblade",
       "cost": 2600,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/jade/3064_spike_the_ripper.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3124_marksman_t3_guinsoosrageblade.png",
       "categories": [
         "Damage",
         "AttackSpeed",
@@ -12467,7 +12467,7 @@
       "id": 773115,
       "name": "Nashor's Tooth",
       "cost": 2500,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3115_nashors_tooth.project_jade.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3115_mage_t3_nashorstooth.png",
       "categories": [
         "AttackSpeed",
         "SpellDamage",
@@ -12884,7 +12884,7 @@
       "id": 773085,
       "name": "Runaan's Hurricane",
       "cost": 2400,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3085_runaans_hurricane.project_jade.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3085_marksman_t3_runaans.png",
       "categories": [
         "AttackSpeed",
         "OnHit"
@@ -13398,7 +13398,7 @@
       "id": 773035,
       "name": "Last Whisper",
       "cost": 2300,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/773035_last_whisper.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3035_marksman_t2_lastwhisper.png",
       "categories": [
         "Damage",
         "ArmorPenetration"
@@ -13428,7 +13428,7 @@
       "id": 773135,
       "name": "Void Staff",
       "cost": 2295,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/773135_void_staff.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3135_mage_t3_voidstaff.png",
       "categories": [
         "SpellDamage",
         "MagicPenetration"
@@ -13934,7 +13934,7 @@
       "id": 773190,
       "name": "Locket of the Iron Solari",
       "cost": 2225,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3190_crest_of_the_iron_solari.project_jade.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3190_enchanter_t4_locketofironsolari.png",
       "categories": [
         "Health",
         "HealthRegen",
@@ -14425,7 +14425,7 @@
       "id": 773075,
       "name": "Thornmail",
       "cost": 2200,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3075_thornmail.project_jade.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3075_tank_t3_thornmail.png",
       "categories": [
         "Armor"
       ],
@@ -14467,7 +14467,7 @@
       "id": 773165,
       "name": "Morellonomicon",
       "cost": 2200,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3165_noxusnomicon.project_jade.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3165_mage_t3_morellonomicon.png",
       "categories": [
         "SpellDamage",
         "ManaRegen",
@@ -14549,7 +14549,7 @@
       "id": 773091,
       "name": "Wit's End",
       "cost": 2150,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/773091_wits_end.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3091_fighter_t3_witsend.png",
       "categories": [
         "SpellBlock",
         "AttackSpeed",
@@ -14590,7 +14590,7 @@
       "id": 773105,
       "name": "Aegis of the Legion",
       "cost": 2150,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/034_steel_shield.project_jade.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3105_tank_t2_aegisofthelegion.png",
       "categories": [
         "Health",
         "SpellBlock",
@@ -14622,7 +14622,7 @@
       "id": 773131,
       "name": "Sword of the Divine",
       "cost": 2150,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3084_widowmaker.project_jade.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3131_fighter_t3_swordofthedivine.png",
       "categories": [
         "CriticalStrike",
         "AttackSpeed"
@@ -14657,7 +14657,7 @@
       "id": 773004,
       "name": "Manamune",
       "cost": 2100,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3004_manamune.project_jade.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3004_marksman_t3_manamune.png",
       "categories": [
         "Damage",
         "Mana",
@@ -15080,7 +15080,7 @@
       "id": 773077,
       "name": "Tiamat",
       "cost": 1900,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3077_tiamat.project_jade.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3077_fighter_t2_tiamat.png",
       "categories": [
         "HealthRegen",
         "Damage",
@@ -15133,7 +15133,7 @@
       "id": 773123,
       "name": "Executioner's Calling",
       "cost": 1900,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/773123_executioners_calling.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3123_fighter_t2_executionerscalling.png",
       "categories": [
         "Damage",
         "CriticalStrike",
@@ -15315,7 +15315,7 @@
       "id": 771058,
       "name": "Needlessly Large Rod",
       "cost": 1600,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/771058_needlessly_large_rod.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/1058_mage_t1_largerod.png",
       "categories": [
         "SpellDamage"
       ],
@@ -15390,7 +15390,7 @@
       "id": 771038,
       "name": "B. F. Sword",
       "cost": 1550,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/771038_bf_sword.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/1038_marksman_t1_bfsword.png",
       "categories": [
         "Damage"
       ],
@@ -15416,7 +15416,7 @@
       "id": 773140,
       "name": "Quicksilver Sash",
       "cost": 1550,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/1008_sash_of_valor.project_jade.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3140_marksman_t2_quicksilversash.png",
       "categories": [
         "SpellBlock"
       ],
@@ -15618,7 +15618,7 @@
       "id": 773211,
       "name": "Spectre's Cowl",
       "cost": 1400,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/773211_spectrescowl.project_jade.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3211_tank_t2_spectrescowl.png",
       "categories": [
         "Health",
         "SpellBlock",
@@ -15681,7 +15681,7 @@
       "id": 773155,
       "name": "Hexdrinker",
       "cost": 1350,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3155_hexdrinker.project_jade.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3155_fighter_t2_hexdrinker.png",
       "categories": [
         "SpellBlock",
         "Damage"
@@ -16182,7 +16182,7 @@
       "id": 773044,
       "name": "Phage",
       "cost": 1250,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/773044_phage.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3044_fighter_t2_phage.png",
       "categories": [
         "Health",
         "Damage",
@@ -16248,7 +16248,7 @@
       "id": 773041,
       "name": "Mejai's Soulstealer",
       "cost": 1235,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3041_mejais_soulstealer.project_jade.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3041_mage_t2_mejaissoulstealer.png",
       "categories": [
         "SpellDamage"
       ],
@@ -16535,7 +16535,7 @@
       "id": 773057,
       "name": "Sheen",
       "cost": 1200,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/773057_sheen.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3057_fighter_t2_sheen.png",
       "categories": [
         "SpellDamage",
         "Mana"
@@ -16572,7 +16572,7 @@
       "id": 773111,
       "name": "Mercury's Treads",
       "cost": 1200,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3008_boots_of_swiftness.project_jade.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3111_class_t2_mercurystreads.png",
       "categories": [
         "SpellBlock",
         "Boots",
@@ -16670,7 +16670,7 @@
       "id": 773086,
       "name": "Zeal",
       "cost": 1175,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/773086_zeal.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3086_fighter_t2_zeal.png",
       "categories": [
         "CriticalStrike",
         "AttackSpeed",
@@ -16703,7 +16703,7 @@
       "id": 773191,
       "name": "Seeker's Armguard",
       "cost": 1160,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/772420_seekers_armguard.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3191_battlemage_t2_seekersarmguard.png",
       "categories": [
         "Armor",
         "SpellDamage"
@@ -17173,7 +17173,7 @@
       "id": 773020,
       "name": "Sorcerer's Shoes",
       "cost": 1100,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/773020_sorcerers_shoes.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3020_class_t2_sorcerersshoes.png",
       "categories": [
         "Boots",
         "MagicPenetration"
@@ -17555,7 +17555,7 @@
       "id": 771011,
       "name": "Giant's Belt",
       "cost": 1000,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/771011_giants_belt.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/1011_class_t2_giantsbelt.png",
       "categories": [
         "Health"
       ],
@@ -17583,7 +17583,7 @@
       "id": 773009,
       "name": "Boots of Swiftness",
       "cost": 1000,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3009_boots_of_teleportation.project_jade.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3009_class_t2_bootsofswiftness.png",
       "categories": [
         "Boots"
       ],
@@ -17662,7 +17662,7 @@
       "id": 773082,
       "name": "Warden's Mail",
       "cost": 1000,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/773082_wardens_mail.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3082_tank_t2_wardensmail.png",
       "categories": [
         "Armor",
         "Slow"
@@ -17735,7 +17735,7 @@
       "id": 773158,
       "name": "Ionian Boots of Lucidity",
       "cost": 1000,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/773158_ionian_boots_of_lucidity.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3158_class_t2_ionianbootsoflucidity.png",
       "categories": [
         "Boots",
         "CooldownReduction"
@@ -18362,7 +18362,7 @@
       "id": 771043,
       "name": "Recurve Bow",
       "cost": 900,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/771044_recurve_bow.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/1043_base_t2_recurvebow.png",
       "categories": [
         "AttackSpeed"
       ],
@@ -18394,7 +18394,7 @@
       "id": 773006,
       "name": "Berserker's Greaves",
       "cost": 900,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3006_berserkers_greaves_jade.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3006_class_t2_berserkersgreaves.png",
       "categories": [
         "AttackSpeed",
         "Boots"
@@ -18493,7 +18493,7 @@
       "id": 771037,
       "name": "Pickaxe",
       "cost": 875,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/771037_pickaxe.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/1037_class_t1_pickaxe.png",
       "categories": [
         "Damage"
       ],
@@ -18519,7 +18519,7 @@
       "id": 771026,
       "name": "Blasting Wand",
       "cost": 860,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/771026_blasting_wand.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/1026_mage_t1_blastingwand.png",
       "categories": [
         "SpellDamage"
       ],
@@ -18625,7 +18625,7 @@
       "id": 773067,
       "name": "Kindlegem",
       "cost": 850,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/773067_kindlegem.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3067_tank_t1_kindlegem.png",
       "categories": [
         "Health",
         "CooldownReduction"
@@ -18684,7 +18684,7 @@
       "id": 773108,
       "name": "Fiendish Codex",
       "cost": 820,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/773108_fiendish_codex.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3108_mage_t2_fiendishcodex.png",
       "categories": [
         "SpellDamage",
         "CooldownReduction"
@@ -18900,7 +18900,7 @@
       "id": 771053,
       "name": "Vampiric Scepter",
       "cost": 800,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/1053_vampiric_scepter_jade.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/1053_fighter_t2_vampiricscepter.png",
       "categories": [
         "Damage",
         "LifeSteal"
@@ -19177,7 +19177,7 @@
       "id": 771018,
       "name": "Cloak of Agility",
       "cost": 730,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/771018_cloak_of_agility.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/1018_base_t1_cloakagility.png",
       "categories": [
         "CriticalStrike"
       ],
@@ -19203,7 +19203,7 @@
       "id": 771031,
       "name": "Chain Vest",
       "cost": 720,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/jade/1031_chain_vest.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/1031_base_t2_chainvest.png",
       "categories": [
         "Armor"
       ],
@@ -19231,7 +19231,7 @@
       "id": 771057,
       "name": "Negatron Cloak",
       "cost": 720,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/771057_negatron_cloak.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/1057_tank_t2_negatroncloak.png",
       "categories": [
         "SpellBlock"
       ],
@@ -19323,7 +19323,7 @@
       "id": 773070,
       "name": "Tear of the Goddess",
       "cost": 700,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/773070_tear_of_the_goddess.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3070_all_t1_tearofthegoddess.png",
       "categories": [
         "Mana",
         "ManaRegen"
@@ -19880,7 +19880,7 @@
       "id": 771028,
       "name": "Ruby Crystal",
       "cost": 475,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/771028_ruby_crystal.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/1028_base_t1_rubycrystal.png",
       "categories": [
         "Health"
       ],
@@ -19906,7 +19906,7 @@
       "id": 771055,
       "name": "Doran's Blade",
       "cost": 475,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/771055_dorans_blade.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/1055_marksman_t1_doransblade.png",
       "categories": [
         "Health",
         "Damage",
@@ -20245,7 +20245,7 @@
       "id": 771052,
       "name": "Amplifying Tome",
       "cost": 435,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/771052_amplifying_tome.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/1052_mage_t2_amptome.png",
       "categories": [
         "SpellDamage"
       ],
@@ -20655,7 +20655,7 @@
       "id": 771027,
       "name": "Sapphire Crystal",
       "cost": 400,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/771027_sapphire_crystal.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/1027_base_t1_saphirecrystal.png",
       "categories": [
         "Mana"
       ],
@@ -20681,7 +20681,7 @@
       "id": 771033,
       "name": "Null-Magic Mantle",
       "cost": 400,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/771033_null_magic_mantle.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/1033_base_t1_magicmantle.png",
       "categories": [
         "SpellBlock"
       ],
@@ -20707,7 +20707,7 @@
       "id": 771036,
       "name": "Long Sword",
       "cost": 400,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/771036_long_sword.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/1036_class_t1_longsword.png",
       "categories": [
         "Damage"
       ],
@@ -20733,7 +20733,7 @@
       "id": 771042,
       "name": "Dagger",
       "cost": 400,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/1042_dagger_jade.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/1042_base_t1_dagger.png",
       "categories": [
         "AttackSpeed"
       ],
@@ -20785,7 +20785,7 @@
       "id": 771056,
       "name": "Doran's Ring",
       "cost": 400,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/771056_dorans_ring.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/1056_mage_t1_doransring.png",
       "categories": [
         "Health",
         "SpellDamage",
@@ -21213,7 +21213,7 @@
       "id": 771029,
       "name": "Cloth Armor",
       "cost": 300,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/771029_cloth_armor.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/1029_base_t1_clotharmor.png",
       "categories": [
         "Armor"
       ],
@@ -21448,7 +21448,7 @@
       "id": 771004,
       "name": "Faerie Charm",
       "cost": 180,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/771004_faerie_charm.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/1004_class_t1_faeriecharm.png",
       "categories": [
         "ManaRegen"
       ],
@@ -21474,7 +21474,7 @@
       "id": 771006,
       "name": "Rejuvenation Bead",
       "cost": 180,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/771006_rejuvenation_bead.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/1006_tank_t1_rejuvenationbead.png",
       "categories": [
         "HealthRegen"
       ],
@@ -21658,7 +21658,7 @@
       "id": 772003,
       "name": "Health Potion",
       "cost": 35,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/772003_health_potion.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/2003_class_t1_healthpotion.png",
       "categories": [
         "HealthRegen",
         "Consumable",
@@ -21723,7 +21723,7 @@
       "id": 773521,
       "name": "Health Potion",
       "cost": 35,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/772003_health_potion.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/2003_class_t1_healthpotion.png",
       "categories": [
         "HealthRegen",
         "Consumable",
