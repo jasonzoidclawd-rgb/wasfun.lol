@@ -7,12 +7,16 @@
 # From the owner's account on the Mac mini:
 #
 #   brew install nsis llvm lld
-#   sudo -u ci -H bash < ~/Desktop/wasfun.lol/scripts/setup-overlay-cross-build.sh
+#   cd /tmp && git -C ~/Desktop/wasfun.lol show origin/main:scripts/setup-overlay-cross-build.sh | sudo -u ci -H bash
 #
 # cargo-xwin downloads the Microsoft CRT and Windows SDK (~1.1 GB, under
 # Microsoft's license) on the first build, into ~/Library/Caches/cargo-xwin.
 
 set -euo pipefail
+
+# sudo keeps the caller's working directory, which `ci` cannot read; rustup and
+# cargo refuse to start there ("Could not locate working directory").
+cd "$HOME"
 
 TARGET=x86_64-pc-windows-msvc
 export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:/opt/homebrew/opt/llvm/bin:/opt/homebrew/opt/lld/bin:$PATH"
