@@ -493,7 +493,14 @@
     "detailWikiTranslated": "Von wasfun.lol aus dem englischen Text des LoL Wiki übersetzt.",
     "detailNoLocalText": "Den deutschen Spieltext dieser Augmentierung haben wir noch nicht. Darunter kannst du den englischen Text der LoL Wiki öffnen.",
     "detailChanges": "Patchänderungen",
-    "detailVsRarity": "ggü. Ø {rarity}"
+    "detailVsRarity": "ggü. Ø {rarity}",
+    "whoTitle": "Wer {name} nehmen sollte",
+    "whoLead": "Champions, die mit {name} häufiger gewinnen als die {wr} % SR über alle Champions.",
+    "whoNone": "Noch gewinnt kein Champion mit {name} deutlich häufiger als die {wr} % SR über alle Champions.",
+    "whoAvoid": "Schwächste Wahl",
+    "whoRounds": "Wann sie gewählt wird",
+    "whoRoundsNote": "Anteil, zu dem {name} bei jeder Wahl genommen wird, und die SR dort.",
+    "whoNote": "Die eigene SR jedes Champions mit {name}. Champions mit zu wenig Daten fehlen, und bei kleiner Stichprobe braucht es einen größeren Vorsprung."
   },
   "items": {
     "title": "Gegenstände in ARAM: Chaos",

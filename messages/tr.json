@@ -493,7 +493,14 @@
     "detailWikiTranslated": "wasfun.lol tarafından LoL Wiki'nin İngilizce metninden çevrildi.",
     "detailNoLocalText": "Bu eklentinin Türkçe oyun içi metni henüz elimizde değil. İngilizce LoL Wiki metnini aşağıda açabilirsin.",
     "detailChanges": "Yama değişiklikleri",
-    "detailVsRarity": "{rarity} ortalamasına göre"
+    "detailVsRarity": "{rarity} ortalamasına göre",
+    "whoTitle": "{name} kimler almalı",
+    "whoLead": "{name} ile tüm şampiyonlardaki %{wr} KO'dan daha fazla kazanan şampiyonlar.",
+    "whoNone": "Henüz hiçbir şampiyon {name} ile tüm şampiyonlardaki %{wr} KO'dan belirgin şekilde fazla kazanmıyor.",
+    "whoAvoid": "En zayıf seçimler",
+    "whoRounds": "Ne zaman seçiliyor",
+    "whoRoundsNote": "{name} seçimlerinin her seçimdeki payı ve oradaki KO.",
+    "whoNote": "Her şampiyonun {name} ile kendi KO'su. Verisi az olan şampiyonlar gösterilmez; küçük örneklem için daha büyük fark gerekir."
   },
   "items": {
     "title": "ARAM: Şamata Eşyaları",

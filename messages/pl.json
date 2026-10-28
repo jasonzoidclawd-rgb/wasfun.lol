@@ -493,7 +493,14 @@
     "detailWikiTranslated": "Przetłumaczone przez wasfun.lol z angielskiego tekstu LoL Wiki.",
     "detailNoLocalText": "Nie mamy jeszcze polskiego tekstu z gry dla tego ulepszenia. Poniżej możesz otworzyć angielski tekst z LoL Wiki.",
     "detailChanges": "Zmiany w patchach",
-    "detailVsRarity": "wobec średniej: {rarity}"
+    "detailVsRarity": "wobec średniej: {rarity}",
+    "whoTitle": "Kto powinien wziąć {name}",
+    "whoLead": "Bohaterowie, którzy wygrywają z {name} częściej niż jego WR {wr}% u wszystkich bohaterów.",
+    "whoNone": "Żaden bohater nie wygrywa jeszcze z {name} wyraźnie częściej niż jego WR {wr}% u wszystkich bohaterów.",
+    "whoAvoid": "Najsłabsze wybory",
+    "whoRounds": "Kiedy jest wybierane",
+    "whoRoundsNote": "Udział wyborów {name} przy każdym wyborze i WR w tym momencie.",
+    "whoNote": "Własny WR każdego bohatera z {name}. Bohaterowie z za małą ilością danych są pominięci, a mała próba wymaga większej przewagi."
   },
   "items": {
     "title": "Przedmioty ARAM: Chaos",

@@ -412,7 +412,14 @@
     "detailWikiTranslated": "由 wasfun.lol 译自 LoL Wiki 英文说明。",
     "detailNoLocalText": "这个强化符文的游戏内中文说明尚未收录，可在下方展开 LoL Wiki 的英文说明。",
     "detailChanges": "版本改动",
-    "detailVsRarity": "对比{rarity}平均"
+    "detailVsRarity": "对比{rarity}平均",
+    "whoTitle": "谁该拿 {name}",
+    "whoLead": "使用 {name} 时胜率高于所有英雄合计 {wr}% 的英雄。",
+    "whoNone": "目前没有英雄使用 {name} 的胜率明显高于所有英雄合计的 {wr}%。",
+    "whoAvoid": "不建议的英雄",
+    "whoRounds": "在第几轮被选",
+    "whoRoundsNote": "{name} 在每一轮被选的比例，以及该轮的胜率。",
+    "whoNote": "以上是各英雄自己使用 {name} 的胜率。数据不足的英雄不列入，样本越少的英雄需要越大的差距才会上榜。"
   },
   "items": {
     "title": "海克斯大乱斗装备",

@@ -77,7 +77,7 @@ describe("analytics gate (Microsoft Clarity)", () => {
     expect(track("augment_internal_link", { to: "champions" })).toBe(true);
     expect(track("augment_internal_link", { to: "/champions/ahri?x=1" })).toBe(true);
     expect(sender.mock.calls).toEqual([["augment_internal_link", { to: "champions" }], ["augment_internal_link"]]);
-    expect(isClickEvent("augment_synergy_open")).toBe(true);
+    expect(isClickEvent("augment_wiki_link")).toBe(true);
     expect(isClickEvent("signup_complete")).toBe(false);
     expect(isClickEvent(undefined)).toBe(false);
   });
@@ -113,7 +113,6 @@ describe("analytics gate (Microsoft Clarity)", () => {
       "signup_start",
       "signup_complete",
       "ad_slot_viewable",
-      "augment_synergy_open",
       "augment_wiki_text_open",
       "augment_wiki_link",
       "augment_internal_link",
