@@ -1,0 +1,31 @@
+{
+ "accountId": 1,
+ "games": {
+  "gameCount": 4,
+  "games": [
+   {
+    "gameId": 7012345678,
+    "queueId": 2400,
+    "gameMode": "KIWI",
+    "gameVersion": "16.21.716.4521"
+   },
+   {
+    "gameId": 7012345000,
+    "gameMode": "KIWI",
+    "gameVersion": "16.21.716.4521"
+   },
+   {
+    "gameId": 7011111111,
+    "queueId": 2400,
+    "gameMode": "KIWI",
+    "gameVersion": "16.20.700.1"
+   },
+   {
+    "gameId": 7010000000,
+    "queueId": 450,
+    "gameMode": "ARAM",
+    "gameVersion": "16.21.716.4521"
+   }
+  ]
+ }
+}
