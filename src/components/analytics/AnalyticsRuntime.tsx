@@ -5,7 +5,7 @@ import { useLocale } from "next-intl";
 import { usePathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { useAdConsent } from "@/lib/ads/useAdConsent";
-import { analyticsAllowed, enableAnalytics, track } from "@/lib/analytics";
+import { analyticsAllowed, enableAnalytics, isClickEvent, track } from "@/lib/analytics";
 import { useEffect, useRef } from "react";
 
 type EntityDetail = {
@@ -129,11 +129,21 @@ export function AnalyticsRuntime() {
     const onClick = (event: MouseEvent) => {
       const target = event.target;
       if (!(target instanceof Element)) return;
+      const marked = target.closest("[data-track]");
+      if (marked instanceof HTMLElement && isClickEvent(marked.dataset.track)) {
+        // a <summary> counts only when it opens its <details>
+        const details = marked.tagName === "SUMMARY" ? marked.parentElement : null;
+        if (!(details instanceof HTMLDetailsElement && details.open)) track(marked.dataset.track);
+        return;
+      }
       const anchor = target.closest("a");
       if (!(anchor instanceof HTMLAnchorElement)) return;
 
       const path = isSameOriginPath(anchor.href);
       if (!path) return;
+      if (detailFromPath(window.location.pathname)?.kind === "augment") {
+        track("augment_internal_link", { to: path.split("/")[1] || "home" });
+      }
       // /companion now redirects to /pick; the overlay CTA is the overlay download
       if (path.startsWith("/api/downloads/overlay")) {
         track("overlay_cta_click");

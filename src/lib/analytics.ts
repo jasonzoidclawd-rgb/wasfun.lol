@@ -11,7 +11,19 @@ export const ANALYTICS_EVENTS = [
   "signup_start",
   "signup_complete",
   "ad_slot_viewable",
+  // Augment pages, where most search visitors land: what they reach for.
+  "augment_synergy_open",
+  "augment_wiki_text_open",
+  "augment_wiki_link",
+  "augment_internal_link",
 ] as const;
+
+/** Events an element opts into with `data-track`; anything else in the attribute is ignored. */
+export const CLICK_EVENTS = ["augment_synergy_open", "augment_wiki_text_open", "augment_wiki_link"] as const;
+
+export function isClickEvent(name: string | undefined): name is (typeof CLICK_EVENTS)[number] {
+  return (CLICK_EVENTS as readonly string[]).includes(name ?? "");
+}
 
 export type AnalyticsEvent = (typeof ANALYTICS_EVENTS)[number];
 type AnalyticsProperties = Record<string, string | number>;
@@ -75,6 +87,12 @@ function normalizeProperties(
       : undefined;
   }
 
+  if (event === "augment_internal_link") {
+    // only the first path segment ("champions", "tier-list"), never a full URL
+    const to = properties.to;
+    return typeof to === "string" && /^[a-z][a-z-]{0,30}$/.test(to) ? { to } : undefined;
+  }
+
   if (event === "ad_slot_viewable") {
     const slot = properties.slot;
     return typeof slot === "string" && /^[a-zA-Z0-9_-]+$/.test(slot) ? { slot } : undefined;
@@ -114,7 +132,7 @@ export function enableAnalytics(): boolean {
   return true;
 }
 
-/** Send one of the eight allowlisted events as a Clarity custom event. */
+/** Send one of the allowlisted events as a Clarity custom event. */
 export function track(event: AnalyticsEvent, properties?: Record<string, unknown>): boolean {
   if (!analyticsAllowed()) return false;
 
