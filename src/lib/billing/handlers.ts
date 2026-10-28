@@ -100,8 +100,8 @@ export async function handleCheckout(request: Request, deps: BillingDeps): Promi
       line_items: [{ price, quantity: 1 }],
       subscription_data: { metadata: { user_id: user.id }, ...(trial ? { trial_period_days: TRIAL_DAYS } : {}) },
       locale: stripeLocale(locale),
-      success_url: `${deps.url("/membership", locale)}?checkout=success`,
-      cancel_url: `${deps.url("/membership", locale)}?checkout=cancel`,
+      success_url: `${deps.url("/account", locale)}?checkout=success`,
+      cancel_url: `${deps.url("/account", locale)}?checkout=cancel`,
     });
     if (!session.url) return json({ error: "no-session-url" }, 502);
     return json({ url: session.url, trial });
