@@ -6,6 +6,7 @@ import type { PoolRules } from "../types";
 import { matchAugmentFrame } from "../../../overlay/src/augmentSelection";
 import { DEFAULT_MODEL_CONFIG } from "../../../overlay/src/decision/model-config";
 import { GRADE_TOKENS, runLocalInference } from "../../../overlay/src/model/inference";
+import type { ChampionTiers } from "../../../overlay/src/model/presentation";
 import type {
   OverlayAugment,
   OverlayChampion,
@@ -44,6 +45,7 @@ function packagedData(): OverlayData {
       .champions,
     combos: readJson<{ combos: OverlayCombo[] }>("overlay/public/data/combos.json").combos,
     poolRules: readJson<PoolRules>("overlay/public/data/pool-rules.json"),
+    tiers: readJson<ChampionTiers>("overlay/public/data/champion-tiers.json"),
   };
 }
 
