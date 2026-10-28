@@ -47,6 +47,7 @@ import sys
 import time
 import urllib.error
 import urllib.request
+from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Callable, Protocol
@@ -400,6 +401,9 @@ class Crawler:
         self.patch: str | None = None
         self.patch_checked_ms = 0
         self.own_puuid: str | None = None
+        # (queueId, gameMode) of every history row read, so a dry run shows
+        # which id this client really uses for Mayhem
+        self.seen_queues: Counter = Counter()
 
     def refresh_patch(self) -> None:
         self.patch = client_patch(self.lcu.get("/lol-patch/v1/game-version")) or self.patch
@@ -465,6 +469,8 @@ class Crawler:
                 raise
             history = {}
         source = "owned-history" if puuid == self.own_puuid else "snowball"
+        for row in history_games(history):
+            self.seen_queues[f"{row.get('queueId')}/{row.get('gameMode')}"] += 1
         games = mayhem_games(history, self.patch)
         for game_id, created_ms in games:
             self.state.add_game(game_id, source, created_ms)
@@ -519,6 +525,7 @@ def main(argv: list[str] | None = None) -> int:
         export = crawler.state.spooled(1)
         print(json.dumps(export[0][1] if export else None, indent=2, ensure_ascii=False))
         print(json.dumps(crawler.state.counts()))
+        print(json.dumps({"historyQueues (queueId/gameMode)": dict(crawler.seen_queues.most_common())}))
         return 0 if export else 1
 
     token = os.environ.get("WASFUN_DEVICE_TOKEN") or os.environ.get("MAYHEM_DEVICE_TOKEN")

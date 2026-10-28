@@ -238,6 +238,14 @@ class Crawl(unittest.TestCase):
         # the exported body still carries no identity
         self.assertNotIn("player-b", json.dumps(self.state.spooled(1)[0][1]))
 
+    def test_records_the_queue_ids_it_sees_for_the_dry_run(self):
+        history = {"games": {"games": [
+            {"gameId": 1, "queueId": 3270, "gameMode": "KIWI", "gameVersion": "16.21.1"},
+            {"gameId": 2, "queueId": 450, "gameMode": "ARAM", "gameVersion": "16.21.1"},
+        ]}}
+        c, _ = self.crawl(FakeLcu(games={}, histories={"me": history}), 1)
+        self.assertEqual(dict(c.seen_queues), {"3270/KIWI": 1, "450/ARAM": 1})
+
     def test_older_databases_gain_the_new_columns(self):
         import sqlite3
         import tempfile
