@@ -29,10 +29,10 @@ const feed: ChampionRatesFeed = {
           games: 9000,
           sourceTier: 2,
           stages: {
-            "1": { winRate: 58.46, games: 3000 },
-            "2": { winRate: 50, games: 399 },
-            "4": { winRate: 52.04, games: 500 },
-            "5": { winRate: 60, games: 900 },
+            "1": { winRate: 58.46, pickRate: 6.04, games: 3000 },
+            "2": { winRate: 50, pickRate: 3.1, games: 399 },
+            "4": { winRate: 52.04, pickRate: 1.96, games: 500 },
+            "5": { winRate: 60, pickRate: 2, games: 900 },
           },
         },
         { augmentId: "ARAM_Deft", winRate: 47.05, appearanceRate: null, games: 400, sourceTier: 9 },
@@ -150,10 +150,11 @@ describe("computeChampionRates", () => {
           rarity: "gold",
           tier: 2,
           picks: { "1": 58.5, "4": 52 },
+          prPicks: { "1": 6, "4": 2 },
           conf: "solid",
           pickConf: { "1": "solid", "4": "thin" },
         },
-        deft: { wr: 47.1, pr: null, rarity: "silver", tier: null, picks: {}, conf: "thin", pickConf: {} },
+        deft: { wr: 47.1, pr: null, rarity: "silver", tier: null, picks: {}, prPicks: {}, conf: "thin", pickConf: {} },
       },
       // Tiers at any games, live augments only: the reroll pool.
       pool: { "tank-engine": 2, rare: 5 },
@@ -163,7 +164,27 @@ describe("computeChampionRates", () => {
         { slug: "heavy-crown", rarity: "gold", names: ["Heavy Crown", "沉重王冠"] },
         { slug: "rare", rarity: "silver", names: ["Rare"] },
       ],
+      changeSince: null,
     });
+  });
+
+  test("gives each row the move of its win rate since the previous release, when measured", () => {
+    const rates = computeChampionRates(feed, catalog, "garen", undefined, {
+      since: "2026-10-15",
+      byAugmentId: { ARAM_TankEngine: -1.3, ARAM_Rare: 2.2, ARAM_NotInCatalog: 0.9 },
+    });
+    expect(rates?.changeSince).toBe("2026-10-15");
+    expect(rates?.augments["tank-engine"].wrChange).toBe(-1.3);
+    // No change recorded: the key is absent, not zero. A row under the games floor is not served at all.
+    expect(rates?.augments.deft).not.toHaveProperty("wrChange");
+    expect(rates?.augments.rare).toBeUndefined();
+  });
+
+  test("gives the pick rate at a pick under the same games floor as its win rate", () => {
+    const rates = computeChampionRates(feed, catalog, "garen");
+    // Pick 2 has 399 games, pick 5 is not a pick the overlay shows.
+    expect(rates?.augments["tank-engine"].prPicks).toEqual({ "1": 6, "4": 2 });
+    expect(Object.keys(rates!.augments["tank-engine"].prPicks)).toEqual(Object.keys(rates!.augments["tank-engine"].picks));
   });
 
   test("gives nothing when the rates are copies of the global rate", () => {
@@ -276,12 +297,39 @@ describe("handleChampionRates", () => {
       rarity: "silver",
       tier: null,
       picks: {},
+      prPicks: {},
       conf: "thin",
       pickConf: {},
     });
+    expect(body.changeSince).toBeNull();
     expect(body.builds.families[0].cores[0].order).toEqual(["6631", "3065", "3053"]);
     expect(body.gamePatch).toBe("26.21");
     expect(body.pool).toEqual({ "tank-engine": 2, rare: 5 });
+  });
+
+  test("sends the win-rate changes only while the file is for the feed being served", async () => {
+    const file = {
+      patch: "26.20",
+      dataDate: "2026-10-17",
+      since: "2026-10-15",
+      changes: { garen: { ARAM_TankEngine: -1.3 } },
+    };
+    const body = await handleChampionRates(get("?champion=garen"), deps({ changes: () => file })).json();
+    expect(body.changeSince).toBe("2026-10-15");
+    expect(body.augments["tank-engine"].wrChange).toBe(-1.3);
+    expect(body.augments.deft).not.toHaveProperty("wrChange");
+    // A file made from another release (the feed moved on since the build) says nothing.
+    resetRateLimits();
+    const stale = await handleChampionRates(
+      get("?champion=garen"),
+      deps({ changes: () => ({ ...file, dataDate: "2026-10-10" }) }),
+    ).json();
+    expect(stale.changeSince).toBeNull();
+    expect(stale.augments["tank-engine"]).not.toHaveProperty("wrChange");
+    // No file at all (a dev checkout, a failed build step): the same answer as before.
+    resetRateLimits();
+    const none = await handleChampionRates(get("?champion=garen"), deps({ changes: () => null })).json();
+    expect(none.changeSince).toBeNull();
   });
 
   test("marks the release's new augments while the game is on that patch", async () => {

@@ -24,6 +24,9 @@ yarn-error.log*
 # vercel
 .vercel
 
+# derived at build time by scripts/build-overlay-changes.ts
+/data/internal/champion-augment-changes.json
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
