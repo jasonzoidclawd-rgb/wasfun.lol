@@ -493,7 +493,15 @@
     "detailWikiTranslated": "Traduzido por wasfun.lol do texto em inglês da LoL Wiki.",
     "detailNoLocalText": "Ainda não temos o texto do jogo em português para este aprimoramento. Abaixo você pode abrir o texto em inglês da LoL Wiki.",
     "detailChanges": "Mudanças por atualização",
-    "detailVsRarity": "vs. média da raridade {rarity}"
+    "detailVsRarity": "vs. média da raridade {rarity}",
+    "whoTitle": "Quem deve pegar {name}",
+    "whoLead": "Campeões que pegam {name} ({count} no total), pela TV real (todos os campeões: {wr}%).",
+    "whoNone": "Nenhum campeão vence claramente mais com {name} do que a TV de {wr}% em todos os campeões.",
+    "whoStrong": "Forte com",
+    "whoWeak": "Fraco com",
+    "whoRounds": "Quando é escolhido",
+    "whoRoundsNote": "Parcela das escolhas de {name} em cada escolha e a TV nela.",
+    "whoNote": "TV própria de cada campeão com {name}. Campeões com poucos dados ficam de fora."
   },
   "items": {
     "title": "Itens do ARAM: Desordem",

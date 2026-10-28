@@ -412,7 +412,15 @@
     "detailWikiTranslated": "由 wasfun.lol 譯自 LoL Wiki 英文說明。",
     "detailNoLocalText": "這個增幅裝置的遊戲內中文說明尚未收錄，下方可展開 LoL Wiki 的英文說明。",
     "detailChanges": "版本改動",
-    "detailVsRarity": "對比{rarity}平均"
+    "detailVsRarity": "對比{rarity}平均",
+    "whoTitle": "誰該拿 {name}",
+    "whoLead": "拿過 {name} 的英雄（共 {count} 位），依實際勝率排列（所有英雄合計 {wr}%）。",
+    "whoNone": "目前沒有英雄使用 {name} 的勝率明顯高於所有英雄合計的 {wr}%。",
+    "whoStrong": "強勢英雄",
+    "whoWeak": "弱勢英雄",
+    "whoRounds": "在第幾輪被選",
+    "whoRoundsNote": "{name} 在每一輪被選的比例，以及該輪的勝率。",
+    "whoNote": "各英雄自己使用 {name} 的實際勝率；資料不足的英雄不列入。"
   },
   "items": {
     "title": "隨機單中：大混戰裝備",

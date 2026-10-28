@@ -12,14 +12,13 @@ export const ANALYTICS_EVENTS = [
   "signup_complete",
   "ad_slot_viewable",
   // Augment pages, where most search visitors land: what they reach for.
-  "augment_synergy_open",
   "augment_wiki_text_open",
   "augment_wiki_link",
   "augment_internal_link",
 ] as const;
 
 /** Events an element opts into with `data-track`; anything else in the attribute is ignored. */
-export const CLICK_EVENTS = ["augment_synergy_open", "augment_wiki_text_open", "augment_wiki_link"] as const;
+export const CLICK_EVENTS = ["augment_wiki_text_open", "augment_wiki_link"] as const;
 
 export function isClickEvent(name: string | undefined): name is (typeof CLICK_EVENTS)[number] {
   return (CLICK_EVENTS as readonly string[]).includes(name ?? "");

@@ -493,7 +493,15 @@
     "detailWikiTranslated": "wasfun.lol dịch từ văn bản tiếng Anh của LoL Wiki.",
     "detailNoLocalText": "Chúng tôi chưa có mô tả trong game bằng tiếng Việt cho lõi nâng cấp này. Bạn có thể mở bản tiếng Anh từ LoL Wiki bên dưới.",
     "detailChanges": "Thay đổi theo phiên bản",
-    "detailVsRarity": "so với TB {rarity}"
+    "detailVsRarity": "so với TB {rarity}",
+    "whoTitle": "Tướng nào nên chọn {name}",
+    "whoLead": "Các tướng chọn {name} (tổng {count}), xếp theo WR thực tế (mọi tướng: {wr}%).",
+    "whoNone": "Chưa có tướng nào thắng nhiều hơn rõ rệt với {name} so với mức WR {wr}% trên mọi tướng.",
+    "whoStrong": "Mạnh với",
+    "whoWeak": "Yếu với",
+    "whoRounds": "Được chọn ở lượt nào",
+    "whoRoundsNote": "Tỉ lệ lượt chọn {name} ở mỗi lượt và WR tại lượt đó.",
+    "whoNote": "WR riêng của từng tướng với {name}. Tướng có quá ít dữ liệu bị bỏ qua."
   },
   "items": {
     "title": "Trang bị ARAM Mayhem",

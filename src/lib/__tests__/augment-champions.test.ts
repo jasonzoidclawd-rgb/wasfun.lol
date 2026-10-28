@@ -1,0 +1,56 @@
+import { describe, expect, test } from "vitest";
+import { computeAugmentChampions, type AugmentChampionsFeed } from "@/lib/augments/augment-champions";
+
+const feed = (rows: Record<string, { winRate: number; games: number; stages?: Record<string, { winRate: number; games: number }> }>): AugmentChampionsFeed => ({
+  semantics: { "augments[].winRate": { status: "champion-specific" } },
+  champions: Object.fromEntries(Object.entries(rows).map(([slug, r]) => [slug, { augments: [{ augmentId: "Aug", ...r }, { augmentId: "Other", winRate: 99, games: 9999 }] }])),
+});
+
+describe("who should take an augment", () => {
+  test("lists strong and weak champions by actual win rate and skips thin pairs", () => {
+    const r = computeAugmentChampions(
+      feed({
+        small: { winRate: 61, games: 420 }, // just over the data floor
+        solid: { winRate: 60, games: 50000 },
+        good: { winRate: 58, games: 30000 },
+        thin: { winRate: 90, games: 100 }, // under the data floor
+        weak: { winRate: 44, games: 20000 },
+        meh: { winRate: 49, games: 20000 },
+      }),
+      "Aug",
+      50,
+      { best: 2, worst: 1 },
+    );
+    expect(r.available).toBe(true);
+    if (!r.available) return;
+    expect(r.baseline).toBe(50);
+    expect(r.offered).toBe(6); // every champion with a row, thin ones included
+    expect(r.best.map((x) => x.slug)).toEqual(["small", "solid"]);
+    expect(r.best[1]).toEqual({ slug: "solid", wr: 60, lift: 10 });
+    expect(r.worst).toEqual([{ slug: "weak", wr: 44, lift: -6 }]);
+  });
+
+  test("pools the picks across champions", () => {
+    const r = computeAugmentChampions(
+      feed({
+        a: { winRate: 55, games: 1000, stages: { "1": { winRate: 60, games: 600 }, "2": { winRate: 50, games: 200 } } },
+        b: { winRate: 52, games: 1000, stages: { "1": { winRate: 40, games: 200 } } },
+      }),
+      "Aug",
+      null,
+    );
+    if (!r.available) throw new Error("unavailable");
+    expect(r.baseline).toBe(53.5);
+    expect(r.rounds).toEqual([
+      { pick: 1, share: 80, wr: 55 },
+      { pick: 2, share: 20, wr: null }, // 200 games: under the floor, no rate
+    ]);
+  });
+
+  test("never lists a global-copy feed as a champion's own rate", () => {
+    const f = feed({ a: { winRate: 60, games: 5000 } });
+    f.semantics = { "augments[].winRate": { status: "global-copy" } };
+    expect(computeAugmentChampions(f, "Aug", 50)).toEqual({ available: false, reason: "no-champion-rates" });
+    expect(computeAugmentChampions(feed({ a: { winRate: 60, games: 5000 } }), "Missing", 50)).toEqual({ available: false, reason: "no-pairs" });
+  });
+});

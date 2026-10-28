@@ -493,7 +493,15 @@
     "detailWikiTranslated": "Translated by wasfun.lol from the English LoL Wiki text.",
     "detailNoLocalText": "Riot's in-game text for this augment isn't in our data yet. The English LoL Wiki text is below.",
     "detailChanges": "Patch changes",
-    "detailVsRarity": "vs {rarity} avg"
+    "detailVsRarity": "vs {rarity} avg",
+    "whoTitle": "Who should take {name}",
+    "whoLead": "Champions that take {name} ({count} in all), ranked by their actual win rate (all champions: {wr}%).",
+    "whoNone": "No champion clearly wins more with {name} than its {wr}% across all champions yet.",
+    "whoStrong": "Strong with",
+    "whoWeak": "Weak with",
+    "whoRounds": "When it gets picked",
+    "whoRoundsNote": "Share of {name} picks made at each augment pick, and the win rate there.",
+    "whoNote": "Each champion's own win rate with {name}. Champions with too little data are left out."
   },
   "items": {
     "title": "ARAM Mayhem Items",

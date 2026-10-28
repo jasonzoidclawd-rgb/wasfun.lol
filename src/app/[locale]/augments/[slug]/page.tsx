@@ -8,7 +8,7 @@ import { AlsoCalled } from "@/components/entities/AlsoCalled";
 import { aliasesForPage } from "@/lib/aliases/load-aliases";
 import type { Locale } from "@/i18n/routing";
 import { PRERENDERED_LOCALES } from "@/i18n/locales";
-import { localizedName, nativeDescription, type LocalizedDescriptionRecord } from "@/lib/i18n/localized-name";
+import { localizedName, nativeDescription, type LocalizedDescriptionRecord, type LocalizedNameRecord } from "@/lib/i18n/localized-name";
 import { translatedWikiText } from "@/lib/augments/wiki-text";
 import { localizedUrl } from "@/lib/site";
 import { buildAugmentDetailJsonLd } from "@/lib/seo/augment-detail";
@@ -23,7 +23,7 @@ const AVAILABILITY_SUMMARY_KEYS: Record<string, string> = {
   unverified_legacy: "patchSummaryUnverified",
   candidate_registry_present: "patchSummaryCandidate",
 };
-import { readAugmentsFile } from "@/lib/data/read-public-file";
+import { readAugmentsFile, readChampionsFile } from "@/lib/data/read-public-file";
 import type { AugmentRarity, AugmentType } from "@/lib/types";
 import { LetterChip } from "@/components/grades/LetterChip";
 import { loadScorePack } from "@/lib/score/pack";
@@ -31,7 +31,8 @@ import { AugmentIcon } from "@/components/augments/AugmentIcon";
 import { ChangeCard } from "@/components/augments/BroadcastAugmentList";
 import { GameText, hasUnfilledValues } from "@/components/augments/GameText";
 import { keywordLabels } from "@/lib/augments/game-text";
-import { SynergyReveal } from "@/components/augments/SynergyReveal";
+import { AugmentChampions, type AugmentChampionMeta } from "@/components/augments/AugmentChampions";
+import { loadAugmentChampions } from "@/lib/augments/augment-champions";
 import { Delta } from "@/components/ui/broadcast";
 import { shortMonthDay } from "@/lib/i18n/short-date";
 import { StatsFreshLine } from "@/components/ui/StatsFreshLine";
@@ -240,6 +241,16 @@ export default async function AugmentDetailPage({
   const statId = augment.augmentId ?? augmentId;
   const stat = live && statId ? (stats?.byId.get(statId) ?? null) : null;
   const changes = (statId && loadChanges(augments).get(statId)) || [];
+  // Who should take it: each champion's own win rate with this augment, public (owner decision 2026-10-28).
+  const who = stat && statId ? loadAugmentChampions(statId, stat.wr) : null;
+  const whoChampions = new Map<string, AugmentChampionMeta>();
+  if (who?.available) {
+    const wanted = new Set([...who.best, ...who.worst].map((r) => r.slug));
+    const { champions } = await readChampionsFile<{ champions: (LocalizedNameRecord & { slug: string; icon: string; tier?: string | null })[] }>();
+    for (const c of champions) {
+      if (wanted.has(c.slug)) whoChampions.set(c.slug, { name: localizedName(c, locale), icon: c.icon, tier: c.tier ?? null });
+    }
+  }
   const currentChange = changes.find((c) => c.patch === clocks.structuralPatch) ?? null;
   // The wiki's full text translated into this language, when a current
   // translation exists; otherwise Riot's in-game card text.
@@ -421,13 +432,21 @@ export default async function AugmentDetailPage({
           </div>
 
           <aside className="flex min-w-0 flex-[1_1_340px] flex-col gap-10">
-            <div>
-              {stat && statId ? (
-                <SynergyReveal augmentId={statId} name={augmentName} wr={stat.wr} />
-              ) : (
-                <p className="text-[14.5px] leading-normal text-[var(--color-text-secondary)]">{live ? tl("synNoStats") : tl("synRetired")}</p>
-              )}
-            </div>
+            {who?.available ? (
+              <AugmentChampions
+                name={augmentName}
+                baseline={who.baseline}
+                offered={who.offered}
+                best={who.best}
+                worst={who.worst}
+                rounds={who.rounds}
+                champions={whoChampions}
+              />
+            ) : (
+              <p className="text-[14.5px] leading-normal text-[var(--color-text-secondary)]">
+                {!live ? tl("synRetired") : who?.reason === "no-champion-rates" ? tl("synNoChampionRates") : tl("synNoStats")}
+              </p>
+            )}
 
             {/* ─── v3: the augment's letter across all champions ─── */}
             <section aria-labelledby="augment-grade">

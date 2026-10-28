@@ -493,7 +493,15 @@
     "detailWikiTranslated": "Traducido por wasfun.lol del texto en inglés de la Wiki de LoL.",
     "detailNoLocalText": "Todavía no tenemos el texto del juego en español para este aumento. Abajo puedes abrir el texto en inglés de la LoL Wiki.",
     "detailChanges": "Cambios de parche",
-    "detailVsRarity": "vs prom. de {rarity}"
+    "detailVsRarity": "vs prom. de {rarity}",
+    "whoTitle": "Quién debería elegir {name}",
+    "whoLead": "Campeones que eligen {name} ({count} en total), según su tasa de victorias real (todos los campeones: {wr}%).",
+    "whoNone": "Ningún campeón gana claramente más con {name} que su {wr}% de victorias entre todos los campeones.",
+    "whoStrong": "Fuerte con",
+    "whoWeak": "Débil con",
+    "whoRounds": "Cuándo se elige",
+    "whoRoundsNote": "Porcentaje de las elecciones de {name} en cada elección y su tasa de victorias allí.",
+    "whoNote": "Tasa de victorias propia de cada campeón con {name}. Se omiten los campeones con pocos datos."
   },
   "items": {
     "title": "Objetos de ARAM: Caos",
