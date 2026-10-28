@@ -1,7 +1,8 @@
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { cardTier, tierLetter } from "../model/presentation";
 import { poolIsCurrent, rerollBeatsBest } from "../model/reroll";
+import { problemKey, problemsOf, setupChecks } from "../setup/checks";
 import { Badge } from "./Badge";
 import {
   knownAugmentNames,
@@ -144,6 +145,17 @@ export default function Overlay() {
     update,
     itemSets,
   };
+  // Open the setup guide once per set of problems, never during a game.
+  const problems = problemKey(
+    problemsOf(setupChecks({ platform, displayMode, cardReading, captureAllowed })),
+  );
+  const guided = useRef(new Set<string>());
+  const inGame = windowState?.found === true || isPlaying(detection);
+  useEffect(() => {
+    if (!problems || inGame || guided.current.has(problems)) return;
+    guided.current.add(problems);
+    invoke("open_setup_guide").catch(() => {});
+  }, [problems, inGame]);
   const trayText = statusLine(status);
   useEffect(() => {
     invoke("set_tray_status", { text: trayText }).catch(() => {});

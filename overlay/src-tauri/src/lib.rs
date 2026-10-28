@@ -16,6 +16,7 @@ pub mod ocr;
 mod read_cache;
 mod sanitize;
 pub mod settings;
+mod setup_window;
 mod tray;
 mod upload_queue;
 
@@ -586,6 +587,9 @@ pub fn run() {
             get_display_mode,
             game_window::get_game_window_state,
             tray::set_tray_status,
+            setup_window::open_setup_guide,
+            setup_window::close_setup_guide,
+            setup_window::open_language_settings,
             collector::get_collector_status,
             collector::set_collector_consent,
             collector::set_collector_paused,

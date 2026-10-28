@@ -1,9 +1,10 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
-  "description": "Capability for the overlay window",
+  "description": "Capability for the overlay and setup guide windows",
   "windows": [
-    "overlay"
+    "overlay",
+    "setup"
   ],
   "permissions": [
     "core:default",

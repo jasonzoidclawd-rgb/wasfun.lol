@@ -1,10 +1,11 @@
 //! The tray icon: the only visible part of the app besides the game overlay.
 //!
 //! The menu shows one status line (what the overlay is doing, or what blocks
-//! it) and has three actions: toggle the on-screen diagnostics, check for
-//! updates and exit, plus the switch for adding builds to the game's shop. On macOS it also opens the Screen Recording settings,
-//! because a missing grant hides the overlay along with its status. The frontend writes the status line; the icon tooltip
-//! repeats it.
+//! it) and has these actions: open the setup guide, toggle the on-screen
+//! diagnostics, check for updates and exit, plus the switch for adding builds
+//! to the game's shop. On macOS it also opens the Screen Recording settings,
+//! because a missing grant hides the overlay along with its status. The
+//! frontend writes the status line; the icon tooltip repeats it.
 
 use crate::settings::SettingsState;
 use tauri::menu::{CheckMenuItem, Menu, MenuItem, PredefinedMenuItem};
@@ -12,6 +13,7 @@ use tauri::tray::{TrayIcon, TrayIconBuilder};
 use tauri::{AppHandle, Emitter, Manager, Wry};
 
 pub const TRAY_STATUS: &str = "status";
+pub const TRAY_SETUP: &str = "setup";
 pub const TRAY_DIAGNOSTICS: &str = "diagnostics";
 pub const TRAY_ITEM_SETS: &str = "item-sets";
 pub const TRAY_CHECK_UPDATES: &str = "check-updates";
@@ -54,6 +56,7 @@ pub fn clip_status(text: &str) -> String {
 pub fn build(app: &AppHandle) -> tauri::Result<()> {
     let status = MenuItem::with_id(app, TRAY_STATUS, IDLE_STATUS, false, None::<&str>)?;
     let separator = PredefinedMenuItem::separator(app)?;
+    let setup = MenuItem::with_id(app, TRAY_SETUP, "Setup guide…", true, None::<&str>)?;
     let diagnostics = MenuItem::with_id(
         app,
         TRAY_DIAGNOSTICS,
@@ -79,7 +82,7 @@ pub fn build(app: &AppHandle) -> tauri::Result<()> {
     let quit = MenuItem::with_id(app, TRAY_QUIT, "Exit", true, None::<&str>)?;
     let menu = Menu::with_items(
         app,
-        &[&status, &separator, &diagnostics, &item_sets, &updates, &quit],
+        &[&status, &separator, &setup, &diagnostics, &item_sets, &updates, &quit],
     )?;
     #[cfg(target_os = "macos")]
     menu.insert(
@@ -90,7 +93,7 @@ pub fn build(app: &AppHandle) -> tauri::Result<()> {
             true,
             None::<&str>,
         )?,
-        2,
+        3,
     )?;
 
     let mut builder = TrayIconBuilder::with_id("wasfun")
@@ -113,6 +116,13 @@ fn tooltip(status: &str) -> String {
 
 fn handle_menu_event(app: &AppHandle, id: &str) {
     match id {
+        TRAY_SETUP => {
+            // Built off the event loop's thread, which the new window needs free.
+            let app = app.clone();
+            tauri::async_runtime::spawn(async move {
+                let _ = crate::setup_window::open(&app);
+            });
+        }
         TRAY_DIAGNOSTICS => {
             let _ = app.emit(TOGGLE_DIAGNOSTICS_EVENT, ());
         }
