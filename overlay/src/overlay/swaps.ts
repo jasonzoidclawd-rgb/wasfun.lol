@@ -50,12 +50,16 @@ export function freshSwap(badge: SlotBadge | undefined, now: number): { from: st
   return badge?.from && now - badge.at < SWAP_SHOWN_MS ? { from: badge.from } : null;
 }
 
-/** Follows the offer on screen slot by slot, so a reroll can be told from a new pick. */
+/**
+ * Follows the offer on screen slot by slot, so a reroll can be told from a new
+ * pick. `cardsAt` is when the cards last changed (the scan stamps it).
+ */
 export function useCardSwaps(
   cards: ReadonlyArray<{ regionIndex: number; augment: { slug: string } }>,
+  cardsAt: number,
 ): SlotBadges {
   const [slots, setSlots] = useState<SlotBadges>(NONE);
-  const next = trackSwaps(slots, cards, Date.now());
+  const next = trackSwaps(slots, cards, cardsAt);
   // Derived from the cards: settle it in this render, not in an effect after a frame of the old state.
   if (next !== slots) setSlots(next);
   return next;

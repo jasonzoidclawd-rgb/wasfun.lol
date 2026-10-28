@@ -14,6 +14,7 @@ import {
   withLiveAugments,
 } from "./engine";
 import {
+  useClock,
   useCommandOnce,
   useOverlayData,
   usePolledCommand,
@@ -131,7 +132,10 @@ export default function Overlay() {
     knownNames,
     captureFrames: showDiagnostics,
   });
-  const swaps = useCardSwaps(scan.cards);
+  const swaps = useCardSwaps(scan.cards, scan.cardsAt);
+  // A reroll is news for a few seconds; the clock only runs while one is on screen.
+  const swapped = [...swaps.values()].some((badge) => badge.from !== null);
+  const now = useClock(swapped);
   const pick = usePickNumber(
     mayhemLive ? championSlug : null,
     scan.pickOpen,
@@ -199,7 +203,6 @@ export default function Overlay() {
     fetched?.tiers
       ? tierLetter(fetched.tiers[slug])
       : cardTier(data?.tiers ?? null, championSlug, slug);
-  const now = Date.now();
 
   return (
     <div className="overlay-root">
