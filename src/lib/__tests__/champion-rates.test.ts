@@ -196,16 +196,28 @@ describe("computeChampionRates", () => {
     expect(same.names).toEqual(["Stats", "Estadísticas"]);
   });
 
-  test("gives each row the move of its win rate since the previous release, when measured", () => {
+  test("gives each row the move of its win rate and pick rate since the previous release, when measured", () => {
     const rates = computeChampionRates(feed, catalog, "garen", undefined, {
       since: "2026-10-15",
-      byAugmentId: { ARAM_TankEngine: -1.3, ARAM_Rare: 2.2, ARAM_NotInCatalog: 0.9 },
+      byAugmentId: {
+        ARAM_TankEngine: { wr: -1.3, pr: 0.25 },
+        ARAM_Deft: { wr: 0.2 },
+        ARAM_Rare: { wr: 2.2 },
+        ARAM_NotInCatalog: { wr: 0.9 },
+      },
     });
     expect(rates?.changeSince).toBe("2026-10-15");
     expect(rates?.augments["tank-engine"].wrChange).toBe(-1.3);
-    // No change recorded: the key is absent, not zero. A row under the games floor is not served at all.
-    expect(rates?.augments.deft).not.toHaveProperty("wrChange");
+    expect(rates?.augments["tank-engine"].prChange).toBe(0.25);
+    // A win-rate move alone: no pick-rate move is sent.
+    expect(rates?.augments.deft.wrChange).toBe(0.2);
+    expect(rates?.augments.deft).not.toHaveProperty("prChange");
+    // A row under the games floor is not served at all.
     expect(rates?.augments.rare).toBeUndefined();
+    // No change recorded for a row: the key is absent, not zero.
+    const none = computeChampionRates(feed, catalog, "garen", undefined, { since: "2026-10-15", byAugmentId: {} });
+    expect(none?.augments["tank-engine"]).not.toHaveProperty("wrChange");
+    expect(none?.augments["tank-engine"]).not.toHaveProperty("prChange");
   });
 
   test("gives the pick rate at a pick under the same games floor as its win rate", () => {
@@ -335,16 +347,17 @@ describe("handleChampionRates", () => {
     expect(body.pool).toEqual({ "tank-engine": 2, rare: 5 });
   });
 
-  test("sends the win-rate changes only while the file is for the feed being served", async () => {
+  test("sends the win-rate and pick-rate changes only while the file is for the feed being served", async () => {
     const file = {
       patch: "26.20",
       dataDate: "2026-10-17",
       since: "2026-10-15",
-      changes: { garen: { ARAM_TankEngine: -1.3 } },
+      changes: { garen: { ARAM_TankEngine: { wr: -1.3, pr: 0.25 } } },
     };
     const body = await handleChampionRates(get("?champion=garen"), deps({ changes: () => file })).json();
     expect(body.changeSince).toBe("2026-10-15");
     expect(body.augments["tank-engine"].wrChange).toBe(-1.3);
+    expect(body.augments["tank-engine"].prChange).toBe(0.25);
     expect(body.augments.deft).not.toHaveProperty("wrChange");
     // A file made from another release (the feed moved on since the build) says nothing.
     resetRateLimits();
@@ -354,6 +367,7 @@ describe("handleChampionRates", () => {
     ).json();
     expect(stale.changeSince).toBeNull();
     expect(stale.augments["tank-engine"]).not.toHaveProperty("wrChange");
+    expect(stale.augments["tank-engine"]).not.toHaveProperty("prChange");
     // No file at all (a dev checkout, a failed build step): the same answer as before.
     resetRateLimits();
     const none = await handleChampionRates(get("?champion=garen"), deps({ changes: () => null })).json();

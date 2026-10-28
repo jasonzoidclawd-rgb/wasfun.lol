@@ -38,10 +38,10 @@ import { checkRateLimit } from "./rate-limit";
  *
  * For the badge's pick-rate line each row also carries the pick rate at each
  * pick (`prPicks`, under the same games floor as `picks`), and, when the
- * champion's own win rate with the augment has moved by half a point or more
- * since the previous release of the same provider and patch, that move in
- * points (`wrChange`, overlay-changes.ts) with the release's date on
- * `changeSince`.
+ * champion's own win rate and pick rate with the augment can be compared with
+ * the previous release of the same provider and patch, how far each moved in
+ * points (`wrChange`, `prChange`, overlay-changes.ts, whatever the size) with
+ * the release's date on `changeSince`.
  */
 
 type Rarity = "silver" | "gold" | "prismatic";
@@ -95,8 +95,8 @@ export type Confidence = "solid" | "thin";
  * `picks`: win rate by pick number ("1" to "4"), only picks with enough games;
  * `prPicks`: the pick rate at each of those picks, under the same floor.
  * `conf` / `pickConf`: the confidence class of `wr` and of each `picks` entry.
- * `wrChange`: points the win rate moved since the previous release, when measured
- * and at least CHANGE_MIN_POINTS (overlay-changes.ts); absent otherwise.
+ * `wrChange`, `prChange`: points the win rate and the pick rate (all picks) moved
+ * since the previous release, when measured (overlay-changes.ts); absent otherwise.
  */
 export type AugmentRate = {
   wr: number;
@@ -108,6 +108,7 @@ export type AugmentRate = {
   conf: Confidence;
   pickConf: Record<string, Confidence>;
   wrChange?: number;
+  prChange?: number;
 };
 /** `newThisPatch`: among the release manifest's additions while the game is on that patch. */
 export type LiveAugment = { slug: string; rarity: Rarity; names: string[]; newThisPatch?: true };
@@ -179,7 +180,10 @@ export function computeChampionRates(
       conf: confidence(row.games),
     };
     const moved = row.augmentId ? changes?.byAugmentId[row.augmentId] : undefined;
-    if (num(moved)) augments[known.slug].wrChange = moved;
+    if (moved && num(moved.wr)) {
+      augments[known.slug].wrChange = moved.wr;
+      if (num(moved.pr)) augments[known.slug].prChange = moved.pr;
+    }
   }
   const provider = typeof feed.provenance?.provider === "string" ? feed.provenance.provider : null;
   return {
