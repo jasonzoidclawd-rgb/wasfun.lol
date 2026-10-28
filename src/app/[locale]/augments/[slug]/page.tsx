@@ -366,7 +366,7 @@ export default async function AugmentDetailPage({
               <h2 id="augment-effect" className="bc-h2">{t("detailEffect")}</h2>
               {wikiTranslation ? (
                 <>
-                  <p className="mt-4 max-w-[68ch] text-[17px] leading-[1.6] text-[#dcd8e4]">{wikiTranslation}</p>
+                  <p data-game-text className="mt-4 max-w-[68ch] text-[17px] leading-[1.6] text-[#dcd8e4]">{wikiTranslation}</p>
                   <p className="mt-2 text-[12.5px] font-medium text-[var(--color-text-muted)]">{t("detailWikiTranslated")}</p>
                 </>
               ) : description ? (
