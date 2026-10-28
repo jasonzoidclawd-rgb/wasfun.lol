@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef } from "react";
 import { invoke } from "@tauri-apps/api/core";
+import { allNames } from "../model/names";
 import { cardTier, tierLetter } from "../model/presentation";
 import { poolIsCurrent, rerollBeatsBest } from "../model/reroll";
 import { compareSwap } from "../model/swap";
@@ -110,11 +111,17 @@ export default function Overlay() {
     if (!engine) return null;
     return fetched ? withLiveAugments(engine.nameLookup, fetched.live) : engine.nameLookup;
   }, [engine, fetched]);
+  const gameLanguage = cardReading?.game_language ?? null;
   const knownNames = useMemo(() => {
     if (!data) return [];
-    const liveNames = (fetched?.live ?? []).flatMap((augment) => augment.names);
-    return [...new Set([...knownAugmentNames(data), ...liveNames])];
-  }, [data, fetched]);
+    // The site's names this build lacks (new augments, renames, languages the
+    // build was made without); the ones it has are already in the list.
+    const bundled = new Set(data.augments.flatMap(allNames));
+    const liveNames = (fetched?.live ?? [])
+      .flatMap((augment) => augment.names)
+      .filter((name) => !bundled.has(name));
+    return [...new Set([...knownAugmentNames(data, gameLanguage), ...liveNames])];
+  }, [data, fetched, gameLanguage]);
 
   const scanning =
     ocrChecked !== false && captureAllowed !== false && mayhemLive && inFront && engine !== null;

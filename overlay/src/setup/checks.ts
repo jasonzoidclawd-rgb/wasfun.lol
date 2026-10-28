@@ -1,7 +1,7 @@
 // What stops the overlay from working on this PC, from the facts the app
 // already reads. Pure, so the setup guide and the overlay agree on it.
 
-import type { Platform } from "../overlay/status";
+import { ocrPackLanguage, type Platform } from "../overlay/status";
 import type { CardReading, DisplayMode } from "../overlay/types";
 
 export type CheckId = "window-mode" | "client-language" | "ocr-language" | "screen-recording";
@@ -28,7 +28,7 @@ export interface SetupCheck {
 /** The checks that apply on this platform, in the order to fix them. */
 export function setupChecks(facts: SetupFacts): SetupCheck[] {
   const { platform, displayMode, cardReading, captureAllowed } = facts;
-  // League shows the cards in its own language; the overlay knows the names in five.
+  // League shows the cards in its own language; the overlay knows the names in 13.
   const clientLanguage: SetupCheck = {
     id: "client-language",
     ok: cardReading === null ? null : !(cardReading.client_locale && !cardReading.game_language),
@@ -37,7 +37,7 @@ export function setupChecks(facts: SetupFacts): SetupCheck[] {
   const ocr: SetupCheck = {
     id: "ocr-language",
     ok: cardReading === null ? null : cardReading.state === "ready",
-    language: cardReading?.game_language ?? null,
+    language: ocrPackLanguage(cardReading?.game_language ?? null),
   };
   switch (platform) {
     case "windows":

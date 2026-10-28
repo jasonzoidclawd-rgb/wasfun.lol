@@ -23,6 +23,32 @@ const validAugmentSetLabels = new Set([
   "Wee Woo Wee Woo",
 ]);
 
+// One name per language the site covers (`name` is English), so the overlay
+// reads the cards League shows in any of them.
+const LOCALIZED_NAME_FIELDS = [
+  "name_zh_TW",
+  "name_zh_CN",
+  "name_ja",
+  "name_ko",
+  "name_es",
+  "name_pt_BR",
+  "name_de",
+  "name_fr",
+  "name_ru",
+  "name_vi",
+  "name_tr",
+  "name_pl",
+];
+
+function localizedNames(row) {
+  return Object.fromEntries(
+    LOCALIZED_NAME_FIELDS.filter((field) => typeof row[field] === "string" && row[field]).map((field) => [
+      field,
+      row[field],
+    ]),
+  );
+}
+
 function readJson(filename) {
   return JSON.parse(readFileSync(path.join(sourceRoot, filename), "utf-8"));
 }
@@ -66,10 +92,7 @@ function compactChampion(champion) {
     slug: champion.slug,
     id: champion.id,
     name: champion.name,
-    name_zh_TW: champion.name_zh_TW,
-    name_zh_CN: champion.name_zh_CN,
-    name_ja: champion.name_ja,
-    name_ko: champion.name_ko,
+    ...localizedNames(champion),
     win_rate: champion.win_rate,
     tags: champion.tags,
     kit_tags: champion.kit_tags,
@@ -82,10 +105,7 @@ function compactAugment(augment) {
     slug: augment.slug,
     name: augment.name,
     icon: augment.icon,
-    name_zh_CN: augment.name_zh_CN,
-    name_zh_TW: augment.name_zh_TW,
-    name_ja: augment.name_ja,
-    name_ko: augment.name_ko,
+    ...localizedNames(augment),
     rarity: augment.rarity,
     win_rate: augment.win_rate,
     type: augment.type,

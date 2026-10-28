@@ -4,10 +4,16 @@ import { usePolledCommand } from "../overlay/hooks";
 import { platformOf } from "../overlay/status";
 import type { CardReading, DisplayMode } from "../overlay/types";
 import { problemsOf, setupChecks, type SetupCheck } from "./checks";
-import { pickLanguage, STRINGS, withLanguage, type CardLanguage, type GuideStrings } from "./strings";
+import {
+  languageLabel,
+  pickLanguage,
+  STRINGS,
+  withLanguage,
+  withLanguages,
+  type GuideLanguage,
+  type GuideStrings,
+} from "./strings";
 import "./setup.css";
-
-const CARD_LANGUAGES: readonly string[] = ["zh-TW", "zh-CN", "ja", "ko", "en"];
 
 /** The window that lists what stops the overlay and how to fix it; it re-checks every few seconds. */
 export default function SetupGuide() {
@@ -16,7 +22,8 @@ export default function SetupGuide() {
   const cardReading = usePolledCommand<CardReading>("get_card_reading", 3000);
   const captureAllowed = usePolledCommand<boolean>("get_capture_access", 2000, platform === "macos");
 
-  const strings = STRINGS[pickLanguage(cardReading?.game_language ?? null, navigator.language)];
+  const guideLanguage = pickLanguage(cardReading?.game_language ?? null, navigator.language);
+  const strings = STRINGS[guideLanguage];
   const checks = setupChecks({ platform, displayMode, cardReading, captureAllowed });
   const problems = problemsOf(checks);
   const answered = checks.length > 0 && checks.every((check) => check.ok !== null);
@@ -29,7 +36,7 @@ export default function SetupGuide() {
       </p>
       <ul className="checks">
         {checks.map((check) => (
-          <CheckCard key={check.id} check={check} strings={strings} />
+          <CheckCard key={check.id} check={check} strings={strings} guideLanguage={guideLanguage} />
         ))}
       </ul>
       <footer>
@@ -41,7 +48,15 @@ export default function SetupGuide() {
   );
 }
 
-function CheckCard({ check, strings }: { check: SetupCheck; strings: GuideStrings }) {
+function CheckCard({
+  check,
+  strings,
+  guideLanguage,
+}: {
+  check: SetupCheck;
+  strings: GuideStrings;
+  guideLanguage: GuideLanguage;
+}) {
   const block =
     check.id === "window-mode"
       ? strings.windowMode
@@ -50,10 +65,8 @@ function CheckCard({ check, strings }: { check: SetupCheck; strings: GuideString
         : check.id === "client-language"
           ? strings.clientLanguage
           : strings.ocr;
-  const language =
-    check.language && CARD_LANGUAGES.includes(check.language)
-      ? strings.languages[check.language as CardLanguage]
-      : null;
+  // client-language carries the client's own tag, which has no name; ocr-language a card language.
+  const language = check.id === "ocr-language" ? languageLabel(guideLanguage, check.language) : null;
   const state = check.ok === false ? "bad" : check.ok === true ? "good" : "unknown";
   const failing =
     check.id === "ocr-language"
@@ -79,7 +92,7 @@ function CheckCard({ check, strings }: { check: SetupCheck; strings: GuideString
       </div>
       {state === "bad" && (
         <>
-          <p className="why">{block.why}</p>
+          <p className="why">{withLanguages(block.why)}</p>
           <ol>
             {steps.map((step) => (
               <li key={step}>{step}</li>

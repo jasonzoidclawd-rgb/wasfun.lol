@@ -10,7 +10,7 @@ const reading = (state: CardReading["state"], language: string | null = "zh-TW")
 });
 
 /** A client whose language the overlay has no card names for. */
-const german: CardReading = { state: "ready", game_language: null, client_locale: "de_DE", installed: ["de-DE"] };
+const italian: CardReading = { state: "ready", game_language: null, client_locale: "it_IT", installed: ["it-IT"] };
 
 const facts = (overrides: Partial<SetupFacts> = {}): SetupFacts => ({
   platform: "windows",
@@ -18,6 +18,25 @@ const facts = (overrides: Partial<SetupFacts> = {}): SetupFacts => ({
   cardReading: reading("ready"),
   captureAllowed: null,
   ...overrides,
+});
+
+describe("setupChecks for the other languages", () => {
+  it("passes a client in one of the 13 languages", () => {
+    for (const language of ["de", "pt-BR", "ru", "vi", "pl"]) {
+      const checks = setupChecks(facts({ cardReading: reading("ready", language) }));
+      expect(checks.every((check) => check.ok === true), language).toBe(true);
+    }
+  });
+
+  it("names the pack to install for a language Windows has one for, and English for Vietnamese", () => {
+    const ocr = (language: string) =>
+      setupChecks(facts({ cardReading: reading("missing-language", language) })).find(
+        (check) => check.id === "ocr-language",
+      );
+    expect(ocr("ru")).toEqual({ id: "ocr-language", ok: false, language: "ru" });
+    expect(ocr("de")).toEqual({ id: "ocr-language", ok: false, language: "de" });
+    expect(ocr("vi")).toEqual({ id: "ocr-language", ok: false, language: "en" });
+  });
 });
 
 describe("setupChecks", () => {
@@ -50,10 +69,10 @@ describe("setupChecks", () => {
   });
 
   it("flags a League language the overlay cannot match, and names it", () => {
-    const problems = problemsOf(setupChecks(facts({ cardReading: german })));
-    expect(problems).toEqual([{ id: "client-language", ok: false, language: "de_DE" }]);
+    const problems = problemsOf(setupChecks(facts({ cardReading: italian })));
+    expect(problems).toEqual([{ id: "client-language", ok: false, language: "it_IT" }]);
     // A client language that cannot be read is not a fault.
-    const unread = setupChecks(facts({ cardReading: { ...german, client_locale: null } }));
+    const unread = setupChecks(facts({ cardReading: { ...italian, client_locale: null } }));
     expect(problemsOf(unread)).toEqual([]);
   });
 
@@ -84,7 +103,7 @@ describe("problemKey", () => {
       setupChecks(facts({ displayMode: "fullscreen", cardReading: reading("missing-language") })),
     );
     expect(problemKey(fullscreen)).toBe("window-mode");
-    expect(problemKey(problemsOf(setupChecks(facts({ cardReading: german }))))).toBe("client-language:de_DE");
+    expect(problemKey(problemsOf(setupChecks(facts({ cardReading: italian }))))).toBe("client-language:it_IT");
     expect(problemKey(both)).toBe("window-mode|ocr-language:zh-TW");
     expect(problemKey(problemsOf(setupChecks(facts({ cardReading: reading("missing-language", "ja") }))))).toBe(
       "ocr-language:ja",

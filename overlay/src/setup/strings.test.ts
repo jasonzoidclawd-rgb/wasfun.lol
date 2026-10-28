@@ -1,5 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { GUIDE_LANGUAGES, pickLanguage, STRINGS, withLanguage, type GuideStrings } from "./strings";
+import {
+  GUIDE_LANGUAGES,
+  languageLabel,
+  NATIVE_LANGUAGE_NAMES,
+  pickLanguage,
+  STRINGS,
+  withLanguage,
+  withLanguages,
+  type GuideStrings,
+} from "./strings";
 
 const leaves = (strings: GuideStrings): string[] => {
   const out: string[] = [];
@@ -8,7 +17,8 @@ const leaves = (strings: GuideStrings): string[] => {
     else if (Array.isArray(value)) value.forEach(walk);
     else if (value && typeof value === "object") Object.values(value).forEach(walk);
   };
-  walk(strings);
+  // The language names are listed where a block spells them out; the rest come from the browser.
+  walk({ ...strings, languages: undefined });
   return out;
 };
 
@@ -36,11 +46,33 @@ describe("guide strings", () => {
     }
   });
 
-  it("names every card language, with no one the same as another", () => {
-    for (const language of GUIDE_LANGUAGES) {
-      const names = Object.values(STRINGS[language].languages);
-      expect(new Set(names).size, language).toBe(names.length);
+  it("names every card language in every guide language, with no one the same as another", () => {
+    for (const guide of GUIDE_LANGUAGES) {
+      const names = GUIDE_LANGUAGES.map((code) => languageLabel(guide, code));
+      expect(names.every((name) => name && name.trim().length > 0), guide).toBe(true);
+      expect(new Set(names).size, guide).toBe(names.length);
     }
+  });
+
+  it("spells out the language names it has in its own words", () => {
+    expect(languageLabel("zh-TW", "ja")).toBe("日文");
+    expect(languageLabel("en", "ko")).toBe("Korean");
+    expect(languageLabel("de", "ru")).toBe("Russisch");
+    expect(languageLabel("de", "pt-BR")).toBe("Portugiesisch (Brasilien)");
+    expect(languageLabel("tr", "vi")).toBe("Vietnamca");
+    expect(languageLabel("en", "it")).toBeNull();
+    expect(languageLabel("en", null)).toBeNull();
+  });
+
+  it("lists the languages the card names are read in", () => {
+    for (const language of GUIDE_LANGUAGES) {
+      expect(STRINGS[language].clientLanguage.why, language).toContain("{languages}");
+      expect(STRINGS[language].clientLanguage.why, language).toContain("13");
+    }
+    expect(NATIVE_LANGUAGE_NAMES.split(", ")).toHaveLength(13);
+    expect(withLanguages(STRINGS.de.clientLanguage.why)).toBe(
+      `Augment-Namen werden in 13 Sprachen erkannt: ${NATIVE_LANGUAGE_NAMES}.`,
+    );
   });
 });
 
@@ -60,9 +92,19 @@ describe("pickLanguage", () => {
     expect(pickLanguage(null, "ko-KR")).toBe("ko");
   });
 
+  it("speaks the other languages the client or the PC is set to", () => {
+    expect(pickLanguage("de", "en-US")).toBe("de");
+    expect(pickLanguage("pt-BR", "")).toBe("pt-BR");
+    expect(pickLanguage(null, "de-DE")).toBe("de");
+    expect(pickLanguage(null, "pt-PT")).toBe("pt-BR");
+    expect(pickLanguage(null, "vi-VN")).toBe("vi");
+    expect(pickLanguage(null, "pl")).toBe("pl");
+  });
+
   it("falls back to English for anything else", () => {
-    expect(pickLanguage(null, "de-DE")).toBe("en");
-    expect(pickLanguage("de", "")).toBe("en");
+    expect(pickLanguage(null, "it-IT")).toBe("en");
+    expect(pickLanguage(null, "")).toBe("en");
+    expect(pickLanguage("it", "")).toBe("en");
   });
 });
 

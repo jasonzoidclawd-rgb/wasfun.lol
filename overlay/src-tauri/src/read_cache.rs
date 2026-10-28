@@ -127,6 +127,7 @@ pub enum Script {
     Japanese,
     Hangul,
     Latin,
+    Cyrillic,
 }
 
 fn is_han(c: char) -> bool {
@@ -141,6 +142,16 @@ fn is_hangul(c: char) -> bool {
     matches!(c, '\u{AC00}'..='\u{D7AF}' | '\u{1100}'..='\u{11FF}' | '\u{3130}'..='\u{318F}')
 }
 
+fn is_cyrillic(c: char) -> bool {
+    matches!(c, '\u{0400}'..='\u{052F}')
+}
+
+/// Latin letters with their accents: Latin-1, Latin Extended-A and -B, and the
+/// Extended Additional block Vietnamese stacks its tone marks in.
+fn is_latin_text(c: char) -> bool {
+    c < '\u{0250}' || matches!(c, '\u{1E00}'..='\u{1EFF}') || c.is_whitespace()
+}
+
 /// The names written in `script`; every name when the script is not known.
 pub fn names_in_script(names: &[String], script: Option<Script>) -> Vec<String> {
     let keep = |name: &str| match script {
@@ -148,7 +159,8 @@ pub fn names_in_script(names: &[String], script: Option<Script>) -> Vec<String> 
         Some(Script::Han) => name.chars().any(is_han),
         Some(Script::Japanese) => name.chars().any(|c| is_han(c) || is_kana(c)),
         Some(Script::Hangul) => name.chars().any(is_hangul),
-        Some(Script::Latin) => name.chars().all(|c| c < '\u{0250}' || c.is_whitespace()),
+        Some(Script::Latin) => name.chars().all(is_latin_text),
+        Some(Script::Cyrillic) => name.chars().any(is_cyrillic),
     };
     names.iter().filter(|name| keep(name)).cloned().collect()
 }
@@ -271,5 +283,32 @@ mod tests {
         assert_eq!(names_in_script(&names, Some(Script::Japanese)), ["沉重王冠", "重い王冠"]);
         assert_eq!(names_in_script(&names, Some(Script::Hangul)), ["무거운 왕관"]);
         assert_eq!(names_in_script(&names, None).len(), 5);
+    }
+
+    #[test]
+    fn accented_and_cyrillic_names_are_kept_for_their_own_scripts() {
+        let names: Vec<String> = [
+            "Überheilung",
+            "Brylantowa Rękawica",
+            "Mücevherli Eldiven",
+            "Găng Bảo Thạch",
+            "Hồi Máu Thừa",
+            "Драгоценная перчатка",
+            "沉重王冠",
+        ]
+        .iter()
+        .map(|name| name.to_string())
+        .collect();
+        assert_eq!(
+            names_in_script(&names, Some(Script::Latin)),
+            [
+                "Überheilung",
+                "Brylantowa Rękawica",
+                "Mücevherli Eldiven",
+                "Găng Bảo Thạch",
+                "Hồi Máu Thừa"
+            ]
+        );
+        assert_eq!(names_in_script(&names, Some(Script::Cyrillic)), ["Драгоценная перчатка"]);
     }
 }

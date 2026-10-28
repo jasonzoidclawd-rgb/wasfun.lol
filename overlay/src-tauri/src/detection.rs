@@ -22,8 +22,8 @@ pub const ARAM_MAYHEM_QUEUE_IDS: [i64; 2] = [2400, 3270];
 /// listed yet is still recognised: `queue.type` in the gameflow session, and
 /// the `KIWI` game mode the match history and Live Client API use. (`ARAM`
 /// alone is no signal: plain ARAM has it too.)
-const MAYHEM_QUEUE_TYPE: &str = "ARAM_MAYHEM";
-const MAYHEM_GAME_MODE: &str = "KIWI";
+const ARAM_MAYHEM_QUEUE_TYPE: &str = "ARAM_MAYHEM";
+const ARAM_MAYHEM_GAME_MODE: &str = "KIWI";
 pub const POLL_INTERVAL: Duration = Duration::from_secs(2);
 pub const GAME_DETECTION_EVENT: &str = "game-detection";
 pub const DETECTED_MAYHEM_GAME_EVENT: &str = "mayhem-game-detected";
@@ -100,8 +100,8 @@ pub fn detection_from_session(session: &serde_json::Value) -> GameDetection {
         client_found: true,
         phase,
         is_mayhem: queue_id.is_some_and(is_mayhem_queue)
-            || queue_type.as_deref() == Some(MAYHEM_QUEUE_TYPE)
-            || queue_mode.as_deref() == Some(MAYHEM_GAME_MODE),
+            || queue_type.as_deref() == Some(ARAM_MAYHEM_QUEUE_TYPE)
+            || queue_mode.as_deref() == Some(ARAM_MAYHEM_GAME_MODE),
         queue_id,
         queue_type,
         queue_mode,

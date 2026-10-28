@@ -14,6 +14,14 @@ pub enum GameLocale {
     Ja,
     Ko,
     En,
+    Es,
+    PtBr,
+    De,
+    Fr,
+    Ru,
+    Vi,
+    Tr,
+    Pl,
 }
 
 impl GameLocale {
@@ -25,6 +33,32 @@ impl GameLocale {
             GameLocale::Ja => "ja",
             GameLocale::Ko => "ko",
             GameLocale::En => "en",
+            GameLocale::Es => "es",
+            GameLocale::PtBr => "pt-BR",
+            GameLocale::De => "de",
+            GameLocale::Fr => "fr",
+            GameLocale::Ru => "ru",
+            GameLocale::Vi => "vi",
+            GameLocale::Tr => "tr",
+            GameLocale::Pl => "pl",
+        }
+    }
+
+    /// The letters the language's augment names are written in.
+    fn script(self) -> Script {
+        match self {
+            GameLocale::ZhTw | GameLocale::ZhCn => Script::Han,
+            GameLocale::Ja => Script::Japanese,
+            GameLocale::Ko => Script::Hangul,
+            GameLocale::Ru => Script::Cyrillic,
+            GameLocale::En
+            | GameLocale::Es
+            | GameLocale::PtBr
+            | GameLocale::De
+            | GameLocale::Fr
+            | GameLocale::Vi
+            | GameLocale::Tr
+            | GameLocale::Pl => Script::Latin,
         }
     }
 }
@@ -56,12 +90,7 @@ pub fn detect_game_locale() -> Option<GameLocale> {
 }
 
 fn script_of(locale: Option<GameLocale>) -> Option<Script> {
-    match locale? {
-        GameLocale::ZhTw | GameLocale::ZhCn => Some(Script::Han),
-        GameLocale::Ja => Some(Script::Japanese),
-        GameLocale::Ko => Some(Script::Hangul),
-        GameLocale::En => Some(Script::Latin),
-    }
+    locale.map(GameLocale::script)
 }
 
 /// The augment names the recognizer is told to expect, all languages, and the
@@ -140,6 +169,15 @@ fn game_locale_from_tag(locale: &str) -> Option<GameLocale> {
         locale if locale.starts_with("ja_") => Some(GameLocale::Ja),
         locale if locale.starts_with("ko_") => Some(GameLocale::Ko),
         locale if locale.starts_with("en_") => Some(GameLocale::En),
+        // Spain, Mexico and Latin America share one set of names here.
+        locale if locale.starts_with("es_") => Some(GameLocale::Es),
+        locale if locale.starts_with("pt_") => Some(GameLocale::PtBr),
+        locale if locale.starts_with("de_") => Some(GameLocale::De),
+        locale if locale.starts_with("fr_") => Some(GameLocale::Fr),
+        locale if locale.starts_with("ru_") => Some(GameLocale::Ru),
+        locale if locale.starts_with("vi_") => Some(GameLocale::Vi),
+        locale if locale.starts_with("tr_") => Some(GameLocale::Tr),
+        locale if locale.starts_with("pl_") => Some(GameLocale::Pl),
         _ => None,
     }
 }
@@ -150,17 +188,75 @@ pub fn is_available() -> bool {
     backend::is_available()
 }
 
+/// The language part of a BCP-47 tag, lowercased: `zh-Hant-TW` is `zh`.
+fn primary_subtag(tag: &str) -> String {
+    tag.split(['-', '_']).next().unwrap_or("").to_lowercase()
+}
+
 /// Whether an installed OCR language `tag` (a BCP-47 tag as Windows lists it,
-/// such as `zh-Hant-TW`) reads the game's language.
+/// such as `zh-Hant-TW`) is the game's own language.
 fn locale_tag_matches(locale: GameLocale, tag: &str) -> bool {
     let tag = tag.to_lowercase();
+    let language = primary_subtag(&tag);
     match locale {
         GameLocale::ZhTw => tag.contains("hant") || tag.starts_with("zh-tw"),
         GameLocale::ZhCn => tag.contains("hans") || tag.starts_with("zh-cn"),
-        GameLocale::Ja => tag.starts_with("ja"),
-        GameLocale::Ko => tag.starts_with("ko"),
-        GameLocale::En => tag.starts_with("en"),
+        GameLocale::Ja => language == "ja",
+        GameLocale::Ko => language == "ko",
+        GameLocale::En => language == "en",
+        GameLocale::Es => language == "es",
+        GameLocale::PtBr => language == "pt",
+        GameLocale::De => language == "de",
+        GameLocale::Fr => language == "fr",
+        GameLocale::Ru => language == "ru",
+        GameLocale::Vi => language == "vi",
+        GameLocale::Tr => language == "tr",
+        GameLocale::Pl => language == "pl",
     }
+}
+
+/// Whether an installed OCR language `tag` is written in Latin letters. Windows
+/// offers text recognition for these languages; none for Vietnamese, which an
+/// engine for another Latin-script language reads.
+fn latin_pack(tag: &str) -> bool {
+    const LATIN: &[&str] = &[
+        "en", "de", "fr", "es", "pt", "pl", "tr", "vi", "it", "nl", "sv", "da", "nb", "nn", "no", "fi", "cs", "sk",
+        "sl", "hr", "hu", "ro", "bs",
+    ];
+    let lower = tag.to_lowercase();
+    LATIN.contains(&primary_subtag(&lower).as_str()) || lower.contains("latn")
+}
+
+/// Whether the installed OCR language `tag` can read the game's cards. Its own
+/// pack can. So can a pack for another language in Latin letters when the
+/// cards are in Latin letters: the recognizer drops or adds an accent now and
+/// then, which the card lookup forgives. English cards need no particular pack.
+fn pack_reads(locale: GameLocale, tag: &str) -> bool {
+    locale == GameLocale::En
+        || locale_tag_matches(locale, tag)
+        || (locale.script() == Script::Latin && latin_pack(tag))
+}
+
+/// The installed OCR languages (by index into `tags`) in the order to try them
+/// on the game's cards: the game's own language first; for cards in Latin
+/// letters then English, then any other Latin-script pack. Packs that cannot
+/// read the cards are left out, so the caller can fall back to the PC's own.
+#[cfg_attr(not(target_os = "windows"), allow(dead_code))]
+fn pack_order(locale: GameLocale, tags: &[String]) -> Vec<usize> {
+    let mut order: Vec<usize> = Vec::new();
+    let mut take = |keep: &dyn Fn(&str) -> bool| {
+        for (index, tag) in tags.iter().enumerate() {
+            if keep(tag) && !order.contains(&index) {
+                order.push(index);
+            }
+        }
+    };
+    take(&|tag| locale_tag_matches(locale, tag));
+    if locale.script() == Script::Latin {
+        take(&|tag| primary_subtag(tag) == "en");
+        take(&|tag| latin_pack(tag));
+    }
+    order
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
@@ -189,9 +285,10 @@ pub struct CardReading {
 }
 
 /// Judges the installed OCR languages against the client's language. An
-/// unknown client language cannot be judged, so any engine passes. English
-/// cards are Latin text, which an engine for another language can still read,
-/// so only the other languages need their own pack.
+/// unknown client language cannot be judged, so any engine passes. Cards in
+/// Latin letters can be read by an engine for another language in Latin
+/// letters, so only the others (Chinese, Japanese, Korean, Russian) need
+/// their own pack.
 fn assess_card_reading(
     game: Option<GameLocale>,
     client_locale: Option<String>,
@@ -201,10 +298,7 @@ fn assess_card_reading(
         CardReadingState::Unavailable
     } else {
         match game {
-            Some(locale)
-                if locale != GameLocale::En
-                    && !installed.iter().any(|tag| locale_tag_matches(locale, tag)) =>
-            {
+            Some(locale) if !installed.iter().any(|tag| pack_reads(locale, tag)) => {
                 CardReadingState::MissingLanguage
             }
             _ => CardReadingState::Ready,
@@ -263,7 +357,7 @@ pub fn read_card_text(
 
 #[cfg(target_os = "macos")]
 mod backend {
-    use super::GameLocale;
+    use super::{GameLocale, Script};
     use image::codecs::png::{CompressionType, FilterType as PngFilter, PngEncoder};
     use image::ImageEncoder;
     use objc2::rc::autoreleasepool;
@@ -290,6 +384,14 @@ mod backend {
             Some(GameLocale::Ja) => vec!["ja-JP", "en-US"],
             Some(GameLocale::Ko) => vec!["ko-KR", "en-US"],
             Some(GameLocale::En) => vec!["en-US"],
+            Some(GameLocale::Es) => vec!["es-ES", "en-US"],
+            Some(GameLocale::PtBr) => vec!["pt-BR", "en-US"],
+            Some(GameLocale::De) => vec!["de-DE", "en-US"],
+            Some(GameLocale::Fr) => vec!["fr-FR", "en-US"],
+            Some(GameLocale::Ru) => vec!["ru-RU", "en-US"],
+            Some(GameLocale::Vi) => vec!["vi-VT", "en-US"],
+            // Vision has no model of its own for these; the Latin letters read as English.
+            Some(GameLocale::Tr | GameLocale::Pl) => vec!["en-US"],
             None => vec!["en-US", "zh-Hant", "zh-Hans", "ja-JP", "ko-KR"],
         }
     }
@@ -321,17 +423,28 @@ mod backend {
             return Err("OCR unavailable: Vision text recognition requires macOS 10.15+".to_string());
         }
 
+        // A language the macOS version lacks makes the whole request fail. For
+        // cards in Latin letters English still reads them, so try it before giving up.
+        let languages = recognition_languages(locale);
+        let latin = locale.is_some_and(|locale| locale.script() == Script::Latin);
+        match perform(&png, &languages, known_names) {
+            Err(_) if latin && languages != ["en-US"] => perform(&png, &["en-US"], known_names),
+            result => result,
+        }
+    }
+
+    fn perform(png: &[u8], languages: &[&str], known_names: &[String]) -> Result<String, String> {
         autoreleasepool(|_| {
             let request = VNRecognizeTextRequest::new();
             request.setRecognitionLevel(VNRequestTextRecognitionLevel::Accurate);
             request.setUsesLanguageCorrection(true);
-            request.setRecognitionLanguages(&string_array(&recognition_languages(locale)));
+            request.setRecognitionLanguages(&string_array(languages));
             if !known_names.is_empty() {
                 let words: Vec<&str> = known_names.iter().map(String::as_str).collect();
                 request.setCustomWords(&string_array(&words));
             }
 
-            let data = NSData::with_bytes(&png);
+            let data = NSData::with_bytes(png);
             let options = NSDictionary::new();
             let handler =
                 VNImageRequestHandler::initWithData_options(VNImageRequestHandler::alloc(), &data, &options);
@@ -355,7 +468,7 @@ mod backend {
 
 #[cfg(target_os = "windows")]
 mod backend {
-    use super::{locale_tag_matches, GameLocale};
+    use super::{pack_order, GameLocale};
     use windows::Graphics::Imaging::{BitmapPixelFormat, SoftwareBitmap};
     use windows::Media::Ocr::OcrEngine;
     use windows::Storage::Streams::DataWriter;
@@ -379,20 +492,24 @@ mod backend {
         )
     }
 
-    /// Prefer an installed OCR language matching the game locale; otherwise
-    /// fall back to the user's profile languages.
+    /// Prefer an installed OCR language that reads the game locale (see
+    /// `pack_order`); otherwise fall back to the user's profile languages.
     fn create_engine(locale: Option<GameLocale>) -> Result<OcrEngine, String> {
         if let Some(locale) = locale {
             if let Ok(languages) = OcrEngine::AvailableRecognizerLanguages() {
-                for language in languages {
-                    let tag = language
-                        .LanguageTag()
-                        .map(|tag| tag.to_string())
-                        .unwrap_or_default();
-                    if locale_tag_matches(locale, &tag) {
-                        if let Ok(engine) = OcrEngine::TryCreateFromLanguage(&language) {
-                            return Ok(engine);
-                        }
+                let languages: Vec<_> = languages.into_iter().collect();
+                let tags: Vec<String> = languages
+                    .iter()
+                    .map(|language| {
+                        language
+                            .LanguageTag()
+                            .map(|tag| tag.to_string())
+                            .unwrap_or_default()
+                    })
+                    .collect();
+                for index in pack_order(locale, &tags) {
+                    if let Ok(engine) = OcrEngine::TryCreateFromLanguage(&languages[index]) {
+                        return Ok(engine);
                     }
                 }
             }
@@ -479,7 +596,7 @@ mod tests {
         assert_eq!(game_locale_from_tag("ja_JP"), Some(GameLocale::Ja));
         assert_eq!(game_locale_from_tag("ko_KR"), Some(GameLocale::Ko));
         assert_eq!(game_locale_from_tag("en_US"), Some(GameLocale::En));
-        assert_eq!(game_locale_from_tag("de_DE"), None);
+        assert_eq!(game_locale_from_tag("it_IT"), None);
     }
 
     fn installed(tags: &[&str]) -> Vec<String> {
@@ -520,10 +637,76 @@ mod tests {
         assert_eq!(unknown.game_language, None);
 
         // A client language with no card names keeps its tag, so it can be named.
-        let german = assess_card_reading(None, Some("de_DE".to_string()), installed(&["de-DE"]));
+        let italian = assess_card_reading(None, Some("it_IT".to_string()), installed(&["it-IT"]));
+        assert_eq!(italian.state, CardReadingState::Ready);
+        assert_eq!(italian.game_language, None);
+        assert_eq!(italian.client_locale.as_deref(), Some("it_IT"));
+    }
+
+    #[test]
+    fn maps_the_other_client_languages() {
+        assert_eq!(game_locale_from_tag("es_ES"), Some(GameLocale::Es));
+        assert_eq!(game_locale_from_tag("es_MX"), Some(GameLocale::Es));
+        assert_eq!(game_locale_from_tag("pt_BR"), Some(GameLocale::PtBr));
+        assert_eq!(game_locale_from_tag("de_DE"), Some(GameLocale::De));
+        assert_eq!(game_locale_from_tag("fr_FR"), Some(GameLocale::Fr));
+        assert_eq!(game_locale_from_tag("ru_RU"), Some(GameLocale::Ru));
+        assert_eq!(game_locale_from_tag("vi_VN"), Some(GameLocale::Vi));
+        assert_eq!(game_locale_from_tag("tr_TR"), Some(GameLocale::Tr));
+        assert_eq!(game_locale_from_tag("pl_PL"), Some(GameLocale::Pl));
+        // No names for these yet.
+        assert_eq!(game_locale_from_tag("it_IT"), None);
+        assert_eq!(game_locale_from_tag("cs_CZ"), None);
+        assert_eq!(game_locale_from_tag("th_TH"), None);
+        assert_eq!(GameLocale::PtBr.code(), "pt-BR");
+    }
+
+    #[test]
+    fn a_latin_script_language_is_read_by_any_latin_pack() {
+        // German cards on a PC with only the English pack: readable, accents are forgiven later.
+        let german = assess_card_reading(Some(GameLocale::De), Some("de_DE".to_string()), installed(&["en-US"]));
         assert_eq!(german.state, CardReadingState::Ready);
-        assert_eq!(german.game_language, None);
-        assert_eq!(german.client_locale.as_deref(), Some("de_DE"));
+        assert_eq!(german.game_language, Some("de"));
+        // Vietnamese has no pack of its own on Windows.
+        let vietnamese = assess_card_reading(Some(GameLocale::Vi), None, installed(&["en-US"]));
+        assert_eq!(vietnamese.state, CardReadingState::Ready);
+        let polish = assess_card_reading(Some(GameLocale::Pl), None, installed(&["fr-FR"]));
+        assert_eq!(polish.state, CardReadingState::Ready);
+        // A pack for Chinese, Japanese or Korean does not read these accents.
+        let cjk_only = assess_card_reading(Some(GameLocale::De), None, installed(&["zh-Hant-TW", "ja-JP"]));
+        assert_eq!(cjk_only.state, CardReadingState::MissingLanguage);
+    }
+
+    #[test]
+    fn russian_cards_need_a_russian_pack() {
+        let english = assess_card_reading(Some(GameLocale::Ru), None, installed(&["en-US", "de-DE"]));
+        assert_eq!(english.state, CardReadingState::MissingLanguage);
+        let russian = assess_card_reading(Some(GameLocale::Ru), None, installed(&["en-US", "ru-RU"]));
+        assert_eq!(russian.state, CardReadingState::Ready);
+    }
+
+    #[test]
+    fn packs_are_tried_own_language_first_then_english_then_any_latin() {
+        let tags = installed(&["fr-FR", "en-US", "ja-JP", "de-DE"]);
+        assert_eq!(pack_order(GameLocale::De, &tags), vec![3, 1, 0]);
+        // Vietnamese: no pack of its own, so English first.
+        assert_eq!(pack_order(GameLocale::Vi, &tags), vec![1, 0, 3]);
+        // Japanese cards: only the Japanese pack.
+        assert_eq!(pack_order(GameLocale::Ja, &tags), vec![2]);
+        // Russian: none installed, so the caller falls back to the PC's own languages.
+        assert!(pack_order(GameLocale::Ru, &tags).is_empty());
+        // Traditional Chinese is told apart from Simplified.
+        let chinese = installed(&["zh-Hans-CN", "zh-Hant-TW"]);
+        assert_eq!(pack_order(GameLocale::ZhTw, &chinese), vec![1]);
+        assert_eq!(pack_order(GameLocale::ZhCn, &chinese), vec![0]);
+    }
+
+    #[test]
+    fn script_of_the_new_languages() {
+        assert_eq!(script_of(Some(GameLocale::Ru)), Some(Script::Cyrillic));
+        assert_eq!(script_of(Some(GameLocale::Vi)), Some(Script::Latin));
+        assert_eq!(script_of(Some(GameLocale::De)), Some(Script::Latin));
+        assert_eq!(script_of(None), None);
     }
 
     #[test]
