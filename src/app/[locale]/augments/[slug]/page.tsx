@@ -309,35 +309,33 @@ export default async function AugmentDetailPage({
             </div>
             <div className="flex flex-col items-start gap-2.5">
               {stat && (stat.wr != null || stat.pr != null) && (
-                <div className="bc-stats">
-                  <div className="px-5 pb-3.5 pt-3">
+                <div className="bc-stats [&>*]:flex-auto">
+                  {/* On a narrow phone the grade wraps under the rates; each part then fills its row instead of leaving an empty cell. */}
+                  <div className="px-4 pb-3.5 pt-3 sm:px-5">
                     <div className="flex items-baseline gap-2">
                       <span className="font-display text-[44px] font-extrabold leading-none text-[var(--color-text-primary)] tabular">
                         {stat.wr != null ? stat.wr.toFixed(1) : "—"}
                         {stat.wr != null && <span className="text-[22px] text-[var(--color-text-muted)]">%</span>}
                       </span>
                       <span className="font-display text-sm font-bold leading-none tracking-[.1em] text-[var(--color-text-muted)]">{tb("wr")}</span>
-                    </div>
-                    <div className="mt-3 flex flex-col gap-[7px] font-display text-[13px] font-bold uppercase leading-none tracking-[.06em]">
+                      {/* The win-rate change sits beside the rate it belongs to; the pick-rate row below carries its own. */}
                       {stat.wrDay != null && (
-                        <span className="flex items-center gap-2">
-                          <span className="min-w-[56px] text-[var(--color-text-muted)]" title={deltaTitle ?? undefined}>
-                            Δ<span className="sr-only">{deltaTitle}</span>
-                          </span>
+                        <span className="font-display text-[13px] font-bold leading-none tracking-[.06em]">
                           <Delta value={stat.wrDay} className="text-[13px]" title={deltaTitle ?? undefined} />
-                        </span>
-                      )}
-                      {stat.pr != null && (
-                        <span className="flex items-center gap-2">
-                          <span className="min-w-[56px] text-[var(--color-text-muted)]">{tb("pr")}</span>
-                          <span className="text-[var(--color-text-secondary)]">{stat.pr.toFixed(1)}%</span>
-                          <Delta value={stat.prDay} className="text-[13px]" />
+                          {deltaTitle && <span className="sr-only">{deltaTitle}</span>}
                         </span>
                       )}
                     </div>
+                    {stat.pr != null && (
+                      <div className="mt-3 flex items-baseline gap-2 font-display text-[13px] font-bold uppercase leading-none tracking-[.06em]">
+                        <span className="text-[var(--color-text-muted)]">{tb("pr")}</span>
+                        <span className="text-[var(--color-text-secondary)] tabular">{stat.pr.toFixed(1)}%</span>
+                        <Delta value={stat.prDay} className="text-[13px]" title={deltaTitle ?? undefined} />
+                      </div>
+                    )}
                   </div>
                   {graded && (
-                    <div className="flex flex-col justify-between px-5 pb-3.5 pt-3">
+                    <div className="flex flex-col justify-between px-4 pb-3.5 pt-3 sm:px-5">
                       <LetterChip
                         letter={graded.letter}
                         thin={graded.outlined}

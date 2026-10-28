@@ -25,9 +25,10 @@ export function Navbar() {
   const onMembership = isNavActive(pathname, ["/membership"]);
 
   return (
-    <header className="sticky top-0 z-30 flex min-h-[60px] flex-wrap items-center gap-x-6 border-b border-[var(--color-border-default)] bg-[rgba(11,10,16,0.96)] px-[clamp(16px,3vw,28px)] backdrop-blur-[10px]">
-      <Link href="/" aria-label="wasfun.lol" className="flex h-[60px] items-center">
-        <Logo />
+    <header className="sticky top-0 z-30 flex min-h-[60px] flex-wrap items-center gap-x-3 md:gap-x-6 border-b border-[var(--color-border-default)] bg-[rgba(11,10,16,0.96)] px-[clamp(16px,3vw,28px)] backdrop-blur-[10px]">
+      {/* Phones get a smaller wordmark so the logo, account, language and search share one row. */}
+      <Link href="/" aria-label="wasfun.lol" className="flex h-[60px] items-center text-[21px] min-[400px]:text-[25px]">
+        <Logo size="1em" />
       </Link>
 
       <nav aria-label={t("mainNav")} className="hidden gap-[22px] self-stretch md:flex">
@@ -52,7 +53,7 @@ export function Navbar() {
 
       <CmdKSearch />
 
-      <div className="flex h-[60px] items-center gap-2.5 md:ml-auto md:gap-4">
+      <div className="ml-auto flex h-[60px] items-center gap-2 md:gap-4">
         <PlanCounter />
         <LanguageMenu />
         {signedIn ? (
@@ -130,7 +131,7 @@ function LanguageMenu() {
         aria-expanded={open}
         aria-controls="language-list"
         aria-label={t("language")}
-        className={`flex h-9 items-center gap-[7px] border bg-transparent px-2.5 font-display text-sm font-bold leading-none tracking-[.06em] text-[var(--color-text-primary)] hover:border-[var(--color-neon-primary)] ${
+        className={`flex h-9 items-center gap-[7px] border bg-transparent px-2.5 font-display text-sm font-bold leading-none tracking-[.06em] text-[var(--color-text-primary)] hover:border-[var(--color-neon-primary)] max-md:gap-1.5 max-md:px-2 ${
           open ? "border-[var(--color-neon-primary)]" : "border-[var(--color-border-hover)]"
         }`}
       >

@@ -159,7 +159,7 @@ export function CmdKSearch() {
         }}
         aria-label={t("searchTriggerLabel")}
         aria-expanded={mobileOpen}
-        className="ml-auto flex h-9 w-9 items-center justify-center border border-[var(--color-border-hover)] md:hidden"
+        className="order-1 flex h-9 w-9 shrink-0 items-center justify-center border border-[var(--color-border-hover)] md:hidden"
       >
         <svg aria-hidden="true" viewBox="0 0 20 20" className="h-4 w-4" fill="none">
           <path d="M8.5 14.5a6 6 0 1 1 4.24-1.76L17 17" stroke="currentColor" strokeWidth="2" strokeLinecap="square" />

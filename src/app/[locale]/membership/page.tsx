@@ -111,7 +111,8 @@ export default async function MembershipPage({
 
       <section className="mx-auto max-w-[1100px] pt-[clamp(36px,6vw,72px)] text-center">
         <div className="bc-kicker">{t("kicker")}</div>
-        <h1 className="mt-3 font-display text-[clamp(56px,9vw,116px)] font-extrabold uppercase leading-[.86] [&:is(:lang(zh),:lang(ja),:lang(ko))]:leading-[1.08] text-[var(--color-text-primary)]">
+        {/* CJK: break at the comma, not mid-phrase (keep-all), and never overflow a narrow phone (anywhere). */}
+        <h1 className="mt-3 text-balance font-display text-[clamp(44px,9vw,116px)] font-extrabold uppercase leading-none [overflow-wrap:anywhere] text-[var(--color-text-primary)] [&:is(:lang(zh),:lang(ja),:lang(ko))]:leading-[1.08] [&:is(:lang(zh),:lang(ja),:lang(ko))]:[word-break:keep-all]">
           {t("title")}
         </h1>
         <p className="bc-lead mx-auto mt-[18px] max-w-[600px]">{t("lead", { free: FREE_PLANS_ANON, signed })}</p>
