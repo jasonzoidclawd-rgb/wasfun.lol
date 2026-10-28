@@ -19,6 +19,9 @@ export interface GameDetection {
   client_found: boolean;
   phase: GamePhase;
   queue_id: number | null;
+  /** The queue record's `type` and `gameMode`, for the diagnostics panel. */
+  queue_type: string | null;
+  queue_mode: string | null;
   is_mayhem: boolean;
   game_id: string | null;
 }

@@ -8,6 +8,8 @@ const detection = (overrides: Partial<GameDetection> = {}): GameDetection => ({
   client_found: true,
   phase: "inProgress",
   queue_id: 2400,
+  queue_type: "ARAM_MAYHEM",
+  queue_mode: "ARAM",
   is_mayhem: true,
   game_id: "1",
   ...overrides,
@@ -167,6 +169,18 @@ describe("diagnosticLines", () => {
     expect(lines.join("\n")).toContain(
       "badge delay: 320 ms at most after the button (capture 6 ms, reading 180 ms)",
     );
+  });
+
+  it("shows the queue record beside the queue id, so an unlisted queue can be told apart", () => {
+    expect(diagnosticLines(input).join("\n")).toContain(
+      "client: found, phase inProgress, queue 2400 (ARAM_MAYHEM, ARAM)",
+    );
+    const unlisted = detection({ queue_id: 3270, queue_type: null, queue_mode: "KIWI" });
+    expect(diagnosticLines({ ...input, detection: unlisted }).join("\n")).toContain(
+      "queue 3270 (KIWI)",
+    );
+    const bare = detection({ queue_type: null, queue_mode: null });
+    expect(diagnosticLines({ ...input, detection: bare }).join("\n")).toMatch(/queue 2400$/m);
   });
 
   it("says what became of the item sets", () => {

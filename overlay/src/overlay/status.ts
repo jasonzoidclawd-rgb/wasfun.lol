@@ -106,6 +106,12 @@ export function statusLine(input: StatusInput): string {
     : "League is open · waiting for an ARAM: Mayhem game";
 }
 
+/** The queue's own type and mode, so a queue id nobody has listed yet can be told apart. */
+function queueRecord(detection: GameDetection | null): string {
+  const fields = [detection?.queue_type, detection?.queue_mode].filter(Boolean);
+  return fields.length ? ` (${fields.join(", ")})` : "";
+}
+
 function pickNote(pick: PickOnScreen): string {
   if (pick.stats === null) return " (extra, all-picks WR)";
   return pick.stats === pick.screen ? "" : ` (WR for pick ${pick.stats})`;
@@ -188,7 +194,7 @@ export function diagnosticLines(input: DiagnosticsInput): string[] {
       : [`screen recording: ${input.captureAllowed ? "allowed" : "not allowed"}`]),
     `client: ${detection?.client_found ? "found" : "not found"}, phase ${
       detection?.phase ?? "unknown"
-    }, queue ${detection?.queue_id ?? "none"}`,
+    }, queue ${detection?.queue_id ?? "none"}${queueRecord(detection)}`,
     `card reading: ${input.ocrReady === null ? "checking" : input.ocrReady ? "ready" : "unavailable"}`,
     `player: ${live ? `${live.champion} level ${live.level}` : "no live data"}${
       input.championSlug ? ` (${input.championSlug})` : ""

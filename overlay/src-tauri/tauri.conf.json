@@ -39,6 +39,9 @@
       "icons/icon.ico"
     ],
     "createUpdaterArtifacts": true,
+    "windows": {
+      "webviewInstallMode": { "type": "embedBootstrapper", "silent": true }
+    },
     "macOS": {
       "minimumSystemVersion": "10.15",
       "signingIdentity": "-"
