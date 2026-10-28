@@ -23,12 +23,26 @@ export type ChampionPairRow = { slug: string; wr: number; lift: number };
 export type PickRound = { pick: number; share: number; wr: number | null };
 export type AugmentChampions =
   | { available: false; reason: "kill-switch" | "no-stats" | "no-champion-rates" | "no-pairs" }
-  /** offered: champions with a row for the augment, i.e. the ones it was offered to and taken by */
-  | { available: true; baseline: number; offered: number; best: ChampionPairRow[]; worst: ChampionPairRow[]; rounds: PickRound[] };
+  /**
+   * offered: champions with a row for the augment, i.e. the ones it was offered to and taken by;
+   * strongCount / weakCount: every qualifying champion on each side, before the lists are cut
+   */
+  | {
+      available: true;
+      baseline: number;
+      offered: number;
+      strongCount: number;
+      weakCount: number;
+      best: ChampionPairRow[];
+      worst: ChampionPairRow[];
+      rounds: PickRound[];
+    };
 
 /** Champions listed as "strong with" and "weak with" (a short list, Jason 2026-10-28). */
 export const BEST_SHOWN = 3;
 export const WORST_SHOWN = 3;
+/** Rows per side once a visitor signs in. */
+export const SIGNED_IN_SHOWN = 10;
 
 const round1 = (x: number) => Math.round(x * 10) / 10;
 
@@ -73,13 +87,13 @@ export function computeAugmentChampions(
   const pooled = (100 * pairs.reduce((s, p) => s + (p.wr / 100) * p.games, 0)) / pairs.reduce((s, p) => s + p.games, 0);
   const baseline = globalWr ?? round1(pooled);
   const row = (p: { slug: string; wr: number }): ChampionPairRow => ({ slug: p.slug, wr: p.wr, lift: round1(p.wr - baseline) });
-  const bestRows = pairs
-    .filter((p) => p.wr > baseline)
+  const strong = pairs.filter((p) => p.wr > baseline);
+  const weak = pairs.filter((p) => p.wr < baseline);
+  const bestRows = strong
     .sort((a, b) => b.wr - a.wr || b.games - a.games)
     .slice(0, best)
     .map(row);
-  const worstRows = pairs
-    .filter((p) => p.wr < baseline)
+  const worstRows = weak
     .sort((a, b) => a.wr - b.wr || b.games - a.games)
     .slice(0, worst)
     .map(row);
@@ -94,12 +108,12 @@ export function computeAugmentChampions(
           wr: c.rated >= minGames ? round1((100 * c.wins) / c.rated) : null,
         }))
     : [];
-  return { available: true, baseline, offered, best: bestRows, worst: worstRows, rounds };
+  return { available: true, baseline, offered, strongCount: strong.length, weakCount: weak.length, best: bestRows, worst: worstRows, rounds };
 }
 
-export function loadAugmentChampions(augmentId: string, globalWr: number | null): AugmentChampions {
+export function loadAugmentChampions(augmentId: string, globalWr: number | null, shown?: number): AugmentChampions {
   if (!augmentStatsEnabled()) return { available: false, reason: "kill-switch" };
   const feed = loadBuildFeed<AugmentChampionsFeed>();
   if (!feed) return { available: false, reason: "no-stats" };
-  return computeAugmentChampions(feed, augmentId, globalWr);
+  return computeAugmentChampions(feed, augmentId, globalWr, shown ? { best: shown, worst: shown } : {});
 }

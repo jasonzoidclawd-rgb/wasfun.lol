@@ -63,6 +63,7 @@ STATS_APIS = (
     ("GET", "/api/overlay/bootstrap"),
     ("GET", "/api/overlay/champion-rates?champion=garen"),
     ("GET", "/api/augments/synergy?id=ARAM_TankEngine"),
+    ("GET", "/api/augments/champions?id=ARAM_TankEngine"),
 )
 
 

@@ -1,19 +1,17 @@
 import { getTranslations } from "next-intl/server";
-import { Link } from "@/i18n/navigation";
-import { EntityFrame, frameGrade } from "@/components/entities/EntityFrame";
-import { Delta } from "@/components/ui/broadcast";
+import { AugmentChampionLists } from "@/components/augments/AugmentChampionLists";
 import type { ChampionPairRow, PickRound } from "@/lib/augments/augment-champions";
 
 export type AugmentChampionMeta = { name: string; icon: string; tier: string | null };
 
-const COLS = "grid grid-cols-[minmax(0,1fr)_64px_72px] gap-x-2.5";
-
 /**
  * "Who should take it" on an augment page: the champions it is strong and
  * weak with (their own actual win rates), and the picks it is taken at.
- * Server-rendered for everyone, so search visitors and crawlers read it.
+ * The short lists are server-rendered for everyone, so search visitors and
+ * crawlers read them; signing in shows longer ones (AugmentChampionLists).
  */
 export async function AugmentChampions({
+  augmentId,
   name,
   baseline,
   offered,
@@ -21,8 +19,12 @@ export async function AugmentChampions({
   worst,
   rounds,
   champions,
+  more,
 }: {
+  augmentId: string;
   name: string;
+  /** more qualifying champions than the short lists show */
+  more: boolean;
   baseline: number;
   offered: number;
   best: ChampionPairRow[];
@@ -31,40 +33,14 @@ export async function AugmentChampions({
   champions: Map<string, AugmentChampionMeta>;
 }) {
   const t = await getTranslations("augments");
-  const tl = await getTranslations("augList");
   const tc = await getTranslations("champion");
   const wr = baseline.toFixed(1);
 
-  const rows = (list: ChampionPairRow[], label: string) => (
-    <>
-      <div className={`${COLS} border-b border-[var(--color-border-hover)] pb-[7px] font-display text-[11.5px] font-bold uppercase leading-none tracking-[.1em] text-[var(--color-text-muted)]`}>
-        <span>{label}</span>
-        <span className="text-right text-[var(--color-text-primary)]">WR</span>
-        <span>{tl("synVsAll")}</span>
-      </div>
-      <ol>
-        {list.map((r) => {
-          const c = champions.get(r.slug);
-          if (!c) return null;
-          return (
-            <li key={r.slug}>
-              <Link href={`/champions/${r.slug}`} className={`${COLS} min-h-11 items-center border-b border-[var(--color-border-row)] py-1 hover:bg-[var(--color-bg-card-hover)]`}>
-                <span className="flex min-w-0 items-center gap-2.5">
-                  <EntityFrame src={c.icon} name={c.name} grade={frameGrade(c.tier)} size={28} decorative />
-                  <span className="truncate font-display text-[15px] font-bold uppercase leading-[1.1] text-[var(--color-text-primary)]">{c.name}</span>
-                </span>
-                <span className="text-right font-display text-[19px] font-extrabold leading-none tabular">
-                  {r.wr.toFixed(1)}
-                  <span className="text-xs text-[var(--color-text-muted)]">%</span>
-                </span>
-                <Delta value={r.lift} />
-              </Link>
-            </li>
-          );
-        })}
-      </ol>
-    </>
-  );
+  const withMeta = (list: ChampionPairRow[]) =>
+    list.flatMap((r) => {
+      const c = champions.get(r.slug);
+      return c ? [{ ...r, ...c }] : [];
+    });
 
   return (
     <section aria-labelledby="augment-champions" className="flex flex-col gap-6">
@@ -73,17 +49,7 @@ export async function AugmentChampions({
         <p className="mt-2 text-[14.5px] leading-normal text-[var(--color-text-secondary)]">{t("whoLead", { name, wr, count: offered })}</p>
       </div>
 
-      <div>
-        <h3 className="sr-only">{t("whoStrong")}</h3>
-        {best.length ? rows(best, t("whoStrong")) : <p className="text-[14.5px] leading-normal text-[var(--color-text-secondary)]">{t("whoNone", { name, wr })}</p>}
-      </div>
-
-      {worst.length > 0 && (
-        <div>
-          <h3 className="sr-only">{t("whoWeak")}</h3>
-          {rows(worst, t("whoWeak"))}
-        </div>
-      )}
+      <AugmentChampionLists augmentId={augmentId} name={name} wr={wr} initial={{ strong: withMeta(best), weak: withMeta(worst) }} more={more} />
 
       {rounds.length > 0 && (
         <div>
