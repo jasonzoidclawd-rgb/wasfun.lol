@@ -45,8 +45,22 @@ import { checkRateLimit } from "./rate-limit";
  */
 
 type Rarity = "silver" | "gold" | "prismatic";
-/** The languages the overlay reads card names in. */
-const OVERLAY_NAME_FIELDS = ["name", "name_zh_TW", "name_zh_CN", "name_ja", "name_ko"] as const;
+/** The languages the overlay reads card names in: all 13 of the site's (`name` is English). */
+const OVERLAY_NAME_FIELDS = [
+  "name",
+  "name_zh_TW",
+  "name_zh_CN",
+  "name_ja",
+  "name_ko",
+  "name_es",
+  "name_pt_BR",
+  "name_de",
+  "name_fr",
+  "name_ru",
+  "name_vi",
+  "name_tr",
+  "name_pl",
+] as const;
 type FeedRow = {
   augmentId?: string | null;
   winRate?: number | null;
