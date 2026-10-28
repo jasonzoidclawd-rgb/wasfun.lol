@@ -43,7 +43,13 @@ from cdragon_entity_adapters import normalize_augment_entities
 from cdragon_snapshot_diff import build_snapshot, compare_snapshots
 from data_paths import INTERNAL_DATA_DIR
 from locale_registry import CDRAGON_BY_KEY, NAME_FIELD_BY_CODE
-from release_manifest import RELEASE_MANIFEST_PATH, manifest_additions
+from release_manifest import (
+    RELEASE_MANIFEST_PATH,
+    RIOT_RELEASES_PATH,
+    as_manifest_list,
+    manifest_additions,
+    riot_release_manifests,
+)
 from riot_stringtable_hash import stringtable_key_hash
 from safe_http import read_limited_response
 
@@ -76,6 +82,7 @@ CDRAGON_LOCALES = dict(CDRAGON_BY_KEY)
 
 BASE_CATALOG_PATH = INTERNAL_DATA_DIR / "augment-base-catalog.json"
 IDENTITY_ALIAS_PATH = INTERNAL_DATA_DIR / "augment-identity-aliases.json"
+PATCH_METADATA_PATH = INTERNAL_DATA_DIR / "patch-metadata.json"
 
 _NONALNUM = re.compile(r"[^a-z0-9]")
 # stringtable key noise stripped before matching to an augment nameId. Mayhem
@@ -798,7 +805,12 @@ def _manifest_listed_roster_augments(
                 "cdragonRarity": rarity,
             })
             continue
-        matched[augment_id] = (row, {"source": "release_manifest", "patch": patch, "listedName": name})
+        matched[augment_id] = (row, {
+            "source": "release_manifest",
+            "patch": patch,
+            "listedName": name,
+            **({"list": "riot-notes"} if (release_manifest or {}).get("source") == "riot-notes" else {}),
+        })
         report["admitted"].append({"augmentNameId": augment_id, "rosterId": row.get("id"), "listedName": name})
 
     return sorted(matched.values(), key=lambda item: item[0]["augmentNameId"]), report
@@ -912,10 +924,13 @@ def build_base_catalog(
     source: str = CDRAGON,
     wiki_rows: list[dict] | None = None,
     rosters_by_locale: dict[str, dict | list] | None = None,
-    release_manifest: dict | None = None,
+    release_manifest: dict | list | None = None,
     augment_bins: list[dict | list] | None = None,
 ) -> dict:
     """Build the Step 2 CDragon authoritative base catalog.
+
+    `release_manifest` is the reviewed manifest, or a list of manifests (the
+    reviewed one, then Riot's own lists); each admits its listed rows in turn.
 
     This function is deliberately pure so unit tests can pass committed fixtures
     and never fetch live CommunityDragon.
@@ -947,11 +962,17 @@ def build_base_catalog(
         _base_row(roster_row, None, membership=membership, **row_inputs)
         for roster_row, membership in wiki_roster
     )
-    manifest_roster, manifest_report = _manifest_listed_roster_augments(roster, augments, release_manifest)
-    augments.extend(
-        _base_row(roster_row, None, membership=membership, **row_inputs)
-        for roster_row, membership in manifest_roster
-    )
+    manifest_report: dict[str, list] = {}
+    for manifest in as_manifest_list(release_manifest):
+        manifest_roster, report = _manifest_listed_roster_augments(roster, augments, manifest)
+        augments.extend(
+            _base_row(roster_row, None, membership=membership, **row_inputs)
+            for roster_row, membership in manifest_roster
+        )
+        for key, rows in report.items():
+            manifest_report.setdefault(key, []).extend(rows)
+    if not manifest_report:
+        manifest_report = _manifest_listed_roster_augments(roster, augments, None)[1]
 
     augments.sort(key=lambda augment: augment["augmentId"])
     return {
@@ -1064,9 +1085,46 @@ def registry_token_aliases_from_table(alias_table: dict | None) -> dict[str, str
     return aliases
 
 
+def registry_rows_for_release_lists(roster: dict | list) -> list[dict]:
+    """Roster rows as `riot_release_manifests` matches them: id, name, rarity."""
+    return [
+        {
+            "augmentNameId": str(row["augmentNameId"]),
+            "id": row.get("id"),
+            "name": str(row.get("nameTRA") or "").strip(),
+            "rarity": _normalize_rarity(row.get("rarity")),
+        }
+        for row in _roster_rows(roster)
+    ]
+
+
+def write_riot_releases(roster: dict | list, path: Path = RIOT_RELEASES_PATH) -> list[dict]:
+    """Riot's own Mayhem lists, per patch, as release manifests (release_manifest.py)."""
+    manifests, report = riot_release_manifests(
+        load_json(PATCH_METADATA_PATH) or {},
+        registry_rows_for_release_lists(roster),
+    )
+    payload = {
+        "schemaVersion": 1,
+        "source": "Riot patch notes (patch-metadata.json modeNotes.mayhem) matched to CommunityDragon cherry-augments.json",
+        "manifests": manifests,
+        "report": report,
+    }
+    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    for patch, row in sorted(report.items()):
+        unmatched = row.get("unmatched") or []
+        print(
+            f"  Riot {patch} Mayhem list: {row.get('additions', 0)} added, {row.get('removals', 0)} removed"
+            + (f"; not matched to one registry row: {[item['name'] for item in unmatched]}" if unmatched else "")
+        )
+    return manifests
+
+
 def write_base_catalog(path: Path = BASE_CATALOG_PATH) -> dict:
     roster, arena_by_locale, stringtables_by_locale = fetch_base_catalog_inputs()
     alias_table = load_json(IDENTITY_ALIAS_PATH) or {}
+    reviewed = load_json(RELEASE_MANIFEST_PATH) if RELEASE_MANIFEST_PATH.exists() else None
+    manifests = [*([reviewed] if reviewed else []), *write_riot_releases(roster)]
     catalog = build_base_catalog(
         roster,
         arena_by_locale,
@@ -1074,7 +1132,7 @@ def write_base_catalog(path: Path = BASE_CATALOG_PATH) -> dict:
         registry_token_aliases=registry_token_aliases_from_table(alias_table),
         wiki_rows=fetch_wiki_membership_rows(load_json(path)),
         rosters_by_locale=fetch_roster_names_by_locale(),
-        release_manifest=load_json(RELEASE_MANIFEST_PATH) if RELEASE_MANIFEST_PATH.exists() else None,
+        release_manifest=manifests,
         augment_bins=fetch_augment_bins(),
     )
     path.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

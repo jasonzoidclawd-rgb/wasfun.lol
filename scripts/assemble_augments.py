@@ -21,7 +21,13 @@ from pathlib import Path
 from apply_removed_augment_tombstones import REMOVED_TOMBSTONES
 from data_paths import INTERNAL_DATA_DIR
 from locale_registry import NAME_FIELD_BY_KEY
-from release_manifest import RELEASE_MANIFEST_PATH, ReleaseManifest, provider_games as provider_games_on_patch
+from release_manifest import (
+    RELEASE_MANIFEST_PATH,
+    RIOT_RELEASES_PATH,
+    ReleaseManifests,
+    as_manifest_list,
+    provider_games as provider_games_on_patch,
+)
 
 
 AUGMENTS_PATH = INTERNAL_DATA_DIR / "augments.json"
@@ -571,12 +577,12 @@ def assemble_catalog(
     removed_slugs: set[str] | None = None,
     tencent_feed: dict | None = None,
     patch: str | None = None,
-    release_manifest: dict | None = None,
+    release_manifest: dict | list | None = None,
     structural_patch: str | None = None,
     stats_feed: dict | None = None,
 ) -> dict:
     removed_slugs = removed_slugs or set()
-    release = ReleaseManifest(
+    release = ReleaseManifests(
         release_manifest,
         structural_patch=structural_patch,
         tencent_feed=tencent_feed,
@@ -762,7 +768,10 @@ def main() -> None:
     tencent_feed = read_json(TENCENT_FEED_PATH) if TENCENT_FEED_PATH.exists() else {}
     meta = read_json(META_PATH) if META_PATH.exists() else {}
     patch_metadata = read_json(PATCH_METADATA_PATH) if PATCH_METADATA_PATH.exists() else {}
-    release_manifest = read_json(RELEASE_MANIFEST_PATH) if RELEASE_MANIFEST_PATH.exists() else None
+    release_manifest = [
+        *(as_manifest_list(read_json(RELEASE_MANIFEST_PATH)) if RELEASE_MANIFEST_PATH.exists() else []),
+        *(as_manifest_list(read_json(RIOT_RELEASES_PATH)) if RIOT_RELEASES_PATH.exists() else []),
+    ]
     stats_feed = read_json(STATS_FEED_PATH) if STATS_FEED_PATH.exists() else None
     removed_slugs = (
         removed_snapshot_event_slugs(read_json(PATCH_EVENTS_PATH))
