@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import { loadBuildFeed } from "@/lib/data/build-feed";
 import { augmentStatsEnabled } from "@/lib/stats/kill-switch";
 import { PICK_MIN_GAMES } from "@/lib/augments/pick-stages";
 import { computeChampionBuilds, type ChampionBuilds, type FeedBuilds } from "@/lib/champions/champion-builds";
@@ -180,7 +181,7 @@ export function computeChampionAugmentTable(feed: ChampionStatsFeed, slug: strin
   return rows.length ? { championWr, rows } : null;
 }
 
-// Literal paths, one per file: Vercel's file tracer bundles only what it can resolve.
+// Literal paths, one per file: Vercel's file tracer bundles only what it can resolve (the build feed's is in build-feed.ts).
 function parseOrNull<T>(read: () => string): T | null {
   try {
     return JSON.parse(read());
@@ -189,8 +190,7 @@ function parseOrNull<T>(read: () => string): T | null {
   }
 }
 
-const readFeed = () =>
-  parseOrNull<ChampionStatsFeed>(() => readFileSync(path.join(process.cwd(), "data", "internal", "champion-build-feed.json"), "utf-8"));
+const readFeed = () => loadBuildFeed<ChampionStatsFeed>();
 
 /** The summoner spell catalog (scripts/scrape_summoner_spells.py); empty until the pipeline first writes it. */
 export function loadSummonerSpells(): SpellCatalogRow[] {
