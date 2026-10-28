@@ -15,7 +15,7 @@ export const NAV_ITEMS = [
   { href: "/augments", key: "augments", match: ["/augments"] },
   { href: "/plan", key: "plan", match: ["/plan", "/pick", "/plans", PLAN_TAB] },
   { href: "/patch-notes", key: "patch", match: ["/patch-notes"] },
-  { href: "/tools", key: "tools", match: ["/tools", "/items", "/damage-sim", "/overlay"] },
+  { href: "/tools", key: "tools", match: ["/tools", "/items", "/damage-sim", "/overlay", "/feedback"] },
 ] as const;
 
 export function isNavActive(pathname: string, match: readonly (string | RegExp)[]): boolean {
@@ -23,10 +23,12 @@ export function isNavActive(pathname: string, match: readonly (string | RegExp)[
   return match.some((m) => (typeof m === "string" ? pathname === m || pathname.startsWith(m + "/") : m.test(pathname)));
 }
 
-export function Logo({ size = 25 }: { size?: number }) {
+/** `size` in px, or any CSS length ("1em" follows the parent's font size). */
+export function Logo({ size = 25 }: { size?: number | string }) {
+  const mark = typeof size === "number" ? size * 0.48 : `calc(${size} * .48)`;
   return (
     <span className="flex items-center gap-2.5">
-      <span aria-hidden="true" className="block bg-[var(--color-neon-primary)]" style={{ width: size * 0.48, height: size * 0.48 }} />
+      <span aria-hidden="true" className="block bg-[var(--color-neon-primary)]" style={{ width: mark, height: mark }} />
       <span className="font-display font-extrabold uppercase leading-none text-[var(--color-text-primary)]" style={{ fontSize: size }}>
         wasfun.lol
       </span>

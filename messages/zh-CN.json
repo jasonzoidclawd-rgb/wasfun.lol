@@ -26,6 +26,7 @@
     "mainNav": "主导航",
     "sectionsNav": "分区",
     "overlay": "覆盖层",
+    "feedback": "帮助我们改进",
     "signIn": "登录"
   },
   "home": {
@@ -1027,7 +1028,8 @@
     "historyRow": "第 {round} 回合 · {mode} · {date}",
     "overlayTitle": "覆盖层",
     "overlayHasAccess": "你的账号可以下载 Windows 覆盖层。",
-    "overlayOpen": "前往覆盖层"
+    "overlayOpen": "前往覆盖层",
+    "accountSlow": "账号没能及时加载。请刷新页面再试一次。"
   },
   "companion": {
     "title": "伙伴",
@@ -1443,7 +1445,9 @@
     "headlinersTitle": "赛季之星",
     "headlinersBody": "每支海克斯大乱斗乐队，以及它为对局加入的规则。",
     "overlayTitle": "覆盖层",
-    "overlayBody": "在游戏中的强化卡上显示评级，适用于 Windows。测试期间免费。"
+    "overlayBody": "在游戏中的强化卡上显示评级，适用于 Windows。测试期间免费。",
+    "feedbackTitle": "帮助我们改进",
+    "feedbackBody": "报告错误或提出建议，也可以附上截图。"
   },
   "bc": {
     "rarity": {
@@ -1813,5 +1817,34 @@
   },
   "gameText": {
     "keywordOnHit": "攻击特效"
+  },
+  "feedback": {
+    "title": "帮助我们改进",
+    "lead": "发现错误或有想法吗？在这里告诉我们，每一条反馈我们都会看。",
+    "unavailable": "反馈表单尚未开放，请先发邮件给我们：",
+    "kindLabel": "反馈类型",
+    "kind_bug": "有东西坏了",
+    "kind_idea": "建议或想法",
+    "kind_other": "其他",
+    "messageLabel": "反馈内容",
+    "messagePlaceholder": "你做了什么、预期会怎样、实际发生了什么。",
+    "imagesLabel": "截图（选填）",
+    "imagesHelp": "最多 {count} 张，每张 {size} MB 以内，支持 PNG、JPEG、WebP。",
+    "addImages": "添加图片",
+    "removeImage": "移除",
+    "imageAlt": "截图 {n}",
+    "privacyNote": "请勿填写密码或个人信息。反馈与截图只有 wasfun.lol 团队能看到。",
+    "submit": "提交反馈",
+    "sending": "发送中…",
+    "errorTooShort": "请至少写 {min} 个字。",
+    "errorImageType": "只能添加 PNG、JPEG 或 WebP 图片。",
+    "errorImageSize": "每张图片需在 {size} MB 以内。",
+    "errorTooMany": "最多只能添加 {count} 张图片。",
+    "errorRateLimited": "当前反馈次数过多，请稍后再试。",
+    "errorGeneric": "反馈没有发送成功，请重试，或发邮件到 {email}。",
+    "thanksTitle": "感谢你的反馈",
+    "thanksBody": "每一条反馈我们都会看，并用来让 wasfun.lol 变得更好。",
+    "thanksHome": "返回首页",
+    "thanksAnother": "再提交一条反馈"
   }
 }

@@ -8,21 +8,27 @@ import { CmdKSearch } from "@/components/dashboard/CmdKSearch";
 import { PlanCounter } from "@/components/champion-plans/PlanCounter";
 import { LOCALE_LABELS, Logo, NAV_ITEMS, isNavActive } from "@/components/ui/nav-config";
 import { usePlan, useSignedIn } from "@/lib/plans/usePlan";
+import { useSessionHint } from "@/lib/auth/useSessionHint";
 
 export function Navbar() {
   const t = useTranslations("nav");
   const pathname = usePathname();
   // Same answer the plan counter already asked for: no extra request.
-  const signedIn = useSignedIn();
+  const serverSignedIn = useSignedIn();
+  // The session cookie answers at once and survives a slow server lookup; the
+  // server's answer still decides membership.
+  const hint = useSessionHint();
+  const signedIn = hint?.signedIn || serverSignedIn === true ? true : serverSignedIn === false && hint ? false : null;
   const plan = usePlan();
   const member = plan === "member" || plan === "vip";
   const onAccount = isNavActive(pathname, ["/account"]);
   const onMembership = isNavActive(pathname, ["/membership"]);
 
   return (
-    <header className="sticky top-0 z-30 flex min-h-[60px] flex-wrap items-center gap-x-6 border-b border-[var(--color-border-default)] bg-[rgba(11,10,16,0.96)] px-[clamp(16px,3vw,28px)] backdrop-blur-[10px]">
-      <Link href="/" aria-label="wasfun.lol" className="flex h-[60px] items-center">
-        <Logo />
+    <header className="sticky top-0 z-30 flex min-h-[60px] flex-wrap items-center gap-x-3 md:gap-x-6 border-b border-[var(--color-border-default)] bg-[rgba(11,10,16,0.96)] px-[clamp(16px,3vw,28px)] backdrop-blur-[10px]">
+      {/* Phones get a smaller wordmark so the logo, account, language and search share one row. */}
+      <Link href="/" aria-label="wasfun.lol" className="flex h-[60px] items-center text-[21px] min-[400px]:text-[25px]">
+        <Logo size="1em" />
       </Link>
 
       <nav aria-label={t("mainNav")} className="hidden gap-[22px] self-stretch md:flex">
@@ -47,18 +53,39 @@ export function Navbar() {
 
       <CmdKSearch />
 
-      <div className="flex h-[60px] items-center gap-2.5 md:ml-auto md:gap-4">
+      <div className="ml-auto flex h-[60px] items-center gap-2 md:gap-4">
         <PlanCounter />
         <LanguageMenu />
-        <Link
-          href="/account"
-          aria-current={onAccount ? "page" : undefined}
-          className={`hidden h-full items-center font-display text-[15px] font-bold uppercase leading-none tracking-[.07em] text-[var(--color-text-primary)] hover:text-[var(--color-neon-primary)] md:flex ${
-            onAccount ? "shadow-[inset_0_-3px_0_var(--color-neon-primary)]" : ""
-          }`}
-        >
-          {signedIn === false ? t("signIn") : t("account")}
-        </Link>
+        {signedIn ? (
+          // Signed in: the account badge (the name's first letter) on every width, so it is plain at a glance.
+          <Link
+            href="/account"
+            aria-label={t("account")}
+            aria-current={onAccount ? "page" : undefined}
+            className={`flex h-full items-center gap-2 font-display text-[15px] font-bold uppercase leading-none tracking-[.07em] text-[var(--color-text-primary)] hover:text-[var(--color-neon-primary)] ${
+              onAccount ? "shadow-[inset_0_-3px_0_var(--color-neon-primary)]" : ""
+            }`}
+          >
+            <span
+              aria-hidden="true"
+              data-signed-in=""
+              className="flex h-8 w-8 items-center justify-center bg-[var(--color-neon-primary)] text-[15px] tracking-normal text-[#0b0a10]"
+            >
+              {hint?.initial ?? "✓"}
+            </span>
+            <span className="hidden md:inline">{t("account")}</span>
+          </Link>
+        ) : (
+          <Link
+            href="/account"
+            aria-current={onAccount ? "page" : undefined}
+            className={`hidden h-full items-center font-display text-[15px] font-bold uppercase leading-none tracking-[.07em] text-[var(--color-text-primary)] hover:text-[var(--color-neon-primary)] md:flex ${
+              onAccount ? "shadow-[inset_0_-3px_0_var(--color-neon-primary)]" : ""
+            }`}
+          >
+            {signedIn === false ? t("signIn") : t("account")}
+          </Link>
+        )}
         {/* Members already have it: the call to action would only send them to a page that says so. */}
         {!member && (
           <Link
@@ -104,7 +131,7 @@ function LanguageMenu() {
         aria-expanded={open}
         aria-controls="language-list"
         aria-label={t("language")}
-        className={`flex h-9 items-center gap-[7px] border bg-transparent px-2.5 font-display text-sm font-bold leading-none tracking-[.06em] text-[var(--color-text-primary)] hover:border-[var(--color-neon-primary)] ${
+        className={`flex h-9 items-center gap-[7px] border bg-transparent px-2.5 font-display text-sm font-bold leading-none tracking-[.06em] text-[var(--color-text-primary)] hover:border-[var(--color-neon-primary)] max-md:gap-1.5 max-md:px-2 ${
           open ? "border-[var(--color-neon-primary)]" : "border-[var(--color-border-hover)]"
         }`}
       >

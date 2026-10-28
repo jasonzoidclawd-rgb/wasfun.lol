@@ -173,10 +173,10 @@ export default async function ChampionPage({
     : null;
   const poolAugments = pool ? [...pool.silver, ...pool.gold, ...pool.prismatic] : [];
 
-  // Oracle scoring consumes champion WIN RATE only (`computeOracleScore` has no
-  // pick-rate input), so a missing pick rate must not empty the ranking.
-  // An augment with no measured win rate is left out of the order rather than
-  // ranked on a placeholder (26.21 plan P9).
+  // The member pool's top tailored highlights. Oracle scoring consumes champion
+  // WIN RATE only (`computeOracleScore` has no pick-rate input), so a missing
+  // pick rate must not empty them; an augment with no measured win rate is left
+  // out rather than ranked on a placeholder (26.21 plan P9).
   const scoredAugments = champWr !== null
     ? poolAugments
       .filter((aug) => hasMeasuredWinRate(aug))
@@ -515,3 +515,4 @@ export default async function ChampionPage({
     </div>
   );
 }
+

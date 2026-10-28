@@ -26,6 +26,7 @@
     "mainNav": "主要導覽",
     "sectionsNav": "分區",
     "overlay": "覆蓋層",
+    "feedback": "協助我們改善",
     "signIn": "登入"
   },
   "home": {
@@ -1027,7 +1028,8 @@
     "historyRow": "第 {round} 回合 · {mode} · {date}",
     "overlayTitle": "覆蓋層",
     "overlayHasAccess": "你的帳號可以下載 Windows 覆蓋層。",
-    "overlayOpen": "前往覆蓋層"
+    "overlayOpen": "前往覆蓋層",
+    "accountSlow": "帳號沒能及時載入。請重新整理頁面再試一次。"
   },
   "companion": {
     "title": "夥伴",
@@ -1443,7 +1445,9 @@
     "headlinersTitle": "主秀英雄",
     "headlinersBody": "每個隨機單中：大混戰樂團，以及它為對局加入的規則。",
     "overlayTitle": "覆蓋層",
-    "overlayBody": "在遊戲中的增幅裝置卡上顯示評級，適用於 Windows。測試期間免費。"
+    "overlayBody": "在遊戲中的增幅裝置卡上顯示評級，適用於 Windows。測試期間免費。",
+    "feedbackTitle": "協助我們改善",
+    "feedbackBody": "回報錯誤或提出建議，也可以附上截圖。"
   },
   "bc": {
     "rarity": {
@@ -1813,5 +1817,34 @@
   },
   "gameText": {
     "keywordOnHit": "命中效果"
+  },
+  "feedback": {
+    "title": "協助我們改善",
+    "lead": "發現錯誤或有想法嗎？在這裡告訴我們，每一則回報我們都會看。",
+    "unavailable": "回報表單尚未開放，請先寄信給我們：",
+    "kindLabel": "回報類型",
+    "kind_bug": "有東西壞了",
+    "kind_idea": "建議或想法",
+    "kind_other": "其他",
+    "messageLabel": "回報內容",
+    "messagePlaceholder": "你做了什麼、預期會怎樣、實際發生了什麼。",
+    "imagesLabel": "截圖（選填）",
+    "imagesHelp": "最多 {count} 張，每張 {size} MB 以內，支援 PNG、JPEG、WebP。",
+    "addImages": "加入圖片",
+    "removeImage": "移除",
+    "imageAlt": "截圖 {n}",
+    "privacyNote": "請勿填寫密碼或個人資料。回報與截圖只有 wasfun.lol 團隊看得到。",
+    "submit": "送出回報",
+    "sending": "傳送中…",
+    "errorTooShort": "請至少寫 {min} 個字。",
+    "errorImageType": "只能加入 PNG、JPEG 或 WebP 圖片。",
+    "errorImageSize": "每張圖片需在 {size} MB 以內。",
+    "errorTooMany": "最多只能加入 {count} 張圖片。",
+    "errorRateLimited": "目前回報太多次了，請稍後再試。",
+    "errorGeneric": "回報沒有送出，請再試一次，或寄信到 {email}。",
+    "thanksTitle": "謝謝你的回報",
+    "thanksBody": "每一則回報我們都會看，並用來讓 wasfun.lol 變得更好。",
+    "thanksHome": "回到首頁",
+    "thanksAnother": "再送一則回報"
   }
 }

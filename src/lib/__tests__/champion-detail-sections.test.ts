@@ -41,13 +41,19 @@ describe("champion page below the Overview", () => {
     expect(page).not.toContain("BaseStatsTable");
   });
 
-  // Owner decision 2026-10-28: the champion's own provider statistics (Overview,
-  // per-pick rows, augment table) and the Plan tab carry the page; these four
-  // sections repeated them with our own scores, English reason lines and a
-  // round matrix whose every cell read the same.
-  test("drops the oracle ranking, round matrix, mechanics list, level explorer and same-kit list", () => {
-    for (const legacy of ["champion-ranked", "ChampionMatrixClient", "champion-mechanics", "analyzeInteractions", "ChampionScaling", "ChampionKin"]) {
-      expect(page).not.toContain(legacy);
+  // Owner decision 2026-10-28: the heuristic sections below the provider's own
+  // numbers read as noise next to the Plan tab; every champion page drops them.
+  test("drops the kit-heuristic sections the Plan tab replaced", () => {
+    for (const legacy of [
+      "<ChampionScaling", // level 1-18 stat explorer
+      "<ChampionKin", // same kit, same augments
+      "<ChampionMatrixClient", // round matrix
+      "champion-mechanics", // mechanical analysis
+      "champion-ranked", // best augments ranked for this champion
+      "<AugmentRow",
+      "<InteractionRow",
+    ]) {
+      expect(page, legacy).not.toContain(legacy);
     }
   });
 });

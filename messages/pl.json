@@ -26,6 +26,7 @@
     "mainNav": "Główne",
     "sectionsNav": "Sekcje",
     "overlay": "Nakładka",
+    "feedback": "Pomóż nam się rozwijać",
     "signIn": "Zaloguj się"
   },
   "footer": {
@@ -1108,7 +1109,8 @@
     "historyRow": "Runda {round} · {mode} · {date}",
     "overlayTitle": "Nakładka",
     "overlayHasAccess": "Twoje konto może pobrać nakładkę dla Windows.",
-    "overlayOpen": "Przejdź do nakładki"
+    "overlayOpen": "Przejdź do nakładki",
+    "accountSlow": "Nie udało się na czas wczytać twojego konta. Odśwież stronę, aby spróbować ponownie."
   },
   "companion": {
     "title": "Towarzysz",
@@ -1443,7 +1445,9 @@
     "headlinersTitle": "Gwiazdy wieczoru",
     "headlinersBody": "Każdy zespół z ARAM: Chaos i zasada, którą dodaje do gry.",
     "overlayTitle": "Nakładka",
-    "overlayBody": "Oceny na kartach ulepszeń w grze, dla Windows. Za darmo w fazie testów."
+    "overlayBody": "Oceny na kartach ulepszeń w grze, dla Windows. Za darmo w fazie testów.",
+    "feedbackTitle": "Pomóż nam się rozwijać",
+    "feedbackBody": "Zgłoś błąd lub zaproponuj pomysł, możesz dołączyć zrzuty ekranu."
   },
   "bc": {
     "rarity": {
@@ -1813,5 +1817,34 @@
   },
   "gameText": {
     "keywordOnHit": "Przy trafieniu"
+  },
+  "feedback": {
+    "title": "Pomóż nam się rozwijać",
+    "lead": "Znalazłeś błąd albo masz pomysł? Napisz nam tutaj. Czytamy każde zgłoszenie.",
+    "unavailable": "Formularz nie jest jeszcze otwarty. Napisz do nas e-mailem:",
+    "kindLabel": "Czego dotyczy?",
+    "kind_bug": "Coś nie działa",
+    "kind_idea": "Pomysł",
+    "kind_other": "Coś innego",
+    "messageLabel": "Twoje zgłoszenie",
+    "messagePlaceholder": "Co zrobiłeś, czego się spodziewałeś i co się stało zamiast tego.",
+    "imagesLabel": "Zrzuty ekranu (opcjonalnie)",
+    "imagesHelp": "Do {count} obrazów, każdy do {size} MB. PNG, JPEG lub WebP.",
+    "addImages": "Dodaj obrazy",
+    "removeImage": "Usuń",
+    "imageAlt": "Zrzut ekranu {n}",
+    "privacyNote": "Nie podawaj haseł ani danych osobowych. Zgłoszenia i zrzuty ekranu widzi tylko zespół wasfun.lol.",
+    "submit": "Wyślij zgłoszenie",
+    "sending": "Wysyłanie…",
+    "errorTooShort": "Napisz co najmniej {min} znaków.",
+    "errorImageType": "Można dodać tylko obrazy PNG, JPEG lub WebP.",
+    "errorImageSize": "Każdy obraz może mieć najwyżej {size} MB.",
+    "errorTooMany": "Możesz dodać najwyżej {count} obrazy.",
+    "errorRateLimited": "Za dużo zgłoszeń naraz. Spróbuj ponownie później.",
+    "errorGeneric": "Zgłoszenie nie zostało wysłane. Spróbuj ponownie lub napisz na {email}.",
+    "thanksTitle": "Dziękujemy za zgłoszenie",
+    "thanksBody": "Czytamy każde zgłoszenie i dzięki nim ulepszamy wasfun.lol.",
+    "thanksHome": "Wróć na stronę główną",
+    "thanksAnother": "Wyślij kolejne zgłoszenie"
   }
 }

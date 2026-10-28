@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { usePathname, Link } from "@/i18n/navigation";
 import { PLAN_TAB, isNavActive } from "@/components/ui/nav-config";
 import { useSignedIn } from "@/lib/plans/usePlan";
+import { useSessionHint } from "@/lib/auth/useSessionHint";
 
 const TABS = [
   { href: "/", key: "home", match: [] as string[] },
@@ -22,6 +23,7 @@ const MORE_LINKS = [
   { href: "/advisor", key: "advisor" },
   { href: "/membership", key: "membership" },
   { href: "/account", key: "account" },
+  { href: "/feedback", key: "feedback" },
 ] as const;
 
 /** Phone bottom bar (Broadcast): four sections plus a More sheet, below md. */
@@ -29,7 +31,9 @@ export function MobileTabBar() {
   const t = useTranslations("nav");
   const pathname = usePathname();
   const [moreOpen, setMoreOpen] = useState(false);
-  const signedIn = useSignedIn();
+  const serverSignedIn = useSignedIn();
+  const hint = useSessionHint();
+  const signedOut = !hint?.signedIn && serverSignedIn === false;
   // A page that lives in the More sheet lights the More tab, so the bar never shows nothing selected.
   const inMore = MORE_LINKS.some((item) => isNavActive(pathname, [item.href]));
 
@@ -69,7 +73,7 @@ export function MobileTabBar() {
                   className="flex h-[54px] items-center justify-between border-b border-[var(--color-border-default)] font-display text-[19px] font-bold uppercase leading-none tracking-[.06em] text-[var(--color-text-primary)]"
                 >
                   {/* Signed out, the account row is where you sign in: say so. */}
-                  {item.key === "account" && signedIn === false ? t("signIn") : t(item.key)}
+                  {item.key === "account" && signedOut ? t("signIn") : t(item.key)}
                   {here && <span aria-hidden="true" className="h-1.5 w-1.5 bg-[var(--color-neon-primary)]" />}
                 </Link>
               );

@@ -26,6 +26,7 @@
     "mainNav": "주 메뉴",
     "sectionsNav": "섹션",
     "overlay": "오버레이",
+    "feedback": "개선에 참여하기",
     "signIn": "로그인"
   },
   "home": {
@@ -1027,7 +1028,8 @@
     "historyRow": "{round}라운드 · {mode} · {date}",
     "overlayTitle": "오버레이",
     "overlayHasAccess": "내 계정으로 Windows 오버레이를 다운로드할 수 있습니다.",
-    "overlayOpen": "오버레이로 이동"
+    "overlayOpen": "오버레이로 이동",
+    "accountSlow": "계정을 제때 불러오지 못했습니다. 페이지를 새로고침해 다시 시도하세요."
   },
   "companion": {
     "title": "컴패니언",
@@ -1443,7 +1445,9 @@
     "headlinersTitle": "헤드라이너",
     "headlinersBody": "아수라장의 모든 밴드와 각 밴드가 게임에 더하는 규칙.",
     "overlayTitle": "오버레이",
-    "overlayBody": "게임 중 증강 카드에 등급을 표시합니다. Windows용, 테스트 기간 동안 무료입니다."
+    "overlayBody": "게임 중 증강 카드에 등급을 표시합니다. Windows용, 테스트 기간 동안 무료입니다.",
+    "feedbackTitle": "개선에 참여하기",
+    "feedbackBody": "버그를 신고하거나 아이디어를 제안하세요. 스크린샷도 첨부할 수 있습니다."
   },
   "bc": {
     "rarity": {
@@ -1813,5 +1817,34 @@
   },
   "gameText": {
     "keywordOnHit": "적중 시 효과"
+  },
+  "feedback": {
+    "title": "개선에 참여하기",
+    "lead": "버그를 발견했거나 아이디어가 있나요? 여기에서 알려 주세요. 모든 제보를 읽습니다.",
+    "unavailable": "제보 양식이 아직 열리지 않았습니다. 대신 이메일로 보내 주세요:",
+    "kindLabel": "제보 유형",
+    "kind_bug": "고장 났어요",
+    "kind_idea": "아이디어",
+    "kind_other": "기타",
+    "messageLabel": "제보 내용",
+    "messagePlaceholder": "무엇을 했는지, 무엇을 기대했는지, 실제로 어떻게 됐는지 적어 주세요.",
+    "imagesLabel": "스크린샷 (선택)",
+    "imagesHelp": "최대 {count}장, 장당 {size}MB까지. PNG, JPEG, WebP 지원.",
+    "addImages": "이미지 추가",
+    "removeImage": "삭제",
+    "imageAlt": "스크린샷 {n}",
+    "privacyNote": "비밀번호나 개인 정보는 적지 마세요. 제보와 스크린샷은 wasfun.lol 팀만 볼 수 있습니다.",
+    "submit": "제보 보내기",
+    "sending": "보내는 중…",
+    "errorTooShort": "{min}자 이상 입력해 주세요.",
+    "errorImageType": "PNG, JPEG, WebP 이미지만 추가할 수 있습니다.",
+    "errorImageSize": "이미지는 장당 {size}MB 이하여야 합니다.",
+    "errorTooMany": "이미지는 최대 {count}장까지 추가할 수 있습니다.",
+    "errorRateLimited": "지금은 제보가 너무 많습니다. 잠시 후 다시 시도해 주세요.",
+    "errorGeneric": "제보가 전송되지 않았습니다. 다시 시도하거나 {email}로 이메일을 보내 주세요.",
+    "thanksTitle": "제보해 주셔서 감사합니다",
+    "thanksBody": "모든 제보를 읽고 wasfun.lol을 더 좋게 만드는 데 사용합니다.",
+    "thanksHome": "홈으로",
+    "thanksAnother": "다른 제보 보내기"
   }
 }

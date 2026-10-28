@@ -270,8 +270,9 @@ export default async function AugmentDetailPage({
               LoL Wiki ↗
             </a>
           </div>
-          <div className="mt-[22px] flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
-            <div className="flex min-w-0 flex-wrap items-end gap-[22px]">
+          {/* Both columns start on one line; the icon centres on the name block; the stat column keeps one right edge. */}
+          <div className="mt-[22px] flex flex-wrap items-start justify-between gap-x-10 gap-y-6">
+            <div className="flex min-w-0 flex-wrap items-center gap-[22px]">
               <span className="md:hidden">
                 <AugmentIcon src={augment.icon} name={augmentName} rarity={augment.rarity} label={rarityLabel[augment.rarity]} note={iconNote} retired={!live} size={76} />
               </span>
@@ -307,37 +308,35 @@ export default async function AugmentDetailPage({
                 <AlsoCalled kind="augments" entityKey={augment.slug} locale={locale} />
               </div>
             </div>
-            <div className="flex flex-col items-start gap-2.5">
+            <div className="flex flex-col items-start gap-2.5 max-md:w-full md:items-end">
               {stat && (stat.wr != null || stat.pr != null) && (
-                <div className="bc-stats">
-                  <div className="px-5 pb-3.5 pt-3">
+                <div className="bc-stats max-md:w-full [&>*]:flex-auto">
+                  {/* Phones: the box spans the content width, and if the grade wraps under the rates each part fills its row (no empty cell). */}
+                  <div className="px-4 pb-3.5 pt-3 sm:px-5">
                     <div className="flex items-baseline gap-2">
                       <span className="font-display text-[44px] font-extrabold leading-none text-[var(--color-text-primary)] tabular">
                         {stat.wr != null ? stat.wr.toFixed(1) : "—"}
                         {stat.wr != null && <span className="text-[22px] text-[var(--color-text-muted)]">%</span>}
                       </span>
                       <span className="font-display text-sm font-bold leading-none tracking-[.1em] text-[var(--color-text-muted)]">{tb("wr")}</span>
-                    </div>
-                    <div className="mt-3 flex flex-col gap-[7px] font-display text-[13px] font-bold uppercase leading-none tracking-[.06em]">
+                      {/* The win-rate change sits beside the rate it belongs to; the pick-rate row below carries its own. */}
                       {stat.wrDay != null && (
-                        <span className="flex items-center gap-2">
-                          <span className="min-w-[56px] text-[var(--color-text-muted)]" title={deltaTitle ?? undefined}>
-                            Δ<span className="sr-only">{deltaTitle}</span>
-                          </span>
+                        <span className="font-display text-[13px] font-bold leading-none tracking-[.06em]">
                           <Delta value={stat.wrDay} className="text-[13px]" title={deltaTitle ?? undefined} />
-                        </span>
-                      )}
-                      {stat.pr != null && (
-                        <span className="flex items-center gap-2">
-                          <span className="min-w-[56px] text-[var(--color-text-muted)]">{tb("pr")}</span>
-                          <span className="text-[var(--color-text-secondary)]">{stat.pr.toFixed(1)}%</span>
-                          <Delta value={stat.prDay} className="text-[13px]" />
+                          {deltaTitle && <span className="sr-only">{deltaTitle}</span>}
                         </span>
                       )}
                     </div>
+                    {stat.pr != null && (
+                      <div className="mt-3 flex items-baseline gap-2 font-display text-[13px] font-bold uppercase leading-none tracking-[.06em]">
+                        <span className="text-[var(--color-text-muted)]">{tb("pr")}</span>
+                        <span className="text-[var(--color-text-secondary)] tabular">{stat.pr.toFixed(1)}%</span>
+                        <Delta value={stat.prDay} className="text-[13px]" title={deltaTitle ?? undefined} />
+                      </div>
+                    )}
                   </div>
                   {graded && (
-                    <div className="flex flex-col justify-between px-5 pb-3.5 pt-3">
+                    <div className="flex flex-col justify-between px-4 pb-3.5 pt-3 sm:px-5">
                       <LetterChip
                         letter={graded.letter}
                         thin={graded.outlined}
@@ -356,7 +355,7 @@ export default async function AugmentDetailPage({
                 {clocks.structuralPatch && tChamp("patchLabel", { patch: clocks.structuralPatch })}
                 {stat && statsDate && <>{clocks.structuralPatch && " · "}{tb("statsUpdated", { date: statsDate })}</>}
               </StatsFreshLine>
-              {stat && <p className="text-[12.5px] font-medium text-[var(--color-text-muted)]">{tl("acrossAll")}</p>}
+              {stat && <p className="text-[12.5px] font-medium text-[var(--color-text-muted)] md:text-right">{tl("acrossAll")}</p>}
             </div>
           </div>
         </section>

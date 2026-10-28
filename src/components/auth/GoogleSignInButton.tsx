@@ -16,6 +16,7 @@ import {
 } from "@/lib/auth/google-identity";
 import { createClient } from "@/lib/supabase/client";
 import { track } from "@/lib/analytics";
+import { refreshPlan } from "@/lib/plans/usePlan";
 
 type GoogleSignInButtonProps = {
   next: string;
@@ -68,6 +69,7 @@ export function GoogleSignInButton({
           noncePair && noncePair !== "unsupported" ? { nonce: noncePair.nonce } : {},
         );
         track("signup_complete");
+        refreshPlan();
         router.push(nextPath);
         router.refresh();
       } catch (error) {

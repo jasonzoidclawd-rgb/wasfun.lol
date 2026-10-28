@@ -1,0 +1,144 @@
+import { beforeEach, describe, expect, test } from "vitest";
+import { resetRateLimits } from "../api/rate-limit";
+import {
+  DAILY_CAP,
+  FEEDBACK_LIMIT,
+  IMAGE_MAX_BYTES,
+  MAX_IMAGES,
+  handleFeedback,
+  issueBody,
+  sniffImage,
+  type FeedbackDeps,
+  type FeedbackReport,
+} from "../feedback/report";
+
+const PNG = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 0]);
+const JPEG = new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 0, 0]);
+
+function fakeDeps(overrides: Partial<FeedbackDeps> = {}) {
+  const calls = { images: [] as string[], issues: [] as { title: string; body: string; labels: string[] }[] };
+  const deps: FeedbackDeps = {
+    enabled: () => true,
+    countToday: async () => 0,
+    putImage: async (path) => {
+      calls.images.push(path);
+      return `https://github.com/owner/repo/blob/feedback-uploads/${path}?raw=true`;
+    },
+    createIssue: async (issue) => {
+      calls.issues.push(issue);
+      return 1;
+    },
+    now: () => Date.parse("2026-10-28T12:00:00Z"),
+    ...overrides,
+  };
+  return { deps, calls };
+}
+
+function post(fields: Record<string, string>, images: Uint8Array[] = [], address = "203.0.113.7"): Request {
+  const form = new FormData();
+  for (const [key, value] of Object.entries(fields)) form.set(key, value);
+  images.forEach((bytes, i) => form.append("images", new Blob([bytes as BlobPart]), `shot-${i}.png`));
+  return new Request("https://wasfun.lol/api/feedback", { method: "POST", body: form, headers: { "x-forwarded-for": address } });
+}
+
+const valid = { kind: "bug", message: "The augment page shows no win rates for Ahri.", locale: "zh-TW", page: "/zh-TW/augments" };
+
+beforeEach(() => resetRateLimits());
+
+describe("handleFeedback", () => {
+  test("files one issue with the screenshots stored first", async () => {
+    const { deps, calls } = fakeDeps();
+    const response = await handleFeedback(post(valid, [PNG, JPEG]), deps);
+    expect(response.status).toBe(200);
+    expect(calls.images).toHaveLength(2);
+    expect(calls.images[0]).toMatch(/^reports\/2026-10-28\/2026-10-28-[0-9a-f]{8}-1\.png$/);
+    expect(calls.images[1]).toMatch(/-2\.jpg$/);
+    expect(calls.issues).toHaveLength(1);
+    expect(calls.issues[0].title).toBe("[Visitor Bug] The augment page shows no win rates for Ahri.");
+    expect(calls.issues[0].labels).toEqual(["visitor-report", "bug"]);
+    expect(calls.issues[0].body).toContain("![screenshot 2](https://github.com/owner/repo/blob/feedback-uploads/");
+    expect(calls.issues[0].body).toContain("- Page: `/zh-TW/augments`");
+  });
+
+  test("is off, and files nothing, until the token is set", async () => {
+    const { deps, calls } = fakeDeps({ enabled: () => false });
+    expect((await handleFeedback(post(valid), deps)).status).toBe(503);
+    expect(calls.issues).toHaveLength(0);
+  });
+
+  test("refuses a short message, an unknown kind, too many images and a non-image", async () => {
+    const { deps, calls } = fakeDeps();
+    expect((await handleFeedback(post({ ...valid, message: "broken" }, [], "1.1.1.1"), deps)).status).toBe(400);
+    expect((await handleFeedback(post({ ...valid, kind: "spam" }, [], "1.1.1.2"), deps)).status).toBe(400);
+    const many = Array.from({ length: MAX_IMAGES + 1 }, () => PNG);
+    expect((await handleFeedback(post(valid, many, "1.1.1.3"), deps)).status).toBe(400);
+    expect((await handleFeedback(post(valid, [new TextEncoder().encode("<svg onload=alert(1)>")], "1.1.1.4"), deps)).status).toBe(400);
+    const big = new Uint8Array(IMAGE_MAX_BYTES + 1);
+    big.set(PNG);
+    expect((await handleFeedback(post(valid, [big], "1.1.1.5"), deps)).status).toBe(413);
+    expect(calls.issues).toHaveLength(0);
+  });
+
+  test("answers a bot that filled the hidden field as a success and files nothing", async () => {
+    const { deps, calls } = fakeDeps();
+    const response = await handleFeedback(post({ ...valid, website: "http://spam.example" }), deps);
+    expect(response.status).toBe(200);
+    expect(calls.issues).toHaveLength(0);
+  });
+
+  test("limits each address and stops at the daily cap", async () => {
+    const { deps } = fakeDeps();
+    for (let i = 0; i < FEEDBACK_LIMIT.limit; i += 1) expect((await handleFeedback(post(valid), deps)).status).toBe(200);
+    expect((await handleFeedback(post(valid), deps)).status).toBe(429);
+
+    const capped = fakeDeps({ countToday: async () => DAILY_CAP });
+    expect((await handleFeedback(post(valid, [], "198.51.100.1"), capped.deps)).status).toBe(429);
+    expect(capped.calls.issues).toHaveLength(0);
+  });
+
+  test("says the filing failed when GitHub does", async () => {
+    const { deps } = fakeDeps({
+      createIssue: async () => {
+        throw new Error("GitHub answered 500");
+      },
+    });
+    expect((await handleFeedback(post(valid), deps)).status).toBe(502);
+  });
+
+  test("drops a page or language that is not a plain site path or language code", async () => {
+    const { deps, calls } = fakeDeps();
+    await handleFeedback(post({ ...valid, page: "https://evil.example/x", locale: "<b>" }), deps);
+    expect(calls.issues[0].body).toContain("- Page: unknown");
+    expect(calls.issues[0].body).toContain("- Language: unknown");
+  });
+});
+
+describe("issueBody", () => {
+  const report: FeedbackReport = {
+    id: "2026-10-28-abcd1234",
+    kind: "idea",
+    message: "Ping @jasonzoidclawd-rgb ``` </details> ![x](https://evil.example/t.png)",
+    page: null,
+    locale: "en",
+    userAgent: "Mozilla/5.0",
+    images: [],
+  };
+
+  test("quotes the visitor's text in a fence it cannot close", () => {
+    const body = issueBody(report, []);
+    const fence = body.match(/^(`{4,})text$/m)?.[1];
+    expect(fence).toBeDefined();
+    expect(fence!.length).toBeGreaterThan(3);
+    const start = body.indexOf(`${fence}text\n`) + fence!.length + 5;
+    expect(body.slice(start, body.indexOf(`\n${fence}`, start))).toBe(report.message);
+  });
+});
+
+describe("sniffImage", () => {
+  test("reads the type from the bytes", () => {
+    expect(sniffImage(PNG)).toBe("png");
+    expect(sniffImage(JPEG)).toBe("jpeg");
+    expect(sniffImage(new TextEncoder().encode("RIFF\0\0\0\0WEBPVP8 "))).toBe("webp");
+    expect(sniffImage(new TextEncoder().encode("GIF89a"))).toBeNull();
+  });
+});

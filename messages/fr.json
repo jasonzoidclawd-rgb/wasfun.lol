@@ -26,6 +26,7 @@
     "mainNav": "Principal",
     "sectionsNav": "Rubriques",
     "overlay": "Overlay",
+    "feedback": "Aidez-nous à nous améliorer",
     "signIn": "Se connecter"
   },
   "footer": {
@@ -1108,7 +1109,8 @@
     "historyRow": "Manche {round} · {mode} · {date}",
     "overlayTitle": "Overlay",
     "overlayHasAccess": "Votre compte peut télécharger l'overlay Windows.",
-    "overlayOpen": "Aller à l'overlay"
+    "overlayOpen": "Aller à l'overlay",
+    "accountSlow": "Votre compte n'a pas pu être chargé à temps. Rechargez la page pour réessayer."
   },
   "companion": {
     "title": "Compagnon",
@@ -1443,7 +1445,9 @@
     "headlinersTitle": "Têtes d'affiche",
     "headlinersBody": "Chaque groupe de Mayhem et la règle qu'il ajoute à la partie.",
     "overlayTitle": "Overlay",
-    "overlayBody": "Des notes sur vos cartes d'augment en jeu, pour Windows. Gratuit pendant la phase de test."
+    "overlayBody": "Des notes sur vos cartes d'augment en jeu, pour Windows. Gratuit pendant la phase de test.",
+    "feedbackTitle": "Aidez-nous à nous améliorer",
+    "feedbackBody": "Signalez un bug ou proposez une idée, avec des captures d'écran si vous voulez."
   },
   "bc": {
     "rarity": {
@@ -1813,5 +1817,34 @@
   },
   "gameText": {
     "keywordOnHit": "À l'impact"
+  },
+  "feedback": {
+    "title": "Aidez-nous à nous améliorer",
+    "lead": "Vous avez trouvé un bug ou avez une idée ? Dites-le-nous ici. Nous lisons chaque message.",
+    "unavailable": "Le formulaire n'est pas encore ouvert. Écrivez-nous plutôt par e-mail :",
+    "kindLabel": "De quoi s'agit-il ?",
+    "kind_bug": "Quelque chose ne marche pas",
+    "kind_idea": "Une idée",
+    "kind_other": "Autre chose",
+    "messageLabel": "Votre message",
+    "messagePlaceholder": "Ce que vous avez fait, ce que vous attendiez et ce qui s'est passé à la place.",
+    "imagesLabel": "Captures d'écran (facultatif)",
+    "imagesHelp": "Jusqu'à {count} images, {size} Mo chacune. PNG, JPEG ou WebP.",
+    "addImages": "Ajouter des images",
+    "removeImage": "Retirer",
+    "imageAlt": "Capture {n}",
+    "privacyNote": "N'indiquez ni mot de passe ni informations personnelles. Seule l'équipe de wasfun.lol voit les messages et les captures.",
+    "submit": "Envoyer",
+    "sending": "Envoi…",
+    "errorTooShort": "Écrivez au moins {min} caractères.",
+    "errorImageType": "Seules les images PNG, JPEG ou WebP sont acceptées.",
+    "errorImageSize": "Chaque image doit faire {size} Mo au maximum.",
+    "errorTooMany": "Vous pouvez ajouter jusqu'à {count} images.",
+    "errorRateLimited": "Trop de messages pour le moment. Réessayez plus tard.",
+    "errorGeneric": "Votre message n'a pas été envoyé. Réessayez ou écrivez à {email}.",
+    "thanksTitle": "Merci pour votre message",
+    "thanksBody": "Nous lisons chaque message et nous en servons pour améliorer wasfun.lol.",
+    "thanksHome": "Retour à l'accueil",
+    "thanksAnother": "Envoyer un autre message"
   }
 }

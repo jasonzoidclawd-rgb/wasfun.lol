@@ -20,6 +20,7 @@ export default async function ToolsPage({ params }: { params: Promise<{ locale: 
     { href: "/advisor", title: t("advisorTitle"), body: t("advisorBody") },
     { href: "/headliners", title: t("headlinersTitle"), body: t("headlinersBody") },
     { href: "/overlay", title: t("overlayTitle"), body: t("overlayBody") },
+    { href: "/feedback", title: t("feedbackTitle"), body: t("feedbackBody") },
   ];
   return (
     <section className="mx-auto max-w-[1100px] pb-[72px] pt-[clamp(32px,5vw,52px)]">

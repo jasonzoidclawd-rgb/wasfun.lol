@@ -26,6 +26,7 @@
     "mainNav": "Principal",
     "sectionsNav": "Seções",
     "overlay": "Overlay",
+    "feedback": "Ajude-nos a melhorar",
     "signIn": "Entrar"
   },
   "footer": {
@@ -1108,7 +1109,8 @@
     "historyRow": "Rodada {round} · {mode} · {date}",
     "overlayTitle": "Overlay",
     "overlayHasAccess": "Sua conta pode baixar o overlay para Windows.",
-    "overlayOpen": "Ir para o overlay"
+    "overlayOpen": "Ir para o overlay",
+    "accountSlow": "Sua conta não carregou a tempo. Recarregue a página para tentar de novo."
   },
   "companion": {
     "title": "Companheiro",
@@ -1443,7 +1445,9 @@
     "headlinersTitle": "Headliners",
     "headlinersBody": "Cada banda do ARAM: Desordem e a regra que ela adiciona à partida.",
     "overlayTitle": "Overlay",
-    "overlayBody": "Notas nas suas cartas de Aprimoramento durante a partida, para Windows. Grátis enquanto está em teste."
+    "overlayBody": "Notas nas suas cartas de Aprimoramento durante a partida, para Windows. Grátis enquanto está em teste.",
+    "feedbackTitle": "Ajude-nos a melhorar",
+    "feedbackBody": "Relate um erro ou sugira uma ideia, com capturas de tela se quiser."
   },
   "bc": {
     "rarity": {
@@ -1813,5 +1817,34 @@
   },
   "gameText": {
     "keywordOnHit": "Ao Acertar"
+  },
+  "feedback": {
+    "title": "Ajude-nos a melhorar",
+    "lead": "Encontrou um erro ou tem uma ideia? Conte para a gente aqui. Lemos todos os relatos.",
+    "unavailable": "O formulário ainda não está aberto. Por enquanto, envie um e-mail:",
+    "kindLabel": "Sobre o que é?",
+    "kind_bug": "Algo está quebrado",
+    "kind_idea": "Uma ideia",
+    "kind_other": "Outra coisa",
+    "messageLabel": "Seu relato",
+    "messagePlaceholder": "O que você fez, o que esperava e o que aconteceu.",
+    "imagesLabel": "Capturas de tela (opcional)",
+    "imagesHelp": "Até {count} imagens de {size} MB cada. PNG, JPEG ou WebP.",
+    "addImages": "Adicionar imagens",
+    "removeImage": "Remover",
+    "imageAlt": "Captura {n}",
+    "privacyNote": "Não inclua senhas nem dados pessoais. Só a equipe do wasfun.lol vê os relatos e as capturas.",
+    "submit": "Enviar relato",
+    "sending": "Enviando…",
+    "errorTooShort": "Escreva pelo menos {min} caracteres.",
+    "errorImageType": "Só é possível adicionar imagens PNG, JPEG ou WebP.",
+    "errorImageSize": "Cada imagem deve ter no máximo {size} MB.",
+    "errorTooMany": "Você pode adicionar até {count} imagens.",
+    "errorRateLimited": "Relatos demais no momento. Tente de novo mais tarde.",
+    "errorGeneric": "Seu relato não foi enviado. Tente de novo ou escreva para {email}.",
+    "thanksTitle": "Obrigado pelo seu relato",
+    "thanksBody": "Lemos todos os relatos e usamos cada um para melhorar o wasfun.lol.",
+    "thanksHome": "Voltar ao início",
+    "thanksAnother": "Enviar outro relato"
   }
 }

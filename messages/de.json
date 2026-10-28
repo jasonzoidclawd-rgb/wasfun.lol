@@ -26,6 +26,7 @@
     "mainNav": "Hauptmenü",
     "sectionsNav": "Bereiche",
     "overlay": "Overlay",
+    "feedback": "Hilf uns, besser zu werden",
     "signIn": "Anmelden"
   },
   "footer": {
@@ -1108,7 +1109,8 @@
     "historyRow": "Runde {round} · {mode} · {date}",
     "overlayTitle": "Overlay",
     "overlayHasAccess": "Mit deinem Konto kannst du das Windows-Overlay herunterladen.",
-    "overlayOpen": "Zum Overlay"
+    "overlayOpen": "Zum Overlay",
+    "accountSlow": "Dein Konto wurde nicht rechtzeitig geladen. Lade die Seite neu, um es noch einmal zu versuchen."
   },
   "companion": {
     "title": "Begleiter",
@@ -1443,7 +1445,9 @@
     "headlinersTitle": "Headliner",
     "headlinersBody": "Jede Chaos-Band und die Regel, die sie einem Spiel hinzufügt.",
     "overlayTitle": "Overlay",
-    "overlayBody": "Bewertungen auf deinen Augmentierungskarten im Spiel, für Windows. Kostenlos während der Testphase."
+    "overlayBody": "Bewertungen auf deinen Augmentierungskarten im Spiel, für Windows. Kostenlos während der Testphase.",
+    "feedbackTitle": "Hilf uns, besser zu werden",
+    "feedbackBody": "Melde einen Fehler oder schlage eine Idee vor, gern mit Screenshots."
   },
   "bc": {
     "rarity": {
@@ -1813,5 +1817,34 @@
   },
   "gameText": {
     "keywordOnHit": "Treffereffekt"
+  },
+  "feedback": {
+    "title": "Hilf uns, besser zu werden",
+    "lead": "Einen Fehler gefunden oder eine Idee? Sag es uns hier. Wir lesen jede Meldung.",
+    "unavailable": "Das Formular ist noch nicht freigeschaltet. Schreib uns bitte stattdessen eine E-Mail:",
+    "kindLabel": "Worum geht es?",
+    "kind_bug": "Etwas ist kaputt",
+    "kind_idea": "Eine Idee",
+    "kind_other": "Etwas anderes",
+    "messageLabel": "Deine Meldung",
+    "messagePlaceholder": "Was du gemacht hast, was du erwartet hast und was stattdessen passiert ist.",
+    "imagesLabel": "Screenshots (optional)",
+    "imagesHelp": "Bis zu {count} Bilder, je {size} MB. PNG, JPEG oder WebP.",
+    "addImages": "Bilder hinzufügen",
+    "removeImage": "Entfernen",
+    "imageAlt": "Screenshot {n}",
+    "privacyNote": "Bitte keine Passwörter oder persönlichen Daten angeben. Meldungen und Screenshots sieht nur das Team von wasfun.lol.",
+    "submit": "Meldung senden",
+    "sending": "Wird gesendet…",
+    "errorTooShort": "Bitte schreib mindestens {min} Zeichen.",
+    "errorImageType": "Nur PNG-, JPEG- oder WebP-Bilder sind möglich.",
+    "errorImageSize": "Jedes Bild darf höchstens {size} MB groß sein.",
+    "errorTooMany": "Du kannst bis zu {count} Bilder hinzufügen.",
+    "errorRateLimited": "Gerade kommen zu viele Meldungen an. Bitte versuch es später noch einmal.",
+    "errorGeneric": "Deine Meldung wurde nicht gesendet. Versuch es noch einmal oder schreib an {email}.",
+    "thanksTitle": "Danke für deine Meldung",
+    "thanksBody": "Wir lesen jede Meldung und machen wasfun.lol damit besser.",
+    "thanksHome": "Zur Startseite",
+    "thanksAnother": "Noch eine Meldung senden"
   }
 }

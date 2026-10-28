@@ -26,6 +26,7 @@
     "mainNav": "Main",
     "sectionsNav": "Sections",
     "overlay": "Overlay",
+    "feedback": "Help us improve",
     "signIn": "Sign in"
   },
   "footer": {
@@ -1108,7 +1109,8 @@
     "historyRow": "Round {round} · {mode} · {date}",
     "overlayTitle": "Overlay",
     "overlayHasAccess": "Your account can download the Windows overlay.",
-    "overlayOpen": "Go to the overlay"
+    "overlayOpen": "Go to the overlay",
+    "accountSlow": "Your account didn't load in time. Reload the page to try again."
   },
   "companion": {
     "title": "Companion",
@@ -1443,7 +1445,9 @@
     "headlinersTitle": "Headliners",
     "headlinersBody": "Every Mayhem band and the rule it adds to a game.",
     "overlayTitle": "Overlay",
-    "overlayBody": "Grades on your augment cards in game, for Windows. Free while in testing."
+    "overlayBody": "Grades on your augment cards in game, for Windows. Free while in testing.",
+    "feedbackTitle": "Help us improve",
+    "feedbackBody": "Report a bug or suggest an idea, with screenshots if you like."
   },
   "bc": {
     "rarity": {
@@ -1813,5 +1817,34 @@
   },
   "gameText": {
     "keywordOnHit": "On-Hit"
+  },
+  "feedback": {
+    "title": "Help us improve",
+    "lead": "Found a bug or have an idea? Tell us here. We read every report.",
+    "unavailable": "The report form is not open yet. Please email us instead:",
+    "kindLabel": "What is it about?",
+    "kind_bug": "Something is broken",
+    "kind_idea": "An idea",
+    "kind_other": "Something else",
+    "messageLabel": "Your report",
+    "messagePlaceholder": "What you did, what you expected, and what happened instead.",
+    "imagesLabel": "Screenshots (optional)",
+    "imagesHelp": "Up to {count} images, {size} MB each. PNG, JPEG or WebP.",
+    "addImages": "Add images",
+    "removeImage": "Remove",
+    "imageAlt": "Screenshot {n}",
+    "privacyNote": "Please leave out passwords and personal details. Only the wasfun.lol team sees reports and screenshots.",
+    "submit": "Send report",
+    "sending": "Sending…",
+    "errorTooShort": "Please write at least {min} characters.",
+    "errorImageType": "Only PNG, JPEG or WebP images can be added.",
+    "errorImageSize": "Each image must be {size} MB or smaller.",
+    "errorTooMany": "You can add up to {count} images.",
+    "errorRateLimited": "Too many reports right now. Please try again later.",
+    "errorGeneric": "Your report did not go through. Please try again, or email {email}.",
+    "thanksTitle": "Thank you for your report",
+    "thanksBody": "We read every report and use it to make wasfun.lol better.",
+    "thanksHome": "Back to home",
+    "thanksAnother": "Send another report"
   }
 }

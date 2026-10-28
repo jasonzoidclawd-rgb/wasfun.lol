@@ -126,7 +126,7 @@ def tencent_augment_names(feed: dict | None, augment_list: dict | None = None) -
     out: dict[str, list[dict]] = {}
     for row in (augment_list or {}).get("augments") or []:
         if row.get("augmentId") and row.get("name"):
-            out.setdefault(row["augmentId"], []).append({"keywords": [row["name"]], "source": "tencent:kiwi_augments"})
+            out.setdefault(row["augmentId"], []).append({"names": [row["name"]], "source": "tencent:kiwi_augments"})
     for augment_id, row in ((feed or {}).get("augments") or {}).items():
         names = [n for n in row.get("matchedNames") or [] if isinstance(n, str) and n.strip()]
         if names:
@@ -136,7 +136,7 @@ def tencent_augment_names(feed: dict | None, augment_list: dict | None = None) -
 
 def tencent_item_names(item_list: dict | None) -> dict[str, dict]:
     """Item names on Tencent's client plus Tencent's search keywords (金身, 羊刀, pinyin)."""
-    return {str(row["itemId"]): {"keywords": [row["name"], *row.get("keywords", [])], "source": "tencent:items"}
+    return {str(row["itemId"]): {"names": [row["name"]], "keywords": row.get("keywords", []), "source": "tencent:items"}
             for row in (item_list or {}).get("items") or [] if row.get("itemId") and row.get("name")}
 
 
@@ -168,6 +168,11 @@ def _derived(code: str, kind: str, record: dict, tencent_entry: dict | list | No
         if hero:
             text = s2t(hero) if code == "zh-TW" else hero
             out.append({"alias": text, "kind": "hero-name", "source": f"{source} title{converted}"})
+        # The name on Tencent's client is mainland China's official name, so
+        # it sits with the other region's names, out of the title slot.
+        for name in tencent_entry.get("names", []):
+            text = s2t(name) if code == "zh-TW" else name
+            out.append({"alias": text, "kind": "cross-region", "source": f"{source} name{converted}"})
         for keyword in tencent_entry.get("keywords", []):
             # Keywords mix the hero's names, nicknames and pinyin shorthands
             # (ys, jfjh). Only whole Chinese names of two or more characters
