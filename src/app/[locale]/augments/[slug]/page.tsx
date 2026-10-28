@@ -335,18 +335,22 @@ export default async function AugmentDetailPage({
                       </div>
                     )}
                   </div>
-                  {graded && (
+                  {(stat.tier || graded) && (
                     <div className="flex flex-col justify-between px-4 pb-3.5 pt-3 sm:px-5">
-                      <LetterChip
-                        letter={graded.letter}
-                        thin={graded.outlined}
-                        size="lg"
-                        label={tp(graded.outlined ? "gradeLabelThin" : "gradeLabel", { letter: graded.letter })}
-                      />
-                      <div className="mt-3 font-display text-[13px] font-bold uppercase leading-none tracking-[.06em] text-[var(--color-text-secondary)] tabular">
-                        {`${lift > 0 ? "+" : lift < 0 ? "−" : ""}${Math.abs(lift)}`}{" "}
-                        <span className="text-[var(--color-text-muted)]">{t("detailVsRarity", { rarity: rarityLabel[augment.rarity] })}</span>
-                      </div>
+                      {stat.tier && (
+                        <LetterChip
+                          letter={stat.tier}
+                          thin={stat.thin}
+                          size="lg"
+                          label={tp(stat.thin ? "gradeLabelThin" : "gradeLabel", { letter: stat.tier })}
+                        />
+                      )}
+                      {graded && (
+                        <div className="mt-3 font-display text-[13px] font-bold uppercase leading-none tracking-[.06em] text-[var(--color-text-secondary)] tabular">
+                          {`${lift > 0 ? "+" : lift < 0 ? "−" : ""}${Math.abs(lift)}`}{" "}
+                          <span className="text-[var(--color-text-muted)]">{t("detailVsRarity", { rarity: rarityLabel[augment.rarity] })}</span>
+                        </div>
+                      )}
                     </div>
                   )}
                 </div>

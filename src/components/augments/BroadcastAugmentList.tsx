@@ -12,7 +12,7 @@ import { ChangeBadge, Delta, DeltaHead } from "@/components/ui/broadcast";
 import { LetterChip } from "@/components/grades/LetterChip";
 import type { AugmentChange } from "@/lib/augments/broadcast-stats";
 import { byRate } from "@/lib/augments/list-order";
-import type { Letter } from "@/lib/score/grade";
+import type { TierLetter } from "@/lib/stats/tier-letter";
 
 export type AugmentListRow = {
   slug: string;
@@ -32,8 +32,8 @@ export type AugmentListRow = {
   prDay: number | null;
   /** measured on fewer games than the "not enough data" floor: dimmed and ranked last */
   thin: boolean;
-  /** the tier list's letter across all champions (tag metadata); null when ungraded or not live */
-  letter: Letter | null;
+  /** the provider's tier across all champions, S+ to C (tag metadata); null when it gave none or the row is not live */
+  letter: TierLetter | null;
   outlined: boolean;
   changes: AugmentChange[];
 };

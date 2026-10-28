@@ -44,7 +44,7 @@ describe("buildChampionPlan reasons", () => {
     boots: [],
     builds: [],
   } as unknown as PickPayload;
-  const stats = { patch: "26.21", dataDate: "2026-10-25", byId: new Map([["X", { wr: 51, pr: 1, wrDay: null, prDay: null, thin: false }]]) } as unknown as AugmentStats;
+  const stats = { patch: "26.21", dataDate: "2026-10-25", byId: new Map([["X", { wr: 51, pr: 1, wrDay: null, prDay: null, thin: false, tier: null }]]) } as unknown as AugmentStats;
   const base = {
     payload,
     championKit: ["attack"],

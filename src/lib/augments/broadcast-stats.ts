@@ -28,11 +28,12 @@ import { augmentStatsEnabled } from "@/lib/stats/kill-switch";
 import { criticalZ, patchDataState } from "@/lib/score/movers";
 import { sameRelease } from "@/lib/patch";
 import { PICK_MIN_GAMES } from "@/lib/augments/pick-stages";
+import { tierLetter, type TierLetter } from "@/lib/stats/tier-letter";
 import { MAX_COMPARE_GAP_DAYS, previousSnapshotDays } from "@/lib/stats/snapshot-days";
 
 const DATA = path.join(process.cwd(), "data", "internal");
 
-type StatsRow = { augmentId?: string; sourceSlug?: string; name?: string; winRate: number | null; pickRate: number | null; availability?: string; games?: number | null };
+type StatsRow = { augmentId?: string; sourceSlug?: string; name?: string; winRate: number | null; pickRate: number | null; availability?: string; games?: number | null; sourceTier?: number | null };
 type StatsFeed = { dataDate?: string; patch?: string; provenance?: { provider?: string }; rows: StatsRow[] };
 
 export type AugmentStat = {
@@ -45,6 +46,8 @@ export type AugmentStat = {
   prDay: number | null;
   /** measured on fewer games than the "not enough data" floor; unknown games are never thin */
   thin: boolean;
+  /** the provider's tier across all champions as S+ to C, the scale champion pages use; null when the feed gives none */
+  tier: TierLetter | null;
 };
 
 export type AugmentStats = {
@@ -120,6 +123,7 @@ export function buildAugmentStats(feed: StatsFeed, previous: StatsFeed | null, p
       wrDay: diff(r.winRate, p?.winRate),
       prDay: diff(r.pickRate, p?.pickRate),
       thin: typeof r.games === "number" && r.games < PICK_MIN_GAMES,
+      tier: tierLetter(r.sourceTier),
     });
   }
   return { patch: feed.patch ?? null, dataDate: feed.dataDate ?? null, previousDate: samePatch ? (previous!.dataDate ?? null) : null, byId };
