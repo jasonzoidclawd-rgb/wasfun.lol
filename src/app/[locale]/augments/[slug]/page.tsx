@@ -436,24 +436,6 @@ export default async function AugmentDetailPage({
           </div>
 
           <aside className="flex min-w-0 flex-[1_1_340px] flex-col gap-10">
-            {who?.available && statId ? (
-              <AugmentChampions
-                augmentId={statId}
-                name={augmentName}
-                more={who.strongCount > who.best.length || who.weakCount > who.worst.length}
-                baseline={who.baseline}
-                offered={who.offered}
-                best={who.best}
-                worst={who.worst}
-                rounds={who.rounds}
-                champions={whoChampions}
-              />
-            ) : (
-              <p className="text-[14.5px] leading-normal text-[var(--color-text-secondary)]">
-                {!live ? tl("synRetired") : who && !who.available && who.reason === "no-champion-rates" ? tl("synNoChampionRates") : tl("synNoStats")}
-              </p>
-            )}
-
             {/* ─── v3: the augment's letter across all champions ─── */}
             <section aria-labelledby="augment-grade">
               <h2 id="augment-grade" className="bc-label">{tt("detailHeading")}</h2>
@@ -475,6 +457,27 @@ export default async function AugmentDetailPage({
               )}
             </section>
           </aside>
+        </div>
+
+        {/* ─── Who should take it: across the page, strong and weak side by side ─── */}
+        <div className="mt-10 border-t border-[var(--color-border-default)] pt-8">
+          {who?.available && statId ? (
+            <AugmentChampions
+              augmentId={statId}
+              name={augmentName}
+              more={who.strongCount > who.best.length || who.weakCount > who.worst.length}
+              baseline={who.baseline}
+              offered={who.offered}
+              best={who.best}
+              worst={who.worst}
+              rounds={who.rounds}
+              champions={whoChampions}
+            />
+          ) : (
+            <p className="text-[14.5px] leading-normal text-[var(--color-text-secondary)]">
+              {!live ? tl("synRetired") : who && !who.available && who.reason === "no-champion-rates" ? tl("synNoChampionRates") : tl("synNoStats")}
+            </p>
+          )}
         </div>
         <div className="mt-10">
           <V3AdSlot slot="v3-augment" />
