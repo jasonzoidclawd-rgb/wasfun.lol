@@ -241,6 +241,18 @@ body {
   .tier-god::after, .tier-strong::after { display: none; }
 }
 
+/* ─── Patch-change badges (ChangeBadge) ───
+   Same type as the tier badges (Oswald 700, 4px radius); the hue says what
+   changed. Violet is the site accent, so a balance change is the loud one. */
+@layer components {
+.chg-badge { display: inline-block; padding: 2px 7px; border-radius: 4px; font: 700 11.5px/16px var(--font-tier); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap;
+  color: var(--c); border: 1px solid color-mix(in srgb, var(--c) 55%, transparent); background: color-mix(in srgb, var(--c) 12%, var(--color-bg-card)); }
+.chg-balance { --c: var(--color-neon-primary); }
+.chg-hotfix { --c: #ff8c00; }
+.chg-bugfix { --c: #dcd8e4; }
+.chg-update { --c: #b9b3c6; }
+}
+
 /* ─── Augment rarity badges ─── */
 .rarity-prismatic { background: rgba(200, 150, 255, 0.15); color: var(--color-rarity-prismatic); border: 1px solid rgba(200, 150, 255, 0.4); }
 .rarity-gold      { background: rgba(255, 215, 0, 0.15);   color: var(--color-rarity-gold);      border: 1px solid rgba(255, 215, 0, 0.4); }
@@ -267,47 +279,31 @@ body {
 }
 
 /* ─── v3 grade letters ───
-   One diverging scale for every graded thing: blue above the baseline, red
-   below, gray even. Ink chosen for ≥ 4.5:1 on its fill in both themes
+   The letter wears the same badge as a champion tier (.tier-*): Oswald, the
+   chrome ring, a glow, and S spinning with a sheen. One palette for one
+   letter on every page: S orange, A blue, B green, C and D gray. LetterChip
+   adds the matching .tier-* class; this block only sizes the chip and gives
+   shape its own meaning, because colour alone must not carry the grade:
+   solid ring for well-measured, plain outline for thin data, dashed outline
+   for estimated from other champions. The ink is the grade colour lifted
+   toward white so the letter clears 4.5:1 on its tinted fill
    (src/lib/__tests__/grade-chip-contrast.test.ts). The site is dark today;
-   the light set applies under [data-theme="light"]. */
+   under [data-theme="light"] the ink is pulled toward black instead. */
 :root {
   --font-tier: var(--font-oswald), "Oswald", var(--font-display);
-  --grade-S-fill: #3987e5; --grade-S-ink: #0e1116;
-  --grade-A-fill: #1c5cab; --grade-A-ink: #ffffff;
-  --grade-B-fill: #383835; --grade-B-ink: #ffffff;
-  --grade-C-fill: #8f3534; --grade-C-ink: #ffffff;
-  --grade-D-fill: #e66767; --grade-D-ink: #0e1116;
-  --grade-open-ink: #f1f5f9; /* outlined and dashed chips: letter on the card background */
-  /* outlined chips' borders: ≥ 3:1 against the card (WCAG 1.4.11) */
-  --grade-S-edge: #3987e5; --grade-A-edge: #8ab8f0; --grade-B-edge: #9a9a95; --grade-C-edge: #f0a09e; --grade-D-edge: #e66767;
+  --grade-ink-mix: #ffffff; /* what the grade colour is mixed with to make the letter's ink */
+  --grade-ink-pct: 62%;     /* how much of the grade colour stays */
 }
-[data-theme="light"] {
-  --grade-S-fill: #1c5cab; --grade-S-ink: #ffffff;
-  --grade-A-fill: #86b6ef; --grade-A-ink: #0e1116;
-  --grade-B-fill: #d9d8d3; --grade-B-ink: #0e1116;
-  --grade-C-fill: #f2a3a0; --grade-C-ink: #0e1116;
-  --grade-D-fill: #e34948; --grade-D-ink: #0e1116;
-  --grade-open-ink: #0e1116;
-  --grade-S-edge: #1c5cab; --grade-A-edge: #2f6fbf; --grade-B-edge: #6b6b66; --grade-C-edge: #c0413f; --grade-D-edge: #c93a39;
-}
+[data-theme="light"] { --grade-ink-mix: #000000; --grade-ink-pct: 58%; }
 .grade-chip { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px;
-  border-radius: 6px; font-family: var(--font-tier); font-weight: 700; font-size: 16px; line-height: 1; flex: none; border: 2px solid transparent; }
-.grade-chip.is-S { background: var(--grade-S-fill); color: var(--grade-S-ink); }
-.grade-chip.is-A { background: var(--grade-A-fill); color: var(--grade-A-ink); }
-.grade-chip.is-B { background: var(--grade-B-fill); color: var(--grade-B-ink); }
-.grade-chip.is-C { background: var(--grade-C-fill); color: var(--grade-C-ink); }
-.grade-chip.is-D { background: var(--grade-D-fill); color: var(--grade-D-ink); }
-.grade-chip.is-open { background: transparent; color: var(--grade-open-ink); }
-.grade-chip.is-open.is-S { border-color: var(--grade-S-edge); }
-.grade-chip.is-open.is-A { border-color: var(--grade-A-edge); }
-.grade-chip.is-open.is-B { border-color: var(--grade-B-edge); }
-.grade-chip.is-open.is-C { border-color: var(--grade-C-edge); }
-.grade-chip.is-open.is-D { border-color: var(--grade-D-edge); }
+  border-radius: 6px; font-family: var(--font-tier); font-weight: 700; font-size: 16px; line-height: 1; flex: none;
+  color: color-mix(in srgb, var(--g) var(--grade-ink-pct), var(--grade-ink-mix)); }
+.grade-chip.is-open { background: transparent; border-color: var(--g); box-shadow: none; animation: none; }
+.grade-chip.is-open::after { display: none; }
 .grade-chip.is-dashed { border-style: dashed; }
-.grade-chip.is-lg { width: 44px; height: 44px; font-size: 22px; border-radius: 10px; }
+.grade-chip.is-lg { width: 44px; height: 44px; font-size: 22px; border-radius: 10px; border-width: 2px; }
 /* the letter inside an augment mention's metadata line (AugmentMeta) */
-.grade-chip.is-sm { width: 20px; height: 20px; font-size: 11.5px; border-radius: 5px; border-width: 1.5px; }
+.grade-chip.is-sm { width: 20px; height: 20px; font-size: 11.5px; border-radius: 5px; }
 
 /* No ads on the Pick screen, even if an ad script survived a client-side navigation. */
 body:has([data-pick-screen]) ins.adsbygoogle,

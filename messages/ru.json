@@ -523,6 +523,7 @@
     "detailEffect": "Эффект",
     "detailWikiNumbers": "Точные значения (LoL Wiki, на английском)",
     "detailWikiFull": "Полный текст вики (на английском)",
+    "detailWikiTranslated": "Перевод wasfun.lol с английского текста LoL Wiki.",
     "detailNoLocalText": "Внутриигрового описания этой аугментации на русском у нас пока нет. Ниже можно открыть английский текст из LoL Wiki.",
     "detailChanges": "Изменения в патчах",
     "detailVsRarity": "к среднему ({rarity})"
@@ -1486,6 +1487,7 @@
     "wr": "WR",
     "pr": "PR",
     "day": "24 ч",
+    "deltaSince": "Изменение с предыдущего обновления, {date}",
     "sincePatch": "С {patch}",
     "changeLegend": "изменение с {patch}",
     "openPlan": "Открыть план →",

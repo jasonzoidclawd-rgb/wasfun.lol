@@ -441,6 +441,7 @@
     "detailEffect": "效果",
     "detailWikiNumbers": "精確數值（LoL Wiki，英文）",
     "detailWikiFull": "完整 Wiki 說明（英文）",
+    "detailWikiTranslated": "由 wasfun.lol 譯自 LoL Wiki 英文說明。",
     "detailNoLocalText": "這個增幅裝置的遊戲內中文說明尚未收錄，下方可展開 LoL Wiki 的英文說明。",
     "detailChanges": "版本改動",
     "detailVsRarity": "對比{rarity}平均"
@@ -1486,6 +1487,7 @@
     "wr": "WR",
     "pr": "PR",
     "day": "24H",
+    "deltaSince": "較上次更新（{date}）的變化",
     "sincePatch": "較 {patch}",
     "changeLegend": "較 {patch} 的變化",
     "openPlan": "開啟攻略 →",

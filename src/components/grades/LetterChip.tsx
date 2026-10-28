@@ -1,8 +1,12 @@
 import type { Letter } from "@/lib/score/grade";
 
+/** The champion tier badge each letter wears (globals.css `.tier-*`): one palette for one letter. */
+const TIER_CLASS: Record<Letter, string> = { S: "tier-strong", A: "tier-good", B: "tier-avg", C: "tier-weak", D: "tier-weak" };
+
 /**
- * A grade letter. Shape and text carry the grade, not only colour: solid for
- * well-measured, outlined for thin data, dashed for estimated from other
+ * A grade letter, dressed as a champion tier badge (Oswald, chrome ring, the
+ * same palette). Shape and text carry the grade, not only colour: ringed for
+ * well-measured, plain outline for thin data, dashed for estimated from other
  * champions. The letter is always real text; the label says what it means.
  */
 export function LetterChip({
@@ -26,7 +30,7 @@ export function LetterChip({
   kind?: "option" | "champion";
 }) {
   const open = estimated || thin;
-  const cls = ["grade-chip", `is-${letter}`, open ? "is-open" : "", estimated ? "is-dashed" : "", size === "lg" ? "is-lg" : size === "sm" ? "is-sm" : ""]
+  const cls = ["grade-chip", TIER_CLASS[letter], `is-${letter}`, open ? "is-open" : "", estimated ? "is-dashed" : "", size === "lg" ? "is-lg" : size === "sm" ? "is-sm" : ""]
     .filter(Boolean)
     .join(" ");
   return (

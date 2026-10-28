@@ -20,7 +20,8 @@ import { AugmentIcon } from "@/components/augments/AugmentIcon";
 import { AugmentMeta } from "@/components/augments/AugmentMeta";
 import { loadAugmentTagIndex, metaFor } from "@/lib/augments/tag-meta";
 import { loadAugmentStats } from "@/lib/augments/broadcast-stats";
-import { TierLabel } from "@/components/ui/broadcast";
+import { DeltaHead, TierLabel } from "@/components/ui/broadcast";
+import { shortMonthDay } from "@/lib/i18n/short-date";
 import { isConfirmedLive } from "@/lib/augments/availability";
 import { championMovers, patchDataState, type Mover } from "@/lib/score/movers";
 import { estimateVolume } from "@/lib/score/volume";
@@ -137,6 +138,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const byId = new Map(augmentsFile.augments.filter((a) => a.augmentId).map((a) => [a.augmentId as string, a]));
   const changeList = readChanged(patch);
   const augStats = loadAugmentStats();
+  const deltaTitle = augStats?.previousDate ? tb("deltaSince", { date: shortMonthDay(augStats.previousDate, locale) }) : null;
   // each changed augment's tag carries its letter, WR and PR (null: stats off)
   const tagIndex = loadAugmentTagIndex();
   // Stats observed before the patch went live can't describe the changed augments yet.
@@ -236,7 +238,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               <span />
               <span className="bc-label grid grid-cols-[minmax(0,1fr)_38px] gap-x-2 md:grid-cols-[minmax(0,1fr)_48px]">
                 <span className="text-right text-[var(--color-text-primary)]">{tb("wr")}</span>
-                <span>{tb("day")}</span>
+                <DeltaHead title={deltaTitle} />
               </span>
             </div>
           )}

@@ -523,6 +523,7 @@
     "detailEffect": "Effect",
     "detailWikiNumbers": "Exact values (LoL Wiki, English)",
     "detailWikiFull": "Full wiki text (English)",
+    "detailWikiTranslated": "Translated by wasfun.lol from the English LoL Wiki text.",
     "detailNoLocalText": "Riot's in-game text for this augment isn't in our data yet. The English LoL Wiki text is below.",
     "detailChanges": "Patch changes",
     "detailVsRarity": "vs {rarity} avg"
@@ -1486,6 +1487,7 @@
     "wr": "WR",
     "pr": "PR",
     "day": "24H",
+    "deltaSince": "Change since the previous update, {date}",
     "sincePatch": "Since {patch}",
     "changeLegend": "change since {patch}",
     "openPlan": "Open plan →",

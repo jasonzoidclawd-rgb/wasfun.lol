@@ -13,6 +13,7 @@ import { buildPoolProfile } from "@/lib/scoring/augment-tailoring";
 import { getChampionAugmentPool } from "@/lib/scoring/pool-orchestrator";
 import { analyzeInteractions, type MechanicalInteraction, type AugmentMechanic } from "@/lib/scoring/augment-interactions";
 import { localizedDescription, localizedName } from "@/lib/i18n/localized-name";
+import { shortMonthDay } from "@/lib/i18n/short-date";
 import { buildComboTierLookup, resolveChampionCombos } from "@/lib/data/combo-lookup";
 import { readChampionsFile } from "@/lib/data/read-public-file";
 import type { Locale } from "@/i18n/routing";
@@ -542,6 +543,7 @@ export default async function ChampionPage({
         augments={overviewAugments}
         statsOn={!!augmentStats}
         ownStats={!!ownAugmentRows}
+        deltaTitle={augmentStats?.previousDate ? tb("deltaSince", { date: shortMonthDay(augmentStats.previousDate, locale) }) : null}
       />
 
       {statsDetail.performance && (

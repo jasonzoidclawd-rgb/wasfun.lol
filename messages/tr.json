@@ -523,6 +523,7 @@
     "detailEffect": "Etki",
     "detailWikiNumbers": "Kesin değerler (LoL Wiki, İngilizce)",
     "detailWikiFull": "Tam wiki metni (İngilizce)",
+    "detailWikiTranslated": "wasfun.lol tarafından LoL Wiki'nin İngilizce metninden çevrildi.",
     "detailNoLocalText": "Bu eklentinin Türkçe oyun içi metni henüz elimizde değil. İngilizce LoL Wiki metnini aşağıda açabilirsin.",
     "detailChanges": "Yama değişiklikleri",
     "detailVsRarity": "{rarity} ortalamasına göre"
@@ -1486,6 +1487,7 @@
     "wr": "KO",
     "pr": "SO",
     "day": "24S",
+    "deltaSince": "Önceki güncellemeden beri değişim, {date}",
     "sincePatch": "{patch} yamasından beri",
     "changeLegend": "{patch} yamasından beri değişim",
     "openPlan": "Planı aç →",

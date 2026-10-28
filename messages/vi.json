@@ -523,6 +523,7 @@
     "detailEffect": "Hiệu ứng",
     "detailWikiNumbers": "Giá trị chính xác (LoL Wiki, tiếng Anh)",
     "detailWikiFull": "Toàn văn wiki (tiếng Anh)",
+    "detailWikiTranslated": "wasfun.lol dịch từ văn bản tiếng Anh của LoL Wiki.",
     "detailNoLocalText": "Chúng tôi chưa có mô tả trong game bằng tiếng Việt cho lõi nâng cấp này. Bạn có thể mở bản tiếng Anh từ LoL Wiki bên dưới.",
     "detailChanges": "Thay đổi theo phiên bản",
     "detailVsRarity": "so với TB {rarity}"
@@ -1486,6 +1487,7 @@
     "wr": "WR",
     "pr": "PR",
     "day": "24H",
+    "deltaSince": "Thay đổi so với lần cập nhật trước, {date}",
     "sincePatch": "Từ bản {patch}",
     "changeLegend": "thay đổi từ bản {patch}",
     "openPlan": "Mở kế hoạch →",

@@ -523,6 +523,7 @@
     "detailEffect": "Effet",
     "detailWikiNumbers": "Valeurs exactes (LoL Wiki, en anglais)",
     "detailWikiFull": "Texte complet du wiki (en anglais)",
+    "detailWikiTranslated": "Traduit par wasfun.lol depuis le texte anglais du LoL Wiki.",
     "detailNoLocalText": "Nous n'avons pas encore le texte en jeu en français de cet augment. Vous pouvez ouvrir ci-dessous le texte anglais du LoL Wiki.",
     "detailChanges": "Modifications de patch",
     "detailVsRarity": "vs moyenne {rarity}"
@@ -1486,6 +1487,7 @@
     "wr": "WR",
     "pr": "PR",
     "day": "24 H",
+    "deltaSince": "Évolution depuis la mise à jour précédente, {date}",
     "sincePatch": "Depuis {patch}",
     "changeLegend": "évolution depuis {patch}",
     "openPlan": "Ouvrir le plan →",
