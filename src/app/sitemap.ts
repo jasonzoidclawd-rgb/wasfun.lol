@@ -7,6 +7,7 @@ import { resolvePatchNotesLastModified } from "@/lib/patch-notes/seo";
 import { patchDetailRoute } from "@/lib/patch-notes/routes";
 import type { PatchNotesData } from "@/lib/types";
 import { itemIdentifier, mayhemCatalog, type ItemsFile } from "@/lib/items/catalog";
+import { overlayDownloadEnabled } from "@/lib/plans/flags";
 
 /**
  * Public, indexable routes (account/admin are excluded — see robots.ts).
@@ -124,6 +125,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const paths: string[] = [
     ...STATIC_PATHS,
+    // indexed only while there is something to download (overlay/page.tsx)
+    ...(overlayDownloadEnabled() ? ["/overlay"] : []),
     ...slugs.map((slug) => `/champions/${slug}`),
     ...slugs.map((slug) => `/pick/${slug}`),
     ...slugs.map((slug) => `/champions/${slug}/plan`),

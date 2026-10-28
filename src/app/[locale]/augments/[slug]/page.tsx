@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { V3AdSlot } from "@/components/ads/V3AdSlot";
+import { OverlayPromo } from "@/components/overlay/OverlayPromo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Link } from "@/i18n/navigation";
@@ -451,6 +452,7 @@ export default async function AugmentDetailPage({
                   <Link href={`/tier-list/${augment.rarity}`} className="bc-link mt-1 inline-flex min-h-11 items-center text-[13px]">
                     {tt("detailSeeList", { rarity: rarityLabel[augment.rarity] })}
                   </Link>
+                  <div><OverlayPromo from="augment" /></div>
                 </>
               ) : (
                 <p className="mt-2.5 text-[14.5px] text-[var(--color-text-secondary)]">{pack ? tt("detailUngraded") : tt("unavailable")}</p>

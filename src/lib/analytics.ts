@@ -15,10 +15,15 @@ export const ANALYTICS_EVENTS = [
   "augment_wiki_text_open",
   "augment_wiki_link",
   "augment_internal_link",
+  // A link to /overlay from another page, tagged with that page (`from`).
+  "overlay_promo_click",
 ] as const;
 
 /** Events an element opts into with `data-track`; anything else in the attribute is ignored. */
-export const CLICK_EVENTS = ["augment_wiki_text_open", "augment_wiki_link"] as const;
+export const CLICK_EVENTS = ["augment_wiki_text_open", "augment_wiki_link", "overlay_promo_click"] as const;
+
+/** Where an `overlay_promo_click` came from (`data-track-from`). */
+export const OVERLAY_PROMO_SOURCES = ["home", "augment", "plan", "tools"] as const;
 
 export function isClickEvent(name: string | undefined): name is (typeof CLICK_EVENTS)[number] {
   return (CLICK_EVENTS as readonly string[]).includes(name ?? "");
@@ -90,6 +95,11 @@ function normalizeProperties(
     // only the first path segment ("champions", "tier-list"), never a full URL
     const to = properties.to;
     return typeof to === "string" && /^[a-z][a-z-]{0,30}$/.test(to) ? { to } : undefined;
+  }
+
+  if (event === "overlay_promo_click") {
+    const from = properties.from;
+    return typeof from === "string" && (OVERLAY_PROMO_SOURCES as readonly string[]).includes(from) ? { from } : undefined;
   }
 
   if (event === "ad_slot_viewable") {
