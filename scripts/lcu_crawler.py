@@ -60,7 +60,7 @@ AUGMENT_CATALOG_PATH = ROOT / "data" / "internal" / "augment-base-catalog.json"
 # read; the export keeps 2400, the id the SafeMatchExport contract and
 # src/lib/telemetry/validate.ts use for the mode.
 ARAM_MAYHEM_QUEUE = 2400
-MAYHEM_QUEUES = frozenset({2400, 3270})
+ARAM_MAYHEM_QUEUES = frozenset({2400, 3270})
 # A history row without queueId is guessed from gameMode; KIWI is both 2400 and
 # the rarer 2450, so it maps to 2400 (arammeta makes the same call).
 MODE_TO_QUEUE = {"KIWI": ARAM_MAYHEM_QUEUE}
@@ -132,7 +132,7 @@ def mayhem_games(history: object, patch: str | None) -> list[tuple[str, int]]:
     current client patch when one is known."""
     games = []
     for game in history_games(history):
-        if queue_id(game) not in MAYHEM_QUEUES or game.get("gameId") is None:
+        if queue_id(game) not in ARAM_MAYHEM_QUEUES or game.get("gameId") is None:
             continue
         if patch is not None and client_patch(game.get("gameVersion")) != patch:
             continue
@@ -170,7 +170,7 @@ def sanitize_game(
 ) -> dict:
     """Build the allowlisted SafeMatchExport from an LCU game; raise ValueError
     when the game is not a usable Mayhem game."""
-    if queue_id(detail) not in MAYHEM_QUEUES:
+    if queue_id(detail) not in ARAM_MAYHEM_QUEUES:
         raise ValueError(f"not a Mayhem game (queue {detail.get('queueId')})")
     if detail.get("gameId") is None:
         raise ValueError("game is missing gameId")
