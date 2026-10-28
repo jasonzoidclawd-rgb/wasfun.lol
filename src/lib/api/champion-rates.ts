@@ -301,15 +301,13 @@ export function createChampionRatesDeps(): ChampionRatesDeps {
       // one manifest per patch): the newest patch any of them names is the one
       // whose additions are new.
       type Manifest = { patch?: unknown; additions?: { rows?: { augmentId?: unknown }[] } };
-      const read = (file: string) =>
-        parseOrNull<Manifest & { manifests?: Manifest[] }>(() =>
-          readFileSync(path.join(process.cwd(), "data", "internal", file), "utf-8"),
-        );
-      const reviewed = read("augment-release-manifest.json");
-      const manifests = [
-        ...(reviewed ? [reviewed] : []),
-        ...(read("augment-riot-releases.json")?.manifests ?? []),
-      ].filter((manifest): manifest is Manifest & { patch: string } => typeof manifest?.patch === "string");
+      const reviewed = parseOrNull<Manifest>(() =>
+        readFileSync(path.join(process.cwd(), "data", "internal", "augment-release-manifest.json"), "utf-8"),
+      );
+      const riot = parseOrNull<{ manifests?: Manifest[] }>(() =>
+        readFileSync(path.join(process.cwd(), "data", "internal", "augment-riot-releases.json"), "utf-8"),
+      );
+      const manifests = [...(reviewed ? [reviewed] : []), ...(riot?.manifests ?? [])].filter((manifest): manifest is Manifest & { patch: string } => typeof manifest?.patch === "string");
       if (!manifests.length) return null;
       const patchKey = (patch: string) => patch.split(".").map((part) => Number(part) || 0);
       const newer = (a: string, b: string) => {
