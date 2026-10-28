@@ -495,12 +495,13 @@
     "detailChanges": "Modifications de patch",
     "detailVsRarity": "vs moyenne {rarity}",
     "whoTitle": "Qui devrait prendre {name}",
-    "whoLead": "Champions qui gagnent plus avec {name} que son WR de {wr}% tous champions confondus.",
+    "whoLead": "Champions qui prennent {name} ({count} au total), classés par leur WR réel (tous champions : {wr}%).",
     "whoNone": "Aucun champion ne gagne encore nettement plus avec {name} que son WR de {wr}% tous champions confondus.",
-    "whoAvoid": "Pires choix",
+    "whoStrong": "Fort avec",
+    "whoWeak": "Faible avec",
     "whoRounds": "Quand il est choisi",
     "whoRoundsNote": "Part des choix de {name} à chaque choix, et le WR à ce moment.",
-    "whoNote": "WR propre de chaque champion avec {name}. Les champions avec trop peu de données sont exclus, et un petit échantillon doit avoir une plus grande avance pour figurer."
+    "whoNote": "WR propre de chaque champion avec {name}. Les champions avec trop peu de données sont exclus."
   },
   "items": {
     "title": "Objets ARAM : Chaos",

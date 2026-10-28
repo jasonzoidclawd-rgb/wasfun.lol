@@ -436,6 +436,7 @@ export default async function AugmentDetailPage({
               <AugmentChampions
                 name={augmentName}
                 baseline={who.baseline}
+                offered={who.offered}
                 best={who.best}
                 worst={who.worst}
                 rounds={who.rounds}

@@ -7,10 +7,10 @@ const feed = (rows: Record<string, { winRate: number; games: number; stages?: Re
 });
 
 describe("who should take an augment", () => {
-  test("ranks best picks by certainty, shows them by win rate, and skips thin pairs", () => {
+  test("lists strong and weak champions by actual win rate and skips thin pairs", () => {
     const r = computeAugmentChampions(
       feed({
-        lucky: { winRate: 61, games: 420 }, // highest rate, but a wide interval
+        small: { winRate: 61, games: 420 }, // just over the data floor
         solid: { winRate: 60, games: 50000 },
         good: { winRate: 58, games: 30000 },
         thin: { winRate: 90, games: 100 }, // under the data floor
@@ -24,8 +24,9 @@ describe("who should take an augment", () => {
     expect(r.available).toBe(true);
     if (!r.available) return;
     expect(r.baseline).toBe(50);
-    expect(r.best.map((x) => x.slug)).toEqual(["solid", "good"]);
-    expect(r.best[0]).toEqual({ slug: "solid", wr: 60, lift: 10 });
+    expect(r.offered).toBe(6); // every champion with a row, thin ones included
+    expect(r.best.map((x) => x.slug)).toEqual(["small", "solid"]);
+    expect(r.best[1]).toEqual({ slug: "solid", wr: 60, lift: 10 });
     expect(r.worst).toEqual([{ slug: "weak", wr: 44, lift: -6 }]);
   });
 

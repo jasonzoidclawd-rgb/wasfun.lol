@@ -23,23 +23,21 @@ export type ChampionPairRow = { slug: string; wr: number; lift: number };
 export type PickRound = { pick: number; share: number; wr: number | null };
 export type AugmentChampions =
   | { available: false; reason: "kill-switch" | "no-stats" | "no-champion-rates" | "no-pairs" }
-  | { available: true; baseline: number; best: ChampionPairRow[]; worst: ChampionPairRow[]; rounds: PickRound[] };
+  /** offered: champions with a row for the augment, i.e. the ones it was offered to and taken by */
+  | { available: true; baseline: number; offered: number; best: ChampionPairRow[]; worst: ChampionPairRow[]; rounds: PickRound[] };
 
-/** Champions listed as the best and the weakest picks. */
-export const BEST_SHOWN = 6;
+/** Champions listed as "strong with" and "weak with" (a short list, Jason 2026-10-28). */
+export const BEST_SHOWN = 3;
 export const WORST_SHOWN = 3;
 
 const round1 = (x: number) => Math.round(x * 10) / 10;
 
-/** Half-width of a 95% interval on a win rate, in points. */
-const margin = (wr: number, games: number) => 196 * Math.sqrt(((wr / 100) * (1 - wr / 100)) / games);
-
 /**
- * Best picks win more than the augment's all-champion rate and are ranked by
- * the low end of their 95% interval, weakest picks by the high end, so a small
- * sample with a lucky rate does not top the list. Pairs under the
- * "not enough data" floor are left out. The chosen rows are then shown in
- * win-rate order, which is what a reader expects to scan.
+ * Only champions the augment was offered to carry a row (a champion-restricted
+ * augment has rows for just its champions). Among those with enough games,
+ * "strong with" are the highest actual win rates above the augment's
+ * all-champion rate, "weak with" the lowest below it. Pairs under the
+ * "not enough data" floor are left out.
  */
 export function computeAugmentChampions(
   feed: AugmentChampionsFeed,
@@ -49,10 +47,12 @@ export function computeAugmentChampions(
 ): AugmentChampions {
   if (feed.semantics?.["augments[].winRate"]?.status !== "champion-specific") return { available: false, reason: "no-champion-rates" };
   const pairs: { slug: string; wr: number; games: number }[] = [];
+  let offered = 0;
   const byPick = new Map<number, { games: number; wins: number; rated: number }>();
   for (const [slug, champion] of Object.entries(feed.champions)) {
     const row = champion.augments?.find((a) => a.augmentId === augmentId);
     if (!row) continue;
+    offered++;
     if (typeof row.winRate === "number" && typeof row.games === "number" && row.games >= minGames) {
       pairs.push({ slug, wr: row.winRate, games: row.games });
     }
@@ -75,15 +75,13 @@ export function computeAugmentChampions(
   const row = (p: { slug: string; wr: number }): ChampionPairRow => ({ slug: p.slug, wr: p.wr, lift: round1(p.wr - baseline) });
   const bestRows = pairs
     .filter((p) => p.wr > baseline)
-    .sort((a, b) => b.wr - margin(b.wr, b.games) - (a.wr - margin(a.wr, a.games)))
+    .sort((a, b) => b.wr - a.wr || b.games - a.games)
     .slice(0, best)
-    .sort((a, b) => b.wr - a.wr)
     .map(row);
   const worstRows = pairs
-    .filter((p) => p.wr < baseline && !bestRows.some((b) => b.slug === p.slug))
-    .sort((a, b) => a.wr + margin(a.wr, a.games) - (b.wr + margin(b.wr, b.games)))
+    .filter((p) => p.wr < baseline)
+    .sort((a, b) => a.wr - b.wr || b.games - a.games)
     .slice(0, worst)
-    .sort((a, b) => a.wr - b.wr)
     .map(row);
 
   const total = [...byPick.values()].reduce((s, c) => s + c.games, 0);
@@ -96,7 +94,7 @@ export function computeAugmentChampions(
           wr: c.rated >= minGames ? round1((100 * c.wins) / c.rated) : null,
         }))
     : [];
-  return { available: true, baseline, best: bestRows, worst: worstRows, rounds };
+  return { available: true, baseline, offered, best: bestRows, worst: worstRows, rounds };
 }
 
 export function loadAugmentChampions(augmentId: string, globalWr: number | null): AugmentChampions {

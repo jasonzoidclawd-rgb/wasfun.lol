@@ -495,12 +495,13 @@
     "detailChanges": "Zmiany w patchach",
     "detailVsRarity": "wobec średniej: {rarity}",
     "whoTitle": "Kto powinien wziąć {name}",
-    "whoLead": "Bohaterowie, którzy wygrywają z {name} częściej niż jego WR {wr}% u wszystkich bohaterów.",
+    "whoLead": "Bohaterowie biorący {name} (łącznie: {count}), według rzeczywistego WR (wszyscy bohaterowie: {wr}%).",
     "whoNone": "Żaden bohater nie wygrywa jeszcze z {name} wyraźnie częściej niż jego WR {wr}% u wszystkich bohaterów.",
-    "whoAvoid": "Najsłabsze wybory",
+    "whoStrong": "Silni z",
+    "whoWeak": "Słabi z",
     "whoRounds": "Kiedy jest wybierane",
     "whoRoundsNote": "Udział wyborów {name} przy każdym wyborze i WR w tym momencie.",
-    "whoNote": "Własny WR każdego bohatera z {name}. Bohaterowie z za małą ilością danych są pominięci, a mała próba wymaga większej przewagi."
+    "whoNote": "Własny WR każdego bohatera z {name}. Bohaterowie z za małą ilością danych są pominięci."
   },
   "items": {
     "title": "Przedmioty ARAM: Chaos",

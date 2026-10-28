@@ -495,12 +495,13 @@
     "detailChanges": "Yama değişiklikleri",
     "detailVsRarity": "{rarity} ortalamasına göre",
     "whoTitle": "{name} kimler almalı",
-    "whoLead": "{name} ile tüm şampiyonlardaki %{wr} KO'dan daha fazla kazanan şampiyonlar.",
+    "whoLead": "{name} alan şampiyonlar (toplam {count}), gerçek KO'ya göre (tüm şampiyonlar: %{wr}).",
     "whoNone": "Henüz hiçbir şampiyon {name} ile tüm şampiyonlardaki %{wr} KO'dan belirgin şekilde fazla kazanmıyor.",
-    "whoAvoid": "En zayıf seçimler",
+    "whoStrong": "Güçlü olanlar",
+    "whoWeak": "Zayıf olanlar",
     "whoRounds": "Ne zaman seçiliyor",
     "whoRoundsNote": "{name} seçimlerinin her seçimdeki payı ve oradaki KO.",
-    "whoNote": "Her şampiyonun {name} ile kendi KO'su. Verisi az olan şampiyonlar gösterilmez; küçük örneklem için daha büyük fark gerekir."
+    "whoNote": "Her şampiyonun {name} ile kendi KO'su. Verisi az olan şampiyonlar gösterilmez."
   },
   "items": {
     "title": "ARAM: Şamata Eşyaları",

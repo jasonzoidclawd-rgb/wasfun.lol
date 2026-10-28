@@ -9,13 +9,14 @@ export type AugmentChampionMeta = { name: string; icon: string; tier: string | n
 const COLS = "grid grid-cols-[minmax(0,1fr)_64px_72px] gap-x-2.5";
 
 /**
- * "Who should take it" on an augment page: the champions that win most and
- * least with the augment (their own win rates), and the picks it is taken at.
+ * "Who should take it" on an augment page: the champions it is strong and
+ * weak with (their own actual win rates), and the picks it is taken at.
  * Server-rendered for everyone, so search visitors and crawlers read it.
  */
 export async function AugmentChampions({
   name,
   baseline,
+  offered,
   best,
   worst,
   rounds,
@@ -23,6 +24,7 @@ export async function AugmentChampions({
 }: {
   name: string;
   baseline: number;
+  offered: number;
   best: ChampionPairRow[];
   worst: ChampionPairRow[];
   rounds: PickRound[];
@@ -68,17 +70,18 @@ export async function AugmentChampions({
     <section aria-labelledby="augment-champions" className="flex flex-col gap-6">
       <div>
         <h2 id="augment-champions" className="bc-h2">{t("whoTitle", { name })}</h2>
-        <p className="mt-2 text-[14.5px] leading-normal text-[var(--color-text-secondary)]">{t("whoLead", { name, wr })}</p>
+        <p className="mt-2 text-[14.5px] leading-normal text-[var(--color-text-secondary)]">{t("whoLead", { name, wr, count: offered })}</p>
       </div>
 
       <div>
-        {best.length ? rows(best, tl("synChampion")) : <p className="text-[14.5px] leading-normal text-[var(--color-text-secondary)]">{t("whoNone", { name, wr })}</p>}
+        <h3 className="sr-only">{t("whoStrong")}</h3>
+        {best.length ? rows(best, t("whoStrong")) : <p className="text-[14.5px] leading-normal text-[var(--color-text-secondary)]">{t("whoNone", { name, wr })}</p>}
       </div>
 
       {worst.length > 0 && (
         <div>
-          <h3 className="sr-only">{t("whoAvoid")}</h3>
-          {rows(worst, t("whoAvoid"))}
+          <h3 className="sr-only">{t("whoWeak")}</h3>
+          {rows(worst, t("whoWeak"))}
         </div>
       )}
 

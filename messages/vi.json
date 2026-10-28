@@ -495,12 +495,13 @@
     "detailChanges": "Thay đổi theo phiên bản",
     "detailVsRarity": "so với TB {rarity}",
     "whoTitle": "Tướng nào nên chọn {name}",
-    "whoLead": "Các tướng thắng nhiều hơn với {name} so với mức WR {wr}% trên mọi tướng.",
+    "whoLead": "Các tướng chọn {name} (tổng {count}), xếp theo WR thực tế (mọi tướng: {wr}%).",
     "whoNone": "Chưa có tướng nào thắng nhiều hơn rõ rệt với {name} so với mức WR {wr}% trên mọi tướng.",
-    "whoAvoid": "Lựa chọn yếu nhất",
+    "whoStrong": "Mạnh với",
+    "whoWeak": "Yếu với",
     "whoRounds": "Được chọn ở lượt nào",
     "whoRoundsNote": "Tỉ lệ lượt chọn {name} ở mỗi lượt và WR tại lượt đó.",
-    "whoNote": "WR riêng của từng tướng với {name}. Tướng có quá ít dữ liệu bị bỏ qua, và mẫu nhỏ cần chênh lệch lớn hơn mới được liệt kê."
+    "whoNote": "WR riêng của từng tướng với {name}. Tướng có quá ít dữ liệu bị bỏ qua."
   },
   "items": {
     "title": "Trang bị ARAM Mayhem",

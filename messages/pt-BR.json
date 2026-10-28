@@ -495,12 +495,13 @@
     "detailChanges": "Mudanças por atualização",
     "detailVsRarity": "vs. média da raridade {rarity}",
     "whoTitle": "Quem deve pegar {name}",
-    "whoLead": "Campeões que vencem mais com {name} do que a TV de {wr}% em todos os campeões.",
+    "whoLead": "Campeões que pegam {name} ({count} no total), pela TV real (todos os campeões: {wr}%).",
     "whoNone": "Nenhum campeão vence claramente mais com {name} do que a TV de {wr}% em todos os campeões.",
-    "whoAvoid": "Piores escolhas",
+    "whoStrong": "Forte com",
+    "whoWeak": "Fraco com",
     "whoRounds": "Quando é escolhido",
     "whoRoundsNote": "Parcela das escolhas de {name} em cada escolha e a TV nela.",
-    "whoNote": "TV própria de cada campeão com {name}. Campeões com poucos dados ficam de fora, e uma amostra pequena precisa de mais vantagem para aparecer."
+    "whoNote": "TV própria de cada campeão com {name}. Campeões com poucos dados ficam de fora."
   },
   "items": {
     "title": "Itens do ARAM: Desordem",
