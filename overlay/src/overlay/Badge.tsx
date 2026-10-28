@@ -29,7 +29,7 @@ export interface BadgeSwap {
  * The site's change arrow: a triangle up (green) or down (red), or a bar when
  * flat, then the points. `quiet` greys a move too small to read as a change.
  */
-function Change({
+export function Change({
   direction,
   points,
   className,

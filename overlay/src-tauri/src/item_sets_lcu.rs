@@ -47,6 +47,26 @@ pub async fn get_champ_select_champion() -> Option<u32> {
     local_champion_id(&session)
 }
 
+/// What the champion select panel shows right now: the player's champion, the
+/// bench and their team (`champ_select.rs`). `None` outside ARAM Mayhem
+/// champion select, and then nothing is asked of the client.
+#[tauri::command]
+pub async fn get_champ_select_view(
+    detection: tauri::State<'_, crate::detection::DetectionState>,
+) -> Result<Option<crate::champ_select::ChampSelectView>, String> {
+    let latest = detection.latest();
+    if !latest.is_mayhem || latest.phase != lcu::NormalizedGameflowPhase::ChampSelect {
+        return Ok(None);
+    }
+    let Some(credentials) = lcu::discover_lcu_credentials() else {
+        return Ok(None);
+    };
+    let session = LcuItemSets { credentials: &credentials }
+        .champ_select_session()
+        .await?;
+    Ok(Some(crate::champ_select::view_from_session(&session)))
+}
+
 /// Adds `sets` (laid out by the overlay, titled `wasfun.lol: …`) to the local
 /// player's item sets for `champion_id`. Only while the client is in ARAM
 /// Mayhem champion select and the tray switch is on.

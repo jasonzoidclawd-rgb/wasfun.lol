@@ -41,7 +41,7 @@ export function mayhemItemId(builds: OverlayBuilds, id: string): string {
   return copy === undefined ? id : String(copy);
 }
 
-function nameLocale(locale: string): ItemLocale {
+export function nameLocale(locale: string): ItemLocale {
   const code = badgeLocale(locale);
   return code === "zh-TW" || code === "zh-CN" || code === "ja" || code === "ko" ? code : "en";
 }

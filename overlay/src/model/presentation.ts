@@ -258,6 +258,130 @@ export function localizedRatesDown(locale: string, error: string): string {
   return `${head}${status ? ` (${status})` : ""} · ${tail}`;
 }
 
+/** The champion select panel's words. */
+interface ChampSelectLabels {
+  own: string;
+  /** The bench's heading, saying the numbers beside it are against the player's own champion. */
+  bench: string;
+  team: string;
+  /** What the team's number is, and that it is the player's side only. */
+  teamNote: string;
+  build: string;
+  /** When the site's champion numbers could not be fetched. */
+  unavailable: string;
+}
+
+const CHAMP_SELECT_LABELS: Record<BadgeLocale, ChampSelectLabels> = {
+  en: {
+    own: "Your champion",
+    bench: "Bench (vs yours)",
+    team: "Your team",
+    teamNote: "average champion WR · your side only",
+    build: "Build path",
+    unavailable: "Champion strength unavailable",
+  },
+  "zh-TW": {
+    own: "你的英雄",
+    bench: "可使用的英雄（與你相比）",
+    team: "我方隊伍",
+    teamNote: "英雄平均勝率・僅我方",
+    build: "出裝路線",
+    unavailable: "英雄強度暫時無法取得",
+  },
+  "zh-CN": {
+    own: "你的英雄",
+    bench: "可用英雄（与你相比）",
+    team: "我方队伍",
+    teamNote: "英雄平均胜率・仅我方",
+    build: "出装路线",
+    unavailable: "英雄强度暂时无法获取",
+  },
+  ja: {
+    own: "あなたのチャンピオン",
+    bench: "ベンチ（比較）",
+    team: "味方チーム",
+    teamNote: "チャンピオン平均勝率・味方のみ",
+    build: "ビルドの順番",
+    unavailable: "チャンピオンの強さを取得できません",
+  },
+  ko: {
+    own: "내 챔피언",
+    bench: "벤치 (내 챔피언 대비)",
+    team: "우리 팀",
+    teamNote: "챔피언 평균 승률 · 아군만",
+    build: "빌드 순서",
+    unavailable: "챔피언 강도를 불러오지 못했어요",
+  },
+  es: {
+    own: "Tu campeón",
+    bench: "Banquillo (vs el tuyo)",
+    team: "Tu equipo",
+    teamNote: "WR medio de campeones · solo tu bando",
+    build: "Orden de build",
+    unavailable: "Fuerza de campeones no disponible",
+  },
+  "pt-BR": {
+    own: "Seu campeão",
+    bench: "Banco (vs o seu)",
+    team: "Seu time",
+    teamNote: "WR médio dos campeões · só seu lado",
+    build: "Ordem da build",
+    unavailable: "Força dos campeões indisponível",
+  },
+  de: {
+    own: "Dein Champion",
+    bench: "Bank (ggü. deinem)",
+    team: "Dein Team",
+    teamNote: "Ø Champion-WR · nur dein Team",
+    build: "Build-Reihenfolge",
+    unavailable: "Champion-Stärke nicht verfügbar",
+  },
+  fr: {
+    own: "Ton champion",
+    bench: "Banc (vs le tien)",
+    team: "Ton équipe",
+    teamNote: "WR moyen des champions · ton camp seul",
+    build: "Ordre de build",
+    unavailable: "Force des champions indisponible",
+  },
+  ru: {
+    own: "Твой чемпион",
+    bench: "Запас (к твоему)",
+    team: "Твоя команда",
+    teamNote: "средний WR чемпионов · только союзники",
+    build: "Порядок сборки",
+    unavailable: "Сила чемпионов недоступна",
+  },
+  vi: {
+    own: "Tướng của bạn",
+    bench: "Dự bị (so với bạn)",
+    team: "Đội của bạn",
+    teamNote: "WR trung bình của tướng · chỉ đội bạn",
+    build: "Lối lên đồ",
+    unavailable: "Chưa có sức mạnh tướng",
+  },
+  tr: {
+    own: "Şampiyonun",
+    bench: "Yedek (seninkine göre)",
+    team: "Takımın",
+    teamNote: "şampiyon ort. WR · yalnızca takımın",
+    build: "Eşya sırası",
+    unavailable: "Şampiyon gücü alınamadı",
+  },
+  pl: {
+    own: "Twój bohater",
+    bench: "Ławka (wobec twojego)",
+    team: "Twoja drużyna",
+    teamNote: "średni WR bohaterów · tylko twoja strona",
+    build: "Kolejność przedmiotów",
+    unavailable: "Siła bohaterów niedostępna",
+  },
+};
+
+export function localizedChampSelect(locale: string): ChampSelectLabels {
+  return CHAMP_SELECT_LABELS[badgeLocale(locale)];
+}
+
 /** The block titles of the item set shown in the game's shop. */
 const ITEM_SET_LABELS: Record<
   BadgeLocale,
