@@ -35,11 +35,12 @@ by its title (`game_window/macos.rs`); nothing reads the game process.
 
 Member sign-in is parked: its Rust module still compiles, but nothing calls it.
 
-**Game sharing** (`src-tauri/src/collector.rs`, opt-in, off by default). After
-the first finished game the overlay opens the sharing page once
-(`src/sharing/`, five languages); the tray's "Share my Mayhem games…" opens it
-again, or pauses and resumes sharing once the player said yes. While sharing,
-the collector looks at the client every minute, never during champion select
+**Game sharing** (`src-tauri/src/collector.rs`), a condition of using the free
+app (owner decision 2026-10-29). At launch, until the player accepts, the
+sharing terms open (`src/sharing/`, 13 languages) and the overlay and champion
+select panel stay empty (`RequireTerms`); declining quits. There is no pause:
+the tray's "Game sharing…" only shows the page again. Once accepted, the
+collector looks at the client every minute, never during champion select
 or a game, and reads only the player's own match history and those games'
 details (`CLIENT_READS`, GETs, pinned by a test); it never reads other players'
 histories. Each new Mayhem game becomes the de-identified `SafeMatchExport`

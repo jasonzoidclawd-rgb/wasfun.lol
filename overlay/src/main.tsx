@@ -18,12 +18,22 @@ const VIEWS: Record<string, () => Promise<{ default: React.ComponentType }>> = {
   champselect: () => import("./champselect/ChampSelectPanel"),
   sharing: () => import("./sharing/Sharing"),
 };
-const root = (VIEWS[windowLabel()] ?? (() => import("./overlay/Overlay")))();
+// The overlay and the champion select panel stay empty until the player
+// accepts the game-sharing terms (sharing/RequireTerms).
+const GATED = new Set(["overlay", "champselect"]);
+const label = windowLabel();
+const root = (VIEWS[label] ?? (() => import("./overlay/Overlay")))();
 
-root.then(({ default: View }) => {
+Promise.all([root, import("./sharing/RequireTerms")]).then(([{ default: View }, { RequireTerms }]) => {
   ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
     <React.StrictMode>
-      <View />
+      {GATED.has(label) || !(label in VIEWS) ? (
+        <RequireTerms>
+          <View />
+        </RequireTerms>
+      ) : (
+        <View />
+      )}
     </React.StrictMode>,
   );
 });

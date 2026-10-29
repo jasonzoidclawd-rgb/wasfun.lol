@@ -21,9 +21,9 @@ describe("sharing strings", () => {
     }
   });
 
-  it("points at the tray switch by the name the tray shows", () => {
+  it("points at the tray item by the name the tray shows (tray.rs)", () => {
     for (const language of GUIDE_LANGUAGES) {
-      expect(SHARING_STRINGS[language].stop, language).toContain("Share my Mayhem games");
+      expect(SHARING_STRINGS[language].required, language).toContain("Game sharing…");
     }
   });
 });
