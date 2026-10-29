@@ -1,0 +1,414 @@
+#!/usr/bin/env python3
+"""Daily traffic report for wasfun.lol, written in zh-TW for the owner.
+
+Vercel Web Analytics has no API on the Hobby plan (the query endpoints answer
+404 "Web Analytics not found"), so visits come from Microsoft Clarity's Data
+Export API instead. The other sections are signals we already own:
+
+  visits      Clarity project-live-insights, the last 24 hours (CLARITY_API_TOKEN)
+  overlay     GitHub release asset download counts in wasfun.lol-releases
+  accounts    Supabase auth users, linked overlay devices, uploaded games
+  search      Google Search Console, optional (GSC_SERVICE_ACCOUNT_JSON)
+
+Every section is independent: a missing secret or a failing source prints a
+line saying so and the rest of the report still goes out.
+
+The report is posted as a comment on one tracking issue. The previous comment
+carries the numbers it was built from in a hidden marker, so the next run can
+show day-over-day changes without committing anything to the repository
+(a commit to main would start a Vercel deploy).
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import sys
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import date, datetime, timedelta, timezone
+from typing import Any, Callable
+
+TAIPEI = timezone(timedelta(hours=8))
+STATE_MARKER = "traffic-report-state"
+STATE_RE = re.compile(r"<!--\s*" + STATE_MARKER + r"\s+(\{.*?\})\s*-->", re.S)
+
+CLARITY_URL = "https://www.clarity.ms/export-data/api/v1/project-live-insights"
+# Clarity allows 10 export requests per project per day; the report spends 4
+# and leaves the rest for ad-hoc questions.
+CLARITY_DIMENSIONS = ("Country/Region", "URL", "Source", "Device")
+RELEASES_REPO = "jasonzoidclawd-rgb/wasfun.lol-releases"
+GSC_SITE_DEFAULT = "sc-domain:wasfun.lol"
+# Search Console publishes a day's data two to three days late.
+GSC_LAG_DAYS = 3
+TOP_N = 8
+
+Fetch = Callable[[str, dict[str, str]], Any]
+
+
+def http_json(url: str, headers: dict[str, str]) -> Any:
+    request = urllib.request.Request(url, headers={"User-Agent": "wasfun-traffic-report", **headers})
+    with urllib.request.urlopen(request, timeout=60) as response:
+        return json.loads(response.read(16 * 1024 * 1024).decode("utf-8"))
+
+
+def as_number(value: Any) -> float:
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return 0.0
+
+
+# ── Clarity ──────────────────────────────────────────────────────────────────
+
+
+def clarity_rows(payload: Any, metric: str = "Traffic") -> list[dict[str, Any]]:
+    for entry in payload if isinstance(payload, list) else []:
+        if isinstance(entry, dict) and entry.get("metricName") == metric:
+            return [row for row in entry.get("information") or [] if isinstance(row, dict)]
+    return []
+
+
+def traffic_numbers(row: dict[str, Any]) -> tuple[float, float, float]:
+    sessions = as_number(row.get("totalSessionCount"))
+    bots = as_number(row.get("totalBotSessionCount"))
+    # The API spells it "distantUserCount"; accept the corrected spelling too.
+    users = as_number(row.get("distinctUserCount", row.get("distantUserCount")))
+    return sessions, bots, users
+
+
+def breakdown(rows: list[dict[str, Any]], dimension: str) -> list[dict[str, Any]]:
+    out = []
+    for row in rows:
+        sessions, bots, users = traffic_numbers(row)
+        out.append({
+            "key": str(row.get(dimension) or "(未知)"),
+            "sessions": int(sessions),
+            "bots": int(bots),
+            "users": int(users),
+        })
+    out.sort(key=lambda item: (-item["sessions"], item["key"]))
+    return out
+
+
+def collect_clarity(token: str | None, fetch: Fetch = http_json) -> dict[str, Any]:
+    if not token:
+        return {"status": "missing_secret"}
+    result: dict[str, Any] = {"status": "ok", "breakdowns": {}}
+    for dimension in CLARITY_DIMENSIONS:
+        query = urllib.parse.urlencode({"numOfDays": 1, "dimension1": dimension})
+        try:
+            payload = fetch(f"{CLARITY_URL}?{query}", {"Authorization": f"Bearer {token}"})
+        except Exception as exc:  # noqa: BLE001 - one failing dimension must not sink the report
+            result["breakdowns"][dimension] = {"error": describe_error(exc)}
+            continue
+        result["breakdowns"][dimension] = {"rows": breakdown(clarity_rows(payload), dimension)}
+    countries = result["breakdowns"].get("Country/Region", {}).get("rows")
+    if countries is None:
+        errors = [b.get("error") for b in result["breakdowns"].values() if b.get("error")]
+        return {**result, "status": "error", "error": errors[0] if errors else "no data"}
+    # Each session belongs to exactly one country, so the country rows sum to the total.
+    result["sessions"] = sum(row["sessions"] for row in countries)
+    result["bots"] = sum(row["bots"] for row in countries)
+    result["users"] = sum(row["users"] for row in countries)
+    return result
+
+
+# ── Overlay downloads ────────────────────────────────────────────────────────
+
+
+def summarize_releases(releases: list[dict[str, Any]]) -> dict[str, Any]:
+    per_release = []
+    installers = update_checks = 0
+    for release in releases:
+        if release.get("draft"):
+            continue
+        assets = release.get("assets") or []
+        setup = sum(
+            int(a.get("download_count") or 0)
+            for a in assets
+            if str(a.get("name", "")).endswith((".exe", ".dmg", ".msi", ".zip")) and not str(a.get("name", "")).endswith(".sig")
+        )
+        checks = sum(int(a.get("download_count") or 0) for a in assets if a.get("name") == "latest.json")
+        installers += setup
+        update_checks += checks
+        per_release.append({"tag": release.get("tag_name"), "installers": setup, "update_checks": checks})
+    return {"status": "ok", "installers": installers, "update_checks": update_checks, "releases": per_release}
+
+
+def collect_downloads(token: str | None, fetch: Fetch = http_json) -> dict[str, Any]:
+    headers = {"Accept": "application/vnd.github+json"}
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    try:
+        releases = fetch(f"https://api.github.com/repos/{RELEASES_REPO}/releases?per_page=100", headers)
+    except Exception as exc:  # noqa: BLE001
+        return {"status": "error", "error": describe_error(exc)}
+    return summarize_releases(releases if isinstance(releases, list) else [])
+
+
+# ── Accounts ─────────────────────────────────────────────────────────────────
+
+
+def parse_time(value: Any) -> datetime | None:
+    if not value:
+        return None
+    try:
+        return datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+
+
+def collect_accounts(url: str | None, key: str | None, now: datetime, fetch: Fetch = http_json) -> dict[str, Any]:
+    if not url or not key:
+        return {"status": "missing_secret"}
+    base = url.rstrip("/")
+    headers = {"apikey": key, "Authorization": f"Bearer {key}"}
+    since = now - timedelta(hours=24)
+    try:
+        payload = fetch(f"{base}/auth/v1/admin/users?page=1&per_page=1000", headers)
+        users = payload.get("users", []) if isinstance(payload, dict) else payload
+        devices = fetch(f"{base}/rest/v1/devices?select=linked_at,last_seen_at", headers)
+        games = fetch(f"{base}/rest/v1/ingested_games?select=ingested_at&ingested_at=gte.{since.isoformat()}", headers)
+    except Exception as exc:  # noqa: BLE001
+        return {"status": "error", "error": describe_error(exc)}
+
+    def recent(rows: list[dict[str, Any]], field: str) -> int:
+        return sum(1 for row in rows if (parse_time(row.get(field)) or datetime.min.replace(tzinfo=timezone.utc)) >= since)
+
+    return {
+        "status": "ok",
+        "users": len(users),
+        "new_users": recent(users, "created_at"),
+        "signed_in": recent(users, "last_sign_in_at"),
+        "devices": len(devices),
+        "new_devices": recent(devices, "linked_at"),
+        "active_devices": recent(devices, "last_seen_at"),
+        "games": len(games),
+    }
+
+
+# ── Search Console (optional) ────────────────────────────────────────────────
+
+
+def collect_search_console(credentials_json: str | None, site: str, today: date) -> dict[str, Any]:
+    if not credentials_json:
+        return {"status": "missing_secret"}
+    day = today - timedelta(days=GSC_LAG_DAYS)
+    try:
+        from google.oauth2 import service_account  # type: ignore[import-not-found]
+        from google.auth.transport.requests import AuthorizedSession  # type: ignore[import-not-found]
+
+        credentials = service_account.Credentials.from_service_account_info(
+            json.loads(credentials_json),
+            scopes=["https://www.googleapis.com/auth/webmasters.readonly"],
+        )
+        session = AuthorizedSession(credentials)
+        endpoint = (
+            "https://searchconsole.googleapis.com/webmasters/v3/sites/"
+            f"{urllib.parse.quote(site, safe='')}/searchAnalytics/query"
+        )
+
+        def query(dimensions: list[str]) -> list[dict[str, Any]]:
+            body = {"startDate": day.isoformat(), "endDate": day.isoformat(), "dimensions": dimensions, "rowLimit": TOP_N}
+            response = session.post(endpoint, json=body, timeout=60)
+            response.raise_for_status()
+            return response.json().get("rows", [])
+
+        totals = query([])
+        countries = query(["country"])
+        queries = query(["query"])
+    except Exception as exc:  # noqa: BLE001
+        return {"status": "error", "error": describe_error(exc), "day": day.isoformat()}
+    total = totals[0] if totals else {}
+    return {
+        "status": "ok",
+        "day": day.isoformat(),
+        "clicks": int(total.get("clicks", 0)),
+        "impressions": int(total.get("impressions", 0)),
+        "countries": [{"key": r["keys"][0], "clicks": int(r["clicks"]), "impressions": int(r["impressions"])} for r in countries],
+        "queries": [{"key": r["keys"][0], "clicks": int(r["clicks"]), "impressions": int(r["impressions"])} for r in queries],
+    }
+
+
+# ── Rendering ────────────────────────────────────────────────────────────────
+
+
+def describe_error(exc: Exception) -> str:
+    if isinstance(exc, urllib.error.HTTPError):
+        return f"HTTP {exc.code}"
+    return type(exc).__name__ + (f": {exc}" if str(exc) else "")
+
+
+def load_previous_state(body: str | None) -> dict[str, Any]:
+    if not body:
+        return {}
+    match = STATE_RE.search(body)
+    if not match:
+        return {}
+    try:
+        return json.loads(match.group(1))
+    except json.JSONDecodeError:
+        return {}
+
+
+def fmt_time(moment: datetime) -> str:
+    local = moment.astimezone(TAIPEI)
+    return f"{local:%m/%d %H:%M} 台北（{moment.astimezone(timezone.utc):%H:%M}Z）"
+
+
+def change(current: float | None, previous: float | None) -> str:
+    if current is None or previous is None:
+        return ""
+    delta = int(current) - int(previous)
+    if previous:
+        return f"（前一天 {int(previous)}，{delta:+d}，{delta / previous:+.0%}）"
+    return f"（前一天 {int(previous)}，{delta:+d}）"
+
+
+def top_lines(rows: list[dict[str, Any]], label: Callable[[dict[str, Any]], str]) -> list[str]:
+    return [f"  - {label(row)}" for row in rows[:TOP_N]]
+
+
+def short_url(url: str) -> str:
+    parsed = urllib.parse.urlparse(url)
+    path = parsed.path or "/"
+    return urllib.parse.unquote(path) + (f"?{parsed.query}" if parsed.query else "")
+
+
+def render(report: dict[str, Any], previous: dict[str, Any]) -> str:
+    now = parse_time(report["generated_at"]) or datetime.now(timezone.utc)
+    lines = [f"## 每日流量報告 · {now.astimezone(TAIPEI):%Y-%m-%d}", "", f"統計區間：截至 {fmt_time(now)}的過去 24 小時。", ""]
+
+    visits = report["clarity"]
+    lines.append("### 網站造訪（Microsoft Clarity）")
+    if visits["status"] == "missing_secret":
+        lines.append("- 尚未設定 `CLARITY_API_TOKEN`，這段先跳過。")
+    elif visits["status"] != "ok":
+        lines.append(f"- ⚠️ 讀取失敗：{visits.get('error')}")
+    else:
+        prev = previous.get("clarity") or {}
+        humans = visits["sessions"] - visits["bots"]
+        prev_humans = (prev["sessions"] - prev["bots"]) if "sessions" in prev and "bots" in prev else None
+        lines.append(f"- 工作階段 {visits['sessions']}，扣掉機器人 {humans}{change(humans, prev_humans)}")
+        lines.append(f"- 不重複使用者 {visits['users']}{change(visits['users'], prev.get('users'))}")
+        lines.append("- 這些數字包含你自己的瀏覽。")
+        sections = (
+            ("Country/Region", "國家／地區", lambda r: f"{r['key']} {r['sessions']}"),
+            ("URL", "熱門頁面", lambda r: f"`{short_url(r['key'])}` {r['sessions']}"),
+            ("Source", "來源", lambda r: f"{r['key']} {r['sessions']}"),
+            ("Device", "裝置", lambda r: f"{r['key']} {r['sessions']}"),
+        )
+        for dimension, title, label in sections:
+            data = visits["breakdowns"].get(dimension, {})
+            if data.get("error"):
+                lines.append(f"- {title}：⚠️ {data['error']}")
+            elif data.get("rows"):
+                lines.append(f"- {title}（工作階段）")
+                lines.extend(top_lines(data["rows"], label))
+    lines.append("")
+
+    downloads = report["downloads"]
+    lines.append("### 疊加程式下載（GitHub 累計）")
+    if downloads["status"] != "ok":
+        lines.append(f"- ⚠️ 讀取失敗：{downloads.get('error')}")
+    else:
+        prev = previous.get("downloads") or {}
+        new_installs = downloads["installers"] - prev["installers"] if "installers" in prev else None
+        new_checks = downloads["update_checks"] - prev["update_checks"] if "update_checks" in prev else None
+        lines.append(
+            f"- 安裝檔 {downloads['installers']} 次"
+            + (f"，比上次報告多 {new_installs}" if new_installs is not None else "")
+        )
+        lines.append(
+            f"- 自動更新檢查 {downloads['update_checks']} 次"
+            + (f"，比上次報告多 {new_checks}" if new_checks is not None else "")
+            + "（有在開疊加程式的粗略訊號）"
+        )
+        by_release = "、".join(f"{r['tag'].removeprefix('overlay-')} {r['installers']}" for r in downloads["releases"][:4])
+        if by_release:
+            lines.append(f"- 各版本安裝檔：{by_release}")
+    lines.append("")
+
+    accounts = report["accounts"]
+    lines.append("### 帳號（Supabase）")
+    if accounts["status"] == "missing_secret":
+        lines.append("- 尚未設定 `SUPABASE_URL` / `SUPABASE_SERVICE_ROLE_KEY`，這段先跳過。")
+    elif accounts["status"] != "ok":
+        lines.append(f"- ⚠️ 讀取失敗：{accounts.get('error')}")
+    else:
+        lines.append(f"- 帳號共 {accounts['users']} 個，過去 24 小時新增 {accounts['new_users']}、登入 {accounts['signed_in']}")
+        lines.append(
+            f"- 疊加程式裝置共 {accounts['devices']} 台，新綁定 {accounts['new_devices']}、"
+            f"過去 24 小時有連線 {accounts['active_devices']}；上傳對局 {accounts['games']} 場"
+        )
+    lines.append("")
+
+    search = report["search_console"]
+    lines.append("### Google 搜尋（Search Console）")
+    if search["status"] == "missing_secret":
+        lines.append("- 尚未設定 `GSC_SERVICE_ACCOUNT_JSON`，這段先跳過。")
+    elif search["status"] != "ok":
+        lines.append(f"- ⚠️ 讀取失敗（{search.get('day')}）：{search.get('error')}")
+    else:
+        prev = previous.get("search_console") or {}
+        lines.append(
+            f"- {search['day']}（Google 晚約 3 天公布）：點擊 {search['clicks']}{change(search['clicks'], prev.get('clicks'))}，"
+            f"曝光 {search['impressions']}{change(search['impressions'], prev.get('impressions'))}"
+        )
+        if search["countries"]:
+            lines.append("- 國家（曝光）：" + "、".join(f"{r['key'].upper()} {r['impressions']}" for r in search["countries"]))
+        if search["queries"]:
+            lines.append("- 搜尋字詞（曝光）：" + "、".join(f"「{r['key']}」{r['impressions']}" for r in search["queries"]))
+    lines.append("")
+
+    lines.append(f"<!-- {STATE_MARKER} {json.dumps(state_of(report), ensure_ascii=False, separators=(',', ':'))} -->")
+    return "\n".join(lines) + "\n"
+
+
+def state_of(report: dict[str, Any]) -> dict[str, Any]:
+    state: dict[str, Any] = {"generated_at": report["generated_at"]}
+    if report["clarity"].get("status") == "ok":
+        state["clarity"] = {k: report["clarity"][k] for k in ("sessions", "bots", "users")}
+    if report["downloads"].get("status") == "ok":
+        state["downloads"] = {k: report["downloads"][k] for k in ("installers", "update_checks")}
+    if report["search_console"].get("status") == "ok":
+        state["search_console"] = {k: report["search_console"][k] for k in ("day", "clicks", "impressions")}
+    return state
+
+
+def build_report(env: dict[str, str], now: datetime, fetch: Fetch = http_json) -> dict[str, Any]:
+    return {
+        "generated_at": now.astimezone(timezone.utc).isoformat(timespec="seconds"),
+        "clarity": collect_clarity(env.get("CLARITY_API_TOKEN"), fetch),
+        "downloads": collect_downloads(env.get("GH_TOKEN"), fetch),
+        "accounts": collect_accounts(env.get("SUPABASE_URL"), env.get("SUPABASE_SERVICE_ROLE_KEY"), now, fetch),
+        "search_console": collect_search_console(
+            env.get("GSC_SERVICE_ACCOUNT_JSON"), env.get("GSC_SITE") or GSC_SITE_DEFAULT, now.date()
+        ),
+    }
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--previous", help="file holding the previous report comment (for day-over-day changes)")
+    parser.add_argument("--out", required=True, help="where to write the markdown report")
+    args = parser.parse_args(argv)
+
+    previous_body = None
+    if args.previous and os.path.exists(args.previous):
+        with open(args.previous, encoding="utf-8") as handle:
+            previous_body = handle.read()
+    report = build_report(dict(os.environ), datetime.now(timezone.utc))
+    body = render(report, load_previous_state(previous_body))
+    with open(args.out, "w", encoding="utf-8") as handle:
+        handle.write(body)
+    print(body)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
