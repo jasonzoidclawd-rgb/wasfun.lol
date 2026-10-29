@@ -38,8 +38,9 @@ export const CACHE_HEADERS: Record<string, string> = {
 };
 
 export async function readPublicResource(resource: string): Promise<Record<string, unknown> | null> {
+  // own keys only: /api/v1/constructor must 404, not reach path.join with a function
+  if (!Object.hasOwn(PUBLIC_RESOURCES, resource)) return null;
   const file = PUBLIC_RESOURCES[resource];
-  if (!file) return null;
   const raw = await readFile(path.join(process.cwd(), "public", "data", file), "utf-8");
   return JSON.parse(raw) as Record<string, unknown>;
 }

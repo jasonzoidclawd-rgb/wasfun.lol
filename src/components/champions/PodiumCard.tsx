@@ -18,9 +18,12 @@ export function PodiumCard({
   openPlan,
   deltaTitle,
   gradeLabel,
+  wrLabel,
 }: {
   c: PodiumChampion;
   openPlan: string;
+  /** the translated bc.wr label */
+  wrLabel: string;
   deltaTitle?: string;
   gradeLabel?: string;
 }) {
@@ -39,7 +42,7 @@ export function PodiumCard({
           <span className="flex flex-col items-start gap-1.5">
             <span className="flex items-baseline gap-1">
               <span className="font-display text-4xl font-extrabold leading-none text-[var(--color-text-primary)]">{c.winRate.toFixed(1)}</span>
-              <span className="font-display text-[13px] font-bold uppercase leading-none tracking-[.08em] text-[var(--color-text-muted)]">% WR</span>
+              <span className="font-display text-[13px] font-bold uppercase leading-none tracking-[.08em] text-[var(--color-text-muted)]">% {wrLabel}</span>
             </span>
             <span className="block min-h-4">
               <Delta value={c.delta} className="text-base" title={deltaTitle} />

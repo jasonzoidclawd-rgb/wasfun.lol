@@ -97,7 +97,7 @@ export function BroadcastTierList({
           </div>
           <div className="grid gap-3 [grid-template-columns:repeat(auto-fill,minmax(164px,1fr))]">
             {top.rows.map((c) => (
-              <PodiumCard key={c.slug} c={{ ...c, roles: roles(c.tags) }} openPlan={tb("openPlan")} deltaTitle={deltaTitle} gradeLabel={tb("tierGrade", { grade: "S+" })} />
+              <PodiumCard key={c.slug} c={{ ...c, roles: roles(c.tags) }} openPlan={tb("openPlan")} wrLabel={tb("wr")} deltaTitle={deltaTitle} gradeLabel={tb("tierGrade", { grade: "S+" })} />
             ))}
           </div>
         </section>
