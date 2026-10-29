@@ -1,9 +1,11 @@
-//! Opt-in match sharing: after a game, the player's own recent ARAM: Mayhem
-//! games are read from the League client's match history, reduced to the
-//! de-identified `SafeMatchExport` (sanitize.rs) and uploaded to wasfun.lol.
+//! Match sharing, a condition of using the free app (owner decision
+//! 2026-10-29): after a game, the player's own recent ARAM: Mayhem games are
+//! read from the League client's match history, reduced to the de-identified
+//! `SafeMatchExport` (sanitize.rs) and uploaded to wasfun.lol.
 //!
-//! - Off until the player says yes (tray switch or the one-time ask after a
-//!   game); `CONSENT_VERSION` re-asks when what is sent changes.
+//! - The app does nothing until the player accepts the sharing terms, shown at
+//!   launch; declining quits. `CONSENT_VERSION` asks again when what is sent
+//!   changes. There is no pause: sharing stops by uninstalling.
 //! - Reads only the signed-in player's own history and those games' details,
 //!   with GETs (`CLIENT_READS`), and never while a game or champion select runs.
 //!   It never reads other players' histories.
@@ -13,10 +15,7 @@
 
 use std::collections::{HashMap, HashSet, VecDeque};
 use std::path::PathBuf;
-use std::sync::{
-    atomic::{AtomicBool, Ordering},
-    Mutex,
-};
+use std::sync::Mutex;
 use std::time::Duration;
 
 use serde::{Deserialize, Serialize};
@@ -32,8 +31,9 @@ use crate::upload_queue::UploadQueue;
 /// Nobody plays more Mayhem games than this in a day; more is a broken client
 /// or an abuse of the upload.
 pub const DAILY_EXPORT_LIMIT: u16 = 40;
-/// Bump when the export gains a field, so players are asked again.
-pub const CONSENT_VERSION: u8 = 1;
+/// Bump when the export gains a field, so players are asked again. 2: the
+/// terms became required (1 was the opt-in ask).
+pub const CONSENT_VERSION: u8 = 2;
 /// How often the collector looks at the client while it is allowed to.
 pub const TICK_INTERVAL: Duration = Duration::from_secs(60);
 /// Games read per tick, so a first look at 20 games spreads over minutes.
@@ -63,9 +63,6 @@ pub const CLIENT_READS: [&str; 4] = [
 struct CollectorSettings {
     consent: Option<bool>,
     consent_version: u8,
-    paused: bool,
-    /// The one-time ask after a game was shown (answered or not).
-    asked: bool,
     export_date: String,
     exported_today: u16,
     sent_games: VecDeque<String>,
@@ -82,12 +79,8 @@ impl CollectorSettings {
         }
     }
 
-    fn consented(&self) -> bool {
+    fn accepted(&self) -> bool {
         self.consent == Some(true) && self.consent_version == CONSENT_VERSION
-    }
-
-    fn active(&self) -> bool {
-        self.consented() && !self.paused
     }
 
     fn remember_sent(&mut self, hash: String) {
@@ -102,7 +95,6 @@ impl CollectorSettings {
 #[serde(rename_all = "camelCase")]
 pub struct CollectorStatus {
     consent: &'static str,
-    paused: bool,
     exported_today: u16,
     daily_limit: u16,
     queued_batches: usize,
@@ -128,8 +120,6 @@ struct CollectorRuntime {
     picks: Vec<RecordedPick>,
     /// Games from the history still to read, newest first.
     pending: VecDeque<String>,
-    /// The last phase blocked collection (a game was on).
-    was_in_game: bool,
 }
 
 pub struct CollectorState {
@@ -138,7 +128,6 @@ pub struct CollectorState {
     catalog: Mutex<Option<MatchCatalog>>,
     runtime: tokio::sync::Mutex<CollectorRuntime>,
     queue: UploadQueue,
-    ask_due: AtomicBool,
     last_error: Mutex<Option<String>>,
 }
 
@@ -158,7 +147,6 @@ impl CollectorState {
             catalog: Mutex::new(None),
             runtime: tokio::sync::Mutex::new(CollectorRuntime::default()),
             queue,
-            ask_due: AtomicBool::new(false),
             last_error: Mutex::new(None),
         })
     }
@@ -166,12 +154,11 @@ impl CollectorState {
     pub fn status(&self) -> CollectorStatus {
         let settings = self.read(|settings| settings.clone());
         CollectorStatus {
-            consent: match (settings.consent, settings.consented()) {
-                (Some(true), true) => "accepted",
-                (Some(false), _) => "declined",
-                _ => "pending",
+            consent: if settings.accepted() {
+                "accepted"
+            } else {
+                "pending"
             },
-            paused: settings.paused,
             exported_today: if settings.export_date == today() {
                 settings.exported_today
             } else {
@@ -183,16 +170,9 @@ impl CollectorState {
         }
     }
 
-    pub fn sharing(&self) -> bool {
-        self.read(CollectorSettings::active)
-    }
-
-    pub fn consented(&self) -> bool {
-        self.read(CollectorSettings::consented)
-    }
-
-    pub fn set_paused(&self, paused: bool) -> Result<(), String> {
-        self.update(|settings| settings.paused = paused)
+    /// The player accepted the current sharing terms, so the app may run.
+    pub fn accepted(&self) -> bool {
+        self.read(CollectorSettings::accepted)
     }
 
     fn read<T>(&self, read: impl FnOnce(&CollectorSettings) -> T) -> T {
@@ -215,12 +195,10 @@ impl CollectorState {
         Ok(result)
     }
 
-    pub fn set_consent(&self, accepted: bool) -> Result<(), String> {
+    pub fn accept(&self) -> Result<(), String> {
         self.update(|settings| {
-            settings.consent = Some(accepted);
+            settings.consent = Some(true);
             settings.consent_version = CONSENT_VERSION;
-            settings.asked = true;
-            settings.paused = false;
         })
     }
 
@@ -240,12 +218,6 @@ impl CollectorState {
         if let Ok(mut last_error) = self.last_error.lock() {
             *last_error = error;
         }
-    }
-
-    /// True once, after the first finished Mayhem game, while the player has
-    /// never been asked.
-    pub fn take_ask(&self) -> bool {
-        self.ask_due.swap(false, Ordering::Relaxed)
     }
 }
 
@@ -509,18 +481,12 @@ async fn tick(state: &CollectorState) -> Result<(), String> {
     let Some(credentials) = discover_lcu_credentials() else {
         return Ok(());
     };
+    if !state.accepted() {
+        return Ok(());
+    }
     let client = LcuClient::new(credentials)?;
     let mut runtime = state.runtime.lock().await;
     if client.in_game().await? {
-        runtime.was_in_game = true;
-        return Ok(());
-    }
-    let game_just_ended = std::mem::take(&mut runtime.was_in_game);
-    let (asked, active) = state.read(|settings| (settings.asked, settings.active()));
-    if !active {
-        if game_just_ended && !asked {
-            state.ask_due.store(true, Ordering::Relaxed);
-        }
         return Ok(());
     }
 
@@ -568,7 +534,6 @@ async fn tick(state: &CollectorState) -> Result<(), String> {
         // The player started a game meanwhile: stop reading the client.
         if client.in_game().await? {
             runtime.pending.push_front(game_id);
-            runtime.was_in_game = true;
             break;
         }
         let hash = game_hash(&game_id);
@@ -590,18 +555,17 @@ async fn tick(state: &CollectorState) -> Result<(), String> {
     Ok(())
 }
 
-/// Runs the collector every `TICK_INTERVAL` for the life of the app. It does
-/// nothing until the player opts in, except noticing the first finished game
-/// so the overlay can ask once.
+/// Runs the collector every `TICK_INTERVAL` for the life of the app, and
+/// shows the sharing terms at launch until the player accepts them.
 pub fn start_collection_loop(app: AppHandle) {
+    if !app.state::<CollectorState>().accepted() {
+        let _ = crate::setup_window::open_sharing(&app);
+    }
     tauri::async_runtime::spawn(async move {
         loop {
             let state = app.state::<CollectorState>();
             let result = tick(&state).await;
             state.set_error(result.err());
-            if state.take_ask() {
-                let _ = crate::setup_window::open_sharing(&app);
-            }
             tokio::time::sleep(TICK_INTERVAL).await;
         }
     });
@@ -612,33 +576,20 @@ pub fn get_collector_status(state: State<'_, CollectorState>) -> CollectorStatus
     state.status()
 }
 
+/// The player's answer to the sharing terms: accepting lets the app run,
+/// declining quits it.
 #[tauri::command]
 pub fn set_collector_consent(
     app: AppHandle,
     state: State<'_, CollectorState>,
     accepted: bool,
 ) -> Result<CollectorStatus, String> {
-    state.set_consent(accepted)?;
-    crate::tray::set_sharing(&app, state.sharing());
+    if !accepted {
+        app.exit(0);
+        return Ok(state.status());
+    }
+    state.accept()?;
     Ok(state.status())
-}
-
-#[tauri::command]
-pub fn set_collector_paused(
-    app: AppHandle,
-    state: State<'_, CollectorState>,
-    paused: bool,
-) -> Result<CollectorStatus, String> {
-    state.set_paused(paused)?;
-    crate::tray::set_sharing(&app, state.sharing());
-    Ok(state.status())
-}
-
-/// The player closed the sharing page without answering: it is not shown by
-/// itself again (the tray still opens it).
-#[tauri::command]
-pub fn dismiss_collector_ask(state: State<'_, CollectorState>) -> Result<(), String> {
-    state.update(|settings| settings.asked = true)
 }
 
 /// The bundled champion ids and augment roster ids, sent once by the frontend.
@@ -657,7 +608,7 @@ pub fn set_collector_catalog(
 }
 
 /// One confirmed offer on an augment screen, sent by the overlay as it shows
-/// the badges. Ignored unless the player shares games.
+/// the badges. Ignored until the player accepts the sharing terms.
 #[tauri::command]
 pub async fn record_offer_screen(
     state: State<'_, CollectorState>,
@@ -665,7 +616,7 @@ pub async fn record_offer_screen(
     augment_slugs: Vec<Option<String>>,
     ocr_confidence: f64,
 ) -> Result<(), String> {
-    if !state.sharing() {
+    if !state.accepted() {
         return Ok(());
     }
     if !(1..=MAX_SCREENS).contains(&screen) {
@@ -864,12 +815,19 @@ mod tests {
             consent_version: CONSENT_VERSION,
             ..CollectorSettings::default()
         };
-        assert!(settings.active());
-        settings.paused = true;
-        assert!(!settings.active());
-        settings.paused = false;
+        assert!(settings.accepted());
+        // An opt-in yes from before the terms were required asks again.
         settings.consent_version = CONSENT_VERSION - 1;
-        assert!(!settings.active());
+        assert!(!settings.accepted());
+        assert!(!CollectorSettings::default().accepted());
+    }
+
+    #[test]
+    fn settings_from_the_opt_in_version_still_load() {
+        let old = r#"{"consent":false,"consentVersion":1,"paused":true,"asked":true,"exportDate":"2026-10-28","exportedToday":3,"sentGames":["abc"]}"#;
+        let settings: CollectorSettings = serde_json::from_str(old).unwrap();
+        assert!(!settings.accepted());
+        assert_eq!(settings.sent_games, VecDeque::from(["abc".to_string()]));
     }
 
     #[test]

@@ -3,39 +3,27 @@ import { invoke } from "@tauri-apps/api/core";
 import { usePolledCommand } from "../overlay/hooks";
 import type { CardReading } from "../overlay/types";
 import { pickLanguage } from "../setup/strings";
+import { termsAccepted, type CollectorStatus } from "./RequireTerms";
 import { SHARING_STRINGS } from "./strings";
 import "../setup/setup.css";
 
-interface CollectorStatus {
-  consent: "pending" | "accepted" | "declined";
-  paused: boolean;
-}
-
 /**
- * The page that asks whether to share the player's games and says exactly
- * what is sent. It opens once after the first game, and from the tray.
+ * The game-sharing terms, a condition of using the app: shown at launch until
+ * the player accepts, and from the tray. Declining quits the app.
  */
 export default function Sharing() {
   const cardReading = usePolledCommand<CardReading>("get_card_reading", 10_000);
   const strings = SHARING_STRINGS[pickLanguage(cardReading?.game_language ?? null, navigator.language)];
   const [answered, setAnswered] = useState<CollectorStatus | null>(null);
   const polled = usePolledCommand<CollectorStatus>("get_collector_status", 5000);
-  const status = answered ?? polled;
-  const sharing = status?.consent === "accepted" && !status.paused;
+  const accepted = termsAccepted(answered ?? polled);
 
-  const answer = (accepted: boolean) => {
-    invoke<CollectorStatus>("set_collector_consent", { accepted })
-      .then((next) => {
-        setAnswered(next);
-        if (!accepted) void invoke("close_sharing").catch(() => {});
-      })
+  const answer = (accept: boolean) => {
+    invoke<CollectorStatus>("set_collector_consent", { accepted: accept })
+      .then(setAnswered)
       .catch(() => {});
   };
-  const close = () => {
-    void invoke("dismiss_collector_ask")
-      .catch(() => {})
-      .finally(() => void invoke("close_sharing").catch(() => {}));
-  };
+  const close = () => void invoke("close_sharing").catch(() => {});
 
   return (
     <main className="guide">
@@ -56,11 +44,11 @@ export default function Sharing() {
         </ul>
       </section>
       <p className="summary">{strings.how}</p>
-      <p className="summary">{strings.stop}</p>
+      <p className="summary">{strings.required}</p>
       <footer>
-        {sharing ? (
+        {accepted ? (
           <>
-            <p className="summary">{strings.sharing}</p>
+            <p className="summary">{strings.accepted}</p>
             <button type="button" onClick={close}>
               {strings.close}
             </button>
@@ -68,10 +56,10 @@ export default function Sharing() {
         ) : (
           <>
             <button type="button" onClick={() => answer(false)}>
-              {strings.no}
+              {strings.quit}
             </button>
             <button type="button" className="action" onClick={() => answer(true)}>
-              {strings.yes}
+              {strings.accept}
             </button>
           </>
         )}
