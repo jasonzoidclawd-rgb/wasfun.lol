@@ -7,7 +7,12 @@ schedule. `patch-watch.yml` runs this hourly on the Mac runner and starts
 `Update Data` only when one of these sources moved:
 
   riot      — the newest patch-notes article is newer than the published
-              structural patch (`pipeline-status.json` `structural.patch`).
+              structural patch (`pipeline-status.json` `structural.patch`), or,
+              for the published patch, its "Mid-Patch Updates" section differs
+              from the one on the published card (`patch-notes.json`
+              `midPatchUpdates.digest`). Riot edits after-release changes into
+              the same article without a new date, and some of them are
+              server-side, so the game files never show them.
   cdragon   — CommunityDragon `latest` serves a different game build than the
               committed live snapshots (`cdragon-*-latest.json`
               `source_version`). Any difference counts: a same-patch rebuild
@@ -51,6 +56,16 @@ def published_patch(public_dir: Path = PUBLIC_DIR) -> str | None:
     data = _read_json(public_dir / "pipeline-status.json")
     patch = ((data or {}).get("structural") or {}).get("patch") if isinstance(data, dict) else None
     return patch if isinstance(patch, str) and patch else None
+
+
+def published_midpatch(patch: str | None, public_dir: Path = PUBLIC_DIR) -> str | None:
+    """The digest of Riot's mid-patch section on the published card for `patch`, if it has one."""
+    data = _read_json(public_dir / "patch-notes.json")
+    for card in (data or {}).get("patches") or [] if isinstance(data, dict) else []:
+        if isinstance(card, dict) and card.get("version") == patch:
+            digest = (card.get("midPatchUpdates") or {}).get("digest")
+            return digest if isinstance(digest, str) and digest else None
+    return None
 
 
 def published_builds(internal_dir: Path = INTERNAL_DIR) -> set[str]:
@@ -107,12 +122,17 @@ def decide(
     cdragon_build: str | None,
     aramkit_published: str | None = None,
     aramkit_release: str | None = None,
+    riot_updates: str | None = None,
+    published_updates: str | None = None,
 ) -> dict[str, Any]:
     reasons: list[str] = []
     signals: list[str] = []
     if riot_is_newer(published, riot_patch):
         reasons.append(f"riot: patch notes {riot_patch} newer than published {published}")
         signals.append(f"riot {riot_patch}")
+    elif riot_patch and riot_patch == published and riot_updates and riot_updates != published_updates:
+        reasons.append(f"riot: patch {riot_patch} mid-patch updates {riot_updates} differ from published {published_updates or 'none'}")
+        signals.append(f"riot {riot_patch} mid-patch {riot_updates}")
     if cdragon_build and builds != {cdragon_build}:
         shown = ", ".join(sorted(builds)) or "none"
         reasons.append(f"cdragon: latest build {cdragon_build} differs from snapshots ({shown})")
@@ -130,17 +150,27 @@ def decide(
         "published_patch": published,
         "published_builds": sorted(builds),
         "riot_patch": riot_patch,
+        "riot_updates": riot_updates,
+        "published_updates": published_updates,
         "cdragon_build": cdragon_build,
         "aramkit_published": aramkit_published,
         "aramkit_release": aramkit_release,
     }
 
 
-def fetch_riot_patch() -> str | None:
+def fetch_riot_patch() -> tuple[str | None, str | None]:
+    """The newest article's patch and the digest of its Mid-Patch Updates (None without one)."""
     import scrape_patch_notes
 
     paths = scrape_patch_notes.discover_patch_paths(1)
-    return scrape_patch_notes.patch_version(paths[0]) if paths else None
+    if not paths:
+        return None, None
+    patch = scrape_patch_notes.patch_version(paths[0])
+    try:
+        updates = scrape_patch_notes.extract_midpatch_updates(scrape_patch_notes.fetch(paths[0]))
+    except Exception:  # noqa: BLE001 - an unreadable article only hides the section, never the patch
+        return patch, None
+    return patch, (updates or {}).get("digest")
 
 
 def fetch_cdragon_build() -> str | None:
@@ -155,7 +185,7 @@ def fetch_aramkit_release() -> str | None:
     return AramkitHttpClient().fetch_version_payload()["dataPath"]
 
 
-def _attempt(read: Callable[[], str | None], label: str, errors: list[str]) -> str | None:
+def _attempt(read: Callable[[], Any], label: str, errors: list[str]) -> Any:
     try:
         return read()
     except Exception as exc:  # noqa: BLE001 - any failure means "unknown", never "changed"
@@ -165,7 +195,7 @@ def _attempt(read: Callable[[], str | None], label: str, errors: list[str]) -> s
 
 def main(
     *,
-    fetch_riot: Callable[[], str | None] = fetch_riot_patch,
+    fetch_riot: Callable[[], tuple[str | None, str | None] | str | None] = fetch_riot_patch,
     fetch_cdragon: Callable[[], str | None] = fetch_cdragon_build,
     fetch_aramkit: Callable[[], str | None] = fetch_aramkit_release,
     now: datetime | None = None,
@@ -176,10 +206,16 @@ def main(
     aramkit_release = None
     if aramkit_due(now or datetime.now(timezone.utc)):
         aramkit_release = _attempt(fetch_aramkit, "aramkit", errors)
+    published = published_patch(public_dir)
+    riot = _attempt(fetch_riot, "riot", errors)
+    # A reader may give the patch alone: then the section is unknown, never "changed".
+    riot_patch, riot_updates = riot if isinstance(riot, tuple) else (riot, None)
     verdict = decide(
-        published=published_patch(public_dir),
+        published=published,
         builds=published_builds(internal_dir),
-        riot_patch=_attempt(fetch_riot, "riot", errors),
+        riot_patch=riot_patch,
+        riot_updates=riot_updates,
+        published_updates=published_midpatch(riot_patch, public_dir),
         cdragon_build=_attempt(fetch_cdragon, "cdragon", errors),
         aramkit_published=published_aramkit(internal_dir),
         aramkit_release=aramkit_release,
