@@ -1655,7 +1655,7 @@
     "openedToday": "Aberto hoje",
     "filterChamps": "Filtrar campeões",
     "offered": "{count} oferecidos",
-    "unseenOwn": "Mais {count} · sem dados do {source} para {champion}",
+    "poolNote": "A lista é o conjunto de Aprimoramentos de {champion}: todos os Aprimoramentos que o {source} registrou em {champion}. Um Aprimoramento que o jogo não oferece a {champion} não aparece.",
     "unseenGlobal": "Mais {count} · ainda sem estatísticas",
     "poolUnavailable": "Os dados de disponibilidade de Aprimoramentos estão indisponíveis no momento para este campeão."
   },

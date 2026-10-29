@@ -114,10 +114,22 @@ describe("free champion data contract", () => {
       const rows = planFor(slug)!.columns.flatMap((c) => c.rows);
       expect(rows.length, slug).toBeGreaterThan(100);
     }
-    // and it is the same size as a champion that does have a teaser
-    const bare = planFor("caitlyn")!.columns.flatMap((c) => c.rows).length;
-    const populated = planFor("ahri")!.columns.flatMap((c) => c.rows).length;
-    expect(Math.abs(bare - populated)).toBeLessThan(20);
+    // and its size is set by the game's pool, never by combos: with
+    // champion-specific rows, every augment the provider measured on the
+    // champion is listed, teaser or not (pools differ by champion: Riot offers
+    // some augments only to some champions, owner decision 2026-10-29)
+    if (championSpecific) {
+      const catalogIds = new Set(augments.map((a) => a.augmentId));
+      for (const slug of [...NO_COMBO_CHAMPIONS, ...POPULATED_CHAMPIONS]) {
+        const listed = new Set(planFor(slug)!.columns.flatMap((c) => c.rows).filter((r) => r.wr != null).map((r) => r.augmentId));
+        const measured = (buildFeed.champions[slug]?.augments ?? []).filter((r) => r.augmentId && catalogIds.has(r.augmentId));
+        expect(measured.filter((r) => !listed.has(r.augmentId!)).map((r) => r.augmentId), slug).toEqual([]);
+      }
+    } else {
+      const bare = planFor("caitlyn")!.columns.flatMap((c) => c.rows).length;
+      const populated = planFor("ahri")!.columns.flatMap((c) => c.rows).length;
+      expect(Math.abs(bare - populated)).toBeLessThan(20);
+    }
   });
 
   // §2 — WR/PR come from exactly one source: the champion's own feed row when

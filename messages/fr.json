@@ -1655,7 +1655,7 @@
     "openedToday": "Ouvert aujourd'hui",
     "filterChamps": "Filtrer les champions",
     "offered": "{count} proposés",
-    "unseenOwn": "{count} de plus · aucune donnée {source} pour {champion}",
+    "poolNote": "La liste est le pool d'augments de {champion} : chaque augment que {source} a relevé sur {champion}. Un augment que le jeu ne propose pas à {champion} n'y figure pas.",
     "unseenGlobal": "{count} de plus · pas encore de statistiques",
     "poolUnavailable": "Les données de disponibilité des augments sont actuellement indisponibles pour ce champion."
   },

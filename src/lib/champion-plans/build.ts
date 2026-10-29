@@ -136,11 +136,16 @@ export function buildChampionPlan(opts: {
       .flatMap((card) => {
         const cat = byId.get(card.id);
         if (!cat) return [];
-        // Champion scope: the champion's own row, or nothing (an augment the
-        // champion never took stays listed, unmeasured). Global scope: the
-        // global feed's value joined by augment id, never the provider's
-        // per-champion copy. Neither falls back to the other.
+        // Champion scope: the champion's own row. The provider's rows are the
+        // champion's augment pool: an augment it measures on other champions
+        // but never on this one is not offered to this champion (cross-checked
+        // against ARAMGG on 59 champions, 2026-10-29: 6 of 5,268 such pairs
+        // listed there, each under 0.05% of picks), so it is left out. One it
+        // measures nowhere yet (new this patch) stays listed, unmeasured.
+        // Global scope: the global feed's value joined by augment id, never the
+        // provider's per-champion copy. Neither falls back to the other.
         const mine = own?.get(card.id);
+        if (own && !mine && stats?.byId.has(card.id)) return [];
         const wr = own ? (mine?.wr ?? null) : (stats?.byId.get(card.id)?.wr ?? null);
         return [{ card, cat, mine, wr, games: own ? (mine?.games ?? null) : null, name: card.name }];
       })
