@@ -149,9 +149,9 @@
     "membershipCta": "Adhésion",
     "changedProvisional": "Provisoire jusqu'à trois jours après la sortie. D'ici là, considérez que chaque augment a pu changer.",
     "changedPredates": "Ces taux ont été mesurés le {date}, avant la mise en ligne du patch {patch} ; ils ne montrent donc pas encore l'effet de ces changements.",
-    "overlayKicker": "Overlay · Windows",
+    "overlayKicker": "wasfun.app",
     "overlayTitle": "Des notes sur vos cartes, en jeu",
-    "overlayBody": "L'overlay gratuit affiche une note, le taux de victoire et le taux de sélection au-dessus de chaque carte d'augment proposée, pour le champion que vous jouez.",
+    "overlayBody": "wasfun.app, gratuit, affiche une note, le taux de victoire et le taux de sélection au-dessus de chaque carte d'augment proposée, pour le champion que vous jouez.",
     "overlayCta": "Voir comment ça marche →"
   },
   "dashboard": {
@@ -1398,14 +1398,14 @@
   },
   "overlay": {
     "title": "Overlay wasfun.lol pour Windows",
-    "lead": "Une note sur chaque carte d'augment proposée, pour le champion que vous jouez, avec son taux de victoire et de sélection. Gratuit pour Windows.",
+    "lead": "Une note sur chaque carte d'augment proposée, pour le champion que vous jouez, avec son taux de victoire et de sélection. Téléchargement gratuit.",
     "heroCta": "L'obtenir gratuitement",
     "videoAlt": "Une relance remplace la troisième carte ; son badge apparaît et la compare à la carte remplacée.",
     "shotAlt": "Trois cartes d'augment, chacune surmontée d'un badge : note, taux de victoire et taux de sélection.",
     "badgeAlt": "Un badge en gros plan : note S, taux de victoire et de sélection au choix 2 avec leur évolution, et la probabilité qu'une relance fasse mieux.",
-    "shotCaption": "Rendu à partir des vrais badges de l'overlay sur des cartes factices. Les chiffres sont des exemples.",
+    "shotCaption": "Rendu à partir des vrais badges de wasfun.app sur des cartes factices. Les chiffres sont des exemples.",
     "beforeLabel": "Sans",
-    "afterLabel": "Avec l'overlay",
+    "afterLabel": "Avec wasfun.app",
     "beforeAlt": "Trois cartes d'augment sans rien dessus.",
     "legendTitle": "Lire un badge",
     "legend_letter_term": "S+ à C",
@@ -1447,7 +1447,7 @@
     "trust_inject": "Il ne s'injecte jamais dans le jeu. Il dessine dans sa propre fenêtre, et la seule chose qu'il écrit dans le client League, ce sont des sets d'objets intitulés « wasfun.lol: … », sans toucher aux vôtres.",
     "trust_updates": "Les mises à jour sont signées, et l'application refuse toute mise à jour qui ne l'est pas.",
     "trust_riot": "Un projet de fan indépendant, non approuvé par Riot Games.",
-    "promo": "Les notes sur vos cartes en jeu : overlay gratuit pour Windows →"
+    "promo": "Les notes sur vos cartes en jeu : wasfun.app gratuit →"
   },
   "member": {
     "seePlans": "voir les offres",

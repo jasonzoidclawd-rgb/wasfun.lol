@@ -87,9 +87,9 @@
     "membershipCta": "會員",
     "changedProvisional": "發布後三天內為暫定。在此之前，任何增幅裝置都可能已變更。",
     "changedPredates": "這些比率測量於 {date}，早於 {patch} 版本上線，因此尚未反映這些變更的影響。",
-    "overlayKicker": "覆蓋層 · Windows",
+    "overlayKicker": "wasfun.app",
     "overlayTitle": "評級直接標在遊戲裡的卡上",
-    "overlayBody": "免費的覆蓋層會在你拿到的每張增幅裝置卡上方，依你正在玩的英雄顯示評級、勝率與選取率。",
+    "overlayBody": "免費的 wasfun.app 會在你拿到的每張增幅裝置卡上方，依你正在玩的英雄顯示評級、勝率與選取率。",
     "overlayCta": "看看怎麼運作 →"
   },
   "dashboard": {
@@ -1398,14 +1398,14 @@
   },
   "overlay": {
     "title": "wasfun.lol Windows 覆蓋層",
-    "lead": "在你拿到的每張增幅裝置卡上顯示評級，依你正在玩的英雄計算，並附上勝率與選取率。Windows 版免費。",
+    "lead": "在你拿到的每張增幅裝置卡上顯示評級，依你正在玩的英雄計算，並附上勝率與選取率。免費下載。",
     "heroCta": "免費取得",
     "videoAlt": "重骰換掉第三張卡，它的徽章彈出，並顯示和被換掉的那張相比如何。",
     "shotAlt": "三張增幅裝置卡，每張上方都有徽章：字母評級、勝率與選取率。",
     "badgeAlt": "徽章特寫：評級 S、第 2 輪的勝率與選取率及其變動，以及重骰勝過它的機率。",
-    "shotCaption": "以覆蓋層真正的徽章搭配示意卡片繪製，數字僅為範例。",
-    "beforeLabel": "沒有覆蓋層",
-    "afterLabel": "有覆蓋層",
+    "shotCaption": "以 wasfun.app 真正的徽章搭配示意卡片繪製，數字僅為範例。",
+    "beforeLabel": "沒有 wasfun.app",
+    "afterLabel": "有 wasfun.app",
     "beforeAlt": "三張沒有任何標示的增幅裝置卡。",
     "legendTitle": "怎麼看徽章",
     "legend_letter_term": "S+ 到 C",
@@ -1447,7 +1447,7 @@
     "trust_inject": "不注入遊戲。它畫在自己的視窗裡，唯一寫進 League 用戶端的東西，是標題為「wasfun.lol: …」的裝備組合，而且會保留你自己的組合。",
     "trust_updates": "更新都經過簽章，未簽章的更新程式一律拒絕安裝。",
     "trust_riot": "獨立的玩家自製專案，並未獲得 Riot Games 背書。",
-    "promo": "在遊戲裡直接看到卡上的評級：免費的 Windows 覆蓋層 →"
+    "promo": "在遊戲裡直接看到卡上的評級：免費下載 wasfun.app →"
   },
   "member": {
     "seePlans": "查看方案",

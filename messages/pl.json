@@ -149,9 +149,9 @@
     "membershipCta": "Członkostwo",
     "changedProvisional": "Wstępne do trzech dni po premierze. Do tego czasu traktuj każde ulepszenie jako potencjalnie zmienione.",
     "changedPredates": "Te współczynniki zmierzono {date}, zanim wszedł patch {patch}, więc nie pokazują jeszcze efektu tych zmian.",
-    "overlayKicker": "Nakładka · Windows",
+    "overlayKicker": "wasfun.app",
     "overlayTitle": "Oceny na twoich kartach, w grze",
-    "overlayBody": "Darmowa nakładka pokazuje nad każdą oferowaną kartą ulepszenia ocenę, współczynnik zwycięstw i wyborów dla bohatera, którym grasz.",
+    "overlayBody": "Darmowa aplikacja wasfun.app pokazuje nad każdą oferowaną kartą ulepszenia ocenę, współczynnik zwycięstw i wyborów dla bohatera, którym grasz.",
     "overlayCta": "Zobacz, jak działa →"
   },
   "dashboard": {
@@ -1398,14 +1398,14 @@
   },
   "overlay": {
     "title": "Nakładka wasfun.lol dla Windows",
-    "lead": "Ocena na każdej oferowanej karcie ulepszenia, dla bohatera, którym grasz, z jej współczynnikiem zwycięstw i wyborów. Za darmo dla Windows.",
+    "lead": "Ocena na każdej oferowanej karcie ulepszenia, dla bohatera, którym grasz, z jej współczynnikiem zwycięstw i wyborów. Do pobrania za darmo.",
     "heroCta": "Pobierz za darmo",
     "videoAlt": "Losowanie zastępuje trzecią kartę; jej plakietka pojawia się i pokazuje porównanie z zastąpioną kartą.",
     "shotAlt": "Trzy karty ulepszeń, nad każdą plakietka: ocena literowa, współczynnik zwycięstw i wyborów.",
     "badgeAlt": "Plakietka z bliska: ocena S, współczynnik zwycięstw i wyborów przy wyborze 2 z ich zmianą oraz szansa, że losowanie da coś lepszego.",
-    "shotCaption": "Wyrenderowane z prawdziwych plakietek nakładki na zastępczych kartach. Liczby są przykładowe.",
+    "shotCaption": "Wyrenderowane z prawdziwych plakietek wasfun.app na zastępczych kartach. Liczby są przykładowe.",
     "beforeLabel": "Bez",
-    "afterLabel": "Z nakładką",
+    "afterLabel": "Z wasfun.app",
     "beforeAlt": "Trzy karty ulepszeń bez żadnych oznaczeń.",
     "legendTitle": "Jak czytać plakietkę",
     "legend_letter_term": "S+ do C",
@@ -1447,7 +1447,7 @@
     "trust_inject": "Nigdy nie ingeruje w grę. Rysuje we własnym oknie, a jedyne, co zapisuje w kliencie League, to zestawy przedmiotów o nazwie „wasfun.lol: …”; twoje własne zestawy zostają.",
     "trust_updates": "Aktualizacje są podpisane, a aplikacja odrzuca każdą niepodpisaną.",
     "trust_riot": "Niezależny projekt fanowski, niepopierany przez Riot Games.",
-    "promo": "Oceny na twoich kartach w grze: darmowa nakładka dla Windows →"
+    "promo": "Oceny na twoich kartach w grze: pobierz wasfun.app za darmo →"
   },
   "member": {
     "seePlans": "zobacz plany",

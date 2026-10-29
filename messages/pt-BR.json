@@ -149,9 +149,9 @@
     "membershipCta": "Assinatura",
     "changedProvisional": "Provisório até três dias após o lançamento. Até lá, considere que qualquer Aprimoramento pode ter mudado.",
     "changedPredates": "Essas taxas foram medidas em {date}, antes de a atualização {patch} entrar no ar, então ainda não mostram o efeito dessas mudanças.",
-    "overlayKicker": "Overlay · Windows",
+    "overlayKicker": "wasfun.app",
     "overlayTitle": "Notas nas suas cartas, na partida",
-    "overlayBody": "O overlay gratuito mostra nota, taxa de vitória e taxa de escolha acima de cada carta de Aprimoramento oferecida, para o campeão que você está jogando.",
+    "overlayBody": "O wasfun.app, gratuito, mostra nota, taxa de vitória e taxa de escolha acima de cada carta de Aprimoramento oferecida, para o campeão que você está jogando.",
     "overlayCta": "Veja como funciona →"
   },
   "dashboard": {
@@ -1398,14 +1398,14 @@
   },
   "overlay": {
     "title": "Overlay do wasfun.lol para Windows",
-    "lead": "Uma nota em cada carta de Aprimoramento oferecida, para o campeão que você está jogando, com taxa de vitória e de escolha. Grátis para Windows.",
+    "lead": "Uma nota em cada carta de Aprimoramento oferecida, para o campeão que você está jogando, com taxa de vitória e de escolha. Download grátis.",
     "heroCta": "Baixe grátis",
     "videoAlt": "Um reroll troca a terceira carta; o selo dela aparece e mostra como se compara com a carta trocada.",
     "shotAlt": "Três cartas de Aprimoramento, cada uma com um selo acima: nota, taxa de vitória e taxa de escolha.",
     "badgeAlt": "Um selo de perto: nota S, taxas de vitória e de escolha na escolha 2 com a variação, e a chance de um reroll superá-lo.",
-    "shotCaption": "Gerado com os selos reais do overlay sobre cartas de exemplo. Os números são ilustrativos.",
+    "shotCaption": "Gerado com os selos reais do wasfun.app sobre cartas de exemplo. Os números são ilustrativos.",
     "beforeLabel": "Sem",
-    "afterLabel": "Com o overlay",
+    "afterLabel": "Com o wasfun.app",
     "beforeAlt": "Três cartas de Aprimoramento sem nada em cima.",
     "legendTitle": "Como ler um selo",
     "legend_letter_term": "S+ a C",
@@ -1447,7 +1447,7 @@
     "trust_inject": "Nunca se injeta no jogo. Desenha na própria janela, e a única coisa que grava no cliente do League são conjuntos de itens chamados “wasfun.lol: …”, mantendo os seus.",
     "trust_updates": "As atualizações são assinadas, e o app recusa qualquer uma que não seja.",
     "trust_riot": "Um projeto independente de fãs, sem endosso da Riot Games.",
-    "promo": "Veja as notas nas suas cartas durante a partida: overlay grátis para Windows →"
+    "promo": "Veja as notas nas suas cartas durante a partida: baixe o wasfun.app grátis →"
   },
   "member": {
     "seePlans": "ver planos",

@@ -149,9 +149,9 @@
     "membershipCta": "Thành viên",
     "changedProvisional": "Tạm thời cho đến ba ngày sau khi phát hành. Trước đó, hãy coi mọi Lõi Nâng Cấp là có thể đã thay đổi.",
     "changedPredates": "Các tỉ lệ này được đo vào {date}, trước khi phiên bản {patch} ra mắt, nên chưa phản ánh tác động của những thay đổi này.",
-    "overlayKicker": "Overlay · Windows",
+    "overlayKicker": "wasfun.app",
     "overlayTitle": "Hạng ngay trên thẻ, trong trận",
-    "overlayBody": "Overlay miễn phí hiện hạng, tỉ lệ thắng và tỉ lệ chọn phía trên mỗi thẻ Lõi Nâng Cấp được đưa ra, theo tướng bạn đang chơi.",
+    "overlayBody": "wasfun.app miễn phí hiện hạng, tỉ lệ thắng và tỉ lệ chọn phía trên mỗi thẻ Lõi Nâng Cấp được đưa ra, theo tướng bạn đang chơi.",
     "overlayCta": "Xem cách hoạt động →"
   },
   "dashboard": {
@@ -1398,14 +1398,14 @@
   },
   "overlay": {
     "title": "Overlay wasfun.lol cho Windows",
-    "lead": "Hạng trên mỗi thẻ Lõi Nâng Cấp được đưa ra, theo tướng bạn đang chơi, kèm tỉ lệ thắng và tỉ lệ chọn. Miễn phí cho Windows.",
+    "lead": "Hạng trên mỗi thẻ Lõi Nâng Cấp được đưa ra, theo tướng bạn đang chơi, kèm tỉ lệ thắng và tỉ lệ chọn. Tải miễn phí.",
     "heroCta": "Tải miễn phí",
     "videoAlt": "Một lần đổi thay thẻ thứ ba; huy hiệu của nó hiện lên và so sánh với thẻ bị thay.",
     "shotAlt": "Ba thẻ Lõi Nâng Cấp, mỗi thẻ có huy hiệu phía trên: hạng chữ, tỉ lệ thắng và tỉ lệ chọn.",
     "badgeAlt": "Cận cảnh một huy hiệu: hạng S, tỉ lệ thắng và tỉ lệ chọn ở lượt 2 kèm mức thay đổi, và khả năng một lần đổi vượt qua nó.",
-    "shotCaption": "Vẽ từ huy hiệu thật của overlay trên các thẻ minh họa. Các con số chỉ là ví dụ.",
+    "shotCaption": "Vẽ từ huy hiệu thật của wasfun.app trên các thẻ minh họa. Các con số chỉ là ví dụ.",
     "beforeLabel": "Không có",
-    "afterLabel": "Có overlay",
+    "afterLabel": "Có wasfun.app",
     "beforeAlt": "Ba thẻ Lõi Nâng Cấp không có gì bên trên.",
     "legendTitle": "Cách đọc huy hiệu",
     "legend_letter_term": "S+ đến C",
@@ -1447,7 +1447,7 @@
     "trust_inject": "Không bao giờ can thiệp vào game. Nó vẽ trong cửa sổ riêng, và thứ duy nhất nó ghi vào client League là các bộ trang bị mang tên “wasfun.lol: …”, giữ nguyên bộ của bạn.",
     "trust_updates": "Bản cập nhật đều được ký, và ứng dụng từ chối mọi bản cập nhật không được ký.",
     "trust_riot": "Dự án độc lập của người hâm mộ, không được Riot Games bảo trợ.",
-    "promo": "Xem hạng ngay trên thẻ trong trận: overlay miễn phí cho Windows →"
+    "promo": "Xem hạng ngay trên thẻ trong trận: tải wasfun.app miễn phí →"
   },
   "member": {
     "seePlans": "xem các gói",

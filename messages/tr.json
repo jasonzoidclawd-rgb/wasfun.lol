@@ -149,9 +149,9 @@
     "membershipCta": "Üyelik",
     "changedProvisional": "Çıkıştan sonraki üç güne kadar geçicidir. O zamana kadar her eklentiyi değişmiş olabilir kabul et.",
     "changedPredates": "Bu oranlar {date} tarihinde, {patch} yaması yayına girmeden önce ölçüldü; bu yüzden değişikliklerin etkisini henüz göstermiyor.",
-    "overlayKicker": "Katman · Windows",
+    "overlayKicker": "wasfun.app",
     "overlayTitle": "Notlar oyunda, kartlarının üstünde",
-    "overlayBody": "Ücretsiz katman, sana sunulan her eklenti kartının üstünde oynadığın şampiyon için not, kazanma ve seçilme oranını gösterir.",
+    "overlayBody": "Ücretsiz wasfun.app, sana sunulan her eklenti kartının üstünde oynadığın şampiyon için not, kazanma ve seçilme oranını gösterir.",
     "overlayCta": "Nasıl çalıştığını gör →"
   },
   "dashboard": {
@@ -1398,14 +1398,14 @@
   },
   "overlay": {
     "title": "Windows için wasfun.lol katmanı",
-    "lead": "Sana sunulan her eklenti kartında, oynadığın şampiyona göre bir not, kazanma ve seçilme oranıyla. Windows için ücretsiz.",
+    "lead": "Sana sunulan her eklenti kartında, oynadığın şampiyona göre bir not, kazanma ve seçilme oranıyla. Ücretsiz indir.",
     "heroCta": "Ücretsiz edin",
     "videoAlt": "Bir yenileme üçüncü kartı değiştirir; rozeti belirir ve değiştirdiği kartla karşılaştırmayı gösterir.",
     "shotAlt": "Üç eklenti kartı, her birinin üstünde bir rozet: harf notu, kazanma oranı ve seçilme oranı.",
     "badgeAlt": "Yakından bir rozet: S notu, 2. seçimdeki kazanma ve seçilme oranı ile değişimleri ve bir yenilemenin onu geçme ihtimali.",
-    "shotCaption": "Katmanın gerçek rozetleriyle, temsili kartların üzerine çizildi. Sayılar örnektir.",
-    "beforeLabel": "Katmansız",
-    "afterLabel": "Katmanla",
+    "shotCaption": "wasfun.app'in gerçek rozetleriyle, temsili kartların üzerine çizildi. Sayılar örnektir.",
+    "beforeLabel": "wasfun.app olmadan",
+    "afterLabel": "wasfun.app ile",
     "beforeAlt": "Üzerinde hiçbir şey olmayan üç eklenti kartı.",
     "legendTitle": "Rozet nasıl okunur",
     "legend_letter_term": "S+ ile C arası",
@@ -1447,7 +1447,7 @@
     "trust_inject": "Oyuna asla müdahale etmez. Kendi penceresinde çizer; League istemcisine yazdığı tek şey “wasfun.lol: …” başlıklı eşya setleridir ve senin setlerine dokunmaz.",
     "trust_updates": "Güncellemeler imzalıdır ve uygulama imzasız her güncellemeyi reddeder.",
     "trust_riot": "Bağımsız bir hayran projesi; Riot Games tarafından onaylanmamıştır.",
-    "promo": "Notları oyunda kartlarının üstünde gör: Windows için ücretsiz katman →"
+    "promo": "Notları oyunda kartlarının üstünde gör: wasfun.app'i ücretsiz edin →"
   },
   "member": {
     "seePlans": "planları gör",

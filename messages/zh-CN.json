@@ -87,9 +87,9 @@
     "membershipCta": "会员",
     "changedProvisional": "发布后三天内为暂定。在此之前，任何强化都可能已改动。",
     "changedPredates": "这些比率测量于 {date}，早于 {patch} 版本上线，因此尚未反映这些改动的影响。",
-    "overlayKicker": "覆盖层 · Windows",
+    "overlayKicker": "wasfun.app",
     "overlayTitle": "评级直接标在游戏里的卡上",
-    "overlayBody": "免费的覆盖层会在你拿到的每张强化卡上方，按你正在玩的英雄显示评级、胜率与选取率。",
+    "overlayBody": "免费的 wasfun.app 会在你拿到的每张强化卡上方，按你正在玩的英雄显示评级、胜率与选取率。",
     "overlayCta": "看看怎么运作 →"
   },
   "dashboard": {
@@ -1398,14 +1398,14 @@
   },
   "overlay": {
     "title": "wasfun.lol Windows 覆盖层",
-    "lead": "在你拿到的每张强化卡上显示评级，按你正在玩的英雄计算，并附上胜率与选取率。Windows 版免费。",
+    "lead": "在你拿到的每张强化卡上显示评级，按你正在玩的英雄计算，并附上胜率与选取率。免费下载。",
     "heroCta": "免费获取",
     "videoAlt": "重掷换掉第三张卡，它的徽章弹出，并显示和被换掉的那张相比如何。",
     "shotAlt": "三张强化卡，每张上方都有徽章：字母评级、胜率与选取率。",
     "badgeAlt": "徽章特写：评级 S、第 2 轮的胜率与选取率及其变动，以及重掷胜过它的概率。",
-    "shotCaption": "用覆盖层真实的徽章搭配示意卡片绘制，数字仅为示例。",
-    "beforeLabel": "没有覆盖层",
-    "afterLabel": "有覆盖层",
+    "shotCaption": "用 wasfun.app 真实的徽章搭配示意卡片绘制，数字仅为示例。",
+    "beforeLabel": "没有 wasfun.app",
+    "afterLabel": "有 wasfun.app",
     "beforeAlt": "三张没有任何标示的强化卡。",
     "legendTitle": "怎么看徽章",
     "legend_letter_term": "S+ 到 C",
@@ -1447,7 +1447,7 @@
     "trust_inject": "不注入游戏。它画在自己的窗口里，唯一写进 League 客户端的东西，是标题为「wasfun.lol: …」的装备方案，并且会保留你自己的方案。",
     "trust_updates": "更新都经过签名，未签名的更新一律拒绝安装。",
     "trust_riot": "独立的玩家自制项目，未获得 Riot Games 认可。",
-    "promo": "在游戏里直接看到卡上的评级：免费的 Windows 覆盖层 →"
+    "promo": "在游戏里直接看到卡上的评级：免费下载 wasfun.app →"
   },
   "member": {
     "seePlans": "查看方案",

@@ -149,9 +149,9 @@
     "membershipCta": "Membresía",
     "changedProvisional": "Provisional hasta tres días después del lanzamiento. Hasta entonces, considera que cualquier aumento pudo haber cambiado.",
     "changedPredates": "Estas tasas se midieron el {date}, antes de que saliera el parche {patch}, así que todavía no muestran el efecto de estos cambios.",
-    "overlayKicker": "Superposición · Windows",
+    "overlayKicker": "wasfun.app",
     "overlayTitle": "Notas sobre tus cartas, en la partida",
-    "overlayBody": "La superposición gratuita muestra nota, tasa de victorias y tasa de elección sobre cada carta de aumento que te ofrecen, para el campeón que juegas.",
+    "overlayBody": "wasfun.app, gratis, muestra nota, tasa de victorias y tasa de elección sobre cada carta de aumento que te ofrecen, para el campeón que juegas.",
     "overlayCta": "Mira cómo funciona →"
   },
   "dashboard": {
@@ -1398,14 +1398,14 @@
   },
   "overlay": {
     "title": "Superposición de wasfun.lol para Windows",
-    "lead": "Una nota en cada carta de aumento que te ofrecen, para el campeón que juegas, con su tasa de victorias y de elección. Gratis para Windows.",
+    "lead": "Una nota en cada carta de aumento que te ofrecen, para el campeón que juegas, con su tasa de victorias y de elección. Descarga gratuita.",
     "heroCta": "Consíguelo gratis",
     "videoAlt": "Un reroll reemplaza la tercera carta; su insignia aparece y muestra cómo se compara con la carta reemplazada.",
     "shotAlt": "Tres cartas de aumento, cada una con una insignia encima: nota, tasa de victorias y tasa de elección.",
     "badgeAlt": "Una insignia de cerca: nota S, tasas de victoria y de elección en la elección 2 con su variación, y la probabilidad de que un reroll la supere.",
-    "shotCaption": "Renderizado con las insignias reales de la superposición sobre cartas de muestra. Los números son ejemplos.",
+    "shotCaption": "Renderizado con las insignias reales de wasfun.app sobre cartas de muestra. Los números son ejemplos.",
     "beforeLabel": "Sin ella",
-    "afterLabel": "Con la superposición",
+    "afterLabel": "Con wasfun.app",
     "beforeAlt": "Tres cartas de aumento sin nada encima.",
     "legendTitle": "Cómo leer una insignia",
     "legend_letter_term": "S+ a C",
@@ -1447,7 +1447,7 @@
     "trust_inject": "Nunca se inyecta en el juego. Dibuja en su propia ventana, y lo único que escribe en el cliente de League son conjuntos de objetos titulados «wasfun.lol: …», sin tocar los tuyos.",
     "trust_updates": "Las actualizaciones van firmadas, y la app rechaza cualquiera que no lo esté.",
     "trust_riot": "Un proyecto independiente de fans, sin respaldo de Riot Games.",
-    "promo": "Mira las notas sobre tus cartas en la partida: superposición gratis para Windows →"
+    "promo": "Mira las notas sobre tus cartas en la partida: consigue wasfun.app gratis →"
   },
   "member": {
     "seePlans": "ver planes",

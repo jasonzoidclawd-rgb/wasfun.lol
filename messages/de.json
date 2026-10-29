@@ -149,9 +149,9 @@
     "membershipCta": "Mitgliedschaft",
     "changedProvisional": "Vorläufig bis drei Tage nach Release. Bis dahin kann jede Augmentierung geändert sein.",
     "changedPredates": "Diese Raten wurden am {date} gemessen, bevor Patch {patch} live ging, und zeigen die Auswirkungen dieser Änderungen daher noch nicht.",
-    "overlayKicker": "Overlay · Windows",
+    "overlayKicker": "wasfun.app",
     "overlayTitle": "Noten auf deinen Karten, im Spiel",
-    "overlayBody": "Das kostenlose Overlay zeigt über jeder angebotenen Augmentierungskarte Note, Siegrate und Pickrate für den Champion, den du spielst.",
+    "overlayBody": "Die kostenlose wasfun.app zeigt über jeder angebotenen Augmentierungskarte Note, Siegrate und Pickrate für den Champion, den du spielst.",
     "overlayCta": "So funktioniert es →"
   },
   "dashboard": {
@@ -1398,14 +1398,14 @@
   },
   "overlay": {
     "title": "wasfun.lol-Overlay für Windows",
-    "lead": "Eine Note auf jeder angebotenen Augmentierungskarte, für den Champion, den du spielst, mit Siegrate und Pickrate. Kostenlos für Windows.",
+    "lead": "Eine Note auf jeder angebotenen Augmentierungskarte, für den Champion, den du spielst, mit Siegrate und Pickrate. Kostenlos zum Download.",
     "heroCta": "Kostenlos holen",
     "videoAlt": "Ein Reroll ersetzt die dritte Karte; ihr Badge springt auf und zeigt den Vergleich mit der ersetzten Karte.",
     "shotAlt": "Drei Augmentierungskarten, über jeder ein Badge: Buchstabennote, Siegrate und Pickrate.",
     "badgeAlt": "Ein Badge aus der Nähe: Note S, Sieg- und Pickrate bei Pick 2 mit ihrer Veränderung und die Chance, dass ein Reroll sie schlägt.",
-    "shotCaption": "Gerendert aus den echten Badges des Overlays über Platzhalterkarten. Die Zahlen sind Beispiele.",
+    "shotCaption": "Gerendert aus den echten Badges von wasfun.app über Platzhalterkarten. Die Zahlen sind Beispiele.",
     "beforeLabel": "Ohne",
-    "afterLabel": "Mit Overlay",
+    "afterLabel": "Mit wasfun.app",
     "beforeAlt": "Drei Augmentierungskarten ohne Markierung.",
     "legendTitle": "So liest du ein Badge",
     "legend_letter_term": "S+ bis C",
@@ -1447,7 +1447,7 @@
     "trust_inject": "Es greift nie ins Spiel ein. Es zeichnet in seinem eigenen Fenster, und das Einzige, was es in den League-Client schreibt, sind Item-Sets mit dem Titel „wasfun.lol: …“; deine eigenen Sets bleiben.",
     "trust_updates": "Updates sind signiert, und die App lehnt jedes unsignierte Update ab.",
     "trust_riot": "Ein unabhängiges Fanprojekt, nicht von Riot Games unterstützt.",
-    "promo": "Noten direkt auf deinen Karten im Spiel: kostenloses Windows-Overlay →"
+    "promo": "Noten direkt auf deinen Karten im Spiel: wasfun.app kostenlos holen →"
   },
   "member": {
     "seePlans": "Pläne ansehen",

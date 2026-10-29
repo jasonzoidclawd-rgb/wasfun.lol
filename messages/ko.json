@@ -87,9 +87,9 @@
     "membershipCta": "멤버십",
     "changedProvisional": "출시 후 3일 동안은 잠정 목록입니다. 그전까지는 모든 증강이 변경되었을 수 있습니다.",
     "changedPredates": "이 수치는 {patch} 패치 적용 전인 {date}에 측정되어 아직 변경의 영향을 반영하지 않습니다.",
-    "overlayKicker": "오버레이 · Windows",
+    "overlayKicker": "wasfun.app",
     "overlayTitle": "게임 속 카드 위에 등급을",
-    "overlayBody": "무료 오버레이가 제시된 증강 카드마다 지금 플레이하는 챔피언 기준 등급, 승률, 픽률을 표시합니다.",
+    "overlayBody": "무료 wasfun.app이 제시된 증강 카드마다 지금 플레이하는 챔피언 기준 등급, 승률, 픽률을 표시합니다.",
     "overlayCta": "작동 방식 보기 →"
   },
   "dashboard": {
@@ -1398,14 +1398,14 @@
   },
   "overlay": {
     "title": "wasfun.lol Windows 오버레이",
-    "lead": "제시되는 모든 증강 카드에 지금 플레이하는 챔피언 기준 등급과 승률, 픽률을 표시합니다. Windows용은 무료입니다.",
+    "lead": "제시되는 모든 증강 카드에 지금 플레이하는 챔피언 기준 등급과 승률, 픽률을 표시합니다. 무료로 다운로드할 수 있습니다.",
     "heroCta": "무료로 받기",
     "videoAlt": "리롤로 세 번째 카드가 바뀌고, 배지가 나타나 바뀌기 전 카드와 비교한 결과를 보여 줍니다.",
     "shotAlt": "증강 카드 세 장, 각 카드 위에 등급, 승률, 픽률 배지.",
     "badgeAlt": "배지 확대: 등급 S, 두 번째 선택의 승률과 픽률 및 변화, 리롤로 이를 넘을 확률.",
-    "shotCaption": "오버레이의 실제 배지를 임시 카드 위에 그린 그림입니다. 숫자는 예시입니다.",
+    "shotCaption": "wasfun.app의 실제 배지를 임시 카드 위에 그린 그림입니다. 숫자는 예시입니다.",
     "beforeLabel": "없을 때",
-    "afterLabel": "오버레이 사용",
+    "afterLabel": "wasfun.app 사용",
     "beforeAlt": "아무것도 표시되지 않은 증강 카드 세 장.",
     "legendTitle": "배지 읽는 법",
     "legend_letter_term": "S+~C",
@@ -1447,7 +1447,7 @@
     "trust_inject": "게임에 주입하지 않습니다. 자체 창에 그리며, League 클라이언트에 쓰는 것은 'wasfun.lol: …' 이름의 아이템 세트뿐이고 내 세트는 그대로 둡니다.",
     "trust_updates": "업데이트는 서명되어 있으며, 서명 없는 업데이트는 거부합니다.",
     "trust_riot": "독립 팬 프로젝트이며 Riot Games의 승인을 받지 않았습니다.",
-    "promo": "게임 속 카드에서 바로 등급 보기: 무료 Windows 오버레이 →"
+    "promo": "게임 속 카드에서 바로 등급 보기: wasfun.app 무료로 받기 →"
   },
   "member": {
     "seePlans": "요금제 보기",
