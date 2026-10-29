@@ -34,6 +34,7 @@ import {
   type TailoredHighlight,
 } from "@/components/champions/PoolConstructionSection";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { readPatchClocks } from "@/lib/data/clocks";
 import { aliasesForPage } from "@/lib/aliases/load-aliases";
 import { RememberChampion } from "@/components/home/RememberChampion";
 import { loadAugmentStats } from "@/lib/augments/broadcast-stats";
@@ -433,6 +434,7 @@ export default async function ChampionPage({
   const modeBalance = loadModeBalance()?.champions[slug] ?? null;
 
   const championRoute = `/champions/${champ.slug}`;
+  const { statisticsObservedAt } = await readPatchClocks();
   const championJsonLd = buildChampionDetailJsonLd(champ, locale, {
     url: localizedUrl(championRoute, locale as Locale),
     homeUrl: localizedUrl("/", locale as Locale),
@@ -441,6 +443,7 @@ export default async function ChampionPage({
     name: champName,
     description: t("metaDetailDescription", { name: champName, patch }),
     patch,
+    dateModified: statisticsObservedAt ?? undefined,
     tagLabels: champ.tags.map((tag) => (isRoleTag(tag) ? tFilters(tag) : tag)),
     // Classes exist only in English (the scraper's labels), so other locales omit them.
     classLabels: locale === "en" ? champ.classes : undefined,

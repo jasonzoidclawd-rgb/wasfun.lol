@@ -8,6 +8,7 @@ import { isSupportedLocale } from "@/i18n/routing";
 import { PRERENDERED_LOCALES } from "@/i18n/locales";
 import { SITE_NAME, SITE_URL, searchVerification } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo/page-metadata";
+import { buildSiteJsonLd } from "@/lib/seo/site-graph";
 import { AdRailFrame } from "@/components/ads/AdRailFrame";
 import { adsenseAccountMeta } from "@/lib/ads/adsense";
 import { Navbar } from "@/components/ui/Navbar";
@@ -192,19 +193,7 @@ export default async function LocaleLayout({
   const messages = await getMessages();
   const tmeta = await getTranslations({ locale, namespace: "metadata" });
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: SITE_NAME,
-    url: SITE_URL,
-    description: tmeta("description"),
-    inLanguage: locale,
-    publisher: {
-      "@type": "Organization",
-      name: SITE_NAME,
-      url: SITE_URL,
-    },
-  };
+  const jsonLd = buildSiteJsonLd(locale, tmeta("description"));
 
   return (
     <html lang={locale} className={`dark ${barlow.variable} ${barlowCondensed.variable} ${barlowLatinExt.variable} ${barlowVietnamese.variable} ${barlowCondensedLatinExt.variable} ${barlowCondensedVietnamese.variable} ${oswald.variable}`}>

@@ -1,3 +1,4 @@
+import { WEBSITE_ID } from "@/lib/seo/site-graph";
 import type { Item } from "@/lib/types";
 
 type ItemDetailJsonLdOptions = {
@@ -59,6 +60,7 @@ export function buildItemDetailJsonLd(
         name: options.name,
         description,
         inLanguage: locale,
+        isPartOf: { "@id": WEBSITE_ID },
         breadcrumb: { "@id": `${options.url}#breadcrumbs` },
         about: { "@id": itemId },
       },
