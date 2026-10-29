@@ -142,6 +142,14 @@ class TrafficReportTests(unittest.TestCase):
         )
         self.assertEqual((result["games"], result["games_7d"], result["games_7d_capped"]), (1, 2, False))
 
+    def test_games_query_encodes_the_timestamp_offset(self):
+        # A raw "+00:00" reaches PostgREST as a space and is refused with HTTP 400.
+        fetch = fake_fetch()
+        tr.collect_accounts("https://example.supabase.co/", "k", NOW, fetch)
+        games_url = next(url for url, _ in fetch.calls if "/rest/v1/ingested_games" in url)
+        self.assertIn("ingested_at=gte.2026-10-22T16%3A07%3A00%2B00%3A00", games_url)
+        self.assertNotIn("+", games_url)
+
     def test_report_round_trips_state_and_shows_changes(self):
         first = tr.render(tr.build_report(ENV, NOW, fake_fetch()), {})
         state = tr.load_previous_state(first)

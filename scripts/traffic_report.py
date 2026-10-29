@@ -214,7 +214,7 @@ def collect_accounts(url: str | None, key: str | None, now: datetime, fetch: Fet
         # PostgREST answers at most 1000 rows; the 7-day window is flagged when it hits that.
         games = fetch(
             f"{base}/rest/v1/ingested_games?select=ingested_at&limit={GAMES_ROW_LIMIT}"
-            f"&ingested_at=gte.{(now - timedelta(days=7)).isoformat()}",
+            f"&ingested_at=gte.{urllib.parse.quote((now - timedelta(days=7)).isoformat(), safe='')}",
             headers,
         )
     except Exception as exc:  # noqa: BLE001
