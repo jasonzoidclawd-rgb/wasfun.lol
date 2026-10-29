@@ -6,6 +6,7 @@ mod aramhex;
 pub mod calibration;
 mod champ_select;
 mod champ_select_window;
+mod champion_icons;
 mod collector;
 pub mod detection;
 mod display_mode;
@@ -759,6 +760,7 @@ pub fn run() {
             fetch_champion_rates,
             fetch_champion_strength,
             item_sets_lcu::get_champ_select_view,
+            champion_icons::get_champion_icon,
             probe_augment_api,
             is_league_foreground,
             get_capture_access,
