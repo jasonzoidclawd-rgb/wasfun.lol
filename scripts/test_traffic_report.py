@@ -24,7 +24,6 @@ CLARITY = {
     "Country/Region": [("Germany", 30, 4, 20), ("Taiwan", 12, 0, 2), ("United States", 8, 6, 5)],
     "URL": [("https://www.wasfun.lol/de/augments/%E2%9C%A8", 9, 0, 6), ("https://www.wasfun.lol/", 20, 3, 15)],
     "Source": [("google", 25, 0, 18), ("direct", 25, 10, 9)],
-    "Device": [("PC", 35, 10, 20), ("Mobile", 15, 0, 7)],
 }
 
 RELEASES = [
@@ -57,8 +56,9 @@ def fake_fetch(fail=()):
                 raise urllib.error.HTTPError(url, 403, "Forbidden", None, None)
         if url.startswith(tr.CLARITY_URL):
             for dimension, rows in CLARITY.items():
-                if f"dimension1={dimension.replace('/', '%2F')}" in url:
-                    return clarity_payload(dimension, rows)
+                requested = tr.CLARITY_REQUEST_NAME.get(dimension, dimension)
+                if f"dimension1={requested}" in url:
+                    return clarity_payload(requested, rows)
             raise AssertionError(url)
         if "api.github.com" in url:
             return RELEASES
@@ -83,11 +83,11 @@ ENV = {
 
 
 class TrafficReportTests(unittest.TestCase):
-    def test_clarity_totals_sum_country_rows_and_spend_four_requests(self):
+    def test_clarity_totals_sum_country_rows_and_spend_three_requests(self):
         fetch = fake_fetch()
         result = tr.collect_clarity("clarity-token", fetch)
         self.assertEqual((result["sessions"], result["bots"], result["users"]), (50, 10, 27))
-        self.assertEqual(len(fetch.calls), 4)
+        self.assertEqual(len(fetch.calls), 3)
         self.assertTrue(all(h["Authorization"] == "Bearer clarity-token" for _, h in fetch.calls))
         self.assertEqual(result["breakdowns"]["URL"]["rows"][0]["key"], "https://www.wasfun.lol/")
 
@@ -97,6 +97,13 @@ class TrafficReportTests(unittest.TestCase):
         # An unexpected single label column is still taken; ambiguity is shown, not guessed.
         self.assertEqual(tr.row_label({"Region": "TW", "totalSessionCount": "3"}, "Country/Region"), "TW")
         self.assertEqual(tr.row_label({"A": "x", "B": "y", "totalSessionCount": "3"}, "URL"), "(欄位 A,B,totalSessionCount)")
+        # An aggregate row with no label column (the API ignored the dimension) is not mistaken for a label.
+        self.assertEqual(tr.row_label({"pagesPerSessionPercentage": 6.47, "totalSessionCount": "21"}, "Country/Region"), "(整體，未分類)")
+        # A visit source with no value (direct traffic) is named, not dumped as column names.
+        self.assertEqual(
+            tr.row_label({"Source": "", "distinctUserCount": "4", "pagesPerSessionPercentage": 2.5, "totalSessionCount": "9"}, "Source"),
+            "(直接／未標示)",
+        )
 
     def test_missing_token_skips_clarity_without_calls(self):
         fetch = fake_fetch()

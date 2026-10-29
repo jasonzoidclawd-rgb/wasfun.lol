@@ -37,9 +37,12 @@ STATE_MARKER = "traffic-report-state"
 STATE_RE = re.compile(r"<!--\s*" + STATE_MARKER + r"\s+(\{.*?\})\s*-->", re.S)
 
 CLARITY_URL = "https://www.clarity.ms/export-data/api/v1/project-live-insights"
-# Clarity allows 10 export requests per project per day; the report spends 4
-# and leaves the rest for ad-hoc questions.
-CLARITY_DIMENSIONS = ("Country/Region", "URL", "Source", "Device")
+# Clarity allows 10 export requests per project per day; the report spends 3
+# and leaves the rest for manual runs. The first live run showed that
+# "Country/Region" is not accepted as a dimension (the API silently answers
+# with one overall row), so the request says "Country".
+CLARITY_DIMENSIONS = ("Country/Region", "URL", "Source")
+CLARITY_REQUEST_NAME = {"Country/Region": "Country"}
 RELEASES_REPO = "jasonzoidclawd-rgb/wasfun.lol-releases"
 GSC_SITE_DEFAULT = "sc-domain:wasfun.lol"
 # Search Console publishes a day's data two to three days late.
@@ -81,7 +84,10 @@ def traffic_numbers(row: dict[str, Any]) -> tuple[float, float, float]:
 
 
 # Columns of a Traffic row that are numbers, never the dimension label.
-METRIC_KEYS = {"totalsessioncount", "totalbotsessioncount", "distinctusercount", "distantusercount", "pagespersession", "subtotal"}
+METRIC_KEYS = {
+    "totalsessioncount", "totalbotsessioncount", "distinctusercount", "distantusercount",
+    "pagespersession", "pagespersessionpercentage", "subtotal",
+}
 LABEL_ALIASES = {"country/region": ("country", "countryregion"), "url": ("url", "pageurl")}
 
 
@@ -94,7 +100,11 @@ def row_label(row: dict[str, Any], dimension: str) -> str:
     spelling of the dimension (not always the one the request used), so match
     loosely and fall back to the one non-metric column."""
     wanted = {normalize_key(dimension), *map(normalize_key, LABEL_ALIASES.get(dimension.lower(), ()))}
-    candidates = {normalize_key(k): v for k, v in row.items() if normalize_key(k) not in METRIC_KEYS}
+    candidates = {
+        normalize_key(k): v
+        for k, v in row.items()
+        if normalize_key(k) not in METRIC_KEYS and isinstance(v, str) and not re.fullmatch(r"[\d.]+", v)
+    }
     for key in wanted:
         if candidates.get(key):
             return str(candidates[key])
@@ -102,7 +112,9 @@ def row_label(row: dict[str, Any], dimension: str) -> str:
         (only,) = candidates.values()
         if only:
             return str(only)
-    return "(欄位 " + ",".join(sorted(map(str, row))) + ")" if row else "(未知)"
+    if any(normalize_key(k) in wanted for k in row):
+        return "(直接／未標示)"  # the row has the column but no value, e.g. visits without a referrer
+    return "(整體，未分類)" if not candidates else "(欄位 " + ",".join(sorted(map(str, row))) + ")"
 
 
 def breakdown(rows: list[dict[str, Any]], dimension: str) -> list[dict[str, Any]]:
@@ -124,7 +136,7 @@ def collect_clarity(token: str | None, fetch: Fetch = http_json) -> dict[str, An
         return {"status": "missing_secret"}
     result: dict[str, Any] = {"status": "ok", "breakdowns": {}}
     for dimension in CLARITY_DIMENSIONS:
-        query = urllib.parse.urlencode({"numOfDays": 1, "dimension1": dimension})
+        query = urllib.parse.urlencode({"numOfDays": 1, "dimension1": CLARITY_REQUEST_NAME.get(dimension, dimension)})
         try:
             payload = fetch(f"{CLARITY_URL}?{query}", {"Authorization": f"Bearer {token}"})
         except Exception as exc:  # noqa: BLE001 - one failing dimension must not sink the report
@@ -325,7 +337,6 @@ def render(report: dict[str, Any], previous: dict[str, Any]) -> str:
             ("Country/Region", "國家／地區", lambda r: f"{r['key']} {r['sessions']}"),
             ("URL", "熱門頁面", lambda r: f"`{short_url(r['key'])}` {r['sessions']}"),
             ("Source", "來源", lambda r: f"{r['key']} {r['sessions']}"),
-            ("Device", "裝置", lambda r: f"{r['key']} {r['sessions']}"),
         )
         for dimension, title, label in sections:
             data = visits["breakdowns"].get(dimension, {})
