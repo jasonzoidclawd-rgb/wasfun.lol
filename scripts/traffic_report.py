@@ -80,12 +80,37 @@ def traffic_numbers(row: dict[str, Any]) -> tuple[float, float, float]:
     return sessions, bots, users
 
 
+# Columns of a Traffic row that are numbers, never the dimension label.
+METRIC_KEYS = {"totalsessioncount", "totalbotsessioncount", "distinctusercount", "distantusercount", "pagespersession", "subtotal"}
+LABEL_ALIASES = {"country/region": ("country", "countryregion"), "url": ("url", "pageurl")}
+
+
+def normalize_key(name: Any) -> str:
+    return re.sub(r"[^a-z0-9]", "", str(name).lower())
+
+
+def row_label(row: dict[str, Any], dimension: str) -> str:
+    """The row's dimension value. The API names the column after its own
+    spelling of the dimension (not always the one the request used), so match
+    loosely and fall back to the one non-metric column."""
+    wanted = {normalize_key(dimension), *map(normalize_key, LABEL_ALIASES.get(dimension.lower(), ()))}
+    candidates = {normalize_key(k): v for k, v in row.items() if normalize_key(k) not in METRIC_KEYS}
+    for key in wanted:
+        if candidates.get(key):
+            return str(candidates[key])
+    if len(candidates) == 1:
+        (only,) = candidates.values()
+        if only:
+            return str(only)
+    return "(欄位 " + ",".join(sorted(map(str, row))) + ")" if row else "(未知)"
+
+
 def breakdown(rows: list[dict[str, Any]], dimension: str) -> list[dict[str, Any]]:
     out = []
     for row in rows:
         sessions, bots, users = traffic_numbers(row)
         out.append({
-            "key": str(row.get(dimension) or "(未知)"),
+            "key": row_label(row, dimension),
             "sessions": int(sessions),
             "bots": int(bots),
             "users": int(users),
@@ -291,9 +316,9 @@ def render(report: dict[str, Any], previous: dict[str, Any]) -> str:
         lines.append(f"- ⚠️ 讀取失敗：{visits.get('error')}")
     else:
         prev = previous.get("clarity") or {}
-        humans = visits["sessions"] - visits["bots"]
-        prev_humans = (prev["sessions"] - prev["bots"]) if "sessions" in prev and "bots" in prev else None
-        lines.append(f"- 工作階段 {visits['sessions']}，扣掉機器人 {humans}{change(humans, prev_humans)}")
+        # Clarity reports bot sessions in a separate column; whether the session
+        # total already excludes them is not documented, so show both as given.
+        lines.append(f"- 工作階段 {visits['sessions']}{change(visits['sessions'], prev.get('sessions'))}，另有被 Clarity 判定為機器人的 {visits['bots']}")
         lines.append(f"- 不重複使用者 {visits['users']}{change(visits['users'], prev.get('users'))}")
         lines.append("- 這些數字包含你自己的瀏覽。")
         sections = (
