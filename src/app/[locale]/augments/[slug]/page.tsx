@@ -164,11 +164,9 @@ export default async function AugmentDetailPage({
         : null;
 
 
-  // v3: the tier list's letter (graded across all champions), when statistics are on
+  // the public catalog carries no augment id: resolve it through the internal catalog (null while statistics are off)
   const pack = loadScorePack();
-  // the public catalog carries no augment id: resolve it through the internal catalog
   const augmentId = pack ? [...pack.catalog.values()].find((a) => a.slug === augment.slug)?.augmentId : undefined;
-  const graded = augmentId ? (pack!.tierLists[augment.rarity].find((o) => o.id === augmentId) ?? null) : null;
   const tt = await getTranslations("tiers");
   const tp = await getTranslations("pick");
   const tb = await getTranslations("bc");
@@ -266,7 +264,6 @@ export default async function AugmentDetailPage({
   const kitLine =
     [...(augment.kit_tags ?? []).map(kitTagLabel), onlyFor ? tl("onlyChampions", { count: onlyFor }) : null].filter(Boolean).join(" · ") ||
     tl("anyChampion");
-  const lift = graded ? Math.round(graded.m) : 0;
 
   return (
     <>
@@ -350,22 +347,14 @@ export default async function AugmentDetailPage({
                       </div>
                     )}
                   </div>
-                  {(stat.tier || graded) && (
+                  {stat.tier && (
                     <div className="flex flex-col justify-between px-4 pb-3.5 pt-3 sm:px-5">
-                      {stat.tier && (
-                        <LetterChip
-                          letter={stat.tier}
-                          thin={stat.thin}
-                          size="lg"
-                          label={tp(stat.thin ? "gradeLabelThin" : "gradeLabel", { letter: stat.tier })}
-                        />
-                      )}
-                      {graded && (
-                        <div className="mt-3 font-display text-[13px] font-bold uppercase leading-none tracking-[.06em] text-[var(--color-text-secondary)] tabular">
-                          {`${lift > 0 ? "+" : lift < 0 ? "−" : ""}${Math.abs(lift)}`}{" "}
-                          <span className="text-[var(--color-text-muted)]">{t("detailVsRarity", { rarity: rarityLabel[augment.rarity] })}</span>
-                        </div>
-                      )}
+                      <LetterChip
+                        letter={stat.tier}
+                        thin={stat.thin}
+                        size="lg"
+                        label={tp(stat.thin ? "gradeLabelThin" : "gradeLabel", { letter: stat.tier })}
+                      />
                     </div>
                   )}
                 </div>
@@ -436,24 +425,23 @@ export default async function AugmentDetailPage({
           </div>
 
           <aside className="flex min-w-0 flex-[1_1_340px] flex-col gap-10">
-            {/* ─── v3: the augment's letter across all champions ─── */}
+            {/* ─── the augment's tier across all champions (the source's S+ to C) ─── */}
             <section aria-labelledby="augment-grade">
               <h2 id="augment-grade" className="bc-label">{tt("detailHeading")}</h2>
-              {graded ? (
+              {stat?.tier ? (
                 <>
-                  <p className="mt-2.5 text-[14.5px] font-medium leading-normal text-[var(--color-text-primary)]">
-                    {tt("detailLift", { lift: `${lift > 0 ? "+" : lift < 0 ? "−" : ""}${Math.abs(lift)}`, rarity: rarityLabel[augment.rarity] })}
-                  </p>
-                  <p className="mt-1 text-[13px] text-[var(--color-text-secondary)]">
-                    {tt("rowLine", { win: graded.winRate.toFixed(1), pick: graded.pickRate.toFixed(1) })}
-                  </p>
-                  <p className="mt-2.5 text-[12.5px] leading-normal text-[var(--color-text-muted)]">{tt("detailNote")}</p>
+                  {stat.wr != null && stat.pr != null && (
+                    <p className="mt-2.5 text-[14.5px] font-medium leading-normal text-[var(--color-text-primary)]">
+                      {tt("rowLine", { win: stat.wr.toFixed(1), pick: stat.pr.toFixed(1) })}
+                    </p>
+                  )}
+                  <p className="mt-2.5 text-[12.5px] leading-normal text-[var(--color-text-muted)]">{tt("detailNote", { letter: stat.tier })}</p>
                   <Link href={`/tier-list/${augment.rarity}`} className="bc-link mt-1 inline-flex min-h-11 items-center text-[13px]">
                     {tt("detailSeeList", { rarity: rarityLabel[augment.rarity] })}
                   </Link>
                 </>
               ) : (
-                <p className="mt-2.5 text-[14.5px] text-[var(--color-text-secondary)]">{pack ? tt("detailUngraded") : tt("unavailable")}</p>
+                <p className="mt-2.5 text-[14.5px] text-[var(--color-text-secondary)]">{stats ? tt("detailUngraded") : tt("unavailable")}</p>
               )}
             </section>
           </aside>

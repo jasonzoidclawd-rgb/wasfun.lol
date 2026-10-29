@@ -22,6 +22,7 @@ describe("llms.txt", () => {
     expect(text).toContain("## Main pages");
     expect(text).toContain("## Optional");
     expect(text).toContain(`- [Augment tier lists](${localizedUrl("/tier-list")})`);
+    expect(text).not.toContain("/method");
   });
 
   test("lists champions alphabetically with their plan pages, and live augments", () => {

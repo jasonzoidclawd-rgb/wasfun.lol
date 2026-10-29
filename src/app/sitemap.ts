@@ -20,7 +20,6 @@ const STATIC_PATHS = [
   "/tier-list/prismatic",
   "/tier-list/gold",
   "/tier-list/silver",
-  "/method",
   "/augments",
   "/items",
   "/patch-notes",
