@@ -38,6 +38,7 @@ import { LetterChip } from "@/components/grades/LetterChip";
 import { loadScorePack } from "@/lib/score/pack";
 import { AugmentIcon } from "@/components/augments/AugmentIcon";
 import { ChangeCard } from "@/components/augments/BroadcastAugmentList";
+import { EntityHotfixes } from "@/components/patch-notes/EntityHotfixes";
 import { GameText, hasUnfilledValues } from "@/components/augments/GameText";
 import { keywordLabels } from "@/lib/augments/game-text";
 import { AugmentChampions, type AugmentChampionMeta } from "@/components/augments/AugmentChampions";
@@ -492,6 +493,8 @@ export default async function AugmentDetailPage({
                 </details>
               )}
             </section>
+
+            <EntityHotfixes englishName={augment.name} locale={locale} />
 
             {changes.length > 0 && (
               <section aria-labelledby="augment-changes" className="flex flex-col gap-4">

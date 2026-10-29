@@ -22,6 +22,7 @@ import type { Item } from "@/lib/types";
 import { localizedName } from "@/lib/i18n/localized-name";
 import { buildItemDetailJsonLd } from "@/lib/seo/item-detail";
 import { buildPatchSummary } from "@/lib/seo/patch-summary";
+import { EntityHotfixes } from "@/components/patch-notes/EntityHotfixes";
 import { readItemsFile } from "@/lib/data/read-public-file";
 import { readAugmentsFile, readChampionsFile } from "@/lib/data/read-public-file";
 import { readPatchClocks } from "@/lib/data/clocks";
@@ -508,6 +509,8 @@ export default async function ItemDetailPage({
                 </ul>
               </section>
             )}
+
+            <EntityHotfixes englishName={item.name} locale={locale} />
 
             {patchSummary && (
               <section aria-labelledby="patch-summary-heading" className="max-w-[68ch]">
