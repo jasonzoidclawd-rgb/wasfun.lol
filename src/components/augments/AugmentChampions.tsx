@@ -22,6 +22,7 @@ export async function AugmentChampions({
   rounds,
   champions,
   more,
+  roles,
   builds,
 }: {
   augmentId: string;
@@ -34,6 +35,8 @@ export async function AugmentChampions({
   worst: ChampionPairRow[];
   rounds: PickRound[];
   champions: Map<string, AugmentChampionMeta>;
+  /** the augment by role, under the lists */
+  roles?: ReactNode;
   /** the strong champions' core builds, under the lists */
   builds?: ReactNode;
 }) {
@@ -71,6 +74,8 @@ export async function AugmentChampions({
       </div>
 
       <AugmentChampionLists augmentId={augmentId} name={name} wr={wr} initial={{ strong: withMeta(best), weak: withMeta(worst) }} more={more} />
+
+      {roles}
 
       {builds}
 

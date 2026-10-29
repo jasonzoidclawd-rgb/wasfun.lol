@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { computeAugmentChampions, offeredCounts, restrictedTo, type AugmentChampionsFeed } from "@/lib/augments/augment-champions";
+import { computeAugmentChampions, computeAugmentRoles, offeredCounts, restrictedTo, type AugmentChampionsFeed } from "@/lib/augments/augment-champions";
 
 const feed = (rows: Record<string, { winRate: number; games: number; stages?: Record<string, { winRate: number; games: number }> }>): AugmentChampionsFeed => ({
   semantics: { "augments[].winRate": { status: "champion-specific" } },
@@ -68,5 +68,39 @@ describe("who should take an augment", () => {
     expect(restrictedTo(counts, "Missing", false)).toBeNull();
     f.semantics = { "augments[].winRate": { status: "global-copy" } };
     expect(offeredCounts(f)).toBeNull();
+  });
+});
+
+describe("an augment by role", () => {
+  const roles: Record<string, string> = { yi: "fighter", kayn: "fighter", darius: "fighter", ekko: "assassin", zac: "tank", tiny: "tank", lux: "mage" };
+  const roleOf = (slug: string) => roles[slug];
+
+  test("pools each role's win rate by games, best role first, naming its best champions", () => {
+    const rows = computeAugmentRoles(
+      feed({
+        yi: { winRate: 61, games: 1000 },
+        kayn: { winRate: 60, games: 3000 },
+        darius: { winRate: 52, games: 1000 },
+        ekko: { winRate: 58, games: 2000 },
+        zac: { winRate: 50, games: 4000 },
+        tiny: { winRate: 90, games: 100 }, // under the data floor: not counted, not named
+        unknown: { winRate: 70, games: 5000 }, // no class: left out
+      }),
+      "Aug",
+      55,
+      roleOf,
+      { shown: 2 },
+    );
+    expect(rows).toEqual([
+      { role: "fighter", wr: 58.6, lift: 3.6, champions: 3, top: ["yi", "kayn"] },
+      { role: "assassin", wr: 58, lift: 3, champions: 1, top: ["ekko"] },
+      { role: "tank", wr: 50, lift: -5, champions: 1, top: ["zac"] },
+    ]);
+  });
+
+  test("shows no roles from a feed that copies the global rate", () => {
+    const f = feed({ yi: { winRate: 61, games: 1000 }, zac: { winRate: 50, games: 1000 } });
+    f.semantics = { "augments[].winRate": { status: "global-copy" } };
+    expect(computeAugmentRoles(f, "Aug", 55, roleOf)).toEqual([]);
   });
 });

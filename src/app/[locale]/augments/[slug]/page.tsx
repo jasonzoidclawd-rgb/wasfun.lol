@@ -41,7 +41,8 @@ import { ChangeCard } from "@/components/augments/BroadcastAugmentList";
 import { GameText, hasUnfilledValues } from "@/components/augments/GameText";
 import { keywordLabels } from "@/lib/augments/game-text";
 import { AugmentChampions, type AugmentChampionMeta } from "@/components/augments/AugmentChampions";
-import { loadAugmentChampions, loadOfferedCounts, restrictedTo } from "@/lib/augments/augment-champions";
+import { computeAugmentRoles, loadAugmentChampions, loadOfferedCounts, restrictedTo, type AugmentChampionsFeed, type RoleRow } from "@/lib/augments/augment-champions";
+import { AugmentRoles } from "@/components/augments/AugmentRoles";
 import { Delta } from "@/components/ui/broadcast";
 import { shortMonthDay } from "@/lib/i18n/short-date";
 import { StatsFreshLine } from "@/components/ui/StatsFreshLine";
@@ -298,9 +299,14 @@ export default async function AugmentDetailPage({
   // Who should take it: each champion's own win rate with this augment, public (owner decision 2026-10-28).
   const who = stat && statId ? loadAugmentChampions(statId, stat.wr) : null;
   const whoChampions = new Map<string, AugmentChampionMeta>();
-  if (who?.available) {
-    const wanted = new Set([...who.best, ...who.worst].map((r) => r.slug));
-    const { champions } = await readChampionsFile<{ champions: (LocalizedNameRecord & { slug: string; icon: string; tier?: string | null })[] }>();
+  let roleRows: RoleRow[] = [];
+  if (who?.available && statId) {
+    const { champions } = await readChampionsFile<{ champions: (LocalizedNameRecord & { slug: string; icon: string; tier?: string | null; tags?: string[] })[] }>();
+    // by role: champions grouped by their main class, like a guide's "assassins: Ekko, Talon, Zed"
+    const roleOf = new Map(champions.map((c) => [c.slug, c.tags?.[0]]));
+    const feed = loadBuildFeed<AugmentChampionsFeed>();
+    roleRows = feed ? computeAugmentRoles(feed, statId, who.baseline, (slug) => roleOf.get(slug)) : [];
+    const wanted = new Set([...who.best, ...who.worst].map((r) => r.slug).concat(roleRows.flatMap((r) => r.top)));
     for (const c of champions) {
       if (wanted.has(c.slug)) whoChampions.set(c.slug, { name: localizedName(c, locale), icon: c.icon, tier: c.tier ?? null });
     }
@@ -549,6 +555,7 @@ export default async function AugmentDetailPage({
               worst={who.worst}
               rounds={who.rounds}
               champions={whoChampions}
+              roles={<AugmentRoles name={augmentName} baseline={who.baseline} rows={roleRows} champions={whoChampions} />}
               builds={<AugmentChampionBuilds name={augmentName} rows={whoBuilds} />}
             />
           ) : (
