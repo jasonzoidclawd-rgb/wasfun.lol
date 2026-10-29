@@ -467,6 +467,18 @@ run_stats_v3() {
 }
 run_lane statistics-v3 optional run_stats_v3
 
+# ARAMKit's item, rarity-odds and map files for the release the feeds came from
+# (scripts/fetch_aramkit_extras.py → data/internal/aramkit-extras.json). Exit 2
+# (lane off, or the feeds are not ARAMKit's) is a skip, not a degraded lane; on a
+# failure the previous file stays.
+run_aramkit_extras() {
+  local code=0
+  python3 scripts/fetch_aramkit_extras.py || code=$?
+  [ "$code" -eq 2 ] && return 0
+  return "$code"
+}
+run_lane aramkit-extras optional run_aramkit_extras
+
 step "18b/19 champion catalog  ←  the promoted statistics provider"
 # Owner decision 2026-10-07 (full switch): once ARAMGG's (or, since 2026-10-13,
 # ARAMKit's) feeds are promoted the champion catalog and meta.json follow them as

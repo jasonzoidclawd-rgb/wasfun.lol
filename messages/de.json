@@ -242,7 +242,13 @@
     "lead_aramgg": "Tiers und Siegesraten von ARAMGG.",
     "lead_aramkit": "Tiers und Siegesraten von ARAMKit.",
     "changeNote": "▲▼ zeigen die Veränderung seit Patch {patch}.",
-    "pageTitle": "Champion-Tiers"
+    "pageTitle": "Champion-Tiers",
+    "sideBlue": "Blaue Seite",
+    "sideRed": "Rote Seite",
+    "sideDuration": "Ø Spieldauer",
+    "sideAnswer": "Die blaue Seite gewinnt {gap} Punkte öfter als die rote.",
+    "sideRoles": "Das gilt für jede Klasse ({low} bis {high} Punkte).",
+    "sideGap": "blau +{gap}"
   },
   "champion": {
     "indexTitle": "Champions",
@@ -526,7 +532,8 @@
     "whoBuildsLead": "Der erste Kern-Build auf der Build-Seite jedes Champions, aus allen seinen Spielen, nicht nur mit {name}.",
     "whoBuildsFull": "Ganzer Build",
     "whoMoreLead": "Melde dich kostenlos mit Google an, um mehr Champions zu sehen, mit denen {name} stark oder schwach ist.",
-    "whoMoreCta": "Anmelden und mehr sehen"
+    "whoMoreCta": "Anmelden und mehr sehen",
+    "highRankNote": "Siegrate in der Gruppe hoher Ränge bei ARAMKit (etwa ein Viertel der Spiele); der Pfeil vergleicht sie mit allen Rängen."
   },
   "items": {
     "title": "Gegenstände in ARAM: Chaos",
@@ -615,7 +622,15 @@
     "usageVs": "Punkte über oder unter den anderen fertigen Items des Champions",
     "usageAugments": "Augmentierungen seiner Käufer",
     "usageAugmentsNote": "Alle Champions zusammen, nur {min}+ Spiele. Neben der Siegesrate steht ARAMKits Zugewinn.",
-    "usageLift": "ARAMKits Zugewinn für dieses Item mit dieser Augmentierung, in Punkten"
+    "usageLift": "ARAMKits Zugewinn für dieses Item mit dieser Augmentierung, in Punkten",
+    "perfTitle": "Sieg- und Pickrate",
+    "perfAnswer": "{name} gewinnt {wr} % der Spiele, in denen es fertig gebaut wird, am besten für {role} ({roleWr} %).",
+    "perfAnswerPlain": "{name} gewinnt {wr} % der Spiele, in denen es fertig gebaut wird.",
+    "perfByRole": "Nach Klasse",
+    "perfBySlot": "Nach Reihenfolge",
+    "perfSlot": "Item {slot}",
+    "perfVsAll": "Verglichen mit der Gesamtsiegrate des Items",
+    "perfNote": "Item-Werte von ARAMKit über alle Champions. Die Pickrate ist der Anteil des Items an allen fertigen Items (in dieser Klasse oder an dieser Stelle). Item 1 ist das erste fertige Item des Champions. Spätere Items kommen in längeren Spielen, also vergleiche die Stellen untereinander, nicht mit Champion-Siegraten. Nur Felder mit mindestens {min} Spielen."
   },
   "patchNotes": {
     "title": "Patchnotes",
@@ -1352,7 +1367,15 @@
     "detailHeading": "Note über alle Champions",
     "detailNote": "Tier {letter} laut Quelle, aus den Spielen aller Champions.",
     "detailSeeList": "Zur {rarity}-Tier-Liste",
-    "detailUngraded": "Für diese Augmentierung gibt es gerade keine Note: Sie ist nicht aktiv, oder die Quelle hat keine verlässliche Zeile dafür."
+    "detailUngraded": "Für diese Augmentierung gibt es gerade keine Note: Sie ist nicht aktiv, oder die Quelle hat keine verlässliche Zeile dafür.",
+    "oddsTitle": "Chancen auf die Seltenheit der Augmentierungen",
+    "oddsAnswer": "Die erste Augmentierungsrunde ist zu {pct} % {rarity} und zu {prismatic} % prismatisch.",
+    "oddsPick": "Runde {pick}",
+    "oddsNextTitle": "Was die nächste Runde bringt",
+    "oddsNextLead": "Die Chancen der nächsten Runde, aufgeteilt nach der Seltenheit der vorherigen Runde.",
+    "oddsStep": "Runde {from} → Runde {to}",
+    "oddsAfter": "Nach {rarity}",
+    "oddsNote": "Aus den Spielen dieses Patches bei ARAMKit. Runden zählen die tatsächlich gewählten Augmentierungen der Reihe nach."
   },
   "method": {
     "title": "So ranken wir",

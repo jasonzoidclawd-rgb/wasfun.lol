@@ -10,6 +10,8 @@ import { AugmentIcon } from "@/components/augments/AugmentIcon";
 import { Delta } from "@/components/ui/broadcast";
 import { pct } from "@/components/champion-plans/build-parts";
 import { loadItemUsage } from "@/lib/items/item-usage";
+import { itemPerformance, loadAramkitExtras } from "@/lib/stats/aramkit-extras";
+import { ItemPerformance } from "@/components/items/ItemPerformance";
 import { PICK_MIN_GAMES } from "@/lib/augments/pick-stages";
 import { augmentStatsEnabled } from "@/lib/stats/kill-switch";
 import type { LocalizedNameRecord } from "@/lib/i18n/localized-name";
@@ -328,6 +330,8 @@ export default async function ItemDetailPage({
   });
 
   // Who builds it and with which augments: wasfun's sums of the provider's per-champion rows.
+  // ARAMKit's own rates for the item (overall, by class, by item slot); never its tier letter
+  const perf = itemPerformance(loadAramkitExtras(), item.name, PICK_MIN_GAMES);
   const usage = loadItemUsage(item.name, data, PICK_MIN_GAMES);
   const usageChampions = (usage?.champions ?? []).slice(0, USAGE_CHAMPIONS);
   const usageAugments = augmentStatsEnabled() ? (usage?.augments ?? []).slice(0, USAGE_AUGMENTS) : [];
@@ -432,6 +436,8 @@ export default async function ItemDetailPage({
                 </div>
               </section>
             )}
+
+            {perf && <ItemPerformance name={itemName} perf={perf} minGames={PICK_MIN_GAMES} />}
 
             {/* ─── Champions that build it (provider rows summed by wasfun; rates only, no game counts) ─── */}
             {shownChampions.length > 0 && (

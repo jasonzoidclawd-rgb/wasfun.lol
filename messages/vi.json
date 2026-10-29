@@ -242,7 +242,13 @@
     "lead_aramgg": "Bậc và tỉ lệ thắng từ ARAMGG.",
     "lead_aramkit": "Bậc và tỉ lệ thắng từ ARAMKit.",
     "changeNote": "▲▼ cho thấy thay đổi từ phiên bản {patch}.",
-    "pageTitle": "Bậc tướng"
+    "pageTitle": "Bậc tướng",
+    "sideBlue": "Phe xanh",
+    "sideRed": "Phe đỏ",
+    "sideDuration": "Trận TB",
+    "sideAnswer": "Phe xanh thắng nhiều hơn phe đỏ {gap} điểm.",
+    "sideRoles": "Mọi lớp tướng đều vậy (từ {low} đến {high} điểm).",
+    "sideGap": "xanh +{gap}"
   },
   "champion": {
     "indexTitle": "Tướng",
@@ -526,7 +532,8 @@
     "whoBuildsLead": "Bộ đồ chính đầu tiên trên trang lên đồ của từng tướng, tính trên mọi trận, không chỉ trận có {name}.",
     "whoBuildsFull": "Xem đầy đủ",
     "whoMoreLead": "Đăng nhập miễn phí bằng Google để xem thêm các tướng mạnh và yếu với {name}.",
-    "whoMoreCta": "Đăng nhập để xem thêm"
+    "whoMoreCta": "Đăng nhập để xem thêm",
+    "highRankNote": "Tỉ lệ thắng ở nhóm rank cao của ARAMKit (khoảng một phần tư số trận); mũi tên so với mọi rank."
   },
   "items": {
     "title": "Trang bị ARAM Mayhem",
@@ -615,7 +622,15 @@
     "usageVs": "Điểm cao hơn hoặc thấp hơn các món hoàn chỉnh khác của tướng",
     "usageAugments": "Lõi Nâng Cấp người mua hay có",
     "usageAugmentsNote": "Cộng gộp mọi tướng, chỉ {min}+ trận. Cạnh tỉ lệ thắng là mức tăng theo ARAMKit.",
-    "usageLift": "Mức tăng theo ARAMKit của trang bị này với Lõi Nâng Cấp này, tính bằng điểm"
+    "usageLift": "Mức tăng theo ARAMKit của trang bị này với Lõi Nâng Cấp này, tính bằng điểm",
+    "perfTitle": "Tỉ lệ thắng và tỉ lệ chọn",
+    "perfAnswer": "{name} thắng {wr}% số trận được hoàn thành, hợp nhất với {role} ({roleWr}%).",
+    "perfAnswerPlain": "{name} thắng {wr}% số trận được hoàn thành.",
+    "perfByRole": "Theo lớp tướng",
+    "perfBySlot": "Theo thứ tự món",
+    "perfSlot": "Món {slot}",
+    "perfVsAll": "So với tỉ lệ thắng chung của món",
+    "perfNote": "Dữ liệu trang bị của ARAMKit trên mọi tướng. Tỉ lệ chọn là phần của món này trong mọi món đã hoàn thành (trong lớp đó, hoặc ở thứ tự đó). Món 1 là món hoàn thành đầu tiên của tướng. Các món sau xuất hiện trong trận dài hơn, nên hãy so các thứ tự với nhau, đừng so với tỉ lệ thắng của tướng. Chỉ ô có từ {min} trận trở lên."
   },
   "patchNotes": {
     "title": "Ghi chú cập nhật",
@@ -1352,7 +1367,15 @@
     "detailHeading": "Hạng trên mọi tướng",
     "detailNote": "Hạng {letter} theo nguồn, từ các trận của mọi tướng.",
     "detailSeeList": "Xem bảng xếp hạng {rarity}",
-    "detailUngraded": "Hiện chưa có hạng cho Lõi Nâng Cấp này: nó không có trong game, hoặc nguồn không có dữ liệu đáng tin cậy cho nó."
+    "detailUngraded": "Hiện chưa có hạng cho Lõi Nâng Cấp này: nó không có trong game, hoặc nguồn không có dữ liệu đáng tin cậy cho nó.",
+    "oddsTitle": "Tỉ lệ độ hiếm Lõi Nâng Cấp",
+    "oddsAnswer": "Vòng Lõi Nâng Cấp đầu tiên là {rarity} {pct}% số lần, và Kim Cương {prismatic}%.",
+    "oddsPick": "Vòng {pick}",
+    "oddsNextTitle": "Vòng tiếp theo ra gì",
+    "oddsNextLead": "Tỉ lệ của vòng tiếp theo, chia theo độ hiếm của vòng trước.",
+    "oddsStep": "Vòng {from} → vòng {to}",
+    "oddsAfter": "Sau {rarity}",
+    "oddsNote": "Từ các trận của bản này trên ARAMKit. Vòng được đếm theo Lõi Nâng Cấp thật sự được chọn, theo thứ tự."
   },
   "method": {
     "title": "Cách chúng tôi xếp hạng",

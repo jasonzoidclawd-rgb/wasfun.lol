@@ -180,7 +180,13 @@
     "lead_aramgg": "梯队与胜率来自 ARAMGG。",
     "lead_aramkit": "梯队与胜率来自 ARAMKit。",
     "changeNote": "▲▼ 表示较 {patch} 版本的变化。",
-    "pageTitle": "英雄梯队"
+    "pageTitle": "英雄梯队",
+    "sideBlue": "蓝方",
+    "sideRed": "红方",
+    "sideDuration": "平均时长",
+    "sideAnswer": "蓝方胜率比红方高 {gap} 个百分点。",
+    "sideRoles": "每个定位都一样（{low} 到 {high} 个百分点）。",
+    "sideGap": "蓝方 +{gap}"
   },
   "champion": {
     "indexTitle": "英雄",
@@ -445,7 +451,8 @@
     "whoBuildsLead": "各英雄出装页首推的核心出装（统计所有对局，不只拿了 {name} 的对局）。",
     "whoBuildsFull": "完整出装",
     "whoMoreLead": "免费用 Google 登录，就能看到更多 {name} 的强势与弱势英雄。",
-    "whoMoreCta": "登录查看更多英雄"
+    "whoMoreCta": "登录查看更多英雄",
+    "highRankNote": "ARAMKit 高分段（约占全部对局的四分之一）的胜率；箭头是与全部分段的差距。"
   },
   "items": {
     "title": "海克斯大乱斗装备",
@@ -534,7 +541,15 @@
     "usageVs": "高于或低于这个英雄其他装备胜率的百分点",
     "usageAugments": "出这件的人常带的海克斯",
     "usageAugmentsNote": "所有英雄汇总，只算 {min} 场以上；胜率旁是 ARAMKit 算的加成。",
-    "usageLift": "ARAMKit 算的加成：带这张海克斯时这件装备多出的百分点"
+    "usageLift": "ARAMKit 算的加成：带这张海克斯时这件装备多出的百分点",
+    "perfTitle": "胜率与选用率",
+    "perfAnswer": "做出{name}的对局胜率 {wr}%，{role}用最好（{roleWr}%）。",
+    "perfAnswerPlain": "做出{name}的对局胜率 {wr}%。",
+    "perfByRole": "按定位",
+    "perfBySlot": "按第几件装备",
+    "perfSlot": "第 {slot} 件",
+    "perfVsAll": "与这件装备整体胜率的差距",
+    "perfNote": "ARAMKit 全部英雄的装备数据。选用率是这件装备在所有完成装备中的比例（该定位内，或该顺序内）。第 1 件是英雄做出的第一件完成装备。越靠后的装备出现在越长的对局，所以请在顺序之间互相比较，不要拿来跟英雄胜率比。只显示至少 {min} 场的格子。"
   },
   "patchNotes": {
     "title": "版本更新",
@@ -1352,7 +1367,15 @@
     "detailHeading": "所有英雄合计评级",
     "detailNote": "来源依据所有英雄对局给出的评级：{letter}。",
     "detailSeeList": "查看 {rarity} 强度榜",
-    "detailUngraded": "此强化目前没有评级：未上线，或数据来源没有可靠数据。"
+    "detailUngraded": "此强化目前没有评级：未上线，或数据来源没有可靠数据。",
+    "oddsTitle": "强化符文稀有度概率",
+    "oddsAnswer": "第 1 轮强化符文有 {pct}% 是{rarity}，{prismatic}% 是棱彩。",
+    "oddsPick": "第 {pick} 轮",
+    "oddsNextTitle": "下一轮会出什么",
+    "oddsNextLead": "按上一轮的稀有度，下一轮各稀有度的概率。",
+    "oddsStep": "第 {from} 轮 → 第 {to} 轮",
+    "oddsAfter": "上一轮{rarity}",
+    "oddsNote": "数据来自 ARAMKit 本版本的对局。轮次按实际选取强化符文的顺序计算。"
   },
   "method": {
     "title": "我们如何评级",

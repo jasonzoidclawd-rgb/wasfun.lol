@@ -180,7 +180,13 @@
     "lead_aramgg": "梯隊與勝率來自 ARAMGG。",
     "lead_aramkit": "梯隊與勝率來自 ARAMKit。",
     "changeNote": "▲▼ 表示較 {patch} 版本的變化。",
-    "pageTitle": "英雄梯隊"
+    "pageTitle": "英雄梯隊",
+    "sideBlue": "藍方",
+    "sideRed": "紅方",
+    "sideDuration": "平均時長",
+    "sideAnswer": "藍方勝率比紅方高 {gap} 個百分點。",
+    "sideRoles": "每個定位都一樣（{low} 到 {high} 個百分點）。",
+    "sideGap": "藍方 +{gap}"
   },
   "champion": {
     "indexTitle": "英雄",
@@ -445,7 +451,8 @@
     "whoBuildsLead": "各英雄出裝頁首推的核心出裝（算所有對局，不只拿了 {name} 的局）。",
     "whoBuildsFull": "完整出裝",
     "whoMoreLead": "免費用 Google 登入，就能看到更多 {name} 的強勢與弱勢英雄。",
-    "whoMoreCta": "登入查看更多英雄"
+    "whoMoreCta": "登入查看更多英雄",
+    "highRankNote": "ARAMKit 高分段（約佔全部對戰的四分之一）的勝率；箭頭是與全部分段的差距。"
   },
   "items": {
     "title": "隨機單中：大混戰裝備",
@@ -534,7 +541,15 @@
     "usageVs": "高於或低於這隻英雄其他裝備勝率的百分點",
     "usageAugments": "出這件的人常帶的海克斯",
     "usageAugmentsNote": "所有英雄加總，只算 {min} 場以上；勝率旁是 ARAMKit 算的加成。",
-    "usageLift": "ARAMKit 算的加成：帶這張海克斯時這件裝多出的百分點"
+    "usageLift": "ARAMKit 算的加成：帶這張海克斯時這件裝多出的百分點",
+    "perfTitle": "勝率與選用率",
+    "perfAnswer": "做出{name}的對戰勝率 {wr}%，{role}用最好（{roleWr}%）。",
+    "perfAnswerPlain": "做出{name}的對戰勝率 {wr}%。",
+    "perfByRole": "依定位",
+    "perfBySlot": "依第幾件裝備",
+    "perfSlot": "第 {slot} 件",
+    "perfVsAll": "與這件裝備整體勝率的差距",
+    "perfNote": "ARAMKit 全部英雄的裝備數據。選用率是這件裝備在所有完成裝備中的比例（該定位內，或該順序內）。第 1 件是英雄做出的第一件完成裝備。越後面的裝備出現在越長的對戰，所以請在順序之間互相比較，不要拿來跟英雄勝率比。只顯示至少 {min} 場的格子。"
   },
   "patchNotes": {
     "title": "版本更新",
@@ -1352,7 +1367,15 @@
     "detailHeading": "所有英雄合計評級",
     "detailNote": "來源依據所有英雄對局給出的評級：{letter}。",
     "detailSeeList": "查看 {rarity} 強度榜",
-    "detailUngraded": "此增幅裝置目前沒有評級：未上線，或資料來源沒有可靠資料。"
+    "detailUngraded": "此增幅裝置目前沒有評級：未上線，或資料來源沒有可靠資料。",
+    "oddsTitle": "增幅裝置稀有度機率",
+    "oddsAnswer": "第 1 輪增幅裝置有 {pct}% 是{rarity}，{prismatic}% 是稜彩。",
+    "oddsPick": "第 {pick} 輪",
+    "oddsNextTitle": "下一輪會出什麼",
+    "oddsNextLead": "依上一輪的稀有度，下一輪各稀有度的機率。",
+    "oddsStep": "第 {from} 輪 → 第 {to} 輪",
+    "oddsAfter": "上一輪{rarity}",
+    "oddsNote": "資料來自 ARAMKit 本版本的對戰。輪次依實際選取增幅裝置的順序計算。"
   },
   "method": {
     "title": "我們如何評級",
