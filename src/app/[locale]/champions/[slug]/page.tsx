@@ -17,6 +17,7 @@ import type { Locale } from "@/i18n/routing";
 import { PRERENDERED_LOCALES } from "@/i18n/locales";
 import { ChampionAbilities } from "@/components/champions/ChampionAbilities";
 import { ChampionModeBalance } from "@/components/champions/ChampionModeBalance";
+import { EntityHotfixes } from "@/components/patch-notes/EntityHotfixes";
 import { abilityChangesByKey, loadModeBalance } from "@/lib/champions/mode-balance";
 import {
   loadChampionDetailData,
@@ -458,6 +459,8 @@ export default async function ChampionPage({
         profile={abilityProfile ?? null}
         locale={locale}
       />
+
+      <EntityHotfixes englishName={champ.name} locale={locale} className="mt-8" />
 
       <div>
       <RememberChampion slug={slug} />

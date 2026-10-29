@@ -58,6 +58,17 @@ export function midPatchEntityHref(entity: MidPatchEntity): string {
   return `/items/${entity.key}`;
 }
 
+type RiotChange = PatchMidPatchUpdates["entries"][number]["changes"][number];
+
+/** Riot's lines in the first language of the reader's chain that has them. */
+function inReaderLanguage(change: RiotChange, entity: MidPatchEntity | null, chain: readonly string[]): MidPatchChange[] {
+  for (const [position, patchLocale] of chain.entries()) {
+    const lines = change.lines[patchLocale];
+    if (lines?.length) return [{ name: change.name, entity, lines, patchLocale, native: position === 0 }];
+  }
+  return [];
+}
+
 export function pickMidPatchEntries(
   updates: PatchMidPatchUpdates | null | undefined,
   index: PatchEntityIndex | null | undefined,
@@ -71,12 +82,29 @@ export function pickMidPatchEntries(
       changes: entry.changes.flatMap((change): MidPatchChange[] => {
         const entity = findMidPatchEntity(index, change.name);
         if (!entity && !MODE_TITLE.test(change.name)) return [];
-        for (const [position, patchLocale] of chain.entries()) {
-          const lines = change.lines[patchLocale];
-          if (lines?.length) return [{ name: change.name, entity, lines, patchLocale, native: position === 0 }];
-        }
-        return [];
+        return inReaderLanguage(change, entity, chain);
       }),
+    }))
+    .filter((entry) => entry.changes.length > 0);
+}
+
+/**
+ * The hotfix entries that name one champion, item or augment, by its English
+ * name (the name Riot's English section uses), for that entity's own page.
+ */
+export function midPatchEntriesFor(
+  updates: PatchMidPatchUpdates | null | undefined,
+  englishName: string,
+  locale: string,
+): MidPatchEntry[] {
+  const chain = patchLocaleChain(locale);
+  return (updates?.entries ?? [])
+    .map((entry) => ({
+      id: entry.id,
+      date: entry.date,
+      changes: entry.changes.flatMap((change) =>
+        sameName(englishName, change.name) ? inReaderLanguage(change, null, chain) : [],
+      ),
     }))
     .filter((entry) => entry.changes.length > 0);
 }
