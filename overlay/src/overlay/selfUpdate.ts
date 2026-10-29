@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
+import { getVersion } from "@tauri-apps/api/app";
+import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 import { check } from "@tauri-apps/plugin-updater";
 import { relaunch } from "@tauri-apps/plugin-process";
 import { useLatest } from "./hooks";
-import type { UpdateState } from "./status";
 import { CHECK_FOR_UPDATES_EVENT } from "./types";
+import { downloadPercent, failureReason, updateLine, type UpdateProgress } from "./updateStatus";
 
 const FIRST_CHECK_MS = 15_000;
 const CHECK_EVERY_MS = 6 * 60 * 60 * 1000;
@@ -13,35 +15,73 @@ const RETRY_WHEN_BUSY_MS = 30_000;
 /**
  * Keeps the app current without a window: checks shortly after launch, every
  * few hours and when the tray asks, and installs once no game is running. The
- * installer restarts the app.
+ * installer restarts the app. Every step is written to the tray's update line
+ * (tray.rs), so a check from the tray always answers.
  */
-export function useSelfUpdate(gameRunning: boolean): UpdateState {
-  const [state, setState] = useState<UpdateState>("idle");
+export function useSelfUpdate(gameRunning: boolean): UpdateProgress {
+  const [progress, setProgress] = useState<UpdateProgress>({ step: "idle" });
+  const [version, setVersion] = useState<string | null>(null);
   const gameRunningRef = useLatest(gameRunning);
+
+  useEffect(() => {
+    getVersion().then(setVersion, () => {});
+  }, []);
+
+  const line = updateLine(version, progress);
+  useEffect(() => {
+    invoke("set_update_status", { text: line }).catch(() => {});
+  }, [line]);
 
   useEffect(() => {
     let cancelled = false;
     let busy = false;
+    const show = (next: UpdateProgress) => {
+      if (!cancelled) setProgress(next);
+    };
 
     const run = async () => {
       if (busy) return;
       busy = true;
       try {
+        if (!(await invoke<boolean>("can_self_update").catch(() => true))) {
+          show({ step: "local-build" });
+          return;
+        }
+        show({ step: "checking" });
         const update = await check();
-        if (!update || cancelled) return;
+        if (!update) {
+          show({ step: "current", at: new Date() });
+          return;
+        }
+        if (cancelled) return;
         // Never replace the app under a running game.
         while (gameRunningRef.current) {
+          show({ step: "waiting", version: update.version });
           await new Promise((resolve) => setTimeout(resolve, RETRY_WHEN_BUSY_MS));
           if (cancelled) return;
         }
-        setState("installing");
-        await update.downloadAndInstall();
+        let total: number | undefined;
+        let received = 0;
+        let shown: number | null = null;
+        show({ step: "downloading", version: update.version, percent: null });
+        await update.downloadAndInstall((event) => {
+          if (event.event === "Started") total = event.data.contentLength;
+          if (event.event === "Progress") {
+            received += event.data.chunkLength;
+            const percent = downloadPercent(received, total);
+            if (percent === shown) return;
+            shown = percent;
+            show({ step: "downloading", version: update.version, percent });
+          }
+          if (event.event === "Finished") show({ step: "installing", version: update.version });
+        });
         await relaunch();
-      } catch {
-        // Offline, no release yet, or a signature problem: try again later.
+      } catch (error) {
+        // Offline, no release for this computer yet, or a signature problem:
+        // said in the tray, and tried again at the next check.
+        show({ step: "failed", reason: failureReason(error), at: new Date() });
       } finally {
         busy = false;
-        if (!cancelled) setState("idle");
       }
     };
 
@@ -63,5 +103,5 @@ export function useSelfUpdate(gameRunning: boolean): UpdateState {
     };
   }, [gameRunningRef]);
 
-  return state;
+  return progress;
 }
