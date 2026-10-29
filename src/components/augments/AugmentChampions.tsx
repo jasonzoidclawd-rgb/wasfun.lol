@@ -1,5 +1,6 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { AugmentChampionLists } from "@/components/augments/AugmentChampionLists";
+import { Delta } from "@/components/ui/broadcast";
 import type { ChampionPairRow, PickRound } from "@/lib/augments/augment-champions";
 
 export type AugmentChampionMeta = { name: string; icon: string; tier: string | null };
@@ -33,6 +34,7 @@ export async function AugmentChampions({
   champions: Map<string, AugmentChampionMeta>;
 }) {
   const t = await getTranslations("augments");
+  const locale = await getLocale();
   const tc = await getTranslations("champion");
   const wr = baseline.toFixed(1);
 
@@ -42,31 +44,88 @@ export async function AugmentChampions({
       return c ? [{ ...r, ...c }] : [];
     });
 
+  // a one-line answer up top, for readers and for search and answer engines quoting the page
+  const listOf = (rows: { name: string; wr: number }[]) =>
+    new Intl.ListFormat(locale, { type: "conjunction" }).format(rows.map((r) => t("whoAnswerItem", { champion: r.name, wr: r.wr.toFixed(1) })));
+  const top = withMeta(best).slice(0, 3);
+  const bottom = withMeta(worst).slice(0, 3);
+  const answer = top.length
+    ? [t("whoAnswerBest", { name, best: listOf(top) }), bottom.length ? t("whoAnswerWorst", { worst: listOf(bottom) }) : ""].filter(Boolean).join(" ")
+    : null;
+
+  // the pick with the highest win rate, called out only when it clearly beats the augment overall
+  const bestRound = rounds.reduce<PickRound | null>((b, r) => (r.wr != null && (b?.wr == null || r.wr > b.wr) ? r : b), null);
+  const showBest = bestRound && bestRound.wr! - baseline >= 0.5 ? bestRound : null;
+  const maxShare = Math.max(1, ...rounds.map((r) => r.share));
+
   return (
     <section aria-labelledby="augment-champions" className="flex flex-col gap-6">
       <div>
         <h2 id="augment-champions" className="bc-h2">{t("whoTitle", { name })}</h2>
+        {answer && <p className="mt-2.5 max-w-[68ch] text-[16px] font-medium leading-normal text-[var(--color-text-primary)]">{answer}</p>}
         <p className="mt-2 max-w-[68ch] text-[14.5px] leading-normal text-[var(--color-text-secondary)]">{t("whoLead", { name, wr, count: offered })}</p>
       </div>
 
       <AugmentChampionLists augmentId={augmentId} name={name} wr={wr} initial={{ strong: withMeta(best), weak: withMeta(worst) }} more={more} />
 
       {rounds.length > 0 && (
-        <div>
-          <h3 className="bc-label">{t("whoRounds")}</h3>
-          <ul className="mt-2.5 grid max-w-[560px] grid-cols-4 gap-2">
-            {rounds.map((r) => (
-              <li key={r.pick} className="border border-[var(--color-border-default)] bg-[var(--color-bg-card)] px-2.5 py-2">
-                <div className="font-display text-[11.5px] font-bold uppercase leading-none tracking-[.1em] text-[var(--color-text-muted)]">{tc("pickStagesPick", { pick: r.pick })}</div>
-                <div className="mt-1.5 font-display text-[19px] font-extrabold leading-none tabular text-[var(--color-text-primary)]">
-                  {r.share.toFixed(0)}
-                  <span className="text-xs text-[var(--color-text-muted)]">%</span>
-                </div>
-                <div className="mt-1 text-[12px] font-medium leading-[1.3] text-[var(--color-text-secondary)] tabular">
-                  {r.wr != null ? `WR ${r.wr.toFixed(1)}%` : "—"}
-                </div>
-              </li>
-            ))}
+        <div className="max-w-[640px]">
+          <h3 className="font-display text-[20px] font-extrabold uppercase leading-none text-[var(--color-text-primary)]">{t("whoRounds")}</h3>
+          {showBest && (
+            <p className="mt-1.5 text-[14.5px] leading-normal text-[var(--color-text-secondary)]">
+              {t("whoRoundsBest", { name, pick: showBest.pick, wr: showBest.wr!.toFixed(1), delta: (showBest.wr! - baseline).toFixed(1) })}
+            </p>
+          )}
+          <div className="mt-3 grid grid-cols-[auto_1fr_auto] items-center gap-x-4 px-3 font-display text-[11px] font-bold uppercase tracking-[.1em] text-[var(--color-text-muted)]">
+            <span className="min-w-[4.5em]" />
+            <span>{t("whoRoundsShare")}</span>
+            <span className="text-right">WR</span>
+          </div>
+          <ul className="mt-1.5 flex flex-col gap-1.5">
+            {rounds.map((r) => {
+              const best = r.pick === showBest?.pick;
+              const delta = r.wr != null ? r.wr - baseline : null;
+              return (
+                <li
+                  key={r.pick}
+                  className={`grid grid-cols-[auto_1fr_auto] items-center gap-x-4 border px-3 py-2.5 ${
+                    best
+                      ? "border-[oklch(0.74_0.19_295_/_0.6)] bg-[oklch(0.74_0.19_295_/_0.08)]"
+                      : "border-[var(--color-border-default)] bg-[var(--color-bg-card)]"
+                  }`}
+                >
+                  <span className="flex min-w-[4.5em] flex-col gap-1">
+                    <span className="font-display text-[13px] font-bold uppercase leading-none tracking-[.08em] text-[var(--color-text-primary)]">
+                      {tc("pickStagesPick", { pick: r.pick })}
+                    </span>
+                    {best && (
+                      <span className="font-display text-[10.5px] font-bold uppercase leading-none tracking-[.12em] text-[var(--color-neon-primary)]">
+                        {t("whoRoundsBestBadge")}
+                      </span>
+                    )}
+                  </span>
+                  <span className="flex items-center gap-2.5">
+                    {/* bar length = share of this augment's picks made at this pick */}
+                    <span className="relative h-2 flex-1 bg-[var(--color-border-default)]">
+                      <span
+                        className={`absolute inset-y-0 left-0 ${best ? "bg-[var(--color-neon-primary)]" : "bg-[var(--color-text-muted)]"}`}
+                        style={{ width: `${Math.min(100, (r.share / maxShare) * 100)}%` }}
+                      />
+                    </span>
+                    <span className="w-[3.2em] text-right font-display text-[14px] font-bold tabular text-[var(--color-text-secondary)]">
+                      {r.share.toFixed(0)}%
+                    </span>
+                  </span>
+                  <span className="flex items-baseline justify-end gap-1.5 tabular">
+                    <span className="font-display text-[17px] font-extrabold leading-none text-[var(--color-text-primary)]">
+                      {r.wr != null ? r.wr.toFixed(1) : "—"}
+                      {r.wr != null && <span className="text-xs text-[var(--color-text-muted)]">%</span>}
+                    </span>
+                    <Delta value={delta} className="w-[3.6em] text-[12.5px]" />
+                  </span>
+                </li>
+              );
+            })}
           </ul>
           <p className="mt-2 text-[12.5px] leading-normal text-[var(--color-text-muted)]">{t("whoRoundsNote", { name })}</p>
         </div>
