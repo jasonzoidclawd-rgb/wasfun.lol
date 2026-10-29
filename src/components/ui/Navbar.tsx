@@ -153,7 +153,8 @@ function LanguageMenu() {
               lang={loc}
               onClick={() => {
                 setOpen(false);
-                router.replace(pathname, { locale: loc });
+                // keep ?checkout=success, #get and the like across the switch
+                router.replace(`${pathname}${window.location.search}${window.location.hash}`, { locale: loc });
               }}
               className={`flex h-10 w-full items-center justify-between gap-4 px-3.5 text-left text-[15px] font-semibold text-[var(--color-text-primary)] hover:bg-[var(--color-bg-card-hover)] ${
                 loc === locale ? "bg-[var(--color-bg-card-hover)]" : ""

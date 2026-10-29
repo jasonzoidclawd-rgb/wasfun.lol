@@ -7,6 +7,7 @@ import {
 import { GoogleSignInButton } from "@/components/auth/GoogleSignInButton";
 import { MembershipGate } from "@/components/membership/MembershipGate";
 import type { DecisionGrade } from "@/lib/contracts/decision";
+import { isConfirmedLive } from "@/lib/augments/availability";
 import { loadPublicJson } from "@/lib/data/public-loader";
 import { readMemberAccess } from "@/lib/membership/read-member-access";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -32,6 +33,7 @@ type RawAugment = {
   name_ko?: string;
   rarity?: "silver" | "gold" | "prismatic";
   icon?: string;
+  availability?: { status?: string };
 };
 
 export async function generateMetadata({
@@ -84,7 +86,8 @@ export default async function AdvisorPage({
     }))
     .sort((a, b) => a.name.localeCompare(b.name));
 
-  const augmentOptions: AdvisorAugmentOption[] = augments.map((augment) => ({
+  // only augments the game can offer now: a retired one only ever scores "excluded"
+  const augmentOptions: AdvisorAugmentOption[] = augments.filter(isConfirmedLive).map((augment) => ({
     slug: augment.slug,
     displayName: localizedName(augment, locale),
     rarity: augment.rarity ?? "gold",

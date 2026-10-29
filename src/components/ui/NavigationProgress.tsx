@@ -12,12 +12,20 @@ export function NavigationProgress() {
   // Detect any internal link click → start the bar
   useEffect(() => {
     const onCapture = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const anchor = (e.target as HTMLElement).closest("a");
       if (!anchor) return;
       const href = anchor.getAttribute("href") ?? "";
-      // Skip external links, hash-only links, and same page
-      if (!href || href.startsWith("http") || href.startsWith("#")) return;
+      // Skip external links, hash-only links, new tabs and downloads
+      if (!href || href.startsWith("#") || anchor.target === "_blank" || anchor.hasAttribute("download")) return;
+      const url = new URL(anchor.href, window.location.href);
+      if (url.origin !== window.location.origin) return; // http(s) elsewhere, mailto:, tel:
+      // Route handlers (file downloads) and same-page links never change the pathname
+      if (url.pathname.startsWith("/api/") || url.pathname === window.location.pathname) return;
       setState("loading");
+      // A navigation that never lands (blocked, failed) must not leave the bar up
+      clearTimeout(doneTimer.current);
+      doneTimer.current = setTimeout(() => setState("idle"), 10000);
     };
     document.addEventListener("click", onCapture, true);
     return () => document.removeEventListener("click", onCapture, true);

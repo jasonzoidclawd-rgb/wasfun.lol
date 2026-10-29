@@ -45,7 +45,7 @@ export async function ChampionPickStages({
           <div key={p.pick} className="min-w-0">
             <div className="flex items-baseline justify-between border-b border-[var(--color-border-hover)] pb-[7px] font-display text-[11.5px] font-bold uppercase leading-none tracking-[.1em] text-[var(--color-text-muted)]">
               <span className="text-[var(--color-text-primary)]">{t("pickStagesPick", { pick: p.pick })}</span>
-              <span>WR</span>
+              <span>{tb("wr")}</span>
             </div>
             {p.rows.length === 0 ? (
               <p className="mt-2 text-[13.5px] leading-normal text-[var(--color-text-muted)]">{t("pickStagesNone")}</p>

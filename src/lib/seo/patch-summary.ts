@@ -73,7 +73,10 @@ export function buildPatchSummary(
 
   const lifecyclePatch = clean(input.lifecyclePatch);
   const lifecycleEvent = clean(input.lifecycleEvent);
-  if (lifecyclePatch && lifecycleEvent) {
+  // A held "removed" diff on an augment every source still calls live must
+  // not tell the reader it was removed (multishot, 26.21).
+  const contradicted = lifecycleEvent === "removed" && status === "confirmed_live";
+  if (lifecyclePatch && lifecycleEvent && !contradicted) {
     // Unknown provenance is treated as the weaker claim, never the stronger.
     const provenance = clean(input.lifecycleProvenance) ?? "snapshot_diff";
     const datedLine = copy.dated?.({

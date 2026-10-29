@@ -1,3 +1,5 @@
+import { WEBSITE_ID, isoDate } from "@/lib/seo/site-graph";
+
 type PublicAugmentSeoRecord = {
   slug: string;
   rarity?: string;
@@ -7,6 +9,8 @@ type PublicAugmentSeoRecord = {
 };
 
 type AugmentDetailJsonLdOptions = {
+  /** When the page's data last changed (the statistics refresh); left out when unknown. */
+  dateModified?: string;
   /** Other names players search it by (public/data/aliases, shown aliases only). */
   alternateNames?: string[];
   url: string;
@@ -44,6 +48,8 @@ export function buildAugmentDetailJsonLd(
       : null,
   ].filter(Boolean);
 
+  const dateModified = isoDate(options.dateModified);
+
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -54,6 +60,8 @@ export function buildAugmentDetailJsonLd(
         name: options.name,
         description,
         inLanguage: locale,
+        isPartOf: { "@id": WEBSITE_ID },
+        ...(dateModified ? { dateModified } : {}),
         breadcrumb: { "@id": `${options.url}#breadcrumbs` },
         about: { "@id": termId },
       },
