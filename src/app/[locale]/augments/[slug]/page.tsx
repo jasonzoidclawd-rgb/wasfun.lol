@@ -43,6 +43,8 @@ import { keywordLabels } from "@/lib/augments/game-text";
 import { AugmentChampions, type AugmentChampionMeta } from "@/components/augments/AugmentChampions";
 import { computeAugmentRoles, loadAugmentChampions, loadOfferedCounts, restrictedTo, type AugmentChampionsFeed, type RoleRow } from "@/lib/augments/augment-champions";
 import { AugmentRoles } from "@/components/augments/AugmentRoles";
+import { AugmentGuide } from "@/components/augments/AugmentGuide";
+import { augmentGuide } from "@/lib/augments/augment-guides";
 import { Delta } from "@/components/ui/broadcast";
 import { shortMonthDay } from "@/lib/i18n/short-date";
 import { StatsFreshLine } from "@/components/ui/StatsFreshLine";
@@ -342,6 +344,8 @@ export default async function AugmentDetailPage({
         ? markWikiEntities(wikiTranslation, wikiMatcher(locale, await entityLinks(locale)), enWiki ? linkedHrefs(enWiki) : new Set<string>())
         : null;
   const description = wikiTranslation || nativeDescription(augment, locale);
+  // hand-written key points, shown only while the wiki text they were written from is current
+  const guide = augmentGuide(augment.slug, augment.wikiDescription, locale);
   const statsDate = stats?.dataDate ? shortMonthDay(stats.dataDate, locale) : null;
   const deltaTitle = stats?.previousDate ? tb("deltaSince", { date: shortMonthDay(stats.previousDate, locale) }) : null;
   const iconNote = currentChange
@@ -458,6 +462,8 @@ export default async function AugmentDetailPage({
 
         <div className="mt-8 flex flex-wrap gap-x-12 gap-y-10 border-t border-[var(--color-border-default)] pt-8">
           <div className="flex min-w-0 flex-[1_1_520px] flex-col gap-10">
+            {guide && <AugmentGuide name={augmentName} points={guide} />}
+
             {/* ─── Effect: the localized text, with Riot's full English wiki text one tap away ─── */}
             <section aria-labelledby="augment-effect">
               <h2 id="augment-effect" className="bc-h2">{t("detailEffect")}</h2>
