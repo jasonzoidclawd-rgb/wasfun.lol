@@ -54,6 +54,12 @@ from `/api/device/register` (`MAYHEM_TELEMETRY_ENDPOINT` and
 `MAYHEM_DEVICE_TOKEN` override both for development). Change the sharing
 page's lists and bump `CONSENT_VERSION` whenever the export gains a field.
 
+**Microsoft Store** (`scripts/pack-msix.mjs`): every release also carries the
+Windows build as `wasfun.app_<version>_x64.msix` for Partner Center, packed on
+the Mac mini without the Windows SDK. Installed from the Store, the app leaves
+updates to the Store (`update_source` in `src-tauri/src/tray.rs`). Identity,
+listing text and the owner's steps: `docs/operations/microsoft-store.md`.
+
 ## Runtime configuration
 
 `MAYHEM_API_BASE` selects the web API the member coach talks to. It is read by

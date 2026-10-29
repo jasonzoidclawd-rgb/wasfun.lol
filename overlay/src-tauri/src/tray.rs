@@ -222,9 +222,42 @@ pub fn set_update_status(handles: tauri::State<'_, TrayHandles>, text: String) {
     let _ = handles.update_status.set_text(clip_status(&text));
 }
 
+/// Where this copy's updates come from: "store" when the Microsoft Store
+/// installed it (Store apps must not update themselves), "release" when it
+/// carries the release key and installs updates itself, "local" otherwise.
+fn update_source_for(from_store: bool, has_key: bool) -> &'static str {
+    if from_store {
+        "store"
+    } else if has_key {
+        "release"
+    } else {
+        "local"
+    }
+}
+
+/// Whether Windows runs this copy from an installed package (the Store's
+/// MSIX); a packaged app has a package name, a plain install has none.
+#[cfg(target_os = "windows")]
+fn installed_from_store() -> bool {
+    use windows::Win32::Foundation::APPMODEL_ERROR_NO_PACKAGE;
+    use windows::Win32::Storage::Packaging::Appx::GetCurrentPackageFullName;
+    let mut length = 0u32;
+    // Asked with no buffer: a packaged app answers "buffer too small".
+    let result = unsafe { GetCurrentPackageFullName(&mut length, None) };
+    result != APPMODEL_ERROR_NO_PACKAGE
+}
+
+#[cfg(not(target_os = "windows"))]
+fn installed_from_store() -> bool {
+    false
+}
+
 #[tauri::command]
-pub fn can_self_update(app: AppHandle) -> bool {
-    has_updater_key(&app.config().plugins)
+pub fn update_source(app: AppHandle) -> &'static str {
+    update_source_for(
+        installed_from_store(),
+        has_updater_key(&app.config().plugins),
+    )
 }
 
 #[cfg(test)]
@@ -276,6 +309,14 @@ mod tests {
             serde_json::json!({ "updater": { "pubkey": "" } })
         )));
         assert!(!has_updater_key(&plugins(serde_json::json!({}))));
+    }
+
+    #[test]
+    fn a_store_install_leaves_updates_to_the_store() {
+        assert_eq!(update_source_for(true, true), "store");
+        assert_eq!(update_source_for(true, false), "store");
+        assert_eq!(update_source_for(false, true), "release");
+        assert_eq!(update_source_for(false, false), "local");
     }
 
     #[test]

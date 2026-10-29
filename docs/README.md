@@ -31,6 +31,7 @@ or `docs/pipeline` must be added to the table below
 | `docs/pipeline/lane-contract.md` | CURRENT STANDING CONTRACT | `scripts/update-data.sh` lane contract | Header says active. |
 | `docs/operations/cdragon-patch-pipeline.md` | CURRENT STANDING CONTRACT | CDragon patch / hotfix / PBE pipeline | Describes the implemented pipeline; verify against workflows and scripts. |
 | `docs/operations/mac-ci-runner.md` | CURRENT OPERATIONAL HANDOFF | Self-hosted Mac mini runner for all Linux jobs | Owner decision 2026-10-14; setup and undo steps; verify against workflows. |
+| `docs/operations/microsoft-store.md` | CURRENT OPERATIONAL HANDOFF | Microsoft Store package and submission | Dated 2026-10-29; identity, listing text and Partner Center steps; verify against `overlay/scripts/pack-msix.mjs` and the workflows. |
 | `docs/handoffs/current-github-context.md` | CURRENT OPERATIONAL HANDOFF | Dated GitHub refs and PR state | Context only; re-derived 2026-10-05; verify against git before merge/release decisions. |
 | `docs/handoffs/overlay-current-state.md` | CURRENT OPERATIONAL HANDOFF | Overlay findings | Context only; re-derived from code 2026-10-05; verify before acting. |
 | `docs/handoffs/2026-09-27-aramgg-ingest.md` | CURRENT OPERATIONAL HANDOFF | ARAMGG ingest blockers | Branch/PR status lines are dated 2026-09-27; draft PR #77 edits this file. |

@@ -30,6 +30,7 @@ describe("updateLine", () => {
     expect(updateLine(null, { step: "local-build" })).toBe(
       "This version (built on this computer) · install a release to get updates",
     );
+    expect(updateLine("0.3.3", { step: "store" })).toBe("Version 0.3.3 · updates come from the Microsoft Store");
   });
 
   it("fits the tray (90 characters) at its longest", () => {
