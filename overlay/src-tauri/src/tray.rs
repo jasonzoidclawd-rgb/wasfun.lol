@@ -5,7 +5,9 @@
 //! diagnostics, check for updates and exit, plus the switches for adding builds
 //! to the game's shop and for sharing the player's games. On macOS it also opens the Screen Recording settings,
 //! because a missing grant hides the overlay along with its status. The
-//! frontend writes the status line; the icon tooltip repeats it.
+//! frontend writes the status line; the icon tooltip repeats it. Under "Check
+//! for updates" a second line says which version runs and what the last check
+//! found, so a check that finds nothing still answers.
 
 use crate::settings::SettingsState;
 use tauri::menu::{CheckMenuItem, Menu, MenuItem, PredefinedMenuItem};
@@ -18,6 +20,7 @@ pub const TRAY_DIAGNOSTICS: &str = "diagnostics";
 pub const TRAY_ITEM_SETS: &str = "item-sets";
 pub const TRAY_SHARING: &str = "sharing";
 pub const TRAY_CHECK_UPDATES: &str = "check-updates";
+pub const TRAY_UPDATE_STATUS: &str = "update-status";
 pub const TRAY_QUIT: &str = "quit";
 #[cfg(target_os = "macos")]
 pub const TRAY_SCREEN_RECORDING: &str = "screen-recording";
@@ -43,6 +46,7 @@ struct SharingSwitch(CheckMenuItem<Wry>);
 /// The pieces of the tray the frontend updates after startup.
 pub struct TrayHandles {
     status: MenuItem<Wry>,
+    update_status: MenuItem<Wry>,
     icon: TrayIcon<Wry>,
 }
 
@@ -91,6 +95,13 @@ pub fn build(app: &AppHandle) -> tauri::Result<()> {
         true,
         None::<&str>,
     )?;
+    let update_status = MenuItem::with_id(
+        app,
+        TRAY_UPDATE_STATUS,
+        version_line(&app.package_info().version.to_string()),
+        false,
+        None::<&str>,
+    )?;
     let quit = MenuItem::with_id(app, TRAY_QUIT, "Exit", true, None::<&str>)?;
     let menu = Menu::with_items(
         app,
@@ -101,7 +112,10 @@ pub fn build(app: &AppHandle) -> tauri::Result<()> {
             &diagnostics,
             &item_sets,
             &sharing,
+            &PredefinedMenuItem::separator(app)?,
             &updates,
+            &update_status,
+            &PredefinedMenuItem::separator(app)?,
             &quit,
         ],
     )?;
@@ -126,7 +140,11 @@ pub fn build(app: &AppHandle) -> tauri::Result<()> {
     }
     let icon = builder.build(app)?;
 
-    app.manage(TrayHandles { status, icon });
+    app.manage(TrayHandles {
+        status,
+        update_status,
+        icon,
+    });
     app.manage(ItemSetsSwitch(item_sets));
     app.manage(SharingSwitch(sharing));
     Ok(())
@@ -141,6 +159,23 @@ pub fn set_sharing(app: &AppHandle, sharing: bool) {
 
 fn tooltip(status: &str) -> String {
     format!("wasfun.lol\n{status}")
+}
+
+/// The update line before the frontend's first check.
+fn version_line(version: &str) -> String {
+    format!("Version {version}")
+}
+
+/// Whether this build can install updates: release builds carry the updater's
+/// public key; a build made on the player's own computer has none, and the
+/// updater would refuse every download.
+fn has_updater_key(plugins: &tauri::utils::config::PluginConfig) -> bool {
+    plugins
+        .0
+        .get("updater")
+        .and_then(|updater| updater.get("pubkey"))
+        .and_then(|key| key.as_str())
+        .is_some_and(|key| !key.trim().is_empty())
 }
 
 fn handle_menu_event(app: &AppHandle, id: &str) {
@@ -207,6 +242,17 @@ pub fn set_tray_status(handles: tauri::State<'_, TrayHandles>, text: String) {
     let _ = handles.icon.set_tooltip(Some(tooltip(&status)));
 }
 
+/// The frontend reports which version runs and what the last update check found.
+#[tauri::command]
+pub fn set_update_status(handles: tauri::State<'_, TrayHandles>, text: String) {
+    let _ = handles.update_status.set_text(clip_status(&text));
+}
+
+#[tauri::command]
+pub fn can_self_update(app: AppHandle) -> bool {
+    has_updater_key(&app.config().plugins)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -237,6 +283,25 @@ mod tests {
     fn only_the_first_line_is_shown() {
         assert_eq!(clip_status("  first line  \nsecond"), "first line");
         assert_eq!(clip_status(""), "");
+    }
+
+    #[test]
+    fn the_update_line_starts_with_the_version() {
+        assert_eq!(version_line("0.3.0"), "Version 0.3.0");
+    }
+
+    #[test]
+    fn only_a_build_with_the_release_key_updates_itself() {
+        let plugins = |value: serde_json::Value| {
+            tauri::utils::config::PluginConfig(serde_json::from_value(value).unwrap())
+        };
+        assert!(has_updater_key(&plugins(
+            serde_json::json!({ "updater": { "pubkey": "dW50cnVzdGVk" } })
+        )));
+        assert!(!has_updater_key(&plugins(
+            serde_json::json!({ "updater": { "pubkey": "" } })
+        )));
+        assert!(!has_updater_key(&plugins(serde_json::json!({}))));
     }
 
     #[test]
