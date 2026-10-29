@@ -630,7 +630,7 @@
     "perfBySlot": "Eşya sırasına göre",
     "perfSlot": "{slot}. eşya",
     "perfVsAll": "Eşyanın genel kazanma oranıyla karşılaştırma",
-    "perfNote": "ARAMKit'in tüm şampiyonlardaki eşya verileri. Seçilme oranı, eşyanın tamamlanan tüm eşyalar içindeki payıdır (o sınıfta veya o sırada). 1. eşya, şampiyonun tamamladığı ilk eşyadır. Sonraki eşyalar daha uzun maçlarda gelir; sıraları birbiriyle karşılaştırın, şampiyon kazanma oranlarıyla değil. Yalnızca en az {min} maçlık kutular."
+    "perfNote": "ARAMKit'in tüm şampiyonlardaki eşya verileri. Seçilme oranı, eşyayı tamamlayan oyuncuların payıdır (genel veya o sınıfta); sıraya göre ise eşyanın o sırada tamamlanan tüm eşyalar içindeki payıdır. 1. eşya, şampiyonun tamamladığı ilk eşyadır. Sonraki eşyalar daha uzun maçlarda gelir; sıraları birbiriyle karşılaştırın, şampiyon kazanma oranlarıyla değil. Yalnızca en az {min} maçlık kutular."
   },
   "patchNotes": {
     "title": "Yama Notları",

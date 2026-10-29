@@ -630,7 +630,7 @@
     "perfBySlot": "Par ordre d'objet",
     "perfSlot": "Objet {slot}",
     "perfVsAll": "Comparé au taux de victoire global de l'objet",
-    "perfNote": "Données d'objets d'ARAMKit sur tous les champions. Le taux de sélection est la part de l'objet parmi tous les objets terminés (dans cette classe ou à ce rang). L'objet 1 est le premier objet terminé du champion. Les objets plus tardifs arrivent dans des parties plus longues : comparez les rangs entre eux, pas avec les taux de victoire des champions. Seulement les cases avec {min}+ parties."
+    "perfNote": "Données d'objets d'ARAMKit sur tous les champions. Le taux de sélection est la part des joueurs qui ont terminé l'objet (au total ou dans cette classe) ; par ordre, c'est la part de l'objet parmi tous les objets terminés à ce rang. L'objet 1 est le premier objet terminé du champion. Les objets plus tardifs arrivent dans des parties plus longues : comparez les rangs entre eux, pas avec les taux de victoire des champions. Seulement les cases avec {min}+ parties."
   },
   "patchNotes": {
     "title": "Notes de patch",

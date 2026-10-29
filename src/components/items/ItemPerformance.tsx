@@ -24,11 +24,11 @@ export async function ItemPerformance({ name, perf, minGames }: { name: string; 
           : t("perfAnswerPlain", { name, wr: perf.all.wr.toFixed(1) })}
       </p>
       <div className="bc-stats max-w-[420px]">
-        <div className="flex-[1_1_50%] px-4 py-3">
+        <div className="flex-[1_1_0] px-4 py-3">
           <div className="font-display text-[30px] font-extrabold leading-none text-[var(--color-text-primary)] tabular">{pct(perf.all.wr)}</div>
           <div className="mt-1.5 text-[13px] font-medium leading-tight text-[var(--color-text-secondary)]">{tb("wr")}</div>
         </div>
-        <div className="flex-[1_1_50%] px-4 py-3">
+        <div className="flex-[1_1_0] px-4 py-3">
           <div className="font-display text-[30px] font-extrabold leading-none text-[var(--color-text-primary)] tabular">{pct(perf.all.pr)}</div>
           <div className="mt-1.5 text-[13px] font-medium leading-tight text-[var(--color-text-secondary)]">{tb("pr")}</div>
         </div>

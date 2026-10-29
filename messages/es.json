@@ -630,7 +630,7 @@
     "perfBySlot": "Por orden de objeto",
     "perfSlot": "Objeto {slot}",
     "perfVsAll": "Comparado con la tasa de victoria total del objeto",
-    "perfNote": "Datos de objetos de ARAMKit con todos los campeones. La tasa de selección es la parte del objeto entre todos los objetos completados (en esa clase o en ese orden). El objeto 1 es el primer objeto completado del campeón. Los objetos posteriores llegan en partidas más largas, así que compara los órdenes entre sí, no con las tasas de victoria de campeones. Solo casillas con {min}+ partidas."
+    "perfNote": "Datos de objetos de ARAMKit con todos los campeones. La tasa de selección es la parte de jugadores que completaron el objeto (en total o en esa clase); por orden, es la parte del objeto entre todos los objetos completados en ese puesto. El objeto 1 es el primer objeto completado del campeón. Los objetos posteriores llegan en partidas más largas, así que compara los órdenes entre sí, no con las tasas de victoria de campeones. Solo casillas con {min}+ partidas."
   },
   "patchNotes": {
     "title": "Notas del parche",

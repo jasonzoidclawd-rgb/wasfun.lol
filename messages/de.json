@@ -630,7 +630,7 @@
     "perfBySlot": "Nach Reihenfolge",
     "perfSlot": "Item {slot}",
     "perfVsAll": "Verglichen mit der Gesamtsiegrate des Items",
-    "perfNote": "Item-Werte von ARAMKit über alle Champions. Die Pickrate ist der Anteil des Items an allen fertigen Items (in dieser Klasse oder an dieser Stelle). Item 1 ist das erste fertige Item des Champions. Spätere Items kommen in längeren Spielen, also vergleiche die Stellen untereinander, nicht mit Champion-Siegraten. Nur Felder mit mindestens {min} Spielen."
+    "perfNote": "Item-Werte von ARAMKit über alle Champions. Die Pickrate ist der Anteil der Spieler, die das Item fertig gebaut haben (insgesamt oder in dieser Klasse); nach Reihenfolge ist es der Anteil des Items an allen Items, die an dieser Stelle fertig wurden. Item 1 ist das erste fertige Item des Champions. Spätere Items kommen in längeren Spielen, also vergleiche die Stellen untereinander, nicht mit Champion-Siegraten. Nur Felder mit mindestens {min} Spielen."
   },
   "patchNotes": {
     "title": "Patchnotes",

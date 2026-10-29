@@ -630,7 +630,7 @@
     "perfBySlot": "Według kolejności",
     "perfSlot": "Przedmiot {slot}",
     "perfVsAll": "W porównaniu z ogólnym współczynnikiem zwycięstw przedmiotu",
-    "perfNote": "Dane przedmiotów z ARAMKit dla wszystkich bohaterów. Współczynnik wyborów to udział przedmiotu wśród wszystkich ukończonych przedmiotów (w tej klasie lub na tym miejscu). Przedmiot 1 to pierwszy ukończony przedmiot bohatera. Późniejsze przedmioty pojawiają się w dłuższych grach, więc porównuj miejsca między sobą, a nie ze współczynnikami bohaterów. Tylko pola z co najmniej {min} grami."
+    "perfNote": "Dane przedmiotów z ARAMKit dla wszystkich bohaterów. Współczynnik wyborów to odsetek graczy, którzy ukończyli przedmiot (ogółem lub w tej klasie); według kolejności to udział przedmiotu wśród wszystkich przedmiotów ukończonych na tym miejscu. Przedmiot 1 to pierwszy ukończony przedmiot bohatera. Późniejsze przedmioty pojawiają się w dłuższych grach, więc porównuj miejsca między sobą, a nie ze współczynnikami bohaterów. Tylko pola z co najmniej {min} grami."
   },
   "patchNotes": {
     "title": "Opis patcha",

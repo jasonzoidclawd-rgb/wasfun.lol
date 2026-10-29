@@ -630,7 +630,7 @@
     "perfBySlot": "Theo thứ tự món",
     "perfSlot": "Món {slot}",
     "perfVsAll": "So với tỉ lệ thắng chung của món",
-    "perfNote": "Dữ liệu trang bị của ARAMKit trên mọi tướng. Tỉ lệ chọn là phần của món này trong mọi món đã hoàn thành (trong lớp đó, hoặc ở thứ tự đó). Món 1 là món hoàn thành đầu tiên của tướng. Các món sau xuất hiện trong trận dài hơn, nên hãy so các thứ tự với nhau, đừng so với tỉ lệ thắng của tướng. Chỉ ô có từ {min} trận trở lên."
+    "perfNote": "Dữ liệu trang bị của ARAMKit trên mọi tướng. Tỉ lệ chọn là phần người chơi đã hoàn thành món này (tổng thể hoặc trong lớp đó); theo thứ tự, đó là phần của món trong mọi món hoàn thành ở thứ tự đó. Món 1 là món hoàn thành đầu tiên của tướng. Các món sau xuất hiện trong trận dài hơn, nên hãy so các thứ tự với nhau, đừng so với tỉ lệ thắng của tướng. Chỉ ô có từ {min} trận trở lên."
   },
   "patchNotes": {
     "title": "Ghi chú cập nhật",

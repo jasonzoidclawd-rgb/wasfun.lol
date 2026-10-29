@@ -630,7 +630,7 @@
     "perfBySlot": "Por ordem do item",
     "perfSlot": "Item {slot}",
     "perfVsAll": "Comparado com a taxa de vitória geral do item",
-    "perfNote": "Dados de itens do ARAMKit com todos os campeões. A taxa de escolha é a parte do item entre todos os itens concluídos (naquela classe ou naquela ordem). O item 1 é o primeiro item concluído do campeão. Itens posteriores aparecem em partidas mais longas, então compare as ordens entre si, não com as taxas de vitória dos campeões. Só casas com {min}+ partidas."
+    "perfNote": "Dados de itens do ARAMKit com todos os campeões. A taxa de escolha é a parte dos jogadores que concluíram o item (no geral ou naquela classe); por ordem, é a parte do item entre todos os itens concluídos naquela posição. O item 1 é o primeiro item concluído do campeão. Itens posteriores aparecem em partidas mais longas, então compare as ordens entre si, não com as taxas de vitória dos campeões. Só casas com {min}+ partidas."
   },
   "patchNotes": {
     "title": "Notas da Atualização",
