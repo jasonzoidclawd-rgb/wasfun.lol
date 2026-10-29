@@ -7,7 +7,8 @@ Export API instead. The other sections are signals we already own:
 
   visits      Clarity project-live-insights, the last 24 hours (CLARITY_API_TOKEN)
   overlay     GitHub release asset download counts in wasfun.lol-releases
-  accounts    Supabase auth users, linked overlay devices, uploaded games
+  accounts    Supabase auth users, overlay devices (member and anonymous install
+              keys), games uploaded by the overlay's game sharing
   search      Google Search Console, optional (GSC_SERVICE_ACCOUNT_JSON)
 
 Every section is independent: a missing secret or a failing source prints a
@@ -48,6 +49,7 @@ GSC_SITE_DEFAULT = "sc-domain:wasfun.lol"
 # Search Console publishes a day's data two to three days late.
 GSC_LAG_DAYS = 3
 TOP_N = 8
+GAMES_ROW_LIMIT = 1000
 
 Fetch = Callable[[str, dict[str, str]], Any]
 
@@ -208,23 +210,34 @@ def collect_accounts(url: str | None, key: str | None, now: datetime, fetch: Fet
     try:
         payload = fetch(f"{base}/auth/v1/admin/users?page=1&per_page=1000", headers)
         users = payload.get("users", []) if isinstance(payload, dict) else payload
-        devices = fetch(f"{base}/rest/v1/devices?select=linked_at,last_seen_at", headers)
-        games = fetch(f"{base}/rest/v1/ingested_games?select=ingested_at&ingested_at=gte.{since.isoformat()}", headers)
+        devices = fetch(f"{base}/rest/v1/devices?select=kind,linked_at,last_seen_at", headers)
+        # PostgREST answers at most 1000 rows; the 7-day window is flagged when it hits that.
+        games = fetch(
+            f"{base}/rest/v1/ingested_games?select=ingested_at&limit={GAMES_ROW_LIMIT}"
+            f"&ingested_at=gte.{urllib.parse.quote((now - timedelta(days=7)).isoformat(), safe='')}",
+            headers,
+        )
     except Exception as exc:  # noqa: BLE001
         return {"status": "error", "error": describe_error(exc)}
 
     def recent(rows: list[dict[str, Any]], field: str) -> int:
         return sum(1 for row in rows if (parse_time(row.get(field)) or datetime.min.replace(tzinfo=timezone.utc)) >= since)
 
+    anonymous = [d for d in devices if d.get("kind") == "anonymous"]
     return {
         "status": "ok",
         "users": len(users),
         "new_users": recent(users, "created_at"),
         "signed_in": recent(users, "last_sign_in_at"),
-        "devices": len(devices),
-        "new_devices": recent(devices, "linked_at"),
-        "active_devices": recent(devices, "last_seen_at"),
-        "games": len(games),
+        "devices": len(devices) - len(anonymous),
+        "new_devices": recent([d for d in devices if d.get("kind") != "anonymous"], "linked_at"),
+        "active_devices": recent([d for d in devices if d.get("kind") != "anonymous"], "last_seen_at"),
+        "anonymous_devices": len(anonymous),
+        "new_anonymous_devices": recent(anonymous, "linked_at"),
+        "active_anonymous_devices": recent(anonymous, "last_seen_at"),
+        "games": recent(games, "ingested_at"),
+        "games_7d": len(games),
+        "games_7d_capped": len(games) >= GAMES_ROW_LIMIT,
     }
 
 
@@ -378,8 +391,17 @@ def render(report: dict[str, Any], previous: dict[str, Any]) -> str:
     else:
         lines.append(f"- 帳號共 {accounts['users']} 個，過去 24 小時新增 {accounts['new_users']}、登入 {accounts['signed_in']}")
         lines.append(
-            f"- 疊加程式裝置共 {accounts['devices']} 台，新綁定 {accounts['new_devices']}、"
-            f"過去 24 小時有連線 {accounts['active_devices']}；上傳對局 {accounts['games']} 場"
+            f"- 疊加程式匿名安裝（對局分享）共 {accounts['anonymous_devices']} 個，"
+            f"新增 {accounts['new_anonymous_devices']}、過去 24 小時有連線 {accounts['active_anonymous_devices']}"
+        )
+        lines.append(
+            f"- 上傳對局：過去 24 小時 {accounts['games']} 場，過去 7 天 {accounts['games_7d']}"
+            + ("+" if accounts["games_7d_capped"] else "")
+            + " 場"
+        )
+        lines.append(
+            f"- 登入帳號綁定的裝置共 {accounts['devices']} 台，新綁定 {accounts['new_devices']}、"
+            f"過去 24 小時有連線 {accounts['active_devices']}"
         )
     lines.append("")
 

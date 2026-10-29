@@ -65,9 +65,13 @@ def fake_fetch(fail=()):
         if "/auth/v1/admin/users" in url:
             return USERS
         if "/rest/v1/devices" in url:
-            return [{"linked_at": "2026-08-28T07:07:23Z", "last_seen_at": "2026-10-29T10:00:00Z"}]
+            return [
+                {"kind": "member", "linked_at": "2026-08-28T07:07:23Z", "last_seen_at": "2026-10-29T10:00:00Z"},
+                {"kind": "anonymous", "linked_at": "2026-10-29T08:00:00Z", "last_seen_at": "2026-10-29T11:00:00Z"},
+                {"kind": "anonymous", "linked_at": "2026-10-20T08:00:00Z", "last_seen_at": "2026-10-21T11:00:00Z"},
+            ]
         if "/rest/v1/ingested_games" in url:
-            return [{"ingested_at": "2026-10-29T12:00:00Z"}]
+            return [{"ingested_at": "2026-10-29T12:00:00Z"}, {"ingested_at": "2026-10-25T12:00:00Z"}]
         raise AssertionError(url)
 
     fetch.calls = calls
@@ -133,7 +137,18 @@ class TrafficReportTests(unittest.TestCase):
         self.assertEqual(result["new_users"], 1)
         self.assertEqual(result["signed_in"], 2)
         self.assertEqual((result["devices"], result["new_devices"], result["active_devices"]), (1, 0, 1))
-        self.assertEqual(result["games"], 1)
+        self.assertEqual(
+            (result["anonymous_devices"], result["new_anonymous_devices"], result["active_anonymous_devices"]), (2, 1, 1)
+        )
+        self.assertEqual((result["games"], result["games_7d"], result["games_7d_capped"]), (1, 2, False))
+
+    def test_games_query_encodes_the_timestamp_offset(self):
+        # A raw "+00:00" reaches PostgREST as a space and is refused with HTTP 400.
+        fetch = fake_fetch()
+        tr.collect_accounts("https://example.supabase.co/", "k", NOW, fetch)
+        games_url = next(url for url, _ in fetch.calls if "/rest/v1/ingested_games" in url)
+        self.assertIn("ingested_at=gte.2026-10-22T16%3A07%3A00%2B00%3A00", games_url)
+        self.assertNotIn("+", games_url)
 
     def test_report_round_trips_state_and_shows_changes(self):
         first = tr.render(tr.build_report(ENV, NOW, fake_fetch()), {})
@@ -147,6 +162,8 @@ class TrafficReportTests(unittest.TestCase):
         second = tr.render(tr.build_report(ENV, NOW, fake_fetch()), state)
         self.assertIn("工作階段 50（前一天 30，+20，+67%），另有被 Clarity 判定為機器人的 10", second)
         self.assertIn("安裝檔 5 次，比上次報告多 2", second)
+        self.assertIn("匿名安裝（對局分享）共 2 個，新增 1、過去 24 小時有連線 1", second)
+        self.assertIn("過去 24 小時 1 場，過去 7 天 2 場", second)
         self.assertIn("`/de/augments/✨` 9", second)
         self.assertIn("10/30 00:07 台北（16:07Z）", second)
         self.assertIn("尚未設定 `GSC_SERVICE_ACCOUNT_JSON`", second)
