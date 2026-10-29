@@ -1,0 +1,8686 @@
+{
+  "schemaVersion": 1,
+  "provider": "aramkit",
+  "dataVersion": "data/16.21-20261028-630a0df07f2a",
+  "dataDate": "2026-10-28",
+  "patch": "26.21",
+  "fetchedAt": "2026-10-29T21:57:26Z",
+  "units": {
+    "winRate": "percent",
+    "pickRate": "percent of the items finished in that list",
+    "odds": "percent",
+    "share": "percent of games",
+    "durationSeconds": "seconds"
+  },
+  "items": {
+    "abyssal mask": {
+      "id": "8020",
+      "name": "Abyssal Mask",
+      "all": {
+        "games": 602185,
+        "winRate": 50.31,
+        "pickRate": 0.27
+      },
+      "slots": {
+        "1": {
+          "games": 12744,
+          "winRate": 50.85,
+          "pickRate": 0.01
+        },
+        "2": {
+          "games": 76786,
+          "winRate": 50.72,
+          "pickRate": 0.04
+        },
+        "3": {
+          "games": 117033,
+          "winRate": 50.52,
+          "pickRate": 0.06
+        },
+        "4": {
+          "games": 135169,
+          "winRate": 50.53,
+          "pickRate": 0.07
+        },
+        "5": {
+          "games": 144177,
+          "winRate": 50.25,
+          "pickRate": 0.11
+        },
+        "6": {
+          "games": 116276,
+          "winRate": 49.58,
+          "pickRate": 0.15
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 50244,
+          "winRate": 50.73,
+          "pickRate": 0.09
+        },
+        "fighter": {
+          "games": 149486,
+          "winRate": 50.45,
+          "pickRate": 0.21
+        },
+        "mage": {
+          "games": 191271,
+          "winRate": 49.44,
+          "pickRate": 0.2
+        },
+        "marksman": {
+          "games": 2633,
+          "winRate": 45.27,
+          "pickRate": 0.0
+        },
+        "support": {
+          "games": 301723,
+          "winRate": 50.32,
+          "pickRate": 0.63
+        },
+        "tank": {
+          "games": 436205,
+          "winRate": 50.7,
+          "pickRate": 0.8
+        }
+      }
+    },
+    "actualizer": {
+      "id": "2522",
+      "name": "Actualizer",
+      "all": {
+        "games": 847102,
+        "winRate": 52.39,
+        "pickRate": 0.39
+      },
+      "slots": {
+        "1": {
+          "games": 14078,
+          "winRate": 48.49,
+          "pickRate": 0.01
+        },
+        "2": {
+          "games": 47637,
+          "winRate": 50.81,
+          "pickRate": 0.02
+        },
+        "3": {
+          "games": 267214,
+          "winRate": 52.13,
+          "pickRate": 0.13
+        },
+        "4": {
+          "games": 247219,
+          "winRate": 52.55,
+          "pickRate": 0.14
+        },
+        "5": {
+          "games": 153209,
+          "winRate": 52.89,
+          "pickRate": 0.11
+        },
+        "6": {
+          "games": 117745,
+          "winRate": 53.12,
+          "pickRate": 0.15
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 20429,
+          "winRate": 51.37,
+          "pickRate": 0.04
+        },
+        "fighter": {
+          "games": 12586,
+          "winRate": 49.31,
+          "pickRate": 0.02
+        },
+        "mage": {
+          "games": 828945,
+          "winRate": 52.49,
+          "pickRate": 0.85
+        },
+        "marksman": {
+          "games": 9886,
+          "winRate": 46.61,
+          "pickRate": 0.02
+        },
+        "support": {
+          "games": 25395,
+          "winRate": 47.91,
+          "pickRate": 0.05
+        },
+        "tank": {
+          "games": 19822,
+          "winRate": 48.21,
+          "pickRate": 0.04
+        }
+      }
+    },
+    "archangel's staff": {
+      "id": "3003",
+      "name": "Archangel's Staff",
+      "all": {
+        "games": 12364605,
+        "winRate": 50.28,
+        "pickRate": 5.64
+      },
+      "slots": {
+        "1": {
+          "games": 1383199,
+          "winRate": 50.35,
+          "pickRate": 0.63
+        },
+        "2": {
+          "games": 3973568,
+          "winRate": 51.81,
+          "pickRate": 1.82
+        },
+        "3": {
+          "games": 2421108,
+          "winRate": 50.13,
+          "pickRate": 1.15
+        },
+        "4": {
+          "games": 1868028,
+          "winRate": 49.39,
+          "pickRate": 1.03
+        },
+        "5": {
+          "games": 1635276,
+          "winRate": 49.02,
+          "pickRate": 1.22
+        },
+        "6": {
+          "games": 1083426,
+          "winRate": 48.32,
+          "pickRate": 1.37
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 1164620,
+          "winRate": 51.46,
+          "pickRate": 2.01
+        },
+        "fighter": {
+          "games": 294674,
+          "winRate": 50.47,
+          "pickRate": 0.41
+        },
+        "mage": {
+          "games": 11788738,
+          "winRate": 50.35,
+          "pickRate": 12.09
+        },
+        "marksman": {
+          "games": 1765935,
+          "winRate": 49.3,
+          "pickRate": 3.05
+        },
+        "support": {
+          "games": 3718778,
+          "winRate": 49.74,
+          "pickRate": 7.78
+        },
+        "tank": {
+          "games": 421411,
+          "winRate": 48.67,
+          "pickRate": 0.78
+        }
+      }
+    },
+    "ardent censer": {
+      "id": "3504",
+      "name": "Ardent Censer",
+      "all": {
+        "games": 2000624,
+        "winRate": 52.57,
+        "pickRate": 0.91
+      },
+      "slots": {
+        "1": {
+          "games": 174343,
+          "winRate": 52.76,
+          "pickRate": 0.08
+        },
+        "2": {
+          "games": 348527,
+          "winRate": 53.31,
+          "pickRate": 0.16
+        },
+        "3": {
+          "games": 574498,
+          "winRate": 53.04,
+          "pickRate": 0.27
+        },
+        "4": {
+          "games": 478110,
+          "winRate": 52.51,
+          "pickRate": 0.26
+        },
+        "5": {
+          "games": 288727,
+          "winRate": 51.62,
+          "pickRate": 0.22
+        },
+        "6": {
+          "games": 136419,
+          "winRate": 50.72,
+          "pickRate": 0.17
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 10813,
+          "winRate": 44.31,
+          "pickRate": 0.02
+        },
+        "fighter": {
+          "games": 7651,
+          "winRate": 44.1,
+          "pickRate": 0.01
+        },
+        "mage": {
+          "games": 1946382,
+          "winRate": 52.53,
+          "pickRate": 2.0
+        },
+        "marksman": {
+          "games": 39125,
+          "winRate": 55.84,
+          "pickRate": 0.07
+        },
+        "support": {
+          "games": 1987046,
+          "winRate": 52.62,
+          "pickRate": 4.16
+        },
+        "tank": {
+          "games": 6952,
+          "winRate": 53.86,
+          "pickRate": 0.01
+        }
+      }
+    },
+    "atma's reckoning": {
+      "id": "3039",
+      "name": "Atma's Reckoning",
+      "all": {
+        "games": 198727,
+        "winRate": 48.44,
+        "pickRate": 0.09
+      },
+      "slots": {
+        "1": {
+          "games": 2547,
+          "winRate": 46.53,
+          "pickRate": 0.0
+        },
+        "2": {
+          "games": 18660,
+          "winRate": 45.68,
+          "pickRate": 0.01
+        },
+        "3": {
+          "games": 37687,
+          "winRate": 46.36,
+          "pickRate": 0.02
+        },
+        "4": {
+          "games": 53264,
+          "winRate": 48.64,
+          "pickRate": 0.03
+        },
+        "5": {
+          "games": 50722,
+          "winRate": 49.65,
+          "pickRate": 0.04
+        },
+        "6": {
+          "games": 35847,
+          "winRate": 50.18,
+          "pickRate": 0.05
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 44662,
+          "winRate": 48.84,
+          "pickRate": 0.08
+        },
+        "fighter": {
+          "games": 150399,
+          "winRate": 49.18,
+          "pickRate": 0.21
+        },
+        "mage": {
+          "games": 23956,
+          "winRate": 44.9,
+          "pickRate": 0.02
+        },
+        "marksman": {
+          "games": 13468,
+          "winRate": 46.17,
+          "pickRate": 0.02
+        },
+        "support": {
+          "games": 21526,
+          "winRate": 45.51,
+          "pickRate": 0.05
+        },
+        "tank": {
+          "games": 123067,
+          "winRate": 48.79,
+          "pickRate": 0.23
+        }
+      }
+    },
+    "axiom arc": {
+      "id": "6696",
+      "name": "Axiom Arc",
+      "all": {
+        "games": 12567426,
+        "winRate": 50.34,
+        "pickRate": 5.74
+      },
+      "slots": {
+        "1": {
+          "games": 914202,
+          "winRate": 48.51,
+          "pickRate": 0.42
+        },
+        "2": {
+          "games": 4370044,
+          "winRate": 50.73,
+          "pickRate": 2.0
+        },
+        "3": {
+          "games": 3222290,
+          "winRate": 49.42,
+          "pickRate": 1.54
+        },
+        "4": {
+          "games": 1959952,
+          "winRate": 50.42,
+          "pickRate": 1.09
+        },
+        "5": {
+          "games": 1325607,
+          "winRate": 51.63,
+          "pickRate": 0.99
+        },
+        "6": {
+          "games": 775331,
+          "winRate": 51.8,
+          "pickRate": 0.98
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 7629129,
+          "winRate": 51.63,
+          "pickRate": 13.19
+        },
+        "fighter": {
+          "games": 4416878,
+          "winRate": 51.1,
+          "pickRate": 6.17
+        },
+        "mage": {
+          "games": 1261643,
+          "winRate": 48.28,
+          "pickRate": 1.29
+        },
+        "marksman": {
+          "games": 3906052,
+          "winRate": 50.95,
+          "pickRate": 6.75
+        },
+        "support": {
+          "games": 1947857,
+          "winRate": 45.44,
+          "pickRate": 4.07
+        },
+        "tank": {
+          "games": 1495365,
+          "winRate": 48.99,
+          "pickRate": 2.75
+        }
+      }
+    },
+    "bandlepipes": {
+      "id": "2524",
+      "name": "Bandlepipes",
+      "all": {
+        "games": 235688,
+        "winRate": 52.28,
+        "pickRate": 0.11
+      },
+      "slots": {
+        "1": {
+          "games": 20911,
+          "winRate": 53.53,
+          "pickRate": 0.01
+        },
+        "2": {
+          "games": 67878,
+          "winRate": 52.17,
+          "pickRate": 0.03
+        },
+        "3": {
+          "games": 52800,
+          "winRate": 51.46,
+          "pickRate": 0.03
+        },
+        "4": {
+          "games": 35805,
+          "winRate": 52.43,
+          "pickRate": 0.02
+        },
+        "5": {
+          "games": 30491,
+          "winRate": 52.55,
+          "pickRate": 0.02
+        },
+        "6": {
+          "games": 27803,
+          "winRate": 52.69,
+          "pickRate": 0.04
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 2790,
+          "winRate": 51.36,
+          "pickRate": 0.0
+        },
+        "fighter": {
+          "games": 117842,
+          "winRate": 51.51,
+          "pickRate": 0.16
+        },
+        "mage": {
+          "games": 51022,
+          "winRate": 51.52,
+          "pickRate": 0.05
+        },
+        "marksman": {
+          "games": 4608,
+          "winRate": 50.11,
+          "pickRate": 0.01
+        },
+        "support": {
+          "games": 104057,
+          "winRate": 53.04,
+          "pickRate": 0.22
+        },
+        "tank": {
+          "games": 180977,
+          "winRate": 52.63,
+          "pickRate": 0.33
+        }
+      }
+    },
+    "banshee's veil": {
+      "id": "3102",
+      "name": "Banshee's Veil",
+      "all": {
+        "games": 1732667,
+        "winRate": 49.34,
+        "pickRate": 0.79
+      },
+      "slots": {
+        "1": {
+          "games": 3918,
+          "winRate": 46.22,
+          "pickRate": 0.0
+        },
+        "2": {
+          "games": 27665,
+          "winRate": 49.57,
+          "pickRate": 0.01
+        },
+        "3": {
+          "games": 97445,
+          "winRate": 49.48,
+          "pickRate": 0.05
+        },
+        "4": {
+          "games": 262748,
+          "winRate": 49.53,
+          "pickRate": 0.15
+        },
+        "5": {
+          "games": 549474,
+          "winRate": 49.27,
+          "pickRate": 0.41
+        },
+        "6": {
+          "games": 791417,
+          "winRate": 49.31,
+          "pickRate": 1.0
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 452957,
+          "winRate": 49.79,
+          "pickRate": 0.78
+        },
+        "fighter": {
+          "games": 118479,
+          "winRate": 51.0,
+          "pickRate": 0.17
+        },
+        "mage": {
+          "games": 1555754,
+          "winRate": 49.33,
+          "pickRate": 1.6
+        },
+        "marksman": {
+          "games": 250153,
+          "winRate": 50.98,
+          "pickRate": 0.43
+        },
+        "support": {
+          "games": 504760,
+          "winRate": 48.28,
+          "pickRate": 1.06
+        },
+        "tank": {
+          "games": 181620,
+          "winRate": 47.48,
+          "pickRate": 0.33
+        }
+      }
+    },
+    "berserker's greaves": {
+      "id": "3006",
+      "name": "Berserker's Greaves",
+      "all": {
+        "games": 20180418,
+        "winRate": 50.01,
+        "pickRate": 9.21
+      },
+      "slots": {
+        "1": {
+          "games": 4027821,
+          "winRate": 51.41,
+          "pickRate": 1.84
+        },
+        "2": {
+          "games": 8903289,
+          "winRate": 49.61,
+          "pickRate": 4.08
+        },
+        "3": {
+          "games": 4134370,
+          "winRate": 49.67,
+          "pickRate": 1.97
+        },
+        "4": {
+          "games": 1963590,
+          "winRate": 49.78,
+          "pickRate": 1.09
+        },
+        "5": {
+          "games": 835487,
+          "winRate": 49.85,
+          "pickRate": 0.62
+        },
+        "6": {
+          "games": 315861,
+          "winRate": 49.93,
+          "pickRate": 0.4
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 8345315,
+          "winRate": 52.1,
+          "pickRate": 14.43
+        },
+        "fighter": {
+          "games": 4825287,
+          "winRate": 54.98,
+          "pickRate": 6.74
+        },
+        "mage": {
+          "games": 3553573,
+          "winRate": 48.75,
+          "pickRate": 3.64
+        },
+        "marksman": {
+          "games": 14733520,
+          "winRate": 48.5,
+          "pickRate": 25.45
+        },
+        "support": {
+          "games": 1600130,
+          "winRate": 46.41,
+          "pickRate": 3.35
+        },
+        "tank": {
+          "games": 961322,
+          "winRate": 49.77,
+          "pickRate": 1.77
+        }
+      }
+    },
+    "black cleaver": {
+      "id": "3071",
+      "name": "Black Cleaver",
+      "all": {
+        "games": 2142748,
+        "winRate": 48.62,
+        "pickRate": 0.98
+      },
+      "slots": {
+        "1": {
+          "games": 142278,
+          "winRate": 49.59,
+          "pickRate": 0.06
+        },
+        "2": {
+          "games": 278406,
+          "winRate": 49.31,
+          "pickRate": 0.13
+        },
+        "3": {
+          "games": 401786,
+          "winRate": 48.29,
+          "pickRate": 0.19
+        },
+        "4": {
+          "games": 492473,
+          "winRate": 48.36,
+          "pickRate": 0.27
+        },
+        "5": {
+          "games": 508655,
+          "winRate": 48.24,
+          "pickRate": 0.38
+        },
+        "6": {
+          "games": 319150,
+          "winRate": 49.01,
+          "pickRate": 0.4
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 760243,
+          "winRate": 48.56,
+          "pickRate": 1.31
+        },
+        "fighter": {
+          "games": 1928880,
+          "winRate": 48.68,
+          "pickRate": 2.7
+        },
+        "mage": {
+          "games": 27536,
+          "winRate": 47.09,
+          "pickRate": 0.03
+        },
+        "marksman": {
+          "games": 176289,
+          "winRate": 48.49,
+          "pickRate": 0.3
+        },
+        "support": {
+          "games": 130506,
+          "winRate": 48.99,
+          "pickRate": 0.27
+        },
+        "tank": {
+          "games": 1131339,
+          "winRate": 48.73,
+          "pickRate": 2.08
+        }
+      }
+    },
+    "blackfire torch": {
+      "id": "2503",
+      "name": "Blackfire Torch",
+      "all": {
+        "games": 26454495,
+        "winRate": 51.35,
+        "pickRate": 12.07
+      },
+      "slots": {
+        "1": {
+          "games": 18900074,
+          "winRate": 51.77,
+          "pickRate": 8.63
+        },
+        "2": {
+          "games": 3560791,
+          "winRate": 51.32,
+          "pickRate": 1.63
+        },
+        "3": {
+          "games": 1874091,
+          "winRate": 50.13,
+          "pickRate": 0.89
+        },
+        "4": {
+          "games": 1059218,
+          "winRate": 49.2,
+          "pickRate": 0.59
+        },
+        "5": {
+          "games": 656575,
+          "winRate": 48.31,
+          "pickRate": 0.49
+        },
+        "6": {
+          "games": 403746,
+          "winRate": 48.13,
+          "pickRate": 0.51
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 1790416,
+          "winRate": 52.34,
+          "pickRate": 3.09
+        },
+        "fighter": {
+          "games": 2902080,
+          "winRate": 52.88,
+          "pickRate": 4.06
+        },
+        "mage": {
+          "games": 23727443,
+          "winRate": 51.42,
+          "pickRate": 24.33
+        },
+        "marksman": {
+          "games": 4792688,
+          "winRate": 52.33,
+          "pickRate": 8.28
+        },
+        "support": {
+          "games": 11049820,
+          "winRate": 50.52,
+          "pickRate": 23.11
+        },
+        "tank": {
+          "games": 1753840,
+          "winRate": 50.32,
+          "pickRate": 3.23
+        }
+      }
+    },
+    "blade of the ruined king": {
+      "id": "3153",
+      "name": "Blade of The Ruined King",
+      "all": {
+        "games": 22757885,
+        "winRate": 50.04,
+        "pickRate": 10.39
+      },
+      "slots": {
+        "1": {
+          "games": 3188076,
+          "winRate": 51.54,
+          "pickRate": 1.46
+        },
+        "2": {
+          "games": 5244951,
+          "winRate": 51.71,
+          "pickRate": 2.4
+        },
+        "3": {
+          "games": 4467095,
+          "winRate": 50.27,
+          "pickRate": 2.13
+        },
+        "4": {
+          "games": 3977336,
+          "winRate": 49.07,
+          "pickRate": 2.2
+        },
+        "5": {
+          "games": 3681414,
+          "winRate": 48.34,
+          "pickRate": 2.74
+        },
+        "6": {
+          "games": 2199013,
+          "winRate": 48.01,
+          "pickRate": 2.78
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 11190519,
+          "winRate": 51.88,
+          "pickRate": 19.34
+        },
+        "fighter": {
+          "games": 8708145,
+          "winRate": 53.11,
+          "pickRate": 12.17
+        },
+        "mage": {
+          "games": 4685931,
+          "winRate": 47.94,
+          "pickRate": 4.8
+        },
+        "marksman": {
+          "games": 12416016,
+          "winRate": 47.98,
+          "pickRate": 21.45
+        },
+        "support": {
+          "games": 1750666,
+          "winRate": 45.58,
+          "pickRate": 3.66
+        },
+        "tank": {
+          "games": 1796016,
+          "winRate": 49.32,
+          "pickRate": 3.31
+        }
+      }
+    },
+    "bloodletter's curse": {
+      "id": "8010",
+      "name": "Bloodletter's Curse",
+      "all": {
+        "games": 2949403,
+        "winRate": 50.53,
+        "pickRate": 1.35
+      },
+      "slots": {
+        "1": {
+          "games": 12309,
+          "winRate": 49.03,
+          "pickRate": 0.01
+        },
+        "2": {
+          "games": 106353,
+          "winRate": 51.64,
+          "pickRate": 0.05
+        },
+        "3": {
+          "games": 544841,
+          "winRate": 51.42,
+          "pickRate": 0.26
+        },
+        "4": {
+          "games": 987498,
+          "winRate": 50.77,
+          "pickRate": 0.55
+        },
+        "5": {
+          "games": 874831,
+          "winRate": 50.15,
+          "pickRate": 0.65
+        },
+        "6": {
+          "games": 423571,
+          "winRate": 49.41,
+          "pickRate": 0.53
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 74838,
+          "winRate": 49.08,
+          "pickRate": 0.13
+        },
+        "fighter": {
+          "games": 741185,
+          "winRate": 51.6,
+          "pickRate": 1.04
+        },
+        "mage": {
+          "games": 2667474,
+          "winRate": 50.64,
+          "pickRate": 2.74
+        },
+        "marksman": {
+          "games": 280839,
+          "winRate": 50.9,
+          "pickRate": 0.49
+        },
+        "support": {
+          "games": 1005722,
+          "winRate": 49.32,
+          "pickRate": 2.1
+        },
+        "tank": {
+          "games": 289874,
+          "winRate": 50.26,
+          "pickRate": 0.53
+        }
+      }
+    },
+    "bloodthirster": {
+      "id": "3072",
+      "name": "Bloodthirster",
+      "all": {
+        "games": 8039224,
+        "winRate": 50.55,
+        "pickRate": 3.67
+      },
+      "slots": {
+        "1": {
+          "games": 35813,
+          "winRate": 48.45,
+          "pickRate": 0.02
+        },
+        "2": {
+          "games": 103379,
+          "winRate": 48.06,
+          "pickRate": 0.05
+        },
+        "3": {
+          "games": 451800,
+          "winRate": 49.37,
+          "pickRate": 0.22
+        },
+        "4": {
+          "games": 1692402,
+          "winRate": 50.46,
+          "pickRate": 0.94
+        },
+        "5": {
+          "games": 3211548,
+          "winRate": 50.64,
+          "pickRate": 2.39
+        },
+        "6": {
+          "games": 2544282,
+          "winRate": 50.84,
+          "pickRate": 3.21
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 2437538,
+          "winRate": 52.06,
+          "pickRate": 4.21
+        },
+        "fighter": {
+          "games": 1001168,
+          "winRate": 53.4,
+          "pickRate": 1.4
+        },
+        "mage": {
+          "games": 1830976,
+          "winRate": 48.69,
+          "pickRate": 1.88
+        },
+        "marksman": {
+          "games": 6999573,
+          "winRate": 50.17,
+          "pickRate": 12.09
+        },
+        "support": {
+          "games": 257876,
+          "winRate": 47.78,
+          "pickRate": 0.54
+        },
+        "tank": {
+          "games": 94246,
+          "winRate": 47.75,
+          "pickRate": 0.17
+        }
+      }
+    },
+    "boots of swiftness": {
+      "id": "3009",
+      "name": "Boots of Swiftness",
+      "all": {
+        "games": 4446874,
+        "winRate": 50.31,
+        "pickRate": 2.03
+      },
+      "slots": {
+        "1": {
+          "games": 144665,
+          "winRate": 48.47,
+          "pickRate": 0.07
+        },
+        "2": {
+          "games": 1320406,
+          "winRate": 49.21,
+          "pickRate": 0.61
+        },
+        "3": {
+          "games": 1243084,
+          "winRate": 50.07,
+          "pickRate": 0.59
+        },
+        "4": {
+          "games": 952771,
+          "winRate": 51.08,
+          "pickRate": 0.53
+        },
+        "5": {
+          "games": 513903,
+          "winRate": 51.89,
+          "pickRate": 0.38
+        },
+        "6": {
+          "games": 272045,
+          "winRate": 51.97,
+          "pickRate": 0.34
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 566672,
+          "winRate": 50.87,
+          "pickRate": 0.98
+        },
+        "fighter": {
+          "games": 991750,
+          "winRate": 53.29,
+          "pickRate": 1.39
+        },
+        "mage": {
+          "games": 2594363,
+          "winRate": 49.94,
+          "pickRate": 2.66
+        },
+        "marksman": {
+          "games": 2002464,
+          "winRate": 48.38,
+          "pickRate": 3.46
+        },
+        "support": {
+          "games": 1009793,
+          "winRate": 49.35,
+          "pickRate": 2.11
+        },
+        "tank": {
+          "games": 1236332,
+          "winRate": 52.5,
+          "pickRate": 2.28
+        }
+      }
+    },
+    "chempunk chainsword": {
+      "id": "6609",
+      "name": "Chempunk Chainsword",
+      "all": {
+        "games": 449788,
+        "winRate": 40.84,
+        "pickRate": 0.21
+      },
+      "slots": {
+        "1": {
+          "games": 1088,
+          "winRate": 45.5,
+          "pickRate": 0.0
+        },
+        "2": {
+          "games": 5371,
+          "winRate": 43.16,
+          "pickRate": 0.0
+        },
+        "3": {
+          "games": 19365,
+          "winRate": 41.68,
+          "pickRate": 0.01
+        },
+        "4": {
+          "games": 58544,
+          "winRate": 40.6,
+          "pickRate": 0.03
+        },
+        "5": {
+          "games": 139903,
+          "winRate": 40.46,
+          "pickRate": 0.1
+        },
+        "6": {
+          "games": 225517,
+          "winRate": 40.98,
+          "pickRate": 0.28
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 189198,
+          "winRate": 40.89,
+          "pickRate": 0.33
+        },
+        "fighter": {
+          "games": 254126,
+          "winRate": 40.93,
+          "pickRate": 0.36
+        },
+        "mage": {
+          "games": 62147,
+          "winRate": 40.38,
+          "pickRate": 0.06
+        },
+        "marksman": {
+          "games": 143845,
+          "winRate": 41.01,
+          "pickRate": 0.25
+        },
+        "support": {
+          "games": 28214,
+          "winRate": 40.8,
+          "pickRate": 0.06
+        },
+        "tank": {
+          "games": 103125,
+          "winRate": 40.89,
+          "pickRate": 0.19
+        }
+      }
+    },
+    "cosmic drive": {
+      "id": "4629",
+      "name": "Cosmic Drive",
+      "all": {
+        "games": 2569120,
+        "winRate": 48.7,
+        "pickRate": 1.17
+      },
+      "slots": {
+        "1": {
+          "games": 204570,
+          "winRate": 50.08,
+          "pickRate": 0.09
+        },
+        "2": {
+          "games": 297982,
+          "winRate": 48.35,
+          "pickRate": 0.14
+        },
+        "3": {
+          "games": 471753,
+          "winRate": 47.7,
+          "pickRate": 0.23
+        },
+        "4": {
+          "games": 610452,
+          "winRate": 48.27,
+          "pickRate": 0.34
+        },
+        "5": {
+          "games": 562336,
+          "winRate": 49.0,
+          "pickRate": 0.42
+        },
+        "6": {
+          "games": 422027,
+          "winRate": 49.59,
+          "pickRate": 0.53
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 243009,
+          "winRate": 47.84,
+          "pickRate": 0.42
+        },
+        "fighter": {
+          "games": 1345844,
+          "winRate": 49.2,
+          "pickRate": 1.88
+        },
+        "mage": {
+          "games": 2128363,
+          "winRate": 48.99,
+          "pickRate": 2.18
+        },
+        "marksman": {
+          "games": 328146,
+          "winRate": 47.8,
+          "pickRate": 0.57
+        },
+        "support": {
+          "games": 598152,
+          "winRate": 48.02,
+          "pickRate": 1.25
+        },
+        "tank": {
+          "games": 227065,
+          "winRate": 48.12,
+          "pickRate": 0.42
+        }
+      }
+    },
+    "cryptbloom": {
+      "id": "3137",
+      "name": "Cryptbloom",
+      "all": {
+        "games": 4191886,
+        "winRate": 48.08,
+        "pickRate": 1.91
+      },
+      "slots": {
+        "1": {
+          "games": 201472,
+          "winRate": 50.66,
+          "pickRate": 0.09
+        },
+        "2": {
+          "games": 141043,
+          "winRate": 48.24,
+          "pickRate": 0.06
+        },
+        "3": {
+          "games": 547708,
+          "winRate": 47.68,
+          "pickRate": 0.26
+        },
+        "4": {
+          "games": 1156150,
+          "winRate": 47.58,
+          "pickRate": 0.64
+        },
+        "5": {
+          "games": 1347521,
+          "winRate": 47.92,
+          "pickRate": 1.0
+        },
+        "6": {
+          "games": 797992,
+          "winRate": 48.68,
+          "pickRate": 1.01
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 528473,
+          "winRate": 49.82,
+          "pickRate": 0.91
+        },
+        "fighter": {
+          "games": 570936,
+          "winRate": 48.47,
+          "pickRate": 0.8
+        },
+        "mage": {
+          "games": 3063933,
+          "winRate": 48.53,
+          "pickRate": 3.14
+        },
+        "marksman": {
+          "games": 1241653,
+          "winRate": 47.94,
+          "pickRate": 2.14
+        },
+        "support": {
+          "games": 1614285,
+          "winRate": 47.11,
+          "pickRate": 3.38
+        },
+        "tank": {
+          "games": 521014,
+          "winRate": 47.38,
+          "pickRate": 0.96
+        }
+      }
+    },
+    "dawncore": {
+      "id": "6621",
+      "name": "Dawncore",
+      "all": {
+        "games": 1479687,
+        "winRate": 53.58,
+        "pickRate": 0.68
+      },
+      "slots": {
+        "1": {
+          "games": 64604,
+          "winRate": 53.44,
+          "pickRate": 0.03
+        },
+        "2": {
+          "games": 110472,
+          "winRate": 53.34,
+          "pickRate": 0.05
+        },
+        "3": {
+          "games": 306886,
+          "winRate": 53.91,
+          "pickRate": 0.15
+        },
+        "4": {
+          "games": 417144,
+          "winRate": 54.18,
+          "pickRate": 0.23
+        },
+        "5": {
+          "games": 387508,
+          "winRate": 53.55,
+          "pickRate": 0.29
+        },
+        "6": {
+          "games": 193073,
+          "winRate": 52.04,
+          "pickRate": 0.24
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 6832,
+          "winRate": 42.64,
+          "pickRate": 0.01
+        },
+        "fighter": {
+          "games": 4282,
+          "winRate": 41.78,
+          "pickRate": 0.01
+        },
+        "mage": {
+          "games": 1437210,
+          "winRate": 53.57,
+          "pickRate": 1.47
+        },
+        "marksman": {
+          "games": 32537,
+          "winRate": 55.91,
+          "pickRate": 0.06
+        },
+        "support": {
+          "games": 1469826,
+          "winRate": 53.65,
+          "pickRate": 3.07
+        },
+        "tank": {
+          "games": 6212,
+          "winRate": 51.51,
+          "pickRate": 0.01
+        }
+      }
+    },
+    "dead man's plate": {
+      "id": "3742",
+      "name": "Dead Man's Plate",
+      "all": {
+        "games": 1697275,
+        "winRate": 52.64,
+        "pickRate": 0.77
+      },
+      "slots": {
+        "1": {
+          "games": 23378,
+          "winRate": 55.62,
+          "pickRate": 0.01
+        },
+        "2": {
+          "games": 119059,
+          "winRate": 55.43,
+          "pickRate": 0.05
+        },
+        "3": {
+          "games": 293257,
+          "winRate": 53.51,
+          "pickRate": 0.14
+        },
+        "4": {
+          "games": 448240,
+          "winRate": 52.58,
+          "pickRate": 0.25
+        },
+        "5": {
+          "games": 478198,
+          "winRate": 51.98,
+          "pickRate": 0.36
+        },
+        "6": {
+          "games": 335143,
+          "winRate": 51.71,
+          "pickRate": 0.42
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 156234,
+          "winRate": 57.75,
+          "pickRate": 0.27
+        },
+        "fighter": {
+          "games": 1034082,
+          "winRate": 53.01,
+          "pickRate": 1.45
+        },
+        "mage": {
+          "games": 418491,
+          "winRate": 50.46,
+          "pickRate": 0.43
+        },
+        "marksman": {
+          "games": 29896,
+          "winRate": 48.75,
+          "pickRate": 0.05
+        },
+        "support": {
+          "games": 221742,
+          "winRate": 53.68,
+          "pickRate": 0.46
+        },
+        "tank": {
+          "games": 1388095,
+          "winRate": 52.19,
+          "pickRate": 2.56
+        }
+      }
+    },
+    "death's dance": {
+      "id": "6333",
+      "name": "Death's Dance",
+      "all": {
+        "games": 23471222,
+        "winRate": 53.65,
+        "pickRate": 10.71
+      },
+      "slots": {
+        "1": {
+          "games": 518462,
+          "winRate": 55.5,
+          "pickRate": 0.24
+        },
+        "2": {
+          "games": 3693982,
+          "winRate": 54.38,
+          "pickRate": 1.69
+        },
+        "3": {
+          "games": 6696724,
+          "winRate": 53.37,
+          "pickRate": 3.19
+        },
+        "4": {
+          "games": 6598217,
+          "winRate": 53.57,
+          "pickRate": 3.65
+        },
+        "5": {
+          "games": 4108289,
+          "winRate": 53.4,
+          "pickRate": 3.06
+        },
+        "6": {
+          "games": 1855548,
+          "winRate": 53.49,
+          "pickRate": 2.34
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 13033830,
+          "winRate": 54.52,
+          "pickRate": 22.53
+        },
+        "fighter": {
+          "games": 20472830,
+          "winRate": 53.64,
+          "pickRate": 28.61
+        },
+        "mage": {
+          "games": 724992,
+          "winRate": 54.73,
+          "pickRate": 0.74
+        },
+        "marksman": {
+          "games": 1381094,
+          "winRate": 54.4,
+          "pickRate": 2.39
+        },
+        "support": {
+          "games": 323910,
+          "winRate": 49.91,
+          "pickRate": 0.68
+        },
+        "tank": {
+          "games": 6847284,
+          "winRate": 51.96,
+          "pickRate": 12.61
+        }
+      }
+    },
+    "dusk and dawn": {
+      "id": "2510",
+      "name": "Dusk and Dawn",
+      "all": {
+        "games": 10130998,
+        "winRate": 54.67,
+        "pickRate": 4.62
+      },
+      "slots": {
+        "1": {
+          "games": 3341309,
+          "winRate": 55.66,
+          "pickRate": 1.53
+        },
+        "2": {
+          "games": 3104615,
+          "winRate": 55.65,
+          "pickRate": 1.42
+        },
+        "3": {
+          "games": 1775327,
+          "winRate": 54.05,
+          "pickRate": 0.85
+        },
+        "4": {
+          "games": 1035917,
+          "winRate": 52.61,
+          "pickRate": 0.57
+        },
+        "5": {
+          "games": 571218,
+          "winRate": 51.37,
+          "pickRate": 0.43
+        },
+        "6": {
+          "games": 302612,
+          "winRate": 50.59,
+          "pickRate": 0.38
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 2229885,
+          "winRate": 54.09,
+          "pickRate": 3.85
+        },
+        "fighter": {
+          "games": 4744624,
+          "winRate": 55.14,
+          "pickRate": 6.63
+        },
+        "mage": {
+          "games": 4601336,
+          "winRate": 53.86,
+          "pickRate": 4.72
+        },
+        "marksman": {
+          "games": 2444454,
+          "winRate": 53.78,
+          "pickRate": 4.22
+        },
+        "support": {
+          "games": 1039573,
+          "winRate": 54.59,
+          "pickRate": 2.17
+        },
+        "tank": {
+          "games": 3722109,
+          "winRate": 55.25,
+          "pickRate": 6.85
+        }
+      }
+    },
+    "echoes of helia": {
+      "id": "6620",
+      "name": "Echoes of Helia",
+      "all": {
+        "games": 360788,
+        "winRate": 51.77,
+        "pickRate": 0.16
+      },
+      "slots": {
+        "1": {
+          "games": 47913,
+          "winRate": 50.89,
+          "pickRate": 0.02
+        },
+        "2": {
+          "games": 53670,
+          "winRate": 50.99,
+          "pickRate": 0.02
+        },
+        "3": {
+          "games": 62886,
+          "winRate": 51.9,
+          "pickRate": 0.03
+        },
+        "4": {
+          "games": 69791,
+          "winRate": 52.01,
+          "pickRate": 0.04
+        },
+        "5": {
+          "games": 71032,
+          "winRate": 52.4,
+          "pickRate": 0.05
+        },
+        "6": {
+          "games": 55496,
+          "winRate": 52.02,
+          "pickRate": 0.07
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 3589,
+          "winRate": 44.22,
+          "pickRate": 0.01
+        },
+        "fighter": {
+          "games": 3312,
+          "winRate": 41.73,
+          "pickRate": 0.0
+        },
+        "mage": {
+          "games": 333895,
+          "winRate": 51.61,
+          "pickRate": 0.34
+        },
+        "marksman": {
+          "games": 22092,
+          "winRate": 55.5,
+          "pickRate": 0.04
+        },
+        "support": {
+          "games": 354319,
+          "winRate": 51.89,
+          "pickRate": 0.74
+        },
+        "tank": {
+          "games": 3049,
+          "winRate": 48.44,
+          "pickRate": 0.01
+        }
+      }
+    },
+    "eclipse": {
+      "id": "6692",
+      "name": "Eclipse",
+      "all": {
+        "games": 3791403,
+        "winRate": 48.19,
+        "pickRate": 1.73
+      },
+      "slots": {
+        "1": {
+          "games": 715227,
+          "winRate": 48.72,
+          "pickRate": 0.33
+        },
+        "2": {
+          "games": 839885,
+          "winRate": 49.16,
+          "pickRate": 0.38
+        },
+        "3": {
+          "games": 712489,
+          "winRate": 47.45,
+          "pickRate": 0.34
+        },
+        "4": {
+          "games": 601316,
+          "winRate": 47.31,
+          "pickRate": 0.33
+        },
+        "5": {
+          "games": 533249,
+          "winRate": 47.9,
+          "pickRate": 0.4
+        },
+        "6": {
+          "games": 389237,
+          "winRate": 48.18,
+          "pickRate": 0.49
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 2452023,
+          "winRate": 48.57,
+          "pickRate": 4.24
+        },
+        "fighter": {
+          "games": 3206028,
+          "winRate": 48.26,
+          "pickRate": 4.48
+        },
+        "mage": {
+          "games": 8347,
+          "winRate": 45.61,
+          "pickRate": 0.01
+        },
+        "marksman": {
+          "games": 272435,
+          "winRate": 44.85,
+          "pickRate": 0.47
+        },
+        "support": {
+          "games": 5694,
+          "winRate": 44.91,
+          "pickRate": 0.01
+        },
+        "tank": {
+          "games": 824767,
+          "winRate": 48.89,
+          "pickRate": 1.52
+        }
+      }
+    },
+    "edge of night": {
+      "id": "3814",
+      "name": "Edge of Night",
+      "all": {
+        "games": 2733659,
+        "winRate": 49.26,
+        "pickRate": 1.25
+      },
+      "slots": {
+        "1": {
+          "games": 10598,
+          "winRate": 46.49,
+          "pickRate": 0.0
+        },
+        "2": {
+          "games": 58220,
+          "winRate": 48.38,
+          "pickRate": 0.03
+        },
+        "3": {
+          "games": 261712,
+          "winRate": 47.43,
+          "pickRate": 0.12
+        },
+        "4": {
+          "games": 565353,
+          "winRate": 48.09,
+          "pickRate": 0.31
+        },
+        "5": {
+          "games": 889266,
+          "winRate": 49.29,
+          "pickRate": 0.66
+        },
+        "6": {
+          "games": 948510,
+          "winRate": 50.52,
+          "pickRate": 1.2
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 1768743,
+          "winRate": 49.5,
+          "pickRate": 3.06
+        },
+        "fighter": {
+          "games": 766794,
+          "winRate": 49.76,
+          "pickRate": 1.07
+        },
+        "mage": {
+          "games": 453976,
+          "winRate": 48.69,
+          "pickRate": 0.47
+        },
+        "marksman": {
+          "games": 957699,
+          "winRate": 49.95,
+          "pickRate": 1.65
+        },
+        "support": {
+          "games": 409342,
+          "winRate": 46.53,
+          "pickRate": 0.86
+        },
+        "tank": {
+          "games": 129027,
+          "winRate": 48.83,
+          "pickRate": 0.24
+        }
+      }
+    },
+    "endless hunger": {
+      "id": "2517",
+      "name": "Endless Hunger",
+      "all": {
+        "games": 9968057,
+        "winRate": 54.12,
+        "pickRate": 4.55
+      },
+      "slots": {
+        "1": {
+          "games": 381055,
+          "winRate": 55.36,
+          "pickRate": 0.17
+        },
+        "2": {
+          "games": 973011,
+          "winRate": 54.14,
+          "pickRate": 0.45
+        },
+        "3": {
+          "games": 1805722,
+          "winRate": 54.43,
+          "pickRate": 0.86
+        },
+        "4": {
+          "games": 2434917,
+          "winRate": 54.24,
+          "pickRate": 1.35
+        },
+        "5": {
+          "games": 2551517,
+          "winRate": 53.92,
+          "pickRate": 1.9
+        },
+        "6": {
+          "games": 1821835,
+          "winRate": 53.67,
+          "pickRate": 2.3
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 5082047,
+          "winRate": 55.26,
+          "pickRate": 8.78
+        },
+        "fighter": {
+          "games": 7647811,
+          "winRate": 54.31,
+          "pickRate": 10.69
+        },
+        "mage": {
+          "games": 765173,
+          "winRate": 51.34,
+          "pickRate": 0.78
+        },
+        "marksman": {
+          "games": 1416163,
+          "winRate": 52.88,
+          "pickRate": 2.45
+        },
+        "support": {
+          "games": 99709,
+          "winRate": 50.35,
+          "pickRate": 0.21
+        },
+        "tank": {
+          "games": 2605900,
+          "winRate": 53.68,
+          "pickRate": 4.8
+        }
+      }
+    },
+    "essence reaver": {
+      "id": "3508",
+      "name": "Essence Reaver",
+      "all": {
+        "games": 7058483,
+        "winRate": 50.03,
+        "pickRate": 3.22
+      },
+      "slots": {
+        "1": {
+          "games": 3936684,
+          "winRate": 49.82,
+          "pickRate": 1.8
+        },
+        "2": {
+          "games": 1304869,
+          "winRate": 50.17,
+          "pickRate": 0.6
+        },
+        "3": {
+          "games": 680277,
+          "winRate": 49.63,
+          "pickRate": 0.32
+        },
+        "4": {
+          "games": 503982,
+          "winRate": 50.36,
+          "pickRate": 0.28
+        },
+        "5": {
+          "games": 402329,
+          "winRate": 51.16,
+          "pickRate": 0.3
+        },
+        "6": {
+          "games": 230342,
+          "winRate": 51.31,
+          "pickRate": 0.29
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 1680798,
+          "winRate": 50.89,
+          "pickRate": 2.91
+        },
+        "fighter": {
+          "games": 1969631,
+          "winRate": 52.32,
+          "pickRate": 2.75
+        },
+        "mage": {
+          "games": 3340691,
+          "winRate": 48.97,
+          "pickRate": 3.43
+        },
+        "marksman": {
+          "games": 4880295,
+          "winRate": 49.25,
+          "pickRate": 8.43
+        },
+        "support": {
+          "games": 60690,
+          "winRate": 45.11,
+          "pickRate": 0.13
+        },
+        "tank": {
+          "games": 375703,
+          "winRate": 50.27,
+          "pickRate": 0.69
+        }
+      }
+    },
+    "experimental hexplate": {
+      "id": "3073",
+      "name": "Experimental Hexplate",
+      "all": {
+        "games": 2105987,
+        "winRate": 50.61,
+        "pickRate": 0.96
+      },
+      "slots": {
+        "1": {
+          "games": 240522,
+          "winRate": 50.46,
+          "pickRate": 0.11
+        },
+        "2": {
+          "games": 348329,
+          "winRate": 50.28,
+          "pickRate": 0.16
+        },
+        "3": {
+          "games": 431488,
+          "winRate": 49.6,
+          "pickRate": 0.21
+        },
+        "4": {
+          "games": 437269,
+          "winRate": 50.43,
+          "pickRate": 0.24
+        },
+        "5": {
+          "games": 386983,
+          "winRate": 51.28,
+          "pickRate": 0.29
+        },
+        "6": {
+          "games": 261396,
+          "winRate": 52.19,
+          "pickRate": 0.33
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 1192521,
+          "winRate": 52.74,
+          "pickRate": 2.06
+        },
+        "fighter": {
+          "games": 1419244,
+          "winRate": 50.67,
+          "pickRate": 1.98
+        },
+        "mage": {
+          "games": 473919,
+          "winRate": 48.65,
+          "pickRate": 0.49
+        },
+        "marksman": {
+          "games": 438447,
+          "winRate": 49.68,
+          "pickRate": 0.76
+        },
+        "support": {
+          "games": 130787,
+          "winRate": 43.11,
+          "pickRate": 0.27
+        },
+        "tank": {
+          "games": 468674,
+          "winRate": 50.16,
+          "pickRate": 0.86
+        }
+      }
+    },
+    "fiendhunter bolts": {
+      "id": "2512",
+      "name": "Fiendhunter Bolts",
+      "all": {
+        "games": 2715170,
+        "winRate": 50.36,
+        "pickRate": 1.24
+      },
+      "slots": {
+        "1": {
+          "games": 282309,
+          "winRate": 49.32,
+          "pickRate": 0.13
+        },
+        "2": {
+          "games": 662375,
+          "winRate": 50.04,
+          "pickRate": 0.3
+        },
+        "3": {
+          "games": 578827,
+          "winRate": 49.57,
+          "pickRate": 0.28
+        },
+        "4": {
+          "games": 461196,
+          "winRate": 50.57,
+          "pickRate": 0.26
+        },
+        "5": {
+          "games": 417018,
+          "winRate": 51.31,
+          "pickRate": 0.31
+        },
+        "6": {
+          "games": 313445,
+          "winRate": 51.86,
+          "pickRate": 0.4
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 1868535,
+          "winRate": 51.68,
+          "pickRate": 3.23
+        },
+        "fighter": {
+          "games": 625583,
+          "winRate": 52.55,
+          "pickRate": 0.87
+        },
+        "mage": {
+          "games": 136122,
+          "winRate": 47.44,
+          "pickRate": 0.14
+        },
+        "marksman": {
+          "games": 2046058,
+          "winRate": 49.77,
+          "pickRate": 3.53
+        },
+        "support": {
+          "games": 111948,
+          "winRate": 43.3,
+          "pickRate": 0.23
+        },
+        "tank": {
+          "games": 77539,
+          "winRate": 48.41,
+          "pickRate": 0.14
+        }
+      }
+    },
+    "force of nature": {
+      "id": "4401",
+      "name": "Force of Nature",
+      "all": {
+        "games": 2510257,
+        "winRate": 49.39,
+        "pickRate": 1.15
+      },
+      "slots": {
+        "1": {
+          "games": 18387,
+          "winRate": 51.43,
+          "pickRate": 0.01
+        },
+        "2": {
+          "games": 117432,
+          "winRate": 50.4,
+          "pickRate": 0.05
+        },
+        "3": {
+          "games": 363409,
+          "winRate": 49.48,
+          "pickRate": 0.17
+        },
+        "4": {
+          "games": 657883,
+          "winRate": 49.37,
+          "pickRate": 0.36
+        },
+        "5": {
+          "games": 770440,
+          "winRate": 49.26,
+          "pickRate": 0.57
+        },
+        "6": {
+          "games": 582706,
+          "winRate": 49.25,
+          "pickRate": 0.74
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 179696,
+          "winRate": 51.91,
+          "pickRate": 0.31
+        },
+        "fighter": {
+          "games": 1128101,
+          "winRate": 49.71,
+          "pickRate": 1.58
+        },
+        "mage": {
+          "games": 679819,
+          "winRate": 48.66,
+          "pickRate": 0.7
+        },
+        "marksman": {
+          "games": 81251,
+          "winRate": 50.51,
+          "pickRate": 0.14
+        },
+        "support": {
+          "games": 612995,
+          "winRate": 49.21,
+          "pickRate": 1.28
+        },
+        "tank": {
+          "games": 1974942,
+          "winRate": 49.18,
+          "pickRate": 3.64
+        }
+      }
+    },
+    "frozen heart": {
+      "id": "3110",
+      "name": "Frozen Heart",
+      "all": {
+        "games": 3396171,
+        "winRate": 52.81,
+        "pickRate": 1.55
+      },
+      "slots": {
+        "1": {
+          "games": 188514,
+          "winRate": 60.34,
+          "pickRate": 0.09
+        },
+        "2": {
+          "games": 407523,
+          "winRate": 57.55,
+          "pickRate": 0.19
+        },
+        "3": {
+          "games": 600920,
+          "winRate": 54.49,
+          "pickRate": 0.29
+        },
+        "4": {
+          "games": 784458,
+          "winRate": 52.1,
+          "pickRate": 0.43
+        },
+        "5": {
+          "games": 811744,
+          "winRate": 50.48,
+          "pickRate": 0.6
+        },
+        "6": {
+          "games": 603012,
+          "winRate": 49.64,
+          "pickRate": 0.76
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 295853,
+          "winRate": 57.57,
+          "pickRate": 0.51
+        },
+        "fighter": {
+          "games": 1216119,
+          "winRate": 55.27,
+          "pickRate": 1.7
+        },
+        "mage": {
+          "games": 1074297,
+          "winRate": 50.77,
+          "pickRate": 1.1
+        },
+        "marksman": {
+          "games": 48278,
+          "winRate": 48.02,
+          "pickRate": 0.08
+        },
+        "support": {
+          "games": 1049436,
+          "winRate": 51.74,
+          "pickRate": 2.19
+        },
+        "tank": {
+          "games": 2359611,
+          "winRate": 53.21,
+          "pickRate": 4.34
+        }
+      }
+    },
+    "gluttonous greaves": {
+      "id": "3008",
+      "name": "Gluttonous Greaves",
+      "all": {
+        "games": 23783042,
+        "winRate": 53.06,
+        "pickRate": 10.86
+      },
+      "slots": {
+        "1": {
+          "games": 614873,
+          "winRate": 52.91,
+          "pickRate": 0.28
+        },
+        "2": {
+          "games": 6385649,
+          "winRate": 52.89,
+          "pickRate": 2.93
+        },
+        "3": {
+          "games": 7612362,
+          "winRate": 53.31,
+          "pickRate": 3.63
+        },
+        "4": {
+          "games": 5379397,
+          "winRate": 53.37,
+          "pickRate": 2.98
+        },
+        "5": {
+          "games": 2665084,
+          "winRate": 52.61,
+          "pickRate": 1.99
+        },
+        "6": {
+          "games": 1125677,
+          "winRate": 51.96,
+          "pickRate": 1.42
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 7783628,
+          "winRate": 53.75,
+          "pickRate": 13.45
+        },
+        "fighter": {
+          "games": 7558452,
+          "winRate": 54.85,
+          "pickRate": 10.56
+        },
+        "mage": {
+          "games": 11198114,
+          "winRate": 52.45,
+          "pickRate": 11.48
+        },
+        "marksman": {
+          "games": 8673409,
+          "winRate": 52.1,
+          "pickRate": 14.98
+        },
+        "support": {
+          "games": 2847578,
+          "winRate": 51.07,
+          "pickRate": 5.96
+        },
+        "tank": {
+          "games": 2495813,
+          "winRate": 53.91,
+          "pickRate": 4.59
+        }
+      }
+    },
+    "golden spatula": {
+      "id": "994403",
+      "name": "Golden Spatula",
+      "all": {
+        "games": 3116107,
+        "winRate": 56.41,
+        "pickRate": 1.42
+      },
+      "slots": {
+        "1": {
+          "games": 1113,
+          "winRate": 41.6,
+          "pickRate": 0.0
+        },
+        "2": {
+          "games": 5940,
+          "winRate": 85.67,
+          "pickRate": 0.0
+        },
+        "3": {
+          "games": 98956,
+          "winRate": 74.5,
+          "pickRate": 0.05
+        },
+        "4": {
+          "games": 327404,
+          "winRate": 67.46,
+          "pickRate": 0.18
+        },
+        "5": {
+          "games": 700645,
+          "winRate": 60.52,
+          "pickRate": 0.52
+        },
+        "6": {
+          "games": 1982049,
+          "winRate": 52.15,
+          "pickRate": 2.5
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 892345,
+          "winRate": 58.18,
+          "pickRate": 1.54
+        },
+        "fighter": {
+          "games": 1081846,
+          "winRate": 57.85,
+          "pickRate": 1.51
+        },
+        "mage": {
+          "games": 1289153,
+          "winRate": 54.67,
+          "pickRate": 1.32
+        },
+        "marksman": {
+          "games": 1020806,
+          "winRate": 57.89,
+          "pickRate": 1.76
+        },
+        "support": {
+          "games": 525942,
+          "winRate": 52.94,
+          "pickRate": 1.1
+        },
+        "tank": {
+          "games": 669228,
+          "winRate": 55.28,
+          "pickRate": 1.23
+        }
+      }
+    },
+    "guinsoo's rageblade": {
+      "id": "3124",
+      "name": "Guinsoo's Rageblade",
+      "all": {
+        "games": 4440854,
+        "winRate": 50.93,
+        "pickRate": 2.03
+      },
+      "slots": {
+        "1": {
+          "games": 423444,
+          "winRate": 50.83,
+          "pickRate": 0.19
+        },
+        "2": {
+          "games": 1051718,
+          "winRate": 51.12,
+          "pickRate": 0.48
+        },
+        "3": {
+          "games": 1341627,
+          "winRate": 51.27,
+          "pickRate": 0.64
+        },
+        "4": {
+          "games": 846394,
+          "winRate": 51.02,
+          "pickRate": 0.47
+        },
+        "5": {
+          "games": 506440,
+          "winRate": 50.31,
+          "pickRate": 0.38
+        },
+        "6": {
+          "games": 271231,
+          "winRate": 49.56,
+          "pickRate": 0.34
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 1429771,
+          "winRate": 52.53,
+          "pickRate": 2.47
+        },
+        "fighter": {
+          "games": 711104,
+          "winRate": 54.96,
+          "pickRate": 0.99
+        },
+        "mage": {
+          "games": 2271486,
+          "winRate": 49.7,
+          "pickRate": 2.33
+        },
+        "marksman": {
+          "games": 3581810,
+          "winRate": 50.35,
+          "pickRate": 6.19
+        },
+        "support": {
+          "games": 202954,
+          "winRate": 45.42,
+          "pickRate": 0.42
+        },
+        "tank": {
+          "games": 153041,
+          "winRate": 51.88,
+          "pickRate": 0.28
+        }
+      }
+    },
+    "heartsteel": {
+      "id": "3084",
+      "name": "Heartsteel",
+      "all": {
+        "games": 40374991,
+        "winRate": 49.9,
+        "pickRate": 18.43
+      },
+      "slots": {
+        "1": {
+          "games": 37905793,
+          "winRate": 50.17,
+          "pickRate": 17.3
+        },
+        "2": {
+          "games": 1654645,
+          "winRate": 46.47,
+          "pickRate": 0.76
+        },
+        "3": {
+          "games": 480771,
+          "winRate": 44.66,
+          "pickRate": 0.23
+        },
+        "4": {
+          "games": 186191,
+          "winRate": 44.3,
+          "pickRate": 0.1
+        },
+        "5": {
+          "games": 95334,
+          "winRate": 43.89,
+          "pickRate": 0.07
+        },
+        "6": {
+          "games": 52257,
+          "winRate": 44.13,
+          "pickRate": 0.07
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 3619962,
+          "winRate": 48.38,
+          "pickRate": 6.26
+        },
+        "fighter": {
+          "games": 19566629,
+          "winRate": 49.77,
+          "pickRate": 27.35
+        },
+        "mage": {
+          "games": 7831450,
+          "winRate": 47.99,
+          "pickRate": 8.03
+        },
+        "marksman": {
+          "games": 208278,
+          "winRate": 45.63,
+          "pickRate": 0.36
+        },
+        "support": {
+          "games": 12970491,
+          "winRate": 50.82,
+          "pickRate": 27.13
+        },
+        "tank": {
+          "games": 31933275,
+          "winRate": 50.36,
+          "pickRate": 58.79
+        }
+      }
+    },
+    "hexoptics c44": {
+      "id": "2523",
+      "name": "Hexoptics C44",
+      "all": {
+        "games": 1977356,
+        "winRate": 50.2,
+        "pickRate": 0.9
+      },
+      "slots": {
+        "1": {
+          "games": 169985,
+          "winRate": 49.01,
+          "pickRate": 0.08
+        },
+        "2": {
+          "games": 223724,
+          "winRate": 49.64,
+          "pickRate": 0.1
+        },
+        "3": {
+          "games": 266328,
+          "winRate": 49.73,
+          "pickRate": 0.13
+        },
+        "4": {
+          "games": 406136,
+          "winRate": 50.45,
+          "pickRate": 0.22
+        },
+        "5": {
+          "games": 519760,
+          "winRate": 50.65,
+          "pickRate": 0.39
+        },
+        "6": {
+          "games": 391423,
+          "winRate": 50.48,
+          "pickRate": 0.49
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 179101,
+          "winRate": 52.89,
+          "pickRate": 0.31
+        },
+        "fighter": {
+          "games": 57821,
+          "winRate": 51.04,
+          "pickRate": 0.08
+        },
+        "mage": {
+          "games": 419333,
+          "winRate": 49.03,
+          "pickRate": 0.43
+        },
+        "marksman": {
+          "games": 1938169,
+          "winRate": 50.15,
+          "pickRate": 3.35
+        },
+        "support": {
+          "games": 251559,
+          "winRate": 47.74,
+          "pickRate": 0.53
+        },
+        "tank": {
+          "games": 15330,
+          "winRate": 49.96,
+          "pickRate": 0.03
+        }
+      }
+    },
+    "hextech gunblade": {
+      "id": "3146",
+      "name": "Hextech Gunblade",
+      "all": {
+        "games": 1580866,
+        "winRate": 49.42,
+        "pickRate": 0.72
+      },
+      "slots": {
+        "1": {
+          "games": 368012,
+          "winRate": 46.86,
+          "pickRate": 0.17
+        },
+        "2": {
+          "games": 227927,
+          "winRate": 50.26,
+          "pickRate": 0.1
+        },
+        "3": {
+          "games": 208743,
+          "winRate": 49.76,
+          "pickRate": 0.1
+        },
+        "4": {
+          "games": 232574,
+          "winRate": 50.35,
+          "pickRate": 0.13
+        },
+        "5": {
+          "games": 278893,
+          "winRate": 50.47,
+          "pickRate": 0.21
+        },
+        "6": {
+          "games": 264717,
+          "winRate": 50.06,
+          "pickRate": 0.33
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 863546,
+          "winRate": 47.46,
+          "pickRate": 1.49
+        },
+        "fighter": {
+          "games": 442094,
+          "winRate": 53.23,
+          "pickRate": 0.62
+        },
+        "mage": {
+          "games": 786082,
+          "winRate": 48.87,
+          "pickRate": 0.81
+        },
+        "marksman": {
+          "games": 218852,
+          "winRate": 50.99,
+          "pickRate": 0.38
+        },
+        "support": {
+          "games": 63898,
+          "winRate": 47.68,
+          "pickRate": 0.13
+        },
+        "tank": {
+          "games": 105346,
+          "winRate": 50.84,
+          "pickRate": 0.19
+        }
+      }
+    },
+    "hextech rocketbelt": {
+      "id": "3152",
+      "name": "Hextech Rocketbelt",
+      "all": {
+        "games": 1650214,
+        "winRate": 46.72,
+        "pickRate": 0.75
+      },
+      "slots": {
+        "1": {
+          "games": 867072,
+          "winRate": 46.51,
+          "pickRate": 0.4
+        },
+        "2": {
+          "games": 228812,
+          "winRate": 46.43,
+          "pickRate": 0.1
+        },
+        "3": {
+          "games": 166609,
+          "winRate": 46.01,
+          "pickRate": 0.08
+        },
+        "4": {
+          "games": 127245,
+          "winRate": 46.92,
+          "pickRate": 0.07
+        },
+        "5": {
+          "games": 125275,
+          "winRate": 47.85,
+          "pickRate": 0.09
+        },
+        "6": {
+          "games": 135201,
+          "winRate": 48.15,
+          "pickRate": 0.17
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 729687,
+          "winRate": 47.79,
+          "pickRate": 1.26
+        },
+        "fighter": {
+          "games": 346810,
+          "winRate": 46.38,
+          "pickRate": 0.48
+        },
+        "mage": {
+          "games": 1349181,
+          "winRate": 47.1,
+          "pickRate": 1.38
+        },
+        "marksman": {
+          "games": 6710,
+          "winRate": 49.34,
+          "pickRate": 0.01
+        },
+        "support": {
+          "games": 215936,
+          "winRate": 46.22,
+          "pickRate": 0.45
+        },
+        "tank": {
+          "games": 203521,
+          "winRate": 45.74,
+          "pickRate": 0.37
+        }
+      }
+    },
+    "hollow radiance": {
+      "id": "6664",
+      "name": "Hollow Radiance",
+      "all": {
+        "games": 3995087,
+        "winRate": 49.94,
+        "pickRate": 1.82
+      },
+      "slots": {
+        "1": {
+          "games": 124504,
+          "winRate": 51.01,
+          "pickRate": 0.06
+        },
+        "2": {
+          "games": 766949,
+          "winRate": 51.15,
+          "pickRate": 0.35
+        },
+        "3": {
+          "games": 1106944,
+          "winRate": 49.92,
+          "pickRate": 0.53
+        },
+        "4": {
+          "games": 1026847,
+          "winRate": 49.75,
+          "pickRate": 0.57
+        },
+        "5": {
+          "games": 626534,
+          "winRate": 49.3,
+          "pickRate": 0.47
+        },
+        "6": {
+          "games": 343309,
+          "winRate": 48.62,
+          "pickRate": 0.43
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 174576,
+          "winRate": 49.33,
+          "pickRate": 0.3
+        },
+        "fighter": {
+          "games": 1366810,
+          "winRate": 49.96,
+          "pickRate": 1.91
+        },
+        "mage": {
+          "games": 825145,
+          "winRate": 49.23,
+          "pickRate": 0.85
+        },
+        "marksman": {
+          "games": 2491,
+          "winRate": 40.99,
+          "pickRate": 0.0
+        },
+        "support": {
+          "games": 1419444,
+          "winRate": 50.06,
+          "pickRate": 2.97
+        },
+        "tank": {
+          "games": 3553328,
+          "winRate": 50.14,
+          "pickRate": 6.54
+        }
+      }
+    },
+    "horizon focus": {
+      "id": "4628",
+      "name": "Horizon Focus",
+      "all": {
+        "games": 5726805,
+        "winRate": 46.72,
+        "pickRate": 2.61
+      },
+      "slots": {
+        "1": {
+          "games": 114516,
+          "winRate": 46.54,
+          "pickRate": 0.05
+        },
+        "2": {
+          "games": 1067850,
+          "winRate": 48.06,
+          "pickRate": 0.49
+        },
+        "3": {
+          "games": 1600058,
+          "winRate": 45.68,
+          "pickRate": 0.76
+        },
+        "4": {
+          "games": 1395559,
+          "winRate": 45.86,
+          "pickRate": 0.77
+        },
+        "5": {
+          "games": 963877,
+          "winRate": 47.17,
+          "pickRate": 0.72
+        },
+        "6": {
+          "games": 584945,
+          "winRate": 48.49,
+          "pickRate": 0.74
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 411697,
+          "winRate": 44.84,
+          "pickRate": 0.71
+        },
+        "fighter": {
+          "games": 351911,
+          "winRate": 46.76,
+          "pickRate": 0.49
+        },
+        "mage": {
+          "games": 3904588,
+          "winRate": 47.89,
+          "pickRate": 4.0
+        },
+        "marksman": {
+          "games": 2861034,
+          "winRate": 46.5,
+          "pickRate": 4.94
+        },
+        "support": {
+          "games": 2771662,
+          "winRate": 45.66,
+          "pickRate": 5.8
+        },
+        "tank": {
+          "games": 352458,
+          "winRate": 47.99,
+          "pickRate": 0.65
+        }
+      }
+    },
+    "hubris": {
+      "id": "126697",
+      "name": "Hubris",
+      "all": {
+        "games": 26010934,
+        "winRate": 50.31,
+        "pickRate": 11.87
+      },
+      "slots": {
+        "1": {
+          "games": 20439790,
+          "winRate": 50.42,
+          "pickRate": 9.33
+        },
+        "2": {
+          "games": 3136954,
+          "winRate": 49.82,
+          "pickRate": 1.44
+        },
+        "3": {
+          "games": 1058665,
+          "winRate": 48.74,
+          "pickRate": 0.51
+        },
+        "4": {
+          "games": 595338,
+          "winRate": 50.21,
+          "pickRate": 0.33
+        },
+        "5": {
+          "games": 471064,
+          "winRate": 51.35,
+          "pickRate": 0.35
+        },
+        "6": {
+          "games": 309123,
+          "winRate": 51.66,
+          "pickRate": 0.39
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 16018200,
+          "winRate": 50.49,
+          "pickRate": 27.69
+        },
+        "fighter": {
+          "games": 14942387,
+          "winRate": 50.76,
+          "pickRate": 20.88
+        },
+        "mage": {
+          "games": 1818745,
+          "winRate": 49.62,
+          "pickRate": 1.86
+        },
+        "marksman": {
+          "games": 5865595,
+          "winRate": 50.33,
+          "pickRate": 10.13
+        },
+        "support": {
+          "games": 1060461,
+          "winRate": 48.03,
+          "pickRate": 2.22
+        },
+        "tank": {
+          "games": 3230146,
+          "winRate": 49.52,
+          "pickRate": 5.95
+        }
+      }
+    },
+    "hullbreaker": {
+      "id": "3181",
+      "name": "Hullbreaker",
+      "all": {
+        "games": 87848,
+        "winRate": 53.46,
+        "pickRate": 0.04
+      },
+      "slots": {
+        "1": {
+          "games": 3352,
+          "winRate": 54.65,
+          "pickRate": 0.0
+        },
+        "2": {
+          "games": 6597,
+          "winRate": 56.28,
+          "pickRate": 0.0
+        },
+        "3": {
+          "games": 10276,
+          "winRate": 54.98,
+          "pickRate": 0.0
+        },
+        "4": {
+          "games": 16276,
+          "winRate": 54.72,
+          "pickRate": 0.01
+        },
+        "5": {
+          "games": 23755,
+          "winRate": 52.89,
+          "pickRate": 0.02
+        },
+        "6": {
+          "games": 27592,
+          "winRate": 51.82,
+          "pickRate": 0.03
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 19874,
+          "winRate": 52.78,
+          "pickRate": 0.03
+        },
+        "fighter": {
+          "games": 67827,
+          "winRate": 54.18,
+          "pickRate": 0.09
+        },
+        "mage": {
+          "games": 11155,
+          "winRate": 50.26,
+          "pickRate": 0.01
+        },
+        "marksman": {
+          "games": 6749,
+          "winRate": 50.39,
+          "pickRate": 0.01
+        },
+        "support": {
+          "games": 5718,
+          "winRate": 50.31,
+          "pickRate": 0.01
+        },
+        "tank": {
+          "games": 51855,
+          "winRate": 53.86,
+          "pickRate": 0.1
+        }
+      }
+    },
+    "iceborn gauntlet": {
+      "id": "6662",
+      "name": "Iceborn Gauntlet",
+      "all": {
+        "games": 3033598,
+        "winRate": 53.48,
+        "pickRate": 1.38
+      },
+      "slots": {
+        "1": {
+          "games": 463850,
+          "winRate": 55.47,
+          "pickRate": 0.21
+        },
+        "2": {
+          "games": 663242,
+          "winRate": 53.34,
+          "pickRate": 0.3
+        },
+        "3": {
+          "games": 649702,
+          "winRate": 53.48,
+          "pickRate": 0.31
+        },
+        "4": {
+          "games": 552765,
+          "winRate": 53.5,
+          "pickRate": 0.31
+        },
+        "5": {
+          "games": 432357,
+          "winRate": 52.78,
+          "pickRate": 0.32
+        },
+        "6": {
+          "games": 271682,
+          "winRate": 51.55,
+          "pickRate": 0.34
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 447907,
+          "winRate": 58.32,
+          "pickRate": 0.77
+        },
+        "fighter": {
+          "games": 2103325,
+          "winRate": 53.64,
+          "pickRate": 2.94
+        },
+        "mage": {
+          "games": 445387,
+          "winRate": 52.78,
+          "pickRate": 0.46
+        },
+        "marksman": {
+          "games": 138460,
+          "winRate": 45.96,
+          "pickRate": 0.24
+        },
+        "support": {
+          "games": 424921,
+          "winRate": 53.34,
+          "pickRate": 0.89
+        },
+        "tank": {
+          "games": 2271654,
+          "winRate": 52.82,
+          "pickRate": 4.18
+        }
+      }
+    },
+    "immortal shieldbow": {
+      "id": "6673",
+      "name": "Immortal Shieldbow",
+      "all": {
+        "games": 2017765,
+        "winRate": 50.48,
+        "pickRate": 0.92
+      },
+      "slots": {
+        "1": {
+          "games": 36894,
+          "winRate": 50.9,
+          "pickRate": 0.02
+        },
+        "2": {
+          "games": 183559,
+          "winRate": 49.87,
+          "pickRate": 0.08
+        },
+        "3": {
+          "games": 328073,
+          "winRate": 50.0,
+          "pickRate": 0.16
+        },
+        "4": {
+          "games": 500819,
+          "winRate": 50.58,
+          "pickRate": 0.28
+        },
+        "5": {
+          "games": 563044,
+          "winRate": 50.85,
+          "pickRate": 0.42
+        },
+        "6": {
+          "games": 405376,
+          "winRate": 50.46,
+          "pickRate": 0.51
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 1208142,
+          "winRate": 50.97,
+          "pickRate": 2.09
+        },
+        "fighter": {
+          "games": 1013258,
+          "winRate": 52.06,
+          "pickRate": 1.42
+        },
+        "mage": {
+          "games": 100931,
+          "winRate": 47.82,
+          "pickRate": 0.1
+        },
+        "marksman": {
+          "games": 984793,
+          "winRate": 48.9,
+          "pickRate": 1.7
+        },
+        "support": {
+          "games": 10876,
+          "winRate": 44.64,
+          "pickRate": 0.02
+        },
+        "tank": {
+          "games": 54019,
+          "winRate": 47.51,
+          "pickRate": 0.1
+        }
+      }
+    },
+    "imperial mandate": {
+      "id": "4005",
+      "name": "Imperial Mandate",
+      "all": {
+        "games": 4228385,
+        "winRate": 46.99,
+        "pickRate": 1.93
+      },
+      "slots": {
+        "1": {
+          "games": 2137330,
+          "winRate": 47.33,
+          "pickRate": 0.98
+        },
+        "2": {
+          "games": 1053482,
+          "winRate": 45.94,
+          "pickRate": 0.48
+        },
+        "3": {
+          "games": 476337,
+          "winRate": 46.39,
+          "pickRate": 0.23
+        },
+        "4": {
+          "games": 258747,
+          "winRate": 47.51,
+          "pickRate": 0.14
+        },
+        "5": {
+          "games": 178526,
+          "winRate": 48.66,
+          "pickRate": 0.13
+        },
+        "6": {
+          "games": 123963,
+          "winRate": 48.71,
+          "pickRate": 0.16
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 77681,
+          "winRate": 54.19,
+          "pickRate": 0.13
+        },
+        "fighter": {
+          "games": 911002,
+          "winRate": 50.24,
+          "pickRate": 1.27
+        },
+        "mage": {
+          "games": 1114421,
+          "winRate": 49.95,
+          "pickRate": 1.14
+        },
+        "marksman": {
+          "games": 1911095,
+          "winRate": 43.18,
+          "pickRate": 3.3
+        },
+        "support": {
+          "games": 2991936,
+          "winRate": 45.77,
+          "pickRate": 6.26
+        },
+        "tank": {
+          "games": 1252352,
+          "winRate": 49.89,
+          "pickRate": 2.31
+        }
+      }
+    },
+    "infinity edge": {
+      "id": "3031",
+      "name": "Infinity Edge",
+      "all": {
+        "games": 43139066,
+        "winRate": 50.29,
+        "pickRate": 19.69
+      },
+      "slots": {
+        "1": {
+          "games": 2927041,
+          "winRate": 48.5,
+          "pickRate": 1.34
+        },
+        "2": {
+          "games": 11281315,
+          "winRate": 50.75,
+          "pickRate": 5.17
+        },
+        "3": {
+          "games": 13787360,
+          "winRate": 50.36,
+          "pickRate": 6.58
+        },
+        "4": {
+          "games": 9601066,
+          "winRate": 50.34,
+          "pickRate": 5.31
+        },
+        "5": {
+          "games": 4188941,
+          "winRate": 50.08,
+          "pickRate": 3.12
+        },
+        "6": {
+          "games": 1353343,
+          "winRate": 49.76,
+          "pickRate": 1.71
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 17619769,
+          "winRate": 51.76,
+          "pickRate": 30.46
+        },
+        "fighter": {
+          "games": 12244617,
+          "winRate": 52.62,
+          "pickRate": 17.11
+        },
+        "mage": {
+          "games": 7979861,
+          "winRate": 48.61,
+          "pickRate": 8.18
+        },
+        "marksman": {
+          "games": 29223285,
+          "winRate": 49.52,
+          "pickRate": 50.48
+        },
+        "support": {
+          "games": 1971345,
+          "winRate": 45.61,
+          "pickRate": 4.12
+        },
+        "tank": {
+          "games": 2176510,
+          "winRate": 47.71,
+          "pickRate": 4.01
+        }
+      }
+    },
+    "ionian boots of lucidity": {
+      "id": "3158",
+      "name": "Ionian Boots of Lucidity",
+      "all": {
+        "games": 12991464,
+        "winRate": 48.58,
+        "pickRate": 5.93
+      },
+      "slots": {
+        "1": {
+          "games": 649100,
+          "winRate": 47.13,
+          "pickRate": 0.3
+        },
+        "2": {
+          "games": 5106707,
+          "winRate": 48.48,
+          "pickRate": 2.34
+        },
+        "3": {
+          "games": 3821684,
+          "winRate": 48.54,
+          "pickRate": 1.82
+        },
+        "4": {
+          "games": 2170206,
+          "winRate": 48.76,
+          "pickRate": 1.2
+        },
+        "5": {
+          "games": 898260,
+          "winRate": 49.46,
+          "pickRate": 0.67
+        },
+        "6": {
+          "games": 345507,
+          "winRate": 49.92,
+          "pickRate": 0.44
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 2367181,
+          "winRate": 47.97,
+          "pickRate": 4.09
+        },
+        "fighter": {
+          "games": 2505671,
+          "winRate": 49.03,
+          "pickRate": 3.5
+        },
+        "mage": {
+          "games": 8035984,
+          "winRate": 49.26,
+          "pickRate": 8.24
+        },
+        "marksman": {
+          "games": 4303294,
+          "winRate": 47.33,
+          "pickRate": 7.43
+        },
+        "support": {
+          "games": 5032445,
+          "winRate": 48.64,
+          "pickRate": 10.52
+        },
+        "tank": {
+          "games": 1328730,
+          "winRate": 49.86,
+          "pickRate": 2.45
+        }
+      }
+    },
+    "jak'sho, the protean": {
+      "id": "6665",
+      "name": "Jak'Sho, The Protean",
+      "all": {
+        "games": 13109569,
+        "winRate": 51.01,
+        "pickRate": 5.98
+      },
+      "slots": {
+        "1": {
+          "games": 666124,
+          "winRate": 56.8,
+          "pickRate": 0.3
+        },
+        "2": {
+          "games": 1330600,
+          "winRate": 54.43,
+          "pickRate": 0.61
+        },
+        "3": {
+          "games": 2108803,
+          "winRate": 51.41,
+          "pickRate": 1.01
+        },
+        "4": {
+          "games": 2997555,
+          "winRate": 50.48,
+          "pickRate": 1.66
+        },
+        "5": {
+          "games": 3434056,
+          "winRate": 49.92,
+          "pickRate": 2.56
+        },
+        "6": {
+          "games": 2572431,
+          "winRate": 49.48,
+          "pickRate": 3.25
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 1921023,
+          "winRate": 53.76,
+          "pickRate": 3.32
+        },
+        "fighter": {
+          "games": 5760931,
+          "winRate": 52.15,
+          "pickRate": 8.05
+        },
+        "mage": {
+          "games": 2736569,
+          "winRate": 49.05,
+          "pickRate": 2.81
+        },
+        "marksman": {
+          "games": 982781,
+          "winRate": 49.22,
+          "pickRate": 1.7
+        },
+        "support": {
+          "games": 3725091,
+          "winRate": 50.18,
+          "pickRate": 7.79
+        },
+        "tank": {
+          "games": 9049309,
+          "winRate": 50.9,
+          "pickRate": 16.66
+        }
+      }
+    },
+    "kaenic rookern": {
+      "id": "2504",
+      "name": "Kaenic Rookern",
+      "all": {
+        "games": 6145411,
+        "winRate": 48.33,
+        "pickRate": 2.8
+      },
+      "slots": {
+        "1": {
+          "games": 103081,
+          "winRate": 53.92,
+          "pickRate": 0.05
+        },
+        "2": {
+          "games": 432258,
+          "winRate": 50.09,
+          "pickRate": 0.2
+        },
+        "3": {
+          "games": 1100896,
+          "winRate": 48.37,
+          "pickRate": 0.53
+        },
+        "4": {
+          "games": 1695515,
+          "winRate": 47.98,
+          "pickRate": 0.94
+        },
+        "5": {
+          "games": 1645394,
+          "winRate": 47.84,
+          "pickRate": 1.23
+        },
+        "6": {
+          "games": 1168267,
+          "winRate": 48.32,
+          "pickRate": 1.48
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 550866,
+          "winRate": 51.14,
+          "pickRate": 0.95
+        },
+        "fighter": {
+          "games": 1878646,
+          "winRate": 48.54,
+          "pickRate": 2.63
+        },
+        "mage": {
+          "games": 1424092,
+          "winRate": 47.82,
+          "pickRate": 1.46
+        },
+        "marksman": {
+          "games": 555002,
+          "winRate": 50.17,
+          "pickRate": 0.96
+        },
+        "support": {
+          "games": 2222115,
+          "winRate": 47.96,
+          "pickRate": 4.65
+        },
+        "tank": {
+          "games": 4550505,
+          "winRate": 47.85,
+          "pickRate": 8.38
+        }
+      }
+    },
+    "knight's vow": {
+      "id": "3109",
+      "name": "Knight's Vow",
+      "all": {
+        "games": 524207,
+        "winRate": 52.99,
+        "pickRate": 0.24
+      },
+      "slots": {
+        "1": {
+          "games": 36981,
+          "winRate": 57.89,
+          "pickRate": 0.02
+        },
+        "2": {
+          "games": 65179,
+          "winRate": 56.52,
+          "pickRate": 0.03
+        },
+        "3": {
+          "games": 95151,
+          "winRate": 54.58,
+          "pickRate": 0.05
+        },
+        "4": {
+          "games": 112284,
+          "winRate": 53.14,
+          "pickRate": 0.06
+        },
+        "5": {
+          "games": 116081,
+          "winRate": 50.75,
+          "pickRate": 0.09
+        },
+        "6": {
+          "games": 98531,
+          "winRate": 49.75,
+          "pickRate": 0.12
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 15393,
+          "winRate": 53.45,
+          "pickRate": 0.03
+        },
+        "fighter": {
+          "games": 94330,
+          "winRate": 52.77,
+          "pickRate": 0.13
+        },
+        "mage": {
+          "games": 201408,
+          "winRate": 53.35,
+          "pickRate": 0.21
+        },
+        "marksman": {
+          "games": 3211,
+          "winRate": 55.65,
+          "pickRate": 0.01
+        },
+        "support": {
+          "games": 363929,
+          "winRate": 53.07,
+          "pickRate": 0.76
+        },
+        "tank": {
+          "games": 311179,
+          "winRate": 52.8,
+          "pickRate": 0.57
+        }
+      }
+    },
+    "kraken slayer": {
+      "id": "6672",
+      "name": "Kraken Slayer",
+      "all": {
+        "games": 6301229,
+        "winRate": 50.39,
+        "pickRate": 2.88
+      },
+      "slots": {
+        "1": {
+          "games": 2612163,
+          "winRate": 51.3,
+          "pickRate": 1.19
+        },
+        "2": {
+          "games": 972787,
+          "winRate": 50.29,
+          "pickRate": 0.45
+        },
+        "3": {
+          "games": 765881,
+          "winRate": 49.41,
+          "pickRate": 0.37
+        },
+        "4": {
+          "games": 686268,
+          "winRate": 49.38,
+          "pickRate": 0.38
+        },
+        "5": {
+          "games": 700432,
+          "winRate": 49.71,
+          "pickRate": 0.52
+        },
+        "6": {
+          "games": 563698,
+          "winRate": 49.74,
+          "pickRate": 0.71
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 3334722,
+          "winRate": 51.66,
+          "pickRate": 5.76
+        },
+        "fighter": {
+          "games": 1396936,
+          "winRate": 54.83,
+          "pickRate": 1.95
+        },
+        "mage": {
+          "games": 2214179,
+          "winRate": 49.54,
+          "pickRate": 2.27
+        },
+        "marksman": {
+          "games": 3523522,
+          "winRate": 48.38,
+          "pickRate": 6.09
+        },
+        "support": {
+          "games": 588721,
+          "winRate": 46.17,
+          "pickRate": 1.23
+        },
+        "tank": {
+          "games": 55619,
+          "winRate": 48.47,
+          "pickRate": 0.1
+        }
+      }
+    },
+    "liandry's torment": {
+      "id": "6653",
+      "name": "Liandry's Torment",
+      "all": {
+        "games": 34314631,
+        "winRate": 50.59,
+        "pickRate": 15.66
+      },
+      "slots": {
+        "1": {
+          "games": 5178531,
+          "winRate": 51.18,
+          "pickRate": 2.36
+        },
+        "2": {
+          "games": 15237898,
+          "winRate": 51.61,
+          "pickRate": 6.98
+        },
+        "3": {
+          "games": 7768907,
+          "winRate": 50.42,
+          "pickRate": 3.71
+        },
+        "4": {
+          "games": 3476158,
+          "winRate": 48.7,
+          "pickRate": 1.92
+        },
+        "5": {
+          "games": 1709589,
+          "winRate": 46.85,
+          "pickRate": 1.27
+        },
+        "6": {
+          "games": 943548,
+          "winRate": 46.17,
+          "pickRate": 1.19
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 1694057,
+          "winRate": 50.83,
+          "pickRate": 2.93
+        },
+        "fighter": {
+          "games": 6155654,
+          "winRate": 51.28,
+          "pickRate": 8.6
+        },
+        "mage": {
+          "games": 30066145,
+          "winRate": 50.61,
+          "pickRate": 30.83
+        },
+        "marksman": {
+          "games": 5855876,
+          "winRate": 52.45,
+          "pickRate": 10.12
+        },
+        "support": {
+          "games": 12541072,
+          "winRate": 49.61,
+          "pickRate": 26.23
+        },
+        "tank": {
+          "games": 4213841,
+          "winRate": 50.44,
+          "pickRate": 7.76
+        }
+      }
+    },
+    "lich bane": {
+      "id": "3100",
+      "name": "Lich Bane",
+      "all": {
+        "games": 8064473,
+        "winRate": 50.67,
+        "pickRate": 3.68
+      },
+      "slots": {
+        "1": {
+          "games": 1913622,
+          "winRate": 50.93,
+          "pickRate": 0.87
+        },
+        "2": {
+          "games": 2284936,
+          "winRate": 51.38,
+          "pickRate": 1.05
+        },
+        "3": {
+          "games": 1592812,
+          "winRate": 50.42,
+          "pickRate": 0.76
+        },
+        "4": {
+          "games": 1131560,
+          "winRate": 49.94,
+          "pickRate": 0.63
+        },
+        "5": {
+          "games": 729346,
+          "winRate": 49.9,
+          "pickRate": 0.54
+        },
+        "6": {
+          "games": 412197,
+          "winRate": 49.94,
+          "pickRate": 0.52
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 4166960,
+          "winRate": 50.41,
+          "pickRate": 7.2
+        },
+        "fighter": {
+          "games": 2172536,
+          "winRate": 51.37,
+          "pickRate": 3.04
+        },
+        "mage": {
+          "games": 5808288,
+          "winRate": 50.64,
+          "pickRate": 5.96
+        },
+        "marksman": {
+          "games": 1747378,
+          "winRate": 53.0,
+          "pickRate": 3.02
+        },
+        "support": {
+          "games": 830976,
+          "winRate": 49.14,
+          "pickRate": 1.74
+        },
+        "tank": {
+          "games": 400014,
+          "winRate": 48.47,
+          "pickRate": 0.74
+        }
+      }
+    },
+    "locket of the iron solari": {
+      "id": "3190",
+      "name": "Locket of the Iron Solari",
+      "all": {
+        "games": 357063,
+        "winRate": 49.76,
+        "pickRate": 0.16
+      },
+      "slots": {
+        "1": {
+          "games": 26498,
+          "winRate": 52.48,
+          "pickRate": 0.01
+        },
+        "2": {
+          "games": 34532,
+          "winRate": 51.57,
+          "pickRate": 0.02
+        },
+        "3": {
+          "games": 57412,
+          "winRate": 50.47,
+          "pickRate": 0.03
+        },
+        "4": {
+          "games": 77380,
+          "winRate": 49.61,
+          "pickRate": 0.04
+        },
+        "5": {
+          "games": 87054,
+          "winRate": 49.17,
+          "pickRate": 0.06
+        },
+        "6": {
+          "games": 74187,
+          "winRate": 48.25,
+          "pickRate": 0.09
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 2997,
+          "winRate": 45.15,
+          "pickRate": 0.01
+        },
+        "fighter": {
+          "games": 11026,
+          "winRate": 47.4,
+          "pickRate": 0.02
+        },
+        "mage": {
+          "games": 254294,
+          "winRate": 49.76,
+          "pickRate": 0.26
+        },
+        "marksman": {
+          "games": 2596,
+          "winRate": 50.69,
+          "pickRate": 0.0
+        },
+        "support": {
+          "games": 338588,
+          "winRate": 49.9,
+          "pickRate": 0.71
+        },
+        "tank": {
+          "games": 75960,
+          "winRate": 50.55,
+          "pickRate": 0.14
+        }
+      }
+    },
+    "lord dominik's regards": {
+      "id": "3036",
+      "name": "Lord Dominik's Regards",
+      "all": {
+        "games": 27927367,
+        "winRate": 50.51,
+        "pickRate": 12.75
+      },
+      "slots": {
+        "1": {
+          "games": 596485,
+          "winRate": 54.22,
+          "pickRate": 0.27
+        },
+        "2": {
+          "games": 2242243,
+          "winRate": 49.99,
+          "pickRate": 1.03
+        },
+        "3": {
+          "games": 7767981,
+          "winRate": 50.11,
+          "pickRate": 3.71
+        },
+        "4": {
+          "games": 9547782,
+          "winRate": 50.41,
+          "pickRate": 5.29
+        },
+        "5": {
+          "games": 5858551,
+          "winRate": 50.8,
+          "pickRate": 4.37
+        },
+        "6": {
+          "games": 1914325,
+          "winRate": 51.23,
+          "pickRate": 2.42
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 11183745,
+          "winRate": 51.77,
+          "pickRate": 19.33
+        },
+        "fighter": {
+          "games": 7720674,
+          "winRate": 52.29,
+          "pickRate": 10.79
+        },
+        "mage": {
+          "games": 5039257,
+          "winRate": 48.78,
+          "pickRate": 5.17
+        },
+        "marksman": {
+          "games": 18686659,
+          "winRate": 49.9,
+          "pickRate": 32.28
+        },
+        "support": {
+          "games": 998906,
+          "winRate": 46.13,
+          "pickRate": 2.09
+        },
+        "tank": {
+          "games": 1598381,
+          "winRate": 49.11,
+          "pickRate": 2.94
+        }
+      }
+    },
+    "luden's echo": {
+      "id": "6655",
+      "name": "Luden's Echo",
+      "all": {
+        "games": 21361890,
+        "winRate": 49.73,
+        "pickRate": 9.75
+      },
+      "slots": {
+        "1": {
+          "games": 17251271,
+          "winRate": 50.0,
+          "pickRate": 7.87
+        },
+        "2": {
+          "games": 1932589,
+          "winRate": 49.34,
+          "pickRate": 0.89
+        },
+        "3": {
+          "games": 906483,
+          "winRate": 47.9,
+          "pickRate": 0.43
+        },
+        "4": {
+          "games": 536399,
+          "winRate": 47.55,
+          "pickRate": 0.3
+        },
+        "5": {
+          "games": 417577,
+          "winRate": 47.96,
+          "pickRate": 0.31
+        },
+        "6": {
+          "games": 317571,
+          "winRate": 48.43,
+          "pickRate": 0.4
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 5114212,
+          "winRate": 49.48,
+          "pickRate": 8.84
+        },
+        "fighter": {
+          "games": 1397980,
+          "winRate": 50.02,
+          "pickRate": 1.95
+        },
+        "mage": {
+          "games": 19795640,
+          "winRate": 49.8,
+          "pickRate": 20.3
+        },
+        "marksman": {
+          "games": 4017140,
+          "winRate": 53.21,
+          "pickRate": 6.94
+        },
+        "support": {
+          "games": 7387637,
+          "winRate": 48.46,
+          "pickRate": 15.45
+        },
+        "tank": {
+          "games": 1313990,
+          "winRate": 46.18,
+          "pickRate": 2.42
+        }
+      }
+    },
+    "malignance": {
+      "id": "3118",
+      "name": "Malignance",
+      "all": {
+        "games": 19991462,
+        "winRate": 48.23,
+        "pickRate": 9.12
+      },
+      "slots": {
+        "1": {
+          "games": 11771558,
+          "winRate": 48.81,
+          "pickRate": 5.37
+        },
+        "2": {
+          "games": 3637567,
+          "winRate": 47.49,
+          "pickRate": 1.67
+        },
+        "3": {
+          "games": 1989697,
+          "winRate": 47.37,
+          "pickRate": 0.95
+        },
+        "4": {
+          "games": 1153529,
+          "winRate": 47.34,
+          "pickRate": 0.64
+        },
+        "5": {
+          "games": 837951,
+          "winRate": 47.26,
+          "pickRate": 0.62
+        },
+        "6": {
+          "games": 601160,
+          "winRate": 47.14,
+          "pickRate": 0.76
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 1478046,
+          "winRate": 50.41,
+          "pickRate": 2.55
+        },
+        "fighter": {
+          "games": 2069868,
+          "winRate": 47.43,
+          "pickRate": 2.89
+        },
+        "mage": {
+          "games": 15042781,
+          "winRate": 49.07,
+          "pickRate": 15.42
+        },
+        "marksman": {
+          "games": 5342301,
+          "winRate": 49.22,
+          "pickRate": 9.23
+        },
+        "support": {
+          "games": 8348528,
+          "winRate": 46.99,
+          "pickRate": 17.46
+        },
+        "tank": {
+          "games": 3775957,
+          "winRate": 47.1,
+          "pickRate": 6.95
+        }
+      }
+    },
+    "manamune": {
+      "id": "3004",
+      "name": "Manamune",
+      "all": {
+        "games": 10369722,
+        "winRate": 49.18,
+        "pickRate": 4.73
+      },
+      "slots": {
+        "1": {
+          "games": 1031053,
+          "winRate": 48.27,
+          "pickRate": 0.47
+        },
+        "2": {
+          "games": 3009735,
+          "winRate": 49.57,
+          "pickRate": 1.38
+        },
+        "3": {
+          "games": 2819769,
+          "winRate": 48.84,
+          "pickRate": 1.35
+        },
+        "4": {
+          "games": 1867662,
+          "winRate": 49.14,
+          "pickRate": 1.03
+        },
+        "5": {
+          "games": 1155044,
+          "winRate": 49.59,
+          "pickRate": 0.86
+        },
+        "6": {
+          "games": 486459,
+          "winRate": 49.93,
+          "pickRate": 0.61
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 1530952,
+          "winRate": 50.22,
+          "pickRate": 2.65
+        },
+        "fighter": {
+          "games": 3458206,
+          "winRate": 51.0,
+          "pickRate": 4.83
+        },
+        "mage": {
+          "games": 5657857,
+          "winRate": 48.47,
+          "pickRate": 5.8
+        },
+        "marksman": {
+          "games": 6325317,
+          "winRate": 47.79,
+          "pickRate": 10.93
+        },
+        "support": {
+          "games": 794504,
+          "winRate": 47.46,
+          "pickRate": 1.66
+        },
+        "tank": {
+          "games": 1709714,
+          "winRate": 53.37,
+          "pickRate": 3.15
+        }
+      }
+    },
+    "maw of malmortius": {
+      "id": "3156",
+      "name": "Maw of Malmortius",
+      "all": {
+        "games": 1576183,
+        "winRate": 50.9,
+        "pickRate": 0.72
+      },
+      "slots": {
+        "1": {
+          "games": 7991,
+          "winRate": 53.01,
+          "pickRate": 0.0
+        },
+        "2": {
+          "games": 43722,
+          "winRate": 53.38,
+          "pickRate": 0.02
+        },
+        "3": {
+          "games": 150339,
+          "winRate": 51.55,
+          "pickRate": 0.07
+        },
+        "4": {
+          "games": 339586,
+          "winRate": 50.82,
+          "pickRate": 0.19
+        },
+        "5": {
+          "games": 517460,
+          "winRate": 50.39,
+          "pickRate": 0.39
+        },
+        "6": {
+          "games": 517085,
+          "winRate": 51.03,
+          "pickRate": 0.65
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 877997,
+          "winRate": 51.54,
+          "pickRate": 1.52
+        },
+        "fighter": {
+          "games": 967557,
+          "winRate": 51.2,
+          "pickRate": 1.35
+        },
+        "mage": {
+          "games": 135570,
+          "winRate": 49.27,
+          "pickRate": 0.14
+        },
+        "marksman": {
+          "games": 449300,
+          "winRate": 50.19,
+          "pickRate": 0.78
+        },
+        "support": {
+          "games": 58791,
+          "winRate": 47.68,
+          "pickRate": 0.12
+        },
+        "tank": {
+          "games": 246250,
+          "winRate": 50.6,
+          "pickRate": 0.45
+        }
+      }
+    },
+    "mercurial scimitar": {
+      "id": "3139",
+      "name": "Mercurial Scimitar",
+      "all": {
+        "games": 747484,
+        "winRate": 50.79,
+        "pickRate": 0.34
+      },
+      "slots": {
+        "1": {
+          "games": 682,
+          "winRate": 49.27,
+          "pickRate": 0.0
+        },
+        "2": {
+          "games": 3957,
+          "winRate": 46.55,
+          "pickRate": 0.0
+        },
+        "3": {
+          "games": 18957,
+          "winRate": 48.74,
+          "pickRate": 0.01
+        },
+        "4": {
+          "games": 80177,
+          "winRate": 49.84,
+          "pickRate": 0.04
+        },
+        "5": {
+          "games": 239382,
+          "winRate": 50.73,
+          "pickRate": 0.18
+        },
+        "6": {
+          "games": 404329,
+          "winRate": 51.16,
+          "pickRate": 0.51
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 357867,
+          "winRate": 51.91,
+          "pickRate": 0.62
+        },
+        "fighter": {
+          "games": 255304,
+          "winRate": 51.87,
+          "pickRate": 0.36
+        },
+        "mage": {
+          "games": 98759,
+          "winRate": 48.41,
+          "pickRate": 0.1
+        },
+        "marksman": {
+          "games": 468417,
+          "winRate": 50.3,
+          "pickRate": 0.81
+        },
+        "support": {
+          "games": 21145,
+          "winRate": 48.94,
+          "pickRate": 0.04
+        },
+        "tank": {
+          "games": 49773,
+          "winRate": 49.23,
+          "pickRate": 0.09
+        }
+      }
+    },
+    "mercury's treads": {
+      "id": "3111",
+      "name": "Mercury's Treads",
+      "all": {
+        "games": 26843804,
+        "winRate": 50.02,
+        "pickRate": 12.25
+      },
+      "slots": {
+        "1": {
+          "games": 568776,
+          "winRate": 50.98,
+          "pickRate": 0.26
+        },
+        "2": {
+          "games": 10430007,
+          "winRate": 49.9,
+          "pickRate": 4.78
+        },
+        "3": {
+          "games": 7895456,
+          "winRate": 50.02,
+          "pickRate": 3.77
+        },
+        "4": {
+          "games": 4654971,
+          "winRate": 50.34,
+          "pickRate": 2.58
+        },
+        "5": {
+          "games": 2263268,
+          "winRate": 49.85,
+          "pickRate": 1.69
+        },
+        "6": {
+          "games": 1031326,
+          "winRate": 49.61,
+          "pickRate": 1.3
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 6616883,
+          "winRate": 50.36,
+          "pickRate": 11.44
+        },
+        "fighter": {
+          "games": 15740947,
+          "winRate": 50.61,
+          "pickRate": 22.0
+        },
+        "mage": {
+          "games": 4749537,
+          "winRate": 48.51,
+          "pickRate": 4.87
+        },
+        "marksman": {
+          "games": 1786055,
+          "winRate": 48.45,
+          "pickRate": 3.09
+        },
+        "support": {
+          "games": 5157733,
+          "winRate": 49.8,
+          "pickRate": 10.79
+        },
+        "tank": {
+          "games": 14974077,
+          "winRate": 49.98,
+          "pickRate": 27.57
+        }
+      }
+    },
+    "mikael's blessing": {
+      "id": "3222",
+      "name": "Mikael's Blessing",
+      "all": {
+        "games": 434018,
+        "winRate": 50.69,
+        "pickRate": 0.2
+      },
+      "slots": {
+        "1": {
+          "games": 11985,
+          "winRate": 50.25,
+          "pickRate": 0.01
+        },
+        "2": {
+          "games": 45965,
+          "winRate": 50.76,
+          "pickRate": 0.02
+        },
+        "3": {
+          "games": 83673,
+          "winRate": 50.6,
+          "pickRate": 0.04
+        },
+        "4": {
+          "games": 109419,
+          "winRate": 50.53,
+          "pickRate": 0.06
+        },
+        "5": {
+          "games": 105612,
+          "winRate": 50.75,
+          "pickRate": 0.08
+        },
+        "6": {
+          "games": 77364,
+          "winRate": 50.98,
+          "pickRate": 0.1
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 3284,
+          "winRate": 43.76,
+          "pickRate": 0.01
+        },
+        "fighter": {
+          "games": 4236,
+          "winRate": 46.74,
+          "pickRate": 0.01
+        },
+        "mage": {
+          "games": 418389,
+          "winRate": 50.69,
+          "pickRate": 0.43
+        },
+        "marksman": {
+          "games": 4432,
+          "winRate": 52.64,
+          "pickRate": 0.01
+        },
+        "support": {
+          "games": 427736,
+          "winRate": 50.75,
+          "pickRate": 0.89
+        },
+        "tank": {
+          "games": 7709,
+          "winRate": 51.69,
+          "pickRate": 0.01
+        }
+      }
+    },
+    "moonstone renewer": {
+      "id": "6617",
+      "name": "Moonstone Renewer",
+      "all": {
+        "games": 3436464,
+        "winRate": 52.35,
+        "pickRate": 1.57
+      },
+      "slots": {
+        "1": {
+          "games": 2075264,
+          "winRate": 53.15,
+          "pickRate": 0.95
+        },
+        "2": {
+          "games": 631192,
+          "winRate": 52.45,
+          "pickRate": 0.29
+        },
+        "3": {
+          "games": 346656,
+          "winRate": 50.62,
+          "pickRate": 0.17
+        },
+        "4": {
+          "games": 211679,
+          "winRate": 49.68,
+          "pickRate": 0.12
+        },
+        "5": {
+          "games": 115877,
+          "winRate": 49.12,
+          "pickRate": 0.09
+        },
+        "6": {
+          "games": 55796,
+          "winRate": 48.69,
+          "pickRate": 0.07
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 15433,
+          "winRate": 44.02,
+          "pickRate": 0.03
+        },
+        "fighter": {
+          "games": 11469,
+          "winRate": 43.48,
+          "pickRate": 0.02
+        },
+        "mage": {
+          "games": 3336900,
+          "winRate": 52.32,
+          "pickRate": 3.42
+        },
+        "marksman": {
+          "games": 72026,
+          "winRate": 54.79,
+          "pickRate": 0.12
+        },
+        "support": {
+          "games": 3415146,
+          "winRate": 52.39,
+          "pickRate": 7.14
+        },
+        "tank": {
+          "games": 16955,
+          "winRate": 51.95,
+          "pickRate": 0.03
+        }
+      }
+    },
+    "morellonomicon": {
+      "id": "3165",
+      "name": "Morellonomicon",
+      "all": {
+        "games": 6445483,
+        "winRate": 44.27,
+        "pickRate": 2.94
+      },
+      "slots": {
+        "1": {
+          "games": 11318,
+          "winRate": 46.15,
+          "pickRate": 0.01
+        },
+        "2": {
+          "games": 98596,
+          "winRate": 47.43,
+          "pickRate": 0.05
+        },
+        "3": {
+          "games": 425260,
+          "winRate": 46.35,
+          "pickRate": 0.2
+        },
+        "4": {
+          "games": 1184381,
+          "winRate": 44.93,
+          "pickRate": 0.66
+        },
+        "5": {
+          "games": 2153744,
+          "winRate": 43.88,
+          "pickRate": 1.6
+        },
+        "6": {
+          "games": 2572184,
+          "winRate": 43.83,
+          "pickRate": 3.25
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 514841,
+          "winRate": 42.76,
+          "pickRate": 0.89
+        },
+        "fighter": {
+          "games": 657453,
+          "winRate": 44.4,
+          "pickRate": 0.92
+        },
+        "mage": {
+          "games": 5898434,
+          "winRate": 44.33,
+          "pickRate": 6.05
+        },
+        "marksman": {
+          "games": 997788,
+          "winRate": 46.32,
+          "pickRate": 1.72
+        },
+        "support": {
+          "games": 2946134,
+          "winRate": 43.97,
+          "pickRate": 6.16
+        },
+        "tank": {
+          "games": 413553,
+          "winRate": 43.43,
+          "pickRate": 0.76
+        }
+      }
+    },
+    "mortal reminder": {
+      "id": "3033",
+      "name": "Mortal Reminder",
+      "all": {
+        "games": 7613726,
+        "winRate": 47.26,
+        "pickRate": 3.48
+      },
+      "slots": {
+        "1": {
+          "games": 94850,
+          "winRate": 53.51,
+          "pickRate": 0.04
+        },
+        "2": {
+          "games": 554263,
+          "winRate": 49.76,
+          "pickRate": 0.25
+        },
+        "3": {
+          "games": 1617236,
+          "winRate": 48.31,
+          "pickRate": 0.77
+        },
+        "4": {
+          "games": 2420498,
+          "winRate": 47.16,
+          "pickRate": 1.34
+        },
+        "5": {
+          "games": 1990838,
+          "winRate": 46.3,
+          "pickRate": 1.48
+        },
+        "6": {
+          "games": 936041,
+          "winRate": 45.63,
+          "pickRate": 1.18
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 2973379,
+          "winRate": 48.68,
+          "pickRate": 5.14
+        },
+        "fighter": {
+          "games": 2514253,
+          "winRate": 49.09,
+          "pickRate": 3.51
+        },
+        "mage": {
+          "games": 1445734,
+          "winRate": 45.28,
+          "pickRate": 1.48
+        },
+        "marksman": {
+          "games": 4682117,
+          "winRate": 46.3,
+          "pickRate": 8.09
+        },
+        "support": {
+          "games": 409287,
+          "winRate": 43.96,
+          "pickRate": 0.86
+        },
+        "tank": {
+          "games": 642219,
+          "winRate": 46.89,
+          "pickRate": 1.18
+        }
+      }
+    },
+    "nashor's tooth": {
+      "id": "3115",
+      "name": "Nashor's Tooth",
+      "all": {
+        "games": 7740506,
+        "winRate": 51.14,
+        "pickRate": 3.53
+      },
+      "slots": {
+        "1": {
+          "games": 1817128,
+          "winRate": 52.25,
+          "pickRate": 0.83
+        },
+        "2": {
+          "games": 1760322,
+          "winRate": 52.09,
+          "pickRate": 0.81
+        },
+        "3": {
+          "games": 1622969,
+          "winRate": 50.83,
+          "pickRate": 0.77
+        },
+        "4": {
+          "games": 1286448,
+          "winRate": 50.02,
+          "pickRate": 0.71
+        },
+        "5": {
+          "games": 842070,
+          "winRate": 49.6,
+          "pickRate": 0.63
+        },
+        "6": {
+          "games": 411569,
+          "winRate": 50.06,
+          "pickRate": 0.52
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 801552,
+          "winRate": 48.39,
+          "pickRate": 1.39
+        },
+        "fighter": {
+          "games": 2006087,
+          "winRate": 53.46,
+          "pickRate": 2.8
+        },
+        "mage": {
+          "games": 5490349,
+          "winRate": 50.55,
+          "pickRate": 5.63
+        },
+        "marksman": {
+          "games": 4258571,
+          "winRate": 51.13,
+          "pickRate": 7.36
+        },
+        "support": {
+          "games": 871932,
+          "winRate": 47.93,
+          "pickRate": 1.82
+        },
+        "tank": {
+          "games": 711575,
+          "winRate": 51.33,
+          "pickRate": 1.31
+        }
+      }
+    },
+    "navori flickerblade": {
+      "id": "6675",
+      "name": "Navori Flickerblade",
+      "all": {
+        "games": 4292937,
+        "winRate": 49.46,
+        "pickRate": 1.96
+      },
+      "slots": {
+        "1": {
+          "games": 270058,
+          "winRate": 48.41,
+          "pickRate": 0.12
+        },
+        "2": {
+          "games": 1225996,
+          "winRate": 48.82,
+          "pickRate": 0.56
+        },
+        "3": {
+          "games": 1193665,
+          "winRate": 48.88,
+          "pickRate": 0.57
+        },
+        "4": {
+          "games": 815108,
+          "winRate": 50.27,
+          "pickRate": 0.45
+        },
+        "5": {
+          "games": 511769,
+          "winRate": 50.95,
+          "pickRate": 0.38
+        },
+        "6": {
+          "games": 276341,
+          "winRate": 50.77,
+          "pickRate": 0.35
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 2679485,
+          "winRate": 50.02,
+          "pickRate": 4.63
+        },
+        "fighter": {
+          "games": 1472649,
+          "winRate": 52.99,
+          "pickRate": 2.06
+        },
+        "mage": {
+          "games": 146262,
+          "winRate": 47.03,
+          "pickRate": 0.15
+        },
+        "marksman": {
+          "games": 2781108,
+          "winRate": 47.66,
+          "pickRate": 4.8
+        },
+        "support": {
+          "games": 39011,
+          "winRate": 44.15,
+          "pickRate": 0.08
+        },
+        "tank": {
+          "games": 239987,
+          "winRate": 51.43,
+          "pickRate": 0.44
+        }
+      }
+    },
+    "overlord's bloodmail": {
+      "id": "2501",
+      "name": "Overlord's Bloodmail",
+      "all": {
+        "games": 6711830,
+        "winRate": 51.36,
+        "pickRate": 3.06
+      },
+      "slots": {
+        "1": {
+          "games": 31824,
+          "winRate": 50.96,
+          "pickRate": 0.01
+        },
+        "2": {
+          "games": 1309257,
+          "winRate": 52.26,
+          "pickRate": 0.6
+        },
+        "3": {
+          "games": 1757418,
+          "winRate": 51.63,
+          "pickRate": 0.84
+        },
+        "4": {
+          "games": 1541179,
+          "winRate": 51.53,
+          "pickRate": 0.85
+        },
+        "5": {
+          "games": 1232212,
+          "winRate": 50.79,
+          "pickRate": 0.92
+        },
+        "6": {
+          "games": 839940,
+          "winRate": 49.95,
+          "pickRate": 1.06
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 718783,
+          "winRate": 51.13,
+          "pickRate": 1.24
+        },
+        "fighter": {
+          "games": 5651620,
+          "winRate": 51.68,
+          "pickRate": 7.9
+        },
+        "mage": {
+          "games": 513083,
+          "winRate": 48.56,
+          "pickRate": 0.53
+        },
+        "marksman": {
+          "games": 40321,
+          "winRate": 47.87,
+          "pickRate": 0.07
+        },
+        "support": {
+          "games": 533879,
+          "winRate": 49.79,
+          "pickRate": 1.12
+        },
+        "tank": {
+          "games": 5381730,
+          "winRate": 51.45,
+          "pickRate": 9.91
+        }
+      }
+    },
+    "phantom dancer": {
+      "id": "3046",
+      "name": "Phantom Dancer",
+      "all": {
+        "games": 4285288,
+        "winRate": 50.33,
+        "pickRate": 1.96
+      },
+      "slots": {
+        "1": {
+          "games": 362900,
+          "winRate": 52.85,
+          "pickRate": 0.17
+        },
+        "2": {
+          "games": 816301,
+          "winRate": 50.99,
+          "pickRate": 0.37
+        },
+        "3": {
+          "games": 959455,
+          "winRate": 49.37,
+          "pickRate": 0.46
+        },
+        "4": {
+          "games": 847608,
+          "winRate": 49.46,
+          "pickRate": 0.47
+        },
+        "5": {
+          "games": 751190,
+          "winRate": 50.2,
+          "pickRate": 0.56
+        },
+        "6": {
+          "games": 547834,
+          "winRate": 50.88,
+          "pickRate": 0.69
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 1814743,
+          "winRate": 53.77,
+          "pickRate": 3.14
+        },
+        "fighter": {
+          "games": 2263641,
+          "winRate": 51.83,
+          "pickRate": 3.16
+        },
+        "mage": {
+          "games": 547629,
+          "winRate": 47.49,
+          "pickRate": 0.56
+        },
+        "marksman": {
+          "games": 1953933,
+          "winRate": 48.73,
+          "pickRate": 3.38
+        },
+        "support": {
+          "games": 199833,
+          "winRate": 46.82,
+          "pickRate": 0.42
+        },
+        "tank": {
+          "games": 953355,
+          "winRate": 47.27,
+          "pickRate": 1.76
+        }
+      }
+    },
+    "plated steelcaps": {
+      "id": "3047",
+      "name": "Plated Steelcaps",
+      "all": {
+        "games": 8096285,
+        "winRate": 50.03,
+        "pickRate": 3.7
+      },
+      "slots": {
+        "1": {
+          "games": 275229,
+          "winRate": 55.85,
+          "pickRate": 0.13
+        },
+        "2": {
+          "games": 3222198,
+          "winRate": 50.55,
+          "pickRate": 1.48
+        },
+        "3": {
+          "games": 2189843,
+          "winRate": 49.92,
+          "pickRate": 1.04
+        },
+        "4": {
+          "games": 1325779,
+          "winRate": 49.14,
+          "pickRate": 0.73
+        },
+        "5": {
+          "games": 742672,
+          "winRate": 48.34,
+          "pickRate": 0.55
+        },
+        "6": {
+          "games": 340564,
+          "winRate": 48.15,
+          "pickRate": 0.43
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 1244011,
+          "winRate": 49.85,
+          "pickRate": 2.15
+        },
+        "fighter": {
+          "games": 4471797,
+          "winRate": 50.44,
+          "pickRate": 6.25
+        },
+        "mage": {
+          "games": 1427910,
+          "winRate": 48.24,
+          "pickRate": 1.46
+        },
+        "marksman": {
+          "games": 479670,
+          "winRate": 46.49,
+          "pickRate": 0.83
+        },
+        "support": {
+          "games": 1880350,
+          "winRate": 50.16,
+          "pickRate": 3.93
+        },
+        "tank": {
+          "games": 5420144,
+          "winRate": 50.54,
+          "pickRate": 9.98
+        }
+      }
+    },
+    "profane hydra": {
+      "id": "6698",
+      "name": "Profane Hydra",
+      "all": {
+        "games": 1611461,
+        "winRate": 49.43,
+        "pickRate": 0.74
+      },
+      "slots": {
+        "1": {
+          "games": 115996,
+          "winRate": 53.14,
+          "pickRate": 0.05
+        },
+        "2": {
+          "games": 266706,
+          "winRate": 49.4,
+          "pickRate": 0.12
+        },
+        "3": {
+          "games": 350227,
+          "winRate": 47.56,
+          "pickRate": 0.17
+        },
+        "4": {
+          "games": 334729,
+          "winRate": 48.99,
+          "pickRate": 0.19
+        },
+        "5": {
+          "games": 304378,
+          "winRate": 49.99,
+          "pickRate": 0.23
+        },
+        "6": {
+          "games": 239425,
+          "winRate": 50.28,
+          "pickRate": 0.3
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 1230030,
+          "winRate": 50.06,
+          "pickRate": 2.13
+        },
+        "fighter": {
+          "games": 996929,
+          "winRate": 50.32,
+          "pickRate": 1.39
+        },
+        "mage": {
+          "games": 36887,
+          "winRate": 47.44,
+          "pickRate": 0.04
+        },
+        "marksman": {
+          "games": 93899,
+          "winRate": 45.28,
+          "pickRate": 0.16
+        },
+        "support": {
+          "games": 124613,
+          "winRate": 47.84,
+          "pickRate": 0.26
+        },
+        "tank": {
+          "games": 266677,
+          "winRate": 47.59,
+          "pickRate": 0.49
+        }
+      }
+    },
+    "protoplasm harness": {
+      "id": "2525",
+      "name": "Protoplasm Harness",
+      "all": {
+        "games": 197756,
+        "winRate": 50.34,
+        "pickRate": 0.09
+      },
+      "slots": {
+        "1": {
+          "games": 7665,
+          "winRate": 51.68,
+          "pickRate": 0.0
+        },
+        "2": {
+          "games": 9379,
+          "winRate": 48.27,
+          "pickRate": 0.0
+        },
+        "3": {
+          "games": 21460,
+          "winRate": 47.8,
+          "pickRate": 0.01
+        },
+        "4": {
+          "games": 36826,
+          "winRate": 49.81,
+          "pickRate": 0.02
+        },
+        "5": {
+          "games": 54428,
+          "winRate": 50.95,
+          "pickRate": 0.04
+        },
+        "6": {
+          "games": 67998,
+          "winRate": 51.08,
+          "pickRate": 0.09
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 16835,
+          "winRate": 49.37,
+          "pickRate": 0.03
+        },
+        "fighter": {
+          "games": 79352,
+          "winRate": 51.5,
+          "pickRate": 0.11
+        },
+        "mage": {
+          "games": 46391,
+          "winRate": 47.16,
+          "pickRate": 0.05
+        },
+        "marksman": {
+          "games": 6374,
+          "winRate": 47.08,
+          "pickRate": 0.01
+        },
+        "support": {
+          "games": 69787,
+          "winRate": 49.55,
+          "pickRate": 0.15
+        },
+        "tank": {
+          "games": 147264,
+          "winRate": 51.5,
+          "pickRate": 0.27
+        }
+      }
+    },
+    "rabadon's deathcap": {
+      "id": "3089",
+      "name": "Rabadon's Deathcap",
+      "all": {
+        "games": 43307166,
+        "winRate": 50.13,
+        "pickRate": 19.77
+      },
+      "slots": {
+        "1": {
+          "games": 441600,
+          "winRate": 50.66,
+          "pickRate": 0.2
+        },
+        "2": {
+          "games": 2642587,
+          "winRate": 52.17,
+          "pickRate": 1.21
+        },
+        "3": {
+          "games": 10016868,
+          "winRate": 51.16,
+          "pickRate": 4.78
+        },
+        "4": {
+          "games": 14666646,
+          "winRate": 50.24,
+          "pickRate": 8.12
+        },
+        "5": {
+          "games": 11058836,
+          "winRate": 49.27,
+          "pickRate": 8.24
+        },
+        "6": {
+          "games": 4480629,
+          "winRate": 48.38,
+          "pickRate": 5.66
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 9215596,
+          "winRate": 50.64,
+          "pickRate": 15.93
+        },
+        "fighter": {
+          "games": 6509037,
+          "winRate": 51.4,
+          "pickRate": 9.1
+        },
+        "mage": {
+          "games": 36948174,
+          "winRate": 50.12,
+          "pickRate": 37.88
+        },
+        "marksman": {
+          "games": 7017554,
+          "winRate": 51.76,
+          "pickRate": 12.12
+        },
+        "support": {
+          "games": 11624285,
+          "winRate": 48.61,
+          "pickRate": 24.31
+        },
+        "tank": {
+          "games": 4478606,
+          "winRate": 48.73,
+          "pickRate": 8.25
+        }
+      }
+    },
+    "randuin's omen": {
+      "id": "3143",
+      "name": "Randuin's Omen",
+      "all": {
+        "games": 9856580,
+        "winRate": 48.6,
+        "pickRate": 4.5
+      },
+      "slots": {
+        "1": {
+          "games": 244455,
+          "winRate": 57.47,
+          "pickRate": 0.11
+        },
+        "2": {
+          "games": 717886,
+          "winRate": 53.96,
+          "pickRate": 0.33
+        },
+        "3": {
+          "games": 1526850,
+          "winRate": 50.46,
+          "pickRate": 0.73
+        },
+        "4": {
+          "games": 2428209,
+          "winRate": 48.45,
+          "pickRate": 1.34
+        },
+        "5": {
+          "games": 2798131,
+          "winRate": 47.13,
+          "pickRate": 2.08
+        },
+        "6": {
+          "games": 2141049,
+          "winRate": 46.57,
+          "pickRate": 2.7
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 1395011,
+          "winRate": 50.31,
+          "pickRate": 2.41
+        },
+        "fighter": {
+          "games": 4418218,
+          "winRate": 49.36,
+          "pickRate": 6.18
+        },
+        "mage": {
+          "games": 2186921,
+          "winRate": 46.38,
+          "pickRate": 2.24
+        },
+        "marksman": {
+          "games": 938799,
+          "winRate": 46.14,
+          "pickRate": 1.62
+        },
+        "support": {
+          "games": 2571703,
+          "winRate": 48.25,
+          "pickRate": 5.38
+        },
+        "tank": {
+          "games": 6577425,
+          "winRate": 49.05,
+          "pickRate": 12.11
+        }
+      }
+    },
+    "rapid firecannon": {
+      "id": "3094",
+      "name": "Rapid Firecannon",
+      "all": {
+        "games": 5000624,
+        "winRate": 46.46,
+        "pickRate": 2.28
+      },
+      "slots": {
+        "1": {
+          "games": 119790,
+          "winRate": 43.56,
+          "pickRate": 0.05
+        },
+        "2": {
+          "games": 708967,
+          "winRate": 45.42,
+          "pickRate": 0.32
+        },
+        "3": {
+          "games": 1164838,
+          "winRate": 45.66,
+          "pickRate": 0.56
+        },
+        "4": {
+          "games": 1356024,
+          "winRate": 46.53,
+          "pickRate": 0.75
+        },
+        "5": {
+          "games": 1087832,
+          "winRate": 47.42,
+          "pickRate": 0.81
+        },
+        "6": {
+          "games": 563173,
+          "winRate": 48.06,
+          "pickRate": 0.71
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 421061,
+          "winRate": 47.05,
+          "pickRate": 0.73
+        },
+        "fighter": {
+          "games": 28646,
+          "winRate": 47.21,
+          "pickRate": 0.04
+        },
+        "mage": {
+          "games": 2655719,
+          "winRate": 47.03,
+          "pickRate": 2.72
+        },
+        "marksman": {
+          "games": 4886227,
+          "winRate": 46.52,
+          "pickRate": 8.44
+        },
+        "support": {
+          "games": 827247,
+          "winRate": 43.23,
+          "pickRate": 1.73
+        },
+        "tank": {
+          "games": 26354,
+          "winRate": 45.31,
+          "pickRate": 0.05
+        }
+      }
+    },
+    "ravenous hydra": {
+      "id": "3074",
+      "name": "Ravenous Hydra",
+      "all": {
+        "games": 4057867,
+        "winRate": 51.41,
+        "pickRate": 1.85
+      },
+      "slots": {
+        "1": {
+          "games": 1215075,
+          "winRate": 53.99,
+          "pickRate": 0.55
+        },
+        "2": {
+          "games": 1149500,
+          "winRate": 51.51,
+          "pickRate": 0.53
+        },
+        "3": {
+          "games": 769517,
+          "winRate": 49.29,
+          "pickRate": 0.37
+        },
+        "4": {
+          "games": 423685,
+          "winRate": 49.6,
+          "pickRate": 0.23
+        },
+        "5": {
+          "games": 302576,
+          "winRate": 49.63,
+          "pickRate": 0.23
+        },
+        "6": {
+          "games": 197514,
+          "winRate": 49.79,
+          "pickRate": 0.25
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 2681269,
+          "winRate": 52.32,
+          "pickRate": 4.63
+        },
+        "fighter": {
+          "games": 3581619,
+          "winRate": 51.91,
+          "pickRate": 5.01
+        },
+        "mage": {
+          "games": 113878,
+          "winRate": 48.81,
+          "pickRate": 0.12
+        },
+        "marksman": {
+          "games": 159172,
+          "winRate": 45.17,
+          "pickRate": 0.27
+        },
+        "support": {
+          "games": 35195,
+          "winRate": 43.36,
+          "pickRate": 0.07
+        },
+        "tank": {
+          "games": 981521,
+          "winRate": 49.74,
+          "pickRate": 1.81
+        }
+      }
+    },
+    "redemption": {
+      "id": "3107",
+      "name": "Redemption",
+      "all": {
+        "games": 983797,
+        "winRate": 49.76,
+        "pickRate": 0.45
+      },
+      "slots": {
+        "1": {
+          "games": 31398,
+          "winRate": 49.02,
+          "pickRate": 0.01
+        },
+        "2": {
+          "games": 81170,
+          "winRate": 49.23,
+          "pickRate": 0.04
+        },
+        "3": {
+          "games": 177020,
+          "winRate": 49.38,
+          "pickRate": 0.08
+        },
+        "4": {
+          "games": 256219,
+          "winRate": 50.03,
+          "pickRate": 0.14
+        },
+        "5": {
+          "games": 263509,
+          "winRate": 49.92,
+          "pickRate": 0.2
+        },
+        "6": {
+          "games": 174481,
+          "winRate": 49.88,
+          "pickRate": 0.22
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 5588,
+          "winRate": 41.96,
+          "pickRate": 0.01
+        },
+        "fighter": {
+          "games": 7276,
+          "winRate": 44.86,
+          "pickRate": 0.01
+        },
+        "mage": {
+          "games": 957220,
+          "winRate": 49.78,
+          "pickRate": 0.98
+        },
+        "marksman": {
+          "games": 7229,
+          "winRate": 52.15,
+          "pickRate": 0.01
+        },
+        "support": {
+          "games": 973341,
+          "winRate": 49.82,
+          "pickRate": 2.04
+        },
+        "tank": {
+          "games": 10673,
+          "winRate": 48.97,
+          "pickRate": 0.02
+        }
+      }
+    },
+    "riftmaker": {
+      "id": "4633",
+      "name": "Riftmaker",
+      "all": {
+        "games": 11418089,
+        "winRate": 51.17,
+        "pickRate": 5.21
+      },
+      "slots": {
+        "1": {
+          "games": 1235050,
+          "winRate": 49.69,
+          "pickRate": 0.56
+        },
+        "2": {
+          "games": 2157862,
+          "winRate": 50.48,
+          "pickRate": 0.99
+        },
+        "3": {
+          "games": 2716909,
+          "winRate": 51.72,
+          "pickRate": 1.3
+        },
+        "4": {
+          "games": 2405535,
+          "winRate": 52.08,
+          "pickRate": 1.33
+        },
+        "5": {
+          "games": 1812977,
+          "winRate": 51.31,
+          "pickRate": 1.35
+        },
+        "6": {
+          "games": 1089756,
+          "winRate": 50.54,
+          "pickRate": 1.38
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 1683682,
+          "winRate": 49.03,
+          "pickRate": 2.91
+        },
+        "fighter": {
+          "games": 5615679,
+          "winRate": 51.47,
+          "pickRate": 7.85
+        },
+        "mage": {
+          "games": 7688574,
+          "winRate": 49.72,
+          "pickRate": 7.88
+        },
+        "marksman": {
+          "games": 233474,
+          "winRate": 51.41,
+          "pickRate": 0.4
+        },
+        "support": {
+          "games": 2558447,
+          "winRate": 51.31,
+          "pickRate": 5.35
+        },
+        "tank": {
+          "games": 3166504,
+          "winRate": 53.39,
+          "pickRate": 5.83
+        }
+      }
+    },
+    "rite of ruin": {
+      "id": "123430",
+      "name": "Rite of Ruin",
+      "all": {
+        "games": 3720522,
+        "winRate": 59.25,
+        "pickRate": 1.7
+      },
+      "slots": {
+        "1": {
+          "games": 886845,
+          "winRate": 62.28,
+          "pickRate": 0.4
+        },
+        "2": {
+          "games": 1024210,
+          "winRate": 60.87,
+          "pickRate": 0.47
+        },
+        "3": {
+          "games": 828236,
+          "winRate": 60.02,
+          "pickRate": 0.4
+        },
+        "4": {
+          "games": 454500,
+          "winRate": 55.43,
+          "pickRate": 0.25
+        },
+        "5": {
+          "games": 330542,
+          "winRate": 53.37,
+          "pickRate": 0.25
+        },
+        "6": {
+          "games": 196189,
+          "winRate": 52.59,
+          "pickRate": 0.25
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 2891411,
+          "winRate": 61.46,
+          "pickRate": 5.0
+        },
+        "fighter": {
+          "games": 2809888,
+          "winRate": 61.81,
+          "pickRate": 3.93
+        },
+        "mage": {
+          "games": 899096,
+          "winRate": 51.68,
+          "pickRate": 0.92
+        },
+        "marksman": {
+          "games": 204967,
+          "winRate": 50.71,
+          "pickRate": 0.35
+        },
+        "support": {
+          "games": 283848,
+          "winRate": 50.71,
+          "pickRate": 0.59
+        },
+        "tank": {
+          "games": 131060,
+          "winRate": 51.41,
+          "pickRate": 0.24
+        }
+      }
+    },
+    "rod of ages": {
+      "id": "6657",
+      "name": "Rod of Ages",
+      "all": {
+        "games": 9694775,
+        "winRate": 50.39,
+        "pickRate": 4.42
+      },
+      "slots": {
+        "1": {
+          "games": 7194655,
+          "winRate": 50.88,
+          "pickRate": 3.28
+        },
+        "2": {
+          "games": 1349784,
+          "winRate": 49.24,
+          "pickRate": 0.62
+        },
+        "3": {
+          "games": 481186,
+          "winRate": 48.92,
+          "pickRate": 0.23
+        },
+        "4": {
+          "games": 285245,
+          "winRate": 49.04,
+          "pickRate": 0.16
+        },
+        "5": {
+          "games": 215064,
+          "winRate": 48.65,
+          "pickRate": 0.16
+        },
+        "6": {
+          "games": 168841,
+          "winRate": 47.66,
+          "pickRate": 0.21
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 1577766,
+          "winRate": 50.74,
+          "pickRate": 2.73
+        },
+        "fighter": {
+          "games": 425996,
+          "winRate": 49.77,
+          "pickRate": 0.6
+        },
+        "mage": {
+          "games": 9411607,
+          "winRate": 50.41,
+          "pickRate": 9.65
+        },
+        "marksman": {
+          "games": 167649,
+          "winRate": 52.9,
+          "pickRate": 0.29
+        },
+        "support": {
+          "games": 1543668,
+          "winRate": 48.51,
+          "pickRate": 3.23
+        },
+        "tank": {
+          "games": 1087292,
+          "winRate": 50.06,
+          "pickRate": 2.0
+        }
+      }
+    },
+    "runaan's hurricane": {
+      "id": "3085",
+      "name": "Runaan's Hurricane",
+      "all": {
+        "games": 8320322,
+        "winRate": 48.88,
+        "pickRate": 3.8
+      },
+      "slots": {
+        "1": {
+          "games": 907559,
+          "winRate": 48.78,
+          "pickRate": 0.41
+        },
+        "2": {
+          "games": 2695859,
+          "winRate": 49.53,
+          "pickRate": 1.24
+        },
+        "3": {
+          "games": 2349166,
+          "winRate": 48.87,
+          "pickRate": 1.12
+        },
+        "4": {
+          "games": 1314435,
+          "winRate": 48.53,
+          "pickRate": 0.73
+        },
+        "5": {
+          "games": 699320,
+          "winRate": 48.01,
+          "pickRate": 0.52
+        },
+        "6": {
+          "games": 353983,
+          "winRate": 47.22,
+          "pickRate": 0.45
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 1537714,
+          "winRate": 48.98,
+          "pickRate": 2.66
+        },
+        "fighter": {
+          "games": 29679,
+          "winRate": 43.39,
+          "pickRate": 0.04
+        },
+        "mage": {
+          "games": 1401642,
+          "winRate": 48.22,
+          "pickRate": 1.44
+        },
+        "marksman": {
+          "games": 8221215,
+          "winRate": 48.94,
+          "pickRate": 14.2
+        },
+        "support": {
+          "games": 1296805,
+          "winRate": 47.3,
+          "pickRate": 2.71
+        },
+        "tank": {
+          "games": 36048,
+          "winRate": 44.43,
+          "pickRate": 0.07
+        }
+      }
+    },
+    "rylai's crystal scepter": {
+      "id": "3116",
+      "name": "Rylai's Crystal Scepter",
+      "all": {
+        "games": 15106989,
+        "winRate": 49.34,
+        "pickRate": 6.9
+      },
+      "slots": {
+        "1": {
+          "games": 1699357,
+          "winRate": 51.06,
+          "pickRate": 0.78
+        },
+        "2": {
+          "games": 4064656,
+          "winRate": 50.01,
+          "pickRate": 1.86
+        },
+        "3": {
+          "games": 4551565,
+          "winRate": 49.49,
+          "pickRate": 2.17
+        },
+        "4": {
+          "games": 2851316,
+          "winRate": 48.71,
+          "pickRate": 1.58
+        },
+        "5": {
+          "games": 1307115,
+          "winRate": 47.17,
+          "pickRate": 0.97
+        },
+        "6": {
+          "games": 632980,
+          "winRate": 46.71,
+          "pickRate": 0.8
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 83444,
+          "winRate": 46.76,
+          "pickRate": 0.14
+        },
+        "fighter": {
+          "games": 2239737,
+          "winRate": 48.92,
+          "pickRate": 3.13
+        },
+        "mage": {
+          "games": 14556902,
+          "winRate": 49.41,
+          "pickRate": 14.93
+        },
+        "marksman": {
+          "games": 767239,
+          "winRate": 48.59,
+          "pickRate": 1.33
+        },
+        "support": {
+          "games": 7052630,
+          "winRate": 49.13,
+          "pickRate": 14.75
+        },
+        "tank": {
+          "games": 1622114,
+          "winRate": 49.77,
+          "pickRate": 2.99
+        }
+      }
+    },
+    "serpent's fang": {
+      "id": "6695",
+      "name": "Serpent's Fang",
+      "all": {
+        "games": 4274450,
+        "winRate": 46.22,
+        "pickRate": 1.95
+      },
+      "slots": {
+        "1": {
+          "games": 713172,
+          "winRate": 55.54,
+          "pickRate": 0.33
+        },
+        "2": {
+          "games": 367509,
+          "winRate": 46.53,
+          "pickRate": 0.17
+        },
+        "3": {
+          "games": 559774,
+          "winRate": 43.77,
+          "pickRate": 0.27
+        },
+        "4": {
+          "games": 771452,
+          "winRate": 43.37,
+          "pickRate": 0.43
+        },
+        "5": {
+          "games": 970175,
+          "winRate": 44.14,
+          "pickRate": 0.72
+        },
+        "6": {
+          "games": 892368,
+          "winRate": 44.91,
+          "pickRate": 1.13
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 2276090,
+          "winRate": 47.35,
+          "pickRate": 3.93
+        },
+        "fighter": {
+          "games": 1778294,
+          "winRate": 46.89,
+          "pickRate": 2.49
+        },
+        "mage": {
+          "games": 628635,
+          "winRate": 43.19,
+          "pickRate": 0.64
+        },
+        "marksman": {
+          "games": 1519590,
+          "winRate": 45.5,
+          "pickRate": 2.62
+        },
+        "support": {
+          "games": 255855,
+          "winRate": 43.74,
+          "pickRate": 0.54
+        },
+        "tank": {
+          "games": 397676,
+          "winRate": 44.77,
+          "pickRate": 0.73
+        }
+      }
+    },
+    "serylda's grudge": {
+      "id": "6694",
+      "name": "Serylda's Grudge",
+      "all": {
+        "games": 4573084,
+        "winRate": 48.28,
+        "pickRate": 2.09
+      },
+      "slots": {
+        "1": {
+          "games": 54835,
+          "winRate": 51.37,
+          "pickRate": 0.03
+        },
+        "2": {
+          "games": 167420,
+          "winRate": 47.61,
+          "pickRate": 0.08
+        },
+        "3": {
+          "games": 958032,
+          "winRate": 47.63,
+          "pickRate": 0.46
+        },
+        "4": {
+          "games": 1509625,
+          "winRate": 48.1,
+          "pickRate": 0.84
+        },
+        "5": {
+          "games": 1308285,
+          "winRate": 48.36,
+          "pickRate": 0.97
+        },
+        "6": {
+          "games": 574887,
+          "winRate": 49.54,
+          "pickRate": 0.73
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 2592004,
+          "winRate": 49.3,
+          "pickRate": 4.48
+        },
+        "fighter": {
+          "games": 1455531,
+          "winRate": 49.05,
+          "pickRate": 2.03
+        },
+        "mage": {
+          "games": 970350,
+          "winRate": 46.19,
+          "pickRate": 0.99
+        },
+        "marksman": {
+          "games": 1758344,
+          "winRate": 46.76,
+          "pickRate": 3.04
+        },
+        "support": {
+          "games": 293356,
+          "winRate": 46.17,
+          "pickRate": 0.61
+        },
+        "tank": {
+          "games": 195376,
+          "winRate": 50.84,
+          "pickRate": 0.36
+        }
+      }
+    },
+    "shadowflame": {
+      "id": "4645",
+      "name": "Shadowflame",
+      "all": {
+        "games": 49874291,
+        "winRate": 49.34,
+        "pickRate": 22.76
+      },
+      "slots": {
+        "1": {
+          "games": 4006133,
+          "winRate": 50.47,
+          "pickRate": 1.83
+        },
+        "2": {
+          "games": 14182901,
+          "winRate": 49.52,
+          "pickRate": 6.5
+        },
+        "3": {
+          "games": 15104442,
+          "winRate": 49.07,
+          "pickRate": 7.2
+        },
+        "4": {
+          "games": 10076667,
+          "winRate": 49.15,
+          "pickRate": 5.58
+        },
+        "5": {
+          "games": 4821368,
+          "winRate": 49.17,
+          "pickRate": 3.59
+        },
+        "6": {
+          "games": 1682780,
+          "winRate": 49.14,
+          "pickRate": 2.13
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 11883846,
+          "winRate": 49.94,
+          "pickRate": 20.54
+        },
+        "fighter": {
+          "games": 7310926,
+          "winRate": 50.55,
+          "pickRate": 10.22
+        },
+        "mage": {
+          "games": 42417475,
+          "winRate": 49.37,
+          "pickRate": 43.49
+        },
+        "marksman": {
+          "games": 8320466,
+          "winRate": 51.24,
+          "pickRate": 14.37
+        },
+        "support": {
+          "games": 13417117,
+          "winRate": 47.7,
+          "pickRate": 28.06
+        },
+        "tank": {
+          "games": 5208380,
+          "winRate": 47.52,
+          "pickRate": 9.59
+        }
+      }
+    },
+    "shurelya's battlesong": {
+      "id": "2065",
+      "name": "Shurelya's Battlesong",
+      "all": {
+        "games": 326944,
+        "winRate": 50.22,
+        "pickRate": 0.15
+      },
+      "slots": {
+        "1": {
+          "games": 22714,
+          "winRate": 48.95,
+          "pickRate": 0.01
+        },
+        "2": {
+          "games": 21205,
+          "winRate": 49.68,
+          "pickRate": 0.01
+        },
+        "3": {
+          "games": 43261,
+          "winRate": 49.8,
+          "pickRate": 0.02
+        },
+        "4": {
+          "games": 72288,
+          "winRate": 50.1,
+          "pickRate": 0.04
+        },
+        "5": {
+          "games": 83642,
+          "winRate": 50.75,
+          "pickRate": 0.06
+        },
+        "6": {
+          "games": 83834,
+          "winRate": 50.49,
+          "pickRate": 0.11
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 2236,
+          "winRate": 46.42,
+          "pickRate": 0.0
+        },
+        "fighter": {
+          "games": 6296,
+          "winRate": 50.84,
+          "pickRate": 0.01
+        },
+        "mage": {
+          "games": 302975,
+          "winRate": 50.15,
+          "pickRate": 0.31
+        },
+        "marksman": {
+          "games": 4007,
+          "winRate": 50.04,
+          "pickRate": 0.01
+        },
+        "support": {
+          "games": 312114,
+          "winRate": 50.17,
+          "pickRate": 0.65
+        },
+        "tank": {
+          "games": 14796,
+          "winRate": 52.2,
+          "pickRate": 0.03
+        }
+      }
+    },
+    "sorcerer's shoes": {
+      "id": "3020",
+      "name": "Sorcerer's Shoes",
+      "all": {
+        "games": 25237581,
+        "winRate": 49.66,
+        "pickRate": 11.52
+      },
+      "slots": {
+        "1": {
+          "games": 606992,
+          "winRate": 47.03,
+          "pickRate": 0.28
+        },
+        "2": {
+          "games": 9853877,
+          "winRate": 49.49,
+          "pickRate": 4.51
+        },
+        "3": {
+          "games": 7764252,
+          "winRate": 49.95,
+          "pickRate": 3.7
+        },
+        "4": {
+          "games": 4481894,
+          "winRate": 50.03,
+          "pickRate": 2.48
+        },
+        "5": {
+          "games": 1838113,
+          "winRate": 49.48,
+          "pickRate": 1.37
+        },
+        "6": {
+          "games": 692453,
+          "winRate": 49.07,
+          "pickRate": 0.87
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 5347698,
+          "winRate": 49.33,
+          "pickRate": 9.24
+        },
+        "fighter": {
+          "games": 3086069,
+          "winRate": 50.56,
+          "pickRate": 4.31
+        },
+        "mage": {
+          "games": 22760277,
+          "winRate": 49.69,
+          "pickRate": 23.34
+        },
+        "marksman": {
+          "games": 2964007,
+          "winRate": 52.65,
+          "pickRate": 5.12
+        },
+        "support": {
+          "games": 8529501,
+          "winRate": 48.9,
+          "pickRate": 17.84
+        },
+        "tank": {
+          "games": 1868310,
+          "winRate": 48.0,
+          "pickRate": 3.44
+        }
+      }
+    },
+    "spear of shojin": {
+      "id": "3161",
+      "name": "Spear of Shojin",
+      "all": {
+        "games": 6543750,
+        "winRate": 50.52,
+        "pickRate": 2.99
+      },
+      "slots": {
+        "1": {
+          "games": 1055156,
+          "winRate": 52.88,
+          "pickRate": 0.48
+        },
+        "2": {
+          "games": 1172046,
+          "winRate": 50.42,
+          "pickRate": 0.54
+        },
+        "3": {
+          "games": 1300390,
+          "winRate": 49.28,
+          "pickRate": 0.62
+        },
+        "4": {
+          "games": 1323666,
+          "winRate": 50.02,
+          "pickRate": 0.73
+        },
+        "5": {
+          "games": 1087103,
+          "winRate": 50.54,
+          "pickRate": 0.81
+        },
+        "6": {
+          "games": 605389,
+          "winRate": 50.3,
+          "pickRate": 0.76
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 1503218,
+          "winRate": 52.43,
+          "pickRate": 2.6
+        },
+        "fighter": {
+          "games": 4662490,
+          "winRate": 51.65,
+          "pickRate": 6.52
+        },
+        "mage": {
+          "games": 1821750,
+          "winRate": 47.72,
+          "pickRate": 1.87
+        },
+        "marksman": {
+          "games": 1837275,
+          "winRate": 47.54,
+          "pickRate": 3.17
+        },
+        "support": {
+          "games": 58879,
+          "winRate": 46.22,
+          "pickRate": 0.12
+        },
+        "tank": {
+          "games": 2436062,
+          "winRate": 51.57,
+          "pickRate": 4.48
+        }
+      }
+    },
+    "spectral cutlass": {
+      "id": "4004",
+      "name": "Spectral Cutlass",
+      "all": {
+        "games": 41758,
+        "winRate": 49.13,
+        "pickRate": 0.02
+      },
+      "slots": {
+        "1": {
+          "games": 2000,
+          "winRate": 43.95,
+          "pickRate": 0.0
+        },
+        "2": {
+          "games": 2739,
+          "winRate": 44.25,
+          "pickRate": 0.0
+        },
+        "3": {
+          "games": 4800,
+          "winRate": 47.02,
+          "pickRate": 0.0
+        },
+        "4": {
+          "games": 7209,
+          "winRate": 48.33,
+          "pickRate": 0.0
+        },
+        "5": {
+          "games": 10760,
+          "winRate": 49.36,
+          "pickRate": 0.01
+        },
+        "6": {
+          "games": 14250,
+          "winRate": 51.75,
+          "pickRate": 0.02
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 29767,
+          "winRate": 49.87,
+          "pickRate": 0.05
+        },
+        "fighter": {
+          "games": 20525,
+          "winRate": 49.12,
+          "pickRate": 0.03
+        },
+        "mage": {
+          "games": 1506,
+          "winRate": 45.29,
+          "pickRate": 0.0
+        },
+        "marksman": {
+          "games": 3287,
+          "winRate": 50.53,
+          "pickRate": 0.01
+        },
+        "support": {
+          "games": 6710,
+          "winRate": 49.88,
+          "pickRate": 0.01
+        },
+        "tank": {
+          "games": 9106,
+          "winRate": 47.34,
+          "pickRate": 0.02
+        }
+      }
+    },
+    "spirit visage": {
+      "id": "3065",
+      "name": "Spirit Visage",
+      "all": {
+        "games": 14045542,
+        "winRate": 49.45,
+        "pickRate": 6.41
+      },
+      "slots": {
+        "1": {
+          "games": 101522,
+          "winRate": 49.18,
+          "pickRate": 0.05
+        },
+        "2": {
+          "games": 1214742,
+          "winRate": 49.02,
+          "pickRate": 0.56
+        },
+        "3": {
+          "games": 3482291,
+          "winRate": 49.14,
+          "pickRate": 1.66
+        },
+        "4": {
+          "games": 4263544,
+          "winRate": 49.68,
+          "pickRate": 2.36
+        },
+        "5": {
+          "games": 3285318,
+          "winRate": 49.62,
+          "pickRate": 2.45
+        },
+        "6": {
+          "games": 1698125,
+          "winRate": 49.56,
+          "pickRate": 2.14
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 1483629,
+          "winRate": 51.55,
+          "pickRate": 2.56
+        },
+        "fighter": {
+          "games": 8496956,
+          "winRate": 50.11,
+          "pickRate": 11.88
+        },
+        "mage": {
+          "games": 3761324,
+          "winRate": 47.29,
+          "pickRate": 3.86
+        },
+        "marksman": {
+          "games": 176207,
+          "winRate": 49.5,
+          "pickRate": 0.3
+        },
+        "support": {
+          "games": 3850293,
+          "winRate": 48.33,
+          "pickRate": 8.05
+        },
+        "tank": {
+          "games": 8974537,
+          "winRate": 49.82,
+          "pickRate": 16.52
+        }
+      }
+    },
+    "staff of flowing water": {
+      "id": "6616",
+      "name": "Staff of Flowing Water",
+      "all": {
+        "games": 1035368,
+        "winRate": 55.27,
+        "pickRate": 0.47
+      },
+      "slots": {
+        "1": {
+          "games": 52186,
+          "winRate": 57.39,
+          "pickRate": 0.02
+        },
+        "2": {
+          "games": 101340,
+          "winRate": 56.07,
+          "pickRate": 0.05
+        },
+        "3": {
+          "games": 221947,
+          "winRate": 55.94,
+          "pickRate": 0.11
+        },
+        "4": {
+          "games": 271725,
+          "winRate": 55.48,
+          "pickRate": 0.15
+        },
+        "5": {
+          "games": 236511,
+          "winRate": 54.78,
+          "pickRate": 0.18
+        },
+        "6": {
+          "games": 151659,
+          "winRate": 53.41,
+          "pickRate": 0.19
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 7547,
+          "winRate": 44.51,
+          "pickRate": 0.01
+        },
+        "fighter": {
+          "games": 4989,
+          "winRate": 44.22,
+          "pickRate": 0.01
+        },
+        "mage": {
+          "games": 1013443,
+          "winRate": 55.29,
+          "pickRate": 1.04
+        },
+        "marksman": {
+          "games": 14128,
+          "winRate": 57.72,
+          "pickRate": 0.02
+        },
+        "support": {
+          "games": 1026020,
+          "winRate": 55.37,
+          "pickRate": 2.15
+        },
+        "tank": {
+          "games": 2929,
+          "winRate": 51.28,
+          "pickRate": 0.01
+        }
+      }
+    },
+    "statikk shiv": {
+      "id": "3087",
+      "name": "Statikk Shiv",
+      "all": {
+        "games": 6247093,
+        "winRate": 52.75,
+        "pickRate": 2.85
+      },
+      "slots": {
+        "1": {
+          "games": 2629045,
+          "winRate": 53.81,
+          "pickRate": 1.2
+        },
+        "2": {
+          "games": 1477813,
+          "winRate": 53.29,
+          "pickRate": 0.68
+        },
+        "3": {
+          "games": 845523,
+          "winRate": 51.95,
+          "pickRate": 0.4
+        },
+        "4": {
+          "games": 595692,
+          "winRate": 50.9,
+          "pickRate": 0.33
+        },
+        "5": {
+          "games": 432663,
+          "winRate": 50.14,
+          "pickRate": 0.32
+        },
+        "6": {
+          "games": 266357,
+          "winRate": 50.1,
+          "pickRate": 0.34
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 524313,
+          "winRate": 49.89,
+          "pickRate": 0.91
+        },
+        "fighter": {
+          "games": 1995658,
+          "winRate": 57.0,
+          "pickRate": 2.79
+        },
+        "mage": {
+          "games": 2387377,
+          "winRate": 52.53,
+          "pickRate": 2.45
+        },
+        "marksman": {
+          "games": 3896147,
+          "winRate": 51.03,
+          "pickRate": 6.73
+        },
+        "support": {
+          "games": 1182190,
+          "winRate": 47.99,
+          "pickRate": 2.47
+        },
+        "tank": {
+          "games": 1880389,
+          "winRate": 57.12,
+          "pickRate": 3.46
+        }
+      }
+    },
+    "sterak's gage": {
+      "id": "3053",
+      "name": "Sterak's Gage",
+      "all": {
+        "games": 1844140,
+        "winRate": 49.77,
+        "pickRate": 0.84
+      },
+      "slots": {
+        "1": {
+          "games": 11266,
+          "winRate": 48.62,
+          "pickRate": 0.01
+        },
+        "2": {
+          "games": 67397,
+          "winRate": 48.45,
+          "pickRate": 0.03
+        },
+        "3": {
+          "games": 240029,
+          "winRate": 48.85,
+          "pickRate": 0.11
+        },
+        "4": {
+          "games": 539578,
+          "winRate": 49.82,
+          "pickRate": 0.3
+        },
+        "5": {
+          "games": 589335,
+          "winRate": 50.07,
+          "pickRate": 0.44
+        },
+        "6": {
+          "games": 396535,
+          "winRate": 50.07,
+          "pickRate": 0.5
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 435790,
+          "winRate": 49.29,
+          "pickRate": 0.75
+        },
+        "fighter": {
+          "games": 1812440,
+          "winRate": 49.78,
+          "pickRate": 2.53
+        },
+        "mage": {
+          "games": 11613,
+          "winRate": 47.91,
+          "pickRate": 0.01
+        },
+        "marksman": {
+          "games": 16436,
+          "winRate": 49.63,
+          "pickRate": 0.03
+        },
+        "support": {
+          "games": 5803,
+          "winRate": 46.87,
+          "pickRate": 0.01
+        },
+        "tank": {
+          "games": 1193611,
+          "winRate": 50.12,
+          "pickRate": 2.2
+        }
+      }
+    },
+    "stormrazor": {
+      "id": "3095",
+      "name": "Stormrazor",
+      "all": {
+        "games": 610794,
+        "winRate": 49.67,
+        "pickRate": 0.28
+      },
+      "slots": {
+        "1": {
+          "games": 58249,
+          "winRate": 49.83,
+          "pickRate": 0.03
+        },
+        "2": {
+          "games": 50419,
+          "winRate": 49.2,
+          "pickRate": 0.02
+        },
+        "3": {
+          "games": 68210,
+          "winRate": 48.3,
+          "pickRate": 0.03
+        },
+        "4": {
+          "games": 117364,
+          "winRate": 49.46,
+          "pickRate": 0.07
+        },
+        "5": {
+          "games": 167555,
+          "winRate": 49.98,
+          "pickRate": 0.12
+        },
+        "6": {
+          "games": 148997,
+          "winRate": 50.22,
+          "pickRate": 0.19
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 195934,
+          "winRate": 51.73,
+          "pickRate": 0.34
+        },
+        "fighter": {
+          "games": 126288,
+          "winRate": 50.96,
+          "pickRate": 0.18
+        },
+        "mage": {
+          "games": 226299,
+          "winRate": 47.96,
+          "pickRate": 0.23
+        },
+        "marksman": {
+          "games": 433897,
+          "winRate": 49.63,
+          "pickRate": 0.75
+        },
+        "support": {
+          "games": 19605,
+          "winRate": 45.92,
+          "pickRate": 0.04
+        },
+        "tank": {
+          "games": 58367,
+          "winRate": 47.98,
+          "pickRate": 0.11
+        }
+      }
+    },
+    "stormsurge": {
+      "id": "4646",
+      "name": "Stormsurge",
+      "all": {
+        "games": 15987428,
+        "winRate": 49.11,
+        "pickRate": 7.3
+      },
+      "slots": {
+        "1": {
+          "games": 2053049,
+          "winRate": 49.13,
+          "pickRate": 0.94
+        },
+        "2": {
+          "games": 3752684,
+          "winRate": 49.12,
+          "pickRate": 1.72
+        },
+        "3": {
+          "games": 3638191,
+          "winRate": 48.81,
+          "pickRate": 1.74
+        },
+        "4": {
+          "games": 3128675,
+          "winRate": 48.9,
+          "pickRate": 1.73
+        },
+        "5": {
+          "games": 2152311,
+          "winRate": 49.6,
+          "pickRate": 1.6
+        },
+        "6": {
+          "games": 1262518,
+          "winRate": 49.63,
+          "pickRate": 1.59
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 5090724,
+          "winRate": 49.53,
+          "pickRate": 8.8
+        },
+        "fighter": {
+          "games": 2363868,
+          "winRate": 50.31,
+          "pickRate": 3.3
+        },
+        "mage": {
+          "games": 13159895,
+          "winRate": 49.26,
+          "pickRate": 13.49
+        },
+        "marksman": {
+          "games": 1623719,
+          "winRate": 51.48,
+          "pickRate": 2.8
+        },
+        "support": {
+          "games": 3998913,
+          "winRate": 47.78,
+          "pickRate": 8.36
+        },
+        "tank": {
+          "games": 2593447,
+          "winRate": 47.42,
+          "pickRate": 4.77
+        }
+      }
+    },
+    "stridebreaker": {
+      "id": "6631",
+      "name": "Stridebreaker",
+      "all": {
+        "games": 1913880,
+        "winRate": 48.66,
+        "pickRate": 0.87
+      },
+      "slots": {
+        "1": {
+          "games": 1090429,
+          "winRate": 49.03,
+          "pickRate": 0.5
+        },
+        "2": {
+          "games": 313538,
+          "winRate": 48.12,
+          "pickRate": 0.14
+        },
+        "3": {
+          "games": 206863,
+          "winRate": 47.78,
+          "pickRate": 0.1
+        },
+        "4": {
+          "games": 133764,
+          "winRate": 48.54,
+          "pickRate": 0.07
+        },
+        "5": {
+          "games": 105397,
+          "winRate": 48.46,
+          "pickRate": 0.08
+        },
+        "6": {
+          "games": 63889,
+          "winRate": 48.44,
+          "pickRate": 0.08
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 202883,
+          "winRate": 52.3,
+          "pickRate": 0.35
+        },
+        "fighter": {
+          "games": 1864099,
+          "winRate": 48.54,
+          "pickRate": 2.61
+        },
+        "mage": {
+          "games": 46316,
+          "winRate": 53.97,
+          "pickRate": 0.05
+        },
+        "marksman": {
+          "games": 1762,
+          "winRate": 46.71,
+          "pickRate": 0.0
+        },
+        "support": {
+          "games": 1445,
+          "winRate": 45.81,
+          "pickRate": 0.0
+        },
+        "tank": {
+          "games": 1629157,
+          "winRate": 47.95,
+          "pickRate": 3.0
+        }
+      }
+    },
+    "sundered sky": {
+      "id": "6610",
+      "name": "Sundered Sky",
+      "all": {
+        "games": 5847312,
+        "winRate": 48.34,
+        "pickRate": 2.67
+      },
+      "slots": {
+        "1": {
+          "games": 1729694,
+          "winRate": 48.61,
+          "pickRate": 0.79
+        },
+        "2": {
+          "games": 1598672,
+          "winRate": 48.23,
+          "pickRate": 0.73
+        },
+        "3": {
+          "games": 1140691,
+          "winRate": 47.85,
+          "pickRate": 0.54
+        },
+        "4": {
+          "games": 670944,
+          "winRate": 48.63,
+          "pickRate": 0.37
+        },
+        "5": {
+          "games": 458344,
+          "winRate": 48.59,
+          "pickRate": 0.34
+        },
+        "6": {
+          "games": 248967,
+          "winRate": 48.24,
+          "pickRate": 0.31
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 1873596,
+          "winRate": 47.44,
+          "pickRate": 3.24
+        },
+        "fighter": {
+          "games": 5761675,
+          "winRate": 48.4,
+          "pickRate": 8.05
+        },
+        "mage": {
+          "games": 19174,
+          "winRate": 46.53,
+          "pickRate": 0.02
+        },
+        "marksman": {
+          "games": 23349,
+          "winRate": 44.43,
+          "pickRate": 0.04
+        },
+        "support": {
+          "games": 8896,
+          "winRate": 44.1,
+          "pickRate": 0.02
+        },
+        "tank": {
+          "games": 2805601,
+          "winRate": 48.33,
+          "pickRate": 5.17
+        }
+      }
+    },
+    "sunfire aegis": {
+      "id": "3068",
+      "name": "Sunfire Aegis",
+      "all": {
+        "games": 2718998,
+        "winRate": 51.26,
+        "pickRate": 1.24
+      },
+      "slots": {
+        "1": {
+          "games": 164473,
+          "winRate": 51.71,
+          "pickRate": 0.08
+        },
+        "2": {
+          "games": 640141,
+          "winRate": 53.19,
+          "pickRate": 0.29
+        },
+        "3": {
+          "games": 669905,
+          "winRate": 51.46,
+          "pickRate": 0.32
+        },
+        "4": {
+          "games": 562222,
+          "winRate": 50.55,
+          "pickRate": 0.31
+        },
+        "5": {
+          "games": 415052,
+          "winRate": 49.9,
+          "pickRate": 0.31
+        },
+        "6": {
+          "games": 267205,
+          "winRate": 49.49,
+          "pickRate": 0.34
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 122511,
+          "winRate": 52.03,
+          "pickRate": 0.21
+        },
+        "fighter": {
+          "games": 991492,
+          "winRate": 51.64,
+          "pickRate": 1.39
+        },
+        "mage": {
+          "games": 411360,
+          "winRate": 50.66,
+          "pickRate": 0.42
+        },
+        "marksman": {
+          "games": 2605,
+          "winRate": 44.49,
+          "pickRate": 0.0
+        },
+        "support": {
+          "games": 1070874,
+          "winRate": 51.03,
+          "pickRate": 2.24
+        },
+        "tank": {
+          "games": 2424682,
+          "winRate": 51.36,
+          "pickRate": 4.46
+        }
+      }
+    },
+    "sword of blossoming dawn": {
+      "id": "124011",
+      "name": "Sword of Blossoming Dawn",
+      "all": {
+        "games": 721182,
+        "winRate": 52.63,
+        "pickRate": 0.33
+      },
+      "slots": {
+        "1": {
+          "games": 217078,
+          "winRate": 52.96,
+          "pickRate": 0.1
+        },
+        "2": {
+          "games": 154954,
+          "winRate": 52.94,
+          "pickRate": 0.07
+        },
+        "3": {
+          "games": 138949,
+          "winRate": 51.88,
+          "pickRate": 0.07
+        },
+        "4": {
+          "games": 104691,
+          "winRate": 51.84,
+          "pickRate": 0.06
+        },
+        "5": {
+          "games": 64338,
+          "winRate": 53.06,
+          "pickRate": 0.05
+        },
+        "6": {
+          "games": 41172,
+          "winRate": 53.51,
+          "pickRate": 0.05
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 15831,
+          "winRate": 46.32,
+          "pickRate": 0.03
+        },
+        "fighter": {
+          "games": 16566,
+          "winRate": 49.22,
+          "pickRate": 0.02
+        },
+        "mage": {
+          "games": 436883,
+          "winRate": 52.13,
+          "pickRate": 0.45
+        },
+        "marksman": {
+          "games": 244313,
+          "winRate": 53.77,
+          "pickRate": 0.42
+        },
+        "support": {
+          "games": 680458,
+          "winRate": 52.81,
+          "pickRate": 1.42
+        },
+        "tank": {
+          "games": 38209,
+          "winRate": 52.59,
+          "pickRate": 0.07
+        }
+      }
+    },
+    "terminus": {
+      "id": "3302",
+      "name": "Terminus",
+      "all": {
+        "games": 4253077,
+        "winRate": 52.02,
+        "pickRate": 1.94
+      },
+      "slots": {
+        "1": {
+          "games": 100361,
+          "winRate": 52.37,
+          "pickRate": 0.05
+        },
+        "2": {
+          "games": 299994,
+          "winRate": 52.11,
+          "pickRate": 0.14
+        },
+        "3": {
+          "games": 1171908,
+          "winRate": 52.0,
+          "pickRate": 0.56
+        },
+        "4": {
+          "games": 1374444,
+          "winRate": 52.05,
+          "pickRate": 0.76
+        },
+        "5": {
+          "games": 905075,
+          "winRate": 52.0,
+          "pickRate": 0.67
+        },
+        "6": {
+          "games": 401295,
+          "winRate": 51.9,
+          "pickRate": 0.51
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 1998274,
+          "winRate": 52.78,
+          "pickRate": 3.45
+        },
+        "fighter": {
+          "games": 566509,
+          "winRate": 55.93,
+          "pickRate": 0.79
+        },
+        "mage": {
+          "games": 2426723,
+          "winRate": 51.38,
+          "pickRate": 2.49
+        },
+        "marksman": {
+          "games": 2517387,
+          "winRate": 51.23,
+          "pickRate": 4.35
+        },
+        "support": {
+          "games": 218697,
+          "winRate": 47.49,
+          "pickRate": 0.46
+        },
+        "tank": {
+          "games": 152591,
+          "winRate": 52.68,
+          "pickRate": 0.28
+        }
+      }
+    },
+    "the collector": {
+      "id": "6676",
+      "name": "The Collector",
+      "all": {
+        "games": 44245732,
+        "winRate": 49.18,
+        "pickRate": 20.19
+      },
+      "slots": {
+        "1": {
+          "games": 23882399,
+          "winRate": 49.61,
+          "pickRate": 10.9
+        },
+        "2": {
+          "games": 12202206,
+          "winRate": 49.09,
+          "pickRate": 5.59
+        },
+        "3": {
+          "games": 4825132,
+          "winRate": 48.03,
+          "pickRate": 2.3
+        },
+        "4": {
+          "games": 1966398,
+          "winRate": 48.09,
+          "pickRate": 1.09
+        },
+        "5": {
+          "games": 932485,
+          "winRate": 48.33,
+          "pickRate": 0.69
+        },
+        "6": {
+          "games": 437112,
+          "winRate": 48.18,
+          "pickRate": 0.55
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 20367829,
+          "winRate": 49.73,
+          "pickRate": 35.21
+        },
+        "fighter": {
+          "games": 13975132,
+          "winRate": 50.36,
+          "pickRate": 19.53
+        },
+        "mage": {
+          "games": 7253707,
+          "winRate": 48.03,
+          "pickRate": 7.44
+        },
+        "marksman": {
+          "games": 26513981,
+          "winRate": 48.96,
+          "pickRate": 45.8
+        },
+        "support": {
+          "games": 1840593,
+          "winRate": 44.26,
+          "pickRate": 3.85
+        },
+        "tank": {
+          "games": 2549955,
+          "winRate": 47.43,
+          "pickRate": 4.69
+        }
+      }
+    },
+    "thornmail": {
+      "id": "3075",
+      "name": "Thornmail",
+      "all": {
+        "games": 15824408,
+        "winRate": 49.3,
+        "pickRate": 7.22
+      },
+      "slots": {
+        "1": {
+          "games": 1587556,
+          "winRate": 58.68,
+          "pickRate": 0.72
+        },
+        "2": {
+          "games": 2117893,
+          "winRate": 53.28,
+          "pickRate": 0.97
+        },
+        "3": {
+          "games": 3078395,
+          "winRate": 49.68,
+          "pickRate": 1.47
+        },
+        "4": {
+          "games": 4034269,
+          "winRate": 47.45,
+          "pickRate": 2.23
+        },
+        "5": {
+          "games": 3306751,
+          "winRate": 46.17,
+          "pickRate": 2.46
+        },
+        "6": {
+          "games": 1699544,
+          "winRate": 45.34,
+          "pickRate": 2.15
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 1024351,
+          "winRate": 55.63,
+          "pickRate": 1.77
+        },
+        "fighter": {
+          "games": 6912009,
+          "winRate": 50.27,
+          "pickRate": 9.66
+        },
+        "mage": {
+          "games": 2678536,
+          "winRate": 47.7,
+          "pickRate": 2.75
+        },
+        "marksman": {
+          "games": 82104,
+          "winRate": 48.27,
+          "pickRate": 0.14
+        },
+        "support": {
+          "games": 5155213,
+          "winRate": 48.31,
+          "pickRate": 10.78
+        },
+        "tank": {
+          "games": 13492021,
+          "winRate": 49.04,
+          "pickRate": 24.84
+        }
+      }
+    },
+    "titanic hydra": {
+      "id": "3748",
+      "name": "Titanic Hydra",
+      "all": {
+        "games": 3369243,
+        "winRate": 50.09,
+        "pickRate": 1.54
+      },
+      "slots": {
+        "1": {
+          "games": 199505,
+          "winRate": 50.59,
+          "pickRate": 0.09
+        },
+        "2": {
+          "games": 694129,
+          "winRate": 49.46,
+          "pickRate": 0.32
+        },
+        "3": {
+          "games": 720150,
+          "winRate": 49.17,
+          "pickRate": 0.34
+        },
+        "4": {
+          "games": 763289,
+          "winRate": 50.67,
+          "pickRate": 0.42
+        },
+        "5": {
+          "games": 616232,
+          "winRate": 50.83,
+          "pickRate": 0.46
+        },
+        "6": {
+          "games": 375938,
+          "winRate": 50.32,
+          "pickRate": 0.47
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 980426,
+          "winRate": 49.93,
+          "pickRate": 1.69
+        },
+        "fighter": {
+          "games": 2304730,
+          "winRate": 50.44,
+          "pickRate": 3.22
+        },
+        "mage": {
+          "games": 671272,
+          "winRate": 49.4,
+          "pickRate": 0.69
+        },
+        "marksman": {
+          "games": 99135,
+          "winRate": 45.55,
+          "pickRate": 0.17
+        },
+        "support": {
+          "games": 107864,
+          "winRate": 47.29,
+          "pickRate": 0.23
+        },
+        "tank": {
+          "games": 2086945,
+          "winRate": 50.15,
+          "pickRate": 3.84
+        }
+      }
+    },
+    "trinity force": {
+      "id": "3078",
+      "name": "Trinity Force",
+      "all": {
+        "games": 5442870,
+        "winRate": 51.11,
+        "pickRate": 2.48
+      },
+      "slots": {
+        "1": {
+          "games": 3018054,
+          "winRate": 51.55,
+          "pickRate": 1.38
+        },
+        "2": {
+          "games": 1089226,
+          "winRate": 51.2,
+          "pickRate": 0.5
+        },
+        "3": {
+          "games": 601429,
+          "winRate": 50.1,
+          "pickRate": 0.29
+        },
+        "4": {
+          "games": 350237,
+          "winRate": 49.91,
+          "pickRate": 0.19
+        },
+        "5": {
+          "games": 238459,
+          "winRate": 50.05,
+          "pickRate": 0.18
+        },
+        "6": {
+          "games": 145465,
+          "winRate": 49.86,
+          "pickRate": 0.18
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 1491093,
+          "winRate": 52.99,
+          "pickRate": 2.58
+        },
+        "fighter": {
+          "games": 3976946,
+          "winRate": 52.19,
+          "pickRate": 5.56
+        },
+        "mage": {
+          "games": 1373569,
+          "winRate": 48.05,
+          "pickRate": 1.41
+        },
+        "marksman": {
+          "games": 1435933,
+          "winRate": 48.2,
+          "pickRate": 2.48
+        },
+        "support": {
+          "games": 15974,
+          "winRate": 45.64,
+          "pickRate": 0.03
+        },
+        "tank": {
+          "games": 1739703,
+          "winRate": 50.88,
+          "pickRate": 3.2
+        }
+      }
+    },
+    "ultra hydra": {
+      "id": "226668",
+      "name": "Ultra Hydra",
+      "all": {
+        "games": 4181038,
+        "winRate": 54.87,
+        "pickRate": 1.91
+      },
+      "slots": {
+        "1": {
+          "games": 161952,
+          "winRate": 64.31,
+          "pickRate": 0.07
+        },
+        "2": {
+          "games": 626154,
+          "winRate": 57.62,
+          "pickRate": 0.29
+        },
+        "3": {
+          "games": 1031612,
+          "winRate": 55.91,
+          "pickRate": 0.49
+        },
+        "4": {
+          "games": 1035536,
+          "winRate": 53.82,
+          "pickRate": 0.57
+        },
+        "5": {
+          "games": 728067,
+          "winRate": 52.1,
+          "pickRate": 0.54
+        },
+        "6": {
+          "games": 597717,
+          "winRate": 52.86,
+          "pickRate": 0.75
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 1803307,
+          "winRate": 56.6,
+          "pickRate": 3.12
+        },
+        "fighter": {
+          "games": 2613651,
+          "winRate": 56.35,
+          "pickRate": 3.65
+        },
+        "mage": {
+          "games": 432978,
+          "winRate": 52.19,
+          "pickRate": 0.44
+        },
+        "marksman": {
+          "games": 1151675,
+          "winRate": 51.98,
+          "pickRate": 1.99
+        },
+        "support": {
+          "games": 142176,
+          "winRate": 49.07,
+          "pickRate": 0.3
+        },
+        "tank": {
+          "games": 1158559,
+          "winRate": 53.84,
+          "pickRate": 2.13
+        }
+      }
+    },
+    "unending despair": {
+      "id": "2502",
+      "name": "Unending Despair",
+      "all": {
+        "games": 19006681,
+        "winRate": 50.32,
+        "pickRate": 8.67
+      },
+      "slots": {
+        "1": {
+          "games": 202443,
+          "winRate": 52.55,
+          "pickRate": 0.09
+        },
+        "2": {
+          "games": 5732210,
+          "winRate": 50.96,
+          "pickRate": 2.63
+        },
+        "3": {
+          "games": 6339243,
+          "winRate": 50.16,
+          "pickRate": 3.02
+        },
+        "4": {
+          "games": 3788504,
+          "winRate": 50.18,
+          "pickRate": 2.1
+        },
+        "5": {
+          "games": 2013455,
+          "winRate": 49.69,
+          "pickRate": 1.5
+        },
+        "6": {
+          "games": 930826,
+          "winRate": 49.01,
+          "pickRate": 1.18
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 1082547,
+          "winRate": 51.04,
+          "pickRate": 1.87
+        },
+        "fighter": {
+          "games": 7306601,
+          "winRate": 50.57,
+          "pickRate": 10.21
+        },
+        "mage": {
+          "games": 3837793,
+          "winRate": 48.98,
+          "pickRate": 3.94
+        },
+        "marksman": {
+          "games": 22811,
+          "winRate": 46.42,
+          "pickRate": 0.04
+        },
+        "support": {
+          "games": 7314576,
+          "winRate": 50.33,
+          "pickRate": 15.3
+        },
+        "tank": {
+          "games": 16081593,
+          "winRate": 50.51,
+          "pickRate": 29.61
+        }
+      }
+    },
+    "void staff": {
+      "id": "3135",
+      "name": "Void Staff",
+      "all": {
+        "games": 18314199,
+        "winRate": 48.78,
+        "pickRate": 8.36
+      },
+      "slots": {
+        "1": {
+          "games": 525563,
+          "winRate": 52.38,
+          "pickRate": 0.24
+        },
+        "2": {
+          "games": 340081,
+          "winRate": 49.42,
+          "pickRate": 0.16
+        },
+        "3": {
+          "games": 1666613,
+          "winRate": 48.9,
+          "pickRate": 0.8
+        },
+        "4": {
+          "games": 4724212,
+          "winRate": 48.59,
+          "pickRate": 2.62
+        },
+        "5": {
+          "games": 6996848,
+          "winRate": 48.52,
+          "pickRate": 5.21
+        },
+        "6": {
+          "games": 4060882,
+          "winRate": 48.87,
+          "pickRate": 5.13
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 4701887,
+          "winRate": 49.53,
+          "pickRate": 8.13
+        },
+        "fighter": {
+          "games": 2393726,
+          "winRate": 50.43,
+          "pickRate": 3.35
+        },
+        "mage": {
+          "games": 15993985,
+          "winRate": 48.72,
+          "pickRate": 16.4
+        },
+        "marksman": {
+          "games": 2427661,
+          "winRate": 50.68,
+          "pickRate": 4.19
+        },
+        "support": {
+          "games": 4500195,
+          "winRate": 46.87,
+          "pickRate": 9.41
+        },
+        "tank": {
+          "games": 1730054,
+          "winRate": 47.48,
+          "pickRate": 3.19
+        }
+      }
+    },
+    "voltaic cyclosword": {
+      "id": "6699",
+      "name": "Voltaic Cyclosword",
+      "all": {
+        "games": 7078111,
+        "winRate": 50.06,
+        "pickRate": 3.23
+      },
+      "slots": {
+        "1": {
+          "games": 334831,
+          "winRate": 50.12,
+          "pickRate": 0.15
+        },
+        "2": {
+          "games": 1451322,
+          "winRate": 50.52,
+          "pickRate": 0.67
+        },
+        "3": {
+          "games": 1834475,
+          "winRate": 49.52,
+          "pickRate": 0.88
+        },
+        "4": {
+          "games": 1471034,
+          "winRate": 49.56,
+          "pickRate": 0.81
+        },
+        "5": {
+          "games": 1218485,
+          "winRate": 50.26,
+          "pickRate": 0.91
+        },
+        "6": {
+          "games": 767964,
+          "winRate": 51.12,
+          "pickRate": 0.97
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 5497312,
+          "winRate": 50.14,
+          "pickRate": 9.5
+        },
+        "fighter": {
+          "games": 2861012,
+          "winRate": 51.05,
+          "pickRate": 4.0
+        },
+        "mage": {
+          "games": 244749,
+          "winRate": 50.39,
+          "pickRate": 0.25
+        },
+        "marksman": {
+          "games": 1185718,
+          "winRate": 50.01,
+          "pickRate": 2.05
+        },
+        "support": {
+          "games": 459483,
+          "winRate": 49.11,
+          "pickRate": 0.96
+        },
+        "tank": {
+          "games": 419460,
+          "winRate": 49.46,
+          "pickRate": 0.77
+        }
+      }
+    },
+    "warmog's armor": {
+      "id": "3083",
+      "name": "Warmog's Armor",
+      "all": {
+        "games": 24209846,
+        "winRate": 50.43,
+        "pickRate": 11.05
+      },
+      "slots": {
+        "1": {
+          "games": 264024,
+          "winRate": 49.91,
+          "pickRate": 0.12
+        },
+        "2": {
+          "games": 10435078,
+          "winRate": 50.8,
+          "pickRate": 4.78
+        },
+        "3": {
+          "games": 6473297,
+          "winRate": 50.37,
+          "pickRate": 3.09
+        },
+        "4": {
+          "games": 3755673,
+          "winRate": 50.56,
+          "pickRate": 2.08
+        },
+        "5": {
+          "games": 2172152,
+          "winRate": 49.61,
+          "pickRate": 1.62
+        },
+        "6": {
+          "games": 1109622,
+          "winRate": 48.64,
+          "pickRate": 1.4
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 1032985,
+          "winRate": 49.76,
+          "pickRate": 1.79
+        },
+        "fighter": {
+          "games": 9449935,
+          "winRate": 50.69,
+          "pickRate": 13.21
+        },
+        "mage": {
+          "games": 5117289,
+          "winRate": 48.49,
+          "pickRate": 5.25
+        },
+        "marksman": {
+          "games": 72486,
+          "winRate": 45.65,
+          "pickRate": 0.13
+        },
+        "support": {
+          "games": 9279779,
+          "winRate": 50.73,
+          "pickRate": 19.41
+        },
+        "tank": {
+          "games": 20380165,
+          "winRate": 50.8,
+          "pickRate": 37.52
+        }
+      }
+    },
+    "whispering circlet": {
+      "id": "2526",
+      "name": "Whispering Circlet",
+      "all": {
+        "games": 3345496,
+        "winRate": 52.51,
+        "pickRate": 1.53
+      },
+      "slots": {
+        "1": {
+          "games": 541015,
+          "winRate": 52.98,
+          "pickRate": 0.25
+        },
+        "2": {
+          "games": 1395604,
+          "winRate": 53.76,
+          "pickRate": 0.64
+        },
+        "3": {
+          "games": 752505,
+          "winRate": 51.81,
+          "pickRate": 0.36
+        },
+        "4": {
+          "games": 362949,
+          "winRate": 50.64,
+          "pickRate": 0.2
+        },
+        "5": {
+          "games": 194189,
+          "winRate": 49.89,
+          "pickRate": 0.14
+        },
+        "6": {
+          "games": 99234,
+          "winRate": 49.77,
+          "pickRate": 0.13
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 11505,
+          "winRate": 48.26,
+          "pickRate": 0.02
+        },
+        "fighter": {
+          "games": 7867,
+          "winRate": 49.27,
+          "pickRate": 0.01
+        },
+        "mage": {
+          "games": 3251374,
+          "winRate": 52.48,
+          "pickRate": 3.33
+        },
+        "marksman": {
+          "games": 57509,
+          "winRate": 54.49,
+          "pickRate": 0.1
+        },
+        "support": {
+          "games": 3281924,
+          "winRate": 52.53,
+          "pickRate": 6.86
+        },
+        "tank": {
+          "games": 38027,
+          "winRate": 52.17,
+          "pickRate": 0.07
+        }
+      }
+    },
+    "winter's approach": {
+      "id": "3119",
+      "name": "Winter's Approach",
+      "all": {
+        "games": 5790015,
+        "winRate": 49.92,
+        "pickRate": 2.64
+      },
+      "slots": {
+        "1": {
+          "games": 331183,
+          "winRate": 50.22,
+          "pickRate": 0.15
+        },
+        "2": {
+          "games": 1256115,
+          "winRate": 48.84,
+          "pickRate": 0.58
+        },
+        "3": {
+          "games": 1422057,
+          "winRate": 50.26,
+          "pickRate": 0.68
+        },
+        "4": {
+          "games": 1289143,
+          "winRate": 50.89,
+          "pickRate": 0.71
+        },
+        "5": {
+          "games": 973941,
+          "winRate": 49.99,
+          "pickRate": 0.73
+        },
+        "6": {
+          "games": 517576,
+          "winRate": 48.81,
+          "pickRate": 0.65
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 206023,
+          "winRate": 51.51,
+          "pickRate": 0.36
+        },
+        "fighter": {
+          "games": 687637,
+          "winRate": 48.73,
+          "pickRate": 0.96
+        },
+        "mage": {
+          "games": 2649783,
+          "winRate": 51.15,
+          "pickRate": 2.72
+        },
+        "marksman": {
+          "games": 39320,
+          "winRate": 46.47,
+          "pickRate": 0.07
+        },
+        "support": {
+          "games": 2806763,
+          "winRate": 48.72,
+          "pickRate": 5.87
+        },
+        "tank": {
+          "games": 3551433,
+          "winRate": 48.95,
+          "pickRate": 6.54
+        }
+      }
+    },
+    "wit's end": {
+      "id": "3091",
+      "name": "Wit's End",
+      "all": {
+        "games": 3207724,
+        "winRate": 51.35,
+        "pickRate": 1.46
+      },
+      "slots": {
+        "1": {
+          "games": 47047,
+          "winRate": 53.07,
+          "pickRate": 0.02
+        },
+        "2": {
+          "games": 237109,
+          "winRate": 52.02,
+          "pickRate": 0.11
+        },
+        "3": {
+          "games": 620455,
+          "winRate": 51.1,
+          "pickRate": 0.3
+        },
+        "4": {
+          "games": 892767,
+          "winRate": 51.55,
+          "pickRate": 0.49
+        },
+        "5": {
+          "games": 843411,
+          "winRate": 51.28,
+          "pickRate": 0.63
+        },
+        "6": {
+          "games": 566935,
+          "winRate": 50.99,
+          "pickRate": 0.72
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 1598570,
+          "winRate": 52.24,
+          "pickRate": 2.76
+        },
+        "fighter": {
+          "games": 1722643,
+          "winRate": 52.46,
+          "pickRate": 2.41
+        },
+        "mage": {
+          "games": 636499,
+          "winRate": 50.36,
+          "pickRate": 0.65
+        },
+        "marksman": {
+          "games": 1342602,
+          "winRate": 50.1,
+          "pickRate": 2.32
+        },
+        "support": {
+          "games": 137739,
+          "winRate": 46.47,
+          "pickRate": 0.29
+        },
+        "tank": {
+          "games": 345969,
+          "winRate": 48.94,
+          "pickRate": 0.64
+        }
+      }
+    },
+    "wooglet's witchcap": {
+      "id": "228002",
+      "name": "Wooglet's Witchcap",
+      "all": {
+        "games": 4001205,
+        "winRate": 52.38,
+        "pickRate": 1.83
+      },
+      "slots": {
+        "1": {
+          "games": 47845,
+          "winRate": 67.49,
+          "pickRate": 0.02
+        },
+        "2": {
+          "games": 355164,
+          "winRate": 55.15,
+          "pickRate": 0.16
+        },
+        "3": {
+          "games": 780721,
+          "winRate": 54.51,
+          "pickRate": 0.37
+        },
+        "4": {
+          "games": 1004298,
+          "winRate": 52.75,
+          "pickRate": 0.56
+        },
+        "5": {
+          "games": 897569,
+          "winRate": 50.73,
+          "pickRate": 0.67
+        },
+        "6": {
+          "games": 915608,
+          "winRate": 49.94,
+          "pickRate": 1.16
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 740262,
+          "winRate": 54.46,
+          "pickRate": 1.28
+        },
+        "fighter": {
+          "games": 573265,
+          "winRate": 55.29,
+          "pickRate": 0.8
+        },
+        "mage": {
+          "games": 3463273,
+          "winRate": 52.49,
+          "pickRate": 3.55
+        },
+        "marksman": {
+          "games": 572352,
+          "winRate": 53.44,
+          "pickRate": 0.99
+        },
+        "support": {
+          "games": 1175985,
+          "winRate": 50.19,
+          "pickRate": 2.46
+        },
+        "tank": {
+          "games": 425874,
+          "winRate": 49.92,
+          "pickRate": 0.78
+        }
+      }
+    },
+    "youmuu's ghostblade": {
+      "id": "3142",
+      "name": "Youmuu's Ghostblade",
+      "all": {
+        "games": 1299283,
+        "winRate": 50.51,
+        "pickRate": 0.59
+      },
+      "slots": {
+        "1": {
+          "games": 54113,
+          "winRate": 48.45,
+          "pickRate": 0.02
+        },
+        "2": {
+          "games": 81103,
+          "winRate": 48.41,
+          "pickRate": 0.04
+        },
+        "3": {
+          "games": 152882,
+          "winRate": 49.1,
+          "pickRate": 0.07
+        },
+        "4": {
+          "games": 273736,
+          "winRate": 49.25,
+          "pickRate": 0.15
+        },
+        "5": {
+          "games": 351167,
+          "winRate": 50.82,
+          "pickRate": 0.26
+        },
+        "6": {
+          "games": 386282,
+          "winRate": 52.4,
+          "pickRate": 0.49
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 802400,
+          "winRate": 50.78,
+          "pickRate": 1.39
+        },
+        "fighter": {
+          "games": 362638,
+          "winRate": 51.59,
+          "pickRate": 0.51
+        },
+        "mage": {
+          "games": 179452,
+          "winRate": 49.04,
+          "pickRate": 0.18
+        },
+        "marksman": {
+          "games": 358738,
+          "winRate": 50.8,
+          "pickRate": 0.62
+        },
+        "support": {
+          "games": 303844,
+          "winRate": 48.2,
+          "pickRate": 0.64
+        },
+        "tank": {
+          "games": 149823,
+          "winRate": 50.3,
+          "pickRate": 0.28
+        }
+      }
+    },
+    "yun tal wildarrows": {
+      "id": "3032",
+      "name": "Yun Tal Wildarrows",
+      "all": {
+        "games": 9178350,
+        "winRate": 51.67,
+        "pickRate": 4.19
+      },
+      "slots": {
+        "1": {
+          "games": 5719146,
+          "winRate": 52.07,
+          "pickRate": 2.61
+        },
+        "2": {
+          "games": 1618678,
+          "winRate": 52.58,
+          "pickRate": 0.74
+        },
+        "3": {
+          "games": 767004,
+          "winRate": 49.97,
+          "pickRate": 0.37
+        },
+        "4": {
+          "games": 452960,
+          "winRate": 49.18,
+          "pickRate": 0.25
+        },
+        "5": {
+          "games": 363775,
+          "winRate": 49.49,
+          "pickRate": 0.27
+        },
+        "6": {
+          "games": 256787,
+          "winRate": 49.59,
+          "pickRate": 0.32
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 4085789,
+          "winRate": 54.68,
+          "pickRate": 7.06
+        },
+        "fighter": {
+          "games": 2854976,
+          "winRate": 57.86,
+          "pickRate": 3.99
+        },
+        "mage": {
+          "games": 403898,
+          "winRate": 48.15,
+          "pickRate": 0.41
+        },
+        "marksman": {
+          "games": 6266362,
+          "winRate": 48.9,
+          "pickRate": 10.82
+        },
+        "support": {
+          "games": 555960,
+          "winRate": 46.81,
+          "pickRate": 1.16
+        },
+        "tank": {
+          "games": 93917,
+          "winRate": 47.45,
+          "pickRate": 0.17
+        }
+      }
+    },
+    "zeke's convergence": {
+      "id": "3050",
+      "name": "Zeke's Convergence",
+      "all": {
+        "games": 264930,
+        "winRate": 51.56,
+        "pickRate": 0.12
+      },
+      "slots": {
+        "1": {
+          "games": 51659,
+          "winRate": 55.57,
+          "pickRate": 0.02
+        },
+        "2": {
+          "games": 49712,
+          "winRate": 52.1,
+          "pickRate": 0.02
+        },
+        "3": {
+          "games": 43233,
+          "winRate": 50.15,
+          "pickRate": 0.02
+        },
+        "4": {
+          "games": 39556,
+          "winRate": 50.1,
+          "pickRate": 0.02
+        },
+        "5": {
+          "games": 41339,
+          "winRate": 50.45,
+          "pickRate": 0.03
+        },
+        "6": {
+          "games": 39431,
+          "winRate": 49.79,
+          "pickRate": 0.05
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 4804,
+          "winRate": 50.73,
+          "pickRate": 0.01
+        },
+        "fighter": {
+          "games": 47041,
+          "winRate": 50.03,
+          "pickRate": 0.07
+        },
+        "mage": {
+          "games": 42978,
+          "winRate": 50.35,
+          "pickRate": 0.04
+        },
+        "marksman": {
+          "games": 3946,
+          "winRate": 44.25,
+          "pickRate": 0.01
+        },
+        "support": {
+          "games": 188783,
+          "winRate": 52.06,
+          "pickRate": 0.39
+        },
+        "tank": {
+          "games": 189842,
+          "winRate": 52.41,
+          "pickRate": 0.35
+        }
+      }
+    },
+    "zhonya's hourglass": {
+      "id": "3157",
+      "name": "Zhonya's Hourglass",
+      "all": {
+        "games": 11919419,
+        "winRate": 47.21,
+        "pickRate": 5.44
+      },
+      "slots": {
+        "1": {
+          "games": 244775,
+          "winRate": 48.27,
+          "pickRate": 0.11
+        },
+        "2": {
+          "games": 1216277,
+          "winRate": 48.93,
+          "pickRate": 0.56
+        },
+        "3": {
+          "games": 2261711,
+          "winRate": 47.44,
+          "pickRate": 1.08
+        },
+        "4": {
+          "games": 2893136,
+          "winRate": 46.71,
+          "pickRate": 1.6
+        },
+        "5": {
+          "games": 2877382,
+          "winRate": 46.65,
+          "pickRate": 2.14
+        },
+        "6": {
+          "games": 2426138,
+          "winRate": 47.31,
+          "pickRate": 3.06
+        }
+      },
+      "roles": {
+        "assassin": {
+          "games": 3013824,
+          "winRate": 48.23,
+          "pickRate": 5.21
+        },
+        "fighter": {
+          "games": 2120051,
+          "winRate": 49.23,
+          "pickRate": 2.96
+        },
+        "mage": {
+          "games": 10193494,
+          "winRate": 47.0,
+          "pickRate": 10.45
+        },
+        "marksman": {
+          "games": 947868,
+          "winRate": 47.71,
+          "pickRate": 1.64
+        },
+        "support": {
+          "games": 4003160,
+          "winRate": 46.05,
+          "pickRate": 8.37
+        },
+        "tank": {
+          "games": 709271,
+          "winRate": 47.04,
+          "pickRate": 1.31
+        }
+      }
+    }
+  },
+  "unknownItemIds": [],
+  "rarity": {
+    "stages": {
+      "1": {
+        "games": 22637199,
+        "odds": {
+          "silver": 12.07,
+          "gold": 60.09,
+          "prismatic": 27.84
+        }
+      },
+      "2": {
+        "games": 22277260,
+        "odds": {
+          "silver": 30.01,
+          "gold": 44.49,
+          "prismatic": 25.49
+        }
+      },
+      "3": {
+        "games": 21798687,
+        "odds": {
+          "silver": 30.15,
+          "gold": 44.28,
+          "prismatic": 25.58
+        }
+      },
+      "4": {
+        "games": 18668862,
+        "odds": {
+          "silver": 30.9,
+          "gold": 45.38,
+          "prismatic": 23.72
+        }
+      }
+    },
+    "next": {
+      "1-2": {
+        "silver": {
+          "games": 2650384,
+          "odds": {
+            "silver": 4.89,
+            "gold": 56.26,
+            "prismatic": 38.84
+          }
+        },
+        "gold": {
+          "games": 13403688,
+          "odds": {
+            "silver": 33.62,
+            "gold": 40.33,
+            "prismatic": 26.04
+          }
+        },
+        "prismatic": {
+          "games": 6223188,
+          "odds": {
+            "silver": 32.94,
+            "gold": 48.44,
+            "prismatic": 18.62
+          }
+        }
+      },
+      "2-3": {
+        "silver": {
+          "games": 6512577,
+          "odds": {
+            "silver": 27.79,
+            "gold": 42.19,
+            "prismatic": 30.02
+          }
+        },
+        "gold": {
+          "games": 9695709,
+          "odds": {
+            "silver": 28.77,
+            "gold": 43.62,
+            "prismatic": 27.61
+          }
+        },
+        "prismatic": {
+          "games": 5590401,
+          "odds": {
+            "silver": 35.28,
+            "gold": 47.85,
+            "prismatic": 16.87
+          }
+        }
+      },
+      "3-4": {
+        "silver": {
+          "games": 5566176,
+          "odds": {
+            "silver": 34.96,
+            "gold": 38.55,
+            "prismatic": 26.49
+          }
+        },
+        "gold": {
+          "games": 8305868,
+          "odds": {
+            "silver": 26.18,
+            "gold": 49.41,
+            "prismatic": 24.41
+          }
+        },
+        "prismatic": {
+          "games": 4796818,
+          "odds": {
+            "silver": 34.36,
+            "gold": 46.33,
+            "prismatic": 19.32
+          }
+        }
+      }
+    }
+  },
+  "maps": [
+    {
+      "id": 1,
+      "slug": "howling-abyss",
+      "games": 23177263,
+      "share": 100.0,
+      "blueWinRate": 52.06,
+      "redWinRate": 47.94,
+      "durationSeconds": 1011
+    }
+  ]
+}
