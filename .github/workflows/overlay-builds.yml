@@ -1,0 +1,124 @@
+name: Overlay Builds
+
+# Every overlay change is built for both systems the overlay ships on, on the
+# self-hosted Mac mini (GitHub's Windows runners need paid Actions minutes):
+#   - macOS: the Rust tests run natively and the .app is bundled;
+#   - Windows: cross-compiled with cargo-xwin, exactly as release-overlay.yml
+#     builds the published installer, then the NSIS installer is audited.
+# Both builds are unsigned and nothing is uploaded or published; signing and
+# publishing stay in release-overlay.yml. One-time runner setup, as the `ci`
+# user: scripts/setup-overlay-cross-build.sh.
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - ".github/workflows/overlay-builds.yml"
+      - "data/internal/**"
+      - "overlay/**"
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/overlay-builds.yml"
+      - "data/internal/**"
+      - "overlay/**"
+
+concurrency:
+  group: overlay-builds-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  build-overlay:
+    name: Build overlay (Windows + macOS)
+    runs-on: [self-hosted, macOS, wasfun-ci]
+    timeout-minutes: 90
+    env:
+      WINDOWS_TARGET: x86_64-pc-windows-msvc
+      # makensis aborts with std::bad_alloc under the C locale the runner
+      # service starts with.
+      LANG: en_US.UTF-8
+      LC_ALL: en_US.UTF-8
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5.0.1
+
+      - name: Check build toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          # The runner's launchd service has a bare PATH; add the ci user's
+          # rustup/cargo and Homebrew's LLVM (clang-cl, lld-link, llvm-rc).
+          for dir in "$HOME/.cargo/bin" /opt/homebrew/bin /opt/homebrew/opt/llvm/bin /opt/homebrew/opt/lld/bin; do
+            [ -d "$dir" ] && echo "$dir" >> "$GITHUB_PATH" && export PATH="$dir:$PATH"
+          done
+          missing=""
+          for tool in node npm cargo rustup cargo-xwin makensis clang-cl lld-link; do
+            command -v "$tool" >/dev/null || missing="$missing $tool"
+          done
+          rustup target list --installed | grep -qx "$WINDOWS_TARGET" || missing="$missing rust-target:$WINDOWS_TARGET"
+          if [ -n "$missing" ]; then
+            echo "::error title=Overlay build toolchain::missing:$missing. Run scripts/setup-overlay-cross-build.sh as the ci user on the Mac mini."
+            exit 1
+          fi
+          node --version; cargo --version; cargo xwin --version; makensis -VERSION
+
+      - name: Install root dependencies
+        run: npm ci
+
+      - name: Install overlay dependencies
+        working-directory: overlay
+        run: npm ci
+
+      - name: Run overlay tests
+        working-directory: overlay
+        run: npm test
+
+      - name: Build overlay renderer
+        working-directory: overlay
+        run: npm run build
+
+      - name: Audit renderer artifacts
+        working-directory: overlay
+        run: npm run audit:windows-artifact
+
+      - name: Run Rust tests (macOS)
+        working-directory: overlay/src-tauri
+        run: cargo test
+
+      - name: Type-check Rust tests (Windows)
+        working-directory: overlay/src-tauri
+        run: cargo xwin check --target "$WINDOWS_TARGET" --tests
+
+      # Unsigned: updater artifacts need the signing key, which only
+      # release-overlay.yml has. On a macOS host the CLI refuses
+      # `--bundles nsis`, so the bundle target is set in the config.
+      - name: Build Windows installer
+        working-directory: overlay
+        run: >-
+          npx tauri build --runner cargo-xwin --target "$WINDOWS_TARGET"
+          --config '{"bundle":{"targets":["nsis"],"createUpdaterArtifacts":false}}'
+
+      - name: Audit packaged artifacts
+        working-directory: overlay
+        run: npm run audit:windows-artifact
+
+      - name: Build macOS app
+        working-directory: overlay
+        run: >-
+          npx tauri build
+          --config '{"bundle":{"targets":["app"],"createUpdaterArtifacts":false}}'
+
+      - name: Check macOS app
+        working-directory: overlay/src-tauri/target/release/bundle/macos
+        shell: bash
+        run: |
+          set -euo pipefail
+          app="$(ls -d *.app | head -n 1)"
+          [ -n "$app" ] || { echo "::error title=macOS build::no .app bundle"; exit 1; }
+          file "$app/Contents/MacOS/"* | tee /dev/stderr | grep -q "Mach-O 64-bit executable arm64"
+          /usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$app/Contents/Info.plist"
