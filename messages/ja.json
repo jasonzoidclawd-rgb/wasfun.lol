@@ -27,6 +27,7 @@
     "sectionsNav": "セクション",
     "overlay": "オーバーレイ",
     "feedback": "改善にご協力ください",
+    "guides": "攻略記事",
     "signIn": "サインイン"
   },
   "home": {
@@ -186,6 +187,9 @@
     "metaDescriptionPartialPickRate": "ランダムミッド：メイヘムの全チャンピオンを、現行ティア、勝率、取得できる範囲のピック率、ローカライズ済みステータスで確認できます。",
     "metaDetailTitle": "{name} メイヘム ガイド：オーグメント・ブーツ・ビルド",
     "metaDetailDescription": "ランダムミッド：メイヘム パッチ{patch}の{name}：オーグメント評価、ブーツ、ビルド順と、試合中に使える選択画面。",
+    "metaLiveStats": "ランダムミッド：メイヘム パッチ{patch}の{name}：{tier}ティア、勝率{wr}、ピック率{pr}。",
+    "metaLiveAugments": "おすすめオーグメント：{augments}。",
+    "metaLiveTail": "ブーツ、ビルド順、試合中に使える選択画面も。",
     "augments": "ベストオーグメント",
     "builds": "推奨ビルド",
     "combos": "コンボシナジー",
@@ -355,6 +359,8 @@
     "metaDescription": "ランダムミッド：メイヘムの全オーグメントの全チャンピオン合計の勝率・採用率、レアリティ、パッチ変更、削除済みオーグメント。",
     "metaDetailTitle": "{name} オーグメントガイド",
     "metaDetailDescription": "{name} は {rarity} のランダムミッド：メイヘム オーグメントです。効果の文脈、パッチ状態、公開チャンピオン強力コンボを確認できます。",
+    "metaLiveStats": "ランダムミッド：メイヘム パッチ{patch}の{name}（{rarity}）：勝率{wr}、ピック率{pr}。",
+    "metaLiveTail": "効果、向いているチャンピオン、何ピック目に取るべきかを確認できます。",
     "search": "名前、セット、効果で検索...",
     "sortWinRate": "並び替え：勝率",
     "sortName": "並び替え：名前",
@@ -1847,5 +1853,22 @@
     "thanksBody": "いただいた報告はすべて読み、wasfun.lol の改善に役立てます。",
     "thanksHome": "ホームに戻る",
     "thanksAnother": "別の報告を送る"
+  },
+  "guides": {
+    "title": "攻略記事",
+    "metaTitle": "ランダムミッド：メイヘム攻略記事：オーグメント、ビルド、パッチ変更",
+    "metaDescription": "ランダムミッド：メイヘムのオーグメントとビルドの攻略記事。実際の試合データをもとに、各クラスで勝てるオーグメントと各パッチの変更点を解説します。",
+    "lead": "試合データをもとに書いたメイヘムのオーグメント・ビルド攻略です。記事内の表はデータ更新に合わせて変わります。",
+    "otherLanguage": "この言語の記事はまだありません。以下は英語版です。",
+    "published": "公開 {date}",
+    "updated": "更新 {date}",
+    "more": "ほかの記事",
+    "related": "関連記事",
+    "tableAugment": "オーグメント",
+    "tableWinRate": "勝率",
+    "tableVsClass": "クラス平均比",
+    "tableChampions": "チャンピオン数",
+    "tableCaption": "クラス平均（{role}）：{count} 体の合計勝率 {wr}%。表はデータ更新ごとに変わります。",
+    "tableUnavailable": "この統計は現在表示できません。"
   }
 }

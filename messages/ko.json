@@ -27,6 +27,7 @@
     "sectionsNav": "섹션",
     "overlay": "오버레이",
     "feedback": "개선에 참여하기",
+    "guides": "공략 글",
     "signIn": "로그인"
   },
   "home": {
@@ -186,6 +187,9 @@
     "metaDescriptionPartialPickRate": "모든 아수라장 챔피언의 실시간 티어, 승률, 제공되는 범위의 선택률, 현지화된 챔피언 스탯을 확인하세요.",
     "metaDetailTitle": "{name} 아수라장 공략: 증강, 신발, 빌드",
     "metaDetailDescription": "무작위 총력전: 아수라장 패치 {patch}의 {name}: 증강 등급, 신발, 빌드 순서와 게임 중 쓰는 선택 화면.",
+    "metaLiveStats": "무작위 총력전: 아수라장 패치 {patch}의 {name}: {tier} 티어, 승률 {wr}, 픽률 {pr}.",
+    "metaLiveAugments": "추천 증강: {augments}.",
+    "metaLiveTail": "신발, 빌드 순서와 게임 중 쓰는 선택 화면도 있습니다.",
     "augments": "최고 증강",
     "builds": "추천 빌드",
     "combos": "콤보 시너지",
@@ -355,6 +359,8 @@
     "metaDescription": "아수라장 모든 증강의 전체 챔피언 승률·선택률, 희귀도, 패치 변경, 삭제된 증강.",
     "metaDetailTitle": "{name} 증강 가이드",
     "metaDetailDescription": "{name}은 {rarity} 아수라장 증강입니다. 효과 맥락, 패치 상태, 공개 챔피언 강력 조합을 확인하세요.",
+    "metaLiveStats": "무작위 총력전: 아수라장 패치 {patch}의 {name}({rarity}): 승률 {wr}, 픽률 {pr}.",
+    "metaLiveTail": "효과, 추천 챔피언, 몇 번째 선택에서 고를지 확인하세요.",
     "search": "이름, 세트, 효과 검색...",
     "sortWinRate": "정렬: 승률",
     "sortName": "정렬: 이름",
@@ -1847,5 +1853,22 @@
     "thanksBody": "모든 제보를 읽고 wasfun.lol을 더 좋게 만드는 데 사용합니다.",
     "thanksHome": "홈으로",
     "thanksAnother": "다른 제보 보내기"
+  },
+  "guides": {
+    "title": "공략 글",
+    "metaTitle": "무작위 총력전: 아수라장 공략: 증강, 빌드, 패치 변경",
+    "metaDescription": "무작위 총력전: 아수라장 증강과 빌드 공략. 실제 경기 데이터로 각 직업이 어떤 증강으로 가장 많이 이기는지, 패치마다 무엇이 바뀌는지 정리합니다.",
+    "lead": "경기 데이터로 쓴 아수라장 증강·빌드 공략입니다. 글 속 표는 데이터와 함께 갱신됩니다.",
+    "otherLanguage": "이 언어로 된 글은 아직 없습니다. 아래는 영어판입니다.",
+    "published": "게시 {date}",
+    "updated": "수정 {date}",
+    "more": "다른 글",
+    "related": "관련 글",
+    "tableAugment": "증강",
+    "tableWinRate": "승률",
+    "tableVsClass": "직업 평균 대비",
+    "tableChampions": "챔피언 수",
+    "tableCaption": "직업 평균({role}): 챔피언 {count}명 합산 승률 {wr}%. 표는 데이터가 갱신될 때마다 바뀝니다.",
+    "tableUnavailable": "지금은 이 통계를 표시할 수 없습니다."
   }
 }

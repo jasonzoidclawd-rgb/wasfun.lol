@@ -27,6 +27,7 @@
     "sectionsNav": "Sections",
     "overlay": "Overlay",
     "feedback": "Help us improve",
+    "guides": "Guides",
     "signIn": "Sign in"
   },
   "footer": {
@@ -248,6 +249,9 @@
     "metaDescriptionPartialPickRate": "Browse every ARAM Mayhem champion with live tiers, win rates, pick rates where available, and localized champion stats.",
     "metaDetailTitle": "{name} ARAM Mayhem Guide: augments, boots and builds",
     "metaDetailDescription": "{name} in ARAM Mayhem patch {patch}: graded augments, boots and build orders, plus the Pick screen for your game.",
+    "metaLiveStats": "{name} in ARAM Mayhem patch {patch}: {tier} tier, {wr} win rate, {pr} pick rate.",
+    "metaLiveAugments": "Best augments: {augments}.",
+    "metaLiveTail": "Boots, build orders and the Pick screen for your game.",
     "augments": "Best Augments",
     "builds": "Recommended Build",
     "combos": "Combo Synergies",
@@ -436,6 +440,8 @@
     "metaDescription": "Every ARAM Mayhem augment with win and pick rates across all champions, rarity, patch changes and retired augments.",
     "metaDetailTitle": "{name} Augment Guide",
     "metaDetailDescription": "{name} is a {rarity} ARAM Mayhem augment. See effect context, patch status, and strongest public champion combos.",
+    "metaLiveStats": "{name} ({rarity}) in ARAM Mayhem patch {patch}: {wr} win rate, {pr} pick rate.",
+    "metaLiveTail": "See its effect, who should take it and at which pick.",
     "search": "Search name, set, or effect...",
     "sortWinRate": "Sort: Win Rate",
     "sortName": "Sort: Name",
@@ -1847,5 +1853,22 @@
     "thanksBody": "We read every report and use it to make wasfun.lol better.",
     "thanksHome": "Back to home",
     "thanksAnother": "Send another report"
+  },
+  "guides": {
+    "title": "Guides",
+    "metaTitle": "ARAM Mayhem guides: augments, builds and patch changes",
+    "metaDescription": "Guides to ARAM Mayhem augments and builds, written from live match data: which augments win for each champion class, and what each patch changes.",
+    "lead": "Augment and build guides for ARAM Mayhem, written from our match data. The tables in each guide update with the data.",
+    "otherLanguage": "No guides in this language yet. These are in English.",
+    "published": "Published {date}",
+    "updated": "Updated {date}",
+    "more": "More guides",
+    "related": "Guides",
+    "tableAugment": "Augment",
+    "tableWinRate": "Win rate",
+    "tableVsClass": "vs. class",
+    "tableChampions": "Champions",
+    "tableCaption": "Class average ({role}): {wr}% across {count} champions. The table updates with each data refresh.",
+    "tableUnavailable": "These statistics are not available right now."
   }
 }

@@ -27,6 +27,7 @@
     "sectionsNav": "Bereiche",
     "overlay": "Overlay",
     "feedback": "Hilf uns, besser zu werden",
+    "guides": "Guides",
     "signIn": "Anmelden"
   },
   "footer": {
@@ -248,6 +249,9 @@
     "metaDescriptionPartialPickRate": "Alle Champions in ARAM: Chaos mit aktuellen Tiers, Siegesraten, Pickraten (wo verfügbar) und lokalisierten Champion-Werten.",
     "metaDetailTitle": "{name}-Guide für ARAM: Chaos – Augmentierungen, Stiefel und Builds",
     "metaDetailDescription": "{name} in ARAM: Chaos, Patch {patch}: bewertete Augmentierungen, Stiefel und Kaufreihenfolgen sowie der Wahl-Bildschirm für dein Spiel.",
+    "metaLiveStats": "{name} in ARAM: Chaos, Patch {patch}: {tier}-Tier, {wr} Siegesrate, {pr} Pickrate.",
+    "metaLiveAugments": "Beste Augmentierungen: {augments}.",
+    "metaLiveTail": "Dazu Stiefel, Kaufreihenfolgen und der Wahl-Bildschirm für dein Spiel.",
     "augments": "Beste Augmentierungen",
     "builds": "Empfohlener Build",
     "combos": "Kombo-Synergien",
@@ -436,6 +440,8 @@
     "metaDescription": "Alle Augmentierungen in ARAM: Chaos mit Sieges- und Pickraten über alle Champions, Seltenheit, Patchänderungen und entfernten Augmentierungen.",
     "metaDetailTitle": "Guide zur Augmentierung {name}",
     "metaDetailDescription": "{name} ist eine Augmentierung der Seltenheit {rarity} in ARAM: Chaos. Sieh Effektkontext, Patchstatus und die stärksten öffentlichen Champion-Kombos.",
+    "metaLiveStats": "{name} ({rarity}) in ARAM: Chaos, Patch {patch}: {wr} Siegesrate, {pr} Pickrate.",
+    "metaLiveTail": "Sieh den Effekt, wer sie nehmen sollte und bei welcher Wahl.",
     "search": "Name, Set oder Effekt suchen …",
     "sortWinRate": "Sortieren: Siegesrate",
     "sortName": "Sortieren: Name",
@@ -1847,5 +1853,22 @@
     "thanksBody": "Wir lesen jede Meldung und machen wasfun.lol damit besser.",
     "thanksHome": "Zur Startseite",
     "thanksAnother": "Noch eine Meldung senden"
+  },
+  "guides": {
+    "title": "Guides",
+    "metaTitle": "ARAM: Chaos Guides: Augmentierungen, Builds und Patch-Änderungen",
+    "metaDescription": "Guides zu Augmentierungen und Builds in ARAM: Chaos, geschrieben aus echten Spieldaten: welche Augmentierungen für jede Champion-Klasse gewinnen und was jeder Patch ändert.",
+    "lead": "Guides zu Augmentierungen und Builds in ARAM: Chaos, geschrieben aus unseren Spieldaten. Die Tabellen in jedem Guide aktualisieren sich mit den Daten.",
+    "otherLanguage": "Noch keine Guides in dieser Sprache. Diese sind auf Englisch.",
+    "published": "Veröffentlicht am {date}",
+    "updated": "Aktualisiert am {date}",
+    "more": "Weitere Guides",
+    "related": "Guides",
+    "tableAugment": "Augmentierung",
+    "tableWinRate": "Siegesrate",
+    "tableVsClass": "vs. Klasse",
+    "tableChampions": "Champions",
+    "tableCaption": "Klassenschnitt ({role}): {wr} % über {count} Champions. Die Tabelle aktualisiert sich mit jeder Datenaktualisierung.",
+    "tableUnavailable": "Diese Statistiken sind gerade nicht verfügbar."
   }
 }

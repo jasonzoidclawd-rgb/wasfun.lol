@@ -27,6 +27,7 @@
     "sectionsNav": "Bölümler",
     "overlay": "Katman",
     "feedback": "Gelişmemize yardım et",
+    "guides": "Rehberler",
     "signIn": "Giriş yap"
   },
   "footer": {
@@ -248,6 +249,9 @@
     "metaDescriptionPartialPickRate": "Tüm ARAM: Şamata şampiyonlarına canlı kademeler, kazanma oranları, mevcut olduğunda seçilme oranları ve yerelleştirilmiş şampiyon istatistikleriyle göz at.",
     "metaDetailTitle": "{name} ARAM: Şamata Rehberi – eklentiler, botlar ve dizilimler",
     "metaDetailDescription": "ARAM: Şamata {patch} yamasında {name}: notlanmış eklentiler, botlar ve eşya sıraları, ayrıca oyunun için Seçim ekranı.",
+    "metaLiveStats": "ARAM: Şamata {patch} yamasında {name}: {tier} kademe, {wr} kazanma oranı, {pr} seçilme oranı.",
+    "metaLiveAugments": "En iyi eklentiler: {augments}.",
+    "metaLiveTail": "Ayrıca botlar, eşya sıraları ve oyunun için Seçim ekranı.",
     "augments": "En İyi Eklentiler",
     "builds": "Önerilen Dizilim",
     "combos": "Kombo Sinerjileri",
@@ -436,6 +440,8 @@
     "metaDescription": "Tüm ARAM: Şamata eklentileri: tüm şampiyonlardaki kazanma ve seçilme oranları, nadirlik, yama değişiklikleri ve kaldırılan eklentiler.",
     "metaDetailTitle": "{name} Eklenti Rehberi",
     "metaDetailDescription": "{name}, {rarity} nadirlikte bir ARAM: Şamata eklentisidir. Etki bağlamını, yama durumunu ve herkese açık en güçlü şampiyon kombolarını gör.",
+    "metaLiveStats": "ARAM: Şamata {patch} yamasında {name} ({rarity}): {wr} kazanma oranı, {pr} seçilme oranı.",
+    "metaLiveTail": "Etkisini, kimin alması gerektiğini ve hangi seçimde alınacağını gör.",
     "search": "Ad, set veya etki ara...",
     "sortWinRate": "Sırala: Kazanma Oranı",
     "sortName": "Sırala: Ad",
@@ -1847,5 +1853,22 @@
     "thanksBody": "Her bildirimi okuyor ve wasfun.lol'u daha iyi yapmak için kullanıyoruz.",
     "thanksHome": "Ana sayfaya dön",
     "thanksAnother": "Başka bir bildirim gönder"
+  },
+  "guides": {
+    "title": "Rehberler",
+    "metaTitle": "ARAM: Şamata rehberleri: eklentiler, dizilimler ve yama değişiklikleri",
+    "metaDescription": "Gerçek maç verileriyle yazılmış ARAM: Şamata eklenti ve dizilim rehberleri: her şampiyon sınıfında hangi eklentilerin kazandırdığı ve her yamanın neyi değiştirdiği.",
+    "lead": "Maç verilerimizle yazılmış ARAM: Şamata eklenti ve dizilim rehberleri. Her rehberdeki tablolar verilerle birlikte güncellenir.",
+    "otherLanguage": "Bu dilde henüz rehber yok. Bunlar İngilizce.",
+    "published": "Yayımlanma: {date}",
+    "updated": "Güncellenme: {date}",
+    "more": "Diğer rehberler",
+    "related": "Rehberler",
+    "tableAugment": "Eklenti",
+    "tableWinRate": "Kazanma oranı",
+    "tableVsClass": "sınıfa göre",
+    "tableChampions": "Şampiyonlar",
+    "tableCaption": "Sınıf ortalaması ({role}): {count} şampiyonda %{wr}. Tablo her veri güncellemesinde yenilenir.",
+    "tableUnavailable": "Bu istatistikler şu anda gösterilemiyor."
   }
 }

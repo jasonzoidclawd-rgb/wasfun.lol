@@ -27,6 +27,7 @@
     "sectionsNav": "Mục",
     "overlay": "Overlay",
     "feedback": "Giúp chúng tôi cải thiện",
+    "guides": "Bài hướng dẫn",
     "signIn": "Đăng nhập"
   },
   "footer": {
@@ -248,6 +249,9 @@
     "metaDescriptionPartialPickRate": "Xem mọi tướng ARAM Mayhem với bậc, tỉ lệ thắng trực tiếp, tỉ lệ chọn (khi có) và chỉ số tướng đã bản địa hóa.",
     "metaDetailTitle": "Hướng dẫn {name} ARAM Mayhem: Lõi Nâng Cấp, giày và lối lên đồ",
     "metaDetailDescription": "{name} trong ARAM Mayhem phiên bản {patch}: Lõi Nâng Cấp có xếp loại, giày và thứ tự lên đồ, cùng màn hình Chọn cho trận của bạn.",
+    "metaLiveStats": "{name} trong ARAM Mayhem phiên bản {patch}: hạng {tier}, tỉ lệ thắng {wr}, tỉ lệ chọn {pr}.",
+    "metaLiveAugments": "Lõi Nâng Cấp tốt nhất: {augments}.",
+    "metaLiveTail": "Kèm giày, thứ tự lên đồ và màn hình Chọn cho trận của bạn.",
     "augments": "Lõi Nâng Cấp tốt nhất",
     "builds": "Lối lên đồ đề xuất",
     "combos": "Combo cộng hưởng",
@@ -436,6 +440,8 @@
     "metaDescription": "Mọi Lõi Nâng Cấp ARAM Mayhem kèm tỉ lệ thắng và tỉ lệ chọn trên mọi tướng, độ hiếm, thay đổi theo phiên bản và các Lõi Nâng Cấp đã ngừng.",
     "metaDetailTitle": "Hướng dẫn Lõi Nâng Cấp {name}",
     "metaDetailDescription": "{name} là Lõi Nâng Cấp {rarity} trong ARAM Mayhem. Xem bối cảnh hiệu ứng, trạng thái phiên bản và các combo tướng công khai mạnh nhất.",
+    "metaLiveStats": "{name} ({rarity}) trong ARAM Mayhem phiên bản {patch}: tỉ lệ thắng {wr}, tỉ lệ chọn {pr}.",
+    "metaLiveTail": "Xem hiệu ứng, tướng nên chọn và nên lấy ở lượt chọn nào.",
     "search": "Tìm tên, bộ hoặc hiệu ứng...",
     "sortWinRate": "Sắp xếp: Tỉ lệ thắng",
     "sortName": "Sắp xếp: Tên",
@@ -1847,5 +1853,22 @@
     "thanksBody": "Chúng tôi đọc mọi góp ý và dùng chúng để làm wasfun.lol tốt hơn.",
     "thanksHome": "Về trang chủ",
     "thanksAnother": "Gửi góp ý khác"
+  },
+  "guides": {
+    "title": "Bài hướng dẫn",
+    "metaTitle": "Hướng dẫn ARAM Mayhem: Lõi Nâng Cấp, lối lên đồ và thay đổi phiên bản",
+    "metaDescription": "Hướng dẫn Lõi Nâng Cấp và lối lên đồ ARAM Mayhem viết từ dữ liệu trận đấu thật: Lõi Nâng Cấp nào thắng nhiều nhất cho từng lớp tướng và mỗi phiên bản thay đổi gì.",
+    "lead": "Hướng dẫn Lõi Nâng Cấp và lối lên đồ ARAM Mayhem viết từ dữ liệu trận đấu của chúng tôi. Bảng trong mỗi bài cập nhật theo dữ liệu.",
+    "otherLanguage": "Chưa có bài hướng dẫn bằng ngôn ngữ này. Các bài dưới đây bằng tiếng Anh.",
+    "published": "Đăng ngày {date}",
+    "updated": "Cập nhật ngày {date}",
+    "more": "Bài khác",
+    "related": "Bài hướng dẫn",
+    "tableAugment": "Lõi Nâng Cấp",
+    "tableWinRate": "Tỉ lệ thắng",
+    "tableVsClass": "so với lớp",
+    "tableChampions": "Số tướng",
+    "tableCaption": "Trung bình lớp ({role}): {wr}% trên {count} tướng. Bảng cập nhật theo mỗi lần làm mới dữ liệu.",
+    "tableUnavailable": "Hiện không thể hiển thị các số liệu này."
   }
 }

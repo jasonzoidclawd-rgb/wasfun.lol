@@ -27,6 +27,7 @@
     "sectionsNav": "Seções",
     "overlay": "Overlay",
     "feedback": "Ajude-nos a melhorar",
+    "guides": "Guias",
     "signIn": "Entrar"
   },
   "footer": {
@@ -248,6 +249,9 @@
     "metaDescriptionPartialPickRate": "Veja todos os campeões do ARAM: Desordem com tiers ao vivo, taxas de vitória, taxas de escolha quando disponíveis e atributos de campeão traduzidos.",
     "metaDetailTitle": "Guia de {name} no ARAM: Desordem – Aprimoramentos, botas e builds",
     "metaDetailDescription": "{name} na atualização {patch} do ARAM: Desordem: Aprimoramentos com nota, botas e ordem de build, além da tela de Escolha para a sua partida.",
+    "metaLiveStats": "{name} na atualização {patch} do ARAM: Desordem: tier {tier}, {wr} de vitórias, {pr} de escolha.",
+    "metaLiveAugments": "Melhores Aprimoramentos: {augments}.",
+    "metaLiveTail": "Além de botas, ordem de build e a tela de Escolha para a sua partida.",
     "augments": "Melhores Aprimoramentos",
     "builds": "Build recomendada",
     "combos": "Sinergias de combo",
@@ -436,6 +440,8 @@
     "metaDescription": "Todos os Aprimoramentos do ARAM: Desordem com taxas de vitória e de escolha em todos os campeões, raridade, mudanças por atualização e Aprimoramentos aposentados.",
     "metaDetailTitle": "Guia do Aprimoramento {name}",
     "metaDetailDescription": "{name} é um Aprimoramento de raridade {rarity} do ARAM: Desordem. Veja o contexto do efeito, o status na atualização e os combos públicos mais fortes com campeões.",
+    "metaLiveStats": "{name} ({rarity}) na atualização {patch} do ARAM: Desordem: {wr} de vitórias, {pr} de escolha.",
+    "metaLiveTail": "Veja o efeito, quem deve pegá-lo e em qual escolha.",
     "search": "Buscar nome, conjunto ou efeito...",
     "sortWinRate": "Ordenar: Taxa de vitória",
     "sortName": "Ordenar: Nome",
@@ -1847,5 +1853,22 @@
     "thanksBody": "Lemos todos os relatos e usamos cada um para melhorar o wasfun.lol.",
     "thanksHome": "Voltar ao início",
     "thanksAnother": "Enviar outro relato"
+  },
+  "guides": {
+    "title": "Guias",
+    "metaTitle": "Guias de ARAM: Desordem: Aprimoramentos, builds e mudanças de atualização",
+    "metaDescription": "Guias de Aprimoramentos e builds do ARAM: Desordem escritos com dados de partidas reais: quais Aprimoramentos vencem para cada classe e o que cada atualização muda.",
+    "lead": "Guias de Aprimoramentos e builds do ARAM: Desordem escritos com nossos dados de partidas. As tabelas de cada guia acompanham os dados.",
+    "otherLanguage": "Ainda não há guias neste idioma. Estes estão em inglês.",
+    "published": "Publicado em {date}",
+    "updated": "Atualizado em {date}",
+    "more": "Mais guias",
+    "related": "Guias",
+    "tableAugment": "Aprimoramento",
+    "tableWinRate": "Taxa de vitória",
+    "tableVsClass": "vs. classe",
+    "tableChampions": "Campeões",
+    "tableCaption": "Média da classe ({role}): {wr}% em {count} campeões. A tabela acompanha cada atualização dos dados.",
+    "tableUnavailable": "Estas estatísticas não estão disponíveis agora."
   }
 }

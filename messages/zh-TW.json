@@ -27,6 +27,7 @@
     "sectionsNav": "分區",
     "overlay": "覆蓋層",
     "feedback": "協助我們改善",
+    "guides": "攻略文章",
     "signIn": "登入"
   },
   "home": {
@@ -186,6 +187,9 @@
     "metaDescriptionPartialPickRate": "瀏覽所有隨機單中：大混戰英雄的即時階級、勝率、可取得的選用率與在地化英雄數據。",
     "metaDetailTitle": "{name} 大混戰（大亂鬥、海斗）攻略：增幅裝置與出裝",
     "metaDetailDescription": "{name} 在隨機單中：大混戰（大亂鬥、海斗）{patch} 版本：增幅裝置評級、鞋子與出裝順序，以及對局用的選擇畫面。",
+    "metaLiveStats": "{name} 在隨機單中：大混戰（大亂鬥、海斗）{patch} 版本：{tier} 級，勝率 {wr}，選用率 {pr}。",
+    "metaLiveAugments": "最佳增幅裝置：{augments}。",
+    "metaLiveTail": "另有鞋子、出裝順序與對局用的選擇畫面。",
     "augments": "最佳增幅裝置",
     "builds": "推薦出裝",
     "combos": "組合連攜",
@@ -355,6 +359,8 @@
     "metaDescription": "隨機單中：大混戰所有增幅裝置的全英雄勝率與選取率、稀有度、版本變更與已移除的增幅裝置。",
     "metaDetailTitle": "{name} 增幅裝置攻略",
     "metaDetailDescription": "{name} 是隨機單中：大混戰（大亂鬥、海斗）的{rarity}增幅裝置。查看效果脈絡、版本狀態與公開英雄強力組合。",
+    "metaLiveStats": "{name}（{rarity}）在隨機單中：大混戰（大亂鬥、海斗）{patch} 版本：勝率 {wr}，選用率 {pr}。",
+    "metaLiveTail": "查看效果、適合的英雄與第幾輪拿最好。",
     "search": "搜尋名稱、套組或效果...",
     "sortWinRate": "排序：勝率",
     "sortName": "排序：名稱",
@@ -1847,5 +1853,22 @@
     "thanksBody": "每一則回報我們都會看，並用來讓 wasfun.lol 變得更好。",
     "thanksHome": "回到首頁",
     "thanksAnother": "再送一則回報"
+  },
+  "guides": {
+    "title": "攻略文章",
+    "metaTitle": "隨機單中：大混戰（大亂鬥、海斗）攻略文章：增幅裝置、出裝與版本改動",
+    "metaDescription": "隨機單中：大混戰的增幅裝置與出裝攻略，依實際對局數據撰寫：各職業拿哪些增幅裝置贏得最多，以及每個版本改了什麼。",
+    "lead": "大混戰的增幅裝置與出裝攻略，依我們的對局數據撰寫。文章裡的表格會隨資料更新。",
+    "otherLanguage": "這個語言還沒有文章，以下是英文版。",
+    "published": "發布於 {date}",
+    "updated": "更新於 {date}",
+    "more": "更多文章",
+    "related": "相關文章",
+    "tableAugment": "增幅裝置",
+    "tableWinRate": "勝率",
+    "tableVsClass": "比職業平均",
+    "tableChampions": "英雄數",
+    "tableCaption": "職業平均（{role}）：{count} 位英雄合計勝率 {wr}%。表格隨每次資料更新。",
+    "tableUnavailable": "這些數據目前無法顯示。"
   }
 }

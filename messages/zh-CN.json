@@ -27,6 +27,7 @@
     "sectionsNav": "分区",
     "overlay": "覆盖层",
     "feedback": "帮助我们改进",
+    "guides": "攻略文章",
     "signIn": "登录"
   },
   "home": {
@@ -186,6 +187,9 @@
     "metaDescriptionPartialPickRate": "浏览所有海克斯大乱斗英雄的实时阶级、胜率、可获取的选取率与本地化英雄数据。",
     "metaDetailTitle": "{name} 海克斯大乱斗（海斗）攻略：强化符文、鞋子与出装",
     "metaDetailDescription": "{name} 在海克斯大乱斗（海斗）{patch} 版本：强化评级、鞋子与出装顺序，以及对局用的选择界面。",
+    "metaLiveStats": "{name} 在海克斯大乱斗（海斗）{patch} 版本：{tier} 级，胜率 {wr}，选用率 {pr}。",
+    "metaLiveAugments": "最佳强化符文：{augments}。",
+    "metaLiveTail": "另有鞋子、出装顺序与对局用的选择界面。",
     "augments": "最佳强化",
     "builds": "推荐出装",
     "combos": "组合联携",
@@ -355,6 +359,8 @@
     "metaDescription": "海克斯大乱斗所有强化符文的全英雄胜率与选取率、稀有度、版本改动与已移除的强化。",
     "metaDetailTitle": "{name} 强化符文攻略",
     "metaDetailDescription": "{name} 是海克斯大乱斗（海斗）的{rarity}强化符文。查看效果脉络、版本状态与公开英雄强力组合。",
+    "metaLiveStats": "{name}（{rarity}）在海克斯大乱斗（海斗）{patch} 版本：胜率 {wr}，选用率 {pr}。",
+    "metaLiveTail": "查看效果、适合的英雄与第几轮拿最好。",
     "search": "搜索名称、套装或效果...",
     "sortWinRate": "排序：胜率",
     "sortName": "排序：名称",
@@ -1847,5 +1853,22 @@
     "thanksBody": "每一条反馈我们都会看，并用来让 wasfun.lol 变得更好。",
     "thanksHome": "返回首页",
     "thanksAnother": "再提交一条反馈"
+  },
+  "guides": {
+    "title": "攻略文章",
+    "metaTitle": "海克斯大乱斗（海斗）攻略文章：强化符文、出装与版本改动",
+    "metaDescription": "海克斯大乱斗的强化符文与出装攻略，根据实际对局数据撰写：各职业拿哪些强化符文赢得最多，以及每个版本改了什么。",
+    "lead": "海克斯大乱斗的强化符文与出装攻略，根据我们的对局数据撰写。文章里的表格会随数据更新。",
+    "otherLanguage": "这个语言还没有文章，以下是英文版。",
+    "published": "发布于 {date}",
+    "updated": "更新于 {date}",
+    "more": "更多文章",
+    "related": "相关文章",
+    "tableAugment": "强化符文",
+    "tableWinRate": "胜率",
+    "tableVsClass": "比职业平均",
+    "tableChampions": "英雄数",
+    "tableCaption": "职业平均（{role}）：{count} 位英雄合计胜率 {wr}%。表格随每次数据更新。",
+    "tableUnavailable": "这些数据目前无法显示。"
   }
 }

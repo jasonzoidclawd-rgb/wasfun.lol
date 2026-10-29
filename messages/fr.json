@@ -27,6 +27,7 @@
     "sectionsNav": "Rubriques",
     "overlay": "Overlay",
     "feedback": "Aidez-nous à nous améliorer",
+    "guides": "Guides",
     "signIn": "Se connecter"
   },
   "footer": {
@@ -248,6 +249,9 @@
     "metaDescriptionPartialPickRate": "Parcourez tous les champions d'ARAM : Chaos avec paliers et taux de victoire en direct, taux de sélection lorsqu'ils sont disponibles, et stats des champions localisées.",
     "metaDetailTitle": "Guide {name} ARAM : Chaos – augments, bottes et builds",
     "metaDetailDescription": "{name} en ARAM : Chaos, patch {patch} : augments notés, bottes et ordres de build, plus l'écran de choix pour votre partie.",
+    "metaLiveStats": "{name} en ARAM : Chaos, patch {patch} : tier {tier}, {wr} de victoires, {pr} de sélection.",
+    "metaLiveAugments": "Meilleurs augments : {augments}.",
+    "metaLiveTail": "Plus les bottes, les ordres de build et l'écran de choix pour votre partie.",
     "augments": "Meilleurs augments",
     "builds": "Build recommandé",
     "combos": "Synergies de combos",
@@ -436,6 +440,8 @@
     "metaDescription": "Tous les augments d'ARAM : Chaos avec taux de victoire et de sélection tous champions confondus, rareté, modifications de patch et augments retirés.",
     "metaDetailTitle": "Guide de l'augment {name}",
     "metaDetailDescription": "{name} est un augment {rarity} d'ARAM : Chaos. Consultez le contexte de son effet, son statut dans le patch et ses meilleurs combos publics avec des champions.",
+    "metaLiveStats": "{name} ({rarity}) en ARAM : Chaos, patch {patch} : {wr} de victoires, {pr} de sélection.",
+    "metaLiveTail": "Consultez son effet, qui devrait le prendre et à quel choix.",
     "search": "Rechercher nom, set ou effet...",
     "sortWinRate": "Tri : taux de victoire",
     "sortName": "Tri : nom",
@@ -1847,5 +1853,22 @@
     "thanksBody": "Nous lisons chaque message et nous en servons pour améliorer wasfun.lol.",
     "thanksHome": "Retour à l'accueil",
     "thanksAnother": "Envoyer un autre message"
+  },
+  "guides": {
+    "title": "Guides",
+    "metaTitle": "Guides ARAM : Chaos : augments, builds et changements de patch",
+    "metaDescription": "Guides sur les augments et les builds d'ARAM : Chaos, écrits à partir de données de parties réelles : quels augments gagnent pour chaque classe et ce que change chaque patch.",
+    "lead": "Guides d'augments et de builds pour ARAM : Chaos, écrits à partir de nos données de parties. Les tableaux de chaque guide suivent les données.",
+    "otherLanguage": "Pas encore de guide dans cette langue. Ceux-ci sont en anglais.",
+    "published": "Publié le {date}",
+    "updated": "Mis à jour le {date}",
+    "more": "Autres guides",
+    "related": "Guides",
+    "tableAugment": "Augment",
+    "tableWinRate": "Taux de victoire",
+    "tableVsClass": "vs. classe",
+    "tableChampions": "Champions",
+    "tableCaption": "Moyenne de la classe ({role}) : {wr} % sur {count} champions. Le tableau suit chaque mise à jour des données.",
+    "tableUnavailable": "Ces statistiques ne sont pas disponibles pour le moment."
   }
 }

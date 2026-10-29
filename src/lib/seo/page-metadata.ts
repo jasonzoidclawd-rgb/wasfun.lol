@@ -26,6 +26,8 @@ type PageMetadataInput = {
   /** Left out, the layout's site description stands in. */
   description?: string;
   type?: "website" | "article";
+  /** The languages the page exists in, when not all of them (a guide). */
+  locales?: readonly Locale[];
 };
 
 /**
@@ -36,7 +38,7 @@ type PageMetadataInput = {
  * and keeps og:url on the page itself instead of the home page the layout
  * describes.
  */
-export function pageMetadata({ locale, path, title, description, type = "website" }: PageMetadataInput): Metadata {
+export function pageMetadata({ locale, path, title, description, type = "website", locales = routing.locales }: PageMetadataInput): Metadata {
   const current = toLocale(locale);
   const url = localizedUrl(path, current);
   const ogLocale = openGraphLocale(current);
@@ -45,7 +47,7 @@ export function pageMetadata({ locale, path, title, description, type = "website
     ...(description ? { description } : {}),
     alternates: {
       canonical: url,
-      languages: languageAlternates(path),
+      languages: languageAlternates(path, locales),
     },
     openGraph: {
       type,
@@ -54,7 +56,7 @@ export function pageMetadata({ locale, path, title, description, type = "website
       ...(description ? { description } : {}),
       url,
       locale: ogLocale,
-      alternateLocale: routing.locales.map(openGraphLocale).filter((code) => code !== ogLocale),
+      alternateLocale: locales.map(openGraphLocale).filter((code) => code !== ogLocale),
       images: [DEFAULT_OG_IMAGE],
     },
     twitter: {

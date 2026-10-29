@@ -7,6 +7,7 @@ import { resolvePatchNotesLastModified } from "@/lib/patch-notes/seo";
 import { patchDetailRoute } from "@/lib/patch-notes/routes";
 import type { PatchNotesData } from "@/lib/types";
 import { itemIdentifier, mayhemCatalog, type ItemsFile } from "@/lib/items/catalog";
+import { getGuide, guideParams } from "@/lib/guides/catalog";
 
 /**
  * Public, indexable routes (account/admin are excluded — see robots.ts).
@@ -23,6 +24,7 @@ const STATIC_PATHS = [
   "/augments",
   "/items",
   "/patch-notes",
+  "/guides",
   "/headliners",
   "/advisor",
   "/pick",
@@ -131,7 +133,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...patchRoutes,
   ];
 
-  return paths.flatMap((p) =>
+  // a guide exists only in the languages it is written in, dated by its own text
+  const guides: MetadataRoute.Sitemap = guideParams().flatMap(({ locale, slug }) => {
+    const guide = getGuide(slug, locale);
+    if (!guide) return [];
+    const p = `/guides/${slug}`;
+    return [{ url: localizedUrl(p, locale), lastModified: new Date(`${guide.updated}T00:00:00Z`), alternates: { languages: languageAlternates(p, guide.locales) } }];
+  });
+
+  const pages: MetadataRoute.Sitemap = paths.flatMap((p) =>
     routing.locales.map((locale) => {
       const lastModified =
         p === "/patch-notes" || p.startsWith("/patch-notes/")
@@ -145,4 +155,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       };
     }),
   );
+  return [...pages, ...guides];
 }
