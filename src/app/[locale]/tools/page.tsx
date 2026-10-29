@@ -27,7 +27,12 @@ export default async function ToolsPage({ params }: { params: Promise<{ locale: 
       <h1 className="bc-h1 mt-0">{t("title")}</h1>
       <div className="mt-7 grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))]">
         {cards.map((c) => (
-          <Link key={c.href} href={c.href} className="bc-card bc-card-hover block p-6">
+          <Link
+            key={c.href}
+            href={c.href}
+            className="bc-card bc-card-hover block p-6"
+            {...(c.href === "/overlay" ? { "data-track": "overlay_promo_click", "data-track-from": "tools" } : {})}
+          >
             <div className="font-display text-[28px] font-extrabold uppercase leading-none text-[var(--color-text-primary)]">{c.title}</div>
             <p className="mt-2.5 text-[15.5px] leading-normal text-[var(--color-text-secondary)]">{c.body}</p>
             <p className="bc-link mt-3.5 text-[13px]">{t("open")}</p>
