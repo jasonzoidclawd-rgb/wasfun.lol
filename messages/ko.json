@@ -1919,5 +1919,16 @@
     "tableChampions": "챔피언 수",
     "tableCaption": "직업 평균({role}): 챔피언 {count}명 합산 승률 {wr}%. 표는 데이터가 갱신될 때마다 바뀝니다.",
     "tableUnavailable": "지금은 이 통계를 표시할 수 없습니다."
+  },
+  "faq": {
+    "title": "자주 묻는 질문",
+    "championGoodQ": "무작위 총력전: 아수라장에서 {name}은(는) 강한가요?",
+    "championRank": "챔피언 {count}명 중 {rank}위입니다.",
+    "championAugmentsQ": "{name} 추천 증강은 무엇인가요?",
+    "augmentGoodQ": "무작위 총력전: 아수라장에서 {name}은(는) 좋은 증강인가요?",
+    "augmentWhoQ": "{name}은(는) 어떤 챔피언이 고르면 좋나요?",
+    "augmentPickQ": "{name}은(는) 몇 번째 픽에서 고르는 게 좋나요?",
+    "updatedQ": "이 수치는 얼마나 최신인가요?",
+    "updatedA": "데이터 출처는 {source}이며 마지막 업데이트는 {date}입니다. 새 데이터는 하루 두 번 확인합니다."
   }
 }

@@ -1919,5 +1919,16 @@
     "tableChampions": "Campeones",
     "tableCaption": "Media de la clase ({role}): {wr} % en {count} campeones. La tabla se actualiza con cada actualización de datos.",
     "tableUnavailable": "Estas estadísticas no están disponibles ahora."
+  },
+  "faq": {
+    "title": "Preguntas frecuentes",
+    "championGoodQ": "¿Qué tan fuerte es {name} en ARAM: Caos?",
+    "championRank": "Ocupa el puesto {rank} de {count} campeones.",
+    "championAugmentsQ": "¿Cuáles son los mejores aumentos para {name}?",
+    "augmentGoodQ": "¿Qué tan bueno es el aumento {name} en ARAM: Caos?",
+    "augmentWhoQ": "¿Qué campeones deberían elegir {name}?",
+    "augmentPickQ": "¿En qué elección conviene tomar {name}?",
+    "updatedQ": "¿Qué tan actuales son estas cifras?",
+    "updatedA": "Provienen de {source} y se actualizaron por última vez el {date}. Buscamos datos nuevos dos veces al día."
   }
 }

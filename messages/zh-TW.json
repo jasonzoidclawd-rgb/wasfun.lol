@@ -1919,5 +1919,16 @@
     "tableChampions": "英雄數",
     "tableCaption": "職業平均（{role}）：{count} 位英雄合計勝率 {wr}%。表格隨每次資料更新。",
     "tableUnavailable": "這些數據目前無法顯示。"
+  },
+  "faq": {
+    "title": "常見問題",
+    "championGoodQ": "{name} 在隨機單中：大混戰強嗎？",
+    "championRank": "在 {count} 位英雄中排名第 {rank}。",
+    "championAugmentsQ": "{name} 最適合哪些增幅裝置？",
+    "augmentGoodQ": "{name} 在隨機單中：大混戰好用嗎？",
+    "augmentWhoQ": "哪些英雄適合拿 {name}？",
+    "augmentPickQ": "{name} 第幾輪拿最好？",
+    "updatedQ": "這些數據多新？",
+    "updatedA": "數據來自 {source}，最近一次更新於 {date}。我們每天檢查兩次新數據。"
   }
 }

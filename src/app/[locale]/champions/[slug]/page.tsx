@@ -34,6 +34,8 @@ import {
   type TailoredHighlight,
 } from "@/components/champions/PoolConstructionSection";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { EntityFaq } from "@/components/seo/EntityFaq";
+import { longDate, type FaqItem } from "@/lib/seo/faq";
 import { readPatchClocks } from "@/lib/data/clocks";
 import { aliasesForPage } from "@/lib/aliases/load-aliases";
 import { RememberChampion } from "@/components/home/RememberChampion";
@@ -114,18 +116,57 @@ function championDescription(
   if (!tier || typeof wr !== "number" || typeof pr !== "number") {
     return t("metaDetailDescription", { name, patch: data.patch });
   }
-  const table = loadChampionAugmentTable(champ.slug);
-  const augmentById = new Map(data.augments.flatMap((a) => (a.augmentId ? [[a.augmentId, a] as const] : [])));
-  const best = topAugmentIds(table?.rows ?? [], PICK_MIN_GAMES).flatMap((id) => {
-    const augment = augmentById.get(id);
-    return augment ? [localizedName(augment, locale)] : [];
-  });
+  const best = bestAugmentNames(champ, data, locale);
   return sentences(
     locale,
     t("metaLiveStats", { name, patch: data.patch, tier, wr: percent(wr, locale), pr: percent(pr, locale) }),
     best.length ? t("metaLiveAugments", { augments: nameList(best, locale) }) : null,
     t("metaLiveTail"),
   );
+}
+
+/** The augments the champion's augment table lists first (none with the augment-stats kill switch). */
+function bestAugmentNames(champ: ChampionDetailChampion, data: ChampionDetailData, locale: string): string[] {
+  const table = loadChampionAugmentTable(champ.slug);
+  const augmentById = new Map(data.augments.flatMap((a) => (a.augmentId ? [[a.augmentId, a] as const] : [])));
+  return topAugmentIds(table?.rows ?? [], PICK_MIN_GAMES).flatMap((id) => {
+    const augment = augmentById.get(id);
+    return augment ? [localizedName(augment, locale)] : [];
+  });
+}
+
+/**
+ * Questions and answers from the numbers the page shows: how strong the
+ * champion is, its best augments, and how fresh the data is. A question
+ * whose numbers are missing is left out; with no numbers at all, none.
+ */
+function championFaq(
+  t: Awaited<ReturnType<typeof getTranslations<"champion">>>,
+  tq: Awaited<ReturnType<typeof getTranslations<"faq">>>,
+  champ: ChampionDetailChampion,
+  name: string,
+  data: ChampionDetailData,
+  locale: string,
+  refreshedAt: string | null,
+): FaqItem[] {
+  const { tier, win_rate: wr, pick_rate: pr, rank } = champ;
+  if (!tier || typeof wr !== "number" || typeof pr !== "number") return [];
+  const ranked = data.champions.filter((c) => typeof c.rank === "number").length;
+  const items: FaqItem[] = [
+    {
+      question: tq("championGoodQ", { name }),
+      answer: sentences(
+        locale,
+        t("metaLiveStats", { name, patch: data.patch, tier, wr: percent(wr, locale), pr: percent(pr, locale) }),
+        typeof rank === "number" && ranked ? tq("championRank", { rank, count: ranked }) : null,
+      ),
+    },
+  ];
+  const best = bestAugmentNames(champ, data, locale);
+  if (best.length) items.push({ question: tq("championAugmentsQ", { name }), answer: t("metaLiveAugments", { augments: nameList(best, locale) }) });
+  const date = longDate(refreshedAt, locale);
+  if (date) items.push({ question: tq("updatedQ"), answer: tq("updatedA", { source: getStatsProvider().name, date }) });
+  return items;
 }
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
@@ -548,6 +589,13 @@ export default async function ChampionPage({
           description: t("poolGateDescription"),
           signIn: t("poolGateSignIn"),
         }) : undefined}
+      />
+
+      <EntityFaq
+        items={championFaq(t, await getTranslations("faq"), champ, champName, publicData, locale, statisticsObservedAt)}
+        url={localizedUrl(championRoute, locale as Locale)}
+        locale={locale}
+        className="mt-12 max-w-[720px]"
       />
 
       <RelatedGuides about="champion" slug={slug} locale={locale} className="mt-12 max-w-[720px]" />
