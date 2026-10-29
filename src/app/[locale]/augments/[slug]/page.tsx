@@ -26,7 +26,12 @@ const AVAILABILITY_SUMMARY_KEYS: Record<string, string> = {
   unverified_legacy: "patchSummaryUnverified",
   candidate_registry_present: "patchSummaryCandidate",
 };
-import { readAugmentsFile, readChampionsFile } from "@/lib/data/read-public-file";
+import { readAugmentsFile, readChampionsFile, readItemsFile } from "@/lib/data/read-public-file";
+import { loadBuildFeed } from "@/lib/data/build-feed";
+import { computeChampionBuilds, headlineCore, resolveBuildItems, type FeedBuilds } from "@/lib/champions/champion-builds";
+import type { ItemsFile } from "@/lib/items/catalog";
+import { PICK_MIN_GAMES } from "@/lib/augments/pick-stages";
+import { AugmentChampionBuilds, type AugmentChampionBuild } from "@/components/augments/AugmentChampionBuilds";
 import type { AugmentRarity, AugmentType } from "@/lib/types";
 import { LetterChip } from "@/components/grades/LetterChip";
 import { loadScorePack } from "@/lib/score/pack";
@@ -97,6 +102,9 @@ const KIT_TAGS = new Set(["attack", "ability", "cc", "crit", "dot", "haste", "he
 
 // Languages outside PRERENDERED_LOCALES render on first visit; unknown
 // params still 404 through the page's own notFound().
+
+/** Strong champions whose core build the augment page shows. */
+const BUILDS_SHOWN = 3;
 export const dynamicParams = true;
 
 export async function generateStaticParams() {
@@ -250,6 +258,24 @@ export default async function AugmentDetailPage({
     const { champions } = await readChampionsFile<{ champions: (LocalizedNameRecord & { slug: string; icon: string; tier?: string | null })[] }>();
     for (const c of champions) {
       if (wanted.has(c.slug)) whoChampions.set(c.slug, { name: localizedName(c, locale), icon: c.icon, tier: c.tier ?? null });
+    }
+  }
+  // The core builds of the champions it is strongest with: each champion's own
+  // headline core (its Plan tab's first), since the provider publishes no items per augment.
+  const whoBuilds: AugmentChampionBuild[] = [];
+  if (who?.available) {
+    const feed = loadBuildFeed<{ champions?: Record<string, { builds?: FeedBuilds }> }>();
+    const cores = who.best.slice(0, BUILDS_SHOWN).flatMap((r) => {
+      const core = headlineCore(computeChampionBuilds(feed?.champions?.[r.slug]?.builds, PICK_MIN_GAMES), PICK_MIN_GAMES);
+      const champion = whoChampions.get(r.slug);
+      return core && champion ? [{ slug: r.slug, champion, core }] : [];
+    });
+    if (cores.length) {
+      const info = resolveBuildItems(cores.flatMap((c) => c.core.items), await readItemsFile<ItemsFile>(), locale);
+      for (const { slug, champion, core } of cores) {
+        const items = core.items.flatMap((id) => (info[id] ? [{ id, ...info[id] }] : []));
+        if (items.length) whoBuilds.push({ slug, champion, items });
+      }
     }
   }
   const currentChange = changes.find((c) => c.patch === clocks.structuralPatch) ?? null;
@@ -477,6 +503,7 @@ export default async function AugmentDetailPage({
               worst={who.worst}
               rounds={who.rounds}
               champions={whoChampions}
+              builds={<AugmentChampionBuilds name={augmentName} rows={whoBuilds} />}
             />
           ) : (
             <p className="text-[14.5px] leading-normal text-[var(--color-text-secondary)]">
