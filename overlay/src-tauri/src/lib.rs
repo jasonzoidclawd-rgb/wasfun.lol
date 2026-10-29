@@ -768,7 +768,7 @@ pub fn run() {
             game_window::get_game_window_state,
             tray::set_tray_status,
             tray::set_update_status,
-            tray::can_self_update,
+            tray::update_source,
             setup_window::open_setup_guide,
             setup_window::close_setup_guide,
             setup_window::close_sharing,

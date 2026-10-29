@@ -43,8 +43,10 @@ export function useSelfUpdate(gameRunning: boolean): UpdateProgress {
       if (busy) return;
       busy = true;
       try {
-        if (!(await invoke<boolean>("can_self_update").catch(() => true))) {
-          show({ step: "local-build" });
+        // Store installs are updated by the Microsoft Store; a local build has no release key.
+        const source = await invoke<string>("update_source").catch(() => "release");
+        if (source !== "release") {
+          show({ step: source === "store" ? "store" : "local-build" });
           return;
         }
         show({ step: "checking" });

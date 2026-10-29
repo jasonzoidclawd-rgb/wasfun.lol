@@ -1,6 +1,7 @@
 # Release the overlay with auto-update artifacts, for Windows (NSIS installer)
 # and macOS (Apple silicon .app archive) in one release and one latest.json,
-# so "Check for updates" finds a build on both.
+# so "Check for updates" finds a build on both. The release also carries the
+# Windows build as a Microsoft Store package (.msix) to upload in Partner Center.
 #
 # One-time owner setup (nothing here works until all of it exists):
 #
@@ -233,6 +234,24 @@ jobs:
         working-directory: overlay
         run: npm run audit:windows-artifact
 
+      # The same Windows build as an MSIX for the Microsoft Store, attached to
+      # the release for the owner to upload in Partner Center. Installed from
+      # the Store, the app leaves updates to the Store (tray.rs update_source).
+      - name: Pack Microsoft Store package
+        if: steps.release.outputs.release == 'true'
+        shell: bash
+        env:
+          RELEASE_VERSION: ${{ steps.release.outputs.version }}
+        run: |
+          set -euo pipefail
+          release_dir="overlay/src-tauri/target/$WINDOWS_TARGET/release"
+          exe="$release_dir/wasfun.lol.exe"
+          [ -f "$exe" ] || exe="$release_dir/wasfun-overlay.exe"
+          [ -f "$exe" ] || { echo "::error title=Store package::no app exe in $release_dir"; ls "$release_dir"; exit 1; }
+          mkdir -p release-assets
+          node overlay/scripts/pack-msix.mjs --exe "$exe" --version "$RELEASE_VERSION" \
+            --out "release-assets/wasfun.app_${RELEASE_VERSION}_x64.msix"
+
       - name: Build signed macOS update
         if: steps.release.outputs.release == 'true'
         working-directory: overlay
@@ -373,4 +392,5 @@ jobs:
             release-assets/${{ steps.manifest.outputs.mac_archive }}.sig
             release-assets/wasfun.lol_aarch64.app.tar.gz
             release-assets/wasfun.lol_aarch64.zip
+            release-assets/wasfun.app_${{ steps.release.outputs.version }}_x64.msix
             release-assets/latest.json
