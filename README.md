@@ -88,9 +88,10 @@ enabled. Nothing can currently be purchased.
 
 The optional Tauri 2 overlay (`overlay/`) is compliance-sensitive: no game
 automation, hidden-information access, or client injection without explicit
-review. CI builds Windows NSIS artifacts only (`windows-overlay.yml`,
-unsigned, tester use); there is no release or updater workflow and downloads
-are flag-gated.
+review. Every overlay change is built for Windows and macOS on the Mac
+runner (`overlay-builds.yml`, unsigned, nothing published);
+`release-overlay.yml` signs and publishes the Windows installer and the
+updater's `latest.json`.
 
 Device auth: the server half is implemented (`/api/device/code|link|token`,
 migration in `supabase/migrations/`); the overlay client is not wired to it

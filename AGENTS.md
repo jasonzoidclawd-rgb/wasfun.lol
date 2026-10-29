@@ -112,7 +112,7 @@ locale-degraded data breaks the product even when app tests are green.
   the snapshot/restore steps.
 - A workflow's `GITHUB_TOKEN` push starts no workflows, yet Vercel deploys
   every `main` push to production. So every workflow that can push runs all
-  of `ci.yml` plus the data-relevant `windows-overlay.yml` checks itself,
+  of `ci.yml` plus the data-relevant `overlay-builds.yml` checks itself,
   before the push and in the pushing job; a new publisher (e.g. an ARAMGG
   ingest) adopts the same steps. `update-workflow-ordering.test.ts` enforces it.
 - `main` has no branch protection: on this private repo's plan, protection and

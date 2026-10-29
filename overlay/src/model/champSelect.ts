@@ -106,6 +106,17 @@ export function panelRows(view: ChampSelectView, catalog: ChampionCatalog | null
   return { own: view.own === null ? null : row(view.own, false), bench };
 }
 
+/** The player's team in pick order, own champion included, for the panel's row of portraits. */
+export function teamRows(view: ChampSelectView, catalog: ChampionCatalog | null): ChampionRow[] {
+  return view.team.map((id) => ({ id, strength: catalog?.byId.get(id) ?? null, gap: null }));
+}
+
+/** The bench champion worth swapping to: the strongest, when it beats the player's own by at least `notable` points. */
+export function bestSwapId(bench: readonly ChampionRow[], notable: number): number | null {
+  const best = bench[0];
+  return best && best.gap !== null && best.gap >= notable ? best.id : null;
+}
+
 /** A win rate with no edge either way: every game has two teams, so the pick-weighted average champion wins half. */
 export const EVEN_WIN_RATE = 50;
 

@@ -1,12 +1,15 @@
 import { Fragment, useMemo } from "react";
 import {
+  bestSwapId,
   buildPath,
   panelRows,
   parseChampSelectView,
+  teamRows,
   teamStrength,
   type BuildPath,
   type ChampionRow,
   type ChampionCatalog,
+  type PanelRows,
   type TeamStrength,
 } from "../model/champSelect";
 import { displayName } from "../model/names";
@@ -22,15 +25,16 @@ import { Change } from "../overlay/Badge";
 import { makeChampionIdResolver } from "../overlay/engine";
 import { useOverlayData, usePolledCommand } from "../overlay/hooks";
 import { useChampionRates } from "../overlay/useChampionRates";
+import { useChampionIcons } from "./useChampionIcons";
 import { useChampionStrength } from "./useChampionStrength";
 import "../overlay/overlay.css";
 import "./champselect.css";
 
 /**
  * Champion select in ARAM Mayhem, on the right of the League client where the
- * client leaves room: the player's champion with its build path, the bench
- * set against it (swap to a stronger one), and the strength of the player's
- * own team. A transparent, click-through window the app lays over the client
+ * client leaves room, in champion portraits: the player's champion with its
+ * build path, the bench set against it (the one worth swapping to lit up), and
+ * the player's own team with its average strength. A transparent, click-through window the app lays over the client
  * (champ_select_window.rs); it reads the client's champion select and the
  * site's numbers, and never the other team.
  */
@@ -40,9 +44,9 @@ export default function ChampSelectPanel() {
   const view = useMemo(() => parseChampSelectView(rawView), [rawView]);
   const strength = useChampionStrength();
   const catalog = strength.status === "ready" ? strength.catalog : null;
+  const icons = useChampionIcons(view ? [...view.team, ...view.bench] : []);
 
   const locale = badgeLocale(navigator.language);
-  const labels = localizedChampSelect(locale);
   const championById = useMemo(
     () => new Map((data?.champions ?? []).map((champion) => [Number(champion.id), champion])),
     [data],
@@ -58,8 +62,39 @@ export default function ChampSelectPanel() {
   const build = rates.status === "ready" ? buildPath(rates.rates.builds, navigator.language) : null;
 
   if (!view) return <div className="cs-stage" />;
-  const rows = panelRows(view, catalog);
-  const team = teamStrength(view, catalog);
+  return (
+    <PanelView
+      rows={panelRows(view, catalog)}
+      team={teamRows(view, catalog)}
+      teamSum={teamStrength(view, catalog)}
+      own={view.own}
+      build={build}
+      icons={icons}
+      nameOf={nameOf}
+      locale={navigator.language}
+      failure={strength.status === "failed" ? failureCode(strength.error) : null}
+    />
+  );
+}
+
+export interface PanelViewProps {
+  rows: PanelRows;
+  team: ChampionRow[];
+  teamSum: TeamStrength | null;
+  own: number | null;
+  build: BuildPath | null;
+  icons: ReadonlyMap<number, string | null>;
+  nameOf: (id: number) => string;
+  locale: string;
+  /** "HTTP 429" or "offline" when the site's numbers could not be fetched. */
+  failure: string | null;
+}
+
+/** The panel from what it shows, apart from where it comes from. */
+export function PanelView({ rows, team, teamSum, own, build, icons, nameOf, locale, failure }: PanelViewProps) {
+  const labels = localizedChampSelect(locale);
+  const best = bestSwapId(rows.bench, NOTABLE_WR_MOVE);
+  const portrait = (row: ChampionRow) => ({ row, name: nameOf(row.id), icon: icons.get(row.id) ?? null });
 
   return (
     <div className="cs-stage">
@@ -67,21 +102,27 @@ export default function ChampSelectPanel() {
         {rows.own && (
           <section className="cs-card">
             <h3>{labels.own}</h3>
-            <ChampionLine row={rows.own} name={nameOf(rows.own.id)} withRate />
-            {build && <BuildLines build={build} locale={navigator.language} title={labels.build} />}
+            <OwnChampion {...portrait(rows.own)} />
+            {build && <BuildLines build={build} locale={locale} title={labels.build} />}
           </section>
         )}
         {rows.bench.length > 0 && (
           <section className="cs-card">
             <h3>{labels.bench}</h3>
-            {rows.bench.map((row) => (
-              <ChampionLine key={row.id} row={row} name={nameOf(row.id)} />
-            ))}
+            <div className="cs-grid">
+              {rows.bench.map((row) => (
+                <BenchTile key={row.id} {...portrait(row)} best={row.id === best} />
+              ))}
+            </div>
           </section>
         )}
-        {team && <TeamLine team={team} title={labels.team} note={labels.teamNote} />}
-        {strength.status === "failed" && (
-          <p className="cs-warn">{labels.unavailable} ({failureCode(strength.error)})</p>
+        {team.length > 0 && (
+          <TeamCard team={team} sum={teamSum} own={own} portrait={portrait} title={labels.team} note={labels.teamNote} />
+        )}
+        {failure && (
+          <p className="cs-warn">
+            {labels.unavailable} ({failure})
+          </p>
         )}
       </div>
     </div>
@@ -93,39 +134,86 @@ function failureCode(error: string): string {
   return /\bHTTP \d{3}\b/.exec(error)?.[0] ?? "offline";
 }
 
-function ChampionLine({ row, name, withRate = false }: { row: ChampionRow; name: string; withRate?: boolean }) {
-  const { strength, gap } = row;
+interface PortraitProps {
+  row: ChampionRow;
+  name: string;
+  /** The client's portrait as a `data:` URL; null draws a plain tile with the name's first letters. */
+  icon: string | null;
+}
+
+/** A champion's portrait framed in its tier's colour, with the tier letter in the corner. */
+function Portrait({ row, name, icon, className = "" }: PortraitProps & { className?: string }) {
+  const tier = row.strength?.tier ?? null;
   return (
-    <div className="cs-row">
-      {strength ? (
-        <span className={`cs-tier ${TIER_CLASS[strength.tier]}`}>{strength.tier}</span>
-      ) : (
-        <span className="cs-tier none">–</span>
-      )}
-      <span className="cs-name">{name}</span>
-      {strength?.wr != null && <span className="cs-wr">{formatRate(strength.wr)}</span>}
-      {withRate && strength?.pr != null && <span className="cs-pr">PR {formatRate(strength.pr)}</span>}
-      {gap !== null && (
-        <Change direction={directionOf(gap)} points={gap} quiet={Math.abs(gap) < NOTABLE_WR_MOVE} className="cs-gap" />
-      )}
+    <span className={`cs-portrait ${tier ? TIER_CLASS[tier] : "none"} ${className}`} title={name}>
+      {icon ? <img src={icon} alt={name} draggable={false} /> : <span className="cs-initials">{name.slice(0, 2)}</span>}
+      <span className="cs-tier">{tier ?? "–"}</span>
+    </span>
+  );
+}
+
+function OwnChampion(props: PortraitProps) {
+  const { strength } = props.row;
+  return (
+    <div className="cs-hero">
+      <Portrait {...props} className="big" />
+      <div className="cs-hero-text">
+        <span className="cs-name">{props.name}</span>
+        <span className="cs-hero-rates">
+          {strength?.wr != null && <span className="cs-wr">{formatRate(strength.wr)}</span>}
+          {strength?.pr != null && <span className="cs-pr">PR {formatRate(strength.pr)}</span>}
+        </span>
+      </div>
     </div>
   );
 }
 
-function TeamLine({ team, title, note }: { team: TeamStrength; title: string; note: string }) {
+/** A bench champion: portrait, its win rate, and how far above or below the player's own champion it is. */
+function BenchTile({ best, ...props }: PortraitProps & { best: boolean }) {
+  const { strength, gap } = props.row;
+  return (
+    <div className={`cs-tile${best ? " best" : ""}`}>
+      <Portrait {...props} />
+      {gap !== null && (
+        <Change direction={directionOf(gap)} points={gap} quiet={Math.abs(gap) < NOTABLE_WR_MOVE} className="cs-gap" />
+      )}
+      <span className="cs-tile-wr">{strength?.wr != null ? formatRate(strength.wr) : "–"}</span>
+    </div>
+  );
+}
+
+function TeamCard({
+  team,
+  sum,
+  own,
+  portrait,
+  title,
+  note,
+}: {
+  team: ChampionRow[];
+  sum: TeamStrength | null;
+  own: number | null;
+  portrait: (row: ChampionRow) => PortraitProps;
+  title: string;
+  note: string;
+}) {
   return (
     <section className="cs-card">
       <h3>{title}</h3>
-      <div className="cs-row">
-        <span className="cs-team-wr">{formatRate(team.average)}</span>
-        <Change direction={directionOf(team.edge)} points={team.edge} quiet={Math.abs(team.edge) < NOTABLE_WR_MOVE} className="cs-gap" />
-        {team.known < team.total && (
-          <span className="cs-pr">
-            {team.known}/{team.total}
-          </span>
+      <div className="cs-team">
+        <div className="cs-faces">
+          {team.map((row) => (
+            <Portrait key={row.id} {...portrait(row)} className={`small${row.id === own ? " mine" : ""}`} />
+          ))}
+        </div>
+        {sum && (
+          <div className="cs-team-sum">
+            <span className="cs-team-wr">{formatRate(sum.average)}</span>
+            <Change direction={directionOf(sum.edge)} points={sum.edge} quiet={Math.abs(sum.edge) < NOTABLE_WR_MOVE} className="cs-gap" />
+          </div>
         )}
       </div>
-      <p className="cs-note">{note}</p>
+      {sum && <p className="cs-note">{note}</p>}
     </section>
   );
 }

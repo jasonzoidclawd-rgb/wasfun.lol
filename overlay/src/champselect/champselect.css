@@ -98,25 +98,183 @@
   line-height: 1;
   color: var(--t-ink, #9ca3af);
 }
-.cs-tier.g-splus {
+.cs-stage .g-splus {
   --t: #ff4655;
   --t-ink: #ff6b77;
 }
-.cs-tier.g-s {
+.cs-stage .g-s {
   --t: #ff8c00;
   --t-ink: #ffa733;
 }
-.cs-tier.g-a {
+.cs-stage .g-a {
   --t: #3b82f6;
   --t-ink: #6ea4ff;
 }
-.cs-tier.g-b {
+.cs-stage .g-b {
   --t: #22c55e;
   --t-ink: #4ade80;
 }
-.cs-tier.g-c {
+.cs-stage .g-c {
   --t: #6b7280;
   --t-ink: #9ca3af;
+}
+
+/* Portraits: the client's square champion icon framed in the tier's colour, the tier letter in its corner. */
+.cs-portrait {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 0.5em;
+  overflow: hidden;
+  border: 2px solid var(--t, #4b5563);
+  background: #1f2937;
+}
+.cs-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* The client's icons carry a thin dark rim; crop it. */
+  transform: scale(1.12);
+}
+.cs-initials {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.1em;
+  color: #9ca3af;
+}
+.cs-portrait .cs-tier {
+  position: absolute;
+  left: 0.12em;
+  top: 0.12em;
+  width: auto;
+  min-width: 1.7em;
+  height: 1.35em;
+  padding: 0 0.2em;
+  border-width: 1.5px;
+  background: rgba(10, 9, 16, 0.86);
+  font-size: 0.8em;
+}
+.cs-portrait.none .cs-tier {
+  color: #6b7280;
+}
+
+/* The player's champion: a big portrait beside its name and rates. */
+.cs-hero {
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+}
+.cs-portrait.big {
+  flex: none;
+  width: 4.6em;
+  border-width: 3px;
+}
+.cs-portrait.big .cs-tier {
+  font-size: 1em;
+}
+.cs-hero-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2em;
+  min-width: 0;
+}
+.cs-hero-text .cs-name {
+  font-size: 1.15em;
+}
+.cs-hero-rates {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55em;
+  white-space: nowrap;
+}
+.cs-hero-rates .cs-wr {
+  font-size: 1.6em;
+}
+
+/* The bench: five portraits a row, strongest first, the one worth swapping to lit up. */
+.cs-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.45em 0.4em;
+}
+.cs-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15em;
+  min-width: 0;
+}
+.cs-tile .cs-portrait {
+  width: 100%;
+}
+.cs-tile .cs-gap {
+  position: absolute;
+  right: 0.12em;
+  top: calc(100% - 2.75em);
+  padding: 0.12em 0.25em;
+  border-radius: 0.3em;
+  background: rgba(10, 9, 16, 0.86);
+  font-size: 0.78em;
+}
+.cs-tile-wr {
+  font-family: "Oswald", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 0.92em;
+  font-weight: 500;
+}
+.cs-tile.best .cs-portrait {
+  border-color: #f0d38a;
+  box-shadow:
+    0 0 0 1px #f0d38a,
+    0 0 0.9em rgba(240, 211, 138, 0.75);
+}
+.cs-tile.best .cs-tile-wr {
+  color: #f0d38a;
+  font-weight: 700;
+}
+
+/* The team: small portraits in pick order (the player's own ringed in gold) and their average. */
+.cs-team {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+}
+.cs-faces {
+  flex: 1 1 auto;
+  display: flex;
+  gap: 0.3em;
+  min-width: 0;
+}
+.cs-portrait.small {
+  flex: 0 1 2.7em;
+  min-width: 0;
+  border-radius: 0.4em;
+}
+.cs-portrait.small .cs-tier {
+  left: auto;
+  top: auto;
+  right: 0;
+  bottom: 0;
+  min-width: 0;
+  height: 1.2em;
+  border: none;
+  border-radius: 0.3em 0 0 0;
+  font-size: 0.68em;
+}
+.cs-portrait.small.mine {
+  outline: 2px solid #f0d38a;
+  outline-offset: 1px;
+}
+.cs-team-sum {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.1em;
 }
 
 .cs-note {
